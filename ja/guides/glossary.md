@@ -12,24 +12,25 @@
 
 ## DMMから直接視聴する {#watching-straight-from-dmm}
 
-サーバーは不要です。どれも必要ありません。
+ここで紹介するものは、どれもサーバーは不要です。
 
-| 名前 | 機能 |
+| 名前 | 何をするもの |
 |---|---|
-| [DMM Cast](https://debridmediamanager.com/stremio) | Real-Debrid、AllDebrid、TorBox、Premiumize、Debrid-Link、Offcloud、Easynews のアカウントから、リリースを再生する Stremio アドオンです。Nuvio でも使えます |
-| [DMM Kodi addon](https://debridmediamanager.com/kodi) | Kodi の中から、debrid または Easynews のアカウントを閲覧、検索して再生できます |
-| DMM Watch | DMM にあるボタンで、VLC や Infuse など、お好みのプレイヤーでファイルを開けます |
+| [DMM Cast](https://debridmediamanager.com/stremio) | デブリッドまたは Easynews のアカウントにあるリリースを再生する Stremio アドオンです。Nuvio でも使えます |
+| [DMM Kodi addon](https://debridmediamanager.com/kodi) | Kodi の中で、デブリッドまたは Easynews のアカウントを閲覧、検索、再生できます |
+| [DMM Mobile](https://debridmediamanager.com/mobile) | DMM のアプリです。デブリッドアカウントにある映画やシリーズを、Android のスマホ、タブレット、テレビで再生できます。iPhone や iPad では AltStore または SideStore を使います |
+| [DMM Watch](../dmm/index.md#what-the-buttons-on-a-release-mean) | DMM にあるボタンで、VLC や Infuse などお使いのプレーヤーでファイルを開けます |
 
 ## rexにフィードする {#feeding-rex}
 
-| 名前 | 内容 |
+| 名前 | 機能 |
 |---|---|
-| [rex-stremio](../rex/stremio.md) | Stremioのアドオンをrexのライブラリに変えて、Plexアプリで再生できるようにします |
-| [rex アドオン](../rex/addons.md) | rexに再生するものを渡す小さなプログラムです。YouTube、Spotify、IPTV、ホームビデオ、自分で書いたものなどが使えます |
-| [rex-live-sports](../rex/live-tv.md) | スポーツのライブチャンネルとガイドを、PlexアプリのLive TVに表示するrexアドオンです |
-| [rex-direct](../rex/any-source.md#rex-direct) | rexに専用の安全なアドレスを付けるので、家の外からでもPlexアプリで接続できます |
-| [Android向けrex](../rex/android.md) | AndroidのスマホやTVボックスでrexとそのアドオンを動かします。パソコンは不要です |
-| [Android向けzurg+rex](../zurg/guides/android.md) | スマホ上のPlexサーバーです。1台のAndroid端末でzurgとrexを一緒に動かし、debridとUsenetのライブラリを使えます。スポンサー向けです |
+| [rex-stremio](../rex/stremio.md) | Stremio のアドオンを rex のライブラリに変換し、Plex アプリで再生できるようにします |
+| [rex addons](../rex/addons.md) | rex に再生させるものを用意する小さなプログラムです。ホームビデオ、音楽、IPTV、または自分で書いたものが対象です |
+| [rex-live-sports](../rex/live-tv.md) | スポーツのライブチャンネルとガイドを Plex アプリのライブ TV に追加する rex のアドオンです |
+| [rex-direct](../rex/any-source.md#rex-direct) | rex 専用の安全なアドレスを発行します。これにより、自宅の外にいても Plex アプリから接続できます |
+| [Android 版 rex](../rex/android.md) | Android スマホや TV ボックス上で rex とそのアドオンを動かします。パソコンは不要です |
+| [zurg+rex for Android](../zurg/guides/android.md) | スマホ上で動く Plex サーバーです。zurg と rex を 1 台の Android 端末で一緒に動かし、debrid と Usenet のライブラリを使えます。スポンサー向けです |
 
 ## JellyfinとEmbyの中で {#inside-jellyfin-and-emby}
 
@@ -40,45 +41,55 @@
 
 ## 自動でタイトルを追加する {#adding-titles-for-you}
 
-| 名前 | 機能 |
+| 名前 | 何をするか |
 |---|---|
-| [Wanted](../zurg/guides/dmm-wanted.md) | DMM で **Want** を押すと、zurg が新しいエピソードも含めて取得します。スポンサー向けです |
-| [Seerr を DMM 経由で使う](../dmm/seerr.md) | Seerr での家族のリクエストが Wanted リストに届きます。スポンサー向けです |
-| [Torznab](https://debridmediamanager.com/torznab) と [Newznab](https://debridmediamanager.com/newznab) | DMM を Sonarr、Radarr、Prowlarr のインデクサーとして使えます。スポンサー向けです |
-| zurg をダウンロードクライアントとして使う | zurg が Sonarr と Radarr には qBittorrent として応答し、[torrents](../zurg/guides/sonarr-radarr-torrents.md) 用には、[Usenet](../zurg/guides/sonarr-radarr.md) 用には SABnzbd として応答するので、どちらも別途動かす必要がありません。スポンサー向けです |
-| [zurg の Stremio アドオン](../zurg/guides/stremio.md) | Stremio で再生を押すと Usenet を検索し、zurg 経由でストリーミングします。スポンサー向けです |
-| [`__magic__`](../zurg/guides/magic.md) | 自分で整理する zurg フォルダ、または Sonarr と Radarr に整理を任せるフォルダです。スポンサー向けです |
+| [Acquisition](../zurg/guides/acquisition.md) | zurg の取得機能です。Plex のウォッチリスト、Wanted リスト、Seerr からタイトルを受け取り、DMM の Torznab と Newznab で探して、届くまで追跡します。スポンサー向け |
+| [Wanted](../zurg/guides/dmm-wanted.md) | DMM で **Want** を押すと、zurg がそれを取得します。新しいエピソードも含みます。スポンサー向け |
+| [Seerr を DMM 経由で使う](../dmm/seerr.md) | Seerr でのファミリーのリクエストが Wanted リストに届きます。スポンサー向け |
+| [Torznab](https://debridmediamanager.com/torznab) と [Newznab](https://debridmediamanager.com/newznab) | DMM を Sonarr、Radarr、Prowlarr のインデクサーとして使えます。スポンサー向け |
+| ダウンロードクライアントとしての zurg | zurg は Sonarr と Radarr に対して、[torrents](../zurg/guides/sonarr-radarr-torrents.md) では qBittorrent として、[Usenet](../zurg/guides/sonarr-radarr.md) では SABnzbd として応答します。そのため、どちらも別途動かす必要はありません。スポンサー向け |
+| [zurg の Stremio アドオン](../zurg/guides/stremio.md) | Stremio で再生を押すと Usenet を検索し、zurg 経由でストリーミングします。スポンサー向け |
+| [`__magic__`](../zurg/guides/magic.md) | 自分で組んだ zurg フォルダー、または Sonarr と Radarr に組んでもらうフォルダーです。スポンサー向け |
 
 ## DMMのその他の機能 {#the-rest-of-dmm}
 
-| 名前 | 機能 |
+| 名前 | 内容 |
 |---|---|
-| Usenet タブ | Usenet のリリースを、Usenet アカウントなしで Real-Debrid ライブラリに送れます。スポンサーが優先され、1日あたりの割り当ても多くなります |
-| [Request board](https://debridmediamanager.com/requests) | Real-Debrid にないリリースをリクエストできます。別の DMM ユーザーがそれをあなたのライブラリに移してくれます。リクエストを 10 件満たすと、DMM スポンサー特典が 7 日間もらえます |
-| [ハッシュリスト](https://debridmediamanager.com/hashlists) | リリースのリストを共有して、ほかの人が自分のアカウントに追加できるようにします |
-| ブラウザ拡張機能 | 映画や TV のサイトと magnet リンクの横に DMM ボタンを追加します。[Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm)、[Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/)、[Safari](../dmm/safari.md) に対応しています |
-| [gatekeeper](https://gatekeeper.debridmediamanager.com) | スポンサーサイトです。ここでスポンサーになり、Patreon または GitHub Sponsors の支援を連携すると、DMM API キーが取得できます。[スポンサーになるとできること](sponsorship.md) |
+| [Usenetタブ](usenet-for-beginners.md#where-dmm-fits) | Usenetアカウントがなくても、Usenetのリリースを Real-Debrid のライブラリに送れます。スポンサーが優先され、1日の上限も多くなります。 |
+| [TB → RD](../dmm/torbox.md#can-i-use-torbox-and-real-debrid-together) | TorBox にあって Real-Debrid にないリリースに表示されるボタンです。押すと、そのリリースを TorBox から Real-Debrid に送ります。両方にサインインすると表示されます。 |
+| [リクエストボード](https://debridmediamanager.com/requests) | Real-Debrid にないリリースをリクエストできます。別の DMM ユーザーがそれをあなたのライブラリに移してくれます。リクエストを10件満たすと、DMM スポンサー特典が7日間もらえます。 |
+| [ハッシュリスト](https://debridmediamanager.com/hashlists) | リリースのリストを共有して、他の人が自分のアカウントに追加できるようにします。 |
+| ブラウザー拡張機能 | 映画やテレビのサイトや、magnetリンクの横に DMM のボタンを追加します。[Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm)、[Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/)、[Safari](../dmm/safari.md) に対応しています。 |
+| [gatekeeper](https://gatekeeper.debridmediamanager.com) | スポンサー用のサイトです。ここでスポンサーになり、Patreon または GitHub Sponsors の支援を連携すると、DMM API キーが手に入ります。[スポンサーになると得られるもの](sponsorship.md) |
 
 ## ガイドに出てくる用語 {#words-youll-see-in-the-guides}
 
 | 用語 | 意味 |
 |---|---|
-| リリース | 映画、エピソード、シーズンの1つの公開版です。通常、1つのタイトルには画質の違うものが複数あります |
-| Debrid provider | 代わりにトレントをダウンロードし、ストリーミング再生できるようにする有料サービスです。Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud、Debrid-Link があります |
-| キャッシュ済み | プロバイダーがすでにそのリリースを持っているので、すぐに再生できます |
-| Usenet | リリースを入手できるもう1つの場所です。自分の Usenet アカウントを使うか、TorBox Pro や Easynews に任せるか、DMM から結果を Real-Debrid に送ることができます |
-| Easynews | 独自の検索機能を持つ有料の Usenet サービスです。ファイルをウェブ経由で直接再生できます |
-| NZB | Usenet のリリースの場所を示す小さなファイルです。トレントにとっての torrent ファイルのような役割です |
-| インデクサー | リリースを検索するサイトです。Sonarr と Radarr は、これを使ってタイトルを探します |
-| Sonarr、Radarr、Prowlarr | タイトルを代わりに取得してくれるアプリです。Sonarr はシ리ーズ、Radarr は映画を担当します。Prowlarr は、それらのインデクサーを1か所にまとめて管理します |
-| Seerr | 家族や友人向けのリクエストサイトです。Overseerr や Jellyseerr も同じ仕組みで動きます |
-| Stremio、Nuvio、Kodi | メディアプレーヤーのアプリです。アドオンが再生するものを提供します。Nuvio は Stremio のアドオンに対応しています |
-| DMM API キー | gatekeeper から発行されるスポンサー向けのキーです。ガイドで指定された場所に貼り付けてください。パスワードと同じように、外に漏らさないようにしてください |
-| Nightly | zurg または rex の最新ビルドで、毎晩作られます。zurg の Nightly はスポンサー向けです |
-| WebDAV | ウェブ経由でファイルを共有する方法です。Infuse、Kodi、多くのテレビ用プレーヤーで開けます |
-| マウント | zurg のフォルダーをローカルドライブのように見せるので、Plex、Jellyfin、Emby がスキャンできるようになります |
-| rclone | zurg がマウントを作るのに使うツールです。zurg のセットアップが自動で用意してくれます |
-| `.strm` | 動画の代わりにリンクを持つ小さなファイルです。Kodi のようなプレーヤー向けです |
-| ソース | rex に何があるかを伝え、ファイルを配信するものすべてを指します。zurg、rex-stremio、アドオンなどが該当します |
-| Claim | rex を Plex アカウントに紐付けることです。これにより、rex がタイトルやポスターを表示でき、Plex のアプリから見つけられるようになります |
-| Plex Media Server と Plex アプリ | サーバーはあなたのライブラリを保持します。テレビやスマートフォンのアプリがそれを再生します。rex が置き換えるのはサーバーであって、アプリではありません |
+| Release | 映画、エピソード、シーズンのひとつのコピーで、誰かが公開したもの。1つのタイトルには通常、画質の違うものが多数あります |
+| Debrid provider | トレントを代わりにダウンロードして、ストリーミングできるようにする有料サービス。Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud、Debrid-Link など |
+| Cached | プロバイダーにすでにそのリリースがあるため、すぐに再生できます |
+| Usenet | リリースを入手できるもうひとつの場所。自分の Usenet アカウントを使うか、TorBox Pro や Easynews に任せるか、DMM に結果を Real-Debrid へ送らせます |
+| Easynews | 独自の検索機能を持つ有料の Usenet サービス。ファイルを Web 経由で直接再生します |
+| NZB | Usenet リリースの場所を示す小さなファイル。トレントにおける torrent ファイルのような役割です |
+| News server | Usenet の投稿が保存されている場所。Usenet プロバイダーがそこへのログイン情報を販売し、zurg はそこからリリースを読み取ります |
+| Indexer | リリースを検索するサイト。Sonarr と Radarr はこれを使って目的のものを探します |
+| Sonarr, Radarr and Prowlarr | 代わりにタイトルを取得するアプリ。Sonarr はドラマ、Radarr は映画向けです。Prowlarr は各種 indexer を一か所にまとめて管理します |
+| Seerr | 家族や友人がリクエストを出すためのサイト。Overseerr や Jellyseerr も同じ仕組みです |
+| Stremio, Nuvio and Kodi | メディアプレーヤーアプリ。アドオンが再生するものを提供します。Nuvio は Stremio のアドオンに対応しています |
+| DMM API key | gatekeeper が発行するスポンサー向けのキー。ガイドで求められたところに貼り付けて、パスワードと同じように秘密にしておいてください |
+| Nightly | zurg または rex の最新ビルドで、毎晩作成されます。zurg のナイトリーはスポンサー向けです |
+| WebDAV | ファイルを Web 経由で共有する方法。Infuse、Kodi や多くの TV プレーヤーで開けます |
+| Mount | zurg のフォルダーをローカルドライブのように見せ、Plex、Jellyfin、Emby がスキャンできるようにします |
+| rclone | zurg がマウントを作成するために使うツール。zurg のセットアップが代わりに用意してくれます |
+| `.strm` | 動画の代わりにリンクを入れた小さなファイル。Kodi などのプレーヤー向けです |
+| Source | rex に何があるかを伝え、ファイルを配信するもの。zurg、rex-stremio、アドオンなどです |
+| Claim | rex を Plex アカウントに紐付けることで、タイトルやポスターを表示でき、Plex アプリから見つけられるようにします |
+| Plex Media Server vs Plex apps | サーバーはライブラリを保持し、テレビやスマホのアプリがそれを再生します。rex が置き換えるのはサーバーであり、アプリではありません |
+
+## 各部分のつながり {#how-the-pieces-connect}
+
+1. **見つける:** DMMはトレントとUsenetを検索します。リリースを自分で追加するか、Wanted、Seerr、Sonarr、Radarrが代わりに追加してくれます。
+2. **保存:** リリースはデブリッドアカウントまたはUsenetプロバイダー上に置かれます。マシンには何もダウンロードされません。
+3. **サーバーなしで再生:** DMM Cast、Kodiアドオン、DMM Mobile、DMM Watchが、そこから直接再生します。
+4. **またはライブラリを作る:** zurgはアカウント内のすべてを1つのライブラリにまとめます。Plex、Jellyfin、Emby はそれをフォルダとして読み込み、rexはすべてのPlexアプリにそれを表示します。

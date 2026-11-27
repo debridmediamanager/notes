@@ -12,24 +12,25 @@
 
 ## المشاهدة مباشرةً من DMM {#watching-straight-from-dmm}
 
-لا حاجة إلى أي خادم لأي من هذه.
+لا حاجة إلى خادم لأي من هذه.
 
 | الاسم | ماذا تفعل |
 |---|---|
-| [DMM Cast](https://debridmediamanager.com/stremio) | إضافة Stremio تشغّل الإصدارات من حسابك في debrid أو Easynews. تعمل أيضًا في Nuvio |
+| [DMM Cast](https://debridmediamanager.com/stremio) | إضافة لـ Stremio تشغّل الإصدارات من حسابك في debrid أو Easynews. وتعمل أيضاً في Nuvio |
 | [DMM Kodi addon](https://debridmediamanager.com/kodi) | تصفّح وابحث وشغّل من حسابك في debrid أو Easynews داخل Kodi |
-| DMM Watch | زر في DMM يفتح الملف في مشغّلك الخاص، مثل VLC أو Infuse |
+| [DMM Mobile](https://debridmediamanager.com/mobile) | تطبيق DMM: الأفلام والمسلسلات الموجودة في حسابك في debrid، تُشغَّل على هاتف أو جهاز لوحي أو تلفزيون يعمل بنظام Android، أو على iPhone أو iPad عبر AltStore أو SideStore |
+| [DMM Watch](../dmm/index.md#what-the-buttons-on-a-release-mean) | زر في DMM يفتح ملفاً في مشغّلك الخاص، مثل VLC أو Infuse |
 
 ## تغذية rex {#feeding-rex}
 
 | الاسم | ماذا يفعل |
 |---|---|
-| [rex-stremio](../rex/stremio.md) | يحوّل إضافات Stremio إلى مكتبات rex، فتعمل في تطبيقات Plex |
-| [rex addons](../rex/addons.md) | برامج صغيرة تمنح rex شيئاً يشغّله: YouTube، وSpotify، وIPTV، وفيديوهات منزلية، أو أي شيء تكتبه بنفسك |
-| [rex-live-sports](../rex/live-tv.md) | إضافة rex تضع قنوات الرياضة المباشرة ودليل البرامج في Live TV ضمن تطبيقات Plex |
-| [rex-direct](../rex/any-source.md#rex-direct) | يمنح rex عنوان إنترنت آمناً خاصاً به، فتصل إليه تطبيقات Plex من خارج المنزل |
-| [rex لأندرويد](../rex/android.md) | rex وإضافاته على هاتف Android أو جهاز TV box، من دون حاسوب |
-| [zurg+rex for Android](../zurg/guides/android.md) | خادم Plex على هاتفك: zurg وrex معاً على جهاز Android واحد، مع مكتبتك من debrid وUsenet. للرعاة فقط |
+| [rex-stremio](../rex/stremio.md) | يحوّل إضافات Stremio الخاصة بك إلى مكتبات rex، فتعمل في تطبيقات Plex |
+| [rex addons](../rex/addons.md) | برامج صغيرة تمنح rex شيئاً يشغّله: فيديوهات منزلية، موسيقى، IPTV، أو أي شيء تكتبه بنفسك |
+| [rex-live-sports](../rex/live-tv.md) | إضافة rex تضع قنوات الرياضة المباشرة ودليل البرامج ضمن Live TV في تطبيقات Plex |
+| [rex-direct](../rex/any-source.md#rex-direct) | يمنح rex الخاص بك عنواناً آمناً خاصاً به، فتصل إليه تطبيقات Plex من خارج المنزل |
+| [rex لأندرويد](../rex/android.md) | rex وإضافاته على هاتف Android أو جهاز TV box، دون الحاجة إلى حاسوب |
+| [zurg+rex for Android](../zurg/guides/android.md) | خادم Plex على هاتفك: zurg وrex معاً على جهاز Android واحد، مع مكتبة debrid وUsenet الخاصة بك. للرعاة |
 
 ## داخل Jellyfin وEmby {#inside-jellyfin-and-emby}
 
@@ -42,43 +43,53 @@
 
 | Name | What it does |
 |---|---|
-| [Wanted](../zurg/guides/dmm-wanted.md) | اضغط **Want** في DMM وسيجلبه zurg الخاص بك، والحلقات الجديدة تُضاف تلقائيًا. للرعاة |
-| [Seerr عبر DMM](../dmm/seerr.md) | طلبات العائلة في Seerr تذهب إلى قائمة Wanted الخاصة بك. للرعاة |
-| [Torznab](https://debridmediamanager.com/torznab) and [Newznab](https://debridmediamanager.com/newznab) | DMM كمفهرس لـ Sonarr وRadarr وProwlarr. للرعاة |
-| zurg as the download client | zurg يرد على Sonarr وRadarr كـ qBittorrent للـ [torrents](../zurg/guides/sonarr-radarr-torrents.md) وكـ SABnzbd للـ [Usenet](../zurg/guides/sonarr-radarr.md)، فلا تحتاج لتشغيل أيٍّ منهما. للرعاة |
-| [zurg's Stremio addon](../zurg/guides/stremio.md) | يبحث في Usenet عندما تضغط تشغيل في Stremio ويبثه عبر zurg. للرعاة |
-| [`__magic__`](../zurg/guides/magic.md) | مجلد zurg ترتبه بنفسك، أو تتركه لـ Sonarr وRadarr يرتبانه. للرعاة |
+| [Acquisition](../zurg/guides/acquisition.md) | أداة الجلب في zurg: تأخذ العناوين من قائمة المشاهدة في Plex أو من قائمة Wanted أو من Seerr، وتبحث عنها عبر Torznab وNewznab الخاصين بـ DMM، وتتابع كل عنوان حتى يصل. للرعاة فقط |
+| [Wanted](../zurg/guides/dmm-wanted.md) | اضغط **Want** في DMM فيجلبه zurg الخاص بك، بما في ذلك الحلقات الجديدة. للرعاة فقط |
+| [Seerr عبر DMM](../dmm/seerr.md) | طلبات العائلة في Seerr تذهب إلى قائمة Wanted الخاصة بك. للرعاة فقط |
+| [Torznab](https://debridmediamanager.com/torznab) و[Newznab](https://debridmediamanager.com/newznab) | DMM كمفهرس لـ Sonarr وRadarr وProwlarr. للرعاة فقط |
+| zurg كعميل تنزيل | يرد zurg على Sonarr وRadarr كأنه qBittorrent للـ[torrents](../zurg/guides/sonarr-radarr-torrents.md) وكأنه SABnzbd للـ[Usenet](../zurg/guides/sonarr-radarr.md)، لذلك لست بحاجة إلى تشغيل أي منهما. للرعاة فقط |
+| [إضافة zurg لـ Stremio](../zurg/guides/stremio.md) | تبحث في Usenet عندما تضغط تشغيل في Stremio وتبثه عبر zurg. للرعاة فقط |
+| [`__magic__`](../zurg/guides/magic.md) | مجلد في zurg ترتبه بنفسك، أو تترك Sonarr وRadarr يرتبانه. للرعاة فقط |
 
 ## بقية DMM {#the-rest-of-dmm}
 
-| الاسم | ماذا يفعل |
+| Name | What it does |
 |---|---|
-| Usenet tab | يرسل إصدارًا من Usenet إلى مكتبة Real-Debrid الخاصة بك، دون الحاجة إلى حساب Usenet. يحصل الرعاة على الأولوية ويحصلون على حصة يومية أكبر |
-| [طلبات](https://debridmediamanager.com/requests) | اطلب إصدارًا غير متوفر في Real-Debrid. يقوم مستخدم آخر في DMM بنقله إلى مكتبتك. قدّم 10 طلبات واحصل على 7 أيام من مزايا رعاة DMM |
-| [قوائم Hash](https://debridmediamanager.com/hashlists) | شارك قائمة بالإصدارات حتى يتمكن الآخرون من إضافتها إلى حساباتهم |
-| إضافة المتصفح | تضيف أزرار DMM إلى مواقع الأفلام والمسلسلات وبجانب روابط magnet. متوفرة لـ [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm) و[Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) و[Safari](../dmm/safari.md) |
-| [gatekeeper](https://gatekeeper.debridmediamanager.com) | موقع الرعاة. ادعم المشروع هناك، واربط اشتراكك في Patreon أو GitHub Sponsors، واحصل على مفتاح API الخاص بـ DMM. [ما الذي تمنحه الرعاية](sponsorship.md) |
+| [Usenet tab](usenet-for-beginners.md#where-dmm-fits) | يرسل إصدار Usenet إلى مكتبة Real-Debrid الخاصة بك، دون الحاجة إلى حساب Usenet. يحصل الرعاة على الأولوية ومخصص يومي أكبر |
+| [TB → RD](../dmm/torbox.md#can-i-use-torbox-and-real-debrid-together) | زر يظهر على الإصدارات الموجودة في TorBox الخاص بك وغير الموجودة في Real-Debrid: يرسل الإصدار من TorBox إلى Real-Debrid. سجّل الدخول إلى الحسابين لرؤيته |
+| [Request board](https://debridmediamanager.com/requests) | اطلب إصدارًا لا يوجد لدى Real-Debrid. يقوم مستخدم آخر من DMM بنقله إلى مكتبتك. أكمل 10 طلبات واحصل على 7 أيام من مزايا رعاة DMM |
+| [قوائم الهاش](https://debridmediamanager.com/hashlists) | شارك قائمة بالإصدارات حتى يتمكن الآخرون من إضافتها إلى حساباتهم |
+| Browser extension | يضيف أزرار DMM إلى مواقع الأفلام والمسلسلات وبجوار روابط magnet. متوفرة لـ [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm) و[Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) و[Safari](../dmm/safari.md) |
+| [gatekeeper](https://gatekeeper.debridmediamanager.com) | موقع الرعاية. ارعَ هناك، واربط اشتراكك في Patreon أو GitHub Sponsors، واحصل على مفتاح API الخاص بـ DMM. [ماذا تمنحك الرعاية](sponsorship.md) |
 
 ## المصطلحات التي ستراها في الأدلة {#words-youll-see-in-the-guides}
 
-| الكلمة | معناها |
+| الكلمة | ماذا تعني |
 |---|---|
-| Release | نسخة واحدة من فيلم أو حلقة أو موسم كما نشرها أحدهم. عادةً يكون للعنوان الواحد نسخ كثيرة بجودات مختلفة |
-| مزوّد Debrid | خدمة مدفوعة تنزّل التورنتات نيابةً عنك وتتيح لك بثّها: Real-Debrid وAllDebrid وTorBox وPremiumize وOffcloud وDebrid-Link |
-| Cached | المزوّد يملك الإصدار بالفعل، لذا يُشغَّل فوراً |
-| Usenet | مصدر آخر للإصدارات. استخدم حسابك الخاص في Usenet، أو دع TorBox Pro أو Easynews يتولّى الأمر، أو اطلب من DMM إرسال نتيجة إلى Real-Debrid |
-| Easynews | خدمة Usenet مدفوعة لها بحثها الخاص، وتشغّل الملفات مباشرةً عبر الويب |
-| NZB | ملف صغير يحدد مكان إصدار Usenet، تماماً كما يفعل ملف التورنت مع التورنتات |
-| مفهرِس | موقع بحث عن الإصدارات. تستخدمه Sonarr وRadarr للعثور على المحتوى |
-| Sonarr وRadarr وProwlarr | تطبيقات تجلب العناوين نيابةً عنك: Sonarr للمسلسلات وRadarr للأفلام. أما Prowlarr فيجمع المفهرِسات الخاصة بهما في مكان واحد |
-| Seerr | موقع طلبات للعائلة والأصدقاء. Overseerr وJellyseerr يعملان بالطريقة نفسها |
-| Stremio وNuvio وKodi | تطبيقات لتشغيل الوسائط. الإضافات تزوّدها بما تشغّله. وNuvio يقبل إضافات Stremio |
-| مفتاح DMM API | مفتاح خاص بالداعم من gatekeeper. الصقه حيث يطلبه الدليل، واحفظه بسرية كما تحفظ كلمة المرور |
-| Nightly | أحدث نسخة من zurg أو rex، وتُبنى كل ليلة. نسخ zurg الليلية مخصصة للداعمين |
+| إصدار | نسخة واحدة من فيلم أو حلقة أو موسم كما نشرها شخص ما. العنوان عادةً له إصدارات كثيرة بجودات مختلفة |
+| مزود Debrid | خدمة مدفوعة تنزّل التورنتات نيابةً عنك وتتيح لك بثها: Real-Debrid وAllDebrid وTorBox وPremiumize وOffcloud وDebrid-Link |
+| مخزّن مؤقتًا | المزود لديه الإصدار بالفعل، لذلك يعمل التشغيل فورًا |
+| Usenet | مصدر آخر للحصول على الإصدارات. استخدم حساب Usenet الخاص بك، أو دع TorBox Pro أو Easynews يتولى الأمر، أو اطلب من DMM إرسال نتيجة إلى Real-Debrid |
+| Easynews | خدمة Usenet مدفوعة لها بحث خاص بها وتشغّل الملفات مباشرةً عبر الويب |
+| NZB | ملف صغير يحدد مكان إصدار Usenet، مثلما يفعل ملف التورنت مع التورنتات |
+| خادم الأخبار | المكان الذي تُخزَّن فيه مشاركات Usenet. يبيعك مزود Usenet تسجيل دخول إليه، ويقرأ zurg الإصدارات منه |
+| موقع فهرسة | موقع بحث عن الإصدارات. يستخدمه Sonarr وRadarr للعثور على المحتوى |
+| Sonarr وRadarr وProwlarr | تطبيقات تجلب العناوين نيابةً عنك: Sonarr للمسلسلات وRadarr للأفلام. يحتفظ Prowlarr بمواقع الفهرسة الخاصة بهما في مكان واحد |
+| Seerr | موقع طلبات للعائلة والأصدقاء. يعمل Overseerr وJellyseerr بالطريقة نفسها |
+| Stremio وNuvio وKodi | تطبيقات مشغّلات وسائط. الإضافات تزودها بما تشغّله. يقبل Nuvio إضافات Stremio |
+| مفتاح DMM API | مفتاح خاص بالراعي من gatekeeper. الصقه حيث يطلبه الدليل، واحتفظ به سرًا كما تحتفظ بكلمة المرور |
+| البنية الليلية | أحدث نسخة من zurg أو rex، تُصنع كل ليلة. البنى الليلية الخاصة بـ zurg مخصصة للرعاة |
 | WebDAV | طريقة لمشاركة الملفات عبر الويب. يستطيع Infuse وKodi وكثير من مشغّلات التلفاز فتحها |
-| Mount | يجعل مجلد zurg يبدو كأنه قرص محلي، فتتمكن Plex أو Jellyfin أو Emby من فحصه |
-| rclone | الأداة التي يستخدمها zurg لإنشاء الربط. إعداد zurg يحصل عليها لك |
-| `.strm` | ملف صغير يحمل رابطاً بدلاً من الفيديو، وذلك لمشغّلات مثل Kodi |
-| Source | أي شيء يخبر rex بما لديه ويقدّم الملفات، مثل zurg أو rex-stremio أو إحدى الإضافات |
-| Claim | ربط rex بحساب Plex، ليتمكن من عرض العناوين والملصقات ويجد تطبيقات Plex الخادم |
-| Plex Media Server مقابل تطبيقات Plex | الخادم يحتوي مكتبتك. أما التطبيقات على التلفاز والهاتف فتشغّلها. rex يحل محل الخادم، لا محل التطبيقات |
+| التركيب | يجعل مجلد zurg يبدو كقرص محلي، حتى يتمكن Plex أو Jellyfin أو Emby من مسحه |
+| rclone | الأداة التي يستخدمها zurg لإنشاء التركيب. يحضّرها إعداد zurg لك |
+| `.strm` | ملف صغير يحمل رابطًا بدلًا من الفيديو، لمشغّلات مثل Kodi |
+| المصدر | أي شيء يخبر rex بما لديه ويقدم الملفات: zurg أو rex-stremio أو إضافة |
+| الربط | وضع rex على حساب Plex، حتى يتمكن من عرض العناوين والملصقات وتجد تطبيقات Plex الخادم |
+| Plex Media Server مقابل تطبيقات Plex | الخادم يحتفظ بمكتبتك. التطبيقات على التلفاز والهاتف تشغّلها. يحل rex محل الخادم، لا محل التطبيقات |
+
+## كيف تتصل الأجزاء ببعضها {#how-the-pieces-connect}
+
+1. **اكتشف:** يبحث DMM في التورنتات وUsenet. تضيف الإصدار بنفسك، أو تتولى Wanted وSeerr وSonarr وRadarr إضافته عنك.
+2. **خزّن:** يبقى الإصدار في حسابك لدى خدمة debrid أو لدى مزوّد Usenet الخاص بك. لا يُنزَّل أي شيء على جهازك.
+3. **شغّل دون خادم:** يشغّل DMM Cast وإضافة Kodi وDMM Mobile وDMM Watch المحتوى مباشرة من هناك.
+4. **أو ابنِ مكتبة:** يحوّل zurg كل ما في حساباتك إلى مكتبة واحدة. تقرأها Plex وJellyfin وEmby كمجلد، ويعرضها rex في كل تطبيقات Plex.

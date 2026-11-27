@@ -12,24 +12,23 @@
 
 ## 直接从 DMM 观看 {#watching-straight-from-dmm}
 
-不需要服务器也能用这些工具。
-
-| 名称 | 功能 |
+| Name | What it does |
 |---|---|
-| [DMM Cast](https://debridmediamanager.com/stremio) | 一个 Stremio 插件，可以播放你 debrid 或 Easynews 账户中的资源。在 Nuvio 中也能用 |
-| [DMM Kodi addon](https://debridmediamanager.com/kodi) | 在 Kodi 中浏览、搜索并播放你 debrid 或 Easynews 账户中的内容 |
-| DMM Watch | DMM 上的一个按钮，可以用你自己的播放器打开文件，比如 VLC 或 Infuse |
+| [DMM Cast](https://debridmediamanager.com/stremio) | 一个 Stremio 插件，用于播放你的 debrid 或 Easynews 账户中的资源。它也适用于 Nuvio |
+| [DMM Kodi addon](https://debridmediamanager.com/kodi) | 在 Kodi 中浏览、搜索并播放你的 debrid 或 Easynews 账户中的内容 |
+| [DMM Mobile](https://debridmediamanager.com/mobile) | DMM 的应用：在 Android 手机、平板或电视上播放你的 debrid 账户中的电影和剧集，iPhone 或 iPad 可通过 AltStore 或 SideStore 使用 |
+| [DMM Watch](../dmm/index.md#what-the-buttons-on-a-release-mean) | DMM 上的一个按钮，可在你自己的播放器中打开文件，例如 VLC 或 Infuse |
 
 ## 为 rex 提供内容 {#feeding-rex}
 
-| 名称 | 功能说明 |
+| Name | What it does |
 |---|---|
-| [rex-stremio](../rex/stremio.md) | 把你的 Stremio 插件变成 rex 媒体库，让它们可以在 Plex 应用中播放 |
-| [rex 插件](../rex/addons.md) | 为 rex 提供播放内容的小程序，例如 YouTube、Spotify、IPTV、家庭视频，或你自己编写的任何内容 |
-| [rex-live-sports](../rex/live-tv.md) | 一个 rex 插件，把体育直播频道和节目指南加入 Plex 应用的 Live TV 中 |
-| [rex-direct](../rex/any-source.md#rex-direct) | 为你的 rex 提供专属的安全地址，让 Plex 应用在外面也能访问它 |
-| [rex 安卓版](../rex/android.md) | 在 Android 手机或电视盒子上运行 rex 及其插件，无需电脑 |
-| [zurg+rex for Android](../zurg/guides/android.md) | 在手机上运行 Plex 服务器：在一台 Android 设备上同时运行 zurg 和 rex，并接入你的 debrid 网盘和 Usenet 库。仅限赞助者 |
+| [rex-stremio](../rex/stremio.md) | 把你的 Stremio 插件变成 rex 媒体库，这样就能在 Plex 应用里播放 |
+| [rex addons](../rex/addons.md) | 为 rex 提供播放内容的小程序：家庭视频、音乐、IPTV，或者你自己写的任何内容 |
+| [rex-live-sports](../rex/live-tv.md) | 一个 rex 插件，把体育直播频道和节目指南放进 Plex 应用的 Live TV 里 |
+| [rex-direct](../rex/any-source.md#rex-direct) | 为你的 rex 提供专属的安全地址，这样 Plex 应用在外面也能连上它 |
+| [rex 安卓版](../rex/android.md) | 在 Android 手机或电视盒子上运行 rex 及其插件，不需要电脑 |
+| [zurg+rex for Android](../zurg/guides/android.md) | 在手机上运行 Plex 服务器：zurg 和 rex 同时跑在一台 Android 设备上，连接你的 debrid 和 Usenet 媒体库。仅限赞助者 |
 
 ## 在 Jellyfin 和 Emby 中使用 {#inside-jellyfin-and-emby}
 
@@ -40,45 +39,55 @@
 
 ## 为你自动添加影片 {#adding-titles-for-you}
 
-| 名称 | 功能 |
+| 名称 | 作用 |
 |---|---|
-| [Wanted](../zurg/guides/dmm-wanted.md) | 在 DMM 上按 **Want**，你的 zurg 就会去获取它，包括新剧集。仅限赞助者 |
-| [通过 DMM 使用 Seerr](../dmm/seerr.md) | Seerr 中的家庭成员请求会进入你的 Wanted 列表。仅限赞助者 |
-| [Torznab](https://debridmediamanager.com/torznab) 和 [Newznab](https://debridmediamanager.com/newznab) | 将 DMM 用作 Sonarr、Radarr 和 Prowlarr 的索引器。仅限赞助者 |
-| zurg 作为下载客户端 | zurg 会像 qBittorrent 一样回应 Sonarr 和 Radarr 处理[种子](../zurg/guides/sonarr-radarr-torrents.md)，像 SABnzbd 一样处理 [Usenet](../zurg/guides/sonarr-radarr.md)，所以你两者都不用装。仅限赞助者 |
-| [zurg 的 Stremio 插件](../zurg/guides/stremio.md) | 在你于 Stremio 中点击播放时搜索 Usenet，并通过 zurg 进行串流。仅限赞助者 |
-| [`__magic__`](../zurg/guides/magic.md) | 你自己整理的 zurg 文件夹，或让 Sonarr 和 Radarr 替你整理。仅限赞助者 |
+| [Acquisition](../zurg/guides/acquisition.md) | zurg 的获取器：它会从你的 Plex 观看列表、Wanted 列表或 Seerr 中取得片名，通过 DMM 的 Torznab 和 Newznab 找到资源，并一直跟踪直到每一项都到位。赞助者专享 |
+| [Wanted](../zurg/guides/dmm-wanted.md) | 在 DMM 上按下 **Want**，你的 zurg 就会去获取，包括新播出的剧集。赞助者专享 |
+| [通过 DMM 使用 Seerr](../dmm/seerr.md) | 家人在 Seerr 中提交的请求会进入你的 Wanted 列表。赞助者专享 |
+| [Torznab](https://debridmediamanager.com/torznab) 和 [Newznab](https://debridmediamanager.com/newznab) | 把 DMM 作为 Sonarr、Radarr 和 Prowlarr 的索引器。赞助者专享 |
+| zurg 作为下载客户端 | zurg 会对 Sonarr 和 Radarr 假扮成 qBittorrent（用于[种子](../zurg/guides/sonarr-radarr-torrents.md)）和 SABnzbd（用于 [Usenet](../zurg/guides/sonarr-radarr.md)），所以你两个都不用运行。赞助者专享 |
+| [zurg 的 Stremio 插件](../zurg/guides/stremio.md) | 你在 Stremio 中点击播放时搜索 Usenet，并通过 zurg 串流播放。赞助者专享 |
+| [`__magic__`](../zurg/guides/magic.md) | 你自己整理的 zurg 文件夹，或者让 Sonarr 和 Radarr 来整理。赞助者专享 |
 
 ## DMM 的其他功能 {#the-rest-of-dmm}
 
 | 名称 | 功能 |
 |---|---|
-| Usenet tab | 无需 Usenet 账号，即可将 Usenet 资源发送到你的 Real-Debrid 库。赞助者优先，并且每日额度更多 |
-| [Request board](https://debridmediamanager.com/requests) | 请求 Real-Debrid 库中没有的资源。其他 DMM 用户会将其移入你的库。满 10 个请求即可获得 7 天的 DMM 赞助者特权 |
-| [哈希列表](https://debridmediamanager.com/hashlists) | 分享资源列表，方便其他人添加到他们自己的账号中 |
-| Browser extension | 在电影和剧集网站上以及磁力链接旁添加 DMM 按钮。适用于 [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm)、[Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) 和 [Safari](../dmm/safari.md) |
-| [gatekeeper](https://gatekeeper.debridmediamanager.com) | 赞助网站。在这里赞助，关联你的 Patreon 或 GitHub Sponsors 赞助，即可获取你的 DMM API 密钥。[赞助能带来什么](sponsorship.md) |
+| [Usenet 标签页](usenet-for-beginners.md#where-dmm-fits) | 把 Usenet 资源发送到你的 Real-Debrid 库，无需 Usenet 账号。赞助者优先，并享有更大的每日额度 |
+| [TB → RD](../dmm/torbox.md#can-i-use-torbox-and-real-debrid-together) | 在你的 TorBox 有、但 Real-Debrid 没有的资源上显示的按钮：点击后会把该资源从 TorBox 发送到 Real-Debrid。需要同时登录两边才能看到 |
+| [请求板](https://debridmediamanager.com/requests) | 请求 Real-Debrid 没有的资源。另一位 DMM 用户会把它移入你的库。完成 10 个请求即可获得 7 天的 DMM 赞助者特权 |
+| [资源列表](https://debridmediamanager.com/hashlists) | 分享一份资源列表，让其他人添加到他们自己的账号中 |
+| 浏览器扩展 | 在电影和剧集网站上以及磁力链接旁边添加 DMM 按钮。支持 [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm)、[Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) 和 [Safari](../dmm/safari.md) |
+| [gatekeeper](https://gatekeeper.debridmediamanager.com) | 赞助网站。在那里赞助，关联你的 Patreon 或 GitHub Sponsors 支持，然后获取你的 DMM API 密钥。[赞助能带来什么](sponsorship.md) |
 
 ## 指南中会看到的术语 {#words-youll-see-in-the-guides}
 
 | 词语 | 含义 |
 |---|---|
-| 发布版本 | 某部电影、剧集或季由某人发布的一个副本。一个标题通常有许多不同画质的版本 |
-| Debrid 服务商 | 一项付费服务，替你下载种子并让你串流播放：Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud、Debrid-Link |
-| 已缓存 | 服务商已经有这个发布版本，所以能立即播放 |
-| Usenet | 获取发布版本的另一个途径。你可以使用自己的 Usenet 账号，让 TorBox Pro 或 Easynews 来处理，或者让 DMM 把结果发送到 Real-Debrid |
-| Easynews | 一项付费 Usenet 服务，有自己的搜索功能，可以直接通过网页播放文件 |
-| NZB | 一个小文件，记录 Usenet 发布版本的位置，就像种子文件对于 BitTorrent 那样 |
-| 索引站 | 用于搜索发布版本的网站。Sonarr 和 Radarr 用它来查找内容 |
-| Sonarr、Radarr 和 Prowlarr | 替你获取影视内容的应用：Sonarr 管剧集，Radarr 管电影。Prowlarr 把它们的索引站集中在一处管理 |
-| Seerr | 供家人和朋友提交求片请求的网站。Overseerr 和 Jellyseerr 的工作方式相同 |
-| Stremio、Nuvio 和 Kodi | 媒体播放器应用。插件（Addon）为它们提供可播放的内容。Nuvio 支持 Stremio 插件 |
-| DMM API 密钥 | 来自 gatekeeper 的赞助者密钥。在指南要求的地方粘贴进去，并像密码一样妥善保密 |
-| 每夜构建版 | zurg 或 rex 的最新构建版，每晚生成。zurg 的每夜构建版仅供赞助者使用 |
-| WebDAV | 一种通过网络共享文件的方式。Infuse、Kodi 和许多电视播放器都能打开它 |
-| 挂载 | 让 zurg 的文件夹看起来像一个本地磁盘，这样 Plex、Jellyfin 或 Emby 就能扫描它 |
-| rclone | zurg 用来创建挂载的工具。zurg 的安装程序会替你把它装好 |
-| `.strm` | 一个小文件，里面存放的是链接而不是视频本身，供 Kodi 等播放器使用 |
-| 数据源 | 任何告诉 rex 它有哪些内容并提供文件的东西：zurg、rex-stremio 或某个插件 |
-| 认领 | 把 rex 认领到 Plex 账号上，这样它就能显示标题和海报，Plex 应用也能找到它 |
-| Plex Media Server 与 Plex 应用 | 服务器保存你的媒体库，电视和手机上的应用负责播放。rex 替代的是服务器，不是应用 |
+| Release | 某人发布的电影、剧集或整季的一个版本。一个标题通常会有很多个不同画质的版本 |
+| Debrid provider | 一种收费服务，会替你下载种子并让你在线播放：Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud、Debrid-Link |
+| Cached | 服务商已经有这个 release，所以能马上播放 |
+| Usenet | 另一个获取 release 的渠道。可以用你自己的 Usenet 账号，让 TorBox Pro 或 Easynews 来处理，或者让 DMM 把结果发送到 Real-Debrid |
+| Easynews | 一种收费的 Usenet 服务，自带搜索功能，可以直接通过网页播放文件 |
+| NZB | 一个很小的文件，记录了 Usenet release 的位置，作用类似于种子文件之于 torrent |
+| News server | 存放 Usenet 帖子的服务器。Usenet 服务商会卖给你一个登录账号，zurg 会从这里读取 release |
+| Indexer | 用来搜索 release 的网站。Sonarr 和 Radarr 靠它来找资源 |
+| Sonarr, Radarr and Prowlarr | 帮你自动获取影视资源的应用：Sonarr 负责剧集，Radarr 负责电影。Prowlarr 把它们的 indexer 集中管理在一处 |
+| Seerr | 供家人和朋友使用的求片网站。Overseerr 和 Jellyseerr 的工作方式相同 |
+| Stremio, Nuvio and Kodi | 媒体播放器应用。Addon 为它们提供可播放的内容。Nuvio 支持 Stremio 的 addon |
+| DMM API key | 来自 gatekeeper 的赞助者密钥。在指南要求的地方粘贴进去，并像保护密码一样保密 |
+| Nightly | zurg 或 rex 的最新构建版本，每晚生成。zurg 的 nightly 版本仅供赞助者使用 |
+| WebDAV | 一种通过网络共享文件的方式。Infuse、Kodi 以及很多电视播放器都可以打开它 |
+| Mount | 让 zurg 的文件夹看起来像一个本地磁盘，这样 Plex、Jellyfin 或 Emby 就能扫描它 |
+| rclone | zurg 用来创建挂载的工具。zurg 的安装过程会自动为你准备好它 |
+| `.strm` | 一个很小的文件，里面保存的是链接而不是视频本身，供 Kodi 等播放器使用 |
+| Source | 任何告诉 rex 它有哪些内容并提供文件的东西：zurg、rex-stremio 或某个 addon |
+| Claim | 把 rex 绑定到一个 Plex 账号上，这样它就能显示标题和海报，Plex 应用也能找到它 |
+| Plex Media Server vs Plex apps | 服务器存放你的媒体库，电视和手机上的应用负责播放。rex 替代的是服务器，而不是应用 |
+
+## 各组件之间如何协作 {#how-the-pieces-connect}
+
+1. **查找：**DMM 会搜索种子和 Usenet。你可以自己添加资源，也可以让 Wanted、Seerr、Sonarr 和 Radarr 替你添加。
+2. **存储：**资源保存在你的 debrid 账户或 Usenet 服务商那里。不会下载到你的机器上。
+3. **无需服务器即可播放：**DMM Cast、Kodi 插件、DMM Mobile 和 DMM Watch 可以直接从那里播放。
+4. **或者建立媒体库：**zurg 会把你账户里的所有内容整合成一个媒体库。Plex、Jellyfin 和 Emby 会把它当作一个文件夹来读取，rex 则让它出现在每一款 Plex 应用里。
