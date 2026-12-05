@@ -43,7 +43,7 @@ Worth adding later: **a second provider.** A post one provider has lost is often
 2. Within a second or two zurg reads it and lists the release in its library, named after the NZB.
 3. You press play in Plex, Jellyfin or rex. zurg fetches the pieces for that spot from your provider and hands them over. Skip ahead and it fetches from there.
 
-Nothing waits for a download to finish. To set it up step by step, follow [Usenet with zurg](../zurg/guides/usenet.md). The provider settings and Docker details are on [Usenet provider](../zurg/providers/usenet.md).
+Nothing waits for a download to finish. For Plex step by step, follow [Stream Usenet in Plex](../zurg/guides/usenet-plex.md). Every setting is in [Usenet with zurg](../zurg/guides/usenet.md). The provider settings and Docker details are on [Usenet provider](../zurg/providers/usenet.md).
 
 ## Where DMM fits
 
