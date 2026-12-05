@@ -1,6 +1,6 @@
 # Uma biblioteca do Real-Debrid no Plex com o zurg {#a-real-debrid-library-in-plex-with-zurg}
 
-zurg mostra tudo o que existe na sua conta do Real-Debrid como pastas no seu computador, já organizadas em `movies` e `shows`. Adicione essas duas pastas ao Plex Media Server e toda a sua biblioteca do Real-Debrid aparece em todos os apps do Plex, transmitida direto do Real-Debrid, sem baixar nada antes. Você instala o zurg uma vez só; ele já traz o próprio rclone, então não há mais nada para configurar.
+zurg mostra tudo o que existe na sua conta do Real-Debrid como pastas no seu computador, já organizadas em `movies` e `shows`. Adicione essas duas pastas ao Plex Media Server e toda a sua biblioteca do Real-Debrid é reproduzida em todos os apps do Plex, transmitida direto do Real-Debrid, sem baixar nada antes. Você instala o zurg uma vez só; ele já traz o próprio rclone, então não há mais nada para configurar.
 
 Não quer rodar o Plex Media Server nem um drive montado? [rex com zurg](../rex/with-zurg.md) mostra a mesma biblioteca para os apps do Plex sem precisar de nenhum dos dois.
 
@@ -78,4 +78,8 @@ Sim, com o rex. [rex com o zurg](../rex/with-zurg.md) mostra sua biblioteca do z
 
 ### Também funciona com TorBox ou Usenet? {#does-it-work-with-torbox-or-usenet-too}
 
-Sim. O instalador do zurg também oferece TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud e Usenet, e coloca todos eles nas mesmas pastas `movies` e `shows`. A seção [Provedores](../zurg/providers/index.md) tem uma página para cada um.
+Sim. O instalador do zurg também oferece TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud e Usenet, e coloca todos eles nas mesmas pastas `movies` e `shows`. A página [Provedores](../zurg/providers/index.md) tem uma página para cada um. Para Usenet, veja [Stream Usenet in Plex](../zurg/guides/usenet-plex.md).
+
+### Existe um jeito gratuito? {#is-there-a-free-way}
+
+Sim, para o Real-Debrid. A versão pública do zurg é gratuita e [monta o Real-Debrid como um drive](../zurg/guides/mount-real-debrid.md) que o Plex lê da mesma forma.

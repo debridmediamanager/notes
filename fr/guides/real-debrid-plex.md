@@ -1,6 +1,6 @@
 # Une bibliothèque Real-Debrid dans Plex avec zurg {#a-real-debrid-library-in-plex-with-zurg}
 
-zurg affiche tout ce qui se trouve dans votre compte Real-Debrid sous forme de dossiers sur votre ordinateur, déjà triés dans `movies` et `shows`. Ajoutez ces deux dossiers à Plex Media Server et toute votre bibliothèque Real-Debrid s'affiche dans toutes les applications Plex, diffusée depuis Real-Debrid sans rien télécharger au préalable. Vous installez zurg une seule fois ; il embarque son propre rclone, donc il n'y a rien d'autre à configurer.
+zurg affiche tout ce qui se trouve dans votre compte Real-Debrid sous forme de dossiers sur votre ordinateur, déjà triés dans `movies` et `shows`. Ajoutez ces deux dossiers à Plex Media Server et toute votre bibliothèque Real-Debrid se lit dans toutes les applications Plex, diffusée depuis Real-Debrid sans rien télécharger au préalable. Vous installez zurg une seule fois ; il embarque son propre rclone, donc il n'y a rien d'autre à configurer.
 
 Vous préférez ne pas faire tourner Plex Media Server ni monter un lecteur ? [rex avec zurg](../rex/with-zurg.md) montre la même bibliothèque aux applications Plex sans l'un ni l'autre.
 
@@ -78,4 +78,8 @@ Oui, avec rex. [rex avec zurg](../rex/with-zurg.md) affiche ta bibliothèque zur
 
 ### Ça marche aussi avec TorBox ou Usenet ? {#does-it-work-with-torbox-or-usenet-too}
 
-Oui. L'installateur de zurg propose aussi TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud et Usenet, et les range tous dans les mêmes dossiers `movies` et `shows`. [Fournisseurs](../zurg/providers/index.md) a une page pour chacun.
+Oui. L'installateur de zurg propose aussi TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud et Usenet, et les range tous dans les mêmes dossiers `movies` et `shows`. [Fournisseurs](../zurg/providers/index.md) a une page pour chacun. Pour Usenet, voir [Streamer Usenet dans Plex](../zurg/guides/usenet-plex.md).
+
+### Y a-t-il une façon gratuite ? {#is-there-a-free-way}
+
+Oui, pour Real-Debrid. La version publique de zurg est gratuite et [monte Real-Debrid comme un lecteur](../zurg/guides/mount-real-debrid.md) que Plex lit de la même façon.

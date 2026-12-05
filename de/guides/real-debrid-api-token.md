@@ -71,7 +71,7 @@ Real-Debrid-Fehler kommen mit einem Namen und einer Nummer. zurg zeigt beides, e
 | `permission_denied`, code 9. In zurg: `RD Permission denied (code=9)` | Real-Debrid hat das Konto abgelehnt, nicht den Token. In den Docs steht als Grund ein gesperrtes Konto und bei manchen Anfragen ein Konto ohne Premium. Melde dich auf real-debrid.com an und prüfe das Konto und die **Premium**-Tage. Sieht beides gut aus, drücke auf der Token-Seite auf **Refresh** und füge den neuen Token ein, wie es zurgs Meldung sagt. |
 | `ip_not_allowed`, code 22. In zurg: `RD refused link generation from this IP (code=22, ip_not_allowed)` | Nicht der Token. Real-Debrid erstellt keine Download-Links für Server- und VPS-Adressen. Starte es von einem Heimanschluss aus oder kaufe Remote Traffic bei Real-Debrid. |
 | `service_unavailable`, code 25 | Real-Debrid selbst hat Probleme. Auf deiner Seite gibt es nichts zu ändern. Schau bei [Is Real-Debrid down or just me?](https://debridmediamanager.com/is-real-debrid-down-or-just-me) nach und probiere es später noch einmal. |
-| **403-Forbidden** on real-debrid.com/apitoken | Du bist bei Real-Debrid nicht angemeldet. Melde dich an und öffne die Seite erneut. |
+| **403-Forbidden** auf real-debrid.com/apitoken | Du bist bei Real-Debrid nicht angemeldet. Melde dich an und öffne die Seite erneut. |
 
 Jeder Code steht unten in [Real-Debrids API-Doku](https://api.real-debrid.com/).
 

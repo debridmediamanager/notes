@@ -17,9 +17,9 @@ zurg показывает всё, что есть в вашем аккаунте
 
 | Ваш компьютер | Установка через | Ваша библиотека появится здесь |
 |---|---|---|
-| Windows | [zurg on Windows](../zurg/setup/windows.md) | `Z:\movies` и `Z:\shows` |
-| Linux | [zurg on Linux](../zurg/setup/linux.md) | `/mnt/zurg/movies` и `/mnt/zurg/shows` |
-| Mac | [zurg on macOS](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` и `/Volumes/Zurg/shows` |
+| Windows | [zurg в Windows](../zurg/setup/windows.md) | `Z:\movies` и `Z:\shows` |
+| Linux | [zurg в Linux](../zurg/setup/linux.md) | `/mnt/zurg/movies` и `/mnt/zurg/shows` |
+| Mac | [zurg в macOS](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` и `/Volumes/Zurg/shows` |
 | Linux с Docker | [Один файл Docker Compose](../zurg/guides/docker-compose.md), который запускает Plex Media Server вместе с zurg | `/zurg_mnt/zurg/movies` и `/zurg_mnt/zurg/shows` |
 
 Установщик заканчивается командой `zurg doctor`, которая выводит список строк `PASS`.
@@ -28,7 +28,7 @@ zurg показывает всё, что есть в вашем аккаунте
 
 Откройте папку или диск zurg. Вы должны увидеть `movies`, `shows`, `__all__`, `__downloads__`, `__unplayable__` и `version.txt`.
 
-При первом запуске zurg читает всю вашу библиотеку Real-Debrid. Пока это не закончится, папки останутся пустыми. Чтобы проверить, откройте `http://localhost:9999/ready` в браузере: когда библиотека загрузится, там появится `ready`.
+При первом запуске zurg читает весь ваш аккаунт Real-Debrid. Пока это не закончится, папки останутся пустыми. Чтобы проверить, откройте `http://localhost:9999/ready` в браузере: когда библиотека загрузится, там появится `ready`.
 
 ## 3. Добавьте папки в Plex {#3-add-the-folders-in-plex}
 
@@ -58,9 +58,9 @@ Plex не замечает, когда в вашем аккаунте Real-Debri
 | В Docker библиотеки Plex пустеют после перезапуска zurg, а `docker exec plex ls /zurg_mnt/zurg` выдаёт `Transport endpoint is not connected` | Передайте контейнеру Plex папку zurg с опцией `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [В одном файле Docker Compose](../zurg/guides/docker-compose.md) это уже есть. |
 | Новые файлы появляются в папках zurg, но не в Plex | Выполните шаг 4. До этого нажмите **Scan Library Files** в библиотеке Plex. |
 | zurg выдаёт `bad_token` | Токен Real-Debrid неверный или обрезан. [Ваш API-токен Real-Debrid](real-debrid-api-token.md#when-something-is-wrong) описывает, как это исправить. |
-| Диск заполняется | zurg хранит копию того, что вы смотрите, до 256G по умолчанию. Ограничить это можно, как показано в разделе [Держим кэш маленьким](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) или [Диск, который использует mount](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
+| Диск заполняется | zurg хранит копию того, что вы смотрите, до 256G по умолчанию. Ограничить это можно, как показано в разделе [Как уменьшить кеш](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) или [Сколько диска занимает монтирование](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
 
-Всё ещё не получается? Спросите на форуме **zurg-support** в [Discord](https://discord.com/invite/7u4YjMThXP). В [Получение помощи](remote-help.md) написано, что приложить к вопросу.
+Всё ещё не получается? Спросите на форуме **zurg-support** в [Discord](https://discord.com/invite/7u4YjMThXP). В разделе [Как получить помощь](remote-help.md) написано, что приложить к вопросу.
 
 ## Вопросы {#questions}
 
@@ -74,8 +74,12 @@ Plex не замечает, когда в вашем аккаунте Real-Debri
 
 ### Можно ли обойтись без Plex Media Server? {#can-i-skip-plex-media-server}
 
-Да, с rex. [rex с zurg](../rex/with-zurg.md) показывает вашу библиотеку zurg в приложениях Plex, без Plex Media Server и без монтирования. Можно и то, и другое: [One Docker Compose file](../zurg/guides/docker-compose.md) запускает zurg, Plex Media Server и rex на одной машине.
+Да, с rex. [rex с zurg](../rex/with-zurg.md) показывает вашу библиотеку zurg в приложениях Plex, без Plex Media Server и без монтирования. Можно и то, и другое: [Один файл Docker Compose](../zurg/guides/docker-compose.md) запускает zurg, Plex Media Server и rex на одной машине.
 
 ### Работает ли это и с TorBox или Usenet? {#does-it-work-with-torbox-or-usenet-too}
 
-Да. Установщик zurg также предлагает TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud и Usenet и складывает их все в одни и те же папки `movies` и `shows`. На странице [Провайдеры](../zurg/providers/index.md) есть отдельная страница для каждого из них.
+Да. Установщик zurg также предлагает TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud и Usenet и складывает все их в одни и те же папки `movies` и `shows`. На странице [Провайдеры](../zurg/providers/index.md) есть отдельная страница для каждого. Про Usenet см. [Stream Usenet in Plex](../zurg/guides/usenet-plex.md).
+
+### Есть ли бесплатный способ? {#is-there-a-free-way}
+
+Да, для Real-Debrid. Публичная сборка zurg бесплатна и [монтирует Real-Debrid как диск](../zurg/guides/mount-real-debrid.md), который Plex читает точно так же.

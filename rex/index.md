@@ -7,6 +7,7 @@
 - [rex with your own app](any-source.md) sets up a source that serves files over HTTP and speaks rex's feed API
 - [rex with your Stremio addons](stremio.md) fills rex with rex-stremio. It is free and needs no sponsorship
 - [rex with zurg](with-zurg.md) fills rex from a debrid account or Usenet through zurg
+- [Debrid library in Plex on your TV](debrid-plex-tv.md) answers how rex shows a debrid library in every Plex app with no Plex server holding the files
 - [Live TV with rex](live-tv.md) adds live channels and a guide through rex-live-sports
 - [Music with rex](music.md) adds a music library for Plexamp and supported Plex apps
 - [Move from Plex to rex](from-plex.md) runs rex beside or instead of Plex

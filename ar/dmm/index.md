@@ -56,20 +56,21 @@ DMM مشروع مفتوح المصدر، وليس جزءًا من Real-Debrid أ
 ## إلى أين تذهب بعد ذلك {#where-to-go-next}
 
 - [DMM في Stremio](stremio.md): شاهد ما تجده في Stremio عبر إضافة DMM Cast.
-- [قوائم الهاش](hashlists.md): أضف مكتبة مشتركة كاملة إلى مكتبتك، أو شارك مكتبتك الخاصة.
+- [قوائم الهاشات](hashlists.md): أضف مكتبة مشتركة كاملة إلى مكتبتك، أو شارك مكتبتك الخاصة.
 - [TorBox في DMM](torbox.md): ما الذي تفعله كل خطة من خطط TorBox في DMM، وإرسال إصدارات Usenet إلى TorBox Pro.
-- ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md): ما يعنيه تلك الشاشة في Stremio وكيف يعرض DMM ما هو مخزّن مؤقتًا.
+- [المفهرس لـ Sonarr وRadarr](sonarr-radarr-indexer.md): خلاصات Torznab وNewznab من DMM، مع zurg كعميل تنزيل.
+- ["الtorrent يُنزَّل إلى debrid"](../guides/torrent-being-downloaded-to-debrid.md): ماذا تعني تلك الشاشة في Stremio، وكيف يعرض DMM ما هو مخزَّن مسبقًا.
 - [أزرار DMM في Safari](safari.md): تضيف إضافة المتصفح زر DMM إلى IMDb وTrakt ومواقع الأفلام والمسلسلات الأخرى.
 
-كما يخدم DMM المشاريع الأخرى:
+يخدم DMM أيضًا المشاريع الأخرى:
 
-- **zurg** يسأل DMM عن الفيلم أو الحلقة التي يمثلها كل ملف. يحصل الراعي على مفتاح API الخاص بـ DMM من [gatekeeper](https://gatekeeper.debridmediamanager.com/). بدونه يعتمد zurg على أسماء الملفات وتتطابق عناوين أقل. يشرح [rex مع zurg](../rex/with-zurg.md#why-dmm-places-the-files) الفرق.
-- **Sonarr Radarr وProwlarr** يمكنها البحث في DMM كفهرس تورنت Torznab أو فهرس Usenet من نوع Newznab. كلاهما يحتاج إلى رعاية نشطة ومفتاح API الخاص بـ DMM. قم بإعدادهما في صفحتي [Torznab](https://debridmediamanager.com/torznab) و[Newznab](https://debridmediamanager.com/newznab).
-- **قائمة المطلوبات الخاصة بك**: اضغط **Want** أو تابع قائمة Trakt أو MDBList أو TMDB أو Simkl. يجلب zurg القائمة والحلقات الجديدة فور عرضها. تتطلب الرعاية. انظر [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md).
-- **Seerr Overseerr وJellyseerr** يمكنها استخدام DMM على أنه Radarr وSonarr. تصل الطلبات حينها إلى قائمة المطلوبات الخاصة بك ليجلبها zurg. تتطلب الرعاية. انظر [Seerr عبر DMM](seerr.md).
-- **rex-direct** يمنح rex المُطالَب به عنوانًا وشهادة خاصة به. انظر [rex-direct](../rex/any-source.md#rex-direct).
+- **zurg** يسأل DMM عن الفيلم أو الحلقة التي يمثلها كل ملف. يحصل الراعي على مفتاح DMM API من [gatekeeper](https://gatekeeper.debridmediamanager.com/). بدونه يعتمد zurg على أسماء الملفات، فتتطابق عناوين أقل. يشرح [rex مع zurg](../rex/with-zurg.md#why-dmm-places-the-files) الفرق.
+- **Sonarr Radarr وProwlarr** يمكنها البحث في DMM كمفهرس torrent من نوع Torznab أو مفهرس Usenet من نوع Newznab. يحتاج الاثنان إلى رعاية نشطة ومفتاح DMM API. اضبطهما في صفحتي [Torznab](https://debridmediamanager.com/torznab) و[Newznab](https://debridmediamanager.com/newznab). يشرح [المفهرس لـ Sonarr وRadarr](sonarr-radarr-indexer.md) الخطوات.
+- **قائمة مطلوباتك**: اضغط **Want** أو تابع قائمة من Trakt أو MDBList أو TMDB أو Simkl. يجلب zurg القائمة والحلقات الجديدة عند عرضها. الرعاية مطلوبة. راجع [قائمة مطلوبات DMM](../zurg/guides/dmm-wanted.md).
+- **Seerr وOverseerr وJellyseerr** يمكنها استخدام DMM كـ Radarr وSonarr. عندها تصل الطلبات إلى قائمة مطلوباتك ليجلبها zurg. الرعاية مطلوبة. راجع [Seerr عبر DMM](seerr.md).
+- **rex-direct** يمنح rex المُطالَب به عنوانه وشهادته الخاصة. راجع [rex-direct](../rex/any-source.md#rex-direct).
 
-كل ما تفتحه الرعاية، وأين يُعدّ كل شيء، موجود في [ما تمنحك الرعاية](../guides/sponsorship.md).
+كل ما تفتحه الرعاية وأين يُضبط كل شيء موجود في [ما تمنحك الرعاية](../guides/sponsorship.md).
 
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 

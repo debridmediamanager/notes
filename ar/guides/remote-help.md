@@ -51,7 +51,7 @@ ssh you@your-server
 
 **Synology** يكون SSH متوقفاً افتراضياً. فعّله من Control Panel > Terminal & SNMP > Enable SSH service. ثم سجّل الدخول بحساب مسؤول. استخدم عنوان NAS من جهاز الراوتر أو من Synology Assistant.
 
-إذا ظهرت في الخطوة 2 الرسالة `cannot create directory` على Synology، فشغّل Control Panel > User & Group > Advanced > Enable user home service ثم أعد التشغيل.
+إذا ظهرت في الخطوة 2 الرسالة `cannot create directory` على Synology، فشغّل Control Panel > User & Group > Advanced > Enable user home service ثم شغّل الأمر مرة أخرى.
 
 **Unraid** فيه طرفية داخل صفحته على الويب. انقر على الأيقونة `>_` في أعلى اليمين.
 

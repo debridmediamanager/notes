@@ -32,11 +32,11 @@
 
 ## كيف يعمل zurg مع Usenet {#how-zurg-plays-it}
 
-1. يصل ملف NZB إلى مجلد `nzbs/` في zurg. أنت تضعه هناك، أو يضعه Sonarr أو Radarr أو zurg نفسه.
-2. خلال ثانية أو ثانيتين يقرأ zurg الملف ويُدرج الإصدار في مكتبته، باسم ملف NZB نفسه.
-3. تضغط play في Plex أو Jellyfin أو rex. يجلب zurg الأجزاء الخاصة بذلك الموضع من مزوّدك ويسلّمها للمشغّل. إذا قفزت إلى موضع لاحق، يجلب الأجزاء من هناك.
+1. ملف NZB يصل إلى مجلد `nzbs/` الخاص بـ zurg. أنت تضعه هناك، أو يضعه Sonarr أو Radarr أو zurg نفسه.
+2. خلال ثانية أو ثانيتين يقرأه zurg ويدرج الإصدار في مكتبته، باسم مطابق لملف NZB.
+3. تضغط على تشغيل في Plex أو Jellyfin أو rex. يجلب zurg الأجزاء الخاصة بذلك المقطع من مزوّدك ويسلّمها لك. إذا قفزت إلى الأمام، يبدأ الجلب من النقطة الجديدة.
 
-لا ينتظر شيء اكتمال تحميل. لإعداد الأمر خطوة بخطوة، اتبع [Usenet مع zurg](../zurg/guides/usenet.md). إعدادات المزوّد وتفاصيل Docker موجودة في [Usenet provider](../zurg/providers/usenet.md).
+لا شيء ينتظر اكتمال التنزيل. للحصول على خطوات Plex بالتفصيل، اتبع [Stream Usenet in Plex](../zurg/guides/usenet-plex.md). كل الإعدادات موجودة في [Usenet مع zurg](../zurg/guides/usenet.md). إعدادات المزوّد وتفاصيل Docker موجودة في [Usenet provider](../zurg/providers/usenet.md).
 
 ## أين يأتي DMM في الصورة {#where-dmm-fits}
 

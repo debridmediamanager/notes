@@ -5,31 +5,40 @@
 ## عام {#general}
 
 - [اختر إعدادك](choose-your-setup.md): خرائط المسارات ومتى تستخدم DMM وzurg وrex وKodi وStremio وNuvio أو إضافات Jellyfin/Emby
-- [ما الذي يفعله كل جزء](glossary.md): سطر واحد لكل جزء من أجزاء DMM وzurg وrex، والكلمات الواردة في الأدلة
-- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): ماذا تعني تلك الشاشة الخضراء في Stremio وما الذي ينبغي فعله
-- [رمز API الخاص بك في Real-Debrid](real-debrid-api-token.md): أين تحصل عليه، وأين يستخدمه DMM وzurg، وماذا تعني `bad_token` والأخطاء الأخرى
-- [Usenet للمبتدئين](usenet-for-beginners.md): المزوّد والفهرس وNZB، وما تحتاج إلى شرائه، وكيف يتناسب zurg وDMM معه
-- [مكتبة Real-Debrid في Plex](real-debrid-plex.md): مجلدا `movies` و`shows` الخاصان بـzurg في Plex Media Server، حسب كل نظام، والمشكلات الشائعة
-- [طلب المساعدة](remote-help.md) في zurg وrex: أين تسأل، وما الذي تضمّنه، والمساعدة عن بُعد للرعاة
-- [ما الذي تمنحه الرعاية](sponsorship.md): كل ميزة وأين تُعدّ، أو كيف تكسب ميزات DMM عبر لوحة الطلبات
+- [وظيفة كل جزء](glossary.md): سطر واحد لكل جزء من أجزاء DMM وzurg وrex والكلمات الواردة في الأدلة
+- ["التورنت يُنزَّل إلى debrid"](torrent-being-downloaded-to-debrid.md): ما يعنيه تلك الشاشة الخضراء في Stremio وما الذي يجب فعله
+- [رمز API الخاص بـ Real-Debrid](real-debrid-api-token.md): أين تحصل عليه، وأين يأخذه DMM وzurg، وما يعنيه `bad_token` والأخطاء الأخرى
+- [Usenet للمبتدئين](usenet-for-beginners.md): المزوّد والفهرس وNZB، وما الذي عليك شراؤه، وكيف يتناسب zurg وDMM معًا
+- [مكتبة Real-Debrid في Plex](real-debrid-plex.md): مجلدا `movies` و`shows` الخاصان بzurg في Plex Media Server، لكل نظام، والمشكلات الشائعة
+- [تركيب Real-Debrid كقرص](../zurg/guides/mount-real-debrid.md): مجاني مع النسخة العامة من zurg، على Linux وWindows وDocker
+- [TorBox مع Jellyfin](../zurg/guides/torbox-jellyfin.md): مجلد zurg أو إضافة TB zurg
+- [بث Usenet في Plex](../zurg/guides/usenet-plex.md): يقرأ zurg كل إصدار من مزوّدك بينما يشغّله Plex
+- [مكتبة debrid في Plex على التلفاز](../rex/debrid-plex-tv.md): باستخدام rex، دون وجود خادم Plex يحتفظ بالملفات
+- [فهرس لـ Sonarr وRadarr](../dmm/sonarr-radarr-indexer.md): خلاصات Torznab وNewznab من DMM مع zurg كعميل تنزيل
+- [الحصول على المساعدة](remote-help.md) في zurg وrex: أين تسأل، وما الذي تُدرجه، والمساعدة عن بُعد للرعاة
+- [ما تمنحه الرعاية](sponsorship.md): كل ميزة وأين تُعدّها، أو كيف تكسب ميزات DMM من لوحة الطلبات
 
 ## DMM
 
-- [ما هو DMM وكيفية استخدامه](../dmm/index.md): تسجيل الدخول، البحث، الأزرار الموجودة على الإصدار ومكتبتك
-- [DMM في Stremio](../dmm/stremio.md): المشاهدة في Stremio عبر إضافة DMM Cast، وما يجب فعله عند حدوث مشكلة
+- [ما هو DMM وكيفية استخدامه](../dmm/index.md): تسجيل الدخول، والبحث، والأزرار الموجودة على الإصدار، ومكتبتك
+- [DMM في Stremio](../dmm/stremio.md): المشاهدة في Stremio عبر الإضافة DMM Cast، وما يجب فعله عند حدوث مشكلة
 - [قوائم الهاش](../dmm/hashlists.md): البحث عن القوائم المشتركة، وإضافتها إلى مكتبة debrid الخاصة بك، ومشاركة قائمتك
 - [TorBox في DMM](../dmm/torbox.md): تسجيل الدخول، وما الذي تقدمه كل خطة، وInstant TB، وCast، وإرسال إصدارات Usenet إلى TorBox Pro
-- [أزرار DMM في Safari](../dmm/safari.md): إضافة المتصفح كسكربت مستخدم (userscript) على Mac وiPhone وiPad
+- [أزرار DMM في Safari](../dmm/safari.md): إضافة المتصفح كسكريبت مستخدم على Mac وiPhone وiPad
 - [Seerr عبر DMM](../dmm/seerr.md)
+- [الفهرس لـ Sonarr وRadarr](../dmm/sonarr-radarr-indexer.md): خلاصات Torznab وNewznab الخاصة بـ DMM
 - [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md): يجلب zurg ما تضغط عليه **Want**
 
 ## zurg
 
+- [تركيب Real-Debrid كقرص](../zurg/guides/mount-real-debrid.md)
+- [TorBox مع Jellyfin](../zurg/guides/torbox-jellyfin.md)
+- [بث Usenet في Plex](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
-- [Sonarr و Radarr مع Usenet](../zurg/guides/sonarr-radarr.md)
-- [Sonarr و Radarr مع التورنت](../zurg/guides/sonarr-radarr-torrents.md)
-- [القوائم في Sonarr و Radarr](../zurg/guides/import-lists.md)
-- [عمليات البحث في zurg لـ Sonarr و Radarr](../zurg/guides/sonarr-radarr-fetch.md)
+- [Sonarr وRadarr مع Usenet](../zurg/guides/sonarr-radarr.md)
+- [Sonarr وRadarr مع التورنت](../zurg/guides/sonarr-radarr-torrents.md)
+- [القوائم في Sonarr وRadarr](../zurg/guides/import-lists.md)
+- [zurg يبحث لـ Sonarr وRadarr](../zurg/guides/sonarr-radarr-fetch.md)
 - [الترجمات مع Bazarr](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_السحر\_\_](../zurg/guides/magic.md)
@@ -38,8 +47,8 @@
 - [ملف Docker Compose واحد](../zurg/guides/docker-compose.md): zurg وPlex Media Server وrex على جهاز Linux واحد
 - [Jellyfin](../zurg/guides/jellyfin.md)
 - [إضافة Stremio](../zurg/guides/stremio.md)
-- [قائمة المشاهدة و Seerr](../zurg/guides/acquisition.md)
-- [قائمة مشاهدة Plex](../zurg/guides/plex-watchlist.md)
+- [قائمة المشاهدة وSeerr](../zurg/guides/acquisition.md)
+- [قائمة المشاهدة في Plex](../zurg/guides/plex-watchlist.md)
 - [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md)
 - [المكتبات المحلية](../zurg/guides/local-libraries.md)
 - [Android وGoogle TV](../zurg/guides/android.md)
@@ -47,20 +56,21 @@
 
 ## rex
 
-- [أسئلة حول rex](../rex/faq.md): قبل ما تثبّت
+- [أسئلة حول rex](../rex/faq.md): قبل أن تثبّت
 - [rex مع تطبيقك الخاص](../rex/any-source.md)
 - [rex مع إضافات Stremio الخاصة بك](../rex/stremio.md)
 - [rex مع zurg](../rex/with-zurg.md)
-- [rex على Android](../rex/android.md): مجاني. للداعمين، [zurg+rex](../zurg/guides/android.md)، خادم Plex على هاتفك، يربط كمان مكتبتك من debrid وUsenet بـ rex
-- [التلفزيون المباشر مع rex](../rex/live-tv.md)
+- [مكتبة Debrid في Plex على التلفاز](../rex/debrid-plex-tv.md): rex من دون خادم Plex يحتفظ بالملفات
+- [rex لنظام Android](../rex/android.md): مجاني. للرعاة، [zurg+rex](../zurg/guides/android.md)، وهو خادم Plex على هاتفك، يربط أيضاً مكتبة debrid ومكتبة Usenet الخاصة بك بـ rex
+- [التلفاز المباشر مع rex](../rex/live-tv.md)
 - [الموسيقى مع rex](../rex/music.md)
 - [الانتقال من Plex إلى rex](../rex/from-plex.md)
 - [شارك rex مع العائلة والأصدقاء](../rex/sharing.md)
 - [بناء إضافات rex](../rex/addons.md)
-  - [درس: إضافة الفيديوهات المنزلية](../rex/addon-home-videos.md)
-  - [درس: إضافة الموسيقى](../rex/addon-music.md)
-  - [درس: إضافة IPTV](../rex/addon-iptv.md)
+  - [درس تعليمي: إضافة الفيديوهات المنزلية](../rex/addon-home-videos.md)
+  - [درس تعليمي: إضافة الموسيقى](../rex/addon-music.md)
+  - [درس تعليمي: إضافة IPTV](../rex/addon-iptv.md)
   - [المزيد من إضافتك](../rex/addon-more.md)
-- [أحضر سجل مشاهدتك](../rex/import-watched.md)
+- [إحضار سجل المشاهدة الخاص بك](../rex/import-watched.md)
 - [Kometa مع rex](../rex/kometa.md)
-- [التطبيقات تنزّل من مزوّدك](../rex/direct-download.md)
+- [التطبيقات تنزّل من مزودك](../rex/direct-download.md)

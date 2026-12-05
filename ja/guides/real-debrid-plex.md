@@ -78,4 +78,8 @@ Plexは、Real-Debridアカウントに新しいものが追加されても気�
 
 ### TorBoxやUsenetでも使えますか？ {#does-it-work-with-torbox-or-usenet-too}
 
-はい。zurgのインストーラーでは、TorBox、AllDebrid、Premiumize、Debrid-Link、Offcloud、Usenetも選べて、どれも同じ`movies`と`shows`フォルダーにまとめられます。[プロバイダー](../zurg/providers/index.md)には各プロバイダーのページがあります。
+はい。zurg のインストーラーでは、TorBox、AllDebrid、Premiumize、Debrid-Link、Offcloud、Usenet も選べて、それらすべてを同じ `movies` と `shows` フォルダーにまとめます。[プロバイダー](../zurg/providers/index.md) に各サービスのページがあります。Usenet については [Stream Usenet in Plex](../zurg/guides/usenet-plex.md) を参照してください。
+
+### 無料で使える方法はありますか？ {#is-there-a-free-way}
+
+はい、Real-Debrid の場合は使えます。zurg の公開ビルドは無料で、[Real-Debrid をドライブとしてマウントし](../zurg/guides/mount-real-debrid.md)、Plex が同じように読み込めるようにしてくれます。

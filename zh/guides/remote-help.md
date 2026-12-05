@@ -30,7 +30,7 @@
 
 本页介绍如何通过 `upterm.debridmediamanager.com` 使用 [upterm](https://github.com/owenthereal/upterm) 进行设置。它适用于 Linux、macOS 和 Windows。
 
-你不需要账户密码，也不需要修改路由器，更不需要事先安装任何东西。这些命令会下载并启动 upterm。请在同一个终端里逐条查看每条命令。输入 `exit` 即可结束会话。
+你不需要账户、密码，也不需要修改路由器，更不需要事先安装任何东西。这些命令会下载并启动 upterm。请在同一个终端里逐条查看每条命令。输入 `exit` 即可结束会话。
 
 ### 1. 选择机器 {#1-pick-the-machine}
 

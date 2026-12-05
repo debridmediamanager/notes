@@ -32,11 +32,11 @@ Usenet 上のリリースは、何千もの小さな断片として投稿され�
 
 ## zurgの仕組み {#how-zurg-plays-it}
 
-1. NZB が zurg の `nzbs/` フォルダに置かれます。これはあなたが置くこともあれば、Sonarr、Radarr、または zurg 自身が置くこともあります。
-2. 1〜2秒以内に zurg がそれを読み込み、NZB にちなんだ名前でライブラリにリリースを表示します。
-3. Plex、Jellyfin、または rex で再生を押します。zurg はその位置に該当する部分をプロバイダーから取得して渡します。途中へ飛ばすと、そこから取得し直します。
+1. NZB は zurg の `nzbs/` フォルダに置かれます。これはあなたが置くこともあれば、Sonarr、Radarr、zurg 自身が置くこともあります。
+2. 1〜2 秒ほどで zurg がそれを読み取り、NZB にちなんだ名前でリリースをライブラリに並べます。
+3. Plex、Jellyfin、rex で再生を押します。zurg はその位置の部分を、あなたのプロバイダーから取得して渡します。途中から再生すると、その位置から取得し直します。
 
-ダウンロードが終わるのを待つ必要はありません。手順を追って設定するには、[Usenet と zurg](../zurg/guides/usenet.md) に従ってください。プロバイダーの設定と Docker の詳細は [Usenet provider](../zurg/providers/usenet.md) にあります。
+ダウンロードの完了を待つ必要はありません。Plex での手順を順に知りたい場合は、[Stream Usenet in Plex](../zurg/guides/usenet-plex.md) に従ってください。すべての設定は [Usenet と zurg](../zurg/guides/usenet.md) にあります。プロバイダーの設定と Docker の詳細は [Usenet provider](../zurg/providers/usenet.md) にあります。
 
 ## DMMの役割 {#where-dmm-fits}
 

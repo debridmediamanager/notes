@@ -1,6 +1,6 @@
 # O que um patrocínio te dá {#what-a-sponsorship-gives-you}
 
-DMM é gratuito. Os apoios pagam pela hospedagem e mantêm o zurg e o rex funcionando. Esta página lista todos os benefícios e onde configurá-los.
+DMM é gratuito. Os apoios pagam pela hospedagem e mantêm o zurg e o rex avançando. Esta página lista todos os benefícios e onde configurá-los.
 
 Apoie pelo [gatekeeper](https://gatekeeper.debridmediamanager.com/). Entre lá para ver sua chave de API do DMM. **Open DMM with this key** vincula a chave nesse navegador. Adicione a mesma chave nos outros serviços que pedirem. Mantenha-a em segredo, porque ela funciona como uma senha.
 
@@ -13,7 +13,7 @@ Os benefícios acompanham o apoio. Quando ele acaba, o DMM deixa de oferecê-los
 | Builds noturnos com todos os provedores e Usenet, mais a imagem Docker | [configuração do zurg](../zurg/setup/index.md) depois que você aceitar o convite do GitHub |
 | O app Android do zurg+rex, um servidor Plex no seu celular | [guia do Android](../zurg/guides/android.md) depois que você aceitar o convite do GitHub |
 | O código-fonte completo do zurg | O repositório privado no GitHub |
-| Todo lançamento com nome de rex e Plex | `dmm_api_key` na [configuração do zurg](../zurg/reference/config.md) |
+| Todo lançamento nomeado para o rex e o Plex | `dmm_api_key` na [configuração do zurg](../zurg/reference/config.md) |
 | Detalhes de mídia do DMM sem ler o arquivo antes, e verificações de idioma antes de um lançamento ser adicionado | Nada além de `dmm_api_key` |
 | As pastas `__magic__` organizadas automaticamente quando ativadas | [\_\_magic\_\_](../zurg/guides/magic.md) |
 | Sua lista de desejados do DMM buscada pelo zurg | [lista de desejados do DMM](../zurg/guides/dmm-wanted.md) |

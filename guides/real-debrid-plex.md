@@ -78,4 +78,8 @@ Yes, with rex. [rex with zurg](../rex/with-zurg.md) shows your zurg library in t
 
 ### Does it work with TorBox or Usenet too?
 
-Yes. zurg's installer also offers TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud and Usenet, and puts them all in the same `movies` and `shows` folders. [Providers](../zurg/providers/index.md) has a page for each.
+Yes. zurg's installer also offers TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud and Usenet, and puts them all in the same `movies` and `shows` folders. [Providers](../zurg/providers/index.md) has a page for each. For Usenet see [Stream Usenet in Plex](../zurg/guides/usenet-plex.md).
+
+### Is there a free way?
+
+Yes, for Real-Debrid. zurg's public build is free and [mounts Real-Debrid as a drive](../zurg/guides/mount-real-debrid.md) that Plex reads the same way.

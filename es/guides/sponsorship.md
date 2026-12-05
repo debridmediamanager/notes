@@ -13,11 +13,11 @@ Las ventajas siguen al patrocinio. Cuando termina, DMM las deja de dar en la sig
 | Compilaciones nocturnas con todos los proveedores y Usenet, además de la imagen de Docker | [configuración de zurg](../zurg/setup/index.md) después de aceptar la invitación de GitHub |
 | La app de zurg+rex para Android, un servidor de Plex en tu teléfono | [guía de Android](../zurg/guides/android.md) después de aceptar la invitación de GitHub |
 | El código fuente completo de zurg | El repositorio privado en GitHub |
-| Cada versión con nombre de rex y Plex | `dmm_api_key` en la [configuración de zurg](../zurg/reference/config.md) |
+| Cada versión nombrada para que rex y Plex la reconozcan | `dmm_api_key` en la [configuración de zurg](../zurg/reference/config.md) |
 | Detalles de medios de DMM sin leer antes el archivo y comprobaciones de idioma antes de añadir una versión | Nada más allá de `dmm_api_key` |
-| Las carpetas `__magic__` ordenadas por ti cuando está activado | [\_\_magic\_\_](../zurg/guides/magic.md) |
+| Las carpetas `__magic__` ordenadas automáticamente para ti cuando está activado | [\_\_magic\_\_](../zurg/guides/magic.md) |
 | Tu lista de deseados de DMM que zurg descarga | [lista de deseados de DMM](../zurg/guides/dmm-wanted.md) |
-| Los indexadores de Usenet y torrent de DMM que se buscan cuando no tienes ninguno propio | `dmm_api_key` más un proveedor de Usenet o una cuenta de debrid que pueda añadir torrents |
+| Búsqueda en los indexadores de Usenet y torrent de DMM cuando no tienes ninguno propio | `dmm_api_key` más un proveedor de Usenet o una cuenta de debrid que pueda añadir torrents |
 | Versiones elegidas según el idioma original de cada título | `original` en [idiomas de audio y subtítulos](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
 | Una película deseada que ningún indexador tiene, transmitida desde su subida oficial a YouTube | [Transmitir una película desde YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 

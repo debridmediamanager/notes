@@ -1,7 +1,10 @@
 # Guides
 
-Bibliothèque de travail : Usenet, les arrs, `__magic__` et les serveurs multimédias. rex a [sa propre section](../../rex/index.md).
+Travailler avec la bibliothèque : Usenet, les arrs, `__magic__` et les serveurs multimédias. rex a [sa propre section](../../rex/index.md).
 
+- [Monter Real-Debrid comme un lecteur](mount-real-debrid.md) : gratuit avec la version publique de zurg
+- [TorBox avec Jellyfin](torbox-jellyfin.md) : le dossier de zurg ou le plugin TB zurg
+- [Streamer Usenet dans Plex](usenet-plex.md) : pas de client de téléchargement, rien n'est téléchargé au préalable
 - [Usenet](usenet.md)
 - [Sonarr & Radarr pour Usenet](sonarr-radarr.md)
 - [Sonarr & Radarr pour les torrents](sonarr-radarr-torrents.md)
@@ -15,10 +18,10 @@ Bibliothèque de travail : Usenet, les arrs, `__magic__` et les serveurs multim�
 - [Un seul fichier Docker Compose pour zurg, Plex et rex](docker-compose.md)
 - [Jellyfin](jellyfin.md)
 - [L'addon Stremio](stremio.md)
-- [Liste de suivi et Seerr](acquisition.md)
-- [Liste de suivi Plex](plex-watchlist.md)
+- [Watchlist et Seerr](acquisition.md)
+- [Watchlist Plex](plex-watchlist.md)
 - [Liste de souhaits DMM](dmm-wanted.md)
 - [Bibliothèques locales](local-libraries.md)
 - [Android et Google TV](android.md)
 
-Connecter zurg à un compte se fait dans la section [Fournisseurs](../providers/index.md), avec une page par service. Mettre zurg lui-même en route se fait dans la section [Configuration](../setup/index.md), avec une page pour [Linux](../setup/linux.md), [macOS](../setup/macos.md), [Windows](../setup/windows.md) et [Docker](../setup/docker.md) sous Linux. La page Windows est un pas-à-pas complet partant de zéro pour l'installation du binaire, RealDebrid avec l'endpoint qBittorrent en premier, puis Usenet avec SABnzbd.
+Connecter zurg à un compte, c'est la section [Fournisseurs](../providers/index.md), avec une page par service. Faire tourner zurg lui-même, c'est la section [Installation](../setup/index.md), avec une page pour [Linux](../setup/linux.md), [macOS](../setup/macos.md), [Windows](../setup/windows.md) et [Docker](../setup/docker.md) sur Linux. La page Windows est un guide pas à pas, depuis zéro, de l'installation du binaire : RealDebrid avec l'endpoint qBittorrent d'abord, puis Usenet avec SABnzbd.

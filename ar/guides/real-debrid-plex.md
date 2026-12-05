@@ -13,13 +13,13 @@ zurg يعرض كل ما في حسابك على Real-Debrid كمجلدات على
 
 ## 1. تثبيت zurg {#1-install-zurg}
 
-الكل صفحة إعداد تبدأ بمثبّت من سطر واحد. عندما تظهر الرسالة `Choose one or more providers in priority order:`، اكتب `1` لـ Real-Debrid، ثم الصق الرمز المميز (token) الخاص بك.
+كل صفحة إعداد تبدأ بمثبّت من سطر واحد. عندما تظهر الرسالة `Choose one or more providers in priority order:`، اكتب `1` لـ Real-Debrid، ثم الصق الرمز المميز (token) الخاص بك.
 
 | جهازك | التثبيت باستخدام | تظهر مكتبتك في |
 |---|---|---|
-| Windows | [zurg on Windows](../zurg/setup/windows.md) | `Z:\movies` و `Z:\shows` |
-| Linux | [zurg on Linux](../zurg/setup/linux.md) | `/mnt/zurg/movies` و `/mnt/zurg/shows` |
-| Mac | [zurg on macOS](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` و `/Volumes/Zurg/shows` |
+| Windows | [zurg على Windows](../zurg/setup/windows.md) | `Z:\movies` و `Z:\shows` |
+| Linux | [zurg على Linux](../zurg/setup/linux.md) | `/mnt/zurg/movies` و `/mnt/zurg/shows` |
+| Mac | [zurg على macOS](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` و `/Volumes/Zurg/shows` |
 | Linux مع Docker | [ملف Docker Compose واحد](../zurg/guides/docker-compose.md)، الذي يشغّل Plex Media Server جنبًا إلى جنب مع zurg | `/zurg_mnt/zurg/movies` و `/zurg_mnt/zurg/shows` |
 
 ينتهي المثبّت بتشغيل `zurg doctor`، وهو قائمة من أسطر `PASS`.
@@ -58,7 +58,7 @@ zurg يعرض كل ما في حسابك على Real-Debrid كمجلدات على
 | في Docker، تصبح مكتبات Plex فارغة بعد إعادة تشغيل zurg، والأمر `docker exec plex ls /zurg_mnt/zurg` يقول `Transport endpoint is not connected` | امنح حاوية Plex مجلد zurg باستخدام `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. يحتوي [ملف Docker Compose واحد](../zurg/guides/docker-compose.md) على هذا الإعداد. |
 | تظهر أشياء جديدة في مجلدات zurg لكنها لا تظهر في Plex | نفّذ الخطوة 4. إلى أن تفعل ذلك، اضغط **Scan Library Files** على المكتبة في Plex. |
 | zurg يقول `bad_token` | رمز Real-Debrid خاطئ أو مقطوع. يحتوي [رمز Real-Debrid API الخاص بك](real-debrid-api-token.md#when-something-is-wrong) على الحل. |
-| يمتلئ القرص لديك | يحتفظ zurg بنسخة مما تشغّله، حتى 256G افتراضياً. حدّد هذا الحجم كما يوضح [الحفاظ على صغر الذاكرة المؤقتة](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) أو [القرص الذي يستخدمه الـ mount](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
+| يمتلئ القرص لديك | يحتفظ zurg بنسخة مما تشغّله، حتى 256G افتراضياً. حدّد هذا الحجم كما يوضح [الحفاظ على صغر الذاكرة المؤقتة](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) أو [القرص الذي تستخدمه نقطة التركيب](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
 
 ما زلت عالقاً؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [طلب المساعدة](remote-help.md) ما يجب إرفاقه.
 
@@ -78,4 +78,8 @@ zurg يعرض كل ما في حسابك على Real-Debrid كمجلدات على
 
 ### هل يعمل مع TorBox أو Usenet أيضًا؟ {#does-it-work-with-torbox-or-usenet-too}
 
-نعم. مثبّت zurg يتيح أيضًا TorBox وAllDebrid وPremiumize وDebrid-Link وOffcloud وUsenet، ويضعها كلها في مجلدي `movies` و`shows` نفسيهما. [المزوّدون](../zurg/providers/index.md) فيه صفحة لكل واحد منها.
+نعم. يقدّم مثبّت zurg أيضاً TorBox وAllDebrid وPremiumize وDebrid-Link وOffcloud وUsenet، ويضعها كلها في المجلدين نفسيهما `movies` و`shows`. تتوفر صفحة لكل مزوّد في [مزوّدو الخدمة](../zurg/providers/index.md). أما بالنسبة إلى Usenet فراجع [Stream Usenet in Plex](../zurg/guides/usenet-plex.md).
+
+### هل هناك طريقة مجانية؟ {#is-there-a-free-way}
+
+نعم، مع Real-Debrid. نسخة zurg العامة مجانية، و[تركّب Real-Debrid كقرص](../zurg/guides/mount-real-debrid.md) يقرأه Plex بالطريقة نفسها.

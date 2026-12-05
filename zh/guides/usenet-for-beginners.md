@@ -32,11 +32,11 @@ Usenet 上的一个版本会被发布成成千上万个小分片。NZB 把这些
 
 ## zurg 如何使用它 {#how-zurg-plays-it}
 
-1. 一个 NZB 文件放进 zurg 的 `nzbs/` 文件夹。可以是你自己放的，也可以是 Sonarr、Radarr 或 zurg 本身放的。
-2. 一两秒内 zurg 就会读取它，并把这个版本列入库中，名字与 NZB 相同。
-3. 你在 Plex、Jellyfin 或 rex 里点击播放。zurg 会从你的提供商那里抓取该位置对应的分段，再交给播放器。拖动到后面的位置时，它会从那里开始抓取。
+1. 一个 NZB 文件会被放进 zurg 的 `nzbs/` 文件夹。可以是你自己放进去的,也可以是 Sonarr、Radarr 或 zurg 自己放进去的。
+2. zurg 会在一两秒内读取它,并把这个版本列在库里,名字与 NZB 相同。
+3. 你在 Plex、Jellyfin 或 rex 里点击播放。zurg 会从你的服务商那里抓取该位置对应的数据片段,然后交给播放器。跳到后面的位置时,它就从那里开始抓取。
 
-无需等待下载完成。想一步步设置，请参考 [使用 zurg 访问 Usenet](../zurg/guides/usenet.md)。提供商设置和 Docker 相关细节见 [Usenet provider](../zurg/providers/usenet.md)。
+不需要等下载完成。想按步骤在 Plex 里设置,请看 [Stream Usenet in Plex](../zurg/guides/usenet-plex.md)。所有设置项都在 [使用 zurg 访问 Usenet](../zurg/guides/usenet.md) 里。服务商设置和 Docker 相关细节见 [Usenet provider](../zurg/providers/usenet.md)。
 
 ## DMM 在其中的位置 {#where-dmm-fits}
 

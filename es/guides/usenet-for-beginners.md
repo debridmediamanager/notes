@@ -32,11 +32,11 @@ Vale la pena añadirlo más adelante: **un segundo proveedor.** Un mensaje que u
 
 ## Cómo lo usa zurg {#how-zurg-plays-it}
 
-1. Un NZB llega a la carpeta `nzbs/` de zurg. Lo pones tú, o lo hacen Sonarr, Radarr o el propio zurg.
-2. En un segundo o dos, zurg lo lee y muestra el lanzamiento en su biblioteca, con el nombre del NZB.
-3. Le das a play en Plex, Jellyfin o rex. zurg descarga de tu proveedor las partes de ese punto y se las entrega al reproductor. Si saltas más adelante, descarga desde ahí.
+1. Un NZB llega a la carpeta `nzbs/` de zurg. Lo pones tú, o lo ponen Sonarr, Radarr o el propio zurg.
+2. En uno o dos segundos zurg lo lee y muestra el lanzamiento en su biblioteca, con el nombre del NZB.
+3. Pulsas play en Plex, Jellyfin o rex. zurg descarga las partes de ese punto desde tu proveedor y te las entrega. Si saltas más adelante, descarga desde ahí.
 
-Nada espera a que termine una descarga. Para configurarlo paso a paso, sigue [Usenet con zurg](../zurg/guides/usenet.md). Los ajustes del proveedor y los detalles de Docker están en [Usenet provider](../zurg/providers/usenet.md).
+No hay que esperar a que termine una descarga. Para ver Plex paso a paso, sigue [Stream Usenet in Plex](../zurg/guides/usenet-plex.md). Todas las opciones están en [Usenet con zurg](../zurg/guides/usenet.md). Los ajustes del proveedor y los detalles de Docker están en [Usenet provider](../zurg/providers/usenet.md).
 
 ## Dónde encaja DMM {#where-dmm-fits}
 

@@ -32,11 +32,11 @@ Lohnt sich später: **ein zweiter Provider.** Ein Beitrag, den ein Provider verl
 
 ## So spielt zurg mit {#how-zurg-plays-it}
 
-1. Eine NZB landet im Ordner `nzbs/` von zurg. Das machst du selbst, oder Sonarr, Radarr oder zurg selbst übernehmen das.
-2. Innerhalb einer oder zwei Sekunden liest zurg sie ein und listet das Release in seiner Bibliothek auf, benannt nach der NZB.
-3. Du drückst in Plex, Jellyfin oder rex auf Play. zurg holt die Teile für genau diese Stelle von deinem Provider und reicht sie weiter. Springst du weiter vor, holt es die Teile ab dort.
+1. Eine NZB landet im Ordner `nzbs/` von zurg. Du legst sie dort ab, oder Sonarr, Radarr oder zurg selbst tun das.
+2. Innerhalb von ein oder zwei Sekunden liest zurg sie ein und listet das Release in seiner Bibliothek auf, benannt nach der NZB.
+3. Du drückst in Plex, Jellyfin oder rex auf Play. zurg holt die Teile für genau diese Stelle von deinem Provider und reicht sie weiter. Springst du weiter vor, holt es ab dieser Stelle.
 
-Niemand muss auf einen abgeschlossenen Download warten. Um alles Schritt für Schritt einzurichten, folge [Usenet mit zurg](../zurg/guides/usenet.md). Die Provider-Einstellungen und Docker-Details findest du unter [Usenet provider](../zurg/providers/usenet.md).
+Niemand wartet darauf, dass ein Download fertig wird. Für Plex Schritt für Schritt folgst du [Stream Usenet in Plex](../zurg/guides/usenet-plex.md). Jede Einstellung steht in [Usenet mit zurg](../zurg/guides/usenet.md). Die Provider-Einstellungen und Docker-Details findest du auf [Usenet provider](../zurg/providers/usenet.md).
 
 ## Wo DMM ins Spiel kommt {#where-dmm-fits}
 

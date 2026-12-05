@@ -1,7 +1,10 @@
 # Guias {#guides}
 
-Trabalhando com a biblioteca: Usenet, os arrs, `__magic__` e servidores de mídia. O rex [tem sua própria seção](../../rex/index.md).
+Trabalhando com a biblioteca: Usenet, os arrs, `__magic__` e servidores de mídia. O rex tem [uma seção própria](../../rex/index.md).
 
+- [Montar o Real-Debrid como um drive](mount-real-debrid.md): grátis com a build pública do zurg
+- [TorBox com Jellyfin](torbox-jellyfin.md): a pasta do zurg ou o plugin TB zurg
+- [Transmitir Usenet no Plex](usenet-plex.md): sem downloader, nada é baixado antes
 - [Usenet](usenet.md)
 - [Sonarr & Radarr para Usenet](sonarr-radarr.md)
 - [Sonarr & Radarr para torrents](sonarr-radarr-torrents.md)
@@ -21,4 +24,4 @@ Trabalhando com a biblioteca: Usenet, os arrs, `__magic__` e servidores de mídi
 - [Bibliotecas locais](local-libraries.md)
 - [Android e Google TV](android.md)
 
-Para apontar o zurg para uma conta, veja a seção [Provedores](../providers/index.md), com uma página para cada serviço. Para colocar o próprio zurg para rodar, veja a seção [Configuração](../setup/index.md), com uma página para cada um: [Linux](../setup/linux.md), [macOS](../setup/macos.md), [Windows](../setup/windows.md) e [Docker](../setup/docker.md) no Linux. A página do Windows é um passo a passo do zero da instalação pelo binário, com o RealDebrid usando primeiro o endpoint do qBittorrent e depois o Usenet com o SABnzbd.
+Apontar o zurg para uma conta fica na seção [Provedores](../providers/index.md), com uma página para cada serviço. Colocar o próprio zurg para rodar fica na seção [Instalação](../setup/index.md), com uma página para cada um: [Linux](../setup/linux.md), [macOS](../setup/macos.md), [Windows](../setup/windows.md) e [Docker](../setup/docker.md) no Linux. A página do Windows é um passo a passo do zero da instalação pelo binário, com o RealDebrid usando primeiro o endpoint do qBittorrent e depois o Usenet com o SABnzbd.

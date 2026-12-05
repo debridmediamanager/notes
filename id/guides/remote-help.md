@@ -26,7 +26,7 @@ Dalam log yang panjang, baris yang paling penting adalah error, peringatan, dan 
 
 ## Bantuan jarak jauh untuk sponsor {#remote-help-for-sponsors}
 
-Ketika sebuah thread tidak bisa menyelesaikannya, seorang helper bisa mengetik di terminal Anda sambil Anda mengawasi. **Bantuan jarak jauh untuk zurg dan rex diperuntukkan bagi sponsor dan gratis.** [Jadilah sponsor di gatekeeper](https://gatekeeper.debridmediamanager.com/). Hubungkan Discord di sana untuk mendapatkan role sponsor, lalu ajukan pertanyaan di thread dukungan Anda.
+Ketika sebuah thread tidak bisa menyelesaikannya, seorang penolong bisa mengetik di terminal Anda sambil Anda mengawasi. **Bantuan jarak jauh untuk zurg dan rex diperuntukkan bagi sponsor dan gratis.** [Jadilah sponsor di gatekeeper](https://gatekeeper.debridmediamanager.com/). Hubungkan Discord di sana untuk mendapatkan peran sponsor, lalu ajukan pertanyaan di thread dukungan Anda.
 
 Halaman ini menyiapkannya dengan [upterm](https://github.com/owenthereal/upterm) melalui `upterm.debridmediamanager.com`. Cara ini berjalan di Linux macOS dan Windows.
 
@@ -91,7 +91,7 @@ ssh AbCdEfGhIjKlMnOpQrSt:dXB0ZXJt...@upterm.debridmediamanager.com -p 2222
 
 **Kirimkan lewat pesan pribadi.** Jangan pernah memposting di channel publik. Siapa pun yang memilikinya bisa mengetik di mesin Anda.
 
-Lalu biarkan jendela tetap terbuka dan jangan klik di dalamnya: di Windows, klik di dalam jendela PowerShell bisa menjeda apa pun yang sedang berjalan di dalamnya sampai Anda menekan `Esc`. Anda bisa melihat semua yang diketik helper Anda di jendela itu saat mereka mengetiknya.
+Lalu biarkan jendela tetap terbuka dan jangan klik di dalamnya: di Windows, klik di dalam jendela PowerShell bisa menjeda apa pun yang sedang berjalan di dalamnya sampai Anda menekan `Esc`. Anda bisa melihat semua yang diketik oleh orang yang membantu Anda di jendela itu saat mereka mengetiknya.
 
 ### 4. Akhiri sesi {#4-end-it}
 

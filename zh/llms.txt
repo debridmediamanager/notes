@@ -4,7 +4,7 @@
 
 - [注意事项](https://notes.debridmediamanager.com/zh/index.md): 注意事项
 - [zurg](https://notes.debridmediamanager.com/zh/zurg/index.md): zurg 把你的 debrid 账号和 Usenet 库合并到一个虚拟文件夹里。它本身不存储任何本地视频。在播放器请求之前，不会下载任何内容。一个 60 GB 的 remux 并不会占用 60 GB 的本地磁盘。
-- [rex](https://notes.debridmediamanager.com/zh/rex/index.md): rex 是一个给官方 Plex 应用用的媒体服务器，本身不存放任何文件。数据源告诉它你的媒体库里有什么，并提供每个文件的访问方式。你按下播放时，rex 再把该文件流式传输出去。rex 个人使用免费。它的源代码以 PolyForm Noncommercial 许可证公开。它可以在 Linux、macOS 和
+- [rex](https://notes.debridmediamanager.com/zh/rex/index.md): rex 是一个面向官方 Plex 应用的媒体服务器，它本身不保存任何文件。数据源告诉它你的库里有什么，并提供每个文件的访问方式。你按下播放时，rex 才会把该文件串流出来。rex 对个人使用免费。它的源代码以 PolyForm Noncommercial 许可证公开。它可以在 Linux、macOS 和
 - [DMM 是什么，我该怎么用？](https://notes.debridmediamanager.com/zh/dmm/index.md): Debrid Media Manager（DMM）是什么，以及怎么用：用你的debrid 服务登录，搜索电影或剧集，把资源添加到你的库里，然后播放。
 - [指南](https://notes.debridmediamanager.com/zh/guides/index.md): DMM、zurg 和 rex 的所有指南汇总：选择部署方式、获取帮助、赞助，以及各项目的操作教程。
 
@@ -35,8 +35,9 @@
 
 ### 指南
 
-- [指南](https://notes.debridmediamanager.com/zh/zurg/guides/index.md): 使用媒体库：Usenet、Sonarr 和 Radarr、__magic__，以及媒体服务器。rex 有自己的章节。
+- [指南](https://notes.debridmediamanager.com/zh/zurg/guides/index.md): 利用库：Usenet、arrs、__magic__ 和媒体服务器。rex 有单独的章节。
 - [使用 zurg 访问 Usenet](https://notes.debridmediamanager.com/zh/zurg/guides/usenet.md): 用 zurg 串流 Usenet：NZB 文件会变成一个可直接播放的挂载库，无需先下载。涵盖设置、新闻服务器、缓存和修复。
+- [如何在 Plex 中不下载直接串流 Usenet？](https://notes.debridmediamanager.com/zh/zurg/guides/usenet-plex.md): 如何在 Plex 中无需下载即可串流 Usenet：zurg 直接从你的 Usenet 服务商读取每个版本，Plex 负责播放。把 NZB 放进 zurg 的 nzbs 文件夹，或从 DMM 的 Usenet 标签页和 Newznab 源获取。面向 DMM 赞助者。
 - [Sonarr 和 Radarr 分步指南](https://notes.debridmediamanager.com/zh/zurg/guides/sonarr-radarr.md): 有三种方式可以把 Sonarr 和 Radarr 与 zurg 配合使用。选择由谁来搜索 zurg 或 *arrs。参见 选哪一种。
 - [Sonarr 和 Radarr 配合种子使用，手把手教程](https://notes.debridmediamanager.com/zh/zurg/guides/sonarr-radarr-torrents.md): 三种方式可以把 Sonarr 和 Radarr 接到 zurg 上。真正的选择在于由谁来搜索：zurg 还是 *arr。选哪一种一节对比了两者。
 - [让 zurg 获取 Sonarr 和 Radarr 想要的内容](https://notes.debridmediamanager.com/zh/zurg/guides/sonarr-radarr-fetch.md): zurg 支持三种使用 Sonarr 和 Radarr 的方式。真正需要做的选择是由谁来搜索：zurg 还是 *arrs。选哪一种一节对它们做了比较。
@@ -45,12 +46,14 @@
 - [Whisparr](https://notes.debridmediamanager.com/zh/zurg/guides/whisparr.md): Whisparr 是用于成人电影和场景的 Radarr。它把 zurg 当作自己的 qBittorrent 客户端使用。抓取的内容会发送到你的 debrid 账户。导入只是重命名 __magic__ 里面的一个路径，不会下载或复制任何内容。
 - [__magic__，一个可以自行整理的目录](https://notes.debridmediamanager.com/zh/zurg/guides/magic.md): 每个其他的 zurg 目录都是动态计算出来的。movies 应用电影过滤器，__all__ 包含全部内容。 一个发布版本文件夹包含账户报告的内容。目录结构会在每次刷新时重建。
 - [重命名发布与文件](https://notes.debridmediamanager.com/zh/zurg/guides/renaming.md): zurg 的挂载目录只允许一种写操作：你可以重命名某个版本文件夹或其中的文件，位置不限。这个功能默认开启。不会复制任何内容，不会下载，也不会动你的网盘账户。新名称会保存在该版本旁边，并优先于 zurg 原本计算出的名称。
+- [如何把 Real-Debrid 挂载为磁盘？](https://notes.debridmediamanager.com/zh/zurg/guides/mount-real-debrid.md): 如何用 zurg 把 Real-Debrid 挂载为驱动器，对 Real-Debrid 用户免费：你的资源库在 Linux 上是一个文件夹，在 Windows 上是 Z: 盘，也可以用 Docker 挂载。Plex、Jellyfin 和 Infuse 会像读取普通硬盘一样读取它，无需先下载任何内容。
 - [一个 Docker Compose 文件搞定 zurg、Plex 和 rex](https://notes.debridmediamanager.com/zh/zurg/guides/docker-compose.md): 一份经过测试的 docker-compose.yml，可在一台 Linux 机器上同时运行 zurg、Plex Media Server 和 rex，从安装到在 Plex 中播放，并附上常见错误的解决办法。
 - [Plex 功能与能力](https://notes.debridmediamanager.com/zh/zurg/guides/plex.md): 是和 Plex Media Server 一起运行 rex，还是用 rex 替代它？从 Plex 迁移到 rex 说明了 zurg 中哪些内容要保留（包括你的 rclone 挂载），以及要删除 zurg 的哪些 Plex 设置。
 - [获取来源](https://notes.debridmediamanager.com/zh/zurg/guides/acquisition.md): Plex 观看列表、你的 DMM 想看列表、Seerr、 Radarr 和 Sonarr 共用同一个获取引擎。它负责跟踪进度、 重试和确认。Newznab 的结果会变成 NZB，供 zurg 的 Usenet 后端使用。Torznab 的结果会变成 info hash，供 debrid 账户使用。参见
 - [Plex 观看列表自动获取](https://notes.debridmediamanager.com/zh/zurg/guides/plex-watchlist.md): Plex 观察列表是共享的获取引擎上的一个适配器，和 Seerr 并列。现有的 watchlist.enabled 和旧版 Plex 观察列表设置仍然有效。适配器会解析云端观察列表中的标题，然后交给共享的执行器。它在资料库加载完成后启动。它需要同一个 zurg 实例上有一个 nzb 提供方，或者一个支持种子的
 - [从 DMM 获取你想要的内容](https://notes.debridmediamanager.com/zh/zurg/guides/dmm-wanted.md): Debrid Media Manager 上点 Want，选一部电影或剧集，你的 zurg 就会把它抓下来。不需要设置 Sonarr 或 Radarr，也不需要挂载任何东西。剧集播出新一集时，也会自动获取。
 - [Stremio 插件](https://notes.debridmediamanager.com/zh/zurg/guides/stremio.md): zurg 可以作为 Stremio 的插件来响应请求。Stremio 会按 IMDb ID 发起查询。zurg 会搜索你的 Newznab 索引器，并把所选版本的 NZB 拉取到 Usenet 后端。之后它会像处理其他 zurg 版本一样进行播放和修复。 通过这种方式播放的所有内容也会进入你的媒体库，并出现在
+- [使用 TorBox 配合 Jellyfin 的最佳方法是什么？](https://notes.debridmediamanager.com/zh/zurg/guides/torbox-jellyfin.md): 在 Jellyfin 中使用 TorBox 的最佳方式：挂载给 Jellyfin 使用的 zurg 文件夹，或者使用 TB zurg 插件，把你的 TorBox 库直接放进 Jellyfin。两种方式都无需先下载即可串流。适用于拥有付费 TorBox 套餐的 DMM 赞助者。
 - [Jellyfin 功能与能力](https://notes.debridmediamanager.com/zh/zurg/guides/jellyfin.md): 配置项（见 config.md、config.example.yml）：jellyfin_server_url（字符串，默认值 ）和 jellyfin_token（字符串，默认值 ）。这两项在 config.example.yml 里默认是注释掉的，config.simple.yml 里则完全没有。必须设置
 - [本地 debrid 库与便携 zurg 种子](https://notes.debridmediamanager.com/zh/zurg/guides/local-libraries.md): 本地库的成员关系来自可移植的 .zurgtorrent 文件。它会出现在常规的 WebDAV、HTTP 和 provider 目录中。导入文件、列出文件以及刷新目录都不会添加种子，也不会解析下载链接。播放时，会通过你配置的账户解析请求的文件。
 - [zurg+rex 用于 Android 和 Google TV](https://notes.debridmediamanager.com/zh/zurg/guides/android.md): zurg+rex 是装在你手机上的 Plex 服务器。zurg 接入你的 debrid 账户和 Usenet，rex 再把它们提供给你家里的每一个 Plex 应用，包括海报、季信息和观看进度。它可以运行在手机、平板、Android TV、Google TV 或 Fire TV 上，不需要电脑。
@@ -94,6 +97,7 @@
 ## rex
 
 - [rex 常见问题](https://notes.debridmediamanager.com/zh/rex/faq.md): 在安装 rex 之前，以及安装之后不久，大家最常问的问题。每个答案都链接到包含详细信息的指南。
+- [我怎样在电视上通过 Plex 观看我的 debrid 库，而不需要 Plex 服务器存放文件？](https://notes.debridmediamanager.com/zh/rex/debrid-plex-tv.md): 如何在电视上的 Plex 应用中观看你的 debrid 库，无需 Plex 服务器保存文件：rex 是一个不保存任何文件的媒体服务器。zurg 等数据源会告诉它你的 Real-Debrid、TorBox 或 Usenet 库里有哪些文件，rex 在你点击播放时再逐个流式传输。rex 是免费的。
 - [rex 安卓版](https://notes.debridmediamanager.com/zh/rex/android.md): rex 是一个用于 Plex 应用的媒体服务器，本身不拥有任何文件。rex for Android 可以把它直接跑在手机、平板、Android TV、Google TV 或 Fire TV 上，不需要电脑。你设备上的 Plex 应用会像找普通 Plex 服务器一样找到它，并从它那里播放内容。
 - [rex 与你自己的应用](https://notes.debridmediamanager.com/zh/rex/any-source.md): rex 是一个给官方 Plex 应用用的媒体服务器，它自己不存放任何文件。官方 Plex 应用会把它当作一台普通的 Plex 服务器。另一个程序（本页称之为 your app）负责告诉 rex 库里有哪些内容，并提供文件。当你按下播放时，rex 直接从你的应用串流文件，不需要先下载。
 - [在 Stremio 中使用 rex 插件](https://notes.debridmediamanager.com/zh/rex/stremio.md): rex-stremio 可以把 Stremio 插件的目录变成 rex 库。电影、剧集和直播频道随后就能在 Plex 应用里播放。不会下载任何内容。有人点击播放时，rex-stremio 会向流插件要一个链接，然后由 rex 播放。
@@ -116,6 +120,7 @@
 - [通过 DMM Cast 在 Stremio 中使用 DMM](https://notes.debridmediamanager.com/zh/dmm/stremio.md): 了解如何通过 DMM Cast 插件在 Stremio 中观看你在 Debrid Media Manager 上找到的内容，以及出现问题时该怎么办。
 - [DMM 中的 TorBox](https://notes.debridmediamanager.com/zh/dmm/torbox.md): 如何在 Debrid Media Manager 中使用 TorBox：用 API key 登录、免费计划的限制、Instant TB 结果、资料库、Cast、将 Usenet 发布推送到 TorBox Pro，以及你可能遇到的错误。
 - [DMM 哈希列表：把别人的库加到你的库里](https://notes.debridmediamanager.com/zh/dmm/hashlists.md): 什么是 DMM 哈希列表、去哪里找别人分享的列表、如何把列表中的资源添加到你自己的 debrid 库，以及如何把自己的库分享为哈希列表。
+- [我在 Sonarr 和 Radarr 里该为 debrid 用哪个 indexer？](https://notes.debridmediamanager.com/zh/dmm/sonarr-radarr-indexer.md): 在 Sonarr、Radarr 和 Prowlarr 中配合 debrid 服务使用哪个索引器:DMM 的 Torznab 源只列出 Real-Debrid、AllDebrid、TorBox 等服务已经缓存好的内容,而 zurg 是下载客户端。DMM 的 Newznab 对 Usenet
 - [通过 DMM 使用 Seerr](https://notes.debridmediamanager.com/zh/dmm/seerr.md): 把 DMM 添加到 Seerr 中，作为 Radarr 和 Sonarr 使用。已批准的请求会进入你的 DMM Wanted 列表，由 zurg 去获取。你不需要 Radarr 或 Sonarr。Seerr 只需要能访问 debridmediamanager.com。Overseerr 和
 - [Safari 中的 DMM 按钮](https://notes.debridmediamanager.com/zh/dmm/safari.md): DMM 浏览器扩展会在电影和电视剧网站上添加一个 DMM🔎 按钮。点击后会在 DMM 中打开对应的影片。在磁力链接旁边，它还会添加一个 DMM🧲 按钮，用来把种子添加到你的 DMM 库中。
 

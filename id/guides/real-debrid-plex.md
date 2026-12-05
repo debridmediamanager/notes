@@ -78,4 +78,8 @@ Ya, bisa dengan rex. [rex dengan zurg](../rex/with-zurg.md) menampilkan library 
 
 ### Apakah ini juga bisa dipakai dengan TorBox atau Usenet? {#does-it-work-with-torbox-or-usenet-too}
 
-Ya. Installer zurg juga menyediakan TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud, dan Usenet, dan semuanya ditaruh di folder `movies` dan `shows` yang sama. [Penyedia](../zurg/providers/index.md) punya halaman untuk masing-masing.
+Ya. Installer zurg juga menawarkan TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud, dan Usenet, dan semuanya dimasukkan ke folder `movies` dan `shows` yang sama. [Penyedia](../zurg/providers/index.md) punya halaman untuk masing-masing. Untuk Usenet, lihat [Stream Usenet in Plex](../zurg/guides/usenet-plex.md).
+
+### Apakah ada cara gratis? {#is-there-a-free-way}
+
+Ya, untuk Real-Debrid. Build publik zurg gratis dan [me-mount Real-Debrid sebagai drive](../zurg/guides/mount-real-debrid.md) yang dibaca Plex dengan cara yang sama.

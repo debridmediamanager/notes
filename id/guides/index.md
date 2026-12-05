@@ -4,27 +4,36 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 
 ## Umum {#general}
 
-- [Pilih setup Anda](choose-your-setup.md): peta rute dan kapan memakai DMM, zurg, rex, Kodi, Stremio, Nuvio atau plugin Jellyfin/Emby
+- [Pilih setup Anda](choose-your-setup.md): peta rute dan kapan memakai DMM, zurg, rex, Kodi, Stremio, Nuvio, atau plugin Jellyfin/Emby
 - [Fungsi setiap bagian](glossary.md): satu baris untuk setiap bagian DMM, zurg, dan rex serta istilah yang dipakai di panduan
-- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): arti layar hijau di Stremio dan apa yang harus dilakukan
-- [Token API Real-Debrid Anda](real-debrid-api-token.md): cara mendapatkannya, tempat memasukkannya ke DMM dan zurg, serta arti `bad_token` dan error lainnya
-- [Usenet untuk pemula](usenet-for-beginners.md): penyedia, indexer dan NZB, apa saja yang perlu dibeli, dan bagaimana zurg dan DMM cocok dengan itu
-- [Pustaka Real-Debrid di Plex](real-debrid-plex.md): folder `movies` dan `shows` dari zurg di Plex Media Server, per sistem, dan masalah yang umum terjadi
-- [Mendapatkan bantuan](remote-help.md) untuk zurg dan rex: tempat bertanya, apa yang perlu disertakan, dan bantuan jarak jauh untuk sponsor
-- [Manfaat sponsorship](sponsorship.md): setiap keuntungan dan tempat mengaturnya, atau cara mendapatkan keuntungan DMM di request board
+- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): arti layar hijau di Stremio dan apa yang perlu dilakukan
+- [Token API Real-Debrid Anda](real-debrid-api-token.md): cara mendapatkannya, tempat DMM dan zurg memasukkannya, dan arti `bad_token` serta error lainnya
+- [Usenet untuk pemula](usenet-for-beginners.md): provider, indexer, dan NZB, apa yang perlu dibeli, dan bagaimana zurg serta DMM saling terhubung
+- [Pustaka Real-Debrid di Plex](real-debrid-plex.md): folder `movies` dan `shows` dari zurg di Plex Media Server, per sistem, dan masalah yang sering muncul
+- [Pasang Real-Debrid sebagai drive](../zurg/guides/mount-real-debrid.md): gratis dengan build publik zurg, di Linux, Windows, dan Docker
+- [TorBox dengan Jellyfin](../zurg/guides/torbox-jellyfin.md): folder zurg atau plugin TB zurg
+- [Streaming Usenet di Plex](../zurg/guides/usenet-plex.md): zurg membaca setiap rilis dari provider Anda sementara Plex memutarnya
+- [Pustaka debrid di Plex di TV Anda](../rex/debrid-plex-tv.md): rex, tanpa server Plex yang menyimpan file
+- [Indexer untuk Sonarr dan Radarr](../dmm/sonarr-radarr-indexer.md): feed Torznab dan Newznab dari DMM dengan zurg sebagai download client
+- [Mendapatkan bantuan](remote-help.md) untuk zurg dan rex: di mana bertanya, apa yang harus disertakan, dan bantuan jarak jauh untuk sponsor
+- [Manfaat sponsorship](sponsorship.md): setiap keuntungan dan tempat mengaturnya, atau cara mendapatkan fitur DMM lewat papan permintaan
 
 ## DMM
 
-- [Apa itu DMM dan cara menggunakannya](../dmm/index.md): masuk, mencari, tombol-tombol pada rilis dan pustaka Anda
+- [Apa itu DMM dan cara memakainya](../dmm/index.md): masuk, mencari, tombol-tombol pada rilis, dan pustaka Anda
 - [DMM di Stremio](../dmm/stremio.md): menonton di Stremio dengan addon DMM Cast, dan apa yang harus dilakukan saat ada masalah
-- [Daftar hash](../dmm/hashlists.md): menemukan daftar yang dibagikan, menambahkannya ke pustaka debrid Anda, membagikan daftar Anda sendiri
-- [TorBox di DMM](../dmm/torbox.md): masuk, paket mana yang berfungsi apa, Instant TB, Cast dan mengirim rilis Usenet ke TorBox Pro
-- [Tombol DMM di Safari](../dmm/safari.md): ekstensi browser sebagai userscript di Mac, iPhone dan iPad
+- [Daftar hash](../dmm/hashlists.md): menemukan daftar yang dibagikan, menambahkannya ke pustaka debrid Anda, dan membagikan daftar Anda sendiri
+- [TorBox di DMM](../dmm/torbox.md): masuk, paket mana yang melakukan apa, Instant TB, Cast, dan mengirim rilis Usenet ke TorBox Pro
+- [Tombol DMM di Safari](../dmm/safari.md): ekstensi browser sebagai userscript di Mac, iPhone, dan iPad
 - [Seerr melalui DMM](../dmm/seerr.md)
+- [Indexer untuk Sonarr dan Radarr](../dmm/sonarr-radarr-indexer.md): feed Torznab dan Newznab milik DMM
 - [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md): zurg mengambil apa pun yang Anda tekan **Want**
 
 ## zurg
 
+- [Pasang Real-Debrid sebagai drive](../zurg/guides/mount-real-debrid.md)
+- [TorBox dengan Jellyfin](../zurg/guides/torbox-jellyfin.md)
+- [Streaming Usenet di Plex](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
 - [Sonarr & Radarr untuk Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr & Radarr untuk torrent](../zurg/guides/sonarr-radarr-torrents.md)
@@ -33,34 +42,35 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 - [Subtitle dengan Bazarr](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_sihir\_\_](../zurg/guides/magic.md)
-- [Penggantian nama](../zurg/guides/renaming.md)
+- [Mengganti nama](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [Satu file Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server dan rex dalam satu mesin Linux
+- [Satu file Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server dan rex di satu mesin Linux
 - [Jellyfin](../zurg/guides/jellyfin.md)
 - [Addon Stremio](../zurg/guides/stremio.md)
 - [Watchlist dan Seerr](../zurg/guides/acquisition.md)
 - [Watchlist Plex](../zurg/guides/plex-watchlist.md)
 - [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md)
-- [Library lokal](../zurg/guides/local-libraries.md)
+- [Pustaka lokal](../zurg/guides/local-libraries.md)
 - [Android dan Google TV](../zurg/guides/android.md)
-- [Pindah dari tool lain](../zurg/migrate/index.md)
+- [Migrasi dari alat lain](../zurg/migrate/index.md)
 
 ## rex
 
-- [rex FAQ](../rex/faq.md): sebelum kamu install
-- [rex dengan aplikasi sendiri](../rex/any-source.md)
+- [Pertanyaan tentang rex](../rex/faq.md): sebelum kamu memasang
+- [rex dengan aplikasi kamu sendiri](../rex/any-source.md)
 - [rex dengan addon Stremio kamu](../rex/stremio.md)
 - [rex dengan zurg](../rex/with-zurg.md)
-- [rex untuk Android](../rex/android.md): gratis. Untuk sponsor, [zurg+rex](../zurg/guides/android.md), server Plex di HP kamu, juga menghubungkan library debrid dan Usenet kamu ke rex
-- [Live TV dengan rex](../rex/live-tv.md)
+- [Perpustakaan debrid di Plex di TV kamu](../rex/debrid-plex-tv.md): rex tanpa server Plex yang menyimpan file
+- [rex untuk Android](../rex/android.md): gratis. Untuk sponsor, [zurg+rex](../zurg/guides/android.md), server Plex di ponsel kamu, juga menghubungkan perpustakaan debrid dan Usenet kamu ke rex
+- [TV langsung dengan rex](../rex/live-tv.md)
 - [Musik dengan rex](../rex/music.md)
 - [Pindah dari Plex ke rex](../rex/from-plex.md)
-- [Bagikan rex ke keluarga dan teman](../rex/sharing.md)
+- [Bagikan rex dengan keluarga dan teman](../rex/sharing.md)
 - [Membuat addon rex](../rex/addons.md)
   - [Tutorial: addon video rumahan](../rex/addon-home-videos.md)
   - [Tutorial: addon musik](../rex/addon-music.md)
   - [Tutorial: addon IPTV](../rex/addon-iptv.md)
-  - [Lebih banyak dari addon kamu](../rex/addon-more.md)
+  - [Lainnya dari addon kamu](../rex/addon-more.md)
 - [Bawa riwayat tontonan kamu](../rex/import-watched.md)
 - [Kometa dengan rex](../rex/kometa.md)
-- [Aplikasi download dari provider kamu](../rex/direct-download.md)
+- [Aplikasi mengunduh dari penyedia kamu](../rex/direct-download.md)

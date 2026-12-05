@@ -26,11 +26,11 @@ Dans un long journal, les lignes les plus utiles sont les erreurs, les avertisse
 
 ## Aide à distance pour les sponsors {#remote-help-for-sponsors}
 
-Quand un fil ne règle pas le problème, un helper peut taper dans votre terminal pendant que vous regardez. **L'aide à distance pour zurg et rex est réservée aux sponsors et elle est gratuite.** [Devenez sponsor sur gatekeeper](https://gatekeeper.debridmediamanager.com/). Connectez Discord là-bas pour obtenir le rôle sponsor, puis posez votre question dans votre fil de support.
+Quand un fil ne règle pas le problème, une personne qui aide peut taper dans votre terminal pendant que vous regardez. **L'aide à distance pour zurg et rex est réservée aux sponsors et elle est gratuite.** [Devenez sponsor sur gatekeeper](https://gatekeeper.debridmediamanager.com/). Connectez Discord là-bas pour obtenir le rôle sponsor, puis posez votre question dans votre fil de support.
 
 Cette page vous explique comment la mettre en place avec [upterm](https://github.com/owenthereal/upterm) via `upterm.debridmediamanager.com`. Ça marche sous Linux, macOS et Windows.
 
-Vous n'avez besoin ni de mot de passe de compte, ni de changer quoi que ce soit sur votre routeur, ni d'installer quoi que ce soit au préalable. Les commandes téléchargent et lancent upterm. Suivez chaque commande dans le même terminal. Tapez `exit` pour terminer la session.
+Vous n'avez besoin ni de compte, ni de mot de passe, ni de changer quoi que ce soit sur votre routeur, ni d'installer quoi que ce soit au préalable. Les commandes téléchargent et lancent upterm. Suivez chaque commande dans le même terminal. Tapez `exit` pour terminer la session.
 
 ### 1. Choisissez la machine {#1-pick-the-machine}
 

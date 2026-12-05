@@ -33,10 +33,10 @@ Layak ditambahkan nanti: **penyedia kedua.** Postingan yang hilang di satu penye
 ## Bagaimana zurg menjalankannya {#how-zurg-plays-it}
 
 1. Sebuah NZB masuk ke folder `nzbs/` milik zurg. Kamu yang memasukkannya, atau Sonarr, Radarr, atau zurg sendiri yang melakukannya.
-2. Dalam waktu satu-dua detik, zurg membacanya dan mencantumkan rilisan tersebut di pustakanya, dinamai sesuai NZB-nya.
-3. Kamu tekan play di Plex, Jellyfin, atau rex. zurg mengambil potongan-potongan untuk posisi itu dari provider kamu lalu menyerahkannya. Kalau kamu loncat ke depan, zurg mengambil dari posisi baru itu.
+2. Dalam satu atau dua detik, zurg membaca file itu dan menampilkan rilis tersebut di library-nya, dengan nama yang diambil dari NZB.
+3. Kamu menekan play di Plex, Jellyfin, atau rex. zurg mengambil potongan data untuk bagian itu dari provider kamu lalu menyerahkannya. Kalau kamu loncat ke depan, zurg mengambil data dari posisi tersebut.
 
-Tidak ada yang menunggu sampai unduhan selesai. Untuk menyiapkannya langkah demi langkah, ikuti [Usenet dengan zurg](../zurg/guides/usenet.md). Pengaturan provider dan detail Docker ada di [Usenet provider](../zurg/providers/usenet.md).
+Tidak ada yang menunggu unduhan selesai. Untuk panduan Plex langkah demi langkah, ikuti [Stream Usenet in Plex](../zurg/guides/usenet-plex.md). Semua pengaturan ada di [Usenet dengan zurg](../zurg/guides/usenet.md). Pengaturan provider dan detail Docker ada di [Usenet provider](../zurg/providers/usenet.md).
 
 ## Di mana posisi DMM {#where-dmm-fits}
 

@@ -17,10 +17,10 @@ zurg 会把你 Real-Debrid 账户里的所有内容显示为电脑上的文件�
 
 | 你的电脑 | 安装方式 | 你的媒体库会出现在 |
 |---|---|---|
-| Windows | [Windows 上的 zurg](../zurg/setup/windows.md) | `Z:\movies` and `Z:\shows` |
-| Linux | [Linux 上的 zurg](../zurg/setup/linux.md) | `/mnt/zurg/movies` and `/mnt/zurg/shows` |
-| Mac | [macOS 上的 zurg](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` and `/Volumes/Zurg/shows` |
-| 带 Docker 的 Linux | [一个 Docker Compose 文件](../zurg/guides/docker-compose.md)，它会在 zurg 旁边运行 Plex Media Server | `/zurg_mnt/zurg/movies` and `/zurg_mnt/zurg/shows` |
+| Windows | [Windows 上的 zurg](../zurg/setup/windows.md) | `Z:\movies` 和 `Z:\shows` |
+| Linux | [Linux 上的 zurg](../zurg/setup/linux.md) | `/mnt/zurg/movies` 和 `/mnt/zurg/shows` |
+| Mac | [macOS 上的 zurg](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` 和 `/Volumes/Zurg/shows` |
+| 带 Docker 的 Linux | [一个 Docker Compose 文件](../zurg/guides/docker-compose.md)，它会在 zurg 旁边运行 Plex Media Server | `/zurg_mnt/zurg/movies` 和 `/zurg_mnt/zurg/shows` |
 
 安装程序最后会运行 `zurg doctor`，输出一列 `PASS` 行。
 
@@ -66,7 +66,7 @@ Plex 不会察觉到 Real-Debrid 账户里新增了内容,zurg 可以告诉它�
 
 ### 有没有教程可以设置 DMM、zurg 和 rclone 以便在 Plex 中串流？ {#is-there-a-guide-to-set-up-dmm-zurg-and-rclone-to-stream-in-plex}
 
-本页面。你不需要自己设置 rclone，zurg 的安装程序会下载它，并由 zurg 运行。DMM 用来查找资源并把它们添加到你的 Real-Debrid 账户中（[What DMM is and how to use it](../dmm/index.md)）。之后 zurg 会在它的文件夹中显示这些内容，Plex 再把它们识别出来。
+本页面。你不需要自己设置 rclone，zurg 的安装程序会下载它，并由 zurg 运行。DMM 用来查找资源并把它们添加到你的 Real-Debrid 账户中（[DMM 是什么以及如何使用](../dmm/index.md)）。之后 zurg 会在它的文件夹中显示这些内容，Plex 再把它们识别出来。
 
 ### 电影会下载到我的电脑上吗？ {#do-the-movies-download-to-my-computer}
 
@@ -78,4 +78,8 @@ Plex 不会察觉到 Real-Debrid 账户里新增了内容,zurg 可以告诉它�
 
 ### 它也支持 TorBox 或 Usenet 吗？ {#does-it-work-with-torbox-or-usenet-too}
 
-Yes。zurg 的安装程序也支持 TorBox、AllDebrid、Premiumize、Debrid-Link、Offcloud 和 Usenet，并且都会放进同一个 `movies` 和 `shows` 文件夹里。[提供商](../zurg/providers/index.md) 页面里每个服务商都有一个单独的说明。
+是的。zurg 的安装程序同样支持 TorBox、AllDebrid、Premiumize、Debrid-Link、Offcloud 和 Usenet，并且它们都会放进同一个 `movies` 和 `shows` 文件夹里。[提供商](../zurg/providers/index.md) 页面里有每个服务的说明。关于 Usenet，请参阅 [在 Plex 中串流 Usenet](../zurg/guides/usenet-plex.md)。
+
+### 有免费的方法吗？ {#is-there-a-free-way}
+
+是的，针对 Real-Debrid。zurg 的公开版本是免费的，它可以[把 Real-Debrid 挂载成一个驱动器](../zurg/guides/mount-real-debrid.md)，Plex 以同样的方式读取它。

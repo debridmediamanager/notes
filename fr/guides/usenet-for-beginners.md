@@ -32,11 +32,11 @@ Vous n'avez pas besoin :
 
 ## Comment zurg s'y prend {#how-zurg-plays-it}
 
-1. Un NZB arrive dans le dossier `nzbs/` de zurg. C'est vous qui le déposez, ou Sonarr, Radarr ou zurg lui-même.
-2. En une seconde ou deux, zurg le lit et affiche la release dans sa bibliothèque, avec le nom du NZB.
-3. Vous appuyez sur lecture dans Plex, Jellyfin ou rex. zurg récupère les morceaux correspondant à cet endroit auprès de votre fournisseur et les transmet. Si vous avancez, il récupère à partir du nouvel endroit.
+1. Un NZB arrive dans le dossier `nzbs/` de zurg. Vous le déposez là, ou Sonarr, Radarr ou zurg lui-même le fait.
+2. En une seconde ou deux, zurg le lit et ajoute la version à sa bibliothèque, avec le nom de l'NZB.
+3. Vous appuyez sur lecture dans Plex, Jellyfin ou rex. zurg récupère auprès de votre fournisseur les morceaux de cet endroit précis et les transmet. Si vous avancez dans la vidéo, il récupère les morceaux à partir de ce nouvel endroit.
 
-Rien n'attend la fin d'un téléchargement. Pour la configuration pas à pas, suivez [Usenet avec zurg](../zurg/guides/usenet.md). Les réglages du fournisseur et les détails Docker se trouvent sur [Usenet provider](../zurg/providers/usenet.md).
+Rien n'attend la fin d'un téléchargement. Pour Plex, pas à pas, suivez [Stream Usenet in Plex](../zurg/guides/usenet-plex.md). Tous les réglages se trouvent dans [Usenet avec zurg](../zurg/guides/usenet.md). Les réglages du fournisseur et les détails Docker sont sur [Usenet provider](../zurg/providers/usenet.md).
 
 ## Où se situe DMM {#where-dmm-fits}
 

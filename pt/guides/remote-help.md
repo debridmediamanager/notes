@@ -30,7 +30,7 @@ Quando um tópico não resolver, um ajudante pode digitar no seu terminal enquan
 
 Esta página configura isso com o [upterm](https://github.com/owenthereal/upterm) pelo `upterm.debridmediamanager.com`. Funciona no Linux, macOS e Windows.
 
-Você não precisa de senha de conta, de mudar nada no roteador nem de instalação prévia. Os comandos baixam e iniciam o upterm. Acompanhe cada comando no mesmo terminal. Digite `exit` para encerrar a sessão.
+Você não precisa de conta, de senha, de mudar nada no roteador nem de instalação prévia. Os comandos baixam e iniciam o upterm. Acompanhe cada comando no mesmo terminal. Digite `exit` para encerrar a sessão.
 
 ### 1. Escolha a máquina {#1-pick-the-machine}
 
