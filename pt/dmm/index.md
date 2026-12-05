@@ -8,9 +8,9 @@ O DMM é open source e não faz parte da Real-Debrid nem de qualquer outro servi
 
 1. Abra [debridmediamanager.com](https://debridmediamanager.com) e clique no seu serviço: **Login with Real Debrid**, **Login with AllDebrid**, **Login with Torbox**, **Login with Premiumize**, **Login with Offcloud** ou **Login with Debrid-Link**.
 2. No Real-Debrid, clique em **Sign in with Real-Debrid**. O DMM mostra um código: clique em **Open real-debrid.com/device**, digite o código lá e aprove. A página do DMM termina sozinha. Você também pode colar o seu [API token](../guides/real-debrid-api-token.md) em **or paste an API key** e clicar em **Save API Key**.
-3. Outros serviços: siga a página de login deles. Quando pedir uma API key, copie-a da sua conta nesse serviço, cole e clique em **Save API Key**.
+3. Outros serviços: siga a página de login deles. Quando pedir uma chave de API, copie-a da sua conta nesse serviço, cole e clique em **Save API Key**.
 
-![DMM's sign-in page](../assets/dmm-index/01-sign-in.webp)
+![Página de login do DMM](../assets/dmm-index/01-sign-in.webp)
 
 Tem outro serviço também? Abra **Debrid services** na página inicial do DMM e clique no botão **Login** dele, por exemplo **AllDebrid Login**.
 
@@ -50,7 +50,7 @@ Pressione **Library** na página inicial. Ela lista tudo o que existe nas contas
 - Pesquise com **search by filename/hash/id, supports regex**, ou filtre por **Movies**, **TV shows** e **Others**.
 - Pressione uma linha para ver os detalhes dela e os botões **Hashlist**, **Delete**, **Cast** e **Copy**. Os ícones no fim de cada linha fazem o mesmo.
 - **Backup** salva sua lista em um arquivo `.dmm.json`. **RD Restore** (**PM Restore** e assim por diante) adiciona de volta uma lista salva.
-- **Share List** transforma o que está sendo mostrado, ou o que você selecionou, em uma [hash list](hashlists.md) que outras pessoas podem adicionar às próprias contas.
+- **Share List** transforma o que está sendo mostrado, ou o que você selecionou, em uma [lista de hashes](hashlists.md) que outras pessoas podem adicionar às próprias contas.
 - **Delete List** apaga tudo o que está sendo mostrado, depois de uma confirmação com **Yes, delete!**. Pesquise ou selecione antes.
 
 ## Para onde ir depois {#where-to-go-next}
@@ -65,11 +65,11 @@ O DMM também atende os outros projetos:
 
 - **zurg** pergunta ao DMM qual filme ou episódio é cada arquivo. Um apoiador recebe a chave de API do DMM pelo [gatekeeper](https://gatekeeper.debridmediamanager.com/). Sem ela, o zurg depende dos nomes dos arquivos e menos títulos batem. [rex com zurg](../rex/with-zurg.md#why-dmm-places-the-files) explica a diferença.
 - **Sonarr Radarr e Prowlarr** podem buscar no DMM como um indexador de torrents Torznab ou um indexador de Usenet Newznab. Os dois exigem uma apoio ativo e a chave de API do DMM. Configure-os nas páginas [Torznab](https://debridmediamanager.com/torznab) e [Newznab](https://debridmediamanager.com/newznab).
-- **Sua lista de desejos**: clique em **Want** ou siga uma lista do Trakt, MDBList, TMDB ou Simkl. O zurg busca essa lista e os novos episódios conforme eles vão ao ar. Requer apoio. Veja [Lista de desejos do DMM](../zurg/guides/dmm-wanted.md).
-- **Seerr Overseerr e Jellyseerr** podem usar o DMM como Radarr e Sonarr. Os pedidos então vão para sua lista de desejos para o zurg buscar. Requer apoio. Veja [Seerr através do DMM](seerr.md).
+- **Sua lista de desejados**: clique em **Want** ou siga uma lista do Trakt, MDBList, TMDB ou Simkl. O zurg busca essa lista e os novos episódios conforme eles vão ao ar. Requer apoio. Veja [Lista de desejados do DMM](../zurg/guides/dmm-wanted.md).
+- **Seerr Overseerr e Jellyseerr** podem usar o DMM como Radarr e Sonarr. Os pedidos então vão para sua lista de desejados para o zurg buscar. Requer apoio. Veja [Seerr pelo DMM](seerr.md).
 - **rex-direct** dá a um rex reivindicado seu próprio endereço e certificado. Veja [rex-direct](../rex/any-source.md#rex-direct).
 
-Tudo o que um apoio libera e onde cada coisa é configurada está em [O que um patrocínio te dá](../guides/sponsorship.md).
+Tudo o que um apoio libera e onde cada coisa é configurada está em [O que um apoio oferece](../guides/sponsorship.md).
 
 ## Quando algo está errado {#when-something-is-wrong}
 
@@ -98,7 +98,7 @@ Não. DMM é um projeto de código aberto que funciona com Real-Debrid e outros 
 
 ### É de graça? {#is-it-free}
 
-Sim. Você precisa de uma conta própria de debrid, que é um serviço pago. Um patrocínio do DMM adiciona extras como a lista de desejos e os indexadores: veja [O que um patrocínio oferece](../guides/sponsorship.md).
+Sim. Você precisa de uma conta própria de debrid, que é um serviço pago. Um patrocínio do DMM adiciona extras como a lista de desejados e os indexadores: veja [O que um patrocínio oferece](../guides/sponsorship.md).
 
 ### Quais serviços funcionam? {#which-services-work}
 

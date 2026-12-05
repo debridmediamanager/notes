@@ -59,11 +59,11 @@ Masih bingung? Tanyakan di forum **dmm-support** di [Discord](https://discord.co
 
 ### Bagaimana cara menambahkan hash list ke library saya sendiri? {#how-do-i-add-hash-lists-to-my-own-library}
 
-Buka daftarnya, masuk ke DMM dengan layanan debrid Anda, lalu tekan tombol layanan Anda pada sebuah baris, atau **RD Download** (atau **Download** layanan Anda) untuk semua yang ditampilkan. Lihat [Tambahkan list ke library kamu](#add-a-list-to-your-library).
+Buka daftarnya, masuk ke DMM dengan layanan debrid Anda, lalu tekan tombol layanan Anda pada sebuah baris, atau **RD Download** (atau **Download** layanan Anda) untuk semua yang ditampilkan. Lihat [Menambahkan daftar ke pustaka Anda](#add-a-list-to-your-library).
 
 ### Kenapa semua item di hash list saya tersembunyi? {#why-are-all-the-items-in-my-hash-list-hidden}
 
-DMM menyembunyikan apa yang sudah ada di library Anda dan apa yang tidak ada di cache layanan Anda. Kotak **hidden** menunjukkan jumlahnya. **Show All** menampilkan sisanya.
+DMM menyembunyikan apa yang sudah ada di pustaka Anda dan apa yang tidak ada di cache layanan Anda. Kotak **hidden** menunjukkan jumlahnya. **Show All** menampilkan sisanya.
 
 ### Kenapa acara TV tidak muncul di hash list? {#why-dont-tv-shows-show-up-in-a-hash-list}
 
@@ -75,7 +75,7 @@ Di Real-Debrid, DMM menambahkan satu rilis per menit supaya Real-Debrid tidak me
 
 ### Apakah ada API untuk menanyakan hash list? {#is-there-an-api-to-query-the-hash-lists}
 
-Tidak ada search API. Setiap shared list adalah sebuah file di [repositori hashlists](https://github.com/debridmediamanager/hashlists) yang publik di GitHub. Setiap halaman mengarahkan ke DMM dengan list dikemas ke dalam link setelah `#` (JSON nama, hash, dan ukuran yang dikompresi dengan lz-string). List yang sangat besar disimpan di sebelahnya sebagai `lists/<id>.txt`.
+Tidak ada API pencarian. Setiap daftar yang dibagikan adalah sebuah file di [repositori hashlists](https://github.com/debridmediamanager/hashlists) yang publik di GitHub. Setiap halaman mengarahkan ke DMM dengan daftar dikemas ke dalam link setelah `#` (JSON nama, hash, dan ukuran yang dikompresi dengan lz-string). Daftar yang sangat besar disimpan di sebelahnya sebagai `lists/<id>.txt` sebagai gantinya.
 
 ### Apakah membagikan list juga membagikan akun saya? {#does-sharing-a-list-share-my-account}
 

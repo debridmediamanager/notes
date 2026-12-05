@@ -42,4 +42,4 @@ Kein Button? Prüfe diese Punkte:
 
 - Im Popup des Managers steht **Debrid Media Manager**, und der Schalter ist eingeschaltet.
 - Safari erlaubt dem Manager, auf dieser Seite zu laufen. Wenn er nachfragt, wähle **Always Allow on Every Website**.
-- Die Seite ist vollständig geladen. Seiten wie TMDB, Wikipedia und AniList zeigen den Button ein paar Sekunden nach der Seite selbst.
+- Die Seite ist vollständig geladen. Seiten wie TMDB, Wikipedia und AniList zeigen den Button einen Moment nach der Seite selbst.

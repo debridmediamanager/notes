@@ -67,7 +67,7 @@ Bloqué ? Demande sur le forum **dmm-cast-support** du [Discord](https://discord
 
 ## Questions
 
-### Puis-je chercher DMM dans Stremio ? {#can-i-search-dmm-in-stremio}
+### Puis-je faire des recherches dans DMM depuis Stremio ? {#can-i-search-dmm-in-stremio}
 
 Non. DMM Cast n'ajoute aucune recherche à Stremio, et la recherche de Stremio n'affiche rien venant de lui. Cherche sur [debridmediamanager.com](https://debridmediamanager.com) et appuie sur **Cast**. Depuis un titre déjà ouvert dans Stremio, la ligne ✨ te mène à ce titre sur DMM.
 

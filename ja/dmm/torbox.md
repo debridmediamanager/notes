@@ -1,4 +1,4 @@
-# TorBox での DMM {#torbox-in-dmm}
+# DMM での TorBox {#torbox-in-dmm}
 
 DMMはTorBoxの有料プラン（Essential、Standard、Pro）で動作します。[torbox.app/settings](https://torbox.app/settings)からAPIキーをコピーして、DMMの**Connect Torbox**ページに貼り付けてください。その後検索すると、TorBoxにすでにあるリリースには**Instant TB**が表示されます。無料プランはAPIアクセスがないため、DMMでは使えません。また、UsenetのリリースをTorBoxに送るにはProプランが必要です。
 
@@ -8,7 +8,7 @@ DMMはTorBoxの有料プラン（Essential、Standard、Pro）で動作します
 2. **Get API Key from Torbox** を押します。[torbox.app/settings](https://torbox.app/settings) が開き、そこにAPIキーがあります。
 3. キーを **API Key** に貼り付け、**Save API Key** を押します。
 
-![DMM's Connect Torbox page turning down a free-plan key, key blurred](../assets/dmm-torbox/01-free-plan.webp)
+![無料プランのキーを拒否しているDMMのConnect Torboxページ（キーはぼかし済み）](../assets/dmm-torbox/01-free-plan.webp)
 
 サインインできたら、ホームページに **Cast for TB** と **Requests** が表示されます。**Debrid services** には、TorBoxアカウントが ✓ 付きで一覧されます。それを押すと、プランと期限を確認できます。また、**Add another account** や **Logout** もここから操作できます。
 
@@ -66,7 +66,7 @@ TorBox は、Usenet のダウンロードをキャッシュしてから 30 日�
 
 ## TorBox でリクエストを満たす {#fill-requests-with-torbox}
 
-Real-Debrid のユーザーは、DMM の[リクエストボード](https://debridmediamanager.com/requests)でリリースを頼めます。ホームページで **Requests** を押し、TorBox にキャッシュ済みのリリースで **Fulfil** を押してください。TorBox 側のリリースが Real-Debrid のアカウントに送られます。10 回送るごとに DMM のスポンサー特典が 7 日分もらえます。[お金を払わずに獲得する方法](../guides/sponsorship.md#earn-it-without-paying)を参照してください。
+Real-Debrid のユーザーは、DMM の[リクエストボード](https://debridmediamanager.com/requests)でリリースを頼めます。ホームページで **Requests** を押し、TorBox にキャッシュ済みのリリースで **Fulfil** を押してください。リリースはあなたの TorBox から、リクエストしたユーザーの Real-Debrid に送られます。10 回送るごとに DMM のスポンサー特典が 7 日分もらえます。[お金を払わずに獲得する方法](../guides/sponsorship.md#earn-it-without-paying)を参照してください。
 
 ## 問題が起きたとき {#when-something-is-wrong}
 
@@ -89,11 +89,11 @@ TorBox自体がダウンしていないか確認するには、[TorBoxは今ダ�
 
 ### zurg の無料プランでは TorBox に対応していないのですか? {#is-torbox-support-not-on-the-free-tier-of-zurg}
 
-zurgの無料の公開ビルドはReal-Debridのみ対応しています。TorBox、その他のサービス、Usenetは、スポンサー向けのzurgのnightlyビルドに含まれています。zurgは無料アカウントを読み取れないため、TorBoxのプランも有料である必要があります。設定は[zurgでのTorBoxの設定](../zurg/providers/torbox.md)を参照してください。
+そのとおりです。zurgの無料の公開ビルドはReal-Debridのみ対応しています。TorBox、その他のサービス、Usenetは、スポンサー向けのzurgのnightlyビルドに含まれています。zurgは無料アカウントを読み取れないため、TorBoxのプランも有料である必要があります。設定は[zurgでのTorBoxの設定](../zurg/providers/torbox.md)を参照してください。
 
 ### zurg が間違った TorBox プランを使っている? {#zurg-uses-the-wrong-torbox-plan}
 
-zurgのnightly版で2026年10月3日より前のものは、TorBoxのPro planをStandardとして扱い、同時ダウンロード数を10ではなく5にしてしまいます。zurgを更新してください。残りの内容は[zurgでのTorBoxの制限](../zurg/providers/torbox-limits.md)にあります。
+zurgのnightly版で2026年10月3日より前のものは、TorBoxのProプランをStandardとして扱い、同時ダウンロード数を10ではなく5にしてしまいます。zurgを更新してください。残りの内容は[zurgでのTorBoxの制限](../zurg/providers/torbox-limits.md)にあります。
 
 ### TB で検索結果が出てこない? {#no-search-results-with-tb}
 

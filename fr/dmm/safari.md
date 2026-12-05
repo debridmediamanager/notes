@@ -1,6 +1,6 @@
 # Boutons DMM dans Safari {#dmm-buttons-in-safari}
 
-Le navigateur extension DMM ajoute un bouton **DMM🔎** sur les sites de films et de séries. Il ouvre le titre sur DMM. À côté des liens magnet, il ajoute un bouton **DMM🧲** qui envoie le torrent dans ta bibliothèque DMM.
+L'extension de navigateur DMM ajoute un bouton **DMM🔎** sur les sites de films et de séries. Il ouvre le titre sur DMM. À côté des liens magnet, il ajoute un bouton **DMM🧲** qui envoie le torrent dans ta bibliothèque DMM.
 
 Sur Chrome et Firefox, installe l'[extension Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm) ou l'[module complémentaire Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/). Safari utilise le même code sous forme de [script utilisateur Greasy Fork](https://greasyfork.org/en/scripts/463268-debrid-media-manager), avec un gestionnaire de scripts utilisateur.
 

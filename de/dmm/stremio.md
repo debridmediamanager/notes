@@ -67,7 +67,7 @@ Du hängst fest? Frag im Forum **dmm-cast-support** auf [Discord](https://discor
 
 ## Fragen {#questions}
 
-### Kann ich in Stremio nach DMM suchen? {#can-i-search-dmm-in-stremio}
+### Kann ich DMM in Stremio durchsuchen? {#can-i-search-dmm-in-stremio}
 
 Nein. DMM Cast fügt Stremio keine Suche hinzu, und die Suche in Stremio zeigt nichts davon an. Suche auf [debridmediamanager.com](https://debridmediamanager.com) und drücke **Cast**. Von einem Titel, den du bereits in Stremio geöffnet hast, bringt dich die ✨-Zeile direkt zu diesem Titel auf DMM.
 

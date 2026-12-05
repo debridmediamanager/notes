@@ -1,6 +1,6 @@
 # DMMハッシュリスト：他の人のライブラリを自分のものに追加 {#dmm-hash-lists-add-someones-library-to-yours}
 
-ハッシュリストとは、DMM を使ってだれかがデブリッドのライブラリから共有したリリースの一覧です。リストを開き、DMM にデブリッドサービスでサインインして、サービスのボタンを押してください。リリースが自分のアカウントに追加されます。共有リストは [hashlists.debridmediamanager.com](https://hashlists.debridmediamanager.com) にあり、DMM の **Library** にある **Share List** から自分のリストを共有できます。
+ハッシュリストとは、DMM を使ってだれかがdebrid ライブラリから共有したリリースの一覧です。リストを開き、DMM にdebrid サービスでサインインして、サービスのボタンを押してください。リリースが自分のアカウントに追加されます。共有リストは [hashlists.debridmediamanager.com](https://hashlists.debridmediamanager.com) にあり、DMM の **Library** にある **Share List** から自分のリストを共有できます。
 
 リストにはリリース名、そのハッシュ、サイズが入っています。ファイルやアカウントは含まれません。
 
@@ -59,7 +59,7 @@
 
 ### 自分のライブラリにハッシュリストを追加するには？ {#how-do-i-add-hash-lists-to-my-own-library}
 
-リストを開き、DMM にデブリッドサービスでサインインしてから、行ごとにサービスのボタンを押すか、表示されているすべてのものに対して **RD Download**（またはサービスの **Download**）を押します。詳しくは [リストを自分のライブラリに追加](#add-a-list-to-your-library) を参照してください。
+リストを開き、DMM にdebrid サービスでサインインしてから、行ごとにサービスのボタンを押すか、表示されているすべてのものに対して **RD Download**（またはサービスの **Download**）を押します。詳しくは [リストを自分のライブラリに追加](#add-a-list-to-your-library) を参照してください。
 
 ### ハッシュリストのアイテムがすべて非表示になるのはなぜ？ {#why-are-all-the-items-in-my-hash-list-hidden}
 
@@ -67,7 +67,7 @@ DMMは、ライブラリにすでにあるものや、サービスにキャッ�
 
 ### ハッシュリストにTV番組が表示されないのはなぜ？ {#why-dont-tv-shows-show-up-in-a-hash-list}
 
-**TV Shows**を上のリストで押してください。**0 TV Shows**と表示されている場合、そのリストにはドラマがないということです。共有リストのほとんどは映画です。サービスにないドラマは非表示になっているので、**Show All**を試してください。
+リストの上部にある**TV Shows**を押してください。**0 TV Shows**と表示されている場合、そのリストにはドラマがないということです。共有リストのほとんどは映画です。サービスにないドラマは非表示になっているので、**Show All**を試してください。
 
 ### ハッシュリストの追加がこんなに遅いのはなぜ？ {#why-is-adding-a-hash-list-so-slow}
 

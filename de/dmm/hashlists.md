@@ -21,7 +21,7 @@ Eine Liste enthält Release-Namen, ihre Hashes und Größen. Keine Dateien und k
 4. Drücke den Button in einer Zeile (**RD**, **TB**, **AD**, **PM**, **OC** oder **DL**), um nur dieses eine Release hinzuzufügen.
 5. Oder drücke **RD Download** (**TB Download**, **PM Download** und so weiter), um alle angezeigten Releases hinzuzufügen. Die Zahl darauf ist die Anzahl. DMM fragt vorher nach, zum Beispiel **Add 11 releases to Premiumize?**: Drücke **Add 11**, um zu starten.
 
-![A shared hash list of open movies in DMM, signed in with Premiumize](../assets/dmm-hashlists/01-hash-list.webp)
+![Eine geteilte Hash-Liste offener Filme in DMM, angemeldet mit Premiumize](../assets/dmm-hashlists/01-hash-list.webp)
 
 **Show All** zeigt auch die Releases, die dein Dienst nicht hat, und **Show Instant** wechselt wieder zu den gecachten.
 

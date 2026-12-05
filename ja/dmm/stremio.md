@@ -79,11 +79,11 @@ Debrid-Link の場合、キャストするとそのリリースがアカウン�
 
 Real-Debrid、TorBox、AllDebrid、Premiumize、Offcloud、Debrid-Link、Easynews。それぞれに専用のCastページと専用のアドオンがあります。Stremioで使いたいアカウントごとに1つずつインストールしてください。
 
-### Stremio に Cast だけ表示されて stream が出ないのはなぜ？ {#why-does-stremio-show-only-cast-and-no-stream}
+### Stremio に Cast だけ表示されて ストリームが出ないのはなぜ？ {#why-does-stremio-show-only-cast-and-no-stream}
 
 タイトルにはまだ何もキャストされていません。✨ の行を押して、DMM でリリースをキャストしてから、もう一度 Stremio でそのタイトルを開いてください。
 
-### Stremio でデビッドライブラリ全体を再生できますか？ {#can-i-play-my-whole-debrid-library-in-stremio}
+### Stremio でdebrid ライブラリ全体を再生できますか？ {#can-i-play-my-whole-debrid-library-in-stremio}
 
 はい。Stremio の Board にある **DMM Library** の行には、あなたのアカウントにあるすべてのアイテムが表示されます（Easynews のものは除きます）。アイテムを開くと、そのファイルが見られます。
 

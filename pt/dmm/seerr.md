@@ -9,7 +9,7 @@ Isso é para patrocinadores. O Seerr faz login com a chave de API do DMM vinda d
 
 ## O que você precisa {#what-you-need}
 
-- zurg lendo sua lista de desejados do DMM com `dmm_api_key` no `config.yml`. Veja [Busque o que você quiser no DMM](../zurg/guides/dmm-wanted.md#what-you-need).
+- zurg lendo sua lista de desejados do DMM com `dmm_api_key` no `config.yml`. Veja [Buscar o que você quer do DMM](../zurg/guides/dmm-wanted.md#what-you-need).
 - Seerr configurado com seu servidor Plex, Jellyfin ou Emby para que ele saiba quais episódios você tem.
 
 ## Adicionar o DMM como Radarr {#add-dmm-as-radarr}
@@ -71,12 +71,12 @@ Seerr lê a lista do DMM uma vez por dia em **Radarr Scan** e **Sonarr Scan**. P
 
 Abra o título no Seerr, clique no botão de engrenagem e depois em **Remove from Radarr** (ou **Remove from Sonarr**). Isso tira o título da sua lista de desejados. O que o zurg já baixou continua na sua biblioteca. **Open in Radarr** ao lado abre o título no DMM.
 
-Travou? Pergunte no fórum **dmm-support** do [Discord](https://discord.com/invite/7u4YjMThXP). [Obtendo ajuda](../guides/remote-help.md) explica o que incluir.
+Travou? Pergunte no fórum **dmm-support** do [Discord](https://discord.com/invite/7u4YjMThXP). [Como obter ajuda](../guides/remote-help.md) explica o que incluir.
 
 ## Seerr via DMM ou a fonte Seerr própria do zurg {#seerr-through-dmm-or-zurgs-own-seerr-source}
 
 zurg também consegue ler o próprio Seerr, com uma [fonte `seerr`](../zurg/guides/acquisition.md#configuration).
 Use apenas uma das duas opções, não as duas:
 
-- **Pelo DMM**, o Seerr só precisa acessar a internet. Os pedidos aparecem na sua lista de desejos, ao lado do que você adicionou com **Want**, e o scan diário do Seerr marca como disponíveis os filmes que o zurg baixou.
+- **Pelo DMM**, o Seerr só precisa acessar a internet. Os pedidos aparecem na sua lista de desejados, ao lado do que você adicionou com **Want**, e o scan diário do Seerr marca como disponíveis os filmes que o zurg baixou.
 - **A fonte própria do zurg** trata um pedido em 4K separado de um pedido em 1080p, mas o zurg precisa conseguir acessar o Seerr.

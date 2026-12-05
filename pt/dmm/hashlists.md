@@ -45,7 +45,7 @@ Para compartilhar uma única versão sem publicar nada, clique no ícone de comp
 | O que você vê | O que fazer |
 |---|---|
 | **Login to RD/AD/TB/PM/OC/DL to download** | Você não está logado no DMM neste navegador. Faça login e abra a lista de novo. |
-| Tudo está **hidden** e a lista parece vazia | Linhas hidden já estão na sua biblioteca, ou o seu serviço não as tem. Pressione **Show All**. |
+| Tudo está **hidden** e a lista parece vazia | Linhas ocultas já estão na sua biblioteca, ou o seu serviço não as tem. Pressione **Show All**. |
 | **This hash list is still being published; refresh in a minute or two.** | A lista foi compartilhada há pouco. Espere um ou dois minutos e atualize a página. |
 | **0 files** e nenhuma linha | Essa lista está vazia. Pressione **Next hash list** ou **Random hash list**. |
 | **Everything already downloaded** | Todos os releases mostrados já estão na sua biblioteca. |
@@ -75,8 +75,8 @@ No Real-Debrid, o DMM adiciona um lançamento por minuto para que o Real-Debrid 
 
 ### Existe uma API para consultar as hash lists? {#is-there-an-api-to-query-the-hash-lists}
 
-Não existe API de busca. Cada lista compartilhada é um arquivo no [repositório de hashlists](https://github.com/debridmediamanager/hashlists) público do GitHub. Cada página aponta para o DMM com a lista empacotada no link depois de `#` (JSON com nomes, hashes e tamanhos comprimido com lz-string). Uma lista muito grande fica ao lado dela como `lists/<id>.txt`.
+Não existe API de busca. Cada lista compartilhada é um arquivo no [repositório de hashlists](https://github.com/debridmediamanager/hashlists) público do GitHub. Cada página aponta para o DMM com a lista empacotada no link depois de `#` (JSON com nomes, hashes e tamanhos comprimido com lz-string). Uma lista muito grande fica ao lado dela como `lists/<id>.txt`, em vez disso.
 
 ### Compartilhar uma lista compartilha a minha conta? {#does-sharing-a-list-share-my-account}
 
-Não recebi nenhum texto para traduzir. Por favor, cole o trecho da documentação que você quer que eu traduza.
+Não. Uma lista contém apenas nomes de releases, hashes e tamanhos.

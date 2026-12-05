@@ -1,4 +1,4 @@
-# 在 Stremio 中使用 DMM 与 DMM Cast {#use-dmm-in-stremio-with-dmm-cast}
+# 通过 DMM Cast 在 Stremio 中使用 DMM {#use-dmm-in-stremio-with-dmm-cast}
 
 DMM Cast 是 Debrid Media Manager 的 Stremio 插件。它让 DMM 出现在 Stremio 里:你在 DMM 上选一个资源,点击 **Cast**,Stremio 就会把它列为一个流媒体来源,从你自己的 debrid 或 Easynews 账号播放。简单来说:在 DMM 上登录,打开你的服务商的 Cast 页面,在 Stremio 中安装插件,然后在任意电影或剧集上点 **Cast**。
 
@@ -81,7 +81,7 @@ Real-Debrid、TorBox、AllDebrid、Premiumize、Offcloud、Debrid-Link 和 Easyn
 
 ### 为什么 Stremio 只显示 Cast 而没有播放源？ {#why-does-stremio-show-only-cast-and-no-stream}
 
-没有为该影片选定任何资源。点击 ✨ 行，在 DMM 上选择一个版本，然后再次在 Stremio 中打开该影片。
+尚未为该影片 cast 任何资源。点击 ✨ 行，在 DMM 上 cast 一个版本，然后再次在 Stremio 中打开该影片。
 
 ### 我能在 Stremio 中播放我的整个 debrid 库吗？ {#can-i-play-my-whole-debrid-library-in-stremio}
 

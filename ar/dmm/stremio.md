@@ -16,7 +16,7 @@ Cast هنا تعني إضافة DMM، وليس Chromecast أو عكس الشاش
 1. سجّل الدخول على [debridmediamanager.com](https://debridmediamanager.com) بمزوّدك. يتم تسجيل الدخول إلى Easynews من خلال **Settings**.
 2. في الصفحة الرئيسية لـ DMM اضغط على **Cast for RD** أو **Cast for TB** وهكذا. إذا سجّلت الدخول بعدة حسابات، فسترى صفًا واحدًا بعنوان **Cast** فيه زر لكل مزوّد. لكل مزوّد صفحة Cast خاصة به:
 
-   | Provider | Cast page |
+   | المزوّد | صفحة Cast |
    |---|---|
    | Real-Debrid | [debridmediamanager.com/stremio](https://debridmediamanager.com/stremio) |
    | TorBox | [debridmediamanager.com/stremio-torbox](https://debridmediamanager.com/stremio-torbox) |
@@ -38,9 +38,9 @@ Cast هنا تعني إضافة DMM، وليس Chromecast أو عكس الشاش
 
    ![الضغط على Cast (PM) في DMM](../assets/dmm-stremio/03-dmm-cast-button.webp)
 
-5. افتح العنوان في Stremio. ستظهر الإضافة لديك باسم **DMM Cast PM (Yours)** (أو RD وTB وغيرها لبقية المزوّدين). اضغط عليها للتشغيل.
+5. افتح العنوان في Stremio. سيظهر ما بثثته باسم **DMM Cast PM (Yours)** (أو RD وTB وغيرها لبقية المزوّدين). اضغط عليها للتشغيل.
 
-   ![Stremio يعرض الإضافة باسم DMM Cast PM (Yours)](../assets/dmm-stremio/04-stremio-streams.webp)
+   ![Stremio يعرض ما تم بثه باسم DMM Cast PM (Yours)](../assets/dmm-stremio/04-stremio-streams.webp)
 
 ## ما الذي يمكنك فعله أيضًا في Stremio {#what-else-you-get-in-stremio}
 
@@ -81,7 +81,7 @@ Real-Debrid وTorBox وAllDebrid وPremiumize وOffcloud وDebrid-Link وEasynew
 
 ### لماذا يعرض Stremio خيار Cast فقط ولا يعرض أي بث؟ {#why-does-stremio-show-only-cast-and-no-stream}
 
-لم يتم اختيار أي ملف لهذا العنوان بعد. اضغط على الصف ✨، واختر إصدارًا على DMM، ثم افتح العنوان في Stremio مرة أخرى.
+لم يتم تنفيذ Cast لأي شيء لهذا العنوان بعد. اضغط على الصف ✨، ونفّذ Cast لإصدار على DMM، ثم افتح العنوان في Stremio مرة أخرى.
 
 ### هل يمكنني تشغيل مكتبة debrid كاملة في Stremio؟ {#can-i-play-my-whole-debrid-library-in-stremio}
 
@@ -89,4 +89,4 @@ Real-Debrid وTorBox وAllDebrid وPremiumize وOffcloud وDebrid-Link وEasynew
 
 ### هل أحتاج إلى اشتراك رعاية؟ {#do-i-need-a-sponsorship}
 
-لا. بالنسبة إلى DMM Cast، الرعاية ترفع **Other streams limit** من خمسة إلى عشرة فقط. احصل على مفتاح DMM API الخاص بك من [gatekeeper](https://gatekeeper.debridmediamanager.com/) والصقه في **Settings** الخاصة بـ DMM.
+لا. بالنسبة إلى DMM Cast، لا تفعل الرعاية سوى رفع **Other streams limit** من خمسة إلى عشرة. احصل على مفتاح DMM API الخاص بك من [gatekeeper](https://gatekeeper.debridmediamanager.com/) والصقه في **Settings** الخاصة بـ DMM.

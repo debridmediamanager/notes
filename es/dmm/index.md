@@ -10,7 +10,7 @@ DMM es de código abierto y no forma parte de Real-Debrid ni de ningún otro ser
 2. En Real-Debrid, pulsa **Sign in with Real-Debrid**. DMM muestra un código: pulsa **Open real-debrid.com/device**, introduce el código allí y apruébalo. La página de DMM termina sola. También puedes pegar tu [API token](../guides/real-debrid-api-token.md) debajo de **or paste an API key** y pulsar **Save API Key**.
 3. Otros servicios: sigue su página de inicio de sesión. Si te pide una API key, cópiala desde tu cuenta en ese servicio, pégala y pulsa **Save API Key**.
 
-![DMM's sign-in page](../assets/dmm-index/01-sign-in.webp)
+![Página de inicio de sesión de DMM](../assets/dmm-index/01-sign-in.webp)
 
 ¿Tienes otro servicio también? Abre **Debrid services** en la página de inicio de DMM y pulsa su botón **Login**, por ejemplo **AllDebrid Login**.
 
@@ -22,13 +22,13 @@ DMM es de código abierto y no forma parte de Real-Debrid ni de ningún otro ser
 2. Pulsa el póster. La página del título muestra las versiones que DMM encontró.
 3. Pulsa el chip de tu servicio encima de los resultados (**RD**, **PM** y así sucesivamente) para mostrar solo las versiones que ese servicio ya tiene.
 
-![DMM's home page after signing in](../assets/dmm-index/02-home.webp)
+![Página de inicio de DMM tras iniciar sesión](../assets/dmm-index/02-home.webp)
 
 ## Qué significan los botones de una versión {#what-the-buttons-on-a-release-mean}
 
 ![Resultados de Sintel en DMM, con sesión iniciada en Premiumize](../assets/dmm-index/03-results.webp)
 
-| Button | What it does |
+| Botón | Qué hace |
 |---|---|
 | **Instant RD** (**Instant TB**, **Instant AD**, **Instant PM**, **Instant OC**, **Instant DL**) | Tu servicio ya tiene este lanzamiento. Púlsalo y estará en tu biblioteca al momento. |
 | **DL with RD** (**DL with TB** y así sucesivamente; **Add to DL** en Debrid-Link) | Tu servicio todavía no lo tiene. Al pulsarlo se añade igualmente y el servicio lo descarga primero. Elige uno **Instant** si quieres verlo ya. [Por qué pasa esto](../guides/torrent-being-downloaded-to-debrid.md). |
@@ -50,7 +50,7 @@ Pulsa **Library** en la página de inicio. Muestra todo lo que hay en las cuenta
 - Busca con **search by filename/hash/id, supports regex**, o filtra con **Movies**, **TV shows** y **Others**.
 - Pulsa una fila para ver sus detalles y sus botones **Hashlist**, **Delete**, **Cast** y **Copy**. Los iconos al final de cada fila hacen lo mismo.
 - **Backup** guarda tu lista en un archivo `.dmm.json`. **RD Restore** (**PM Restore** y así sucesivamente) vuelve a añadir una lista guardada.
-- **Share List** convierte lo que se muestra, o lo que hayas seleccionado, en una [hash list](hashlists.md) que otras personas pueden añadir a sus propias cuentas.
+- **Share List** convierte lo que se muestra, o lo que hayas seleccionado, en una [lista de hashes](hashlists.md) que otras personas pueden añadir a sus propias cuentas.
 - **Delete List** elimina todo lo que se muestra, tras una confirmación con **Yes, delete!**. Busca o selecciona antes.
 
 ## Dónde seguir {#where-to-go-next}
@@ -69,16 +69,16 @@ DMM también da servicio a los otros proyectos:
 - **Seerr Overseerr y Jellyseerr** pueden usar DMM como si fuera Radarr y Sonarr. Las solicitudes entonces van a tu lista de deseados para que zurg las descargue. Requiere patrocinio. Consulta [Seerr a través de DMM](seerr.md).
 - **rex-direct** le da a un rex reclamado su propia dirección y certificado. Consulta [rex-direct](../rex/any-source.md#rex-direct).
 
-Todo lo que abre un patrocinio y dónde se configura cada cosa está en [Lo que te da un patrocinio](../guides/sponsorship.md).
+Todo lo que abre un patrocinio y dónde se configura cada cosa está en [Qué te da un patrocinio](../guides/sponsorship.md).
 
 ## Cuando algo va mal {#when-something-is-wrong}
 
 | Lo que ves | Qué hacer |
 |---|---|
-| **Real-Debrid rechazó esa clave de API.** | El token que pegaste no funciona. Cópialo de nuevo desde [real-debrid.com/apitoken](https://real-debrid.com/apitoken), o pulsa **Sign in with Real-Debrid** en su lugar. Más información en [Tu token de API de Real-Debrid](../guides/real-debrid-api-token.md). |
+| **Real-Debrid rejected that API key.** | El token que pegaste no funciona. Cópialo de nuevo desde [real-debrid.com/apitoken](https://real-debrid.com/apitoken), o pulsa **Sign in with Real-Debrid** en su lugar. Más información en [Tu token de API de Real-Debrid](../guides/real-debrid-api-token.md). |
 | **That code expired before it was approved. Try again.** | El código de Real-Debrid caducó. Pulsa **Sign in with Real-Debrid** otra vez y aprueba el código nuevo más rápido. |
 | **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** | El plan gratuito de TorBox no se puede usar con DMM. Mejora tu plan, o inicia sesión con otro servicio. |
-| Only **DL with RD** buttons, no **Instant RD** | Tu servicio no tiene ninguno de estos lanzamientos en caché. Pulsa uno y espera a que se descargue, o prueba con otro lanzamiento. |
+| Solo botones **DL with RD**, ningún **Instant RD** | Tu servicio no tiene ninguno de estos lanzamientos en caché. Pulsa uno y espera a que se descargue, o prueba con otro lanzamiento. |
 
 ¿Te atascas? Pregunta en el foro **dmm-support** de [Discord](https://discord.com/invite/7u4YjMThXP). [Pedir ayuda](../guides/remote-help.md) explica qué incluir.
 

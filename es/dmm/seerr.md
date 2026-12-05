@@ -6,14 +6,14 @@ Es para patrocinadores. Seerr inicia sesión con la clave de API de DMM que obti
 
 ## Lo que necesitas {#what-you-need}
 
-- zurg leyendo tu lista de deseados con `dmm_api_key` en `config.yml`. Mira [Trae lo que quieras desde DMM](../zurg/guides/dmm-wanted.md#what-you-need).
+- zurg leyendo tu lista de deseados con `dmm_api_key` en `config.yml`. Mira [Obtén lo que quieres de DMM](../zurg/guides/dmm-wanted.md#what-you-need).
 - Seerr configurado con tu servidor de Plex, Jellyfin o Emby para que sepa qué episodios tienes.
 
 ## Añadir DMM como Radarr {#add-dmm-as-radarr}
 
 En Seerr, abre **Settings → Services** y pulsa **Add Radarr Server**. Rellénalo así:
 
-| Field | Value |
+| Campo | Valor |
 |---|---|
 | Default Server | marcada |
 | 4K Server | desmarcada |

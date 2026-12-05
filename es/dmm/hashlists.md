@@ -1,6 +1,6 @@
 # DMM hash lists: añade la biblioteca de otra persona a la tuya {#dmm-hash-lists-add-someones-library-to-yours}
 
-Una hash list es una lista de releases que alguien compartió desde su biblioteca de debrid a través de DMM. Ábrela, inicia sesión en DMM con tu servicio de debrid y pulsa el botón de tu servicio: los releases se añaden a tu propia cuenta. Las listas compartidas están en [hashlists.debridmediamanager.com](https://hashlists.debridmediamanager.com), y puedes compartir la tuya desde **Library** de DMM con **Share List**.
+Una lista de hashes es una lista de releases que alguien compartió desde su biblioteca de debrid a través de DMM. Ábrela, inicia sesión en DMM con tu servicio de debrid y pulsa el botón de tu servicio: los releases se añaden a tu propia cuenta. Las listas compartidas están en [hashlists.debridmediamanager.com](https://hashlists.debridmediamanager.com), y puedes compartir la tuya desde **Library** de DMM con **Share List**.
 
 Una lista contiene nombres de releases, sus hashes y sus tamaños. No incluye archivos ni cuentas.
 
@@ -21,11 +21,11 @@ Una lista contiene nombres de releases, sus hashes y sus tamaños. No incluye ar
 4. Pulsa el botón de una fila (**RD**, **TB**, **AD**, **PM**, **OC** o **DL**) para añadir ese release.
 5. O pulsa **RD Download** (**TB Download**, **PM Download** y así sucesivamente) para añadir todos los releases mostrados. El número que aparece es la cantidad. DMM pregunta antes, por ejemplo **Add 11 releases to Premiumize?**: pulsa **Add 11** para empezar.
 
-![A shared hash list of open movies in DMM, signed in with Premiumize](../assets/dmm-hashlists/01-hash-list.webp)
+![Una hash list compartida de películas abiertas en DMM, con sesión iniciada en Premiumize](../assets/dmm-hashlists/01-hash-list.webp)
 
 **Show All** también muestra los releases que tu servicio no tiene, y **Show Instant** vuelve a mostrar solo los que están en caché.
 
-**RD Download** solo añade releases que Real-Debrid ya tiene, uno por minuto, porque Real-Debrid pausa las cuentas que añaden demasiado rápido. Sesenta releases tardan unas dos horas. Las adiciones se ejecutan en la página, así que mantén la pestaña abierta hasta que diga **Started 60 downloads.**
+**RD Download** solo añade releases que Real-Debrid ya tiene, uno por minuto, porque Real-Debrid pausa las cuentas que añaden demasiado rápido. Sesenta releases tardan alrededor de una hora. Las adiciones se ejecutan en la página, así que mantén la pestaña abierta hasta que diga **Started 60 downloads.** TorBox y AllDebrid omiten todo lo que no tienen en caché.
 
 ## Comparte tu propia biblioteca {#share-your-own-library}
 
@@ -75,7 +75,7 @@ En Real-Debrid, DMM añade una versión cada minuto para que Real-Debrid no paus
 
 ### ¿Existe una API para consultar las listas de hashes? {#is-there-an-api-to-query-the-hash-lists}
 
-No hay API de búsqueda. Cada lista compartida es un archivo en el [repositorio de hashlists](https://github.com/debridmediamanager/hashlists) público de GitHub. Cada página apunta a DMM con la lista metida en el enlace después de `#` (JSON comprimido con lz-string, con nombres, hashes y tamaños). Una lista muy grande está al lado como `lists/<id>.txt`.
+No hay API de búsqueda. Cada lista compartida es un archivo en el [repositorio de hashlists](https://github.com/debridmediamanager/hashlists) público de GitHub. Cada página apunta a DMM con la lista metida en el enlace después de `#` (JSON comprimido con lz-string, con nombres, hashes y tamaños). Una lista muy grande, en cambio, está al lado como `lists/<id>.txt`.
 
 ### ¿Compartir una lista comparte también mi cuenta? {#does-sharing-a-list-share-my-account}
 

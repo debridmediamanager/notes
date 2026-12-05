@@ -7,12 +7,12 @@ DMM est open source et ne fait pas partie de Real-Debrid ni d'aucun autre servic
 ## Se connecter {#sign-in}
 
 1. Ouvrez [debridmediamanager.com](https://debridmediamanager.com) et appuyez sur votre service : **Login with Real Debrid**, **Login with AllDebrid**, **Login with Torbox**, **Login with Premiumize**, **Login with Offcloud** ou **Login with Debrid-Link**.
-2. Sur Real-Debrid, appuyez sur **Sign in with Real-Debrid**. DMM affiche un code : appuyez sur **Open real-debrid.com/device**, saisissez le code là-bas et validez. La page DMM se termine toute seule. Vous pouvez aussi coller votre [API token](../guides/real-debrid-api-token.md) sous **or paste an API key** et appuyer sur **Save API Key**.
+2. Sur Real-Debrid, appuyez sur **Sign in with Real-Debrid**. DMM affiche un code : appuyez sur **Open real-debrid.com/device**, saisissez le code là-bas et validez. La page DMM se termine toute seule. Vous pouvez aussi coller votre [jeton API](../guides/real-debrid-api-token.md) sous **or paste an API key** et appuyer sur **Save API Key**.
 3. Autres services : suivez leur page de connexion. Si elle demande une clé API, copiez-la depuis votre compte sur ce service, collez-la et appuyez sur **Save API Key**.
 
 ![DMM's sign-in page](../assets/dmm-index/01-sign-in.webp)
 
-Vous avez un autre service ? Ouvrez **Debrid services** sur la page d'accueil de DMM et appuyez sur son bouton **Login**, par exemple **AllDebrid Login**.
+Vous avez aussi un autre service ? Ouvrez **Debrid services** sur la page d'accueil de DMM et appuyez sur son bouton **Login**, par exemple **AllDebrid Login**.
 
 Vous n'avez qu'Easynews ? Appuyez sur **Login with Easynews**. Vous pouvez rechercher sur Easynews et l'envoyer vers Stremio, mais la bibliothèque nécessite un compte debrid. Les sponsors peuvent aussi se connecter avec **Login with DMM key**.
 
@@ -28,7 +28,7 @@ Vous n'avez qu'Easynews ? Appuyez sur **Login with Easynews**. Vous pouvez reche
 
 ![Releases de Sintel sur DMM, connecté avec Premiumize](../assets/dmm-index/03-results.webp)
 
-| Button | What it does |
+| Bouton | Ce qu'il fait |
 |---|---|
 | **Instant RD** (**Instant TB**, **Instant AD**, **Instant PM**, **Instant OC**, **Instant DL**) | Votre service a déjà cette release. Appuyez dessus et elle est tout de suite dans votre bibliothèque. |
 | **DL with RD** (**DL with TB** et ainsi de suite ; **Add to DL** sur Debrid-Link) | Votre service ne l'a pas encore. Appuyer dessus l'ajoute quand même, et le service la télécharge d'abord. Choisissez un bouton **Instant** si vous voulez regarder tout de suite. [Pourquoi cela arrive](../guides/torrent-being-downloaded-to-debrid.md). |
@@ -50,7 +50,7 @@ Appuyez sur **Library** sur la page d'accueil. Elle liste tout ce qui se trouve 
 - Recherchez avec **search by filename/hash/id, supports regex**, ou affinez avec **Movies**, **TV shows** et **Others**.
 - Appuyez sur une ligne pour voir ses détails, ainsi que ses boutons **Hashlist**, **Delete**, **Cast** et **Copy**. Les icônes à la fin de chaque ligne font la même chose.
 - **Backup** enregistre votre liste dans un fichier `.dmm.json`. **RD Restore** (**PM Restore** et ainsi de suite) rajoute une liste sauvegardée.
-- **Share List** transforme ce qui est affiché, ou ce que vous avez sélectionné, en une [hash list](hashlists.md) que d'autres personnes peuvent ajouter à leurs propres comptes.
+- **Share List** transforme ce qui est affiché, ou ce que vous avez sélectionné, en une [liste de hashes](hashlists.md) que d'autres personnes peuvent ajouter à leurs propres comptes.
 - **Delete List** supprime tout ce qui est affiché, après une confirmation **Yes, delete!**. Recherchez ou sélectionnez d'abord.
 
 ## Où aller ensuite {#where-to-go-next}
@@ -75,10 +75,10 @@ Tout ce qu'un sponsoring débloque, et l'endroit où chaque chose se configure, 
 
 | Ce que vous voyez | Quoi faire |
 |---|---|
-| **Real-Debrid a rejeté cette clé API.** | Le jeton que vous avez collé n'est pas valide. Copiez-le à nouveau depuis [real-debrid.com/apitoken](https://real-debrid.com/apitoken), ou appuyez sur **Sign in with Real-Debrid** à la place. Plus d'infos dans [Votre jeton API Real-Debrid](../guides/real-debrid-api-token.md). |
+| **Real-Debrid rejected that API key.** | Le jeton que vous avez collé n'est pas valide. Copiez-le à nouveau depuis [real-debrid.com/apitoken](https://real-debrid.com/apitoken), ou appuyez sur **Sign in with Real-Debrid** à la place. Plus d'infos dans [Votre jeton API Real-Debrid](../guides/real-debrid-api-token.md). |
 | **That code expired before it was approved. Try again.** | Le code Real-Debrid a expiré. Appuyez à nouveau sur **Sign in with Real-Debrid** et validez le nouveau code plus vite. |
 | **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** | L'offre gratuite de TorBox ne peut pas être utilisée avec DMM. Passez à une offre payante, ou connectez-vous avec un autre service. |
-| Only **DL with RD** buttons, no **Instant RD** | Votre service n'a aucune de ces versions en cache. Appuyez sur l'une d'elles et attendez qu'elle se télécharge, ou essayez une autre version. |
+| Uniquement des boutons **DL with RD**, aucun **Instant RD** | Votre service n'a aucune de ces versions en cache. Appuyez sur l'une d'elles et attendez qu'elle se télécharge, ou essayez une autre version. |
 
 Vous êtes bloqué ? Posez votre question dans le forum **dmm-support** sur [Discord](https://discord.com/invite/7u4YjMThXP). [Obtenir de l'aide](../guides/remote-help.md) indique quoi inclure.
 
@@ -102,4 +102,4 @@ Oui. Il vous faut votre propre compte debrid, qui est un service payant. Un parr
 
 ### Quels services fonctionnent ? {#which-services-work}
 
-Real-Debrid, AllDebrid, TorBox (forfaits payants), Premiumize, Offcloud et Debrid-Link. Easynews fonctionne pour la recherche et le casting, mais pas pour la bibliothèque.
+Real-Debrid, AllDebrid, TorBox (forfaits payants), Premiumize, Offcloud et Debrid-Link. Easynews fonctionne pour la recherche et la diffusion (cast), mais pas pour la bibliothèque.

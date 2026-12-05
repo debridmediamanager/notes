@@ -21,7 +21,7 @@
 4. 点击某一行上的按钮（**RD**、**TB**、**AD**、**PM**、**OC** 或 **DL**），即可只添加该资源。
 5. 或者点击 **RD Download**（**TB Download**、**PM Download** 等）来添加所有显示的资源。按钮上的数字就是资源数量。DMM 会先询问，例如 **Add 11 releases to Premiumize?**，点击 **Add 11** 即可开始。
 
-![DMM 中一个共享的 hash 列表，展示已用 Premiumize 登录后的电影](../assets/dmm-hashlists/01-hash-list.webp)
+![DMM 中一个共享的 hash 列表，包含开放授权电影，已用 Premiumize 登录](../assets/dmm-hashlists/01-hash-list.webp)
 
 **Show All** 会同时列出你的服务没有的资源，**Show Instant** 则会切回仅显示已缓存的资源。
 
@@ -59,7 +59,7 @@
 
 ### 如何把哈希列表添加到我自己的库？ {#how-do-i-add-hash-lists-to-my-own-library}
 
-打开列表，用你的网盘服务登录 DMM，然后在某一行上点击对应服务的按钮，或者点击 **RD Download**（或你所用服务的 **Download**）来下载所有显示的内容。参见[将列表添加到你的库](#add-a-list-to-your-library)。
+打开列表，用你的 debrid 服务登录 DMM，然后在某一行上点击对应服务的按钮，或者点击 **RD Download**（或你所用服务的 **Download**）来下载所有显示的内容。参见[将列表添加到你的库](#add-a-list-to-your-library)。
 
 ### 为什么我哈希列表里的所有条目都被隐藏了？ {#why-are-all-the-items-in-my-hash-list-hidden}
 

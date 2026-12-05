@@ -22,7 +22,7 @@ Du hast nur Easynews? Drück auf **Login with Easynews**. Du kannst in Easynews 
 2. Drücke auf das Poster. Auf der Seite des Titels werden die Releases aufgelistet, die DMM gefunden hat.
 3. Drücke über den Ergebnissen auf den Chip deines Dienstes (**RD**, **PM** und so weiter), um nur Releases anzuzeigen, die dieser bereits hat.
 
-![DMM's home page after signing in](../assets/dmm-index/02-home.webp)
+![Startseite von DMM nach der Anmeldung](../assets/dmm-index/02-home.webp)
 
 ## Was die Buttons bei einem Release bedeuten {#what-the-buttons-on-a-release-mean}
 
@@ -73,9 +73,9 @@ Alles, was eine Sponsorschaft freischaltet, und wo jede Sache eingerichtet wird,
 
 ## Wenn etwas nicht stimmt {#when-something-is-wrong}
 
-| What you see | What to do |
+| Was du siehst | Was zu tun ist |
 |---|---|
-| **Real-Debrid rejected that API key.** | Der Token, den du eingefügt hast, funktioniert nicht. Kopier ihn erneut von [real-debrid.com/apitoken](https://real-debrid.com/apitoken) oder drück stattdessen auf **Sign in with Real-Debrid**. Mehr dazu in [Your Real-Debrid API token](../guides/real-debrid-api-token.md). |
+| **Real-Debrid rejected that API key.** | Der Token, den du eingefügt hast, funktioniert nicht. Kopier ihn erneut von [real-debrid.com/apitoken](https://real-debrid.com/apitoken) oder drück stattdessen auf **Sign in with Real-Debrid**. Mehr dazu in [Dein Real-Debrid-API-Token](../guides/real-debrid-api-token.md). |
 | **That code expired before it was approved. Try again.** | Der Real-Debrid-Code ist abgelaufen. Drück noch einmal auf **Sign in with Real-Debrid** und bestätige den neuen Code schneller. |
 | **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** | Der kostenlose TorBox-Plan lässt sich mit DMM nicht nutzen. Wechsle auf einen bezahlten Plan oder melde dich mit einem anderen Dienst an. |
 | Only **DL with RD** buttons, no **Instant RD** | Dein Dienst hat keine dieser Releases im Cache. Drück auf einen Button und warte, bis der Download fertig ist, oder probier ein anderes Release. |
@@ -102,4 +102,4 @@ Ja. Du brauchst dafür ein eigenes Debrid-Konto, und das ist ein kostenpflichtig
 
 ### Welche Dienste funktionieren? {#which-services-work}
 
-Real-Debrid, AllDebrid, TorBox (kostenpflichtige Tarife), Premiumize, Offcloud und Debrid-Link. Easynews funktioniert für die Suche und das Streamen, nicht für die Bibliothek.
+Real-Debrid, AllDebrid, TorBox (kostenpflichtige Tarife), Premiumize, Offcloud und Debrid-Link. Easynews funktioniert für die Suche und das Casten, nicht für die Bibliothek.

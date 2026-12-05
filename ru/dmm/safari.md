@@ -2,7 +2,7 @@
 
 DMM-расширение для браузера добавляет кнопку **DMM🔎** на сайты с фильмами и сериалами. Она открывает нужный тайтл в DMM. Рядом с magnet-ссылками появляется кнопка **DMM🧲**, которая добавляет торрент в твою библиотеку DMM.
 
-В Chrome и Firefox установи [расширение для Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm) или [дополнение для Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/). Safari использует тот же код как [пользовательский скрипт на Greasy Fork](https://greasyfork.org/en/scripts/463268-debrid-media-manager) с менеджером userscript.
+В Chrome и Firefox установи [расширение для Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm) или [дополнение для Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/). Safari использует тот же код как [пользовательский скрипт на Greasy Fork](https://greasyfork.org/en/scripts/463268-debrid-media-manager) с менеджером пользовательских скриптов.
 
 Выбери один менеджер:
 

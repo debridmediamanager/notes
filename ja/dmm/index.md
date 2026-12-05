@@ -1,8 +1,8 @@
 # DMMとは何か、そして使い方は? {#what-is-dmm-and-how-do-i-use-it}
 
-[Debrid Media Manager](https://debridmediamanager.com)（DMM）は、映画や番組を探して、デビッドアカウントに追加できる無料のウェブサイトです。対応サービスは Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud、Debrid-Link です。そのアカウントでサインインし、タイトルを検索して、リリースの **Instant RD**（またはご利用サービスのボタン）を押します。するとすぐにライブラリに入り、DMM、Stremio、Kodi で見られるほか、[zurg](../zurg/index.md) を通じて Plex でも再生できます。
+[Debrid Media Manager](https://debridmediamanager.com)（DMM）は、映画や番組を探して、debrid アカウントに追加できる無料のウェブサイトです。対応サービスは Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud、Debrid-Link です。そのアカウントでサインインし、タイトルを検索して、リリースの **Instant RD**（またはご利用サービスのボタン）を押します。するとすぐにライブラリに入り、DMM、Stremio、Kodi で見られるほか、[zurg](../zurg/index.md) を通じて Plex でも再生できます。
 
-DMM はオープンソースで、Real-Debrid やその他のサービスの一部ではありません。ファイルはご利用のデビッドサービスに残ります。
+DMM はオープンソースで、Real-Debrid やその他のサービスの一部ではありません。ファイルはご利用のdebrid サービスに残ります。
 
 ## サインイン {#sign-in}
 
@@ -65,8 +65,8 @@ DMM は他のプロジェクトにも機能を提供しています:
 
 - **zurg** は、各ファイルがどの映画やエピソードかを DMM に問い合わせます。スポンサーは [gatekeeper](https://gatekeeper.debridmediamanager.com/) から DMM API key を入手できます。キーがないと zurg はファイル名だけを頼りにするため、一致するタイトルが減ります。その違いについては [rex と zurg の併用](../rex/with-zurg.md#why-dmm-places-the-files) を参照してください。
 - **Sonarr、Radarr、Prowlarr** は、DMM を Torznab のトレント indexer や Newznab の Usenet indexer として検索できます。どちらもスポンサーシップが有効であることと DMM API key が必要です。設定方法は [Torznab](https://debridmediamanager.com/torznab) と [Newznab](https://debridmediamanager.com/newznab) のページにあります。
-- **ウォントリスト**: **Want** を押すか、Trakt、MDBList、TMDB、Simkl のリストをフォローします。zurg がリストを取得し、新しいエピソードが放送されるたびに追加します。スポンサーシップが必要です。詳しくは [DMM のウォントリスト](../zurg/guides/dmm-wanted.md) を参照してください。
-- **Seerr、Overseerr、Jellyseerr** は、DMM を Radarr や Sonarr の代わりに使えます。リクエストはウォントリストに入り、zurg が取得します。スポンサーシップが必要です。詳しくは [DMM 経由の Seerr](seerr.md) を参照してください。
+- **自分の Wanted リスト**: **Want** を押すか、Trakt、MDBList、TMDB、Simkl のリストをフォローします。zurg がリストを取得し、新しいエピソードが放送されるたびに追加します。スポンサーシップが必要です。詳しくは [DMM の Wanted リスト](../zurg/guides/dmm-wanted.md) を参照してください。
+- **Seerr、Overseerr、Jellyseerr** は、DMM を Radarr や Sonarr の代わりに使えます。リクエストは Wanted リストに入り、zurg が取得します。スポンサーシップが必要です。詳しくは [DMM 経由の Seerr](seerr.md) を参照してください。
 - **rex-direct** を使うと、登録済みの rex に専用のアドレスと証明書が割り当てられます。詳しくは [rex-direct](../rex/any-source.md#rex-direct) を参照してください。
 
 スポンサーシップで使えるようになる機能と、それぞれの設定場所は [スポンサーシップで得られるもの](../guides/sponsorship.md) にまとめてあります。
@@ -86,19 +86,19 @@ DMM は他のプロジェクトにも機能を提供しています:
 
 ### DMMって結局なに? {#what-actually-is-dmm}
 
-DMMはあなたのデバッドアカウント向けの検索サイトです。映画や番組のリリースを探し、どれがすでにあなたのサービスにあるかを教えてくれます。選んだものはアカウントに追加されます。DMM自体はファイルを一切保存しません。
+DMMはあなたのdebridアカウント向けの検索サイトです。映画や番組のリリースを探し、どれがすでにあなたのサービスにあるかを教えてくれます。選んだものはアカウントに追加されます。DMM自体はファイルを一切保存しません。
 
 ### 使い方は? {#how-do-i-use-it}
 
-サインインしたら、デブリッドサービスで作品を検索し、開いたうえでリリースの **Instant RD**（またはご利用のサービスの **Instant** ボタン）を押してください。そのあとは **Watch** を押すか、Stremio にキャストするか、zurg に Plex へ入れてもらいます。
+debrid サービスでサインインし、作品を検索して、開いたうえでリリースの **Instant RD**（またはご利用のサービスの **Instant** ボタン）を押してください。そのあとは **Watch** を押すか、Stremio にキャストするか、zurg に Plex へ入れてもらいます。
 
 ### DMMはReal-Debridが作っているの? {#is-dmm-made-by-real-debrid}
 
-DMMはオープンソースのプロジェクトで、Real-Debridを含む6つのサービスに対応しています。検索では「Real-Debrid Media Manager」という名前で探す人も多いです。
+いいえ。DMMはオープンソースのプロジェクトで、Real-Debridを含む6つのサービスに対応しています。検索では「Real-Debrid Media Manager」という名前で探す人も多いです。
 
 ### 無料ですか? {#is-it-free}
 
-はい。独自のデブリッドアカウントが必要で、これは有料サービスです。DMMのスポンサーシップに加入すると、ウォントリストやインデクサーなどの追加機能が使えます: [スポンサーシップで得られるもの](../guides/sponsorship.md)。
+はい。独自のdebrid アカウントが必要で、これは有料サービスです。DMMのスポンサーシップに加入すると、Wanted リストやインデクサーなどの追加機能が使えます: [スポンサーシップで得られるもの](../guides/sponsorship.md)。
 
 ### どのサービスが使えますか? {#which-services-work}
 

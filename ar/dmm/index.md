@@ -7,7 +7,7 @@ DMM مشروع مفتوح المصدر، وليس جزءًا من Real-Debrid أ
 ## تسجيل الدخول {#sign-in}
 
 1. افتح [debridmediamanager.com](https://debridmediamanager.com) واضغط على الخدمة التي تستخدمها: **Login with Real Debrid**، أو **Login with AllDebrid**، أو **Login with Torbox**، أو **Login with Premiumize**، أو **Login with Offcloud**، أو **Login with Debrid-Link**.
-2. على Real-Debrid، اضغط على **Sign in with Real-Debrid**. يعرض DMM رمزًا: اضغط على **Open real-debrid.com/device**، وأدخل الرمز هناك ووافق عليه. تنتهي صفحة DMM تلقائيًا. يمكنك أيضًا لصق [API token](../guides/real-debrid-api-token.md) الخاص بك تحت **or paste an API key** واضغط على **Save API Key**.
+2. على Real-Debrid، اضغط على **Sign in with Real-Debrid**. يعرض DMM رمزًا: اضغط على **Open real-debrid.com/device**، وأدخل الرمز هناك ووافق عليه. تنتهي صفحة DMM تلقائيًا. يمكنك أيضًا لصق [رمز API](../guides/real-debrid-api-token.md) الخاص بك تحت **or paste an API key** واضغط على **Save API Key**.
 3. الخدمات الأخرى: اتبع صفحة تسجيل الدخول الخاصة بها. عندما تطلب مفتاح API، انسخه من حسابك على تلك الخدمة، ثم الصقه واضغط على **Save API Key**.
 
 ![صفحة تسجيل الدخول في DMM](../assets/dmm-index/01-sign-in.webp)
@@ -50,7 +50,7 @@ DMM مشروع مفتوح المصدر، وليس جزءًا من Real-Debrid أ
 - ابحث باستخدام **search by filename/hash/id, supports regex**، أو صفِّ النتائج عبر **Movies** و**TV shows** و**Others**.
 - اضغط على أي صف لعرض تفاصيله وأزرار **Hashlist** و**Delete** و**Cast** و**Copy**. الأيقونات في نهاية كل صف تقوم بالوظيفة نفسها.
 - **Backup** يحفظ قائمتك في ملف `.dmm.json`. **RD Restore** (و**PM Restore** وغيرهما) يعيد إضافة قائمة محفوظة.
-- **Share List** يحوّل ما يظهر لك، أو ما اخترته، إلى [hash list](hashlists.md) يمكن للآخرين إضافته إلى حساباتهم.
+- **Share List** يحوّل ما يظهر لك، أو ما اخترته، إلى [قائمة hash](hashlists.md) يمكن للآخرين إضافته إلى حساباتهم.
 - **Delete List** يحذف كل ما يظهر، بعد تأكيد **Yes, delete!**. ابحث أو اختر أولاً.
 
 ## إلى أين تذهب بعد ذلك {#where-to-go-next}
@@ -65,8 +65,8 @@ DMM مشروع مفتوح المصدر، وليس جزءًا من Real-Debrid أ
 
 - **zurg** يسأل DMM عن الفيلم أو الحلقة التي يمثلها كل ملف. يحصل الراعي على مفتاح API الخاص بـ DMM من [gatekeeper](https://gatekeeper.debridmediamanager.com/). بدونه يعتمد zurg على أسماء الملفات وتتطابق عناوين أقل. يشرح [rex مع zurg](../rex/with-zurg.md#why-dmm-places-the-files) الفرق.
 - **Sonarr Radarr وProwlarr** يمكنها البحث في DMM كفهرس تورنت Torznab أو فهرس Usenet من نوع Newznab. كلاهما يحتاج إلى رعاية نشطة ومفتاح API الخاص بـ DMM. قم بإعدادهما في صفحتي [Torznab](https://debridmediamanager.com/torznab) و[Newznab](https://debridmediamanager.com/newznab).
-- **قائمة رغباتك**: اضغط **Want** أو تابع قائمة Trakt أو MDBList أو TMDB أو Simkl. يجلب zurg القائمة والحلقات الجديدة فور عرضها. تتطلب الرعاية. انظر [قائمة رغبات DMM](../zurg/guides/dmm-wanted.md).
-- **Seerr Overseerr وJellyseerr** يمكنها استخدام DMM كما تستخدم Radarr وSonarr. تصل الطلبات حينها إلى قائمة رغباتك ليجلبها zurg. تتطلب الرعاية. انظر [Seerr عبر DMM](seerr.md).
+- **قائمة المطلوبات الخاصة بك**: اضغط **Want** أو تابع قائمة Trakt أو MDBList أو TMDB أو Simkl. يجلب zurg القائمة والحلقات الجديدة فور عرضها. تتطلب الرعاية. انظر [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md).
+- **Seerr Overseerr وJellyseerr** يمكنها استخدام DMM على أنه Radarr وSonarr. تصل الطلبات حينها إلى قائمة المطلوبات الخاصة بك ليجلبها zurg. تتطلب الرعاية. انظر [Seerr عبر DMM](seerr.md).
 - **rex-direct** يمنح rex المُطالَب به عنوانًا وشهادة خاصة به. انظر [rex-direct](../rex/any-source.md#rex-direct).
 
 كل ما تفتحه الرعاية، وأين يُعدّ كل شيء، موجود في [ما تمنحك الرعاية](../guides/sponsorship.md).
@@ -78,7 +78,7 @@ DMM مشروع مفتوح المصدر، وليس جزءًا من Real-Debrid أ
 | **Real-Debrid rejected that API key.** | الرمز الذي لصقته ليس صالحًا. انسخه مرة أخرى من [real-debrid.com/apitoken](https://real-debrid.com/apitoken)، أو اضغط **Sign in with Real-Debrid** بدلًا من ذلك. لمزيد من التفاصيل راجع [Your Real-Debrid API token](../guides/real-debrid-api-token.md). |
 | **That code expired before it was approved. Try again.** | انتهت مهلة رمز Real-Debrid. اضغط **Sign in with Real-Debrid** مرة أخرى ووافق على الرمز الجديد في وقت أسرع. |
 | **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** | لا يمكن استخدام الخطة المجانية لـ TorBox مع DMM. قم بترقيتها، أو سجّل الدخول بخدمة أخرى. |
-| Only **DL with RD** buttons, no **Instant RD** | خدمتك لا تملك أيًا من هذه الإصدارات مخزنًا مؤقتًا. اضغط على أحدها وانتظر حتى ينتهي التنزيل، أو جرّب إصدارًا آخر. |
+| أزرار **DL with RD** فقط، دون **Instant RD** | خدمتك لا تملك أيًا من هذه الإصدارات مخزنًا مؤقتًا. اضغط على أحدها وانتظر حتى ينتهي التنزيل، أو جرّب إصدارًا آخر. |
 
 هل تحتاج إلى مساعدة؟ اسأل في منتدى **dmm-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يشرح [الحصول على المساعدة](../guides/remote-help.md) ما الذي يجب تضمينه.
 
@@ -90,7 +90,7 @@ DMM مشروع مفتوح المصدر، وليس جزءًا من Real-Debrid أ
 
 ### كيف أستخدمه؟ {#how-do-i-use-it}
 
-سجّل الدخول بخدمة الديبريد الخاصة بك، وابحث عن عنوان، وافتحه، ثم اضغط على **Instant RD** (أو زر **Instant** الخاص بخدمتك) على إصدار معين. بعد ذلك اضغط على **Watch**، أو أرسله إلى Stremio، أو دع zurg يضعه في Plex.
+سجّل الدخول بخدمة debrid الخاصة بك، وابحث عن عنوان، وافتحه، ثم اضغط على **Instant RD** (أو زر **Instant** الخاص بخدمتك) على إصدار معين. بعد ذلك اضغط على **Watch**، أو أرسله إلى Stremio، أو دع zurg يضعه في Plex.
 
 ### هل DMM من تطوير Real-Debrid؟ {#is-dmm-made-by-real-debrid}
 

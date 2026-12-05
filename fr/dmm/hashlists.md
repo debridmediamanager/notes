@@ -21,7 +21,7 @@ Une liste contient les noms des releases, leurs hashes et leurs tailles. Aucun f
 4. Appuyez sur le bouton d'une ligne (**RD**, **TB**, **AD**, **PM**, **OC** ou **DL**) pour ajouter cette seule version.
 5. Ou appuyez sur **RD Download** (**TB Download**, **PM Download** et ainsi de suite) pour ajouter toutes les versions affichées. Le chiffre sur le bouton indique leur nombre. DMM demande d'abord, par exemple **Add 11 releases to Premiumize?** : appuyez sur **Add 11** pour lancer.
 
-![A shared hash list of open movies in DMM, signed in with Premiumize](../assets/dmm-hashlists/01-hash-list.webp)
+![Une liste de hashs partagée de films ouverte dans DMM, connecté avec Premiumize](../assets/dmm-hashlists/01-hash-list.webp)
 
 **Show All** affiche aussi les versions que votre service n'a pas, et **Show Instant** revient aux versions en cache.
 
@@ -75,8 +75,8 @@ Sur Real-Debrid, DMM ajoute une version par minute pour que Real-Debrid ne suspe
 
 ### Existe-t-il une API pour interroger les listes de hash ? {#is-there-an-api-to-query-the-hash-lists}
 
-Il n'y a pas d'API de recherche. Chaque liste partagée est un fichier dans le [dépôt hashlists public](https://github.com/debridmediamanager/hashlists) sur GitHub. Chaque page pointe vers DMM avec la liste intégrée au lien après `#` (JSON compressé avec lz-string, contenant les noms, les hash et les tailles). Une très grande liste se trouve à côté, sous forme de `lists/<id>.txt`.
+Il n'y a pas d'API de recherche. Chaque liste partagée est un fichier dans le [dépôt hashlists public](https://github.com/debridmediamanager/hashlists) sur GitHub. Chaque page pointe vers DMM avec la liste intégrée au lien après `#` (JSON compressé avec lz-string, contenant les noms, les hash et les tailles). Une très grande liste se trouve plutôt à côté, sous forme de `lists/<id>.txt`.
 
 ### Le partage d'une liste partage-t-il mon compte ? {#does-sharing-a-list-share-my-account}
 
-Je n'ai pas encore de texte à traduire. Pourriez-vous me envoyer la page ou le passage en anglais ?
+Non. Une liste ne contient que des noms de release, des hashes et des tailles.

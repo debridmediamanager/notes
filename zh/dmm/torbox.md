@@ -47,7 +47,7 @@ TorBox 没有的版本会显示 **DL with TB**。点击后，TorBox 会先下载
 
 在首页点击 **Cast for TB**，然后从那里安装插件。接着在 TorBox 已缓存的任意资源上点击 **Cast (TB)**。所有步骤都写在 [在 Stremio 中使用 DMM](stremio.md) 中。
 
-在 Stremio 里，这个插件名为 **DMM Cast for TorBox**。它的 **DMM TB Library** 一行会列出你的 TorBox 种子，以及已完成的网盘和 Usenet 下载。
+在 Stremio 里，这个插件名为 **DMM Cast for TorBox**。它的 **DMM TB Library** 一行会列出你的 TorBox 种子，以及已完成的 Web 和 Usenet 下载。
 
 ## 将 Usenet 资源发送到 TorBox（Pro） {#send-usenet-releases-to-torbox-pro}
 
@@ -60,7 +60,7 @@ TorBox 没有的版本会显示 **DL with TB**。点击后，TorBox 会先下载
 
 ![DMM's Usenet tab with TorBox Pro: Send to TorBox](../assets/dmm-torbox/03-usenet-tab.webp)
 
-也登录了 Real-Debrid？列表标题会变成 **Send to Real-Debrid or TorBox**，并且会同时显示两个按钮。行末的文件图标则会改为保存 NZB 文件。刚接触 Usenet？先看看 [Usenet 新手入门](../guides/usenet-for-beginners.md)。
+也登录了 Real-Debrid？列表标题会变成 **Send to Real-Debrid or TorBox**，并且会同时显示两个按钮。行末的文件图标则用于保存 NZB 文件，而不是发送。刚接触 Usenet？先看看 [Usenet 新手入门](../guides/usenet-for-beginners.md)。
 
 TorBox 会在缓存某个 Usenet 下载 30 天后将其删除。想要再次获取的话，重新发送一次即可。
 
@@ -89,7 +89,7 @@ TorBox 本身是不是挂了？可以查看 [Is TorBox Down Or Just Me?](https:/
 
 ### zurg 的免费版不支持 TorBox 吗？ {#is-torbox-support-not-on-the-free-tier-of-zurg}
 
-好，说明一下。zurg 的免费公开版只支持 Real-Debrid。TorBox、其他服务和 Usenet 在 zurg 的每夜构建版中，仅供赞助者使用。由于 zurg 无法读取免费账户，你的 TorBox 方案也必须是付费的。请按照 [TorBox 与 zurg 的设置指南](../zurg/providers/torbox.md) 进行设置。
+没错。zurg 的免费公开版只支持 Real-Debrid。TorBox、其他服务和 Usenet 在 zurg 的每夜构建版中，仅供赞助者使用。由于 zurg 无法读取免费账户，你的 TorBox 方案也必须是付费的。请按照 [TorBox 与 zurg 的设置指南](../zurg/providers/torbox.md) 进行设置。
 
 ### zurg 用错了 TorBox 套餐？ {#zurg-uses-the-wrong-torbox-plan}
 

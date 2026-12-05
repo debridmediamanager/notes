@@ -61,7 +61,7 @@ Seerr 每天会在 **Radarr Scan** 和 **Sonarr Scan** 中读取一次 DMM 的�
 
 - **剧集**：在其剧集进入你的 Plex、Jellyfin 或 Emby 媒体库，并且 Seerr 对该服务器的扫描找到它们之前，会一直显示为 **Processing**。DMM 不知道 zurg 持有哪些剧集。
 
-## 删除标题 {#removing-a-title}
+## 删除影片条目 {#removing-a-title}
 
 在 Seerr 中打开该标题，点击齿轮按钮，然后选择 **Remove from Radarr**（或 **Remove from Sonarr**）。这样会将其从你的想看列表中移除。zurg 已经获取的内容仍会保留在你的媒体库中。旁边的 **Open in Radarr** 会在 DMM 上打开该标题。
 

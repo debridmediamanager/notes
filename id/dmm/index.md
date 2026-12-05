@@ -14,7 +14,7 @@ DMM bersifat open source dan bukan bagian dari Real-Debrid atau layanan lain. Fi
 
 Punya layanan lain juga? Buka **Debrid services** di halaman utama DMM lalu tekan tombol **Login**-nya, misalnya **AllDebrid Login**.
 
-Hanya punya Easynews? Tekan **Login with Easynews**. Anda bisa mencari di Easynews dan mengirimnya ke Stremio, tetapi library-nya memerlukan akun debrid. Sponsor juga bisa login dengan **Login with DMM key**.
+Hanya punya Easynews? Tekan **Login with Easynews**. Anda bisa mencari di Easynews dan mengirimnya ke Stremio, tetapi pustakanya memerlukan akun debrid. Sponsor juga bisa login dengan **Login with DMM key**.
 
 ## Cari film atau serial {#search-a-movie-or-show}
 
@@ -22,7 +22,7 @@ Hanya punya Easynews? Tekan **Login with Easynews**. Anda bisa mencari di Easyne
 2. Tekan poster. Halaman judul tersebut menampilkan rilis yang ditemukan DMM.
 3. Tekan chip layanan Anda di atas hasil (**RD**, **PM** dan seterusnya) untuk hanya menampilkan rilis yang sudah ada di layanan tersebut.
 
-![DMM's home page after signing in](../assets/dmm-index/02-home.webp)
+![Halaman utama DMM setelah masuk](../assets/dmm-index/02-home.webp)
 
 ## Arti tombol-tombol pada rilis {#what-the-buttons-on-a-release-mean}
 
@@ -31,7 +31,7 @@ Hanya punya Easynews? Tekan **Login with Easynews**. Anda bisa mencari di Easyne
 | Tombol | Fungsinya |
 |---|---|
 | **Instant RD** (**Instant TB**, **Instant AD**, **Instant PM**, **Instant OC**, **Instant DL**) | Layanan Anda sudah punya rilis ini. Tekan tombolnya dan rilis langsung masuk ke library Anda. |
-| **DL with RD** (**DL with TB** dan seterusnya; **Add to DL** di Debrid-Link) | Layanan Anda belum punya rilis ini. Tetap tekan tombolnya, rilis akan ditambahkan dan layanan mengunduhnya dulu. Pilih tombol **Instant** kalau Anda ingin langsung menonton. [Kenapa ini terjadi](../guides/torrent-being-downloaded-to-debrid.md). |
+| **DL with RD** (**DL with TB** dan seterusnya; **Add to DL** di Debrid-Link) | Layanan Anda belum punya rilis ini. Kalau tombolnya ditekan, rilis tetap ditambahkan dan layanan mengunduhnya dulu. Pilih tombol **Instant** kalau Anda ingin langsung menonton. [Kenapa ini terjadi](../guides/torrent-being-downloaded-to-debrid.md). |
 | **RD (100%)** (**PM (100%)** dan seterusnya) | Rilis sudah ada di library Anda. Angkanya menunjukkan sampai mana unduhannya. Tekan tombolnya untuk menghapus rilis dari library Anda. |
 | **Check RD** (**Check AD**, **Check DL**) | Menanyakan ke layanan itu apakah rilis ini sudah ada di cache mereka saat ini. |
 | **Cast (RD)** (**Cast (PM)** dan seterusnya) | Mengirim rilis ke Stremio. Lihat [DMM di Stremio](stremio.md). |
@@ -75,7 +75,7 @@ Semua yang dibuka oleh sponsorship dan tempat setiap hal diatur ada di [Apa yang
 
 | Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| **Real-Debrid menolak API key itu.** | Token yang Anda tempel bukan token yang valid. Salin lagi dari [real-debrid.com/apitoken](https://real-debrid.com/apitoken), atau tekan **Sign in with Real-Debrid** saja. Selengkapnya di [Your Real-Debrid API token](../guides/real-debrid-api-token.md). |
+| **Real-Debrid rejected that API key.** | Token yang Anda tempel bukan token yang valid. Salin lagi dari [real-debrid.com/apitoken](https://real-debrid.com/apitoken), atau tekan **Sign in with Real-Debrid** saja. Selengkapnya di [Your Real-Debrid API token](../guides/real-debrid-api-token.md). |
 | **That code expired before it was approved. Try again.** | Kode Real-Debrid sudah habis waktu. Tekan **Sign in with Real-Debrid** lagi dan setujui kode baru lebih cepat. |
 | **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** | Paket gratis TorBox tidak bisa dipakai dengan DMM. Upgrade paketnya, atau masuk dengan layanan lain. |
 | Hanya tombol **DL with RD**, tidak ada **Instant RD** | Layanan Anda tidak punya rilis ini di cache. Tekan salah satu dan tunggu sampai selesai diunduh, atau coba rilis lain. |
@@ -98,8 +98,8 @@ Tidak. DMM adalah proyek open-source yang bekerja dengan Real-Debrid dan lima la
 
 ### Apakah gratis? {#is-it-free}
 
-Ya. Kamu perlu akun debrid sendiri, yang merupakan layanan berbayar. Sponsor DMM menambahkan fitur tambahan seperti daftar wanted dan indexer: lihat [Apa yang kamu dapat dari sponsor](../guides/sponsorship.md).
+Ya. Kamu perlu akun debrid sendiri, yang merupakan layanan berbayar. Sponsor DMM menambahkan fitur tambahan seperti daftar keinginan dan indexer: lihat [Apa yang kamu dapat dari sponsor](../guides/sponsorship.md).
 
 ### Layanan apa saja yang berfungsi? {#which-services-work}
 
-Real-Debrid, AllDebrid, TorBox (paket berbayar), Premiumize, Offcloud dan Debrid-Link. Easynews berfungsi untuk pencarian dan casting, bukan untuk library.
+Real-Debrid, AllDebrid, TorBox (paket berbayar), Premiumize, Offcloud dan Debrid-Link. Easynews berfungsi untuk pencarian dan casting, bukan untuk pustaka.
