@@ -40,7 +40,7 @@
 - [إضافة Stremio](../zurg/guides/stremio.md)
 - [قائمة المشاهدة و Seerr](../zurg/guides/acquisition.md)
 - [قائمة مشاهدة Plex](../zurg/guides/plex-watchlist.md)
-- [قائمة DMM المطلوبة](../zurg/guides/dmm-wanted.md)
+- [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md)
 - [المكتبات المحلية](../zurg/guides/local-libraries.md)
 - [Android وGoogle TV](../zurg/guides/android.md)
 - [الانتقال من أداة أخرى](../zurg/migrate/index.md)

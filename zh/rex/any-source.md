@@ -727,25 +727,37 @@ cd ~/rex && docker compose down
 
 ## 出现问题时 {#when-something-is-wrong}
 
-| 现象 | 处理方法 |
+**在 Discord 求助。** 请贴上支持代码，不要贴 rex 的日志。支持帖子是公开的，日志里可能包含令牌。`rex support` 会把 rex 的日志，以及从 rex 所在机器看到的你的应用状态，发送到 DMM 的支持服务器，同时隐藏令牌和密码，并输出一个代码。只有 DMM 的支持人员能打开它，它会在 7 天后自动删除。这个命令从 2026-12-06 起的 rex nightly 版本中可用，也包含在 0.6.0 之后的第一个正式版中。更旧的 rex 会提示它不认识这个命令，请先更新 rex。
+
+```bash
+cd ~/rex && ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2>&1 | docker exec -i rex /rex/rex support --log - # Docker
+```
+
+```powershell
+cd $HOME\rex; .\rex.exe support
+```
+
+| 你看到的情况 | 该怎么做 |
 |---|---|
 | `/rex/sources` 一直是 `{"size":0}` | 你的应用还没有注册。检查它拿到的地址，以及它能否访问 rex 的端口 |
-| 推送时返回 `404 no such source` | 你的应用在注册之前就推送了。它必须先 `PUT /rex/sources/<name>` |
-| rex 的日志显示 `held ... no media_info yet` | 你的应用发送文件时没有附带 ffprobe 输出。等它收到后，这个问题就会消失 |
-| 标题显示文件名，没有海报 | rex 没有加入 Plex 账户。请执行[步骤 3](#step-3-add-it-to-a-plex-account)。如果 rex 是在你的应用发送媒体库之后才被认领的，认领完成后它们会自动显示正确的名称 |
-| 某个标题归到了错误的剧集下，或者电影显示的是文件名 | 你的应用没有为它发送 `kind` 和 `ids`，或者发送的值不对。请在你的应用里修正，或者用已登录新账户的 Plex 应用执行 **Fix Match**；Fix Match 的设置会保留 |
-| 所有设备上的所有标题都无法播放，常见提示为 "This server is not powerful enough to convert video"，并且你一按播放，rex 的日志就显示 `upstream failed` 或 `502`（如果已经设置了 FFmpeg，则显示 `TRANSCODE ... exited`，并伴有连接被拒绝或超时）| rex 无法通过它注册的地址访问你的应用，而 FFmpeg 解决不了这个问题。运行 `curl -s http://192.168.1.20:32400/rex/sources`，可以看到这个地址就是你应用的 `url`。在 rex 所在的机器上对它运行 `curl -I`：只要返回任何 HTTP 响应（包括 `401`）就没问题；如果显示 `Failed to connect`，说明 rex 在那里无法连接到你的应用。你的应用必须注册一个 rex 所在机器能访问的地址：`172.` 开头的地址是容器自己的，只有同一台 Linux 机器上的 rex 才能访问。较新的版本会直接说明这一点：rex 会记录 `SOURCES <name>: cannot reach ... from this machine` |
-| rex 的日志显示 `upstream failed: no source ... configured` | rex 没有收到你的应用的注册信息。让应用重新注册：重启它 |
-| rex 的日志显示 `part ... is unavailable upstream` | 你的应用对该文件返回了 404：它现在没有这个文件 |
-| 无法播放，出现 401 或 403 | 你的应用拒绝了它自己的登录。让它用当前的登录信息重新注册 |
-| 快照返回 409 `would remove more than half` | 这是 rex 的保护机制，用于防止应用发送了一个只加载了一半的媒体库。如果确实需要删除，你的应用必须从第 0 部分开始重新发送整个快照，并在最后一部分加上 `"force": true`。只重发最后一部分会被拒绝；而把它作为一个独立的新快照发送并带上 `force`，会删除之前各部分指定的所有内容 |
-| 在 Plex 应用中删除失败，rex 的日志显示 `DELETE refused by the source` | 你的应用不接受对该文件的 `DELETE` 操作。请改为在你的应用中删除 |
-| 只有部分文件显示 "This server is not powerful enough to convert video"，通常只在网页浏览器中出现 | 该设备无法直接播放这个文件。可以试试电视或手机上的 Plex 应用，或者设置[视频转码](#converting-video-optional) |
-| 杜比视界（Dolby Vision）文件播放失败，rex 的日志显示 `DoVi (Profile 5) color space is not supported` | rex 没有安装 FFmpeg，或者安装的不是 jellyfin-ffmpeg。按照[视频转码](#converting-video-optional)的说明安装 jellyfin-ffmpeg，并在（Settings, Transcoder）中保持 **Enable HDR tone mapping** 为开启 |
-| rex 退出，并提示 `cannot bind ...:32400 (another rex or Plex on this port? ...)` | 另一个程序占用了该端口。如果是本机上的 Plex Media Server：按[步骤 1](#step-1-install-rex)的说明使用 `--port 32500`。如果是另一个 rex，比如你手动启动的那个：停止它 |
-| 家里的设备无法连接，并且 rex 的 `heartbeat ... ->` 行中没有 `http://192.168.1.20:32400` | rex 会公布它访问互联网所用网络的内网地址；如果你使用了 VPN 或 Tailscale 出口节点，这个地址就不是你家里的网络。请在 rex 的启动命令（[步骤 1](#step-1-install-rex)）末尾加上 `--announce-url http://192.168.1.20:32400`，然后重启 rex |
-| 在家里时，app.plex.tv 无法访问 rex，并且[你应该看到的内容](#what-you-should-see)中的 `lan.` 地址也无法响应 | 有些路由器和 DNS 过滤器会屏蔽指向家庭内网地址的公共域名（DNS 重绑定保护）。请在那里允许 `rex-direct.debridmediamanager.com`，就像 Plex 用户需要允许 `plex.direct` 一样 |
-| 在 Windows 上，其他机器无法访问 rex，尽管步骤 1 中的防火墙规则已经存在 | 如果你曾在 Windows 询问是否允许 rex 时点击了 **Cancel**，Windows 会保存一条阻止 rex 的规则，而该规则优先于端口规则。请以管理员身份在 PowerShell 中删除它：<code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（如果 rex 放在其他位置，请使用它自己的路径） |
-| 出门在外时，rex 不在 Plex 应用中显示 | 未认领，或者该设备无法访问 HTTPS 地址（[rex-direct over IPv6](#rex-direct-over-ipv6) 需要该设备所在网络支持 IPv6） |
-| rex 退出，并提示 `argument --announce-url: '...' is not an http:// or https:// address` | `--announce-url` 只需填写地址本身，例如 `https://myhost.tailnet.ts.net:443`：地址外面不要加方括号、引号或链接格式 |
-| 你注销登录后 rex 停止运行 | 在 Linux 上，执行 `sudo loginctl enable-linger "$USER"`（见步骤 1）。在 macOS 和 Windows 上，按步骤 1 设置后的 rex 只在你登录期间运行 |
+| 推送时返回 `404 no such source` | 你的应用在注册之前就推送了。它必须先执行 `PUT /rex/sources/<name>` |
+| rex 的日志显示 `held ... no media_info yet` | 你的应用发送文件时没有附带 ffprobe 的输出。等这些信息到达后，该文件就会出现 |
+| 标题只显示文件名，没有海报 | rex 还没有关联到 Plex 账号。请做[第 3 步](#step-3-add-it-to-a-plex-account)。如果是在你的应用发送库之后才认领 rex 的，等认领完成后，标题就会自动显示正常名称 |
+| 某个标题出现在错误的剧集里，或者电影被显示成文件名 | 你的应用没有为它发送 `kind` 和 `ids`，或者发送的值不对。请在你的应用里修正，或者用已登录新账号的 Plex 应用执行 **Fix Match**。Fix Match 的设置会保留 |
+| 每个设备上的每个标题都播放失败，常见提示为 "This server is not powerful enough to convert video"，并且你一按播放，rex 的日志就显示 `upstream failed` 或 `502`（如果已安装 FFmpeg，则显示 `TRANSCODE ... exited`，并伴随连接被拒绝或超时） | rex 无法通过它注册的地址访问你的应用，安装 FFmpeg 也无法解决这个问题。`curl -s http://192.168.1.20:32400/rex/sources` 会显示该地址是你的应用的 `url`。在 rex 所在的机器上对它执行 `curl -I`：只要返回任何 HTTP 响应（包括 `401`）就没问题；如果显示 `Failed to connect`，说明 rex 在那里无法访问你的应用。你的应用必须注册一个 rex 所在机器能访问的地址：`172.` 开头的地址属于容器内部，只有同一台 Linux 机器上的 rex 才能访问。较新的版本会直接说明这一点：rex 会记录 `SOURCES <name>: cannot reach ... from this machine` |
+| rex 的日志显示 `upstream failed: no source ... configured` | rex 没有收到你的应用的注册信息。让应用重新注册：重启它即可 |
+| rex 的日志显示 `part ... is unavailable upstream` | 你的应用对该文件返回了 404，说明它现在没有这个文件 |
+| 无法播放，返回 401 或 403 | 你的应用拒绝了自己的登录。让它用当前的登录信息重新注册 |
+| 快照返回 409 `would remove more than half` | 这是 rex 的保护机制，用于防止应用发送只加载了一半的库。如果确实要删除这些内容，你的应用必须从第 0 部分开始重新发送整个快照，并在最后一部分加上 `"force": true`。只重发最后一部分会被拒绝；如果把它当作一个独立的新快照并带上 `force` 发送，则会删除之前各部分指定的所有内容 |
+| 在 Plex 应用中删除失败，rex 的日志显示 `DELETE refused by the source` | 你的应用不接受对文件执行 `DELETE`。请改在你的应用里删除 |
+| 只有部分文件报 "This server is not powerful enough to convert video"，而且通常只在网页浏览器中出现 | 该设备无法直接播放这个文件。请试试电视或手机上的 Plex 应用，或者按[转换视频（可选）](#converting-video-optional)进行设置 |
+| 杜比视界文件播放失败，rex 的日志显示 `DoVi (Profile 5) color space is not supported` | rex 没有安装 FFmpeg，或者装的不是 jellyfin-ffmpeg。请按[转换视频（可选）](#converting-video-optional)中的说明安装 jellyfin-ffmpeg，并在（Settings，Transcoder）中保持 **Enable HDR tone mapping** 开启 |
+| rex 退出，提示 `cannot bind ...:32400 (another rex or Plex on this port? ...)` | 端口被其他程序占用。如果是本机上的 Plex Media Server，请按[第 1 步](#step-1-install-rex)的说明改用 `--port 32500`。如果是另一个 rex，比如你手动启动的那个，请把它停掉 |
+| 家里的设备无法连接，并且 rex 的 `heartbeat ... ->` 那一行没有显示 `http://192.168.1.20:32400` | rex 会公布它访问互联网时所用网络的内网地址；如果你使用了 VPN 或 Tailscale 出口节点，这个地址就不是你家里的网络。请在 rex 的启动命令（[第 1 步](#step-1-install-rex)）末尾加上 `--announce-url http://192.168.1.20:32400`，然后重启 rex |
+| 在家里，app.plex.tv 无法连到 rex，而[你应该看到的内容](#what-you-should-see)中的 `lan.` 地址也没有响应 | 有些路由器和 DNS 过滤器会屏蔽指向家庭内网地址的公共域名（DNS 重绑定保护）。请在它们中放行 `rex-direct.debridmediamanager.com`，就像 Plex 用户需要放行 `plex.direct` 一样 |
+| 在 Windows 上，其他机器无法连接 rex，尽管第 1 步的防火墙规则已经创建 | 如果你曾在 Windows 询问是否允许 rex 时点了 **Cancel**，Windows 会保存一条阻止 rex 的规则，而这条规则会覆盖端口规则。请以管理员身份在 PowerShell 中删除它：<code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（如果 rex 放在其他位置，请换成它自己的路径） |
+| 离开家后，Plex 应用里找不到 rex | rex 未被认领，或者该设备无法访问 HTTPS 地址（[通过 IPv6 的 rex-direct](#rex-direct-over-ipv6) 需要该设备所在网络支持 IPv6） |
+| rex 退出，提示 `argument --announce-url: '...' is not an http:// or https:// address` | `--announce-url` 只能填写地址本身，例如 `https://myhost.tailnet.ts.net:443`，不要在外面加方括号、引号或链接格式 |
+| 你退出登录后 rex 就停止了 | 在 Linux 上，请运行 `sudo loginctl enable-linger "$USER"`（第 1 步）。在 macOS 和 Windows 上，按第 1 步设置后，rex 只会在你登录时运行 |

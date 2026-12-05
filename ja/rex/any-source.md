@@ -728,25 +728,37 @@ DMM [Discord](https://discord.com/invite/7u4YjMThXP) の **rex-support** フォ�
 
 ## 問題が起きたとき {#when-something-is-wrong}
 
-| 表示される内容 | 対処法 |
+**Discord でサポートを頼む。** サポートのスレッドは公開されていて、rex のログにはトークンが含まれることがあるので、rex のログは貼らず、サポートコードを投稿してください。`rex support` は rex のログと、rex のマシンから見たアプリの状態を、トークンとパスワードを隠した上で DMM のサポートサーバーに送り、コードを表示します。開けるのは DMM のサポートスタッフだけで、7 日後に削除されます。rex nightly の 2026-12-06 以降と、0.6.0 の次のリリースから使えます。古い rex はこのコマンドを知らないと答えます。先に rex を更新してください。
+
+```bash
+cd ~/rex && ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2>&1 | docker exec -i rex /rex/rex support --log - # Docker
+```
+
+```powershell
+cd $HOME\rex; .\rex.exe support
+```
+
+| 見えている内容 | 対処 |
 |---|---|
-| `/rex/sources` が `{"size":0}` のまま | アプリが登録されていません。アプリに渡されたアドレスと、rexのポートに届くかを確認してください |
-| プッシュが `404 no such source` を返す | アプリが登録より先にプッシュしています。先に `PUT /rex/sources/<name>` で登録する必要があります |
-| rexのログに `held ... no media_info yet` と出る | アプリがffprobeの出力なしでファイルを送っています。その情報が届くと表示されます |
-| タイトルがファイル名で表示され、ポスターがない | rexがPlexアカウントに追加されていません。[手順3](#step-3-add-it-to-a-plex-account)を行ってください。アプリがライブラリを送った後にrexをclaimした場合、claimが完了すると自動的に名前が付きます |
-| タイトルが別の番組に入っている、または映画がファイル名のままになっている | アプリがそのタイトルに `kind` と `ids` を送っていないか、誤った値を送っています。アプリ側で修正するか、新しいアカウントでサインインしたPlexアプリで **Fix Match** を使ってください。Fix Matchで設定した内容はそのまま残ります |
-| どのデバイスでもすべてのタイトルが失敗し、多くの場合 "This server is not powerful enough to convert video" と表示される。Playを押した直後にrexのログに `upstream failed` または `502` が出る（FFmpegを設定している場合は、接続拒否またはタイムアウトによる `TRANSCODE ... exited`） | rexはアプリが登録したアドレスに到達できません。FFmpegではこれは解決しません。`curl -s http://192.168.1.20:32400/rex/sources` を実行すると、アプリの `url` としてそのアドレスが表示されます。rexのマシン上で、そのアドレスに対して `curl -I` を実行してください。`401` を含め、HTTPの応答が返ればOKです。`Failed to connect` と出る場合、rexはそこにあるアプリへ到達できません。アプリは、rexのマシンから到達できるアドレスを登録する必要があります。`172.` のアドレスはコンテナ自身のアドレスで、同じLinuxマシン上からしか届きません。新しいビルドでは、rexのログに `SOURCES <name>: cannot reach ... from this machine` と明示されます |
-| rexのログに `upstream failed: no source ... configured` と出る | rexにはアプリからの登録がありません。アプリに再登録させてください。rexを再起動してください |
-| rexのログに `part ... is unavailable upstream` と出る | アプリがそのファイルに対して404を返しています。アプリは現在そのファイルを持っていません |
-| 何も再生されず、401 または 403 が出る | アプリが自身のログインを拒否しています。現在のログイン情報で再登録させてください |
-| スナップショットが 409 `would remove more than half` を返す | rexは、読み込みが途中のライブラリを送ってくるアプリに対するガードです。削除が本当に必要なら、アプリはパート0から全スナップショットを送り直し、最後のパートに `"force": true` を付けてください。最後のパートだけを再送すると拒否されます。また、それを単独の新しいスナップショットとして `force` 付きで送ると、以前のパートで指定されたものがすべて削除されてしまいます |
-| Plexアプリでの削除が失敗し、rexのログに `DELETE refused by the source` と出る | アプリはファイルの `DELETE` を受け付けません。代わりにアプリ側で削除してください |
-| 一部のファイルだけが "This server is not powerful enough to convert video" で失敗する。多くはWebブラウザでだけ起こる | デバイスがそのファイルをそのままでは再生できません。テレビやスマートフォンのPlexアプリを試すか、[動画の変換](#converting-video-optional)を設定してください |
-| Dolby Visionのファイルが失敗し、rexのログに `DoVi (Profile 5) color space is not supported` と出る | rexにFFmpegがないか、jellyfin-ffmpeg以外のFFmpegが入っています。[動画の変換](#converting-video-optional)に示されているとおりjellyfin-ffmpegをインストールし、(Settings、Transcoder) の **Enable HDR tone mapping** をオンのままにしてください |
-| rexが `cannot bind ...:32400 (another rex or Plex on this port? ...)` で終了する | 別のプログラムがポートを使用しています。このマシンでPlex Media Serverが動いている場合は、[手順1](#step-1-install-rex)にあるとおり `--port 32500` を使ってください。別のrex（手動で起動したものなど）の場合は、そちらを停止してください |
-| 家庭内のデバイスが接続できず、rexの `heartbeat ... ->` の行に `http://192.168.1.20:32400` が表示されない | rexは、インターネットに接続しているネットワークのプライベートアドレスを通知します。VPNやTailscaleの出口ノード経由では、それが自宅のネットワークではありません。rexの起動コマンド（[手順1](#step-1-install-rex)）の末尾に `--announce-url http://192.168.1.20:32400` を付けて、rexを再起動してください |
-| 自宅で app.plex.tv からrexに届かず、[表示される内容](#what-you-should-see)の `lan.` アドレスも応答しない | 一部のルーターやDNSフィルターは、家庭内のアドレスを指す公開名をブロックします（DNSリバインド保護）。そこで `rex-direct.debridmediamanager.com` を許可してください。Plexユーザーが `plex.direct` を許可するのと同じです |
-| Windowsで、手順1のファイアウォールルールがあるのに別のマシンからrexに接続できない | Windowsがrexの許可を尋ねた時に **Cancel** を押したことがあると、Windowsはrexをブロックするルールを保存します。このルールはポートのルールより優先されます。管理者としてPowerShellで次を実行して削除してください: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（rexが別の場所にある場合は、そのパスを指定してください） |
-| 外出先のPlexアプリでrexが表示されない | 未claimであるか、デバイスがHTTPSアドレスに到達できません（[IPv6経由のrex-direct](#rex-direct-over-ipv6)には、そのデバイスのネットワークでIPv6が必要です） |
-| rexが `argument --announce-url: '...' is not an http:// or https:// address` で終了する | `--announce-url` にはアドレスだけを渡してください（例: `https://myhost.tailnet.ts.net:443`）。角かっこ、引用符、リンクで囲まないでください |
-| ログアウトするとrexが止まる | Linuxでは、`sudo loginctl enable-linger "$USER"` を実行してください（手順1）。macOSとWindowsでは、手順1で設定したrexは、ログインしている間だけ動作します |
+| `/rex/sources` が `{"size":0}` のまま | アプリが登録されていません。アプリに指定したアドレスと、rex のポートに届くかを確認してください |
+| push が `404 no such source` を返す | アプリが登録より前に push しています。先に `PUT /rex/sources/<name>` で登録する必要があります |
+| rex のログに `held ... no media_info yet` | アプリが ffprobe の出力なしにファイルを送っています。その出力が届けば表示されます |
+| タイトルがファイル名で表示され、ポスターがない | rex が Plex アカウントに紐づいていません。[手順3](#step-3-add-it-to-a-plex-account) を行ってください。アプリがライブラリを送った後に rex を claim した場合、claim が反映されると自動で正しい名前になります |
+| タイトルが別の番組に入っている、または映画がファイル名のままになっている | アプリが該当の `kind` と `ids` を送っていないか、間違った値を送っています。アプリ側で直すか、新しく作ったアカウントでサインインした Plex アプリで **Fix Match** を使ってください。Fix Match は設定したとおりに残ります |
+| どの端末でもすべてのタイトルが失敗し、多くは「This server is not powerful enough to convert video」と表示され、rex のログには Play を押した直後に `upstream failed` または `502` が出る（FFmpeg を設定している場合は、接続拒否またはタイムアウトによる `TRANSCODE ... exited`） | rex が登録されたアドレスでアプリに届いていません。FFmpeg ではこれは直りません。`curl -s http://192.168.1.20:32400/rex/sources` で、そのアドレスがアプリの `url` として表示されます。rex のマシン上で、そのアドレスに対して `curl -I` を実行してください。`401` を含む何らかの HTTP 応答があれば問題ありません。`Failed to connect` は、rex がそこでアプリに届かないことを意味します。アプリは rex のマシンから届くアドレスを登録する必要があります。`172.` のアドレスはコンテナ自身のアドレスなので、rex が届くのは同じ Linux マシン上にある場合だけです。新しいビルドでは、rex がはっきり `SOURCES <name>: cannot reach ... from this machine` と記録します |
+| rex のログに `upstream failed: no source ... configured` | rex にアプリの登録がありません。再度登録させてください。アプリを再起動してください |
+| rex のログに `part ... is unavailable upstream` | アプリがそのファイルに対して 404 を返しました。今はアプリがそのファイルを持っていません |
+| 何も再生されない、401 または 403 | アプリが自身のログインを拒否しています。現在のログインで再度登録させてください |
+| スナップショットが 409 `would remove more than half` を返す | 半分しか読み込まれていないライブラリを送るアプリに対する rex の保護です。削除が正しい場合は、アプリは part 0 から全体のスナップショットを送り直す必要があります。最後の part には `"force": true` を付けてください。最後の part だけを再送すると拒否されます。新しいスナップショットとして最後の part だけを `force` 付きで送ると、それ以前の part で指定したものがすべて削除されます |
+| Plex アプリで削除に失敗し、rex のログに `DELETE refused by the source` | アプリはファイルへの `DELETE` を受け付けません。代わりにアプリ内で削除してください |
+| 一部のファイルだけが「This server is not powerful enough to convert video」で失敗する。多くはウェブブラウザだけで発生する | その端末はファイルをそのままでは再生できません。テレビやスマートフォンの Plex アプリを試すか、[動画の変換](#converting-video-optional) を設定してください |
+| Dolby Vision のファイルが失敗し、rex のログに `DoVi (Profile 5) color space is not supported` | rex に FFmpeg がないか、jellyfin-ffmpeg ではないものが入っています。[動画の変換](#converting-video-optional) に示すとおりに jellyfin-ffmpeg を入れ、Settings の Transcoder にある **Enable HDR tone mapping** をオンのままにしてください |
+| rex が `cannot bind ...:32400 (another rex or Plex on this port? ...)` で終了する | 別のプログラムがポートを使っています。このマシンの Plex Media Server: [手順1](#step-1-install-rex) の説明どおり `--port 32500` を使ってください。別の rex（手動で起動したものなど）: その rex を停止してください |
+| 自宅の端末が接続できず、rex の `heartbeat ... ->` の行に `http://192.168.1.20:32400` が表示されない | rex は、インターネットへ出るために使っているネットワークのプライベートアドレスを通知します。VPN や Tailscale の exit node の裏では、それが自宅のネットワークではありません。rex の起動コマンド（[手順1](#step-1-install-rex)）の末尾に `--announce-url http://192.168.1.20:32400` を付けて、rex を再起動してください |
+| 自宅で app.plex.tv から rex に届かず、[期待される表示](#what-you-should-see) の `lan.` アドレスも応答しない | 一部のルーターや DNS フィルターは、家庭内のアドレスを指す公開名をブロックします（DNS rebind protection）。Plex ユーザーが `plex.direct` を許可するのと同じように、そこで `rex-direct.debridmediamanager.com` を許可してください |
+| Windows で別のマシンから rex に届かない。手順1のファイアウォールルールはあるのに | rex を許可するかと Windows に聞かれたときに **Cancel** を押したことがあると、Windows はそれをブロックするルールを保存します。そのルールはポートのルールより優先されます。管理者権限の PowerShell で削除してください: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（rex が別の場所にある場合は、その場所のパス） |
+| 外出先の Plex アプリに rex が出てこない | claim されていないか、端末が HTTPS アドレスに届かない（[IPv6 経由の rex-direct](#rex-direct-over-ipv6) には、その端末のネットワークで IPv6 が必要です） |
+| rex が `argument --announce-url: '...' is not an http:// or https:// address` で終了する | `--announce-url` には、`https://myhost.tailnet.ts.net:443` のようにアドレスだけを渡してください。前後に括弧、引用符、リンク記号を付けないでください |
+| ログアウトすると rex が止まる | Linux では `sudo loginctl enable-linger "$USER"` を実行してください（手順1）。macOS と Windows では、手順1 で設定した rex はログイン中に動きます |

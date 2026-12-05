@@ -39,7 +39,7 @@ TorBox 没有的版本会显示 **DL with TB**。点击后，TorBox 会先下载
 
 - **TB Add** 会打开 **Add to your TB library**。你可以粘贴磁力链接、上传 `.torrent` 文件，或粘贴直接下载链接，TorBox 会把这些链接作为网页下载来获取。
 - **Backup** 会把你的列表保存到文件中。**TB Restore** 会把保存的列表重新添加回来。
-- 其余功能与其他服务相同：请参阅 [your library](index.md#your-library)。
+- 其余功能与其他服务相同：请参阅 [你的库](index.md#your-library)。
 
 你发送到 TorBox 的 Usenet 下载不在 DMM 的库中。你可以在 TorBox 网站上找到它们，也可以在 Stremio 中的 DMM Cast 的 **DMM TB Library** 行里找到，或者通过 zurg 的 [TorBox 托管的 Usenet](../zurg/providers/torbox-nzb.md) 找到。
 

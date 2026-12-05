@@ -794,6 +794,18 @@ Ask in the DMM [Discord](https://discord.com/invite/7u4YjMThXP)'s **rex-support*
 
 ## When something is wrong
 
+**Asking for help in Discord.** Post a support code there, not rex's log: support threads are public and the log can hold tokens. `rex support` sends rex's log and how zurg looks from rex's machine to DMM's support server, with tokens and passwords hidden, and prints the code. Only DMM's support staff can open it, and it is deleted after 7 days. It is in rex nightlies from 2026-12-06 on and in the first release after 0.6.0. An older rex answers that it does not know the command: update rex first.
+
+```bash
+cd ~/rex && ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2>&1 | docker exec -i rex /rex/rex support --log - # Docker
+```
+
+```powershell
+cd $HOME\rex; .\rex.exe support
+```
+
 | What you see | What to do |
 |---|---|
 | `/rex/sources` stays `{"size":0}` | zurg is out of date, `rex_url` is wrong, or zurg's library is still loading. Update zurg as in [step 1](#step-1-install-zurg) and look at the end of zurg's log ([step 4](#step-4-connect-zurg-to-rex)) |

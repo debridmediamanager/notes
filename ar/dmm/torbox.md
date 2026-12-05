@@ -14,7 +14,7 @@ DMM يعمل مع خطة TorBox مدفوعة: Essential أو Standard أو Pro. 
 
 ## ما الذي تقدمه كل خطة {#what-each-plan-can-do}
 
-| | Free | Essential or Standard | Pro |
+| | Free | Essential أو Standard | Pro |
 |---|---|---|---|
 | تسجيل الدخول إلى DMM | لا | نعم | نعم |
 | **Instant TB** و**DL with TB** والمكتبة و**Cast (TB)** | لا | نعم | نعم |
@@ -31,7 +31,7 @@ DMM يعمل مع خطة TorBox مدفوعة: Essential أو Standard أو Pro. 
 
 ![Night of the Living Dead (1968) على DMM مع TorBox: Instant TB وCast (TB) وDL with TB](../assets/dmm-torbox/02-results.webp)
 
-الإصدارات غير الموجودة لدى TorBox تظهر بعلامة **DL with TB**. عند الضغط عليها يطلب TorBox تنزيل الإصدار أولاً، وهذا يستهلك إحدى فتحاتك النشطة أثناء التنزيل. تعني **No seeders** بجانب الحجم أن لا أحد يشاركه الآن، لذا قد لا يكتمل التنزيل أبداً. يضيف TorBox الإصدار كاملاً دائماً، ولا يمكنك اختيار ملفات مفردة.
+الإصدارات غير الموجودة لدى TorBox تظهر بعلامة **DL with TB**. عند الضغط عليها يقوم TorBox بتنزيل الإصدار أولاً، وهذا يستهلك إحدى فتحاتك النشطة أثناء التنزيل. تعني **No seeders** بجانب الحجم أن لا أحد يشاركه الآن، لذا قد لا يكتمل التنزيل أبداً. يضيف TorBox الإصدار كاملاً دائماً، ولا يمكنك اختيار ملفات مفردة.
 
 ## مكتبتك {#your-library}
 

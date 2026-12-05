@@ -57,7 +57,7 @@ Aucun serveur n'est nécessaire pour aucun de ces outils.
 |---|---|
 | [Onglet Usenet](usenet-for-beginners.md#where-dmm-fits) | Envoie une release Usenet vers ta bibliothèque Real-Debrid, sans compte Usenet. Les sponsors passent en premier et ont un quota quotidien plus élevé |
 | [TB → RD](../dmm/torbox.md#can-i-use-torbox-and-real-debrid-together) | Un bouton sur les releases présentes sur ton TorBox mais pas sur ton Real-Debrid : il envoie la release de TorBox vers Real-Debrid. Connecte-toi aux deux pour le voir |
-| [Tableau des demandes](https://debridmediamanager.com/requests) | Demande une release que Real-Debrid n'a pas. Un autre utilisateur de DMM la déplace dans ta bibliothèque. Remplis 10 demandes et tu obtiens 7 jours des avantages sponsor de DMM |
+| [Tableau des demandes](https://debridmediamanager.com/requests) | Demande une release que Real-Debrid n'a pas. Un autre utilisateur de DMM la déplace dans ta bibliothèque. Honore 10 demandes et tu obtiens 7 jours des avantages sponsor de DMM |
 | [Listes de hash](https://debridmediamanager.com/hashlists) | Partage une liste de releases pour que d'autres puissent les ajouter à leurs propres comptes |
 | Extension de navigateur | Ajoute des boutons DMM sur les sites de films et de séries, et à côté des liens magnet. Pour [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) et [Safari](../dmm/safari.md) |
 | [gatekeeper](https://gatekeeper.debridmediamanager.com) | Le site des sponsors. Deviens sponsor là-bas, lie ton engagement Patreon ou GitHub Sponsors et récupère ta clé API DMM. [Ce que donne un sponsoring](sponsorship.md) |

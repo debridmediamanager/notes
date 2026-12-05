@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849787984596">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849790736266">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849787984596" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849790736266" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849787984596" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849790736266" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849787984596" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849787984596" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849790736266" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849790736266" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1194,116 +1194,125 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 <h3 id="getting-help">Где получить помощь</h3>
 <p>Спрашивайте на форуме <strong>rex-support</strong> в <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> у DMM: в <a href="../../guides/remote-help/">Получение помощи</a> написано, что нужно прикладывать, и как спонсоры получают удалённую помощь.</p>
 <h2 id="when-something-is-wrong">Если что-то не работает</h2>
-<retype-table copy-text="| Что вы видите | Что делать |
+<p><strong>Просьба о помощи в Discord.</strong> Публикуйте там код поддержки, а не лог rex: темы поддержки открыты для всех, а в логе могут быть токены. <code translate="no" v-pre>rex support</code> отправляет лог rex и то, как zurg виден с машины rex, на сервер поддержки DMM, скрыв токены и пароли, и выводит код. Открыть его могут только сотрудники поддержки DMM, а через 7 дней он удаляется. Команда есть в ночных сборках rex начиная с 2026-12-06 и в первом релизе после 0.6.0. Старый rex ответит, что не знает такой команды: сначала обновите rex.</p>
+<div id="when-something-is-wrong-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">cd ~/rex &amp;&amp; ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2&gt;&amp;1 | docker exec -i rex /rex/rex support --log - # Docker</code></pre>
+</doc-codeblock></div>
+<div id="when-something-is-wrong-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">cd $HOME\rex; .\rex.exe support</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| Что видно | Что делать |
 |---|---|
-| `/rex/sources` остаётся `{&quot;size&quot;:0}` | zurg устарел, `rex_url` неправильный или библиотека zurg ещё загружается. Обновите zurg, как в [шаге 1](#step-1-install-zurg), и посмотрите конец лога zurg ([шаг 4](#step-4-connect-zurg-to-rex)) |
-| В логе rex строка `held ... no media_info yet`, библиотека пустая | zurg ещё не прочитал файлы. Подожди, пока загрузится библиотека zurg. Если zurg пишет `segmentation fault`, обнови и перезапусти его, как в [шаге 1](#step-1-install-zurg) |
-| Названия фильмов — это имена файлов, постеров нет | rex не привязан к аккаунту Plex. Сделай [шаг 3](#step-3-add-it-to-a-plex-account). Если ты привязал его уже после того, как zurg отправил файлы, они получат нормальные названия сами, как только привязка пройдёт |
-| Фильм назван как его файл, или эпизод лежит в сериале, названном по релизу | zurg не смог определить, куда его отнести. Без `dmm_api_key` это значит, что поиск по названию ничего не нашёл. С ключом DMM ещё не определил файл, и zurg спросит снова через день. Дашборд zurg показывает, в чём дело: на странице релиза в **Torrent Manager** есть строка **Placement** (**Unplaced**, **Not asked yet**) и кнопка **Place again**. Нераспознанному релизу там можно указать IMDb id. **Fix Match** исправляет вручную |
-| Название попало не в тот сериал или сопоставлено не с тем фильмом | DMM определил неправильно. Если задан `dmm_api_key`, zurg спрашивает DMM снова раз в неделю. Это помогает, когда DMM уже научился лучше. Пока этого не произошло, а без ключа — всегда, используй **Fix Match** в приложении Plex, войдя под новым аккаунтом, которому принадлежит rex. rex отклоняет это (403) для аккаунтов, с которыми им поделились |
-| Каждое название не работает на всех устройствах, часто с сообщением &quot;This server is not powerful enough to convert video&quot;, а в логе rex после нажатия Play появляется `upstream failed` или `502` (если настроен FFmpeg, то `TRANSCODE ... exited` с отказом в соединении или тайм-аутом) | rex не может достучаться до zurg по адресу, который zurg ему передал, и FFmpeg это не исправит. `curl -s http://192.168.1.20:32400/rex/sources` показывает этот адрес как `url` zurg. На машине с rex выполни `curl -I` по нему: любой HTTP-ответ, включая `401`, — это нормально. `Failed to connect` значит, что rex не может достучаться до zurg. Адрес `172.` — это адрес контейнера. zurg в Docker Desktop на Windows или macOS: удали его и установи zurg, как в [шаге 1](#step-1-install-zurg). zurg в Docker на Linux, а rex на другой машине: дай его контейнеру `network_mode: host`, как в [D4](#d4-connect-zurg-to-rex). Новые сборки говорят об этом прямо: rex пишет `SOURCES zurg: cannot reach ... from this machine`, а zurg пишет `rex feed: rex cannot reach zurg at ...` |
-| В логе rex `upstream failed: no source ... configured` | rex не получил регистрацию от zurg. Перезапусти zurg ([шаг 4](#step-4-connect-zurg-to-rex)), чтобы он зарегистрировался снова |
-| В логе rex `part ... is unavailable upstream` | У zurg сейчас нет такого файла: он ещё загружает библиотеку или релиз пропал из твоего аккаунта debrid |
-| Ничего не играет, в логе rex `PART ... upstream 401` или `403` | zurg отклонил собственный вход. Перезапусти zurg ([шаг 4](#step-4-connect-zurg-to-rex)), чтобы он отправил rex актуальный |
-| Некоторые файлы не работают с &quot;This server is not powerful enough to convert video&quot;, часто только в веб-браузере | Устройство не может воспроизвести файл как есть. Попробуй приложение Plex на телевизоре или телефоне либо настрой [Конвертацию видео](#converting-video-optional) |
-| Файл Dolby Vision не работает, а в логе rex `DoVi (Profile 5) color space is not supported` | У rex нет FFmpeg или стоит не jellyfin-ffmpeg. Установи jellyfin-ffmpeg, как показано в [Конвертации видео](#converting-video-optional), и оставь включённым **Enable HDR tone mapping** (Settings, Transcoder) |
-| rex завершается с `cannot bind ...:32400 (another rex or Plex on this port? ...)` | Порт занят другой программой. Если на этой машине работает Plex Media Server, используй `--port 32500`, как сказано в [шаге 2](#step-2-install-rex). Если это другой rex, например запущенный вручную, останови его |
-| Устройство дома не подключается, а строка `heartbeat ... -&gt;` в логе rex не содержит `http://192.168.1.20:32400` | rex объявляет частный адрес сети, через которую он выходит в интернет. За VPN или Tailscale exit node это не твоя домашняя сеть. Добавь в конец команды запуска rex ([шаг 2](#step-2-install-rex)) `--announce-url http://192.168.1.20:32400` и перезапусти rex |
-| Дома app.plex.tv не достучивается до rex, и адрес `lan.` из [Что вы должны видеть](#what-you-should-see) не отвечает | Некоторые роутеры и DNS-фильтры блокируют публичное имя, которое указывает на домашний адрес (защита от DNS rebind). Разреши там `rex-direct.debridmediamanager.com`, как пользователи Plex разрешают `plex.direct` |
-| Другая машина не достучивается до rex в Windows, хотя правила файрвола из шага 2 есть | Если ты когда-либо нажал **Cancel**, когда Windows спрашивала, разрешать ли rex, Windows сохранила правило, которое его блокирует. Оно важнее правил портов. Удали его в PowerShell от имени администратора: &lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt; (если rex лежит в другом месте, укажи его путь) |
-| rex не виден в приложениях Plex вне дома | Не привязан, или устройство не может достучаться до HTTPS-адреса. Адрес только для tailnet требует Tailscale на этом устройстве; [rex-direct по IPv6](#rex-direct-over-ipv6) требует IPv6 в сети этого устройства |
-| В логе `waiting for a claim` | Сделай [шаг 3](#step-3-add-it-to-a-plex-account) |
-| rex завершается с `argument --announce-url: '...' is not an http:// or https:// address` | Передай `--announce-url` только адрес, например `https://myhost.tailnet.ts.net:443`. Без квадратных скобок, кавычек или ссылки вокруг |
-| zurg останавливается при выходе из системы | В Linux выполни `sudo loginctl enable-linger &quot;$USER&quot;` (шаг 1) |
-| zurg не запускается после правки `config.yml` | Ключ уже был в файле, и zurg пишет `mapping key &quot;...&quot; already defined`. Удали один из двух |">
+| `/rex/sources` остаётся `{&quot;size&quot;:0}` | zurg устарел, `rex_url` указан неверно или библиотека zurg ещё загружается. Обновите zurg, как в [шаге 1](#step-1-install-zurg), и посмотрите конец лога zurg ([шаг 4](#step-4-connect-zurg-to-rex)) |
+| В логе rex написано `held ... no media_info yet`, и библиотека пустая | zurg ещё не прочитал файлы. Подождите, пока загрузится его библиотека; если zurg пишет `segmentation fault`, обновите его и перезапустите, как в [шаге 1](#step-1-install-zurg) |
+| Названия показывают имена файлов, а постеров нет | rex не привязан к аккаунту Plex: сделайте [шаг 3](#step-3-add-it-to-a-plex-account). Если вы привязали его после того, как zurg отправил названия, они подтянутся сами, как только привязка пройдёт |
+| Фильм назван как его файл, или эпизод лежит в сериале, названном по релизу | zurg не смог его определить. Без `dmm_api_key` это значит, что поиск по названию ничего не нашёл; с ключом DMM ещё не определил его, и zurg спросит снова через день. Панель zurg покажет, что именно: на странице релиза в **Torrent Manager** есть строка **Placement** (**Unplaced**, **Not asked yet**) и кнопка **Place again**, а нераспознанному релизу там можно указать IMDb id. **Fix Match** исправляет вручную |
+| Название лежит в не том сериале или сопоставлено не с тем фильмом | DMM определил неверно. Если задан `dmm_api_key`, zurg спрашивает DMM снова раз в неделю, что поможет, когда DMM научится лучше. До тех пор, а без ключа всегда, используйте **Fix Match** в приложении Plex, войдя в новый аккаунт, которому принадлежит rex; rex отказывает в этом аккаунтам, с которыми он расшарен (403) |
+| Каждое название не работает на каждом устройстве, часто с сообщением &quot;This server is not powerful enough to convert video&quot;, а в логе rex после нажатия Play появляется `upstream failed` или `502` (если настроен FFmpeg, `TRANSCODE ... exited` с отказом в соединении или по таймауту) | rex не может достучаться до zurg по адресу, который zurg ему передал, и FFmpeg это не исправит. `curl -s http://192.168.1.20:32400/rex/sources` покажет этот адрес как `url` zurg. На машине rex выполните `curl -I` по нему: любой HTTP-ответ, включая `401`, означает, что всё в порядке; `Failed to connect` значит, что rex не может достучаться до zurg. Адрес `172.` принадлежит контейнеру. zurg в Docker Desktop на Windows или macOS: удалите его и установите zurg, как в [шаге 1](#step-1-install-zurg). zurg в Docker на Linux, когда rex на другой машине: дайте его контейнеру `network_mode: host`, как в [D4](#d4-connect-zurg-to-rex). Новые сборки говорят об этом прямо: rex пишет `SOURCES zurg: cannot reach ... from this machine`, а zurg пишет `rex feed: rex cannot reach zurg at ...` |
+| В логе rex написано `upstream failed: no source ... configured` | rex не получил регистрацию от zurg. Перезапустите zurg ([шаг 4](#step-4-connect-zurg-to-rex)), чтобы он зарегистрировался снова |
+| В логе rex написано `part ... is unavailable upstream` | У zurg сейчас нет такого файла: он ещё загружает библиотеку или релиз покинул ваш аккаунт debrid |
+| Ничего не играет, а в логе rex написано `PART ... upstream 401` или `403` | zurg отклонил собственный вход. Перезапустите zurg ([шаг 4](#step-4-connect-zurg-to-rex)), чтобы он передал rex актуальный |
+| Некоторые файлы не играют с сообщением &quot;This server is not powerful enough to convert video&quot;, часто только в веб-браузере | Устройство не может воспроизвести файл в исходном виде. Попробуйте приложение Plex на телевизоре или телефоне либо настройте [конвертацию видео](#converting-video-optional) |
+| Файл Dolby Vision не играет, а в логе rex написано `DoVi (Profile 5) color space is not supported` | У rex нет FFmpeg или установлен не jellyfin-ffmpeg. Установите jellyfin-ffmpeg, как показано в [конвертации видео](#converting-video-optional), и оставьте включённой **Enable HDR tone mapping** (Settings, Transcoder) |
+| rex завершается с `cannot bind ...:32400 (another rex or Plex on this port? ...)` | Порт занят другой программой. Plex Media Server на этой машине: используйте `--port 32500`, как сказано в [шаге 2](#step-2-install-rex). Другой rex, например запущенный вручную: остановите его |
+| Устройство дома не может подключиться, а строка `heartbeat ... -&gt;` в логе rex не содержит `http://192.168.1.20:32400` | rex объявляет приватный адрес сети, через которую он выходит в интернет; за VPN или exit-узлом Tailscale это не ваша домашняя сеть. Допишите в команду запуска rex ([шаг 2](#step-2-install-rex)) `--announce-url http://192.168.1.20:32400` и перезапустите rex |
+| Дома app.plex.tv не достигает rex, и адрес `lan.` из раздела [Что вы должны увидеть](#what-you-should-see) не отвечает | Некоторые роутеры и DNS-фильтры блокируют публичное имя, которое указывает на домашний адрес (защита от DNS rebinding). Разрешите там `rex-direct.debridmediamanager.com`, как пользователи Plex разрешают `plex.direct` |
+| На Windows другая машина не может достучаться до rex, хотя правила брандмауэра из шага 2 есть | Если вы когда-либо нажали **Cancel**, когда Windows спросила, разрешить ли rex, Windows сохранила правило, которое блокирует его, и оно важнее правил для портов. Удалите его в PowerShell от имени администратора: &lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt; (если rex лежит в другом месте, укажите его путь) |
+| rex нет в приложениях Plex вне дома | Не привязан, или устройство не может достучаться до HTTPS-адреса (адресу только в tailnet нужен Tailscale на этом устройстве; [rex-direct через IPv6](#rex-direct-over-ipv6) требует IPv6 в сети устройства) |
+| В логе написано `waiting for a claim` | Сделайте [шаг 3](#step-3-add-it-to-a-plex-account) |
+| rex завершается с `argument --announce-url: '...' is not an http:// or https:// address` | Передайте `--announce-url` только адрес, например `https://myhost.tailnet.ts.net:443`: без квадратных скобок, кавычек или ссылки вокруг |
+| zurg останавливается при выходе из системы | В Linux выполните `sudo loginctl enable-linger &quot;$USER&quot;` (шаг 1) |
+| zurg не запускается после правки `config.yml` | Ключ уже был в файле, и zurg пишет `mapping key &quot;...&quot; already defined`: удалите один из двух |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>Что вы видите</th>
+<th>Что видно</th>
 <th>Что делать</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>/rex/sources</code> остаётся <code translate="no" v-pre>{&quot;size&quot;:0}</code></td>
-<td>zurg устарел, <code translate="no" v-pre>rex_url</code> неправильный или библиотека zurg ещё загружается. Обновите zurg, как в <doc-anchor-trigger to="#step-1-install-zurg">шаге 1</doc-anchor-trigger>, и посмотрите конец лога zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">шаг 4</doc-anchor-trigger>)</td>
+<td>zurg устарел, <code translate="no" v-pre>rex_url</code> указан неверно или библиотека zurg ещё загружается. Обновите zurg, как в <doc-anchor-trigger to="#step-1-install-zurg">шаге 1</doc-anchor-trigger>, и посмотрите конец лога zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">шаг 4</doc-anchor-trigger>)</td>
 </tr>
 <tr>
-<td>В логе rex строка <code translate="no" v-pre>held ... no media_info yet</code>, библиотека пустая</td>
-<td>zurg ещё не прочитал файлы. Подожди, пока загрузится библиотека zurg. Если zurg пишет <code translate="no" v-pre>segmentation fault</code>, обнови и перезапусти его, как в <doc-anchor-trigger to="#step-1-install-zurg">шаге 1</doc-anchor-trigger></td>
+<td>В логе rex написано <code translate="no" v-pre>held ... no media_info yet</code>, и библиотека пустая</td>
+<td>zurg ещё не прочитал файлы. Подождите, пока загрузится его библиотека; если zurg пишет <code translate="no" v-pre>segmentation fault</code>, обновите его и перезапустите, как в <doc-anchor-trigger to="#step-1-install-zurg">шаге 1</doc-anchor-trigger></td>
 </tr>
 <tr>
-<td>Названия фильмов — это имена файлов, постеров нет</td>
-<td>rex не привязан к аккаунту Plex. Сделай <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">шаг 3</doc-anchor-trigger>. Если ты привязал его уже после того, как zurg отправил файлы, они получат нормальные названия сами, как только привязка пройдёт</td>
+<td>Названия показывают имена файлов, а постеров нет</td>
+<td>rex не привязан к аккаунту Plex: сделайте <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">шаг 3</doc-anchor-trigger>. Если вы привязали его после того, как zurg отправил названия, они подтянутся сами, как только привязка пройдёт</td>
 </tr>
 <tr>
 <td>Фильм назван как его файл, или эпизод лежит в сериале, названном по релизу</td>
-<td>zurg не смог определить, куда его отнести. Без <code translate="no" v-pre>dmm_api_key</code> это значит, что поиск по названию ничего не нашёл. С ключом DMM ещё не определил файл, и zurg спросит снова через день. Дашборд zurg показывает, в чём дело: на странице релиза в <strong>Torrent Manager</strong> есть строка <strong>Placement</strong> (<strong>Unplaced</strong>, <strong>Not asked yet</strong>) и кнопка <strong>Place again</strong>. Нераспознанному релизу там можно указать IMDb id. <strong>Fix Match</strong> исправляет вручную</td>
+<td>zurg не смог его определить. Без <code translate="no" v-pre>dmm_api_key</code> это значит, что поиск по названию ничего не нашёл; с ключом DMM ещё не определил его, и zurg спросит снова через день. Панель zurg покажет, что именно: на странице релиза в <strong>Torrent Manager</strong> есть строка <strong>Placement</strong> (<strong>Unplaced</strong>, <strong>Not asked yet</strong>) и кнопка <strong>Place again</strong>, а нераспознанному релизу там можно указать IMDb id. <strong>Fix Match</strong> исправляет вручную</td>
 </tr>
 <tr>
-<td>Название попало не в тот сериал или сопоставлено не с тем фильмом</td>
-<td>DMM определил неправильно. Если задан <code translate="no" v-pre>dmm_api_key</code>, zurg спрашивает DMM снова раз в неделю. Это помогает, когда DMM уже научился лучше. Пока этого не произошло, а без ключа — всегда, используй <strong>Fix Match</strong> в приложении Plex, войдя под новым аккаунтом, которому принадлежит rex. rex отклоняет это (403) для аккаунтов, с которыми им поделились</td>
+<td>Название лежит в не том сериале или сопоставлено не с тем фильмом</td>
+<td>DMM определил неверно. Если задан <code translate="no" v-pre>dmm_api_key</code>, zurg спрашивает DMM снова раз в неделю, что поможет, когда DMM научится лучше. До тех пор, а без ключа всегда, используйте <strong>Fix Match</strong> в приложении Plex, войдя в новый аккаунт, которому принадлежит rex; rex отказывает в этом аккаунтам, с которыми он расшарен (403)</td>
 </tr>
 <tr>
-<td>Каждое название не работает на всех устройствах, часто с сообщением &quot;This server is not powerful enough to convert video&quot;, а в логе rex после нажатия Play появляется <code translate="no" v-pre>upstream failed</code> или <code translate="no" v-pre>502</code> (если настроен FFmpeg, то <code translate="no" v-pre>TRANSCODE ... exited</code> с отказом в соединении или тайм-аутом)</td>
-<td>rex не может достучаться до zurg по адресу, который zurg ему передал, и FFmpeg это не исправит. <code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code> показывает этот адрес как <code translate="no" v-pre>url</code> zurg. На машине с rex выполни <code translate="no" v-pre>curl -I</code> по нему: любой HTTP-ответ, включая <code translate="no" v-pre>401</code>, — это нормально. <code translate="no" v-pre>Failed to connect</code> значит, что rex не может достучаться до zurg. Адрес <code translate="no" v-pre>172.</code> — это адрес контейнера. zurg в Docker Desktop на Windows или macOS: удали его и установи zurg, как в <doc-anchor-trigger to="#step-1-install-zurg">шаге 1</doc-anchor-trigger>. zurg в Docker на Linux, а rex на другой машине: дай его контейнеру <code translate="no" v-pre>network_mode: host</code>, как в <doc-anchor-trigger to="#d4-connect-zurg-to-rex">D4</doc-anchor-trigger>. Новые сборки говорят об этом прямо: rex пишет <code translate="no" v-pre>SOURCES zurg: cannot reach ... from this machine</code>, а zurg пишет <code translate="no" v-pre>rex feed: rex cannot reach zurg at ...</code></td>
+<td>Каждое название не работает на каждом устройстве, часто с сообщением &quot;This server is not powerful enough to convert video&quot;, а в логе rex после нажатия Play появляется <code translate="no" v-pre>upstream failed</code> или <code translate="no" v-pre>502</code> (если настроен FFmpeg, <code translate="no" v-pre>TRANSCODE ... exited</code> с отказом в соединении или по таймауту)</td>
+<td>rex не может достучаться до zurg по адресу, который zurg ему передал, и FFmpeg это не исправит. <code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code> покажет этот адрес как <code translate="no" v-pre>url</code> zurg. На машине rex выполните <code translate="no" v-pre>curl -I</code> по нему: любой HTTP-ответ, включая <code translate="no" v-pre>401</code>, означает, что всё в порядке; <code translate="no" v-pre>Failed to connect</code> значит, что rex не может достучаться до zurg. Адрес <code translate="no" v-pre>172.</code> принадлежит контейнеру. zurg в Docker Desktop на Windows или macOS: удалите его и установите zurg, как в <doc-anchor-trigger to="#step-1-install-zurg">шаге 1</doc-anchor-trigger>. zurg в Docker на Linux, когда rex на другой машине: дайте его контейнеру <code translate="no" v-pre>network_mode: host</code>, как в <doc-anchor-trigger to="#d4-connect-zurg-to-rex">D4</doc-anchor-trigger>. Новые сборки говорят об этом прямо: rex пишет <code translate="no" v-pre>SOURCES zurg: cannot reach ... from this machine</code>, а zurg пишет <code translate="no" v-pre>rex feed: rex cannot reach zurg at ...</code></td>
 </tr>
 <tr>
-<td>В логе rex <code translate="no" v-pre>upstream failed: no source ... configured</code></td>
-<td>rex не получил регистрацию от zurg. Перезапусти zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">шаг 4</doc-anchor-trigger>), чтобы он зарегистрировался снова</td>
+<td>В логе rex написано <code translate="no" v-pre>upstream failed: no source ... configured</code></td>
+<td>rex не получил регистрацию от zurg. Перезапустите zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">шаг 4</doc-anchor-trigger>), чтобы он зарегистрировался снова</td>
 </tr>
 <tr>
-<td>В логе rex <code translate="no" v-pre>part ... is unavailable upstream</code></td>
-<td>У zurg сейчас нет такого файла: он ещё загружает библиотеку или релиз пропал из твоего аккаунта debrid</td>
+<td>В логе rex написано <code translate="no" v-pre>part ... is unavailable upstream</code></td>
+<td>У zurg сейчас нет такого файла: он ещё загружает библиотеку или релиз покинул ваш аккаунт debrid</td>
 </tr>
 <tr>
-<td>Ничего не играет, в логе rex <code translate="no" v-pre>PART ... upstream 401</code> или <code translate="no" v-pre>403</code></td>
-<td>zurg отклонил собственный вход. Перезапусти zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">шаг 4</doc-anchor-trigger>), чтобы он отправил rex актуальный</td>
+<td>Ничего не играет, а в логе rex написано <code translate="no" v-pre>PART ... upstream 401</code> или <code translate="no" v-pre>403</code></td>
+<td>zurg отклонил собственный вход. Перезапустите zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">шаг 4</doc-anchor-trigger>), чтобы он передал rex актуальный</td>
 </tr>
 <tr>
-<td>Некоторые файлы не работают с &quot;This server is not powerful enough to convert video&quot;, часто только в веб-браузере</td>
-<td>Устройство не может воспроизвести файл как есть. Попробуй приложение Plex на телевизоре или телефоне либо настрой <doc-anchor-trigger to="#converting-video-optional">Конвертацию видео</doc-anchor-trigger></td>
+<td>Некоторые файлы не играют с сообщением &quot;This server is not powerful enough to convert video&quot;, часто только в веб-браузере</td>
+<td>Устройство не может воспроизвести файл в исходном виде. Попробуйте приложение Plex на телевизоре или телефоне либо настройте <doc-anchor-trigger to="#converting-video-optional">конвертацию видео</doc-anchor-trigger></td>
 </tr>
 <tr>
-<td>Файл Dolby Vision не работает, а в логе rex <code translate="no" v-pre>DoVi (Profile 5) color space is not supported</code></td>
-<td>У rex нет FFmpeg или стоит не jellyfin-ffmpeg. Установи jellyfin-ffmpeg, как показано в <doc-anchor-trigger to="#converting-video-optional">Конвертации видео</doc-anchor-trigger>, и оставь включённым <strong>Enable HDR tone mapping</strong> (Settings, Transcoder)</td>
+<td>Файл Dolby Vision не играет, а в логе rex написано <code translate="no" v-pre>DoVi (Profile 5) color space is not supported</code></td>
+<td>У rex нет FFmpeg или установлен не jellyfin-ffmpeg. Установите jellyfin-ffmpeg, как показано в <doc-anchor-trigger to="#converting-video-optional">конвертации видео</doc-anchor-trigger>, и оставьте включённой <strong>Enable HDR tone mapping</strong> (Settings, Transcoder)</td>
 </tr>
 <tr>
 <td>rex завершается с <code translate="no" v-pre>cannot bind ...:32400 (another rex or Plex on this port? ...)</code></td>
-<td>Порт занят другой программой. Если на этой машине работает Plex Media Server, используй <code translate="no" v-pre>--port 32500</code>, как сказано в <doc-anchor-trigger to="#step-2-install-rex">шаге 2</doc-anchor-trigger>. Если это другой rex, например запущенный вручную, останови его</td>
+<td>Порт занят другой программой. Plex Media Server на этой машине: используйте <code translate="no" v-pre>--port 32500</code>, как сказано в <doc-anchor-trigger to="#step-2-install-rex">шаге 2</doc-anchor-trigger>. Другой rex, например запущенный вручную: остановите его</td>
 </tr>
 <tr>
-<td>Устройство дома не подключается, а строка <code translate="no" v-pre>heartbeat ... -&gt;</code> в логе rex не содержит <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
-<td>rex объявляет частный адрес сети, через которую он выходит в интернет. За VPN или Tailscale exit node это не твоя домашняя сеть. Добавь в конец команды запуска rex (<doc-anchor-trigger to="#step-2-install-rex">шаг 2</doc-anchor-trigger>) <code translate="no" v-pre>--announce-url http://192.168.1.20:32400</code> и перезапусти rex</td>
+<td>Устройство дома не может подключиться, а строка <code translate="no" v-pre>heartbeat ... -&gt;</code> в логе rex не содержит <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
+<td>rex объявляет приватный адрес сети, через которую он выходит в интернет; за VPN или exit-узлом Tailscale это не ваша домашняя сеть. Допишите в команду запуска rex (<doc-anchor-trigger to="#step-2-install-rex">шаг 2</doc-anchor-trigger>) <code translate="no" v-pre>--announce-url http://192.168.1.20:32400</code> и перезапустите rex</td>
 </tr>
 <tr>
-<td>Дома app.plex.tv не достучивается до rex, и адрес <code translate="no" v-pre>lan.</code> из <doc-anchor-trigger to="#what-you-should-see">Что вы должны видеть</doc-anchor-trigger> не отвечает</td>
-<td>Некоторые роутеры и DNS-фильтры блокируют публичное имя, которое указывает на домашний адрес (защита от DNS rebind). Разреши там <code translate="no" v-pre>rex-direct.debridmediamanager.com</code>, как пользователи Plex разрешают <code translate="no" v-pre>plex.direct</code></td>
+<td>Дома app.plex.tv не достигает rex, и адрес <code translate="no" v-pre>lan.</code> из раздела <doc-anchor-trigger to="#what-you-should-see">Что вы должны увидеть</doc-anchor-trigger> не отвечает</td>
+<td>Некоторые роутеры и DNS-фильтры блокируют публичное имя, которое указывает на домашний адрес (защита от DNS rebinding). Разрешите там <code translate="no" v-pre>rex-direct.debridmediamanager.com</code>, как пользователи Plex разрешают <code translate="no" v-pre>plex.direct</code></td>
 </tr>
 <tr>
-<td>Другая машина не достучивается до rex в Windows, хотя правила файрвола из шага 2 есть</td>
-<td>Если ты когда-либо нажал <strong>Cancel</strong>, когда Windows спрашивала, разрешать ли rex, Windows сохранила правило, которое его блокирует. Оно важнее правил портов. Удали его в PowerShell от имени администратора: <code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code> (если rex лежит в другом месте, укажи его путь)</td>
+<td>На Windows другая машина не может достучаться до rex, хотя правила брандмауэра из шага 2 есть</td>
+<td>Если вы когда-либо нажали <strong>Cancel</strong>, когда Windows спросила, разрешить ли rex, Windows сохранила правило, которое блокирует его, и оно важнее правил для портов. Удалите его в PowerShell от имени администратора: <code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code> (если rex лежит в другом месте, укажите его путь)</td>
 </tr>
 <tr>
-<td>rex не виден в приложениях Plex вне дома</td>
-<td>Не привязан, или устройство не может достучаться до HTTPS-адреса. Адрес только для tailnet требует Tailscale на этом устройстве; <doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct по IPv6</doc-anchor-trigger> требует IPv6 в сети этого устройства</td>
+<td>rex нет в приложениях Plex вне дома</td>
+<td>Не привязан, или устройство не может достучаться до HTTPS-адреса (адресу только в tailnet нужен Tailscale на этом устройстве; <doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct через IPv6</doc-anchor-trigger> требует IPv6 в сети устройства)</td>
 </tr>
 <tr>
-<td>В логе <code translate="no" v-pre>waiting for a claim</code></td>
-<td>Сделай <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">шаг 3</doc-anchor-trigger></td>
+<td>В логе написано <code translate="no" v-pre>waiting for a claim</code></td>
+<td>Сделайте <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">шаг 3</doc-anchor-trigger></td>
 </tr>
 <tr>
 <td>rex завершается с <code translate="no" v-pre>argument --announce-url: '...' is not an http:// or https:// address</code></td>
-<td>Передай <code translate="no" v-pre>--announce-url</code> только адрес, например <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>. Без квадратных скобок, кавычек или ссылки вокруг</td>
+<td>Передайте <code translate="no" v-pre>--announce-url</code> только адрес, например <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>: без квадратных скобок, кавычек или ссылки вокруг</td>
 </tr>
 <tr>
 <td>zurg останавливается при выходе из системы</td>
-<td>В Linux выполни <code translate="no" v-pre>sudo loginctl enable-linger &quot;$USER&quot;</code> (шаг 1)</td>
+<td>В Linux выполните <code translate="no" v-pre>sudo loginctl enable-linger &quot;$USER&quot;</code> (шаг 1)</td>
 </tr>
 <tr>
 <td>zurg не запускается после правки <code translate="no" v-pre>config.yml</code></td>
-<td>Ключ уже был в файле, и zurg пишет <code translate="no" v-pre>mapping key &quot;...&quot; already defined</code>. Удали один из двух</td>
+<td>Ключ уже был в файле, и zurg пишет <code translate="no" v-pre>mapping key &quot;...&quot; already defined</code>: удалите один из двух</td>
 </tr>
 </tbody>
 </table>

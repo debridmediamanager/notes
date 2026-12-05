@@ -23,7 +23,7 @@ No hace falta servidor para ninguno de estos.
 
 ## Alimentar a rex {#feeding-rex}
 
-| Name | What it does |
+| Nombre | Qué hace |
 |---|---|
 | [rex-stremio](../rex/stremio.md) | Convierte tus addons de Stremio en bibliotecas de rex, para que se reproduzcan en las apps de Plex |
 | [rex addons](../rex/addons.md) | Pequeños programas que le dan a rex algo que reproducir: videos caseros, música, IPTV o lo que tú escribas |
@@ -41,11 +41,11 @@ No hace falta servidor para ninguno de estos.
 
 ## Añadir títulos por ti {#adding-titles-for-you}
 
-| Name | What it does |
+| Nombre | Qué hace |
 |---|---|
-| [Acquisition](../zurg/guides/acquisition.md) | El buscador de zurg: toma títulos de tu watchlist de Plex, tu lista Wanted o Seerr, los encuentra a través de Torznab y Newznab de DMM y sigue el proceso hasta que cada uno llega. Para patrocinadores |
+| [Acquisition](../zurg/guides/acquisition.md) | El buscador de zurg: toma títulos de tu watchlist de Plex, tu lista de deseados o Seerr, los encuentra a través de Torznab y Newznab de DMM y sigue el proceso hasta que cada uno llega. Para patrocinadores |
 | [Wanted](../zurg/guides/dmm-wanted.md) | Pulsa **Want** en DMM y tu zurg lo busca, incluidos los episodios nuevos. Para patrocinadores |
-| [Seerr a través de DMM](../dmm/seerr.md) | Las solicitudes de la familia en Seerr van a tu lista Wanted. Para patrocinadores |
+| [Seerr a través de DMM](../dmm/seerr.md) | Las solicitudes de la familia en Seerr van a tu lista de deseados. Para patrocinadores |
 | [Torznab](https://debridmediamanager.com/torznab) y [Newznab](https://debridmediamanager.com/newznab) | DMM como indexador para Sonarr, Radarr y Prowlarr. Para patrocinadores |
 | zurg como cliente de descarga | zurg responde a Sonarr y Radarr como qBittorrent para [torrents](../zurg/guides/sonarr-radarr-torrents.md) y como SABnzbd para [Usenet](../zurg/guides/sonarr-radarr.md), así que no necesitas ejecutar ninguno de los dos. Para patrocinadores |
 | [Addon de Stremio de zurg](../zurg/guides/stremio.md) | Busca en Usenet cuando pulsas play en Stremio y lo transmite a través de zurg. Para patrocinadores |
@@ -74,9 +74,9 @@ No hace falta servidor para ninguno de estos.
 | NZB | Un archivo pequeño que indica dónde está un release de Usenet, igual que un archivo torrent hace con los torrents |
 | News server | Donde se guardan los posts de Usenet. Un proveedor de Usenet te vende un login para uno, y zurg lee los releases desde ahí |
 | Indexer | Un sitio de búsqueda de releases. Sonarr y Radarr lo usan para encontrar cosas |
-| Sonarr, Radarr and Prowlarr | Apps que buscan títulos por ti: Sonarr para series, Radarr para películas. Prowlarr guarda sus indexers en un solo lugar |
+| Sonarr, Radarr y Prowlarr | Apps que buscan títulos por ti: Sonarr para series, Radarr para películas. Prowlarr guarda sus indexers en un solo lugar |
 | Seerr | Un sitio de peticiones para familia y amigos. Overseerr y Jellyseerr funcionan igual |
-| Stremio, Nuvio and Kodi | Apps reproductoras. Los addons les dan cosas que reproducir. Nuvio acepta addons de Stremio |
+| Stremio, Nuvio y Kodi | Apps reproductoras. Los addons les dan cosas que reproducir. Nuvio acepta addons de Stremio |
 | DMM API key | Una clave de sponsor de gatekeeper. Pégala donde lo pida una guía y mantenla privada, como una contraseña |
 | Nightly | La build más nueva de zurg o rex, que se genera cada noche. Las nightlies de zurg son para sponsors |
 | WebDAV | Una forma de compartir archivos por la web. Infuse, Kodi y muchos reproductores de TV pueden abrirlo |

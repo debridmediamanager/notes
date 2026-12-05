@@ -14,7 +14,7 @@
 
 不需要服务器就能用这些工具。
 
-| Name | What it does |
+| 名称 | 作用 |
 |---|---|
 | [DMM Cast](https://debridmediamanager.com/stremio) | 一个 Stremio 插件,可以播放你 debrid 或 Easynews 账户里的资源。它在 Nuvio 中也能用 |
 | [DMM Kodi addon](https://debridmediamanager.com/kodi) | 在 Kodi 里浏览、搜索并播放你 debrid 或 Easynews 账户中的内容 |
@@ -23,7 +23,7 @@
 
 ## 为 rex 提供内容 {#feeding-rex}
 
-| Name | What it does |
+| 名称 | 作用 |
 |---|---|
 | [rex-stremio](../rex/stremio.md) | 把你的 Stremio 插件变成 rex 媒体库，这样就能在 Plex 应用里播放 |
 | [rex addons](../rex/addons.md) | 为 rex 提供播放内容的小程序：家庭视频、音乐、IPTV，或者你自己写的任何内容 |
@@ -58,7 +58,7 @@
 | [Usenet 标签页](usenet-for-beginners.md#where-dmm-fits) | 把 Usenet 资源发送到你的 Real-Debrid 库，无需 Usenet 账号。赞助者优先，并享有更大的每日额度 |
 | [TB → RD](../dmm/torbox.md#can-i-use-torbox-and-real-debrid-together) | 在你的 TorBox 有、但 Real-Debrid 没有的资源上显示的按钮：点击后会把该资源从 TorBox 发送到 Real-Debrid。需要同时登录两边才能看到 |
 | [请求板](https://debridmediamanager.com/requests) | 请求 Real-Debrid 没有的资源。另一位 DMM 用户会把它移入你的库。完成 10 个请求即可获得 7 天的 DMM 赞助者特权 |
-| [资源列表](https://debridmediamanager.com/hashlists) | 分享一份资源列表，让其他人添加到他们自己的账号中 |
+| [哈希列表](https://debridmediamanager.com/hashlists) | 分享一份资源列表，让其他人添加到他们自己的账号中 |
 | 浏览器扩展 | 在电影和剧集网站上以及磁力链接旁边添加 DMM 按钮。支持 [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm)、[Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) 和 [Safari](../dmm/safari.md) |
 | [gatekeeper](https://gatekeeper.debridmediamanager.com) | 赞助网站。在那里赞助，关联你的 Patreon 或 GitHub Sponsors 支持，然后获取你的 DMM API 密钥。[赞助能带来什么](sponsorship.md) |
 

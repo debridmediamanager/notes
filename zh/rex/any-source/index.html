@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849787995628">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849790752813">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849787995628" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849790752813" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849787995628" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849790752813" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849787995628" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849787995628" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849790752813" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849790752813" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1169,34 +1169,43 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 <h3 id="getting-help">获取帮助</h3>
 <p>在 DMM <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 的 <strong>rex-support</strong> 论坛提问。<a href="../../guides/remote-help/">获取帮助</a> 里写了需要附上哪些信息，以及赞助者如何获得远程帮助。</p>
 <h2 id="when-something-is-wrong">出现问题时</h2>
-<retype-table copy-text="| 现象 | 处理方法 |
+<p><strong>在 Discord 求助。</strong> 请贴上支持代码，不要贴 rex 的日志。支持帖子是公开的，日志里可能包含令牌。<code translate="no" v-pre>rex support</code> 会把 rex 的日志，以及从 rex 所在机器看到的你的应用状态，发送到 DMM 的支持服务器，同时隐藏令牌和密码，并输出一个代码。只有 DMM 的支持人员能打开它，它会在 7 天后自动删除。这个命令从 2026-12-06 起的 rex nightly 版本中可用，也包含在 0.6.0 之后的第一个正式版中。更旧的 rex 会提示它不认识这个命令，请先更新 rex。</p>
+<div id="when-something-is-wrong-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">cd ~/rex &amp;&amp; ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2&gt;&amp;1 | docker exec -i rex /rex/rex support --log - # Docker</code></pre>
+</doc-codeblock></div>
+<div id="when-something-is-wrong-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">cd $HOME\rex; .\rex.exe support</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| 你看到的情况 | 该怎么做 |
 |---|---|
 | `/rex/sources` 一直是 `{&quot;size&quot;:0}` | 你的应用还没有注册。检查它拿到的地址，以及它能否访问 rex 的端口 |
-| 推送时返回 `404 no such source` | 你的应用在注册之前就推送了。它必须先 `PUT /rex/sources/&lt;name&gt;` |
-| rex 的日志显示 `held ... no media_info yet` | 你的应用发送文件时没有附带 ffprobe 输出。等它收到后，这个问题就会消失 |
-| 标题显示文件名，没有海报 | rex 没有加入 Plex 账户。请执行[步骤 3](#step-3-add-it-to-a-plex-account)。如果 rex 是在你的应用发送媒体库之后才被认领的，认领完成后它们会自动显示正确的名称 |
-| 某个标题归到了错误的剧集下，或者电影显示的是文件名 | 你的应用没有为它发送 `kind` 和 `ids`，或者发送的值不对。请在你的应用里修正，或者用已登录新账户的 Plex 应用执行 **Fix Match**；Fix Match 的设置会保留 |
-| 所有设备上的所有标题都无法播放，常见提示为 &quot;This server is not powerful enough to convert video&quot;，并且你一按播放，rex 的日志就显示 `upstream failed` 或 `502`（如果已经设置了 FFmpeg，则显示 `TRANSCODE ... exited`，并伴有连接被拒绝或超时）| rex 无法通过它注册的地址访问你的应用，而 FFmpeg 解决不了这个问题。运行 `curl -s http://192.168.1.20:32400/rex/sources`，可以看到这个地址就是你应用的 `url`。在 rex 所在的机器上对它运行 `curl -I`：只要返回任何 HTTP 响应（包括 `401`）就没问题；如果显示 `Failed to connect`，说明 rex 在那里无法连接到你的应用。你的应用必须注册一个 rex 所在机器能访问的地址：`172.` 开头的地址是容器自己的，只有同一台 Linux 机器上的 rex 才能访问。较新的版本会直接说明这一点：rex 会记录 `SOURCES &lt;name&gt;: cannot reach ... from this machine` |
-| rex 的日志显示 `upstream failed: no source ... configured` | rex 没有收到你的应用的注册信息。让应用重新注册：重启它 |
-| rex 的日志显示 `part ... is unavailable upstream` | 你的应用对该文件返回了 404：它现在没有这个文件 |
-| 无法播放，出现 401 或 403 | 你的应用拒绝了它自己的登录。让它用当前的登录信息重新注册 |
-| 快照返回 409 `would remove more than half` | 这是 rex 的保护机制，用于防止应用发送了一个只加载了一半的媒体库。如果确实需要删除，你的应用必须从第 0 部分开始重新发送整个快照，并在最后一部分加上 `&quot;force&quot;: true`。只重发最后一部分会被拒绝；而把它作为一个独立的新快照发送并带上 `force`，会删除之前各部分指定的所有内容 |
-| 在 Plex 应用中删除失败，rex 的日志显示 `DELETE refused by the source` | 你的应用不接受对该文件的 `DELETE` 操作。请改为在你的应用中删除 |
-| 只有部分文件显示 &quot;This server is not powerful enough to convert video&quot;，通常只在网页浏览器中出现 | 该设备无法直接播放这个文件。可以试试电视或手机上的 Plex 应用，或者设置[视频转码](#converting-video-optional) |
-| 杜比视界（Dolby Vision）文件播放失败，rex 的日志显示 `DoVi (Profile 5) color space is not supported` | rex 没有安装 FFmpeg，或者安装的不是 jellyfin-ffmpeg。按照[视频转码](#converting-video-optional)的说明安装 jellyfin-ffmpeg，并在（Settings, Transcoder）中保持 **Enable HDR tone mapping** 为开启 |
-| rex 退出，并提示 `cannot bind ...:32400 (another rex or Plex on this port? ...)` | 另一个程序占用了该端口。如果是本机上的 Plex Media Server：按[步骤 1](#step-1-install-rex)的说明使用 `--port 32500`。如果是另一个 rex，比如你手动启动的那个：停止它 |
-| 家里的设备无法连接，并且 rex 的 `heartbeat ... -&gt;` 行中没有 `http://192.168.1.20:32400` | rex 会公布它访问互联网所用网络的内网地址；如果你使用了 VPN 或 Tailscale 出口节点，这个地址就不是你家里的网络。请在 rex 的启动命令（[步骤 1](#step-1-install-rex)）末尾加上 `--announce-url http://192.168.1.20:32400`，然后重启 rex |
-| 在家里时，app.plex.tv 无法访问 rex，并且[你应该看到的内容](#what-you-should-see)中的 `lan.` 地址也无法响应 | 有些路由器和 DNS 过滤器会屏蔽指向家庭内网地址的公共域名（DNS 重绑定保护）。请在那里允许 `rex-direct.debridmediamanager.com`，就像 Plex 用户需要允许 `plex.direct` 一样 |
-| 在 Windows 上，其他机器无法访问 rex，尽管步骤 1 中的防火墙规则已经存在 | 如果你曾在 Windows 询问是否允许 rex 时点击了 **Cancel**，Windows 会保存一条阻止 rex 的规则，而该规则优先于端口规则。请以管理员身份在 PowerShell 中删除它：&lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt;（如果 rex 放在其他位置，请使用它自己的路径） |
-| 出门在外时，rex 不在 Plex 应用中显示 | 未认领，或者该设备无法访问 HTTPS 地址（[rex-direct over IPv6](#rex-direct-over-ipv6) 需要该设备所在网络支持 IPv6） |
-| rex 退出，并提示 `argument --announce-url: '...' is not an http:// or https:// address` | `--announce-url` 只需填写地址本身，例如 `https://myhost.tailnet.ts.net:443`：地址外面不要加方括号、引号或链接格式 |
-| 你注销登录后 rex 停止运行 | 在 Linux 上，执行 `sudo loginctl enable-linger &quot;$USER&quot;`（见步骤 1）。在 macOS 和 Windows 上，按步骤 1 设置后的 rex 只在你登录期间运行 |">
+| 推送时返回 `404 no such source` | 你的应用在注册之前就推送了。它必须先执行 `PUT /rex/sources/&lt;name&gt;` |
+| rex 的日志显示 `held ... no media_info yet` | 你的应用发送文件时没有附带 ffprobe 的输出。等这些信息到达后，该文件就会出现 |
+| 标题只显示文件名，没有海报 | rex 还没有关联到 Plex 账号。请做[第 3 步](#step-3-add-it-to-a-plex-account)。如果是在你的应用发送库之后才认领 rex 的，等认领完成后，标题就会自动显示正常名称 |
+| 某个标题出现在错误的剧集里，或者电影被显示成文件名 | 你的应用没有为它发送 `kind` 和 `ids`，或者发送的值不对。请在你的应用里修正，或者用已登录新账号的 Plex 应用执行 **Fix Match**。Fix Match 的设置会保留 |
+| 每个设备上的每个标题都播放失败，常见提示为 &quot;This server is not powerful enough to convert video&quot;，并且你一按播放，rex 的日志就显示 `upstream failed` 或 `502`（如果已安装 FFmpeg，则显示 `TRANSCODE ... exited`，并伴随连接被拒绝或超时） | rex 无法通过它注册的地址访问你的应用，安装 FFmpeg 也无法解决这个问题。`curl -s http://192.168.1.20:32400/rex/sources` 会显示该地址是你的应用的 `url`。在 rex 所在的机器上对它执行 `curl -I`：只要返回任何 HTTP 响应（包括 `401`）就没问题；如果显示 `Failed to connect`，说明 rex 在那里无法访问你的应用。你的应用必须注册一个 rex 所在机器能访问的地址：`172.` 开头的地址属于容器内部，只有同一台 Linux 机器上的 rex 才能访问。较新的版本会直接说明这一点：rex 会记录 `SOURCES &lt;name&gt;: cannot reach ... from this machine` |
+| rex 的日志显示 `upstream failed: no source ... configured` | rex 没有收到你的应用的注册信息。让应用重新注册：重启它即可 |
+| rex 的日志显示 `part ... is unavailable upstream` | 你的应用对该文件返回了 404，说明它现在没有这个文件 |
+| 无法播放，返回 401 或 403 | 你的应用拒绝了自己的登录。让它用当前的登录信息重新注册 |
+| 快照返回 409 `would remove more than half` | 这是 rex 的保护机制，用于防止应用发送只加载了一半的库。如果确实要删除这些内容，你的应用必须从第 0 部分开始重新发送整个快照，并在最后一部分加上 `&quot;force&quot;: true`。只重发最后一部分会被拒绝；如果把它当作一个独立的新快照并带上 `force` 发送，则会删除之前各部分指定的所有内容 |
+| 在 Plex 应用中删除失败，rex 的日志显示 `DELETE refused by the source` | 你的应用不接受对文件执行 `DELETE`。请改在你的应用里删除 |
+| 只有部分文件报 &quot;This server is not powerful enough to convert video&quot;，而且通常只在网页浏览器中出现 | 该设备无法直接播放这个文件。请试试电视或手机上的 Plex 应用，或者按[转换视频（可选）](#converting-video-optional)进行设置 |
+| 杜比视界文件播放失败，rex 的日志显示 `DoVi (Profile 5) color space is not supported` | rex 没有安装 FFmpeg，或者装的不是 jellyfin-ffmpeg。请按[转换视频（可选）](#converting-video-optional)中的说明安装 jellyfin-ffmpeg，并在（Settings，Transcoder）中保持 **Enable HDR tone mapping** 开启 |
+| rex 退出，提示 `cannot bind ...:32400 (another rex or Plex on this port? ...)` | 端口被其他程序占用。如果是本机上的 Plex Media Server，请按[第 1 步](#step-1-install-rex)的说明改用 `--port 32500`。如果是另一个 rex，比如你手动启动的那个，请把它停掉 |
+| 家里的设备无法连接，并且 rex 的 `heartbeat ... -&gt;` 那一行没有显示 `http://192.168.1.20:32400` | rex 会公布它访问互联网时所用网络的内网地址；如果你使用了 VPN 或 Tailscale 出口节点，这个地址就不是你家里的网络。请在 rex 的启动命令（[第 1 步](#step-1-install-rex)）末尾加上 `--announce-url http://192.168.1.20:32400`，然后重启 rex |
+| 在家里，app.plex.tv 无法连到 rex，而[你应该看到的内容](#what-you-should-see)中的 `lan.` 地址也没有响应 | 有些路由器和 DNS 过滤器会屏蔽指向家庭内网地址的公共域名（DNS 重绑定保护）。请在它们中放行 `rex-direct.debridmediamanager.com`，就像 Plex 用户需要放行 `plex.direct` 一样 |
+| 在 Windows 上，其他机器无法连接 rex，尽管第 1 步的防火墙规则已经创建 | 如果你曾在 Windows 询问是否允许 rex 时点了 **Cancel**，Windows 会保存一条阻止 rex 的规则，而这条规则会覆盖端口规则。请以管理员身份在 PowerShell 中删除它：&lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt;（如果 rex 放在其他位置，请换成它自己的路径） |
+| 离开家后，Plex 应用里找不到 rex | rex 未被认领，或者该设备无法访问 HTTPS 地址（[通过 IPv6 的 rex-direct](#rex-direct-over-ipv6) 需要该设备所在网络支持 IPv6） |
+| rex 退出，提示 `argument --announce-url: '...' is not an http:// or https:// address` | `--announce-url` 只能填写地址本身，例如 `https://myhost.tailnet.ts.net:443`，不要在外面加方括号、引号或链接格式 |
+| 你退出登录后 rex 就停止了 | 在 Linux 上，请运行 `sudo loginctl enable-linger &quot;$USER&quot;`（第 1 步）。在 macOS 和 Windows 上，按第 1 步设置后，rex 只会在你登录时运行 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>现象</th>
-<th>处理方法</th>
+<th>你看到的情况</th>
+<th>该怎么做</th>
 </tr>
 </thead>
 <tbody>
@@ -1206,79 +1215,79 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 </tr>
 <tr>
 <td>推送时返回 <code translate="no" v-pre>404 no such source</code></td>
-<td>你的应用在注册之前就推送了。它必须先 <code translate="no" v-pre>PUT /rex/sources/&lt;name&gt;</code></td>
+<td>你的应用在注册之前就推送了。它必须先执行 <code translate="no" v-pre>PUT /rex/sources/&lt;name&gt;</code></td>
 </tr>
 <tr>
 <td>rex 的日志显示 <code translate="no" v-pre>held ... no media_info yet</code></td>
-<td>你的应用发送文件时没有附带 ffprobe 输出。等它收到后，这个问题就会消失</td>
+<td>你的应用发送文件时没有附带 ffprobe 的输出。等这些信息到达后，该文件就会出现</td>
 </tr>
 <tr>
-<td>标题显示文件名，没有海报</td>
-<td>rex 没有加入 Plex 账户。请执行<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">步骤 3</doc-anchor-trigger>。如果 rex 是在你的应用发送媒体库之后才被认领的，认领完成后它们会自动显示正确的名称</td>
+<td>标题只显示文件名，没有海报</td>
+<td>rex 还没有关联到 Plex 账号。请做<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">第 3 步</doc-anchor-trigger>。如果是在你的应用发送库之后才认领 rex 的，等认领完成后，标题就会自动显示正常名称</td>
 </tr>
 <tr>
-<td>某个标题归到了错误的剧集下，或者电影显示的是文件名</td>
-<td>你的应用没有为它发送 <code translate="no" v-pre>kind</code> 和 <code translate="no" v-pre>ids</code>，或者发送的值不对。请在你的应用里修正，或者用已登录新账户的 Plex 应用执行 <strong>Fix Match</strong>；Fix Match 的设置会保留</td>
+<td>某个标题出现在错误的剧集里，或者电影被显示成文件名</td>
+<td>你的应用没有为它发送 <code translate="no" v-pre>kind</code> 和 <code translate="no" v-pre>ids</code>，或者发送的值不对。请在你的应用里修正，或者用已登录新账号的 Plex 应用执行 <strong>Fix Match</strong>。Fix Match 的设置会保留</td>
 </tr>
 <tr>
-<td>所有设备上的所有标题都无法播放，常见提示为 &quot;This server is not powerful enough to convert video&quot;，并且你一按播放，rex 的日志就显示 <code translate="no" v-pre>upstream failed</code> 或 <code translate="no" v-pre>502</code>（如果已经设置了 FFmpeg，则显示 <code translate="no" v-pre>TRANSCODE ... exited</code>，并伴有连接被拒绝或超时）</td>
-<td>rex 无法通过它注册的地址访问你的应用，而 FFmpeg 解决不了这个问题。运行 <code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code>，可以看到这个地址就是你应用的 <code translate="no" v-pre>url</code>。在 rex 所在的机器上对它运行 <code translate="no" v-pre>curl -I</code>：只要返回任何 HTTP 响应（包括 <code translate="no" v-pre>401</code>）就没问题；如果显示 <code translate="no" v-pre>Failed to connect</code>，说明 rex 在那里无法连接到你的应用。你的应用必须注册一个 rex 所在机器能访问的地址：<code translate="no" v-pre>172.</code> 开头的地址是容器自己的，只有同一台 Linux 机器上的 rex 才能访问。较新的版本会直接说明这一点：rex 会记录 <code translate="no" v-pre>SOURCES &lt;name&gt;: cannot reach ... from this machine</code></td>
+<td>每个设备上的每个标题都播放失败，常见提示为 &quot;This server is not powerful enough to convert video&quot;，并且你一按播放，rex 的日志就显示 <code translate="no" v-pre>upstream failed</code> 或 <code translate="no" v-pre>502</code>（如果已安装 FFmpeg，则显示 <code translate="no" v-pre>TRANSCODE ... exited</code>，并伴随连接被拒绝或超时）</td>
+<td>rex 无法通过它注册的地址访问你的应用，安装 FFmpeg 也无法解决这个问题。<code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code> 会显示该地址是你的应用的 <code translate="no" v-pre>url</code>。在 rex 所在的机器上对它执行 <code translate="no" v-pre>curl -I</code>：只要返回任何 HTTP 响应（包括 <code translate="no" v-pre>401</code>）就没问题；如果显示 <code translate="no" v-pre>Failed to connect</code>，说明 rex 在那里无法访问你的应用。你的应用必须注册一个 rex 所在机器能访问的地址：<code translate="no" v-pre>172.</code> 开头的地址属于容器内部，只有同一台 Linux 机器上的 rex 才能访问。较新的版本会直接说明这一点：rex 会记录 <code translate="no" v-pre>SOURCES &lt;name&gt;: cannot reach ... from this machine</code></td>
 </tr>
 <tr>
 <td>rex 的日志显示 <code translate="no" v-pre>upstream failed: no source ... configured</code></td>
-<td>rex 没有收到你的应用的注册信息。让应用重新注册：重启它</td>
+<td>rex 没有收到你的应用的注册信息。让应用重新注册：重启它即可</td>
 </tr>
 <tr>
 <td>rex 的日志显示 <code translate="no" v-pre>part ... is unavailable upstream</code></td>
-<td>你的应用对该文件返回了 404：它现在没有这个文件</td>
+<td>你的应用对该文件返回了 404，说明它现在没有这个文件</td>
 </tr>
 <tr>
-<td>无法播放，出现 401 或 403</td>
-<td>你的应用拒绝了它自己的登录。让它用当前的登录信息重新注册</td>
+<td>无法播放，返回 401 或 403</td>
+<td>你的应用拒绝了自己的登录。让它用当前的登录信息重新注册</td>
 </tr>
 <tr>
 <td>快照返回 409 <code translate="no" v-pre>would remove more than half</code></td>
-<td>这是 rex 的保护机制，用于防止应用发送了一个只加载了一半的媒体库。如果确实需要删除，你的应用必须从第 0 部分开始重新发送整个快照，并在最后一部分加上 <code translate="no" v-pre>&quot;force&quot;: true</code>。只重发最后一部分会被拒绝；而把它作为一个独立的新快照发送并带上 <code translate="no" v-pre>force</code>，会删除之前各部分指定的所有内容</td>
+<td>这是 rex 的保护机制，用于防止应用发送只加载了一半的库。如果确实要删除这些内容，你的应用必须从第 0 部分开始重新发送整个快照，并在最后一部分加上 <code translate="no" v-pre>&quot;force&quot;: true</code>。只重发最后一部分会被拒绝；如果把它当作一个独立的新快照并带上 <code translate="no" v-pre>force</code> 发送，则会删除之前各部分指定的所有内容</td>
 </tr>
 <tr>
 <td>在 Plex 应用中删除失败，rex 的日志显示 <code translate="no" v-pre>DELETE refused by the source</code></td>
-<td>你的应用不接受对该文件的 <code translate="no" v-pre>DELETE</code> 操作。请改为在你的应用中删除</td>
+<td>你的应用不接受对文件执行 <code translate="no" v-pre>DELETE</code>。请改在你的应用里删除</td>
 </tr>
 <tr>
-<td>只有部分文件显示 &quot;This server is not powerful enough to convert video&quot;，通常只在网页浏览器中出现</td>
-<td>该设备无法直接播放这个文件。可以试试电视或手机上的 Plex 应用，或者设置<doc-anchor-trigger to="#converting-video-optional">视频转码</doc-anchor-trigger></td>
+<td>只有部分文件报 &quot;This server is not powerful enough to convert video&quot;，而且通常只在网页浏览器中出现</td>
+<td>该设备无法直接播放这个文件。请试试电视或手机上的 Plex 应用，或者按<doc-anchor-trigger to="#converting-video-optional">转换视频（可选）</doc-anchor-trigger>进行设置</td>
 </tr>
 <tr>
-<td>杜比视界（Dolby Vision）文件播放失败，rex 的日志显示 <code translate="no" v-pre>DoVi (Profile 5) color space is not supported</code></td>
-<td>rex 没有安装 FFmpeg，或者安装的不是 jellyfin-ffmpeg。按照<doc-anchor-trigger to="#converting-video-optional">视频转码</doc-anchor-trigger>的说明安装 jellyfin-ffmpeg，并在（Settings, Transcoder）中保持 <strong>Enable HDR tone mapping</strong> 为开启</td>
+<td>杜比视界文件播放失败，rex 的日志显示 <code translate="no" v-pre>DoVi (Profile 5) color space is not supported</code></td>
+<td>rex 没有安装 FFmpeg，或者装的不是 jellyfin-ffmpeg。请按<doc-anchor-trigger to="#converting-video-optional">转换视频（可选）</doc-anchor-trigger>中的说明安装 jellyfin-ffmpeg，并在（Settings，Transcoder）中保持 <strong>Enable HDR tone mapping</strong> 开启</td>
 </tr>
 <tr>
-<td>rex 退出，并提示 <code translate="no" v-pre>cannot bind ...:32400 (another rex or Plex on this port? ...)</code></td>
-<td>另一个程序占用了该端口。如果是本机上的 Plex Media Server：按<doc-anchor-trigger to="#step-1-install-rex">步骤 1</doc-anchor-trigger>的说明使用 <code translate="no" v-pre>--port 32500</code>。如果是另一个 rex，比如你手动启动的那个：停止它</td>
+<td>rex 退出，提示 <code translate="no" v-pre>cannot bind ...:32400 (another rex or Plex on this port? ...)</code></td>
+<td>端口被其他程序占用。如果是本机上的 Plex Media Server，请按<doc-anchor-trigger to="#step-1-install-rex">第 1 步</doc-anchor-trigger>的说明改用 <code translate="no" v-pre>--port 32500</code>。如果是另一个 rex，比如你手动启动的那个，请把它停掉</td>
 </tr>
 <tr>
-<td>家里的设备无法连接，并且 rex 的 <code translate="no" v-pre>heartbeat ... -&gt;</code> 行中没有 <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
-<td>rex 会公布它访问互联网所用网络的内网地址；如果你使用了 VPN 或 Tailscale 出口节点，这个地址就不是你家里的网络。请在 rex 的启动命令（<doc-anchor-trigger to="#step-1-install-rex">步骤 1</doc-anchor-trigger>）末尾加上 <code translate="no" v-pre>--announce-url http://192.168.1.20:32400</code>，然后重启 rex</td>
+<td>家里的设备无法连接，并且 rex 的 <code translate="no" v-pre>heartbeat ... -&gt;</code> 那一行没有显示 <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
+<td>rex 会公布它访问互联网时所用网络的内网地址；如果你使用了 VPN 或 Tailscale 出口节点，这个地址就不是你家里的网络。请在 rex 的启动命令（<doc-anchor-trigger to="#step-1-install-rex">第 1 步</doc-anchor-trigger>）末尾加上 <code translate="no" v-pre>--announce-url http://192.168.1.20:32400</code>，然后重启 rex</td>
 </tr>
 <tr>
-<td>在家里时，app.plex.tv 无法访问 rex，并且<doc-anchor-trigger to="#what-you-should-see">你应该看到的内容</doc-anchor-trigger>中的 <code translate="no" v-pre>lan.</code> 地址也无法响应</td>
-<td>有些路由器和 DNS 过滤器会屏蔽指向家庭内网地址的公共域名（DNS 重绑定保护）。请在那里允许 <code translate="no" v-pre>rex-direct.debridmediamanager.com</code>，就像 Plex 用户需要允许 <code translate="no" v-pre>plex.direct</code> 一样</td>
+<td>在家里，app.plex.tv 无法连到 rex，而<doc-anchor-trigger to="#what-you-should-see">你应该看到的内容</doc-anchor-trigger>中的 <code translate="no" v-pre>lan.</code> 地址也没有响应</td>
+<td>有些路由器和 DNS 过滤器会屏蔽指向家庭内网地址的公共域名（DNS 重绑定保护）。请在它们中放行 <code translate="no" v-pre>rex-direct.debridmediamanager.com</code>，就像 Plex 用户需要放行 <code translate="no" v-pre>plex.direct</code> 一样</td>
 </tr>
 <tr>
-<td>在 Windows 上，其他机器无法访问 rex，尽管步骤 1 中的防火墙规则已经存在</td>
-<td>如果你曾在 Windows 询问是否允许 rex 时点击了 <strong>Cancel</strong>，Windows 会保存一条阻止 rex 的规则，而该规则优先于端口规则。请以管理员身份在 PowerShell 中删除它：<code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code>（如果 rex 放在其他位置，请使用它自己的路径）</td>
+<td>在 Windows 上，其他机器无法连接 rex，尽管第 1 步的防火墙规则已经创建</td>
+<td>如果你曾在 Windows 询问是否允许 rex 时点了 <strong>Cancel</strong>，Windows 会保存一条阻止 rex 的规则，而这条规则会覆盖端口规则。请以管理员身份在 PowerShell 中删除它：<code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code>（如果 rex 放在其他位置，请换成它自己的路径）</td>
 </tr>
 <tr>
-<td>出门在外时，rex 不在 Plex 应用中显示</td>
-<td>未认领，或者该设备无法访问 HTTPS 地址（<doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct over IPv6</doc-anchor-trigger> 需要该设备所在网络支持 IPv6）</td>
+<td>离开家后，Plex 应用里找不到 rex</td>
+<td>rex 未被认领，或者该设备无法访问 HTTPS 地址（<doc-anchor-trigger to="#rex-direct-over-ipv6">通过 IPv6 的 rex-direct</doc-anchor-trigger> 需要该设备所在网络支持 IPv6）</td>
 </tr>
 <tr>
-<td>rex 退出，并提示 <code translate="no" v-pre>argument --announce-url: '...' is not an http:// or https:// address</code></td>
-<td><code translate="no" v-pre>--announce-url</code> 只需填写地址本身，例如 <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>：地址外面不要加方括号、引号或链接格式</td>
+<td>rex 退出，提示 <code translate="no" v-pre>argument --announce-url: '...' is not an http:// or https:// address</code></td>
+<td><code translate="no" v-pre>--announce-url</code> 只能填写地址本身，例如 <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>，不要在外面加方括号、引号或链接格式</td>
 </tr>
 <tr>
-<td>你注销登录后 rex 停止运行</td>
-<td>在 Linux 上，执行 <code translate="no" v-pre>sudo loginctl enable-linger &quot;$USER&quot;</code>（见步骤 1）。在 macOS 和 Windows 上，按步骤 1 设置后的 rex 只在你登录期间运行</td>
+<td>你退出登录后 rex 就停止了</td>
+<td>在 Linux 上，请运行 <code translate="no" v-pre>sudo loginctl enable-linger &quot;$USER&quot;</code>（第 1 步）。在 macOS 和 Windows 上，按第 1 步设置后，rex 只会在你登录时运行</td>
 </tr>
 </tbody>
 </table>

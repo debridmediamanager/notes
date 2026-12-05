@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849787973353">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849790719503">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849787973353" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849790719503" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849787973353" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849790719503" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849787973353" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849787973353" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849790719503" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849790719503" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1169,28 +1169,37 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 <h3 id="getting-help">Obtendo ajuda</h3>
 <p>Pergunte no fórum <strong>rex-support</strong> do <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> do DMM: <a href="../../guides/remote-help/">Pedindo ajuda</a> explica o que incluir, e como os patrocinadores recebem ajuda remota.</p>
 <h2 id="when-something-is-wrong">Quando algo está errado</h2>
+<p><strong>Pedindo ajuda no Discord.</strong> Poste um código de suporte lá, e não o log do rex: as threads de suporte são públicas e o log pode conter tokens. <code translate="no" v-pre>rex support</code> envia o log do rex e como o seu app aparece a partir da máquina do rex para o servidor de suporte da DMM, com tokens e senhas ocultos, e mostra o código. Somente a equipe de suporte da DMM consegue abri-lo, e ele é apagado após 7 dias. Está nos nightlies do rex a partir de 2026-12-06 e na primeira versão depois da 0.6.0. Um rex mais antigo responde que não conhece o comando: atualize o rex primeiro.</p>
+<div id="when-something-is-wrong-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">cd ~/rex &amp;&amp; ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2&gt;&amp;1 | docker exec -i rex /rex/rex support --log - # Docker</code></pre>
+</doc-codeblock></div>
+<div id="when-something-is-wrong-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">cd $HOME\rex; .\rex.exe support</code></pre>
+</doc-codeblock></div>
 <retype-table copy-text="| O que você vê | O que fazer |
 |---|---|
-| `/rex/sources` continua `{&quot;size&quot;:0}` | Seu app não se registrou. Confira o endereço que ele recebeu e se ele consegue alcançar a porta do rex |
-| Um push responde com `404 no such source` | Seu app fez o push antes de se registrar. Ele precisa fazer `PUT /rex/sources/&lt;name&gt;` primeiro |
-| O log do rex mostra `held ... no media_info yet` | Seu app enviou o arquivo sem a saída do ffprobe. Ela aparece quando chegar |
-| Os títulos mostram nomes de arquivo e sem pôsteres | O rex não está em uma conta do Plex. Faça o [passo 3](#step-3-add-it-to-a-plex-account). Se o rex foi reivindicado depois que seu app enviou a biblioteca, os títulos ganham nome sozinhos assim que a reivindicação for concluída |
-| Um título está no programa errado, ou um filme aparece com o nome do arquivo | Seu app não enviou `kind` e `ids` para ele, ou enviou os errados. Corrija no seu app, ou use **Fix Match** em um app do Plex logado na conta nova. Um Fix Match fica como você definiu |
-| Todos os títulos falham em todos os dispositivos, muitas vezes com &quot;This server is not powerful enough to convert video&quot;, e o log do rex mostra `upstream failed` ou `502` logo depois que você aperta Play (com FFmpeg configurado, `TRANSCODE ... exited` com uma conexão recusada ou com timeout) | O rex não consegue alcançar seu app no endereço que ele registrou, e o FFmpeg não resolve isso. `curl -s http://192.168.1.20:32400/rex/sources` mostra esse endereço como o `url` do seu app. Na máquina do rex, rode `curl -I` nele: qualquer resposta HTTP, inclusive `401`, está ok; `Failed to connect` significa que o rex não consegue alcançar seu app ali. Seu app precisa registrar um endereço que funcione a partir da máquina do rex: um endereço `172.` é de um container, e o rex só o alcança a partir da mesma máquina Linux. Builds mais novas avisam isso diretamente: o rex loga `SOURCES &lt;name&gt;: cannot reach ... from this machine` |
-| O log do rex mostra `upstream failed: no source ... configured` | O rex não tem nenhum registro do seu app. Faça ele se registrar de novo: reinicie o rex |
-| O log do rex mostra `part ... is unavailable upstream` | Seu app respondeu 404 para esse arquivo: ele não tem mais o arquivo |
+| `/rex/sources` continua `{&quot;size&quot;:0}` | Seu app não se registrou. Verifique o endereço que ele recebeu e se ele consegue alcançar a porta do rex |
+| Um envio responde `404 no such source` | Seu app enviou antes de se registrar. Ele precisa fazer `PUT /rex/sources/&lt;name&gt;` primeiro |
+| O log do rex diz `held ... no media_info yet` | Seu app enviou o arquivo sem a saída do ffprobe. Ela aparece assim que chegar |
+| Os títulos mostram nomes de arquivo e nenhum pôster | O rex não está em uma conta Plex. Faça o [passo 3](#step-3-add-it-to-a-plex-account). Se o rex foi reivindicado depois que seu app enviou a biblioteca, eles são nomeados sozinhos assim que a reivindicação for concluída |
+| Um título está na série errada, ou um filme aparece com o nome do arquivo | Seu app não enviou `kind` e `ids` para ele, ou enviou os errados. Corrija no seu app, ou use **Fix Match** em um app do Plex logado na conta nova; um Fix Match fica como você definiu |
+| Todos os títulos falham em todos os dispositivos, muitas vezes com &quot;This server is not powerful enough to convert video&quot;, e o log do rex mostra `upstream failed` ou `502` logo depois que você aperta Play (com o FFmpeg configurado, `TRANSCODE ... exited` com uma conexão recusada ou com tempo esgotado) | O rex não consegue alcançar seu app no endereço que ele registrou, e o FFmpeg não resolve isso. `curl -s http://192.168.1.20:32400/rex/sources` mostra esse endereço como o `url` do seu app. Na máquina do rex, rode `curl -I` nele: qualquer resposta HTTP, inclusive `401`, está ok; `Failed to connect` significa que o rex não consegue alcançar seu app ali. Seu app precisa registrar um endereço que funcione a partir da máquina do rex: um endereço `172.` é de um container, e o rex só o alcança a partir da mesma máquina Linux. Versões mais novas dizem isso claramente: o rex registra `SOURCES &lt;name&gt;: cannot reach ... from this machine` |
+| O log do rex mostra `upstream failed: no source ... configured` | O rex não tem nenhum registro do seu app. Faça ele se registrar de novo: reinicie o app |
+| O log do rex mostra `part ... is unavailable upstream` | Seu app respondeu 404 para esse arquivo: ele não o tem mais |
 | Nada toca, 401 ou 403 | Seu app recusou o próprio login. Faça ele se registrar de novo com o login atual |
-| Um snapshot responde 409 `would remove more than half` | É a proteção do rex contra um app que envia uma biblioteca pela metade. Se a remoção for real, seu app precisa enviar o snapshot inteiro de novo, a partir da parte 0, com `&quot;force&quot;: true` na última parte. Reenviar só a última parte é recusado, e enviá-la como um snapshot novo com `force` remove tudo que as partes anteriores citaram |
-| Apagar em um app do Plex falha e o rex loga `DELETE refused by the source` | Seu app não aceita um `DELETE` do arquivo. Remova o arquivo pelo próprio app |
-| Só alguns arquivos falham com &quot;This server is not powerful enough to convert video&quot;, muitas vezes só em navegador web | O dispositivo não consegue tocar o arquivo do jeito que está. Tente um app do Plex em uma TV ou celular, ou configure a [Conversão de vídeo](#converting-video-optional) |
-| Um arquivo Dolby Vision falha e o log do rex diz `DoVi (Profile 5) color space is not supported` | O rex não tem FFmpeg, ou tem um que não é o jellyfin-ffmpeg. Instale o jellyfin-ffmpeg como mostra a [Conversão de vídeo](#converting-video-optional), e deixe **Enable HDR tone mapping** ligado (Settings, Transcoder) |
+| Um snapshot responde 409 `would remove more than half` | É a proteção do rex contra um app que envia uma biblioteca pela metade. Se a remoção for real, seu app precisa enviar o snapshot inteiro de novo a partir da parte 0, com `&quot;force&quot;: true` na última parte. Reenviar só a última parte é recusado, e enviá-la como um snapshot novo próprio com `force` remove tudo o que as partes anteriores citaram |
+| Excluir em um app do Plex falha e o log do rex mostra `DELETE refused by the source` | Seu app não aceita um `DELETE` do arquivo. Remova-o no próprio app |
+| Só alguns arquivos falham com &quot;This server is not powerful enough to convert video&quot;, muitas vezes só em um navegador web | O dispositivo não consegue tocar o arquivo como ele é. Tente um app do Plex em uma TV ou celular, ou configure a [Conversão de vídeo](#converting-video-optional) |
+| Um arquivo Dolby Vision falha e o log do rex diz `DoVi (Profile 5) color space is not supported` | O rex não tem FFmpeg, ou tem um que não é o jellyfin-ffmpeg. Instale o jellyfin-ffmpeg como mostra a [Conversão de vídeo](#converting-video-optional) e mantenha **Enable HDR tone mapping** ligado (Settings, Transcoder) |
 | O rex encerra com `cannot bind ...:32400 (another rex or Plex on this port? ...)` | Outro programa está usando a porta. Plex Media Server nesta máquina: use `--port 32500`, como diz o [passo 1](#step-1-install-rex). Outro rex, como um que você iniciou manualmente: pare esse |
-| Um dispositivo em casa não consegue conectar, e a linha `heartbeat ... -&gt;` do rex não mostra `http://192.168.1.20:32400` | O rex anuncia o endereço privado da rede pela qual ele acessa a internet; atrás de uma VPN ou de um exit node do Tailscale, essa não é a sua rede de casa. Termine o comando de início do rex ([passo 1](#step-1-install-rex)) com `--announce-url http://192.168.1.20:32400` e reinicie o rex |
-| Em casa, o app.plex.tv não alcança o rex, e o endereço `lan.` de [O que você deve ver](#what-you-should-see) não responde | Alguns roteadores e filtros de DNS bloqueiam um nome público que aponta para um endereço de casa (proteção contra DNS rebind). Libere `rex-direct.debridmediamanager.com` aí, como usuários do Plex liberam `plex.direct` |
-| Outra máquina não alcança o rex no Windows, mesmo com as regras de firewall do passo 1 criadas | Se você alguma vez clicou em **Cancel** quando o Windows perguntou se devia permitir o rex, ele salvou uma regra que bloqueia o programa, e essa regra vence as regras de porta. Remova-a no PowerShell como administrador: &lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt; (com o rex em outro lugar, use o caminho dele) |
-| O rex não aparece nos apps do Plex fora de casa | O rex não foi reivindicado, ou o dispositivo não consegue alcançar o endereço HTTPS ([rex-direct sobre IPv6](#rex-direct-over-ipv6) precisa de IPv6 na rede desse dispositivo) |
-| O rex encerra com `argument --announce-url: '...' is not an http:// or https:// address` | Passe para `--announce-url` só o endereço, como `https://myhost.tailnet.ts.net:443`: sem colchetes, aspas ou link em volta |
-| O rex para quando você faz logout | No Linux, rode `sudo loginctl enable-linger &quot;$USER&quot;` (passo 1). No macOS e no Windows, o rex configurado como no passo 1 roda enquanto você estiver logado |">
+| Um dispositivo em casa não consegue se conectar, e a linha `heartbeat ... -&gt;` do rex não mostra `http://192.168.1.20:32400` | O rex anuncia o endereço privado da rede pela qual ele acessa a internet; atrás de uma VPN ou de um exit node do Tailscale, essa não é a sua rede de casa. Termine o comando de início do rex ([passo 1](#step-1-install-rex)) com `--announce-url http://192.168.1.20:32400` e reinicie o rex |
+| Em casa, o app.plex.tv não alcança o rex, e o endereço `lan.` de [O que você deve ver](#what-you-should-see) não responde | Alguns roteadores e filtros de DNS bloqueiam um nome público que aponta para um endereço de casa (proteção contra DNS rebind). Libere `rex-direct.debridmediamanager.com` aí, como os usuários do Plex liberam `plex.direct` |
+| Outra máquina não consegue alcançar o rex no Windows, embora as regras de firewall do passo 1 existam | Se você alguma vez clicou em **Cancel** quando o Windows perguntou se devia liberar o rex, o Windows salvou uma regra que bloqueia o rex, e ela vence as regras de porta. Remova-a no PowerShell como administrador: &lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt; (se o rex estiver em outro lugar, use o caminho dele) |
+| O rex não aparece nos apps do Plex fora de casa | Não reivindicado, ou o dispositivo não consegue alcançar o endereço HTTPS ([rex-direct sobre IPv6](#rex-direct-over-ipv6) precisa de IPv6 na rede desse dispositivo) |
+| O rex encerra com `argument --announce-url: '...' is not an http:// or https:// address` | Passe para `--announce-url` apenas o endereço, como `https://myhost.tailnet.ts.net:443`: sem colchetes, aspas ou link em volta |
+| O rex para quando você faz logout | No Linux, rode `sudo loginctl enable-linger &quot;$USER&quot;` (passo 1). No macOS e no Windows, o rex configurado como no passo 1 roda enquanto você está logado |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1202,35 +1211,35 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>/rex/sources</code> continua <code translate="no" v-pre>{&quot;size&quot;:0}</code></td>
-<td>Seu app não se registrou. Confira o endereço que ele recebeu e se ele consegue alcançar a porta do rex</td>
+<td>Seu app não se registrou. Verifique o endereço que ele recebeu e se ele consegue alcançar a porta do rex</td>
 </tr>
 <tr>
-<td>Um push responde com <code translate="no" v-pre>404 no such source</code></td>
-<td>Seu app fez o push antes de se registrar. Ele precisa fazer <code translate="no" v-pre>PUT /rex/sources/&lt;name&gt;</code> primeiro</td>
+<td>Um envio responde <code translate="no" v-pre>404 no such source</code></td>
+<td>Seu app enviou antes de se registrar. Ele precisa fazer <code translate="no" v-pre>PUT /rex/sources/&lt;name&gt;</code> primeiro</td>
 </tr>
 <tr>
-<td>O log do rex mostra <code translate="no" v-pre>held ... no media_info yet</code></td>
-<td>Seu app enviou o arquivo sem a saída do ffprobe. Ela aparece quando chegar</td>
+<td>O log do rex diz <code translate="no" v-pre>held ... no media_info yet</code></td>
+<td>Seu app enviou o arquivo sem a saída do ffprobe. Ela aparece assim que chegar</td>
 </tr>
 <tr>
-<td>Os títulos mostram nomes de arquivo e sem pôsteres</td>
-<td>O rex não está em uma conta do Plex. Faça o <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">passo 3</doc-anchor-trigger>. Se o rex foi reivindicado depois que seu app enviou a biblioteca, os títulos ganham nome sozinhos assim que a reivindicação for concluída</td>
+<td>Os títulos mostram nomes de arquivo e nenhum pôster</td>
+<td>O rex não está em uma conta Plex. Faça o <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">passo 3</doc-anchor-trigger>. Se o rex foi reivindicado depois que seu app enviou a biblioteca, eles são nomeados sozinhos assim que a reivindicação for concluída</td>
 </tr>
 <tr>
-<td>Um título está no programa errado, ou um filme aparece com o nome do arquivo</td>
-<td>Seu app não enviou <code translate="no" v-pre>kind</code> e <code translate="no" v-pre>ids</code> para ele, ou enviou os errados. Corrija no seu app, ou use <strong>Fix Match</strong> em um app do Plex logado na conta nova. Um Fix Match fica como você definiu</td>
+<td>Um título está na série errada, ou um filme aparece com o nome do arquivo</td>
+<td>Seu app não enviou <code translate="no" v-pre>kind</code> e <code translate="no" v-pre>ids</code> para ele, ou enviou os errados. Corrija no seu app, ou use <strong>Fix Match</strong> em um app do Plex logado na conta nova; um Fix Match fica como você definiu</td>
 </tr>
 <tr>
-<td>Todos os títulos falham em todos os dispositivos, muitas vezes com &quot;This server is not powerful enough to convert video&quot;, e o log do rex mostra <code translate="no" v-pre>upstream failed</code> ou <code translate="no" v-pre>502</code> logo depois que você aperta Play (com FFmpeg configurado, <code translate="no" v-pre>TRANSCODE ... exited</code> com uma conexão recusada ou com timeout)</td>
-<td>O rex não consegue alcançar seu app no endereço que ele registrou, e o FFmpeg não resolve isso. <code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code> mostra esse endereço como o <code translate="no" v-pre>url</code> do seu app. Na máquina do rex, rode <code translate="no" v-pre>curl -I</code> nele: qualquer resposta HTTP, inclusive <code translate="no" v-pre>401</code>, está ok; <code translate="no" v-pre>Failed to connect</code> significa que o rex não consegue alcançar seu app ali. Seu app precisa registrar um endereço que funcione a partir da máquina do rex: um endereço <code translate="no" v-pre>172.</code> é de um container, e o rex só o alcança a partir da mesma máquina Linux. Builds mais novas avisam isso diretamente: o rex loga <code translate="no" v-pre>SOURCES &lt;name&gt;: cannot reach ... from this machine</code></td>
+<td>Todos os títulos falham em todos os dispositivos, muitas vezes com &quot;This server is not powerful enough to convert video&quot;, e o log do rex mostra <code translate="no" v-pre>upstream failed</code> ou <code translate="no" v-pre>502</code> logo depois que você aperta Play (com o FFmpeg configurado, <code translate="no" v-pre>TRANSCODE ... exited</code> com uma conexão recusada ou com tempo esgotado)</td>
+<td>O rex não consegue alcançar seu app no endereço que ele registrou, e o FFmpeg não resolve isso. <code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code> mostra esse endereço como o <code translate="no" v-pre>url</code> do seu app. Na máquina do rex, rode <code translate="no" v-pre>curl -I</code> nele: qualquer resposta HTTP, inclusive <code translate="no" v-pre>401</code>, está ok; <code translate="no" v-pre>Failed to connect</code> significa que o rex não consegue alcançar seu app ali. Seu app precisa registrar um endereço que funcione a partir da máquina do rex: um endereço <code translate="no" v-pre>172.</code> é de um container, e o rex só o alcança a partir da mesma máquina Linux. Versões mais novas dizem isso claramente: o rex registra <code translate="no" v-pre>SOURCES &lt;name&gt;: cannot reach ... from this machine</code></td>
 </tr>
 <tr>
 <td>O log do rex mostra <code translate="no" v-pre>upstream failed: no source ... configured</code></td>
-<td>O rex não tem nenhum registro do seu app. Faça ele se registrar de novo: reinicie o rex</td>
+<td>O rex não tem nenhum registro do seu app. Faça ele se registrar de novo: reinicie o app</td>
 </tr>
 <tr>
 <td>O log do rex mostra <code translate="no" v-pre>part ... is unavailable upstream</code></td>
-<td>Seu app respondeu 404 para esse arquivo: ele não tem mais o arquivo</td>
+<td>Seu app respondeu 404 para esse arquivo: ele não o tem mais</td>
 </tr>
 <tr>
 <td>Nada toca, 401 ou 403</td>
@@ -1238,47 +1247,47 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 </tr>
 <tr>
 <td>Um snapshot responde 409 <code translate="no" v-pre>would remove more than half</code></td>
-<td>É a proteção do rex contra um app que envia uma biblioteca pela metade. Se a remoção for real, seu app precisa enviar o snapshot inteiro de novo, a partir da parte 0, com <code translate="no" v-pre>&quot;force&quot;: true</code> na última parte. Reenviar só a última parte é recusado, e enviá-la como um snapshot novo com <code translate="no" v-pre>force</code> remove tudo que as partes anteriores citaram</td>
+<td>É a proteção do rex contra um app que envia uma biblioteca pela metade. Se a remoção for real, seu app precisa enviar o snapshot inteiro de novo a partir da parte 0, com <code translate="no" v-pre>&quot;force&quot;: true</code> na última parte. Reenviar só a última parte é recusado, e enviá-la como um snapshot novo próprio com <code translate="no" v-pre>force</code> remove tudo o que as partes anteriores citaram</td>
 </tr>
 <tr>
-<td>Apagar em um app do Plex falha e o rex loga <code translate="no" v-pre>DELETE refused by the source</code></td>
-<td>Seu app não aceita um <code translate="no" v-pre>DELETE</code> do arquivo. Remova o arquivo pelo próprio app</td>
+<td>Excluir em um app do Plex falha e o log do rex mostra <code translate="no" v-pre>DELETE refused by the source</code></td>
+<td>Seu app não aceita um <code translate="no" v-pre>DELETE</code> do arquivo. Remova-o no próprio app</td>
 </tr>
 <tr>
-<td>Só alguns arquivos falham com &quot;This server is not powerful enough to convert video&quot;, muitas vezes só em navegador web</td>
-<td>O dispositivo não consegue tocar o arquivo do jeito que está. Tente um app do Plex em uma TV ou celular, ou configure a <doc-anchor-trigger to="#converting-video-optional">Conversão de vídeo</doc-anchor-trigger></td>
+<td>Só alguns arquivos falham com &quot;This server is not powerful enough to convert video&quot;, muitas vezes só em um navegador web</td>
+<td>O dispositivo não consegue tocar o arquivo como ele é. Tente um app do Plex em uma TV ou celular, ou configure a <doc-anchor-trigger to="#converting-video-optional">Conversão de vídeo</doc-anchor-trigger></td>
 </tr>
 <tr>
 <td>Um arquivo Dolby Vision falha e o log do rex diz <code translate="no" v-pre>DoVi (Profile 5) color space is not supported</code></td>
-<td>O rex não tem FFmpeg, ou tem um que não é o jellyfin-ffmpeg. Instale o jellyfin-ffmpeg como mostra a <doc-anchor-trigger to="#converting-video-optional">Conversão de vídeo</doc-anchor-trigger>, e deixe <strong>Enable HDR tone mapping</strong> ligado (Settings, Transcoder)</td>
+<td>O rex não tem FFmpeg, ou tem um que não é o jellyfin-ffmpeg. Instale o jellyfin-ffmpeg como mostra a <doc-anchor-trigger to="#converting-video-optional">Conversão de vídeo</doc-anchor-trigger> e mantenha <strong>Enable HDR tone mapping</strong> ligado (Settings, Transcoder)</td>
 </tr>
 <tr>
 <td>O rex encerra com <code translate="no" v-pre>cannot bind ...:32400 (another rex or Plex on this port? ...)</code></td>
 <td>Outro programa está usando a porta. Plex Media Server nesta máquina: use <code translate="no" v-pre>--port 32500</code>, como diz o <doc-anchor-trigger to="#step-1-install-rex">passo 1</doc-anchor-trigger>. Outro rex, como um que você iniciou manualmente: pare esse</td>
 </tr>
 <tr>
-<td>Um dispositivo em casa não consegue conectar, e a linha <code translate="no" v-pre>heartbeat ... -&gt;</code> do rex não mostra <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
+<td>Um dispositivo em casa não consegue se conectar, e a linha <code translate="no" v-pre>heartbeat ... -&gt;</code> do rex não mostra <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
 <td>O rex anuncia o endereço privado da rede pela qual ele acessa a internet; atrás de uma VPN ou de um exit node do Tailscale, essa não é a sua rede de casa. Termine o comando de início do rex (<doc-anchor-trigger to="#step-1-install-rex">passo 1</doc-anchor-trigger>) com <code translate="no" v-pre>--announce-url http://192.168.1.20:32400</code> e reinicie o rex</td>
 </tr>
 <tr>
 <td>Em casa, o app.plex.tv não alcança o rex, e o endereço <code translate="no" v-pre>lan.</code> de <doc-anchor-trigger to="#what-you-should-see">O que você deve ver</doc-anchor-trigger> não responde</td>
-<td>Alguns roteadores e filtros de DNS bloqueiam um nome público que aponta para um endereço de casa (proteção contra DNS rebind). Libere <code translate="no" v-pre>rex-direct.debridmediamanager.com</code> aí, como usuários do Plex liberam <code translate="no" v-pre>plex.direct</code></td>
+<td>Alguns roteadores e filtros de DNS bloqueiam um nome público que aponta para um endereço de casa (proteção contra DNS rebind). Libere <code translate="no" v-pre>rex-direct.debridmediamanager.com</code> aí, como os usuários do Plex liberam <code translate="no" v-pre>plex.direct</code></td>
 </tr>
 <tr>
-<td>Outra máquina não alcança o rex no Windows, mesmo com as regras de firewall do passo 1 criadas</td>
-<td>Se você alguma vez clicou em <strong>Cancel</strong> quando o Windows perguntou se devia permitir o rex, ele salvou uma regra que bloqueia o programa, e essa regra vence as regras de porta. Remova-a no PowerShell como administrador: <code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code> (com o rex em outro lugar, use o caminho dele)</td>
+<td>Outra máquina não consegue alcançar o rex no Windows, embora as regras de firewall do passo 1 existam</td>
+<td>Se você alguma vez clicou em <strong>Cancel</strong> quando o Windows perguntou se devia liberar o rex, o Windows salvou uma regra que bloqueia o rex, e ela vence as regras de porta. Remova-a no PowerShell como administrador: <code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code> (se o rex estiver em outro lugar, use o caminho dele)</td>
 </tr>
 <tr>
 <td>O rex não aparece nos apps do Plex fora de casa</td>
-<td>O rex não foi reivindicado, ou o dispositivo não consegue alcançar o endereço HTTPS (<doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct sobre IPv6</doc-anchor-trigger> precisa de IPv6 na rede desse dispositivo)</td>
+<td>Não reivindicado, ou o dispositivo não consegue alcançar o endereço HTTPS (<doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct sobre IPv6</doc-anchor-trigger> precisa de IPv6 na rede desse dispositivo)</td>
 </tr>
 <tr>
 <td>O rex encerra com <code translate="no" v-pre>argument --announce-url: '...' is not an http:// or https:// address</code></td>
-<td>Passe para <code translate="no" v-pre>--announce-url</code> só o endereço, como <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>: sem colchetes, aspas ou link em volta</td>
+<td>Passe para <code translate="no" v-pre>--announce-url</code> apenas o endereço, como <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>: sem colchetes, aspas ou link em volta</td>
 </tr>
 <tr>
 <td>O rex para quando você faz logout</td>
-<td>No Linux, rode <code translate="no" v-pre>sudo loginctl enable-linger &quot;$USER&quot;</code> (passo 1). No macOS e no Windows, o rex configurado como no passo 1 roda enquanto você estiver logado</td>
+<td>No Linux, rode <code translate="no" v-pre>sudo loginctl enable-linger &quot;$USER&quot;</code> (passo 1). No macOS e no Windows, o rex configurado como no passo 1 roda enquanto você está logado</td>
 </tr>
 </tbody>
 </table>

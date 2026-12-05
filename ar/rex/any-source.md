@@ -727,25 +727,37 @@ cd ~/rex && docker compose down
 
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 
+**طلب المساعدة في Discord.** انشر رمز دعم هناك، لا سجل rex، لأن مواضيع الدعم عامة وقد يحتوي السجل على رموز مميزة. يرسل الأمر `rex support` سجل rex وكيف يبدو تطبيقك من جهاز rex إلى خادم الدعم الخاص بـ DMM، مع إخفاء الرموز المميزة وكلمات المرور، ثم يطبع الرمز. لا يستطيع فتحه إلا موظفو دعم DMM، ويُحذف بعد 7 أيام. هذا الأمر متوفر في إصدارات rex الليلية من 2026-12-06 فصاعدًا، وفي أول إصدار يلي 0.6.0. إذا كان rex أقدم، فسيرد بأنه لا يعرف الأمر، لذا حدّث rex أولًا.
+
+```bash
+cd ~/rex && ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2>&1 | docker exec -i rex /rex/rex support --log - # Docker
+```
+
+```powershell
+cd $HOME\rex; .\rex.exe support
+```
+
 | ما تراه | ما تفعله |
 |---|---|
-| `/rex/sources` يبقى `{"size":0}` | تطبيقك لم يُسجّل نفسه بعد. تحقّق من العنوان الذي أُعطي له، ومن أنه يستطيع الوصول إلى منفذ rex |
-| الدفع يُرجع `404 no such source` | دفع تطبيقك قبل أن يُسجّل نفسه. يجب أن يرسل `PUT /rex/sources/<name>` أولاً |
-| سجل rex يقول `held ... no media_info yet` | أرسل تطبيقك الملف دون مخرجات ffprobe. ستظهر بعد وصولها |
-| العناوين تُظهر أسماء الملفات دون ملصقات | rex غير موجود في حساب Plex. نفّذ [الخطوة 3](#step-3-add-it-to-a-plex-account). إذا تمّت المطالبة بـ rex بعد أن أرسل تطبيقك مكتبته، فستُسمّى العناوين تلقائياً بمجرد اكتمال المطالبة |
-| عنوان موجود في المسلسل الخطأ، أو فيلم يحمل اسم ملفه | لم يُرسل تطبيقك `kind` و`ids` لهذا العنوان، أو أرسل قيماً خاطئة. أصلحها في تطبيقك، أو استخدم **Fix Match** في تطبيق Plex مسجّل الدخول بالحساب الجديد؛ يبقى Fix Match كما ضبطته |
-| كل العناوين تفشل على كل جهاز، وغالباً مع رسالة "This server is not powerful enough to convert video"، وسجل rex يُظهر `upstream failed` أو `502` مباشرة بعد أن تضغط Play (مع إعداد FFmpeg، يظهر `TRANSCODE ... exited` مع اتصال مرفوض أو منتهي المهلة) | rex لا يستطيع الوصول إلى تطبيقك على العنوان الذي سجّله، وFFmpeg لا يصلح ذلك. يُظهر `curl -s http://192.168.1.20:32400/rex/sources` هذا العنوان كـ `url` لتطبيقك. على جهاز rex، شغّل `curl -I` عليه: أي ردّ HTTP، بما فيه `401`، مقبول؛ أما `Failed to connect` فتعني أن rex لا يستطيع الوصول إلى تطبيقك هناك. يجب أن يسجّل تطبيقك عنواناً يعمل من جهاز rex: عنوان `172.` هو عنوان حاوية خاصة، ولا يصل إليه rex إلا من جهاز Linux نفسه. الإصدارات الأحدث تقول ذلك صراحةً: يسجّل rex `SOURCES <name>: cannot reach ... from this machine` |
-| سجل rex يُظهر `upstream failed: no source ... configured` | ليس لدى rex تسجيل من تطبيقك. اجعله يُسجّل من جديد: أعد تشغيله |
-| سجل rex يُظهر `part ... is unavailable upstream` | ردّ تطبيقك بـ 404 على ذلك الملف: لم يعد لديه الآن |
-| لا شيء يُشغَّل، 401 أو 403 | رفض تطبيقك تسجيل دخوله الخاص. اجعله يُسجّل من جديد باستخدام الحالي |
-| اللقطة (snapshot) تُرجع 409 `would remove more than half` | حماية rex من تطبيق يرسل مكتبة مُحمّلة نصف تحميل. إذا كانت الإزالة حقيقية، يجب أن يعيد تطبيقك إرسال اللقطة كاملة من part 0، مع `"force": true` في جزئها الأخير. إعادة إرسال الجزء الأخير وحده مرفوضة، وإرساله كلقطة جديدة خاصة به مع `force` يُزيل كل ما ذكرته الأجزاء السابقة |
-| الحذف في تطبيق Plex يفشل وrex يسجّل `DELETE refused by the source` | تطبيقك لا يقبل `DELETE` للملف. أزله من تطبيقك بدلاً من ذلك |
-| بعض الملفات فقط تفشل برسالة "This server is not powerful enough to convert video"، وغالباً فقط في متصفح الويب | الجهاز لا يستطيع تشغيل الملف كما هو. جرّب تطبيق Plex على التلفاز أو الهاتف، أو اضبط [تحويل الفيديو](#converting-video-optional) |
-| ملف Dolby Vision يفشل وسجل rex يقول `DoVi (Profile 5) color space is not supported` | ليس لدى rex برنامج FFmpeg، أو لديه نسخة ليست jellyfin-ffmpeg. ثبّت jellyfin-ffmpeg كما يوضح [تحويل الفيديو](#converting-video-optional)، واترك **Enable HDR tone mapping** مفعّلاً (Settings، ثم Transcoder) |
-| rex يخرج مع `cannot bind ...:32400 (another rex or Plex on this port? ...)` | برنامج آخر يحجز المنفذ. إذا كان Plex Media Server على هذا الجهاز: استخدم `--port 32500` كما تقول [الخطوة 1](#step-1-install-rex). إذا كان rex آخر، مثل نسخة شغّلتها يدوياً: أوقف تلك النسخة |
-| جهاز في المنزل لا يستطيع الاتصال، وسطر `heartbeat ... ->` في سجل rex لا يُظهر `http://192.168.1.20:32400` | يُعلن rex عن العنوان الخاص للشبكة التي يصل منها إلى الإنترنت؛ وخلف VPN أو Tailscale exit node فهذه ليست شبكة منزلك. أنهِ أمر تشغيل rex ([الخطوة 1](#step-1-install-rex)) بـ `--announce-url http://192.168.1.20:32400` وأعد تشغيل rex |
-| في المنزل، لا يصل app.plex.tv إلى rex، والعنوان `lan.` من [ما يجب أن تراه](#what-you-should-see) لا يستجيب | بعض أجهزة التوجيه ومرشحات DNS تحجب اسماً عاماً يشير إلى عنوان منزلي (حماية DNS rebind). اسمح بـ `rex-direct.debridmediamanager.com` هناك، كما يسمح مستخدمو Plex بـ `plex.direct` |
-| جهاز آخر لا يستطيع الوصول إلى rex على Windows، رغم وجود قواعد جدار الحماية من الخطوة 1 | إذا نقرت يوماً على **Cancel** عندما سألك Windows إن كان يسمح لـ rex، فقد حفظ Windows قاعدة تحجبه، وهذه القاعدة تتغلب على قواعد المنافذ. أزلها في PowerShell كمسؤول: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code> (إذا كان rex في مكان آخر، فاستخدم مساره الخاص) |
-| rex غير ظاهر في تطبيقات Plex خارج المنزل | لم تتم المطالبة به، أو أن الجهاز لا يستطيع الوصول إلى عنوان HTTPS ([rex-direct عبر IPv6](#rex-direct-over-ipv6) يحتاج IPv6 على شبكة ذلك الجهاز) |
-| rex يخرج مع `argument --announce-url: '...' is not an http:// or https:// address` | أعطِ `--announce-url` العنوان وحده، مثل `https://myhost.tailnet.ts.net:443`: بدون أقواس أو علامات تنصيص أو رابط حوله |
-| rex يتوقف عند تسجيل الخروج | على Linux، شغّل `sudo loginctl enable-linger "$USER"` (الخطوة 1). على macOS وWindows، يعمل rex كما تُعدّه الخطوة 1 طالما أنك مسجّل الدخول |
+| `/rex/sources` يبقى `{"size":0}` | لم يسجّل تطبيقك بعد. تحقق من العنوان الذي أُعطي له، ومن أنه يصل إلى منفذ rex. |
+| الدفع يرد بـ `404 no such source` | رفع تطبيقك البيانات قبل أن يسجّل. يجب أن يرسل `PUT /rex/sources/<name>` أولاً. |
+| سجل rex يقول `held ... no media_info yet` | أرسل تطبيقك الملف دون مخرجات ffprobe. تظهر بعد أن تصل. |
+| تعرض العناوين أسماء الملفات دون ملصقات | rex غير مضاف إلى حساب Plex. نفّذ [الخطوة 3](#step-3-add-it-to-a-plex-account). إذا طُولبَ بـ rex بعد أن أرسل تطبيقك مكتبته، تُسمّى العناوين تلقائياً بمجرد وصول المطالبة. |
+| يظهر عنوان في مسلسل خاطئ، أو يُعنوَن فيلم باسم ملفه | لم يرسل تطبيقك `kind` و`ids` لهذا العنوان، أو أرسل قيماً خاطئة. أصلحها في تطبيقك، أو استخدم **Fix Match** في تطبيق Plex مسجّل الدخول بالحساب الجديد؛ يبقى Fix Match كما ضبطته. |
+| تفشل كل العناوين على كل الأجهزة، غالباً مع رسالة "This server is not powerful enough to convert video"، ويُظهر سجل rex `upstream failed` أو `502` فور ضغطك Play (مع إعداد FFmpeg، يظهر `TRANSCODE ... exited` مع اتصال مرفوض أو منتهي المهلة) | لا يستطيع rex الوصول إلى تطبيقك على العنوان الذي سجّله، وFFmpeg لا يحل ذلك. يُظهر `curl -s http://192.168.1.20:32400/rex/sources` هذا العنوان كـ `url` لتطبيقك. على جهاز rex، شغّل `curl -I` عليه: أي رد HTTP، بما فيه `401`، مقبول؛ أما `Failed to connect` فتعني أن rex لا يستطيع الوصول إلى تطبيقك هناك. يجب أن يسجّل تطبيقك عنواناً يعمل من جهاز rex: عنوان `172.` هو عنوان الحاوية نفسها، ولا يصل إليه rex إلا من جهاز Linux نفسه. الإصدارات الأحدث تقول ذلك صراحة: يسجّل rex `SOURCES <name>: cannot reach ... from this machine`. |
+| يُظهر سجل rex `upstream failed: no source ... configured` | لم يسجّل تطبيقك لدى rex. اطلب منه التسجيل من جديد: أعد تشغيله. |
+| يُظهر سجل rex `part ... is unavailable upstream` | ردّ تطبيقك بـ 404 على ذلك الملف: لم يعد متوفراً لديه الآن. |
+| لا شيء يُشغَّل، أو 401 أو 403 | رفض تطبيقك تسجيل دخوله الخاص. اطلب منه التسجيل من جديد باستخدام الحالي. |
+| ترد اللقطة برمز 409 `would remove more than half` | هذه حماية rex من تطبيق يرسل مكتبة نصف محمّلة. إذا كانت الإزالة حقيقية، يجب على تطبيقك إرسال اللقطة كاملة من الجزء 0 من جديد، مع `"force": true` في جزئها الأخير. إعادة إرسال الجزء الأخير وحده مرفوضة، وإرساله كلقطة جديدة مستقلة مع `force` يزيل كل ما سمّته الأجزاء السابقة. |
+| فشل الحذف في تطبيق Plex ويسجّل rex `DELETE refused by the source` | لا يقبل تطبيقك حذف الملف بـ `DELETE`. احذفه من تطبيقك بدلاً من ذلك. |
+| تفشل بعض الملفات فقط مع رسالة "This server is not powerful enough to convert video"، وغالباً في المتصفح فقط | الجهاز لا يستطيع تشغيل الملف كما هو. جرّب تطبيق Plex على التلفاز أو الهاتف، أو أعدّ [تحويل الفيديو](#converting-video-optional). |
+| يفشل ملف Dolby Vision ويقول سجل rex `DoVi (Profile 5) color space is not supported` | لا يوجد FFmpeg لدى rex، أو يوجد نسخة غير jellyfin-ffmpeg. ثبّت jellyfin-ffmpeg كما يوضح [تحويل الفيديو](#converting-video-optional)، وأبقِ **Enable HDR tone mapping** مفعّلاً (Settings، Transcoder). |
+| يتوقف rex مع `cannot bind ...:32400 (another rex or Plex on this port? ...)` | برنامج آخر يحجز المنفذ. إن كان Plex Media Server على هذا الجهاز: استخدم `--port 32500` كما تقول [الخطوة 1](#step-1-install-rex). إن كان rex آخر، مثل نسخة شغّلتها يدوياً: أوقف تلك النسخة. |
+| لا يستطيع جهاز في المنزل الاتصال، ولا يظهر في سطر `heartbeat ... ->` في سجل rex العنوان `http://192.168.1.20:32400` | يعلن rex العنوان الخاص للشبكة التي يصل منها إلى الإنترنت؛ وخلف VPN أو Tailscale exit node لا تكون تلك شبكتك المنزلية. أنهِ أمر تشغيل rex ([الخطوة 1](#step-1-install-rex)) بـ `--announce-url http://192.168.1.20:32400` وأعد تشغيل rex. |
+| في المنزل، لا يصل app.plex.tv إلى rex، ولا يستجيب عنوان `lan.` من [ما يجب أن تراه](#what-you-should-see) | تحجب بعض أجهزة التوجيه ومرشحات DNS اسماً عاماً يشير إلى عنوان منزلي (حماية DNS rebind). اسمح بـ `rex-direct.debridmediamanager.com` هناك، كما يسمح مستخدمو Plex بـ `plex.direct`. |
+| جهاز آخر لا يصل إلى rex على Windows، رغم وجود قواعد جدار الحماية في الخطوة 1 | إن نقرت يوماً **Cancel** حين سألك Windows عن السماح لـ rex، فقد حفظ Windows قاعدة تمنعه، وهذه القاعدة تغلب قواعد المنافذ. احذفها في PowerShell بصلاحيات المسؤول: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code> (إن كان rex في مكان آخر، فاستخدم مساره) |
+| rex غير ظاهر في تطبيقات Plex خارج المنزل | لم يُطالَب به بعد، أو لا يستطيع الجهاز الوصول إلى عنوان HTTPS ([rex-direct عبر IPv6](#rex-direct-over-ipv6) يحتاج IPv6 على شبكة ذلك الجهاز). |
+| يتوقف rex مع `argument --announce-url: '...' is not an http:// or https:// address` | أعطِ `--announce-url` العنوان وحده، مثل `https://myhost.tailnet.ts.net:443`: دون أقواس أو علامات تنصيص أو رابط حوله. |
+| يتوقف rex عند تسجيل الخروج | على Linux، شغّل `sudo loginctl enable-linger "$USER"` (الخطوة 1). على macOS وWindows، يعمل rex كما تضبطه الخطوة 1 طالما أنت مسجّل الدخول. |

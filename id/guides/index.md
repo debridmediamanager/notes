@@ -7,11 +7,11 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 - [Pilih setup Anda](choose-your-setup.md): peta rute dan kapan memakai DMM, zurg, rex, Kodi, Stremio, Nuvio atau plugin Jellyfin/Emby
 - [Fungsi setiap bagian](glossary.md): satu baris untuk setiap bagian DMM, zurg, dan rex serta istilah yang dipakai di panduan
 - ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): arti layar hijau di Stremio dan apa yang harus dilakukan
-- [Token API Real-Debrid Anda](real-debrid-api-token.md): cara mendapatkannya, tempat DMM dan zurg memasukkannya, serta arti `bad_token` dan error lainnya
+- [Token API Real-Debrid Anda](real-debrid-api-token.md): cara mendapatkannya, tempat memasukkannya ke DMM dan zurg, serta arti `bad_token` dan error lainnya
 - [Usenet untuk pemula](usenet-for-beginners.md): penyedia, indexer dan NZB, apa saja yang perlu dibeli, dan bagaimana zurg dan DMM cocok dengan itu
 - [Pustaka Real-Debrid di Plex](real-debrid-plex.md): folder `movies` dan `shows` dari zurg di Plex Media Server, per sistem, dan masalah yang umum terjadi
 - [Mendapatkan bantuan](remote-help.md) untuk zurg dan rex: tempat bertanya, apa yang perlu disertakan, dan bantuan jarak jauh untuk sponsor
-- [Manfaat sponsorship](sponsorship.md): setiap keuntungan dan tempat mengaturnya, atau cara mendapatkan fitur DMM di request board
+- [Manfaat sponsorship](sponsorship.md): setiap keuntungan dan tempat mengaturnya, atau cara mendapatkan keuntungan DMM di request board
 
 ## DMM
 
@@ -21,7 +21,7 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 - [TorBox di DMM](../dmm/torbox.md): masuk, paket mana yang berfungsi apa, Instant TB, Cast dan mengirim rilis Usenet ke TorBox Pro
 - [Tombol DMM di Safari](../dmm/safari.md): ekstensi browser sebagai userscript di Mac, iPhone dan iPad
 - [Seerr melalui DMM](../dmm/seerr.md)
-- [Daftar tunggu DMM](../zurg/guides/dmm-wanted.md): zurg mengambil apa pun yang Anda tekan **Want**
+- [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md): zurg mengambil apa pun yang Anda tekan **Want**
 
 ## zurg
 
@@ -33,14 +33,14 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 - [Subtitle dengan Bazarr](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_sihir\_\_](../zurg/guides/magic.md)
-- [Mengganti Nama](../zurg/guides/renaming.md)
+- [Penggantian nama](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
 - [Satu file Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server dan rex dalam satu mesin Linux
 - [Jellyfin](../zurg/guides/jellyfin.md)
 - [Addon Stremio](../zurg/guides/stremio.md)
 - [Watchlist dan Seerr](../zurg/guides/acquisition.md)
 - [Watchlist Plex](../zurg/guides/plex-watchlist.md)
-- [Daftar yang diinginkan DMM](../zurg/guides/dmm-wanted.md)
+- [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md)
 - [Library lokal](../zurg/guides/local-libraries.md)
 - [Android dan Google TV](../zurg/guides/android.md)
 - [Pindah dari tool lain](../zurg/migrate/index.md)
@@ -57,7 +57,7 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 - [Pindah dari Plex ke rex](../rex/from-plex.md)
 - [Bagikan rex ke keluarga dan teman](../rex/sharing.md)
 - [Membuat addon rex](../rex/addons.md)
-  - [Tutorial: addon home videos](../rex/addon-home-videos.md)
+  - [Tutorial: addon video rumahan](../rex/addon-home-videos.md)
   - [Tutorial: addon musik](../rex/addon-music.md)
   - [Tutorial: addon IPTV](../rex/addon-iptv.md)
   - [Lebih banyak dari addon kamu](../rex/addon-more.md)

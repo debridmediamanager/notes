@@ -39,7 +39,7 @@ Pressione **Library**. Ela lista seus torrents e downloads da web no TorBox.
 
 - **TB Add** abre **Add to your TB library**. Cole links magnet, envie arquivos `.torrent` ou cole links diretos de download, que o TorBox busca como downloads da web.
 - **Backup** salva sua lista em um arquivo. **TB Restore** adiciona de volta uma lista salva.
-- O resto funciona como em qualquer serviço: veja [your library](index.md#your-library).
+- O resto funciona como em qualquer serviço: veja [sua biblioteca](index.md#your-library).
 
 Downloads de Usenet que você enviou ao TorBox não estão na biblioteca do DMM. Encontre-os no site do TorBox, na linha **DMM TB Library** do DMM Cast no Stremio, ou pelo [TorBox hospedado de Usenet](../zurg/providers/torbox-nzb.md) do zurg.
 

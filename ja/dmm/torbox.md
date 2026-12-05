@@ -14,12 +14,12 @@ DMMはTorBoxの有料プラン（Essential、Standard、Pro）で動作します
 
 ## 各プランでできること {#what-each-plan-can-do}
 
-| | Free | Essential or Standard | Pro |
+| | Free | Essential または Standard | Pro |
 |---|---|---|---|
 | DMMにサインイン | No | Yes | Yes |
 | **Instant TB**、**DL with TB**、ライブラリ、**Cast (TB)** | No | Yes | Yes |
 | Usenetのリリースをtorboxに送信 | No | No | Yes |
-| 同時ダウンロード数（TorBoxのアクティブスロット） | 1 | 3 or 5 | 10 |
+| 同時ダウンロード数（TorBoxのアクティブスロット） | 1 | 3または5 | 10 |
 
 無料プランのキーでサインインすると、DMMは **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** と表示します。TorBoxの[料金ページ](https://torbox.app/pricing)では、APIアクセスは無料プランには含まれず、UsenetはProプランのみと記載されています。
 

@@ -8,16 +8,16 @@ Du weißt nicht, was ein Begriff bedeutet? [Was jeder Teil macht](glossary.md) h
 
 Diese Übersicht deckt unterstützte Routen ab, geprüft am **10. November 2026**. Sie enthält externe Alternativen, die einen Schritt überspringen. Drittanbieter-Addons und Geräte können sich trotzdem unterscheiden. Folge dem verlinkten Guide und seinen getesteten Grenzen.
 
-## Such dir das aus, was du schon nutzt {#pick-by-what-you-already-use}
+## Wähle danach aus, was du schon nutzt {#pick-by-what-you-already-use}
 
 Auf dem Handy wischst du eine Tabelle seitlich, um alle Spalten zu sehen.
 
 | Ich habe / möchte… | Wähle diesen Weg | Warum diesen Weg wählen? | Was du dafür übernimmst |
 |---|---|---|---|
 | Stremio oder Nuvio und ein Debrid- oder Easynews-Konto; kein Server zu pflegen | **[DMM Cast](../dmm/stremio.md) → Stremio oder Nuvio**, oder dein bestehendes Stream-Addon | Schau über dein Konto, ohne zurg, rex oder einen Media-Server laufen zu lassen | Das Addon und der Anbieter müssen einen abspielbaren Stream liefern; das Gerät übernimmt die Wiedergabe |
-| Kodi und ein Debrid-, Easynews- oder TorBox-Pro-Konto | **DMMs Kodi-Addon → dein Konto** | Durchsuchen, suchen und abspielen in Kodi; mit dem Handy koppeln. Die TorBox-Bibliothek des Addons enthält gehostete NZB-Downloads | Kodi übernimmt die Wiedergabe. Eine Wanted-Liste eines Sponsors braucht trotzdem zurg, um Anfragen zu erfüllen |
+| Kodi und ein Debrid-, Easynews- oder TorBox-Pro-Konto | **DMMs Kodi-Addon → dein Konto** | Durchsuchen, suchen und abspielen in Kodi; mit dem Handy koppeln. Die TorBox-Bibliothek des Addons enthält gehostete NZB-Downloads | Kodi übernimmt die Wiedergabe. Eine Wunschliste eines Sponsors braucht trotzdem zurg, um Anfragen zu erfüllen |
 | Ein Film, den ich in meinem üblichen Player schauen möchte | **DMM Watch → externer Player** | Kein Bibliotheksserver nötig | Installiere einen unterstützten Player und wähle eine Datei, die er abspielen kann |
-| Infuse, Kodi oder ein anderer WebDAV-Player | **Provider WebDAV** ohne Host; **zurg → WebDAV-Player**, wenn ein Host eingeschaltet bleiben kann | Durchsuche eine Cloud-Bibliothek ohne Plex, Jellyfin, Emby oder rex | Real-Debrid, AllDebrid, Premiumize, TorBox und Debrid-Link stellen ihr eigenes WebDAV mit eigenem Ordnerlayout bereit. Offcloud hat keins, deshalb braucht es zurg. zurg braucht einen Host, der eingeschaltet bleibt, während du schaust |
+| Infuse, Kodi oder ein anderer WebDAV-Player | **Anbieter-WebDAV** ohne Host; **zurg → WebDAV-Player**, wenn ein Host eingeschaltet bleiben kann | Durchsuche eine Cloud-Bibliothek ohne Plex, Jellyfin, Emby oder rex | Real-Debrid, AllDebrid, Premiumize, TorBox und Debrid-Link stellen ihr eigenes WebDAV mit eigenem Ordnerlayout bereit. Offcloud hat keins, deshalb braucht es zurg. zurg braucht einen Host, der eingeschaltet bleibt, während du schaust |
 | Plex Media Server läuft bereits | **zurg → gemountete Ordner → Plex Media Server → Plex-App** | Behalte deinen Server, seine Bibliotheken und deine bestehenden Abläufe | Betreibe zurg und einen Dateisystem-Mount neben dem Server; Scans lesen Remote-Dateien |
 | Plex-Apps, aber ich möchte keine gemountete Bibliothek pflegen | **zurg → rex → Plex-App** | zurg liefert die Bibliothek an rex ohne Mount oder Plex Media Server | Beide Dienste laufen dauerhaft; prüfe rex' App-Kompatibilität und Kontohinweise |
 | Stremio-Addons, aber ich bevorzuge Plex-Apps | **Addons → rex-stremio → rex → Plex-App** | Mach Addon-Kataloge zu Plex-Bibliotheken; zurg ist optional | Betreibe rex und rex-stremio; Stream-Addons müssen abspielbare URLs liefern, keine rohen Torrents |
@@ -140,7 +140,7 @@ flowchart TD
 
 **Wähle DMM → Real-Debrid**, wenn das Release in deiner RD-Bibliothek landen soll. Es ist ein gehosteter Transfer mit Warteschlangen und Kontingenten. Ein nicht gecachter Auftrag braucht Zeit. Real-Debrid oder andere Debrid-Provider bekommen dadurch keine native NNTP-Unterstützung. Das DMM-Ergebnis und die [Transfers-Seite](https://debridmediamanager.com/transfers) zeigen den Fortschritt.
 
-Bei Easynews spielen **Watch** und **Cast** dessen HTTP-Dateien ab, und **Download NZB** speichert die NZB des Releases. **Send to zurg** legt diese NZB auf deine Sponsor-Wanted-Liste. Dafür brauchst du ein eingerichtetes NZB-Backend. Ein Easynews-Login in DMM richtet nicht den NZB-Account von zurg ein.
+Bei Easynews spielen **Watch** und **Cast** dessen HTTP-Dateien ab, und **Download NZB** speichert die NZB des Releases. **Send to zurg** legt diese NZB auf deine Sponsor-Wunschliste. Dafür brauchst du ein eingerichtetes NZB-Backend. Ein Easynews-Login in DMM richtet nicht den NZB-Account von zurg ein.
 
 ### Was ist mit HTTP-Links? {#what-about-http-links}
 
@@ -174,17 +174,17 @@ Wenn du **vollständige lokale Kopien** willst, lade die Dateien von deinem Anbi
 | Wie viel Speicherplatz? | Streaming vermeidet, dass du die ganze Sammlung speicherst. Plane Platz ein für Datenbanken, Artwork, Caches und alle Reparatur-, Transcoding- oder Offline-Download-Vorgänge. „Kein vollständiger Download vorab“ heißt nicht, dass gar kein Speicherplatz benötigt wird. |
 | Wer zahlt die Bandbreite? | Provider-Traffic-Kontingente gelten weiterhin. Ein Server-Proxy überträgt den Wiedergabe-Traffic und nutzt seine ausgehende Bandbreite; direkte Wiedergabe verlagert die Verbindung zum Zuschauer. Auch die Bibliotheksanalyse kann Remote-Dateien lesen. |
 | Funktioniert es auch unterwegs? | Gehostete Addons vermeiden, dass dein eigener Server nach außen erreichbar ist. Selbst gehostete Dienste brauchen eine sicher erreichbare Adresse; eine reine LAN-Adresse funktioniert von unterwegs nicht. Siehe [rex-Fernzugriff](../rex/any-source.md#use-it-outside-your-home-optional) und die [Stremio-HTTPS-Anleitung](../zurg/guides/stremio.md#installing-it-on-another-device). |
-| Kann die Familie es gleichzeitig nutzen? | Prüfe die IP-/Gleichzeitigkeitsregeln deines Providers und das Freigabemodell des Servers. Real-Debrid-Nutzung muss über eine öffentliche IP laufen; direkte Links an verschiedene Haushalte können dagegen verstoßen, auch wenn eine zentrale Bibliothek sie bereitgestellt hat. Aktiviere keine Weiterleitungen, ohne zu verstehen, woher die Downloads stammen. |
+| Kann die Familie es gleichzeitig nutzen? | Prüfe die IP-/Gleichzeitigkeitsregeln deines Providers und das Freigabemodell des Servers. Real-Debrid-Nutzung muss auf einer einzigen öffentlichen IP bleiben; direkte Links an verschiedene Haushalte können dagegen verstoßen, auch wenn eine zentrale Bibliothek sie bereitgestellt hat. Aktiviere keine Weiterleitungen, ohne zu verstehen, woher die Downloads stammen. |
 | Wofür zahlst du? | Halte Provider-Abos, Indexer-Zugang, DMM-Sponsoring, Hosting und Player-/Server-Käufe getrennt. Die Basis-Website von DMM und rex für den persönlichen Gebrauch sind kostenlos; ebenso [rex für Android](../rex/android.md). zurg+rex, das deine Debrid- und Usenet-Bibliothek außerdem mit rex auf Android verbindet, ist für Sponsoren. Aktuelle zurg-Nightlies und die Plugin-Verteilung von DMM sind Sponsor-Vorteile; Wanted und die Indexer-APIs von DMM brauchen ebenfalls Sponsoring. rex-stremio setzt es nicht voraus. [Was dir ein Sponsoring bringt](sponsorship.md) listet jeden Vorteil und wo du ihn einrichtest. |
 | Garantiert ein Katalogeintrag die Wiedergabe? | Nein. Addon-Kataloge beschreiben Titel; Cloud-Dateien können ablaufen; Torrents können ohne Quellen sein; Usenet-Artikel können fehlen. Wähle die Route, deren Fehler- und Wartverhalten dir zusagt. |
 
 Ein kompatibler Server-Client kann auch eine Drittanbieter-App sein. [Infuse verbindet sich mit Plex, Emby und Jellyfin](https://support.firecore.com/hc/en-us/articles/360006462093-Streaming-from-Plex-Emby-and-Jellyfin). Du brauchst womöglich keinen separaten zurg-Mount. Prüfe Plugin und Client gemeinsam.
 
-Infuse unterstützt [WebDAV und andere Netzwerkfreigaben](https://support.firecore.com/hc/en-us/articles/215090977-Streaming-From-a-Mac-PC-or-NAS). Eine `.strm`-Datei gibt einem kompatiblen Player wie Kodi eine URL. Sie ersetzt keinen universellen Mount. Prüfe den Client und rechne mit anderem Proxy- und Failover-Verhalten. Verwende `.strm` nicht als normales Plex-Media-Server-Setup.
+Infuse unterstützt [WebDAV und andere Netzwerkfreigaben](https://support.firecore.com/hc/en-us/articles/215090977-Streaming-From-a-Mac-PC-or-NAS). Eine `.strm`-Datei gibt einem kompatiblen Player wie Kodi eine URL. Sie ist kein universeller Ersatz für einen Mount. Prüfe den Client und rechne mit anderem Proxy- und Failover-Verhalten. Verwende `.strm` nicht als normales Plex-Media-Server-Setup.
 
 Es gibt auch eine [alte kostenlose zurg-Version](https://github.com/debridmediamanager/zurg-public/releases). Sie ist nur für Real-Debrid und hat ein anderes Konfigurationsformat. Die Multi-Provider-Usenet- und Android-Routen hier nutzen Sponsor-Nightlies.
 
-**rex hat seine eigene Kompatibilitätsgrenze.** Es ist ein eigenständiger Plex-App-Server. Es ist weder Plex Media Server noch ein Plex-Plugin. Lies die [FAQ](../rex/faq.md) für getestete Geräte, Transcoding bei Fernzugriff und die Empfehlung für ein frisches Konto. Ein klassischer Plex-Server kann parallel zu rex laufen.
+**rex hat seine eigene Kompatibilitätsgrenze.** Es ist ein eigenständiger Plex-App-Server. Es ist weder Plex Media Server noch ein Plex-Plugin. Lies die [FAQ](../rex/faq.md) für getestete Geräte, Transcoding, Fernzugriff und die Empfehlung für ein frisches Konto. Ein klassischer Plex-Server kann parallel zu rex laufen.
 
 ## Bedürfnisse, die den Weg ändern können {#needs-that-can-change-the-route}
 
@@ -198,7 +198,7 @@ Es gibt auch eine [alte kostenlose zurg-Version](https://github.com/debridmediam
 
 ## Andere Medien und bestehende Setups {#other-media-and-existing-setups}
 
-- **Musik:** [rex-Musikquellen](../rex/music.md) speisen Plexamp und unterstützte Plex-Apps. Eine Quelle kann ein Addon sein oder zurg, das für Musik konfiguriert ist. Geh nicht davon aus, dass ein Film-/Serien-Addon auch Musik liefert. [DMM Music](https://debridmediamanager.com/music) ist nur ein Proof of Concept für Real-Debrid, keine vollwertige Musik-App.
+- **Musik:** [rex-Musikquellen](../rex/music.md) speisen Plexamp und unterstützte Plex-Apps. Eine Quelle kann ein Addon sein oder zurg, das für Musik konfiguriert ist. Geh nicht davon aus, dass ein Film-/Serien-Addon auch Musik liefert. [DMM Music](https://debridmediamanager.com/music) ist ein Proof of Concept nur für Real-Debrid, keine vollwertige Musik-App.
 - **Live-TV:** [rex’ Live-TV-Weg](../rex/live-tv.md) bietet Kanäle und eine Programmübersicht in den dokumentierten Apps. Live-Kanäle von rex-stremio bilden stattdessen eine Bibliothek mit Kanälen. Das ist nicht dieselbe Programmoberfläche. Prüfe, ob die Quelle verfügbar ist. rex bietet keine DVR-Aufnahme.
 - **Heimvideos, Aufnahmen und Fotos:** Nutze einen bestehenden Medienserver oder eine [rex-Quelle, die du kontrollierst](../rex/addons.md). Das [Heimvideo-Tutorial](../rex/addon-home-videos.md) zeigt Letzteres. zurg kann außerdem Comics als Fotos an rex liefern. Die App-Unterstützung unterscheidet sich.
 - **Bestehende Kodi/Stremio-Addons:** Wenn dein Addon schon das Erlebnis liefert, das du willst, behalte es. DMM kann der Ort sein, an dem du Releases auswählst und verwaltest, ohne deinen Player zu ersetzen. Die Addon-Unterstützung für Anbieter, Usenet und HTTP variiert. Der DMM-Weg ist kein Kompatibilitätsversprechen für alle Addons.

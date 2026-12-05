@@ -110,7 +110,7 @@ Un **indexeur** trouve les releases. Un **torrent ou NZB** décrit comment en r�
 | Lien de téléchargement HTTP(S) direct | Une source HTTP ou un lecteur compatible, ou un fournisseur qui prend en charge ce téléchargement | Accès à l'URL média réelle ; un compte fournisseur adapté si tu l'importes ou la débloques là-bas | Tu as déjà une URL de fichier plutôt qu'un torrent/NZB |
 | Fichiers sur ton disque ou NAS | Ton serveur de fichiers/médias | Stockage local et un lecteur qui peut y accéder | Propriété hors ligne, vidéos personnelles, ou conservation d'une collection existante |
 
-zurg prend en charge **Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud et Debrid-Link**. Tu peux combiner plusieurs comptes dans une même bibliothèque. Les quotas de cache et la disponibilité des fichiers restent différents. Un badge « en cache » est une indication, pas une garantie de lecture. Voir [fournisseurs](../zurg/providers/index.md).
+zurg prend en charge **Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud et Debrid-Link**. Tu peux combiner plusieurs comptes dans une même bibliothèque. Les caches, les quotas et la disponibilité des fichiers restent différents. Un badge « en cache » est une indication, pas une garantie de lecture. Voir [fournisseurs](../zurg/providers/index.md).
 
 ### « Usenet sans compte Usenet » : quelle voie ? {#usenet-without-a-usenet-account-which-route}
 

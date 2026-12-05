@@ -36,24 +36,24 @@
 
 | الاسم | ماذا يفعل |
 |---|---|
-| [إضافات Debrid](https://debridmediamanager.com/jellyfin) (RD zurg، AD zurg، TB zurg، PM zurg، OC zurg، DL zurg) | إضافة واحدة لكل مزود debrid: Real-Debrid وAllDebrid وTorBox وPremiumize وOffcloud وDebrid-Link. تظهر مكتبة debrid الخاصة بك في Jellyfin أو [Emby](https://debridmediamanager.com/emby) دون الحاجة إلى تطبيق zurg أو أي mount. للرعاة |
+| [إضافات Debrid](https://debridmediamanager.com/jellyfin) (RD zurg، AD zurg، TB zurg، PM zurg، OC zurg، DL zurg) | إضافة واحدة لكل مزود debrid: Real-Debrid وAllDebrid وTorBox وPremiumize وOffcloud وDebrid-Link. تظهر مكتبة debrid الخاصة بك في Jellyfin أو [Emby](https://debridmediamanager.com/emby) دون الحاجة إلى تطبيق zurg أو أي نقطة تركيب. للرعاة |
 | [NZB zurg](https://debridmediamanager.com/jellyfin) | إضافة Jellyfin تبث ملفات NZB عبر حساب Usenet الخاص بك. للرعاة |
 
 ## إضافة العناوين نيابةً عنك {#adding-titles-for-you}
 
-| Name | What it does |
+| الاسم | ما الذي يفعله |
 |---|---|
-| [Acquisition](../zurg/guides/acquisition.md) | أداة الجلب في zurg: تأخذ العناوين من قائمة المشاهدة في Plex أو من قائمة Wanted أو من Seerr، وتبحث عنها عبر Torznab وNewznab الخاصين بـ DMM، وتتابع كل عنوان حتى يصل. للرعاة فقط |
+| [Acquisition](../zurg/guides/acquisition.md) | أداة الجلب في zurg: تأخذ العناوين من قائمة المشاهدة في Plex أو من قائمة المطلوبات أو من Seerr، وتبحث عنها عبر Torznab وNewznab الخاصين بـ DMM، وتتابع كل عنوان حتى يصل. للرعاة فقط |
 | [Wanted](../zurg/guides/dmm-wanted.md) | اضغط **Want** في DMM فيجلبه zurg الخاص بك، بما في ذلك الحلقات الجديدة. للرعاة فقط |
-| [Seerr عبر DMM](../dmm/seerr.md) | طلبات العائلة في Seerr تذهب إلى قائمة Wanted الخاصة بك. للرعاة فقط |
+| [Seerr عبر DMM](../dmm/seerr.md) | طلبات العائلة في Seerr تذهب إلى قائمة المطلوبات الخاصة بك. للرعاة فقط |
 | [Torznab](https://debridmediamanager.com/torznab) و[Newznab](https://debridmediamanager.com/newznab) | DMM كمفهرس لـ Sonarr وRadarr وProwlarr. للرعاة فقط |
-| zurg كعميل تنزيل | يرد zurg على Sonarr وRadarr كأنه qBittorrent للـ[torrents](../zurg/guides/sonarr-radarr-torrents.md) وكأنه SABnzbd للـ[Usenet](../zurg/guides/sonarr-radarr.md)، لذلك لست بحاجة إلى تشغيل أي منهما. للرعاة فقط |
+| zurg كعميل تنزيل | يرد zurg على Sonarr وRadarr كأنه qBittorrent للـ[تورنت](../zurg/guides/sonarr-radarr-torrents.md) وكأنه SABnzbd للـ[Usenet](../zurg/guides/sonarr-radarr.md)، لذلك لست بحاجة إلى تشغيل أي منهما. للرعاة فقط |
 | [إضافة zurg لـ Stremio](../zurg/guides/stremio.md) | تبحث في Usenet عندما تضغط تشغيل في Stremio وتبثه عبر zurg. للرعاة فقط |
 | [`__magic__`](../zurg/guides/magic.md) | مجلد في zurg ترتبه بنفسك، أو تترك Sonarr وRadarr يرتبانه. للرعاة فقط |
 
 ## بقية DMM {#the-rest-of-dmm}
 
-| Name | What it does |
+| الاسم | ما يفعله |
 |---|---|
 | [Usenet tab](usenet-for-beginners.md#where-dmm-fits) | يرسل إصدار Usenet إلى مكتبة Real-Debrid الخاصة بك، دون الحاجة إلى حساب Usenet. يحصل الرعاة على الأولوية ومخصص يومي أكبر |
 | [TB → RD](../dmm/torbox.md#can-i-use-torbox-and-real-debrid-together) | زر يظهر على الإصدارات الموجودة في TorBox الخاص بك وغير الموجودة في Real-Debrid: يرسل الإصدار من TorBox إلى Real-Debrid. سجّل الدخول إلى الحسابين لرؤيته |

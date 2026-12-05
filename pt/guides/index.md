@@ -7,7 +7,7 @@ Todos os guias deste site, organizados por projeto.
 - [Escolha sua configuração](choose-your-setup.md): mapas de rota e quando usar DMM, zurg, rex, Kodi, Stremio, Nuvio ou os plugins do Jellyfin/Emby
 - [O que cada peça faz](glossary.md): uma linha para cada peça do DMM, zurg e rex e as palavras usadas nos guias
 - ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): o que aquela tela verde no Stremio significa e o que fazer
-- [Seu token de API do Real-Debrid](real-debrid-api-token.md): onde conseguir, onde o DMM e o zurg o colocam, e o que significam `bad_token` e os outros erros
+- [Seu token de API do Real-Debrid](real-debrid-api-token.md): onde conseguir, onde o DMM e o zurg o recebem, e o que significam `bad_token` e os outros erros
 - [Usenet para iniciantes](usenet-for-beginners.md): provedor, indexador e NZB, o que você precisa comprar e como o zurg e o DMM se encaixam
 - [Uma biblioteca do Real-Debrid no Plex](real-debrid-plex.md): as pastas `movies` e `shows` do zurg no Plex Media Server, por sistema, e os problemas mais comuns
 - [Pedindo ajuda](remote-help.md) com zurg e rex: onde perguntar, o que incluir, e ajuda remota para patrocinadores
@@ -40,7 +40,7 @@ Todos os guias deste site, organizados por projeto.
 - [O addon do Stremio](../zurg/guides/stremio.md)
 - [Watchlist e Seerr](../zurg/guides/acquisition.md)
 - [Watchlist do Plex](../zurg/guides/plex-watchlist.md)
-- [Lista de desejos do DMM](../zurg/guides/dmm-wanted.md)
+- [Lista de desejados do DMM](../zurg/guides/dmm-wanted.md)
 - [Bibliotecas locais](../zurg/guides/local-libraries.md)
 - [Android e Google TV](../zurg/guides/android.md)
 - [Migrando de outra ferramenta](../zurg/migrate/index.md)

@@ -15,13 +15,13 @@ Em celular, deslize a tabela para o lado para ver todas as colunas.
 | Tenho / quero… | Escolha este caminho | Por que escolher? | O que você assume |
 |---|---|---|---|
 | Stremio ou Nuvio e uma conta de debrid ou Easynews; sem servidor para manter | **[DMM Cast](../dmm/stremio.md) → Stremio ou Nuvio**, ou seu addon de stream existente | Assista pela sua conta sem rodar zurg, rex ou um servidor de mídia | O addon e o provedor precisam fornecer um stream reproduzível; o dispositivo faz a reprodução |
-| Kodi e uma conta de debrid, Easynews ou TorBox Pro | **Addon do Kodi do DMM → sua conta** | Navegue, pesquise e reproduza dentro do Kodi; pareie pelo celular. A biblioteca TorBox do addon inclui downloads de NZB hospedados | O Kodi faz a reprodução. A lista Wanted de um patrocinador ainda precisa do zurg para atender aos pedidos |
+| Kodi e uma conta de debrid, Easynews ou TorBox Pro | **Addon do Kodi do DMM → sua conta** | Navegue, pesquise e reproduza dentro do Kodi; pareie pelo celular. A biblioteca TorBox do addon inclui downloads de NZB hospedados | O Kodi faz a reprodução. A lista de desejados de um patrocinador ainda precisa do zurg para atender aos pedidos |
 | Um filme para assistir no meu player habitual | **DMM Watch → player externo** | Não precisa de servidor de biblioteca | Instale um player compatível e escolha um arquivo que ele consiga reproduzir |
 | Infuse, Kodi ou outro player WebDAV | **WebDAV do provedor** sem host; **zurg → player WebDAV** quando um host puder ficar ligado | Navegue por uma biblioteca na nuvem sem Plex, Jellyfin, Emby ou rex | Real-Debrid, AllDebrid, Premiumize, TorBox e Debrid-Link servem o próprio WebDAV, com a estrutura de pastas deles. O Offcloud não tem, então precisa do zurg. O zurg precisa de um host que fique ligado enquanto você assiste |
 | Servidor Plex já funcionando | **zurg → pasta montada → Plex Media Server → app Plex** | Mantenha seu servidor, suas bibliotecas e seus fluxos de trabalho existentes | Rode o zurg e uma montagem de sistema de arquivos junto com o servidor; as varreduras leem arquivos remotos |
 | Apps do Plex, mas sem vontade de manter uma biblioteca montada | **zurg → rex → app Plex** | O zurg fornece a biblioteca ao rex sem montagem nem Plex Media Server | Os dois serviços ficam rodando; verifique a compatibilidade de apps do rex e as orientações sobre contas |
 | Addons do Stremio, mas prefiro apps do Plex | **Addons → rex-stremio → rex → app Plex** | Transforme catálogos de addons em bibliotecas do Plex; o zurg é opcional | Rode o rex e o rex-stremio; os addons de stream precisam retornar URLs reproduzíveis, não torrents brutos |
-| Jellyfin é como meus players acessam a biblioteca | **Plugin do provedor dentro do Jellyfin → cliente compatível** | Sem serviço zurg separado nem montagem | Jellyfin 12 e o(s) plugin(s) correspondente(s); os plugins têm seus próprios limites de arquivo |
+| Jellyfin é como meus players acessam a biblioteca | **Plugin do provedor dentro do Jellyfin → cliente compatível** | Sem serviço zurg separado nem montagem | Jellyfin 12 e o(s) plugin(s) correspondente(s); os plugins têm seus próprios limites de arquivos compactados |
 | Emby é como meus players acessam a biblioteca | **Plugin do provedor dentro do Emby → cliente compatível** | Mantenha tudo dentro do servidor Emby existente | Use a versão compatível do Emby; estes seis plugins cobrem debrid, não Usenet direto |
 | Jellyfin/Emby e consumidores que precisam de acesso próprio a sistema de arquivos/WebDAV | **zurg → montagem → Jellyfin/Emby** | Uma biblioteca pode atender mais de um consumidor | Mantenha a montagem e os caminhos do servidor; outros consumidores podem usar o zurg diretamente |
 | Arquivos NZB, minha própria conta Usenet e Jellyfin | **Plugin NZB dentro do Jellyfin → cliente compatível** | Transmita NZBs sem um serviço zurg separado | Acesso NNTP e a versão compatível do Jellyfin; o plugin exclui membros de arquivos compactados/criptografados e não repara com PAR2 |
@@ -97,7 +97,7 @@ Os plugins são integrações separadas. "zurg" no nome de um plugin **não** si
 
 ## Escolha de onde vêm os arquivos {#choose-where-the-files-come-from}
 
-An **indexador** encontra os lançamentos. Um **torrent ou NZB** descreve como baixar um deles. Um **provedor** fornece os bytes. Um **player** decodifica o conteúdo. Ter acesso a um deles não inclui os outros.
+Um **indexador** encontra os lançamentos. Um **torrent ou NZB** descreve como baixar um deles. Um **provedor** fornece os bytes. Um **player** decodifica o conteúdo. Ter acesso a um deles não inclui os outros.
 
 | Entrada | O que obtém/serve o vídeo? | O que você precisa | Quando é útil |
 |---|---|---|---|
@@ -110,7 +110,7 @@ An **indexador** encontra os lançamentos. Um **torrent ou NZB** descreve como b
 | Link direto de download HTTP(S) | Um player/fonte HTTP compatível, ou um provedor que suporte esse download | Acesso à URL real da mídia; uma conta de provedor adequada se for importar/desbloquear lá | Você já tem a URL de um arquivo em vez de um torrent/NZB |
 | Arquivos no seu disco ou NAS | Seu servidor de arquivos/mídia | Armazenamento local e um player que consiga acessá-lo | Propriedade offline, vídeos caseiros ou para manter uma coleção existente |
 
-O zurg suporta **Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud e Debrid-Link**. Você pode combinar contas em uma mesma biblioteca. Cotas de cache e disponibilidade de arquivos ainda variam. Um selo de "cached" é uma evidência, não uma garantia de reprodução. Veja [providers](../zurg/providers/index.md).
+O zurg suporta **Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud e Debrid-Link**. Você pode combinar contas em uma mesma biblioteca. Cotas de cache e disponibilidade de arquivos ainda variam. Um selo de "cached" é uma evidência, não uma garantia de reprodução. Veja [provedores](../zurg/providers/index.md).
 
 ### “Usenet sem conta de Usenet”: qual caminho? {#usenet-without-a-usenet-account-which-route}
 
@@ -136,11 +136,11 @@ flowchart TD
 
 **Escolha Usenet direto** quando o zurg deve ler pelas suas próprias contas de notícias, incluindo contas de fallback ou de bloqueio. Ele usa `nzb` com as credenciais NNTP. Um login de servidor de notícias do TorBox também entra aqui. É separado dos NZBs hospedados no TorBox. Veja [NNTP do TorBox](../zurg/providers/torbox-news-server.md) e [os planos dele](https://torbox.app/pricing).
 
-**Uma instância do zurg usa `nzb` ou `torbox_nzb`, nunca os dois.** Ambos controlam o diretório de observação de NZBs. Rode os dois com instâncias e diretórios de trabalho separados. Com `dmm_api_key` nas duas, [desligue a fonte `dmm-wanted` em uma delas](../zurg/guides/dmm-wanted.md#two-zurgs-on-one-key), senão cada título da lista Wanted será buscado duas vezes. Qualquer um dos dois pode ficar junto com provedores de torrent. O addon Stremio do zurg envia a escolha dele para qualquer conta NZB que a instância tenha. Com `torbox_nzb`, só um release que o TorBox já tem começa dentro da espera do addon, e só quando não há outro envio de NZB na fila.
+**Uma instância do zurg usa `nzb` ou `torbox_nzb`, nunca os dois.** Ambos controlam o diretório de observação de NZBs. Rode os dois com instâncias e diretórios de trabalho separados. Com `dmm_api_key` nas duas, [desligue a fonte `dmm-wanted` em uma delas](../zurg/guides/dmm-wanted.md#two-zurgs-on-one-key), senão cada título da lista de desejados será buscado duas vezes. Qualquer um dos dois pode ficar junto com provedores de torrent. O addon Stremio do zurg envia a escolha dele para qualquer conta NZB que a instância tenha. Com `torbox_nzb`, só um release que o TorBox já tem começa dentro da espera do addon, e só quando não há outro envio de NZB na fila.
 
 **Escolha DMM → Real-Debrid** quando quiser o release na sua biblioteca do RD. É uma transferência hospedada, com filas e cotas. Um job sem cache leva tempo. Isso não adiciona suporte NNTP nativo ao Real-Debrid nem a outros provedores debrid. O resultado no DMM e a [página Transfers](https://debridmediamanager.com/transfers) mostram o progresso.
 
-No Easynews, **Watch** e **Cast** tocam os arquivos HTTP dele, e **Download NZB** salva o NZB do release. **Send to zurg** coloca esse NZB na sua lista Wanted de patrocinador. Isso exige um backend NZB configurado. Um login do Easynews no DMM não configura a conta NZB do zurg.
+No Easynews, **Watch** e **Cast** tocam os arquivos HTTP dele, e **Download NZB** salva o NZB do release. **Send to zurg** coloca esse NZB na sua lista de desejados de patrocinador. Isso exige um backend NZB configurado. Um login do Easynews no DMM não configura a conta NZB do zurg.
 
 ### E os links HTTP? {#what-about-http-links}
 
@@ -165,7 +165,7 @@ Para a rota arr recomendada com DMM + zurg, **o DMM é o indexador e o zurg é o
 
 Se você quer **cópias locais completas**, baixe os arquivos do seu provedor ou do zurg. Você também pode usar o recurso de download offline do player ou um downloader comum e uma biblioteca em disco. Confira as cotas e reproduza os arquivos salvos sem rede. Arquivos virtuais do zurg, links `.strm` e [catálogos debrid locais](../zurg/guides/local-libraries.md) não são cópias offline. Catálogos locais guardam só registros. A reprodução ainda depende do provedor.
 
-## Os trade-offs que importam antes de instalar {#the-tradeoffs-that-matter-before-installing}
+## Os prós e contras que importam antes de instalar {#the-tradeoffs-that-matter-before-installing}
 
 | Pergunta | O que muda sua escolha |
 |---|---|
@@ -180,17 +180,17 @@ Se você quer **cópias locais completas**, baixe os arquivos do seu provedor ou
 
 Um cliente compatível também pode ser um app de terceiros. [O Infuse se conecta a Plex, Emby e Jellyfin](https://support.firecore.com/hc/en-us/articles/360006462093-Streaming-from-Plex-Emby-and-Jellyfin). Você pode não precisar de um mount separado do zurg. Verifique o plugin e o cliente juntos.
 
-O Infuse oferece suporte a [WebDAV e outros compartilhamentos de rede](https://support.firecore.com/hc/en-us/articles/215090977-Streaming-From-a-Mac-PC-or-NAS). Um arquivo `.strm` dá a um player compatível, como o Kodi, uma URL. Ele não substitui um mount universal. Confira o cliente e esteja preparado para comportamentos diferentes de proxy e failover. Não use `.strm` como configuração normal do Plex Media Server.
+O Infuse oferece suporte a [WebDAV e outros compartilhamentos de rede](https://support.firecore.com/hc/en-us/articles/215090977-Streaming-From-a-Mac-PC-or-NAS). Um arquivo `.strm` dá a um player compatível, como o Kodi, uma URL. Ele não é um substituto universal para um mount. Confira o cliente e esteja preparado para comportamentos diferentes de proxy e failover. Não use `.strm` como configuração normal do Plex Media Server.
 
-Também existe uma [versão gratuita antiga do zurg](https://github.com/debridmediamanager/zurg-public/releases). Ela é somente Real-Debrid e usa um formato de configuração diferente. As rotas multiprovedor de Usenet e Android aqui usam os nightlies de apoiadores.
+Também existe uma [versão gratuita antiga do zurg](https://github.com/debridmediamanager/zurg-public/releases). Ela é somente Real-Debrid e usa um formato de configuração diferente. As rotas multiprovedor, de Usenet e de Android aqui usam os nightlies de apoiadores.
 
-**O rex tem limites de compatibilidade próprios.** Ele é um servidor de app Plex independente. Não é o Plex Media Server nem um plugin do Plex. Use o [FAQ](../rex/faq.md) para dispositivos testados, transcodificação em uso remoto e a recomendação de conta nova. Um servidor Plex tradicional pode rodar ao lado do rex.
+**O rex tem limites de compatibilidade próprios.** Ele é um servidor de app Plex independente. Não é o Plex Media Server nem um plugin do Plex. Use o [FAQ](../rex/faq.md) para dispositivos testados, transcodificação, uso remoto e a recomendação de conta nova. Um servidor Plex tradicional pode rodar ao lado do rex.
 
 ## Necessidades que podem mudar o caminho {#needs-that-can-change-the-route}
 
 | Também preciso… | O que escolher ou verificar |
 |---|---|
-| Arquivos locais e títulos da nuvem juntos | Mantenha seu servidor Plex/Jellyfin/Emby atual e adicione o mount ou o plugin correspondente. O rex pode combinar várias fontes de feed, incluindo uma fonte HTTP para arquivos locais; ainda assim, elas precisam dos metadados delas. |
+| Arquivos locais e títulos da nuvem juntos | Mantenha seu servidor Plex/Jellyfin/Emby atual e adicione o mount ou o plugin correspondente. O rex pode combinar várias fontes de feed, incluindo uma fonte HTTP para arquivos locais; ainda assim, ele precisa dos metadados delas. |
 | Legendas automáticas | Legendas fornecidas pelo player ou embutidas podem bastar. Para um fluxo com arr, [Bazarr com zurg](../zurg/guides/subtitles.md) grava arquivos de legenda locais ao lado dos vídeos virtuais; esses arquivos não chegam ao DMM Cast, ao addon do Kodi, ao DMM Watch nem ao addon Stremio do zurg; eles chegam ao Kodi como uma fonte WebDAV do zurg. O rex também tem Search Subtitles sem o Bazarr. |
 | Meu histórico de itens assistidos ao trocar de servidor | Leia [migrando do Plex](../rex/from-plex.md) e [importando o estado de assistido](../rex/import-watched.md) antes de trocar; mudar a fonte não migra automaticamente o histórico de todos os apps. |
 | Compartilhar uma seleção com alguém que tem conta própria | As hashlists do DMM compartilham escolhas de releases para que outras pessoas as adicionem às contas delas. Elas não transferem suas credenciais nem hospedam a reprodução. Compartilhar um servidor é outro caminho, sujeito às regras de compartilhamento e do provedor. |

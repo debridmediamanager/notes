@@ -43,9 +43,9 @@ Dafür brauchst du keinen Server.
 
 | Name | Was es macht |
 |---|---|
-| [Acquisition](../zurg/guides/acquisition.md) | Zurgs Fetcher: Er übernimmt Titel aus deiner Plex-Watchlist, der Wanted-Liste oder Seerr, sucht sie über Torznab und Newznab von DMM und behält sie im Blick, bis jeder Titel ankommt. Für Sponsoren |
+| [Acquisition](../zurg/guides/acquisition.md) | Zurgs Fetcher: Er übernimmt Titel aus deiner Plex-Watchlist, der Wunschliste oder Seerr, sucht sie über Torznab und Newznab von DMM und behält sie im Blick, bis jeder Titel ankommt. Für Sponsoren |
 | [Wanted](../zurg/guides/dmm-wanted.md) | Drück bei DMM auf **Want**, dann holt dein zurg den Titel, inklusive neuer Folgen. Für Sponsoren |
-| [Seerr über DMM](../dmm/seerr.md) | Anfragen der Familie in Seerr landen auf deiner Wanted-Liste. Für Sponsoren |
+| [Seerr über DMM](../dmm/seerr.md) | Anfragen der Familie in Seerr landen auf deiner Wunschliste. Für Sponsoren |
 | [Torznab](https://debridmediamanager.com/torznab) und [Newznab](https://debridmediamanager.com/newznab) | DMM als Indexer für Sonarr, Radarr und Prowlarr. Für Sponsoren |
 | zurg als Download-Client | zurg antwortet Sonarr und Radarr als qBittorrent für [Torrents](../zurg/guides/sonarr-radarr-torrents.md) und als SABnzbd für [Usenet](../zurg/guides/sonarr-radarr.md), damit du keines von beiden selbst betreiben musst. Für Sponsoren |
 | [zurgs Stremio-Addon](../zurg/guides/stremio.md) | Sucht auf Usenet, wenn du in Stremio auf Play drückst, und streamt das Ergebnis über zurg. Für Sponsoren |
@@ -77,13 +77,13 @@ Dafür brauchst du keinen Server.
 | Sonarr, Radarr and Prowlarr | Apps, die Titel für dich holen: Sonarr für Serien, Radarr für Filme. Prowlarr verwaltet ihre Indexer an einem Ort |
 | Seerr | Eine Anfrage-Seite für Familie und Freunde. Overseerr und Jellyseerr funktionieren genauso |
 | Stremio, Nuvio and Kodi | Medienplayer-Apps. Addons liefern ihnen Inhalte zum Abspielen. Nuvio unterstützt Stremio-Addons |
-| DMM API key | Ein Schlüssel eines Sponsors von gatekeeper. Füge ihn dort ein, wo eine Anleitung danach fragt, und behalte ihn privat wie ein Passwort |
+| DMM API key | Ein Sponsor-Schlüssel, den du von gatekeeper bekommst. Füge ihn dort ein, wo eine Anleitung danach fragt, und behalte ihn privat wie ein Passwort |
 | Nightly | Der neueste Build von zurg oder rex, jede Nacht erstellt. Die Nightlies von zurg sind für Sponsoren |
 | WebDAV | Eine Möglichkeit, Dateien über das Web zu teilen. Infuse, Kodi und viele TV-Player können es öffnen |
 | Mount | Lässt den Ordner von zurg wie ein lokales Laufwerk aussehen, damit Plex, Jellyfin oder Emby ihn scannen können |
 | rclone | Das Tool, das zurg für den Mount nutzt. Das zurg-Setup holt es für dich |
 | `.strm` | Eine kleine Datei, die einen Link statt des Videos enthält, für Player wie Kodi |
-| Source | Alles, was rex sagt, was es hat und die Dateien ausliefert: zurg, rex-stremio oder ein Addon |
+| Source | Alles, was rex mitteilt, was es hat, und die Dateien ausliefert: zurg, rex-stremio oder ein Addon |
 | Claim | rex mit einem Plex-Konto verbinden, damit es Titel und Poster anzeigen kann und Plex-Apps es finden |
 | Plex Media Server vs Plex apps | Der Server hält deine Bibliothek. Die Apps auf deinem TV und Handy spielen sie ab. rex ersetzt den Server, nicht die Apps |
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849787949740">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849790686833">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849787949740" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849790686833" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849787949740" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849790686833" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849787949740" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849787949740" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849790686833" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849790686833" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1194,100 +1194,109 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 <h3 id="getting-help">Mendapatkan bantuan</h3>
 <p>Tanyakan di forum <strong>rex-support</strong> <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> DMM: <a href="../../guides/remote-help/">Mendapatkan bantuan</a> menjelaskan apa saja yang perlu disertakan, dan cara sponsor mendapatkan bantuan jarak jauh.</p>
 <h2 id="when-something-is-wrong">Ketika ada yang salah</h2>
-<retype-table copy-text="| Yang kamu lihat | Yang harus dilakukan |
+<p><strong>Minta bantuan di Discord.</strong> Posting kode dukungan di sana, jangan log rex: thread dukungan bersifat publik dan log bisa memuat token. <code translate="no" v-pre>rex support</code> mengirim log rex dan cara zurg terlihat dari mesin rex ke server dukungan DMM, dengan token dan kata sandi disembunyikan, lalu menampilkan kodenya. Hanya staf dukungan DMM yang bisa membukanya, dan data itu dihapus setelah 7 hari. Perintah ini ada di rex nightlies mulai 2026-12-06 dan di rilis pertama setelah 0.6.0. rex yang lebih lama akan menjawab bahwa perintah itu tidak dikenal, jadi perbarui rex dulu.</p>
+<div id="when-something-is-wrong-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">cd ~/rex &amp;&amp; ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2&gt;&amp;1 | docker exec -i rex /rex/rex support --log - # Docker</code></pre>
+</doc-codeblock></div>
+<div id="when-something-is-wrong-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">cd $HOME\rex; .\rex.exe support</code></pre>
+</doc-codeblock></div>
+<retype-table copy-text="| Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| `/rex/sources` tetap `{&quot;size&quot;:0}` | zurg belum diperbarui, `rex_url` salah, atau library zurg masih dimuat. Perbarui zurg seperti di [langkah 1](#step-1-install-zurg) dan lihat bagian akhir log zurg ([langkah 4](#step-4-connect-zurg-to-rex)) |
-| Log rex menampilkan `held ... no media_info yet` dan library tetap kosong | zurg belum membaca file-filenya. Tunggu library zurg selesai dimuat. Jika zurg mencatat `segmentation fault`, perbarui dan restart zurg seperti di [langkah 1](#step-1-install-zurg) |
-| Judul menampilkan nama file dan tidak ada poster | rex belum ada di akun Plex. Lakukan [langkah 3](#step-3-add-it-to-a-plex-account). Jika kamu mengkliamnya setelah zurg mengirimkan judulnya, judul akan otomatis dinamai sendiri begitu klaim berhasil |
-| Film berjudul sesuai nama filenya, atau episode berada di show yang dinamai sesuai rilisnya | zurg tidak bisa menempatkannya. Tanpa `dmm_api_key`, berarti namanya tidak ditemukan oleh pencarian judul. Dengan key tersebut, DMM belum menempatkannya dan zurg akan mencoba lagi sehari kemudian. Dashboard zurg menunjukkan yang mana: di halaman rilis pada **Torrent Manager** ada baris **Placement** (**Unplaced**, **Not asked yet**) dan tombol **Place again**. Rilis yang belum ditempatkan bisa diberi id IMDb di sana. **Fix Match** memperbaikinya secara manual |
-| Judul berada di show yang salah atau cocok dengan film yang salah | DMM menempatkannya dengan salah. Jika `dmm_api_key` diatur, zurg meminta DMM lagi seminggu sekali, yang membantu setelah DMM belajar lebih baik. Sampai saat itu, dan selalu tanpa key, gunakan **Fix Match** di aplikasi Plex dengan login sebagai akun baru yang memiliki rex. rex menolaknya (403) untuk akun yang dibagikan kepadanya |
-| Setiap judul gagal di semua perangkat, sering dengan &quot;This server is not powerful enough to convert video&quot;, dan log rex menampilkan `upstream failed` atau `502` tepat setelah kamu menekan Play (dengan FFmpeg terpasang, `TRANSCODE ... exited` dengan koneksi ditolak atau timeout) | rex tidak bisa menjangkau zurg di alamat yang diberikan zurg, dan FFmpeg tidak memperbaikinya. `curl -s http://192.168.1.20:32400/rex/sources` menampilkan alamat itu sebagai `url` zurg. Di mesin rex, jalankan `curl -I` ke alamat itu: jawaban HTTP apa pun, termasuk `401`, itu tidak masalah. `Failed to connect` berarti rex tidak bisa menjangkau zurg di sana. Alamat `172.` adalah milik container. zurg di Docker Desktop pada Windows atau macOS: hapus, lalu pasang zurg seperti di [langkah 1](#step-1-install-zurg). zurg di Docker pada Linux dengan rex di mesin lain: beri container-nya `network_mode: host` seperti di [D4](#d4-connect-zurg-to-rex). Build yang lebih baru menyebutkannya langsung: log rex menampilkan `SOURCES zurg: cannot reach ... from this machine`, dan log zurg menampilkan `rex feed: rex cannot reach zurg at ...` |
-| Log rex menampilkan `upstream failed: no source ... configured` | rex tidak punya registrasi dari zurg. Restart zurg ([langkah 4](#step-4-connect-zurg-to-rex)) agar zurg mendaftar lagi |
-| Log rex menampilkan `part ... is unavailable upstream` | zurg sekarang tidak punya file tersebut: library-nya masih dimuat, atau rilisnya sudah keluar dari akun debrid kamu |
-| Tidak ada yang diputar dan log rex menampilkan `PART ... upstream 401` atau `403` | zurg ditolak saat login ke dirinya sendiri. Restart zurg ([langkah 4](#step-4-connect-zurg-to-rex)) agar zurg mengirim login yang terbaru ke rex |
-| Hanya beberapa file yang gagal dengan &quot;This server is not powerful enough to convert video&quot;, sering hanya di web browser | Perangkat tidak bisa memutar file itu apa adanya. Coba aplikasi Plex di TV atau ponsel, atau atur [Converting video](#converting-video-optional) |
-| File Dolby Vision gagal dan log rex menampilkan `DoVi (Profile 5) color space is not supported` | rex tidak punya FFmpeg, atau FFmpeg-nya bukan jellyfin-ffmpeg. Pasang jellyfin-ffmpeg seperti yang ditunjukkan di [Converting video](#converting-video-optional), dan biarkan **Enable HDR tone mapping** aktif (Settings, Transcoder) |
-| rex keluar dengan `cannot bind ...:32400 (another rex or Plex on this port? ...)` | Program lain memakai port itu. Jika Plex Media Server ada di mesin ini, gunakan `--port 32500` seperti yang dijelaskan di [langkah 2](#step-2-install-rex). Jika rex lain, misalnya yang kamu jalankan manual, hentikan rex itu |
-| Perangkat di rumah tidak bisa terhubung, dan baris `heartbeat ... -&gt;` di log rex tidak menampilkan `http://192.168.1.20:32400` | rex mengumumkan alamat privat dari jaringan yang dilewatinya ke internet. Di balik VPN atau Tailscale exit node, itu bukan jaringan rumahmu. Akhiri perintah start rex ([langkah 2](#step-2-install-rex)) dengan `--announce-url http://192.168.1.20:32400`, lalu restart rex |
-| Di rumah, app.plex.tv tidak menjangkau rex, dan alamat `lan.` dari [Yang seharusnya Anda lihat](#what-you-should-see) tidak merespons | Beberapa router dan filter DNS memblokir nama publik yang mengarah ke alamat rumah (proteksi DNS rebind). Izinkan `rex-direct.debridmediamanager.com` di sana, seperti pengguna Plex mengizinkan `plex.direct` |
-| Mesin lain tidak bisa menjangkau rex di Windows, walaupun aturan firewall dari langkah 2 sudah ada | Jika kamu pernah klik **Cancel** saat Windows menanyakan apakah rex boleh diizinkan, Windows menyimpan aturan yang memblokirnya, dan aturan itu lebih kuat daripada aturan port. Hapus aturan itu di PowerShell sebagai administrator: &lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt; (jika rex ada di tempat lain, gunakan path-nya sendiri) |
-| rex tidak muncul di aplikasi Plex saat kamu di luar rumah | Belum diklaim, atau perangkat tidak bisa menjangkau alamat HTTPS. Alamat khusus tailnet butuh Tailscale di perangkat itu, dan [rex-direct melalui IPv6](#rex-direct-over-ipv6) butuh IPv6 di jaringan perangkat itu |
+| `/rex/sources` tetap `{&quot;size&quot;:0}` | zurg sudah usang, `rex_url` salah, atau library zurg masih dimuat. Perbarui zurg seperti di [langkah 1](#step-1-install-zurg) dan lihat bagian akhir log zurg ([langkah 4](#step-4-connect-zurg-to-rex)) |
+| Log rex menampilkan `held ... no media_info yet` dan library tetap kosong | zurg belum membaca file-filenya. Tunggu library zurg selesai dimuat; jika zurg mencatat `segmentation fault`, perbarui dan mulai ulang zurg seperti di [langkah 1](#step-1-install-zurg) |
+| Judul tampil sebagai nama file dan tanpa poster | rex belum masuk ke akun Plex: lakukan [langkah 3](#step-3-add-it-to-a-plex-account). Jika Anda mengklaimnya setelah zurg mengirim judul-judulnya, judul itu akan dinamai dengan benar begitu klaim berhasil |
+| Film dijuduli sebagai nama file, atau episode berada di serial yang dinamai menurut rilisnya | zurg tidak bisa menempatkannya. Tanpa `dmm_api_key`, berarti nama itu tidak ditemukan oleh pencarian judul; dengan kunci tersebut, DMM belum menempatkannya dan zurg akan bertanya lagi sehari kemudian. Dashboard zurg menunjukkan mana yang terjadi: halaman rilis di **Torrent Manager** memiliki baris **Placement** (**Unplaced**, **Not asked yet**) dan **Place again**, dan rilis yang belum ditempatkan bisa diberi id IMDb di sana. **Fix Match** memperbaikinya secara manual |
+| Judul berada di serial yang salah atau cocok dengan film yang salah | DMM menempatkannya dengan keliru. Jika `dmm_api_key` diatur, zurg meminta DMM lagi seminggu sekali, yang membantu setelah DMM belajar lebih baik. Sampai saat itu, dan selalu tanpa kunci, gunakan **Fix Match** di aplikasi Plex, masuk sebagai akun baru yang memiliki rex; rex menolaknya (403) untuk akun yang dibagikan kepadanya |
+| Setiap judul gagal di setiap perangkat, sering dengan &quot;This server is not powerful enough to convert video&quot;, dan log rex menampilkan `upstream failed` atau `502` tepat setelah Anda menekan Play (dengan FFmpeg terpasang, `TRANSCODE ... exited` dengan koneksi yang ditolak atau timeout) | rex tidak bisa menjangkau zurg di alamat yang diberikan zurg, dan FFmpeg tidak memperbaiki hal itu. `curl -s http://192.168.1.20:32400/rex/sources` menampilkan alamat itu sebagai `url` zurg. Di mesin rex, jalankan `curl -I` ke alamat tersebut: jawaban HTTP apa pun, termasuk `401`, itu baik; `Failed to connect` berarti rex tidak bisa menjangkau zurg di sana. Alamat `172.` adalah milik container. zurg di Docker Desktop pada Windows atau macOS: hapus dan pasang zurg seperti di [langkah 1](#step-1-install-zurg). zurg di Docker pada Linux dengan rex di mesin lain: beri container-nya `network_mode: host` seperti di [D4](#d4-connect-zurg-to-rex). Build yang lebih baru menyebutkannya dengan jelas: rex mencatat `SOURCES zurg: cannot reach ... from this machine`, dan zurg mencatat `rex feed: rex cannot reach zurg at ...` |
+| Log rex menampilkan `upstream failed: no source ... configured` | rex tidak punya pendaftaran dari zurg. Mulai ulang zurg ([langkah 4](#step-4-connect-zurg-to-rex)) agar mendaftar lagi |
+| Log rex menampilkan `part ... is unavailable upstream` | zurg tidak punya file itu sekarang: library-nya masih dimuat, atau rilisnya sudah keluar dari akun debrid Anda |
+| Tidak ada yang diputar dan log rex menampilkan `PART ... upstream 401` atau `403` | zurg menolak login-nya sendiri. Mulai ulang zurg ([langkah 4](#step-4-connect-zurg-to-rex)) agar ia mengirim login terbaru ke rex |
+| Hanya sebagian file yang gagal dengan &quot;This server is not powerful enough to convert video&quot;, sering hanya di browser web | Perangkat tidak bisa memutar file itu apa adanya. Coba aplikasi Plex di TV atau ponsel, atau atur [Mengonversi video](#converting-video-optional) |
+| File Dolby Vision gagal dan log rex menyebutkan `DoVi (Profile 5) color space is not supported` | rex tidak punya FFmpeg, atau FFmpeg-nya bukan jellyfin-ffmpeg. Pasang jellyfin-ffmpeg seperti yang ditunjukkan di [Mengonversi video](#converting-video-optional), dan biarkan **Enable HDR tone mapping** aktif (Settings, Transcoder) |
+| rex keluar dengan `cannot bind ...:32400 (another rex or Plex on this port? ...)` | Program lain memakai port tersebut. Plex Media Server di mesin ini: gunakan `--port 32500` seperti yang disebutkan di [langkah 2](#step-2-install-rex). rex lain, misalnya yang Anda jalankan secara manual: hentikan yang itu |
+| Perangkat di rumah tidak bisa terhubung, dan baris `heartbeat ... -&gt;` rex tidak menampilkan `http://192.168.1.20:32400` | rex mengumumkan alamat privat dari jaringan yang ia gunakan untuk terhubung ke internet; di belakang VPN atau exit node Tailscale, itu bukan jaringan rumah Anda. Tambahkan `--announce-url http://192.168.1.20:32400` di akhir perintah mulai rex ([langkah 2](#step-2-install-rex)) dan mulai ulang rex |
+| Di rumah, app.plex.tv tidak menjangkau rex, dan alamat `lan.` dari [Yang seharusnya Anda lihat](#what-you-should-see) tidak merespons | Beberapa router dan filter DNS memblokir nama publik yang mengarah ke alamat rumah (perlindungan DNS rebind). Izinkan `rex-direct.debridmediamanager.com` di sana, seperti pengguna Plex mengizinkan `plex.direct` |
+| Mesin lain tidak bisa menjangkau rex di Windows, meski aturan firewall dari langkah 2 sudah ada | Jika Anda pernah mengklik **Cancel** ketika Windows menanyakan apakah rex boleh diizinkan, Windows menyimpan aturan yang memblokirnya, dan aturan itu didahulukan dibanding aturan port. Hapus dengan PowerShell sebagai administrator: &lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt; (jika rex ada di tempat lain, gunakan path-nya sendiri) |
+| rex tidak muncul di aplikasi Plex saat Anda di luar rumah | Belum diklaim, atau perangkat tidak bisa menjangkau alamat HTTPS (alamat khusus tailnet memerlukan Tailscale di perangkat itu; [rex-direct lewat IPv6](#rex-direct-over-ipv6) memerlukan IPv6 di jaringan perangkat itu) |
 | Log menampilkan `waiting for a claim` | Lakukan [langkah 3](#step-3-add-it-to-a-plex-account) |
-| rex keluar dengan `argument --announce-url: '...' is not an http:// or https:// address` | Berikan `--announce-url` hanya alamatnya, seperti `https://myhost.tailnet.ts.net:443`: tanpa kurung siku, tanda kutip, atau link di sekitarnya |
-| zurg berhenti saat kamu logout | Di Linux, jalankan `sudo loginctl enable-linger &quot;$USER&quot;` (langkah 1) |
-| zurg tidak mau start setelah kamu mengedit `config.yml` | Key-nya sudah ada di file, dan zurg melaporkan `mapping key &quot;...&quot; already defined`. Hapus salah satu dari dua key tersebut |">
+| rex keluar dengan `argument --announce-url: '...' is not an http:// or https:// address` | Berikan `--announce-url` hanya alamatnya, seperti `https://myhost.tailnet.ts.net:443`: tanpa kurung siku, tanda kutip, atau tautan di sekelilingnya |
+| zurg berhenti saat Anda keluar dari sesi | Di Linux, jalankan `sudo loginctl enable-linger &quot;$USER&quot;` (langkah 1) |
+| zurg tidak mau mulai setelah Anda mengedit `config.yml` | Kuncinya sudah ada di file dan zurg melaporkan `mapping key &quot;...&quot; already defined`: hapus salah satu dari keduanya |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>Yang kamu lihat</th>
+<th>Yang Anda lihat</th>
 <th>Yang harus dilakukan</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>/rex/sources</code> tetap <code translate="no" v-pre>{&quot;size&quot;:0}</code></td>
-<td>zurg belum diperbarui, <code translate="no" v-pre>rex_url</code> salah, atau library zurg masih dimuat. Perbarui zurg seperti di <doc-anchor-trigger to="#step-1-install-zurg">langkah 1</doc-anchor-trigger> dan lihat bagian akhir log zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">langkah 4</doc-anchor-trigger>)</td>
+<td>zurg sudah usang, <code translate="no" v-pre>rex_url</code> salah, atau library zurg masih dimuat. Perbarui zurg seperti di <doc-anchor-trigger to="#step-1-install-zurg">langkah 1</doc-anchor-trigger> dan lihat bagian akhir log zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">langkah 4</doc-anchor-trigger>)</td>
 </tr>
 <tr>
 <td>Log rex menampilkan <code translate="no" v-pre>held ... no media_info yet</code> dan library tetap kosong</td>
-<td>zurg belum membaca file-filenya. Tunggu library zurg selesai dimuat. Jika zurg mencatat <code translate="no" v-pre>segmentation fault</code>, perbarui dan restart zurg seperti di <doc-anchor-trigger to="#step-1-install-zurg">langkah 1</doc-anchor-trigger></td>
+<td>zurg belum membaca file-filenya. Tunggu library zurg selesai dimuat; jika zurg mencatat <code translate="no" v-pre>segmentation fault</code>, perbarui dan mulai ulang zurg seperti di <doc-anchor-trigger to="#step-1-install-zurg">langkah 1</doc-anchor-trigger></td>
 </tr>
 <tr>
-<td>Judul menampilkan nama file dan tidak ada poster</td>
-<td>rex belum ada di akun Plex. Lakukan <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">langkah 3</doc-anchor-trigger>. Jika kamu mengkliamnya setelah zurg mengirimkan judulnya, judul akan otomatis dinamai sendiri begitu klaim berhasil</td>
+<td>Judul tampil sebagai nama file dan tanpa poster</td>
+<td>rex belum masuk ke akun Plex: lakukan <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">langkah 3</doc-anchor-trigger>. Jika Anda mengklaimnya setelah zurg mengirim judul-judulnya, judul itu akan dinamai dengan benar begitu klaim berhasil</td>
 </tr>
 <tr>
-<td>Film berjudul sesuai nama filenya, atau episode berada di show yang dinamai sesuai rilisnya</td>
-<td>zurg tidak bisa menempatkannya. Tanpa <code translate="no" v-pre>dmm_api_key</code>, berarti namanya tidak ditemukan oleh pencarian judul. Dengan key tersebut, DMM belum menempatkannya dan zurg akan mencoba lagi sehari kemudian. Dashboard zurg menunjukkan yang mana: di halaman rilis pada <strong>Torrent Manager</strong> ada baris <strong>Placement</strong> (<strong>Unplaced</strong>, <strong>Not asked yet</strong>) dan tombol <strong>Place again</strong>. Rilis yang belum ditempatkan bisa diberi id IMDb di sana. <strong>Fix Match</strong> memperbaikinya secara manual</td>
+<td>Film dijuduli sebagai nama file, atau episode berada di serial yang dinamai menurut rilisnya</td>
+<td>zurg tidak bisa menempatkannya. Tanpa <code translate="no" v-pre>dmm_api_key</code>, berarti nama itu tidak ditemukan oleh pencarian judul; dengan kunci tersebut, DMM belum menempatkannya dan zurg akan bertanya lagi sehari kemudian. Dashboard zurg menunjukkan mana yang terjadi: halaman rilis di <strong>Torrent Manager</strong> memiliki baris <strong>Placement</strong> (<strong>Unplaced</strong>, <strong>Not asked yet</strong>) dan <strong>Place again</strong>, dan rilis yang belum ditempatkan bisa diberi id IMDb di sana. <strong>Fix Match</strong> memperbaikinya secara manual</td>
 </tr>
 <tr>
-<td>Judul berada di show yang salah atau cocok dengan film yang salah</td>
-<td>DMM menempatkannya dengan salah. Jika <code translate="no" v-pre>dmm_api_key</code> diatur, zurg meminta DMM lagi seminggu sekali, yang membantu setelah DMM belajar lebih baik. Sampai saat itu, dan selalu tanpa key, gunakan <strong>Fix Match</strong> di aplikasi Plex dengan login sebagai akun baru yang memiliki rex. rex menolaknya (403) untuk akun yang dibagikan kepadanya</td>
+<td>Judul berada di serial yang salah atau cocok dengan film yang salah</td>
+<td>DMM menempatkannya dengan keliru. Jika <code translate="no" v-pre>dmm_api_key</code> diatur, zurg meminta DMM lagi seminggu sekali, yang membantu setelah DMM belajar lebih baik. Sampai saat itu, dan selalu tanpa kunci, gunakan <strong>Fix Match</strong> di aplikasi Plex, masuk sebagai akun baru yang memiliki rex; rex menolaknya (403) untuk akun yang dibagikan kepadanya</td>
 </tr>
 <tr>
-<td>Setiap judul gagal di semua perangkat, sering dengan &quot;This server is not powerful enough to convert video&quot;, dan log rex menampilkan <code translate="no" v-pre>upstream failed</code> atau <code translate="no" v-pre>502</code> tepat setelah kamu menekan Play (dengan FFmpeg terpasang, <code translate="no" v-pre>TRANSCODE ... exited</code> dengan koneksi ditolak atau timeout)</td>
-<td>rex tidak bisa menjangkau zurg di alamat yang diberikan zurg, dan FFmpeg tidak memperbaikinya. <code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code> menampilkan alamat itu sebagai <code translate="no" v-pre>url</code> zurg. Di mesin rex, jalankan <code translate="no" v-pre>curl -I</code> ke alamat itu: jawaban HTTP apa pun, termasuk <code translate="no" v-pre>401</code>, itu tidak masalah. <code translate="no" v-pre>Failed to connect</code> berarti rex tidak bisa menjangkau zurg di sana. Alamat <code translate="no" v-pre>172.</code> adalah milik container. zurg di Docker Desktop pada Windows atau macOS: hapus, lalu pasang zurg seperti di <doc-anchor-trigger to="#step-1-install-zurg">langkah 1</doc-anchor-trigger>. zurg di Docker pada Linux dengan rex di mesin lain: beri container-nya <code translate="no" v-pre>network_mode: host</code> seperti di <doc-anchor-trigger to="#d4-connect-zurg-to-rex">D4</doc-anchor-trigger>. Build yang lebih baru menyebutkannya langsung: log rex menampilkan <code translate="no" v-pre>SOURCES zurg: cannot reach ... from this machine</code>, dan log zurg menampilkan <code translate="no" v-pre>rex feed: rex cannot reach zurg at ...</code></td>
+<td>Setiap judul gagal di setiap perangkat, sering dengan &quot;This server is not powerful enough to convert video&quot;, dan log rex menampilkan <code translate="no" v-pre>upstream failed</code> atau <code translate="no" v-pre>502</code> tepat setelah Anda menekan Play (dengan FFmpeg terpasang, <code translate="no" v-pre>TRANSCODE ... exited</code> dengan koneksi yang ditolak atau timeout)</td>
+<td>rex tidak bisa menjangkau zurg di alamat yang diberikan zurg, dan FFmpeg tidak memperbaiki hal itu. <code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code> menampilkan alamat itu sebagai <code translate="no" v-pre>url</code> zurg. Di mesin rex, jalankan <code translate="no" v-pre>curl -I</code> ke alamat tersebut: jawaban HTTP apa pun, termasuk <code translate="no" v-pre>401</code>, itu baik; <code translate="no" v-pre>Failed to connect</code> berarti rex tidak bisa menjangkau zurg di sana. Alamat <code translate="no" v-pre>172.</code> adalah milik container. zurg di Docker Desktop pada Windows atau macOS: hapus dan pasang zurg seperti di <doc-anchor-trigger to="#step-1-install-zurg">langkah 1</doc-anchor-trigger>. zurg di Docker pada Linux dengan rex di mesin lain: beri container-nya <code translate="no" v-pre>network_mode: host</code> seperti di <doc-anchor-trigger to="#d4-connect-zurg-to-rex">D4</doc-anchor-trigger>. Build yang lebih baru menyebutkannya dengan jelas: rex mencatat <code translate="no" v-pre>SOURCES zurg: cannot reach ... from this machine</code>, dan zurg mencatat <code translate="no" v-pre>rex feed: rex cannot reach zurg at ...</code></td>
 </tr>
 <tr>
 <td>Log rex menampilkan <code translate="no" v-pre>upstream failed: no source ... configured</code></td>
-<td>rex tidak punya registrasi dari zurg. Restart zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">langkah 4</doc-anchor-trigger>) agar zurg mendaftar lagi</td>
+<td>rex tidak punya pendaftaran dari zurg. Mulai ulang zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">langkah 4</doc-anchor-trigger>) agar mendaftar lagi</td>
 </tr>
 <tr>
 <td>Log rex menampilkan <code translate="no" v-pre>part ... is unavailable upstream</code></td>
-<td>zurg sekarang tidak punya file tersebut: library-nya masih dimuat, atau rilisnya sudah keluar dari akun debrid kamu</td>
+<td>zurg tidak punya file itu sekarang: library-nya masih dimuat, atau rilisnya sudah keluar dari akun debrid Anda</td>
 </tr>
 <tr>
 <td>Tidak ada yang diputar dan log rex menampilkan <code translate="no" v-pre>PART ... upstream 401</code> atau <code translate="no" v-pre>403</code></td>
-<td>zurg ditolak saat login ke dirinya sendiri. Restart zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">langkah 4</doc-anchor-trigger>) agar zurg mengirim login yang terbaru ke rex</td>
+<td>zurg menolak login-nya sendiri. Mulai ulang zurg (<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">langkah 4</doc-anchor-trigger>) agar ia mengirim login terbaru ke rex</td>
 </tr>
 <tr>
-<td>Hanya beberapa file yang gagal dengan &quot;This server is not powerful enough to convert video&quot;, sering hanya di web browser</td>
-<td>Perangkat tidak bisa memutar file itu apa adanya. Coba aplikasi Plex di TV atau ponsel, atau atur <doc-anchor-trigger to="#converting-video-optional">Converting video</doc-anchor-trigger></td>
+<td>Hanya sebagian file yang gagal dengan &quot;This server is not powerful enough to convert video&quot;, sering hanya di browser web</td>
+<td>Perangkat tidak bisa memutar file itu apa adanya. Coba aplikasi Plex di TV atau ponsel, atau atur <doc-anchor-trigger to="#converting-video-optional">Mengonversi video</doc-anchor-trigger></td>
 </tr>
 <tr>
-<td>File Dolby Vision gagal dan log rex menampilkan <code translate="no" v-pre>DoVi (Profile 5) color space is not supported</code></td>
-<td>rex tidak punya FFmpeg, atau FFmpeg-nya bukan jellyfin-ffmpeg. Pasang jellyfin-ffmpeg seperti yang ditunjukkan di <doc-anchor-trigger to="#converting-video-optional">Converting video</doc-anchor-trigger>, dan biarkan <strong>Enable HDR tone mapping</strong> aktif (Settings, Transcoder)</td>
+<td>File Dolby Vision gagal dan log rex menyebutkan <code translate="no" v-pre>DoVi (Profile 5) color space is not supported</code></td>
+<td>rex tidak punya FFmpeg, atau FFmpeg-nya bukan jellyfin-ffmpeg. Pasang jellyfin-ffmpeg seperti yang ditunjukkan di <doc-anchor-trigger to="#converting-video-optional">Mengonversi video</doc-anchor-trigger>, dan biarkan <strong>Enable HDR tone mapping</strong> aktif (Settings, Transcoder)</td>
 </tr>
 <tr>
 <td>rex keluar dengan <code translate="no" v-pre>cannot bind ...:32400 (another rex or Plex on this port? ...)</code></td>
-<td>Program lain memakai port itu. Jika Plex Media Server ada di mesin ini, gunakan <code translate="no" v-pre>--port 32500</code> seperti yang dijelaskan di <doc-anchor-trigger to="#step-2-install-rex">langkah 2</doc-anchor-trigger>. Jika rex lain, misalnya yang kamu jalankan manual, hentikan rex itu</td>
+<td>Program lain memakai port tersebut. Plex Media Server di mesin ini: gunakan <code translate="no" v-pre>--port 32500</code> seperti yang disebutkan di <doc-anchor-trigger to="#step-2-install-rex">langkah 2</doc-anchor-trigger>. rex lain, misalnya yang Anda jalankan secara manual: hentikan yang itu</td>
 </tr>
 <tr>
-<td>Perangkat di rumah tidak bisa terhubung, dan baris <code translate="no" v-pre>heartbeat ... -&gt;</code> di log rex tidak menampilkan <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
-<td>rex mengumumkan alamat privat dari jaringan yang dilewatinya ke internet. Di balik VPN atau Tailscale exit node, itu bukan jaringan rumahmu. Akhiri perintah start rex (<doc-anchor-trigger to="#step-2-install-rex">langkah 2</doc-anchor-trigger>) dengan <code translate="no" v-pre>--announce-url http://192.168.1.20:32400</code>, lalu restart rex</td>
+<td>Perangkat di rumah tidak bisa terhubung, dan baris <code translate="no" v-pre>heartbeat ... -&gt;</code> rex tidak menampilkan <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
+<td>rex mengumumkan alamat privat dari jaringan yang ia gunakan untuk terhubung ke internet; di belakang VPN atau exit node Tailscale, itu bukan jaringan rumah Anda. Tambahkan <code translate="no" v-pre>--announce-url http://192.168.1.20:32400</code> di akhir perintah mulai rex (<doc-anchor-trigger to="#step-2-install-rex">langkah 2</doc-anchor-trigger>) dan mulai ulang rex</td>
 </tr>
 <tr>
 <td>Di rumah, app.plex.tv tidak menjangkau rex, dan alamat <code translate="no" v-pre>lan.</code> dari <doc-anchor-trigger to="#what-you-should-see">Yang seharusnya Anda lihat</doc-anchor-trigger> tidak merespons</td>
-<td>Beberapa router dan filter DNS memblokir nama publik yang mengarah ke alamat rumah (proteksi DNS rebind). Izinkan <code translate="no" v-pre>rex-direct.debridmediamanager.com</code> di sana, seperti pengguna Plex mengizinkan <code translate="no" v-pre>plex.direct</code></td>
+<td>Beberapa router dan filter DNS memblokir nama publik yang mengarah ke alamat rumah (perlindungan DNS rebind). Izinkan <code translate="no" v-pre>rex-direct.debridmediamanager.com</code> di sana, seperti pengguna Plex mengizinkan <code translate="no" v-pre>plex.direct</code></td>
 </tr>
 <tr>
-<td>Mesin lain tidak bisa menjangkau rex di Windows, walaupun aturan firewall dari langkah 2 sudah ada</td>
-<td>Jika kamu pernah klik <strong>Cancel</strong> saat Windows menanyakan apakah rex boleh diizinkan, Windows menyimpan aturan yang memblokirnya, dan aturan itu lebih kuat daripada aturan port. Hapus aturan itu di PowerShell sebagai administrator: <code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code> (jika rex ada di tempat lain, gunakan path-nya sendiri)</td>
+<td>Mesin lain tidak bisa menjangkau rex di Windows, meski aturan firewall dari langkah 2 sudah ada</td>
+<td>Jika Anda pernah mengklik <strong>Cancel</strong> ketika Windows menanyakan apakah rex boleh diizinkan, Windows menyimpan aturan yang memblokirnya, dan aturan itu didahulukan dibanding aturan port. Hapus dengan PowerShell sebagai administrator: <code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code> (jika rex ada di tempat lain, gunakan path-nya sendiri)</td>
 </tr>
 <tr>
-<td>rex tidak muncul di aplikasi Plex saat kamu di luar rumah</td>
-<td>Belum diklaim, atau perangkat tidak bisa menjangkau alamat HTTPS. Alamat khusus tailnet butuh Tailscale di perangkat itu, dan <doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct melalui IPv6</doc-anchor-trigger> butuh IPv6 di jaringan perangkat itu</td>
+<td>rex tidak muncul di aplikasi Plex saat Anda di luar rumah</td>
+<td>Belum diklaim, atau perangkat tidak bisa menjangkau alamat HTTPS (alamat khusus tailnet memerlukan Tailscale di perangkat itu; <doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct lewat IPv6</doc-anchor-trigger> memerlukan IPv6 di jaringan perangkat itu)</td>
 </tr>
 <tr>
 <td>Log menampilkan <code translate="no" v-pre>waiting for a claim</code></td>
@@ -1295,15 +1304,15 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 </tr>
 <tr>
 <td>rex keluar dengan <code translate="no" v-pre>argument --announce-url: '...' is not an http:// or https:// address</code></td>
-<td>Berikan <code translate="no" v-pre>--announce-url</code> hanya alamatnya, seperti <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>: tanpa kurung siku, tanda kutip, atau link di sekitarnya</td>
+<td>Berikan <code translate="no" v-pre>--announce-url</code> hanya alamatnya, seperti <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>: tanpa kurung siku, tanda kutip, atau tautan di sekelilingnya</td>
 </tr>
 <tr>
-<td>zurg berhenti saat kamu logout</td>
+<td>zurg berhenti saat Anda keluar dari sesi</td>
 <td>Di Linux, jalankan <code translate="no" v-pre>sudo loginctl enable-linger &quot;$USER&quot;</code> (langkah 1)</td>
 </tr>
 <tr>
-<td>zurg tidak mau start setelah kamu mengedit <code translate="no" v-pre>config.yml</code></td>
-<td>Key-nya sudah ada di file, dan zurg melaporkan <code translate="no" v-pre>mapping key &quot;...&quot; already defined</code>. Hapus salah satu dari dua key tersebut</td>
+<td>zurg tidak mau mulai setelah Anda mengedit <code translate="no" v-pre>config.yml</code></td>
+<td>Kuncinya sudah ada di file dan zurg melaporkan <code translate="no" v-pre>mapping key &quot;...&quot; already defined</code>: hapus salah satu dari keduanya</td>
 </tr>
 </tbody>
 </table>

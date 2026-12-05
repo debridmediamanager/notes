@@ -7,7 +7,7 @@ Jede Anleitung auf dieser Seite, nach Projekt sortiert.
 - [Wähle dein Setup](choose-your-setup.md): Übersichten zu den Wegen und wann du DMM, zurg, rex, Kodi, Stremio, Nuvio oder die Jellyfin/Emby-Plugins nutzt
 - [Was jedes Teil macht](glossary.md): eine Zeile zu jedem DMM-, zurg- und rex-Teil sowie zu den Begriffen in den Anleitungen
 - ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): was dieser grüne Bildschirm in Stremio bedeutet und was du dagegen tun kannst
-- [Dein Real-Debrid API-Token](real-debrid-api-token.md): wo du ihn bekommst, wo DMM und zurg ihn eintragen und was `bad_token` und die anderen Fehler bedeuten
+- [Dein Real-Debrid API-Token](real-debrid-api-token.md): wo du ihn bekommst, wo DMM und zurg ihn entgegennehmen und was `bad_token` und die anderen Fehler bedeuten
 - [Usenet für Einsteiger](usenet-for-beginners.md): Provider, Indexer und NZB, was du kaufen musst und wie zurg und DMM zusammenpassen
 - [Eine Real-Debrid-Bibliothek in Plex](real-debrid-plex.md): zurgs `movies`- und `shows`-Ordner im Plex Media Server, pro System, und die üblichen Probleme
 - [Hilfe bekommen](remote-help.md) bei zurg und rex: wo du fragen kannst, was du angeben solltest, und Fernhilfe für Sponsoren

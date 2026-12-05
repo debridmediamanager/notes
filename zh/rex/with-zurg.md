@@ -794,25 +794,37 @@ cd ~/rex && docker compose down
 
 ## 出现问题时 {#when-something-is-wrong}
 
-| 你看到的 | 该怎么做 |
+**在 Discord 求助。** 请在那里发送支持代码，而不是 rex 的日志：支持帖子是公开的，日志里可能有令牌。`rex support` 会把 rex 的日志以及从 rex 所在机器看到的 zurg 状态发送到 DMM 的支持服务器，其中令牌和密码都会被隐藏，然后输出代码。只有 DMM 的支持人员能打开它，并且 7 天后会被删除。它已包含在 2026-12-06 起的 rex nightly 版本中，以及 0.6.0 之后的第一个正式版本中。旧版 rex 会回复它不认识这个命令：请先更新 rex。
+
+```bash
+cd ~/rex && ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2>&1 | docker exec -i rex /rex/rex support --log - # Docker
+```
+
+```powershell
+cd $HOME\rex; .\rex.exe support
+```
+
+| 你看到的 | 怎么做 |
 |---|---|
-| `/rex/sources` 一直是 `{"size":0}` | zurg 版本过旧、`rex_url` 填错了，或者 zurg 的库还在加载。按 [步骤 1](#step-1-install-zurg) 更新 zurg，并查看 zurg 日志末尾（[步骤 4](#step-4-connect-zurg-to-rex)） |
-| rex 日志显示 `held ... no media_info yet`，库一直是空的 | zurg 还没有读取文件。等它的库加载完成；如果 zurg 日志里出现 `segmentation fault`，请按 [步骤 1](#step-1-install-zurg) 更新并重启它 |
-| 标题显示文件名，没有海报 | rex 没有加入 Plex 账号：请完成 [步骤 3](#step-3-add-it-to-a-plex-account)。如果你是在 zurg 发送内容之后才认领的，认领成功后它们会自动显示正确的名称 |
-| 电影标题是文件名，或者某一集被放进了以其发布名命名的剧集里 | zurg 无法识别它。没有 `dmm_api_key` 时，是标题搜索没有找到这个名字；设置了 key 的话，DMM 还没有完成匹配，zurg 会在一天后再次询问。zurg 的控制面板会告诉你是哪种情况：该发布的页面在 **Torrent Manager** 中有一行 **Placement**（显示 **Unplaced** 或 **Not asked yet**），还有 **Place again** 按钮；未匹配的发布也可以在那里填入 IMDb id。手动修复请使用 **Fix Match** |
-| 标题被放进了错误的剧集，或者匹配到了错误的电影 | DMM 匹配错了。设置了 `dmm_api_key` 后，zurg 每周会重新向 DMM 询问一次，等 DMM 学到更多信息后就能修正。在那之前，以及没有 key 的情况下，请在 Plex 应用中使用 **Fix Match**，并以拥有 rex 的新账号登录；rex 会拒绝共享账号的这类操作（403）。 |
-| 每台设备上的所有标题都失败，常见提示为 "This server is not powerful enough to convert video"，并且你按下播放后 rex 日志立即显示 `upstream failed` 或 `502`（如果已设置 FFmpeg，则显示 `TRANSCODE ... exited`，并伴有连接被拒绝或超时） | rex 无法连接到 zurg 提供给它的地址，FFmpeg 解决不了这个问题。`curl -s http://192.168.1.20:32400/rex/sources` 会把这个地址显示为 zurg 的 `url`。在运行 rex 的机器上对它执行 `curl -I`：任何 HTTP 响应（包括 `401`）都说明没问题；如果显示 `Failed to connect`，则表示 rex 在那里无法连接到 zurg。`172.` 开头的地址是容器内部地址。若 zurg 运行在 Windows 或 macOS 的 Docker Desktop 中：请删除它，并按 [步骤 1](#step-1-install-zurg) 重新安装 zurg。若 zurg 运行在 Linux 的 Docker 中而 rex 在另一台机器上：按 [D4](#d4-connect-zurg-to-rex) 为它的容器设置 `network_mode: host`。较新的版本会直接给出提示：rex 日志显示 `SOURCES zurg: cannot reach ... from this machine`，zurg 日志显示 `rex feed: rex cannot reach zurg at ...` |
-| rex 日志显示 `upstream failed: no source ... configured` | rex 没有收到 zurg 的注册。重启 zurg（[步骤 4](#step-4-connect-zurg-to-rex)），让它重新注册 |
-| rex 日志显示 `part ... is unavailable upstream` | zurg 当前没有这个文件：它可能还在加载库，或者该发布已经从你的 debrid 账号中移除 |
-| 无法播放，rex 日志显示 `PART ... upstream 401` 或 `403` | zurg 拒绝了它自己的登录。重启 zurg（[步骤 4](#step-4-connect-zurg-to-rex)），让它把当前的登录信息发送给 rex |
-| 只有部分文件失败，提示 "This server is not powerful enough to convert video"，通常只在网页浏览器中出现 | 设备无法直接播放该文件。可以试试电视或手机上的 Plex 应用，或者设置 [视频转码（可选）](#converting-video-optional) |
-| 杜比视界（Dolby Vision）文件失败，rex 日志显示 `DoVi (Profile 5) color space is not supported` | rex 没有安装 FFmpeg，或者安装的不是 jellyfin-ffmpeg。请按 [视频转码（可选）](#converting-video-optional) 中的说明安装 jellyfin-ffmpeg，并确保（在 Settings, Transcoder 中）**Enable HDR tone mapping** 处于开启状态 |
-| rex 退出，提示 `cannot bind ...:32400 (another rex or Plex on this port? ...)` | 端口被其他程序占用了。如果是这台机器上的 Plex Media Server：按 [步骤 2](#step-2-install-rex) 的说明使用 `--port 32500`。如果是另一个 rex（比如你手动启动的）：停止那个 rex |
-| 家里的设备无法连接，rex 的 `heartbeat ... ->` 行中没有 `http://192.168.1.20:32400` | rex 会宣告它访问互联网所经过的网络的内网地址；在 VPN 或 Tailscale 出口节点后面时，那并不是你的家庭网络。请在 rex 的启动命令末尾（[步骤 2](#step-2-install-rex)）加上 `--announce-url http://192.168.1.20:32400`，然后重启 rex |
-| 在家里，app.plex.tv 连不上 rex，而 [你应该看到的内容](#what-you-should-see) 中的 `lan.` 地址也无法响应 | 一些路由器和 DNS 过滤器会屏蔽指向家庭地址的公网域名（DNS 重绑定保护，DNS rebind protection）。请在其中允许 `rex-direct.debridmediamanager.com`，就像 Plex 用户需要允许 `plex.direct` 一样 |
-| 在 Windows 上其他机器无法连接 rex，尽管步骤 2 的防火墙规则已经存在 | 如果你曾在 Windows 询问是否允许 rex 时点击了 **Cancel**，Windows 会保存一条阻止规则，它会优先于端口规则生效。请以管理员身份在 PowerShell 中删除它：<code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（如果 rex 放在其他位置，请使用它自己的路径） |
-| 离开家后，Plex 应用中找不到 rex | 尚未认领，或者该设备无法访问 HTTPS 地址（仅 tailnet 可用的地址需要该设备上运行 Tailscale；[rex-direct over IPv6](#rex-direct-over-ipv6) 需要该设备所在的网络支持 IPv6） |
-| 日志显示 `waiting for a claim` | 请完成 [步骤 3](#step-3-add-it-to-a-plex-account) |
-| rex 退出，提示 `argument --announce-url: '...' is not an http:// or https:// address` | `--announce-url` 只填地址本身，例如 `https://myhost.tailnet.ts.net:443`：不要加方括号、引号或链接格式 |
-| 你注销后 zurg 停止运行 | 在 Linux 上运行 `sudo loginctl enable-linger "$USER"`（步骤 1） |
-| 编辑 `config.yml` 后 zurg 无法启动 | 文件中已经存在这个 key，zurg 报 `mapping key "..." already defined`：删除其中一个 |
+| `/rex/sources` 一直是 `{"size":0}` | zurg 版本过旧、`rex_url` 填错，或者 zurg 的库还在加载。按 [第 1 步](#step-1-install-zurg) 更新 zurg，并查看 zurg 日志的末尾（[第 4 步](#step-4-connect-zurg-to-rex)） |
+| rex 的日志显示 `held ... no media_info yet`，库一直是空的 | zurg 还没读取文件。等它的库加载完成；如果 zurg 日志出现 `segmentation fault`，按 [第 1 步](#step-1-install-zurg) 更新并重启它 |
+| 标题显示文件名，没有海报 | rex 没有绑定 Plex 账号：请做 [第 3 步](#step-3-add-it-to-a-plex-account)。如果是在 zurg 发送之后才认领的，认领生效后它们会自动显示正确的名称 |
+| 电影标题显示为文件名，或者剧集出现在以发布名命名的剧集里 | zurg 无法识别它。没有 `dmm_api_key` 时，是标题搜索没有找到对应的名称；有 key 的话，DMM 还没有识别它，zurg 会在一天后再次询问。zurg 的面板会显示具体情况：在 **Torrent Manager** 中该发布的页面有一行 **Placement**（**Unplaced**、**Not asked yet**）和 **Place again**，未识别的发布还可以在那里填入 IMDb id。**Fix Match** 可以手动修正 |
+| 标题放在了错误的剧集里，或者匹配到了错误的电影 | DMM 识别有误。设置了 `dmm_api_key` 后，zurg 每周会再次询问 DMM，等 DMM 学到正确的结果后就会修正。在此之前（没有 key 时则始终如此），请在 Plex 应用中使用 **Fix Match**，并以拥有 rex 的那个新账号登录；rex 会拒绝被共享账号执行此操作（403） |
+| 所有设备上的所有标题都失败，通常显示 "This server is not powerful enough to convert video"，并且你按下播放后 rex 的日志立即显示 `upstream failed` 或 `502`（设置了 FFmpeg 时，显示 `TRANSCODE ... exited`，连接被拒绝或超时） | rex 连不上 zurg 给它的地址，FFmpeg 解决不了这个问题。`curl -s http://192.168.1.20:32400/rex/sources` 会把该地址显示为 zurg 的 `url`。在 rex 所在的机器上对该地址运行 `curl -I`：任何 HTTP 回应（包括 `401`）都表示正常；`Failed to connect` 则表示 rex 在那里连不上 zurg。`172.` 开头的地址是容器的地址。如果 zurg 运行在 Windows 或 macOS 的 Docker Desktop 中：删除它，并按 [第 1 步](#step-1-install-zurg) 安装 zurg。如果 zurg 运行在 Linux 的 Docker 中，而 rex 在另一台机器上：按 [D4](#d4-connect-zurg-to-rex) 给它的容器设置 `network_mode: host`。较新的版本会直接说明：rex 的日志显示 `SOURCES zurg: cannot reach ... from this machine`，zurg 的日志显示 `rex feed: rex cannot reach zurg at ...` |
+| rex 的日志显示 `upstream failed: no source ... configured` | rex 没有收到 zurg 的注册。重启 zurg（[第 4 步](#step-4-connect-zurg-to-rex)），让它重新注册 |
+| rex 的日志显示 `part ... is unavailable upstream` | zurg 现在没有这个文件：它还在加载库，或者该发布已经离开你的 debrid 账号 |
+| 什么都播放不了，rex 的日志显示 `PART ... upstream 401` 或 `403` | zurg 自己的登录被拒绝了。重启 zurg（[第 4 步](#step-4-connect-zurg-to-rex)），让它把当前的登录信息发给 rex |
+| 只有部分文件失败，显示 "This server is not powerful enough to convert video"，通常只在网页浏览器里出现 | 设备无法直接播放该文件。试试电视或手机上的 Plex 应用，或者设置 [视频转码](#converting-video-optional) |
+| 杜比视界（Dolby Vision）文件失败，rex 的日志显示 `DoVi (Profile 5) color space is not supported` | rex 没有安装 FFmpeg，或者装的不是 jellyfin-ffmpeg。请按 [视频转码](#converting-video-optional) 中的说明安装 jellyfin-ffmpeg，并保持 **Enable HDR tone mapping** 开启（Settings，Transcoder） |
+| rex 退出，显示 `cannot bind ...:32400 (another rex or Plex on this port? ...)` | 有其他程序占用了这个端口。如果这台机器上运行着 Plex Media Server：按 [第 2 步](#step-2-install-rex) 的说明使用 `--port 32500`。如果是另一个 rex（比如你手动启动的）：停止那个 rex |
+| 家里的设备无法连接，rex 的 `heartbeat ... ->` 那一行里没有 `http://192.168.1.20:32400` | rex 会公布它访问互联网所用网络的内网地址；如果你在 VPN 或 Tailscale exit node 后面，那就不是你的家庭网络。请在 rex 的启动命令（[第 2 步](#step-2-install-rex)）末尾加上 `--announce-url http://192.168.1.20:32400`，然后重启 rex |
+| 在家里，app.plex.tv 连不上 rex，并且 [你应该看到什么](#what-you-should-see) 中的 `lan.` 地址也没有响应 | 一些路由器和 DNS 过滤器会屏蔽指向家庭地址的公共域名（DNS rebind 保护）。请在那里允许 `rex-direct.debridmediamanager.com`，就像 Plex 用户需要允许 `plex.direct` 一样 |
+| Windows 上其他机器无法访问 rex，尽管第 2 步的防火墙规则已经存在 | 如果你曾在 Windows 询问是否允许 rex 时点了 **Cancel**，Windows 会保存一条阻止 rex 的规则，它的优先级高于端口规则。请以管理员身份在 PowerShell 中删除它：<code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（如果 rex 放在别处，请换成它的路径） |
+| 离开家后，rex 没有出现在 Plex 应用中 | 尚未认领，或者该设备无法访问 HTTPS 地址（仅 tailnet 可用的地址需要该设备上装有 Tailscale；[rex-direct over IPv6](#rex-direct-over-ipv6) 需要该设备所在的网络支持 IPv6） |
+| 日志显示 `waiting for a claim` | 做 [第 3 步](#step-3-add-it-to-a-plex-account) |
+| rex 退出，显示 `argument --announce-url: '...' is not an http:// or https:// address` | `--announce-url` 只填地址本身，例如 `https://myhost.tailnet.ts.net:443`：不要在外面加方括号、引号或链接 |
+| 你注销后 zurg 停止运行 | 在 Linux 上运行 `sudo loginctl enable-linger "$USER"`（第 1 步） |
+| 编辑 `config.yml` 后 zurg 无法启动 | 该键在文件中已经存在，zurg 报 `mapping key "..." already defined`：删除其中一个 |

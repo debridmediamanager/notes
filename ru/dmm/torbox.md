@@ -39,7 +39,7 @@ DMM работает с платным тарифом TorBox: Essential, Standar
 
 - **TB Add** открывает **Add to your TB library**. Вставьте magnet-ссылки, загрузите файлы `.torrent` или вставьте прямые ссылки на скачивание, которые TorBox загрузит как веб-загрузки.
 - **Backup** сохраняет ваш список в файл. **TB Restore** добавляет сохранённый список обратно.
-- Всё остальное работает так же, как у любого сервиса: см. [your library](index.md#your-library).
+- Всё остальное работает так же, как у любого сервиса: см. [ваша библиотека](index.md#your-library).
 
 Загрузки Usenet, которые вы отправили в TorBox, не отображаются в библиотеке DMM. Найти их можно на сайте TorBox, в строке **DMM TB Library** в DMM Cast в Stremio или через [TorBox hosted Usenet](../zurg/providers/torbox-nzb.md) в zurg.
 

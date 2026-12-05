@@ -144,9 +144,9 @@ Easynews **Watch** dan **Cast** memutar file HTTP-nya, dan **Download NZB** meny
 
 ### Bagaimana dengan tautan HTTP? {#what-about-http-links}
 
-Dialog **Add** di TorBox milik DMM menerima tautan HTTP(S) langsung sebagai web download. zurg menampilkannya di `__downloads__`. Item di sana tidak otomatis menjadi item library rex yang sudah teridentifikasi. Unrestricted downloads dari Real-Debrid juga bisa muncul di sana. TorBox Cast di DMM mencakup web dan Usenet download yang sudah selesai, serta torrent. Halaman web mungkin tetap butuh integrasi lain karena login, URL yang kedaluwarsa, DRM, atau player sendiri.
+Dialog **Add** di TorBox milik DMM menerima tautan HTTP(S) langsung sebagai web download. zurg menampilkannya di `__downloads__`. Item di sana tidak otomatis menjadi item library rex yang sudah teridentifikasi. Unrestricted downloads dari Real-Debrid juga bisa muncul di sana. TorBox Cast di DMM mencakup web dan Usenet download yang sudah selesai, serta torrent. Halaman web mungkin tetap butuh integrasi lain karena login, URL yang kedaluwarsa, DRM, atau pemutarnya sendiri.
 
-**rex mendukung media HTTP(S) yang bisa di-stream lewat feed API-nya.** [Source atau addon](../rex/any-source.md) mengirim alamat media dan metadatanya. Setelah itu rex membuatnya tersedia di aplikasi Plex. File server dan feed producer boleh terpisah. Tidak perlu akun zurg atau debrid. [rex-stremio](../rex/stremio.md) melakukan ini untuk addon Stremio yang kompatibel. Raw magnet dan stream khusus torrent tidak bisa dipakai. HLS butuh setup FFmpeg di rex. rex memakai identitas yang diberikan oleh source-nya.
+**rex mendukung media HTTP(S) yang bisa di-stream lewat feed API-nya.** [Source atau addon](../rex/any-source.md) mengirim alamat media dan metadatanya. Setelah itu rex membuatnya tersedia di aplikasi Plex. File server dan feed producer boleh terpisah. Tidak perlu akun zurg atau debrid. [rex-stremio](../rex/stremio.md) melakukan ini untuk addon Stremio yang kompatibel. Magnet mentah dan stream khusus torrent tidak bisa dipakai. HLS butuh setup FFmpeg di rex. rex memakai identitas yang diberikan oleh source-nya.
 
 ## Tentukan cara judul ditambahkan {#decide-how-titles-get-added}
 

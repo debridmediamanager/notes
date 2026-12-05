@@ -110,7 +110,7 @@ flowchart LR
 | 直接的 HTTP(S) 下载链接 | 兼容的播放器/HTTP 来源，或支持该下载的提供商 | 能访问实际媒体 URL；如果要在那里导入或解除限制，需要合适的提供商账户 | 你已经有文件 URL，而不是种子/NZB |
 | 磁盘或 NAS 上的文件 | 你的文件/媒体服务器 | 本地存储，以及能访问它的播放器 | 离线拥有、家庭视频，或保留现有收藏 |
 
-zurg 支持 **Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud 和 Debrid-Link**。你可以在同一个库中组合多个账户。缓存配额和文件可用性仍然各不相同。显示“已缓存”标记只是一种迹象，并不保证能播放。参见 [providers](../zurg/providers/index.md)。
+zurg 支持 **Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud 和 Debrid-Link**。你可以在同一个库中组合多个账户。缓存配额和文件可用性仍然各不相同。显示“已缓存”标记只是一种迹象，并不保证能播放。参见 [提供商](../zurg/providers/index.md)。
 
 ### “无需 Usenet 账号的 Usenet”：走哪条路线？ {#usenet-without-a-usenet-account-which-route}
 
@@ -154,7 +154,7 @@ DMM 的 TorBox **Add** 对话框可以把直接的 HTTP(S) 链接当作网页下
 
 | 你如何选择影片 | 路径 | 为什么用它？ |
 |---|---|---|
-| 精确选择某个发布版本 | DMM 搜索/库 → 提供商；或一个 NZB → 你所选的 NZB 后端 | 由你自己掌控版本、大小和发布组 |
+| 精确选择某个发布版本 | DMM 搜索/库 → 提供商；或一个 NZB → 你所选的 NZB 后端 | 由你自己掌控版本、大小和发布版本 |
 | 点击 Want，或订阅 Trakt/MDBList 列表 | [DMM Wanted](../zurg/guides/dmm-wanted.md) → zurg 获取 | 无需运行 Sonarr/Radarr 即可自动获取电影和新剧集；需要赞助。 |
 | 家人通过 Seerr/Overseerr/Jellyseerr 提出请求 | [通过 DMM 使用 Seerr](../dmm/seerr.md) → Wanted → zurg | 无需 arr 服务器即可使用熟悉的请求界面；需要赞助。Seerr 需要连接到 Plex、Jellyfin 或 Emby 服务器才能设置。 |
 | 已经有 Plex 观看列表或请求系统 | [zurg 获取](../zurg/guides/acquisition.md) | 保留现有的请求来源；配置其搜索和提供商目标。 |
@@ -176,7 +176,7 @@ DMM 的 TorBox **Add** 对话框可以把直接的 HTTP(S) 链接当作网页下
 | 在外面能用吗？ | 托管的插件可以避免暴露你自己的服务器。自托管服务需要一个可以安全访问的地址；仅有局域网地址在外面是无法使用的。参见 [rex 远程访问](../rex/any-source.md#use-it-outside-your-home-optional) 和 [Stremio HTTPS 指南](../zurg/guides/stremio.md#installing-it-on-another-device)。 |
 | 家人能同时使用吗？ | 请检查你供应商的 IP/并发规则，以及服务器的共享方式。Real-Debrid 的使用必须保持在同一个公网 IP 上；即使是由中央库提供的直链，如果发给不同住户，也可能违反这一规则。在没有弄清下载来源之前，不要启用重定向。 |
 | 我要为什么付费？ | 请把供应商订阅、索引器访问、DMM 赞助、托管服务，以及播放器/服务器的购买分开看待。DMM 的基础网站以及个人使用的 rex 是免费的；[rex 安卓版](../rex/android.md) 也是免费的。zurg+rex 会把你的 debrid 和 Usenet 库同时接入 Android 上的 rex，它只面向赞助者。当前的 zurg 每日构建版和 DMM 的插件分发是赞助者权益；Wanted 以及 DMM 的索引器 API 也需要赞助。rex-stremio 不需要赞助。[赞助能带来什么](sponsorship.md) 列出了所有权益以及在哪里设置。 |
-| 目录里有条目就一定能播放吗？ | 不能。插件目录只描述影片名称；云端文件可能过期；种子可能没有来源；Usenet 文章可能缺失。请选择你能接受其失败和等待方式的路线。 |
+| 目录里有条目就一定能播放吗？ | 不能。插件目录描述的是影片；云端文件可能过期；种子可能没有来源；Usenet 文章可能缺失。请选择你能接受其失败和等待方式的路线。 |
 
 兼容的服务器客户端也可以是第三方应用。[Infuse 可以连接 Plex、Emby 和 Jellyfin](https://support.firecore.com/hc/en-us/articles/360006462093-Streaming-from-Plex-Emby-and-Jellyfin)。你可能不需要单独挂载 zurg。请同时检查插件和客户端。
 
@@ -184,14 +184,14 @@ Infuse 支持 [WebDAV 和其他网络共享](https://support.firecore.com/hc/en-
 
 还有一个[旧版免费 zurg 发行版](https://github.com/debridmediamanager/zurg-public/releases)。它只支持 Real-Debrid，并使用不同的配置格式。这里介绍的多供应商 Usenet 和 Android 路线使用的是赞助者每日构建版。
 
-**rex 有它自己的兼容性边界。** 它是一个独立的 Plex 应用服务器，不是 Plex Media Server，也不是 Plex 插件。关于经过测试的设备、远程转码使用以及全新账号的建议，请查看其 [FAQ](../rex/faq.md)。传统的 Plex 服务器可以与 rex 并行运行。
+**rex 有它自己的兼容性边界。** 它是一个独立的 Plex 应用服务器，不是 Plex Media Server，也不是 Plex 插件。关于经过测试的设备、转码、远程使用以及全新账号的建议，请查看其 [FAQ](../rex/faq.md)。传统的 Plex 服务器可以与 rex 并行运行。
 
 ## 可能改变路线的需求 {#needs-that-can-change-the-route}
 
 | 我还需要… | 该选择或检查什么 |
 |---|---|
 | 本地文件和云端影片一起用 | 保留你现有的 Plex/Jellyfin/Emby 服务器，再添加挂载或对应的插件。rex 可以合并多个 feed 来源，包括用于本地文件的 HTTP 来源，但这些文件仍然需要它们自己的元数据。 |
-| 自动字幕文件 | 播放器自带的或视频内嵌的字幕可能就够用了。如果用 arr 工作流，[Bazarr 配合 zurg](../zurg/guides/subtitles.md) 会把本地字幕文件写在虚拟视频旁边；这些旁挂字幕不会出现在 DMM Cast、Kodi 插件、DMM Watch 或 zurg 的 Stremio 插件里；但它们能通过 WebDAV 来源被 Kodi 读取。rex 也有不需要 Bazarr 的 Search Subtitles 功能。 |
+| 自动字幕文件 | 播放器自带的或视频内嵌的字幕可能就够用了。如果用 arr 工作流，[Bazarr 配合 zurg](../zurg/guides/subtitles.md) 会把本地字幕文件写在虚拟视频旁边；这些旁挂字幕不会出现在 DMM Cast、Kodi 插件、DMM Watch 或 zurg 的 Stremio 插件里；但它们能通过 zurg 的 WebDAV 来源被 Kodi 读取。rex 也有不需要 Bazarr 的 Search Subtitles 功能。 |
 | 换服务器时保留观看记录 | 切换前先阅读 [从 Plex 迁移](../rex/from-plex.md) 和 [导入观看状态](../rex/import-watched.md)；更换来源并不会自动迁移每个应用的观看记录。 |
 | 与拥有自己账号的人分享选择 | DMM hashlist 可以分享资源选择，让别人添加到他们自己的账号里。它们不会传输你的凭据，也不会托管播放。分享服务器是另一种方式，要遵守其分享和服务商的规则。 |
 | 带宽有限的 VPS 或远程主机 | 检查该路由是代理还是重定向播放。[rex 直接下载设置](../rex/direct-download.md)说明了相关选项；重定向会改变下载器的公网 IP，还可能暴露服务商的 URL。 |

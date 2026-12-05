@@ -794,25 +794,37 @@ DMM [Discord](https://discord.com/invite/7u4YjMThXP) の **rex-support** フォ�
 
 ## 問題が起きたとき {#when-something-is-wrong}
 
-| 見えるもの | やること |
+**Discord で助けを求めるとき。** rex のログそのものではなく、サポートコードを投稿してください。サポートのスレッドは公開されていて、ログにはトークンが含まれることがあるためです。`rex support` は、rex のログと、rex のマシンから見た zurg の様子を DMM のサポートサーバーに送り、コードを表示します。その際、トークンとパスワードは隠されます。このコードを開けるのは DMM のサポートスタッフだけで、7 日後に削除されます。2026-12-06 以降の rex nightly と、0.6.0 の次のリリースに含まれています。古い rex は、このコマンドを知らないと答えます。まず rex を更新してください。
+
+```bash
+cd ~/rex && ./rex support                                          # macOS
+journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
+docker logs rex 2>&1 | docker exec -i rex /rex/rex support --log - # Docker
+```
+
+```powershell
+cd $HOME\rex; .\rex.exe support
+```
+
+| 表示される内容 | 対処法 |
 |---|---|
-| `/rex/sources` が `{"size":0}` のまま | zurg が古いか、`rex_url` が間違っているか、zurg のライブラリがまだ読み込み中です。[ステップ 1](#step-1-install-zurg) のとおり zurg を更新し、zurg のログの末尾を確認してください（[ステップ 4](#step-4-connect-zurg-to-rex)）。 |
-| rex のログに `held ... no media_info yet` と出て、ライブラリが空のまま | zurg がまだファイルを読んでいません。zurg のライブラリの読み込みが終わるまで待ってください。zurg のログに `segmentation fault` と出る場合は、[ステップ 1](#step-1-install-zurg) のとおり zurg を更新して再起動してください。 |
-| タイトルがファイル名で表示され、ポスターが出ない | rex が Plex アカウントに追加されていません。[ステップ 3](#step-3-add-it-to-a-plex-account) を行ってください。zurg が項目を送った後に claim した場合は、claim が完了すると自動で正しい名前になります。 |
-| 映画がファイル名のタイトルになる、またはエピソードがリリース名のついた番組に入ってしまう | zurg が配置できませんでした。`dmm_api_key` がない場合は、タイトル検索で見つからなかった名前です。ある場合は、DMM がまだ配置していないため、zurg が 1 日後に再度問い合わせます。zurg のダッシュボードで理由が分かります。**Torrent Manager** のそのリリースのページにある **Placement** の行（**Unplaced**、**Not asked yet**）と **Place again** を確認してください。配置されていないリリースには、そこで IMDb id を設定することもできます。手動で直すには **Fix Match** を使います。 |
-| タイトルが違う番組や映画に紐づいている | DMM が誤って配置しました。`dmm_api_key` を設定していれば、zurg は 1 週間ごとに DMM へ再度問い合わせます。DMM が学習すれば直ります。それまで、また鍵がない場合は常に、rex を所有している新しいアカウントでサインインした Plex アプリで **Fix Match** を使ってください。rex は共有先のアカウントからの操作を拒否します（403）。 |
-| すべてのタイトルがすべてのデバイスで失敗する。多くの場合「This server is not powerful enough to convert video」と表示され、Play を押した直後に rex のログに `upstream failed` または `502` が出る（FFmpeg を設定している場合は、接続拒否またはタイムアウトの `TRANSCODE ... exited`） | rex が、zurg が渡したアドレスで zurg に接続できません。FFmpeg ではこれは直りません。`curl -s http://192.168.1.20:32400/rex/sources` を実行すると、そのアドレスが zurg の `url` として表示されます。rex のマシンで `curl -I` を実行してください。`401` を含め、HTTP の応答が返れば問題ありません。`Failed to connect` と表示される場合、rex はそこで zurg に接続できません。`172.` で始まるアドレスはコンテナのものです。Windows または macOS の Docker Desktop で zurg を動かしている場合は、それを削除して、[ステップ 1](#step-1-install-zurg) のとおり zurg をインストールし直してください。rex を別のマシンで動かしている Linux の Docker で zurg を動かしている場合は、[D4](#d4-connect-zurg-to-rex) のとおりコンテナに `network_mode: host` を設定してください。新しいビルドでは、そのものずばり表示されます。rex のログに `SOURCES zurg: cannot reach ... from this machine`、zurg のログに `rex feed: rex cannot reach zurg at ...` と出ます。 |
-| rex のログに `upstream failed: no source ... configured` と出る | rex は zurg からの登録を受けていません。zurg を再起動（[ステップ 4](#step-4-connect-zurg-to-rex)）して、再び登録させてください。 |
-| rex のログに `part ... is unavailable upstream` と出る | zurg にそのファイルがありません。ライブラリをまだ読み込み中か、そのリリースが debrid アカウントから消えています。 |
-| 何も再生されず、rex のログに `PART ... upstream 401` または `403` と出る | zurg が自分のログインを拒否されました。zurg を再起動（[ステップ 4](#step-4-connect-zurg-to-rex)）して、現在のログインを rex に送り直させてください。 |
-| 一部のファイルだけ「This server is not powerful enough to convert video」で失敗する。多くは Web ブラウザでだけ起こる | デバイスはそのままではファイルを再生できません。テレビやスマートフォンの Plex アプリを試すか、[動画の変換](#converting-video-optional)を設定してください。 |
-| Dolby Vision のファイルが失敗し、rex のログに `DoVi (Profile 5) color space is not supported` と出る | rex に FFmpeg がないか、jellyfin-ffmpeg ではない FFmpeg が入っています。[動画の変換](#converting-video-optional)に示されているとおり jellyfin-ffmpeg をインストールし、設定（Transcoder）の **Enable HDR tone mapping** をオンのままにしてください。 |
-| rex が `cannot bind ...:32400 (another rex or Plex on this port? ...)` で終了する | 別のプログラムがポートを使用しています。このマシンで Plex Media Server が動いている場合は、[ステップ 2](#step-2-install-rex) のとおり `--port 32500` を使ってください。別の rex（手動で起動したものなど）の場合は、そちらを停止してください。 |
-| 家の中のデバイスが接続できず、rex の `heartbeat ... ->` の行に `http://192.168.1.20:32400` が表示されない | rex は、インターネットに接続しているネットワークのプライベートアドレスを通知します。VPN や Tailscale の出口ノードの背後では、それがご自宅のネットワークではありません。[ステップ 2](#step-2-install-rex) の起動コマンドの末尾に `--announce-url http://192.168.1.20:32400` を付けて、rex を再起動してください。 |
-| 自宅で app.plex.tv から rex に届かず、[見える内容](#what-you-should-see) の `lan.` アドレスにも応答がない | 一部のルーターや DNS フィルターは、家庭内のアドレスを指す公開名をブロックします（DNS rebind protection）。Plex のユーザーが `plex.direct` を許可するように、そこで `rex-direct.debridmediamanager.com` を許可してください。 |
-| 別のマシンから Windows 上の rex に接続できない（ステップ 2 のファイアウォールルールはある） | Windows に rex の許可を求められたときに **Cancel** を押したことがあると、Windows は rex をブロックするルールを保存します。そのルールがポートのルールより優先されます。管理者として PowerShell で次を実行して削除してください：<code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（rex を別の場所に置いている場合は、その場所のパスを使ってください）。 |
-| 外出先の Plex アプリに rex が表示されない | Claim されていないか、デバイスが HTTPS アドレスに接続できません（tailnet のみのアドレスには、そのデバイスに Tailscale が必要です。[IPv6 経由の rex-direct](#rex-direct-over-ipv6) は、そのデバイスのネットワークに IPv6 が必要です）。 |
-| ログに `waiting for a claim` と出る | [ステップ 3](#step-3-add-it-to-a-plex-account) を行ってください。 |
-| rex が `argument --announce-url: '...' is not an http:// or https:// address` で終了する | `--announce-url` には、アドレスだけを渡してください（例：`https://myhost.tailnet.ts.net:443`）。前後に角かっこ、引用符、リンクを付けないでください。 |
-| ログアウトすると zurg が止まる | Linux では、`sudo loginctl enable-linger "$USER"` を実行してください（ステップ 1）。 |
-| `config.yml` を編集した後、zurg が起動しない | キーがすでにファイルにあり、zurg が `mapping key "..." already defined` と報告しています。どちらか一方を削除してください。 |
+| `/rex/sources` が `{"size":0}` のまま | zurg が古いか、`rex_url` が間違っているか、zurg のライブラリがまだ読み込み中です。[step 1](#step-1-install-zurg) のとおり zurg を更新し、zurg のログの末尾を確認してください（[step 4](#step-4-connect-zurg-to-rex)） |
+| rex のログに `held ... no media_info yet` と出て、ライブラリが空のまま | zurg がまだファイルを読んでいません。ライブラリの読み込みが終わるまで待ってください。zurg のログに `segmentation fault` と出る場合は、[step 1](#step-1-install-zurg) のとおり更新して再起動してください |
+| タイトルがファイル名のままで、ポスターが出ない | rex がどの Plex アカウントにも紐付いていません。[step 3](#step-3-add-it-to-a-plex-account) を行ってください。zurg がタイトルを送った後に claim した場合は、claim が完了すると自動で正しい名前になります |
+| 映画がファイル名のままのタイトルになっている、またはエピソードがリリース名のついたシリーズに入っている | zurg が正しく振り分けられませんでした。`dmm_api_key` がない場合は、タイトル検索で見つからなかったという意味です。ある場合は、DMM がまだ振り分けていないということで、zurg は 1 日後にもう一度問い合わせます。zurg のダッシュボードで、どちらかが分かります。**Torrent Manager** のそのリリースのページに **Placement** の行があり（**Unplaced**、**Not asked yet**）、**Place again** があります。振り分けられていないリリースには、そこで IMDb の id を指定できます。手動で直すには **Fix Match** を使います |
+| タイトルが別のシリーズに入っている、または別の映画に紐付いている | DMM が誤って振り分けています。`dmm_api_key` を設定していると、zurg は週に 1 回 DMM に再度問い合わせます。DMM が正しく学習した後には役立ちます。それまでと、キーがない場合は常に、rex を所有する新しいアカウントでサインインした Plex アプリから **Fix Match** を使ってください。rex は共有先のアカウントからの操作を拒否します（403） |
+| すべてのデバイスですべてのタイトルが失敗し、「This server is not powerful enough to convert video」と出ることが多い。再生を押した直後に rex のログに `upstream failed` または `502` が出る（FFmpeg を設定している場合は、接続拒否またはタイムアウトによる `TRANSCODE ... exited`） | rex が zurg の指定したアドレスに到達できません。FFmpeg では直りません。`curl -s http://192.168.1.20:32400/rex/sources` を実行すると、zurg の `url` としてそのアドレスが表示されます。rex のマシンで、そのアドレスに対して `curl -I` を実行してください。HTTP の応答が返れば（`401` も含めて）問題ありません。`Failed to connect` なら、rex は zurg に到達できていません。`172.` のアドレスはコンテナのものです。Windows または macOS の Docker Desktop で動かしている zurg は、削除して [step 1](#step-1-install-zurg) のとおりインストールし直してください。Linux の Docker で zurg を動かし、rex が別のマシンにある場合は、[D4](#d4-connect-zurg-to-rex) のとおり、コンテナに `network_mode: host` を設定してください。新しいビルドでは、はっきり表示されます。rex のログに `SOURCES zurg: cannot reach ... from this machine`、zurg のログに `rex feed: rex cannot reach zurg at ...` と出ます |
+| rex のログに `upstream failed: no source ... configured` | rex が zurg からの登録を受け取っていません。zurg を再起動して、再登録させてください（[step 4](#step-4-connect-zurg-to-rex)） |
+| rex のログに `part ... is unavailable upstream` | zurg にそのファイルがいま存在しません。ライブラリをまだ読み込み中か、そのリリースが debrid アカウントから消えています |
+| 何も再生されず、rex のログに `PART ... upstream 401` または `403` | zurg が自分自身のログインを拒否しました。zurg を再起動して、現在のログイン情報を rex に送らせてください（[step 4](#step-4-connect-zurg-to-rex)） |
+| 一部のファイルだけが「This server is not powerful enough to convert video」で失敗する（多くはウェブブラウザのみ） | デバイスがそのままではそのファイルを再生できません。テレビやスマートフォンの Plex アプリを試すか、[動画の変換](#converting-video-optional)を設定してください |
+| Dolby Vision のファイルが失敗し、rex のログに `DoVi (Profile 5) color space is not supported` | rex に FFmpeg がないか、jellyfin-ffmpeg ではない FFmpeg が入っています。[動画の変換](#converting-video-optional)に示すとおり jellyfin-ffmpeg をインストールし、Settings の Transcoder にある **Enable HDR tone mapping** をオンのままにしてください |
+| rex が `cannot bind ...:32400 (another rex or Plex on this port? ...)` で終了する | 別のプログラムがポートを使っています。このマシンで Plex Media Server が動いている場合は、[step 2](#step-2-install-rex) のとおり `--port 32500` を使ってください。手動で起動した別の rex などの場合は、その rex を停止してください |
+| 自宅のデバイスが接続できず、rex の `heartbeat ... ->` 行に `http://192.168.1.20:32400` が表示されない | rex は、インターネットへの経路になっているネットワークのプライベートアドレスを通知します。VPN や Tailscale の exit node の背後では、それが自宅のネットワークではありません。rex の起動コマンド（[step 2](#step-2-install-rex)）の末尾に `--announce-url http://192.168.1.20:32400` を付けて、rex を再起動してください |
+| 自宅で app.plex.tv から rex に届かず、[期待される結果](#what-you-should-see) の `lan.` アドレスも応答しない | 一部のルーターや DNS フィルターは、自宅のアドレスを指す公開名をブロックします（DNS rebind protection）。Plex ユーザーが `plex.direct` を許可するのと同じように、`rex-direct.debridmediamanager.com` を許可してください |
+| Windows で、step 2 のファイアウォールルールはあるのに、別のマシンから rex に届かない | Windows が rex を許可するか尋ねたときに **Cancel** を押したことがあると、Windows がそれを遮断するルールを保存していて、そちらがポートのルールより優先されます。管理者として PowerShell で削除してください: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（rex が別の場所にある場合は、その場所のパスを使ってください） |
+| 自宅の外で Plex アプリに rex が出てこない | claim されていないか、デバイスが HTTPS アドレスに到達できません（tailnet 限定のアドレスは、そのデバイスに Tailscale が必要です。[rex-direct over IPv6](#rex-direct-over-ipv6) は、そのデバイスのネットワークに IPv6 が必要です） |
+| ログに `waiting for a claim` と出る | [step 3](#step-3-add-it-to-a-plex-account) を行ってください |
+| rex が `argument --announce-url: '...' is not an http:// or https:// address` で終了する | `--announce-url` には、`https://myhost.tailnet.ts.net:443` のようにアドレスだけを渡してください。前後に角括弧、引用符、リンクを付けないでください |
+| ログアウトすると zurg が止まる | Linux では `sudo loginctl enable-linger "$USER"` を実行してください（step 1） |
+| `config.yml` を編集した後に zurg が起動しない | そのキーはすでにファイルにあり、zurg は `mapping key "..." already defined` と報告しています。どちらか一方を削除してください |

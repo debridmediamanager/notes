@@ -180,11 +180,11 @@ Si quieres **copias locales completas**, descarga los archivos desde tu proveedo
 
 Un cliente de servidor compatible también puede ser una app de terceros. [Infuse se conecta a Plex, Emby y Jellyfin](https://support.firecore.com/hc/en-us/articles/360006462093-Streaming-from-Plex-Emby-and-Jellyfin). Quizá no necesites un montaje zurg aparte. Revisa el plugin y el cliente juntos.
 
-Infuse admite [WebDAV y otros recursos compartidos de red](https://support.firecore.com/hc/en-us/articles/215090977-Streaming-From-a-Mac-PC-or-NAS). Un archivo `.strm` le da a un reproductor compatible, como Kodi, una URL. No sustituye a un montaje universal. Revisa el cliente y espera un comportamiento distinto de proxy y de conmutación por error. No uses `.strm` como configuración normal de Plex Media Server.
+Infuse admite [WebDAV y otros recursos compartidos de red](https://support.firecore.com/hc/en-us/articles/215090977-Streaming-From-a-Mac-PC-or-NAS). Un archivo `.strm` le da a un reproductor compatible, como Kodi, una URL. No es un sustituto universal de un montaje. Revisa el cliente y espera un comportamiento distinto de proxy y de conmutación por error. No uses `.strm` como configuración normal de Plex Media Server.
 
 También existe una [versión antigua y gratuita de zurg](https://github.com/debridmediamanager/zurg-public/releases). Solo es para Real-Debrid y usa otro formato de configuración. Las rutas multiproveedor de Usenet y Android de aquí usan las nightly para patrocinadores.
 
-**rex tiene su propio límite de compatibilidad.** Es un servidor de apps de Plex independiente. No es Plex Media Server ni un plugin de Plex. Usa su [FAQ](../rex/faq.md) para ver los dispositivos probados, la transcodificación en uso remoto y la recomendación de cuenta nueva. Un servidor Plex tradicional puede funcionar junto a rex.
+**rex tiene su propio límite de compatibilidad.** Es un servidor de apps de Plex independiente. No es Plex Media Server ni un plugin de Plex. Usa su [FAQ](../rex/faq.md) para ver los dispositivos probados, la transcodificación, el uso remoto y la recomendación de cuenta nueva. Un servidor Plex tradicional puede funcionar junto a rex.
 
 ## Necesidades que pueden cambiar la ruta {#needs-that-can-change-the-route}
 
