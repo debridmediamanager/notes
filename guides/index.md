@@ -17,6 +17,11 @@ Every guide on this site, by project.
 - [Your Real-Debrid API token](real-debrid-api-token.md): where to get it, where DMM and zurg take it, and what `bad_token` and the other errors mean
 - [Usenet for beginners](usenet-for-beginners.md): provider, indexer and NZB, what you need to buy, and how zurg and DMM fit
 - [A Real-Debrid library in Plex](real-debrid-plex.md): zurg's `movies` and `shows` folders in Plex Media Server, per system, and the usual problems
+- [Mount Real-Debrid as a drive](../zurg/guides/mount-real-debrid.md): free with zurg's public build, on Linux, Windows and Docker
+- [TorBox with Jellyfin](../zurg/guides/torbox-jellyfin.md): zurg's folder or the TB zurg plugin
+- [Stream Usenet in Plex](../zurg/guides/usenet-plex.md): zurg reads each release from your provider while Plex plays it
+- [Debrid library in Plex on your TV](../rex/debrid-plex-tv.md): rex, with no Plex server holding the files
+- [Indexer for Sonarr and Radarr](../dmm/sonarr-radarr-indexer.md): DMM's Torznab and Newznab feeds with zurg as the download client
 - [Getting help](remote-help.md) with zurg and rex: where to ask, what to include, and remote help for sponsors
 - [What a sponsorship gives you](sponsorship.md): every perk and where to set it up, or how to earn the DMM ones on the request board
 
@@ -28,10 +33,14 @@ Every guide on this site, by project.
 - [TorBox in DMM](../dmm/torbox.md): sign in, which plan does what, Instant TB, Cast and sending Usenet releases to TorBox Pro
 - [DMM buttons in Safari](../dmm/safari.md): the browser extension as a userscript on Mac, iPhone and iPad
 - [Seerr through DMM](../dmm/seerr.md)
+- [Indexer for Sonarr and Radarr](../dmm/sonarr-radarr-indexer.md): DMM's Torznab and Newznab feeds
 - [DMM wanted list](../zurg/guides/dmm-wanted.md): zurg fetches what you press **Want** on
 
 ## zurg
 
+- [Mount Real-Debrid as a drive](../zurg/guides/mount-real-debrid.md)
+- [TorBox with Jellyfin](../zurg/guides/torbox-jellyfin.md)
+- [Stream Usenet in Plex](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
 - [Sonarr & Radarr for Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr & Radarr for torrents](../zurg/guides/sonarr-radarr-torrents.md)
@@ -58,6 +67,7 @@ Every guide on this site, by project.
 - [rex with your own app](../rex/any-source.md)
 - [rex with your Stremio addons](../rex/stremio.md)
 - [rex with zurg](../rex/with-zurg.md)
+- [Debrid library in Plex on your TV](../rex/debrid-plex-tv.md): rex with no Plex server holding the files
 - [rex for Android](../rex/android.md): free. For sponsors, [zurg+rex](../zurg/guides/android.md), a Plex server on your phone, also connects your debrid and Usenet library to rex
 - [Live TV with rex](../rex/live-tv.md)
 - [Music with rex](../rex/music.md)

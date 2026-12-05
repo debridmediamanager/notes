@@ -8,6 +8,9 @@ order: 80
 
 Working with the library: Usenet, the arrs, `__magic__`, and media servers. rex has [its own section](../../rex/index.md).
 
+- [Mount Real-Debrid as a drive](mount-real-debrid.md): free with zurg's public build
+- [TorBox with Jellyfin](torbox-jellyfin.md): zurg's folder or the TB zurg plugin
+- [Stream Usenet in Plex](usenet-plex.md): no downloader, nothing downloaded first
 - [Usenet](usenet.md)
 - [Sonarr & Radarr for Usenet](sonarr-radarr.md)
 - [Sonarr & Radarr for torrents](sonarr-radarr-torrents.md)
