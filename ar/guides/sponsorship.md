@@ -25,19 +25,19 @@ DMM مجاني. رعاية الداعمين تغطي تكلفة استضافته
 
 ## DMM
 
-| ما تحصل عليه | المكان |
+| ما تحصل عليه | أين |
 |---|---|
-| قائمة مطلوبات (wanted list) يجلبها zurg مع الحلقات الجديدة والترقيات. املأها من DMM أو Kodi أو Trakt، أو من قوائم MDBList وTMDB وSimkl، أو من نسخة احتياطية لـ Radarr أو Sonarr | [قائمة DMM المطلوبة](../zurg/guides/dmm-wanted.md) |
-| الطلبات من Seerr أو Overseerr أو Jellyseerr تصل إلى قائمة المطلوبات لديك | [Seerr عبر DMM](../dmm/seerr.md) |
-| أي نتيجة من Easynews ترسلها إلى zurg بنقرة واحدة | نتائج Easynews في صفحة الفيلم أو المسلسل على DMM |
-| DMM كفهرس Newznab لـ Usenet | [صفحة Newznab](https://debridmediamanager.com/newznab) الخاصة بـ DMM |
-| DMM كفهرس Torznab مع خلاصات مخزنة مؤقتاً فقط لـ Real-Debrid وAllDebrid وDebrid-Link وTorBox وPremiumize وOffcloud | [صفحة Torznab](https://debridmediamanager.com/torznab) الخاصة بـ DMM. تحتاج TorBox وPremiumize وOffcloud أيضاً إلى مفتاح الخدمة المرتبطة بها |
-| سبعة إضافات Jellyfin لمكتبات debrid وUsenet، وست إضافات Emby لمكتبات debrid بدون أي شيء مركّب | صفحتا [Jellyfin](https://debridmediamanager.com/jellyfin) و[Emby](https://debridmediamanager.com/emby) الخاصتان بـ DMM |
-| عشرة تدفقات إضافية لكل عنوان في Stremio Cast وKodi بدلاً من خمسة | إعدادات DMM لـ Real-Debrid وTorBox وAllDebrid؛ وصفحة Cast الخاصة بكل مزوّد للبقية |
-| رفع NZB يأتي أولاً مع 2 TB من Usenet يومياً بدلاً من 300 GB | تبويب Usenet في DMM |
-| الأولوية والحصة نفسهما لـ Sonarr وRadarr | مفتاح API الخاص بك في DMM كـ Password في [صفحة SABnzbd](https://debridmediamanager.com/sabnzbd) الخاصة بـ DMM |
-| ثلاثة رفعات torrent إلى Real-Debrid في وقت واحد بدلاً من واحد | أزرار الرفع في نتائج البحث وفي المكتبة على DMM |
-| Add to DMM Wanted ومجلد Wanted داخل Kodi | اقرن Kodi من [صفحة Kodi](https://debridmediamanager.com/kodi) الخاصة بـ DMM |
+| قائمة المطلوبات يجلبها zurg مع الحلقات الجديدة والترقيات. املأها من DMM أو Kodi أو Trakt وقوائم MDBList وTMDB وSimkl أو من نسخة احتياطية لـ Radarr أو Sonarr | [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md) |
+| تصل الطلبات من Seerr أو Overseerr أو Jellyseerr إلى قائمة المطلوبات لديك | [Seerr عبر DMM](../dmm/seerr.md) |
+| أي نتيجة من Easynews ترسلها إلى zurg الخاص بك بنقرة واحدة | نتائج Easynews في صفحة الفيلم أو المسلسل على DMM |
+| DMM كمفهرس Newznab لـ Usenet | [صفحة Newznab](https://debridmediamanager.com/newznab) في DMM |
+| DMM كمفهرس Torznab مع تغذيات مخزّنة مؤقتاً فقط لـ Real-Debrid وAllDebrid وDebrid-Link وTorBox وPremiumize وOffcloud | [صفحة Torznab](https://debridmediamanager.com/torznab) في DMM. تحتاج TorBox وPremiumize وOffcloud أيضاً إلى مفتاح الخدمة المرتبطة بها |
+| سبع إضافات لـ Jellyfin لمكتبات debrid ومكتبات Usenet، وست إضافات لـ Emby لمكتبات debrid بدون أي شيء مثبّت | صفحتا [Jellyfin](https://debridmediamanager.com/jellyfin) و[Emby](https://debridmediamanager.com/emby) في DMM |
+| عشرة مصادر أخرى لكل عنوان في Stremio Cast وKodi بدلاً من خمسة | إعدادات DMM لـ Real-Debrid وTorBox وAllDebrid؛ وصفحة Cast الخاصة بكل مزود للباقين |
+| تُرفع ملفات NZB أولاً مع حصة 2 TB من Usenet يومياً بدلاً من 300 GB | تبويب Usenet في DMM |
+| نفس الأولوية والحصة لـ Sonarr وRadarr | مفتاح API الخاص بـ DMM بعد رمز Real-Debrid في حقل API Key، كما توضح [صفحة SABnzbd](https://debridmediamanager.com/sabnzbd) في DMM. اترك حقل Password فارغاً |
+| ثلاثة رفعات لملفات torrent إلى Real-Debrid في وقت واحد بدلاً من واحد | أزرار الرفع في نتائج البحث في DMM وفي المكتبة |
+| Add to DMM Wanted ومجلد Wanted داخل Kodi | اقرن Kodi من [صفحة Kodi](https://debridmediamanager.com/kodi) في DMM |
 | واجهة DMM API لأسماء الإصدارات وفحوصات التخزين المؤقت وتفاصيل الوسائط والبيانات الوصفية | [وثائق API](https://debridmediamanager.com/api-docs) |
 
 ## rex

@@ -25,19 +25,19 @@ DMM 免费使用。赞助费用用于支付托管费用，并让 zurg 和 rex �
 
 ## DMM
 
-| 你能得到什么 | 位置 |
+| 你能得到什么 | 在哪里 |
 |---|---|
-| zurg 会抓取的想看列表，包含新集和画质升级。可以从 DMM、Kodi、Trakt、MDBList、TMDB 和 Simkl 列表，或 Radarr、Sonarr 的备份导入 | [DMM 想看列表](../zurg/guides/dmm-wanted.md) |
-| 来自 Seerr、Overseerr 或 Jellyseerr 的请求会进入你的想看列表 | [通过 DMM 使用 Seerr](../dmm/seerr.md) |
-| 任意 Easynews 结果一键发送到你的 zurg | DMM 电影或剧集页面上的 Easynews 结果 |
+| 一个由 zurg 抓取的 Wanted 列表，会自动获取新剧集和升级版本。可以从 DMM、Kodi、Trakt、MDBList、TMDB 和 Simkl 列表，或 Radarr、Sonarr 备份中填充它 | [DMM Wanted 列表](../zurg/guides/dmm-wanted.md) |
+| 来自 Seerr、Overseerr 或 Jellyseerr 的请求会进入你的 Wanted 列表 | [通过 DMM 使用 Seerr](../dmm/seerr.md) |
+| 在 DMM 上的电影或剧集页面中，点一下即可把任意 Easynews 结果发送到你的 zurg | DMM 上电影或剧集页面中的 Easynews 结果 |
 | 把 DMM 当作 Usenet 的 Newznab 索引器 | DMM 的 [Newznab 页面](https://debridmediamanager.com/newznab) |
-| 把 DMM 当作 Torznab 索引器，为 Real-Debrid、AllDebrid、Debrid-Link、TorBox、Premiumize 和 Offcloud 提供仅缓存的订阅源。TorBox、Premiumize 和 Offcloud 还需要绑定的服务密钥 | DMM 的 [Torznab 页面](https://debridmediamanager.com/torznab)。TorBox、Premiumize 和 Offcloud 还需要绑定的服务密钥 |
-| 为 Jellyfin 提供七个插件，用于 debrid 和 Usenet 库；为 Emby 提供六个插件，用于没有挂载任何内容的 debrid 库 | DMM 的 [Jellyfin](https://debridmediamanager.com/jellyfin) 和 [Emby](https://debridmediamanager.com/emby) 页面 |
-| 在 Stremio Cast 和 Kodi 中，每个标题可显示十个其他流，而不是五个 | Real-Debrid、TorBox 和 AllDebrid 请在 DMM 的 Settings 中设置；其他服务请查看各自的 Cast 页面 |
-| NZB 上传优先处理，每天可用 2 TB 的 Usenet 流量，而不是 300 GB | DMM 的 Usenet 标签页 |
-| Sonarr 和 Radarr 享有相同的优先级和额度 | 将你的 DMM API 密钥填入 DMM [SABnzbd 页面](https://debridmediamanager.com/sabnzbd) 的 Password 字段 |
-| 可以同时向 Real-Debrid 上传三个种子文件，而不是一个 | DMM 搜索结果和库中的上传按钮 |
-| 将内容添加到 DMM Wanted，并在 Kodi 中使用 Wanted 文件夹 | 在 DMM 的 [Kodi 页面](https://debridmediamanager.com/kodi) 上配对 Kodi |
+| 把 DMM 当作 Torznab 索引器使用，仅提供缓存资源的订阅源，支持 Real-Debrid、AllDebrid、Debrid-Link、TorBox、Premiumize 和 Offcloud | DMM 的 [Torznab 页面](https://debridmediamanager.com/torznab)。TorBox、Premiumize 和 Offcloud 还需要绑定的服务密钥 |
+| 七个用于 debrid 和 Usenet 库的 Jellyfin 插件，以及六个用于 debrid 库的 Emby 插件，无需挂载任何内容 | DMM 的 [Jellyfin](https://debridmediamanager.com/jellyfin) 和 [Emby](https://debridmediamanager.com/emby) 页面 |
+| 在 Stremio Cast 和 Kodi 中，每个标题可以看到十个其他流，而不是五个 | Real-Debrid、TorBox 和 AllDebrid 在 DMM Settings 中设置；其他服务商在各自的 Cast 页面中设置 |
+| NZB 上传会优先处理，每天有 2 TB 的 Usenet 额度，而不是 300 GB | DMM 的 Usenet 标签页 |
+| Sonarr 和 Radarr 享有相同的优先级和额度 | 在 API Key 中，将你的 DMM API 密钥放在 Real-Debrid 令牌之后，具体如 DMM 的 [SABnzbd 页面](https://debridmediamanager.com/sabnzbd) 所示。Password 留空 |
+| 一次可以向 Real-Debrid 同时上传三个种子文件，而不是一个 | DMM 搜索结果和库中的上传按钮 |
+| 把内容添加到 DMM Wanted，并在 Kodi 中生成一个 Wanted 文件夹 | 在 DMM 的 [Kodi 页面](https://debridmediamanager.com/kodi) 上配对 Kodi |
 | 用于获取发布名称、缓存检查、媒体详情和元数据的 DMM API | [API 文档](https://debridmediamanager.com/api-docs) |
 
 ## rex

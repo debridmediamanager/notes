@@ -39,7 +39,7 @@ TorBox にないリリースには **DL with TB** が表示されます。これ
 
 - **TB Add** を押すと **Add to your TB library** が開きます。マグネットリンクを貼り付けたり、`.torrent` ファイルをアップロードしたりできます。直接ダウンロードリンクを貼り付けると、TorBox がウェブダウンロードとして取得します。
 - **Backup** で一覧をファイルに保存できます。**TB Restore** を使うと、保存した一覧を元に戻せます。
-- それ以外の操作は、ほかのサービスと同じです。[your library](index.md#your-library) を参照してください。
+- それ以外の操作は、ほかのサービスと同じです。[ライブラリ](index.md#your-library) を参照してください。
 
 TorBox に送った Usenet のダウンロードは、DMM のライブラリには表示されません。TorBox のサイトで確認するか、Stremio の DMM Cast にある **DMM TB Library** の行で探すか、zurg の [TorBox でホストされている Usenet](../zurg/providers/torbox-nzb.md) から確認してください。
 

@@ -1,6 +1,6 @@
 # DMM Cast で Stremio から DMM を使う {#use-dmm-in-stremio-with-dmm-cast}
 
-DMM Cast は Debrid Media Manager の Stremio アドオンです。DMM を Stremio から使えるようにするためのものです。DMM でリリースを選び、**Cast** を押すと、Stremio にストリームとして表示され、自分のデブリッドまたは Easynews アカウントから再生されます。手順は簡単です。DMM にサインインし、プロバイダーの Cast ページを開き、Stremio にアドオンをインストールしてから、好きな映画やシリーズで **Cast** を押してください。
+DMM Cast は Debrid Media Manager の Stremio アドオンです。DMM を Stremio から使えるようにするためのものです。DMM でリリースを選び、**Cast** を押すと、Stremio にストリームとして表示され、自分の debrid または Easynews アカウントから再生されます。手順は簡単です。DMM にサインインし、プロバイダーの Cast ページを開き、Stremio にアドオンをインストールしてから、好きな映画やシリーズで **Cast** を押してください。
 
 ここでの Cast は DMM アドオンのことです。Chromecast や画面ミラーリングのことではありません。
 
@@ -46,7 +46,7 @@ DMM Cast は Debrid Media Manager の Stremio アドオンです。DMM を Strem
 
 - **DMM Cast PM ✨ · Cast a file inside a torrent** は、すべての映画とエピソードに表示されます。DMM でそのタイトルが開くので、そこからリリースをキャストできます。
 - 他の人のキャストや、プロバイダーがすでに持っているリリースから、さらに最大 5 本のストリームを表示できます。数は Cast ページの **Other streams limit** で設定します。スポンサーは 10 本まで増やせます。
-- Stremio の Board には次の行があります。**DMM PM Movies** と **DMM PM TV Shows** には、あなたのキャストが入ります。**DMM PM Library** には、アカウント内のすべてのアイテムが入り、各アイテムをクリックするとそのファイルが開きます。Easynews には Library の行はありません。
+- Stremio の Board には次の行があります。**DMM PM Movies** と **DMM PM TV Shows** には、あなたのキャストが入ります。**DMM PM Library** には、アカウント内のすべてのアイテムが入り、各アイテムを開くとそのファイルが表示されます。Easynews には Library の行はありません。
 - 行は表示したくない場合は、代わりに **Without catalogs** → **Install (web)** でアドオンをインストールしてください。ストリームは引き続き表示されます。
 - Cast ページの **Manage Casted Links** には、あなたのキャストが一覧表示されます。削除したいものにチェックを入れ（または **Select All**）、**Delete Selected** を押すと、Stremio から削除されます。
 - Cast ページの **Hide "Cast a file inside a torrent" option** を使うと、✨ の行が非表示になります。
@@ -69,7 +69,7 @@ Debrid-Link の場合、キャストするとそのリリースがアカウン�
 
 ### Stremio から DMM を検索できますか？ {#can-i-search-dmm-in-stremio}
 
-いいえ。DMM Cast は Stremio に検索機能を追加しないので、Stremio の検索には何も表示されません。[debridmediamanager.com](https://debridmediamanager.com) で検索して **Cast** を押してください。Stremio で既に開いているタイトルからは、✨ の行を押すとその作品の DMM ページに移動できます。
+いいえ。DMM Cast は Stremio に検索機能を追加しないので、Stremio の検索には DMM Cast からの結果は何も表示されません。[debridmediamanager.com](https://debridmediamanager.com) で検索して **Cast** を押してください。Stremio で既に開いているタイトルからは、✨ の行を押すとその作品の DMM ページに移動できます。
 
 ### テレビ、Fire TV、スマホで使えますか？ {#does-it-work-on-my-tv-fire-tv-or-phone}
 

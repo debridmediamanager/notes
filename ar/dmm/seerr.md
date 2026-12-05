@@ -1,7 +1,7 @@
 # Seerr عبر DMM {#seerr-through-dmm}
 
-أضف DMM إلى [Seerr](https://github.com/seerr-team/seerr) كما تضيف Radarr وSonarr. تصل الطلبات المعتمدة
-إلى [قائمة DMM المطلوبة](../zurg/guides/dmm-wanted.md) الخاصة بك ليجلبها zurg. لست بحاجة إلى
+أضف DMM إلى [Seerr](https://github.com/seerr-team/seerr) بصفته Radarr وSonarr. تصل الطلبات المعتمدة
+إلى [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md) الخاصة بك ليجلبها zurg. لست بحاجة إلى
 Radarr أو Sonarr. يحتاج Seerr فقط إلى الوصول إلى debridmediamanager.com. يعمل Overseerr وJellyseerr
 بالطريقة نفسها.
 
@@ -9,14 +9,14 @@ Radarr أو Sonarr. يحتاج Seerr فقط إلى الوصول إلى debridmed
 
 ## ما تحتاجه {#what-you-need}
 
-- zurg يقرأ قائمة الرغبات الخاصة بك من DMM باستخدام `dmm_api_key` في `config.yml`. راجع [جلب ما تريده من DMM](../zurg/guides/dmm-wanted.md#what-you-need).
+- zurg يقرأ قائمة المطلوبات الخاصة بك من DMM باستخدام `dmm_api_key` في `config.yml`. راجع [جلب ما تريده من DMM](../zurg/guides/dmm-wanted.md#what-you-need).
 - Seerr مُعدّ مع خادم Plex أو Jellyfin أو Emby الخاص بك حتى يعرف الحلقات التي لديك.
 
 ## إضافة DMM كـ Radarr {#add-dmm-as-radarr}
 
 في Seerr، افتح **Settings → Services** واضغط على **Add Radarr Server**. املأ الحقول كما يلي:
 
-| Field | Value |
+| الحقل | القيمة |
 |---|---|
 | Default Server | مُفعّل |
 | 4K Server | غير مُفعّل |
@@ -36,7 +36,7 @@ Radarr أو Sonarr. يحتاج Seerr فقط إلى الوصول إلى debridmed
 
 ## إضافة DMM كـ Sonarr {#add-dmm-as-sonarr}
 
-اضغط على **Add Sonarr Server** واستخدم URL Base بالقيمة `/api/arr/sonarr`. بعد **Test** اختر **Any** للخيارين `/dmm` في كل من profiles وroot folders. فعّل **Enable Scan** واضغط **Add Server**.
+اضغط على **Add Sonarr Server** واستخدم URL Base بالقيمة `/api/arr/sonarr`. بعد **Test** اختر **Any** و`/dmm` لكل من profiles وroot folders. فعّل **Enable Scan** واضغط **Add Server**.
 
 ![مربع حوار Add Sonarr Server في Seerr بعد تعبئته لـ DMM](../assets/seerr-dmm/02-seerr-sonarr-dmm.webp)
 
@@ -73,8 +73,8 @@ Radarr أو Sonarr. يحتاج Seerr فقط إلى الوصول إلى debridmed
 
 ## Seerr عبر DMM أو مصدر Seerr الخاص بـ zurg {#seerr-through-dmm-or-zurgs-own-seerr-source}
 
-zurg يمكنه أيضًا قراءة Seerr نفسه، عبر [`seerr` source](../zurg/guides/acquisition.md#configuration).
+zurg يمكنه أيضًا قراءة Seerr نفسه، عبر [مصدر `seerr`](../zurg/guides/acquisition.md#configuration).
 اختر واحدًا من الاثنين، لا كليهما:
 
-- **عبر DMM**، يحتاج Seerr فقط إلى الوصول إلى الإنترنت. تظهر الطلبات في قائمة **المطلوب** لديك بجانب ما أضفته بزر **Want**، ويقوم الفحص اليومي لـ Seerr بوضع علامة متاح على الأفلام التي جلبها zurg.
+- **عبر DMM**، يحتاج Seerr فقط إلى الوصول إلى الإنترنت. تظهر الطلبات في قائمة المطلوبات لديك بجانب ما أضفته بزر **Want**، ويقوم الفحص اليومي لـ Seerr بوضع علامة متاح على الأفلام التي جلبها zurg.
 - **مصدر zurg الخاص** يتعامل مع طلب 4K بشكل منفصل عن طلب 1080p، لكن يجب أن يكون zurg قادرًا على الوصول إلى Seerr.

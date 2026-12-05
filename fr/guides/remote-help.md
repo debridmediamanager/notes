@@ -2,27 +2,27 @@
 
 ## Demander sur Discord {#ask-in-discord}
 
-Poste dans le forum [Discord](https://discord.com/invite/7u4YjMThXP) ce que tu utilises : **zurg-support**, **rex-support** ou **dmm-support**. Ouvre un fil par problème. Dis ce que tu as fait, ce que tu attendais et ce qui s'est passé. Ajoute les détails ci-dessous.
+Publiez dans le forum [Discord](https://discord.com/invite/7u4YjMThXP) pour ce que vous utilisez : **zurg-support**, **rex-support** ou **dmm-support**. Ouvrez un fil par problème. Dites ce que vous avez fait, ce que vous attendiez et ce qui s'est passé. Ajoutez les détails ci-dessous.
 
-**Pour zurg**, clique sur **Export Logs** dans le tableau de bord de zurg et colle les liens qu'il te donne. Il envoie le log et la config de zurg, sans tes tokens, mots de passe et clés API. Si l'envoi ne marche pas, **Download Logs** te donne la même chose sous forme de fichier à joindre. Colle aussi ce que `zurg doctor` affiche :
+**Pour zurg**, cliquez sur **Export Logs** dans le tableau de bord de zurg (sous Utilities) et collez le code de support affiché. Il envoie le journal et la configuration de zurg, après avoir retiré vos tokens, mots de passe et clés API. Une ancienne version de zurg affiche deux liens à la place : collez-les. Si l'envoi échoue, **Download Logs** vous donne la même chose sous forme de fichier à joindre. Collez aussi ce que affiche `zurg doctor` :
 
-| zurg tourne en tant que | Commande |
+| zurg tourne comme | Lancez |
 |---|---|
 | Le binaire sous Linux ou macOS | `./zurg doctor` dans le dossier de zurg |
 | Le binaire sous Windows | `.\zurg.exe doctor` dans le dossier de zurg |
 | Docker | `docker compose exec zurg /app/zurg doctor --working-dir /config` |
 
-**Pour rex**, appuie une fois sur Play sur ce qui échoue, puis colle la fin du log de rex. rex masque les tokens Plex dedans.
+**Pour rex**, appuyez sur Play une fois sur ce qui échoue, puis collez la fin du journal de rex. rex masque les tokens Plex dans ce journal.
 
-| rex tourne en tant que | Commande |
+| rex tourne comme | Lancez |
 |---|---|
 | Un service systemd sous Linux | `journalctl --user -u rex -n 200 --no-pager` |
 | launchd sous macOS | `tail -n 200 ~/rex/rex.log` |
-| Le planificateur de tâches sous Windows | `Get-Content $HOME\rex\rex.log -Tail 200` |
+| Task Scheduler sous Windows | `Get-Content $HOME\rex\rex.log -Tail 200` |
 | Docker | `docker compose logs --tail=200 rex` |
 | Une fenêtre de terminal | Les 200 dernières lignes de cette fenêtre |
 
-Dans un long log, les lignes les plus importantes sont les erreurs, les avertissements et ce que rex a décidé pour chaque lecture. Ajoute `| grep -E 'ERROR|WARN|upstream|DECISION'` à la commande Linux, macOS ou Docker pour n'afficher que ces lignes. Sous Windows, lance plutôt `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
+Dans un long journal, les lignes les plus utiles sont les erreurs, les avertissements et ce que rex a décidé pour chaque lecture. Ajoutez `| grep -E 'ERROR|WARN|upstream|DECISION'` à la ligne Linux, macOS ou Docker pour n'afficher que ces lignes, ou sous Windows lancez `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
 
 ## Aide à distance pour les sponsors {#remote-help-for-sponsors}
 

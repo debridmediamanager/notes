@@ -2,11 +2,11 @@
 
 ## Pergunte no Discord {#ask-in-discord}
 
-Poste no fórum do [Discord](https://discord.com/invite/7u4YjMThXP) o que você usa: **zurg-support**, **rex-support** ou **dmm-support**. Abra uma thread para cada problema. Conte o que você fez, o que esperava e o que aconteceu. Inclua os detalhes abaixo.
+Poste no fórum do [Discord](https://discord.com/invite/7u4YjMThXP) correspondente ao que você usa: **zurg-support**, **rex-support** ou **dmm-support**. Abra uma thread para cada problema. Diga o que você fez, o que esperava e o que aconteceu. Adicione os detalhes abaixo.
 
-**Para o zurg**, clique em **Export Logs** no painel do zurg e cole os links que ele mostrar. Ele envia o log e a configuração do zurg com seus tokens, senhas e chaves de API removidos. Se não conseguir enviar, **Download Logs** gera o mesmo conteúdo em um arquivo que você pode anexar. Cole também o que `zurg doctor` mostra:
+**Para o zurg**, clique em **Export Logs** no painel do zurg (em Utilities) e cole o código de suporte que ele mostrar. Isso envia o log e a configuração do zurg com seus tokens, senhas e chaves de API removidos. Um zurg mais antigo mostra dois links em vez disso: cole esses links. Se não conseguir enviar, **Download Logs** gera o mesmo conteúdo como arquivo para você anexar. Também cole o que `zurg doctor` mostrar:
 
-| O zurg roda como | Execute |
+| Como o zurg roda | Execute |
 |---|---|
 | O binário no Linux ou macOS | `./zurg doctor` na pasta do zurg |
 | O binário no Windows | `.\zurg.exe doctor` na pasta do zurg |
@@ -14,7 +14,7 @@ Poste no fórum do [Discord](https://discord.com/invite/7u4YjMThXP) o que você 
 
 **Para o rex**, aperte Play uma vez no que está falhando e depois cole o final do log do rex. O rex mascara os tokens do Plex nele.
 
-| O rex roda como | Execute |
+| Como o rex roda | Execute |
 |---|---|
 | Um serviço systemd no Linux | `journalctl --user -u rex -n 200 --no-pager` |
 | launchd no macOS | `tail -n 200 ~/rex/rex.log` |
@@ -22,7 +22,7 @@ Poste no fórum do [Discord](https://discord.com/invite/7u4YjMThXP) o que você 
 | Docker | `docker compose logs --tail=200 rex` |
 | Uma janela de terminal | As últimas 200 linhas dessa janela |
 
-Em um log longo, as linhas mais importantes são os erros, os avisos e o que o rex decidiu para cada reprodução. Adicione `| grep -E 'ERROR|WARN|upstream|DECISION'` à linha do Linux, macOS ou Docker para mostrar só essas, ou no Windows execute `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
+Em um log longo, as linhas mais importantes são os erros, os avisos e o que o rex decidiu para cada reprodução. Adicione `| grep -E 'ERROR|WARN|upstream|DECISION'` à linha do Linux, macOS ou Docker para mostrar só essas, ou, no Windows, execute `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
 
 ## Ajuda remota para apoiadores {#remote-help-for-sponsors}
 

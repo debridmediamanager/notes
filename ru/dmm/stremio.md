@@ -85,7 +85,7 @@ Real-Debrid, TorBox, AllDebrid, Premiumize, Offcloud, Debrid-Link и Easynews. �
 
 ### Можно ли воспроизводить всю мою debrid-библиотеку в Stremio? {#can-i-play-my-whole-debrid-library-in-stremio}
 
-Да. Строка **DMM Library** на доске Stremio показывает всё, что есть в вашем аккаунте (кроме Easynews). Откройте элемент, чтобы увидеть его файлы.
+Да. Строка **DMM Library** на доске Stremio показывает всё, что есть в вашем аккаунте (не для Easynews). Откройте элемент, чтобы увидеть его файлы.
 
 ### Нужна ли мне спонсорская подписка? {#do-i-need-a-sponsorship}
 

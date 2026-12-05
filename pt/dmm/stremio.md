@@ -44,7 +44,7 @@ Não precisa de patrocínio.
 
 ## O que mais você tem no Stremio {#what-else-you-get-in-stremio}
 
-- **DMM Cast PM ✨ · Cast a file inside a torrent** em todos os filmes e episódios. Ele abre esse título no DMM, para você escolher um release por lá.
+- **DMM Cast PM ✨ · Cast a file inside a torrent** em todos os filmes e episódios. Ele abre esse título no DMM, para você fazer o cast de um release por lá.
 - Até cinco streams extras de casts de outras pessoas e de releases que seu provedor já tem. Defina o número em **Other streams limit** na página Cast. Apoiadores podem aumentar para dez.
 - Linhas no Board do Stremio: **DMM PM Movies** e **DMM PM TV Shows** trazem seus casts. **DMM PM Library** traz tudo que está na sua conta, e cada item abre com os arquivos. A Easynews não tem linha Library.
 - Não quer as linhas? Instale o addon com **Without catalogs** → **Install (web)**. Os streams continuam aparecendo.
@@ -63,7 +63,7 @@ No Debrid-Link, o cast adiciona o release à sua conta. Um release que o Debrid-
 | **No episodes in this release on Premiumize** | O DMM não conseguiu associar os arquivos desse lançamento a episódios. Envie um lançamento diferente. |
 | O endereço do addon colado na barra de pesquisa no topo do Stremio Web não faz nada | Essa barra serve só para pesquisar. Use **Addons** → **Add addon**. |
 
-Travou? Pergunte no fórum **dmm-cast-support** no [Discord](https://discord.com/invite/7u4YjMThXP). [Obtendo ajuda](../guides/remote-help.md) explica o que incluir.
+Travou? Pergunte no fórum **dmm-cast-support** no [Discord](https://discord.com/invite/7u4YjMThXP). [Como obter ajuda](../guides/remote-help.md) explica o que incluir.
 
 ## Perguntas {#questions}
 
@@ -73,7 +73,7 @@ Não. O DMM Cast não adiciona busca ao Stremio, e a busca do Stremio não mostr
 
 ### Funciona na minha TV, Fire TV ou celular? {#does-it-work-on-my-tv-fire-tv-or-phone}
 
-Os elencos ficam salvos no DMM, não no dispositivo de onde você transmite. Todo Stremio que tiver o endereço do seu addon os lista. Transmita pelo celular ou pelo computador e, depois, escolha o stream **(Yours)** no Stremio onde você estiver assistindo.
+As transmissões ficam salvas no DMM, não no dispositivo de onde você transmite. Todo Stremio que tiver o endereço do seu addon os lista. Transmita pelo celular ou pelo computador e, depois, escolha o stream **(Yours)** no Stremio onde você estiver assistindo.
 
 ### Quais provedores funcionam? {#which-providers-work}
 
@@ -81,7 +81,7 @@ Real-Debrid, TorBox, AllDebrid, Premiumize, Offcloud, Debrid-Link e Easynews. Ca
 
 ### Por que o Stremio mostra só o Cast e nenhum stream? {#why-does-stremio-show-only-cast-and-no-stream}
 
-Nenhum elenco foi adicionado para esse título ainda. Clique na linha ✨, adicione um lançamento no DMM e depois abra o título no Stremio novamente.
+Nada foi enviado via cast para esse título ainda. Clique na linha ✨, faça cast de um lançamento no DMM e depois abra o título no Stremio novamente.
 
 ### Posso reproduzir toda a minha biblioteca debrid no Stremio? {#can-i-play-my-whole-debrid-library-in-stremio}
 

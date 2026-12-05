@@ -27,18 +27,18 @@ DMMは無料です。スポンサーからの支援で、ホスティング費�
 
 | 得られるもの | 場所 |
 |---|---|
-| zurg が新しいエピソードやアップグレードを取得する ウォンテッドリスト。DMM、Kodi、Trakt、MDBList、TMDB、Simkl のリスト、または Radarr か Sonarr のバックアップから入力できます | [DMM ウォンテッドリスト](../zurg/guides/dmm-wanted.md) |
-| Seerr、Overseerr、Jellyseerr からのリクエストがウォンテッドリストに入ります | [DMM 経由の Seerr](../dmm/seerr.md) |
-| 映画やシリーズのページにある Easynews の結果を、ワンクリックで zurg に送れます | DMM の映画・シリーズページにある Easynews の結果 |
-| Usenet 用の Newznab インデクサーとして DMM を使えます | DMM の [Newznab ページ](https://debridmediamanager.com/newznab) |
-| キャッシュ済みのみのフィードを使って、Real-Debrid、AllDebrid、Debrid-Link、TorBox、Premiumize、Offcloud 向けの Torznab インデクサーとして DMM を使えます | DMM の [Torznab ページ](https://debridmediamanager.com/torznab)。TorBox、Premiumize、Offcloud では、紐づけたサービスキーも必要です |
-| マウントなしで、デブリッドと Usenet のライブラリ用の Jellyfin プラグイン 7 種と、デブリッドのライブラリ用の Emby プラグイン 6 種を使えます | DMM の [Jellyfin ページ](https://debridmediamanager.com/jellyfin)と [Emby ページ](https://debridmediamanager.com/emby) |
-| Stremio Cast と Kodi で、1 タイトルあたりの他のストリームが 5 本ではなく 10 本になります | Real-Debrid、TorBox、AllDebrid は DMM の Settings。それ以外は各プロバイダーの Cast ページ |
-| NZB のアップロードが優先され、Usenet の上限が 1 日 300 GB から 2 TB になります | DMM の Usenet タブ |
-| Sonarr と Radarr にも同じ優先度と上限が適用されます | DMM の [SABnzbd ページ](https://debridmediamanager.com/sabnzbd)で、Password に DMM の API キーを入力 |
-| Real-Debrid へのトレントのアップロードを、1 回ではなく同時に 3 件まで行えます | DMM の検索結果とライブラリにあるアップロードボタン |
-| DMM のウォンテッドリストへの追加と、Kodi 内の Wanted フォルダ | DMM の [Kodi ページ](https://debridmediamanager.com/kodi)で Kodi をペアリング |
-| リリース名、キャッシュ確認、メディア詳細、メタデータ用の DMM API | [API ドキュメント](https://debridmediamanager.com/api-docs) |
+| zurg が新しいエピソードとアップグレードを取得する Wanted リスト。DMM または Kodi、Trakt、MDBList、TMDB、Simkl のリスト、または Radarr か Sonarr のバックアップから追加できます | [DMM の Wanted リスト](../zurg/guides/dmm-wanted.md) |
+| Seerr、Overseerr、Jellyseerr からのリクエストが Wanted リストに入ります | [DMM 経由の Seerr](../dmm/seerr.md) |
+| 映画や番組のページにある Easynews の結果を、ワンクリックで zurg に送れます | DMM の映画や番組のページにある Easynews の結果 |
+| Usenet 用の Newznab インデクサーとしての DMM | DMM の [Newznab ページ](https://debridmediamanager.com/newznab) |
+| Real-Debrid、AllDebrid、Debrid-Link、TorBox、Premiumize、Offcloud 向けの、キャッシュ済みのみのフィードを持つ Torznab インデクサーとしての DMM | DMM の [Torznab ページ](https://debridmediamanager.com/torznab)。TorBox、Premiumize、Offcloud では、リンクしたサービスのキーも必要です |
+| debrid と Usenet のライブラリ向けの Jellyfin プラグイン 7 種、マウントなしの debrid ライブラリ向けの Emby プラグイン 6 種 | DMM の [Jellyfin](https://debridmediamanager.com/jellyfin) と [Emby](https://debridmediamanager.com/emby) のページ |
+| Stremio Cast と Kodi で、作品ごとに 5 つではなく 10 個の他のストリーム | Real-Debrid、TorBox、AllDebrid は DMM の Settings。その他は各プロバイダーの Cast ページ |
+| NZB のアップロードを優先し、Usenet を 1 日 300 GB ではなく 2 TB まで使えます | DMM の Usenet タブ |
+| Sonarr と Radarr にも同じ優先度と枠が適用されます | API Key に、Real-Debrid トークンの後ろに DMM の API キーを入れます（DMM の [SABnzbd ページ](https://debridmediamanager.com/sabnzbd) に記載の通り）。Password は空のままにします |
+| torrent を Real-Debrid に 1 件ではなく一度に 3 件アップロードできます | DMM の検索結果とライブラリにあるアップロードボタン |
+| DMM の Wanted に追加し、Kodi 内に Wanted フォルダーを作成 | DMM の [Kodi ページ](https://debridmediamanager.com/kodi) で Kodi をペアリング |
+| リリース名、キャッシュ確認、メディア詳細、メタデータ用の DMM API | [API docs](https://debridmediamanager.com/api-docs) |
 
 ## rex
 

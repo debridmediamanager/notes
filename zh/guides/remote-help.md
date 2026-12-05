@@ -2,17 +2,17 @@
 
 ## 在 Discord 中提问 {#ask-in-discord}
 
-在你所用产品对应的 [Discord](https://discord.com/invite/7u4YjMThXP) 论坛里发帖：**zurg-support**、**rex-support** 或 **dmm-support**。每个问题单独开一个帖子。说明你做了什么、你原本期望什么，以及实际发生了什么。再补充下面的细节。
+在 [Discord](https://discord.com/invite/7u4YjMThXP) 论坛中发帖，选择你所用产品对应的版块：**zurg-support**、**rex-support** 或 **dmm-support**。每个问题单独开一个帖子。说明你做了什么、你预期会发生什么、实际发生了什么。再附上下面的详细信息。
 
-**对于 zurg**，在 zurg 的仪表盘上点击 **Export Logs**，然后粘贴它给出的链接。它会上传 zurg 的日志和配置，并去掉你的 token、密码和 API 密钥。如果上传失败，可以用 **Download Logs** 下载同样的内容作为文件附上。另外，也请粘贴 `zurg doctor` 的输出。
+**对于 zurg**：在 zurg 的仪表盘上点击 **Export Logs**（位于 Utilities 下），然后粘贴它显示的支持代码。它会上传 zurg 的日志和配置，并已删除你的 token、密码和 API key。较旧的 zurg 会显示两个链接，请粘贴这两个链接。如果无法上传，**Download Logs** 会以文件形式提供同样的内容，你可以把它作为附件添加。另外，还要粘贴 `zurg doctor` 的输出：
 
 | zurg 的运行方式 | 运行命令 |
 |---|---|
-| Linux 或 macOS 上的二进制文件 | 在 zurg 所在文件夹里执行 `./zurg doctor` |
-| Windows 上的二进制文件 | 在 zurg 所在文件夹里执行 `.\zurg.exe doctor` |
+| Linux 或 macOS 上的二进制文件 | 在 zurg 的文件夹中运行 `./zurg doctor` |
+| Windows 上的二进制文件 | 在 zurg 的文件夹中运行 `.\zurg.exe doctor` |
 | Docker | `docker compose exec zurg /app/zurg doctor --working-dir /config` |
 
-**对于 rex**，先在失败的那个内容上按一次 Play，然后粘贴 rex 日志的末尾部分。rex 会在日志里屏蔽 Plex token。
+**对于 rex**：对失败的内容按一次 Play，然后粘贴 rex 日志的末尾部分。rex 会在日志中屏蔽 Plex token。
 
 | rex 的运行方式 | 运行命令 |
 |---|---|
@@ -20,9 +20,9 @@
 | macOS 上的 launchd | `tail -n 200 ~/rex/rex.log` |
 | Windows 上的任务计划程序 | `Get-Content $HOME\rex\rex.log -Tail 200` |
 | Docker | `docker compose logs --tail=200 rex` |
-| 终端窗口 | 该窗口中的最后 200 行 |
+| 一个终端窗口 | 该窗口中的最后 200 行 |
 
-日志很长时，最关键的是错误、警告，以及 rex 对每次播放做出的判断。想只看这些内容，可以在 Linux、macOS 或 Docker 的命令末尾加上 `| grep -E 'ERROR|WARN|upstream|DECISION'`。在 Windows 上则运行 `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`。
+日志很长时，最重要的行是错误、警告，以及 rex 对每次播放所做的判断。若只想显示这些内容，可在 Linux、macOS 或 Docker 的命令后面加上 `| grep -E 'ERROR|WARN|upstream|DECISION'`；在 Windows 上则运行 `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`。
 
 ## 赞助者的远程帮助 {#remote-help-for-sponsors}
 

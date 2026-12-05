@@ -8,7 +8,7 @@ DMM 需要 TorBox 的付费套餐：Essential、Standard 或 Pro。请把你的 
 2. 点击 **Get API Key from Torbox**，它会打开 [torbox.app/settings](https://torbox.app/settings)，你的 API 密钥就在那里。
 3. 将密钥粘贴到 **API Key** 中，然后点击 **Save API Key**。
 
-![DMM's Connect Torbox page turning down a free-plan key, key blurred](../assets/dmm-torbox/01-free-plan.webp)
+![DMM 的 Connect Torbox 页面拒绝免费套餐的密钥，密钥已模糊处理](../assets/dmm-torbox/01-free-plan.webp)
 
 登录后，首页会显示 **Cast for TB** 和 **Requests**，**Debrid services** 会列出你的 TorBox 账户并带有 ✓。点击它可以查看你的套餐以及何时到期，或者点击 **Add another account** 添加其他账户，或点击 **Logout** 退出。
 

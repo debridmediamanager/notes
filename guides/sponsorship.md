@@ -35,7 +35,7 @@ The `dmm_api_key` features need a zurg nightly. The free public build does not i
 | Seven Jellyfin plugins for debrid and Usenet libraries and six Emby plugins for debrid libraries with nothing mounted | DMM's [Jellyfin](https://debridmediamanager.com/jellyfin) and [Emby](https://debridmediamanager.com/emby) pages |
 | Ten other streams per title in Stremio Cast and Kodi instead of five | DMM Settings for Real-Debrid, TorBox and AllDebrid; each provider's Cast page for the others |
 | NZB uploads go first with 2 TB of Usenet a day instead of 300 GB | DMM's Usenet tab |
-| The same priority and allowance for Sonarr and Radarr | Your DMM API key as the Password on DMM's [SABnzbd page](https://debridmediamanager.com/sabnzbd) |
+| The same priority and allowance for Sonarr and Radarr | Your DMM API key after your Real-Debrid token in API Key, as DMM's [SABnzbd page](https://debridmediamanager.com/sabnzbd) shows. Leave Password empty |
 | Three torrent uploads into Real-Debrid at once instead of one | The upload buttons on DMM search results and the library |
 | Add to DMM Wanted and a Wanted folder inside Kodi | Pair Kodi on DMM's [Kodi page](https://debridmediamanager.com/kodi) |
 | The DMM API for release names and cache checks and media details and metadata | [API docs](https://debridmediamanager.com/api-docs) |

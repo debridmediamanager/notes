@@ -134,7 +134,7 @@ flowchart TD
 
 当你希望 TorBox 负责下载和修复时，请选择 **TorBox hosted NZBs**。DMM 会把 NZB 发送到那里。当前的 zurg 每夜构建版使用提供方类型 `torbox_nzb`，并接受来自 watch directory 和 SABnzbd 接口的 NZB。[TorBox 托管的 Usenet](../zurg/providers/torbox-nzb.md) 中有对应的 zurg 设置说明。缓存未命中时，必须先下载完成才能播放。下载与种子共用名额。已保留的文件可能会过期，zurg 也不保证会重新获取过期的版本。请保留 NZB，以便之后再次获取。
 
-当你希望 zurg 通过你自己的新闻服务器账户读取内容（包括备用或区块账户）时，请选择**直接 Usenet**。它使用 `nzb` 加 NNTP 凭据。TorBox 的新闻服务器登录也属于这一类。它与 TorBox hosted NZBs 是分开的。请参阅 [TorBox NNTP](../zurg/providers/torbox-news-server.md) 和[它的套餐](https://torbox.app/pricing)。
+当你希望 zurg 通过你自己的新闻服务器账户读取内容（包括备用或流量包（block）账户）时，请选择**直接 Usenet**。它使用 `nzb` 加 NNTP 凭据。TorBox 的新闻服务器登录也属于这一类。它与 TorBox hosted NZBs 是分开的。请参阅 [TorBox NNTP](../zurg/providers/torbox-news-server.md) 和[它的套餐](https://torbox.app/pricing)。
 
 **一个 zurg 实例只能使用 `nzb` 或 `torbox_nzb` 其中之一。** 两者都会占用 NZB watch directory。若要同时运行，请使用单独的实例和工作目录。如果两者都设置了 `dmm_api_key`，请[在其中一个上关闭 `dmm-wanted` 来源](../zurg/guides/dmm-wanted.md#two-zurgs-on-one-key)，否则每个 Wanted 标题都会被获取两次。两者都可以与种子提供方并存。zurg 的 Stremio 插件会把它选中的版本提交到该实例所配置的任一 NZB 账户。使用 `torbox_nzb` 时，只有 TorBox 已经持有的版本能在插件的等待时间内开始，并且只有在没有其他 NZB 提交正在等待时才会如此。
 

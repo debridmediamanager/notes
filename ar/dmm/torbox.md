@@ -64,7 +64,7 @@ DMM يعمل مع خطة TorBox مدفوعة: Essential أو Standard أو Pro. 
 
 يحذف TorBox تنزيل Usenet بعد 30 يومًا من تخزينه مؤقتًا. أرسله مرة أخرى لاستعادته.
 
-## املأ الطلبات باستخدام TorBox {#fill-requests-with-torbox}
+## لبِّ الطلبات باستخدام TorBox {#fill-requests-with-torbox}
 
 يطلب مستخدمو Real-Debrid إصدارات على [لوحة الطلبات](https://debridmediamanager.com/requests) الخاصة بـ DMM. اضغط على **Requests** في الصفحة الرئيسية، ثم على **Fulfil** للإصدار الذي يكون مخزّنًا مؤقتًا على TorBox. فينتقل الإصدار من TorBox الخاص بك إلى Real-Debrid الخاص بهم. كل 10 عمليات إرسال تكسبك 7 أيام من مزايا الرعاية في DMM: راجع [اكسبها دون أن تدفع](../guides/sponsorship.md#earn-it-without-paying).
 
@@ -81,7 +81,7 @@ DMM يعمل مع خطة TorBox مدفوعة: Essential أو Standard أو Pro. 
 | تظهر فقط إصدارات **Instant TB** | شريحة **TB ✓** مفعّلة (`is:tb` في مربع الفلترة). اضغط عليها مرة أخرى، أو اضغط **Reset**. |
 | **No torrents found yet. Use Want above to have zurg fetch it once one turns up, or try the Usenet tab.** | لا توجد لدى DMM أي تورنتات لهذا العنوان حتى الآن. الحلقات الجديدة قد تستغرق وقتاً. جرّب تبويب **Usenet** أو عُد لاحقاً. |
 | في Stremio: **⚠️ TorBox refused your account** | يقبل TorBox مفتاح الإضافة لكنه يرفض تقديم الخدمة للحساب، غالباً لأن الخطة انتهت. تحقّق منه في [torbox.app/settings](https://torbox.app/settings). لا تحتاج إلى تغيير أي شيء في DMM. |
-| zurg: `Acquisition: dmm-torbox refused the search: No TorBox key linked.` | يحتاج مصدر `tb/cached` في [صفحة Torznab الخاصة بـ DMM](https://debridmediamanager.com/torznab) إلى ربط مفتاح TorBox الخاص بك ضمن **Link a provider key** في تلك الصفحة. تسجيل الدخول إلى TorBox داخل DMM لا يكفي. ويبقى `api_key` في zurg هو مفتاح DMM API الخاص بك. |
+| zurg: `Acquisition: dmm-torbox refused the search: No TorBox key linked.` | يحتاج مصدر الرعاة `tb/cached` في [صفحة Torznab الخاصة بـ DMM](https://debridmediamanager.com/torznab) إلى ربط مفتاح TorBox الخاص بك ضمن **Link a provider key** في تلك الصفحة. تسجيل الدخول إلى TorBox داخل DMM لا يكفي. ويبقى `api_key` في zurg هو مفتاح DMM API الخاص بك. |
 
 هل TorBox نفسه معطّل؟ تحقّق من [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me). متعثر؟ اسأل في منتدى **dmm-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [الحصول على المساعدة](../guides/remote-help.md) ما الذي يجب تضمينه.
 
@@ -89,7 +89,7 @@ DMM يعمل مع خطة TorBox مدفوعة: Essential أو Standard أو Pro. 
 
 ### هل دعم TorBox غير متاح في الخطة المجانية من zurg؟ {#is-torbox-support-not-on-the-free-tier-of-zurg}
 
-حسنًا. نسخة zurg العامة المجانية تعمل مع Real-Debrid فقط. أما TorBox والخدمات الأخرى وUsenet فموجودة في نسخ zurg الليلية الخاصة بالرعاة. يجب أن تكون خطة TorBox لديك مدفوعة أيضًا، لأن zurg لا يستطيع قراءة الحساب المجاني. قم بإعدادها باتباع [TorBox مع zurg](../zurg/providers/torbox.md).
+صحيح. نسخة zurg العامة المجانية تعمل مع Real-Debrid فقط. أما TorBox والخدمات الأخرى وUsenet فموجودة في نسخ zurg الليلية الخاصة بالرعاة. يجب أن تكون خطة TorBox لديك مدفوعة أيضًا، لأن zurg لا يستطيع قراءة الحساب المجاني. قم بإعدادها باتباع [TorBox مع zurg](../zurg/providers/torbox.md).
 
 ### هل يستخدم zurg خطة TorBox الخاطئة؟ {#zurg-uses-the-wrong-torbox-plan}
 

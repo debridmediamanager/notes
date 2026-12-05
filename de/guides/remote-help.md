@@ -2,17 +2,17 @@
 
 ## Im Discord fragen {#ask-in-discord}
 
-Erstelle im [Discord](https://discord.com/invite/7u4YjMThXP)-Forum einen Beitrag für das Tool, das du nutzt: **zurg-support**, **rex-support** oder **dmm-support**. Mach für jedes Problem einen eigenen Thread. Beschreib, was du gemacht hast, was du erwartet hast und was passiert ist. Füg die Details unten hinzu.
+Schreib in das [Discord](https://discord.com/invite/7u4YjMThXP)-Forum, je nachdem was du nutzt: **zurg-support**, **rex-support** oder **dmm-support**. Mach für jedes Problem einen eigenen Thread. Schreib, was du getan hast, was du erwartet hast und was stattdessen passiert ist. Füge die Details unten hinzu.
 
-**Für zurg** klickst du auf **Export Logs** im zurg-Dashboard und fügst die Links ein, die es dir gibt. Dabei wird zurgs Log und Config hochgeladen, mit deinen Tokens, Passwörtern und API-Keys entfernt. Falls der Upload nicht klappt, gibt dir **Download Logs** dasselbe als Datei zum Anhängen. Füg außerdem die Ausgabe von `zurg doctor` ein:
+**Für zurg** klick im Dashboard von zurg (unter Utilities) auf **Export Logs** und füge den Support-Code ein, den es anzeigt. Dabei werden das Log und die Konfiguration von zurg hochgeladen, ohne deine Tokens, Passwörter und API-Schlüssel. Ältere zurg-Versionen zeigen stattdessen zwei Links: Füge diese ein. Wenn der Upload nicht klappt, gibt dir **Download Logs** dasselbe als Datei zum Anhängen. Füge außerdem die Ausgabe von `zurg doctor` ein:
 
 | zurg läuft als | Ausführen |
 |---|---|
-| Die Binärdatei unter Linux oder macOS | `./zurg doctor` im zurg-Ordner |
-| Die Binärdatei unter Windows | `.\zurg.exe doctor` im zurg-Ordner |
+| Die Binary unter Linux oder macOS | `./zurg doctor` im Ordner von zurg |
+| Die Binary unter Windows | `.\zurg.exe doctor` im Ordner von zurg |
 | Docker | `docker compose exec zurg /app/zurg doctor --working-dir /config` |
 
-**Für rex** drückst du einmal auf **Play** bei dem, was fehlschlägt, und fügst dann das Ende von rex' Log ein. rex maskiert die Plex-Tokens darin.
+**Für rex** drück einmal Play bei dem, was fehlschlägt, und füge dann das Ende von rex' Log ein. rex maskiert darin die Plex-Tokens.
 
 | rex läuft als | Ausführen |
 |---|---|
@@ -22,7 +22,7 @@ Erstelle im [Discord](https://discord.com/invite/7u4YjMThXP)-Forum einen Beitrag
 | Docker | `docker compose logs --tail=200 rex` |
 | Ein Terminalfenster | Die letzten 200 Zeilen in diesem Fenster |
 
-In einem langen Log sind die wichtigsten Zeilen die Fehler, die Warnungen und die Entscheidungen, die rex für jeden Abspielvorgang getroffen hat. Füg `| grep -E 'ERROR|WARN|upstream|DECISION'` an die Zeile für Linux, macOS oder Docker an, um nur diese zu sehen. Unter Windows führst du stattdessen `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50` aus.
+Bei einem langen Log sind die wichtigsten Zeilen die Fehler, die Warnungen und das, was rex bei jeder Wiedergabe entschieden hat. Hänge `| grep -E 'ERROR|WARN|upstream|DECISION'` an die Zeile für Linux, macOS oder Docker an, um nur diese anzuzeigen. Unter Windows führ stattdessen `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50` aus.
 
 ## Remote-Hilfe für Sponsoren {#remote-help-for-sponsors}
 

@@ -8,20 +8,20 @@ DMM funktioniert mit einem bezahlten TorBox-Tarif: Essential, Standard oder Pro.
 2. **Get API Key from Torbox** drücken. Dabei öffnet sich [torbox.app/settings](https://torbox.app/settings), dort findest du deinen API-Schlüssel.
 3. Den Schlüssel in **API Key** einfügen und **Save API Key** drücken.
 
-![DMM's Connect Torbox page turning down a free-plan key, key blurred](../assets/dmm-torbox/01-free-plan.webp)
+![DMMs Seite Connect Torbox lehnt einen Schlüssel eines Free-Tarifs ab, Schlüssel unkenntlich gemacht](../assets/dmm-torbox/01-free-plan.webp)
 
 Sobald du drin bist, zeigt die Startseite **Cast for TB** und **Requests** an, und **Debrid services** listet dein TorBox-Konto mit einem ✓. Wenn du darauf drückst, siehst du deinen Tarif und wann er abläuft, oder du kannst **Add another account** oder **Logout** wählen.
 
 ## Was jeder Tarif kann {#what-each-plan-can-do}
 
-Wenn du dich mit einem Free-Plan-Schlüssel anmeldest, zeigt DMM **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** an. Die [Preisseite von TorBox](https://torbox.app/pricing) listet API-Zugriff im Free-Plan nicht auf, und Usenet gibt es nur im Pro-Plan.
+Wenn du dich mit einem Free-Plan-Schlüssel anmeldest, zeigt DMM **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** an. Die [Preisseite von TorBox](https://torbox.app/pricing) führt API-Zugriff im Free-Plan als nicht enthalten auf, und Usenet gibt es nur im Pro-Plan.
 
-| | Free | Essential or Standard | Pro |
+| | Free | Essential oder Standard | Pro |
 |---|---|---|---|
-| Sign in to DMM | No | Yes | Yes |
-| **Instant TB**, **DL with TB**, the library and **Cast (TB)** | No | Yes | Yes |
-| Send Usenet releases to TorBox | No | No | Yes |
-| Downloads at once (TorBox's active slots) | 1 | 3 or 5 | 10 |
+| Bei DMM anmelden | Nein | Ja | Ja |
+| **Instant TB**, **DL with TB**, die Bibliothek und **Cast (TB)** | Nein | Ja | Ja |
+| Usenet-Releases an TorBox senden | Nein | Nein | Ja |
+| Gleichzeitige Downloads (aktive Slots bei TorBox) | 1 | 3 oder 5 | 10 |
 
 ## Finde, was TorBox schon hat {#find-what-torbox-already-has}
 
@@ -39,7 +39,7 @@ Drück auf **Library**. Dort siehst du deine TorBox-Torrents und Web-Downloads.
 
 - **TB Add** öffnet **Add to your TB library**. Hier kannst du Magnet-Links einfügen, `.torrent`-Dateien hochladen oder direkte Download-Links einfügen, die TorBox als Web-Downloads abruft.
 - **Backup** speichert deine Liste in einer Datei. **TB Restore** fügt eine gespeicherte Liste wieder hinzu.
-- Alles Weitere funktioniert wie bei jedem anderen Dienst: siehe [your library](index.md#your-library).
+- Alles Weitere funktioniert wie bei jedem anderen Dienst: siehe [deine Bibliothek](index.md#your-library).
 
 Usenet-Downloads, die du an TorBox geschickt hast, sind nicht in der DMM-Bibliothek. Du findest sie auf der TorBox-Website, in der Zeile **DMM TB Library** von DMM Cast in Stremio oder über [TorBox gehostetes Usenet](../zurg/providers/torbox-nzb.md) in zurg.
 

@@ -2,9 +2,9 @@
 
 ## Tanya di Discord {#ask-in-discord}
 
-Posting di forum [Discord](https://discord.com/invite/7u4YjMThXP) untuk yang kamu pakai: **zurg-support** **rex-support** atau **dmm-support**. Buat satu thread untuk setiap masalah. Jelaskan apa yang kamu lakukan, apa yang kamu harapkan, dan apa yang terjadi. Tambahkan detail di bawah ini.
+Posting di [forum Discord](https://discord.com/invite/7u4YjMThXP) untuk apa yang Anda gunakan: **zurg-support**, **rex-support**, atau **dmm-support**. Buka satu thread untuk setiap masalah. Sebutkan apa yang Anda lakukan, apa yang Anda harapkan, dan apa yang terjadi. Tambahkan detail di bawah ini.
 
-**Untuk zurg**, klik **Export Logs** di dashboard zurg lalu tempel link yang diberikan. Link itu akan mengunggah log dan config zurg dengan token, password, dan API key kamu sudah dihapus. Kalau tidak bisa mengunggah, **Download Logs** memberi hasil yang sama sebagai file yang bisa kamu lampirkan. Tempel juga output dari `zurg doctor`:
+**Untuk zurg**, klik **Export Logs** di dashboard zurg (di bawah **Utilities**) lalu tempel kode dukungan yang ditampilkan. Fitur itu mengunggah log dan konfigurasi zurg dengan token, kata sandi, dan API key Anda sudah dihapus. zurg versi lama menampilkan dua tautan sebagai gantinya: tempel keduanya. Jika tidak bisa mengunggah, **Download Logs** memberi Anda file yang sama untuk dilampirkan. Tempel juga apa yang dicetak oleh `zurg doctor`:
 
 | zurg berjalan sebagai | Jalankan |
 |---|---|
@@ -12,7 +12,7 @@ Posting di forum [Discord](https://discord.com/invite/7u4YjMThXP) untuk yang kam
 | Binary di Windows | `.\zurg.exe doctor` di folder zurg |
 | Docker | `docker compose exec zurg /app/zurg doctor --working-dir /config` |
 
-**Untuk rex**, tekan Play sekali pada yang gagal, lalu tempel bagian akhir log rex. rex menyamarkan token Plex di dalam log.
+**Untuk rex**, tekan Play sekali pada yang gagal, lalu tempel bagian akhir log rex. rex menyamarkan token Plex di dalamnya.
 
 | rex berjalan sebagai | Jalankan |
 |---|---|
@@ -22,7 +22,7 @@ Posting di forum [Discord](https://discord.com/invite/7u4YjMThXP) untuk yang kam
 | Docker | `docker compose logs --tail=200 rex` |
 | Jendela terminal | 200 baris terakhir di jendela itu |
 
-Di log yang panjang, baris yang paling penting adalah error, warning, dan keputusan rex untuk setiap play. Tambahkan `| grep -E 'ERROR|WARN|upstream|DECISION'` ke perintah Linux, macOS, atau Docker untuk hanya menampilkan baris itu. Di Windows, jalankan `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
+Dalam log yang panjang, baris yang paling penting adalah error, peringatan, dan keputusan rex untuk setiap Play. Tambahkan `| grep -E 'ERROR|WARN|upstream|DECISION'` ke baris Linux, macOS, atau Docker untuk hanya menampilkan baris tersebut, atau di Windows jalankan `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
 
 ## Bantuan jarak jauh untuk sponsor {#remote-help-for-sponsors}
 

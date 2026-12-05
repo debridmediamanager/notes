@@ -25,20 +25,20 @@ Fitur `dmm_api_key` membutuhkan build nightly zurg. Build publik gratis tidak me
 
 ## DMM
 
-| Yang kamu dapat | Di mana |
+| Yang Anda dapatkan | Lokasi |
 |---|---|
-| Daftar keinginan (wanted) yang diambil zurg beserta episode baru dan peningkatan kualitas. Isi dari DMM atau Kodi atau daftar Trakt, MDBList, TMDB dan Simkl, atau backup Radarr atau Sonarr | [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md) |
-| Permintaan dari Seerr atau Overseerr atau Jellyseerr masuk ke daftar keinginan kamu | [Seerr lewat DMM](../dmm/seerr.md) |
-| Hasil Easynews apa pun dikirim ke zurg kamu dalam sekali klik | Hasil Easynews di halaman film atau acara di DMM |
-| DMM sebagai indexer Newznab untuk Usenet | Halaman [Newznab](https://debridmediamanager.com/newznab) DMM |
-| DMM sebagai indexer Torznab dengan feed khusus cached untuk Real-Debrid dan AllDebrid dan Debrid-Link dan TorBox dan Premiumize dan Offcloud | Halaman [Torznab](https://debridmediamanager.com/torznab) DMM. TorBox dan Premiumize dan Offcloud juga memerlukan kunci layanan yang sudah ditautkan |
+| Daftar keinginan yang diambil zurg beserta episode baru dan peningkatan kualitas. Isi dari DMM atau Kodi atau daftar Trakt, MDBList, TMDB dan Simkl, atau cadangan Radarr atau Sonarr | [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md) |
+| Permintaan dari Seerr atau Overseerr atau Jellyseerr masuk ke daftar keinginan Anda | [Seerr lewat DMM](../dmm/seerr.md) |
+| Hasil Easynews apa pun dikirim ke zurg Anda hanya dengan satu klik | Hasil Easynews di halaman film atau acara di DMM |
+| DMM sebagai indexer Newznab untuk Usenet | [Halaman Newznab](https://debridmediamanager.com/newznab) DMM |
+| DMM sebagai indexer Torznab dengan feed khusus yang sudah ter-cache untuk Real-Debrid dan AllDebrid dan Debrid-Link dan TorBox dan Premiumize dan Offcloud | [Halaman Torznab](https://debridmediamanager.com/torznab) DMM. TorBox, Premiumize, dan Offcloud juga membutuhkan kunci layanan yang tertaut |
 | Tujuh plugin Jellyfin untuk library debrid dan Usenet, dan enam plugin Emby untuk library debrid tanpa ada yang di-mount | Halaman [Jellyfin](https://debridmediamanager.com/jellyfin) dan [Emby](https://debridmediamanager.com/emby) DMM |
-| Sepuluh stream lain per judul di Stremio Cast dan Kodi, bukan lima | Pengaturan DMM untuk Real-Debrid, TorBox dan AllDebrid; halaman Cast tiap provider untuk yang lainnya |
-| Upload NZB didahulukan dengan kuota 2 TB Usenet per hari, bukan 300 GB | Tab Usenet di DMM |
-| Prioritas dan kuota yang sama untuk Sonarr dan Radarr | API key DMM kamu sebagai Password di halaman [SABnzbd](https://debridmediamanager.com/sabnzbd) DMM |
-| Tiga upload torrent ke Real-Debrid sekaligus, bukan satu | Tombol upload di hasil pencarian DMM dan library |
-| Tambah ke DMM Wanted dan folder Wanted di dalam Kodi | Pairing Kodi di halaman [Kodi](https://debridmediamanager.com/kodi) DMM |
-| API DMM untuk nama rilis, pengecekan cache, detail media, dan metadata | [API docs](https://debridmediamanager.com/api-docs) |
+| Sepuluh stream lain per judul di Stremio Cast dan Kodi, bukan lima | Pengaturan DMM untuk Real-Debrid, TorBox, dan AllDebrid; halaman Cast masing-masing penyedia untuk yang lain |
+| Unggahan NZB didahulukan dengan kuota Usenet 2 TB per hari, bukan 300 GB | Tab Usenet di DMM |
+| Prioritas dan kuota yang sama untuk Sonarr dan Radarr | Kunci API DMM Anda setelah token Real-Debrid Anda di API Key, seperti yang ditunjukkan [halaman SABnzbd](https://debridmediamanager.com/sabnzbd) DMM. Biarkan Password kosong |
+| Tiga unggahan torrent sekaligus ke Real-Debrid, bukan satu | Tombol unggah di hasil pencarian DMM dan library |
+| Add to DMM Wanted dan folder Wanted di dalam Kodi | Pasangkan Kodi di [halaman Kodi](https://debridmediamanager.com/kodi) DMM |
+| API DMM untuk nama rilis, pemeriksaan cache, detail media, dan metadata | [Dokumentasi API](https://debridmediamanager.com/api-docs) |
 
 ## rex
 

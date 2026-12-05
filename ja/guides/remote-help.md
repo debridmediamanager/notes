@@ -2,27 +2,27 @@
 
 ## Discordで質問する {#ask-in-discord}
 
-[Discord](https://discord.com/invite/7u4YjMThXP) のフォーラムに、使っているものに合わせて投稿してください: **zurg-support**、**rex-support**、または **dmm-support**。問題ごとにスレッドを1つ作ってください。何をしたか、何を期待したか、実際に何が起きたかを書いてください。以下の詳細も追加してください。
+[Discord](https://discord.com/invite/7u4YjMThXP) のフォーラムに、使っているものに合わせて投稿してください: **zurg-support**、**rex-support**、または **dmm-support**。問題ごとにスレッドを1つずつ作成してください。何をしたか、何を期待したか、実際に何が起きたかを書いてください。以下の詳細も添えてください。
 
-**zurg の場合**、zurg のダッシュボードで **Export Logs** をクリックし、表示されたリンクを貼り付けてください。zurg のログと設定を、トークン、パスワード、API キーを取り除いた状態でアップロードします。アップロードできない場合は、**Download Logs** で同じものをファイルとして取得し、添付してください。あわせて `zurg doctor` の出力も貼り付けてください。
+**zurg の場合**は、zurg のダッシュボードで（Utilities の下にある）**Export Logs** をクリックし、表示されるサポートコードを貼り付けてください。これで、トークン、パスワード、API キーを削除したうえで、zurg のログと設定がアップロードされます。古いバージョンの zurg では、代わりに 2 つのリンクが表示されます。その場合はそれらを貼り付けてください。アップロードできない場合は、**Download Logs** を使うと同じ内容をファイルとして取得でき、添付できます。さらに `zurg doctor` の出力も貼り付けてください:
 
-| zurg の実行方法 | 実行するコマンド |
+| zurg の実行形態 | 実行コマンド |
 |---|---|
-| Linux または macOS でバイナリを実行 | zurg のフォルダで `./zurg doctor` |
-| Windows でバイナリを実行 | zurg のフォルダで `.\zurg.exe doctor` |
+| Linux または macOS のバイナリ | zurg のフォルダで `./zurg doctor` |
+| Windows のバイナリ | zurg のフォルダで `.\zurg.exe doctor` |
 | Docker | `docker compose exec zurg /app/zurg doctor --working-dir /config` |
 
-**rex の場合**、失敗する操作で一度 **Play** を押してから、rex のログの末尾を貼り付けてください。rex はログ内の Plex トークンをマスクします。
+**rex の場合**は、失敗する再生を **Play** で 1 回再生してから、rex のログの末尾を貼り付けてください。rex はログ内の Plex トークンを隠します。
 
-| rex の実行方法 | 実行するコマンド |
+| rex の実行形態 | 実行コマンド |
 |---|---|
-| Linux で systemd サービスとして実行 | `journalctl --user -u rex -n 200 --no-pager` |
-| macOS で launchd を使用 | `tail -n 200 ~/rex/rex.log` |
-| Windows で Task Scheduler を使用 | `Get-Content $HOME\rex\rex.log -Tail 200` |
+| Linux 上の systemd サービス | `journalctl --user -u rex -n 200 --no-pager` |
+| macOS 上の launchd | `tail -n 200 ~/rex/rex.log` |
+| Windows 上の Task Scheduler | `Get-Content $HOME\rex\rex.log -Tail 200` |
 | Docker | `docker compose logs --tail=200 rex` |
-| ターミナルウィンドウで実行 | そのウィンドウの最後の200行 |
+| ターミナルウィンドウ | そのウィンドウの最後の 200 行 |
 
-長いログでは、特に大事なのはエラー、警告、そして rex が各再生について下した判断です。Linux、macOS、Docker のコマンドの末尾に `| grep -E 'ERROR|WARN|upstream|DECISION'` を追加すると、それだけを表示できます。Windows では `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50` を実行してください。
+長いログでは、特に重要なのはエラー、警告、そして rex が各再生について下した判断（DECISION）の行です。Linux、macOS、Docker のコマンドに `| grep -E 'ERROR|WARN|upstream|DECISION'` を追加すると、これらの行だけを表示できます。Windows の場合は `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50` を実行してください。
 
 ## スポンサー向けのリモートサポート {#remote-help-for-sponsors}
 

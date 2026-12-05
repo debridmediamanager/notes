@@ -15,7 +15,7 @@ Di HP, geser tabel ke samping untuk melihat semua kolomnya.
 | Saya punya / ingin… | Pilih jalur ini | Kenapa pilih ini? | Yang perlu kamu siapkan |
 |---|---|---|---|
 | Stremio atau Nuvio dan akun debrid atau Easynews; tanpa server untuk dirawat | **[DMM Cast](../dmm/stremio.md) → Stremio atau Nuvio**, atau addon stream yang sudah kamu punya | Tonton lewat akunmu tanpa menjalankan zurg, rex, atau media server | Addon dan provider harus menyediakan stream yang bisa diputar; perangkat yang menangani pemutarannya |
-| Kodi dan akun debrid, Easynews, atau TorBox Pro | **Addon Kodi DMM → akunmu** | Jelajahi, cari, dan putar di dalam Kodi; pasangkan dari HP kamu. Library TorBox di addon mencakup unduhan NZB yang di-host | Kodi yang melakukan pemutaran. Daftar Wanted sponsor tetap butuh zurg untuk memenuhi permintaan |
+| Kodi dan akun debrid, Easynews, atau TorBox Pro | **Addon Kodi DMM → akunmu** | Jelajahi, cari, dan putar di dalam Kodi; pasangkan dari HP kamu. Library TorBox di addon mencakup unduhan NZB yang di-host | Kodi yang melakukan pemutaran. Daftar keinginan sponsor tetap butuh zurg untuk memenuhi permintaan |
 | Satu film untuk ditonton di pemutar biasa | **DMM Watch → pemutar eksternal** | Tidak perlu server library | Pasang pemutar yang didukung dan pilih file yang bisa diputarnya |
 | Infuse, Kodi, atau pemutar WebDAV lain | **Provider WebDAV** tanpa host; **zurg → pemutar WebDAV** saat ada host yang bisa tetap menyala | Jelajahi library cloud tanpa Plex, Jellyfin, Emby, atau rex | Real-Debrid, AllDebrid, Premiumize, TorBox, dan Debrid-Link menyediakan WebDAV sendiri, dengan susunan folder sendiri. Offcloud tidak punya, jadi perlu zurg. zurg butuh host yang tetap menyala selama kamu menonton |
 | Plex Media Server sudah berjalan | **zurg → folder ter-mount → Plex Media Server → aplikasi Plex** | Pertahankan server, library, dan alur kerja yang sudah ada | Jalankan zurg dan filesystem mount bersama server; pemindaian membaca file remote |
@@ -140,7 +140,7 @@ flowchart TD
 
 **Pilih DMM → Real-Debrid** kalau kamu mau rilisnya masuk ke library RD kamu. Ini transfer hosted dengan antrean dan kuota. Job yang belum ada di cache butuh waktu. Ini tidak menambahkan dukungan NNTP native ke Real-Debrid maupun provider debrid lain. Hasil DMM dan [halaman Transfers](https://debridmediamanager.com/transfers) menunjukkan progresnya.
 
-Easynews **Watch** dan **Cast** memutar file HTTP-nya, dan **Download NZB** menyimpan NZB dari rilis itu. **Send to zurg** mengirim NZB tersebut ke daftar Wanted sponsor kamu. Ini butuh backend NZB yang sudah dikonfigurasi. Login Easynews di DMM tidak mengonfigurasi akun NZB milik zurg.
+Easynews **Watch** dan **Cast** memutar file HTTP-nya, dan **Download NZB** menyimpan NZB dari rilis itu. **Send to zurg** mengirim NZB tersebut ke daftar keinginan sponsor kamu. Ini butuh backend NZB yang sudah dikonfigurasi. Login Easynews di DMM tidak mengonfigurasi akun NZB milik zurg.
 
 ### Bagaimana dengan tautan HTTP? {#what-about-http-links}
 
@@ -150,7 +150,7 @@ Dialog **Add** di TorBox milik DMM menerima tautan HTTP(S) langsung sebagai web 
 
 ## Tentukan cara judul ditambahkan {#decide-how-titles-get-added}
 
-Pemilihan judul dan pemutaran adalah dua hal terpisah. Anda bisa mengubah cara sebuah judul diminta tanpa harus mengganti aplikasi yang Anda pakai untuk menonton.
+Pengambilan konten dan pemutaran adalah dua hal terpisah. Anda bisa mengubah cara sebuah judul diminta tanpa harus mengganti aplikasi yang Anda pakai untuk menonton.
 
 | Cara memilih judul | Rute | Mengapa memakai ini? |
 |---|---|---|
@@ -163,7 +163,7 @@ Pemilihan judul dan pemutaran adalah dua hal terpisah. Anda bisa mengubah cara s
 
 Untuk rute arr DMM + zurg yang direkomendasikan, **DMM adalah indexer dan zurg adalah download client**. DMM menawarkan [Torznab](https://debridmediamanager.com/torznab) dan [Newznab](https://debridmediamanager.com/newznab). Keduanya butuh sponsorship aktif. Prowlarr opsional. zurg menyediakan antarmuka [qBittorrent](../zurg/guides/sonarr-radarr-torrents.md) dan [SABnzbd](../zurg/guides/sonarr-radarr.md). Anda tidak perlu aplikasi downloader itu di samping zurg. [zurg juga bisa mencari untuk arr](../zurg/guides/sonarr-radarr-fetch.md).
 
-Jika Anda ingin **salinan lokal lengkap**, unduh file dari provider atau zurg Anda. Anda juga bisa memakai fitur offline-download dari player, atau downloader biasa dan library disk. Cek kuota, lalu putar file yang tersimpan tanpa jaringan. File virtual zurg dengan tautan `.strm` dan [katalog debrid lokal](../zurg/guides/local-libraries.md) bukan salinan offline. Katalog lokal hanya menyimpan catatan saja. Pemutaran tetap bergantung pada provider.
+Jika Anda ingin **salinan lokal lengkap**, unduh file dari provider atau zurg Anda. Anda juga bisa memakai fitur offline-download dari player, atau downloader biasa dan library disk. Cek kuota, lalu putar file yang tersimpan tanpa jaringan. File virtual zurg, tautan `.strm`, dan [katalog debrid lokal](../zurg/guides/local-libraries.md) bukan salinan offline. Katalog lokal hanya menyimpan catatan saja. Pemutaran tetap bergantung pada provider.
 
 ## Pertimbangan penting sebelum memasang {#the-tradeoffs-that-matter-before-installing}
 
@@ -184,7 +184,7 @@ Infuse mendukung [WebDAV dan network share lainnya](https://support.firecore.com
 
 Ada juga [rilis zurg gratis lama](https://github.com/debridmediamanager/zurg-public/releases). Itu hanya Real-Debrid dengan format config yang berbeda. Setup multi-provider Usenet dan Android di sini memakai build nightly sponsor.
 
-**rex punya batasan kompatibilitasnya sendiri.** Ia adalah server aplikasi Plex yang independen. Ia bukan Plex Media Server atau plugin Plex. Gunakan [FAQ](../rex/faq.md) untuk perangkat yang sudah diuji, penggunaan remote dengan transcoding, dan rekomendasi akun baru. Server Plex tradisional bisa berjalan berdampingan dengan rex.
+**rex punya batasan kompatibilitasnya sendiri.** Ia adalah server aplikasi Plex yang independen. Ia bukan Plex Media Server atau plugin Plex. Gunakan [FAQ](../rex/faq.md) untuk perangkat yang sudah diuji, transcoding, penggunaan remote, dan rekomendasi akun baru. Server Plex tradisional bisa berjalan berdampingan dengan rex.
 
 ## Kebutuhan yang bisa mengubah jalur {#needs-that-can-change-the-route}
 

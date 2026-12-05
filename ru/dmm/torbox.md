@@ -64,9 +64,9 @@ DMM работает с платным тарифом TorBox: Essential, Standar
 
 TorBox удаляет загрузку Usenet через 30 дней после того, как закэширует её. Чтобы вернуть её, отправьте релиз снова.
 
-## Заполнение запросов через TorBox {#fill-requests-with-torbox}
+## Выполнение запросов через TorBox {#fill-requests-with-torbox}
 
-Пользователи Real-Debrid просят релизы на доске запросов DMM — [request board](https://debridmediamanager.com/requests). Нажмите **Requests** на главной странице, затем **Fulfil** у релиза, который TorBox уже закешировал. Он уходит из вашего TorBox к ним на Real-Debrid. За каждые 10 отправок вы получаете 7 дней бонусов спонсора DMM: см. [earn it without paying](../guides/sponsorship.md#earn-it-without-paying).
+Пользователи Real-Debrid просят релизы на доске запросов DMM — [request board](https://debridmediamanager.com/requests). Нажмите **Requests** на главной странице, затем **Fulfil** у релиза, который TorBox уже закешировал. Он уходит из вашего TorBox к ним на Real-Debrid. За каждые 10 отправок вы получаете 7 дней бонусов спонсора DMM: см. [как получить их без оплаты](../guides/sponsorship.md#earn-it-without-paying).
 
 ## Если что-то не работает {#when-something-is-wrong}
 
@@ -89,7 +89,7 @@ TorBox сейчас недоступен или проблема только у
 
 ### Нет поддержки TorBox на бесплатном тарифе zurg? {#is-torbox-support-not-on-the-free-tier-of-zurg}
 
-Ладно. Публичная бесплатная сборка zurg работает только с Real-Debrid. TorBox, остальные сервисы и Usenet есть в ночных сборках zurg для спонсоров. Ваш план TorBox тоже должен быть платным, так как zurg не может работать с бесплатным аккаунтом. Настраивайте по инструкции [TorBox с zurg](../zurg/providers/torbox.md).
+Верно. Публичная бесплатная сборка zurg работает только с Real-Debrid. TorBox, остальные сервисы и Usenet есть в ночных сборках zurg для спонсоров. Ваш план TorBox тоже должен быть платным, так как zurg не может работать с бесплатным аккаунтом. Настраивайте по инструкции [TorBox с zurg](../zurg/providers/torbox.md).
 
 ### zurg использует не тот тариф TorBox? {#zurg-uses-the-wrong-torbox-plan}
 

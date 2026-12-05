@@ -4,7 +4,7 @@
 
 Post in the [Discord](https://discord.com/invite/7u4YjMThXP) forum for what you use: **zurg-support** **rex-support** or **dmm-support**. Open one thread per problem. Say what you did what you expected and what happened. Add the details below.
 
-**For zurg**, click **Export Logs** on zurg's dashboard and paste the links it gives you. It uploads zurg's log and config with your tokens, passwords and API keys removed. If it cannot upload, **Download Logs** gives you the same thing as a file to attach. Also paste what `zurg doctor` prints:
+**For zurg**, click **Export Logs** on zurg's dashboard (under Utilities) and paste the support code it shows. It uploads zurg's log and config with your tokens, passwords and API keys removed. An older zurg shows two links instead: paste those. If it cannot upload, **Download Logs** gives you the same thing as a file to attach. Also paste what `zurg doctor` prints:
 
 | zurg runs as | Run |
 |---|---|

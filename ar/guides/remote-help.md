@@ -2,19 +2,19 @@
 
 ## اسأل في Discord {#ask-in-discord}
 
-انشر في منتدى [Discord](https://discord.com/invite/7u4YjMThXP) الخاص بالأداة التي تستخدمها: **zurg-support** أو **rex-support** أو **dmm-support**. افتح موضوعًا منفصلًا لكل مشكلة. اذكر ما فعلته، وما كنت تتوقعه، وما حدث فعلًا. وأضف التفاصيل التالية.
+انشر في منتدى [Discord](https://discord.com/invite/7u4YjMThXP) الخاص بالأداة التي تستخدمها: **zurg-support** أو **rex-support** أو **dmm-support**. افتح موضوعًا واحدًا لكل مشكلة. اذكر ما فعلته، وما كنت تتوقعه، وما حدث. أضف التفاصيل التالية.
 
-**بالنسبة إلى zurg**، انقر على **Export Logs** في لوحة zurg، والصق الروابط التي يعطيها لك. فهو يرفع سجل zurg وملف إعداداته بعد حذف الرموز المميزة وكلمات المرور ومفاتيح API منهما. إذا تعذّر الرفع، فإن **Download Logs** يعطيك الشيء نفسه كملف لترفقه. والصق أيضًا ناتج الأمر `zurg doctor`:
+**بالنسبة إلى zurg**، اضغط على **Export Logs** في لوحة zurg (ضمن Utilities) والصق رمز الدعم الذي يظهر. فهو يرفع سجل zurg وإعداداته مع حذف الرموز وكلمات المرور ومفاتيح API. أما الإصدارات الأقدم من zurg فتعرض رابطين بدلًا من ذلك، فالصقهما. إذا تعذر الرفع، فإن **Download Logs** يمنحك الملف نفسه لإرفاقه. والصق أيضًا ما يطبعه الأمر `zurg doctor`:
 
-| يعمل zurg كـ | شغّل |
+| تشغيل zurg كـ | الأمر |
 |---|---|
-| الملف التنفيذي على Linux أو macOS | `./zurg doctor` داخل مجلد zurg |
-| الملف التنفيذي على Windows | `.\zurg.exe doctor` داخل مجلد zurg |
+| الملف التنفيذي على Linux أو macOS | `./zurg doctor` في مجلد zurg |
+| الملف التنفيذي على Windows | `.\zurg.exe doctor` في مجلد zurg |
 | Docker | `docker compose exec zurg /app/zurg doctor --working-dir /config` |
 
-**بالنسبة إلى rex**، اضغط **Play** مرة واحدة على العنصر الذي يفشل، ثم الصق نهاية سجل rex. يخفي rex رموز Plex في السجل.
+**بالنسبة إلى rex**، اضغط Play مرة واحدة على ما يفشل، ثم والصق نهاية سجل rex. يخفي rex رموز Plex داخله.
 
-| يعمل rex كـ | شغّل |
+| تشغيل rex كـ | الأمر |
 |---|---|
 | خدمة systemd على Linux | `journalctl --user -u rex -n 200 --no-pager` |
 | launchd على macOS | `tail -n 200 ~/rex/rex.log` |
@@ -22,7 +22,7 @@
 | Docker | `docker compose logs --tail=200 rex` |
 | نافذة طرفية | آخر 200 سطر في تلك النافذة |
 
-في السجل الطويل، أهم الأسطر هي الأخطاء والتحذيرات وما قرره rex لكل عملية تشغيل. أضف `| grep -E 'ERROR|WARN|upstream|DECISION'` إلى سطر Linux أو macOS أو Docker لعرض هذه الأسطر فقط. أما على Windows فشغّل `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
+في السجل الطويل، أهم الأسطر هي الأخطاء والتحذيرات وما قرره rex لكل تشغيل. أضف `| grep -E 'ERROR|WARN|upstream|DECISION'` إلى أمر Linux أو macOS أو Docker لعرض هذه الأسطر فقط، أو على Windows شغّل `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
 
 ## المساعدة عن بُعد للرعاة {#remote-help-for-sponsors}
 

@@ -45,10 +45,10 @@ Cast هنا تعني إضافة DMM، وليس Chromecast أو عكس الشاش
 ## ما الذي يمكنك فعله أيضًا في Stremio {#what-else-you-get-in-stremio}
 
 - **DMM Cast PM ✨ · Cast a file inside a torrent** على كل فيلم وحلقة. يفتح هذا العنوان على DMM، فتقدر تختار منه إصداراً لإرساله (cast).
-- حتى خمسة تدفقات إضافية من casts الآخرين ومن الإصدارات الموجودة أصلاً لدى مزوّدك. اضبط العدد تحت **Other streams limit** في صفحة Cast. الرعاة يقدرون يرفعونه إلى عشرة.
-- صفوف في لوحة Stremio: **DMM PM Movies** و**DMM PM TV Shows** تحتوي على casts الخاصة بك. **DMM PM Library** يحتوي كل ما في حسابك، وكل عنصر يفتح مع ملفاته. Easynews ليس له صف Library.
+- حتى خمسة تدفقات إضافية من عمليات الإرسال لدى الآخرين ومن الإصدارات الموجودة أصلاً لدى مزوّدك. اضبط العدد تحت **Other streams limit** في صفحة Cast. الرعاة يقدرون يرفعونه إلى عشرة.
+- صفوف في لوحة Stremio: **DMM PM Movies** و**DMM PM TV Shows** تحتوي على عمليات الإرسال الخاصة بك. **DMM PM Library** يحتوي كل ما في حسابك، وكل عنصر يفتح مع ملفاته. Easynews ليس له صف Library.
 - لا تريد الصفوف؟ ثبّت الإضافة باستخدام **Without catalogs** ← **Install (web)** بدلاً من ذلك. التدفقات ستظهر مع ذلك.
-- **Manage Casted Links** في صفحة Cast يعرض casts الخاصة بك. ضع علامة على ما تريد حذفه (أو **Select All**) واضغط **Delete Selected** لإزالته من Stremio.
+- **Manage Casted Links** في صفحة Cast يعرض عمليات الإرسال الخاصة بك. ضع علامة على ما تريد حذفه (أو **Select All**) واضغط **Delete Selected** لإزالته من Stremio.
 - **Hide "Cast a file inside a torrent" option** في صفحة Cast يزيل صف ✨.
 
 على Debrid-Link، الإرسال يضيف الإصدار إلى حسابك. الإصدار الذي لا يملكه Debrid-Link بعد يبدأ تنزيلاً فعلياً ويستهلك واحداً من أصل 50 torrent لهذا اليوم.

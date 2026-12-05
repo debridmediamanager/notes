@@ -2,9 +2,9 @@
 
 ## Pregunta en Discord {#ask-in-discord}
 
-Publica en el foro de [Discord](https://discord.com/invite/7u4YjMThXP) lo que uses: **zurg-support**, **rex-support** o **dmm-support**. Abre un hilo por cada problema. Di qué hiciste, qué esperabas y qué pasó. Añade los detalles de abajo.
+Publica en el foro de [Discord](https://discord.com/invite/7u4YjMThXP) que corresponda a lo que uses: **zurg-support**, **rex-support** o **dmm-support**. Abre un hilo por cada problema. Explica qué hiciste, qué esperabas y qué pasó. Añade los detalles de abajo.
 
-**Para zurg**, haz clic en **Export Logs** en el panel de zurg y pega los enlaces que te dé. Sube el log y la configuración de zurg con tus tokens, contraseñas y claves de API eliminados. Si no puede subirlos, **Download Logs** te da lo mismo como archivo para adjuntar. Pega también lo que imprime `zurg doctor`:
+**Para zurg**, haz clic en **Export Logs** en el panel de zurg (en Utilities) y pega el código de soporte que muestra. Sube el log y la configuración de zurg sin tus tokens, contraseñas ni claves API. Un zurg más antiguo muestra dos enlaces en su lugar: pega esos. Si no puede subirlo, **Download Logs** te da lo mismo en un archivo para adjuntar. Pega también lo que imprime `zurg doctor`:
 
 | zurg se ejecuta como | Ejecuta |
 |---|---|
@@ -18,11 +18,11 @@ Publica en el foro de [Discord](https://discord.com/invite/7u4YjMThXP) lo que us
 |---|---|
 | Un servicio systemd en Linux | `journalctl --user -u rex -n 200 --no-pager` |
 | launchd en macOS | `tail -n 200 ~/rex/rex.log` |
-| Task Scheduler en Windows | `Get-Content $HOME\rex\rex.log -Tail 200` |
+| Programador de tareas en Windows | `Get-Content $HOME\rex\rex.log -Tail 200` |
 | Docker | `docker compose logs --tail=200 rex` |
 | Una ventana de terminal | Las últimas 200 líneas de esa ventana |
 
-En un log largo, las líneas más importantes son los errores, las advertencias y lo que rex decidió para cada reproducción. Añade `| grep -E 'ERROR|WARN|upstream|DECISION'` a la línea de Linux, macOS o Docker para mostrar solo esas, o en Windows ejecuta `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
+En un log largo, las líneas que más importan son los errores, las advertencias y lo que rex decidió para cada reproducción. Añade `| grep -E 'ERROR|WARN|upstream|DECISION'` a la línea de Linux, macOS o Docker para mostrar solo esas, o en Windows ejecuta `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
 
 ## Ayuda remota para patrocinadores {#remote-help-for-sponsors}
 

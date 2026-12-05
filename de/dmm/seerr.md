@@ -16,21 +16,21 @@ Das ist für Sponsoren. Seerr meldet sich mit dem DMM-API-Schlüssel von [gateke
 
 In Seerr, öffne **Settings → Services** und drücke **Add Radarr Server**. Trag es so ein:
 
-| Field | Value |
+| Feld | Wert |
 |---|---|
-| Default Server | ticked |
-| 4K Server | unticked |
-| Server Name | `DMM`, or any name |
+| Default Server | angehakt |
+| 4K Server | nicht angehakt |
+| Server Name | `DMM`, oder ein beliebiger Name |
 | Hostname or IP Address | `debridmediamanager.com` |
 | Port | `443` |
-| Use SSL | ticked |
-| API Key | your DMM API key |
+| Use SSL | angehakt |
+| API Key | dein DMM-API-Key |
 | URL Base | `/api/arr/radarr` |
 
 Drück **Test**. Wenn die Verbindung klappt, wähl bei Quality Profile **Any** und bei Root Folder **/dmm**.
 Lass Minimum Availability, wie es ist. Setz den Haken bei **Enable Scan** und drück **Add Server**.
 
-![Seerr's Add Radarr Server dialog filled in for DMM](../assets/seerr-dmm/01-seerr-radarr-dmm.webp)
+![Seerrs Dialog Add Radarr Server, für DMM ausgefüllt](../assets/seerr-dmm/01-seerr-radarr-dmm.webp)
 
 Wenn Test fehlschlägt, prüf den Key: Er steht auf DMMs [Settings](https://debridmediamanager.com/settings)-Seite. DMM lehnt ihn außerdem ab, sobald dein Sponsoring abgelaufen ist.
 
@@ -38,7 +38,7 @@ Wenn Test fehlschlägt, prüf den Key: Er steht auf DMMs [Settings](https://debr
 
 Klick auf **Add Sonarr Server** und trage als URL Base `/api/arr/sonarr` ein. Nach **Test** wählst du bei Profiles und Root Folders für beide **Any** und `/dmm`. Setze den Haken bei **Enable Scan** und klick auf **Add Server**.
 
-![Seerr's Add Sonarr Server dialog filled in for DMM](../assets/seerr-dmm/02-seerr-sonarr-dmm.webp)
+![Seerrs Dialog Add Sonarr Server, für DMM ausgefüllt](../assets/seerr-dmm/02-seerr-sonarr-dmm.webp)
 
 ## Anfragen stellen {#requesting}
 

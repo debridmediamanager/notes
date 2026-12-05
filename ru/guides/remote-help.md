@@ -2,27 +2,27 @@
 
 ## Спросите в Discord {#ask-in-discord}
 
-Напиши пост в [Discord](https://discord.com/invite/7u4YjMThXP) на форуме, в том канале, которым пользуешься: **zurg-support**, **rex-support** или **dmm-support**. Открывай отдельную ветку на каждую проблему. Расскажи, что ты сделал, чего ожидал и что в итоге случилось. Добавь детали ниже.
+Опубликуйте сообщение на [форуме в Discord](https://discord.com/invite/7u4YjMThXP) в канале, который вы используете: **zurg-support**, **rex-support** или **dmm-support**. Откройте отдельную ветку для каждой проблемы. Напишите, что вы сделали, что ожидали и что произошло. Добавьте подробности, описанные ниже.
 
-**Для zurg** нажми **Export Logs** на дашборде zurg и вставь ссылки, которые он выдаст. Он загрузит лог и конфиг zurg, предварительно убрав твои токены, пароли и API-ключи. Если загрузить не получается, **Download Logs** даст тебе то же самое в виде файла, который можно прикрепить. Также вставь то, что выводит `zurg doctor`:
+**Для zurg** нажмите **Export Logs** на панели управления zurg (в разделе **Utilities**) и вставьте код поддержки, который он покажет. Он загрузит лог и конфиг zurg, удалив ваши токены, пароли и ключи API. Старая версия zurg показывает две ссылки вместо этого: вставьте их. Если загрузить не получается, **Download Logs** даст тот же набор данных в виде файла, который можно прикрепить. Также вставьте то, что выводит `zurg doctor`:
 
 | zurg запускается как | Команда |
 |---|---|
-| Бинарник на Linux или macOS | `./zurg doctor` в папке zurg |
-| Бинарник на Windows | `.\zurg.exe doctor` в папке zurg |
+| Бинарный файл на Linux или macOS | `./zurg doctor` в папке zurg |
+| Бинарный файл на Windows | `.\zurg.exe doctor` в папке zurg |
 | Docker | `docker compose exec zurg /app/zurg doctor --working-dir /config` |
 
-**Для rex** нажми Play один раз на то, что не работает, и вставь конец лога rex. rex маскирует токены Plex в логе.
+**Для rex** нажмите Play один раз на то, что не работает, и вставьте конец лога rex. rex маскирует токены Plex в логе.
 
 | rex запускается как | Команда |
 |---|---|
-| Сервис systemd на Linux | `journalctl --user -u rex -n 200 --no-pager` |
+| Служба systemd на Linux | `journalctl --user -u rex -n 200 --no-pager` |
 | launchd на macOS | `tail -n 200 ~/rex/rex.log` |
-| Task Scheduler на Windows | `Get-Content $HOME\rex\rex.log -Tail 200` |
+| Task Scheduler в Windows | `Get-Content $HOME\rex\rex.log -Tail 200` |
 | Docker | `docker compose logs --tail=200 rex` |
-| Терминальное окно | Последние 200 строк в этом окне |
+| Окно терминала | Последние 200 строк в этом окне |
 
-В длинном логе важнее всего строки с ошибками, предупреждениями и тем, что rex решил для каждого воспроизведения. Чтобы показать только их, добавь `| grep -E 'ERROR|WARN|upstream|DECISION'` к команде для Linux, macOS или Docker. На Windows выполни `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
+В длинном логе важнее всего строки с ошибками, предупреждениями и тем, что rex решил для каждого воспроизведения. Чтобы показать только их, добавьте `| grep -E 'ERROR|WARN|upstream|DECISION'` к команде для Linux, macOS или Docker, а в Windows выполните `Select-String 'ERROR|WARN|upstream|DECISION' $HOME\rex\rex.log | Select-Object -Last 50`.
 
 ## Удалённая помощь для спонсоров {#remote-help-for-sponsors}
 

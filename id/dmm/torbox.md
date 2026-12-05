@@ -17,11 +17,11 @@ Setelah masuk, halaman utama menampilkan **Cast for TB** dan **Requests**, dan *
 | | Free | Essential atau Standard | Pro |
 |---|---|---|---|
 | Masuk ke DMM | Tidak | Ya | Ya |
-| **Instant TB**, **DL with TB**, library, dan **Cast (TB)** | Tidak | Ya | Ya |
+| **Instant TB**, **DL with TB**, pustaka, dan **Cast (TB)** | Tidak | Ya | Ya |
 | Kirim rilis Usenet ke TorBox | Tidak | Tidak | Ya |
 | Unduhan sekaligus (slot aktif TorBox) | 1 | 3 atau 5 | 10 |
 
-Masuk dengan kunci paket gratis dan DMM menampilkan **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** Halaman [pricing](https://torbox.app/pricing) milik TorBox sendiri mencantumkan akses API tidak termasuk di paket Free, dan Usenet hanya ada di paket Pro.
+Masuk dengan kunci paket gratis dan DMM menampilkan **Your TorBox account is on the free plan, which has no API access. DMM needs a paid TorBox plan.** Halaman [harga](https://torbox.app/pricing) milik TorBox sendiri mencantumkan akses API tidak termasuk di paket Free, dan Usenet hanya ada di paket Pro.
 
 ## Cari yang sudah ada di TorBox {#find-what-torbox-already-has}
 
@@ -39,7 +39,7 @@ Tekan **Library**. Di sini muncul daftar torrent dan web download TorBox kamu.
 
 - **TB Add** membuka **Add to your TB library**. Tempel magnet link, unggah file `.torrent`, atau tempel direct download link, yang akan diambil TorBox sebagai web download.
 - **Backup** menyimpan daftar kamu ke sebuah file. **TB Restore** menambahkan kembali daftar yang sudah disimpan.
-- Sisanya bekerja seperti untuk layanan lain: lihat [your library](index.md#your-library).
+- Sisanya bekerja seperti untuk layanan lain: lihat [library kamu](index.md#your-library).
 
 Download Usenet yang kamu kirim ke TorBox tidak ada di library DMM. Kamu bisa menemukannya di situs TorBox, di baris **DMM TB Library** di DMM Cast di Stremio, atau lewat [TorBox hosted Usenet](../zurg/providers/torbox-nzb.md) milik zurg.
 

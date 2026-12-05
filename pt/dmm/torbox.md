@@ -29,7 +29,7 @@ Se você entrar com uma chave do plano gratuito, o DMM mostra **Your TorBox acco
 2. O DMM pergunta ao TorBox quais versões ele já tem em cache. Essas aparecem com **Instant TB** e **Cast (TB)** e ficam listadas primeiro. O chip **TB ✓** acima dos resultados mostra só essas. Ele escreve `is:tb` na caixa de filtro; clique de novo para mostrar tudo.
 3. Clique em **Instant TB**. A versão entra na sua biblioteca do TorBox na hora.
 
-![Night of the Living Dead (1968) on DMM with TorBox: Instant TB, Cast (TB) and DL with TB](../assets/dmm-torbox/02-results.webp)
+![Night of the Living Dead (1968) no DMM com TorBox: Instant TB, Cast (TB) e DL with TB](../assets/dmm-torbox/02-results.webp)
 
 As versões que o TorBox não tem aparecem com **DL with TB**. Ao clicar, o TorBox baixa a versão primeiro, o que usa um dos seus slots ativos enquanto ela baixa. **No seeders** ao lado do tamanho significa que ninguém está compartilhando agora, então ela pode nunca terminar. O TorBox sempre adiciona a versão inteira: não é possível escolher arquivos individuais.
 
@@ -60,11 +60,11 @@ No Stremio, o addon se chama **DMM Cast for TorBox**. A linha **DMM TB Library**
 
 ![DMM's Usenet tab with TorBox Pro: Send to TorBox](../assets/dmm-torbox/03-usenet-tab.webp)
 
-Também está conectado ao Real-Debrid? A lista tem o título **Send to Real-Debrid or TorBox** e mostra os dois botões. O ícone de arquivo no fim de cada linha salva o NZB. Nunca usou Usenet? Comece com [Usenet para iniciantes](../guides/usenet-for-beginners.md).
+Também está conectado ao Real-Debrid? A lista tem o título **Send to Real-Debrid or TorBox** e mostra os dois botões. O ícone de arquivo no fim de cada linha salva o NZB em vez de enviar. Nunca usou Usenet? Comece com [Usenet para iniciantes](../guides/usenet-for-beginners.md).
 
 O TorBox apaga um download de Usenet 30 dias depois de o colocar em cache. Envie de novo para recuperá-lo.
 
-## Preencher pedidos com o TorBox {#fill-requests-with-torbox}
+## Atender pedidos com o TorBox {#fill-requests-with-torbox}
 
 Usuários do Real-Debrid pedem lançamentos no [quadro de pedidos](https://debridmediamanager.com/requests) do DMM. Clique em **Requests** na página inicial e depois em **Fulfil** em um lançamento que o TorBox tem em cache. Ele vai do seu TorBox para o Real-Debrid deles. A cada 10 envios você ganha 7 dias de vantagens de patrocinador do DMM: veja [ganhe sem pagar](../guides/sponsorship.md#earn-it-without-paying).
 
@@ -81,7 +81,7 @@ Usuários do Real-Debrid pedem lançamentos no [quadro de pedidos](https://debri
 | Só aparecem releases **Instant TB** | O chip **TB ✓** está ligado (`is:tb` na caixa de filtro). Clique nele de novo, ou clique em **Reset**. |
 | **No torrents found yet. Use Want above to have zurg fetch it once one turns up, or try the Usenet tab.** | O DMM ainda não tem torrents para este título. Novos episódios podem demorar um pouco. Tente a aba **Usenet** ou volte mais tarde. |
 | No Stremio: **⚠️ TorBox refused your account** | O TorBox aceita a chave do addon, mas não entrega o conteúdo da conta, geralmente porque o plano acabou. Confira em [torbox.app/settings](https://torbox.app/settings). Não é preciso mudar nada no DMM. |
-| zurg: `Acquisition: dmm-torbox refused the search: No TorBox key linked.` | O feed patrocinado `tb/cached` na [página Torznab](https://debridmediamanager.com/torznab) do DMM precisa da sua chave do TorBox vinculada em **Link a provider key** nessa página. Estar logado no TorBox dentro do DMM não basta. O `api_key` no zurg continua sendo a sua chave de API do DMM. |
+| zurg: `Acquisition: dmm-torbox refused the search: No TorBox key linked.` | O feed `tb/cached` para patrocinadores na [página Torznab](https://debridmediamanager.com/torznab) do DMM precisa da sua chave do TorBox vinculada em **Link a provider key** nessa página. Estar logado no TorBox dentro do DMM não basta. O `api_key` no zurg continua sendo a sua chave de API do DMM. |
 
 O próprio TorBox está fora do ar? Confira em [O TorBox está fora do ar ou é só comigo?](https://debridmediamanager.com/is-torbox-down-or-just-me). Travou? Pergunte no fórum **dmm-support** do [Discord](https://discord.com/invite/7u4YjMThXP). [Como pedir ajuda](../guides/remote-help.md) explica o que incluir.
 
@@ -93,7 +93,7 @@ Certo. A build pública e gratuita do zurg só funciona com Real-Debrid. TorBox,
 
 ### O zurg usa o plano errado do TorBox? {#zurg-uses-the-wrong-torbox-plan}
 
-Nightlies do TorBox's Pro plan como Standard e permitiam 5 downloads ao mesmo tempo em vez de 10 antes de 3 de outubro de 2026. Atualize o zurg. Os [limites do TorBox com o zurg](../zurg/providers/torbox-limits.md) têm o resto.
+Nightlies do zurg anteriores a 3 de outubro de 2026 liam o plano Pro do TorBox como Standard e permitiam 5 downloads ao mesmo tempo em vez de 10. Atualize o zurg. Os [limites do TorBox com o zurg](../zurg/providers/torbox-limits.md) têm o resto.
 
 ### Sem resultados de busca com o TB? {#no-search-results-with-tb}
 

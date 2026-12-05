@@ -89,4 +89,4 @@ Sí. La fila **DMM Library** en el Board de Stremio muestra todo lo de tu cuenta
 
 ### ¿Necesito un patrocinio? {#do-i-need-a-sponsorship}
 
-No. Para DMM Cast, un patrocinio solo sube el **Other streams limit** de cinco a diez. Consigue tu API key de DMM en [gatekeeper](https://gatekeeper.debridmediamanager.com/) y pégala en **Settings** de DMM.
+No. Para DMM Cast, un patrocinio solo sube el **Other streams limit** de cinco a diez. Consigue tu clave API de DMM en [gatekeeper](https://gatekeeper.debridmediamanager.com/) y pégala en **Settings** de DMM.
