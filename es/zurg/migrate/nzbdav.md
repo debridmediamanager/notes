@@ -92,32 +92,34 @@ ls /mnt/zurg/__all__/ | wc -l     # should approach your release count
 
 ## Cambia a zurg {#cut-over}
 
-**1. Activa `__magic__`** y reinicia. Las rutas se registran al arrancar, así que el interruptor del panel necesita un reinicio antes de que el namespace responda.
+Una sola ruta, con lo que tengas hoy. Aquí nada mueve bytes.
+
+**1. Activa `__magic__`** y reinicia. Las rutas se registran al arrancar, así que un interruptor del panel necesita un reinicio antes de que el espacio de nombres responda.
 
 ```yaml
 magic:
   enabled: true
 ```
 
-**2. Crea las carpetas raíz.** Van en la raíz de `__magic__`, junto al `__all__` que zurg mantiene ahí. No en `__magic__/__all__`, ni en `__magic__` en sí, ni en la raíz del montaje. Ambos \*arrs lanzan un health check por esas rutas; las carpetas hermanas no activan ninguno.
+**2. Crea las carpetas raíz.** Van en la raíz de `__magic__`, junto a `__all__`, que zurg ya tiene ahí. No en `__magic__/__all__`, ni en `__magic__` directamente, ni en la raíz del montaje. Ambos \*arr dan un aviso de comprobación de estado para esas rutas; las carpetas hermanas no activan ninguno.
 
 ```bash
 mkdir -p /mnt/zurg/__magic__/tv /mnt/zurg/__magic__/movies
 ls /mnt/zurg/__magic__/__all__/   # your releases are already listed here
 ```
 
-`__magic__/__all__` replica la biblioteca, así que cada release está presente antes de que organices nada.
+`__magic__/__all__` refleja la biblioteca, así que cada release está presente antes de que organices nada.
 
-**3. Organiza la biblioteca.** Un `mv` dentro de `__magic__` escribe una fila y no mueve bytes.
+**3. Organízalo.** Un `mv` dentro de `__magic__` escribe una fila y no mueve bytes.
 
 ```bash
 mv "/mnt/zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv" \
    "/mnt/zurg/__magic__/tv/The Show/Season 01/S01E01.mkv"
 ```
 
-**Si Sonarr y Radarr organizaron tu biblioteca antigua, muévela con un único script.** Renombra cada archivo al que enlaza la biblioteca antigua y lo pone en una nueva carpeta raíz bajo `__magic__`. Cada uno acaba en la ruta que el \*arr ya espera. No se copia nada. Luego cambias la carpeta raíz del \*arr sin dejar que mueva nada. Los pasos y el script están en [la página compartida](index.md#coming-off-a-symlink-library). Nunca dejes que un \*arr mueva los archivos por sí mismo. Eso cruza el límite del montaje. Es una copia y vuelve a descargar tu biblioteca.
+**Si Sonarr y Radarr organizaban tu biblioteca antigua, muévela con un solo script.** Renombra cada archivo al que enlazaba la biblioteca antigua y lo lleva a una nueva carpeta raíz dentro de `__magic__`. Cada uno aterriza en la ruta que ya espera el \*arr. No se copia nada. Después cambias la carpeta raíz del \*arr sin dejar que mueva nada. Los pasos y el script están en [la página compartida](index.md#coming-off-a-symlink-library). Nunca dejes que un \*arr mueva los archivos por su cuenta. Eso cruza el límite del montaje. Es una copia y vuelve a descargar tu biblioteca.
 
-El script necesita una función `zurg_path` para los enlaces de nzbdav. Guárdala como `zurg_path.sh` junto al script y pon `OLDMOUNT` en la ruta donde está montado nzbdav.
+El script necesita una función `zurg_path` para los enlaces de nzbdav. Guárdala como `zurg_path.sh` junto a él y pon en `OLDMOUNT` la ruta donde está montado nzbdav.
 
 ```bash
 OLDMOUNT=/mnt/nzbdav            # nzbdav's mount, where the old links point
@@ -139,13 +141,13 @@ zurg_path() {
 }
 ```
 
-Los enlaces de nzbdav apuntan a su almacén `.ids`, y zurg no tiene nada parecido. Por eso la función lee una vez el árbol `completed-symlinks` de nzbdav para saber a qué release y archivo corresponde cada nombre `.ids`. Mantén nzbdav en marcha hasta que el script termine. nzbdav no renombra nada, así que cada nombre que encuentra es uno que zurg sirve.
+Los enlaces de nzbdav apuntan a su almacén `.ids`, y zurg no tiene nada parecido. Por eso la función lee una vez el árbol `completed-symlinks` de nzbdav para averiguar a qué release y a qué archivo corresponde cada nombre de `.ids`. Mantén nzbdav en marcha hasta que termine el script. nzbdav no renombra nada, así que cada nombre que encuentra es uno que zurg sirve.
 
-**4. Apunta Plex a las carpetas raíz que creaste** — `__magic__/tv` y `__magic__/movies` — y solo a esas. Nunca a la raíz de `__magic__`, que también contiene toda la biblioteca en `__magic__/__all__`, y nunca a `__magic__` *y* a una carpeta de filtro a la vez, o cada episodio se encontrará dos veces. Confirma que `autoEmptyTrash` es `0`. Añade la nueva ubicación y escanea. Luego elimina la antigua. Esa es la ruta de biblioteca de tu \*arr o el montaje de nzbdav si Plex la leía directamente.
+**4. Apunta Plex a las carpetas raíz que creaste** — `__magic__/tv` y `__magic__/movies` — y solo a esas. Nunca a la raíz de `__magic__`, que también contiene toda la biblioteca en `__magic__/__all__`, y nunca a `__magic__` *y* a un directorio de filtro a la vez, o cada episodio se encontrará dos veces. Confirma que `autoEmptyTrash` vale `0`. Añade la nueva ubicación y escanea. Después elimina la antigua. Esa es la ruta de tu biblioteca de \*arr, o el montaje de nzbdav si Plex lo leía directamente.
 
-**5. Vacía la papelera** cuando hayas revisado unos cuantos elementos. El estado de visto se recupera mediante la coincidencia de GUID. Las colecciones y las portadas elegidas no.
+**5. Vacía la papelera** cuando hayas revisado unos cuantos elementos. El estado de visto vuelve mediante la coincidencia por GUID. Las colecciones y las imágenes elegidas no.
 
-Deja nzbdav funcionando hasta entonces. No cuesta nada y es tu vuelta atrás. Cuando termines, para nzbdav.
+Deja nzbdav en marcha hasta entonces. No cuesta nada y es tu vuelta atrás. Cuando termines, deténlo.
 
 ```bash
 sudo systemctl stop nzbdav

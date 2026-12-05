@@ -117,8 +117,6 @@ Hay tres formas de presentar la clave, todas aceptadas:
 - **La clave como contraseña** en `auth/login`, con cualquier nombre de usuario. Úsala si prefieres rellenar Username y Password.
 - **El usuario y la contraseña del propio panel de zurg**, si `username:` y `password:` están definidos en `config.yml`.
 
-(Una traducción anterior fue rechazada: los fragmentos de código no coincidían. Mantén la estructura exactamente.)
-
 ## 3. Comprueba que responde {#3-prove-it-answers}
 
 Haz esto antes de tocar Sonarr. Diez segundos, y te dice si el fallo está en zurg o en el \*arr durante el resto de la configuración.
@@ -605,6 +603,8 @@ Si está desactivado, el cliente copia en su lugar, y en un mount de debrid copi
 
 ## Timeouts y modo solo-cacheado {#timeouts-and-cached-only-mode}
 
+Por defecto, zurg solo acepta una solicitud si la cuenta ya tiene el contenido en caché. Desactiva eso y una solicitud no cacheada se descarga en la cuenta. Si una descarga deja de avanzar, sale de esa cuenta y se le ofrece a la siguiente.
+
 ```yaml
 qbittorrent:
   cached_only: true
@@ -613,31 +613,31 @@ qbittorrent:
 
 | Ajuste | Qué hace |
 |---|---|
-| `cached_only: true` | Es el valor por defecto. Un envío solo se acepta en una cuenta que ya tenga el contenido en caché, y si no, se rechaza directamente. `download_timeout_mins` no se usa. |
-| `cached_only: false` | Un envío no cacheado se descarga en la cuenta. Si pasan `download_timeout_mins` (por defecto quince) sin que avance, se descarta y se prueba la siguiente cuenta. Un tiempo de espera negativo nunca se rinde. |
+| `cached_only: true` | El valor por defecto. Una solicitud solo se acepta en una cuenta que ya tiene el contenido, y se rechaza sin más en otro caso. `download_timeout_mins` no se usa. |
+| `cached_only: false` | Una solicitud no cacheada se descarga en la cuenta. Si pasa `download_timeout_mins` (por defecto quince) sin avanzar, se abandona y se prueba la siguiente cuenta. Un timeout negativo nunca abandona. |
 
-**Configuraciones antiguas.** Antes de que existiera `cached_only`, el modo solo en caché se escribía como `download_timeout_mins: 0`. Una configuración que escribe `download_timeout_mins` y no `cached_only` mantiene ese significado: `0` es solo en caché y cualquier otro valor descarga. Si se escriben los dos y no coinciden, `cached_only` gana y zurg muestra una advertencia al arrancar.
+**Configuraciones antiguas.** Antes de que existiera `cached_only`, el modo solo caché se escribía `download_timeout_mins: 0`. Una configuración que escribe `download_timeout_mins` y no `cached_only` mantiene ese significado: `0` es solo caché y cualquier otro valor descarga. Si se escriben ambos y no coinciden, `cached_only` gana y zurg registra un aviso al arrancar.
 
-**Qué cuenta como avance** es un cambio de etapa o un aumento del progreso, medido por la fracción en bruto que informa la cuenta y no por porcentaje entero. Un uno por ciento de una release de 100 GB son mil millones de bytes, es decir, un gigabyte. Una release que la cuenta está descomprimiendo no cuenta para el reloj: esa etapa se queda en la misma cifra todo el tiempo que haga falta.
+**Qué cuenta como avanzar** es un cambio de etapa o un aumento del progreso, medido sobre la fracción sin redondear que informa la cuenta y no sobre el porcentaje entero: un uno por ciento de una release de 100 GB es un gigabyte. Una release que la cuenta está descomprimiendo queda exenta del reloj: esa etapa se mantiene en la misma cifra todo el tiempo que haga falta.
 
-**Quince se midió, no se eligió.** AllDebrid deja un trabajo sano en su propia cola con todos los contadores a cero. En dos pruebas de dos, el trabajo se quedó ahí 580 y 622 segundos antes de descargarse en segundos y terminar. Un valor por defecto de diez minutos los habría descartado a los dos. Las capturas, y la tabla que relaciona las palabras propias de cada cuenta con los cinco estados que entienden los \*arrs, están en [Ciclo de vida del torrent](../internals/torrent-lifecycle.md).
+**Quince se ha medido, no elegido.** AllDebrid deja un trabajo sano en su propia cola con todos los contadores a cero. Dos de dos ejecuciones se quedaron ahí 580 y 622 segundos antes de descargar en segundos y terminar. Un valor por defecto de diez minutos habría abandonado las dos. Las capturas, y la tabla que asigna las palabras de cada cuenta a los cinco estados que entienden los \*arrs, están en [Ciclo de vida del torrent](../internals/torrent-lifecycle.md).
 
-**Qué borra un tiempo de espera.** La instancia de esa cuenta, y solo esa: el borrado alcanza únicamente a una instancia que zurg añadió por sí mismo para este envío y que nunca terminó, y a nada más. Cuando no queda ninguna cuenta, el envío se marca con error y el motivo nombra cada cuenta y lo que hizo.
+**Qué borra un timeout.** La instancia en esa cuenta, y solo esa: el borrado llega a una instancia que zurg añadió por sí mismo para esta solicitud y que nunca terminó, y a nada más. Cuando no queda ninguna cuenta, la solicitud se informa con error y un motivo que nombra cada cuenta y lo que hizo.
 
-**Un torrent que borras a mano en la cuenta** pasa el envío a la siguiente cuenta de inmediato. Los seis servicios indican claramente cuándo un torrent ya no existe.
+**Si borras a mano un torrent en la cuenta**, la solicitud pasa de inmediato a la siguiente cuenta. Los seis servicios indican claramente cuándo un torrent ya no existe.
 
-**Todo el añadido tiene un presupuesto de 75 segundos.** Los \*arrs cancelan un `torrents/add` a los 100 segundos y notifican la expiración como un fallo de conexión, sin forma de aumentarlo. Todas las cuentas comparten ese único plazo, así que tres cuentas caben cómodamente y una cuarta recibe lo que las tres anteriores no gastaron.
+**Todo el añadido tiene un presupuesto de 75 segundos.** Los \*arrs cancelan un `torrents/add` a los 100 segundos y notifican la expiración como un fallo de conexión, sin forma de subir ese límite. Todas las cuentas comparten el mismo plazo, así que tres cuentas caben holgadas y una cuarta recibe lo que las tres primeras no gastaron.
 
-**El modo solo en caché** rechaza dentro del añadido, y ese rechazo es la única señal a la que reaccionan los \*arrs: fallan el envío y pasan a la siguiente release de la lista. Todo lo que ocurre después del añadido les llega como una advertencia de descarga en curso, y esperan. Así se pregunta a cada cuenta:
+**El modo solo caché rechaza dentro del añadido.** Un rechazo ahí es la única señal en la que actúan los \*arrs: fallan la solicitud y pasan a la siguiente release de la lista. Todo lo que ocurre después del añadido les llega como un aviso de descarga en curso, y esperan a que termine. Así se pregunta a cada cuenta:
 
 | Cuenta | Cómo lo pregunta zurg |
 |---|---|
-| TorBox | Un magnet con `add_only_if_cached=true`, así que un fallo no añade nada. Aun así gasta una de las 60 adiciones no cacheadas por hora de TorBox. |
+| TorBox | Un magnet con `add_only_if_cached=true`, así que un fallo no añade nada. Aun así gasta una de las 60 altas no cacheadas por hora de TorBox. |
 | Debrid-Link | El info hash desnudo, que Debrid-Link rechaza sin añadir nada cuando no tiene el contenido. |
-| AllDebrid, Offcloud | La propia adición responde: el servicio indica en la respuesta si ya tenía el contenido, y si no lo tenía, se borra enseguida. |
-| Real-Debrid, Premiumize | Se añade el torrent, se seleccionan sus archivos y se vigila durante hasta cinco segundos. El contenido en caché termina casi al instante (entre 0.4 y 1.5 segundos después de seleccionar los archivos en Real-Debrid). Lo que siga en marcha a los cinco segundos es una descarga real y se borra. |
+| AllDebrid, Offcloud | La propia petición de añadido responde: el servicio indica en la respuesta si ya tenía el contenido, y un fallo se borra de inmediato. |
+| Real-Debrid, Premiumize | Se añade el torrent, se seleccionan sus archivos y se vigila hasta cinco segundos. El contenido en caché se completa casi al instante (de 0,4 a 1,5 segundos tras la selección de archivos en Real-Debrid). Lo que siga en marcha a los cinco segundos es una descarga real y se borra. |
 
-zurg no consulta `checkcached` de TorBox ni las demás búsquedas de caché. Esas indican si el servicio tiene el contenido, no si tu cuenta acaba teniendo una copia utilizable.
+zurg no consulta el `checkcached` de TorBox ni las demás consultas de caché. Dicen si el servicio tiene el contenido, no si tu cuenta termina teniendo una copia utilizable.
 
 ## Qué funciona y qué no {#what-works-and-what-does-not}
 

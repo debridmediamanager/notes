@@ -13,11 +13,10 @@ Cast هنا تعني إضافة DMM، وليس Chromecast أو عكس الشاش
 
 ## قم بإعداده {#set-it-up}
 
-1. سجّل الدخول على [debridmediamanager.com](https://debridmediamanager.com) بحسابك لدى المزوّد. يتم تسجيل الدخول إلى Easynews من **Settings**.
+1. سجّل الدخول على [debridmediamanager.com](https://debridmediamanager.com) بمزوّدك. يتم تسجيل الدخول إلى Easynews من خلال **Settings**.
+2. في الصفحة الرئيسية لـ DMM اضغط على **Cast for RD** أو **Cast for TB** وهكذا. إذا سجّلت الدخول بعدة حسابات، فسترى صفًا واحدًا بعنوان **Cast** فيه زر لكل مزوّد. لكل مزوّد صفحة Cast خاصة به:
 
-2. في الصفحة الرئيسية لـ DMM اضغط على **Cast for RD** أو **Cast for TB** وهكذا. إذا كنت مسجّل الدخول بعدة حسابات، ستجد صفًا واحدًا بعنوان **Cast** فيه زر لكل مزوّد. ولكل مزوّد صفحة Cast خاصة به:
-
-   | المزوّد | صفحة Cast |
+   | Provider | Cast page |
    |---|---|
    | Real-Debrid | [debridmediamanager.com/stremio](https://debridmediamanager.com/stremio) |
    | TorBox | [debridmediamanager.com/stremio-torbox](https://debridmediamanager.com/stremio-torbox) |
@@ -27,19 +26,19 @@ Cast هنا تعني إضافة DMM، وليس Chromecast أو عكس الشاش
    | Debrid-Link | [debridmediamanager.com/stremio-debridlink](https://debridmediamanager.com/stremio-debridlink) |
    | Easynews | [debridmediamanager.com/stremio-easynews](https://debridmediamanager.com/stremio-easynews) |
 
-   ![صفحة Cast في DMM لمزوّد Premiumize، مع طمس عنوان الإضافة](../assets/dmm-stremio/01-dmm-cast-page.webp)
+   ![صفحة Cast في DMM لـ Premiumize، مع طمس عنوان الإضافة](../assets/dmm-stremio/01-dmm-cast-page.webp)
 
-3. اضغط على **Install (web)**. ستُفتح Stremio Web مع الإضافة. اضغط **Install** هناك.
+3. اضغط على **Install (web)**. يفتح Stremio Web مع الإضافة. اضغط هناك على **Install**.
 
    ![Stremio Web يطلب تثبيت DMM Cast](../assets/dmm-stremio/02-stremio-install.webp)
 
-   لأي تطبيق Stremio آخر، انسخ العنوان الظاهر أسفل الأزرار وأضفه هناك. في Stremio Web المسار هو **Addons** → **Add addon** → الصق العنوان → **Add** → **Install**. هذا العنوان خاص بحسابك، فلا تشاركه مع أحد أبدًا.
+   لتطبيق Stremio آخر، انسخ العنوان الظاهر أسفل الأزرار وأضفه هناك. في Stremio Web هذا يعني **Addons** ← **Add addon** ← الصق ← **Add** ← **Install**. العنوان خاص بحسابك، فلا تشاركه مع أحد أبدًا.
 
-4. ارجع إلى DMM وابحث عن فيلم أو مسلسل وافتحه. الإصدارات التي يملكها مزوّدك بالفعل تظهر معها زر **Cast**: **Cast (RD)** أو **Cast (TB)** أو **Cast (AD)** أو **Cast (PM)** أو **Cast (OC)** أو **Cast (DL)**. اضغط عليه. يؤكد DMM ذلك بعبارة **Cast started in Stremio** (وفي المسلسل **Casting succeeded.** مع عدد الحلقات التي تم بثها)، ويحاول فتح العنوان في تطبيق Stremio لديك.
+4. ارجع إلى DMM وابحث عن فيلم أو مسلسل وافتحه. الإصدارات الموجودة لدى مزوّدك تحصل على زر **Cast**: **Cast (RD)** أو **Cast (TB)** أو **Cast (AD)** أو **Cast (PM)** أو **Cast (OC)** أو **Cast (DL)**. اضغطه. يؤكد DMM ذلك برسالة **Cast started in Stremio** (في المسلسل **Casting succeeded.** مع عدد الحلقات التي تم بثها) ويحاول فتح العنوان في تطبيق Stremio لديك.
 
    ![الضغط على Cast (PM) في DMM](../assets/dmm-stremio/03-dmm-cast-button.webp)
 
-5. افتح العنوان في Stremio. ستظهر إضافتك باسم **DMM Cast PM (Yours)** (وRD وTB وهكذا للمزوّدين الآخرين). اضغط عليها للتشغيل.
+5. افتح العنوان في Stremio. ستظهر الإضافة لديك باسم **DMM Cast PM (Yours)** (أو RD وTB وغيرها لبقية المزوّدين). اضغط عليها للتشغيل.
 
    ![Stremio يعرض الإضافة باسم DMM Cast PM (Yours)](../assets/dmm-stremio/04-stremio-streams.webp)
 

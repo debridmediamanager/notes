@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -414,10 +414,9 @@
 <h1 id="local-debrid-libraries-and-portable-zurgtorrents">Локальные дебрид-библиотеки и переносимые zurg-торренты</h1>
 <p>Локальная библиотека получает своих участников из переносимых файлов <code translate="no" v-pre>.zurgtorrent</code>. Она появляется в обычных каталогах WebDAV, HTTP и провайдера. Импорт файлов, их перечисление и обновление каталога не добавляют торренты и не получают ссылки на загрузку. Воспроизведение получает нужный файл через ваш настроенный аккаунт.</p>
 <h2 id="export-a-library">Экспорт библиотеки</h2>
-<p>Из рабочей директории экспортирующего инстанса:</p>
 <doc-tabs>
-<doc-tab v-cloak id="linux-and-macos">
-<template #title>Linux and macOS</template>
+<doc-tab v-cloak id="linux-и-macos">
+<template #title>Linux и macOS</template>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./zurg --config config.yml export-torrents data --provider realdebrid --output exported/realdebrid</code></pre>
 </doc-codeblock></div>
@@ -429,10 +428,10 @@
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p><code translate="no" v-pre>--provider</code> — это настроенное <strong>имя</strong> аккаунта, включая пользовательское имя. Не указывай его, чтобы экспортировать все поддерживаемые копии debrid. Входными данными также может быть один файл runtime-кэша, старая директория <code translate="no" v-pre>dump/</code> или существующий портативный каталог. Для локальной библиотеки экспортируй её исходную директорию (<code translate="no" v-pre>torrents/&lt;account&gt;</code>), так сохранятся её необязательные ссылки на другие провайдеры.</p>
-<p>Экспорт работает офлайн. Перед записью он проверяет все входные данные и конфликты в целевых путях, сообщает о runtime-записях без метаданных выбранных файлов и пропускает их, объединяет релизы по хэшу и записывает <code translate="no" v-pre>&lt;hash&gt;.zurgtorrent</code>. Повторять экспорт с уже существующими одинаковыми файлами безопасно. Если при массовой миграции встречаются некорректные записи старого кэша, <code translate="no" v-pre>--skip-invalid</code> экспортирует корректные записи и сообщает, сколько было пропущено. Без этого флага первая некорректная запись прерывает процесс до того, как что-либо будет записано на диск.</p>
-<p><code translate="no" v-pre>--replace</code> разрешает заменять портативный экспорт с тем же хэшем, но никогда не разрешает перезаписывать runtime-кэш.</p>
-<p>Для обмена предназначены только экспортированные файлы. <code translate="no" v-pre>data/*.zurgtorrent</code> остаётся приватным runtime-состоянием. <code translate="no" v-pre>.zurgbackup</code> также содержит учётные данные аккаунтов и является резервной копией инстанса, а не библиотекой для обмена.</p>
+<p>Из рабочей директории экспортирующего экземпляра:</p>
+<p><code translate="no" v-pre>--provider</code> — это <strong>имя</strong> настроенного аккаунта, включая пользовательское имя. Если его не указывать, экспортируются все поддерживаемые копии из дебрид-сервисов. На вход также можно подать один файл кэша во время работы, устаревшую директорию <code translate="no" v-pre>dump/</code> или уже существующий переносимый каталог. Для локальной библиотеки экспортируйте её исходную директорию (<code translate="no" v-pre>torrents/&lt;account&gt;</code>): так сохранятся необязательные ссылки на другие провайдеры.</p>
+<p>Экспорт работает офлайн. Перед записью проверяются все входные данные и конфликты имён в целевой папке. Записи во время работы без выбранных метаданных файлов пропускаются, и об этом выводится отчёт. Релизы объединяются по хешу, и каждый записывается в виде <code translate="no" v-pre>&lt;hash&gt;.zurgtorrent</code>. Повторять экспорт безопасно, если существующие экспорты идентичны. При массовом переносе, где есть повреждённые записи устаревшего кэша, <code translate="no" v-pre>--skip-invalid</code> экспортирует корректные записи и сообщает, сколько было пропущено. Без этого флага первая некорректная запись прерывает процесс до какой-либо записи на диск. <code translate="no" v-pre>--replace</code> разрешает заменить переносимый экспорт с тем же хешем; он никогда не разрешает перезаписывать кэш во время работы.</p>
+<p>Для передачи предназначены только экспортированные файлы. <code translate="no" v-pre>data/*.zurgtorrent</code> остаётся приватным состоянием во время работы. Файл <code translate="no" v-pre>.zurgbackup</code> также содержит учётные данные аккаунтов и является резервной копией экземпляра, а не библиотекой для обмена.</p>
 <h2 id="receive-a-library">Получение библиотеки</h2>
 <p>Положи экспортированные файлы в <code translate="no" v-pre>torrents/rd-local/</code>, а потом настрой принимающий аккаунт:</p>
 <div id="receive-a-library-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -545,9 +544,9 @@
 <p>ID получателей и разрешённые нативные дескрипторы файлов хранятся приватно в <code translate="no" v-pre>data/local-torrents/</code>. Эта запись переживает перезапуск и входит в обычные бэкапы. zurg никогда не удаляет эти привязки автоматически: идемпотентное добавление могло вернуть торрент, который получатель уже имел. Выгрузка их тоже не трогает. Ошибки провайдера оставляют локальную запись видимой и откладывают повтор. zurg не запускает фоновое восстановление и не повторяет добавление при каждом сканировании.</p>
 <p>Архивные релизы с локальными копиями перечисляют свои исходные тома без автоматической распаковки и фонового анализа. Явный путь внутри архива всё равно может вызвать читалку архивов. Автоматическое определение MediaInfo и предзагрузка следующего файла отключены для записей с локальными копиями.</p>
 <h2 id="migrate-an-old-dump">Миграция со старого дампа</h2>
-<p>Экспортируйте <code translate="no" v-pre>dump/</code> командой из инструкции выше, положите результаты в директорию <code translate="no" v-pre>torrents/&lt;name&gt;/</code> аккаунта-получателя и включите <code translate="no" v-pre>library.source: local</code>.</p>
-<p>Отключите <code translate="no" v-pre>load_dumped_torrents</code> после миграции. Старый читатель <code translate="no" v-pre>__dump__</code>, включаемый вручную, остаётся для совместимости; новые локальные библиотеки его не используют. Кэши рантайма без типа аккаунта нужно заново экспортировать из инстанса, который знает их провайдера, прежде чем ими можно будет делиться.</p>
-<p>Бэкапы, созданные этой сборкой, используют формат 2, чтобы включать новые постоянные корни. Команда восстановления по-прежнему читает бэкапы формата 1. Старые сборки отказываются работать с форматом 2, а не молча теряют локальную библиотеку.</p>
+<p>Экспортируйте <code translate="no" v-pre>dump/</code> командой выше, положите результаты в директорию <code translate="no" v-pre>torrents/&lt;name&gt;/</code> принимающего аккаунта и включите <code translate="no" v-pre>library.source: local</code>.
+После миграции выключите <code translate="no" v-pre>load_dumped_torrents</code>. Старый опциональный читатель <code translate="no" v-pre>__dump__</code> оставлен для совместимости; новые локальные библиотеки его не используют. Runtime-кэши без типа аккаунта нужно заново экспортировать из экземпляра, который знает их провайдера, прежде чем ими можно будет поделиться.</p>
+<p>Бэкапы, созданные этой сборкой, используют формат 2, чтобы включать новые durable roots. Команда восстановления по-прежнему читает бэкапы формата 1. Более старые сборки отказываются работать с форматом 2, а не молча теряют локальную библиотеку.</p>
 
                 
                 <!-- Required only on API pages -->

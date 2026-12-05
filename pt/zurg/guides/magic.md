@@ -82,7 +82,7 @@ Todo o resto de uma pasta de release continua igual, inclusive um arquivo: um co
 
 ## Organizando {#organising-it}
 
-Pela montagem, com comandos comuns:
+Pelo mount, com comandos comuns:
 
 +++ Linux
 ```bash
@@ -102,12 +102,12 @@ New-Item -ItemType Directory -Force "Z:\__magic__\tv\The Show\Season 01"
 Move-Item -LiteralPath "Z:\__magic__\__all__\Some.Release.S01E01.1080p\ep1.mkv" `
   -Destination "Z:\__magic__\tv\The Show\Season 01\S01E01.mkv"
 ```
-`-LiteralPath` impede que os colchetes que muitos nomes de release têm sejam lidos como curinga.
+`-LiteralPath` evita que os colchetes que muitos nomes de release trazem sejam lidos como curinga.
 +++
 
 O arquivo agora fica no novo caminho e sumiu do antigo. Ele continua sendo transmitido da mesma conta de sempre.
 
-Pastas de release inteiras também podem ser movidas, em uma única linha:
+Pastas inteiras de release também podem ser movidas, como uma única linha:
 
 +++ Linux
 ```bash
@@ -123,19 +123,17 @@ Move-Item -LiteralPath "Z:\__magic__\__all__\Some.Movie.2024.2160p" -Destination
 ```
 +++
 
-Diretórios são movidos com tudo o que está dentro, em um único lote. As movimentações funcionam nos dois sentidos: um arquivo pode ser movido *para dentro* de uma pasta de release, assim como para fora dela, e a pasta lista o arquivo ao lado dos itens próprios do release. Isso é o que um programa que devolve algo para a pasta de onde está importando precisa ver. Quando um nome aparece de dois lugares ao mesmo tempo, vence o que foi intencional: o que você moveu ganha do que o release chama por aquele nome, que por sua vez ganha de um arquivo real em `data/local`. O perdedor fica de fora, em vez de aparecer duas vezes.
+Diretórios são movidos com tudo o que há dentro, em um único lote. A movimentação vale nos dois sentidos: um arquivo pode ser movido *para dentro* de uma pasta de release, assim como para fora dela, e a pasta lista o arquivo ao lado das entradas próprias da release. É isso que um programa que devolve algo à pasta de onde está importando precisa enxergar. Quando um nome chega de duas fontes ao mesmo tempo, vale a escolha deliberada: o que você moveu vence o que a release chama por aquele nome, que por sua vez vence um arquivo real em `data/local`, e o perdedor fica de fora em vez de aparecer duas vezes.
 
-Um caso falha na montagem embutida, e só com o padrão `union_writable: local`: renomear um diretório *que você criou pela montagem*, ou seja, `mkdir` e depois, mais tarde, `mv` desse diretório. Com a ordem padrão, o `mkdir` cria o diretório no upstream local do próprio rclone, enquanto as linhas dentro dele fazem o mesmo diretório existir do lado do servidor. Assim, o rclone renomeia a cópia local, move as linhas uma a uma (o zurg responde corretamente a cada uma delas) e então falha ao remover uma origem que já foi renomeada:
+Um formato falha pelo mount embutido, e somente com o padrão `union_writable: local`: renomear um diretório *que você criou pelo mount*, ou seja, um `mkdir` seguido, mais tarde, de `mv` nesse diretório. Com a ordem padrão, o `mkdir` cria o diretório no upstream local do rclone, enquanto as linhas abaixo dele fazem o mesmo diretório existir no servidor. Assim, o rclone renomeia a cópia local, move as linhas um arquivo por vez (o zurg responde corretamente a cada uma delas) e depois falha ao remover uma origem que já foi renomeada:
 
 ```
 ERROR : __magic__/tv/Saul: Dir.Rename error: RenameDir rmdir: object not found
 ```
 
-As linhas acabam exatamente onde você pediu: o zurg serve o novo caminho e retorna 404 para o antigo. Mas o `mv` termina com código 1, e a montagem continua mostrando o diretório de origem vazio, e não o destino, até que a listagem seja lida de novo. Nenhuma requisição para essa remoção chega ao zurg, então nada que o zurg faça pode impedi-la.
+As linhas acabam exatamente onde você pediu: o zurg serve o novo caminho e responde 404 para o antigo. Mas o `mv` termina com código 1, e o mount continua mostrando o diretório de origem vazio, e não o destino, até que a listagem seja lida de novo. Nenhuma requisição dessa remoção chega ao zurg, então nada que o zurg faça consegue evitá-la. Mover arquivos e mover uma pasta inteira de release funciona nas duas ordens. Se você reorganiza diretórios pelo mount, defina [`union_writable: server`](../reference/config.md#rclone-settings), em que o diretório existe apenas no namespace e o rename é uma única operação no servidor. Medido com rclone 1.71.2.
 
-Mover arquivos e mover uma pasta de release inteira funcionam com qualquer uma das duas ordens. Se você reorganizar diretórios pela montagem, defina [`union_writable: server`](../reference/config.md#rclone-settings), em que o diretório existe apenas no namespace e a renomeação é uma única operação do lado do servidor. Medido com rclone 1.71.2.
-
-`rm` oculta coisas: veja [Apagar oculta, não destrói](#deleting-hides-it-does-not-destroy).
+`rm` oculta coisas; veja [Excluir oculta, não destrói](#deleting-hides-it-does-not-destroy).
 
 ## `__movies__` e `__shows__`, ordenados por título {#__movies__-and-__shows__-sorted-by-title}
 
@@ -221,16 +219,18 @@ Para fazer o Kodi e o Plex combinarem com as bibliotecas deles da mesma forma:
 
 ## Uma movimentação sobrevive a reparo, renomeação e nova listagem {#a-move-survives-repair-rename-and-re-listing}
 
-O zurg conserta um lançamento quebrado adicionando-o de novo à conta. O id do torrent muda, a chave de acesso muda, os ids dos arquivos mudam. Por isso, se a tabela usasse qualquer um desses valores como chave, você perderia todas as posições na primeira vez que um link apodrecesse. Em vez disso, as linhas são identificadas pelo **hash de conteúdo** do lançamento e pelo **caminho do arquivo dentro do lançamento**. Nenhum dos dois muda com um conserto.
+Esta é a parte mais importante, porque errar aqui esvaziaria silenciosamente uma biblioteca organizada.
 
-As consequências são todas intencionais:
+O zurg conserta uma release quebrada adicionando-a de novo à conta. O id do torrent muda, a chave de acesso muda, os ids dos arquivos mudam. Assim, uma tabela indexada por qualquer um deles perderia todas as posições na primeira vez que um link apodrecesse. Em vez disso, as linhas são indexadas pelo **hash de conteúdo** da release mais o **caminho do arquivo dentro da release**, e nenhum dos dois muda com o conserto.
 
-- **Um conserto mantém a sua organização.** O lançamento volta com um id novo e os arquivos continuam onde você os colocou.
-- **Renomear um lançamento não move nada.** Um rename, e o sufixo que o zurg adiciona quando dois lançamentos diferentes teriam o mesmo nome de pasta, mudam o nome da pasta padrão do lançamento. As posições não são afetadas.
-- **Um arquivo que some não é esquecido.** Se um conserto muda o conjunto de arquivos (o caso mais comum é o Real-Debrid reempacotar um lançamento em rar), uma linha cujo arquivo não existe mais é *mantida, mas não listada*. Se o arquivo voltar, a posição dele volta junto. Linhas nesse estado aparecem no dashboard como **dangling**, e aí você pode removê-las.
-- **Apagar um lançamento e adicioná-lo de novo também mantém a sua organização.** O reinsert do DMM, ou um delete seguido de um add novo do mesmo lançamento, traz de volta o mesmo hash. Os arquivos voltam para onde você os colocou, e uma pasta que você apagou, como a pasta de trabalho que um \*arr remove depois de importar, continua oculta. Para ter o lançamento de novo em `__magic__/__all__`, pesquise por ele na página `__magic__` do dashboard e pressione **Unhide** na lápide do lançamento.
+As consequências, todas intencionais:
 
-Um backend precisa de mais do que uma correspondência exata de caminho. Os nomes de arquivo de um post de Usenet são *resolvidos*, e não fornecidos: são recalculados a cada carregamento e nunca armazenados. Por isso, um post lido pela primeira vez enquanto o servidor de notícias estava inacessível mantém os nomes ofuscados até que um carregamento posterior recupere os nomes reais. Para esses casos, a linha usa como fallback o índice do arquivo dentro do NZB e, depois, o nome base mais o tamanho, desde que exatamente um arquivo corresponda.
+- **Um conserto mantém o seu layout.** A release volta com um novo id e os arquivos continuam onde você os colocou.
+- **Renomear uma release não move nada.** Um renomeio e o sufixo que o zurg adiciona quando duas releases diferentes teriam o mesmo nome de pasta mudam o nome padrão da pasta de uma release. As posições não são afetadas.
+- **Um arquivo que some não é esquecido.** Se um conserto muda o conjunto de arquivos (o Real-Debrid reempacotando uma release em rar é a causa mais comum), uma linha cujo arquivo não existe mais é *mantida, mas não listada*. Se o arquivo voltar, a posição dele volta junto. Linhas nesse estado aparecem no dashboard como **dangling**, onde você pode removê-las.
+- **Apagar uma release e adicioná-la de novo também mantém o seu layout.** O reinsert do DMM, ou apagar e depois adicionar de novo a mesma release, traz de volta o mesmo hash. Os arquivos voltam para onde você os colocou, e uma pasta que você apagou, como a pasta de trabalho que um \*arr remove depois de uma importação, continua oculta. Para ter a release em `__magic__/__all__` de novo, pesquise por ela na página `__magic__` do dashboard e pressione **Unhide** no tombstone da release.
+
+Um backend precisa de mais do que uma correspondência exata de caminho. Os nomes de arquivo de um post da Usenet são *resolvidos* em vez de informados: são recalculados a cada carregamento e nunca armazenados. Assim, um post lido pela primeira vez enquanto o servidor de notícias estava inacessível mantém os nomes ofuscados até que um carregamento posterior recupere os nomes reais. Nesses casos, a linha recorre ao índice do arquivo dentro do NZB e, depois, ao nome-base mais o tamanho, quando exatamente um arquivo corresponde.
 
 ## Excluir oculta, não destrói {#deleting-hides-it-does-not-destroy}
 

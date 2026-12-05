@@ -123,8 +123,6 @@ Le premier segment d'un chemin détermine sa bibliothèque : avec l'exemple ci-d
 
 Le `path` d'un flux se termine par `.m3u8`, et son `media_info` indique `"format_name": "hls"`. rex ne l'accepte qu'avec les deux. Tout autre fichier doit avoir une extension vidéo.
 
-(Une traduction précédente a été rejetée : les blocs de code ne correspondent pas. Garde exactement la structure.)
-
 ## Étape 4. La nommer et l'habiller {#step-4-name-and-dress-it}
 
 **À quoi ça sert.** Ça donne aux applis Plex un titre, un résumé, une date et des images pour ce qu'aucun agent Plex ne connaît.

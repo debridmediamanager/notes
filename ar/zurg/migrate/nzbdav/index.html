@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -497,7 +497,6 @@ diff ~/migration/folders-old.txt ~/migration/stems.txt</code></pre>
 <li>يحذف zurg الامتداد <code translate="no" v-pre>.mkv</code> أو <code translate="no" v-pre>.mp4</code> من نهاية اسم المجلد. إذا انتهى أي اسم أساسي بهذه الطريقة، فاضبط <code translate="no" v-pre>retain_folder_name_extension: true</code>.</li>
 <li>إذا كان لإصدارين مختلفين الاسم الأساسي نفسه، يُضاف اللاحقة <code translate="no" v-pre> {shorthash}</code> إلى أحدهما. اعثر عليهما الآن باستخدام <code translate="no" v-pre>ls ~/migration/nzbs | sed 's/\.nzb$//' | sort | uniq -d</code>.</li>
 </ul>
-<p>(رُفضت ترجمة سابقة بسبب اختلاف مقاطع الكود (code spans). حافظ على البنية تماماً.)</p>
 <h2 id="build-zurg-alongside">ابنِ zurg بجانب الإعداد الحالي</h2>
 <p>يبقى nzbdav يقدّم المحتوى طوال الوقت.
 انسخ كتلة المزوّد الخاصة به إلى ملف إعدادات zurg.
@@ -571,10 +570,11 @@ zurg_path() {
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop nzbdav</code></pre>
 </doc-codeblock></div>
 <h2 id="afterwards">بعد ذلك</h2>
-<p>احتفظ بمجلد الإعدادات الخاص بـ nzbdav إلى أن تشغّل بثاً من عيّنة ممثّلة. فهو النسخة الوحيدة الأخرى من ملفات NZB الخاصة بك.</p>
-<p>الآن لنفكّر في الحصول على المحتوى. يتوفّر في zurg نقطة نهاية متوافقة مع SABnzbd تعمل بالاشتراك الاختياري (<a href="../../guides/sonarr-radarr/">دليل Sonarr وRadarr</a>)، ويمكن لـ Sonarr وRadarr الحصول على الملفات عبرها. وهي تحلّ محل nzbdav كعميل تنزيل لهما. يُحفظ ما يتم الحصول عليه في <code translate="no" v-pre>__magic__/__all__</code>، ثم تنقله عملية الاستيراد إلى مكانه بإعادة التسمية. لا يُنسخ أي شيء.</p>
-<p>يفحص zurg كل عملية حصول قبل أن يبلّغ بأنها اكتملت. يسأل خوادم الأخبار عن بداية كل ملف ونهايته. ويحمّل أيضاً المقالة الأولى من كل ملف، أي حتى أربعة وستين مقالة، إضافةً إلى عدد قليل آخر في الإصدار الذي يتكوّن من ملفات قليلة. ما زالت بعض خوادم الأخبار تُفيد بوجود مقالة بعد أن أُزيل محتواها، ولا يكشف ذلك إلا التحميل الفعلي. يعيد zurg بناء الإصدار الذي فُقدت منه مقالات، باستخدام ملفات PAR2 حيثما أمكن ذلك. الإصدار الذي لا يمكن إعادة بنائه يُبلَّغ عنه بحالة <strong>Failed</strong>. عندها يضعه *arr في القائمة السوداء ويحصل على إصدار آخر. الفحص عيّنة وليس المنشور بأكمله. المنشور الذي فُقد فيه جزء لم تطله العيّنة ما زال يُبلَّغ بحالة Completed، ويفشل عند القراءة التي تصل إلى الفجوة.</p>
-<p>أبقِ مجلدات الجذر الخاصة بـ *arr داخل <code translate="no" v-pre>__magic__</code>. أي مجلد جذر في مكان آخر سيحصل على نسخة كاملة من كل عملية استيراد. في Docker، امنح *arr وحدة تخزين واحدة تحتوي على كامل نقطة تركيب zurg. ووجود مجلد التنزيل ومجلدات الجذر على وحدتي تخزين منفصلتين ينسخ كل عملية استيراد أيضاً. راجع <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">وحدة تخزين واحدة</a>.</p>
+<p>احتفظ بمجلد الإعدادات الخاص بـ nzbdav حتى تتأكد من البث من عينة تمثيلية. فهو النسخة الوحيدة الأخرى من ملفات NZB الخاصة بك.</p>
+<p>الآن لنفكر في طريقة الحصول على الملفات. يوفر zurg نقطة نهاية اختيارية <a href="../../guides/sonarr-radarr/">متوافقة مع SABnzbd</a>
+يمكن لـ Sonarr وRadarr استخدامها للتنزيل. تحل محل nzbdav كعميل تنزيل لهما. يصل التنزيل إلى <code translate="no" v-pre>__magic__/__all__</code> ثم ينقله الاستيراد إلى مكانه بإعادة التسمية. لا يُنسخ أي شيء.
+يتحقق zurg من كل تنزيل قبل أن يبلغ عن اكتماله. يسأل خوادم الأخبار عن بداية كل ملف ونهايته. ويحمّل أيضًا المقالة الأولى من كل ملف، وهذا يصل إلى أربع وستين مقالة إضافة إلى عدد قليل آخر في الإصدار الذي يحتوي على ملفات قليلة. بعض خوادم الأخبار ما زالت تقول إن المقالة موجودة بعد إزالة محتواها، ولا يكشف ذلك إلا التنزيل الفعلي. يعيد zurg بناء الإصدار باستخدام ملفات PAR2 متى أمكن إذا كانت بعض المقالات مفقودة. أما الإصدار الذي لا يمكن إعادة بنائه فيُبلَّغ عنه بأنه <strong>Failed</strong>. عندها يضيفه *arr إلى القائمة السوداء ويطلب تنزيلًا آخر. الفحص عينة وليس المنشور كاملًا. المنشور الذي فقد جزءًا لم تصل إليه العينة سيظهر بأنه Completed، ويفشل عند القراءة التي تصل إلى الفجوة.
+أبقِ المجلدات الجذرية لـ *arr داخل <code translate="no" v-pre>__magic__</code>. أي مجلد جذر في مكان آخر سيحصل على نسخة كاملة من كل استيراد. في Docker، امنح *arr حجم تخزين واحدًا يحتوي على كامل نقطة التركيب الخاصة بـ zurg. ووضع مجلد التنزيل والمجلدات الجذرية على حجمين منفصلين ينسخ كل استيراد أيضًا. راجع <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">حجم تخزين واحد</a>.</p>
 
                 
                 <!-- Required only on API pages -->

@@ -195,6 +195,8 @@ Kedua bentuk URL itu bisa dipakai, jadi keduanya boleh di kolom **URL Base** cli
 
 ## 4. Buat root folder {#4-make-the-root-folders}
 
+Buat foldernya dulu sebelum menambahkannya, karena dialog Add Root Folder di \*arr menelusuri filesystem yang sedang berjalan dan tidak akan menampilkan folder yang belum ada.
+
 +++ Linux dan macOS
 
 ```bash
@@ -215,13 +217,13 @@ Atau buat kedua folder itu lewat Explorer.
 
 +++
 
-Ganti `/mnt/zurg_qbt` dengan `mount_path` milikmu sendiri. Jika tidak diisi, nilainya `/mnt/zurg` di Linux, `/Volumes/Zurg` di macOS, dan `Z:` di Windows.
+Ganti `/mnt/zurg_qbt` dengan `mount_path` Anda sendiri. Jika tidak diatur, nilainya `/mnt/zurg` di Linux, `/Volumes/Zurg` di macOS, dan `Z:` di Windows.
 
-**Folder root harus berada di samping save path, bukan di save path dan bukan di atasnya.** Aturannya sama dengan panduan Usenet, dengan alasan yang sama: zurg melaporkan `__magic__/__all__` sebagai save path. Kedua client akan memunculkan pemeriksaan kesehatan jika folder root *adalah* folder output download client. Radarr juga memunculkannya jika folder root *berisi* folder tersebut. Folder yang bersaudara tidak memicu keduanya. [Panduan itu](sonarr-radarr.md#4-make-the-root-folders) berisi tangkapan layar tentang kesalahan ini.
+**Root folder ditaruh di sebelah save path, bukan di save path itu sendiri dan bukan di atasnya.** Aturannya sama dengan panduan Usenet, dengan alasan yang sama: zurg melaporkan `__magic__/__all__` sebagai save path, kedua client akan memunculkan health check jika root folder *sama dengan* folder output download client, Radarr juga memunculkannya jika root folder *berisi* folder itu, sedangkan folder yang bersebelahan tidak memicu keduanya. [Panduan itu](sonarr-radarr.md#4-make-the-root-folders) punya tangkapan layar tentang kesalahan ini.
 
-Ada alasan kedua yang khusus untuk torrent. Pemindahan yang tujuannya di luar `__magic__` adalah pemindahan antar dua filesystem, yang berarti salinan. Menyalin dari mount debrid akan membaca seluruh rilis lewat jaringan. `Remove Completed` yang tetap aktif ([di bawah](#if-the-import-copies-instead-of-moving)) membuat impor tetap berupa ganti nama. Folder root di luar namespace akan membatalkan itu juga.
+Ada alasan kedua yang khusus untuk torrent: perpindahan yang tujuannya di luar `__magic__` adalah perpindahan antar dua filesystem, dan itu berarti copy. Copy dari mount debrid membaca seluruh release lewat jaringan. Opsi `Remove Completed` yang tetap aktif ([di bawah](#if-the-import-copies-instead-of-moving)) membuat impor tetap berupa rename. Root folder di luar namespace akan membatalkan itu juga.
 
-Pemindahan antar dua volume juga merupakan salinan. Ini penting di Docker. Langkah 8 membahasnya.
+Perpindahan antar dua volume juga merupakan copy. Ini penting di Docker. Langkah 8 membahasnya.
 
 ## 5. Tambahkan client di Sonarr {#5-add-the-client-in-sonarr}
 

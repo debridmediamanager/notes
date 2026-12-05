@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Identidade da requisi&#231;&#227;o de sa&#237;da | DMM + zurg + rex</title>
     <meta name="title" content="Identidade da requisição de saída | DMM + zurg + rex">
-    <meta name="description" content="user_agent controla o User-Agent HTTP compartilhado usado nas APIs dos serviços de debrid e nas leituras de CDN, nas buscas Newznab, nos downloads de NZB,">
+    <meta name="description" content="user_agent controla o User-Agent HTTP compartilhado usado nas APIs de debrid e nas leituras de CDN, buscas Newznab, downloads de NZB, OpenSubtitles, sondagens com ffprobe, integrações com servidores de mídia, downloads de dependências, atualizações e exportações opcionais de compartilhamento/log.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/pt/zurg/reference/outbound-identity/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/pt/zurg/reference/outbound-identity/">
     <meta property="og:title" content="Identidade da requisição de saída | DMM + zurg + rex">
-    <meta property="og:description" content="user_agent controla o User-Agent HTTP compartilhado usado nas APIs dos serviços de debrid e nas leituras de CDN, nas buscas Newznab, nos downloads de NZB,">
+    <meta property="og:description" content="user_agent controla o User-Agent HTTP compartilhado usado nas APIs de debrid e nas leituras de CDN, buscas Newznab, downloads de NZB, OpenSubtitles, sondagens com ffprobe, integrações com servidores de mídia, downloads de dependências, atualizações e exportações opcionais de compartilhamento/log.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="pt_BR">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/pt/zurg/reference/outbound-identity/">
     <meta name="twitter:title" content="Identidade da requisição de saída | DMM + zurg + rex">
-    <meta name="twitter:description" content="user_agent controla o User-Agent HTTP compartilhado usado nas APIs dos serviços de debrid e nas leituras de CDN, nas buscas Newznab, nos downloads de NZB,">
+    <meta name="twitter:description" content="user_agent controla o User-Agent HTTP compartilhado usado nas APIs de debrid e nas leituras de CDN, buscas Newznab, downloads de NZB, OpenSubtitles, sondagens com ffprobe, integrações com servidores de mídia, downloads de dependências, atualizações e exportações opcionais de compartilhamento/log.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/pt/zurg/reference/outbound-identity.md">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -411,16 +411,43 @@
 
                 <!-- Page content  -->
 <h1 id="outbound-request-identity">Identidade da requisição de saída</h1>
-<p><code translate="no" v-pre>user_agent</code> controla o User-Agent HTTP compartilhado usado nas APIs dos serviços de debrid e nas leituras de CDN, nas buscas Newznab, nos downloads de NZB, no OpenSubtitles, nas sondagens do ffprobe, nas integrações com servidores de mídia, nos downloads de dependências, nas atualizações e nas exportações opcionais de compartilhamento/logs.
-O padrão é um agente genérico de navegador. Deixar em branco restaura esse padrão. Um valor personalizado explícito é enviado exatamente como você digitou, mesmo que identifique o aplicativo.</p>
-<p><code translate="no" v-pre>omit_user_agent: true</code> impede que os clientes HTTP do Go enviem o cabeçalho User-Agent e faz o ffprobe usar um agente vazio, substituindo a string configurada. Alguns serviços podem rejeitar requisições sem agente. O GitHub recusa todas com um 403, então as requisições ao GitHub (<code translate="no" v-pre>zurg update</code> e os downloads do rclone e do ffprobe) continuam enviando o agente configurado, ou o agente genérico de navegador se nenhum for definido.</p>
-<p>Plex, Jellyfin e Emby também exigem metadados de cliente/dispositivo. Configure-os com <code translate="no" v-pre>outbound_client_name</code>, <code translate="no" v-pre>outbound_client_id</code>, <code translate="no" v-pre>outbound_client_version</code>, <code translate="no" v-pre>outbound_device_name</code>, <code translate="no" v-pre>outbound_device_id</code> e <code translate="no" v-pre>outbound_platform</code>. Os padrões são <code translate="no" v-pre>Media Client</code>, <code translate="no" v-pre>media-client</code>, <code translate="no" v-pre>1.0</code>, <code translate="no" v-pre>Media Client</code>, <code translate="no" v-pre>media-client</code> e <code translate="no" v-pre>Desktop</code>, nessa ordem. O Plex usa o ID do cliente para autenticação, escaneamento e requisições de metadados; o Jellyfin/Emby usa o ID do dispositivo nos metadados de autenticação. Os campos só são usados onde o protocolo oferece suporte. Mudar os IDs pode fazer o servidor de mídia mostrar um cliente/dispositivo diferente.</p>
-<p>Todas essas configurações estão disponíveis em Network &amp; Connectivity no painel. O painel mostra os valores salvos com os padrões resolvidos. O Restart aplica as configurações juntas; salvar não muda a identidade em execução. Os valores devem ser ASCII imprimível, com no máximo 2048 caracteres; os campos de cliente/dispositivo não podem conter aspas nem barras invertidas. Tokens de autenticação e nomes de cabeçalhos do protocolo continuam inalterados, incluindo a credencial <code translate="no" v-pre>X-Zurg-Token</code> exigida pelo DMM.</p>
-<p>Os clientes de provedores/indexadores removem os cabeçalhos <code translate="no" v-pre>Referer</code>, <code translate="no" v-pre>Origin</code> e <code translate="no" v-pre>X-Zurg*</code> antes de enviar as requisições, inclusive em redirecionamentos. Assim, os redirecionamentos não conseguem expor caminhos privados de URLs anteriores nem parâmetros de chave de API na query por meio de um Referer. A autenticação, as requisições de range, os cookies dos provedores e os limites de redirecionamento continuam funcionando. Nenhum identificador de cliente/dispositivo do aplicativo é adicionado a essas requisições.</p>
-<p>O NNTP envia <code translate="no" v-pre>AUTHINFO USER</code>, <code translate="no" v-pre>AUTHINFO PASS</code>, <code translate="no" v-pre>BODY</code>, <code translate="no" v-pre>STAT</code>, <code translate="no" v-pre>DATE</code> e <code translate="no" v-pre>QUIT</code> conforme necessário, sem nenhum comando de identificação do software. Não há ID de software NNTP para configurar. Nomes de usuário e senhas continuam na configuração NNTP de cada provedor. Testes de transcrição TLS e em texto puro cobrem autenticação, acesso a artigos, keep-alive e encerramento.</p>
-<p>Isso minimiza os identificadores explícitos do aplicativo; não oferece anonimato. Os serviços remotos continuam vendo credenciais, IPs de origem, conteúdo solicitado e horários. O comportamento de TLS/HTTP, identidades personalizadas, chaves de API registradas pelo aplicativo e padrões de acesso (incluindo os links de teste de rede do Real-Debrid) ainda podem permitir correlação.
-URLs fornecidas externamente, metadados de torrents, IDs de artigos, payloads de compartilhamento e o conteúdo dos logs/configurações exportados não são reescritos. As URLs de download de software identificam o software solicitado. Players externos e ferramentas abertas separadamente usam as próprias configurações.</p>
-<p>Testes de regressão no nível de socket cobrem os padrões, agentes personalizados e omitidos, redirecionamentos, autenticação preservada e metadados de servidores de mídia. Testes de configuração e do painel cobrem validação, ida e volta no YAML e aplicação das configurações no Restart.</p>
+<p><code translate="no" v-pre>user_agent</code> controla o User-Agent HTTP compartilhado usado nas APIs de debrid e nas leituras de CDN,
+buscas Newznab, downloads de NZB, OpenSubtitles, sondagens com ffprobe, integrações com servidores de mídia,
+downloads de dependências, atualizações e exportações opcionais de compartilhamento/log. O padrão é um agente
+genérico de navegador. Deixar em branco restaura esse padrão; um valor personalizado explícito é enviado exatamente
+como foi digitado, mesmo que identifique a aplicação.
+<code translate="no" v-pre>omit_user_agent: true</code> suprime o cabeçalho User-Agent dos clientes HTTP do Go e faz o ffprobe usar um agente
+vazio, sobrepondo a string configurada. Alguns serviços podem rejeitar requisições sem agente. O GitHub recusa
+todas com um 403, então as requisições ao GitHub (<code translate="no" v-pre>zurg update</code> e os downloads do rclone e do ffprobe) ainda
+levam o agente configurado, ou o agente genérico de navegador quando nenhum estiver definido.</p>
+<p>Plex, Jellyfin e Emby também exigem metadados de cliente/dispositivo. Configure-os com
+<code translate="no" v-pre>outbound_client_name</code>, <code translate="no" v-pre>outbound_client_id</code>, <code translate="no" v-pre>outbound_client_version</code>,
+<code translate="no" v-pre>outbound_device_name</code>, <code translate="no" v-pre>outbound_device_id</code> e <code translate="no" v-pre>outbound_platform</code>. Os padrões são
+<code translate="no" v-pre>Media Client</code>, <code translate="no" v-pre>media-client</code>, <code translate="no" v-pre>1.0</code>, <code translate="no" v-pre>Media Client</code>, <code translate="no" v-pre>media-client</code> e
+<code translate="no" v-pre>Desktop</code>, respectivamente. O Plex usa o ID do cliente para autenticação, escaneamento e
+requisições de metadados; Jellyfin/Emby usam o ID do dispositivo nos metadados de autenticação. Os campos são
+usados apenas onde o protocolo oferece suporte. Mudar os IDs pode fazer o servidor de mídia mostrar um cliente/dispositivo diferente.</p>
+<p>Todas essas configurações estão disponíveis em Network &amp; Connectivity no painel. O painel mostra os valores
+salvos com os padrões resolvidos. O Restart aplica as configurações juntas; salvar não muda a identidade
+em execução. Os valores devem ser ASCII imprimível, com no máximo 2048 caracteres; os campos de cliente/dispositivo não podem conter
+aspas nem barras invertidas. Tokens de autenticação e nomes de cabeçalhos do protocolo permanecem
+inalterados, incluindo a credencial obrigatória <code translate="no" v-pre>X-Zurg-Token</code> do DMM.</p>
+<p>Os clientes de provedores/indexadores removem os cabeçalhos <code translate="no" v-pre>Referer</code>, <code translate="no" v-pre>Origin</code> e <code translate="no" v-pre>X-Zurg*</code> antes de
+enviar as requisições, inclusive em redirecionamentos. Os redirecionamentos não podem revelar caminhos privados de URLs anteriores
+nem parâmetros de chave de API na query através de um Referer. Autenticação, requisições de range, cookies de provedor e
+limites de redirecionamento continuam valendo. Nenhum identificador de cliente/dispositivo da aplicação é adicionado a essas requisições.</p>
+<p>O NNTP envia <code translate="no" v-pre>AUTHINFO USER</code>, <code translate="no" v-pre>AUTHINFO PASS</code>, <code translate="no" v-pre>BODY</code>, <code translate="no" v-pre>STAT</code>, <code translate="no" v-pre>DATE</code> e <code translate="no" v-pre>QUIT</code> conforme necessário,
+sem nenhum comando de identificação de software. Não há ID de software NNTP para configurar. Usuários e senhas
+continuam na configuração NNTP de cada provedor. Testes de transcrição TLS e em texto puro cobrem autenticação, acesso a artigos,
+keep-alive e encerramento.</p>
+<p>Isso minimiza os identificadores explícitos da aplicação; não oferece anonimato. Serviços remotos ainda veem credenciais, IPs de origem,
+conteúdo solicitado e horários. Comportamento de TLS/HTTP, identidades personalizadas, chaves de API registradas pela aplicação e
+padrões de acesso (incluindo links de teste de rede do Real-Debrid) podem permitir correlação. URLs fornecidas externamente, metadados de torrent, IDs de artigos, payloads de compartilhamento e
+conteúdos de log/configuração exportados não são reescritos. URLs de download de software identificam o software solicitado. Players externos e ferramentas
+iniciadas separadamente usam as próprias configurações.</p>
+<p>Testes de regressão em nível de socket cobrem os padrões, agentes personalizados e omitidos, redirecionamentos,
+autenticação preservada e metadados de servidor de mídia. Testes de configuração/painel cobrem validação, ida e volta em YAML e
+aplicação das configurações no restart.</p>
 
                 
                 <!-- Required only on API pages -->

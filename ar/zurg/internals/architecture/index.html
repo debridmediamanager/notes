@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -696,17 +696,16 @@
 </retype-table>
 <p>يمكنك تغيير الفترة الزمنية لكل مهمة أثناء التشغيل عبر قناة (channel)، فيسري تغيير الإعداد من لوحة التحكم فورًا دون إعادة تشغيل. تُحفظ الطوابع الزمنية لآخر تشغيل في <code translate="no" v-pre>data/repair_timestamp</code> و<code translate="no" v-pre>data/downloads_timestamp</code>، حتى لا تُعاد مهمة شُغّلت للتو بعد إعادة التشغيل.</p>
 <h3 id="repair">الإصلاح</h3>
-<p>ثاني أكبر جزء في الحزمة.</p>
-<p>الملفات تحمل حالة FSM (<code translate="no" v-pre>ok_file</code> / <code translate="no" v-pre>broken_file</code>، عبر <code translate="no" v-pre>pkg/fsm</code>)، والتورنتات والنسخ تحمل حالاتها الخاصة. عندما تتوقف الروابط عن إرسال البيانات، يتصاعد الإصلاح عبر عدة استراتيجيات:</p>
+<p>القضية الثانية من حيث الأهمية في الحزمة. تحمل الملفات حالة FSM (<code translate="no" v-pre>ok_file</code> / <code translate="no" v-pre>broken_file</code>، عبر <code translate="no" v-pre>pkg/fsm</code>)، وتحمل التورنتات والنسخ حالاتها الخاصة. عندما تتوقف الروابط عن تقديم البيانات، يتصاعد الإصلاح عبر عدة استراتيجيات:</p>
 <ol>
-<li><strong>إعادة التشغيل في مكانه</strong> (<code translate="no" v-pre>TorrentRestarter</code>): الأرخص. لا رفع جديد، ولا يُستهلك أي slot للإضافة، ويحتفظ التورنت بمعرّفه، فيبقى عنصر المكتبة قائماً بدلاً من أن يُحذف ويُعاد اكتشافه. يُطلقها التحديث على أي تورنت فاشل يجده في الحساب، ولكن فقط على نسخة مسموح لها أصلاً بالتعامل مع التورنتات الفاشلة: <code translate="no" v-pre>enable_repair</code> أو <code translate="no" v-pre>delete_error_torrents</code>. إذا كانا معطّلين معاً يُترك الحساب كما هو (<code translate="no" v-pre>mayRestartFailedTorrents</code>).</li>
-<li><strong>إعادة تنزيل الملفات التالفة</strong>: إعادة تحديد الملفات التالفة فقط.</li>
-<li><strong>إعادة الإدراج</strong>: إعادة إضافة الـ magnet وجمع روابط جديدة.</li>
+<li><strong>إعادة التشغيل في مكانه</strong> (<code translate="no" v-pre>TorrentRestarter</code>): الأرخص بين الخيارات. لا يتطلب رفعًا جديدًا ولا يستهلك خانة إضافة، والتورنت يحتفظ بمعرّفه، فيبقى عنصر المكتبة كما هو بدلًا من حذفه وإعادة اكتشافه. يُطلقه التحديث للتورنت الفاشل الذي يجده في الحساب، ولكن فقط على نسخة مسموح لها أصلًا بالتعامل مع التورنتات الفاشلة، أي عند تفعيل <code translate="no" v-pre>enable_repair</code> أو <code translate="no" v-pre>delete_error_torrents</code>. وإذا كانا معطّلين معًا، يُترك الحساب كما هو (<code translate="no" v-pre>mayRestartFailedTorrents</code>).</li>
+<li><strong>إعادة تنزيل الملفات المعطوبة</strong>: إعادة اختيار الملفات المعطوبة فقط.</li>
+<li><strong>إعادة الإدراج</strong>: إعادة إضافة الماغنت وجلب روابط جديدة.</li>
 <li><strong>الأرشفة</strong>: الملاذ الأخير للإصدارات التي لا يمكن استعادتها.</li>
-<li><strong>عرضه على حساب لا يملكه</strong> (<code translate="no" v-pre>repair_across_accounts.go</code>): الخدمات تحتفظ بذاكرات تخزين مؤقت مستقلة، لذا يمكن تخزين إصدار أسقطه حساب ما من الذاكرة المؤقتة، أو رفضه بسبب اسم الملف، في حساب آخر. عندما لا يتمكن أي حساب يملك الإصدار من إصلاحه، يُسأل الحسابات المهيأة التي لا تملكه بالترتيب، ويأخذه أول حساب لديه الـ hash بالفعل؛ والقائمة التي تلي ذلك تضمّه إلى العنصر كنسخة ثانية عبر مسار <code translate="no" v-pre>absorbCopy</code> العادي، الذي يمسح الحكم الخاص بالعنصر بنفسه. دائماً للمخزَّن فقط، عبر <code translate="no" v-pre>AddIfCached</code>، ولا يمر أبداً عبر <code translate="no" v-pre>restrict_repair_to_cached</code>. أي إضافة سيحتاج الحساب إلى جلبها تُسحب ثم تُحذف مرة أخرى، فهذه عملية إصلاح لا إعادة تنزيل أبداً. الحساب الذي لا يجيب يتراجع لمدة تتراوح من يوم إلى نحو أسبوعين، ويقدّم المسح عشرة عروض كحد أقصى، وهذا ما يجعل تشغيله دون طلب على مكتبة من الإصدارات المحكوم عليها أمراً ممكناً من حيث التكلفة.</li>
+<li><strong>عرضه على حساب لا يملكه</strong> (<code translate="no" v-pre>repair_across_accounts.go</code>): الخدمات تحتفظ بذاكرات تخزين مؤقت مستقلة، لذلك يمكن تخزين إصدار أسقطه حساب ما، أو رفضه بسبب اسم الملف، على حساب آخر. بعد أن لا يستطيع أي حساب يملك الإصدار إصلاحه، يُسأل الحسابات المُعدّة التي لا تملكه بالترتيب، ويأخذه أول حساب لديه الهاش مسبقًا. ثم تربطه القائمة اللاحقة بالعنصر كنسخة ثانية عبر المسار المعتاد <code translate="no" v-pre>absorbCopy</code>، وهو المسار الذي يمسح الحكم على العنصر بنفسه. العملية تقتصر دائمًا على المخزَّن مؤقتًا، وتتم عبر <code translate="no" v-pre>AddIfCached</code> ولا تمر أبدًا عبر <code translate="no" v-pre>restrict_repair_to_cached</code>. أي إضافة يضطر الحساب إلى جلبها تُسحب ثم تُحذف مجددًا، فهذه عملية إصلاح وليست إعادة تنزيل. الحساب الذي لا يجيب يُؤجَّل من يوم إلى نحو أسبوعين، وكل مسح يقدم عشرة عروض كحد أقصى. وهذا ما يجعل تشغيلها دون طلب ممكنًا بتكلفة معقولة على مكتبة فيها عدد كبير من الإصدارات المحكوم عليها.</li>
 </ol>
-<p>ومن حول ذلك: تراجع أُسّي (exponential backoff)، وحدود إعادة محاولة لكل نسخة (<code translate="no" v-pre>RepairCycles</code>, <code translate="no" v-pre>AssignRetries</code>، تُحفظ في القرص حتى تبقى الحدود بعد إعادة التشغيل)، وبوابات ميزانية الإضافة بالساعة من <code translate="no" v-pre>Capabilities.AddsPerHour</code>، وفحوصات الـ slots النشطة، وإزالة التكرار عبر قائمة انتظار مبنية على مجموعة (set)، وإرشاد على مستوى المسح كله يقرأ دفعة من أعطال hoster-unavailable كانقطاع واحد لمزوّد الخدمة بدلاً من N تورنت تالف. تُسجَّل أحكام عدم القابلية للإصلاح لكل نسخة، ولا تنتقل إلى العنصر إلا عندما <em>تحمل كل</em> النسخ حكماً منها. خطأ Real-Debrid دائم لا يقول شيئاً عن نسخة TorBox.</p>
-<p>يستطيع المشغّل فرض إصلاح يدوياً. وحالة الفرض تُحفظ على التورنت لا على السياق، لأن الطلب الذي يصل في منتصف المسح يُركن في قائمة الانتظار ويُلتقط لاحقاً تحت سياق المسح نفسه. الزر يصل إلى الخطوة 5 أيضاً، وبهذا الترتيب: يمسح أولاً كل الأحكام الخاصة بالإصدار، فيُعاد المحاولة على الحساب الذي يملكه تماماً كما قبل، ولا يُعرض العرض إلا إذا فشلت تلك المحاولة. ولأنه يمسح تلك الأحكام، يصبح التورنت المسمّى مؤهلاً عندما يجمع المسح عناصره المحكوم عليها، ولا يُحكم عليه مجدداً إلا بالإصلاح الذي تم للتو، فيُجمع بعد ذلك الإصلاح لا داخل الحلقة. وإلا فإن المسار الوحيد الذي ينتظره أحد سيكون المسار الوحيد الذي لا يعرض أبداً.</p>
+<p>حول ذلك: تراجع أسّي (exponential backoff)، وحدود إعادة محاولة لكل نسخة (<code translate="no" v-pre>RepairCycles</code> و<code translate="no" v-pre>AssignRetries</code>، وهي محفوظة بحيث تبقى الحدود بعد إعادة التشغيل)، وبوابات ميزانية الإضافة بالساعة من <code translate="no" v-pre>Capabilities.AddsPerHour</code>، وفحوص الخانات النشطة، وإزالة التكرار عبر قائمة انتظار مدعومة بمجموعة (set)، وإرشاد على مستوى المسح كله يقرأ دفعة من أعطال <code translate="no" v-pre>hoster-unavailable</code> كانقطاع واحد لدى المزوّد، لا كعدد N من التورنتات المعطوبة. تُسجَّل الأحكام غير القابلة للإصلاح لكل نسخة، ولا تنتقل إلى العنصر إلا عندما <em>تحمل كل</em> نسخة واحدًا منها. فخطأ دائم من Real-Debrid لا يقول شيئًا عن نسخة TorBox.</p>
+<p>يستطيع المشغّل أن يفرض إصلاحًا يدويًا. والتفويض المفروض يعيش على التورنت لا على السياق، لأن الطلب الذي يصل في منتصف المسح يُركن في قائمة الانتظار ويُلتقط لاحقًا تحت سياق المسح نفسه. والزر يصل إلى الخطوة 5 أيضًا، وبهذا الترتيب: يمسح أولًا كل الأحكام الواقعة على الإصدار، فيُعاد المحاولة مع الحساب الذي يملكه تمامًا كما كان، ولا يُعرض العرض إلا إذا فشلت تلك المحاولة. ولأنه يمسح تلك الأحكام، يصبح التورنت المسمّى مؤهلًا عندما يجمع المسح عناصره المحكوم عليها، ولا يُحكم عليه من جديد إلا بالإصلاح الذي شُغّل للتو، فيُجمع بعد ذلك الإصلاح لا داخل الحلقة. وإلا لكان المسار الوحيد الذي ينتظره أحد هو المسار الوحيد الذي لا يقدم العرض أبدًا.</p>
 <h3 id="everything-else-in-the-package">كل شيء آخر في الحزمة</h3>
 <p><code translate="no" v-pre>mediainfo.go</code> (تحليل بـ ffprobe، يغذي وسوم المدة والترميز)، <code translate="no" v-pre>tags.go</code>،
 <code translate="no" v-pre>rename.go</code> (عمليات إعادة التسمية التي يجب أن تبقى بعد التحديث)، <code translate="no" v-pre>delete.go</code>، <code translate="no" v-pre>strm.go</code>
@@ -718,10 +717,9 @@
 <p><code translate="no" v-pre>internal/handlers</code> يبني موجّه chi ويربط كل شيء ببعضه. طرق WebDAV غير القياسية (<code translate="no" v-pre>PROPFIND</code>, <code translate="no" v-pre>MKCOL</code>, <code translate="no" v-pre>MOVE</code>) تُسجَّل في chi عند <code translate="no" v-pre>init</code>. المصادقة الأساسية (Basic auth) تغلّف كل شيء <strong>باستثناء</strong> <code translate="no" v-pre>version.txt</code> و <code translate="no" v-pre>/ready</code> (حتى تعمل فحوصات الصحة) وطرق <code translate="no" v-pre>.strm</code> (مشغّل الوسائط الذي يفتح ملف <code translate="no" v-pre>.strm</code> ليس لديه بيانات اعتماد ليقدّمها، لذلك يتولى الرمز الموقّع في المسار مهمة الإذن بدلاً منها).</p>
 <p>هناك درسان في التوجيه مسجّلان في التعليقات، ويستحق عدم تكرار تعلّمهما بالطريقة الصعبة. أولاً، chi يطبّق معامل المسار المبني على تعبير منتظم <strong>ضمن مقطع واحد</strong> فقط، لذلك لم يطابق أي مسار ملفاً يُشار إليه عبر أرشيف (<code translate="no" v-pre>&lt;archive&gt;.rar/&lt;inner&gt;.mkv</code>) أو مجلداً متداخلاً داخل أرشيف. الحل في الحالتين كان إضافة أحرف بديلة في النهاية (trailing wildcards). ثانياً، المسار داخل التورنت يُفصل بين عرض القائمة والتنزيل حسب الشرطة المائلة في نهايته، وذلك بعد أن توقف المسار عن الاهتمام بمدى عمقه.</p>
 <h3 id="listings">القوائم</h3>
-<p><code translate="no" v-pre>internal/dav</code> يولّد XML من نوع PROPFIND ويتعامل مع DELETE وMOVE (عمليات إعادة التسمية، مع التحقق من النقل بين المجلدات وبين التورنتات) ومع متغيرات Infuse.</p>
-<p><code translate="no" v-pre>pkg/dav</code> يبني XML بنفسه باستخدام بناء النصوص المُحسَّن بدلاً من تسلسل XML، ويحوّل التواريخ من RFC 3339 إلى RFC 1123 التي تحتاجها عملاء WebDAV، ويُهرّب المسارات لصيغتي URL وXML.</p>
-<p><code translate="no" v-pre>internal/htmlindex</code> يعرض الشجرة نفسها بصيغة HTML لمسار <code translate="no" v-pre>/http/</code>.</p>
-<p>يطبّق الاثنان قواعد الرؤية نفسها: الملف الأكبر فقط، وحدود الحجم، وحالة التلف أو الحذف. ويطويان أيضاً أرشيفات RAR متعددة الأجزاء بحيث يظهر الجزء الأول فقط.</p>
+<p>يتولى <code translate="no" v-pre>internal/dav</code> إنشاء XML لطلبات PROPFIND، ويتعامل مع DELETE وMOVE (لإعادة التسمية، مع التحقق عبر المجلدات وعبر التورنتات)، إلى جانب متغيرات Infuse. أما <code translate="no" v-pre>pkg/dav</code> فيبني XML بنفسه باستخدام بناء النصوص المُحسَّن بدلاً من XML marshalling، ويحوّل التاريخ من RFC 3339 إلى RFC 1123 الذي تحتاجه عملاء WebDAV، ويهرّب المسارات لتصبح صالحة في URL وفي XML معاً.</p>
+<p>يعرض <code translate="no" v-pre>internal/htmlindex</code> الشجرة نفسها بصيغة HTML لمسار <code translate="no" v-pre>/http/</code>.</p>
+<p>يطبّق الاثنان قواعد الظهور نفسها: الملف الأكبر فقط، وحدود الحجم، وحالة التالف/المحذوف. وكلاهما يجمع أرشيفات RAR المتعددة الأجزاء بحيث يظهر الجزء الأول فقط.</p>
 <h3 id="the-byte-path">مسار البايتات</h3>
 <p><code translate="no" v-pre>internal/universal</code> هو المكان الذي يتحوّل فيه الطلب إلى بايتات:</p>
 <ul>

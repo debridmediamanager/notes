@@ -82,13 +82,11 @@ rex 会使用设备自带的视频编码器,把播放器无法直接播放的内
 
 ## 获取更多名称相同的片名 {#get-more-titles-named}
 
-打开 **Settings**、**Library**，把你的 DMM API key 粘贴到 **Dmm api key** 中，然后保存。zurg 随后会向 DMM 查询每个文件是什么内容。
+打开 **Settings**、**Library**，把你的 DMM API key 粘贴到 **Dmm api key** 里，然后保存。zurg 随后会向 DMM 询问每个文件是什么。如果没有这个 key，zurg 只能根据发布名称推断，这样能拿到名称和海报的标题就会变少。
 
-没有密钥时，zurg 只能根据发布名称来判断，因此能获取到名称和海报的影片会变少。
+如果某个标题看起来仍然不对，可以在 Plex 应用里修正：打开它的 **⋯** 菜单，选择 **Fix Match**。
 
-如果某个标题仍然显示不对，可以在 Plex 应用中修正：打开它的 **⋯** 菜单，然后选择 **Fix Match**。
-
-该字段从 2026 年 11 月 14 日起的每日构建版中可用。在较旧的版本中，请在 **Settings**、**Advanced** 中添加 `dmm_api_key: YOUR_DMM_API_KEY`。同一个密钥也可以读取你的 [DMM 想看列表](dmm-wanted.md)。
+这个字段在 2026 年 11 月 14 日起的 nightly 版本中提供。如果你用的是更早的版本，请在 **Settings**、**Advanced** 中添加 `dmm_api_key: YOUR_DMM_API_KEY`。同一个 key 也可以读取你的 [DMM 想看列表](dmm-wanted.md)。
 
 ## 附加组件 {#addons}
 

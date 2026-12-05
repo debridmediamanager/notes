@@ -340,8 +340,6 @@ Blok providers berisi akun news, dan blok download-client sekarang menampilkan b
 
 ![Blok __magic__ dan download clients dengan endpoint SABnzbd aktif](../../assets/windows-setup/42-config-magic-sabnzbd.webp)
 
-(Terjemahan sebelumnya ditolak: placeholder-nya berbeda. Pertahankan struktur persis seperti aslinya.)
-
 ### Masukkan NZB {#drop-an-nzb-in}
 
 Folder `nzbs\` adalah satu-satunya pintu masuk. Taruh satu NZB di sana, diunduh dari indexer mana pun, dan zurg akan mengambilnya:

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -461,13 +461,12 @@ docker compose run --rm zurg setup \
 </ul>
 <p>Ein Post, den TorBox nicht abrufen kann, wird an Sonarr oder Radarr als fehlgeschlagener Download gemeldet. Der Client setzt das Release auf die Blockliste und sucht erneut.</p>
 <h2 id="what-differs-from-nzb">Was sich von <code translate="no" v-pre>nzb</code> unterscheidet</h2>
-<p>Hier ist die Übersetzung ins Deutsche:</p>
 <ul>
-<li><strong>Kein News-Account.</strong> Es gibt kein Verbindungskontingent, das man festlegen müsste, und keine Aufbewahrungszeit der Provider, die man abwägen müsste. Der eigene Spool von TorBox entscheidet, woraus ein Post geladen werden kann.</li>
-<li><strong>Hier werden keine Artikel dekodiert.</strong> TorBox lädt das gesamte Release. Artikel-Download, PAR2-Reparatur, der Artikel-Cache und Artikelprüfungen entfallen; der Disk-Cache für dekodierte Archive gilt weiterhin. Ein Grab gilt als fertig, sobald TorBox es geladen hat.</li>
-<li><strong>Ein 30-Tage-Cache.</strong> Ein Release, das ein anderer bereits auf TorBox geladen hat, ist sofort verfügbar. TorBox entfernt ein Release 30 Tage nachdem es TorBox gecacht hat. Der Reparatur-Button im Dashboard lädt es erneut, indem er seine NZB noch einmal postet. Lass die Dateien deshalb in <code translate="no" v-pre>nzbs/</code>. zurg postet nie von selbst erneut, da TorBox unbeaufsichtigte erneute Downloads als Missbrauch wertet.</li>
-<li><strong>Ein Slot pro NZB in Bearbeitung.</strong> Ein Post, den TorBox noch lädt, belegt einen deiner aktiven Slots deines Tarifs. Ein <code translate="no" v-pre>torbox</code>-Eintrag mit demselben Key nutzt für seine Torrents dieselben Slots.</li>
-<li><strong>60 Posts pro Stunde.</strong> TorBox nimmt pro Key so viele neue NZBs pro Stunde an. Ein großer Rückstand, etwa ein volles <code translate="no" v-pre>nzbs/</code> beim ersten Start, wird erst über Stunden abgearbeitet.</li>
+<li><strong>Kein News-Konto.</strong> Es gibt kein Verbindungskontingent, das man berechnen müsste, und keine Aufbewahrungsdauer der Provider, die man abwägen müsste. Der eigene Spool von TorBox entscheidet, welche Posts abgerufen werden können.</li>
+<li><strong>Hier werden keine Artikel dekodiert.</strong> TorBox lädt das ganze Release. Artikelabruf, PAR2-Reparatur, der Artikel-Cache und Artikelprüfungen entfallen; der Festplatten-Cache für dekodierte Archive gilt weiterhin. Ein Download wird daran geprüft, ob TorBox ihn abgerufen hat.</li>
+<li><strong>Ein 30-Tage-Cache.</strong> Ein Release, das schon jemand anderes auf TorBox abgerufen hat, ist sofort bereit. TorBox wirft ein Release 30 Tage nach dem Caching wieder raus. Der Repair-Button im Dashboard holt es erneut, indem die NZB noch einmal gepostet wird. Deshalb die Dateien in <code translate="no" v-pre>nzbs/</code> behalten. zurg postet nie von allein erneut, weil TorBox unbeaufsichtigte erneute Downloads als Missbrauch zählt.</li>
+<li><strong>Ein Slot pro NZB im Abruf.</strong> Ein Post, den TorBox noch abruft, belegt einen der aktiven Slots deines Tarifs. Ein <code translate="no" v-pre>torbox</code>-Eintrag mit demselben Key nutzt für seine Torrents dieselben Slots.</li>
+<li><strong>60 Posts pro Stunde.</strong> TorBox nimmt pro Key so viele neue NZBs pro Stunde an. Ein großer Rückstau, etwa ein volles <code translate="no" v-pre>nzbs/</code> beim ersten Start, wird erst über Stunden abgearbeitet.</li>
 </ul>
 <h2 id="one-nzb-account-per-instance">Ein NZB-Konto pro Instanz</h2>
 <p>Eine Instanz nimmt entweder einen <code translate="no" v-pre>nzb</code>-Eintrag oder einen <code translate="no" v-pre>torbox_nzb</code>-Eintrag, niemals beide. Beide würden jede Datei in <code translate="no" v-pre>nzbs/</code> auflisten. Um beide zu betreiben, gib der anderen Art eine eigene Instanz mit eigenem Arbeitsverzeichnis. Mit <code translate="no" v-pre>dmm_api_key</code> bei beiden <a href="../../guides/dmm-wanted/#two-zurgs-on-one-key">schaltest du die <code translate="no" v-pre>dmm-wanted</code>-Quelle bei einer davon aus</a>, sonst wird jeder Wanted-Titel doppelt abgerufen. Beide können neben deinen Debrid-Konten laufen.</p>

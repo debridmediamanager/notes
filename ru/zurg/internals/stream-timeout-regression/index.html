@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -447,14 +447,15 @@
 </doc-codeblock></div>
 <p>К тому моменту ответ <code translate="no" v-pre>206</code> уже был отправлен и заменить его ошибочным статусом было нельзя. Пока логирование запросов было выключено, ничто не сообщало, почему тело оборвалось. В итоге downstream-клиент получал успешный ответ с частичным содержимым, тело которого заканчивалось раньше, чем было объявлено по длине.</p>
 <h2 id="regression-history">История регрессии</h2>
+<p>Релевантные коммиты образуют более длинную цепочку, чем ночная сборка, в которой сообщили о проблеме:</p>
 <retype-table copy-text="| Дата | Коммит | Эффект |
 |---|---|---|
-| 2024-06-28 | `c3aea427` | Перевёл существующее чтение для отдачи через `DownloadFile`. Поведение не изменилось, потому что у клиента загрузки всё ещё не было таймаута на весь запрос. |
+| 2024-06-28 | `c3aea427` | Перенёс существующее чтение для раздачи через `DownloadFile`. Поведение не изменилось, потому что у клиента загрузки всё ещё не было таймаута на весь запрос. |
 | 2024-11-17 | `6edeaa8c` | Добавил `http.Client.Timeout` в клиент загрузки. Это и есть регрессия, из-за которой начали обрезаться обычные проксируемые тела ответов. |
-| 2026-02-26 | `dea98d34` | Правильно поставил диагноз тому же обрыву по 15 секундам для чтения RAR-архивов, добавил потоковый клиент без таймаута и перевёл на него только путь RAR. Обычная отдача файлов осталась на `DownloadFile`. |
-| 2026-08-02 | `e9318e66` | Перенёс загрузки за многопровайдерный интерфейс `debrid.Provider` и оставил обычный вызов отдачи без изменений. Баг с Real-Debrid он не создавал, но новые провайдеры на HTTP унаследовали небезопасный метод. |
-| 2026-08-21 | `fc2a21f` | Ночная сборка, в которой нашли проблему. Баг в ней был, но её не вносили именно сюда. |
-| 2026-08-21 | `41db7245` | Перевёл обычное проксируемое воспроизведение на `DownloadFileStreaming` и добавил первый сквозной регрессионный тест на таймаут. |
+| 2026-02-26 | `dea98d34` | Правильно диагностировал тот же обрыв через 15 секунд для чтения RAR-архивов, добавил потоковый клиент без таймаута и перевёл на него только путь RAR. Обычная раздача файлов осталась на `DownloadFile`. |
+| 2026-08-02 | `e9318e66` | Перенёс загрузки за многопровайдерный интерфейс `debrid.Provider` и оставил обычный вызов раздачи без изменений. Баг с Real-Debrid он не создавал, но новые провайдеры на HTTP унаследовали небезопасный метод. |
+| 2026-08-21 | `fc2a21f` | Ночная сборка, из-за которой пришёл отчёт. Баг в ней был, но введён он был раньше. |
+| 2026-08-21 | `41db7245` | Переключил обычное проксируемое воспроизведение на `DownloadFileStreaming` и добавил первый сквозной регрессионный тест на таймаут. |
 | 2026-08-21 | `eff972b8` | Сделал `DownloadFile` у всех HTTP-провайдеров без таймаута как структурную защиту и расширил покрытие на Real-Debrid, AllDebrid, TorBox и контрольный NZB. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -469,7 +470,7 @@
 <tr>
 <td>2024-06-28</td>
 <td><code translate="no" v-pre>c3aea427</code></td>
-<td>Перевёл существующее чтение для отдачи через <code translate="no" v-pre>DownloadFile</code>. Поведение не изменилось, потому что у клиента загрузки всё ещё не было таймаута на весь запрос.</td>
+<td>Перенёс существующее чтение для раздачи через <code translate="no" v-pre>DownloadFile</code>. Поведение не изменилось, потому что у клиента загрузки всё ещё не было таймаута на весь запрос.</td>
 </tr>
 <tr>
 <td>2024-11-17</td>
@@ -479,22 +480,22 @@
 <tr>
 <td>2026-02-26</td>
 <td><code translate="no" v-pre>dea98d34</code></td>
-<td>Правильно поставил диагноз тому же обрыву по 15 секундам для чтения RAR-архивов, добавил потоковый клиент без таймаута и перевёл на него только путь RAR. Обычная отдача файлов осталась на <code translate="no" v-pre>DownloadFile</code>.</td>
+<td>Правильно диагностировал тот же обрыв через 15 секунд для чтения RAR-архивов, добавил потоковый клиент без таймаута и перевёл на него только путь RAR. Обычная раздача файлов осталась на <code translate="no" v-pre>DownloadFile</code>.</td>
 </tr>
 <tr>
 <td>2026-08-02</td>
 <td><code translate="no" v-pre>e9318e66</code></td>
-<td>Перенёс загрузки за многопровайдерный интерфейс <code translate="no" v-pre>debrid.Provider</code> и оставил обычный вызов отдачи без изменений. Баг с Real-Debrid он не создавал, но новые провайдеры на HTTP унаследовали небезопасный метод.</td>
+<td>Перенёс загрузки за многопровайдерный интерфейс <code translate="no" v-pre>debrid.Provider</code> и оставил обычный вызов раздачи без изменений. Баг с Real-Debrid он не создавал, но новые провайдеры на HTTP унаследовали небезопасный метод.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>fc2a21f</code></td>
-<td>Ночная сборка, в которой нашли проблему. Баг в ней был, но её не вносили именно сюда.</td>
+<td>Ночная сборка, из-за которой пришёл отчёт. Баг в ней был, но введён он был раньше.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>41db7245</code></td>
-<td>Перевёл обычное проксируемое воспроизведение на <code translate="no" v-pre>DownloadFileStreaming</code> и добавил первый сквозной регрессионный тест на таймаут.</td>
+<td>Переключил обычное проксируемое воспроизведение на <code translate="no" v-pre>DownloadFileStreaming</code> и добавил первый сквозной регрессионный тест на таймаут.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
@@ -505,7 +506,7 @@
 </table>
 </div>
 </retype-table>
-<p>Февральское исправление для RAR — важный почти-промах. В его сообщении коммита прямо написано, что <code translate="no" v-pre>http.Client.Timeout</code> охватывает тело ответа и что таймаут по умолчанию в 15 секунд убивал потоки RAR. Диагноз был верным, но исправление ограничили читателем RAR. Из-за того, что <code translate="no" v-pre>DownloadFile</code> и <code translate="no" v-pre>DownloadFileStreaming</code> остались отдельными методами, обычный путь отдачи сохранил небезопасный выбор ещё на полгода.</p>
+<p>Февральское исправление для RAR — важный почти-промах. В его сообщении коммита прямо сказано, что <code translate="no" v-pre>http.Client.Timeout</code> покрывает и тело ответа, и что таймаут по умолчанию в 15 секунд убивал RAR-потоки. Диагноз был верным, но исправление ограничили читателем RAR. Из-за того что методы <code translate="no" v-pre>DownloadFile</code> и <code translate="no" v-pre>DownloadFileStreaming</code> остались раздельными, обычный путь раздачи ещё шесть месяцев сохранял небезопасный выбор.</p>
 <h2 id="why-it-stayed-hidden">Почему это долго оставалось незамеченным</h2>
 <p>Несколько факторов скрывали эту регрессию примерно 21 месяц:</p>
 <ol>

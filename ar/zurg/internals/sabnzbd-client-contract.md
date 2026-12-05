@@ -1,15 +1,22 @@
 # عقد واجهة SABnzbd API كما تستخدمه Sonarr وRadarr (develop) {#sabnzbd-api-contract-as-consumed-by-sonarr-and-radarr-develop}
 
-المصدر الموثوق: الملفات التي جُلبت من `raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...`
-بتاريخ **2026-08-22**. كل رقم سطر وارد أدناه قُرئ من تلك الملفات.
+المصدر الموثوق: ملفات جُلبت من `raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...`
+بتاريخ **2026-08-22**. كل رقم سطر يرد أدناه قُرئ من تلك الملفات.
 
-نحتفظ بهذا هنا كسجلّ لسبب رد `internal/sabnzbd` بالأشكال التي يرد بها. لا ينبغي تغيير أي شيء في تلك الحزمة من دون الفقرة الموجودة هنا التي تشرح ما يفعله العميل بالحقل. وسم بنية (struct tag) خاطئ لا يُفشل شيئًا، بل يترك العميل يقرأ صفرًا، وقيمة تعداد (enum) خاطئة ترمي استثناءً داخل مُحلِّل البيانات الخاص به فتُسقط الاستطلاع كله معها. أما كيفية توجيه Sonarr أو Radarr نحو zurg، فانظر [sabnzbd.md](../guides/sonarr-radarr.md).
+احتُفظ بهذا هنا كسجل لسبب استجابة `internal/sabnzbd` بالأشكال التي تستجيب بها. لا ينبغي تغيير أي شيء في تلك
+الحزمة دون الفقرة الموجودة هنا التي تشرح ما يفعله العميل بالحقل
+— وسم بنية خاطئ لا يُسبب فشلاً، بل يترك العميل يقرأ صفراً، وقيمة تعداد خاطئة
+تُطلق استثناءً داخل مُفكِّك التسلسل الخاص بها فتُسقط معها الاستطلاع كله. أما كيفية توجيه Sonarr أو
+Radarr إلى zurg فانظر [sabnzbd.md](../guides/sonarr-radarr.md).
 
-ما لم يذكر قسم غير ذلك، **ملفات SAB في المستودعين متطابقة بايت بايت، باستثناء BOM بترميز UTF-8 وإعادة التسمية `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie`، وأرقام الأسطر متطابقة سطرًا بسطر.** لذلك ينطبق كل استشهاد `Sabnzbd*` على المستودعين معًا عند السطر نفسه. المسارات هي `src/NzbDrone.Core/Download/Clients/Sabnzbd/...` في الاثنين. الفروق المتحقق منها مسجلة في §6.
+ما لم يذكر قسم خلاف ذلك، **ملفات SAB في المستودعين متطابقة بايتاً بايت باستثناء BOM من UTF-8
+وإعادة التسمية من `TvCategory` ← `MovieCategory` و`RemoteEpisode` ← `RemoteMovie`، وأرقام الأسطر متطابقة
+سطراً بسطر.** لذلك ينطبق كل استشهاد `Sabnzbd*` على المستودعين معاً عند السطر نفسه.
+المسارات هي `src/NzbDrone.Core/Download/Clients/Sabnzbd/...` في الاثنين. الفروقات المُتحقَّق منها مسجلة في §6.
 
-لا شيء هنا تخمين عن SAB نفسه: كل ادعاء يصف ما يفعله *العميل*. وحيثما أذكر سلوك Newtonsoft.Json أو وقت تشغيل .NET (وليس كود Sonarr)، أذكر ذلك صراحةً.
+ليس في هذا شيء من التخمين حول SAB نفسه: كل ادعاء هو ما يفعله *العميل*. وحيثما أذكر دلالات Newtonsoft.Json أو وقت تشغيل .NET (وليس كود Sonarr) أقول ذلك صراحةً.
 
-(رُفضت ترجمة سابقة لأن أكواد المقاطع (code spans) كانت مختلفة. حافظ على البنية تمامًا.)
+---
 
 ## 0. قواعد على مستوى النقل (هذه أول ما يسبب المشاكل) {#0-transport-level-rules-these-bite-first}
 
@@ -436,11 +443,13 @@ namespace NzbDrone.Core.Download.Clients.Sabnzbd
 }
 ```
 
-- **لا يوجد محوّل لكل خاصية.** المحوّل `StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }` المسجّل عالمياً (`Json.cs:32`) يتولى ذلك.
-- **الاسم غير المعروف يسبب خطأً.** (`EnumUtils.ParseEnum` في Newtonsoft يرمي `JsonSerializationException`)، ولأن `GetQueue`/`GetHistory` يستخدمان `Json.Deserialize` (وليس Try)، فإن استدعاء الطابور أو السجل كله يفشل. **لا ترسل أبداً حالةً خارج هذه القائمة.**
-- أرسل الصيغ القياسية لـ SAB تماماً كما هي أعلاه (`"Downloading"`، `"QuickCheck"`، `"Completed"`، `"Failed"`، `"Propagating"`، ...). مطابقة الـ enum في Newtonsoft تتراجع إلى المقارنة غير الحساسة لحالة الأحرف، لكن الحالة الدقيقة هي الشيء الوحيد الذي يستحق الاعتماد عليه.
-- الأرقام الصحيحة مقبولة أيضاً (`AllowIntegerValues` القيمة الافتراضية فيه true)، لكن لا تستخدمها.
-- قيمة JSON من نوع `null` للحقل `status` يتم تجاهلها بسبب `NullValueHandling.Ignore`، ويبقى العضو على `Grabbing` (0)، أي أن خانة الطابور تتحول بصمت إلى `Queued`، وخانة السجل تتحول بصمت إلى `Downloading`. أرسل دائماً حالة صريحة.
+- **لا يوجد محوّل لكل خاصية.** المحوّل المسجّل عالمياً `StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }` (`Json.cs:32`) يتولى ذلك.
+- **الاسم غير المعروف يُسبب خطأً** (في Newtonsoft `EnumUtils.ParseEnum` ← `JsonSerializationException`)، ولأن `GetQueue`/`GetHistory` يستخدمان `Json.Deserialize` (وليس Try)، فإن استدعاء الطابور أو السجل بالكامل يفشل. **لا ترسل أبداً حالة خارج هذه القائمة.**
+- أرسل الأسماء القياسية لـ SAB تماماً كما هي موضحة أعلاه (`"Downloading"`, `"QuickCheck"`, `"Completed"`, `"Failed"`, `"Propagating"`, ...). مطابقة التعداد في Newtonsoft تعود إلى المقارنة غير الحساسة لحالة الأحرف، لكن الحالة الدقيقة هي الشيء الوحيد الذي يستحق الاعتماد عليه.
+- الأرقام الصحيحة مقبولة أيضاً (`AllowIntegerValues` القيمة الافتراضية true)، لكن لا تستخدمها.
+- قيمة JSON من نوع `null` للحقل `status` يتجاهلها `NullValueHandling.Ignore` ويبقى العضو على `Grabbing` (0) — فتتحول خانة الطابور بصمت إلى `Queued`، وتتحول خانة السجل بصمت إلى `Downloading`. أرسل دائماً حالة صريحة.
+
+---
 
 ## 3. `get_config`: ما الذي يُقرأ بالضبط، وقواعد التحقق {#3-get_config-exactly-what-is-read-and-the-validation-rules}
 
@@ -1026,32 +1035,34 @@ public static bool IsParentPath(this string parentPath, string childPath)
 
 ## 7. Sonarr مقابل Radarr — الفرق الكامل {#7-sonarr-vs-radarr--the-complete-diff}
 
-**متطابقة بايت لبايت ما عدا BOM بترميز UTF-8 في نسخ Sonarr (لذلك تتطابق أرقام الأسطر تماماً):**
+قمتُ بمقارنة كل ملف تم جلبه. النتائج:
 
-`SabnzbdCategory.cs` (بدون BOM في الجهتين، متطابق تماماً)، `SabnzbdDownloadStatus.cs`،
+**متطابق بايتًا بايت باستثناء علامة UTF-8 BOM في نسخ Sonarr** (لذلك تتطابق أرقام الأسطر تمامًا):
+
+`SabnzbdCategory.cs` (لا يوجد BOM في الطرفين، فهو متطابق تمامًا)، `SabnzbdDownloadStatus.cs`،
 `SabnzbdPriority.cs`، `SabnzbdFullStatus.cs`، `SabnzbdJsonError.cs`، `SabnzbdQueue.cs`،
 `SabnzbdQueueItem.cs`، `SabnzbdHistory.cs`، `SabnzbdHistoryItem.cs`،
-`JsonConverters/*.cs` (الثلاثة كلها)، `Responses/*.cs` (الستة كلها)،
+`JsonConverters/*.cs` (الثلاثة جميعها)، `Responses/*.cs` (الستة جميعها)،
 `src/NzbDrone.Common/Disk/DiskTransferService.cs`، `src/NzbDrone.Core/Download/DownloadEventHub.cs`.
 
-**تختلف فقط بسبب إعادة التسمية `TvCategory` ← `MovieCategory` و `RemoteEpisode` ← `RemoteMovie` (دون تغيير في عدد الأسطر، والأرقام نفسها):**
+**يختلفان فقط في إعادة التسمية من `TvCategory` إلى `MovieCategory` و`RemoteEpisode` إلى `RemoteMovie` (لا تغيير في عدد الأسطر، وأرقام الأسطر نفسها):**
 
-- `Sabnzbd.cs` — `:40-52` (`AddFromNzbFile`؛ اختبار الحداثة في Radarr هو `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie` مقابل `remoteEpisode.IsRecentEpisode()` في Sonarr)، `:190`، `:251`، `:265/269/273`، `:458`، وكل أسماء حقول `NzbDroneValidationFailure` في `TestCategory` (`"TvCategory"` ← `"MovieCategory"`).
+- `Sabnzbd.cs` — `:40-52` (`AddFromNzbFile`؛ اختبار الحداثة في Radarr هو
+  `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie` مقابل `remoteEpisode.IsRecentEpisode()` في Sonarr)، `:190`، `:251`، `:265/269/273`، `:458`، وكل أسماء الحقول في `NzbDroneValidationFailure` داخل `TestCategory` (`"TvCategory"` → `"MovieCategory"`).
 - `SabnzbdProxy.cs` — `:50`، `:122-124`، `:138-140`.
-- `SabnzbdSettings.cs` — القيم الافتراضية `TvCategory = "tv"` مقابل `MovieCategory = "movies"`؛ و `RecentTvPriority`/`OlderTvPriority` مقابل `RecentMoviePriority`/`OlderMoviePriority` (القيمتان الافتراضيتان هما `(int)SabnzbdPriority.Default`). المدقق متطابق في الباقي: `Host` صالح، و `Port` بين 1 و 65535، و `ApiKey` مطلوب عندما يكون اسم المستخدم فارغاً، و `Username`/`Password` مطلوبان عندما يكون ApiKey فارغاً، والتحقق من الفئة `NotEmpty` **كتحذير**.
-- `UsenetClientBase.cs` — تضيف Radarr أيضاً `request.AllowAutoRedirect = true` (`:51`) وتعامل رمز HTTP `410 Gone` مثل `404` (`:63`) عند جلب ملف NZB من المفهرس. **هذا يخص المفهرس، وليس SAB.**
-- `DownloadClientBase.cs` — الفرق الوحيد هو كلمتا "Sonarr"/"Radarr" الحرفيتان في نص تفاصيل `TestFolder`.
-- `RemotePathMappingCheck.cs` — أسماء مفاتيح الترجمة (`RemotePathMapping*HealthCheckMessage` مقابل `RemotePathMappingCheck*`)، و `EpisodeImportFailedEvent` مقابل `MovieImportFailedEvent`، بالإضافة إلى `[CheckOn(ProviderAddedEvent<IDownloadClient>)]` الإضافي في Radarr. **المسندات (Predicates) متطابقة.**
-- `DiskProviderBase.cs` — ملف الاختبار لـ `FolderWritable` هو `sonarr_write_test.txt` مقابل `radarr_write_test.txt` (Sonarr `:132`، Radarr `:133`).
+- `SabnzbdSettings.cs` — القيم الافتراضية `TvCategory = "tv"` مقابل `MovieCategory = "movies"`؛ و`RecentTvPriority`/`OlderTvPriority` مقابل `RecentMoviePriority`/`OlderMoviePriority` (كلاهما افتراضيه `(int)SabnzbdPriority.Default`). المُحقِّق متطابق في بقية الأمور: `Host` صالح، و`Port` بين 1 و65535، و`ApiKey` مطلوب عند ترك `Username` فارغًا، و`Username`/`Password` مطلوبان عند ترك `ApiKey` فارغًا، وفئة `NotEmpty` **كتحذير**.
+- `UsenetClientBase.cs` — يضبط Radarr أيضًا `request.AllowAutoRedirect = true` (`:51`) ويعامل رمز HTTP `410 Gone` معاملة `404` (`:63`) عند جلب ملف NZB من المفهرس. **هذا متعلق بالمفهرس، وليس بـ SAB.**
+- `DownloadClientBase.cs` — فقط النص الحرفي "Sonarr"/"Radarr" في نص التفاصيل الخاص بـ `TestFolder`.
+- `RemotePathMappingCheck.cs` — أسماء مفاتيح الترجمة (`RemotePathMapping*HealthCheckMessage` مقابل `RemotePathMappingCheck*`)، و`EpisodeImportFailedEvent` مقابل `MovieImportFailedEvent`، إضافة إلى `[CheckOn(ProviderAddedEvent<IDownloadClient>)]` الإضافي في Radarr. **الشروط المنطقية متطابقة.**
+- `DiskProviderBase.cs` — ملف الاختبار في `FolderWritable` هو `sonarr_write_test.txt` مقابل `radarr_write_test.txt` (Sonarr في السطر `:132`، وRadarr في `:133`).
 
-**فرق سلوكي حقيقي — واحد فقط:**
+**فرق سلوكي حقيقي واحد فقط:**
 
-- **`DownloadClientRootFolderCheck.cs:51`.** يحذّر Sonarr فقط عند `PathEquals`، بينما يحذّر Radarr أيضاً عندما يكون مجلد الجذر أحد الأسلاف لمجلد الإخراج. الجدول الكامل في §6.1.
+- **`DownloadClientRootFolderCheck.cs:51`.** يحذر Sonarr فقط عند `PathEquals`، بينما يحذر Radarr أيضًا عندما يكون مجلد الجذر سلفًا لمجلد الإخراج. الجدول الكامل في §6.1.
 
-كل شيء آخر — الأوضاع، والمعاملات، وأشكال JSON، والتعدادات، والمحوّلات، و`CheckForError`، و`RemoveItem`، و`DeleteItemData`، ووضع النقل، و`DiskTransferService` — متطابق. **محاكٍ واحد يخدم الاثنين.**
+كل ما عدا ذلك (الأوضاع، والمعاملات، وأشكال JSON، والتعدادات، والمحوّلات، و`CheckForError`، و`RemoveItem`، و`DeleteItemData`، ووضع النقل، و`DiskTransferService`) متطابق. **محاكٍ واحد يخدم الاثنين.**
 
-الإعدادات الافتراضية متطابقة في الاثنين: `DownloadClientHistoryLimit = 60`،
-`RemoveCompletedDownloads = true`، `RemoveFailedDownloads = true`.
+القيم الافتراضية للإعدادات متطابقة في الاثنين: `DownloadClientHistoryLimit = 60`، و`RemoveCompletedDownloads = true`، و`RemoveFailedDownloads = true`.
 
 ---
 
@@ -1116,8 +1127,6 @@ public static bool IsParentPath(this string parentPath, string childPath)
 - `history_retention_option: "all"` → `RemovesCompletedDownloads == false` (`Sabnzbd.cs:546-547`) → لا يظهر تحذير فحص الصحة.
 - `complete_dir` مطلق → `IsRooted` تكون true → لا يتم الرجوع أبداً إلى `mode=fullstatus` / `queue.my_home` (`Sabnzbd.cs:220`).
 
-(تم رفض ترجمة سابقة: الأكواد البرمجية داخل النص مختلفة. حافظ على البنية تماماً.)
-
 ### 8.3 `mode=fullstatus&skip_dashboard=1`
 
 ```json
@@ -1148,7 +1157,8 @@ public static bool IsParentPath(this string parentPath, string childPath)
   }
 }
 ```
-لا يُقرأ سوى `completedir` (`SabnzbdFullStatus.cs:9-10`). مفتاح الغلاف **يجب** أن يكون `status`
+
+لا يُقرأ من الاستجابة إلا `completedir` (`SabnzbdFullStatus.cs:9-10`). ويجب أن يكون مفتاح الغلاف **`status`**
 (`Responses/SabnzbdFullStatusResponse.cs:5`).
 
 ### 8.4 استجابة `mode=addfile` {#84-modeaddfile-response}
@@ -1365,8 +1375,6 @@ public static bool IsParentPath(this string parentPath, string childPath)
     للملف المستورد يجب أن ينجح وإلا يفشل الاستيراد تماماً (§5.5).
 11. لا تضع أي مجلد جذر لـ *arr في `/mnt/zurg/__magic__/__all__` أو أعلى منه إذا أردت أن يبقى `DownloadClientRootFolderCheck` في Radarr هادئاً (Sonarr يهتم فقط بالتطابق التام). ضعها بجانب المرآة بدلاً من ذلك — `/mnt/zurg/__magic__/tv`، `/mnt/zurg/__magic__/movies` — وهذه لا علاقة لها بمجلد الإخراج، لا أعلى منه ولا أسفل منه.
 12. يجب أن يوجد `/mnt/zurg/__magic__/__all__` كمجلد **على جهاز Sonarr/Radarr**، وليس فقط حيث يعمل المحاكي، وإلا يرمي `RemotePathMappingCheck` خطأ. لا يلزم أن يكون قابلاً للكتابة.
-
-(رُفضت ترجمة سابقة: الـ code spans لم تتطابق. حافظ على البنية تماماً كما هي.)
 
 ## ضبط نافذة اكتمال أكبر {#configuring-a-larger-completion-window}
 

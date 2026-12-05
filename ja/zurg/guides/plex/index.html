@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -511,11 +511,10 @@
 <li><code translate="no" v-pre>integration/plex_integration.sh</code> は <code translate="no" v-pre>make integration-test</code> と <code translate="no" v-pre>make integration-test-media</code> で実行されます。Plex サーバーがないホストでは、大きめの警告を出してスキップします。そのため、終了コードだけでなく出力をよく読んでください。<code translate="no" v-pre>scripts/plex-e2e-test.sh</code> は単独で動く再生チェックで、<code translate="no" v-pre>config.yml</code> から <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> を読み取ります。</li>
 </ul>
 <h2 id="recommended-plex-settings">推奨されるPlexの設定</h2>
-<p>Plex のデフォルト設定は、ローカルディスクが常に存在し、いつでも読み取れることを前提にしています。zurg のマウントはそうではありません。データはプロバイダーから HTTP 経由で届き、rclone が再接続している間は一時的に読めなくなることがあります。こうした条件では、Plex のデフォルトの一部がむしろ問題を起こします。</p>
-<p>zurg は Plex のステータス更新のたびに、これらの設定を調整します。どこまで踏み込むかは <code translate="no" v-pre>plex_settings_policy</code> で決まり、<code translate="no" v-pre>off</code>、<code translate="no" v-pre>warn</code>、<code translate="no" v-pre>guard</code>（デフォルト）、<code translate="no" v-pre>enforce</code> から選べます。設定の一覧は <code translate="no" v-pre>pkg/plex/settings.go</code>（<code translate="no" v-pre>RecommendedSettings</code>）にあり、ポリシーは <code translate="no" v-pre>pkg/plex/reconcile.go</code> にあります。</p>
-<p>サーバーが報告しない設定はスキップされます。そのため、その設定を持たない Plex バージョンが設定ミスとして報告されることはありません。</p>
-<p>下記の16個の値のうち9個は Plex のデフォルト値に反するものです。残りの7個は Plex のデフォルト値と同じで、修正ではなくガードとして働きます。これらはユーザーが該当の設定を有効にした場合にのみ発動します。ガードの行では両方の列に同じ値が表示されていますが、これは間違いではありません。Plex は <code translate="no" v-pre>GenerateBIFBehavior</code> を <code translate="no" v-pre>never</code> で出荷していますが、測定に使ったサーバーでは <code translate="no" v-pre>scheduled</code> になっていました。</p>
-<p>Plex は各設定のデフォルト値を <code translate="no" v-pre>/:/prefs</code> で報告します。そのため、下の「Plex ships」列は想定ではなく、サーバーから読み取った値です（2026-09-05、Plex 1.42.2で測定）。</p>
+<p>Plex のデフォルトは、ローカルディスクが常にあって、いつでも読めることを前提にしています。zurg のマウントはどちらにも当てはまりません。中身はプロバイダから HTTP 経由で届き、rclone が再接続する間は一時的に読めなくなることがあります。そのため、Plex のデフォルトのいくつかはこの状況では逆効果になります。</p>
+<p>zurg は Plex のステータス更新のたびにこれらの設定を照合します。どこまで手を入れるかは <code translate="no" v-pre>plex_settings_policy</code> で決まり、<code translate="no" v-pre>off</code>、<code translate="no" v-pre>warn</code>、<code translate="no" v-pre>guard</code>（デフォルト）、<code translate="no" v-pre>enforce</code> から選べます。設定の一覧は <code translate="no" v-pre>pkg/plex/settings.go</code>（<code translate="no" v-pre>RecommendedSettings</code>）に、ポリシーは <code translate="no" v-pre>pkg/plex/reconcile.go</code> にあります。</p>
+<p>サーバーが報告しない設定はスキップされます。そのため、ある設定を持たない Plex のバージョンが、設定ミスとして報告されることはありません。</p>
+<p>下の 16 個の値のうち 9 個は、Plex 自身のデフォルトとは異なる値です。残りの 7 個は Plex のデフォルトと同じ値で、訂正ではなくガードとして働きます。これらは、オペレーターが該当の設定を有効にしたときだけ発動します。これらの行で両方の列が同じ値になっているのは間違いではありません。Plex は <code translate="no" v-pre>GenerateBIFBehavior</code> を <code translate="no" v-pre>never</code> で出荷しますが、検証に使ったサーバーでは <code translate="no" v-pre>scheduled</code> になっていました。&quot;Plex ships&quot; の列は推測ではなく、サーバーの <code translate="no" v-pre>/:/prefs</code> で各設定が報告するデフォルト値から読み取っています（Plex 1.42.2 に対して 2026-09-05 に計測）。</p>
 <h3 id="opting-out-of-one-setting">1つの設定をオプトアウトする</h3>
 <p><code translate="no" v-pre>plex_settings_policy</code> は段階制ですが、その段階が必ずしも知りたいことに対応しているとは限りません。ファイルがライブラリフォルダー間で移動する運用、たとえばタグによる振り分けを行っている場合、残された項目を消すために Plex 自身にゴミ箱を空にしてもらう必要があります。ところが <code translate="no" v-pre>guard</code> を選ぶとその機能がオフになります。<code translate="no" v-pre>warn</code> に下げて取り戻そうとすると、同じ段階にあるファイルシステムイベントのガードも失われます。これは本来求めていたことではありません。</p>
 <p><code translate="no" v-pre>plex_settings_ignore</code> では設定を個別に指定します。</p>
@@ -528,10 +527,9 @@ plex_settings_ignore:
 <p>無視された設定も引き続き読み取られ、ダッシュボードと <code translate="no" v-pre>zurg plex-settings</code> には（<code translate="no" v-pre>skip</code> と表示されて）表示されます。つまり、何かが隠されることはありません。ただ、書き込まれず、問題としてカウントされず、ダッシュボードのゴミ箱バナーの対象にもなりません。ID は大文字と小文字を区別せずに照合されます。下の表のどの設定にも当てはまらない ID は起動時に報告され、その設定はガードされたままになります。タイプミスがオプトアウトとして扱われないようにするためです。</p>
 <p>安全に関わる設定を無視する場合は、自己責任になります。zurg はそのことを毎回の更新ではなく、起動時に一度だけ知らせます。特に <code translate="no" v-pre>autoEmptyTrash</code> は、スキャン中にマウントが一時的に不安定になったときにライブラリを空にしてしまう設定です。これを無視すると、クリーンアップの作業も Plex 側に任されることになります。詳しくは下記を参照してください。</p>
 <h3 id="who-empties-the-trash">ゴミ箱を空にするのは誰か</h3>
-<p><code translate="no" v-pre>autoEmptyTrash</code> をオフにすると、仕事が1つ残ったままになります。Plex は、ファイルが消えたエントリを消さないように指示されています。zurg 側の削除も長いあいだオプトインだったので、初期設定ではライブラリに無効なエントリがたまり続け、それを回収する仕組みがありませんでした。どちらが間違っていたわけでもありませんが、このすき間は実際に問題でした。ファイルがライブラリのフォルダー間で移動され、古いエントリが残り続ける、というときに困ることになります。</p>
-<p>zurg は、手放していた仕事を再び引き受けるようになりました。<code translate="no" v-pre>plex_trash_sweep_every_mins</code> を未設定のままにすると、<a href="../../internals/plex-trash-sweep/">トラッシュ掃除</a> が60分ごとにエントリを削除します。ただし、ほかに削除を行っている者がいないときだけです。<code translate="no" v-pre>plex_settings_policy</code> が <code translate="no" v-pre>off</code> か <code translate="no" v-pre>warn</code> になっている場合や、<code translate="no" v-pre>autoEmptyTrash</code> が <code translate="no" v-pre>plex_settings_ignore</code> に入っている場合など、Plex がまだ自分のゴミ箱を空にしているときは、zurg は手を引いて Plex に任せます。1つのライブラリに掃除役が2つあると、両者の食い違いがそのまま削除につながってしまうからです。</p>
-<p>トラッシュ掃除は、Plex 自身の空にする処理よりずっと控えめです。だからこそ、こちらを優先する価値があります。1回に1エントリだけを削除し、まだファイルが残っているエントリは決して削除しません。また、その時点で読み取れているマウントからのみ動作し、1回の実行で削除は50件まで、ゴミ箱の10%までに制限されています。判定のつかないエントリは、削除前に14日間、壊れたものとして表示され続けます。</p>
-<p>さらに <code translate="no" v-pre>plex_database_path</code> の設定が必要なので、Plex がこのホスト上で動いている場合にだけ動きます。また、zurg 自身がマウントを動かしている必要があります（<code translate="no" v-pre>rclone_enabled</code> を有効にし、<code translate="no" v-pre>mount_path</code> を設定）。zurg は Plex がインストールする <code translate="no" v-pre>Plex SQLite</code> プログラムでデータベースを読みます。Linux、macOS、Windows では、Plex のインストーラーがそれを置く場所を自動的に探すので、設定するキーは <code translate="no" v-pre>plex_database_path</code> の1つだけです。</p>
+<p><code translate="no" v-pre>autoEmptyTrash</code> を off にすると、ひとつの作業が途中で止まってしまいます。Plex は、ファイルがなくなったエントリを消さないよう指示されています。zurg の削除機能も長い間オプトインだったため、初期状態ではライブラリに古いエントリがたまり続け、それを片付ける仕組みがありませんでした。どちらも間違っていたわけではなく、このすき間は実際にありました。ファイルをライブラリのフォルダ間で移動すると、古いエントリが永久に残ってしまう、というのがその典型例です。</p>
+<p>zurg は、以前手放した仕事を再び引き受けるようになりました。<code translate="no" v-pre>plex_trash_sweep_every_mins</code> を未設定のままにすると、<a href="../../internals/plex-trash-sweep/">trash sweep</a> が60分ごとにエントリを削除します。ただし、ほかに削除を行うものがない場合に限ります。<code translate="no" v-pre>plex_settings_policy</code> が <code translate="no" v-pre>off</code> か <code translate="no" v-pre>warn</code> になっている場合、または <code translate="no" v-pre>autoEmptyTrash</code> が <code translate="no" v-pre>plex_settings_ignore</code> に入っている場合は、Plex がごみ箱を自分で空にしているので、zurg は手を引いて Plex に任せます。同じライブラリに収集役が二つあると、その食い違いがそのまま削除につながってしまうからです。</p>
+<p>sweep は Plex 自身の削除よりずっと控えめです。そこが、こちらを優先して使う理由です。一度に一件だけ削除し、ファイルがまだ存在するエントリは削除しません。また、その時点で読み込めているマウントからのみ動作します。1回の実行で最大50件、かつごみ箱の10%までに制限されます。判定が付かないエントリは、削除前に14日間は壊れたものとして表示され続けます。さらに、<code translate="no" v-pre>plex_database_path</code> の設定が必要なので、Plex がこのホスト上にある場合にのみ動きます。zurg 自身がマウントを動かしている必要もあります（<code translate="no" v-pre>rclone_enabled</code> と <code translate="no" v-pre>mount_path</code> を設定）。zurg は、Plex が入れる <code translate="no" v-pre>Plex SQLite</code> プログラムを使ってそのデータベースを読みます。Linux、macOS、Windows の各 Plex インストーラーが配置する場所を自動で見つけるので、設定すべきキーは <code translate="no" v-pre>plex_database_path</code> だけです:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux">
 <template #title>Linux</template>
@@ -550,12 +548,12 @@ plex_settings_ignore:
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">plex_database_path: 'C:\Users\YOU\AppData\Local\Plex Media Server\Plug-in Support\Databases\com.plexapp.plugins.library.db'</code></pre>
 </doc-codeblock></div>
-<p>シングルクォートはそのまま残してください。ダブルクォートの中では、YAML がバックスラッシュをエスケープとして読んでしまいます。<code translate="no" v-pre>plex_sqlite_binary</code> を設定するのは、32ビット版の Plex など、別の場所にインストールされた Plex を使う場合だけです。例: <code translate="no" v-pre>'C:\Program Files (x86)\Plex\Plex Media Server\Plex SQLite.exe'</code></p>
+<p>シングルクォートはそのまま残してください。二重引用符の中では、YAML がバックスラッシュをエスケープとして読んでしまいます。<code translate="no" v-pre>plex_sqlite_binary</code> は、32ビット版の Plex など別の場所にインストールされた Plex の場合にのみ設定します。例: <code translate="no" v-pre>'C:\Program Files (x86)\Plex\Plex Media Server\Plex SQLite.exe'</code>。</p>
 </doc-tab>
 </doc-tabs>
-<p><code translate="no" v-pre>YOU</code> は自分のユーザー名に置き換えてください。zurg は <code translate="no" v-pre>~</code> も <code translate="no" v-pre>%LOCALAPPDATA%</code> も展開しません。トラッシュ掃除は、Plex が保存しているパスを <code translate="no" v-pre>mount_path</code> と照合します。その際、<code translate="no" v-pre>Z:</code> のようなドライブ文字も扱えます（<code translate="no" v-pre>pkg/utils/path_within.go</code>）。</p>
-<p>削除を無効にして、自分でゴミ箱を空にしたい場合は、<code translate="no" v-pre>plex_trash_sweep_every_mins: 0</code> と書いてください。これは明示的に「いいえ」と指定することで、キーを省略した状態とは区別されます。</p>
-<p>このキーがオフにするのは、zurg 自身の削除だけです。Plex の設定を元に戻すわけではありません。<code translate="no" v-pre>guard</code> の下では、zurg は依然として <code translate="no" v-pre>autoEmptyTrash</code> をオフに書き込みます。そのため、スキャン後に Plex はゴミ箱を空にせず、エントリが回収されないままたまり続けます。Plex にその仕事を返すには、ダッシュボードのスイッチか <code translate="no" v-pre>plex_settings_ignore</code> を使ってください。</p>
+<p><code translate="no" v-pre>YOU</code> をあなたのユーザー名に置き換えてください。zurg は <code translate="no" v-pre>~</code> も <code translate="no" v-pre>%LOCALAPPDATA%</code> も展開しません。sweep は、Plex が保存しているパスを <code translate="no" v-pre>mount_path</code> と照合します。その際、<code translate="no" v-pre>Z:</code> のようなドライブ文字も扱えます（<code translate="no" v-pre>pkg/utils/path_within.go</code>）。</p>
+<p>削除を止めて、ごみ箱を自分で空にしたい場合は <code translate="no" v-pre>plex_trash_sweep_every_mins: 0</code> と書いてください。これは明示的に「不要」と指定するもので、キーを省略した状態とは区別されます。</p>
+<p>そのキーが切るのは zurg 自身の削除だけです。Plex の設定は元に戻しません。<code translate="no" v-pre>guard</code> のもとでは、zurg は依然として <code translate="no" v-pre>autoEmptyTrash</code> を off に書き込むので、Plex はスキャン後もごみ箱を空にしないままです。その結果、エントリがたまり続け、それを片付ける者がいなくなります。Plex にその仕事を返すには、ダッシュボードのスイッチか <code translate="no" v-pre>plex_settings_ignore</code> を使ってください。</p>
 <h3 id="safety--corrected-under-guard-and-enforce">安全性 — <code translate="no" v-pre>guard</code> と <code translate="no" v-pre>enforce</code> の下で修正</h3>
 <p>これらは時間ではなくデータを失わせます。そのため、デフォルトのポリシーでは警告だけでなく書き換えを行っています。<code translate="no" v-pre>autoEmptyTrash</code> だけが破壊的な値で出荷されています。残りの3つはすでに zurg が望む値になっているので、誰かが有効にしてしまった場合に気づくための確認用です。</p>
 <retype-table copy-text="| 設定 | Plex のデフォルト | zurg の推奨値 | 理由 |
@@ -712,21 +710,22 @@ plex_settings_ignore:
 </div>
 </retype-table>
 <h3 id="taste--always-reported-never-corrected">好み — 常に報告され、修正されない</h3>
-<retype-table copy-text="| 設定 | Plex の既定値 | zurg の推奨 | 理由 |
+<p>ご自身で好きな設定を選べるよう、zurg は各値の代償を説明するだけにして、判断は任せています。理由は単純で、機能を勝手に切ると、運用者が見られるものがなくなってしまうからです。帯域を節約できるとしても、それを決めるのは zurg の役目ではありません。最初の 2 つについては、安い方の選択肢なら機能は残したまま、作業を maintenance window に回せます。残りの項目は、機能か帯域かのどちらかを選ぶことになります。</p>
+<retype-table copy-text="| 設定 | Plex の初期値 | zurg の提案 | 理由 |
 |---|---|---|---|
-| `GenerateIntroMarkerBehavior` | `asap` | `scheduled` または `never` | `asap` は、ファイルが届いた瞬間にメンテナンス時間帯の外でも各ファイルをデコードします。`scheduled` なら Skip Intro ボタンは残したまま、作業をその時間帯に移せます。 |
-| `GenerateCreditsMarkerBehavior` | `asap` | `scheduled` または `never` | 同じ理由で、Skip Credits についても同様です。 |
-| `GenerateBIFBehavior` | `never` | `never` | 動画全体をデコードして、シーク時に表示される画像ストリップを作ります。再生には不要です。 |
-| `GenerateChapterThumbBehavior` | `scheduled` | `never` | ファイルをデコードして、チャプター一覧の各項目の横に表示する画像用に、チャプターごとに 1 フレームを取り出します。 |
-| `LoudnessAnalysisBehavior` | `scheduled` | `never` | 各ファイルの音声を完全にデコードして音量を測定します。トラックやタイトル間の音量をそろえるためです。 |
-| `MusicAnalysisBehavior` | `scheduled` | `never` | すべてのトラックをデコードします。ファイル数が多いため、アカウントがレート制限されるほどのリクエスト数になります。得られるのは音の解析で、類似トラックのミックスやビジュアライザーに使われます。 |">
+| `GenerateIntroMarkerBehavior` | `asap` | `scheduled` または `never` | `asap` は、ファイルが届いた瞬間に、maintenance window の外でも各ファイルをデコードします。`scheduled` なら Skip Intro ボタンは残り、作業は window に回ります。 |
+| `GenerateCreditsMarkerBehavior` | `asap` | `scheduled` または `never` | 同じく、Skip Credits についての設定です。 |
+| `GenerateBIFBehavior` | `never` | `never` | 動画全体をデコードして、シーク時に表示されるサムネイルの帯を作ります。再生そのものには不要です。 |
+| `GenerateChapterThumbBehavior` | `scheduled` | `never` | チャプター一覧で各項目の横に出る画像のために、チャプターごとに 1 フレームを取り出すためファイルをデコードします。 |
+| `LoudnessAnalysisBehavior` | `scheduled` | `never` | トラックやタイトル間の音量をそろえるために、各ファイルの音声を最後までデコードして測定します。 |
+| `MusicAnalysisBehavior` | `scheduled` | `never` | すべてのトラックをデコードします。小さなファイルが大量にあるので、アカウントのレート制限に引っかかるのはこのリクエスト数です。得られるのは、音の特徴を使った類似トラックのミックスやビジュアライザーです。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>設定</th>
-<th>Plex の既定値</th>
-<th>zurg の推奨</th>
+<th>Plex の初期値</th>
+<th>zurg の提案</th>
 <th>理由</th>
 </tr>
 </thead>
@@ -735,37 +734,37 @@ plex_settings_ignore:
 <td><code translate="no" v-pre>GenerateIntroMarkerBehavior</code></td>
 <td><code translate="no" v-pre>asap</code></td>
 <td><code translate="no" v-pre>scheduled</code> または <code translate="no" v-pre>never</code></td>
-<td><code translate="no" v-pre>asap</code> は、ファイルが届いた瞬間にメンテナンス時間帯の外でも各ファイルをデコードします。<code translate="no" v-pre>scheduled</code> なら Skip Intro ボタンは残したまま、作業をその時間帯に移せます。</td>
+<td><code translate="no" v-pre>asap</code> は、ファイルが届いた瞬間に、maintenance window の外でも各ファイルをデコードします。<code translate="no" v-pre>scheduled</code> なら Skip Intro ボタンは残り、作業は window に回ります。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>GenerateCreditsMarkerBehavior</code></td>
 <td><code translate="no" v-pre>asap</code></td>
 <td><code translate="no" v-pre>scheduled</code> または <code translate="no" v-pre>never</code></td>
-<td>同じ理由で、Skip Credits についても同様です。</td>
+<td>同じく、Skip Credits についての設定です。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>GenerateBIFBehavior</code></td>
 <td><code translate="no" v-pre>never</code></td>
 <td><code translate="no" v-pre>never</code></td>
-<td>動画全体をデコードして、シーク時に表示される画像ストリップを作ります。再生には不要です。</td>
+<td>動画全体をデコードして、シーク時に表示されるサムネイルの帯を作ります。再生そのものには不要です。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>GenerateChapterThumbBehavior</code></td>
 <td><code translate="no" v-pre>scheduled</code></td>
 <td><code translate="no" v-pre>never</code></td>
-<td>ファイルをデコードして、チャプター一覧の各項目の横に表示する画像用に、チャプターごとに 1 フレームを取り出します。</td>
+<td>チャプター一覧で各項目の横に出る画像のために、チャプターごとに 1 フレームを取り出すためファイルをデコードします。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>LoudnessAnalysisBehavior</code></td>
 <td><code translate="no" v-pre>scheduled</code></td>
 <td><code translate="no" v-pre>never</code></td>
-<td>各ファイルの音声を完全にデコードして音量を測定します。トラックやタイトル間の音量をそろえるためです。</td>
+<td>トラックやタイトル間の音量をそろえるために、各ファイルの音声を最後までデコードして測定します。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>MusicAnalysisBehavior</code></td>
 <td><code translate="no" v-pre>scheduled</code></td>
 <td><code translate="no" v-pre>never</code></td>
-<td>すべてのトラックをデコードします。ファイル数が多いため、アカウントがレート制限されるほどのリクエスト数になります。得られるのは音の解析で、類似トラックのミックスやビジュアライザーに使われます。</td>
+<td>すべてのトラックをデコードします。小さなファイルが大量にあるので、アカウントのレート制限に引っかかるのはこのリクエスト数です。得られるのは、音の特徴を使った類似トラックのミックスやビジュアライザーです。</td>
 </tr>
 </tbody>
 </table>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -462,18 +462,19 @@
 <p><strong>*arr 发送的是哪一种，并不只是外观上的差别。</strong> <code translate="no" v-pre>.torrent</code> 通常会把文件本身上传到账号；只有磁力链接才是仅凭信息哈希添加的。在仅缓存模式（默认设置）下，TorBox 和 Debrid-Link 拿到的是信息哈希，因为这是它们在不添加未缓存资源的情况下拒绝该资源的方式。磁力链接会让账号根据哈希去推算种子里有什么内容，而私有种子的哈希在公共 swarm 里找不到可用于推算的信息。Real-Debrid 会因 <code translate="no" v-pre>magnet_error</code> 报错，且没有任何文件；TorBox 则会接受它，然后卡在 <code translate="no" v-pre>checking</code> 状态，没有文件列表、没有大小，还给出一个百天的预估时间，所以这次抓取既不会失败，也不会完成。<code translate="no" v-pre>.torrent</code> 文件会直接用哈希去查询账号的缓存，因此账号里已经有的内容会立即添加，完全不需要解析磁力链接。这也正是私有索引器在这里能用的原因：只要账号里已经有相应内容，它们的资源就能添加，而对于社区共享的内容来说，这通常就是常见情况。请把 *arr 指向那些提供 <code translate="no" v-pre>.torrent</code> 文件而不是磁力链接的索引器，私有索引器一般都是这样。</p>
 <p>下面的所有内容，都是在一台实际运行的服务器上、使用真实的 AllDebrid 账号捕获的，对应的版本为 zurg <code translate="no" v-pre>2026.08.30.0459-nightly-73-g5b4c9790</code>、Sonarr <code translate="no" v-pre>4.0.19.2979</code>、Radarr <code translate="no" v-pre>6.3.0.10514</code> 和 Prowlarr <code translate="no" v-pre>2.5.2.5491</code>。主机名和用户名已改为 <code translate="no" v-pre>you@zurg-server</code>。索引器名称写作 <code translate="no" v-pre>my-indexer</code>。API 密钥和库数量均为示例。捕获的输出中，除此之外没有改动任何内容。</p>
 <h2 id="before-you-start">开始之前</h2>
+<p>三件事都必须成立。现在就把它们逐一检查，因为每一条出错后，都会表现为看起来毫不相关的其他问题。</p>
 <ol>
-<li><strong>zurg 需要一个能添加种子的账号</strong>：Real-Debrid、AllDebrid、TorBox、Premiumize、Debrid-Link 或 Offcloud。这六家都直接接收上传的 <code translate="no" v-pre>.torrent</code> 文件，这正是私有 tracker 上的资源能够添加的原因。Usenet 账号两种形式都不接受：如果安装时唯一的提供方是 <code translate="no" v-pre>nzb</code>，它会接受每一次抓取，然后拒绝它们。zurg 启动时会明确提示这一点。</li>
-<li><strong><code translate="no" v-pre>magic.enabled</code> 必须为 <code translate="no" v-pre>true</code>。</strong> 没有它，保存路径就不存在，每次导入都会失败。参见 <a href="../magic/"><code translate="no" v-pre>__magic__</code></a>。</li>
-<li><strong>挂载点必须能被 *arr 看到，路径为 zurg 报告的路径。</strong> 如果 *arr 运行在容器里，请先阅读<doc-anchor-trigger to="#8-if-your-arr-is-in-docker">第 8 步</doc-anchor-trigger>，再进行任何配置。如果它作为普通应用安装在同一台机器上，它能看到 zurg 挂载的位置，但每个系统都有一个需要注意的地方：
+<li><strong>zurg 有一个能添加种子的账户</strong>，可以是 Real-Debrid、AllDebrid、TorBox、Premiumize、Debrid-Link 或 Offcloud。这六家都接受上传的 <code translate="no" v-pre>.torrent</code> 文件本身，这正是能添加私有 tracker 资源的原因。Usenet 账户两种形式都不接受：如果安装中唯一的服务商是 <code translate="no" v-pre>nzb</code>，它会接受每一次抓取，然后再拒绝。zurg 启动时会明确提示这一点。</li>
+<li><strong><code translate="no" v-pre>magic.enabled</code> 为 <code translate="no" v-pre>true</code>。</strong> 没有它，保存路径就不存在，每次导入都会失败。参见 <a href="../magic/"><code translate="no" v-pre>__magic__</code></a>。</li>
+<li><strong>*arr 能在 zurg 报告的路径上看到挂载点。</strong> 如果 *arr 运行在容器里，请先阅读<doc-anchor-trigger to="#8-if-your-arr-is-in-docker">第 8 步</doc-anchor-trigger>，再进行任何配置。若它作为普通应用安装在同一台机器上，它会在 zurg 挂载的位置看到挂载点，但每个系统各有一个需要注意的地方：
 <ul>
-<li><strong>Linux：</strong> 如果 *arr 与 zurg 以不同用户运行，在启用 <code translate="no" v-pre>user_allow_other</code> 之前它会看到一个空文件夹。参见 <a href="../../setup/linux/#1-install-fuse-3">Linux 安装</a>。</li>
-<li><strong>macOS：</strong> 请以与 zurg 相同的用户运行它。除非你修改了 <code translate="no" v-pre>mount_path</code>，否则挂载点为 <code translate="no" v-pre>/Volumes/Zurg</code>。</li>
-<li><strong>Windows：</strong> 请将 Sonarr 和 Radarr 以托盘应用的方式运行（其安装程序会提供此选项），而不是作为 Windows 服务。zurg 的 <code translate="no" v-pre>Z:</code> 盘属于你登录的会话，而服务运行在该会话之外，因此看不到这个盘。参见<a href="../../setup/windows/#keeping-it-running-the-session-rules">会话规则</a>。</li>
+<li><strong>Linux：</strong> 如果 *arr 与 zurg 以不同用户运行，在启用 <code translate="no" v-pre>user_allow_other</code> 之前，它看到的会是一个空文件夹。参见 <a href="../../setup/linux/#1-install-fuse-3">Linux 安装</a>。</li>
+<li><strong>macOS：</strong> 请与 zurg 以同一用户运行它。除非你修改过 <code translate="no" v-pre>mount_path</code>，否则挂载点为 <code translate="no" v-pre>/Volumes/Zurg</code>。</li>
+<li><strong>Windows：</strong> 请把 Sonarr 和 Radarr 作为托盘应用运行（其安装程序会提供这一选项），而不是作为 Windows 服务。zurg 的 <code translate="no" v-pre>Z:</code> 盘属于你登录的会话，而服务运行在会话之外，因此看不到该盘。参见<a href="../../setup/windows/#keeping-it-running-the-session-rules">会话规则</a>。</li>
 </ul>
 </li>
 </ol>
-<p>前两项直接在 zurg 的工作目录中的配置文件里检查。在 Windows 上，请改用记事本打开 <code translate="no" v-pre>config.yml</code>。</p>
+<p>前两项请直接在 zurg 的工作目录中打开配置文件检查。在 Windows 上，请用 Notepad 打开 <code translate="no" v-pre>config.yml</code>。</p>
 <div id="before-you-start-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">$ grep -A3 '^providers:' config.yml
 providers:
@@ -485,8 +486,8 @@ magic:
   enabled: true
   allow_delete: false</code></pre>
 </doc-codeblock></div>
-<p><strong><code translate="no" v-pre>providers:</code> 列表的顺序在这里很重要。</strong> 一次抓取会按此顺序提供给每个能接收种子的账号；如果某个账号拒绝或卡住，就放弃它，并尝试下一个。如果你有两个账号，请把你更想优先使用的那个放在前面。</p>
-<p>有两个配置项可以让账号脱离这一顺序。<code translate="no" v-pre>watchlist: true</code> 会把某个账号排到最前面，无论它在文件中的位置如何；<code translate="no" v-pre>add_torrents: false</code> 则会把它完全移出轮换，使其继续提供服务并读取其资料库，但不会再添加任何新内容，适用于归档账号，或配额已被占用的账号。无论哪种设置，Usenet 账号都不会被提供种子。两者的说明都见<a href="../../reference/config/#accounts">配置参考</a>。</p>
+<p><strong><code translate="no" v-pre>providers:</code> 列表的顺序很重要。</strong> 抓取任务会按这个顺序交给每一个接受种子的账户；如果某个账户拒绝或卡住，就放弃它，转而尝试下一个。如果你有两个账户，请把你更希望优先消耗的那个放在前面。</p>
+<p>有两个配置项可以让账户脱离这个顺序。<code translate="no" v-pre>watchlist: true</code> 会把一个账户放到最前面，无论它在文件中的位置如何；<code translate="no" v-pre>add_torrents: false</code> 则把它完全移出轮换。它依然提供库内容的服务和读取，但不会再向它添加任何新内容，适用于归档账户，或配额已被占用的账户。Usenet 账户无论如何都不会被交付种子。两者都在<a href="../../reference/config/#accounts">配置参考</a>中有说明。</p>
 <h2 id="1-turn-the-endpoint-on">1. 打开端点</h2>
 <p>两种方式效果相同。两者都会写入 <code translate="no" v-pre>config.yml</code>，而且都需要重启：提供 <code translate="no" v-pre>__magic__</code> 的路由和 qBittorrent 端点只会在 zurg 启动时注册一次。</p>
 <h3 id="option-a--the-dashboard">方案 A — 仪表盘</h3>
@@ -1176,79 +1177,80 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 <p><strong>*arr 不会告诉你它进行了复制。</strong> 无论哪种方式，导入都会显示为成功。移动操作在 zurg 的日志中只会留下一行 <code translate="no" v-pre>MOVE __magic__</code>。通过 zurg 自带挂载进行的复制会落在 <code translate="no" v-pre>data/local</code> 中。zurg 大约两分钟内就会发现它，把它转换回一次放置（placement），删除这个副本，并记录 <code translate="no" v-pre>A client copied …</code>，同时在仪表盘上显示一条横幅。通过你自己挂载进行的复制则是一次 <code translate="no" v-pre>PUT</code>，并且携带该发行版的完整字节数，zurg 会拒绝它。那次复制所耗费的下载流量无法找回。</p>
 <p><strong>使用 Use Hardlinks instead of Copy 并不能替代它。</strong> 客户端只有在已经决定复制之后才会查看这个选项，因此它无法把复制改回移动。</p>
 <h2 id="timeouts-and-cached-only-mode">超时与仅缓存模式</h2>
+<p>默认情况下,zurg 只接受账户上已经缓存好的抓取请求。关闭这个选项后,未缓存的抓取会在账户上下载。如果下载停止不动,就会从该账户删除,并转给下一个账户。</p>
 <div id="timeouts-and-cached-only-mode-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">qbittorrent:
   cached_only: true
   download_timeout_mins: 15</code></pre>
 </doc-codeblock></div>
-<retype-table copy-text="| Setting | What it does |
+<retype-table copy-text="| 设置 | 作用 |
 |---|---|
-| `cached_only: true` | 默认值。只有账号上已经有这份内容时才接受抓取，否则直接拒绝。`download_timeout_mins` 不会生效。 |
-| `cached_only: false` | 未缓存的抓取会在账号上下载。如果超过 `download_timeout_mins`（默认十五分钟）都没有进展，就放弃它，改试下一个账号。负数的超时时间表示永不放弃。 |">
+| `cached_only: true` | 默认值。只有账户上已经持有该内容时才接受抓取请求,否则直接拒绝。不使用 `download_timeout_mins`。 |
+| `cached_only: false` | 未缓存的抓取会在账户上下载。如果在 `download_timeout_mins`(默认十五分钟)内没有任何进展,就放弃,尝试下一个账户。负数超时则永不放弃。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>Setting</th>
-<th>What it does</th>
+<th>设置</th>
+<th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>cached_only: true</code></td>
-<td>默认值。只有账号上已经有这份内容时才接受抓取，否则直接拒绝。<code translate="no" v-pre>download_timeout_mins</code> 不会生效。</td>
+<td>默认值。只有账户上已经持有该内容时才接受抓取请求,否则直接拒绝。不使用 <code translate="no" v-pre>download_timeout_mins</code>。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>cached_only: false</code></td>
-<td>未缓存的抓取会在账号上下载。如果超过 <code translate="no" v-pre>download_timeout_mins</code>（默认十五分钟）都没有进展，就放弃它，改试下一个账号。负数的超时时间表示永不放弃。</td>
+<td>未缓存的抓取会在账户上下载。如果在 <code translate="no" v-pre>download_timeout_mins</code>(默认十五分钟)内没有任何进展,就放弃,尝试下一个账户。负数超时则永不放弃。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><strong>旧版配置。</strong> <code translate="no" v-pre>cached_only</code> 出现之前，&quot;只接受缓存&quot;是用 <code translate="no" v-pre>download_timeout_mins: 0</code> 来写的。如果配置里只写了 <code translate="no" v-pre>download_timeout_mins</code>、没有 <code translate="no" v-pre>cached_only</code>，它的含义保持不变：<code translate="no" v-pre>0</code> 表示只接受缓存，其他任何值都表示允许下载。两者都写了但互相矛盾时，以 <code translate="no" v-pre>cached_only</code> 为准，zurg 启动时会记录一条警告。</p>
-<p><strong>什么算&quot;有进展&quot;。</strong> 阶段变化，或进度上升，才算有进展。判断依据是账号返回的原始小数比例，而不是取整后的百分比。比如 100 GB 的资源，1% 就是 1 GB。账号正在解压的资源不计时：这个阶段的数字会一直停在那里，直到解压完成。</p>
-<p><strong>十五分钟是实测出来的，不是随便定的。</strong> AllDebrid 会把一个正常的任务放进它自己的队列里，所有计数都是零。我们测了两次，它分别停了 580 秒和 622 秒，之后才开始下载，几秒钟就下完了。如果默认值是十分钟，这两次都会被放弃。抓取数据，以及把各个账号自己的说法映射到 *arrs 能理解的五种状态上的对照表，都在 <a href="../../internals/torrent-lifecycle/">种子生命周期</a> 里。</p>
-<p><strong>超时会删除什么。</strong> 只删除那个账号上的实例，而且仅限于 zurg 为这次抓取自己添加、且一直没有完成的那个实例。其他东西都不动。如果所有账号都试过了，抓取会被报告为出错，并附上原因，列出每个账号以及它做了什么。</p>
-<p><strong>如果你在账号上手动删除了某个 torrent</strong>，抓取会立刻转到下一个账号。六个服务都会明确说明 torrent 已经不存在了。</p>
-<p><strong>整个添加过程的时限是 75 秒。</strong> *arrs 会在 100 秒时取消 <code translate="no" v-pre>torrents/add</code>，并把超时报告为连接失败，而且没有办法调高这个时限。所有账号共用同一个截止时间，所以三个账号完全够用，第四个账号只能用前三个没花完的时间。</p>
-<p><strong>仅缓存模式</strong>会在添加阶段就拒绝，而这个拒绝是 *arrs 唯一会处理的信号：它们会判定这次抓取失败，然后转到列表中的下一个资源。添加之后的所有情况，在 *arrs 看来都只是&quot;下载进行中&quot;的警告，它们会一直等下去。各账号的请求方式如下：</p>
-<retype-table copy-text="| 账号 | zurg 的请求方式 |
+<p><strong>旧版配置。</strong> 在 <code translate="no" v-pre>cached_only</code> 出现之前,只缓存模式写作 <code translate="no" v-pre>download_timeout_mins: 0</code>。只写了 <code translate="no" v-pre>download_timeout_mins</code> 而没写 <code translate="no" v-pre>cached_only</code> 的配置,保持原来的含义:<code translate="no" v-pre>0</code> 表示只缓存,其他任何值都表示下载。两者都写且互相矛盾时,以 <code translate="no" v-pre>cached_only</code> 为准,zurg 会在启动时记录一条警告。</p>
+<p>**什么算&quot;在动&quot;**是阶段发生变化,或进度上升。判断依据是账户报告的原始小数比例,而不是整数百分比。100 GB 资源的 1% 就是 1 GB。账户正在解压的资源不受计时限制:该阶段会一直保持同一个数字,直到解压完成。</p>
+<p><strong>十五分钟是实测出来的,不是随便选的。</strong> AllDebrid 会把健康的任务放进它自己的队列,此时所有计数器都是零。两次测试中,任务分别在那里停了 580 秒和 622 秒,之后才开始下载,几秒内就完成了。如果默认值是十分钟,这两个任务都会被放弃。相关抓取记录,以及把每个账户自己的说法映射到 *arrs 能理解的五种状态的表格,都在 <a href="../../internals/torrent-lifecycle/">种子生命周期</a> 中。</p>
+<p><strong>超时会删除什么。</strong> 只删除该账户上的那个实例,仅此而已。删除操作只会作用于 zurg 为这次抓取自行添加、且始终未完成的实例,不会动其他任何东西。当没有账户可用时,该抓取会被报告为错误,错误原因会列出每个账户及其所做的操作。</p>
+<p><strong>如果你在账户上手动删除了某个种子,</strong> 抓取会立即转到下一个账户。六个服务都会明确说明种子何时已经不存在。</p>
+<p><strong>整个添加过程的预算为 75 秒。</strong> *arrs 会在 100 秒时取消 <code translate="no" v-pre>torrents/add</code>,并把超时报告为连接失败,而且无法提高这个时限。所有账户共享同一个截止时间,因此三个账户完全够用,第四个账户只能用到前三个没用完的时间。</p>
+<p><strong>只缓存模式会在添加过程中拒绝。</strong> 这种拒绝是 *arrs 唯一会据以行动的信号:它们会让抓取失败,并转到列表中的下一个资源。之后的所有内容都会以&quot;下载进行中&quot;的警告形式传给 *arrs,它们会等待下载。每个账户的询问方式如下:</p>
+<retype-table copy-text="| 账户 | zurg 的询问方式 |
 |---|---|
-| TorBox | 带 `add_only_if_cached=true` 的磁力链接，没有缓存时什么都不会添加。不过它仍会占用 TorBox 每小时 60 次未缓存添加中的一次。 |
-| Debrid-Link | 只传 info hash。如果 Debrid-Link 没有这份内容，它会直接拒绝，不会添加任何东西。 |
-| AllDebrid, Offcloud | 添加请求本身就能给出答案：服务会在响应中说明它之前是否已经有这份内容。没有的话，会立刻删除刚添加的记录。 |
-| Real-Debrid, Premiumize | 先添加 torrent、选择文件，然后最多观察 5 秒。缓存内容几乎立刻就能完成（在 Real-Debrid 上，文件选择后 0.4 到 1.5 秒内完成）。5 秒后仍在进行的，说明是真正的下载，会被删除。 |">
+| TorBox | 带有 `add_only_if_cached=true` 的磁力链接,因此未命中时不会添加任何内容。不过它仍会占用 TorBox 每小时 60 次未缓存添加中的一次。 |
+| Debrid-Link | 只发送裸 info hash。Debrid-Link 在没有该内容时会直接拒绝,不添加任何东西。 |
+| AllDebrid, Offcloud | 添加请求本身就会给出答复。服务会在响应中说明它之前是否已经有该内容,未命中时会立即删除。 |
+| Real-Debrid, Premiumize | 添加种子、选择其文件,然后监视最多五秒。缓存内容几乎立即完成(在 Real-Debrid 上文件选择后 0.4 到 1.5 秒);五秒时仍在进行的都是真正的下载,会被再次删除。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>账号</th>
-<th>zurg 的请求方式</th>
+<th>账户</th>
+<th>zurg 的询问方式</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>TorBox</td>
-<td>带 <code translate="no" v-pre>add_only_if_cached=true</code> 的磁力链接，没有缓存时什么都不会添加。不过它仍会占用 TorBox 每小时 60 次未缓存添加中的一次。</td>
+<td>带有 <code translate="no" v-pre>add_only_if_cached=true</code> 的磁力链接,因此未命中时不会添加任何内容。不过它仍会占用 TorBox 每小时 60 次未缓存添加中的一次。</td>
 </tr>
 <tr>
 <td>Debrid-Link</td>
-<td>只传 info hash。如果 Debrid-Link 没有这份内容，它会直接拒绝，不会添加任何东西。</td>
+<td>只发送裸 info hash。Debrid-Link 在没有该内容时会直接拒绝,不添加任何东西。</td>
 </tr>
 <tr>
 <td>AllDebrid, Offcloud</td>
-<td>添加请求本身就能给出答案：服务会在响应中说明它之前是否已经有这份内容。没有的话，会立刻删除刚添加的记录。</td>
+<td>添加请求本身就会给出答复。服务会在响应中说明它之前是否已经有该内容,未命中时会立即删除。</td>
 </tr>
 <tr>
 <td>Real-Debrid, Premiumize</td>
-<td>先添加 torrent、选择文件，然后最多观察 5 秒。缓存内容几乎立刻就能完成（在 Real-Debrid 上，文件选择后 0.4 到 1.5 秒内完成）。5 秒后仍在进行的，说明是真正的下载，会被删除。</td>
+<td>添加种子、选择其文件,然后监视最多五秒。缓存内容几乎立即完成(在 Real-Debrid 上文件选择后 0.4 到 1.5 秒);五秒时仍在进行的都是真正的下载,会被再次删除。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>zurg 不会去调用 TorBox 的 <code translate="no" v-pre>checkcached</code> 或其他缓存查询接口。这些接口只能说明服务端有没有这份内容，并不能说明你的账号最终能不能拿到可用的副本。</p>
+<p>zurg 不会询问 TorBox 的 <code translate="no" v-pre>checkcached</code> 或其他缓存查询接口。它们只说明服务是否有该内容,而不能说明你的账户最终是否真正持有一份可用的副本。</p>
 <h2 id="what-works-and-what-does-not">哪些可用，哪些不行</h2>
 <p><strong>可用：</strong></p>
 <ul>

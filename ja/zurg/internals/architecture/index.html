@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -512,12 +512,23 @@ downloads/torrents、mount の操作、download requirements）。実際の処�
 </ol>
 <p><code translate="no" v-pre>ZURG_PPROF=1</code> を設定すると、<code translate="no" v-pre>127.0.0.1:6060</code> で pprof が有効になります。ループバックだけで待ち受けるのは意図的です。スキャンが大量に走る場面で CPU の消費元を特定するには、稼働中のインスタンスをプロファイルするのが唯一の方法ですが、このエンドポイントはネットワーク上から絶対に到達できてはいけないからです。</p>
 <h2 id="layer-1--config">レイヤー 1 — 設定</h2>
-<p><code translate="no" v-pre>internal/config</code> が唯一の信頼できる情報源（single source of truth）で、ほぼすべての他のパッケージが <code translate="no" v-pre>ZurgConfigV1</code> を読み込みます。型付きゲッターはフィールドがゼロのときにデフォルト値を適用するので、呼び出し側は値が存在しないかをチェックする必要がありません。</p>
-<p>一番ボリュームのある部分は <code translate="no" v-pre>filters.go</code> です。これは入れ子にできる AND/OR のフィルター言語で、各 torrent を 1 つ以上の <strong>仮想ディレクトリ</strong> に振り分けます。これがフラットな torrent 一覧を <code translate="no" v-pre>movies/</code>、<code translate="no" v-pre>shows/</code>、<code translate="no" v-pre>anime/</code>、<code translate="no" v-pre>recent/</code> に変えるしくみです。</p>
-<p>条件では、torrent の名前（<code translate="no" v-pre>regex</code>、<code translate="no" v-pre>contains</code>、<code translate="no" v-pre>not_regex</code>）、サイズ、中のファイル（<code translate="no" v-pre>any_file_inside_regex</code>、<code translate="no" v-pre>any_file_inside_size_gte</code>）、タグ（<code translate="no" v-pre>tags_match_any</code>、<code translate="no" v-pre>tags_missing_all</code>）、経過時間（<code translate="no" v-pre>added_within_hours</code>、<code translate="no" v-pre>added_after</code>）、派生プロパティ（<code translate="no" v-pre>has_episodes</code>、<code translate="no" v-pre>is_music</code>）、そしてどのアカウントから来たか（<code translate="no" v-pre>provider</code>、<code translate="no" v-pre>not_provider</code>）を指定できます。</p>
-<p>ディレクトリごとの表示ルールも一緒に使えます: <code translate="no" v-pre>only_show_the_biggest_file</code>、サイズの下限と上限です。</p>
-<p>割り当て処理の 1 回ごとに torrent 単位で使われる正規表現は、パッケージレベルで一度だけコンパイルされます。呼び出しごとに <code translate="no" v-pre>MustCompile</code> を走らせていたら、起動時間の大部分を占めていることが計測でわかったためです。</p>
-<p>設定はダッシュボードからライブで編集できます。<code translate="no" v-pre>UpdateConfigFileAtomic</code> はファイル全体を書き出し直すのではなく、キー単位で編集を行うので、コメントや未知のキーはそのまま残ります。</p>
+<p><code translate="no" v-pre>internal/config</code> はシングルソース・オブ・トゥルース（唯一の正）です。ほぼすべての他のパッケージが
+<code translate="no" v-pre>ZurgConfigV1</code> を読み込みます。型付きゲッターは、フィールドがゼロのときにデフォルト値を適用するので、
+呼び出し側が存在チェックをする必要はありません。</p>
+<p>重要なのは <code translate="no" v-pre>filters.go</code> です。これはネストしたAND/ORのフィルター言語で、
+各torrentを1つ以上の <strong>仮想ディレクトリ</strong> に振り分けます。フラットなtorrentリストを
+<code translate="no" v-pre>movies/</code>、<code translate="no" v-pre>shows/</code>、<code translate="no" v-pre>anime/</code>、<code translate="no" v-pre>recent/</code> に変えているのがこの部分です。</p>
+<p>条件には、torrent名（<code translate="no" v-pre>regex</code>、<code translate="no" v-pre>contains</code>、<code translate="no" v-pre>not_regex</code>）、サイズ、
+ファイル（<code translate="no" v-pre>any_file_inside_regex</code>、<code translate="no" v-pre>any_file_inside_size_gte</code>）、
+タグ（<code translate="no" v-pre>tags_match_any</code>、<code translate="no" v-pre>tags_missing_all</code>）、
+経過時間（<code translate="no" v-pre>added_within_hours</code>、<code translate="no" v-pre>added_after</code>）、派生プロパティ（<code translate="no" v-pre>has_episodes</code>、<code translate="no" v-pre>is_music</code>）、
+そしてどのアカウントから来たか（<code translate="no" v-pre>provider</code>、<code translate="no" v-pre>not_provider</code>）があります。
+ディレクトリごとの表示ルールも並んでいます: <code translate="no" v-pre>only_show_the_biggest_file</code>、サイズの下限と上限。</p>
+<p>torrentごと、振り分けパスごとに使う正規表現は、パッケージレベルで一度だけコンパイルされます。
+呼び出しごとの <code translate="no" v-pre>MustCompile</code> が起動時間の大部分を占めていたことが計測で分かったためです。</p>
+<p>設定はダッシュボードからライブで編集できます。<code translate="no" v-pre>UpdateConfigFileAtomic</code> は
+ファイル全体を再シリアライズするのではなく、キー単位で編集を行うので、
+コメントや未知のキーはそのまま残ります。</p>
 <h2 id="layer-2--backend-abstraction">レイヤー 2 — バックエンド抽象化</h2>
 <p><code translate="no" v-pre>internal/debrid</code> は中核です。ほかのすべてのパッケージが使うドメイン型（<code translate="no" v-pre>Torrent</code>、<code translate="no" v-pre>TorrentInfo</code>、<code translate="no" v-pre>File</code>、<code translate="no" v-pre>Download</code>、<code translate="no" v-pre>User</code>）と、各バックエンドが実装する <code translate="no" v-pre>Provider</code> インターフェースを持っています。</p>
 <h3 id="provider-and-capabilities">プロバイダーと機能</h3>
@@ -722,9 +733,8 @@ downloads/torrents、mount の操作、download requirements）。実際の処�
 <p><code translate="no" v-pre>mediainfo.go</code>（ffprobe による解析で、duration や codec のタグに反映）、<code translate="no" v-pre>tags.go</code>、<code translate="no" v-pre>rename.go</code>（refresh 後も残す必要があるリネーム）、<code translate="no" v-pre>delete.go</code>、<code translate="no" v-pre>strm.go</code>（ライブラリ全体の <code translate="no" v-pre>.strm</code> ファイルを生成）、<code translate="no" v-pre>hooks.go</code>（ライフサイクルイベントでユーザースクリプトを実行）、<code translate="no" v-pre>assign_links.go</code>、<code translate="no" v-pre>unrestrict.go</code>、<code translate="no" v-pre>opensubtitles.go</code>、<code translate="no" v-pre>provider_directories.go</code>、<code translate="no" v-pre>reset_all.go</code>.</p>
 <h2 id="layer-4--serving">レイヤー 4 — 配信</h2>
 <h3 id="router">ルーター</h3>
-<p><code translate="no" v-pre>internal/handlers</code> が chi のルーターを組み立てて、すべてを配線します。WebDAV の非標準メソッド（<code translate="no" v-pre>PROPFIND</code>、<code translate="no" v-pre>MKCOL</code>、<code translate="no" v-pre>MOVE</code>）は、<code translate="no" v-pre>init</code> の時点で chi に登録されます。</p>
-<p>Basic 認証はすべてに適用されますが、<em>除外</em>されるものが 2 つあります。<code translate="no" v-pre>version.txt</code> と <code translate="no" v-pre>/ready</code> はヘルスチェックが動くように除外されています。<code translate="no" v-pre>.strm</code> のエンドポイントも除外されています。<code translate="no" v-pre>.strm</code> を開くメディアプレーヤーは認証情報を送れないため、代わりにパスに含まれる署名付きトークンで認可します。</p>
-<p>ルーティングで学んだ教訓が 2 つあり、コメントにも書いてあります。同じ落とし穴は繰り返さないようにしましょう。1 つ目は、chi は正規表現のパスパラメータを <strong>1 つのセグメント内</strong> でしか適用しないことです。そのため、アーカイブ経由でアドレスされるファイル（<code translate="no" v-pre>&lt;archive&gt;.rar/&lt;inner&gt;.mkv</code>）や、その中のネストされたディレクトリは、どのルートにもマッチしませんでした。どちらも末尾のワイルドカードが必要でした。2 つ目は、ルートがパスの深さを気にしなくなったあとは、torrent 内のパスが末尾のスラッシュで一覧表示とダウンロードに振り分けられることです。</p>
+<p><code translate="no" v-pre>internal/handlers</code> は chi のルーターを組み立てて、すべてを接続します。WebDAV の標準外メソッド (<code translate="no" v-pre>PROPFIND</code>、<code translate="no" v-pre>MKCOL</code>、<code translate="no" v-pre>MOVE</code>) は <code translate="no" v-pre>init</code> の時点で chi に登録されます。Basic 認証はすべてを包みますが、ヘルスチェックが動くように <code translate="no" v-pre>version.txt</code> と <code translate="no" v-pre>/ready</code> は除外されています。<code translate="no" v-pre>.strm</code> のエンドポイントも除外されています。メディアプレーヤーは <code translate="no" v-pre>.strm</code> を開くときに認証情報を送れないため、代わりにパスに含まれる署名付きトークンで認可されます。</p>
+<p>ルーティングに関する二つの教訓がコメントに記録されています。同じ失敗を繰り返さないよう、覚えておく価値があります。一つ目は、chi の正規表現パスパラメータは 1 つのセグメント内でしか適用されないことです。そのため、アーカイブ経由のファイル (<code translate="no" v-pre>&lt;archive&gt;.rar/&lt;inner&gt;.mkv</code>) や、その中のネストしたディレクトリは、どのルートにも一致しませんでした。どちらも末尾にワイルドカードが必要でした。二つ目は、ルートがパスの深さを気にしなくなると、トレント内のパスは末尾のスラッシュで一覧表示とダウンロードに分かれることです。</p>
 <h3 id="listings">一覧表示</h3>
 <p><code translate="no" v-pre>internal/dav</code> は PROPFIND の XML を生成し、DELETE と MOVE(リネーム。ディレクトリをまたぐ移動や別のトレントへの移動も含めて検証します)、さらに Infuse 向けのバリアントを処理します。<code translate="no" v-pre>pkg/dav</code> は XML マーシャリングを使わず、最適化した文字列組み立てで XML を自前で作ります。WebDAV クライアントが必要とする RFC 3339 から RFC 1123 への変換も行い、パスは URL 用と XML 用の両方でエスケープします。</p>
 <p><code translate="no" v-pre>internal/htmlindex</code> は同じツリーを <code translate="no" v-pre>/http/</code> 用の HTML として描画します。</p>
@@ -742,9 +752,9 @@ downloads/torrents、mount の操作、download requirements）。実際の処�
 <h3 id="archives">アーカイブ</h3>
 <p><code translate="no" v-pre>internal/rarstream</code> は、バイト範囲リクエスト（HTTP 206）越しに RAR4、RAR5、ZIP のヘッダーを解析し、ボリューム全体のチャンクマップを作って、単一ファイルの内容をその場で再構築します。<strong>展開（デコンプレッション）は行いません</strong>。対応しているのは格納（stored）されたデータだけで、これはシーンリリースで使われている形式です。<code translate="no" v-pre>VolumeKey</code> と <code translate="no" v-pre>IsVolume</code> は、<code translate="no" v-pre>dav</code> と <code translate="no" v-pre>htmlindex</code> が複数ボリュームを1つのエントリにまとめるために使う、さまざまな分割ファイルの命名規則（<code translate="no" v-pre>.part001.rar</code>、<code translate="no" v-pre>.r00</code>、<code translate="no" v-pre>.rar</code>）を正規化します。リスティングはトレントにキャッシュされ、パーサーの <code translate="no" v-pre>ListingVersion</code> が刻印されます。そのため、別のパーサーで作られたリスティングは配信されず、破棄されます。</p>
 <h3 id="strm">STRM</h3>
-<p><code translate="no" v-pre>internal/strmlink</code> が、<code translate="no" v-pre>.strm</code> に入る URL のエンコードと署名を担当します。置き換え前の Real-Debrid 専用の方式は、たまたま安全だっただけでした。URL に RD の 13 文字のダウンロードコードが含まれていたので、その URL を持っていること自体が認可の証明になっていたからです。</p>
-<p>ほかのバックエンドは、推測しやすい ID（<code translate="no" v-pre>torbox://17/3</code> など）でファイルを指定します。同じ形式を使うと、ポットに到達できる人なら誰でもアカウントに対する CDN URL を作ったり、ニュースサーバーの接続を消費したりできてしまいます。<code translate="no" v-pre>data/strm_secret</code> の秘密鍵を使った HMAC でこれを防ぎます。zurg が発行していないトークンは解決されません。</p>
-<p>秘密鍵はプロセスが終了しても残っている必要があります。すでに書き出されている <code translate="no" v-pre>.strm</code> はすべて、その署名鍵が有効な間だけ動作し続けます。</p>
+<p><code translate="no" v-pre>internal/strmlink</code> は、<code translate="no" v-pre>.strm</code> に含まれる URL をエンコードして署名します。置き換え前の Real-Debrid 専用の方式は、たまたま安全でした。URL に RD の 13 文字のダウンロードコードが含まれていたので、その URL を持っていること <em>こそ</em> 認可の証明だったからです。
+他のバックエンドは、簡単に列挙できる ID（<code translate="no" v-pre>torbox://17/3</code>）でファイルを指定します。そのため同じ形式のままだと、ポートに到達できる人なら誰でもアカウントに対して CDN の URL を発行したり、ニュースサーバーの接続を使い切ったりできてしまいます。<code translate="no" v-pre>data/strm_secret</code> の秘密鍵を使った HMAC でこれを防ぎ、zurg が書き出していないトークンは解決されないようにします。
+秘密鍵はプロセスが終了した後も残っている必要があります。すでに書き出されたすべての <code translate="no" v-pre>.strm</code> は、その署名鍵が有効な間だけ有効なままです。</p>
 <h3 id="dashboard-and-management">ダッシュボードと管理</h3>
 <p><code translate="no" v-pre>internal/handlers/dashboard</code> は、埋め込みテンプレートから Web UI を描画します。テンプレートは起動時に事前にパースされるので、構文エラーはリクエスト時ではなく起動時にすぐ失敗します。
 ページは、ライブの torrent ステータス、インタラクティブな YAML 設定エディタ、ホストのレイテンシ、ディレクトリ管理、プロバイダー管理、メディアサーバーの接続状態、アカウント/プレミアム情報、帯域幅、rclone ステータス、Plex の &quot;Wrapped&quot; 統計です。
@@ -843,8 +853,8 @@ downloads/torrents、mount の操作、download requirements）。実際の処�
 <li><strong>Deploy</strong>: <code translate="no" v-pre>make deploy USER=… HOST=… DIR=…</code>。Plex と zurg のサービスを停止し、バイナリを入れ替えて、<code translate="no" v-pre>version.txt</code> が 200 を返すまで待ち、最後に Plex を再起動します。</li>
 </ul>
 <h2 id="where-to-look-first">まず見る場所</h2>
-<p>このコードベースのコメントは、一貫して <em>なぜ</em> そうなっているのかを残しています。多くの場合、そのコードを書くきっかけになった失敗が書かれています。</p>
-<p>すべてのパッケージには <code translate="no" v-pre>doc.go</code> があります。何かを変更するときは、ほかの作業より先に、そのパッケージの <code translate="no" v-pre>doc.go</code> と、触る型の上にあるブロックコメントを読んでください。シグネチャからは見えない制約が、そこに書かれています。</p>
+<p>このコードベースのコメントは、一貫して<em>なぜ</em>そうなっているかを記録しています。多くの場合、そのコードを生むきっかけになった失敗が書かれています。
+すべてのパッケージには <code translate="no" v-pre>doc.go</code> があります。何かを変更するときは、ほかの作業より先に、そのパッケージの <code translate="no" v-pre>doc.go</code> と、触れる型の上にあるブロックコメントを読んでください。シグネチャからは見えない制約がそこに書かれています。</p>
 
                 
                 <!-- Required only on API pages -->

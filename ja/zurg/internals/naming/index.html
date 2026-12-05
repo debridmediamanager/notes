@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -470,50 +470,62 @@
 <p>Real-Debrid   <code translate="no" v-pre>internal/realdebrid/types.go</code>
 Name = <code translate="no" v-pre>filename</code>, OriginalName = <code translate="no" v-pre>original_filename</code></p>
 <p>TorBox        <code translate="no" v-pre>internal/torbox/types.go</code>, wireTorrent.originalName
-Name = <code translate="no" v-pre>name</code>。OriginalName は、すべてのファイルが置かれている
-単一のディレクトリです（ちょうど1つある場合）。ツリーのルートにある
-ファイルは <code translate="no" v-pre>name</code> にフォールバックします。ただし、ルートに置かれた
-単独のファイルだけは、そのファイル自身の名前が使われます。</p>
+Name = <code translate="no" v-pre>name</code>。OriginalName = すべてのファイルが入っている単一のディレクトリ（1つだけの場合のみ）。
+ルート直下にあるファイルは <code translate="no" v-pre>name</code> にフォールバックします。ただし、1つだけのむき出しのファイルの場合は、そのファイル自身の名前を使います。</p>
 <p>AllDebrid     <code translate="no" v-pre>internal/alldebrid/types.go</code>, originalName
-同じルールを、平坦化されたファイル一覧に対して TorBox と同様に
-適用します。フォールバック先は magnet の <code translate="no" v-pre>filename</code> です。</p>
+平坦化したファイル一覧に対して TorBox と同じルールを適用し、
+フォールバック先は magnet の <code translate="no" v-pre>filename</code> です。</p>
 <p>NZB           <code translate="no" v-pre>internal/nzb/provider.go</code>
 Name と OriginalName はどちらも releaseName で、torrent の
-Hash はリリース ID です。3 節を参照。</p>
-<p>debrid バックエンドは OriginalName を torrent 自身のルートフォルダから導出するため、同じコンテンツを持つ2つのアカウントは同じフォルダ名を生成します。</p>
-<p>Real-Debrid の2つのフィールドの意味は、2026-08-27 に約8.4万件の torrent を持つテストアカウントに対して測定したものです。そのうち252件を <code translate="no" v-pre>GET /torrents/info</code> 経由で読み取り専用にサンプリングしました:</p>
-<p><code translate="no" v-pre>original_filename</code> は、すべてのケースで torrent が宣言した名前（パックまたはフォルダ名）でした。個々のファイル名になることは一度もありませんでした。</p>
-<p><code translate="no" v-pre>filename</code> は違います。複数ファイルからなる torrent で1つのファイルだけが選択されている場合に限り、そのファイル自身のベース名に縮退します。該当する形の112件中90件でそうなり、複数選択だが全部ではない34件中0件、全選択の24件中0件でした。221ファイルのパックで1エピソードだけを選択した場合、<code translate="no" v-pre>original_filename</code> は <code translate="no" v-pre>Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ</code> を、<code translate="no" v-pre>filename</code> は <code translate="no" v-pre>Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv</code> を返しました。</p>
-<p>つまり、デフォルトではパック名になり、<code translate="no" v-pre>retain_rd_torrent_name: true</code> を指定すると個々のファイル名になります。このフラグが非推奨になったのもそのためです。<code translate="no" v-pre>filename</code> はアカウントの状態に従って変わってしまいますが、アクセスキーはそうであってはいけません。</p>
+Hash はリリース ID です。3節を参照。</p>
+<p>debrid バックエンドは OriginalName を torrent 自身のルートフォルダから導出するため、
+同じコンテンツを持つ2つのアカウントは同じフォルダ名を生成します。</p>
+<p>Real-Debrid の2つのフィールドが何を意味するかは、2026-08-27 に約84kの torrent を持つテストアカウントで測定しました。
+そのうち252件を <code translate="no" v-pre>GET /torrents/info</code> 経由で読み取り専用でサンプリングしています：
+<code translate="no" v-pre>original_filename</code> は、すべてのケースで torrent が宣言していた名前（パックまたはフォルダ名）で、単一ファイルの名前になったことは一度もありませんでした。<code translate="no" v-pre>filename</code> は違います。
+複数ファイルの torrent のうち、ちょうど1つのファイルだけが選択されたときに限り、そのファイル自身の basename に縮退します。その形の sampled torrent 112件中90件で起きており、複数だが全部ではない選択の34件中0件、全部選択の24件中0件でした。
+221ファイルのパックで1エピソードだけ選択したとき、<code translate="no" v-pre>original_filename</code> は <code translate="no" v-pre>Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ</code> を読み、<code translate="no" v-pre>filename</code> は <code translate="no" v-pre>Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv</code> を読みました。
+つまり、デフォルトではパック名になり、<code translate="no" v-pre>retain_rd_torrent_name: true</code> では個々のファイル名になります。このフラグが非推奨になった理由がこれです。<code translate="no" v-pre>filename</code> はアカウントの状態に従いますが、アクセスキーは従うべきではありません。</p>
 <h2 id="3-nzb-release-naming">3. NZB リリースのネーミング</h2>
-<p><code translate="no" v-pre>internal/nzb/provider.go</code>、releaseName; <code translate="no" v-pre>internal/nzb/parse.go</code></p>
-<p>リリースID（Hashでもあります）は <code translate="no" v-pre>hex(sha1(lowercase(nzb filename)))</code> です。
-中身ではなくファイル名から計算するので、NZBを保存し直しても、そこから作ったtorrentが親を失うことはありません。
-フォルダー名は、そのファイル名から拡張子を除いたものです。ただし、stemがハッシュっぽく見える場合や、サニタイズすると何も残らない場合は、代わりにNZB自身の <code translate="no" v-pre>&lt;head&gt;</code> メタデータにある名前を使います。
-ファイル名を優先するのは、それがインデクサーの付けた名前で、ダウンローダーが保存した名前で、自動化ツールがリリースを探すときに使う名前だからです。インデクサーは、メタデータブロックに件名（subject）を入れたまま再投稿することがよくあるためです。</p>
-<p><code translate="no" v-pre>stemLooksJunk</code>、<code translate="no" v-pre>looksLikeHash</code>、<code translate="no" v-pre>sanitizeReleaseName</code> は <code translate="no" v-pre>internal/nzb/parse.go</code> にあり、この3つの疑問はすべてこれで決まります。中身は気にせず、ブラックボックスとして扱ってください。</p>
+<p><code translate="no" v-pre>internal/nzb/provider.go</code>, releaseName; <code translate="no" v-pre>internal/nzb/parse.go</code></p>
+<p>リリースIDは、そのHashでもあり、<code translate="no" v-pre>hex(sha1(lowercase(nzb filename)))</code>
+——内容ではなくファイル名から計算するので、NZBを保存し直しても、そこから作られたtorrentが孤立しません。
+フォルダー名は、このファイル名から拡張子を除いたものです。ただし、
+その部分がハッシュのように見える場合、またはサニタイズすると何も残らない場合は、
+代わりにNZB自身の<code translate="no" v-pre>&lt;head&gt;</code>メタデータの名前を使います。ファイル名を優先するのは、
+それがindexerの書いた名前、ダウンローダーが保存した名前、
+そして自動化がリリースを探すときに使う名前だからです。一方でindexerは、
+メタデータブロックに件名を入れたまま再投稿することがよくあります。<code translate="no" v-pre>stemLooksJunk</code>、<code translate="no" v-pre>looksLikeHash</code>、
+<code translate="no" v-pre>sanitizeReleaseName</code>（<code translate="no" v-pre>internal/nzb/parse.go</code>内）が三つの問いをすべて決めます。
+これらはブラックボックスとして扱ってください。</p>
 <h2 id="4-the-three-name-suffixes">4. 3 つの名前サフィックス</h2>
-<p><code translate="no" v-pre> {xxxxxx}</code>   リリースのフォルダーで、2つの<strong>異なる</strong>リリースが同じ名前を持つときに付きます:
-そのリリース自身のinfohashの16進数6文字です。同じグループ内では、
-<strong>最後に追加された</strong>リリースだけが名前をそのまま使い、
-それ以外のリリースにはタグが付きます。これは更新のたびに、ライブラリ全体を見渡せるパスによって一度だけ決められ、
-KeySuffixedとして保存されます。そのため、GetKeyはtorrentだけで決まる純粋な関数のままです
-（<code translate="no" v-pre>internal/torrent/key.go</code>、disambiguateNames）。RDのtorrentと
-同じリリースのNZBは、ここでは別々のリリースとして扱われます。
-NZBのハッシュはファイル名のsha1だからです。</p>
-<p><code translate="no" v-pre> (tag).ext</code>  1つのリリース内でベース名が重複しているファイルに付きます。zurgはtorrentのツリーを1つのディレクトリに平坦化するためです。
-タグは、衝突しているファイル同士を区別できるディレクトリそのもので、
-グループ全体で異なっている中で最も浅いパスの要素です。それがなければ
-ファイルパスのsha1の16進数6文字になります。どの深さが使われるか、また
-パスの要素がファイル名に何を含めてよいかは、
-<code translate="no" v-pre>internal/torrent/dupenames.go</code>内の<code translate="no" v-pre>dupeTags</code>と<code translate="no" v-pre>sanitizeTag</code>で決まります。
-これら2つは中身を気にせず、ブラックボックスとして扱ってください。
-グループには一覧内のすべてのファイルが含まれます（選択されているかどうかは問いません）。
-選択されなくなったファイルも、登録されていたキーで解決されます。
-<code translate="no" v-pre>__magic__</code>だけは例外です。ここではリリース本来のツリーがタグなしで表示されます。ディレクトリ自体でファイルを区別できるからです（セクション8）。</p>
-<p><code translate="no" v-pre>_xxxxxxxx</code>   ディスク上（ON-DISK）のファイル名で、元の入力に非ASCII文字が1つでも含まれていた場合に付きます:
-その入力のsha256の16進数8文字です。
-セクション6を参照。マウント上には決して表示されません。</p>
+<p>サフィックスの形式は3種類ありますが、それぞれ無関係です。</p>
+<p><code translate="no" v-pre> {xxxxxx}</code>   リリースフォルダーで、2つの「異なる」リリースが同じ名前を持つ場合:
+そのリリース自身のインフォハッシュの16進数6文字です。グループ内で
+最も新しく追加されたリリースはそのままの名前を保ち、それ以外の
+リリースにはタグが付きます。これは更新のたびに、ライブラリ全体を
+見渡せる処理によって一度だけ決められ、KeySuffixed として保存されるので、
+GetKey はトレントだけに依存する純粋な関数のままです
+(<code translate="no" v-pre>internal/torrent/key.go</code>、disambiguateNames)。RD のトレントと
+同じリリースの NZB は、ここでは別々のリリースとして扱われます。
+NZB のハッシュはファイル名の sha1 だからです。</p>
+<p><code translate="no" v-pre> (tag).ext</code>  1つのリリース内でベースネームが重複する「ファイル」に付きます。zurg がトレントの
+ツリーを1つのディレクトリに平坦化するためです。タグは、
+衝突するファイルを既に区別しているディレクトリ名です。
+グループ全体で異なる、最も浅いパスの要素。それがなければ、
+ファイルパスの sha1 の16進数6文字になります。どの深さが対象になるか、
+そしてパスの要素がファイル名にどこまで含められるかは、
+<code translate="no" v-pre>dupeTags</code> と <code translate="no" v-pre>sanitizeTag</code> が決めます。
+<code translate="no" v-pre>internal/torrent/dupenames.go</code> にあるもので、どちらも中身は気にせず
+そのまま扱ってください。ここでいうグループとは、一覧にあるすべてのファイルのことで、
+選択されているかどうかは問いません。そのため、選択を外されたファイルも、
+登録されていたキーのまま解決されます。
+<code translate="no" v-pre>__magic__</code> だけは例外です。このフォルダーではリリースの実際のツリーを、
+タグなしで表示します。ディレクトリ構成だけでファイルを区別できるためです。
+詳細は 8 節を参照してください。</p>
+<p><code translate="no" v-pre>_xxxxxxxx</code>   入力に非 ASCII 文字が1つでも含まれていた、ディスク上のファイル名に付きます。
+その入力の sha256 の16進数8文字です。
+詳細は 6 節を参照してください。マウント上には決して表示されません。</p>
 <h2 id="5-file-names-inside-a-release">5. リリース内のファイル名</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>。VisibleName(key, file) は、マウントに表示される名前と、ルックアップが一致させるべき名前を決める唯一の基準です。File.Rename があり、
 かつ <code translate="no" v-pre>ignore_renames</code> が false の場合はそれを使います。それ以外の場合は SelectedFiles のキーを使い、
@@ -521,12 +533,15 @@ NZBのハッシュはファイル名のsha1だからです。</p>
 そのタグが失われます。表示もルックアップも、両方とも VisibleName を通す必要があります。
 そうしないと、タグ付きの名前へのリクエストが何も見つからず、
 N 個のファイルが同じ素の名前を共有してしまいます。</p>
-<p>（前回の翻訳は却下されました：コードスパンが一致していませんでした。構造をそのまま維持してください。）</p>
 <h2 id="6-on-disk-filenames">6. ディスク上のファイル名</h2>
 <p><code translate="no" v-pre>internal/torrent/utils.go</code>、sanitizeFilename は中身が見えにくい関数です。適用されるのは zurg がホスト上に書き出すファイル（<code translate="no" v-pre>data/&lt;name&gt;.zurgtorrent</code> と STRM ツリー）だけで、マウントが配信する内容には一切適用されません。上で説明したものよりずっと攻めた処理をします。マウント上のフォルダ名が <code translate="no" v-pre>Три богатыря</code> のリリースでは、キャッシュファイルの名前がアンダースコアの連続と <code translate="no" v-pre>_xxxxxxxx</code> のサフィックスになります。このサフィックスのおかげで、次のキリル文字タイトルと区別できます。これは別の名前空間の話で、一致させることは想定されていません。</p>
 <h2 id="7-archive-interiors">7. アーカイブ内部</h2>
-<p>RAR、ZIP、7z から配信されたリリースでは、ボリュームではなくアーカイブの中身が一覧に出ます。そのため、名前の扱いを決めるルールが2つあります。</p>
-<p><code translate="no" v-pre>stripRedundantRoot</code>(<code translate="no" v-pre>internal/universal/rar_streamer.go</code>)は、アーカイブ全体を包んでいる先頭のディレクトリを取り除きます。<code translate="no" v-pre>payloadRenames</code>(<code translate="no" v-pre>internal/universal/deobfuscate.go</code>)は、難読化された単一のペイロードを、リリース本来の名前で見せます。同じステムを持つエントリもすべて一緒に移動します。何を難読化とみなすかは、同じファイル内の <code translate="no" v-pre>looksObfuscated</code> で決まります。これは zurg が SABnzbd のテストを移植したもので、そのまわりのガード処理と合わせて、判定の中身は少しわかりにくくなっています。ディスク上のファイルは一切書き換えません。また、<code translate="no" v-pre>archiveName</code> はアーカイブ自身の表記も解決します。</p>
+<p>RAR、ZIP、7z から配信されるリリースでは、ボリュームではなくアーカイブの中身が一覧されます。
+その場合、次の2つのルールで名前の扱いが変わります。
+<code translate="no" v-pre>stripRedundantRoot</code>（<code translate="no" v-pre>internal/universal/rar_streamer.go</code>）は、アーカイブ全体をくるんでいる先頭のディレクトリを取り除きます。
+<code translate="no" v-pre>payloadRenames</code>（<code translate="no" v-pre>internal/universal/deobfuscate.go</code>）は、難読化された本体ファイルを1つだけ見つけると、それを RELEASE の名前で見せます。そのとき、同じステム（拡張子を除いたファイル名）を持つエントリもすべて一緒に移動します。
+何を難読化とみなすかは、同じファイルの <code translate="no" v-pre>looksObfuscated</code> で決まります。これは zurg が SABnzbd のテストを移植したもので、opaque（意味のない文字列）かどうかを見るほか、その周りのガード条件も含みます。
+ディスク上のファイルは何も書き換えられません。<code translate="no" v-pre>archiveName</code> はアーカイブ自身の綴りも解決します。</p>
 <h2 id="8-directory-names">8. ディレクトリー名</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>, <code translate="no" v-pre>internal/torrent/provider_directories.go</code></p>
 <p>組み込みで、予約済みのもの:</p>

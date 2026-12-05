@@ -54,37 +54,31 @@ O que seguir uma lista faz:
 
 ## Migrando do Radarr ou Sonarr {#moving-from-radarr-or-sonarr}
 
+Traga tudo o que ainda está procurando:
+
 1. No Radarr ou Sonarr, abra **System → Backup**, clique em **Backup Now** e baixe o
    zip. Os backups agendados na pasta `Backups` também funcionam.
 2. Na sua [lista de desejados](https://debridmediamanager.com/wanted), clique em **Import a Radarr or
    Sonarr backup** e escolha o zip. Depois faça o mesmo com o backup do outro app.
 
-O que é importado:
+O que vem junto:
 
-- Do Radarr, todo filme monitorado sem arquivo que já atingiu sua disponibilidade mínima.
-  Filmes sem id do IMDb ficam de fora; a página mostra quantos são.
-- Do Sonarr, toda série monitorada com episódios já exibidos que estão faltando, só com essas temporadas.
+- Do Radarr, todo filme monitorado sem arquivo que já tenha atingido sua disponibilidade mínima. Filmes sem id do IMDb ficam de fora; a página mostra quantos são.
+- Do Sonarr, todo show monitorado com episódios já exibidos faltando, só com essas temporadas.
 - Títulos que já estão na sua lista continuam como estão.
 
-Só o banco de dados dentro do zip é enviado. O resto do backup, incluindo a API key do app,
-fica no seu computador.
+Só o banco de dados dentro do zip é enviado. O resto do backup, incluindo a API key do app, fica no seu computador.
 
-Duas coisas não são importadas:
+Duas coisas não vêm junto:
 
-- **Perfis de qualidade.** O zurg escolhe os releases pelas suas próprias
-  [configurações de aquisição](acquisition.md#configuration). O Radarr normalmente recusa cópias de câmera e
-  telesync; para bloqueá-las, adicione-as em
-  [`exclude_words`](acquisition.md#excluding-releases-by-name):
+- **Perfis de qualidade.** O zurg escolhe os releases pelas suas próprias [configurações de aquisição](acquisition.md#configuration). O Radarr geralmente recusa cópias de câmera e telesync; para impedi-las, adicione-as em [`exclude_words`](acquisition.md#excluding-releases-by-name):
 
   ```yaml
   acquisition:
     exclude_words: [CAM, CAMRip, HDCAM, TS, HDTS, TELESYNC, TC, HDTC, TELECINE]
   ```
 
-- **Números de temporada do Sonarr, quando forem diferentes.** Sua lista numera as temporadas como o TMDB faz.
-  O Sonarr segue o TheTVDB, que divide alguns animes de longa duração em mais temporadas, então uma
-  temporada do Sonarr que o TMDB não tem não é buscada. Confira essas séries na página delas no DMM
-  e clique em **Want** nas temporadas que estiverem faltando.
+- **Números de temporada do Sonarr, quando são diferentes.** Sua lista numera as temporadas como o TMDB. O Sonarr segue o TheTVDB, que divide alguns animes de longa duração em mais temporadas, então uma temporada do Sonarr que o TMDB não tem não é buscada. Confira esses shows na página deles no DMM e clique em **Want** nas temporadas que estiverem faltando.
 
 ## O que o zurg busca {#what-zurg-fetches}
 

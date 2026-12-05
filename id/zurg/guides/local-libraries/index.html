@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -414,6 +414,7 @@
 <h1 id="local-debrid-libraries-and-portable-zurgtorrents">Pustaka debrid lokal dan zurgtorrent portabel</h1>
 <p>Pustaka lokal mengambil keanggotaannya dari file <code translate="no" v-pre>.zurgtorrent</code> yang bisa dibawa-bawa. Pustaka ini muncul di direktori WebDAV, HTTP, dan provider yang biasa. Mengimpor file, menampilkan daftarnya, dan menyegarkan katalog tidak menambahkan torrent atau mengambil tautan unduhan. Pemutaran akan mengambil file yang diminta melalui akun yang sudah Anda konfigurasi.</p>
 <h2 id="export-a-library">Ekspor pustaka</h2>
+<p>Dari direktori kerja instance yang melakukan ekspor:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-dan-macos">
 <template #title>Linux dan macOS</template>
@@ -429,13 +430,15 @@
 </doc-tab>
 </doc-tabs>
 <p><code translate="no" v-pre>--provider</code> adalah <strong>nama</strong> akun yang sudah dikonfigurasi, termasuk nama kustom. Hilangkan
-opsi ini untuk mengekspor semua salinan debrid yang didukung. Input juga bisa berupa satu
-file cache runtime, direktori <code translate="no" v-pre>dump/</code> lama, atau katalog portable yang sudah ada.
-Untuk library lokal, ekspor direktori sumbernya (<code translate="no" v-pre>torrents/&lt;account&gt;</code>), karena
-referensi opsionalnya ke provider lain tetap terjaga.</p>
-<p>Ekspor berjalan offline. Ia memvalidasi semua input dan tabrakan tujuan sebelum menulis apa pun,
-melaporkan dan melewati entri runtime yang tidak punya metadata file yang dipilih, menggabungkan rilis berdasarkan hash, dan menulis <code translate="no" v-pre>&lt;hash&gt;.zurgtorrent</code>. Ekspor yang sama persis dengan yang sudah ada aman untuk diulang. Untuk migrasi massal yang berisi entri cache lama yang rusak, <code translate="no" v-pre>--skip-invalid</code> mengekspor entri yang valid dan melaporkan berapa banyak yang dilewati. Tanpa opsi ini, entri tidak valid pertama akan membatalkan proses sebelum ada yang ditulis. <code translate="no" v-pre>--replace</code> mengizinkan penggantian ekspor portable dengan hash yang sama; opsi ini tidak pernah memberi izin untuk menimpa cache runtime.</p>
-<p>Hanya file hasil ekspor yang dimaksudkan untuk dibagikan. <code translate="no" v-pre>data/*.zurgtorrent</code> tetap menjadi state runtime pribadi. File <code translate="no" v-pre>.zurgbackup</code> juga berisi kredensial akun dan merupakan backup instance, bukan library yang bisa dibagikan.</p>
+saja untuk mengekspor semua salinan debrid yang didukung. Input juga bisa berupa satu file
+cache runtime, direktori <code translate="no" v-pre>dump/</code> lama, atau katalog portable yang sudah ada.
+Untuk library lokal, ekspor direktori sumbernya (<code translate="no" v-pre>torrents/&lt;account&gt;</code>), yang
+mempertahankan referensi opsionalnya ke provider lain.</p>
+<p>Ekspor berjalan offline. Ekspor memvalidasi semua input dan tabrakan tujuan sebelum
+menulis, melaporkan dan melewati entri runtime yang tidak punya metadata file terpilih, menggabungkan rilis berdasarkan hash, dan menulis <code translate="no" v-pre>&lt;hash&gt;.zurgtorrent</code>. Ekspor yang identik dan sudah ada aman untuk diulang. Untuk migrasi massal yang berisi entri cache lama yang rusak,
+<code translate="no" v-pre>--skip-invalid</code> mengekspor entri yang valid dan melaporkan berapa banyak yang dilewati. Tanpa opsi ini, entri tidak valid pertama membatalkan proses sebelum ada yang ditulis. <code translate="no" v-pre>--replace</code> mengizinkan penggantian ekspor portable dengan hash yang sama; opsi ini tidak pernah memberi izin untuk menimpa cache runtime.</p>
+<p>Hanya file hasil ekspor yang dimaksudkan untuk dibagikan. <code translate="no" v-pre>data/*.zurgtorrent</code> tetap
+merupakan state runtime yang bersifat pribadi. <code translate="no" v-pre>.zurgbackup</code> juga berisi kredensial akun dan merupakan backup instance, bukan library yang bisa dibagikan.</p>
 <h2 id="receive-a-library">Terima pustaka</h2>
 <p>Taruh file hasil ekspor di <code translate="no" v-pre>torrents/rd-local/</code>, lalu atur
 akun penerima:</p>

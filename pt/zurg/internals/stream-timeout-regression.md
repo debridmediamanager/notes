@@ -54,17 +54,19 @@ Nessa altura, a resposta `206` já tinha sido enviada e não podia mais ser troc
 
 ## Histórico da regressão {#regression-history}
 
+Os commits relevantes formam uma cadeia mais longa do que a nightly em que o problema foi relatado:
+
 | Data | Commit | Efeito |
 |---|---|---|
-| 2024-06-28 | `c3aea427` | Direcionou a leitura de serving existente por `DownloadFile`. Isso preservou o comportamento, porque o cliente de download ainda não tinha um timeout para a requisição inteira. |
-| 2024-11-17 | `6edeaa8c` | Adicionou `http.Client.Timeout` ao cliente de download. Esta é a regressão que começou a cortar o corpo de respostas proxied comuns. |
-| 2026-02-26 | `dea98d34` | Diagnosticou corretamente o mesmo corte de 15 segundos nas leituras de arquivos RAR, adicionou um cliente de streaming sem timeout e moveu apenas o caminho RAR para ele. O serving de arquivos comuns continuou em `DownloadFile`. |
-| 2026-08-02 | `e9318e66` | Moveu os downloads para a interface multi-provedor `debrid.Provider` e manteve a chamada de serving comum sem alterações. Não criou o bug do Real-Debrid, mas novos provedores baseados em HTTP herdaram o método inseguro. |
-| 2026-08-21 | `fc2a21f` | O nightly usado no relato. Ele continha o bug, mas não o introduziu. |
-| 2026-08-21 | `41db7245` | Mudou a reprodução proxied comum para usar `DownloadFileStreaming` e adicionou o primeiro teste de regressão de timeout de ponta a ponta. |
-| 2026-08-21 | `eff972b8` | Tornou o `DownloadFile` de todo provedor HTTP sem timeout, como uma proteção estrutural, e ampliou a cobertura para Real-Debrid, AllDebrid, TorBox e um controle de NZB. |
+| 2024-06-28 | `c3aea427` | Direcionou a leitura de entrega existente para `DownloadFile`. Isso preservou o comportamento, porque o cliente de download ainda não tinha timeout para a requisição inteira. |
+| 2024-11-17 | `6edeaa8c` | Adicionou `http.Client.Timeout` ao cliente de download. Foi essa regressão que começou a truncar os corpos de respostas servidas via proxy. |
+| 2026-02-26 | `dea98d34` | Diagnosticou corretamente o mesmo corte de 15 segundos nas leituras de arquivos RAR, adicionou um cliente de streaming sem timeout e moveu apenas o caminho do RAR para ele. A entrega de arquivos comuns continuou em `DownloadFile`. |
+| 2026-08-02 | `e9318e66` | Moveu os downloads para trás da interface `debrid.Provider`, que suporta vários provedores, e manteve a chamada de entrega comum sem alterações. Não criou o bug do Real-Debrid, mas os novos provedores baseados em HTTP herdaram o método inseguro. |
+| 2026-08-21 | `fc2a21f` | A nightly usada no relatório. Ela tinha o bug, mas não o introduziu. |
+| 2026-08-21 | `41db7245` | Mudou a reprodução comum via proxy para usar `DownloadFileStreaming` e adicionou o primeiro teste de regressão de timeout de ponta a ponta. |
+| 2026-08-21 | `eff972b8` | Tornou o `DownloadFile` de todos os provedores HTTP sem timeout, como uma proteção estrutural, e ampliou a cobertura para Real-Debrid, AllDebrid, TorBox e um controle NZB. |
 
-A correção do RAR de fevereiro foi o quase-acerto importante. A mensagem do commit diz explicitamente que `http.Client.Timeout` cobre o corpo da resposta e que o timeout padrão de 15 segundos estava matando os streams RAR. O diagnóstico estava correto, mas a correção ficou restrita ao leitor RAR. Manter os métodos separados `DownloadFile` e `DownloadFileStreaming` permitiu que o caminho de serving comum mantivesse a escolha insegura por mais seis meses.
+O quase-acerto importante foi a correção de RAR de fevereiro. A mensagem do commit afirma explicitamente que `http.Client.Timeout` cobre o corpo da resposta e que o padrão de 15 segundos estava matando os streams de RAR. O diagnóstico estava correto, mas a correção ficou restrita ao leitor de RAR. Manter os métodos `DownloadFile` e `DownloadFileStreaming` separados permitiu que o caminho de entrega comum mantivesse a escolha insegura por mais seis meses.
 
 ## Por que ficou escondido {#why-it-stayed-hidden}
 

@@ -103,13 +103,11 @@ INFO pushed 38 of 30 channels, 38 with their Live TV channel: ...
 
 ## 频道、编号和节目指南 {#channels-numbers-and-guides}
 
-`config.json` 里指定了频道阵容：`lineups/us.json` 为原样复制，`lineups/uk.json` 或 `lineups/de.json` 分别对应英国或德国的电视台。阵容中的频道就在它的编号上，而 live-sports 里有一份可以播放的副本。
+`config.json` 列出了频道阵容：`lineups/us.json` 为原样复制，`lineups/uk.json` 或 `lineups/de.json` 分别对应英国或德国的电视台。阵容中的频道位于其编号上，而 live-sports 中有一份可以播放的副本。美国电视台的比赛来自 ESPN 的赛程表（例如 `Chicago Bears at Seattle Seahawks`，从开球时间开始，持续该运动项目通常的时长），涵盖 NFL、大学橄榄球、NBA、NHL、MLB、欧洲主要联赛、MLS 和 F1。ESPN 只提供美国转播商的信息，因此英国和德国电视台会改用 [epgshare01](https://epgshare01.online/) 中同名频道的节目指南，和其他频道在比赛前后的做法一样。没有任何指南收录的频道会以其自身名称显示，每段为六小时。
 
-美国电视台的比赛来自 ESPN 的赛程表（如 `Chicago Bears at Seattle Seahawks`），从开球时间开始，持续该项运动的常规时长。涵盖的项目有：NFL、大学橄榄球、NBA、NHL、MLB、欧洲各大联赛、MLS 和 F1。ESPN 只提供美国广播商的信息，因此英国和德国的电视台改为使用 [epgshare01](https://epgshare01.online/) 为同名频道提供的节目指南。和所有频道一样，比赛前后都会有相应的节目安排。没有任何指南列出的频道，会以其自身名称显示，每段时长六小时。
+插槽排在电视台之后：`NFL 1` 到 `NFL 10` 位于 `700.1` 至 `700.10`，`NBA 1` 到 `NBA 6` 从 `701.1` 开始，之后是 NHL、MLB、Soccer 和 F1。当天的每场比赛会分配到其运动项目的第一个空闲插槽，因此指南会在比赛开始前显示它；从开球前 15 分钟起直到比赛结束，该插槽会播放包含这场比赛的 live-sports 直播流，通过两队的名称匹配找到。比赛之间插槽不播放任何内容。插槽在第一次播放比赛时才会出现。
 
-频道位排在电视台之后：`NFL 1` 到 `NFL 10` 对应 `700.1` 到 `700.10`，`NBA 1` 到 `NBA 6` 从 `701.1` 开始，之后是 NHL、MLB、Soccer 和 F1。当天的每场比赛都会分配到其项目中第一个空闲的频道位，因此在开赛前节目指南上就能看到。从开赛前 15 分钟起，直到比赛结束，该频道位都会播放包含这场比赛的 live-sports 直播源，匹配依据是双方球队的名称。比赛之间，频道位不播放任何内容。频道位在第一次播放某场比赛时才会出现。
-
-如果没有阵容（`config.json` 中为 `"lineup": ""`），则改为列出 live-sports 中 `Live:` 和 `Sports` 分组的所有频道，按分组编号：第一组为 `100.1`、`100.2`，下一组为 `101.1`，避开调谐器或其他来源常用的低位编号。只要 live-sports 每周至少列出一次某个频道，该频道就会保留其编号。Pluto TV 频道使用 Pluto TV 自己的节目表，除非你另外指定，否则不会包含在内：`"groups": ["Live:", "Sports", "Pluto:"]`。所有设置项都在 rex-live-sports 的 [README](https://github.com/debridmediamanager/rex-live-sports#settings) 中。
+没有阵容时（`config.json` 中 `"lineup": ""`），live-sports 中 `Live:` 和 `Sports` 分组的所有频道都会出现，并按分组编号：第一组为 `100.1`、`100.2`，下一组为 `101.1`，与调谐器或其他来源使用的低位编号错开。只要 live-sports 每周至少列出该频道一次，它就会保留其编号。Pluto TV 频道使用 Pluto TV 自己的节目表，除非你特别要求，否则会被排除在外：`"groups": ["Live:", "Sports", "Pluto:"]`。所有设置都在 rex-live-sports 的[自述文件](https://github.com/debridmediamanager/rex-live-sports#settings)中。
 
 ## 更新 {#updating}
 

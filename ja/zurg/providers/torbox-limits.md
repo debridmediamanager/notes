@@ -138,7 +138,5 @@ TorBox は、リクエストを細かく取り締まったりはしません。�
 
 ## 意図的に対応付けていない項目 {#deliberately-unmapped}
 
-エラーが起きていないことを示すため、ここでは単に**unrecognised**→「認識されない」と訳します。
-
-認識されない `download_state` は、`error` ではなく `downloading` として報告されます。
-`delete_error_torrents` が有効になっている場合、エラー状態になると zurg はそのトレントをアカウントから削除します。そのため、このコードを書いた後に TorBox が新しく導入した状態が、削除を引き起こすことがあってはなりません。
+不明な `download_state` は `downloading` として報告され、`error` として扱われることはありません。
+`delete_error_torrents` が有効だと、error ステータスになった場合に zurg がそのトレントをアカウントから削除します。そのため、このコードを書いた後に TorBox が導入した新しい状態によって削除が起きてはいけません。

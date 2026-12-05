@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1126,17 +1126,17 @@ docker compose up -d</code></pre>
 </doc-tab>
 </doc-tabs>
 <h3 id="move-rex-to-another-machine">rex auf eine andere Maschine verschieben</h3>
-<p>Sichere wie in <doc-anchor-trigger to="#step-5-watch-something">Schritt 5</doc-anchor-trigger> ein Backup und stoppe danach rex auf der alten Maschine endgültig, so wie es der erste Block von <doc-anchor-trigger to="#remove-rex">rex entfernen</doc-anchor-trigger> macht. Auf der neuen Maschine führst du <doc-anchor-trigger to="#step-1-install-rex">Schritt 1</doc-anchor-trigger> aus, kopierst aber die Dateien aus deinem Backup in den rex-Ordner, bevor du rex als Dienst einrichtest. Für deine Plex-Apps ist es weiterhin derselbe Server, weiterhin beansprucht (claimed) und geteilt.</p>
-<p>Dann:</p>
+<p>Sichere deine Daten wie in <doc-anchor-trigger to="#step-5-watch-something">Schritt 5: Etwas ansehen</doc-anchor-trigger>, und stoppe dann rex auf dem alten Rechner endgültig, so wie es der erste Block unter <doc-anchor-trigger to="#remove-rex">rex entfernen</doc-anchor-trigger> macht. Auf dem neuen Rechner führst du <doc-anchor-trigger to="#step-1-install-rex">Schritt 1: rex installieren</doc-anchor-trigger> aus, kopierst aber vorher die Dateien aus deinem Backup in den Ordner von rex, bevor du es als Dienst einrichtest. Für deine Plex-Apps ist es weiterhin derselbe Server, er ist noch mit deinem Konto verknüpft und geteilt. Dann:</p>
 <ul>
-<li>Trage in deiner App die neue LAN-IP ein, so wie in <doc-anchor-trigger to="#step-4-connect-your-app">Schritt 4</doc-anchor-trigger>.</li>
-<li>Verschiebe die Portweiterleitung deines Routers auf die neue Maschine oder deine IPv6-Firewall-Regel, bevor rex dort startet. Der Name rex-direct bleibt gleich und folgt einer neuen öffentlichen IP ganz von allein. Tailscale serve und Caddy richtest du auf der neuen Maschine neu ein.</li>
+<li>Gib deiner App die neue LAN-IP, wie in <doc-anchor-trigger to="#step-4-connect-your-app">Schritt 4: Verbinde deine App</doc-anchor-trigger>.</li>
+<li>Verschiebe die Portweiterleitung deines Routers auf den neuen Rechner oder seine IPv6-Firewallregel, bevor rex dort startet. Der Name rex-direct bleibt gleich und folgt einer neuen öffentlichen IP automatisch. Tailscale serve und Caddy richtest du auf dem neuen Rechner wieder ein.</li>
 </ul>
 <h3 id="move-rex-to-another-plex-account">rex auf ein anderes Plex-Konto verschieben</h3>
 <p>Wenn das Konto, mit dem rex beansprucht wurde, verloren gegangen oder gesperrt ist, oder du rex auf einem anderen Konto haben möchtest, erstelle ein neues frisches Konto, stoppe rex, lösche <code translate="no" v-pre>claim_state.json</code> im Ordner von rex, starte rex und mach <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">Schritt 3</doc-anchor-trigger> noch einmal: beanspruchen und dann wieder mit allen teilen. Wenn du dich noch bei dem alten Konto anmelden kannst, entferne rex dort auch: Öffne in app.plex.tv <strong>Settings</strong>, <strong>Authorized Devices</strong>, filtere nach <strong>Servers</strong> und entferne es. Mehr gehört zum Abmelden nicht. rex hat keine Abmeldefunktion: Plex&#x27; Abmeldeanfrage (<code translate="no" v-pre>DELETE /myplex/account</code>) antwortet mit 200 und lässt rex beansprucht. Die Bibliothek, Fix Match, Änderungen und der rex-direct-Name bleiben erhalten, und der Wiedergabeverlauf jeder Person kommt zurück, sobald rex wieder mit ihrem Konto geteilt wird.</p>
 <h3 id="which-rex-do-i-run">Welches rex brauche ich?</h3>
 <p>rex hat keinen Versionsbefehl. Das Datum des Nightly steht im Namen des Downloads (<code translate="no" v-pre>2026.10.30.0040-nightly</code>), und die Programmdatei trägt dasselbe Datum: <code translate="no" v-pre>ls -l ~/rex/rex</code> (unter Windows <code translate="no" v-pre>(Get-Item $HOME\rex\rex.exe).LastWriteTime</code>). Die Plex-Version, die deine Apps anzeigen, ist nicht die von rex: rex meldet absichtlich die aktuelle Plex Media Server-Version, damit die Apps es als aktuell behandeln, und <strong>Check for Updates</strong> sagt immer, dass alles aktuell ist.</p>
 <h3 id="remove-rex">rex entfernen</h3>
+<p>rex endgültig stoppen:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-3">
 <template #title>Linux</template>
@@ -1165,7 +1165,7 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>Dann stoppe, dass deine App an rex sendet. Öffne in app.plex.tv mit dem frischen Konto <strong>Settings</strong>, <strong>Authorized Devices</strong>, filtere nach <strong>Servers</strong> und entferne rex. Entferne die Portweiterleitung deines Routers (oder die IPv6-Firewallregel) und lösche den rex-Ordner.</p>
+<p>Dann sorge dafür, dass deine App nicht mehr an rex sendet. Auf app.plex.tv, mit dem neuen Konto, öffne <strong>Settings</strong>, <strong>Authorized Devices</strong>, filtere nach <strong>Servers</strong> und entferne rex. Entferne die Portweiterleitung deines Routers (oder die IPv6-Firewallregel) und lösche den rex-Ordner.</p>
 <h3 id="getting-help">Hilfe bekommen</h3>
 <p>Frag im <strong>rex-support</strong>-Forum im DMM-<a href="https://discord.com/invite/7u4YjMThXP">Discord</a> nach: <a href="../../guides/remote-help/">Hilfe bekommen</a> erklärt, was du angeben solltest, und wie Sponsoren Hilfe aus der Ferne bekommen.</p>
 <h2 id="when-something-is-wrong">Wenn etwas nicht stimmt</h2>
@@ -1284,7 +1284,6 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 </table>
 </div>
 </retype-table>
-<p>(Eine frühere Übersetzung wurde abgelehnt: Linkziele waren anders. Behalte die Struktur exakt bei.)</p>
 
                 
                 <!-- Required only on API pages -->

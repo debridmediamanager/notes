@@ -17,27 +17,29 @@ curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/p
 
 ## 1. تثبيت FUSE 3 {#1-install-fuse-3}
 
+على Debian وUbuntu ومشتقاتهما:
+
 ```bash
 sudo apt-get update
 sudo apt-get install -y fuse3
 ```
 
-تستخدم توزيعات أخرى حزمة `fuse3` بالاسم نفسه أيضًا: `sudo dnf install fuse3` على Fedora، و`sudo pacman -S fuse3` على Arch، و`sudo zypper install fuse3` على openSUSE.
+تستخدم التوزيعات الأخرى أيضًا الحزمة `fuse3`: الأمر `sudo dnf install fuse3` على Fedora، و`sudo pacman -S fuse3` على Arch، و`sudo zypper install fuse3` على openSUSE.
 
-تأكد من أن المساعد والجهاز موجودان:
+تحقق من أن الأداة المساعدة والجهاز موجودان:
 
 ```bash
 command -v fusermount3
 test -c /dev/fuse
 ```
 
-إذا كان Plex أو Jellyfin أو أي عملية أخرى تعمل بمستخدم Unix مختلف، فعِّل `allow_other` مرة واحدة:
+إذا كان Plex أو Jellyfin أو عملية أخرى تعمل تحت مستخدم Unix مختلف، فعَّل `allow_other` مرة واحدة:
 
 ```bash
 echo user_allow_other | sudo tee -a /etc/fuse.conf
 ```
 
-بدون هذا الإعداد يبقى الـ mount يعمل، لكن الحساب الذي يشغّل zurg وحده يستطيع فتحه. يُظهر `zurg doctor` هذا الفرق.
+بدون هذا الإعداد يبقى التركيب (mount) يعمل، لكن الحساب الذي يشغّل zurg وحده يستطيع فتحه. يعرض `zurg doctor` الفرق بين الحالتين.
 
 ## 2. تنزيل zurg {#2-download-zurg}
 

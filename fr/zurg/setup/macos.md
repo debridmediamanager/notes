@@ -431,15 +431,14 @@ Les mises à jour majeures de macOS peuvent parfois invalider l'extension noyau.
 
 ### Tout fonctionnait mais s'est arrêté après un redémarrage {#everything-was-working-but-stopped-after-reboot}
 
-Si vous avez installé le LaunchAgent manuel et que la connexion automatique n'est pas activée, vous devez vous connecter avant son démarrage. Vous pouvez soit :
-
+Si vous avez installé le LaunchAgent manuel et que la connexion automatique n'est pas activée, vous devez vous connecter avant qu'il démarre. Vous pouvez soit :
 - Activer la connexion automatique (voir l'étape 10)
-- Vous connecter en SSH : les LaunchAgents seront déjà chargés dès que la session utilisateur existe
+- Vous connecter en SSH : les LaunchAgents seront déjà chargés une fois la session utilisateur ouverte
 - Utiliser VNC/Partage d'écran pour vous connecter à distance
 
-Une installation créée par `zurg setup` sur un Mac sans écran utilise un LaunchDaemon et n'a pas besoin d'une connexion graphique. Vérifiez-le avec `cd ~/zurg && ./zurg service status`.
+Une installation créée par `zurg setup` sur un Mac sans écran utilise un LaunchDaemon et n'a pas besoin de connexion graphique. Vérifiez-le avec `cd ~/zurg && ./zurg service status`.
 
-Toujours bloqué ? Posez votre question dans le forum **zurg-support** sur [Discord](https://discord.com/invite/7u4YjMThXP). [Obtenir de l'aide](../../guides/remote-help.md) indique ce qu'il faut inclure.
+Vous êtes toujours bloqué ? Posez votre question dans le forum **zurg-support** sur [Discord](https://discord.com/invite/7u4YjMThXP). [Obtenir de l'aide](../../guides/remote-help.md) indique ce qu'il faut inclure.
 
 ## Vue d'ensemble de l'architecture {#architecture-overview}
 

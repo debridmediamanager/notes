@@ -1,23 +1,27 @@
 # Antarmuka Web API qBittorrent yang dipakai Sonarr dan Radarr (develop) {#qbittorrent-web-api-contract-as-consumed-by-sonarr-and-radarr-develop}
 
-Sumber kebenaran: file yang diambil dari `raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...` dan dari `qbittorrent/qBittorrent/master` pada **2026-08-27**. Setiap nomor baris di bawah dibaca langsung dari file-file tersebut.
+Sumber kebenaran: file yang diambil dari `raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...`
+dan dari `qbittorrent/qBittorrent/master` pada **2026-08-27**. Setiap nomor baris di bawah ini dibaca langsung dari
+file-file tersebut.
 
-Ini adalah versi torrent dari [kontrak klien sabnzbd](sabnzbd-client-contract.md). Dokumen itu mencatat alasan `internal/sabnzbd` menjawab dengan bentuk-bentuk tertentu; dokumen ini adalah spesifikasi yang harus dipenuhi oleh shim qBittorrent *sebelum* ditulis, supaya grab, poll, import **sebagai move**, dan cleanup setelah import berfungsi di kedua klien. Jika kedua klien memakai mekanisme yang sama (lapisan HTTP, serializer JSON, `DiskTransferService`, health check), dokumen ini mengutip baris yang sama dan merujuk kembali, tanpa mengulang analisisnya.
+Ini adalah pasangan dari [sabnzbd-client-contract.md](sabnzbd-client-contract.md). Dokumen itu mencatat alasan `internal/sabnzbd` menjawab dengan bentuk respons seperti yang ada; dokumen ini adalah spesifikasi yang harus dipenuhi shim qBittorrent *sebelum* ditulis, supaya grab, poll, import **sebagai move**, dan pembersihan setelah import berfungsi di kedua client. Jika kedua client memakai mekanisme yang sama (lapisan HTTP, serializer JSON, `DiskTransferService`, health check), dokumen ini merujuk baris yang sama dan menunjuk kembali ke sana, tanpa mengulang analisisnya.
 
-Kecuali disebutkan lain di sebuah bagian, **file qBittorrent di kedua repo identik, hanya berbeda pada rename `Tv*` → `Movie*`**, dengan ketentuan:
+Kecuali jika suatu bagian menyebutkan lain, **file qBittorrent di kedua repo identik kecuali penggantian nama `Tv*` → `Movie*`**, dan:
 
 | File | Nomor baris |
 |---|---|
-| `QBittorrent.cs` (746 baris di keduanya) | **cocok satu per satu** |
-| `QBittorrentPreferences.cs`, `QBittorrentTorrent.cs`, `QBittorrentState.cs`, `QBittorrentLabel.cs`, `QBittorrentPriority.cs`, `QBittorrentContentLayout.cs` | **identik byte per byte**, cocok satu per satu |
-| `QBittorrentSettings.cs` (91 baris di keduanya) | cocok satu per satu |
-| `QBittorrentProxyV2.cs`, `QBittorrentProxyV1.cs` | Sonarr punya baris kosong di baris 13 yang tidak ada di Radarr (terverifikasi: Sonarr `:12` adalah komentar `// API https://…`, `:13` kosong, `:14` adalah `public class QBittorrentProxyV2`; deklarasi class di Radarr ada di `:13`). **Baris Sonarr N = baris Radarr N−1 untuk N ≥ 14.** |
+| `QBittorrent.cs` (746 baris di kedua repo) | **cocok baris per baris** |
+| `QBittorrentPreferences.cs`, `QBittorrentTorrent.cs`, `QBittorrentState.cs`, `QBittorrentLabel.cs`, `QBittorrentPriority.cs`, `QBittorrentContentLayout.cs` | **identik byte per byte**, cocok baris per baris |
+| `QBittorrentSettings.cs` (91 baris di kedua repo) | cocok baris per baris |
+| `QBittorrentProxyV2.cs`, `QBittorrentProxyV1.cs` | Sonarr punya baris kosong di baris 13 yang tidak ada di Radarr (sudah diverifikasi: Sonarr `:12` adalah komentar `// API https://…`, `:13` kosong, `:14` adalah `public class QBittorrentProxyV2`; deklarasi class Radarr ada di `:13`). **Baris Sonarr N = baris Radarr N−1 untuk N ≥ 14.** |
 | `QBittorrentProxySelector.cs` | sama, mulai dari baris 3 |
-| `QBittorrentFixture.cs` | urutannya diubah, bukan digeser; dikutip per repo |
+| `QBittorrentFixture.cs` | urutannya diubah, bukan digeser — dikutip per repo |
 
-Path-nya adalah `src/NzbDrone.Core/Download/Clients/QBittorrent/...` di kedua repo. Kutipan di bawah memakai nomor baris **Sonarr** kecuali ditandai lain. Diff lengkapnya ada di §9.
+Path-nya adalah `src/NzbDrone.Core/Download/Clients/QBittorrent/...` di kedua repo. Kutipan di bawah ini memakai nomor baris **Sonarr** kecuali ditandai lain. Diff lengkapnya ada di §9.
 
-Tidak ada yang di sini berupa tebakan tentang qBittorrent itu sendiri: setiap klaim adalah apa yang dilakukan *klien*. Jika klaim menyangkut perilaku qBittorrent sendiri, dokumen ini mengutip `qbittorrent/qBittorrent` master. Jika menyangkut semantik runtime .NET atau Newtonsoft, dokumen ini menyebutkannya secara eksplisit.
+Tidak ada yang di sini merupakan spekulasi tentang qBittorrent itu sendiri: setiap klaim adalah tentang apa yang dilakukan *client*. Jika klaim menyangkut perilaku qBittorrent sendiri, dikutip dari `qbittorrent/qBittorrent` master; jika menyangkut semantik runtime .NET atau Newtonsoft, dinyatakan secara eksplisit.
+
+---
 
 ## 0. Aturan tingkat transport (ini yang pertama kena) {#0-transport-level-rules-these-bite-first}
 
@@ -233,20 +237,22 @@ Artinya untuk model qBittorrent:
 
 ### 0.7 Setiap gerbang `version >=`, dalam satu tempat {#07-every-version--gate-in-one-place}
 
-`ProxyApiVersion` adalah `_proxySelector.GetApiVersion(Settings)` (`QBittorrent.cs:50`), yaitu cache dari `app/webapiVersion`. Gate-gatenya:
+`ProxyApiVersion` adalah `_proxySelector.GetApiVersion(Settings)` (`QBittorrent.cs:50`), yaitu `app/webapiVersion` yang di-cache. Gerbangnya:
 
-| Gate | Lokasi | Efek di bawah ambang |
+| Gerbang | Lokasi | Efek di bawah ambang batas |
 |---|---|---|
 | `>= 1.5` | `QBittorrent.cs:436` | Test gagal: "qBittorrent version should be at least 3.2.4. Version reported is {v}" |
 | `>= 1.6` | `:445` | Test gagal jika kategori dikonfigurasi: "Category is not supported" |
-| `>= 2.0` | `:379` (`GetStatus`), `:520` (`TestCategory`) | `savePath` kategori tidak dibaca, dan kategori tidak dicek maupun dibuat |
-| `>= 2.6.1` | `:314` | `OutputPath` **tidak** diambil dari `content_path`; `GetImportItem` malah membaca `torrents/files` (§4.2) |
-| `>= 2.8.1` | `:79`, `:136` | batas share tidak bisa ikut di `torrents/add`; batas itu diterapkan setelahnya dengan `torrents/setShareLimits` |
-| `>= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` mengirim `paused=` sebagai ganti `stopped=` |
+| `>= 2.0` | `:379` (`GetStatus`), `:520` (`TestCategory`) | `savePath` kategori tidak dibaca, dan kategori tidak dicek ataupun dibuat |
+| `>= 2.6.1` | `:314` | `OutputPath` **tidak** diambil dari `content_path`; `GetImportItem` malah menelusuri `torrents/files` (§4.2) |
+| `>= 2.8.1` | `:79`, `:136` | share limit tidak bisa ikut di `torrents/add`; diterapkan setelahnya dengan `torrents/setShareLimits` |
+| `>= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` mengirim `paused=` alih-alih `stopped=` |
 
-`Version.Parse` (`QBittorrentProxyV2.cs:75`) butuh **minimal `major.minor`**. Angka `"2"` saja akan melempar `FormatException`, dan exception itu dilempar di luar setiap `try` di proxy, jadi lolos begitu saja dari `GetApiVersion`. Isi sesuatu seperti `2.11.2`.
+`Version.Parse` (`QBittorrentProxyV2.cs:75`) butuh **minimal `major.minor`**. Kalau cuma `"2"`, akan muncul `FormatException`, dan exception itu dilempar di luar setiap `try` di proxy, sehingga lolos begitu saja dari `GetApiVersion`. Gunakan nilai seperti `2.11.2`.
 
-**Nilai yang disarankan untuk shim: `2.11.2`.** Nilai ini melewati semua gate, menaruh `content_path` di jalur `torrents/info` (satu-satunya rute impor yang masuk akal), dan memilih penulisan `stopped=` dari qBittorrent 5.x saat add.
+**Nilai yang direkomendasikan untuk shim: `2.11.2`.** Nilai ini melewati semua gerbang, membuat `content_path` dipakai di jalur `torrents/info` (satu-satunya jalur impor yang masuk akal), dan memilih penulisan `stopped=` untuk qBittorrent 5.x saat add.
+
+---
 
 ## 1. Setiap endpoint, sesuai urutan yang dipanggil klien {#1-every-endpoint-in-the-order-the-client-calls-them}
 
@@ -540,8 +546,6 @@ Hanya dipanggil dari `GetImportItem` (`:346`) dan hanya ketika `OutputPath` masi
 
 Array kosong juga ditangani: `_logger.Debug("No files found for torrent {0} in qBittorrent")` dipanggil dan item dikembalikan tanpa perubahan (`:347-351`). Akibatnya item itu gagal di `ValidatePath`.
 
-(Terjemahan sebelumnya ditolak: code span-nya berbeda (`ValidatePath`). Pertahankan struktur persis.)
-
 ### 1.14 `POST /api/v2/torrents/setCategory` — `SetTorrentLabel` (`:204-211`)
 
 Form: `hashes=<lowercase hash>`, `category=<post-import category>`.
@@ -581,11 +585,13 @@ Ada di interface tapi tidak pernah dipanggil dari `QBittorrent.cs`: `GetVersion`
 
 ### 1.17 Peta rute v1 (untuk kelengkapan; jangan diimplementasikan) {#117-the-v1-route-map-for-completeness-do-not-implement}
 
-`QBittorrentProxyV1.cs`: `/version/api` (`:30`, `:64`. Klien menambahkan awalan `"1."` pada apa pun yang dikembalikan, `:65`), `/version/qbittorrent` (`:73`), `/query/preferences` (`:81`),
-`/query/torrents?label=&category=` (`:89-94`. **Kedua** parameter), `/query/propertiesGeneral/{hash}`
+`QBittorrentProxyV1.cs`: `/version/api` (`:30`, `:64` — klien menambahkan `"1."` ke apa pun yang dikembalikan, `:65`), `/version/qbittorrent` (`:73`), `/query/preferences` (`:81`),
+`/query/torrents?label=&category=` (`:89-94` — **kedua** parameter), `/query/propertiesGeneral/{hash}`
 (`:103`, `:120`), `/query/propertiesFiles/{hash}` (`:128`), `/command/download` (`:136`),
-`/command/upload` (`:166`), `/command/delete` atau `/command/deletePerm` (`:196`. Pembedaan delete/deleteFiles adalah dua rute yang berbeda, bukan parameter), `/command/setCategory` dengan cadangan `/command/setLabel` jika terjadi 404 (`:205-225`), `/command/addCategory` (`:230`),
+`/command/upload` (`:166`), `/command/delete` atau `/command/deletePerm` (`:196` — perbedaan delete/deleteFiles adalah dua rute yang berbeda, bukan parameter), `/command/setCategory` dengan fallback ke `/command/setLabel` jika 404 (`:205-225`), `/command/addCategory` (`:230`),
 `/command/topPrio` (`:248`), `/command/setForceStart` (`:269`), `/login` (`:345`).
+
+---
 
 ## 2. `state` → `DownloadItemStatus`
 
@@ -1014,15 +1020,16 @@ if (Settings.TvCategory.IsNotNullOrWhiteSpace() && !labels.ContainsKey(Settings.
 }
 // …identical block for TvImportedCategory at :541-553
 ```
+
 Kegagalan: properti `TvCategory` / `MovieCategory` (atau `TvImportedCategory` / `MovieImportedCategory`),
 pesan "Configuration of category failed", detail "{appName} was unable to add the label to
 qBittorrent."
 
-Jadi shim punya dua pilihan: langsung menyediakan kategori yang dikonfigurasi supaya `torrents/categories` sudah berisi kategori tersebut, atau menerima `createCategory` dan memastikan kategori itu muncul di respons `torrents/categories` berikutnya. **Tidak ada pilihan ketiga** — client akan membaca ulang dan gagal kalau key-nya masih belum ada. Nama kategori dicocokkan **persis**, peka huruf besar-kecil (`Dictionary<string, …>.ContainsKey` dengan default ordinal comparer).
+Jadi shim punya dua pilihan: entah mengirim kategori yang sudah dikonfigurasi di awal supaya `torrents/categories` sudah berisi kategori tersebut, atau menerima `createCategory` dan langsung mencerminkannya di respons `torrents/categories` berikutnya. **Tidak ada pilihan ketiga** — klien membaca ulang dan gagal jika kuncinya masih belum ada. Nama kategori dicocokkan **persis**, dan case-sensitive (`Dictionary<string, …>.ContainsKey` dengan default ordinal comparer).
 
-Perhatikan penanganan `TvImportedCategory`: kategori pasca-impor juga dicek dan dibuat di sini, walaupun hanya dipakai setelah impor. Kalau operator mengaturnya, kategori itu harus sudah ada.
+Perhatikan penanganan `TvImportedCategory`: kategori pasca-impor juga dicek dan dibuat di sini, meskipun hanya dipakai setelah impor. Jika operator mengaturnya, kategori itu harus ada.
 
-`QBittorrentSettingsValidator` (`QBittorrentSettings.cs:23-24`) sudah menolak nama kategori yang cocok dengan `^([^\\\/](\/?[^\\\/])*)?$` — tidak boleh ada backslash, tidak boleh `//`, dan tidak boleh diawali atau diakhiri `/` — sebelum request apa pun dikirim.
+`QBittorrentSettingsValidator` (`QBittorrentSettings.cs:23-24`) sudah menolak nama kategori yang cocok dengan `^([^\\\/](\/?[^\\\/])*)?$` — tanpa backslash, tanpa `//`, tanpa `/` di awal atau akhir — sebelum permintaan apa pun dibuat.
 
 ### 6.3 `TestPrioritySupport` (`:558-597`) — pemeriksaan kesehatan `queueing` {#63-testprioritysupport-558-597--the-queueing-health-check}
 
@@ -1051,6 +1058,8 @@ Exception di sini menjadi `("", "Unknown exception: {message}")` (`:590-594`).
 ### 6.5 Pemeriksaan `dht` {#65-the-dht-check}
 
 Tidak ada pemeriksaan DHT khusus di `Test()`. `dht` diperiksa saat grab (`:73-76`, magnet tanpa tracker) dan saat poll (`:288`, cabang `metaDL`). Shim yang melaporkan `dht: false` lolos tes koneksi, lalu menolak setiap magnet tanpa tracker dengan `ReleaseDownloadException("Magnet not supported by download client. …")` (`TorrentClientBase.cs:115`). **Laporkan `dht: true`.**
+
+---
 
 ## 7. Parsing dan konsekuensi impor yang perlu diketahui shim {#7-parsing-and-import-consequences-a-shim-should-know}
 
@@ -1154,12 +1163,16 @@ Jadi, impor rilisan dengan N file minimal memakan N kali pembukaan ffprobe ke ba
 
 ## 8. Pemeriksaan kesehatan {#8-the-health-checks}
 
-Ketiganya dipakai bersama dengan client SAB dan dibahas di [sabnzbd-client-contract.md §6](sabnzbd-client-contract.md). Yang khusus untuk qBittorrent adalah:
+Ketiganya dipakai bersama klien SAB dan dianalisis di [sabnzbd-client-contract.md §6](sabnzbd-client-contract.md). Yang khusus untuk qBittorrent:
 
-- **`RemotePathMappingCheck`** (`src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs:59-173`) menelusuri `client.GetStatus().OutputRootFolders`. Untuk qBittorrent, isinya hanya satu folder yang dihitung di `QBittorrent.cs:377-407`: `save_path` global, yang ditimpa atau diperpanjang oleh `savePath` dari kategori yang dikonfigurasi (§1.5). Path itu harus valid untuk **OS tempat \*arr berjalan** (`:68-113`) dan harus **ada di host \*arr** (`:115-158`). Path itu tidak perlu bisa ditulisi.
-  `IsLocalhost` adalah `Settings.Host == "127.0.0.1" || Settings.Host == "localhost"` (`:406`) dan hanya menentukan salah satu dari tiga pesan error yang muncul.
-- **`DownloadClientRemovesCompletedDownloadsCheck`** (`src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:33-66`) memberi peringatan setiap kali `GetStatus().RemovesCompletedDownloads` bernilai true, yaitu setiap kali flag turunan di §1.4 bernilai true. Selama `max_ratio_enabled` dan `max_seeding_time_enabled` tetap false (yang memang sudah dilakukan resep di §3.5), check ini tetap diam.
-- **`DownloadClientRootFolderCheck`** adalah satu-satunya tempat kedua repo benar-benar berbeda. Sonarr hanya memberi peringatan jika root folder *sama dengan* output folder, sedangkan Radarr juga memberi peringatan jika root folder *berisi* output folder. Analisis lengkapnya ada di [sabnzbd-client-contract.md §6.1](sabnzbd-client-contract.md). Aturan praktisnya sama di sini: jangan taruh root folder sama dengan atau di atas save path, dan jangan taruh root folder di dalamnya. `/mnt/zurg/__magic__/tv` itu saudara sejajar dari `/mnt/zurg/__magic__/__all__`.
+- **`RemotePathMappingCheck`** (`src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs:59-173`)
+  menelusuri `client.GetStatus().OutputRootFolders`. Untuk qBittorrent, isinya hanya satu folder yang dihitung di `QBittorrent.cs:377-407`: `save_path` global, yang ditimpa atau diperluas oleh `savePath` dari kategori yang dikonfigurasi (§1.5). Path itu harus valid untuk OS tempat \*arr berjalan (`:68-113`) dan harus **ada di host \*arr** (`:115-158`). Path itu tidak perlu bisa ditulis.
+  `IsLocalhost` adalah `Settings.Host == "127.0.0.1" || Settings.Host == "localhost"` (`:406`) dan hanya mengubah pesan error mana dari tiga yang dihasilkan.
+- **`DownloadClientRemovesCompletedDownloadsCheck`**
+  (`src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:33-66`) memberi peringatan setiap kali `GetStatus().RemovesCompletedDownloads` bernilai true, yaitu setiap kali flag turunan dari §1.4 bernilai true. Biarkan `max_ratio_enabled` dan `max_seeding_time_enabled` false (yang sudah dilakukan resep §3.5) dan pemeriksaan ini akan tetap diam.
+- **`DownloadClientRootFolderCheck`** adalah satu-satunya tempat kedua repo benar-benar berbeda. Sonarr memberi peringatan hanya ketika root folder *sama dengan* output folder, sedangkan Radarr juga memberi peringatan ketika root folder *berisi* output folder. Analisis lengkapnya ada di [sabnzbd-client-contract.md §6.1](sabnzbd-client-contract.md). Aturan praktisnya sama di sini: jangan taruh root folder sama dengan atau di atas save path, dan jangan taruh root folder di dalamnya. `/mnt/zurg/__magic__/tv` adalah saudara dari `/mnt/zurg/__magic__/__all__`.
+
+---
 
 ## 9. Sonarr vs Radarr — perbedaan lengkap {#9-sonarr-vs-radarr--the-complete-diff}
 
@@ -1183,8 +1196,6 @@ Sudah diverifikasi dengan membandingkan file-file yang diambil satu per satu (BO
 Semua bagian lain dalam dokumen ini **identik byte per byte kecuali Series/Movie** dan berlaku untuk keduanya di baris yang sama.
 
 ---
-
-(Terjemahan sebelumnya ditolak: rasio panjang 0,10. Pertahankan struktur persis seperti aslinya.)
 
 ## 10. Contoh payload minimal tapi lengkap {#10-minimal-but-complete-example-payloads}
 
@@ -1435,12 +1446,10 @@ Jangan pakai `stalledDL`, `error`, atau `missingFiles` untuk masa tunggu sementa
 
 ### 11.5 Menghapus hanya menyembunyikan; tidak menghancurkan {#115-deleting-hides-it-does-not-destroy}
 
-`torrents/delete?deleteFiles=true` di qBittorrent asli menghapus torrent-nya dan menjalankan `rm -rf` pada datanya.
-Di sini, endpoint ini harus hanya menghapus catatannya: rilisnya tetap disajikan dari torrent penyedia, dan
-folder yang memang ingin dihapus oleh \*arr sudah ditandai sendiri lewat mount (§5.2,
-[magic.md](../guides/magic.md#deleting-hides-it-does-not-destroy)). Ini persis alasan yang dicatat `deleteFromHistory` di `internal/sabnzbd/api.go:596-609`.
-
-(Terjemahan sebelumnya ditolak: code span berbeda (`internal/sabnzbd`). Pertahankan struktur persis seperti aslinya.)
+`torrents/delete?deleteFiles=true` di qBittorrent asli menghapus torrent dan menjalankan `rm -rf` pada datanya.
+Di sini, perintah itu hanya boleh menghapus catatannya. Rilisnya tetap disajikan dari torrent provider, dan
+folder yang diminta \*arr untuk dihapus sudah menandai dirinya sendiri sebagai terhapus lewat mount (§5.2,
+[magic.md](../guides/magic.md#deleting-hides-it-does-not-destroy)). Ini persis alasan yang dicatat `deleteFromHistory` di `internal/sabnzbd` pada `internal/sabnzbd/api.go:596-609`.
 
 ### 11.6 Semua yang bisa diminta klien tapi tidak punya apa-apa untuk diterapkan {#116-everything-the-client-can-ask-for-that-has-nothing-to-apply-to}
 
@@ -1453,30 +1462,17 @@ folder yang memang ingin dihapus oleh \*arr sudah ditandai sendiri lewat mount (
 
 ## 12. Daftar periksa implementasi (14 poin) {#12-implementation-checklist-14-points}
 
-1. **Hanya API v2.** Jawab `/api/v2/app/webapiVersion` dengan `2.11.2`, dan kembalikan **404** untuk `/version/api` supaya probe v1 gagal dengan bersih.
-
-2. **Auth:** terima header `Authorization: Bearer <key>`, `Authorization: Basic` yang dikirim lebih dulu (preemptive), cookie `SID`, atau tanpa auth sama sekali. Jawab `POST /api/v2/auth/login` dengan **200 + `Ok.` + `Set-Cookie: SID=…`**. Untuk kredensial yang salah, jawab `Fails.` (tetap 200), jangan pernah 401. Jangan wajibkan `Referer` atau `Origin`.
-
-3. **Error berupa status HTTP, bukan JSON.** 403 berarti "login lagi" dan akan dicoba ulang sekali. 403 kedua muncul sebagai connection error, bukan auth error. 404 bermakna pada `torrents/properties` (hash tidak dikenal) dan pada `torrents/setShareLimits` (tidak didukung). 409 bermakna pada `torrents/topPrio` (queueing mati). Selain itu semuanya harus 200.
-
-4. **Parse kedua encoding form pada `torrents/add`:** urlencoded, dan multipart jika ada nilai yang lebih dari 1024 byte atau `.torrent` diunggah. Terima `True`/`False` selain `true`/`false` untuk setiap boolean.
-
-5. **`torrents/info` mengembalikan array, `torrents/categories` mengembalikan objek** dengan `savePath` dalam camelCase. Hormati parameter query `category`. Client tidak memfilter ulang.
-
-6. **Hash: huruf kecil di setiap response, dan dicocokkan tanpa memedulikan huruf besar-kecil di setiap request.** Selalu gunakan infohash yang dihitung \*arr dari magnet atau `.torrent`. `torrents/properties` adalah satu-satunya route yang boleh menerima hash dalam kapitalisasi apa pun yang dipakai `torrents/info`.
-
-7. **Resep move:** `state: "pausedUP"`, `ratio: 0`, `ratio_limit: 0`, `seeding_time_limit: -2`, `inactive_seeding_time_limit: -2`. Kalau kurang dari ini, impor jadi **salinan**, yaitu download penuh dari release. Dokumentasikan bahwa pengaturan "Remove Completed" di \*arr harus tetap aktif, karena shim tidak bisa mengompensasinya.
-
-8. **`content_path` harus absolut, harus ada di host \*arr, dan tidak boleh sama dengan `save_path`.** Set hanya setelah release benar-benar bisa diimpor, yaitu sudah tercantum dan ukuran file-nya sudah stabil. Sampai saat itu, laporkan `queuedDL` dan biarkan client terus polling. Tidak ada batas retry.
-
-9. **`save_path`** (dari `app/preferences`, ditambah `savePath` kategori mana pun) harus ada sebagai direktori di host \*arr. Kalau tidak, `RemotePathMappingCheck` akan memunculkan error. Direktorinya tidak harus bisa ditulis. Jangan pernah mengeluarkan `savePath` yang diawali `//`.
-
-10. **Jaga connection test tetap hijau:** `dht: true`, `queueing_enabled: true`, `max_ratio_enabled: false`, `max_seeding_time_enabled: false`, dan `max_ratio_act: 0` (integer). Lalu pilih salah satu: buat dulu kategori yang sudah dikonfigurasi, atau hormati `createCategory` dan tampilkan hasilnya di response `torrents/categories` berikutnya.
-
-11. **`torrents/delete` hanya menghapus record-nya, tidak ada yang lain.** Abaikan `deleteFiles` untuk torrent provider, sama seperti `deleteFromHistory` di `internal/sabnzbd` mengabaikan `del_files` (`internal/sabnzbd/api.go:596-609`). Jawab 200 untuk hash yang tidak dikenal. Terima `setCategory` dan catat kategori barunya.
-
-12. **Harapkan \*arr menjalankan `rm -rf` sendiri pada folder release** setelah impor Move (`DownloadedEpisodesImportService.cs:209-223`). Folder itu akan menjadi tombstone `__magic__`. Setelahnya \*arr juga memanggil `torrents/delete`. Keduanya normal, dan tidak ada yang rusak.
-
-13. **Hanya pakai nama state dari §2, dengan huruf persis.** Nama yang tidak dikenal tidak akan melempar error di sini (berbeda dengan SAB), tetapi akan dicatat ke log dan default ke Downloading. Jangan pernah pakai `stalledDL`, `error`, atau `missingFiles` untuk jeda sementara. Ketiganya adalah Warning.
-
-14. **Jangan taruh root folder sama dengan atau di atas folder output.** Dengan `save_path` = `/mnt/zurg/__magic__/__all__`, gunakan `/mnt/zurg/__magic__/tv` dan `/mnt/zurg/__magic__/movies` sebagai root folder, dan simpan release di `/mnt/zurg/__magic__/__all__/<release>`. Kalau tidak, `SeriesPathExists`/`MoviePathExists` akan langsung menolak impor (§7.4), dan `DownloadClientRootFolderCheck` di Radarr akan mengeluh setiap kali start.
+1. **Hanya API v2.** Jawab `/api/v2/app/webapiVersion` dengan `2.11.2`; kembalikan **404** pada `/version/api` supaya probe v1 gagal dengan rapi.
+2. **Auth:** terima header `Authorization: Bearer <key>`, `Authorization: Basic` secara preemptif, cookie `SID`, atau tanpa auth sama sekali. Jawab `POST /api/v2/auth/login` dengan **200 + `Ok.` + `Set-Cookie: SID=…`**; jawab `Fails.` (tetap 200) untuk kredensial yang salah, jangan pernah 401. Jangan wajibkan `Referer` atau `Origin`.
+3. **Error berupa status HTTP, bukan JSON.** 403 berarti "login ulang" dan dicoba ulang sekali; 403 kedua muncul sebagai connection error, bukan auth error. 404 bermakna pada `torrents/properties` (hash tidak dikenal) dan pada `torrents/setShareLimits` (tidak didukung); 409 bermakna pada `torrents/topPrio` (queueing mati). Selain itu, semuanya harus 200.
+4. **Parse kedua encoding form pada `torrents/add`**: urlencoded, dan multipart jika ada value yang lebih dari 1024 byte atau `.torrent` diunggah. Terima `True`/`False` sama seperti `true`/`false` untuk setiap boolean.
+5. **`torrents/info` mengembalikan array; `torrents/categories` mengembalikan object** dengan `savePath` dalam camelCase. Hormati query parameter `category`; klien tidak memfilter ulang.
+6. **Hash: huruf kecil di setiap response, dicocokkan tanpa memedulikan huruf besar-kecil di setiap request**, dan selalu infohash yang dihitung \*arr dari magnet atau `.torrent`. `torrents/properties` adalah satu-satunya route yang boleh menerima hash dengan huruf apa pun yang dipakai `torrents/info`.
+7. **Resep move:** `state: "pausedUP"`, `ratio: 0`, `ratio_limit: 0`, `seeding_time_limit: -2`, `inactive_seeding_time_limit: -2`. Kalau kurang dari itu, impor menjadi **copy**, yaitu download penuh dari release. Dokumentasikan bahwa pengaturan "Remove Completed" di \*arr harus tetap aktif, karena shim tidak bisa mengompensasinya.
+8. **`content_path` harus absolut, harus ada di host \*arr, dan tidak boleh sama dengan `save_path`.** Set hanya setelah release benar-benar siap diimpor: sudah tercantum, dan ukuran file-nya sudah stabil. Sampai saat itu, laporkan `queuedDL` dan biarkan klien terus melakukan polling; tidak ada batas retry.
+9. **`save_path`** (dari `app/preferences`, ditambah `savePath` kategori apa pun) harus ada sebagai direktori di host \*arr, atau `RemotePathMappingCheck` akan memunculkan error. Direktori itu tidak perlu bisa ditulis. Jangan pernah mengirim `savePath` yang diawali `//`.
+10. **Jaga connection test tetap hijau:** `dht: true`, `queueing_enabled: true`, `max_ratio_enabled: false`, `max_seeding_time_enabled: false`, `max_ratio_act: 0` (integer), dan pilih salah satu: pre-create kategori yang dikonfigurasi, atau hormati `createCategory` dan tampilkan di response `torrents/categories` berikutnya.
+11. **`torrents/delete` hanya menghapus record, tidak lebih.** Abaikan `deleteFiles` untuk torrent provider, sama seperti `deleteFromHistory` di `internal/sabnzbd` mengabaikan `del_files` (`internal/sabnzbd/api.go:596-609`). Jawab 200 untuk hash yang tidak dikenal. Terima `setCategory` dan catat kategori barunya.
+12. **Harapkan \*arr menjalankan `rm -rf` sendiri pada folder release** setelah impor Move (`DownloadedEpisodesImportService.cs:209-223`). Itu akan menjadi tombstone `__magic__`, dan \*arr akan memanggil `torrents/delete` setelahnya. Keduanya normal; tidak ada yang dihancurkan.
+13. **Hanya pakai nama state dari §2**, dengan huruf persis sama. Nama yang tidak dikenal tidak akan error di sini (berbeda dengan SAB), tetapi akan tercatat di log dan default ke Downloading. Jangan pernah pakai `stalledDL`, `error`, atau `missingFiles` untuk masa tunggu sementara; ketiganya berstatus Warnings.
+14. **Jangan letakkan root folder di folder output atau di atasnya.** Dengan `save_path` = `/mnt/zurg/__magic__/__all__`, gunakan `/mnt/zurg/__magic__/tv` dan `/mnt/zurg/__magic__/movies` sebagai root folder, dan simpan release di `/mnt/zurg/__magic__/__all__/<release>`. Kalau tidak, `SeriesPathExists`/`MoviePathExists` akan menolak impor begitu saja (§7.4), dan `DownloadClientRootFolderCheck` di Radarr akan mengeluh setiap kali start.

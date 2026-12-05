@@ -1,18 +1,12 @@
 # Torrents
 
-O Real-Debrid permite baixar um número ilimitado de arquivos torrent e links magnet, além de escolher quais arquivos dentro deles você quer baixar.
-
-Se o arquivo torrent ou o link magnet já tiver sido baixado por outro usuário, ele é considerado "cached" e o Real-Debrid já te entrega o link em cache.
-
-Se não, ele tenta baixar o link magnet a partir de trackers públicos ou de DHT/PEX.
-
-Se for um arquivo torrent com informações de tracker, ele usa essas informações de tracker, o que é útil para trackers privados (infelizmente, muitos trackers privados bloqueiam os servidores de download do Real-Debrid).
-
-Se o torrent não tiver mais seeders nem leechers e for impossível baixar todas as partes dele, vai dar erro.
-
-Depois de baixado, você também recebe links em cache com a forma https://real-debrid.com/d/DOWNLOADCODE
-
-DOWNLOADCODE é exatamente um ID único de 13 caracteres do arquivo específico (tudo depois do 13º caractere é ignorado).
+Real-Debrid permite baixar um número ilimitado de arquivos torrent e links magnet, além de escolher quais arquivos dentro deles você quer baixar.
+Se o arquivo torrent ou o link magnet já tiver sido baixado por outro usuário, ele é considerado "cached" e o Real-Debrid já fornece o link em cache para você.
+Se não, ele vai tentar baixar o link magnet de trackers públicos ou por DHT/PEX.
+Se for um arquivo torrent com informações de tracker, ele vai usar essas informações de tracker, o que é útil para trackers privados (infelizmente, muitos trackers privados bloqueiam os servidores de download do Real-Debrid).
+Se o torrent não tiver mais seeders ou leechers e não for possível baixar todas as partes dele, vai aparecer um erro.
+Depois de baixado, você também vai receber links em cache que parecem com https://real-debrid.com/d/DOWNLOADCODE
+DOWNLOADCODE é exatamente um ID único de 13 caracteres do arquivo específico (tudo depois do 13º caractere é ignorado)
 
 # Selecionando arquivos {#selecting-files}
 

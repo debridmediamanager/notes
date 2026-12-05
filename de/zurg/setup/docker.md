@@ -114,8 +114,6 @@ Binde `/zurg_mnt/zurg` nicht direkt. Der FUSE-Mount muss ein Kind des `rshared`-
 
 Container, die den Mount lesen, allen voran Sonarr und Radarr, folgen derselben Regel von der anderen Seite: Binde das übergeordnete Verzeichnis (`/zurg_mnt`) einmal mit `rslave` ein und greife auf jeden Ordner über diesen einen Bind zu. Wenn du `__magic__/__all__` und `__magic__/tv` als zwei Volumes in einen \*arr bindest, wird jeder Import zu einer Kopie der ganzen Datei. Siehe [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
 
-(Eine frühere Übersetzung wurde abgelehnt: Die Code-Spans stimmten nicht überein. Behalte die Struktur genau bei.)
-
 ## 4. Das integrierte Setup ausführen {#4-run-the-built-in-setup}
 
 Aus `~/zurg` ausführen:

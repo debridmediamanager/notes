@@ -57,9 +57,9 @@ Lo que significan los dos campos de Real-Debrid, medido el 2026-08-27 con una cu
 `internal/nzb/provider.go`, releaseName; `internal/nzb/parse.go`
 
 El id de la release, que también es su Hash, es `hex(sha1(lowercase(nzb filename)))`
-— del nombre del archivo y no del contenido, así que volver a guardar un NZB no deja huérfano el torrent creado a partir de él. El nombre de la carpeta es ese FILENAME sin su extensión, salvo que la parte base parezca un hash o se quede en nada al sanitizarla; en ese caso se usa el nombre de los metadatos `<head>` del propio NZB. El nombre de archivo gana porque es el nombre que escribió el indexador, el que guardó el descargador y por el que la automatización busca la release, mientras que los indexadores suelen republicar con un asunto distinto en el bloque de metadatos.
-
-`stemLooksJunk`, `looksLikeHash` y `sanitizeReleaseName` en `internal/nzb/parse.go` resuelven las tres preguntas; trátalas como cajas negras.
+— del nombre del archivo y no del contenido, así que volver a guardar un NZB no deja huérfano
+el torrent creado a partir de él. El nombre de la carpeta es ese NOMBRE DEL ARCHIVO sin su extensión, salvo que la parte base parezca un hash o se quede en nada al sanear, en
+cuyo caso se usa el nombre de los metadatos del propio `<head>` del NZB. El nombre del archivo gana porque es el nombre que escribió el indexador, el que guardó el gestor de descargas y por el que la automatización busca la release, mientras que los indexadores suelen republicar con una línea de asunto en el bloque de metadatos. `stemLooksJunk`, `looksLikeHash` y `sanitizeReleaseName` en `internal/nzb/parse.go` resuelven las tres preguntas; trátalas como cajas negras.
 
 ## 4. Los tres sufijos del nombre {#4-the-three-name-suffixes}
 

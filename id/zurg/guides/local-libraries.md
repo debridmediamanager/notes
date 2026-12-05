@@ -4,6 +4,8 @@ Pustaka lokal mengambil keanggotaannya dari file `.zurgtorrent` yang bisa dibawa
 
 ## Ekspor pustaka {#export-a-library}
 
+Dari direktori kerja instance yang melakukan ekspor:
+
 +++ Linux dan macOS
 ```sh
 ./zurg --config config.yml export-torrents data --provider realdebrid --output exported/realdebrid
@@ -15,15 +17,17 @@ Pustaka lokal mengambil keanggotaannya dari file `.zurgtorrent` yang bisa dibawa
 +++
 
 `--provider` adalah **nama** akun yang sudah dikonfigurasi, termasuk nama kustom. Hilangkan
-opsi ini untuk mengekspor semua salinan debrid yang didukung. Input juga bisa berupa satu
-file cache runtime, direktori `dump/` lama, atau katalog portable yang sudah ada.
-Untuk library lokal, ekspor direktori sumbernya (`torrents/<account>`), karena
-referensi opsionalnya ke provider lain tetap terjaga.
+saja untuk mengekspor semua salinan debrid yang didukung. Input juga bisa berupa satu file
+cache runtime, direktori `dump/` lama, atau katalog portable yang sudah ada.
+Untuk library lokal, ekspor direktori sumbernya (`torrents/<account>`), yang
+mempertahankan referensi opsionalnya ke provider lain.
 
-Ekspor berjalan offline. Ia memvalidasi semua input dan tabrakan tujuan sebelum menulis apa pun,
-melaporkan dan melewati entri runtime yang tidak punya metadata file yang dipilih, menggabungkan rilis berdasarkan hash, dan menulis `<hash>.zurgtorrent`. Ekspor yang sama persis dengan yang sudah ada aman untuk diulang. Untuk migrasi massal yang berisi entri cache lama yang rusak, `--skip-invalid` mengekspor entri yang valid dan melaporkan berapa banyak yang dilewati. Tanpa opsi ini, entri tidak valid pertama akan membatalkan proses sebelum ada yang ditulis. `--replace` mengizinkan penggantian ekspor portable dengan hash yang sama; opsi ini tidak pernah memberi izin untuk menimpa cache runtime.
+Ekspor berjalan offline. Ekspor memvalidasi semua input dan tabrakan tujuan sebelum
+menulis, melaporkan dan melewati entri runtime yang tidak punya metadata file terpilih, menggabungkan rilis berdasarkan hash, dan menulis `<hash>.zurgtorrent`. Ekspor yang identik dan sudah ada aman untuk diulang. Untuk migrasi massal yang berisi entri cache lama yang rusak,
+`--skip-invalid` mengekspor entri yang valid dan melaporkan berapa banyak yang dilewati. Tanpa opsi ini, entri tidak valid pertama membatalkan proses sebelum ada yang ditulis. `--replace` mengizinkan penggantian ekspor portable dengan hash yang sama; opsi ini tidak pernah memberi izin untuk menimpa cache runtime.
 
-Hanya file hasil ekspor yang dimaksudkan untuk dibagikan. `data/*.zurgtorrent` tetap menjadi state runtime pribadi. File `.zurgbackup` juga berisi kredensial akun dan merupakan backup instance, bukan library yang bisa dibagikan.
+Hanya file hasil ekspor yang dimaksudkan untuk dibagikan. `data/*.zurgtorrent` tetap
+merupakan state runtime yang bersifat pribadi. `.zurgbackup` juga berisi kredensial akun dan merupakan backup instance, bukan library yang bisa dibagikan.
 
 ## Terima pustaka {#receive-a-library}
 

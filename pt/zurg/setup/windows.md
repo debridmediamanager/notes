@@ -144,13 +144,13 @@ Três detalhes específicos do Windows:
 
 ### Inicie e leia o log {#start-it-and-read-the-log}
 
-Por enquanto, inicie o zurg do jeito simples: uma janela do PowerShell na pasta:
+Inicie o zurg do jeito simples por enquanto: uma janela do PowerShell na pasta:
 
 ```powershell
 PS C:\Users\you\zurg> .\zurg.exe --config config.yml
 ```
 
-A primeira coisa que ele faz é o teste de rede do Real-Debrid: ele desbloqueia links de teste em todas as regiões de download e mede a latência, o que leva uns vinte segundos. Depois, as linhas que importam:
+A primeira coisa que ele faz é o teste de rede do Real-Debrid. Ele desbloqueia links de teste em cada região de download e mede a latência, o que leva uns vinte segundos. Depois vêm as linhas que importam:
 
 ```
 INFO  network_test  Network test completed!
@@ -162,17 +162,15 @@ INFO  zurg          Starting server on http://[::]:9999
 INFO  rclone        rclone started with mount Z:, union local C:\Users\you\zurg\data\local
 ```
 
-O log nunca mostra a chave em si. Ela fica em `data\qbittorrent-apikey`. Depois começa a varredura da biblioteca: na primeira vez, o zurg lê todos os torrents da conta, e em contas grandes isso demora um pouco. A varredura divide o limite de API do provedor com tudo o mais que roda na conta.
+O log nunca mostra a chave em si. Ela fica em `data\qbittorrent-apikey`. Em seguida começa a leitura da biblioteca: na primeira vez, o zurg lê todos os torrents da conta, e numa conta grande isso demora um pouco. Essa leitura divide o orçamento de API do provedor com tudo o que mais está na conta. **Enquanto ela roda, `__magic__` responde *Library is still loading*.** Isso é esperado, não é um erro.
 
-**Enquanto a varredura roda, `__magic__` responde *Library is still loading*.** Isso é esperado, não é um erro.
-
-Um aviso que você pode ver, conhecido e não fatal:
+Um aviso que você pode ver, conhecido e que não é fatal:
 
 | Aviso | O que é |
 |---|---|
-| `Debug logging is enabled` | A configuração gerada vem detalhada por padrão. Adicione `log_level: INFO` para deixar o log mais silencioso. |
+| `Debug logging is enabled` | A configuração gerada é detalhada por padrão. Adicione `log_level: INFO` para deixar o log mais silencioso. |
 
-![zurg rodando em uma janela do PowerShell](../../assets/windows-setup/20-console-rd.webp)
+![zurg em uma janela do PowerShell](../../assets/windows-setup/20-console-rd.webp)
 
 ### O painel {#the-dashboard}
 

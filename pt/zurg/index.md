@@ -40,20 +40,22 @@ Aponte o zurg para uma conta. Cada página cobre a credencial e a entrada no `co
 
 ## Guias {#guides}
 
-- [Usenet](guides/usenet.md) — o backend `nzb` de ponta a ponta: contas de news, NZBs, o mount, Plex
-- [Sonarr e Radarr para Usenet](guides/sonarr-radarr.md) — os \*arrs buscam e o zurg responde como um SABnzbd, então as importações são só um rename, não um download
-- [Sonarr e Radarr para torrents](guides/sonarr-radarr-torrents.md) — o mesmo, com o zurg respondendo como um qBittorrent; o Prowlarr também
-- [zurg pesquisa no Sonarr e no Radarr](guides/sonarr-radarr-fetch.md). O Radarr e o Sonarr guardam a lista, e o zurg encontra e coloca o release. Não há indexers nem download client em nenhum dos dois.
-- [`__magic__`](guides/magic.md) — o único diretório cujo layout fica guardado, e por isso é seu para organizar, com sua biblioteca arquivada por título para Kodi e Plex
-- [Renomeação](guides/renaming.md) — renomeie um release ou um arquivo em qualquer lugar da biblioteca. Um move é recusado, e a página explica o motivo
-- [Plex](guides/plex.md) — o que o zurg faz com um token do Plex, e o que ele deliberadamente não faz
+Trabalhe com a biblioteca.
+
+- [Usenet](guides/usenet.md) — o backend `nzb` de ponta a ponta: contas de notícias, NZBs, o mount, Plex
+- [Sonarr & Radarr para Usenet](guides/sonarr-radarr.md) — as buscas dos \*arrs e as respostas do zurg como um SABnzbd, então as importações são só uma renomeação, não um download
+- [Sonarr & Radarr para torrents](guides/sonarr-radarr-torrents.md) — o mesmo, com o zurg respondendo como um qBittorrent; Prowlarr também
+- [Buscas do zurg para Sonarr & Radarr](guides/sonarr-radarr-fetch.md). Radarr e Sonarr mantêm a lista, e o zurg encontra e posiciona o lançamento. Não há indexadores nem cliente de download em nenhum dos dois.
+- [`__magic__`](guides/magic.md) — o único diretório cujo layout é armazenado e, portanto, é seu para organizar, com sua biblioteca arquivada por título para Kodi e Plex
+- [Renomeação](guides/renaming.md) — renomeie um lançamento ou um arquivo em qualquer lugar da biblioteca. Uma movimentação é recusada, e a página explica o motivo
+- [Plex](guides/plex.md) — o que o zurg faz com um token do Plex e o que ele deliberadamente não faz
 - [Jellyfin](guides/jellyfin.md) — o mesmo, para o Jellyfin
-- [rex com zurg](../rex/with-zurg.md) — um servidor de mídia para os apps do Plex que não possui arquivo nenhum, preenchido pelo zurg a partir da sua conta de debrid. Mais em [rex](../rex/index.md)
-- [O addon do Stremio](guides/stremio.md) — o Stremio buscando nos seus próprios indexers, reproduzindo direto do backend de Usenet
-- [Lista de desejos e Seerr](guides/acquisition.md) busca o que você pedir pelos seus próprios indexers
-- [Lista de desejos do Plex](guides/plex-watchlist.md) é o lado do Plex nisso
-- [Lista de desejos do DMM](guides/dmm-wanted.md) busca o que você marcar com Want no DMM, sem nada mais para configurar
-- [Bibliotecas locais](guides/local-libraries.md) reproduz uma lista compartilhada de releases pela sua própria conta
+- [rex com zurg](../rex/with-zurg.md) — um servidor de mídia para os apps do Plex que não possui arquivos, alimentado pelo zurg a partir da sua conta de debrid. Mais em [rex](../rex/index.md)
+- [O addon do Stremio](guides/stremio.md) — o Stremio pesquisando nos seus próprios indexadores, reproduzindo direto do backend Usenet
+- [Watchlist e Seerr](guides/acquisition.md) busca o que você pede através dos seus próprios indexadores
+- [Watchlist do Plex](guides/plex-watchlist.md) é o lado do Plex disso
+- [Lista de desejados do DMM](guides/dmm-wanted.md) busca o que você marca com Want no DMM, sem nada mais para configurar
+- [Bibliotecas locais](guides/local-libraries.md) reproduz uma lista compartilhada de lançamentos através da sua própria conta
 - [Android e Google TV](guides/android.md) roda a biblioteca inteira em um celular ou em um TV box
 
 ## Migrando {#migrating}

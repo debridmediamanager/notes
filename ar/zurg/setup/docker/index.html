@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -588,6 +588,7 @@ docker compose exec zurg /app/healthcheck.sh --ready &amp;&amp; echo ready</code
 <p>ترصد Docker حالة صحية واحدة لكل حاوية. والأدوات التي تقرأ هذه الحالة تفهمها على أنها &quot;هل zurg حيّ؟&quot;. ‏autoheal وDocker Swarm يعيدان تشغيل الحاوية عندما تصبح غير سليمة. و<code translate="no" v-pre>depends_on</code> مع <code translate="no" v-pre>condition: service_healthy</code> يؤخّر الخدمات الأخرى إلى أن يصبح zurg سليمًا.</p>
 <p>وقد أُبلغ عن بدء تشغيل بطيء يستغرق من 15 إلى 90 دقيقة في المكتبات الكبيرة. لو انتظر فحص الصحة تحميل المكتبة، لبقيت كل الخدمات التابعة متوقفة طوال تلك المدة. وحاوية rclone أمام zurg كانت ستترك مجلد التركيب فارغًا طوال الوقت. والمجلد الفارغ يبدو لخادم الوسائط وكأن المكتبة حُذفت. وأي تحميل تجاوز عدد محاولات فحص الصحة سيُعدّ هو أيضًا غير سليم. وأي أداة تعيد تشغيل الحاويات غير السليمة كانت ستبدأ التحميل من جديد، ولن ينتهي أبدًا.</p>
 <h3 id="using-readiness-with-compose">استخدام الجاهزية مع Compose</h3>
+<p>ابقِ حاوية mount على فحص الصحة الافتراضي حتى يُركَّب mount بمجرد أن يعمل zurg.</p>
 <div id="using-readiness-with-compose-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">services:
   rclone:
@@ -595,8 +596,8 @@ docker compose exec zurg /app/healthcheck.sh --ready &amp;&amp; echo ready</code
       zurg:
         condition: service_healthy</code></pre>
 </doc-codeblock></div>
-<p>انتظر على <code translate="no" v-pre>/ready</code> في أي شيء يحتاج المكتبة كاملة. ممكن يكون سكربت مسح أو مهمة استيراد.</p>
-<p>تقدر تخلي حاوية zurg نفسها تعلن أنها سليمة بس بعد ما تتحمل المكتبة. عدّل الـ health check تبعها في <code translate="no" v-pre>docker-compose.yml</code> واضبط <code translate="no" v-pre>start_period</code> أطول من أبطأ تحميل عندك. Docker ما يحسب الفشل اللي يصير داخل فترة الـ start period. وبعدين أي خدمة تعتمد على zurg بتنتظر المكتبة هي كمان. لا تجمع هذا مع autoheal.</p>
+<p>انتظر على <code translate="no" v-pre>/ready</code> في أي شيء يحتاج المكتبة كاملة. قد يكون ذلك سكربت مسح أو مهمة استيراد.</p>
+<p>يمكنك جعل حاوية zurg نفسها تُبلغ بأنها سليمة فقط بعد تحميل المكتبة. تجاوز فحص الصحة الخاص بها في <code translate="no" v-pre>docker-compose.yml</code> واضبط <code translate="no" v-pre>start_period</code> ليكون أطول من أبطأ تحميل لديك. لا يحتسب Docker الإخفاقات داخل فترة البدء. بعد ذلك ينتظر كل خدمة تعتمد على zurg المكتبة أيضًا. لا تجمع هذا مع autoheal.</p>
 <div id="using-readiness-with-compose-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">services:
   zurg:
@@ -719,6 +720,7 @@ echo fuse | sudo tee /etc/modules-load.d/fuse.conf</code></pre>
 </doc-codeblock></div>
 <p>ثم تأكّد أن خدمة compose ما زالت تتضمّن <code translate="no" v-pre>/dev/fuse</code> و<code translate="no" v-pre>SYS_ADMIN</code> وإعداد AppArmor.</p>
 <h3 id="mount-is-empty">التركيب فارغ</h3>
+<p>تحقّق من كل طبقة بالترتيب:</p>
 <div id="mount-is-empty-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">docker compose logs zurg 2&gt;&amp;1 | grep -i rclone
 docker compose exec zurg ls -la /zurg_mnt/zurg
@@ -726,8 +728,8 @@ curl -fsS http://localhost:9999/http/version.txt
 curl -fsS http://localhost:9999/ready
 findmnt -o TARGET,PROPAGATION /zurg_mnt</code></pre>
 </doc-codeblock></div>
-<p>يجب أن يكون مسار المضيف (host path) عبارة عن bind mount مشترك، وأن يربط ملف compose الأب بالمسار <code translate="no" v-pre>/zurg_mnt:/zurg_mnt:rshared</code> كـ volume.</p>
-<p>إذا فشل <code translate="no" v-pre>/ready</code> مع الخطأ 503، فهذا يعني أن المكتبة ما زالت تُحمَّل، وأن الـ mount سليم. قد تظهر المجلدات فارغة أو تعرض <code translate="no" v-pre>Input/output error</code> حتى ينتهي التحميل. انتظر ولا تُعِد تشغيل zurg. إعادة التشغيل تبدأ التحميل من جديد.</p>
+<p>يجب أن يكون مسار المضيف ربط تركيب (bind mount) مشتركًا، وأن يربط الـ volume في ملف compose المجلد الأب بالشكل <code translate="no" v-pre>/zurg_mnt:/zurg_mnt:rshared</code>.</p>
+<p>إذا فشل <code translate="no" v-pre>/ready</code> مع الخطأ 503 فهذا يعني أن المكتبة ما زالت تُحمَّل وأن التركيب سليم. تظهر مجلداتها فارغة أو تُظهر <code translate="no" v-pre>Input/output error</code> إلى أن ينتهي التحميل. انتظر ولا تُعِد تشغيل zurg، لأن إعادة التشغيل تبدأ التحميل من جديد.</p>
 <h3 id="mount-appears-twice-in-mount-output">يظهر التركيب مرتين في خرج <code translate="no" v-pre>mount</code></h3>
 <p>هذا أمر طبيعي. الـ FUSE mount نفسه يظهر داخل الحاوية وفي مساحة أسماء الـ mount على الجهاز المضيف، وذلك لأن الـ propagation يعمل بشكل صحيح.</p>
 <p>ما زلت عالقاً؟ اسأل في منتدى <strong>zurg-support</strong> على <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. صفحة <a href="../../../guides/remote-help/">طلب المساعدة</a> توضح ما يجب أن تذكره.</p>

@@ -29,12 +29,14 @@ rex 不是 Plex 开发的，Plex 可能会对注册它的账号采取措施。�
 
 ### 哪些 Plex 应用可以用？ {#which-plex-apps-work}
 
+Each Plex app's rex 测试进度：
+
 | 应用 | 测试情况 |
 |---|---|
-| Plex Web (app.plex.tv) | 测得最多：浏览、播放、转码、字幕、音乐、Live TV，以及两端都用免费账号时在外面看片 |
-| Plex for Android（手机） | 在 Pixel 6 上：播放、转码和[从你的提供商下载](direct-download.md)。在模拟器上：音乐和 Live TV |
-| Plexamp | 在 Android 模拟器上：浏览和播放音乐库，包括艺人图片和播放列表 |
-| Plex for iOS | 在 iPad 上：播放和转码。Dolby Vision 有应用 bug（见下文） |
+| Plex Web (app.plex.tv) | 测试最多：浏览、播放、转码、字幕、音乐、Live TV，以及在外使用时的播放（两端都用免费账户） |
+| Plex for Android（手机） | 在 Pixel 6 上：播放、转码，以及[从你的提供商下载](direct-download.md)。在模拟器上：音乐和 Live TV |
+| Plexamp | 在 Android 模拟器上：浏览和播放音乐库，包括艺术家图片和播放列表 |
+| Plex for iOS | 在 iPad 上：播放和转码。Dolby Vision 存在应用 bug（见下文） |
 | Plex for Apple TV | 播放，包括库中的直播频道 |
 | Plex Desktop | Mac 版 Plex：播放和转码 |
 | Plezy | 在 Pixel 6 上：播放，以及从你的提供商下载 |
@@ -44,7 +46,7 @@ rex 不是 Plex 开发的，Plex 可能会对注册它的账号采取措施。�
 | 智能电视应用（Samsung、LG 等） | 尚未测试 |
 | Infuse | 尚未测试 |
 
-不在家时的使用，目前只测试过 Plex Web。
+离开家的时候，我只测试过 Plex Web。
 
 ### 能播放 4K、HDR 和杜比视界吗？ {#does-it-play-4k-hdr-and-dolby-vision}
 

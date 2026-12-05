@@ -4,8 +4,6 @@ Whisparr es Radarr para películas y escenas para adultos. Usa zurg como su clie
 
 Todo lo que aparece a continuación se probó el 2026-10-23 con Whisparr `3.6.5.1886` (la imagen `ghcr.io/hotio/whisparr:v3`), Prowlarr, zurg compilado desde la rama `main` de ese día y una cuenta de Real-Debrid. Se envió una película de 17 GB, se importó y se reprodujo desde el montaje.
 
-(Una traducción anterior fue rechazada: los fragmentos de código no coinciden. Mantén la estructura exactamente igual.)
-
 ## Antes de empezar {#before-you-start}
 
 Configura primero zurg para Radarr, con [Sonarr y Radarr para torrents](sonarr-radarr-torrents.md): una cuenta que acepte torrents, `__magic__` activado y el endpoint de qBittorrent activado. Whisparr reutiliza todo esto.

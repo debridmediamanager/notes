@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -930,94 +930,92 @@ make integration-test</code></pre>
 <p>Plex は新しいセクションを自動的にスキャンするため、作成が返される前に完了している場合があります。テストは最初の件数を報告します。ステップ 5 は、明示的な manage リクエストの後に zurg が正しいパスをキューに入れるかどうかを、独立して確認します。</p>
 <p>セクションは <code translate="no" v-pre>agent=tv.plex.agents.none</code> と <code translate="no" v-pre>Plex Video Files</code> スキャナーで作成されるため、Plex はオンラインのメタデータエージェントを参照せずにローカルでインデックスを作成します。終了時には、失敗時も含めて EXIT トラップから削除されます。ただし SIGKILL の場合は何も実行されないので、強制終了後は自分のセクションだけを確認して削除してください。既存のセクションは別のセッションに属している可能性があるため、ハーネスは触りません。既存のライブラリは決して変更されません。</p>
 <p>ステップ 5 では、次の完全なパスを待つのではなく、zurg に <code translate="no" v-pre>POST /manage/{hash}/scan</code> で副作用を実行するよう依頼します。ディレクトリ割り当てのトリガーは、トレントが検出された時点で一度だけ発火します。これはセクションが作成される前に必ず起きます。次の完全なパスを待つと、数千本のトレントを持つアカウントでは数十分かかります。テストされているマッピングは変わりません。zurg は、自分のライブラリパスを正しいセクションに自力で解決する必要があります。</p>
-<p>（以前の翻訳は却下されました：コードスパンが一致していませんでした。構造はそのまま保ってください。）</p>
 <h3 id="usenet-benchmark-regression">Usenet ベンチマークの回帰</h3>
 <div id="usenet-benchmark-regression-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/nzb_bench_integration.sh
 make nzb-bench-test</code></pre>
 </doc-codeblock></div>
-<p>ほかのテストでは、NNTP 経由で 1 バイトも読みません。記事の取得、yEnc のデコード、PAR2 の修復、アーカイブの読み取りのどれかを変えると、スループットが半分になったり、メモリが 2 倍になったり、記事が欠けている場所で無音を返すようになったりします。それでも他のテストは全部通ります。このテストでは、用意した 4 つのリリースを使い捨ての zurg 経由で読み、数値とバイト列の両方を確認します。</p>
-<p><strong>なぜ保存した数値ではなく A/B にするのか。</strong> ライブのニュースサーバーのスループットは、夕方の間に 10〜20% ぶれます。同じリリースを 6 回読んだだけでも、1 回のセッションで 34〜50 MB/s の幅が出ました。先週記録した数値に対して狭い許容幅を設けると、コードではなく回線の状態で失敗してしまいます。そこでこのテストは、同じホストで同じ時間帯に 2 つのバイナリを計測します。回ごとに実行順を入れ替えて、プロバイダー側のウォームアップが両方に均等に当たるようにし、それぞれの中央値を比べます。</p>
-<p>A はベースラインです。デフォルトでは、<code translate="no" v-pre>HEAD</code> から到達できる最新の <code translate="no" v-pre>*-nightly</code> タグを使います。<code translate="no" v-pre>git archive</code> で展開して一度ビルドし、その結果を作業ディレクトリにキャッシュします。次回以降の実行ではキャッシュを再利用します。B は候補で、このリポジトリで今ビルドした <code translate="no" v-pre>zurg</code> です。<strong>B が A より 5% を超えて悪い場合、その指標は失敗になります</strong>（<code translate="no" v-pre>BENCH_TOLERANCE</code>）。良くなっている場合は改善として報告します。片方だけに指標がある場合は、回帰ではなく <code translate="no" v-pre>n/a</code> として扱います。</p>
-<p>1 回の実行では、コールドオープン、最初のバイトまでの時間、64 MiB の読み取り、同じ 64 MiB のウォームな再読み取り、8 地点のスクラブ、256 MiB の読み取りを計測します。256 MiB の読み取りでは、ギガバイトあたりの CPU 秒数とピーク RSS も併せて記録します（Linux のみ。どちらも <code translate="no" v-pre>/proc</code> から取得します）。さらに、<code translate="no" v-pre>ffprobe</code> が読んだコンテナの再生時間も計測します。</p>
-<p>正しさの確認は候補のバイナリだけに対して行い、時間では判断しません。すべての読み取りで md5 を記録し、それが記録済みの定数と一致し、2 つのバイナリ間でも一致している必要があります。破損したリリースは、元のバイト列か無音のどちらかを返さなければなりません。それ以外は許されません。修復後は元のデータに戻っている必要があり、さらに再起動後も正しいままであることを確認します。</p>
-<p>テストコーパスは <code translate="no" v-pre>integration/nzbbench/corpus/</code> にチェックインされています。6 つの NZB があり、それぞれ 6 つの問いに対応しています。</p>
-<retype-table copy-text="| NZB | 中身 | 役割 |
-|-----|------|------|
-| `ToyStory5.nzb` | 6.61 GB の WEB-DL、4 MiB の記事 1,576 本 | すべてのスループットとレイテンシの数値、および ffprobe の検証 |
-| `ToyStory5Damaged.nzb` | 同じリリースで、記事 21 の message-id を壊してあり、どのサーバーでも `430` が返る | 穴の部分は元のバイト列か無音で読めなければなりません。それ以外は正しさのバグです。その後 PAR2 で修復でき、修復結果は再起動後も残っている必要があります |
-| `Obfuscated.nzb` | 同じ映画を、`&lt;hex&gt; [n/7] yEnc` という形式の 7 ファイルとして投稿したもの。本当の名前は PAR2 のインデックスからしか分からない | 名前の処理を確認します。正しい `.mkv` 名で、正しいサイズで一覧に出る必要があり、`.par2` は見えてはいけません |
-| `FatherBrown.nzb` | 1 話分を入れた 11 ボリュームの RAR、`Sample/` ディレクトリ、nfo | アーカイブリーダーの確認です。フォルダ構造が残っている必要があります。アーカイブ内の読み取りには専用のスループット値（`rar_read_MBps`、1 回のリードを毎回実行）があります |
-| `WrongTurn3.nzb.gz` | 無圧縮 (stored) の 7z を 1 GiB のボリューム 54 本に分けたもの（最後の 1 本は短い）と PAR2 ファイル 7 本を含む、58 GB の UHD BluRay の一式。NZB が平文で 7 MB あるので gzip 圧縮してあります | 分割 7z のリーダーの確認です。ボリュームを結合し、最後のボリュームの末尾にあるヘッダーを読んでから、何かを一覧表示する必要があります。計測するのはその一覧表示の時間です（`sevenzip_list_s`、クリアしたレイアウトから毎回 1 回）。その後、57.6 GB の本編ストリームで、8 GiB の位置から 16 MiB を読み、記録済みの md5 と一致する必要があります。これはタイミングではなく正しさの確認です。このリリースではスループットの数値は出しません。このプロバイダーでは、どのボリュームも記事の約 5 分の 1 が欠けているため、時間を計ると穴の検出を計ることになってしまうからです |
-| `NestedRar.nzb` | 2 枚組の XviD リポスト。外側に RAR5 のボリュームセットが 1 つあり、そのメンバーはさらに 2 つの RAR セットのボリュームです。内側のセットは `CD1/` と `CD2/` にあります。加えて `Sample/` のクリップと nfo もあります | ネストしたアーカイブのリーダーの確認です。内側の 2 つのセットの両方を開く必要があります。フラットなテストでは、比較可能な 2 つのセットは拒否されます。セットをまとめているのは投稿者のディレクトリ構成です。両方の映画が正しいサイズで一覧に出る必要があり、それぞれに専用のスループット値（`nested_read_MBps`、毎回 1 回のリード）があります |">
+<p>スイートの他のテストは、NNTP上で1バイトも読みません。記事フェッチャー、yEncデコーダー、PAR2修復、アーカイブリーダーのどれかを変えると、スループットが半分になったり、メモリが2倍になったり、記事が消えた場所で無音を配信し始めたりする可能性がありますが、他のテストはすべて通ってしまいます。このテストは、使い捨てのzurgを通じて4つのステージ済みリリースを読み、数値とバイト列の両方を検証します。</p>
+<p><strong>なぜ保存済みの数値ではなくA/Bなのか。</strong> ライブのニュースサーバーのスループットは、夜の間に10〜20%ずれます。同じリリースを1回のセッションで6回読んだところ、34〜50 MB/sの幅がありました。そのため、先週記録した数値に対して狭い許容幅を設けると、コードではなく天候のせいで失敗してしまいます。そこでこのテストでは、同じホスト上の同じ時間帯に2つのバイナリを計測し、repごとに実行順を入れ替えて、プロバイダー側のウォームアップが両方に均等にかかるようにし、両者の中央値を比較します。</p>
+<p>Aはベースラインです。既定では、<code translate="no" v-pre>HEAD</code>から到達できる最新の<code translate="no" v-pre>*-nightly</code>タグを<code translate="no" v-pre>git archive</code>で展開して一度ビルドし、その後は作業ディレクトリにキャッシュして、次回以降の実行で再利用します。Bは候補で、このリポジトリがたった今ビルドした<code translate="no" v-pre>zurg</code>です。<strong>B が A より5%を超えて悪い場合、その指標は失敗になります</strong>（<code translate="no" v-pre>BENCH_TOLERANCE</code>）。良くなった場合は改善として報告され、片方にしかない指標は回帰ではなく<code translate="no" v-pre>n/a</code>になります。repごとに、コールドオープン、最初のバイトまでの時間、64 MiBの読み取り、同じ64 MiBをウォーム状態で再読み込みしたもの、8点のscrub、256 MiBの読み取り（そのCPU秒/GBとピークRSSを併記、Linuxのみ。どちらも<code translate="no" v-pre>/proc</code>から取得）、そして<code translate="no" v-pre>ffprobe</code>によるコンテナの再生時間の読み取りを計測します。</p>
+<p>正しさは候補だけについて検証し、時計では判定しません。すべての読み取りはmd5を記録し、その値は記録済みの定数と一致し、両方のバイナリ間でも一致している必要があります。壊れたリリースは元のバイト列か無音のどちらかを返さなければならず、それ以外は許されません。そして修復後は元のデータに戻り、再起動後も正しいままでなければなりません。</p>
+<p>テスト用のコーパスは<code translate="no" v-pre>integration/nzbbench/corpus/</code>にチェックインされており、6つの問いに対応する6つのNZBがあります:</p>
+<retype-table copy-text="| NZB | 内容 | 用途 |
+|-----|------------|----------------|
+| `ToyStory5.nzb` | 6.61 GBのWEB-DL、4 MiBの記事1,576本 | すべてのスループットとレイテンシの数値、およびffprobeの検証 |
+| `ToyStory5Damaged.nzb` | 同じリリースで、記事21のmessage-idを壊したもの。どのサーバーでも`430`が返ります | 欠損部分は元のバイト列か無音として読まれなければなりません。それ以外は正しさのバグです。その後PAR2で修復し、修復結果は再起動後も残っていなければなりません |
+| `Obfuscated.nzb` | 同じ映画を`&lt;hex&gt; [n/7] yEnc`という名前の7つのファイルとして投稿したもので、本当の名前はPAR2のインデックスからしか復元できません | 命名の検証：正しいサイズで本来の`.mkv`名で一覧に出なければならず、`.par2`は見えてはいけません |
+| `FatherBrown.nzb` | 1つのエピソード、`Sample/`ディレクトリ、nfoを含む11ボリュームのRAR | アーカイブリーダー：フォルダ構造が維持されなければならず、アーカイブ内の読み取りには独自のスループット数値があります（`rar_read_MBps`、repごとに1回読み取り） |
+| `WrongTurn3.nzb.gz` | 1 GiBのボリューム54個に分割された58 GBの無圧縮7z（最後のボリュームは短い）と7つのPAR2ファイル、UHD BluRayのフルツリー。NZBは無圧縮で7 MBあるため、gzip圧縮されています | 分割7zリーダー：ボリュームは結合され、最後のボリュームの末尾にあるヘッダーが読み込まれてから、何かが一覧表示されなければなりません。そして、その一覧表示の時間を計測します（`sevenzip_list_s`、クリアしたレイアウトからrepごとに1回）。その後、57.6 GBの本編ストリームは、8 GiBの位置で16 MiBを返し、記録済みのmd5と一致しなければなりません。これは時間ではなく正しさの検査です。スループットの数値はありません。このリリースのすべてのボリュームは、このプロバイダーでは記事の約5分の1が欠けているため、時間を計測する読み取りでは欠損の探索を計測してしまうことになります |
+| `NestedRar.nzb` | 2枚組のXviDリポスト：外側のRAR5ボリュームセット1つの中身が、さらに2つのRARセットのボリュームになっており、`CD1/`と`CD2/`に入っています。さらに`Sample/`のクリップとnfoも含みます | ネストされたアーカイブリーダー：内側の2つのセットをどちらも開かなければなりません。フラットなテストでは、同程度の2つのセットは拒否されてしまうため、セットをまとめているのは投稿者のディレクトリです。両方の映画が正しいサイズで一覧に出て、それぞれに独自のスループット数値があります（`nested_read_MBps`、repごとに1回読み取り） |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>NZB</th>
-<th>中身</th>
-<th>役割</th>
+<th>内容</th>
+<th>用途</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>ToyStory5.nzb</code></td>
-<td>6.61 GB の WEB-DL、4 MiB の記事 1,576 本</td>
-<td>すべてのスループットとレイテンシの数値、および ffprobe の検証</td>
+<td>6.61 GBのWEB-DL、4 MiBの記事1,576本</td>
+<td>すべてのスループットとレイテンシの数値、およびffprobeの検証</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>ToyStory5Damaged.nzb</code></td>
-<td>同じリリースで、記事 21 の message-id を壊してあり、どのサーバーでも <code translate="no" v-pre>430</code> が返る</td>
-<td>穴の部分は元のバイト列か無音で読めなければなりません。それ以外は正しさのバグです。その後 PAR2 で修復でき、修復結果は再起動後も残っている必要があります</td>
+<td>同じリリースで、記事21のmessage-idを壊したもの。どのサーバーでも<code translate="no" v-pre>430</code>が返ります</td>
+<td>欠損部分は元のバイト列か無音として読まれなければなりません。それ以外は正しさのバグです。その後PAR2で修復し、修復結果は再起動後も残っていなければなりません</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Obfuscated.nzb</code></td>
-<td>同じ映画を、<code translate="no" v-pre>&lt;hex&gt; [n/7] yEnc</code> という形式の 7 ファイルとして投稿したもの。本当の名前は PAR2 のインデックスからしか分からない</td>
-<td>名前の処理を確認します。正しい <code translate="no" v-pre>.mkv</code> 名で、正しいサイズで一覧に出る必要があり、<code translate="no" v-pre>.par2</code> は見えてはいけません</td>
+<td>同じ映画を<code translate="no" v-pre>&lt;hex&gt; [n/7] yEnc</code>という名前の7つのファイルとして投稿したもので、本当の名前はPAR2のインデックスからしか復元できません</td>
+<td>命名の検証：正しいサイズで本来の<code translate="no" v-pre>.mkv</code>名で一覧に出なければならず、<code translate="no" v-pre>.par2</code>は見えてはいけません</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>FatherBrown.nzb</code></td>
-<td>1 話分を入れた 11 ボリュームの RAR、<code translate="no" v-pre>Sample/</code> ディレクトリ、nfo</td>
-<td>アーカイブリーダーの確認です。フォルダ構造が残っている必要があります。アーカイブ内の読み取りには専用のスループット値（<code translate="no" v-pre>rar_read_MBps</code>、1 回のリードを毎回実行）があります</td>
+<td>1つのエピソード、<code translate="no" v-pre>Sample/</code>ディレクトリ、nfoを含む11ボリュームのRAR</td>
+<td>アーカイブリーダー：フォルダ構造が維持されなければならず、アーカイブ内の読み取りには独自のスループット数値があります（<code translate="no" v-pre>rar_read_MBps</code>、repごとに1回読み取り）</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>WrongTurn3.nzb.gz</code></td>
-<td>無圧縮 (stored) の 7z を 1 GiB のボリューム 54 本に分けたもの（最後の 1 本は短い）と PAR2 ファイル 7 本を含む、58 GB の UHD BluRay の一式。NZB が平文で 7 MB あるので gzip 圧縮してあります</td>
-<td>分割 7z のリーダーの確認です。ボリュームを結合し、最後のボリュームの末尾にあるヘッダーを読んでから、何かを一覧表示する必要があります。計測するのはその一覧表示の時間です（<code translate="no" v-pre>sevenzip_list_s</code>、クリアしたレイアウトから毎回 1 回）。その後、57.6 GB の本編ストリームで、8 GiB の位置から 16 MiB を読み、記録済みの md5 と一致する必要があります。これはタイミングではなく正しさの確認です。このリリースではスループットの数値は出しません。このプロバイダーでは、どのボリュームも記事の約 5 分の 1 が欠けているため、時間を計ると穴の検出を計ることになってしまうからです</td>
+<td>1 GiBのボリューム54個に分割された58 GBの無圧縮7z（最後のボリュームは短い）と7つのPAR2ファイル、UHD BluRayのフルツリー。NZBは無圧縮で7 MBあるため、gzip圧縮されています</td>
+<td>分割7zリーダー：ボリュームは結合され、最後のボリュームの末尾にあるヘッダーが読み込まれてから、何かが一覧表示されなければなりません。そして、その一覧表示の時間を計測します（<code translate="no" v-pre>sevenzip_list_s</code>、クリアしたレイアウトからrepごとに1回）。その後、57.6 GBの本編ストリームは、8 GiBの位置で16 MiBを返し、記録済みのmd5と一致しなければなりません。これは時間ではなく正しさの検査です。スループットの数値はありません。このリリースのすべてのボリュームは、このプロバイダーでは記事の約5分の1が欠けているため、時間を計測する読み取りでは欠損の探索を計測してしまうことになります</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>NestedRar.nzb</code></td>
-<td>2 枚組の XviD リポスト。外側に RAR5 のボリュームセットが 1 つあり、そのメンバーはさらに 2 つの RAR セットのボリュームです。内側のセットは <code translate="no" v-pre>CD1/</code> と <code translate="no" v-pre>CD2/</code> にあります。加えて <code translate="no" v-pre>Sample/</code> のクリップと nfo もあります</td>
-<td>ネストしたアーカイブのリーダーの確認です。内側の 2 つのセットの両方を開く必要があります。フラットなテストでは、比較可能な 2 つのセットは拒否されます。セットをまとめているのは投稿者のディレクトリ構成です。両方の映画が正しいサイズで一覧に出る必要があり、それぞれに専用のスループット値（<code translate="no" v-pre>nested_read_MBps</code>、毎回 1 回のリード）があります</td>
+<td>2枚組のXviDリポスト：外側のRAR5ボリュームセット1つの中身が、さらに2つのRARセットのボリュームになっており、<code translate="no" v-pre>CD1/</code>と<code translate="no" v-pre>CD2/</code>に入っています。さらに<code translate="no" v-pre>Sample/</code>のクリップとnfoも含みます</td>
+<td>ネストされたアーカイブリーダー：内側の2つのセットをどちらも開かなければなりません。フラットなテストでは、同程度の2つのセットは拒否されてしまうため、セットをまとめているのは投稿者のディレクトリです。両方の映画が正しいサイズで一覧に出て、それぞれに独自のスループット数値があります（<code translate="no" v-pre>nested_read_MBps</code>、repごとに1回読み取り）</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><strong>アカウントは 1 つ、インスタンスも 1 つ。</strong> 同じニュースアカウントで 2 つ目の zurg を動かすと、1 つ目と接続の上限を奪い合います。その場合、サーバーは<em>古い方</em>の接続を拒否します。<code translate="no" v-pre>fun</code> では、本番の <code translate="no" v-pre>zurg-usenet</code> がアカウントのプランで許される接続をすべて保持しているので、ベンチマークは 10 接続（<code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code>）で動きます。<code translate="no" v-pre>Too many connections</code> の拒否が出た場合は、<strong>失敗ではなくスキップ</strong>として報告します。サーバーに接続できない場合や <code translate="no" v-pre>AUTHINFO</code> が拒否された場合も同じです。環境がこの問いに答えられなかったことになるので、テストはビルドのせいにせず、そのことを伝えます。</p>
-<p>デフォルトの 4 回でおよそ 15〜20 分かかります。ベースラインを初めてビルドする場合は、それに加えて数分かかります。</p>
-<retype-table copy-text="| 変数 | デフォルト | 説明 |
+<p><strong>アカウント1つ、インスタンス1つ。</strong> ニュースのアカウントで2つ目のzurgを動かすと、1つ目と接続数の枠を奪い合うことになり、サーバーは<em>古いほう</em>の接続を拒否します。<code translate="no" v-pre>fun</code>では、本番の<code translate="no" v-pre>zurg-usenet</code>がアカウントのプランで許される接続をすべて保持しているため、ベンチマークは10（<code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code>）で実行され、<code translate="no" v-pre>Too many connections</code>の拒否は<strong>失敗ではなくスキップとして報告されます</strong>。到達できないサーバーや拒否された<code translate="no" v-pre>AUTHINFO</code>も同じ扱いです。環境が質問に答えられなかったので、ビルドのせいにせず、そのことをテストが伝えます。</p>
+<p>既定の4 repで約15〜20分です。加えて、ベースラインを初めてビルドする際に数分の一度きりの時間がかかります。</p>
+<retype-table copy-text="| 変数 | 既定値 | 説明 |
 |----------|---------|-------------|
-| `PORT` | `12358` | ベンチマーク用 zurg インスタンスのポート（一度に 1 つ） |
-| `WORK_DIR` | `$TMPDIR/zurg-nzb-bench` | 生成された設定、両方のバイナリの実行ディレクトリとログ、`report.json`、キャッシュされたベースラインのバイナリを保存します。実行間で保持されます。永続化された `data/` があるおかげで、後続の回は冷えた学習ではなく再起動を計測できます |
-| `BENCH_ENV_FILE` | `~/.config/zurg/bench-account.env` | アカウントファイル。存在する場合に読み込まれます。`BENCH_NNTP_*` 変数を `KEY=value` の行で書きます。**ベンチマーク専用のアカウントを渡すための推奨方法**で、認証情報をリポジトリやシェルの履歴に残さないためのものです |
-| `CONFIG_PATH` | `config.yml` | 環境変数もアカウントファイルも指定していない場合に、ニュースアカウントを借りる設定ファイル。最初の `type: nzb` プロバイダーの `nntp:` ブロックを使います。そのアカウントにここからの接続がすでに開いている場合は、借用を拒否します。詳しくは下を参照してください |
-| `BENCH_NNTP_HOST` / `_PORT` / `_TLS` / `_USER` / `_PASS` | *（まず `BENCH_ENV_FILE`、次に `CONFIG_PATH` から）* | ニュースアカウント。エクスポートされた値はアカウントファイルより優先されます。どこにも値がなければスキップします |
-| `BENCH_NNTP_CONNECTIONS` | `10` | ベンチマークが開く接続数。上限です。それより少ない接続数で設定されたアカウントは、その数をそのまま使います |
-| `BENCH_ALLOW_SHARED_ACCOUNT` | *（未設定）* | `1` にすると、すでに接続が開いている借用アカウントでベンチマークします。アカウントに余裕があると確認できた場合だけ使ってください |
-| `BASELINE_REF` | `HEAD` から到達できる最新の `*-nightly` | 比較対象。ベストエフォートで `git fetch --tags` を実行したあとに解決されます |
-| `BASELINE_BIN` | *（`BASELINE_REF` からビルド）* | 事前にビルド済みのベースラインを、そのまま使います。ここではもうビルドできないものと比較する方法です |
-| `BENCH_REPS` | `4` | バイナリごとの回数。中央値はこの回数から求めます |
-| `BENCH_TOLERANCE` | `0.05` | B がどこまで悪くなっても回帰とみなさないかの許容値 |
-| `BENCH_SKIP` | *（なし）* | 除外するフェーズのカンマ区切りリスト: `repair`, `obfuscated`, `rar`, `ffprobe`。`PATH` にも `bin/` にも ffprobe がない場合は、自動的に `ffprobe` が追加されます |
-| `REPORT_JSON` | `$WORK_DIR/report.json` | レポートの出力先 |
-| `STREAM_LOGS` | `true` | 候補の `zurg.log` を stderr に流します。ツール自身の進捗表示は、この設定に関係なく出力されます |">
+| `PORT` | `12358` | ベンチマーク用zurgインスタンスのポート（一度に1つ） |
+| `WORK_DIR` | `$TMPDIR/zurg-nzb-bench` | 生成された設定、両バイナリの実行ディレクトリとログ、`report.json`、キャッシュされたベースラインのバイナリを格納します。実行をまたいで保持されます。永続化された`data/`があるおかげで、後続のrepはコールドな学習ではなく再起動を計測できます |
+| `BENCH_ENV_FILE` | `~/.config/zurg/bench-account.env` | アカウントファイル。存在する場合に読み込まれます。`BENCH_NNTP_*`変数の`KEY=value`行を書きます。**ベンチマーク専用のアカウントを与える公式な方法**で、認証情報をリポジトリやシェル履歴に残さないためのものです |
+| `CONFIG_PATH` | `config.yml` | 環境変数もアカウントファイルも指定していない場合に、ニュースアカウントを借りる設定ファイル：最初の`type: nzb`プロバイダーの`nntp:`ブロックです。そのアカウントにここで既に接続が開いている場合、借用は拒否されます。下記を参照 |
+| `BENCH_NNTP_HOST` / `_PORT` / `_TLS` / `_USER` / `_PASS` | *(`BENCH_ENV_FILE`、次に`CONFIG_PATH`から)* | ニュースアカウント。エクスポートされた値はアカウントファイルより優先されます。どこにも見つからない場合 → スキップ |
+| `BENCH_NNTP_CONNECTIONS` | `10` | ベンチマークが開く接続数。上限です。より少ない数で設定されたアカウントは、その数を維持します |
+| `BENCH_ALLOW_SHARED_ACCOUNT` | *(未設定)* | `1`にすると、既に接続が開いている借用アカウントでベンチマークを実行します。アカウントに余裕があると確認できた場合にのみ使ってください |
+| `BASELINE_REF` | `HEAD`から到達できる最新の`*-nightly` | 比較対象です。ベストエフォートの`git fetch --tags`の後に解決されます |
+| `BASELINE_BIN` | *(`BASELINE_REF`からビルド)* | ビルド済みのベースラインで、そのまま使われます。もうここではビルドできないものと比較する方法です |
+| `BENCH_REPS` | `4` | バイナリごとのrep数。中央値はこれらから求められます |
+| `BENCH_TOLERANCE` | `0.05` | Bがどこまで悪化してよいか。これを超えると回帰になります |
+| `BENCH_SKIP` | *(なし)* | 除外するフェーズのカンマ区切りリスト：`repair`, `obfuscated`, `rar`, `ffprobe`。`PATH`にも`bin/`にもffprobeがない場合、`ffprobe`は自動的に追加されます |
+| `REPORT_JSON` | `$WORK_DIR/report.json` | レポートの保存先 |
+| `STREAM_LOGS` | `true` | 候補の`zurg.log`を標準エラーに流します。ツール自身の進捗はどちらの場合も表示されます |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>変数</th>
-<th>デフォルト</th>
+<th>既定値</th>
 <th>説明</th>
 </tr>
 </thead>
@@ -1025,78 +1023,78 @@ make nzb-bench-test</code></pre>
 <tr>
 <td><code translate="no" v-pre>PORT</code></td>
 <td><code translate="no" v-pre>12358</code></td>
-<td>ベンチマーク用 zurg インスタンスのポート（一度に 1 つ）</td>
+<td>ベンチマーク用zurgインスタンスのポート（一度に1つ）</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>WORK_DIR</code></td>
 <td><code translate="no" v-pre>$TMPDIR/zurg-nzb-bench</code></td>
-<td>生成された設定、両方のバイナリの実行ディレクトリとログ、<code translate="no" v-pre>report.json</code>、キャッシュされたベースラインのバイナリを保存します。実行間で保持されます。永続化された <code translate="no" v-pre>data/</code> があるおかげで、後続の回は冷えた学習ではなく再起動を計測できます</td>
+<td>生成された設定、両バイナリの実行ディレクトリとログ、<code translate="no" v-pre>report.json</code>、キャッシュされたベースラインのバイナリを格納します。実行をまたいで保持されます。永続化された<code translate="no" v-pre>data/</code>があるおかげで、後続のrepはコールドな学習ではなく再起動を計測できます</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_ENV_FILE</code></td>
 <td><code translate="no" v-pre>~/.config/zurg/bench-account.env</code></td>
-<td>アカウントファイル。存在する場合に読み込まれます。<code translate="no" v-pre>BENCH_NNTP_*</code> 変数を <code translate="no" v-pre>KEY=value</code> の行で書きます。<strong>ベンチマーク専用のアカウントを渡すための推奨方法</strong>で、認証情報をリポジトリやシェルの履歴に残さないためのものです</td>
+<td>アカウントファイル。存在する場合に読み込まれます。<code translate="no" v-pre>BENCH_NNTP_*</code>変数の<code translate="no" v-pre>KEY=value</code>行を書きます。<strong>ベンチマーク専用のアカウントを与える公式な方法</strong>で、認証情報をリポジトリやシェル履歴に残さないためのものです</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>CONFIG_PATH</code></td>
 <td><code translate="no" v-pre>config.yml</code></td>
-<td>環境変数もアカウントファイルも指定していない場合に、ニュースアカウントを借りる設定ファイル。最初の <code translate="no" v-pre>type: nzb</code> プロバイダーの <code translate="no" v-pre>nntp:</code> ブロックを使います。そのアカウントにここからの接続がすでに開いている場合は、借用を拒否します。詳しくは下を参照してください</td>
+<td>環境変数もアカウントファイルも指定していない場合に、ニュースアカウントを借りる設定ファイル：最初の<code translate="no" v-pre>type: nzb</code>プロバイダーの<code translate="no" v-pre>nntp:</code>ブロックです。そのアカウントにここで既に接続が開いている場合、借用は拒否されます。下記を参照</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_NNTP_HOST</code> / <code translate="no" v-pre>_PORT</code> / <code translate="no" v-pre>_TLS</code> / <code translate="no" v-pre>_USER</code> / <code translate="no" v-pre>_PASS</code></td>
-<td><em>（まず <code translate="no" v-pre>BENCH_ENV_FILE</code>、次に <code translate="no" v-pre>CONFIG_PATH</code> から）</em></td>
-<td>ニュースアカウント。エクスポートされた値はアカウントファイルより優先されます。どこにも値がなければスキップします</td>
+<td><em>(<code translate="no" v-pre>BENCH_ENV_FILE</code>、次に<code translate="no" v-pre>CONFIG_PATH</code>から)</em></td>
+<td>ニュースアカウント。エクスポートされた値はアカウントファイルより優先されます。どこにも見つからない場合 → スキップ</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code></td>
 <td><code translate="no" v-pre>10</code></td>
-<td>ベンチマークが開く接続数。上限です。それより少ない接続数で設定されたアカウントは、その数をそのまま使います</td>
+<td>ベンチマークが開く接続数。上限です。より少ない数で設定されたアカウントは、その数を維持します</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_ALLOW_SHARED_ACCOUNT</code></td>
-<td><em>（未設定）</em></td>
-<td><code translate="no" v-pre>1</code> にすると、すでに接続が開いている借用アカウントでベンチマークします。アカウントに余裕があると確認できた場合だけ使ってください</td>
+<td><em>(未設定)</em></td>
+<td><code translate="no" v-pre>1</code>にすると、既に接続が開いている借用アカウントでベンチマークを実行します。アカウントに余裕があると確認できた場合にのみ使ってください</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BASELINE_REF</code></td>
-<td><code translate="no" v-pre>HEAD</code> から到達できる最新の <code translate="no" v-pre>*-nightly</code></td>
-<td>比較対象。ベストエフォートで <code translate="no" v-pre>git fetch --tags</code> を実行したあとに解決されます</td>
+<td><code translate="no" v-pre>HEAD</code>から到達できる最新の<code translate="no" v-pre>*-nightly</code></td>
+<td>比較対象です。ベストエフォートの<code translate="no" v-pre>git fetch --tags</code>の後に解決されます</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BASELINE_BIN</code></td>
-<td><em>（<code translate="no" v-pre>BASELINE_REF</code> からビルド）</em></td>
-<td>事前にビルド済みのベースラインを、そのまま使います。ここではもうビルドできないものと比較する方法です</td>
+<td><em>(<code translate="no" v-pre>BASELINE_REF</code>からビルド)</em></td>
+<td>ビルド済みのベースラインで、そのまま使われます。もうここではビルドできないものと比較する方法です</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_REPS</code></td>
 <td><code translate="no" v-pre>4</code></td>
-<td>バイナリごとの回数。中央値はこの回数から求めます</td>
+<td>バイナリごとのrep数。中央値はこれらから求められます</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_TOLERANCE</code></td>
 <td><code translate="no" v-pre>0.05</code></td>
-<td>B がどこまで悪くなっても回帰とみなさないかの許容値</td>
+<td>Bがどこまで悪化してよいか。これを超えると回帰になります</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_SKIP</code></td>
-<td><em>（なし）</em></td>
-<td>除外するフェーズのカンマ区切りリスト: <code translate="no" v-pre>repair</code>, <code translate="no" v-pre>obfuscated</code>, <code translate="no" v-pre>rar</code>, <code translate="no" v-pre>ffprobe</code>。<code translate="no" v-pre>PATH</code> にも <code translate="no" v-pre>bin/</code> にも ffprobe がない場合は、自動的に <code translate="no" v-pre>ffprobe</code> が追加されます</td>
+<td><em>(なし)</em></td>
+<td>除外するフェーズのカンマ区切りリスト：<code translate="no" v-pre>repair</code>, <code translate="no" v-pre>obfuscated</code>, <code translate="no" v-pre>rar</code>, <code translate="no" v-pre>ffprobe</code>。<code translate="no" v-pre>PATH</code>にも<code translate="no" v-pre>bin/</code>にもffprobeがない場合、<code translate="no" v-pre>ffprobe</code>は自動的に追加されます</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>REPORT_JSON</code></td>
 <td><code translate="no" v-pre>$WORK_DIR/report.json</code></td>
-<td>レポートの出力先</td>
+<td>レポートの保存先</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>STREAM_LOGS</code></td>
 <td><code translate="no" v-pre>true</code></td>
-<td>候補の <code translate="no" v-pre>zurg.log</code> を stderr に流します。ツール自身の進捗表示は、この設定に関係なく出力されます</td>
+<td>候補の<code translate="no" v-pre>zurg.log</code>を標準エラーに流します。ツール自身の進捗はどちらの場合も表示されます</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>report.json</code> には、両方のバイナリについての回ごとの全データ、中央値、指標ごとの判定、両方のバイナリの <code translate="no" v-pre>version</code> 出力、ホストと OS が入ります。そのため、どの数値も、それを生み出したコードと照らし合わせて読めます。何も比較せずに数値だけを記録したい場合は、単一の <code translate="no" v-pre>--bin</code> を指定してツールを直接呼び出してください。計測して JSON を書き出し、終了コード 0 で終わります。</p>
+<p><code translate="no" v-pre>report.json</code>には、両方のバイナリについてrepごとの全行、中央値、指標ごとの判定、両方のバイナリの<code translate="no" v-pre>version</code>出力、そしてホストとOSが入っています。そのため、その中の数値は、それを生成したコードと照らし合わせて読めます。比較せずに数値だけを記録したい場合は、単一の<code translate="no" v-pre>--bin</code>を指定してツールを直接呼び出してください。計測してJSONを書き出し、終了コード0で終わります:</p>
 <div id="usenet-benchmark-regression-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cd integration/nzbbench &amp;&amp; go build -o /tmp/nzbbench . &amp;&amp; cd -
 /tmp/nzbbench --config /path/to/a-config-with-an-nzb-provider.yml --port 12358 \
@@ -1116,8 +1114,8 @@ make nzb-bench-test</code></pre>
 <li>Usenet ベンチマーク用: ニュースサーバーのアカウントと、Go、<code translate="no" v-pre>git</code>、<code translate="no" v-pre>tar</code>、<code translate="no" v-pre>make</code>。ベースラインは nightly タグの <code translate="no" v-pre>git archive</code> から作られます。</li>
 </ul>
 <h3 id="give-the-benchmark-its-own-news-account">ベンチマーク用に専用のニュースアカウントを用意する</h3>
-<p>接続の上限は<strong>アカウント</strong>に紐づくもので、プロセスごとではありません。ベンチマークを本番インスタンスがすでに使っているアカウントに向けると、両方が同じプランの枠を一緒に使うことになります。そうなると、サーバーは<em>古い</em>接続の持ち主を拒否します。それは、原因となったベンチマークのことを何も知らない本番環境です。</p>
-<p>そのため、ベンチマークは <code translate="no" v-pre>CONFIG_PATH</code> からはフォールバックとしてのみ借ります。また、<strong>このホストですでに接続が開いているアカウントは借りないようになっています</strong>。専用のアカウントを <code translate="no" v-pre>~/.config/zurg/bench-account.env</code> に設定してください:</p>
+<p>接続の上限はプロセスではなく<strong>アカウント</strong>に紐づきます。本番インスタンスがすでに使っているアカウントをベンチマークに向けると、両方が合わせてプランの上限を超えてしまいます。そうなるとサーバーは<em>古い</em>接続を持っている側、つまり本番の方を拒否します。本番側はそれを引き起こしたベンチマークのことを何も知りません。</p>
+<p>そのため、ベンチマークが<code translate="no" v-pre>CONFIG_PATH</code>から借りるのは予備としての場合だけです。また、<strong>このホストですでに接続が開いているアカウントは借りることを拒否します</strong>。専用のアカウントを<code translate="no" v-pre>~/.config/zurg/bench-account.env</code>に用意してください:</p>
 <div id="give-the-benchmark-its-own-news-account-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">BENCH_NNTP_HOST=news.example.net
 BENCH_NNTP_PORT=563
@@ -1126,8 +1124,7 @@ BENCH_NNTP_USER=...
 BENCH_NNTP_PASS=...
 BENCH_NNTP_CONNECTIONS=25</code></pre>
 </doc-codeblock></div>
-<p>どこにも使われていない余裕のあるアカウントを選んでください。測定された上限が、どのインスタンスの設定値よりもはるかに高いサーバーであれば、ベンチマークが読み取り側の処理を圧迫することはありません。</p>
-<p>コマンドラインで export した値は、ファイルの設定より優先されます。空きがあることを確認済みであれば、<code translate="no" v-pre>BENCH_ALLOW_SHARED_ACCOUNT=1</code> を設定して拒否を無効にできます。</p>
+<p>どのインスタンスも依存していない余裕のあるアカウントを選んでください。測定された上限が、どのインスタンスの設定値よりも十分に高いサーバーであれば、ベンチマークが読み取り側の接続を枯渇させることはありません。コマンドラインでexportした値はファイルより優先されます。また、空きがあることを確認済みであれば、<code translate="no" v-pre>BENCH_ALLOW_SHARED_ACCOUNT=1</code>を設定すると拒否を上書きできます。</p>
 <h3 id="not-in-the-suite">スイートには含まれていない</h3>
 <p><code translate="no" v-pre>rename_integration.sh</code>、<code translate="no" v-pre>tag_stats_integration.sh</code>、<code translate="no" v-pre>test_repair_verification.sh</code> は <code translate="no" v-pre>make integration-test</code> では実行されません。今もそれぞれ <code translate="no" v-pre>lib.sh</code> 導入前のヘルパーのコピーを持っています。これらを <code translate="no" v-pre>lib.sh</code> を使うように移植し、組み込む前にポート番号が衝突しないように割り当ててください。</p>
 

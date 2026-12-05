@@ -292,21 +292,23 @@ INFO    FEED zurg upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 ### لماذا يضع DMM الملفات هنا {#why-dmm-places-the-files}
 
-| الإصدار | الاسم في الملف | المكان الحقيقي |
-|---|---|---|
-| `[Erai-raws] Hibike Euphonium 3 - 01` | موسم 1، حلقة 1 | Sound! Euphonium، موسم 3، حلقة 1 |
-| `[HorribleSubs] One Piece - 486` | حلقة 486 | موسم 13، حلقة 486 |
-| `Firefly.S01E02.The.Train.Job` (ترتيب DVD) | حلقة 2 | حلقة 1، "The Train Job" |
+غالباً ما تُرقّم أسماء الملفات الحلقات بشكل مختلف عن قوائم الحلقات التي تعرضها تطبيقات Plex. يعرف DMM المكان الحقيقي لكل ملف:
 
-الملف الذي لا يستطيع zurg وضعه في مكانه يبقى غير مطابق: فيلم يحمل عنوان ملفه، أو حلقة في مسلسل يحمل اسم الإصدار، مرقّمة حسب ترتيب الملفات. مع مفتاح DMM يسأل zurg DMM عنه مرة أخرى بعد يوم. ويمكنك أن تصلحه بنفسك باستخدام **Fix Match** في تطبيق Plex، وأنت مسجّل الدخول بالحساب الجديد الذي يملك rex (يرفض rex هذا الملف للحسابات التي شارك معها المكتبة). العنوان الذي صححته بـ **Fix Match** يبقى كما حددته.
+| الإصدار | المسمّى | مكانه الحقيقي |
+|---|---|---|
+| `[Erai-raws] Hibike Euphonium 3 - 01` | الموسم 1، الحلقة 1 | Sound! Euphonium الموسم 3، الحلقة 1 |
+| `[HorribleSubs] One Piece - 486` | الحلقة 486 | الموسم 13، الحلقة 486 |
+| `Firefly.S01E02.The.Train.Job` (ترتيب DVD) | الحلقة 2 | الحلقة 1، "The Train Job" |
+
+الملف الذي لا يستطيع zurg تحديد مكانه يبقى بدون مطابقة: فيلم يحمل عنوان ملفه، أو حلقة في مسلسل سُمّي باسم الإصدار، ومرقّمة حسب ترتيب الملفات. إذا كان لديك مفتاح DMM، يسأل zurg DMM عنه مرة أخرى بعد يوم. ويمكنك إصلاحه بنفسك باستخدام **Fix Match** في تطبيق Plex، وأنت مسجّل الدخول بالحساب الجديد الذي يملك rex (يرفض rex عرضه على الحسابات التي يُشارك معها). العنوان الذي صححته بـ Fix Match يبقى كما حددته.
 
 ![قائمة ⋯ لفيلم في تطبيق Plex وفيها Fix Match](../assets/rex/30-plex-fix-match-menu.webp)
 
 ![نافذة Fix Match مع نتيجة البحث لاختيارها](../assets/rex/31-plex-fix-match-results.webp)
 
-تعرض لوحة zurg ما فعله مع كل إصدار. افتح الإصدار في **Torrent Manager** وانظر إلى **Placement**. الزر **Place again** يسأل DMM مرة أخرى، وإذا كتبت معرّف IMDb في **External ID** فسيُوضع الملف حسب هذا المعرّف.
+تعرض لوحة zurg ما فعله مع كل إصدار: افتح الإصدار في **Torrent Manager** وانظر إلى **Placement**. يسأل **Place again** DMM مرة أخرى، ويضع معرّف IMDb المكتوب في **External ID** الإصدار حسب ذلك المعرّف.
 
-![صفحة إصدار في Torrent Manager داخل لوحة zurg، وفيها External ID وقسم Placement](../assets/rex/70-zurg-placement-row.webp)
+![صفحة إصدار في Torrent Manager داخل zurg تظهر فيها External ID وقسم Placement](../assets/rex/70-zurg-placement-row.webp)
 
 ## الخطوة 5. شاهد شيئًا {#step-5-watch-something}
 
@@ -757,9 +759,7 @@ docker compose up -d
 
 ### البدء من جديد {#start-over}
 
-لإعادة ملء المكتبة من zurg مع الاحتفاظ بالـ claim والمشاركات، احذف zurg كمصدر (`curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg`)، ثم أرسل طلب `DELETE` إلى مسار `confirm` الذي يعيده الأمر، خلال خمس دقائق. بعد ذلك أعد تشغيل zurg. هذه الطريقة تحذف سجل المشاهدة لكل ما أرسله zurg.
-
-أما إذا أردت البدء من الصفر، فأوقف rex، واحذف الملفات `rex.db` و`rex.db-wal` و`rex.db-shm` و`claim_state.json` و`rex-direct.json`، ثم شغّل rex من جديد. بعدها أزل الخادم القديم من الحساب الجديد كما هو موضح أدناه، ونفّذ [الخطوة 3](#step-3-add-it-to-a-plex-account) وأعد تشغيل zurg.
+لإعادة ملء المكتبة من zurg مع الاحتفاظ بالمطالبة والمشاركات: أزِل zurg كمصدر (`curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg`، ثم أرسل طلب `DELETE` إلى مسار `confirm` الذي يردّ به الخادم، خلال خمس دقائق)، ثم أعد تشغيل zurg. هذا يحذف سجل المشاهدة لما أرسله zurg. للبدء من الصفر، أوقف rex، واحذف الملفات `rex.db` و`rex.db-wal` و`rex.db-shm` و`claim_state.json` و`rex-direct.json`، ثم شغّل rex، وأزِل الخادم القديم من الحساب الجديد كما هو موضح أدناه، ونفّذ [الخطوة 3](#step-3-add-it-to-a-plex-account) ثم أعد تشغيل zurg.
 
 ### إزالة rex {#remove-rex}
 

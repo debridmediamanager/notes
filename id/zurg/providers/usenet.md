@@ -82,11 +82,9 @@ Kalau hanya ada satu akun, folder `__nzb__`-nya sendiri tidak ditampilkan di daf
 
 ## Server berita kedua lebih berguna daripada yang terlihat {#a-second-news-server-is-worth-more-than-it-looks}
 
-Retensi berlaku per provider. Artikel yang sudah habis masa simpannya di satu server sering kali masih ada di server lain.
+Retensi berlaku per penyedia. Artikel yang sudah dihapus oleh satu server sangat sering masih ada di server lain. Tanpa akun kedua, satu-satunya cara memulihkan artikel yang hilang adalah PAR2, dan itu berarti membaca **seluruh rilis**. Jadi, server kedua adalah pembeda antara mengambil satu artikel dan membaca ulang semuanya.
 
-Tanpa akun kedua, satu-satunya cara memulihkan artikel yang hilang adalah PAR2, dan itu berarti membaca **seluruh release**. Jadi server kedua adalah pembeda antara mengambil satu artikel saja dan membaca ulang semuanya.
-
-Akun tambahan ditaruh di bawah `nntp.servers` pada entri ini, bukan di entri `nzb` kedua. `priority`, `backup`, dan `backbone` menentukan siapa yang ditanya dan dalam urutan apa. Pembacaan dijalankan sesuai total kuota gabungan dari akun-akun yang tidak diberi tanda `backup`. Contoh konfigurasi lengkap dan fungsi setiap kunci ada di [Usenet dengan zurg](../guides/usenet.md#more-than-one-usenet-provider).
+Akun tambahan ditaruh di `nntp.servers` milik entri ini, bukan di entri `nzb` kedua. `priority`, `backup`, dan `backbone` menentukan server mana yang ditanya dan dalam urutan apa. Pembacaan dijalankan sesuai kuota gabungan dari akun-akun yang tidak diberi tanda `backup`. Contoh konfigurasi lengkap dan fungsi tiap kunci dijelaskan di [Usenet dengan zurg](../guides/usenet.md#more-than-one-usenet-provider).
 
 ## Cek apakah sudah berhasil {#check-it-worked}
 

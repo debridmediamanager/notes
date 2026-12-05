@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -435,14 +435,14 @@ Es wird nichts gespeichert. Es gibt keinen Dateisystem-WebDAV-Mount und keine Pl
 <retype-table copy-text="| | streamnzb | zurg |
 |---|---|---|
 | Content acquisition | Durchsucht Newznab-Indexer pro Play-Anfrage | Das [Stremio-Addon](../guides/stremio.md) durchsucht Newznab-Indexer pro Play-Anfrage. Eine Bibliothek füllt sich außerdem aus `.nzb`-Dateien und dem SABnzbd-Endpunkt sowie über [Beschaffung](../guides/acquisition.md) |
-| Ranking and selection | jhin-Traits und Filterprofile sowie eine AvailNZB-Prüfung | Zuerst die Auflösung, dann eine Verteilung von Größen innerhalb jeder Auflösung. Keine Traits und keine Filterprofile |
-| Retention | Nichts wird behalten. Jeder Play ist eine neue Suche | Persistente Bibliothek. Ein über das Addon abgespieltes Release bleibt darin |
-| Client | Stremio. Das Addon ist zugleich der Metadatenanbieter | Stremio über das zurg-Addon, das nur Streams beantwortet. Jeder Medienserver über den Mount. Oder WebDAV direkt für Infuse |
+| Ranking and selection | jhin traits und Filterprofile sowie eine AvailNZB-Prüfung | Zuerst die Auflösung, dann eine Streuung der Größen in jeder Auflösung. Keine jhin traits und keine Filterprofile |
+| Retention | Nichts wird gespeichert. Jede Wiedergabe ist eine neue Suche | Persistente Bibliothek. Ein über das Addon abgespieltes Release bleibt darin |
+| Client | Stremio. Das Addon ist zugleich der Metadatenanbieter | Stremio über das Addon von zurg, das nur Streams liefert. Jeder Medienserver über den Mount. Oder WebDAV direkt für Infuse |
 | Filesystem | Keines | rclone-FUSE-Mount plus WebDAV plus ein einfacher HTTP-Index |
-| Archives | RAR und 7z **nur STORE**. Komprimierte Releases lassen sich nicht abspielen | Komprimierte RAR und 7z werden transparent gestreamt |
-| Obfuscated posts | Abgelehnt | Namen werden aus yEnc-Headern und PAR2 wiederhergestellt. Der Inhalt wird unter dem Release-Namen angeboten |
+| Archives | RAR und 7z **nur STORE**. Komprimierte Releases lassen sich nicht abspielen | Komprimierte RAR- und 7z-Dateien werden transparent gestreamt |
+| Obfuscated posts | Abgelehnt | Namen werden aus yEnc-Headern und PAR2 wiederhergestellt. Die Nutzdaten erscheinen unter dem Release-Namen |
 | Damaged posts | Übersprungen über AvailNZB | PAR2-Reparatur baut fehlende Artikel neu auf. Das Addon überspringt ein Release, dessen Anfang fehlt, und probiert das nächste |
-| SABnzbd API | Nein. Stattdessen gibt es einen NNTP-Proxy auf 119 | Ja, und optional. Jeder Grab wird gegen die News-Server geprüft. Ein toter Post wird aus PAR2 neu aufgebaut, wo das möglich ist, und als Failed gemeldet, wo nicht |">
+| SABnzbd API | Nein. Stattdessen gibt es einen NNTP-Proxy auf 119 | Ja, und optional. Jeder Download wird gegen die News-Server geprüft. Ein toter Post wird, wenn möglich, aus PAR2 neu aufgebaut, und sonst als Failed gemeldet |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -460,18 +460,18 @@ Es wird nichts gespeichert. Es gibt keinen Dateisystem-WebDAV-Mount und keine Pl
 </tr>
 <tr>
 <td>Ranking and selection</td>
-<td>jhin-Traits und Filterprofile sowie eine AvailNZB-Prüfung</td>
-<td>Zuerst die Auflösung, dann eine Verteilung von Größen innerhalb jeder Auflösung. Keine Traits und keine Filterprofile</td>
+<td>jhin traits und Filterprofile sowie eine AvailNZB-Prüfung</td>
+<td>Zuerst die Auflösung, dann eine Streuung der Größen in jeder Auflösung. Keine jhin traits und keine Filterprofile</td>
 </tr>
 <tr>
 <td>Retention</td>
-<td>Nichts wird behalten. Jeder Play ist eine neue Suche</td>
+<td>Nichts wird gespeichert. Jede Wiedergabe ist eine neue Suche</td>
 <td>Persistente Bibliothek. Ein über das Addon abgespieltes Release bleibt darin</td>
 </tr>
 <tr>
 <td>Client</td>
 <td>Stremio. Das Addon ist zugleich der Metadatenanbieter</td>
-<td>Stremio über das zurg-Addon, das nur Streams beantwortet. Jeder Medienserver über den Mount. Oder WebDAV direkt für Infuse</td>
+<td>Stremio über das Addon von zurg, das nur Streams liefert. Jeder Medienserver über den Mount. Oder WebDAV direkt für Infuse</td>
 </tr>
 <tr>
 <td>Filesystem</td>
@@ -481,12 +481,12 @@ Es wird nichts gespeichert. Es gibt keinen Dateisystem-WebDAV-Mount und keine Pl
 <tr>
 <td>Archives</td>
 <td>RAR und 7z <strong>nur STORE</strong>. Komprimierte Releases lassen sich nicht abspielen</td>
-<td>Komprimierte RAR und 7z werden transparent gestreamt</td>
+<td>Komprimierte RAR- und 7z-Dateien werden transparent gestreamt</td>
 </tr>
 <tr>
 <td>Obfuscated posts</td>
 <td>Abgelehnt</td>
-<td>Namen werden aus yEnc-Headern und PAR2 wiederhergestellt. Der Inhalt wird unter dem Release-Namen angeboten</td>
+<td>Namen werden aus yEnc-Headern und PAR2 wiederhergestellt. Die Nutzdaten erscheinen unter dem Release-Namen</td>
 </tr>
 <tr>
 <td>Damaged posts</td>
@@ -496,35 +496,25 @@ Es wird nichts gespeichert. Es gibt keinen Dateisystem-WebDAV-Mount und keine Pl
 <tr>
 <td>SABnzbd API</td>
 <td>Nein. Stattdessen gibt es einen NNTP-Proxy auf 119</td>
-<td>Ja, und optional. Jeder Grab wird gegen die News-Server geprüft. Ein toter Post wird aus PAR2 neu aufgebaut, wo das möglich ist, und als Failed gemeldet, wo nicht</td>
+<td>Ja, und optional. Jeder Download wird gegen die News-Server geprüft. Ein toter Post wird, wenn möglich, aus PAR2 neu aufgebaut, und sonst als Failed gemeldet</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Im Alltag kann Stremio so bleiben, wie es ist. Füg das zurg-Addon hinzu und wähl einen Titel wie bisher. zurg durchsucht deine Indexer und spielt ab, was du auswählst. Die <a href="../../guides/stremio/">Stremio-Seite</a> erklärt die Einrichtung. Der erste Play eines Releases wartet, während zurg die NZB holt und das Release auflistet. Das dauert meist ein paar Sekunden. Jeder spätere Play dieses Releases startet sofort.</p>
+<p>Im Alltag kann Stremio so bleiben, wie es ist. Füge das Addon von zurg hinzu und wähle einen Titel wie bisher. zurg durchsucht deine Indexer und spielt ab, was du auswählst. Die <a href="../../guides/stremio/">Stremio-Seite</a> beschreibt die Einrichtung. Die erste Wiedergabe eines Releases wartet, während zurg die NZB holt und das Release auflistet. Das dauert meist ein paar Sekunden. Jede spätere Wiedergabe dieses Releases startet sofort.</p>
 <p>Eine Bibliothek für deinen Medienserver braucht etwas, das sie füllt.</p>
 <ul>
-<li>
-<p><strong>Der SABnzbd-Endpunkt.</strong> Wenn du <code translate="no" v-pre>sabnzbd.enabled: true</code> setzt, antwortet zurg Sonarr und Radarr als Download-Client. Der Import ist ein Umbenennen innerhalb von <code translate="no" v-pre>__magic__</code>. Der Grab landet in <code translate="no" v-pre>__magic__/__all__</code>. Beim Import wird die Datei von dort in den Root-Ordner verschoben, den du daneben angelegt hast. Nichts wird kopiert. Die meisten Bibliothekseinrichtungen sollten das nutzen. Siehe <a href="../../guides/sonarr-radarr/">Sonarr &amp;
-Radarr</a>. zurg prüft jeden Grab gegen die News-Server, bevor es ihn als fertig meldet. Es fragt den Anfang und das Ende jeder Datei ab. Außerdem lädt es den ersten Artikel jeder Datei herunter. Das sind bis zu vierundsechzig davon, plus ein paar mehr bei einem Release mit nur wenigen Dateien. Manche News-Server melden noch, dass ein Artikel existiert, nachdem sein Inhalt entfernt wurde, und nur ein Download zeigt das. zurg baut ein Release mit fehlenden Artikeln aus seinen PAR2-Dateien neu auf, wo es kann. Eines, das es nicht neu aufbauen kann, wird als <strong>Failed</strong> gemeldet. Der *arr setzt es dann auf die Blockliste und holt ein anderes.</p>
-</li>
-<li>
-<p><strong>Acquisition.</strong> zurg kann Anfragen selbst holen. Sie kommen von deiner Plex-Watchlist sowie von Seerr und den *arrs. Es durchsucht deine Newznab-Indexer und prüft jeden Grab auf die gleiche Weise. Siehe <a href="../../guides/acquisition/">Beschaffung</a>.</p>
-</li>
-<li>
-<p><strong>Manuell ablegen.</strong> Lade die <code translate="no" v-pre>.nzb</code> von der Website deines Indexers herunter und kopiere sie in <code translate="no" v-pre>nzbs/</code>. Der Name ist fest, das Verzeichnis wird etwa alle 15 Sekunden neu gescannt, und Dateien werden nie verschoben oder verbraucht. Das funktioniert immer und ist die ehrliche Grundlage.</p>
-</li>
-<li>
-<p><strong>Sonarr und Radarr &quot;Usenet Blackhole&quot;.</strong> Die *arrs lassen sich mit einem Blackhole-Download-Client einrichten, dessen <em>Nzb Folder</em> zurgs <code translate="no" v-pre>nzbs/</code> ist. So bekommst du die Such- und Grab-Automatisierung zurück, ohne Endpunkt, allerdings mit einem Haken. Der *arr wartet, bis ein fertiger Download in seinem Überwachungsordner auftaucht, und importiert ihn dann. zurg erzeugt nie einen, weil das Release stattdessen im Mount erscheint. Deshalb zeigt die Warteschlange des *arr den Eintrag als nie fertig an. Du bekommst automatische NZB-Lieferung statt der Import- und Umbenennungs-Pipeline des *arr. Die *arr-Seite dessen wurde für die Anleitung nicht erneut geprüft. Die zurg-Seite ist im Code geprüft, unter <code translate="no" v-pre>internal/nzb/provider.go:30</code>.</p>
-</li>
-<li>
-<p><strong>Der eigene RSS- oder Warenkorb-Download eines Indexers in ein Verzeichnis.</strong> Das hängt komplett vom Indexer ab und davon, dass du den Abruf scriptest. Ungeprüft, und nur erwähnt, weil manche Indexer das anbieten.</p>
-</li>
+<li><strong>Der SABnzbd-Endpunkt.</strong> Setzt du <code translate="no" v-pre>sabnzbd.enabled: true</code>, antwortet zurg Sonarr und Radarr als Download-Client. Der Import ist ein Umbenennen innerhalb von <code translate="no" v-pre>__magic__</code>. Der Download landet in <code translate="no" v-pre>__magic__/__all__</code>. Beim Import wird die Datei von dort in den Root-Ordner verschoben, den du daneben angelegt hast. Nichts wird kopiert. Die meisten Bibliothek-Setups sollten das nutzen. Siehe <a href="../../guides/sonarr-radarr/">Sonarr &amp; Radarr</a>. zurg prüft jeden Download gegen die News-Server, bevor es ihn als fertig meldet. Es fragt nach Anfang und Ende jeder Datei. Außerdem lädt es den ersten Artikel jeder Datei herunter. Das sind bis zu vierundsechzig davon plus ein paar mehr bei einem Release mit nur wenigen Dateien. Manche News-Server melden einen Artikel weiterhin als vorhanden, obwohl sein Inhalt entfernt wurde, und erst ein Download zeigt das. zurg baut ein Release mit fehlenden Artikeln aus seinen PAR2-Dateien neu auf, wo das möglich ist. Eines, das sich nicht rekonstruieren lässt, wird als <strong>Failed</strong> gemeldet. Der *arr setzt es dann auf die Blocklist und holt ein anderes.</li>
+<li><strong>Beschaffung.</strong> zurg kann Anfragen selbstständig abholen. Sie kommen aus deiner Plex-Watchlist sowie aus Seerr und den *arrs. Es durchsucht deine Newznab-Indexer und prüft jeden Download auf dieselbe Weise. Siehe <a href="../../guides/acquisition/">Beschaffung</a>.</li>
+<li><strong>Manuelles Ablegen.</strong> Lade die <code translate="no" v-pre>.nzb</code> von der Website deines Indexers herunter und kopiere sie nach <code translate="no" v-pre>nzbs/</code>. Der Name ist fest vorgegeben, das Verzeichnis wird etwa alle 15 Sekunden neu gescannt, und Dateien werden nie verschoben oder verbraucht. Das funktioniert immer und ist die ehrliche Basislösung.</li>
+<li><strong>Sonarr und Radarr &quot;Usenet Blackhole&quot;.</strong> Die *arrs lassen sich mit einem Blackhole-Download-Client konfigurieren, dessen <em>Nzb Folder</em> auf zurgs <code translate="no" v-pre>nzbs/</code> zeigt. So bekommst du die automatische Suche-und-Holen-Funktion zurück, ohne den Endpunkt, aber mit einem Haken. Der *arr wartet darauf, dass ein fertiger Download in seinem Watch-Ordner erscheint, und importiert ihn dann. zurg erzeugt so etwas nie, weil das Release stattdessen im Mount auftaucht. Daher zeigt die Warteschlange des *arr das Element so, als würde es nie fertig. Du bekommst automatische NZB-Zustellung statt der Import- und Umbenennungs-Pipeline des *arr. Die *arr-Seite dieser Lösung wurde für die Anleitung nicht erneut geprüft. Die zurg-Seite ist im Code unter <code translate="no" v-pre>internal/nzb/provider.go:30</code> verifiziert.</li>
+<li><strong>Der eigene RSS- oder Warenkorb-Download eines Indexers in ein Verzeichnis.</strong> Das hängt ganz vom Indexer ab und davon, ob du den Abruf selbst skriptest. Nicht überprüft und nur erwähnt, weil manche Indexer es anbieten.</li>
 </ul>
-<p><strong>Benenne die Datei, bevor du sie ablegst.</strong> Der Release-Ordner im Mount wird nach dem <em>Dateinamen</em> der NZB benannt. Der <code translate="no" v-pre>&lt;meta type=&quot;name&quot;&gt;</code>-Header wird nur verwendet, wenn der Dateiname wie ein Hash aussieht. Das wurde am 2026-08-19 auf allen fünf Servern gemessen. Eine Datei namens <code translate="no" v-pre>indexer_download_48213.nzb</code> gibt Plex nichts zum Abgleichen, also benenne sie zuerst in den Release-Namen um. Das heißt auch, dass du den Ordnernamen voll in der Hand hast. Zwei verschiedene Releases mit demselben Namen bekommen das Suffix <code translate="no" v-pre> {shorthash}</code>.</p>
+<p><strong>Benenne die Datei, bevor du sie ablegst.</strong> Der Release-Ordner im Mount wird nach dem NZB-<em>Dateinamen</em> benannt. Der Header <code translate="no" v-pre>&lt;meta type=&quot;name&quot;&gt;</code> wird nur verwendet, wenn der Dateiname wie ein Hash aussieht. Das wurde am 2026-08-19 auf allen fünf Servern gemessen. Eine Datei namens <code translate="no" v-pre>indexer_download_48213.nzb</code> gibt Plex nichts, woran es sich orientieren kann, also benenne sie zuerst nach dem Release-Namen um. Damit liegt der Ordnername vollständig in deiner Hand. Zwei verschiedene Releases mit gleichem Namen bekommen ein Suffix <code translate="no" v-pre> {shorthash}</code>.</p>
+<hr>
 <h2 id="configuration-that-carries-over">Konfiguration, die übernommen wird</h2>
-<p>Zwei Dinge werden übertragen. Das erste ist der Usenet-Provider. streamnzb richtet Provider unter <strong>Settings → Providers</strong> ein, mit Host, Port, Benutzername, Passwort und Verbindungen. Umgebungsvariablen funktionieren ebenfalls. Dasselbe Konto wird zum <code translate="no" v-pre>nntp</code>-Block in zurg.</p>
+<p>Zwei Dinge tun sich. Das erste ist der Usenet-Anbieter. streamnzb richtet Anbieter unter <strong>Settings → Providers</strong> ein, mit Host, Port, Benutzername, Passwort und Verbindungen. Umgebungsvariablen funktionieren ebenfalls. Dasselbe Konto wird zum <code translate="no" v-pre>nntp</code>-Block von zurg.</p>
 <p>Vorher in streamnzb. Das ist die Umgebungsvariablen-Form mit den dokumentierten Schlüsselnamen.</p>
 <div id="configuration-that-carries-over-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">PROVIDER_1_HOST=news.example.com
@@ -535,7 +525,7 @@ PROVIDER_1_PASSWORD=PASSWORD
 PROVIDER_1_CONNECTIONS=30
 PROVIDER_1_PRIORITY=1</code></pre>
 </doc-codeblock></div>
-<p>Danach in zurgs <code translate="no" v-pre>config.yml</code>.</p>
+<p>Nachher in zurgs <code translate="no" v-pre>config.yml</code>.</p>
 <div id="configuration-that-carries-over-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">providers:
   - type: nzb
@@ -548,8 +538,8 @@ PROVIDER_1_PRIORITY=1</code></pre>
       connections: 30      # your plan's real allowance and the tuning knob
       cache_size_mb: 512</code></pre>
 </doc-codeblock></div>
-<p>Ein zweiter streamnzb-Provider wie <code translate="no" v-pre>PROVIDER_2_*</code> kommt unter <code translate="no" v-pre>nntp.servers</code>. zurg probiert dort Konten nacheinander durch, Artikel für Artikel. <code translate="no" v-pre>priority</code> wird direkt übernommen. zurg kennt zwei Konzepte, die streamnzb nicht hat. Mit <code translate="no" v-pre>backup: true</code> markierst du ein volumenbasiertes Block-Konto, das nur dann abgefragt wird, wenn alle primären Server <em>no such article</em> melden. Mit <code translate="no" v-pre>backbone</code> sorgst du dafür, dass zwei Konten auf demselben Spool nicht dieselbe Anfrage doppelt stellen. Es ist nur ein <code translate="no" v-pre>nzb</code>-Provider-Eintrag erlaubt. Weitere Newsserver-Konten gehören darin und nicht daneben.</p>
-<p>Das zweite sind deine Indexer. Sie kommen unter <code translate="no" v-pre>stremio.indexers</code> mit derselben URL und demselben API-Key. Die Acquisition verwendet dieselbe Liste, wenn sie keine eigene hat.</p>
+<p>Ein zweiter streamnzb-Anbieter wie <code translate="no" v-pre>PROVIDER_2_*</code> kommt unter <code translate="no" v-pre>nntp.servers</code>. zurg probiert dort die Konten nacheinander durch, Artikel für Artikel. <code translate="no" v-pre>priority</code> lässt sich direkt übernehmen. zurg kennt zwei Konzepte, die streamnzb nicht hat. Mit <code translate="no" v-pre>backup: true</code> markierst du ein volumenbasiertes Blockkonto, das nur dann abgefragt wird, wenn alle primären Konten <em>no such article</em> melden. Mit <code translate="no" v-pre>backbone</code> verhinderst du, dass zwei Konten auf demselben Spool dieselbe Anfrage doppelt stellen. Es ist nur ein <code translate="no" v-pre>nzb</code>-Anbietereintrag erlaubt. Zusätzliche News-Konten gehören also hinein und nicht daneben.</p>
+<p>Das zweite sind deine Indexer. Sie kommen unter <code translate="no" v-pre>stremio.indexers</code>, mit derselben URL und demselben API-Key. Die Beschaffung nutzt dieselbe Liste, wenn sie keine eigene hat.</p>
 <div id="configuration-that-carries-over-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">stremio:
   enabled: true
@@ -558,7 +548,8 @@ PROVIDER_1_PRIORITY=1</code></pre>
       url: https://indexer.example
       api_key: YOUR_INDEXER_API_KEY</code></pre>
 </doc-codeblock></div>
-<p>Sonst wird nichts aus streamnzbs <code translate="no" v-pre>data/config.json</code> übernommen. Die Blöcke <code translate="no" v-pre>streams</code> und <code translate="no" v-pre>filter_profiles</code> haben bestimmt, was das streamnzb-Addon angeboten hat. Das zurg-Addon hat pro Titel eine einzige Liste und eine eigene Rangfolge. Die nächstliegenden Stellschrauben sind zwei. <code translate="no" v-pre>max_size_gb</code> verwirft Releases oberhalb einer Größe weg. <code translate="no" v-pre>max_results</code> legt fest, wie viele Releases pro Auflösung behalten werden. Den Rest findest du auf der <a href="../../guides/stremio/">Stremio-Seite</a>.</p>
+<p>Sonst wird nichts aus streamnzbs <code translate="no" v-pre>data/config.json</code> übernommen. Die Blöcke <code translate="no" v-pre>streams</code> und <code translate="no" v-pre>filter_profiles</code> haben bestimmt, was das streamnzb-Addon angeboten hat. Das Addon von zurg hat pro Titel eine Liste und eine eigene Rangfolge. Die nächstliegenden Stellschrauben sind zwei. <code translate="no" v-pre>max_size_gb</code> verwirft Releases oberhalb einer Größe. <code translate="no" v-pre>max_results</code> legt fest, wie viele Releases pro Auflösung behalten werden. Den Rest findest du auf der <a href="../../guides/stremio/">Stremio-Seite</a>.</p>
+<hr>
 <h2 id="watch-history">Wiedergabeverlauf</h2>
 <p>streamnzb speichert den Wiedergabeverlauf jedes Streams in seiner Datenbank. Standardmäßig ist das SQLite unter <code translate="no" v-pre>data/streamnzb.db</code>, optional geht auch Postgres. Daraus baut es die Zeilen Continue Watching und Because You Watched. In der Doku heißt der Inhalt &quot;Bibliothek, Such- und Wiedergabeverlauf, schlechte Releases und Metriken&quot;.</p>
 <p><strong>Davon lässt sich nichts in eine Plex-Bibliothek übernehmen.</strong> Der Plex-Wiedergabestatus liegt pro Eintrag in Plex&#x27; eigener Datenbank und hängt an Einträgen, die zuerst in einer Bibliothek vorhanden sein müssen. Auf keiner Seite gibt es einen Importer. Eigentlich ist das gar kein echter Datenverlust, sondern eher ein Unterschied im Modell. Die Verlaufszeilen von streamnzb verweisen auf Suchen und Streams, nicht auf Dateien. Wenn du den Datensatz vor der Außerbetriebnahme sichern willst, dann ist die Datenbank einfaches SQLite und du kannst sie direkt auslesen.</p>
@@ -636,22 +627,21 @@ ls /mnt/zurg/__all__/</code></pre>
 </doc-codeblock></div>
 <p>Wenn Usenet dein einziges Konto ist, wird der Ordner <code translate="no" v-pre>__nzb__</code> nicht in der Root-Auflistung des Mounts angezeigt, <code translate="no" v-pre>__all__</code> enthält aber dieselben Dateien. Teste die Wiedergabe also unter <code translate="no" v-pre>__all__</code> im Mount oder öffne den direkten HTTP-Pfad <code translate="no" v-pre>http://localhost:9999/http/__nzb__/</code>. Unterordner von <code translate="no" v-pre>nzbs/</code> werden übersprungen, und <code translate="no" v-pre>.nzb.gz</code> wird nicht gelesen.</p>
 <h3 id="the-first-plex-library">Die erste Plex-Bibliothek</h3>
-<p>Verweise Bibliotheken auf <strong>Unterordner</strong> des Mounts, zum Beispiel <code translate="no" v-pre>/mnt/zurg/movies</code> und <code translate="no" v-pre>/mnt/zurg/shows</code>. Nie auf das Root-Verzeichnis. Dieselbe Veröffentlichung taucht unter <code translate="no" v-pre>__all__</code> und in jedem passenden Verzeichnis auf, das Root würde also mehrfach gescannt.
-Wenn Usenet dein einziger Account ist, fehlt <code translate="no" v-pre>__nzb__</code> in der Root-Auflistung des Mounts und lässt sich darüber nicht auflösen, weil <code translate="no" v-pre>__all__</code> dieselben Dateien enthält.
-Gib zurg <code translate="no" v-pre>plex_server_url</code> und <code translate="no" v-pre>plex_token</code>, damit es Teil-Scans anfordern kann.</p>
-<p>Zwei Bibliothekseinstellungen sind vom allerersten Scan an wichtig, egal ob die Bibliothek neu ist oder nicht. Der Fehler, gegen den sie schützen, ist, dass der Mount <em>während</em> eines Scans kurz ausfällt.</p>
+<p>Richte Bibliotheken auf <strong>Unterordner</strong> des Mounts ein, zum Beispiel <code translate="no" v-pre>/mnt/zurg/movies</code> und <code translate="no" v-pre>/mnt/zurg/shows</code>. Nie auf das Stammverzeichnis. Dieselbe Veröffentlichung erscheint unter <code translate="no" v-pre>__all__</code> und in jedem passenden Verzeichnis, daher würde der Stamm mehrfach gescannt. Wenn Usenet dein einziger Account ist, fehlt <code translate="no" v-pre>__nzb__</code> in der Auflistung des Mount-Stammverzeichnisses und lässt sich über den Mount nicht auflösen, weil <code translate="no" v-pre>__all__</code> dieselben Dateien enthält. Gib zurg <code translate="no" v-pre>plex_server_url</code> und <code translate="no" v-pre>plex_token</code>, damit es Teil-Scans anfordern kann.</p>
+<p>Zwei Bibliothekseinstellungen sind ab dem allerersten Scan wichtig, egal ob die Bibliothek neu ist oder nicht. Das Problem, vor dem sie schützen, ist, dass der Mount <em>während</em> eines Scans kurz ausfällt.</p>
 <ol>
-<li><strong>Deaktiviere &quot;Empty trash automatically after every scan&quot;</strong>, sodass <code translate="no" v-pre>autoEmptyTrash</code> auf 0 steht. Wenn der Mount mitten im Scan verschwindet, schließt Plex daraus, dass alle Dateien gelöscht wurden. Dafür reicht schon ein Neustart von zurg oder ein rclone-Remount. Ist das automatische Leeren aktiv, werden die Dateien sofort und endgültig entfernt. Ist es aus, liegen sie im Papierkorb und kommen mit dem Mount wieder zurück. Das hat in der Vergangenheit schon Zehntausende Einträge gekostet.</li>
-<li><strong>Deaktiviere &quot;Generate video preview thumbnails&quot;.</strong> Bei Usenet liest jeder Thumbnail-Durchlauf die gesamte Veröffentlichung komplett durch und verbraucht dafür dein Datenvolumen.</li>
+<li><strong>Deaktiviere &quot;Empty trash automatically after every scan&quot;</strong>, damit <code translate="no" v-pre>autoEmptyTrash</code> auf 0 steht. Verschwindet der Mount mitten im Scan, schließt Plex daraus, dass alle Dateien gelöscht wurden. Dafür reicht schon ein zurg-Neustart oder ein rclone-Remount. Mit aktiviertem automatischen Leeren werden die Dateien sofort und endgültig entfernt. Ist es deaktiviert, landen sie im Papierkorb und kommen mit dem Mount wieder zurück. Das hat in der Vergangenheit schon Zehntausende Einträge gekostet.</li>
+<li><strong>Deaktiviere &quot;Generate video preview thumbnails&quot;.</strong> Bei Usenet liest jeder Durchlauf für Vorschaubilder die gesamte Veröffentlichung komplett durch dein Verbindungskontingent.</li>
 </ol>
-<p>Und starte zurg niemals neu, während Plex scannt. Der Vorab-Check und beide Einstellungen müssen 0 ergeben.</p>
+<p>Und starte zurg niemals neu, während Plex scannt. Der Vorab-Check und beide Einstellungen müssen auf null stehen.</p>
 <div id="the-first-plex-library-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d &quot;\&quot;'&quot;)
 curl -s &quot;http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN&quot; | grep -o 'size=&quot;[0-9]*&quot;'          # want size=&quot;0&quot;
 curl -s &quot;http://localhost:32400/library/sections?X-Plex-Token=$TOKEN&quot; | grep -o 'refreshing=&quot;1&quot;' | wc -l # want 0</code></pre>
 </doc-codeblock></div>
-<p>Verwende <code translate="no" v-pre>grep -o … | wc -l</code> statt <code translate="no" v-pre>grep -c</code>. grep beendet sich mit einem Fehlercode, wenn nichts gefunden wird, und genau das ist hier der <em>gute</em> Fall. Dann bricht es eine <code translate="no" v-pre>&amp;&amp;</code>-Kette oder ein <code translate="no" v-pre>set -e</code>-Skript ab, direkt vor dem Neustart, den es eigentlich absichern sollte.</p>
-<p>Die Dateigrößen pendeln sich etwas ein, nachdem eine Veröffentlichung zum ersten Mal aufgelistet wurde. Eine NZB verrät nicht, wie lang eine Datei ist. Deshalb schätzt die erste Auflistung die Größe aus den Artikelgrößen, die die NZB enthält. Diese Schätzung kann bis zu etwa 3 Prozent zu hoch liegen. zurg ermittelt danach im Hintergrund die exakte Länge und behält sie. Ein Scan, der vorher lief, sieht die Schätzung. Plex wertet die Datei dann als geändert und analysiert sie einmal erneut. Es wird nichts gelöscht.</p>
+<p>Verwende <code translate="no" v-pre>grep -o … | wc -l</code> statt <code translate="no" v-pre>grep -c</code>. grep endet mit einem Fehlercode ungleich null, wenn nichts gefunden wird, und genau das ist hier der <em>gute</em> Fall. Dadurch bricht es eine <code translate="no" v-pre>&amp;&amp;</code>-Kette oder ein <code translate="no" v-pre>set -e</code>-Skript genau vor dem Neustart ab, den es absichern sollte.</p>
+<p>Dateigrößen pendeln sich kurz nach dem ersten Erscheinen einer Veröffentlichung ein. Eine NZB gibt nicht an, wie lang eine Datei ist. Deshalb schätzt die erste Auflistung die Länge anhand der Artikelgrößen, die die NZB enthält. Dabei kann der Wert bis zu etwa 3 Prozent zu hoch liegen. zurg ermittelt danach im Hintergrund die genaue Länge und behält sie. Ein Scan, der vorher lief, sieht den Schätzwert. Plex stuft die Datei dann als geändert ein und analysiert sie einmal erneut. Es wird nichts gelöscht.</p>
+<hr>
 <h2 id="running-both-side-by-side">Beide parallel laufen lassen</h2>
 <p>Auf den Ports gibt es keine Konflikte. streamnzb belegt 7000 und 119, zurg belegt 9999. Der sinnvolle Übergang ist daher, streamnzb weiter für Stremio laufen zu lassen, während sich die zurg-Bibliothek füllt.</p>
 <p>Die einzige gemeinsame Ressource ist der Usenet-Account. <strong>Beide greifen auf dasselbe Verbindungskontingent zu, und der Provider erzwingt es über beide hinweg.</strong> Ein Tarif mit 50 Verbindungen kann nicht streamnzb mit 50 und zurg mit 30 betreiben. Die überschüssigen Verbindungen werden abgelehnt, und auf der zurg-Seite sieht das dann nach langsamen oder hängenden Streams aus. Teile das ausdrücklich auf. Probier <code translate="no" v-pre>PROVIDER_1_CONNECTIONS=20</code> in streamnzb gegen <code translate="no" v-pre>connections: 30</code> in zurg. Gib zurg das volle Kontingent, wenn streamnzb ausgemustert wird, denn der Durchsatz eines einzelnen Streams bei zurg wird durch diese Zahl bestimmt.</p>

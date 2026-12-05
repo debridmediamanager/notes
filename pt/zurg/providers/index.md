@@ -141,12 +141,15 @@ As descrições completas e todo o resto estão na
 
 ## Verifique se funcionou {#check-it-worked}
 
+Comece pelo log e pelo diagnóstico.
+
 ```bash
 docker compose logs -f --tail=100 zurg
 docker compose exec zurg /app/zurg doctor --working-dir /config
 ```
 
-`WARN service zurg is not installed` é esperado no Docker, porque o Compose cuida do início automático. Avisos não fazem o doctor falhar. Quem faz isso é um `FAIL`.
+`WARN service zurg is not installed` é esperado no Docker, porque o Compose cuida do início automático.
+Avisos não fazem o doctor falhar. Um `FAIL` faz.
 
 Depois, teste a própria conta pelo Dashboard ou pelo shell.
 
@@ -154,17 +157,18 @@ Depois, teste a própria conta pelo Dashboard ou pelo shell.
 curl -sS -X POST http://localhost:9999/api/providers/torbox/test
 ```
 
-`{"success":true}` quer dizer que a credencial autenticou. O nome no caminho é o `name` da conta. Por padrão, ele é o seu `type`. Adicione `-u user:pass` se você tiver definido um `username` no `config.yml`. Sem isso, o Dashboard e a API ficam abertos na porta que você publicou.
+`{"success":true}` significa que a credencial foi autenticada. O nome no caminho é o `name` da conta, que por padrão é o seu `type`.
+Adicione `-u user:pass` se você tiver definido um `username` no `config.yml`. Sem ele, o Dashboard e a sua API ficam abertos na porta que você publicou.
 
-Por último, veja a biblioteca no mount.
+Por último, veja a biblioteca na montagem.
 
 ```bash
 ls /zurg_mnt/zurg/__all__/
 ```
 
-Cada conta configurada ganha um diretório `__<name>__`. Ele contém tudo o que aquela conta tem e fixa as leituras nela. `__torbox__/Some.Release/` faz streaming só do TorBox, de mais nenhum lugar. A pasta de uma conta específica não aparece na listagem da raiz do mount, já que `__all__` é a mesma biblioteca. Os caminhos HTTP e WebDAV diretos, como `/http/__torbox__/`, continuam respondendo. Pelo mount, ele também deixa de resolver; aponte qualquer biblioteca ou script que usava `__<name>__` para `__all__`.
+Cada conta configurada ganha um diretório `__<name>__`. Ele tem tudo o que aquela conta tem e fixa as leituras nela. `__torbox__/Some.Release/` transmite apenas do TorBox, e de mais nenhum lugar. A pasta própria de uma conta fica de fora da listagem da raiz da montagem, já que `__all__` é a mesma biblioteca. Caminhos HTTP e WebDAV diretos, como `/http/__torbox__/`, ainda respondem. Pela montagem, eles também deixam de resolver; aponte qualquer biblioteca ou script que usava `__<name>__` para `__all__`.
 
-Uma biblioteca grande demora um pouco no primeiro carregamento. Até terminar, `/dav/movies/` responde 503 e o mount pode não listar nada.
+Uma biblioteca grande demora um pouco no primeiro carregamento. Até terminar, `/dav/movies/` responde 503 e a montagem pode não listar nada.
 
 ## Executando várias contas {#running-several-accounts}
 

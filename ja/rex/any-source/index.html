@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -921,18 +921,16 @@ Start-ScheduledTask rex</code></pre>
 <li><strong>rex-direct や自分の証明書なしでポート 32400 を転送する。</strong> Plex アプリは平文の HTTP アドレスを受け取ることになり、app.plex.tv はそれを拒否します。</li>
 </ul>
 <h3 id="rex-direct">rex-direct</h3>
-<p>rex-direct は DMM 版の plex.direct で、デフォルトで有効になっています。ルーターで、ポート 32400 (TCP) を rex のマシンに転送してください。それだけで完了です。再起動は不要です。</p>
-<p>rex が DMM でクレームされると、2 つの名前が割り当てられます。1 つ目は <code translate="no" v-pre>&lt;hash&gt;.rex-direct.debridmediamanager.com</code> で、自宅の公開 IP を指します。2 つ目は <code translate="no" v-pre>lan.&lt;hash&gt;.rex-direct.debridmediamanager.com</code> で、rex の LAN IP を指します。両方の名前に証明書が発行されます。最初の証明書は発行まで数分かかります。rex のログには発行中であることが表示され、その後 <code translate="no" v-pre>rex-direct:</code> の行で各名前が表示されます。新しい自宅の IP や証明書の更新は自動で反映されます。1 つの Plex アカウントには最大 10 個の rex-direct 名を登録できます。</p>
-<p>自宅では、app.plex.tv を含む Plex アプリが <code translate="no" v-pre>lan.</code> の名前を使えます。この名前はネットワーク経由で直接 rex に接続するので、ポート転送が必要なのは外出先からのアクセスだけです。app.plex.tv では、Chrome が確認を求めてきたらローカルネットワーク上のデバイスへのアクセスを許可してください。許可しないと公開名に切り替わり、その場合はポート転送が必要になります。<doc-anchor-trigger to="#what-you-should-see">期待どおりに動いているか確認する</doc-anchor-trigger> で両方の名前を確認できます。</p>
-<p>ルーターが rex に別の外部ポートを転送している場合は、<doc-anchor-trigger to="#step-1-install-rex">手順 1</doc-anchor-trigger> に示すシステムごとの方法で <code translate="no" v-pre>REX_DIRECT_PORT=&lt;that port&gt;</code> キーを追加し、rex を再起動してください。ポート転送でフィード API が開くわけではありません。<doc-anchor-trigger to="#keep-the-port-private">ポートを非公開に保つ</doc-anchor-trigger> を参照してください。</p>
+<p>rex-direct は、DMM における plex.direct の代わりとなる機能で、デフォルトで有効になっています。ルーターでポート 32400 (TCP) を rex のマシンへ転送してください。それだけで、再起動は不要です。</p>
+<p>rex を claim すると、DMM から 2 つの名前が割り当てられます。1 つ目は <code translate="no" v-pre>&lt;hash&gt;.rex-direct.debridmediamanager.com</code> で、自宅のグローバル IP を指します。2 つ目は <code translate="no" v-pre>lan.&lt;hash&gt;.rex-direct.debridmediamanager.com</code> で、rex の LAN IP を指します。どちらの名前にも証明書が付きます。最初の証明書は発行まで数分かかります。rex のログには発行中と表示され、その後 <code translate="no" v-pre>rex-direct:</code> の行に各名前が出てきます。自宅の IP が変わった場合や証明書を更新した場合も、自動で反映されます。1 つの Plex アカウントで持てる rex-direct の名前は最大 10 個です。自宅では、app.plex.tv を含む Plex アプリが <code translate="no" v-pre>lan.</code> の名前を使えます。この名前はネットワーク内から直接 rex に届くので、ポート開放は外出先からの接続にだけ必要です。app.plex.tv では、Chrome からローカルネットワーク上のデバイスへのアクセス許可を求められたら許可してください。許可しないと公開側の名前に切り替わり、その場合はポート開放が必要になります。<doc-anchor-trigger to="#what-you-should-see">期待される結果</doc-anchor-trigger> で両方の名前を確認できます。</p>
+<p>もしルーターがrexへ別の外部ポートを転送している場合は、<doc-anchor-trigger to="#step-1-install-rex">ステップ1</doc-anchor-trigger>に示す方法で、お使いのシステムに<code translate="no" v-pre>REX_DIRECT_PORT=&lt;that port&gt;</code>キーを追加し、rexを再起動してください。ポート転送だけではフィードAPIは開きません。<doc-anchor-trigger to="#keep-the-port-private">ポートを非公開に保つ</doc-anchor-trigger>を参照してください。</p>
 <h3 id="rex-direct-over-ipv6">rex-direct over IPv6</h3>
-<p>ご自宅の回線にパブリックIPv4がなく(CGNATやDS-Lite)、IPv6は使える場合向けの設定です。DMMがIPv6アドレスでrexに接続して同じサーバーだと確認できたら、rexのrex-directの名前もそのアドレスに向けます。rex nightly 2026.11.08以降が必要で、Dockerを使う場合はホストネットワークにしてください。</p>
-<p>IPv6にはポート転送もポートマッピングもありません。rexは内側と外側で同じポートを使う必要があるので、<code translate="no" v-pre>REX_DIRECT_PORT</code>は未設定のままにしてください。ルーターのファイアウォールで、ポート32400へのTCP接続を、IPv6経由でrexのマシンに許可します。rexは起動(またはclaim)から1分後にIPv6を通知し、その後は6時間ごとに通知します。ですので、ルールを追加してからrexを起動するか、追加後にrexを再起動してください。1分ほどすると、ログに両方のアドレスが表示されます:</p>
+<p>パブリックIPv4がなく（CGNATまたはDS-Lite）、IPv6が使える回線向けの設定です。DMMがIPv6アドレスでrexに接続し、同じサーバーであることを確認できたら、rex-directの名前もそのアドレスを指すように設定します。rex nightly 2026.11.08以降が必要で、Dockerではホストネットワーキングを使ってください。</p>
+<p>IPv6にはポートフォワードもポートマッピングもありません。rexは内側と外側で同じポートを使う必要があるため、<code translate="no" v-pre>REX_DIRECT_PORT</code>は未設定のままにしてください。ルーターのファイアウォールで、IPv6経由でrexマシンのポート32400へのTCP接続を許可します。rexは起動後（またはclaimされた後）1分でIPv6を公開し、その後は6時間ごとに公開します。そのため、ルールはrexを起動する前に追加するか、追加後にrexを再起動してください。1分ほどすると、ログに両方のアドレスが表示されます。</p>
 <div id="rex-direct-over-ipv6-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">rex-direct: https://&lt;hash&gt;.rex-direct.debridmediamanager.com:32400 -&gt; &lt;IPv4&gt; and &lt;IPv6&gt;</code></pre>
 </doc-codeblock></div>
-<p>数分たっても<code translate="no" v-pre>and &lt;IPv6&gt;</code>を含む行が出ない場合、DMMはIPv6経由でrexに到達できていません。ファイアウォールのルールと、Dockerのrexがホストネットワークを使っているかを確認してください。Windowsでは、rexはWindowsの一時的なIPv6アドレスを通知します。このアドレスはおおむね毎日置き換えられます。一時アドレスを無効にするには、管理者権限のPowerShellで<code translate="no" v-pre>netsh interface ipv6 set privacy state=disabled</code>を実行し、その後rexを再起動して固定のアドレスを通知させてください。</p>
-<p>この行の<code translate="no" v-pre>&lt;IPv4&gt;</code>はプロバイダーの共有アドレスで、rexには届きません。視聴に使うデバイスもIPv6に対応している必要があります。ほとんどのモバイル回線はIPv6に対応しています。IPv4だけのホテルやオフィスのネットワークでは、この方法でrexには接続できません。</p>
+<p>数分以内に<code translate="no" v-pre>and &lt;IPv6&gt;</code>を含む行が表示されない場合、DMMはIPv6経由でrexに到達できていません。ファイアウォールのルールと、Dockerのrexがホストネットワーキングを使っているかを確認してください。Windowsでは、rexはWindowsの一時的なIPv6アドレスを公開します。このアドレスは約1日ごとに置き換えられます。一時アドレスを無効にするには、管理者権限のPowerShellで<code translate="no" v-pre>netsh interface ipv6 set privacy state=disabled</code>を実行し、その後rexを再起動して固定のアドレスを公開させてください。ログの行にある<code translate="no" v-pre>&lt;IPv4&gt;</code>はプロバイダーの共有アドレスで、rexには届きません。そのため、視聴に使うデバイスもIPv6に対応している必要があります。多くのモバイル回線はIPv6に対応しています。IPv4しかないホテルやオフィスのネットワークからは、この方法ではrexに接続できません。</p>
 <h3 id="tailscale-serve">Tailscale serve</h3>
 <p><a href="https://tailscale.com/download">Tailscale</a> を rex を動かすマシンと、視聴に使うデバイスの両方にインストールして、同じアカウントでサインインしてください。その後、rex のマシンで次を実行します:</p>
 <div id="tailscale-serve-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1086,9 +1084,7 @@ docker compose logs -f rex</code></pre>
 <h2 id="keep-the-port-private">ポートを非公開にする</h2>
 <p>rex はフィード API にパスワードを求めません。この API には、このマシン、ホームネットワーク（10.x、172.16-31.x、192.168.x、169.254.x およびプライベート IPv6 アドレス）、Tailscale（100.64-127.x）からの接続にだけ応答します。それ以外からのアクセスには、API が存在しないかのように応答します。そのため、<doc-anchor-trigger to="#rex-direct">rex-direct</doc-anchor-trigger> のために rex のポートを転送しても、IPv6 経由で通しても、API は外部に公開されません。外部からの訪問者にルーター自身のアドレスを割り当てるルーターでは、その訪問者がローカルからのアクセスに見えてしまい、フィードがインターネットに公開されてしまいます。そのため、アプリは上記のいずれかのネットワークからプッシュする必要があります。家庭用ルーターの背後では、ホームネットワークの範囲内の IPv6 アドレスを持つデバイスも対象になります。そのため、rex の IPv6 に名前解決されるホスト名は家庭内で使えます。VPS の場合は、プライベートネットワーク上のアドレスで rex を指定してください。rex のマシン上にあるプロキシは、rex からはローカルに見えます。そのため、インターネットに面したプロキシでは、<doc-anchor-trigger to="#caddy">Caddy</doc-anchor-trigger> の例のように <code translate="no" v-pre>/rex/*</code> を必ずブロックしたままにしてください。</p>
 <h2 id="updating">アップデート</h2>
-<p><doc-anchor-trigger to="#step-1-install-rex">ステップ1</doc-anchor-trigger>のダウンロードブロックをもう一度実行してください。プログラムと<code translate="no" v-pre>data/</code>は置き換えられますが、<code translate="no" v-pre>rex.db</code>、キー、<code translate="no" v-pre>claim_state.json</code>、<code translate="no" v-pre>rex-direct.json</code>はそのまま残ります。その後、ステップ1に書いてあるとおりにrexを再起動してください。rexは自分で更新されません。</p>
-<p>Windowsの場合は、ダウンロードブロックの前に<code translate="no" v-pre>Stop-Process -Name rex</code>を実行してください。Windowsでは実行中の<code translate="no" v-pre>rex.exe</code>を置き換えられないためです。ダウンロードのあとには<code translate="no" v-pre>Start-ScheduledTask rex</code>を実行します。</p>
-<p>その後rexが<code translate="no" v-pre>unrecognized arguments</code>で終了した場合は、rexの起動コマンドからエラーに出てくるフラグを削除してください。rexにはもうそのフラグがありません。</p>
+<p>rex は自動では更新されません。<doc-anchor-trigger to="#step-1-install-rex">ステップ 1</doc-anchor-trigger> のダウンロードブロックをもう一度実行してください（プログラムと <code translate="no" v-pre>data/</code> は置き換えられ、<code translate="no" v-pre>rex.db</code>、キー、<code translate="no" v-pre>claim_state.json</code>、<code translate="no" v-pre>rex-direct.json</code> はそのまま残ります）。その後、ステップ 1 に書かれた方法で rex を再起動します。Windows では、実行中の <code translate="no" v-pre>rex.exe</code> は置き換えられないため、ダウンロードブロックの前に <code translate="no" v-pre>Stop-Process -Name rex</code> を実行し、後に <code translate="no" v-pre>Start-ScheduledTask rex</code> を実行してください。その後 rex が <code translate="no" v-pre>unrecognized arguments</code> で終了した場合は、rex の起動コマンドから、エラーに出てくるフラグを削除してください。rex にはそのフラグがもうないためです。</p>
 <h2 id="later-restore-move-remove">あとで: 復元、移動、削除</h2>
 <h3 id="restore-a-backup">バックアップを復元</h3>
 <p>rex を停止し、その横にある <code translate="no" v-pre>rex.db</code>、<code translate="no" v-pre>rex.db-wal</code>、<code translate="no" v-pre>rex.db-shm</code> を削除してください。バックアップのファイルを rex のフォルダに入れてから、rex を起動します。古い <code translate="no" v-pre>rex.db-wal</code> を残したままにすると、復元が元に戻ってしまいます。</p>

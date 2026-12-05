@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -708,17 +708,18 @@ launchctl load ~/Library/LaunchAgents/com.zurg.plist</code></pre>
 # manual LaunchAgent: launchctl stop com.zurg &amp;&amp; sleep 2 &amp;&amp; launchctl start com.zurg</code></pre>
 </doc-codeblock></div>
 <h3 id="update-zurg">Обновление zurg</h3>
+<p>Версия сборки от спонсора обновляет себя сама:</p>
 <div id="update-zurg-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cd ~/zurg
 ./zurg update
 ./zurg service restart</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>update</code> берёт самую свежую nightly-сборку. Он скачивает её, проверяет, что новый бинарник сообщает ожидаемую версию, и только потом заменяет им старый, переименовывая файл. Поэтому работающий процесс никогда не перезаписывается. Если установлена уже самая новая сборка, команда так и говорит и ничего не меняет.</p>
-<p><code translate="no" v-pre>update</code> входит в GitHub под тем аккаунтом, который вы использовали при установке. Для этого установщик хранит GitHub CLI в <code translate="no" v-pre>~/zurg/bin</code>. Если <code translate="no" v-pre>update</code> пишет, что не нашёл GitHub-учётные данные, значит ваша установка старше этого изменения. Выполните обновление через установщик один раз, и после этого <code translate="no" v-pre>zurg update</code> будет работать. Эта же команда обновляет и сборку, которая слишком старая, чтобы иметь <code translate="no" v-pre>zurg update</code>.</p>
+<p><code translate="no" v-pre>update</code> берёт самый свежий nightly. Он скачивает его, проверяет, что новый бинарник сообщает ту версию, которую ожидал, и только потом подменяет старый переименованием, поэтому запущенный процесс никогда не перезаписывается. Если установлена самая свежая сборка, команда так и скажет и ничего не меняет.</p>
+<p><code translate="no" v-pre>update</code> входит в GitHub под тем аккаунтом, с которым вы делали установку. Для этого установщик хранит GitHub CLI в <code translate="no" v-pre>~/zurg/bin</code>. Если <code translate="no" v-pre>update</code> пишет, что не нашёл GitHub-учётных данных, значит, ваша установка старше этого изменения. Запустите обновление через установщик один раз, и после этого <code translate="no" v-pre>zurg update</code> будет работать. Эта же команда обновляет и сборку, которая слишком старая, чтобы в ней был <code translate="no" v-pre>zurg update</code>.</p>
 <div id="update-zurg-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/install.sh | bash -s update</code></pre>
 </doc-codeblock></div>
-<p>Вместо этого можно задать переменную <code translate="no" v-pre>GITHUB_TOKEN</code>. Используйте классический токен с областью <code translate="no" v-pre>repo</code> от аккаунта GitHub, у которого есть доступ к zurg.</p>
+<p>Вместо этого можно задать <code translate="no" v-pre>GITHUB_TOKEN</code>. Используйте классический токен с областью <code translate="no" v-pre>repo</code> от аккаунта GitHub, у которого есть доступ к zurg.</p>
 <p>Вручную скачайте новый zip <code translate="no" v-pre>darwin-arm64</code> (<code translate="no" v-pre>darwin-amd64</code> на Mac с Intel) со страницы <a href="https://github.com/debridmediamanager/zurg/releases">Релизы</a> так же, как в Шаге 2, а затем:</p>
 <div id="update-zurg-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cd ~/zurg
@@ -728,7 +729,7 @@ unzip -o ~/Downloads/zurg-*-darwin-arm64.zip   # on an Intel Mac: zurg-*-darwin-
 chmod +x zurg
 ./zurg service start               # manual LaunchAgent: launchctl start com.zurg</code></pre>
 </doc-codeblock></div>
-<p>Удаляйте старый бинарник, а не перезаписывайте его на месте. Если перезаписать файл, он сохранит тот же inode и потеряет ad-hoc подпись кода, и macOS тогда убивает новую сборку при запуске. Симптом такой: процесс сразу завершается и ничего не выводит. Именно поэтому <code translate="no" v-pre>zurg update</code> заменяет файл переименованием.</p>
+<p>Удаляйте старый бинарник, а не перезаписывайте его на месте. Перезапись файла сохраняет тот же inode и сбрасывает его ad-hoc подпись кода, и тогда macOS убивает новую сборку при запуске. Симптом такой: процесс сразу завершается без какого-либо вывода. Именно поэтому <code translate="no" v-pre>zurg update</code> заменяет файл переименованием.</p>
 <h2 id="troubleshooting">Устранение неполадок</h2>
 <h3 id="operation-not-permitted-when-mounting">&quot;Operation not permitted&quot; при монтировании</h3>
 <p>macFUSE нужно одобрить в System Settings:</p>

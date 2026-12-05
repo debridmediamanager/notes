@@ -108,5 +108,3 @@ ssh AbCdEfGhIjKlMnOpQrSt:dXB0ZXJt...@upterm.debridmediamanager.com -p 2222
 要复制文件，会话 ID 里的 `:` 会让 `scp` 混乱，所以改为把它作为用户名传入：`scp -P 2222 -o User=<everything before the @> file upterm.debridmediamanager.com:file`。
 
 完成后，请对方输入 `exit`。
-
-（之前的译文被退回：代码片段不一致。请保持结构完全不变。）

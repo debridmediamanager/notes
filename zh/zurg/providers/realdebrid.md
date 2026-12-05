@@ -7,12 +7,11 @@ zurg 最初是为 [Real-Debrid](http://real-debrid.com/?id=20476302) 做的服�
 ## 获取 API 令牌 {#get-the-api-token}
 
 登录并打开 [real-debrid.com/apitoken](http://real-debrid.com/?id=20476354)。
+令牌是一长串十六进制字符串，把整串都复制下来。
 
-令牌是一长串十六进制字符串。请完整复制。
-
-!!!warning 先关闭自动远程流量
-在你的[账户页面](http://real-debrid.com/?id=20476410)中，确保 **Use my
-Remote Traffic automatically when needed** 未勾选。保持开启的话，普通播放会在你不知情的情况下消耗你的远程流量额度。
+!!!warning 先关闭自动使用远程流量
+在你的 [账户页面](http://real-debrid.com/?id=20476410) 里，确保 **Use my
+Remote Traffic automatically when needed** 没有勾选。如果保持勾选，它会在你不知情的情况下，把远程流量额度用在普通的串流上。
 !!!
 
 ## 配置它 {#configure-it}

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Контракт API SABnzbd, который используют Sonarr и Radarr (develop) | DMM + zurg + rex</title>
     <meta name="title" content="Контракт API SABnzbd, который используют Sonarr и Radarr (develop) | DMM + zurg + rex">
-    <meta name="description" content="Источник истины: файлы, загруженные с raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... на 2026-08-22. Каждый номер строки ниже взят из этих файлов.">
+    <meta name="description" content="Источник истины: файлы, полученные с raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... на 2026-08-22. Каждый номер строки ниже взят из этих файлов.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/ru/zurg/internals/sabnzbd-client-contract/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ru/zurg/internals/sabnzbd-client-contract/">
     <meta property="og:title" content="Контракт API SABnzbd, который используют Sonarr и Radarr (develop) | DMM + zurg + rex">
-    <meta property="og:description" content="Источник истины: файлы, загруженные с raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... на 2026-08-22. Каждый номер строки ниже взят из этих файлов.">
+    <meta property="og:description" content="Источник истины: файлы, полученные с raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... на 2026-08-22. Каждый номер строки ниже взят из этих файлов.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="ru_RU">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ru/zurg/internals/sabnzbd-client-contract/">
     <meta name="twitter:title" content="Контракт API SABnzbd, который используют Sonarr и Radarr (develop) | DMM + zurg + rex">
-    <meta name="twitter:description" content="Источник истины: файлы, загруженные с raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... на 2026-08-22. Каждый номер строки ниже взят из этих файлов.">
+    <meta name="twitter:description" content="Источник истины: файлы, полученные с raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... на 2026-08-22. Каждый номер строки ниже взят из этих файлов.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/ru/zurg/internals/sabnzbd-client-contract.md">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -412,10 +412,12 @@
 
                 <!-- Page content  -->
 <h1 id="sabnzbd-api-contract-as-consumed-by-sonarr-and-radarr-develop">Контракт API SABnzbd, который используют Sonarr и Radarr (develop)</h1>
-<p>Источник истины: файлы, загруженные с <code translate="no" v-pre>raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...</code> на <strong>2026-08-22</strong>. Каждый номер строки ниже взят из этих файлов.</p>
-<p>Этот документ хранит объяснение того, почему <code translate="no" v-pre>internal/sabnzbd</code> отвечает именно так, как отвечает. Ничего в этом пакете не меняй без абзаца ниже, который объясняет, что клиент делает с полем. Неверный тег структуры не вызывает ошибку: клиент просто читает ноль. А неверное значение enum бросает исключение внутри его десериализатора и роняет весь опрос. Как подключить Sonarr или Radarr к zurg, см. <a href="../../guides/sonarr-radarr/">sabnzbd.md</a>.</p>
-<p>Если в разделе не сказано иное, <strong>SAB-файлы двух репозиториев побайтово идентичны</strong>, за исключением UTF-8 BOM и переименования <code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> / <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code>, а номера строк совпадают один в один. Поэтому каждая ссылка <code translate="no" v-pre>Sabnzbd*</code> относится к обоим репозиториям на одной и той же строке. Пути <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/Sabnzbd/...</code> одинаковы в обоих. Проверенные различия записаны в §6.</p>
-<p>Ничего здесь не является домыслом о самом SAB: каждое утверждение описывает поведение <em>клиента</em>. Там, где я указываю семантику Newtonsoft.Json или среды выполнения .NET (а не код Sonarr), я говорю об этом явно.</p>
+<p>Источник истины: файлы, полученные с <code translate="no" v-pre>raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...</code>
+на <strong>2026-08-22</strong>. Каждый номер строки ниже взят из этих файлов.</p>
+<p>Это здесь как запись того, почему <code translate="no" v-pre>internal/sabnzbd</code> отвечает именно в таком виде. Ничего в этом пакете не следует менять без абзаца ниже, который объясняет, что клиент делает с полем. Неправильный struct tag не вызывает ошибку, клиент просто читает ноль. А неправильное значение enum выбрасывает исключение в его десериализаторе и роняет весь опрос. Как указать Sonarr или Radarr на zurg, см. <a href="../../guides/sonarr-radarr/">sabnzbd.md</a>.</p>
+<p>Если в разделе не сказано иное, <strong>файлы SAB в двух репозиториях побайтово идентичны, за исключением UTF-8 BOM и переименования <code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> / <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code>, а номера строк совпадают один в один.</strong> Поэтому каждая ссылка <code translate="no" v-pre>Sabnzbd*</code> относится к обоим репозиториям на одной и той же строке. Пути <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/Sabnzbd/...</code> одинаковы в обоих. Проверенные различия записаны в §6.</p>
+<p>Здесь нет домыслов о самом SAB: каждое утверждение описывает то, что делает <em>клиент</em>. Когда я описываю семантику Newtonsoft.Json или среды выполнения .NET (а не код Sonarr), я явно об этом говорю.</p>
+<hr>
 <h2 id="0-transport-level-rules-these-bite-first">0. Правила уровня транспорта (их нужно знать в первую очередь)</h2>
 <h3 id="01-url-shape">0.1 Формат URL</h3>
 <p><code translate="no" v-pre>SabnzbdProxy.BuildRequest</code> (<code translate="no" v-pre>SabnzbdProxy.cs:162-185</code>):</p>
@@ -464,10 +466,9 @@
 (<code translate="no" v-pre>src/NzbDrone.Common/Http/HttpException.cs:18</code>). <strong>Тела ответа в сообщении нет.</strong> Поэтому 401 с
 <code translate="no" v-pre>{&quot;error&quot;:&quot;API Key Incorrect&quot;}</code> не распознаётся в <code translate="no" v-pre>TestAuthentication</code>
 (<code translate="no" v-pre>Sabnzbd.cs:424,429</code> сравнивают <code translate="no" v-pre>ex.Message</code>), и тест подключения вместо этого показывает общее &quot;Test was aborted due to an error&quot;. <strong>Эмулируйте SAB: HTTP 200 + <code translate="no" v-pre>{&quot;status&quot;: false, &quot;error&quot;: &quot;...&quot;}</code>.</strong></p>
-<p>(Предыдущий перевод был отклонён: фрагменты кода не совпадают. Сохраните структуру точно.)</p>
 <h3 id="03-deserializer-settings-drives-every-field-name-and-type-question">0.3 Настройки десериализатора (определяют все вопросы о именах полей и типах)</h3>
-<p>Весь трафик SAB проходит через <code translate="no" v-pre>NzbDrone.Common.Serializer.Json</code>
-(<code translate="no" v-pre>src/NzbDrone.Common/Serializer/Newtonsoft.Json/Json.cs:21-37</code>) — это <strong>Newtonsoft</strong>, а не System.Text.Json:</p>
+<p>Все payload&#x27;ы SAB проходят через <code translate="no" v-pre>NzbDrone.Common.Serializer.Json</code>
+(<code translate="no" v-pre>src/NzbDrone.Common/Serializer/Newtonsoft.Json/Json.cs:21-37</code>) — <strong>Newtonsoft</strong>, а не System.Text.Json:</p>
 <div id="03-deserializer-settings-drives-every-field-name-and-type-question-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">DateTimeZoneHandling  = DateTimeZoneHandling.Utc,
 NullValueHandling     = NullValueHandling.Ignore,
@@ -476,50 +477,52 @@ DefaultValueHandling  = DefaultValueHandling.Include,
 ContractResolver      = new CamelCasePropertyNamesContractResolver()
 Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, VersionConverter, HttpUriConverter</code></pre>
 </doc-codeblock></div>
-<p>Что из этого следует (это семантика Newtonsoft, а не код Sonarr):</p>
-<retype-table copy-text="| Настройка | Что это значит для эмулятора |
+<p>Последствия (семантика Newtonsoft, а не код Sonarr):</p>
+<retype-table copy-text="| Настройка | Эффект на эмуляторе |
 |---|---|
-| `CamelCasePropertyNamesContractResolver` | C#-свойство `Storage` связывается с `storage`, `PP` с `pp`, `Misc` с `misc`. Newtonsoft также делает сопоставление свойств без учёта регистра, так что настоящие ключи SAB в snake_case/нижнем регистре связываются в любом случае. |
-| `StringEnumConverter` (глобальный) | Применяется к `SabnzbdDownloadStatus`, у которого **нет** конвертера на уровне свойства. Неизвестные имена enum вызывают `JsonSerializationException`. Целые числа тоже принимаются (`AllowIntegerValues` по умолчанию true). |
-| `NullValueHandling.Ignore` | Работает и на **чтении**: JSON `null` оставляет член C# со значением из конструктора. Так что `&quot;categories&quot;: null` сохраняет пустой список из конструктора, а `&quot;misc&quot;: null` оставляет `Misc` равным null (значения по умолчанию в конструкторе нет) → NRE, см. §3.4. |
-| `MissingMemberHandling` (по умолчанию `Ignore`) | Лишние поля в вашем payload безвредны. Отправляйте полное настоящее тело SAB. |
-| `Culture` (по умолчанию `InvariantCulture`) | Числовые строки вроде `&quot;1024.00&quot;` должны использовать `.` как разделитель дробной части и не содержать разделителей тысяч. |">
+| `CamelCasePropertyNamesContractResolver` | C# `Storage` привязывается к `storage`, `PP` к `pp`, `Misc` к `misc`. Newtonsoft также делает поиск свойства без учёта регистра, так что настоящие snake_case/lowercase ключи SAB привязываются в любом случае. |
+| `StringEnumConverter` (глобальный) | Применяется к `SabnzbdDownloadStatus`, у которого **нет** конвертера на уровне свойства. Неизвестные имена enum выбрасывают `JsonSerializationException`. Целые числа тоже принимаются (`AllowIntegerValues` по умолчанию true). |
+| `NullValueHandling.Ignore` | Работает и на **чтении**: JSON `null` оставляет член C# со значением из конструктора. Поэтому `&quot;categories&quot;: null` сохраняет пустой список из конструктора, а `&quot;misc&quot;: null` оставляет `Misc` равным null (значения по умолчанию в конструкторе нет) → NRE, см. §3.4. |
+| `MissingMemberHandling` (по умолчанию `Ignore`) | Лишние поля в payload не страшны. Отправляйте полное реальное тело SAB. |
+| `Culture` (по умолчанию `InvariantCulture`) | Числовые строки вида `&quot;1024.00&quot;` должны использовать `.` как десятичный разделитель и не содержать разделителей тысяч. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>Настройка</th>
-<th>Что это значит для эмулятора</th>
+<th>Эффект на эмуляторе</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>CamelCasePropertyNamesContractResolver</code></td>
-<td>C#-свойство <code translate="no" v-pre>Storage</code> связывается с <code translate="no" v-pre>storage</code>, <code translate="no" v-pre>PP</code> с <code translate="no" v-pre>pp</code>, <code translate="no" v-pre>Misc</code> с <code translate="no" v-pre>misc</code>. Newtonsoft также делает сопоставление свойств без учёта регистра, так что настоящие ключи SAB в snake_case/нижнем регистре связываются в любом случае.</td>
+<td>C# <code translate="no" v-pre>Storage</code> привязывается к <code translate="no" v-pre>storage</code>, <code translate="no" v-pre>PP</code> к <code translate="no" v-pre>pp</code>, <code translate="no" v-pre>Misc</code> к <code translate="no" v-pre>misc</code>. Newtonsoft также делает поиск свойства без учёта регистра, так что настоящие snake_case/lowercase ключи SAB привязываются в любом случае.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>StringEnumConverter</code> (глобальный)</td>
-<td>Применяется к <code translate="no" v-pre>SabnzbdDownloadStatus</code>, у которого <strong>нет</strong> конвертера на уровне свойства. Неизвестные имена enum вызывают <code translate="no" v-pre>JsonSerializationException</code>. Целые числа тоже принимаются (<code translate="no" v-pre>AllowIntegerValues</code> по умолчанию true).</td>
+<td>Применяется к <code translate="no" v-pre>SabnzbdDownloadStatus</code>, у которого <strong>нет</strong> конвертера на уровне свойства. Неизвестные имена enum выбрасывают <code translate="no" v-pre>JsonSerializationException</code>. Целые числа тоже принимаются (<code translate="no" v-pre>AllowIntegerValues</code> по умолчанию true).</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>NullValueHandling.Ignore</code></td>
-<td>Работает и на <strong>чтении</strong>: JSON <code translate="no" v-pre>null</code> оставляет член C# со значением из конструктора. Так что <code translate="no" v-pre>&quot;categories&quot;: null</code> сохраняет пустой список из конструктора, а <code translate="no" v-pre>&quot;misc&quot;: null</code> оставляет <code translate="no" v-pre>Misc</code> равным null (значения по умолчанию в конструкторе нет) → NRE, см. §3.4.</td>
+<td>Работает и на <strong>чтении</strong>: JSON <code translate="no" v-pre>null</code> оставляет член C# со значением из конструктора. Поэтому <code translate="no" v-pre>&quot;categories&quot;: null</code> сохраняет пустой список из конструктора, а <code translate="no" v-pre>&quot;misc&quot;: null</code> оставляет <code translate="no" v-pre>Misc</code> равным null (значения по умолчанию в конструкторе нет) → NRE, см. §3.4.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>MissingMemberHandling</code> (по умолчанию <code translate="no" v-pre>Ignore</code>)</td>
-<td>Лишние поля в вашем payload безвредны. Отправляйте полное настоящее тело SAB.</td>
+<td>Лишние поля в payload не страшны. Отправляйте полное реальное тело SAB.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Culture</code> (по умолчанию <code translate="no" v-pre>InvariantCulture</code>)</td>
-<td>Числовые строки вроде <code translate="no" v-pre>&quot;1024.00&quot;</code> должны использовать <code translate="no" v-pre>.</code> как разделитель дробной части и не содержать разделителей тысяч.</td>
+<td>Числовые строки вида <code translate="no" v-pre>&quot;1024.00&quot;</code> должны использовать <code translate="no" v-pre>.</code> как десятичный разделитель и не содержать разделителей тысяч.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>Json.Deserialize&lt;T&gt;</code> пробрасывает дальше только <code translate="no" v-pre>JsonReaderException</code>, но с более понятным сообщением (<code translate="no" v-pre>Json.cs:39-50</code>);
-<code translate="no" v-pre>Json.TryDeserialize&lt;T&gt;</code> глотает <strong>только</strong> <code translate="no" v-pre>JsonReaderException</code> и <code translate="no" v-pre>JsonSerializationException</code>
-(<code translate="no" v-pre>Json.cs:99-117</code>). Всё остальное (например, <code translate="no" v-pre>ArgumentException</code> из конвертера timeleft или NRE из конвертера priority) выходит наружу.</p>
+<p><code translate="no" v-pre>Json.Deserialize&lt;T&gt;</code> перебрасывает только <code translate="no" v-pre>JsonReaderException</code> с более понятным сообщением (<code translate="no" v-pre>Json.cs:39-50</code>);
+<code translate="no" v-pre>Json.TryDeserialize&lt;T&gt;</code> проглатывает <strong>только</strong> <code translate="no" v-pre>JsonReaderException</code> и <code translate="no" v-pre>JsonSerializationException</code>
+(<code translate="no" v-pre>Json.cs:99-117</code>). Всё остальное (например, <code translate="no" v-pre>ArgumentException</code> из конвертера timeleft или NRE
+из конвертера priority) вылетает наружу.</p>
+<hr>
 <h2 id="1-every-mode-every-parameter-every-field-consumed">1. Каждый режим, каждый параметр, каждое используемое поле</h2>
 <h3 id="11-modeversion--sabnzbdproxygetversion-sabnzbdproxycs85-95">1.1 <code translate="no" v-pre>mode=version</code> — <code translate="no" v-pre>SabnzbdProxy.GetVersion</code> (<code translate="no" v-pre>SabnzbdProxy.cs:85-95</code>)</h3>
 <p>Запрос: <code translate="no" v-pre>GET /api?mode=version&amp;apikey=KEY&amp;output=json</code></p>
@@ -1028,7 +1031,7 @@ everything else                               -&gt; Downloading   (:93)</code></
 <ul>
 <li>
 <p><code translate="no" v-pre>mode=retry&amp;value={id}</code> (<code translate="no" v-pre>SabnzbdProxy.cs:148-160</code>, ответ <code translate="no" v-pre>{status, nzo_id}</code> →
-<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>). У <code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> <strong>нет вызывающего кода</strong> ни в одном из репозиториев.</p>
+<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>). <code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> <strong>нигде не вызывается</strong> ни в одном из репозиториев.</p>
 </li>
 <li>
 <p><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code> (<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>, то есть <code translate="no" v-pre>mode=get_cats</code>) <strong>полностью не используется</strong> ни в одном из репозиториев.</p>
@@ -1037,6 +1040,7 @@ everything else                               -&gt; Downloading   (:93)</code></
 <p><code translate="no" v-pre>Sabnzbd.ValidatePath</code> (<code translate="no" v-pre>Sabnzbd.cs:576-592</code>) приватный и никогда не вызывается (мёртвый код).</p>
 </li>
 </ul>
+<hr>
 <h2 id="2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling">2. <code translate="no" v-pre>SabnzbdDownloadStatus</code> и <code translate="no" v-pre>SabnzbdPriority</code> — точный состав членов, обработка unknown/null</h2>
 <h3 id="21-sabnzbdprioritycs-complete-file">2.1 <code translate="no" v-pre>SabnzbdPriority.cs</code> (полный файл)</h3>
 <div id="21-sabnzbdprioritycs-complete-file-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1756,7 +1760,6 @@ public bool RemoveFailedDownloads    { get; set; } = true;</code></pre>
 <p>Покрытие фикстурами <code translate="no" v-pre>SabnzbdFixture.cs:693-803</code>: папка удаляется рекурсивно, файл удаляется, ничего не происходит, если путь не существует, и вообще ничего не делается (даже проверка <code translate="no" v-pre>FolderExists</code>), когда <code translate="no" v-pre>deleteData</code> равен false.</p>
 </li>
 </ul>
-<p>(Предыдущий перевод был отклонён: кодовые фрагменты не совпадают. Сохраните структуру в точности.)</p>
 <h3 id="54-transfer-mode-is-the-file-moved-or-copied">5.4 Режим переноса: файл перемещается или копируется?</h3>
 <p><code translate="no" v-pre>Sabnzbd</code> ставит <code translate="no" v-pre>CanMoveFiles = true</code> для <strong>каждого</strong> элемента, и в очереди (<code translate="no" v-pre>Sabnzbd.cs:76</code>), и в истории (<code translate="no" v-pre>Sabnzbd.cs:135</code>). Путь автоматического импорта такой: <code translate="no" v-pre>CompletedDownloadService.Import</code> → <code translate="no" v-pre>ProcessPath(outputPath, ImportMode.Auto, …)</code> (Sonarr <code translate="no" v-pre>CompletedDownloadService.cs:148-151</code>), а дальше:</p>
 <p>Sonarr <code translate="no" v-pre>src/NzbDrone.Core/MediaFiles/EpisodeImport/ImportApprovedEpisodes.cs:139-152</code>
@@ -1776,7 +1779,7 @@ switch (importMode)
 <p><code translate="no" v-pre>TransferMode</code> (<code translate="no" v-pre>src/NzbDrone.Common/Disk/TransferMode.cs:5-15</code>) помечен как <code translate="no" v-pre>[Flags]</code>:
 <code translate="no" v-pre>None=0, Move=1, Copy=2, HardLink=4, HardLinkOrCopy = Copy|HardLink</code>.</p>
 <h3 id="55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import">5.5 Если Move не удался, будет ли копирование? — <strong>Нет. Неудачное перемещение означает неудачный импорт.</strong></h3>
-<p><code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code> (побайтово идентичен в обоих репозиториях, проверено).
+<p><code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code> (побайтово идентичен в обоих репозиториях — проверено).
 <code translate="no" v-pre>TransferFile</code>, <code translate="no" v-pre>:256-392</code>; ветка <code translate="no" v-pre>TransferMode.Move</code> в <code translate="no" v-pre>:360-389</code>:</p>
 <div id="55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">if (mode.HasFlag(TransferMode.Move))
@@ -1801,8 +1804,8 @@ switch (importMode)
 }</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><strong>Единственный</strong> запасной вариант с копированием — это особый случай <code translate="no" v-pre>isCifs &amp;&amp; !isSameMount</code> в <code translate="no" v-pre>:378-385</code>, который завязан на <code translate="no" v-pre>targetMount.DriveFormat == &quot;cifs&quot;</code> (<code translate="no" v-pre>:342</code>). Он выбирается <em>заранее</em> по формату диска, а не в ответ на ошибку.</li>
-<li><code translate="no" v-pre>TryMoveFileVerified</code> (<code translate="no" v-pre>:487-503</code>) перехватывает исключение, вызывает <code translate="no" v-pre>RollbackPartialMove</code> (если только это не <code translate="no" v-pre>FileAlreadyExistsException</code>) и <strong>пробрасывает</strong> его дальше:</li>
+<li>Единственный запасной вариант с копированием — это особый случай <code translate="no" v-pre>isCifs &amp;&amp; !isSameMount</code> в <code translate="no" v-pre>:378-385</code>, который определяется по <code translate="no" v-pre>targetMount.DriveFormat == &quot;cifs&quot;</code> (<code translate="no" v-pre>:342</code>). Он выбирается <em>заранее</em> по формату диска, а не как реакция на ошибку.</li>
+<li><code translate="no" v-pre>TryMoveFileVerified</code> (<code translate="no" v-pre>:487-503</code>) перехватывает исключение, вызывает <code translate="no" v-pre>RollbackPartialMove</code> (если только это не <code translate="no" v-pre>FileAlreadyExistsException</code>) и <strong>пробрасывает его дальше</strong>:</li>
 </ul>
 <div id="55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">private void TryMoveFileVerified(string sourcePath, string targetPath, long originalSize)
@@ -1820,12 +1823,13 @@ switch (importMode)
 }</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><code translate="no" v-pre>VerifyFile</code> (<code translate="no" v-pre>:505-524</code>) сравнивает размер назначения с размером источника, ждёт 3 с (<code translate="no" v-pre>WaitForIO</code>, <code translate="no" v-pre>:467-471</code>), проверяет ещё раз и затем бросает <code translate="no" v-pre>IOException(&quot;File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.&quot;)</code>.</li>
-<li>Этот <code translate="no" v-pre>IOException</code> поднимается через <code translate="no" v-pre>EpisodeFileMovingService.TransferFile</code> (<code translate="no" v-pre>:151</code>) в общий <code translate="no" v-pre>catch (Exception e)</code> в <code translate="no" v-pre>ImportApprovedEpisodes.cs:218-222</code> (Radarr <code translate="no" v-pre>:197-201</code>) и превращается в <code translate="no" v-pre>ImportResult(importDecision, &quot;Failed to import episode&quot;)</code> / <code translate="no" v-pre>&quot;Failed to import movie&quot;</code>. <strong>Копирование не пробуется.</strong></li>
-<li>Другие предварительные проверки с <code translate="no" v-pre>IOException</code> в том же методе: источник совпадает с назначением (<code translate="no" v-pre>:270</code>, <code translate="no" v-pre>:277</code>) и «Destination cannot be a child of the source» (<code translate="no" v-pre>:312-315</code>).</li>
+<li><code translate="no" v-pre>VerifyFile</code> (<code translate="no" v-pre>:505-524</code>) сравнивает размер файла в месте назначения с размером источника, ждёт 3 с (<code translate="no" v-pre>WaitForIO</code>, <code translate="no" v-pre>:467-471</code>), проверяет ещё раз и затем бросает <code translate="no" v-pre>IOException(&quot;File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.&quot;)</code>.</li>
+<li>Это <code translate="no" v-pre>IOException</code> поднимается выше через <code translate="no" v-pre>EpisodeFileMovingService.TransferFile</code> (<code translate="no" v-pre>:151</code>) в общий <code translate="no" v-pre>catch (Exception e)</code> в <code translate="no" v-pre>ImportApprovedEpisodes.cs:218-222</code> (Radarr <code translate="no" v-pre>:197-201</code>), и в результате получается <code translate="no" v-pre>ImportResult(importDecision, &quot;Failed to import episode&quot;)</code> / <code translate="no" v-pre>&quot;Failed to import movie&quot;</code>. <strong>Копирование не пробуется.</strong></li>
+<li>Другие <code translate="no" v-pre>IOException</code> предварительных проверок в том же методе: источник == цель (<code translate="no" v-pre>:270</code>, <code translate="no" v-pre>:277</code>) и &quot;Destination cannot be a child of the source&quot; (<code translate="no" v-pre>:312-315</code>).</li>
 </ul>
-<p>Важная оговорка: это особенность рантайма .NET, а не код Sonarr. <code translate="no" v-pre>DiskProviderBase.MoveFileInternal</code> (<code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301</code>) — это обычный <code translate="no" v-pre>File.Move</code>, а .NET в Unix при <code translate="no" v-pre>EXDEV</code> от <code translate="no" v-pre>rename()</code> переключается на копирование с последующим удалением. Поэтому перемещение между файловыми системами обычно всё равно проходит успешно, но это запасной вариант рантайма, а не Sonarr. А вот не пройдут: назначение, размер которого отличается от источника, и любое исключение, которое само <code translate="no" v-pre>File.Move</code> выдаёт (EACCES, EPERM, EROFS на источнике и т. п.).</p>
-<p><code translate="no" v-pre>TransferFolder</code> (<code translate="no" v-pre>:44-137</code>) используется в других путях кода. Обрати внимание на <code translate="no" v-pre>:124-131</code>: после перемещения папки он не удаляет источник, если в нём осталось больше 100 МБ файлов (<code translate="no" v-pre>IOException(&quot;Large files still exist in {sourcePath} after folder move, not deleting source folder&quot;)</code>).</p>
+<p>Важно: это особенность рантайма .NET, а не код Sonarr. <code translate="no" v-pre>DiskProviderBase.MoveFileInternal</code> (<code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301</code>) — это обычный <code translate="no" v-pre>File.Move</code>, и .NET в Unix при ответе <code translate="no" v-pre>rename()</code> с <code translate="no" v-pre>EXDEV</code> переходит на копирование с последующим удалением. Поэтому перенос между разными файловыми системами обычно всё равно проходит успешно — как <em>рантайм</em>-запасной вариант, а не как Sonarr. А вот что <strong>не</strong> прощается, так это место назначения, размер которого отличается от источника, или любое исключение, которое сам <code translate="no" v-pre>File.Move</code> выбрасывает (EACCES, EPERM, EROFS на источнике, …).</p>
+<p><code translate="no" v-pre>TransferFolder</code> (<code translate="no" v-pre>:44-137</code>) используется в других путях кода; обрати внимание на <code translate="no" v-pre>:124-131</code> — после переноса папки он не удаляет источник, если остаётся больше 100 МБ файлов (<code translate="no" v-pre>IOException(&quot;Large files still exist in {sourcePath} after folder move, not deleting source folder&quot;)</code>).</p>
+<hr>
 <h2 id="6-the-two-health-checks">6. Две проверки состояния</h2>
 <h3 id="61-downloadclientrootfoldercheck--the-one-place-sonarr-and-radarr-genuinely-differ">6.1 <code translate="no" v-pre>DownloadClientRootFolderCheck</code> — <strong>единственное место, где Sonarr и Radarr действительно отличаются</strong></h3>
 <p>Sonarr <code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/DownloadClientRootFolderCheck.cs:51</code>:</p>
@@ -1908,16 +1912,24 @@ switch (importMode)
 пропускают <code translate="no" v-pre>DownloadClientException</code> и <code translate="no" v-pre>HttpRequestException</code> (запись в debug-лог), а любое другое исключение
 логируют как ошибку.</p>
 <h3 id="62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs">6.2 <code translate="no" v-pre>RemotePathMappingCheck</code> — путь локального клиента (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs</code>)</h3>
-<p>Короткое замыкание на <code translate="no" v-pre>:51-54</code>: если <code translate="no" v-pre>EnableCompletedDownloadHandling</code> выключен, проверка ничего не делает.</p>
-<p>Для каждого <code translate="no" v-pre>folder</code> из <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code>:</p>
+<p>Досрочный выход на <code translate="no" v-pre>:51-54</code>: если <code translate="no" v-pre>EnableCompletedDownloadHandling</code> выключен, проверка ничего не делает.</p>
+<p>Для каждой <code translate="no" v-pre>folder</code> из <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code>:</p>
 <ol>
 <li>
 <p><strong><code translate="no" v-pre>!folder.IsValid</code></strong> (<code translate="no" v-pre>:68</code>) — <code translate="no" v-pre>OsPath.IsValid</code> = <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code>
-(<code translate="no" v-pre>OsPath.cs:228</code>). На не-Windows это сводится к <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> плюс проверке через <code translate="no" v-pre>Path.GetInvalidPathChars()</code> (<code translate="no" v-pre>PathExtensions.cs:143-182</code>, <code translate="no" v-pre>:403-411</code>). Ошибки, по порядку:</p>
+(<code translate="no" v-pre>OsPath.cs:228</code>). На не-Windows это сводится к <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> плюс проверке
+<code translate="no" v-pre>Path.GetInvalidPathChars()</code> (<code translate="no" v-pre>PathExtensions.cs:143-182</code>, <code translate="no" v-pre>:403-411</code>). Ошибки, по порядку:</p>
 <ul>
-<li><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code> (ключ в Radarr: <code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>), якорь <code translate="no" v-pre>#bad-remote-path-mapping</code></li>
-<li><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>BadDockerPath</code>, якорь <code translate="no" v-pre>#docker-bad-remote-path-mapping</code></li>
-<li>иначе → …<code translate="no" v-pre>LocalWrongOSPath</code>, якорь <code translate="no" v-pre>#bad-download-client-settings</code></li>
+<li>
+<p><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code> (ключ в Radarr:
+<code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>), якорь <code translate="no" v-pre>#bad-remote-path-mapping</code></p>
+</li>
+<li>
+<p><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>BadDockerPath</code>, якорь <code translate="no" v-pre>#docker-bad-remote-path-mapping</code></p>
+</li>
+<li>
+<p>иначе → …<code translate="no" v-pre>LocalWrongOSPath</code>, якорь <code translate="no" v-pre>#bad-download-client-settings</code></p>
+</li>
 </ul>
 </li>
 <li><strong><code translate="no" v-pre>!_diskProvider.FolderExists(folder.FullPath)</code></strong> (<code translate="no" v-pre>:115</code>):
@@ -1928,15 +1940,19 @@ switch (importMode)
 </ul>
 </li>
 </ol>
-<p><strong>Для локального клиента (<code translate="no" v-pre>IsLocalhost</code> true, не Docker) проверка сводится к двум требованиям:</strong>
-путь к корневой папке вывода, который сообщает клиент, должен быть абсолютным <em>для той ОС, на которой работают Sonarr/Radarr</em>, и
-он должен <strong>существовать как папка на хосте Sonarr/Radarr</strong>. <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> должен быть виден
-процессу *arr, а не только эмулятору. <strong>Проверки на запись здесь нет.</strong></p>
-<p>Событийная перегрузка (<code translate="no" v-pre>:178-368</code>) срабатывает на <code translate="no" v-pre>EpisodeImportFailedEvent</code> (в Radarr:
-<code translate="no" v-pre>MovieImportFailedEvent</code>) и, что важно, снова вызывает <code translate="no" v-pre>client.GetItems()</code>, чтобы найти <code translate="no" v-pre>OutputPath</code> неудавшейся загрузки (<code translate="no" v-pre>:232</code>).</p>
-<p>Ни одна проверка здоровья не требует, чтобы папка вывода была <em>доступна для записи</em>. <code translate="no" v-pre>FolderWritable</code>
-(<code translate="no" v-pre>DiskProviderBase.cs:126-143</code> в Sonarr / <code translate="no" v-pre>:127-144</code> в Radarr), который записывает и удаляет <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code>, используется в
-<code translate="no" v-pre>RootFolderService.Add</code> (Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) и в <code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>), а <strong><code translate="no" v-pre>TestFolder</code> никогда не вызывается SAB-клиентом</strong>.</p>
+<p><strong>Для локального клиента (<code translate="no" v-pre>IsLocalhost</code> равно true, не Docker) это сводится к двум требованиям:</strong>
+выходная корневая папка должна быть абсолютным путём <em>для той ОС, на которой работает Sonarr/Radarr</em>, и она
+должна <strong>существовать на хосте Sonarr/Radarr</strong> как директория. <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> должна быть видна
+процессу *arr, а не только эмулятору. <strong>Проверки на возможность записи здесь нет.</strong></p>
+<p>Перегрузка, управляемая событиями (<code translate="no" v-pre>:178-368</code>), срабатывает на <code translate="no" v-pre>EpisodeImportFailedEvent</code> (Radarr:
+<code translate="no" v-pre>MovieImportFailedEvent</code>) и, что важно, снова вызывает <code translate="no" v-pre>client.GetItems()</code>, чтобы найти
+<code translate="no" v-pre>OutputPath</code> упавшей загрузки (<code translate="no" v-pre>:232</code>).</p>
+<p>Ни одна проверка не требует, чтобы выходная папка была <em>доступна для записи</em>. <code translate="no" v-pre>FolderWritable</code>
+(<code translate="no" v-pre>DiskProviderBase.cs:126-143</code> Sonarr / <code translate="no" v-pre>:127-144</code> Radarr) — она записывает и удаляет
+<code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code>) — используется в
+<code translate="no" v-pre>RootFolderService.Add</code> (Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) и в
+<code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>), а <strong><code translate="no" v-pre>TestFolder</code> никогда не вызывается SAB-клиентом.</strong></p>
+<hr>
 <h2 id="7-sonarr-vs-radarr--the-complete-diff">7. Sonarr и Radarr — полный diff</h2>
 <p>Каждый загруженный файл был сверен через diff. Результаты:</p>
 <p><strong>Побайтово идентичны, кроме UTF-8 BOM в копиях Sonarr</strong> (поэтому номера строк совпадают точно):</p>
@@ -2244,17 +2260,16 @@ switch (importMode)
 <li><code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> должна существовать как директория <strong>на хосте Sonarr/Radarr</strong>, а не только там, где работает эмулятор, иначе <code translate="no" v-pre>RemotePathMappingCheck</code> выдаст ошибку. Ей не обязательно быть доступной для записи.</li>
 </ol>
 <h2 id="configuring-a-larger-completion-window">Настройка большего окна завершения</h2>
-<p>Оба клиента по умолчанию используют <code translate="no" v-pre>DownloadClientHistoryLimit</code> равным 60. Когда zurg сохраняет завершённые лишние задания в <code translate="no" v-pre>queue</code>, он повторяет это окно. Если поднять только лимит клиента, некоторые задания попадут и в очередь, и в историю, и тогда приоритет будет у очереди.</p>
-<p>При большом бэклоге задайте <code translate="no" v-pre>sabnzbd.history_limit</code> в zurg и <code translate="no" v-pre>DownloadClientHistoryLimit</code> в клиентах одинаковым, например 500. Так за один опрос будет видно больше завершённых и неудачных заданий. Если несколько клиентов используют разные значения, оставьте в zurg самое маленькое из лимитов клиентов. Этот расширенный параметр клиента не отображается в ресурсе конфигурации клиента загрузки Sonarr v4 API. Перед правкой сохранённой конфигурации клиента сделайте резервную копию и остановите клиент.</p>
+<p>Оба клиента по умолчанию задают <code translate="no" v-pre>DownloadClientHistoryLimit</code> равным 60. zurg повторяет это окно, когда оставляет завершённые лишние задания в <code translate="no" v-pre>queue</code>. Если увеличить только лимит в клиенте, некоторые задания окажутся сразу и в queue, и в history, а queue в таком случае важнее.</p>
+<p>Если очередь большая, задайте <code translate="no" v-pre>sabnzbd.history_limit</code> в zurg и <code translate="no" v-pre>DownloadClientHistoryLimit</code> в клиентах одинаковым, например 500. Так за один опрос будет видно больше завершённых и неудачных заданий. Если несколько клиентов используют разные значения, оставьте в zurg самый маленький лимит из клиентов. Этой расширенной настройки клиента нет в ресурсе конфигурации download-client для Sonarr v4 API, поэтому перед редактированием сохранённой конфигурации клиента сделайте резервную копию и остановите клиент.</p>
 <div id="configuring-a-larger-completion-window-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">sabnzbd:
   enabled: true
   history_limit: 500</code></pre>
 </doc-codeblock></div>
-<p>По умолчанию остаётся 60; нулевое и отрицательное значение тоже означает значение по умолчанию. Диагностический запрос истории с другим лимитом никогда не меняет настроенное окно. Предупреждения о том, что клиент не может обработать задание, всё равно нужно проверять. Большее окно позволит другим заданиям дойти до импорта, пока эти предупреждения занимают места в истории.</p>
-<p>Проверка доступности перед завершением берёт первые шестнадцать статей и последнюю статью каждого файла с содержимым. Так ловится пропавшая статья в заголовке медиафайла, которую не замечала прежняя проверка только по первой статье. Для каждого файла с содержимым загружается первая статья, чтобы проверить идентичность статьи и то, что тело всё ещё отдаётся сервером (провайдер может ответить на STAT для статьи, тело которой он уже удалил). Если в релизе файлов меньше шестнадцати, добираются случайно выбранные статьи, до шестнадцати тел на релиз. Всего загружается не больше шестидесяти четырёх тел; тело, которое уже есть в кэше статей, повторно не запрашивается. Остальная часть выборки проверяется через STAT. Это не проверяет каждую статью и не доказывает, что медиафайл декодируется.</p>
-<p>Запросы STAT группируются по файлам, поэтому выборка тратит одно резервирование соединения из пула вместо семнадцати. Лимит соединений аккаунта при этом не повышается. Если пакет не удался, проверка переходит к отдельным запросам STAT.</p>
-<p>Ошибки сервера оставляют задание в очереди на повтор. Подтверждённо отсутствующие статьи приводят к неудачной загрузке до первого уведомления о завершении.</p>
+<p>По умолчанию остаётся 60; нулевое и отрицательное значение тоже приводит к этому умолчанию. Диагностический запрос истории с другим лимитом никогда не меняет настроенное окно. Предупреждения, которые клиент не может разрешить, всё равно нужно проверить; большее окно позволит другим заданиям дойти до импорта, пока эти предупреждения занимают слоты истории.</p>
+<p>Проверка доступности перед завершением берёт первые шестнадцать статей и последнюю статью каждого файла с контентом. Так ловится пропавшая статья в заголовке медиа, которую раньше пропускала проверка только по первой статье. Загружается первая статья каждого файла с контентом — она проверяет идентичность статьи и то, что тело всё ещё отдаётся (провайдер может ответить STAT на статью, тело которой он уже удалил), а также случайно выбранные статьи, до шестнадцати тел для релиза с меньшим количеством файлов, и не более шестидесяти четырёх тел всего. Тело, которое уже есть в кэше статей, повторно не загружается. STAT покрывает остальную выборку. Это не проверяет каждую статью и не доказывает, что медиа декодируется. Запросы STAT группируются по файлу, поэтому выборка тратит одно резервирование пула вместо семнадцати, и при этом не увеличивается разрешённое число соединений аккаунта. Если пакет не удался, выполняются отдельные STAT-запросы.
+Ошибки сервера оставляют задание в очереди на повтор; подтверждённо отсутствующие статьи приводят к неудачной загрузке до первого уведомления о завершении.</p>
 
                 
                 <!-- Required only on API pages -->

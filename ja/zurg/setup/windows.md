@@ -141,17 +141,15 @@ qbittorrent:
 - **`mount_path: "Z:"`** はここではドライブ文字であり、POSIX パスではありません。空いている文字であれば何でも使えます。
 - **`magic.enabled: true` はそのまま残してください。** このマシンから Sonarr や Radarr でインポートしたい場合に必要です。インポートは `__magic__` 内でのリネームになるため、これがないとインポートのたびに完全なダウンロードが発生してしまいます。下の Usenet の手順も同じです。
 
-（以前の翻訳は却下されました: コードスパンが一致していませんでした。構造は完全に維持してください。）
-
 ### 起動してログを読む {#start-it-and-read-the-log}
 
-とりあえず、シンプルな方法で zurg を起動しましょう。フォルダー内で PowerShell ウィンドウを開き、次を実行します。
+今回はまずシンプルな方法で zurg を起動します。フォルダー内で PowerShell ウィンドウを開き、次を実行してください:
 
 ```powershell
 PS C:\Users\you\zurg> .\zurg.exe --config config.yml
 ```
 
-最初に行われるのは Real-Debrid のネットワークテストです。各ダウンロードリージョンでテスト用リンクの制限を解除し、レイテンシを測定します。20秒ほどかかります。そのあと、重要なログ行が表示されます。
+最初に行われるのは Real-Debrid のネットワークテストです。各ダウンロードリージョンでテストリンクを unrestrict（制限解除）し、レイテンシーを測定します。約20秒かかります。その後、重要な行が表示されます:
 
 ```
 INFO  network_test  Network test completed!
@@ -163,17 +161,15 @@ INFO  zurg          Starting server on http://[::]:9999
 INFO  rclone        rclone started with mount Z:, union local C:\Users\you\zurg\data\local
 ```
 
-ログには API キーそのものは表示されません。キーは `data\qbittorrent-apikey` に保存されています。その後、ライブラリのスキャンが始まります。初回起動時はアカウント内のすべてのトレントを読み込むため、データ量が多いアカウントでは少し時間がかかります。このスキャンは、アカウント上の他の処理とプロバイダーの API 上限を共有します。
+ログにキーそのものは表示されません。キーは `data\qbittorrent-apikey` にあります。その後ライブラリのスキャンが始まります。初回起動時はアカウント内のすべてのトレントを読み込むため、アカウントが大きいと時間がかかります。このスキャンはプロバイダーの API 枠を、アカウント上の他のすべての処理と共有します。**スキャン中は、`__magic__` が *Library is still loading* と応答します**。これは想定どおりの動作で、不具合ではありません。
 
-**スキャン中は、`__magic__` が *Library is still loading* と応答します。** これは想定どおりの動作で、不具合ではありません。
-
-表示されることがある警告が一つあります。既知のもので、致命的ではありません。
+表示されることがある警告が一つあります。既知のもので、致命的ではありません:
 
 | 警告 | 内容 |
 |---|---|
-| `Debug logging is enabled` | 生成される設定はデフォルトで詳細ログ（verbose）になっています。`log_level: INFO` を追加すると静かになります。 |
+| `Debug logging is enabled` | 生成される設定はデフォルトで詳細ログになっています。`log_level: INFO` を追加すると静かになります。 |
 
-![PowerShell ウィンドウで動いている zurg](../../assets/windows-setup/20-console-rd.webp)
+![PowerShell ウィンドウで動作する zurg](../../assets/windows-setup/20-console-rd.webp)
 
 ### ダッシュボード {#the-dashboard}
 

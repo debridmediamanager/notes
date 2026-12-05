@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -514,52 +514,53 @@
 <h2 id="step-3-invite-your-people-again">الخطوة 3. دعوة أصدقائك مرة أخرى</h2>
 <p>ينبغي أن تُدعى عائلتك وأصدقاؤك إلى خادم Plex الخاص بك، لا إلى rex. rex خادم جديد على حساب جديد، لذا ادعهم من هناك، وسيقبلون الدعوة كما يحدث مع أي مشاركة: <a href="../sharing/">شارك rex مع العائلة والأصدقاء</a>.</p>
 <h2 id="step-4-retire-plex-optional">الخطوة 4. إيقاف Plex (اختياري)</h2>
-<p><strong>أوقف Plex نهائيًا.</strong> على لينكس، شغّل <code translate="no" v-pre>sudo systemctl disable --now plexmediaserver</code>. في Docker، أوقف الحاوية الخاصة به واحذفها من ملف compose. على ويندوز وmacOS، أغلق Plex Media Server واحذفه من التطبيقات التي تبدأ مع تسجيل الدخول.</p>
+<p>فقط لاستبدال Plex. تخطَّ هذا القسم إذا كنت تريد الاحتفاظ بالاثنين.</p>
+<p><strong>أوقف Plex نهائياً.</strong> على لينكس، شغّل <code translate="no" v-pre>sudo systemctl disable --now plexmediaserver</code>. في Docker، أوقف الحاوية الخاصة به وأزلها من ملف compose. على ويندوز وmacOS، أغلق Plex Media Server وأزله من التطبيقات التي تبدأ عند تسجيل الدخول.</p>
 <p><strong>انقل rex إلى المنفذ 32400</strong> إذا كان يعمل على <code translate="no" v-pre>32500</code> بجانب Plex على الجهاز نفسه:</p>
 <ol>
-<li>احذف <code translate="no" v-pre>--port 32500</code> من أمر تشغيل rex (أو من سطر <code translate="no" v-pre>command:</code> في Docker) ثم أعد تشغيل rex، كما يوضح <a href="../any-source/#step-1-install-rex">Install rex</a> لنظامك. على ويندوز، اسمح بالمنفذ 32400 والمنفذين الخاصين بالاكتشاف عبر جدار الحماية كما تفعل تلك الخطوة.</li>
-<li>أعطِ المصدر الخاص بك العنوان الجديد لـ rex، وهو <code translate="no" v-pre>http://192.168.1.20:32400</code> (عنوان IP الخاص بجهاز rex على الشبكة المحلية)، ثم أعد تشغيله: <code translate="no" v-pre>rex_url</code> في zurg، أو <strong>rex&#x27;s address</strong> في صفحة الإعدادات الخاصة بـ rex-stremio.</li>
-<li>غيّر <code translate="no" v-pre>32500</code> إلى <code translate="no" v-pre>32400</code> في أي مكان آخر أدخلت فيه عنوان rex، مثل Kometa.</li>
-<li>مع rex-direct، وجّه إعادة توجيه المنفذ 32400 في جهاز التوجيه (router) الخاص بك إلى جهاز rex، واحذف قاعدة المنفذ <code translate="no" v-pre>32500</code>. عبر IPv6، غيّر قاعدة جدار الحماية من <code translate="no" v-pre>32500</code> إلى <code translate="no" v-pre>32400</code> وأعد تشغيل rex، ليعرض عنوان IPv6 الخاص به على المنفذ الجديد.</li>
+<li>احذف <code translate="no" v-pre>--port 32500</code> من أمر تشغيل rex (أو من السطر <code translate="no" v-pre>command:</code> في Docker) وأعد تشغيل rex، كما يوضح <a href="../any-source/#step-1-install-rex">تثبيت rex</a> لنظامك. على ويندوز، اسمح بالمنفذ 32400 والمنفذين الخاصين بالاكتشاف عبر جدار الحماية كما تفعل تلك الخطوة.</li>
+<li>أعطِ المصدر الخاص بك عنوان rex الجديد، <code translate="no" v-pre>http://192.168.1.20:32400</code> (عنوان LAN الخاص بـ rex)، ثم أعد تشغيله: <code translate="no" v-pre>rex_url</code> في zurg، أو <strong>rex&#x27;s address</strong> في صفحة الإعدادات الخاصة بـ rex-stremio.</li>
+<li>غيّر <code translate="no" v-pre>32500</code> إلى <code translate="no" v-pre>32400</code> في أي مكان آخر أعطيت فيه عنوان rex، مثل Kometa.</li>
+<li>مع rex-direct، وجّه تحويل المنفذ 32400 في جهاز التوجيه (router) إلى جهاز rex، واحذف تحويل <code translate="no" v-pre>32500</code>. عبر IPv6، غيّر قاعدة جدار الحماية من <code translate="no" v-pre>32500</code> إلى <code translate="no" v-pre>32400</code> وأعد تشغيل rex، ليعرض IPv6 الخاص به على المنفذ الجديد.</li>
 </ol>
-<p>بعد ذلك يستجيب rex على المنفذ 32400، وتجد تطبيقات Plex في المنزل جهاز rex تلقائيًا عبر شبكتك المحلية.</p>
-<p><strong>تستخدم zurg؟ نظّف إعدادات Plex فيه.</strong> قد يظل ملف إعدادات zurg يشير إلى Plex الذي أوقفته:</p>
-<retype-table copy-text="| في ملف `config.yml` الخاص بـ zurg | ما يجب فعله |
+<p>بعد ذلك يستجيب rex على المنفذ 32400، وتجد تطبيقات Plex في المنزل rex على شبكتك بنفسها.</p>
+<p><strong>تستخدم zurg؟ نظّف إعدادات Plex فيه.</strong> قد ما زال ملف إعدادات zurg يشير إلى Plex الذي أوقفته:</p>
+<retype-table copy-text="| في `config.yml` الخاص بـ zurg | ما الذي تفعله |
 |---|---|
-| `plex_server_url` و`plex_token` | احذفهما معًا، أو اضغط **Remove** بجانب Plex في لوحة تحكم zurg (صفحة الإعدادات، ثم **Media Server Integration**). هل تستخدم [قائمة مشاهدة Plex](../zurg/guides/plex-watchlist.md) الخاصة بـ zurg؟ احذف `plex_server_url` فقط، لأن قائمة المشاهدة تُقرأ من plex.tv باستخدام `plex_token` ولا تحتاج إلى خادم Plex. يمكنك بدلًا من ذلك توجيههما إلى rex: اضغط **Re-Auth** هناك، وسجّل الدخول بالحساب الجديد، ثم اختر rex. أما zurg بالإصدار 2026.10.27 والأحدث، فيرى أن الخادم هو rex، فلا يرسل إليه أي عمليات مسح أو مطابقة لـ Plex أو إصلاح للمواسم أو فحوصات لإعدادات Plex. في هذه الحالة يكون الرمز المميز (token) تابعًا للحساب الجديد، لذا ستتبع قائمة مشاهدة Plex ذلك الحساب |
-| `on_library_update` الذي يشغّل عملية مسح لـ Plex، مثل `plex_update.sh` | احذفه. يبلغ rex بكل تغيير مباشرة من zurg |
+| `plex_server_url` و`plex_token` | احذفهما كليهما، أو اضغط **Remove** بجانب Plex في لوحة تحكم zurg (صفحة الإعدادات، **Media Server Integration**). تستخدم [قائمة Plex للمشاهدة](../zurg/guides/plex-watchlist.md) في zurg؟ احذف `plex_server_url` فقط: تُقرأ القائمة من plex.tv باستخدام `plex_token` ولا تحتاج إلى خادم Plex. يمكنك بدلاً من ذلك توجيههما إلى rex: اضغط **Re-Auth** هناك، وسجّل الدخول بالحساب الجديد، واختر rex. يرى zurg الإصدار 2026.10.27 والأحدث أن الخادم هو rex، فلا يرسل إليه عمليات مسح ولا مطابقة Plex ولا إصلاحاً للمواسم ولا فحوصات إعدادات Plex. عندها يكون الرمز المميز للحساب الجديد، فستتبع قائمة Plex للمشاهدة ذلك الحساب |
+| `on_library_update` الذي يشغّل مسح Plex، مثل `plex_update.sh` | احذفه. يعلم rex بكل تغيير مباشرةً من zurg |
 | `plex_database_path` و`plex_scan_check_url` و`plex_scan_check_token` | احذفها. فهي تشير إلى Plex الذي أوقفته |
-| جهاز rclone الذي تركّبه (`rclone_enabled: true`، أو rclone تشغّله بنفسك) | أبقه إذا كانت Sonarr أو Radarr أو Bazarr أو أي تطبيق آخر يقرأ الملفات منه. إذا كان Plex هو القارئ الوحيد، يمكنك إيقافه، لأن rex يقرأ كل ملف من zurg مباشرة |">
+| جهاز rclone الذي تشغّله (`rclone_enabled: true`، أو rclone تشغّله بنفسك) | أبقِه إذا كانت Sonarr أو Radarr أو Bazarr أو أي تطبيق آخر تقرأ الملفات منه. إذا كان Plex هو القارئ الوحيد، يمكنك إيقافه: يقرأ rex كل ملف من zurg مباشرةً |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>في ملف <code translate="no" v-pre>config.yml</code> الخاص بـ zurg</th>
-<th>ما يجب فعله</th>
+<th>في <code translate="no" v-pre>config.yml</code> الخاص بـ zurg</th>
+<th>ما الذي تفعله</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>plex_server_url</code> و<code translate="no" v-pre>plex_token</code></td>
-<td>احذفهما معًا، أو اضغط <strong>Remove</strong> بجانب Plex في لوحة تحكم zurg (صفحة الإعدادات، ثم <strong>Media Server Integration</strong>). هل تستخدم <a href="../../zurg/guides/plex-watchlist/">قائمة مشاهدة Plex</a> الخاصة بـ zurg؟ احذف <code translate="no" v-pre>plex_server_url</code> فقط، لأن قائمة المشاهدة تُقرأ من plex.tv باستخدام <code translate="no" v-pre>plex_token</code> ولا تحتاج إلى خادم Plex. يمكنك بدلًا من ذلك توجيههما إلى rex: اضغط <strong>Re-Auth</strong> هناك، وسجّل الدخول بالحساب الجديد، ثم اختر rex. أما zurg بالإصدار 2026.10.27 والأحدث، فيرى أن الخادم هو rex، فلا يرسل إليه أي عمليات مسح أو مطابقة لـ Plex أو إصلاح للمواسم أو فحوصات لإعدادات Plex. في هذه الحالة يكون الرمز المميز (token) تابعًا للحساب الجديد، لذا ستتبع قائمة مشاهدة Plex ذلك الحساب</td>
+<td>احذفهما كليهما، أو اضغط <strong>Remove</strong> بجانب Plex في لوحة تحكم zurg (صفحة الإعدادات، <strong>Media Server Integration</strong>). تستخدم <a href="../../zurg/guides/plex-watchlist/">قائمة Plex للمشاهدة</a> في zurg؟ احذف <code translate="no" v-pre>plex_server_url</code> فقط: تُقرأ القائمة من plex.tv باستخدام <code translate="no" v-pre>plex_token</code> ولا تحتاج إلى خادم Plex. يمكنك بدلاً من ذلك توجيههما إلى rex: اضغط <strong>Re-Auth</strong> هناك، وسجّل الدخول بالحساب الجديد، واختر rex. يرى zurg الإصدار 2026.10.27 والأحدث أن الخادم هو rex، فلا يرسل إليه عمليات مسح ولا مطابقة Plex ولا إصلاحاً للمواسم ولا فحوصات إعدادات Plex. عندها يكون الرمز المميز للحساب الجديد، فستتبع قائمة Plex للمشاهدة ذلك الحساب</td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>on_library_update</code> الذي يشغّل عملية مسح لـ Plex، مثل <code translate="no" v-pre>plex_update.sh</code></td>
-<td>احذفه. يبلغ rex بكل تغيير مباشرة من zurg</td>
+<td><code translate="no" v-pre>on_library_update</code> الذي يشغّل مسح Plex، مثل <code translate="no" v-pre>plex_update.sh</code></td>
+<td>احذفه. يعلم rex بكل تغيير مباشرةً من zurg</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>plex_database_path</code> و<code translate="no" v-pre>plex_scan_check_url</code> و<code translate="no" v-pre>plex_scan_check_token</code></td>
 <td>احذفها. فهي تشير إلى Plex الذي أوقفته</td>
 </tr>
 <tr>
-<td>جهاز rclone الذي تركّبه (<code translate="no" v-pre>rclone_enabled: true</code>، أو rclone تشغّله بنفسك)</td>
-<td>أبقه إذا كانت Sonarr أو Radarr أو Bazarr أو أي تطبيق آخر يقرأ الملفات منه. إذا كان Plex هو القارئ الوحيد، يمكنك إيقافه، لأن rex يقرأ كل ملف من zurg مباشرة</td>
+<td>جهاز rclone الذي تشغّله (<code translate="no" v-pre>rclone_enabled: true</code>، أو rclone تشغّله بنفسك)</td>
+<td>أبقِه إذا كانت Sonarr أو Radarr أو Bazarr أو أي تطبيق آخر تقرأ الملفات منه. إذا كان Plex هو القارئ الوحيد، يمكنك إيقافه: يقرأ rex كل ملف من zurg مباشرةً</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>أعد تشغيل zurg بعد تعديل ملف الإعدادات.</p>
+<p>أعد تشغيل zurg بعد تعديل ملف إعداداته.</p>
 <h2 id="what-comes-along-and-what-does-not">ما الذي ينتقل وما الذي لا ينتقل</h2>
 <retype-table copy-text="| ما الذي ينتقل | الطريقة |
 |---|---|

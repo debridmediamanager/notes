@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1126,17 +1126,17 @@ docker compose up -d</code></pre>
 </doc-tab>
 </doc-tabs>
 <h3 id="move-rex-to-another-machine">将 rex 迁移到另一台机器</h3>
-<p>以下是翻译内容：</p>
-<p>备份方法与 <doc-anchor-trigger to="#step-5-watch-something">第 5 步</doc-anchor-trigger> 相同，然后按 <doc-anchor-trigger to="#remove-rex">删除 rex</doc-anchor-trigger> 第一个代码块的做法，在旧机器上彻底停止 rex。在新机器上执行 <doc-anchor-trigger to="#step-1-install-rex">第 1 步</doc-anchor-trigger>，但在把 rex 注册为服务之前，先把备份文件复制到 rex 的文件夹中。对你的 Plex 应用来说，这还是同一台服务器，仍然已认领并已共享。然后：</p>
+<p>备份方法同 <doc-anchor-trigger to="#step-5-watch-something">step 5</doc-anchor-trigger>，然后按 <doc-anchor-trigger to="#remove-rex">移除 rex</doc-anchor-trigger> 第一个代码块的做法，在旧机器上永久停止 rex。在新机器上，先执行 <doc-anchor-trigger to="#step-1-install-rex">step 1</doc-anchor-trigger>，但在把 rex 设为服务之前，先把备份中的文件复制到 rex 的文件夹里。对你的 Plex 应用来说，它还是同一台服务器，仍然已认领并已共享。然后：</p>
 <ul>
-<li>按照 <doc-anchor-trigger to="#step-4-connect-your-app">第 4 步</doc-anchor-trigger> 的做法，把应用改为新机器的局域网 IP。</li>
-<li>在 rex 在新机器上启动之前，把路由器的端口转发改到新机器，或者更新 IPv6 防火墙规则。rex-direct 域名保持不变，公网 IP 变化后会自动跟随。Tailscale serve 和 Caddy 需要在新机器上重新设置。</li>
+<li>按照 <doc-anchor-trigger to="#step-4-connect-your-app">step 4</doc-anchor-trigger> 的方法，把你的应用改成新机器的局域网 IP。</li>
+<li>把路由器的端口转发改到新机器上；如果用的是 IPv6 防火墙规则，则要在 rex 在新机器上启动之前完成修改。rex-direct 这个名称保持不变，会自动跟随新的公网 IP。Tailscale serve 和 Caddy 需要在新机器上重新设置。</li>
 </ul>
 <h3 id="move-rex-to-another-plex-account">将 rex 迁移到另一个 Plex 账号</h3>
 <p>如果 rex 所绑定的账号丢失或被封禁，或者你想让 rex 换到另一个账号上，请注册一个全新的账号，停止 rex，删除 rex 文件夹里的 <code translate="no" v-pre>claim_state.json</code>，然后启动 rex，重新执行<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">第 3 步</doc-anchor-trigger>：先认领，再重新分享给所有人。如果你还能登录旧账号，也请在那里把 rex 移除：打开 app.plex.tv，进入 <strong>Settings</strong>、<strong>Authorized Devices</strong>，按 <strong>Servers</strong> 筛选，然后把 rex 删掉。这两步就是解除认领的全部操作。rex 没有登出功能：Plex 的登出请求（<code translate="no" v-pre>DELETE /myplex/account</code>）会返回 200，但 rex 仍然保持认领状态。资料库、Fix Match、编辑内容以及 rex-direct 的名称都会保留，每个人的观看历史会在 rex 重新分享到其账号后恢复。</p>
 <h3 id="which-rex-do-i-run">我该运行哪个 rex？</h3>
 <p>rex 没有 version 命令。nightly 的日期写在下载的文件名里（<code translate="no" v-pre>2026.10.30.0040-nightly</code>），程序文件的修改时间也是同一个日期：Linux/macOS 用 <code translate="no" v-pre>ls -l ~/rex/rex</code>，Windows 用 <code translate="no" v-pre>(Get-Item $HOME\rex\rex.exe).LastWriteTime</code>。你的应用里显示的 Plex 版本不是 rex 的版本：rex 特意上报当前 Plex Media Server 的版本，所以应用会把它当作最新版，<strong>Check for Updates</strong> 也总是显示已是最新。</p>
 <h3 id="remove-rex">移除 rex</h3>
+<p>停止 rex 的运行:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-3">
 <template #title>Linux</template>
@@ -1152,7 +1152,7 @@ docker compose up -d</code></pre>
 </doc-tab>
 <doc-tab v-cloak id="windows-7">
 <template #title>Windows</template>
-<p>在管理员身份运行的 PowerShell 中：</p>
+<p>在以管理员身份运行的 PowerShell 中:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex
 Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
@@ -1165,7 +1165,7 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>然后停止你的应用向 rex 推送内容。在 app.plex.tv 中，用新账号打开 <strong>Settings</strong>，进入 <strong>Authorized Devices</strong>，按 <strong>Servers</strong> 筛选，然后移除 rex。删除路由器上的端口转发（或 IPv6 防火墙规则），并删除 rex 的文件夹。</p>
+<p>然后停止你的应用继续向 rex 推送。在 app.plex.tv 上用新账号登录，打开 <strong>Settings</strong>，再打开 <strong>Authorized Devices</strong>，按 <strong>Servers</strong> 筛选，然后移除 rex。删除路由器上的端口转发（或 IPv6 防火墙规则），并删除 rex 的文件夹。</p>
 <h3 id="getting-help">获取帮助</h3>
 <p>在 DMM <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 的 <strong>rex-support</strong> 论坛提问。<a href="../../guides/remote-help/">获取帮助</a> 里写了需要附上哪些信息，以及赞助者如何获得远程帮助。</p>
 <h2 id="when-something-is-wrong">出现问题时</h2>

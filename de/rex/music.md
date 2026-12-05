@@ -60,4 +60,4 @@ Die Musikbibliothek ist neu, daher ist sie noch in keiner Freigabe. Melde dich m
 - **Zwei Kopien eines Albums sind zwei Alben**, wie auf jedem Plex-Server: Eine FLAC-Kopie und eine MP3-Kopie werden jeweils als eigenes Album angezeigt.
 - **Getestet in Plexamp, Plex Web und Plex for Android.** Andere Plex-Apps und Plexamps Offline-Downloads wurden noch nicht ausprobiert.
 
-Um dein eigenes Musik-Addon zu schreiben, fang mit [Tutorial: ein Musik-Addon](addon-music.md) an; unter [Rex-Addons bauen](addons.md#music) findest du jedes Feld.
+Um dein eigenes Musik-Addon zu schreiben, fang mit [Tutorial: ein Musik-Addon](addon-music.md) an; unter [rex-Addons bauen](addons.md#music) findest du jedes Feld.

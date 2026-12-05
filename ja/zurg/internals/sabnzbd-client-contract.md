@@ -111,11 +111,10 @@ private static readonly Regex VersionRegex = new Regex(@"(?<major>\d+)\.(?<minor
 
 ### 1.2 `mode=get_config` — `SabnzbdProxy.GetConfig`（`SabnzbdProxy.cs:97-104`） {#12-modeget_config--sabnzbdproxygetconfig-sabnzbdproxycs97-104}
 
-`GET /api?mode=get_config&apikey=KEY&output=json`
+リクエスト: `GET /api?mode=get_config&apikey=KEY&output=json`
 
-`Json.Deserialize` を使っています（**Try** ではありません）。不正なボディがあると `GetConfig` から例外が投げられます。
-
-トップレベルは `{"config": {...}}` である必要があります（`Responses/SabnzbdConfigResponse.cs:5`）。フィールドについては §3 を参照してください。
+`Json.Deserialize` を使用します（Try **ではなく**）。不正な本文の場合、`GetConfig` から例外が投げられます。
+トップレベルは `{"config": {...}}` でなければなりません（`Responses/SabnzbdConfigResponse.cs:5`）。フィールドについては §3 を参照してください。
 
 ### 1.3 `mode=fullstatus` — `SabnzbdProxy.GetFullStatus`（`SabnzbdProxy.cs:106-114`） {#13-modefullstatus--sabnzbdproxygetfullstatus-sabnzbdproxycs106-114}
 
@@ -363,9 +362,13 @@ ordinal（序数）による文字列の完全一致です。カテゴリが `*`
 
 ### 1.11 プロキシには存在するが、一度も呼ばれないモード {#111-modes-that-exist-in-the-proxy-but-are-never-called}
 
-- `mode=retry&value={id}` (`SabnzbdProxy.cs:148-160`、レスポンス `{status, nzo_id}` → `Responses/SabnzbdRetryResponse.cs`)。`ISabnzbdProxy.RetryDownload` は、どちらのリポジトリにも**呼び出し元がありません**。
-- `Responses/SabnzbdCategoryResponse.cs`（`{"categories": [...]}`、つまり `mode=get_cats`）は、どちらのリポジトリでも**完全に参照されていません**。
-- `Sabnzbd.ValidatePath`（`Sabnzbd.cs:576-592`）は private で、一度も呼ばれていません（デッドコード）。
+- `mode=retry&value={id}`（`SabnzbdProxy.cs:148-160`、レスポンス `{status, nzo_id}` →
+  `Responses/SabnzbdRetryResponse.cs`）。`ISabnzbdProxy.RetryDownload` は両方のリポジトリで**呼び出し元がありません**。
+- `Responses/SabnzbdCategoryResponse.cs`（`{"categories": [...]}`、つまり `mode=get_cats`）は
+  **両方のリポジトリで完全に参照されていません**。
+- `Sabnzbd.ValidatePath`（`Sabnzbd.cs:576-592`）は private で、一度も呼び出されていません（デッドコード）。
+
+---
 
 ## 2. `SabnzbdDownloadStatus` と `SabnzbdPriority` — 正確なメンバーと unknown/null の扱い {#2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling}
 
@@ -471,7 +474,7 @@ public class SabnzbdConfig                                   // SabnzbdCategory.
 
 ### 3.2 `config.misc.*` — 読み取るキーの全一覧（`SabnzbdCategory.cs:23-37`） {#32-configmisc--the-complete-set-of-keys-read-sabnzbdcategorycs23-37}
 
-| JSON キー | C# 型 | 読み込み位置 | 用途 |
+| JSON キー | C# 型 | 読み取り箇所 | 用途 |
 |---|---|---|---|
 | `complete_dir` | `string` | `Sabnzbd.cs:218` | すべてのカテゴリパスの基準になります。 |
 | `tv_categories` | `string[]` | `Sabnzbd.cs:265, 493` | |
@@ -481,12 +484,11 @@ public class SabnzbdConfig                                   // SabnzbdCategory.
 | `date_categories` | `string[]` **via `SabnzbdStringArrayConverter`** | `Sabnzbd.cs:273, 511` | |
 | `enable_date_sorting` | `bool` | `Sabnzbd.cs:273, 511` | |
 | `pre_check` | `bool` | `Sabnzbd.cs:443` | |
-| `history_retention` | `string` | `Sabnzbd.cs:540, 561-573` | 旧バージョン向け。SAB < 4.3。 |
+| `history_retention` | `string` | `Sabnzbd.cs:540, 561-573` | 旧バージョン、SAB < 4.3。 |
 | `history_retention_option` | `string` | `Sabnzbd.cs:541, 544` | SAB >= 4.3。 |
 | `history_retention_number` | `int` | `Sabnzbd.cs:542, 553` | SAB >= 4.3。 |
 
-`SabnzbdStringArrayConverter`（`JsonConverters/SabnzbdStringArrayConverter.cs:25-39`）は、
-`date_categories`（`SabnzbdCategory.cs:30`）にだけ適用されます:
+`SabnzbdStringArrayConverter`（`JsonConverters/SabnzbdStringArrayConverter.cs:25-39`）は、`date_categories`（`SabnzbdCategory.cs:30`）にだけ適用されます：
 
 ```csharp
 if (reader.TokenType == JsonToken.String || reader.TokenType == JsonToken.Null)
@@ -503,21 +505,19 @@ else
 }
 ```
 
-JSON の**文字列**は要素が1つの配列になります。**null** は `[null]`（null を1つ含む配列）になります。**配列**はふつうどおりデシリアライズされます。それ以外（数値、オブジェクト）は例外が発生します。
-
-ドキュメントコメント（`:7-9`）: "On some properties sab serializes array of single item as plain string."
+JSON の**文字列**は要素が1つの配列になります。**null** は `[null]`（null を含む要素が1つの配列）になります。**配列**は普通にデシリアライズされます。それ以外（数値、オブジェクト）は例外を投げます。ドキュメントコメント（`:7-9`）には次のように書かれています：「一部のプロパティでは、sab は要素が1つの配列を単純な文字列としてシリアライズします。」
 
 ### 3.3 `config.categories[]` — `SabnzbdCategory`（`SabnzbdCategory.cs:39-48`） {#33-configcategories--sabnzbdcategory-sabnzbdcategorycs39-48}
 
-| JSON key | C# | 読み込み箇所 |
+| JSONキー | C# | 読み取り箇所 |
 |---|---|---|
-| `priority` | `int Priority` | 読み込まれない |
-| `pp` | `string PP` | 読み込まれない（`PP` の camelCase は `pp`） |
+| `priority` | `int Priority` | 読み取られない |
+| `pp` | `string PP` | 読み取られない（`PP` のcamelCaseは `pp`） |
 | `name` | `string Name` | `Sabnzbd.cs:251, 255, 458` |
-| `script` | `string Script` | 読み込まれない |
+| `script` | `string Script` | 読み取られない |
 | `dir` | `string Dir` | `Sabnzbd.cs:238`（`Dir.TrimEnd('*')`）、`Sabnzbd.cs:462`（`Dir.EndsWith("*")`） |
 
-`FullPath`（`OsPath`）は逆シリアル化されず、計算で求められます。
+`FullPath`（`OsPath`）はデシリアライズされるのではなく、計算されます。
 
 パスの組み立て — `Sabnzbd.GetCategories`（`Sabnzbd.cs:216-244`）:
 
@@ -547,9 +547,10 @@ foreach (var category in config.Categories)
 }
 ```
 
-`right.IsEmpty` のとき `OsPath.operator+`（`src/NzbDrone.Common/Disk/OsPath.cs:420-448`）は `left` を返すので、`dir: ""` の場合は `FullPath` がそのまま `complete_dir` になります。Unix 系のパスの `IsRooted` は `_path.StartsWith("/")`（`OsPath.cs:142-145`）です。パスの種類は文字列から判定されます（`OsPath.cs:43-60`）。先頭が `/` なら Unix、`\` やドライブレターなら Windows です。Unix 系のパスを Windows 上で動いている Sonarr に渡すと、`CompletedDownloadService.ValidatePath`（`:305-310`）で失敗します。
-
-（以前の翻訳は、コードスパンが異なるとして却下されました（`FullPath == complete_dir`）。構造はそのまま維持してください。）
+`OsPath.operator+`（`src/NzbDrone.Common/Disk/OsPath.cs:420-448`）は `right.IsEmpty` のとき `left` を返すため、
+`dir: ""` の場合は正確に `FullPath == complete_dir` になります。Unix系のパスの `IsRooted` は
+`_path.StartsWith("/")`（`OsPath.cs:142-145`）です。パスの種類は文字列から判定されます
+（`OsPath.cs:43-60`）。先頭が `/` なら Unix、`\` やドライブ文字なら Windows です。Unix系のパスを Windows 上で動作する Sonarr に渡すと、`CompletedDownloadService.ValidatePath`（`:305-310`）で失敗します。
 
 ### 3.4 NRE の 2 つの落とし穴（と実際に安全な部分） {#34-the-two-nre-landmines-and-what-is-actually-safe}
 
@@ -1007,52 +1008,64 @@ public static bool IsParentPath(this string parentPath, string childPath)
 
 ### 6.2 `RemotePathMappingCheck` — ローカルクライアントのパス (`src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs`) {#62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs}
 
-`:51-54` で早期リターンします。`EnableCompletedDownloadHandling` がオフの場合、このチェックは何もしません。
+`:51-54` で早期終了します。`EnableCompletedDownloadHandling` がオフの場合、このチェックは何もしません。
 
-`client.GetStatus().OutputRootFolders` の各 `folder` について:
+`client.GetStatus().OutputRootFolders` 内の各 `folder` について、次のとおりチェックします:
 
-1. **`!folder.IsValid`** (`:68`): `OsPath.IsValid` = `_path.IsPathValid(PathValidationType.CurrentOs)` (`OsPath.cs:228`)。Windows 以外では、`path.StartsWith("/")` の確認と `Path.GetInvalidPathChars()` のスキャンに相当します (`PathExtensions.cs:143-182`, `:403-411`)。エラーは次の順に判定されます:
-   - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage` (Radarr のキー: `RemotePathMappingCheckWrongOSPath`)、アンカー `#bad-remote-path-mapping`
+1. **`!folder.IsValid`**（`:68`）— `OsPath.IsValid` = `_path.IsPathValid(PathValidationType.CurrentOs)`
+   （`OsPath.cs:228`）。Windows 以外では、`path.StartsWith("/")` と `Path.GetInvalidPathChars()` のスキャン（`PathExtensions.cs:143-182`、`:403-411`）に相当します。エラーは次の順にチェックされます:
+   - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage`（Radarr のキー: `RemotePathMappingCheckWrongOSPath`）、アンカー `#bad-remote-path-mapping`
    - `_osInfo.IsDocker` → …`BadDockerPath`、アンカー `#docker-bad-remote-path-mapping`
    - それ以外 → …`LocalWrongOSPath`、アンカー `#bad-download-client-settings`
-2. **`!_diskProvider.FolderExists(folder.FullPath)`** (`:115`):
+2. **`!_diskProvider.FolderExists(folder.FullPath)`**（`:115`）:
    - `_osInfo.IsDocker` → …`DockerFolderMissing`、`#docker-bad-remote-path-mapping`
    - `!status.IsLocalhost` → …`LocalFolderMissing`、`#bad-remote-path-mapping`
    - それ以外 → …`GenericPermissions`、`#permissions-error`
 
-**ローカルのクライアント (`IsLocalhost` が true で Docker ではない) の場合、要件は実質この 2 つだけです。** 報告された出力ルートフォルダは、Sonarr/Radarr が動く OS にとっての絶対パスであること、そして Sonarr/Radarr のホスト上にディレクトリとして **存在すること** です。`/mnt/zurg/__magic__/__all__` は、エミュレーターからだけでなく、*arr のプロセスからも見えている必要があります。**ここには書き込み可能かどうかのチェックはありません。**
+**ローカルクライアント（`IsLocalhost` が true で Docker ではない場合）では、要件は次の 2 つだけになります:**
+報告された出力ルートフォルダーは、Sonarr/Radarr が動作する OS での絶対パスである必要があり、かつ Sonarr/Radarr のホスト上にディレクトリとして **存在している** 必要があります。`/mnt/zurg/__magic__/__all__` は、エミュレーターからだけでなく *arr プロセスからも見える必要があります。**ここで書き込み可能かどうかのチェックは行われません。**
 
-イベント駆動のオーバーロード (`:178-368`) は `EpisodeImportFailedEvent` (Radarr では `MovieImportFailedEvent`) で発火します。特に、失敗したダウンロードの `OutputPath` を探すために `client.GetItems()` をもう一度呼び出します (`:232`)。
+イベント駆動のオーバーロード（`:178-368`）は `EpisodeImportFailedEvent`（Radarr では `MovieImportFailedEvent`）で発火し、特に、失敗したダウンロードの `OutputPath` を調べるために `client.GetItems()` をもう一度呼び出します（`:232`）。
 
-出力フォルダが *書き込み可能* であることを要求するヘルスチェックはありません。`FolderWritable` (Sonarr は `DiskProviderBase.cs:126-143`、Radarr は `:127-144`) は `sonarr_write_test.txt` / `radarr_write_test.txt` を書き込んで削除しますが、これは `RootFolderService.Add` (Sonarr の `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`) と `DownloadClientBase.TestFolder` (`:167-187`) から使われています。そして **`TestFolder` は SAB クライアントからは一度も呼ばれません。**
+どのヘルスチェックも、出力フォルダーが *書き込み可能* であることを要求しません。`FolderWritable`（Sonarr の `DiskProviderBase.cs:126-143` / Radarr の `:127-144`）は、`sonarr_write_test.txt` / `radarr_write_test.txt` を書き込んで削除するもので、`RootFolderService.Add`（Sonarr の `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`）と `DownloadClientBase.TestFolder`（`:167-187`）から使われています。そして **`TestFolder` は SAB クライアントからは一度も呼ばれません。**
+
+---
 
 ## 7. Sonarr と Radarr — 完全な差分 {#7-sonarr-vs-radarr--the-complete-diff}
 
-**Sonarr 版のコピーにだけ UTF-8 BOM が付いている以外は、バイト単位で同一でした**（そのため行番号も完全に一致します）:
+すべての取得ファイルを diff しました。結果は次のとおりです。
 
-`SabnzbdCategory.cs`（両方とも BOM なしで、本当に同一）、`SabnzbdDownloadStatus.cs`、
+**Sonarr 側のコピーだけ UTF-8 BOM が付いていることを除けばバイト単位で同一です**（そのため行番号も完全に一致します）:
+
+`SabnzbdCategory.cs`（両側とも BOM なし、本当に同一）、`SabnzbdDownloadStatus.cs`、
 `SabnzbdPriority.cs`、`SabnzbdFullStatus.cs`、`SabnzbdJsonError.cs`、`SabnzbdQueue.cs`、
 `SabnzbdQueueItem.cs`、`SabnzbdHistory.cs`、`SabnzbdHistoryItem.cs`、
-`JsonConverters/*.cs`（3 つすべて）、`Responses/*.cs`（6 つすべて）、
+`JsonConverters/*.cs`（3つすべて）、`Responses/*.cs`（6つすべて）、
 `src/NzbDrone.Common/Disk/DiskTransferService.cs`、`src/NzbDrone.Core/Download/DownloadEventHub.cs`。
 
-**`TvCategory` → `MovieCategory` と `RemoteEpisode` → `RemoteMovie` の名前変更だけが違うもの**（行数は変わらず、行番号も同じ）:
+**`TvCategory` → `MovieCategory` と `RemoteEpisode` → `RemoteMovie` の名前変更によってのみ異なります**（行数の変化なし、行番号も同じ）：
 
-- `Sabnzbd.cs` — `:40-52`（`AddFromNzbFile`。Radarr の新しさの判定は `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`、Sonarr は `remoteEpisode.IsRecentEpisode()`）、`:190`、`:251`、`:265/269/273`、`:458`、そして `TestCategory` 内のすべての `NzbDroneValidationFailure` のフィールド名（`"TvCategory"` → `"MovieCategory"`）。
+- `Sabnzbd.cs` — `:40-52`（`AddFromNzbFile`。Radarr の新しさ判定は
+  `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`、Sonarr は `remoteEpisode.IsRecentEpisode()`）、`:190`、`:251`、`:265/269/273`、`:458`、そして `TestCategory` 内のすべての `NzbDroneValidationFailure` のフィールド名（`"TvCategory"` → `"MovieCategory"`）。
 - `SabnzbdProxy.cs` — `:50`、`:122-124`、`:138-140`。
-- `SabnzbdSettings.cs` — デフォルト値は `TvCategory = "tv"` と `MovieCategory = "movies"`。`RecentTvPriority`/`OlderTvPriority` と `RecentMoviePriority`/`OlderMoviePriority`（どちらもデフォルトは `(int)SabnzbdPriority.Default`）。バリデーターはそれ以外同じです: `Host` が有効、`Port` は 1〜65535、`ApiKey` は username が空のときに必須、`Username`/`Password` は ApiKey が空のときに必須、カテゴリの `NotEmpty` は **警告**として扱われます。
-- `UsenetClientBase.cs` — Radarr は、インデクサーから NZB を取得するときに `request.AllowAutoRedirect = true`（`:51`）も設定し、HTTP `410 Gone` を `404` と同じように扱います（`:63`）。**これはインデクサーの話で、SAB の話ではありません。**
-- `DownloadClientBase.cs` — `TestFolder` の詳細テキスト内の、リテラルの "Sonarr"/"Radarr" だけ。
-- `RemotePathMappingCheck.cs` — ローカライズキーの名前（`RemotePathMapping*HealthCheckMessage` と `RemotePathMappingCheck*`）、`EpisodeImportFailedEvent` と `MovieImportFailedEvent`、さらに Radarr 独自の `[CheckOn(ProviderAddedEvent<IDownloadClient>)]`。**判定ロジックは同一です。**
+- `SabnzbdSettings.cs` — デフォルト値は `TvCategory = "tv"` と `MovieCategory = "movies"`。
+  `RecentTvPriority`/`OlderTvPriority` と `RecentMoviePriority`/`OlderMoviePriority`
+  （どちらも `(int)SabnzbdPriority.Default` がデフォルト）。バリデーターはそれ以外まったく同じです。`Host` は有効であること、
+  `Port` は 1〜65535、username が空のときは `ApiKey` が必須、ApiKey が空のときは `Username`/`Password` が必須、
+  カテゴリの `NotEmpty` は**警告扱い**です。
+- `UsenetClientBase.cs` — Radarr はインデクサーから NZB を取得するときに、さらに `request.AllowAutoRedirect = true`（`:51`）を設定し、HTTP `410 Gone` を `404` と同じように扱います（`:63`）。**これはインデクサーの話で、SAB の話ではありません。**
+- `DownloadClientBase.cs` — `TestFolder` の詳細テキストにある「Sonarr」/「Radarr」という文字列だけです。
+- `RemotePathMappingCheck.cs` — ローカライズキー名（`RemotePathMapping*HealthCheckMessage` と `RemotePathMappingCheck*`）、`EpisodeImportFailedEvent` と `MovieImportFailedEvent`、そして Radarr だけ追加の `[CheckOn(ProviderAddedEvent<IDownloadClient>)]` があります。**判定条件は同一です。**
 - `DiskProviderBase.cs` — `FolderWritable` のプローブファイルが `sonarr_write_test.txt` と `radarr_write_test.txt`（Sonarr は `:132`、Radarr は `:133`）。
 
-**動作上の違いは、実質ひとつだけです:**
+**実際の動作の違いは 1 か所だけです：**
 
-- **`DownloadClientRootFolderCheck.cs:51`。** Sonarr は `PathEquals` のときだけ警告しますが、Radarr は、ルートフォルダーが出力フォルダーの祖先にあたる場合も警告します。詳しい表は §6.1 にあります。
+- **`DownloadClientRootFolderCheck.cs:51`。** Sonarr は `PathEquals` のときだけ警告します。Radarr は、ルートフォルダーが出力フォルダーの祖先にあたる場合も警告します。詳しい表は §6.1 にあります。
 
-それ以外（モード、パラメーター、JSON の形、列挙型、コンバーター、`CheckForError`、`RemoveItem`、`DeleteItemData`、転送モード、`DiskTransferService`）はすべて同一です。**一つのエミュレーターで両方に対応できます。**
+それ以外（モード、パラメーター、JSON の形、enum、コンバーター、`CheckForError`、`RemoveItem`、`DeleteItemData`、転送モード、`DiskTransferService`）はすべて同一です。**1 つのエミュレーターで両方に対応できます。**
 
-両方の設定のデフォルト値も同じです: `DownloadClientHistoryLimit = 60`、`RemoveCompletedDownloads = true`、`RemoveFailedDownloads = true`。
+設定のデフォルト値は両方で同一です：`DownloadClientHistoryLimit = 60`、
+`RemoveCompletedDownloads = true`、`RemoveFailedDownloads = true`。
 
 ---
 
@@ -1361,13 +1374,11 @@ Sonarr（カテゴリ `tv`）と Radarr（カテゴリ `movies`）の両方で�
 11. Radarr の `DownloadClientRootFolderCheck` を静かに保ちたい場合は、*arr のルートフォルダーを `/mnt/zurg/__magic__/__all__` と同じか、その上の階層に置かないでください（Sonarr は完全一致のみを気にします）。代わりに、ミラーの横に置いてください（`/mnt/zurg/__magic__/tv`、`/mnt/zurg/__magic__/movies`）。これらは出力フォルダーの上にも下にもなく、無関係な場所です。
 12. `/mnt/zurg/__magic__/__all__` は、エミュレーターが動いている場所だけでなく、**Sonarr/Radarr のホスト上に** ディレクトリとして存在している必要があります。そうしないと `RemotePathMappingCheck` がエラーを出します。書き込み可能である必要はありません。
 
-(前回の翻訳は、コードスパンが一致しないため却下されました（`history_retention_option: "all"`）。構造はそのまま正確に保ってください。)
-
 ## 完了ウィンドウを大きくする {#configuring-a-larger-completion-window}
 
-2つのクライアントはどちらも `DownloadClientHistoryLimit` の初期値が60です。zurgは完了したあぶれ分を `queue` に残すとき、この範囲に合わせます。クライアントの上限だけを増やすと、一部のジョブがキューと履歴の両方に表示されてしまい、その場合はキューが優先されます。
+両方のクライアントは `DownloadClientHistoryLimit` の初期値が 60 です。zurg は完了済みで溢れた分を `queue` に残すときに、この範囲に合わせます。クライアント側の上限だけを増やすと、一部のジョブが queue と history の両方に表示され、その場合は queue が優先されます。
 
-ジョブが大量にたまっている場合は、zurgの `sabnzbd.history_limit` と各クライアントの `DownloadClientHistoryLimit` を同じ値（たとえば500）に設定してください。そうすると、1回のポーリングで完了・失敗したジョブをより多く表示できます。複数のクライアントで異なる値を使っている場合は、zurgの値を最も小さいクライアント上限のままにしておきます。この詳細なクライアント設定は、Sonarr v4のダウンロードクライアント設定APIリソースでは公開されていません。保存されている設定を編集する前に、クライアントをバックアップして停止してください。
+大量のバックログがある場合は、zurg の `sabnzbd.history_limit` と各クライアントの `DownloadClientHistoryLimit` を同じ値（例: 500）に設定してください。そうすると、1 回のポーリングで完了済みと失敗したジョブをより多く表示できます。複数のクライアントで異なる値を使っている場合は、zurg の設定を最も小さいクライアント上限に合わせたままにしてください。この高度なクライアント設定は Sonarr v4 のダウンロードクライアント設定 API リソースには公開されていないため、保存されている設定を編集する前に、バックアップを取ってクライアントを停止してください。
 
 ```yaml
 sabnzbd:
@@ -1375,9 +1386,7 @@ sabnzbd:
   history_limit: 500
 ```
 
-初期値は60のままです。0や負の値を指定すると、この初期値が使われます。異なる上限を指定した診断用の履歴リクエストが、設定済みの表示範囲を変えることはありません。クライアントが解決できない警告は、引き続き確認が必要です。範囲を広げると、そうした警告が履歴の枠を使っている間も、他のジョブがインポートまで進めるようになります。
+初期値は 60 のままです。0 や負の値を指定すると、この初期値が使われます。異なる上限を指定した診断用の history リクエストは、設定済みの範囲を変更しません。クライアントが解決できない警告は引き続き確認が必要です。範囲を広げると、そうした警告が history の枠を占有している間も、他のジョブがインポートに進めるようになります。
 
-完了前の可用性チェックでは、各コンテンツファイルの先頭16記事と最後の記事をサンプリングします。これにより、以前の先頭記事のカナリア方式では見逃していたメディアヘッダー内の欠落記事を検出できます。チェックでは、各コンテンツファイルの先頭記事を転送して、記事の識別子と、本文がまだ提供されているかを確認します（プロバイダーが本文を削除していても、記事に対してSTATで応答することがあるためです）。さらに、ファイル数がその数に満たないリリースでは、ランダムに選んだ記事を最大16本文まで追加で取得します。全体では最大64本文までです。記事キャッシュにすでにある本文は、再度取得しません。残りのサンプルはSTATで確認します。すべての記事を検証するわけでも、メディアがデコードできることを証明するわけでもありません。
-
-STATリクエストはファイルごとにまとめて送るため、サンプル全体で17回ではなく1回のプール予約で済みます。アカウントの接続数の上限は変わりません。まとめて送ったバッチが使えない場合は、個別のSTATに切り替えます。
-サーバー側の障害では、ジョブはキューに残り再試行されます。欠落記事が確定した場合は、完了通知が出る前に失敗したダウンロードとして扱われます。
+完了前の可用性チェックでは、各コンテンツファイルの最初の 16 記事と最後の記事をサンプリングします。これにより、以前の最初の記事だけを見るカナリアチェックでは見逃していた、メディアヘッダー内の欠落記事を検出できます。各ファイルの最初の記事を取得して、記事の識別子と、本文がまだ提供されているかを確認します（プロバイダーは記事を STAT で応答しつつ、本文を削除している場合があります）。さらに、ファイル数が 16 未満のリリースでは、ランダムに選んだ記事を最大 16 本文まで取得します。全体では最大 64 本文までです。記事キャッシュにすでにある本文は再取得しません。STAT はサンプルの残りをカバーします。すべての記事を検証するものではなく、メディアがデコードできることを証明するものでもありません。STAT リクエストはファイルごとにまとめて送るため、サンプル 17 件ごとではなく 1 回の接続プールの確保で済みます。アカウントの接続上限は引き上げません。まとめたバッチが使えない場合は、個別の STAT にフォールバックします。
+サーバー側の障害の場合、ジョブはキューに残って再試行されます。欠落が確認された記事があれば、最初の完了通知より前に、ダウンロードが失敗として扱われます。

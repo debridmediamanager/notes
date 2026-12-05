@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -723,10 +723,10 @@ Die Zeitstempel der letzten Ausführung werden gespeichert (<code translate="no"
 <p><code translate="no" v-pre>internal/handlers</code> baut den chi-Router auf und verknüpft alles. Die nicht standardmäßigen WebDAV-Methoden (<code translate="no" v-pre>PROPFIND</code>, <code translate="no" v-pre>MKCOL</code>, <code translate="no" v-pre>MOVE</code>) werden beim <code translate="no" v-pre>init</code> bei chi registriert. Basic Auth umschließt alles <em>außer</em> <code translate="no" v-pre>version.txt</code> und <code translate="no" v-pre>/ready</code> (damit Health Checks funktionieren) und die <code translate="no" v-pre>.strm</code>-Endpunkte. Ein Medienplayer, der eine <code translate="no" v-pre>.strm</code> öffnet, hat nämlich keine Zugangsdaten anzubieten. Stattdessen autorisiert das signierte Token im Pfad den Zugriff.</p>
 <p>Zwei Routing-Lektionen stehen in den Kommentaren, und man sollte sie sich besser gleich merken: chi wendet einen Regex-Pfadparameter <strong>innerhalb eines einzelnen Segments</strong> an. Deshalb passte eine Datei, die über ein Archiv adressiert wird (<code translate="no" v-pre>&lt;archive&gt;.rar/&lt;inner&gt;.mkv</code>), oder ein verschachteltes Verzeichnis darin auf keine Route. Beide brauchten Wildcards am Ende. Außerdem wird ein Pfad innerhalb eines Torrents zwischen Auflistung und Download anhand des abschließenden Schrägstrichs unterschieden, sobald die Route nicht mehr darauf achtet, wie tief der Pfad ist.</p>
 <h3 id="listings">Auflistungen</h3>
-<p><code translate="no" v-pre>internal/dav</code> erzeugt PROPFIND-XML und verarbeitet DELETE, MOVE (Umbenennungen, mit Prüfung über Verzeichnisse und Torrents hinweg) sowie die Infuse-Varianten.</p>
-<p><code translate="no" v-pre>pkg/dav</code> erstellt das XML selbst mit optimiertem String-Aufbau statt XML-Marshalling, wandelt RFC 3339 in RFC 1123 um, wie es WebDAV-Clients verlangen, und maskiert Pfade sowohl für URL als auch für XML.</p>
-<p><code translate="no" v-pre>internal/htmlindex</code> stellt denselben Baum als HTML für <code translate="no" v-pre>/http/</code> dar.</p>
-<p>Beide wenden dieselben Sichtbarkeitsregeln an (nur die größte Datei, Größenschwellen, Status kaputt/gelöscht), und beide fassen mehrteilige RAR-Archive zusammen, sodass nur der erste Teil sichtbar ist.</p>
+<p><code translate="no" v-pre>internal/dav</code> erzeugt PROPFIND-XML und behandelt DELETE, MOVE (Umbenennungen, mit Prüfung von Verzeichnis- und Torrent-übergreifenden Verschiebungen) sowie die Infuse-Varianten.
+<code translate="no" v-pre>pkg/dav</code> baut das XML selbst mit optimiertem Stringaufbau statt über XML-Marshalling, wandelt RFC 3339 in RFC 1123 um, wie es WebDAV-Clients verlangen, und maskiert Pfade sowohl für URLs als auch für XML.</p>
+<p><code translate="no" v-pre>internal/htmlindex</code> rendert denselben Baum als HTML für <code translate="no" v-pre>/http/</code>.</p>
+<p>Beide wenden dieselben Sichtbarkeitsregeln an: nur die größte Datei, Größenschwellen, Status broken/deleted. Außerdem werden mehrteilige RAR-Archive in beiden zusammengefasst, sodass nur der erste Teil sichtbar ist.</p>
 <h3 id="the-byte-path">Der Byte-Pfad</h3>
 <p><code translate="no" v-pre>internal/universal</code> ist der Teil, in dem aus einer Anfrage Bytes werden:</p>
 <ul>

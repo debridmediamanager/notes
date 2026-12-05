@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -558,10 +558,8 @@
 <p>これらの 0 は本当の値で、トラッカーが死んでいるわけではありません。同じループの中で、3 つの Ubuntu エントリすべてについて <code translate="no" v-pre>torrent.ubuntu.com</code> を 2 回スクレイプしました。26.04.1 では 22 と 27 のシーダー数が返ってきましたが、seedless の 2 つでは空の <code translate="no" v-pre>d5:filesdee</code> が返ってきました。<code translate="no" v-pre>bt1.archive.org</code> と Prelinger のアイテムも同じです。</p>
 <p>TorBox の <code translate="no" v-pre>checkcached</code> は、何かを追加する前にすべての hash に対して問い合わせました。3 つのキャッシュ行の 3 つ（cached）でキャッシュ済みと返り、残り 6 つは未キャッシュと返ってきました。これは、ケース名が示している区分と一致しています。このプローブは 3 つの方法のうち唯一、非破壊的なキャッシュ確認です。</p>
 <h3 id="poll-cadence-and-caps">ポーリング間隔と上限</h3>
-<p>最初の2分間は3秒、その後は15秒です。キャッシュ済みの場合は1秒にしています。そのケースでは、ライフサイクル全体が通常の1回のポーリングの中で終わってしまうことがあるからです。</p>
-<p>キャンペーンでは、torrentごとの上限を、スクリプトのデフォルトの30分ではなく15分にしています。shimが提案しているデフォルトのタイムアウトは10分です。15分経ってもまだ進行中のtorrentは、重要な時間帯をすでに過ぎています。</p>
-<p>Real-Debridへの追加は、最低20秒間隔をあけています。</p>
-<p>各プロバイダーは、それぞれ専用の出力ディレクトリに対して、独立したプロセスとして実行されます。こうすることで、1つのプロセス内でReal-Debridの追加間隔を正しく保てますし、3つを同時に実行することもできます。</p>
+<p>3 秒を最初の 2 分間、その後は 15 秒。キャッシュ済みのケースでは 1 秒にします。そこでは通常の 1 回のポーリングの中で、ライフサイクル全体が終わってしまうことがあるためです。キャンペーンでは、スクリプトの既定値 30 ではなく、1 つのトレントあたり上限 15 分にします。シムが提案する既定のタイムアウトは 10 分ですが、15 分を過ぎても動いているトレントは、重要な時間帯をすでに過ぎています。Real-Debrid への追加は、少なくとも 20 秒間隔をあけます。</p>
+<p>各プロバイダーは、それぞれ独自の出力ディレクトリを持つ別々のプロセスとして実行されます。これにより、1 つのプロセス内での Real-Debrid の追加間隔を正確に保てるうえ、3 つを同時に走らせることもできます。</p>
 <hr>
 <h2 id="real-debrid">Real-Debrid</h2>
 <h3 id="endpoints">エンドポイント</h3>
@@ -680,7 +678,6 @@ DELETE /rest/1.0/torrents/delete/{id}                                           
 <p><code translate="no" v-pre>progress</code> は整数ではなく<strong>浮動小数点数</strong>です。キャプチャには 100 と並んで 0.4、0.8、1.4 もあります。整数に丸めたパーセントで停止を判定すると、100 GB のリリースが 1 MB/s で動いているだけなのに停止と判断されてしまいます。</p>
 <p><code translate="no" v-pre>progress</code> は<strong>わざと逆戻りします</strong>。ステータスが <code translate="no" v-pre>uploading</code> に変わると 0 にリセットされ、また 100 まで増えていきます。進行の判定は、単調増加するパーセントではなく、ステージの変化か progress の増加として定義する必要があります。</p>
 <p><code translate="no" v-pre>seeders</code> は、トレントが <code translate="no" v-pre>downloading</code> を出ると 0 になるのではなく、キーごと消えます。<code translate="no" v-pre>speed</code> も同じです。マッパーは、キーがない場合を 0 ではなく不明として扱わなければなりません。</p>
-<p>（以前の翻訳は却下されました：コードスパンが違っていました（<code translate="no" v-pre>speed</code>）。構造はそのまま維持してください。）</p>
 <h3 id="what-each-case-did">各ケースの結果</h3>
 <retype-table copy-text="| ケース | トレント | 追加からの秒数付き遷移 | 結果 |
 |---|---|---|---|
@@ -1237,11 +1234,9 @@ POST /v4/magnet/delete      id=&lt;id&gt;                                -&gt; 2
 <p><strong>10分間の「動きなし」タイムアウトだと、正常に動いている AllDebrid のジョブを中断してしまいます。</strong> 提案されている <code translate="no" v-pre>download_timeout_mins</code> のデフォルト 10 は、2回中2回ともこの待ち時間の中に入ってしまいます。そのため、タイムアウトを今より長くするか、<code translate="no" v-pre>size</code> が 0 の AllDebrid <code translate="no" v-pre>Downloading</code> を、タイマーの対象外になる独立したステージとして扱うかのどちらかが必要です。名前とサイズが消えるのは、AllDebrid がジョブを割り当て済みだがまだ開始されていない状態を示す合図で、失敗ではありません。</p>
 <p>すぐに開始した実行と比べると、違いがよく分かります。Debian 13.3.0 arm64 DVD-1 は <code translate="no" v-pre>In queue</code> から 6.5 s でバイトカウンターの実値が出ました。つまり、この待ち時間は固定の遅延ではなく、キューによる待ちだということです。</p>
 <h3 id="the-ready-flag-is-a-real-cache-answer"><code translate="no" v-pre>ready</code> フラグは本物のキャッシュ回答です</h3>
-<p><code translate="no" v-pre>/v4/magnet/upload</code> のレスポンスにある <code translate="no" v-pre>ready</code> は、TorBox でもキャッシュ済みと判定されたすべてのハッシュで true、キャンペーンでダウンロードした 2 つのハッシュでは false でした。</p>
-<p>AllDebrid には独立したキャッシュ確認の仕組みがないので、このフラグがキャッシュ情報のすべてです。zurg は現在、マグネットの追加とファイルアップロードの両方のパスからこの値を取り出し、<code translate="no" v-pre>CacheKnown</code> を設定した状態で <code translate="no" v-pre>MagnetResponse.Cached</code> として渡しています。これにより、回答できないバックエンドが「キャッシュなし」と誤判定されることはありません。</p>
+<p><code translate="no" v-pre>/v4/magnet/upload</code> のレスポンスにある <code translate="no" v-pre>ready</code> は、TorBox でもキャッシュ済みと判定されたハッシュすべてで true になり、キャンペーンでダウンロードした 2 つのハッシュでは false になりました。AllDebrid には別個のキャッシュ確認の仕組みがないため、このフラグがキャッシュ判定のすべてです。zurg は現在、マグネットの追加経路とファイルアップロードの追加経路の両方からこの値を取り出し、<code translate="no" v-pre>CacheKnown</code> を設定したうえで <code translate="no" v-pre>MagnetResponse.Cached</code> として渡しています。そのため、答えられないバックエンドが「キャッシュなし」と報告したバックエンドと誤認されることはありません。</p>
+<p><strong><code translate="no" v-pre>ready</code> が false の場合、そのマグネットはすでに追加されています。</strong> AllDebrid には、ハッシュを追加せずにキャッシュされているかを尋ねる方法がありません。キャッシュ済みのみを扱う経路では、AllDebrid の場合、キャッシュなしだったマグネットを削除する必要があります。</p>
 <hr>
-<p><strong><code translate="no" v-pre>ready</code> が false の場合、そのマグネットはすでに追加されています。</strong>
-追加せずにハッシュがキャッシュ済みかどうかを AllDebrid に問い合わせる方法はありません。AllDebrid でキャッシュ済みのものだけを扱う処理では、キャッシュにない（miss した）マグネットを削除する必要があります。</p>
 <h2 id="torbox">TorBox</h2>
 <h3 id="endpoints-2">エンドポイント</h3>
 <div id="endpoints-2-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1254,15 +1249,11 @@ POST /v1/api/torrents/controltorrent     {&quot;torrent_id&quot;:N,&quot;operati
 <h3 id="status-values-observed-2">観測されたステータス値</h3>
 <p><code translate="no" v-pre>metaDL</code> <code translate="no" v-pre>checking</code> <code translate="no" v-pre>stalledDL</code> <code translate="no" v-pre>stalled (no seeds)</code> <code translate="no" v-pre>downloading</code> <code translate="no" v-pre>processing</code>
 <code translate="no" v-pre>uploading (no peers)</code> <code translate="no" v-pre>uploading</code> <code translate="no" v-pre>cached</code></p>
-<p><code translate="no" v-pre>processing</code>、<code translate="no" v-pre>checking</code>、<code translate="no" v-pre>stalledDL</code> は <strong>zurg の変換テーブル（<code translate="no" v-pre>internal/torbox/types.go</code> の <code translate="no" v-pre>normalizeStatus</code>）に含まれていません</strong>。
-この3つはすべてデフォルトの分岐に落ち、<code translate="no" v-pre>downloading</code> として報告されます。</p>
-<p><code translate="no" v-pre>checking</code> は、TorBox がハッシュを検証している状態ではなく、メタデータを待っている状態です。swarm が応答しない magnet は <code translate="no" v-pre>metaDL</code> から <code translate="no" v-pre>checking</code> に進み、そのまま留まります。ランダムな40桁の16進ハッシュは910秒の上限時点でもまだ <code translate="no" v-pre>checking</code> で、ピアがゼロの Prelinger アイテムも911秒時点で同じでした。TorBox は Real-Debrid が318秒で諦めるようには、決して諦めません。</p>
-<p><strong><code translate="no" v-pre>.torrent</code> をアップロードすると、その待ち時間はまるごと省略されます。プライベートトラッカーのリリースでは、これが違いのすべてです。</strong>
-上記のアカウントで2026-09-01に計測したところ、同じ合成プライベートトーレントを両方の方法で送りました。ハッシュとして送った場合は、<code translate="no" v-pre>torrent_id</code> 付きで受け付けられ、その後 <code translate="no" v-pre>checking</code> になります。<code translate="no" v-pre>name</code> は素のハッシュ、<code translate="no" v-pre>size: -1</code>、<code translate="no" v-pre>files: null</code>、<code translate="no" v-pre>eta: 8640000</code> です。これは TorBox が DHT にない swarm を探している状態で、上限に達するまでそれを続け、何も報告しません。</p>
-<p>ファイルとして送った場合は、バイト列を multipart の <code translate="no" v-pre>file</code> パートに入れて <code translate="no" v-pre>POST /torrents/createtorrent</code> に送りました。3秒後に読み戻すと、トーレント自体の名前、実際のサイズ、<code translate="no" v-pre>stalled (no seeds)</code> が返ってきます。誰も持っていないコンテンツは同じですが、今度は内容が説明されています。
-重要なのはステージです。<code translate="no" v-pre>size: -1</code> の <code translate="no" v-pre>checking</code> は <code translate="no" v-pre>StageResolvingMetadata</code> に対応し、作業中で何も結論できないことを示します。<code translate="no" v-pre>stalled (no seeds)</code> は <code translate="no" v-pre>StageStalledNoPeers</code> に対応し、qBittorrent エンドポイントがそれに基づいて動けます。キャッシュ済みのリリースは、同じ3秒以内に、ファイル一覧とともに100%の <code translate="no" v-pre>done</code> として読み戻されました。
-パートの名前は重要です。別の名前で送られたファイルは一切認識されず、エンドポイントは <code translate="no" v-pre>MISSING_REQUIRED_OPTION</code>、&quot;You must provide either a file or magnet link&quot; と応答します。</p>
-<p>（以前の翻訳は却下されました：コードスパンが異なっていました（<code translate="no" v-pre>maps to</code>）。構造はそのまま維持してください。）</p>
+<p><code translate="no" v-pre>processing</code>、<code translate="no" v-pre>checking</code>、<code translate="no" v-pre>stalledDL</code> は <strong>zurg の翻訳テーブルにありません</strong>
+(<code translate="no" v-pre>internal/torbox/types.go</code> の <code translate="no" v-pre>normalizeStatus</code>)。この3つはすべて default ブランチに落ち、<code translate="no" v-pre>downloading</code> として報告されます。</p>
+<p><code translate="no" v-pre>checking</code> は、TorBox がハッシュを検証している段階ではなく、メタデータを待っている段階です。swarm から応答がないマグネットは <code translate="no" v-pre>metaDL</code> の後に <code translate="no" v-pre>checking</code> になり、そのまま残ります。ランダムな40桁のハッシュは910秒の上限に達しても <code translate="no" v-pre>checking</code> のままでしたし、ピアがゼロの Prelinger アイテムも911秒時点で同じでした。TorBox は Real-Debrid が318秒で諦めるようには諦めません。</p>
+<p><strong><code translate="no" v-pre>.torrent</code> をアップロードすると、この待ち時間を完全に飛ばせます。これが、プライベートトラッカーのリリースにおける決定的な違いです。</strong>
+2026-09-01 に上記のアカウントで計測しました。同じ合成プライベートトラッカー用トレントを両方の方法で送っています。ハッシュとして送ると、<code translate="no" v-pre>torrent_id</code> 付きで受理され、その後 <code translate="no" v-pre>checking</code> になります。このとき <code translate="no" v-pre>name</code> はハッシュそのもの、<code translate="no" v-pre>size: -1</code>、<code translate="no" v-pre>files: null</code>、<code translate="no" v-pre>eta: 8640000</code> です。TorBox は DHT にない swarm を探しており、上限に達するまでそれを続けて、何も報告しません。ファイルとして送ると、<code translate="no" v-pre>POST /torrents/createtorrent</code> に multipart の <code translate="no" v-pre>file</code> パートでバイト列を入れて送信します。3秒後に読み戻すと、トレント自身の名前、実サイズ、そして <code translate="no" v-pre>stalled (no seeds)</code> が返ってきました。誰も持っていない同じ内容ですが、今度は状態が説明された形で見えるようになります。ステージが重要なのはこのためです。<code translate="no" v-pre>size: -1</code> の <code translate="no" v-pre>checking</code> は <code translate="no" v-pre>StageResolvingMetadata</code> にマップされます。これは作業が進行中で、まだ何も結論できないことを意味します。<code translate="no" v-pre>stalled (no seeds)</code> は <code translate="no" v-pre>StageStalledNoPeers</code> にマップされ、こちらは qBittorrent エンドポイントが対応できます。キャッシュ済みのリリースは、同じ3秒以内に100%の <code translate="no" v-pre>done</code> とファイル一覧が返ってきました。パート名も重要です。別の名前で送られたファイルはまったく認識されず、エンドポイントは <code translate="no" v-pre>MISSING_REQUIRED_OPTION</code> と「You must provide either a file or magnet link」を返します。</p>
 <h3 id="which-wire-fields-exist-in-which-status-2">どのステータスでどのワイヤーフィールドが存在するか</h3>
 <p>TorBox は、どの状態でも同じキーの集合を送ってきて、値だけを変えます。そのため、3つのサービスの中では最も読みやすいです。
 意味を運んでいるのは値のほうです。</p>

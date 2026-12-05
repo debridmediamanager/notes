@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -513,8 +513,7 @@ Abschnitt 6. Erscheint nie im Mount.</p>
 <h2 id="6-on-disk-filenames">6. Dateinamen auf dem Datenträger</h2>
 <p><code translate="no" v-pre>internal/torrent/utils.go</code>, sanitizeFilename: schwer nachvollziehbar. Es wird NUR auf Dateien angewendet, die zurg auf dem Host schreibt (<code translate="no" v-pre>data/&lt;name&gt;.zurgtorrent</code> und den STRM-Baum), nie auf das, was der Mount ausliefert. Es ist deutlich aggressiver als alles oben. Ein Release, dessen Mount-Ordner <code translate="no" v-pre>Три богатыря</code> heißt, hat eine Cache-Datei, deren Name aus einer Reihe Unterstriche besteht, gefolgt vom Suffix <code translate="no" v-pre>_xxxxxxxx</code>. So bleibt sie vom nächsten kyrillischen Titel unterscheidbar. Das ist ein anderer Namensraum, und er soll nicht übereinstimmen.</p>
 <h2 id="7-archive-interiors">7. Inhalte von Archiven</h2>
-<p>Ein Release, das aus einem RAR-, ZIP- oder 7z-Archiv kommt, zeigt den Inhalt des Archivs statt seiner Volumes. Dabei ändern zwei Regeln, wie diese Einträge heißen.</p>
-<p><code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) entfernt führende Verzeichnisse, die das ganze Archiv umschließen. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) zeigt eine einzelne verschleierte Nutzdatei unter dem Namen des RELEASEs an und verschiebt dabei alle Einträge, die denselben Stamm haben. Was als verschleiert gilt, bestimmt <code translate="no" v-pre>looksObfuscated</code> in derselben Datei. Das ist zurgs Portierung des Tests von SABnzbd, und genau wie die Schutzprüfungen drumherum ist er undurchsichtig. Auf der Festplatte wird nichts umbenannt, und <code translate="no" v-pre>archiveName</code> löst auch die eigene Schreibweise des Archivs auf.</p>
+<p>Ein Release, das aus einem RAR-, ZIP- oder 7z-Archiv ausgeliefert wird, zeigt die Inhalte des Archivs statt seiner Volumes, und zwei Regeln ändern, wie diese heißen. <code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) entfernt führende Verzeichnisse, die das ganze Archiv umschließen. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) zeigt eine einzelne verschleierte Nutzdatei unter dem NAMEN DES RELEASES und verschiebt dabei jeden Eintrag, der denselben Stamm hat. Was als verschleiert gilt, legt <code translate="no" v-pre>looksObfuscated</code> in derselben Datei fest, zurgs Portierung von SABnzbds Test: undurchsichtig, dazu die Schutzprüfungen drumherum. Auf der Festplatte wird nichts umgeschrieben, und <code translate="no" v-pre>archiveName</code> löst auch die eigene Schreibweise des Archivs auf.</p>
 <h2 id="8-directory-names">8. Verzeichnisnamen</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>, <code translate="no" v-pre>internal/torrent/provider_directories.go</code></p>
 <p>Eingebaut und reserviert:</p>

@@ -21,24 +21,25 @@ decypharr と zurg は同じ問題を解決するもので、ルートのレイ�
 
 ## Usenet側の違い {#what-differs-on-the-usenet-side}
 
+Measured against zurg on the same five releases.
+
 | | |
 |---|---|
-| zurg が追加するもの | `thumbnail.jpg`、サンプル動画、`.nfo`、`.url` の広告ファイル、アーカイブ内のディレクトリ、**そして decypharr が落としていた難読化されたリリース** |
-| zurg が失うもの | なし |
+| zurgが追加で得るもの | `thumbnail.jpg`、サンプル動画、`.nfo`、`.url` の広告ファイル、アーカイブの内部ディレクトリ、**そして decypharr が落としていた難読化されたリリース** |
+| zurgが失うもの | 何もなし |
 | 名前が変わるもの | 単一ファイルのリリースとアーカイブのリリース |
 
-**単一ファイルのリリース**は、decypharr では作業名で出力されます。decypharr では `ToyStory5/ToyStory5.mkv` になりますが、zurg では投稿者の名前がそのまま残り、`ToyStory5/Toy.Story.5.2026.1080p.AMZN.WEB-DL.DDP5.1.H.264-KyoGo.mkv` として配信されます。
+**単一ファイルのリリース**は、decypharr ではジョブ名に変えられた状態で出てきます。decypharr では `ToyStory5/ToyStory5.mkv` になります。zurg は投稿者の名前を残し、`ToyStory5/Toy.Story.5.2026.1080p.AMZN.WEB-DL.DDP5.1.H.264-KyoGo.mkv` として配信します。
 
-**アーカイブのリリース**は興味深いケースで、理解しておく価値があります。2つの症状をまとめて説明してくれるからです。decypharr は次のようなものを出力します。
+**アーカイブのリリース**は一番おもしろいケースで、2つの症状を同時に説明できるので理解する価値があります。decypharr はこれを生成します。
 
 ```
 FatherBrown/Father.Brown.2013.S02E05.HDTV.x264-TLAfather.brown.2013.s02e05.hdtv.x264-tla.mp4
 ```
 
-これはアーカイブ内のディレクトリ名とファイル名が、**区切り文字なしで**連結されたものです。`/` が抜けてしまったパス結合の問題です。つまり、欠けているディレクトリ階層と壊れたファイル名は、2つの別々の不具合ではなく、同じ1つの不具合です。zurg では本来の構造を次の場所に再現します：
-`FatherBrown/Father.Brown.2013.S02E05.HDTV.x264-TLA/father.brown.….mp4`
+それは、アーカイブの内部ディレクトリ名とファイル自体の名前が**区切り文字なし**で連結されたものです。`/` が抜けたパス結合です。つまり、ディレクトリ階層の欠落と不正なファイル名は、2つの別々の欠陥ではなく、同じ一つの欠陥です。zurg は `FatherBrown/Father.Brown.2013.S02E05.HDTV.x264-TLA/father.brown.….mp4` で実際の構造を再現します。
 
-**複数ファイルのリリースとシーズンパック**は、両方の側で本来のファイル名がそのまま残ります。フォルダ名が一致すれば、自動的にマッチします。
+**複数ファイルのリリースとシーズンパック**は、両側で実際のファイル名を保持します。フォルダ名が一致すれば自動的にマッチします。
 
 ## 移行後のライブラリの見た目 {#what-your-library-looks-like-afterwards}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -582,30 +582,13 @@ zurg_path() {
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop nzbdav</code></pre>
 </doc-codeblock></div>
 <h2 id="afterwards">Danach</h2>
-<p>Behalte das Config-Verzeichnis von nzbdav, bis du von einer repräsentativen
+<p>Behalte das Konfigurationsverzeichnis von nzbdav, bis du von einer repräsentativen
 Stichprobe gestreamt hast. Es ist die einzige andere Kopie deiner NZBs.</p>
-<p>Jetzt zur Beschaffung. zurg hat einen optionalen <a href="../../guides/sonarr-radarr/">SABnzbd-kompatiblen
-Endpunkt</a>, über den Sonarr und Radarr Grabs
-ausführen können. Er ersetzt nzbdav als Download-Client der beiden. Der Grab
-landet in <code translate="no" v-pre>__magic__/__all__</code>, und der Import verschiebt ihn per Umbenennen
-heraus. Es wird nichts kopiert. zurg prüft jeden Grab, bevor er als fertig
-gemeldet wird. Dabei fragt er die News-Server nach Anfang und Ende jeder Datei.
-Außerdem lädt er den ersten Artikel jeder Datei herunter. Das sind bis zu
-vierundsechzig davon, plus ein paar mehr bei einem Release mit nur wenigen
-Dateien. Manche News-Server melden noch, dass ein Artikel existiert, obwohl
-sein Inhalt längst entfernt wurde. Das zeigt nur ein tatsächlicher Download.
-zurg baut ein Release mit fehlenden Artikeln wieder auf, wenn es das über die
-PAR2-Dateien schafft. Eins, das sich nicht wiederherstellen lässt, wird als
-<strong>Failed</strong> gemeldet. Dann setzt der *arr es auf die Blockliste und holt sich
-einen anderen. Die Prüfung ist nur eine Stichprobe und nicht der ganze Post.
-Ein Post, dem ein Stück fehlt, das die Stichprobe nicht erreicht hat, wird
-trotzdem als Completed gemeldet und fällt beim Lesen auf die Lücke auf.</p>
-<p>Halte die Root-Ordner der *arrs innerhalb von <code translate="no" v-pre>__magic__</code>. Ein Root-Ordner
-irgendwo anders erzeugt bei jedem Import eine vollständige Kopie. Bei Docker
-gib dem *arr ein einziges Volume, das den gesamten Mount von zurg enthält.
-Ein Download-Ordner und Root-Ordner auf zwei verschiedenen Volumes kopieren
-ebenfalls bei jedem Import. Siehe
-<a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">ein Volume</a>.</p>
+<p>Jetzt zur Beschaffung. zurg hat einen optionalen <a href="../../guides/sonarr-radarr/">SABnzbd-kompatiblen Endpunkt</a>, über den Sonarr und Radarr Downloads anfordern können.
+Er ersetzt nzbdav als Download-Client der beiden. Der Download landet in <code translate="no" v-pre>__magic__/__all__</code>, und der Import verschiebt ihn per Umbenennung heraus. Es wird nichts kopiert.
+zurg prüft jeden Download, bevor er als fertig gemeldet wird. Dazu fragt es die News-Server nach Anfang und Ende jeder Datei. Außerdem lädt es den ersten Artikel jeder Datei herunter. Das sind bis zu vierundsechzig davon, plus ein paar mehr bei einem Release mit nur wenigen Dateien. Manche News-Server behaupten noch, ein Artikel existiere, obwohl sein Inhalt entfernt wurde, und das zeigt sich erst bei einem Download. zurg baut ein Release, dem Artikel fehlen, nach Möglichkeit mit den PAR2-Dateien wieder auf. Eines, das sich nicht wiederherstellen lässt, wird als <strong>Failed</strong> gemeldet. Dann setzen die *arrs es auf die Blockliste und holen ein anderes.
+Die Prüfung ist eine Stichprobe und nicht der ganze Post. Ein Post, dem ein Stück fehlt, das die Stichprobe nicht erreicht hat, wird trotzdem als Completed gemeldet und scheitert erst beim Lesen der Stelle, an der die Lücke ist.
+Lass die Root-Ordner der *arrs innerhalb von <code translate="no" v-pre>__magic__</code>. Ein Root-Ordner irgendwo anders bekommt bei jedem Import eine vollständige Kopie. Gib in Docker dem *arr ein einziges Volume, das das gesamte Mount von zurg enthält. Ein Download-Ordner und Root-Ordner auf zwei Volumes kopieren ebenfalls bei jedem Import. Siehe <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">ein Volume für den Download-Ordner und die Root-Ordner</a>.</p>
 
                 
                 <!-- Required only on API pages -->

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -810,11 +810,12 @@
 </div>
 </retype-table>
 <h3 id="press-play">再生を押す</h3>
+<p>7.31 GB のファイルが1つ。各読み込みは、毎回新しく起動したインスタンスで行いました。</p>
 <retype-table copy-text="| | Real-Debrid | AllDebrid | TorBox |
 |---|---|---|---|
-| コールド・オープン、1 MB | 1.294 s | **0.476 s** | 0.565 s |
+| コールドオープン、1 MB | 1.294 s | **0.476 s** | 0.565 s |
 | 最初のバイトまでの時間、64 MB | **0.158 s** | 0.203 s | 0.208 s |
-| スクラブ、8回の中央値 | 0.343 s | **0.259 s** | 0.356 s |
+| Scrub、8回の中央値 | 0.343 s | **0.259 s** | 0.356 s |
 | ウォーム再読み込み、64 MB | 2.065 s | 2.163 s | **1.960 s** |
 | ffprobe | 1.98 s | 1.34 s | **0.99 s** |
 | RSS | 75 MB | **30 MB** | 50 MB |">
@@ -830,7 +831,7 @@
 </thead>
 <tbody>
 <tr>
-<td>コールド・オープン、1 MB</td>
+<td>コールドオープン、1 MB</td>
 <td>1.294 s</td>
 <td><strong>0.476 s</strong></td>
 <td>0.565 s</td>
@@ -842,7 +843,7 @@
 <td>0.208 s</td>
 </tr>
 <tr>
-<td>スクラブ、8回の中央値</td>
+<td>Scrub、8回の中央値</td>
 <td>0.343 s</td>
 <td><strong>0.259 s</strong></td>
 <td>0.356 s</td>
@@ -869,9 +870,10 @@
 </table>
 </div>
 </retype-table>
-<p><strong>ウォーム再読み込みは、コールド読み込みと変わりません。</strong> Usenet のパスでは、2回目の読み込みは 512 MB の LRU から 0.05〜0.17 秒で返ってきます。
-ここでは毎回フルで取得し直しになります。debrid のパスは CDN をプロキシするだけで、何もキャッシュしないからです。
-<code translate="no" v-pre>rclone_enabled: false</code> の場合、これは zurg だけの動作です。通常のインストールでは rclone の VFS キャッシュがこれを吸収してくれますが、zurg 自体の性質として見ると、ウォームな経路はまったくありません。</p>
+<p><strong>ウォーム再読み込みは、コールド読み込みと同じです。</strong>
+Usenetのパスでは、同じ読み込みの2回目は512 MBのLRUから0.05〜0.17 秒で返ってきます。
+ここでは毎回フルで取りに行く必要があります。debridのパスはCDNをプロキシするだけで、何もキャッシュしないからです。
+<code translate="no" v-pre>rclone_enabled: false</code> の場合、これは zurg だけで動いている状態です。通常のインストールでは rclone の VFS キャッシュがこれを吸収してくれますが、zurg 自体の性質として見ると、ウォームなパスは全くありません。</p>
 <h3 id="throughput">スループット</h3>
 <p>256 MB の連続読み取りを3回。繰り返しごとに実行順を入れ替えています。</p>
 <retype-table copy-text="| | Real-Debrid | AllDebrid | TorBox |
@@ -1528,37 +1530,39 @@ zurg 経由で全速力で試すのではなく、再生ビットレートを制
 </retype-table>
 <p><strong>スキャンがストリームの帯域を奪うことはありません。</strong> 視聴側はほぼすべてのスループットを維持し、最初のバイトまでの時間もむしろ改善します（1.18 s から 0.15 s へ）。その時点ではすでに接続が温まっているためです。デブリッド経由の経路が、心配していたよりも良く動く数少ない箇所です。</p>
 <h2 id="defects-this-run-surfaced">今回の実行で見つかった不具合</h2>
+<p>コストが大きいものから順に並べています。</p>
 <ol>
 <li>
-<p><strong>一時的な 503 が、リリースを空のフォルダとして残してしまう。</strong> 1 回のコールドビルド中の 85 x 503 により、84 件のリリースが <code translate="no" v-pre>broken_torrent</code> に入りました。壊れたリリースは、中身のファイルが何も無い状態で一覧に出ます。repair がオフの場合は解消されることがなく、オンの場合も、パスがそのリリースに到達したときにしか解消されません。TorBox には再検証の仕組みが一切なく (<code translate="no" v-pre>StoredLinksCanRot: false</code>)、そこで壊れていた 1 件のリリースは、プロバイダーがキャッシュ済みで存在すると報告しているにもかかわらず、68 分後もまだ壊れたままでした。</p>
+<p><strong>一時的な 503 により、リリースが空のフォルダとして残ります。</strong> 1 回のコールドビルド中に 85 x 503 が発生し、84 件のリリースが <code translate="no" v-pre>broken_torrent</code> に入りました。壊れたリリースは中身のファイルなしで表示されます。repair が off のままだと解消されず、repair が on の場合は、修復処理がそのリリースに到達したときだけ解消されます。TorBox には再検証の手段がまったくありません（<code translate="no" v-pre>StoredLinksCanRot: false</code>）。そのため、TorBox で壊れていた 1 件のリリースは、プロバイダーがキャッシュ済みで存在すると報告している中、68 分後もまだ壊れたままでした。</p>
 </li>
 <li>
-<p><strong>ダウンロードエントリのクリーンアップが壊れており、そのコストは積み重なっていく。</strong> <code translate="no" v-pre>unrestrict/link</code> が 3,992 回なのに対し <code translate="no" v-pre>downloads/delete</code> は 23 回で、そのうち <strong>23 件中 22 件が 404 を返しました</strong>。クリーンアップは存在しない id を削除しようとしています。アカウントのエントリ数は、さらに 2 回のコールドビルドの間に 12,469 件から <strong>18,768 件</strong> に増えました。zurg は起動時に全リストを 5,000 件ずつページ分割して読むため、このリークは起動コストとして表れ、エントリが増えるほどそのコストも増えていきます。</p>
+<p><strong>ダウンロードエントリのクリーンアップが壊れており、そのコストが積み重なります。</strong> <code translate="no" v-pre>unrestrict/link</code> が 3,992 回に対し <code translate="no" v-pre>downloads/delete</code> は 23 回で、そのうち <strong>23 件中 22 件が 404 を返しました</strong>。クリーンアップは存在しない ID を削除しているのです。アカウントのエントリ数は、さらに 2 回のコールドビルドの間に 12,469 件から <strong>18,768 件</strong>に増えました。zurg は起動時にリスト全体を 5,000 件ずつページ分けして取得するため、このリークは、件数とともに大きくなる起動時のコストに変わります。</p>
 </li>
 <li>
-<p><strong>1 回のコールドビルドで 589 件のレート制限拒否。</strong> すべて <code translate="no" v-pre>unrestrict/link</code> で発生し、パス全体の約 8% にあたります。デフォルトの <code translate="no" v-pre>api_rate_limit_per_minute: 250</code> では、unrestrict を Real-Debrid の実際の上限内に収められません。これらと 503 は、欠陥 1 を引き起こすのと同じ出来事です。</p>
+<p><strong>1 回のコールドビルドで 589 件のレート制限による拒否。</strong> すべて <code translate="no" v-pre>unrestrict/link</code> で発生し、パス全体の約 8% に当たります。デフォルトの <code translate="no" v-pre>api_rate_limit_per_minute: 250</code> では、unrestrict が Real-Debrid の実際の制限内に収まりません。これらと 503 は、不具合 1 を引き起こしている同じ事象です。</p>
 </li>
 <li>
-<p><strong>プロバイダーの障害中に起動すると、空のマウントになる。</strong> その状態で Real-Debrid や AllDebrid への読み取りを行うと、すぐに失敗せず、クライアント自身のタイムアウトまでハングします。TorBox は 35 ms で 400 を返します。</p>
+<p><strong>プロバイダーの障害中に起動すると、空のマウントになります。</strong> その状態で Real-Debrid や AllDebrid への読み取りは、すぐに失敗せず、クライアント側のタイムアウトまで待たされます。TorBox は 35 ms で 400 を返します。</p>
 </li>
 <li>
-<p><del><strong>AllDebrid は、異なるファイルへの同時読み取りを完了しなくなる。</strong></del> <strong>2026-08-23 に撤回 — 上の「Multiple readers, different files」の注記を参照してください。</strong> 原因は同時実行数の上限ではなく、リンクの 15.6% を運ぶ 3 つの null-routed AllDebrid CDN ホストでした。直接再テストすると、AD は同時に 24 個の異なるリンクを 100% 解決し、24/24 のストリームを維持しました。元の文章は記録のため以下に残しています。</p>
-<p>2 of 4, 3 of 8, 4 of 12. 同じ水準を <em>単一</em> のファイルに対して行うと問題ありません (4/4, 8/8)。つまり制限は帯域や torrent ごとの上限ではなく、同時リンク解決にあります。4 つのファイルを同時に再生するのは、家庭では普通の夜の過ごし方です。</p>
+<p><del><strong>AllDebrid は、異なるファイルへの同時読み取りを完了しなくなります。</strong></del> <strong>2026-08-23 に取り消し — 「Multiple readers, different files」の上の注記を参照してください。</strong> 原因は同時リンク解決の上限ではなく、リンクの 15.6% を占めていた 3 つの null ルーティングされた AllDebrid CDN ホストでした。直接再テストした結果、AD は 24 個の異なるリンクの同時解決を 100% 成功させ、24/24 のストリームを維持できました。元の文章は記録のため以下に残しています。</p>
+<p>2 of 4、3 of 8、
+4 of 12。同じ同時数を<em>1 つの</em>ファイルに対して行うと問題ありません（4/4、8/8）。つまり制限は帯域や torrent ごとの上限ではなく、同時リンク解決にあります。4 つのファイルを同時に再生するのは、家庭では普通の夜です。</p>
 </li>
 <li>
-<p><strong>複数アカウントのリリースは、常に同じアカウントから配信される。</strong> <code translate="no" v-pre>File.PrimarySource</code> は <code translate="no" v-pre>Sources[0]</code> を返すため、最初に見つかったアカウントが選ばれます。コーパスの 7 件すべてのリリースが Real-Debrid から配信されていたことを確認しました。一方、AllDebrid と TorBox には同一のコピーがありました。より速い、あるいは負荷の低いアカウントを選ぶことはありません。</p>
+<p><strong>複数アカウントにまたがるリリースは、常に同じアカウントから配信されます。</strong> <code translate="no" v-pre>File.PrimarySource</code> は <code translate="no" v-pre>Sources[0]</code> を返すため、選ばれるのは最初に見つかったアカウントです。検証の結果、コーパス内の 7 件すべてのリリースが Real-Debrid から配信され、AllDebrid と TorBox には同一のコピーがあるにもかかわらずそうなりました。より速いアカウントや、負荷の低いアカウントを選ぶことはありません。</p>
 </li>
 <li>
-<p><strong>フェイルオーバーは一方向にしか動かず、その場では決して起きない。</strong> Real-Debrid の CDN が拒否している間、読み取りは AllDebrid へ移りました。AllDebrid の CDN が拒否している場合、3 件中 0 件の読み取りしか配信されず、それぞれ 0.1 秒で 500 を返し、同じファイルを持つ 2 つのアカウントを試すことはありませんでした。<code translate="no" v-pre>StoredLinksCanRot</code> を設定しているのは Real-Debrid だけなので、リフレッシュ時に再検証されるのもそのリンクだけで、ソースを降格させるのも Real-Debrid の失敗だけです。読み取りパスでは、エラーが起きても 2 つ目のアカウントを試す処理がありません。</p>
+<p><strong>フェイルオーバーは一方向にしか動かず、インラインでは決して動きません。</strong> Real-Debrid の CDN が拒否している間、読み取りは AllDebrid に移りました。AllDebrid の CDN が拒否している場合は、3 回の読み取りのうち 0 回しか配信されず、それぞれ 0.1 秒で 500 を返しました。同じファイルを持つ 2 つのアカウントを試すことはありませんでした。<code translate="no" v-pre>StoredLinksCanRot</code> を設定しているのは Real-Debrid だけなので、そのリンクだけがリフレッシュ時に再検証され、ソースを降格させるのもその失敗だけです。読み取りパスには、エラー時に 2 つ目のアカウントを試す処理がありません。</p>
 </li>
 <li>
-<p><strong>起動時のネットワークテストが、すべてのバックエンドで実行される。</strong> TorBox のみ、および AllDebrid のみのインスタンスで、Real-Debrid のダウンロードホストに対して 88 回の HEAD リクエストが送られていましたが、どちらもその結果を必要としていません。</p>
+<p><strong>起動時のネットワークテストが、すべてのバックエンドで実行されます。</strong> TorBox 専用と AllDebrid 専用のインスタンスで、Real-Debrid のダウンロードホストに対して 88 件の HEAD リクエストが送られていました。どちらもその結果を使わないのに。</p>
 </li>
 <li>
-<p><strong>コレクション自身の PROPFIND href が 404 になる。</strong> zurg は <code translate="no" v-pre>&lt;d:href&gt;/all/…&lt;/d:href&gt;</code> を出力し、<code translate="no" v-pre>/dav</code> プレフィックスが抜けています。そのパスを取得すると 404 が返ります。子要素は相対 href で出力されるため、誤っているのは自分自身のエントリだけです。RFC 4918 は、クライアントが解決できる href を求めています。rclone と Plex は、この href を使っていないおかげで動いているだけです。</p>
+<p><strong>コレクション自身の PROPFIND href が 404 になります。</strong> zurg は <code translate="no" v-pre>&lt;d:href&gt;/all/…&lt;/d:href&gt;</code> を出力しており、<code translate="no" v-pre>/dav</code> の接頭辞が抜けています。このパスを取得すると 404 が返ります。子要素は相対 href のみで出力されるため、誤っているのは自身のエントリだけです。RFC 4918 では、クライアントが解決できる href が求められています。rclone と Plex が問題なく動いているのは、その href を使っていないからにすぎません。</p>
 </li>
 <li>
-<p><strong><code translate="no" v-pre>user</code>/<code translate="no" v-pre>user/me</code> が、起動のたびに 3 回呼ばれる。</strong> コールドでもウォームでも、TorBox と AllDebrid の両方で発生します。</p>
+<p><strong><code translate="no" v-pre>user</code>/<code translate="no" v-pre>user/me</code> が、起動のたびに 3 回呼ばれています。</strong> コールドでもウォームでも、TorBox と AllDebrid の両方でそうです。</p>
 </li>
 </ol>
 <h2 id="not-defects-but-worth-knowing">不具合ではないが知っておくとよいこと</h2>

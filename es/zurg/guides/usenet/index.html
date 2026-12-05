@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062248605" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769048985" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -413,10 +413,13 @@
                 <!-- Page content  -->
 <h1 id="usenet-with-zurg">Usenet con zurg</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">Transmite Usenet con zurg: los archivos NZB se convierten en una biblioteca montada que se reproduce al instante, sin descargar nada antes. Configuración, servidores de noticias, cachés y reparación.</div>
-<p>El backend <code translate="no" v-pre>nzb</code> de zurg convierte archivos <code translate="no" v-pre>.nzb</code> en una biblioteca montada. No hay descargador ni carpeta de descargas completadas.</p>
-<p>No se descarga nada antes de reproducir. Guarda los NZB, las cachés con límite de tamaño en <code translate="no" v-pre>data/bytecache</code> y <code translate="no" v-pre>data/par2</code>, además de los registros del índice. <code translate="no" v-pre>nzb_article_disk_cache_mb</code> tiene 512 MiB por defecto. Al hacer un salto (seek), zurg solo descarga los artículos que cubren esos bytes. Un remux de 60 GB no necesita 60 GB de disco.</p>
-<p>Usenet usa los mismos filtros de biblioteca, montaje e integración con servidores multimedia que los backends de debrid. Las publicaciones de Usenet pueden convivir con contenido de Real-Debrid o TorBox. También puedes usar solo Usenet.</p>
-<p><strong>Se admiten varios proveedores de Usenet.</strong> Una entrada <code translate="no" v-pre>nzb</code> puede incluir cualquier número de cuentas de noticias: proveedores ilimitados, cuentas de bloque, las que tengas. zurg va probándolas una por una, artículo por artículo. Aquí esto importa más que la redundancia habitual: la retención es por proveedor, así que una segunda cuenta suele marcar la diferencia entre una descarga extra y reconstruir toda una publicación con PAR2. Consulta <doc-anchor-trigger to="#more-than-one-usenet-provider">Más de un proveedor de Usenet</doc-anchor-trigger>.</p>
+<p>zurg con el backend <code translate="no" v-pre>nzb</code> convierte archivos <code translate="no" v-pre>.nzb</code> en una biblioteca montada. No hay ningún descargador ni carpeta de completados.
+Nada se descarga antes de reproducir. Guarda los NZB y las cachés limitadas en <code translate="no" v-pre>data/bytecache</code> y <code translate="no" v-pre>data/par2</code>,
+además de los registros de índice. <code translate="no" v-pre>nzb_article_disk_cache_mb</code> tiene como valor predeterminado 512 MiB. Al hacer un seek, zurg solo descarga los artículos
+que cubren esos bytes. Un remux de 60 GB no necesita 60 GB de disco.</p>
+<p>Usenet usa los mismos filtros de biblioteca, montaje e integración con servidores multimedia que los backends de debrid. Las publicaciones de Usenet pueden
+convivir con contenido de Real-Debrid o TorBox. Puedes usar Usenet por sí solo.</p>
+<p><strong>Se admiten varios proveedores de Usenet.</strong> Una entrada <code translate="no" v-pre>nzb</code> puede incluir cualquier número de cuentas de noticias: proveedores ilimitados, cuentas de bloque o las que tengas. zurg va pasando de una a otra artículo por artículo. Esto importa más aquí que la redundancia en general: la retención depende de cada proveedor, así que una segunda cuenta suele marcar la diferencia entre una descarga extra y reconstruir una publicación completa a partir de PAR2. Consulta <doc-anchor-trigger to="#more-than-one-usenet-provider">Más de un proveedor de Usenet</doc-anchor-trigger>.</p>
 <p>Esta guía cubre las cuentas de noticias, los NZB, el montaje y Plex.</p>
 <retype-table copy-text="| | |
 |---|---|
@@ -425,8 +428,8 @@
 | Dónde está el código | `internal/nzb` (backend), `internal/nntp` (cliente de noticias), `internal/par2` (cálculos de reparación) |
 | Directorio de vigilancia | `nzbs/`, en el directorio de trabajo de zurg (`/config` en Docker) |
 | Caché de reparación | `data/par2/` |
-| Nombres de archivo resueltos | `data/nzb-names/`, así una publicación ofuscada se lee para obtener sus nombres una sola vez y no una vez por reinicio |
-| Índice de artículos | `data/nzb-index/`, con `nzb_segments: mmap`, el valor por defecto en Linux, macOS y BSD |">
+| Nombres resueltos | `data/nzb-names/`, para que una publicación ofuscada se lea por sus nombres una sola vez y no en cada reinicio |
+| Índice de artículos | `data/nzb-index/`, bajo `nzb_segments: mmap`, el valor predeterminado en Linux, macOS y BSD |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -457,12 +460,12 @@
 <td><code translate="no" v-pre>data/par2/</code></td>
 </tr>
 <tr>
-<td>Nombres de archivo resueltos</td>
-<td><code translate="no" v-pre>data/nzb-names/</code>, así una publicación ofuscada se lee para obtener sus nombres una sola vez y no una vez por reinicio</td>
+<td>Nombres resueltos</td>
+<td><code translate="no" v-pre>data/nzb-names/</code>, para que una publicación ofuscada se lea por sus nombres una sola vez y no en cada reinicio</td>
 </tr>
 <tr>
 <td>Índice de artículos</td>
-<td><code translate="no" v-pre>data/nzb-index/</code>, con <code translate="no" v-pre>nzb_segments: mmap</code>, el valor por defecto en Linux, macOS y BSD</td>
+<td><code translate="no" v-pre>data/nzb-index/</code>, bajo <code translate="no" v-pre>nzb_segments: mmap</code>, el valor predeterminado en Linux, macOS y BSD</td>
 </tr>
 </tbody>
 </table>
@@ -648,31 +651,32 @@ providers:
 </doc-codeblock></div>
 <p>El censo que decide si una release necesita reparación pregunta a cada cuenta antes de dar un artículo por desaparecido, y a cada una solo le pregunta por lo que sus predecesoras no tenían. Un fallo de transporte nunca se confunde con un artículo caducado: si una cuenta agotó el tiempo o soltó el artículo a mitad de descarga, ese fallo es lo que se reporta, así que un timeout nunca hace que se sirva silencio ni que se programe una reparación de algo que nunca se perdió. Una cuenta a la que no se pudo llegar en absoluto no cuenta: si otra cuenta dice que el artículo ya no está, se trata como desaparecido.</p>
 <h3 id="configuring-providers-in-the-dashboard">Configurar proveedores en el Dashboard</h3>
-<p><code translate="no" v-pre>http://localhost:9999/config/</code> → <strong>Essentials</strong> → <strong>Providers</strong> hace lo mismo sin editar el YAML. La tabla muestra todas las cuentas en el orden del config:</p>
+<p><code translate="no" v-pre>http://localhost:9999/config/</code> → <strong>Essentials</strong> → <strong>Providers</strong> hace lo mismo sin editar YAML. La tabla muestra todas las cuentas en el orden del archivo de configuración:</p>
 <div id="configuring-providers-in-the-dashboard-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">#  Name        Type        Token                Flags
 1  realdebrid  realdebrid  …DFFND4OA            —          [Edit] [Delete]
 2  nzb         nzb         news.example.com     —          [Edit] [Delete]</code></pre>
 </doc-codeblock></div>
-<p>En una fila <code translate="no" v-pre>nzb</code>, la columna Token muestra el <strong>host del news server</strong> en lugar de una pista del token, porque no hay token que ocultar. Después aparece cuántos news servers adicionales tiene.</p>
+<p>En una fila <code translate="no" v-pre>nzb</code>, la columna Token muestra el <strong>host del servidor de noticias</strong> en lugar de una pista del token (no hay token que ocultar), seguido de cuántos servidores de noticias adicionales tiene.</p>
 <p><strong>Para añadir una cuenta de Usenet:</strong></p>
 <ol>
 <li>Haz clic en <strong>Add provider</strong>.</li>
 <li>Pon <strong>Type</strong> en <code translate="no" v-pre>nzb</code>. Los campos de token desaparecen y en su lugar aparecen los campos NNTP.</li>
-<li>Deja <strong>Name</strong> vacío a menos que quieras otro nombre distinto de <code translate="no" v-pre>nzb</code>. Es el nombre del directorio de la cuenta, así que <code translate="no" v-pre>usenet</code> daría <code translate="no" v-pre>__usenet__</code> en el mount.</li>
-<li>Rellena <strong>NNTP host</strong>, <strong>Port</strong>, <strong>TLS</strong> (marcado por defecto, déjalo activado), <strong>Username</strong>, <strong>Password</strong>, <strong>Connections</strong> (el placeholder es <code translate="no" v-pre>8</code>; pon aquí el número real que permite tu plan) y <strong>Cache size MB</strong> (el placeholder es <code translate="no" v-pre>512</code>).</li>
-<li>Deja <strong>Watchlist target</strong> desmarcado. El backend no puede añadir contenido y, si lo marcas, el guardado se rechaza. <strong>Disabled</strong> mantiene la entrada en <code translate="no" v-pre>config.yml</code> sin cargarla.</li>
-<li>Haz clic en <strong>Save</strong>.</li>
+<li>Deja <strong>Name</strong> vacío a menos que quieras algo distinto de <code translate="no" v-pre>nzb</code>. Es el nombre del directorio de cada cuenta, así que aquí <code translate="no" v-pre>usenet</code> te da <code translate="no" v-pre>__usenet__</code> en el montaje.</li>
+<li>Rellena <strong>NNTP host</strong>, <strong>Port</strong>, <strong>TLS</strong> (marcado por defecto; déjalo activado), <strong>Username</strong>, <strong>Password</strong>, <strong>Connections</strong> (texto de ejemplo <code translate="no" v-pre>8</code>; pon aquí el número real de conexiones de tu plan) y <strong>Cache size MB</strong> (texto de ejemplo <code translate="no" v-pre>512</code>).</li>
+<li>Deja <strong>Watchlist target</strong> sin marcar: el backend no puede añadir contenido y, si lo guardas marcado, se rechaza. <strong>Disabled</strong> mantiene la entrada en <code translate="no" v-pre>config.yml</code> sin cargarla.</li>
+<li><strong>Save</strong>.</li>
 </ol>
-<p>El formulario se valida como si el cambio ya estuviera aplicado, así que los errores aparecen como una alerta y no te dejan un config roto. Si intentas añadir un <strong>segundo</strong> proveedor <code translate="no" v-pre>nzb</code>, se rechaza. El error te apunta a <strong>Further news servers</strong> (o a <code translate="no" v-pre>nntp.servers</code>), que es donde van las cuentas de news adicionales.</p>
-<p><strong>Para añadir otro news server</strong>, ya sea una segunda cuenta o una cuenta de bloques en otro backbone, haz clic en <strong>Edit</strong> en la fila <code translate="no" v-pre>nzb</code> y luego en <strong>Add news server</strong> dentro de <strong>Further news servers</strong>. Cada servidor tiene su propio <strong>Name</strong>, <strong>NNTP host</strong>, <strong>Port</strong>, <strong>TLS</strong>, <strong>Username</strong>, <strong>Password</strong>, <strong>Connections</strong>, <strong>Priority</strong>, <strong>Backbone</strong> y <strong>Backup only</strong>. <strong>Remove server</strong> elimina uno. <strong>Save</strong> escribe todos en <code translate="no" v-pre>nntp.servers</code>.</p>
-<p><strong>Para editar uno</strong>, haz clic en <strong>Edit</strong> en su fila. El formulario carga todo menos las contraseñas, tanto la de la primera cuenta como las de cada news server adicional. Estas quedan en blanco y significan <em>mantener la existente</em>. Escribe una contraseña nueva solo si quieres cambiarla. Los ajustes para los que el formulario no tiene campo se mantienen tal como están en <code translate="no" v-pre>config.yml</code>.</p>
+<p>El formulario se valida como si la edición ya se hubiera aplicado, así que los errores aparecen como una alerta en lugar de dejar un config roto. Añadir un <strong>segundo</strong> proveedor <code translate="no" v-pre>nzb</code> se rechaza: el error te señala <strong>Further news servers</strong> (o <code translate="no" v-pre>nntp.servers</code>), que es donde van las cuentas de noticias adicionales.</p>
+<p><strong>Para añadir otro servidor de noticias</strong> (una segunda cuenta, o una cuenta de bloques en otro backbone), haz clic en <strong>Edit</strong> en la fila <code translate="no" v-pre>nzb</code> y luego en <strong>Add news server</strong> bajo <strong>Further news servers</strong>. Cada servidor tiene su propio <strong>Name</strong>, <strong>NNTP host</strong>, <strong>Port</strong>, <strong>TLS</strong>, <strong>Username</strong>, <strong>Password</strong>, <strong>Connections</strong>, <strong>Priority</strong>, <strong>Backbone</strong> y <strong>Backup only</strong>. <strong>Remove server</strong> quita uno. <strong>Save</strong> escribe todos en <code translate="no" v-pre>nntp.servers</code>.</p>
+<p><strong>Para editar uno</strong>, haz clic en <strong>Edit</strong> en su fila. El formulario carga todo excepto las contraseñas, tanto la de la primera cuenta como la de cada servidor adicional: estas quedan en blanco y significan <em>mantener la existente</em>. Escribe una contraseña nueva solo si quieres cambiarla. Los ajustes que el formulario no tiene campo para se mantienen tal como están en <code translate="no" v-pre>config.yml</code>.</p>
 <p><strong>Delete</strong> pide confirmación y después elimina la entrada del proveedor de <code translate="no" v-pre>config.yml</code>. No toca tu directorio <code translate="no" v-pre>nzbs/</code>: los archivos NZB se quedan donde están y vuelven con el proveedor. El último proveedor activo no se puede eliminar ni desactivar.</p>
 <p>Cada cambio aquí se escribe directamente en <code translate="no" v-pre>config.yml</code> y muestra:</p>
 <blockquote>
 <p>Provider changes saved to config.yml — restart zurg to apply</p>
 </blockquote>
-<p>Los cambios de proveedores <strong>no</strong> se recargan en caliente. Reinicia zurg antes de esperar que algo cambie.</p>
+<p>Los cambios de proveedor <strong>no</strong> se recargan en caliente. Reinicia zurg antes de esperar que algo cambie.</p>
+<hr>
 <h2 id="2-start-zurg-and-confirm-the-accounts">2. Inicia zurg y confirma las cuentas</h2>
 <doc-tabs>
 <doc-tab v-cloak id="linux-y-macos">
@@ -770,10 +774,11 @@ nzbs/indexer_download_48213.nzb</code></pre>
 <p>Solo se renombra el archivo que claramente es la release: la entrada más grande del archivo comprimido, y solo cuando pesa al menos tres veces más que la siguiente. Además, su extensión no puede ser parte de una estructura de disco (<code translate="no" v-pre>.vob</code>, <code translate="no" v-pre>.m2ts</code>, <code translate="no" v-pre>.mpls</code>) y su nombre no debe decir nada. Los subtítulos y las muestras que compartan su nombre lo siguen. Un archivo comprimido que contiene varios archivos de tamaño parecido, como un pack de temporada, se deja como está, porque ninguno de ellos es la release. Los nombres originales dentro del archivo comprimido siguen funcionando como direcciones, así que un reproductor que se inició antes de un nuevo escaneo no pierde el archivo.</p>
 <h3 id="replacing-and-removing">Reemplazar y eliminar</h3>
 <ul>
-<li><strong>Quitar</strong> un NZB de <code translate="no" v-pre>nzbs/</code> elimina el release de la biblioteca, borra su lector en caché y su caché de artículos, y olvida los bytes reparados que tenía guardados.</li>
-<li><strong>Borrar un release de Usenet desde el Dashboard borra el archivo <code translate="no" v-pre>.nzb</code> del disco.</strong> No hay otro lugar donde pueda estar. Esto no es lo mismo que borrar un torrent de una cuenta de debrid, donde el archivo se queda en el servicio.</li>
-<li><strong>Reemplazar un NZB sobrescribiéndolo es la forma lenta.</strong> Escribir encima de un archivo no cambia el directorio, así que el watch de arriba no lo detecta. Lo que sí lo detecta es la comprobación periódica de cambios, que lee la fecha de modificación del archivo y lo vuelve a parsear: se ejecuta en la primera comprobación de <code translate="no" v-pre>check_for_changes_every_secs</code> que llegue más de 15 segundos después de la última lectura del directorio (unos 30 segundos con el valor por defecto). Borrar el archivo viejo y añadir el nuevo se detecta en un segundo o dos, y es lo que hace de todos modos un indexador o el endpoint de SABnzbd.</li>
+<li><strong>Quitar</strong> un NZB de <code translate="no" v-pre>nzbs/</code> elimina la release de la biblioteca, borra su lector en caché y la caché de artículos, y olvida los bytes reparados que tenía guardados.</li>
+<li><strong>Borrar una release de Usenet desde el Dashboard borra el archivo <code translate="no" v-pre>.nzb</code> del disco.</strong> No hay otro sitio donde pueda estar. Esto no es lo mismo que borrar un torrent de una cuenta de debrid, donde el archivo se queda en el servicio.</li>
+<li><strong>Reemplazar un NZB sobrescribiéndolo es la forma lenta.</strong> Escribir encima de un archivo no cambia el directorio, así que la vigilancia de arriba no lo detecta; lo que lo nota es la comprobación periódica de cambios, que lee la fecha de modificación del archivo y lo vuelve a analizar: hasta la primera comprobación de <code translate="no" v-pre>check_for_changes_every_secs</code> que llegue más de 15 segundos después de la última lectura del directorio (unos 30 segundos con el valor por defecto). Quitar el archivo viejo y añadir el nuevo se detecta en uno o dos segundos, y es lo que hace de todos modos un indexador o el endpoint de SABnzbd.</li>
 </ul>
+<hr>
 <h2 id="4-where-releases-land-in-the-mount">4. Dónde aterrizan las releases en el montaje</h2>
 <p>Una release de Usenet es una entrada normal de la biblioteca, así que tus filtros <code translate="no" v-pre>directories:</code> existentes se aplican a ella sin cambios:</p>
 <div id="4-where-releases-land-in-the-mount-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -902,9 +907,10 @@ rclone mount zurg: /Volumes/Zurg --config rclone.conf --dir-cache-time 10s --vfs
 </blockquote>
 <hr>
 <h2 id="6-point-plex-at-it">6. Apunta Plex hacia él</h2>
+<p>Nada de esto es específico de Usenet salvo la última subsección, pero el orden importa.</p>
 <ol>
 <li>
-<p><strong>Dale a zurg tus credenciales de Plex</strong> para que pueda pedirle a Plex que escanee solo las rutas que cambiaron, en lugar de que tengas que esperar a un escaneo completo periódico. Lo más fácil es usar el flujo de autenticación de Plex en el Dashboard, que escribe los valores de vuelta en <code translate="no" v-pre>config.yml</code>:</p>
+<p><strong>Dale a zurg tus credenciales de Plex</strong>, para que pueda pedirle a Plex que escanee solo las rutas que cambiaron en lugar de dejarte esperar a un escaneo completo periódico. Lo más fácil es hacerlo desde el flujo de autenticación de Plex en el Dashboard, que escribe los valores de vuelta en <code translate="no" v-pre>config.yml</code>:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">plex_server_url: &quot;http://localhost:32400&quot;
 plex_token: YOUR_PLEX_TOKEN</code></pre>
@@ -913,21 +919,21 @@ plex_token: YOUR_PLEX_TOKEN</code></pre>
 <li>
 <p><strong>Añade bibliotecas que apunten a subdirectorios del montaje</strong>, nunca a la raíz del montaje:</p>
 <ul>
-<li>Películas → <code translate="no" v-pre>/mnt/zurg/movies</code> (<code translate="no" v-pre>/Volumes/Zurg/movies</code> en macOS, <code translate="no" v-pre>Z:\movies</code> en Windows)</li>
-<li>Series → <code translate="no" v-pre>/mnt/zurg/shows</code> (<code translate="no" v-pre>/Volumes/Zurg/shows</code> en macOS, <code translate="no" v-pre>Z:\shows</code> en Windows)</li>
+<li>Movies → <code translate="no" v-pre>/mnt/zurg/movies</code> (<code translate="no" v-pre>/Volumes/Zurg/movies</code> en macOS, <code translate="no" v-pre>Z:\movies</code> en Windows)</li>
+<li>TV Shows → <code translate="no" v-pre>/mnt/zurg/shows</code> (<code translate="no" v-pre>/Volumes/Zurg/shows</code> en macOS, <code translate="no" v-pre>Z:\shows</code> en Windows)</li>
 </ul>
-<p>En Windows, Plex solo ve <code translate="no" v-pre>Z:</code> cuando se ejecuta en la misma sesión de inicio de sesión que zurg, que es lo que te da la tarea de inicio de sesión de <code translate="no" v-pre>zurg setup</code>: mira <a href="../../setup/windows/#keeping-it-running-the-session-rules">las reglas de sesión</a>.</p>
-<p>La misma versión aparece en cada directorio cuyo filtro coincida con ella, y también en <code translate="no" v-pre>__all__</code> y <code translate="no" v-pre>__nzb__</code>. Si apuntas Plex a la raíz, escaneará el mismo archivo varias veces.</p>
+<p>En Windows, Plex solo ve <code translate="no" v-pre>Z:</code> cuando se ejecuta en la misma sesión de inicio de sesión que zurg, que es lo que te da la tarea de inicio de sesión de <code translate="no" v-pre>zurg setup</code>: consulta <a href="../../setup/windows/#keeping-it-running-the-session-rules">las reglas de sesión</a>.</p>
+<p>La misma release aparece en cada directorio cuyo filtro coincida con ella <em>y</em> en <code translate="no" v-pre>__all__</code> y <code translate="no" v-pre>__nzb__</code>. Si apuntas Plex a la raíz, escanea el mismo archivo varias veces.</p>
 </li>
 <li>
-<p><strong>Configura dos opciones de la biblioteca</strong> en Edit → Advanced de cada biblioteca:</p>
+<p><strong>Configura dos opciones de biblioteca</strong> en Edit → Advanced de cada biblioteca:</p>
 <ul>
-<li><strong>Desmarca &quot;Empty trash automatically after every scan&quot;.</strong> Esta es la que importa. Si el montaje falla un momento mientras Plex está escaneando (un reinicio de zurg, un remontaje de rclone), Plex cree que todos los archivos se han borrado. Con el vaciado automático activado, se eliminan de forma permanente y de inmediato; con él desactivado, se quedan en la papelera y vuelven cuando el montaje se recupera. Esto ya le ha costado antes a una biblioteca de 30,000 elementos.</li>
-<li><strong>Desmarca &quot;Generate video preview thumbnails&quot;.</strong> Cada miniatura es un salto a lo largo de todo el archivo; en Usenet eso equivale a leer la versión completa a través de tu cupo de conexión.</li>
+<li><strong>Desmarca &quot;Empty trash automatically after every scan&quot;.</strong> Esta es la que importa. Si el montaje falla un momento mientras Plex escanea (un reinicio de zurg, un remontaje de rclone), Plex concluye que todos los archivos se han borrado. Con el vaciado automático activado, se eliminan de forma permanente y al instante; con él desactivado, se quedan en la papelera y vuelven cuando el montaje se recupera. Esto ya le ha costado antes a una biblioteca de 30.000 elementos.</li>
+<li><strong>Desmarca &quot;Generate video preview thumbnails&quot;.</strong> Cada miniatura implica saltar por todo el archivo; en Usenet eso supone leer la release completa a través de tu cupo de conexiones.</li>
 </ul>
 </li>
 <li>
-<p><strong>Nunca reinicies zurg durante un escaneo de Plex.</strong> Compruébalo antes:</p>
+<p><strong>Nunca reinicies zurg durante un escaneo de Plex.</strong> Comprueba antes de hacerlo:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d &quot;\&quot;'&quot;)
 curl -s &quot;http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN&quot; | grep -o 'size=&quot;[0-9]*&quot;'
@@ -939,49 +945,50 @@ curl -s &quot;http://localhost:32400/library/sections?X-Plex-Token=$TOKEN&quot; 
 (Invoke-RestMethod &quot;http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN&quot;).MediaContainer.size
 @((Invoke-RestMethod &quot;http://localhost:32400/library/sections?X-Plex-Token=$TOKEN&quot;).MediaContainer.Directory | Where-Object refreshing -eq 1).Count</code></pre>
 </doc-codeblock></div>
-<p>Las sesiones con <code translate="no" v-pre>size=&quot;0&quot;</code> (<code translate="no" v-pre>0</code> en Windows) y un contador que se actualiza y marca <code translate="no" v-pre>0</code> significan que es seguro. Si la línea de sesiones no imprime nada, Plex rechazó el token o no respondió, y el <code translate="no" v-pre>0</code> de debajo no significa nada: revisa <code translate="no" v-pre>plex_token</code> antes de reiniciar. (PowerShell muestra el rechazo como un error <code translate="no" v-pre>401</code>.) (Usa <code translate="no" v-pre>grep -o … | wc -l</code>, no <code translate="no" v-pre>grep -c</code>: grep devuelve un código de error distinto de cero cuando no encuentra nada, que es el caso <em>bueno</em>, y eso romperá una cadena <code translate="no" v-pre>&amp;&amp;</code> justo antes del reinicio que estaba protegiendo.)</p>
+<p>Las sesiones con <code translate="no" v-pre>size=&quot;0&quot;</code> (<code translate="no" v-pre>0</code> en Windows) y un contador que se actualiza con <code translate="no" v-pre>0</code> significan que es seguro. Si la línea de sesiones no imprime nada, Plex rechazó el token o no respondió, y el <code translate="no" v-pre>0</code> de debajo no significa nada: revisa <code translate="no" v-pre>plex_token</code> antes de reiniciar. (PowerShell muestra el rechazo como un error <code translate="no" v-pre>401</code>.) (Usa <code translate="no" v-pre>grep -o … | wc -l</code>, no <code translate="no" v-pre>grep -c</code>: grep termina con código de error cuando no encuentra nada, que es el caso <em>bueno</em>, y hará abortar una cadena <code translate="no" v-pre>&amp;&amp;</code> justo antes del reinicio que estaba protegiendo.)</p>
 </li>
 <li>
 <p><strong>Escaneos parciales.</strong> <code translate="no" v-pre>on_library_update</code> recibe cada ruta cambiada; <code translate="no" v-pre>plex_update.sh</code> en la raíz del repositorio es el script de referencia:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">on_library_update: sh plex_update.sh &quot;$@&quot;</code></pre>
 </doc-codeblock></div>
-<p>El script necesita <code translate="no" v-pre>curl</code>, <code translate="no" v-pre>xmllint</code> y <code translate="no" v-pre>python3</code>, que tiene la imagen de Docker, y su línea <code translate="no" v-pre>zurg_mount</code> debe apuntar a tu ruta de montaje. En Windows, el hook se ejecuta en PowerShell en lugar de <code translate="no" v-pre>sh</code>, así que este script no funciona allí. Cada ruta cambiada llega como un elemento de <code translate="no" v-pre>$args</code>, relativa al montaje y con barras normales (<code translate="no" v-pre>movies/Big Buck Bunny</code>); pásalas a un script de PowerShell con <code translate="no" v-pre>@args</code>:</p>
+<p>El script necesita <code translate="no" v-pre>curl</code>, <code translate="no" v-pre>xmllint</code> y <code translate="no" v-pre>python3</code>, que tiene la imagen de Docker, y que su línea <code translate="no" v-pre>zurg_mount</code> apunte a la ruta de tu montaje. En Windows el hook se ejecuta en PowerShell en lugar de <code translate="no" v-pre>sh</code>, así que este script no funciona allí. Cada ruta cambiada llega como un elemento de <code translate="no" v-pre>$args</code>, relativa al montaje y con barras normales (<code translate="no" v-pre>movies/Big Buck Bunny</code>); pásalas a un script de PowerShell con <code translate="no" v-pre>@args</code>:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">on_library_update: '&amp; C:\zurg\my_update.ps1 @args'</code></pre>
 </doc-codeblock></div>
 <p>zurg ya le pide a Plex que escanee las rutas cambiadas una vez completado el paso 1 y configurado <code translate="no" v-pre>mount_path</code>, así que un hook solo hace falta para cualquier otra cosa.</p>
 </li>
 </ol>
-<p><strong>Lo que Plex no obtendrá del contenido de Usenet:</strong> nada hasta que zurg lo haya analizado (mira la sección 4), así que Plex puede hacer su propio análisis en la primera reproducción, como haría con cualquier archivo local. Los tamaños de archivo se estabilizan poco después de que se escanee una versión: el primer listado puede mostrar una estimación barata basada en el número de artículos, y la longitud exacta llega después, desde el índice de recuperación cuando existe, y si no, desde un artículo por archivo. En un archivo grande de varios volúmenes cuyo índice de recuperación ya indica la longitud exacta de todos los archivos, un volumen verificado puede establecer el paso de artículos compartido; cada hermano comprueba esa inferencia con su propio encabezado antes de servir su primer byte. Cuando llega una longitud, la biblioteca recibe el aviso de que la versión cambió, de modo que tanto el montaje como Plex ven la longitud real. zurg calcula el tamaño de hasta ocho versiones a la vez (nunca más que las conexiones de la cuenta) en una cuenta de doce conexiones o menos, y más en una cuenta mayor (doce con 16 conexiones, dieciséis a partir de 20). Cuando la adquisición comprueba una versión con los servidores de noticias, esa comprobación se pone en cola junto a este cálculo de tamaños y a la lectura anticipada, y nunca usa la conexión reservada para una lectura que un reproductor está esperando.</p>
+<p><strong>Lo que Plex no obtendrá del contenido de Usenet:</strong> nada hasta que zurg lo haya analizado (consulta la sección 4), así que Plex puede hacer su propio análisis en la primera reproducción, igual que lo haría con cualquier archivo local. Los tamaños de archivo se estabilizan poco después de escanear una release: el primer listado puede mostrar una estimación barata basada en el número de artículos, y la longitud exacta llega después, desde el índice de recuperación cuando lo hay y, si no, leyendo un artículo por archivo. En un archivo grande de varios volúmenes cuyo índice de recuperación ya indica la longitud exacta de cada uno, un volumen verificado puede establecer el desplazamiento de artículos compartido; cada hermano comprueba esa inferencia contra su propia cabecera antes de servir su primer byte. Cuando llega una longitud, la biblioteca recibe el aviso de que la release cambió, así que tanto el montaje como Plex ven la longitud real. zurg calcula el tamaño de hasta ocho releases a la vez (nunca más que las conexiones de la cuenta) en una cuenta de doce conexiones o menos, y más en una cuenta mayor (doce con 16 conexiones, dieciséis desde 20). Cuando la adquisición comprueba una release con los servidores de noticias, esa comprobación se encola junto a este cálculo y la lectura anticipada, y nunca se queda con la conexión reservada para una lectura que un reproductor está esperando.</p>
 <h3 id="jellyfin--emby--infuse">Jellyfin / Emby / Infuse</h3>
 <p>Jellyfin y Emby usan <code translate="no" v-pre>jellyfin_server_url</code> / <code translate="no" v-pre>jellyfin_token</code> y <code translate="no" v-pre>emby_server_url</code> / <code translate="no" v-pre>emby_token</code>, y reciben las mismas notificaciones de escaneo; mira <a href="../jellyfin/">jellyfin.md</a>. Infuse puede apuntar directamente a <code translate="no" v-pre>http://&lt;host&gt;:9999/dav/</code> y así te saltas rclone por completo.</p>
 <hr>
 <h2 id="7-when-an-article-is-missing">7. Cuando falta un artículo</h2>
-<p>Esto es el modo de fallo que tiene Usenet y que el debrid no tiene. Los artículos caducan de la retención de un proveedor o se retiran, y una release puede aparecer listada sin problemas mientras algunos de sus artículos ya no están.</p>
+<p>Este es el fallo que tiene Usenet y que el debrid no tiene. Los artículos caducan según la retención de un proveedor o son retirados, y un lanzamiento puede aparecer perfectamente listado mientras le faltan algunos de sus artículos.</p>
 <p>La respuesta de zurg, por orden de preferencia:</p>
 <ol>
-<li><strong>Pedir a otro servidor de noticias.</strong> Un artículo que un proveedor ya ha dejado caducar suele seguir estando en otro. Esto es una sola descarga: mira <doc-anchor-trigger to="#more-than-one-usenet-provider">Más de un proveedor de Usenet</doc-anchor-trigger>.</li>
-<li><strong>Reconstruirlo con los archivos PAR2 de la propia release.</strong> Para eso se publican. Cuesta leer <em>toda la release</em>: Reed-Solomon tiene que combinar todos los fragmentos que sobreviven para calcular el que falta. Así que en un post de 200 GB son 200 GB de lectura para recuperar unos pocos megabytes.</li>
+<li><strong>Pregunta a otro servidor de noticias.</strong> Un artículo que un proveedor ha dejado caducar suele seguir estando en otro. Esto es una sola descarga; ver <doc-anchor-trigger to="#more-than-one-usenet-provider">Más de un proveedor de Usenet</doc-anchor-trigger>.</li>
+<li><strong>Reconstruirlo a partir de los propios archivos PAR2 del lanzamiento.</strong> Para eso se publican. Cuesta leer <em>el lanzamiento entero</em>: Reed-Solomon tiene que combinar cada fragmento que sobrevive para calcular el que falta, así que en una publicación de 200 GB son 200 GB de lectura para recuperar unos pocos megabytes.</li>
 <li><strong>Servir silencio.</strong> Solo cuando ninguna de las dos opciones anteriores puede responder.</li>
 </ol>
-<p>La reparación PAR2 es un trabajo en segundo plano, con un máximo de dos releases a la vez, y necesita:</p>
+<p>La reparación PAR2 es un trabajo en segundo plano, de dos lanzamientos como máximo a la vez, y necesita:</p>
 <div id="7-when-an-article-is-missing-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">enable_repair: true            # the default; set false to turn PAR2 repair off
 par2_patch_cache_mb: 512       # budget for data/par2/; -1 keeps repairs in memory only</code></pre>
 </doc-codeblock></div>
-<p>Los bytes reconstruidos se escriben en <code translate="no" v-pre>data/par2/&lt;nzb-id&gt;/</code> y se recuperan la próxima vez que se abre el archivo, así que reiniciar no obliga a releer toda la release. Solo se guardan los tramos que de verdad faltan (una release dañada suele costar unos pocos megabytes), y cuando se supera el presupuesto se eliminan primero las releases usadas menos recientemente. Cada tramo lleva la fecha de modificación del NZB con el que se reconstruyó, así que si vuelves a guardar el NZB, zurg descarta esos tramos en lugar de servir bytes en desplazamientos que quizá hayan cambiado.</p>
-<p>Una reparación avisa de que empieza y luego indica lo que costó:</p>
+<p>Los bytes reconstruidos se escriben en <code translate="no" v-pre>data/par2/&lt;nzb-id&gt;/</code> y se recuperan la próxima vez que se abra el archivo, así que un reinicio no obliga a releer todo el lanzamiento. Solo se guardan los tramos que de verdad faltan; un lanzamiento dañado suele costar unos pocos megabytes. Cuando se supera el presupuesto, se eliminan primero los lanzamientos usados menos recientemente. Cada tramo de un lanzamiento lleva la fecha de modificación del NZB con el que se reconstruyó, así que si el NZB se vuelve a guardar, los tramos se descartan en lugar de servir bytes en desplazamientos que pueden haber cambiado.</p>
+<p>Una reparación se anuncia y luego indica lo que costó:</p>
 <div id="7-when-an-article-is-missing-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">PAR2 repair of Some.Release: 5 slice(s) missing; reading the release to rebuild them
 PAR2 repair of Some.Release rebuilt 5 slice(s) in 55s on the avx2 kernel, keeping 3.4 MiB of them (library holds 3.4 MiB in memory, 3.4 MiB on disk)</code></pre>
 </doc-codeblock></div>
 <p>Hay dos cosas que conviene saber:</p>
 <ul>
-<li><strong>La reproducción siempre tiene prioridad sobre una reparación.</strong> Las conexiones se reparten según quién está esperando: primero una lectura solicitada por ti, después la lectura anticipada y por último la reparación. Eso sí, una reparación tiene garantizado un cuarto del cupo frente a la lectura anticipada, así que el archivo que estás viendo puede seguir reparando el hueco en el que se ha atascado.</li>
-<li><strong>La reparación a nivel de biblioteca de zurg no puede ayudar aquí.</strong> Ese mecanismo vuelve a añadir un torrent a la cuenta de la que procedía; un backend que no puede añadir contenido puede informar de que una release está rota, pero no arreglarla. En Usenet, PAR2 <em>es</em> la reparación.</li>
+<li><strong>La reproducción siempre tiene prioridad sobre una reparación.</strong> Las conexiones se reparten según quién esté esperando: primero una lectura solicitada, después la lectura anticipada y por último una reparación. Sin embargo, una reparación tiene garantizada una cuarta parte de la asignación frente a la lectura anticipada, para que el archivo que se está reproduciendo pueda reparar el hueco en el que está atascado.</li>
+<li><strong>La reparación a nivel de biblioteca de zurg no puede ayudar aquí.</strong> Ese mecanismo vuelve a añadir un torrent a la cuenta de la que vino; un backend que no puede añadir contenido puede informar de que un lanzamiento está roto, pero no arreglarlo. Para Usenet, PAR2 <em>es</em> la reparación.</li>
 </ul>
-<p>Una release sin archivos PAR2 en su NZB y sin una segunda cuenta de noticias no tiene ninguna vía de recuperación. Eso depende del post, no de zurg.</p>
+<p>Un lanzamiento sin archivos PAR2 en su NZB y sin una segunda cuenta de noticias no tiene ninguna vía de recuperación. Eso es una propiedad de la publicación, no de zurg.</p>
+<hr>
 <h2 id="performance">Rendimiento</h2>
 <p>Medido contra una cuenta de noticias en vivo con un cupo de conexiones grande:</p>
 <retype-table copy-text="| | |
@@ -1030,24 +1037,24 @@ PAR2 repair of Some.Release rebuilt 5 slice(s) in 55s on the avx2 kernel, keepin
 <p>Ahora zurg precalienta el siguiente volumen con una ventana de lectura anticipada completa en cuanto la reproducción se acerca a menos de 32 MiB del límite. Y un volumen en el que la reproducción acaba de entrar conserva la ventana que ya se había ganado, en lugar de volver a empezar en dos artículos. Un volumen que el cabezal de reproducción no va a alcanzar en varios segundos sigue precalentándose solo en su cabecera. Eso evita que un escaneo de biblioteca (un lector por cada entrada, con unos pocos megabytes de cada una) arrastre una ventana de cada siguiente volumen que nunca va a leer. No hace falta configurar nada, y no cambia el límite de memoria: una cuenta sigue usando dos ventanas de lectura anticipada a la vez, el volumen que se reproduce y el que se está precalentando, dentro de <code translate="no" v-pre>cache_size_mb</code>.</p>
 <p>Las reparaciones son lentas por naturaleza, porque leen el release entero, pero se ejecutan con prioridad de segundo plano y las limita el propio servidor de noticias, no la aritmética de zurg.</p>
 <h3 id="memory-what-a-watch-directory-costs">Memoria: lo que cuesta un directorio de vigilancia</h3>
-<p>Un NZB es una lista de artículos, y una biblioteca grande tiene muchísimos artículos. Al analizar uno, se guardan en memoria sus message ids y sus desplazamientos para que una lectura pueda encontrarlos. Las versiones anteriores a esta mantenían todos ellos mientras el proceso estuviera activo. Medido en un directorio vigilado de 2.636 NZB, con 27,6 millones de elementos <code translate="no" v-pre>&lt;segment&gt;</code>, eso son <strong>1,52 GB de heap en uso</strong>, unos 58 bytes por artículo, además de la caché de artículos. Casi nada de eso se usa de verdad: un listado solo necesita nombres, tamaños y recuentos, y solo un archivo que se está leyendo o reparando necesita saber cómo se llaman sus artículos.</p>
-<p><code translate="no" v-pre>nzb_segments</code> decide si zurg los mantiene:</p>
+<p>Un NZB es una lista de artículos, y una biblioteca grande tiene muchísimos artículos. Al analizar uno, se guardan en memoria sus message ids y sus desplazamientos para que una lectura pueda encontrarlos. Las versiones anteriores a esta guardaban todos ellos durante toda la vida del proceso. Medido en un directorio vigilado de 2,636 NZB, con 27.6 millones de elementos <code translate="no" v-pre>&lt;segment&gt;</code>, eso son <strong>1.52 GB de heap en uso</strong>, unos 58 bytes por artículo, además de la caché de artículos. Casi nada de eso se usa: un listado solo necesita nombres, tamaños y cuentas, y solo un archivo que se esté leyendo o reparando necesita saber cómo se llaman sus artículos.</p>
+<p><code translate="no" v-pre>nzb_segments</code> decide si zurg los guarda:</p>
 <div id="memory-what-a-watch-directory-costs-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">nzb_segments: mmap             # mmap (default) | reparse | resident
 nzb_segments_idle_secs: 120    # how long a release's articles are kept after the last read</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><strong><code translate="no" v-pre>mmap</code></strong>: las listas se escriben en <code translate="no" v-pre>data/nzb-index/&lt;id&gt;.bin</code> y ese archivo se mapea cuando hace falta, así que los bytes están en la caché de páginas y no en el heap de zurg, y el kernel los libera cuando hay presión de memoria. <strong>Es el valor por defecto en Linux, macOS y BSD.</strong> Ocupa más o menos el mismo espacio en disco que las listas.</li>
-<li><strong><code translate="no" v-pre>reparse</code></strong>: las listas se liberan cuando una release se ha asentado, y el NZB se vuelve a leer del disco cuando una lectura o una reparación las necesita. No ocupa nada de disco, y por eso se elige: en un host donde <code translate="no" v-pre>data/</code> no puede crecer.</li>
-<li><strong><code translate="no" v-pre>resident</code></strong>: todas las listas de artículos en memoria, siempre. <strong>El comportamiento anterior</strong>, el que tenían todas las versiones previas. Sigue soportado, pero ya no es lo que obtienes por defecto.</li>
+<li><strong><code translate="no" v-pre>mmap</code></strong>: las listas se escriben en <code translate="no" v-pre>data/nzb-index/&lt;id&gt;.bin</code> y ese archivo se mapea cuando hace falta, así que los bytes quedan en la caché de páginas y no en el heap de zurg, y el kernel los libera cuando hay presión de memoria. <strong>El valor por defecto en Linux, macOS y BSD.</strong> Ocupa aproximadamente el mismo espacio en disco que las listas.</li>
+<li><strong><code translate="no" v-pre>reparse</code></strong>: las listas se liberan cuando una release se ha asentado, y el NZB se vuelve a leer desde disco cuando una lectura o una reparación las necesita. No ocupa nada de disco, y ese es el motivo para elegirlo: un host donde <code translate="no" v-pre>data/</code> no debe crecer.</li>
+<li><strong><code translate="no" v-pre>resident</code></strong>: todas las listas de artículos en memoria, siempre. <strong>El comportamiento anterior</strong>, el que tenían todas las versiones previas. Sigue soportado; simplemente ya no es lo que obtienes por defecto.</li>
 </ul>
-<p>Con cualquiera de los valores, un listado nunca carga nada: el nombre, el tamaño y el número de artículos de un archivo se responden sin que la lista de artículos esté cerca de la memoria, así que una actualización de la biblioteca, una comprobación de huellas y un *arr preguntando si un trabajo ya se ha asentado no cuestan nada. Lo que cuestan los modos perezosos es la primera lectura de una release que nadie ha tocado durante <code translate="no" v-pre>nzb_segments_idle_secs</code> (un barrido se ejecuta cada 30 segundos). Además, el conjunto completo de archivos de una release se carga de una vez, así que recorrer en orden los volúmenes rar de un pack de temporada lo paga una sola vez.</p>
-<p>Medido en una release de 60 archivos y 30.000 segmentos:</p>
+<p>Con cualquiera de los valores, un listado nunca carga nada: el nombre, el tamaño y el número de artículos de un archivo se responden sin que la lista de artículos llegue a estar cerca de la memoria, así que una actualización de la biblioteca, una comprobación de huellas y un *arr preguntando si un trabajo ya se ha asentado siguen siendo gratis. Lo que cuestan los modos perezosos es la primera lectura de una release que nadie ha tocado durante <code translate="no" v-pre>nzb_segments_idle_secs</code> (un barrido se ejecuta cada 30 segundos). Además, el conjunto completo de archivos de una release se carga junto, así que recorrer en orden los volúmenes rar de un pack de temporada lo paga una sola vez.</p>
+<p>Medido en una release de 60 archivos y 30,000 segmentos:</p>
 <retype-table copy-text="| | heap por release | primera lectura de una release inactiva | por artículo en la ruta de lectura |
 |---|---|---|---|
-| `resident` | 1,74 MB | — | 6 ns |
-| `reparse` | 21,3 kB | 39 ms | 52 ns |
-| `mmap` | 16,6 kB | 0,27 ms | 63 ns |">
+| `resident` | 1.74 MB | — | 6 ns |
+| `reparse` | 21.3 kB | 39 ms | 52 ns |
+| `mmap` | 16.6 kB | 0.27 ms | 63 ns |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1061,39 +1068,39 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 <tbody>
 <tr>
 <td><code translate="no" v-pre>resident</code></td>
-<td>1,74 MB</td>
+<td>1.74 MB</td>
 <td>—</td>
 <td>6 ns</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>reparse</code></td>
-<td>21,3 kB</td>
+<td>21.3 kB</td>
 <td>39 ms</td>
 <td>52 ns</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>mmap</code></td>
-<td>16,6 kB</td>
-<td>0,27 ms</td>
+<td>16.6 kB</td>
+<td>0.27 ms</td>
 <td>63 ns</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Cincuenta nanosegundos por artículo no son nada comparado con los milisegundos que cuesta obtener uno, así que las cifras de la ruta de lectura importan menos de lo que parecen. La que hay que sopesar es la recarga: <code translate="no" v-pre>reparse</code> vuelve a leer y a analizar todo el documento XML, lo que en un pack de temporada son decenas de milisegundos antes de que se mueva el primer byte. <code translate="no" v-pre>mmap</code> es una llamada a <code translate="no" v-pre>mmap</code>, una cabecera de slice por archivo y un checksum del índice que acaba de mapear: 0,08 ms de los tres. Los otros 0,19 ms son el precio de detectar un byte defectuoso en lugar de servirlo como message id.</p>
-<p>Y en una biblioteca completa en lugar de una sola release (2.636 NZB, 27,6 millones de artículos, el mismo binario ejecutado tres veces sobre el mismo corpus, en reposo después de un escaneo):</p>
-<retype-table copy-text="| | conjunto residente | heap en uso | CPU en reposo | apertura en frío, p50 | índice en disco |
+<p>Cincuenta nanosegundos por artículo no son nada comparados con los milisegundos que cuesta traer uno, así que cifras de la ruta de lectura importan menos de lo que parecen. La que hay que sopesar es la recarga: <code translate="no" v-pre>reparse</code> vuelve a leer y a analizar todo el documento XML, lo que en un pack de temporada son decenas de milisegundos antes de que se mueva el primer byte; <code translate="no" v-pre>mmap</code> es una llamada a <code translate="no" v-pre>mmap</code>, una cabecera de slice por archivo y una suma de comprobación del índice que acaba de mapear: 0.08 ms de los tres, y los otros 0.19 ms son el precio de detectar un byte malo en lugar de servirlo como un message id.</p>
+<p>Y sobre una biblioteca completa en lugar de una sola release (2,636 NZB, 27.6 millones de artículos, el mismo binario ejecutado tres veces sobre el mismo corpus, en reposo después de un escaneo):</p>
+<retype-table copy-text="| | resident set | heap en uso | CPU en reposo | apertura en frío, p50 | índice en disco |
 |---|---|---|---|---|---|
-| `resident` | 2.921 MB | 2.677 MB | 23 % | 806 ms | — |
-| `reparse` | 1.188 MB | 987 MB | 31 % | 1.018 ms | — |
-| `mmap` | **1.135 MB** | **921 MB** | 23 % | **694 ms** | 1.456 MB |">
+| `resident` | 2,921 MB | 2,677 MB | 23 % | 806 ms | — |
+| `reparse` | 1,188 MB | 987 MB | 31 % | 1,018 ms | — |
+| `mmap` | **1,135 MB** | **921 MB** | 23 % | **694 ms** | 1,456 MB |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th> </th>
-<th>conjunto residente</th>
+<th>resident set</th>
 <th>heap en uso</th>
 <th>CPU en reposo</th>
 <th>apertura en frío, p50</th>
@@ -1103,34 +1110,35 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 <tbody>
 <tr>
 <td><code translate="no" v-pre>resident</code></td>
-<td>2.921 MB</td>
-<td>2.677 MB</td>
+<td>2,921 MB</td>
+<td>2,677 MB</td>
 <td>23 %</td>
 <td>806 ms</td>
 <td>—</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>reparse</code></td>
-<td>1.188 MB</td>
+<td>1,188 MB</td>
 <td>987 MB</td>
 <td>31 %</td>
-<td>1.018 ms</td>
+<td>1,018 ms</td>
 <td>—</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>mmap</code></td>
-<td><strong>1.135 MB</strong></td>
+<td><strong>1,135 MB</strong></td>
 <td><strong>921 MB</strong></td>
 <td>23 %</td>
 <td><strong>694 ms</strong></td>
-<td>1.456 MB</td>
+<td>1,456 MB</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Las aperturas en caliente (1 ms), el rendimiento de streaming (38–39 MB/s) y el tiempo de arranque fueron indistinguibles entre los tres. <code translate="no" v-pre>mmap</code> abre una release en frío <em>más rápido</em> que mantenerlo todo en memoria, porque con <code translate="no" v-pre>resident</code> una release que nadie ha abierto en esta ejecución también hay que analizarla. Y mapear un arena ya escrito es una llamada al sistema, mientras que analizar es megabytes de XML.</p>
-<p>El índice se reescribe cada vez que cambia el NZB, se repara solo si alguna vez no se puede leer (vuelve al NZB y lo escribe de nuevo) y se elimina cuando el NZB sale del directorio vigilado. Tanto su cabecera como su contenido llevan checksum, así que un byte defectuoso se detecta en lugar de servirse como un message id que nadie publicó. Su tamaño actual aparece en la portada del Dashboard, bajo <strong>Article Index</strong>, y en la línea que el backend registra al arrancar. En <strong>Windows</strong> no hay mapeo: el índice se leería al heap, lo que equivale a memoria residente <em>más</em> una recarga. Por eso el valor por defecto allí sigue siendo <code translate="no" v-pre>resident</code>, y <code translate="no" v-pre>reparse</code> es el modo perezoso que vale la pena elegir.</p>
+<p>Las aperturas en caliente (1 ms), el rendimiento de streaming (38–39 MB/s) y el tiempo de arranque no fueron distinguibles entre los tres. <code translate="no" v-pre>mmap</code> abre una release en frío <em>más rápido</em> que mantenerlo todo en memoria, porque una release que no se ha abierto en esta ejecución también tiene que analizarse con <code translate="no" v-pre>resident</code>, y mapear un arena ya escrito es una llamada al sistema, mientras que analizar son megabytes de XML.</p>
+<p>El índice se reescribe cada vez que cambia el NZB, se repara solo si alguna vez no se puede leer (volviendo al NZB y escribiéndolo de nuevo) y se elimina cuando el NZB sale del directorio vigilado. Tanto su cabecera como su contenido llevan suma de comprobación, así que un byte malo se detecta en lugar de servirse como un message id que nadie publicó. Su tamaño actual aparece en la portada del Dashboard, bajo <strong>Article Index</strong>, y en la línea que el backend escribe al arrancar. En <strong>Windows</strong> no hay mapeo: el índice se leería en el heap, lo que equivale a memoria residente <em>más</em> una recarga, así que el valor por defecto allí sigue siendo <code translate="no" v-pre>resident</code> y <code translate="no" v-pre>reparse</code> es el modo perezoso que merece la pena elegir.</p>
+<hr>
 <h2 id="troubleshooting">Solución de problemas</h2>
 <retype-table copy-text="| Síntoma | Causa | Solución |
 |---|---|---|

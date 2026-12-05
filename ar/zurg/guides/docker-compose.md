@@ -141,12 +141,7 @@ docker compose up -d
 
 ### هل يمكنك مراجعة ملف docker compose الخاص بي؟ {#can-you-check-my-docker-compose-file}
 
-لا أرى أي نص سابق في هذه المحادثة لأقارنه به. الرسالة الوحيدة هي ملاحظاتك عن الإعدادات. أرسل النص الذي تريد ترجمته، وسأحافظ على هذه النقاط كما هي:
-
-- يربط `zurg` المسار `/zurg_mnt` بخيار `rshared`.
-- يربط Plex المسار نفسه `/zurg_mnt` بخيار `rslave`.
-- يستخدم `rex` الصورة `ghcr.io/debridmediamanager/rex` مع `network_mode: host`.
-- الخدمة التي اسمها `rex` وتشغّل `plexinc/pms-docker` هي خادم Plex Media Server ثانٍ، وليست `rex`.
+قارن هذا بالنسخة التي أعلاه. الأهم: يربط zurg المسار `/zurg_mnt` باستخدام `rshared`، ويربط Plex المسار نفسه `/zurg_mnt` باستخدام `rslave`، ويستخدم rex صورة `ghcr.io/debridmediamanager/rex` مع `network_mode: host`. الخدمة التي تحمل اسم `rex` وتشغّل `plexinc/pms-docker` ليست rex، بل مجرد خادم Plex Media Server ثانٍ.
 
 ### هل أحتاج إلى حاوية rclone منفصلة؟ {#do-i-need-a-separate-rclone-container}
 

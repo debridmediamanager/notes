@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -432,21 +432,21 @@ Ce n&#x27;est pas confirmé, mais il est très probable que le statut de cache d
 <p>Gardez à l&#x27;esprit que la seule façon de vérifier qu&#x27;un lien en cache fonctionne est de le unrestrict puis de vérifier le premier octet du lien unrestrict à l&#x27;aide de l&#x27;en-tête HTTP Range.
 zurg prend en charge deux méthodes de vérification : HEAD (par défaut, rapide) et basée sur Range (GET bytes=0-0, plus approfondie) via l&#x27;option de configuration use_range_verification.</p>
 <h1 id="cached-link-sharing-across-accounts-measured-2026-08-19">Partage des liens en cache entre comptes (mesuré le 2026-08-19)</h1>
-<p>RD renvoie des ID de lien en deux longueurs : 13 caractères (<sub>70 %) et 16 caractères (</sub>30 %). Les 3 caractères en plus changent QUI peut débloquer le lien :</p>
+<p>RD renvoie des identifiants de liens en deux longueurs, 13 caractères (<sub>70%) et 16 caractères (</sub>30%), et les 3 caractères en plus changent QUI peut débloquer le lien :</p>
 <ul>
-<li>Tronqué aux 13 premiers caractères, un lien /d/ se débloque avec N&#x27;IMPORTE QUEL compte premium, pas seulement celui qui l&#x27;a généré. La bibliothèque de torrents de l&#x27;appelant n&#x27;est pas touchée ; le seul effet de bord est une entrée dans l&#x27;historique des téléchargements de l&#x27;appelant.</li>
-<li>Envoyé avec son ID complet de 16 caractères, le même lien ne se débloque QUE depuis le compte qui l&#x27;a généré. Tous les autres comptes reçoivent &quot;unavailable_file&quot;, même quand le torrent d&#x27;origine est toujours actif, même si l&#x27;appelant a le même infohash dans sa propre bibliothèque, et quelle que soit la valeur du paramètre ip.</li>
+<li>Tronqué aux 13 premiers caractères, un lien /d/ se débloque depuis N&#x27;IMPORTE QUEL compte premium, pas seulement celui qui l&#x27;a généré. La bibliothèque de torrents de l&#x27;appelant n&#x27;est pas touchée ; le seul effet de bord est une entrée dans l&#x27;historique des téléchargements de l&#x27;appelant.</li>
+<li>Envoyé avec son identifiant complet de 16 caractères, le même lien ne se débloque QUE depuis le compte qui l&#x27;a généré. Tous les autres comptes reçoivent &quot;unavailable_file&quot;, même pendant que le torrent d&#x27;origine est encore actif, même si l&#x27;appelant possède le même infohash dans sa propre bibliothèque, et quel que soit le paramètre ip.</li>
+<li>Donc, tronquez toujours à 13 caractères avant de débloquer un lien stocké. Tester avec des identifiants non tronqués « prouve » faussement que le partage de liens est impossible.</li>
 </ul>
-<p>Donc tronque toujours à 13 caractères avant de débloquer un lien enregistré. Tester avec des ID non tronqués « prouve » faussement que le partage de liens est impossible.</p>
-<p>Les liens mis en cache survivent à la suppression du torrent par le compte qui les a générés, mais ils meurent avec le temps. Relevé à grande échelle : les liens créés il y a 1 à 2 mois se débloquaient tous encore entre comptes ; les liens plus vieux que ~3 mois renvoyaient tous &quot;hoster_unavailable&quot;. À part ça, RD peut retirer le contenu lui-même de son cache (un hash prouvé en cache un mois peut être en downloading-from-0-seeders le mois suivant). Le lien renvoie alors &quot;unavailable_file&quot; pour tout le monde, y compris pour le compte qui l&#x27;a généré.</p>
-<p>Décoder une erreur de déblocage sur un lien mis en cache enregistré :</p>
+<p>Les liens mis en cache survivent à la suppression du torrent par le compte qui les a générés, mais ils meurent avec le temps. Échantillonnés à grande échelle : tous les liens générés il y a 1 à 2 mois se débloquaient encore entre comptes ; tous les liens de plus de ~3 mois ont renvoyé &quot;hoster_unavailable&quot;. Par ailleurs, RD peut retirer le contenu lui-même de son cache (un hash prouvé en cache un mois peut être en téléchargement avec 0 seeders le mois suivant) ; le lien renvoie alors &quot;unavailable_file&quot; pour tout le monde, y compris le compte qui l&#x27;a généré.</p>
+<p>Interpréter une erreur de déblocage sur un lien mis en cache stocké :</p>
 <ul>
-<li>Lien de 13 caractères + hoster_unavailable -&gt; le lien a expiré ; re-ajouter le torrent avec la même sélection génère de nouveaux liens (voir la réparation plus bas)</li>
-<li>Lien de 13 caractères + unavailable_file -&gt; RD a complètement retiré le contenu ; de nouveaux liens exigent un vrai re-téléchargement depuis les seeders</li>
-<li>Lien de 16 caractères + unavailable_file -&gt; ne dit rien sur la disponibilité : tu n&#x27;es simplement pas le compte qui a généré le lien ; tronque-le et réessaie</li>
+<li>Lien de 13 caractères + hoster_unavailable -&gt; le lien a expiré ; réajouter le torrent avec la même sélection génère de nouveaux liens (voir la réparation plus bas)</li>
+<li>Lien de 13 caractères + unavailable_file -&gt; RD a entièrement retiré le contenu ; de nouveaux liens nécessitent un vrai re-téléchargement depuis les seeders</li>
+<li>Lien de 16 caractères + unavailable_file -&gt; ne dit rien sur la disponibilité : vous n&#x27;êtes tout simplement pas le compte qui l&#x27;a généré ; tronquez et réessayez</li>
 </ul>
-<p>Les liens débloqués (les URL d&#x27;hôte *.download) sont liés à une IP par un suivi côté serveur, pas par un refus :
-le CDN sert volontiers une IP étrangère avec un 206, mais Real-Debrid enregistre les IP de téléchargement, et l&#x27;utilisation multi-IP des liens d&#x27;un même compte vaut un avertissement de partage de compte. Passe l&#x27;IP du téléchargeur à unrestrict/link (le paramètre ip) pour que le lien soit généré pour l&#x27;IP qui va récupérer les octets.</p>
+<p>Les liens débloqués (les URL d&#x27;hôte *.download) sont liés à une IP par un suivi côté serveur, et non par un refus :
+le CDN sert volontiers une IP étrangère avec un 206, mais Real-Debrid enregistre les IP de téléchargement et l&#x27;utilisation multi-IP des liens d&#x27;un même compte déclenche un avertissement de partage de compte. Passez l&#x27;IP du téléchargeur au paramètre ip de unrestrict/link afin que le lien soit généré pour l&#x27;IP qui va récupérer les octets.</p>
 <h1 id="repairing-broken-cached-links">Réparation des liens en cache cassés</h1>
 <p>Parfois, un lien mis en cache, voire le lien débridé d&#x27;un fichier à l&#x27;intérieur d&#x27;un torrent ne fonctionne plus.
 Cela peut venir d&#x27;une erreur de l&#x27;API unrestrict ou du fait que le lien débridé renvoie une réponse d&#x27;erreur HTTP.

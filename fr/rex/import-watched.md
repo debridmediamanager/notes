@@ -48,33 +48,31 @@ Ce n'est pas le même code que celui de l'étape 1 : chaque serveur donne à vot
 
 ## 3. Lancez l'import {#3-run-the-import}
 
-Sur un ordinateur chez toi, lance ceci en y collant tes deux valeurs.
+Sur un ordinateur de la maison, lancez cette commande en y collant vos deux valeurs. `192.168.1.20` correspond à l'adresse IP LAN de rex, comme dans les guides d'installation : remplacez-la par la vôtre.
 
 ```bash
 curl -d "ADDRESS-FROM-STEP-1" "http://192.168.1.20:32400/rex/import-watched?X-Plex-Token=TOKEN-FROM-STEP-2"
 ```
 
-`192.168.1.20` représente l'IP LAN de rex, comme dans les guides d'installation : mets la tienne à sa place.
+Sous Windows, ouvrez **PowerShell** et tapez `curl.exe` au lieu de `curl`. Gardez les deux paires de guillemets doubles : l'adresse de l'étape 1 contient des caractères `&`, qui cassent la commande sans eux.
 
-Sous Windows, ouvre **PowerShell** et tape `curl.exe` au lieu de `curl`. Garde les deux paires de guillemets doubles : l'adresse de l'étape 1 contient des caractères `&`, qui cassent la commande sans eux.
+Cela prend quelques secondes, un peu plus pour une grande bibliothèque : rex lit chaque film et chaque épisode de l'ancien serveur.
 
-Ça prend quelques secondes, plus pour une grosse bibliothèque : rex lit chaque film et chaque épisode sur l'ancien serveur.
-
-**Ce que tu dois voir.** Une ligne comme celle-ci :
+**Ce que vous devriez voir.** Une ligne comme celle-ci :
 
 ```json
 {"watched":412,"inProgress":7,"rated":38,"alreadyHere":0,"notInRex":55}
 ```
 
-| Nombre | Signification |
+| Numéro | Signifie |
 |---|---|
 | `watched` | Titres que rex a marqués comme vus, avec le nombre de lectures et la date de l'ancien serveur |
-| `inProgress` | Titres que tu avais commencés à moitié : ils reprennent là où tu t'étais arrêté |
-| `rated` | Titres qui ont reçu leur note en étoiles |
-| `alreadyHere` | Titres que tu avais déjà vus ou commencés sur rex. rex garde ce qu'il a et ne change rien là-dessus |
-| `notInRex` | Titres pour lesquels l'ancien serveur a un historique que rex n'a pas, ou pas sous le même titre |
+| `inProgress` | Titres que vous aviez commencés sans les finir : ils reprennent là où vous vous étiez arrêté |
+| `rated` | Titres auxquels a été attribuée leur note en étoiles |
+| `alreadyHere` | Titres que vous aviez déjà vus ou commencés sur rex. rex garde ce qu'il a et ne modifie rien à cet endroit |
+| `notInRex` | Titres dont l'ancien serveur a l'historique, mais que rex n'a pas, ou pas sous le même titre |
 
-Rouvre ton application Plex (ou recharge app.plex.tv) pour le voir.
+Ouvrez à nouveau votre application Plex (ou rechargez app.plex.tv) pour le voir.
 
 ## Relancez-le quand vous voulez {#run-it-again-any-time}
 

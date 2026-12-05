@@ -237,20 +237,22 @@ Ce que cela signifie pour les modèles qBittorrent en particulier :
 
 ### 0.7 Toutes les conditions `version >=`, au même endroit {#07-every-version--gate-in-one-place}
 
-`ProxyApiVersion` vaut `_proxySelector.GetApiVersion(Settings)` (`QBittorrent.cs:50`), c'est-à-dire la valeur en cache de `app/webapiVersion`. Les seuils :
+`ProxyApiVersion` correspond à `_proxySelector.GetApiVersion(Settings)` (`QBittorrent.cs:50`), c'est-à-dire la valeur en cache de `app/webapiVersion`. Voici les seuils :
 
-| Gate | Emplacement | Effet sous le seuil |
+| Seuil | Où | Effet en dessous du seuil |
 |---|---|---|
 | `>= 1.5` | `QBittorrent.cs:436` | Le test échoue : "qBittorrent version should be at least 3.2.4. Version reported is {v}" |
 | `>= 1.6` | `:445` | Le test échoue si une catégorie est configurée : "Category is not supported" |
-| `>= 2.0` | `:379` (`GetStatus`), `:520` (`TestCategory`) | le `savePath` de la catégorie n'est pas lu, et les catégories ne sont ni vérifiées ni créées |
+| `>= 2.0` | `:379` (`GetStatus`), `:520` (`TestCategory`) | Le `savePath` de la catégorie n'est pas lu, et les catégories ne sont ni vérifiées ni créées |
 | `>= 2.6.1` | `:314` | `OutputPath` n'est **pas** pris depuis `content_path` ; `GetImportItem` parcourt `torrents/files` à la place (§4.2) |
-| `>= 2.8.1` | `:79`, `:136` | les limites de partage ne peuvent pas passer par `torrents/add` ; elles sont appliquées ensuite avec `torrents/setShareLimits` |
+| `>= 2.8.1` | `:79`, `:136` | Les limites de partage ne peuvent pas passer par `torrents/add` ; elles sont appliquées après, avec `torrents/setShareLimits` |
 | `>= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` envoie `paused=` au lieu de `stopped=` |
 
-`Version.Parse` (`QBittorrentProxyV2.cs:75`) a besoin d'au moins `major.minor` : un simple `"2"` lève une `FormatException`, et cette exception est levée en dehors de tous les `try` du proxy, donc elle sort de `GetApiVersion` sans être attrapée. Renvoyez quelque chose comme `2.11.2`.
+`Version.Parse` (`QBittorrentProxyV2.cs:75`) demande **au minimum `major.minor`** : un simple `"2"` lève `FormatException`, et cette exception est levée en dehors de tous les `try` du proxy, donc elle remonte jusqu'à `GetApiVersion` sans être interceptée. Indiquez quelque chose comme `2.11.2`.
 
-**Valeur recommandée pour un shim : `2.11.2`.** Elle passe tous les seuils, met `content_path` sur le chemin `torrents/info` (la seule route d'import correcte), et sélectionne la syntaxe `stopped=` de qBittorrent 5.x pour l'ajout.
+**Valeur recommandée pour un shim : `2.11.2`.** Elle passe tous les seuils, place `content_path` sur le chemin `torrents/info` (la seule route d'import saine) et choisit l'orthographe `stopped=` de qBittorrent 5.x à l'ajout.
+
+---
 
 ## 1. Chaque endpoint, dans l'ordre où le client les appelle {#1-every-endpoint-in-the-order-the-client-calls-them}
 
@@ -336,8 +338,6 @@ if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) &&
 
 Un `savePath` **relatif** est ajouté au `save_path` global ; un chemin absolu le remplace. Un `savePath` qui commence par `//` est transformé en chemin UNC avec antislashs. Le fixture de Sonarr fixe `"//server/store/downloads"` → `\\server\store\downloads` (Sonarr `QBittorrentFixture.cs:563-589`, Radarr `:562-588`). **Ne produisez jamais de `//` en début de valeur.**
 La réponse la plus simple et correcte est `"savePath": ""`, qui laisse le dossier racine sur le `save_path` global.
-
-(Une traduction précédente a été rejetée : les blocs de code ne correspondaient pas. Gardez la structure exactement telle quelle.)
 
 ### 1.6 `POST /api/v2/torrents/createCategory` — `AddLabel` (`QBittorrentProxyV2.cs:213-219`)
 
@@ -587,20 +587,22 @@ Présents dans l'interface mais jamais appelés depuis `QBittorrent.cs` : `GetVe
 
 ### 1.17 La table de routes v1 (pour être complet ; à ne pas implémenter) {#117-the-v1-route-map-for-completeness-do-not-implement}
 
-`QBittorrentProxyV1.cs` : `/version/api` (`:30`, `:64` — le client ajoute `"1."` devant tout ce qui
-est renvoyé, `:65`), `/version/qbittorrent` (`:73`), `/query/preferences` (`:81`),
+`QBittorrentProxyV1.cs` : `/version/api` (`:30`, `:64` — le client ajoute le préfixe `"1."` à tout ce qui arrive
+en retour, `:65`), `/version/qbittorrent` (`:73`), `/query/preferences` (`:81`),
 `/query/torrents?label=&category=` (`:89-94` — **les deux** paramètres), `/query/propertiesGeneral/{hash}`
 (`:103`, `:120`), `/query/propertiesFiles/{hash}` (`:128`), `/command/download` (`:136`),
 `/command/upload` (`:166`), `/command/delete` ou `/command/deletePerm` (`:196` — la distinction delete/deleteFiles
-correspond à deux routes différentes, et non à un paramètre), `/command/setCategory` avec un
-repli sur `/command/setLabel` en cas de 404 (`:205-225`), `/command/addCategory` (`:230`),
+correspond à deux routes différentes, pas à un paramètre), `/command/setCategory` avec un
+`/command/setLabel` en secours en cas de 404 (`:205-225`), `/command/addCategory` (`:230`),
 `/command/topPrio` (`:248`), `/command/setForceStart` (`:269`), `/login` (`:345`).
+
+---
 
 ## 2. `state` → `DownloadItemStatus`
 
 `QBittorrent.GetItems` (`:247-312`). Les états sont les chaînes propres à qBittorrent, produites par `torrentStateToString` (`qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87`).
 
-| `state` | `DownloadItemStatus` | `Message` | Ligne |
+| `state` | `DownloadItemStatus` | `Message` | Line |
 |---|---|---|---|
 | `error` | **Warning** | "qBittorrent is reporting an error" | `:249-252` |
 | `stoppedDL` | Paused | — | `:254` |
@@ -617,21 +619,23 @@ repli sur `/command/setLabel` en cas de 404 (`:205-225`), `/command/addCategory`
 | `forcedUP` | Completed | — | `:271` |
 | `stalledDL` | **Warning** | "The download is stalled with no connections" | `:276-279` |
 | `missingFiles` | **Warning** | "qBittorrent is reporting missing files" | `:281-284` |
-| `metaDL` | Queued **si `dht: true`**, sinon Warning | "qBittorrent is downloading metadata" / "qBittorrent cannot resolve magnet link with DHT disabled" | `:286-299` |
-| `forcedMetaDL` | identique à `metaDL` | identique | `:287` |
+| `metaDL` | Queued **if `dht: true`**, else Warning | "qBittorrent is downloading metadata" / "qBittorrent cannot resolve magnet link with DHT disabled" | `:286-299` |
+| `forcedMetaDL` | same as `metaDL` | same | `:287` |
 | `forcedDL` | Downloading | — | `:301` |
 | `moving` | Downloading | — | `:302` |
 | `downloading` | Downloading | — | `:303` |
-| **tout autre** | **Downloading** | "Unknown download state: {state}" | `:307-311` |
+| **anything else** | **Downloading** | "Unknown download state: {state}" | `:307-311` |
 
-Remarques sur lesquelles un shim doit agir :
+Notes à respecter dans un shim :
 
-- **Un état inconnu ne lève pas d'exception.** Il journalise `_logger.Info($"Unknown download state: {torrent.State}")` et retombe sur Downloading (`:307-311`). C'est l'inverse du client SAB, où un nom de statut inconnu lève une exception dans le désérialiseur et fait planter tout le poll. Malgré tout, n'envoyez que des noms présents dans ce tableau.
+- **Un état inconnu ne lève pas d'exception.** Il écrit `_logger.Info($"Unknown download state: {torrent.State}")` dans le journal, puis retombe sur Downloading (`:307-311`). C'est l'inverse du client SAB, où un nom de statut inconnu lève une exception dans le désérialiseur et fait planter tout le cycle d'interrogation. Malgré tout : n'envoyez que des noms présents dans ce tableau.
 - **Les états Completed sont les seuls qui peuvent être importés.** `CompletedDownloadService.Check` retourne immédiatement sauf si `Status == Completed` (`src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71`).
-- **Chaque état Completed remet `RemainingTime` à zéro** (`:273`, commentaire "qBittorrent sends eta=8640000 for completed torrents").
-- `metaDL` / `forcedMetaDL` correspond à la phase « magnet, pas encore de métadonnées ». Le client n'a **aucun délai d'expiration** : l'état reste Queued tant que le shim continue d'envoyer `metaDL`, et il ne passe jamais en échec tout seul. Seul `dht: false` dans `app/preferences` (`:288`) le transforme en Warning. La gestion des téléchargements échoués de Sonarr se base sur l'ancienneté du grab, pas sur cet état.
-- `stalledDL` est l'*avertissement* que voit l'utilisateur pour un torrent qui ne bouge pas. Un shim sans notion de pairs ne devrait jamais l'utiliser : un Warning sur un téléchargement suivi apparaît dans la file comme un problème, et c'est précisément ce que `FailedDownloadService` inspecte.
-- `error` et `missingFiles` sont des Warnings volontairement, "so failed download handling isn't triggered" (`:249`). Si un shim veut que Sonarr mette en liste noire le release et relance la recherche, un Warning n'est **pas** le bon moyen de le demander.
+- **Chaque état Completed remet `RemainingTime` à zéro** (`:273`, commentaire « qBittorrent sends eta=8640000 for completed torrents »).
+- `metaDL` / `forcedMetaDL` correspond à la phase « magnet, pas encore de métadonnées ». Il n'y a **aucun délai d'expiration** côté client : il reste Queued tant que le shim renvoie `metaDL`, et il ne passe jamais en échec tout seul. Seul `dht: false` dans `app/preferences` (`:288`) le fait passer en Warning. La gestion des téléchargements échoués de Sonarr se déclenche selon l'âge du grab, et non selon cet état.
+- `stalledDL` est l'*avertissement* que voit l'opérateur pour un torrent qui n'avance pas. Un shim qui n'a pas la notion de pairs ne doit jamais l'utiliser : un Warning sur un téléchargement suivi apparaît dans la file comme un problème, et c'est ce que `FailedDownloadService` examine.
+- `error` et `missingFiles` sont des Warnings volontairement, « so failed download handling isn't triggered » (`:249`). Si un shim veut que Sonarr mette la release en liste noire et la retélécharge, un Warning **n'est pas** la bonne façon de le demander.
+
+---
 
 ## 3. Déplacer ou copier — la condition exacte, et la marche à suivre {#3-move-vs-copy--the-exact-condition-and-the-recipe}
 
@@ -689,8 +693,6 @@ else                                      { return false; }
 
 il utilise ensuite `torrent.SeedingTime` si l'API de liste l'a fourni (`:672-676`). Sinon, il consulte un cache de 5 minutes et, en cas d'absence, appelle **`torrents/properties`** pour `seeding_time` (`:678-716`, `:739-744`). `HasReachedInactiveSeedingTimeLimit` (`:719-737`) a la même structure, mais compare `now - last_activity` à `inactive_seeding_time_limit` (ou au global) et n'a jamais besoin d'un second appel.
 
-(Une traduction précédente a été rejetée : les placeholders ne correspondaient pas. Garde la structure exactement telle quelle.)
-
 ### 3.3 Ce que décide `CanMoveFiles` {#33-what-canmovefiles-decides}
 
 `CompletedDownloadService.Import` → `ProcessPath(outputPath, ImportMode.Auto, series, importItem)` (`CompletedDownloadService.cs:148-151`), puis deux endroits lisent `CanMoveFiles` :
@@ -746,7 +748,7 @@ La fixture reprend exactement ce cas :
 
 ### 3.5 La marche à suivre {#35-the-recipe}
 
-Pour chaque torrent qu'un shim veut importer en mode **move** :
+Pour chaque torrent qu'un shim veut importer en **move** :
 
 ```json
 {
@@ -759,11 +761,15 @@ Pour chaque torrent qu'un shim veut importer en mode **move** :
 }
 ```
 
-`ratio_limit: 0` prend la première branche (`0 >= 0`, et `0 - 0 <= 0.001`) et les préférences globales ne sont jamais consultées. Donc `max_ratio_enabled` peut rester à `false`, et la vérification de santé `DownloadClientRemovesCompletedDownloadsCheck` reste silencieuse. Tout `ratio_limit >= ratio` qui se trouve à `0.001` près fonctionne ; `0`/`0` est le seul cas qui ne demande aucune coordination.
+`ratio_limit: 0` prend la première branche (`0 >= 0`, et `0 - 0 <= 0.001`) et les préférences globales ne sont jamais consultées, donc `max_ratio_enabled` peut rester à `false` et le
+contrôle de santé `DownloadClientRemovesCompletedDownloadsCheck` reste silencieux. Tout `ratio_limit >= ratio`
+à moins de `0.001` fonctionne ; `0`/`0` est celui qui ne demande aucune coordination.
 
-Sur `pausedUP` vs `stoppedUP` : **la branche develop les traite de la même façon**, aussi bien dans le garde-fou `CanMoveFiles` (`:244`) que dans la table de correspondance des statuts (`:266-267`), et chaque fixture de limite de seed est une paire de `[TestCase]` qui couvre les deux. `stoppedUP` est l'écriture de qBittorrent 5 (`serialize_torrent.cpp:54-55` ; `pausedUP` n'existe plus dans master). `pausedUP` est le choix le plus sûr avec les builds *publiées* de \*arr, car la branche `stoppedUP` a été ajoutée à la sortie de qBittorrent 5, et les anciens builds de Sonarr v4 / Radarr v5 ne connaissent que `pausedUP`. Ce dernier point est une déduction sur les anciens tags, et non quelque chose que les sources develop ci-dessus prouvent.
+Concernant `pausedUP` et `stoppedUP` : **develop les traite de la même façon**, à la fois dans la garde `CanMoveFiles` (`:244`) et dans la table de correspondance des statuts (`:266-267`), et chaque fixture de limite de seed est une paire de `[TestCase]` qui couvre les deux. `stoppedUP` est l'écriture de qBittorrent 5 (`serialize_torrent.cpp:54-55` ; `pausedUP` n'existe plus dans master). `pausedUP` est le choix le plus sûr face aux builds \*arr publiés, car la branche `stoppedUP` a été ajoutée à l'arrivée de qBittorrent 5, et les anciens builds Sonarr v4 / Radarr v5 ne connaissent que `pausedUP`. Ce dernier point est une déduction sur les anciens tags, que les sources de develop ci-dessus ne prouvent pas.
 
-Et ce qui ne dépend pas du shim : **« Remove Completed » doit rester activé dans les paramètres de download client de \*arr.** Il est activé par défaut (`DownloadClientDefinition.cs:17`). Documentez-le, car le désactiver transforme silencieusement chaque import en téléchargement complet.
+Et il y a ce qui n'est pas entre les mains du shim : **« Remove Completed » doit rester activé dans les paramètres du client de téléchargement de l'\*arr.** Il est activé par défaut (`DownloadClientDefinition.cs:17`). Documentez-le, car le désactiver transforme silencieusement chaque import en téléchargement complet.
+
+---
 
 ## 4. `OutputPath` — d'où le \*arr est invité à importer {#4-outputpath--where-the-arr-is-told-to-import-from}
 
@@ -856,33 +862,24 @@ Remarque : la troisième ligne prend la racine de `files[0]`, et non une racine 
 
 ### 4.3 Quand le chemin est faux, et à quelle fréquence on réessaie {#43-when-the-path-is-wrong-and-how-often-it-is-retried}
 
-Il n'y a ni temporisation ni limite de tentatives sur ce chemin.
+Il n'y a ni backoff ni limite de tentatives nulle part dans ce chemin.
 
 - `CompletedDownloadService.Check` s'exécute pour chaque téléchargement suivi dans l'état `Downloading` ou
-  `ImportBlocked`, à chaque actualisation
+  `ImportBlocked`, à chaque rafraîchissement
   (`src/NzbDrone.Core/Download/TrackedDownloads/DownloadMonitoringService.cs:125-129`).
-- `Check` appelle **d'abord** `SetImportItem` (`CompletedDownloadService.cs:73`), qui exécute
+- `Check` appelle **d'abord** `SetImportItem` (`CompletedDownloadService.cs:73`), soit
   `_provideImportItemService.ProvideImportItem(...)` → `client.GetImportItem(...)`
-  (`:290-293`, `src/NzbDrone.Core/Download/ProvideImportItemService.cs:17-22`). Donc `OutputPath` est
-  recalculé à partir de la ligne `torrents/info` *actuelle* à chaque polling.
-- Les échecs de `ValidatePath` (`:295-313`) produisent un Warning et laissent l'état à `Downloading`, donc le
-  prochain polling réessaie depuis le début :
+  (`:290-293`, `src/NzbDrone.Core/Download/ProvideImportItemService.cs:17-22`). Donc `OutputPath` est recalculé à partir de la ligne `torrents/info` *actuelle* à chaque interrogation.
+- Les échecs de `ValidatePath` (`:295-313`) produisent un avertissement et laissent l'état à `Downloading`, si bien que l'interrogation suivante recommence depuis le début :
   - chemin de sortie vide → "Download doesn't contain intermediate path, Skipping."
   - chemin d'un mauvais OS → "[{0}] is not a valid local path. You may need a Remote Path Mapping. …"
-- `Import` appelle aussi `SetImportItem` à l'entrée (`:130`) avant de relire
-  `trackedDownload.ImportItem.OutputPath.FullPath` (`:147`), et il est déclenché depuis l'état `ImportPending`
-  par `DownloadProcessingService`
-  (`src/NzbDrone.Core/Download/DownloadProcessingService.cs:61-63`). Un import raté laisse l'état à `ImportPending`
-  (`:158`) ou le fait passer à `ImportBlocked` (`:196`). Dans les deux cas, il est retraité.
-- Un chemin qui existe mais ne donne rien d'importable produit
-  "No files found are eligible for import in {0}" (`:162`) et reste en `ImportPending`.
+- `Import` appelle aussi `SetImportItem` à son entrée (`:130`) avant de relire `trackedDownload.ImportItem.OutputPath.FullPath` (`:147`), et il est déclenché depuis l'état `ImportPending` par `DownloadProcessingService`
+  (`src/NzbDrone.Core/Download/DownloadProcessingService.cs:61-63`). Un import raté laisse l'état à `ImportPending` (`:158`) ou le fait passer à `ImportBlocked` (`:196`) : dans les deux cas, il est retraité.
+- Un chemin qui existe mais ne contient rien d'importable produit "No files found are eligible for import in {0}" (`:162`) et reste en `ImportPending`.
 
-**Conséquence pour un shim : `content_path` peut rester faux pendant un moment.** Signalez le torrent comme
-Downloading (ou Queued) tant que le dossier n'existe pas vraiment et que la taille de ses fichiers n'est pas
-définitive. Le client continuera simplement à interroger le shim. Signaler Completed trop tôt coûte une tentative
-d'import sur un dossier pas prêt. Pire, le \*arr peut alors déplacer un fichier de taille partielle puis échouer sur
-`VerifyFile`, après avoir déjà vidé la source. C'est le même piège que celui documenté pour l'endpoint SAB
-([sabnzbd.md](../guides/sonarr-radarr.md), *What happens on a grab*, étape 5).
+**Conséquence pour un shim : `content_path` peut être faux pendant un certain temps.** Signalez le torrent comme Downloading (ou Queued) tant que le dossier n'existe pas vraiment et que la taille de ses fichiers n'est pas définitive, et le client continuera simplement d'interroger. Signaler Completed trop tôt coûte une tentative d'import sur un dossier pas prêt et, pire, les \*arr peuvent déplacer un fichier à taille partielle puis échouer sur `VerifyFile`, après avoir déjà vidé la source. C'est le même piège que celui documenté pour l'endpoint SAB ([sabnzbd.md](../guides/sonarr-radarr.md), *Ce qui se passe lors d'un grab*, étape 5).
+
+---
 
 ## 5. La séquence après import {#5-the-post-import-sequence}
 
@@ -967,17 +964,11 @@ Donc :
 
 ### 5.3 `MarkItemAsImported` et la catégorie après import {#53-markitemasimported-and-the-post-import-category}
 
-`QBittorrent.cs:52-69` définit la catégorie post-import lorsque `TvImportedCategory` /
-`MovieImportedCategory` est configurée et différente de la catégorie principale. Elle est appelée pour **chaque**
-import terminé (`DownloadEventHub.cs:54`), avant la décision de suppression.
+`QBittorrent.cs:52-69` définit la catégorie post-import quand `TvImportedCategory` / `MovieImportedCategory` est configurée et différente de la catégorie principale. Elle est appelée pour **chaque** import terminé (`DownloadEventHub.cs:54`), avant la décision de suppression.
 
-Si un shim respecte `setCategory` en déplaçant réellement le torrent hors de la catégorie interrogée, le torrent
-disparaît du prochain `torrents/info?category=…`, ce qui est *précisément* ce pour quoi le paramètre existe. L'interface l'affiche
-sous la forme `DownloadClientHasPostImportCategory`
-(`src/NzbDrone.Core/Queue/QueueService.cs:84`, issu de
-`DownloadClientItemClientInfo.HasPostImportCategory`, `QBittorrent.cs:234`). Accepter l'appel et
-enregistrer la nouvelle catégorie est le comportement correct ; le refuser ne produit qu'un avertissement
-(`:62-67`).
+Si une couche d'émulation (shim) respecte `setCategory` en déplaçant réellement le torrent hors de la catégorie interrogée, le torrent disparaît de la requête suivante `torrents/info?category=…`. C'est justement à cela que sert ce réglage, et l'interface l'affiche sous le nom `DownloadClientHasPostImportCategory` (`src/NzbDrone.Core/Queue/QueueService.cs:84`, issu de `DownloadClientItemClientInfo.HasPostImportCategory`, `QBittorrent.cs:234`). Accepter l'appel et enregistrer la nouvelle catégorie est le comportement correct. Le refuser ne produit qu'un avertissement (`:62-67`).
+
+---
 
 ## 6. `Test()` — chaque vérification, dans l'ordre, et son message {#6-test--every-check-in-order-and-its-message}
 
@@ -1073,7 +1064,11 @@ Une exception ici devient `("", "Unknown exception: {message}")` (`:590-594`).
 
 ### 6.5 La vérification `dht` {#65-the-dht-check}
 
-Il n'y a **pas** de vérification DHT dédiée dans `Test()`. `dht` est consulté au moment de la récupération (`:73-76`, magnets sans trackers) et au moment de l'interrogation (`:288`, la branche `metaDL`). Un shim qui renvoie `dht: false` passe le test de connexion, puis refuse chaque magnet sans tracker avec `ReleaseDownloadException("Magnet not supported by download client. …")` (`TorrentClientBase.cs:115`). **Renvoie `dht: true`.**
+Il n'existe **pas** de vérification DHT dédiée dans `Test()`. `dht` est consulté au moment du grab
+(`:73-76`, magnets sans trackers) et au moment du polling (`:288`, la branche `metaDL`). Un shim qui renvoie `dht: false` passe le test de connexion, puis refuse chaque magnet sans tracker avec `ReleaseDownloadException("Magnet not supported by download client. …")`
+(`TorrentClientBase.cs:115`). **Renvoie `dht: true`.**
+
+---
 
 ## 7. Analyse et conséquences sur l'import que le shim doit connaître {#7-parsing-and-import-consequences-a-shim-should-know}
 
@@ -1424,7 +1419,9 @@ Réponse : `HTTP/1.1 200 OK`, corps vide. **200 aussi pour un hash inconnu** (§
 
 ### 10.10 `POST /api/v2/torrents/createCategory`, `setCategory`, `setShareLimits`, `topPrio`, `setForceStart`
 
-Toutes acceptent des formulaires urlencoded et répondent `200` avec un corps vide. `topPrio` peut répondre **409** pour signifier « la mise en file d'attente est désactivée » : le client ignore uniquement ce statut (§1.10). `setShareLimits` peut répondre **404** pour signifier « non pris en charge », également ignoré (§1.9).
+Toutes acceptent des formulaires urlencoded et répondent toutes `200` avec un corps vide. `topPrio` peut répondre **409** pour signifier « la mise en file d'attente est désactivée » : le client ignore ce statut précis (§1.10). `setShareLimits` peut répondre **404** pour signifier « non pris en charge » : celui-ci est lui aussi ignoré (§1.9).
+
+---
 
 ## 11. Différences avec le vrai qBittorrent — là où le modèle de zurg est plus restreint ou plus large {#11-differences-from-real-qbittorrent--where-zurgs-model-is-narrower-or-wider}
 
@@ -1480,36 +1477,26 @@ que consigne `deleteFromHistory` dans `internal/sabnzbd`, à `internal/sabnzbd/a
 ### 11.6 Tout ce que le client peut demander et qui n'a rien à appliquer {#116-everything-the-client-can-ask-for-that-has-nothing-to-apply-to}
 
 `sequentialDownload`, `firstLastPiecePrio`, `contentLayout`, `stopped`/`paused`, `setForceStart`,
-`topPrio`, `setShareLimits`, `dlLimit`/`upLimit` : on les accepte, on répond 200, et on n'applique rien. Seuls deux ont des conséquences observables s'ils sont refusés : `topPrio` (le 409 est ignoré, toute autre erreur déclenche un avertissement) et `setShareLimits` (le 404 est ignoré). Et aucun des deux ne bloque un téléchargement.
+`topPrio`, `setShareLimits`, `dlLimit`/`upLimit` : on les accepte, on répond 200, on n'applique rien. Seuls deux ont des conséquences visibles s'ils sont refusés : `topPrio` (un 409 est avalé, tout autre code produit un avertissement) et `setShareLimits` (un 404 est avalé), et aucun des deux ne bloque une récupération.
 
-`contentLayout` mérite une remarque : ce réglage existe dans les \*arr justement pour forcer qBittorrent à garder un dossier de premier niveau, afin que `content_path != save_path`. Avec `__magic__`, la disposition est de toute façon toujours un dossier (§11.2). Le paramètre n'a donc aucun effet, et on peut le laisser sur Default.
+`contentLayout` mérite une précision : ce paramètre existe dans les *arr justement pour forcer qBittorrent à garder un dossier de premier niveau, afin que `content_path != save_path`. Avec `__magic__`, la mise en page est toujours un dossier de toute façon (§11.2), donc le paramètre n'a aucun effet et l'opérateur peut le laisser sur Default.
+
+---
 
 ## 12. Checklist d'implémentation (14 points) {#12-implementation-checklist-14-points}
 
-1. **API v2 uniquement.** Réponds à `/api/v2/app/webapiVersion` avec `2.11.2`, et renvoie **404** sur `/version/api` pour que la sonde v1 échoue proprement.
-
-2. **Authentification :** accepte un en-tête `Authorization: Bearer <key>`, un `Authorization: Basic` envoyé en amont, un cookie `SID`, ou rien du tout. Réponds à `POST /api/v2/auth/login` avec **200 + `Ok.` + `Set-Cookie: SID=…`** ; réponds `Fails.` (toujours en 200) pour des identifiants incorrects, jamais un 401. N'exige pas `Referer` ni `Origin`.
-
-3. **Les erreurs sont des codes HTTP, pas du JSON.** 403 signifie « reconnecte-toi » et est réessayé une fois ; un second 403 remonte comme une erreur de connexion, pas comme une erreur d'authentification. 404 a un sens sur `torrents/properties` (hash inconnu) et sur `torrents/setShareLimits` (non pris en charge) ; 409 a un sens sur `torrents/topPrio` (file d'attente désactivée). Tout le reste doit renvoyer 200.
-
-4. **Accepte les deux encodages de formulaire sur `torrents/add`** — urlencoded, et multipart quand une valeur dépasse 1024 octets ou qu'un `.torrent` est envoyé — et accepte `True`/`False` en plus de `true`/`false` pour chaque booléen.
-
-5. **`torrents/info` renvoie un tableau ; `torrents/categories` renvoie un objet** avec `savePath` en camelCase. Respecte le paramètre de requête `category` — le client ne refiltre pas.
-
-6. **Hashes : en minuscules dans chaque réponse, comparés sans tenir compte de la casse dans chaque requête**, et toujours l'infohash calculé par le \*arr à partir du magnet ou du `.torrent`. `torrents/properties` est la seule route qui peut recevoir le hash dans la casse utilisée par `torrents/info`.
-
-7. **La recette de déplacement :** `state: "pausedUP"`, `ratio: 0`, `ratio_limit: 0`, `seeding_time_limit: -2`, `inactive_seeding_time_limit: -2`. Sinon l'import devient une **copie** — un téléchargement complet de la release. Documente que le réglage « Remove Completed » du \*arr doit rester activé, car le shim ne peut pas compenser.
-
-8. **`content_path` doit être absolu, doit exister sur l'hôte du \*arr, et ne doit pas être égal à `save_path`.** Ne le définis qu'une fois la release réellement importable — listée, et avec ses tailles de fichiers stabilisées. Jusque-là, signale `queuedDL` et laisse le client continuer à interroger ; il n'y a pas de limite de tentatives.
-
-9. **`save_path`** (depuis `app/preferences`, plus le `savePath` de chaque catégorie) doit exister comme répertoire sur l'hôte du \*arr, sinon `RemotePathMappingCheck` lève une erreur. Il n'a pas besoin d'être accessible en écriture. N'émets jamais de `savePath` commençant par `//`.
-
-10. **Garde le test de connexion au vert :** `dht: true`, `queueing_enabled: true`, `max_ratio_enabled: false`, `max_seeding_time_enabled: false`, `max_ratio_act: 0` (entier), et soit crée à l'avance les catégories configurées, soit honore `createCategory` et reflète-le dans la toute prochaine réponse de `torrents/categories`.
-
-11. **`torrents/delete` supprime l'enregistrement et rien d'autre.** Ignore `deleteFiles` pour le torrent du fournisseur, exactement comme `deleteFromHistory` de `internal/sabnzbd` ignore `del_files` (`internal/sabnzbd/api.go:596-609`). Réponds 200 pour un hash inconnu. Accepte `setCategory` et enregistre la nouvelle catégorie.
-
-12. **Attends-toi à ce que le \*arr supprime lui-même le dossier de la release avec `rm -rf`** après un import en mode Move (`DownloadedEpisodesImportService.cs:209-223`) — cela devient un marqueur `__magic__` tombstone — puis à ce qu'il appelle `torrents/delete` ensuite. Les deux sont normaux ; aucun ne détruit quoi que ce soit.
-
-13. **N'utilise que les noms d'état du §2, casse exacte.** Un nom inconnu ne lève pas d'exception ici (contrairement à SAB), mais il est journalisé et passe par défaut à Downloading. N'utilise jamais `stalledDL`, `error` ou `missingFiles` pour une attente transitoire — les trois sont des Warnings.
-
-14. **Ne mets pas de dossier racine au niveau ou au-dessus du dossier de sortie.** Avec `save_path` = `/mnt/zurg/__magic__/__all__`, utilise `/mnt/zurg/__magic__/tv` et `/mnt/zurg/__magic__/movies` comme dossiers racine, et garde les releases dans `/mnt/zurg/__magic__/__all__/<release>` — sinon `SeriesPathExists`/`MoviePathExists` refuse l'import directement (§7.4) et `DownloadClientRootFolderCheck` de Radarr se plaint à chaque démarrage.
+1. **API v2 uniquement.** Répondre à `/api/v2/app/webapiVersion` avec `2.11.2` ; renvoyer **404** sur
+   `/version/api` pour que la sonde v1 échoue proprement.
+2. **Auth :** accepter un en-tête `Authorization: Bearer <key>`, un `Authorization: Basic` préemptif, un cookie `SID`, ou rien du tout. Répondre à `POST /api/v2/auth/login` avec **200 + `Ok.` + `Set-Cookie: SID=…`** ; répondre `Fails.` (toujours en 200) pour des identifiants incorrects, jamais un 401. Ne pas exiger `Referer` ni `Origin`.
+3. **Les erreurs sont des statuts HTTP, pas du JSON.** 403 signifie « se reconnecter » et est retenté une fois ; un second 403 apparaît comme une erreur de connexion, pas comme une erreur d'authentification. 404 a un sens sur `torrents/properties` (hash inconnu) et sur `torrents/setShareLimits` (non pris en charge) ; 409 a un sens sur `torrents/topPrio` (file d'attente désactivée). Tout le reste doit renvoyer 200.
+4. **Analyser les deux encodages de formulaire sur `torrents/add`** — urlencoded, et multipart lorsqu'une valeur dépasse 1024 octets ou qu'un `.torrent` est envoyé — et accepter `True`/`False` aussi bien que `true`/`false` pour chaque booléen.
+5. **`torrents/info` renvoie un tableau ; `torrents/categories` renvoie un objet** avec `savePath` en camelCase. Respecter le paramètre de requête `category` — le client ne filtre pas à nouveau.
+6. **Hashes : en minuscules dans toutes les réponses, comparés sans tenir compte de la casse dans toutes les requêtes**, et toujours l'infohash calculé par le \*arr à partir du magnet ou du `.torrent`. `torrents/properties` est la seule route qui peut recevoir le hash dans la casse utilisée par `torrents/info`.
+7. **La recette du déplacement :** `state: "pausedUP"`, `ratio: 0`, `ratio_limit: 0`, `seeding_time_limit: -2`, `inactive_seeding_time_limit: -2`. Avec moins, l'import devient une **copie** — un téléchargement complet de la release. Documenter que le paramètre « Remove Completed » du \*arr doit rester activé, car le shim ne peut pas le compenser.
+8. **`content_path` doit être absolu, doit exister sur l'hôte du \*arr, et ne doit pas être égal à `save_path`.** Ne le définir qu'une fois la release vraiment importable — listée, et avec des tailles de fichiers stabilisées. Jusque-là, renvoyer `queuedDL` et laisser le client continuer à interroger ; il n'y a aucune limite de tentatives.
+9. **`save_path`** (depuis `app/preferences`, plus tout `savePath` de catégorie) doit exister comme dossier sur l'hôte du \*arr, sinon `RemotePathMappingCheck` lève une erreur. Il n'a pas besoin d'être accessible en écriture. Ne jamais émettre un `savePath` commençant par `//`.
+10. **Garder le test de connexion au vert :** `dht: true`, `queueing_enabled: true`, `max_ratio_enabled: false`, `max_seeding_time_enabled: false`, `max_ratio_act: 0` (entier), et soit pré-créer les catégories configurées, soit respecter `createCategory` et le refléter dans la réponse `torrents/categories` suivante.
+11. **`torrents/delete` supprime l'enregistrement et rien d'autre.** Ignorer `deleteFiles` pour le torrent du fournisseur, exactement comme `deleteFromHistory` de `internal/sabnzbd` ignore `del_files` (`internal/sabnzbd/api.go:596-609`). Répondre 200 pour un hash inconnu. Accepter `setCategory` et enregistrer la nouvelle catégorie.
+12. **Attendez-vous à ce que le \*arr supprime lui-même avec `rm -rf` dossier de la release après un import en mode Move** (`DownloadedEpisodesImportService.cs:209-223`) — cela devient une pierre tombale `__magic__` — et qu'il appelle `torrents/delete` ensuite. Les deux sont normaux ; aucun ne détruit quoi que ce soit.
+13. **N'utilisez que les noms d'état du §2, en casse exacte.** Un nom inconnu ne lève pas d'exception ici (contrairement à SAB), mais il est journalisé et revient à Downloading. Ne jamais utiliser `stalledDL`, `error` ou `missingFiles` pour une attente transitoire — ces trois sont des Warnings.
+14. **Ne placez pas de dossier racine au niveau du dossier de sortie ou au-dessus.** Avec `save_path` = `/mnt/zurg/__magic__/__all__`, utilisez `/mnt/zurg/__magic__/tv` et `/mnt/zurg/__magic__/movies` comme dossiers racines, et gardez les releases dans `/mnt/zurg/__magic__/__all__/<release>` — sinon `SeriesPathExists`/`MoviePathExists` refuse l'import directement (§7.4) et `DownloadClientRootFolderCheck` de Radarr se plaint à chaque démarrage.

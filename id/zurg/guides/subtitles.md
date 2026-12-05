@@ -70,21 +70,19 @@ Subtitle itu adalah file asli di disk zurg, di `data/local/__magic__/` (lihat [S
 
 ## Di rex {#in-rex}
 
-zurg mengirim ke rex setiap subtitle yang ada di samping video di `__magic__`, di mana pun Radarr atau Sonarr memindahkan video itu.
+zurg mengirim ke rex setiap subtitle yang berada di samping video di `__magic__`, di mana pun Radarr atau Sonarr memindahkan video tersebut. zurg memeriksa subtitle baru, yang berubah, dan yang dihapus setiap menit, jadi subtitle yang disimpan Bazarr akan muncul di rex dalam sekitar satu menit, dan yang Anda hapus juga akan hilang secepat itu. Tidak perlu pengaturan apa pun selain `rex_url` di konfigurasi zurg, yang sudah Anda atur mengikuti [panduan rex](../../rex/with-zurg.md).
 
-zurg memeriksa subtitle baru, yang berubah, dan yang dihapus setiap satu menit. Jadi subtitle yang disimpan Bazarr muncul di rex dalam sekitar satu menit, dan subtitle yang kamu hapus juga hilang secepat itu. Kamu tidak perlu mengatur apa-apa selain `rex_url` di config zurg, yang sudah kamu atur di [panduan rex](../../rex/with-zurg.md).
+Nama file menunjukkan jenis subtitle, dengan cara yang sama seperti Plex membaca nama subtitle:
 
-Nama file menunjukkan jenis subtitlenya, sama seperti cara Plex membaca nama subtitle:
-
-| Nama file berakhiran | rex menampilkan |
+| Nama file diakhiri dengan | rex menampilkan |
 |---|---|
 | `.srt` | Unknown (SRT External) |
 | `.en.srt` | English (SRT External) |
 | `.en.forced.srt` | English Forced (SRT External) |
 | `.en.hi.srt`, `.en.sdh.srt`, `.en.cc.srt` | English SDH (SRT External) |
 
-File `.srt`, `.ass`, `.ssa`, `.smi` dan `.txt` akan dibaca. Kodenya bisa dua atau tiga huruf (`en`, `eng`, `de`, `ger`). Nama sebelum kode bahasa harus sama dengan nama video itu sendiri, seperti yang ditulis Bazarr.
+File `.srt`, `.ass`, `.ssa`, `.smi`, dan `.txt` akan dibaca. Kode bahasanya bisa berupa dua atau tiga huruf (`en`, `eng`, `de`, `ger`). Nama sebelum kode itu harus sama dengan nama video, seperti yang ditulis Bazarr.
 
 Hanya subtitle di `__magic__` yang sampai ke rex. Subtitle yang disimpan di samping file di folder zurg lain, misalnya `/mnt/zurg/movies`, tidak akan dikirim.
 
-rex juga bisa mencari subtitle sendiri: **Search Subtitles** di aplikasi Plex mana pun, tanpa perlu Bazarr sama sekali. Lihat [subtitle di rex](../../rex/with-zurg.md#subtitles).
+rex juga bisa mencari subtitle sendiri: **Search Subtitles** di aplikasi Plex mana pun, tanpa Bazarr sama sekali. Lihat [subtitle di rex](../../rex/with-zurg.md#subtitles).

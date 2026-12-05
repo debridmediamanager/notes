@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -485,8 +485,9 @@ es el id de la release. Sección 3.</p>
 <h2 id="3-nzb-release-naming">3. Nomenclatura de releases NZB</h2>
 <p><code translate="no" v-pre>internal/nzb/provider.go</code>, releaseName; <code translate="no" v-pre>internal/nzb/parse.go</code></p>
 <p>El id de la release, que también es su Hash, es <code translate="no" v-pre>hex(sha1(lowercase(nzb filename)))</code>
-— del nombre del archivo y no del contenido, así que volver a guardar un NZB no deja huérfano el torrent creado a partir de él. El nombre de la carpeta es ese FILENAME sin su extensión, salvo que la parte base parezca un hash o se quede en nada al sanitizarla; en ese caso se usa el nombre de los metadatos <code translate="no" v-pre>&lt;head&gt;</code> del propio NZB. El nombre de archivo gana porque es el nombre que escribió el indexador, el que guardó el descargador y por el que la automatización busca la release, mientras que los indexadores suelen republicar con un asunto distinto en el bloque de metadatos.</p>
-<p><code translate="no" v-pre>stemLooksJunk</code>, <code translate="no" v-pre>looksLikeHash</code> y <code translate="no" v-pre>sanitizeReleaseName</code> en <code translate="no" v-pre>internal/nzb/parse.go</code> resuelven las tres preguntas; trátalas como cajas negras.</p>
+— del nombre del archivo y no del contenido, así que volver a guardar un NZB no deja huérfano
+el torrent creado a partir de él. El nombre de la carpeta es ese NOMBRE DEL ARCHIVO sin su extensión, salvo que la parte base parezca un hash o se quede en nada al sanear, en
+cuyo caso se usa el nombre de los metadatos del propio <code translate="no" v-pre>&lt;head&gt;</code> del NZB. El nombre del archivo gana porque es el nombre que escribió el indexador, el que guardó el gestor de descargas y por el que la automatización busca la release, mientras que los indexadores suelen republicar con una línea de asunto en el bloque de metadatos. <code translate="no" v-pre>stemLooksJunk</code>, <code translate="no" v-pre>looksLikeHash</code> y <code translate="no" v-pre>sanitizeReleaseName</code> en <code translate="no" v-pre>internal/nzb/parse.go</code> resuelven las tres preguntas; trátalas como cajas negras.</p>
 <h2 id="4-the-three-name-suffixes">4. Los tres sufijos del nombre</h2>
 <p>Hay tres formatos de sufijo. No tienen nada que ver entre sí.</p>
 <p><code translate="no" v-pre> {xxxxxx}</code>   En la carpeta de un release, cuando dos releases DIFERENTES comparten nombre:

@@ -292,44 +292,46 @@ rex は `registered at` の行にあるアドレスから各ファイルを読�
 
 ### DMM がファイルを配置する理由 {#why-dmm-places-the-files}
 
+File names often number episodes differently from the episode lists Plex apps show. DMM knows where each file really belongs:
+
 | Release | Named | Where it really is |
 |---|---|---|
-| `[Erai-raws] Hibike Euphonium 3 - 01` | シーズン1、エピソード1 | 響け!ユーフォニアム シーズン3、エピソード1 |
-| `[HorribleSubs] One Piece - 486` | エピソード486 | シーズン13、エピソード486 |
-| `Firefly.S01E02.The.Train.Job` (DVD order) | エピソード2 | エピソード1、「The Train Job」 |
+| `[Erai-raws] Hibike Euphonium 3 - 01` | シーズン1・エピソード1 | Sound! Euphonium シーズン3・エピソード1 |
+| `[HorribleSubs] One Piece - 486` | エピソード486 | シーズン13・エピソード486 |
+| `Firefly.S01E02.The.Train.Job` (DVD order) | エピソード2 | エピソード1、"The Train Job" |
 
-zurgが配置できないファイルは未マッチのままになります。ファイル名がそのままタイトルになっている映画や、リリース名がそのままタイトルになっている番組のエピソードで、ファイルの順番で番号が振られたものです。DMMキーを設定していると、zurgは1日後にもう一度DMMに問い合わせます。また、Plexアプリで**Fix Match**を使って自分で直すこともできます。その際は、rexを所有している新しいアカウントでサインインしてください（rexは共有先のアカウントでは拒否されます）。Fix Matchで直したタイトルは、設定したままの状態が維持されます。
+zurgが配置できないファイルは、未一致のまま残ります。映画の場合はファイルと同じタイトルで表示され、リリース名のままの番組に入ったエピソードは、ファイルの順番どおりに番号が振られます。DMMのキーがあれば、zurgは1日後にDMMへ再度問い合わせます。また、Plexアプリで**Fix Match**を使えば、自分で直すこともできます。その際は、rexを所有している新しいアカウントでサインインしてください（rexは共有先のアカウントでは受け付けません）。Fix Matchで直したタイトルは、設定したとおりのまま残ります。
 
-![Fix Matchが含まれる、Plexアプリでの映画の⋯メニュー](../assets/rex/30-plex-fix-match-menu.webp)
+![Plexアプリで映画の⋯メニューを開き、Fix Matchが表示されている様子](../assets/rex/30-plex-fix-match-menu.webp)
 
 ![選択する検索結果が表示されたFix Matchダイアログ](../assets/rex/31-plex-fix-match-results.webp)
 
 zurgのダッシュボードには、各リリースに対して何をしたかが表示されます。**Torrent Manager**でリリースを開き、**Placement**を確認してください。**Place again**を押すと、もう一度DMMに問い合わせます。**External ID**にIMDb IDを入力すると、そのIDをもとに配置されます。
 
-![zurgのTorrent Managerにあるリリースページ。External IDとPlacementセクションが表示されている](../assets/rex/70-zurg-placement-row.webp)
+![zurgのTorrent Managerにあるリリースページ。External IDとPlacementセクションが表示されている様子](../assets/rex/70-zurg-placement-row.webp)
 
 ## ステップ 5. 何か視聴してみる {#step-5-watch-something}
 
-**何をするか。** Plex サーバーを開くのと同じ方法で、Plex アプリから rex を開きます。
+**何をするか。** Plex アプリで rex を開きます。ほかの Plex サーバーを開くのとまったく同じ方法です。
 
-**なぜ大事か。** ここがセットアップ全体のポイントです。最後のつながりも確認できます。映画を見ている間に、rex が zurg からファイルを読み込んでいるということです。
+**なぜ大事か。** これがこの構成全体の要です。また、最後のつながりが機能していることも確認できます。つまり、視聴中に rex が zurg からファイルを読み込めている、ということです。
 
-**同じ自宅ネットワーク**につないだ状態で、スマホ、テレビ、パソコンの Plex アプリ（Web ブラウザではなく）を開いてください。rex はマシン名の下に **Movies** と **TV Shows** と一緒に表示されます。映画を選んで再生を押してください。
+スマホ、テレビ、パソコンで Plex アプリ（ウェブブラウザではなく）を開き、**同じホームネットワーク**に接続してください。rex がマシン名の下に表示され、**Movies** と **TV Shows** が並びます。映画を選んで再生を押してください。
 
-![Plex アプリの画面。サイドバーに rex サーバーの Movies と TV Shows があり、その横に映画のグリッドが並んでいる](../assets/rex/10-plex-server-libraries.webp)
+![サイドバーに rex サーバーの Movies と TV Shows、その横に映画のグリッドを表示している Plex アプリ](../assets/rex/10-plex-server-libraries.webp)
 
-自宅では他に必要なものはありません。Plex アプリは Plex 独自のローカル検出機能で rex を見つけ、ネットワーク経由で接続します。そのためには、デバイスが rex と同じネットワーク上にある必要があります（ゲスト Wi-Fi や別の VLAN ではだめです）。検出は UDP ポート 32410 と 32414 で動くので、rex のマシンのファイアウォールでこれらを通す必要があります（Windows なら手順 2 のファイアウォールルールで設定されます）。rex はポート 32400 を使っているときに検出に応答します。Plex が同じマシンで動いているため rex を 32500 に変えた場合、検出は Plex に任されます。そのとき、アプリは [共有されている](#share-it-with-your-own-account) Plex アカウント経由で rex を見つけます。Web ブラウザで app.plex.tv を開いても、自宅ならうまくいきます。rex に [rex-direct](#rex-direct) が一度割り当てられたら（rex nightly 2026.11.02 以降）、その HTTPS アドレス経由で動きます。初回は Chrome が app.plex.tv にローカルネットワーク上のデバイスへのアクセスを許可するか聞いてくるので、許可してください。`http://192.168.1.20:32400/web` は Plex Web ではありません。rex には独自の Web アプリがなく、そのページは rex が要求済みかどうかと、どこで見ればいいかを表示するだけです。
+家では、ほかに必要なものはありません。Plex アプリは Plex 独自のローカル検出機能で rex を見つけ、ネットワーク経由で接続します。そのためには、デバイスが rex と同じネットワーク上にある必要があります（ゲスト Wi-Fi や別の VLAN は不可）。検出は UDP ポート 32410 と 32414 で行われるため、rex マシンのファイアウォールがこれらを通す必要があります（Windows の場合は、手順 2 のファイアウォールルールで対応できます）。rex は 32400 番ポートを使っているときに検出に応答します。Plex と同じマシンで動いているため rex を 32500 番に移した場合、検出は Plex 側に任され、アプリは rex を [共有している](#share-it-with-your-own-account) Plex アカウント経由で見つけます。ウェブブラウザの app.plex.tv も家庭内では使えます。その場合は、rex の claim 後に [rex-direct](#rex-direct) が rex に割り当てる HTTPS アドレスを使います（rex nightly 2026.11.02 以降）。初回は、Chrome が app.plex.tv にローカルネットワーク上のデバイスへのアクセスを許可するかを尋ねてくるので、許可してください。`http://192.168.1.20:32400/web` は Plex Web ではありません。rex には独自のウェブアプリがなく、そのページは rex が claim 済みかどうかと、どこで視聴すればよいかを示すだけです。
 
-**見えるはず。** ほかの Plex サーバーと同じように、ポスター、タイトル、公開年が表示され、映画が再生されます。
+**表示されるもの。** ほかの Plex サーバーと同じように、ポスター、タイトル、公開年が表示され、映画が再生されます。
 
-注意が必要な表示が 2 つあります。
+見かけることがある2つのこと:
 
-- **"yourhost server is unclaimed and not secure".** Plex アカウントに紐づいていないサーバーに対して、Plex アプリはこの表示を出します。rex は紐づくまで何も再生しません。[手順 3](#step-3-add-it-to-a-plex-account) を実行してください。自分のアカウントでサインインした状態で **Claim it now** を押さないでください。そうすると rex が自分のアカウントに登録されてしまいます。
-- **"This server is not powerful enough to convert video".** どの端末でもすべてのタイトルが失敗するなら、Play を押した直後に rex のログを見てください。そこに `upstream failed` や `502` があれば、rex が zurg に接続できていないということです。FFmpeg では直りません。[問題が起きたとき](#when-something-is-wrong) の `upstream failed` の行に対処法が書いてあります。一部のファイルだけが失敗する場合（多くはウェブブラウザで）、そのデバイスではそのままの形式では再生できません。多くは AC3 や DTS の音声です。テレビやスマホの Plex アプリは、ほとんどのファイルをそのまま再生できます。どの端末でもすべて再生したい場合は、[動画の変換（任意）](#converting-video-optional)を設定してください。
+- **"yourhost server is unclaimed and not secure"。** Plex アプリは、Plex アカウントに入っていないサーバーすべてについてこう表示します。rex はアカウントに入るまで何も再生しません。[手順 3](#step-3-add-it-to-a-plex-account) を行ってください。自分のアカウントでサインインした状態で **Claim it now** を押さないでください。押すと rex が自分のアカウントに登録されてしまいます。
+- **"This server is not powerful enough to convert video"。** どの端末でもすべてのタイトルが失敗する場合は、再生を押した直後の rex のログを確認してください。そこに `upstream failed` や `502` があれば、rex が zurg に到達できていないということで、FFmpeg では直りません。[問題が起きたとき](#when-something-is-wrong) の `upstream failed` の行に対処法が書かれています。一部のファイルだけが失敗する場合（多くはウェブブラウザだけ）は、そのままでは端末が再生できないということです。多くは AC3 や DTS の音声です。テレビやスマホの Plex アプリでは、ほとんどのファイルがそのまま再生できます。どの端末でも全部再生できるようにするには、[動画の変換](#converting-video-optional) を設定してください。
 
-zurg のフォルダのうち `movies` と `shows` 以外（`anime` など）は、何も設定不要です。各ファイルは、zurg が何であると示したかによって **Movies** または **TV Shows** に入ります。エピソードかどうか zurg が判断できないファイルは **Movies** で待機します。
+`anime` など、`movies` と `shows` 以外の zurg のフォルダは何も必要ありません。各ファイルは、zurg がそれを何だと判断したかによって **Movies** か **TV Shows** に入ります。zurg に判別できないファイル（エピソードである場合）は **Movies** で待機します。
 
-それらのフォルダにライブラリを個別に持たせたい場合は、zurg の `config.yml` でそのフォルダ内のフィルターの横に、映画のフォルダには `rex_movies`、シリーズのフォルダには `rex_shows` を追加してください。両方を含むフォルダだけ両方を追加します。その後、[手順 4](#step-4-connect-zurg-to-rex) と同じように zurg を再起動します。それぞれがライブラリを作ります（空でも作ります）。たとえば、映画のフォルダに `rex_shows` を付けると、空の TV ライブラリができます。DMM はフォルダ内のファイルを映画として配置するものとエピソードとして配置するものに分けます。自分のタイトルを持たない種類のものは **Movies** または **TV Shows** に入ります。
+そのフォルダーに専用のライブラリを持たせるには、zurg の `config.yml` のフィルターと並べて、映画のフォルダーには `rex_movies`、番組のフォルダーには `rex_shows`、両方を含むときだけ両方を、そのフォルダーの下に追加してください。その後、[手順 4](#step-4-connect-zurg-to-rex) のとおり zurg を再起動します。それぞれがライブラリを1つ作ります。中身が空でも作られるため、`rex_shows` を付けた映画のフォルダーからは空の TV ライブラリができます。DMM はフォルダーのファイルの一部を映画として、一部をエピソードとして配置します。独自のタイトルを持たない種類のものは **Movies** か **TV Shows** に入ります:
 
 ```yaml
 directories:
@@ -340,21 +342,19 @@ directories:
     rex_movies: Films
 ```
 
-zurg が読み込まれると、rex は **Anime**、**Anime Movies**、**Films** を作り、`anime` にあったものをそのままこれらに移します。視聴履歴、Fix Match、編集内容もそのまま引き継がれます。Plex Web を開いていれば、サイドバーの **More** の下にすぐ表示されるので、ピン留めできます。[手順 3](#share-it-with-your-own-account) と同じように自分のアカウントと共有してください。名前は Plex アプリで自由に変更できます。ライブラリを削除すると削除されたままになり、そのファイルは **Movies** または **TV Shows** に戻ります。**Add Library** で再度追加するまでその状態です。**Add Library** のフォルダ一覧には zurg のフォルダが表示されます。
+zurg が読み込まれると、rex は **Anime**、**Anime Movies**、**Films** を作成し、それまで `anime` から表示していたものを、視聴履歴、Fix Match、編集内容もそのままに、そこへ移動します。Plex Web を開いていれば、サイドバーの **More** の下にすぐ表示されるので、ピン留めできます。[手順 3](#share-it-with-your-own-account) のとおり、自分のアカウントと共有してください。Plex アプリでお好みの名前に変更できます。1つ削除すると、削除したままになり、ファイルは **Movies** か **TV Shows** に戻ります。**Add Library** で再度追加するまでそのままです。**Add Library** のフォルダー一覧には zurg のフォルダーが表示されます。あとで zurg の設定から `rex_shows` や `rex_movies` を外しても、rex がそれ用に作ったライブラリは残ります。中身が空かどうかは関係ありません。削除したい場合は、新しいアカウントでサインインして Plex アプリから削除してください。ライブラリが表示されない場合は、zurg のログか rex のログに理由が書かれています。
 
-![Add Library のフォルダ選択画面。ソースのフォルダ anime、kids、movies が一覧表示されている](../assets/rex/14-plex-add-library-folders.webp)
+![Add Library のフォルダー選択画面。ソースのフォルダー anime、kids、movies が並んでいる](../assets/rex/14-plex-add-library-folders.webp)
 
-後から zurg の設定から `rex_shows` や `rex_movies` を削除しても、rex がそのために作ったライブラリは残ります。空でも残ります。削除したい場合は、新しく作ったアカウントでサインインして、Plex アプリから削除してください。ライブラリが表示されない場合は、zurg のログか rex のログに理由が書かれています。
-
-!!!warning Plex アプリでの削除は debrid アカウントからも削除されます
-新しく作ったアカウント（fresh account）でサインインしている場合、映画やエピソードの **Delete** は zurg 上のファイルも削除します。そして、そのトレントのファイルが一つも残っていなければ、zurg は debrid アカウントからそのトレントを削除します。rex を共有している他のアカウント（自分のものも含む）は削除できません。削除を無効にするには、app.plex.tv に fresh account でサインインし、**Settings** を開いて、rex サーバーの **Library**、**Show Advanced** の順に進み、**Allow media deletion** のチェックを外して保存してください。そうすると rex はすべての削除を拒否します。
+!!!warning Plex アプリでの削除は、debrid アカウントからも削除されます
+新しいアカウントでサインインしている状態で、映画やエピソードの **Delete** を押すと、zurg 上のファイルも削除されます。そのファイルが残っていなければ、zurg は debrid アカウントからそのトレントも削除します。rex が共有しているアカウント（あなた自身のものを含む）は削除できません。削除を無効にするには、新しいアカウントで app.plex.tv を開き、**Settings**、rex サーバーの **Library**、**Show Advanced** の順に進み、**Allow media deletion** のチェックを外して保存します。すると rex はすべての削除を拒否します。
 !!!
 
-![rex サーバーの Library 設定。Show Advanced が開かれ、Allow media deletion が枠で囲まれている](../assets/rex/32-plex-allow-media-deletion.webp)
+![Show Advanced を開き、Allow media deletion が枠で囲まれている rex サーバーの Library 設定](../assets/rex/32-plex-allow-media-deletion.webp)
 
-debrid アカウントから、削除によってでも zurg によってでもタイトルが消えた場合、Plex と同じように rex のライブラリのゴミ箱に入ります。利用不可の状態で、視聴履歴とともに残ります。zurg が再び持つようになれば、元どおりに戻ります。ライブラリの **Empty Trash** を押すと完全に削除されます。**Empty trash automatically after every scan**（Settings、Library）を有効にすると、自動で行われます。初期状態では無効です。
+debrid アカウントから別の方法で消えたタイトル（そこで削除された場合や zurg が削除した場合）は、Plex と同じように rex のライブラリのゴミ箱に入ります。ゴミ箱の中では、利用不可の状態で視聴履歴とともに残り、zurg が再び持つようになれば元のとおりに戻ります。ライブラリの **Empty Trash** を押すと完全に削除されます。**Empty trash automatically after every scan**（Settings、Library）を使うと、これが自動で行われます。初期状態ではオフです。
 
-**バックアップ**: rex のフォルダにある `rex.db`（ライブラリ、視聴履歴、zurg のログイン情報が入っているので、非公開にしてください）と、用意できていれば `claim_state.json` と `rex-direct.json`（アカウント紐づけ情報と rex-direct の証明書鍵）を保存してください。
+**バックアップ**として、rex のフォルダー内の `rex.db`（ライブラリ、視聴履歴、zurg のログイン情報が入っているので、非公開にしてください）と、用意できていれば `claim_state.json` と `rex-direct.json`（claim の情報と rex-direct の証明書の鍵）を保存してください:
 
 +++ Linux と macOS
 ```bash
@@ -364,7 +364,7 @@ sqlite3 ~/rex/rex.db ".backup $HOME/rex-backup/rex.db"
 cp ~/rex/*.json ~/rex-backup/
 ```
 +++ Windows
-Windows には `sqlite3` がないので、rex を一度停止し、同じ名前で始まる 2 つのファイルと一緒に `rex.db` をコピーしてください:
+Windows には `sqlite3` がないため、rex を一時停止し、`rex.db` と、同じ名前で始まる横にある2つのファイルをコピーしてください:
 
 ```powershell
 Stop-Process -Name rex; Start-Sleep 1
@@ -374,11 +374,11 @@ Start-ScheduledTask rex
 ```
 +++
 
-Docker では、ファイルは `~/rex/config` にあり、root だけが読めます。コンテナの中からバックアップしてください: `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"` を実行したあと、`mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/` を実行します。
+Docker では、ファイルは `~/rex/config` にあり、読めるのは root だけです。コンテナ内から `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"` でバックアップし、その後 `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/` を実行してください。
 
-[バックアップからの復元](#restore-a-backup)で元に戻せます。
+[バックアップを復元する](#restore-a-backup) で元に戻せます。
 
-以上で完了です。以下のセクションは任意です。
+これで完了です。以下のセクションは任意です。
 
 ## 家の外から使う (任意) {#use-it-outside-your-home-optional}
 
@@ -408,27 +408,23 @@ Docker では、ファイルは `~/rex/config` にあり、root だけが読め�
 
 ### rex-direct
 
-rex-direct は、plex.direct に対する DMM の答えで、初期状態で有効になっています。ルーターで、ポート 32400 (TCP) を rex のマシンに転送してください。それだけで済みます。再起動は必要ありません。
+rex-direct は、DMM における plex.direct の代わりとなる機能で、デフォルトで有効になっています。ルーターでポート 32400 (TCP) を rex のマシンへ転送してください。それだけで、再起動は不要です。
 
-rex の紐付けが済むと、DMM から 2 つの名前が割り当てられます。1 つ目は `<hash>.rex-direct.debridmediamanager.com` で、お宅のグローバル IP を指します。2 つ目は `lan.<hash>.rex-direct.debridmediamanager.com` で、rex の LAN IP を指します。どちらの名前にも証明書が付きます。最初の証明書の発行には数分かかります。rex のログには、発行中であることが表示され、その後 `rex-direct:` の行に各名前が表示されます。お宅の IP が変わったときや証明書を更新したときも、自動的に反映されます。1 つの Plex アカウントに持てる rex-direct 名は最大 10 個です。
+rex を claim すると、DMM から 2 つの名前が割り当てられます。1 つ目は `<hash>.rex-direct.debridmediamanager.com` で、自宅のグローバル IP を指します。2 つ目は `lan.<hash>.rex-direct.debridmediamanager.com` で、rex の LAN IP を指します。どちらの名前にも証明書が付きます。最初の証明書は発行まで数分かかります。rex のログには発行中と表示され、その後 `rex-direct:` の行に各名前が出てきます。自宅の IP が変わった場合や証明書を更新した場合も、自動で反映されます。1 つの Plex アカウントで持てる rex-direct の名前は最大 10 個です。自宅では、app.plex.tv を含む Plex アプリが `lan.` の名前を使えます。この名前はネットワーク内から直接 rex に届くので、ポート開放は外出先からの接続にだけ必要です。app.plex.tv では、Chrome からローカルネットワーク上のデバイスへのアクセス許可を求められたら許可してください。許可しないと公開側の名前に切り替わり、その場合はポート開放が必要になります。[期待される結果](#what-you-should-see) で両方の名前を確認できます。
 
-自宅では、app.plex.tv を含む Plex アプリから `lan.` の名前を使えます。この名前はネットワーク内で直接 rex に届くので、ポート転送が必要なのは外出先からのアクセスだけです。app.plex.tv では、Chrome から確認されたらローカルネットワーク上のデバイスへのアクセスを許可してください。許可しないと、ポート転送が必要なグローバル名にフォールバックしてしまいます。[表示されるはずの内容](#what-you-should-see) で両方の名前を確認できます。
-
-ルーターが rex へ別の外部ポートを転送している場合は、お使いのシステム向けの [手順 2](#step-2-install-rex) に示すとおりに、キー `REX_DIRECT_PORT=<that port>` を追加して rex を再起動してください。ポート転送では、zurg がプッシュする API は開放されません。[ポートを非公開に保つ](#keep-the-port-private) を参照してください。
+もしルーターが rex に別の外部ポートを転送している場合は、[step 2](#step-2-install-rex) に書かれた手順に沿って、お使いのシステム用に `REX_DIRECT_PORT=<that port>` というキーを追加し、rex を再起動してください。ただし、このポート転送では zurg が送ってくる API は開放されません。詳しくは [ポートを非公開にする](#keep-the-port-private) を見てください。
 
 ### rex-direct over IPv6
 
-ご自宅の回線にパブリックIPv4がなく(CGNATやDS-Lite)、IPv6は使える場合向けの設定です。DMMがIPv6アドレスでrexに接続して同じサーバーだと確認できたら、rexのrex-directの名前もそのアドレスに向けます。rex nightly 2026.11.08以降が必要で、Dockerを使う場合はホストネットワークにしてください。
+パブリックIPv4がなく（CGNATまたはDS-Lite）、IPv6が使える回線向けの設定です。DMMがIPv6アドレスでrexに接続し、同じサーバーであることを確認できたら、rex-directの名前もそのアドレスを指すように設定します。rex nightly 2026.11.08以降が必要で、Dockerではホストネットワーキングを使ってください。
 
-IPv6にはポート転送もポートマッピングもありません。rexは内側と外側で同じポートを使う必要があるので、`REX_DIRECT_PORT`は未設定のままにしてください。ルーターのファイアウォールで、ポート32400へのTCP接続を、IPv6経由でrexのマシンに許可します。rexは起動(またはclaim)から1分後にIPv6を通知し、その後は6時間ごとに通知します。ですので、ルールを追加してからrexを起動するか、追加後にrexを再起動してください。1分ほどすると、ログに両方のアドレスが表示されます:
+IPv6にはポートフォワードもポートマッピングもありません。rexは内側と外側で同じポートを使う必要があるため、`REX_DIRECT_PORT`は未設定のままにしてください。ルーターのファイアウォールで、IPv6経由でrexマシンのポート32400へのTCP接続を許可します。rexは起動後（またはclaimされた後）1分でIPv6を公開し、その後は6時間ごとに公開します。そのため、ルールはrexを起動する前に追加するか、追加後にrexを再起動してください。1分ほどすると、ログに両方のアドレスが表示されます。
 
 ```
 rex-direct: https://<hash>.rex-direct.debridmediamanager.com:32400 -> <IPv4> and <IPv6>
 ```
 
-数分たっても`and <IPv6>`を含む行が出ない場合、DMMはIPv6経由でrexに到達できていません。ファイアウォールのルールと、Dockerのrexがホストネットワークを使っているかを確認してください。Windowsでは、rexはWindowsの一時的なIPv6アドレスを通知します。このアドレスはおおむね毎日置き換えられます。一時アドレスを無効にするには、管理者権限のPowerShellで`netsh interface ipv6 set privacy state=disabled`を実行し、その後rexを再起動して固定のアドレスを通知させてください。
-
-この行の`<IPv4>`はプロバイダーの共有アドレスで、rexには届きません。視聴に使うデバイスもIPv6に対応している必要があります。ほとんどのモバイル回線はIPv6に対応しています。IPv4だけのホテルやオフィスのネットワークでは、この方法でrexには接続できません。
+数分以内に`and <IPv6>`を含む行が表示されない場合、DMMはIPv6経由でrexに到達できていません。ファイアウォールのルールと、Dockerのrexがホストネットワーキングを使っているかを確認してください。Windowsでは、rexはWindowsの一時的なIPv6アドレスを公開します。このアドレスは約1日ごとに置き換えられます。一時アドレスを無効にするには、管理者権限のPowerShellで`netsh interface ipv6 set privacy state=disabled`を実行し、その後rexを再起動して固定のアドレスを公開させてください。ログの行にある`<IPv4>`はプロバイダーの共有アドレスで、rexには届きません。そのため、視聴に使うデバイスもIPv6に対応している必要があります。多くのモバイル回線はIPv6に対応しています。IPv4しかないホテルやオフィスのネットワークからは、この方法ではrexに接続できません。
 
 ### Tailscale serve
 
@@ -530,11 +526,7 @@ rex は起動するたびこれを表示します。問題は後から `heartbea
 
 ## Sonarr、Radarr、Bazarr（任意） {#sonarr-radarr-and-bazarr-optional}
 
-rex にはマウントは不要ですが、Sonarr と Radarr は必要です。これらは zurg のマウント（`__magic__` 配下）にインポートします。設定は [トレント向けの Sonarr & Radarr](../zurg/guides/sonarr-radarr-torrents.md) または [Usenet 向けの Sonarr & Radarr](../zurg/guides/sonarr-radarr.md) の手順に従ってください。取得したものは、他のものと同じく zurg 経由で rex に届きます。
-
-Bazarr がそれらのインポートファイルの横に保存する字幕は、約1分以内に rex に表示されます。詳しくは [Bazarr で字幕を扱う](../zurg/guides/subtitles.md) を参照してください。
-
-1つの zurg で、debrid アカウントと Usenet を1つのライブラリにまとめられます（[Usenet](../zurg/guides/usenet.md)）。同じ映画の2つのコピーは、rex では1つのタイトルとして表示され、それぞれがバージョンとして扱われます。
+rexにはマウントは不要ですが、SonarrとRadarrには必要です。両者は`__magic__`の下にあるzurgのマウントへインポートします。設定は[Sonarr と Radarr（トレント用）](../zurg/guides/sonarr-radarr-torrents.md)（トレント向け）または[for Usenet](../zurg/guides/sonarr-radarr.md)（Usenet向け）の手順に従ってください。取得したファイルは、他のファイルと同じようにzurg経由でrexに届きます。Bazarrが取り込んだファイルの横に保存する字幕は、約1分以内にrexに表示されます。詳しくは[Bazarr で字幕を取得する](../zurg/guides/subtitles.md)を参照してください。1つのzurgでDebridアカウントとUsenetを同じライブラリにまとめられます（[Usenet](../zurg/guides/usenet.md)）。同じ映画が2つあっても、rexでは1つのタイトルとして扱われ、それぞれのバージョンが表示されます。
 
 ## 動画の変換 (任意) {#converting-video-optional}
 
@@ -604,11 +596,9 @@ Windows では、NVIDIA カードがあればそのエンコーダーで変換�
 
 ## 映画と TV の機能 {#movie-and-tv-capabilities}
 
-rexのセットアップガイド（[movie and TV capabilities](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#movie-and-tv-capabilities)）に、ダウンロード、イントロ・エンディングのスキップ、シーク時のサムネイル、その他のサーバー設定が書かれています。音楽とライブTVは、それらを送ってくるソースから届きます（[rexの制限事項](https://github.com/debridmediamanager/rex#limits)）。ライブチャンネルには、たとえば[rex-live-sports](https://github.com/debridmediamanager/rex-live-sports)を使います。DVR機能はないため、何も録画されません。
+ダウンロード、イントロやクレジットのスキップ、シークサムネイル、その他のサーバー設定は、[rexのセットアップガイド](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#movie-and-tv-capabilities)にあります。音楽とライブTVは、それらを送ってくるソースから提供されます([rexの制限事項](https://github.com/debridmediamanager/rex#limits)を参照)。たとえばライブチャンネルなら[rex-live-sports](https://github.com/debridmediamanager/rex-live-sports)が使えます。DVRはないので、録画はできません。写真は、写真を送ってくるソースからのみ提供されます。zurgでは、[`rex_photos`](../zurg/reference/config.md#directory-options)を指定したフォルダからコミックブックを送れます。Plex Webでは表示されますが、Plex for Androidでは写真ライブラリは表示されません。
 
-写真は、写真を送ってくるソースからのみ届きます。zurgでは、[`rex_photos`](../zurg/reference/config.md#directory-options)を指定したフォルダからコミックを送れます。写真はPlex Webに表示されますが、Plex for Androidでは写真ライブラリは表示されません。
-
-共有のデブリッドプレイバックでは、デフォルトのproxyモードのままにしてください。Real-Debridは、ダウンロードする各端末のパブリックIPを追跡しています。1つのアカウントを複数のIPから使うと、ダウンロードが成功している場合でも共有に関する警告を受けることがあります。TorBoxのダウンロードURLには完全なAPIキーが含まれているため、リダイレクトすると、接続しているすべてのクライアントと共有ユーザーアカウントがアクセスできてしまいます。削除も含まれます。アプリにプロバイダーからダウンロードさせる前に、[リダイレクトのリスクとセットアップ](direct-download.md#before-you-start)をお読みください。
+共有のdebridプレイバックには、デフォルトのプロキシモードのままにしてください。Real-Debridは、ダウンロードを行う各IPアドレスを追跡しています。1つのアカウントを複数のIPから使うと、ダウンロードが成功していても共有に関する警告が出ることがあります。TorBoxのダウンロードURLにはAPIキー全体が含まれているため、リダイレクトすると、すべてのクライアントと共有ユーザーアカウントがアクセスでき、削除もできてしまいます。アプリにプロバイダーからのダウンロードを任せる前に、[リダイレクトのリスクと設定](direct-download.md#before-you-start)を必ず確認してください。
 
 ## Docker で rex を実行 {#run-rex-in-docker}
 
@@ -769,9 +759,7 @@ rex にはバージョンを表示するコマンドがありません。nightly
 
 ### 最初からやり直す {#start-over}
 
-zurgのライブラリを、クレームと共有設定を残したまま再び埋めるには、まずzurgをソースから削除します（`curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg`）。そのあと、応答で返された`confirm`パスへ5分以内に`DELETE`を送ってください。最後にzurgを再起動します。この方法では、zurgが送っていたものの視聴履歴は消えます。
-
-ゼロから始めるには、rexを停止し、`rex.db`、`rex.db-wal`、`rex.db-shm`、`claim_state.json`、`rex-direct.json`を削除してから、rexを起動します。次に、以下の手順で新しいアカウントから古いサーバーを削除し、[手順3](#step-3-add-it-to-a-plex-account)を行ってから、zurgを再起動します。
+zurg を既存のソースとして再度ライブラリに入れ直すには、claim と共有はそのままにして、まず zurg をソースから外します。`curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg` を実行し、返ってきた `confirm` パスに対して 5 分以内に `DELETE` を送ってください。その後 zurg を再起動します。この方法では、zurg が送ったものの視聴履歴は消えます。最初からやり直すなら、rex を停止し、`rex.db`、`rex.db-wal`、`rex.db-shm`、`claim_state.json`、`rex-direct.json` を削除してから rex を起動します。新しいアカウントから古いサーバーを下記のとおり削除し、[手順3](#step-3-add-it-to-a-plex-account) を行ったあと、zurg を再起動してください。
 
 ### rex を削除 {#remove-rex}
 

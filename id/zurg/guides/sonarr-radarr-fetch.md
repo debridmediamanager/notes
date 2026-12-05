@@ -40,7 +40,7 @@ Screenshot-nya diambil dari build zurg yang dirilis sebagai nightly 26 September
 
 ## 1. Beri tahu zurg tentang Radarr dan Sonarr {#1-tell-zurg-about-radarr-and-sonarr}
 
-Tambahkan source `radarr` dan source `sonarr` di bawah `acquisition` dalam `config.yml` lalu restart zurg. Belum ada form dashboard untuk blok ini. Jangan tulis yang tidak kamu pakai.
+Tambahkan sumber `radarr` dan sumber `sonarr` di bawah `acquisition` dalam `config.yml`, lalu restart zurg. Belum ada form dashboard untuk blok ini. Hapus salah satu yang tidak kamu pakai.
 
 ```yaml
 acquisition:
@@ -66,13 +66,11 @@ acquisition:
       check_every_secs: 30
 ```
 
-`url` dan `api_key` milik aplikasinya sendiri. API key-nya ada di **Settings > General** di kedua aplikasi.
+`url` dan `api_key` milik aplikasinya sendiri. API key ada di **Settings > General** di kedua aplikasi. `check_every_secs` adalah seberapa sering zurg menanyakan apa yang mereka mau. Setiap poll adalah satu request untuk daftar tersebut. Kedua sumber memakai indexer yang sama.
 
-`check_every_secs` adalah seberapa sering zurg menanyakan apa yang mereka inginkan. Setiap poll adalah satu request untuk daftarnya. Indexer yang sama melayani kedua source.
+`library_path` adalah lokasi direktori `__magic__` milik zurg yang terlihat dari aplikasi. zurg membutuhkannya untuk mengubah folder Radarr menjadi tempat di dalam `__magic__`. Dengan config di atas, film yang disimpan Radarr di `/mnt/zurg/__magic__/movies/Heat (1995)` akan ditempatkan di `movies/Heat (1995)` di dalam `__magic__` milik zurg. Path Windows seperti `Z:\__magic__` bekerja dengan cara yang sama. Kamu hanya boleh menghapus `library_path` jika aplikasinya berjalan di host yang sama dengan zurg dan melihat mount di tempat zurg me-mount-nya.
 
-`library_path` adalah tempat aplikasinya melihat direktori `__magic__` milik zurg. zurg membutuhkannya untuk mengubah folder Radarr menjadi lokasi di dalam `__magic__`. Dengan config di atas, film yang disimpan Radarr di `/mnt/zurg/__magic__/movies/Heat (1995)` akan ditempatkan di `movies/Heat (1995)` di dalam `__magic__` milik zurg. Path Windows seperti `Z:\__magic__` bekerja dengan cara yang sama. Jangan isi `library_path` hanya jika aplikasinya berjalan di host yang sama dengan zurg dan melihat mount tempat zurg di-mount.
-
-`concurrency` adalah berapa banyak judul yang dikerjakan zurg sekaligus, defaultnya delapan. Daftar yang besar tetap aman dengan default ini. Hanya saja prosesnya jadi lebih lama.
+`concurrency` adalah berapa banyak judul yang dikerjakan zurg sekaligus, dan defaultnya adalah delapan. Daftar yang besar tidak masalah dengan default ini. Hanya saja prosesnya jadi lebih lama.
 
 ## 2. Letakkan root folder di dalam `__magic__` {#2-put-the-root-folders-inside-__magic__}
 

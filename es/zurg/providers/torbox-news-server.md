@@ -43,8 +43,6 @@ TorBox no está en ese bloque. Está en un rango de Ámsterdam a siete direccion
 
 **Medido** es la huella del software, la propiedad de las direcciones y la adyacencia. **Inferido** es el acuerdo comercial. TorBox describe su Usenet como una mezcla de proveedores de Usenet de alta calidad, y el software de cambio es coherente con eso. Así que la afirmación segura es que TorBox ofrece acceso a la misma plataforma de lectores que usan las marcas de Abavia y XS News, y no que TorBox revenda un spool concreto con nombre propio.
 
-(Una traducción anterior fue rechazada: proporción de longitud 0,11. Mantén la estructura exactamente igual.)
-
 ## Lo que te da la cuenta {#what-the-account-gives-you}
 
 | Propiedad | Valor |

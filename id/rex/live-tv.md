@@ -15,7 +15,7 @@ Yang kamu dapatkan:
 
 | Yang Anda butuhkan | Alasannya |
 |---|---|
-| Rex nightly bertanggal 2026.11.02 atau yang lebih baru | Fitur Live TV hadir di build itu |
+| rex nightly bertanggal 2026.11.02 atau yang lebih baru | Fitur Live TV hadir di build itu |
 | rex sudah disiapkan seperti di [rex dengan aplikasi Anda sendiri](any-source.md), dengan [Konversi video](any-source.md#converting-video-optional) | rex mengonversi setiap channel saat Anda menontonnya (salinan, murah) |
 | Server live-sports, di mesin rex atau jaringan rumah Anda | rex-live-sports mengambil channel-nya dari server itu |
 | Docker | Dipakai untuk menjalankan live-sports di Langkah 2. [README](https://github.com/yowmamasita/live-sports-public)-nya memuat cara lain |
@@ -103,13 +103,11 @@ Lalu buka aplikasi Plex sebagai dirimu sendiri:
 
 ## Channel, nomor dan panduan {#channels-numbers-and-guides}
 
-`config.json` menyebut lineup-nya: `lineups/us.json` sebagaimana adanya, `lineups/uk.json` atau `lineups/de.json` untuk jaringan Inggris atau Jerman. Channel lineup selalu ada di nomornya, sementara live-sports punya salinannya yang bisa diputar.
+`config.json` menentukan lineup-nya: `lineups/us.json` sebagai salinan, `lineups/uk.json` atau `lineups/de.json` untuk jaringan Inggris atau Jerman. Channel lineup ada di nomornya, sementara live-sports punya salinan yang bisa diputar. Jaringan AS mengambil pertandingannya dari jadwal ESPN (`Chicago Bears at Seattle Seahawks`, mulai dari kickoff selama durasi normal olahraga tersebut; NFL, college football, NBA, NHL, MLB, liga besar Eropa, MLS, dan F1). ESPN hanya mencantumkan penyiar AS, jadi jaringan Inggris dan Jerman mendapat panduan dari [epgshare01](https://epgshare01.online/) untuk channel dengan nama yang sama, seperti setiap channel di sekitar pertandingannya. Channel yang tidak ada di panduan manapun menampilkan namanya sendiri dalam blok enam jam.
 
-Jaringan AS mendapat pertandingannya dari jadwal ESPN (`Chicago Bears at Seattle Seahawks`, mulai dari kickoff selama durasi biasa cabang olahraganya; NFL, college football, NBA, NHL, MLB, liga-liga besar Eropa, MLS dan F1). ESPN hanya mencantumkan penyiar AS, jadi jaringan Inggris dan Jerman mendapat panduan yang dimiliki [epgshare01](https://epgshare01.online/) untuk channel dengan nama yang sama, seperti halnya setiap channel di sekitar pertandingannya. Channel yang tidak ada di panduan manapun menampilkan namanya sendiri dalam blok enam jam.
+Slot datang setelah jaringan: `NFL 1` sampai `NFL 10` di `700.1` sampai `700.10`, `NBA 1` sampai `NBA 6` di `701.1` dan seterusnya, lalu NHL, MLB, Soccer, dan F1. Setiap pertandingan hari itu masuk ke slot kosong pertama untuk olahraganya, jadi panduan menampilkannya sebelum mulai, dan dari 15 menit sebelum kickoff sampai selesai slot memutar stream live-sports yang memuatnya, dicari berdasarkan nama kedua tim. Di antara pertandingan slot tidak memutar apa-apa. Slot muncul pertama kali saat memutar pertandingan.
 
-Slot datang setelah jaringan: `NFL 1` sampai `NFL 10` di `700.1` sampai `700.10`, `NBA 1` sampai `NBA 6` mulai di `701.1`, lalu NHL, MLB, Soccer dan F1. Setiap pertandingan hari itu masuk ke slot kosong pertama untuk cabang olahraganya, jadi panduan sudah menampilkannya sebelum mulai. Dari 15 menit sebelum kickoff sampai pertandingan selesai, slot itu memutar stream live-sports yang memuatnya, dicari dari nama kedua tim. Di antara pertandingan, slot tidak memutar apa-apa. Slot baru muncul pertama kali saat memutar sebuah pertandingan.
-
-Tanpa lineup (`"lineup": ""` di `config.json`), setiap channel dari grup `Live:` dan `Sports` milik live-sports justru ada semua, dan diberi nomor per grup: `100.1`, `100.2` untuk grup pertama, `101.1` untuk grup berikutnya. Nomor ini tidak bertabrakan dengan nomor rendah yang dipakai tuner atau sumber lain. Channel mempertahankan nomornya selama live-sports masih mencantumkannya minimal seminggu sekali. Channel Pluto TV mendapat jadwal Pluto TV sendiri dan tidak disertakan kecuali kamu memintanya: `"groups": ["Live:", "Sports", "Pluto:"]`. Semua setting ada di [README](https://github.com/debridmediamanager/rex-live-sports#settings) rex-live-sports.
+Tanpa lineup (`"lineup": ""` di `config.json`), semua channel dari grup `Live:` dan `Sports` milik live-sports ada sebagai gantinya, dinomori per grup: `100.1`, `100.2` untuk grup pertama, `101.1` untuk grup berikutnya, jauh dari nomor rendah yang dipakai tuner atau sumber lain. Channel mempertahankan nomornya selama live-sports mencantumkannya minimal sekali seminggu. Channel Pluto TV mendapat jadwal Pluto TV sendiri dan tidak disertakan kecuali Anda memintanya: `"groups": ["Live:", "Sports", "Pluto:"]`. Setiap pengaturan ada di [README](https://github.com/debridmediamanager/rex-live-sports#settings) rex-live-sports.
 
 ## Memperbarui {#updating}
 

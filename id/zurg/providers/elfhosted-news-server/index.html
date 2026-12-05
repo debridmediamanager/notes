@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -704,7 +704,7 @@ AUTHINFO USER</code></pre>
 <p>Yang tetap berlaku: jendela nomor artikel. Reader <code translate="no" v-pre>nntpswitch2</code> membuat nomor artikel secara sintetis dalam jendela yang pendek, jadi apa pun yang menelusuri nomor, bukan message id, hanya melihat Usenet dua minggu ke belakang. Ini sifat dari platform-nya, bukan dari satu akun saja. Pembacaan yang digerakkan NZB mengakses artikel lewat message id, jadi tidak terpengaruh.</p>
 <p>Yang tidak berlaku: cakupan. Reader TorBox diukur sebagai subset ketat dari akun Omicron, yaitu 71,2 persen, dengan nol artikel sendiri dari 531. Itu berasal dari endpoint TorBox, bukan endpoint ini, dan TorBox bahkan tidak termasuk dalam blok ini. Angka itu adalah perkiraan awal terdekat untuk software dan operator yang sama, tetapi bukan pengukuran untuk ElfHosted. Anggap itu sebagai hipotesis yang perlu diuji, bukan sebagai jawabannya.</p>
 <h2 id="configuring-it-in-zurg">Mengonfigurasinya di zurg</h2>
-<p>Jika kredensial sudah didapat, itu adalah entri server <code translate="no" v-pre>type: nzb</code> biasa di samping server utama.</p>
+<p>Jika kredensial sudah didapat, itu cukup menjadi entri server <code translate="no" v-pre>type: nzb</code> biasa di samping server utama.</p>
 <div id="configuring-it-in-zurg-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">providers:
   - type: nzb
@@ -726,9 +726,13 @@ AUTHINFO USER</code></pre>
           backbone: abavia
           backup: true</code></pre>
 </doc-codeblock></div>
-<p>Mulai dari 8 koneksi dan naikkan hanya setelah batas sebenarnya sudah diukur. Angka 100 yang dipublikasikan sudah tidak berlaku, dan pool yang membuka koneksi melewati batas yang belum diketahui akan menolak dirinya sendiri saat cold start.</p>
-<p>Atur <code translate="no" v-pre>backbone: abavia</code> dan bukan nama merek, karena XS News, Easyusenet, Hitnews, UseNeXT, dan yang ini semuanya berasal dari platform yang sama. Jika diperlakukan sebagai backbone terpisah, pool bisa menghitung satu spool sebagai beberapa spool. <code translate="no" v-pre>backup: true</code> membuatnya hanya dipakai untuk artikel yang sudah ditolak oleh semua server utama.</p>
-<p>Jangan pernah mengarahkan klien kedua ke kredensial yang sama. Server menolak pemegang yang lebih lama, bukan yang lebih baru, sehingga konsumen kedua akan merugikan yang pertama.</p>
+<p>Mulai dari 8 koneksi dan naikkan hanya setelah batas sebenarnya sudah diukur. Angka 100 yang dipublikasikan
+sudah tidak berlaku, dan pool yang membuka koneksi melewati batas yang belum diketahui akan menolak dirinya sendiri
+saat cold start. Atur <code translate="no" v-pre>backbone: abavia</code> dan bukan nama merek, karena XS News dan Easyusenet dan Hitnews dan UseNeXT
+dan yang ini adalah platform yang sama. Jika diperlakukan sebagai backbone terpisah, pool bisa menghitung
+satu spool sebagai beberapa. <code translate="no" v-pre>backup: true</code> membuatnya tetap dipakai untuk artikel yang sudah ditolak oleh semua server utama.</p>
+<p>Jangan pernah mengarahkan klien kedua ke satu kredensial yang sama. Server menolak pemegang yang lebih lama, bukan
+yang lebih baru, jadi konsumen kedua akan merugikan yang pertama.</p>
 <h2 id="is-it-worth-a-slot">Apakah layak dapat slot</h2>
 <p>Tidak bisa dibeli sendiri. Fitur ini datang bersama paket add-on Stremio seharga sembilan dolar per bulan, yang
 juga mencakup add-on yang di-host, instance NzbDav, dan akun TorBox Essentials. Sebagai salah satu item di dalam paket itu, fitur ini tidak

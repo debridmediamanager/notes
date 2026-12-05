@@ -208,11 +208,9 @@ Num servidor sem a GitHub CLI, você pode definir `GITHUB_TOKEN`. Use um token c
 
 ## Configurações existentes e sem supervisão {#existing-and-unattended-configs}
 
-O setup nunca substitui um `config.yml` que já existe.
+A configuração nunca substitui um `config.yml` existente. Para a configuração sem interação, repita `--provider` e informe o arquivo de token correspondente ou as flags `--nntp-*`. As variáveis `REALDEBRID_TOKEN`, `TORBOX_TOKEN`, `ALLDEBRID_TOKEN` e as `NNTP_*` também funcionam. Execute `./zurg setup --help` para ver a lista completa.
 
-Para o setup sem interação, repita `--provider` e informe os flags de arquivo de token correspondentes ou os `--nntp-*`. As variáveis `REALDEBRID_TOKEN`, `TORBOX_TOKEN`, `ALLDEBRID_TOKEN` e as `NNTP_*` também funcionam. Execute `./zurg setup --help` para ver a lista completa.
-
-Veja a [Referência de configuração](../reference/config.md) para todas as configurações.
+Veja a [referência de configuração](../reference/config.md) para todas as opções.
 
 Ainda com dúvida? Pergunte no fórum **zurg-support** do [Discord](https://discord.com/invite/7u4YjMThXP). [Como pedir ajuda](../../guides/remote-help.md) explica o que incluir.
 

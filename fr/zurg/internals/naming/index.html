@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -543,26 +543,24 @@ du titre cyrillique suivant. C&#x27;est un espace de noms différent, et il n&#x
 <code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) supprime les dossiers de tête qui enveloppent toute l&#x27;archive. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) affiche un seul fichier brouillé sous le nom de la RELEASE, en déplaçant toutes les entrées qui partagent son radical. Ce qui est considéré comme brouillé, c&#x27;est <code translate="no" v-pre>looksObfuscated</code> dans le même fichier, le port zurg du test de SABnzbd. C&#x27;est opaque, tout comme les garde-fous autour. Rien n&#x27;est réécrit sur le disque, et <code translate="no" v-pre>archiveName</code> retrouve aussi l&#x27;orthographe propre de l&#x27;archive.</p>
 <h2 id="8-directory-names">8. Noms de dossiers</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>, <code translate="no" v-pre>internal/torrent/provider_directories.go</code></p>
-<p>Intégrés et réservés :</p>
+<p>Intégrés, et réservés :</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">__all__          chaque release
-__unplayable__   releases sans aucun fichier lisible
-__dump__         torrents déversés
-__downloads__    la vue des téléchargements
-__magic__        la couche inscriptible, le seul répertoire dont la disposition
-                 est stockée plutôt que calculée. Son propre `__all__` reflète
-                 la bibliothèque : chaque release contenue dans `__all__` y
-                 apparaît sous forme de l'arborescence que décrivent les valeurs
-                 `File.Path` de ses fichiers, et non aplatie
-                 (`internal/magic/tree.go`). Tout ce qui se trouve à côté de ce
-                 miroir est ce que l'utilisateur a stocké. Le miroir est calculé,
-                 donc rien ne peut y être écrit ; `MirrorDirectory` dans
-                 `internal/magic/resolve.go` le désigne
-int__all__       index de hash interne</code></pre>
+__unplayable__   releases sans rien de lisible
+__dump__         torrents écartés
+__downloads__    la vue downloads
+__magic__        la surcouche inscriptible, le seul répertoire dont la structure est
+                 stockée plutôt que calculée. Son propre `__all__` reflète la
+                 bibliothèque — chaque release que `__all__` contient, chacune sous
+                 forme de l'arborescence de dossiers que décrivent ses valeurs
+                 `File.Path`, et non aplatie (`internal/magic/tree.go`) — et tout ce
+                 qui se trouve à côté de ce miroir est ce que l'utilisateur a
+                 stocké. Le miroir est calculé, donc rien ne peut y être écrit ;
+                 `MirrorDirectory` dans `internal/magic/resolve.go` le désigne
+int__all__       index de hachage interne</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>__downloads__</code> et <code translate="no" v-pre>__magic__</code> ne sont pas des filtres : ils sont donc ajoutés à la main à la liste de la racine, et <code translate="no" v-pre>__magic__</code> n&#x27;apparaît que si magic est activé. Tout nom commençant par <code translate="no" v-pre>int__</code> est entièrement ignoré dans la liste de la racine.</p>
-<p>Pour chaque compte, il existe un répertoire de plus, <code translate="no" v-pre>&quot;__&quot; + account name + &quot;__&quot;</code> — <code translate="no" v-pre>__realdebrid__</code>, <code translate="no" v-pre>__torbox__</code>, <code translate="no" v-pre>__nzb__</code> — construit à partir du bloc providers. Il décide aussi d&#x27;où viennent les lectures : un fichier ouvert sous <code translate="no" v-pre>__torbox__</code> est servi par TorBox, même si un autre compte possède la même release et l&#x27;emporterait selon l&#x27;ordre de la config. Un compte dont le nom entrerait en collision avec un nom réservé n&#x27;en obtient aucun, et zurg affiche un avertissement.</p>
-<p>Tout le reste à la racine est une clé du bloc <code translate="no" v-pre>directories:</code>, telle quelle.</p>
+<p><code translate="no" v-pre>__downloads__</code> et <code translate="no" v-pre>__magic__</code> ne sont pas des filtres : ils sont ajoutés à la main à la liste racine, et <code translate="no" v-pre>__magic__</code> n&#x27;apparaît que lorsque magic est activé. Tout nom commençant par <code translate="no" v-pre>int__</code> est complètement ignoré dans la liste racine.</p>
+<p>Par compte, il y en a un de plus, <code translate="no" v-pre>&quot;__&quot; + account name + &quot;__&quot;</code> — <code translate="no" v-pre>__realdebrid__</code>, <code translate="no" v-pre>__torbox__</code>, <code translate="no" v-pre>__nzb__</code> — construit à partir du bloc providers. Il décide aussi d&#x27;où viennent les lectures : un fichier ouvert sous <code translate="no" v-pre>__torbox__</code> est servi par TorBox, même si un autre compte détient la même release et serait prioritaire selon l&#x27;ordre de la configuration. Un compte dont le nom entrerait en collision avec un nom réservé n&#x27;en reçoit aucun, et zurg affiche un avertissement. Tout le reste à la racine est une clé du bloc <code translate="no" v-pre>directories:</code>, telle quelle.</p>
 <h2 id="9-user-renames">9. Renommages par l&#x27;utilisateur</h2>
 <p><code translate="no" v-pre>internal/torrent/rename.go</code>, <code translate="no" v-pre>internal/torrent/rename_bulk.go</code></p>
 <p>Un renommage est un affichage, pas une modification de quoi que ce soit sur le compte debrid. Il est stocké

@@ -57,7 +57,7 @@ Una biblioteca para tu servidor multimedia necesita algo que la llene.
 
 ## Configuración que se mantiene {#configuration-that-carries-over}
 
-Hay dos cosas que sí se transfieren. La primera es el proveedor de Usenet. streamnzb configura los proveedores en **Settings → Providers** con host, puerto, nombre de usuario, contraseña y conexiones. Las variables de entorno también funcionan. La misma cuenta pasa a ser el bloque `nntp` de zurg.
+Hay dos cosas que sí se transfieren. La primera es el proveedor de Usenet. streamnzb configura los proveedores en **Settings → Providers** con host, puerto, usuario, contraseña y conexiones. Las variables de entorno también funcionan. La misma cuenta pasa a ser el bloque `nntp` de zurg.
 
 Antes, en streamnzb. Esta es la forma con variables de entorno y los nombres de clave documentados.
 
@@ -86,9 +86,9 @@ providers:
       cache_size_mb: 512
 ```
 
-Un segundo proveedor de streamnzb, como `PROVIDER_2_*`, va dentro de `nntp.servers`. Así zurg recorre las cuentas artículo por artículo cuando hace falta. `priority` se traslada directamente. zurg añade dos conceptos que streamnzb no tiene. Si pones `backup: true`, marcas una cuenta de bloque medido que solo se consulta cuando todas las principales responden *no such article*. Y con `backbone` evitas que dos cuentas del mismo spool reciban la misma pregunta dos veces. Solo se permite una entrada de proveedor `nzb`. Las cuentas de noticias extra van dentro de ella, no al lado.
+Un segundo proveedor de streamnzb, como `PROVIDER_2_*`, va dentro de `nntp.servers`, y zurg recorre las cuentas artículo por artículo. `priority` se mapea directamente. zurg añade dos conceptos que streamnzb no tiene. Si pones `backup: true`, marcas una cuenta de bloques limitada por consumo que solo se consulta cuando todos los primarios responden *no such article*. Con `backbone` evitas que dos cuentas del mismo spool reciban la misma pregunta dos veces. Solo se permite una entrada `nzb` como proveedor. Las cuentas de noticias extra van dentro de ella, no al lado.
 
-La segunda son tus indexadores. Van en `stremio.indexers` con la misma URL y la misma API key. Adquisición usa esa misma lista cuando no tiene una propia.
+La segunda son tus indexadores. Van en `stremio.indexers` con la misma URL y la misma clave de API. La adquisición usa esa misma lista cuando no tiene una propia.
 
 ```yaml
 stremio:
@@ -99,7 +99,9 @@ stremio:
       api_key: YOUR_INDEXER_API_KEY
 ```
 
-Nada más de `data/config.json` de streamnzb se transfiere. Los bloques `streams` y `filter_profiles` daban forma a lo que ofrecía el addon de streamnzb. El addon de zurg tiene una lista por título y su propio ranking. Sus opciones más cercanas son dos. `max_size_gb` descarta las versiones por encima de un tamaño. `max_results` indica cuántas versiones conserva cada resolución. El [página de Stremio](../guides/stremio.md) explica el resto.
+Nada más del `data/config.json` de streamnzb se transfiere. Los bloques `streams` y `filter_profiles` daban forma a lo que ofrecía el addon de streamnzb. El addon de zurg tiene una lista por título y su propio ranking. Sus opciones más parecidas son dos. `max_size_gb` descarta las versiones que superen un tamaño. `max_results` define cuántas versiones guarda cada resolución. La [página de Stremio](../guides/stremio.md) tiene el resto.
+
+---
 
 ## Historial de reproducción {#watch-history}
 
@@ -127,10 +129,14 @@ Los nombres exactos de las tablas no están documentados y no se han verificado 
 
 ## Lo que pierdes {#what-you-lose}
 
-- **jhin y perfiles de filtro.** El addon de zurg también busca en tus indexadores. Ordena por resolución y tamaño, y nada más. No hay rasgos de jhin, perfiles de filtro ni puntuaciones.
-- **La comprobación de AvailNZB.** zurg no le pregunta a nadie más si un release sigue disponible. El addon lo averigua leyendo el inicio del release que elegiste. Cuando ese inicio ya no está, pasa al siguiente release de la lista. Una descarga desde Sonarr o Radarr se comprueba contra tus servidores de noticias antes de darse por terminada. Los daños más adentro de un archivo aparecen cuando una lectura llega hasta ellos. Después, la reparación PAR2 lo reconstruye siempre que el post tenga suficientes datos de recuperación. El 2026-08-19, un conjunto de RAR al que le faltaban volúmenes completos apareció como una carpeta vacía en lugar de como un error.
-- **Los catálogos y filas de streamnzb.** Sus catálogos integrados, sus metadatos y sus filas de Continue Watching y Because You Watched salían de su propio historial. El addon de zurg solo responde con streams. Un servidor multimedia tiene sus propias versiones de esas filas para una biblioteca.
-- **El proxy NNTP en el puerto 119.** Si SABnzbd o NZBGet apuntaban a streamnzb como su servidor de noticias, ahora necesitan otra vez las credenciales reales del proveedor.
+No los subestimes. Eran el producto.
+
+- **jhin y perfiles de filtro.** El addon de zurg también busca en tus indexadores. Ordena solo por resolución y tamaño. No hay rasgos de jhin, perfiles de filtro ni puntuaciones.
+- **La comprobación de AvailNZB.** zurg no le pregunta a nadie más si un release sigue disponible. El addon lo averigua leyendo el inicio del release que elegiste. Cuando ese inicio ya no está, pasa al siguiente release de la lista. Una descarga desde Sonarr o Radarr se comprueba contra tus servidores de noticias antes de contarse como terminada. El daño más adentro de un archivo aparece cuando una lectura llega a él. Después, la reparación PAR2 lo reconstruye donde el post tenga suficientes datos de recuperación. El 2026-08-19 un conjunto de RAR al que le faltaban volúmenes completos aparecía como una carpeta vacía en lugar de como un error.
+- **Los catálogos y filas de streamnzb.** Sus catálogos integrados y sus metadatos, y sus filas de Continue Watching y Because You Watched, salían de su propio historial. El addon de zurg solo responde con streams. Un servidor multimedia tiene sus propias versiones de esas filas para una biblioteca.
+- **El proxy NNTP en el puerto 119.** Si SABnzbd o NZBGet tenían apuntado a streamnzb como su servidor de noticias, ahora necesitan otra vez las credenciales reales del proveedor.
+
+---
 
 ## Poner en marcha zurg {#standing-up-zurg}
 
@@ -190,18 +196,16 @@ Si Usenet es tu única cuenta, su carpeta `__nzb__` no aparece en el listado ra�
 
 ### La primera biblioteca de Plex {#the-first-plex-library}
 
-Apunta las bibliotecas a **subdirectorios** del montaje, como `/mnt/zurg/movies` y `/mnt/zurg/shows`. Nunca a la raíz. La misma versión aparece en `__all__` y en cada directorio que coincida, así que escanear la raíz la haría recorrerse varias veces.
+Apunta las bibliotecas a **subdirectorios** del montaje, como `/mnt/zurg/movies` y `/mnt/zurg/shows`. Nunca a la raíz. El mismo lanzamiento aparece en `__all__` y en cada directorio que coincide, así que escanear la raíz lo leería varias veces.
+Si Usenet es tu única cuenta, `__nzb__` no aparece en el listado raíz del montaje y no se resuelve a través de él, ya que `__all__` contiene los mismos archivos.
+Pásale a zurg `plex_server_url` y `plex_token` para que pueda pedir escaneos parciales.
 
-Si Usenet es tu única cuenta, `__nzb__` no aparece en el listado raíz del montaje y no se resuelve a través de él, porque `__all__` contiene los mismos archivos.
+Hay dos ajustes de la biblioteca que importan desde el primer escaneo, tanto si la biblioteca es nueva como si no. Lo que evitan es que el montaje falle un momento *durante* un escaneo.
 
-Dale a zurg `plex_server_url` y `plex_token` para que pueda pedir escaneos parciales.
+1. **Desmarca "Empty trash automatically after every scan"** para que `autoEmptyTrash` sea 0. Si el montaje desaparece a mitad de un escaneo, Plex concluye que todos los archivos se borraron. Basta con reiniciar zurg o volver a montar con rclone para que pase. Con el vaciado automático activado, se eliminan de forma permanente y de inmediato. Con él desactivado, quedan en la papelera y vuelven con el montaje. Esto ya ha costado decenas de miles de elementos antes.
+2. **Desmarca "Generate video preview thumbnails".** En Usenet, cada pasada de miniaturas es una lectura completa del lanzamiento que consume tu cupo de conexión.
 
-Hay dos ajustes de la biblioteca que importan desde el primer escaneo, tanto si la biblioteca es nueva como si no. Lo que evitan es que el montaje falle *durante* un escaneo.
-
-1. **Desmarca "Empty trash automatically after every scan"** para que `autoEmptyTrash` sea 0. Si el montaje desaparece a mitad de un escaneo, Plex concluye que todos los archivos se borraron. Basta con reiniciar zurg o volver a montar con rclone para que pase. Con el vaciado automático activado, los elementos se eliminan de forma permanente y al instante. Con él desactivado, se quedan en la papelera y vuelven cuando vuelve el montaje. Esto ya ha costado decenas de miles de elementos.
-2. **Desmarca "Generate video preview thumbnails".** En Usenet, cada pasada de miniaturas es una lectura completa de la versión a través de tu cupo de conexión.
-
-Y nunca reinicies zurg mientras Plex está escaneando. La comprobación previa y los dos ajustes deben estar a cero.
+Y nunca reinicies zurg mientras Plex esté escaneando. Antes de empezar, y con ambos ajustes, los valores deben ser cero.
 
 ```bash
 TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d "\"'")
@@ -209,9 +213,11 @@ curl -s "http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN" | grep -o '
 curl -s "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN" | grep -o 'refreshing="1"' | wc -l # want 0
 ```
 
-Usa `grep -o … | wc -l` en lugar de `grep -c`. grep devuelve un código de salida distinto de cero cuando no encuentra nada, y ese es el caso *bueno* aquí. Eso interrumpe una cadena `&&` o un script con `set -e` justo antes del reinicio que se estaba protegiendo.
+Usa `grep -o … | wc -l` en lugar de `grep -c`. grep sale con código distinto de cero cuando no encuentra nada, y en este caso eso es lo *correcto*. Haría abortar una cadena `&&` o un script con `set -e` justo antes del reinicio que se estaba protegiendo.
 
-Los tamaños de los archivos se estabilizan un poco después de que una versión aparezca por primera vez en el listado. Un NZB no indica cuánto mide cada archivo. Por eso, el primer listado lo estima a partir de los tamaños de los artículos que registra el NZB. Esa estimación puede salir hasta un 3 por ciento más alta. Después, zurg aprende en segundo plano la longitud exacta y la conserva. Un escaneo que se ejecute antes de eso verá la estimación. Plex entonces considera que el archivo ha cambiado y lo vuelve a analizar una vez. No se borra nada.
+Los tamaños de archivo se estabilizan un poco después de que un lanzamiento aparezca por primera vez. Un NZB no indica cuánto mide cada archivo. Por eso, el primer listado lo estima a partir de los tamaños de artículo que registra el NZB. Esa estimación puede quedarse hasta unos 3 por ciento por encima. Después zurg averigua la longitud exacta en segundo plano y la conserva. Un escaneo que se ejecute antes de eso ve la estimación. Entonces Plex considera el archivo modificado y lo vuelve a analizar una vez. No se borra nada.
+
+---
 
 ## Ejecutar ambos en paralelo {#running-both-side-by-side}
 

@@ -418,27 +418,23 @@ Docker では、ファイルは `~/rex/config` にあり、root だけが読め�
 
 ### rex-direct
 
-rex-direct は DMM 版の plex.direct で、デフォルトで有効になっています。ルーターで、ポート 32400 (TCP) を rex のマシンに転送してください。それだけで完了です。再起動は不要です。
+rex-direct は、DMM における plex.direct の代わりとなる機能で、デフォルトで有効になっています。ルーターでポート 32400 (TCP) を rex のマシンへ転送してください。それだけで、再起動は不要です。
 
-rex が DMM でクレームされると、2 つの名前が割り当てられます。1 つ目は `<hash>.rex-direct.debridmediamanager.com` で、自宅の公開 IP を指します。2 つ目は `lan.<hash>.rex-direct.debridmediamanager.com` で、rex の LAN IP を指します。両方の名前に証明書が発行されます。最初の証明書は発行まで数分かかります。rex のログには発行中であることが表示され、その後 `rex-direct:` の行で各名前が表示されます。新しい自宅の IP や証明書の更新は自動で反映されます。1 つの Plex アカウントには最大 10 個の rex-direct 名を登録できます。
+rex を claim すると、DMM から 2 つの名前が割り当てられます。1 つ目は `<hash>.rex-direct.debridmediamanager.com` で、自宅のグローバル IP を指します。2 つ目は `lan.<hash>.rex-direct.debridmediamanager.com` で、rex の LAN IP を指します。どちらの名前にも証明書が付きます。最初の証明書は発行まで数分かかります。rex のログには発行中と表示され、その後 `rex-direct:` の行に各名前が出てきます。自宅の IP が変わった場合や証明書を更新した場合も、自動で反映されます。1 つの Plex アカウントで持てる rex-direct の名前は最大 10 個です。自宅では、app.plex.tv を含む Plex アプリが `lan.` の名前を使えます。この名前はネットワーク内から直接 rex に届くので、ポート開放は外出先からの接続にだけ必要です。app.plex.tv では、Chrome からローカルネットワーク上のデバイスへのアクセス許可を求められたら許可してください。許可しないと公開側の名前に切り替わり、その場合はポート開放が必要になります。[期待される結果](#what-you-should-see) で両方の名前を確認できます。
 
-自宅では、app.plex.tv を含む Plex アプリが `lan.` の名前を使えます。この名前はネットワーク経由で直接 rex に接続するので、ポート転送が必要なのは外出先からのアクセスだけです。app.plex.tv では、Chrome が確認を求めてきたらローカルネットワーク上のデバイスへのアクセスを許可してください。許可しないと公開名に切り替わり、その場合はポート転送が必要になります。[期待どおりに動いているか確認する](#what-you-should-see) で両方の名前を確認できます。
-
-ルーターが rex に別の外部ポートを転送している場合は、[手順 1](#step-1-install-rex) に示すシステムごとの方法で `REX_DIRECT_PORT=<that port>` キーを追加し、rex を再起動してください。ポート転送でフィード API が開くわけではありません。[ポートを非公開に保つ](#keep-the-port-private) を参照してください。
+もしルーターがrexへ別の外部ポートを転送している場合は、[ステップ1](#step-1-install-rex)に示す方法で、お使いのシステムに`REX_DIRECT_PORT=<that port>`キーを追加し、rexを再起動してください。ポート転送だけではフィードAPIは開きません。[ポートを非公開に保つ](#keep-the-port-private)を参照してください。
 
 ### rex-direct over IPv6
 
-ご自宅の回線にパブリックIPv4がなく(CGNATやDS-Lite)、IPv6は使える場合向けの設定です。DMMがIPv6アドレスでrexに接続して同じサーバーだと確認できたら、rexのrex-directの名前もそのアドレスに向けます。rex nightly 2026.11.08以降が必要で、Dockerを使う場合はホストネットワークにしてください。
+パブリックIPv4がなく（CGNATまたはDS-Lite）、IPv6が使える回線向けの設定です。DMMがIPv6アドレスでrexに接続し、同じサーバーであることを確認できたら、rex-directの名前もそのアドレスを指すように設定します。rex nightly 2026.11.08以降が必要で、Dockerではホストネットワーキングを使ってください。
 
-IPv6にはポート転送もポートマッピングもありません。rexは内側と外側で同じポートを使う必要があるので、`REX_DIRECT_PORT`は未設定のままにしてください。ルーターのファイアウォールで、ポート32400へのTCP接続を、IPv6経由でrexのマシンに許可します。rexは起動(またはclaim)から1分後にIPv6を通知し、その後は6時間ごとに通知します。ですので、ルールを追加してからrexを起動するか、追加後にrexを再起動してください。1分ほどすると、ログに両方のアドレスが表示されます:
+IPv6にはポートフォワードもポートマッピングもありません。rexは内側と外側で同じポートを使う必要があるため、`REX_DIRECT_PORT`は未設定のままにしてください。ルーターのファイアウォールで、IPv6経由でrexマシンのポート32400へのTCP接続を許可します。rexは起動後（またはclaimされた後）1分でIPv6を公開し、その後は6時間ごとに公開します。そのため、ルールはrexを起動する前に追加するか、追加後にrexを再起動してください。1分ほどすると、ログに両方のアドレスが表示されます。
 
 ```
 rex-direct: https://<hash>.rex-direct.debridmediamanager.com:32400 -> <IPv4> and <IPv6>
 ```
 
-数分たっても`and <IPv6>`を含む行が出ない場合、DMMはIPv6経由でrexに到達できていません。ファイアウォールのルールと、Dockerのrexがホストネットワークを使っているかを確認してください。Windowsでは、rexはWindowsの一時的なIPv6アドレスを通知します。このアドレスはおおむね毎日置き換えられます。一時アドレスを無効にするには、管理者権限のPowerShellで`netsh interface ipv6 set privacy state=disabled`を実行し、その後rexを再起動して固定のアドレスを通知させてください。
-
-この行の`<IPv4>`はプロバイダーの共有アドレスで、rexには届きません。視聴に使うデバイスもIPv6に対応している必要があります。ほとんどのモバイル回線はIPv6に対応しています。IPv4だけのホテルやオフィスのネットワークでは、この方法でrexには接続できません。
+数分以内に`and <IPv6>`を含む行が表示されない場合、DMMはIPv6経由でrexに到達できていません。ファイアウォールのルールと、Dockerのrexがホストネットワーキングを使っているかを確認してください。Windowsでは、rexはWindowsの一時的なIPv6アドレスを公開します。このアドレスは約1日ごとに置き換えられます。一時アドレスを無効にするには、管理者権限のPowerShellで`netsh interface ipv6 set privacy state=disabled`を実行し、その後rexを再起動して固定のアドレスを公開させてください。ログの行にある`<IPv4>`はプロバイダーの共有アドレスで、rexには届きません。そのため、視聴に使うデバイスもIPv6に対応している必要があります。多くのモバイル回線はIPv6に対応しています。IPv4しかないホテルやオフィスのネットワークからは、この方法ではrexに接続できません。
 
 ### Tailscale serve
 
@@ -646,11 +642,7 @@ rex はフィード API にパスワードを求めません。この API には
 
 ## アップデート {#updating}
 
-[ステップ1](#step-1-install-rex)のダウンロードブロックをもう一度実行してください。プログラムと`data/`は置き換えられますが、`rex.db`、キー、`claim_state.json`、`rex-direct.json`はそのまま残ります。その後、ステップ1に書いてあるとおりにrexを再起動してください。rexは自分で更新されません。
-
-Windowsの場合は、ダウンロードブロックの前に`Stop-Process -Name rex`を実行してください。Windowsでは実行中の`rex.exe`を置き換えられないためです。ダウンロードのあとには`Start-ScheduledTask rex`を実行します。
-
-その後rexが`unrecognized arguments`で終了した場合は、rexの起動コマンドからエラーに出てくるフラグを削除してください。rexにはもうそのフラグがありません。
+rex は自動では更新されません。[ステップ 1](#step-1-install-rex) のダウンロードブロックをもう一度実行してください（プログラムと `data/` は置き換えられ、`rex.db`、キー、`claim_state.json`、`rex-direct.json` はそのまま残ります）。その後、ステップ 1 に書かれた方法で rex を再起動します。Windows では、実行中の `rex.exe` は置き換えられないため、ダウンロードブロックの前に `Stop-Process -Name rex` を実行し、後に `Start-ScheduledTask rex` を実行してください。その後 rex が `unrecognized arguments` で終了した場合は、rex の起動コマンドから、エラーに出てくるフラグを削除してください。rex にはそのフラグがもうないためです。
 
 ## あとで: 復元、移動、削除 {#later-restore-move-remove}
 

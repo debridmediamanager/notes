@@ -414,8 +414,6 @@ Sobald rex verknüpft ist, bekommt es zwei Namen von DMM: `<hash>.rex-direct.deb
 
 Wenn dein Router einen anderen externen Port an rex weiterleitet, füge den Schlüssel `REX_DIRECT_PORT=<that port>` hinzu, wie in [Schritt 2](#step-2-install-rex) für dein System gezeigt, und starte rex neu. Die Portweiterleitung öffnet nicht die API, an die zurg Daten schickt. Siehe [Halte den Port privat](#keep-the-port-private).
 
-(Eine frühere Übersetzung wurde abgelehnt: Code-Spans unterscheiden sich. Behalte die Struktur exakt bei.)
-
 ### rex-direct über IPv6 {#rex-direct-over-ipv6}
 
 Für eine Verbindung ohne öffentliche IPv4-Adresse (CGNAT oder DS-Lite), die aber IPv6 hat. Sobald DMM sich über die IPv6-Adresse mit rex verbunden und dort denselben Server gefunden hat, trägt es diese Adresse auch für den Namen rex-direct von rex ein. Du brauchst rex Nightly 2026.11.08 oder neuer und in Docker das Host-Netzwerk.
@@ -761,9 +759,7 @@ rex hat keinen Versionsbefehl. Das Datum des Nightly steht im Namen des Download
 
 ### Von vorne anfangen {#start-over}
 
-Um die Bibliothek wieder aus zurg zu füllen und dabei den Claim und die Freigaben zu behalten, entfern zurg als Quelle (`curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg`, danach ein `DELETE` auf den `confirm`-Pfad, den er zurückgibt, innerhalb von fünf Minuten) und starte zurg neu. Dabei geht der Wiedergabeverlauf der Inhalte verloren, die zurg geschickt hat.
-
-Um ganz von vorne anzufangen, stopp rex, lösch `rex.db`, `rex.db-wal`, `rex.db-shm`, `claim_state.json` und `rex-direct.json`, starte rex, entfern den alten Server wie unten beschrieben aus dem frischen Konto, mach [Schritt 3](#step-3-add-it-to-a-plex-account) und starte zurg neu.
+Um die Bibliothek aus zurg wieder zu füllen und dabei den Claim und die Shares zu behalten, entferne zurg als Quelle (`curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg`, danach ein `DELETE` auf den `confirm`-Pfad, den die Antwort liefert, innerhalb von fünf Minuten) und starte zurg neu. Dabei geht der Wiedergabeverlauf der Inhalte verloren, die zurg gesendet hat. Um ganz von vorne zu beginnen, stoppe rex, lösche `rex.db`, `rex.db-wal`, `rex.db-shm`, `claim_state.json` und `rex-direct.json`, starte rex, entferne den alten Server wie unten beschrieben aus dem neuen Account, mache [Schritt 3](#step-3-add-it-to-a-plex-account) und starte zurg neu.
 
 ### rex entfernen {#remove-rex}
 

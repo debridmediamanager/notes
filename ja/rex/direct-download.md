@@ -153,6 +153,4 @@ Plex Web は Real-Debrid のリンクをまったく使えません。Real-Debri
 
 ## 前のページに戻る {#going-back}
 
-rex の起動コマンドから `--part-mode ...` を削除して（Docker の場合は `command:` の行を削除して）、rex を再起動してください。ソース側はこれまで通りリンクを渡し続けて大丈夫です。rex の設定がなくなると、rex がそのリンクを自分でたどるようになります。
-
-zurg の場合は、`disable_stream_proxy` を `false` に戻して zurg を再起動してください。そうすると、zurg がファイルを再び自分で中継するようになります。rclone をはじめ、そこから読み込むほかのものにも同じように効きます。
+rex の起動コマンドから `--part-mode ...` を削除し（Docker の場合は `command:` の行から削除し）、rex を再起動してください。ソースは引き続きリンクを発行してかまいません。rex の設定を外した状態では、rex がそれらのリンクを自分で処理します。zurg の場合は、`disable_stream_proxy` を `false` に戻して zurg を再起動すると、zurg がファイルを再び自分で中継するようになります。rclone や、そのファイルを読み取る他のアプリにも対応します。

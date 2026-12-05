@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1432,18 +1432,16 @@ Plex يفحص آلاف الملفات، يقرأ من كل ملف جزءاً ص�
 <li>وهذه هي الآلية الناقصة نفسها خلف الإصدار على TorBox الذي بقي <code translate="no" v-pre>broken_torrent</code> لمدة 68 دقيقة. لا شيء يعيد التحقق من روابط TorBox أو AllDebrid، فلا شيء يزيل الحالة السيئة ولا يلاحظ عودة الحساب.</li>
 </ul>
 <h3 id="a-dead-link-from-the-provider">رابط ميت من المزود</h3>
-<p>فشل ملف واحد من AllDebrid في الـ exclusive pool في كل مرة جرى فيها الوصول إليه، في كل تشغيل للفحص وكل تشغيل لـ mixed-reader. اسم مضيف الـ CDN الخاص به يُحلّ إلى null route:</p>
+<p>فشل ملف واحد من AllDebrid في المجموعة الحصرية في كل مرة تم الوصول إليه، في كل تشغيل للفحص وكل تشغيل لقارئ مختلط. يُحلّ اسم مضيف الـCDN الخاص به إلى مسار فارغ (null route):</p>
 <div id="a-dead-link-from-the-provider-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">$ getent hosts l4m5n6.debrid.it
 ::              l4m5n6.debrid.it
 0.0.0.0</code></pre>
 </doc-codeblock></div>
-<p>أعطى AllDebrid رابطًا يشير إلى <code translate="no" v-pre>0.0.0.0</code>. هذا الجزء من مسؤولية المزوّد، وليس من مسؤولية zurg. أما ما يخص zurg فهو ما يفعله بعد ذلك: ثلاث محاولات خلال نحو 4 ثوانٍ، ثم خطأ 500. الملف غير موجود على أي حساب آخر، فلم يكن هناك بديل للرجوع إليه، لكن نتيجة الـ failover أعلاه تقول إنه لم يكن سيعود إلى بديل على أي حال.</p>
+<p>أعطت AllDebrid رابطًا يشير إلى <code translate="no" v-pre>0.0.0.0</code>. هذا الجزء من مسؤولية المزوّد، وليس من zurg. الجزء الذي يخص zurg هو ما يفعله بعد ذلك: ثلاث محاولات خلال نحو 4 ثوانٍ، ثم خطأ 500. الملف غير موجود في أي حساب آخر، فلم يكن هناك ما يُرجع إليه، لكن نتيجة التحويل الاحتياطي أعلاه تقول إنه ما كان ليتحول احتياطيًا على أي حال.</p>
 <blockquote>
-<p><strong>2026-08-23: ليس مضيفًا واحدًا، وليس ملفًا واحدًا.</strong> جرى توجيه ثلاثة من أسماء مضيفي CDN الخاصة بـ AllDebrid إلى null route في الوقت نفسه: <code translate="no" v-pre>l4m5n6.debrid.it</code>، <code translate="no" v-pre>o7p8q9.debrid.it</code>، <code translate="no" v-pre>c1uw74.debrid.it</code>. شكّلت <strong>5 من أصل 32 رابطًا في عينة واحدة و4 من أصل 32 في أخرى، لمحتوى غير مرتبط ببعضه</strong>. يواصل AllDebrid تسليم المضيفين الميتين أنفسهما لملفات مختلفة، وكان ذلك مستمرًا بعد أيام من هذا التشغيل. هذه ثغرة دائمة في أسطول خوادمه، وهي التي أنتجت نتيجة التزامن المسحوبة أعلاه.</p>
-</blockquote>
-<blockquote>
-<p>ثلاث محاولات وخطأ 500 هما الاستجابة الخاطئة. <strong>أعد عملية unlock بدلاً من ذلك</strong>: يعيد <code translate="no" v-pre>/link/unlock</code> مضيفًا مختلفًا. وأجرِ فحصًا مسبقًا بعملية بحث DNS ترفض <code translate="no" v-pre>0.0.0.0</code>، فهذا يلتقط كل حالة شوهدت دون أي تكلفة.</p>
+<p><strong>2026-08-23: ليس مضيفًا واحدًا، وليس ملفًا واحدًا.</strong> تم تحويل ثلاثة أسماء مضيفين لـCDN في AllDebrid إلى مسار فارغ في الوقت نفسه: <code translate="no" v-pre>l4m5n6.debrid.it</code> و<code translate="no" v-pre>o7p8q9.debrid.it</code> و<code translate="no" v-pre>c1uw74.debrid.it</code>. وشكّلت <strong>5 من أصل 32 رابطًا في عينة واحدة و4 من أصل 32 في عينة أخرى، لمحتوى غير مرتبط ببعضه</strong>. تسلّم AllDebrid المضيفين الميتين أنفسهم لملفات مختلفة، وما زالت تفعل ذلك حتى بعد أيام من هذا التشغيل. هذه ثغرة دائمة في أسطول الخوادم لديها، وهي ما أنتج نتيجة التزامن التي سُحبت أعلاه.</p>
+<p>ثلاث محاولات وخطأ 500 هو الرد الخاطئ. <strong>أعد فتح الرابط بدلًا من ذلك</strong>: يعيد <code translate="no" v-pre>/link/unlock</code> مضيفًا مختلفًا. وافحص مسبقًا بعملية بحث DNS ترفض <code translate="no" v-pre>0.0.0.0</code>، وهذا يلتقط كل حالة رُصدت دون أي تكلفة.</p>
 </blockquote>
 <h3 id="scanning">المسح الضوئي</h3>
 <p><code translate="no" v-pre>ffprobe</code> على المجموعة المختلطة الكاملة المكوّنة من 23 ملفًا، وهذا يشبه شكل مرحلة التحليل في Plex.</p>
@@ -1528,37 +1526,39 @@ Plex يفحص آلاف الملفات، يقرأ من كل ملف جزءاً ص�
 </retype-table>
 <p><strong>الفحص لا يُجوّع البث.</strong> يحتفظ المشاهد بكامل تقريباً من سرعته، وفوق ذلك يتحسن الوقت حتى أول بايت فعلاً (من 1.18 s إلى 0.15 s)، لأن الاتصال يكون قد صار نشطاً في ذلك الوقت. وهذا هو المكان الوحيد الذي يتصرف فيه مسار debrid أفضل مما كنا نخشى.</p>
 <h2 id="defects-this-run-surfaced">العيوب التي كشفها هذا التشغيل</h2>
+<p><strong>مرتبة حسب تكلفتها.</strong></p>
 <ol>
 <li>
-<p><strong>خطأ 503 مؤقت يترك الإصدار كمجلد فارغ.</strong> أدّى 85 × 503 أثناء بناء بارد واحد إلى وضع 84 إصدارًا في <code translate="no" v-pre>broken_torrent</code>، ويُعرض الإصدار المعطوب بلا أي ملفات داخله. مع إيقاف الإصلاح لا يُمسح أبدًا، ومع تشغيله لا يُمسح إلا عندما تصل إليه مرحلة مرور. على TorBox لا يوجد مسار إعادة تحقق أصلاً (<code translate="no" v-pre>StoredLinksCanRot: false</code>)، والإصدار المعطوب الوحيد هناك ما زال معطوبًا بعد 68 دقيقة، رغم أن المزوّد يُبلغ بأنه مخزّن ومتوفر.</p>
+<p><strong>استجابة 503 عابرة تترك الإصدار مجلدًا فارغًا.</strong> 85 x 503 خلال بناء بارد واحد أدت إلى إدخال 84 إصدارًا في <code translate="no" v-pre>broken_torrent</code>، ويُعرض الإصدار المعطوب بدون أي ملفات بداخله. مع إيقاف الإصلاح لا يُمسح أبدًا، ومع تشغيله يُمسح فقط عندما يصل إليه أحد مرور الإصلاح. على TorBox لا يوجد مسار لإعادة التحقق أصلًا (<code translate="no" v-pre>StoredLinksCanRot: false</code>)، والإصدار الوحيد المعطوب هناك ظل معطوبًا بعد 68 دقيقة، بينما كان المزوّد يُبلغ بأنه مخزّن ومتوفر.</p>
 </li>
 <li>
-<p><strong>تنظيف إدخالات التنزيل معطّل، والتكلفة تتراكم.</strong> 3,992 طلبًا على <code translate="no" v-pre>unrestrict/link</code> مقابل 23 طلبًا على <code translate="no" v-pre>downloads/delete</code>، و<strong>22 من هذه الـ23 أعادت 404</strong>، أي أن التنظيف يحذف معرّفات غير موجودة. ارتفع عدد إدخالات الحساب من 12,469 إلى <strong>18,768</strong> خلال بنائين باردين إضافيين، و zurg يقلّب القائمة كاملة عند بدء التشغيل 5,000 إدخال في كل مرة، فيتحوّل التسرّب إلى تكلفة بدء تشغيل تزداد معه.</p>
+<p><strong>تنظيف إدخالات التنزيل معطّل، والتكلفة تتراكم.</strong> 3,992 طلبًا لـ <code translate="no" v-pre>unrestrict/link</code> مقابل 23 طلب <code translate="no" v-pre>downloads/delete</code>، و<strong>22 من هذه الـ 23 أرجعت 404</strong>، أي أن التنظيف يحذف معرّفات غير موجودة. ارتفع عدد إدخالات الحساب من 12,469 إلى <strong>18,768</strong> عبر بنائين باردين إضافيين، وzurg يقسّم القائمة كاملة عند بدء التشغيل إلى صفحات من 5,000 عنصر، فيتحول التسريب إلى تكلفة عند البدء تكبر معه.</p>
 </li>
 <li>
-<p><strong>589 رفضًا بسبب حدّ المعدل أثناء بناء بارد واحد.</strong> كلها على <code translate="no" v-pre>unrestrict/link</code>، أي نحو 8% من المرور. القيمة الافتراضية <code translate="no" v-pre>api_rate_limit_per_minute: 250</code> لا تُبقي unrestrict ضمن الحد الفعلي لـ Real-Debrid. هذه الحالات و503 هي الحدث نفسه الذي يسبب الخلل 1.</p>
+<p><strong>589 رفضًا بسبب حد المعدل في بناء بارد واحد.</strong> كلها على <code translate="no" v-pre>unrestrict/link</code>، أي نحو 8% من المرور. القيمة الافتراضية <code translate="no" v-pre>api_rate_limit_per_minute: 250</code> لا تُبقي unrestrict ضمن الحد الفعلي لـ Real-Debrid. وهذه الرفوضات والـ 503 حدث واحد يولّد العيب 1.</p>
 </li>
 <li>
-<p><strong>بدء التشغيل أثناء انقطاع لدى المزوّد يُنتج تركيبًا فارغًا،</strong> ثم تتعلق القراءة من Real-Debrid أو AllDebrid حتى تنتهي مهلة العميل نفسه بدلًا من أن تفشل بسرعة. أما TorBox فيُجيب بـ400 خلال 35 ms.</p>
+<p><strong>البدء أثناء تعطل المزوّد يعطي تركيبًا فارغًا</strong>، والقراءة من Real-Debrid أو AllDebrid عندها تتعلق حتى تنتهي مهلة العميل، بدل أن تفشل بسرعة. TorBox يجيب بـ 400 خلال 35 ms.</p>
 </li>
 <li>
-<p><del><strong>AllDebrid يتوقف عن إكمال القراءات المتزامنة لملفات مختلفة.</strong></del> <strong>سُحب في 2026-08-23، انظر الملاحظة في قسم &quot;قراء متعددون، ملفات مختلفة&quot; أعلاه.</strong> كان السبب ثلاثة مضيفين لشبكة CDN الخاصة بـ AllDebrid موجَّهة إلى null، وتحمل 15.6% من الروابط، وليس حدًا على التزامن. عند إعادة الاختبار مباشرةً، تحلّ AD 24 رابطًا متزامنًا مختلفًا بنسبة 100% وتحافظ على 24/24 بثًا.</p>
-<p>2 من 4، و3 من 8، و4 من 12. المستويات نفسها مع ملف <em>واحد</em> تعمل بشكل سليم (4/4، 8/8)، فالحد هو في تحليل الروابط المتزامن، لا في النطاق الترددي ولا في سقف لكل تورنت. تشغيل أربعة ملفات في وقت واحد أمسية عادية لأي أسرة.</p>
+<p><del><strong>AllDebrid يتوقف عن إكمال القراءات المتزامنة لملفات مختلفة.</strong></del> <strong>سُحب في 2026-08-23. راجع الملاحظة في &quot;قراءات متعددة، ملفات مختلفة&quot; أعلاه.</strong> كان السبب ثلاثة مضيفات CDN تابعة لـ AllDebrid تُوجَّه إلى null وتحمل 15.6% من الروابط، وليس حدًا على التزامن. وعند إعادة الاختبار مباشرة، يحل AD 24 رابطًا مختلفًا بشكل متزامن بنسبة 100%، ويحافظ على 24/24 بثًا.</p>
+<p>2 من 4، 3 من 8،
+4 من 12. المستويات نفسها مع ملف <em>واحد</em> سليمة (4/4، 8/8)، إذًا فالحد هو في حل الروابط المتزامن، لا في عرض النطاق ولا في سقف لكل تورنت. تشغيل أربعة ملفات في وقت واحد أمر عادي لأي أسرة في المساء.</p>
 </li>
 <li>
-<p><strong>الإصدار متعدد الحسابات يُخدَم دائمًا من الحساب نفسه.</strong> <code translate="no" v-pre>File.PrimarySource</code> يُعيد <code translate="no" v-pre>Sources[0]</code>، فالاختيار هو أول حساب رُصد، وتم التحقق أن 7 من 7 إصدارات في المجموعة خدمها Real-Debrid، بينما كان لدى AllDebrid وTorBox نسخ مطابقة. ولا يختار أبدًا الحساب الأسرع أو الأقل ضغطًا.</p>
+<p><strong>الإصدار المتعدد الحسابات يُبث دائمًا من الحساب نفسه.</strong> <code translate="no" v-pre>File.PrimarySource</code> تُرجع <code translate="no" v-pre>Sources[0]</code>، فيكون الاختيار للحساب الذي ظهر أولًا. تحقق منه: 7 من 7 إصدارات في المجموعة تُبث من Real-Debrid، بينما يحتفظ AllDebrid وTorBox بنسخ مطابقة. ولا يختار أبدًا الحساب الأسرع أو الأقل حملًا.</p>
 </li>
 <li>
-<p><strong>التحويل الاحتياطي يعمل في اتجاه واحد فقط، ولا يحدث أبدًا أثناء القراءة نفسها.</strong> عندما ترفض شبكة CDN الخاصة بـ Real-Debrid، انتقلت القراءات إلى AllDebrid؛ وعندما ترفض شبكة AllDebrid، لم تُخدَم أي قراءة من أصل 3، وأعادت كل منها 500 خلال 0.1 s دون محاولة الحسابين الآخرين اللذين يحتويان الملف نفسه. فقط Real-Debrid يضبط <code translate="no" v-pre>StoredLinksCanRot</code>، لذلك لا تُعاد التحقق إلا من روابطه أثناء التحديث، ولا تُخفَّض مصادره إلا بسبب إخفاقاته. لا يوجد شيء في مسار القراءة يجرّب حسابًا ثانيًا عند حدوث خطأ.</p>
+<p><strong>التحويل الاحتياطي يعمل في اتجاه واحد فقط، ولا يعمل أبدًا ضمن الطلب نفسه.</strong> عندما رفض CDN الخاص بـ Real-Debrid، انتقلت القراءات إلى AllDebrid. وعندما رفض CDN الخاص بـ AllDebrid، لم تُخدم أي قراءة من أصل 3، وكانت كل واحدة ترجع 500 في 0.1 s دون أن تجرب الحسابين الآخرين اللذين يحملان الملف نفسه. فقط Real-Debrid يضبط <code translate="no" v-pre>StoredLinksCanRot</code>، لذلك روابطه وحدها تُعاد التحقق منها أثناء التحديث، وفقط إخفاقاته تُنزل مصدرًا من مرتبته. ولا شيء في مسار القراءة يجرب حسابًا ثانيًا عند حدوث خطأ.</p>
 </li>
 <li>
-<p><strong>اختبار الشبكة عند بدء التشغيل يعمل لكل الخلفيات.</strong> 88 طلب HEAD إلى مضيفي تنزيل Real-Debrid على نسختين، واحدة TorBox فقط وأخرى AllDebrid فقط، وليس لهما أي حاجة إلى هذه النتيجة.</p>
+<p><strong>اختبار الشبكة عند البدء يعمل لكل backend.</strong> 88 طلب HEAD إلى مضيفات تنزيل Real-Debrid على نسختين، واحدة TorBox فقط وأخرى AllDebrid فقط، ولا حاجة لهما بالنتيجة.</p>
 </li>
 <li>
-<p><strong>رابط PROPFIND الخاص بالمجموعة نفسها يُعيد 404.</strong> يُرسل zurg <code translate="no" v-pre>&lt;d:href&gt;/all/…&lt;/d:href&gt;</code>، فيُسقط البادئة <code translate="no" v-pre>/dav</code>، وجلب هذا المسار يُعيد 404. تُرسل العناصر الفرعية كـ hrefs نسبية مجردة، لذا الخطأ في إدخال الذات فقط. يطلب RFC 4918 أن يكون href قابلًا للحل من العميل، ولا يتدبّر rclone وPlex الأمر إلا لأنهما لا يستخدمانه.</p>
+<p><strong>الـ PROPFIND الخاص بالمجموعة نفسها يعطي 404.</strong> zurg يُخرج <code translate="no" v-pre>&lt;d:href&gt;/all/…&lt;/d:href&gt;</code> دون بادئة <code translate="no" v-pre>/dav</code>، وجلب هذا المسار يعيد 404. الأبناء يُخرَجون كـ hrefs نسبية مجردة، لذا الخطأ في إدخال الذات فقط. يطلب RFC 4918 href يستطيع العميل تحليله، وrclone وPlex يتعاملان معه فقط لأنهما لا يستخدمانه.</p>
 </li>
 <li>
-<p><strong>يُستدعى <code translate="no" v-pre>user</code>/<code translate="no" v-pre>user/me</code> ثلاث مرات عند كل بدء تشغيل، باردًا كان أو دافئًا، على TorBox وAllDebrid معًا.</strong></p>
+<p><strong><code translate="no" v-pre>user</code>/<code translate="no" v-pre>user/me</code> يُستدعى ثلاث مرات عند كل بدء تشغيل</strong>، سواء كان بناءً باردًا أو دافئًا، على TorBox وAllDebrid كليهما.</p>
 </li>
 </ol>
 <h2 id="not-defects-but-worth-knowing">ليست عيوباً، لكن تستحق المعرفة</h2>

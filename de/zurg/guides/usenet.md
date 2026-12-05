@@ -135,7 +135,7 @@ Die Prüfung, die entscheidet, ob ein Release repariert werden muss, fragt jeden
 
 ### Anbieter im Dashboard konfigurieren {#configuring-providers-in-the-dashboard}
 
-`http://localhost:9999/config/` → **Essentials** → **Providers** macht dasselbe, ohne dass du YAML bearbeiten musst. Die Tabelle listet jeden Account in der Reihenfolge der Config auf:
+`http://localhost:9999/config/` → **Essentials** → **Providers** macht dasselbe, ohne dass du YAML bearbeiten musst. Die Tabelle listet jeden Account in der Reihenfolge aus der Config auf:
 
 ```
 #  Name        Type        Token                Flags
@@ -143,30 +143,32 @@ Die Prüfung, die entscheidet, ob ein Release repariert werden muss, fragt jeden
 2  nzb         nzb         news.example.com     —          [Edit] [Delete]
 ```
 
-Bei einer `nzb`-Zeile zeigt die Spalte Token den **Hostnamen des News-Servers** statt eines Token-Hinweises an, weil es hier kein Token zu schwärzen gibt. Danach steht, wie viele weitere News-Server der Provider hat.
+Bei einer `nzb`-Zeile zeigt die Spalte Token statt eines Token-Hinweises den **news server host** an, weil es kein Token gibt, das man schwärzen müsste. Danach steht, wie viele weitere News-Server der Account hat.
 
 **So fügst du einen Usenet-Account hinzu:**
 
 1. Klicke auf **Add provider**.
 2. Stelle **Type** auf `nzb`. Die Token-Felder verschwinden, und an ihrer Stelle erscheinen die NNTP-Felder.
-3. Lass **Name** leer, außer du willst etwas anderes als `nzb`. Daraus ergibt sich der Name des Ordners für den Account. Wenn du hier `usenet` einträgst, bekommst du im Mount `__usenet__`.
-4. Fülle **NNTP host**, **Port**, **TLS** (standardmäßig aktiviert, lass es an), **Username**, **Password**, **Connections** (Platzhalter `8`; trag hier das echte Kontingent deines Tarifs ein) und **Cache size MB** (Platzhalter `512`) aus.
-5. Lass **Watchlist target** deaktiviert. Das Backend kann keine Inhalte hinzufügen, und wenn du es aktivierst, wird das Speichern abgelehnt. Mit **Disabled** bleibt der Eintrag in `config.yml`, wird aber nicht geladen.
+3. Lass **Name** leer, außer du willst etwas anderes als `nzb`. Daraus wird der Name des Verzeichnisses für den Account. `usenet` ergibt hier also `__usenet__` im Mount.
+4. Fülle **NNTP host**, **Port**, **TLS** (standardmäßig angehakt, lass es an), **Username**, **Password**, **Connections** (Platzhalter `8`; trag hier das echte Kontingent deines Tarifs ein) und **Cache size MB** (Platzhalter `512`) aus.
+5. Lass **Watchlist target** nicht angehakt. Das Backend kann keine Inhalte hinzufügen, und wenn das Feld angehakt ist, wird das Speichern abgelehnt. **Disabled** behält den Eintrag in `config.yml`, ohne ihn zu laden.
 6. Klicke auf **Save**.
 
-Das Formular wird so geprüft, als wäre die Änderung schon übernommen. Fehler kommen deshalb als Alert zurück und nicht als kaputte Config. Ein **zweiter** `nzb`-Provider wird hier abgelehnt. Die Fehlermeldung verweist dich auf **Further news servers** (oder `nntp.servers`). Dort gehören weitere News-Accounts hin.
+Das Formular wird so geprüft, als wäre die Änderung schon angewendet. Fehler kommen daher als Alert zurück und nicht als kaputte Config. Einen **zweiten** `nzb`-Provider lehnt das Formular ab. Die Fehlermeldung verweist dich auf **Further news servers** (oder `nntp.servers`). Dorthin gehören weitere News-Accounts.
 
-**So fügst du einen weiteren News-Server hinzu**, also einen zweiten Account oder einen Block-Account auf einem anderen Backbone: Klicke bei der `nzb`-Zeile auf **Edit** und dann unter **Further news servers** auf **Add news server**. Jeder Server hat eigene Felder für **Name**, **NNTP host**, **Port**, **TLS**, **Username**, **Password**, **Connections**, **Priority**, **Backbone** und **Backup only**. Mit **Remove server** entfernst du einen Server. **Save** schreibt alle Server nach `nntp.servers`.
+**Um einen weiteren News-Server hinzuzufügen**, also einen zweiten Account oder einen Block-Account bei einem anderen Backbone, klickst du beim `nzb`-Eintrag auf **Edit** und dann unter **Further news servers** auf **Add news server**. Jeder Server hat eigene Felder: **Name**, **NNTP host**, **Port**, **TLS**, **Username**, **Password**, **Connections**, **Priority**, **Backbone** und **Backup only**. **Remove server** entfernt einen Server. **Save** schreibt alle Server nach `nntp.servers`.
 
-**So bearbeitest du einen Eintrag:** Klicke bei seiner Zeile auf **Edit**. Das Formular lädt alles außer den Passwörtern. Das gilt für den ersten Account und für jeden weiteren Server. Die Passwortfelder bleiben leer und bedeuten *das bestehende behalten*. Gib nur dann ein neues Passwort ein, wenn du es ändern willst. Einstellungen, für die das Formular kein Feld hat, bleiben so erhalten, wie sie in `config.yml` stehen.
+**Um einen Provider zu bearbeiten**, klicke auf **Edit** in seiner Zeile. Das Formular lädt alles außer den Passwörtern. Das gilt für das Passwort des ersten Accounts und für das jedes weiteren Servers. Diese Felder bleiben leer und bedeuten *das bestehende behalten*. Tippe nur dann ein neues Passwort ein, wenn du es ändern willst. Einstellungen, für die das Formular kein Feld hat, bleiben so erhalten, wie sie in `config.yml` stehen.
 
-**Delete** fragt nach einer Bestätigung und entfernt danach den Provider-Eintrag aus `config.yml`. Dein `nzbs/`-Verzeichnis bleibt unberührt. Die NZB-Dateien bleiben, wo sie sind, und kommen mit dem Provider wieder. Der letzte aktive Provider kann weder gelöscht noch deaktiviert werden.
+**Delete** fragt nach einer Bestätigung und entfernt dann den Provider-Eintrag aus `config.yml`. Dein `nzbs/`-Verzeichnis bleibt unangetastet. Die NZB-Dateien bleiben, wo sie sind, und kommen mit dem Provider wieder. Der letzte aktivierte Provider kann weder gelöscht noch deaktiviert werden.
 
-Jede Änderung hier wird direkt in `config.yml` geschrieben und zeigt an:
+Jede Änderung hier wird direkt in `config.yml` geschrieben und zeigt Folgendes an:
 
 > Provider changes saved to config.yml — restart zurg to apply
 
 Provider-Änderungen werden **nicht** im laufenden Betrieb übernommen. Starte zurg neu, bevor du erwartest, dass sich etwas ändert.
+
+---
 
 ## 2. Starte zurg und bestätige die Konten {#2-start-zurg-and-confirm-the-accounts}
 
@@ -289,9 +291,11 @@ Umbenannt wird nur die Datei, die eindeutig das Release ist: der größte Eintra
 
 ### Ersetzen und Entfernen {#replacing-and-removing}
 
-- **Das Entfernen** einer NZB aus `nzbs/` entfernt die Version aus der Bibliothek, verwirft ihren gecachten Reader und den Artikel-Cache und vergisst alle reparierten Bytes, die sie gehalten hat.
-- **Das Löschen eines Usenet-Releases im Dashboard löscht die `.nzb`-Datei von der Festplatte.** Sie hat keinen anderen Ort, an dem sie liegen könnte. Das ist nicht dasselbe wie das Löschen eines Torrents aus einem Debrid-Konto, wo die Datei beim Dienst bleibt.
-- **Eine NZB direkt zu überschreiben ist der langsame Weg.** Wenn du eine Datei überschreibst, ändert sich das Verzeichnis nicht, deshalb sieht die oben beschriebene Überwachung das nicht. Bemerkt wird es erst durch die regelmäßige Änderungsprüfung. Diese liest die Änderungszeit der Datei und parst sie neu, und zwar beim ersten `check_for_changes_every_secs`-Durchlauf, der mehr als 15 Sekunden nach dem letzten Verzeichnis-Lesen kommt (bei der Standardeinstellung etwa 30 Sekunden). Wenn du die alte Datei entfernst und die neue hinzufügst, wird das innerhalb von ein bis zwei Sekunden bemerkt. Genau so machen es ohnehin ein Indexer oder der SABnzbd-Endpunkt.
+- **Das Entfernen** einer NZB aus `nzbs/` entfernt das Release aus der Bibliothek, löscht den zwischengespeicherten Reader und den Artikel-Cache und vergisst alle reparierten Bytes, die dafür gespeichert waren.
+- **Das Löschen eines Usenet-Releases im Dashboard löscht die `.nzb`-Datei von der Festplatte.** Sie hat keinen anderen Ort, an dem sie liegen könnte. Das ist nicht dasselbe wie das Löschen eines Torrents von einem Debrid-Konto, bei dem die Datei beim Dienst bleibt.
+- **Eine NZB direkt zu überschreiben ist der langsame Weg.** Wenn man über eine Datei schreibt, ändert sich das Verzeichnis nicht, deshalb sieht die oben beschriebene Überwachung das nicht. Bemerkt wird es erst durch die regelmäßige Änderungsprüfung. Die liest das Änderungsdatum der Datei und parst sie neu, und zwar bei der ersten `check_for_changes_every_secs`-Prüfung, die mehr als 15 Sekunden nach dem letzten Verzeichnislesen kommt (standardmäßig etwa 30 Sekunden). Wenn man die alte Datei entfernt und die neue hinzufügt, wird das innerhalb von ein bis zwei Sekunden bemerkt. Genau so macht es ein Indexer oder der SABnzbd-Endpunkt ohnehin.
+
+---
 
 ## 4. Wo die Releases im Mount landen {#4-where-releases-land-in-the-mount}
 
@@ -432,28 +436,30 @@ Dafür brauchst du einen Linux-Host für den Mount. Docker Desktop unter macOS u
 
 ## 6. Plex darauf verweisen {#6-point-plex-at-it}
 
-1. **Gib zurg deine Plex-Zugangsdaten**, damit es Plex bitten kann, nur die Pfade zu scannen, die sich geändert haben, statt dass du auf einen periodischen Komplett-Scan warten musst. Am einfachsten geht das über den Plex-Auth-Ablauf im Dashboard, der die Werte zurück in `config.yml` schreibt:
+Hier ist nichts Usenet-spezifisch, außer dem letzten Abschnitt, aber die Reihenfolge ist wichtig.
+
+1. **Gib zurg deine Plex-Zugangsdaten**, damit es Plex bitten kann, nur die geänderten Pfade zu scannen, statt dass du auf einen periodischen Vollscan warten musst. Am einfachsten geht das über den Plex-Auth-Ablauf im Dashboard, der die Werte zurück in `config.yml` schreibt:
 
    ```yaml
    plex_server_url: "http://localhost:32400"
    plex_token: YOUR_PLEX_TOKEN
    ```
 
-2. **Füge Bibliotheken hinzu, die auf Unterordner des Mounts zeigen**, niemals auf die Mount-Wurzel:
+2. **Füge Bibliotheken hinzu, die auf Unterverzeichnisse des Mounts zeigen**, niemals auf die Mount-Wurzel:
 
-   - Filme → `/mnt/zurg/movies` (`/Volumes/Zurg/movies` unter macOS, `Z:\movies` unter Windows)
-   - Serien → `/mnt/zurg/shows` (`/Volumes/Zurg/shows` unter macOS, `Z:\shows` unter Windows)
+   - Movies → `/mnt/zurg/movies` (`/Volumes/Zurg/movies` unter macOS, `Z:\movies` unter Windows)
+   - TV Shows → `/mnt/zurg/shows` (`/Volumes/Zurg/shows` unter macOS, `Z:\shows` unter Windows)
 
-   Unter Windows sieht Plex `Z:` nur, wenn es in derselben Anmeldesitzung läuft wie zurg. Das erreichst du mit der Anmelde-Aufgabe von `zurg setup`: siehe [die Sitzungsregeln](../setup/windows.md#keeping-it-running-the-session-rules).
+   Unter Windows sieht Plex `Z:` nur, wenn es in derselben Anmeldesitzung läuft wie zurg. Genau das erreicht die Anmeldeaufgabe von `zurg setup`: siehe [die Sitzungsregeln](../setup/windows.md#keeping-it-running-the-session-rules).
 
-   Dieselbe Veröffentlichung taucht in jedem Verzeichnis auf, dessen Filter sie trifft, und außerdem unter `__all__` und `__nzb__`. Zeigst du Plex auf die Wurzel, scannt es dieselben Dateien mehrfach.
+   Dieselbe Veröffentlichung taucht in jedem Verzeichnis auf, dessen Filter sie trifft, und außerdem unter `__all__` und `__nzb__`. Zeigst du Plex auf die Wurzel, scannt es dieselbe Datei mehrfach.
 
-3. **Stelle zwei Bibliotheksoptionen** unter Edit → Advanced jeder Bibliothek ein:
+3. **Setze zwei Bibliotheksoptionen** unter Edit → Advanced bei jeder Bibliothek:
 
-   - **Deaktiviere "Empty trash automatically after every scan".** Das ist die wichtigste. Wenn der Mount während eines Plex-Scans kurz ausfällt – ein zurg-Neustart, ein rclone-Remount –, schließt Plex, dass alle Dateien gelöscht wurden. Mit aktiviertem automatischem Leeren werden sie sofort und endgültig entfernt; ohne diese Option liegen sie im Papierkorb und kommen zurück, sobald der Mount wieder da ist. Das hat früher schon einmal eine Bibliothek mit 30.000 Einträgen gekostet.
-   - **Deaktiviere "Generate video preview thumbnails".** Jedes Vorschaubild ist ein Sprung über die ganze Datei; bei Usenet bedeutet das ein komplettes Lesen der Veröffentlichung über dein Verbindungskontingent.
+   - **Hake "Empty trash automatically after every scan" ab.** Das ist die wichtigste. Wenn der Mount während eines Plex-Scans kurz ausfällt, etwa durch einen zurg-Neustart oder einen rclone-Remount, schließt Plex daraus, dass alle Dateien gelöscht wurden. Ist das automatische Leeren aktiv, werden sie sofort und endgültig entfernt. Ist es aus, landen sie im Papierkorb und kommen wieder, sobald der Mount zurück ist. Das hat früher schon eine Bibliothek mit 30.000 Einträgen gekostet.
+   - **Hake "Generate video preview thumbnails" ab.** Jedes Vorschaubild ist ein Sprung über die ganze Datei. Bei Usenet bedeutet das ein vollständiges Lesen der Veröffentlichung über dein Verbindungskontingent.
 
-4. **Starte zurg nie während eines Plex-Scans neu.** Prüfe vorher:
+4. **Starte zurg niemals während eines Plex-Scans neu.** Prüfe vorher:
 
    ```bash
    TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d "\"'")
@@ -469,27 +475,29 @@ Dafür brauchst du einen Linux-Host für den Mount. Docker Desktop unter macOS u
    @((Invoke-RestMethod "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN").MediaContainer.Directory | Where-Object refreshing -eq 1).Count
    ```
 
-   Sitzungen mit `size="0"` (`0` unter Windows) und ein sich aktualisierender Zähler von `0` bedeuten, dass es sicher ist. Gibt die Sitzungszeile gar nichts aus, hat Plex den Token abgelehnt oder nicht geantwortet, und die `0` darunter bedeutet nichts: prüfe `plex_token`, bevor du neu startest. (PowerShell zeigt die Ablehnung stattdessen als `401`-Fehler.) (Verwende `grep -o … | wc -l`, nicht `grep -c`: grep beendet sich mit einem Fehlercode, wenn nichts gefunden wird, und das ist der *gute* Fall. Dann bricht es eine `&&`-Kette genau vor dem Neustart ab, den sie absichern soll.)
+   Sitzungen mit `size="0"` (`0` unter Windows) und eine sich aktualisierende Anzahl von `0` bedeuten, dass es sicher ist. Gibt die Sitzungszeile gar nichts aus, hat Plex das Token abgelehnt oder nicht geantwortet, und die `0` darunter bedeutet nichts. Prüfe dann `plex_token`, bevor du neu startest. (PowerShell zeigt die Ablehnung stattdessen als `401`-Fehler an.) (Verwende `grep -o … | wc -l` statt `grep -c`: grep beendet sich mit einem Fehlercode, wenn nichts gefunden wird, was der *gute* Fall ist. Sonst würde eine `&&`-Kette genau vor dem Neustart abbrechen, den sie absichern soll.)
 
-5. **Teilscans.** `on_library_update` erhält jeden geänderten Pfad; `plex_update.sh` im Repo-Wurzelverzeichnis ist das Referenzskript:
+5. **Teilscans.** `on_library_update` bekommt jeden geänderten Pfad übergeben. `plex_update.sh` im Repo-Wurzelverzeichnis ist das Referenzskript:
 
    ```yaml
    on_library_update: sh plex_update.sh "$@"
    ```
 
-   Das Skript braucht `curl`, `xmllint` und `python3`, die im Docker-Image enthalten sind, und die Zeile `zurg_mount` muss auf deinen Mount-Pfad gesetzt sein. Unter Windows läuft der Hook in PowerShell statt in `sh`, daher läuft dieses Skript dort nicht. Jeder geänderte Pfad kommt als ein Element von `$args` an, relativ zum Mount und mit Schrägstrichen (`movies/Big Buck Bunny`). Übergib sie mit `@args` an ein PowerShell-Skript:
+   Das Skript braucht `curl`, `xmllint` und `python3`, die im Docker-Image enthalten sind, und seine Zeile `zurg_mount` muss auf deinen Mount-Pfad zeigen. Unter Windows läuft der Hook in PowerShell statt `sh`, deshalb läuft dieses Skript dort nicht. Jeder geänderte Pfad kommt als ein Element von `$args` an, relativ zum Mount und mit Schrägstrichen (`movies/Big Buck Bunny`). Übergib sie mit `@args` an ein PowerShell-Skript:
 
    ```yaml
    on_library_update: '& C:\zurg\my_update.ps1 @args'
    ```
 
-   zurg bittet Plex bereits, die geänderten Pfade zu scannen, sobald Schritt 1 erledigt und `mount_path` gesetzt ist. Ein Hook brauchst du also nur für alles Übrige.
+   zurg bittet Plex bereits, die geänderten Pfade zu scannen, sobald Schritt 1 erledigt ist und `mount_path` gesetzt ist. Ein Hook brauchst du also nur für alles andere.
 
-**Was Plex bei Usenet-Inhalten nicht bekommt:** nichts, bis zurg sie analysiert hat (siehe Abschnitt 4). Daher kann Plex beim ersten Abspielen eigene Analysen durchführen, wie bei jeder lokalen Datei. Dateigrößen stabilisieren sich kurz nachdem eine Veröffentlichung gescannt wurde: Die erste Auflistung kann eine grobe Schätzung aus der Artikelanzahl zeigen, und die exakte Länge folgt danach. Sie kommt aus dem Recovery-Index, falls vorhanden, sonst aus einem Artikel pro Datei. Bei einem großen mehrteiligen Archiv, dessen Recovery-Index bereits jede exakte Länge angibt, kann ein verifizierter Teil den gemeinsamen Artikel-Abstand festlegen. Jede Schwesterdatei prüft diese Ableitung anhand ihres eigenen Headers, bevor sie das erste Byte ausliefert. Sobald eine Länge feststeht, wird der Bibliothek mitgeteilt, dass sich die Veröffentlichung geändert hat, sodass Mount und Plex beide die echte Länge sehen. zurg bereitet höchstens acht Veröffentlichungen gleichzeitig vor (nie mehr als die Verbindungen des Accounts) bei einem Account mit zwölf oder weniger Verbindungen, und mehr bei einem größeren (zwölf bei 16 Verbindungen, sechzehn ab 20). Wenn die Beschaffung eine Veröffentlichung bei den News-Servern prüft, reiht sich diese Prüfung neben dieser Größenbestimmung und dem Read-ahead ein. Sie nimmt nie die Verbindung weg, die für einen Lesezugriff reserviert ist, auf den ein Player gerade wartet.
+**Was Plex bei Usenet-Inhalten nicht bekommt:** nichts, bis zurg sie analysiert hat (siehe Abschnitt 4). Plex kann deshalb beim ersten Abspielen eigene Analysen durchführen, so wie bei jeder lokalen Datei. Dateigrößen stabilisieren sich kurz nachdem eine Veröffentlichung gescannt wurde. Die erste Auflistung zeigt womöglich eine grobe Schätzung aus der Artikelanzahl, und die exakte Länge folgt danach, aus dem Wiederherstellungsindex, falls vorhanden, und sonst aus einem Artikel pro Datei. Bei einem großen mehrteiligen Archiv, dessen Wiederherstellungsindex bereits jede exakte Länge angibt, kann ein verifiziertes Teil den gemeinsamen Artikelabstand festlegen. Jedes Geschwisterteil prüft diese Ableitung anhand seines eigenen Headers, bevor es sein erstes Byte ausliefert. Sobald eine Länge feststeht, wird der Bibliothek mitgeteilt, dass sich die Veröffentlichung geändert hat, sodass Mount und Plex beide die echte Länge sehen. zurg ermittelt die Größe von bis zu acht Veröffentlichungen gleichzeitig, nie mehr als die Verbindungen des Kontos. Bei einem Konto mit zwölf Verbindungen oder weniger sind es acht, bei einem größeren Konto mehr (zwölf bei 16 Verbindungen, sechzehn ab 20). Wenn die Beschaffung eine Veröffentlichung bei den News-Servern prüft, reiht sich diese Prüfung neben dieser Größenermittlung und dem Vorauslesen ein. Sie nimmt niemals die Verbindung, die für einen Lesevorgang reserviert ist, auf den ein Player gerade wartet.
 
 ### Jellyfin / Emby / Infuse
 
 Jellyfin und Emby nehmen `jellyfin_server_url` / `jellyfin_token` bzw. `emby_server_url` / `emby_token` entgegen und bekommen dieselben Scan-Benachrichtigungen; siehe [jellyfin.md](jellyfin.md). Infuse kann direkt auf `http://<host>:9999/dav/` zeigen und rclone komplett überspringen.
+
+---
 
 ## 7. Wenn ein Artikel fehlt {#7-when-an-article-is-missing}
 

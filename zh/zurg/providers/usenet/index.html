@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -483,9 +483,10 @@ ls /zurg_mnt/zurg/__all__/</code></pre>
 <p>只有一个账号时，它自己的文件夹会从挂载的根目录列表中省略，所以挂载点会在 <code translate="no" v-pre>__all__</code> 下显示同样的文件。</p>
 <p>这里的探测会使用现有连接池中最多一个连接来向新闻服务器进行身份验证。没有可以查询的账号 API。</p>
 <h2 id="when-it-goes-wrong">出错时怎么办</h2>
-<p><strong>读取时出现撕裂，zurg 一次只能处理一篇文章。</strong> <code translate="no" v-pre>pipeline_depth</code> 设得比服务器能承受的值高。zurg 会自己把它调低并发出警告。如果服务器无法同时处理多个命令，请显式设为 <code translate="no" v-pre>1</code>。</p>
-<p><strong>高延迟链路上吞吐量很差。</strong> 不要设置 <code translate="no" v-pre>socket_receive_buffer_kb</code>。固定的缓冲区会让内核停止调优它。在 Linux 上，这会把接收窗口卡在 64 KiB 左右，账户的大部分吞吐量就白白损失了。</p>
-<p>其他问题都在 <a href="../../guides/usenet/#troubleshooting">使用 zurg 的 Usenet</a> 的故障排除表格里有对应条目。连接被拒绝、串流缓慢、供应商从未被请求，以及在 Dashboard 中编辑后 <code translate="no" v-pre>nntp.servers</code> 被删掉，这些都能在那里找到。</p>
+<p>两个症状其实与provider条目本身有关，而不是与库有关。</p>
+<p><strong>读取时断断续续，zurg 只能一次处理一篇文章。</strong> <code translate="no" v-pre>pipeline_depth</code> 设得比服务器能承受的高。zurg 会自己把它调小，并给出警告。如果服务器无法同时处理多个命令，请显式将其设为 <code translate="no" v-pre>1</code>。</p>
+<p><strong>在高延迟链路上吞吐量很差。</strong> 不要设置 <code translate="no" v-pre>socket_receive_buffer_kb</code>。固定缓冲区会让内核停止调优它。在 Linux 上，这会把接收窗口卡在约 64 KiB 左右，从而让账号的大部分吞吐量白白损失。</p>
+<p>其他所有问题都在 <a href="../../guides/usenet/#troubleshooting">使用 zurg 访问 Usenet</a> 的故障排除表中有对应条目。连接被拒绝、流媒体播放缓慢、provider 从未被请求，以及在 Dashboard 中编辑后 <code translate="no" v-pre>nntp.servers</code> 丢失，这些都能在那里找到。</p>
 
                 
                 <!-- Required only on API pages -->

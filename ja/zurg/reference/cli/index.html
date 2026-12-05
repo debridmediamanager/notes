@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -769,50 +769,49 @@ zurg [command]</code></pre>
 <p>ディレクトリに設定ファイルがすでにあれば、そのまま残します。このファイルには、ライブラリ全体が依存するトークンが入っているからです。上書きしたい場合は <code translate="no" v-pre>--force-config</code> を付けて実行してください。</p>
 <h2 id="measuring">計測</h2>
 <h3 id="zurg-benchmark-my-setup">zurg benchmark-my-setup</h3>
-<p>プレーヤーと同じように実際のバイトを読み込み、1つの数値ではなくばらつきを報告します。</p>
-<p>3つのフェーズで実行されます。まずは各アカウントを単独で測定します。これがサービスの公称値と比べる基準になる数値です。次に全アカウントを同時に測定します。それぞれ単独では70 MiB/s、同時では25 MiB/sだったアカウントは、飽和した1本の回線を共有しています。最後にrcloneマウント経由で読み込みます。1つ目のフェーズとの差が、FUSEとVFSによるオーバーヘッドです。</p>
-<p>サンプルはランダムなオフセットから読み込みます。下位のレイヤーはすべてキャッシュするため、同じオフセットを読み直すと、リンクではなくキャッシュを測ってしまうからです。</p>
-<p>何も追加・削除はしません。ただし帯域は消費します。各アカウントは、サンプルサイズ×反復回数を2回読み込みます。マウントのフェーズはそれに加わります。</p>
-<retype-table copy-text="| フラグ | 説明 |
+<p>実際のバイト列を、プレイヤーが読むのと同じように読み取り、単一の数値ではなくばらつきを報告します。処理は3つのフェーズで進みます。まずアカウントを1つずつ個別に測定します。これがサービスの提示する数値と比べるべき値です。次にすべてのアカウントを同時に動かします。単独では70 MiB/sずつ出せるアカウントでも、同時には合計25 MiB/sしか出ないなら、それは1本の飽和した回線を分け合っているためです。最後にrclone mountを通して読み取ります。1つ目のフェーズとの差が、FUSEとVFSによるオーバーヘッドです。</p>
+<p>サンプルはランダムなオフセットから読み込まれます。下位の各層はキャッシュするため、同じオフセットを何度も読むとリンクではなくキャッシュを測ることになってしまいます。</p>
+<p>追加も削除もしません。ただし、あなたの帯域幅は使います。各アカウントは、サンプルサイズ×反復回数の分を2回読みます。マウントのフェーズはこれに加わります。</p>
+<retype-table copy-text="| フラグ | 内容 |
 |---|---|
-| `-n`, `--iterations` | アカウントごと、フェーズごとのサンプル数。デフォルトは 3 です。 |
-| `--sample-mb` | サンプルごとに読み込む MiB 数。デフォルトは 128 です。持続的なマウント測定値を得るために rclone の read-chunk ramp を超えたい場合は 1024 を指定します。 |
-| `--provider` | 指定した名前のアカウントだけをベンチマークします。繰り返し指定できます。 |
-| `--skip-concurrent` | 全アカウントのフェーズをスキップします。 |
-| `--skip-mount` | マウントのフェーズをスキップします。 |
-| `--json` | レポートを JSON 形式で出力します。 |">
+| `-n`, `--iterations` | フェーズごと、アカウントごとのサンプル数です。既定値は 3 です。 |
+| `--sample-mb` | サンプル1回で読み取る MiB 数です。既定値は 128 です。持続的なマウントの数値を得るために rclone の read-chunk ramp を越えたい場合は、1024 を使ってください。 |
+| `--provider` | 名前を指定したアカウントだけを測定します。複数指定可能です。 |
+| `--skip-concurrent` | すべてのアカウントを同時に動かすフェーズを飛ばします。 |
+| `--skip-mount` | マウントのフェーズを飛ばします。 |
+| `--json` | レポートを JSON で出力します。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>フラグ</th>
-<th>説明</th>
+<th>内容</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>-n</code>, <code translate="no" v-pre>--iterations</code></td>
-<td>アカウントごと、フェーズごとのサンプル数。デフォルトは 3 です。</td>
+<td>フェーズごと、アカウントごとのサンプル数です。既定値は 3 です。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--sample-mb</code></td>
-<td>サンプルごとに読み込む MiB 数。デフォルトは 128 です。持続的なマウント測定値を得るために rclone の read-chunk ramp を超えたい場合は 1024 を指定します。</td>
+<td>サンプル1回で読み取る MiB 数です。既定値は 128 です。持続的なマウントの数値を得るために rclone の read-chunk ramp を越えたい場合は、1024 を使ってください。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--provider</code></td>
-<td>指定した名前のアカウントだけをベンチマークします。繰り返し指定できます。</td>
+<td>名前を指定したアカウントだけを測定します。複数指定可能です。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--skip-concurrent</code></td>
-<td>全アカウントのフェーズをスキップします。</td>
+<td>すべてのアカウントを同時に動かすフェーズを飛ばします。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--skip-mount</code></td>
-<td>マウントのフェーズをスキップします。</td>
+<td>マウントのフェーズを飛ばします。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--json</code></td>
-<td>レポートを JSON 形式で出力します。</td>
+<td>レポートを JSON で出力します。</td>
 </tr>
 </tbody>
 </table>

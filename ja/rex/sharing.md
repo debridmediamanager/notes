@@ -83,17 +83,15 @@ Plexサーバーで視聴した内容と評価を、共有している全員が�
 
 ## 同時に何人まで {#how-many-at-once}
 
-rex 自体には、同時に視聴できる人数の上限はありません。上限を決めるのは、アップロード速度、お使いのマシン、そしてソースです。
+rexには、同時に視聴できる人数の上限は設定されていません。上限は、お使いの上り回線の速度、rexを動かすマシン、ソースによって決まります。変換はそれぞれrexのマシン上でFFmpegを実行します。同時に何本まで処理できるかは、お使いのマシンの性能次第です。2本同時の動作はまだ検証していません。映像をそのまま流し、音声だけを変換する場合はほとんど負荷がかかりません。
 
-変換のたびに rex のマシン上で FFmpeg が動きます。同時に何本まで処理できるかはマシン次第で、2本同時の場合はまだ測定していません。映像をコピーするだけの場合（音声だけ変換）は、ほとんど負荷がかかりません。
-
-上限を設定するには、オーナーとしてサインインし、サーバーの設定を開いてください：
+上限を設定するには、オーナーとしてサインインし、サーバーの設定を開きます。
 
 | Setting | Where | Default |
 |---|---|---|
-| **Remote streams allowed per user** | Network、詳細設定の中 | 0、上限なし。自宅以外からのストリームのみカウント |
-| **Maximum simultaneous CPU transcodes** | Transcoder | 0、上限なし。すべての映像変換をカウント（グラフィックチップでの変換も含む）。映像のコピーは一切カウントされません |
+| **Remote streams allowed per user** | Network, under the advanced settings | 0, no limit. Counts streams away from home only |
+| **Maximum simultaneous CPU transcodes** | Transcoder | 0, no limit. Counts every video conversion, on the graphics chip too. A copied video is never counted |
 
-上限を超えた再生は rex が拒否します。
+上限を超える再生は、rexが拒否します。
 
-![rex サーバーの Network と Transcoder の設定画面。Remote streams allowed per user と変換の上限が枠で囲まれている](../assets/rex/33-plex-server-limits.webp)
+![The rex server's Network and Transcoder settings with Remote streams allowed per user and the conversion limits outlined](../assets/rex/33-plex-server-limits.webp)

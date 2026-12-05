@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062259326" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769064231" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -609,15 +609,16 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <li><strong>Sans clé de sponsor DMM, rien n&#x27;est classé.</strong> Retirer la clé, ou désactiver <code translate="no" v-pre>__magic__</code>, laisse ce qui a été classé à son emplacement actuel.</li>
 </ul>
 <h2 id="a-move-survives-repair-rename-and-re-listing">Un déplacement survit à la réparation, au renommage et à la nouvelle liste</h2>
-<p>zurg répare une release cassée en la rajoutant au compte. L&#x27;id du torrent change, la clé d&#x27;accès change, les ids des fichiers changent. Une table indexée sur l&#x27;un de ces éléments perdrait donc chaque placement la première fois qu&#x27;un lien pourrit. Les lignes sont donc indexées sur le <strong>hash de contenu</strong> de la release et le <strong>chemin du fichier à l&#x27;intérieur de la release</strong>, deux éléments que la réparation ne modifie pas.</p>
+<p>C&#x27;est la partie la plus importante, car une erreur ici viderait discrètement une bibliothèque organisée.</p>
+<p>zurg répare une release cassée en la rajoutant au compte. L&#x27;identifiant du torrent change, la clé d&#x27;accès change, les identifiants des fichiers changent aussi. Une table indexée sur l&#x27;un de ces éléments perdrait donc tous les emplacements dès la première fois qu&#x27;un lien pourrit. Les lignes sont plutôt indexées sur le <strong>hash de contenu</strong> de la release et sur le <strong>chemin du fichier à l&#x27;intérieur de la release</strong>. Aucun des deux ne change lors d&#x27;une réparation.</p>
 <p>Les conséquences, toutes voulues :</p>
 <ul>
-<li><strong>Une réparation conserve votre organisation.</strong> La release revient avec un nouvel id, et les fichiers restent là où vous les avez placés.</li>
-<li><strong>Renommer une release ne déplace rien.</strong> Un renommage, et le suffixe que zurg ajoute quand deux releases différentes auraient le même nom de dossier, modifient tous deux le nom du dossier par défaut de la release. Les placements ne sont pas affectés.</li>
-<li><strong>Un fichier disparu n&#x27;est pas oublié.</strong> Si une réparation modifie l&#x27;ensemble des fichiers (la cause habituelle est Real-Debrid qui reconditionne une release en rar), une ligne dont le fichier n&#x27;existe plus est <em>conservée mais non listée</em>. Si le fichier revient, sa position revient aussi. Les lignes dans cet état apparaissent sur le tableau de bord sous le nom <strong>dangling</strong>, où vous pouvez les supprimer.</li>
-<li><strong>Supprimer une release puis la rajouter conserve aussi votre organisation.</strong> La réinsertion DMM, ou une suppression suivie d&#x27;un nouvel ajout de la même release, retrouve le même hash. Les fichiers retournent là où vous les aviez placés, et un dossier que vous avez supprimé, comme le dossier de tâche qu&#x27;un *arr supprime après un import, reste caché. Pour remettre la release dans <code translate="no" v-pre>__magic__/__all__</code>, recherchez-la sur la page <code translate="no" v-pre>__magic__</code> du tableau de bord et appuyez sur <strong>Unhide</strong> sur son entrée tombstone.</li>
+<li><strong>Une réparation garde votre organisation.</strong> La release revient avec un nouvel identifiant et les fichiers sont toujours là où vous les avez placés.</li>
+<li><strong>Renommer une release ne déplace rien.</strong> Un renommage, et le suffixe que zurg ajoute quand deux releases différentes auraient le même nom de dossier, changent tous deux le nom du dossier par défaut d&#x27;une release. Les emplacements ne sont pas touchés.</li>
+<li><strong>Un fichier disparu n&#x27;est pas oublié.</strong> Si une réparation modifie la liste des fichiers (Real-Debrid qui re-packe une release rar, c&#x27;est la cause habituelle), une ligne dont le fichier n&#x27;existe plus est <em>conservée mais non listée</em>. Si le fichier revient, sa position revient avec lui. Les lignes dans cet état apparaissent sur le tableau de bord avec le statut <strong>dangling</strong>, où vous pouvez les supprimer.</li>
+<li><strong>Supprimer une release puis la rajouter garde aussi votre organisation.</strong> La réinsertion de DMM, ou une suppression suivie d&#x27;un nouvel ajout de la même release, retrouve le même hash. Les fichiers retournent là où vous les aviez placés, et un dossier que vous avez supprimé, comme le dossier de tâche qu&#x27;un *arr retire après un import, reste masqué. Pour que la release soit de nouveau dans <code translate="no" v-pre>__magic__/__all__</code>, cherchez-la sur la page <code translate="no" v-pre>__magic__</code> du tableau de bord et appuyez sur <strong>Unhide</strong> sur son tombstone de release.</li>
 </ul>
-<p>Un backend demande plus qu&#x27;une simple correspondance exacte du chemin. Les noms de fichiers d&#x27;un post Usenet sont <em>résolus</em> plutôt que fournis : ils sont recalculés à chaque chargement et jamais stockés. Donc un post lu d&#x27;abord alors que le serveur de news était injoignable garde ses noms obfusqués jusqu&#x27;à ce qu&#x27;un chargement ultérieur récupère les vrais noms. Pour ces cas, une ligne se rabat d&#x27;abord sur l&#x27;index du fichier dans le NZB, puis sur le nom de base plus la taille, lorsqu&#x27;exactement un fichier correspond.</p>
+<p>Un backend demande plus qu&#x27;une simple correspondance exacte de chemin. Les noms de fichiers d&#x27;un post Usenet sont <em>résolus</em> plutôt que fournis : ils sont recalculés à chaque chargement et jamais stockés. Un post lu pour la première fois alors que le serveur de news était injoignable garde donc ses noms obfusqués jusqu&#x27;à ce qu&#x27;un chargement ultérieur récupère les vrais noms. Pour ces cas, une ligne se rabat sur l&#x27;index du fichier dans le NZB, puis sur le nom de base plus la taille, lorsqu&#x27;un seul fichier correspond.</p>
 <h2 id="deleting-hides-it-does-not-destroy">Supprimer masque, ça ne détruit pas</h2>
 <p><code translate="no" v-pre>rm</code> sous <code translate="no" v-pre>__magic__</code> écrit une <strong>pierre tombale</strong> : l&#x27;entrée disparaît de <code translate="no" v-pre>__magic__</code>, mais reste exactement à sa place dans <code translate="no" v-pre>__all__</code>, dans chaque dossier de filtre et sur le compte debrid. Rien n&#x27;est supprimé.</p>
 <p>Ce n&#x27;est pas de la frilosité, c&#x27;est ce qui rend un *arr sûr à brancher. Lors d&#x27;une amélioration de qualité, un *arr supprime l&#x27;ancien fichier, et à l&#x27;import il supprime tout le dossier de la tâche. Si ces suppressions retiraient du contenu, une amélioration détruirait la release. Et si une suppression ne retirait que la <em>ligne</em>, le fichier réapparaîtrait à son emplacement par défaut, juste dans le dossier où le *arr importe.</p>

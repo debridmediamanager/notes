@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -903,7 +903,6 @@ Start-ScheduledTask rex</code></pre>
 <p>rex-direct ist DMMs Antwort auf plex.direct und ist standardmäßig eingeschaltet. Leite auf deinem Router Port 32400 (TCP) an die rex-Maschine weiter. Mehr ist nicht nötig, du musst nichts neu starten.</p>
 <p>Sobald rex verknüpft ist, bekommt es zwei Namen von DMM: <code translate="no" v-pre>&lt;hash&gt;.rex-direct.debridmediamanager.com</code>, das auf die öffentliche IP deines Zuhauses zeigt, und <code translate="no" v-pre>lan.&lt;hash&gt;.rex-direct.debridmediamanager.com</code>, das auf die LAN-IP von rex zeigt, dazu ein Zertifikat für beide. Das erste Zertifikat braucht ein paar Minuten. rex schreibt ins Log, dass es ausgestellt wird, und zeigt dann jeden Namen in einer <code translate="no" v-pre>rex-direct:</code>-Zeile. Eine neue Heim-IP und Zertifikatserneuerungen werden automatisch übernommen. Ein Plex-Konto kann bis zu zehn rex-direct-Namen haben. Zu Hause können Plex-Apps, auch app.plex.tv, den <code translate="no" v-pre>lan.</code>-Namen nutzen. Der geht direkt über dein Netzwerk zu rex, daher wird die Portweiterleitung nur unterwegs gebraucht. Erlaube in app.plex.tv den Zugriff auf Geräte im lokalen Netzwerk, wenn Chrome danach fragt. Sonst weicht es auf den öffentlichen Namen aus, und der braucht die Portweiterleitung. <doc-anchor-trigger to="#what-you-should-see">Was du sehen solltest</doc-anchor-trigger> prüft beide Namen.</p>
 <p>Wenn dein Router einen anderen externen Port an rex weiterleitet, füge den Schlüssel <code translate="no" v-pre>REX_DIRECT_PORT=&lt;that port&gt;</code> hinzu, wie in <doc-anchor-trigger to="#step-2-install-rex">Schritt 2</doc-anchor-trigger> für dein System gezeigt, und starte rex neu. Die Portweiterleitung öffnet nicht die API, an die zurg Daten schickt. Siehe <doc-anchor-trigger to="#keep-the-port-private">Halte den Port privat</doc-anchor-trigger>.</p>
-<p>(Eine frühere Übersetzung wurde abgelehnt: Code-Spans unterscheiden sich. Behalte die Struktur exakt bei.)</p>
 <h3 id="rex-direct-over-ipv6">rex-direct über IPv6</h3>
 <p>Für eine Verbindung ohne öffentliche IPv4-Adresse (CGNAT oder DS-Lite), die aber IPv6 hat. Sobald DMM sich über die IPv6-Adresse mit rex verbunden und dort denselben Server gefunden hat, trägt es diese Adresse auch für den Namen rex-direct von rex ein. Du brauchst rex Nightly 2026.11.08 oder neuer und in Docker das Host-Netzwerk.</p>
 <p>Bei IPv6 gibt es keine Portweiterleitung und auch kein Port-Mapping: rex muss innen und außen auf demselben Port laufen, also lass <code translate="no" v-pre>REX_DIRECT_PORT</code> ungesetzt. Erlaube in der Firewall deines Routers eingehende TCP-Verbindungen auf Port 32400 zu dem Rechner, auf dem rex läuft, über IPv6. rex meldet seine IPv6-Adresse eine Minute nach dem Start (oder nachdem es beansprucht wurde) und danach alle 6 Stunden. Füge die Regel also vor dem Start von rex hinzu, oder starte rex neu, nachdem du sie hinzugefügt hast. Etwa eine Minute später zeigt das Log beide Adressen:</p>
@@ -1160,8 +1159,7 @@ docker compose up -d</code></pre>
 <h3 id="which-rex-do-i-run">Welches rex brauche ich?</h3>
 <p>rex hat keinen Versionsbefehl. Das Datum des Nightly steht im Namen des Downloads (<code translate="no" v-pre>2026.10.30.0040-nightly</code>), und die Programmdatei trägt dasselbe Datum: <code translate="no" v-pre>ls -l ~/rex/rex</code> (unter Windows <code translate="no" v-pre>(Get-Item $HOME\rex\rex.exe).LastWriteTime</code>). Die Plex-Version, die deine Apps anzeigen, ist nicht die von rex: rex meldet absichtlich die aktuelle Plex Media Server-Version, damit die Apps es als aktuell behandeln, und <strong>Check for Updates</strong> sagt immer, dass alles aktuell ist.</p>
 <h3 id="start-over">Von vorne anfangen</h3>
-<p>Um die Bibliothek wieder aus zurg zu füllen und dabei den Claim und die Freigaben zu behalten, entfern zurg als Quelle (<code translate="no" v-pre>curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg</code>, danach ein <code translate="no" v-pre>DELETE</code> auf den <code translate="no" v-pre>confirm</code>-Pfad, den er zurückgibt, innerhalb von fünf Minuten) und starte zurg neu. Dabei geht der Wiedergabeverlauf der Inhalte verloren, die zurg geschickt hat.</p>
-<p>Um ganz von vorne anzufangen, stopp rex, lösch <code translate="no" v-pre>rex.db</code>, <code translate="no" v-pre>rex.db-wal</code>, <code translate="no" v-pre>rex.db-shm</code>, <code translate="no" v-pre>claim_state.json</code> und <code translate="no" v-pre>rex-direct.json</code>, starte rex, entfern den alten Server wie unten beschrieben aus dem frischen Konto, mach <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">Schritt 3</doc-anchor-trigger> und starte zurg neu.</p>
+<p>Um die Bibliothek aus zurg wieder zu füllen und dabei den Claim und die Shares zu behalten, entferne zurg als Quelle (<code translate="no" v-pre>curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg</code>, danach ein <code translate="no" v-pre>DELETE</code> auf den <code translate="no" v-pre>confirm</code>-Pfad, den die Antwort liefert, innerhalb von fünf Minuten) und starte zurg neu. Dabei geht der Wiedergabeverlauf der Inhalte verloren, die zurg gesendet hat. Um ganz von vorne zu beginnen, stoppe rex, lösche <code translate="no" v-pre>rex.db</code>, <code translate="no" v-pre>rex.db-wal</code>, <code translate="no" v-pre>rex.db-shm</code>, <code translate="no" v-pre>claim_state.json</code> und <code translate="no" v-pre>rex-direct.json</code>, starte rex, entferne den alten Server wie unten beschrieben aus dem neuen Account, mache <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">Schritt 3</doc-anchor-trigger> und starte zurg neu.</p>
 <h3 id="remove-rex">rex entfernen</h3>
 <p>rex endgültig stoppen:</p>
 <doc-tabs>

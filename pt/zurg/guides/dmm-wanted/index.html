@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -465,6 +465,7 @@ e clique em <strong>Follow</strong>. Todo filme e série dela entra como desejad
 </li>
 </ul>
 <h2 id="moving-from-radarr-or-sonarr">Migrando do Radarr ou Sonarr</h2>
+<p>Traga tudo o que ainda está procurando:</p>
 <ol>
 <li>
 <p>No Radarr ou Sonarr, abra <strong>System → Backup</strong>, clique em <strong>Backup Now</strong> e baixe o
@@ -475,38 +476,24 @@ zip. Os backups agendados na pasta <code translate="no" v-pre>Backups</code> tam
 Sonarr backup</strong> e escolha o zip. Depois faça o mesmo com o backup do outro app.</p>
 </li>
 </ol>
-<p>O que é importado:</p>
+<p>O que vem junto:</p>
 <ul>
-<li>
-<p>Do Radarr, todo filme monitorado sem arquivo que já atingiu sua disponibilidade mínima.
-Filmes sem id do IMDb ficam de fora; a página mostra quantos são.</p>
-</li>
-<li>
-<p>Do Sonarr, toda série monitorada com episódios já exibidos que estão faltando, só com essas temporadas.</p>
-</li>
-<li>
-<p>Títulos que já estão na sua lista continuam como estão.</p>
-</li>
+<li>Do Radarr, todo filme monitorado sem arquivo que já tenha atingido sua disponibilidade mínima. Filmes sem id do IMDb ficam de fora; a página mostra quantos são.</li>
+<li>Do Sonarr, todo show monitorado com episódios já exibidos faltando, só com essas temporadas.</li>
+<li>Títulos que já estão na sua lista continuam como estão.</li>
 </ul>
-<p>Só o banco de dados dentro do zip é enviado. O resto do backup, incluindo a API key do app,
-fica no seu computador.</p>
-<p>Duas coisas não são importadas:</p>
+<p>Só o banco de dados dentro do zip é enviado. O resto do backup, incluindo a API key do app, fica no seu computador.</p>
+<p>Duas coisas não vêm junto:</p>
 <ul>
 <li>
-<p><strong>Perfis de qualidade.</strong> O zurg escolhe os releases pelas suas próprias
-<a href="../acquisition/#configuration">configurações de aquisição</a>. O Radarr normalmente recusa cópias de câmera e
-telesync; para bloqueá-las, adicione-as em
-<a href="../acquisition/#excluding-releases-by-name"><code translate="no" v-pre>exclude_words</code></a>:</p>
+<p><strong>Perfis de qualidade.</strong> O zurg escolhe os releases pelas suas próprias <a href="../acquisition/#configuration">configurações de aquisição</a>. O Radarr geralmente recusa cópias de câmera e telesync; para impedi-las, adicione-as em <a href="../acquisition/#excluding-releases-by-name"><code translate="no" v-pre>exclude_words</code></a>:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">acquisition:
   exclude_words: [CAM, CAMRip, HDCAM, TS, HDTS, TELESYNC, TC, HDTC, TELECINE]</code></pre>
 </doc-codeblock></div>
 </li>
 <li>
-<p><strong>Números de temporada do Sonarr, quando forem diferentes.</strong> Sua lista numera as temporadas como o TMDB faz.
-O Sonarr segue o TheTVDB, que divide alguns animes de longa duração em mais temporadas, então uma
-temporada do Sonarr que o TMDB não tem não é buscada. Confira essas séries na página delas no DMM
-e clique em <strong>Want</strong> nas temporadas que estiverem faltando.</p>
+<p><strong>Números de temporada do Sonarr, quando são diferentes.</strong> Sua lista numera as temporadas como o TMDB. O Sonarr segue o TheTVDB, que divide alguns animes de longa duração em mais temporadas, então uma temporada do Sonarr que o TMDB não tem não é buscada. Confira esses shows na página deles no DMM e clique em <strong>Want</strong> nas temporadas que estiverem faltando.</p>
 </li>
 </ul>
 <h2 id="what-zurg-fetches">O que o zurg busca</h2>

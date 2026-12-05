@@ -366,8 +366,10 @@ foreach (var downloadClientItem in GetQueue().Concat(GetHistory()))
 
 - `mode=retry&value={id}` (`SabnzbdProxy.cs:148-160`, réponse `{status, nzo_id}` →
   `Responses/SabnzbdRetryResponse.cs`). `ISabnzbdProxy.RetryDownload` n'a **aucun appelant** dans aucun des deux dépôts.
-- `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, c'est-à-dire `mode=get_cats`) est **totalement non référencé** dans les deux dépôts.
-- `Sabnzbd.ValidatePath` (`Sabnzbd.cs:576-592`) est privée et n'est jamais appelée (code mort).
+- `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, c'est-à-dire `mode=get_cats`) est **entièrement non référencé** dans les deux dépôts.
+- `Sabnzbd.ValidatePath` (`Sabnzbd.cs:576-592`) est privé et n'est jamais appelé (code mort).
+
+---
 
 ## 2. `SabnzbdDownloadStatus` et `SabnzbdPriority` — membres exacts, gestion des valeurs inconnues et null {#2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling}
 
@@ -1062,7 +1064,7 @@ Pour chaque `folder` dans `client.GetStatus().OutputRootFolders` :
    - sinon → …`GenericPermissions`, `#permissions-error`
 
 **Pour un client local (`IsLocalhost` vrai, pas Docker), cela se réduit à exactement deux exigences :**
-le dossier racine de sortie signalé doit être un chemin absolu *pour le système d'exploitation sur lequel tourne Sonarr/Radarr*, et il doit **exister sur l'hôte de Sonarr/Radarr** en tant que dossier. `/mnt/zurg/__magic__/__all__` doit être visible par le processus *arr, pas seulement par l'émulateur. Il n'y a aucune vérification d'écriture ici.**
+le dossier racine de sortie signalé doit être un chemin absolu *pour le système d'exploitation sur lequel tourne Sonarr/Radarr*, et il doit **exister sur l'hôte de Sonarr/Radarr** en tant que dossier. `/mnt/zurg/__magic__/__all__` doit être visible par le processus *arr, pas seulement par l'émulateur. **Il n'y a aucune vérification d'écriture ici.**
 
 La surcharge pilotée par événements (`:178-368`) se déclenche sur `EpisodeImportFailedEvent` (Radarr : `MovieImportFailedEvent`) et, point important, rappelle `client.GetItems()` pour chercher le `OutputPath` du téléchargement en échec (`:232`).
 
@@ -1072,45 +1074,45 @@ Aucun health check n'exige que le dossier de sortie soit *accessible en écritur
 
 ## 7. Sonarr vs Radarr — le diff complet {#7-sonarr-vs-radarr--the-complete-diff}
 
+Chaque fichier récupéré a été comparé avec diff. Résultats :
+
 **Identiques octet par octet, à part un BOM UTF-8 sur les copies Sonarr** (les numéros de ligne correspondent donc exactement) :
 
-`SabnzbdCategory.cs` (pas de BOM des deux côtés, donc vraiment identique), `SabnzbdDownloadStatus.cs`,
+`SabnzbdCategory.cs` (sans BOM des deux côtés, vraiment identiques), `SabnzbdDownloadStatus.cs`,
 `SabnzbdPriority.cs`, `SabnzbdFullStatus.cs`, `SabnzbdJsonError.cs`, `SabnzbdQueue.cs`,
 `SabnzbdQueueItem.cs`, `SabnzbdHistory.cs`, `SabnzbdHistoryItem.cs`,
 `JsonConverters/*.cs` (les trois), `Responses/*.cs` (les six),
 `src/NzbDrone.Common/Disk/DiskTransferService.cs`, `src/NzbDrone.Core/Download/DownloadEventHub.cs`.
 
-**Ne diffèrent que par le renommage `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie` (aucun changement du nombre de lignes, mêmes numéros de ligne) :**
+**Diffère uniquement par le renommage `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie` (aucun changement du nombre de lignes, mêmes numéros de ligne) :**
 
-- `Sabnzbd.cs` — `:40-52` (`AddFromNzbFile` ; le test de récence de Radarr est
-  `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie` contre `remoteEpisode.IsRecentEpisode()` de Sonarr), `:190`, `:251`, `:265/269/273`, `:458`, et chaque nom de champ `NzbDroneValidationFailure` dans `TestCategory` (`"TvCategory"` → `"MovieCategory"`).
+- `Sabnzbd.cs` — `:40-52` (`AddFromNzbFile`; le test de récence de Radarr est
+  `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie` contre `remoteEpisode.IsRecentEpisode()` de Sonarr),
+  `:190`, `:251`, `:265/269/273`, `:458`, et chaque nom de champ `NzbDroneValidationFailure` dans
+  `TestCategory` (`"TvCategory"` → `"MovieCategory"`).
 - `SabnzbdProxy.cs` — `:50`, `:122-124`, `:138-140`.
-- `SabnzbdSettings.cs` — valeurs par défaut `TvCategory = "tv"` contre `MovieCategory = "movies"` ;
+- `SabnzbdSettings.cs` — valeurs par défaut `TvCategory = "tv"` contre `MovieCategory = "movies"`;
   `RecentTvPriority`/`OlderTvPriority` contre `RecentMoviePriority`/`OlderMoviePriority`
-  (les deux ont pour valeur par défaut `(int)SabnzbdPriority.Default`). Le validateur est par ailleurs identique : `Host` valide,
-  `Port` de 1 à 65535, `ApiKey` requis quand le nom d'utilisateur est vide, `Username`/`Password` requis quand ApiKey
+  (les deux valent par défaut `(int)SabnzbdPriority.Default`). Le validateur est par ailleurs identique : `Host` valide,
+  `Port` de 1 à 65535, `ApiKey` obligatoire quand le nom d'utilisateur est vide, `Username`/`Password` obligatoires quand ApiKey
   est vide, catégorie `NotEmpty` **en tant qu'avertissement**.
 - `UsenetClientBase.cs` — Radarr définit en plus `request.AllowAutoRedirect = true` (`:51`) et
-  traite le code HTTP `410 Gone` comme un `404` (`:63`) lorsqu'il récupère le NZB auprès de l'indexeur. **Cela concerne l'indexeur, pas SAB.**
-- `DownloadClientBase.cs` — uniquement les mots "Sonarr"/"Radarr" écrits en dur dans le texte de détail de `TestFolder`.
+  traite le code HTTP `410 Gone` comme un `404` (`:63`) lorsqu'il récupère le NZB auprès de l'indexeur. **Ceci concerne l'indexeur, pas SAB.**
+- `DownloadClientBase.cs` — uniquement le texte littéral "Sonarr"/"Radarr" dans le texte de détail de `TestFolder`.
 - `RemotePathMappingCheck.cs` — noms des clés de localisation (`RemotePathMapping*HealthCheckMessage` contre `RemotePathMappingCheck*`), `EpisodeImportFailedEvent`
-  contre `MovieImportFailedEvent`, plus le `[CheckOn(ProviderAddedEvent<IDownloadClient>)]` supplémentaire de Radarr. **Les prédicats sont identiques.**
+  contre `MovieImportFailedEvent`, ainsi que le `[CheckOn(ProviderAddedEvent<IDownloadClient>)]` supplémentaire de Radarr. **Les prédicats sont identiques.**
 - `DiskProviderBase.cs` — le fichier de test `FolderWritable` `sonarr_write_test.txt` contre `radarr_write_test.txt`
   (Sonarr `:132`, Radarr `:133`).
 
-**Véritable différence de comportement — une seule :**
+**Différence de comportement réelle — une seule :**
 
-- **`DownloadClientRootFolderCheck.cs:51`.** Sonarr n'avertit que sur `PathEquals` ; Radarr avertit aussi lorsqu'un dossier racine est un ancêtre du dossier de sortie. Tableau complet au §6.1.
+- **`DownloadClientRootFolderCheck.cs:51`.** Sonarr n'avertit que sur `PathEquals` ; Radarr avertit aussi quand un dossier racine est un ancêtre du dossier de sortie. Tableau complet au §6.1.
 
-Tout le reste — modes, paramètres, formes JSON, énumérations, convertisseurs, `CheckForError`, `RemoveItem`,
-`DeleteItemData`, mode de transfert, `DiskTransferService` — est identique. **Un seul émulateur sert aux deux.**
+Tout le reste (modes, paramètres, formes JSON, énumérations, convertisseurs, `CheckForError`, `RemoveItem`, `DeleteItemData`, mode de transfert, `DiskTransferService`) est identique. **Un seul émulateur sert aux deux.**
 
-Valeurs de configuration par défaut identiques dans les deux : `DownloadClientHistoryLimit = 60`,
-`RemoveCompletedDownloads = true`, `RemoveFailedDownloads = true`.
+Paramètres par défaut identiques dans les deux : `DownloadClientHistoryLimit = 60`, `RemoveCompletedDownloads = true`, `RemoveFailedDownloads = true`.
 
 ---
-
-(Une traduction précédente a été rejetée : les portions de code diffèrent. Garde la structure exactement telle quelle.)
 
 ## 8. Exemples de charges utiles minimales mais complètes {#8-minimal-but-complete-example-payloads}
 

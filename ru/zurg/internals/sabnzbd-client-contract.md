@@ -1,12 +1,15 @@
 # Контракт API SABnzbd, который используют Sonarr и Radarr (develop) {#sabnzbd-api-contract-as-consumed-by-sonarr-and-radarr-develop}
 
-Источник истины: файлы, загруженные с `raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...` на **2026-08-22**. Каждый номер строки ниже взят из этих файлов.
+Источник истины: файлы, полученные с `raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...`
+на **2026-08-22**. Каждый номер строки ниже взят из этих файлов.
 
-Этот документ хранит объяснение того, почему `internal/sabnzbd` отвечает именно так, как отвечает. Ничего в этом пакете не меняй без абзаца ниже, который объясняет, что клиент делает с полем. Неверный тег структуры не вызывает ошибку: клиент просто читает ноль. А неверное значение enum бросает исключение внутри его десериализатора и роняет весь опрос. Как подключить Sonarr или Radarr к zurg, см. [sabnzbd.md](../guides/sonarr-radarr.md).
+Это здесь как запись того, почему `internal/sabnzbd` отвечает именно в таком виде. Ничего в этом пакете не следует менять без абзаца ниже, который объясняет, что клиент делает с полем. Неправильный struct tag не вызывает ошибку, клиент просто читает ноль. А неправильное значение enum выбрасывает исключение в его десериализаторе и роняет весь опрос. Как указать Sonarr или Radarr на zurg, см. [sabnzbd.md](../guides/sonarr-radarr.md).
 
-Если в разделе не сказано иное, **SAB-файлы двух репозиториев побайтово идентичны**, за исключением UTF-8 BOM и переименования `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie`, а номера строк совпадают один в один. Поэтому каждая ссылка `Sabnzbd*` относится к обоим репозиториям на одной и той же строке. Пути `src/NzbDrone.Core/Download/Clients/Sabnzbd/...` одинаковы в обоих. Проверенные различия записаны в §6.
+Если в разделе не сказано иное, **файлы SAB в двух репозиториях побайтово идентичны, за исключением UTF-8 BOM и переименования `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie`, а номера строк совпадают один в один.** Поэтому каждая ссылка `Sabnzbd*` относится к обоим репозиториям на одной и той же строке. Пути `src/NzbDrone.Core/Download/Clients/Sabnzbd/...` одинаковы в обоих. Проверенные различия записаны в §6.
 
-Ничего здесь не является домыслом о самом SAB: каждое утверждение описывает поведение *клиента*. Там, где я указываю семантику Newtonsoft.Json или среды выполнения .NET (а не код Sonarr), я говорю об этом явно.
+Здесь нет домыслов о самом SAB: каждое утверждение описывает то, что делает *клиент*. Когда я описываю семантику Newtonsoft.Json или среды выполнения .NET (а не код Sonarr), я явно об этом говорю.
+
+---
 
 ## 0. Правила уровня транспорта (их нужно знать в первую очередь) {#0-transport-level-rules-these-bite-first}
 
@@ -54,12 +57,10 @@ private HttpRequestBuilder BuildRequest(string mode, SabnzbdSettings settings)
 `{"error":"API Key Incorrect"}` не распознаётся в `TestAuthentication`
 (`Sabnzbd.cs:424,429` сравнивают `ex.Message`), и тест подключения вместо этого показывает общее "Test was aborted due to an error". **Эмулируйте SAB: HTTP 200 + `{"status": false, "error": "..."}`.**
 
-(Предыдущий перевод был отклонён: фрагменты кода не совпадают. Сохраните структуру точно.)
-
 ### 0.3 Настройки десериализатора (определяют все вопросы о именах полей и типах) {#03-deserializer-settings-drives-every-field-name-and-type-question}
 
-Весь трафик SAB проходит через `NzbDrone.Common.Serializer.Json`
-(`src/NzbDrone.Common/Serializer/Newtonsoft.Json/Json.cs:21-37`) — это **Newtonsoft**, а не System.Text.Json:
+Все payload'ы SAB проходят через `NzbDrone.Common.Serializer.Json`
+(`src/NzbDrone.Common/Serializer/Newtonsoft.Json/Json.cs:21-37`) — **Newtonsoft**, а не System.Text.Json:
 
 ```csharp
 DateTimeZoneHandling  = DateTimeZoneHandling.Utc,
@@ -70,19 +71,22 @@ ContractResolver      = new CamelCasePropertyNamesContractResolver()
 Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, VersionConverter, HttpUriConverter
 ```
 
-Что из этого следует (это семантика Newtonsoft, а не код Sonarr):
+Последствия (семантика Newtonsoft, а не код Sonarr):
 
-| Настройка | Что это значит для эмулятора |
+| Настройка | Эффект на эмуляторе |
 |---|---|
-| `CamelCasePropertyNamesContractResolver` | C#-свойство `Storage` связывается с `storage`, `PP` с `pp`, `Misc` с `misc`. Newtonsoft также делает сопоставление свойств без учёта регистра, так что настоящие ключи SAB в snake_case/нижнем регистре связываются в любом случае. |
-| `StringEnumConverter` (глобальный) | Применяется к `SabnzbdDownloadStatus`, у которого **нет** конвертера на уровне свойства. Неизвестные имена enum вызывают `JsonSerializationException`. Целые числа тоже принимаются (`AllowIntegerValues` по умолчанию true). |
-| `NullValueHandling.Ignore` | Работает и на **чтении**: JSON `null` оставляет член C# со значением из конструктора. Так что `"categories": null` сохраняет пустой список из конструктора, а `"misc": null` оставляет `Misc` равным null (значения по умолчанию в конструкторе нет) → NRE, см. §3.4. |
-| `MissingMemberHandling` (по умолчанию `Ignore`) | Лишние поля в вашем payload безвредны. Отправляйте полное настоящее тело SAB. |
-| `Culture` (по умолчанию `InvariantCulture`) | Числовые строки вроде `"1024.00"` должны использовать `.` как разделитель дробной части и не содержать разделителей тысяч. |
+| `CamelCasePropertyNamesContractResolver` | C# `Storage` привязывается к `storage`, `PP` к `pp`, `Misc` к `misc`. Newtonsoft также делает поиск свойства без учёта регистра, так что настоящие snake_case/lowercase ключи SAB привязываются в любом случае. |
+| `StringEnumConverter` (глобальный) | Применяется к `SabnzbdDownloadStatus`, у которого **нет** конвертера на уровне свойства. Неизвестные имена enum выбрасывают `JsonSerializationException`. Целые числа тоже принимаются (`AllowIntegerValues` по умолчанию true). |
+| `NullValueHandling.Ignore` | Работает и на **чтении**: JSON `null` оставляет член C# со значением из конструктора. Поэтому `"categories": null` сохраняет пустой список из конструктора, а `"misc": null` оставляет `Misc` равным null (значения по умолчанию в конструкторе нет) → NRE, см. §3.4. |
+| `MissingMemberHandling` (по умолчанию `Ignore`) | Лишние поля в payload не страшны. Отправляйте полное реальное тело SAB. |
+| `Culture` (по умолчанию `InvariantCulture`) | Числовые строки вида `"1024.00"` должны использовать `.` как десятичный разделитель и не содержать разделителей тысяч. |
 
-`Json.Deserialize<T>` пробрасывает дальше только `JsonReaderException`, но с более понятным сообщением (`Json.cs:39-50`);
-`Json.TryDeserialize<T>` глотает **только** `JsonReaderException` и `JsonSerializationException`
-(`Json.cs:99-117`). Всё остальное (например, `ArgumentException` из конвертера timeleft или NRE из конвертера priority) выходит наружу.
+`Json.Deserialize<T>` перебрасывает только `JsonReaderException` с более понятным сообщением (`Json.cs:39-50`);
+`Json.TryDeserialize<T>` проглатывает **только** `JsonReaderException` и `JsonSerializationException`
+(`Json.cs:99-117`). Всё остальное (например, `ArgumentException` из конвертера timeleft или NRE
+из конвертера priority) вылетает наружу.
+
+---
 
 ## 1. Каждый режим, каждый параметр, каждое используемое поле {#1-every-mode-every-parameter-every-field-consumed}
 
@@ -360,9 +364,11 @@ foreach (var downloadClientItem in GetQueue().Concat(GetHistory()))
 ### 1.11 Режимы, которые есть в прокси, но никогда не вызываются {#111-modes-that-exist-in-the-proxy-but-are-never-called}
 
 - `mode=retry&value={id}` (`SabnzbdProxy.cs:148-160`, ответ `{status, nzo_id}` →
-  `Responses/SabnzbdRetryResponse.cs`). У `ISabnzbdProxy.RetryDownload` **нет вызывающего кода** ни в одном из репозиториев.
+  `Responses/SabnzbdRetryResponse.cs`). `ISabnzbdProxy.RetryDownload` **нигде не вызывается** ни в одном из репозиториев.
 - `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, то есть `mode=get_cats`) **полностью не используется** ни в одном из репозиториев.
 - `Sabnzbd.ValidatePath` (`Sabnzbd.cs:576-592`) приватный и никогда не вызывается (мёртвый код).
+
+---
 
 ## 2. `SabnzbdDownloadStatus` и `SabnzbdPriority` — точный состав членов, обработка unknown/null {#2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling}
 
@@ -881,8 +887,6 @@ protected virtual void DeleteItemData(DownloadClientItem item)
 - Ошибки перехватываются и выводятся как предупреждение. Если маунт только для чтения, в логе будет шум, но импорт не сломается.
 - Покрытие фикстурами `SabnzbdFixture.cs:693-803`: папка удаляется рекурсивно, файл удаляется, ничего не происходит, если путь не существует, и вообще ничего не делается (даже проверка `FolderExists`), когда `deleteData` равен false.
 
-(Предыдущий перевод был отклонён: кодовые фрагменты не совпадают. Сохраните структуру в точности.)
-
 ### 5.4 Режим переноса: файл перемещается или копируется? {#54-transfer-mode-is-the-file-moved-or-copied}
 
 `Sabnzbd` ставит `CanMoveFiles = true` для **каждого** элемента, и в очереди (`Sabnzbd.cs:76`), и в истории (`Sabnzbd.cs:135`). Путь автоматического импорта такой: `CompletedDownloadService.Import` → `ProcessPath(outputPath, ImportMode.Auto, …)` (Sonarr `CompletedDownloadService.cs:148-151`), а дальше:
@@ -909,7 +913,7 @@ switch (importMode)
 
 ### 5.5 Если Move не удался, будет ли копирование? — **Нет. Неудачное перемещение означает неудачный импорт.** {#55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import}
 
-`src/NzbDrone.Common/Disk/DiskTransferService.cs` (побайтово идентичен в обоих репозиториях, проверено).
+`src/NzbDrone.Common/Disk/DiskTransferService.cs` (побайтово идентичен в обоих репозиториях — проверено).
 `TransferFile`, `:256-392`; ветка `TransferMode.Move` в `:360-389`:
 
 ```csharp
@@ -935,8 +939,8 @@ if (mode.HasFlag(TransferMode.Move))
 }
 ```
 
-- **Единственный** запасной вариант с копированием — это особый случай `isCifs && !isSameMount` в `:378-385`, который завязан на `targetMount.DriveFormat == "cifs"` (`:342`). Он выбирается *заранее* по формату диска, а не в ответ на ошибку.
-- `TryMoveFileVerified` (`:487-503`) перехватывает исключение, вызывает `RollbackPartialMove` (если только это не `FileAlreadyExistsException`) и **пробрасывает** его дальше:
+- Единственный запасной вариант с копированием — это особый случай `isCifs && !isSameMount` в `:378-385`, который определяется по `targetMount.DriveFormat == "cifs"` (`:342`). Он выбирается *заранее* по формату диска, а не как реакция на ошибку.
+- `TryMoveFileVerified` (`:487-503`) перехватывает исключение, вызывает `RollbackPartialMove` (если только это не `FileAlreadyExistsException`) и **пробрасывает его дальше**:
 
 ```csharp
 private void TryMoveFileVerified(string sourcePath, string targetPath, long originalSize)
@@ -954,13 +958,15 @@ private void TryMoveFileVerified(string sourcePath, string targetPath, long orig
 }
 ```
 
-- `VerifyFile` (`:505-524`) сравнивает размер назначения с размером источника, ждёт 3 с (`WaitForIO`, `:467-471`), проверяет ещё раз и затем бросает `IOException("File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.")`.
-- Этот `IOException` поднимается через `EpisodeFileMovingService.TransferFile` (`:151`) в общий `catch (Exception e)` в `ImportApprovedEpisodes.cs:218-222` (Radarr `:197-201`) и превращается в `ImportResult(importDecision, "Failed to import episode")` / `"Failed to import movie"`. **Копирование не пробуется.**
-- Другие предварительные проверки с `IOException` в том же методе: источник совпадает с назначением (`:270`, `:277`) и «Destination cannot be a child of the source» (`:312-315`).
+- `VerifyFile` (`:505-524`) сравнивает размер файла в месте назначения с размером источника, ждёт 3 с (`WaitForIO`, `:467-471`), проверяет ещё раз и затем бросает `IOException("File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.")`.
+- Это `IOException` поднимается выше через `EpisodeFileMovingService.TransferFile` (`:151`) в общий `catch (Exception e)` в `ImportApprovedEpisodes.cs:218-222` (Radarr `:197-201`), и в результате получается `ImportResult(importDecision, "Failed to import episode")` / `"Failed to import movie"`. **Копирование не пробуется.**
+- Другие `IOException` предварительных проверок в том же методе: источник == цель (`:270`, `:277`) и "Destination cannot be a child of the source" (`:312-315`).
 
-Важная оговорка: это особенность рантайма .NET, а не код Sonarr. `DiskProviderBase.MoveFileInternal` (`src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301`) — это обычный `File.Move`, а .NET в Unix при `EXDEV` от `rename()` переключается на копирование с последующим удалением. Поэтому перемещение между файловыми системами обычно всё равно проходит успешно, но это запасной вариант рантайма, а не Sonarr. А вот не пройдут: назначение, размер которого отличается от источника, и любое исключение, которое само `File.Move` выдаёт (EACCES, EPERM, EROFS на источнике и т. п.).
+Важно: это особенность рантайма .NET, а не код Sonarr. `DiskProviderBase.MoveFileInternal` (`src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301`) — это обычный `File.Move`, и .NET в Unix при ответе `rename()` с `EXDEV` переходит на копирование с последующим удалением. Поэтому перенос между разными файловыми системами обычно всё равно проходит успешно — как *рантайм*-запасной вариант, а не как Sonarr. А вот что **не** прощается, так это место назначения, размер которого отличается от источника, или любое исключение, которое сам `File.Move` выбрасывает (EACCES, EPERM, EROFS на источнике, …).
 
-`TransferFolder` (`:44-137`) используется в других путях кода. Обрати внимание на `:124-131`: после перемещения папки он не удаляет источник, если в нём осталось больше 100 МБ файлов (`IOException("Large files still exist in {sourcePath} after folder move, not deleting source folder")`).
+`TransferFolder` (`:44-137`) используется в других путях кода; обрати внимание на `:124-131` — после переноса папки он не удаляет источник, если остаётся больше 100 МБ файлов (`IOException("Large files still exist in {sourcePath} after folder move, not deleting source folder")`).
+
+---
 
 ## 6. Две проверки состояния {#6-the-two-health-checks}
 
@@ -1024,13 +1030,15 @@ public static bool IsParentPath(this string parentPath, string childPath)
 
 ### 6.2 `RemotePathMappingCheck` — путь локального клиента (`src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs`) {#62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs}
 
-Короткое замыкание на `:51-54`: если `EnableCompletedDownloadHandling` выключен, проверка ничего не делает.
+Досрочный выход на `:51-54`: если `EnableCompletedDownloadHandling` выключен, проверка ничего не делает.
 
-Для каждого `folder` из `client.GetStatus().OutputRootFolders`:
+Для каждой `folder` из `client.GetStatus().OutputRootFolders`:
 
 1. **`!folder.IsValid`** (`:68`) — `OsPath.IsValid` = `_path.IsPathValid(PathValidationType.CurrentOs)`
-   (`OsPath.cs:228`). На не-Windows это сводится к `path.StartsWith("/")` плюс проверке через `Path.GetInvalidPathChars()` (`PathExtensions.cs:143-182`, `:403-411`). Ошибки, по порядку:
-   - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage` (ключ в Radarr: `RemotePathMappingCheckWrongOSPath`), якорь `#bad-remote-path-mapping`
+   (`OsPath.cs:228`). На не-Windows это сводится к `path.StartsWith("/")` плюс проверке
+   `Path.GetInvalidPathChars()` (`PathExtensions.cs:143-182`, `:403-411`). Ошибки, по порядку:
+   - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage` (ключ в Radarr:
+     `RemotePathMappingCheckWrongOSPath`), якорь `#bad-remote-path-mapping`
    - `_osInfo.IsDocker` → …`BadDockerPath`, якорь `#docker-bad-remote-path-mapping`
    - иначе → …`LocalWrongOSPath`, якорь `#bad-download-client-settings`
 2. **`!_diskProvider.FolderExists(folder.FullPath)`** (`:115`):
@@ -1038,17 +1046,22 @@ public static bool IsParentPath(this string parentPath, string childPath)
    - `!status.IsLocalhost` → …`LocalFolderMissing`, `#bad-remote-path-mapping`
    - иначе → …`GenericPermissions`, `#permissions-error`
 
-**Для локального клиента (`IsLocalhost` true, не Docker) проверка сводится к двум требованиям:**
-путь к корневой папке вывода, который сообщает клиент, должен быть абсолютным *для той ОС, на которой работают Sonarr/Radarr*, и
-он должен **существовать как папка на хосте Sonarr/Radarr**. `/mnt/zurg/__magic__/__all__` должен быть виден
-процессу *arr, а не только эмулятору. **Проверки на запись здесь нет.**
+**Для локального клиента (`IsLocalhost` равно true, не Docker) это сводится к двум требованиям:**
+выходная корневая папка должна быть абсолютным путём *для той ОС, на которой работает Sonarr/Radarr*, и она
+должна **существовать на хосте Sonarr/Radarr** как директория. `/mnt/zurg/__magic__/__all__` должна быть видна
+процессу *arr, а не только эмулятору. **Проверки на возможность записи здесь нет.**
 
-Событийная перегрузка (`:178-368`) срабатывает на `EpisodeImportFailedEvent` (в Radarr:
-`MovieImportFailedEvent`) и, что важно, снова вызывает `client.GetItems()`, чтобы найти `OutputPath` неудавшейся загрузки (`:232`).
+Перегрузка, управляемая событиями (`:178-368`), срабатывает на `EpisodeImportFailedEvent` (Radarr:
+`MovieImportFailedEvent`) и, что важно, снова вызывает `client.GetItems()`, чтобы найти
+`OutputPath` упавшей загрузки (`:232`).
 
-Ни одна проверка здоровья не требует, чтобы папка вывода была *доступна для записи*. `FolderWritable`
-(`DiskProviderBase.cs:126-143` в Sonarr / `:127-144` в Radarr), который записывает и удаляет `sonarr_write_test.txt` / `radarr_write_test.txt`, используется в
-`RootFolderService.Add` (Sonarr `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`) и в `DownloadClientBase.TestFolder` (`:167-187`), а **`TestFolder` никогда не вызывается SAB-клиентом**.
+Ни одна проверка не требует, чтобы выходная папка была *доступна для записи*. `FolderWritable`
+(`DiskProviderBase.cs:126-143` Sonarr / `:127-144` Radarr) — она записывает и удаляет
+`sonarr_write_test.txt` / `radarr_write_test.txt`) — используется в
+`RootFolderService.Add` (Sonarr `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`) и в
+`DownloadClientBase.TestFolder` (`:167-187`), а **`TestFolder` никогда не вызывается SAB-клиентом.**
+
+---
 
 ## 7. Sonarr и Radarr — полный diff {#7-sonarr-vs-radarr--the-complete-diff}
 
@@ -1388,9 +1401,9 @@ public static bool IsParentPath(this string parentPath, string childPath)
 
 ## Настройка большего окна завершения {#configuring-a-larger-completion-window}
 
-Оба клиента по умолчанию используют `DownloadClientHistoryLimit` равным 60. Когда zurg сохраняет завершённые лишние задания в `queue`, он повторяет это окно. Если поднять только лимит клиента, некоторые задания попадут и в очередь, и в историю, и тогда приоритет будет у очереди.
+Оба клиента по умолчанию задают `DownloadClientHistoryLimit` равным 60. zurg повторяет это окно, когда оставляет завершённые лишние задания в `queue`. Если увеличить только лимит в клиенте, некоторые задания окажутся сразу и в queue, и в history, а queue в таком случае важнее.
 
-При большом бэклоге задайте `sabnzbd.history_limit` в zurg и `DownloadClientHistoryLimit` в клиентах одинаковым, например 500. Так за один опрос будет видно больше завершённых и неудачных заданий. Если несколько клиентов используют разные значения, оставьте в zurg самое маленькое из лимитов клиентов. Этот расширенный параметр клиента не отображается в ресурсе конфигурации клиента загрузки Sonarr v4 API. Перед правкой сохранённой конфигурации клиента сделайте резервную копию и остановите клиент.
+Если очередь большая, задайте `sabnzbd.history_limit` в zurg и `DownloadClientHistoryLimit` в клиентах одинаковым, например 500. Так за один опрос будет видно больше завершённых и неудачных заданий. Если несколько клиентов используют разные значения, оставьте в zurg самый маленький лимит из клиентов. Этой расширенной настройки клиента нет в ресурсе конфигурации download-client для Sonarr v4 API, поэтому перед редактированием сохранённой конфигурации клиента сделайте резервную копию и остановите клиент.
 
 ```yaml
 sabnzbd:
@@ -1398,10 +1411,7 @@ sabnzbd:
   history_limit: 500
 ```
 
-По умолчанию остаётся 60; нулевое и отрицательное значение тоже означает значение по умолчанию. Диагностический запрос истории с другим лимитом никогда не меняет настроенное окно. Предупреждения о том, что клиент не может обработать задание, всё равно нужно проверять. Большее окно позволит другим заданиям дойти до импорта, пока эти предупреждения занимают места в истории.
+По умолчанию остаётся 60; нулевое и отрицательное значение тоже приводит к этому умолчанию. Диагностический запрос истории с другим лимитом никогда не меняет настроенное окно. Предупреждения, которые клиент не может разрешить, всё равно нужно проверить; большее окно позволит другим заданиям дойти до импорта, пока эти предупреждения занимают слоты истории.
 
-Проверка доступности перед завершением берёт первые шестнадцать статей и последнюю статью каждого файла с содержимым. Так ловится пропавшая статья в заголовке медиафайла, которую не замечала прежняя проверка только по первой статье. Для каждого файла с содержимым загружается первая статья, чтобы проверить идентичность статьи и то, что тело всё ещё отдаётся сервером (провайдер может ответить на STAT для статьи, тело которой он уже удалил). Если в релизе файлов меньше шестнадцати, добираются случайно выбранные статьи, до шестнадцати тел на релиз. Всего загружается не больше шестидесяти четырёх тел; тело, которое уже есть в кэше статей, повторно не запрашивается. Остальная часть выборки проверяется через STAT. Это не проверяет каждую статью и не доказывает, что медиафайл декодируется.
-
-Запросы STAT группируются по файлам, поэтому выборка тратит одно резервирование соединения из пула вместо семнадцати. Лимит соединений аккаунта при этом не повышается. Если пакет не удался, проверка переходит к отдельным запросам STAT.
-
-Ошибки сервера оставляют задание в очереди на повтор. Подтверждённо отсутствующие статьи приводят к неудачной загрузке до первого уведомления о завершении.
+Проверка доступности перед завершением берёт первые шестнадцать статей и последнюю статью каждого файла с контентом. Так ловится пропавшая статья в заголовке медиа, которую раньше пропускала проверка только по первой статье. Загружается первая статья каждого файла с контентом — она проверяет идентичность статьи и то, что тело всё ещё отдаётся (провайдер может ответить STAT на статью, тело которой он уже удалил), а также случайно выбранные статьи, до шестнадцати тел для релиза с меньшим количеством файлов, и не более шестидесяти четырёх тел всего. Тело, которое уже есть в кэше статей, повторно не загружается. STAT покрывает остальную выборку. Это не проверяет каждую статью и не доказывает, что медиа декодируется. Запросы STAT группируются по файлу, поэтому выборка тратит одно резервирование пула вместо семнадцати, и при этом не увеличивается разрешённое число соединений аккаунта. Если пакет не удался, выполняются отдельные STAT-запросы.
+Ошибки сервера оставляют задание в очереди на повтор; подтверждённо отсутствующие статьи приводят к неудачной загрузке до первого уведомления о завершении.

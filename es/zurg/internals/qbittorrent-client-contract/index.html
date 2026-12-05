@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062248605" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769048985" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -793,20 +793,20 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 <p><code translate="no" v-pre>Eta</code> es un <code translate="no" v-pre>System.Numerics.BigInteger</code> (<code translate="no" v-pre>QBittorrentTorrent.cs:17</code>, con el comentario &quot;QBit contains a bug exceeding ulong limits&quot;). El fixture de Sonarr confirma que <code translate="no" v-pre>18446744073709335000</code> se puede parsear (Sonarr <code translate="no" v-pre>QBittorrentFixture.cs:974-984</code>, Radarr <code translate="no" v-pre>:973-982</code>).</p>
 <p><code translate="no" v-pre>Json.Deserialize&lt;T&gt;</code> vuelve a lanzar <code translate="no" v-pre>JsonReaderException</code> con un mensaje más claro (<code translate="no" v-pre>Json.cs:39-50</code>). Ninguna de las llamadas proxy de qBittorrent usa <code translate="no" v-pre>TryDeserialize</code>, así que <strong>un cuerpo mal formado o con una forma incorrecta lanza una excepción desde el proxy</strong> y se convierte en una excepción no controlada en el punto de llamada. En <code translate="no" v-pre>GetItems()</code>, eso tumba todo el sondeo.</p>
 <h3 id="07-every-version--gate-in-one-place">0.7 Todos los <code translate="no" v-pre>version &gt;=</code> en un solo lugar</h3>
-<p><code translate="no" v-pre>ProxyApiVersion</code> es <code translate="no" v-pre>_proxySelector.GetApiVersion(Settings)</code> (<code translate="no" v-pre>QBittorrent.cs:50</code>), es decir, la <code translate="no" v-pre>app/webapiVersion</code> guardada en caché. Los filtros:</p>
-<retype-table copy-text="| Filtro | Dónde | Efecto por debajo del umbral |
+<p><code translate="no" v-pre>ProxyApiVersion</code> es <code translate="no" v-pre>_proxySelector.GetApiVersion(Settings)</code> (<code translate="no" v-pre>QBittorrent.cs:50</code>), es decir, el <code translate="no" v-pre>app/webapiVersion</code> en caché. Las condiciones:</p>
+<retype-table copy-text="| Condición | Dónde | Efecto por debajo del umbral |
 |---|---|---|
 | `&gt;= 1.5` | `QBittorrent.cs:436` | La prueba falla: &quot;qBittorrent version should be at least 3.2.4. Version reported is {v}&quot; |
 | `&gt;= 1.6` | `:445` | La prueba falla si hay una categoría configurada: &quot;Category is not supported&quot; |
-| `&gt;= 2.0` | `:379` (`GetStatus`), `:520` (`TestCategory`) | No se lee el `savePath` de la categoría, y las categorías no se comprueban ni se crean |
+| `&gt;= 2.0` | `:379` (`GetStatus`), `:520` (`TestCategory`) | No se lee el `savePath` de la categoría, y las categorías ni se comprueban ni se crean |
 | `&gt;= 2.6.1` | `:314` | `OutputPath` **no** se toma de `content_path`; `GetImportItem` recorre `torrents/files` en su lugar (§4.2) |
-| `&gt;= 2.8.1` | `:79`, `:136` | los límites de compartición no pueden ir en `torrents/add`; se aplican después con `torrents/setShareLimits` |
+| `&gt;= 2.8.1` | `:79`, `:136` | Los límites de compartición no pueden ir en `torrents/add`; se aplican después con `torrents/setShareLimits` |
 | `&gt;= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` envía `paused=` en lugar de `stopped=` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable" v="">
 <thead>
 <tr>
-<th>Filtro</th>
+<th>Condición</th>
 <th>Dónde</th>
 <th>Efecto por debajo del umbral</th>
 </tr>
@@ -825,7 +825,7 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.0</code></td>
 <td><code translate="no" v-pre>:379</code> (<code translate="no" v-pre>GetStatus</code>), <code translate="no" v-pre>:520</code> (<code translate="no" v-pre>TestCategory</code>)</td>
-<td>No se lee el <code translate="no" v-pre>savePath</code> de la categoría, y las categorías no se comprueban ni se crean</td>
+<td>No se lee el <code translate="no" v-pre>savePath</code> de la categoría, y las categorías ni se comprueban ni se crean</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.6.1</code></td>
@@ -835,7 +835,7 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.8.1</code></td>
 <td><code translate="no" v-pre>:79</code>, <code translate="no" v-pre>:136</code></td>
-<td>los límites de compartición no pueden ir en <code translate="no" v-pre>torrents/add</code>; se aplican después con <code translate="no" v-pre>torrents/setShareLimits</code></td>
+<td>Los límites de compartición no pueden ir en <code translate="no" v-pre>torrents/add</code>; se aplican después con <code translate="no" v-pre>torrents/setShareLimits</code></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.11.0</code></td>
@@ -846,8 +846,9 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>Version.Parse</code> (<code translate="no" v-pre>QBittorrentProxyV2.cs:75</code>) necesita <strong>al menos <code translate="no" v-pre>major.minor</code></strong>. Un simple <code translate="no" v-pre>&quot;2&quot;</code> lanza <code translate="no" v-pre>FormatException</code>, y esa excepción se produce fuera de todos los <code translate="no" v-pre>try</code> del proxy, así que se escapa de <code translate="no" v-pre>GetApiVersion</code> por completo. Reporta algo como <code translate="no" v-pre>2.11.2</code>.</p>
-<p><strong>Valor recomendado para un shim: <code translate="no" v-pre>2.11.2</code>.</strong> Supera todos los filtros, pone <code translate="no" v-pre>content_path</code> en la ruta de <code translate="no" v-pre>torrents/info</code> (la única ruta de importación sensata) y elige la forma <code translate="no" v-pre>stopped=</code> de qBittorrent 5.x al añadir.</p>
+<p><code translate="no" v-pre>Version.Parse</code> (<code translate="no" v-pre>QBittorrentProxyV2.cs:75</code>) necesita <strong>al menos <code translate="no" v-pre>major.minor</code></strong>: un simple <code translate="no" v-pre>&quot;2&quot;</code> lanza <code translate="no" v-pre>FormatException</code>, y esa excepción se lanza fuera de todos los <code translate="no" v-pre>try</code> del proxy, así que escapa de <code translate="no" v-pre>GetApiVersion</code> por completo. Usa algo como <code translate="no" v-pre>2.11.2</code>.</p>
+<p><strong>Valor recomendado para un shim: <code translate="no" v-pre>2.11.2</code>.</strong> Supera todas las condiciones, pone <code translate="no" v-pre>content_path</code> en la ruta de <code translate="no" v-pre>torrents/info</code> (la única ruta de importación sensata) y elige la forma <code translate="no" v-pre>stopped=</code> de qBittorrent 5.x al añadir.</p>
+<hr>
 <h2 id="1-every-endpoint-in-the-order-the-client-calls-them">1. Cada endpoint, en el orden en que los llama el cliente</h2>
 <p>Interfaz: <code translate="no" v-pre>IQBittorrentProxy</code> (<code translate="no" v-pre>QBittorrentProxySelector.cs:9-30</code>). Implementación:
 <code translate="no" v-pre>QBittorrentProxyV2</code>. Cada punto de llamada en <code translate="no" v-pre>QBittorrent.cs</code> está listado en <code translate="no" v-pre>:49-741</code>.</p>
@@ -860,7 +861,6 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 <p><strong>Nunca se llama.</strong> Está en la interfaz (<code translate="no" v-pre>QBittorrentProxySelector.cs:13</code>) sin ningún llamador en
 <code translate="no" v-pre>QBittorrent.cs</code> (verificado contra cada referencia a <code translate="no" v-pre>Proxy.</code> y <code translate="no" v-pre>_proxySelector.</code>, <code translate="no" v-pre>:49-741</code>). Implémentalo
 igualmente: no cuesta nada, y una persona que toque el shim va a buscarlo.</p>
-<p>(Una traducción anterior fue rechazada: los fragmentos de código no coincidían. Mantén la estructura exactamente.)</p>
 <h3 id="13-post-apiv2authlogin">1.3 <code translate="no" v-pre>POST /api/v2/auth/login</code></h3>
 <p>Cubierto en §0.4. Formulario: <code translate="no" v-pre>username</code>, <code translate="no" v-pre>password</code>. Respuesta <code translate="no" v-pre>200</code> + <code translate="no" v-pre>Ok.</code> + <code translate="no" v-pre>Set-Cookie: SID=…</code>.</p>
 <h3 id="14-get-apiv2apppreferences--getconfig-qbittorrentproxyv2cs89-95">1.4 <code translate="no" v-pre>GET /api/v2/app/preferences</code> — <code translate="no" v-pre>GetConfig</code> (<code translate="no" v-pre>QBittorrentProxyV2.cs:89-95</code>)</h3>
@@ -965,12 +965,14 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled &amp;&amp; confi
 <code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code> (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:44-53</code>). Con
 <code translate="no" v-pre>max_ratio_enabled: false</code> y <code translate="no" v-pre>max_seeding_time_enabled: false</code> es false sin importar lo que diga <code translate="no" v-pre>max_ratio_act</code>, pero envía <code translate="no" v-pre>max_ratio_act: 0</code> de todos modos.</p>
 <h3 id="15-get-apiv2torrentscategories--getlabels-qbittorrentproxyv2cs221-225">1.5 <code translate="no" v-pre>GET /api/v2/torrents/categories</code> — <code translate="no" v-pre>GetLabels</code> (<code translate="no" v-pre>QBittorrentProxyV2.cs:221-225</code>)</h3>
-<p><strong>Solicitud:</strong> sin parámetros.</p>
-<p><strong>Respuesta:</strong> un <strong>objeto</strong> JSON, <code translate="no" v-pre>{&quot;&lt;name&gt;&quot;: {&quot;name&quot;: &quot;...&quot;, &quot;savePath&quot;: &quot;...&quot;}}</code>, que se deserializa en <code translate="no" v-pre>Dictionary&lt;string, QBittorrentLabel&gt;</code>. Ojo con <strong><code translate="no" v-pre>savePath</code> en camelCase</strong>, según §0.6 y el ejemplo <em>Get all categories</em> de la wiki. Un array aquí lanza una excepción.</p>
-<p>Fíjate en dos cosas:</p>
+<p>Solicitud: sin parámetros.</p>
+<p>Respuesta: un <strong>objeto</strong> JSON, <code translate="no" v-pre>{&quot;&lt;name&gt;&quot;: {&quot;name&quot;: &quot;...&quot;, &quot;savePath&quot;: &quot;...&quot;}}</code>, deserializado en
+<code translate="no" v-pre>Dictionary&lt;string, QBittorrentLabel&gt;</code>. Ojo con el <strong><code translate="no" v-pre>savePath</code> en camelCase</strong>, según §0.6 y el ejemplo <em>Get all categories</em> de la wiki. Un array aquí provoca una excepción.</p>
+<p>Léelo para dos cosas:</p>
 <ol>
 <li><code translate="no" v-pre>TestCategory</code> (<code translate="no" v-pre>QBittorrent.cs:525-553</code>): solo la pertenencia de la clave (§6.3).</li>
-<li><code translate="no" v-pre>GetStatus</code> (<code translate="no" v-pre>:379-402</code>): el <code translate="no" v-pre>savePath</code> de la categoría configurada se convierte en la carpeta raíz de salida del cliente de descargas:</li>
+<li><code translate="no" v-pre>GetStatus</code> (<code translate="no" v-pre>:379-402</code>): el <code translate="no" v-pre>savePath</code> de la categoría configurada pasa a ser la
+carpeta raíz de salida del cliente de descarga:</li>
 </ol>
 <div id="15-get-apiv2torrentscategories--getlabels-qbittorrentproxyv2cs221-225-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) &amp;&amp; label.SavePath.IsNotNullOrWhiteSpace())
@@ -984,8 +986,8 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled &amp;&amp; confi
     destDir = labelDir.IsRooted ? labelDir : destDir + labelDir;   // :393-400
 }</code></pre>
 </doc-codeblock></div>
-<p>Un <code translate="no" v-pre>savePath</code> <strong>relativo</strong> se añade al <code translate="no" v-pre>save_path</code> global; uno con raíz lo reemplaza. Un <code translate="no" v-pre>savePath</code> que empieza por <code translate="no" v-pre>//</code> se convierte en una ruta UNC con barras invertidas. El fixture de Sonarr fija <code translate="no" v-pre>&quot;//server/store/downloads&quot;</code> → <code translate="no" v-pre>\\server\store\downloads</code> (Sonarr <code translate="no" v-pre>QBittorrentFixture.cs:563-589</code>, Radarr <code translate="no" v-pre>:562-588</code>). <strong>Nunca generes un <code translate="no" v-pre>//</code> al principio.</strong></p>
-<p>La respuesta más simple y correcta es <code translate="no" v-pre>&quot;savePath&quot;: &quot;&quot;</code>, que deja la carpeta raíz en el <code translate="no" v-pre>save_path</code> global.</p>
+<p>Un <code translate="no" v-pre>savePath</code> <strong>relativo</strong> se añade al <code translate="no" v-pre>save_path</code> global; uno con ruta raíz lo reemplaza. Un <code translate="no" v-pre>savePath</code> que empieza por <code translate="no" v-pre>//</code> se convierte en una ruta UNC con barras invertidas: el fixture de Sonarr fija <code translate="no" v-pre>&quot;//server/store/downloads&quot;</code> → <code translate="no" v-pre>\\server\store\downloads</code> (Sonarr <code translate="no" v-pre>QBittorrentFixture.cs:563-589</code>, Radarr <code translate="no" v-pre>:562-588</code>). <strong>Nunca emitas un <code translate="no" v-pre>//</code> al principio.</strong>
+La respuesta más sencilla y correcta es <code translate="no" v-pre>&quot;savePath&quot;: &quot;&quot;</code>, que deja la carpeta raíz en el <code translate="no" v-pre>save_path</code> global.</p>
 <h3 id="16-post-apiv2torrentscreatecategory--addlabel-qbittorrentproxyv2cs213-219">1.6 <code translate="no" v-pre>POST /api/v2/torrents/createCategory</code> — <code translate="no" v-pre>AddLabel</code> (<code translate="no" v-pre>QBittorrentProxyV2.cs:213-219</code>)</h3>
 <p>Formato: <code translate="no" v-pre>category=&lt;name&gt;</code>. <strong><code translate="no" v-pre>savePath</code> no se envía</strong>: el cliente nunca establece una ruta de guardado para la categoría.
 El cuerpo de la respuesta se ignora; solo importa que el estado no sea de error.</p>
@@ -1444,9 +1446,18 @@ return TimeSpan.FromSeconds((int)torrent.Eta);</code></pre>
 <code translate="no" v-pre>app/shutdown</code>, <code translate="no" v-pre>sync/maindata</code>, <code translate="no" v-pre>transfer/*</code>, <code translate="no" v-pre>auth/logout</code>. Pausar y reanudar solo existen como el campo de formulario <code translate="no" v-pre>paused=</code>/<code translate="no" v-pre>stopped=</code> en <code translate="no" v-pre>torrents/add</code>.</p>
 <p>Presentes en la interfaz pero nunca llamados desde <code translate="no" v-pre>QBittorrent.cs</code>: <code translate="no" v-pre>GetVersion</code> (§1.2).</p>
 <h3 id="117-the-v1-route-map-for-completeness-do-not-implement">1.17 El mapa de rutas de v1 (por completitud; no implementar)</h3>
-<p><code translate="no" v-pre>QBittorrentProxyV1.cs</code>: <code translate="no" v-pre>/version/api</code> (<code translate="no" v-pre>:30</code>, <code translate="no" v-pre>:64</code>: el cliente antepone <code translate="no" v-pre>&quot;1.&quot;</code> a lo que venga de vuelta, <code translate="no" v-pre>:65</code>), <code translate="no" v-pre>/version/qbittorrent</code> (<code translate="no" v-pre>:73</code>), <code translate="no" v-pre>/query/preferences</code> (<code translate="no" v-pre>:81</code>), <code translate="no" v-pre>/query/torrents?label=&amp;category=</code> (<code translate="no" v-pre>:89-94</code>: <strong>ambos</strong> parámetros), <code translate="no" v-pre>/query/propertiesGeneral/{hash}</code> (<code translate="no" v-pre>:103</code>, <code translate="no" v-pre>:120</code>), <code translate="no" v-pre>/query/propertiesFiles/{hash}</code> (<code translate="no" v-pre>:128</code>), <code translate="no" v-pre>/command/download</code> (<code translate="no" v-pre>:136</code>), <code translate="no" v-pre>/command/upload</code> (<code translate="no" v-pre>:166</code>), <code translate="no" v-pre>/command/delete</code> o <code translate="no" v-pre>/command/deletePerm</code> (<code translate="no" v-pre>:196</code>: la distinción entre delete y deleteFiles son dos rutas distintas, no un parámetro), <code translate="no" v-pre>/command/setCategory</code> con un fallback a <code translate="no" v-pre>/command/setLabel</code> si da 404 (<code translate="no" v-pre>:205-225</code>), <code translate="no" v-pre>/command/addCategory</code> (<code translate="no" v-pre>:230</code>), <code translate="no" v-pre>/command/topPrio</code> (<code translate="no" v-pre>:248</code>), <code translate="no" v-pre>/command/setForceStart</code> (<code translate="no" v-pre>:269</code>), <code translate="no" v-pre>/login</code> (<code translate="no" v-pre>:345</code>).</p>
+<p><code translate="no" v-pre>QBittorrentProxyV1.cs</code>: <code translate="no" v-pre>/version/api</code> (<code translate="no" v-pre>:30</code>, <code translate="no" v-pre>:64</code> — el cliente antepone <code translate="no" v-pre>&quot;1.&quot;</code> a lo que devuelva,
+<code translate="no" v-pre>:65</code>), <code translate="no" v-pre>/version/qbittorrent</code> (<code translate="no" v-pre>:73</code>), <code translate="no" v-pre>/query/preferences</code> (<code translate="no" v-pre>:81</code>),
+<code translate="no" v-pre>/query/torrents?label=&amp;category=</code> (<code translate="no" v-pre>:89-94</code> — <strong>ambos</strong> parámetros), <code translate="no" v-pre>/query/propertiesGeneral/{hash}</code>
+(<code translate="no" v-pre>:103</code>, <code translate="no" v-pre>:120</code>), <code translate="no" v-pre>/query/propertiesFiles/{hash}</code> (<code translate="no" v-pre>:128</code>), <code translate="no" v-pre>/command/download</code> (<code translate="no" v-pre>:136</code>),
+<code translate="no" v-pre>/command/upload</code> (<code translate="no" v-pre>:166</code>), <code translate="no" v-pre>/command/delete</code> o <code translate="no" v-pre>/command/deletePerm</code> (<code translate="no" v-pre>:196</code> — la distinción entre delete y deleteFiles
+son dos rutas distintas, no un parámetro), <code translate="no" v-pre>/command/setCategory</code> con un
+respaldo a <code translate="no" v-pre>/command/setLabel</code> ante un 404 (<code translate="no" v-pre>:205-225</code>), <code translate="no" v-pre>/command/addCategory</code> (<code translate="no" v-pre>:230</code>),
+<code translate="no" v-pre>/command/topPrio</code> (<code translate="no" v-pre>:248</code>), <code translate="no" v-pre>/command/setForceStart</code> (<code translate="no" v-pre>:269</code>), <code translate="no" v-pre>/login</code> (<code translate="no" v-pre>:345</code>).</p>
+<hr>
 <h2 id="2-state--downloaditemstatus">2. <code translate="no" v-pre>state</code> → <code translate="no" v-pre>DownloadItemStatus</code></h2>
-<p><code translate="no" v-pre>QBittorrent.GetItems</code> (<code translate="no" v-pre>:247-312</code>). Los estados son las cadenas propias de qBittorrent, generadas por <code translate="no" v-pre>torrentStateToString</code> (<code translate="no" v-pre>qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87</code>).</p>
+<p><code translate="no" v-pre>QBittorrent.GetItems</code> (<code translate="no" v-pre>:247-312</code>). Los estados son las propias cadenas de qBittorrent, producidas por
+<code translate="no" v-pre>torrentStateToString</code> (<code translate="no" v-pre>qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87</code>).</p>
 <retype-table copy-text="| `state` | `DownloadItemStatus` | `Message` | Línea |
 |---|---|---|---|
 | `error` | **Warning** | &quot;qBittorrent is reporting an error&quot; | `:249-252` |
@@ -1465,7 +1476,7 @@ return TimeSpan.FromSeconds((int)torrent.Eta);</code></pre>
 | `stalledDL` | **Warning** | &quot;The download is stalled with no connections&quot; | `:276-279` |
 | `missingFiles` | **Warning** | &quot;qBittorrent is reporting missing files&quot; | `:281-284` |
 | `metaDL` | Queued **si `dht: true`**, si no Warning | &quot;qBittorrent is downloading metadata&quot; / &quot;qBittorrent cannot resolve magnet link with DHT disabled&quot; | `:286-299` |
-| `forcedMetaDL` | igual que `metaDL` | igual | `:287` |
+| `forcedMetaDL` | igual que `metaDL` | igual que `metaDL` | `:287` |
 | `forcedDL` | Downloading | — | `:301` |
 | `moving` | Downloading | — | `:302` |
 | `downloading` | Downloading | — | `:303` |
@@ -1580,7 +1591,7 @@ return TimeSpan.FromSeconds((int)torrent.Eta);</code></pre>
 <tr>
 <td><code translate="no" v-pre>forcedMetaDL</code></td>
 <td>igual que <code translate="no" v-pre>metaDL</code></td>
-<td>igual</td>
+<td>igual que <code translate="no" v-pre>metaDL</code></td>
 <td><code translate="no" v-pre>:287</code></td>
 </tr>
 <tr>
@@ -1613,13 +1624,36 @@ return TimeSpan.FromSeconds((int)torrent.Eta);</code></pre>
 </retype-table>
 <p>Notas que un shim debe tener en cuenta:</p>
 <ul>
-<li><strong>Un estado desconocido no lanza excepción.</strong> Registra <code translate="no" v-pre>_logger.Info($&quot;Unknown download state: {torrent.State}&quot;)</code> y pasa a Downloading (<code translate="no" v-pre>:307-311</code>). Esto es lo contrario del cliente SAB, donde un nombre de estado desconocido lanza una excepción dentro del deserializador y tumba todo el sondeo. Aun así, envía solo nombres de esta tabla.</li>
-<li><strong>Solo los estados Completed pueden importarse.</strong> <code translate="no" v-pre>CompletedDownloadService.Check</code> retorna de inmediato a menos que <code translate="no" v-pre>Status == Completed</code> (<code translate="no" v-pre>src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71</code>).</li>
-<li><strong>Todos los estados Completed ponen <code translate="no" v-pre>RemainingTime</code> a cero</strong> (<code translate="no" v-pre>:273</code>, con el comentario &quot;qBittorrent sends eta=8640000 for completed torrents&quot;).</li>
-<li><code translate="no" v-pre>metaDL</code> / <code translate="no" v-pre>forcedMetaDL</code> es la fase de &quot;magnet, sin metadatos todavía&quot;. El cliente <strong>no tiene timeout</strong>: está en Queued mientras el shim siga diciendo <code translate="no" v-pre>metaDL</code>, y nunca pasa a fallo por sí solo. Lo único que lo convierte en Warning es <code translate="no" v-pre>dht: false</code> en <code translate="no" v-pre>app/preferences</code> (<code translate="no" v-pre>:288</code>). El manejo de descargas fallidas de Sonarr se basa en la antigüedad del grab, no en este estado.</li>
-<li><code translate="no" v-pre>stalledDL</code> es la <em>advertencia</em> que ve el operador para un torrent que no avanza. Un shim sin concepto de peers nunca debería usarlo: un Warning en una descarga rastreada aparece en la cola como problema y es lo que inspecciona <code translate="no" v-pre>FailedDownloadService</code>.</li>
-<li><code translate="no" v-pre>error</code> y <code translate="no" v-pre>missingFiles</code> son Warning a propósito, &quot;so failed download handling isn&#x27;t triggered&quot; (<code translate="no" v-pre>:249</code>). Si un shim quiere que Sonarr ponga la release en la lista negra y la vuelva a buscar, un Warning <strong>no</strong> es la forma de pedirlo.</li>
+<li>
+<p><strong>Un estado desconocido no lanza una excepción.</strong> Registra <code translate="no" v-pre>_logger.Info($&quot;Unknown download state: {torrent.State}&quot;)</code>
+y pasa a Downloading (<code translate="no" v-pre>:307-311</code>). Esto es lo contrario del cliente SAB, donde un
+nombre de estado desconocido lanza una excepción dentro del deserializador y tumba todo el sondeo. Aun así: envía solo nombres
+de esta tabla.</p>
+</li>
+<li>
+<p><strong>Solo los estados Completed pueden importarse.</strong> <code translate="no" v-pre>CompletedDownloadService.Check</code>
+retorna de inmediato a menos que <code translate="no" v-pre>Status == Completed</code>
+(<code translate="no" v-pre>src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71</code>).</p>
+</li>
+<li>
+<p><strong>Todos los estados Completed ponen <code translate="no" v-pre>RemainingTime</code> a cero</strong> (<code translate="no" v-pre>:273</code>, comentario &quot;qBittorrent sends
+eta=8640000 for completed torrents&quot;).</p>
+</li>
+<li>
+<p><code translate="no" v-pre>metaDL</code> / <code translate="no" v-pre>forcedMetaDL</code> es la fase de &quot;magnet, sin metadatos todavía&quot;. <strong>No hay tiempo de espera</strong> en el
+cliente: está en Queued mientras el shim siga diciendo <code translate="no" v-pre>metaDL</code>, y nunca pasa a fallo por sí solo. Lo único que lo convierte en Warning es <code translate="no" v-pre>dht: false</code> en
+<code translate="no" v-pre>app/preferences</code> (<code translate="no" v-pre>:288</code>). El manejo de descargas fallidas de Sonarr se basa en la antigüedad del grab, no en este
+estado.</p>
+</li>
+<li>
+<p><code translate="no" v-pre>stalledDL</code> es la <em>advertencia</em> que ve el operador para un torrent que no se mueve. Un shim sin concepto de peers nunca debería usarlo: un Warning en una descarga rastreada aparece en la cola como problema y es lo que inspecciona <code translate="no" v-pre>FailedDownloadService</code>.</p>
+</li>
+<li>
+<p><code translate="no" v-pre>error</code> y <code translate="no" v-pre>missingFiles</code> son Warnings a propósito, &quot;so failed download handling isn&#x27;t triggered&quot;
+(<code translate="no" v-pre>:249</code>). Si un shim quiere que Sonarr ponga la descarga en la lista negra y vuelva a buscarla, un Warning <strong>no</strong> es la forma de pedirlo.</p>
+</li>
 </ul>
+<hr>
 <h2 id="3-move-vs-copy--the-exact-condition-and-the-recipe">3. Mover vs copiar — la condición exacta y la receta</h2>
 <h3 id="31-the-gate">3.1 La compuerta</h3>
 <p><code translate="no" v-pre>QBittorrent.cs:240-245</code>, textualmente incluido el comentario que lo explica:</p>
@@ -1770,7 +1804,7 @@ if (importMode == ImportMode.Auto)
 <code translate="no" v-pre>should_not_be_removable_and_should_not_allow_move_files_if_max_ratio_is_not_set</code>
 (Sonarr <code translate="no" v-pre>QBittorrentFixture.cs:691-701</code>, Radarr <code translate="no" v-pre>:690-700</code>): límites globales desactivados, torrent pausado, ratio 1.0, <code translate="no" v-pre>CanMoveFiles == false</code>.</p>
 <h3 id="35-the-recipe">3.5 La receta</h3>
-<p>Para cada torrent que un shim quiere importar con <strong>move</strong>:</p>
+<p>Para cada torrent que un shim quiera importar con <strong>mover</strong>:</p>
 <div id="35-the-recipe-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-json"><code v-pre class="language-json">{
   &quot;state&quot;: &quot;pausedUP&quot;,
@@ -1781,9 +1815,10 @@ if (importMode == ImportMode.Auto)
   &quot;last_activity&quot;: 1756252800
 }</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>ratio_limit: 0</code> toma la primera rama (<code translate="no" v-pre>0 &gt;= 0</code>, y <code translate="no" v-pre>0 - 0 &lt;= 0.001</code>) y las preferencias globales nunca se consultan, así que <code translate="no" v-pre>max_ratio_enabled</code> puede quedarse en <code translate="no" v-pre>false</code> y el health check <code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code> no da problemas. Cualquier <code translate="no" v-pre>ratio_limit &gt;= ratio</code> dentro de <code translate="no" v-pre>0.001</code> funciona; <code translate="no" v-pre>0</code>/<code translate="no" v-pre>0</code> es el único caso que no necesita coordinación.</p>
-<p>Sobre <code translate="no" v-pre>pausedUP</code> vs <code translate="no" v-pre>stoppedUP</code>: <strong>develop los trata igual</strong>, tanto en la condición <code translate="no" v-pre>CanMoveFiles</code> (<code translate="no" v-pre>:244</code>) como en el mapa de estados (<code translate="no" v-pre>:266-267</code>), y cada fixture de seed-limit es un par de <code translate="no" v-pre>[TestCase]</code> que los cubre a los dos. <code translate="no" v-pre>stoppedUP</code> es la forma de qBittorrent 5 (<code translate="no" v-pre>serialize_torrent.cpp:54-55</code>; <code translate="no" v-pre>pausedUP</code> ya no existe en master). <code translate="no" v-pre>pausedUP</code> es la opción más segura frente a builds <em>publicados</em> de *arr, porque la rama de <code translate="no" v-pre>stoppedUP</code> se añadió cuando llegó qBittorrent 5, y las versiones antiguas de Sonarr v4 / Radarr v5 solo conocen <code translate="no" v-pre>pausedUP</code>. Ese último punto es una inferencia sobre etiquetas antiguas, no algo que las fuentes de develop de arriba demuestren.</p>
-<p>Y lo que no depende del shim: <strong>&quot;Remove Completed&quot; tiene que seguir activado en la configuración de download client de *arr.</strong> Viene activado por defecto (<code translate="no" v-pre>DownloadClientDefinition.cs:17</code>). Documéntalo, porque desactivarlo convierte en silencio cada importación en una descarga completa.</p>
+<p><code translate="no" v-pre>ratio_limit: 0</code> entra por la primera rama (<code translate="no" v-pre>0 &gt;= 0</code>, y <code translate="no" v-pre>0 - 0 &lt;= 0.001</code>) y nunca se consultan las preferencias globales, así que <code translate="no" v-pre>max_ratio_enabled</code> puede quedarse en <code translate="no" v-pre>false</code> y el health check <code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code> no se activa. Cualquier <code translate="no" v-pre>ratio_limit &gt;= ratio</code> dentro de <code translate="no" v-pre>0.001</code> funciona; <code translate="no" v-pre>0</code>/<code translate="no" v-pre>0</code> es el único que no necesita coordinación.</p>
+<p>Sobre <code translate="no" v-pre>pausedUP</code> vs <code translate="no" v-pre>stoppedUP</code>: <strong>develop los trata exactamente igual</strong>, tanto en la compuerta <code translate="no" v-pre>CanMoveFiles</code> (<code translate="no" v-pre>:244</code>) como en el mapa de estados (<code translate="no" v-pre>:266-267</code>), y cada fixture de límite de seed es un par <code translate="no" v-pre>[TestCase]</code> que cubre ambos. <code translate="no" v-pre>stoppedUP</code> es la forma que usa qBittorrent 5 (<code translate="no" v-pre>serialize_torrent.cpp:54-55</code>; <code translate="no" v-pre>pausedUP</code> ya no existe en master). <code translate="no" v-pre>pausedUP</code> es la opción más segura frente a builds <em>publicados</em> de *arr, porque el caso <code translate="no" v-pre>stoppedUP</code> se añadió cuando llegó qBittorrent 5, y los builds más antiguos de Sonarr v4 / Radarr v5 solo conocen <code translate="no" v-pre>pausedUP</code>. Ese último punto es una suposición sobre etiquetas antiguas, no algo que demuestren las fuentes de develop mencionadas arriba.</p>
+<p>Y lo que no está en manos del shim: <strong>&quot;Remove Completed&quot; tiene que seguir activado en la configuración de download-client de la *arr.</strong> Viene activado por defecto (<code translate="no" v-pre>DownloadClientDefinition.cs:17</code>). Documéntalo, porque desactivarlo convierte en silencio cada importación en una descarga completa.</p>
+<hr>
 <h2 id="4-outputpath--where-the-arr-is-told-to-import-from">4. <code translate="no" v-pre>OutputPath</code> — de dónde le dice el *arr que importe</h2>
 <h3 id="41-the-261-path-content_path">4.1 La ruta de 2.6.1 en adelante: <code translate="no" v-pre>content_path</code></h3>
 <p><code translate="no" v-pre>QBittorrent.cs:314-325</code>:</p>
@@ -1885,26 +1920,24 @@ return result;</code></pre>
 <p>Fíjate en la tercera fila: es la raíz de <code translate="no" v-pre>files[0]</code>, no una raíz común calculada, así que <strong>un shim en esta ruta debe listar los archivos en un orden donde la primera entrada lleve la carpeta del release</strong>. Un shim que reporte webapi <code translate="no" v-pre>&gt;= 2.6.1</code> nunca llega aquí, y es una razón más para reportar <code translate="no" v-pre>2.11.2</code>.</p>
 <p><code translate="no" v-pre>previousImportAttempt</code> es un parámetro de <code translate="no" v-pre>GetImportItem</code> (<code translate="no" v-pre>:338</code>) y <strong>nunca se lee</strong> en esta implementación. No se guarda nada sobre un intento fallido.</p>
 <h3 id="43-when-the-path-is-wrong-and-how-often-it-is-retried">4.3 Cuándo la ruta es incorrecta y con qué frecuencia se reintenta</h3>
-<p>No hay backoff ni límite de intentos en esta ruta.</p>
+<p>No hay backoff ni límite de intentos en ningún punto de esta ruta.</p>
 <ul>
-<li><code translate="no" v-pre>CompletedDownloadService.Check</code> se ejecuta para cada descarga rastreada en estado <code translate="no" v-pre>Downloading</code> o
-<code translate="no" v-pre>ImportBlocked</code>, en cada actualización
+<li><code translate="no" v-pre>CompletedDownloadService.Check</code> se ejecuta para cada descarga rastreada en estado <code translate="no" v-pre>Downloading</code> o <code translate="no" v-pre>ImportBlocked</code>, en cada actualización
 (<code translate="no" v-pre>src/NzbDrone.Core/Download/TrackedDownloads/DownloadMonitoringService.cs:125-129</code>).</li>
-<li><code translate="no" v-pre>Check</code> llama primero a <code translate="no" v-pre>SetImportItem</code> <strong>(<code translate="no" v-pre>CompletedDownloadService.cs:73</code>)</strong>, que es
-<code translate="no" v-pre>_provideImportItemService.ProvideImportItem(...)</code> → <code translate="no" v-pre>client.GetImportItem(...)</code>
-(<code translate="no" v-pre>:290-293</code>, <code translate="no" v-pre>src/NzbDrone.Core/Download/ProvideImportItemService.cs:17-22</code>). Por eso <code translate="no" v-pre>OutputPath</code> se vuelve a calcular desde la fila actual de <code translate="no" v-pre>torrents/info</code> en cada consulta.</li>
-<li>Los fallos de <code translate="no" v-pre>ValidatePath</code> (<code translate="no" v-pre>:295-313</code>) generan un Warning y dejan el estado en <code translate="no" v-pre>Downloading</code>, así que la siguiente consulta lo intenta de nuevo desde cero:
+<li><code translate="no" v-pre>Check</code> llama primero a <code translate="no" v-pre>SetImportItem</code> <strong>(<code translate="no" v-pre>CompletedDownloadService.cs:73</code>)</strong>, que es <code translate="no" v-pre>_provideImportItemService.ProvideImportItem(...)</code> → <code translate="no" v-pre>client.GetImportItem(...)</code>
+(<code translate="no" v-pre>:290-293</code>, <code translate="no" v-pre>src/NzbDrone.Core/Download/ProvideImportItemService.cs:17-22</code>). Así que <code translate="no" v-pre>OutputPath</code> se vuelve a calcular a partir de la fila actual de <code translate="no" v-pre>torrents/info</code> en cada consulta.</li>
+<li>Los fallos de <code translate="no" v-pre>ValidatePath</code> (<code translate="no" v-pre>:295-313</code>) generan un Warning y dejan el estado en <code translate="no" v-pre>Downloading</code>, así que la siguiente consulta vuelve a intentarlo desde cero:
 <ul>
 <li>ruta de salida vacía → &quot;Download doesn&#x27;t contain intermediate path, Skipping.&quot;</li>
-<li>ruta de un sistema operativo distinto → &quot;[{0}] is not a valid local path. You may need a Remote Path Mapping. …&quot;</li>
+<li>ruta con el SO equivocado → &quot;[{0}] is not a valid local path. You may need a Remote Path Mapping. …&quot;</li>
 </ul>
 </li>
-<li><code translate="no" v-pre>Import</code> también llama a <code translate="no" v-pre>SetImportItem</code> al entrar (<code translate="no" v-pre>:130</code>) antes de volver a leer
-<code translate="no" v-pre>trackedDownload.ImportItem.OutputPath.FullPath</code> (<code translate="no" v-pre>:147</code>), y lo dispara <code translate="no" v-pre>DownloadProcessingService</code> desde el estado <code translate="no" v-pre>ImportPending</code>
-(<code translate="no" v-pre>src/NzbDrone.Core/Download/DownloadProcessingService.cs:61-63</code>). Si una importación falla, el estado se queda en <code translate="no" v-pre>ImportPending</code> (<code translate="no" v-pre>:158</code>) o pasa a <code translate="no" v-pre>ImportBlocked</code> (<code translate="no" v-pre>:196</code>); en ambos casos se vuelve a procesar.</li>
-<li>Una ruta que existe pero no da nada importable produce &quot;No files found are eligible for import in {0}&quot; (<code translate="no" v-pre>:162</code>) y se queda en <code translate="no" v-pre>ImportPending</code>.</li>
+<li><code translate="no" v-pre>Import</code> también llama a <code translate="no" v-pre>SetImportItem</code> al entrar (<code translate="no" v-pre>:130</code>) antes de volver a leer <code translate="no" v-pre>trackedDownload.ImportItem.OutputPath.FullPath</code> (<code translate="no" v-pre>:147</code>), y lo dispara el estado <code translate="no" v-pre>ImportPending</code> desde <code translate="no" v-pre>DownloadProcessingService</code>
+(<code translate="no" v-pre>src/NzbDrone.Core/Download/DownloadProcessingService.cs:61-63</code>). Un import fallido deja el estado en <code translate="no" v-pre>ImportPending</code> (<code translate="no" v-pre>:158</code>) o lo pasa a <code translate="no" v-pre>ImportBlocked</code> (<code translate="no" v-pre>:196</code>); ambos se vuelven a procesar.</li>
+<li>Una ruta que existe pero no produce nada importable da &quot;No files found are eligible for import in {0}&quot; (<code translate="no" v-pre>:162</code>) y se queda en <code translate="no" v-pre>ImportPending</code>.</li>
 </ul>
-<p><strong>Consecuencia para un shim: <code translate="no" v-pre>content_path</code> puede estar mal durante un rato.</strong> Informa el torrent como Downloading (o Queued) hasta que la carpeta exista de verdad y los tamaños de sus archivos sean definitivos. Así el cliente seguirá consultando. Si informas Completed demasiado pronto, gastas un intento de importación contra una carpeta que no está lista. Y peor aún: el *arr puede mover un archivo con tamaño parcial y luego fallar en <code translate="no" v-pre>VerifyFile</code>, después de haber vaciado ya el origen. Es la misma trampa que está documentada para el endpoint de SAB (<a href="../../guides/sonarr-radarr/">sabnzbd.md</a>, <em>Qué pasa en un grab</em>, paso 5).</p>
+<p><strong>Consecuencia para un shim: <code translate="no" v-pre>content_path</code> puede estar mal durante un tiempo.</strong> Reporta el torrent como Downloading (o Queued) hasta que la carpeta exista de verdad y los tamaños de sus archivos sean definitivos, y el cliente seguirá consultando. Reportar Completed demasiado pronto cuesta un intento de import contra una carpeta que no está lista y, peor aún, el *arr puede mover un archivo con tamaño parcial y luego fallar en <code translate="no" v-pre>VerifyFile</code>, después de haber vaciado el origen. Es la misma trampa documentada para el endpoint de SAB (<a href="../../guides/sonarr-radarr/">sabnzbd.md</a>, <em>What happens on a grab</em>, step 5).</p>
+<hr>
 <h2 id="5-the-post-import-sequence">5. La secuencia posterior a la importación</h2>
 <h3 id="51-what-fires-in-order">5.1 Qué se dispara, y en qué orden</h3>
 <p><code translate="no" v-pre>DownloadEventHub.Handle(DownloadCompletedEvent)</code>
@@ -1989,8 +2022,9 @@ como error y el elemento <em>no</em> se marca como Removed, así que se reintent
 <li>Un <code translate="no" v-pre>torrents/delete</code> para un <strong>hash desconocido</strong> debería seguir respondiendo 200. El qBittorrent real lo hace (wiki, <em>Delete torrents</em>: &quot;200 | All scenarios&quot;), y un error aquí se registra como error y se reintenta en cada sondeo para siempre.</li>
 </ul>
 <h3 id="53-markitemasimported-and-the-post-import-category">5.3 <code translate="no" v-pre>MarkItemAsImported</code> y la categoría posterior a la importación</h3>
-<p><code translate="no" v-pre>QBittorrent.cs:52-69</code> establece la categoría posterior a la importación cuando <code translate="no" v-pre>TvImportedCategory</code> / <code translate="no" v-pre>MovieImportedCategory</code> está configurada y es distinta de la categoría principal. Se llama para <strong>cada</strong> importación completada (<code translate="no" v-pre>DownloadEventHub.cs:54</code>), antes de decidir si se elimina.</p>
-<p>Si un shim respeta <code translate="no" v-pre>setCategory</code> y mueve de verdad el torrent fuera de la categoría consultada, el torrent desaparece de la siguiente consulta a <code translate="no" v-pre>torrents/info?category=…</code>. Eso es justamente para lo que sirve el ajuste, y lo que la UI muestra como <code translate="no" v-pre>DownloadClientHasPostImportCategory</code> (<code translate="no" v-pre>src/NzbDrone.Core/Queue/QueueService.cs:84</code>, obtenido de <code translate="no" v-pre>DownloadClientItemClientInfo.HasPostImportCategory</code>, <code translate="no" v-pre>QBittorrent.cs:234</code>). Aceptar la llamada y registrar la nueva categoría es el comportamiento correcto; rechazarla solo produce una advertencia (<code translate="no" v-pre>:62-67</code>).</p>
+<p><code translate="no" v-pre>QBittorrent.cs:52-69</code> establece la categoría posterior a la importación cuando <code translate="no" v-pre>TvImportedCategory</code> / <code translate="no" v-pre>MovieImportedCategory</code> está configurada y es distinta de la categoría principal. Se llama en <strong>cada</strong> importación completada (<code translate="no" v-pre>DownloadEventHub.cs:54</code>), antes de decidir si se elimina.</p>
+<p>Si un shim respeta <code translate="no" v-pre>setCategory</code> y realmente mueve el torrent fuera de la categoría consultada, el torrent desaparece de la siguiente consulta a <code translate="no" v-pre>torrents/info?category=…</code>. Eso es justamente para lo que sirve el ajuste, y lo que la interfaz muestra como <code translate="no" v-pre>DownloadClientHasPostImportCategory</code> (<code translate="no" v-pre>src/NzbDrone.Core/Queue/QueueService.cs:84</code>, obtenido de <code translate="no" v-pre>DownloadClientItemClientInfo.HasPostImportCategory</code>, <code translate="no" v-pre>QBittorrent.cs:234</code>). Aceptar la llamada y registrar la nueva categoría es el comportamiento correcto; rechazarla solo genera una advertencia (<code translate="no" v-pre>:62-67</code>).</p>
+<hr>
 <h2 id="6-test--every-check-in-order-and-its-message">6. <code translate="no" v-pre>Test()</code>: cada comprobación, en orden, y su mensaje</h2>
 <p><code translate="no" v-pre>DownloadClientBase.Test()</code> (<code translate="no" v-pre>src/NzbDrone.Core/Download/DownloadClientBase.cs:148-163</code>) envuelve todo el proceso: <strong>cualquier excepción que escape se convierte en</strong> <code translate="no" v-pre>ValidationFailure(&quot;&quot;, &quot;Test was aborted due to an error: &quot; + ex.Message)</code>.</p>
 <p><code translate="no" v-pre>QBittorrent.Test(List&lt;ValidationFailure&gt;)</code> (<code translate="no" v-pre>:418-429</code>):</p>
@@ -2118,10 +2152,9 @@ if (Settings.TvCategory.IsNotNullOrWhiteSpace() &amp;&amp; !labels.ContainsKey(S
 <p appName="">Fallo: propiedad <code translate="no" v-pre>TvCategory</code> / <code translate="no" v-pre>MovieCategory</code> (o <code translate="no" v-pre>TvImportedCategory</code> / <code translate="no" v-pre>MovieImportedCategory</code>),
 mensaje &quot;Configuration of category failed&quot;, detalle &quot; was unable to add the label to
 qBittorrent.&quot;</p>
-<p>Así que un shim tiene dos opciones: o incluye desde el principio las categorías configuradas para que <code translate="no" v-pre>torrents/categories</code> ya las contenga, o acepta <code translate="no" v-pre>createCategory</code> y lo refleja en la siguiente respuesta de <code translate="no" v-pre>torrents/categories</code>. <strong>No hay una tercera opción</strong>: el cliente vuelve a leer y falla si la clave sigue sin aparecer.</p>
-<p>Los nombres de categoría se comparan <strong>exactamente</strong>, distinguiendo mayúsculas y minúsculas (<code translate="no" v-pre>Dictionary&lt;string, …&gt;.ContainsKey</code> con el comparador ordinal por defecto).</p>
+<p>Así que un shim tiene dos opciones: o incluye desde el principio las categorías configuradas para que <code translate="no" v-pre>torrents/categories</code> ya las contenga, o acepta <code translate="no" v-pre>createCategory</code> y lo refleja en la siguiente respuesta de <code translate="no" v-pre>torrents/categories</code>. <strong>No hay una tercera opción</strong>: el cliente vuelve a leer la lista y falla si la clave sigue sin aparecer. Los nombres de categoría se comparan <strong>exactamente</strong>, distinguiendo mayúsculas y minúsculas (<code translate="no" v-pre>Dictionary&lt;string, …&gt;.ContainsKey</code> con el comparador ordinal por defecto).</p>
 <p>Ojo con el manejo de <code translate="no" v-pre>TvImportedCategory</code>: la categoría posterior a la importación también se comprueba y se crea aquí, aunque solo se use después de una importación. Si el operador la configura, tiene que existir.</p>
-<p><code translate="no" v-pre>QBittorrentSettingsValidator</code> (<code translate="no" v-pre>QBittorrentSettings.cs:23-24</code>) ya rechaza los nombres de categoría que coincidan con <code translate="no" v-pre>^([^\\\/](\/?[^\\\/])*)?$</code>: sin barra invertida, sin <code translate="no" v-pre>//</code>, sin <code translate="no" v-pre>/</code> al principio ni al final, antes de hacer ninguna petición.</p>
+<p><code translate="no" v-pre>QBittorrentSettingsValidator</code> (<code translate="no" v-pre>QBittorrentSettings.cs:23-24</code>) ya rechaza los nombres de categoría que coincidan con <code translate="no" v-pre>^([^\\\/](\/?[^\\\/])*)?$</code>, es decir, sin barra invertida, sin <code translate="no" v-pre>//</code> y sin <code translate="no" v-pre>/</code> al principio o al final, antes de hacer ninguna petición.</p>
 <h3 id="63-testprioritysupport-558-597--the-queueing-health-check">6.3 <code translate="no" v-pre>TestPrioritySupport</code> (<code translate="no" v-pre>:558-597</code>): la comprobación de salud <code translate="no" v-pre>queueing</code></h3>
 <div id="63-testprioritysupport-558-597--the-queueing-health-check-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">var recentPriorityDefault = Settings.RecentTvPriority == (int)QBittorrentPriority.Last;
@@ -2139,7 +2172,8 @@ your qBittorrent settings. Enable it in qBittorrent or select &#x27;Last&#x27; a
 <h3 id="64-testgettorrents-599-612">6.4 <code translate="no" v-pre>TestGetTorrents</code> (<code translate="no" v-pre>:599-612</code>)</h3>
 <p><code translate="no" v-pre>Proxy.GetTorrents(Settings)</code>; cualquier excepción se convierte en <code translate="no" v-pre>(&quot;&quot;, &quot;Failed to get the list of torrents: {exceptionMessage}&quot;)</code>. Esta es la comprobación que detecta un cuerpo <code translate="no" v-pre>torrents/info</code> mal formado: un objeto JSON en lugar de un array, un enum no válido o un <code translate="no" v-pre>size</code> que no es numérico.</p>
 <h3 id="65-the-dht-check">6.5 La comprobación <code translate="no" v-pre>dht</code></h3>
-<p>Ahora mismo <code translate="no" v-pre>Test()</code> no tiene ninguna comprobación de DHT específica. <code translate="no" v-pre>dht</code> se consulta al capturar la release (<code translate="no" v-pre>:73-76</code>, magnets sin trackers) y al consultar el estado (<code translate="no" v-pre>:288</code>, la rama <code translate="no" v-pre>metaDL</code>). Un shim que devuelva <code translate="no" v-pre>dht: false</code> pasa la prueba de conexión y luego rechaza cada magnet sin trackers con <code translate="no" v-pre>ReleaseDownloadException(&quot;Magnet not supported by download client. …&quot;)</code> (<code translate="no" v-pre>TorrentClientBase.cs:115</code>). <strong>Devuelve <code translate="no" v-pre>dht: true</code>.</strong></p>
+<p>No hay ninguna comprobación de DHT específica en <code translate="no" v-pre>Test()</code>. <code translate="no" v-pre>dht</code> se consulta al capturar la release (<code translate="no" v-pre>:73-76</code>, magnets sin trackers) y al hacer polling (<code translate="no" v-pre>:288</code>, la rama <code translate="no" v-pre>metaDL</code>). Un shim que informe <code translate="no" v-pre>dht: false</code> pasa la prueba de conexión y luego rechaza todos los magnets sin trackers con <code translate="no" v-pre>ReleaseDownloadException(&quot;Magnet not supported by download client. …&quot;)</code> (<code translate="no" v-pre>TorrentClientBase.cs:115</code>). <strong>Informa <code translate="no" v-pre>dht: true</code>.</strong></p>
+<hr>
 <h2 id="7-parsing-and-import-consequences-a-shim-should-know">7. Análisis e importación: consecuencias que un shim debe conocer</h2>
 <h3 id="71-name-becomes-title-and-title-is-used-for-three-different-things">7.1 <code translate="no" v-pre>name</code> se convierte en <code translate="no" v-pre>Title</code>, y <code translate="no" v-pre>Title</code> se usa para tres cosas distintas</h3>
 <p><code translate="no" v-pre>DownloadClientItem.Title = torrent.Name</code> (<code translate="no" v-pre>QBittorrent.cs:232</code>). Aguas abajo:</p>
@@ -2259,12 +2293,13 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@&quot;^\
 <p><code translate="no" v-pre>IsFileLocked</code> se <strong>omite por completo cuando hay un item del download client</strong> (<code translate="no" v-pre>:187-199</code>, <code translate="no" v-pre>:295-304</code>): la comprobación de bloqueo solo se ejecuta en escaneos manuales o de root folder. Un shim nunca tiene que preocuparse por ello.</p>
 <hr>
 <h2 id="8-the-health-checks">8. Las comprobaciones de salud</h2>
-<p>Las tres son compartidas con el cliente SAB y se analizan en <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §6</a>. Lo específico de qBittorrent:</p>
+<p>Las tres son compartidas con el cliente SAB y se analizan en <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §6</a>. Lo específico de qBittorrent es lo siguiente:</p>
 <ul>
-<li><strong><code translate="no" v-pre>RemotePathMappingCheck</code></strong> (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs:59-173</code>) recorre <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code>. En qBittorrent es la única carpeta calculada en <code translate="no" v-pre>QBittorrent.cs:377-407</code>: el <code translate="no" v-pre>save_path</code> global, sobrescrito o ampliado por el <code translate="no" v-pre>savePath</code> de la categoría configurada (§1.5). Debe ser una ruta válida para el SO <strong>en el que corre el *arr</strong> (<code translate="no" v-pre>:68-113</code>) y debe existir <strong>en el host del *arr</strong> (<code translate="no" v-pre>:115-158</code>). No hace falta que tenga permisos de escritura. <code translate="no" v-pre>IsLocalhost</code> es <code translate="no" v-pre>Settings.Host == &quot;127.0.0.1&quot; || Settings.Host == &quot;localhost&quot;</code> (<code translate="no" v-pre>:406</code>) y solo cambia cuál de los tres mensajes de error se muestra.</li>
-<li><strong><code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code></strong> (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:33-66</code>) avisa siempre que <code translate="no" v-pre>GetStatus().RemovesCompletedDownloads</code> es true, es decir, siempre que el flag derivado de §1.4 sea true. Mantén <code translate="no" v-pre>max_ratio_enabled</code> y <code translate="no" v-pre>max_seeding_time_enabled</code> en false (lo que ya hace la receta de §3.5) y no mostrará nada.</li>
-<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck</code></strong> es el único punto en el que los dos repos realmente difieren: Sonarr avisa solo cuando una carpeta raíz es igual a una carpeta de salida; Radarr también cuando una carpeta raíz contiene una. El análisis completo está en <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §6.1</a>. La regla práctica es la misma aquí: no pongas una carpeta raíz igual a la ruta de guardado ni por encima de ella, y tampoco dentro de ella. <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> es una carpeta hermana de <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code>.</li>
+<li><strong><code translate="no" v-pre>RemotePathMappingCheck</code></strong> (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs:59-173</code>) recorre <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code>. En qBittorrent esa es la única carpeta que calcula <code translate="no" v-pre>QBittorrent.cs:377-407</code>: el <code translate="no" v-pre>save_path</code> global, reemplazado o ampliado por el <code translate="no" v-pre>savePath</code> de la categoría configurada (§1.5). Debe ser una ruta válida para el SO donde corre el *arr (<code translate="no" v-pre>:68-113</code>) y debe <strong>existir en el host del *arr</strong> (<code translate="no" v-pre>:115-158</code>). No hace falta que se pueda escribir en ella. <code translate="no" v-pre>IsLocalhost</code> es <code translate="no" v-pre>Settings.Host == &quot;127.0.0.1&quot; || Settings.Host == &quot;localhost&quot;</code> (<code translate="no" v-pre>:406</code>) y solo cambia cuál de los tres mensajes de error se muestra.</li>
+<li><strong><code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code></strong> (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:33-66</code>) avisa siempre que <code translate="no" v-pre>GetStatus().RemovesCompletedDownloads</code> sea true, es decir, siempre que la marca derivada de §1.4 sea true. Si mantienes <code translate="no" v-pre>max_ratio_enabled</code> y <code translate="no" v-pre>max_seeding_time_enabled</code> en false (que es lo que ya hace la receta de §3.5), no avisa.</li>
+<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck</code></strong> es el único punto en el que los dos repositorios realmente difieren: Sonarr avisa solo cuando una carpeta raíz <em>es igual</em> a una carpeta de salida, mientras que Radarr también avisa cuando una carpeta raíz <em>contiene</em> una. El análisis completo está en <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §6.1</a>. La regla práctica es la misma aquí: no pongas una carpeta raíz igual a la ruta de guardado ni por encima de ella, ni tampoco dentro de ella. <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> es hermana de <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code>.</li>
 </ul>
+<hr>
 <h2 id="9-sonarr-vs-radarr--the-complete-diff">9. Sonarr frente a Radarr: la diferencia completa</h2>
 <p>Verificado comparando por pares los archivos descargados (BOM y CRLF normalizados).</p>
 <retype-table copy-text="| Archivo | Diferencia |
@@ -2579,7 +2614,6 @@ el *arr ya está siguiendo.</p>
 <p>No hay nada que descargar, así que no existen <code translate="no" v-pre>progress</code>, <code translate="no" v-pre>eta</code>, <code translate="no" v-pre>dlspeed</code> ni <code translate="no" v-pre>metaDL</code> con sentido, punto. Es la misma limitación que documenta el endpoint de SAB (<a href="../../guides/sonarr-radarr/">sabnzbd.md</a>, <em>What works, and what does not</em>: &quot;No progress. A job is queued or it is completed&quot;). El mapeo natural es: <strong>Queued</strong> (<code translate="no" v-pre>queuedDL</code>) mientras la biblioteca todavía no lista el release, y <strong>Completed</strong> (<code translate="no" v-pre>pausedUP</code>) cuando ya aparece <em>y sus tamaños de archivo se han estabilizado</em>, con <code translate="no" v-pre>size</code> tomado de lo que declare el backend para que la entrada de la cola no quede en blanco.</p>
 <p>No uses <code translate="no" v-pre>metaDL</code> para el estado de espera a menos que <code translate="no" v-pre>dht: true</code> también se reporte. Solo entonces es Queued (<code translate="no" v-pre>:288-297</code>). <code translate="no" v-pre>queuedDL</code> es incondicional y no lleva ningún mensaje.</p>
 <p>No uses <code translate="no" v-pre>stalledDL</code>, <code translate="no" v-pre>error</code> ni <code translate="no" v-pre>missingFiles</code> para una espera transitoria: los tres son <strong>Warnings</strong> (§2) y aparecen en la cola como problemas.</p>
-<p>(Una traducción anterior fue rechazada: se lee como inglés, no como español. Mantén la estructura exactamente igual.)</p>
 <h3 id="115-deleting-hides-it-does-not-destroy">11.5 Borrar oculta; no destruye</h3>
 <p><code translate="no" v-pre>torrents/delete?deleteFiles=true</code> en qBittorrent real elimina el torrent y ejecuta <code translate="no" v-pre>rm -rf</code> sobre sus datos.
 Aquí solo debe borrar el registro: el release sigue sirviéndose desde el torrent del proveedor, y la
@@ -2587,13 +2621,9 @@ carpeta que quería el *arr ya desapareció sola, porque se marcó a sí misma c
 <a href="../../guides/magic/#deleting-hides-it-does-not-destroy">magic.md</a>). Este es justo el razonamiento que
 registra <code translate="no" v-pre>deleteFromHistory</code> de <code translate="no" v-pre>internal/sabnzbd</code> en <code translate="no" v-pre>internal/sabnzbd/api.go:596-609</code>.</p>
 <h3 id="116-everything-the-client-can-ask-for-that-has-nothing-to-apply-to">11.6 Todo lo que el cliente puede pedir y que no tiene nada a lo que aplicarse</h3>
-<p><code translate="no" v-pre>sequentialDownload</code>, <code translate="no" v-pre>firstLastPiecePrio</code>, <code translate="no" v-pre>contentLayout</code>, <code translate="no" v-pre>stopped</code>/<code translate="no" v-pre>paused</code>, <code translate="no" v-pre>setForceStart</code>,
-<code translate="no" v-pre>topPrio</code>, <code translate="no" v-pre>setShareLimits</code>, <code translate="no" v-pre>dlLimit</code>/<code translate="no" v-pre>upLimit</code>: acéptalos, responde 200 y no apliques nada. Solo dos
-tienen consecuencias observables si se rechazan: <code translate="no" v-pre>topPrio</code> (el 409 se ignora, cualquier otro código avisa) y
-<code translate="no" v-pre>setShareLimits</code> (el 404 se ignora), y ninguno de los dos bloquea una descarga.</p>
-<p><code translate="no" v-pre>contentLayout</code> merece una nota: el ajuste existe en las *arr precisamente para obligar a qBittorrent a
-mantener una carpeta de nivel superior, de modo que <code translate="no" v-pre>content_path != save_path</code>. Con <code translate="no" v-pre>__magic__</code> el layout
-siempre es una carpeta de todas formas (§11.2), así que el parámetro no tiene efecto y el operador puede dejarlo en Default.</p>
+<p><code translate="no" v-pre>sequentialDownload</code>, <code translate="no" v-pre>firstLastPiecePrio</code>, <code translate="no" v-pre>contentLayout</code>, <code translate="no" v-pre>stopped</code>/<code translate="no" v-pre>paused</code>, <code translate="no" v-pre>setForceStart</code>, <code translate="no" v-pre>topPrio</code>, <code translate="no" v-pre>setShareLimits</code>, <code translate="no" v-pre>dlLimit</code>/<code translate="no" v-pre>upLimit</code>: se aceptan, responden 200 y no aplican nada. Solo dos tienen consecuencias observables si se rechazan: <code translate="no" v-pre>topPrio</code> (el 409 se ignora en silencio, cualquier otro código genera una advertencia) y <code translate="no" v-pre>setShareLimits</code> (el 404 se ignora en silencio). Y ninguno de los dos bloquea una descarga.</p>
+<p><code translate="no" v-pre>contentLayout</code> merece una nota: el ajuste existe en las *arr precisamente para obligar a qBittorrent a mantener una carpeta de nivel superior, de modo que <code translate="no" v-pre>content_path != save_path</code>. Con <code translate="no" v-pre>__magic__</code> el diseño siempre es una carpeta de todos modos (§11.2), así que el parámetro no tiene efecto y el operador puede dejarlo en Default.</p>
+<hr>
 <h2 id="12-implementation-checklist-14-points">12. Lista de verificación de implementación (14 puntos)</h2>
 <ol>
 <li><strong>Solo API v2.</strong> Responde a <code translate="no" v-pre>/api/v2/app/webapiVersion</code> con <code translate="no" v-pre>2.11.2</code>, y devuelve <strong>404</strong> en <code translate="no" v-pre>/version/api</code> para que la sonda v1 falle limpiamente.</li>

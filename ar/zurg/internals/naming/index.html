@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -488,27 +488,24 @@ Name وOriginalName كلاهما releaseName، وHash الخاص بالتورن�
 <p>معرّف الإصدار، وهو نفسه الـ Hash الخاص به، هو <code translate="no" v-pre>hex(sha1(lowercase(nzb filename)))</code>
 وهو مبني على اسم ملف الـ NZB وليس على محتواه، لذلك إعادة حفظ الملف لا تُفقد التورنت المبني منه. اسم المجلد هو اسم الملف بدون امتداده، إلا إذا كان الجزء الأساسي من الاسم يبدو كـ hash أو يُمسح تماماً بعد التنظيف، وعندها يُستخدم اسم الـ NZB من بيانات <code translate="no" v-pre>&lt;head&gt;</code> الخاصة به. نعتمد اسم الملف لأنه الاسم الذي كتبه الـ indexer، والذي يحفظه برنامج التنزيل، والذي تبحث به الأتمتة عن الإصدار، بينما يعيد الـ indexers نشر الملفات كثيراً مع سطر موضوع مختلف في كتلة البيانات الوصفية. الدوال <code translate="no" v-pre>stemLooksJunk</code> و<code translate="no" v-pre>looksLikeHash</code> و<code translate="no" v-pre>sanitizeReleaseName</code> في <code translate="no" v-pre>internal/nzb/parse.go</code> تحسم الأسئلة الثلاثة، فتعامل معها كصندوق مغلق.</p>
 <h2 id="4-the-three-name-suffixes">4. لاحقات الأسماء الثلاثة</h2>
-<p><code translate="no" v-pre> {xxxxxx}</code>   على مجلد إصدار، عندما يشترك إصداران <strong>مختلفان</strong> في الاسم:
-ستة أحرف سداسية عشرية من الـ infohash الخاص بذلك الإصدار. داخل
-المجموعة، يحتفظ الإصدار <strong>الأحدث إضافةً</strong> بالاسم المجرّد، ويأخذ
-كل إصدار آخر الوسم. يُحسم ذلك مرةً واحدةً عند كل تحديث بتمريرة
-ترى المكتبة كاملةً، ويُحفظ كـ KeySuffixed، فتبقى GetKey دالةً
-نقيّةً تعتمد على التورنت وحده
-(<code translate="no" v-pre>internal/torrent/key.go</code>, disambiguateNames). تورنت RD و NZB
-للإصدار نفسه إصداران مختلفان هنا، لأن الـ hash الخاص بالـ NZB هو
-sha1 لاسم ملفه.</p>
-<p><code translate="no" v-pre> (tag).ext</code>  على ملف يتكرر اسمه الأساسي داخل إصدار واحد، لأن zurg يسطّح شجرة
-التورنت في دليل واحد. الوسم هو المجلد الذي يميّز الملفات المتصادمة
-أصلاً، أي أقصر مكوّن في المسار يختلف عبر المجموعة، وإلا فستة أحرف
-سداسية عشرية من sha1 لمسار الملف. أي عمق يُعتمد، وما الذي يمكن
-أن يحمله المكوّن داخل اسم الملف، هما <code translate="no" v-pre>dupeTags</code> و <code translate="no" v-pre>sanitizeTag</code> في
-<code translate="no" v-pre>internal/torrent/dupenames.go</code>؛ عاملهما كصندوق أسود. المجموعة تضم
-كل ملفات القائمة، المحددة وغير المحددة، فالملف الذي يتوقف عن التحديد
-يبقى مرتبطاً بالمفتاح الذي سُجّل به. الاستثناء الوحيد هو <code translate="no" v-pre>__magic__</code>:
-يعرض الشجرة الحقيقية للإصدار بلا أي وسوم، لأن المجلدات تميّز الملفات
-هناك؛ انظر القسم 8.</p>
-<p><code translate="no" v-pre>_xxxxxxxx</code>   على اسم ملف <strong>على القرص</strong> كان مدخله يحتوي أي حرف غير ASCII:
-ثمانية أحرف سداسية عشرية من sha256 لذلك المدخل. القسم 6.
+<p>توجد ثلاث صيغ للاحقات. وهي لا علاقة لبعضها ببعض.</p>
+<p><code translate="no" v-pre> {xxxxxx}</code>   على مجلد الإصدار، عندما يشترك إصداران مختلفان في الاسم:
+ست خانات سداسية عشرية من الـ infohash الخاص بالإصدار نفسه. داخل المجموعة،
+يحتفظ الأحدث إضافةً بالاسم الأساسي دون لاحقة، ويأخذ كل إصدار آخر الوسم.
+يُحسم هذا مرة واحدة عند كل تحديث، عبر مرور يرى المكتبة كلها، ويُحفظ كـ KeySuffixed،
+بحيث تبقى GetKey دالة نقية تعتمد على التورنت وحده (<code translate="no" v-pre>internal/torrent/key.go</code>, disambiguateNames).
+تورنت RD ونسخة NZB للإصدار نفسه يُعدّان هنا إصدارين مختلفين،
+لأن الـ hash الخاص بملف NZB هو sha1 لاسم ملفه.</p>
+<p><code translate="no" v-pre> (tag).ext</code>  على ملف يتكرر اسمه الأساسي داخل إصدار واحد، لأن zurg يسطّح شجرة التورنت إلى مجلد واحد.
+الوسم هو المجلد الذي يميّز الملفات المتعارضة أصلاً — أقصر مكوّن مسار متميّز عبر المجموعة —
+وإلا فست خانات سداسية عشرية من sha1 لمسار الملف. أي عمق يُعتمد، وما الذي يمكن أن يحمله
+المكوّن داخل اسم الملف، هما <code translate="no" v-pre>dupeTags</code> و<code translate="no" v-pre>sanitizeTag</code> في <code translate="no" v-pre>internal/torrent/dupenames.go</code>؛
+تعامل معهما كصندوق أسود. المجموعة تضم كل ملف في القائمة، محدداً كان أو غير محدد،
+فالملف الذي يُلغى تحديده ما زال يُحلّ إلى المفتاح الذي سُجّل به.
+<code translate="no" v-pre>__magic__</code> هو الاستثناء الوحيد: يعرض الشجرة الحقيقية للإصدار دون أي وسوم فيها،
+لأن المجلدات تميّز الملفات هناك — انظر القسم 8.</p>
+<p><code translate="no" v-pre>_xxxxxxxx</code>   على اسم ملف على القرص (ON-DISK) إذا احتوى المُدخل على أي حرف غير ASCII:
+ثماني خانات سداسية عشرية من sha256 لذلك المُدخل. القسم 6.
 لا يظهر أبداً على نقطة التركيب.</p>
 <h2 id="5-file-names-inside-a-release">5. أسماء الملفات داخل الإصدار</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>. VisibleName(key, file) هي المرجع الوحيد للاسم الذي تعرضه نقطة التركيب، وللاسم الذي يجب أن يطابقه أي بحث. إذا وُجد File.Rename ولم تكن <code translate="no" v-pre>ignore_renames</code> مضبوطة على false، فهو الاسم المستخدم. وإلا فالمفتاح SelectedFiles، الذي يحمل أصلاً وسم القسم 4. أما GetFilename فيعيد <code translate="no" v-pre>filepath.Base(file.Path)</code> بدلاً من ذلك، وبالتالي يتخلص من ذلك الوسم. لذلك يجب أن يمر العرض والبحث كلاهما عبر VisibleName، وإلا فإن أي طلب لاسم موسوم لن يجد أي نتيجة، بينما تتشارك N ملفات الاسم المجرّد نفسه.</p>
@@ -536,11 +533,19 @@ int__all__       فهرس الهاش الداخلي</code></pre>
 <p><code translate="no" v-pre>__downloads__</code> و<code translate="no" v-pre>__magic__</code> ليسا فلاتر، لذلك يُضافان إلى قائمة الجذر يدوياً، ويظهر <code translate="no" v-pre>__magic__</code> فقط عند تفعيل magic. أي اسم يبدأ بـ <code translate="no" v-pre>int__</code> يُتجاهل تماماً من قائمة الجذر.</p>
 <p>لكل حساب مجلد إضافي واحد، وهو <code translate="no" v-pre>&quot;__&quot; + account name + &quot;__&quot;</code>، مثل <code translate="no" v-pre>__realdebrid__</code> و<code translate="no" v-pre>__torbox__</code> و<code translate="no" v-pre>__nzb__</code>، ويُبنى من كتلة providers. وهو يحدد أيضاً مكان القراءة: الملف المفتوح تحت <code translate="no" v-pre>__torbox__</code> يُقدَّم من TorBox حتى لو كان حساب آخر يملك الإصدار نفسه وكان سيفوز حسب ترتيب الإعدادات. الحساب الذي يتعارض اسمه مع اسم محجوز لا يحصل على مجلد، ويُصدر zurg تحذيراً. كل ما عدا ذلك في الجذر هو مفتاح من كتلة <code translate="no" v-pre>directories:</code>، كما هو تماماً.</p>
 <h2 id="9-user-renames">9. إعادة التسمية من المستخدم</h2>
-<p><code translate="no" v-pre>internal/torrent/rename.go</code>، <code translate="no" v-pre>internal/torrent/rename_bulk.go</code></p>
-<p>إعادة التسمية مجرد عرض، وليست تغييرًا في أي شيء داخل حساب الـ debrid. تُحفظ في الحقل Torrent.Rename أو File.Rename، وتتغلب على كل الاشتقاقات المذكورة أعلاه، إلى أن يجعل <code translate="no" v-pre>ignore_renames: true</code> برنامج zurg يتجاهلها تمامًا.</p>
-<p>لا يُقبل اسم جديد للتورنت إلا إذا كان الاسم، بعد إزالة المسافات الزائدة، غير فارغ، ولا يحتوي على <code translate="no" v-pre>/</code> أو <code translate="no" v-pre>\</code>، ويساوي نفسه بعد تطبيق <code translate="no" v-pre>filepath.Clean</code> (وهذا يرفض <code translate="no" v-pre>.</code> و<code translate="no" v-pre>..</code> أيضًا)، ولا يتعارض مع مفتاح وصول موجود يعود إلى hash مختلف. عند التطبيق، تُعاد تسمية مفاتيح خرائط المجلدات، ويُكتب ملف <code translate="no" v-pre>.zurgtorrent</code> باسمه الجديد، ويَحذف فعلًا الملف القديم. إذا بقي الملف القديم، فعند إعادة التشغيل يُحمَّل الملفان معًا، وترجع إعادة التسمية إلى الاسم القديم بصمت.</p>
-<p>أداة إصلاح المواسم (<code translate="no" v-pre>/torrents/season-fix/plan</code> و<code translate="no" v-pre>/apply</code>) هي إعادة تسمية جماعية للملفات تعتمد على مطابقة الحلقات الخاصة بـ Plex نفسه. أما plan فهي للقراءة فقط، وتعطي سبب تخطي لكل ملف. وأما apply فتأخذ قائمة صريحة من الـ hashes، بدل خيار apply-all.</p>
-<p>تشغّل لوحة التحكم الاثنتين من <code translate="no" v-pre>/season-fix/</code>، وهي المكان الذي تُكتب فيه قواعد الربط وأسباب التخطي بوضوح للمشغّل.</p>
+<p><code translate="no" v-pre>internal/torrent/rename.go</code>, <code translate="no" v-pre>internal/torrent/rename_bulk.go</code></p>
+<p>إعادة التسمية مجرد عرض، وليست تغييرًا لأي شيء في حساب الـ debrid. تُخزَّن
+كـ Torrent.Rename أو File.Rename، وتتغلب على كل اشتقاق مذكور أعلاه، إلى أن
+يجعل <code translate="no" v-pre>ignore_renames: true</code> برنامج zurg يتجاهلها تمامًا.</p>
+<p>لا تُقبل إعادة تسمية الـ torrent إلا إذا كان الاسم، بعد إزالة المسافات الزائدة، غير فارغ،
+ولا يحتوي على <code translate="no" v-pre>/</code> أو <code translate="no" v-pre>\</code>، ويساوي نتيجة <code translate="no" v-pre>filepath.Clean</code> الخاصة به (وهذا يرفض أيضًا <code translate="no" v-pre>.</code>
+و <code translate="no" v-pre>..</code>)، ولا يتعارض مع مفتاح وصول موجود يخص hash مختلفًا. عند التطبيق، تُعاد
+تسمية مفاتيح خرائط المجلدات، ويُكتب الملف <code translate="no" v-pre>.zurgtorrent</code> باسمه الجديد ويُحذف
+الملف القديم. فإن بقي الملف القديم، سيحمّل برنامج zurg الاثنين عند إعادة التشغيل، وتعود إعادة التسمية إلى الاسم القديم بصمت.</p>
+<p>ميزة إصلاح المواسم (<code translate="no" v-pre>/torrents/season-fix/plan</code> و <code translate="no" v-pre>/apply</code>) هي إعادة تسمية جماعية للملفات
+تعتمد على مطابقة الحلقات الخاصة بـ Plex نفسه: plan للقراءة فقط ويعرض سبب التخطي لكل ملف،
+أما apply فيأخذ قائمة صريحة من hashes بدلًا من خيار apply-all. تشغّل لوحة التحكم الاثنين من
+<code translate="no" v-pre>/season-fix/</code>، وهي أيضًا المكان الذي تُكتب فيه قواعد التعيين وأسباب التخطي لتوضيحها للمشغّل.</p>
 <h2 id="10-consequences-for-anything-integrating-with-zurg">10. نتائج ذلك على أي تكامل مع zurg</h2>
 <p>إذا كنت تبني مساراً انطلاقاً من اسم التورنت (مزرعة روابط رمزية symlink farm، أو ربط مسار بعيد remote path mapping، أو سكربت)، فهذه هي الطرق التي قد يحدث بها خطأ:</p>
 <ol type="a" start="1">

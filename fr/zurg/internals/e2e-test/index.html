@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062259326" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769064231" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -841,14 +841,14 @@ Activer la réparation sans surveillance scannerait aussi et modifierait des ent
 <div id="rclone-mount-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/rclone_mount_integration.sh</code></pre>
 </doc-codeblock></div>
-<p>Suit le chemin qu&#x27;emprunte réellement un lecteur — FUSE → HTTP de zurg → Real-Debrid :</p>
+<p>Suit le chemin qu&#x27;un lecteur emprunte vraiment — FUSE → HTTP de zurg → Real-Debrid :</p>
 <retype-table copy-text="| Étape | Vérification |
 |------|-----------|
-| 2 | zurg monte son propre point de montage et journalise `Mount verification successful` |
-| 3 | les répertoires configurés sont visibles à la racine du point de montage |
-| 4a–4c | le fixture entre dans la bibliothèque, est servi en HTTP et atteint le point de montage. Les étapes sont séparées pour qu'un échec indique le maillon cassé, et pas seulement « pas dans le point de montage » |
+| 2 | zurg monte son propre point de montage et écrit `Mount verification successful` dans les logs |
+| 3 | les dossiers configurés sont visibles à la racine du montage |
+| 4a–4c | le fixture entre dans la bibliothèque, est servi en HTTP et arrive dans le montage — découpé en étapes pour qu'un échec indique l'étape qui a cassé plutôt que simplement « not in the mount » |
 | 5 | lire le fichier via FUSE renvoie de vrais octets |
-| 6 | arrêter zurg libère le point de montage |">
+| 6 | arrêter zurg libère le montage |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -860,15 +860,15 @@ Activer la réparation sans surveillance scannerait aussi et modifierait des ent
 <tbody>
 <tr>
 <td>2</td>
-<td>zurg monte son propre point de montage et journalise <code translate="no" v-pre>Mount verification successful</code></td>
+<td>zurg monte son propre point de montage et écrit <code translate="no" v-pre>Mount verification successful</code> dans les logs</td>
 </tr>
 <tr>
 <td>3</td>
-<td>les répertoires configurés sont visibles à la racine du point de montage</td>
+<td>les dossiers configurés sont visibles à la racine du montage</td>
 </tr>
 <tr>
 <td>4a–4c</td>
-<td>le fixture entre dans la bibliothèque, est servi en HTTP et atteint le point de montage. Les étapes sont séparées pour qu&#x27;un échec indique le maillon cassé, et pas seulement « pas dans le point de montage »</td>
+<td>le fixture entre dans la bibliothèque, est servi en HTTP et arrive dans le montage — découpé en étapes pour qu&#x27;un échec indique l&#x27;étape qui a cassé plutôt que simplement « not in the mount »</td>
 </tr>
 <tr>
 <td>5</td>
@@ -876,15 +876,14 @@ Activer la réparation sans surveillance scannerait aussi et modifierait des ent
 </tr>
 <tr>
 <td>6</td>
-<td>arrêter zurg libère le point de montage</td>
+<td>arrêter zurg libère le montage</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>L&#x27;étape 4c est la vérification du dircache VFS : le fixture n&#x27;atteint le point de montage que si la liste des répertoires a été invalidée, et non servie depuis une liste mise en cache avant l&#x27;arrivée du torrent.</p>
-<p>La bibliothèque est restreinte par une regex construite à partir du nom du fixture, pour que le point de montage ne contienne qu&#x27;une seule release au lieu de tout le compte.</p>
-<p><code translate="no" v-pre>MOUNT_PATH</code> vaut par défaut <code translate="no" v-pre>$WORK_DIR/mnt</code>, jamais le <code translate="no" v-pre>/mnt/zurg</code> de production. <code translate="no" v-pre>RCLONE_BIN</code> vaut par défaut <code translate="no" v-pre>$(pwd)/bin/rclone</code>.</p>
+<p>L&#x27;étape 4c est la vérification du dircache VFS : le fixture n&#x27;arrive dans le montage que si la liste des dossiers a été invalidée au lieu d&#x27;être servie depuis une liste mise en cache avant l&#x27;arrivée du torrent.</p>
+<p>La bibliothèque est réduite par une regex construite à partir du nom propre du fixture, donc le montage ne contient qu&#x27;une seule release et non tout le compte. <code translate="no" v-pre>MOUNT_PATH</code> vaut par défaut <code translate="no" v-pre>$WORK_DIR/mnt</code> — jamais le <code translate="no" v-pre>/mnt/zurg</code> de production. <code translate="no" v-pre>RCLONE_BIN</code> vaut par défaut <code translate="no" v-pre>$(pwd)/bin/rclone</code>.</p>
 <h3 id="plex-integration-test">Test d&#x27;intégration Plex</h3>
 <div id="plex-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/plex_integration.sh</code></pre>
@@ -946,20 +945,19 @@ Le mapping testé ne change pas : zurg doit toujours résoudre seul le chemin de
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/nzb_bench_integration.sh
 make nzb-bench-test</code></pre>
 </doc-codeblock></div>
-<p>Aucun autre test de la suite ne lit un octet via NNTP. Une modification du récupérateur d&#x27;articles, du décodeur yEnc, de la réparation PAR2 ou du lecteur d&#x27;archives pourrait diviser le débit par deux, doubler la mémoire, ou servir du silence à la place d&#x27;un article manquant, et tous les autres tests passeraient quand même. Celui-ci lit quatre releases préparées à travers un zurg temporaire et vérifie à la fois les chiffres et les octets.</p>
-<p><strong>Pourquoi un A/B et pas un chiffre enregistré.</strong> Le débit d&#x27;un serveur de news en direct varie de 10 à 20 % au cours d&#x27;une soirée. Six lectures de la même release ont oscillé entre 34 et 50 MB/s en une seule session. Une fourchette serrée par rapport à un chiffre noté la semaine dernière échouerait donc à cause de la météo et non du code. Le test mesure donc deux binaires dans la même fenêtre, sur le même hôte, en alternant l&#x27;ordre à chaque répétition pour que la mise en cache côté fournisseur profite aux deux, puis compare leurs médianes.</p>
-<p>A est la référence : par défaut, le dernier tag <code translate="no" v-pre>*-nightly</code> accessible depuis <code translate="no" v-pre>HEAD</code>, extrait avec <code translate="no" v-pre>git archive</code>, compilé une seule fois, puis mis en cache dans le dossier de travail pour que les exécutions suivantes le réutilisent. B est le candidat, le <code translate="no" v-pre>zurg</code> que ce dépôt vient de compiler. <strong>Une métrique échoue quand B est moins bon que A de plus de 5 %</strong> (<code translate="no" v-pre>BENCH_TOLERANCE</code>). Un meilleur résultat est signalé comme une amélioration, et une métrique absente d&#x27;un côté est <code translate="no" v-pre>n/a</code> plutôt qu&#x27;une régression.</p>
-<p>Pour chaque répétition, le test mesure une ouverture à froid, le temps avant le premier octet, une lecture de 64 MiB, la même lecture de 64 MiB refaite à chaud, un scrub à huit points, une lecture de 256 MiB avec les secondes CPU par gigaoctet et la RSS maximale à côté (Linux uniquement, les deux viennent de <code translate="no" v-pre>/proc</code>), ainsi que la durée du conteneur lue par <code translate="no" v-pre>ffprobe</code>.</p>
-<p>La correction n&#x27;est vérifiée que sur le candidat, jamais au chronomètre. Chaque lecture enregistre un md5 qui doit correspondre à une constante enregistrée et être identique entre les deux binaires. La release endommagée doit servir les octets d&#x27;origine ou du silence, et rien d&#x27;autre. La réparation doit ensuite retrouver l&#x27;original et rester correcte après un redémarrage.</p>
+<p>Rien d&#x27;autre dans la suite ne lit un octet via NNTP. Une modification du récupérateur d&#x27;articles, du décodeur yEnc, de la réparation PAR2 ou du lecteur d&#x27;archives pourrait diviser le débit par deux, doubler la mémoire, ou se mettre à servir du silence là où un article manque, et tous les autres tests passeraient quand même. Celui-ci lit quatre releases préparées à travers un zurg de test et vérifie à la fois les chiffres et les octets.</p>
+<p><strong>Pourquoi un A/B et pas un chiffre enregistré.</strong> Le débit sur un serveur de news en direct fluctue de 10 à 20 % au cours d&#x27;une soirée. Six lectures de la même release sont passées de 34 à 50 Mo/s en une seule session. Une fourchette serrée par rapport à un chiffre noté la semaine dernière échouerait donc à cause de la météo, pas à cause du code. Le test mesure donc deux binaires dans la même fenêtre, sur le même hôte, en alternant l&#x27;ordre à chaque répétition pour que le préchauffage côté fournisseur profite aux deux, puis compare leurs médianes.</p>
+<p>A est la référence : par défaut, le <code translate="no" v-pre>*-nightly</code> le plus récent accessible depuis <code translate="no" v-pre>HEAD</code>, extrait avec <code translate="no" v-pre>git archive</code>, compilé une seule fois, puis mis en cache dans le dossier de travail pour que les exécutions suivantes le réutilisent. B est le candidat, c&#x27;est-à-dire le <code translate="no" v-pre>zurg</code> que ce dépôt vient de compiler. <strong>Une métrique échoue quand B est moins bon que A de plus de 5 %</strong> (<code translate="no" v-pre>BENCH_TOLERANCE</code>). Un résultat meilleur est signalé comme une amélioration. Une métrique absente d&#x27;un côté est notée <code translate="no" v-pre>n/a</code> et n&#x27;est pas considérée comme une régression. À chaque répétition, le test mesure une ouverture à froid, le temps jusqu&#x27;au premier octet, une lecture de 64 MiB, la même lecture de 64 MiB relue à chaud, un scrub en huit points, une lecture de 256 MiB avec les secondes CPU par gigaoctet et le pic de RSS à côté (Linux uniquement, les deux viennent de <code translate="no" v-pre>/proc</code>), ainsi que la durée du conteneur lue par <code translate="no" v-pre>ffprobe</code>.</p>
+<p>La justesse n&#x27;est vérifiée que sur le candidat, jamais à l&#x27;aide d&#x27;une horloge. Chaque lecture enregistre un md5 qui doit correspondre à une constante enregistrée et être identique entre les deux binaires. La release endommagée doit servir les octets d&#x27;origine ou du silence, et rien d&#x27;autre. La réparation doit ensuite retrouver l&#x27;original et rester correcte après un redémarrage.</p>
 <p>Le corpus est versionné dans <code translate="no" v-pre>integration/nzbbench/corpus/</code> : six NZB pour six questions.</p>
 <retype-table copy-text="| NZB | Ce que c'est | À quoi ça sert |
 |-----|------------|----------------|
-| `ToyStory5.nzb` | un WEB-DL de 6.61 GB, 1 576 articles de 4 MiB | tous les chiffres de débit et de latence, et l'assertion ffprobe |
-| `ToyStory5Damaged.nzb` | la même release, avec le message-id de l'article 21 corrompu, donc n'importe quel serveur répond `430` | le trou doit se lire comme les octets d'origine ou comme du silence, tout autre résultat est un bug de correction. Ensuite PAR2 doit le réparer, et la réparation doit survivre à un redémarrage |
-| `Obfuscated.nzb` | le même film publié en sept fichiers sous `&lt;hex&gt; [n/7] yEnc`, dont le vrai nom n'est récupérable que depuis l'index PAR2 | les passes de nommage : il doit apparaître sous le vrai nom `.mkv` à la bonne taille, sans `.par2` visible |
-| `FatherBrown.nzb` | une RAR en 11 volumes contenant un épisode, un dossier `Sample/` et un nfo | le lecteur d'archives : la structure des dossiers doit survivre, et les lectures à l'intérieur de l'archive ont leur propre chiffre de débit (`rar_read_MBps`, une lecture par répétition) |
-| `WrongTurn3.nzb.gz` | un 7z stocké de 58 GB en 54 volumes de 1 GiB (le dernier plus petit) plus sept fichiers PAR2, un arbre BluRay UHD complet ; gzippé parce que le NZB fait 7 MB en clair | le lecteur 7z fractionné : les volumes doivent être assemblés et l'en-tête à la fin du dernier doit être lu avant que quoi que ce soit ne soit listé, et c'est ce listing qui est chronométré (`sevenzip_list_s`, une fois par répétition à partir d'une disposition vidée). Le flux du film de 57.6 GB doit ensuite renvoyer 16 MiB à 8 GiB avec le md5 enregistré, ce qui est une vérification de correction et non de temps. Pas de chiffre de débit : chaque volume de cette release manque d'environ un cinquième de ses articles chez ce fournisseur, donc une lecture chronométrée mesurerait la découverte des trous |
-| `NestedRar.nzb` | un repost XviD sur deux CD : un jeu de volumes RAR5 externe dont les membres sont les volumes de deux jeux RAR internes, dans `CD1/` et `CD2/`, plus un clip dans `Sample/` et un nfo | le lecteur d'archives imbriquées : les deux jeux internes doivent être ouverts (le test plat refuse deux jeux comparables, et ce sont les dossiers du posteur qui les regroupent), avec les deux films listés à leur vraie taille et leur propre chiffre de débit (`nested_read_MBps`, une lecture par répétition) |">
+| `ToyStory5.nzb` | un WEB-DL de 6,61 Go, 1 576 articles de 4 MiB | tous les chiffres de débit et de latence, et la vérification ffprobe |
+| `ToyStory5Damaged.nzb` | la même release, avec le message-id de l'article 21 corrompu, donc n'importe quel serveur répond `430` | le trou doit se lire comme les octets d'origine ou comme du silence, tout autre résultat est un bogue de justesse. Ensuite, PAR2 doit le réparer, et la réparation doit survivre à un redémarrage |
+| `Obfuscated.nzb` | le même film publié en sept fichiers sous `&lt;hex&gt; [n/7] yEnc`, dont le vrai nom ne peut être retrouvé que dans l'index PAR2 | les passes de nommage : il doit apparaître sous le vrai nom `.mkv`, à la bonne taille, sans aucun `.par2` visible |
+| `FatherBrown.nzb` | un RAR en 11 volumes contenant un épisode, un dossier `Sample/` et un nfo | le lecteur d'archives : la structure des dossiers doit être conservée, et les lectures à l'intérieur de l'archive ont leur propre chiffre de débit (`rar_read_MBps`, une lecture par répétition) |
+| `WrongTurn3.nzb.gz` | un 7z stocké de 58 Go en 54 volumes de 1 GiB (le dernier plus petit) plus sept fichiers PAR2, un arbre UHD BluRay complet ; compressé en gzip parce que le NZB fait 7 Mo en clair | le lecteur de 7z découpé : les volumes doivent être assemblés et l'en-tête à la fin du dernier volume lu avant que quoi que ce soit ne soit listé, et c'est ce listage qui est chronométré (`sevenzip_list_s`, une fois par répétition à partir d'une disposition vidée). Le flux du film de 57,6 Go doit ensuite renvoyer 16 MiB à 8 GiB avec le md5 enregistré, ce qui est une vérification de justesse et non de temps. Pas de chiffre de débit : chaque volume de cette release manque d'environ un cinquième de ses articles chez ce fournisseur, donc une lecture chronométrée mesurerait la découverte des trous |
+| `NestedRar.nzb` | une repost XviD en deux CD : un jeu de volumes RAR5 externe dont les membres sont les volumes de deux autres jeux RAR, dans `CD1/` et `CD2/`, plus un clip `Sample/` et un nfo | le lecteur d'archives imbriquées : les deux jeux internes doivent être ouverts (le test plat refuse deux jeux comparables, et ce sont les dossiers du posteur qui les regroupent), avec les deux films listés à leur vraie taille et leur propre chiffre de débit (`nested_read_MBps`, une lecture par répétition) |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -972,62 +970,62 @@ make nzb-bench-test</code></pre>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>ToyStory5.nzb</code></td>
-<td>un WEB-DL de 6.61 GB, 1 576 articles de 4 MiB</td>
-<td>tous les chiffres de débit et de latence, et l&#x27;assertion ffprobe</td>
+<td>un WEB-DL de 6,61 Go, 1 576 articles de 4 MiB</td>
+<td>tous les chiffres de débit et de latence, et la vérification ffprobe</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>ToyStory5Damaged.nzb</code></td>
 <td>la même release, avec le message-id de l&#x27;article 21 corrompu, donc n&#x27;importe quel serveur répond <code translate="no" v-pre>430</code></td>
-<td>le trou doit se lire comme les octets d&#x27;origine ou comme du silence, tout autre résultat est un bug de correction. Ensuite PAR2 doit le réparer, et la réparation doit survivre à un redémarrage</td>
+<td>le trou doit se lire comme les octets d&#x27;origine ou comme du silence, tout autre résultat est un bogue de justesse. Ensuite, PAR2 doit le réparer, et la réparation doit survivre à un redémarrage</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Obfuscated.nzb</code></td>
-<td>le même film publié en sept fichiers sous <code translate="no" v-pre>&lt;hex&gt; [n/7] yEnc</code>, dont le vrai nom n&#x27;est récupérable que depuis l&#x27;index PAR2</td>
-<td>les passes de nommage : il doit apparaître sous le vrai nom <code translate="no" v-pre>.mkv</code> à la bonne taille, sans <code translate="no" v-pre>.par2</code> visible</td>
+<td>le même film publié en sept fichiers sous <code translate="no" v-pre>&lt;hex&gt; [n/7] yEnc</code>, dont le vrai nom ne peut être retrouvé que dans l&#x27;index PAR2</td>
+<td>les passes de nommage : il doit apparaître sous le vrai nom <code translate="no" v-pre>.mkv</code>, à la bonne taille, sans aucun <code translate="no" v-pre>.par2</code> visible</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>FatherBrown.nzb</code></td>
-<td>une RAR en 11 volumes contenant un épisode, un dossier <code translate="no" v-pre>Sample/</code> et un nfo</td>
-<td>le lecteur d&#x27;archives : la structure des dossiers doit survivre, et les lectures à l&#x27;intérieur de l&#x27;archive ont leur propre chiffre de débit (<code translate="no" v-pre>rar_read_MBps</code>, une lecture par répétition)</td>
+<td>un RAR en 11 volumes contenant un épisode, un dossier <code translate="no" v-pre>Sample/</code> et un nfo</td>
+<td>le lecteur d&#x27;archives : la structure des dossiers doit être conservée, et les lectures à l&#x27;intérieur de l&#x27;archive ont leur propre chiffre de débit (<code translate="no" v-pre>rar_read_MBps</code>, une lecture par répétition)</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>WrongTurn3.nzb.gz</code></td>
-<td>un 7z stocké de 58 GB en 54 volumes de 1 GiB (le dernier plus petit) plus sept fichiers PAR2, un arbre BluRay UHD complet ; gzippé parce que le NZB fait 7 MB en clair</td>
-<td>le lecteur 7z fractionné : les volumes doivent être assemblés et l&#x27;en-tête à la fin du dernier doit être lu avant que quoi que ce soit ne soit listé, et c&#x27;est ce listing qui est chronométré (<code translate="no" v-pre>sevenzip_list_s</code>, une fois par répétition à partir d&#x27;une disposition vidée). Le flux du film de 57.6 GB doit ensuite renvoyer 16 MiB à 8 GiB avec le md5 enregistré, ce qui est une vérification de correction et non de temps. Pas de chiffre de débit : chaque volume de cette release manque d&#x27;environ un cinquième de ses articles chez ce fournisseur, donc une lecture chronométrée mesurerait la découverte des trous</td>
+<td>un 7z stocké de 58 Go en 54 volumes de 1 GiB (le dernier plus petit) plus sept fichiers PAR2, un arbre UHD BluRay complet ; compressé en gzip parce que le NZB fait 7 Mo en clair</td>
+<td>le lecteur de 7z découpé : les volumes doivent être assemblés et l&#x27;en-tête à la fin du dernier volume lu avant que quoi que ce soit ne soit listé, et c&#x27;est ce listage qui est chronométré (<code translate="no" v-pre>sevenzip_list_s</code>, une fois par répétition à partir d&#x27;une disposition vidée). Le flux du film de 57,6 Go doit ensuite renvoyer 16 MiB à 8 GiB avec le md5 enregistré, ce qui est une vérification de justesse et non de temps. Pas de chiffre de débit : chaque volume de cette release manque d&#x27;environ un cinquième de ses articles chez ce fournisseur, donc une lecture chronométrée mesurerait la découverte des trous</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>NestedRar.nzb</code></td>
-<td>un repost XviD sur deux CD : un jeu de volumes RAR5 externe dont les membres sont les volumes de deux jeux RAR internes, dans <code translate="no" v-pre>CD1/</code> et <code translate="no" v-pre>CD2/</code>, plus un clip dans <code translate="no" v-pre>Sample/</code> et un nfo</td>
+<td>une repost XviD en deux CD : un jeu de volumes RAR5 externe dont les membres sont les volumes de deux autres jeux RAR, dans <code translate="no" v-pre>CD1/</code> et <code translate="no" v-pre>CD2/</code>, plus un clip <code translate="no" v-pre>Sample/</code> et un nfo</td>
 <td>le lecteur d&#x27;archives imbriquées : les deux jeux internes doivent être ouverts (le test plat refuse deux jeux comparables, et ce sont les dossiers du posteur qui les regroupent), avec les deux films listés à leur vraie taille et leur propre chiffre de débit (<code translate="no" v-pre>nested_read_MBps</code>, une lecture par répétition)</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><strong>Un compte, une instance.</strong> Un second zurg sur un compte news se dispute avec le premier la limite de connexions, et le serveur refuse la <em>plus ancienne</em>. Sur <code translate="no" v-pre>fun</code>, le <code translate="no" v-pre>zurg-usenet</code> de production occupe toutes les connexions que le forfait du compte autorise. Le benchmark tourne donc à 10 (<code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code>), et un refus <code translate="no" v-pre>Too many connections</code> est signalé comme un <strong>skip, pas comme un échec</strong>. Il en va de même pour un serveur injoignable ou un <code translate="no" v-pre>AUTHINFO</code> rejeté : l&#x27;environnement n&#x27;a pas pu répondre à la question, donc le test le dit au lieu d&#x27;accuser le build.</p>
-<p>Comptez environ 15 à 20 minutes avec les quatre répétitions par défaut, plus quelques minutes ponctuelles la première fois que la référence doit être compilée.</p>
-<retype-table copy-text="| Variable | Par défaut | Description |
+<p><strong>Un compte, une instance.</strong> Un second zurg sur un compte de news se dispute avec le premier le quota de connexions, et le serveur refuse la <em>plus ancienne</em>. Sur <code translate="no" v-pre>fun</code>, le <code translate="no" v-pre>zurg-usenet</code> de production occupe toutes les connexions que le forfait du compte permet, donc le benchmark tourne à 10 (<code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code>). Un refus <code translate="no" v-pre>Too many connections</code> est signalé comme un <strong>skip, pas comme un échec</strong>. Il en va de même pour un serveur injoignable ou un <code translate="no" v-pre>AUTHINFO</code> rejeté : l&#x27;environnement n&#x27;a pas pu répondre à la question, donc le test le dit au lieu d&#x27;accuser le build.</p>
+<p>Environ 15 à 20 minutes avec les quatre répétitions par défaut, plus quelques minutes ponctuelles la première fois que la référence doit être compilée.</p>
+<retype-table copy-text="| Variable | Défaut | Description |
 |----------|---------|-------------|
 | `PORT` | `12358` | Port des instances zurg du benchmark (une à la fois) |
-| `WORK_DIR` | `$TMPDIR/zurg-nzb-bench` | Contient la configuration générée, les dossiers d'exécution et les logs des deux binaires, `report.json` et le binaire de référence mis en cache. Conservé entre les exécutions : le `data/` persistant est ce qui fait que les répétitions suivantes mesurent un redémarrage et non un apprentissage à froid |
-| `BENCH_ENV_FILE` | `~/.config/zurg/bench-account.env` | Fichier de compte, chargé s'il existe. Lignes `KEY=value` pour les variables `BENCH_NNTP_*`. **La façon officielle de donner au benchmark son propre compte**, et ce qui garde les identifiants hors du dépôt et de l'historique du shell |
-| `CONFIG_PATH` | `config.yml` | Configuration dont emprunter le compte news, lorsque ni l'environnement ni le fichier de compte n'en désignent un : le bloc `nntp:` du premier fournisseur `type: nzb`. L'emprunt est refusé quand ce compte a déjà des connexions ouvertes ici, voir plus bas |
-| `BENCH_NNTP_HOST` / `_PORT` / `_TLS` / `_USER` / `_PASS` | *(depuis `BENCH_ENV_FILE`, puis `CONFIG_PATH`)* | Le compte news. Une valeur exportée l'emporte sur le fichier de compte. Rien trouvé nulle part → skip |
-| `BENCH_NNTP_CONNECTIONS` | `10` | Connexions ouvertes par le benchmark. C'est un plafond : un compte configuré pour moins garde son propre nombre |
-| `BENCH_ALLOW_SHARED_ACCOUNT` | *(non défini)* | Mettre à `1` pour mesurer sur un compte emprunté qui a déjà des connexions ouvertes. Seulement quand vous avez confirmé que le compte a de la marge |
-| `BASELINE_REF` | le dernier `*-nightly` accessible depuis `HEAD` | Ce à quoi comparer. Résolu après un `git fetch --tags` tenté au mieux |
-| `BASELINE_BIN` | *(compilé depuis `BASELINE_REF`)* | Une référence précompilée, utilisée telle quelle. La solution pour comparer avec quelque chose qui ne se compile plus ici |
-| `BENCH_REPS` | `4` | Répétitions par binaire. Les médianes sont calculées sur celles-ci |
+| `WORK_DIR` | `$TMPDIR/zurg-nzb-bench` | Contient la config générée, les dossiers d'exécution et les logs des deux binaires, `report.json` et le binaire de référence en cache. Conservé entre les exécutions : le `data/` persistant fait que les répétitions suivantes mesurent un redémarrage et non un apprentissage à froid |
+| `BENCH_ENV_FILE` | `~/.config/zurg/bench-account.env` | Fichier de compte, chargé s'il existe. Lignes `KEY=value` pour les variables `BENCH_NNTP_*`. **La méthode prévue pour donner au benchmark son propre compte**, et ce qui garde les identifiants hors du dépôt et de l'historique du shell |
+| `CONFIG_PATH` | `config.yml` | Config dont on emprunte le compte de news, quand ni l'environnement ni le fichier de compte n'en désignent un : le bloc `nntp:` du premier fournisseur `type: nzb`. L'emprunt est refusé si ce compte a déjà des connexions ouvertes ici, voir plus bas |
+| `BENCH_NNTP_HOST` / `_PORT` / `_TLS` / `_USER` / `_PASS` | *(depuis `BENCH_ENV_FILE`, puis `CONFIG_PATH`)* | Le compte de news. Une valeur exportée l'emporte sur le fichier de compte. Rien trouvé nulle part → skip |
+| `BENCH_NNTP_CONNECTIONS` | `10` | Connexions ouvertes par le benchmark. C'est un plafond : un compte configuré avec moins garde son propre nombre |
+| `BENCH_ALLOW_SHARED_ACCOUNT` | *(non défini)* | Mettre à `1` pour lancer le benchmark sur un compte emprunté qui a déjà des connexions ouvertes. À faire seulement quand vous avez vérifié que le compte a la place |
+| `BASELINE_REF` | le `*-nightly` le plus récent accessible depuis `HEAD` | La référence de comparaison. Résolue après un `git fetch --tags` fait au mieux |
+| `BASELINE_BIN` | *(compilé depuis `BASELINE_REF`)* | Une référence déjà compilée, utilisée telle quelle. La solution pour comparer avec quelque chose qui ne se compile plus ici |
+| `BENCH_REPS` | `4` | Répétitions par binaire. Les médianes sont calculées sur ces valeurs |
 | `BENCH_TOLERANCE` | `0.05` | De combien B peut être moins bon avant que ce soit une régression |
-| `BENCH_SKIP` | *(aucun)* | Liste séparée par des virgules des phases à omettre : `repair`, `obfuscated`, `rar`, `ffprobe`. `ffprobe` est ajouté automatiquement quand il n'est ni dans le `PATH` ni dans `bin/` |
-| `REPORT_JSON` | `$WORK_DIR/report.json` | Où le rapport est écrit |
-| `STREAM_LOGS` | `true` | Suit le `zurg.log` du candidat sur stderr. La progression de l'outil est affichée dans tous les cas |">
+| `BENCH_SKIP` | *(aucun)* | Liste séparée par des virgules des phases à omettre : `repair`, `obfuscated`, `rar`, `ffprobe`. `ffprobe` est ajouté automatiquement s'il n'est ni dans le `PATH` ni dans `bin/` |
+| `REPORT_JSON` | `$WORK_DIR/report.json` | Emplacement du rapport |
+| `STREAM_LOGS` | `true` | Suit le `zurg.log` du candidat sur stderr. La progression de l'outil est de toute façon affichée |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>Variable</th>
-<th>Par défaut</th>
+<th>Défaut</th>
 <th>Description</th>
 </tr>
 </thead>
@@ -1040,47 +1038,47 @@ make nzb-bench-test</code></pre>
 <tr>
 <td><code translate="no" v-pre>WORK_DIR</code></td>
 <td><code translate="no" v-pre>$TMPDIR/zurg-nzb-bench</code></td>
-<td>Contient la configuration générée, les dossiers d&#x27;exécution et les logs des deux binaires, <code translate="no" v-pre>report.json</code> et le binaire de référence mis en cache. Conservé entre les exécutions : le <code translate="no" v-pre>data/</code> persistant est ce qui fait que les répétitions suivantes mesurent un redémarrage et non un apprentissage à froid</td>
+<td>Contient la config générée, les dossiers d&#x27;exécution et les logs des deux binaires, <code translate="no" v-pre>report.json</code> et le binaire de référence en cache. Conservé entre les exécutions : le <code translate="no" v-pre>data/</code> persistant fait que les répétitions suivantes mesurent un redémarrage et non un apprentissage à froid</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_ENV_FILE</code></td>
 <td><code translate="no" v-pre>~/.config/zurg/bench-account.env</code></td>
-<td>Fichier de compte, chargé s&#x27;il existe. Lignes <code translate="no" v-pre>KEY=value</code> pour les variables <code translate="no" v-pre>BENCH_NNTP_*</code>. <strong>La façon officielle de donner au benchmark son propre compte</strong>, et ce qui garde les identifiants hors du dépôt et de l&#x27;historique du shell</td>
+<td>Fichier de compte, chargé s&#x27;il existe. Lignes <code translate="no" v-pre>KEY=value</code> pour les variables <code translate="no" v-pre>BENCH_NNTP_*</code>. <strong>La méthode prévue pour donner au benchmark son propre compte</strong>, et ce qui garde les identifiants hors du dépôt et de l&#x27;historique du shell</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>CONFIG_PATH</code></td>
 <td><code translate="no" v-pre>config.yml</code></td>
-<td>Configuration dont emprunter le compte news, lorsque ni l&#x27;environnement ni le fichier de compte n&#x27;en désignent un : le bloc <code translate="no" v-pre>nntp:</code> du premier fournisseur <code translate="no" v-pre>type: nzb</code>. L&#x27;emprunt est refusé quand ce compte a déjà des connexions ouvertes ici, voir plus bas</td>
+<td>Config dont on emprunte le compte de news, quand ni l&#x27;environnement ni le fichier de compte n&#x27;en désignent un : le bloc <code translate="no" v-pre>nntp:</code> du premier fournisseur <code translate="no" v-pre>type: nzb</code>. L&#x27;emprunt est refusé si ce compte a déjà des connexions ouvertes ici, voir plus bas</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_NNTP_HOST</code> / <code translate="no" v-pre>_PORT</code> / <code translate="no" v-pre>_TLS</code> / <code translate="no" v-pre>_USER</code> / <code translate="no" v-pre>_PASS</code></td>
 <td><em>(depuis <code translate="no" v-pre>BENCH_ENV_FILE</code>, puis <code translate="no" v-pre>CONFIG_PATH</code>)</em></td>
-<td>Le compte news. Une valeur exportée l&#x27;emporte sur le fichier de compte. Rien trouvé nulle part → skip</td>
+<td>Le compte de news. Une valeur exportée l&#x27;emporte sur le fichier de compte. Rien trouvé nulle part → skip</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code></td>
 <td><code translate="no" v-pre>10</code></td>
-<td>Connexions ouvertes par le benchmark. C&#x27;est un plafond : un compte configuré pour moins garde son propre nombre</td>
+<td>Connexions ouvertes par le benchmark. C&#x27;est un plafond : un compte configuré avec moins garde son propre nombre</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_ALLOW_SHARED_ACCOUNT</code></td>
 <td><em>(non défini)</em></td>
-<td>Mettre à <code translate="no" v-pre>1</code> pour mesurer sur un compte emprunté qui a déjà des connexions ouvertes. Seulement quand vous avez confirmé que le compte a de la marge</td>
+<td>Mettre à <code translate="no" v-pre>1</code> pour lancer le benchmark sur un compte emprunté qui a déjà des connexions ouvertes. À faire seulement quand vous avez vérifié que le compte a la place</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BASELINE_REF</code></td>
-<td>le dernier <code translate="no" v-pre>*-nightly</code> accessible depuis <code translate="no" v-pre>HEAD</code></td>
-<td>Ce à quoi comparer. Résolu après un <code translate="no" v-pre>git fetch --tags</code> tenté au mieux</td>
+<td>le <code translate="no" v-pre>*-nightly</code> le plus récent accessible depuis <code translate="no" v-pre>HEAD</code></td>
+<td>La référence de comparaison. Résolue après un <code translate="no" v-pre>git fetch --tags</code> fait au mieux</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BASELINE_BIN</code></td>
 <td><em>(compilé depuis <code translate="no" v-pre>BASELINE_REF</code>)</em></td>
-<td>Une référence précompilée, utilisée telle quelle. La solution pour comparer avec quelque chose qui ne se compile plus ici</td>
+<td>Une référence déjà compilée, utilisée telle quelle. La solution pour comparer avec quelque chose qui ne se compile plus ici</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_REPS</code></td>
 <td><code translate="no" v-pre>4</code></td>
-<td>Répétitions par binaire. Les médianes sont calculées sur celles-ci</td>
+<td>Répétitions par binaire. Les médianes sont calculées sur ces valeurs</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>BENCH_TOLERANCE</code></td>
@@ -1090,24 +1088,23 @@ make nzb-bench-test</code></pre>
 <tr>
 <td><code translate="no" v-pre>BENCH_SKIP</code></td>
 <td><em>(aucun)</em></td>
-<td>Liste séparée par des virgules des phases à omettre : <code translate="no" v-pre>repair</code>, <code translate="no" v-pre>obfuscated</code>, <code translate="no" v-pre>rar</code>, <code translate="no" v-pre>ffprobe</code>. <code translate="no" v-pre>ffprobe</code> est ajouté automatiquement quand il n&#x27;est ni dans le <code translate="no" v-pre>PATH</code> ni dans <code translate="no" v-pre>bin/</code></td>
+<td>Liste séparée par des virgules des phases à omettre : <code translate="no" v-pre>repair</code>, <code translate="no" v-pre>obfuscated</code>, <code translate="no" v-pre>rar</code>, <code translate="no" v-pre>ffprobe</code>. <code translate="no" v-pre>ffprobe</code> est ajouté automatiquement s&#x27;il n&#x27;est ni dans le <code translate="no" v-pre>PATH</code> ni dans <code translate="no" v-pre>bin/</code></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>REPORT_JSON</code></td>
 <td><code translate="no" v-pre>$WORK_DIR/report.json</code></td>
-<td>Où le rapport est écrit</td>
+<td>Emplacement du rapport</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>STREAM_LOGS</code></td>
 <td><code translate="no" v-pre>true</code></td>
-<td>Suit le <code translate="no" v-pre>zurg.log</code> du candidat sur stderr. La progression de l&#x27;outil est affichée dans tous les cas</td>
+<td>Suit le <code translate="no" v-pre>zurg.log</code> du candidat sur stderr. La progression de l&#x27;outil est de toute façon affichée</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>report.json</code> contient chaque ligne par répétition pour les deux binaires, les médianes, les verdicts par métrique, la sortie <code translate="no" v-pre>version</code> des deux binaires, ainsi que l&#x27;hôte et l&#x27;OS. Ainsi, un chiffre de ce fichier peut être relu avec le code qui l&#x27;a produit. Pour enregistrer une série de chiffres sans rien comparer, appelez directement l&#x27;outil avec un seul <code translate="no" v-pre>--bin</code> : il mesure, écrit le JSON et se termine avec le code 0.</p>
-<p>(Une traduction précédente a été refusée : les blocs de code différaient. La structure doit rester exactement la même.)</p>
+<p><code translate="no" v-pre>report.json</code> contient chaque ligne de répétition pour les deux binaires, les médianes, les verdicts par métrique, la sortie <code translate="no" v-pre>version</code> des deux binaires, ainsi que l&#x27;hôte et l&#x27;OS. Un chiffre de ce fichier peut donc être relu avec le code qui l&#x27;a produit. Pour enregistrer un ensemble de chiffres sans rien comparer, appelez directement l&#x27;outil avec un seul <code translate="no" v-pre>--bin</code> : il mesure, écrit le JSON et quitte avec le code 0 :</p>
 <div id="usenet-benchmark-regression-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cd integration/nzbbench &amp;&amp; go build -o /tmp/nzbbench . &amp;&amp; cd -
 /tmp/nzbbench --config /path/to/a-config-with-an-nzb-provider.yml --port 12358 \

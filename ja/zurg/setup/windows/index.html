@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -532,13 +532,12 @@ qbittorrent:
 <li><strong><code translate="no" v-pre>mount_path: &quot;Z:&quot;</code></strong> はここではドライブ文字であり、POSIX パスではありません。空いている文字であれば何でも使えます。</li>
 <li><strong><code translate="no" v-pre>magic.enabled: true</code> はそのまま残してください。</strong> このマシンから Sonarr や Radarr でインポートしたい場合に必要です。インポートは <code translate="no" v-pre>__magic__</code> 内でのリネームになるため、これがないとインポートのたびに完全なダウンロードが発生してしまいます。下の Usenet の手順も同じです。</li>
 </ul>
-<p>（以前の翻訳は却下されました: コードスパンが一致していませんでした。構造は完全に維持してください。）</p>
 <h3 id="start-it-and-read-the-log">起動してログを読む</h3>
-<p>とりあえず、シンプルな方法で zurg を起動しましょう。フォルダー内で PowerShell ウィンドウを開き、次を実行します。</p>
+<p>今回はまずシンプルな方法で zurg を起動します。フォルダー内で PowerShell ウィンドウを開き、次を実行してください:</p>
 <div id="start-it-and-read-the-log-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">PS C:\Users\you\zurg&gt; .\zurg.exe --config config.yml</code></pre>
 </doc-codeblock></div>
-<p>最初に行われるのは Real-Debrid のネットワークテストです。各ダウンロードリージョンでテスト用リンクの制限を解除し、レイテンシを測定します。20秒ほどかかります。そのあと、重要なログ行が表示されます。</p>
+<p>最初に行われるのは Real-Debrid のネットワークテストです。各ダウンロードリージョンでテストリンクを unrestrict（制限解除）し、レイテンシーを測定します。約20秒かかります。その後、重要な行が表示されます:</p>
 <div id="start-it-and-read-the-log-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">INFO  network_test  Network test completed!
 INFO  zurg          Provider realdebrid ready (type=realdebrid)
@@ -548,12 +547,11 @@ INFO  router.qbittorrent  qBittorrent: generated an API key in data/qbittorrent-
 INFO  zurg          Starting server on http://[::]:9999
 INFO  rclone        rclone started with mount Z:, union local C:\Users\you\zurg\data\local</code></pre>
 </doc-codeblock></div>
-<p>ログには API キーそのものは表示されません。キーは <code translate="no" v-pre>data\qbittorrent-apikey</code> に保存されています。その後、ライブラリのスキャンが始まります。初回起動時はアカウント内のすべてのトレントを読み込むため、データ量が多いアカウントでは少し時間がかかります。このスキャンは、アカウント上の他の処理とプロバイダーの API 上限を共有します。</p>
-<p><strong>スキャン中は、<code translate="no" v-pre>__magic__</code> が <em>Library is still loading</em> と応答します。</strong> これは想定どおりの動作で、不具合ではありません。</p>
-<p>表示されることがある警告が一つあります。既知のもので、致命的ではありません。</p>
+<p>ログにキーそのものは表示されません。キーは <code translate="no" v-pre>data\qbittorrent-apikey</code> にあります。その後ライブラリのスキャンが始まります。初回起動時はアカウント内のすべてのトレントを読み込むため、アカウントが大きいと時間がかかります。このスキャンはプロバイダーの API 枠を、アカウント上の他のすべての処理と共有します。<strong>スキャン中は、<code translate="no" v-pre>__magic__</code> が <em>Library is still loading</em> と応答します</strong>。これは想定どおりの動作で、不具合ではありません。</p>
+<p>表示されることがある警告が一つあります。既知のもので、致命的ではありません:</p>
 <retype-table copy-text="| 警告 | 内容 |
 |---|---|
-| `Debug logging is enabled` | 生成される設定はデフォルトで詳細ログ（verbose）になっています。`log_level: INFO` を追加すると静かになります。 |">
+| `Debug logging is enabled` | 生成される設定はデフォルトで詳細ログになっています。`log_level: INFO` を追加すると静かになります。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -565,15 +563,15 @@ INFO  rclone        rclone started with mount Z:, union local C:\Users\you\zurg\
 <tbody>
 <tr>
 <td><code translate="no" v-pre>Debug logging is enabled</code></td>
-<td>生成される設定はデフォルトで詳細ログ（verbose）になっています。<code translate="no" v-pre>log_level: INFO</code> を追加すると静かになります。</td>
+<td>生成される設定はデフォルトで詳細ログになっています。<code translate="no" v-pre>log_level: INFO</code> を追加すると静かになります。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
 <figure class="content-center">
-    <img src="../../../assets/windows-setup/20-console-rd.webp" alt="PowerShell ウィンドウで動いている zurg" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">PowerShell ウィンドウで動いている zurg</figcaption>
+    <img src="../../../assets/windows-setup/20-console-rd.webp" alt="PowerShell ウィンドウで動作する zurg" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">PowerShell ウィンドウで動作する zurg</figcaption>
 </figure>
 <h3 id="the-dashboard">ダッシュボード</h3>
 <p><code translate="no" v-pre>http://localhost:9999/</code> では、スキャンが進むにつれてライブラリのサイズが増えていき、配信したトラフィックやメモリ使用量も見られます。UI は <strong>Quick Links</strong> だけで操作できます。Torrent Manager、Config、Directories、Magic、Logs の5つです。</p>

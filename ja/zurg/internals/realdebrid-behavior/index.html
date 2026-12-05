@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -425,19 +425,19 @@ DOWNLOADCODEは、特定のファイルを一意に識別する13文字のIDで�
 ファイル A、B、C を含むトレントに戻ると、A、B、B（単体）、A+B、B+C、A+C（ペア）、A+B+C（すべてのファイル）ごとに異なるキャッシュ状態があります。
 選択の組み合わせごとに、トレントはトラッカーから再びダウンロードされ、同じファイルでも異なるキャッシュ済みリンクが返されます。</p>
 <h1 id="cached-links">キャッシュ済みリンク</h1>
-<p>キャッシュリンクはダウンロードできるリンクではなく、実際には Real-Debrid 内の DOWNLOAD CODES を入れておくコンテナにすぎません。</p>
-<p>ダウンロードやストリーミングをするには、「unrestrict」して、実際に使えるリンクに変換する必要があります。このリンクは7日で期限切れになります。</p>
-<p>キャッシュリンク自体は7日以上持ちます。トレントに動作するキャッシュリンクがある場合（つまり unrestrict に成功する場合）、そのトレントはまだ Real-Debrid にキャッシュされています。</p>
-<p>確実にはわかっていませんが、その可能性は非常に高いです。より多くのユーザーがキャッシュリンクを unrestrict すれば、トレントのキャッシュ状態が延長される可能性があります。</p>
-<p>覚えておいてください。キャッシュリンクが動作するかを確認する唯一の方法は、それを unrestrict して、HTTP Range ヘッダーを使って unrestrict されたリンクの最初のバイトを確認することです。</p>
-<p>zurg は use_range_verification 設定オプションで、HEAD（デフォルト、高速）と Range ベース（GET bytes=0-0、より詳細）の両方の確認方法に対応しています。</p>
+<p>キャッシュリンクはダウンロードできないリンクで、実際にはReal-Debridのダウンロードコードを入れておくコンテナにすぎません。
+&quot;unrestrict&quot;、つまり変換してReal-Debridから実際にダウンロードまたはストリーミングできるリンクにする必要があります。このリンクは7日で期限切れになります。
+キャッシュリンクは7日以上有効です。キャッシュリンクが正常に動作する（つまり制限解除に成功する）torrentは、Real-Debridでまだキャッシュされていることを意味します。
+キャッシュ状態は、より多くのユーザーがキャッシュリンクを制限解除することで延長できるかもしれません。確認されてはいませんが、可能性は高いです。</p>
+<p>キャッシュリンクが動作しているかを確認する唯一の方法は、制限解除して、制限解除後のリンクの最初のバイトをHTTPのRangeヘッダーで確認することです。
+zurgは、use_range_verification設定オプションで、HEAD（デフォルト、高速）とRangeベース（GET bytes=0-0、より詳細）の両方の確認方法に対応しています。</p>
 <h1 id="cached-link-sharing-across-accounts-measured-2026-08-19">アカウント間でのキャッシュ済みリンクの共有（2026-08-19 時点で計測）</h1>
 <p>RDは、リンクIDを2種類の長さで返します。13文字（約70%）と16文字（約30%）です。余分な3文字によって、そのリンクを<strong>誰が</strong>unrestrictできるかが変わります。</p>
 <ul>
 <li>最初の13文字に切り詰めた/d/リンクは、生成したアカウントだけでなく、<strong>どの</strong>プレミアムアカウントからでもunrestrictできます。呼び出し側の torrent ライブラリには何も影響せず、唯一の副作用は呼び出し側の downloads 履歴に項目が追加されることだけです。</li>
-<li>16文字の完全なIDのまま送ると、同じリンクは生成したアカウントからだけunrestrictできます。ほかのアカウントはどれも、生成元の torrent がまだ生きていても、呼び出し側が同じ infohash を自分のライブラリに持っていても、ip パラメータの値に関係なく &quot;unavailable_file&quot; を受け取ります。</li>
+<li>16文字の完全なIDのまま送ると、同じリンクは生成したアカウントからだけunrestrictできます。ほかのアカウントはどれも、生成元の torrent がまだ生きていても、呼び出し側が同じ infohash を自分のライブラリに持っていても、ip パラメータの値に関係なく &quot;unavailable_file&quot; を受け取ります。
+そのため、保存しておいたリンクをunrestrictする前には、必ず13文字に切り詰めてください。切り詰めていないIDでテストすると、リンク共有は不可能だという誤った結論になります。</li>
 </ul>
-<p>そのため、保存しておいたリンクをunrestrictする前には、必ず13文字に切り詰めてください。切り詰めていないIDでテストすると、リンク共有は不可能だという誤った結論になります。</p>
 <p>キャッシュされたリンクは、生成元のアカウントがtorrentを削除しても生き残ります。ただし、時間が経つと失効します。大規模にサンプリングしたところ、1〜2か月前に発行されたリンクはすべてアカウントをまたいでも今もunrestrictできました。一方、約3か月より古いリンクはすべて &quot;hoster_unavailable&quot; を返しました。別の問題として、RDはコンテンツそのものをキャッシュから取り除くことがあります。1か月前にキャッシュ済みと確認されたハッシュが、翌月にはシーダー0の状態でダウンロード中になることもあります。その場合、リンクは生成元のアカウントも含めて全員に対して &quot;unavailable_file&quot; を返します。</p>
 <p>保存済みのキャッシュリンクでunrestrictエラーが出たときの読み解き方は次のとおりです。</p>
 <ul>
@@ -448,24 +448,24 @@ DOWNLOADCODEは、特定のファイルを一意に識別する13文字のIDで�
 <p>unrestrict済みのリンク（*.download ホストのURL）は、拒否によってではなく、サーバー側の追跡によってIPに紐づけられています。
 CDNは、別のIPからの206レスポンスも問題なく配信します。ただし、RDはダウンロードしたIPを記録しており、1つのアカウントのリンクを複数のIPで使うと、アカウント共有の警告を受けることがあります。そのため、unrestrict/link にはダウンローダーのIPを渡してください（ip パラメータ）。そうすると、実際にバイトを取得するIPに対してリンクが発行されます。</p>
 <h1 id="repairing-broken-cached-links">壊れたキャッシュ済みリンクの修復</h1>
-<p>キャッシュされたリンクや、トレント内のファイルの unrestricted リンクでさえ、動かなくなることがあります。</p>
-<p>これは unrestrict API のエラーが原因のこともあれば、unrestricted リンクが HTTP エラー応答を返しているのが原因のこともあります。</p>
-<p>直すには、トレントをもう一度ダウンロードして、新しいキャッシュリンクを生成し直す必要があります。</p>
-<p>まずは、同じファイル選択のままトレントを再ダウンロードしてみてください。新しいキャッシュリンクが生成されるか確認しましょう。</p>
-<p>それでもダメなら、そのトレントのファイル選択を変えてみる必要があります。</p>
-<p>たとえば、複数ファイルのトレントで壊れているのが 1 つだけなら、その壊れたファイルだけを選び直してください。</p>
-<p>それでも壊れたキャッシュリンクが返ってくるなら、選択にもう 1 つファイルを追加してみてください。</p>
-<p>動作する新しいキャッシュリンクが手に入るまで、この手順を繰り返します。</p>
+<p>キャッシュされたリンクや、トレント内のファイルの制限解除済みリンクでさえ、動かなくなることがあります。
+これは unrestrict API のエラーが原因の場合もあれば、制限解除済みリンクが HTTP エラーレスポンスを返している場合もあります。
+これを直すには、トレントを再ダウンロードして、新しい（フレッシュな）キャッシュリンクを生成し直す必要があります。
+まず、同じファイル選択のままトレントを再ダウンロードしてみてください。新しいフレッシュなキャッシュリンクが生成されるか確認しましょう。
+それでもダメなら、そのトレントのファイル選択を変えてみる必要があります。
+たとえば、複数ファイルを含むトレントで壊れているファイルが1つだけなら、その壊れたファイルだけを選択します。
+それでもキャッシュリンクが壊れたままなら、選択に別のファイルを1つ追加してみてください。
+動作するフレッシュなキャッシュリンクが得られるまで、これを繰り返します。</p>
 <h1 id="rar-behavior">RAR の動作</h1>
-<p>Real-Debrid には、ストリーミングできないサポート外のファイル形式を選ぶと、トレントを RAR ファイル（無圧縮）にまとめて保存してしまう動きがあります。</p>
-<p>確認済みの動画ファイル形式: .avi .flv .m2ts .m4v .mkv .mov .mp4 .mpg .mpeg .ts .webm .wmv
-確認済みの音声ファイル形式: .mp3 .flac .m4a</p>
-<p>これらの形式を選ぶと、Real-Debrid では各ファイルが個別にストリーミングできるリンクになります。
-それ以外を選ぶと、Real-Debrid は確実に RAR アーカイブに入れます。
-たとえば .mkv の動画と .sub の字幕を選ぶと RAR 化されます。
-.jpg のポスターだけを選んでも同じく RAR 化されます。</p>
-<p>複数ファイルのトレントでも、RAR 化されると、RAR ファイルを指すキャッシュ済みリンクが 1 つだけ返ってきます。
-確認済みの動画/音声形式だけを選べば RAR 化されないので、選んだファイルごとにキャッシュ済みリンクが得られます。</p>
+<p>Real-Debrid には、対応していないファイル形式を選ぶと、ストリーミングできないままRARファイル(無圧縮)にまとめて保存してしまう動作があります。
+確認済みの動画ファイル形式: .avi .flv .m2ts .m4v .mkv .mov .mp4 .mpg .mpeg .ts .webm .wmv
+確認済みの音声ファイル形式: .mp3 .flac .m4a
+これらの形式だけを選んだ場合、Real-Debrid では各ファイルごとに個別のストリーミング可能なリンクが返されます。
+それ以外を選ぶと、Real-Debrid が RAR アーカイブに保存することがほぼ確実です。
+.mkv の動画と .sub の字幕を選んだ場合も RAR になります。
+.jpg のポスターだけを選んだ場合も同様に RAR になります。</p>
+<p>複数ファイルを含むトレントでも、RAR にまとめられると、キャッシュされたリンクは 1 つだけ返されます(そのリンクは RAR ファイルを指します)。
+確認済みの動画・音声形式だけを選んだ場合は RAR にならず、選んだファイルごとにキャッシュリンクが 1 つずつ返されます。</p>
 <h1 id="deleting-a-downloads-list-row-revokes-the-url-it-minted">ダウンロード一覧の行を削除すると、その行で発行された URL も無効になります</h1>
 <p>2026-08-22にテストアカウントで計測しました（ケースごとにunrestrictを1回ずつ）。</p>
 <p>unrestrictを実行すると、/downloads に行が1つ作られ、番号付きのホスト1つ上にURLが発行されます。例: <a href="https://124-4.download.real-debrid.com/d/">https://124-4.download.real-debrid.com/d/</a>&lt;13-char code&gt;/<filename>. このコードはホストに紐づいていません。行を削除する前であれば、同じコードは 44-4、125-4、そして元の 124-4 のどれに対しても200を返します。末尾のファイル名部分は省略可能で、zurgはそれを取り除くため、どちらの形式でも同じ応答になります。</p>

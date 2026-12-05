@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1278,7 +1278,6 @@ POST /v1/api/torrents/controltorrent     {&quot;torrent_id&quot;:N,&quot;operati
 (<code translate="no" v-pre>internal/torbox/types.go</code> <code translate="no" v-pre>normalizeStatus</code>). Ketiganya jatuh ke cabang default dan dilaporkan sebagai <code translate="no" v-pre>downloading</code>.</p>
 <p><code translate="no" v-pre>checking</code> adalah saat TorBox menunggu metadata, bukan saat memverifikasi hash. Magnet yang swarm-nya tidak pernah merespons akan berstatus <code translate="no" v-pre>metaDL</code> lalu <code translate="no" v-pre>checking</code>, dan terus di situ. Hash 40-hex acak masih <code translate="no" v-pre>checking</code> pada batas 910 detik, dan item Prelinger tanpa peer pada detik ke-911 juga begitu. TorBox tidak pernah menyerah seperti Real-Debrid yang berhenti di 318 detik.</p>
 <p><strong>Mengunggah <code translate="no" v-pre>.torrent</code> melewati tahap tunggu itu sepenuhnya, dan itulah perbedaan utamanya untuk rilis private tracker.</strong> Diukur pada 2026-09-01 di akun di atas, torrent private sintetis yang sama dikirim dengan dua cara. Sebagai hash: diterima dengan <code translate="no" v-pre>torrent_id</code>, lalu <code translate="no" v-pre>checking</code> dengan <code translate="no" v-pre>name</code> berisi hash mentah, <code translate="no" v-pre>size: -1</code>, <code translate="no" v-pre>files: null</code> dan <code translate="no" v-pre>eta: 8640000</code>. TorBox mencari swarm yang tidak ada di DHT, dan akan terus begitu sampai batas waktu tanpa melaporkan apa pun. Sebagai file, lewat <code translate="no" v-pre>POST /torrents/createtorrent</code> dengan byte-byte di dalam bagian multipart <code translate="no" v-pre>file</code>: tiga detik kemudian dibaca kembali dengan nama asli torrent, ukuran aslinya, dan <code translate="no" v-pre>stalled (no seeds)</code>. Kontennya sama yang tidak dipegang siapa pun, tapi sekarang sudah dideskripsikan. Tahapnya yang penting. <code translate="no" v-pre>checking</code> dengan <code translate="no" v-pre>size: -1</code> dipetakan ke <code translate="no" v-pre>StageResolvingMetadata</code>, yang artinya pekerjaan masih berjalan dan belum ada kesimpulan yang bisa diambil. <code translate="no" v-pre>stalled (no seeds)</code> dipetakan ke <code translate="no" v-pre>StageStalledNoPeers</code>, yang bisa ditindaklanjuti oleh endpoint qBittorrent. Rilis yang sudah ter-cache terbaca <code translate="no" v-pre>done</code> dengan 100% beserta daftar filenya dalam tiga detik yang sama. Nama part itu penting sekali: file yang dikirim dengan nama lain sama sekali tidak terdeteksi, dan endpoint akan menjawab <code translate="no" v-pre>MISSING_REQUIRED_OPTION</code>, &quot;You must provide either a file or magnet link&quot;.</p>
-<p>(Terjemahan sebelumnya ditolak: span kode berbeda (<code translate="no" v-pre>maps to</code>). Pertahankan struktur persis seperti aslinya.)</p>
 <h3 id="which-wire-fields-exist-in-which-status-2">Field wire mana yang ada di status mana</h3>
 <p>TorBox mengirim set key yang sama di setiap state dan hanya mengubah value-nya. Jadi ini yang paling mudah dibaca dari ketiganya. Value-nya yang membawa artinya.</p>
 <retype-table copy-text="| Kondisi | `download_finished` | `download_present` | `cached` | `active` | `progress` | `eta` | `size` |
@@ -1630,7 +1629,6 @@ sepuluh detik <strong>sebelum</strong> data benar-benar ada. Lalu statusnya kemb
 yang lebih rendah dari yang baru saja dilaporkan. Baik <code translate="no" v-pre>progress</code> maupun <code translate="no" v-pre>download_state</code> mundur
 padahal download-nya sehat.</p>
 <hr>
-<p>(Terjemahan sebelumnya ditolak: code span berbeda (<code translate="no" v-pre>download_state</code>). Pertahankan struktur persis.)</p>
 <h2 id="the-stage-table">Tabel stage</h2>
 <p>The enum stage yang akan digunakan shim adalah <code translate="no" v-pre>resolving-metadata</code> <code translate="no" v-pre>queued</code> <code translate="no" v-pre>downloading</code> <code translate="no" v-pre>stalled-no-peers</code> <code translate="no" v-pre>finalizing</code> <code translate="no" v-pre>done</code> <code translate="no" v-pre>failed</code>, dan string kosong untuk status yang tidak dikenal.</p>
 <h3 id="real-debrid-1">Real-Debrid</h3>
@@ -1861,24 +1859,25 @@ peringatan di bawah.</p>
 <h2 id="what-could-not-be-measured">Yang tidak bisa diukur</h2>
 <ul>
 <li>
-<p><strong>Kasus seedless berhasil direproduksi pada satu dari dua kandidat.</strong> Keduanya punya nol peer dari tracker.
-ubuntu-16.04.6-desktop-i386 tetap terunduh di ketiga provider karena DHT memberi peer yang tidak diketahui tracker. ubuntu-24.04-beta-live-server-s390x macet di Real-Debrid sampai batas waktunya habis dan inilah observasi macet di atas. Nilai nol dari scrape tracker itu prediktor yang lemah. Tetap simpan dua kandidat di kasus ini. Real-Debrid tetap menyimpan metadata untuk keduanya dan melaporkan <code translate="no" v-pre>bytes</code> serta <code translate="no" v-pre>filename</code> dengan benar sejak pembacaan <code translate="no" v-pre>queued</code> pertama.</p>
+<p><strong>Kasus seedless direproduksi pada satu kandidat dari dua.</strong> Keduanya memiliki nol peer tracker.
+ubuntu-16.04.6-desktop-i386 tetap terunduh di ketiga provider karena DHT memberikan peer yang tidak diketahui tracker. ubuntu-24.04-beta-live-server-s390x macet di Real-Debrid selama batas maksimum penuh dan merupakan pengamatan stall di atas. Angka nol pada scrape tracker adalah prediktor yang lemah. Pertahankan dua kandidat dalam kasus ini. Real-Debrid tetap menyimpan metadata untuk keduanya dan melaporkan <code translate="no" v-pre>bytes</code> dan <code translate="no" v-pre>filename</code> dengan benar pada pembacaan <code translate="no" v-pre>queued</code> yang pertama.</p>
 </li>
 <li>
-<p><strong>Status <code translate="no" v-pre>compressing</code> dari Real-Debrid tidak pernah terlihat.</strong> Setiap run yang selesai langsung beralih dari <code translate="no" v-pre>downloading</code> ke <code translate="no" v-pre>uploading</code>.</p>
+<p><strong>Status <code translate="no" v-pre>compressing</code> Real-Debrid tidak pernah terlihat.</strong> Setiap run yang selesai langsung berpindah dari <code translate="no" v-pre>downloading</code> ke <code translate="no" v-pre>uploading</code>.</p>
 </li>
 <li>
-<p><strong>Kode status 2 dari AllDebrid tidak pernah terlihat.</strong> Setiap capture langsung beralih dari 1 ke 3.</p>
+<p><strong>Kode status 2 AllDebrid tidak pernah terlihat.</strong> Setiap tangkapan berpindah dari 1 langsung ke 3.</p>
 </li>
 <li>
-<p><strong>Tidak ada provider yang sampai memunculkan kosakata error-nya sendiri.</strong> Status <code translate="no" v-pre>error</code>, <code translate="no" v-pre>virus</code>, dan <code translate="no" v-pre>dead</code> dari Real-Debrid, semua kode AllDebrid di atas 4, serta semua status gagal dari TorBox belum pernah diuji. Untuk memunculkannya dibutuhkan konten yang diblokir, terinfeksi, atau kedaluwarsa, bukan ISO FOSS.</p>
+<p><strong>Tidak ada provider yang didorong ke kosakata error-nya sendiri.</strong> <code translate="no" v-pre>error</code>, <code translate="no" v-pre>virus</code>, dan <code translate="no" v-pre>dead</code> milik Real-Debrid, serta setiap kode AllDebrid di atas 4 dan setiap status gagal TorBox, belum pernah diukur. Untuk memicunya diperlukan konten yang diblokir, terinfeksi, atau kedaluwarsa, bukan ISO FOSS.</p>
 </li>
 <li>
-<p><strong>TorBox jarang bisa dipantau sampai selesai.</strong> Empat torrent kampanye dan satu torrent lanjutan dihapus di tengah unduhan oleh zurg lain di akun yang sama. Lihat bahaya di bawah. Hanya citra 754 MiB yang selesai sebelum proses tersebut melakukan polling berikutnya.</p>
+<p><strong>TorBox jarang bisa diamati sampai selesai.</strong> Empat torrent kampanye dan satu tindak lanjut dihapus di tengah unduhan oleh zurg lain pada akun tersebut. Lihat bahaya di bawah. Hanya image 754 MiB yang selesai sebelum proses itu melakukan polling berikutnya.</p>
 </li>
 </ul>
+<hr>
 <h2 id="hazards-found-on-the-way">Bahaya yang ditemukan di jalan</h2>
-<h3 id="a-second-zurg-on-the-torbox-account-deletes-healthy-downloads">Zurg kedua di akun TorBox menghapus unduhan yang sehat</h3>
+<h3 id="a-second-zurg-on-the-torbox-account-deletes-healthy-downloads">zurg kedua di akun TorBox menghapus unduhan yang sehat</h3>
 <p>Instance zurg lain dimuat dengan akun TorBox yang sama. Config-nya berbunyi</p>
 <div id="a-second-zurg-on-the-torbox-account-deletes-healthy-downloads-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">enable_repair: true
@@ -1904,7 +1903,7 @@ alasan yang sama. Tidak satu pun dari mereka yang rusak.</p>
 <p>Kombinasi itu adalah fase finalisasi TorBox yang normal. Capture 0.5 s memberi angka pada fase itu. Pada image 754 MiB, jendela dari <code translate="no" v-pre>download_finished</code> menjadi true sampai <code translate="no" v-pre>download_present</code> menjadi true adalah <strong>9.6 detik</strong>. Pada image 3.7 GiB, jendelanya setidaknya 17 s dan sapuan jatuh tepat di dalam jendela itu. Instance zurg lain memeriksa library kira-kira setiap 15 s. Apakah unduhan TorBox yang sehat bisa bertahan setelah selesai itu hampir seperti lempar koin.</p>
 <p>Ada tiga akibatnya. Unduhan TorBox yang dilihat pengguna selesai di UI TorBox bisa hilang dari library zurg mereka. <code translate="no" v-pre>delete_error_torrents</code> didokumentasikan sebagai penghapus torrent yang oleh provider dinyatakan rusak, tetapi di sini ia menghapus torrent yang oleh provider dinyatakan baik-baik saja. Dan setiap pengukuran TorBox di akun ini sedang berpacu dengan sapuan itu.</p>
 <p><strong>Belum diperbaiki di sini.</strong> Phase 0 hanya mengukur. Perbaikannya ada di pekerjaan stage. Di sana <code translate="no" v-pre>download_finished &amp;&amp; !download_present</code> menjadi <code translate="no" v-pre>finalizing</code>, bukan <code translate="no" v-pre>failed</code>.</p>
-<h3 id="a-second-zurg-on-the-alldebrid-account-got-away-with-it">Zurg kedua di akun AllDebrid lolos tanpa masalah</h3>
+<h3 id="a-second-zurg-on-the-alldebrid-account-got-away-with-it">zurg kedua di akun AllDebrid lolos tanpa masalah</h3>
 <p>Kunci AllDebrid yang dipakai kampanye ini juga dimuat oleh instance zurg lain, dengan tiga setting sweep yang sama seperti di TorBox.</p>
 <div id="a-second-zurg-on-the-alldebrid-account-got-away-with-it-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">enable_repair: true

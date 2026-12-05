@@ -29,8 +29,6 @@ Pemotongan dilakukan dengan `strings.TrimSuffix` yang dijalankan dua kali, jadi 
 
 **DEPRECATED.** `retain_folder_name_extension` dan `retain_rd_torrent_name` sudah deprecated dan akan dihapus. Perilakunya belum berubah untuk sekarang, dan mengatur salah satunya akan mencatat peringatan saat startup. Keduanya mengunci library pada Name, yang diubah akun di bawah zurg (bagian 2). Nilai default mengunci pada apa yang dideklarasikan torrent itu sendiri, yang tidak diubah akun. Pada instance yang melayani Sonarr atau Radarr — yang memiliki blok `sabnzbd:` atau `qbittorrent:` — nilai default adalah satu-satunya nilai yang benar, karena access key yang berpindah setelah impor akan membuat rilisnya hilang. `ignore_renames` tidak deprecated.
 
-(Terjemahan sebelumnya ditolak: judul-judulnya berbeda. Pertahankan struktur persis.)
-
 ## 2. Dari mana Name dan OriginalName berasal {#2-where-name-and-originalname-come-from}
 
   Real-Debrid   `internal/realdebrid/types.go`

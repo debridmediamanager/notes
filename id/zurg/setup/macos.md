@@ -430,15 +430,14 @@ Pembaruan besar macOS terkadang membuat kernel extension tidak berfungsi lagi. I
 
 ### Semuanya berjalan tapi berhenti setelah reboot {#everything-was-working-but-stopped-after-reboot}
 
-Jika Anda memasang LaunchAgent manual dan auto-login tidak diaktifkan, Anda harus login dulu sebelum LaunchAgent itu berjalan. Pilih salah satu:
-
+Jika Anda sudah memasang LaunchAgent manual dan auto-login tidak diaktifkan, Anda harus login dulu sebelum layanan mulai berjalan. Caranya salah satu dari ini:
 - Aktifkan auto-login (lihat Langkah 10)
 - SSH masuk — LaunchAgent akan otomatis dimuat begitu sesi pengguna sudah ada
 - Gunakan VNC/Screen Sharing untuk login dari jarak jauh
 
-Instalasi yang dibuat oleh `zurg setup` di Mac tanpa layar (headless) memakai LaunchDaemon dan tidak memerlukan login GUI. Periksa dengan `cd ~/zurg && ./zurg service status`.
+Instalasi yang dibuat oleh `zurg setup` di Mac headless memakai LaunchDaemon dan tidak perlu login GUI. Periksa dengan `cd ~/zurg && ./zurg service status`.
 
-Masih mengalami kendala? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
+Masih mentok? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
 
 ## Gambaran Arsitektur {#architecture-overview}
 

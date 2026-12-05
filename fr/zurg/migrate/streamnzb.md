@@ -129,10 +129,12 @@ Les noms exacts des tables ne sont pas documentés et n'ont pas été vérifiés
 
 ## Ce que vous perdez {#what-you-lose}
 
-- **jhin et profils de filtres.** L'addon de zurg recherche aussi dans vos indexeurs. Il classe les résultats uniquement selon la résolution et la taille. Il n'y a ni traits jhin, ni profils de filtres, ni scores.
-- **La vérification AvailNZB.** zurg ne demande à personne d'autre si une release est encore disponible. L'addon le découvre en lisant le début de la release que vous avez choisie. Si ce début a disparu, il passe à la release suivante de la liste. Une récupération envoyée par Sonarr ou Radarr est vérifiée auprès de vos serveurs de news avant d'être considérée comme terminée. Les dégâts plus loin dans un fichier apparaissent quand une lecture y arrive. La réparation PAR2 reconstruit alors le fichier, si le post contient assez de données de récupération. Le 2026-08-19, un jeu de RAR auquel il manquait des volumes entiers est apparu comme un dossier vide au lieu d'afficher une erreur.
-- **Les catalogues et lignes de streamnzb.** Ses catalogues intégrés, ses métadonnées, ainsi que ses lignes Continue Watching et Because You Watched, venaient de son propre historique. L'addon de zurg ne répond qu'aux flux. Un serveur multimédia a ses propres versions de ces lignes pour une bibliothèque.
-- **Le proxy NNTP sur le port 119.** Si SABnzbd ou NZBGet pointaient vers streamnzb comme serveur de news, ils ont de nouveau besoin des identifiants réels de leur fournisseur.
+Ne les sous-estimez pas. C'était le produit.
+
+- **jhin et profils de filtres.** L'addon de zurg interroge aussi vos indexeurs. Il classe uniquement par résolution et taille. Il n'y a ni traits jhin, ni profils de filtres, ni scores.
+- **La vérification AvailNZB.** zurg ne demande à personne d'autre si une release est encore disponible. L'addon le découvre en lisant le début de la release que vous avez choisie. Si ce début a disparu, il passe à la release suivante de la liste. Un téléchargement depuis Sonarr ou Radarr est vérifié auprès de vos serveurs de news avant d'être considéré comme terminé. Les dégâts plus loin dans un fichier apparaissent quand une lecture les atteint. La réparation PAR2 le reconstruit ensuite lorsque le post contient assez de données de récupération. Le 2026-08-19, un jeu de RAR auquel manquaient des volumes entiers apparaissait comme un dossier vide au lieu d'une erreur.
+- **Catalogues et lignes de streamnzb.** Ses catalogues intégrés, ses métadonnées et ses lignes Continue Watching et Because You Watched venaient de son propre historique. L'addon de zurg ne répond que pour les flux. Un serveur multimédia a ses propres versions de ces lignes pour une bibliothèque.
+- **Le proxy NNTP sur le port 119.** Si SABnzbd ou NZBGet pointaient vers streamnzb comme serveur de news, ils ont de nouveau besoin des identifiants de votre vrai fournisseur.
 
 ---
 
@@ -194,16 +196,14 @@ Si Usenet est votre seul compte, le dossier `__nzb__` n'apparaît pas dans la li
 
 ### La première bibliothèque Plex {#the-first-plex-library}
 
-**Pointe** les bibliothèques vers des **sous-dossiers** du montage, comme `/mnt/zurg/movies` et `/mnt/zurg/shows`. Jamais la racine. La même release apparaît sous `__all__` et dans chaque dossier correspondant, donc scanner la racine ferait passer le scan plusieurs fois sur les mêmes fichiers.
-Avec Usenet comme seul compte, `__nzb__` n'apparaît pas dans la liste racine du montage et ne se résout pas via le montage, car `__all__` contient les mêmes fichiers.
-Donne à zurg `plex_server_url` et `plex_token` pour qu'il puisse demander des scans partiels.
+Pointez les bibliothèques vers des **sous-dossiers** du montage, comme `/mnt/zurg/movies` et `/mnt/zurg/shows`. Jamais la racine. La même version apparaît sous `__all__` et dans chaque dossier correspondant, donc scanner la racine reviendrait à la parcourir plusieurs fois. Si Usenet est votre seul compte, `__nzb__` n'apparaît pas dans la liste de la racine du montage et ne se résout pas à travers le montage, puisque `__all__` contient les mêmes fichiers. Donnez à zurg `plex_server_url` et `plex_token` pour qu'il puisse demander des scans partiels.
 
-Deux réglages de bibliothèque comptent dès le tout premier scan, que la bibliothèque soit neuve ou non. Le problème qu'ils préviennent, c'est que le montage saute *pendant* un scan.
+Deux réglages de bibliothèque comptent dès le tout premier scan, que la bibliothèque soit toute neuve ou non. Le problème qu'ils évitent, c'est que le montage saute *pendant* un scan.
 
-1. **Décoche "Empty trash automatically after every scan"** pour que `autoEmptyTrash` soit à 0. Si le montage disparaît en plein scan, Plex conclut que tous les fichiers ont été supprimés. Un redémarrage de zurg ou un remontage rclone suffit. Avec l'option activée, ils sont supprimés définitivement et tout de suite. Désactivée, ils restent dans la corbeille et reviennent avec le montage. Ça a déjà coûté des dizaines de milliers d'éléments.
-2. **Décoche "Generate video preview thumbnails".** Sur Usenet, chaque passage de miniatures lit intégralement la release et consomme ton quota de connexion.
+1. **Décochez "Empty trash automatically after every scan"** pour que `autoEmptyTrash` vaille 0. Si le montage disparaît en plein scan, Plex conclut que tous les fichiers ont été supprimés. Un redémarrage de zurg ou un remontage rclone suffit à provoquer ça. Avec l'option activée, les fichiers sont supprimés définitivement et tout de suite. Avec elle désactivée, ils restent dans la corbeille et reviennent avec le montage. Ça a déjà coûté des dizaines de milliers d'éléments par le passé.
+2. **Décochez "Generate video preview thumbnails".** Sur Usenet, chaque passage de vignettes lit intégralement la version à travers votre quota de connexion.
 
-Et ne redémarre jamais zurg pendant que Plex scanne. Les vérifications préalables et les deux réglages doivent être à zéro.
+Et ne redémarrez jamais zurg pendant qu'un scan Plex tourne. La vérification préalable et les deux réglages doivent être à zéro.
 
 ```bash
 TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d "\"'")
@@ -211,9 +211,11 @@ curl -s "http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN" | grep -o '
 curl -s "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN" | grep -o 'refreshing="1"' | wc -l # want 0
 ```
 
-Utilise `grep -o … | wc -l` plutôt que `grep -c`. grep renvoie un code d'erreur non nul quand il ne trouve rien, et c'est le *bon* cas ici. Ça fait échouer une chaîne `&&` ou un script `set -e` juste avant le redémarrage qu'il devait protéger.
+Utilisez `grep -o … | wc -l` plutôt que `grep -c`. grep renvoie un code non nul quand il ne trouve rien, et ici c'est le *bon* cas. Ça interrompt une chaîne `&&` ou un script `set -e` juste avant le redémarrage qu'il était censé protéger.
 
-Les tailles de fichiers se stabilisent un peu après la première apparition d'une release dans la liste. Un NZB n'indique pas la durée d'un fichier. La première liste en estime donc la taille à partir des tailles d'articles enregistrées dans le NZB. Cette estimation peut être surévaluée d'environ 3 %. zurg apprend ensuite la longueur exacte en arrière-plan et la conserve. Un scan lancé avant voit l'estimation. Plex considère alors le fichier comme modifié et l'analyse une fois de plus. Rien n'est supprimé.
+Les tailles de fichiers se stabilisent un peu après l'apparition initiale d'une version. Un NZB n'indique pas la durée d'un fichier. La première liste estime donc la taille à partir des tailles d'articles enregistrées dans le NZB. Cette estimation peut être surévaluée d'environ 3 %. zurg apprend ensuite la longueur exacte en arrière-plan et la conserve. Un scan lancé avant ça voit l'estimation. Plex considère alors le fichier comme modifié et l'analyse à nouveau une fois. Rien n'est supprimé.
+
+---
 
 ## Faire tourner les deux côte à côte {#running-both-side-by-side}
 

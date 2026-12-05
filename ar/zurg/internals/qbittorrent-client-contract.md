@@ -230,20 +230,22 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 
 ### 0.7 كل بوابة `version >=` في مكان واحد {#07-every-version--gate-in-one-place}
 
-`ProxyApiVersion` هو `_proxySelector.GetApiVersion(Settings)` (`QBittorrent.cs:50`)، أي القيمة المخزّنة مؤقتاً لـ `app/webapiVersion`. البوابات:
+`ProxyApiVersion` هي `_proxySelector.GetApiVersion(Settings)` (`QBittorrent.cs:50`)، أي القيمة المخزنة مؤقتاً من `app/webapiVersion`. هذه هي البوابات:
 
-| البوابة | الموقع | التأثير تحت العتبة |
+| البوابة | المكان | التأثير أدناه العتبة |
 |---|---|---|
-| `>= 1.5` | `QBittorrent.cs:436` | يفشل الاختبار: "qBittorrent version should be at least 3.2.4. Version reported is {v}" |
-| `>= 1.6` | `:445` | يفشل الاختبار إذا كانت هناك فئة مُعدّة: "Category is not supported" |
-| `>= 2.0` | `:379` (`GetStatus`)، `:520` (`TestCategory`) | لا يُقرأ `savePath` الخاص بالفئة، ولا يتم فحص الفئات أو إنشاؤها |
-| `>= 2.6.1` | `:314` | لا يُؤخذ `OutputPath` من `content_path`؛ بل تمر `GetImportItem` على `torrents/files` بدلاً من ذلك (§4.2) |
-| `>= 2.8.1` | `:79`، `:136` | لا يمكن إضافة حدود المشاركة مع `torrents/add`؛ بل تُطبَّق لاحقاً باستخدام `torrents/setShareLimits` |
-| `>= 2.11.0` | `QBittorrentProxyV2.cs:253` | يُرسل `torrents/add` القيمة `paused=` بدلاً من `stopped=` |
+| `>= 1.5` | `QBittorrent.cs:436` | الاختبار يفشل: "qBittorrent version should be at least 3.2.4. Version reported is {v}" |
+| `>= 1.6` | `:445` | الاختبار يفشل إذا كانت هناك فئة مضبوطة: "Category is not supported" |
+| `>= 2.0` | `:379` (`GetStatus`)، `:520` (`TestCategory`) | لا تُقرأ `savePath` الخاصة بالفئة، ولا يتم فحص الفئات أو إنشاؤها |
+| `>= 2.6.1` | `:314` | لا يُؤخذ `OutputPath` من `content_path`؛ بل يمرّ `GetImportItem` عبر `torrents/files` بدلاً من ذلك (§4.2) |
+| `>= 2.8.1` | `:79`، `:136` | لا يمكن إرسال حدود المشاركة مع `torrents/add`؛ بل تُطبَّق لاحقاً باستخدام `torrents/setShareLimits` |
+| `>= 2.11.0` | `QBittorrentProxyV2.cs:253` | يرسل `torrents/add` القيمة `paused=` بدلاً من `stopped=` |
 
-تحتاج `Version.Parse` (`QBittorrentProxyV2.cs:75`) إلى `major.minor` على الأقل. فالرقم `"2"` وحده يُسبب `FormatException`، وهذا الاستثناء يُطلق خارج كل كتلة `try` في الـ proxy، فيخرج من `GetApiVersion` بالكامل. أدخل شيئاً مثل `2.11.2`.
+`Version.Parse` (`QBittorrentProxyV2.cs:75`) يحتاج إلى **على الأقل `major.minor`**. الرقم المفرد مثل `"2"` يُطلق `FormatException`، وهذا الاستثناء يُرمى خارج كل كتلة `try` في الـ proxy، so it escapes `GetApiVersion` بالكامل. أرسل قيمة مثل `2.11.2`.
 
-**القيمة الموصى بها لطبقة وسيطة (shim): `2.11.2`.** تتجاوز هذه القيمة كل البوابات، وتضع `content_path` على مسار `torrents/info` (وهو مسار الاستيراد الوحيد المعقول)، وتختار صيغة `stopped=` الخاصة بـ qBittorrent 5.x عند الإضافة.
+**القيمة الموصى بها للـ shim: `2.11.2`.** هذه القيمة تجتاز كل البوابات، وتضع `content_path` على مسار `torrents/info` (وهو مسار الاستيراد الوحيد المعقول)، وتختار صيغة `stopped=` الخاصة بـ qBittorrent 5.x عند الإضافة.
+
+---
 
 ## 1. كل نقطة نهاية، بالترتيب الذي يستدعيها به العميل {#1-every-endpoint-in-the-order-the-client-calls-them}
 
@@ -305,13 +307,15 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled && config.MaxSee
 
 الطلب: بدون معاملات.
 
-الاستجابة: **كائن** JSON، `{"<name>": {"name": "...", "savePath": "..."}}`، يُفكّك إلى
-`Dictionary<string, QBittorrentLabel>`. لاحظ أن **الحقل `savePath` بصيغة camelCase**، حسب §0.6 ومثال *Get all categories* في الويكي. المصفوفة هنا ستؤدي إلى خطأ.
+الاستجابة: **كائن** JSON `{"<name>": {"name": "...", "savePath": "..."}}`، يُفكَّك إلى
+`Dictionary<string, QBittorrentLabel>` — لاحظ **camelCase `savePath`**، حسب §0.6 ومثال الويكي
+*Get all categories* المثال. المصفوفة هنا تُسبب خطأ.
 
 اقرأ لأمرين:
 
-1. `TestCategory` (`QBittorrent.cs:525-553`): عضوية المفتاح فقط (§6.3).
-2. `GetStatus` (`:379-402`): يصبح `savePath` الخاص بالفئة المُعدّة هو مجلد الجذر لمخرجات عميل التنزيل:
+1. `TestCategory` (`QBittorrent.cs:525-553`) — مطابقة المفتاح فقط (§6.3).
+2. `GetStatus` (`:379-402`) — يصبح `savePath` للفئة المُعدّة هو
+   مجلد الجذر لمخرجات عميل التنزيل:
 
 ```csharp
 if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) && label.SavePath.IsNotNullOrWhiteSpace())
@@ -326,9 +330,11 @@ if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) &&
 }
 ```
 
-إذا كان `savePath` **نسبيًا**، فإنه يُلحَق بالقيمة العامة `save_path`. أما إذا كان **مطلقًا** (rooted)، فإنه يحل محلها. يتم تحويل `savePath` الذي يبدأ بـ `//` إلى مسار UNC بشرطات مائلة عكسية. يثبّت ملف fixture في Sonarr القيمة `"//server/store/downloads"` إلى `\\server\store\downloads` (Sonarr `QBittorrentFixture.cs:563-589`، Radarr `:562-588`). **لا تُخرج أبدًا `//` في البداية.**
-
-أبسط إجابة صحيحة هي `"savePath": ""`، وهذا يُبقي مجلد الجذر على `save_path` العام.
+يُضاف `savePath` **النسبي** إلى `save_path` العام، أما **المطلق** فيحل محله. ويُحوَّل `savePath` الذي يبدأ بـ `//` إلى مسار UNC بشرطات عكسية — يثبّت اختبار Sonarr أن
+`"//server/store/downloads"` → `\\server\store\downloads`
+(Sonarr `QBittorrentFixture.cs:563-589`، Radarr `:562-588`). **لا تُخرج أبدًا `//` في البداية.**
+أبسط إجابة صحيحة هي `"savePath": ""`، وهي تُبقي مجلد الجذر عند الـ
+`save_path` العام.
 
 ### 1.6 `POST /api/v2/torrents/createCategory` — `AddLabel` (`QBittorrentProxyV2.cs:213-219`)
 
@@ -340,32 +346,31 @@ if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) &&
 
 ### 1.7 `POST /api/v2/torrents/add` — `AddTorrentFromUrl` / `AddTorrentFromFile`
 
-`AddTorrentFromUrl` (`QBittorrentProxyV2.cs:146-166`): حقل النموذج **`urls`** = الـ magnet URI.
-
-`AddTorrentFromFile` (`:168-188`): رفع نموذج باسم **`torrents`**، واسم الملف
+`AddTorrentFromUrl` (`QBittorrentProxyV2.cs:146-166`): حقل النموذج **`urls`** = رابط الـ magnet URI.
+`AddTorrentFromFile` (`:168-188`): رفع ملف في النموذج باسم **`torrents`**، واسم الملف
 `{CleanFileName(release title)}.torrent` (`TorrentClientBase.cs:199`)،
 `Content-Type: application/octet-stream` (`HttpRequestBuilder.cs:379`).
 
-كلتا الدالتين تضيفان بعد ذلك `AddTorrentDownloadFormParameters` (`QBittorrentProxyV2.cs:243-284`):
+Both then add `AddTorrentDownloadFormParameters` (`QBittorrentProxyV2.cs:243-284`):
 
 | حقل النموذج | القيمة | الشرط | السطر |
 |---|---|---|---|
-| `category` | `Settings.TvCategory` / `MovieCategory` | الفئة غير فارغة | `:245-248` |
-| `stopped` (webapi `>= 2.11.0`) أو `paused` (أدنى من ذلك) | `False` لـ Start، و`True` لـ Stop | `InitialState` هو Start أو Stop — **Force Start لا يُرسل أيًا منهما** | `:251-264` |
+| `category` | `Settings.TvCategory` / `MovieCategory` | الفئة ليست فارغة | `:245-248` |
+| `stopped` (webapi `>= 2.11.0`) أو `paused` (للإصدارات الأقدم) | `False` لـ Start، و`True` لـ Stop | `InitialState` هو Start أو Stop — **Force Start لا يرسل أيًّا منهما** | `:251-264` |
 | `sequentialDownload` | `True` | إعداد `SequentialOrder` مفعّل | `:266-269` |
 | `firstLastPiecePrio` | `True` | إعداد `FirstAndLast` مفعّل | `:271-274` |
-| `contentLayout` | `"Original"` أو `"Subfolder"` | إعداد `ContentLayout` هو Original أو Subfolder؛ **Default لا يُرسل شيئًا** | `:276-283` |
+| `contentLayout` | `"Original"` أو `"Subfolder"` | إعداد `ContentLayout` هو Original أو Subfolder؛ **Default لا يرسل شيئًا** | `:276-283` |
 
-وعندما تكون حدود المشاركة مُعدّة *وفي الوقت نفسه* webapi بإصدار `>= 2.8.1` (`QBittorrent.cs:79`، `:136`)، تُضاف `AddTorrentSeedingFormParameters(request, seedConfiguration)` (`QBittorrentProxyV2.cs:227-241`):
+وعندما تكون حدود المشاركة مضبوطة *و* webapi `>= 2.8.1` (`QBittorrent.cs:79`، `:136`)، يتم استدعاء `AddTorrentSeedingFormParameters(request, seedConfiguration)` (`QBittorrentProxyV2.cs:227-241`):
 
 | حقل النموذج | القيمة | الشرط |
 |---|---|---|
-| `ratioLimit` | `seedConfiguration.Ratio` أو `-2` | فقط عندما لا تكون `-2` (`:232`) |
-| `seedingTimeLimit` | `seedConfiguration.SeedTime.TotalMinutes` أو `-2` | فقط عندما لا تكون `-2` (`:237`) |
+| `ratioLimit` | `seedConfiguration.Ratio` أو `-2` | فقط عندما لا تكون القيمة `-2` (`:232`) |
+| `seedingTimeLimit` | `seedConfiguration.SeedTime.TotalMinutes` أو `-2` | فقط عندما لا تكون القيمة `-2` (`:237`) |
 
-**كل شيء آخر يوثّقه الويكي لـ `torrents/add` لا يُرسل أبدًا**: لا `savepath`، ولا `cookie`، ولا `tags`، ولا `skip_checking`، ولا `root_folder`، ولا `rename`، ولا `upLimit`، ولا `dlLimit`، ولا `autoTMM`. لا يوجد معامل `priority` عند الإضافة؛ أولوية الطابور تُضبط عبر استدعاء منفصل هو `topPrio` (§1.10).
+**كل ما عدا ذلك مما توثقه الويكي لـ `torrents/add` لا يُرسل أبدًا**: لا `savepath`، ولا `cookie`، ولا `tags`، ولا `skip_checking`، ولا `root_folder`، ولا `rename`، ولا `upLimit`، ولا `dlLimit`، ولا `autoTMM`. لا توجد معلمة `priority` عند الإضافة — أولوية الطابور تتم بطلب منفصل هو `topPrio` (§1.10).
 
-معالجة الاستجابة (`:159-165`، `:181-187`):
+معالجة الرد (`:159-165`، `:181-187`):
 
 ```csharp
 var result = ProcessRequest(request, settings);
@@ -373,25 +378,23 @@ var result = ProcessRequest(request, settings);
 if (result == "Fails.") { throw new DownloadClientException("Download client failed to add torrent by url"); }
 ```
 
-إذن: **الاستجابة 200 مع أي محتوى عدا النص الحرفي `Fails.` تعني نجاحًا.** وكلمة `Ok.` هي الرد المعتاد. خطأ HTTP 415 (وهو "torrent file is not valid" في الويكي) يتحول إلى `DownloadClientException` عبر `:389`.
+إذن: **الرد 200 مع أي محتوى ما عدا النص الحرفي `Fails.` يعني نجاحًا.** `Ok.` هي الإجابة المعتادة. رمز HTTP 415 (وهو "torrent file is not valid" في الويكي) يتحول إلى `DownloadClientException` عبر `:389`.
 
-**معرّف التنزيل لا يأتي من هذا الاستدعاء.** يُحسب على جانب العميل، قبل إرسال الطلب:
+**معرّف التنزيل لا يأتي من هذا الاستدعاء.** يُحسب على جهة العميل، قبل الطلب:
 
 - magnet → `MagnetLink.Parse(magnetUrl).InfoHash.ToHex()` (`TorrentClientBase.cs:224`)
 - `.torrent` → `_torrentFileInfoReader.GetHashFromTorrentFile(torrentFile)` (`:200`)
 
-وتعيد `AddFromMagnetLink` و`AddFromTorrentFile` القيمة `hash` نفسها دون تغيير (`QBittorrent.cs:130`، `:187`). **يجب أن يعتمد الوسيط (shim) على الـ infohash نفسه تمامًا**، وإلا سيفقد Sonarr أثر عملية الالتقاط (grab) — `TorrentClientBase.cs:206-212` و`:238-244` تكتفي بتسجيل سطر Debug حول ذلك فقط.
-
-يُفحص شرط DHT أولًا للـ magnet:
+وتعيد `AddFromMagnetLink` / `AddFromTorrentFile` نفس قيمة `hash` دون تغيير (`QBittorrent.cs:130`، `:187`). **يجب أن تربط الـ shim التورنت بالـ infohash نفسه تمامًا**، وإلا سيفقد Sonarr أثر عملية الالتقاط — لا يسجّل `TorrentClientBase.cs:206-212` و`:238-244` سوى سطر Debug بشأن ذلك فقط. يتم التحقق من شرط DHT أولًا بالنسبة للـ magnet:
 
 ```csharp
 if (!Proxy.GetConfig(Settings).DhtEnabled && !magnetLink.Contains("&tr="))
     throw new NotSupportedException("Magnet Links without trackers not supported if DHT is disabled");   // :73-76
 ```
 
-وهذا ما يحوّله المستدعي إلى `ReleaseDownloadException("Magnet not supported by download client…")` عندما لا يوجد بديل `.torrent` (`TorrentClientBase.cs:111-119`). **أعد `dht: true`.**
+وهذا ما يحوله المستدعي إلى `ReleaseDownloadException("Magnet not supported by download client…")` عندما لا يوجد بديل `.torrent` (`TorrentClientBase.cs:111-119`). **أبلغ بـ `dht: true`.**
 
-بعد الإضافة، يستعلم `WaitForTorrent` (`QBittorrent.cs:190-214`) بشكل متكرر عن `IsTorrentLoaded` **10 مرات مع فاصل 100 ms** — لكن فقط عندما يكون هناك عمل لاحق يجب إنجازه (حدود المشاركة بعد الإضافة، أو الأولوية العليا، أو Force Start؛ `:86`، `:143`). رسالة الفشل فيه تقول "within 500 ms"، والحلقة فعليًا 10 × 100 ms؛ وفي كل الأحوال يتوقف ويعيد الـ hash (`:212-213`).
+بعد الإضافة، يقوم `WaitForTorrent` (`QBittorrent.cs:190-214`) باستطلاع `IsTorrentLoaded` **10 مرات مع انتظار 100 ms** — ولكن فقط عندما يكون هناك عمل لاحق يجب إنجازه (حدود المشاركة بعد الإضافة، أو الأولوية العليا، أو Force Start؛ `:86`، `:143`). تقول رسالة الفشل الخاصة به "within 500 ms"، لكن الحلقة فعليًا 10 × 100 ms؛ وعلى أي حال فهو يتوقف ويعيد الـ hash (`:212-213`).
 
 ### 1.7a المدة التي ينتظرها العميل قبل `torrents/add` — **100 ثانية**، تم قياسها في 2026-08-30 {#17a-how-long-the-client-waits-for-torrentsadd--100-seconds-measured-2026-08-30}
 
@@ -450,12 +453,12 @@ else { /* The default for System.Net.Http.HttpClient */ cts.CancelAfter(TimeSpan
 ### 1.9 `POST /api/v2/torrents/setShareLimits` — `SetTorrentSeedingConfiguration` (`:286-308`)
 
 الصيغة: `hashes=<lowercase hash>`، ثم `AddTorrentSeedingFormParameters(request, seedConfiguration, always: true)`
+— مع `always: true` يتم إرسال **كلٍّ من** `ratioLimit` و`seedingTimeLimit` دائمًا، حتى عندما تكون القيمة `-2`
+(`:232`, `:237`). لا يتم إرسال `inactiveSeedingTimeLimit` أبدًا.
 
-مع `always: true` يُرسَل **كلٌّ من** `ratioLimit` و`seedingTimeLimit` دائماً، حتى عندما تكون القيمة `-2` (`:232`، `:237`). ولا يُرسَل `inactiveSeedingTimeLimit` أبداً.
+يتم تجاهل خطأ **404** بصمت (`:298-307`، والتعليق: "setShareLimits was added in api v2.0.1"). أي خطأ آخر يُمرَّر إلى الأعلى، لكن نقطة الاستدعاء تلتقطه وتسجل تحذيرًا (`QBittorrent.cs:95-102`, `:152-159`).
 
-يُتجاهل الخطأ **404** (`:298-307`، التعليق: "setShareLimits was added in api v2.0.1"). أما أي خطأ آخر فيُمرَّر إلى الأعلى، لكن موقع الاستدعاء يلتقطه ويسجّل تحذيراً (`QBittorrent.cs:95-102`، `:152-159`).
-
-لا يُستدعى هذا المسار إلا عندما يوفّر الفهرس إعداد seed *و* يكون webapi بإصدار `< 2.8.1`. أما على shim يُبلغ عن الإصدار `2.11.2`، فتُرسَل حدود المشاركة ضمن `torrents/add` بدلاً من ذلك، ولا يُستخدم هذا المسار أبداً في عملية الجلب. نفّذه كدالة فارغة (no-op) تُعيد 200.
+لا يُستخدم هذا المسار إلا عندما يوفر المفهرس إعدادات seed **و**يكون webapi بإصدار `< 2.8.1`. على خادم shim يُبلغ عن الإصدار `2.11.2`، تُرسل حدود المشاركة مع `torrents/add` بدلًا من ذلك، ولا يُستخدم هذا المسار أبدًا في عملية grab. نفّذه كعملية لا تفعل شيئًا (no-op) تُرجع 200.
 
 ### 1.10 `POST /api/v2/torrents/topPrio` — `MoveTorrentToTopInQueue` (`:310-330`)
 
@@ -571,51 +574,53 @@ public override void RemoveItem(DownloadClientItem item, bool deleteData)
 
 ### 1.17 خريطة مسارات v1 (للاكتمال؛ لا تنفذها) {#117-the-v1-route-map-for-completeness-do-not-implement}
 
-`QBittorrentProxyV1.cs`: `/version/api` (`:30`, `:64` — العميل يضيف `"1."` إلى أي قيمة ترجع
-back, `:65`), `/version/qbittorrent` (`:73`), `/query/preferences` (`:81`),
-`/query/torrents?label=&category=` (`:89-94` — **كلا المعاملين**), `/query/propertiesGeneral/{hash}`
-(`:103`, `:120`), `/query/propertiesFiles/{hash}` (`:128`), `/command/download` (`:136`),
-`/command/upload` (`:166`), `/command/delete` or `/command/deletePerm` (`:196` — الفرق بين delete/deleteFiles
-هو مساران مختلفان، وليس معاملاً), `/command/setCategory` مع
-احتياطي إلى `/command/setLabel` عند 404 (`:205-225`), `/command/addCategory` (`:230`),
-`/command/topPrio` (`:248`), `/command/setForceStart` (`:269`), `/login` (`:345`).
+`QBittorrentProxyV1.cs`: `/version/api` (`:30`، `:64` — يضيف العميل البادئة `"1."` إلى أي قيمة تعود، `:65`)، `/version/qbittorrent` (`:73`)، `/query/preferences` (`:81`)،
+`/query/torrents?label=&category=` (`:89-94` — **كلا** المعاملين)، `/query/propertiesGeneral/{hash}` (`:103`، `:120`)، `/query/propertiesFiles/{hash}` (`:128`)، `/command/download` (`:136`)،
+`/command/upload` (`:166`)، `/command/delete` أو `/command/deletePerm` (`:196` — الفرق بين delete وdeleteFiles يتم عبر مسارين مختلفين، وليس عبر معامل)، `/command/setCategory` مع الرجوع إلى `/command/setLabel` عند ظهور 404 (`:205-225`)، `/command/addCategory` (`:230`)،
+`/command/topPrio` (`:248`)، `/command/setForceStart` (`:269`)، `/login` (`:345`).
+
+---
 
 ## 2. `state` ← `DownloadItemStatus` {#2-state--downloaditemstatus}
 
-`QBittorrent.GetItems` (`:247-312`). الحالات هي سلاسل qBittorrent نفسها، وتُنتجها `torrentStateToString` (`qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87`).
+`QBittorrent.GetItems` (`:247-312`). الحالات هي نصوص qBittorrent الخاصة، وتُنتجها
+`torrentStateToString` (`qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87`).
 
 | `state` | `DownloadItemStatus` | `Message` | السطر |
 |---|---|---|---|
-| `error` | **Warning** | "qBittorrent is reporting an error" | `:249-252` |
-| `stoppedDL` | Paused | — | `:254` |
-| `pausedDL` | Paused | — | `:255` (qBittorrent < 5) |
-| `queuedDL` | Queued | — | `:259` |
-| `checkingDL` | Queued | — | `:260` |
-| `checkingUP` | Queued | — | `:261` |
-| `checkingResumeData` | Queued | — | `:262` |
-| `pausedUP` | **Completed** | — | `:266` (qBittorrent < 5) |
-| `stoppedUP` | **Completed** | — | `:267` |
-| `uploading` | Completed | — | `:268` |
-| `stalledUP` | Completed | — | `:269` |
-| `queuedUP` | Completed | — | `:270` |
-| `forcedUP` | Completed | — | `:271` |
-| `stalledDL` | **Warning** | "The download is stalled with no connections" | `:276-279` |
-| `missingFiles` | **Warning** | "qBittorrent is reporting missing files" | `:281-284` |
-| `metaDL` | Queued **إذا كان `dht: true`**، وإلا Warning | "qBittorrent is downloading metadata" / "qBittorrent cannot resolve magnet link with DHT disabled" | `:286-299` |
-| `forcedMetaDL` | نفسها `metaDL` | نفسها | `:287` |
-| `forcedDL` | Downloading | — | `:301` |
-| `moving` | Downloading | — | `:302` |
-| `downloading` | Downloading | — | `:303` |
-| **أي حالة أخرى** | **Downloading** | "Unknown download state: {state}" | `:307-311` |
+| `error` | **تحذير** | "qBittorrent is reporting an error" | `:249-252` |
+| `stoppedDL` | متوقف مؤقتاً | — | `:254` |
+| `pausedDL` | متوقف مؤقتاً | — | `:255` (qBittorrent < 5) |
+| `queuedDL` | في الانتظار | — | `:259` |
+| `checkingDL` | في الانتظار | — | `:260` |
+| `checkingUP` | في الانتظار | — | `:261` |
+| `checkingResumeData` | في الانتظار | — | `:262` |
+| `pausedUP` | **مكتمل** | — | `:266` (qBittorrent < 5) |
+| `stoppedUP` | **مكتمل** | — | `:267` |
+| `uploading` | مكتمل | — | `:268` |
+| `stalledUP` | مكتمل | — | `:269` |
+| `queuedUP` | مكتمل | — | `:270` |
+| `forcedUP` | مكتمل | — | `:271` |
+| `stalledDL` | **تحذير** | "The download is stalled with no connections" | `:276-279` |
+| `missingFiles` | **تحذير** | "qBittorrent is reporting missing files" | `:281-284` |
+| `metaDL` | في الانتظار **إذا كان `dht: true`**، وإلا فتحذير | "qBittorrent is downloading metadata" / "qBittorrent cannot resolve magnet link with DHT disabled" | `:286-299` |
+| `forcedMetaDL` | كما في `metaDL` | كما في `metaDL` | `:287` |
+| `forcedDL` | قيد التنزيل | — | `:301` |
+| `moving` | قيد التنزيل | — | `:302` |
+| `downloading` | قيد التنزيل | — | `:303` |
+| **أي حالة أخرى** | **قيد التنزيل** | "Unknown download state: {state}" | `:307-311` |
 
 ملاحظات يجب على الـ shim أن يتعامل معها:
 
-- **الحالة غير المعروفة لا تسبب استثناءً.** تُسجَّل في السجل عبر `_logger.Info($"Unknown download state: {torrent.State}")` ثم تنتقل إلى Downloading (`:307-311`). هذا عكس عميل SAB، حيث يسبب اسم الحالة غير المعروف استثناءً داخل الـ deserializer فيوقف الاستطلاع كله. ومع ذلك: أرسل فقط أسماء من هذا الجدول.
-- **حالات Completed هي الوحيدة القابلة للاستيراد.** تعود `CompletedDownloadService.Check` فوراً ما لم تكن `Status == Completed` (`src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71`).
-- **كل حالة Completed تُصفّر `RemainingTime`** (`:273`، والتعليق "qBittorrent sends eta=8640000 for completed torrents").
-- `metaDL` / `forcedMetaDL` هي مرحلة "magnet, no metadata yet". **لا توجد مهلة زمنية** في العميل: تبقى في Queued طالما يواصل الـ shim إرسال `metaDL`، ولا تتحول إلى فشل من تلقاء نفسها. الشيء الوحيد الذي يحوّلها إلى Warning هو `dht: false` في `app/preferences` (`:288`). تتصعّد معالجة فشل التنزيل في Sonarr بحسب عمر الـ grab، لا بحسب هذه الحالة.
-- `stalledDL` هو *التحذير* الذي يراه المشغّل لتورنت متوقف عن الحركة. لا ينبغي لـ shim لا يملك مفهوم الـ peers أن يستخدمها أبداً، فالتحذير على تنزيل متتبَّع يظهر في الطابور كمشكلة، وهو ما يفحصه `FailedDownloadService`.
-- `error` و`missingFiles` تحذيرات عن قصد، "so failed download handling isn't triggered" (`:249`). إذا أراد shim أن يطلب من Sonarr الإدراج في القائمة السوداء وإعادة الـ grab، فالتحذير **ليس** الطريقة لذلك.
+- **الحالة غير المعروفة لا تُطلق استثناءً.** تُسجَّل في السجل عبر `_logger.Info($"Unknown download state: {torrent.State}")`
+  ثم تنتقل إلى قيد التنزيل (`:307-311`). وهذا عكس عميل SAB، حيث يُطلق اسم الحالة غير المعروف استثناءً داخل المُحلِّل فيُسقط الاستطلاع كله. ومع ذلك، أرسل فقط أسماءً من هذا الجدول.
+- **حالات مكتمل هي الوحيدة التي يمكن استيرادها.** تعود `CompletedDownloadService.Check` فوراً ما لم يكن `Status == Completed` (`src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71`).
+- **كل حالة مكتملة تُعيد `RemainingTime` إلى الصفر** (`:273`، التعليق "qBittorrent sends eta=8640000 for completed torrents").
+- مرحلة `metaDL` / `forcedMetaDL` هي مرحلة "magnet, no metadata yet"، أي رابط magnet بدون بيانات وصفية بعد. **لا توجد مهلة زمنية** في العميل: تبقى الحالة في الانتظار طالما أن الـ shim يستمر في إرسال `metaDL`، ولا تتصاعد إلى فشل من تلقاء نفسها. الشيء الوحيد الذي يحوّلها إلى تحذير هو `dht: false` في `app/preferences` (`:288`). معالجة فشل التنزيل في Sonarr تتصاعد بناءً على عمر الطلب (grab age)، لا على هذه الحالة.
+- `stalledDL` هو *التحذير* الذي يراه المشغّل لتورنت لا يتحرك. يجب ألا يستخدمه أي shim لا يملك مفهوم الـ peers أبداً، فالتحذير على تنزيل متتبَّع يظهر في الطابور كمشكلة، وهو ما يفحصه `FailedDownloadService`.
+- `error` و`missingFiles` تحذيران عن قصد، "so failed download handling isn't triggered" (`:249`). إذا أراد shim أن يطلب من Sonarr إضافة الإصدار إلى القائمة السوداء وإعادة جلبه، فالتحذير **ليس** الطريقة الصحيحة لذلك.
+
+---
 
 ## 3. النقل مقابل النسخ — الشرط الدقيق، والوصفة {#3-move-vs-copy--the-exact-condition-and-the-recipe}
 
@@ -721,7 +726,7 @@ if (importMode == ImportMode.Auto)
 
 ### 3.5 الوصفة {#35-the-recipe}
 
-لكل تورنت تريد الطبقة الوسيطة استيراده بطريقة **move**:
+لكل تورنت يريد الـ shim استيراده بخيار **move**:
 
 ```json
 {
@@ -734,11 +739,13 @@ if (importMode == ImportMode.Auto)
 }
 ```
 
-`ratio_limit: 0` يسلك الفرع الأول (`0 >= 0` و`0 - 0 <= 0.001`)، فلا يُستشار الإعداد العام أبدًا. لذلك يمكن أن يبقى `max_ratio_enabled` على `false`، ويبقى فحص الصحة `DownloadClientRemovesCompletedDownloadsCheck` ساكتًا. أي قيمة `ratio_limit >= ratio` ضمن `0.001` تعمل، و`0`/`0` هي الوحيدة التي لا تحتاج إلى أي تنسيق.
+`ratio_limit: 0` يسلك الفرع الأول (`0 >= 0` و`0 - 0 <= 0.001`)، ولا يتم الرجوع أبداً إلى الإعدادات العامة. لذلك يمكن أن تبقى `max_ratio_enabled` على `false`، ويبقى فحص الصحة `DownloadClientRemovesCompletedDownloadsCheck` هادئاً. أي قيمة `ratio_limit >= ratio` ضمن `0.001` تعمل، و`0`/`0` هي الحالة الوحيدة التي لا تحتاج إلى أي تنسيق.
 
-أما الفرق بين `pausedUP` و`stoppedUP`: **يتعامل develop معهما بالطريقة نفسها**، سواء في بوابة `CanMoveFiles` (`:244`) أو في خريطة الحالات (`:266-267`)، وكل اختبار لحدود السيدنج هو زوج `[TestCase]` يغطي الاثنين. `stoppedUP` هي التسمية في qBittorrent 5 (`serialize_torrent.cpp:54-55`)، و`pausedUP` لم يعد موجودًا في master. لكن `pausedUP` هو الخيار الأأمن مع إصدارات *arr المنشورة، لأن الفرع الخاص بـ`stoppedUP` أُضيف مع إطلاق qBittorrent 5، والإصدارات الأقدم من Sonarr v4 وRadarr v5 تعرف `pausedUP` فقط. هذه النقطة الأخيرة استنتاج عن الوسوم القديمة، وليست شيئًا تثبته مصادر develop المذكورة أعلاه.
+بخصوص `pausedUP` مقابل `stoppedUP`: **فرع develop يعاملهما بالطريقة نفسها**، سواء في البوابة `CanMoveFiles` (`:244`) أو في خريطة الحالات (`:266-267`)، وكل تركيبات اختبار حدود الـ seed هي زوج `[TestCase]` يغطي الاثنين. `stoppedUP` هي تسمية qBittorrent 5 (`serialize_torrent.cpp:54-55`)، و`pausedUP` لم يعد موجوداً في master. `pausedUP` هو الخيار الأكثر أماناً مع إصدارات \*arr المنشورة، لأن الفرع الخاص بـ `stoppedUP` أُضيف مع إصدار qBittorrent 5، والإصدارات الأقدم من Sonarr v4 وRadarr v5 تعرف `pausedUP` فقط. وهذه النقطة الأخيرة استنتاج عن الوسوم القديمة، وليست شيئاً تثبته مصادر develop المذكورة أعلاه.
 
-وهناك أمر ليس في يد الطبقة الوسيطة: **يجب أن يبقى "Remove Completed" مفعّلًا في إعدادات عميل التنزيل داخل \*arr.** وهو مفعّل افتراضيًا (`DownloadClientDefinition.cs:17`). وثّق ذلك، لأن إيقافه يحوّل كل عملية استيراد بصمت إلى تنزيل كامل.
+والأمر الذي لا يملكه الـ shim: **يجب أن يبقى "Remove Completed" مفعّلاً في إعدادات عميل التنزيل لدى \*arr.** وهو مفعّل افتراضياً (`DownloadClientDefinition.cs:17`). وثّق ذلك، لأن إيقافه يحوّل كل استيراد بصمت إلى تنزيل كامل.
+
+---
 
 ## 4. `OutputPath` — المكان الذي يُخبر فيه \*arr بالاستيراد منه {#4-outputpath--where-the-arr-is-told-to-import-from}
 
@@ -828,17 +835,22 @@ return result;
 
 ### 4.3 متى يكون المسار خاطئاً، وكم مرة يُعاد المحاولة {#43-when-the-path-is-wrong-and-how-often-it-is-retried}
 
-لا يوجد أي تأخير متزايد بين المحاولات ولا حد أقصى لعددها في هذا المسار.
+لا يوجد أي تأجيل متزايد بين المحاولات ولا حد لعدد المحاولات في أي مكان من هذا المسار.
 
-- يعمل `CompletedDownloadService.Check` على كل تنزيل متتبَّع في الحالة `Downloading` أو `ImportBlocked`، في كل تحديث (`src/NzbDrone.Core/Download/TrackedDownloads/DownloadMonitoringService.cs:125-129`).
-- يستدعي `Check` الدالة `SetImportItem` **أولاً** (`CompletedDownloadService.cs:73`)، وهي `_provideImportItemService.ProvideImportItem(...)` → `client.GetImportItem(...)` (`:290-293`، `src/NzbDrone.Core/Download/ProvideImportItemService.cs:17-22`). لذلك يُعاد حساب `OutputPath` من صف `torrents/info` *الحالي* في كل استطلاع.
-- فشل `ValidatePath` (`:295-313`) يُنتج تحذيراً ويُبقي الحالة على `Downloading`، فيحاول الاستطلاع التالي من البداية:
+- `CompletedDownloadService.Check` يعمل على كل تنزيل متتبَّع في الحالة `Downloading` أو `ImportBlocked`، في كل تحديث
+  (`src/NzbDrone.Core/Download/TrackedDownloads/DownloadMonitoringService.cs:125-129`).
+- `Check` يستدعي `SetImportItem` **أولًا** (`CompletedDownloadService.cs:73`)، وهذا يستدعي `_provideImportItemService.ProvideImportItem(...)` ← `client.GetImportItem(...)`
+  (`:290-293`، `src/NzbDrone.Core/Download/ProvideImportItemService.cs:17-22`). لذلك يُعاد حساب `OutputPath` من صف `torrents/info` الحالي في كل استطلاع.
+- تُنتج حالات فشل `ValidatePath` (`:295-313`) تحذيرًا (Warning) وتُبقي الحالة على `Downloading`، فتحاول الاستطلاعة التالية من جديد:
   - مسار إخراج فارغ ← "Download doesn't contain intermediate path, Skipping."
-  - مسار بنظام تشغيل خاطئ ← "[{0}] is not a valid local path. You may need a Remote Path Mapping. …"
-- يستدعي `Import` الدالة `SetImportItem` عند الدخول (`:130`) قبل إعادة قراءة `trackedDownload.ImportItem.OutputPath.FullPath` (`:147`). ويُشغَّل من الحالة `ImportPending` بواسطة `DownloadProcessingService` (`src/NzbDrone.Core/Download/DownloadProcessingService.cs:61-63`). إذا فشل الاستيراد تبقى الحالة على `ImportPending` (`:158`) أو تنتقل إلى `ImportBlocked` (`:196`)، وكلتاهما تُعاد معالجتهما.
-- المسار الموجود لكنه لا يحتوي على أي شيء قابل للاستيراد يُعطي "No files found are eligible for import in {0}" (`:162`) ويبقى في `ImportPending`.
+  - مسار بتنسيق نظام تشغيل خاطئ ← "[{0}] is not a valid local path. You may need a Remote Path Mapping. …"
+- يستدعي `Import` أيضًا `SetImportItem` عند الدخول (`:130`) قبل إعادة قراءة `trackedDownload.ImportItem.OutputPath.FullPath` (`:147`)، ويُشغَّل من الحالة `ImportPending` بواسطة `DownloadProcessingService`
+  (`src/NzbDrone.Core/Download/DownloadProcessingService.cs:61-63`). فشل الاستيراد يُبقي الحالة على `ImportPending` (`:158`) أو ينقلها إلى `ImportBlocked` (`:196`)، وكلتاهما يُعاد معالجتهما.
+- مسار موجود لكنه لا يحتوي على أي شيء قابل للاستيراد يعطي "No files found are eligible for import in {0}" (`:162`) ويبقى في `ImportPending`.
 
-**النتيجة بالنسبة إلى طبقة الـshim: يُسمح لـ `content_path` بأن يكون خاطئاً لفترة.** أبلِغ عن التورنت بحالة Downloading (أو Queued) إلى أن يوجد المجلد فعلاً وتصبح أحجام ملفاته نهائية، وعندها سيواصل العميل الاستطلاع ببساطة. الإبلاغ عن Completed مبكراً يكلّف محاولة استيراد ضد مجلد غير جاهز. والأسوأ أن \*arr قد ينقل ملفاً ما زال حجمه غير مكتمل ثم يفشل في `VerifyFile`، بعد أن يكون قد أفرغ المصدر. هذا هو الفخ نفسه الموثّق في نقطة نهاية SAB ([sabnzbd.md](../guides/sonarr-radarr.md)، *ماذا يحدث عند الالتقاط*، الخطوة 5).
+**النتيجة بالنسبة إلى الـshim: يُسمح لـ `content_path` أن يكون خاطئًا لفترة.** أبلغ عن التورنت بحالة Downloading (أو Queued) حتى يوجد المجلد فعليًا وتصبح أحجام ملفاته نهائية، وسيستمر العميل ببساطة في الاستطلاع. الإبلاغ عن Completed مبكرًا يُهدر محاولة استيراد على مجلد غير جاهز، والأسوأ أن الـ\*arr قد ينقل ملفًا غير مكتمل الحجم ثم يفشل في `VerifyFile` بعد أن يكون قد أفرغ المصدر. وهذا هو نفس الفخ الموثق لنقطة نهاية SAB ([sabnzbd.md](../guides/sonarr-radarr.md)، *ماذا يحدث عند الإضافة*، الخطوة 5).
+
+---
 
 ## 5. تسلسل ما بعد الاستيراد {#5-the-post-import-sequence}
 
@@ -925,11 +937,15 @@ trackedDownload.DownloadItem.Removed = true;
 
 ### 5.3 `MarkItemAsImported` وفئة ما بعد الاستيراد {#53-markitemasimported-and-the-post-import-category}
 
-`QBittorrent.cs:52-69` يضبط الفئة بعد الاستيراد عندما تكون `TvImportedCategory` /
-`MovieImportedCategory` مُعدّة ومختلفة عن الفئة الرئيسية. تُستدعى هذه الدالة مع **كل**
-عملية استيراد مكتملة (`DownloadEventHub.cs:54`)، وذلك قبل قرار الإزالة.
+`QBittorrent.cs:52-69` يضبط الفئة التي تُستخدم بعد الاستيراد عندما تكون `TvImportedCategory` /
+`MovieImportedCategory` مُعدّة ومختلفة عن الفئة الرئيسية. تُستدعى هذه الدالة لكل **عملية استيراد** مكتملة (`DownloadEventHub.cs:54`)، وذلك قبل قرار الحذف.
 
-إذا كان shim يلتزم بـ `setCategory` فينقل التورنت فعليًا خارج الفئة التي يُستعلم عنها، فيختفي التورنت من الاستعلام التالي `torrents/info?category=…`. وهذا بالضبط ما يُفترض أن يفعله هذا الإعداد، وما تعرضه الواجهة باسم `DownloadClientHasPostImportCategory` (`src/NzbDrone.Core/Queue/QueueService.cs:84`، ويأتي من `DownloadClientItemClientInfo.HasPostImportCategory`، `QBittorrent.cs:234`). قبول الاستدعاء وتسجيل الفئة الجديدة هو السلوك الصحيح، أما رفضه فيؤدي فقط إلى تحذير (`:62-67`).
+إذا كانت الطبقة الوسيطة (shim) تستجيب لـ `setCategory` فعلاً بنقل التورنت خارج الفئة التي يُستعلم عنها، فإن التورنت يختفي من الاستعلام التالي `torrents/info?category=…`. وهذا هو الغرض من هذا الإعداد، وهو ما تعرضه الواجهة باسم `DownloadClientHasPostImportCategory`
+(`src/NzbDrone.Core/Queue/QueueService.cs:84`، ومصدره
+`DownloadClientItemClientInfo.HasPostImportCategory`، `QBittorrent.cs:234`). قبول الاستدعاء وتسجيل الفئة الجديدة هو السلوك الصحيح؛ أما رفضه فلا يُنتج سوى تحذير
+(`:62-67`).
+
+---
 
 ## 6. `Test()` — كل فحص، بالترتيب، ورسالته {#6-test--every-check-in-order-and-its-message}
 
@@ -992,13 +1008,11 @@ if (Settings.TvCategory.IsNotNullOrWhiteSpace() && !labels.ContainsKey(Settings.
 الرسالة "Configuration of category failed"، والتفاصيل "{appName} was unable to add the label to
 qBittorrent."
 
-إذن على الطبقة الوسيطة (shim) أن تختار: إما أن ترسل الفئات المهيأة من البداية بحيث تكون موجودة أصلاً في `torrents/categories`، أو أن تقبل `createCategory` وتعكسها في الرد التالي مباشرة من `torrents/categories`. **لا يوجد خيار ثالث**، لأن العميل يعيد القراءة ويفشل إذا بقي المفتاح مفقوداً.
+إذن، أمام الـ shim خياران: إما أن يوفّر الفئات المضبوطة مسبقاً بحيث تكون `torrents/categories` تحتوي عليها أصلاً، أو أن يقبل `createCategory` ويعكسها في استجابة `torrents/categories` التالية مباشرة. **لا يوجد خيار ثالث** — العميل يعيد القراءة ويفشل إذا كان المفتاح ما زال مفقوداً. تُطابَق أسماء الفئات **بدقة تامة**، مع مراعاة حالة الأحرف (`Dictionary<string, …>.ContainsKey` مع المقارنة الترتيبية الافتراضية).
 
-تُطابَق أسماء الفئات **بدقة** ومع مراعاة حالة الأحرف (`Dictionary<string, …>.ContainsKey` مع المقارن الترتيبي (ordinal) الافتراضي).
+لاحظ التعامل مع `TvImportedCategory`: تُفحص الفئة الخاصة بما بعد الاستيراد وتُنشأ هنا أيضاً، رغم أنها لا تُستخدم إلا بعد عملية استيراد. إذا ضبطها المشغّل، يجب أن تكون موجودة.
 
-انتبه إلى التعامل مع `TvImportedCategory`: الفئة التي تُستخدم بعد الاستيراد تُفحص وتُنشأ هنا أيضاً، حتى مع أنها لا تُستخدم إلا بعد عملية استيراد. إذا حدّد المشغّل قيمة لها، يجب أن تكون موجودة.
-
-يرفض `QBittorrentSettingsValidator` (`QBittorrentSettings.cs:23-24`) أسماء الفئات التي تطابق التعبير النمطي `^([^\\\/](\/?[^\\\/])*)?$`، أي التي تحتوي على شرطة مائلة عكسية، أو `//`، أو `/` في البداية أو النهاية، وذلك قبل إرسال أي طلب.
+يرفض `QBittorrentSettingsValidator` (`QBittorrentSettings.cs:23-24`) بالفعل أسماء الفئات التي تطابق `^([^\\\/](\/?[^\\\/])*)?$` — أي لا شرطة مائلة عكسية، ولا `//`، ولا `/` في البداية أو النهاية — قبل إرسال أي طلب.
 
 ### 6.3 `TestPrioritySupport` (`:558-597`) — فحص الصحة `queueing` {#63-testprioritysupport-558-597--the-queueing-health-check}
 
@@ -1024,7 +1038,9 @@ if (!config.QueueingEnabled) { … }                                    // :572-
 
 ### 6.5 فحص `dht` {#65-the-dht-check}
 
-أما **لا يوجد** فحص مخصص لـ DHT داخل `Test()`. يُستشار `dht` وقت الالتقاط (`:73-76`، للـ magnets التي لا تحتوي على trackers) وكذلك وقت الاستطلاع (`:288`، فرع `metaDL`). إذا أرجع الـ shim القيمة `dht: false`، فإنه يجتاز اختبار الاتصال، ثم يرفض كل magnet بلا trackers مع `ReleaseDownloadException("Magnet not supported by download client. …")` (`TorrentClientBase.cs:115`). **أرجِع `dht: true`.**
+لا يوجد فحص مخصص لـ DHT في `Test()`. يتم الرجوع إلى `dht` وقت الالتقاط (`:73-76`، للروابط المغناطيسية بدون trackers) وأيضاً وقت الاستطلاع (`:288`، فرع `metaDL`). إذا أرسل shim القيمة `dht: false` فإنه ينجح في اختبار الاتصال، ثم يرفض كل رابط مغناطيسي بدون trackers مع `ReleaseDownloadException("Magnet not supported by download client. …")` (`TorrentClientBase.cs:115`). **أرسل `dht: true`.**
+
+---
 
 ## 7. التحليل وعواقب الاستيراد التي ينبغي لطبقة الوسيط أن تعرفها {#7-parsing-and-import-consequences-a-shim-should-know}
 
@@ -1133,24 +1149,26 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@"^\.(_|u
 
 ## 9. Sonarr مقابل Radarr — الفرق الكامل {#9-sonarr-vs-radarr--the-complete-diff}
 
-تم التحقق بمقارنة الملفات المجلوبة زوجًا بزوج (بعد توحيد BOM وCRLF)
+لم يصلني أي نص لأترجمه. الرسالة تتضمن ملاحظة عن التحقق من الملفات فقط. أرسل محتوى الصفحة أو الملف المطلوب ترجمته، وسأترجمه مع الحفاظ على التنسيق كما هو.
 
 | الملف | الفرق |
 |---|---|
-| `QBittorrent.cs` | `TvCategory`→`MovieCategory`، `TvImportedCategory`→`MovieImportedCategory`، `RecentTvPriority`→`RecentMoviePriority`، `OlderTvPriority`→`OlderMoviePriority`، `RemoteEpisode`→`RemoteMovie`؛ و`remoteEpisode.IsRecentEpisode()` → `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie` (`:80`، `:137`). **أرقام الأسطر تتطابق سطرًا بسطر.** |
-| `QBittorrentSettings.cs` | نفس عمليات إعادة التسمية؛ الفئة الافتراضية `"tv-sonarr"` → `"radarr"` (`:36`)؛ والرمز في نص المساعدة `…EpisodeHelpText` → `…MovieHelpText`. أرقام الأسطر تتطابق. |
-| `QBittorrentProxyV2.cs` | إعادة تسمية الفئة؛ و`new[] { HttpStatusCode.Forbidden }` → `[HttpStatusCode.Forbidden]` (تعبير المجموعة collection expression، Sonarr `:401` / Radarr `:400`)؛ وفي Sonarr سطر فارغ إضافي عند السطر 13 ← **Sonarr N = Radarr N−1 لكل N ≥ 14**. |
+| `QBittorrent.cs` | `TvCategory`→`MovieCategory`، و`TvImportedCategory`→`MovieImportedCategory`، و`RecentTvPriority`→`RecentMoviePriority`، و`OlderTvPriority`→`OlderMoviePriority`، و`RemoteEpisode`→`RemoteMovie`؛ و`remoteEpisode.IsRecentEpisode()` → `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie` (`:80`، `:137`). **أرقام الأسطر تتطابق واحدًا بواحد.** |
+| `QBittorrentSettings.cs` | نفس عمليات إعادة التسمية؛ الفئة الافتراضية `"tv-sonarr"` → `"radarr"` (`:36`)؛ ورمز نص المساعدة `…EpisodeHelpText` → `…MovieHelpText`. أرقام الأسطر تتطابق. |
+| `QBittorrentProxyV2.cs` | إعادة تسمية الفئة؛ و`new[] { HttpStatusCode.Forbidden }` → `[HttpStatusCode.Forbidden]` (تعبير مجموعة collection expression، Sonarr `:401` / Radarr `:400`)؛ يوجد في Sonarr سطر فارغ إضافي عند السطر 13 ← **Sonarr N = Radarr N−1 لكل N ≥ 14**. |
 | `QBittorrentProxyV1.cs` | إعادة تسمية الفئة؛ نفس إزاحة الأسطر الفارغة. |
-| `QBittorrentProxySelector.cs` | مسافة مزدوجة زائدة في منشئ Sonarr (`:46`)؛ وسطر فارغ عند السطر 3 ← **Sonarr N = Radarr N−1 لكل N ≥ 4**. |
-| `QBittorrentPreferences.cs`، `QBittorrentTorrent.cs`، `QBittorrentState.cs`، `QBittorrentLabel.cs`، `QBittorrentPriority.cs`، `QBittorrentContentLayout.cs` | **متطابقة بايت لبايت.** |
-| `TorrentClientBase.cs` | `RemoteEpisode`→`RemoteMovie` في كل الملف؛ وRadarr يعامل أيضًا استجابة HTTP **410 Gone** مثل 404 عند جلب ملف `.torrent` (`:175`)، أما Sonarr فيعامل 404 فقط. الملفان 274 سطرًا. |
-| `QBittorrentFixture.cs` | نفس الاختبارات لكن بترتيب مختلف: الاختبار `missingFiles_item_should_have_required_properties` يقع في Sonarr `:296-315` وفي Radarr `:402-420`، و**نسخة Radarr لا تحمل السمة `[Test]`** (`:401` فارغ)، لذلك لا تُنفَّذ هناك أبدًا. Sonarr `:318-421` = Radarr `:297-400`؛ ومن Sonarr `:423` فصاعدًا يكون Radarr = Sonarr − 1. عدد أسطر Sonarr 1000، وعدد أسطر Radarr 998. |
-| `DiskScanService.cs` | `ExcludedExtrasSubFolderRegex`: في Radarr التعبير `sample[s]?`، وفي Sonarr `samples` (`:72` في الملفين). التعابير الثلاثة الأخرى متطابقة. |
-| خدمات الاستيراد | `Series`/`Episode` مقابل `Movie`؛ وبوابة تفضيل العنوان في `AggregateEpisodes` في Sonarr لا مقابل لها في Radarr (§7.1). كلاهما يرفض مسار استيراد إذا كان مجلد مكتبة قبل أي شيء آخر (Sonarr `:175-182`، Radarr `:183-190`)، ويحلل اسم المجلد بعد ذلك (Sonarr `:184`، Radarr `:195`)؛ وRadarr يبحث أيضًا عن سجل الإصدارات بواسطة `DownloadId` هناك (`:193-194`). |
-| `ImportApprovedEpisodes.cs` / `ImportApprovedMovie.cs` | مفتاح `copyOnly` المتبدل switch متطابق، Sonarr `:139-152` / Radarr `:116-129`. |
-| `DiskTransferService.cs`، `DownloadClientBase.cs`، `DownloadEventHub.cs`، `Json.cs`، `HttpClient.cs`، `HttpRequestBuilder.cs` | مشتركة ومتطابقة بايت لبايت. |
+| `QBittorrentProxySelector.cs` | مسافة مزدوجة زائدة في المُنشئ constructor الخاص بـ Sonarr (`:46`)؛ سطر فارغ عند السطر 3 ← **Sonarr N = Radarr N−1 لكل N ≥ 4**. |
+| `QBittorrentPreferences.cs`، `QBittorrentTorrent.cs`، `QBittorrentState.cs`، `QBittorrentLabel.cs`، `QBittorrentPriority.cs`، `QBittorrentContentLayout.cs` | **متطابقة بايتًا بايت.** |
+| `TorrentClientBase.cs` | `RemoteEpisode`→`RemoteMovie` في كل مكان؛ ويعامل Radarr أيضًا رمز HTTP **410 Gone** مثل 404 عند جلب ملف `.torrent` (`:175`)، بينما يعامل Sonarr الرمز 404 فقط. كلاهما 274 سطرًا. |
+| `QBittorrentFixture.cs` | الاختبارات نفسها، لكن بترتيب مختلف: يقع `missingFiles_item_should_have_required_properties` في Sonarr `:296-315` وفي Radarr `:402-420`، و**نسخة Radarr لا تحمل السمة `[Test]`** (`:401` فارغ)، لذلك لا تُنفَّذ هناك أبدًا. Sonarr `:318-421` = Radarr `:297-400`؛ ومن Sonarr `:423` فصاعدًا، Radarr = Sonarr − 1. Sonarr 1000 سطر، وRadarr 998 سطرًا. |
+| `DiskScanService.cs` | `ExcludedExtrasSubFolderRegex`: لدى Radarr `sample[s]?`، ولدى Sonarr `samples` (`:72` في الاثنين). التعبيرات النمطية الثلاثة الأخرى متطابقة. |
+| خدمات الاستيراد | `Series`/`Episode` مقابل `Movie`؛ وبوابة تفضيل العنوان `AggregateEpisodes` في Sonarr ليس لها مقابل في Radarr (§7.1). يرفض الاثنان مسار استيراد يكون مجلد مكتبة قبل أي شيء آخر (Sonarr `:175-182`، Radarr `:183-190`)، ويحلّلان اسم المجلد بعد ذلك (Sonarr `:184`، Radarr `:195`)؛ ويبحث Radarr إضافةً عن سجل الالتقاط بواسطة `DownloadId` هناك (`:193-194`). |
+| `ImportApprovedEpisodes.cs` / `ImportApprovedMovie.cs` | تعبير switch الخاص بـ `copyOnly` متطابق، Sonarr `:139-152` / Radarr `:116-129`. |
+| `DiskTransferService.cs`، `DownloadClientBase.cs`، `DownloadEventHub.cs`، `Json.cs`، `HttpClient.cs`، `HttpRequestBuilder.cs` | مشتركة، متطابقة بايتًا بايت. |
 
-كل ما عدا ذلك في هذه الوثيقة **متطابق بايت لبايت باستثناء Series/Movie**، وينطبق على الملفين عند السطر نفسه.
+قد تحتوي هذه الوثيقة على **تطابق حرفي مع اختلاف Series/Movie فقط**، وكل ما عداه ينطبق على الاثنين في السطر نفسه.
+
+---
 
 ## 10. حمولات مثال دنيا لكنها كاملة {#10-minimal-but-complete-example-payloads}
 
@@ -1407,9 +1425,11 @@ qBittorrent الحقيقي يعرض الاسم من البيانات الوصف�
 ### 11.6 كل ما قد يطلبه العميل ولا يوجد ما يُطبَّق عليه {#116-everything-the-client-can-ask-for-that-has-nothing-to-apply-to}
 
 `sequentialDownload`، `firstLastPiecePrio`، `contentLayout`، `stopped`/`paused`، `setForceStart`،
-`topPrio`، `setShareLimits`، `dlLimit`/`upLimit`: تقبلها كلها وترد بـ 200، ولا تطبّق أي شيء منها. فقط اثنتان لهما تأثير ملحوظ لو رُفضتا: `topPrio` (الـ 409 يُتجاهل، وأي رد آخر يطلع تحذير) و`setShareLimits` (الـ 404 يُتجاهل)، ولا واحدة منهما تمنع عملية الـ grab.
+`topPrio`، `setShareLimits`، `dlLimit`/`upLimit`: نقبلها ونرد بـ 200 ولا نطبّق أي شيء. فقط اثنان لهما نتائج ملحوظة إذا رُفضا: `topPrio` (الخطأ 409 يُتجاهل، وأي خطأ آخر يُسجَّل كتحذير) و`setShareLimits` (الخطأ 404 يُتجاهل)، وأيٌّ منهما لا يمنع عملية الإرسال.
 
-`contentLayout` يستحق ملاحظة: الإعداد موجود في الـ \*arr تحديدًا ليُجبر qBittorrent على الاحتفاظ بمجلد على المستوى الأعلى، بحيث يكون `content_path != save_path`. وتحت `__magic__` يكون التخطيط دائمًا مجلدًا بغض النظر عن ذلك (§11.2)، فالمعامل ده ما لهوش أي تأثير، ويقدر المشغّل يسيبه على Default.
+`contentLayout` يستحق ملاحظة: هذا الإعداد موجود في تطبيقات \*arr بالتحديد لإجبار qBittorrent على الاحتفاظ بمجلد على المستوى الأعلى بحيث يكون `content_path != save_path`. في وضع `__magic__` يكون التخطيط دائماً مجلداً على أي حال (§11.2)، لذلك هذا المعامل بلا تأثير، ويمكن للمشغّل أن يتركه على الإعداد الافتراضي (Default).
+
+---
 
 ## 12. قائمة التحقق من التنفيذ (14 نقطة) {#12-implementation-checklist-14-points}
 

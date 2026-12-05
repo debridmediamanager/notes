@@ -206,21 +206,19 @@ Lance zurg deux fois : le premier démarrage doit faire le test de latence et é
 ./integration/rclone_mount_integration.sh
 ```
 
-Suit le chemin qu'emprunte réellement un lecteur — FUSE → HTTP de zurg → Real-Debrid :
+Suit le chemin qu'un lecteur emprunte vraiment — FUSE → HTTP de zurg → Real-Debrid :
 
 | Étape | Vérification |
 |------|-----------|
-| 2 | zurg monte son propre point de montage et journalise `Mount verification successful` |
-| 3 | les répertoires configurés sont visibles à la racine du point de montage |
-| 4a–4c | le fixture entre dans la bibliothèque, est servi en HTTP et atteint le point de montage. Les étapes sont séparées pour qu'un échec indique le maillon cassé, et pas seulement « pas dans le point de montage » |
+| 2 | zurg monte son propre point de montage et écrit `Mount verification successful` dans les logs |
+| 3 | les dossiers configurés sont visibles à la racine du montage |
+| 4a–4c | le fixture entre dans la bibliothèque, est servi en HTTP et arrive dans le montage — découpé en étapes pour qu'un échec indique l'étape qui a cassé plutôt que simplement « not in the mount » |
 | 5 | lire le fichier via FUSE renvoie de vrais octets |
-| 6 | arrêter zurg libère le point de montage |
+| 6 | arrêter zurg libère le montage |
 
-L'étape 4c est la vérification du dircache VFS : le fixture n'atteint le point de montage que si la liste des répertoires a été invalidée, et non servie depuis une liste mise en cache avant l'arrivée du torrent.
+L'étape 4c est la vérification du dircache VFS : le fixture n'arrive dans le montage que si la liste des dossiers a été invalidée au lieu d'être servie depuis une liste mise en cache avant l'arrivée du torrent.
 
-La bibliothèque est restreinte par une regex construite à partir du nom du fixture, pour que le point de montage ne contienne qu'une seule release au lieu de tout le compte.
-
-`MOUNT_PATH` vaut par défaut `$WORK_DIR/mnt`, jamais le `/mnt/zurg` de production. `RCLONE_BIN` vaut par défaut `$(pwd)/bin/rclone`.
+La bibliothèque est réduite par une regex construite à partir du nom propre du fixture, donc le montage ne contient qu'une seule release et non tout le compte. `MOUNT_PATH` vaut par défaut `$WORK_DIR/mnt` — jamais le `/mnt/zurg` de production. `RCLONE_BIN` vaut par défaut `$(pwd)/bin/rclone`.
 
 ### Test d'intégration Plex {#plex-integration-test}
 
@@ -260,51 +258,47 @@ Le mapping testé ne change pas : zurg doit toujours résoudre seul le chemin de
 make nzb-bench-test
 ```
 
-Aucun autre test de la suite ne lit un octet via NNTP. Une modification du récupérateur d'articles, du décodeur yEnc, de la réparation PAR2 ou du lecteur d'archives pourrait diviser le débit par deux, doubler la mémoire, ou servir du silence à la place d'un article manquant, et tous les autres tests passeraient quand même. Celui-ci lit quatre releases préparées à travers un zurg temporaire et vérifie à la fois les chiffres et les octets.
+Rien d'autre dans la suite ne lit un octet via NNTP. Une modification du récupérateur d'articles, du décodeur yEnc, de la réparation PAR2 ou du lecteur d'archives pourrait diviser le débit par deux, doubler la mémoire, ou se mettre à servir du silence là où un article manque, et tous les autres tests passeraient quand même. Celui-ci lit quatre releases préparées à travers un zurg de test et vérifie à la fois les chiffres et les octets.
 
-**Pourquoi un A/B et pas un chiffre enregistré.** Le débit d'un serveur de news en direct varie de 10 à 20 % au cours d'une soirée. Six lectures de la même release ont oscillé entre 34 et 50 MB/s en une seule session. Une fourchette serrée par rapport à un chiffre noté la semaine dernière échouerait donc à cause de la météo et non du code. Le test mesure donc deux binaires dans la même fenêtre, sur le même hôte, en alternant l'ordre à chaque répétition pour que la mise en cache côté fournisseur profite aux deux, puis compare leurs médianes.
+**Pourquoi un A/B et pas un chiffre enregistré.** Le débit sur un serveur de news en direct fluctue de 10 à 20 % au cours d'une soirée. Six lectures de la même release sont passées de 34 à 50 Mo/s en une seule session. Une fourchette serrée par rapport à un chiffre noté la semaine dernière échouerait donc à cause de la météo, pas à cause du code. Le test mesure donc deux binaires dans la même fenêtre, sur le même hôte, en alternant l'ordre à chaque répétition pour que le préchauffage côté fournisseur profite aux deux, puis compare leurs médianes.
 
-A est la référence : par défaut, le dernier tag `*-nightly` accessible depuis `HEAD`, extrait avec `git archive`, compilé une seule fois, puis mis en cache dans le dossier de travail pour que les exécutions suivantes le réutilisent. B est le candidat, le `zurg` que ce dépôt vient de compiler. **Une métrique échoue quand B est moins bon que A de plus de 5 %** (`BENCH_TOLERANCE`). Un meilleur résultat est signalé comme une amélioration, et une métrique absente d'un côté est `n/a` plutôt qu'une régression.
+A est la référence : par défaut, le `*-nightly` le plus récent accessible depuis `HEAD`, extrait avec `git archive`, compilé une seule fois, puis mis en cache dans le dossier de travail pour que les exécutions suivantes le réutilisent. B est le candidat, c'est-à-dire le `zurg` que ce dépôt vient de compiler. **Une métrique échoue quand B est moins bon que A de plus de 5 %** (`BENCH_TOLERANCE`). Un résultat meilleur est signalé comme une amélioration. Une métrique absente d'un côté est notée `n/a` et n'est pas considérée comme une régression. À chaque répétition, le test mesure une ouverture à froid, le temps jusqu'au premier octet, une lecture de 64 MiB, la même lecture de 64 MiB relue à chaud, un scrub en huit points, une lecture de 256 MiB avec les secondes CPU par gigaoctet et le pic de RSS à côté (Linux uniquement, les deux viennent de `/proc`), ainsi que la durée du conteneur lue par `ffprobe`.
 
-Pour chaque répétition, le test mesure une ouverture à froid, le temps avant le premier octet, une lecture de 64 MiB, la même lecture de 64 MiB refaite à chaud, un scrub à huit points, une lecture de 256 MiB avec les secondes CPU par gigaoctet et la RSS maximale à côté (Linux uniquement, les deux viennent de `/proc`), ainsi que la durée du conteneur lue par `ffprobe`.
-
-La correction n'est vérifiée que sur le candidat, jamais au chronomètre. Chaque lecture enregistre un md5 qui doit correspondre à une constante enregistrée et être identique entre les deux binaires. La release endommagée doit servir les octets d'origine ou du silence, et rien d'autre. La réparation doit ensuite retrouver l'original et rester correcte après un redémarrage.
+La justesse n'est vérifiée que sur le candidat, jamais à l'aide d'une horloge. Chaque lecture enregistre un md5 qui doit correspondre à une constante enregistrée et être identique entre les deux binaires. La release endommagée doit servir les octets d'origine ou du silence, et rien d'autre. La réparation doit ensuite retrouver l'original et rester correcte après un redémarrage.
 
 Le corpus est versionné dans `integration/nzbbench/corpus/` : six NZB pour six questions.
 
 | NZB | Ce que c'est | À quoi ça sert |
 |-----|------------|----------------|
-| `ToyStory5.nzb` | un WEB-DL de 6.61 GB, 1 576 articles de 4 MiB | tous les chiffres de débit et de latence, et l'assertion ffprobe |
-| `ToyStory5Damaged.nzb` | la même release, avec le message-id de l'article 21 corrompu, donc n'importe quel serveur répond `430` | le trou doit se lire comme les octets d'origine ou comme du silence, tout autre résultat est un bug de correction. Ensuite PAR2 doit le réparer, et la réparation doit survivre à un redémarrage |
-| `Obfuscated.nzb` | le même film publié en sept fichiers sous `<hex> [n/7] yEnc`, dont le vrai nom n'est récupérable que depuis l'index PAR2 | les passes de nommage : il doit apparaître sous le vrai nom `.mkv` à la bonne taille, sans `.par2` visible |
-| `FatherBrown.nzb` | une RAR en 11 volumes contenant un épisode, un dossier `Sample/` et un nfo | le lecteur d'archives : la structure des dossiers doit survivre, et les lectures à l'intérieur de l'archive ont leur propre chiffre de débit (`rar_read_MBps`, une lecture par répétition) |
-| `WrongTurn3.nzb.gz` | un 7z stocké de 58 GB en 54 volumes de 1 GiB (le dernier plus petit) plus sept fichiers PAR2, un arbre BluRay UHD complet ; gzippé parce que le NZB fait 7 MB en clair | le lecteur 7z fractionné : les volumes doivent être assemblés et l'en-tête à la fin du dernier doit être lu avant que quoi que ce soit ne soit listé, et c'est ce listing qui est chronométré (`sevenzip_list_s`, une fois par répétition à partir d'une disposition vidée). Le flux du film de 57.6 GB doit ensuite renvoyer 16 MiB à 8 GiB avec le md5 enregistré, ce qui est une vérification de correction et non de temps. Pas de chiffre de débit : chaque volume de cette release manque d'environ un cinquième de ses articles chez ce fournisseur, donc une lecture chronométrée mesurerait la découverte des trous |
-| `NestedRar.nzb` | un repost XviD sur deux CD : un jeu de volumes RAR5 externe dont les membres sont les volumes de deux jeux RAR internes, dans `CD1/` et `CD2/`, plus un clip dans `Sample/` et un nfo | le lecteur d'archives imbriquées : les deux jeux internes doivent être ouverts (le test plat refuse deux jeux comparables, et ce sont les dossiers du posteur qui les regroupent), avec les deux films listés à leur vraie taille et leur propre chiffre de débit (`nested_read_MBps`, une lecture par répétition) |
+| `ToyStory5.nzb` | un WEB-DL de 6,61 Go, 1 576 articles de 4 MiB | tous les chiffres de débit et de latence, et la vérification ffprobe |
+| `ToyStory5Damaged.nzb` | la même release, avec le message-id de l'article 21 corrompu, donc n'importe quel serveur répond `430` | le trou doit se lire comme les octets d'origine ou comme du silence, tout autre résultat est un bogue de justesse. Ensuite, PAR2 doit le réparer, et la réparation doit survivre à un redémarrage |
+| `Obfuscated.nzb` | le même film publié en sept fichiers sous `<hex> [n/7] yEnc`, dont le vrai nom ne peut être retrouvé que dans l'index PAR2 | les passes de nommage : il doit apparaître sous le vrai nom `.mkv`, à la bonne taille, sans aucun `.par2` visible |
+| `FatherBrown.nzb` | un RAR en 11 volumes contenant un épisode, un dossier `Sample/` et un nfo | le lecteur d'archives : la structure des dossiers doit être conservée, et les lectures à l'intérieur de l'archive ont leur propre chiffre de débit (`rar_read_MBps`, une lecture par répétition) |
+| `WrongTurn3.nzb.gz` | un 7z stocké de 58 Go en 54 volumes de 1 GiB (le dernier plus petit) plus sept fichiers PAR2, un arbre UHD BluRay complet ; compressé en gzip parce que le NZB fait 7 Mo en clair | le lecteur de 7z découpé : les volumes doivent être assemblés et l'en-tête à la fin du dernier volume lu avant que quoi que ce soit ne soit listé, et c'est ce listage qui est chronométré (`sevenzip_list_s`, une fois par répétition à partir d'une disposition vidée). Le flux du film de 57,6 Go doit ensuite renvoyer 16 MiB à 8 GiB avec le md5 enregistré, ce qui est une vérification de justesse et non de temps. Pas de chiffre de débit : chaque volume de cette release manque d'environ un cinquième de ses articles chez ce fournisseur, donc une lecture chronométrée mesurerait la découverte des trous |
+| `NestedRar.nzb` | une repost XviD en deux CD : un jeu de volumes RAR5 externe dont les membres sont les volumes de deux autres jeux RAR, dans `CD1/` et `CD2/`, plus un clip `Sample/` et un nfo | le lecteur d'archives imbriquées : les deux jeux internes doivent être ouverts (le test plat refuse deux jeux comparables, et ce sont les dossiers du posteur qui les regroupent), avec les deux films listés à leur vraie taille et leur propre chiffre de débit (`nested_read_MBps`, une lecture par répétition) |
 
-**Un compte, une instance.** Un second zurg sur un compte news se dispute avec le premier la limite de connexions, et le serveur refuse la *plus ancienne*. Sur `fun`, le `zurg-usenet` de production occupe toutes les connexions que le forfait du compte autorise. Le benchmark tourne donc à 10 (`BENCH_NNTP_CONNECTIONS`), et un refus `Too many connections` est signalé comme un **skip, pas comme un échec**. Il en va de même pour un serveur injoignable ou un `AUTHINFO` rejeté : l'environnement n'a pas pu répondre à la question, donc le test le dit au lieu d'accuser le build.
+**Un compte, une instance.** Un second zurg sur un compte de news se dispute avec le premier le quota de connexions, et le serveur refuse la *plus ancienne*. Sur `fun`, le `zurg-usenet` de production occupe toutes les connexions que le forfait du compte permet, donc le benchmark tourne à 10 (`BENCH_NNTP_CONNECTIONS`). Un refus `Too many connections` est signalé comme un **skip, pas comme un échec**. Il en va de même pour un serveur injoignable ou un `AUTHINFO` rejeté : l'environnement n'a pas pu répondre à la question, donc le test le dit au lieu d'accuser le build.
 
-Comptez environ 15 à 20 minutes avec les quatre répétitions par défaut, plus quelques minutes ponctuelles la première fois que la référence doit être compilée.
+Environ 15 à 20 minutes avec les quatre répétitions par défaut, plus quelques minutes ponctuelles la première fois que la référence doit être compilée.
 
-| Variable | Par défaut | Description |
+| Variable | Défaut | Description |
 |----------|---------|-------------|
 | `PORT` | `12358` | Port des instances zurg du benchmark (une à la fois) |
-| `WORK_DIR` | `$TMPDIR/zurg-nzb-bench` | Contient la configuration générée, les dossiers d'exécution et les logs des deux binaires, `report.json` et le binaire de référence mis en cache. Conservé entre les exécutions : le `data/` persistant est ce qui fait que les répétitions suivantes mesurent un redémarrage et non un apprentissage à froid |
-| `BENCH_ENV_FILE` | `~/.config/zurg/bench-account.env` | Fichier de compte, chargé s'il existe. Lignes `KEY=value` pour les variables `BENCH_NNTP_*`. **La façon officielle de donner au benchmark son propre compte**, et ce qui garde les identifiants hors du dépôt et de l'historique du shell |
-| `CONFIG_PATH` | `config.yml` | Configuration dont emprunter le compte news, lorsque ni l'environnement ni le fichier de compte n'en désignent un : le bloc `nntp:` du premier fournisseur `type: nzb`. L'emprunt est refusé quand ce compte a déjà des connexions ouvertes ici, voir plus bas |
-| `BENCH_NNTP_HOST` / `_PORT` / `_TLS` / `_USER` / `_PASS` | *(depuis `BENCH_ENV_FILE`, puis `CONFIG_PATH`)* | Le compte news. Une valeur exportée l'emporte sur le fichier de compte. Rien trouvé nulle part → skip |
-| `BENCH_NNTP_CONNECTIONS` | `10` | Connexions ouvertes par le benchmark. C'est un plafond : un compte configuré pour moins garde son propre nombre |
-| `BENCH_ALLOW_SHARED_ACCOUNT` | *(non défini)* | Mettre à `1` pour mesurer sur un compte emprunté qui a déjà des connexions ouvertes. Seulement quand vous avez confirmé que le compte a de la marge |
-| `BASELINE_REF` | le dernier `*-nightly` accessible depuis `HEAD` | Ce à quoi comparer. Résolu après un `git fetch --tags` tenté au mieux |
-| `BASELINE_BIN` | *(compilé depuis `BASELINE_REF`)* | Une référence précompilée, utilisée telle quelle. La solution pour comparer avec quelque chose qui ne se compile plus ici |
-| `BENCH_REPS` | `4` | Répétitions par binaire. Les médianes sont calculées sur celles-ci |
+| `WORK_DIR` | `$TMPDIR/zurg-nzb-bench` | Contient la config générée, les dossiers d'exécution et les logs des deux binaires, `report.json` et le binaire de référence en cache. Conservé entre les exécutions : le `data/` persistant fait que les répétitions suivantes mesurent un redémarrage et non un apprentissage à froid |
+| `BENCH_ENV_FILE` | `~/.config/zurg/bench-account.env` | Fichier de compte, chargé s'il existe. Lignes `KEY=value` pour les variables `BENCH_NNTP_*`. **La méthode prévue pour donner au benchmark son propre compte**, et ce qui garde les identifiants hors du dépôt et de l'historique du shell |
+| `CONFIG_PATH` | `config.yml` | Config dont on emprunte le compte de news, quand ni l'environnement ni le fichier de compte n'en désignent un : le bloc `nntp:` du premier fournisseur `type: nzb`. L'emprunt est refusé si ce compte a déjà des connexions ouvertes ici, voir plus bas |
+| `BENCH_NNTP_HOST` / `_PORT` / `_TLS` / `_USER` / `_PASS` | *(depuis `BENCH_ENV_FILE`, puis `CONFIG_PATH`)* | Le compte de news. Une valeur exportée l'emporte sur le fichier de compte. Rien trouvé nulle part → skip |
+| `BENCH_NNTP_CONNECTIONS` | `10` | Connexions ouvertes par le benchmark. C'est un plafond : un compte configuré avec moins garde son propre nombre |
+| `BENCH_ALLOW_SHARED_ACCOUNT` | *(non défini)* | Mettre à `1` pour lancer le benchmark sur un compte emprunté qui a déjà des connexions ouvertes. À faire seulement quand vous avez vérifié que le compte a la place |
+| `BASELINE_REF` | le `*-nightly` le plus récent accessible depuis `HEAD` | La référence de comparaison. Résolue après un `git fetch --tags` fait au mieux |
+| `BASELINE_BIN` | *(compilé depuis `BASELINE_REF`)* | Une référence déjà compilée, utilisée telle quelle. La solution pour comparer avec quelque chose qui ne se compile plus ici |
+| `BENCH_REPS` | `4` | Répétitions par binaire. Les médianes sont calculées sur ces valeurs |
 | `BENCH_TOLERANCE` | `0.05` | De combien B peut être moins bon avant que ce soit une régression |
-| `BENCH_SKIP` | *(aucun)* | Liste séparée par des virgules des phases à omettre : `repair`, `obfuscated`, `rar`, `ffprobe`. `ffprobe` est ajouté automatiquement quand il n'est ni dans le `PATH` ni dans `bin/` |
-| `REPORT_JSON` | `$WORK_DIR/report.json` | Où le rapport est écrit |
-| `STREAM_LOGS` | `true` | Suit le `zurg.log` du candidat sur stderr. La progression de l'outil est affichée dans tous les cas |
+| `BENCH_SKIP` | *(aucun)* | Liste séparée par des virgules des phases à omettre : `repair`, `obfuscated`, `rar`, `ffprobe`. `ffprobe` est ajouté automatiquement s'il n'est ni dans le `PATH` ni dans `bin/` |
+| `REPORT_JSON` | `$WORK_DIR/report.json` | Emplacement du rapport |
+| `STREAM_LOGS` | `true` | Suit le `zurg.log` du candidat sur stderr. La progression de l'outil est de toute façon affichée |
 
-`report.json` contient chaque ligne par répétition pour les deux binaires, les médianes, les verdicts par métrique, la sortie `version` des deux binaires, ainsi que l'hôte et l'OS. Ainsi, un chiffre de ce fichier peut être relu avec le code qui l'a produit. Pour enregistrer une série de chiffres sans rien comparer, appelez directement l'outil avec un seul `--bin` : il mesure, écrit le JSON et se termine avec le code 0.
-
-(Une traduction précédente a été refusée : les blocs de code différaient. La structure doit rester exactement la même.)
+`report.json` contient chaque ligne de répétition pour les deux binaires, les médianes, les verdicts par métrique, la sortie `version` des deux binaires, ainsi que l'hôte et l'OS. Un chiffre de ce fichier peut donc être relu avec le code qui l'a produit. Pour enregistrer un ensemble de chiffres sans rien comparer, appelez directement l'outil avec un seul `--bin` : il mesure, écrit le JSON et quitte avec le code 0 :
 
 ```bash
 cd integration/nzbbench && go build -o /tmp/nzbbench . && cd -

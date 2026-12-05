@@ -225,16 +225,14 @@ if __name__ == "__main__":
 
 ## Schritt 2. Die Einstellungen ausfüllen {#step-2-fill-in-the-settings}
 
-Hier ist die Übersetzung:
-
 | Einstellung | Eintragen |
 |---|---|
 | `PLAYLIST` | Die URL deiner M3U oder ihr Pfad auf diesem Rechner |
 | `GUIDE` | Die URL oder der Pfad deines XMLTV-Guides. Der Guide-Link eines Anbieters endet meist auf `xmltv.php`, `.xml` oder `.xml.gz` |
-| `GROUPS` | Nur die Gruppen, die du willst, als ihre `group-title`-Werte: `["News", "Sports"]`. Lass `[]` für alle Kanäle stehen. Jeder Kanal wird mit `ffprobe` geprüft (ein paar Sekunden pro Kanal), daher dauert eine Liste mit Tausenden lange: wähle lieber Gruppen aus |
+| `GROUPS` | Nur die Gruppen, die du willst, als ihre `group-title`-Werte: `["News", "Sports"]`. Lass `[]` für jeden Kanal stehen. Jeder Kanal wird mit `ffprobe` geprüft (ein paar Sekunden pro Kanal), eine Liste mit Tausenden dauert also lange: wähle Gruppen aus |
 | `REX`, `LISTEN` | Die Adresse von rex und wo das Addon antwortet (`127.0.0.1`, wenn das Addon auf dem Rechner von rex läuft) |
-| `NAME`, `LIBRARY` | Der Name des Addons in rex und der Titel der Bibliothek, in der auch die Kanäle liegen. Behalte `NAME` bei, sobald du es einmal gestartet hast |
-| `FIRST` | Die Nummer, die der erste Kanal ohne `tvg-chno` bekommt. Wähle Nummern, die frei sind von anderen Live-TV-Addons, zum Beispiel `500` |
+| `NAME`, `LIBRARY` | Der Name des Addons in rex und der Titel der Bibliothek, in der auch die Kanäle liegen. Behalte `NAME` bei, sobald du es einmal ausgeführt hast |
+| `FIRST` | Die Nummer, die der erste Kanal ohne `tvg-chno` bekommt. Wähle Nummern, die nicht mit denen anderer Live-TV-Addons kollidieren, etwa `500` |
 
 ## Schritt 3. Starten {#step-3-run-it}
 

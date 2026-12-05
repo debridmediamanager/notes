@@ -32,13 +32,11 @@ macFUSEを使うと、rcloneでzurgの仮想ファイルシステムをMac上の
 
 ## ステップ 2: zurg をダウンロード {#step-2-download-zurg}
 
-[GitHub Releases](https://github.com/debridmediamanager/zurg/releases) を、zurg にアクセスできる GitHub アカウントでサインインしたブラウザで開いてください。いちばん新しいナイトリービルド、つまりリストの一番上にあるプレリリースを選びます。`darwin-arm64` の zip を取ってください。Intel Mac の場合は `darwin-amd64` を選びます。
+[GitHub のリリースページ](https://github.com/debridmediamanager/zurg/releases) を、zurg にアクセスできる GitHub アカウントでサインインした状態のブラウザで開いてください。一番新しいナイトリービルドを選びます。リストの一番上にあるプレリリースです。その `darwin-arm64` の zip を取得してください。Intel Mac の場合は `darwin-amd64` を取ります。GitHub で **Latest** と表示されているリリースは取らないでください。それは v1.0.0 で、`zurg setup` より古く、`unknown command` と返されます。
 
-GitHub で **Latest** と表示されているリリースは選ばないでください。それは v1.0.0 です。`zurg setup` より古く、`unknown command` と返されてしまいます。
+ナイトリーはスポンサー向けです。GitHub アカウントにアクセス権が付くまで、そのページは 404 を返します。アクセス権を得るには [gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになってください。無料の公開ビルドは [zurg-public](https://github.com/debridmediamanager/zurg-public/releases) にある v1.0.0 です。`zurg setup` はありません。以下の手順に従うのではなく、[そのREADME](https://github.com/debridmediamanager/zurg-public#readme) の説明どおりに手動でセットアップしてください。
 
-ナイトリービルドはスポンサー向けです。GitHub アカウントにアクセス権がないと、そのページは 404 を返します。アクセス権を得るには [gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになってください。無料の公開ビルドは v1.0.0 で、[zurg-public](https://github.com/debridmediamanager/zurg-public/releases) のリリースページにあります。こちらには `zurg setup` がないので、以下の手順ではなく、[README](https://github.com/debridmediamanager/zurg-public#readme) の説明に従って手動で設定してください。
-
-次に、ダウンロードした zip を展開します。
+次にアーカイブを展開します。
 
 ```bash
 mkdir -p ~/zurg && cd ~/zurg
@@ -435,15 +433,14 @@ macOSの大きなアップデートの後、カーネル拡張が無効になる
 
 ### すべて動いていたのに再起動後に止まった {#everything-was-working-but-stopped-after-reboot}
 
-手動の LaunchAgent をインストールしていて、自動ログインが有効になっていない場合は、起動する前にログインが必要です。次のいずれかの方法で対応してください。
+マニュアルでLaunchAgentをインストールし、自動ログインが有効になっていない場合は、起動する前にログインする必要があります。次のいずれかの方法を使ってください:
+- 自動ログインを有効にする（Step 10を参照）
+- SSHで接続する — ユーザーセッションが存在すれば、LaunchAgentはすでに読み込まれています
+- VNC/Screen Sharingを使ってリモートでログインする
 
-- 自動ログインを有効にする（手順 10 を参照）
-- SSH で接続する。ユーザーセッションが作成されれば、LaunchAgent は読み込まれた状態になります
-- VNC／画面共有を使ってリモートからログインする
+`zurg setup` で作られたヘッドレスの Mac 向けインストールは LaunchDaemon を使うので、GUI へのログインは不要です。確認するには `cd ~/zurg && ./zurg service status` を実行してください。
 
-ヘッドレス Mac で `zurg setup` を実行して作成したインストールは LaunchDaemon を使うため、GUI へのログインは不要です。`cd ~/zurg && ./zurg service status` で確認できます。
-
-それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。何を書けばよいかは [サポートの受け方](../../guides/remote-help.md) に書かれています。
+まだ解決しませんか？[Discord](https://discord.com/invite/7u4YjMThXP)の**zurg-support**フォーラムで質問してください。何を含めればよいかは[ヘルプの入手方法](../../guides/remote-help.md)に書いてあります。
 
 ## アーキテクチャの概要 {#architecture-overview}
 

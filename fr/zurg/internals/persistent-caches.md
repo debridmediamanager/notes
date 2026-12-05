@@ -4,25 +4,35 @@ Les entrées importées depuis des NZB, Real-Debrid, AllDebrid et TorBox conserv
 
 ## Ce qui survit à un redémarrage {#what-survives-a-restart}
 
-Ce tableau et les paragraphes qui suivent sont en anglais, je les traduis en français.
-
 | Cache | Emplacement | Travail évité |
 | --- | --- | --- |
-| Manifestes des documents NZB | `data/nzb-manifests/` | Analyser à nouveau du XML inchangé pour les noms, les tailles, la classification de récupération, les mots de passe et le nombre de segments |
-| Index des articles NZB | `data/nzb-index/` | Reconstruire les références d'articles ; utilisé par les modes `mmap` et `resident` |
+| Manifestes de documents NZB | `data/nzb-manifests/` | Analyser à nouveau du XML inchangé pour retrouver les noms, les tailles, la classification de récupération, les mots de passe et le nombre de segments |
+| Index d'articles NZB | `data/nzb-index/` | Reconstruire les références d'articles ; utilisé par les modes `mmap` et `resident` |
 | Articles Usenet décodés | `data/bytecache/articles/` | Récupérer et décoder en yEnc un article déjà lu |
-| Structures des archives | `data/archive-layouts/` | Relire les en-têtes d'archive pour reconstruire les plages de volumes, les entrées imbriquées et les décalages ZIP appris |
-| Blocs d'archive décompressés | `data/bytecache/decoded/` | Tout décoder à nouveau pour atteindre les plages d'octets conservées après un redémarrage ou un retour en arrière |
+| Dispositions d'archives | `data/archive-layouts/` | Relire les en-têtes d'archives pour reconstruire les plages de volumes, les entrées imbriquées et les décalages ZIP appris |
+| Blocs d'archives décompressés | `data/bytecache/decoded/` | Décoder à nouveau pour atteindre les plages d'octets conservées après un redémarrage ou un retour en arrière |
 | État des fournisseurs | `data/provider-cache/` | Reconstruire une fenêtre de téléchargements RD inchangée ou récupérer une nouvelle table de régions TorBox |
 | Liens de livraison | `data/linkcache/` | Résoudre à nouveau une URL encore valide |
 
-Les structures d'archive prennent en charge les entrées RAR/ZIP stockées ou compressées, les sources imbriquées, les plages chiffrées et les archives fractionnées prises en charge. Elles contiennent des références de source et des décalages, et non des lecteurs HTTP actifs. Les URL actuelles des fournisseurs sont rattachées lors de la restauration. Les structures incomplètes, avec des volumes manquants, sont reconstruites à partir de la source. Les décalages de charge utile ZIP appris sont enregistrés après la première lecture, sans récupérer d'en-tête pour chaque entrée pendant la liste d'un répertoire.
+Les dispositions d'archives prennent en charge les entrées RAR/ZIP stockées et compressées, les sources imbriquées,
+les plages chiffrées et les archives fractionnées prises en charge. Elles contiennent des références de source et des
+décalages, et non des lecteurs HTTP actifs. Les URL de fournisseur actuelles sont rattachées à la restauration.
+Les dispositions incomplètes avec des volumes manquants sont reconstruites à partir de la source. Les décalages de charge utile ZIP
+appris sont enregistrés après la première lecture, sans récupérer d'en-tête pour chaque entrée pendant l'affichage d'un répertoire.
 
-Les manifestes NZB sont vérifiés par rapport à la taille du fichier source, à son heure de modification en nanosecondes et à la version de l'analyseur. `mmap` restaure les métadonnées immédiatement et mappe l'index des articles au besoin. `resident` charge cet index dans la mémoire heap. `reparse` restaure les métadonnées immédiatement, mais analyse toujours le XML lorsque les références d'articles sont nécessaires. Les bibliothèques existantes construisent les manifestes lors de leur premier scan avec cette version ; l'enregistrement au démarrage s'applique aux scans suivants et aux redémarrages.
+Les manifestes NZB sont vérifiés par rapport à la taille du fichier source, à son heure de modification en nanosecondes et à la
+version de l'analyseur. `mmap` restaure immédiatement les métadonnées et mappe l'index d'articles au besoin.
+`resident` charge cet index dans la mémoire tas. `reparse` restaure immédiatement les métadonnées, mais analyse quand même le XML
+lorsque les références d'articles sont nécessaires. Les bibliothèques existantes créent les manifestes lors de leur premier scan avec cette
+version ; l'enregistrement au démarrage s'applique aux scans suivants et aux redémarrages.
 
-Les requêtes simultanées AllDebrid et TorBox pour le même fichier non mis en cache sur un même compte partagent désormais une seule résolution. Annuler l'appel d'un demandeur n'annule pas la résolution d'un autre. RD conserve sa mutualisation existante. TorBox utilise les noms et les tailles déjà connus du catalogue lors de la résolution d'un fichier, au lieu de récupérer à nouveau ces détails.
+Les requêtes simultanées AllDebrid et TorBox pour le même fichier non mis en cache, sur le même compte, partagent désormais une seule résolution.
+Annuler un appelant n'annule pas la résolution d'un autre appelant. RD conserve sa fusion existante des requêtes. TorBox utilise les noms
+et les tailles déjà connus du catalogue lors de la résolution d'un fichier, au lieu de les récupérer à nouveau.
 
-Les enregistrements de détails des fournisseurs dans `data/info/` sont mis en mémoire cache après le premier décodage JSON par processus. Chaque réutilisation vérifie l'identité du fichier, sa taille et son heure de modification, et renvoie une copie indépendante. Les fichiers de bibliothèque et de détails sont remplacés de manière atomique.
+Les fiches de détail des fournisseurs dans `data/info/` sont mémorisées après le premier décodage JSON par processus. Chaque réutilisation vérifie
+l'identité du fichier, sa taille et sa date de modification, puis renvoie une copie indépendante. Les fichiers de bibliothèque et de détail sont
+remplacés de manière atomique.
 
 ## Budgets de stockage {#storage-budgets}
 

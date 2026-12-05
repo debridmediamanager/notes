@@ -208,13 +208,11 @@ Ada dua pelajaran routing yang sudah dicatat di komentar dan sebaiknya tidak per
 
 ### Listings
 
-`internal/dav` menghasilkan XML PROPFIND dan menangani DELETE, MOVE (rename, termasuk validasi lintas direktori dan lintas torrent), serta varian Infuse.
-
-`pkg/dav` membuat XML sendiri dengan membangun string yang sudah dioptimalkan, bukan memakai XML marshalling. Paket ini juga mengubah format RFC 3339 ke RFC 1123 yang dibutuhkan client WebDAV, dan meng-escape path untuk URL maupun XML.
+`internal/dav` menghasilkan XML PROPFIND dan menangani DELETE, MOVE (rename, dengan validasi lintas direktori dan lintas torrent), serta varian Infuse. `pkg/dav` membuat XML-nya sendiri dengan string building yang dioptimalkan, bukan XML marshalling, menangani konversi RFC 3339 → RFC 1123 yang dibutuhkan klien WebDAV, dan melakukan escape path untuk URL maupun XML.
 
 `internal/htmlindex` merender pohon yang sama sebagai HTML untuk `/http/`.
 
-Keduanya menerapkan aturan visibilitas yang sama, yaitu hanya file terbesar, batas ukuran, serta status broken/deleted. Keduanya juga menggabungkan arsip RAR multi-volume sehingga hanya volume pertama yang terlihat.
+Keduanya menerapkan aturan visibilitas yang sama: hanya file terbesar, threshold ukuran, status broken/deleted. Keduanya juga menggabungkan arsip RAR multi-volume sehingga hanya volume pertama yang terlihat.
 
 ### Jalur byte {#the-byte-path}
 
@@ -302,8 +300,6 @@ Ada dua hal berbeda yang sama-sama memakai kata "Plex":
 **Pembacaan tanpa lock, penulisan dipersempit.** Concurrent map menopang pohon directory/torrent/file. Mutasi dijaga oleh lock per-torrent (`copiesMu`, `tagsMutex`, `operationsMutex`, `archiveCacheMutex`), bukan oleh lock global.
 
 **`rdclient` dipakai bersama, tapi kebijakannya milik Real-Debrid.** Klasifikasi error dan aturan retry-nya berasal dari RD. Ia melaporkan respons non-2xx sebagai error sambil tetap mengembalikan response-nya. Jadi provider yang butuh status, misalnya 429 dengan `Retry-After`, harus memeriksa `resp` sebelum `err`.
-
-(Terjemahan sebelumnya ditolak: code span-nya berbeda (`Retry-After`). Pertahankan struktur persis seperti aslinya.)
 
 ## Build, test, deploy
 

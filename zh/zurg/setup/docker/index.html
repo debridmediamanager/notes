@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -428,6 +428,7 @@ ffprobe。内置的 <code translate="no" v-pre>setup</code> 命令用于创建�
 </doc-codeblock></div>
 <p>已有的 Compose 文件和配置会被保留。如果你更喜欢手动操作，下面的章节会逐步说明每一步。</p>
 <h2 id="what-the-installer-does-in-a-container">安装程序在容器中做了什么</h2>
+<p>这些标志是故意这样设置的：</p>
 <div id="what-the-installer-does-in-a-container-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">docker compose run --rm zurg setup \
   --no-service \
@@ -435,12 +436,12 @@ ffprobe。内置的 <code translate="no" v-pre>setup</code> 命令用于创建�
   --mount-path /zurg_mnt/zurg</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><code translate="no" v-pre>setup</code> 会询问要配置哪些提供商，只提示输入它们的凭据，并把 <code translate="no" v-pre>config.yml</code> 写入，权限为 <code translate="no" v-pre>0600</code>。</li>
+<li><code translate="no" v-pre>setup</code> 会询问要配置哪些服务商，只提示输入这些服务商的凭据，然后把 <code translate="no" v-pre>config.yml</code> 写入，权限为 <code translate="no" v-pre>0600</code>。</li>
 <li><code translate="no" v-pre>--no-service</code> 把自动启动交给 Docker 的 <code translate="no" v-pre>restart: unless-stopped</code> 策略处理，而不是尝试在 Alpine 里安装 systemd。</li>
-<li><code translate="no" v-pre>--skip-downloads</code> 直接使用镜像中已经安装的 rclone 和 ffprobe。</li>
-<li><code translate="no" v-pre>--mount-path</code> 记录哪个子目录的 FUSE 挂载会传播回主机。</li>
+<li><code translate="no" v-pre>--skip-downloads</code> 直接使用镜像里已经安装好的 rclone 和 ffprobe。</li>
+<li><code translate="no" v-pre>--mount-path</code> 记录的是子目录，它的 FUSE 挂载会同步回宿主机。</li>
 </ul>
-<p>再次运行 setup 是安全的。它会验证并更新安装，但不会替换已有的 <code translate="no" v-pre>config.yml</code>。</p>
+<p>重新运行 setup 是安全的。它会检查并更新安装内容，但不会替换已有的 <code translate="no" v-pre>config.yml</code>。</p>
 <h2 id="1-install-docker-and-unlock-the-image">1. 安装 Docker 并解锁镜像</h2>
 <p>在 Linux 主机上安装带 Compose 插件的 Docker Engine。继续之前,先检查这两条命令:</p>
 <div id="1-install-docker-and-unlock-the-image-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -527,6 +528,7 @@ docker compose logs -f --tail=100 zurg</code></pre>
 ls -la /zurg_mnt/zurg/</code></pre>
 </doc-codeblock></div>
 <h2 id="7-make-the-shared-parent-survive-reboots">7. 让共享的父目录在重启后保持有效</h2>
+<p>自绑定（第 2 步中的操作）在重启后不会保留。请在主机上创建一个 systemd oneshot 单元：</p>
 <div id="7-make-the-shared-parent-survive-reboots-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo tee /etc/systemd/system/rshared-zurg-mnt.service &lt;&lt; 'EOF'
 [Unit]
@@ -543,7 +545,7 @@ WantedBy=multi-user.target
 EOF
 sudo systemctl enable rshared-zurg-mnt.service</code></pre>
 </doc-codeblock></div>
-<p>下一次重启时，主机会先准备好共享的父目录，然后 Docker 再恢复 zurg 容器。</p>
+<p>下次重启时，主机会在 Docker 恢复 zurg 容器之前，先准备好共享的父目录。</p>
 <h2 id="up-versus-ready">Up 与 ready 的区别</h2>
 <p>zurg 通过 HTTP 回答两个不同的问题。即使设置了 <code translate="no" v-pre>username</code>，这两个地址也都不需要密码。</p>
 <retype-table copy-text="| 地址 | 返回 200 的条件 | 库加载期间 |
@@ -712,11 +714,12 @@ docker compose up -d zurg</code></pre>
 docker compose restart zurg</code></pre>
 </doc-codeblock></div>
 <h3 id="fuse-device-is-unavailable">FUSE 设备不可用</h3>
+<p>立即加载该模块,并确保之后每次开机都会加载:</p>
 <div id="fuse-device-is-unavailable-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo modprobe fuse
 echo fuse | sudo tee /etc/modules-load.d/fuse.conf</code></pre>
 </doc-codeblock></div>
-<p>然后确认 compose 服务中仍包含 <code translate="no" v-pre>/dev/fuse</code>、<code translate="no" v-pre>SYS_ADMIN</code> 以及 AppArmor 设置。</p>
+<p>然后确认 compose 服务中仍然包含 <code translate="no" v-pre>/dev/fuse</code>、<code translate="no" v-pre>SYS_ADMIN</code> 和 AppArmor 设置。</p>
 <h3 id="mount-is-empty">挂载点为空</h3>
 <p>按顺序逐层检查：</p>
 <div id="mount-is-empty-code-1" class="codeblock-wrapper"><doc-codeblock>

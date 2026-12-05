@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -548,7 +548,6 @@ POST</code></pre>
 <code translate="no" v-pre>482 Invalid username or password</code> は本当に無効な認証情報を意味します。
 どちらも約2秒かかってから失敗します。
 認証に成功した場合はずっと速く、本番環境での接続試行1日分では 64 ms から 592 ms の間と計測されました。</p>
-<p>（以前の翻訳は却下されました：表の行が一致していません。構造をそのまま維持してください。）</p>
 <h2 id="the-article-number-window-is-two-weeks-wide">記事番号の範囲は2週間分です</h2>
 <p><code translate="no" v-pre>GROUP</code> で混み合っているバイナリグループを見ると、件数が high water mark（上限）から low water mark（下限）を引いた値と、ちょうど同じになります。実際のスプールには欠番があるので、この一致は記事番号が合成されたものだという証拠です。ウィンドウも短いです。</p>
 <retype-table copy-text="| グループ | 下限 | 上限 | ウィンドウ内の番号 |
@@ -690,6 +689,7 @@ POST</code></pre>
 <p>接続数は 10 ではなく 8 に設定してください。接続数の上限には、まだハンドシェイク中の接続も含まれるので、上限いっぱいまで開くプールはコールドスタート時に自分自身を拒否してしまいます。さらに 2 本空けておけば、本番に影響を与えずに手動でチェックを実行する余地も残ります。
 同じ認証情報で 2 つ目のクライアントを接続させることは、絶対に避けてください。10 接続のアカウントを 2 つのクライアントで使うと互いに接続枠を奪い合い、サーバーは新しい方ではなく古い方の接続を切断してしまいます。</p>
 <h2 id="what-it-actually-holds">実際に保持しているもの</h2>
+<p>比較のため、同じ記事IDに対して他の3つのバックボーンと照合しました。サンプルは、稼働中のzurgのNZBライブラリから取った177件のリリースです。投稿日は2011年から2026年までにわたります。各リリースから、ファイル内で等間隔になるように3件の記事を取り、合計531個のmessage idになります。各IDは、4つのアカウントにそれぞれ1接続ずつで問い合わせました。残りの3つは、Tweaknews経由のOmicronアカウント、Ewekaアカウント、Frugalアカウントです。</p>
 <retype-table copy-text="| 投稿年 | ID数 | `nntp.torbox.app` | `newshosting.tweaknews.eu` | `news.eweka.nl` | `newswest.frugalusenet.com` |
 |---|---|---|---|---|---|
 | 2011 | 9 | 0 | 9 | 0 | 0 |
@@ -862,12 +862,12 @@ POST</code></pre>
 </table>
 </div>
 </retype-table>
-<p>TorBox は、3つの有料バックボーンのどれよりもこのライブラリへの応答が少なかったです。</p>
-<p>ただし、スロットを残す価値があるかどうかを決める数字は別にあります。<strong>TorBox は、他のどこにもない記事を一つも持っていませんでした。</strong> 531 件のうち、ゼロです。Omicron アカウントと比べると、完全な部分集合で、独自の記事は一つもありません。Frugal にないものが 9 件、Eweka にないものが 6 件ありましたが、そのどれも Omicron にもありました。一方で、Omicron アカウントだけが、他のどのバックボーンにもない記事を 61 件持っていました。</p>
-<p>このサーバーでのミスは、混雑による誤った応答ではなく、本当に記事がないことを意味します。ミスした 153 件は、数分後に新しい接続で再度問い合わせましたが、どれも返ってきませんでした。同じ形式の以前の実行では、77 件のミスを再問い合わせして、返ってきたのは 1 件だけでした。つまり、否定的な応答のうち約 1 % がノイズで、残りは実際の不在です。</p>
-<p>ヒットも本物です。4 つのサーバーすべてが持っていると答えた 20 件の記事を、<code translate="no" v-pre>BODY</code> で全文取得しました。4 つすべてが 20 件中 20 件を返しました。このサーバーの <code translate="no" v-pre>STAT</code> は、バイトが届くという意味として信頼できます。</p>
-<p>単一接続のスループットも同じ実行で測定しましたが、安定していなかったため、ここでは報告しません。同じホストからの 3 回の測定では、TorBox は 1.6 から 7.4 MB/s の間に散らばり、他の 3 つもその範囲と重なり、一貫した順位はありませんでした。プールのサイズを決める場合は、自分のホストで測定してください。</p>
-<p>表と一緒に、3 つの注意点があります。このサンプルは一人の運営者のライブラリなので、そのライブラリが集めたものを反映しているだけです。同じリリースから取った 3 つの記事は互いに独立していないため、年ごとのセルは実際には 36 件ではなく 12 件のリリースと考えるべきです。そして <code translate="no" v-pre>STAT</code> の応答は、リリース全体の判定ではなく、1 件の記事についての主張にすぎません。</p>
+<p>TorBoxは、3つの有料バックボーンのどれよりも、このライブラリで応答した数が少なかったです。</p>
+<p>ただし、スロットを使う価値があるかどうかを決めるのは、別の数字です。<strong>TorBoxには、他のサーバーにないものが一つもありませんでした。</strong> 531件のうち、一件もありません。Omicronアカウントと比べると厳密な部分集合で、TorBox独自の記事は文字通り一つもありません。Frugalにない記事を9件、Ewekaにない記事を6件持っていましたが、そのすべてがOmicronにもありました。一方、Omicronアカウント単体は、他のどのバックボーンにもない記事を61件持っていました。</p>
+<p>このサーバーでの取得失敗は、混雑して不正確な応答をしたものではなく、本物です。153件の失敗はすべて、数分後に新しい接続で再度問い合わせましたが、どれも返ってきませんでした。以前に同じ形式で行った実行では、77件の失敗を再問い合わせして1件だけ返ってきました。つまり、否定的な応答のうち約1%がノイズで、残りは記事が存在しないということです。</p>
+<p>ヒットも本物です。4つのサーバーすべてが持っていると答えた20件の記事を、<code translate="no" v-pre>BODY</code>で全文取得しました。4つすべてが20件中20件を返しました。このサーバーの<code translate="no" v-pre>STAT</code>は、バイトが届くことを意味すると信頼できます。</p>
+<p>単一接続のスループットも同じ実行で測定しましたが、安定していなかったため、ここでは報告しません。同じホストから3回測定したところ、TorBoxは1.6から7.4 MB/sの間で大きくばらつき、他の3つもその範囲と重なっていて、一貫した順位はありませんでした。プールのサイズを決める人は、自分のホストで測定してください。</p>
+<p>表には3つの注意点を添えておく必要があります。サンプルは一人の運営者のライブラリなので、そのライブラリが集めたものを反映しています。同じリリースから取った3件の記事は互いに独立していないため、年ごとのセルは実質36件ではなく12件のリリースです。そして<code translate="no" v-pre>STAT</code>の応答は、リリース全体についての判定ではなく、1つの記事についての主張です。</p>
 <h2 id="is-it-worth-a-slot">スロットを使う価値はあるか</h2>
 <p>アカウントは Pro に含まれているので、追加料金はかかりません。これが一番の利点です。</p>
 <p>ただし、これは保存期間を支える主力のバックボーンではありません。そのように設定するとがっかりすることになるでしょう。比較された有料アカウント3つと比べて、実際のライブラリのうち応えられた範囲は少なく、他のアカウントが既に断った記事を見つけることもありませんでした。すでに Omicron のアカウントを使っているスタックなら、これを追加しても何も得られません。</p>

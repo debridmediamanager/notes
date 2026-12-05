@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -472,12 +472,13 @@ por item, nunca o <code translate="no" v-pre>emptyTrash</code> de toda a seção
 <p>O que está sendo revisto é só a regra de <em>quando uma entrada realmente ausente pode ser
 removida</em>.</p>
 <h3 id="the-timer-is-a-proxy-for-a-question-zurg-can-answer-directly">O timer é um substituto para uma pergunta que o zurg consegue responder diretamente</h3>
-<p><code translate="no" v-pre>plex_trash_sweep_min_age_days</code> espera 14 dias antes de remover uma entrada, com a ideia de que o ícone vermelho da lixeira é o único aviso que o operador recebe de que o conteúdo sumiu, e que apagar a entrada destrói esse aviso.</p>
-<p>A intenção está certa; o mecanismo é um palpite. Ele erra nos dois sentidos:</p>
+<p><code translate="no" v-pre>plex_trash_sweep_min_age_days</code> espera 14 dias antes de remover uma entrada, com a ideia de que o ícone vermelho da lixeira é o único aviso que o operador recebe de que um conteúdo sumiu, e que apagar a entrada elimina esse aviso.</p>
+<p>A intenção está certa; o mecanismo é um chute. Ele erra nos dois sentidos:</p>
 <ul>
-<li>Um torrent marcado como <code translate="no" v-pre>infringing torrent</code> está <strong>morto desde o início</strong>. Deixar a entrada do Plex parada por duas semanas não ajuda ninguém, porque esperar não vai trazê-lo de volta.</li>
+<li>Um torrent marcado como <code translate="no" v-pre>infringing torrent</code> está <strong>morto de imediato</strong>. Deixar a entrada no Plex por duas semanas não ajuda ninguém, já que esperar não vai fazer ele voltar.</li>
 <li>Um torrent que ainda está sendo tentado de novo pode levar <strong>mais de 14 dias</strong> para voltar. O timer apaga a entrada enquanto o zurg ainda está trabalhando nele. Esse é o erro pior, porque destrói uma entrada da biblioteca de um conteúdo que depois volta.</li>
 </ul>
+<hr>
 <h2 id="2-verified-facts">2. Fatos verificados</h2>
 <h3 id="21-zurgs-state-model">2.1 O modelo de estados do zurg</h3>
 <p>Existem três estados de arquivo e dois estados de torrent (contados em <code translate="no" v-pre>internal/torrent</code>, sem os testes):</p>
@@ -564,7 +565,6 @@ if entryCondemned {
 </table>
 </div>
 </retype-table>
-<p>(Uma tradução anterior foi rejeitada: as linhas da tabela estavam diferentes. Mantenha a estrutura exatamente.)</p>
 <h3 id="22-live-measurements-a-production-library-2026-08-16">2.2 Medições ao vivo (uma biblioteca de produção, 2026-08-16)</h3>
 <p>As porcentagens abaixo são dos torrents quebrados, que somavam cerca de <strong>3% da biblioteca</strong>.</p>
 <p><strong>Quase todos os quebrados (98%) trazem um motivo <code translate="no" v-pre>Unfixable</code></strong>:</p>
@@ -807,14 +807,14 @@ elas nunca autorizam uma remoção que o código atual recusaria.</p>
 <h2 id="5-implementation-plan">5. Plano de implementação</h2>
 <retype-table copy-text="| # | Passo | Arquivos |
 |---|---|---|
-| 0 | Confirme que a divisão entre permanente e recuperável é o critério certo, com uma contagem de simulação (dry-run) numa biblioteca real antes de qualquer exclusão | — |
-| 1 | `AllFilesBroken()` + testes unitários (release vazia, mista, toda quebrada, toda apagada) | `internal/torrent/` |
-| 2 | Consulta somente leitura de status: caminho → torrent → arquivo, retornando um valor de veredito pequeno | novo arquivo em `internal/torrent/` ou `internal/plexsweep/` |
-| 3 | Defina o tipo de veredito (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`) para que o sweep nunca lide diretamente com os internos do zurg | `internal/plexsweep` |
-| 4 | Conecte a consulta ao `Sweeper` por trás de uma interface, do mesmo jeito que `Mount`/`Library`/`Trash` já são | `internal/plexsweep/sweep.go` |
-| 5 | Aplique a tabela de decisão; mantenha a janela de idade como fallback de `StatusUnknown` | `internal/plexsweep/sweep.go` |
+| 0 | Confirme que a divisão entre permanente e recuperável é o critério certo, com uma contagem em dry-run numa biblioteca real, antes que qualquer coisa seja apagada | — |
+| 1 | `AllFilesBroken()` + testes unitários (release vazio, misto, todos quebrados, todos apagados) | `internal/torrent/` |
+| 2 | Consulta de status somente leitura: caminho → torrent → arquivo, retornando um pequeno valor de veredito | novo arquivo em `internal/torrent/` ou `internal/plexsweep/` |
+| 3 | Defina o tipo de veredito (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`) para que a varredura nunca lide diretamente com os detalhes internos do zurg | `internal/plexsweep` |
+| 4 | Conecte a consulta ao `Sweeper` atrás de uma interface, como `Mount`/`Library`/`Trash` já são | `internal/plexsweep/sweep.go` |
+| 5 | Aplique a tabela de decisão; mantenha a janela de idade como fallback para `StatusUnknown` | `internal/plexsweep/sweep.go` |
 | 6 | Injete o `TorrentManager` no ponto de chamada | `internal/app.go` |
-| 7 | Testes: um para cada linha da tabela de decisão, mais um teste de falha na consulta provando que um caso não resolvível nunca remove nada | `internal/plexsweep/sweep_test.go` |
+| 7 | Testes: um para cada linha da tabela de decisão, mais um teste de falha de consulta provando que o que não puder ser resolvido nunca é removido | `internal/plexsweep/sweep_test.go` |
 | 8 | Documentação: `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, e reescreva o rótulo do painel | docs + templates |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -828,32 +828,32 @@ elas nunca autorizam uma remoção que o código atual recusaria.</p>
 <tbody>
 <tr>
 <td>0</td>
-<td>Confirme que a divisão entre permanente e recuperável é o critério certo, com uma contagem de simulação (dry-run) numa biblioteca real antes de qualquer exclusão</td>
+<td>Confirme que a divisão entre permanente e recuperável é o critério certo, com uma contagem em dry-run numa biblioteca real, antes que qualquer coisa seja apagada</td>
 <td>—</td>
 </tr>
 <tr>
 <td>1</td>
-<td><code translate="no" v-pre>AllFilesBroken()</code> + testes unitários (release vazia, mista, toda quebrada, toda apagada)</td>
+<td><code translate="no" v-pre>AllFilesBroken()</code> + testes unitários (release vazio, misto, todos quebrados, todos apagados)</td>
 <td><code translate="no" v-pre>internal/torrent/</code></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Consulta somente leitura de status: caminho → torrent → arquivo, retornando um valor de veredito pequeno</td>
+<td>Consulta de status somente leitura: caminho → torrent → arquivo, retornando um pequeno valor de veredito</td>
 <td>novo arquivo em <code translate="no" v-pre>internal/torrent/</code> ou <code translate="no" v-pre>internal/plexsweep/</code></td>
 </tr>
 <tr>
 <td>3</td>
-<td>Defina o tipo de veredito (<code translate="no" v-pre>StatusOK</code>, <code translate="no" v-pre>StatusRecoverable</code>, <code translate="no" v-pre>StatusPermanentlyDead</code>, <code translate="no" v-pre>StatusUnknown</code>) para que o sweep nunca lide diretamente com os internos do zurg</td>
+<td>Defina o tipo de veredito (<code translate="no" v-pre>StatusOK</code>, <code translate="no" v-pre>StatusRecoverable</code>, <code translate="no" v-pre>StatusPermanentlyDead</code>, <code translate="no" v-pre>StatusUnknown</code>) para que a varredura nunca lide diretamente com os detalhes internos do zurg</td>
 <td><code translate="no" v-pre>internal/plexsweep</code></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Conecte a consulta ao <code translate="no" v-pre>Sweeper</code> por trás de uma interface, do mesmo jeito que <code translate="no" v-pre>Mount</code>/<code translate="no" v-pre>Library</code>/<code translate="no" v-pre>Trash</code> já são</td>
+<td>Conecte a consulta ao <code translate="no" v-pre>Sweeper</code> atrás de uma interface, como <code translate="no" v-pre>Mount</code>/<code translate="no" v-pre>Library</code>/<code translate="no" v-pre>Trash</code> já são</td>
 <td><code translate="no" v-pre>internal/plexsweep/sweep.go</code></td>
 </tr>
 <tr>
 <td>5</td>
-<td>Aplique a tabela de decisão; mantenha a janela de idade como fallback de <code translate="no" v-pre>StatusUnknown</code></td>
+<td>Aplique a tabela de decisão; mantenha a janela de idade como fallback para <code translate="no" v-pre>StatusUnknown</code></td>
 <td><code translate="no" v-pre>internal/plexsweep/sweep.go</code></td>
 </tr>
 <tr>
@@ -863,7 +863,7 @@ elas nunca autorizam uma remoção que o código atual recusaria.</p>
 </tr>
 <tr>
 <td>7</td>
-<td>Testes: um para cada linha da tabela de decisão, mais um teste de falha na consulta provando que um caso não resolvível nunca remove nada</td>
+<td>Testes: um para cada linha da tabela de decisão, mais um teste de falha de consulta provando que o que não puder ser resolvido nunca é removido</td>
 <td><code translate="no" v-pre>internal/plexsweep/sweep_test.go</code></td>
 </tr>
 <tr>
@@ -875,30 +875,18 @@ elas nunca autorizam uma remoção que o código atual recusaria.</p>
 </table>
 </div>
 </retype-table>
-<p>Observação sobre a ordem: os passos 1–3 são apenas adições, sem mudança de comportamento, e podem entrar
-em um único commit; o passo 5 é o único que muda o que é apagado.</p>
+<p>Nota sobre a ordem: os passos 1 a 3 são apenas adições, sem mudança de comportamento, e podem entrar como um único commit. O passo 5 é o único que muda o que é apagado.</p>
+<hr>
 <h2 id="6-risks-and-open-questions">6. Riscos e perguntas em aberto</h2>
 <ol>
-<li>
-<p><strong>Ordem de montagem.</strong> Confirmado: <code translate="no" v-pre>startPlexTrashSweep</code> é chamado em
-<code translate="no" v-pre>internal/app.go:268</code>, e <code translate="no" v-pre>TorrentManager</code> é construído em <code translate="no" v-pre>internal/app.go:285</code> — depois dele. A chamada precisa ser movida para depois, ou usar um setter. É preciso verificar se mais alguma coisa depende da posição atual.</p>
-</li>
-<li>
-<p><strong>Ambiguidade na busca.</strong> Dois torrents cujas chaves colidem no mesmo componente de caminho. Resolução: se mais de um candidato corresponder, tratar como <code translate="no" v-pre>StatusUnknown</code> em vez de escolher um.</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>only_show_the_biggest_file</code>.</strong> O diretório de filmes oculta arquivos, então um caminho do Plex pode apontar para um arquivo que não é o que o zurg serviria. A busca não pode presumir que o nome de arquivo do Plex aparece em <code translate="no" v-pre>File.Path</code> exatamente como está.</p>
-</li>
-<li>
-<p><strong>Custo.</strong> Construir o índice de chaves a cada varredura é O(biblioteca). Com alguns milhares de torrents isso é trivial, e a varredura roda diariamente. Construa o índice por varredura, não por item.</p>
-</li>
-<li>
-<p><del><strong>O <code translate="no" v-pre>Unfixable</code> algum dia é limpo?</strong></del> <strong>Resolvido: sim.</strong> <code translate="no" v-pre>refresh.go:851-857</code> limpa quando um torrent é verificado e volta para <code translate="no" v-pre>ok_torrent</code> (&quot;all links intact, no broken files&quot;), e <code translate="no" v-pre>repair.go:165-181</code> limpa — a entrada e todas as cópias — quando um reparo é forçado. Ou seja, uma release recuperada não carrega uma condenação antiga, e o design não precisa se defender disso.</p>
-</li>
-<li>
-<p><strong>Os torrents quebrados mas presentes.</strong> Fora do escopo aqui: o Plex nunca os marca como removidos, então a varredura nunca os vê. Vale notar que eles ficam invisíveis tanto para o Plex quanto para este recurso até que a reprodução falhe.</p>
-</li>
+<li><strong>Ordem de inicialização.</strong> Confirmado: <code translate="no" v-pre>startPlexTrashSweep</code> é chamado em <code translate="no" v-pre>internal/app.go:268</code>, e <code translate="no" v-pre>TorrentManager</code> é construído em <code translate="no" v-pre>internal/app.go:285</code>, ou seja, depois dele. A chamada precisa ser movida para depois, ou usar um setter. Precisa verificar se mais alguma coisa depende da posição atual.</li>
+<li><strong>Ambiguidade na busca.</strong> Dois torrents cujas chaves colidem com o mesmo componente de caminho. Resolução: se mais de um candidato corresponder, tratar como <code translate="no" v-pre>StatusUnknown</code> em vez de escolher um.</li>
+<li><strong><code translate="no" v-pre>only_show_the_biggest_file</code>.</strong> O diretório de filmes oculta arquivos, então um caminho do Plex pode apontar para um arquivo que não é o que o zurg serviria. A busca não deve presumir que o nome de arquivo do Plex aparece em <code translate="no" v-pre>File.Path</code> exatamente como está.</li>
+<li><strong>Custo.</strong> Construir o índice de chaves a cada varredura é O(biblioteca). Com alguns milhares de torrents isso é irrelevante, e a varredura roda diariamente. Construir por varredura, não por item.</li>
+<li><del><strong><code translate="no" v-pre>Unfixable</code> algum dia é limpo?</strong></del> <strong>Resolvido: sim.</strong> <code translate="no" v-pre>refresh.go:851-857</code> limpa quando um torrent é verificado sem problemas e volta para <code translate="no" v-pre>ok_torrent</code> (&quot;all links intact, no broken files&quot;), e <code translate="no" v-pre>repair.go:165-181</code> limpa (a entrada e todas as cópias) quando um reparo é forçado. Assim, uma release recuperada não carrega uma condenação antiga, e o design não precisa se proteger contra isso.</li>
+<li><strong>Os torrents quebrados mas presentes.</strong> Fora do escopo aqui: o Plex nunca os marca como removidos, então a varredura nunca os vê. Vale notar que eles ficam invisíveis tanto para o Plex quanto para esta funcionalidade até que a reprodução falhe.</li>
 </ol>
+<hr>
 <h2 id="7-how-it-was-implemented-2026-08-16">7. Como foi implementado (2026-08-16)</h2>
 <p>Entrou como <code translate="no" v-pre>feat: decide plex trash sweep removals from zurg's repair verdicts</code>.
 Quando a implementação resolveu uma questão que este documento deixou em aberto, ou se afastou do §4, aqui estão a decisão e o motivo:</p>

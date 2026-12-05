@@ -43,21 +43,23 @@ zurg をアカウントに接続します。
 
 ## ガイド {#guides}
 
-- [Usenet](guides/usenet.md) — `nzb` バックエンドのエンドツーエンドの手順です。ニュースアカウント、NZB、マウント、Plex まで扱います
-- [Sonarr と Radarr で Usenet を使う](guides/sonarr-radarr.md) — \*arr は zurg の回答を SABnzbd として受け取るので、インポートはダウンロードではなく名前の変更で済みます
-- [Sonarr と Radarr（トレント用）](guides/sonarr-radarr-torrents.md) — 同じ内容ですが、zurg が qBittorrent として応答します。Prowlarr も対象です
-- [zurg は Sonarr と Radarr を検索します](guides/sonarr-radarr-fetch.md)。Radarr と Sonarr はリストを保持し、リリースの検索と配置は zurg が行います。どちらにもインデクサーやダウンロードクライアントは不要です
-- [`__magic__`](guides/magic.md) — レイアウトが保存される唯一のディレクトリで、そのため自分で整理できます。ライブラリはタイトルごとに Kodi と Plex 用に整理されます
-- [リネーム](guides/renaming.md) — ライブラリのどこでもリリースやファイルの名前を変更できます。移動は拒否され、その理由がページに表示されます
-- [Plex](guides/plex.md) — zurg が Plex トークンで何をするか、そして意図的に何をしないか
+ライブラリを扱う
+
+- [Usenet](guides/usenet.md) — `nzb` バックエンドの全体の流れ: ニュースアカウント、NZB、マウント、Plex
+- [Sonarr と Radarr（Usenet 用）](guides/sonarr-radarr.md) — *arr の検索と zurg の応答を SABnzbd として扱うので、インポートはダウンロードではなく名前の変更で済みます
+- [Sonarr と Radarr（torrent 用）](guides/sonarr-radarr-torrents.md) — 同じ内容ですが、zurg が qBittorrent として応答します。Prowlarr も使います
+- [Sonarr と Radarr 向けの zurg 検索](guides/sonarr-radarr-fetch.md)。Radarr と Sonarr はリストを保持し、zurg がリリースを探して配置します。どちらにもインデクサーやダウンロードクライアントは不要です。
+- [`__magic__`](guides/magic.md) — レイアウトが保存されるディレクトリ（そのため自分で整理できます）。ライブラリはタイトル順に整理され、Kodi や Plex で使えます
+- [リネーム](guides/renaming.md) — ライブラリ内のどこでもリリースやファイルの名前を変更できます。移動は拒否され、その理由がページに書かれています
+- [Plex](guides/plex.md) — zurg が Plex トークンでできること、そして意図的にできないこと
 - [Jellyfin](guides/jellyfin.md) — Jellyfin 向けの同じ内容です
-- [rex と zurg の併用](../rex/with-zurg.md) — ファイルを持たず、debrid アカウントから zurg が中身を入れる Plex アプリ向けメディアサーバーです。詳しくは [rex](../rex/index.md) をご覧ください
-- [Stremioアドオン](guides/stremio.md) — 自分のインデクサーを検索し、Usenet バックエンドから直接再生する Stremio です
-- [ウォッチリストとSeerr](guides/acquisition.md) は、自分のインデクサー経由で依頼したものを取得します
+- [zurg 付きの rex](../rex/with-zurg.md) — Plex アプリ向けのメディアサーバーです。ファイルは持たず、zurg がデバッドアカウントから中身を埋めます。詳しくは [rex](../rex/index.md) をご覧ください
+- [Stremio アドオン](guides/stremio.md) — Stremio が自分のインデクサーを検索し、Usenet バックエンドから直接再生します
+- [Watchlist と Seerr](guides/acquisition.md) は、自分のインデクサー経由で頼んだものを取得します
 - [Plexのウォッチリスト](guides/plex-watchlist.md) は、その Plex 側の機能です
-- [DMM のウォントリスト](guides/dmm-wanted.md) は、DMM で Want を押したものを取得します。ほかに設定は必要ありません
-- [ローカルライブラリ](guides/local-libraries.md) は、共有のリリース一覧を自分のアカウント経由で再生します
-- [Android と Google TV](guides/android.md) は、スマートフォンや TV ボックスでライブラリ全体を動かします
+- [DMM のウォントリスト](guides/dmm-wanted.md) は、DMM で Want を押したものを取得します。ほかに設定するものはありません
+- [ローカルライブラリ](guides/local-libraries.md) は、共有されたリリースのリストを自分のアカウント経由で再生します
+- [Android と Google TV](guides/android.md) は、ライブラリ全体をスマートフォンやテレビボックスで動かします
 
 ## 移行 {#migrating}
 

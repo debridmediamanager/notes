@@ -759,9 +759,7 @@ rex 没有 version 命令。nightly 的日期写在下载的文件名里（`2026
 
 ### 重新开始 {#start-over}
 
-要从 zurg 重新填充资料库，同时保留认领和共享设置，请先把 zurg 从来源中移除：运行 `curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg`，然后在五分钟内对它返回的 `confirm` 路径发送一个 `DELETE` 请求。接着重启 zurg。这样会清除 zurg 所发送内容的观看记录。
-
-如果要从零开始，先停止 rex，删除 `rex.db`、`rex.db-wal`、`rex.db-shm`、`claim_state.json` 和 `rex-direct.json`，再启动 rex。然后按下面的说明，从新账户中移除旧服务器，接着完成[第 3 步](#step-3-add-it-to-a-plex-account)，最后重启 zurg。
+要从 zurg 重新填充资料库，同时保留认领和共享设置：先把 zurg 从来源中移除（运行 `curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg`，然后在五分钟内对它返回的 `confirm` 路径执行一次 `DELETE`），再重启 zurg。这样会清掉 zurg 发送过的观看记录。要从零开始，先停止 rex，删除 `rex.db`、`rex.db-wal`、`rex.db-shm`、`claim_state.json` 和 `rex-direct.json`，再启动 rex，然后按下面的说明在全新账户中移除旧服务器，接着执行[第 3 步](#step-3-add-it-to-a-plex-account)，最后重启 zurg。
 
 ### 移除 rex {#remove-rex}
 

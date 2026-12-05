@@ -123,7 +123,7 @@ Yang tidak berlaku: cakupan. Reader TorBox diukur sebagai subset ketat dari akun
 
 ## Mengonfigurasinya di zurg {#configuring-it-in-zurg}
 
-Jika kredensial sudah didapat, itu adalah entri server `type: nzb` biasa di samping server utama.
+Jika kredensial sudah didapat, itu cukup menjadi entri server `type: nzb` biasa di samping server utama.
 
 ```yaml
 providers:
@@ -147,11 +147,14 @@ providers:
           backup: true
 ```
 
-Mulai dari 8 koneksi dan naikkan hanya setelah batas sebenarnya sudah diukur. Angka 100 yang dipublikasikan sudah tidak berlaku, dan pool yang membuka koneksi melewati batas yang belum diketahui akan menolak dirinya sendiri saat cold start.
+Mulai dari 8 koneksi dan naikkan hanya setelah batas sebenarnya sudah diukur. Angka 100 yang dipublikasikan
+sudah tidak berlaku, dan pool yang membuka koneksi melewati batas yang belum diketahui akan menolak dirinya sendiri
+saat cold start. Atur `backbone: abavia` dan bukan nama merek, karena XS News dan Easyusenet dan Hitnews dan UseNeXT
+dan yang ini adalah platform yang sama. Jika diperlakukan sebagai backbone terpisah, pool bisa menghitung
+satu spool sebagai beberapa. `backup: true` membuatnya tetap dipakai untuk artikel yang sudah ditolak oleh semua server utama.
 
-Atur `backbone: abavia` dan bukan nama merek, karena XS News, Easyusenet, Hitnews, UseNeXT, dan yang ini semuanya berasal dari platform yang sama. Jika diperlakukan sebagai backbone terpisah, pool bisa menghitung satu spool sebagai beberapa spool. `backup: true` membuatnya hanya dipakai untuk artikel yang sudah ditolak oleh semua server utama.
-
-Jangan pernah mengarahkan klien kedua ke kredensial yang sama. Server menolak pemegang yang lebih lama, bukan yang lebih baru, sehingga konsumen kedua akan merugikan yang pertama.
+Jangan pernah mengarahkan klien kedua ke satu kredensial yang sama. Server menolak pemegang yang lebih lama, bukan
+yang lebih baru, jadi konsumen kedua akan merugikan yang pertama.
 
 ## Apakah layak dapat slot {#is-it-worth-a-slot}
 

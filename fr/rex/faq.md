@@ -29,22 +29,24 @@ rex n'est pas fait par Plex et Plex pourrait prendre des mesures contre un compt
 
 ### Quelles applications Plex fonctionnent ? {#which-plex-apps-work}
 
+Jusqu'où chaque application Plex a été testée avec rex :
+
 | Application | Testée |
 |---|---|
-| Plex Web (app.plex.tv) | La plus testée : navigation, lecture, conversion, sous-titres, musique, Live TV et lecture hors de chez vous avec des comptes gratuits des deux côtés |
-| Plex for Android (téléphone) | Sur un Pixel 6 : lecture, conversion et [téléchargement depuis votre fournisseur](direct-download.md). Sur un émulateur : musique et Live TV |
-| Plexamp | Sur un émulateur Android : navigation et lecture d'une bibliothèque musicale, avec les images des artistes et les playlists |
-| Plex for iOS | Sur un iPad : lecture et conversion. Dolby Vision a un bug de l'application (voir ci-dessous) |
-| Plex for Apple TV | Lecture, y compris les chaînes en direct dans une bibliothèque |
+| Plex Web (app.plex.tv) | La plus testée : navigation, lecture, conversion, sous-titres, musique, Live TV, et lecture hors de chez soi avec des comptes gratuits des deux côtés |
+| Plex pour Android (téléphone) | Sur un Pixel 6 : lecture, conversion et [téléchargement depuis votre fournisseur](direct-download.md). Sur un émulateur : musique et Live TV |
+| Plexamp | Sur un émulateur Android : navigation et lecture d'une bibliothèque musicale, avec les photos d'artistes et les playlists |
+| Plex pour iOS | Sur un iPad : lecture et conversion. Dolby Vision a un bug dans l'application (voir plus bas) |
+| Plex pour Apple TV | Lecture, y compris les chaînes en direct dans une bibliothèque |
 | Plex Desktop | Plex pour Mac : lecture et conversion |
 | Plezy | Sur un Pixel 6 : lecture et téléchargement depuis votre fournisseur |
 | Plex HTPC | Pas encore testée |
-| Plex for Android TV, NVIDIA Shield, Google TV | Pas encore testées |
-| Plex for Roku | Pas encore testée |
-| Applications pour Smart TV (Samsung, LG et autres) | Pas encore testées |
+| Plex pour Android TV, NVIDIA Shield, Google TV | Pas encore testées |
+| Plex pour Roku | Pas encore testée |
+| Applications Smart TV (Samsung, LG et autres) | Pas encore testées |
 | Infuse | Pas encore testée |
 
-Hors de chez vous, seul Plex Web a été testé.
+Hors de chez soi, seul Plex Web a été testé.
 
 ### Est-ce que ça lit la 4K, le HDR et le Dolby Vision ? {#does-it-play-4k-hdr-and-dolby-vision}
 

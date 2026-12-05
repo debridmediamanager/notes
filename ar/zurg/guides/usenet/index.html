@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -413,20 +413,22 @@
                 <!-- Page content  -->
 <h1 id="usenet-with-zurg">Usenet مع zurg</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">بث Usenet مع zurg: تتحول ملفات NZB إلى مكتبة مركّبة تعمل فوراً دون تنزيل أي شيء أولاً. الإعداد، وخوادم الأخبار، والذاكرة المؤقتة، والإصلاح.</div>
-<p>خلفية <code translate="no" v-pre>nzb</code> في zurg تحوّل ملفات <code translate="no" v-pre>.nzb</code> إلى مكتبة مُركّبة. لا يوجد downloader ولا مجلد للملفات المكتملة.</p>
-<p>لا يُنزَّل أي شيء قبل التشغيل. تُحفَظ ملفات NZB والكاشات المحدودة في <code translate="no" v-pre>data/bytecache</code> و<code translate="no" v-pre>data/par2</code>، مع سجلات الفهرسة. القيمة الافتراضية لـ <code translate="no" v-pre>nzb_article_disk_cache_mb</code> هي 512 MiB. عند عمل seek، يجلب zurg فقط المقالات التي تغطي تلك البايتات. ملف remux بحجم 60 GB لا يحتاج إلى 60 GB من المساحة على القرص.</p>
-<p>يستخدم Usenet نفس فلاتر المكتبة وعملية التركيب وتكامل سيرفر الوسائط الموجودة في خلفيات debrid. يمكن أن تعيش إصدارات Usenet جنباً إلى جنب مع محتوى Real-Debrid أو TorBox. ويمكنك استخدام Usenet وحده.</p>
-<p><strong>يدعم عدة مزوّدي Usenet.</strong> إدخال <code translate="no" v-pre>nzb</code> واحد يمكنه حمل أي عدد من حسابات الأخبار، سواء مزوّدين غير محدودين أو حسابات block أو أي حسابات تملكها، ويتنقّل zurg بينها مقالة مقالة. هذا أهم هنا منه في الاحتياطية العادية، لأن الاحتفاظ (retention) خاص بكل مزوّد، فغالباً ما يكون الحساب الثاني هو الفرق بين جلب إضافي واحد وإعادة بناء إصدار كامل من PAR2. راجع <doc-anchor-trigger to="#more-than-one-usenet-provider">أكثر من مزوّد Usenet واحد</doc-anchor-trigger>.</p>
-<p>يغطي هذا الدليل حسابات الأخبار وملفات NZB والتركيب وPlex.</p>
+<p>zurg&#x27;s <code translate="no" v-pre>nzb</code> backend turns <code translate="no" v-pre>.nzb</code> files into a mounted library. ليس هناك downloader أو مجلد completed.
+لا يُحمَّل أي شيء قبل التشغيل. It stores the NZBs and bounded caches in <code translate="no" v-pre>data/bytecache</code> and <code translate="no" v-pre>data/par2</code>
+plus index records. <code translate="no" v-pre>nzb_article_disk_cache_mb</code> defaults to 512 MiB. On a seek zurg fetches only the articles
+that cover those bytes. فيلم remux بحجم 60 GB لا يحتاج إلى 60 GB من مساحة القرص.</p>
+<p>يستخدم Usenet نفس فلاتر المكتبة والـ mount وتكامل media-server المستخدمة في backends الـ debrid. يمكن أن تعيش إصدارات Usenet جنبًا إلى جنب مع محتوى Real-Debrid أو TorBox. يمكنك استخدام Usenet وحده.</p>
+<p><strong>يُدعم عدة مزودي Usenet.</strong> يحمل إدخال <code translate="no" v-pre>nzb</code> واحد أي عدد من حسابات الأخبار — مزودون غير محدودين، وحسابات block، أو أي شيء تملكه — ويتنقل zurg عبرها مقالةً تلو الأخرى. هذا يهم هنا أكثر مما يهم عادةً الاحتياط: فالـ retention خاص بكل مزود، ولذلك فإن حساب ثانٍ غالبًا ما يكون الفرق بين جلب إضافي واحد وإعادة بناء إصدار كامل من PAR2. See <doc-anchor-trigger to="#more-than-one-usenet-provider">أكثر من مزوّد Usenet واحد</doc-anchor-trigger>.</p>
+<p>يغطي هذا الدليل حسابات أخبار NZBs والـ mount وPlex.</p>
 <retype-table copy-text="| | |
 |---|---|
-| مرجع الإعدادات | [config.md ← حسابات Usenet](../reference/config.md#usenet-accounts) |
-| لوحة التحكم | `http://localhost:9999/config/` ← Essentials ← Providers |
-| مكان الكود | `internal/nzb` (الخلفية)، `internal/nntp` (عميل الأخبار)، `internal/par2` (حسابات الإصلاح) |
-| مجلد المراقبة | `nzbs/`، داخل مجلد عمل zurg (`/config` في Docker) |
-| كاش الإصلاح | `data/par2/` |
-| أسماء الملفات المُحلّلة | `data/nzb-names/`، حتى يُقرأ الإصدار المُموَّه لأسمائه مرة واحدة بدلاً من مرة مع كل إعادة تشغيل |
-| فهرس المقالات | `data/nzb-index/`، تحت `nzb_segments: mmap`، وهو الافتراضي على Linux وmacOS وBSD |">
+| مرجع الإعدادات | [config.md → Usenet accounts](../reference/config.md#usenet-accounts) |
+| لوحة التحكم | `http://localhost:9999/config/` → Essentials → Providers |
+| مكان الكود | `internal/nzb` (backend)، `internal/nntp` (news client)، `internal/par2` (repair math) |
+| مجلد المراقبة | `nzbs/`، في مجلد عمل zurg (`/config` في Docker) |
+| ذاكرة الإصلاح | `data/par2/` |
+| أسماء الملفات المحلولة | `data/nzb-names/`، حتى تُقرأ الإصدارات المموّهة لأسمائها مرة واحدة بدلًا من مرة لكل إعادة تشغيل |
+| فهرس المقالات | `data/nzb-index/`، تحت `nzb_segments: mmap` — الافتراضي على Linux وmacOS وBSD |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -438,31 +440,31 @@
 <tbody>
 <tr>
 <td>مرجع الإعدادات</td>
-<td><a href="../../reference/config/#usenet-accounts">config.md ← حسابات Usenet</a></td>
+<td><a href="../../reference/config/#usenet-accounts">config.md → Usenet accounts</a></td>
 </tr>
 <tr>
 <td>لوحة التحكم</td>
-<td><code translate="no" v-pre>http://localhost:9999/config/</code> ← Essentials ← Providers</td>
+<td><code translate="no" v-pre>http://localhost:9999/config/</code> → Essentials → Providers</td>
 </tr>
 <tr>
 <td>مكان الكود</td>
-<td><code translate="no" v-pre>internal/nzb</code> (الخلفية)، <code translate="no" v-pre>internal/nntp</code> (عميل الأخبار)، <code translate="no" v-pre>internal/par2</code> (حسابات الإصلاح)</td>
+<td><code translate="no" v-pre>internal/nzb</code> (backend)، <code translate="no" v-pre>internal/nntp</code> (news client)، <code translate="no" v-pre>internal/par2</code> (repair math)</td>
 </tr>
 <tr>
 <td>مجلد المراقبة</td>
-<td><code translate="no" v-pre>nzbs/</code>، داخل مجلد عمل zurg (<code translate="no" v-pre>/config</code> في Docker)</td>
+<td><code translate="no" v-pre>nzbs/</code>، في مجلد عمل zurg (<code translate="no" v-pre>/config</code> في Docker)</td>
 </tr>
 <tr>
-<td>كاش الإصلاح</td>
+<td>ذاكرة الإصلاح</td>
 <td><code translate="no" v-pre>data/par2/</code></td>
 </tr>
 <tr>
-<td>أسماء الملفات المُحلّلة</td>
-<td><code translate="no" v-pre>data/nzb-names/</code>، حتى يُقرأ الإصدار المُموَّه لأسمائه مرة واحدة بدلاً من مرة مع كل إعادة تشغيل</td>
+<td>أسماء الملفات المحلولة</td>
+<td><code translate="no" v-pre>data/nzb-names/</code>، حتى تُقرأ الإصدارات المموّهة لأسمائها مرة واحدة بدلًا من مرة لكل إعادة تشغيل</td>
 </tr>
 <tr>
 <td>فهرس المقالات</td>
-<td><code translate="no" v-pre>data/nzb-index/</code>، تحت <code translate="no" v-pre>nzb_segments: mmap</code>، وهو الافتراضي على Linux وmacOS وBSD</td>
+<td><code translate="no" v-pre>data/nzb-index/</code>، تحت <code translate="no" v-pre>nzb_segments: mmap</code> — الافتراضي على Linux وmacOS وBSD</td>
 </tr>
 </tbody>
 </table>
@@ -648,31 +650,32 @@ providers:
 </doc-codeblock></div>
 <p>يسأل الفحص الذي يقرر ما إذا كان الإصدار يحتاج إلى إصلاح كل حساب قبل أن يعلن أن المقال مفقود، ويسأل كل حساب فقط عن الأشياء التي لم يملكها سابقوه. وفشل النقل لا يُخلط أبدًا بمقال انتهت مدة احتفاظه: فإذا انتهت مهلة أحد الحسابات أو أسقط المقال في منتصف الطريق، فهذا الفشل هو ما يُبلَّغ عنه. بهذا لا يُقدَّم الصمت على أنه جواب، ولا تُجدول عملية إصلاح لشيء لم يكن مفقودًا أصلًا. أما الحساب الذي تعذر الوصول إليه تمامًا فلا يُحتسب: فإذا قال حساب آخر إن المقال غير موجود، يُعامل على أنه مفقود.</p>
 <h3 id="configuring-providers-in-the-dashboard">إعداد المزوّدين في Dashboard</h3>
-<p><code translate="no" v-pre>http://localhost:9999/config/</code> ← <strong>Essentials</strong> ← <strong>Providers</strong> يفعل الشيء نفسه دون تعديل YAML. يسرد الجدول كل حساب بالترتيب الموجود في الإعدادات:</p>
+<p><code translate="no" v-pre>http://localhost:9999/config/</code> → <strong>Essentials</strong> → <strong>Providers</strong> يؤدي الغرض نفسه دون تعديل ملف YAML. يسرد الجدول كل حساب بالترتيب الموجود في الإعدادات:</p>
 <div id="configuring-providers-in-the-dashboard-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">#  Name        Type        Token                Flags
 1  realdebrid  realdebrid  …DFFND4OA            —          [Edit] [Delete]
 2  nzb         nzb         news.example.com     —          [Edit] [Delete]</code></pre>
 </doc-codeblock></div>
-<p>بالنسبة لصف <code translate="no" v-pre>nzb</code>، يعرض عمود Token <strong>مضيف خادم الأخبار</strong> بدلاً من تلميح الرمز، لأنه لا يوجد رمز لإخفائه، ويليه عدد خوادم الأخبار الإضافية التي يملكها.</p>
+<p>في صف <code translate="no" v-pre>nzb</code> يعرض عمود Token مضيف <strong>news server host</strong> بدلاً من تلميح الرمز، لأنه لا يوجد رمز لإخفائه، ويليه عدد خوادم الأخبار الإضافية التي يملكها.</p>
 <p><strong>لإضافة حساب Usenet:</strong></p>
 <ol>
 <li>انقر على <strong>Add provider</strong>.</li>
-<li>اضبط <strong>Type</strong> على <code translate="no" v-pre>nzb</code>. تختفي حقول الرمز وتظهر حقول NNTP مكانها.</li>
-<li>اترك <strong>Name</strong> فارغاً إلا إذا أردت اسماً غير <code translate="no" v-pre>nzb</code>. فهو اسم المجلد الخاص بالحساب، لذا إذا كتبت هنا <code translate="no" v-pre>usenet</code> فستحصل على <code translate="no" v-pre>__usenet__</code> في نقطة الربط.</li>
-<li>املأ <strong>NNTP host</strong> و<strong>Port</strong> و<strong>TLS</strong> (مفعّل افتراضياً، اتركه كما هو) و<strong>Username</strong> و<strong>Password</strong> و<strong>Connections</strong> (النص الإرشادي <code translate="no" v-pre>8</code>؛ ضع هنا العدد الحقيقي المسموح به في خطتك) و<strong>Cache size MB</strong> (النص الإرشادي <code translate="no" v-pre>512</code>).</li>
-<li>اترك خيار <strong>Watchlist target</strong> غير محدد، لأن الخلفية لا تستطيع إضافة محتوى، ويُرفض الحفظ إذا كان محدداً. يُبقي <strong>Disabled</strong> الإدخال في <code translate="no" v-pre>config.yml</code> دون تحميله.</li>
-<li>انقر على <strong>Save</strong>.</li>
+<li>اضبط <strong>Type</strong> على <code translate="no" v-pre>nzb</code>. تختفي حقول الرمز وتظهر حقول NNTP في مكانها.</li>
+<li>اترك <strong>Name</strong> فارغاً ما لم ترغب في اسم غير <code translate="no" v-pre>nzb</code>. فهو اسم المجلد الخاص بالحساب، لذا فإن كتابة <code translate="no" v-pre>usenet</code> هنا تعطيك <code translate="no" v-pre>__usenet__</code> في نقطة الربط.</li>
+<li>املأ <strong>NNTP host</strong> و<strong>Port</strong> و<strong>TLS</strong> (مفعّل افتراضياً، فاتركه مفعلاً) و<strong>Username</strong> و<strong>Password</strong> و<strong>Connections</strong> (القيمة الاسترشادية <code translate="no" v-pre>8</code>؛ ضع هنا الحد الفعلي المسموح به في خطتك) و<strong>Cache size MB</strong> (القيمة الاسترشادية <code translate="no" v-pre>512</code>).</li>
+<li>اترك <strong>Watchlist target</strong> غير محدد، لأن الخلفية لا تستطيع إضافة محتوى، ويُرفض الحفظ إذا كان محدداً. يُبقي <strong>Disabled</strong> الإدخال في <code translate="no" v-pre>config.yml</code> دون تحميله.</li>
+<li>انقر <strong>Save</strong>.</li>
 </ol>
-<p>يُتحقق من صحة النموذج كأن التعديل قد طُبّق، لذا تظهر الأخطاء كتنبيه بدلاً من ترك إعدادات معطوبة. إضافة مزوّد <code translate="no" v-pre>nzb</code> <strong>ثانٍ</strong> مرفوضة هنا، ويوجّهك الخطأ إلى <strong>Further news servers</strong> (أو <code translate="no" v-pre>nntp.servers</code>)، وهو المكان المناسب لحسابات الأخبار الإضافية.</p>
-<p><strong>لإضافة خادم أخبار آخر</strong> (حساب ثانٍ، أو حساب للكتل block على عمود فقري آخر)، انقر على <strong>Edit</strong> في صف <code translate="no" v-pre>nzb</code>، ثم على <strong>Add news server</strong> ضمن <strong>Further news servers</strong>. لكل خادم <strong>Name</strong> و<strong>NNTP host</strong> و<strong>Port</strong> و<strong>TLS</strong> و<strong>Username</strong> و<strong>Password</strong> و<strong>Connections</strong> و<strong>Priority</strong> و<strong>Backbone</strong> و<strong>Backup only</strong> خاصة به. يزيل <strong>Remove server</strong> خادماً واحداً. يكتب <strong>Save</strong> كل هذه الخوادم إلى <code translate="no" v-pre>nntp.servers</code>.</p>
-<p><strong>لتعديل خادم</strong>، انقر على <strong>Edit</strong> في صفه. يحمّل النموذج كل شيء ما عدا كلمات المرور، سواء كلمة مرور الحساب الأول أو كلمة مرور كل خادم إضافي. تبقى حقول كلمات المرور فارغة وتعني <em>الاحتفاظ بالكلمة الحالية</em>، لذا اكتب كلمة مرور جديدة فقط إذا أردت تغييرها. تُحفظ الإعدادات التي لا يوجد لها حقل في النموذج كما هي في <code translate="no" v-pre>config.yml</code>.</p>
-<p>يطلب <strong>Delete</strong> التأكيد، ثم يزيل إدخال المزوّد من <code translate="no" v-pre>config.yml</code>. لا يمسّ مجلد <code translate="no" v-pre>nzbs/</code>، فتبقى ملفات NZB في مكانها وتعود مع المزوّد. لا يمكن حذف آخر مزوّد مفعّل ولا تعطيله.</p>
-<p>تُكتب كل التغييرات هنا مباشرة إلى <code translate="no" v-pre>config.yml</code> وتظهر الرسالة:</p>
+<p>يتم التحقق من صحة النموذج كما لو أن التعديل قد طُبّق، لذا تظهر الأخطاء في شكل تنبيه بدلاً من أن تُنتج إعداداً معطلاً. تُرفض إضافة مزوّد <code translate="no" v-pre>nzb</code> <strong>ثانٍ</strong> هنا، ويوجهك الخطأ إلى <strong>Further news servers</strong> (أو <code translate="no" v-pre>nntp.servers</code>)، وهو المكان المخصص لحسابات الأخبار الإضافية.</p>
+<p><strong>لإضافة خادم أخبار آخر</strong>، سواء كان حساباً ثانياً أو حساب كتلة على عمود فقري آخر، انقر <strong>Edit</strong> في صف <code translate="no" v-pre>nzb</code>، ثم <strong>Add news server</strong> ضمن <strong>Further news servers</strong>. لكل خادم <strong>Name</strong> و<strong>NNTP host</strong> و<strong>Port</strong> و<strong>TLS</strong> و<strong>Username</strong> و<strong>Password</strong> و<strong>Connections</strong> و<strong>Priority</strong> و<strong>Backbone</strong> و<strong>Backup only</strong> خاصة به. يزيل <strong>Remove server</strong> خادماً. يكتب <strong>Save</strong> كل هذه الإعدادات إلى <code translate="no" v-pre>nntp.servers</code>.</p>
+<p><strong>لتعديل خادم</strong>، انقر <strong>Edit</strong> في صفه. يحمّل النموذج كل شيء ما عدا كلمات المرور، سواء لحساب الأول أو لكل خادم إضافي. تبقى كلمات المرور فارغة وتعني <em>الإبقاء على الموجودة</em>، فاكتب كلمة مرور جديدة فقط إذا أردت تغييرها. تُحفظ الإعدادات التي لا يوجد لها حقل في النموذج كما هي في <code translate="no" v-pre>config.yml</code>.</p>
+<p>يطلب <strong>Delete</strong> التأكيد، ثم يحذف إدخال المزوّد من <code translate="no" v-pre>config.yml</code>. لا يمس مجلد <code translate="no" v-pre>nzbs/</code> الخاص بك، فملفات NZB تبقى في مكانها وتعود مع المزوّد. لا يمكن حذف آخر مزوّد مفعّل أو تعطيله.</p>
+<p>كل تغيير هنا يُكتب مباشرة إلى <code translate="no" v-pre>config.yml</code> ويظهر:</p>
 <blockquote>
 <p>Provider changes saved to config.yml — restart zurg to apply</p>
 </blockquote>
-<p>تعديلات المزوّدين <strong>لا</strong> تُحمَّل تلقائياً. أعد تشغيل zurg قبل أن تتوقع أي تغيير.</p>
+<p>لا يتم تحميل تعديلات المزوّدين <strong>فورياً</strong>. أعد تشغيل zurg قبل أن تتوقع أي تغيير.</p>
+<hr>
 <h2 id="2-start-zurg-and-confirm-the-accounts">2. تشغيل zurg وتأكيد الحسابات</h2>
 <doc-tabs>
 <doc-tab v-cloak id="linux-و-macos">
@@ -772,10 +775,11 @@ nzbs/indexer_download_48213.nzb</code></pre>
 <p>لا يُعاد تسمية إلا الملف الذي هو الإصدار بوضوح: أكبر عنصر في الأرشيف، وفقط إذا كان حجمه ثلاثة أضعاف حجم العنصر التالي على الأقل، وكانت لاحقته ليست جزءاً من بنية قرص (<code translate="no" v-pre>.vob</code> أو <code translate="no" v-pre>.m2ts</code> أو <code translate="no" v-pre>.mpls</code>)، وكان اسمه لا يدل على شيء. تتبعه الترجمات والعينات التي تشترك في اسمه. أما الأرشيف الذي يحوي عدة ملفات بأحجام متقاربة، كحزمة موسم، فيُترك كما هو، لأن لا واحد منها هو الإصدار. تبقى أسماء الأرشيف الأصلية تعمل كعناوين، فلا يفقد المشغّل الذي بدأ قبل إعادة الفحص الملف.</p>
 <h3 id="replacing-and-removing">الاستبدال والحذف</h3>
 <ul>
-<li><strong>إزالة</strong> ملف NZB من <code translate="no" v-pre>nzbs/</code> تزيل الإصدار من المكتبة، وتحذف القارئ المخزّن مؤقتًا وذاكرة المقالات المخزّنة، وتنسى أي بايتات تم إصلاحها كانت محفوظة فيه.</li>
-<li><strong>حذف إصدار Usenet من لوحة التحكم يحذف ملف <code translate="no" v-pre>.nzb</code> من القرص.</strong> لا يوجد مكان آخر يُحفظ فيه. وهذا يختلف عن حذف تورنت من حساب debrid، حيث يبقى الملف على الخدمة.</li>
-<li><strong>استبدال ملف NZB في مكانه هو الطريقة البطيئة.</strong> الكتابة فوق الملف لا تغيّر المجلد، لذلك لا يلاحظها المراقب المذكور أعلاه؛ ما يلاحظه هو فحص التغييرات الدوري، الذي يقرأ وقت تعديل الملف ويعيد تحليله، وذلك عند أول فحص <code translate="no" v-pre>check_for_changes_every_secs</code> يأتي بعد أكثر من 15 ثانية من آخر قراءة للمجلد (حوالي 30 ثانية بالإعداد الافتراضي). أما إزالة الملف القديم وإضافة الجديد فيلاحظها النظام خلال ثانية أو ثانيتين، وهذا ما يفعله المفهرس أو نقطة نهاية SABnzbd على كل حال.</li>
+<li><strong>إزالة</strong> ملف NZB من <code translate="no" v-pre>nzbs/</code> تزيل الإصدار من المكتبة، وتحذف القارئ المخزَّن مؤقتاً وذاكرة التخزين المؤقت للمقالات الخاصة به، وتنسى أي بايتات مُصلحة كانت محفوظة فيه.</li>
+<li><strong>حذف إصدار Usenet من Dashboard يحذف ملف <code translate="no" v-pre>.nzb</code> من القرص.</strong> لا يوجد مكان آخر يُحفظ فيه. هذا ليس مثل حذف تورنت من حساب debrid، حيث يبقى الملف على الخدمة.</li>
+<li><strong>استبدال NZB في مكانه هو الطريقة البطيئة.</strong> الكتابة فوق ملف لا تغيّر المجلد، لذلك لا تستطيع المراقبة المذكورة أعلاه رصدها. ما يلاحظه هو فحص التغييرات الدوري، الذي يقرأ وقت تعديل الملف ويعيد تحليله، وذلك عند أول فحص <code translate="no" v-pre>check_for_changes_every_secs</code> يأتي بعد أكثر من 15 ثانية من آخر قراءة للمجلد (نحو 30 ثانية بالإعداد الافتراضي). إزالة الملف القديم وإضافة الجديد يُلاحظ خلال ثانية أو ثانيتين، وهذا ما يفعله المُفهرِس أو نقطة SABnzbd على أي حال.</li>
 </ul>
+<hr>
 <h2 id="4-where-releases-land-in-the-mount">4. أين تظهر الإصدارات في الـmount</h2>
 <p>إصدار Usenet هو عنصر عادي في المكتبة، لذا تنطبق عليه فلاتر <code translate="no" v-pre>directories:</code> الموجودة لديك دون أي تغيير:</p>
 <div id="4-where-releases-land-in-the-mount-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -904,61 +908,62 @@ rclone mount zurg: /Volumes/Zurg --config rclone.conf --dir-cache-time 10s --vfs
 </blockquote>
 <hr>
 <h2 id="6-point-plex-at-it">6. وجّه Plex إليه</h2>
+<p>لا شيء هنا خاص بـ Usenet باستثناء القسم الفرعي الأخير، لكن الترتيب مهم.</p>
 <ol>
 <li>
-<p><strong>أعطِ zurg بيانات اعتماد Plex الخاصة بك</strong>، حتى يستطيع أن يطلب من Plex فحص المسارات التي تغيّرت فقط، بدلاً من أن تنتظر فحصاً كاملاً دورياً. أسهل طريقة هي عبر تدفق مصادقة Plex في Dashboard، الذي يكتب القيم مرة أخرى داخل <code translate="no" v-pre>config.yml</code>:</p>
+<p><strong>امنح zurg بيانات اعتماد Plex الخاصة بك</strong>، حتى يتمكن من أن يطلب من Plex فحص المسارات التي تغيرت فقط بدلاً من أن تضطر إلى انتظار فحص كامل دوري. أسهل طريقة هي عبر تدفق تسجيل الدخول إلى Plex في Dashboard، الذي يكتب القيم مرة أخرى في <code translate="no" v-pre>config.yml</code>:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">plex_server_url: &quot;http://localhost:32400&quot;
 plex_token: YOUR_PLEX_TOKEN</code></pre>
 </doc-codeblock></div>
 </li>
 <li>
-<p><strong>أضِف مكتبات تشير إلى مجلدات فرعية داخل نقطة التركيب</strong>، ولا تشر أبداً إلى جذر نقطة التركيب:</p>
+<p><strong>أضف مكتبات تشير إلى مجلدات فرعية من نقطة التثبيت، وليس إلى جذر نقطة التثبيت أبداً:</strong></p>
 <ul>
-<li>Movies → <code translate="no" v-pre>/mnt/zurg/movies</code> (<code translate="no" v-pre>/Volumes/Zurg/movies</code> على macOS، و<code translate="no" v-pre>Z:\movies</code> على Windows)</li>
-<li>TV Shows → <code translate="no" v-pre>/mnt/zurg/shows</code> (<code translate="no" v-pre>/Volumes/Zurg/shows</code> على macOS، و<code translate="no" v-pre>Z:\shows</code> على Windows)</li>
+<li>الأفلام → <code translate="no" v-pre>/mnt/zurg/movies</code> (<code translate="no" v-pre>/Volumes/Zurg/movies</code> على ماك أو إس، و<code translate="no" v-pre>Z:\movies</code> على ويندوز)</li>
+<li>المسلسلات → <code translate="no" v-pre>/mnt/zurg/shows</code> (<code translate="no" v-pre>/Volumes/Zurg/shows</code> على ماك أو إس، و<code translate="no" v-pre>Z:\shows</code> على ويندوز)</li>
 </ul>
-<p>على Windows لا يرى Plex القرص <code translate="no" v-pre>Z:</code> إلا إذا كان يعمل في جلسة تسجيل الدخول نفسها التي يعمل فيها zurg، وهذا ما توفره مهمة تسجيل الدخول في <code translate="no" v-pre>zurg setup</code>: راجع <a href="../../setup/windows/#keeping-it-running-the-session-rules">قواعد الجلسة</a>.</p>
-<p>يظهر الإصدار نفسه في كل مجلد يطابقه الفلتر <em>وأيضاً</em> داخل <code translate="no" v-pre>__all__</code> و<code translate="no" v-pre>__nzb__</code>. إذا وجّهت Plex إلى الجذر، فسيفحص الملف نفسه عدة مرات.</p>
+<p>على ويندوز، لا يرى Plex القرص <code translate="no" v-pre>Z:</code> إلا عندما يعمل في جلسة تسجيل الدخول نفسها التي يعمل فيها zurg، وهذا ما تمنحك إياه مهمة تسجيل الدخول في <code translate="no" v-pre>zurg setup</code>: راجع <a href="../../setup/windows/#keeping-it-running-the-session-rules">قواعد الجلسة</a>.</p>
+<p>يظهر الإصدار نفسه في كل مجلد يطابق فلتره <em>و</em>ضمن <code translate="no" v-pre>__all__</code> و<code translate="no" v-pre>__nzb__</code>. إذا وجهت Plex إلى الجذر، فسيفحص الملف نفسه عدة مرات.</p>
 </li>
 <li>
-<p><strong>اضبط خيارين للمكتبة</strong> ضمن Edit → Advanced في كل مكتبة:</p>
+<p><strong>اضبط خيارين للمكتبة</strong> ضمن Edit → Advanced لكل مكتبة:</p>
 <ul>
-<li><strong>ألغِ تحديد &quot;Empty trash automatically after every scan&quot;.</strong> هذا هو الأهم. إذا انقطع التركيب لحظة أثناء فحص Plex — كإعادة تشغيل zurg أو إعادة تركيب rclone — فسيستنتج Plex أن كل الملفات حُذفت. مع تفعيل الإفراغ التلقائي تُحذف الملفات نهائياً وفوراً؛ وإذا كان مُلغى فستبقى في سلة المهملات وتعود عندما يعود التركيب. وقد كلّف هذا مكتبة من 30,000 عنصر من قبل.</li>
-<li><strong>ألغِ تحديد &quot;Generate video preview thumbnails&quot;.</strong> كل صورة مصغّرة تتطلب البحث عبر الملف كاملاً؛ وعلى Usenet يعني ذلك قراءة الإصدار كاملاً عبر حصة اتصالك.</li>
+<li><strong>ألغِ تحديد &quot;Empty trash automatically after every scan&quot;.</strong> هذا هو الخيار الأهم. إذا انقطعت نقطة التثبيت للحظة أثناء فحص Plex — كإعادة تشغيل zurg أو إعادة تركيب rclone — فسيستنتج Plex أن كل الملفات قد حُذفت. مع تفعيل الإفراغ التلقائي تُحذف الملفات نهائياً وفوراً، أما مع تعطيله فتبقى في سلة المهملات وتعود عندما تعود نقطة التثبيت. وقد تسبب هذا من قبل في خسارة مكتبة تضم 30,000 عنصر.</li>
+<li><strong>ألغِ تحديد &quot;Generate video preview thumbnails&quot;.</strong> كل صورة مصغرة تتطلب التنقل عبر الملف بأكمله؛ وعلى Usenet يعني ذلك قراءة كاملة للإصدار عبر حصة اتصالك.</li>
 </ul>
 </li>
 <li>
-<p><strong>لا تُعِد تشغيل zurg أبداً أثناء فحص Plex.</strong> تحقّق قبل أن تفعل:</p>
+<p><strong>لا تعيد تشغيل zurg أبداً أثناء فحص Plex.</strong> تحقق قبل ذلك:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d &quot;\&quot;'&quot;)
 curl -s &quot;http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN&quot; | grep -o 'size=&quot;[0-9]*&quot;'
 curl -s &quot;http://localhost:32400/library/sections?X-Plex-Token=$TOKEN&quot; | grep -o 'refreshing=&quot;1&quot;' | wc -l</code></pre>
 </doc-codeblock></div>
-<p>على Windows، في PowerShell من مجلد zurg:</p>
+<p>على ويندوز، في PowerShell من مجلد zurg:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">$TOKEN = ((Select-String -Path config.yml -Pattern '^plex_token:').Line -split '\s+')[1].Trim('&quot;', &quot;'&quot;)
 (Invoke-RestMethod &quot;http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN&quot;).MediaContainer.size
 @((Invoke-RestMethod &quot;http://localhost:32400/library/sections?X-Plex-Token=$TOKEN&quot;).MediaContainer.Directory | Where-Object refreshing -eq 1).Count</code></pre>
 </doc-codeblock></div>
-<p>الجلسات عند <code translate="no" v-pre>size=&quot;0&quot;</code> (و<code translate="no" v-pre>0</code> على Windows) وعدّاد يتحدث بقيمة <code translate="no" v-pre>0</code> يعني أن الوضع آمن. إذا لم يُطبع سطر الجلسات أي شيء على الإطلاق، فهذا يعني أن Plex رفض الرمز أو لم يردّ، والرقم <code translate="no" v-pre>0</code> الذي يليه لا معنى له: تحقّق من <code translate="no" v-pre>plex_token</code> قبل إعادة التشغيل. (يعرض PowerShell الرفض كخطأ <code translate="no" v-pre>401</code> بدلاً من ذلك.) (استخدم <code translate="no" v-pre>grep -o … | wc -l</code> وليس <code translate="no" v-pre>grep -c</code>: فـ grep يُنهي بحالة غير صفرية عندما لا يجد شيئاً، وهي الحالة <em>الجيدة</em> هنا، وسيُوقف سلسلة <code translate="no" v-pre>&amp;&amp;</code> قبل إعادة التشغيل التي كانت تحرسها.)</p>
+<p>تعني الجلسات عند <code translate="no" v-pre>size=&quot;0&quot;</code> (<code translate="no" v-pre>0</code> على ويندوز) وعدد متجدد يساوي <code translate="no" v-pre>0</code> أن الأمر آمن. إذا لم يُطبع سطر الجلسات أي شيء على الإطلاق، فهذا يعني أن Plex رفض الرمز أو لم يستجب، والقيمة <code translate="no" v-pre>0</code> التي تحته لا تعني شيئاً: تحقق من <code translate="no" v-pre>plex_token</code> قبل إعادة التشغيل. (يعرض PowerShell الرفض بدلاً من ذلك كخطأ <code translate="no" v-pre>401</code>.) (استخدم <code translate="no" v-pre>grep -o … | wc -l</code> وليس <code translate="no" v-pre>grep -c</code>: لأن grep يعيد حالة خروج غير صفرية عندما لا يجد شيئاً، وهذه هي الحالة <em>الجيدة</em>، وسيُوقف سلسلة <code translate="no" v-pre>&amp;&amp;</code> قبل إعادة التشغيل التي كانت تحرسها.)</p>
 </li>
 <li>
-<p><strong>الفحص الجزئي.</strong> يتلقى <code translate="no" v-pre>on_library_update</code> كل مسار تغيّر؛ و<code translate="no" v-pre>plex_update.sh</code> في جذر المستودع هو السكربت المرجعي:</p>
+<p><strong>عمليات الفحص الجزئي.</strong> يُمرَّر <code translate="no" v-pre>on_library_update</code> كل مسار تغيّر؛ و<code translate="no" v-pre>plex_update.sh</code> في جذر المستودع هو السكربت المرجعي:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">on_library_update: sh plex_update.sh &quot;$@&quot;</code></pre>
 </doc-codeblock></div>
-<p>يحتاج السكربت إلى <code translate="no" v-pre>curl</code> و<code translate="no" v-pre>xmllint</code> و<code translate="no" v-pre>python3</code>، وهي موجودة في صورة Docker، وأن يكون السطر <code translate="no" v-pre>zurg_mount</code> مضبوطاً على مسار نقطة التركيب لديك. على Windows يعمل الخطاف في PowerShell بدلاً من <code translate="no" v-pre>sh</code>، لذلك لا يعمل هذا السكربت هناك. يصل كل مسار متغيّر كعنصر واحد في <code translate="no" v-pre>$args</code>، نسبياً إلى نقطة التركيب ومع شرطات مائلة للأمام (<code translate="no" v-pre>movies/Big Buck Bunny</code>)؛ مرّرها إلى سكربت PowerShell باستخدام <code translate="no" v-pre>@args</code>:</p>
+<p>يحتاج السكربت إلى <code translate="no" v-pre>curl</code> و<code translate="no" v-pre>xmllint</code> و<code translate="no" v-pre>python3</code>، وهي متوفرة في صورة Docker، وإلى ضبط سطر <code translate="no" v-pre>zurg_mount</code> على مسار نقطة التثبيت لديك. على ويندوز يعمل الخطاف في PowerShell بدلاً من <code translate="no" v-pre>sh</code>، لذلك لا يعمل هذا السكربت هناك. يصل كل مسار متغير كعنصر واحد من <code translate="no" v-pre>$args</code>، نسبي إلى نقطة التثبيت ومكتوب بالشرطات المائلة للأمام (<code translate="no" v-pre>movies/Big Buck Bunny</code>)؛ مرره إلى سكربت PowerShell باستخدام <code translate="no" v-pre>@args</code>:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">on_library_update: '&amp; C:\zurg\my_update.ps1 @args'</code></pre>
 </doc-codeblock></div>
-<p>يطلب zurg بالفعل من Plex فحص المسارات المتغيّرة بمجرد اكتمال الخطوة 1 وضبط <code translate="no" v-pre>mount_path</code>، لذلك لا يحتاج الأمر إلى خطاف إلا لأي شيء آخر.</p>
+<p>يطلب zurg بالفعل من Plex فحص المسارات المتغيرة بمجرد إكمال الخطوة 1 وضبط <code translate="no" v-pre>mount_path</code>، لذا لا يحتاج الأمر إلى خطاف إلا لأي شيء آخر.</p>
 </li>
 </ol>
-<p><strong>ما الذي لن يحصل عليه Plex من محتوى Usenet:</strong> لا شيء حتى يحلّله zurg (راجع القسم 4)، لذلك قد يُجري Plex تحليله الخاص عند أول تشغيل، كما يفعل مع أي ملف محلي. تستقر أحجام الملفات بعد وقت قصير من فحص الإصدار: قد تعرض أول قائمة تقديراً تقريبياً مبنياً على عدد المقالات، ثم يصل الطول الدقيق بعد ذلك — من فهرس الاسترداد إن وُجد، وإلا فمن مقالة واحدة لكل ملف. بالنسبة إلى أرشيف كبير متعدد الأجزاء يذكر فهرس الاسترداد فيه كل الأطوال الدقيقة بالفعل، يمكن لجزء واحد تم التحقق منه أن يحدد خطوة المقالات المشتركة؛ ويتحقق كل جزء شقيق من هذا الاستنتاج مقابل ترويسته الخاصة قبل أن يقدّم أول بايت له. وبمجرد وصول الطول، تُبلَّغ المكتبة بأن الإصدار تغيّر، فيرى كل من التركيب وPlex الطول الحقيقي. يُحدّد zurg حجم ما يصل إلى ثمانية إصدارات في كل مرة (ولا يتجاوز أبداً عدد اتصالات الحساب) على حساب يملك اثني عشر اتصالاً أو أقل، وعدداً أكبر على حساب أكبر (اثنا عشر عند 16 اتصالاً، وستة عشر ابتداءً من 20)، وعندما يتحقق الاستحواذ من إصدار لدى خوادم الأخبار، فإن هذا الفحص ينتظر في الطابور جنباً إلى جنب مع هذا التحديد للحجم والقراءة المسبقة، ولا يأخذ أبداً الاتصال المحفوظ لقراءة ينتظرها مشغّل.</p>
-<p>(رُفضت ترجمة سابقة: مقاطع الشيفرة لم تتطابق. حافظ على البنية تماماً كما هي.)</p>
+<p><strong>ما لن يحصل عليه Plex من محتوى Usenet:</strong> لا شيء حتى يحلله zurg (راجع القسم 4)، لذا قد يُجري Plex تحليله الخاص عند التشغيل الأول تماماً كما يفعل مع أي ملف محلي. تستقر أحجام الملفات بعد وقت قصير من فحص الإصدار: قد تُظهر القائمة الأولى تقديراً رخيصاً مبنياً على عدد المقالات، ثم يصل الطول الدقيق بعد ذلك — من فهرس الاسترداد حيث يوجد، وإلا فمن مقالة واحدة لكل ملف. بالنسبة إلى أرشيف كبير متعدد الأجزاء يذكر فهرس الاسترداد فيه بالفعل كل الأطوال الدقيقة، يمكن لجزء واحد تم التحقق منه أن يحدد الخطوة المشتركة للمقالات؛ ويتحقق كل جزء شقيق من هذا الاستنتاج مقابل ترويسته الخاصة قبل أن يقدم أول بايت له. وبمجرد وصول أي طول، تُبلَّغ المكتبة بأن الإصدار قد تغيّر، فيرى كل من نقطة التثبيت وPlex الطول الحقيقي. يحدد zurg أحجام ما يصل إلى ثمانية إصدارات في المرة الواحدة (وليس أكثر من عدد اتصالات الحساب أبداً) على حساب بإثني عشر اتصالاً أو أقل، والمزيد على حساب أكبر (اثنا عشر عند 16 اتصالاً، وستة عشر من 20 فصاعداً)، وعندما يتحقق الاكتساب من إصدار لدى خوادم الأخبار، فإن هذا الفحص يصطف بجانب هذا التحديد للحجم والقراءة المسبقة ولا يأخذ أبداً الاتصال المحجوز لقراءة يكون المشغل بانتظارها.</p>
 <h3 id="jellyfin--emby--infuse">Jellyfin / Emby / Infuse</h3>
-<p>Jellyfin وEmby تأخذان <code translate="no" v-pre>jellyfin_server_url</code> و<code translate="no" v-pre>jellyfin_token</code> و<code translate="no" v-pre>emby_server_url</code> و<code translate="no" v-pre>emby_token</code>، وتحصلان على إشعارات الفحص نفسها؛ شاهد <a href="../jellyfin/">jellyfin.md</a>. ويمكن لـ Infuse أن يتصل مباشرة بالعنوان <code translate="no" v-pre>http://&lt;host&gt;:9999/dav/</code> ويتجاوز rclone تماماً.</p>
+<p>Jellyfin وEmby يقبلان <code translate="no" v-pre>jellyfin_server_url</code> / <code translate="no" v-pre>jellyfin_token</code> و<code translate="no" v-pre>emby_server_url</code> / <code translate="no" v-pre>emby_token</code> ويتلقيان إشعارات المسح نفسها؛ راجع <a href="../jellyfin/">jellyfin.md</a>. يمكن لتطبيق Infuse أن يتصل مباشرةً بالعنوان <code translate="no" v-pre>http://&lt;host&gt;:9999/dav/</code> فيستغني عن rclone تمامًا.</p>
+<hr>
 <h2 id="7-when-an-article-is-missing">7. عند غياب مقالة</h2>
 <p>هذه هي المشكلة التي تعاني منها Usenet ولا تعاني منها خدمات debrid. تنتهي صلاحية المقالات في مدة الاحتفاظ لدى مزوّد الخدمة أو تُحذف، وقد يظهر الإصدار في القائمة بشكل سليم تمامًا بينما تكون بعض مقالاته مفقودة.</p>
 <p>هذا هو ردّ zurg، مرتّبًا حسب الأفضلية:</p>
@@ -1016,17 +1021,22 @@ PAR2 repair of Some.Release rebuilt 5 slice(s) in 55s on the avx2 kernel, keepin
 </table>
 </div>
 </retype-table>
-<p>تم القياس على حساب أخبار حقيقي بحد اتصالات كبير. حد الاتصالات المسموح به هو ما يحدد السقف الأول لسرعة التدفق الواحد. يُبقي zurg هذا الحد ممتلئًا، إذ يحسب مقدار القراءة المسبقة بعدد المقالات وبعدد البايتات معًا. لذلك تحصل مقالات الأرشيف الصغيرة على 64 MiB على الأقل من المدى، بينما تحتفظ المشاركات التي تتجاوز بضعة ميغابايتات بالنافذة نفسها من الاتصالات وخط الأنابيب التي كانت لديها من قبل. وعليه:</p>
+<p>قيس ذلك على حساب أخبار حيّ بسقف اتصالات كبير:</p>
+<p>سقف الاتصالات يحدد أول حد أعلى لمعدل التدفق الفردي. يُبقي zurg هذا السقف ممتلئاً بتحديد حجم القراءة المسبقة (read-ahead) بالمقالات والبايتات معاً: مؤخرات الأرشيف ذات المقالات الصغيرة تحصل على 64 MiB على الأقل من المدى، أما المنشورات متعددة الميغابايت فتحتفظ بنافذة الاتصالات وخط المعالجة التي كانت لها من قبل. لذلك:</p>
 <ul>
-<li><strong>اضبط <code translate="no" v-pre>connections</code> على الرقم الفعلي في خطتك.</strong> هذا هو مفتاح الضبط الأساسي. ثمانية اتصالات لن تكفي لتدفق ملف remux.</li>
-<li><strong>حسابان أساسيان يتراكمان.</strong> تُدار القراءات بالحد المجمّع للحسابات غير <code translate="no" v-pre>backup</code> التي تشترك في أقل قيمة <code translate="no" v-pre>priority</code> نشطة، لذلك إذا أضفت مزودًا ثانيًا غير محدود بالأولوية نفسها فإنه يرفع السقف أيضًا، ويغطي في الوقت نفسه الفجوات في الاحتفاظ بالمحتوى لدى الأول. أما حساب <code translate="no" v-pre>backup</code> فلا يُحسب ضمن هذا الحد.</li>
-<li><strong><code translate="no" v-pre>warm_connections</code> (4 افتراضيًا) يشتري زمن استجابة وليس إنتاجية.</strong> فهو يُبقي هذا العدد من الاتصالات مفتوحة وخاملة ومصادَقًا عليها، فلا تقضي أول قراءة بعد البدء أو بعد فترة هدوء نحو 0.8 ثانية في الاتصال قبل أن تصل أول بايت: 1.5 ثانية حتى أول بايت من بداية باردة مقابل 0.15 ثانية من بداية دافئة. وبمجرد أن يعمل التدفق لا يغيّر شيئًا.</li>
-<li><strong>عمليات الاتصال التي تحدث تلتزم بخادم واحد، فتُستأنف جلسات TLS الخاصة بها.</strong> تكلّف عملية الاتصال نحو 0.8 ثانية، وقد قيست على خادم أخبار حقيقي بتاريخ 2026-08-29: 106 ms لـ TCP، و213 ms لمصافحة TLS، و256 ms للترحيب، و218 ms لتبادلَي <code translate="no" v-pre>AUTHINFO</code>. اسم مزوّد الخدمة يمثل تدويرًا بين عناوين عدة (هذا الاسم يُحل إلى 11 عنوانًا)، وتذكرة جلسة TLS صالحة فقط على الجهاز الذي أصدرها. لذلك أدت إعادة الاتصال بالعنوان الذي أعاده المحلل أولًا إلى استئناف <strong>0 من 3</strong> جلسات، بينما أدت إعادة الاتصال بالعنوان نفسه إلى استئناف <strong>3 من 3</strong>. يعيد كل حساب الآن الاتصال بالعنوان الذي جاء منه آخر اتصال له، مما يوفّر <strong>110–140 ms في كل إعادة اتصال</strong> هناك، إذ تستغرق المصافحة المستأنفة 109–141 ms مقابل 225–261 ms للمصافحة الكاملة. أما الخادم ذو زمن الذهاب والإياب البالغ نحو 18 ms فسيوفّر أقل من ذلك. يُلغى الارتباط ويُعاد حل الاسم فور توقف ذلك العنوان عن الرد، فلا يبقى شيء معلّقًا بجهاز سحبه مزوّد الخدمة من الخدمة. أما الرفض الذي يصل إلى NNTP، مثل بلوغ الحساب حد الاتصالات أو رفض كلمة المرور، فيُبقي الارتباط، لأنه جواب الحساب نفسه وليس جواب الخادم الخلفي. وتسجل كل عملية اتصال مراحلها على مستوى debug، بما في ذلك <code translate="no" v-pre>resumed=</code>.</li>
-<li><code translate="no" v-pre>cache_size_mb</code> (512 افتراضيًا) مشترك بين كل الملفات التي تُقرأ. ارفعه إذا كنت تشغّل عدة تدفقات متزامنة، فهو لا يجعل تدفقًا واحدًا أسرع. يجوز للقراءات الاستباقية أن تحجز أكثر من نصفه بقليل بحد أقصى لقارئين اثنين، تاركةً النصف الآخر للمقالات التي استُهلكت للتو أو التي على وشك الاستهلاك.</li>
-<li>لم يعد كون الإصدار مضغوطًا بصيغة RAR أو منشورًا كملفات عادية أمرًا مهمًا كثيرًا من ناحية الإنتاجية.</li>
+<li><strong>اضبط <code translate="no" v-pre>connections</code> على العدد الفعلي لخطتك.</strong> هذا هو مفتاح الضبط. ثمانية اتصالات لن تكفي لتدفق remux.</li>
+<li><strong>حسابان أساسيان يتراكمان.</strong> تُدار القراءات بالسقف المجمّع للحسابات غير <code translate="no" v-pre>backup</code> التي تشترك في أدنى <code translate="no" v-pre>priority</code> نشط، لذا فإن مزوداً ثانياً غير محدود بالأولوية نفسها يرفع السقف، ويغطي في الوقت ذاته فجوات الاحتفاظ لدى الأول. حساب <code translate="no" v-pre>backup</code> لا يُحتسب ضمن ذلك.</li>
+<li><strong><code translate="no" v-pre>warm_connections</code> (4 افتراضياً) يشتري زمن استجابة لا إنتاجية.</strong> يُبقي هذا العدد من الاتصالات مفتوحة وخاملة ومصادَقاً عليها، فلا تقضي أول قراءة بعد البدء أو بعد فترة هدوء ~0.8s في الاتصال قبل أن يصل أول بايت: 1.5s حتى أول بايت من بدء بارد مقابل 0.15s من بدء دافئ. وما إن يعمل التدفق فلا يغيّر شيئاً.</li>
+<li><strong>تتجه عمليات الاتصال التي تحدث إلى خادم خلفي واحد، فتستأنف جلسات TLS الخاصة بها.</strong> يكلّف الاتصال الواحد نحو 0.8s — قيس على خادم أخبار حيّ بتاريخ 2026-08-29: 106ms لـ TCP، و213ms لمصافحة TLS، و256ms للترحيب، و218ms لتبادل <code translate="no" v-pre>AUTHINFO</code> الاثنين. اسم مزود الخدمة يمثل تدويراً (هذا الاسم يُحل إلى 11 عنواناً)، وتذكرة جلسة TLS لا تصلح إلا للجهاز الذي أصدرها، لذا فإن إعادة الاتصال بالعنوان الذي أعاده المحلل أولاً استأنفت <strong>0 من 3</strong> جلسات، بينما إعادة الاتصال بالعنوان نفسه استأنفت <strong>3 من 3</strong>. يعيد كل حساب الآن الاتصال بالعنوان الذي جاء منه آخر اتصال له، وهذا يوفر <strong>110–140ms من كل إعادة اتصال</strong> هناك — مصافحة مستأنفة تستغرق 109–141ms مقابل 225–261ms للمصافحة الكاملة. الخادم ذو زمن الذهاب والإياب نحو 18ms يوفر أقل من ذلك. يُسقط التثبيت ويُعاد حل الاسم فور توقف هذا العنوان عن الاستجابة، فلا يبقى شيء معلقاً بجهاز سحبه مزود الخدمة؛ أما الرفض الذي يصل إلى NNTP — الحساب عند سقف اتصالاته، أو كلمة مرور مرفوضة — فيُبقي التثبيت، لأنه جواب الحساب لا جواب الخادم الخلفي. تُسجَّل مراحل كل اتصال على مستوى debug، بما فيها <code translate="no" v-pre>resumed=</code>.</li>
+<li><code translate="no" v-pre>cache_size_mb</code> (الافتراضي 512) مشترك بين كل ملف يُقرأ. ارفعه إذا كنت تشغّل عدة تدفقات متزامنة؛ فهو لا يجعل تدفقاً واحداً أسرع. يجوز للقراءات الاستباقية أن تحجز نصفه على الأكثر ولحد أقصى قارئين، تاركة النصف الآخر للمقالات التي استُهلكت بالفعل أو التي على وشك الاستهلاك.</li>
+<li>لم يعد مهماً كثيراً للإنتاجية ما إذا كان الإصدار مضغوطاً بصيغة RAR أم منشوراً كملفات عادية.</li>
 </ul>
-<p><strong>مقالة بطيئة واحدة لم تعد توقف التدفق.</strong> قد تنخفض القراءة التسلسلية التي يبلغ متوسطها نحو 90 MB/s إلى 1–5 MB/s لمدة ثانية تقريبًا في كل مرة، والسبب دائمًا واحد: مقالة تتوقف عن الوصول بينما تنهي الاتصالات الأخرى مقالاتها وتصبح خاملة. عندما تظل قراءة عالقة عند مقالة واحدة لمدة أطول مما تعلّم ذلك القارئ توقعه، يطلب zurg المقالة نفسها من <strong>اتصال ثانٍ</strong> ويقدّم الرد الذي يصل أولًا. قد تعطّل دفعة مُنبّة متوقفة عدة مقالات متتالية في موضع التشغيل على المقبس الميت نفسه، لذلك يجوز أن تُطلب معًا حتى خمس مقالات مختلفة من قارئ واحد، أو مقالة أو اثنتان في منشور تقل مقالاته عن 1 MiB. ولا تُطلب مقالة مرتين أبدًا. ويبقى الحساب مدفوع الثمن لما لا يزيد عن 20 طلبًا ثانيًا في الدقيقة. ويظل الموعد النهائي ضعف انتظار القارئ الأخير نفسه، بحد أدنى 250 ms (125 ms للمنشورات التي تقل مقالاتها عن 1 MiB) وحد أقصى 2 s، ولا يُطلب ثانيةً إلا القراءة التي ينتظرها العميل فعلًا. أما القراءة المسبقة وجلب المجلد التالي والإصلاح فلا تُطلب ثانيةً. ولا تُطلب ثانيةً أيضًا مقالة رفضتها الخوادم للتو، لأنها تنتظر بالفعل تأكيد رفضها بعد ثانية، والطلب ضمن تلك النافذة لا يثبت شيئًا. يكتب كل طلب ثانٍ سطرًا واحدًا على مستوى debug يوضح المدة التي توقفت فيها القراءة، ويوضح السطر الذي يليه إن كان الطلب الثاني قد فاز.</p>
-<p>بالنسبة إلى النطاقات المعلنة، تدخل مقالة موضع التشغيل إلى جدولة الأولويات قبل أن تُعرض البايتات اللاحقة. ثم توزَّع الاتصالات المُنبّة جولات متتالية من المقالات بدلًا من قطع متصلة، فتنتشر أولى المقالات المفيدة على الحد المسموح به. وأي طلب بحجم 64 MiB أو أكثر يُعامَل كتشغيل ويحصل على كامل حدود النطاق، أما البحث الصغير فيبقى مجرد اختبار ولا يفتح إلا منحدرًا ضيقًا.</p>
+<p><strong>مقال بطيء واحد لم يعد يوقف التدفق.</strong> تنخفض القراءة المتسلسلة التي يبلغ متوسطها نحو 90 MB/s إلى 1–5 MB/s لمدة ثانية تقريباً في كل مرة، وكل تلك الانخفاضات سببها واحد: مقال يتوقف عن الوصول بينما تنهي الاتصالات الأخرى مقالاتها وتخمل. عندما تظل القراءة عالقة على مقال واحد لفترة أطول مما تعوّد ذلك القارئ توقعه، يطلب zurg <strong>اتصالاً ثانياً</strong> للمقال نفسه ويقدم الجواب الذي يصل أولاً. قد تحجب دفعة الـ pipelining المتوقفة عدة مقالات متتالية عند رأس التشغيل على المقبس الميت نفسه، لذا يجوز تغطية خمسة مقالات مختلفة كحد أقصى من قارئ واحد معاً، أو مقال أو اثنين في منشور تقل مقالاته عن 1 MiB؛ ولا يُطلب أي مقال مرتين أبداً. ولا يدفع الحساب إلا ثمن 20 طلباً ثانياً في الدقيقة كحد أقصى. يبقى الموعد النهائي ضعف انتظار القارئ الأخير نفسه، بحد أدنى 250 ms (125 ms للمنشورات التي تقل مقالاتها عن 1 MiB) وحد أقصى 2 s، ولا تُغطّى بهذا الطلب الثاني إلا القراءة التي ينتظرها العميل فعلاً؛ أما القراءة الاستباقية، وجلب المجلد التالي، والإصلاح فلا تُغطّى. ولا يُغطّى كذلك مقال رفضته الخوادم للتو <em>رفضاً</em>، لأنه ينتظر تأكيده الخاص بعد ثانية واحدة، والطلب ضمن تلك النافذة لا يثبت شيئاً. يكتب كل طلب ثانٍ سطراً واحداً على مستوى debug يبيّن كم من الوقت تعطلت القراءة، ويوضح السطر الذي يليه ما إذا كان الطلب الثاني هو الذي فاز.</p>
+<p>بالنسبة للنطاقات المعلنة، يدخل مقال رأس التشغيل إلى جدولة الأولويات قبل أن تُعرض البايتات اللاحقة.
+تُوزَّع الاتصالات المعالَجة بالتتابع جولات متتالية من المقالات بدلاً من مقاطع متجاورة،
+فتنتشر أولى المقالات المفيدة على السقف المتاح.
+أما الطلب الذي يبلغ 64 MiB فأكثر فيُعامَل على أنه تشغيل فيحصل على حد النطاق الكامل،
+بينما يبقى البحث الصغير عن موضع محدد مجرد استكشاف ولا يفتح إلا منحدراً ضيقاً.</p>
 <h3 id="crossing-a-volume-boundary">عبور حدود الحجم</h3>
 <p>تُعرض الملفات داخل مجموعة RAR جزءاً تلو الآخر، وكل جزء يُقرأ كقراءة منفصلة من حساب الأخبار. يفتح zurg الجزء التالي والجزء الحالي ما زال يُشغَّل، ويقرأ أول أربعة ميغابايت منه، فلا يبدأ الانتقال من الصفر. لكن مع الإصدارات المنشورة بأجزاء صغيرة لا تكفي هذه البداية وحدها: أربعة ميغابايت تعادل نحو عشرة مقالات من إصدار منشور بأجزاء بحجم ~395 KB، والأجزاء بحجم ~26 MB تضع حدّاً كل 1.7 ثانية من التشغيل. لذلك كان البث يفرغ البداية المُسخَّنة من الذاكرة في ربع ثانية، ثم ينتظر رحلة ذهاب وإياب كاملة لكل ما يليها. وفي قياس أُجري على Hetzner CCX23 عبر عشرة اتصالات بتاريخ 8 سبتمبر 2026، كان هذا الإصدار يُبث بسرعة <strong>14–16 MB/s</strong>، بينما وصل ملف عادي على الحساب نفسه إلى <strong>86–99 MB/s</strong>، وتذبذب معدل الثانية الواحدة بين 1 و29 MB/s، بينما بقيت من أصل 60 فتحة قراءة مسبقة في الحساب بين 46 و55 فتحة دون استخدام.</p>
 <p>يسخّن zurg الآن الجزء التالي بعمق نافذة قراءة مسبقة كاملة، حين يقترب البث من الحد على بُعد 32 MiB. كما يحتفظ الجزء الذي دخله البث للتو بالنافذة التي اكتسبها، بدل أن يبدأ من جديد بمقالتين فقط. أما الجزء الذي لن يصل إليه مؤشر التشغيل خلال عدة ثوانٍ فيبقى يُسخَّن حتى بدايته فقط، وهذا ما يمنع فحص المكتبة (قارئ لكل عنصر، ومقاطع بضعة ميغابايتات من كل عنصر) من سحب نافذة من كل جزء تالٍ لن يُقرأ أبداً. لا يحتاج هذا إلى أي إعداد، ولا يغيّر سقف الذاكرة بأي شكل: فالحساب يحمل نافذتي قراءة مسبقة في وقت واحد، الجزء الذي يُشغَّل والجزء الذي يُسخَّن، ضمن <code translate="no" v-pre>cache_size_mb</code>.</p>

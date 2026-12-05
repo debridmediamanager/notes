@@ -11,8 +11,6 @@ Nada de esto es especulación sobre SAB en sí: cada afirmación describe lo que
 
 ---
 
-(Una traducción anterior fue rechazada: los fragmentos de código no coincidían. Mantén la estructura exactamente.)
-
 ## 0. Reglas a nivel de transporte (estas muerden primero) {#0-transport-level-rules-these-bite-first}
 
 ### 0.1 Forma de la URL {#01-url-shape}
@@ -375,9 +373,11 @@ Igualdad de cadenas ordinal. Un elemento en la categoría `*` solo se acepta cua
 ### 1.11 Modos que existen en el proxy pero nunca se llaman {#111-modes-that-exist-in-the-proxy-but-are-never-called}
 
 - `mode=retry&value={id}` (`SabnzbdProxy.cs:148-160`, response `{status, nzo_id}` →
-  `Responses/SabnzbdRetryResponse.cs`). `ISabnzbdProxy.RetryDownload` no tiene **ningún caller** en ninguno de los dos repos.
-- `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, o sea `mode=get_cats`) está **completamente sin referencias** en ambos repos.
+  `Responses/SabnzbdRetryResponse.cs`). `ISabnzbdProxy.RetryDownload` no tiene **ningún llamador** en ninguno de los dos repositorios.
+- `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, es decir, `mode=get_cats`) está **completamente sin referencias** en ambos repositorios.
 - `Sabnzbd.ValidatePath` (`Sabnzbd.cs:576-592`) es privado y nunca se llama (código muerto).
+
+---
 
 ## 2. `SabnzbdDownloadStatus` y `SabnzbdPriority`: miembros exactos, manejo de valores desconocidos o nulos {#2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling}
 
@@ -1070,11 +1070,9 @@ Cortocircuito en `:51-54`: si `EnableCompletedDownloadHandling` está desactivad
 
 Para cada `folder` en `client.GetStatus().OutputRootFolders`:
 
-1. **`!folder.IsValid`** (`:68`): `OsPath.IsValid` = `_path.IsPathValid(PathValidationType.CurrentOs)`
-   (`OsPath.cs:228`). En sistemas que no son Windows, esto se reduce a `path.StartsWith("/")` más un
-   recorrido con `Path.GetInvalidPathChars()` (`PathExtensions.cs:143-182`, `:403-411`). Errores, en orden:
-   - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage` (clave en Radarr:
-     `RemotePathMappingCheckWrongOSPath`), ancla `#bad-remote-path-mapping`
+1. **`!folder.IsValid`** (`:68`) — `OsPath.IsValid` = `_path.IsPathValid(PathValidationType.CurrentOs)`
+   (`OsPath.cs:228`). En sistemas que no son Windows, esto se reduce a `path.StartsWith("/")` más un análisis con `Path.GetInvalidPathChars()` (`PathExtensions.cs:143-182`, `:403-411`). Errores, en orden:
+   - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage` (clave de Radarr: `RemotePathMappingCheckWrongOSPath`), ancla `#bad-remote-path-mapping`
    - `_osInfo.IsDocker` → …`BadDockerPath`, ancla `#docker-bad-remote-path-mapping`
    - en cualquier otro caso → …`LocalWrongOSPath`, ancla `#bad-download-client-settings`
 2. **`!_diskProvider.FolderExists(folder.FullPath)`** (`:115`):
@@ -1082,19 +1080,14 @@ Para cada `folder` en `client.GetStatus().OutputRootFolders`:
    - `!status.IsLocalhost` → …`LocalFolderMissing`, `#bad-remote-path-mapping`
    - en cualquier otro caso → …`GenericPermissions`, `#permissions-error`
 
-**Para un cliente local (`IsLocalhost` en true, sin Docker) esto se reduce a exactamente dos requisitos:**
-la ruta de la carpeta raíz de salida que reporta el cliente debe ser una ruta absoluta *para el sistema operativo en el que corre Sonarr/Radarr*, y
-debe **existir en el host de Sonarr/Radarr** como directorio. `/mnt/zurg/__magic__/__all__` tiene que ser visible para
-el proceso de los *arr, no solo para el emulador. **Aquí no hay ninguna comprobación de escritura.**
+**Para un cliente local (`IsLocalhost` true, sin Docker), esto se reduce exactamente a dos requisitos:**
+la carpeta raíz de salida reportada debe ser una ruta absoluta *para el sistema operativo donde corre Sonarr/Radarr*, y debe **existir en el host de Sonarr/Radarr** como directorio. `/mnt/zurg/__magic__/__all__` tiene que ser visible para el proceso de *arr, no solo para el emulador. **Aquí no hay ninguna comprobación de escritura.**
 
-El overload dirigido por eventos (`:178-368`) se dispara con `EpisodeImportFailedEvent` (en Radarr:
-`MovieImportFailedEvent`) y, lo más importante, vuelve a llamar a `client.GetItems()` para buscar el `OutputPath`
-de la descarga fallida (`:232`).
+El overload dirigido por eventos (`:178-368`) se dispara con `EpisodeImportFailedEvent` (Radarr: `MovieImportFailedEvent`) y, lo más destacable, vuelve a llamar a `client.GetItems()` para buscar el `OutputPath` de la descarga fallida (`:232`).
 
-Ninguna comprobación de salud exige que la carpeta de salida sea *escribible*. `FolderWritable`
-(`DiskProviderBase.cs:126-143` en Sonarr / `:127-144` en Radarr), que escribe y borra `sonarr_write_test.txt` / `radarr_write_test.txt`, se usa en
-`RootFolderService.Add` (Sonarr `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`) y en
-`DownloadClientBase.TestFolder` (`:167-187`), y **`TestFolder` nunca lo llama el cliente SAB**.
+Ninguna comprobación de estado exige que la carpeta de salida sea *escribible*. `FolderWritable` (`DiskProviderBase.cs:126-143` Sonarr / `:127-144` Radarr), que escribe y borra `sonarr_write_test.txt` / `radarr_write_test.txt`, lo usan `RootFolderService.Add` (Sonarr `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`) y `DownloadClientBase.TestFolder` (`:167-187`), y **`TestFolder` nunca lo llama el cliente SAB.**
+
+---
 
 ## 7. Sonarr vs Radarr — el diff completo {#7-sonarr-vs-radarr--the-complete-diff}
 
@@ -1441,9 +1434,9 @@ Usa `"API Key Required"` cuando no se haya proporcionado ninguna clave (`Sabnzbd
 
 ## Configurar una ventana de finalización más grande {#configuring-a-larger-completion-window}
 
-Ambos clientes usan por defecto `DownloadClientHistoryLimit` con un valor de 60. zurg replica esa ventana cuando guarda en `queue` las descargas completadas que sobran. Si solo subes el límite del cliente, algunos trabajos aparecerían tanto en queue como en historial, y en ese caso queue gana.
+Ambos clientes usan 60 como valor predeterminado de `DownloadClientHistoryLimit`. Cuando zurg guarda en `queue` los trabajos completados que sobran, replica esa misma ventana. Si solo subes el límite del cliente, algunos trabajos aparecerían en la cola y en el historial a la vez, y en ese caso gana la cola.
 
-Si tienes un backlog grande, pon `sabnzbd.history_limit` en zurg y `DownloadClientHistoryLimit` en los clientes con el mismo valor, por ejemplo 500. Así se muestran más trabajos completados y fallidos en cada consulta. Si varios clientes usan valores distintos, deja zurg con el límite de cliente más pequeño. Esta opción avanzada del cliente no aparece en el recurso de configuración de cliente de descarga de la API de Sonarr v4, así que haz una copia de seguridad y detén el cliente antes de editar su configuración guardada.
+Para una cola grande, pon `sabnzbd.history_limit` en zurg y `DownloadClientHistoryLimit` en los clientes con el mismo valor, por ejemplo 500. Así cada consulta muestra más trabajos completados y fallidos. Si varios clientes usan valores distintos, deja zurg con el límite de cliente más bajo. Esta opción avanzada del cliente no aparece en el recurso de configuración de cliente de descarga de la API de Sonarr v4, así que haz una copia de seguridad y detén el cliente antes de editar su configuración guardada.
 
 ```yaml
 sabnzbd:
@@ -1451,9 +1444,6 @@ sabnzbd:
   history_limit: 500
 ```
 
-El valor por defecto sigue siendo 60; los valores cero y negativos usan ese valor por defecto. Una petición de diagnóstico de historial con otro límite nunca cambia la ventana configurada. Las advertencias que el cliente no puede resolver siguen necesitando revisión; una ventana más grande permite que otros trabajos lleguen a la importación mientras esas advertencias ocupan espacios en el historial.
+El valor predeterminado sigue siendo 60; los valores cero y negativos usan ese predeterminado. Una consulta de diagnóstico al historial con otro límite nunca cambia la ventana configurada. Las advertencias que el cliente no puede resolver siguen necesitando revisión; con una ventana más grande, otros trabajos pueden llegar a importarse mientras esas advertencias ocupan espacios en el historial.
 
-La comprobación de disponibilidad previa a la finalización toma muestras de los primeros dieciséis artículos y del último artículo de cada archivo de contenido. Así se detecta un artículo que falta en la cabecera del archivo multimedia, algo que el antiguo centinela del primer artículo no detectaba. Descarga el primer artículo de cada archivo de contenido, lo que verifica la identidad del artículo y que el cuerpo sigue disponible en el servidor (un proveedor puede responder a STAT para un artículo cuyo cuerpo ha retirado), además de artículos elegidos al azar hasta dieciséis cuerpos para un release con menos archivos que eso, con un máximo de sesenta y cuatro cuerpos en total. Un cuerpo que ya esté en la caché de artículos no se vuelve a descargar. STAT cubre el resto de la muestra. No valida todos los artículos ni demuestra que el medio se pueda decodificar.
-
-Las peticiones STAT se agrupan por archivo, así que la muestra usa una sola reserva del pool en lugar de diecisiete, sin subir el límite de conexiones de tu cuenta. Si un lote no sirve, se recurre a STAT individuales.
-Los fallos del servidor dejan el trabajo en cola para reintentarlo; los artículos que se confirma que faltan generan una descarga fallida antes de la primera notificación de finalización.
+La comprobación de disponibilidad antes de completar toma muestras de los primeros dieciséis artículos y del último artículo de cada archivo de contenido. Así detecta un artículo que falta en la cabecera del medio, algo que el antiguo chequeo basado solo en el primer artículo no veía. Descarga el primer artículo de cada archivo de contenido, lo que verifica la identidad del artículo y que el cuerpo todavía se sirve (un proveedor puede responder STAT a un artículo cuyo cuerpo ya retiró). A eso se suman artículos elegidos al azar hasta completar dieciséis cuerpos para una publicación con menos archivos que esa cifra, con un máximo de sesenta y cuatro cuerpos en total; un cuerpo que ya está en la caché de artículos no se vuelve a descargar. STAT cubre el resto de la muestra. No valida todos los artículos ni demuestra que el medio se pueda decodificar. Las peticiones STAT se agrupan por archivo, así la muestra usa una sola reserva del pool en lugar de diecisiete, sin subir el límite de conexiones de la cuenta. Si un lote no se puede usar, se recurre a STAT individuales. Los fallos del servidor dejan el trabajo en cola para reintentarlo; los artículos que se confirma que faltan generan una descarga fallida antes de la primera notificación de completado.

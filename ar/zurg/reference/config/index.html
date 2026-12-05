@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -498,20 +498,21 @@ providers:
 <p>الـ Dashboard يقدر ينهي العملية عنك. الإعداد غير المُرحَّل يُحمَّل عادةً، فيصبح محرر الـ providers متاحًا، وهو يعرض حساب Real-Debrid الذي قُرئت على أساسه مفاتيحك في المستوى الأعلى. وحفظ أي حساب ينقل تلك المفاتيح إلى كتلة <code translate="no" v-pre>providers</code> على القرص. تعديل الملف يدويًا ثم إعادة التشغيل يحقق النتيجة نفسها، وهو الخيار الوحيد إذا لم يُحمَّل الإعداد أصلًا.</p>
 <p>أمر واحد لم يعد الـ Dashboard يقبله: كان <code translate="no" v-pre>POST /config</code> يقبل <code translate="no" v-pre>token</code> و<code translate="no" v-pre>download_tokens</code> و<code translate="no" v-pre>strm_link_token</code> كمفاتيح في المستوى الأعلى، أما الآن فيرد بـ <code translate="no" v-pre>400 Unknown config option</code>. تُعدَّل بيانات الاعتماد لكل حساب على حدة. أي سكربت يرسل هذه المفاتيح الثلاثة يحتاج إلى تحديث.</p>
 <h3 id="what-else-changes-when-you-upgrade">ما الذي يتغير أيضًا عند الترقية</h3>
-<p><strong>الفلاتر تنظر الآن داخل الأرشيفات.</strong> كانت <code translate="no" v-pre>any_file_inside_regex</code> و<code translate="no" v-pre>any_file_inside_contains</code> و<code translate="no" v-pre>any_file_inside_size_gte</code>/<code translate="no" v-pre>_lte</code> وصيغ <code translate="no" v-pre>not_</code> الخاصة بها، إضافةً إلى <code translate="no" v-pre>has_episodes</code> و<code translate="no" v-pre>is_music</code>، تُطبَّق على الأرشيف نفسه: مدخل واحد اسمه <code translate="no" v-pre>Show.part01.rar</code> وحجمه بحجم الجزء. أما الآن، وبعد أن يسرد zurg الأرشيف، فتُطبَّق على محتوياته: أسماء الملفات الحقيقية وأحجامها الحقيقية، وليس حجم الأرشيف نفسه عن قصد، لأن ذلك الحجم كان يطغى على كل ما بداخله. أصبحت حزمة الموسم التي كانت تظهر كملف ضخم واحد تتطابق مع <code translate="no" v-pre>has_episodes</code>، وبدأ <code translate="no" v-pre>any_file_inside_regex: /\.mkv$/i</code> يتطابق حيث كان يفشل سابقًا، وتوقف <code translate="no" v-pre>any_file_inside_not_regex</code> عن التطابق حيث كان ينجح سابقًا. وبشكل منفصل، أصبح الإصدار الذي تكون كل ملفاته من نوع <code translate="no" v-pre>.rar</code> أو <code translate="no" v-pre>.r00</code> أو <code translate="no" v-pre>.par2</code> يصل إلى الفلاتر الآن، بعدما كان يذهب مباشرةً إلى <code translate="no" v-pre>__unplayable__</code>.</p>
-<p>يحدث هذا إصدارًا بإصدار وليس دفعة واحدة: ينطبق فقط على الأرشيفات التي سردها zurg سابقًا، وتُهمل القوائم التي كتبها المحلل القديم، فينتقل الإصدار في المرة الأولى التي يُفتح فيها. إذا كان أحد مجلداتك يعتمد على القراءة القديمة، فعبّر عنه باسم الأرشيف باستخدام <code translate="no" v-pre>regex</code>/<code translate="no" v-pre>not_regex</code>، وهما ما زالا يطابقان اسم الإصدار.</p>
-<p><strong>فلاتر الوسوم لم تعد تلتقط الإصدارات التي لم تُفحص أبدًا.</strong> تأتي وسوم <code translate="no" v-pre>zurg_*</code> من ffprobe. فحين لم يكن بالإمكان فحص أي شيء، كانت كل جداول الفئات تنتهي إلى لا شيء، ومع ذلك كان الإصدار يُوسم بـ <code translate="no" v-pre>zurg_sdr</code> و<code translate="no" v-pre>zurg_very_low_video_bitrate</code> و<code translate="no" v-pre>zurg_very_low_audio_bitrate</code> و<code translate="no" v-pre>zurg_0to20mins_duration</code>، أي أنه يصف ملفًا لم يقس أحد خصائصه. لم يعد zurg يُصدر هذه الوسوم. إذا كان فلتر يذكر أيًا من هذه الوسوم الأربعة فسيتغير معناه بالنسبة إلى الإصدارات التي لم تُفحص: لن يلتقطها <code translate="no" v-pre>has_tag</code> و<code translate="no" v-pre>tags_match_all</code> و<code translate="no" v-pre>tags_match_any</code> بعد الآن، والأهم من ذلك أن <code translate="no" v-pre>not_has_tag</code> و<code translate="no" v-pre>tags_missing_all</code> و<code translate="no" v-pre>tags_missing_any</code> <strong>ستبدأ</strong> بالتقاطها، وهذا الاتجاه يستحق التحقق منه. الفلاتر التي تذكر أي فئة أخرى لن تتأثر.</p>
-<p><strong><code translate="no" v-pre>added_within_hours</code> و<code translate="no" v-pre>added_within_days</code> و<code translate="no" v-pre>added_after</code> و<code translate="no" v-pre>added_before</code> تقرأ طابعًا زمنيًا أقدم للنسخ المكررة.</strong> عندما يظهر الإصدار الواحد أكثر من مرة، صار المدخل يُبلغ عن أقدم وقت إضافة بدلًا من أول وقت رُصد، لذلك لم تعد النسخة الثانية من إصدار قديم توحي بأنه أُضيف حديثًا. قد يُسقط مجلد بنمط <code translate="no" v-pre>recent</code> إصدارًا كان يحتفظ به سابقًا.</p>
-<p><strong>يخزّن الـ mount قوائم المجلدات مؤقتًا لمدة 12 ساعة.</strong> كان <code translate="no" v-pre>check_for_changes_every_secs</code> يضبط <code translate="no" v-pre>--dir-cache-time</code> الخاص بـ rclone، فكانت القوائم تنتهي كل 15 ثانية افتراضيًا. الآن تبقى صالحة لمدة 12 ساعة، ويُلغي zurg الإدخالات المتأثرة صراحةً كلما تغيّرت المكتبة، وهذا يُبقي عمليات المسح في خادم الوسائط سريعة. للعودة إلى السلوك السابق، تجاوز هذا الإعداد مباشرةً، فـ <code translate="no" v-pre>rclone_extra_args</code> يتغلب على أي علامة مدمجة:</p>
+<p>كل توجيه في القائمة أدناه يحتفظ باسمه ونوعه وقيمته. ما تغيّر هو الكود الذي يقرأه، لذلك قد ينتج الإعداد نفسه نتيجة مختلفة. لا يحتاج أي شيء هنا إلى تعديل. هذا ما يمكن توقعه، ولا داعي لتغيير شيء إلا إذا كنت لا توافق عليه.</p>
+<p><strong>الفلاتر تنظر الآن داخل الأرشيفات.</strong> كانت <code translate="no" v-pre>any_file_inside_regex</code> و<code translate="no" v-pre>any_file_inside_contains</code> و<code translate="no" v-pre>any_file_inside_size_gte</code>/<code translate="no" v-pre>_lte</code> وصيغ <code translate="no" v-pre>not_</code> الخاصة بها، إضافة إلى <code translate="no" v-pre>has_episodes</code> و<code translate="no" v-pre>is_music</code>، تُطبَّق على الأرشيف نفسه، فيظهر أمامها مدخل واحد باسم <code translate="no" v-pre>Show.part01.rar</code> وبحجم الجزء. بعد أن يسرد zurg الأرشيف، تُطبَّق هذه الفلاتر على محتوياته بدلاً من ذلك: أسماء الملفات الحقيقية وأحجامها الحقيقية، وعمداً <em>ليس</em> حجم الأرشيف نفسه، لأنه كان يطغى على كل ما بداخله. حزمة موسم كانت تُقرأ كملف ضخم واحد صارت تطابق <code translate="no" v-pre>has_episodes</code>. و<code translate="no" v-pre>any_file_inside_regex: /\.mkv$/i</code> بدأ يطابق حيث كان يفشل سابقاً، وتوقفت <code translate="no" v-pre>any_file_inside_not_regex</code> عن المطابقة حيث كانت تنجح من قبل. وبشكل منفصل، أي إصدار تكون كل ملفاته من نوع <code translate="no" v-pre>.rar</code>/<code translate="no" v-pre>.r00</code>/<code translate="no" v-pre>.par2</code> يصل الآن إلى الفلاتر، بينما كان يذهب مباشرة إلى <code translate="no" v-pre>__unplayable__</code> من قبل.</p>
+<p>يصل هذا التغيير إصداراً إصداراً وليس دفعة واحدة. ينطبق فقط على الأرشيفات التي سرّدها zurg بالفعل، والقوائم التي كتبها محلل أقدم تُهمل، لذلك ينتقل الإصدار في المرة الأولى التي يُفتح فيها. إذا كان أحد مجلداتك يعتمد على القراءة القديمة، فعبّر عنه بالنسبة لاسم الأرشيف باستخدام <code translate="no" v-pre>regex</code>/<code translate="no" v-pre>not_regex</code>، فهما ما زالا يطابقان اسم الإصدار.</p>
+<p><strong>فلاتر الوسوم لم تعد تلتقط الإصدارات التي لم تُفحص أبداً.</strong> تأتي وسوم <code translate="no" v-pre>zurg_*</code> من ffprobe. عندما لم يكن ممكناً فحص أي شيء، كانت كل جداول المستويات تنتهي بلا نتيجة، ومع ذلك كان الإصدار يُوسم بـ <code translate="no" v-pre>zurg_sdr</code> و<code translate="no" v-pre>zurg_very_low_video_bitrate</code> و<code translate="no" v-pre>zurg_very_low_audio_bitrate</code> و<code translate="no" v-pre>zurg_0to20mins_duration</code>، وهي أوصاف لملف لم يقسه أحد. لم تعد هذه الوسوم تُضاف. الفلتر الذي يذكر أياً من هذه الأربعة يتغير معناه بالنسبة للإصدارات التي لا يمكن فحصها: <code translate="no" v-pre>has_tag</code>/<code translate="no" v-pre>tags_match_all</code>/<code translate="no" v-pre>tags_match_any</code> تتوقف عن التقاطها، والأهم في الاتجاه الذي يستحق التحقق منه أن <code translate="no" v-pre>not_has_tag</code> و<code translate="no" v-pre>tags_missing_all</code> و<code translate="no" v-pre>tags_missing_any</code> <strong>تبدأ</strong> في التقاطها. الفلاتر التي تذكر مستويات أخرى لا تتأثر.</p>
+<p><strong><code translate="no" v-pre>added_within_hours</code> / <code translate="no" v-pre>added_within_days</code> / <code translate="no" v-pre>added_after</code> / <code translate="no" v-pre>added_before</code> تقرأ طابعاً زمنياً أقدم للنسخ المكررة.</strong> عندما يظهر إصدار واحد أكثر من مرة، يسجّل المدخل الآن أقدم وقت إضافة بدلاً من أول وقت شوهد. لذلك لم تعد النسخة الثانية من إصدار قديم تجعله يبدو مضافاً حديثاً. وقد يُسقط دليل بأسلوب <code translate="no" v-pre>recent</code> إصداراً كان يحتفظ به سابقاً.</p>
+<p><strong>يخزّن الـ mount قوائم المجلدات مؤقتاً لمدة 12 ساعة.</strong> كان <code translate="no" v-pre>check_for_changes_every_secs</code> يضبط <code translate="no" v-pre>--dir-cache-time</code> في rclone، فكانت القوائم تنتهي كل 15 ثانية افتراضياً. أصبحت الآن تبقى 12h، ويُنسي zurg المدخلات المتأثرة صراحةً كلما تغيّرت المكتبة، وهذا يُبقي فحوصات خوادم الوسائط سريعة. للرجوع إلى السلوك القديم، تجاوزه مباشرة، فـ <code translate="no" v-pre>rclone_extra_args</code> يغلب على أي علامة مدمجة:</p>
 <div id="what-else-changes-when-you-upgrade-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">rclone_extra_args: [&quot;--dir-cache-time&quot;, &quot;15s&quot;]</code></pre>
 </doc-codeblock></div>
-<p><strong>لكل حساب مجلد <code translate="no" v-pre>__&lt;account&gt;__</code>.</strong> يُنشأ من كتلة <code translate="no" v-pre>providers</code> لا من <code translate="no" v-pre>directories</code>، ويحتوي على كل ما يملكه ذلك الحساب، ويتجاهل فلاتر المجلدات لديك، ويثبّت القراءات على ذلك الحساب. لا تستطيع <code translate="no" v-pre>directories</code> إخفاءه. ومع أكثر من حساب واحد يظهر في جذر الـ mount. كانت الإصدارات السابقة للإصدار الليلي 2026.10.24.0551 تُظهر مجلد الحساب الواحد هناك أيضًا؛ ومن ذلك الإصدار الليلي فصاعدًا لم يعد يظهر في قائمة الجذر، لأن <code translate="no" v-pre>__all__</code> هو المكتبة نفسها. ما زالت مسارات HTTP وWebDAV المباشرة مثل <code translate="no" v-pre>/http/__realdebrid__/</code> تستجيب. أما عبر الـ mount فلم يعد يُحلّ أيضًا، لذا وجّه أي مكتبة أو سكربت كان يستخدم <code translate="no" v-pre>__&lt;name&gt;__</code> إلى <code translate="no" v-pre>__all__</code>.</p>
-<p><strong>الإصداران اللذان كانا يتشاركان الاسم أصبحا مدخلين.</strong> كانا يندمجان في مدخل واحد، فتُدمج ملفات أحدهما بصمت في ملفات الآخر. الإصدار الذي لا يحتفظ بالاسم المجرد يُلحق به ستة أحرف من info hash الخاص به، مثل <code translate="no" v-pre>Movie.2024 {a1b2c3}</code>. هذا الاسم الملحق هو ما تطابقه <code translate="no" v-pre>regex</code> و<code translate="no" v-pre>not_regex</code> و<code translate="no" v-pre>contains</code> و<code translate="no" v-pre>not_contains</code>، لذلك قد يفوّت النمط المثبَّت بالمرساة هذا الإصدار. وبشكل منفصل، أُعيدت تسمية المدخلات التي كانت تُميَّز بسبب تكرار الاسم الأساسي مرة واحدة عند الترقية، من معرّف ملف مُولَّد من الحساب إلى وسم مشتق من المسار.</p>
-<p><strong>ملفات <code translate="no" v-pre>.strm</code> تغيّر شكلها.</strong> مع <code translate="no" v-pre>serve_strm_files</code>، يغيّر كل ملف <code translate="no" v-pre>.strm</code> يقدمه الـ mount محتواه وحجمه المعلَن، لأن الرابط صار يشير إلى مدخل المكتبة بدلًا من رابط حساب واحد، فيتحوّل إلى حساب آخر عند الفشل ويبقى صالحًا بعد عمليات الإصلاح. ويرى خادم الوسائط كل ملف <code translate="no" v-pre>.strm</code> يتغيّر. ومع <code translate="no" v-pre>save_strm_files</code>، تُعاد كتابة الملفات الموجودة بالفعل في مكانها وبأسمائها نفسها عند أول تشغيل لـ zurg، ويلتقط خادم الوسائط الرابط الجديد في عملية المسح التالية. يُوقَّع الشكل الجديد بسر محفوظ في <code translate="no" v-pre>data/strm_secret</code>؛ فإذا تعذّرت كتابته سجّل zurg تحذيرًا وبدأ التشغيل على أي حال، لكن الروابط تتوقف عن العمل بعد إعادة التشغيل التالية، لذا لا تتجاهل هذا التحذير.</p>
-<p><strong>لن يحمّل <code translate="no" v-pre>load_dumped_torrents</code> مجلد <code translate="no" v-pre>dump/</code> الذي أُنشئ قبل الترقية.</strong> صارت الـ torrents المخزّنة مؤقتًا تحمل الحساب الذي جاءت منه، وتُتخطى الإدخالات التي لا تحمل هذا الختم. تُعاد استيراد ذاكرة التخزين الرئيسية من الحساب عند التحديث التالي، أما <code translate="no" v-pre>dump/</code> فلا يقف خلفه أي حساب، لذلك سيظهر فارغًا مع تحذير في السجل. أعد التصدير من نسخة تعمل إذا احتجت إليه.</p>
-<p><strong>تسلك الإصلاحات مسارًا مختلفًا عندما تكون <code translate="no" v-pre>restrict_repair_to_cached</code> و<code translate="no" v-pre>only_full_torrent_repair</code> على القيمة false.</strong> يبقى كلا المفتاحين كما هما عند ضبطهما على <code translate="no" v-pre>true</code>. أما عند إيقافهما، وهو الافتراضي، فقد استُبدلت استراتيجيتا الإصلاح لكل ملف على حدة والإصلاح المجمّع بإعادة إضافة واحدة تسمّي الملفات المعطوبة. الهدف نفسه، لكن الطلبات الموجهة إلى الحساب مختلفة.</p>
-<p><strong>تغييرات أصغر.</strong> صار <code translate="no" v-pre>ignore_renames</code> يحدد أيضًا اسم ملف <code translate="no" v-pre>.zurgtorrent</code> على القرص، ويُرحَّل ذاتيًا عند التحميل. صار <code translate="no" v-pre>retries_until_failed</code> يحدد عدد محاولات إعادة Real-Debrid لسياسة الاستخدام العادل، بعدما كانت تُعاد إلى ما لا نهاية. لم تعد الإعدادات <code translate="no" v-pre>auto_analyze_new_torrents: false</code> وغياب <code translate="no" v-pre>ffprobe_binary</code> تمنع تنظيف الذاكرة المؤقتة، وكان التنظيف يُتخطى معهما سابقًا مع التحليل. فلتر الحجم الذي يستبعد الجزء الأول من الأرشيف يخفي الأرشيف بأكمله الآن بدلًا من الرجوع إلى جزء لاحق. وتوسّعت الأصول الثابتة غير المصادَقة من <code translate="no" v-pre>/static/css/*</code> إلى <code translate="no" v-pre>/static/*</code>، ولم يصبح أي مسار كان محميًا عامًا.</p>
+<p><strong>لكل حساب مجلد <code translate="no" v-pre>__&lt;account&gt;__</code>.</strong> يُنشأ من كتلة <code translate="no" v-pre>providers</code> وليس من <code translate="no" v-pre>directories</code>، ويحتوي كل ما يحويه ذلك الحساب، ويتجاهل فلاتر مجلداتك، ويثبّت القراءات على ذلك الحساب. لا يمكن لـ <code translate="no" v-pre>directories</code> إخفاءه. وعند وجود أكثر من حساب، يُدرج في جذر الـ mount. كانت الإصدارات السابقة للنسخة الليلية 2026.10.24.0551 تدرج مجلد الحساب الواحد هناك أيضاً، أما من تلك النسخة الليلية فصاعداً فيُحذف من قائمة جذر الـ mount، لأن <code translate="no" v-pre>__all__</code> هو المكتبة نفسها. وما زالت مسارات HTTP وWebDAV المباشرة مثل <code translate="no" v-pre>/http/__realdebrid__/</code> تستجيب. أما عبر الـ mount فلم يعد يُحلّ أيضاً، لذلك وجّه أي مكتبة أو سكربت كان يستخدم <code translate="no" v-pre>__&lt;name&gt;__</code> إلى <code translate="no" v-pre>__all__</code>.</p>
+<p><strong>إصداران كانا يشتركان في اسم صارا الآن مدخلين.</strong> كانا يندمجان في مدخل واحد، فتُدمج ملفات أحدهما في ملفات الآخر دون أن يلاحظ أحد. الإصدار الذي لا يحتفظ بالاسم المجرد يُلحق به ستة أحرف من info hash الخاص به، مثل <code translate="no" v-pre>Movie.2024 {a1b2c3}</code>. هذه السلسلة الملحقة هي ما تطابقه <code translate="no" v-pre>regex</code> و<code translate="no" v-pre>not_regex</code> و<code translate="no" v-pre>contains</code> و<code translate="no" v-pre>not_contains</code>، لذلك قد يفوّت النمط المثبّت (anchored) المطابقة. وبشكل منفصل، تُعاد تسمية المدخلات التي فُرّقت باسم أساسي مكرر مرة واحدة عند الترقية، من معرّف ملف يولّده الحساب إلى وسم مشتق من المسار.</p>
+<p><strong>تتغير ملفات <code translate="no" v-pre>.strm</code> في شكلها.</strong> مع <code translate="no" v-pre>serve_strm_files</code>، يتغير محتوى كل ملف <code translate="no" v-pre>.strm</code> يقدمه الـ mount وحجمه المُبلَّغ عنه، لأن الرابط يشير الآن إلى مدخل المكتبة بدلاً من رابط حساب واحد، فيتحول إلى بديل عند الفشل ويبقى صالحاً بعد الإصلاحات. وسيرى خادم الوسائط كل ملف <code translate="no" v-pre>.strm</code> وقد تغيّر. مع <code translate="no" v-pre>save_strm_files</code>، تُعاد كتابة الملفات الموجودة بالفعل في مكانها بالأسماء نفسها عند أول تشغيل لـ zurg، ويلتقط خادم الوسائط الرابط الجديد في فحصه التالي. الشكل الجديد موقّع بسر موجود في <code translate="no" v-pre>data/strm_secret</code>. إذا تعذّرت كتابته يسجّل zurg تحذيراً ويبدأ مع ذلك، وتتوقف الروابط عن العمل بعد إعادة التشغيل التالية، وهذا يستحق عدم تجاهله.</p>
+<p><strong>لن يحمّل <code translate="no" v-pre>load_dumped_torrents</code> مجلد <code translate="no" v-pre>dump/</code> من ما قبل الترقية.</strong> أصبحت التورنتات المخزنة مؤقتاً تحمل الحساب الذي جاءت منه، والتي لا تحمل هذا الوسم تُتخطى. تعيد ذاكرة التخزين الرئيسية الاستيراد من الحساب في التحديث التالي، أما <code translate="no" v-pre>dump/</code> فليس له حساب خلفه، لذلك يصل فارغاً مع تحذير في السجل. أعد التصدير من نسخة تعمل إذا احتجت إليه.</p>
+<p><strong>يسلك الإصلاح (repair) مساراً مختلفاً عندما تكون <code translate="no" v-pre>restrict_repair_to_cached</code> و<code translate="no" v-pre>only_full_torrent_repair</code> على <code translate="no" v-pre>false</code>.</strong> يبقى المفتاحان كما هما عند ضبطهما على <code translate="no" v-pre>true</code>. وعند إيقافهما، وهو الافتراضي، استُبدلت الاستراتيجيتان لكل ملف على حدة والدفعية بإعادة إضافة واحدة تذكر الملفات المعطوبة. النية نفسها، لكن الطلبات الموجهة إلى الحساب مختلفة.</p>
+<p><strong>تغييرات أصغر.</strong> يحدد <code translate="no" v-pre>ignore_renames</code> الآن أيضاً اسم ملف <code translate="no" v-pre>.zurgtorrent</code> على القرص، ويُرحَّل ذاتياً عند التحميل. يحدّ <code translate="no" v-pre>retries_until_failed</code> الآن من محاولات إعادة سياسة الاستخدام العادل (fair-usage) في Real-Debrid، بعدما كانت تُعاد إلى ما لا نهاية. لم يعد <code translate="no" v-pre>auto_analyze_new_torrents: false</code> ولا غياب <code translate="no" v-pre>ffprobe_binary</code> يمنعان تنظيف الذاكرة المؤقتة (cache)، الذي كان يُتخطى مع التحليل. فلتر الحجم الذي يستبعد الجزء الأول من أرشيف يخفي الأرشيف كله الآن بدلاً من الرجوع إلى جزء لاحق. وتوسّعت الأصول الثابتة غير المصادَقة من <code translate="no" v-pre>/static/css/*</code> إلى <code translate="no" v-pre>/static/*</code>، ولم يصبح أي مسار كان محمياً من قبل عاماً.</p>
 <h2 id="windows-configuration">إعدادات Windows</h2>
 <p>عند تشغيل zurg على Windows، يجب كتابة المسارات بطريقة مختلفة:</p>
 <div id="windows-configuration-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -727,20 +728,19 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <p><strong>التورنت الذي يُشارك يشغل أحد الفتحات النشطة في خطتك طالما هو يُشارك.</strong> يحسب TorBox التورنت المُشارِك كما يحسب التورنت الذي يُنزَّل. خططه تسمح بـ 3 أو 5 أو 10 تورنتات في وقت واحد (Essential وStandard وPro)، وتبقى تُشارك لمدة تصل إلى 24 ساعة أو 14 يومًا أو 30 يومًا. عندما تشغل التورنتات المُشارِكة كل الفتحات، تتوقف الطلبات الجديدة والإصلاحات على ذلك الحساب حتى تتحرر فتحة، إما عند انتهاء مدة المشاركة للتورنت أو عندما تحذفه بنفسك من TorBox. كما أن المشاركة تُحتسب رفعًا ضمن حدود الاستخدام العادل (fair-use) في TorBox. مع <code translate="no" v-pre>never</code> لا يحدث أي من ذلك، ولهذا هو الافتراضي.</p>
 <p><code translate="no" v-pre>auto</code> لا يرسل إلى TorBox أي تفضيل للمشاركة إطلاقًا، فيطبَّق ما يقوله إعداد المشاركة في حسابك. وفي حساب لم يغيّره أحد، يعني ذلك خيار Auto الخاص بـ TorBox. أما <code translate="no" v-pre>always</code> و<code translate="no" v-pre>never</code> فيتجاوزان إعداد الحساب للتورنتات التي يضيفها zurg فقط، ويتركان كل شيء آخر في الحساب كما هو.</p>
 <h4 id="usenet-accounts">حسابات Usenet</h4>
-<p>نوع <code translate="no" v-pre>nzb</code> هو Usenet وليس خدمة ديبريد. ملفات <code translate="no" v-pre>.nzb</code> التي تضعها في مجلد <code translate="no" v-pre>nzbs/</code> تصبح تورنتات في المكتبة، وتتم القراءة بجلب المقالات من خادم الأخبار الخاص بك وفك ترميزها عند الطلب.</p>
-<p>يُدعم إدخال <code translate="no" v-pre>nzb</code> مفعّل واحد فقط، لأن كل إدخال سيفحص المجلد نفسه. أما خوادم الأخبار الإضافية فتُضاف تحت <code translate="no" v-pre>nntp.servers</code> لذلك الإدخال، فهي تخدم المكتبة نفسها بدلاً من أن تنشئ نسخة ثانية منها. وإدخال <code translate="no" v-pre>nzb</code> بجانب إدخال <a href="../../providers/torbox-nzb/"><code translate="no" v-pre>torbox_nzb</code></a> مرفوض للسبب نفسه. شغّل هذا النوع في نسخة مستقلة بمجلد عمل خاص به.</p>
+<p>نوع <code translate="no" v-pre>nzb</code> هو Usenet وليس خدمة debrid: ملفات <code translate="no" v-pre>.nzb</code> التي تُوضع في مجلد <code translate="no" v-pre>nzbs/</code> تتحول إلى torrents في المكتبة، وتتم القراءة بجلب المقالات من خادم الأخبار الخاص بك وفك ترميزها عند الطلب. لا يُدعم إلا إدخال <code translate="no" v-pre>nzb</code> مفعّل واحد، لأن كليهما سيفحص المجلد نفسه. أما خوادم الأخبار الإضافية فتُضاف تحت <code translate="no" v-pre>nntp.servers</code> لذلك الإدخال، حيث تخدم المكتبة نفسها بدلاً من نسخة ثانية منها. يُرفض إدخال <code translate="no" v-pre>nzb</code> إذا كان بجانب إدخال <a href="../../providers/torbox-nzb/"><code translate="no" v-pre>torbox_nzb</code></a> للسبب نفسه؛ شغّل هذا النوع في نسخة خاصة به، مع مجلد عمل خاص به.</p>
 <retype-table copy-text="| الخيار | النوع | الافتراضي | الوصف |
 |--------|------|---------|-------------|
-| `host` | string | *(مطلوب)* | اسم مضيف خادم الأخبار، مثلاً `news.example.com`. |
+| `host` | string | *(مطلوب)* | اسم مضيف خادم الأخبار، مثل `news.example.com`. |
 | `port` | int | `563` مع TLS، و`119` بدونه | منفذ خادم الأخبار. |
-| `tls` | bool | `false` | يغلف الاتصال بـ TLS. |
-| `username` | string | `&quot;&quot;` | اسم المستخدم للحساب. |
+| `tls` | bool | `false` | يغلّف الاتصال بـ TLS. |
+| `username` | string | `&quot;&quot;` | اسم مستخدم الحساب. |
 | `password` | string | `&quot;&quot;` | كلمة مرور الحساب. |
-| `connections` | int | `8` | عدد الاتصالات المتزامنة المسموح بها للحساب. يقرأ zurg بهذا العدد، فالاتصال الواحد لا ينقل إلا جزءاً من سرعة الباقة، لذا يستغل البث الحد المسموح به بالكامل بدلاً من جلب مقالة واحدة في كل مرة. تجاوز ما تسمح به الباقة يؤدي إلى رفض الاتصالات، لذا اضبطه على الرقم الحقيقي. |
-| `pipeline_depth` | int | `4` | عدد المقالات التي يطلبها zurg دفعة واحدة عبر اتصال واحد. الحد الأقصى 8. اضبطه على `1` مع خادم لا يتعامل مع عدة أوامر في وقت واحد. يخفّض zurg القيمة إلى 1 تلقائياً مع تحذير عندما تستمر الدفعات في الانقطاع. |
-| `socket_receive_buffer_kb` | int | غير مضبوط | يثبّت مخزن الاستقبال في نواة النظام لكل اتصال عند هذا العدد من KiB. اتركه غير مضبوط. المخزن المثبّت يتوقف النظام عن ضبطه تلقائياً. على Linux يحصر هذا نافذة الاستقبال قرب 64 KiB ويكلّف معظم سرعة الحساب عبر أي وصلة فيها تأخير. وجوده للأنظمة التي لا تضبط هذا المخزن أبداً أو التي يكون سقفها منخفضاً جداً. |
-| `cache_size_mb` | int | `512` | حجم بيانات المقالات المفكوكة التي تُحفظ في الذاكرة، موزعة على كل الملفات التي تُقرأ وليس لكل ملف على حدة. |
-| `servers` | list | `[]` | حسابات أخبار إضافية يُرجع إليها مقالةً مقالةً. راجع [أكثر من خادم أخبار](#more-than-one-news-server). |">
+| `connections` | int | `8` | عدد الاتصالات المتزامنة التي يسمح بها الحساب. يقرأ zurg بهذا العدد، لأن الاتصال الواحد يحمل جزءاً من سرعة الخطة، فالبث يستفيد من كامل المسموح بدلاً من جلب مقالة واحدة في كل مرة. تجاوز ما تسمح به الخطة سيؤدي إلى رفض الاتصالات، لذا اضبطه على الرقم الفعلي. |
+| `pipeline_depth` | int | `4` | عدد المقالات التي يطلبها zurg دفعة واحدة على اتصال واحد. الحد الأقصى هو 8. اضبطه على `1` لخادم لا يتعامل مع عدة أوامر في وقت واحد. ينزل zurg إلى 1 تلقائياً مع تحذير إذا استمرت الدفعات في الانقطاع. |
+| `socket_receive_buffer_kb` | int | غير مضبوط | يثبّت مخزن الاستقبال في النواة لكل اتصال عند هذا العدد من KiB. اتركه غير مضبوط. المخزن المثبّت يتوقف النظام عن ضبطه تلقائياً. على Linux هذا يبقي نافذة الاستقبال قرب 64 KiB ويكلّف معظم سرعة الحساب عبر أي رابط فيه تأخير. وُجد هذا الخيار للأنظمة التي لا تضبط المخزن أبداً أو التي يُضبط سقفها منخفضاً جداً. |
+| `cache_size_mb` | int | `512` | حجم بيانات المقالات المفكوكة المحفوظة في الذاكرة، ويُحسب على كل الملفات التي تُقرأ معاً وليس لكل ملف على حدة. |
+| `servers` | list | `[]` | حسابات أخبار إضافية يُرجع إليها مقالة بمقالة. انظر [أكثر من خادم أخبار واحد](#more-than-one-news-server). |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -756,7 +756,7 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <td><code translate="no" v-pre>host</code></td>
 <td>string</td>
 <td><em>(مطلوب)</em></td>
-<td>اسم مضيف خادم الأخبار، مثلاً <code translate="no" v-pre>news.example.com</code>.</td>
+<td>اسم مضيف خادم الأخبار، مثل <code translate="no" v-pre>news.example.com</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>port</code></td>
@@ -768,13 +768,13 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <td><code translate="no" v-pre>tls</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>false</code></td>
-<td>يغلف الاتصال بـ TLS.</td>
+<td>يغلّف الاتصال بـ TLS.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>username</code></td>
 <td>string</td>
 <td><code translate="no" v-pre>&quot;&quot;</code></td>
-<td>اسم المستخدم للحساب.</td>
+<td>اسم مستخدم الحساب.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>password</code></td>
@@ -786,31 +786,31 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <td><code translate="no" v-pre>connections</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>8</code></td>
-<td>عدد الاتصالات المتزامنة المسموح بها للحساب. يقرأ zurg بهذا العدد، فالاتصال الواحد لا ينقل إلا جزءاً من سرعة الباقة، لذا يستغل البث الحد المسموح به بالكامل بدلاً من جلب مقالة واحدة في كل مرة. تجاوز ما تسمح به الباقة يؤدي إلى رفض الاتصالات، لذا اضبطه على الرقم الحقيقي.</td>
+<td>عدد الاتصالات المتزامنة التي يسمح بها الحساب. يقرأ zurg بهذا العدد، لأن الاتصال الواحد يحمل جزءاً من سرعة الخطة، فالبث يستفيد من كامل المسموح بدلاً من جلب مقالة واحدة في كل مرة. تجاوز ما تسمح به الخطة سيؤدي إلى رفض الاتصالات، لذا اضبطه على الرقم الفعلي.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>pipeline_depth</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>4</code></td>
-<td>عدد المقالات التي يطلبها zurg دفعة واحدة عبر اتصال واحد. الحد الأقصى 8. اضبطه على <code translate="no" v-pre>1</code> مع خادم لا يتعامل مع عدة أوامر في وقت واحد. يخفّض zurg القيمة إلى 1 تلقائياً مع تحذير عندما تستمر الدفعات في الانقطاع.</td>
+<td>عدد المقالات التي يطلبها zurg دفعة واحدة على اتصال واحد. الحد الأقصى هو 8. اضبطه على <code translate="no" v-pre>1</code> لخادم لا يتعامل مع عدة أوامر في وقت واحد. ينزل zurg إلى 1 تلقائياً مع تحذير إذا استمرت الدفعات في الانقطاع.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>socket_receive_buffer_kb</code></td>
 <td>int</td>
 <td>غير مضبوط</td>
-<td>يثبّت مخزن الاستقبال في نواة النظام لكل اتصال عند هذا العدد من KiB. اتركه غير مضبوط. المخزن المثبّت يتوقف النظام عن ضبطه تلقائياً. على Linux يحصر هذا نافذة الاستقبال قرب 64 KiB ويكلّف معظم سرعة الحساب عبر أي وصلة فيها تأخير. وجوده للأنظمة التي لا تضبط هذا المخزن أبداً أو التي يكون سقفها منخفضاً جداً.</td>
+<td>يثبّت مخزن الاستقبال في النواة لكل اتصال عند هذا العدد من KiB. اتركه غير مضبوط. المخزن المثبّت يتوقف النظام عن ضبطه تلقائياً. على Linux هذا يبقي نافذة الاستقبال قرب 64 KiB ويكلّف معظم سرعة الحساب عبر أي رابط فيه تأخير. وُجد هذا الخيار للأنظمة التي لا تضبط المخزن أبداً أو التي يُضبط سقفها منخفضاً جداً.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>cache_size_mb</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>512</code></td>
-<td>حجم بيانات المقالات المفكوكة التي تُحفظ في الذاكرة، موزعة على كل الملفات التي تُقرأ وليس لكل ملف على حدة.</td>
+<td>حجم بيانات المقالات المفكوكة المحفوظة في الذاكرة، ويُحسب على كل الملفات التي تُقرأ معاً وليس لكل ملف على حدة.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>servers</code></td>
 <td>list</td>
 <td><code translate="no" v-pre>[]</code></td>
-<td>حسابات أخبار إضافية يُرجع إليها مقالةً مقالةً. راجع <doc-anchor-trigger to="#more-than-one-news-server">أكثر من خادم أخبار</doc-anchor-trigger>.</td>
+<td>حسابات أخبار إضافية يُرجع إليها مقالة بمقالة. انظر <doc-anchor-trigger to="#more-than-one-news-server">أكثر من خادم أخبار واحد</doc-anchor-trigger>.</td>
 </tr>
 </tbody>
 </table>
@@ -829,22 +829,22 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
       cache_size_mb: 512</code></pre>
 </doc-codeblock></div>
 <h5 id="more-than-one-news-server">أكثر من خادم أخبار واحد</h5>
-<p>الاحتفاظ بالمقالات يختلف من مزوّد لآخر، والمقال الذي انتهت صلاحيته عند خادم واحد يكون في الغالب ما زال موجودًا عند خادم آخر. من دون حساب ثانٍ، الطريقة الوحيدة لاسترجاع مقال مفقود هي PAR2، وهذا يكلّفك قراءة <strong>الإصدار كاملًا</strong>. لذلك يكون الخادم الثاني الفرق بين جلب مقال واحد وإعادة قراءة كل شيء.</p>
-<p>المفاتيح أعلاه تصف الحساب الأول. كل ما يقع تحت <code translate="no" v-pre>servers</code> هو حساب إضافي، ولا يُسأل إلا عندما لا يملك الحسابات التي قبله المقال. أما إعداد الخادم الواحد الموجود فيستمر في العمل كما هو دون أي تغيير.</p>
-<retype-table copy-text="| الخيار | النوع | القيمة الافتراضية | الوصف |
+<p>يختلف الاحتفاظ بالمقالات من مزوّد إلى آخر: المقال الذي انتهت مدة احتفاظ أحد الخوادم به غالباً ما يبقى متاحاً على خادم آخر. من دون حساب ثانٍ، الطريقة الوحيدة لاسترجاع مقال مفقود هي PAR2، وهي تكلّف قراءة <strong>الإصدار كاملاً</strong>. لذلك يصنع الخادم الثاني الفرق بين جلب مقال واحد وإعادة قراءة كل شيء.</p>
+<p>المفاتيح أعلاه تصف الحساب الأول. أي شيء ضمن <code translate="no" v-pre>servers</code> هو حساب إضافي، ولا يُطلب إلا إذا لم تكن الحسابات التي قبله تملك المقال. الإعداد القديم لخادم واحد يستمر في العمل كما هو.</p>
+<retype-table copy-text="| الخيار | النوع | الافتراضي | الوصف |
 |--------|------|---------|-------------|
-| `name` | string | قيمة `host` | يضع اسمًا للحساب في السجلات. |
-| `host`, `port`, `tls`, `username`, `password`, `connections`, `pipeline_depth`, `warm_connections`, `socket_receive_buffer_kb` | | | كما سبق. لكل حساب حصة اتصالات خاصة به. يُضبط الـ pipelining ومخزن الاستقبال لكل حساب لأن قدرة الخادم على تحمّلهما تعود إليه. |
-| `priority` | int | `0` | من يُسأل أولًا، والأقل قيمة أولًا. الحسابات التي تشترك في الأولوية تُسأل بحسب ترتيبها في الملف، إلا أن الحساب الذي لديه اتصال حر يُفضَّل على الحساب الذي استُنفدت حصته، وبذلك يتقاسم حسابان متساويان الحمل. |
-| `backup` | bool | `false` | يُعلِّم الحساب كحساب احتياطي، ولا يُستشار إلا بعد أن يرد كل حساب أساسي بـ *no such article*. كون الحساب الأساسي **مشغولًا** لا يكفي: ينتظره zurg بدلًا من إنفاق بايتات محسوبة على شيء كان حساب غير محدود سيوفره. |
-| `backbone` | string | `&quot;&quot;` | مخزن المقالات الذي يشير إليه هذا الحساب. الحسابان اللذان يشتركان في backbone يحتويان على المقالات نفسها، لذلك إذا قال أحدهما إن المقال غير موجود، يُتخطى الآخر بدلًا من طرح السؤال نفسه عليه. |">
+| `name` | string | قيمة `host` | يُعرّف الحساب في السجلات. |
+| `host`, `port`, `tls`, `username`, `password`, `connections`, `pipeline_depth`, `warm_connections`, `socket_receive_buffer_kb` | | | كما ورد أعلاه. لكل حساب مخصص اتصالاته الخاصة. تُضبط خيارات Pipelining وحجم مخزن الاستقبال لكل حساب، لأن قدرة الخادم على تحملها تخصه. |
+| `priority` | int | `0` | من يُسأل أولاً، والأقل أولاً. الحسابات التي لها الأولوية نفسها تُسأل بالترتيب الذي كُتبت به، مع تفضيل الحساب الذي لديه اتصال متاح على الحساب الذي استُنفدت حصته، فيتقاسم الحسابان المتساويان الحمل. |
+| `backup` | bool | `false` | يحدد حساباً احتياطياً مدفوعاً، ولا يُستشار إلا بعد أن يجيب كل حساب أساسي بـ *no such article*. مجرد **انشغال** الحساب الأساسي لا يكفي، إذ ينتظر zurg إلى أن يتفرغ بدل أن ينفق بايتات محسوبة على شيء كان حساب غير محدود سيقدمه. |
+| `backbone` | string | `&quot;&quot;` | مخزن المقالات الذي يُحل إليه هذا الحساب. الحسابان اللذان يشتركان في backbone واحد يحملان المقالات نفسها، لذلك إذا قال أحدهما إنه لا يملك المقال تُتجاوز الحساب الآخر بدل أن يُسأل السؤال نفسه. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>الخيار</th>
 <th>النوع</th>
-<th>القيمة الافتراضية</th>
+<th>الافتراضي</th>
 <th>الوصف</th>
 </tr>
 </thead>
@@ -853,31 +853,31 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <td><code translate="no" v-pre>name</code></td>
 <td>string</td>
 <td>قيمة <code translate="no" v-pre>host</code></td>
-<td>يضع اسمًا للحساب في السجلات.</td>
+<td>يُعرّف الحساب في السجلات.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>host</code>, <code translate="no" v-pre>port</code>, <code translate="no" v-pre>tls</code>, <code translate="no" v-pre>username</code>, <code translate="no" v-pre>password</code>, <code translate="no" v-pre>connections</code>, <code translate="no" v-pre>pipeline_depth</code>, <code translate="no" v-pre>warm_connections</code>, <code translate="no" v-pre>socket_receive_buffer_kb</code></td>
 <td> </td>
 <td> </td>
-<td>كما سبق. لكل حساب حصة اتصالات خاصة به. يُضبط الـ pipelining ومخزن الاستقبال لكل حساب لأن قدرة الخادم على تحمّلهما تعود إليه.</td>
+<td>كما ورد أعلاه. لكل حساب مخصص اتصالاته الخاصة. تُضبط خيارات Pipelining وحجم مخزن الاستقبال لكل حساب، لأن قدرة الخادم على تحملها تخصه.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>priority</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>0</code></td>
-<td>من يُسأل أولًا، والأقل قيمة أولًا. الحسابات التي تشترك في الأولوية تُسأل بحسب ترتيبها في الملف، إلا أن الحساب الذي لديه اتصال حر يُفضَّل على الحساب الذي استُنفدت حصته، وبذلك يتقاسم حسابان متساويان الحمل.</td>
+<td>من يُسأل أولاً، والأقل أولاً. الحسابات التي لها الأولوية نفسها تُسأل بالترتيب الذي كُتبت به، مع تفضيل الحساب الذي لديه اتصال متاح على الحساب الذي استُنفدت حصته، فيتقاسم الحسابان المتساويان الحمل.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>backup</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>false</code></td>
-<td>يُعلِّم الحساب كحساب احتياطي، ولا يُستشار إلا بعد أن يرد كل حساب أساسي بـ <em>no such article</em>. كون الحساب الأساسي <strong>مشغولًا</strong> لا يكفي: ينتظره zurg بدلًا من إنفاق بايتات محسوبة على شيء كان حساب غير محدود سيوفره.</td>
+<td>يحدد حساباً احتياطياً مدفوعاً، ولا يُستشار إلا بعد أن يجيب كل حساب أساسي بـ <em>no such article</em>. مجرد <strong>انشغال</strong> الحساب الأساسي لا يكفي، إذ ينتظر zurg إلى أن يتفرغ بدل أن ينفق بايتات محسوبة على شيء كان حساب غير محدود سيقدمه.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>backbone</code></td>
 <td>string</td>
 <td><code translate="no" v-pre>&quot;&quot;</code></td>
-<td>مخزن المقالات الذي يشير إليه هذا الحساب. الحسابان اللذان يشتركان في backbone يحتويان على المقالات نفسها، لذلك إذا قال أحدهما إن المقال غير موجود، يُتخطى الآخر بدلًا من طرح السؤال نفسه عليه.</td>
+<td>مخزن المقالات الذي يُحل إليه هذا الحساب. الحسابان اللذان يشتركان في backbone واحد يحملان المقالات نفسها، لذلك إذا قال أحدهما إنه لا يملك المقال تُتجاوز الحساب الآخر بدل أن يُسأل السؤال نفسه.</td>
 </tr>
 </tbody>
 </table>
@@ -907,18 +907,18 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
           backup: true
           backbone: omicron</code></pre>
 </doc-codeblock></div>
-<p>الفحص الشامل الذي يقرر ما إذا كان الإصدار يحتاج إلى إصلاح يسأل كل حساب قبل أن يعتبر المقال مفقودًا، فلا يؤدي وجود ثغرات عند مزوّد واحد إلى إعادة بناء PAR2 إذا كان مزوّد آخر ما زال قادرًا على تقديمه.</p>
-<p>مفتاح على المستوى الأعلى يتحكم في ما تتركه عمليات الإصلاح:</p>
-<retype-table copy-text="| الخيار | النوع | القيمة الافتراضية | الوصف |
+<p>يتحقق الإحصاء الذي يقرر ما إذا كان الإصدار يحتاج إلى إصلاح من كل حساب قبل اعتبار المقال مفقوداً، فلا يُشغَّل إعادة بناء PAR2 لإصدار يملك أحد المزوّدين فيه ثغرات بينما يستطيع مزوّد آخر تقديمه.</p>
+<p>يتحكم مفتاح على المستوى الأعلى فيما تتركه عمليات الإصلاح خلفها:</p>
+<retype-table copy-text="| الخيار | النوع | الافتراضي | الوصف |
 |--------|------|---------|-------------|
-| `par2_patch_cache_mb` | int | `512` | مقدار المساحة التي يمكن أن تشغلها البايتات التي أعادت عملية إصلاح PAR2 بناءها داخل `data/par2/`. هذه البايتات هي الشيء الوحيد الذي لا يستطيع القارئ أن يطلبه من خادم الأخبار مرة أخرى، لأن المقالات التي كانت تحملها قد زالت. لذلك فإن الاحتفاظ بها يعني ألا يتسبب إعادة التشغيل في قراءة كاملة للإصدار لاسترجاع الميغابايتات القليلة نفسها. يُخزَّن فقط نطاق المقالات الميتة، وهو بضعة ميغابايتات في كل إصدار متضرر؛ وتُحذف الإصدارات كاملة، الأقل استخدامًا أولًا، عند تجاوز الميزانية. القيمة السالبة تُوقف الحفظ وتُبقي الإصلاحات في الذاكرة طوال عمر العملية. |">
+| `par2_patch_cache_mb` | int | `512` | المساحة التي يمكن أن تشغلها البايتات التي أعادت عملية إصلاح PAR2 بناءها داخل `data/par2/`. هذه البايتات هي الشيء الوحيد الذي لا يستطيع القارئ أن يطلبه من خادم الأخبار مرة أخرى، لأن المقالات التي تحملها لم تعد موجودة. لذلك فإن الاحتفاظ بها يعني أن إعادة التشغيل لا تكلّف إعادة قراءة كاملة للإصدار لاسترجاع الميغابايتات القليلة نفسها. تُخزَّن فقط مقاطع المقالات المفقودة، وهي بضعة ميغابايتات في كل إصدار متضرر. تُحذف الإصدارات كاملة، الأقل استخداماً مؤخراً أولاً، عند تجاوز الميزانية. القيمة السالبة تُوقف الاحتفاظ وتُبقي الإصلاحات في الذاكرة طوال عمر العملية. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>الخيار</th>
 <th>النوع</th>
-<th>القيمة الافتراضية</th>
+<th>الافتراضي</th>
 <th>الوصف</th>
 </tr>
 </thead>
@@ -927,24 +927,24 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <td><code translate="no" v-pre>par2_patch_cache_mb</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>512</code></td>
-<td>مقدار المساحة التي يمكن أن تشغلها البايتات التي أعادت عملية إصلاح PAR2 بناءها داخل <code translate="no" v-pre>data/par2/</code>. هذه البايتات هي الشيء الوحيد الذي لا يستطيع القارئ أن يطلبه من خادم الأخبار مرة أخرى، لأن المقالات التي كانت تحملها قد زالت. لذلك فإن الاحتفاظ بها يعني ألا يتسبب إعادة التشغيل في قراءة كاملة للإصدار لاسترجاع الميغابايتات القليلة نفسها. يُخزَّن فقط نطاق المقالات الميتة، وهو بضعة ميغابايتات في كل إصدار متضرر؛ وتُحذف الإصدارات كاملة، الأقل استخدامًا أولًا، عند تجاوز الميزانية. القيمة السالبة تُوقف الحفظ وتُبقي الإصلاحات في الذاكرة طوال عمر العملية.</td>
+<td>المساحة التي يمكن أن تشغلها البايتات التي أعادت عملية إصلاح PAR2 بناءها داخل <code translate="no" v-pre>data/par2/</code>. هذه البايتات هي الشيء الوحيد الذي لا يستطيع القارئ أن يطلبه من خادم الأخبار مرة أخرى، لأن المقالات التي تحملها لم تعد موجودة. لذلك فإن الاحتفاظ بها يعني أن إعادة التشغيل لا تكلّف إعادة قراءة كاملة للإصدار لاسترجاع الميغابايتات القليلة نفسها. تُخزَّن فقط مقاطع المقالات المفقودة، وهي بضعة ميغابايتات في كل إصدار متضرر. تُحذف الإصدارات كاملة، الأقل استخداماً مؤخراً أولاً، عند تجاوز الميزانية. القيمة السالبة تُوقف الاحتفاظ وتُبقي الإصلاحات في الذاكرة طوال عمر العملية.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>وخياران يتحكمان في ما يكلّفه ملف NZB المحلَّل من الذاكرة:</p>
-<retype-table copy-text="| الخيار | النوع | القيمة الافتراضية | الوصف |
+<p>ويتحكم خياران في تكلفة قائمة NZB المحللة من حيث الذاكرة:</p>
+<retype-table copy-text="| الخيار | النوع | الافتراضي | الوصف |
 |--------|------|---------|-------------|
-| `nzb_segments` | string | `mmap` على Linux/macOS/BSD، و`resident` على Windows | كيف يُحتفظ بقائمة المقالات الخاصة بملف NZB بعد تحليله. **يتطلب إعادة تشغيل.** يكتب `mmap` القوائم إلى `data/nzb-index/&lt;id&gt;.bin` ويربط هذا الملف عند الحاجة، فتعيش البايتات في الـ page cache بدلًا من كومة zurg. يفرّغ `reparse` هذه القوائم بعد أن يستقر الإصدار، ويعيد قراءة ملف NZB من القرص عندما تحتاج قراءة أو إصلاح إليها، فلا يكلّف أي مساحة قرص. يبقي `resident` كل واحدة منها في الذاكرة طوال عمر العملية — **السلوك السابق**، وهو ما كانت تفعله كل النسخ السابقة. أي قيمة غير معروفة تأخذ القيمة الافتراضية وتُذكر في تحذير عند البدء؛ والوضع الفعلي المعمول به يُسجَّل عند البدء في كل الأحوال. |
-| `nzb_segments_idle_secs` | int | `120` | المدة التي تبقى فيها قائمة مقالات الإصدار بعد آخر قراءة له، ضمن الأوضاع الكسولة. **يتطلب إعادة تشغيل.** تعمل عملية التنظيف كل 30 ثانية، لذلك فإن 10 هي أقصر نافذة يمكنها تطبيقها، وهي الحد الأدنى في Dashboard. تُتجاهل تحت `resident`، لأنه لا يعيد شيئًا أبدًا. القيمة `0` تأخذ القيمة الافتراضية. |">
+| `nzb_segments` | string | `mmap` على Linux وmacOS وBSD، و`resident` على Windows | كيفية الاحتفاظ بقائمة المقالات الخاصة بملف NZB المحلل. **يحتاج إلى إعادة تشغيل.** يكتب `mmap` القوائم إلى `data/nzb-index/&lt;id&gt;.bin` ويربط هذا الملف عند الحاجة، فتعيش البايتات في page cache بدل أن تبقى في heap الخاص بـ zurg. يحرر `reparse` البايتات بعد أن يستقر الإصدار، ويعيد قراءة ملف NZB من القرص عندما تحتاجه قراءة أو عملية إصلاح، دون أن يكلّف أي مساحة على القرص. يُبقي `resident` كل قائمة في الذاكرة طوال عمر العملية، وهذا **السلوك السابق**، وهو ما كانت تفعله كل النسخ الأقدم. أي قيمة غير معروفة تأخذ الافتراضي، ويُذكر ذلك في تحذير عند بدء التشغيل. يُسجَّل الوضع الفعلي المعمول به عند بدء التشغيل في كل الأحوال. |
+| `nzb_segments_idle_secs` | int | `120` | المدة التي تُحفظ فيها قائمة مقالات الإصدار بعد آخر قراءة له، في الأوضاع الكسولة. **يحتاج إلى إعادة تشغيل.** تعمل عملية تنظيف كل 30 ثانية، لذلك فإن 10 هي أقصر فترة يمكنها الالتزام بها، وهي الحد الأدنى الذي تعرضه لوحة Dashboard. يُتجاهل تحت `resident` لأنه لا يعيد أي شيء أبداً. القيمة `0` تأخذ الافتراضي. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>الخيار</th>
 <th>النوع</th>
-<th>القيمة الافتراضية</th>
+<th>الافتراضي</th>
 <th>الوصف</th>
 </tr>
 </thead>
@@ -952,22 +952,21 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <tr>
 <td><code translate="no" v-pre>nzb_segments</code></td>
 <td>string</td>
-<td><code translate="no" v-pre>mmap</code> على Linux/macOS/BSD، و<code translate="no" v-pre>resident</code> على Windows</td>
-<td>كيف يُحتفظ بقائمة المقالات الخاصة بملف NZB بعد تحليله. <strong>يتطلب إعادة تشغيل.</strong> يكتب <code translate="no" v-pre>mmap</code> القوائم إلى <code translate="no" v-pre>data/nzb-index/&lt;id&gt;.bin</code> ويربط هذا الملف عند الحاجة، فتعيش البايتات في الـ page cache بدلًا من كومة zurg. يفرّغ <code translate="no" v-pre>reparse</code> هذه القوائم بعد أن يستقر الإصدار، ويعيد قراءة ملف NZB من القرص عندما تحتاج قراءة أو إصلاح إليها، فلا يكلّف أي مساحة قرص. يبقي <code translate="no" v-pre>resident</code> كل واحدة منها في الذاكرة طوال عمر العملية — <strong>السلوك السابق</strong>، وهو ما كانت تفعله كل النسخ السابقة. أي قيمة غير معروفة تأخذ القيمة الافتراضية وتُذكر في تحذير عند البدء؛ والوضع الفعلي المعمول به يُسجَّل عند البدء في كل الأحوال.</td>
+<td><code translate="no" v-pre>mmap</code> على Linux وmacOS وBSD، و<code translate="no" v-pre>resident</code> على Windows</td>
+<td>كيفية الاحتفاظ بقائمة المقالات الخاصة بملف NZB المحلل. <strong>يحتاج إلى إعادة تشغيل.</strong> يكتب <code translate="no" v-pre>mmap</code> القوائم إلى <code translate="no" v-pre>data/nzb-index/&lt;id&gt;.bin</code> ويربط هذا الملف عند الحاجة، فتعيش البايتات في page cache بدل أن تبقى في heap الخاص بـ zurg. يحرر <code translate="no" v-pre>reparse</code> البايتات بعد أن يستقر الإصدار، ويعيد قراءة ملف NZB من القرص عندما تحتاجه قراءة أو عملية إصلاح، دون أن يكلّف أي مساحة على القرص. يُبقي <code translate="no" v-pre>resident</code> كل قائمة في الذاكرة طوال عمر العملية، وهذا <strong>السلوك السابق</strong>، وهو ما كانت تفعله كل النسخ الأقدم. أي قيمة غير معروفة تأخذ الافتراضي، ويُذكر ذلك في تحذير عند بدء التشغيل. يُسجَّل الوضع الفعلي المعمول به عند بدء التشغيل في كل الأحوال.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>nzb_segments_idle_secs</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>120</code></td>
-<td>المدة التي تبقى فيها قائمة مقالات الإصدار بعد آخر قراءة له، ضمن الأوضاع الكسولة. <strong>يتطلب إعادة تشغيل.</strong> تعمل عملية التنظيف كل 30 ثانية، لذلك فإن 10 هي أقصر نافذة يمكنها تطبيقها، وهي الحد الأدنى في Dashboard. تُتجاهل تحت <code translate="no" v-pre>resident</code>، لأنه لا يعيد شيئًا أبدًا. القيمة <code translate="no" v-pre>0</code> تأخذ القيمة الافتراضية.</td>
+<td>المدة التي تُحفظ فيها قائمة مقالات الإصدار بعد آخر قراءة له، في الأوضاع الكسولة. <strong>يحتاج إلى إعادة تشغيل.</strong> تعمل عملية تنظيف كل 30 ثانية، لذلك فإن 10 هي أقصر فترة يمكنها الالتزام بها، وهي الحد الأدنى الذي تعرضه لوحة Dashboard. يُتجاهل تحت <code translate="no" v-pre>resident</code> لأنه لا يعيد أي شيء أبداً. القيمة <code translate="no" v-pre>0</code> تأخذ الافتراضي.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>يستحق هذه المقايضة أن تُقال بوضوح، لأنها ليست المقايضة المعتادة بين الذاكرة والسرعة. عملية السرد — مثل تحديث المكتبة، أو فحص البصمة، أو سؤال *arr عما إذا كانت مهمة قد استقرت — لا تمسّ أي مقال في أي وضع: اسم الملف وحجمه وعدد مقالاته تُجاب من الإدخال نفسه. ما تكلّفه الأوضاع الكسولة هو القراءة <em>الأولى</em> لإصدار لم يلمسه أحد منذ <code translate="no" v-pre>nzb_segments_idle_secs</code>، وما توفره هو الكومة التي تشغلها قوائم المقالات في بقية الوقت.</p>
-<p>القياس على إصدار من 60 ملفًا و30,000 مقطع (Apple M3 Pro):</p>
-<retype-table copy-text="| | الكومة لكل إصدار، بعد الاستقرار | أول قراءة لإصدار خامل | لكل مقال على مسار القراءة |
+<p>تستحق المفاضلة أن تُذكر بوضوح، لأنها ليست المفاضلة المعتادة بين الذاكرة والسرعة. عرض القائمة، مثل تحديث المكتبة أو فحص البصمة أو سؤال *arr عما إذا انتهت مهمة، لا يلمس أي مقال في أي وضع. اسم الملف وحجمه وعدد مقالاته تُجاب من المدخل نفسه. ما تكلفه الأوضاع الكسولة هو القراءة <em>الأولى</em> لإصدار لم يلمسه أحد خلال <code translate="no" v-pre>nzb_segments_idle_secs</code>، وما توفره هو الذاكرة التي تشغلها قوائم المقالات في باقي الوقت. القياسات على إصدار من 60 ملفاً و30,000 مقطع (Apple M3 Pro):</p>
+<retype-table copy-text="| | الذاكرة لكل إصدار، بعد الاستقرار | أول قراءة لإصدار خامل | لكل مقال في مسار القراءة |
 |---|---|---|---|
 | `resident` | 1.74 MB (58 B/segment) | — | 6 ns |
 | `reparse` | 21.3 kB (0.71 B/segment) | 39 ms | 52 ns |
@@ -977,9 +976,9 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <thead>
 <tr>
 <th> </th>
-<th>الكومة لكل إصدار، بعد الاستقرار</th>
+<th>الذاكرة لكل إصدار، بعد الاستقرار</th>
 <th>أول قراءة لإصدار خامل</th>
-<th>لكل مقال على مسار القراءة</th>
+<th>لكل مقال في مسار القراءة</th>
 </tr>
 </thead>
 <tbody>
@@ -1005,9 +1004,9 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 </table>
 </div>
 </retype-table>
-<p>ثلثا إعادة تحميل <code translate="no" v-pre>mmap</code> هو حساب المجموع الاختباري (checksum) على الفهرس الذي تم ربطه للتو — أما الربط نفسه فيستغرق 0.08 ms — وهذا الثمن يستحق الدفع: من دونه، سيُقدَّم بايت واحد تالف داخل arena كمعرّف رسالة لم يُنشر أبدًا، فيرد عليه خادم الأخبار بأن المقال ميت، وتقرأ كل طبقة فوقه ذلك على أنه تلف في الإصدار.</p>
-<p>وعلى مكتبة حقيقية — 2,636 ملف NZB و27.6 مليون مقطع، والبرنامج نفسه يعمل ثلاث مرات على المجموعة نفسها، وخامل بعد الفحص:</p>
-<retype-table copy-text="| | مجموعة الذاكرة المقيمة (resident set) | الكومة الحية | استهلاك CPU في الخمول | الفتح البارد، p50 | الفهرس على القرص |
+<p>ثلثا إعادة تحميل <code translate="no" v-pre>mmap</code> يذهبان إلى حساب checksum للفهرس الذي ربطه للتو، أما الربط نفسه فيستغرق 0.08 ms. والتكلفة تستحق ذلك، لأن بايتاً واحداً تالفاً داخل arena سيُقدَّم دون هذا الفحص كمعرّف رسالة لم ينشره أحد، فيرد خادم الأخبار بأنه مقال ميت، وتقرأ كل طبقة أعلى ذلك كتلف في الإصدار.</p>
+<p>وعلى مكتبة حقيقية، أي 2,636 ملف NZB و27.6 مليون مقطع، شغّلنا الملف التنفيذي نفسه ثلاث مرات على المجموعة نفسها، وهو خامل بعد فحص:</p>
+<retype-table copy-text="| | resident set | live heap | idle CPU | cold open, p50 | الفهرس على القرص |
 |---|---|---|---|---|---|
 | `resident` | 2,921 MB | 2,677 MB | 23 % | 806 ms | — |
 | `reparse` | 1,188 MB | 987 MB | 31 % | 1,018 ms | — |
@@ -1017,10 +1016,10 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <thead>
 <tr>
 <th> </th>
-<th>مجموعة الذاكرة المقيمة (resident set)</th>
-<th>الكومة الحية</th>
-<th>استهلاك CPU في الخمول</th>
-<th>الفتح البارد، p50</th>
+<th>resident set</th>
+<th>live heap</th>
+<th>idle CPU</th>
+<th>cold open, p50</th>
 <th>الفهرس على القرص</th>
 </tr>
 </thead>
@@ -1053,7 +1052,7 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 </table>
 </div>
 </retype-table>
-<p>الفتح الدافئ وإنتاجية البث ووقت البدء كانت متطابقة لا فرق بينها. يُعد <code translate="no" v-pre>mmap</code> الخيار الافتراضي حيثما وُجد ربط حقيقي للذاكرة، لأنه يتفوق في كل المعايير عدا القرص، بما فيها الفتح البارد، إذ إن ربط arena مكتوبة هو استدعاء نظام واحد، بينما إعادة تحليل NZB تعني ميغابايتات من XML. يكلّف نحو 55 بايتًا من القرص لكل مقال وكتابة إضافية واحدة لكل إصدار عند الفحص؛ يُعاد كتابة الفهرس كلما تغيّر ملف NZB ويُحذف عند حذفه. اختر <code translate="no" v-pre>reparse</code> على مضيف لا يجب أن يكبر فيه <code translate="no" v-pre>data/</code>. على Windows لا يوجد ربط للذاكرة، إذ سيُقرأ الفهرس إلى الكومة، وهذا يعني الذاكرة المقيمة <em>بالإضافة إلى</em> إعادة تحميل، لذلك يبقى الافتراضي هناك <code translate="no" v-pre>resident</code>، و<code translate="no" v-pre>reparse</code> هو الوضع الكسول الجدير بالاختيار.</p>
+<p>لم تختلف عمليات الفتح الدافئة وإنتاجية البث وزمن بدء التشغيل بشكل ملحوظ. يُعد <code translate="no" v-pre>mmap</code> الافتراضي حيثما وُجد ربط فعلي للذاكرة، لأنه يتفوق في كل المحاور باستثناء القرص، بما في ذلك الفتح البارد، إذ إن ربط arena مكتوبة هو استدعاء نظام واحد، في حين أن إعادة تحليل ملف NZB تعني ميغابايتات من XML. يكلّف ذلك نحو 55 بايت على القرص لكل مقال، وكتابة إضافية واحدة لكل إصدار عند الفحص. يُعاد بناء الفهرس كلما تغيّر ملف NZB، ويُحذف عند حذف الملف. اختر <code translate="no" v-pre>reparse</code> على جهاز لا يجوز أن ينمو فيه <code translate="no" v-pre>data/</code>. أما على Windows فلا يوجد ربط ذاكرة، لأن الفهرس سيُقرأ إلى heap، وهذا يعني الذاكرة المقيمة <em>بالإضافة إلى</em> إعادة تحميل، لذلك يبقى الافتراضي هناك <code translate="no" v-pre>resident</code>، ويكون <code translate="no" v-pre>reparse</code> هو الوضع الكسول الذي يستحق الاختيار.</p>
 <h2 id="2-media-server-integration">2. التكامل مع خادم الوسائط</h2>
 <p>اربط zurg بخادم الوسائط الخاص بك حتى تعمل تحديثات المكتبة ومطابقة البيانات الوصفية ومراقبة قائمة المشاهدة تلقائيًا.</p>
 <h3 id="premiumize-debrid-link-and-offcloud">Premiumize وDebrid-Link وOffcloud</h3>
@@ -1475,55 +1474,58 @@ watchlist:
 </retype-table>
 <p><strong>لماذا اللقطات</strong>، مع أن Plex يأخذ نسخته الاحتياطية بنفسه كل ليلة: الخطر أن يتعرض مسار التركيب لاضطراب أثناء فحص Plex، وهذا قد يفرغ المكتبة في ثوانٍ. قد تكون النسخة الليلية قديمة بـ24 ساعة في تلك اللحظة؛ أما اللقطة التي تُؤخذ قبل أن يلمس zurg نقطة التركيب فعمرها ثوانٍ فقط.</p>
 <h4 id="what-the-trash-sweep-will-never-remove">ما الذي لن تزيله عملية تنظيف المهملات أبدًا</h4>
+<p>سلة المهملات في Plex ليست قائمة بالأشياء التي يجوز حذفها. هي قائمة من المرشحين للحذف، وكثير منهم خاطئ:</p>
 <ul>
-<li><strong>عنصر ما زال يحتوي على ملف.</strong> يضع Plex علامة حذف على الفيلم كاملًا عندما يختفي إصدار واحد منه، لذلك يكون العنصر الموجود في سلة المهملات غالبًا ما زالت فيه إصدارات تعمل. تحذف عملية التنظيف النسخة الوهمية بدلًا من ذلك، فيعود العنصر من سلة المهملات مع مجموعاته وصوره الفنية وحالة المشاهدة و<code translate="no" v-pre>added_at</code> سليمة. إذا فشل الإصلاح لأي سبب، يُترك العنصر <strong>دون مساس</strong>، فيبقى في مكتبتك مع أيقونة سلة المهملات الخاصة به. لا يُحذف أبدًا.</li>
-<li><strong>مسلسل أو موسم ما زالت حلقاته موجودة.</strong> هذه العناصر لا تحمل أي ملفات أصلًا، لذا لا شيء في التركيب يبرر إزالة أيٍّ منها.</li>
-<li><strong>أي عنصر لم تتأكد العملية بشكل فردي من أن ملفه مفقود</strong>، مباشرةً قبل إزالته.</li>
+<li><strong>عنصر ما زال يحتوي على ملف.</strong> يضع Plex علامة حذف على الفيلم بأكمله عندما تختفي نسخة واحدة منه، لذلك يحتوي العنصر الموجود في السلة غالبًا على نسخ ما زالت تعمل. بدلًا من ذلك، تزيل عملية التنظيف النسخة الوهمية، فيعود العنصر من السلة وتبقى مجموعاته وصوره وحالة مشاهدته و<code translate="no" v-pre>added_at</code> سليمة كما كانت. إذا فشلت هذه الإصلاحة لأي سبب، يُترك العنصر <strong>دون مساس</strong>، فيبقى في مكتبتك مع أيقونة سلة المهملات الخاصة به. لا يُحذف أبدًا.</li>
+<li><strong>مسلسل أو موسم ما زالت حلقاته موجودة.</strong> هذه العناصر لا تحمل أي ملفات أصلاً، لذلك لا يوجد ما في التركيب يبرر إزالتها.</li>
+<li><strong>أي عنصر لم تتأكد العملية بشكل فردي من غياب ملفه</strong>، مباشرةً قبل إزالته.</li>
 </ul>
-<p>تتم الإزالة لكل عنصر على حدة، وليس عبر <code translate="no" v-pre>emptyTrash</code> الخاص بـ Plex. <code translate="no" v-pre>emptyTrash</code> يعمل على مستوى القسم كله، وسيأخذ بالضبط العناصر المذكورة أعلاه، وهذا هو الشيء الوحيد الذي يجب ألا تفعله عملية التنظيف.</p>
+<p>تتم الإزالة لكل عنصر على حدة، لا عبر <code translate="no" v-pre>emptyTrash</code> الخاص بـ Plex. فالأمر <code translate="no" v-pre>emptyTrash</code> يعمل على القسم بأكمله، وسيلتقط تحديدًا المدخلات المذكورة أعلاه، وهذا بالضبط ما يجب ألا تفعله عملية التنظيف.</p>
 <h4 id="zurg-already-knows-whether-it-is-coming-back">zurg يعرف بالفعل ما إذا كان سيعود</h4>
-<retype-table copy-text="| حكم zurg | المسح |
+<p>لكل ملف غائب، تسأل عملية المسح حالة الإصلاح الخاصة بـ zurg قبل أن تلجأ إلى المؤقّت:</p>
+<retype-table copy-text="| حكم zurg | ما تفعله عملية المسح |
 |---|---|
-| الملف ما زال يظهر (الفلاتر تُخفيه عن نقطة التركيب) | يرجع إلى نافذة العمر |
-| معطوب، والإصلاح لم يستسلم بعد | **يُبقي المدخل**، مهما طال وقت الإصلاح |
-| معطوب بسبب لا يمكن إصلاحه نهائياً (infringing، invalid، not allowed، …) | **يحذفه فوراً**، فالانتظار لن يعيده |
-| لا يوجد حكم، لأن التورنت خرج من الحساب تماماً، أو لأن المسار لا يُحلّ | يرجع إلى نافذة العمر |">
+| ما زال الملف قابلاً للقراءة (الفلاتر تخفيه عن الـ mount) | تعود إلى نافذة العمر |
+| معطّل، والإصلاح لم يستسلم بعد | **تحتفظ بالعنصر**، مهما استغرق الإصلاح من وقت |
+| معطّل بسبب دائم لا يمكن إصلاحه (infringing، invalid، not allowed، …) | **تحذفه فوراً** لأن الانتظار لن يعيده |
+| لا يوجد حكم — الـ torrent غادر الحساب تماماً، أو أن المسار لا يُحلّ | تعود إلى نافذة العمر |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>حكم zurg</th>
-<th>المسح</th>
+<th>ما تفعله عملية المسح</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>الملف ما زال يظهر (الفلاتر تُخفيه عن نقطة التركيب)</td>
-<td>يرجع إلى نافذة العمر</td>
+<td>ما زال الملف قابلاً للقراءة (الفلاتر تخفيه عن الـ mount)</td>
+<td>تعود إلى نافذة العمر</td>
 </tr>
 <tr>
-<td>معطوب، والإصلاح لم يستسلم بعد</td>
-<td><strong>يُبقي المدخل</strong>، مهما طال وقت الإصلاح</td>
+<td>معطّل، والإصلاح لم يستسلم بعد</td>
+<td><strong>تحتفظ بالعنصر</strong>، مهما استغرق الإصلاح من وقت</td>
 </tr>
 <tr>
-<td>معطوب بسبب لا يمكن إصلاحه نهائياً (infringing، invalid، not allowed، …)</td>
-<td><strong>يحذفه فوراً</strong>، فالانتظار لن يعيده</td>
+<td>معطّل بسبب دائم لا يمكن إصلاحه (infringing، invalid، not allowed، …)</td>
+<td><strong>تحذفه فوراً</strong> لأن الانتظار لن يعيده</td>
 </tr>
 <tr>
-<td>لا يوجد حكم، لأن التورنت خرج من الحساب تماماً، أو لأن المسار لا يُحلّ</td>
-<td>يرجع إلى نافذة العمر</td>
+<td>لا يوجد حكم — الـ torrent غادر الحساب تماماً، أو أن المسار لا يُحلّ</td>
+<td>تعود إلى نافذة العمر</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>العنصر الذي له عدة نسخ يُقيَّم كوحدة واحدة: إذا كانت نسخة واحدة ما زالت قيد الإصلاح، يُبقى المدخل كله. ولا يُعتبر المدخل ميتاً إلا إذا كانت كل نسخه كذلك. فشل الاستعلام لا يعطي أي إذن بالحذف أبداً. كل ما لا يستطيع zurg تأكيده يُعالَج بنافذة العمر أدناه، تماماً كما كان من قبل.</p>
+<p>يُقيَّم العنصر الذي يحتوي على عدة إصدارات ككتلة واحدة: إصدار واحد ما زال تحت الإصلاح يُبقي العنصر كله، ولا يُعتبر العنصر ميتاً إلا عندما تكون كل إصداراته ميتة. فشل الاستعلام لا يعطي أي حق في الحذف أبداً، وكل ما لا يستطيع zurg أن يضمنه يُعالَج بنافذة العمر أدناه، تماماً كما كان من قبل.</p>
 <h4 id="the-trash-icon-is-a-status-so-removal-waits">أيقونة المهملات حالة، لذلك تنتظر الإزالة</h4>
+<p>لدى Plex ثلاث حالات، والحالة الوسطى فقط هي التي تظهر كمشكلة:</p>
 <retype-table copy-text="| الحالة | ما تراه |
 |---|---|
-| نشط | عنصر عادي يعمل ويُشغَّل |
-| **في سلة المهملات** | العنصر **ما زال في مكتبتك ويُحتسب ضمنها**، باهت اللون مع **أيقونة سلة مهملات حمراء**، ولا يُشغَّل |
-| محذوف نهائياً | لا شيء: العنصر اختفى من Plex تماماً |">
+| Live | عنصر عادي يعمل بشكل طبيعي |
+| **Trashed** | العنصر **ما زال في مكتبتك وما زال محسوبًا**، باهتًا مع **أيقونة سلة مهملات حمراء**، ولن يعمل |
+| Purged | لا شيء — العنصر محذوف من Plex تمامًا |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1534,25 +1536,25 @@ watchlist:
 </thead>
 <tbody>
 <tr>
-<td>نشط</td>
-<td>عنصر عادي يعمل ويُشغَّل</td>
+<td>Live</td>
+<td>عنصر عادي يعمل بشكل طبيعي</td>
 </tr>
 <tr>
-<td><strong>في سلة المهملات</strong></td>
-<td>العنصر <strong>ما زال في مكتبتك ويُحتسب ضمنها</strong>، باهت اللون مع <strong>أيقونة سلة مهملات حمراء</strong>، ولا يُشغَّل</td>
+<td><strong>Trashed</strong></td>
+<td>العنصر <strong>ما زال في مكتبتك وما زال محسوبًا</strong>، باهتًا مع <strong>أيقونة سلة مهملات حمراء</strong>، ولن يعمل</td>
 </tr>
 <tr>
-<td>محذوف نهائياً</td>
-<td>لا شيء: العنصر اختفى من Plex تماماً</td>
+<td>Purged</td>
+<td>لا شيء — العنصر محذوف من Plex تمامًا</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>أيقونة سلة المهملات هي التنبيه الوحيد الذي تحصل عليه بأن محتوى ما قد فُقد، وحذف العنصر نهائياً يُزيل هذا التنبيه معه: يتوقف العنصر عن أن يبدو معطلاً، ويتوقف ببساطة عن الوجود. لذلك يبقى العنصر الذي لا يملك zurg حكماً بشأنه في مكانه حتى يحمل الأيقونة لمدة <code translate="no" v-pre>plex_trash_sweep_min_age_days</code>. هذه المدة هي فرصتك لرؤيته وإعادة الحصول عليه. وأي عنصر يبقى معطلاً بعد ذلك كان مجرد نفايات تستحق الحذف.</p>
-<p>كما أنها تعمل كطبقة أمان ثالثة إلى جانب الحدود وفحص التوصيل (mount)، فمشكلة التوصيل العابرة تُحل من تلقاء نفسها قبل أن تنقضي هذه المدة.</p>
-<p>تنطبق فترة السماح على <strong>الإزالة فقط</strong>. الإصلاح يعيد عنصراً قابلاً للتشغيل إلى مكتبتك، لذلك يحدث في المسح التالي في كل الأحوال، فالانتظار سيترك عنصراً يعمل يحمل أيقونة سلة مهملات دون سبب.</p>
-<p>لا تؤثر أي من هذه الحالات على الملفات. فالملف كان قد اختفى أصلاً من التوصيل، وهذا ما تسبب في الشاهد (tombstone)، ولا يُحذف أي شيء من حسابك لدى خدمة debrid.</p>
+<p>أيقونة سلة المهملات هي الإشارة الوحيدة التي تخبرك بأن المحتوى قد اختفى، وحذف العنصر يزيل هذه الإشارة معه: يتوقف العنصر عن الظهور كعنصر معطوب، ويتوقف ببساطة عن الوجود. لذلك يبقى أي عنصر لا يصدر zurg حكمًا بشأنه دون مساس حتى يحمل الأيقونة لمدة <code translate="no" v-pre>plex_trash_sweep_min_age_days</code>. هذه المدة هي فرصتك لرؤيته وإعادة الحصول عليه. وأي عنصر ما زال معطوبًا بعد ذلك كان مجرد مخلفات تستحق التنظيف.</p>
+<p>كما أنها تعمل كطبقة أمان ثالثة إلى جانب الحدود وفحص الـ mount، فمشكلة الـ mount العابرة تُحل من تلقاء نفسها long before المدة تنقضي.</p>
+<p>تنطبق فترة السماح على <strong>الإزالة فقط</strong>. الإصلاح يعيد عنصرًا قابلًا للتشغيل إلى مكتبتك، لذلك يحدث في المسح التالي في جميع الأحوال، فالانتظار سيترك عنصرًا يعمل وعليه أيقونة سلة مهملات دون سبب.</p>
+<p>لا تمس أي من هذه الحالات الملفات. الملف كان قد اختفى من الـ mount أصلًا، وهذا ما سبب الـ tombstone، ولا يُحذف شيء أبدًا من حسابك لدى مزود الـ debrid.</p>
 <h4 id="when-it-refuses-to-run">متى يرفض العمل</h4>
 <p>ليس zurg هو من يدير rclone (<code translate="no" v-pre>rclone_enabled: false</code>)، فهو لا يستطيع أن يضمن تركيبًا (mount) لا يملكه، لذلك لا يعني &quot;الملف مفقود&quot; شيئًا.
 rclone غير مشغّل، أو التركيب لا يقرأ. يفتح الفحص ملفًا ويقرأه بدلًا من استدعاء <code translate="no" v-pre>stat</code>، لأن <code translate="no" v-pre>stat</code> يُجاب من ذاكرة التخزين المؤقت للأدلة في rclone، فيستمر في النجاح طويلًا بعد أن تتوقف القراءة فعليًا.
@@ -1715,44 +1717,43 @@ save_strm_files: false</code></pre>
 <p><strong>أبقِ قراءات التثبيت مُمرَّرة عبر zurg (الافتراضي) للتشغيل المشترك من debrid.</strong> يتتبع Real-Debrid عنوان IP العام لكل جهة تنزيل؛ واستخدام الحساب نفسه من عدة عناوين IP يُكسب تحذير مشاركة حتى لو نجح التنزيل. أبقِ كل استخدام لذلك الحساب على عنوان IP عام واحد، بما في ذلك فحوصات الخادم والتحويلات، لا تنزيلات المشغّل فقط. روابط تنزيل TorBox تحتوي مفتاح API كاملاً في <code translate="no" v-pre>?token=</code>، لذا فإن إعادة التوجيه تمنح كل عميل وكل حساب مستخدم مشترك صلاحية الوصول، بما فيها الحذف؛ وقد تحتفظ سجلات المشغّل وسجل المتصفح بهذا المفتاح. لا تسلّم روابط TorBox لعملاء غير موثوقين.</p>
 <p>تنطبق هذه المخاطر على إعادة توجيه <code translate="no" v-pre>disable_stream_proxy: true</code> في التثبيت وعلى إعادة التوجيه إلى <code translate="no" v-pre>/strm/</code> معاً. إبقاء <code translate="no" v-pre>disable_stream_proxy: false</code> <strong>لا</strong> يجعل تشغيل <code translate="no" v-pre>.strm</code> مُمرَّراً أو آمناً للمشاركة عن بُعد.</p>
 <h4 id="what-disable_stream_proxy-does-and-does-not-reach">ما الذي يصل إليه <code translate="no" v-pre>disable_stream_proxy</code> وما الذي لا يصل إليه</h4>
-<p>يتحكم هذا الإعداد في التركيب (mount) فقط، ولا يؤثر على نقطة النهاية <code translate="no" v-pre>/strm/</code> أبداً، بغضّ النظر عن المزوّد:</p>
-<retype-table copy-text="| القراءة تأتي عبر | Real-Debrid / TorBox / AllDebrid | Usenet |
+<p>هذا الإعداد يتحكم في التركيب فقط. ولا يؤثر على نقطة النهاية <code translate="no" v-pre>/strm/</code> مع أي خلفية:</p>
+<retype-table copy-text="| طريقة وصول القراءة | Real-Debrid / TorBox / AllDebrid | Usenet |
 |---|---|---|
-| التركيب، مع تفعيل البروكسي (الافتراضي) | عبر البروكسي الخاص بـ zurg | عبر البروكسي |
-| التركيب، مع تعطيل البروكسي | `302` إلى رابط الحساب | عبر البروكسي — لا يوجد رابط لإعادة التوجيه إليه |
-| ملف `.strm`، أيّ من الإعدادين | `307` إلى رابط الحساب | عبر البروكسي |">
+| تركيب، الوكيل مفعّل (الافتراضي) | يمر عبر zurg بالوكيل | عبر الوكيل |
+| تركيب، الوكيل معطّل | `302` إلى رابط الحساب | عبر الوكيل، لأنه لا يوجد رابط يمكن التحويل إليه |
+| ملف `.strm`، أيّ من الإعدادين | `307` إلى رابط الحساب | عبر الوكيل |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>القراءة تأتي عبر</th>
+<th>طريقة وصول القراءة</th>
 <th>Real-Debrid / TorBox / AllDebrid</th>
 <th>Usenet</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>التركيب، مع تفعيل البروكسي (الافتراضي)</td>
-<td>عبر البروكسي الخاص بـ zurg</td>
-<td>عبر البروكسي</td>
+<td>تركيب، الوكيل مفعّل (الافتراضي)</td>
+<td>يمر عبر zurg بالوكيل</td>
+<td>عبر الوكيل</td>
 </tr>
 <tr>
-<td>التركيب، مع تعطيل البروكسي</td>
+<td>تركيب، الوكيل معطّل</td>
 <td><code translate="no" v-pre>302</code> إلى رابط الحساب</td>
-<td>عبر البروكسي — لا يوجد رابط لإعادة التوجيه إليه</td>
+<td>عبر الوكيل، لأنه لا يوجد رابط يمكن التحويل إليه</td>
 </tr>
 <tr>
 <td>ملف <code translate="no" v-pre>.strm</code>، أيّ من الإعدادين</td>
 <td><code translate="no" v-pre>307</code> إلى رابط الحساب</td>
-<td>عبر البروكسي</td>
+<td>عبر الوكيل</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>يفتح ملف <code translate="no" v-pre>.strm</code> مشغّلٌ ليست لـ zurg جلسة معه، لذلك لا تستطيع نقطة النهاية إلا أن تسلّم رابطاً يستطيع المشغّل جلبه بنفسه. وتفعيل البروكسي لا يعيد توجيه هذه الحركة عبر zurg.</p>
-<p>والنتيجة التي تستحق الانتباه: القراءات القادمة من ملفات <code translate="no" v-pre>.strm</code> لا تحصل على حساب لعرض النطاق الترددي، ولا على تحويل تلقائي إلى حساب آخر أثناء البث، ولا على كشف الروابط المعطلة، وكلها تحصل عليها قراءة التركيب. لذلك فإن مكتبة تُقدَّم أساساً عبر <code translate="no" v-pre>.strm</code> لن تلاحظ كثيراً أثر <code translate="no" v-pre>disable_stream_proxy</code> في الحالتين.</p>
-<p><code translate="no" v-pre>serve_strm_files</code> و<code translate="no" v-pre>disable_stream_proxy</code> مستقلان، رغم ما كانت تقوله نسخ أقدم من هذه الصفحة. يُقدَّم ملف <code translate="no" v-pre>.strm</code> كنص قبل الوصول إلى أي قرار بخصوص البث، لذلك يمكن تفعيل الإعدادين معاً. لكن مع تفعيل <code translate="no" v-pre>serve_strm_files</code>، يصل كل تشغيل إلى نقطة النهاية <code translate="no" v-pre>/strm/</code>، وهذا هو بالضبط الصف الموجود أعلاه حيث لا يغيّر <code translate="no" v-pre>disable_stream_proxy</code> شيئاً.</p>
+<p>يفتح المشغّل ملف <code translate="no" v-pre>.strm</code> دون أن تكون لدى zurg جلسة معه، لذلك لا تستطيع نقطة النهاية إلا أن تعطيه رابطًا يستطيع المشغّل جلبه بنفسه. وتفعيل الوكيل لا يوجّه هذه الحركة عبر zurg. والنتيجة التي تستحق الانتباه: القراءات القادمة من ملفات <code translate="no" v-pre>.strm</code> لا تحصل على حساب استهلاك النطاق الترددي، ولا على التحويل التلقائي إلى حساب آخر أثناء البث، ولا على اكتشاف الروابط المعطلة، وكلها متاحة لقراءة التركيب. لذلك فإن مكتبة تُقدَّم في معظمها عبر ملفات <code translate="no" v-pre>.strm</code> لن تتأثر كثيرًا بالإعداد <code translate="no" v-pre>disable_stream_proxy</code> في الحالتين.</p>
+<p>إن <code translate="no" v-pre>serve_strm_files</code> و<code translate="no" v-pre>disable_stream_proxy</code> مستقلان، رغم ما كانت تقوله النسخ القديمة من هذه الصفحة. يُقدَّم ملف <code translate="no" v-pre>.strm</code> كنص قبل أن يُتخذ أي قرار بشأن البث، لذلك يمكن تفعيل الإعدادين معًا. لكن مع تفعيل <code translate="no" v-pre>serve_strm_files</code> يصل كل تشغيل إلى نقطة النهاية <code translate="no" v-pre>/strm/</code>، وهذه هي الحالة الموضحة في الصف أعلاه التي لا يغيّر فيها <code translate="no" v-pre>disable_stream_proxy</code> شيئًا.</p>
 <h3 id="file-filtering--detection">تصفية الملفات والكشف عنها</h3>
 <retype-table copy-text="| الخيار | النوع | الافتراضي | الوصف |
 |--------|------|---------|-------------|
@@ -2235,21 +2236,22 @@ ignore_renames: false</code></pre>
 ffprobe_binary: &quot;ffprobe&quot;</code></pre>
 </doc-codeblock></div>
 <h2 id="4-health--repairs-automation">4. الصحة والإصلاحات (الأتمتة)</h2>
+<p>قسم &quot;اضبطه ثم انسه&quot;. يتحكم في طريقة إبقاء zurg لمكتبتك سليمة، عن طريق اكتشاف التورنتات المعطلة وإصلاحها تلقائياً.</p>
 <retype-table copy-text="| الخيار | النوع | الافتراضي | الوصف |
 |--------|------|---------|-------------|
-| `enable_repair` | bool | `true` | يفعّل الإصلاح التلقائي للتورنتات. إذا لم تُضبط القيمة فهي مفعّلة. عندما يصبح تورنت غير متاح (مثلاً عند إزالته من كاش RD)، يحاول zurg العثور على بديل وإضافته. على AllDebrid، يعيد أيضاً تشغيل رابط magnet فشل لسبب يمكن أن تنجح معه المحاولة الثانية، مثل عدم وجود peers أو خطأ في tracker، بدلاً من تركه فاشلاً. **مهم:** يجب ألا يكون الإصلاح مفعّلاً إلا في نسخة zurg واحدة فقط لتجنب التعارض. وإذا كان هذا الخيار و`delete_error_torrents` كلاهما معطّلين، يترك zurg التورنتات الفاشلة في حسابك كما هي، ويسجّلها فقط. |
-| `repair_every_mins` | int | `60` | عدد الدقائق بين كل فحص وآخر يبحث فيه zurg عن التورنتات المعطلة التي تحتاج إلى إصلاح. القيم الأصغر تكتشف المشاكل أسرع، لكنها ترفع استخدام الـ API. |
+| `enable_repair` | bool | `true` | يفعّل الإصلاح التلقائي للتورنتات. إذا لم يُضبط الخيار، يكون مفعّلاً. عندما يصبح تورنت غير متاح (مثلاً عند حذفه من كاش RD)، يحاول zurg العثور على بديل وإضافته. في AllDebrid، يعيد أيضاً تشغيل رابط magnet فشل لسبب يمكن أن تنجح فيه محاولة ثانية، مثل عدم وجود peers أو خطأ في tracker، بدلاً من تركه فاشلاً. **مهم:** ينبغي أن يكون الإصلاح مفعّلاً في نسخة zurg واحدة فقط لتجنب التعارض. مع إيقاف هذا الخيار و`delete_error_torrents` معاً، يترك zurg التورنتات الفاشلة في حسابك كما هي، ولا يسجّل سوى أنها فشلت. |
+| `repair_every_mins` | int | `60` | عدد الدقائق بين كل فحص يبحث فيه zurg عن تورنتات معطلة تحتاج إلى إصلاح. القيم الأصغر تكتشف المشاكل أسرع لكنها تزيد استهلاك API. |
 | `repair_timeout_mins` | int | `30` | أقصى مدة بالدقائق ينتظرها zurg حتى تكتمل عملية الإصلاح. إذا استغرق الإصلاح أكثر من ذلك، يُعلَّم التورنت كمعطل ويُتخطى حتى دورة الإصلاح التالية. |
-| `stalled_download_mins` | int | `10` | الحد الأدنى بالدقائق قبل اعتبار تحميل جارٍ متوقفاً. الحد الفعلي هو `max(GB_downloaded, stalled_download_mins)`، أي أن التحميلات الكبيرة تحصل على وقت أطول تلقائياً. زد هذه القيمة للتورنتات البطيئة أو القليلة الـ seeds (مثل المتتبعات العامة) التي تحتاج إلى وقت أطول لتكتمل. |
-| `restrict_repair_to_cached` | bool | `false` | عند تفعيله، يستخدم zurg التورنتات المخزنة مسبقاً في كاش Real-Debrid فقط للإصلاح. هذا يعني إصلاحاً أسرع لأنه لا ينتظر التحميل، لكن قد يفشل إذا لم يوجد بديل مخزن. وعند تعطيله، يمكن لـ zurg إضافة تورنتات غير مخزنة تحتاج إلى وقت للتحميل. |
-| `only_full_torrent_repair` | bool | `false` | عند تفعيله، يعيد الإصلاح إدخال التورنت كاملاً مع اختيار الملفات الأصلي، أو يتوقف. وإذا فشلت هذه الخطوة الأولى يُعلَّم التورنت معطلاً فوراً، فيتخطى استراتيجيات الأرشيف والملفات الفردية التي كانت ستأتي بعدها. |
-| `check_for_changes_every_secs` | int | `15` | عدد الثواني بين كل مرة يستعلم فيها zurg من Real-Debrid عن التغييرات في المكتبة (تورنتات جديدة، وتورنتات محذوفة، وتغيّر الحالات). القيم الأصغر تعني تحديثات أسرع في خادم الوسائط، لكن مع استدعاءات API أكثر. |
-| `library_resync_every_mins` | int | `10` | عدد الدقائق بين كل مرة يُعاد فيها بناء فحص التغييرات من قائمة كاملة بدلاً من استعلام خفيف. وهذه شبكة أمان تلتقط الانحرافات التي قد يفوتها الاستعلام الخفيف. وهي ليست المدة بين استعلامات zurg. Real-Debrid يتبع مساره الخاص ويتجاهل هذا الخيار. |
-| `library_detail` | string | `resident` | تحديد `resident` يُبقي تفاصيل الملفات في الذاكرة. و`lazy` يحرّر التفاصيل الخاملة. و`auto` يحرّرها فقط عند ضغط ذاكرة مستمر. تشترك كل المزودات في هذه السياسة على مستوى النسخة كلها. يتطلب إعادة تشغيل. انظر [تفاصيل المكتبة](#library-detail). |
-| `library_detail_idle_secs` | int | `300` | الحد الأدنى من الوقت دون قراءة تفاصيل قبل أن يتمكن `lazy` أو `auto` من تحرير جدول. تعمل عملية التنظيف كل 30 ثانية. يتجاهل `resident` هذا الخيار، والقيم الصفرية أو غير الصالحة تستخدم 300. يتطلب إعادة تشغيل. |
-| `downloads_every_mins` | int | `720` | عدد الدقائق بين كل مرة يعيد فيها zurg جلب تنزيلاتك من RD (روابط unrestricted وروابط file locker) ويركّبها. هذه تنزيلات من RD ليست تورنتات. |
-| `delete_error_torrents` | bool | `false` | عند تفعيله، يحذف zurg تلقائياً من RD التورنتات التي في حالة خطأ (مثل التورنتات الميتة التي لا يمكن تنزيلها). يبقي مكتبة RD نظيفة، لكن التورنت يُزال نهائياً. على AllDebrid، إذا كان هناك رابط magnet فاشل يمكن أن تنجح معه المحاولة الثانية، يُعاد تشغيله بدلاً من حذفه حتى مع تعطيل الإصلاح، ولا يُحذف إلا إذا لم تُجدِ إعادة التشغيل. |
-| `on_library_update` | string | `&quot;&quot;` | أمر shell يُنفَّذ كلما اكتشف zurg تغييرات في المكتبة. يُمرَّر مسار كل مجلد تغيّر كوسيطة. يُستخدم عادةً لتشغيل فحص مكتبة Plex/Jellyfin على مجلدات محددة لتحديثات أسرع. |">
+| `stalled_download_mins` | int | `10` | أقل عدد دقائق قبل اعتبار التنزيل الجاري متوقفاً. الحد الفعلي هو `max(GB_downloaded, stalled_download_mins)`، لذلك تحصل التنزيلات الكبيرة على وقت أطول تلقائياً. ارفع هذه القيمة للتورنتات البطيئة أو قليلة البذور (مثل المتتبعات العامة) التي تحتاج إلى وقت أطول لتكتمل. |
+| `restrict_repair_to_cached` | bool | `false` | عند التفعيل (true)، يستخدم zurg فقط التورنتات المخزنة مسبقاً في كاش Real-Debrid للإصلاح. هذا يعني إصلاحات أسرع دون انتظار التنزيل، لكن قد يفشل الإصلاح إذا لم يوجد بديل مخزن. عند الإيقاف (false)، يمكن لـ zurg إضافة تورنتات غير مخزنة تحتاج إلى وقت لتنزيلها. |
+| `only_full_torrent_repair` | bool | `false` | عند التفعيل (true)، يعيد الإصلاح إدخال التورنت كاملاً مع اختيار الملفات الأصلي، أو يتوقف. إذا فشلت هذه الخطوة الأولى، يُعلَّم التورنت معطلاً فوراً، ويتخطى استراتيجيتي الأرشيف والملف الفردي اللتين كانتا ستأتيان بعدها. |
+| `check_for_changes_every_secs` | int | `15` | عدد الثواني بين كل استعلام يجريه zurg إلى Real-Debrid لاكتشاف تغييرات المكتبة (تورنتات جديدة، وتورنتات محذوفة، وتغيّر الحالات). القيم الأصغر تعني تحديثات أسرع في خادم الوسائط، لكنها تزيد استدعاءات API. |
+| `library_resync_every_mins` | int | `10` | عدد الدقائق بين إعادة بناء فحص التغييرات من قائمة كاملة بدلاً من استعلام خفيف. هذه شبكة أمان تلتقط الانحرافات التي قد يفوتها الاستعلام الخفيف. وهي ليست تكراراً لاستطلاع zurg. لا يستخدم Real-Debrid هذا المسار ويتجاهله. |
+| `library_detail` | string | `resident` | تحتفظ `resident` بتفاصيل الملفات في الذاكرة. تحرّر `lazy` التفاصيل الخاملة. تحرّر `auto` التفاصيل الخاملة فقط عند ضغط مستمر على الذاكرة. تشترك جميع المزودين في هذه السياسة على مستوى النسخة كلها. يتطلب إعادة تشغيل. انظر [تفاصيل المكتبة](#library-detail). |
+| `library_detail_idle_secs` | int | `300` | أقل مدة بدون قراءة للتفاصيل يُسمح بعدها لـ `lazy` أو `auto` بتحرير جدول. تعمل المهمة كل 30 ثانية. يتجاهلها `resident`. القيم الصفرية أو غير الصالحة تستخدم 300. يتطلب إعادة تشغيل. |
+| `downloads_every_mins` | int | `720` | عدد الدقائق بين كل مرة يعيد فيها zurg جلب تنزيلات RD الخاصة بك (روابط unrestricted وروابط file locker) ويركّبها. هذه تنزيلات من RD ليست تورنتات. |
+| `delete_error_torrents` | bool | `false` | عند التفعيل (true)، يحذف zurg تلقائياً من RD التورنتات التي في حالة خطأ (مثل التورنتات الميتة التي لا يمكن تنزيلها). يبقي مكتبة RD نظيفة، لكن التورنت يُحذف نهائياً. في AllDebrid، يُعاد تشغيل رابط magnet فاشل يمكن أن تنجح فيه محاولة ثانية بدلاً من حذفه، حتى مع إيقاف الإصلاح، ولا يُحذف إلا إذا لم تنفع إعادة التشغيل. |
+| `on_library_update` | string | `&quot;&quot;` | أمر shell يُنفَّذ كلما اكتشف zurg تغييرات في المكتبة. يُمرَّر مسار كل مجلد تغيّر كوسيطة. يُستخدم عادةً لتشغيل فحص مكتبة Plex/Jellyfin على مجلدات محددة لتحديث أسرع. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -2265,13 +2267,13 @@ ffprobe_binary: &quot;ffprobe&quot;</code></pre>
 <td><code translate="no" v-pre>enable_repair</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>true</code></td>
-<td>يفعّل الإصلاح التلقائي للتورنتات. إذا لم تُضبط القيمة فهي مفعّلة. عندما يصبح تورنت غير متاح (مثلاً عند إزالته من كاش RD)، يحاول zurg العثور على بديل وإضافته. على AllDebrid، يعيد أيضاً تشغيل رابط magnet فشل لسبب يمكن أن تنجح معه المحاولة الثانية، مثل عدم وجود peers أو خطأ في tracker، بدلاً من تركه فاشلاً. <strong>مهم:</strong> يجب ألا يكون الإصلاح مفعّلاً إلا في نسخة zurg واحدة فقط لتجنب التعارض. وإذا كان هذا الخيار و<code translate="no" v-pre>delete_error_torrents</code> كلاهما معطّلين، يترك zurg التورنتات الفاشلة في حسابك كما هي، ويسجّلها فقط.</td>
+<td>يفعّل الإصلاح التلقائي للتورنتات. إذا لم يُضبط الخيار، يكون مفعّلاً. عندما يصبح تورنت غير متاح (مثلاً عند حذفه من كاش RD)، يحاول zurg العثور على بديل وإضافته. في AllDebrid، يعيد أيضاً تشغيل رابط magnet فشل لسبب يمكن أن تنجح فيه محاولة ثانية، مثل عدم وجود peers أو خطأ في tracker، بدلاً من تركه فاشلاً. <strong>مهم:</strong> ينبغي أن يكون الإصلاح مفعّلاً في نسخة zurg واحدة فقط لتجنب التعارض. مع إيقاف هذا الخيار و<code translate="no" v-pre>delete_error_torrents</code> معاً، يترك zurg التورنتات الفاشلة في حسابك كما هي، ولا يسجّل سوى أنها فشلت.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>repair_every_mins</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>60</code></td>
-<td>عدد الدقائق بين كل فحص وآخر يبحث فيه zurg عن التورنتات المعطلة التي تحتاج إلى إصلاح. القيم الأصغر تكتشف المشاكل أسرع، لكنها ترفع استخدام الـ API.</td>
+<td>عدد الدقائق بين كل فحص يبحث فيه zurg عن تورنتات معطلة تحتاج إلى إصلاح. القيم الأصغر تكتشف المشاكل أسرع لكنها تزيد استهلاك API.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>repair_timeout_mins</code></td>
@@ -2283,61 +2285,61 @@ ffprobe_binary: &quot;ffprobe&quot;</code></pre>
 <td><code translate="no" v-pre>stalled_download_mins</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>10</code></td>
-<td>الحد الأدنى بالدقائق قبل اعتبار تحميل جارٍ متوقفاً. الحد الفعلي هو <code translate="no" v-pre>max(GB_downloaded, stalled_download_mins)</code>، أي أن التحميلات الكبيرة تحصل على وقت أطول تلقائياً. زد هذه القيمة للتورنتات البطيئة أو القليلة الـ seeds (مثل المتتبعات العامة) التي تحتاج إلى وقت أطول لتكتمل.</td>
+<td>أقل عدد دقائق قبل اعتبار التنزيل الجاري متوقفاً. الحد الفعلي هو <code translate="no" v-pre>max(GB_downloaded, stalled_download_mins)</code>، لذلك تحصل التنزيلات الكبيرة على وقت أطول تلقائياً. ارفع هذه القيمة للتورنتات البطيئة أو قليلة البذور (مثل المتتبعات العامة) التي تحتاج إلى وقت أطول لتكتمل.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>restrict_repair_to_cached</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>false</code></td>
-<td>عند تفعيله، يستخدم zurg التورنتات المخزنة مسبقاً في كاش Real-Debrid فقط للإصلاح. هذا يعني إصلاحاً أسرع لأنه لا ينتظر التحميل، لكن قد يفشل إذا لم يوجد بديل مخزن. وعند تعطيله، يمكن لـ zurg إضافة تورنتات غير مخزنة تحتاج إلى وقت للتحميل.</td>
+<td>عند التفعيل (true)، يستخدم zurg فقط التورنتات المخزنة مسبقاً في كاش Real-Debrid للإصلاح. هذا يعني إصلاحات أسرع دون انتظار التنزيل، لكن قد يفشل الإصلاح إذا لم يوجد بديل مخزن. عند الإيقاف (false)، يمكن لـ zurg إضافة تورنتات غير مخزنة تحتاج إلى وقت لتنزيلها.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>only_full_torrent_repair</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>false</code></td>
-<td>عند تفعيله، يعيد الإصلاح إدخال التورنت كاملاً مع اختيار الملفات الأصلي، أو يتوقف. وإذا فشلت هذه الخطوة الأولى يُعلَّم التورنت معطلاً فوراً، فيتخطى استراتيجيات الأرشيف والملفات الفردية التي كانت ستأتي بعدها.</td>
+<td>عند التفعيل (true)، يعيد الإصلاح إدخال التورنت كاملاً مع اختيار الملفات الأصلي، أو يتوقف. إذا فشلت هذه الخطوة الأولى، يُعلَّم التورنت معطلاً فوراً، ويتخطى استراتيجيتي الأرشيف والملف الفردي اللتين كانتا ستأتيان بعدها.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>check_for_changes_every_secs</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>15</code></td>
-<td>عدد الثواني بين كل مرة يستعلم فيها zurg من Real-Debrid عن التغييرات في المكتبة (تورنتات جديدة، وتورنتات محذوفة، وتغيّر الحالات). القيم الأصغر تعني تحديثات أسرع في خادم الوسائط، لكن مع استدعاءات API أكثر.</td>
+<td>عدد الثواني بين كل استعلام يجريه zurg إلى Real-Debrid لاكتشاف تغييرات المكتبة (تورنتات جديدة، وتورنتات محذوفة، وتغيّر الحالات). القيم الأصغر تعني تحديثات أسرع في خادم الوسائط، لكنها تزيد استدعاءات API.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>library_resync_every_mins</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>10</code></td>
-<td>عدد الدقائق بين كل مرة يُعاد فيها بناء فحص التغييرات من قائمة كاملة بدلاً من استعلام خفيف. وهذه شبكة أمان تلتقط الانحرافات التي قد يفوتها الاستعلام الخفيف. وهي ليست المدة بين استعلامات zurg. Real-Debrid يتبع مساره الخاص ويتجاهل هذا الخيار.</td>
+<td>عدد الدقائق بين إعادة بناء فحص التغييرات من قائمة كاملة بدلاً من استعلام خفيف. هذه شبكة أمان تلتقط الانحرافات التي قد يفوتها الاستعلام الخفيف. وهي ليست تكراراً لاستطلاع zurg. لا يستخدم Real-Debrid هذا المسار ويتجاهله.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>library_detail</code></td>
 <td>string</td>
 <td><code translate="no" v-pre>resident</code></td>
-<td>تحديد <code translate="no" v-pre>resident</code> يُبقي تفاصيل الملفات في الذاكرة. و<code translate="no" v-pre>lazy</code> يحرّر التفاصيل الخاملة. و<code translate="no" v-pre>auto</code> يحرّرها فقط عند ضغط ذاكرة مستمر. تشترك كل المزودات في هذه السياسة على مستوى النسخة كلها. يتطلب إعادة تشغيل. انظر <doc-anchor-trigger to="#library-detail">تفاصيل المكتبة</doc-anchor-trigger>.</td>
+<td>تحتفظ <code translate="no" v-pre>resident</code> بتفاصيل الملفات في الذاكرة. تحرّر <code translate="no" v-pre>lazy</code> التفاصيل الخاملة. تحرّر <code translate="no" v-pre>auto</code> التفاصيل الخاملة فقط عند ضغط مستمر على الذاكرة. تشترك جميع المزودين في هذه السياسة على مستوى النسخة كلها. يتطلب إعادة تشغيل. انظر <doc-anchor-trigger to="#library-detail">تفاصيل المكتبة</doc-anchor-trigger>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>library_detail_idle_secs</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>300</code></td>
-<td>الحد الأدنى من الوقت دون قراءة تفاصيل قبل أن يتمكن <code translate="no" v-pre>lazy</code> أو <code translate="no" v-pre>auto</code> من تحرير جدول. تعمل عملية التنظيف كل 30 ثانية. يتجاهل <code translate="no" v-pre>resident</code> هذا الخيار، والقيم الصفرية أو غير الصالحة تستخدم 300. يتطلب إعادة تشغيل.</td>
+<td>أقل مدة بدون قراءة للتفاصيل يُسمح بعدها لـ <code translate="no" v-pre>lazy</code> أو <code translate="no" v-pre>auto</code> بتحرير جدول. تعمل المهمة كل 30 ثانية. يتجاهلها <code translate="no" v-pre>resident</code>. القيم الصفرية أو غير الصالحة تستخدم 300. يتطلب إعادة تشغيل.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>downloads_every_mins</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>720</code></td>
-<td>عدد الدقائق بين كل مرة يعيد فيها zurg جلب تنزيلاتك من RD (روابط unrestricted وروابط file locker) ويركّبها. هذه تنزيلات من RD ليست تورنتات.</td>
+<td>عدد الدقائق بين كل مرة يعيد فيها zurg جلب تنزيلات RD الخاصة بك (روابط unrestricted وروابط file locker) ويركّبها. هذه تنزيلات من RD ليست تورنتات.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>delete_error_torrents</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>false</code></td>
-<td>عند تفعيله، يحذف zurg تلقائياً من RD التورنتات التي في حالة خطأ (مثل التورنتات الميتة التي لا يمكن تنزيلها). يبقي مكتبة RD نظيفة، لكن التورنت يُزال نهائياً. على AllDebrid، إذا كان هناك رابط magnet فاشل يمكن أن تنجح معه المحاولة الثانية، يُعاد تشغيله بدلاً من حذفه حتى مع تعطيل الإصلاح، ولا يُحذف إلا إذا لم تُجدِ إعادة التشغيل.</td>
+<td>عند التفعيل (true)، يحذف zurg تلقائياً من RD التورنتات التي في حالة خطأ (مثل التورنتات الميتة التي لا يمكن تنزيلها). يبقي مكتبة RD نظيفة، لكن التورنت يُحذف نهائياً. في AllDebrid، يُعاد تشغيل رابط magnet فاشل يمكن أن تنجح فيه محاولة ثانية بدلاً من حذفه، حتى مع إيقاف الإصلاح، ولا يُحذف إلا إذا لم تنفع إعادة التشغيل.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>on_library_update</code></td>
 <td>string</td>
 <td><code translate="no" v-pre>&quot;&quot;</code></td>
-<td>أمر shell يُنفَّذ كلما اكتشف zurg تغييرات في المكتبة. يُمرَّر مسار كل مجلد تغيّر كوسيطة. يُستخدم عادةً لتشغيل فحص مكتبة Plex/Jellyfin على مجلدات محددة لتحديثات أسرع.</td>
+<td>أمر shell يُنفَّذ كلما اكتشف zurg تغييرات في المكتبة. يُمرَّر مسار كل مجلد تغيّر كوسيطة. يُستخدم عادةً لتشغيل فحص مكتبة Plex/Jellyfin على مجلدات محددة لتحديث أسرع.</td>
 </tr>
 </tbody>
 </table>
@@ -2731,32 +2733,33 @@ rclone_cache_reclaim: true
 union_writable: &quot;local&quot;</code></pre>
 </doc-codeblock></div>
 <h4 id="benchmark-optimized-defaults">الإعدادات الافتراضية المحسّنة بالقياس</h4>
+<p>zurg يستخدم إعدادات VFS لـ rclone تم اختبارها بالقياس ومُحسَّنة لأداء البث:</p>
 <retype-table copy-text="| الإعداد | الافتراضي | السبب |
 |---------|---------|-----|
-| `--buffer-size` | 256M | ذاكرة مؤقتة كبيرة لبث أكثر سلاسة |
-| `--vfs-read-chunk-size` | 32M | المدة التي تستغرقها القراءة الجديدة للوصول إلى السرعة الكاملة. يُجلب الجزء الأول بهذا الحجم ثم يتضاعف من هناك، لذلك عند 4M كانت القراءة من موضع بارد تقضي معظم وقتها دون سرعة الخط. هو حجم طلب وليس نقلاً إجبارياً، إذ يتوقف rclone عن السحب عندما يتوقف القارئ. |
-| `--vfs-read-chunk-size-limit` | 512M | الحد الذي يتوقف عنده التضاعف المذكور أعلاه. التقسيم مفعّل افتراضياً، لذلك هذا سقف يصل إليه التضاعف، وليس شيئاً يفعّله التجاوز. |
-| `--vfs-read-ahead` | 128M | توازن بين كفاءة الذاكرة المؤقتة وكفاءة عرض النطاق |
-| `--max-read-ahead` | 1M | ذاكرة FUSE الصغيرة في النواة تقلل القراءات الصغيرة. لا يُمرَّر على Windows. |
-| `--vfs-read-wait` | 5ms | مهم جداً: القيم الأعلى تسبب بطئاً شديداً |
-| `--vfs-cache-mode` | full | تخزين مؤقت كامل لأفضل أداء. ليس دائماً الخيار الصحيح لمشغّل يقرأ الـ mount عبر مشاركة شبكية، انظر [عندما تكلّف الذاكرة المؤقتة أكثر مما توفره](#when-the-cache-costs-more-than-it-buys). |
-| `--vfs-cache-max-size` | 256G | الحد الأقصى الصارم للذاكرة المؤقتة VFS على القرص. ليس مفتاح إعداد، لذا تجاوزه عبر `rclone_extra_args`. |
+| `--buffer-size` | 256M | مخزن مؤقت كبير لبث سلس |
+| `--vfs-read-chunk-size` | 32M | المدة التي تقضيها القراءة الجديدة في الوصول تدريجياً إلى السرعة القصوى. يُجلب الجزء الأول بهذا الحجم ثم يتضاعف من هناك، لذلك عند 4M كانت القراءة من موضع بارد تقضي معظم وقتها أقل من سرعة الخط. هذا حجم طلب، وليس نقلاً إجبارياً — rclone ما زال يتوقف عن السحب عندما يتوقف القارئ. |
+| `--vfs-read-chunk-size-limit` | 512M | النقطة التي يتوقف عندها التضاعف أعلاه. التقسيم مفعّل افتراضياً، لذا هذا سقف يصل إليه التصاعد، وليس شيئاً يفعّله التجاوز. |
+| `--vfs-read-ahead` | 128M | توازن بين كفاءة المخزن المؤقت وكفاءة عرض النطاق |
+| `--max-read-ahead` | 1M | مخزن FUSE الصغير في النواة يقلل القراءات الصغيرة. لا يُمرَّر على Windows. |
+| `--vfs-read-wait` | 5ms | بالغ الأهمية: القيم الأعلى تسبب تباطؤاً شديداً |
+| `--vfs-cache-mode` | full | تخزين مؤقت كامل لأفضل أداء. ليس دائماً الخيار الصحيح لمشغّل يقرأ الـ mount عبر مشاركة — انظر [متى تكلّف الذاكرة المؤقتة أكثر مما تنفعه](#when-the-cache-costs-more-than-it-buys). |
+| `--vfs-cache-max-size` | 256G | حد أقصى صارم لذاكرة VFS المؤقتة على القرص. ليس مفتاح إعداد — تجاوزه باستخدام `rclone_extra_args`. |
 | `--vfs-cache-min-free-space` | 10G | يوقف التخزين المؤقت قبل امتلاء قرص الذاكرة المؤقتة |
-| `--vfs-cache-max-age` | 72h | المدة التي يُحتفظ فيها بملف مخزَّن مؤقتاً لم يُستخدم. كلمة &quot;لم يُستخدم&quot; هي الأساس هنا، ونادراً ما يترك خادم الوسائط شيئاً دون استخدام، انظر [المساحة التي يستخدمها الـ mount](#disk-the-mount-uses). |
+| `--vfs-cache-max-age` | 72h | المدة التي يُحتفظ فيها بملف مخزَّن مؤقتاً لم يُمسّ. كلمة «لم يُمسّ» هي المهمة هنا، ونادراً ما يترك خادم الوسائط أي شيء دون مسّ — انظر [القرص الذي يستخدمه الـ mount](#disk-the-mount-uses). |
 | `--vfs-cache-poll-interval` | 1m | تحديثات سريعة الاستجابة للذاكرة المؤقتة |
-| `--vfs-fast-fingerprint` | on | يحدد الملفات دون تجزئتها |
-| `--dir-cache-time` | 12h | تبقى قوائم المجلدات لساعات؛ يحذف zurg الإدخالات المتأثرة عبر RC API عندما تتغير المكتبة، فتبقى عمليات فحص خادم الوسائط سريعة |
-| `--attr-timeout` | 60s | ملفات المكتبة ثابتة، وتحذف تغييرات الحالة الإدخالات المتأثرة صراحةً. محدودة حتى لا يعيش حجم قديم أطول من دورة فحص واحدة. |
-| `--poll-interval` | 0 | مراقبة التغييرات مهمة zurg وليست مهمة rclone |
-| `--timeout` | 5m | مهلة الخمول لعمليات الإدخال والإخراج |
-| `--no-modtime` / `--no-checksum` | on | لا يحمل أي منهما معنى لمكتبة debrid، وطلبهما يكلّف طلبات إضافية |
-| `--async-read` | الافتراضي في rclone (on)، غير مُمرَّر | لا يضع zurg هذا العلم في سطر الأوامر، وrclone يجعله افتراضياً true، لذلك يقرأ الـ mount بشكل غير متزامن، وكل الأرقام في هذه الصفحة قيست بهذه الطريقة. كان حقل ضبط قديم يزعم أنه يعطّله، لكن كل ما كان يفعله هو إضافة العلم المجرد الذي يضبط القيمة الافتراضية التي كانت موجودة أصلاً. لإيقافه فعلاً: `rclone_extra_args: [&quot;--async-read=false&quot;]`. |
-| `--low-level-retries` | 3 | ينفّذ مُنزّل VFS في rclone إعادة تشغيل للقراءة الفاشلة عشر مرات لكل فتح، وتُعاد محاولة كل إعادة تشغيل من قبل pacer الخلفية بعدد المرات نفسه. مع الافتراضي 10 في rclone يصبح ذلك 100 طلب لفتح ملف واحد يرد zurg عليه بـ 503 عن قصد. |
-| `--retries` | 1 | ميزانية الأمر بأكمله؛ بالنسبة لـ mount لا يخرج أبداً فهو يضاعف فشل بدء التشغيل فقط |
-| `--vfs-handle-caching` | 0، على rclone 1.74 وما بعده | بدأ rclone 1.74 يُبقي مُنزّلات الملف حية لخمس ثوانٍ بعد آخر إغلاق، فمجرد لمس ملف يكلّف خمس ثوانٍ من أي سرعة يتيحها الرابط، لا بحسب ما قُرئ فعلاً: عند القياس على خادم بسرعة 50 MB/s، سحبت قراءة واحدة بحجم 1 MiB ما بين 245 و250 MiB بدلاً من 3 إلى 6 MiB، وانتقل مسح لعشرين ملفاً من 80 MiB إلى 4.2 GiB. فترة السماح موجودة من أجل `serve nfs`، وهو ما لا يشغّله zurg أبداً. النسخ الأقدم من rclone ليس فيها هذا العلم، وتتوقف عن العمل عند بدء التشغيل إذا وجدته، لذلك يسأل zurg الملف التنفيذي عن إصداره أولاً ولا يمرر شيئاً لأي إصدار أقدم من 1.74. |
-| `--log-level` | NOTICE | مستوى التفصيل الخاص بـ rclone، ويُمرَّر دائماً |
-| `--cache-dir` | `data/rclone-cache` | يُحلّ بالنسبة إلى مجلد العمل الحالي |
-| `--log-file` | `logs/rclone.log` | يُحلّ بالنسبة إلى مجلد العمل الحالي |">
+| `--vfs-fast-fingerprint` | on | يتعرف على الملفات دون حساب الـ hash لها |
+| `--dir-cache-time` | 12h | قوائم المجلدات تبقى لساعات؛ يمسح zurg المدخلات المتأثرة عبر RC API عند تغيّر المكتبة، فتبقى فحوصات خادم الوسائط سريعة |
+| `--attr-timeout` | 60s | ملفات المكتبة ثابتة، وتغيّرات الحالة تمسح المدخلات المتأثرة صراحةً. محدودة حتى لا يبقى حجم قديم أطول من دورة فحص واحدة. |
+| `--poll-interval` | 0 | استطلاع التغييرات مهمة zurg وليست مهمة rclone |
+| `--timeout` | 5m | مهلة خمول الإدخال/الإخراج |
+| `--no-modtime` / `--no-checksum` | on | لا يعني أيٌّ منهما شيئاً لمكتبة debrid، وطلبهما يكلّف طلبات إضافية |
+| `--async-read` | الافتراضي في rclone (مفعّل)، لا يُمرَّر | لا يضع zurg هذا العلم في سطر الأوامر، ويجعله rclone مفعّلاً افتراضياً — لذا يقرأ الـ mount بشكل غير متزامن، وقد قيست كل الأرقام في هذه الصفحة بهذه الطريقة. كان حقل ضبط يدّعي في وقت ما أنه يعطّله؛ كل ما كان يتحكم فيه هو إضافة العلم المجرد، وهو ما يضبط القيمة الافتراضية التي كانت مضبوطة أصلاً. لإيقافه فعلياً: `rclone_extra_args: [&quot;--async-read=false&quot;]`. |
+| `--low-level-retries` | 3 | مُنزِّل VFS في rclone يعيد تشغيل القراءة الفاشلة عشر مرات لكل فتح، ويعيد الـ backend pacer محاولة كل إعادة تشغيل بهذا العدد من المرات. مع الافتراضي في rclone وهو 10 يصبح ذلك 100 طلب لفتح ملف واحد يرد عليه zurg بـ 503 عمداً. |
+| `--retries` | 1 | ميزانية الأمر كاملاً؛ بالنسبة لـ mount لا يتوقف أبداً فهي تضاعف فشل البدء فقط |
+| `--vfs-handle-caching` | 0، مفعّل مع rclone 1.74+ | بدأ rclone 1.74 في إبقاء مُنزِّلي الملف حيّين لمدة خمس ثوانٍ بعد آخر إغلاق، لذا فإن لمس ملف يكلّف خمس ثوانٍ من كل ما يستطيع الرابط نقله، لا ما قُرئ فعلاً: عند القياس على خادم بسرعة 50 MB/s، سحبت قراءة واحدة بحجم 1 MiB ما بين 245 و250 MiB بدلاً من 3 إلى 6 MiB، وانتقل مسح لعشرين ملفاً من 80 MiB إلى 4.2 GiB. فترة السماح موجودة من أجل `serve nfs`، وهو أمر لا يشغّله zurg أبداً. النسخ الأقدم من rclone لا تملك هذا العلم وترفض البدء عند وجود علم غير معروف، لذا يسأل zurg الملف التنفيذي عن إصداره أولاً ولا يمرر شيئاً لإصدارات أقل من 1.74. |
+| `--log-level` | NOTICE | مستوى التفصيل الخاص بـ rclone، يُمرَّر دائماً |
+| `--cache-dir` | `data/rclone-cache` | يُحسب بالنسبة إلى مجلد العمل |
+| `--log-file` | `logs/rclone.log` | يُحسب بالنسبة إلى مجلد العمل |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -2770,42 +2773,42 @@ union_writable: &quot;local&quot;</code></pre>
 <tr>
 <td><code translate="no" v-pre>--buffer-size</code></td>
 <td>256M</td>
-<td>ذاكرة مؤقتة كبيرة لبث أكثر سلاسة</td>
+<td>مخزن مؤقت كبير لبث سلس</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--vfs-read-chunk-size</code></td>
 <td>32M</td>
-<td>المدة التي تستغرقها القراءة الجديدة للوصول إلى السرعة الكاملة. يُجلب الجزء الأول بهذا الحجم ثم يتضاعف من هناك، لذلك عند 4M كانت القراءة من موضع بارد تقضي معظم وقتها دون سرعة الخط. هو حجم طلب وليس نقلاً إجبارياً، إذ يتوقف rclone عن السحب عندما يتوقف القارئ.</td>
+<td>المدة التي تقضيها القراءة الجديدة في الوصول تدريجياً إلى السرعة القصوى. يُجلب الجزء الأول بهذا الحجم ثم يتضاعف من هناك، لذلك عند 4M كانت القراءة من موضع بارد تقضي معظم وقتها أقل من سرعة الخط. هذا حجم طلب، وليس نقلاً إجبارياً — rclone ما زال يتوقف عن السحب عندما يتوقف القارئ.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--vfs-read-chunk-size-limit</code></td>
 <td>512M</td>
-<td>الحد الذي يتوقف عنده التضاعف المذكور أعلاه. التقسيم مفعّل افتراضياً، لذلك هذا سقف يصل إليه التضاعف، وليس شيئاً يفعّله التجاوز.</td>
+<td>النقطة التي يتوقف عندها التضاعف أعلاه. التقسيم مفعّل افتراضياً، لذا هذا سقف يصل إليه التصاعد، وليس شيئاً يفعّله التجاوز.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--vfs-read-ahead</code></td>
 <td>128M</td>
-<td>توازن بين كفاءة الذاكرة المؤقتة وكفاءة عرض النطاق</td>
+<td>توازن بين كفاءة المخزن المؤقت وكفاءة عرض النطاق</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--max-read-ahead</code></td>
 <td>1M</td>
-<td>ذاكرة FUSE الصغيرة في النواة تقلل القراءات الصغيرة. لا يُمرَّر على Windows.</td>
+<td>مخزن FUSE الصغير في النواة يقلل القراءات الصغيرة. لا يُمرَّر على Windows.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--vfs-read-wait</code></td>
 <td>5ms</td>
-<td>مهم جداً: القيم الأعلى تسبب بطئاً شديداً</td>
+<td>بالغ الأهمية: القيم الأعلى تسبب تباطؤاً شديداً</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--vfs-cache-mode</code></td>
 <td>full</td>
-<td>تخزين مؤقت كامل لأفضل أداء. ليس دائماً الخيار الصحيح لمشغّل يقرأ الـ mount عبر مشاركة شبكية، انظر <doc-anchor-trigger to="#when-the-cache-costs-more-than-it-buys">عندما تكلّف الذاكرة المؤقتة أكثر مما توفره</doc-anchor-trigger>.</td>
+<td>تخزين مؤقت كامل لأفضل أداء. ليس دائماً الخيار الصحيح لمشغّل يقرأ الـ mount عبر مشاركة — انظر <doc-anchor-trigger to="#when-the-cache-costs-more-than-it-buys">متى تكلّف الذاكرة المؤقتة أكثر مما تنفعه</doc-anchor-trigger>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--vfs-cache-max-size</code></td>
 <td>256G</td>
-<td>الحد الأقصى الصارم للذاكرة المؤقتة VFS على القرص. ليس مفتاح إعداد، لذا تجاوزه عبر <code translate="no" v-pre>rclone_extra_args</code>.</td>
+<td>حد أقصى صارم لذاكرة VFS المؤقتة على القرص. ليس مفتاح إعداد — تجاوزه باستخدام <code translate="no" v-pre>rclone_extra_args</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--vfs-cache-min-free-space</code></td>
@@ -2815,7 +2818,7 @@ union_writable: &quot;local&quot;</code></pre>
 <tr>
 <td><code translate="no" v-pre>--vfs-cache-max-age</code></td>
 <td>72h</td>
-<td>المدة التي يُحتفظ فيها بملف مخزَّن مؤقتاً لم يُستخدم. كلمة &quot;لم يُستخدم&quot; هي الأساس هنا، ونادراً ما يترك خادم الوسائط شيئاً دون استخدام، انظر <doc-anchor-trigger to="#disk-the-mount-uses">المساحة التي يستخدمها الـ mount</doc-anchor-trigger>.</td>
+<td>المدة التي يُحتفظ فيها بملف مخزَّن مؤقتاً لم يُمسّ. كلمة «لم يُمسّ» هي المهمة هنا، ونادراً ما يترك خادم الوسائط أي شيء دون مسّ — انظر <doc-anchor-trigger to="#disk-the-mount-uses">القرص الذي يستخدمه الـ mount</doc-anchor-trigger>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--vfs-cache-poll-interval</code></td>
@@ -2825,73 +2828,73 @@ union_writable: &quot;local&quot;</code></pre>
 <tr>
 <td><code translate="no" v-pre>--vfs-fast-fingerprint</code></td>
 <td>on</td>
-<td>يحدد الملفات دون تجزئتها</td>
+<td>يتعرف على الملفات دون حساب الـ hash لها</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--dir-cache-time</code></td>
 <td>12h</td>
-<td>تبقى قوائم المجلدات لساعات؛ يحذف zurg الإدخالات المتأثرة عبر RC API عندما تتغير المكتبة، فتبقى عمليات فحص خادم الوسائط سريعة</td>
+<td>قوائم المجلدات تبقى لساعات؛ يمسح zurg المدخلات المتأثرة عبر RC API عند تغيّر المكتبة، فتبقى فحوصات خادم الوسائط سريعة</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--attr-timeout</code></td>
 <td>60s</td>
-<td>ملفات المكتبة ثابتة، وتحذف تغييرات الحالة الإدخالات المتأثرة صراحةً. محدودة حتى لا يعيش حجم قديم أطول من دورة فحص واحدة.</td>
+<td>ملفات المكتبة ثابتة، وتغيّرات الحالة تمسح المدخلات المتأثرة صراحةً. محدودة حتى لا يبقى حجم قديم أطول من دورة فحص واحدة.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--poll-interval</code></td>
 <td>0</td>
-<td>مراقبة التغييرات مهمة zurg وليست مهمة rclone</td>
+<td>استطلاع التغييرات مهمة zurg وليست مهمة rclone</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--timeout</code></td>
 <td>5m</td>
-<td>مهلة الخمول لعمليات الإدخال والإخراج</td>
+<td>مهلة خمول الإدخال/الإخراج</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--no-modtime</code> / <code translate="no" v-pre>--no-checksum</code></td>
 <td>on</td>
-<td>لا يحمل أي منهما معنى لمكتبة debrid، وطلبهما يكلّف طلبات إضافية</td>
+<td>لا يعني أيٌّ منهما شيئاً لمكتبة debrid، وطلبهما يكلّف طلبات إضافية</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--async-read</code></td>
-<td>الافتراضي في rclone (on)، غير مُمرَّر</td>
-<td>لا يضع zurg هذا العلم في سطر الأوامر، وrclone يجعله افتراضياً true، لذلك يقرأ الـ mount بشكل غير متزامن، وكل الأرقام في هذه الصفحة قيست بهذه الطريقة. كان حقل ضبط قديم يزعم أنه يعطّله، لكن كل ما كان يفعله هو إضافة العلم المجرد الذي يضبط القيمة الافتراضية التي كانت موجودة أصلاً. لإيقافه فعلاً: <code translate="no" v-pre>rclone_extra_args: [&quot;--async-read=false&quot;]</code>.</td>
+<td>الافتراضي في rclone (مفعّل)، لا يُمرَّر</td>
+<td>لا يضع zurg هذا العلم في سطر الأوامر، ويجعله rclone مفعّلاً افتراضياً — لذا يقرأ الـ mount بشكل غير متزامن، وقد قيست كل الأرقام في هذه الصفحة بهذه الطريقة. كان حقل ضبط يدّعي في وقت ما أنه يعطّله؛ كل ما كان يتحكم فيه هو إضافة العلم المجرد، وهو ما يضبط القيمة الافتراضية التي كانت مضبوطة أصلاً. لإيقافه فعلياً: <code translate="no" v-pre>rclone_extra_args: [&quot;--async-read=false&quot;]</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--low-level-retries</code></td>
 <td>3</td>
-<td>ينفّذ مُنزّل VFS في rclone إعادة تشغيل للقراءة الفاشلة عشر مرات لكل فتح، وتُعاد محاولة كل إعادة تشغيل من قبل pacer الخلفية بعدد المرات نفسه. مع الافتراضي 10 في rclone يصبح ذلك 100 طلب لفتح ملف واحد يرد zurg عليه بـ 503 عن قصد.</td>
+<td>مُنزِّل VFS في rclone يعيد تشغيل القراءة الفاشلة عشر مرات لكل فتح، ويعيد الـ backend pacer محاولة كل إعادة تشغيل بهذا العدد من المرات. مع الافتراضي في rclone وهو 10 يصبح ذلك 100 طلب لفتح ملف واحد يرد عليه zurg بـ 503 عمداً.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--retries</code></td>
 <td>1</td>
-<td>ميزانية الأمر بأكمله؛ بالنسبة لـ mount لا يخرج أبداً فهو يضاعف فشل بدء التشغيل فقط</td>
+<td>ميزانية الأمر كاملاً؛ بالنسبة لـ mount لا يتوقف أبداً فهي تضاعف فشل البدء فقط</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--vfs-handle-caching</code></td>
-<td>0، على rclone 1.74 وما بعده</td>
-<td>بدأ rclone 1.74 يُبقي مُنزّلات الملف حية لخمس ثوانٍ بعد آخر إغلاق، فمجرد لمس ملف يكلّف خمس ثوانٍ من أي سرعة يتيحها الرابط، لا بحسب ما قُرئ فعلاً: عند القياس على خادم بسرعة 50 MB/s، سحبت قراءة واحدة بحجم 1 MiB ما بين 245 و250 MiB بدلاً من 3 إلى 6 MiB، وانتقل مسح لعشرين ملفاً من 80 MiB إلى 4.2 GiB. فترة السماح موجودة من أجل <code translate="no" v-pre>serve nfs</code>، وهو ما لا يشغّله zurg أبداً. النسخ الأقدم من rclone ليس فيها هذا العلم، وتتوقف عن العمل عند بدء التشغيل إذا وجدته، لذلك يسأل zurg الملف التنفيذي عن إصداره أولاً ولا يمرر شيئاً لأي إصدار أقدم من 1.74.</td>
+<td>0، مفعّل مع rclone 1.74+</td>
+<td>بدأ rclone 1.74 في إبقاء مُنزِّلي الملف حيّين لمدة خمس ثوانٍ بعد آخر إغلاق، لذا فإن لمس ملف يكلّف خمس ثوانٍ من كل ما يستطيع الرابط نقله، لا ما قُرئ فعلاً: عند القياس على خادم بسرعة 50 MB/s، سحبت قراءة واحدة بحجم 1 MiB ما بين 245 و250 MiB بدلاً من 3 إلى 6 MiB، وانتقل مسح لعشرين ملفاً من 80 MiB إلى 4.2 GiB. فترة السماح موجودة من أجل <code translate="no" v-pre>serve nfs</code>، وهو أمر لا يشغّله zurg أبداً. النسخ الأقدم من rclone لا تملك هذا العلم وترفض البدء عند وجود علم غير معروف، لذا يسأل zurg الملف التنفيذي عن إصداره أولاً ولا يمرر شيئاً لإصدارات أقل من 1.74.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--log-level</code></td>
 <td>NOTICE</td>
-<td>مستوى التفصيل الخاص بـ rclone، ويُمرَّر دائماً</td>
+<td>مستوى التفصيل الخاص بـ rclone، يُمرَّر دائماً</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--cache-dir</code></td>
 <td><code translate="no" v-pre>data/rclone-cache</code></td>
-<td>يُحلّ بالنسبة إلى مجلد العمل الحالي</td>
+<td>يُحسب بالنسبة إلى مجلد العمل</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--log-file</code></td>
 <td><code translate="no" v-pre>logs/rclone.log</code></td>
-<td>يُحلّ بالنسبة إلى مجلد العمل الحالي</td>
+<td>يُحسب بالنسبة إلى مجلد العمل</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>الإعدادات <code translate="no" v-pre>--vfs-cache-max-size</code> و<code translate="no" v-pre>--vfs-cache-min-free-space</code> و<code translate="no" v-pre>--low-level-retries</code> و<code translate="no" v-pre>--retries</code> و<code translate="no" v-pre>--vfs-handle-caching</code> و<code translate="no" v-pre>--log-level</code> و<code translate="no" v-pre>--cache-dir</code> و<code translate="no" v-pre>--log-file</code> ثوابت موجودة في <code translate="no" v-pre>internal/rclone/manager.go</code>. أما بقية الصفوف فتأتي من <code translate="no" v-pre>tuneVFSOptions</code> في <code translate="no" v-pre>internal/rclone/tuning.go</code>، ويشمل ذلك <code translate="no" v-pre>--vfs-cache-max-age</code> و<code translate="no" v-pre>--vfs-cache-poll-interval</code> رغم أسمائهما.</p>
+<p>الأعلام <code translate="no" v-pre>--vfs-cache-max-size</code> و<code translate="no" v-pre>--vfs-cache-min-free-space</code> و<code translate="no" v-pre>--low-level-retries</code> و<code translate="no" v-pre>--retries</code> و<code translate="no" v-pre>--vfs-handle-caching</code> و<code translate="no" v-pre>--log-level</code> و<code translate="no" v-pre>--cache-dir</code> و<code translate="no" v-pre>--log-file</code> ثوابت في <code translate="no" v-pre>internal/rclone/manager.go</code>؛ وكل صف آخر يأتي من <code translate="no" v-pre>tuneVFSOptions</code> في <code translate="no" v-pre>internal/rclone/tuning.go</code> — بما في ذلك <code translate="no" v-pre>--vfs-cache-max-age</code> و<code translate="no" v-pre>--vfs-cache-poll-interval</code>، رغم اسميهما.</p>
 <h3 id="disk-the-mount-uses">القرص الذي يستخدمه الـ mount</h3>
 <p><code translate="no" v-pre>--vfs-cache-mode full</code> يعني أن أي ملف يُقرأ عبر الـ mount يُنزَّل <strong>بالكامل</strong> إلى <code translate="no" v-pre>data/rclone-cache</code> ويبقى هناك بعد انتهاء التشغيل. هو ليس مخزناً مؤقتاً للتشغيل يُفرَّغ عند توقف الفيديو. إذا تركته كما هو، سيكبر الكاش حتى يصل إلى <code translate="no" v-pre>--vfs-cache-max-size</code>، وقيمته الافتراضية <strong>256G</strong>، ويبقى عند هذا الحجم.</p>
 <p>يُفترض أن هناك حدّان يحدّان من حجم الكاش، لكن في الواقع حدٌّ واحد فقط يعمل:</p>

@@ -54,17 +54,19 @@ Pada saat itu response `206` sudah terkirim dan tidak bisa diganti dengan status
 
 ## Riwayat regresi {#regression-history}
 
-| Tanggal | Commit | Efek |
-|---|---|---|
-| 2024-06-28 | `c3aea427` | Memindahkan pembacaan serving yang sudah ada ke `DownloadFile`. Ini tidak mengubah perilaku karena download client saat itu belum punya timeout untuk seluruh request. |
-| 2024-11-17 | `6edeaa8c` | Menambahkan `http.Client.Timeout` ke download client. Ini adalah regresi yang mulai memotong body proxy yang biasa. |
-| 2026-02-26 | `dea98d34` | Dengan benar mendiagnosis batas 15 detik yang sama untuk pembacaan arsip RAR, menambahkan streaming client tanpa timeout, dan hanya memindahkan jalur RAR ke sana. Serving file biasa tetap memakai `DownloadFile`. |
-| 2026-08-02 | `e9318e66` | Memindahkan download ke interface `debrid.Provider` yang mendukung banyak provider, dan memindahkan panggilan serving biasa apa adanya. Ini tidak membuat bug Real-Debrid, tapi provider HTTP baru ikut mewarisi method yang tidak aman. |
-| 2026-08-21 | `fc2a21f` | Nightly yang dipakai di laporan. Nightly ini memang berisi bug-nya, tapi bukan yang memperkenalkannya. |
-| 2026-08-21 | `41db7245` | Mengubah playback proxy biasa agar memakai `DownloadFileStreaming`, dan menambahkan regression test end-to-end pertama untuk timeout. |
-| 2026-08-21 | `eff972b8` | Membuat `DownloadFile` setiap HTTP provider tanpa timeout sebagai pengaman struktural, dan memperluas cakupan test ke Real-Debrid, AllDebrid, TorBox, serta sebuah NZB sebagai kontrol. |
+Commit-commit terkait membentuk rantai yang lebih panjang daripada nightly tempat masalah ini dilaporkan:
 
-Near miss yang penting adalah fix RAR di bulan Februari. Pesan commit-nya secara eksplisit menyebutkan bahwa `http.Client.Timeout` mencakup body, dan bahwa default 15 detik itu yang mematikan stream RAR. Diagnosisnya benar, tapi fix-nya hanya dibatasi ke reader RAR. Dengan memisahkan method `DownloadFile` dan `DownloadFileStreaming`, jalur serving biasa tetap memakai pilihan yang tidak aman itu selama enam bulan lagi.
+| Tanggal | Commit | Dampak |
+|---|---|---|
+| 2024-06-28 | `c3aea427` | Membuat pembacaan serving yang sudah ada diarahkan lewat `DownloadFile`. Ini tidak mengubah perilaku karena download client masih belum punya timeout untuk seluruh request. |
+| 2024-11-17 | `6edeaa8c` | Menambahkan `http.Client.Timeout` ke download client. Ini adalah regresi yang mulai memotong body proxy biasa. |
+| 2026-02-26 | `dea98d34` | Mendiagnosis dengan benar cutoff 15 detik yang sama untuk pembacaan arsip RAR, menambahkan streaming client tanpa timeout, dan hanya memindahkan jalur RAR ke client tersebut. Serving file biasa tetap memakai `DownloadFile`. |
+| 2026-08-02 | `e9318e66` | Memindahkan download ke interface `debrid.Provider` yang mendukung banyak provider, dan membawa pemanggilan serving biasa tanpa perubahan. Ini tidak menyebabkan bug Real-Debrid, tetapi provider HTTP baru ikut mewarisi method yang tidak aman. |
+| 2026-08-21 | `fc2a21f` | Nightly yang dipakai dalam laporan. Nightly ini memuat bug tersebut, tetapi tidak memperkenalkannya. |
+| 2026-08-21 | `41db7245` | Mengubah playback proxy biasa agar memakai `DownloadFileStreaming`, dan menambahkan tes regresi timeout end-to-end pertama. |
+| 2026-08-21 | `eff972b8` | Membuat `DownloadFile` setiap provider HTTP tanpa timeout sebagai pengaman struktural, dan memperluas cakupan ke Real-Debrid, AllDebrid, TorBox, serta kontrol NZB. |
+
+Near miss yang penting adalah perbaikan RAR di bulan Februari. Pesan commit-nya secara eksplisit menyebutkan bahwa `http.Client.Timeout` mencakup body, dan bahwa default 15 detik sedang mematikan stream RAR. Diagnosisnya benar, tetapi perbaikannya hanya dibatasi pada reader RAR. Dengan tetap memisahkan method `DownloadFile` dan `DownloadFileStreaming`, jalur serving biasa tetap mempertahankan pilihan yang tidak aman itu selama enam bulan lagi.
 
 ## Mengapa tidak terdeteksi {#why-it-stayed-hidden}
 

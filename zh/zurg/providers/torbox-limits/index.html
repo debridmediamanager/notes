@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -690,15 +690,9 @@
 <p>来源：<a href="https://support.torbox.app/en/articles/10336778-the-torbox-abuse-system">The TorBox Abuse System</a>。</p>
 <h3 id="what-zurg-does-3">zurg 会做什么</h3>
 <ul>
-<li>
-<p><strong>默认情况下，新添加的种子从不做种</strong>，因此对于 zurg 只读取的内容，出站流量不会被计费。<code translate="no" v-pre>tb_seed_torrents: always</code>（或在设置为做种的账户上使用 <code translate="no" v-pre>auto</code>）是唯一能改变这一点的设置，并且其上传同样会被计费。</p>
-</li>
-<li>
-<p><strong>用量是通过采样并做差值计算的。</strong> API 不提供滚动统计数据，只在 <code translate="no" v-pre>/user/me</code> 上提供一个累计计数器，因此账户刷新器每 30 分钟把该计数器记录到 <code translate="no" v-pre>data/torbox_usage.json</code>，并对采样结果做差值。当近 30 天的用量超过套餐下限的 80% 时，会记录一条警告。这条警告正是采样的意义所在——仪表盘只显示 zurg 自己代理的流量，从不显示这些差值。全新安装时没有历史数据，程序会明确说明这一点，而不会报告一个让人安心的零。</p>
-</li>
-<li>
-<p><strong>被拒绝的密钥会被报告为可能的滥用警告</strong>，而不是配置拼写错误，也不是内容损坏——因为密钥轮换正是 TorBox 发出这类警告的方式，如果把它当成损坏，就会让整个库都需要修复。</p>
-</li>
+<li><strong>新添加的种子默认不会做种</strong>，因此 zurg 只读取内容时，不会在上传方向产生任何计费。<code translate="no" v-pre>tb_seed_torrents: always</code>（或在设置为做种的账户上使用 <code translate="no" v-pre>auto</code>）是唯一会改变这一点的设置，而它的上传同样会按正常方式计费。</li>
+<li><strong>用量是定期采样后做差计算的。</strong> API 不提供滚动统计数据，只在 <code translate="no" v-pre>/user/me</code> 上提供一个累计计数器，因此账户刷新器每 30 分钟记录一次该计数器到 <code translate="no" v-pre>data/torbox_usage.json</code>，再对采样值做差。过去 30 天的用量超过套餐下限的 80% 时，会记录一条警告。采样的意义就在于这条警告，仪表盘只显示 zurg 自己代理的流量，从不显示这些差值。全新安装没有历史数据，会明确说明这一点，而不会显示一个让人放心的 0。</li>
+<li><strong>密钥被拒绝会被当作可能的滥用警告来报告</strong>，而不是配置拼写错误，也不是内容损坏。密钥轮换正是 TorBox 发出此类警告的方式，如果把它当作内容损坏，就会把整个库送去修复。</li>
 </ul>
 <h2 id="deliberately-unmapped">刻意未映射</h2>
 <p>An无法识别的 <code translate="no" v-pre>download_state</code> 会被报告为 <code translate="no" v-pre>downloading</code>，而不是 <code translate="no" v-pre>error</code>。

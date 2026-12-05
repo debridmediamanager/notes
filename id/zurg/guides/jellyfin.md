@@ -4,8 +4,6 @@
 - Kunci konfigurasi ([`config.md`](../reference/config.md), `config.example.yml`): `jellyfin_server_url` (string, default `""`), `jellyfin_token` (string, default `""`). Keduanya dikomentari di `config.example.yml` dan tidak ada di `config.simple.yml`. `mount_path` harus diisi, kalau tidak pemindaian media (termasuk Jellyfin) akan dinonaktifkan (`pkg/scan/scanner.go`).
 - Nilainya disimpan di `config.yml` lewat dashboard (`updateConfigFileAtomic`); tidak ada file data Jellyfin terpisah. Field-field dan helper `Get`/`Set`-nya ada di `zurgConfig` di `internal/config/config.go`; `ZurgConfigV1` (`internal/config/filters.go`) menyematkan struct itu secara inline.
 
-(Terjemahan sebelumnya ditolak: code span berbeda (`Get`). Pertahankan struktur persis seperti aslinya.)
-
 ## Autentikasi & Validasi Server (QuickConnect) {#authentication--server-validation-quickconnect}
 - Alur QuickConnect di Dashboard:
   - `/jellyfin/check-server` memastikan server bisa dijangkau lewat `System/Info/Public` dan melaporkan versi/nama serta ketersediaan QuickConnect (`HandleJellyfinCheckServer`, `pkg/jellyfin/auth.go:CheckServerReachable/CheckQuickConnectEnabled`).

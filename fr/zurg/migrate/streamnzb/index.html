@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062259326" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769064231" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -569,11 +569,12 @@ sqlite3 data/streamnzb.db &quot;select * from &lt;table&gt; limit 20;&quot;</cod
 <li><strong>Une profondeur multi-comptes.</strong> Priorités, comptes <code translate="no" v-pre>backup</code> à la consommation, déduplication <code translate="no" v-pre>backbone</code> et chemin de réparation quand tous les comptes ont raté.</li>
 </ul>
 <h2 id="what-you-lose">Ce que vous perdez</h2>
+<p>Ne les sous-estimez pas. C&#x27;était le produit.</p>
 <ul>
-<li><strong>jhin et profils de filtres.</strong> L&#x27;addon de zurg recherche aussi dans vos indexeurs. Il classe les résultats uniquement selon la résolution et la taille. Il n&#x27;y a ni traits jhin, ni profils de filtres, ni scores.</li>
-<li><strong>La vérification AvailNZB.</strong> zurg ne demande à personne d&#x27;autre si une release est encore disponible. L&#x27;addon le découvre en lisant le début de la release que vous avez choisie. Si ce début a disparu, il passe à la release suivante de la liste. Une récupération envoyée par Sonarr ou Radarr est vérifiée auprès de vos serveurs de news avant d&#x27;être considérée comme terminée. Les dégâts plus loin dans un fichier apparaissent quand une lecture y arrive. La réparation PAR2 reconstruit alors le fichier, si le post contient assez de données de récupération. Le 2026-08-19, un jeu de RAR auquel il manquait des volumes entiers est apparu comme un dossier vide au lieu d&#x27;afficher une erreur.</li>
-<li><strong>Les catalogues et lignes de streamnzb.</strong> Ses catalogues intégrés, ses métadonnées, ainsi que ses lignes Continue Watching et Because You Watched, venaient de son propre historique. L&#x27;addon de zurg ne répond qu&#x27;aux flux. Un serveur multimédia a ses propres versions de ces lignes pour une bibliothèque.</li>
-<li><strong>Le proxy NNTP sur le port 119.</strong> Si SABnzbd ou NZBGet pointaient vers streamnzb comme serveur de news, ils ont de nouveau besoin des identifiants réels de leur fournisseur.</li>
+<li><strong>jhin et profils de filtres.</strong> L&#x27;addon de zurg interroge aussi vos indexeurs. Il classe uniquement par résolution et taille. Il n&#x27;y a ni traits jhin, ni profils de filtres, ni scores.</li>
+<li><strong>La vérification AvailNZB.</strong> zurg ne demande à personne d&#x27;autre si une release est encore disponible. L&#x27;addon le découvre en lisant le début de la release que vous avez choisie. Si ce début a disparu, il passe à la release suivante de la liste. Un téléchargement depuis Sonarr ou Radarr est vérifié auprès de vos serveurs de news avant d&#x27;être considéré comme terminé. Les dégâts plus loin dans un fichier apparaissent quand une lecture les atteint. La réparation PAR2 le reconstruit ensuite lorsque le post contient assez de données de récupération. Le 2026-08-19, un jeu de RAR auquel manquaient des volumes entiers apparaissait comme un dossier vide au lieu d&#x27;une erreur.</li>
+<li><strong>Catalogues et lignes de streamnzb.</strong> Ses catalogues intégrés, ses métadonnées et ses lignes Continue Watching et Because You Watched venaient de son propre historique. L&#x27;addon de zurg ne répond que pour les flux. Un serveur multimédia a ses propres versions de ces lignes pour une bibliothèque.</li>
+<li><strong>Le proxy NNTP sur le port 119.</strong> Si SABnzbd ou NZBGet pointaient vers streamnzb comme serveur de news, ils ont de nouveau besoin des identifiants de votre vrai fournisseur.</li>
 </ul>
 <hr>
 <h2 id="standing-up-zurg">Mettre zurg en place</h2>
@@ -626,22 +627,21 @@ ls /mnt/zurg/__all__/</code></pre>
 </doc-codeblock></div>
 <p>Si Usenet est votre seul compte, le dossier <code translate="no" v-pre>__nzb__</code> n&#x27;apparaît pas dans la liste racine du mount, et <code translate="no" v-pre>__all__</code> contient les mêmes fichiers. Testez donc la lecture sous <code translate="no" v-pre>__all__</code> sur le mount, ou ouvrez le chemin HTTP direct <code translate="no" v-pre>http://localhost:9999/http/__nzb__/</code>. Les sous-dossiers de <code translate="no" v-pre>nzbs/</code> sont ignorés, et <code translate="no" v-pre>.nzb.gz</code> n&#x27;est pas lu.</p>
 <h3 id="the-first-plex-library">La première bibliothèque Plex</h3>
-<p><strong>Pointe</strong> les bibliothèques vers des <strong>sous-dossiers</strong> du montage, comme <code translate="no" v-pre>/mnt/zurg/movies</code> et <code translate="no" v-pre>/mnt/zurg/shows</code>. Jamais la racine. La même release apparaît sous <code translate="no" v-pre>__all__</code> et dans chaque dossier correspondant, donc scanner la racine ferait passer le scan plusieurs fois sur les mêmes fichiers.
-Avec Usenet comme seul compte, <code translate="no" v-pre>__nzb__</code> n&#x27;apparaît pas dans la liste racine du montage et ne se résout pas via le montage, car <code translate="no" v-pre>__all__</code> contient les mêmes fichiers.
-Donne à zurg <code translate="no" v-pre>plex_server_url</code> et <code translate="no" v-pre>plex_token</code> pour qu&#x27;il puisse demander des scans partiels.</p>
-<p>Deux réglages de bibliothèque comptent dès le tout premier scan, que la bibliothèque soit neuve ou non. Le problème qu&#x27;ils préviennent, c&#x27;est que le montage saute <em>pendant</em> un scan.</p>
+<p>Pointez les bibliothèques vers des <strong>sous-dossiers</strong> du montage, comme <code translate="no" v-pre>/mnt/zurg/movies</code> et <code translate="no" v-pre>/mnt/zurg/shows</code>. Jamais la racine. La même version apparaît sous <code translate="no" v-pre>__all__</code> et dans chaque dossier correspondant, donc scanner la racine reviendrait à la parcourir plusieurs fois. Si Usenet est votre seul compte, <code translate="no" v-pre>__nzb__</code> n&#x27;apparaît pas dans la liste de la racine du montage et ne se résout pas à travers le montage, puisque <code translate="no" v-pre>__all__</code> contient les mêmes fichiers. Donnez à zurg <code translate="no" v-pre>plex_server_url</code> et <code translate="no" v-pre>plex_token</code> pour qu&#x27;il puisse demander des scans partiels.</p>
+<p>Deux réglages de bibliothèque comptent dès le tout premier scan, que la bibliothèque soit toute neuve ou non. Le problème qu&#x27;ils évitent, c&#x27;est que le montage saute <em>pendant</em> un scan.</p>
 <ol>
-<li><strong>Décoche &quot;Empty trash automatically after every scan&quot;</strong> pour que <code translate="no" v-pre>autoEmptyTrash</code> soit à 0. Si le montage disparaît en plein scan, Plex conclut que tous les fichiers ont été supprimés. Un redémarrage de zurg ou un remontage rclone suffit. Avec l&#x27;option activée, ils sont supprimés définitivement et tout de suite. Désactivée, ils restent dans la corbeille et reviennent avec le montage. Ça a déjà coûté des dizaines de milliers d&#x27;éléments.</li>
-<li><strong>Décoche &quot;Generate video preview thumbnails&quot;.</strong> Sur Usenet, chaque passage de miniatures lit intégralement la release et consomme ton quota de connexion.</li>
+<li><strong>Décochez &quot;Empty trash automatically after every scan&quot;</strong> pour que <code translate="no" v-pre>autoEmptyTrash</code> vaille 0. Si le montage disparaît en plein scan, Plex conclut que tous les fichiers ont été supprimés. Un redémarrage de zurg ou un remontage rclone suffit à provoquer ça. Avec l&#x27;option activée, les fichiers sont supprimés définitivement et tout de suite. Avec elle désactivée, ils restent dans la corbeille et reviennent avec le montage. Ça a déjà coûté des dizaines de milliers d&#x27;éléments par le passé.</li>
+<li><strong>Décochez &quot;Generate video preview thumbnails&quot;.</strong> Sur Usenet, chaque passage de vignettes lit intégralement la version à travers votre quota de connexion.</li>
 </ol>
-<p>Et ne redémarre jamais zurg pendant que Plex scanne. Les vérifications préalables et les deux réglages doivent être à zéro.</p>
+<p>Et ne redémarrez jamais zurg pendant qu&#x27;un scan Plex tourne. La vérification préalable et les deux réglages doivent être à zéro.</p>
 <div id="the-first-plex-library-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d &quot;\&quot;'&quot;)
 curl -s &quot;http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN&quot; | grep -o 'size=&quot;[0-9]*&quot;'          # want size=&quot;0&quot;
 curl -s &quot;http://localhost:32400/library/sections?X-Plex-Token=$TOKEN&quot; | grep -o 'refreshing=&quot;1&quot;' | wc -l # want 0</code></pre>
 </doc-codeblock></div>
-<p>Utilise <code translate="no" v-pre>grep -o … | wc -l</code> plutôt que <code translate="no" v-pre>grep -c</code>. grep renvoie un code d&#x27;erreur non nul quand il ne trouve rien, et c&#x27;est le <em>bon</em> cas ici. Ça fait échouer une chaîne <code translate="no" v-pre>&amp;&amp;</code> ou un script <code translate="no" v-pre>set -e</code> juste avant le redémarrage qu&#x27;il devait protéger.</p>
-<p>Les tailles de fichiers se stabilisent un peu après la première apparition d&#x27;une release dans la liste. Un NZB n&#x27;indique pas la durée d&#x27;un fichier. La première liste en estime donc la taille à partir des tailles d&#x27;articles enregistrées dans le NZB. Cette estimation peut être surévaluée d&#x27;environ 3 %. zurg apprend ensuite la longueur exacte en arrière-plan et la conserve. Un scan lancé avant voit l&#x27;estimation. Plex considère alors le fichier comme modifié et l&#x27;analyse une fois de plus. Rien n&#x27;est supprimé.</p>
+<p>Utilisez <code translate="no" v-pre>grep -o … | wc -l</code> plutôt que <code translate="no" v-pre>grep -c</code>. grep renvoie un code non nul quand il ne trouve rien, et ici c&#x27;est le <em>bon</em> cas. Ça interrompt une chaîne <code translate="no" v-pre>&amp;&amp;</code> ou un script <code translate="no" v-pre>set -e</code> juste avant le redémarrage qu&#x27;il était censé protéger.</p>
+<p>Les tailles de fichiers se stabilisent un peu après l&#x27;apparition initiale d&#x27;une version. Un NZB n&#x27;indique pas la durée d&#x27;un fichier. La première liste estime donc la taille à partir des tailles d&#x27;articles enregistrées dans le NZB. Cette estimation peut être surévaluée d&#x27;environ 3 %. zurg apprend ensuite la longueur exacte en arrière-plan et la conserve. Un scan lancé avant ça voit l&#x27;estimation. Plex considère alors le fichier comme modifié et l&#x27;analyse à nouveau une fois. Rien n&#x27;est supprimé.</p>
+<hr>
 <h2 id="running-both-side-by-side">Faire tourner les deux côte à côte</h2>
 <p>Aucun conflit sur les ports. streamnzb utilise 7000 et 119, et zurg utilise 9999. La transition raisonnable consiste donc à laisser streamnzb servir Stremio pendant que la bibliothèque zurg se remplit.</p>
 <p>La seule ressource partagée est le compte Usenet. <strong>Les deux lisent dans le même quota de connexions, et le fournisseur l&#x27;applique aux deux.</strong> Avec un forfait de 50 connexions, tu ne peux pas faire tourner streamnzb à 50 et zurg à 30. Les connexions en trop sont refusées, et côté zurg cela ressemble à des flux lents ou qui bloquent. Répartis donc le quota explicitement. Essaie <code translate="no" v-pre>PROVIDER_1_CONNECTIONS=20</code> dans streamnzb et <code translate="no" v-pre>connections: 30</code> dans zurg. Donne à zurg la totalité du quota une fois streamnzb désactivé, car le débit d&#x27;un flux unique de zurg dépend de ce nombre.</p>

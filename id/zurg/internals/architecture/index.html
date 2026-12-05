@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -715,10 +715,9 @@ entri pertama, jadi restore akan memvalidasi isi file sebelum menulis apa pun.</
 <p><code translate="no" v-pre>internal/handlers</code> membangun router chi dan menghubungkan semuanya. Method WebDAV yang tidak standar (<code translate="no" v-pre>PROPFIND</code>, <code translate="no" v-pre>MKCOL</code>, <code translate="no" v-pre>MOVE</code>) didaftarkan ke chi saat <code translate="no" v-pre>init</code>. Basic auth membungkus semuanya <em>kecuali</em> <code translate="no" v-pre>version.txt</code> dan <code translate="no" v-pre>/ready</code> (supaya health check tetap jalan), serta endpoint <code translate="no" v-pre>.strm</code>. Media player yang membuka <code translate="no" v-pre>.strm</code> tidak punya kredensial untuk dikirim, jadi token bertanda tangan di path itulah yang memberi izin.</p>
 <p>Ada dua pelajaran routing yang sudah dicatat di komentar dan sebaiknya tidak perlu dipelajari ulang: chi hanya menerapkan path param regex <strong>di dalam satu segmen</strong>. Akibatnya, file yang diakses lewat arsip (<code translate="no" v-pre>&lt;archive&gt;.rar/&lt;inner&gt;.mkv</code>) atau direktori bertingkat di dalam arsip itu tidak cocok dengan route mana pun. Keduanya butuh wildcard di akhir. Lalu, path di dalam torrent dibagi antara listing dan download berdasarkan trailing slash, setelah route tidak lagi peduli seberapa dalam path itu.</p>
 <h3 id="listings">Listings</h3>
-<p><code translate="no" v-pre>internal/dav</code> menghasilkan XML PROPFIND dan menangani DELETE, MOVE (rename, termasuk validasi lintas direktori dan lintas torrent), serta varian Infuse.</p>
-<p><code translate="no" v-pre>pkg/dav</code> membuat XML sendiri dengan membangun string yang sudah dioptimalkan, bukan memakai XML marshalling. Paket ini juga mengubah format RFC 3339 ke RFC 1123 yang dibutuhkan client WebDAV, dan meng-escape path untuk URL maupun XML.</p>
+<p><code translate="no" v-pre>internal/dav</code> menghasilkan XML PROPFIND dan menangani DELETE, MOVE (rename, dengan validasi lintas direktori dan lintas torrent), serta varian Infuse. <code translate="no" v-pre>pkg/dav</code> membuat XML-nya sendiri dengan string building yang dioptimalkan, bukan XML marshalling, menangani konversi RFC 3339 → RFC 1123 yang dibutuhkan klien WebDAV, dan melakukan escape path untuk URL maupun XML.</p>
 <p><code translate="no" v-pre>internal/htmlindex</code> merender pohon yang sama sebagai HTML untuk <code translate="no" v-pre>/http/</code>.</p>
-<p>Keduanya menerapkan aturan visibilitas yang sama, yaitu hanya file terbesar, batas ukuran, serta status broken/deleted. Keduanya juga menggabungkan arsip RAR multi-volume sehingga hanya volume pertama yang terlihat.</p>
+<p>Keduanya menerapkan aturan visibilitas yang sama: hanya file terbesar, threshold ukuran, status broken/deleted. Keduanya juga menggabungkan arsip RAR multi-volume sehingga hanya volume pertama yang terlihat.</p>
 <h3 id="the-byte-path">Jalur byte</h3>
 <p><code translate="no" v-pre>internal/universal</code> adalah tempat permintaan berubah jadi byte:</p>
 <ul>
@@ -828,7 +827,6 @@ saat proses loading akan tetap tersimpan selama <code translate="no" v-pre>--dir
 <p><strong>Semuanya diatur kecepatannya.</strong> Token bucket per-provider, batas konkurensi, gerbang penambahan per jam, TTL link, cooldown per-file, dan rate-limit hold. Khususnya di TorBox, resolusi link adalah sumber daya yang paling langka, dan link cache di depannya yang membuat scan library menjadi terjangkau.</p>
 <p><strong>Pembacaan tanpa lock, penulisan dipersempit.</strong> Concurrent map menopang pohon directory/torrent/file. Mutasi dijaga oleh lock per-torrent (<code translate="no" v-pre>copiesMu</code>, <code translate="no" v-pre>tagsMutex</code>, <code translate="no" v-pre>operationsMutex</code>, <code translate="no" v-pre>archiveCacheMutex</code>), bukan oleh lock global.</p>
 <p><strong><code translate="no" v-pre>rdclient</code> dipakai bersama, tapi kebijakannya milik Real-Debrid.</strong> Klasifikasi error dan aturan retry-nya berasal dari RD. Ia melaporkan respons non-2xx sebagai error sambil tetap mengembalikan response-nya. Jadi provider yang butuh status, misalnya 429 dengan <code translate="no" v-pre>Retry-After</code>, harus memeriksa <code translate="no" v-pre>resp</code> sebelum <code translate="no" v-pre>err</code>.</p>
-<p>(Terjemahan sebelumnya ditolak: code span-nya berbeda (<code translate="no" v-pre>Retry-After</code>). Pertahankan struktur persis seperti aslinya.)</p>
 <h2 id="build-test-deploy">Build, test, deploy</h2>
 <ul>
 <li>

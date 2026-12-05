@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -577,24 +577,25 @@ ls /mnt/zurg/__all__/ | wc -l</code></pre>
 </doc-codeblock></div>
 <p>Папок здесь будет <strong>больше</strong>, чем было у AltMount. Это как раз класс refused-import, который теперь попадает сюда.</p>
 <h2 id="cut-over">Переключитесь</h2>
-<p><strong>1. Включите <code translate="no" v-pre>__magic__</code></strong> и перезапустите. Маршруты регистрируются при старте, поэтому переключателю в дашборде нужен перезапуск, прежде чем пространство имён начнёт отвечать.</p>
+<p>Один путь, что бы у вас сейчас ни было. Здесь ничего не перемещает байты.</p>
+<p><strong>1. Включите <code translate="no" v-pre>__magic__</code></strong> и перезапустите. Маршруты регистрируются при запуске, поэтому переключатель в дашборде требует перезапуска, прежде чем пространство имён начнёт отвечать.</p>
 <div id="cut-over-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">magic:
   enabled: true</code></pre>
 </doc-codeblock></div>
-<p><strong>2. Создайте корневые папки.</strong> Они кладутся в корень <code translate="no" v-pre>__magic__</code>, рядом с <code translate="no" v-pre>__all__</code>, который там держит zurg. Не <code translate="no" v-pre>__magic__/__all__</code>, не сам <code translate="no" v-pre>__magic__</code> и не корень монтирования. Оба *arr выдают проверку состояния для этих путей, а соседние папки ничего не вызывают.</p>
+<p><strong>2. Создайте корневые папки.</strong> Они должны лежать в корне <code translate="no" v-pre>__magic__</code>, рядом с <code translate="no" v-pre>__all__</code>, который там держит zurg. Не <code translate="no" v-pre>__magic__/__all__</code>, не сам <code translate="no" v-pre>__magic__</code> и не корень монтирования. Оба *arr выдают проверку состояния для этих мест; соседние папки ни одну из них не вызывают.</p>
 <div id="cut-over-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mkdir -p /mnt/zurg/__magic__/tv /mnt/zurg/__magic__/movies
 ls /mnt/zurg/__magic__/__all__/   # your releases are already listed here</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>__magic__/__all__</code> отражает библиотеку, так что каждый релиз есть на месте ещё до того, как ты что-то раскладываешь.</p>
-<p><strong>3. Разложите по папкам.</strong> <code translate="no" v-pre>mv</code> внутри <code translate="no" v-pre>__magic__</code> записывает строку и не двигает байты.</p>
+<p><code translate="no" v-pre>__magic__/__all__</code> повторяет библиотеку, так что каждый релиз уже виден до того, как вы что-то разложите по папкам.</p>
+<p><strong>3. Разложите по папкам.</strong> <code translate="no" v-pre>mv</code> внутри <code translate="no" v-pre>__magic__</code> записывает строку и не перемещает байты.</p>
 <div id="cut-over-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mv &quot;/mnt/zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv&quot; \
    &quot;/mnt/zurg/__magic__/tv/The Show/Season 01/S01E01.mkv&quot;</code></pre>
 </doc-codeblock></div>
-<p><strong>Если Sonarr и Radarr раскладывали твою старую библиотеку, перенеси её одним скриптом.</strong> Он переименовывает каждый файл, на который ссылается старая библиотека, в новую корневую папку внутри <code translate="no" v-pre>__magic__</code>. Каждый файл попадает по тому пути, который ждёт *arr. Ничего не копируется. Затем переключаешь корневую папку в *arr, не давая ему ничего перемещать. Шаги и скрипт описаны на <a href="../#coming-off-a-symlink-library">общей странице</a>. Никогда не позволяй *arr переносить файлы самому. Это пересекает границу монтирования, превращается в копирование и заново скачивает твою библиотеку.</p>
-<p>Скрипту нужна функция <code translate="no" v-pre>zurg_path</code> для ссылок AltMount. Сохрани её как <code translate="no" v-pre>zurg_path.sh</code> рядом со скриптом и укажи в <code translate="no" v-pre>OLDMOUNT</code> путь, куда смонтирован AltMount.</p>
+<p><strong>Если Sonarr и Radarr раскладывали вашу старую библиотеку, перенесите её одним скриптом.</strong> Он переименовывает каждый файл, на который ссылается старая библиотека, в новую корневую папку внутри <code translate="no" v-pre>__magic__</code>. Каждый файл попадает туда, где его уже ждёт *arr. Ничего не копируется. Затем вы переключаете корневую папку в *arr, не позволяя ему ничего перемещать. Шаги и скрипт описаны на <a href="../#coming-off-a-symlink-library">общей странице</a>. Никогда не позволяйте *arr перемещать файлы самостоятельно. Это пересекает границу монтирования. Получается копирование, и ваша библиотека скачивается заново.</p>
+<p>Скрипту нужна функция <code translate="no" v-pre>zurg_path</code> для ссылок AltMount. Сохраните её как <code translate="no" v-pre>zurg_path.sh</code> рядом со скриптом и укажите в <code translate="no" v-pre>OLDMOUNT</code> место, куда смонтирован AltMount.</p>
 <div id="cut-over-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">OLDMOUNT=/mnt/altmount          # AltMount's mount, where the old links point
 zurg_path() {
@@ -608,17 +609,17 @@ zurg_path() {
   [ &quot;$(printf '%s\n' &quot;$videos&quot; | grep -c .)&quot; -eq 1 ] &amp;&amp; echo &quot;$videos&quot;
 }</code></pre>
 </doc-codeblock></div>
-<p>Функция ожидает, что папка релиза находится прямо над файлом в цели каждой ссылки. Точный путь, который используют ссылки AltMount, для этого гайда не проверялся. Сначала запусти <code translate="no" v-pre>readlink</code> для одной ссылки. Если AltMount назвал отдельное видео или распакованный архив по имени релиза, функция берёт единственное видео, которое zurg отдаёт в этом релизе. Релиз с несколькими видео никогда не угадывается, вместо этого выводится <code translate="no" v-pre>NOT IN ZURG</code>.</p>
-<p><strong>4. Укажи Plex на корневые папки, которые ты создал</strong>, <code translate="no" v-pre>__magic__/tv</code> и <code translate="no" v-pre>__magic__/movies</code>, и только на них. Никогда не указывай корень <code translate="no" v-pre>__magic__</code>, там целиком лежит библиотека в <code translate="no" v-pre>__magic__/__all__</code>. И никогда не указывай <code translate="no" v-pre>__magic__</code> <em>и</em> папку фильтра сразу, иначе каждый эпизод будет найден дважды. Убедись, что <code translate="no" v-pre>autoEmptyTrash</code> равно <code translate="no" v-pre>0</code>. Добавь новое расположение и запусти сканирование. Потом удали старое. Это путь библиотеки в *arr или монтирование AltMount, если Plex читал его напрямую.</p>
-<p><strong>5. Очисти корзину</strong>, когда выборочно проверишь несколько элементов. Состояние просмотра вернётся через совпадение GUID. Коллекции и выбор постеров, увы, нет.</p>
-<p>Оставь AltMount запущенным до этого момента. Он ничего не стоит, и это твой откат. Когда закончишь, останови его.</p>
+<p>Функция ожидает, что папка релиза находится прямо над файлом в цели каждой ссылки. Точный путь, который используют ссылки AltMount, для этого руководства не проверялся. Сначала выполните <code translate="no" v-pre>readlink</code> для одной ссылки. Если AltMount назвал одиночный видеофайл или распакованный архив по имени релиза, функция берёт единственное видео, которое zurg отдаёт в этом релизе. Релиз с несколькими видео никогда не угадывается: вместо этого выводится <code translate="no" v-pre>NOT IN ZURG</code>.</p>
+<p><strong>4. Укажите Plex на созданные вами корневые папки</strong> — <code translate="no" v-pre>__magic__/tv</code> и <code translate="no" v-pre>__magic__/movies</code> — и только на них. Никогда не указывайте корень <code translate="no" v-pre>__magic__</code>, в котором также лежит вся библиотека в <code translate="no" v-pre>__magic__/__all__</code>, и никогда не указывайте <code translate="no" v-pre>__magic__</code> <em>и</em> папку с фильтром, иначе каждый эпизод будет найден дважды. Убедитесь, что <code translate="no" v-pre>autoEmptyTrash</code> равен <code translate="no" v-pre>0</code>. Добавьте новое расположение и запустите сканирование. Затем удалите старое. Это путь к библиотеке вашего *arr или точка монтирования AltMount, если Plex читал её напрямую.</p>
+<p><strong>5. Очистите корзину</strong> после того, как выборочно проверите несколько элементов. Статус просмотра возвращается через сопоставление GUID. Коллекции и выбор обложек — нет.</p>
+<p>Пока не переходите, оставьте AltMount запущенным. Это ничего не стоит, и это ваш откат. Когда закончите, остановите его.</p>
 <div id="cut-over-code-5" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop altmount</code></pre>
 </doc-codeblock></div>
 <h2 id="afterwards">После миграции</h2>
-<p>Не выводи AltMount из эксплуатации, пока не проиграешь хотя бы репрезентативную выборку через стриминг. Его каталог конфигурации хранит хранилище <code translate="no" v-pre>.nzbz</code>, и это единственная другая копия твоих NZB.</p>
-<p>Теперь про загрузку. У zurg есть необязательная <a href="../../guides/sonarr-radarr/">SABnzbd-совместимая точка доступа</a>, через которую Sonarr и Radarr могут брать релизы. Она заменяет AltMount как их клиент загрузки. zurg проверяет каждый взятый релиз, прежде чем сообщить, что он готов. Он спрашивает новостные серверы о начале и конце каждого файла. Также он скачивает первую статью каждого файла. Это до шестидесяти четырёх статей плюс несколько дополнительных для релиза с небольшим количеством файлов. Некоторые новостные серверы до сих пор сообщают, что статья существует, даже после того как её содержимое удалили, и это видно только при скачивании. zurg восстанавливает релиз с пропавшими статьями по его PAR2-файлам, где это возможно. Тот, который восстановить нельзя, получает статус <strong>Failed</strong>. Тогда *arr добавляет его в чёрный список и берёт другой. Проверка — это выборка, а не весь пост. Пост, у которого пропал участок, до которого выборка не дошла, всё равно получит статус Completed и провалится на чтении, которое попадёт в этот пробел.</p>
-<p>Держи корневые папки *arr внутри <code translate="no" v-pre>__magic__</code>. Корневая папка где-либо ещё получит полную копию каждого импорта. В Docker дай *arr один том, который содержит весь маунт zurg. Папка загрузок и корневые папки на двух разных томах тоже создают копию при каждом импорте. См. <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">один том</a>.</p>
+<p>Не удаляйте AltMount, пока не проверите потоковое воспроизведение на репрезентативной выборке. Его каталог конфигурации хранит хранилище <code translate="no" v-pre>.nzbz</code>, и это единственная другая копия ваших NZB.</p>
+<p>Теперь о загрузке. zurg имеет необязательную <a href="../../guides/sonarr-radarr/">совместимую с SABnzbd конечную точку</a>, через которую Sonarr и Radarr могут забирать релизы. Она заменяет AltMount как их клиент загрузки. zurg проверяет каждый захват, прежде чем сообщить о его завершении. Он спрашивает у новостных серверов начало и конец каждого файла. Он также скачивает первую статью каждого файла. Это до шестидесяти четырёх статей плюс несколько дополнительных для релиза с небольшим количеством файлов. Некоторые новостные серверы до сих пор сообщают, что статья существует, даже после того как её содержимое удалили, и это видно только при фактической загрузке. zurg восстанавливает релиз с пропавшими статьями в его PAR2-файлах, где это возможно. Релиз, который восстановить нельзя, получает статус <strong>Failed</strong>. Тогда *arr помещает его в чёрный список и берёт другой. Проверка выполняется на выборке, а не на всём посте. Пост, у которого пропал участок, до которого выборка не дошла, всё равно получит статус Completed и провалится при чтении того места, где есть пробел. Держите корневые папки *arr&#x27;ов внутри <code translate="no" v-pre>__magic__</code>. Корневая папка в любом другом месте получит полную копию каждого импорта. В Docker дайте *arr один том, который содержит весь монтируемый каталог zurg. Папка загрузки и корневые папки на двух томах тоже создают копию каждого импорта. См.
+<a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">один том</a>.</p>
 
                 
                 <!-- Required only on API pages -->

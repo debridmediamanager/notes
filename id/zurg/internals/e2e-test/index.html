@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -550,10 +550,17 @@ Movie '2 Fast 2 Furious (2003)' is playable via Plex</code></pre>
 cd /path/to/isolated/zurg/source
 make integration-test</code></pre>
 </doc-codeblock></div>
-<p><strong>Jalankan di target terisolasi pada <code translate="no" v-pre>zen</code>.</strong> Siapkan toolchain Go, shellcheck, rclone, dan probe move .NET di sana. Suite ini membuat proses zurg dan mount-nya sendiri. Suite ini tidak perlu menggantikan layanan zurg atau mount normal milik zen. Gunakan direktori sumber, <code translate="no" v-pre>TMPDIR</code>, config, port, dan <code translate="no" v-pre>MOUNT_PATH</code> yang terpisah. Periksa config scratch sebelum menjalankannya. Tetap gunakan <code translate="no" v-pre>INTEGRATION_LOCK_FILE=/tmp/zurg-integration-rd.lock</code> di seluruh host, meskipun pakai <code translate="no" v-pre>TMPDIR</code> pribadi, supaya sesi lain tetap antre dengan sesimu.</p>
-<p>Tes yang prasyaratnya tidak ada akan di-skip dengan exit sukses. Baca outputnya untuk memastikan FUSE, rclone, Plex, dan NNTP benar-benar berjalan.</p>
-<retype-table copy-text="| Test | Butuh FUSE | Butuh Plex | Butuh akun Usenet |
-|------|:----------:|:----------:|:-----------------:|
+<p><strong>Jalankan di target yang terisolasi di <code translate="no" v-pre>zen</code>.</strong> Sediakan toolchain Go, shellcheck,
+rclone, dan probe pemindahan .NET di sana. Suite membuat proses zurg dan mount-nya sendiri.
+Suite tidak mengharuskan penggantian layanan zurg atau mount normal milik zen.
+Gunakan direktori sumber, <code translate="no" v-pre>TMPDIR</code>, config, port, dan <code translate="no" v-pre>MOUNT_PATH</code> yang terpisah.
+Periksa scratch config sebelum menjalankannya. Tetap pertahankan
+<code translate="no" v-pre>INTEGRATION_LOCK_FILE=/tmp/zurg-integration-rd.lock</code> di seluruh host meskipun memakai
+<code translate="no" v-pre>TMPDIR</code> pribadi, supaya sesi lain tetap antre bersama sesi Anda.</p>
+<p>Tes yang prasyaratnya tidak tersedia bisa dilewati dengan exit sukses. Baca outputnya untuk
+memastikan FUSE, rclone, Plex, dan NNTP benar-benar dijalankan.</p>
+<retype-table copy-text="| Tes | Butuh FUSE | Butuh Plex | Butuh akun Usenet |
+|------|:----------:|:----------:|:----------------------:|
 | `refresh_repair_integration.sh` | | | |
 | `network_test_cache_integration.sh` | | | |
 | `rclone_mount_integration.sh` | ya | | |
@@ -566,7 +573,7 @@ make integration-test</code></pre>
 <table class="comfortable">
 <thead>
 <tr>
-<th>Test</th>
+<th>Tes</th>
 <th style="text-align: center;">Butuh FUSE</th>
 <th style="text-align: center;">Butuh Plex</th>
 <th style="text-align: center;">Butuh akun Usenet</th>
@@ -625,15 +632,42 @@ make integration-test</code></pre>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>force_location_integration.sh</code> <strong>tidak</strong> termasuk dalam suite. Tes ini memeriksa sesuatu tentang jalur jaringan host ke CDN Real-Debrid, bukan tentang zurg. Jadi tes ini akan gagal di tempat jalur itu tidak bisa dijawab, apa pun perubahan yang sedang diuji. Jalankan secara sengaja dengan <code translate="no" v-pre>make force-location-test</code>, di host yang IPv4-nya ke region yang dipaksa berfungsi. Lihat <doc-anchor-trigger to="#force-location-integration-test">Tes Integrasi Force Location</doc-anchor-trigger>.</p>
-<p>Lima tes yang memakai Real-Debrid menggunakan akun yang sama. Lihat <doc-anchor-trigger to="#the-real-debrid-test-account-is-shared">akun dibagi bersama</doc-anchor-trigger>. Benchmark memakai akun news dan sama sekali tidak menyentuh Real-Debrid. Tapi benchmark tetap mengambil lock host-wide yang sama dengan tes lainnya. Hasil benchmark yang diukur bersamaan dengan pembacaan dari suite lain sebenarnya mengukur suite lain itu.</p>
-<p>Tes mount juga bisa jalan di Mac jika macFUSE terpasang. Tes ini sudah diverifikasi di macFUSE dan di <code translate="no" v-pre>fusermount</code> Linux. Tes Plex membutuhkan <code translate="no" v-pre>plex_server_url</code> dan <code translate="no" v-pre>plex_token</code> di config scratch-nya. Plex juga harus bisa mengakses setiap direktori induk dari mount scratch. Mount yang berada di bawah home directory pribadi bisa berfungsi untuk user tes, tetapi tidak bisa diakses oleh Plex.</p>
-<p><code translate="no" v-pre>make integration-test</code> membangun zurg, menjalankan shellcheck pada script, self-test <code translate="no" v-pre>lib.sh</code>, dan unit test <code translate="no" v-pre>integration/nzbbench</code>, lalu menjalankan ketujuh tes dari yang paling murah: network test cache, rclone mount, Plex, mount <code translate="no" v-pre>__magic__</code>, penolakan move .NET, refresh/repair, dan benchmark Usenet di urutan terakhir. Dua yang terakhir adalah yang paling mahal. Refresh/repair menunggu scan library penuh, dan benchmark membaca gigabyte dari news server dua kali. Jadi kesalahan di tes lain tidak perlu membuatmu menunggu lama hanya untuk menemukannya. <code translate="no" v-pre>make integration-test-media</code> menjalankan tes mount rclone, Plex, dan mount <code translate="no" v-pre>__magic__</code>. <code translate="no" v-pre>make nzb-bench-test</code> hanya menjalankan benchmark.</p>
-<p>Setiap script memiliki work dir sendiri di bawah <code translate="no" v-pre>$TMPDIR</code>, port sendiri, dan menulis log zurg ke sana. Suite berjalan dengan <code translate="no" v-pre>STREAM_LOGS=false</code>, jadi hanya assertion tes yang tampil di terminal. Set <code translate="no" v-pre>STREAM_LOGS=true</code> untuk mengikuti log zurg di stderr saat debugging.</p>
-<p>Helper bersama ada di <code translate="no" v-pre>integration/lib.sh</code> (kontrol proses, API Real-Debrid, query library di disk) dan <code translate="no" v-pre>integration/lib_media.sh</code> (FUSE dan Plex). Untuk menambah tes, source helper-helper ini, jangan copy script tes lain.</p>
-<p><code translate="no" v-pre>integration/lib_test.sh</code> mencakup helper itu sendiri. Tes ini tidak butuh akun, tidak butuh jaringan, dan selesai sekitar satu detik. <code translate="no" v-pre>integration/nzb_bench_timing_gate_test.sh</code> mencakup cara wrapper benchmark menerjemahkan exit code tool menjadi bahasa suite. Tes ini berjalan dari laporan asli yang sudah dipangkas di <code translate="no" v-pre>integration/testdata/</code>. Keduanya dijalankan dengan <code translate="no" v-pre>make test-integration-lib</code>.</p>
+<p><code translate="no" v-pre>force_location_integration.sh</code> <strong>tidak</strong> termasuk dalam suite. Script ini menguji sesuatu tentang
+jalur jaringan host ini ke CDN Real-Debrid, bukan tentang zurg. Jadi script ini akan gagal
+di tempat jalur itu tidak bisa memberi jawaban, terlepas dari perubahan yang sedang diuji.
+Jalankan secara sengaja dengan <code translate="no" v-pre>make force-location-test</code>, di host yang IPv4-nya berfungsi
+ke region yang dipaksa. Lihat <doc-anchor-trigger to="#force-location-integration-test">Tes Integrasi Force Location</doc-anchor-trigger>.</p>
+<p>Lima tes yang memakai Real-Debrid menggunakan akun yang sama. Lihat
+<doc-anchor-trigger to="#the-real-debrid-test-account-is-shared">akunnya dipakai bersama</doc-anchor-trigger>. Benchmark
+menggunakan akun berita dan sama sekali tidak menyentuh Real-Debrid. Tetapi benchmark tetap
+memakai lock di seluruh host seperti tes lainnya. Hasil pengukuran yang dijalankan bersamaan
+dengan pembacaan suite lain sebenarnya mengukur suite lain.</p>
+<p>Tes mount juga bisa jalan di Mac jika macFUSE terpasang. Tes ini sudah diverifikasi
+di macFUSE dan di Linux <code translate="no" v-pre>fusermount</code>. Tes Plex membutuhkan <code translate="no" v-pre>plex_server_url</code> dan
+<code translate="no" v-pre>plex_token</code> di scratch config. Selain itu, Plex harus bisa mengakses setiap direktori induk
+dari scratch mount. Mount di bawah direktori home pribadi bisa berfungsi untuk user tes,
+tetapi tetap tidak bisa diakses oleh Plex.</p>
+<p><code translate="no" v-pre>make integration-test</code> membangun zurg, menjalankan shellcheck pada script, self-test <code translate="no" v-pre>lib.sh</code>,
+dan unit test <code translate="no" v-pre>integration/nzbbench</code>, lalu menjalankan ketujuh tes dari yang paling murah:
+network test cache, rclone mount, Plex, mount <code translate="no" v-pre>__magic__</code>, penolakan pemindahan .NET,
+refresh/repair, dan benchmark Usenet di urutan terakhir. Dua yang terakhir adalah yang paling mahal.
+Refresh/repair menunggu pemindaian library penuh, dan benchmark membaca gigabyte dari news server
+dua kali. Jadi kesalahan di tes lain sebaiknya ketahuan tanpa harus menunggu itu dulu.
+<code translate="no" v-pre>make integration-test-media</code> menjalankan tes mount rclone, Plex, dan <code translate="no" v-pre>__magic__</code>.
+<code translate="no" v-pre>make nzb-bench-test</code> hanya menjalankan benchmark.</p>
+<p>Setiap script memiliki direktori kerja sendiri di bawah <code translate="no" v-pre>$TMPDIR</code>, port sendiri, dan menulis
+log zurg ke sana. Suite dijalankan dengan <code translate="no" v-pre>STREAM_LOGS=false</code>, sehingga hanya assertion
+tes itu yang muncul di terminal. Set <code translate="no" v-pre>STREAM_LOGS=true</code> untuk mengikuti log zurg di stderr
+saat debugging.</p>
+<p>Helper bersama ada di <code translate="no" v-pre>integration/lib.sh</code> (kontrol proses, Real-Debrid API, kueri library
+di disk) dan <code translate="no" v-pre>integration/lib_media.sh</code> (FUSE dan Plex). Untuk menambah tes, source helper-helper
+ini, jangan menyalin script tes lain. <code translate="no" v-pre>integration/lib_test.sh</code> mencakup helper itu sendiri:
+tanpa akun, tanpa jaringan, dan selesai sekitar satu detik. <code translate="no" v-pre>integration/nzb_bench_timing_gate_test.sh</code>
+mencakup cara wrapper benchmark menerjemahkan exit code tool ke kosakata suite. Tes ini
+dijalankan dari report asli yang sudah dipangkas di <code translate="no" v-pre>integration/testdata/</code>. Keduanya berjalan
+di bawah <code translate="no" v-pre>make test-integration-lib</code>.</p>
 <h3 id="the-real-debrid-test-account-is-shared">Akun Real-Debrid untuk tes dipakai bersama</h3>
-<p>Suite ini menjalankan satu akun uji Real-Debrid, dan akun itu tidak privat. Zurg produksi milik <code translate="no" v-pre>zen</code> memantau library yang sama, jadi zurg itu ikut mendaftar dan me-refresh torrent yang baru saja ditambahkan oleh tes. Instance mana pun di akun ini <strong>dengan repair diaktifkan</strong> juga ikut memverifikasi, memperbaiki, dan merapikan torrent tersebut.</p>
+<p>Suite ini menjalankan satu akun uji Real-Debrid, dan akun itu tidak privat. zurg produksi milik <code translate="no" v-pre>zen</code> memantau library yang sama, jadi zurg itu ikut mendaftar dan me-refresh torrent yang baru saja ditambahkan oleh tes. Instance mana pun di akun ini <strong>dengan repair diaktifkan</strong> juga ikut memverifikasi, memperbaiki, dan merapikan torrent tersebut.</p>
 <p>Kedua kegagalan di bawah didiagnosis pada 2026-08-23, saat zurg milik <code translate="no" v-pre>macmini</code> berjalan di akun ini dengan repair aktif setiap 10 menit. Instance itu dihentikan pada 2026-08-29 dan tidak ada yang mengawasinya, sementara run milik <code translate="no" v-pre>zen</code> memakai <code translate="no" v-pre>enable_repair: false</code>. Jadi per 2026-09-01 kedua kegagalan itu tidak punya sumber yang aktif. Keduanya akan muncul lagi begitu repair dinyalakan di mana pun pada akun ini, dan itulah sebabnya serialisasi di bawah tetap berlaku.</p>
 <p>Apa dampaknya pada sebuah run, setelah empat dari enam script gagal pada build yang diuji <em>dan</em> juga pada baseline-nya:</p>
 <ul>
@@ -994,7 +1028,7 @@ make nzb-bench-test</code></pre>
 </table>
 </div>
 </retype-table>
-<p><strong>Satu akun, satu instance.</strong> Zurg kedua di akun news akan bersaing dengan yang pertama untuk jatah koneksinya, dan server akan menolak yang <em>lebih lama</em>. Di <code translate="no" v-pre>fun</code>, <code translate="no" v-pre>zurg-usenet</code> produksi memegang semua koneksi yang diizinkan paket akun, jadi benchmark berjalan dengan 10 koneksi (<code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code>). Penolakan <code translate="no" v-pre>Too many connections</code> dilaporkan sebagai <strong>skip, bukan kegagalan</strong>. Hal yang sama berlaku untuk server yang tidak bisa dijangkau atau <code translate="no" v-pre>AUTHINFO</code> yang ditolak. Lingkungannya memang tidak bisa menjawab pertanyaan itu, jadi test memberi tahu hal tersebut dan tidak menyalahkan build-nya.</p>
+<p><strong>Satu akun, satu instance.</strong> zurg kedua di akun news akan bersaing dengan yang pertama untuk jatah koneksinya, dan server akan menolak yang <em>lebih lama</em>. Di <code translate="no" v-pre>fun</code>, <code translate="no" v-pre>zurg-usenet</code> produksi memegang semua koneksi yang diizinkan paket akun, jadi benchmark berjalan dengan 10 koneksi (<code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code>). Penolakan <code translate="no" v-pre>Too many connections</code> dilaporkan sebagai <strong>skip, bukan kegagalan</strong>. Hal yang sama berlaku untuk server yang tidak bisa dijangkau atau <code translate="no" v-pre>AUTHINFO</code> yang ditolak. Lingkungannya memang tidak bisa menjawab pertanyaan itu, jadi test memberi tahu hal tersebut dan tidak menyalahkan build-nya.</p>
 <p>Sekitar 15–20 menit untuk default empat rep, ditambah beberapa menit sekali saja saat baseline pertama kali harus dibangun.</p>
 <retype-table copy-text="| Variable | Default | Deskripsi |
 |----------|---------|-----------|

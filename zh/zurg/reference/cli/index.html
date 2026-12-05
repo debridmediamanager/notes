@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -769,50 +769,49 @@ zurg [command]</code></pre>
 <p>目录中已有的配置文件会保持不变。这个文件保存着整个库所依赖的令牌。如果要覆盖它，请加上 <code translate="no" v-pre>--force-config</code>。</p>
 <h2 id="measuring">测量</h2>
 <h3 id="zurg-benchmark-my-setup">zurg benchmark-my-setup</h3>
-<p>像播放器一样读取真实字节，并报告波动范围，而不是单一数字。</p>
-<p>它分三个阶段运行。第一阶段是每个账号单独测试，这个数字可以拿来和服务商承诺的数值对照。第二阶段是所有账号同时测试。如果每个账号单独能跑到 70 MiB/s，同时跑时却只有 25 MiB/s，说明它们共用了一条已经跑满的上行链路。最后一阶段通过 rclone 挂载读取。它和第一阶段的差距，就是 FUSE 和 VFS 带来的开销。</p>
-<p>采样会落在随机偏移位置。底层每一层都有缓存，如果反复读取同一个偏移，测到的就是缓存，而不是链路本身。</p>
-<p>它不会添加也不会删除任何东西，但会占用你的带宽。每个账号要读取「采样大小 × 迭代次数」的数据，共两遍。挂载阶段还要额外算进去。</p>
-<retype-table copy-text="| 参数 | 作用 |
+<p>读取真实字节的方式和播放器一样，报告的是一个数值范围，而不是单一数字。它分三个阶段运行。第一阶段，每个账户单独测试。这个数字可以用来和服务商承诺的速度对照。然后是第二阶段，所有账户同时测试。比如，每个账户单独能跑到 70 MiB/s，但一起跑时只有 25 MiB/s，说明它们共享同一条已经跑满的上行带宽。最后，它通过 rclone 挂载读取。与第一阶段的差距，就是 FUSE 和 VFS 带来的开销。</p>
+<p>采样位置是随机的。下层的各个环节都会做缓存，如果反复读取同一个位置，测到的就是缓存，而不是链路本身。</p>
+<p>它不会增加或删除任何内容，但会占用你的带宽。每个账户都会读取「采样大小 × 迭代次数」的数据，共两次。挂载阶段的流量还要另外算。</p>
+<retype-table copy-text="| Flag | What it does |
 |---|---|
-| `-n`, `--iterations` | 每个阶段、每个账号的采样次数。默认值为 3。 |
-| `--sample-mb` | 每次采样读取的 MiB 数。默认值为 128。设为 1024 可以越过 rclone 的 read-chunk 逐步增长阶段，得到稳定的挂载速度数值。 |
-| `--provider` | 只测试指定名称的账号。可重复使用。 |
-| `--skip-concurrent` | 跳过所有账号同时测试的阶段。 |
-| `--skip-mount` | 跳过挂载阶段。 |
-| `--json` | 以 JSON 格式输出报告。 |">
+| `-n`, `--iterations` | Samples per account per phase. Defaults to 3. |
+| `--sample-mb` | MiB read per sample. Defaults to 128. Use 1024 to get past rclone's read-chunk ramp for a sustained mount figure. |
+| `--provider` | Benchmarks only these accounts by name. Repeatable. |
+| `--skip-concurrent` | Skips the all-accounts phase. |
+| `--skip-mount` | Skips the mount phase. |
+| `--json` | Prints the report as JSON. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>参数</th>
-<th>作用</th>
+<th>Flag</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>-n</code>, <code translate="no" v-pre>--iterations</code></td>
-<td>每个阶段、每个账号的采样次数。默认值为 3。</td>
+<td>Samples per account per phase. Defaults to 3.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--sample-mb</code></td>
-<td>每次采样读取的 MiB 数。默认值为 128。设为 1024 可以越过 rclone 的 read-chunk 逐步增长阶段，得到稳定的挂载速度数值。</td>
+<td>MiB read per sample. Defaults to 128. Use 1024 to get past rclone&#x27;s read-chunk ramp for a sustained mount figure.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--provider</code></td>
-<td>只测试指定名称的账号。可重复使用。</td>
+<td>Benchmarks only these accounts by name. Repeatable.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--skip-concurrent</code></td>
-<td>跳过所有账号同时测试的阶段。</td>
+<td>Skips the all-accounts phase.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--skip-mount</code></td>
-<td>跳过挂载阶段。</td>
+<td>Skips the mount phase.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--json</code></td>
-<td>以 JSON 格式输出报告。</td>
+<td>Prints the report as JSON.</td>
 </tr>
 </tbody>
 </table>

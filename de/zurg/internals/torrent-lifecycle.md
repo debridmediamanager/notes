@@ -1,10 +1,13 @@
 # Lebenszyklus eines Torrents bei Real-Debrid, AllDebrid und TorBox {#torrent-lifecycle-on-real-debrid-alldebrid-and-torbox}
 
-Gemessen am 2026-08-30 gegen Live-Accounts. Alles, was unten als **beobachtet** markiert ist, stammt aus einem Mitschnitt. Alles, was als **abgeleitet** markiert ist, nicht. Dort steht dann auch der Grund.
+Gemessen am 2026-08-30 gegen echte Konten. Alles, was unten als **observed** markiert ist, stammt aus einem
+Mitschnitt. Alles, was als **inferred** markiert ist, stammt nicht daraus, und es steht dabei, warum.
 
-zurg braucht das, weil der qBittorrent-Shim Sonarr und Radarr sagen muss, in welcher Phase ein Download gerade ist. Das kann er heute nicht. `TorrentInfo.Status` enthält das Statusvokabular von Real-Debrid, und die AllDebrid- und TorBox-Pakete übersetzen in dieses Vokabular, bevor zurgs eigener Code einen Torrent überhaupt sieht. TorBox `stalled (no seeds)` kommt als `queued` an. Seeder, Geschwindigkeit oder eta werden gar nicht übertragen. Die Phasentabelle musste deshalb aus dem Wire-Format aufgebaut werden und nicht aus den Provider-Paketen, die es vorher schon vereinheitlichen.
+zurg braucht das, weil der qBittorrent-Shim Sonarr und Radarr mitteilen muss, in welcher Phase sich ein Download gerade befindet. Das kann er heute nicht. `TorrentInfo.Status` enthält das Status-Vokabular von Real-Debrid, und die AllDebrid- und TorBox-Pakete übersetzen in dieses Vokabular, bevor zurgs eigener Code einen Torrent überhaupt zu sehen bekommt. TorBox `stalled (no seeds)` kommt als `queued` an. Seeder, Geschwindigkeit und ETA werden überhaupt nicht übergeben. Die Stufen-Tabelle musste daher aus dem Wire-Status aufgebaut werden und nicht aus den Provider-Paketen, die ihn bereits normalisieren und dabei verwischen.
 
-Das Harness ist `scripts/torrent_lifecycle_probe.py`. Es spricht direkt die rohen REST-APIs an, damit die Mitschnitte den Wire-Status enthalten. Es löscht alles, was es hinzufügt, auch wenn du mit Ctrl-C abbrichst.
+Der Test-Harness ist `scripts/torrent_lifecycle_probe.py`. Er spricht die rohen REST-APIs an, damit die Mitschnitte den Wire-Status zeigen. Alles, was er auf dem Weg hinzufügt, löscht er wieder, auch bei Ctrl-C.
+
+---
 
 ## So haben wir gemessen {#how-this-was-measured}
 
@@ -247,9 +250,11 @@ Ein Durchlauf, der sofort gestartet ist, zeigt den Gegensatz. Debian 13.3.0 arm6
 
 ### Das `ready`-Flag ist eine echte Cache-Antwort {#the-ready-flag-is-a-real-cache-answer}
 
-`ready` im `/v4/magnet/upload`-Response war für jeden Hash true, den TorBox ebenfalls als cached gemeldet hat, und false für die zwei, die die Kampagne heruntergeladen hat. AllDebrid hat keine separate Cache-Abfrage, daher ist dieses Flag das gesamte Cache-Signal. zurg gibt es jetzt aus beiden Add-Pfaden weiter, dem des Magnets und dem des Datei-Uploads, als `MagnetResponse.Cached` mit gesetztem `CacheKnown`. So wird ein Backend, das nicht antworten kann, nie mit einem Backend verwechselt, das einen Miss meldet.
+`ready` in der Antwort von `/v4/magnet/upload` war für jeden Hash true, den TorBox ebenfalls als cached meldete, und false für die beiden, die die Kampagne heruntergeladen hat. AllDebrid hat keine separate Cache-Abfrage, daher ist dieses Flag das gesamte Cache-Signal. zurg übernimmt es jetzt aus beiden Add-Pfaden, dem des Magnets und dem des File-Uploads, als `MagnetResponse.Cached` mit gesetztem `CacheKnown`. So wird ein Backend, das keine Antwort geben kann, nie mit einem Backend verwechselt, das einen Miss meldet.
 
-**Ein false-`ready` bedeutet, dass der Magnet bereits hinzugefügt ist.** Es gibt keine Möglichkeit, AllDebrid zu fragen, ob ein Hash gecached ist, ohne ihn hinzuzufügen. Ein reiner Cache-Pfad bei AllDebrid muss den Miss deshalb wieder löschen.
+**Ein false bei `ready` heißt, dass der Magnet schon hinzugefügt ist.** Es gibt keine Möglichkeit, AllDebrid zu fragen, ob ein Hash gecached ist, ohne ihn hinzuzufügen. Ein reiner Cached-Pfad bei AllDebrid muss den Miss wieder löschen.
+
+---
 
 ## TorBox
 
@@ -277,8 +282,6 @@ nie antwortet, geht auf `metaDL`, dann auf `checking` und bleibt dort hängen. D
 `checking`, und das Prelinger-Item ohne Peers bei 911 s genauso. TorBox gibt nie auf, so wie Real-Debrid es bei 318 s tut.
 
 **Das Hochladen der `.torrent`-Datei überspringt diese Wartezeit komplett, und genau darin liegt der ganze Unterschied für das Release eines privaten Trackers.** Gemessen am 2026-09-01 auf dem oben genannten Konto, mit demselben synthetischen privaten Torrent, der auf beide Arten gesendet wurde. Als Hash: angenommen mit einer `torrent_id`, danach `checking` mit `name` auf den nackten Hash gesetzt, `size: -1`, `files: null` und `eta: 8640000` — TorBox sucht nach einem Swarm, der nicht im DHT steht. Das macht es bis zur Grenze, ohne dazu etwas zu melden. Als Datei, bei `POST /torrents/createtorrent` mit den Bytes in einem multipart-`file`-Teil: drei Sekunden später zurückgelesen mit dem eigenen Namen des Torrents, der echten Größe und `stalled (no seeds)` — derselbe Inhalt, den niemand hält, der jetzt aber beschrieben ist. Die Phase ist der Punkt. `checking` mit `size: -1` wird auf `StageResolvingMetadata` abgebildet, was heißt, dass noch gearbeitet wird und man nichts abschließend sagen kann. `stalled (no seeds)` wird auf `StageStalledNoPeers` abgebildet, und damit kann der qBittorrent-Endpunkt etwas anfangen. Ein gecachtes Release kam innerhalb derselben drei Sekunden als `done` mit 100 % und seiner Dateiliste zurück. Der Teilname ist entscheidend: Eine Datei unter einem anderen Namen wird gar nicht gesehen, und der Endpunkt antwortet mit `MISSING_REQUIRED_OPTION`, "You must provide either a file or magnet link".
-
-(Eine frühere Übersetzung wurde abgelehnt: Code-Spans stimmen nicht überein (` maps to `). Behalte die Struktur exakt bei.)
 
 ### Welche Felder in welchem Status vorhanden sind {#which-wire-fields-exist-in-which-status-2}
 
@@ -345,8 +348,6 @@ zehn Sekunden **bevor** die Daten vorhanden sind. Danach fällt es zurück auf `
 
 ---
 
-(Eine frühere Übersetzung wurde abgelehnt: Die Code-Spans stimmten nicht überein. Behalte die Struktur exakt bei.)
-
 ## Die Stage-Tabelle {#the-stage-table}
 
 Das Stage-Enum, das der Shim sprechen wird, ist `resolving-metadata` `queued` `downloading` `stalled-no-peers`
@@ -384,22 +385,23 @@ Das Stage-Enum, das der Shim sprechen wird, ist `resolving-metadata` `queued` `d
 
 ### TorBox
 
-Diese Tabelle übersetzen wir nicht vollständig, weil die Zeilen unten ein paar Punkte enthalten, die ich unverändert lassen muss. Hier die Übersetzung:
-
 | Roher `download_state` | Stufe | Grundlage |
 |---|---|---|
 | `metaDL` | `resolving-metadata` | **beobachtet**. `size` 0 und `name` gleich dem Hash |
-| `checking` | `resolving-metadata` | **beobachtet**. `size` **-1**, solange der Zustand anhält. Hier wartet TorBox auf den Torrent und nicht auf eine Hash-Prüfung. Steht heute nicht in zurgs Tabelle |
-| `stalledDL` | `stalled-no-peers` | **beobachtet**. Steht heute nicht in zurgs Tabelle |
-| `stalled (no seeds)` | `stalled-no-peers` | **beobachtet**. Der Name übertreibt. Zwei Aufnahmen hatten im selben Zustand `seeds` 1 und 2. zurg ordnet ihn heute `queued` zu |
+| `checking` | `resolving-metadata` | **beobachtet**. `size` **-1**, solange es läuft. Hier wartet TorBox auf den Torrent und prüft keinen Hash. Heute nicht in zurgs Tabelle |
+| `stalledDL` | `stalled-no-peers` | **beobachtet**. Heute nicht in zurgs Tabelle |
+| `stalled (no seeds)` | `stalled-no-peers` | **beobachtet**. Der Name übertreibt. Zwei Aufnahmen zeigten in diesem Zustand `seeds` 1 und 2. zurg ordnet ihn heute `queued` zu |
 | `downloading` | `downloading` | **beobachtet** |
-| `processing` | `finalizing` | **beobachtet**. Steht heute nicht in zurgs Tabelle |
+| `processing` | `finalizing` | **beobachtet**. Heute nicht in zurgs Tabelle |
 | `uploading (no peers)` | `finalizing` | **beobachtet**, wenn `download_present` false ist |
 | `uploading` | `done` | **beobachtet**, wenn `download_present` true ist |
-| `cached` `completed` `seeding` | `done` | `cached` **beobachtet**. Die anderen beiden **abgeleitet** |
-| `expired` `reported missing` `failed` `error` `missingfiles` | `failed` | **abgeleitet**. Keiner gesehen |
+| `cached` `completed` `seeding` | `done` | `cached` **beobachtet**. Die beiden anderen **abgeleitet** |
+| `expired` `reported missing` `failed` `error` `missingfiles` | `failed` | **abgeleitet**. Nie gesehen |
 
-**Das Paar `download_finished` und `download_present` ersetzt den Zustandsstring nicht.** Sowohl `processing` als auch `uploading (no peers)` und ein Teil von `downloading` haben `download_finished: true` mit `download_present: false`. Diese Kombination ist eine normale Finalisierungsphase und kein toter Torrent. Siehe den Hinweis unten.
+**Das Paar `download_finished` und `download_present` ersetzt den Statusstring nicht.** Sowohl
+`processing` als auch `uploading (no peers)` und ein Teil von `downloading` haben `download_finished: true` mit
+`download_present: false`. Diese Kombination ist eine normale Finalisierungsphase und kein toter Torrent. Siehe
+den Hinweis unten.
 
 ---
 
@@ -485,7 +487,9 @@ POST /v1/api/torrents/controltorrent  {"torrent_id":86695315,"operation":"delete
 
 ### Real-Debrid-Drosselung ist nicht aufgetreten {#real-debrid-throttling-did-not-appear}
 
-Neun Adds mit 20 s Abstand ergaben über die gesamte Kampagne null 451 und null 429. Das passt zu der Notiz in der `CLAUDE.md` im Hauptverzeichnis, dass 6 Adds mit 10 s Abstand 0/6 ergaben und dieselben 6 mit 20 s 6/6. Der 20-s-Mindestabstand bringt also echten Nutzen und ist kein Aberglaube.
+Neun Adds im Abstand von 20 s ergaben über die gesamte Kampagne null 451 und null 429. Das passt zu der Notiz in der `CLAUDE.md` im Root, laut der 6 Adds im Abstand von 10 s 0/6 ergaben und dieselben 6 bei 20 s 6/6. Die 20-s-Untergrenze bringt also echten Nutzen und ist kein Aberglaube.
+
+---
 
 ## Die Messkampagne erneut ausführen {#re-running-the-campaign}
 

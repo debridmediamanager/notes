@@ -12,12 +12,14 @@
 
 ## 直接从 DMM 观看 {#watching-straight-from-dmm}
 
+不需要服务器就能用这些工具。
+
 | Name | What it does |
 |---|---|
-| [DMM Cast](https://debridmediamanager.com/stremio) | 一个 Stremio 插件，用于播放你的 debrid 或 Easynews 账户中的资源。它也适用于 Nuvio |
-| [DMM Kodi addon](https://debridmediamanager.com/kodi) | 在 Kodi 中浏览、搜索并播放你的 debrid 或 Easynews 账户中的内容 |
-| [DMM Mobile](https://debridmediamanager.com/mobile) | DMM 的应用：在 Android 手机、平板或电视上播放你的 debrid 账户中的电影和剧集，iPhone 或 iPad 可通过 AltStore 或 SideStore 使用 |
-| [DMM Watch](../dmm/index.md#what-the-buttons-on-a-release-mean) | DMM 上的一个按钮，可在你自己的播放器中打开文件，例如 VLC 或 Infuse |
+| [DMM Cast](https://debridmediamanager.com/stremio) | 一个 Stremio 插件,可以播放你 debrid 或 Easynews 账户里的资源。它在 Nuvio 中也能用 |
+| [DMM Kodi addon](https://debridmediamanager.com/kodi) | 在 Kodi 里浏览、搜索并播放你 debrid 或 Easynews 账户中的内容 |
+| [DMM Mobile](https://debridmediamanager.com/mobile) | DMM 的应用:在 Android 手机、平板或电视上播放你 debrid 账户里的电影和剧集,iPhone 或 iPad 则通过 AltStore 或 SideStore 播放 |
+| [DMM Watch](../dmm/index.md#what-the-buttons-on-a-release-mean) | DMM 上的一个按钮,可以在你自己的播放器里打开文件,比如 VLC 或 Infuse |
 
 ## 为 rex 提供内容 {#feeding-rex}
 

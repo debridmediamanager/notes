@@ -75,11 +75,9 @@ Faire tourner rex à côté de Plex Media Server, ou à la place ? [Passer de Pl
 - Le pipeline de rafraîchissement ne lance la génération STRM et les effets de bord qu'une fois l'initialisation terminée, pour éviter des scans Plex prématurés (`internal/torrent/refresh.go`).
 
 ## Infrastructure et scripts {#infrastructure--scripts}
-- Exemple de vhost Nginx pour faire passer le trafic Plex en proxy (`nginx/plex.conf`).
-
-- `plex_update.sh` est le script de référence pour l'analyse partielle, utilisé avec `on_library_update: sh plex_update.sh "$@"`. Place-le à côté de `docker-compose.yml`, dont le dossier est monté dans `/config`, donc le script est déjà dans le conteneur. Sous Windows, le hook passe par PowerShell et non par `/bin/sh` (`pkg/script/script.go`), donc ce script ne fonctionne pas là-bas ; [Usenet → Indiquer le script à Plex](usenet.md#6-point-plex-at-it) montre la forme PowerShell.
-
-- `integration/plex_integration.sh` s'exécute avec `make integration-test` et `make integration-test-media` ; sur une machine sans serveur Plex, il saute les tests en le signalant bien haut, donc lis la sortie plutôt que le code de retour. `scripts/plex-e2e-test.sh` est un test de lecture autonome qui lit `plex_server_url`/`plex_token` dans `config.yml`.
+- Exemple de vhost Nginx pour faire passer le trafic Plex par un proxy (`nginx/plex.conf`).
+- `plex_update.sh` est le script de scan partiel de référence pour `on_library_update: sh plex_update.sh "$@"`. Placez-le à côté de `docker-compose.yml`, dont le dossier est monté sur `/config`, comme ça le script est déjà dans le conteneur. Sous Windows, le hook passe par PowerShell et non par `/bin/sh` (`pkg/script/script.go`), donc ce script ne tourne pas là-bas. [Usenet → Configurer Plex pour l'utiliser](usenet.md#6-point-plex-at-it) montre la version PowerShell.
+- `integration/plex_integration.sh` tourne avec `make integration-test` et `make integration-test-media`. Sur une machine sans serveur Plex, il s'ignore en affichant un avertissement bien visible, donc lisez la sortie plutôt que le code de sortie. `scripts/plex-e2e-test.sh` est un test de lecture autonome qui lit `plex_server_url`/`plex_token` dans `config.yml`.
 
 ## Paramètres Plex recommandés {#recommended-plex-settings}
 
@@ -196,7 +194,7 @@ zurg ne touche pas à `ButlerStartHour`/`ButlerEndHour`, car il n'existe pas d'h
 
 ### Arrêter une passe déjà en cours {#stopping-a-pass-already-in-flight}
 
-Changer une préférence arrête les *futurs* lancements, pas celui qui tourne déjà. Plex Media Server relance ses processus enfants du scanner, donc les tuer ne sert à rien :
+Modifier une préférence arrête les *futures* exécutions, pas celle qui est déjà en cours. Plex Media Server relance ses processus enfants du scanner, donc les arrêter ne sert à rien :
 
 +++ Linux et macOS
 ```bash
@@ -206,8 +204,7 @@ curl -X DELETE "http://localhost:32400/butler?X-Plex-Token=$TOKEN"
 ```powershell
 curl.exe -X DELETE "http://localhost:32400/butler?X-Plex-Token=$TOKEN"
 ```
+Dans Windows PowerShell 5.1, `curl` est un autre nom de `Invoke-WebRequest`, donc tapez `curl.exe`.
 +++
 
-Dans Windows PowerShell 5.1, `curl` est un autre nom de `Invoke-WebRequest`, donc tape `curl.exe`.
-
-Commence par définir `$TOKEN` avec ton token Plex : `TOKEN=your-token` dans un shell, `$TOKEN = 'your-token'` dans PowerShell.
+Commencez par définir `$TOKEN` avec votre jeton Plex : `TOKEN=your-token` dans un shell, `$TOKEN = 'your-token'` dans PowerShell.

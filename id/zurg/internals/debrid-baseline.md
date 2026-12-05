@@ -24,7 +24,7 @@ Setiap instance menjalankan satu provider, di port sendiri, dengan direktori dat
 | `providers` | satu per instance | supaya biaya bisa dikaitkan ke satu backend |
 | `rclone_enabled` | `false` | diukur lewat HTTP, tidak pernah lewat FUSE |
 | `directories` | satu `all`, tanpa filter | biaya listing jadi fungsi dari ukuran library |
-| `enable_repair` | `false` | Zurg lain sudah dimuat dengan akun TorBox yang sama, dan hanya satu instance yang boleh melakukan repair pada sebuah akun |
+| `enable_repair` | `false` | zurg lain sudah dimuat dengan akun TorBox yang sama, dan hanya satu instance yang boleh melakukan repair pada sebuah akun |
 
 Semua setting lain dibiarkan di default bawaan *dengan sengaja*, termasuk dua yang sangat memengaruhi angka dan justru jadi temuan tersendiri:
 
@@ -142,16 +142,18 @@ Tidak ada hambatan di mana pun, pada ukuran library berapa pun.
 
 ### Tekan play {#press-play}
 
+Satu file 7.31 GB, setiap pembacaan dilakukan pada instance yang baru dijalankan.
+
 | | Real-Debrid | AllDebrid | TorBox |
 |---|---|---|---|
-| Buka pertama (cold), 1 MB | 1.294 s | **0.476 s** | 0.565 s |
+| Pembukaan cold, 1 MB | 1.294 s | **0.476 s** | 0.565 s |
 | Waktu sampai byte pertama, 64 MB | **0.158 s** | 0.203 s | 0.208 s |
 | Scrub, median dari 8 | 0.343 s | **0.259 s** | 0.356 s |
-| Baca ulang (warm), 64 MB | 2.065 s | 2.163 s | **1.960 s** |
+| Pembacaan ulang warm, 64 MB | 2.065 s | 2.163 s | **1.960 s** |
 | ffprobe | 1.98 s | 1.34 s | **0.99 s** |
 | RSS | 75 MB | **30 MB** | 50 MB |
 
-**Baca ulang yang hangat sama saja dengan baca dingin.** Di jalur Usenet, pembacaan ulang selesai dalam 0.05-0.17 s dari LRU 512 MB; di sini tetap butuh pengambilan penuh, karena jalur debrid hanya meneruskan (proxy) ke CDN dan tidak menyimpan cache apa pun. Dengan `rclone_enabled: false`, ini berarti zurg bekerja sendiri. Pada instalasi normal, VFS cache milik rclone yang menyerapnya. Tetapi sebagai sifat zurg itu sendiri, tidak ada jalur hangat sama sekali.
+**Pembacaan ulang warm sama saja dengan pembacaan cold.** Di jalur Usenet, pembacaan ulang kembali dalam 0.05-0.17 s dari LRU 512 MB. Di sini butuh pengambilan penuh, karena jalur debrid mem-proxy CDN dan tidak menyimpan cache apa pun. Dengan `rclone_enabled: false` ini murni zurg tanpa bantuan. Di instalasi normal, VFS cache rclone yang menyerapnya. Tetapi sebagai sifat zurg itu sendiri, tidak ada jalur warm sama sekali.
 
 ### Throughput
 
@@ -402,27 +404,20 @@ puluhan ribu item Plex hilang di `fun`.
 
 ## Defect yang ditemukan run ini {#defects-this-run-surfaced}
 
-**503 sementara membuat rilis jadi folder kosong.** 85 x 503 selama satu cold build membuat 84 rilis masuk ke `broken_torrent`, dan rilis yang rusak ditampilkan tanpa file apa pun di dalamnya. Dengan repair nonaktif, status ini tidak pernah hilang. Dengan repair aktif, status ini hanya hilang saat sebuah pass menjangkaunya. Di TorBox sama sekali tidak ada jalur verifikasi ulang (`StoredLinksCanRot: false`), dan satu rilis yang rusak di sana masih rusak 68 menit kemudian, padahal provider melaporkan rilis itu cached dan tersedia.
+Diurutkan dari yang paling mahal biayanya.
 
-2. **Pembersihan download-entry rusak, dan biayanya menumpuk.** 3.992 `unrestrict/link` berbanding 23 `downloads/delete`, dan **22 dari 23 itu mengembalikan 404**. Pembersihannya menghapus id yang tidak ada. Jumlah entri akun naik dari 12.469 menjadi **18.768** selama dua cold build berikutnya. zurg membaca seluruh daftar per 5.000 saat startup, jadi kebocoran ini berubah menjadi biaya startup yang ikut membesar.
+1. **Kode 503 sementara membuat rilis jadi folder kosong.** 85 x 503 selama satu cold build membuat 84 rilis masuk ke `broken_torrent`, dan rilis yang rusak tercantum tanpa file di dalamnya. Dengan repair dimatikan, rilis itu tidak pernah hilang; dengan repair dinyalakan, rilis baru hilang kalau ada pass yang sampai ke rilis itu. Di TorBox sama sekali tidak ada jalur verifikasi ulang (`StoredLinksCanRot: false`), dan satu rilis yang rusak di sana masih rusak 68 menit kemudian, padahal provider melaporkannya sudah cached dan tersedia.
+2. **Pembersihan entri download rusak, dan biayanya menumpuk.** 3.992 `unrestrict/link` berbanding 23 `downloads/delete`, dan **22 dari 23 itu mengembalikan 404**. Pembersihan menghapus id yang memang tidak ada. Jumlah entri akun naik dari 12.469 menjadi **18.768** selama dua cold build berikutnya, dan zurg memuat seluruh daftar saat startup 5.000 per halaman, jadi kebocoran ini berubah menjadi biaya startup yang makin besar.
+3. **589 penolakan rate-limit dalam satu cold build.** Semuanya di `unrestrict/link`, sekitar 8% dari pass. Default `api_rate_limit_per_minute: 250` tidak menjaga unrestrict tetap di dalam batas asli Real-Debrid. Ini dan 503 tadi berasal dari kejadian yang sama yang memicu masalah 1.
+4. **Memulai saat provider sedang outage menghasilkan mount kosong**, dan read ke Real-Debrid atau AllDebrid lalu menggantung sampai timeout client sendiri, alih-alih gagal cepat. TorBox menjawab 400 dalam 35 ms.
+5. ~~**AllDebrid berhenti menyelesaikan read bersamaan untuk file yang berbeda.**~~ **Dicabut 2026-08-23. Lihat catatan di "Beberapa pembaca, file berbeda" di atas.** Penyebabnya adalah tiga host CDN AllDebrid yang null-routed yang membawa 15,6% dari link, bukan batas konkurensi. Setelah diuji ulang secara langsung, AD menyelesaikan 24 link berbeda secara bersamaan dengan 100% dan mempertahankan 24/24 stream. Teks asli tetap disimpan di bawah ini untuk catatan.
 
-3. **589 penolakan rate-limit dalam satu cold build.** Semuanya di `unrestrict/link`, sekitar 8% dari pass. Default `api_rate_limit_per_minute: 250` tidak menjaga unrestrict tetap di dalam batas nyata Real-Debrid. Ini dan 503 tadi adalah kejadian yang sama yang memicu defect 1.
-
-4. **Startup saat provider sedang outage menghasilkan mount kosong.** Read ke Real-Debrid atau AllDebrid lalu menggantung sampai timeout client sendiri, alih-alih gagal cepat. TorBox menjawab 400 dalam 35 ms.
-
-5. ~~**AllDebrid berhenti menyelesaikan read bersamaan untuk file yang berbeda.**~~ **Dicabut 2026-08-23. Lihat catatan di "Multiple readers, different files" di atas.** Penyebabnya adalah tiga host CDN AllDebrid yang null-routed membawa 15,6% link, bukan batas concurrency. Saat diuji ulang langsung, AD menyelesaikan 24 link berbeda secara bersamaan dengan tingkat keberhasilan 100% dan mempertahankan 24/24 stream. Teks asli disimpan di bawah untuk catatan.
-
-   2 dari 4, 3 dari 8, 4 dari 12. Level yang sama terhadap *satu* file baik-baik saja (4/4, 8/8), jadi batasnya ada pada resolusi link yang berjalan bersamaan, bukan bandwidth atau cap per torrent. Empat file diputar bersamaan adalah hal biasa di malam hari untuk satu rumah tangga.
-
-6. **Rilis dengan banyak akun selalu disajikan dari akun yang sama.** `File.PrimarySource` mengembalikan `Sources[0]`, jadi pilihannya adalah akun yang pertama kali terlihat. Terverifikasi 7 dari 7 rilis corpus disajikan oleh Real-Debrid, padahal AllDebrid dan TorBox memegang salinan yang identik. Sistem ini tidak pernah memilih akun yang lebih cepat atau yang beban kerjanya lebih ringan.
-
-7. **Failover hanya berjalan satu arah, dan tidak pernah inline.** Saat CDN Real-Debrid menolak, read berpindah ke AllDebrid. Saat CDN AllDebrid menolak, 0 dari 3 read berhasil dilayani, dan masing-masing mengembalikan 500 dalam 0,1 detik tanpa mencoba dua akun yang memegang file yang sama. Hanya Real-Debrid yang mengatur `StoredLinksCanRot`, jadi hanya link-nya yang diverifikasi ulang saat refresh, dan hanya kegagalannya yang menurunkan source. Tidak ada yang di read path mencoba akun kedua saat terjadi error.
-
-8. **Tes jaringan saat startup berjalan untuk setiap backend.** Ada 88 HEAD request ke host download Real-Debrid pada instance yang hanya TorBox dan instance yang hanya AllDebrid, padahal keduanya tidak membutuhkan hasilnya.
-
-9. **href PROPFIND milik collection itu sendiri menghasilkan 404.** zurg mengeluarkan `<d:href>/all/…</d:href>`, menghilangkan prefix `/dav`, dan mengambil path itu mengembalikan 404. Child dikeluarkan sebagai href relatif polos, jadi hanya entri self yang salah. RFC 4918 menghendaki href yang bisa di-resolve oleh client. rclone dan Plex hanya bisa berfungsi karena mereka tidak memakainya.
-
-10. **`user`/`user/me` dipanggil tiga kali setiap startup**, cold maupun warm, di TorBox dan AllDebrid.
+   2 dari 4, 3 dari 8, 4 dari 12. Level yang sama terhadap *satu* file sudah baik-baik saja (4/4, 8/8), jadi batasnya ada pada resolusi link yang bersamaan, bukan bandwidth atau batas per torrent. Empat file diputar bersamaan adalah hal biasa untuk satu rumah tangga pada malam hari.
+6. **Rilis dengan banyak akun selalu disajikan dari akun yang sama.** `File.PrimarySource` mengembalikan `Sources[0]`, jadi pilihannya adalah akun mana yang terlihat pertama kali. Terverifikasi 7 dari 7 rilis corpus disajikan oleh Real-Debrid, sementara AllDebrid dan TorBox menyimpan salinan yang identik. Pilihannya tidak pernah mempertimbangkan akun yang lebih cepat atau yang beban kerjanya lebih ringan.
+7. **Failover hanya berjalan ke satu arah, dan tidak pernah inline.** Saat CDN Real-Debrid menolak, read pindah ke AllDebrid. Saat CDN AllDebrid menolak, 0 dari 3 read berhasil disajikan dan masing-masing mengembalikan 500 dalam 0,1 detik tanpa mencoba dua akun lain yang menyimpan file yang sama. Hanya Real-Debrid yang mengatur `StoredLinksCanRot`, jadi hanya link-nya yang diverifikasi ulang saat refresh, dan hanya kegagalannya yang menurunkan prioritas sumber. Tidak ada yang di jalur read mencoba akun kedua saat terjadi error.
+8. **Tes jaringan saat startup berjalan untuk setiap backend.** 88 request HEAD ke host download Real-Debrid pada instance yang hanya TorBox dan instance yang hanya AllDebrid, padahal keduanya tidak butuh hasil tes itu.
+9. **href PROPFIND dari collection itu sendiri menghasilkan 404.** zurg mengeluarkan `<d:href>/all/…</d:href>`, tanpa awalan `/dav`, dan mengambil path itu mengembalikan 404. Child dikeluarkan sebagai href relatif polos, jadi hanya entri self yang salah. RFC 4918 menginginkan href yang bisa di-resolve oleh client, dan rclone serta Plex hanya bisa bertahan karena mereka tidak memakainya.
+10. **`user`/`user/me` dipanggil tiga kali pada setiap startup**, cold maupun warm, di TorBox maupun AllDebrid.
 
 ## Bukan defect, tapi perlu diketahui {#not-defects-but-worth-knowing}
 

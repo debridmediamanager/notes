@@ -43,27 +43,29 @@ Teman dan keluarga kamu diundang ke server Plex kamu, bukan ke rex. rex itu serv
 
 ## Langkah 4. Pensiunkan Plex (opsional) {#step-4-retire-plex-optional}
 
-**Hentikan Plex selamanya.** Di Linux, jalankan `sudo systemctl disable --now plexmediaserver`. Di Docker, hentikan container-nya dan hapus dari file compose kamu. Di Windows dan macOS, keluar dari Plex Media Server dan hapus dari aplikasi yang otomatis jalan saat kamu login.
+Hanya untuk mengganti Plex. Lewati bagian ini jika ingin tetap memakai keduanya.
 
-**Pindahkan rex ke port 32400** jika sebelumnya ada di `32500` berdampingan dengan Plex di mesin yang sama:
+**Hentikan Plex selamanya.** Di Linux, jalankan `sudo systemctl disable --now plexmediaserver`. Di Docker, hentikan container-nya dan hapus dari file compose Anda. Di Windows dan macOS, keluar dari Plex Media Server dan hapus dari daftar aplikasi yang otomatis berjalan saat Anda login.
 
-1. Hapus `--port 32500` dari perintah start rex (atau baris `command:` di Docker), lalu restart rex seperti yang ditunjukkan [Pasang rex](any-source.md#step-1-install-rex) untuk sistemmu. Di Windows, izinkan port 32400 dan dua port discovery lewat firewall seperti di langkah itu.
-2. Beri source-mu alamat rex yang baru, `http://192.168.1.20:32400` (IP LAN rex), lalu restart. Di zurg, isi `rex_url`. Di halaman pengaturan rex-stremio, isi **rex's address**.
-3. Ganti `32500` menjadi `32400` di mana pun kamu memasukkan alamat rex, misalnya di Kometa.
-4. Dengan rex-direct, arahkan port forward 32400 di router ke mesin rex dan hapus forward `32500`. Lewat IPv6, ubah aturan firewall dari `32500` ke `32400` lalu restart rex, supaya rex menawarkan IPv6-nya di port baru.
+**Pindahkan rex ke port 32400** jika sebelumnya berjalan di `32500` bersama Plex di mesin yang sama:
 
-rex kemudian merespons di port 32400, dan aplikasi Plex di rumah menemukannya di jaringanmu dengan sendirinya.
+1. Hapus `--port 32500` dari perintah start rex (atau baris `command:` di Docker), lalu mulai ulang rex seperti yang ditunjukkan di [Install rex](any-source.md#step-1-install-rex) untuk sistem Anda. Di Windows, izinkan port 32400 dan dua port discovery melewati firewall sesuai langkah tersebut.
+2. Beri source Anda alamat rex yang baru, `http://192.168.1.20:32400` (IP LAN rex), lalu mulai ulang: `rex_url` di zurg, atau **rex's address** di halaman pengaturan rex-stremio.
+3. Ubah `32500` menjadi `32400` di mana pun Anda memasukkan alamat rex, misalnya di Kometa.
+4. Dengan rex-direct, arahkan port forward port 32400 di router Anda ke mesin rex dan hapus aturan forward `32500`. Lewat IPv6, ubah aturan firewall dari `32500` menjadi `32400` dan mulai ulang rex agar menawarkan IPv6-nya di port baru.
 
-**Pakai zurg? Rapikan pengaturan Plex-nya.** Config zurg mungkin masih mengarah ke Plex yang sudah kamu hentikan:
+rex kemudian merespons di port 32400 dan aplikasi Plex di rumah menemukannya di jaringan Anda secara otomatis.
+
+**Memakai zurg? Rapikan pengaturan Plex-nya.** Config zurg mungkin masih mengarah ke Plex yang sudah Anda hentikan:
 
 | Di `config.yml` zurg | Yang perlu dilakukan |
 |---|---|
-| `plex_server_url` dan `plex_token` | Hapus keduanya, atau tekan **Remove** di sebelah Plex pada dashboard zurg (halaman config, **Media Server Integration**). Pakai [watchlist Plex](../zurg/guides/plex-watchlist.md) zurg? Hapus hanya `plex_server_url`. Watchlist dibaca dari plex.tv dengan `plex_token` dan tidak butuh server Plex. Kamu juga bisa mengarahkannya ke rex: tekan **Re-Auth** di sana, login dengan akun baru, lalu pilih rex. zurg 2026.10.27 ke atas mengenali bahwa server-nya adalah rex dan tidak mengirim scan, pencocokan Plex, perbaikan season, atau pengecekan pengaturan Plex ke sana. Token-nya kemudian milik akun baru, jadi watchlist Plex akan mengikuti akun itu. |
-| `on_library_update` yang menjalankan scan Plex, misalnya `plex_update.sh` | Hapus. rex langsung mendapat kabar setiap perubahan dari zurg. |
-| `plex_database_path`, `plex_scan_check_url`, dan `plex_scan_check_token` | Hapus. Ketiganya merujuk ke Plex yang sudah kamu hentikan. |
-| Mount rclone-mu (`rclone_enabled: true`, atau rclone yang kamu jalankan sendiri) | Simpan jika Sonarr, Radarr, Bazarr, atau aplikasi lain membaca file di sana. Jika Plex satu-satunya pembaca, kamu bisa mematikannya. rex membaca setiap file langsung dari zurg. |
+| `plex_server_url` dan `plex_token` | Hapus keduanya, atau tekan **Remove** di samping Plex pada dasbor zurg (halaman config, **Media Server Integration**). Memakai [Daftar tonton Plex](../zurg/guides/plex-watchlist.md) milik zurg? Hapus hanya `plex_server_url`: watchlist dibaca dari plex.tv dengan `plex_token` dan tidak membutuhkan server Plex. Anda juga bisa mengarahkannya ke rex: tekan **Re-Auth** di sana, login dengan akun baru, lalu pilih rex. zurg 2026.10.27 dan yang lebih baru akan melihat bahwa server-nya adalah rex dan tidak mengirim scan, pencocokan Plex, perbaikan season, maupun pemeriksaan pengaturan Plex. Token-nya kemudian menjadi milik akun baru tersebut, sehingga Plex watchlist akan mengikuti akun itu |
+| `on_library_update` yang menjalankan scan Plex, seperti `plex_update.sh` | Hapus. rex menerima setiap perubahan langsung dari zurg |
+| `plex_database_path`, `plex_scan_check_url` dan `plex_scan_check_token` | Hapus. Ketiganya merujuk ke Plex yang sudah Anda hentikan |
+| Mount rclone Anda (`rclone_enabled: true`, atau rclone yang Anda jalankan sendiri) | Biarkan jika Sonarr, Radarr, Bazarr atau aplikasi lain membaca file di sana. Jika Plex satu-satunya pembaca, Anda boleh mematikannya: rex membaca setiap file langsung dari zurg |
 
-Restart zurg setelah mengedit config-nya.
+Mulai ulang zurg setelah mengedit config-nya.
 
 ## Apa yang ikut dan apa yang tidak {#what-comes-along-and-what-does-not}
 

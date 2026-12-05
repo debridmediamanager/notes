@@ -681,12 +681,10 @@ docker compose up -d
 
 ### rex auf eine andere Maschine verschieben {#move-rex-to-another-machine}
 
-Sichere wie in [Schritt 5](#step-5-watch-something) ein Backup und stoppe danach rex auf der alten Maschine endgültig, so wie es der erste Block von [rex entfernen](#remove-rex) macht. Auf der neuen Maschine führst du [Schritt 1](#step-1-install-rex) aus, kopierst aber die Dateien aus deinem Backup in den rex-Ordner, bevor du rex als Dienst einrichtest. Für deine Plex-Apps ist es weiterhin derselbe Server, weiterhin beansprucht (claimed) und geteilt.
+Sichere deine Daten wie in [Schritt 5: Etwas ansehen](#step-5-watch-something), und stoppe dann rex auf dem alten Rechner endgültig, so wie es der erste Block unter [rex entfernen](#remove-rex) macht. Auf dem neuen Rechner führst du [Schritt 1: rex installieren](#step-1-install-rex) aus, kopierst aber vorher die Dateien aus deinem Backup in den Ordner von rex, bevor du es als Dienst einrichtest. Für deine Plex-Apps ist es weiterhin derselbe Server, er ist noch mit deinem Konto verknüpft und geteilt. Dann:
 
-Dann:
-
-- Trage in deiner App die neue LAN-IP ein, so wie in [Schritt 4](#step-4-connect-your-app).
-- Verschiebe die Portweiterleitung deines Routers auf die neue Maschine oder deine IPv6-Firewall-Regel, bevor rex dort startet. Der Name rex-direct bleibt gleich und folgt einer neuen öffentlichen IP ganz von allein. Tailscale serve und Caddy richtest du auf der neuen Maschine neu ein.
+- Gib deiner App die neue LAN-IP, wie in [Schritt 4: Verbinde deine App](#step-4-connect-your-app).
+- Verschiebe die Portweiterleitung deines Routers auf den neuen Rechner oder seine IPv6-Firewallregel, bevor rex dort startet. Der Name rex-direct bleibt gleich und folgt einer neuen öffentlichen IP automatisch. Tailscale serve und Caddy richtest du auf dem neuen Rechner wieder ein.
 
 ### rex auf ein anderes Plex-Konto verschieben {#move-rex-to-another-plex-account}
 
@@ -697,6 +695,8 @@ Wenn das Konto, mit dem rex beansprucht wurde, verloren gegangen oder gesperrt i
 rex hat keinen Versionsbefehl. Das Datum des Nightly steht im Namen des Downloads (`2026.10.30.0040-nightly`), und die Programmdatei trägt dasselbe Datum: `ls -l ~/rex/rex` (unter Windows `(Get-Item $HOME\rex\rex.exe).LastWriteTime`). Die Plex-Version, die deine Apps anzeigen, ist nicht die von rex: rex meldet absichtlich die aktuelle Plex Media Server-Version, damit die Apps es als aktuell behandeln, und **Check for Updates** sagt immer, dass alles aktuell ist.
 
 ### rex entfernen {#remove-rex}
+
+rex endgültig stoppen:
 
 +++ Linux
 ```bash
@@ -719,7 +719,7 @@ cd ~/rex && docker compose down
 ```
 +++
 
-Dann stoppe, dass deine App an rex sendet. Öffne in app.plex.tv mit dem frischen Konto **Settings**, **Authorized Devices**, filtere nach **Servers** und entferne rex. Entferne die Portweiterleitung deines Routers (oder die IPv6-Firewallregel) und lösche den rex-Ordner.
+Dann sorge dafür, dass deine App nicht mehr an rex sendet. Auf app.plex.tv, mit dem neuen Konto, öffne **Settings**, **Authorized Devices**, filtere nach **Servers** und entferne rex. Entferne die Portweiterleitung deines Routers (oder die IPv6-Firewallregel) und lösche den rex-Ordner.
 
 ### Hilfe bekommen {#getting-help}
 
@@ -749,5 +749,3 @@ Frag im **rex-support**-Forum im DMM-[Discord](https://discord.com/invite/7u4YjM
 | rex ist in den Plex-Apps außerhalb von zu Hause nicht verfügbar | Nicht beansprucht, oder das Gerät kann die HTTPS-Adresse nicht erreichen ([rex-direct über IPv6](#rex-direct-over-ipv6) braucht IPv6 im Netz dieses Geräts) |
 | rex beendet sich mit `argument --announce-url: '...' is not an http:// or https:// address` | Gib `--announce-url` nur die Adresse, etwa `https://myhost.tailnet.ts.net:443`: ohne Klammern, Anführungszeichen oder Link drumherum |
 | rex stoppt, wenn du dich abmeldest | Unter Linux führe `sudo loginctl enable-linger "$USER"` aus (Schritt 1). Unter macOS und Windows läuft rex, wie Schritt 1 es einrichtet, solange du angemeldet bist |
-
-(Eine frühere Übersetzung wurde abgelehnt: Linkziele waren anders. Behalte die Struktur exakt bei.)

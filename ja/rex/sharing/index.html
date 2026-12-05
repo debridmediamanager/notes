@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,11 +45,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -577,13 +577,12 @@
 <h2 id="bring-each-persons-history">各ユーザーの履歴を引き継ぐ</h2>
 <p>Plexサーバーで視聴した内容と評価を、共有している全員が別のPlexサーバーへコピーできます。各自のトークンを使います: <a href="../import-watched/">視聴履歴を持ってくる</a>。実行しても、他の人の視聴履歴は変わりません。</p>
 <h2 id="how-many-at-once">同時に何人まで</h2>
-<p>rex 自体には、同時に視聴できる人数の上限はありません。上限を決めるのは、アップロード速度、お使いのマシン、そしてソースです。</p>
-<p>変換のたびに rex のマシン上で FFmpeg が動きます。同時に何本まで処理できるかはマシン次第で、2本同時の場合はまだ測定していません。映像をコピーするだけの場合（音声だけ変換）は、ほとんど負荷がかかりません。</p>
-<p>上限を設定するには、オーナーとしてサインインし、サーバーの設定を開いてください：</p>
+<p>rexには、同時に視聴できる人数の上限は設定されていません。上限は、お使いの上り回線の速度、rexを動かすマシン、ソースによって決まります。変換はそれぞれrexのマシン上でFFmpegを実行します。同時に何本まで処理できるかは、お使いのマシンの性能次第です。2本同時の動作はまだ検証していません。映像をそのまま流し、音声だけを変換する場合はほとんど負荷がかかりません。</p>
+<p>上限を設定するには、オーナーとしてサインインし、サーバーの設定を開きます。</p>
 <retype-table copy-text="| Setting | Where | Default |
 |---|---|---|
-| **Remote streams allowed per user** | Network、詳細設定の中 | 0、上限なし。自宅以外からのストリームのみカウント |
-| **Maximum simultaneous CPU transcodes** | Transcoder | 0、上限なし。すべての映像変換をカウント（グラフィックチップでの変換も含む）。映像のコピーは一切カウントされません |">
+| **Remote streams allowed per user** | Network, under the advanced settings | 0, no limit. Counts streams away from home only |
+| **Maximum simultaneous CPU transcodes** | Transcoder | 0, no limit. Counts every video conversion, on the graphics chip too. A copied video is never counted |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -596,22 +595,22 @@
 <tbody>
 <tr>
 <td><strong>Remote streams allowed per user</strong></td>
-<td>Network、詳細設定の中</td>
-<td>0、上限なし。自宅以外からのストリームのみカウント</td>
+<td>Network, under the advanced settings</td>
+<td>0, no limit. Counts streams away from home only</td>
 </tr>
 <tr>
 <td><strong>Maximum simultaneous CPU transcodes</strong></td>
 <td>Transcoder</td>
-<td>0、上限なし。すべての映像変換をカウント（グラフィックチップでの変換も含む）。映像のコピーは一切カウントされません</td>
+<td>0, no limit. Counts every video conversion, on the graphics chip too. A copied video is never counted</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>上限を超えた再生は rex が拒否します。</p>
+<p>上限を超える再生は、rexが拒否します。</p>
 <figure class="content-center">
-    <img src="../../assets/rex/33-plex-server-limits.webp" alt="rex サーバーの Network と Transcoder の設定画面。Remote streams allowed per user と変換の上限が枠で囲まれている" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">rex サーバーの Network と Transcoder の設定画面。Remote streams allowed per user と変換の上限が枠で囲まれている</figcaption>
+    <img src="../../assets/rex/33-plex-server-limits.webp" alt="The rex server's Network and Transcoder settings with Remote streams allowed per user and the conversion limits outlined" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">The rex server's Network and Transcoder settings with Remote streams allowed per user and the conversion limits outlined</figcaption>
 </figure>
 
                 

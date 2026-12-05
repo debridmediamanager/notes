@@ -96,8 +96,10 @@ ls /zurg_mnt/zurg/__all__/
 
 ## 出错时怎么办 {#when-it-goes-wrong}
 
-**读取时出现撕裂，zurg 一次只能处理一篇文章。** `pipeline_depth` 设得比服务器能承受的值高。zurg 会自己把它调低并发出警告。如果服务器无法同时处理多个命令，请显式设为 `1`。
+两个症状其实与provider条目本身有关，而不是与库有关。
 
-**高延迟链路上吞吐量很差。** 不要设置 `socket_receive_buffer_kb`。固定的缓冲区会让内核停止调优它。在 Linux 上，这会把接收窗口卡在 64 KiB 左右，账户的大部分吞吐量就白白损失了。
+**读取时断断续续，zurg 只能一次处理一篇文章。** `pipeline_depth` 设得比服务器能承受的高。zurg 会自己把它调小，并给出警告。如果服务器无法同时处理多个命令，请显式将其设为 `1`。
 
-其他问题都在 [使用 zurg 的 Usenet](../guides/usenet.md#troubleshooting) 的故障排除表格里有对应条目。连接被拒绝、串流缓慢、供应商从未被请求，以及在 Dashboard 中编辑后 `nntp.servers` 被删掉，这些都能在那里找到。
+**在高延迟链路上吞吐量很差。** 不要设置 `socket_receive_buffer_kb`。固定缓冲区会让内核停止调优它。在 Linux 上，这会把接收窗口卡在约 64 KiB 左右，从而让账号的大部分吞吐量白白损失。
+
+其他所有问题都在 [使用 zurg 访问 Usenet](../guides/usenet.md#troubleshooting) 的故障排除表中有对应条目。连接被拒绝、流媒体播放缓慢、provider 从未被请求，以及在 Dashboard 中编辑后 `nntp.servers` 丢失，这些都能在那里找到。

@@ -211,6 +211,8 @@ until curl -fsS http://localhost:9999/ready >/dev/null; do sleep 10; done
 
 ### استخدام الجاهزية مع Compose {#using-readiness-with-compose}
 
+ابقِ حاوية mount على فحص الصحة الافتراضي حتى يُركَّب mount بمجرد أن يعمل zurg.
+
 ```yaml
 services:
   rclone:
@@ -219,9 +221,9 @@ services:
         condition: service_healthy
 ```
 
-انتظر على `/ready` في أي شيء يحتاج المكتبة كاملة. ممكن يكون سكربت مسح أو مهمة استيراد.
+انتظر على `/ready` في أي شيء يحتاج المكتبة كاملة. قد يكون ذلك سكربت مسح أو مهمة استيراد.
 
-تقدر تخلي حاوية zurg نفسها تعلن أنها سليمة بس بعد ما تتحمل المكتبة. عدّل الـ health check تبعها في `docker-compose.yml` واضبط `start_period` أطول من أبطأ تحميل عندك. Docker ما يحسب الفشل اللي يصير داخل فترة الـ start period. وبعدين أي خدمة تعتمد على zurg بتنتظر المكتبة هي كمان. لا تجمع هذا مع autoheal.
+يمكنك جعل حاوية zurg نفسها تُبلغ بأنها سليمة فقط بعد تحميل المكتبة. تجاوز فحص الصحة الخاص بها في `docker-compose.yml` واضبط `start_period` ليكون أطول من أبطأ تحميل لديك. لا يحتسب Docker الإخفاقات داخل فترة البدء. بعد ذلك ينتظر كل خدمة تعتمد على zurg المكتبة أيضًا. لا تجمع هذا مع autoheal.
 
 ```yaml
 services:
@@ -347,6 +349,8 @@ echo fuse | sudo tee /etc/modules-load.d/fuse.conf
 
 ### التركيب فارغ {#mount-is-empty}
 
+تحقّق من كل طبقة بالترتيب:
+
 ```bash
 docker compose logs zurg 2>&1 | grep -i rclone
 docker compose exec zurg ls -la /zurg_mnt/zurg
@@ -355,9 +359,9 @@ curl -fsS http://localhost:9999/ready
 findmnt -o TARGET,PROPAGATION /zurg_mnt
 ```
 
-يجب أن يكون مسار المضيف (host path) عبارة عن bind mount مشترك، وأن يربط ملف compose الأب بالمسار `/zurg_mnt:/zurg_mnt:rshared` كـ volume.
+يجب أن يكون مسار المضيف ربط تركيب (bind mount) مشتركًا، وأن يربط الـ volume في ملف compose المجلد الأب بالشكل `/zurg_mnt:/zurg_mnt:rshared`.
 
-إذا فشل `/ready` مع الخطأ 503، فهذا يعني أن المكتبة ما زالت تُحمَّل، وأن الـ mount سليم. قد تظهر المجلدات فارغة أو تعرض `Input/output error` حتى ينتهي التحميل. انتظر ولا تُعِد تشغيل zurg. إعادة التشغيل تبدأ التحميل من جديد.
+إذا فشل `/ready` مع الخطأ 503 فهذا يعني أن المكتبة ما زالت تُحمَّل وأن التركيب سليم. تظهر مجلداتها فارغة أو تُظهر `Input/output error` إلى أن ينتهي التحميل. انتظر ولا تُعِد تشغيل zurg، لأن إعادة التشغيل تبدأ التحميل من جديد.
 
 ### يظهر التركيب مرتين في خرج `mount` {#mount-appears-twice-in-mount-output}
 

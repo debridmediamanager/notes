@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062259326" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769064231" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -563,27 +563,8 @@ zurg_path() {
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop nzbdav</code></pre>
 </doc-codeblock></div>
 <h2 id="afterwards">Après</h2>
-<p>Garde le dossier de configuration de nzbdav jusqu&#x27;à ce que tu aies streamé depuis un échantillon représentatif.
-C&#x27;est la seule autre copie de tes NZB.</p>
-<p>Passons maintenant à l&#x27;acquisition. zurg propose un <a href="../../guides/sonarr-radarr/">point d&#x27;accès compatible SABnzbd</a> (à activer manuellement) que Sonarr et Radarr peuvent utiliser pour récupérer les fichiers.
-Il remplace nzbdav comme client de téléchargement de ces applications.
-Le téléchargement arrive dans <code translate="no" v-pre>__magic__/__all__</code>, et l&#x27;import le déplace par simple renommage.
-Rien n&#x27;est copié.
-zurg vérifie chaque téléchargement avant de le signaler comme terminé.
-Il interroge les serveurs Usenet sur le début et la fin de chaque fichier.
-Il télécharge aussi le premier article de chaque fichier.
-Cela représente jusqu&#x27;à soixante-quatre articles, plus quelques autres pour une release qui ne comporte que quelques fichiers.
-Certains serveurs Usenet annoncent encore qu&#x27;un article existe alors que son contenu a été retiré, et seul un téléchargement permet de le voir.
-zurg reconstruit une release dont des articles manquent à partir de ses fichiers PAR2, quand c&#x27;est possible.
-Une release qu&#x27;il ne peut pas reconstruire est signalée <strong>Failed</strong>.
-Sonarr et Radarr la mettent alors en liste noire et en récupèrent une autre.
-La vérification ne porte que sur un échantillon, pas sur le post complet.
-Un post qui a perdu une partie que l&#x27;échantillon n&#x27;a pas atteinte est tout de même signalé Completed, et il échoue au moment de la lecture qui tombe sur le trou.</p>
-<p>Garde les dossiers racines de Sonarr et Radarr à l&#x27;intérieur de <code translate="no" v-pre>__magic__</code>.
-Un dossier racine ailleurs entraîne une copie complète de chaque import.
-Avec Docker, donne à l&#x27;application *arr un seul volume qui contient tout le montage de zurg.
-Un dossier de téléchargement et des dossiers racines sur deux volumes entraînent eux aussi une copie de chaque import.
-Voir <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">un seul volume</a>.</p>
+<p>Gardez le dossier de configuration de nzbdav jusqu&#x27;à avoir lu depuis un échantillon représentatif. C&#x27;est la seule autre copie de vos NZB.</p>
+<p>Penchons-nous maintenant sur l&#x27;acquisition. zurg propose un <a href="../../guides/sonarr-radarr/">point d&#x27;accès compatible SABnzbd</a>, à activer soi-même, par lequel Sonarr et Radarr peuvent récupérer leurs téléchargements. Il remplace nzbdav comme client de téléchargement de ces applications. Le téléchargement arrive dans <code translate="no" v-pre>__magic__/__all__</code>, et l&#x27;import le déplace en le renommant. Rien n&#x27;est copié. zurg vérifie chaque téléchargement avant de le signaler comme terminé. Il interroge les serveurs de news sur le début et la fin de chaque fichier. Il télécharge aussi le premier article de chaque fichier. Cela représente jusqu&#x27;à soixante-quatre articles, plus quelques autres pour une release qui ne compte que quelques fichiers. Certains serveurs de news affirment encore qu&#x27;un article existe alors que son contenu a été retiré, et seul un téléchargement permet de le voir. zurg reconstruit une release dont des articles manquent à l&#x27;aide de ses fichiers PAR2, quand c&#x27;est possible. Si elle ne peut pas la reconstruire, elle est signalée <strong>Failed</strong>. Les *arr l&#x27;ajoutent alors à la liste noire et en récupèrent une autre. La vérification ne porte que sur un échantillon, pas sur la totalité du post. Un post qui a perdu un morceau que l&#x27;échantillon n&#x27;a pas atteint sera quand même signalé Completed, et échouera à la lecture qui tombe sur le trou. Gardez les dossiers racines des *arr à l&#x27;intérieur de <code translate="no" v-pre>__magic__</code>. Un dossier racine ailleurs entraîne une copie complète de chaque import. Dans Docker, donnez au *arr un seul volume qui contient tout le montage de zurg. Un dossier de téléchargement et des dossiers racines sur deux volumes entraînent aussi une copie de chaque import. Voir <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">one volume</a>.</p>
 
                 
                 <!-- Required only on API pages -->

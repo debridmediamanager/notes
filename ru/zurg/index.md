@@ -40,21 +40,23 @@ zurg собирает ваши дебрид-аккаунты и библиоте
 
 ## Руководства {#guides}
 
-- [Usenet](guides/usenet.md) — бэкенд `nzb` от начала до конца: новостные аккаунты, NZB, маунт, Plex
-- [Sonarr и Radarr для Usenet](guides/sonarr-radarr.md) — \*arr-приложения ищут, а zurg отвечает им как SABnzbd, поэтому импорт — это просто переименование, а не загрузка
-- [Sonarr и Radarr для торрентов](guides/sonarr-radarr-torrents.md) — то же самое, только zurg отвечает как qBittorrent; Prowlarr тоже
-- [zurg ищет для Sonarr и Radarr](guides/sonarr-radarr-fetch.md). Radarr и Sonarr ведут список, а zurg сам находит релиз и кладёт его на место. В обоих случаях не нужны ни индексаторы, ни клиент загрузки.
-- [`__magic__`](guides/magic.md) — единственная папка, структура которой сохраняется, а значит, расставляете её вы сами; ваша библиотека раскладывается по названиям для Kodi и Plex
+Работа с библиотекой.
+
+- [Usenet](guides/usenet.md) — бэкенд `nzb` от начала до конца: новостные аккаунты, NZB, монтирование, Plex
+- [Sonarr & Radarr для Usenet](guides/sonarr-radarr.md) — *arr-сервисы ищут, а zurg отвечает как SABnzbd, поэтому импорт — это переименование, а не загрузка
+- [Sonarr & Radarr для торрентов](guides/sonarr-radarr-torrents.md) — то же самое, только zurg отвечает как qBittorrent; Prowlarr тоже
+- [zurg ищет для Sonarr & Radarr](guides/sonarr-radarr-fetch.md). Radarr и Sonarr ведут список, а zurg находит и размещает релиз. Ни индексаторов, ни клиента загрузки в них не нужно.
+- [`__magic__`](guides/magic.md) — единственная папка, структура которой сохраняется, поэтому вы сами её и упорядочиваете: ваша библиотека раскладывается по названиям для Kodi и Plex
 - [Переименование](guides/renaming.md) — переименуйте релиз или файл в любом месте библиотеки. Перемещение отклоняется, и на странице написано почему
-- [Plex](guides/plex.md) — что zurg делает с токеном Plex, а что намеренно не делает
+- [Plex](guides/plex.md) — что zurg делает с токеном Plex, а чего намеренно не делает
 - [Jellyfin](guides/jellyfin.md) — то же самое, но для Jellyfin
-- [rex с zurg](../rex/with-zurg.md) — медиасервер для приложений Plex, который не владеет файлами, а наполняется zurg из вашего аккаунта debrid. Подробнее в [rex](../rex/index.md)
-- [Аддон Stremio](guides/stremio.md) — Stremio ищет через ваши индексаторы и воспроизводит прямо из бэкенда Usenet
-- [Watchlist и Seerr](guides/acquisition.md) получает то, что вы запросили, через ваши индексаторы
-- [Список желаемого в Plex](guides/plex-watchlist.md) — сторона Plex для того же самого
-- [Список желаемого DMM](guides/dmm-wanted.md) получает то, на что вы нажали Want в DMM, и больше ничего настраивать не нужно
-- [Локальные библиотеки](guides/local-libraries.md) воспроизводят общий список релизов через ваш аккаунт
-- [Android и Google TV](guides/android.md) — вся библиотека на телефоне или ТВ-приставке
+- [rex с zurg](../rex/with-zurg.md) — медиасервер для приложений Plex, который не владеет файлами; его наполняет zurg из вашего аккаунта debrid. Подробнее в [rex](../rex/index.md)
+- [Дополнение Stremio](guides/stremio.md) — Stremio ищет по вашим индексаторам и воспроизводит напрямую из бэкенда Usenet
+- [Watchlist и Seerr](guides/acquisition.md) получают то, что вы запросили, через ваши индексаторы
+- [Список желаемого в Plex](guides/plex-watchlist.md) — это сторона Plex для этого
+- [Список желаемого в DMM](guides/dmm-wanted.md) получает то, что вы нажали Want в DMM, без дополнительной настройки
+- [Локальные библиотеки](guides/local-libraries.md) воспроизводит общий список релизов через ваш аккаунт
+- [Android и Google TV](guides/android.md) запускают всю библиотеку на телефоне или ТВ-приставке
 
 ## Миграция {#migrating}
 

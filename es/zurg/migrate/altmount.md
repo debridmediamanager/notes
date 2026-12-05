@@ -108,8 +108,6 @@ Toma las rutas virtuales de la vista de archivos de la UI de AltMount o de `/api
 
 Una comprobación de cordura: el número de `.nzb` recuperados debería ser igual al número de carpetas de `metadata/complete/*/`.
 
-(Una traducción anterior fue rechazada: los fragmentos de código no coinciden. Mantén la estructura exactamente.)
-
 ## Monta zurg en paralelo {#build-zurg-alongside}
 
 AltMount sigue sirviendo todo el tiempo. Ejecuta zurg en el puerto 9999. No hay conflicto con el 8585 de AltMount.
@@ -197,10 +195,17 @@ sudo systemctl stop altmount
 
 ## Después {#afterwards}
 
-No des de baja AltMount hasta que hayas hecho streaming desde una muestra representativa. Su directorio de configuración guarda el almacén `.nzbz`, y ese es la única otra copia de tus NZB.
+No desmantelés AltMount hasta que hayas hecho streaming desde una muestra representativa.
+Su directorio de configuración guarda el almacén `.nzbz`, y ese es la única otra copia de tus NZBs.
 
-Ahora piensa en la adquisición. zurg tiene un [endpoint compatible con SABnzbd](../guides/sonarr-radarr.md), opcional, por el que Sonarr y Radarr pueden hacer sus grabs.
-Reemplaza a AltMount como cliente de descarga de ambos.
-zurg revisa cada grab antes de reportarlo como terminado. Pregunta a los servidores de noticias por el inicio y el final de cada archivo. También descarga el primer artículo de cada archivo. Son hasta sesenta y cuatro, más unos cuantos extra en una release con solo unos pocos archivos. Algunos servidores de noticias siguen diciendo que un artículo existe después de que su contenido fue retirado, y solo una descarga lo muestra. zurg reconstruye una release con artículos perdidos en sus archivos PAR2 cuando puede. Una que no puede reconstruir se reporta como **Failed**. Entonces el \*arr la añade a la lista negra y toma otra. La revisión es una muestra y no el post completo. Un post que perdió un tramo que la muestra no alcanzó sigue reportándose como Completed y falla en la lectura que llega al hueco.
-
-Mantén las carpetas raíz de los \*arr dentro de `__magic__`. Una carpeta raíz en cualquier otro lugar recibe una copia completa de cada importación. En Docker, dale al \*arr un solo volumen que contenga todo el montaje de zurg. Una carpeta de descargas y carpetas raíz en dos volúmenes también copian cada importación. Mira [un solo volumen](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
+Ahora piensa en la adquisición. zurg tiene un [endpoint compatible con SABnzbd](../guides/sonarr-radarr.md), opcional, por el que Sonarr y Radarr pueden descargar.
+Reemplaza a AltMount como su cliente de descargas. zurg comprueba cada descarga antes de reportarla como terminada.
+Pregunta a los servidores de noticias por el inicio y el final de cada archivo. También descarga el primer artículo de cada archivo.
+Eso son hasta sesenta y cuatro, más algunos extra en una release con solo unos pocos archivos.
+Algunos servidores de noticias siguen diciendo que un artículo existe después de que su contenido fue retirado, y solo una descarga lo muestra.
+zurg reconstruye una release con artículos faltantes en sus archivos PAR2 cuando puede. Una que no puede reconstruir se reporta como **Failed**.
+Entonces el \*arr la pone en la lista negra y descarga otra.
+La comprobación es una muestra y no el post completo. Un post que perdió un tramo que la muestra no alcanzó sigue reportándose como Completed y falla en la lectura que llega al hueco.
+Mantén las carpetas raíz de los \*arr dentro de `__magic__`. Una carpeta raíz en cualquier otro lugar recibe una copia completa de cada importación.
+En Docker, dale al \*arr un solo volumen que contenga todo el montaje de zurg. Una carpeta de descargas y carpetas raíz en dos volúmenes también copian cada importación.
+Consulta [un solo volumen](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).

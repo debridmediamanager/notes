@@ -29,30 +29,30 @@ rex は Plex が作ったものではなく、rex を登録したアカウント
 
 ### どの Plex アプリで動きますか? {#which-plex-apps-work}
 
+ここまでに各 Plex アプリで rex をどこまで試したかをまとめます。
+
 | アプリ | テスト状況 |
 |---|---|
-| Plex Web (app.plex.tv) | 一番多く試しています。ブラウズ、再生、変換、字幕、音楽、Live TV、そして両方とも無料アカウントでの外出先での再生 |
-| Plex for Android (スマホ) | Pixel 6では再生、変換、[プロバイダーからのダウンロード](direct-download.md)。エミュレーターでは音楽とLive TV |
-| Plexamp | Androidエミュレーターで、アーティスト画像とプレイリストを含む音楽ライブラリのブラウズと再生 |
-| Plex for iOS | iPadで再生と変換。Dolby Visionにはアプリのバグがあります（下記参照） |
-| Plex for Apple TV | 再生。ライブラリ内のライブチャンネルを含む |
-| Plex Desktop | Plex for Mac で再生と変換 |
-| Plezy | Pixel 6で再生と、プロバイダーからのダウンロード |
-| Plex HTPC | まだ未テスト |
-| Plex for Android TV、NVIDIA Shield、Google TV | まだ未テスト |
-| Plex for Roku | まだ未テスト |
-| スマートTVアプリ（Samsung、LGなど） | まだ未テスト |
-| Infuse | まだ未テスト |
+| Plex Web (app.plex.tv) | 最も多く試しています。閲覧、再生、変換、字幕、音楽、Live TV、そして両側とも無料アカウントでの外出先からの再生まで確認済みです |
+| Plex for Android (スマホ) | Pixel 6 では再生、変換、[プロバイダーからのダウンロード](direct-download.md)を確認。エミュレーターでは音楽と Live TV を確認 |
+| Plexamp | Android エミュレーターで、アーティスト画像とプレイリストを含む音楽ライブラリの閲覧と再生を確認 |
+| Plex for iOS | iPad では再生と変換を確認。Dolby Vision にはアプリのバグがあります (下記参照) |
+| Plex for Apple TV | ライブラリ内のライブチャンネルを含め、再生を確認 |
+| Plex Desktop | Mac 版 Plex で再生と変換を確認 |
+| Plezy | Pixel 6 で再生と、プロバイダーからのダウンロードを確認 |
+| Plex HTPC | まだテストしていません |
+| Plex for Android TV、NVIDIA Shield、Google TV | まだテストしていません |
+| Plex for Roku | まだテストしていません |
+| スマート TV アプリ (Samsung、LG など) | まだテストしていません |
+| Infuse | まだテストしていません |
 
-外出先からの利用は、Plex Webのみテスト済みです。
+外出先からの利用は、Plex Web でのみテストしています。
 
 ### 4K、HDR、Dolby Vision は再生できますか? {#does-it-play-4k-hdr-and-dolby-vision}
 
-Yes. ファイルは元の画質のまま再生されます。rex はファイルをそのままアプリに渡し、そのファイルを再生できるかどうかはアプリが判断します。アプリがファイルをそのままでは再生できない場合は、FFmpeg が設定されていれば rex が変換します ([Converting video](any-source.md#converting-video-optional))。変換では HDR と Dolby Vision を標準の映像に変換します (Settings, Transcoder, **Enable HDR tone mapping**、初期設定ではオン)。可能な場合はグラフィックスチップで処理されます。Intel の OpenCL ランタイムがインストールされていれば、小型の Intel マシン (J4105) でも 4K HDR10 と Dolby Vision プロファイル 5 を 1080p に、ほぼリアルタイムで変換できます。
+はい。ファイルは元の画質のまま再生されます。rex はファイルをそのままアプリに渡し、そのファイルを表示できるかどうかはアプリが判断します。アプリがファイルをそのままでは再生できない場合、FFmpeg がセットアップされていれば rex が変換します（[動画の変換](any-source.md#converting-video-optional)）。変換では HDR と Dolby Vision を通常の映像に変換します（Settings、Transcoder、**Enable HDR tone mapping** で、デフォルトでオンです）。可能な場合はグラフィックチップを使って処理します。Intel の OpenCL ランタイムをインストールしていれば、小型の Intel マシン（J4105）では 4K HDR10 と Dolby Vision プロファイル 5 を約リアルタイム速度で 1080p に変換できます。FFmpeg がない場合、アプリが再生できないファイルには "This server is not powerful enough to convert video" と表示されます。すべてのタイトルがすべてのデバイスでこの表示になる場合、FFmpeg では解決しません。[何も再生されない](#nothing-plays-or-every-app-says-it-is-not-powerful-enough)を参照してください。
 
-FFmpeg がないと、アプリで再生できないファイルには "This server is not powerful enough to convert video" と表示されます。すべてのタイトルがすべてのデバイスでこの表示になる場合、解決策は FFmpeg ではありません。[Nothing plays](#nothing-plays-or-every-app-says-it-is-not-powerful-enough) を参照してください。
-
-**Plex for iOS と Dolby Vision。** Plex for iOS 2026.20.0 は、Dolby Vision ファイルをそのままの状態で再生すると 0:00 で止まったままになります。同じファイルを配信する実際の Plex Media Server でも同じように止まるため、原因はアプリ側にあります。HDR10 と SDR の 4K ファイルは再生できます。
+**Plex for iOS と Dolby Vision。** Plex for iOS 2026.20.0 は、Dolby Vision ファイルをそのまま再生すると 0:00 で止まります。同じファイルを提供する実際の Plex Media Server でも同じように止まるため、問題はアプリ側にあります。HDR10 と SDR の 4K ファイルは再生できます。
 
 ### Plex Pass は必要ですか? {#do-i-need-plex-pass}
 
@@ -136,11 +136,7 @@ rexは、リリースが何かを誰にも尋ねません。決めて伝える�
 
 ### 何も再生されない、またはすべてのアプリで「not powerful enough」と表示される {#nothing-plays-or-every-app-says-it-is-not-powerful-enough}
 
-Play を押した直後の rex のログを見てください。そこに `upstream failed` や `502` が出ている場合、rex はソースがそのアドレスで接続できていません。FFmpeg をインストールしても、これは解決しません。
-
-よくある原因は、Windows や macOS の Docker Desktop で動かしている zurg です。[zurg と組み合わせた rex](with-zurg.md#when-something-is-wrong) または [独自のアプリと組み合わせた rex](any-source.md#when-something-is-wrong) の `upstream failed` の行で、アドレスを確認し、何を変更すればよいかを説明しています。
-
-一部のファイルだけが失敗する場合（多くは Web ブラウザでだけ起きます）は、デバイスがそのままの形式では再生できないことが原因です。[動画の変換](any-source.md#converting-video-optional) を設定してください。
+rex のログは、Play を押した直後に見てください。そこに `upstream failed` や `502` が出ている場合、rex は、ソースが伝えてきたアドレスに接続できていません。この場合、FFmpeg を入れても直りません。よくある原因は、Windows や macOS の Docker Desktop で動かしている zurg です。[rex と zurg の併用](with-zurg.md#when-something-is-wrong) または [rex をご自身のアプリで使う](any-source.md#when-something-is-wrong) の `upstream failed` の行に、確認すべきアドレスと変更内容が書かれています。一部のファイルだけが失敗する場合、特にウェブブラウザでだけ再生できないなら、デバイスがそのままでは再生できないファイルです。その場合は [Converting video](any-source.md#converting-video-optional) を設定してください。
 
 ### タイトルが間違って一致しました。どう直しますか? {#a-title-is-matched-wrong-how-do-i-fix-it}
 

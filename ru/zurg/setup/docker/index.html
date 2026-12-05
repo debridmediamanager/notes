@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -428,6 +428,7 @@ ffprobe. Встроенная команда <code translate="no" v-pre>setup</c
 </doc-codeblock></div>
 <p>Существующие Compose-файлы и конфиги сохраняются. Ниже описаны все шаги для тех, кто предпочитает делать всё вручную.</p>
 <h2 id="what-the-installer-does-in-a-container">Что делает установщик внутри контейнера</h2>
+<p>Флаги здесь неслучайны:</p>
 <div id="what-the-installer-does-in-a-container-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">docker compose run --rm zurg setup \
   --no-service \
@@ -435,12 +436,12 @@ ffprobe. Встроенная команда <code translate="no" v-pre>setup</c
   --mount-path /zurg_mnt/zurg</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><code translate="no" v-pre>setup</code> спрашивает, какие провайдеры настроить, запрашивает только их учётные данные и записывает <code translate="no" v-pre>config.yml</code> с режимом <code translate="no" v-pre>0600</code>.</li>
+<li><code translate="no" v-pre>setup</code> спрашивает, каких провайдеров настроить, запрашивает только их учетные данные и записывает <code translate="no" v-pre>config.yml</code> с режимом <code translate="no" v-pre>0600</code>.</li>
 <li><code translate="no" v-pre>--no-service</code> оставляет автозапуск политике Docker <code translate="no" v-pre>restart: unless-stopped</code>, а не пытается установить systemd внутри Alpine.</li>
 <li><code translate="no" v-pre>--skip-downloads</code> использует rclone и ffprobe, которые уже установлены в образе.</li>
-<li><code translate="no" v-pre>--mount-path</code> записывает подкаталог, FUSE-монтирование которого будет передаваться обратно на хост.</li>
+<li><code translate="no" v-pre>--mount-path</code> задает подкаталог, FUSE-монтирование которого будет передаваться на хост.</li>
 </ul>
-<p>Повторный запуск setup безопасен. Он проверяет и обновляет установку, но не заменяет существующий <code translate="no" v-pre>config.yml</code>.</p>
+<p>Повторно запускать setup безопасно. Он проверяет и обновляет установку, но не заменяет существующий <code translate="no" v-pre>config.yml</code>.</p>
 <h2 id="1-install-docker-and-unlock-the-image">1. Установите Docker и разблокируйте образ</h2>
 <p>Установи Docker Engine с плагином Compose на Linux-хост. Перед тем как продолжать, проверь обе команды:</p>
 <div id="1-install-docker-and-unlock-the-image-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -627,15 +628,15 @@ docker compose exec zurg /app/zurg doctor --working-dir /config</code></pre>
 <p>Чтобы откатиться, укажи в <code translate="no" v-pre>.env</code> в <code translate="no" v-pre>ZURG_TAG</code> конкретный nightly-тег и выполни эти три команды ещё раз. Примонтированные конфиг, состояние библиотеки, логи и кэш при смене контейнера не затрагиваются.</p>
 <p><code translate="no" v-pre>docker compose down</code> удаляет контейнер и сеть, но оставляет примонтированные файлы в <code translate="no" v-pre>~/zurg</code> и родительскую точку монтирования <code translate="no" v-pre>/zurg_mnt</code>.</p>
 <h2 id="what-lives-where">Что где находится</h2>
-<p>Всё, что zurg пишет, разрешается относительно <code translate="no" v-pre>/config</code>, поэтому одно монтирование <code translate="no" v-pre>./:/config</code> хранит всю установку:</p>
+<p>Всё, что zurg пишет, попадает в <code translate="no" v-pre>/config</code>, поэтому одна привязка <code translate="no" v-pre>./:/config</code> хранит всю установку:</p>
 <retype-table copy-text="| Путь | Что это |
 |---|---|
-| `config.yml` | Настройки и учётные данные провайдеров; правки из Dashboard записываются сюда |
+| `config.yml` | Настройки и данные для входа у провайдеров; правки из Dashboard сохраняются сюда |
 | `data/` | Состояние библиотеки, локальные файлы, сгенерированные ключи и кэш rclone VFS |
 | `logs/` | Логи zurg и rclone |
 | `dump/` | Дампы торрентов, если включено |
-| `strm/` | Файлы `.strm`, если включена `save_strm_files` |
-| `nzbs/` | Папка наблюдения для бэкенда Usenet |">
+| `strm/` | Файлы `.strm`, если включено `save_strm_files` |
+| `nzbs/` | Директория наблюдения для бэкенда Usenet |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -647,7 +648,7 @@ docker compose exec zurg /app/zurg doctor --working-dir /config</code></pre>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>config.yml</code></td>
-<td>Настройки и учётные данные провайдеров; правки из Dashboard записываются сюда</td>
+<td>Настройки и данные для входа у провайдеров; правки из Dashboard сохраняются сюда</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>data/</code></td>
@@ -663,22 +664,22 @@ docker compose exec zurg /app/zurg doctor --working-dir /config</code></pre>
 </tr>
 <tr>
 <td><code translate="no" v-pre>strm/</code></td>
-<td>Файлы <code translate="no" v-pre>.strm</code>, если включена <code translate="no" v-pre>save_strm_files</code></td>
+<td>Файлы <code translate="no" v-pre>.strm</code>, если включено <code translate="no" v-pre>save_strm_files</code></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>nzbs/</code></td>
-<td>Папка наблюдения для бэкенда Usenet</td>
+<td>Директория наблюдения для бэкенда Usenet</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
 <p>Обновление или пересоздание образа не меняет ни один из этих файлов.</p>
-<p><code translate="no" v-pre>data/rclone-cache</code> — единственная папка, которая растёт. Монтирование полностью скачивает каждый файл, который читает, и хранит его после окончания воспроизведения, до <strong>256G</strong> по умолчанию, поэтому на диске под монтирование нужно место под кэш помимо всего остального. Ограничение по возрасту в 72h на практике его не ограничивает: любое обращение к библиотеке, в том числе ночной проход медиасервера, считается обращением к файлу.</p>
+<p><code translate="no" v-pre>data/rclone-cache</code> — единственная папка, которая растёт. Монтирование скачивает каждый файл, который читает, целиком и хранит его после окончания просмотра, до <strong>256G</strong> по умолчанию, поэтому на диске вашей привязки должно быть место для кэша помимо всего остального. Лимит возраста 72 часа на практике его не ограничивает: любое чтение библиотеки, в том числе ночной проход медиасервера, считается обращением к файлу.</p>
 <div id="what-lives-where-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">du -sh ./data/rclone-cache</code></pre>
 </doc-codeblock></div>
-<p>Если на диске хоста столько места не найдётся, ограничь его меньше в <code translate="no" v-pre>config.yml</code>:</p>
+<p>Если места на хосте мало, уменьшите лимит в <code translate="no" v-pre>config.yml</code>:</p>
 <div id="what-lives-where-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">rclone_extra_args:
   - &quot;--vfs-cache-max-size&quot;
@@ -686,8 +687,7 @@ docker compose exec zurg /app/zurg doctor --working-dir /config</code></pre>
   - &quot;--vfs-cache-min-free-space&quot;
   - &quot;20G&quot;</code></pre>
 </doc-codeblock></div>
-<p>Если поменять путь на хосте, который стоит за <code translate="no" v-pre>/config</code>, кэш переименуется, а старая копия останется без дела. zurg подчистит такие «брошенные» деревья при следующем запуске и запишет в лог, сколько освободил.</p>
-<p>См. <a href="../../reference/config/#disk-the-mount-uses">config.md</a>.</p>
+<p>Если поменять путь на хосте, который стоит за <code translate="no" v-pre>/config</code>, кэш переименуется, а старая копия останется без дела. zurg удаляет такие брошенные папки при следующем запуске и записывает в лог, сколько места освободил. Подробнее см. <a href="../../reference/config/#disk-the-mount-uses">config.md</a>.</p>
 <h3 id="environment-seeding-for-unattended-installs">Предварительная заполнение окружения для автоматической установки</h3>
 <p>Образ по-прежнему поддерживает старый путь первого запуска. Если <code translate="no" v-pre>config.yml</code> не существует, <code translate="no" v-pre>TOKEN</code> или <code translate="no" v-pre>RD_TOKEN</code> задают аккаунт, а <code translate="no" v-pre>MOUNT_PATH</code> включает монтирование. Эти переменные читаются только во время создания файла; при каждом последующем запуске побеждает файл.</p>
 <p>Real-Debrid — единственный аккаунт, который запущенный контейнер задаёт таким способом. <code translate="no" v-pre>TORBOX_TOKEN</code>, <code translate="no" v-pre>ALLDEBRID_TOKEN</code>, <code translate="no" v-pre>PREMIUMIZE_TOKEN</code>, <code translate="no" v-pre>DEBRIDLINK_TOKEN</code>, <code translate="no" v-pre>OFFCLOUD_TOKEN</code> и <code translate="no" v-pre>NNTP_HOST</code> читает <code translate="no" v-pre>zurg setup</code>, поэтому они работают только в одноразовом контейнере настройки выше, а в блоке <code translate="no" v-pre>environment:</code> сервиса ничего не делают.</p>

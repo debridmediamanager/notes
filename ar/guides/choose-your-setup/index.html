@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script id="mermaid-js" data-cfasync="false" src="../../resources/js/mermaid.js?v=4.6.0" defer></script>
 
     <style>
@@ -603,80 +603,81 @@
     N --&gt; F[Compatible Jellyfin clients]</pre></div>
 <p>الإضافات تكاملات منفصلة. كلمة &quot;zurg&quot; في اسم الإضافة <strong>لا</strong> تعني أنك مُلزم بتشغيل تطبيق zurg. كما أنها لا تضمن الميزات نفسها. مكتبة التورنت في إضافة TorBox منفصلة عن خلفية NZB المستضافة في zurg.</p>
 <h2 id="choose-where-the-files-come-from">اختر مصدر الملفات</h2>
-<retype-table copy-text="| المدخل | ما الذي يجلب الفيديو ويقدّمه؟ | ما الذي تحتاجه | متى يكون مفيدًا |
+<p>لكلّ فهرِس (indexer) وظيفة واحدة: العثور على الإصدارات. أما <strong>torrent أو NZB</strong> فيصف كيفية جلب إصدار بعينه. والـ <strong>provider</strong> هو ما يزوّدك بالبايتات نفسها. والـ <strong>player</strong> هو ما يفكّ ترميزها. والوصول إلى واحد منها لا يعني الوصول إلى الباقي.</p>
+<retype-table copy-text="| الإدخال | ما الذي يجلب الفيديو ويقدّمه؟ | ما الذي تحتاجه | متى يكون مفيداً |
 |---|---|---|---|
-| تورنت مخزّن مؤقتًا، أو رابط magnet، أو ملف تورنت | مزوّد الدِبريد الخاص بك | حساب مدعوم من التكامل الذي اخترته | غالبًا أقصر وقت انتظار عندما يكون الإصدار المحدد متاحًا مسبقًا |
-| تورنت غير مخزّن مؤقتًا | مزوّد الدِبريد ينزّله أولًا | حساب يقبل التورنت، ومصادر متاحة، ومساحة ضمن حدوده | إصدار تريده غير مخزّن مؤقتًا؛ توقّع انتظارًا وإمكانية الفشل |
-| NZB، باستخدام حسابات الأخبار الخاصة بك | الواجهة **direct Usenet** في zurg، أو إضافة NZB في Jellyfin، تقرأ المقالات عند الحاجة | ملفات NZB، ووصول NNTP، والتكامل الذي اخترته؛ ووصول إلى المفهرس إذا أردت البحث | اختر مزوّدي الأخبار أو الخوادم الأساسية (backbones)، واستخدم حسابات احتياطية، وتجنّب تخزين الفيديوهات كاملة محليًا |
-| NZB، باستخدام الخدمة المستضافة من TorBox | **TorBox يجلب الملف ويصلحه**، ثم يقدّم الملفات المكتملة | اشتراك TorBox Pro؛ أرسل عبر DMM أو عبر الواجهة **TorBox hosted NZB** في zurg | تريد ملفات NZB دون إدارة بيانات اعتماد خادم الأخبار أو فك الترميز محليًا |
-| نتيجة Usenet من DMM مرسلة إلى Real-Debrid | خدمة النقل المستضافة في DMM تجلبها وتمررها إلى **مكتبة Real-Debrid الخاصة بك** | حساب Real-Debrid ورصيد نقل متاح في DMM | تشاهد أصلًا عبر RD وتريد وجود ذلك الإصدار هناك؛ لا حاجة إلى حساب NNTP شخصي |
-| نتيجة بحث من Easynews | Easynews يقدّم تنزيلًا أو بثًا مباشرًا عبر HTTP | حساب Easynews الخاص بك | تشاهد أو تستخدم Cast من DMM، أو تستخدم مسار Easynews Cast/Kodi، دون بناء مكتبة NZB |
-| رابط تنزيل HTTP(S) مباشر | مشغّل أو مصدر HTTP متوافق، أو مزوّد يدعم ذلك التنزيل | وصول إلى رابط الوسائط الفعلي؛ وحساب مزوّد مناسب إذا استوردته أو فككت قفله هناك | لديك رابط ملف بالفعل بدلًا من تورنت أو NZB |
-| ملفات على قرصك أو NAS | خادم الملفات أو الوسائط لديك | تخزين محلي ومشغّل يستطيع الوصول إليه | ملكية دون اتصال، وفيديوهات منزلية، أو الاحتفاظ بمجموعة موجودة |">
+| torrent مخزّن مؤقتاً، أو magnet، أو ملف torrent | مزوّد debrid الخاص بك | حساب مدعوم من التكامل الذي اخترته | غالباً أقصر فترة انتظار عندما يكون الإصدار المحدد متاحاً بالفعل |
+| torrent غير مخزّن مؤقتاً | مزوّد debrid يحمّله أولاً | حساب يقبل الـ torrent، ومصادر متاحة، ومساحة ضمن حدوده | عندما لا يكون الإصدار الذي تريده مخزّناً مؤقتاً؛ توقّع انتظاراً وربما فشلاً |
+| NZB، باستخدام حسابات الأخبار الخاصة بك | واجهة **direct Usenet** في zurg، أو إضافة NZB في Jellyfin، تقرأ المقالات عند الحاجة | ملفات NZB، ووصول NNTP، والتكامل الذي اخترته؛ ووصول إلى الفهرس إذا أردت البحث | اختر مزوّدي الأخبار أو العمود الفقري (backbones)، واستخدم حسابات احتياطية، وتجنّب تخزين الفيديوهات كاملة محلياً |
+| NZB، باستخدام خدمة TorBox المستضافة | **يجلبه TorBox ويصلحه**، ثم يقدّم الملفات المكتملة | اشتراك TorBox Pro؛ أرسله عبر DMM أو عبر واجهة **TorBox hosted NZB** في zurg | تريد ملفات NZB دون إدارة بيانات اعتماد خادم الأخبار أو فك الترميز محلياً |
+| نتيجة Usenet من DMM مُرسلة إلى Real-Debrid | تتولى خدمة النقل المستضافة في DMM جلبها وتمريرها إلى **مكتبة Real-Debrid الخاصة بك** | حساب Real-Debrid وحصة نقل متاحة في DMM | إذا كنت تشاهد عبر RD بالفعل وتريد الإصدار هناك؛ لا حاجة إلى حساب NNTP شخصي |
+| نتيجة بحث Easynews | يقدّم Easynews تنزيلاً أو بثاً مباشراً عبر HTTP | حساب Easynews خاص بك | للمشاهدة أو الإرسال (Cast) من DMM، أو استخدام مسار Easynews Cast/Kodi، دون بناء مكتبة NZB |
+| رابط تنزيل HTTP(S) مباشر | مشغّل أو مصدر HTTP متوافق، أو مزوّد يدعم ذلك التنزيل | وصول إلى رابط الوسائط الفعلي؛ وحساب مزوّد مناسب إذا استيرده أو فكّ قيوده هناك | لديك رابط ملف بالفعل بدلاً من torrent أو NZB |
+| ملفات على قرصك أو NAS | خادم الملفات أو الوسائط الخاص بك | تخزين محلي ومشغّل يستطيع الوصول إليه | ملكية دون اتصال، أو فيديوهات منزلية، أو الاحتفاظ بمجموعة موجودة |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>المدخل</th>
+<th>الإدخال</th>
 <th>ما الذي يجلب الفيديو ويقدّمه؟</th>
 <th>ما الذي تحتاجه</th>
-<th>متى يكون مفيدًا</th>
+<th>متى يكون مفيداً</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>تورنت مخزّن مؤقتًا، أو رابط magnet، أو ملف تورنت</td>
-<td>مزوّد الدِبريد الخاص بك</td>
+<td>torrent مخزّن مؤقتاً، أو magnet، أو ملف torrent</td>
+<td>مزوّد debrid الخاص بك</td>
 <td>حساب مدعوم من التكامل الذي اخترته</td>
-<td>غالبًا أقصر وقت انتظار عندما يكون الإصدار المحدد متاحًا مسبقًا</td>
+<td>غالباً أقصر فترة انتظار عندما يكون الإصدار المحدد متاحاً بالفعل</td>
 </tr>
 <tr>
-<td>تورنت غير مخزّن مؤقتًا</td>
-<td>مزوّد الدِبريد ينزّله أولًا</td>
-<td>حساب يقبل التورنت، ومصادر متاحة، ومساحة ضمن حدوده</td>
-<td>إصدار تريده غير مخزّن مؤقتًا؛ توقّع انتظارًا وإمكانية الفشل</td>
+<td>torrent غير مخزّن مؤقتاً</td>
+<td>مزوّد debrid يحمّله أولاً</td>
+<td>حساب يقبل الـ torrent، ومصادر متاحة، ومساحة ضمن حدوده</td>
+<td>عندما لا يكون الإصدار الذي تريده مخزّناً مؤقتاً؛ توقّع انتظاراً وربما فشلاً</td>
 </tr>
 <tr>
 <td>NZB، باستخدام حسابات الأخبار الخاصة بك</td>
-<td>الواجهة <strong>direct Usenet</strong> في zurg، أو إضافة NZB في Jellyfin، تقرأ المقالات عند الحاجة</td>
-<td>ملفات NZB، ووصول NNTP، والتكامل الذي اخترته؛ ووصول إلى المفهرس إذا أردت البحث</td>
-<td>اختر مزوّدي الأخبار أو الخوادم الأساسية (backbones)، واستخدم حسابات احتياطية، وتجنّب تخزين الفيديوهات كاملة محليًا</td>
+<td>واجهة <strong>direct Usenet</strong> في zurg، أو إضافة NZB في Jellyfin، تقرأ المقالات عند الحاجة</td>
+<td>ملفات NZB، ووصول NNTP، والتكامل الذي اخترته؛ ووصول إلى الفهرس إذا أردت البحث</td>
+<td>اختر مزوّدي الأخبار أو العمود الفقري (backbones)، واستخدم حسابات احتياطية، وتجنّب تخزين الفيديوهات كاملة محلياً</td>
 </tr>
 <tr>
-<td>NZB، باستخدام الخدمة المستضافة من TorBox</td>
-<td><strong>TorBox يجلب الملف ويصلحه</strong>، ثم يقدّم الملفات المكتملة</td>
-<td>اشتراك TorBox Pro؛ أرسل عبر DMM أو عبر الواجهة <strong>TorBox hosted NZB</strong> في zurg</td>
-<td>تريد ملفات NZB دون إدارة بيانات اعتماد خادم الأخبار أو فك الترميز محليًا</td>
+<td>NZB، باستخدام خدمة TorBox المستضافة</td>
+<td><strong>يجلبه TorBox ويصلحه</strong>، ثم يقدّم الملفات المكتملة</td>
+<td>اشتراك TorBox Pro؛ أرسله عبر DMM أو عبر واجهة <strong>TorBox hosted NZB</strong> في zurg</td>
+<td>تريد ملفات NZB دون إدارة بيانات اعتماد خادم الأخبار أو فك الترميز محلياً</td>
 </tr>
 <tr>
-<td>نتيجة Usenet من DMM مرسلة إلى Real-Debrid</td>
-<td>خدمة النقل المستضافة في DMM تجلبها وتمررها إلى <strong>مكتبة Real-Debrid الخاصة بك</strong></td>
-<td>حساب Real-Debrid ورصيد نقل متاح في DMM</td>
-<td>تشاهد أصلًا عبر RD وتريد وجود ذلك الإصدار هناك؛ لا حاجة إلى حساب NNTP شخصي</td>
+<td>نتيجة Usenet من DMM مُرسلة إلى Real-Debrid</td>
+<td>تتولى خدمة النقل المستضافة في DMM جلبها وتمريرها إلى <strong>مكتبة Real-Debrid الخاصة بك</strong></td>
+<td>حساب Real-Debrid وحصة نقل متاحة في DMM</td>
+<td>إذا كنت تشاهد عبر RD بالفعل وتريد الإصدار هناك؛ لا حاجة إلى حساب NNTP شخصي</td>
 </tr>
 <tr>
-<td>نتيجة بحث من Easynews</td>
-<td>Easynews يقدّم تنزيلًا أو بثًا مباشرًا عبر HTTP</td>
-<td>حساب Easynews الخاص بك</td>
-<td>تشاهد أو تستخدم Cast من DMM، أو تستخدم مسار Easynews Cast/Kodi، دون بناء مكتبة NZB</td>
+<td>نتيجة بحث Easynews</td>
+<td>يقدّم Easynews تنزيلاً أو بثاً مباشراً عبر HTTP</td>
+<td>حساب Easynews خاص بك</td>
+<td>للمشاهدة أو الإرسال (Cast) من DMM، أو استخدام مسار Easynews Cast/Kodi، دون بناء مكتبة NZB</td>
 </tr>
 <tr>
 <td>رابط تنزيل HTTP(S) مباشر</td>
 <td>مشغّل أو مصدر HTTP متوافق، أو مزوّد يدعم ذلك التنزيل</td>
-<td>وصول إلى رابط الوسائط الفعلي؛ وحساب مزوّد مناسب إذا استوردته أو فككت قفله هناك</td>
-<td>لديك رابط ملف بالفعل بدلًا من تورنت أو NZB</td>
+<td>وصول إلى رابط الوسائط الفعلي؛ وحساب مزوّد مناسب إذا استيرده أو فكّ قيوده هناك</td>
+<td>لديك رابط ملف بالفعل بدلاً من torrent أو NZB</td>
 </tr>
 <tr>
 <td>ملفات على قرصك أو NAS</td>
-<td>خادم الملفات أو الوسائط لديك</td>
+<td>خادم الملفات أو الوسائط الخاص بك</td>
 <td>تخزين محلي ومشغّل يستطيع الوصول إليه</td>
-<td>ملكية دون اتصال، وفيديوهات منزلية، أو الاحتفاظ بمجموعة موجودة</td>
+<td>ملكية دون اتصال، أو فيديوهات منزلية، أو الاحتفاظ بمجموعة موجودة</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>يدعم zurg <strong>Real-Debrid وAllDebrid وTorBox وPremiumize وOffcloud وDebrid-Link</strong>. يمكنك الجمع بين عدة حسابات في مكتبة واحدة. لكن الحصص وتوفّر الملفات يختلفان بين الخدمات. الشارة &quot;مخزّن مؤقتًا&quot; دليل فقط، وليست ضمانًا للتشغيل. راجع <a href="../../zurg/providers/">providers</a>.</p>
+<p>يدعم zurg مزوّدي <strong>Real-Debrid وAllDebrid وTorBox وPremiumize وOffcloud وDebrid-Link</strong>. يمكنك دمج عدة حسابات في مكتبة واحدة. لكن حصص التخزين المؤقت وتوفّر الملفات ما زالت تختلف. شارة &quot;cached&quot; دليل وليست ضماناً للتشغيل. راجع <a href="../../zurg/providers/">providers</a>.</p>
 <h3 id="usenet-without-a-usenet-account-which-route">&quot;Usenet بدون حساب Usenet&quot;: أي مسار؟</h3>
 <p><a href="../../assets/setup-routes/usenet.svg">افتح خريطة Usenet بالحجم الكامل</a>.</p>
 <div class="overflow-hidden mb-6 py-4 dark:px-5 dark:bg-white rounded-md"><pre translate="no" class="mermaid w-full">flowchart TD

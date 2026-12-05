@@ -17,13 +17,15 @@ As tags de resolução são aplicadas com base nas dimensões do vídeo, com uma
 
 ## Tags de Dynamic Range {#dynamic-range-tags}
 
-| Tag | Description |
-|-----|-------------|
-| `zurg_hdr` | HDR content (detected by BT.2020 color space) |
-| `zurg_dv` | Dolby Vision content |
-| `zurg_sdr` | Standard Dynamic Range content (applied when neither HDR nor DV is detected) |
+Apenas uma dessas tags é aplicada, de acordo com as características de faixa dinâmica do vídeo:
 
-Quando os metadados de HDR e Dolby Vision estão presentes ao mesmo tempo, a tag de Dolby Vision tem prioridade e `zurg_hdr` não é aplicada.
+| Tag | Descrição |
+|-----|-------------|
+| `zurg_hdr` | Conteúdo HDR (detectado pelo espaço de cor BT.2020) |
+| `zurg_dv` | Conteúdo Dolby Vision |
+| `zurg_sdr` | Conteúdo Standard Dynamic Range (aplicada quando nem HDR nem DV são detectados) |
+
+Quando os metadados HDR e Dolby Vision estão presentes ao mesmo tempo, a tag Dolby Vision tem prioridade e `zurg_hdr` não é aplicada.
 
 ## Tags de Bitrate de Vídeo {#video-bitrate-tags}
 

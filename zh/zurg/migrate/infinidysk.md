@@ -117,32 +117,34 @@ ls /mnt/zurg/__all__/ | wc -l          # should approach your release count
 
 ## 切换 {#cut-over}
 
-**1. 打开 `__magic__`**，然后重启。路由是在启动时注册的，所以仪表盘里的开关需要重启后，该命名空间才会响应。
+一种方式适用于你目前的任何情况。这里的任何操作都不会移动字节。
+
+**1. 开启 `__magic__`**，然后重启。路由在启动时注册，所以仪表盘里的开关需要重启后，该命名空间才会响应。
 
 ```yaml
 magic:
   enabled: true
 ```
 
-**2. 创建根文件夹。** 它们应放在 `__magic__` 的根目录下，与 zurg 保存在那里的 `__all__` 并列。不要放在 `__magic__/__all__` 里，也不要直接放在 `__magic__` 本身或挂载根目录里。两个 \*arr 都会对这些位置报健康检查错误，并列的位置则两者都不会触发。
+**2. 创建根文件夹。** 它们放在 `__magic__` 的根目录下，与 zurg 保留在那里的 `__all__` 并列。不要放在 `__magic__/__all__` 里，不要直接放在 `__magic__` 里，也不要放在挂载根目录下。两个 \*arr 会对这些位置发出健康检查警告；并列的位置则不会触发警告。
 
 ```bash
 mkdir -p /mnt/zurg/__magic__/tv /mnt/zurg/__magic__/movies
 ls /mnt/zurg/__magic__/__all__/   # your releases are already listed here
 ```
 
-`__magic__/__all__` 镜像了整个库，因此在你整理任何内容之前，每个版本都已经存在。
+`__magic__/__all__` 镜像了整个资料库，所以在你整理任何内容之前，每个版本都已经存在了。
 
-**3. 整理。** 在 `__magic__` 内部执行 `mv` 只会写入一条记录，不会移动任何数据。
+**3. 整理文件。** 在 `__magic__` 内部执行 `mv` 只会写入一条记录，不会移动任何字节。
 
 ```bash
 mv "/mnt/zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv" \
    "/mnt/zurg/__magic__/tv/The Show/Season 01/S01E01.mkv"
 ```
 
-**如果 Sonarr 和 Radarr 整理过你原来的库，那就用一个脚本把它搬过来。** 它会把旧库链接指向的每个文件重命名到 `__magic__` 下的一个新根文件夹里，每个文件都落在 \*arr 已经期望的路径上。不会复制任何东西。然后你切换 \*arr 的根文件夹，并确保它不会移动任何文件。具体步骤和脚本见[共享页面](index.md#coming-off-a-symlink-library)。千万不要让 \*arr 自己移动文件，那会跨越挂载边界，变成复制操作，并把你的整个库重新下载一遍。
+**如果 Sonarr 和 Radarr 整理过你原来的资料库，那就用一个脚本把它迁移过来。** 脚本会把旧资料库链接指向的每个文件，重命名到 `__magic__` 下的一个新根文件夹中。每个文件都会落在对应 \*arr 原本期望的路径上。这个过程不会复制任何文件。然后你切换 \*arr 的根文件夹，并确保它不会移动任何内容。具体步骤和脚本见[共享页面](index.md#coming-off-a-symlink-library)。千万不要让 \*arr 自己移动文件。那会跨越挂载边界，变成一次复制，还会重新下载你的资料库。
 
-该脚本需要一个针对 InfiniDysk 链接的 `zurg_path` 函数。把它保存为旁边的 `zurg_path.sh`，并将 `OLDMOUNT` 设置为 InfiniDysk 的挂载位置。
+脚本需要一个用于 InfiniDysk 链接的 `zurg_path` 函数。把它保存为 `zurg_path.sh`，放在脚本旁边，并把 `OLDMOUNT` 设置为 InfiniDysk 的挂载位置。
 
 ```bash
 OLDMOUNT=/mnt/remote/infinidysk # InfiniDysk's mount, where the old links point
@@ -164,13 +166,13 @@ zurg_path() {
 }
 ```
 
-InfiniDysk 的链接指向它的 `.ids` 存储，而 zurg 没有这种东西。因此该函数会读取一次 InfiniDysk 的 `completed-symlinks` 目录树，以弄清每个 `.ids` 名称对应哪个版本和哪个文件。脚本运行完成前请保持 InfiniDysk 处于运行状态。如果 InfiniDysk 把一个单独的视频命名为版本名，函数会取该版本中 zurg 提供的唯一一个视频。包含多个视频的版本绝不会去猜测，而是输出 `NOT IN ZURG`。
+InfiniDysk 的链接指向它的 `.ids` 存储，而 zurg 没有这种存储。因此该函数会读取一次 InfiniDysk 的 `completed-symlinks` 目录树，以确定每个 `.ids` 名称对应哪个版本和哪个文件。脚本运行完成之前，请保持 InfiniDysk 处于运行状态。如果 InfiniDysk 把一个单独的视频文件以版本名命名，该函数会取 zurg 在该版本中提供的唯一一个视频。含有多个视频的版本则绝不会去猜，而是输出 `NOT IN ZURG`。
 
-**4. 让 Plex 指向你创建的根文件夹**，即 `__magic__/tv` 和 `__magic__/movies`，而且只指向这两个。不要指向 `__magic__` 的根目录，那里同时也包含 `__magic__/__all__` 下的整个库；也不要同时指向 `__magic__` *和*某个筛选目录，否则每一集都会被找到两次。确认 `autoEmptyTrash` 为 `0`。添加新位置并扫描。然后移除旧位置，也就是你的 \*arr 库路径，或者如果 Plex 是直接读取它的话，就是 InfiniDysk 的挂载点。
+**4. 让 Plex 指向你创建的根文件夹**，即 `__magic__/tv` 和 `__magic__/movies`，并且只指向这两个位置。绝不要指向 `__magic__` 的根目录，因为那里同时也包含 `__magic__/__all__` 中的整个资料库；也不要同时指向 `__magic__` 和某个过滤目录，否则每一集都会被找到两次。确认 `autoEmptyTrash` 为 `0`。添加新位置并执行扫描。然后移除旧位置。旧位置就是你的 \*arr 资料库路径；如果 Plex 是直接读取的，那就是 InfiniDysk 的挂载位置。
 
-**5. 抽查几个项目后清空回收站。** 观看状态会通过 GUID 匹配找回，但合集和封面图的选择不会。
+**5. 在抽查了几个条目之后，清空回收站（Empty the trash）。** 观看状态会通过 GUID 匹配恢复。合集和封面图的选择则不会恢复。
 
-在此之前请保持 InfiniDysk 运行。它不花钱，而且是你的回滚方案。完成后再停止它。
+在那之前请保持 InfiniDysk 运行。它不花费任何成本，并且是你的回滚方案。全部完成后再停止它。
 
 ```bash
 sudo systemctl stop infinidysk infinidysk-rclone-mount

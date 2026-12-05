@@ -29,15 +29,17 @@ rex não é feito pela Plex e a Plex pode tomar medidas contra uma conta que o r
 
 ### Quais apps do Plex funcionam? {#which-plex-apps-work}
 
+Até onde cada app do Plex foi testado com o rex:
+
 | App | Testado |
 |---|---|
 | Plex Web (app.plex.tv) | O que mais foi testado: navegação, reprodução, conversão, legendas, música, Live TV e reprodução fora de casa com contas gratuitas nos dois lados |
-| Plex para Android (celular) | Num Pixel 6: reprodução, conversão e [download do seu provedor](direct-download.md). Num emulador: música e Live TV |
-| Plexamp | Num emulador Android: navegação e reprodução de uma biblioteca de música, com fotos de artistas e playlists |
-| Plex para iOS | Num iPad: reprodução e conversão. Dolby Vision tem um bug do app (veja abaixo) |
-| Plex para Apple TV | Reprodução, incluindo canais ao vivo numa biblioteca |
+| Plex para Android (celular) | No Pixel 6: reprodução, conversão e [baixar do seu provedor](direct-download.md). No emulador: música e Live TV |
+| Plexamp | Em um emulador Android: navegação e reprodução de uma biblioteca de música, com fotos de artistas e playlists |
+| Plex para iOS | Em um iPad: reprodução e conversão. Dolby Vision tem um bug do app (veja abaixo) |
+| Plex para Apple TV | Reprodução, incluindo canais ao vivo em uma biblioteca |
 | Plex Desktop | Plex para Mac: reprodução e conversão |
-| Plezy | Num Pixel 6: reprodução e download do seu provedor |
+| Plezy | No Pixel 6: reprodução e download do seu provedor |
 | Plex HTPC | Ainda não testado |
 | Plex para Android TV, NVIDIA Shield, Google TV | Ainda não testado |
 | Plex para Roku | Ainda não testado |

@@ -96,9 +96,7 @@ Es gibt drei Suffix-Formate. Sie haben nichts miteinander zu tun.
 
 ## 7. Inhalte von Archiven {#7-archive-interiors}
 
-Ein Release, das aus einem RAR-, ZIP- oder 7z-Archiv kommt, zeigt den Inhalt des Archivs statt seiner Volumes. Dabei ändern zwei Regeln, wie diese Einträge heißen.
-
-`stripRedundantRoot` (`internal/universal/rar_streamer.go`) entfernt führende Verzeichnisse, die das ganze Archiv umschließen. `payloadRenames` (`internal/universal/deobfuscate.go`) zeigt eine einzelne verschleierte Nutzdatei unter dem Namen des RELEASEs an und verschiebt dabei alle Einträge, die denselben Stamm haben. Was als verschleiert gilt, bestimmt `looksObfuscated` in derselben Datei. Das ist zurgs Portierung des Tests von SABnzbd, und genau wie die Schutzprüfungen drumherum ist er undurchsichtig. Auf der Festplatte wird nichts umbenannt, und `archiveName` löst auch die eigene Schreibweise des Archivs auf.
+Ein Release, das aus einem RAR-, ZIP- oder 7z-Archiv ausgeliefert wird, zeigt die Inhalte des Archivs statt seiner Volumes, und zwei Regeln ändern, wie diese heißen. `stripRedundantRoot` (`internal/universal/rar_streamer.go`) entfernt führende Verzeichnisse, die das ganze Archiv umschließen. `payloadRenames` (`internal/universal/deobfuscate.go`) zeigt eine einzelne verschleierte Nutzdatei unter dem NAMEN DES RELEASES und verschiebt dabei jeden Eintrag, der denselben Stamm hat. Was als verschleiert gilt, legt `looksObfuscated` in derselben Datei fest, zurgs Portierung von SABnzbds Test: undurchsichtig, dazu die Schutzprüfungen drumherum. Auf der Festplatte wird nichts umgeschrieben, und `archiveName` löst auch die eigene Schreibweise des Archivs auf.
 
 ## 8. Verzeichnisnamen {#8-directory-names}
 

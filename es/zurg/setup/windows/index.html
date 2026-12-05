@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062248605" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769048985" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -750,12 +750,13 @@ Z:/__magic__/__all__</code></pre>
 </doc-codeblock></div>
 <p>Para el lado del cliente (Sonarr, Radarr, categorías, carpetas raíz bajo <code translate="no" v-pre>Z:\__magic__</code>), la <a href="../../guides/sonarr-radarr/">guía paso a paso de Usenet con Sonarr y Radarr</a> te explica todo. Cada ruta de esa guía se traduce simplemente reemplazando <code translate="no" v-pre>/mnt/zurg/__magic__</code> por <code translate="no" v-pre>Z:\__magic__</code>. La <a href="../../guides/usenet/">guía de Usenet</a> cubre las cuentas de bloque, la retención y la reparación.</p>
 <h2 id="keeping-it-running-the-session-rules">Mantenerlo en marcha: las reglas de la sesión</h2>
+<p>Una letra de unidad pertenece a la sesión de inicio de sesión que la montó. En la práctica, en la máquina donde se capturó esta página:</p>
 <retype-table copy-text="| Cómo se inició zurg | El montaje |
 |---|---|
-| Una ventana de PowerShell que abriste | `Z:` en tu escritorio |
-| SSH (`ssh you@machine … zurg.exe`) | Funciona y sirve, pero es **invisible en el escritorio**: la sesión de inicio de sesión de SSH no es la tuya |
-| `Invoke-CimMethod Win32_Process Create` desde SSH | Lo mismo: el nuevo proceso hereda la sesión de inicio de sesión del que lo llama |
-| PsExec `-i 1` | Proceso en la sesión interactiva, pero en su **propia** sesión de inicio de sesión: el montaje sigue invisible para el escritorio |
+| Una ventana de PowerShell que abriste tú | `Z:` en tu escritorio |
+| SSH (`ssh you@machine … zurg.exe`) | Funciona, sirve, **invisible en el escritorio**: la sesión de inicio de sesión de SSH no es la tuya |
+| `Invoke-CimMethod Win32_Process Create` desde SSH | Igual: el nuevo proceso hereda la sesión de inicio de sesión de quien lo llama |
+| PsExec `-i 1` | Proceso en la sesión interactiva, pero en su **propia** sesión de inicio de sesión; el montaje sigue siendo invisible para el escritorio |
 | **Una tarea programada interactiva** | **`Z:` en tu escritorio** |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -767,20 +768,20 @@ Z:/__magic__/__all__</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Una ventana de PowerShell que abriste</td>
+<td>Una ventana de PowerShell que abriste tú</td>
 <td><code translate="no" v-pre>Z:</code> en tu escritorio</td>
 </tr>
 <tr>
 <td>SSH (<code translate="no" v-pre>ssh you@machine … zurg.exe</code>)</td>
-<td>Funciona y sirve, pero es <strong>invisible en el escritorio</strong>: la sesión de inicio de sesión de SSH no es la tuya</td>
+<td>Funciona, sirve, <strong>invisible en el escritorio</strong>: la sesión de inicio de sesión de SSH no es la tuya</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Invoke-CimMethod Win32_Process Create</code> desde SSH</td>
-<td>Lo mismo: el nuevo proceso hereda la sesión de inicio de sesión del que lo llama</td>
+<td>Igual: el nuevo proceso hereda la sesión de inicio de sesión de quien lo llama</td>
 </tr>
 <tr>
 <td>PsExec <code translate="no" v-pre>-i 1</code></td>
-<td>Proceso en la sesión interactiva, pero en su <strong>propia</strong> sesión de inicio de sesión: el montaje sigue invisible para el escritorio</td>
+<td>Proceso en la sesión interactiva, pero en su <strong>propia</strong> sesión de inicio de sesión; el montaje sigue siendo invisible para el escritorio</td>
 </tr>
 <tr>
 <td><strong>Una tarea programada interactiva</strong></td>
@@ -798,8 +799,8 @@ Z:/__magic__/__all__</code></pre>
 .\zurg.exe service start
 .\zurg.exe service uninstall</code></pre>
 </doc-codeblock></div>
-<p>Detener y reiniciar primero le piden a zurg que se apague de forma ordenada, para que su proceso hijo rclone libere la unidad. <code translate="no" v-pre>uninstall</code> elimina la tarea, pero deja el binario, la configuración, los datos, los logs y la caché.</p>
-<p>El equivalente manual es una tarea programada que se ejecuta con tu usuario solo cuando tienes la sesión iniciada:</p>
+<p>Detener y reiniciar piden primero a zurg que se cierre con calma, para que su proceso hijo de rclone libere la unidad. <code translate="no" v-pre>uninstall</code> elimina la tarea, pero deja el binario, la configuración, los datos, los registros y la caché.</p>
+<p>El equivalente manual es una tarea programada que se ejecute como tú solo cuando hayas iniciado sesión:</p>
 <div id="keeping-it-running-the-session-rules-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">$wdir = &quot;C:\Users\you\zurg&quot;
 Set-Content &quot;$wdir\start-zurg.cmd&quot; &quot;@echo off`ncd /d $wdir`nzurg.exe --config config.yml&quot;
@@ -812,13 +813,13 @@ Register-ScheduledTask -TaskName &quot;zurg&quot; -Action $action -Trigger $trig
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName &quot;zurg&quot;</code></pre>
 </doc-codeblock></div>
-<p>Un <strong>desencadenador de inicio de sesión</strong> (<code translate="no" v-pre>New-ScheduledTaskTrigger -AtLogOn</code>) en lugar de <code translate="no" v-pre>-Once</code> hace que la tarea vuelva a arrancar tras reiniciar el equipo. <code translate="no" v-pre>ExecutionTimeLimit ([TimeSpan]::Zero)</code> es importante: sin él, Task Scheduler mata la tarea tras 72 horas.</p>
+<p>Un <strong>disparador de inicio de sesión</strong> (<code translate="no" v-pre>New-ScheduledTaskTrigger -AtLogOn</code>) en lugar de <code translate="no" v-pre>-Once</code> hace que vuelva a arrancar al reiniciar el equipo. <code translate="no" v-pre>ExecutionTimeLimit ([TimeSpan]::Zero)</code> es importante: sin él, el Programador de tareas mata la tarea después de 72 horas.</p>
 <p>Dos trampas que medimos en esta máquina:</p>
 <ul>
-<li><strong>Una consola con <code translate="no" v-pre>-NoExit</code> bloquea la ranura de la tarea.</strong> Si el lanzador deja una ventana abierta tras detenerse zurg, el programador considera que la tarea sigue en ejecución y cada <code translate="no" v-pre>Start-ScheduledTask</code> posterior se rechaza con <code translate="no" v-pre>0x800710E0</code>. Ejecuta <code translate="no" v-pre>Stop-ScheduledTask zurg</code> antes de volver a iniciarla, o ejecuta el binario directamente como se indicó arriba para que la tarea termine cuando termine zurg.</li>
-<li><strong><code translate="no" v-pre>Get-PSDrive</code> en una ventana no desmiente el montaje.</strong> La unidad es visible para los procesos de la <em>misma sesión de inicio de sesión</em> (tus aplicaciones de escritorio), no para todas las ventanas de PowerShell que abras. Si <code translate="no" v-pre>Z:</code> no aparece en una ventana, comprueba de dónde viene la sesión de esa ventana antes de concluir que el montaje se cayó.</li>
+<li><strong>Una consola con <code translate="no" v-pre>-NoExit</code> bloquea la ranura de la tarea.</strong> Si el lanzador deja una ventana abierta después de que zurg se detenga, el programador considera que la tarea sigue en ejecución y todos los <code translate="no" v-pre>Start-ScheduledTask</code> posteriores se rechazan con <code translate="no" v-pre>0x800710E0</code>. Ejecuta <code translate="no" v-pre>Stop-ScheduledTask zurg</code> antes de volver a iniciarla, o ejecuta el binario directamente como se indicó arriba para que la tarea termine cuando termine zurg.</li>
+<li><strong><code translate="no" v-pre>Get-PSDrive</code> en una ventana no demuestra que el montaje haya fallado.</strong> La unidad es visible para los procesos de la <em>misma sesión de inicio de sesión</em>, es decir, tus aplicaciones de escritorio, no para cada PowerShell que abras. Si <code translate="no" v-pre>Z:</code> no aparece en una ventana, comprueba de dónde viene la sesión de esa ventana antes de dar por muerto el montaje.</li>
 </ul>
-<p>Si no necesitas Explorer en absoluto (una máquina sin interfaz, o clientes que hablan HTTP), nada de esto importa: ejecuta zurg como quieras y apunta a <code translate="no" v-pre>http://localhost:9999/dav/</code> o a los endpoints. La regla de sesiones solo afecta a la letra de la unidad.</p>
+<p>Si no necesitas el Explorador en absoluto (un equipo sin pantalla o clientes que hablan HTTP), nada de esto importa: ejecuta zurg como quieras y apunta a <code translate="no" v-pre>http://localhost:9999/dav/</code> o a los endpoints. La regla de la sesión solo afecta a la letra de la unidad.</p>
 <h2 id="reaching-zurg-from-another-machine">Acceder a zurg desde otra máquina</h2>
 <p>Los programas en este PC llegan a zurg en <code translate="no" v-pre>localhost</code>. El Firewall de Windows bloquea todo lo demás de tu red hasta que lo permitas. Para Sonarr, Radarr, un servidor multimedia o un navegador en otra máquina, ejecuta esto una vez en PowerShell como administrador (si tienes otro <code translate="no" v-pre>port:</code> en <code translate="no" v-pre>config.yml</code>, usa ese número):</p>
 <div id="reaching-zurg-from-another-machine-code-1" class="codeblock-wrapper"><doc-codeblock>

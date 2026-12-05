@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -581,14 +581,15 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 يعود كل شيء إلى وضعه الطبيعي.
 <code translate="no" v-pre>mount_read_only</code> يتجاوز كل شيء على مستوى النواة، وهو أيضًا الطريقة الوحيدة لإيقاف عملية <code translate="no" v-pre>DELETE</code> على الـ mount، راجع <a href="../../reference/config/">config.md</a> لمعرفة سبب أهمية ذلك أكثر من إعادة التسمية.</p>
 <h2 id="why-a-move-is-refused-when-a-rename-is-not">لماذا يُرفض النقل بينما تُقبل إعادة التسمية</h2>
+<p>لم يصل أي نص للترجمة. أرسل المقطع الذي تريد ترجمته، وسأترجمه إلى العربية الفصحى مع الحفاظ على التنسيق كما هو.</p>
 <retype-table copy-text="| المحاولة | الحالة |
 |---|---|
 | نقل مجلد إصدار إلى دليل آخر | `403` |
 | نقل ملف إلى إصدار آخر | `403` |
-| نقل ملف إلى مجلد فرعي داخل الإصدار نفسه | `400` |
-| إعادة تسمية مجلد أعلى المستوى أو نقله | `405` |
-| نقل أي شيء من `__magic__` | `403` |
-| كتابة في `__magic__/__all__`، أو في اسم يقع مباشرة داخله | `403` |">
+| نقل ملف إلى مجلد فرعي داخل إصداره نفسه | `400` |
+| إعادة تسمية أو نقل مجلد من المستوى الأعلى | `405` |
+| أي شيء يُنقل من `__magic__` | `403` |
+| كتابة في `__magic__/__all__` أو في اسم يقع مباشرة داخله | `403` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -607,29 +608,30 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td>نقل ملف إلى مجلد فرعي داخل الإصدار نفسه</td>
+<td>نقل ملف إلى مجلد فرعي داخل إصداره نفسه</td>
 <td><code translate="no" v-pre>400</code></td>
 </tr>
 <tr>
-<td>إعادة تسمية مجلد أعلى المستوى أو نقله</td>
+<td>إعادة تسمية أو نقل مجلد من المستوى الأعلى</td>
 <td><code translate="no" v-pre>405</code></td>
 </tr>
 <tr>
-<td>نقل أي شيء من <code translate="no" v-pre>__magic__</code></td>
+<td>أي شيء يُنقل من <code translate="no" v-pre>__magic__</code></td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td>كتابة في <code translate="no" v-pre>__magic__/__all__</code>، أو في اسم يقع مباشرة داخله</td>
+<td>كتابة في <code translate="no" v-pre>__magic__/__all__</code> أو في اسم يقع مباشرة داخله</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>القاعدة وراء كل هذا واحدة: <strong>إعادة التسمية لها مكان تُحفظ فيه، أما النقل فليس له مكان كهذا.</strong></p>
-<p>اسم الإصدار قيمة واحدة مخزّنة فيه، لذلك كتابة اسم جديد تعني ببساطة تعيين حقل، وكل عملية بحث لاحقة تقرأ هذه القيمة. أما المجلد أعلى المستوى فليس مجلدًا حقيقيًا، بل هو فلتر محفوظ، وعضويته تُعاد حسابها من إعداد <code translate="no" v-pre>directories:</code> في كل تحديث. نقل إصدار إلى <code translate="no" v-pre>movies</code> لن يكتب أي شيء، لأنه لا يوجد شيء يقرأ إجابة مخزّنة عن هذا السؤال، وفي التحديث التالي ستُعاد حسابات العضوية من الفلاتر وتلغي النقل. لذلك الرفض هو الجواب الصادق. ينطبق الأمر نفسه على المجلد الفرعي داخل الإصدار، إذ إن شكله يأتي من قائمة الملفات الخاصة بالحساب نفسه.</p>
-<p>يوجد <code translate="no" v-pre>__magic__</code> لأن ترتيب الملفات المخزّن مفيد فعلًا، وهو يحل مشكلة التخزين بدلًا من التظاهر بأنها غير موجودة: النقل داخله يكتب صفًا في جدول صغير مفتاحه هو hash المحتوى، ولهذا يبقى الترتيب سليمًا حتى لو أعادت عملية الإصلاح إضافة الإصدار بمعرّف جديد. هذا الجدول محصور في مساحة الأسماء هذه عن قصد.</p>
-<p>وهناك سبب ثانٍ لعدم توسيع نطاق الرفض دون تفكير. يوثّق <a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> ما يحدث عند رفض عملية <code translate="no" v-pre>MOVE</code> لعميل لم يكن يتوقعها: مع rclone 1.72.0، يبقى إدخال VFS مُشيرًا إلى الوجهة التي حاول النقل إليها، والعميل الذي يتراجع إلى النسخ ثم الحذف يقرأ EOF ويُبلغ بالنجاح، فينتج ملفًا بحجم صفر يظن أنه كتبه. كل رفض مذكور أعلاه يجب أن يتحمله شيء ما، لذلك كل رفض جديد يحتاج إلى تبرير.</p>
+<p>القاعدة الأساسية في كل مرة هي نفسها: <strong>إعادة التسمية لها مكان تُخزَّن فيه، أما النقل فلا.</strong></p>
+<p>لاسم الإصدار قيمة واحدة مخزّنة فيه، لذلك كتابة اسم جديد له تعني ببساطة تعيين حقل، وكل عملية بحث لاحقة تقرأ هذا الحقل. أما المجلد ذو المستوى الأعلى فليس مجلدًا حقيقيًا، بل هو فلتر محفوظ، وعضويته تُعاد حسابها من إعداد <code translate="no" v-pre>directories:</code> في كل تحديث. لذلك لو نقلنا إصدارًا &quot;إلى&quot; <code translate="no" v-pre>movies</code> فلن يُكتب أي شيء، لأن لا أحد يقرأ إجابة مخزّنة لهذا السؤال. وفي التحديث التالي ستُعاد حسابات العضوية من الفلاتر وتتراجع العملية. الرفض هنا هو الإجابة الصادقة. والأمر نفسه ينطبق على المجلد الفرعي داخل الإصدار، لأن شكله يأتي من قائمة الملفات الخاصة بالحساب نفسه.</p>
+<p><code translate="no" v-pre>__magic__</code> موجود لأن ترتيب الملفات المخزنة مفيد فعلاً، وهو يحل مشكلة التخزين بدل ما يتجاهلها. الحركة داخله تكتب صفاً في جدول صغير مفتاحه هو hash المحتوى، ولهذا السبب تبقى الحركة سارية حتى لو أعاد الإصلاح إضافة الإصدار تحت معرّف جديد. هذا الجدول محصور في مساحة الأسماء الواحدة عن قصد.</p>
+<p>هناك سبب ثانٍ لعدم توسيع سطح الرفض بلا تفكير.
+يوثّق <a href="../../internals/rclone-move-refusal/">رفض النقل في rclone</a> ما يحدث عندما يُرفض أمر <code translate="no" v-pre>MOVE</code> لعميل لم يكن يتوقعه: في rclone 1.72.0، يبقى مدخل VFS مشيرًا إلى الوجهة التي حاول الأمر الوصول إليها، والعميل الذي يعود إلى أسلوب النسخ ثم الحذف يقرأ EOF ويبلغ عن النجاح، فينتج ملفًا بحجم صفر يظن أنه كتبه. كل رفض ذُكر أعلاه هو رفض يجب أن ينجو منه شيء ما.</p>
 
                 
                 <!-- Required only on API pages -->

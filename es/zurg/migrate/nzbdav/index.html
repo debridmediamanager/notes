@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062248605" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769048985" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -517,24 +517,25 @@ mount_path: &quot;/mnt/zurg&quot;</code></pre>
 ls /mnt/zurg/__all__/ | wc -l     # should approach your release count</code></pre>
 </doc-codeblock></div>
 <h2 id="cut-over">Cambia a zurg</h2>
-<p><strong>1. Activa <code translate="no" v-pre>__magic__</code></strong> y reinicia. Las rutas se registran al arrancar, así que el interruptor del panel necesita un reinicio antes de que el namespace responda.</p>
+<p>Una sola ruta, con lo que tengas hoy. Aquí nada mueve bytes.</p>
+<p><strong>1. Activa <code translate="no" v-pre>__magic__</code></strong> y reinicia. Las rutas se registran al arrancar, así que un interruptor del panel necesita un reinicio antes de que el espacio de nombres responda.</p>
 <div id="cut-over-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">magic:
   enabled: true</code></pre>
 </doc-codeblock></div>
-<p><strong>2. Crea las carpetas raíz.</strong> Van en la raíz de <code translate="no" v-pre>__magic__</code>, junto al <code translate="no" v-pre>__all__</code> que zurg mantiene ahí. No en <code translate="no" v-pre>__magic__/__all__</code>, ni en <code translate="no" v-pre>__magic__</code> en sí, ni en la raíz del montaje. Ambos *arrs lanzan un health check por esas rutas; las carpetas hermanas no activan ninguno.</p>
+<p><strong>2. Crea las carpetas raíz.</strong> Van en la raíz de <code translate="no" v-pre>__magic__</code>, junto a <code translate="no" v-pre>__all__</code>, que zurg ya tiene ahí. No en <code translate="no" v-pre>__magic__/__all__</code>, ni en <code translate="no" v-pre>__magic__</code> directamente, ni en la raíz del montaje. Ambos *arr dan un aviso de comprobación de estado para esas rutas; las carpetas hermanas no activan ninguno.</p>
 <div id="cut-over-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mkdir -p /mnt/zurg/__magic__/tv /mnt/zurg/__magic__/movies
 ls /mnt/zurg/__magic__/__all__/   # your releases are already listed here</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>__magic__/__all__</code> replica la biblioteca, así que cada release está presente antes de que organices nada.</p>
-<p><strong>3. Organiza la biblioteca.</strong> Un <code translate="no" v-pre>mv</code> dentro de <code translate="no" v-pre>__magic__</code> escribe una fila y no mueve bytes.</p>
+<p><code translate="no" v-pre>__magic__/__all__</code> refleja la biblioteca, así que cada release está presente antes de que organices nada.</p>
+<p><strong>3. Organízalo.</strong> Un <code translate="no" v-pre>mv</code> dentro de <code translate="no" v-pre>__magic__</code> escribe una fila y no mueve bytes.</p>
 <div id="cut-over-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mv &quot;/mnt/zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv&quot; \
    &quot;/mnt/zurg/__magic__/tv/The Show/Season 01/S01E01.mkv&quot;</code></pre>
 </doc-codeblock></div>
-<p><strong>Si Sonarr y Radarr organizaron tu biblioteca antigua, muévela con un único script.</strong> Renombra cada archivo al que enlaza la biblioteca antigua y lo pone en una nueva carpeta raíz bajo <code translate="no" v-pre>__magic__</code>. Cada uno acaba en la ruta que el *arr ya espera. No se copia nada. Luego cambias la carpeta raíz del *arr sin dejar que mueva nada. Los pasos y el script están en <a href="../#coming-off-a-symlink-library">la página compartida</a>. Nunca dejes que un *arr mueva los archivos por sí mismo. Eso cruza el límite del montaje. Es una copia y vuelve a descargar tu biblioteca.</p>
-<p>El script necesita una función <code translate="no" v-pre>zurg_path</code> para los enlaces de nzbdav. Guárdala como <code translate="no" v-pre>zurg_path.sh</code> junto al script y pon <code translate="no" v-pre>OLDMOUNT</code> en la ruta donde está montado nzbdav.</p>
+<p><strong>Si Sonarr y Radarr organizaban tu biblioteca antigua, muévela con un solo script.</strong> Renombra cada archivo al que enlazaba la biblioteca antigua y lo lleva a una nueva carpeta raíz dentro de <code translate="no" v-pre>__magic__</code>. Cada uno aterriza en la ruta que ya espera el *arr. No se copia nada. Después cambias la carpeta raíz del *arr sin dejar que mueva nada. Los pasos y el script están en <a href="../#coming-off-a-symlink-library">la página compartida</a>. Nunca dejes que un *arr mueva los archivos por su cuenta. Eso cruza el límite del montaje. Es una copia y vuelve a descargar tu biblioteca.</p>
+<p>El script necesita una función <code translate="no" v-pre>zurg_path</code> para los enlaces de nzbdav. Guárdala como <code translate="no" v-pre>zurg_path.sh</code> junto a él y pon en <code translate="no" v-pre>OLDMOUNT</code> la ruta donde está montado nzbdav.</p>
 <div id="cut-over-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">OLDMOUNT=/mnt/nzbdav            # nzbdav's mount, where the old links point
 # The map from each .ids name to its release and file. Built once while nzbdav runs.
@@ -554,10 +555,10 @@ zurg_path() {
   [ &quot;$(printf '%s\n' &quot;$videos&quot; | grep -c .)&quot; -eq 1 ] &amp;&amp; echo &quot;$videos&quot;
 }</code></pre>
 </doc-codeblock></div>
-<p>Los enlaces de nzbdav apuntan a su almacén <code translate="no" v-pre>.ids</code>, y zurg no tiene nada parecido. Por eso la función lee una vez el árbol <code translate="no" v-pre>completed-symlinks</code> de nzbdav para saber a qué release y archivo corresponde cada nombre <code translate="no" v-pre>.ids</code>. Mantén nzbdav en marcha hasta que el script termine. nzbdav no renombra nada, así que cada nombre que encuentra es uno que zurg sirve.</p>
-<p><strong>4. Apunta Plex a las carpetas raíz que creaste</strong> — <code translate="no" v-pre>__magic__/tv</code> y <code translate="no" v-pre>__magic__/movies</code> — y solo a esas. Nunca a la raíz de <code translate="no" v-pre>__magic__</code>, que también contiene toda la biblioteca en <code translate="no" v-pre>__magic__/__all__</code>, y nunca a <code translate="no" v-pre>__magic__</code> <em>y</em> a una carpeta de filtro a la vez, o cada episodio se encontrará dos veces. Confirma que <code translate="no" v-pre>autoEmptyTrash</code> es <code translate="no" v-pre>0</code>. Añade la nueva ubicación y escanea. Luego elimina la antigua. Esa es la ruta de biblioteca de tu *arr o el montaje de nzbdav si Plex la leía directamente.</p>
-<p><strong>5. Vacía la papelera</strong> cuando hayas revisado unos cuantos elementos. El estado de visto se recupera mediante la coincidencia de GUID. Las colecciones y las portadas elegidas no.</p>
-<p>Deja nzbdav funcionando hasta entonces. No cuesta nada y es tu vuelta atrás. Cuando termines, para nzbdav.</p>
+<p>Los enlaces de nzbdav apuntan a su almacén <code translate="no" v-pre>.ids</code>, y zurg no tiene nada parecido. Por eso la función lee una vez el árbol <code translate="no" v-pre>completed-symlinks</code> de nzbdav para averiguar a qué release y a qué archivo corresponde cada nombre de <code translate="no" v-pre>.ids</code>. Mantén nzbdav en marcha hasta que termine el script. nzbdav no renombra nada, así que cada nombre que encuentra es uno que zurg sirve.</p>
+<p><strong>4. Apunta Plex a las carpetas raíz que creaste</strong> — <code translate="no" v-pre>__magic__/tv</code> y <code translate="no" v-pre>__magic__/movies</code> — y solo a esas. Nunca a la raíz de <code translate="no" v-pre>__magic__</code>, que también contiene toda la biblioteca en <code translate="no" v-pre>__magic__/__all__</code>, y nunca a <code translate="no" v-pre>__magic__</code> <em>y</em> a un directorio de filtro a la vez, o cada episodio se encontrará dos veces. Confirma que <code translate="no" v-pre>autoEmptyTrash</code> vale <code translate="no" v-pre>0</code>. Añade la nueva ubicación y escanea. Después elimina la antigua. Esa es la ruta de tu biblioteca de *arr, o el montaje de nzbdav si Plex lo leía directamente.</p>
+<p><strong>5. Vacía la papelera</strong> cuando hayas revisado unos cuantos elementos. El estado de visto vuelve mediante la coincidencia por GUID. Las colecciones y las imágenes elegidas no.</p>
+<p>Deja nzbdav en marcha hasta entonces. No cuesta nada y es tu vuelta atrás. Cuando termines, deténlo.</p>
 <div id="cut-over-code-5" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop nzbdav</code></pre>
 </doc-codeblock></div>

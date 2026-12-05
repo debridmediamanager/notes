@@ -121,13 +121,11 @@ Unter macOS stoppst du es mit Ctrl+C, führst `git pull` in `~/rex-live-sports` 
 
 ## Was es nicht kann {#what-it-cannot-do}
 
-Hier ist die Übersetzung ins Deutsche:
-
-- **Nichts wird aufgenommen.** Plex Web und Plex für Android zeigen keine Aufnahme-Schaltfläche.
-- **Programmdaten werden über den Namen zugeordnet.** Ein Kanal kann die Programmdaten eines anderen Feeds derselben Marke bekommen, und viele Event-Kanäle haben gar keine.
-- **Ein Slot findet den Stream eines Spiels anhand der Teamnamen in seinem Namen.** Ein Stream mit einem anderen Namen (`nfl ravens`) wird nicht gefunden, und ein Spiel, für das kein Stream existiert, steht zwar im Programm, lässt sich aber nicht abspielen.
-- **Plex behandelt eine Sendung ohne Episodennummer als Film**, wie bei jedem TV-Programm, daher erscheinen die Treffer auch unter den Filmen von What's On.
+- **Es wird nichts aufgenommen.** Plex Web und Plex für Android zeigen keine Aufnahme-Taste.
+- **Guides werden über den Namen zugeordnet.** Ein Sender kann den Guide eines anderen Feeds derselben Marke bekommen, und viele Event-Sender haben gar keinen.
+- **Ein Slot findet den Stream eines Spiels über die Teamnamen in seinem Titel.** Ein Stream, der anders heißt (`nfl ravens`), wird nicht gefunden, und ein Spiel, für das kein Stream existiert, steht zwar im Guide, lässt sich aber nicht abspielen.
+- **Plex behandelt eine Sendung ohne Episodennummer als Film**, wie bei jedem TV-Guide, daher erscheinen Treffer auch unter den Filmen von What's On.
 - **Live-TV wurde in Plex Web und Plex für Android getestet.** Andere Plex-Apps wurden noch nicht ausprobiert.
-- **Wer die Adresse von rex-live-sports erreichen kann, kann darüber abspielen.** Lass `listen` auf `127.0.0.1`.
+- **Wer die Adresse von rex-live-sports erreichen kann, kann darüber abspielen.** Lass `listen` auf `127.0.0.1` stehen.
 
-Wenn du eigene Kanäle mit einer Programmübersicht hinzufügen willst, die du schon hast, schau dir [Eigene rex-Addons bauen](addons.md#live-tv) an.
+Um eigene Sender mit einem Guide zu verwenden, den du schon hast, schau dir [Eigene rex-Addons bauen](addons.md#live-tv) an.

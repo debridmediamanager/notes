@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849062259326" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849769064231" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -474,7 +474,7 @@ Le seul point où zurg publie <em>moins</em> concerne la parité par2. Plex n&#x
 <p>Une ferme de symlinks demande <code translate="no" v-pre>rclone mount --links</code>, et ça ne fait pas partie d&#x27;une installation Windows. Le montage est une lettre de lecteur passant par WinFsp, et Plex et les *arrs pointent directement dessus. Donc <strong>Plex affiche les noms de fichiers du serveur</strong>, et les tableaux de renommage décrivent exactement ce que tu verras changer. La page <a href="../setup/windows/">Installation Windows</a> explique la lettre de lecteur et sa règle de session.</p>
 <p>Les commandes shell des pages par serveur sont écrites pour Linux et macOS (sur macOS, lis <code translate="no" v-pre>/mnt/zurg</code> comme <code translate="no" v-pre>/Volumes/Zurg</code>). Sur Windows, lis <code translate="no" v-pre>/mnt/zurg</code> comme <code translate="no" v-pre>Z:\</code>, arrête l&#x27;ancien serveur comme tu l&#x27;as lancé, et crée des dossiers et déplace des fichiers dans <code translate="no" v-pre>__magic__</code> avec les commandes PowerShell du <a href="../guides/magic/">guide <code translate="no" v-pre>__magic__</code></a>.</p>
 <h3 id="coming-off-a-symlink-library">Quitter une bibliothèque de liens symboliques</h3>
-<p>Vous ne déplacez pas une bibliothèque. Vous la reconstruisez. Et <code translate="no" v-pre>__magic__</code> donne aux *arrs exactement ce que la ferme de liens symboliques leur donnait, sans la ferme. Ils peuvent toujours déplacer et renommer dedans aussi librement qu&#x27;avant. Chaque déplacement devient une écriture de ligne au lieu d&#x27;une opération sur fichier.</p>
+<p>Vous ne déplacez pas une bibliothèque. Vous la reconstruisez. Et <code translate="no" v-pre>__magic__</code> donne aux *arrs exactement ce que la ferme de symlinks leur donnait, sans la ferme. Ils peuvent déplacer et renommer des fichiers à l&#x27;intérieur aussi librement qu&#x27;avant. Chaque déplacement est une écriture de ligne au lieu d&#x27;une opération sur fichier.</p>
 <div class="flex mb-6">
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-danger"></div>
     <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
@@ -488,17 +488,17 @@ Le seul point où zurg publie <em>moins</em> concerne la parité par2. Plex n&#x
         </div>
         <div class="pr-5 ml-3 w-full">
             <h5>Ne laissez jamais un *arr déplacer l&#x27;ancienne bibliothèque dans <code translate="no" v-pre>__magic__</code></h5>
-<p>Changer le dossier racine d&#x27;une série ou d&#x27;un film fait proposer à Sonarr ou Radarr de <strong>déplacer</strong> les fichiers. Répondez non. Un déplacement à l&#x27;intérieur de <code translate="no" v-pre>__magic__</code> est gratuit. Un déplacement depuis ailleurs traverse la frontière du montage, et c&#x27;est une copie. C&#x27;est aussi le cas d&#x27;un déplacement entre deux volumes du même montage. Dans Docker, donnez au *arr un seul volume qui contient tout le montage de zurg. Une copie depuis un montage de streaming télécharge toute votre bibliothèque et consomme votre quota Usenet ou débrid. Votre ancienne bibliothèque est un arbre de liens symboliques, donc ce qui serait copié, c&#x27;est chaque cible vers laquelle ils pointent.</p>
+<p>Changer le dossier racine d&#x27;une série ou d&#x27;un film fait proposer à Sonarr ou Radarr de <strong>déplacer</strong> les fichiers. Répondez non. Un déplacement à l&#x27;intérieur de <code translate="no" v-pre>__magic__</code> est gratuit. Un déplacement depuis n&#x27;importe où ailleurs traverse la frontière du montage, et c&#x27;est alors une copie. Un déplacement entre deux volumes du même montage est aussi une copie. Dans Docker, donnez au *arr un seul volume qui contient tout le montage de zurg. Une copie depuis un montage de streaming tire toute votre bibliothèque à travers votre quota Usenet ou debrid. Votre ancienne bibliothèque est un arbre de symlinks, donc ce qui serait copié, c&#x27;est chaque cible vers laquelle ils pointent.</p>
         </div>
     </div>
 </div>
-<p>Déplacez plutôt chaque fichier vous-même. Chaque déplacement est un seul renommage à travers le montage de zurg. Rien n&#x27;est copié et rien ne change sur votre compte. Le script ci-dessous le fait à partir de votre ancienne bibliothèque de liens symboliques. Le chemin d&#x27;un lien sous l&#x27;ancien dossier racine est l&#x27;endroit où Sonarr ou Radarr attend l&#x27;épisode ou le film. Sa cible donne le nom du fichier. Chaque fichier arrive donc au même chemin sous le nouveau dossier racine que son lien avait sous l&#x27;ancien. L&#x27;ancienne bibliothèque n&#x27;est que lue. Elle continue de fonctionner jusqu&#x27;à ce que vous basculiez les *arrs.</p>
+<p>Déplacez plutôt chaque fichier à sa place vous-même. Chaque déplacement est un seul renommage à travers le montage de zurg. Rien n&#x27;est copié et rien ne change sur votre compte. Le script ci-dessous le fait à partir de votre ancienne bibliothèque de symlinks. Le chemin d&#x27;un lien sous l&#x27;ancien dossier racine est l&#x27;endroit où Sonarr ou Radarr attend l&#x27;épisode ou le film. Sa cible désigne le fichier. Chaque fichier atterrit donc au même chemin sous le nouveau dossier racine que son lien avait sous l&#x27;ancien. L&#x27;ancienne bibliothèque n&#x27;est que lue. Elle continue de fonctionner jusqu&#x27;à ce que vous basculiez les *arrs.</p>
 <ol>
-<li><strong>Installez zurg à côté de l&#x27;ancien serveur</strong> comme indiqué sur sa page. Laissez-le d&#x27;abord lister toute la bibliothèque.</li>
-<li><strong>Activez <code translate="no" v-pre>__magic__</code></strong> comme indiqué sur sa page. Gardez les scans Plex désactivés et les files des *arrs en pause.</li>
+<li><strong>Construisez zurg à côté de l&#x27;ancien serveur</strong> comme l&#x27;indique sa page. Laissez-le d&#x27;abord lister toute la bibliothèque.</li>
+<li><strong>Activez <code translate="no" v-pre>__magic__</code></strong> comme l&#x27;indique sa page. Gardez les scans Plex désactivés et les files des *arrs en pause.</li>
 <li><strong>Enregistrez la fonction <code translate="no" v-pre>zurg_path</code> de la page de votre serveur</strong> sous le nom <code translate="no" v-pre>zurg_path.sh</code> à côté du script. Elle transforme la cible d&#x27;un ancien lien en fichier que zurg sert. Chaque serveur organise ses fichiers différemment.</li>
 <li>
-<p><strong>Lancez le script</strong> une fois par dossier racine. Définissez <code translate="no" v-pre>OLD</code>, <code translate="no" v-pre>NEW</code> et <code translate="no" v-pre>LOG</code> pour chacun. Une configuration avec <code translate="no" v-pre>sonarr4k</code> et <code translate="no" v-pre>radarr4k</code> à côté de la paire habituelle nécessite quatre exécutions.</p>
+<p><strong>Lancez le script</strong> une fois par dossier racine. Définissez <code translate="no" v-pre>OLD</code>, <code translate="no" v-pre>NEW</code> et <code translate="no" v-pre>LOG</code> pour chacun. Une installation avec <code translate="no" v-pre>sonarr4k</code> et <code translate="no" v-pre>radarr4k</code> à côté de la paire habituelle nécessite quatre exécutions.</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">#!/bin/bash
 # adopt.sh — move every file an old root folder links to into __magic__.
@@ -529,17 +529,17 @@ done</code></pre>
 </doc-codeblock></div>
 <p>Il affiche une ligne pour chaque lien qu&#x27;il laisse de côté.</p>
 <ul>
-<li><code translate="no" v-pre>NOT IN ZURG</code> désigne un lien vers un fichier que zurg n&#x27;a pas. Son NZB n&#x27;a pas pu être récupéré, ou son compte ne figure pas dans la configuration de zurg.</li>
-<li><code translate="no" v-pre>FAILED</code> désigne un déplacement que zurg a refusé. Un second lien vers un fichier que le script a déjà déplacé affiche ceci, après une ligne de <code translate="no" v-pre>mv</code> indiquant <code translate="no" v-pre>No such file or directory</code>. Un fichier ne peut être qu&#x27;à un seul chemin dans <code translate="no" v-pre>__magic__</code>. Il reste là où le premier lien l&#x27;a placé.</li>
-<li><code translate="no" v-pre>ALREADY THERE</code> désigne un chemin que le nouveau dossier racine contient déjà. Relancer le script saute tout ce qu&#x27;il a placé auparavant.</li>
+<li><code translate="no" v-pre>NOT IN ZURG</code> est un lien vers un fichier que zurg n&#x27;a pas. Son NZB n&#x27;a pas pu être récupéré, ou son compte n&#x27;est pas dans la configuration de zurg.</li>
+<li><code translate="no" v-pre>FAILED</code> est un déplacement que zurg a refusé. Un second lien vers un fichier que le script a déjà déplacé affiche ceci après une ligne de <code translate="no" v-pre>mv</code> qui dit <code translate="no" v-pre>No such file or directory</code>. Un fichier ne peut se trouver qu&#x27;à un seul chemin dans <code translate="no" v-pre>__magic__</code>. Il reste là où le premier lien l&#x27;a placé.</li>
+<li><code translate="no" v-pre>ALREADY THERE</code> est un chemin que le nouveau dossier racine contient déjà. Relancer le script saute tout ce qu&#x27;il a déjà placé.</li>
 </ul>
 </li>
 <li><strong>Basculez chaque *arr.</strong> Sélectionnez toutes les séries ou tous les films et modifiez-les ensemble. Définissez le dossier racine sur le nouveau, sous <code translate="no" v-pre>__magic__</code>. Quand il demande s&#x27;il faut déplacer les fichiers, répondez <strong>No, I&#x27;ll Move the Files Myself</strong>. Le script les a déjà placés. Puis lancez <strong>Update All</strong> pour qu&#x27;il les trouve.</li>
-<li><strong>Pointez Plex vers les nouveaux dossiers racines</strong>, et vers rien d&#x27;autre. La boîte suivante explique pourquoi.</li>
+<li><strong>Pointez Plex vers les nouveaux dossiers racines, et vers rien d&#x27;autre.</strong> La boîte suivante explique pourquoi.</li>
 </ol>
-<p>Chaque déplacement a pris environ 15 millisecondes sur une bibliothèque de test, et rien n&#x27;a été copié. Surveillez <code translate="no" v-pre>data/local</code> sur le tableau de bord <code translate="no" v-pre>/magic/</code> de zurg pendant l&#x27;exécution du script. Il ne grossit que des sous-titres et autres petits fichiers que le script copie. Si ce nombre grossit de gigaoctets, quelque chose est en train d&#x27;être copié. Arrêtez-vous et regardez.</p>
-<p>Les anciens liens continuent de fonctionner. Un fichier déplacé apparaît toujours à son ancien chemin <code translate="no" v-pre>__all__</code>, en plus de son nouveau. Les builds antérieurs à la nightly du 2026.10.04 le cachaient à l&#x27;ancien chemin pendant jusqu&#x27;à 12 heures, alors que zurg le servait encore à cet endroit. Sur l&#x27;un de ces builds, redémarrez zurg une fois le script terminé. Tenez Plex à l&#x27;écart des anciens dossiers et de <code translate="no" v-pre>__all__</code> jusque-là.</p>
-<p>La partie zurg de ce guide a été mesurée le 2026-10-03. La modification de dossier racine côté *arr est l&#x27;édition ordinaire de ce réglage et n&#x27;a pas été testée pour ce guide. Faites d&#x27;abord une seule série.</p>
+<p>Chaque déplacement a pris environ 15 millisecondes sur une bibliothèque de test, et rien n&#x27;a été copié. Surveillez <code translate="no" v-pre>data/local</code> sur le tableau de bord <code translate="no" v-pre>/magic/</code> de zurg pendant que le script tourne. Il ne grossit que des sous-titres et autres petits fichiers que le script copie. Un nombre qui grossit de plusieurs gigaoctets signifie que quelque chose est copié. Arrêtez et vérifiez.</p>
+<p>Les anciens liens continuent de fonctionner. Un fichier déplacé reste aussi visible à son ancien chemin <code translate="no" v-pre>__all__</code> qu&#x27;à son nouveau. Les versions antérieures à la nightly du 2026.10.04 le masquaient à l&#x27;ancien chemin pendant jusqu&#x27;à 12 heures, alors que zurg le servait toujours là. Sur l&#x27;une de ces versions, redémarrez zurg une fois le script terminé. Gardez Plex à l&#x27;écart des anciens dossiers et de <code translate="no" v-pre>__all__</code> jusque-là.</p>
+<p>La partie zurg de ceci a été mesurée le 2026-10-03. La partie *arr correspond à sa modification ordinaire du dossier racine et n&#x27;a pas été testée pour ce guide. Commencez par une seule série.</p>
 <div class="flex mb-6">
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
     <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
@@ -552,8 +552,8 @@ done</code></pre>
             </svg>
         </div>
         <div class="pr-5 ml-3 w-full">
-            <h5>Pointez chaque bibliothèque Plex vers un seul répertoire, pas vers deux</h5>
-<p>Une bibliothèque qui analyse un répertoire de filtrage comme <code translate="no" v-pre>movies</code>, <code translate="no" v-pre>shows</code> ou <code translate="no" v-pre>__all__</code> <strong>et</strong> analyse <code translate="no" v-pre>__magic__</code> trouve chaque épisode deux fois. De plus, <code translate="no" v-pre>__magic__</code> contient son propre <code translate="no" v-pre>__all__</code>, donc pointer une bibliothèque vers la racine de l&#x27;espace de noms analyse toute la bibliothèque en plus de ce que vous avez organisé. Choisissez-en un. Si vous utilisez les *arrs, pointez Plex vers les dossiers racines que vous avez créés, <code translate="no" v-pre>__magic__/tv</code> et <code translate="no" v-pre>__magic__/movies</code>. Si vous parcourez une bibliothèque que personne n&#x27;organise, choisissez les répertoires de filtrage et laissez <code translate="no" v-pre>__magic__</code> de côté.</p>
+            <h5>Pointez chaque bibliothèque Plex vers un seul dossier, pas deux</h5>
+<p>Une bibliothèque qui scanne un dossier de filtre comme <code translate="no" v-pre>movies</code>, <code translate="no" v-pre>shows</code> ou <code translate="no" v-pre>__all__</code> <strong>et</strong> scanne <code translate="no" v-pre>__magic__</code> trouve chaque épisode deux fois. Et comme <code translate="no" v-pre>__magic__</code> contient son propre <code translate="no" v-pre>__all__</code>, pointer une bibliothèque vers la racine de l&#x27;espace de noms scanne toute la bibliothèque en plus de ce que vous avez organisé. Choisissez-en un. Si vous utilisez les *arrs, pointez Plex vers les dossiers racines que vous avez créés, <code translate="no" v-pre>__magic__/tv</code> et <code translate="no" v-pre>__magic__/movies</code>. Si vous parcourez une bibliothèque que personne n&#x27;organise, choisissez les dossiers de filtre et laissez <code translate="no" v-pre>__magic__</code> de côté.</p>
         </div>
     </div>
 </div>

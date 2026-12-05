@@ -166,6 +166,8 @@ Se `/api` retornar um **404** simples, `sabnzbd.enabled` ainda está como false 
 
 ## 4. Crie as pastas raiz {#4-make-the-root-folders}
 
+Crie-as antes de adicioná-las, porque o diálogo Add Root Folder dos \*arr navega pelo sistema de arquivos ao vivo e não vai oferecer uma pasta que não existe.
+
 +++ Linux e macOS
 
 ```bash
@@ -186,11 +188,11 @@ Ou crie as duas pastas no Explorer.
 
 +++
 
-Substitua `/mnt/zurg_usenet` pelo seu próprio `mount_path`. Se não definir, o padrão é `/mnt/zurg` no Linux, `/Volumes/Zurg` no macOS e `Z:` no Windows. Os nomes das pastas são você quem escolhe; `tv` e `movies` só combinam com as categorias.
+Substitua o seu `mount_path` por `/mnt/zurg_usenet`. Se não estiver definido, ele é `/mnt/zurg` no Linux, `/Volumes/Zurg` no macOS e `Z:` no Windows. Os nomes das pastas são você que escolhe; `tv` e `movies` só combinam com as categorias.
 
-**A pasta raiz fica ao lado do diretório de conclusão, nem nele nem acima dele.** O zurg entrega aos clientes `__magic__/__all__`, que é a sua biblioteca como `__all__` a lista. Suas pastas raiz ficam ao lado dela, em `__magic__/tv` e `__magic__/movies`. **Não** `__magic__/__all__`, **não** `__magic__` em si e **não** `/mnt/zurg_usenet`. Os dois clientes disparam um health check quando uma pasta raiz *é* a pasta de saída do cliente de download, e o Radarr também dispara quando uma pasta raiz *contém* ela. Pastas irmãs não causam nenhum dos dois, e uma importação manual apontada para o diretório de conclusão aí tem um único release para analisar, e não sua biblioteca inteira.
+**A pasta raiz fica ao lado do diretório de conclusão, nem nele nem acima dele.** O zurg entrega aos clientes `__magic__/__all__`, que é a sua biblioteca como `__all__` a lista. As suas pastas raiz ficam ao lado dela, em `__magic__/tv` e `__magic__/movies`. **Não** `__magic__/__all__`, **não** `__magic__` em si e **não** `/mnt/zurg_usenet`. Os dois clientes mostram um health check quando a pasta raiz *é* a pasta de saída do cliente de download, e o Radarr também mostra quando a pasta raiz *contém* essa pasta. Pastas irmãs não disparam nenhum dos dois, e uma importação manual apontada para o diretório de conclusão passa a ter uma release para olhar, e não a sua biblioteca inteira.
 
-Isto é o que acontece quando você erra. Os dois exemplos são reais, dos dois clientes. Foram capturados antes de o diretório de conclusão ser movido para `__magic__/__all__`, então os caminhos neles estão um nível acima dos seus. As duas regras que mostram são as mesmas:
+Isto é o que acontece quando se erra. Ambos são reais, vindos dos dois clientes. Foram tirados antes de o diretório de conclusão ser movido para `__magic__/__all__`, então os caminhos neles estão um nível acima do seu. As duas regras que mostram são as mesmas.
 
 ![Aviso de health check do Sonarr sobre uma pasta raiz no diretório de conclusão](../../assets/sonarr-radarr/30-sonarr-health-rootfolder-warning.webp)
 
@@ -198,7 +200,7 @@ Sonarr com o próprio diretório de conclusão adicionado como pasta raiz — el
 
 ![Aviso de health check do Radarr sobre uma pasta raiz acima do diretório de conclusão](../../assets/sonarr-radarr/31-radarr-health-rootfolder-warning.webp)
 
-Radarr com `/mnt/zurg_usenet` adicionado — ele avisa também pelo pai, o que o Sonarr não faz. Mova a pasta raiz para ao lado do diretório de conclusão e os dois avisos somem.
+Radarr com `/mnt/zurg_usenet` adicionado — ele avisa também pela pasta pai, o que o Sonarr não faz. Mova a pasta raiz para o lado do diretório de conclusão e os dois avisos somem.
 
 ## 5. Adicione o cliente no Sonarr {#5-add-the-client-in-sonarr}
 
@@ -531,21 +533,17 @@ Obrigado ao **.telmen** no Discord por perguntar como fazer isso com Usenet.
 
 ## Assistindo pelo lado do zurg {#watching-from-zurgs-side}
 
-A página `/magic/` do zurg lista todos os NZB que o endpoint já recebeu. O Sonarr e o Radarr removem os jobs que pegaram, e o registro fica guardado por uma semana depois disso, para que uma consulta que coincida com uma exclusão responda sempre da mesma forma duas vezes.
+O page `/magic/` do zurg lista cada NZB que o endpoint já recebeu. O Sonarr e o Radarr removem os jobs que pegaram, e o registro é mantido por uma semana depois disso, para que uma consulta que coincida com uma exclusão responda igual duas vezes. Um job **Failed** ou **Stuck** (na fila há mais de uma hora) que nenhum cliente vai remover, por exemplo depois que você para de usar o zurg como cliente de download, pode ser limpo aqui segurando o botão **Clear**. Limpar um deles apaga o NZB dele, a menos que uma importação ainda o use.
 
-Um job **Failed** ou **Stuck** (na fila há mais de uma hora) que nenhum cliente vai remover nunca, por exemplo depois que você para de usar o zurg como cliente de download, pode ser limpo aqui segurando o botão **Clear**. Ao limpar um job, o NZB dele é apagado, a menos que uma importação ainda o esteja usando.
+![Cabeçalho da página __magic__ mostrando placements e tombstones](../../assets/sonarr-radarr/41-zurg-magic-header.webp)
 
-![O cabeçalho da página __magic__ mostrando placements e tombstones](../../assets/sonarr-radarr/41-zurg-magic-header.webp)
+**Placements** são os arquivos que os clientes moveram; **tombstones** são as pastas de jobs que eles apagaram depois. Se um cliente copia em vez de mover, a página mostra uma tabela vermelha **Imports that were copies**. O zurg transforma essas cópias de volta em placements e as apaga, mas cada uma delas ainda foi um download completo, então corrija os volumes.
 
-**Placements** são os arquivos que os clientes moveram; **tombstones** são as pastas de job que eles apagaram depois.
+![Tabela de jobs do SABnzbd na página __magic__](../../assets/sonarr-radarr/42-zurg-magic-sabnzbd-jobs.webp)
 
-Se um cliente copia em vez de mover, a página mostra uma tabela vermelha **Imports that were copies**. O zurg transforma essas cópias de volta em placements e as apaga, mas cada uma ainda foi um download completo, então corrija os volumes.
+**State** é a história toda: **Queued** significa que o zurg ainda não terminou com o release, seja porque a biblioteca ainda não o listou, seja porque os tamanhos dos arquivos ainda não se estabilizaram, seja porque os artigos ainda não foram verificados; **Completed** significa que ele está pronto para importar; e **Release** traz o nome da pasta de onde o cliente importa.
 
-![A tabela de jobs do SABnzbd na página __magic__](../../assets/sonarr-radarr/42-zurg-magic-sabnzbd-jobs.webp)
-
-**State** é o que conta a história toda. **Queued** significa que o zurg ainda não terminou com o release, seja porque a biblioteca ainda não o listou, seja porque os tamanhos dos arquivos ainda não estabilizaram, seja porque os artigos ainda não foram verificados. **Completed** significa que está pronto para importar. **Release** mostra o nome da pasta de onde o cliente importa.
-
-A coluna **Release** é lida da biblioteca a cada consulta, não fica armazenada. Renomeie o release no painel do zurg, deixe um repair reconstruí-lo, ou deixe o zurg adicionar um sufixo porque dois releases têm o mesmo nome: o job acompanha a mudança.
+Essa coluna **Release** é lida da biblioteca a cada consulta, não armazenada. Renomeie o release no painel do zurg, deixe um repair reconstruí-lo ou deixe o zurg adicionar um sufixo porque dois releases têm o mesmo nome: o job acompanha a mudança.
 
 ## O que funciona e o que não funciona {#what-works-and-what-does-not}
 

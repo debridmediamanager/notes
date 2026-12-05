@@ -4,6 +4,8 @@ Eine lokale Bibliothek bezieht ihre Mitgliedschaft aus portablen `.zurgtorrent`-
 
 ## Eine Bibliothek exportieren {#export-a-library}
 
+Aus dem Arbeitsverzeichnis der exportierenden Instanz:
+
 +++ Linux und macOS
 ```sh
 ./zurg --config config.yml export-torrents data --provider realdebrid --output exported/realdebrid
@@ -14,11 +16,11 @@ Eine lokale Bibliothek bezieht ihre Mitgliedschaft aus portablen `.zurgtorrent`-
 ```
 +++
 
-`--provider` ist der konfigurierte **Name** des Kontos, auch ein eigener Name. Lass es weg, um alle unterstützten Debrid-Kopien zu exportieren. Die Eingabe kann auch eine einzelne Laufzeit-Cachedatei, ein altes `dump/`-Verzeichnis oder ein bestehender portabler Katalog sein. Für eine lokale Bibliothek exportierst du deren Quellverzeichnis (`torrents/<account>`), das seine optionalen Verweise auf andere Anbieter beibehält.
+`--provider` ist der konfigurierte Kontoname **Name**, auch ein benutzerdefinierter. Lass ihn weg, um alle unterstützten Debrid-Kopien zu exportieren. Die Eingabe kann auch eine einzelne Laufzeit-Cachedatei, ein älteres `dump/`-Verzeichnis oder ein vorhandener portabler Katalog sein. Für eine lokale Bibliothek exportierst du ihr Quellverzeichnis (`torrents/<account>`), das ihre optionalen Verweise auf andere Anbieter beibehält.
 
-Der Export läuft offline. Er prüft alle Eingaben und Zielkollisionen, bevor er etwas schreibt. Laufzeit-Einträge ohne ausgewählte Dateimetadaten meldet und überspringt er. Releases führt er anhand des Hashes zusammen und schreibt `<hash>.zurgtorrent`. Bereits vorhandene, identische Exporte kannst du gefahrlos wiederholen. Bei einer Massenmigration mit fehlerhaften alten Cache-Einträgen exportiert `--skip-invalid` die gültigen Einträge und meldet, wie viele ausgelassen wurden. Ohne diese Option bricht der erste ungültige Eintrag ab, bevor etwas geschrieben wird. `--replace` erlaubt das Ersetzen eines portablen Exports mit demselben Hash. Es erlaubt aber niemals das Überschreiben eines Laufzeit-Caches.
+Der Export läuft offline. Er prüft alle Eingaben und Zielkollisionen vor dem Schreiben, meldet und überspringt Laufzeiteinträge ohne ausgewählte Dateimetadaten, führt Releases anhand des Hashs zusammen und schreibt `<hash>.zurgtorrent`. Bereits vorhandene, identische Exporte kannst du gefahrlos wiederholen. Bei einer Massenmigration mit fehlerhaften älteren Cache-Einträgen exportiert `--skip-invalid` die gültigen Einträge und meldet, wie viele ausgelassen wurden. Ohne diese Option bricht der erste ungültige Eintrag ab, bevor etwas geschrieben wird. `--replace` erlaubt das Ersetzen eines portablen Exports mit demselben Hash; es erlaubt niemals das Überschreiben eines Laufzeit-Caches.
 
-Nur die exportierten Dateien sind zum Teilen gedacht. `data/*.zurgtorrent` bleibt private Laufzeitdaten. Eine `.zurgbackup`-Datei enthält außerdem Kontozugangsdaten und ist ein Instanz-Backup, keine teilbare Bibliothek.
+Nur die exportierten Dateien sind zum Teilen gedacht. `data/*.zurgtorrent` bleibt private Laufzeitdaten. Eine `.zurgbackup` enthält außerdem Kontozugangsdaten und ist ein Instanz-Backup, keine teilbare Bibliothek.
 
 ## Eine Bibliothek empfangen {#receive-a-library}
 
@@ -81,7 +83,7 @@ Lokale Accounts sind keine Ziele für Watchlists, Magnet-Uploads oder Torrent-Da
 
 ## Ein Online-Konto in eine lokale Bibliothek auslagern {#offload-an-online-account-into-a-local-library}
 
-AllDebrid erlaubt höchstens 1000 Magnets pro Konto, und auch Real-Debrid-Konten laufen irgendwann voll. Eine fertige Veröffentlichung braucht ihren Torrent nicht mehr auf dem Konto, um weiter abspielbar zu sein. Ein Real-Debrid-`/d/`-Link funktioniert weiter, nachdem der Torrent gelöscht wurde, und ein gesperrter AllDebrid-`/f/`-Link funktioniert weiter, nachdem das Magnet gelöscht wurde. Das Auslagern baut darauf auf. zurg schreibt eine fertige Veröffentlichung in eine lokale Bibliothek beim selben Dienst und löscht danach den Torrent vom Online-Konto, wodurch der Platz frei wird. Die Veröffentlichung behält ihren Ordner im Mount und wird über die gespeicherten Links abgespielt.
+AllDebrid nimmt pro Konto höchstens 1000 Magnets an, und auch Real-Debrid-Konten laufen irgendwann voll. Eine fertige Veröffentlichung braucht ihren Torrent nicht mehr auf dem Konto, um weiter abspielbar zu sein. Ein Real-Debrid-`/d/`-Link funktioniert weiter, nachdem der Torrent gelöscht wurde, und ein gesperrter AllDebrid-`/f/`-Link funktioniert weiter, nachdem der Magnet gelöscht wurde. Das Auslagern (Offloading) setzt darauf. zurg schreibt eine fertige Veröffentlichung in eine lokale Bibliothek beim selben Dienst und löscht dann den Torrent vom Online-Konto, wodurch dessen Platz frei wird. Die Veröffentlichung behält ihren Ordner im Mount und wird über die gespeicherten Links abgespielt.
 
 Richte zwei Einträge für dasselbe Konto ein, einen online und einen lokal:
 
@@ -101,26 +103,24 @@ providers:
       source: local            # manifests live in torrents/ad-local/
 ```
 
-Neue Veröffentlichungen kommen weiterhin auf `ad` an. Nach jeder vollständigen Auflistung dieses Kontos und alle fünf Minuten verschiebt zurg die Veröffentlichungen, die die Bedingungen erfüllen, eine nach der anderen.
+Neue Veröffentlichungen kommen weiterhin auf `ad` an. Nach jeder vollständigen Auflistung dieses Kontos und alle fünf Minuten verschiebt zurg die Veröffentlichungen, die dafür infrage kommen, eine nach der anderen. Eine Veröffentlichung qualifiziert sich, wenn:
 
-Eine Veröffentlichung erfüllt die Bedingungen, wenn:
-
-- Sie ist seit `offload_after_mins` auf dem Konto vollständig. Gezählt wird ab dem Moment, in dem dieser zurg-Prozess sie zum ersten Mal als vollständig gesehen hat. Ein Neustart startet die Wartezeit wieder von vorn.
-- Jede Datei hat einen funktionierenden Link auf diesem Konto, den ein anderes Konto einlösen könnte. Eine Veröffentlichung, bei der auch nur einer Datei so ein Link fehlt, bleibt online.
-- Sie ist gesund, wird nicht repariert, und keine Instanz davon wird noch heruntergeladen. Kein Reparaturdurchlauf und kein Download-Client hält ihren Torrent fest.
-- Kein qBittorrent-Job von Sonarr oder Radarr listet sie noch auf. Schalte Remove Completed Downloads in den *arr-Apps ein, damit ein Job nach dem Import entfernt wird. Sonst bleibt die Veröffentlichung online, bis du den Job entfernst.
+- Sie ist seit `offload_after_mins` vollständig auf dem Konto, gezählt ab dem Zeitpunkt, an dem dieser zurg-Prozess sie zum ersten Mal als vollständig gesehen hat. Ein Neustart startet die Wartezeit neu.
+- Jede Datei hat einen funktionierenden Link auf diesem Konto, den ein anderes Konto einlösen könnte. Eine Veröffentlichung, bei der auch nur eine Datei keinen solchen Link hat, bleibt online.
+- Sie ist gesund, wird nicht repariert, und keine Instanz davon wird noch heruntergeladen. Kein Reparaturdurchlauf und kein Download-Client hält ihren Torrent.
+- Kein qBittorrent-Job aus Sonarr oder Radarr listet sie noch. Aktiviere Remove Completed Downloads im *arr, damit ein Job nach dem Import entfernt wird. Andernfalls bleibt die Veröffentlichung online, bis du den Job entfernst.
 - Acquisition hat sie nicht in der letzten Stunde hinzugefügt.
-- Das Verschieben ändert kein Verzeichnis, in dem sie liegt, und behält ihren Ordnernamen. Ein Verzeichnis mit einem `provider:`-Filter, der das Online-Konto nennt, würde sie verlieren, deshalb bleibt eine solche Veröffentlichung online.
+- Das Verschieben ändert kein Verzeichnis, in dem sie liegt, und behält ihren Ordnernamen bei. Ein Verzeichnis mit einem `provider:`-Filter, der das Online-Konto nennt, würde sie verlieren, daher bleibt eine solche Veröffentlichung online.
 
-Die Reihenfolge ist festgelegt. Das Manifest `<hash>.zurgtorrent` wird zuerst in die lokale Bibliothek geschrieben, danach kommt die Veröffentlichung in die lokale Bibliothek, und erst dann wird der Torrent vom Online-Konto gelöscht. Lässt sich das Manifest nicht schreiben, wird nichts gelöscht. Schlägt das Löschen fehl, bleibt die Online-Kopie neben der lokalen, und beim nächsten Refresh zeigt sich, ob der Torrent noch da ist. Ein Manifest, das die lokale Bibliothek für die Veröffentlichung schon hat, wird an Ort und Stelle aktualisiert statt doppelt geschrieben. Die Links des Online-Kontos darin werden aktualisiert, Namen und Änderungen folgen der Veröffentlichung, so wie der Mount sie zeigt, und die Links des anderen Dienstes bleiben erhalten.
+Die Reihenfolge ist festgelegt. Das Manifest `<hash>.zurgtorrent` wird zuerst in die lokale Bibliothek geschrieben, die Veröffentlichung kommt danach in die lokale Bibliothek, und erst dann wird der Torrent vom Online-Konto gelöscht. Kann das Manifest nicht geschrieben werden, wird nichts gelöscht. Schlägt das Löschen fehl, bleibt die Online-Kopie neben der lokalen, und der nächste Refresh zeigt, ob der Torrent noch da ist. Ein Manifest, das die lokale Bibliothek für die Veröffentlichung bereits hat, wird direkt aktualisiert statt doppelt geschrieben. Die Links des Online-Kontos darin werden aktualisiert, seine Namen und Bearbeitungen folgen der Veröffentlichung, so wie der Mount sie zeigt, und die Links des anderen Dienstes bleiben erhalten.
 
-Die Veröffentlichung verlässt `__ad__` und erscheint unter `__ad-local__`. Jedes andere Verzeichnis, `__all__` und deine eigenen eingeschlossen, listet sie weiterhin unter demselben Namen. Es wird kein Medienserver-Scan gestartet, weil sich nichts geändert hat, was ein Medienserver indexiert. Richte Plex und andere Medienserver auf diese Verzeichnisse statt auf ein kontospezifisches.
+Die Veröffentlichung verlässt `__ad__` und erscheint unter `__ad-local__`. Jedes andere Verzeichnis, `__all__` und dein eigenes eingeschlossen, zeigt sie weiterhin unter demselben Namen. Es wird kein Medienserver-Scan gestartet, da sich nichts verändert hat, was ein Medienserver indexiert. Richte Plex und andere Medienserver auf diese Verzeichnisse statt auf ein Verzeichnis pro Konto.
 
-Wenn beide Einträge auf demselben Token liegen, kann die lokale Wiedergabe eine Veröffentlichung wieder demselben Konto hinzufügen (siehe unten), und dieser Torrent taucht dann in der Online-Auflistung auf. zurg lagert nie eine Veröffentlichung aus, deren Online-Torrent so eine Hinzufügung ist, und auch nicht, während die lokale Wiedergabe gerade eine hinzufügt, weil das Löschen die Wiedergabe zerstören würde, die sie gerade erst bekommen hat.
+Mit beiden Einträgen auf einem Token kann lokale Wiedergabe eine Veröffentlichung wieder demselben Konto hinzufügen (siehe unten), und dieser Torrent taucht dann in der Online-Auflistung auf. zurg lagert nie eine Veröffentlichung aus, deren Online-Torrent so ein Anhang ist, und auch nicht, während die lokale Wiedergabe gerade einen hinzufügt, da das Löschen die Wiedergabe unterbrechen würde, die ihn gerade erhalten hat.
 
-Nur Real-Debrid und AllDebrid können auslagern. TorBox, Premiumize, Offcloud und Debrid-Link haben keinen Link, der den Torrent überlebt. Deshalb fügt ihre lokale Wiedergabe den Torrent wieder hinzu, und ein Auslagern würde keinen Platz freigeben. zurg lehnt `offload_to` bei diesen Konten ab.
+Nur Real-Debrid und AllDebrid können auslagern. TorBox, Premiumize, Offcloud und Debrid-Link haben keinen Link, der den Torrent überlebt. Deren lokale Wiedergabe fügt den Torrent daher wieder hinzu, und ein Auslagern würde nichts freigeben. zurg lehnt `offload_to` bei diesen Konten ab.
 
-Im Dashboard kannst du auch einzelne Veröffentlichungen verschieben. Auf der Seite einer Veröffentlichung zeigt die Tabelle Accounts neben jeder Real-Debrid- oder AllDebrid-Kopie den Button Move to local library, wenn eine lokale Bibliothek desselben Typs existiert, auch ohne `offload_to`. Kann die Veröffentlichung noch nicht verschoben werden, ist der Button deaktiviert und sagt, warum. Die Kontoeinstellungen auf der Konfigurationsseite bieten dieselbe Auswahl und zeigen, wie viele Veröffentlichungen seit dem Start von zurg verschoben wurden, sowie den letzten Fehler.
+Das Dashboard kann auch eine einzelne Veröffentlichung verschieben. Auf der Seite einer Veröffentlichung zeigt die Tabelle Accounts neben jeder Real-Debrid- oder AllDebrid-Kopie die Schaltfläche Move to local library, wenn eine lokale Bibliothek desselben Typs existiert, auch ohne `offload_to`. Kann die Veröffentlichung noch nicht verschoben werden, ist die Schaltfläche deaktiviert und sagt, warum. Die Kontoeinstellungen auf der Konfigurationsseite bieten dieselbe Option und zeigen, wie viele Veröffentlichungen seit dem Start von zurg verschoben wurden, sowie den letzten Fehler.
 
 ## Was in der Datei steckt {#what-travels-in-the-file}
 

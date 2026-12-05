@@ -11,23 +11,21 @@ Una lista contiene nombres de releases, sus hashes y sus tamaños. No incluye ar
 
 ## Añadir una lista a tu biblioteca {#add-a-list-to-your-library}
 
-1. Abre la lista. Si dice **Login to RD/AD/TB/PM/OC/DL to download**, primero inicia sesión en [DMM](https://debridmediamanager.com) en el mismo navegador (consulta [cómo iniciar sesión](index.md#sign-in)) y luego vuelve a abrir la lista.
-2. DMM comprueba qué releases ya tiene tu servicio. Solo muestra esos y deja fuera lo que ya está en tu biblioteca. La caja verde **hidden** cuenta lo que dejó fuera.
-3. Filtra si quieres:
+1. Abre la lista. Si dice **Login to RD/AD/TB/PM/OC/DL to download**, primero inicia sesión en [DMM](https://debridmediamanager.com) en el mismo navegador (mira [cómo iniciar sesión](index.md#sign-in)) y luego vuelve a abrir la lista.
+2. DMM revisa qué releases ya tiene tu servicio. Solo muestra esos y deja fuera lo que ya está en tu biblioteca. La caja verde **hidden** cuenta lo que dejó fuera.
+3. Filtra la lista si quieres:
    - **Movies** y **TV Shows** muestran un tipo. Los números cuentan títulos, no archivos.
    - **One per title** mantiene el mejor release de cada título.
-   - El chip verde **other files** junto a un título muestra todos sus releases.
+   - La etiqueta verde **other files** junto a un título muestra todos sus releases.
    - **quick search on filename, hash, or id; supports regex** busca en la lista.
 4. Pulsa el botón de una fila (**RD**, **TB**, **AD**, **PM**, **OC** o **DL**) para añadir ese release.
-5. O pulsa **RD Download** (**TB Download**, **PM Download** y así sucesivamente) para añadir todos los releases mostrados. El número que aparece es la cantidad. DMM te pregunta antes, por ejemplo **Add 11 releases to Premiumize?**: pulsa **Add 11** para empezar.
+5. O pulsa **RD Download** (**TB Download**, **PM Download** y así sucesivamente) para añadir todos los releases mostrados. El número que aparece es la cantidad. DMM pregunta antes, por ejemplo **Add 11 releases to Premiumize?**: pulsa **Add 11** para empezar.
 
-![Una lista compartida de hashes de películas abiertas en DMM, con sesión iniciada en Premiumize](../assets/dmm-hashlists/01-hash-list.webp)
+![A shared hash list of open movies in DMM, signed in with Premiumize](../assets/dmm-hashlists/01-hash-list.webp)
 
 **Show All** también muestra los releases que tu servicio no tiene, y **Show Instant** vuelve a mostrar solo los que están en caché.
 
-**RD Download** solo añade releases que Real-Debrid ya tiene, uno por minuto, porque Real-Debrid pausa las cuentas que añaden más rápido. Sesenta releases tardan unas dos horas... 
-
-Corrección: sesenta releases tardan unas dos horas no, tardan unos sesenta minutos. Las adiciones se ejecutan en la página, así que mantén la pestaña abierta hasta que diga **Started 60 downloads.** TorBox y AllDebrid omiten lo que no tienen en caché.
+**RD Download** solo añade releases que Real-Debrid ya tiene, uno por minuto, porque Real-Debrid pausa las cuentas que añaden demasiado rápido. Sesenta releases tardan unas dos horas. Las adiciones se ejecutan en la página, así que mantén la pestaña abierta hasta que diga **Started 60 downloads.**
 
 ## Comparte tu propia biblioteca {#share-your-own-library}
 

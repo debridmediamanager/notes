@@ -28,21 +28,20 @@ zurg prend en charge deux méthodes de vérification : HEAD (par défaut, rapide
 
 # Partage des liens en cache entre comptes (mesuré le 2026-08-19) {#cached-link-sharing-across-accounts-measured-2026-08-19}
 
-RD renvoie des ID de lien en deux longueurs : 13 caractères (~70 %) et 16 caractères (~30 %). Les 3 caractères en plus changent QUI peut débloquer le lien :
-- Tronqué aux 13 premiers caractères, un lien /d/ se débloque avec N'IMPORTE QUEL compte premium, pas seulement celui qui l'a généré. La bibliothèque de torrents de l'appelant n'est pas touchée ; le seul effet de bord est une entrée dans l'historique des téléchargements de l'appelant.
-- Envoyé avec son ID complet de 16 caractères, le même lien ne se débloque QUE depuis le compte qui l'a généré. Tous les autres comptes reçoivent "unavailable_file", même quand le torrent d'origine est toujours actif, même si l'appelant a le même infohash dans sa propre bibliothèque, et quelle que soit la valeur du paramètre ip.
+RD renvoie des identifiants de liens en deux longueurs, 13 caractères (~70%) et 16 caractères (~30%), et les 3 caractères en plus changent QUI peut débloquer le lien :
+- Tronqué aux 13 premiers caractères, un lien /d/ se débloque depuis N'IMPORTE QUEL compte premium, pas seulement celui qui l'a généré. La bibliothèque de torrents de l'appelant n'est pas touchée ; le seul effet de bord est une entrée dans l'historique des téléchargements de l'appelant.
+- Envoyé avec son identifiant complet de 16 caractères, le même lien ne se débloque QUE depuis le compte qui l'a généré. Tous les autres comptes reçoivent "unavailable_file", même pendant que le torrent d'origine est encore actif, même si l'appelant possède le même infohash dans sa propre bibliothèque, et quel que soit le paramètre ip.
+- Donc, tronquez toujours à 13 caractères avant de débloquer un lien stocké. Tester avec des identifiants non tronqués « prouve » faussement que le partage de liens est impossible.
 
-Donc tronque toujours à 13 caractères avant de débloquer un lien enregistré. Tester avec des ID non tronqués « prouve » faussement que le partage de liens est impossible.
+Les liens mis en cache survivent à la suppression du torrent par le compte qui les a générés, mais ils meurent avec le temps. Échantillonnés à grande échelle : tous les liens générés il y a 1 à 2 mois se débloquaient encore entre comptes ; tous les liens de plus de ~3 mois ont renvoyé "hoster_unavailable". Par ailleurs, RD peut retirer le contenu lui-même de son cache (un hash prouvé en cache un mois peut être en téléchargement avec 0 seeders le mois suivant) ; le lien renvoie alors "unavailable_file" pour tout le monde, y compris le compte qui l'a généré.
 
-Les liens mis en cache survivent à la suppression du torrent par le compte qui les a générés, mais ils meurent avec le temps. Relevé à grande échelle : les liens créés il y a 1 à 2 mois se débloquaient tous encore entre comptes ; les liens plus vieux que ~3 mois renvoyaient tous "hoster_unavailable". À part ça, RD peut retirer le contenu lui-même de son cache (un hash prouvé en cache un mois peut être en downloading-from-0-seeders le mois suivant). Le lien renvoie alors "unavailable_file" pour tout le monde, y compris pour le compte qui l'a généré.
+Interpréter une erreur de déblocage sur un lien mis en cache stocké :
+- Lien de 13 caractères + hoster_unavailable -> le lien a expiré ; réajouter le torrent avec la même sélection génère de nouveaux liens (voir la réparation plus bas)
+- Lien de 13 caractères + unavailable_file -> RD a entièrement retiré le contenu ; de nouveaux liens nécessitent un vrai re-téléchargement depuis les seeders
+- Lien de 16 caractères + unavailable_file -> ne dit rien sur la disponibilité : vous n'êtes tout simplement pas le compte qui l'a généré ; tronquez et réessayez
 
-Décoder une erreur de déblocage sur un lien mis en cache enregistré :
-- Lien de 13 caractères + hoster_unavailable -> le lien a expiré ; re-ajouter le torrent avec la même sélection génère de nouveaux liens (voir la réparation plus bas)
-- Lien de 13 caractères + unavailable_file -> RD a complètement retiré le contenu ; de nouveaux liens exigent un vrai re-téléchargement depuis les seeders
-- Lien de 16 caractères + unavailable_file -> ne dit rien sur la disponibilité : tu n'es simplement pas le compte qui a généré le lien ; tronque-le et réessaie
-
-Les liens débloqués (les URL d'hôte *.download) sont liés à une IP par un suivi côté serveur, pas par un refus :
-le CDN sert volontiers une IP étrangère avec un 206, mais Real-Debrid enregistre les IP de téléchargement, et l'utilisation multi-IP des liens d'un même compte vaut un avertissement de partage de compte. Passe l'IP du téléchargeur à unrestrict/link (le paramètre ip) pour que le lien soit généré pour l'IP qui va récupérer les octets.
+Les liens débloqués (les URL d'hôte *.download) sont liés à une IP par un suivi côté serveur, et non par un refus :
+le CDN sert volontiers une IP étrangère avec un 206, mais Real-Debrid enregistre les IP de téléchargement et l'utilisation multi-IP des liens d'un même compte déclenche un avertissement de partage de compte. Passez l'IP du téléchargeur au paramètre ip de unrestrict/link afin que le lien soit généré pour l'IP qui va récupérer les octets.
 
 # Réparation des liens en cache cassés {#repairing-broken-cached-links}
 

@@ -168,7 +168,7 @@ $ curl -s "http://$ZURG/api?mode=queue&output=json"
 
 ## 4. ルートフォルダを作る {#4-make-the-root-folders}
 
-追加する前に先にフォルダーを作成してください。\*arr の Add Root Folder ダイアログは実際のファイルシステムを参照するため、存在しないフォルダーは候補に出てきません。
+先にフォルダを作ってから追加してください。\*arr の Add Root Folder ダイアログはライブのファイルシステムを参照するので、存在しないフォルダは候補に出てこないからです。
 
 +++ Linux と macOS
 
@@ -186,25 +186,23 @@ $ ls -d /mnt/zurg_usenet/__magic__/tv /mnt/zurg_usenet/__magic__/movies
 PS> New-Item -ItemType Directory -Force Z:\__magic__\tv, Z:\__magic__\movies
 ```
 
-または Explorer で 2 つのフォルダーを作成してください。
+または、エクスプローラーで2つのフォルダを作ってください。
 
 +++
 
-`/mnt/zurg_usenet` の部分は、ご自身の `mount_path` に置き換えてください。未設定の場合、Linux では `/mnt/zurg`、macOS では `/Volumes/Zurg`、Windows では `Z:` になります。フォルダー名は自由に決められます。`tv` と `movies` はカテゴリに合わせただけです。
+`/mnt/zurg_usenet` の部分は、ご自身の `mount_path` に置き換えてください。未設定の場合は、Linux では `/mnt/zurg`、macOS では `/Volumes/Zurg`、Windows では `Z:` になります。フォルダ名は自由に決めてOKです。`tv` と `movies` はカテゴリに合わせただけです。
 
-**ルートフォルダーは、完了ディレクトリの隣に置きます。その中や上には置きません。**
+**ルートフォルダは完了ディレクトリの隣に置いてください。中でも上でもありません。** zurg はクライアントに `__magic__/__all__` を渡します。これは `__all__` が一覧にするライブラリです。ルートフォルダはその隣、`__magic__/tv` と `__magic__/movies` に置きます。**`__magic__/__all__` ではなく、`__magic__` 自体でもなく、`/mnt/zurg_usenet` でもありません。** 両方のクライアントは、ルートフォルダがダウンロードクライアントの出力フォルダ*そのもの*だと、ヘルスチェックの警告を出します。Radarr はさらに、ルートフォルダが出力フォルダを*含んでいる*場合も警告します。兄弟フォルダならどちらにも引っかからず、完了ディレクトリを指定して手動インポートしたときも、見るのは1つのリリースだけで済みます（ライブラリ全体ではなく）。
 
-zurg はクライアントに `__magic__/__all__` を渡します。これは `__all__` が一覧にしているライブラリそのものです。ルートフォルダーは、その隣の `__magic__/tv` と `__magic__/movies` に置きます。**`__magic__/__all__` は不可**、**`__magic__` 自体も不可**、**`/mnt/zurg_usenet` も不可**です。ルートフォルダーがダウンロードクライアントの出力フォルダー *そのもの* の場合、両方のクライアントがヘルスチェックの警告を出します。また Radarr は、ルートフォルダーが出力フォルダーを *含んでいる* 場合にも警告を出します。兄弟のフォルダーであればどちらにも該当せず、完了ディレクトリを指定した手動インポートでは、ライブラリ全体ではなく1つのリリースだけを確認すれば済みます。
+これが間違えたときの見え方です。どちらも実際の2つのクライアントからのものです。完了ディレクトリが `__magic__/__all__` に移される前に撮ったので、画面のパスはあなたのものより1階層上になっています。示している2つのルールは同じものです。
 
-間違えるとこうなります。どちらも実際のスクリーンショットで、2 つのクライアントから取得したものです。撮影したのは、完了ディレクトリが `__magic__/__all__` に移動する前なので、画像内のパスはご自身のものより 1 階層上になっています。示されている 2 つのルールは同じものです。
+![Sonarr のヘルスチェック警告：完了ディレクトリにあるルートフォルダについて](../../assets/sonarr-radarr/30-sonarr-health-rootfolder-warning.webp)
 
-![完了ディレクトリに対するルートフォルダーの警告が表示された Sonarr のヘルスチェック](../../assets/sonarr-radarr/30-sonarr-health-rootfolder-warning.webp)
+完了ディレクトリそのものをルートフォルダとして追加した Sonarr。ルートフォルダが出力フォルダ*そのもの*なので警告が出ています。
 
-完了ディレクトリそのものをルートフォルダーとして追加した Sonarr。ルートフォルダーが出力フォルダー *そのもの* なので警告が出ています。
+![Radarr のヘルスチェック警告：完了ディレクトリより上にあるルートフォルダについて](../../assets/sonarr-radarr/31-radarr-health-rootfolder-warning.webp)
 
-![完了ディレクトリの親フォルダーに対するルートフォルダーの警告が表示された Radarr のヘルスチェック](../../assets/sonarr-radarr/31-radarr-health-rootfolder-warning.webp)
-
-`/mnt/zurg_usenet` を追加した Radarr。親フォルダーに対しても警告が出ます（Sonarr では出ません）。ルートフォルダーを完了ディレクトリの隣に移せば、両方の警告が消えます。
+`/mnt/zurg_usenet` をルートフォルダとして追加した Radarr。親フォルダについても警告が出ます。Sonarr はこれを警告しません。ルートフォルダを完了ディレクトリの隣に移せば、両方の警告が消えます。
 
 ## 5. Sonarr にクライアントを追加する {#5-add-the-client-in-sonarr}
 
@@ -396,19 +394,17 @@ zurg{PGSq4}:    1.0P     0  1.0P   0% /mnt/zurg_usenet
 
 ### Grab it
 
-Ausgabe ist Japanese, so:
-
-映画（またはエピソード）を開き、**Interactive Search** をクリックして、リリースを1つ選んでください。
+映画（またはエピソード）を開き、**Interactive Search** をクリックして、リリースを1つ選びます。
 
 ![Radarr's interactive search results](../../assets/sonarr-radarr/60-radarr-interactive-search.webp)
 
-**Source** 列には `nzb` と表示されます。これは zurg が扱えるプロトコルです。
+**Source** 列に `nzb` と表示されていれば、それが zurg で使えるプロトコルです。
 
-行の末尾にある丸い矢印のボタンをクリックして、そのリリースを取得します。リリースがきれいに一致しない場合は、クライアントが先にマッピングの確認を求めてきます。
+行の末尾にある丸い矢印のボタンをクリックすると、取得されます。リリースがきれいに一致しない場合は、クライアントが先にマッピングの確認を求めてきます。
 
 ![Radarr's Override and Grab dialog](../../assets/sonarr-radarr/60b-radarr-override-and-grab.webp)
 
-**Override and Grab** は、クライアントがそのリリースの内容を確認してほしいときに表示されます。マッピングを確認して **Grab Release** をクリックしてください。通常の自動取得では、このダイアログは表示されません。
+**Override and Grab** は、クライアントがリリースの内容を確認してほしいときに表示されます。マッピングを確認して **Grab Release** をクリックしてください。通常の自動取得では、このダイアログは表示されません。
 
 ### キューに入ります {#it-lands-in-the-queue}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -656,11 +656,10 @@
 <p>Die Reihenfolge der Präferenz im Profil wird stattdessen durch Upgrades umgesetzt. Wenn das Profil Upgrades erlaubt und die abgelegte Datei unter dem Cutoff liegt, sucht zurg nach einem besseren Release, sobald der Film eines hat. Nur ein strikt besseres Release ersetzt die Datei. Eine niedrigere Qualität wird nie übernommen.</p>
 <p>Ein Film mit einem Datum in der Zukunft wartet, bis Radarr ihn als verfügbar meldet. Eine Suche, die den falschen Film liefert, wird abgelehnt, weil Radarr den Titel keinem Film in deiner Bibliothek zuordnen kann.</p>
 <h3 id="series-1">Serien</h3>
-<p>Eine Staffel ist eine zusammenhängende Einheit. Wenn jede Folge einer Staffel fehlt und die Staffel schon komplett ausgestrahlt ist, probiert zurg zuerst ein Staffel-Pack aus. Ansonsten holt es die fehlenden Folgen einzeln.</p>
-<p>Eine Staffel, die schon einige Dateien hat, bekommt nie ein Pack. Sonst würden diese Folgen ein zweites Mal im Ordner landen.</p>
-<p>Ein Release muss zu dieser Serie und dieser Staffel passen. Ein Pack muss die ganze Staffel enthalten. Ein Episoden-Release darf nur genau diese eine Folge enthalten. Das Größenlimit bezieht sich auf die Laufzeit der Folgen, die im Release enthalten sind.</p>
-<p>Wenn für eine Folge einer Staffel noch nichts da ist, das zurg nehmen kann, werden die übrigen Folgen trotzdem eingeordnet, und Sonarr erfährt sofort davon. Die fehlende Folge wird später nach dem üblichen Wiederholungsplan erneut gesucht.</p>
-<p>Eine Episodendatei unterhalb des Cutoffs ist ein Upgrade, wenn das Profil Upgrades erlaubt. Unterhalb des Cutoffs heißt unterhalb der Cutoff-Qualität oder unterhalb des Cutoff-Custom-Format-Scores. zurg zählt beides so, wie es Sonarrs Upgrade-Regel tut. Sonarrs eigene Liste <strong>Cutoff Unmet</strong> zeigt nur das Erste an. Ein Upgrade ersetzt nur die eigene Folge, und der Rest des Staffelordners bleibt, wo er ist.</p>
+<p>Eine Staffel ist ein zusammenhängendes Stück Arbeit. Wenn jede Episode einer Staffel fehlt und die Staffel schon komplett ausgestrahlt ist, probiert zurg zuerst ein Staffel-Pack. Ansonsten holt es die fehlenden Episoden einzeln. Eine Staffel, die schon ein paar Dateien hat, bekommt nie ein Pack. Sonst würde der Ordner die Episoden doppelt enthalten.</p>
+<p>Ein Release muss zur richtigen Serie und zur richtigen Staffel passen. Ein Pack muss die ganze Staffel umfassen. Ein Episoden-Release darf nur diese eine Episode enthalten. Das Größenlimit bezieht sich auf die Laufzeit der Episoden, die das Release enthält.</p>
+<p>Wenn für eine Episode einer Staffel noch nichts passt, das zurg holen kann, die restlichen Episoden aber schon verfügbar sind, werden diese trotzdem sofort abgelegt und Sonarr wird direkt informiert. Die fehlende Episode sucht zurg später nach dem üblichen Wiederholungsplan erneut.</p>
+<p>Eine Episodendatei unterhalb des Cutoffs ist ein Upgrade, wenn das Profil Upgrades erlaubt. Unterhalb des Cutoffs heißt: unter der Cutoff-Qualität oder unter dem Cutoff-Score für Custom Formats. zurg zählt beides so, wie es Sonarrs Upgrade-Regel tut. Sonarrs eigene Liste <strong>Cutoff Unmet</strong> zeigt nur den ersten Fall. Ein Upgrade ersetzt nur seine eigene Episode, der Rest des Staffelordners bleibt unverändert.</p>
 <h2 id="things-to-know">Wichtige Hinweise</h2>
 <ul>
 <li><strong>Jede Änderung am <code translate="no" v-pre>acquisition</code>-Block in <code translate="no" v-pre>config.yml</code> braucht einen Neustart.</strong> zurg liest die Datei nur beim Start.</li>

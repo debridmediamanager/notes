@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -611,6 +611,7 @@ $ curl -s &quot;http://$ZURG/api?mode=queue&amp;output=json&quot;
 </retype-table>
 <p>Se <code translate="no" v-pre>/api</code> retornar um <strong>404</strong> simples, <code translate="no" v-pre>sabnzbd.enabled</code> ainda está como false ou o zurg não foi reiniciado depois que você mudou essa configuração.</p>
 <h2 id="4-make-the-root-folders">4. Crie as pastas raiz</h2>
+<p>Crie-as antes de adicioná-las, porque o diálogo Add Root Folder dos *arr navega pelo sistema de arquivos ao vivo e não vai oferecer uma pasta que não existe.</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-e-macos-1">
 <template #title>Linux e macOS</template>
@@ -630,9 +631,9 @@ $ ls -d /mnt/zurg_usenet/__magic__/tv /mnt/zurg_usenet/__magic__/movies
 <p>Ou crie as duas pastas no Explorer.</p>
 </doc-tab>
 </doc-tabs>
-<p>Substitua <code translate="no" v-pre>/mnt/zurg_usenet</code> pelo seu próprio <code translate="no" v-pre>mount_path</code>. Se não definir, o padrão é <code translate="no" v-pre>/mnt/zurg</code> no Linux, <code translate="no" v-pre>/Volumes/Zurg</code> no macOS e <code translate="no" v-pre>Z:</code> no Windows. Os nomes das pastas são você quem escolhe; <code translate="no" v-pre>tv</code> e <code translate="no" v-pre>movies</code> só combinam com as categorias.</p>
-<p><strong>A pasta raiz fica ao lado do diretório de conclusão, nem nele nem acima dele.</strong> O zurg entrega aos clientes <code translate="no" v-pre>__magic__/__all__</code>, que é a sua biblioteca como <code translate="no" v-pre>__all__</code> a lista. Suas pastas raiz ficam ao lado dela, em <code translate="no" v-pre>__magic__/tv</code> e <code translate="no" v-pre>__magic__/movies</code>. <strong>Não</strong> <code translate="no" v-pre>__magic__/__all__</code>, <strong>não</strong> <code translate="no" v-pre>__magic__</code> em si e <strong>não</strong> <code translate="no" v-pre>/mnt/zurg_usenet</code>. Os dois clientes disparam um health check quando uma pasta raiz <em>é</em> a pasta de saída do cliente de download, e o Radarr também dispara quando uma pasta raiz <em>contém</em> ela. Pastas irmãs não causam nenhum dos dois, e uma importação manual apontada para o diretório de conclusão aí tem um único release para analisar, e não sua biblioteca inteira.</p>
-<p>Isto é o que acontece quando você erra. Os dois exemplos são reais, dos dois clientes. Foram capturados antes de o diretório de conclusão ser movido para <code translate="no" v-pre>__magic__/__all__</code>, então os caminhos neles estão um nível acima dos seus. As duas regras que mostram são as mesmas:</p>
+<p>Substitua o seu <code translate="no" v-pre>mount_path</code> por <code translate="no" v-pre>/mnt/zurg_usenet</code>. Se não estiver definido, ele é <code translate="no" v-pre>/mnt/zurg</code> no Linux, <code translate="no" v-pre>/Volumes/Zurg</code> no macOS e <code translate="no" v-pre>Z:</code> no Windows. Os nomes das pastas são você que escolhe; <code translate="no" v-pre>tv</code> e <code translate="no" v-pre>movies</code> só combinam com as categorias.</p>
+<p><strong>A pasta raiz fica ao lado do diretório de conclusão, nem nele nem acima dele.</strong> O zurg entrega aos clientes <code translate="no" v-pre>__magic__/__all__</code>, que é a sua biblioteca como <code translate="no" v-pre>__all__</code> a lista. As suas pastas raiz ficam ao lado dela, em <code translate="no" v-pre>__magic__/tv</code> e <code translate="no" v-pre>__magic__/movies</code>. <strong>Não</strong> <code translate="no" v-pre>__magic__/__all__</code>, <strong>não</strong> <code translate="no" v-pre>__magic__</code> em si e <strong>não</strong> <code translate="no" v-pre>/mnt/zurg_usenet</code>. Os dois clientes mostram um health check quando a pasta raiz <em>é</em> a pasta de saída do cliente de download, e o Radarr também mostra quando a pasta raiz <em>contém</em> essa pasta. Pastas irmãs não disparam nenhum dos dois, e uma importação manual apontada para o diretório de conclusão passa a ter uma release para olhar, e não a sua biblioteca inteira.</p>
+<p>Isto é o que acontece quando se erra. Ambos são reais, vindos dos dois clientes. Foram tirados antes de o diretório de conclusão ser movido para <code translate="no" v-pre>__magic__/__all__</code>, então os caminhos neles estão um nível acima do seu. As duas regras que mostram são as mesmas.</p>
 <figure class="content-center">
     <img src="../../../assets/sonarr-radarr/30-sonarr-health-rootfolder-warning.webp" alt="Aviso de health check do Sonarr sobre uma pasta raiz no diretório de conclusão" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
     <figcaption class="caption">Aviso de health check do Sonarr sobre uma pasta raiz no diretório de conclusão</figcaption>
@@ -642,7 +643,7 @@ $ ls -d /mnt/zurg_usenet/__magic__/tv /mnt/zurg_usenet/__magic__/movies
     <img src="../../../assets/sonarr-radarr/31-radarr-health-rootfolder-warning.webp" alt="Aviso de health check do Radarr sobre uma pasta raiz acima do diretório de conclusão" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
     <figcaption class="caption">Aviso de health check do Radarr sobre uma pasta raiz acima do diretório de conclusão</figcaption>
 </figure>
-<p>Radarr com <code translate="no" v-pre>/mnt/zurg_usenet</code> adicionado — ele avisa também pelo pai, o que o Sonarr não faz. Mova a pasta raiz para ao lado do diretório de conclusão e os dois avisos somem.</p>
+<p>Radarr com <code translate="no" v-pre>/mnt/zurg_usenet</code> adicionado — ele avisa também pela pasta pai, o que o Sonarr não faz. Mova a pasta raiz para o lado do diretório de conclusão e os dois avisos somem.</p>
 <h2 id="5-add-the-client-in-sonarr">5. Adicione o cliente no Sonarr</h2>
 <p>Uma instalação nova do Sonarr bloqueia tudo atrás de uma tela de primeira execução. Escolha <strong>Forms (Login Page)</strong>, defina um nome de usuário e uma senha e clique em <strong>Save</strong>.</p>
 <figure class="content-center">
@@ -1017,20 +1018,18 @@ curl.exe -s -G &quot;http://$ZURG/api&quot; `
 <p>Medido em 2026-10-10 com o Radarr 6.3, usando <code translate="no" v-pre>addfile</code> e <code translate="no" v-pre>addurl</code>, inclusive com um perfil que exige um formato personalizado criado a partir de um nome de lançamento. Toda importação foi um rename para <code translate="no" v-pre>__magic__/movies</code> e nada foi copiado. O Sonarr não foi testado.</p>
 <p>Obrigado ao <strong>.telmen</strong> no Discord por perguntar como fazer isso com Usenet.</p>
 <h2 id="watching-from-zurgs-side">Assistindo pelo lado do zurg</h2>
-<p>A página <code translate="no" v-pre>/magic/</code> do zurg lista todos os NZB que o endpoint já recebeu. O Sonarr e o Radarr removem os jobs que pegaram, e o registro fica guardado por uma semana depois disso, para que uma consulta que coincida com uma exclusão responda sempre da mesma forma duas vezes.</p>
-<p>Um job <strong>Failed</strong> ou <strong>Stuck</strong> (na fila há mais de uma hora) que nenhum cliente vai remover nunca, por exemplo depois que você para de usar o zurg como cliente de download, pode ser limpo aqui segurando o botão <strong>Clear</strong>. Ao limpar um job, o NZB dele é apagado, a menos que uma importação ainda o esteja usando.</p>
+<p>O page <code translate="no" v-pre>/magic/</code> do zurg lista cada NZB que o endpoint já recebeu. O Sonarr e o Radarr removem os jobs que pegaram, e o registro é mantido por uma semana depois disso, para que uma consulta que coincida com uma exclusão responda igual duas vezes. Um job <strong>Failed</strong> ou <strong>Stuck</strong> (na fila há mais de uma hora) que nenhum cliente vai remover, por exemplo depois que você para de usar o zurg como cliente de download, pode ser limpo aqui segurando o botão <strong>Clear</strong>. Limpar um deles apaga o NZB dele, a menos que uma importação ainda o use.</p>
 <figure class="content-center">
-    <img src="../../../assets/sonarr-radarr/41-zurg-magic-header.webp" alt="O cabeçalho da página magic mostrando placements e tombstones" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">O cabeçalho da página magic mostrando placements e tombstones</figcaption>
+    <img src="../../../assets/sonarr-radarr/41-zurg-magic-header.webp" alt="Cabeçalho da página magic mostrando placements e tombstones" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">Cabeçalho da página magic mostrando placements e tombstones</figcaption>
 </figure>
-<p><strong>Placements</strong> são os arquivos que os clientes moveram; <strong>tombstones</strong> são as pastas de job que eles apagaram depois.</p>
-<p>Se um cliente copia em vez de mover, a página mostra uma tabela vermelha <strong>Imports that were copies</strong>. O zurg transforma essas cópias de volta em placements e as apaga, mas cada uma ainda foi um download completo, então corrija os volumes.</p>
+<p><strong>Placements</strong> são os arquivos que os clientes moveram; <strong>tombstones</strong> são as pastas de jobs que eles apagaram depois. Se um cliente copia em vez de mover, a página mostra uma tabela vermelha <strong>Imports that were copies</strong>. O zurg transforma essas cópias de volta em placements e as apaga, mas cada uma delas ainda foi um download completo, então corrija os volumes.</p>
 <figure class="content-center">
-    <img src="../../../assets/sonarr-radarr/42-zurg-magic-sabnzbd-jobs.webp" alt="A tabela de jobs do SABnzbd na página magic" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">A tabela de jobs do SABnzbd na página magic</figcaption>
+    <img src="../../../assets/sonarr-radarr/42-zurg-magic-sabnzbd-jobs.webp" alt="Tabela de jobs do SABnzbd na página magic" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">Tabela de jobs do SABnzbd na página magic</figcaption>
 </figure>
-<p><strong>State</strong> é o que conta a história toda. <strong>Queued</strong> significa que o zurg ainda não terminou com o release, seja porque a biblioteca ainda não o listou, seja porque os tamanhos dos arquivos ainda não estabilizaram, seja porque os artigos ainda não foram verificados. <strong>Completed</strong> significa que está pronto para importar. <strong>Release</strong> mostra o nome da pasta de onde o cliente importa.</p>
-<p>A coluna <strong>Release</strong> é lida da biblioteca a cada consulta, não fica armazenada. Renomeie o release no painel do zurg, deixe um repair reconstruí-lo, ou deixe o zurg adicionar um sufixo porque dois releases têm o mesmo nome: o job acompanha a mudança.</p>
+<p><strong>State</strong> é a história toda: <strong>Queued</strong> significa que o zurg ainda não terminou com o release, seja porque a biblioteca ainda não o listou, seja porque os tamanhos dos arquivos ainda não se estabilizaram, seja porque os artigos ainda não foram verificados; <strong>Completed</strong> significa que ele está pronto para importar; e <strong>Release</strong> traz o nome da pasta de onde o cliente importa.</p>
+<p>Essa coluna <strong>Release</strong> é lida da biblioteca a cada consulta, não armazenada. Renomeie o release no painel do zurg, deixe um repair reconstruí-lo ou deixe o zurg adicionar um sufixo porque dois releases têm o mesmo nome: o job acompanha a mudança.</p>
 <h2 id="what-works-and-what-does-not">O que funciona e o que não funciona</h2>
 <p>Funciona:</p>
 <ul>

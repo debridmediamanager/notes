@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -781,15 +781,15 @@ func (t *Torrent) AllFilesBroken() bool</code></pre>
 <h2 id="5-implementation-plan">5. 实施计划</h2>
 <retype-table copy-text="| # | 步骤 | 文件 |
 |---|---|---|
-| 0 | 在删除任何内容之前，先对真实库做一次试运行（dry-run）计数，确认永久/可恢复的划分是正确的门槛 | — |
-| 1 | `AllFilesBroken()` 加单元测试（空版本、混合、全部损坏、全部已删除） | `internal/torrent/` |
-| 2 | 只读状态查询：路径 → 种子 → 文件，返回一个小的判定值 | `internal/torrent/` 或 `internal/plexsweep/` 中的新文件 |
-| 3 | 定义判定类型（`StatusOK`、`StatusRecoverable`、`StatusPermanentlyDead`、`StatusUnknown`），让清理逻辑不直接处理 zurg 内部细节 | `internal/plexsweep` |
-| 4 | 把查询接入 `Sweeper`，通过接口实现，和 `Mount`/`Library`/`Trash` 现在的做法一样 | `internal/plexsweep/sweep.go` |
-| 5 | 应用决策表；保留时间窗口作为 `StatusUnknown` 的回退方案 | `internal/plexsweep/sweep.go` |
+| 0 | 在对真实库做任何删除之前，先用试运行计数确认&quot;永久/可恢复&quot;的划分是正确的门槛 | — |
+| 1 | `AllFilesBroken()` + 单元测试（空版本、混合、全部损坏、全部已删除） | `internal/torrent/` |
+| 2 | 只读状态查询：path → torrent → file，返回一个简单的判定值 | 在 `internal/torrent/` 或 `internal/plexsweep/` 中新建文件 |
+| 3 | 定义判定类型（`StatusOK`、`StatusRecoverable`、`StatusPermanentlyDead`、`StatusUnknown`），这样清理逻辑就不需要直接处理 zurg 内部细节 | `internal/plexsweep` |
+| 4 | 按 `Mount`/`Library`/`Trash` 现在的做法，通过接口把查询接入 `Sweeper` | `internal/plexsweep/sweep.go` |
+| 5 | 应用决策表；保留时间窗口，作为 `StatusUnknown` 的回退方案 | `internal/plexsweep/sweep.go` |
 | 6 | 在调用处注入 `TorrentManager` | `internal/app.go` |
-| 7 | 测试：决策表的每一行各一个，外加一个查询失败的测试，证明无法解析的情况绝不会删除 | `internal/plexsweep/sweep_test.go` |
-| 8 | 文档：`docs/config.md`、`config.example.yml`、`docs/CHANGELOG.md`，并重新措辞仪表盘标签 | 文档 + 模板 |">
+| 7 | 测试：决策表的每一行各写一个测试，外加一个查询失败的测试，证明无法解析时绝不删除 | `internal/plexsweep/sweep_test.go` |
+| 8 | 文档：`docs/config.md`、`config.example.yml`、`docs/CHANGELOG.md`，并修改仪表盘标签的措辞 | 文档 + 模板 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -802,32 +802,32 @@ func (t *Torrent) AllFilesBroken() bool</code></pre>
 <tbody>
 <tr>
 <td>0</td>
-<td>在删除任何内容之前，先对真实库做一次试运行（dry-run）计数，确认永久/可恢复的划分是正确的门槛</td>
+<td>在对真实库做任何删除之前，先用试运行计数确认&quot;永久/可恢复&quot;的划分是正确的门槛</td>
 <td>—</td>
 </tr>
 <tr>
 <td>1</td>
-<td><code translate="no" v-pre>AllFilesBroken()</code> 加单元测试（空版本、混合、全部损坏、全部已删除）</td>
+<td><code translate="no" v-pre>AllFilesBroken()</code> + 单元测试（空版本、混合、全部损坏、全部已删除）</td>
 <td><code translate="no" v-pre>internal/torrent/</code></td>
 </tr>
 <tr>
 <td>2</td>
-<td>只读状态查询：路径 → 种子 → 文件，返回一个小的判定值</td>
-<td><code translate="no" v-pre>internal/torrent/</code> 或 <code translate="no" v-pre>internal/plexsweep/</code> 中的新文件</td>
+<td>只读状态查询：path → torrent → file，返回一个简单的判定值</td>
+<td>在 <code translate="no" v-pre>internal/torrent/</code> 或 <code translate="no" v-pre>internal/plexsweep/</code> 中新建文件</td>
 </tr>
 <tr>
 <td>3</td>
-<td>定义判定类型（<code translate="no" v-pre>StatusOK</code>、<code translate="no" v-pre>StatusRecoverable</code>、<code translate="no" v-pre>StatusPermanentlyDead</code>、<code translate="no" v-pre>StatusUnknown</code>），让清理逻辑不直接处理 zurg 内部细节</td>
+<td>定义判定类型（<code translate="no" v-pre>StatusOK</code>、<code translate="no" v-pre>StatusRecoverable</code>、<code translate="no" v-pre>StatusPermanentlyDead</code>、<code translate="no" v-pre>StatusUnknown</code>），这样清理逻辑就不需要直接处理 zurg 内部细节</td>
 <td><code translate="no" v-pre>internal/plexsweep</code></td>
 </tr>
 <tr>
 <td>4</td>
-<td>把查询接入 <code translate="no" v-pre>Sweeper</code>，通过接口实现，和 <code translate="no" v-pre>Mount</code>/<code translate="no" v-pre>Library</code>/<code translate="no" v-pre>Trash</code> 现在的做法一样</td>
+<td>按 <code translate="no" v-pre>Mount</code>/<code translate="no" v-pre>Library</code>/<code translate="no" v-pre>Trash</code> 现在的做法，通过接口把查询接入 <code translate="no" v-pre>Sweeper</code></td>
 <td><code translate="no" v-pre>internal/plexsweep/sweep.go</code></td>
 </tr>
 <tr>
 <td>5</td>
-<td>应用决策表；保留时间窗口作为 <code translate="no" v-pre>StatusUnknown</code> 的回退方案</td>
+<td>应用决策表；保留时间窗口，作为 <code translate="no" v-pre>StatusUnknown</code> 的回退方案</td>
 <td><code translate="no" v-pre>internal/plexsweep/sweep.go</code></td>
 </tr>
 <tr>
@@ -837,50 +837,40 @@ func (t *Torrent) AllFilesBroken() bool</code></pre>
 </tr>
 <tr>
 <td>7</td>
-<td>测试：决策表的每一行各一个，外加一个查询失败的测试，证明无法解析的情况绝不会删除</td>
+<td>测试：决策表的每一行各写一个测试，外加一个查询失败的测试，证明无法解析时绝不删除</td>
 <td><code translate="no" v-pre>internal/plexsweep/sweep_test.go</code></td>
 </tr>
 <tr>
 <td>8</td>
-<td>文档：<code translate="no" v-pre>docs/config.md</code>、<code translate="no" v-pre>config.example.yml</code>、<code translate="no" v-pre>docs/CHANGELOG.md</code>，并重新措辞仪表盘标签</td>
+<td>文档：<code translate="no" v-pre>docs/config.md</code>、<code translate="no" v-pre>config.example.yml</code>、<code translate="no" v-pre>docs/CHANGELOG.md</code>，并修改仪表盘标签的措辞</td>
 <td>文档 + 模板</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>排序说明：步骤 1–3 是纯新增，不改变行为，可以合并为一次提交；步骤 5 是唯一会改变删除内容的一步。</p>
+<p>排序说明：步骤 1–3 是纯新增，不改变行为，可以合并成一次提交；只有步骤 5 会改变删除的内容。</p>
+<hr>
 <h2 id="6-risks-and-open-questions">6. 风险与待解决问题</h2>
 <ol>
-<li>
-<p><strong>接线顺序。</strong> 已确认:<code translate="no" v-pre>startPlexTrashSweep</code> 在 <code translate="no" v-pre>internal/app.go:268</code> 被调用,而 <code translate="no" v-pre>TorrentManager</code> 在 <code translate="no" v-pre>internal/app.go:285</code> 才被构造,排在它之后。调用必须移到它之后,或者改用 setter。需要检查是否有其他东西依赖当前的位置。</p>
-</li>
-<li>
-<p><strong>查找歧义。</strong> 两个 torrent 的 key 与同一个路径组件冲突。处理方式:如果匹配到的候选项不止一个,就按 <code translate="no" v-pre>StatusUnknown</code> 处理,而不是随便挑一个。</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>only_show_the_biggest_file</code>。</strong> 电影目录会隐藏部分文件,所以 Plex 中的路径可能指向的并不是 zurg 实际提供的那个文件。查找时不能假定 Plex 的文件名会原样出现在 <code translate="no" v-pre>File.Path</code> 中。</p>
-</li>
-<li>
-<p><strong>开销。</strong> 每次扫描都构建 key 索引,复杂度是 O(库大小)。在几千个 torrent 的规模下这没什么问题,而且扫描每天只跑一次。应该每次扫描构建一次,而不是每个条目构建一次。</p>
-</li>
-<li>
-<p><del><strong><code translate="no" v-pre>Unfixable</code> 会被清除吗?</strong></del> <strong>已解决:会。</strong> <code translate="no" v-pre>refresh.go:851-857</code> 在 torrent 校验通过、回到 <code translate="no" v-pre>ok_torrent</code>(&quot;all links intact, no broken files&quot;)时会清除它;<code translate="no" v-pre>repair.go:165-181</code> 在强制修复时会清除它,包括条目本身和所有副本。所以恢复的版本不会带着过时的判定,设计上也不需要防范这种情况。</p>
-</li>
-<li>
-<p><strong>损坏但仍存在的 torrent。</strong> 不在本次范围内:Plex 从不会把它们标记为已删除,所以扫描也永远看不到它们。值得注意的是,在播放失败之前,它们对 Plex 和本功能来说都是不可见的。</p>
-</li>
+<li><strong>接线顺序。</strong> 已确认：<code translate="no" v-pre>startPlexTrashSweep</code> 在 <code translate="no" v-pre>internal/app.go:268</code> 被调用，而 <code translate="no" v-pre>TorrentManager</code> 在 <code translate="no" v-pre>internal/app.go:285</code> 才被创建，位置在它之后。这个调用必须移到后面，或者改用 setter。还需要检查是否有其他代码依赖当前的位置。</li>
+<li><strong>查找时的歧义。</strong> 两个种子的键会与同一个路径组件相撞。解决办法：如果匹配到的候选项超过一个，就视为 <code translate="no" v-pre>StatusUnknown</code>，而不是随便挑一个。</li>
+<li><strong><code translate="no" v-pre>only_show_the_biggest_file</code>。</strong> 电影目录会隐藏部分文件，所以 Plex 路径指向的文件，可能不是 zurg 实际会提供的那个。查找时不能假设 Plex 的文件名会原样出现在 <code translate="no" v-pre>File.Path</code> 中。</li>
+<li><strong>开销。</strong> 每次扫描都构建键索引，开销与库的大小成正比。种子只有几千个时，这点开销可以忽略，而且扫描每天才运行一次。应当每次扫描构建一次索引，而不是每个条目都构建。</li>
+<li><del><strong><code translate="no" v-pre>Unfixable</code> 会被清除吗？</strong></del> <strong>已解决：会。</strong> <code translate="no" v-pre>refresh.go:851-857</code> 在种子校验通过、回到 <code translate="no" v-pre>ok_torrent</code>（&quot;all links intact, no broken files&quot;）时会清除它；<code translate="no" v-pre>repair.go:165-181</code> 在强制修复时会清除它，包括条目本身和所有副本。所以修复成功的资源不会残留过时的判定，设计上也不需要防范这种情况。</li>
+<li><strong>链接损坏但文件仍在的种子。</strong> 这部分不在本次范围内：Plex 从不会给它们打墓碑标记，所以扫描永远看不到它们。值得注意的是，在播放失败之前，它们对 Plex 和本功能来说都是不可见的。</li>
 </ol>
+<hr>
 <h2 id="7-how-it-was-implemented-2026-08-16">7. 实施经过（2026-08-16）</h2>
-<p>已合并为 <code translate="no" v-pre>feat: decide plex trash sweep removals from zurg's repair verdicts</code>。</p>
-<p>凡是实现过程中解决了本文档未决的问题，或偏离了 §4 的地方，都在下面列出决定及原因：</p>
+<p>已合入为 <code translate="no" v-pre>feat: decide plex trash sweep removals from zurg's repair verdicts</code>。
+凡是实现上解决了本文档留下的问题，或偏离了 §4 的地方，都在下面列出决定及原因：</p>
 <ul>
-<li><strong>查找时会将路径的父目录与 <code translate="no" v-pre>DirectoryMap[INT_ALL]</code> 做精确匹配</strong>，而不是逐个扫描路径的每一段（§4.3）。挂载点以扁平方式组织资源，即 <code translate="no" v-pre>&lt;library dir&gt;/&lt;key&gt;/&lt;visible name&gt;</code>，而 Plex 记录的路径来自挂载点，挂载点会原样提供 key。精确未命中时返回未知，key 冲突的歧义（风险 2）也随之消失：精确的 key 不会发生冲突。</li>
-<li><strong>决策表第 1 行已修改。</strong> 一个 <code translate="no" v-pre>ok_file</code> 如果在挂载点上仍然缺失，说明它是被过滤器隐藏了，而不是&quot;确实已经没了&quot;。如果一直保留，过滤器改动后 Plex 里就会留下一个永久的垃圾桶图标。因此它改为回退到时间窗口判断。</li>
-<li><strong><code translate="no" v-pre>deleted_file</code> 在每条规则中都与 <code translate="no" v-pre>broken_file</code> 一同计算</strong>，而不只是在 <code translate="no" v-pre>AllFilesBroken()</code> 中。表中各行写的是&quot;非 <code translate="no" v-pre>ok_file</code>&quot;。</li>
-<li><strong>多版本项目以整体为单位判断</strong>（表格原本是按文件判断的，而清理扫描的单位是带有多个 part 的 Plex 项目）。只要有一个 part 可恢复，整个项目就保留；只有当所有 part 都已失效时，该项目才算失效；其他任何混合情况都回退到时间窗口判断。</li>
-<li><strong>文件名对应到一个种子、却对应不到具体文件时</strong>（重命名、压缩包列表、<code translate="no" v-pre>only_show_the_biggest_file</code>，即风险 3）：只有当该条目的原因是永久性的<strong>且</strong> <code translate="no" v-pre>AllFilesBroken()</code> 为真时才判为失效；如果种子已损坏但没有永久性判定，则判为可恢复；其他情况判为未知。只要仍有任何文件可读，无法匹配的文件名就不会因关联关系而被判定为失效。</li>
-<li><strong>接线（风险 1）：</strong> <code translate="no" v-pre>startPlexTrashSweep</code> 已移到 <code translate="no" v-pre>internal/app.go</code> 中管理器构造之后；原先的位置没有任何依赖。判定结果通过 <code translate="no" v-pre>plexsweep.Verdicts</code> 传给清理扫描，由 <code translate="no" v-pre>TorrentManager.FileStatusForMountPath</code> 实现。在第一次刷新填充 <code translate="no" v-pre>INT_ALL</code> 之前，所有查找都返回未知，清理扫描的行为与原先的按时间窗口版本完全一致。</li>
+<li><strong>查找时，路径的父目录要与 <code translate="no" v-pre>DirectoryMap[INT_ALL]</code> 完全匹配</strong>，而不是逐个扫描路径的每一段（§4.3）。挂载点把每个版本平铺成 <code translate="no" v-pre>&lt;library dir&gt;/&lt;key&gt;/&lt;visible name&gt;</code> 的结构，而 Plex 记录的路径来自挂载点，挂载点会原样提供 key。完全匹配不上时返回 unknown，key 冲突的问题（风险 2）也就不存在了：完整的 key 不会互相冲突。</li>
+<li><strong>决策表的第 1 行改了。</strong> 如果某个 <code translate="no" v-pre>ok_file</code> 仍然不在挂载点上，说明它是被过滤器隐藏了，并不是“真的没了”。如果一直保留，过滤器一改动，就会留下一个永久的垃圾桶图标。所以这种情况改为回退到时间窗口判断。</li>
+<li><strong>在每条规则里，<code translate="no" v-pre>deleted_file</code> 都与 <code translate="no" v-pre>broken_file</code> 一起计算</strong>，而不只是在 <code translate="no" v-pre>AllFilesBroken()</code> 里。表中各行的意思是“不是 <code translate="no" v-pre>ok_file</code>”。</li>
+<li><strong>多版本项目按整体判断</strong>（原表是按单个文件写的，而清理的单位是带有多个 part 的 Plex 项目）：只要有一个 part 还能恢复，就保留整个项目；只有所有 part 都死掉，项目才算死掉；其他混合情况回退到时间窗口。</li>
+<li><strong>文件名能对应到种子但对应不到具体文件</strong>（重命名、压缩包列表、<code translate="no" v-pre>only_show_the_biggest_file</code>，见风险 3）时，只有当该条目的原因是永久性的<strong>并且</strong> <code translate="no" v-pre>AllFilesBroken()</code> 成立，才算死掉；如果种子已损坏但没有永久性判定，则算可恢复；其他情况为 unknown。只要还有任何文件能读取，就不会因为关联关系而判定一个未匹配的文件名死掉。</li>
+<li><strong>接线（风险 1）：</strong> <code translate="no" v-pre>startPlexTrashSweep</code> 挪到了 <code translate="no" v-pre>internal/app.go</code> 中 manager 构造之后；没有任何代码依赖它原来的位置。判定结果通过 <code translate="no" v-pre>plexsweep.Verdicts</code> 传给清理流程，由 <code translate="no" v-pre>TorrentManager.FileStatusForMountPath</code> 实现。在第一次刷新填充 <code translate="no" v-pre>INT_ALL</code> 之前，所有查找都返回 unknown，清理行为与纯时间窗口版本完全一致。</li>
 </ul>
 <h2 id="8-explicitly-out-of-scope">8. 明确排除在范围之外的内容</h2>
 <ul>

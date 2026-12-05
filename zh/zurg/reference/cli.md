@@ -146,22 +146,20 @@ zurg restore-backup my-backup.zurgbackup
 
 ### zurg benchmark-my-setup
 
-像播放器一样读取真实字节，并报告波动范围，而不是单一数字。
+读取真实字节的方式和播放器一样，报告的是一个数值范围，而不是单一数字。它分三个阶段运行。第一阶段，每个账户单独测试。这个数字可以用来和服务商承诺的速度对照。然后是第二阶段，所有账户同时测试。比如，每个账户单独能跑到 70 MiB/s，但一起跑时只有 25 MiB/s，说明它们共享同一条已经跑满的上行带宽。最后，它通过 rclone 挂载读取。与第一阶段的差距，就是 FUSE 和 VFS 带来的开销。
 
-它分三个阶段运行。第一阶段是每个账号单独测试，这个数字可以拿来和服务商承诺的数值对照。第二阶段是所有账号同时测试。如果每个账号单独能跑到 70 MiB/s，同时跑时却只有 25 MiB/s，说明它们共用了一条已经跑满的上行链路。最后一阶段通过 rclone 挂载读取。它和第一阶段的差距，就是 FUSE 和 VFS 带来的开销。
+采样位置是随机的。下层的各个环节都会做缓存，如果反复读取同一个位置，测到的就是缓存，而不是链路本身。
 
-采样会落在随机偏移位置。底层每一层都有缓存，如果反复读取同一个偏移，测到的就是缓存，而不是链路本身。
+它不会增加或删除任何内容，但会占用你的带宽。每个账户都会读取「采样大小 × 迭代次数」的数据，共两次。挂载阶段的流量还要另外算。
 
-它不会添加也不会删除任何东西，但会占用你的带宽。每个账号要读取「采样大小 × 迭代次数」的数据，共两遍。挂载阶段还要额外算进去。
-
-| 参数 | 作用 |
+| Flag | What it does |
 |---|---|
-| `-n`, `--iterations` | 每个阶段、每个账号的采样次数。默认值为 3。 |
-| `--sample-mb` | 每次采样读取的 MiB 数。默认值为 128。设为 1024 可以越过 rclone 的 read-chunk 逐步增长阶段，得到稳定的挂载速度数值。 |
-| `--provider` | 只测试指定名称的账号。可重复使用。 |
-| `--skip-concurrent` | 跳过所有账号同时测试的阶段。 |
-| `--skip-mount` | 跳过挂载阶段。 |
-| `--json` | 以 JSON 格式输出报告。 |
+| `-n`, `--iterations` | Samples per account per phase. Defaults to 3. |
+| `--sample-mb` | MiB read per sample. Defaults to 128. Use 1024 to get past rclone's read-chunk ramp for a sustained mount figure. |
+| `--provider` | Benchmarks only these accounts by name. Repeatable. |
+| `--skip-concurrent` | Skips the all-accounts phase. |
+| `--skip-mount` | Skips the mount phase. |
+| `--json` | Prints the report as JSON. |
 
 ### zurg network-test
 

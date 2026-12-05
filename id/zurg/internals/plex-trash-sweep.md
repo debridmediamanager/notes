@@ -32,12 +32,14 @@ dihapus*.
 
 ### Timer hanyalah perkiraan untuk pertanyaan yang bisa langsung dijawab zurg {#the-timer-is-a-proxy-for-a-question-zurg-can-answer-directly}
 
-`plex_trash_sweep_min_age_days` menunggu 14 hari sebelum menghapus sebuah entri, dengan alasan bahwa ikon sampah merah adalah satu-satunya pemberitahuan yang didapat operator bahwa konten hilang, dan menghapus entri berarti pemberitahuan itu ikut hilang.
+`plex_trash_sweep_min_age_days` menunggu 14 hari sebelum menghapus sebuah entri, dengan alasan bahwa ikon sampah merah adalah satu-satunya pemberitahuan yang didapat operator bahwa konten hilang, dan menghapus entri berarti menghilangkan pemberitahuan itu.
 
-Niatnya sudah benar, tapi mekanismenya cuma tebakan. Mekanisme ini salah ke dua arah:
+Tujuannya sudah benar; mekanismenya masih tebakan. Cara ini keliru ke dua arah:
 
-- Torrent yang ditandai `infringing torrent` **langsung diketahui sudah mati**. Membiarkan entri Plex-nya bertahan dua minggu tidak membantu siapa pun, karena menunggu tidak akan membuatnya hidup lagi.
-- Torrent yang masih dicoba ulang bisa butuh **lebih dari 14 hari** untuk kembali. Timer menghapus entrinya saat zurg masih mengerjakannya. Ini kesalahan yang lebih parah, karena entri library dihapus untuk konten yang kemudian kembali.
+- Torrent yang ditandai `infringing torrent` **langsung diketahui mati**. Membiarkan entri Plex-nya bertahan dua minggu tidak membantu siapa pun, karena menunggu tidak akan membuatnya kembali.
+- Torrent yang masih dicoba ulang mungkin butuh **lebih dari 14 hari** untuk kembali. Timer menghapus entrinya padahal zurg masih mengerjakannya. Ini kesalahan yang lebih parah, karena menghilangkan entri pustaka untuk konten yang nantinya kembali.
+
+---
 
 ## 2. Fakta yang sudah diverifikasi {#2-verified-facts}
 
@@ -140,11 +142,13 @@ Di sisi Plex, host yang sama: ada tumpukan leaf yang sudah di-trash, **tidak ada
 
 ## 3. Celahnya {#3-the-gap}
 
-`broken_torrent` berarti "setidaknya ada satu hal yang salah". Itu granularitas yang salah untuk sweep.
+`broken_torrent` berarti "ada setidaknya satu hal yang rusak". Itu granularitas yang salah untuk sweep.
 
-Contohnya: sebuah pack sepuluh episode di mana file satu episode hilang permanen, tetapi torrent-nya secara keseluruhan masih bisa diperbaiki. Kalau ditanyakan ke torrent, hasilnya "still repairable", jadi sweep akan tetap menyimpan entri Plex episode mati itu **selamanya**.
+Contohnya begini: sebuah pack sepuluh episode, di mana file satu episode sudah hilang secara permanen, tetapi torrent-nya secara keseluruhan masih bisa diperbaiki. Saat torrent ditanya, jawabannya "masih bisa diperbaiki", jadi sweep akan terus menyimpan entri Plex episode yang mati itu **selamanya**.
 
-Tidak ada state yang berarti *"seluruh rilis ini mati"* yang berbeda dari *"ada sesuatu di rilis ini yang rusak"*.
+Tidak ada status yang berarti *"seluruh rilis ini mati"* yang terpisah dari *"ada sesuatu di dalam rilis ini yang rusak"*.
+
+---
 
 ## 4. Desain {#4-design}
 
@@ -236,12 +240,14 @@ sebagai satu commit; langkah 5 adalah satu-satunya yang mengubah apa yang dihapu
 
 ## 6. Risiko dan pertanyaan terbuka {#6-risks-and-open-questions}
 
-1. **Urutan pemasangan.** Sudah dikonfirmasi: `startPlexTrashSweep` dipanggil di `internal/app.go:268`, sedangkan `TorrentManager` dibuat di `internal/app.go:285`, yaitu setelahnya. Pemanggilan itu harus dipindah ke belakang, atau pakai setter. Perlu dicek dulu apakah ada yang bergantung pada posisinya yang sekarang.
-2. **Pencarian yang ambigu.** Dua torrent yang kuncinya bertabrakan dengan komponen path yang sama. Solusinya: kalau lebih dari satu kandidat cocok, anggap sebagai `StatusUnknown` daripada memilih salah satu.
-3. **`only_show_the_biggest_file`.** Direktori movies menyembunyikan file, jadi path Plex bisa menyebut file yang bukan file yang akan disajikan zurg. Pencarian tidak boleh berasumsi bahwa nama file Plex muncul persis sama di `File.Path`.
-4. **Biaya.** Membangun indeks kunci di setiap sapuan berarti O(library). Dengan beberapa ribu torrent, itu masih sepele, dan sapuannya jalan setiap hari. Bangun indeks per sapuan, bukan per item.
-5. ~~**Apakah `Unfixable` pernah dihapus?**~~ **Sudah diselesaikan: ya.** `refresh.go:851-857` menghapusnya saat sebuah torrent lolos verifikasi dan kembali ke `ok_torrent` ("all links intact, no broken files"), dan `repair.go:165-181` menghapusnya (entri dan setiap salinan) saat perbaikan dipaksa. Jadi rilis yang sudah pulih tidak membawa vonis lama, dan desainnya tidak perlu menjaga terhadap hal itu.
-6. **Torrent yang rusak tapi masih ada.** Di luar cakupan di sini: Plex tidak pernah menandai torrent ini sebagai terhapus, jadi sapuan tidak pernah melihatnya. Perlu dicatat bahwa torrent ini tidak terlihat oleh Plex maupun oleh fitur ini sampai pemutaran gagal.
+1. **Urutan pemasangan.** Sudah dikonfirmasi: `startPlexTrashSweep` dipanggil di `internal/app.go:268`, dan `TorrentManager` dibuat di `internal/app.go:285`, yaitu setelah itu. Pemanggilannya harus dipindah ke bawah, atau pakai setter. Perlu dicek dulu apakah ada yang bergantung pada posisi yang sekarang.
+2. **Ambigu saat pencarian.** Dua torrent yang kuncinya bentrok di komponen path yang sama. Solusinya: kalau lebih dari satu kandidat cocok, anggap sebagai `StatusUnknown` dan jangan pilih salah satu.
+3. **`only_show_the_biggest_file`.** Direktori movies menyembunyikan file, jadi path Plex bisa menyebut file yang bukan file yang akan disajikan zurg. Pencarian tidak boleh menganggap nama file Plex persis sama dengan yang ada di `File.Path`.
+4. **Biaya.** Membangun indeks kunci di setiap sweep berarti O(library). Dengan beberapa ribu torrent, itu masih sepele, dan sweep jalan setiap hari. Bangun indeksnya per sweep, bukan per item.
+5. ~~**Apakah `Unfixable` pernah dihapus?**~~ **Sudah terjawab: ya.** `refresh.go:851-857` menghapusnya saat torrent lolos verifikasi dan kembali ke `ok_torrent` ("all links intact, no broken files"), dan `repair.go:165-181` menghapusnya, termasuk entri dan semua salinannya, saat perbaikan dipaksa. Jadi rilis yang sudah pulih tidak membawa vonis lama, dan desain tidak perlu menjaga diri dari hal itu.
+6. **Torrent yang rusak tapi masih ada.** Di luar cakupan di sini: Plex tidak pernah menandainya sebagai tombstone, jadi sweep tidak pernah melihatnya. Perlu dicatat bahwa torrent ini tidak terlihat oleh Plex maupun fitur ini sampai pemutaran gagal.
+
+---
 
 ## 7. Cara implementasinya (2026-08-16) {#7-how-it-was-implemented-2026-08-16}
 

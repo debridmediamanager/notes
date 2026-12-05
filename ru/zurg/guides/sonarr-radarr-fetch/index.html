@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -661,12 +661,14 @@
 <p>Когда для одной серии сезона у zurg ничего нет, а остальные всё равно размещены, Sonarr узнаёт о них сразу. Недостающую серию ищут снова позже, по обычному расписанию повторных попыток.</p>
 <p>Файл серии ниже cutoff считается апгрейдом, если профиль разрешает апгрейды. Ниже cutoff означает ниже cutoff по качеству или ниже cutoff по оценке custom format. zurg считает оба случая так же, как это делает правило апгрейда Sonarr. Список <strong>Cutoff Unmet</strong> в Sonarr показывает только первый. Апгрейд заменяет только свою серию, а остальная папка сезона остаётся на месте.</p>
 <h2 id="things-to-know">На что обратить внимание</h2>
-<p><strong>Любое изменение блока <code translate="no" v-pre>acquisition</code> в <code translate="no" v-pre>config.yml</code> требует перезапуска.</strong> zurg читает файл только при запуске.</p>
-<p><strong>Пересканирование — последний шаг, и оно стоит в очереди за собственной работой приложения.</strong> Сразу после того, как список добавит много фильмов, Radarr сначала обновляет каждый из них. Файлы к этому моменту уже на месте, пока это идёт.</p>
-<p><strong>Analyse video files читает начало каждого файла через монтирование.</strong> Работает. Это также самая медленная часть большого списка. Оставь включённым, если только не знаешь, что тебе не нужна медиаинформация.</p>
-<p><strong>Неотслеживаемые тайтлы не трогаются.</strong> Это касается фильмов, сериалов, сезонов и серий. Также не трогаются тайтлы, папка которых находится вне <code translate="no" v-pre>__magic__</code>.</p>
-<p><strong>Аниме, ежедневные шоу и спешлы требуют nightly-сборки от 5 ноября 2026 года или новее.</strong> Серии ежедневного шоу ищутся по дню выхода, серии аниме — по номеру, под которым шоу их считает (<code translate="no" v-pre>Jujutsu Kaisen - 30</code> — это шестая серия второго сезона), а спешлы ищутся как сезон 00. Файл, положенный для аниме или ежедневного шоу, называется <code translate="no" v-pre>JUJUTSU KAISEN - S02E06 - &lt;the release's own name&gt;</code>, потому что пересканирование Sonarr определяет файл только по имени и иначе отнесло бы <code translate="no" v-pre>2nd Season - 06</code> к первому сезону. Спешл, названный только своим заголовком, без <code translate="no" v-pre>S00Exx</code>, не сможет быть сопоставлен, и Sonarr тоже. На старой сборке каждый такой сериал пропускается с одной строкой в логе.</p>
-<p>Полное описание обоих источников есть в <a href="../acquisition/">Watchlist и Seerr</a>.</p>
+<ul>
+<li><strong>Любое изменение блока <code translate="no" v-pre>acquisition</code> в <code translate="no" v-pre>config.yml</code> требует перезапуска.</strong> zurg читает файл только при старте.</li>
+<li><strong>Пересканирование идёт последним шагом, и оно встаёт в очередь за собственной работой приложения.</strong> Сразу после того, как список добавляет много фильмов, Radarr сначала обновляет каждый из них. Файлы уже на месте, пока это идёт.</li>
+<li><strong>Analyse video files читает начало каждого файла через маунт.</strong> Работает, но это самая медленная часть большого списка. Оставляйте включённым, если вы точно не хотите получать информацию о медиа.</li>
+<li><strong>Титулы без мониторинга не трогаем.</strong> Это касается фильмов, сериалов, сезонов и эпизодов. Также не трогаем титулы, папка которых лежит вне <code translate="no" v-pre>__magic__</code>.</li>
+<li><strong>Аниме, ежедневные шоу и спецвыпуски требуют ночной сборки от 5 ноября 2026 года или новее.</strong> Эпизоды ежедневного шоу ищутся по дате эфира, эпизоды аниме по номеру, который шоу использует при подсчёте (<code translate="no" v-pre>Jujutsu Kaisen - 30</code> это шестой эпизод второго сезона), а спецвыпуски ищутся как сезон 00. Файл, положенный для аниме или ежедневного шоу, называется <code translate="no" v-pre>JUJUTSU KAISEN - S02E06 - &lt;the release's own name&gt;</code>, потому что пересканирование Sonarr читает файл только по имени и записало бы <code translate="no" v-pre>2nd Season - 06</code> в первый сезон. Спецвыпуск, названный только своим заголовком без <code translate="no" v-pre>S00Exx</code>, не может быть сопоставлен, и Sonarr тоже его не найдёт. На более старой сборке каждый такой сериал пропускается с одной строкой в логе.</li>
+</ul>
+<p>Полное описание обоих источников находится в <a href="../acquisition/">Watchlist и Seerr</a>.</p>
 
                 
                 <!-- Required only on API pages -->

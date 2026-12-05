@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Real-Debrid、AllDebrid 和 TorBox 上的种子生命周期 | DMM + zurg + rex</title>
     <meta name="title" content="Real-Debrid、AllDebrid 和 TorBox 上的种子生命周期 | DMM + zurg + rex">
-    <meta name="description" content="2026-08-30 使用真实账号测量。下文标为 observed 的内容都来自抓包结果。标为 inferred 的内容则不是来自抓包，文中会说明原因。">
+    <meta name="description" content="2026-08-30 用真实账号测得。下面标了 实测 的内容都来自抓包。标了 推断 的则没有抓包依据，我会说明原因。">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/zh/zurg/internals/torrent-lifecycle/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/zh/zurg/internals/torrent-lifecycle/">
     <meta property="og:title" content="Real-Debrid、AllDebrid 和 TorBox 上的种子生命周期 | DMM + zurg + rex">
-    <meta property="og:description" content="2026-08-30 使用真实账号测量。下文标为 observed 的内容都来自抓包结果。标为 inferred 的内容则不是来自抓包，文中会说明原因。">
+    <meta property="og:description" content="2026-08-30 用真实账号测得。下面标了 实测 的内容都来自抓包。标了 推断 的则没有抓包依据，我会说明原因。">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="zh_CN">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/zh/zurg/internals/torrent-lifecycle/">
     <meta name="twitter:title" content="Real-Debrid、AllDebrid 和 TorBox 上的种子生命周期 | DMM + zurg + rex">
-    <meta name="twitter:description" content="2026-08-30 使用真实账号测量。下文标为 observed 的内容都来自抓包结果。标为 inferred 的内容则不是来自抓包，文中会说明原因。">
+    <meta name="twitter:description" content="2026-08-30 用真实账号测得。下面标了 实测 的内容都来自抓包。标了 推断 的则没有抓包依据，我会说明原因。">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/zh/zurg/internals/torrent-lifecycle.md">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -412,10 +412,9 @@
 
                 <!-- Page content  -->
 <h1 id="torrent-lifecycle-on-real-debrid-alldebrid-and-torbox">Real-Debrid、AllDebrid 和 TorBox 上的种子生命周期</h1>
-<p>2026-08-30 使用真实账号测量。下文标为 <strong>observed</strong> 的内容都来自抓包结果。标为 <strong>inferred</strong> 的内容则不是来自抓包，文中会说明原因。</p>
-<p>zurg 需要这些信息，因为 qBittorrent 兼容层必须告诉 Sonarr 和 Radarr 下载目前处于哪个阶段。现在它做不到。</p>
-<p><code translate="no" v-pre>TorrentInfo.Status</code> 使用的是 Real-Debrid 的状态词汇，AllDebrid 和 TorBox 的包在 zurg 自己的代码看到种子之前就会把状态转换成这套词汇。TorBox 的 <code translate="no" v-pre>stalled (no seeds)</code> 会变成 <code translate="no" v-pre>queued</code>。目前完全没有字段携带做种者数、速度或剩余时间。因此，阶段表必须从原始协议数据中构建，而不能依赖那些已经把状态统一掉的提供商包。</p>
-<p>测试脚本是 <code translate="no" v-pre>scripts/torrent_lifecycle_probe.py</code>。它直接调用原始 REST API，所以抓到的是协议层的原始状态。退出时它会删除自己添加的所有内容，包括按 Ctrl-C 中断的时候。</p>
+<p>2026-08-30 用真实账号测得。下面标了 <strong>实测</strong> 的内容都来自抓包。标了 <strong>推断</strong> 的则没有抓包依据，我会说明原因。</p>
+<p>zurg 需要这些信息，因为 qBittorrent 适配层要告诉 Sonarr 和 Radarr 下载处于哪个阶段。目前做不到。<code translate="no" v-pre>TorrentInfo.Status</code> 用的是 Real-Debrid 的状态词汇，AllDebrid 和 TorBox 的包会先把状态转换成这套词汇，然后才交给 zurg 自己的代码。TorBox 的 <code translate="no" v-pre>stalled (no seeds)</code> 会变成 <code translate="no" v-pre>queued</code>。做种者数、速度和剩余时间则完全没有传过来。所以阶段表必须从线上原始数据来建，而不能从已经把这些信息统一掉的服务商包里取。</p>
+<p>测试脚本是 <code translate="no" v-pre>scripts/torrent_lifecycle_probe.py</code>。它直接调用原始 REST API，所以抓到的是线上原始状态。无论是正常退出还是按 Ctrl-C 中断，它都会删除自己添加的所有内容。</p>
 <hr>
 <h2 id="how-this-was-measured">测量方法</h2>
 <h3 id="the-accounts">账户</h3>
@@ -559,10 +558,13 @@
 <p>这些 0 是真实的，不是 tracker 挂了。<code translate="no" v-pre>torrent.ubuntu.com</code> 在同一轮循环中，对三个 Ubuntu 条目各 scrape 了两次：对 26.04.1 先返回 22 个、后返回 27 个做种者，而对两个 seedless 条目则返回空的 <code translate="no" v-pre>d5:filesdee</code>。<code translate="no" v-pre>bt1.archive.org</code> 和 Prelinger 条目也是同样的情况。</p>
 <p>在添加任何内容之前，都先用 <code translate="no" v-pre>checkcached</code> 向 TorBox 查询了每个 hash。在这三种缓存探测方式中，它是唯一不会造成破坏的。它对三条 cached 行都返回 cached，对其余六条都返回 uncached。这正好与用例名称所声称的分类一致。</p>
 <h3 id="poll-cadence-and-caps">轮询频率与上限</h3>
-<p>3 秒,前 2 分钟;之后改为 15 秒。缓存命中的情况用 1 秒,因为在一次正常轮询内整个生命周期就可能结束。每个种子在活动期最长 15 分钟,而不是脚本默认的 30 分钟。shim 提议的默认超时是 10 分钟,而仍在进行中的种子已经超过 15 分钟,那就已经过了唯一重要的时间窗口。Real-Debrid 的添加请求之间至少间隔 20 秒。</p>
-<p>每个 provider 各自作为独立进程运行,并使用各自的输出目录。这样可以保证单个进程内 Real-Debrid 添加间隔是真实有效的,同时三个进程还能同时运行。</p>
+<p>前 2 分钟间隔 3 s，之后间隔 15 s。缓存的情况下间隔为 1 s，因为在那种情况下，整个生命周期
+可能在一次正常轮询内就结束了。本次活动中每个种子的上限设为 15 分钟，而不是脚本默认的 30 分钟。
+shim 提议的默认超时为 10 分钟，而仍在 15 分钟时运行的种子，已经超过了唯一重要的时间窗口。
+Real-Debrid 的添加操作之间至少间隔 20 s。</p>
+<p>每个提供方各自作为独立进程运行，并使用各自的输出目录。
+这样可以让 Real-Debrid 的添加间隔在单个进程内保持准确，并允许三者同时运行。</p>
 <hr>
-<p>(之前的翻译因未使用简体中文(zh-CN)而被拒绝。请保持结构不变。)</p>
 <h2 id="real-debrid">Real-Debrid</h2>
 <h3 id="endpoints">端点</h3>
 <div id="endpoints-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -856,27 +858,29 @@ DELETE /rest/1.0/torrents/delete/{id}                                           
 <ul>
 <li>
 <p><strong><code translate="no" v-pre>selectFiles</code> 在种子仍处于 <code translate="no" v-pre>magnet_conversion</code> 时返回 404，而且错误信息有误。</strong>
-返回内容是 <code translate="no" v-pre>{&quot;error&quot;:&quot;parameter_missing&quot;,&quot;error_code&quot;:1,&quot;error_details&quot;:&quot;{files} is missing&quot;}</code>，但我们明明发送了 <code translate="no" v-pre>files=all</code>。其实只是还没有可选的文件。这不是添加失败，种子仍然有效。两次遇到这个情况的运行都又存活了 318 秒。</p>
+返回内容为 <code translate="no" v-pre>{&quot;error&quot;:&quot;parameter_missing&quot;,&quot;error_code&quot;:1,&quot;error_details&quot;:&quot;{files} is missing&quot;}</code>，
+尽管发送了 <code translate="no" v-pre>files=all</code>。其实只是还没有可选的文件。这不是添加失败，种子依然保持有效。两次遇到这种情况的运行都又存活了 318 秒。</p>
 </li>
 <li>
-<p><strong>私有 tracker 的 hash 可能立刻被判定失败，而不是等到 318 秒。</strong> 2026-08-31 的 qBittorrent 报告中，对应的 hash（来自 UNIT3D 索引站的 CiNEPHiLES remux，<code translate="no" v-pre>45e1ec0d…</code>）在 addMagnet 之后第一次读取时就返回 <code translate="no" v-pre>magnet_error</code>，且没有任何文件，中间完全没有 <code translate="no" v-pre>magnet_conversion</code> 阶段，添加后几秒就失败了。无论 Real-Debrid 是识别出了这个 hash，还是很快就对它失败，表现都一样：私有 hash 没有 DHT 节点群，所以 addMagnet 对它永远不会成功。而在已失效的实例上调用 selectFiles，又会返回前面提到的那个误导性的 404。</p>
+<p><strong>私有 tracker 的哈希可能会立即被判定失效，而不是等 318 秒。</strong> 2026-08-31 的 qBittorrent 报告中涉及的哈希（来自 UNIT3D 索引站的 CiNEPHiLES remux，<code translate="no" v-pre>45e1ec0d…</code>），在 addMagnet 之后的第一次读取时就返回了 <code translate="no" v-pre>magnet_error</code> 且没有任何文件，距离添加只过了几秒，完全没有 <code translate="no" v-pre>magnet_conversion</code> 阶段。无论 Real-Debrid 是识别了这个哈希还是很快就判定它失败，表现都是一样的：私有哈希没有 DHT 群体，所以 addMagnet 对它永远不会成功，而对已失效的实例调用 selectFiles 就会返回前面提到的误导性 404。</p>
 </li>
 <li>
-<p><strong><code translate="no" v-pre>addTorrent</code> 对未缓存的内容什么都不跳过，对已缓存的却全部跳过。</strong> 为 Real-Debrid 没有的内容上传的 <code translate="no" v-pre>.torrent</code>（archive.org 上的 Big Buck Bunny，有做种但未缓存），和普通磁力链接一样进入 <code translate="no" v-pre>magnet_conversion</code>，文件的元数据并没有被用来解析。已缓存的那个（一个 Ubuntu ISO）在第一次读取时就返回 <code translate="no" v-pre>waiting_files_selection</code> 并带上文件列表，被选中后不到两秒就变成 <code translate="no" v-pre>downloaded</code>，完全没有经过 <code translate="no" v-pre>magnet_conversion</code>。所以上传的价值在于能立即查到 hash 对应的缓存。这正是私有 tracker 的资源只要内容已缓存就能添加成功、而用磁力链接则永远无法添加的原因。</p>
+<p><strong><code translate="no" v-pre>addTorrent</code> 对未缓存内容什么都不跳过，对已缓存内容却全部跳过。</strong> 为 Real-Debrid 没有的内容上传的 <code translate="no" v-pre>.torrent</code>（archive.org 上的 Big Buck Bunny，有做种但未缓存）会像裸磁力链接一样进入 <code translate="no" v-pre>magnet_conversion</code>，文件的元数据没有被用来解析。已缓存的那个（一个 Ubuntu ISO）在第一次读取时就返回了 <code translate="no" v-pre>waiting_files_selection</code> 和文件列表，被选中后在两秒内变为 <code translate="no" v-pre>downloaded</code>，根本没有经过 <code translate="no" v-pre>magnet_conversion</code>。所以上传的价值在于即时的哈希到缓存查询，这也是为什么私有 tracker 的资源只要内容已缓存就能添加，而作为磁力链接则永远无法添加。</p>
 </li>
 <li>
-<p><strong>元数据解析在 318 秒后放弃。</strong> 两次独立运行都从 <code translate="no" v-pre>magnet_conversion</code> 变成了 <code translate="no" v-pre>magnet_error</code>，时间分别是 317.9 秒和 318.0 秒。这是没有可连接节点的磁力链接会撞上的时间上限。无论该 hash 是否真的存在种子，结果都一样。</p>
+<p><strong>元数据解析在 318 秒后放弃。</strong> 两次独立运行都从 <code translate="no" v-pre>magnet_conversion</code> 变为 <code translate="no" v-pre>magnet_error</code>，时间分别是 317.9 秒和 318.0 秒。这是没有可连接节点的磁力链接会碰到的上限。无论该哈希是否存在对应的种子，结果都一样。</p>
 </li>
 <li>
-<p><strong><code translate="no" v-pre>seeders</code> 在 <code translate="no" v-pre>magnet_conversion</code> 期间是错的。</strong> 那个随机生成的 40 位十六进制 hash 在 80.9 秒时报告 <code translate="no" v-pre>seeders: 1</code>，但实际上根本不存在这个种子。</p>
+<p><strong><code translate="no" v-pre>seeders</code> 在 <code translate="no" v-pre>magnet_conversion</code> 期间会误报。</strong> 随机生成的 40 位十六进制哈希在 80.9 秒时报告 <code translate="no" v-pre>seeders: 1</code>，但实际上根本不存在对应的种子。</p>
 </li>
 <li>
-<p><strong>刚添加的已缓存种子，其 <code translate="no" v-pre>ended</code> 日期很旧。</strong> 抓取的数据里，2026-08-30 添加的种子显示的是 <code translate="no" v-pre>2025-12-28</code> 和 <code translate="no" v-pre>2026-07-28</code>。这是 Real-Debrid 第一次拥有该内容的时间，而不是本实例完成下载的时间。不要用它来计算种子的年龄。</p>
+<p><strong>刚添加的已缓存种子上的 <code translate="no" v-pre>ended</code> 带有旧日期。</strong> 抓取数据中，2026-08-30 添加的种子显示的日期是 <code translate="no" v-pre>2025-12-28</code> 和 <code translate="no" v-pre>2026-07-28</code>。这是 Real-Debrid 首次拥有该内容的时间，而不是这个实例完成的时间。不要根据它计算年龄。</p>
 </li>
 <li>
-<p><strong>零节点的磁力链接在元数据解析阶段就失败了，永远到不了 webseed。</strong> Real-Debrid 在拿到种子之后确实会使用 webseed。但它无法从没有节点的磁力链接中获取种子。所以只有 webseed 的资源如果以磁力链接添加，最终会是 <code translate="no" v-pre>magnet_error</code>。这属于元数据失败，而不是 webseed 失败。从 <code translate="no" v-pre>/torrents/info</code> 看，两者表现完全相同。</p>
+<p><strong>零节点的磁力链接在元数据解析阶段就失败，永远到不了网络种子。</strong> Real-Debrid 在拿到种子之后确实会遵守网络种子。但它无法从没有节点的磁力链接获取种子。因此，只有网络种子、却以磁力链接形式添加的条目会以 <code translate="no" v-pre>magnet_error</code> 结束。这属于元数据失败，而不是网络种子失败，而两者在 <code translate="no" v-pre>/torrents/info</code> 中看起来完全一样。</p>
 </li>
 </ul>
+<hr>
 <h2 id="alldebrid">AllDebrid</h2>
 <h3 id="endpoints-1">端点</h3>
 <p><code translate="no" v-pre>v4</code> 和 <code translate="no" v-pre>v4.1</code> 不能互换，这个差异正好影响了本次测试。</p>
@@ -1233,8 +1237,9 @@ POST /v4/magnet/delete      id=&lt;id&gt;                                -&gt; 2
 <p><strong>十分钟的无进度超时会误杀健康的 AllDebrid 任务。</strong> 建议的 <code translate="no" v-pre>download_timeout_mins</code> 默认值 10，两次测试都落在这个时间窗口内。要么超时时间必须更长，要么 AllDebrid 的 <code translate="no" v-pre>Downloading</code> 且 <code translate="no" v-pre>size</code> 为 0 应当被视为一个独立阶段，计时器不对它计时。丢失名称和大小，是 AllDebrid 表示任务已分配但尚未开始的方式，并不是失败。</p>
 <p>对比之下，有一次运行立刻就开始了：Debian 13.3.0 arm64 DVD-1 从 <code translate="no" v-pre>In queue</code> 到出现真实字节计数只用了 6.5 秒。所以这段等待是排队，而不是固定的延迟。</p>
 <h3 id="the-ready-flag-is-a-real-cache-answer"><code translate="no" v-pre>ready</code> 标志是真实的缓存结果</h3>
-<p><code translate="no" v-pre>/v4/magnet/upload</code> 响应里的 <code translate="no" v-pre>ready</code> 字段，对 TorBox 也判定为已缓存的每个 hash 都是 true，对活动里下载的那两个 hash 则是 false。AllDebrid 没有单独的缓存探测接口，所以这个标志就是它的全部缓存信号。现在 zurg 会从两条添加路径（磁力链接和文件上传）中都取出它，作为 <code translate="no" v-pre>MagnetResponse.Cached</code> 返回，并同时设置 <code translate="no" v-pre>CacheKnown</code>。这样，无法回答的后端就不会被误认为是“未缓存”的结果。</p>
-<p><strong><code translate="no" v-pre>ready</code> 为 false 意味着磁力链接已经被添加了。</strong> 在不添加的情况下，没有办法向 AllDebrid 询问某个 hash 是否已缓存。因此，在 AllDebrid 上只走缓存路径时，必须把这次未命中的添加删掉。</p>
+<p>在 <code translate="no" v-pre>/v4/magnet/upload</code> 响应中，<code translate="no" v-pre>ready</code> 对 TorBox 也认为已缓存的每个 hash 都是 true；对活动实际下载的那两个 hash，它是 false。AllDebrid 没有单独的缓存探测接口，所以这个标志就是全部的缓存信号。zurg 现在会从两条添加路径（magnet 和文件上传）中都取出它，作为 <code translate="no" v-pre>MagnetResponse.Cached</code> 返回，并设置 <code translate="no" v-pre>CacheKnown</code>。这样后端无法给出答案时，就不会被误判成“未缓存”。</p>
+<p><strong><code translate="no" v-pre>ready</code> 为 false 就意味着这个 magnet 已经被添加了。</strong> 没有办法在不添加的情况下询问 AllDebrid 某个 hash 是否已缓存。因此，在 AllDebrid 上只查缓存的路径必须把这个未命中的 magnet 删除。</p>
+<hr>
 <h2 id="torbox">TorBox</h2>
 <h3 id="endpoints-2">端点</h3>
 <div id="endpoints-2-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1252,7 +1257,6 @@ POST /v1/api/torrents/controltorrent     {&quot;torrent_id&quot;:N,&quot;operati
 <code translate="no" v-pre>downloading</code>。</p>
 <p><code translate="no" v-pre>checking</code> 是 TorBox 等待元数据的阶段，而不是校验哈希的阶段。如果磁力链接对应的 swarm 一直没有响应，它会先变成 <code translate="no" v-pre>metaDL</code>，然后变成 <code translate="no" v-pre>checking</code>，并一直停在那里。随机的 40 位十六进制哈希在 910 秒上限时仍是 <code translate="no" v-pre>checking</code>，零 peer 的 Prelinger 条目在 911 秒时也是如此。TorBox 从不像 Real-Debrid 那样在 318 秒时放弃。</p>
 <p><strong>上传 <code translate="no" v-pre>.torrent</code> 文件会完全跳过这段等待，对于私有 tracker 的发布内容来说，这正是最大的区别。</strong> 2026-09-01 在上面的账户上测试时，同一个合成的私有种子用两种方式发送。以哈希方式发送：被接受并返回 <code translate="no" v-pre>torrent_id</code>，随后是 <code translate="no" v-pre>checking</code>，其 <code translate="no" v-pre>name</code> 只是光秃秃的哈希，<code translate="no" v-pre>size: -1</code>、<code translate="no" v-pre>files: null</code>、<code translate="no" v-pre>eta: 8640000</code>——TorBox 在查找一个不在 DHT 中的 swarm，它会一直找到上限，并且不会报告任何相关信息。以文件方式发送，通过 <code translate="no" v-pre>POST /torrents/createtorrent</code>，把字节放在 multipart 的 <code translate="no" v-pre>file</code> 部分中：三秒后读回，显示的是种子自己的名称、真实大小，以及 <code translate="no" v-pre>stalled (no seeds)</code>——内容同样没有人持有，但现在有了描述。关键在于阶段。<code translate="no" v-pre>size: -1</code> 的 <code translate="no" v-pre>checking</code> 映射为 <code translate="no" v-pre>StageResolvingMetadata</code>，表示仍在处理中，无法得出任何结论；<code translate="no" v-pre>stalled (no seeds)</code> 映射为 <code translate="no" v-pre>StageStalledNoPeers</code>，qBittorrent 端点可以据此采取行动。一个已缓存的发布内容在同样的三秒内读回时为 <code translate="no" v-pre>done</code>，进度 100%，并且文件列表已经在内。部件名称至关重要：用其他名称发送的文件根本不会被识别，端点会返回 <code translate="no" v-pre>MISSING_REQUIRED_OPTION</code>，&quot;You must provide either a file or magnet link&quot;。</p>
-<p>（之前的译文被驳回：代码片段不一致（<code translate="no" v-pre>maps to</code>）。请保持结构完全不变。）</p>
 <h3 id="which-wire-fields-exist-in-which-status-2">每个状态下有哪些线路字段</h3>
 <p>TorBox 在每个状态下都发送同一组键，只是改变其中的值。因此在这三者中，它最容易读。真正承载含义的是这些值。</p>
 <retype-table copy-text="| 状态 | `download_finished` | `download_present` | `cached` | `active` | `progress` | `eta` | `size` |
@@ -1747,7 +1751,6 @@ POST /v1/api/torrents/controltorrent     {&quot;torrent_id&quot;:N,&quot;operati
 </div>
 </retype-table>
 <p><strong>AllDebrid 没有可观察到的停滞特征。</strong> 一个 AllDebrid 已排队的任务和一个 AllDebrid 无法推进的任务，在网络上看起来完全相同。两者都是 <code translate="no" v-pre>statusCode</code> 为 1、<code translate="no" v-pre>size</code> 为 0，所有计数器都为零。Prelinger 条目在整个 907.8 s 上限内都处于这种状态，另外两个种子各自在这种状态下停留了十分钟，然后完成了。因此 AllDebrid 的响应中没有任何内容能区分这两者，AllDebrid 上的停滞判定只能依靠计时器。</p>
-<p>（之前的译文被拒绝：代码片段不一致。请保持结构完全一致。）</p>
 <h3 id="torbox-1">TorBox</h3>
 <retype-table copy-text="| 原始 `download_state` | 阶段 | 依据 |
 |---|---|---|
@@ -1892,7 +1895,9 @@ stalled_download_mins: 120</code></pre>
 zurg 会把它报告为 <code translate="no" v-pre>account temporarily unavailable</code>。另一个实例的日志显示，它每 15 秒就重试一次删除已经删掉的
 id。测试框架的应对办法是：删除失败后，再查一次 <code translate="no" v-pre>mylist</code>，如果种子已经不在了，就当作已删除处理。</p>
 <h3 id="real-debrid-throttling-did-not-appear">未出现 Real-Debrid 限流</h3>
-<p>九次添加、间隔 20 秒,整轮下来 451 和 429 都是零次。这和根目录 <code translate="no" v-pre>CLAUDE.md</code> 里的记录一致:6 次添加、间隔 10 秒,结果 0/6;同样 6 次、间隔 20 秒,结果 6/6。20 秒这个下限是真有用的,不是什么迷信。</p>
+<p>九次添加、间隔 20 秒，整个测试过程中没有出现一次 451 或 429。这和根目录 <code translate="no" v-pre>CLAUDE.md</code> 里的记录一致：6 次添加、间隔 10 秒，结果 0/6；同样的 6 次、间隔 20 秒，结果 6/6。
+所以 20 秒这个下限确实起作用，不是迷信。</p>
+<hr>
 <h2 id="re-running-the-campaign">重新运行测试</h2>
 <div id="re-running-the-campaign-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">export RD_TOKEN=…   # a Real-Debrid test account

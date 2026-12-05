@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -470,23 +470,32 @@
 <p>Real-Debrid   <code translate="no" v-pre>internal/realdebrid/types.go</code>
 Name = <code translate="no" v-pre>filename</code>, OriginalName = <code translate="no" v-pre>original_filename</code></p>
 <p>TorBox        <code translate="no" v-pre>internal/torbox/types.go</code>, wireTorrent.originalName
-Name = <code translate="no" v-pre>name</code>. OriginalName é o único diretório onde todos os arquivos
-ficam, quando existe exatamente um; arquivos na raiz da árvore usam
-<code translate="no" v-pre>name</code> como fallback, exceto um arquivo único solto, cujo próprio nome é
-usado.</p>
+Name = <code translate="no" v-pre>name</code>. OriginalName = o único diretório em que todos os
+arquivos ficam, quando existe exatamente um; arquivos na raiz
+da árvore usam <code translate="no" v-pre>name</code> como fallback, exceto um arquivo solto
+sozinho, cujo próprio nome é usado.</p>
 <p>AllDebrid     <code translate="no" v-pre>internal/alldebrid/types.go</code>, originalName
-Mesma regra do TorBox, aplicada sobre a lista de arquivos achatada,
+Mesma regra do TorBox, aplicada à lista achatada de arquivos,
 com fallback para o <code translate="no" v-pre>filename</code> do magnet.</p>
 <p>NZB           <code translate="no" v-pre>internal/nzb/provider.go</code>
 Name e OriginalName são ambos releaseName, e o Hash do torrent
 é o id do release. Seção 3.</p>
-<p>Como os backends de debrid derivam o OriginalName da pasta raiz do próprio torrent, duas contas com o mesmo conteúdo geram o mesmo nome de pasta.</p>
-<p>O que os dois campos do Real-Debrid significam, medido em 2026-08-27 numa conta de teste com ~84k torrents, com 252 deles amostrados somente leitura via <code translate="no" v-pre>GET /torrents/info</code>:
-<code translate="no" v-pre>original_filename</code> era sempre o nome que o torrent declarava — o nome do pack ou da pasta — em todos os casos, nunca o nome de um arquivo isolado. <code translate="no" v-pre>filename</code> não é isso. Ele colapsa para o basename de um único arquivo, e faz isso exatamente quando um único arquivo de um torrent com vários arquivos está selecionado: 90 dos 112 torrents amostrados nesse formato, contra 0 dos 34 com vários, mas não todos, selecionados e 0 dos 24 com todos selecionados.</p>
-<p>Num pack de 221 arquivos com um episódio selecionado, <code translate="no" v-pre>original_filename</code>
-retornava <code translate="no" v-pre>Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ</code> enquanto
-<code translate="no" v-pre>filename</code> retornava <code translate="no" v-pre>Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv</code>.
-Então o padrão entrega o nome do pack, e <code translate="no" v-pre>retain_rd_torrent_name: true</code> entrega o nome do arquivo individual — e é por isso que a flag está obsoleta: <code translate="no" v-pre>filename</code> segue o estado da conta, e a chave de acesso não deve seguir.</p>
+<p>Como os backends de debrid derivam o OriginalName da pasta raiz do próprio
+torrent, duas contas com o mesmo conteúdo geram o mesmo nome de pasta.</p>
+<p>O que os dois campos do Real-Debrid significam, medido em 2026-08-27 numa conta
+de teste com ~84k torrents, com 252 deles amostrados somente leitura via
+<code translate="no" v-pre>GET /torrents/info</code>: <code translate="no" v-pre>original_filename</code> era, em todos os casos, o nome que o
+torrent declarava (o nome do pack ou da pasta), e nunca o nome de um único
+arquivo. <code translate="no" v-pre>filename</code> não é isso. Ele se reduz ao nome-base de um único arquivo,
+e isso acontece exatamente quando um arquivo de um torrent com vários arquivos
+está selecionado: 90 dos 112 torrents amostrados nesse formato, contra 0 dos 34
+com vários selecionados mas não todos, e 0 dos 24 com todos selecionados. Em um
+pack de 221 arquivos com um episódio selecionado, <code translate="no" v-pre>original_filename</code> mostrava
+<code translate="no" v-pre>Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ</code>, enquanto
+<code translate="no" v-pre>filename</code> mostrava <code translate="no" v-pre>Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv</code>.
+Assim, o padrão entrega o nome do pack, e <code translate="no" v-pre>retain_rd_torrent_name: true</code> entrega
+o nome do arquivo individual. É por isso que a flag está descontinuada: <code translate="no" v-pre>filename</code>
+segue o estado da conta, e a chave de acesso não deve seguir.</p>
 <h2 id="3-nzb-release-naming">3. Nomeação de releases NZB</h2>
 <p><code translate="no" v-pre>internal/nzb/provider.go</code>, releaseName; <code translate="no" v-pre>internal/nzb/parse.go</code></p>
 <p>O id da release, que também é o seu Hash, é <code translate="no" v-pre>hex(sha1(lowercase(nzb filename)))</code>
@@ -495,35 +504,17 @@ O nome da pasta é esse FILENAME sem a extensão, a menos que o nome fique parec
 O nome do arquivo tem prioridade porque é o nome que o indexador escreveu, que o downloader salvou e que a automação usa para procurar a release, enquanto os indexadores costumam reenviar com uma linha de assunto nos metadados.
 <code translate="no" v-pre>stemLooksJunk</code>, <code translate="no" v-pre>looksLikeHash</code> e <code translate="no" v-pre>sanitizeReleaseName</code> em <code translate="no" v-pre>internal/nzb/parse.go</code> resolvem essas três questões; trate-as como caixas-pretas.</p>
 <h2 id="4-the-three-name-suffixes">4. Os três sufixos de nome</h2>
-<p><code translate="no" v-pre> {xxxxxx}</code>   Em uma pasta de release, quando dois releases DIFERENTES têm o mesmo nome:
-seis caracteres hexadecimais do próprio infohash daquele release. Dentro do
-grupo, o release ADICIONADO MAIS RECENTEMENTE mantém o nome puro e
-todos os outros recebem a tag. Isso é decidido uma vez a cada atualização, por uma passagem
-que enxerga a biblioteca inteira, e fica salvo como KeySuffixed, então
-GetKey continua sendo uma função pura do torrent
-(<code translate="no" v-pre>internal/torrent/key.go</code>, disambiguateNames). Um torrent do RD e um NZB do
-mesmo release são dois releases diferentes aqui, já que o hash de um NZB é um sha1 do nome do arquivo.</p>
-<p><code translate="no" v-pre> (tag).ext</code>  Em um ARQUIVO cujo nome base se repete dentro de um mesmo release, já que o zurg
-achata a árvore de um torrent em um único diretório. A tag é o
-diretório que já diferencia os arquivos em conflito (o componente de caminho
-mais raso que é distinto dentro do grupo), senão seis caracteres hexadecimais do sha1 do
-caminho do arquivo. Qual profundidade se qualifica, e o que um componente pode levar
-para um nome de arquivo, são <code translate="no" v-pre>dupeTags</code> e <code translate="no" v-pre>sanitizeTag</code> em
-<code translate="no" v-pre>internal/torrent/dupenames.go</code>; trate ambos como opacos. O
-grupo são todos os arquivos da listagem, selecionados ou não, então um
-arquivo que deixa de ser selecionado continua resolvendo para a chave sob a qual foi registrado. <code translate="no" v-pre>__magic__</code> é a
-única exceção: ele mostra a árvore real do release sem tags, porque as pastas
-diferenciam os arquivos ali — seção 8.</p>
-<p><code translate="no" v-pre>_xxxxxxxx</code>   Em um nome de arquivo NO DISCO cuja entrada tinha qualquer caractere não ASCII:
-oito caracteres hexadecimais do sha256 dessa entrada. Seção 6. Nunca
-aparece na montagem.</p>
+<p>Existem três formatos de sufixo. Eles não têm relação entre si.</p>
+<p><code translate="no" v-pre> {xxxxxx}</code>   Em uma pasta de release, quando dois releases DIFERENTES têm o mesmo nome: seis caracteres hexadecimais do próprio infohash daquele release. Dentro do grupo, o release MAIS RECENTEMENTE ADICIONADO mantém o nome puro e todos os outros recebem a tag. Isso é decidido uma vez a cada refresh, por uma passagem que enxerga a biblioteca inteira, e é salvo como KeySuffixed, para que GetKey continue sendo uma função pura do torrent (<code translate="no" v-pre>internal/torrent/key.go</code>, disambiguateNames). Um torrent do RD e um NZB do mesmo release são dois releases diferentes aqui, já que o hash de um NZB é um sha1 do nome do arquivo.</p>
+<p><code translate="no" v-pre> (tag).ext</code>  Em um ARQUIVO cujo nome base se repete dentro de um mesmo release, já que o zurg achata a árvore de um torrent em um único diretório. A tag é o diretório que já diferencia os arquivos em colisão: o componente de caminho mais raso que é distinto dentro do grupo; se nenhum existir, seis caracteres hexadecimais de sha1 do caminho do arquivo. Qual profundidade serve, e o que um componente pode carregar para dentro de um nome de arquivo, são <code translate="no" v-pre>dupeTags</code> e <code translate="no" v-pre>sanitizeTag</code> em <code translate="no" v-pre>internal/torrent/dupenames.go</code>; trate ambos como opacos. O grupo é formado por todos os arquivos da listagem, selecionados ou não, então um arquivo que deixa de ser selecionado continua resolvendo para a chave sob a qual foi registrado. <code translate="no" v-pre>__magic__</code> é a única exceção: ele mostra a árvore real do release, sem tags, porque ali os diretórios já diferenciam os arquivos. Veja a seção 8.</p>
+<p><code translate="no" v-pre>_xxxxxxxx</code>   Em um nome de arquivo NO DISCO cuja entrada tinha qualquer caractere não ASCII: oito caracteres hexadecimais de sha256 dessa entrada. Seção 6. Nunca aparece no mount.</p>
 <h2 id="5-file-names-inside-a-release">5. Nomes de arquivos dentro de um release</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>. VisibleName(key, file) é a única autoridade para o nome que a montagem mostra e para o nome que uma busca precisa bater. Ele usa um File.Rename quando existe um e <code translate="no" v-pre>ignore_renames</code> está como false; caso contrário, usa a chave de SelectedFiles, que já traz a tag da seção 4. GetFilename retorna <code translate="no" v-pre>filepath.Base(file.Path)</code>, então descarta essa tag. Tanto a exibição quanto a busca precisam passar pelo VisibleName, senão uma requisição para um nome com tag não encontra nada, enquanto N arquivos compartilham o mesmo nome puro.</p>
 <h2 id="6-on-disk-filenames">6. Nomes de arquivos no disco</h2>
 <p><code translate="no" v-pre>internal/torrent/utils.go</code>, sanitizeFilename — opaco, e se aplica SOMENTE aos arquivos que o zurg grava no host (<code translate="no" v-pre>data/&lt;name&gt;.zurgtorrent</code> e a árvore de STRM), nunca ao que o mount serve. É bem mais agressiva do que qualquer coisa acima: uma release cuja pasta no mount é <code translate="no" v-pre>Три богатыря</code> tem um arquivo de cache cujo nome é uma sequência de underscores mais o sufixo <code translate="no" v-pre>_xxxxxxxx</code>, que o mantém distinto do próximo título em cirílico. É um namespace diferente, e não deve bater com o outro.</p>
 <h2 id="7-archive-interiors">7. Conteúdo de arquivos compactados</h2>
-<p>A release servido a partir de um RAR, ZIP ou 7z lista o conteúdo do arquivo, e não os seus volumes. Duas regras mudam como esses itens são chamados.</p>
-<p><code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) remove os diretórios de nível superior que envolvem o arquivo inteiro. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) apresenta um único payload ofuscado com o nome do RELEASE, movendo todas as entradas que compartilham o mesmo nome base com ele. O que conta como ofuscado é <code translate="no" v-pre>looksObfuscated</code>, no mesmo arquivo, que é a porta do zurg para o teste do SABnzbd: opaco, junto com as proteções ao redor dele. Nada é reescrito no disco, e <code translate="no" v-pre>archiveName</code> também resolve a grafia original do próprio arquivo.</p>
+<p>Uma release servida de um RAR, ZIP ou 7z lista o conteúdo do arquivo em vez de seus volumes, e duas regras mudam como esses itens são chamados.
+<code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) remove os diretórios raiz que envolvem o arquivo inteiro; <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) apresenta um único payload ofuscado com o nome da RELEASE, movendo toda entrada que compartilhe o mesmo radical com ele. O que conta como ofuscado é <code translate="no" v-pre>looksObfuscated</code> no mesmo arquivo, o port do teste do SABnzbd feito pelo zurg — opaco, junto com as guardas ao redor dele. Nada é reescrito no disco, e <code translate="no" v-pre>archiveName</code> também resolve a grafia original do próprio arquivo.</p>
 <h2 id="8-directory-names">8. Nomes de diretórios</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>, <code translate="no" v-pre>internal/torrent/provider_directories.go</code></p>
 <p>Embutidos e reservados:</p>

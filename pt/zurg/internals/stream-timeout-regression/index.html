@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -447,15 +447,16 @@
 </doc-codeblock></div>
 <p>Nessa altura, a resposta <code translate="no" v-pre>206</code> já tinha sido enviada e não podia mais ser trocada por um status de erro. Com o log de requisições desativado, nada informava por que o corpo tinha ficado incompleto. Por isso, o cliente downstream via uma resposta de conteúdo parcial aparentemente bem-sucedida, cujo corpo terminava antes do tamanho anunciado.</p>
 <h2 id="regression-history">Histórico da regressão</h2>
+<p>Os commits relevantes formam uma cadeia mais longa do que a nightly em que o problema foi relatado:</p>
 <retype-table copy-text="| Data | Commit | Efeito |
 |---|---|---|
-| 2024-06-28 | `c3aea427` | Direcionou a leitura de serving existente por `DownloadFile`. Isso preservou o comportamento, porque o cliente de download ainda não tinha um timeout para a requisição inteira. |
-| 2024-11-17 | `6edeaa8c` | Adicionou `http.Client.Timeout` ao cliente de download. Esta é a regressão que começou a cortar o corpo de respostas proxied comuns. |
-| 2026-02-26 | `dea98d34` | Diagnosticou corretamente o mesmo corte de 15 segundos nas leituras de arquivos RAR, adicionou um cliente de streaming sem timeout e moveu apenas o caminho RAR para ele. O serving de arquivos comuns continuou em `DownloadFile`. |
-| 2026-08-02 | `e9318e66` | Moveu os downloads para a interface multi-provedor `debrid.Provider` e manteve a chamada de serving comum sem alterações. Não criou o bug do Real-Debrid, mas novos provedores baseados em HTTP herdaram o método inseguro. |
-| 2026-08-21 | `fc2a21f` | O nightly usado no relato. Ele continha o bug, mas não o introduziu. |
-| 2026-08-21 | `41db7245` | Mudou a reprodução proxied comum para usar `DownloadFileStreaming` e adicionou o primeiro teste de regressão de timeout de ponta a ponta. |
-| 2026-08-21 | `eff972b8` | Tornou o `DownloadFile` de todo provedor HTTP sem timeout, como uma proteção estrutural, e ampliou a cobertura para Real-Debrid, AllDebrid, TorBox e um controle de NZB. |">
+| 2024-06-28 | `c3aea427` | Direcionou a leitura de entrega existente para `DownloadFile`. Isso preservou o comportamento, porque o cliente de download ainda não tinha timeout para a requisição inteira. |
+| 2024-11-17 | `6edeaa8c` | Adicionou `http.Client.Timeout` ao cliente de download. Foi essa regressão que começou a truncar os corpos de respostas servidas via proxy. |
+| 2026-02-26 | `dea98d34` | Diagnosticou corretamente o mesmo corte de 15 segundos nas leituras de arquivos RAR, adicionou um cliente de streaming sem timeout e moveu apenas o caminho do RAR para ele. A entrega de arquivos comuns continuou em `DownloadFile`. |
+| 2026-08-02 | `e9318e66` | Moveu os downloads para trás da interface `debrid.Provider`, que suporta vários provedores, e manteve a chamada de entrega comum sem alterações. Não criou o bug do Real-Debrid, mas os novos provedores baseados em HTTP herdaram o método inseguro. |
+| 2026-08-21 | `fc2a21f` | A nightly usada no relatório. Ela tinha o bug, mas não o introduziu. |
+| 2026-08-21 | `41db7245` | Mudou a reprodução comum via proxy para usar `DownloadFileStreaming` e adicionou o primeiro teste de regressão de timeout de ponta a ponta. |
+| 2026-08-21 | `eff972b8` | Tornou o `DownloadFile` de todos os provedores HTTP sem timeout, como uma proteção estrutural, e ampliou a cobertura para Real-Debrid, AllDebrid, TorBox e um controle NZB. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -469,43 +470,43 @@
 <tr>
 <td>2024-06-28</td>
 <td><code translate="no" v-pre>c3aea427</code></td>
-<td>Direcionou a leitura de serving existente por <code translate="no" v-pre>DownloadFile</code>. Isso preservou o comportamento, porque o cliente de download ainda não tinha um timeout para a requisição inteira.</td>
+<td>Direcionou a leitura de entrega existente para <code translate="no" v-pre>DownloadFile</code>. Isso preservou o comportamento, porque o cliente de download ainda não tinha timeout para a requisição inteira.</td>
 </tr>
 <tr>
 <td>2024-11-17</td>
 <td><code translate="no" v-pre>6edeaa8c</code></td>
-<td>Adicionou <code translate="no" v-pre>http.Client.Timeout</code> ao cliente de download. Esta é a regressão que começou a cortar o corpo de respostas proxied comuns.</td>
+<td>Adicionou <code translate="no" v-pre>http.Client.Timeout</code> ao cliente de download. Foi essa regressão que começou a truncar os corpos de respostas servidas via proxy.</td>
 </tr>
 <tr>
 <td>2026-02-26</td>
 <td><code translate="no" v-pre>dea98d34</code></td>
-<td>Diagnosticou corretamente o mesmo corte de 15 segundos nas leituras de arquivos RAR, adicionou um cliente de streaming sem timeout e moveu apenas o caminho RAR para ele. O serving de arquivos comuns continuou em <code translate="no" v-pre>DownloadFile</code>.</td>
+<td>Diagnosticou corretamente o mesmo corte de 15 segundos nas leituras de arquivos RAR, adicionou um cliente de streaming sem timeout e moveu apenas o caminho do RAR para ele. A entrega de arquivos comuns continuou em <code translate="no" v-pre>DownloadFile</code>.</td>
 </tr>
 <tr>
 <td>2026-08-02</td>
 <td><code translate="no" v-pre>e9318e66</code></td>
-<td>Moveu os downloads para a interface multi-provedor <code translate="no" v-pre>debrid.Provider</code> e manteve a chamada de serving comum sem alterações. Não criou o bug do Real-Debrid, mas novos provedores baseados em HTTP herdaram o método inseguro.</td>
+<td>Moveu os downloads para trás da interface <code translate="no" v-pre>debrid.Provider</code>, que suporta vários provedores, e manteve a chamada de entrega comum sem alterações. Não criou o bug do Real-Debrid, mas os novos provedores baseados em HTTP herdaram o método inseguro.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>fc2a21f</code></td>
-<td>O nightly usado no relato. Ele continha o bug, mas não o introduziu.</td>
+<td>A nightly usada no relatório. Ela tinha o bug, mas não o introduziu.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>41db7245</code></td>
-<td>Mudou a reprodução proxied comum para usar <code translate="no" v-pre>DownloadFileStreaming</code> e adicionou o primeiro teste de regressão de timeout de ponta a ponta.</td>
+<td>Mudou a reprodução comum via proxy para usar <code translate="no" v-pre>DownloadFileStreaming</code> e adicionou o primeiro teste de regressão de timeout de ponta a ponta.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>eff972b8</code></td>
-<td>Tornou o <code translate="no" v-pre>DownloadFile</code> de todo provedor HTTP sem timeout, como uma proteção estrutural, e ampliou a cobertura para Real-Debrid, AllDebrid, TorBox e um controle de NZB.</td>
+<td>Tornou o <code translate="no" v-pre>DownloadFile</code> de todos os provedores HTTP sem timeout, como uma proteção estrutural, e ampliou a cobertura para Real-Debrid, AllDebrid, TorBox e um controle NZB.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>A correção do RAR de fevereiro foi o quase-acerto importante. A mensagem do commit diz explicitamente que <code translate="no" v-pre>http.Client.Timeout</code> cobre o corpo da resposta e que o timeout padrão de 15 segundos estava matando os streams RAR. O diagnóstico estava correto, mas a correção ficou restrita ao leitor RAR. Manter os métodos separados <code translate="no" v-pre>DownloadFile</code> e <code translate="no" v-pre>DownloadFileStreaming</code> permitiu que o caminho de serving comum mantivesse a escolha insegura por mais seis meses.</p>
+<p>O quase-acerto importante foi a correção de RAR de fevereiro. A mensagem do commit afirma explicitamente que <code translate="no" v-pre>http.Client.Timeout</code> cobre o corpo da resposta e que o padrão de 15 segundos estava matando os streams de RAR. O diagnóstico estava correto, mas a correção ficou restrita ao leitor de RAR. Manter os métodos <code translate="no" v-pre>DownloadFile</code> e <code translate="no" v-pre>DownloadFileStreaming</code> separados permitiu que o caminho de entrega comum mantivesse a escolha insegura por mais seis meses.</p>
 <h2 id="why-it-stayed-hidden">Por que ficou escondido</h2>
 <p>Vários fatores esconderam a regressão por cerca de 21 meses:</p>
 <ol>

@@ -136,12 +136,10 @@ Dein GitHub-Token wird verschlüsselt auf dem Gerät gespeichert. Wenn du die Ap
 
 ## Limits
 
-Du hast eine Liste, also gehe ich nach den Regeln vor: Formatierung und Link bleiben unverändert, Button-Namen bleiben englisch.
-
-- **Das Gerät ist der Server.** Lass es eingeschaltet, verbunden und am Strom. Videos zu konvertieren dauert auf einer günstigen Box lange.
-- **Zu Hause wird es abgespielt.** Unterwegs brauchen die Plex-Apps eine HTTPS-Adresse, die das Gerät erreicht. Dafür musst du einen Port-Forward auf deinem Router einrichten. Siehe [Use it outside your home](../../rex/with-zurg.md#use-it-outside-your-home-optional).
-- **Usenet braucht 64-Bit-Android.** Ein 32-Bit-Gerät unterstützt nur Debrid-Bibliotheken.
-- **Nicht im Google Play Store.** Es aktualisiert sich innerhalb der App, unter **Updates**.
+- **Das Gerät ist der Server.** Lass es eingeschaltet, verbunden und am Strom. Videokonvertierung ist auf einem billigen Gerät langsam.
+- **Zuhause wird abgespielt.** Unterwegs brauchen die Plex-Apps eine HTTPS-Adresse, die das Gerät erreicht. Dafür ist eine Portweiterleitung auf deinem Router nötig. Siehe [Use it outside your home](../../rex/with-zurg.md#use-it-outside-your-home-optional).
+- **Usenet braucht 64-Bit-Android.** Ein 32-Bit-Gerät betreibt nur Debrid-Bibliotheken.
+- **Nicht im Google Play Store.** Die App aktualisiert sich selbst über **Updates** in der App.
 
 ## Fehlerbehebung {#troubleshooting}
 

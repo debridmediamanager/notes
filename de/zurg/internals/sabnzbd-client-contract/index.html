@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1046,15 +1046,16 @@ everything else                               -&gt; Downloading   (:93)</code></
 <ul>
 <li>
 <p><code translate="no" v-pre>mode=retry&amp;value={id}</code> (<code translate="no" v-pre>SabnzbdProxy.cs:148-160</code>, Antwort <code translate="no" v-pre>{status, nzo_id}</code> →
-<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>). <code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> hat <strong>keinen Aufrufer</strong> in beiden Repos.</p>
+<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>). <code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> hat in beiden Repos <strong>keinen Aufrufer</strong>.</p>
 </li>
 <li>
-<p><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code> (<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>, also <code translate="no" v-pre>mode=get_cats</code>) ist <strong>komplett unreferenziert</strong> in beiden Repos.</p>
+<p><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code> (<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>, also <code translate="no" v-pre>mode=get_cats</code>) wird in beiden Repos <strong>gar nicht referenziert</strong>.</p>
 </li>
 <li>
 <p><code translate="no" v-pre>Sabnzbd.ValidatePath</code> (<code translate="no" v-pre>Sabnzbd.cs:576-592</code>) ist privat und wird nie aufgerufen (toter Code).</p>
 </li>
 </ul>
+<hr>
 <h2 id="2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling">2. <code translate="no" v-pre>SabnzbdDownloadStatus</code> und <code translate="no" v-pre>SabnzbdPriority</code> — genaue Mitglieder, Behandlung von unbekannten Werten und null</h2>
 <h3 id="21-sabnzbdprioritycs-complete-file">2.1 <code translate="no" v-pre>SabnzbdPriority.cs</code> (komplette Datei)</h3>
 <div id="21-sabnzbdprioritycs-complete-file-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1131,26 +1132,13 @@ everything else                               -&gt; Downloading   (:93)</code></
 }</code></pre>
 </doc-codeblock></div>
 <ul>
-<li>
-<p><strong>Kein Konverter pro Eigenschaft.</strong> Der global registrierte
-<code translate="no" v-pre>StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }</code> (<code translate="no" v-pre>Json.cs:32</code>) übernimmt das.</p>
-</li>
-<li>
-<p>Ein <strong>unbekannter Name wirft eine Exception</strong> (Newtonsoft <code translate="no" v-pre>EnumUtils.ParseEnum</code> → <code translate="no" v-pre>JsonSerializationException</code>).
-Und weil <code translate="no" v-pre>GetQueue</code>/<code translate="no" v-pre>GetHistory</code> <code translate="no" v-pre>Json.Deserialize</code> verwenden (nicht Try), schlägt der <em>gesamte</em> Queue- oder History-Aufruf fehl. <strong>Sende niemals einen Status, der nicht in dieser Liste steht.</strong></p>
-</li>
-<li>
-<p>Schreib SABs kanonische Schreibweisen genau so wie oben (<code translate="no" v-pre>&quot;Downloading&quot;</code>, <code translate="no" v-pre>&quot;QuickCheck&quot;</code>, <code translate="no" v-pre>&quot;Completed&quot;</code>,
-<code translate="no" v-pre>&quot;Failed&quot;</code>, <code translate="no" v-pre>&quot;Propagating&quot;</code>, ...). Newtonsofts Enum-Zuordnung fällt zwar auf Groß-/Kleinschreibung-egal zurück,
-aber nur die exakte Schreibweise solltest du dir wirklich zunutze machen.</p>
-</li>
-<li>
-<p>Ganzzahlen werden auch akzeptiert (<code translate="no" v-pre>AllowIntegerValues</code> ist standardmäßig true), aber verwende sie nicht.</p>
-</li>
-<li>
-<p>Ein JSON-<code translate="no" v-pre>null</code> für <code translate="no" v-pre>status</code> wird von <code translate="no" v-pre>NullValueHandling.Ignore</code> ignoriert und das Mitglied bleibt <code translate="no" v-pre>Grabbing</code> (0). Ein Queue-Slot wird dann stillschweigend zu <code translate="no" v-pre>Queued</code>, ein History-Slot stillschweigend zu <code translate="no" v-pre>Downloading</code>. Sende immer einen expliziten Status.</p>
-</li>
+<li><strong>Kein Konverter pro Property.</strong> Der global registrierte <code translate="no" v-pre>StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }</code> (<code translate="no" v-pre>Json.cs:32</code>) übernimmt das.</li>
+<li>Ein <strong>unbekannter Name wirft eine Exception</strong> (Newtonsoft <code translate="no" v-pre>EnumUtils.ParseEnum</code> → <code translate="no" v-pre>JsonSerializationException</code>). Da <code translate="no" v-pre>GetQueue</code>/<code translate="no" v-pre>GetHistory</code> <code translate="no" v-pre>Json.Deserialize</code> verwenden (nicht Try), schlägt der <em>gesamte</em> Queue- oder History-Aufruf fehl. <strong>Sende nie einen Status, der nicht in dieser Liste steht.</strong></li>
+<li>Verwende die kanonischen SAB-Schreibweisen genau so wie oben (<code translate="no" v-pre>&quot;Downloading&quot;</code>, <code translate="no" v-pre>&quot;QuickCheck&quot;</code>, <code translate="no" v-pre>&quot;Completed&quot;</code>, <code translate="no" v-pre>&quot;Failed&quot;</code>, <code translate="no" v-pre>&quot;Propagating&quot;</code>, ...). Newtonsofts Enum-Matching fällt zwar auf Groß-/Kleinschreibung-unabhängig zurück, aber nur die exakte Schreibweise ist wirklich verlässlich.</li>
+<li>Ganzzahlen werden ebenfalls akzeptiert (<code translate="no" v-pre>AllowIntegerValues</code> ist standardmäßig true), aber verwende sie nicht.</li>
+<li>Ein JSON-<code translate="no" v-pre>null</code> für <code translate="no" v-pre>status</code> wird durch <code translate="no" v-pre>NullValueHandling.Ignore</code> ignoriert, und das Member bleibt <code translate="no" v-pre>Grabbing</code> (0). Ein Queue-Slot wird dann stillschweigend zu <code translate="no" v-pre>Queued</code>, ein History-Slot stillschweigend zu <code translate="no" v-pre>Downloading</code>. Sende immer einen expliziten Status.</li>
 </ul>
+<hr>
 <h2 id="3-get_config-exactly-what-is-read-and-the-validation-rules">3. <code translate="no" v-pre>get_config</code>: genau was gelesen wird und die Validierungsregeln</h2>
 <h3 id="31-the-model--sabnzbdcategorycs">3.1 Das Modell — <code translate="no" v-pre>SabnzbdCategory.cs</code></h3>
 <p>Diese Datei enthält <code translate="no" v-pre>SabnzbdConfig</code>, <code translate="no" v-pre>SabnzbdConfigMisc</code>, <code translate="no" v-pre>SabnzbdCategory</code> <strong>und</strong> <code translate="no" v-pre>SabnzbdSorter</code>.
@@ -1942,10 +1930,12 @@ switch (importMode)
 <p><code translate="no" v-pre>PathEquals</code> (<code translate="no" v-pre>PathExtensions.cs:55-73</code>) normalisiert Unicode, verwendet <code translate="no" v-pre>DiskProviderBase.PathStringComparison</code> (<code translate="no" v-pre>OrdinalIgnoreCase</code> unter Windows, <code translate="no" v-pre>Ordinal</code> sonst – <code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskProviderBase.cs:17-23</code>) und prüft erneut mit <code translate="no" v-pre>CleanFilePath()</code> (unempfindlich gegenüber einem abschließenden Schrägstrich).</p>
 <p>Beide Versionen werden bei <code translate="no" v-pre>ProviderUpdatedEvent</code> / <code translate="no" v-pre>ProviderDeletedEvent</code> / <code translate="no" v-pre>ModelEvent&lt;RootFolder&gt;</code> / <code translate="no" v-pre>ModelEvent&lt;RemotePathMapping&gt;</code> erneut ausgeführt. Radarr fügt bei <code translate="no" v-pre>:17</code> zusätzlich <code translate="no" v-pre>[CheckOn(typeof(ProviderAddedEvent&lt;IDownloadClient&gt;))]</code> hinzu. Das Ergebnis ist <code translate="no" v-pre>HealthCheckResult.Warning</code> mit dem Anker <code translate="no" v-pre>#downloads-in-root-folder</code>. Die Meldung setzt in Sonarr <code translate="no" v-pre>folder.FullPath</code> und in Radarr <code translate="no" v-pre>folder.Path</code> ein (jeweils <code translate="no" v-pre>:60</code>). Beide schlucken <code translate="no" v-pre>DownloadClientException</code> und <code translate="no" v-pre>HttpRequestException</code> stillschweigend (Debug-Log) und protokollieren jede andere Exception als Fehler.</p>
 <h3 id="62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs">6.2 <code translate="no" v-pre>RemotePathMappingCheck</code> — der lokale Client-Pfad (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs</code>)</h3>
-<p>Kurzschluss bei <code translate="no" v-pre>:51-54</code>: Wenn <code translate="no" v-pre>EnableCompletedDownloadHandling</code> ausgeschaltet ist, macht die Prüfung nichts.</p>
+<p>Kurzschluss bei <code translate="no" v-pre>:51-54</code>: Wenn <code translate="no" v-pre>EnableCompletedDownloadHandling</code> aus ist, macht die Prüfung nichts.</p>
 <p>Für jeden <code translate="no" v-pre>folder</code> in <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code>:</p>
 <ol>
-<li><strong><code translate="no" v-pre>!folder.IsValid</code></strong> (<code translate="no" v-pre>:68</code>): <code translate="no" v-pre>OsPath.IsValid</code> = <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code> (<code translate="no" v-pre>OsPath.cs:228</code>). Auf Nicht-Windows-Systemen läuft das auf <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> plus eine Prüfung mit <code translate="no" v-pre>Path.GetInvalidPathChars()</code> hinaus (<code translate="no" v-pre>PathExtensions.cs:143-182</code>, <code translate="no" v-pre>:403-411</code>). Fehler, in dieser Reihenfolge:
+<li>
+<p><strong><code translate="no" v-pre>!folder.IsValid</code></strong> (<code translate="no" v-pre>:68</code>) — <code translate="no" v-pre>OsPath.IsValid</code> = <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code>
+(<code translate="no" v-pre>OsPath.cs:228</code>). Auf Nicht-Windows läuft das auf <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> plus einen Scan mit <code translate="no" v-pre>Path.GetInvalidPathChars()</code> hinaus (<code translate="no" v-pre>PathExtensions.cs:143-182</code>, <code translate="no" v-pre>:403-411</code>). Fehler, in dieser Reihenfolge:</p>
 <ul>
 <li><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code> (Radarr-Schlüssel: <code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>), Anker <code translate="no" v-pre>#bad-remote-path-mapping</code></li>
 <li><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>BadDockerPath</code>, Anker <code translate="no" v-pre>#docker-bad-remote-path-mapping</code></li>
@@ -1960,13 +1950,16 @@ switch (importMode)
 </ul>
 </li>
 </ol>
-<p><strong>Für einen lokalen Client (<code translate="no" v-pre>IsLocalhost</code> true, nicht Docker) bleiben damit genau zwei Anforderungen übrig:</strong> Der gemeldete Output-Root-Ordner muss ein absoluter Pfad <em>für das Betriebssystem sein, auf dem Sonarr/Radarr läuft</em>, und er muss <strong>auf dem Sonarr/Radarr-Host als Verzeichnis existieren</strong>. <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> muss für den *arr-Prozess sichtbar sein, nicht nur für den Emulator. <strong>Eine Schreibbarkeitsprüfung gibt es hier nicht.</strong></p>
-<p>Der ereignisgesteuerte Overload (<code translate="no" v-pre>:178-368</code>) wird bei <code translate="no" v-pre>EpisodeImportFailedEvent</code> ausgelöst (Radarr: <code translate="no" v-pre>MovieImportFailedEvent</code>). Er ruft außerdem, das ist wichtig, <code translate="no" v-pre>client.GetItems()</code> erneut auf, um den <code translate="no" v-pre>OutputPath</code> des fehlgeschlagenen Downloads nachzuschlagen (<code translate="no" v-pre>:232</code>).</p>
-<p>Kein Health Check verlangt, dass der Output-Ordner <em>beschreibbar</em> ist. <code translate="no" v-pre>FolderWritable</code> (<code translate="no" v-pre>DiskProviderBase.cs:126-143</code> bei Sonarr / <code translate="no" v-pre>:127-144</code> bei Radarr), das <code translate="no" v-pre>sonarr_write_test.txt</code> bzw. <code translate="no" v-pre>radarr_write_test.txt</code> schreibt und wieder löscht, wird von <code translate="no" v-pre>RootFolderService.Add</code> (Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) und von <code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>) verwendet. <strong><code translate="no" v-pre>TestFolder</code> wird vom SAB-Client aber nie aufgerufen.</strong></p>
+<p><strong>Bei einem lokalen Client (<code translate="no" v-pre>IsLocalhost</code> true, nicht Docker) bleiben genau zwei Anforderungen:</strong>
+der gemeldete Output-Root-Ordner muss ein absoluter Pfad <em>für das Betriebssystem sein, auf dem Sonarr/Radarr läuft</em>, und er
+muss <strong>auf dem Sonarr/Radarr-Host als Verzeichnis existieren</strong>. <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> muss für den *arr-Prozess sichtbar sein, nicht nur für den Emulator. <strong>Eine Schreibbarkeitsprüfung gibt es hier nicht.</strong></p>
+<p>Die ereignisgesteuerte Überladung (<code translate="no" v-pre>:178-368</code>) wird bei <code translate="no" v-pre>EpisodeImportFailedEvent</code> ausgelöst (Radarr: <code translate="no" v-pre>MovieImportFailedEvent</code>) und ruft, das ist wichtig, <code translate="no" v-pre>client.GetItems()</code> erneut auf, um den <code translate="no" v-pre>OutputPath</code> des fehlgeschlagenen Downloads nachzuschlagen (<code translate="no" v-pre>:232</code>).</p>
+<p>Keine Health-Check-Prüfung verlangt, dass der Output-Ordner <em>schreibbar</em> ist. <code translate="no" v-pre>FolderWritable</code> (<code translate="no" v-pre>DiskProviderBase.cs:126-143</code> Sonarr / <code translate="no" v-pre>:127-144</code> Radarr) — das <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code> schreibt und wieder löscht — wird von <code translate="no" v-pre>RootFolderService.Add</code> (Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) und von <code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>) genutzt, und <strong><code translate="no" v-pre>TestFolder</code> wird vom SAB-Client nie aufgerufen.</strong></p>
+<hr>
 <h2 id="7-sonarr-vs-radarr--the-complete-diff">7. Sonarr vs. Radarr — der vollständige Unterschied</h2>
-<p>Jede abgerufene Datei wurde mit diff verglichen. Ergebnisse:</p>
-<p><strong>Byte-identisch, bis auf eine UTF-8-BOM bei den Sonarr-Kopien (Zeilennummern stimmen daher exakt überein):</strong></p>
-<p><code translate="no" v-pre>SabnzbdCategory.cs</code> (auf beiden Seiten kein BOM, wirklich identisch), <code translate="no" v-pre>SabnzbdDownloadStatus.cs</code>,
+<p>Jede abgerufene Datei wurde per Diff verglichen. Ergebnisse:</p>
+<p><strong>Byte-identisch bis auf ein UTF-8-BOM bei den Sonarr-Kopien</strong> (die Zeilennummern stimmen daher exakt überein):</p>
+<p><code translate="no" v-pre>SabnzbdCategory.cs</code> (auf keiner Seite ein BOM, also wirklich identisch), <code translate="no" v-pre>SabnzbdDownloadStatus.cs</code>,
 <code translate="no" v-pre>SabnzbdPriority.cs</code>, <code translate="no" v-pre>SabnzbdFullStatus.cs</code>, <code translate="no" v-pre>SabnzbdJsonError.cs</code>, <code translate="no" v-pre>SabnzbdQueue.cs</code>,
 <code translate="no" v-pre>SabnzbdQueueItem.cs</code>, <code translate="no" v-pre>SabnzbdHistory.cs</code>, <code translate="no" v-pre>SabnzbdHistoryItem.cs</code>,
 <code translate="no" v-pre>JsonConverters/*.cs</code> (alle drei), <code translate="no" v-pre>Responses/*.cs</code> (alle sechs),
@@ -1975,7 +1968,8 @@ switch (importMode)
 <ul>
 <li>
 <p><code translate="no" v-pre>Sabnzbd.cs</code> — <code translate="no" v-pre>:40-52</code> (<code translate="no" v-pre>AddFromNzbFile</code>; Radarrs Aktualitätstest ist
-<code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code> statt Sonarrs <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code>), <code translate="no" v-pre>:190</code>, <code translate="no" v-pre>:251</code>, <code translate="no" v-pre>:265/269/273</code>, <code translate="no" v-pre>:458</code>, sowie alle <code translate="no" v-pre>NzbDroneValidationFailure</code>-Feldnamen in
+<code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code>, Sonarrs ist <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code>),
+<code translate="no" v-pre>:190</code>, <code translate="no" v-pre>:251</code>, <code translate="no" v-pre>:265/269/273</code>, <code translate="no" v-pre>:458</code>, und jeder <code translate="no" v-pre>NzbDroneValidationFailure</code>-Feldname in
 <code translate="no" v-pre>TestCategory</code> (<code translate="no" v-pre>&quot;TvCategory&quot;</code> → <code translate="no" v-pre>&quot;MovieCategory&quot;</code>).</p>
 </li>
 <li>
@@ -1984,7 +1978,7 @@ switch (importMode)
 <li>
 <p><code translate="no" v-pre>SabnzbdSettings.cs</code> — Standardwerte <code translate="no" v-pre>TvCategory = &quot;tv&quot;</code> vs. <code translate="no" v-pre>MovieCategory = &quot;movies&quot;</code>;
 <code translate="no" v-pre>RecentTvPriority</code>/<code translate="no" v-pre>OlderTvPriority</code> vs. <code translate="no" v-pre>RecentMoviePriority</code>/<code translate="no" v-pre>OlderMoviePriority</code>
-(beide Standard <code translate="no" v-pre>(int)SabnzbdPriority.Default</code>). Der Validator ist sonst identisch: <code translate="no" v-pre>Host</code> gültig,
+(beide haben als Standard <code translate="no" v-pre>(int)SabnzbdPriority.Default</code>). Der Validator ist ansonsten identisch: <code translate="no" v-pre>Host</code> gültig,
 <code translate="no" v-pre>Port</code> 1–65535, <code translate="no" v-pre>ApiKey</code> erforderlich, wenn Username leer ist, <code translate="no" v-pre>Username</code>/<code translate="no" v-pre>Password</code> erforderlich, wenn ApiKey
 leer ist, Kategorie <code translate="no" v-pre>NotEmpty</code> <strong>als Warnung</strong>.</p>
 </li>
@@ -1993,25 +1987,26 @@ leer ist, Kategorie <code translate="no" v-pre>NotEmpty</code> <strong>als Warnu
 behandelt HTTP <code translate="no" v-pre>410 Gone</code> wie <code translate="no" v-pre>404</code> (<code translate="no" v-pre>:63</code>), wenn die NZB vom Indexer geholt wird. <strong>Das betrifft den Indexer, nicht SAB.</strong></p>
 </li>
 <li>
-<p><code translate="no" v-pre>DownloadClientBase.cs</code> — nur das wörtliche &quot;Sonarr&quot;/&quot;Radarr&quot; im Detailtext von <code translate="no" v-pre>TestFolder</code>.</p>
+<p><code translate="no" v-pre>DownloadClientBase.cs</code> — nur die wörtlichen &quot;Sonarr&quot;/&quot;Radarr&quot; im Detailtext von <code translate="no" v-pre>TestFolder</code>.</p>
 </li>
 <li>
-<p><code translate="no" v-pre>RemotePathMappingCheck.cs</code> — Namen der Lokalisierungsschlüssel (<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> vs. <code translate="no" v-pre>RemotePathMappingCheck*</code>), <code translate="no" v-pre>EpisodeImportFailedEvent</code> vs. <code translate="no" v-pre>MovieImportFailedEvent</code>, plus Radarrs zusätzliches <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code>.
+<p><code translate="no" v-pre>RemotePathMappingCheck.cs</code> — Namen der Lokalisierungsschlüssel
+(<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> vs. <code translate="no" v-pre>RemotePathMappingCheck*</code>), <code translate="no" v-pre>EpisodeImportFailedEvent</code>
+vs. <code translate="no" v-pre>MovieImportFailedEvent</code>, plus Radarrs zusätzliches <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code>.
 <strong>Die Prädikate sind identisch.</strong></p>
 </li>
 <li>
-<p><code translate="no" v-pre>DiskProviderBase.cs</code> — Probedatei von <code translate="no" v-pre>FolderWritable</code>: <code translate="no" v-pre>sonarr_write_test.txt</code> vs. <code translate="no" v-pre>radarr_write_test.txt</code>
+<p><code translate="no" v-pre>DiskProviderBase.cs</code> — die Testdatei von <code translate="no" v-pre>FolderWritable</code> heißt <code translate="no" v-pre>sonarr_write_test.txt</code> vs. <code translate="no" v-pre>radarr_write_test.txt</code>
 (Sonarr <code translate="no" v-pre>:132</code>, Radarr <code translate="no" v-pre>:133</code>).</p>
 </li>
 </ul>
-<p><strong>Echter Verhaltensunterschied — genau einer:</strong></p>
+<p><strong>Echter Verhaltensunterschied, genau einer:</strong></p>
 <ul>
-<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck.cs:51</code>.</strong> Sonarr warnt nur bei <code translate="no" v-pre>PathEquals</code>; Radarr warnt zusätzlich, wenn ein Root-Ordner ein übergeordneter Ordner des Ausgabeordners ist. Vollständige Tabelle in §6.1.</li>
+<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck.cs:51</code>.</strong> Sonarr warnt nur bei <code translate="no" v-pre>PathEquals</code>; Radarr warnt auch, wenn ein Root-Ordner ein Vorfahre des Ausgabeordners ist. Die vollständige Tabelle steht in §6.1.</li>
 </ul>
-<p>Alles andere — Modi, Parameter, JSON-Formate, Enums, Converter, <code translate="no" v-pre>CheckForError</code>, <code translate="no" v-pre>RemoveItem</code>,
-<code translate="no" v-pre>DeleteItemData</code>, Transfermodus, <code translate="no" v-pre>DiskTransferService</code> — ist identisch. <strong>Ein Emulator bedient beide.</strong></p>
-<p>Konfigurationsstandards in beiden identisch: <code translate="no" v-pre>DownloadClientHistoryLimit = 60</code>,
-<code translate="no" v-pre>RemoveCompletedDownloads = true</code>, <code translate="no" v-pre>RemoveFailedDownloads = true</code>.</p>
+<p>Alles andere (Modi, Parameter, JSON-Formen, Enums, Converter, <code translate="no" v-pre>CheckForError</code>, <code translate="no" v-pre>RemoveItem</code>, <code translate="no" v-pre>DeleteItemData</code>, Übertragungsmodus, <code translate="no" v-pre>DiskTransferService</code>) ist identisch. <strong>Ein Emulator bedient beide.</strong></p>
+<p>Die Konfigurationsstandards sind bei beiden gleich: <code translate="no" v-pre>DownloadClientHistoryLimit = 60</code>, <code translate="no" v-pre>RemoveCompletedDownloads = true</code>, <code translate="no" v-pre>RemoveFailedDownloads = true</code>.</p>
+<hr>
 <h2 id="8-minimal-but-complete-example-payloads">8. Minimale, aber vollständige Beispiel-Payloads</h2>
 <p>Gegeben: <code translate="no" v-pre>complete_dir = /mnt/zurg/__magic__/__all__</code>; Kategorien <code translate="no" v-pre>*</code>, <code translate="no" v-pre>tv</code>, <code translate="no" v-pre>movies</code>, alle mit <code translate="no" v-pre>dir: &quot;&quot;</code>.
 Jede Antwort ist <strong>HTTP 200</strong> mit <code translate="no" v-pre>Content-Type: application/json</code>.</p>

@@ -78,8 +78,6 @@ var requestBuilder = new HttpRequestBuilder(settings.UseSsl, settings.Host, sett
 - **Заголовка `Accept` нет.** `BuildRequest` никогда не вызывает `.Accept(...)`, а конструктор `HttpRequest` задаёт `Headers.Accept` только если `httpAccept != null` (`src/NzbDrone.Common/Http/HttpRequest.cs:14,30-32`). Не завязывайся на `Accept`.
 - `StoreRequestCookie = false`: хранилищем cookie управляет прокси, а не HTTP-слой.
 
-(Предыдущий перевод был отклонён: фрагменты кода не совпали. Сохрани структуру в точности.)
-
 ### 0.3 GET с query или POST с form — и когда form становится multipart {#03-get-with-query-vs-post-with-form--and-when-the-form-becomes-multipart}
 
 Запросы только для чтения используют `AddQueryParam` (`HttpRequestBuilder.cs:306-317`) с GET. Запросы, которые что-то меняют, используют
@@ -324,12 +322,13 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled && config.MaxSee
 
 Запрос: без параметров.
 
-Ответ: JSON-**объект** `{"<name>": {"name": "...", "savePath": "..."}}`, который десериализуется в `Dictionary<string, QBittorrentLabel>`. Обрати внимание на **camelCase `savePath`**, см. §0.6 и пример *Get all categories* в вики. Массив здесь вызовет исключение.
+Ответ: JSON-**объект** `{"<name>": {"name": "...", "savePath": "..."}}`, который десериализуется в
+`Dictionary<string, QBittorrentLabel>`. Обратите внимание на **camelCase `savePath`** согласно §0.6 и примеру *Get all categories* из вики. Массив здесь вызовет исключение.
 
-Посмотри на две вещи:
+Посмотрите две вещи:
 
-1. `TestCategory` (`QBittorrent.cs:525-553`): только наличие ключа (§6.3).
-2. `GetStatus` (`:379-402`): `savePath` настроенной категории становится корневой папкой вывода для клиента загрузки (download client):
+1. `TestCategory` (`QBittorrent.cs:525-553`): важно только наличие ключа (§6.3).
+2. `GetStatus` (`:379-402`): `savePath` настроенной категории становится корневой папкой вывода для клиента загрузки:
 
 ```csharp
 if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) && label.SavePath.IsNotNullOrWhiteSpace())
@@ -344,9 +343,8 @@ if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) &&
 }
 ```
 
-**Относительный** `savePath` добавляется к глобальному `save_path`, а абсолютный (с корнем) его заменяет. `savePath`, который начинается с `//`, превращается в UNC-путь с обратными слэшами. Фикстура Sonarr фиксирует `"//server/store/downloads"` → `\\server\store\downloads` (Sonarr `QBittorrentFixture.cs:563-589`, Radarr `:562-588`). **Никогда не выдавай ведущий `//`.**
-
-Самый простой правильный ответ: `"savePath": ""`. Тогда корневая папка остаётся глобальным `save_path`.
+**Относительный** `savePath` добавляется к глобальному `save_path`, а абсолютный его заменяет. Если `savePath` начинается с `//`, он превращается в UNC-путь с обратными слешами. Фикстура Sonarr фиксирует `"//server/store/downloads"` → `\\server\store\downloads` (Sonarr `QBittorrentFixture.cs:563-589`, Radarr `:562-588`). **Никогда не выводите начальный `//`.**
+Самый простой правильный вариант: `"savePath": ""`. Тогда корневая папка остаётся равной глобальному `save_path`.
 
 ### 1.6 `POST /api/v2/torrents/createCategory` — `AddLabel` (`QBittorrentProxyV2.cs:213-219`)
 
@@ -590,12 +588,16 @@ public override void RemoveItem(DownloadClientItem item, bool deleteData)
 
 ### 1.17 Карта маршрутов v1 (для полноты; не реализовывать) {#117-the-v1-route-map-for-completeness-do-not-implement}
 
-`QBittorrentProxyV1.cs`: `/version/api` (`:30`, `:64`, клиент добавляет префикс `"1."` к тому, что приходит в ответ, `:65`), `/version/qbittorrent` (`:73`), `/query/preferences` (`:81`),
-`/query/torrents?label=&category=` (`:89-94`, **оба** параметра), `/query/propertiesGeneral/{hash}`
+`QBittorrentProxyV1.cs`: `/version/api` (`:30`, `:64` — клиент добавляет `"1."` к тому, что бы ни пришло
+в ответе, `:65`), `/version/qbittorrent` (`:73`), `/query/preferences` (`:81`),
+`/query/torrents?label=&category=` (`:89-94` — **оба** параметра), `/query/propertiesGeneral/{hash}`
 (`:103`, `:120`), `/query/propertiesFiles/{hash}` (`:128`), `/command/download` (`:136`),
-`/command/upload` (`:166`), `/command/delete` или `/command/deletePerm` (`:196`, разница между delete и deleteFiles — это два разных маршрута, а не параметр),
-`/command/setCategory` с запасным вариантом `/command/setLabel` при 404 (`:205-225`), `/command/addCategory` (`:230`),
+`/command/upload` (`:166`), `/command/delete` или `/command/deletePerm` (`:196` — разница между delete и deleteFiles
+это два разных маршрута, а не параметр),
+`/command/setCategory` с фолбэком на `/command/setLabel` при 404 (`:205-225`), `/command/addCategory` (`:230`),
 `/command/topPrio` (`:248`), `/command/setForceStart` (`:269`), `/login` (`:345`).
+
+---
 
 ## 2. `state` → `DownloadItemStatus`
 
@@ -619,20 +621,22 @@ public override void RemoveItem(DownloadClientItem item, bool deleteData)
 | `stalledDL` | **Warning** | "The download is stalled with no connections" | `:276-279` |
 | `missingFiles` | **Warning** | "qBittorrent is reporting missing files" | `:281-284` |
 | `metaDL` | Queued **если `dht: true`**, иначе Warning | "qBittorrent is downloading metadata" / "qBittorrent cannot resolve magnet link with DHT disabled" | `:286-299` |
-| `forcedMetaDL` | то же, что `metaDL` | то же | `:287` |
+| `forcedMetaDL` | то же, что и `metaDL` | то же | `:287` |
 | `forcedDL` | Downloading | — | `:301` |
 | `moving` | Downloading | — | `:302` |
 | `downloading` | Downloading | — | `:303` |
 | **всё остальное** | **Downloading** | "Unknown download state: {state}" | `:307-311` |
 
-Что shim должен учитывать:
+Notes a shim must act on:
 
-- **Неизвестное состояние не вызывает исключение.** Оно пишет в лог `_logger.Info($"Unknown download state: {torrent.State}")` и проваливается в Downloading (`:307-311`). Это противоположность клиенту SAB, где неизвестное имя статуса вызывает исключение внутри десериализатора и роняет весь опрос. Но всё равно: отправляйте только имена из этой таблицы.
-- **Импортировать можно только состояния Completed.** `CompletedDownloadService.Check` сразу выходит, если не выполнено `Status == Completed` (`src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71`).
-- **Каждое состояние Completed сбрасывает `RemainingTime` в ноль** (`:273`, комментарий «qBittorrent sends eta=8640000 for completed torrents»).
-- `metaDL` / `forcedMetaDL` — это фаза «magnet, метаданных пока нет». **Таймаута в клиенте нет**: он остаётся в Queued, пока shim продолжает отдавать `metaDL`, и сам по себе никогда не превращается в ошибку. Перевести его в Warning может только `dht: false` в `app/preferences` (`:288`). Обработка неудачных загрузок в Sonarr реагирует на возраст граба, а не на это состояние.
-- `stalledDL` — это *предупреждение*, которое оператор видит для торрента, который не двигается. Shim без понятия пиров никогда не должен его использовать: Warning на отслеживаемой загрузке попадает в очередь как проблема, и именно его проверяет `FailedDownloadService`.
-- `error` и `missingFiles` намеренно сделаны Warning, «so failed download handling isn't triggered» (`:249`). Если shim хочет, чтобы Sonarr занёс релиз в блоклист и запросил его заново, для этого Warning **не** подходит.
+- **Неизвестное состояние не вызывает исключение.** Оно записывает `_logger.Info($"Unknown download state: {torrent.State}")` и попадает в Downloading (`:307-311`). Это противоположность клиенту SAB, где неизвестное имя статуса вызывает исключение внутри десериализатора и обрывает весь опрос. Тем не менее: отправляйте только имена из этой таблицы.
+- **Импортировать можно только состояния Completed.** `CompletedDownloadService.Check` сразу выходит, если не выполняется `Status == Completed` (`src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71`).
+- **Каждое состояние Completed сбрасывает `RemainingTime` в ноль** (`:273`, комментарий "qBittorrent sends eta=8640000 for completed torrents").
+- `metaDL` / `forcedMetaDL` — это фаза «magnet, no metadata yet»: магнит-ссылка есть, а метаданных пока нет. В клиенте **нет тайм-аута**: состояние Queued держится, пока shim продолжает отдавать `metaDL`, и само по себе никогда не превращается в ошибку. Превратить его в Warning может только `dht: false` в `app/preferences` (`:288`). Обработка неудачных загрузок в Sonarr реагирует на возраст граба, а не на это состояние.
+- `stalledDL` — это *предупреждение*, которое оператор видит для торрента, который не движется. Shim без понятия пиров никогда не должен его использовать: Warning на отслеживаемой загрузке попадает в очередь как проблема, и именно его проверяет `FailedDownloadService`.
+- `error` и `missingFiles` — это Warning намеренно, "so failed download handling isn't triggered" (`:249`). Если shim хочет, чтобы Sonarr занёс релиз в блоклист и заново его нашёл, Warning — **не** тот способ.
+
+---
 
 ## 3. Перемещение или копирование — точное условие и порядок действий {#3-move-vs-copy--the-exact-condition-and-the-recipe}
 
@@ -748,7 +752,7 @@ if (importMode == ImportMode.Auto)
 
 ### 3.5 Порядок действий {#35-the-recipe}
 
-Для каждого торрента, который shim хочет импортировать методом **move**:
+Для каждого торрента, который шим должен импортировать методом **move**:
 
 ```json
 {
@@ -761,11 +765,13 @@ if (importMode == ImportMode.Auto)
 }
 ```
 
-`ratio_limit: 0` идёт по первой ветке (`0 >= 0` и `0 - 0 <= 0.001`), и глобальные настройки вообще не проверяются. Поэтому `max_ratio_enabled` может оставаться `false`, и проверка состояния `DownloadClientRemovesCompletedDownloadsCheck` молчит. Подойдёт любое `ratio_limit >= ratio` с разницей в пределах `0.001`, но `0`/`0` — самый простой вариант, который не требует согласования настроек.
+`ratio_limit: 0` попадает в первую ветку (`0 >= 0` и `0 - 0 <= 0.001`), и глобальные настройки вообще не проверяются. Поэтому `max_ratio_enabled` может оставаться `false`, и проверка здоровья `DownloadClientRemovesCompletedDownloadsCheck` не будет ругаться. Подойдёт любое `ratio_limit >= ratio` в пределах `0.001`; вариант `0`/`0` единственный, которому не нужна синхронизация.
 
-Про `pausedUP` и `stoppedUP`: **в develop они обрабатываются одинаково**, и в проверке `CanMoveFiles` (`:244`), и в таблице статусов (`:266-267`). Все фикстуры для seed-лимитов написаны парами `[TestCase]` для обоих значений. `stoppedUP` — это написание из qBittorrent 5 (`serialize_torrent.cpp:54-55`), в master `pausedUP` уже нет. Но `pausedUP` безопаснее для выпущенных сборок \*arr: ветка с `stoppedUP` появилась вместе с qBittorrent 5, а старые Sonarr v4 и Radarr v5 знают только `pausedUP`. Последнее — это предположение о старых тегах, которое исходники develop сами по себе не подтверждают.
+On `pausedUP` vs `stoppedUP`: **develop обрабатывает их одинаково**, и в гейте `CanMoveFiles` (`:244`), и в таблице статусов (`:266-267`). Каждая фикстура для лимита сидирования — это пара `[TestCase]` для обоих значений. `stoppedUP` — это написание из qBittorrent 5 (`serialize_torrent.cpp:54-55`), а `pausedUP` в master уже не существует. `pausedUP` — более безопасный выбор для *выпущенных* сборок \*arr, потому что ветка `stoppedUP` была добавлена вместе с выходом qBittorrent 5, а старые сборки Sonarr v4 / Radarr v5 знают только `pausedUP`. Но это последнее утверждение — предположение о старых тегах, а не то, что доказывают исходники develop выше.
 
-И то, что не зависит от shim: **«Remove Completed» в настройках клиента загрузки в \*arr должен оставаться включённым.** По умолчанию он включён (`DownloadClientDefinition.cs:17`). Обязательно напишите об этом в документации, потому что если его выключить, каждый импорт молча превратится в полную загрузку.
+А вот что не зависит от прослойки: **"Remove Completed" должна оставаться включённой в настройках клиента загрузки \*arr.** По умолчанию она включена (`DownloadClientDefinition.cs:17`). Обязательно укажите это в документации, потому что если её выключить, каждый импорт незаметно превратится в полную загрузку.
+
+---
 
 ## 4. `OutputPath` — откуда \*arr должен импортировать {#4-outputpath--where-the-arr-is-told-to-import-from}
 
@@ -859,20 +865,22 @@ return result;
 
 ### 4.3 Когда путь неверный и как часто выполняется повтор {#43-when-the-path-is-wrong-and-how-often-it-is-retried}
 
-Здесь нет ни отката (backoff), ни лимита попыток.
+Здесь нет ни backoff, ни лимита попыток.
 
-- `CompletedDownloadService.Check` запускается для каждой отслеживаемой загрузки в состоянии `Downloading` или `ImportBlocked` при каждом обновлении
+- `CompletedDownloadService.Check` запускается для каждой отслеживаемой загрузки в состоянии `Downloading` или `ImportBlocked`, при каждом обновлении
   (`src/NzbDrone.Core/Download/TrackedDownloads/DownloadMonitoringService.cs:125-129`).
-- `Check` **первым делом** вызывает `SetImportItem` (`CompletedDownloadService.cs:73`), то есть `_provideImportItemService.ProvideImportItem(...)` → `client.GetImportItem(...)`
-  (`:290-293`, `src/NzbDrone.Core/Download/ProvideImportItemService.cs:17-22`). Значит, `OutputPath` пересчитывается заново из *текущей* строки `torrents/info` при каждом опросе.
-- Ошибки `ValidatePath` (`:295-313`) дают Warning и оставляют состояние `Downloading`, поэтому следующий опрос начинает всё с нуля:
+- `Check` сначала вызывает `SetImportItem` **первым** (`CompletedDownloadService.cs:73`), то есть `_provideImportItemService.ProvideImportItem(...)` → `client.GetImportItem(...)`
+  (`:290-293`, `src/NzbDrone.Core/Download/ProvideImportItemService.cs:17-22`). Значит, `OutputPath` пересчитывается из *текущей* строки `torrents/info` на каждом опросе.
+- Сбои `ValidatePath` (`:295-313`) дают Warning и оставляют состояние `Downloading`, поэтому следующий опрос начинается заново:
   - пустой путь вывода → "Download doesn't contain intermediate path, Skipping."
-  - путь для другой ОС → "[{0}] is not a valid local path. You may need a Remote Path Mapping. …"
-- `Import` тоже вызывает `SetImportItem` при входе (`:130`), прежде чем заново прочитать `trackedDownload.ImportItem.OutputPath.FullPath` (`:147`). Запускает его `DownloadProcessingService` из состояния `ImportPending`
-  (`src/NzbDrone.Core/Download/DownloadProcessingService.cs:61-63`). Неудачный импорт оставляет состояние `ImportPending` (`:158`) или переводит его в `ImportBlocked` (`:196`). Обработка повторяется в обоих случаях.
-- Если путь существует, но в нём нет ничего, что можно импортировать, появляется сообщение "No files found are eligible for import in {0}" (`:162`), и состояние остаётся `ImportPending`.
+  - путь от другой ОС → "[{0}] is not a valid local path. You may need a Remote Path Mapping. …"
+- `Import` тоже вызывает `SetImportItem` в начале (`:130`), прежде чем заново прочитать `trackedDownload.ImportItem.OutputPath.FullPath` (`:147`). Вызов идёт из состояния `ImportPending` через `DownloadProcessingService`
+  (`src/NzbDrone.Core/Download/DownloadProcessingService.cs:61-63`). Неудачный импорт оставляет состояние `ImportPending` (`:158`) или переводит его в `ImportBlocked` (`:196`), и в обоих случаях загрузка обрабатывается повторно.
+- Если путь существует, но в нём нет ничего подходящего для импорта, появляется "No files found are eligible for import in {0}" (`:162`), и состояние остаётся `ImportPending`.
 
-**Что это значит для шима: `content_path` некоторое время может быть неправильным.** Пока папка реально не появилась и размеры её файлов не финальные, отдавай торрент как Downloading (или Queued). Тогда клиент просто продолжит опрашивать. Если сообщить Completed слишком рано, импорт потратит попытку на папку, которая ещё не готова. Хуже того, \*arr может переместить файл с неполным размером, а потом упасть на `VerifyFile`, уже опустошив источник. Та же ловушка описана для SAB-эндпоинта ([sabnzbd.md](../guides/sonarr-radarr.md), *What happens on a grab*, шаг 5).
+**Для shim это значит: `content_path` какое-то время может быть неверным.** Пока папка реально не появилась и размеры файлов не стали окончательными, отчитывайтесь о торренте как Downloading (или Queued). Тогда клиент просто продолжит опрос. Если сообщить Completed слишком рано, будет потрачена попытка импорта на папку, которая ещё не готова. Хуже того, \*arr может переместить частично загруженный файл, а потом упасть на `VerifyFile`, уже опустошив источник. Это та же ловушка, что описана для эндпоинта SAB ([sabnzbd.md](../guides/sonarr-radarr.md), *What happens on a grab*, шаг 5).
+
+---
 
 ## 5. Последовательность действий после импорта {#5-the-post-import-sequence}
 
@@ -960,12 +968,11 @@ trackedDownload.DownloadItem.Removed = true;
 
 ### 5.3 `MarkItemAsImported` и категория после импорта {#53-markitemasimported-and-the-post-import-category}
 
-`QBittorrent.cs:52-69` устанавливает категорию после импорта, если заданы `TvImportedCategory` /
-`MovieImportedCategory` и они отличаются от основной категории. Вызывается это для **каждого**
-завершённого импорта (`DownloadEventHub.cs:54`), до решения об удалении.
+`QBittorrent.cs:52-69` устанавливает категорию после импорта, если `TvImportedCategory` / `MovieImportedCategory` задан и отличается от основной категории. Это вызывается для **каждого** завершённого импорта (`DownloadEventHub.cs:54`), до того как принимается решение об удалении.
 
-Если шим принимает `setCategory` и реально переносит торрент из опрашиваемой категории, торрент пропадает из следующего `torrents/info?category=…`. Ради этого настройка и нужна, и именно это UI показывает как `DownloadClientHasPostImportCategory`
-(`src/NzbDrone.Core/Queue/QueueService.cs:84`, берётся из `DownloadClientItemClientInfo.HasPostImportCategory`, `QBittorrent.cs:234`). Принять вызов и записать новую категорию — правильное поведение. Отказ даёт только предупреждение (`:62-67`).
+Если шим выполняет `setCategory` и действительно переносит торрент из опрашиваемой категории, торрент пропадает из следующего `torrents/info?category=…`. Именно для этого и нужна эта настройка, и интерфейс показывает это как `DownloadClientHasPostImportCategory` (`src/NzbDrone.Core/Queue/QueueService.cs:84`, берётся из `DownloadClientItemClientInfo.HasPostImportCategory`, `QBittorrent.cs:234`). Принять вызов и записать новую категорию — правильное поведение; отказ даёт только предупреждение (`:62-67`).
+
+---
 
 ## 6. `Test()` — каждая проверка по порядку и её сообщение {#6-test--every-check-in-order-and-its-message}
 
@@ -1062,7 +1069,9 @@ your qBittorrent settings. Enable it in qBittorrent or select 'Last' as priority
 
 ### 6.5 Проверка `dht` {#65-the-dht-check}
 
-В `Test()` нет отдельной проверки DHT. `dht` учитывается при захвате релиза (`:73-76`, магнитные ссылки без трекеров) и при опросе (`:288`, ветка `metaDL`). Шим, который возвращает `dht: false`, проходит тест подключения, а затем отклоняет каждую магнитную ссылку без трекеров с ошибкой `ReleaseDownloadException("Magnet not supported by download client. …")` (`TorrentClientBase.cs:115`). **Возвращайте `dht: true`.**
+В `Test()` нет **никакой** отдельной проверки DHT. `dht` проверяется при захвате релиза (`:73-76`, магнет-ссылки без трекеров) и при опросе (`:288`, ветка `metaDL`). Если shim сообщает `dht: false`, он проходит тест подключения, а затем отклоняет каждую магнет-ссылку без трекеров с ошибкой `ReleaseDownloadException("Magnet not supported by download client. …")` (`TorrentClientBase.cs:115`). **Укажите `dht: true`.**
+
+---
 
 ## 7. Парсинг и последствия для импорта, которые стоит знать шиму {#7-parsing-and-import-consequences-a-shim-should-know}
 
@@ -1157,25 +1166,19 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@"^\.(_|u
 
 ## 8. Проверки здоровья {#8-the-health-checks}
 
-Все три разделяются с SAB-клиентом и разобраны в [sabnzbd-client-contract.md §6](sabnzbd-client-contract.md). Что специфично для qBittorrent:
+Все три проверки общие с SAB-клиентом и разобраны в
+[sabnzbd-client-contract.md §6](sabnzbd-client-contract.md). Специфичное для qBittorrent:
 
 - **`RemotePathMappingCheck`** (`src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs:59-173`)
   проходит по `client.GetStatus().OutputRootFolders`. Для qBittorrent это одна папка, которая вычисляется в
-  `QBittorrent.cs:377-407`: глобальный `save_path`, который переопределяется или дополняется `savePath`
-  настроенной категории (§1.5). Путь должен быть корректным **для ОС, на которой работает \*arr** (`:68-113`),
-  и он должен **существовать на хосте \*arr** (`:115-158`). Писать в него не обязательно.
-  `IsLocalhost` равен `Settings.Host == "127.0.0.1" || Settings.Host == "localhost"` (`:406`) и влияет только на то,
-  какое из трёх сообщений об ошибке будет показано.
+  `QBittorrent.cs:377-407`: глобальный `save_path`, который переопределяется или дополняется `savePath` настроенной категории (§1.5). Путь должен быть корректным **для ОС, на которой работает \*arr** (`:68-113`),
+  и он должен **существовать на хосте \*arr** (`:115-158`). Права на запись не нужны.
+  `IsLocalhost` — это `Settings.Host == "127.0.0.1" || Settings.Host == "localhost"` (`:406`). Он лишь определяет, какое из трёх сообщений об ошибке будет показано.
 - **`DownloadClientRemovesCompletedDownloadsCheck`**
-  (`src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:33-66`) выдаёт предупреждение, когда
-  `GetStatus().RemovesCompletedDownloads` равно true, то есть всегда, когда вычисленный флаг из §1.4 равен true. Если
-  `max_ratio_enabled` и `max_seeding_time_enabled` оставить выключенными (это уже делает рецепт из §3.5), проверка
-  молчит.
-- **`DownloadClientRootFolderCheck`** — единственное место, где два репозитория реально different. Sonarr
-  предупреждает только тогда, когда корневая папка *совпадает* с выходной папкой, а Radarr также тогда, когда корневая папка
-  *содержит* выходную. Полный разбор в [sabnzbd-client-contract.md §6.1](sabnzbd-client-contract.md). Практическое правило то же:
-  не ставьте корневую папку на путь save path или выше него и не ставьте её внутрь него. Например, `/mnt/zurg/__magic__/tv`
-  является соседней папкой для `/mnt/zurg/__magic__/__all__`.
+  (`src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:33-66`) выдаёт предупреждение, когда `GetStatus().RemovesCompletedDownloads` равно true, то есть всякий раз, когда производный флаг из §1.4 истинен. Оставьте `max_ratio_enabled` и `max_seeding_time_enabled` в false (рецепт из §3.5 уже это делает), и проверка будет молчать.
+- **`DownloadClientRootFolderCheck`** — единственное место, где два репозитория действительно различаются: Sonarr предупреждает только когда корневая папка *совпадает* с выходной папкой, а Radarr — ещё и когда корневая папка *содержит* её. Полный разбор в [sabnzbd-client-contract.md §6.1](sabnzbd-client-contract.md). Практическое правило здесь то же: не ставьте корневую папку на путь сохранения или выше него и не ставьте её внутрь него. `/mnt/zurg/__magic__/tv` — это соседняя папка для `/mnt/zurg/__magic__/__all__`.
+
+---
 
 ## 9. Sonarr и Radarr — полная разница {#9-sonarr-vs-radarr--the-complete-diff}
 
@@ -1199,8 +1202,6 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@"^\.(_|u
 Всё остальное в этом документе **побайтово идентично с точностью до Series/Movie** и относится к обоим файлам в одной и той же строке.
 
 ---
-
-(Предыдущий перевод был отклонён: соотношение длины 0,07. Сохраните структуру в точности.)
 
 ## 10. Минимальные, но полные примеры payload {#10-minimal-but-complete-example-payloads}
 
@@ -1410,7 +1411,9 @@ Ok.
 
 ### 10.10 `POST /api/v2/torrents/createCategory`, `setCategory`, `setShareLimits`, `topPrio`, `setForceStart`
 
-Все принимают данные в формате urlencoded и отвечают `200` с пустым телом. `topPrio` может ответить **409**, что означает «очередь отключена». Клиент проглатывает именно этот статус (§1.10). `setShareLimits` может ответить **404**, что означает «не поддерживается». Этот статус тоже проглатывается (§1.9).
+Все они принимают данные в формате urlencoded и всегда отвечают `200` с пустым телом. `topPrio` может ответить **409**, что означает «очередь отключена», и клиент молча пропускает именно этот статус (§1.10). `setShareLimits` может ответить **404**, что означает «не поддерживается», и этот статус тоже пропускается (§1.9).
+
+---
 
 ## 11. Отличия от настоящего qBittorrent — где модель zurg уже или шире {#11-differences-from-real-qbittorrent--where-zurgs-model-is-narrower-or-wider}
 

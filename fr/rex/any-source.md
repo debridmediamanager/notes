@@ -696,6 +696,8 @@ rex n'a pas de commande de version. La date du nightly se trouve dans le nom du 
 
 ### Supprimer rex {#remove-rex}
 
+Arrêtez rex définitivement :
+
 +++ Linux
 ```bash
 systemctl --user disable --now rex && rm ~/.config/systemd/user/rex.service
@@ -717,7 +719,7 @@ cd ~/rex && docker compose down
 ```
 +++
 
-Ensuite, empêchez votre application d'envoyer des données à rex. Sur app.plex.tv, avec le compte tout neuf, ouvrez **Settings**, **Authorized Devices**, filtrez par **Servers** et supprimez rex. Supprimez la redirection de port sur votre routeur (ou la règle de pare-feu IPv6), puis supprimez le dossier de rex.
+Ensuite, empêchez votre application d'envoyer des données vers rex. Sur app.plex.tv, avec le compte neuf, ouvrez **Settings**, **Authorized Devices**, filtrez par **Servers** et supprimez rex. Supprimez la redirection de port de votre routeur (ou la règle de pare-feu IPv6), puis supprimez le dossier de rex.
 
 ### Obtenir de l'aide {#getting-help}
 

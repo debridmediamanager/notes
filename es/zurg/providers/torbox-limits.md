@@ -124,15 +124,17 @@ Fuente: [Restricciones de cuenta](https://support.torbox.app/en/articles/9836418
 
 ## Caducidad del contenido {#content-expiry}
 
-El contenido Pro caduca a los 30 días. Los torrents caducados llegan desde la API como `expired` o `reported missing`, pero siguen devolviendo `download_finished: true` con `download_present: false`.
+El contenido Pro caduca a los 30 días. Los torrents caducados llegan desde la API como
+`expired` o `reported missing` mientras siguen informando `download_finished: true`
+con `download_present: false`.
 
-Si solo se mira `download_finished`, se montaría un torrent entero cuyos enlaces dan todos 404.
+Leer solo `download_finished` montaría un torrent entero cuyos enlaces dan todos 404.
+zurg asigna ambas frases al estado `error` y `Capabilities.ContentExpires` marca eso como normal para el backend en lugar de como un fallo.
 
-zurg asigna ambas formulaciones al estado `error`, y `Capabilities.ContentExpires` marca eso como algo normal para el backend y no como un fallo.
+**Los dos booleanos, por sí solos, no indican que los datos hayan desaparecido.** Una descarga sin caché sana informa `download_finished: true` con
+`download_present: false` durante los últimos 9.6 segundos de su vida, mientras pasa por `processing`, `downloading` y `uploading`. Medido el 2026-08-30 con una consulta cada 0.5 segundos y documentado en `docs/torrent-lifecycle.md`. Antes, zurg interpretaba esa pareja como muerte sin importar la cadena de estado, y cualquier instancia con `delete_error_torrents: true` borraba ese torrent a mitad de la descarga. Ese día se eliminaron así cinco torrents de prueba. La regla estructural ahora solo decide cuando la respuesta no trae ningún `download_state`. Una frase que este código no conoce se trata como trabajo en curso, porque `processing` también era una de esas frases hasta que se midió.
 
-**Los dos booleanos no bastan por sí solos para saber que los datos se han perdido.** Una descarga sana no cacheada devuelve `download_finished: true` con `download_present: false` durante los últimos 9,6 segundos de su vida, mientras pasa por `processing`, `downloading` y `uploading`. Se midió el 2026-08-30 con un sondeo de 0,5 segundos y se documentó en `docs/torrent-lifecycle.md`. Antes, zurg interpretaba esa combinación como muerte sin importar la cadena de estado, y cualquier instancia con `delete_error_torrents: true` borraba ese torrent a mitad de la descarga. Ese día se eliminaron cinco torrents de prueba de esa forma. Ahora la regla estructural solo decide cuando la respuesta no trae ningún `download_state`. Un texto de estado que este código no conoce se trata como trabajo en curso, porque `processing` era uno de esos textos hasta que se midió.
-
-Una lectura que aun así llega a uno de esos archivos ahora cuesta más de una llamada. Como la ruta de servicio trata un 404 en una URL de entrega generada como un enlace revocado y no como un archivo que falta (que es lo que es en Real-Debrid, cuyos códigos mueren cuando se borra su fila de descargas), antes de rendirse vuelve a resolver el enlace. Así, un archivo caducado de TorBox gasta hasta cuatro llamadas a `requestdl` por lectura en lugar de una. Está acotado por lectura, y el listado ya ha marcado el torrent como `error`, así que nada recorre una biblioteca caducada a ese ritmo; pero un cliente que martillee una ruta caducada pagará cuatro veces lo que pagaba antes.
+Una lectura que llega a un archivo así igualmente cuesta más de una llamada. Como la ruta de servicio trata un 404 en una URL de entrega generada como un enlace revocado y no como un archivo que falta —que es lo que es en Real-Debrid, cuyos códigos mueren cuando se borra su fila de descargas— vuelve a resolver antes de rendirse, así que un archivo caducado de TorBox gasta hasta cuatro llamadas a `requestdl` por lectura en lugar de una. Está limitado por lectura, y el listado ya marca el torrent como `error`, así que nada recorre una biblioteca caducada a ese ritmo; pero un cliente que martillee una ruta caducada paga cuatro veces lo que pagaba antes.
 
 ### Qué hace zurg {#what-zurg-does-2}
 
@@ -142,9 +144,7 @@ Por eso el barrido periódico omite los torrents cuya copia reparable está en u
 
 ## Uso y el sistema antiabuso {#usage-and-the-abuse-system}
 
-TorBox no vigila las peticiones. Lo que mide son los bytes transferidos en una ventana móvil de 15 días, comparados con un umbral calculado a partir del percentil 99 de cada nivel de plan. Avisa tres veces (cada aviso rota la clave de API) y banea a la cuarta.
-
-Los mínimos publicados, es decir, el valor más bajo al que pueden bajar esos umbrales dinámicos:
+TorBox no vigila las solicitudes. Mide los bytes transferidos en una ventana móvil de 15 días contra un umbral derivado del percentil 99 de cada nivel de plan, avisa tres veces (**cada aviso rota la clave de API**) y banea a la cuarta. Estos son los mínimos publicados, el valor más bajo al que pueden bajar esos umbrales dinámicos:
 
 | Plan | Mínimo |
 |---|---|
@@ -153,9 +153,9 @@ Los mínimos publicados, es decir, el valor más bajo al que pueden bajar esos u
 | Standard | 20 TB/mes |
 | Pro | 30 TB/mes |
 
-Cuentan ambos sentidos: los añadidos no cacheados que entran y todo lo que TorBox envía hacia fuera, ya sea a tu dispositivo o de vuelta al swarm. Los añadidos cacheados no cuentan. El cómputo es exacto al byte, así que un archivo leído solo en parte cuesta solo lo que se leyó.
+Cuentan las dos direcciones: las adiciones no cacheadas que entran y todo lo que TorBox envía, ya sea a tu dispositivo o de vuelta al swarm. Las adiciones en caché no cuentan. La contabilidad es exacta al byte, así que un archivo leído solo a medias cuesta solo lo que se leyó.
 
-**`cooldown_until` en `/user/me` no es uno de esos avisos, y tomarlo como tal te costará un día.** Comprobado el 2026-08-12 en una cuenta de plan 2 con un cooldown activo y recién puesto (faltan 24 h, `updated_at` de hace un minuto): `/user/me`, `checkcached` y `mylist` respondieron todos `200 success:true`, el `PROPFIND` de WebDAV devolvió `207`, y una lectura por rango `bytes=0-0` devolvió **`206` con un `Content-Range` correcto en 14.1 s**. Ninguna capa rechazó el servicio. El tráfico total de esa cuenta era de 14.1 GB frente a un mínimo de 30 TB/mes, así que era un cooldown por tasa de API, no un strike por ancho de banda. Lo que distingue un caso del otro es la **clave**: un aviso real la rota y entonces todos los endpoints devuelven `AUTH_ERROR`, mientras que un cooldown con la clave intacta no tiene ningún efecto observable. Y como `checkcached` puede indicar que un release está en caché cuando TorBox en realidad no lo va a servir, **la lectura por rango es la única prueba que demuestra que se sirve**. Comprueba la ruta de bytes antes de concluir que TorBox no es utilizable.
+**`cooldown_until` en `/user/me` no es uno de esos avisos, y tomarlo como tal te costará un día.** Verificado el 2026-08-12 en una cuenta de plan-2 con un cooldown activo y recién puesto (24 h por delante, `updated_at` de hace un minuto): `/user/me`, `checkcached` y `mylist` respondieron `200 success:true`, el `PROPFIND` de WebDAV devolvió `207`, y una lectura por rangos `bytes=0-0` llegó como **`206` con un `Content-Range` correcto en 2,8 s**. Ninguna capa rechazó el servicio. La transferencia acumulada en esa cuenta era de 14,1 GB frente a un mínimo de 30 TB/mes, así que era un cooldown por tasa de API, no un strike por ancho de banda. El criterio para distinguirlos es la **clave**: un aviso real rota la clave y todos los endpoints responden entonces `AUTH_ERROR`, mientras que un cooldown con la clave intacta no tiene ningún efecto observable. Y como `checkcached` puede indicar que un lanzamiento está en caché cuando TorBox en realidad no lo va a servir, **la lectura por rangos es la única prueba que demuestra que se sirve**. Comprueba la ruta de bytes antes de concluir que TorBox no es utilizable.
 
 Fuente: [El sistema de abuso de TorBox](https://support.torbox.app/en/articles/10336778-the-torbox-abuse-system).
 

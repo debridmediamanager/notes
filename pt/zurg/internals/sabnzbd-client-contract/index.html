@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1027,7 +1027,6 @@ return response.Ids.First();</code></pre>
 </doc-codeblock></div>
 <p><strong><code translate="no" v-pre>nzo_ids</code> precisa ser um array de strings não vazio.</strong> <code translate="no" v-pre>&quot;nzo_ids&quot;: null</code> equivale a ausente
 (<code translate="no" v-pre>NullValueHandling.Ignore</code> mantém a lista vazia do construtor) e falha do mesmo jeito.</p>
-<p>(Uma tradução anterior foi rejeitada: os trechos de código estavam diferentes. Mantenha a estrutura exatamente como está.)</p>
 <h3 id="19-queue-status--downloaditemstatus-sabnzbdcs60-103">1.9 Status da fila → <code translate="no" v-pre>DownloadItemStatus</code> (<code translate="no" v-pre>Sabnzbd.cs:60-103</code>)</h3>
 <div id="19-queue-status--downloaditemstatus-sabnzbdcs60-103-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">Deleted                                       -&gt; skipped (Sabnzbd.cs:62-65)
@@ -1055,7 +1054,7 @@ everything else                               -&gt; Downloading   (:93)</code></
 <ul>
 <li>
 <p><code translate="no" v-pre>mode=retry&amp;value={id}</code> (<code translate="no" v-pre>SabnzbdProxy.cs:148-160</code>, resposta <code translate="no" v-pre>{status, nzo_id}</code> →
-<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>). <code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> <strong>não tem nenhum caller</strong> em nenhum dos dois repositórios.</p>
+<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>). <code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> <strong>não tem nenhum chamador</strong> em nenhum dos dois repositórios.</p>
 </li>
 <li>
 <p><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code> (<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>, ou seja, <code translate="no" v-pre>mode=get_cats</code>) está <strong>totalmente sem referência</strong> nos dois repositórios.</p>
@@ -1064,6 +1063,7 @@ everything else                               -&gt; Downloading   (:93)</code></
 <p><code translate="no" v-pre>Sabnzbd.ValidatePath</code> (<code translate="no" v-pre>Sabnzbd.cs:576-592</code>) é privado e nunca é chamado (código morto).</p>
 </li>
 </ul>
+<hr>
 <h2 id="2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling">2. <code translate="no" v-pre>SabnzbdDownloadStatus</code> e <code translate="no" v-pre>SabnzbdPriority</code> — membros exatos, tratamento de desconhecido/nulo</h2>
 <h3 id="21-sabnzbdprioritycs-complete-file">2.1 <code translate="no" v-pre>SabnzbdPriority.cs</code> (arquivo completo)</h3>
 <div id="21-sabnzbdprioritycs-complete-file-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1143,12 +1143,13 @@ itens do histórico não têm prioridade.</p>
 }</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><strong>Nenhum conversor por propriedade.</strong> O <code translate="no" v-pre>StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }</code> registrado globalmente (<code translate="no" v-pre>Json.cs:32</code>) cuida disso.</li>
-<li>Um <strong>nome desconhecido gera exceção</strong> (Newtonsoft <code translate="no" v-pre>EnumUtils.ParseEnum</code> → <code translate="no" v-pre>JsonSerializationException</code>), e como <code translate="no" v-pre>GetQueue</code>/<code translate="no" v-pre>GetHistory</code> usam <code translate="no" v-pre>Json.Deserialize</code> (e não Try), a chamada inteira de fila ou histórico falha. <strong>Nunca envie um status fora desta lista.</strong></li>
-<li>Envie os nomes canônicos do SAB exatamente como acima (<code translate="no" v-pre>&quot;Downloading&quot;</code>, <code translate="no" v-pre>&quot;QuickCheck&quot;</code>, <code translate="no" v-pre>&quot;Completed&quot;</code>, <code translate="no" v-pre>&quot;Failed&quot;</code>, <code translate="no" v-pre>&quot;Propagating&quot;</code>, ...). O casamento de enum do Newtonsoft até aceita sem diferenciar maiúsculas de minúsculas, mas a grafia exata é a única coisa em que vale a pena confiar.</li>
+<li><strong>Sem conversor por propriedade.</strong> O <code translate="no" v-pre>StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }</code> (<code translate="no" v-pre>Json.cs:32</code>) registrado globalmente cuida disso.</li>
+<li>Um <strong>nome desconhecido gera exceção</strong> (Newtonsoft <code translate="no" v-pre>EnumUtils.ParseEnum</code> → <code translate="no" v-pre>JsonSerializationException</code>). Como <code translate="no" v-pre>GetQueue</code>/<code translate="no" v-pre>GetHistory</code> usam <code translate="no" v-pre>Json.Deserialize</code> (e não Try), a chamada inteira de fila ou histórico falha. <strong>Nunca envie um status que não esteja nesta lista.</strong></li>
+<li>Use exatamente os nomes canônicos do SAB, como acima (<code translate="no" v-pre>&quot;Downloading&quot;</code>, <code translate="no" v-pre>&quot;QuickCheck&quot;</code>, <code translate="no" v-pre>&quot;Completed&quot;</code>, <code translate="no" v-pre>&quot;Failed&quot;</code>, <code translate="no" v-pre>&quot;Propagating&quot;</code>, ...). O casamento de enum do Newtonsoft até aceita sem diferenciar maiúsculas de minúsculas, mas o formato exato é a única coisa em que vale a pena confiar.</li>
 <li>Inteiros também são aceitos (<code translate="no" v-pre>AllowIntegerValues</code> é true por padrão), mas não os use.</li>
-<li>Um <code translate="no" v-pre>null</code> em JSON para <code translate="no" v-pre>status</code> é ignorado por causa do <code translate="no" v-pre>NullValueHandling.Ignore</code> e o membro continua como <code translate="no" v-pre>Grabbing</code> (0): um slot da fila vira <code translate="no" v-pre>Queued</code> silenciosamente, e um slot do histórico vira <code translate="no" v-pre>Downloading</code> silenciosamente. Sempre envie um status explícito.</li>
+<li>Um <code translate="no" v-pre>null</code> em JSON para <code translate="no" v-pre>status</code> é ignorado por <code translate="no" v-pre>NullValueHandling.Ignore</code> e o membro continua <code translate="no" v-pre>Grabbing</code> (0). Ou seja, um slot da fila vira <code translate="no" v-pre>Queued</code> em silêncio, e um slot do histórico vira <code translate="no" v-pre>Downloading</code> em silêncio. Sempre envie um status explícito.</li>
 </ul>
+<hr>
 <h2 id="3-get_config-exactly-what-is-read-and-the-validation-rules">3. <code translate="no" v-pre>get_config</code>: exatamente o que é lido, e as regras de validação</h2>
 <h3 id="31-the-model--sabnzbdcategorycs">3.1 O modelo — <code translate="no" v-pre>SabnzbdCategory.cs</code></h3>
 <p>Este arquivo contém <code translate="no" v-pre>SabnzbdConfig</code>, <code translate="no" v-pre>SabnzbdConfigMisc</code>, <code translate="no" v-pre>SabnzbdCategory</code> <strong>e</strong> <code translate="no" v-pre>SabnzbdSorter</code>.
@@ -1804,8 +1805,8 @@ switch (importMode)
 <p><code translate="no" v-pre>TransferMode</code> (<code translate="no" v-pre>src/NzbDrone.Common/Disk/TransferMode.cs:5-15</code>) é <code translate="no" v-pre>[Flags]</code>:
 <code translate="no" v-pre>None=0, Move=1, Copy=2, HardLink=4, HardLinkOrCopy = Copy|HardLink</code>.</p>
 <h3 id="55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import">5.5 Uma falha no Move volta para uma cópia? — <strong>Não. Uma falha no Move é uma falha na importação.</strong></h3>
-<p><code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code> (idêntico byte a byte entre os dois repositórios — verificado).
-<code translate="no" v-pre>TransferFile</code>, <code translate="no" v-pre>:256-392</code>; o branch <code translate="no" v-pre>TransferMode.Move</code> em <code translate="no" v-pre>:360-389</code>:</p>
+<p><code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code> (byte a byte idêntico entre os dois repositórios — verificado).
+<code translate="no" v-pre>TransferFile</code>, <code translate="no" v-pre>:256-392</code>; o ramo <code translate="no" v-pre>TransferMode.Move</code> em <code translate="no" v-pre>:360-389</code>:</p>
 <div id="55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">if (mode.HasFlag(TransferMode.Move))
 {
@@ -1829,8 +1830,8 @@ switch (importMode)
 }</code></pre>
 </doc-codeblock></div>
 <ul>
-<li>O <strong>único</strong> fallback de cópia é o caso especial <code translate="no" v-pre>isCifs &amp;&amp; !isSameMount</code> em <code translate="no" v-pre>:378-385</code>, baseado em <code translate="no" v-pre>targetMount.DriveFormat == &quot;cifs&quot;</code> (<code translate="no" v-pre>:342</code>). Ele é escolhido <em>logo no início</em> a partir do formato do drive, nunca como reação a uma falha.</li>
-<li><code translate="no" v-pre>TryMoveFileVerified</code> (<code translate="no" v-pre>:487-503</code>) captura a exceção, chama <code translate="no" v-pre>RollbackPartialMove</code> (a não ser que a exceção seja <code translate="no" v-pre>FileAlreadyExistsException</code>) e <strong>relança</strong> a exceção:</li>
+<li>O <strong>único</strong> fallback de cópia é o caso especial <code translate="no" v-pre>isCifs &amp;&amp; !isSameMount</code> em <code translate="no" v-pre>:378-385</code>, baseado em <code translate="no" v-pre>targetMount.DriveFormat == &quot;cifs&quot;</code> (<code translate="no" v-pre>:342</code>). Ele é escolhido <em>logo de início</em> pelo formato do drive, nunca como reação a uma falha.</li>
+<li><code translate="no" v-pre>TryMoveFileVerified</code> (<code translate="no" v-pre>:487-503</code>) captura a exceção, chama <code translate="no" v-pre>RollbackPartialMove</code> (a menos que a exceção seja <code translate="no" v-pre>FileAlreadyExistsException</code>) e <strong>relança</strong>:</li>
 </ul>
 <div id="55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">private void TryMoveFileVerified(string sourcePath, string targetPath, long originalSize)
@@ -1850,10 +1851,11 @@ switch (importMode)
 <ul>
 <li><code translate="no" v-pre>VerifyFile</code> (<code translate="no" v-pre>:505-524</code>) compara o tamanho do destino com o tamanho da origem, espera 3 s (<code translate="no" v-pre>WaitForIO</code>, <code translate="no" v-pre>:467-471</code>), verifica de novo e então lança <code translate="no" v-pre>IOException(&quot;File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.&quot;)</code>.</li>
 <li>Essa <code translate="no" v-pre>IOException</code> sobe por <code translate="no" v-pre>EpisodeFileMovingService.TransferFile</code> (<code translate="no" v-pre>:151</code>) até o <code translate="no" v-pre>catch (Exception e)</code> genérico em <code translate="no" v-pre>ImportApprovedEpisodes.cs:218-222</code> (Radarr <code translate="no" v-pre>:197-201</code>), gerando <code translate="no" v-pre>ImportResult(importDecision, &quot;Failed to import episode&quot;)</code> / <code translate="no" v-pre>&quot;Failed to import movie&quot;</code>. <strong>Nenhuma cópia é tentada.</strong></li>
-<li>Outras <code translate="no" v-pre>IOException</code>s de verificação prévia no mesmo método: origem == destino (<code translate="no" v-pre>:270</code>, <code translate="no" v-pre>:277</code>) e &quot;Destination cannot be a child of the source&quot; (<code translate="no" v-pre>:312-315</code>).</li>
+<li>Outras <code translate="no" v-pre>IOException</code>s de verificação prévia no mesmo método: origem == destino (<code translate="no" v-pre>:270</code>, <code translate="no" v-pre>:277</code>), e &quot;Destination cannot be a child of the source&quot; (<code translate="no" v-pre>:312-315</code>).</li>
 </ul>
-<p>Uma ressalva, e ela é um fato do runtime do .NET, não código do Sonarr: <code translate="no" v-pre>DiskProviderBase.MoveFileInternal</code> (<code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301</code>) é um <code translate="no" v-pre>File.Move</code> simples, e o .NET no Unix faz fallback para copiar e apagar quando <code translate="no" v-pre>rename()</code> retorna <code translate="no" v-pre>EXDEV</code>. Ou seja, um move entre sistemas de arquivos diferentes geralmente ainda funciona — como fallback em <em>tempo de execução</em>, não do Sonarr. O que <strong>não</strong> é tolerado é um destino com tamanho diferente da origem, ou qualquer exceção que o próprio <code translate="no" v-pre>File.Move</code> lance (EACCES, EPERM, EROFS na origem, …).</p>
+<p>Ressalva, e é um fato do runtime do .NET, não código do Sonarr: <code translate="no" v-pre>DiskProviderBase.MoveFileInternal</code> (<code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301</code>) é um <code translate="no" v-pre>File.Move</code> simples, e o .NET no Unix cai para cópia + exclusão quando <code translate="no" v-pre>rename()</code> retorna <code translate="no" v-pre>EXDEV</code>. Ou seja, um move entre sistemas de arquivos normalmente ainda funciona — como fallback de <em>runtime</em>, não do Sonarr. O que <strong>não</strong> é tolerado é um destino cujo tamanho difere da origem, ou qualquer exceção que o próprio <code translate="no" v-pre>File.Move</code> gere (EACCES, EPERM, EROFS na origem, …).</p>
 <p><code translate="no" v-pre>TransferFolder</code> (<code translate="no" v-pre>:44-137</code>) é usado por outros caminhos de código; repare em <code translate="no" v-pre>:124-131</code> — depois de um Move de pasta, ele se recusa a apagar a origem se ainda restarem mais de 100 MB de arquivos (<code translate="no" v-pre>IOException(&quot;Large files still exist in {sourcePath} after folder move, not deleting source folder&quot;)</code>).</p>
+<hr>
 <h2 id="6-the-two-health-checks">6. As duas verificações de saúde</h2>
 <h3 id="61-downloadclientrootfoldercheck--the-one-place-sonarr-and-radarr-genuinely-differ">6.1 <code translate="no" v-pre>DownloadClientRootFolderCheck</code> — <strong>o único ponto em que Sonarr e Radarr realmente diferem</strong></h3>
 <p>Sonarr <code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/DownloadClientRootFolderCheck.cs:51</code>:</p>
@@ -1938,21 +1940,20 @@ irmãos, então o par não tem relação e nenhuma regra dispara. Uma root folde
 na linha <code translate="no" v-pre>:17</code>. O resultado é <code translate="no" v-pre>HealthCheckResult.Warning</code> com a âncora <code translate="no" v-pre>#downloads-in-root-folder</code>. A mensagem
 interpola <code translate="no" v-pre>folder.FullPath</code> no Sonarr e <code translate="no" v-pre>folder.Path</code> no Radarr (<code translate="no" v-pre>:60</code> nos dois). Ambas ignoram silenciosamente <code translate="no" v-pre>DownloadClientException</code> e <code translate="no" v-pre>HttpRequestException</code> (log de debug) e registram qualquer outra exceção
 como erro.</p>
-<p>(Uma tradução anterior foi rejeitada: os trechos de código não batiam. Mantenha a estrutura exatamente como está.)</p>
 <h3 id="62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs">6.2 <code translate="no" v-pre>RemotePathMappingCheck</code> — o caminho do cliente local (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs</code>)</h3>
-<p>Curto-circuito em <code translate="no" v-pre>:51-54</code>: se <code translate="no" v-pre>EnableCompletedDownloadHandling</code> estiver desligado, a verificação não faz nada.</p>
+<p>Curto-circuito em <code translate="no" v-pre>:51-54</code>: se <code translate="no" v-pre>EnableCompletedDownloadHandling</code> estiver desativado, a verificação não faz nada.</p>
 <p>Para cada <code translate="no" v-pre>folder</code> em <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code>:</p>
 <ol>
 <li>
 <p><strong><code translate="no" v-pre>!folder.IsValid</code></strong> (<code translate="no" v-pre>:68</code>) — <code translate="no" v-pre>OsPath.IsValid</code> = <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code>
-(<code translate="no" v-pre>OsPath.cs:228</code>). Fora do Windows, isso se reduz a <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> mais uma verificação de <code translate="no" v-pre>Path.GetInvalidPathChars()</code> (<code translate="no" v-pre>PathExtensions.cs:143-182</code>, <code translate="no" v-pre>:403-411</code>). Erros, nesta ordem:</p>
+(<code translate="no" v-pre>OsPath.cs:228</code>). Em sistemas não-Windows, isso se reduz a <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> mais uma varredura com <code translate="no" v-pre>Path.GetInvalidPathChars()</code> (<code translate="no" v-pre>PathExtensions.cs:143-182</code>, <code translate="no" v-pre>:403-411</code>). Erros, em ordem:</p>
 <ul>
-<li><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code> (chave no Radarr: <code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>), âncora <code translate="no" v-pre>#bad-remote-path-mapping</code></li>
+<li><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code> (chave do Radarr: <code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>), âncora <code translate="no" v-pre>#bad-remote-path-mapping</code></li>
 <li><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>BadDockerPath</code>, âncora <code translate="no" v-pre>#docker-bad-remote-path-mapping</code></li>
 <li>caso contrário → …<code translate="no" v-pre>LocalWrongOSPath</code>, âncora <code translate="no" v-pre>#bad-download-client-settings</code></li>
 </ul>
 </li>
-<li>Se <strong><code translate="no" v-pre>!_diskProvider.FolderExists(folder.FullPath)</code></strong> (<code translate="no" v-pre>:115</code>):
+<li><strong><code translate="no" v-pre>!_diskProvider.FolderExists(folder.FullPath)</code></strong> (<code translate="no" v-pre>:115</code>):
 <ul>
 <li><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>DockerFolderMissing</code>, <code translate="no" v-pre>#docker-bad-remote-path-mapping</code></li>
 <li><code translate="no" v-pre>!status.IsLocalhost</code> → …<code translate="no" v-pre>LocalFolderMissing</code>, <code translate="no" v-pre>#bad-remote-path-mapping</code></li>
@@ -1960,34 +1961,39 @@ como erro.</p>
 </ul>
 </li>
 </ol>
-<p><strong>Para um cliente local (<code translate="no" v-pre>IsLocalhost</code> verdadeiro, sem Docker), isso se reduz a exatamente dois requisitos:</strong>
-a pasta raiz de saída informada precisa ser um caminho absoluto <em>para o sistema operacional em que o Sonarr/Radarr roda</em>, e ela precisa <strong>existir no host do Sonarr/Radarr</strong> como um diretório. <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> precisa estar visível para o processo do *arr, não só para o emulador. <strong>Não existe verificação de permissão de escrita aqui.</strong></p>
-<p>A sobrecarga orientada a eventos (<code translate="no" v-pre>:178-368</code>) dispara em <code translate="no" v-pre>EpisodeImportFailedEvent</code> (no Radarr: <code translate="no" v-pre>MovieImportFailedEvent</code>) e, o que é importante, chama <code translate="no" v-pre>client.GetItems()</code> de novo para buscar o <code translate="no" v-pre>OutputPath</code> do download que falhou (<code translate="no" v-pre>:232</code>).</p>
-<p>Nenhuma verificação de saúde exige que a pasta de saída seja <em>gravável</em>. <code translate="no" v-pre>FolderWritable</code> (<code translate="no" v-pre>DiskProviderBase.cs:126-143</code> no Sonarr / <code translate="no" v-pre>:127-144</code> no Radarr) — que grava e apaga <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code> — é usada por <code translate="no" v-pre>RootFolderService.Add</code> (Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) e por <code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>), e <strong><code translate="no" v-pre>TestFolder</code> nunca é chamada pelo cliente SAB.</strong></p>
+<p><strong>Para um cliente local (<code translate="no" v-pre>IsLocalhost</code> verdadeiro, sem ser Docker), isso se reduz a exatamente dois requisitos:</strong>
+a pasta raiz de saída informada precisa ser um caminho absoluto <em>para o SO em que o Sonarr/Radarr roda</em>, e
+ela precisa <strong>existir no host do Sonarr/Radarr</strong> como diretório. <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> precisa estar visível para o
+processo do *arr, não só para o emulador. <strong>Não há verificação de gravação aqui.</strong></p>
+<p>A sobrecarga orientada a eventos (<code translate="no" v-pre>:178-368</code>) dispara em <code translate="no" v-pre>EpisodeImportFailedEvent</code> (Radarr:
+<code translate="no" v-pre>MovieImportFailedEvent</code>) e, o que merece atenção, chama <code translate="no" v-pre>client.GetItems()</code> de novo para buscar o <code translate="no" v-pre>OutputPath</code> do download que falhou (<code translate="no" v-pre>:232</code>).</p>
+<p>Nenhuma verificação de saúde exige que a pasta de saída seja <em>gravável</em>. <code translate="no" v-pre>FolderWritable</code> (<code translate="no" v-pre>DiskProviderBase.cs:126-143</code> Sonarr / <code translate="no" v-pre>:127-144</code> Radarr) — que escreve e apaga <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code> — é usado por <code translate="no" v-pre>RootFolderService.Add</code> (Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) e por <code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>), e <strong><code translate="no" v-pre>TestFolder</code> nunca é chamado pelo cliente SAB.</strong></p>
+<hr>
 <h2 id="7-sonarr-vs-radarr--the-complete-diff">7. Sonarr vs Radarr — o diff completo</h2>
-<p>Todos os arquivos baixados foram comparados com diff. Resultados:</p>
-<p><strong>Idênticos byte a byte, exceto por um BOM UTF-8 nas cópias do Sonarr</strong> (os números de linha, portanto, batem exatamente):</p>
+<p><strong>Todos os arquivos baixados foram comparados. Resultados:</strong></p>
+<p><strong>Idênticos byte a byte, exceto pela UTF-8 BOM nas cópias do Sonarr</strong> (portanto, os números de linha coincidem exatamente):</p>
 <p><code translate="no" v-pre>SabnzbdCategory.cs</code> (sem BOM em nenhum dos lados, realmente idêntico), <code translate="no" v-pre>SabnzbdDownloadStatus.cs</code>,
 <code translate="no" v-pre>SabnzbdPriority.cs</code>, <code translate="no" v-pre>SabnzbdFullStatus.cs</code>, <code translate="no" v-pre>SabnzbdJsonError.cs</code>, <code translate="no" v-pre>SabnzbdQueue.cs</code>,
 <code translate="no" v-pre>SabnzbdQueueItem.cs</code>, <code translate="no" v-pre>SabnzbdHistory.cs</code>, <code translate="no" v-pre>SabnzbdHistoryItem.cs</code>,
-<code translate="no" v-pre>JsonConverters/*.cs</code> (os três), <code translate="no" v-pre>Responses/*.cs</code> (todos os seis),
+<code translate="no" v-pre>JsonConverters/*.cs</code> (os três), <code translate="no" v-pre>Responses/*.cs</code> (os seis),
 <code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code>, <code translate="no" v-pre>src/NzbDrone.Core/Download/DownloadEventHub.cs</code>.</p>
-<p><strong>Diferem apenas pela renomeação <code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> / <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code> (sem mudança no número de linhas, mesmos números de linha):</strong></p>
+<p><strong>Diferem apenas pela renomeação de <code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> / <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code> (sem mudança no número de linhas, mesmos números de linha):</strong></p>
 <ul>
-<li><code translate="no" v-pre>Sabnzbd.cs</code> — <code translate="no" v-pre>:40-52</code> (<code translate="no" v-pre>AddFromNzbFile</code>; o teste de recência do Radarr é <code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code>, enquanto o do Sonarr é <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code>), <code translate="no" v-pre>:190</code>, <code translate="no" v-pre>:251</code>, <code translate="no" v-pre>:265/269/273</code>, <code translate="no" v-pre>:458</code>, e todos os nomes de campo <code translate="no" v-pre>NzbDroneValidationFailure</code> em <code translate="no" v-pre>TestCategory</code> (<code translate="no" v-pre>&quot;TvCategory&quot;</code> → <code translate="no" v-pre>&quot;MovieCategory&quot;</code>).</li>
+<li><code translate="no" v-pre>Sabnzbd.cs</code> — <code translate="no" v-pre>:40-52</code> (<code translate="no" v-pre>AddFromNzbFile</code>; o teste de recência do Radarr é <code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code>, enquanto o do Sonarr é <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code>), <code translate="no" v-pre>:190</code>, <code translate="no" v-pre>:251</code>, <code translate="no" v-pre>:265/269/273</code>, <code translate="no" v-pre>:458</code>, e todos os nomes de campo de <code translate="no" v-pre>NzbDroneValidationFailure</code> em <code translate="no" v-pre>TestCategory</code> (<code translate="no" v-pre>&quot;TvCategory&quot;</code> → <code translate="no" v-pre>&quot;MovieCategory&quot;</code>).</li>
 <li><code translate="no" v-pre>SabnzbdProxy.cs</code> — <code translate="no" v-pre>:50</code>, <code translate="no" v-pre>:122-124</code>, <code translate="no" v-pre>:138-140</code>.</li>
-<li><code translate="no" v-pre>SabnzbdSettings.cs</code> — padrões <code translate="no" v-pre>TvCategory = &quot;tv&quot;</code> vs <code translate="no" v-pre>MovieCategory = &quot;movies&quot;</code>; <code translate="no" v-pre>RecentTvPriority</code>/<code translate="no" v-pre>OlderTvPriority</code> vs <code translate="no" v-pre>RecentMoviePriority</code>/<code translate="no" v-pre>OlderMoviePriority</code> (ambos com padrão <code translate="no" v-pre>(int)SabnzbdPriority.Default</code>). Fora isso, o validador é idêntico: <code translate="no" v-pre>Host</code> válido, <code translate="no" v-pre>Port</code> de 1 a 65535, <code translate="no" v-pre>ApiKey</code> obrigatório quando o username está em branco, <code translate="no" v-pre>Username</code>/<code translate="no" v-pre>Password</code> obrigatórios quando o ApiKey está em branco, categoria <code translate="no" v-pre>NotEmpty</code> <strong>como aviso</strong>.</li>
-<li><code translate="no" v-pre>UsenetClientBase.cs</code> — o Radarr também define <code translate="no" v-pre>request.AllowAutoRedirect = true</code> (<code translate="no" v-pre>:51</code>) e trata HTTP <code translate="no" v-pre>410 Gone</code> como <code translate="no" v-pre>404</code> (<code translate="no" v-pre>:63</code>) ao buscar o NZB no indexador. <strong>Isso diz respeito ao indexador, não ao SAB.</strong></li>
-<li><code translate="no" v-pre>DownloadClientBase.cs</code> — apenas o texto literal &quot;Sonarr&quot;/&quot;Radarr&quot; no texto de detalhe de <code translate="no" v-pre>TestFolder</code>.</li>
-<li><code translate="no" v-pre>RemotePathMappingCheck.cs</code> — nomes das chaves de localização (<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> vs <code translate="no" v-pre>RemotePathMappingCheck*</code>), <code translate="no" v-pre>EpisodeImportFailedEvent</code> vs <code translate="no" v-pre>MovieImportFailedEvent</code>, mais o <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code> extra do Radarr. <strong>Os predicados são idênticos.</strong></li>
-<li><code translate="no" v-pre>DiskProviderBase.cs</code> — o arquivo de teste do <code translate="no" v-pre>FolderWritable</code> é <code translate="no" v-pre>sonarr_write_test.txt</code> vs <code translate="no" v-pre>radarr_write_test.txt</code> (Sonarr <code translate="no" v-pre>:132</code>, Radarr <code translate="no" v-pre>:133</code>).</li>
+<li><code translate="no" v-pre>SabnzbdSettings.cs</code> — valores padrão <code translate="no" v-pre>TvCategory = &quot;tv&quot;</code> vs <code translate="no" v-pre>MovieCategory = &quot;movies&quot;</code>; <code translate="no" v-pre>RecentTvPriority</code>/<code translate="no" v-pre>OlderTvPriority</code> vs <code translate="no" v-pre>RecentMoviePriority</code>/<code translate="no" v-pre>OlderMoviePriority</code> (ambos usam <code translate="no" v-pre>(int)SabnzbdPriority.Default</code> como padrão). O validador é, no mais, idêntico: <code translate="no" v-pre>Host</code> válido, <code translate="no" v-pre>Port</code> de 1–65535, <code translate="no" v-pre>ApiKey</code> obrigatório quando o username estiver em branco, <code translate="no" v-pre>Username</code>/<code translate="no" v-pre>Password</code> obrigatórios quando ApiKey estiver em branco, categoria <code translate="no" v-pre>NotEmpty</code> <strong>como aviso</strong>.</li>
+<li><code translate="no" v-pre>UsenetClientBase.cs</code> — o Radarr também define <code translate="no" v-pre>request.AllowAutoRedirect = true</code> (<code translate="no" v-pre>:51</code>) e trata o HTTP <code translate="no" v-pre>410 Gone</code> como <code translate="no" v-pre>404</code> (<code translate="no" v-pre>:63</code>) ao buscar o NZB no indexador. <strong>Isso diz respeito ao indexador, não ao SAB.</strong></li>
+<li><code translate="no" v-pre>DownloadClientBase.cs</code> — apenas os textos &quot;Sonarr&quot;/&quot;Radarr&quot; literais no detalhe de <code translate="no" v-pre>TestFolder</code>.</li>
+<li><code translate="no" v-pre>RemotePathMappingCheck.cs</code> — nomes das chaves de localização (<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> vs <code translate="no" v-pre>RemotePathMappingCheck*</code>), <code translate="no" v-pre>EpisodeImportFailedEvent</code> vs <code translate="no" v-pre>MovieImportFailedEvent</code>, além do <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code> extra do Radarr. <strong>Os predicados são idênticos.</strong></li>
+<li><code translate="no" v-pre>DiskProviderBase.cs</code> — arquivo de teste do <code translate="no" v-pre>FolderWritable</code>, <code translate="no" v-pre>sonarr_write_test.txt</code> vs <code translate="no" v-pre>radarr_write_test.txt</code> (Sonarr <code translate="no" v-pre>:132</code>, Radarr <code translate="no" v-pre>:133</code>).</li>
 </ul>
-<p><strong>Diferença real de comportamento — exatamente uma:</strong></p>
+<p><strong>Diferença de comportamento real, exatamente uma:</strong></p>
 <ul>
 <li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck.cs:51</code>.</strong> O Sonarr avisa apenas em <code translate="no" v-pre>PathEquals</code>; o Radarr também avisa quando uma pasta raiz é ancestral da pasta de saída. Tabela completa na §6.1.</li>
 </ul>
-<p>Todo o resto — modos, parâmetros, formatos JSON, enums, conversores, <code translate="no" v-pre>CheckForError</code>, <code translate="no" v-pre>RemoveItem</code>, <code translate="no" v-pre>DeleteItemData</code>, modo de transferência, <code translate="no" v-pre>DiskTransferService</code> — é idêntico. <strong>Um único emulador atende aos dois.</strong></p>
-<p>Padrões de configuração idênticos nos dois: <code translate="no" v-pre>DownloadClientHistoryLimit = 60</code>, <code translate="no" v-pre>RemoveCompletedDownloads = true</code>, <code translate="no" v-pre>RemoveFailedDownloads = true</code>.</p>
+<p>Todo o resto (modos, parâmetros, formatos JSON, enums, conversores, <code translate="no" v-pre>CheckForError</code>, <code translate="no" v-pre>RemoveItem</code>, <code translate="no" v-pre>DeleteItemData</code>, modo de transferência, <code translate="no" v-pre>DiskTransferService</code>) é idêntico. <strong>Um único emulador atende aos dois.</strong></p>
+<p>Os valores padrão de configuração são idênticos nos dois: <code translate="no" v-pre>DownloadClientHistoryLimit = 60</code>, <code translate="no" v-pre>RemoveCompletedDownloads = true</code>, <code translate="no" v-pre>RemoveFailedDownloads = true</code>.</p>
+<hr>
 <h2 id="8-minimal-but-complete-example-payloads">8. Exemplos de payloads mínimos mas completos</h2>
 <p>Dado: <code translate="no" v-pre>complete_dir = /mnt/zurg/__magic__/__all__</code>; categorias <code translate="no" v-pre>*</code>, <code translate="no" v-pre>tv</code>, <code translate="no" v-pre>movies</code>, todas com <code translate="no" v-pre>dir: &quot;&quot;</code>.
 Toda resposta é <strong>HTTP 200</strong> com <code translate="no" v-pre>Content-Type: application/json</code>.</p>
@@ -2275,17 +2281,17 @@ exibida exatamente como veio, mas não é classificada.</p>
 <li><code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> precisa existir como diretório <strong>no host do Sonarr/Radarr</strong>, e não só onde o emulador roda, senão o <code translate="no" v-pre>RemotePathMappingCheck</code> gera um erro. Não precisa ser gravável.</li>
 </ol>
 <h2 id="configuring-a-larger-completion-window">Configurando uma janela de conclusão maior</h2>
-<p>Os dois clientes usam 60 como padrão para <code translate="no" v-pre>DownloadClientHistoryLimit</code>. O zurg espelha essa janela quando guarda o excedente já concluído na <code translate="no" v-pre>queue</code>. Se você aumentar só o limite do cliente, alguns jobs vão aparecer tanto na fila quanto no histórico, e a fila é que prevalece.</p>
-<p>Para uma fila grande, defina <code translate="no" v-pre>sabnzbd.history_limit</code> no zurg e <code translate="no" v-pre>DownloadClientHistoryLimit</code> nos clientes com o mesmo valor, por exemplo 500. Isso expõe mais jobs concluídos e com falha a cada consulta. Deixe o zurg no menor limite do cliente quando vários clientes usam valores diferentes. Essa configuração avançada do cliente não é exposta no recurso de configuração de download-client da API do Sonarr v4; faça backup e pare o cliente antes de editar a configuração salva dele.</p>
+<p>Ambos os clientes usam 60 como padrão para <code translate="no" v-pre>DownloadClientHistoryLimit</code>. O zurg espelha essa janela quando mantém o excedente concluído na <code translate="no" v-pre>queue</code>. Aumentar só o limite do cliente faria algumas tarefas aparecerem na fila e no histórico ao mesmo tempo, e nesse caso a fila tem prioridade.</p>
+<p>Para um acúmulo grande de tarefas, defina <code translate="no" v-pre>sabnzbd.history_limit</code> no zurg e <code translate="no" v-pre>DownloadClientHistoryLimit</code> nos clientes com o mesmo valor, por exemplo 500. Assim, mais tarefas concluídas e com falha aparecem a cada consulta. Quando vários clientes usam valores diferentes, deixe o zurg no menor limite de cliente. Essa configuração avançada do cliente não é exposta no recurso de configuração de cliente de download da API do Sonarr v4. Faça um backup e pare o cliente antes de editar a configuração armazenada.</p>
 <div id="configuring-a-larger-completion-window-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">sabnzbd:
   enabled: true
   history_limit: 500</code></pre>
 </doc-codeblock></div>
-<p>O padrão continua sendo 60; valores zero e negativos usam esse padrão. Uma requisição de histórico de diagnóstico com um limite diferente nunca altera a janela configurada. Avisos que o cliente não consegue resolver ainda precisam de revisão; uma janela maior permite que outros jobs cheguem à importação enquanto esses avisos ocupam espaços no histórico.</p>
-<p>A verificação de disponibilidade antes da conclusão amostra os primeiros dezesseis artigos e o último artigo de cada arquivo de conteúdo. Isso pega um artigo faltando no cabeçalho da mídia, que o antigo canário do primeiro artigo deixava passar. Ela baixa o primeiro artigo de cada arquivo de conteúdo, o que confere a identidade do artigo e se o corpo ainda está disponível (um provedor pode responder STAT para um artigo cujo corpo ele já removeu), mais artigos sorteados aleatoriamente até dezesseis corpos para um release com menos arquivos que isso, e no máximo sessenta e quatro corpos no total. Um corpo que o cache de artigos já tem não é baixado de novo. O STAT cobre o restante da amostra. Ela não valida todos os artigos nem prova que a mídia decodifica.</p>
-<p>As requisições STAT são agrupadas por arquivo, então a amostra usa uma reserva do pool em vez de dezessete, sem aumentar o limite de conexões da conta. Se um lote não puder ser usado, cai para STATs individuais.
-Falhas do servidor deixam o job na fila para nova tentativa; artigos ausentes confirmados geram um download com falha antes da primeira notificação de conclusão.</p>
+<p>O padrão continua sendo 60. Valores zero e negativos também usam esse padrão. Uma requisição de histórico de diagnóstico com outro limite nunca altera a janela configurada. Avisos que o cliente não consegue resolver ainda precisam de revisão. Uma janela maior permite que outras tarefas cheguem à importação enquanto esses avisos ocupam espaços no histórico.</p>
+<p>A verificação de disponibilidade antes da conclusão amostra os primeiros dezesseis artigos e o último artigo de cada arquivo de conteúdo. Isso pega um artigo ausente no cabeçalho da mídia, que o antigo canário do primeiro artigo deixava passar. Ela baixa o primeiro artigo de cada arquivo de conteúdo, o que verifica a identidade do artigo e se o corpo ainda é servido (um provedor pode responder STAT para um artigo cujo corpo ele já retirou). Também sorteia artigos aleatoriamente, até dezesseis corpos para um lançamento com menos arquivos que isso, e no máximo sessenta e quatro corpos no total. Um corpo que o cache de artigos já tem não é buscado de novo. STAT cobre o restante da amostra. Ela não valida todos os artigos nem comprova que a mídia decodifica.
+As requisições STAT são agrupadas por arquivo, então a amostra usa uma única reserva do pool em vez de dezessete, sem aumentar o limite de conexões da conta. Um lote inutilizável volta para STATs individuais.
+Falhas do servidor deixam a tarefa na fila para nova tentativa. Artigos ausentes confirmados geram um download com falha antes da primeira notificação de conclusão.</p>
 
                 
                 <!-- Required only on API pages -->

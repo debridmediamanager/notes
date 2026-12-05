@@ -1,17 +1,16 @@
 # Tutorial: un addon de vídeos caseros {#tutorial-a-home-videos-addon}
 
-Este tutorial crea un addon de rex en un solo archivo de Python. Pone tus clips del móvil, archivos de videocámara o grabaciones de pantalla en una biblioteca **Home Videos** en todas las apps de Plex. Cada video obtiene un título, una fecha y una imagen de portada.
+Este tutorial crea un addon de rex en un solo archivo de Python. Pone tus clips del móvil, archivos de videocámara o grabaciones de pantalla en una biblioteca **Home Videos** en todas las apps de Plex. Cada video obtiene un título, una fecha y una imagen de póster.
+Nada se copia ni se sube. rex lee el archivo desde tu addon cuando pulsas play.
 
-No se copia ni se sube nada. rex lee el archivo desde tu addon cuando pulsas play.
-
-Es la versión funcional más corta de [Creación de complementos para rex](addons.md), pasos 1 a 5. Esta página te dice qué escribir.
-Ese explica el porqué. Los tutoriales de [música](addon-music.md) e [IPTV](addon-iptv.md) usan la misma estructura base.
+Es la versión funcional más corta de [Crear addons de rex](addons.md), pasos 1 a 5. Esta página dice qué escribir.
+Ese otro explica el porqué. Los tutoriales de [música](addon-music.md) e [IPTV](addon-iptv.md) usan el mismo esqueleto.
 
 | Necesitas | Por qué |
 |---|---|
-| rex, configurado como en [rex con tu propia app](any-source.md) (pasos 1 a 3) | Ahí es donde aparece la biblioteca. Claimed, para que las apps de Plex puedan verla |
+| rex, configurado como en [rex con tu propia app](any-source.md) (pasos 1 a 3) | Ahí es donde aparece la biblioteca. Reclamado, para que las apps de Plex puedan verlo |
 | Python 3.8 o más reciente | El addon. Solo usa la biblioteca estándar de Python |
-| `ffprobe` y `ffmpeg` | `ffprobe` describe cada video para rex, `ffmpeg` recorta la imagen de portada. Ambos vienen con FFmpeg |
+| `ffprobe` y `ffmpeg` | `ffprobe` describe cada video para rex, `ffmpeg` corta la imagen del póster. Ambos vienen con FFmpeg |
 | Una carpeta de videos, en la máquina que ejecuta el addon | `.mp4`, `.mkv`, `.mov`, `.m4v`, `.avi`, `.webm`, `.mts`, `.m2ts`, `.3gp`, en cualquier subcarpeta |
 
 Esta página escribe la dirección de rex como `192.168.1.20:32400` y ejecuta el addon en la misma máquina que rex. Pon la tuya en su lugar.

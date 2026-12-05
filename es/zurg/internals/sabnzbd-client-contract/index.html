@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062248605" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769048985" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -418,7 +418,6 @@ el <strong>2026-08-22</strong>. Cada número de línea de abajo se leyó de esos
 <p>Salvo que una sección diga lo contrario, <strong>los archivos SAB de los dos repos son idénticos byte a byte, salvo por un BOM UTF-8 y el renombrado <code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> / <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code>, y los números de línea coinciden uno a uno.</strong> Por tanto, cada cita <code translate="no" v-pre>Sabnzbd*</code> aplica a ambos repos en la misma línea. Las rutas son <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/Sabnzbd/...</code> en ambos. Las diferencias verificadas están registradas en §6.</p>
 <p>Nada de esto es especulación sobre SAB en sí: cada afirmación describe lo que hace el <em>cliente</em>. Cuando digo Newtonsoft.Json o el comportamiento del runtime de .NET (y no código de Sonarr), lo indico explícitamente.</p>
 <hr>
-<p>(Una traducción anterior fue rechazada: los fragmentos de código no coincidían. Mantén la estructura exactamente.)</p>
 <h2 id="0-transport-level-rules-these-bite-first">0. Reglas a nivel de transporte (estas muerden primero)</h2>
 <h3 id="01-url-shape">0.1 Forma de la URL</h3>
 <p><code translate="no" v-pre>SabnzbdProxy.BuildRequest</code> (<code translate="no" v-pre>SabnzbdProxy.cs:162-185</code>):</p>
@@ -1049,15 +1048,16 @@ everything else                               -&gt; Downloading   (:93)</code></
 <ul>
 <li>
 <p><code translate="no" v-pre>mode=retry&amp;value={id}</code> (<code translate="no" v-pre>SabnzbdProxy.cs:148-160</code>, response <code translate="no" v-pre>{status, nzo_id}</code> →
-<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>). <code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> no tiene <strong>ningún caller</strong> en ninguno de los dos repos.</p>
+<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>). <code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> no tiene <strong>ningún llamador</strong> en ninguno de los dos repositorios.</p>
 </li>
 <li>
-<p><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code> (<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>, o sea <code translate="no" v-pre>mode=get_cats</code>) está <strong>completamente sin referencias</strong> en ambos repos.</p>
+<p><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code> (<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>, es decir, <code translate="no" v-pre>mode=get_cats</code>) está <strong>completamente sin referencias</strong> en ambos repositorios.</p>
 </li>
 <li>
 <p><code translate="no" v-pre>Sabnzbd.ValidatePath</code> (<code translate="no" v-pre>Sabnzbd.cs:576-592</code>) es privado y nunca se llama (código muerto).</p>
 </li>
 </ul>
+<hr>
 <h2 id="2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling">2. <code translate="no" v-pre>SabnzbdDownloadStatus</code> y <code translate="no" v-pre>SabnzbdPriority</code>: miembros exactos, manejo de valores desconocidos o nulos</h2>
 <h3 id="21-sabnzbdprioritycs-complete-file">2.1 <code translate="no" v-pre>SabnzbdPriority.cs</code> (archivo completo)</h3>
 <div id="21-sabnzbdprioritycs-complete-file-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1960,20 +1960,12 @@ como error.</p>
 <p>Para cada <code translate="no" v-pre>folder</code> en <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code>:</p>
 <ol>
 <li>
-<p><strong><code translate="no" v-pre>!folder.IsValid</code></strong> (<code translate="no" v-pre>:68</code>): <code translate="no" v-pre>OsPath.IsValid</code> = <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code>
-(<code translate="no" v-pre>OsPath.cs:228</code>). En sistemas que no son Windows, esto se reduce a <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> más un
-recorrido con <code translate="no" v-pre>Path.GetInvalidPathChars()</code> (<code translate="no" v-pre>PathExtensions.cs:143-182</code>, <code translate="no" v-pre>:403-411</code>). Errores, en orden:</p>
+<p><strong><code translate="no" v-pre>!folder.IsValid</code></strong> (<code translate="no" v-pre>:68</code>) — <code translate="no" v-pre>OsPath.IsValid</code> = <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code>
+(<code translate="no" v-pre>OsPath.cs:228</code>). En sistemas que no son Windows, esto se reduce a <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> más un análisis con <code translate="no" v-pre>Path.GetInvalidPathChars()</code> (<code translate="no" v-pre>PathExtensions.cs:143-182</code>, <code translate="no" v-pre>:403-411</code>). Errores, en orden:</p>
 <ul>
-<li>
-<p><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code> (clave en Radarr:
-<code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>), ancla <code translate="no" v-pre>#bad-remote-path-mapping</code></p>
-</li>
-<li>
-<p><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>BadDockerPath</code>, ancla <code translate="no" v-pre>#docker-bad-remote-path-mapping</code></p>
-</li>
-<li>
-<p>en cualquier otro caso → …<code translate="no" v-pre>LocalWrongOSPath</code>, ancla <code translate="no" v-pre>#bad-download-client-settings</code></p>
-</li>
+<li><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code> (clave de Radarr: <code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>), ancla <code translate="no" v-pre>#bad-remote-path-mapping</code></li>
+<li><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>BadDockerPath</code>, ancla <code translate="no" v-pre>#docker-bad-remote-path-mapping</code></li>
+<li>en cualquier otro caso → …<code translate="no" v-pre>LocalWrongOSPath</code>, ancla <code translate="no" v-pre>#bad-download-client-settings</code></li>
 </ul>
 </li>
 <li><strong><code translate="no" v-pre>!_diskProvider.FolderExists(folder.FullPath)</code></strong> (<code translate="no" v-pre>:115</code>):
@@ -1984,17 +1976,11 @@ recorrido con <code translate="no" v-pre>Path.GetInvalidPathChars()</code> (<cod
 </ul>
 </li>
 </ol>
-<p><strong>Para un cliente local (<code translate="no" v-pre>IsLocalhost</code> en true, sin Docker) esto se reduce a exactamente dos requisitos:</strong>
-la ruta de la carpeta raíz de salida que reporta el cliente debe ser una ruta absoluta <em>para el sistema operativo en el que corre Sonarr/Radarr</em>, y
-debe <strong>existir en el host de Sonarr/Radarr</strong> como directorio. <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> tiene que ser visible para
-el proceso de los *arr, no solo para el emulador. <strong>Aquí no hay ninguna comprobación de escritura.</strong></p>
-<p>El overload dirigido por eventos (<code translate="no" v-pre>:178-368</code>) se dispara con <code translate="no" v-pre>EpisodeImportFailedEvent</code> (en Radarr:
-<code translate="no" v-pre>MovieImportFailedEvent</code>) y, lo más importante, vuelve a llamar a <code translate="no" v-pre>client.GetItems()</code> para buscar el <code translate="no" v-pre>OutputPath</code>
-de la descarga fallida (<code translate="no" v-pre>:232</code>).</p>
-<p>Ninguna comprobación de salud exige que la carpeta de salida sea <em>escribible</em>. <code translate="no" v-pre>FolderWritable</code>
-(<code translate="no" v-pre>DiskProviderBase.cs:126-143</code> en Sonarr / <code translate="no" v-pre>:127-144</code> en Radarr), que escribe y borra <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code>, se usa en
-<code translate="no" v-pre>RootFolderService.Add</code> (Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) y en
-<code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>), y <strong><code translate="no" v-pre>TestFolder</code> nunca lo llama el cliente SAB</strong>.</p>
+<p><strong>Para un cliente local (<code translate="no" v-pre>IsLocalhost</code> true, sin Docker), esto se reduce exactamente a dos requisitos:</strong>
+la carpeta raíz de salida reportada debe ser una ruta absoluta <em>para el sistema operativo donde corre Sonarr/Radarr</em>, y debe <strong>existir en el host de Sonarr/Radarr</strong> como directorio. <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> tiene que ser visible para el proceso de *arr, no solo para el emulador. <strong>Aquí no hay ninguna comprobación de escritura.</strong></p>
+<p>El overload dirigido por eventos (<code translate="no" v-pre>:178-368</code>) se dispara con <code translate="no" v-pre>EpisodeImportFailedEvent</code> (Radarr: <code translate="no" v-pre>MovieImportFailedEvent</code>) y, lo más destacable, vuelve a llamar a <code translate="no" v-pre>client.GetItems()</code> para buscar el <code translate="no" v-pre>OutputPath</code> de la descarga fallida (<code translate="no" v-pre>:232</code>).</p>
+<p>Ninguna comprobación de estado exige que la carpeta de salida sea <em>escribible</em>. <code translate="no" v-pre>FolderWritable</code> (<code translate="no" v-pre>DiskProviderBase.cs:126-143</code> Sonarr / <code translate="no" v-pre>:127-144</code> Radarr), que escribe y borra <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code>, lo usan <code translate="no" v-pre>RootFolderService.Add</code> (Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) y <code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>), y <strong><code translate="no" v-pre>TestFolder</code> nunca lo llama el cliente SAB.</strong></p>
+<hr>
 <h2 id="7-sonarr-vs-radarr--the-complete-diff">7. Sonarr vs Radarr — el diff completo</h2>
 <p>Se comparó con diff cada archivo descargado. Resultados:</p>
 <p><strong>Idénticos byte a byte salvo por un BOM UTF-8 en las copias de Sonarr</strong> (por tanto, los números de línea coinciden exactamente):</p>
@@ -2309,17 +2295,15 @@ Usa <code translate="no" v-pre>&quot;API Key Required&quot;</code> cuando no se 
 <li><code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> debe existir como directorio <strong>en el host de Sonarr/Radarr</strong>, no solo donde se ejecuta el emulador, o <code translate="no" v-pre>RemotePathMappingCheck</code> dará un error. No hace falta que tenga permisos de escritura.</li>
 </ol>
 <h2 id="configuring-a-larger-completion-window">Configurar una ventana de finalización más grande</h2>
-<p>Ambos clientes usan por defecto <code translate="no" v-pre>DownloadClientHistoryLimit</code> con un valor de 60. zurg replica esa ventana cuando guarda en <code translate="no" v-pre>queue</code> las descargas completadas que sobran. Si solo subes el límite del cliente, algunos trabajos aparecerían tanto en queue como en historial, y en ese caso queue gana.</p>
-<p>Si tienes un backlog grande, pon <code translate="no" v-pre>sabnzbd.history_limit</code> en zurg y <code translate="no" v-pre>DownloadClientHistoryLimit</code> en los clientes con el mismo valor, por ejemplo 500. Así se muestran más trabajos completados y fallidos en cada consulta. Si varios clientes usan valores distintos, deja zurg con el límite de cliente más pequeño. Esta opción avanzada del cliente no aparece en el recurso de configuración de cliente de descarga de la API de Sonarr v4, así que haz una copia de seguridad y detén el cliente antes de editar su configuración guardada.</p>
+<p>Ambos clientes usan 60 como valor predeterminado de <code translate="no" v-pre>DownloadClientHistoryLimit</code>. Cuando zurg guarda en <code translate="no" v-pre>queue</code> los trabajos completados que sobran, replica esa misma ventana. Si solo subes el límite del cliente, algunos trabajos aparecerían en la cola y en el historial a la vez, y en ese caso gana la cola.</p>
+<p>Para una cola grande, pon <code translate="no" v-pre>sabnzbd.history_limit</code> en zurg y <code translate="no" v-pre>DownloadClientHistoryLimit</code> en los clientes con el mismo valor, por ejemplo 500. Así cada consulta muestra más trabajos completados y fallidos. Si varios clientes usan valores distintos, deja zurg con el límite de cliente más bajo. Esta opción avanzada del cliente no aparece en el recurso de configuración de cliente de descarga de la API de Sonarr v4, así que haz una copia de seguridad y detén el cliente antes de editar su configuración guardada.</p>
 <div id="configuring-a-larger-completion-window-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">sabnzbd:
   enabled: true
   history_limit: 500</code></pre>
 </doc-codeblock></div>
-<p>El valor por defecto sigue siendo 60; los valores cero y negativos usan ese valor por defecto. Una petición de diagnóstico de historial con otro límite nunca cambia la ventana configurada. Las advertencias que el cliente no puede resolver siguen necesitando revisión; una ventana más grande permite que otros trabajos lleguen a la importación mientras esas advertencias ocupan espacios en el historial.</p>
-<p>La comprobación de disponibilidad previa a la finalización toma muestras de los primeros dieciséis artículos y del último artículo de cada archivo de contenido. Así se detecta un artículo que falta en la cabecera del archivo multimedia, algo que el antiguo centinela del primer artículo no detectaba. Descarga el primer artículo de cada archivo de contenido, lo que verifica la identidad del artículo y que el cuerpo sigue disponible en el servidor (un proveedor puede responder a STAT para un artículo cuyo cuerpo ha retirado), además de artículos elegidos al azar hasta dieciséis cuerpos para un release con menos archivos que eso, con un máximo de sesenta y cuatro cuerpos en total. Un cuerpo que ya esté en la caché de artículos no se vuelve a descargar. STAT cubre el resto de la muestra. No valida todos los artículos ni demuestra que el medio se pueda decodificar.</p>
-<p>Las peticiones STAT se agrupan por archivo, así que la muestra usa una sola reserva del pool en lugar de diecisiete, sin subir el límite de conexiones de tu cuenta. Si un lote no sirve, se recurre a STAT individuales.
-Los fallos del servidor dejan el trabajo en cola para reintentarlo; los artículos que se confirma que faltan generan una descarga fallida antes de la primera notificación de finalización.</p>
+<p>El valor predeterminado sigue siendo 60; los valores cero y negativos usan ese predeterminado. Una consulta de diagnóstico al historial con otro límite nunca cambia la ventana configurada. Las advertencias que el cliente no puede resolver siguen necesitando revisión; con una ventana más grande, otros trabajos pueden llegar a importarse mientras esas advertencias ocupan espacios en el historial.</p>
+<p>La comprobación de disponibilidad antes de completar toma muestras de los primeros dieciséis artículos y del último artículo de cada archivo de contenido. Así detecta un artículo que falta en la cabecera del medio, algo que el antiguo chequeo basado solo en el primer artículo no veía. Descarga el primer artículo de cada archivo de contenido, lo que verifica la identidad del artículo y que el cuerpo todavía se sirve (un proveedor puede responder STAT a un artículo cuyo cuerpo ya retiró). A eso se suman artículos elegidos al azar hasta completar dieciséis cuerpos para una publicación con menos archivos que esa cifra, con un máximo de sesenta y cuatro cuerpos en total; un cuerpo que ya está en la caché de artículos no se vuelve a descargar. STAT cubre el resto de la muestra. No valida todos los artículos ni demuestra que el medio se pueda decodificar. Las peticiones STAT se agrupan por archivo, así la muestra usa una sola reserva del pool en lugar de diecisiete, sin subir el límite de conexiones de la cuenta. Si un lote no se puede usar, se recurre a STAT individuales. Los fallos del servidor dejan el trabajo en cola para reintentarlo; los artículos que se confirma que faltan generan una descarga fallida antes de la primera notificación de completado.</p>
 
                 
                 <!-- Required only on API pages -->

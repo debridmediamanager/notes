@@ -292,19 +292,21 @@ Menjalankan beberapa zurg (satu per layanan debrid)? Beri tiap zurg nama sendiri
 
 ### Mengapa DMM menempatkan file {#why-dmm-places-the-files}
 
-| Rilis | Dinamai | Lokasi sebenarnya |
+File name sering memberi nomor episode yang berbeda dengan daftar episode yang ditampilkan aplikasi Plex. DMM tahu di mana setiap file sebenarnya berada:
+
+| Rilis | Dinamai | Sebenarnya di |
 |---|---|---|
 | `[Erai-raws] Hibike Euphonium 3 - 01` | musim 1, episode 1 | Sound! Euphonium musim 3, episode 1 |
 | `[HorribleSubs] One Piece - 486` | episode 486 | musim 13, episode 486 |
 | `Firefly.S01E02.The.Train.Job` (urutan DVD) | episode 2 | episode 1, "The Train Job" |
 
-File yang tidak bisa ditempatkan zurg akan tetap unmatched: film yang judulnya sama dengan nama filenya, atau episode dari serial yang dinamai sesuai nama rilisnya, dinomori berdasarkan urutan file. Jika kamu punya DMM key, zurg akan menanyakan ulang ke DMM sehari kemudian. Kamu juga bisa memperbaikinya sendiri dengan **Fix Match** di aplikasi Plex, saat login dengan akun baru yang memiliki rex (rex menolaknya untuk akun yang dibagikan kepadanya). Judul yang kamu koreksi dengan Fix Match akan tetap seperti yang kamu atur.
+File yang tidak bisa ditempatkan oleh zurg akan tetap tidak cocok: film yang judulnya sama dengan nama file, atau episode di show yang dinamai sesuai rilisnya, bernomor berdasarkan urutan file. Jika kamu punya kunci DMM, zurg akan menanyakan DMM lagi sehari kemudian. Kamu juga bisa memperbaikinya sendiri dengan **Fix Match** di aplikasi Plex, dengan login memakai akun baru yang memiliki rex (rex menolak file ini untuk akun yang dibagikan kepadanya). Judul yang sudah kamu koreksi dengan Fix Match akan tetap sesuai pengaturanmu.
 
 ![Menu ⋯ film di aplikasi Plex dengan Fix Match di dalamnya](../assets/rex/30-plex-fix-match-menu.webp)
 
 ![Dialog Fix Match dengan hasil pencarian untuk dipilih](../assets/rex/31-plex-fix-match-results.webp)
 
-Dashboard zurg menunjukkan apa yang dilakukannya untuk setiap rilis: buka rilis di **Torrent Manager** lalu lihat **Placement**. **Place again** akan menanyakan DMM sekali lagi, dan IMDb id yang diketik di **External ID** akan menempatkannya berdasarkan id tersebut.
+Dashboard zurg menunjukkan apa yang dilakukannya untuk setiap rilis: buka rilis di **Torrent Manager** lalu lihat **Placement**. **Place again** akan meminta DMM sekali lagi, dan id IMDb yang kamu ketik di **External ID** akan dipakai untuk menempatkan file berdasarkan id tersebut.
 
 ![Halaman rilis di Torrent Manager zurg dengan External ID dan bagian Placement](../assets/rex/70-zurg-placement-row.webp)
 
@@ -751,7 +753,7 @@ Cadangkan seperti di [langkah 5](#step-5-watch-something), lalu hentikan rex di 
 
 Kalau akun yang dipakai untuk claim rex hilang atau kena banned, atau kamu mau pakai rex di akun lain, buat akun baru, hentikan rex, hapus `claim_state.json` di folder rex, jalankan rex lagi, lalu ulangi [langkah 3](#step-3-add-it-to-a-plex-account): claim, lalu share lagi ke semua orang. Kalau kamu masih bisa login ke akun lama, hapus rex di sana juga: di app.plex.tv buka **Settings**, **Authorized Devices**, filter **by Servers**, lalu hapus rex. Dua langkah itu sudah cukup untuk unclaim. rex tidak punya fitur sign-out: request sign-out Plex (`DELETE /myplex/account`) mengembalikan 200 tapi rex tetap ter-claim. Library, Fix Match, perubahan yang sudah kamu buat, dan nama rex-direct tetap ada. Riwayat tontonan tiap orang akan kembali begitu rex di-share lagi ke akun mereka.
 
-### Rex yang mana yang harus saya jalankan? {#which-rex-do-i-run}
+### rex yang mana yang harus saya jalankan? {#which-rex-do-i-run}
 
 rex tidak punya perintah version. Tanggal nightly ada di nama unduhannya (`2026.10.30.0040-nightly`), dan file program juga membawa tanggal yang sama: `ls -l ~/rex/rex` (di Windows `(Get-Item $HOME\rex\rex.exe).LastWriteTime`). Versi Plex yang ditampilkan aplikasi Anda bukan versi rex: rex sengaja melaporkan versi Plex Media Server yang terbaru, sehingga aplikasi menganggapnya sudah up to date, dan **Check for Updates** selalu menyatakan begitu.
 

@@ -78,12 +78,19 @@ cd /path/to/isolated/zurg/source
 make integration-test
 ```
 
-**Jalankan di target terisolasi pada `zen`.** Siapkan toolchain Go, shellcheck, rclone, dan probe move .NET di sana. Suite ini membuat proses zurg dan mount-nya sendiri. Suite ini tidak perlu menggantikan layanan zurg atau mount normal milik zen. Gunakan direktori sumber, `TMPDIR`, config, port, dan `MOUNT_PATH` yang terpisah. Periksa config scratch sebelum menjalankannya. Tetap gunakan `INTEGRATION_LOCK_FILE=/tmp/zurg-integration-rd.lock` di seluruh host, meskipun pakai `TMPDIR` pribadi, supaya sesi lain tetap antre dengan sesimu.
+**Jalankan di target yang terisolasi di `zen`.** Sediakan toolchain Go, shellcheck,
+rclone, dan probe pemindahan .NET di sana. Suite membuat proses zurg dan mount-nya sendiri.
+Suite tidak mengharuskan penggantian layanan zurg atau mount normal milik zen.
+Gunakan direktori sumber, `TMPDIR`, config, port, dan `MOUNT_PATH` yang terpisah.
+Periksa scratch config sebelum menjalankannya. Tetap pertahankan
+`INTEGRATION_LOCK_FILE=/tmp/zurg-integration-rd.lock` di seluruh host meskipun memakai
+`TMPDIR` pribadi, supaya sesi lain tetap antre bersama sesi Anda.
 
-Tes yang prasyaratnya tidak ada akan di-skip dengan exit sukses. Baca outputnya untuk memastikan FUSE, rclone, Plex, dan NNTP benar-benar berjalan.
+Tes yang prasyaratnya tidak tersedia bisa dilewati dengan exit sukses. Baca outputnya untuk
+memastikan FUSE, rclone, Plex, dan NNTP benar-benar dijalankan.
 
-| Test | Butuh FUSE | Butuh Plex | Butuh akun Usenet |
-|------|:----------:|:----------:|:-----------------:|
+| Tes | Butuh FUSE | Butuh Plex | Butuh akun Usenet |
+|------|:----------:|:----------:|:----------------------:|
 | `refresh_repair_integration.sh` | | | |
 | `network_test_cache_integration.sh` | | | |
 | `rclone_mount_integration.sh` | ya | | |
@@ -93,23 +100,49 @@ Tes yang prasyaratnya tidak ada akan di-skip dengan exit sukses. Baca outputnya 
 | `plex_integration.sh` | ya | ya | |
 | `nzb_bench_integration.sh` | | | ya |
 
-`force_location_integration.sh` **tidak** termasuk dalam suite. Tes ini memeriksa sesuatu tentang jalur jaringan host ke CDN Real-Debrid, bukan tentang zurg. Jadi tes ini akan gagal di tempat jalur itu tidak bisa dijawab, apa pun perubahan yang sedang diuji. Jalankan secara sengaja dengan `make force-location-test`, di host yang IPv4-nya ke region yang dipaksa berfungsi. Lihat [Tes Integrasi Force Location](#force-location-integration-test).
+`force_location_integration.sh` **tidak** termasuk dalam suite. Script ini menguji sesuatu tentang
+jalur jaringan host ini ke CDN Real-Debrid, bukan tentang zurg. Jadi script ini akan gagal
+di tempat jalur itu tidak bisa memberi jawaban, terlepas dari perubahan yang sedang diuji.
+Jalankan secara sengaja dengan `make force-location-test`, di host yang IPv4-nya berfungsi
+ke region yang dipaksa. Lihat [Tes Integrasi Force Location](#force-location-integration-test).
 
-Lima tes yang memakai Real-Debrid menggunakan akun yang sama. Lihat [akun dibagi bersama](#the-real-debrid-test-account-is-shared). Benchmark memakai akun news dan sama sekali tidak menyentuh Real-Debrid. Tapi benchmark tetap mengambil lock host-wide yang sama dengan tes lainnya. Hasil benchmark yang diukur bersamaan dengan pembacaan dari suite lain sebenarnya mengukur suite lain itu.
+Lima tes yang memakai Real-Debrid menggunakan akun yang sama. Lihat
+[akunnya dipakai bersama](#the-real-debrid-test-account-is-shared). Benchmark
+menggunakan akun berita dan sama sekali tidak menyentuh Real-Debrid. Tetapi benchmark tetap
+memakai lock di seluruh host seperti tes lainnya. Hasil pengukuran yang dijalankan bersamaan
+dengan pembacaan suite lain sebenarnya mengukur suite lain.
 
-Tes mount juga bisa jalan di Mac jika macFUSE terpasang. Tes ini sudah diverifikasi di macFUSE dan di `fusermount` Linux. Tes Plex membutuhkan `plex_server_url` dan `plex_token` di config scratch-nya. Plex juga harus bisa mengakses setiap direktori induk dari mount scratch. Mount yang berada di bawah home directory pribadi bisa berfungsi untuk user tes, tetapi tidak bisa diakses oleh Plex.
+Tes mount juga bisa jalan di Mac jika macFUSE terpasang. Tes ini sudah diverifikasi
+di macFUSE dan di Linux `fusermount`. Tes Plex membutuhkan `plex_server_url` dan
+`plex_token` di scratch config. Selain itu, Plex harus bisa mengakses setiap direktori induk
+dari scratch mount. Mount di bawah direktori home pribadi bisa berfungsi untuk user tes,
+tetapi tetap tidak bisa diakses oleh Plex.
 
-`make integration-test` membangun zurg, menjalankan shellcheck pada script, self-test `lib.sh`, dan unit test `integration/nzbbench`, lalu menjalankan ketujuh tes dari yang paling murah: network test cache, rclone mount, Plex, mount `__magic__`, penolakan move .NET, refresh/repair, dan benchmark Usenet di urutan terakhir. Dua yang terakhir adalah yang paling mahal. Refresh/repair menunggu scan library penuh, dan benchmark membaca gigabyte dari news server dua kali. Jadi kesalahan di tes lain tidak perlu membuatmu menunggu lama hanya untuk menemukannya. `make integration-test-media` menjalankan tes mount rclone, Plex, dan mount `__magic__`. `make nzb-bench-test` hanya menjalankan benchmark.
+`make integration-test` membangun zurg, menjalankan shellcheck pada script, self-test `lib.sh`,
+dan unit test `integration/nzbbench`, lalu menjalankan ketujuh tes dari yang paling murah:
+network test cache, rclone mount, Plex, mount `__magic__`, penolakan pemindahan .NET,
+refresh/repair, dan benchmark Usenet di urutan terakhir. Dua yang terakhir adalah yang paling mahal.
+Refresh/repair menunggu pemindaian library penuh, dan benchmark membaca gigabyte dari news server
+dua kali. Jadi kesalahan di tes lain sebaiknya ketahuan tanpa harus menunggu itu dulu.
+`make integration-test-media` menjalankan tes mount rclone, Plex, dan `__magic__`.
+`make nzb-bench-test` hanya menjalankan benchmark.
 
-Setiap script memiliki work dir sendiri di bawah `$TMPDIR`, port sendiri, dan menulis log zurg ke sana. Suite berjalan dengan `STREAM_LOGS=false`, jadi hanya assertion tes yang tampil di terminal. Set `STREAM_LOGS=true` untuk mengikuti log zurg di stderr saat debugging.
+Setiap script memiliki direktori kerja sendiri di bawah `$TMPDIR`, port sendiri, dan menulis
+log zurg ke sana. Suite dijalankan dengan `STREAM_LOGS=false`, sehingga hanya assertion
+tes itu yang muncul di terminal. Set `STREAM_LOGS=true` untuk mengikuti log zurg di stderr
+saat debugging.
 
-Helper bersama ada di `integration/lib.sh` (kontrol proses, API Real-Debrid, query library di disk) dan `integration/lib_media.sh` (FUSE dan Plex). Untuk menambah tes, source helper-helper ini, jangan copy script tes lain.
-
-`integration/lib_test.sh` mencakup helper itu sendiri. Tes ini tidak butuh akun, tidak butuh jaringan, dan selesai sekitar satu detik. `integration/nzb_bench_timing_gate_test.sh` mencakup cara wrapper benchmark menerjemahkan exit code tool menjadi bahasa suite. Tes ini berjalan dari laporan asli yang sudah dipangkas di `integration/testdata/`. Keduanya dijalankan dengan `make test-integration-lib`.
+Helper bersama ada di `integration/lib.sh` (kontrol proses, Real-Debrid API, kueri library
+di disk) dan `integration/lib_media.sh` (FUSE dan Plex). Untuk menambah tes, source helper-helper
+ini, jangan menyalin script tes lain. `integration/lib_test.sh` mencakup helper itu sendiri:
+tanpa akun, tanpa jaringan, dan selesai sekitar satu detik. `integration/nzb_bench_timing_gate_test.sh`
+mencakup cara wrapper benchmark menerjemahkan exit code tool ke kosakata suite. Tes ini
+dijalankan dari report asli yang sudah dipangkas di `integration/testdata/`. Keduanya berjalan
+di bawah `make test-integration-lib`.
 
 ### Akun Real-Debrid untuk tes dipakai bersama {#the-real-debrid-test-account-is-shared}
 
-Suite ini menjalankan satu akun uji Real-Debrid, dan akun itu tidak privat. Zurg produksi milik `zen` memantau library yang sama, jadi zurg itu ikut mendaftar dan me-refresh torrent yang baru saja ditambahkan oleh tes. Instance mana pun di akun ini **dengan repair diaktifkan** juga ikut memverifikasi, memperbaiki, dan merapikan torrent tersebut.
+Suite ini menjalankan satu akun uji Real-Debrid, dan akun itu tidak privat. zurg produksi milik `zen` memantau library yang sama, jadi zurg itu ikut mendaftar dan me-refresh torrent yang baru saja ditambahkan oleh tes. Instance mana pun di akun ini **dengan repair diaktifkan** juga ikut memverifikasi, memperbaiki, dan merapikan torrent tersebut.
 
 Kedua kegagalan di bawah didiagnosis pada 2026-08-23, saat zurg milik `macmini` berjalan di akun ini dengan repair aktif setiap 10 menit. Instance itu dihentikan pada 2026-08-29 dan tidak ada yang mengawasinya, sementara run milik `zen` memakai `enable_repair: false`. Jadi per 2026-09-01 kedua kegagalan itu tidak punya sumber yang aktif. Keduanya akan muncul lagi begitu repair dinyalakan di mana pun pada akun ini, dan itulah sebabnya serialisasi di bawah tetap berlaku.
 
@@ -268,7 +301,7 @@ Corpus-nya tersimpan di `integration/nzbbench/corpus/`, berisi enam NZB untuk en
 | `WrongTurn3.nzb.gz` | 7z stored 58 GB dalam 54 volume masing-masing 1 GiB (yang terakhir lebih kecil) plus tujuh file PAR2, berupa tree UHD BluRay lengkap. Di-gzip karena NZB-nya 7 MB dalam bentuk biasa | split-7z reader: volume harus digabung dan header di ujung volume terakhir harus dibaca sebelum apa pun di-list. Listing itulah yang diukur (`sevenzip_list_s`, satu per rep dari layout yang sudah dibersihkan). Setelah itu, stream fitur 57.6 GB harus membalas 16 MiB pada offset 8 GiB dengan md5 yang tercatat. Ini pemeriksaan correctness, bukan pemeriksaan waktu. Tidak ada angka throughput, karena setiap volume release ini kehilangan sekitar seperlima article-nya di provider ini. Read yang diukur akan lebih banyak mengukur waktu pencarian hole |
 | `NestedRar.nzb` | repost XviD dua CD: satu set volume RAR5 luar yang member-nya adalah volume dari dua set RAR di dalamnya, di `CD1/` dan `CD2/`, plus klip `Sample/` dan nfo | nested-archive reader: kedua set dalam harus dibuka. Flat test menolak dua set yang bisa dibandingkan, dan direktori dari poster-lah yang mengelompokkannya. Kedua film harus muncul dengan ukuran aslinya dan punya angka throughput sendiri (`nested_read_MBps`, satu read per rep) |
 
-**Satu akun, satu instance.** Zurg kedua di akun news akan bersaing dengan yang pertama untuk jatah koneksinya, dan server akan menolak yang *lebih lama*. Di `fun`, `zurg-usenet` produksi memegang semua koneksi yang diizinkan paket akun, jadi benchmark berjalan dengan 10 koneksi (`BENCH_NNTP_CONNECTIONS`). Penolakan `Too many connections` dilaporkan sebagai **skip, bukan kegagalan**. Hal yang sama berlaku untuk server yang tidak bisa dijangkau atau `AUTHINFO` yang ditolak. Lingkungannya memang tidak bisa menjawab pertanyaan itu, jadi test memberi tahu hal tersebut dan tidak menyalahkan build-nya.
+**Satu akun, satu instance.** zurg kedua di akun news akan bersaing dengan yang pertama untuk jatah koneksinya, dan server akan menolak yang *lebih lama*. Di `fun`, `zurg-usenet` produksi memegang semua koneksi yang diizinkan paket akun, jadi benchmark berjalan dengan 10 koneksi (`BENCH_NNTP_CONNECTIONS`). Penolakan `Too many connections` dilaporkan sebagai **skip, bukan kegagalan**. Hal yang sama berlaku untuk server yang tidak bisa dijangkau atau `AUTHINFO` yang ditolak. Lingkungannya memang tidak bisa menjawab pertanyaan itu, jadi test memberi tahu hal tersebut dan tidak menyalahkan build-nya.
 
 Sekitar 15–20 menit untuk default empat rep, ditambah beberapa menit sekali saja saat baseline pertama kali harus dibangun.
 

@@ -14,18 +14,19 @@ Plex の trash sweep は、現在、Plex ライブラリから何を削除する
 
 ## 1. 背景 ― 何がリリースされ、なぜ見直しが必要か {#1-background--what-shipped-and-why-it-needs-revisiting}
 
+Sweep のコミットが4つ入りました:
+
 | コミット | 内容 |
 |---|---|
 | `4737b677` | Plex の `autoEmptyTrash` が有効なときに警告を出す |
-| `020042a3` | スイーパー本体：検出、ガード、修復、アイテム単位の削除 |
+| `020042a3` | スイーパー: 検出、ガード、修復、アイテム単位の削除 |
 | `51cc9f69` | ダッシュボードの設定 UI とドキュメント |
-| `1a481a8f` | 修復も上限にカウントする（削除だけでなく） |
-| `c6f41621` | `plex_trash_sweep_min_age_days` を追加（デフォルトは 14） |
+| `1a481a8f` | 上限に対して、削除だけでなく修復の数もカウントする |
+| `c6f41621` | `plex_trash_sweep_min_age_days`、デフォルトは 14 |
 
-スイープの大原則は変わらず、このままです：**まだファイルが残っているものは、絶対に削除しない。**
-ファイルが有効なアイテムは修復するか、ゴミ箱アイコン付きのまま放置します。有効なエピソードがあるシリーズやシーズンには、一切手を付けません。削除はアイテム単位で行い、Plex のセクション全体を対象にする `emptyTrash` は使いません。
+スイープの基本ルールは変わらず、そのまま残ります。**まだファイルが残っているものは、決して削除されません。** ライブファイルのあるアイテムは修復されるか、ゴミ箱アイコン付きのまま放置されます。ライブのエピソードがあるシリーズやシーズンには、一切手を加えません。削除はアイテムごとに行い、Plex のセクション全体を対象とする `emptyTrash` は使いません。
 
-見直しているのは、*本当に存在しないエントリをいつ削除してよいか*というルールだけです。
+「本当に存在しないエントリーを削除してよいのはいつか」というルールだけが見直されています。
 
 ### タイマーはzurgが直接答えられる問いの代わりにすぎない {#the-timer-is-a-proxy-for-a-question-zurg-can-answer-directly}
 
@@ -214,33 +215,32 @@ func (t *Torrent) AllFilesBroken() bool
 
 ## 5. 実装計画 {#5-implementation-plan}
 
-| # | Step | Files |
+| # | ステップ | ファイル |
 |---|---|---|
-| 0 | 何かを削除する前に、ライブのライブラリに対してドライラン件数を取り、永久削除と復元可能の振り分けがこの判定条件で正しいか確認する | — |
-| 1 | `AllFilesBroken()` と単体テストを追加する（空のリリース、混在、すべて壊れている、すべて削除済み） | `internal/torrent/` |
-| 2 | 読み取り専用の状態照会を追加する：パス → torrent → ファイル の順にたどり、小さな判定値を返す | `internal/torrent/` または `internal/plexsweep/` の新しいファイル |
-| 3 | 判定の型（`StatusOK`、`StatusRecoverable`、`StatusPermanentlyDead`、`StatusUnknown`）を定義し、sweep が zurg の内部を直接扱わないようにする | `internal/plexsweep` |
-| 4 | `Mount`/`Library`/`Trash` と同じように、照会を interface 経由で `Sweeper` に組み込む | `internal/plexsweep/sweep.go` |
-| 5 | 判定表を適用する。経過日数の範囲は `StatusUnknown` の場合のフォールバックとして残す | `internal/plexsweep/sweep.go` |
+| 0 | 削除が始まる前に、実際のライブラリに対してドライラン（dry-run）で件数を数え、permanent/recoverable の振り分けが正しい判定基準か確認する | — |
+| 1 | `AllFilesBroken()` とユニットテスト（空のリリース、混在、全部壊れ、全部削除済み） | `internal/torrent/` |
+| 2 | 読み取り専用のステータス検索: パス → torrent → ファイルの順にたどり、小さな判定値を返す | `internal/torrent/` または `internal/plexsweep/` の新しいファイル |
+| 3 | 判定の型（`StatusOK`、`StatusRecoverable`、`StatusPermanentlyDead`、`StatusUnknown`）を定義する。これにより sweep が zurg の内部を直接扱うことはなくなる | `internal/plexsweep` |
+| 4 | `Sweeper` に検索を組み込む。`Mount`/`Library`/`Trash` と同じように interface の裏に置く | `internal/plexsweep/sweep.go` |
+| 5 | 判定表を適用する。経過日数の範囲は `StatusUnknown` のときのフォールバックとして残す | `internal/plexsweep/sweep.go` |
 | 6 | 呼び出し元で `TorrentManager` を注入する | `internal/app.go` |
-| 7 | テスト：判定表の行ごとに1つずつ用意し、さらに照会の失敗テストで、解決できない場合は絶対に削除されないことを確認する | `internal/plexsweep/sweep_test.go` |
-| 8 | ドキュメント：`docs/config.md`、`config.example.yml`、`docs/CHANGELOG.md` を更新し、ダッシュボードのラベルの文言も直す | ドキュメントとテンプレート |
+| 7 | テスト: 判定表の行ごとに1つずつ。さらに検索失敗テストで、解決できないものは決して削除されないことを確認する | `internal/plexsweep/sweep_test.go` |
+| 8 | ドキュメント: `docs/config.md`、`config.example.yml`、`docs/CHANGELOG.md` を更新し、ダッシュボードのラベルの言い回しも直す | ドキュメントとテンプレート |
 
-順序の注意：ステップ 1〜3 は動作を変えない追加だけなので、1 つのコミットにまとめて入れて構いません。削除対象が実際に変わるのはステップ 5 だけです。
+順序のメモ: ステップ1〜3は純粋な追加で動作は変わらないので、1つのコミットにまとめて入れてよい。削除対象が変わるのはステップ5だけ。
+
+---
 
 ## 6. リスクと未解決の問題 {#6-risks-and-open-questions}
 
-1. **配線の順序。** 確認しました: `startPlexTrashSweep` は `internal/app.go:268` で呼ばれていますが、`TorrentManager` は `internal/app.go:285` で作られていて、それより後です。呼び出しを後ろに移すか、setter を使う必要があります。現在の位置に依存しているものが他にないかも確認が必要です。
+1. **配線の順序。** 確認しました。`startPlexTrashSweep` は `internal/app.go:268` で呼ばれていますが、`TorrentManager` は `internal/app.go:285` で作られており、そのあとです。呼び出しを後ろに移すか、setter を用意する必要があります。現在の位置に依存しているものが他にないかも確認が必要です。
+2. **検索の曖昧さ。** 同じパスの要素と衝突するキーを持つ torrent が二つあります。解決策: 候補が二つ以上一致した場合は、どれか一つを選ばず `StatusUnknown` として扱います。
+3. **`only_show_the_biggest_file`。** movies ディレクトリはファイルを隠すため、Plex のパスが、zurg が配信するファイルとは別のファイルを指している場合があります。検索では、Plex のファイル名が `File.Path` にそのまま含まれていると仮定してはいけません。
+4. **コスト。** sweep ごとにキーのインデックスを作ると、コストはライブラリの規模に比例します (O(library))。数千の torrent なら問題ない程度で、sweep は毎日実行されます。インデックスは項目ごとではなく sweep ごとに作ってください。
+5. ~~**`Unfixable` は解除されることがあるか？**~~ **解決済み: 解除されます。** `refresh.go:851-857` は、torrent が問題なく検証されて `ok_torrent` に戻ったときに解除します ("all links intact, no broken files")。また `repair.go:165-181` は、修復を強制したときにエントリとすべてのコピーを解除します。そのため、復旧したリリースに古い不良判定が残ることはなく、設計でそれを防ぐ必要もありません。
+6. **壊れているが存在する torrent。** ここでは対象外です。Plex はこれらに tombstone を付けないため、sweep では見えません。再生が失敗するまで、Plex にもこの機能にも見えないことは押さえておく価値があります。
 
-2. **検索の曖昧さ。** 同じパスの要素と衝突するキーを持つ torrent が二つあるケースです。解決策: 候補が一つより多くマッチしたら、どちらかを選ぶのではなく `StatusUnknown` として扱います。
-
-3. **`only_show_the_biggest_file`。** movies ディレクトリはファイルを隠すので、Plex のパスは zurg が配信するファイルとは別のファイルを指しているかもしれません。検索では、Plex のファイル名が `File.Path` にそのまま含まれていると決めつけてはいけません。
-
-4. **コスト。** sweep ごとにキーのインデックスを作ると、コストは O(ライブラリ) になります。数千 torrent なら問題ないですし、sweep は毎日一回しか走りません。インデックスは item ごとではなく、sweep ごとに作りましょう。
-
-5. ~~**`Unfixable` は元に戻るの?**~~ **解決済み: 戻ります。** `refresh.go:851-857` で、torrent が問題なく検証されて `ok_torrent`（"all links intact, no broken files"）に戻ると、フラグがクリアされます。`repair.go:165-181` でも、repair を強制すると、エントリとすべてのコピーの両方からクリアされます。つまり、復旧したリリースに古い「壊れている」判定が残ることはないので、この設計でそれに備える必要はありません。
-
-6. **壊れているけど存在する torrent。** ここではスコープ外です。Plex はそれらを tombstone にしないので、sweep からは見えません。この機能からも、再生が失敗するまでは見えないままだという点は覚えておく価値があります。
+---
 
 ## 7. 実装の経緯(2026-08-16) {#7-how-it-was-implemented-2026-08-16}
 

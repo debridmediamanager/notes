@@ -40,21 +40,23 @@ zurg يجمع حساباتك في خدمات الدبريد ومكتبة Usenet 
 
 ## الأدلة {#guides}
 
-- [Usenet](guides/usenet.md) — الواجهة `nzb` من البداية إلى النهاية: حسابات الأخبار، وملفات NZB، والتركيب، وPlex
-- [Sonarr وRadarr لـUsenet](guides/sonarr-radarr.md) — يبحث تطبيقات \*arr ويرد عليها zurg كأنه SABnzbd، فتكون عمليات الاستيراد مجرد إعادة تسمية لا تنزيل
-- [Sonarr وRadarr للتورنت](guides/sonarr-radarr-torrents.md) — الشيء نفسه، لكن مع رد zurg كأنه qBittorrent؛ وProwlarr أيضًا
-- [البحث عبر zurg لـSonarr وRadarr](guides/sonarr-radarr-fetch.md). يحتفظ Radarr وSonarr بالقائمة، بينما يجد zurg الإصدار ويضعه في مكانه. لا توجد مفهرسات ولا عميل تنزيل في أي منهما.
-- [`__magic__`](guides/magic.md) — المجلد الوحيد الذي يُحفظ تخطيطه، ولذلك فترتيبه يعود إليك، ومكتبتك مرتبة حسب العنوان لـKodi وPlex
-- [إعادة التسمية](guides/renaming.md) — أعد تسمية إصدار أو ملف في أي مكان داخل المكتبة. يُرفض النقل، وتشرح الصفحة السبب
-- [Plex](guides/plex.md) — ما الذي يفعله zurg برمز Plex، وما الذي يتعمد ألا يفعله
+اعمل مع المكتبة.
+
+- [Usenet](guides/usenet.md) — الـ backend من نوع `nzb` من البداية للنهاية: حسابات الأخبار، وNZB، والـ mount، وPlex
+- [Sonarr و Radarr لـ Usenet](guides/sonarr-radarr.md) — الـ \*arrs تبحث، وzurg يرد عليها كأنه SABnzbd، فتكون عمليات الاستيراد مجرد إعادة تسمية وليس تنزيلاً
+- [Sonarr و Radarr للتورنتات](guides/sonarr-radarr-torrents.md) — الشيء نفسه، لكن مع zurg يرد كأنه qBittorrent؛ وProwlarr كذلك
+- [يبحث zurg عن Sonarr و Radarr](guides/sonarr-radarr-fetch.md). يحتفظ Radarr وSonarr بالقائمة، ويجد zurg الإصدار ويضعه في مكانه. لا يوجد indexers ولا download client في أي منهما.
+- [`__magic__`](guides/magic.md) — المجلد الوحيد الذي يُحفظ تخطيطه، ولذلك فهو لك لترتيبه، مع تصنيف مكتبتك حسب العنوان لـ Kodi وPlex
+- [إعادة التسمية](guides/renaming.md) — أعد تسمية إصدار أو ملف في أي مكان من المكتبة. يُرفض النقل، والصفحة توضح السبب
+- [Plex](guides/plex.md) — ما الذي يفعله zurg برمز Plex، وما الذي يتعمد عدم فعله
 - [Jellyfin](guides/jellyfin.md) — الشيء نفسه، لكن مع Jellyfin
-- [rex مع zurg](../rex/with-zurg.md) — خادم وسائط لتطبيقات Plex لا يملك أي ملفات، ويملؤه zurg من حساب الdebrid الخاص بك. للمزيد، انظر [rex](../rex/index.md)
-- [إضافة Stremio](guides/stremio.md) — يبحث Stremio في المفهرسات الخاصة بك، ويشغّل المحتوى مباشرة من الواجهة الخلفية لـUsenet
-- [قائمة المشاهدة وSeerr](guides/acquisition.md) تجلب ما تطلبه عبر المفهرسات الخاصة بك
-- [قائمة مشاهدة Plex](guides/plex-watchlist.md) هي الجانب الخاص بـPlex من ذلك
-- [قائمة DMM المطلوبة](guides/dmm-wanted.md) تجلب ما تضغط عليه Want في DMM، دون أي إعداد إضافي
-- [المكتبات المحلية](guides/local-libraries.md) تشغّل قائمة مشتركة من الإصدارات عبر حسابك الخاص
-- [Android وGoogle TV](guides/android.md) يشغّل المكتبة كاملة على هاتف أو جهاز TV box
+- [rex مع zurg](../rex/with-zurg.md) — خادم وسائط لتطبيقات Plex لا يملك أي ملفات، ويملؤه zurg من حساب debrid الخاص بك. المزيد في [rex](../rex/index.md)
+- [إضافة Stremio](guides/stremio.md) — Stremio يبحث في الـ indexers الخاصة بك، ويشغّل مباشرة من الـ backend الخاص بـ Usenet
+- [قائمة المشاهدة وSeerr](guides/acquisition.md) يجلب ما تطلبه عبر الـ indexers الخاصة بك
+- [قائمة مشاهدة Plex](guides/plex-watchlist.md) هو الجانب الخاص بـ Plex من ذلك
+- [قائمة DMM المطلوبة](guides/dmm-wanted.md) يجلب ما تضغط عليه Want في DMM، دون أي إعداد إضافي
+- [المكتبات المحلية](guides/local-libraries.md) يشغّل قائمة مشتركة من الإصدارات عبر حسابك الخاص
+- [Android و Google TV](guides/android.md) يشغّل المكتبة كاملة على هاتف أو جهاز TV box
 
 ## الترحيل {#migrating}
 

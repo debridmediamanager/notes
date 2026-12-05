@@ -137,8 +137,6 @@ docker compose up -d
 
 それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。[サポートの受け方](../../guides/remote-help.md) に、何を書けばよいかが書かれています。
 
-（前回の翻訳は、コードスパンが一致しないという理由で却下されました（`docker compose logs --tail=100 zurg`）。構造をそのまま保ってください。）
-
 ## よくある質問 {#questions}
 
 ### 私の docker compose ファイルを確認してもらえますか？ {#can-you-check-my-docker-compose-file}

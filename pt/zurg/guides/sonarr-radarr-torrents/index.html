@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -942,10 +942,11 @@ INFO  router.qbittorrent  qBittorrent: [Polarwindz] Ghost in the Shell (1995) (B
 </figure>
 <p><strong>Status: Downloaded, Size 17.2 GiB</strong> — e nada foi baixado para que isso fosse verdade. Os bytes são lidos da conta quando algo reproduz o arquivo.</p>
 <h3 id="prove-the-file-is-real">Confirme que o arquivo é real</h3>
+<p>A importação moveu o arquivo para a pasta raiz. Leia as duas pontas de um deles e pergunte ao ffprobe o que ele é:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-e-macos-1">
 <template #title>Linux e macOS</template>
-<p>Se o seu shell não encontrar <code translate="no" v-pre>ffprobe</code>, use <code translate="no" v-pre>~/zurg/bin/ffprobe</code>: o setup coloca uma cópia dele ali quando nenhum foi instalado.</p>
+<p>Se o seu shell não encontrar <code translate="no" v-pre>ffprobe</code>, use <code translate="no" v-pre>~/zurg/bin/ffprobe</code>: o setup coloca uma cópia própria ali quando nenhum foi instalado.</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">$ F=&quot;/mnt/zurg_qbt/__magic__/tv/One Piece/Season 23/[AnoZu] One Piece S23E21 1080p CR WEB-DL AAC 2.0 H.264.mkv&quot;
 
@@ -964,7 +965,7 @@ size=1446325722</code></pre>
 </doc-tab>
 <doc-tab v-cloak id="windows-3">
 <template #title>Windows</template>
-<p>No PowerShell, a partir da pasta do zurg. O setup colocou <code translate="no" v-pre>bin\ffprobe.exe</code> lá, a menos que já existisse um <code translate="no" v-pre>ffprobe</code> no seu PATH; nesse caso, digite <code translate="no" v-pre>ffprobe</code> no lugar:</p>
+<p>No PowerShell, a partir da pasta do zurg. O setup colocou <code translate="no" v-pre>bin\ffprobe.exe</code> ali, a menos que um <code translate="no" v-pre>ffprobe</code> já estivesse no seu PATH; nesse caso, digite <code translate="no" v-pre>ffprobe</code>:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">PS&gt; $F = Get-Item -LiteralPath &quot;Z:\__magic__\tv\One Piece\Season 23\[AnoZu] One Piece S23E21 1080p CR WEB-DL AAC 2.0 H.264.mkv&quot;
 PS&gt; $F.Length
@@ -977,7 +978,7 @@ size=1446325722</code></pre>
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>Esse é um download do Sonarr: um episódio pego do mesmo jeito, importado para <code translate="no" v-pre>tv/One Piece/Season 23/</code>. Um Matroska de 23 minutos, lido direto da conta do debrid. Os bytes chegam quando alguma coisa os lê, e não quando o *arr faz a importação.</p>
+<p>Esse é um grab do Sonarr: um episódio puxado da mesma forma e importado para <code translate="no" v-pre>tv/One Piece/Season 23/</code>. Um Matroska de 23 minutos, lido direto da conta de debrid. Os bytes chegam quando algo os lê, não quando o *arr importa.</p>
 <h3 id="from-sonarr-it-looks-the-same">No Sonarr, parece igual</h3>
 <figure class="content-center">
     <img src="../../../assets/sonarr-radarr-torrents/50-sonarr-interactive-search.webp" alt="Sonarr's interactive search on one episode" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />

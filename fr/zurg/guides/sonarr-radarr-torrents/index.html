@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062259326" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769064231" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -462,15 +462,19 @@
 <p><strong>Lequel des deux le *arr envoie n&#x27;est pas anodin.</strong> Un <code translate="no" v-pre>.torrent</code> est en général envoyé au compte tel quel, sous forme de fichier ; seul un magnet est ajouté à partir de son info hash seul. En mode cached-only, le mode par défaut, TorBox et Debrid-Link reçoivent l&#x27;info hash à la place, car c&#x27;est ainsi qu&#x27;ils refusent une release non mise en cache sans l&#x27;ajouter. Un magnet oblige le compte à deviner le contenu du torrent à partir du hash, et le hash d&#x27;un tracker privé n&#x27;a pas de swarm public pour le faire. Real-Debrid échoue alors avec <code translate="no" v-pre>magnet_error</code> sans aucun fichier, et TorBox accepte le magnet puis reste bloqué sur <code translate="no" v-pre>checking</code> sans liste de fichiers, sans taille et avec une estimation de cent jours : la grab ne échoue pas et ne se termine pas non plus. Le fichier <code translate="no" v-pre>.torrent</code> fait directement la recherche de cache du compte par hash, donc le contenu déjà présent sur le compte est ajouté immédiatement, sans aucune résolution de magnet. C&#x27;est ce qui rend les indexeurs privés utilisables ici : leurs releases sont ajoutables exactement quand le compte possède déjà le contenu, ce qui, pour tout ce que la communauté partage, est le cas le plus courant. Pointe le *arr vers un indexeur qui fournit des fichiers <code translate="no" v-pre>.torrent</code> plutôt que des magnets. Les indexeurs privés le font.</p>
 <p>Tout ce qui suit a été capturé avec zurg <code translate="no" v-pre>2026.08.30.0459-nightly-73-g5b4c9790</code>, Sonarr <code translate="no" v-pre>4.0.19.2979</code>, Radarr <code translate="no" v-pre>6.3.0.10514</code> et Prowlarr <code translate="no" v-pre>2.5.2.5491</code>, sur une installation réelle avec un vrai compte AllDebrid. Les noms d&#x27;hôte et d&#x27;utilisateur ont été remplacés par <code translate="no" v-pre>you@zurg-server</code>. Les indexeurs s&#x27;appellent <code translate="no" v-pre>my-indexer</code>. Les clés d&#x27;API et les nombres de bibliothèque sont fictifs. Rien d&#x27;autre dans la sortie capturée n&#x27;a été modifié.</p>
 <h2 id="before-you-start">Avant de commencer</h2>
-<p><strong>zurg a un compte qui peut ajouter des torrents</strong> : Real-Debrid, AllDebrid, TorBox, Premiumize, Debrid-Link ou Offcloud. Les six acceptent le fichier <code translate="no" v-pre>.torrent</code> lui-même, ce qui permet d&#x27;ajouter la release d&#x27;un tracker privé. Un compte Usenet n&#x27;accepte un torrent sous aucune de ces formes : une installation dont le seul fournisseur est <code translate="no" v-pre>nzb</code> accepte chaque grab, puis le refuse. zurg le signale au démarrage.
-2. <strong><code translate="no" v-pre>magic.enabled</code> vaut <code translate="no" v-pre>true</code>.</strong> Sans cela, le chemin de sauvegarde n&#x27;existe pas et chaque import échoue. Voir <a href="../magic/"><code translate="no" v-pre>__magic__</code></a>.
-3. <strong>Le montage est visible par le *arr au chemin que zurg indique.</strong> Si le *arr tourne dans un conteneur, lis <doc-anchor-trigger to="#8-if-your-arr-is-in-docker">l&#x27;étape 8</doc-anchor-trigger> avant de configurer quoi que ce soit. Installé comme une application classique sur la même machine, il voit le montage là où zurg le monte, avec une précaution par système :</p>
+<p>Trois conditions doivent être remplies. Vérifiez-les maintenant, car chacune finit par causer un problème qui semble sans rapport.</p>
+<ol>
+<li><strong>zurg a un compte capable d&#x27;ajouter des torrents</strong> : Real-Debrid, AllDebrid, TorBox, Premiumize, Debrid-Link ou Offcloud. Tous les six acceptent le fichier <code translate="no" v-pre>.torrent</code> envoyé tel quel, ce qui permet d&#x27;ajouter une version provenant d&#x27;un tracker privé. Un compte Usenet n&#x27;accepte de torrent sous aucune forme : une installation dont le seul fournisseur est <code translate="no" v-pre>nzb</code> accepte chaque demande, puis la refuse. zurg le signale au démarrage.</li>
+<li><strong><code translate="no" v-pre>magic.enabled</code> vaut <code translate="no" v-pre>true</code>.</strong> Sans cela, le chemin de sauvegarde n&#x27;existe pas et chaque import échoue. Voir <a href="../magic/"><code translate="no" v-pre>__magic__</code></a>.</li>
+<li><strong>Le montage est visible par le *arr au chemin indiqué par zurg.</strong> Si le *arr tourne dans un conteneur, lisez d&#x27;abord <doc-anchor-trigger to="#8-if-your-arr-is-in-docker">étape 8</doc-anchor-trigger> avant de rien configurer. Installé comme une application ordinaire sur la même machine, il voit le montage là où zurg le monte, avec une particularité sur chaque système :
 <ul>
-<li><strong>Linux :</strong> un *arr qui tourne sous un autre utilisateur que zurg voit un dossier vide tant que <code translate="no" v-pre>user_allow_other</code> n&#x27;est pas activé. Voir <a href="../../setup/linux/#1-install-fuse-3">Configuration Linux</a>.</li>
-<li><strong>macOS :</strong> lance-le avec le même utilisateur que zurg. Le montage est <code translate="no" v-pre>/Volumes/Zurg</code>, sauf si tu as modifié <code translate="no" v-pre>mount_path</code>.</li>
-<li><strong>Windows :</strong> lance Sonarr et Radarr en application de la zone de notification, comme le propose leur installeur, et non en service Windows. Le lecteur <code translate="no" v-pre>Z:</code> de zurg appartient à la session dans laquelle tu es connecté, et un service s&#x27;exécute en dehors de cette session, donc il ne voit pas le lecteur. Voir <a href="../../setup/windows/#keeping-it-running-the-session-rules">les règles de session</a>.</li>
+<li><strong>Linux :</strong> un *arr qui tourne sous un autre utilisateur que zurg voit un dossier vide tant que <code translate="no" v-pre>user_allow_other</code> n&#x27;est pas activé. Voir <a href="../../setup/linux/#1-install-fuse-3">Installation sous Linux</a>.</li>
+<li><strong>macOS :</strong> lancez-le avec le même utilisateur que zurg. Le montage se trouve dans <code translate="no" v-pre>/Volumes/Zurg</code>, sauf si vous avez modifié <code translate="no" v-pre>mount_path</code>.</li>
+<li><strong>Windows :</strong> lancez Sonarr et Radarr via l&#x27;application dans la zone de notification, que propose leur programme d&#x27;installation, et non comme service Windows. Le lecteur <code translate="no" v-pre>Z:</code> de zurg appartient à la session dans laquelle vous êtes connecté, et un service s&#x27;exécute en dehors de cette session, donc il ne voit pas le lecteur. Voir <a href="../../setup/windows/#keeping-it-running-the-session-rules">les règles de session</a>.</li>
 </ul>
-<p>Vérifie les deux premiers directement dans le fichier de configuration, dans le répertoire de travail de zurg. Sous Windows, ouvre <code translate="no" v-pre>config.yml</code> dans Notepad à la place.</p>
+</li>
+</ol>
+<p>Vérifiez les deux premières directement dans le fichier de configuration, dans le répertoire de travail de zurg. Sous Windows, ouvrez <code translate="no" v-pre>config.yml</code> dans Notepad.</p>
 <div id="before-you-start-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">$ grep -A3 '^providers:' config.yml
 providers:
@@ -482,8 +486,8 @@ magic:
   enabled: true
   allow_delete: false</code></pre>
 </doc-codeblock></div>
-<p><strong>L&#x27;ordre de la liste <code translate="no" v-pre>providers:</code> compte ici.</strong> Une demande de grab est proposée à chaque compte qui accepte les torrents, dans cet ordre. Un compte qui refuse ou bloque dessus est abandonné, et le suivant est essayé. Si tu as deux comptes, mets en premier celui que tu préfères dépenser en premier.</p>
-<p>Deux clés sortent un compte de cet ordre. <code translate="no" v-pre>watchlist: true</code> place un compte en premier, peu importe sa position dans le fichier. <code translate="no" v-pre>add_torrents: false</code> le retire complètement de la rotation : il continue de servir et de lire sa bibliothèque, mais plus rien de nouveau ne lui est ajouté. C&#x27;est le cas d&#x27;un compte d&#x27;archive, ou d&#x27;un compte dont le quota est déjà réservé. Un compte Usenet ne se voit jamais proposer de torrent, dans aucun des deux cas. Les deux clés sont décrites dans <a href="../../reference/config/#accounts">la référence de configuration</a>.</p>
+<p><strong>L&#x27;ordre de la liste <code translate="no" v-pre>providers:</code> compte ici.</strong> Une demande est proposée à chaque compte qui accepte les torrents, dans cet ordre. Un compte qui refuse la demande ou qui bloque dessus est écarté, et le suivant est essayé. Si vous avez deux comptes, mettez en premier celui que vous préférez utiliser.</p>
+<p>Deux clés permettent de sortir un compte de cet ordre. <code translate="no" v-pre>watchlist: true</code> place un compte en premier, quel que soit son emplacement dans le fichier. <code translate="no" v-pre>add_torrents: false</code> le retire complètement de la rotation : il continue de servir et de lire sa bibliothèque, mais rien de nouveau ne lui est jamais ajouté. C&#x27;est le cas d&#x27;un compte d&#x27;archive, ou d&#x27;un compte dont le quota est déjà réservé. Un compte Usenet ne reçoit jamais de torrent, quel que soit le réglage. Les deux clés sont décrites dans <a href="../../reference/config/#accounts">la référence de configuration</a>.</p>
 <h2 id="1-turn-the-endpoint-on">1. Activer l&#x27;endpoint</h2>
 <p>Deux méthodes, même résultat. Les deux écrivent dans <code translate="no" v-pre>config.yml</code> et nécessitent toutes les deux un redémarrage : les routes qui servent <code translate="no" v-pre>__magic__</code> et le point de terminaison qBittorrent ne sont enregistrées qu&#x27;une fois, au démarrage de zurg.</p>
 <h3 id="option-a--the-dashboard">Option A — le tableau de bord</h3>

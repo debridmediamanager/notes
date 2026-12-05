@@ -126,32 +126,34 @@ ls /mnt/zurg/__all__/ | wc -l          # should approach your release count
 
 ## Basculer {#cut-over}
 
-**1. Active `__magic__`** puis redémarre. Les routes sont enregistrées au démarrage, donc un interrupteur du tableau de bord demande un redémarrage avant que le namespace réponde.
+Une seule voie, quel que soit votre setup actuel. Rien ici ne déplace d'octets.
+
+**1. Activez `__magic__`** puis redémarrez. Les routes sont enregistrées au démarrage, donc un bouton du tableau de bord demande un redémarrage avant que l'espace de noms réponde.
 
 ```yaml
 magic:
   enabled: true
 ```
 
-**2. Crée les dossiers racines.** Ils vont à la racine de `__magic__`, à côté de `__all__` que zurg y garde. Pas `__magic__/__all__`, pas `__magic__` lui-même et pas la racine du montage. Les deux \*arr lèvent une vérification de santé pour ces emplacements ; les dossiers frères ne déclenchent rien.
+**2. Créez les dossiers racines.** Ils vont à la racine de `__magic__`, à côté de `__all__` que zurg y garde. Pas `__magic__/__all__`, pas `__magic__` lui-même et pas la racine du point de montage. Les deux \*arrs signalent un health check pour ces emplacements ; les dossiers voisins n'en déclenchent aucun.
 
 ```bash
 mkdir -p /mnt/zurg/__magic__/tv /mnt/zurg/__magic__/movies
 ls /mnt/zurg/__magic__/__all__/   # your releases are already listed here
 ```
 
-`__magic__/__all__` reflète la bibliothèque, donc chaque release est présente avant que tu ranges quoi que ce soit.
+`__magic__/__all__` reflète la bibliothèque, donc chaque release est présente avant que vous ne l'organisiez.
 
-**3. Range-la.** Un `mv` à l'intérieur de `__magic__` écrit une ligne et ne déplace aucun octet.
+**3. Organisez-la.** Un `mv` à l'intérieur de `__magic__` écrit une ligne et ne déplace aucun octet.
 
 ```bash
 mv "/mnt/zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv" \
    "/mnt/zurg/__magic__/tv/The Show/Season 01/S01E01.mkv"
 ```
 
-**Si Sonarr et Radarr ont organisé ton ancienne bibliothèque, déplace-la avec un seul script.** Il renomme chaque fichier vers lequel l'ancienne bibliothèque pointe, dans un nouveau dossier racine sous `__magic__`. Chacun atterrit au chemin que le \*arr attend déjà. Rien n'est copié. Ensuite tu changes le dossier racine du \*arr sans le laisser rien déplacer. Les étapes et le script sont sur [la page commune](index.md#coming-off-a-symlink-library). Ne laisse jamais un \*arr déplacer les fichiers lui-même. Cela traverse la frontière du montage. C'est une copie, et elle retélécharge ta bibliothèque.
+**Si Sonarr et Radarr ont organisé votre ancienne bibliothèque, faites-la passer dans `__magic__` avec un seul script.** Il renomme chaque fichier que l'ancienne bibliothèque lie vers un nouveau dossier racine sous `__magic__`. Chacun atterrit au chemin que le \*arr attend déjà. Rien n'est copié. Ensuite vous changez le dossier racine du \*arr sans le laisser rien déplacer. Les étapes et le script sont sur [la page commune](index.md#coming-off-a-symlink-library). Ne laissez jamais un \*arr déplacer les fichiers lui-même. Cela franchit la frontière du montage. C'est une copie, et elle retélécharge votre bibliothèque.
 
-Le script a besoin d'une fonction `zurg_path` pour les liens d'InfiniDysk. Enregistre-la sous `zurg_path.sh` à côté, et règle `OLDMOUNT` sur l'emplacement où InfiniDysk est monté.
+Le script a besoin d'une fonction `zurg_path` pour les liens d'InfiniDysk. Enregistrez-la sous `zurg_path.sh` à côté de lui et réglez `OLDMOUNT` sur l'emplacement de montage d'InfiniDysk.
 
 ```bash
 OLDMOUNT=/mnt/remote/infinidysk # InfiniDysk's mount, where the old links point
@@ -173,13 +175,13 @@ zurg_path() {
 }
 ```
 
-Les liens d'InfiniDysk pointent vers son magasin `.ids`, et zurg n'a pas d'équivalent. La fonction lit donc une fois l'arborescence `completed-symlinks` d'InfiniDysk pour savoir quelle release et quel fichier correspond à chaque nom `.ids`. Garde InfiniDysk en marche jusqu'à la fin du script. Quand InfiniDysk a nommé une vidéo seule d'après la release, la fonction prend l'unique vidéo que zurg sert dans cette release. Une release qui contient plus d'une vidéo n'est jamais devinée : la fonction affiche `NOT IN ZURG` à la place.
+Les liens d'InfiniDysk pointent dans son magasin `.ids`, et zurg n'a pas un tel magasin. La fonction lit donc une fois l'arborescence `completed-symlinks` d'InfiniDysk pour savoir quelle release et quel fichier chaque nom `.ids` représente. Gardez InfiniDysk en marche jusqu'à la fin du script. Quand InfiniDysk a nommé une vidéo isolée d'après la release, la fonction prend la seule vidéo que zurg sert dans cette release. Une release qui contient plus d'une vidéo n'est jamais devinée. La fonction affiche `NOT IN ZURG` à la place.
 
-**4. Pointe Plex vers les dossiers racines que tu as créés** — `__magic__/tv` et `__magic__/movies` — et seulement vers eux. Jamais vers la racine de `__magic__`, qui contient aussi toute la bibliothèque dans `__magic__/__all__`, et jamais vers `__magic__` *et* un dossier de filtre, sinon chaque épisode est trouvé deux fois. Vérifie que `autoEmptyTrash` vaut `0`. Ajoute le nouvel emplacement et lance un scan. Retire ensuite l'ancien. C'est le chemin de bibliothèque de ton \*arr, ou le montage d'InfiniDysk si Plex le lisait directement.
+**4. Pointez Plex vers les dossiers racines que vous avez créés**, `__magic__/tv` et `__magic__/movies`, et uniquement vers eux. Jamais la racine de `__magic__`, qui contient aussi toute la bibliothèque dans `__magic__/__all__`, et jamais `__magic__` *et* un dossier de filtre en même temps, sinon chaque épisode est trouvé deux fois. Vérifiez que `autoEmptyTrash` vaut `0`. Ajoutez le nouvel emplacement et lancez un scan. Puis supprimez l'ancien. C'est le chemin de bibliothèque de votre \*arr, ou le montage d'InfiniDysk si Plex le lisait directement.
 
-**5. Vide la corbeille** une fois que tu as vérifié quelques éléments. L'état de visionnage revient par la correspondance GUID. Les collections et les choix de visuels, eux, non.
+**5. Videz la corbeille** une fois que vous avez vérifié quelques éléments au hasard. L'état de visionnage revient via la correspondance GUID. Les collections et les choix d'affiches, eux, ne reviennent pas.
 
-Laisse InfiniDysk tourner jusque-là. Ça ne coûte rien et c'est ton retour arrière. Quand tu as fini, arrête-le.
+Laissez InfiniDysk en marche jusque-là. Ça ne coûte rien et c'est votre retour arrière. Quand vous avez fini, arrêtez-le.
 
 ```bash
 sudo systemctl stop infinidysk infinidysk-rclone-mount

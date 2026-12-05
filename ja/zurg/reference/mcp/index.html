@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -445,7 +445,7 @@
 # Header:     Authorization: Basic &lt;base64 of user:password&gt;</code></pre>
 </doc-codeblock></div>
 <h3 id="over-stdio">stdio経由</h3>
-<p>stdio しか話せないクライアントは、<code translate="no" v-pre>zurg mcp</code> サブコマンドを使います。これは起動中のインスタンスへブリッジしてくれます:</p>
+<p>stdio にしか対応していないクライアントは、<code translate="no" v-pre>zurg mcp</code> サブコマンドを使います。これは起動中のインスタンスへ橋渡しします:</p>
 <div id="over-stdio-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-json"><code v-pre class="language-json">{
   &quot;mcpServers&quot;: {
@@ -457,12 +457,9 @@
   }
 }</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>cwd</code> が重要です。zurg のパスはすべて作業ディレクトリを基準に解決されます。また <code translate="no" v-pre>zurg mcp</code> は、ポートと認証情報を取得するために、その作業ディレクトリの <code translate="no" v-pre>config.yml</code> を読みます。</p>
-<p>これらがそろっていれば、引数は不要です。<code translate="no" v-pre>--username</code> と <code translate="no" v-pre>--password</code> を指定すると、ローカルの認証情報より優先されます。</p>
-<p>カスタムの <code translate="no" v-pre>--url</code> は、ローカルの設定から認証情報を引き継ぐことは決してありません。そのエンドポイントで認証が必要な場合は、両方の認証フラグを明示的に指定してください。そうすれば、ローカルのパスワードがうっかり別のホストへ送られる心配がありません。</p>
-<p>これは2つ目のインスタンスを起動しません。2つ目の zurg を立ち上げると、ライブラリ全体を読み込み、従量課金のアカウントに対してプロバイダーの枠をもう一組使い、マウントを最初のインスタンスと取り合うことになってしまいます。なので、このコマンドはデーモンへのパイプにすぎず、デーモンが起動していないときは何も提供しません。</p>
-<p>診断メッセージは stderr に出力されます。stdout はプロトコルのやり取りに使われるからです。</p>
-<p>制限が一つあります。サーバーが呼び出しの外で発生させた通知は、ブリッジを越えて届きません。呼び出し<em>中</em>に発生した進捗やログの行は、その呼び出し自身のレスポンスに乗って通常どおり届きます。zurg が送るものはすべてこれでカバーされています。</p>
+<p><code translate="no" v-pre>cwd</code> が重要です。zurg のパスはすべて作業ディレクトリを基準に解決されます。<code translate="no" v-pre>zurg mcp</code> は、ポートと認証情報を取得するためにその場所の <code translate="no" v-pre>config.yml</code> を読みます。これらが揃っていれば、引数は不要です。<code translate="no" v-pre>--username</code> と <code translate="no" v-pre>--password</code> を指定すると、ローカルの認証情報を上書きできます。<code translate="no" v-pre>--url</code> でカスタムのエンドポイントを指定した場合、ローカル設定の認証情報は引き継がれません。そのエンドポイントで認証が必要なら、両方の認証フラグを明示的に渡してください。そうすれば、ローカルのパスワードがうっかり別のホストに送られることはありません。</p>
+<p>このコマンドは二つ目のインスタンスを起動しません。二つ目の zurg はライブラリ全体を読み込み、課金制限のあるアカウントでプロバイダースロットをもう一組使い、さらにマウントを最初のインスタンスと奪い合ってしまいます。そのため、このコマンドはデーモンへのパイプとして動き、デーモンが起動していなければ何も提供しません。診断メッセージは stderr に出力されます。stdout はプロトコルのために使われているからです。</p>
+<p>一つ制限があります。サーバーが、どの呼び出しにも属さない形で発生させた通知は、この橋渡しを通過しません。<em>呼び出しの最中に</em>発生した進捗やログの行は、その呼び出し自身のレスポンスに乗って正常に届きます。zurg が送る内容はすべてこれでカバーされます。</p>
 <h2 id="toolsets">ツールセット</h2>
 <p>zurg の全機能は数百のツールに及びますが、クライアントがうまく扱える量を超えています。およそ80を超えると、モデルは誤ったツールを選ぶことが増え、スキーマだけで数万トークンもかかってしまいます。そのため <code translate="no" v-pre>toolsets</code> ではグループを選択でき、デフォルトではすべてではなく、実用的なサブセットが有効になります。</p>
 <retype-table copy-text="| ツールセット | デフォルトで有効 | 対象範囲 |

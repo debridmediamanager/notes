@@ -1,12 +1,10 @@
 # Real-Debrid、AllDebrid 和 TorBox 上的种子生命周期 {#torrent-lifecycle-on-real-debrid-alldebrid-and-torbox}
 
-2026-08-30 使用真实账号测量。下文标为 **observed** 的内容都来自抓包结果。标为 **inferred** 的内容则不是来自抓包，文中会说明原因。
+2026-08-30 用真实账号测得。下面标了 **实测** 的内容都来自抓包。标了 **推断** 的则没有抓包依据，我会说明原因。
 
-zurg 需要这些信息，因为 qBittorrent 兼容层必须告诉 Sonarr 和 Radarr 下载目前处于哪个阶段。现在它做不到。
+zurg 需要这些信息，因为 qBittorrent 适配层要告诉 Sonarr 和 Radarr 下载处于哪个阶段。目前做不到。`TorrentInfo.Status` 用的是 Real-Debrid 的状态词汇，AllDebrid 和 TorBox 的包会先把状态转换成这套词汇，然后才交给 zurg 自己的代码。TorBox 的 `stalled (no seeds)` 会变成 `queued`。做种者数、速度和剩余时间则完全没有传过来。所以阶段表必须从线上原始数据来建，而不能从已经把这些信息统一掉的服务商包里取。
 
-`TorrentInfo.Status` 使用的是 Real-Debrid 的状态词汇，AllDebrid 和 TorBox 的包在 zurg 自己的代码看到种子之前就会把状态转换成这套词汇。TorBox 的 `stalled (no seeds)` 会变成 `queued`。目前完全没有字段携带做种者数、速度或剩余时间。因此，阶段表必须从原始协议数据中构建，而不能依赖那些已经把状态统一掉的提供商包。
-
-测试脚本是 `scripts/torrent_lifecycle_probe.py`。它直接调用原始 REST API，所以抓到的是协议层的原始状态。退出时它会删除自己添加的所有内容，包括按 Ctrl-C 中断的时候。
+测试脚本是 `scripts/torrent_lifecycle_probe.py`。它直接调用原始 REST API，所以抓到的是线上原始状态。无论是正常退出还是按 Ctrl-C 中断，它都会删除自己添加的所有内容。
 
 ---
 
@@ -44,13 +42,15 @@ zurg 需要这些信息，因为 qBittorrent 兼容层必须告诉 Sonarr 和 Ra
 
 ### 轮询频率与上限 {#poll-cadence-and-caps}
 
-3 秒,前 2 分钟;之后改为 15 秒。缓存命中的情况用 1 秒,因为在一次正常轮询内整个生命周期就可能结束。每个种子在活动期最长 15 分钟,而不是脚本默认的 30 分钟。shim 提议的默认超时是 10 分钟,而仍在进行中的种子已经超过 15 分钟,那就已经过了唯一重要的时间窗口。Real-Debrid 的添加请求之间至少间隔 20 秒。
+前 2 分钟间隔 3 s，之后间隔 15 s。缓存的情况下间隔为 1 s，因为在那种情况下，整个生命周期
+可能在一次正常轮询内就结束了。本次活动中每个种子的上限设为 15 分钟，而不是脚本默认的 30 分钟。
+shim 提议的默认超时为 10 分钟，而仍在 15 分钟时运行的种子，已经超过了唯一重要的时间窗口。
+Real-Debrid 的添加操作之间至少间隔 20 s。
 
-每个 provider 各自作为独立进程运行,并使用各自的输出目录。这样可以保证单个进程内 Real-Debrid 添加间隔是真实有效的,同时三个进程还能同时运行。
+每个提供方各自作为独立进程运行，并使用各自的输出目录。
+这样可以让 Real-Debrid 的添加间隔在单个进程内保持准确，并允许三者同时运行。
 
 ---
-
-(之前的翻译因未使用简体中文(zh-CN)而被拒绝。请保持结构不变。)
 
 ## Real-Debrid
 
@@ -135,13 +135,16 @@ Sonarr 和 Radarr 允许 `torrents/add` 调用最多等待 100 s（见 [qbittorr
 ### 阶段映射器必须应对的怪癖 {#quirks-a-stage-mapper-has-to-survive}
 
 - **`selectFiles` 在种子仍处于 `magnet_conversion` 时返回 404，而且错误信息有误。**
-  返回内容是 `{"error":"parameter_missing","error_code":1,"error_details":"{files} is missing"}`，但我们明明发送了 `files=all`。其实只是还没有可选的文件。这不是添加失败，种子仍然有效。两次遇到这个情况的运行都又存活了 318 秒。
-- **私有 tracker 的 hash 可能立刻被判定失败，而不是等到 318 秒。** 2026-08-31 的 qBittorrent 报告中，对应的 hash（来自 UNIT3D 索引站的 CiNEPHiLES remux，`45e1ec0d…`）在 addMagnet 之后第一次读取时就返回 `magnet_error`，且没有任何文件，中间完全没有 `magnet_conversion` 阶段，添加后几秒就失败了。无论 Real-Debrid 是识别出了这个 hash，还是很快就对它失败，表现都一样：私有 hash 没有 DHT 节点群，所以 addMagnet 对它永远不会成功。而在已失效的实例上调用 selectFiles，又会返回前面提到的那个误导性的 404。
-- **`addTorrent` 对未缓存的内容什么都不跳过，对已缓存的却全部跳过。** 为 Real-Debrid 没有的内容上传的 `.torrent`（archive.org 上的 Big Buck Bunny，有做种但未缓存），和普通磁力链接一样进入 `magnet_conversion`，文件的元数据并没有被用来解析。已缓存的那个（一个 Ubuntu ISO）在第一次读取时就返回 `waiting_files_selection` 并带上文件列表，被选中后不到两秒就变成 `downloaded`，完全没有经过 `magnet_conversion`。所以上传的价值在于能立即查到 hash 对应的缓存。这正是私有 tracker 的资源只要内容已缓存就能添加成功、而用磁力链接则永远无法添加的原因。
-- **元数据解析在 318 秒后放弃。** 两次独立运行都从 `magnet_conversion` 变成了 `magnet_error`，时间分别是 317.9 秒和 318.0 秒。这是没有可连接节点的磁力链接会撞上的时间上限。无论该 hash 是否真的存在种子，结果都一样。
-- **`seeders` 在 `magnet_conversion` 期间是错的。** 那个随机生成的 40 位十六进制 hash 在 80.9 秒时报告 `seeders: 1`，但实际上根本不存在这个种子。
-- **刚添加的已缓存种子，其 `ended` 日期很旧。** 抓取的数据里，2026-08-30 添加的种子显示的是 `2025-12-28` 和 `2026-07-28`。这是 Real-Debrid 第一次拥有该内容的时间，而不是本实例完成下载的时间。不要用它来计算种子的年龄。
-- **零节点的磁力链接在元数据解析阶段就失败了，永远到不了 webseed。** Real-Debrid 在拿到种子之后确实会使用 webseed。但它无法从没有节点的磁力链接中获取种子。所以只有 webseed 的资源如果以磁力链接添加，最终会是 `magnet_error`。这属于元数据失败，而不是 webseed 失败。从 `/torrents/info` 看，两者表现完全相同。
+  返回内容为 `{"error":"parameter_missing","error_code":1,"error_details":"{files} is missing"}`，
+  尽管发送了 `files=all`。其实只是还没有可选的文件。这不是添加失败，种子依然保持有效。两次遇到这种情况的运行都又存活了 318 秒。
+- **私有 tracker 的哈希可能会立即被判定失效，而不是等 318 秒。** 2026-08-31 的 qBittorrent 报告中涉及的哈希（来自 UNIT3D 索引站的 CiNEPHiLES remux，`45e1ec0d…`），在 addMagnet 之后的第一次读取时就返回了 `magnet_error` 且没有任何文件，距离添加只过了几秒，完全没有 `magnet_conversion` 阶段。无论 Real-Debrid 是识别了这个哈希还是很快就判定它失败，表现都是一样的：私有哈希没有 DHT 群体，所以 addMagnet 对它永远不会成功，而对已失效的实例调用 selectFiles 就会返回前面提到的误导性 404。
+- **`addTorrent` 对未缓存内容什么都不跳过，对已缓存内容却全部跳过。** 为 Real-Debrid 没有的内容上传的 `.torrent`（archive.org 上的 Big Buck Bunny，有做种但未缓存）会像裸磁力链接一样进入 `magnet_conversion`，文件的元数据没有被用来解析。已缓存的那个（一个 Ubuntu ISO）在第一次读取时就返回了 `waiting_files_selection` 和文件列表，被选中后在两秒内变为 `downloaded`，根本没有经过 `magnet_conversion`。所以上传的价值在于即时的哈希到缓存查询，这也是为什么私有 tracker 的资源只要内容已缓存就能添加，而作为磁力链接则永远无法添加。
+- **元数据解析在 318 秒后放弃。** 两次独立运行都从 `magnet_conversion` 变为 `magnet_error`，时间分别是 317.9 秒和 318.0 秒。这是没有可连接节点的磁力链接会碰到的上限。无论该哈希是否存在对应的种子，结果都一样。
+- **`seeders` 在 `magnet_conversion` 期间会误报。** 随机生成的 40 位十六进制哈希在 80.9 秒时报告 `seeders: 1`，但实际上根本不存在对应的种子。
+- **刚添加的已缓存种子上的 `ended` 带有旧日期。** 抓取数据中，2026-08-30 添加的种子显示的日期是 `2025-12-28` 和 `2026-07-28`。这是 Real-Debrid 首次拥有该内容的时间，而不是这个实例完成的时间。不要根据它计算年龄。
+- **零节点的磁力链接在元数据解析阶段就失败，永远到不了网络种子。** Real-Debrid 在拿到种子之后确实会遵守网络种子。但它无法从没有节点的磁力链接获取种子。因此，只有网络种子、却以磁力链接形式添加的条目会以 `magnet_error` 结束。这属于元数据失败，而不是网络种子失败，而两者在 `/torrents/info` 中看起来完全一样。
+
+---
 
 ## AllDebrid
 
@@ -242,9 +245,11 @@ POST /v4/magnet/delete      id=<id>                                -> 200
 
 ### `ready` 标志是真实的缓存结果 {#the-ready-flag-is-a-real-cache-answer}
 
-`/v4/magnet/upload` 响应里的 `ready` 字段，对 TorBox 也判定为已缓存的每个 hash 都是 true，对活动里下载的那两个 hash 则是 false。AllDebrid 没有单独的缓存探测接口，所以这个标志就是它的全部缓存信号。现在 zurg 会从两条添加路径（磁力链接和文件上传）中都取出它，作为 `MagnetResponse.Cached` 返回，并同时设置 `CacheKnown`。这样，无法回答的后端就不会被误认为是“未缓存”的结果。
+在 `/v4/magnet/upload` 响应中，`ready` 对 TorBox 也认为已缓存的每个 hash 都是 true；对活动实际下载的那两个 hash，它是 false。AllDebrid 没有单独的缓存探测接口，所以这个标志就是全部的缓存信号。zurg 现在会从两条添加路径（magnet 和文件上传）中都取出它，作为 `MagnetResponse.Cached` 返回，并设置 `CacheKnown`。这样后端无法给出答案时，就不会被误判成“未缓存”。
 
-**`ready` 为 false 意味着磁力链接已经被添加了。** 在不添加的情况下，没有办法向 AllDebrid 询问某个 hash 是否已缓存。因此，在 AllDebrid 上只走缓存路径时，必须把这次未命中的添加删掉。
+**`ready` 为 false 就意味着这个 magnet 已经被添加了。** 没有办法在不添加的情况下询问 AllDebrid 某个 hash 是否已缓存。因此，在 AllDebrid 上只查缓存的路径必须把这个未命中的 magnet 删除。
+
+---
 
 ## TorBox
 
@@ -270,8 +275,6 @@ POST /v1/api/torrents/controltorrent     {"torrent_id":N,"operation":"delete"}
 `checking` 是 TorBox 等待元数据的阶段，而不是校验哈希的阶段。如果磁力链接对应的 swarm 一直没有响应，它会先变成 `metaDL`，然后变成 `checking`，并一直停在那里。随机的 40 位十六进制哈希在 910 秒上限时仍是 `checking`，零 peer 的 Prelinger 条目在 911 秒时也是如此。TorBox 从不像 Real-Debrid 那样在 318 秒时放弃。
 
 **上传 `.torrent` 文件会完全跳过这段等待，对于私有 tracker 的发布内容来说，这正是最大的区别。** 2026-09-01 在上面的账户上测试时，同一个合成的私有种子用两种方式发送。以哈希方式发送：被接受并返回 `torrent_id`，随后是 `checking`，其 `name` 只是光秃秃的哈希，`size: -1`、`files: null`、`eta: 8640000`——TorBox 在查找一个不在 DHT 中的 swarm，它会一直找到上限，并且不会报告任何相关信息。以文件方式发送，通过 `POST /torrents/createtorrent`，把字节放在 multipart 的 `file` 部分中：三秒后读回，显示的是种子自己的名称、真实大小，以及 `stalled (no seeds)`——内容同样没有人持有，但现在有了描述。关键在于阶段。`size: -1` 的 `checking` 映射为 `StageResolvingMetadata`，表示仍在处理中，无法得出任何结论；`stalled (no seeds)` 映射为 `StageStalledNoPeers`，qBittorrent 端点可以据此采取行动。一个已缓存的发布内容在同样的三秒内读回时为 `done`，进度 100%，并且文件列表已经在内。部件名称至关重要：用其他名称发送的文件根本不会被识别，端点会返回 `MISSING_REQUIRED_OPTION`，"You must provide either a file or magnet link"。
-
-（之前的译文被驳回：代码片段不一致（` maps to `）。请保持结构完全不变。）
 
 ### 每个状态下有哪些线路字段 {#which-wire-fields-exist-in-which-status-2}
 
@@ -371,8 +374,6 @@ shim 将使用的 stage 枚举值为 `resolving-metadata` `queued` `downloading`
 
 **AllDebrid 没有可观察到的停滞特征。** 一个 AllDebrid 已排队的任务和一个 AllDebrid 无法推进的任务，在网络上看起来完全相同。两者都是 `statusCode` 为 1、`size` 为 0，所有计数器都为零。Prelinger 条目在整个 907.8 s 上限内都处于这种状态，另外两个种子各自在这种状态下停留了十分钟，然后完成了。因此 AllDebrid 的响应中没有任何内容能区分这两者，AllDebrid 上的停滞判定只能依靠计时器。
 
-（之前的译文被拒绝：代码片段不一致。请保持结构完全一致。）
-
 ### TorBox
 
 | 原始 `download_state` | 阶段 | 依据 |
@@ -469,7 +470,10 @@ id。测试框架的应对办法是：删除失败后，再查一次 `mylist`，
 
 ### 未出现 Real-Debrid 限流 {#real-debrid-throttling-did-not-appear}
 
-九次添加、间隔 20 秒,整轮下来 451 和 429 都是零次。这和根目录 `CLAUDE.md` 里的记录一致:6 次添加、间隔 10 秒,结果 0/6;同样 6 次、间隔 20 秒,结果 6/6。20 秒这个下限是真有用的,不是什么迷信。
+九次添加、间隔 20 秒，整个测试过程中没有出现一次 451 或 429。这和根目录 `CLAUDE.md` 里的记录一致：6 次添加、间隔 10 秒，结果 0/6；同样的 6 次、间隔 20 秒，结果 6/6。
+所以 20 秒这个下限确实起作用，不是迷信。
+
+---
 
 ## 重新运行测试 {#re-running-the-campaign}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -565,11 +565,12 @@ zurg_path() {
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop nzbdav</code></pre>
 </doc-codeblock></div>
 <h2 id="afterwards">Setelahnya</h2>
-<p>Simpan folder config nzbdav sampai kamu sudah melakukan streaming dari sampel yang representatif. Itu satu-satunya salinan lain dari NZB kamu.</p>
-<p>Sekarang, pikirkan soal cara mengambil file. zurg punya <a href="../../guides/sonarr-radarr/">endpoint yang kompatibel dengan SABnzbd</a> yang bisa diaktifkan secara opsional, dan Sonarr serta Radarr bisa mengambil file lewat endpoint itu. Endpoint ini menggantikan nzbdav sebagai download client mereka. Hasil ambil file masuk ke <code translate="no" v-pre>__magic__/__all__</code>, lalu proses import memindahkannya keluar dengan cara rename. Tidak ada yang disalin.</p>
-<p>zurg memeriksa setiap hasil ambil file sebelum melaporkannya selesai. Ia bertanya ke server news tentang awal dan akhir setiap file. Ia juga mengunduh artikel pertama dari setiap file. Itu bisa sampai enam puluh empat artikel, ditambah beberapa lagi untuk rilis yang hanya punya sedikit file. Beberapa server news masih bilang sebuah artikel ada padahal isinya sudah dihapus, dan hanya unduhan yang bisa menunjukkan itu. zurg membangun ulang rilis yang artikelnya hilang dari file PAR2 jika memungkinkan. Rilis yang tidak bisa dibangun ulang akan dilaporkan <strong>Failed</strong>. Lalu *arr memasukkannya ke blocklist dan mengambil rilis lain.</p>
-<p>Pemeriksaan ini hanya sampel, bukan seluruh post. Post yang kehilangan bagian yang tidak tercakup sampel tetap dilaporkan Completed, dan akan gagal saat pembacaan yang mengenai celah tersebut.</p>
-<p>Pastikan root folder *arr berada di dalam <code translate="no" v-pre>__magic__</code>. Root folder di tempat lain akan membuat salinan penuh setiap import. Di Docker, berikan *arr satu volume yang berisi seluruh mount zurg. Download folder dan root folder di dua volume terpisah juga akan menyalin setiap import. Lihat <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">satu volume</a>.</p>
+<p>Simpan folder config nzbdav sampai kamu sudah streaming dari sampel yang mewakili.
+Itu satu-satunya salinan lain dari NZB kamu.</p>
+<p>Sekarang pikirkan soal pengambilan. zurg punya <a href="../../guides/sonarr-radarr/">endpoint yang kompatibel dengan SABnzbd</a> yang bisa dipilih (opt-in), dan Sonarr serta Radarr bisa mengambil lewat endpoint itu.
+Endpoint ini menggantikan nzbdav sebagai download client mereka. Hasil unduhan masuk ke <code translate="no" v-pre>__magic__/__all__</code>, lalu proses import memindahkannya keluar dengan rename. Tidak ada yang disalin.
+zurg mengecek setiap unduhan sebelum melaporkannya selesai. Ia menanyakan ke news server tentang awal dan akhir setiap file. Ia juga mengunduh artikel pertama dari setiap file. Itu bisa sampai enam puluh empat artikel, ditambah beberapa lagi untuk rilis dengan file yang sedikit. Beberapa news server masih bilang sebuah artikel ada setelah isinya dihapus, dan hanya unduhan yang bisa menunjukkan hal itu. zurg membangun ulang rilis dengan artikel yang hilang dari file PAR2-nya jika memungkinkan. Rilis yang tidak bisa dibangun ulang akan dilaporkan sebagai <strong>Failed</strong>. Lalu *arr memasukkannya ke blocklist dan mengambil yang lain. Pengecekan ini hanya sampel, bukan seluruh post. Post yang kehilangan bagian yang tidak dijangkau sampel tetap dilaporkan Completed, dan baru gagal saat pembacaan yang mengenai celah itu.
+Simpan root folder *arr di dalam <code translate="no" v-pre>__magic__</code>. Root folder di tempat lain akan menyalin penuh setiap hasil import. Di Docker, beri *arr satu volume yang memuat seluruh mount zurg. Download folder dan root folder di dua volume juga akan menyalin setiap hasil import. Lihat <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">satu volume</a>.</p>
 
                 
                 <!-- Required only on API pages -->

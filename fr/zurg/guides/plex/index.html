@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062259326" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769064231" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -502,15 +502,9 @@
 </ul>
 <h2 id="infrastructure--scripts">Infrastructure et scripts</h2>
 <ul>
-<li>
-<p>Exemple de vhost Nginx pour faire passer le trafic Plex en proxy (<code translate="no" v-pre>nginx/plex.conf</code>).</p>
-</li>
-<li>
-<p><code translate="no" v-pre>plex_update.sh</code> est le script de référence pour l&#x27;analyse partielle, utilisé avec <code translate="no" v-pre>on_library_update: sh plex_update.sh &quot;$@&quot;</code>. Place-le à côté de <code translate="no" v-pre>docker-compose.yml</code>, dont le dossier est monté dans <code translate="no" v-pre>/config</code>, donc le script est déjà dans le conteneur. Sous Windows, le hook passe par PowerShell et non par <code translate="no" v-pre>/bin/sh</code> (<code translate="no" v-pre>pkg/script/script.go</code>), donc ce script ne fonctionne pas là-bas ; <a href="../usenet/#6-point-plex-at-it">Usenet → Indiquer le script à Plex</a> montre la forme PowerShell.</p>
-</li>
-<li>
-<p><code translate="no" v-pre>integration/plex_integration.sh</code> s&#x27;exécute avec <code translate="no" v-pre>make integration-test</code> et <code translate="no" v-pre>make integration-test-media</code> ; sur une machine sans serveur Plex, il saute les tests en le signalant bien haut, donc lis la sortie plutôt que le code de retour. <code translate="no" v-pre>scripts/plex-e2e-test.sh</code> est un test de lecture autonome qui lit <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> dans <code translate="no" v-pre>config.yml</code>.</p>
-</li>
+<li>Exemple de vhost Nginx pour faire passer le trafic Plex par un proxy (<code translate="no" v-pre>nginx/plex.conf</code>).</li>
+<li><code translate="no" v-pre>plex_update.sh</code> est le script de scan partiel de référence pour <code translate="no" v-pre>on_library_update: sh plex_update.sh &quot;$@&quot;</code>. Placez-le à côté de <code translate="no" v-pre>docker-compose.yml</code>, dont le dossier est monté sur <code translate="no" v-pre>/config</code>, comme ça le script est déjà dans le conteneur. Sous Windows, le hook passe par PowerShell et non par <code translate="no" v-pre>/bin/sh</code> (<code translate="no" v-pre>pkg/script/script.go</code>), donc ce script ne tourne pas là-bas. <a href="../usenet/#6-point-plex-at-it">Usenet → Configurer Plex pour l&#x27;utiliser</a> montre la version PowerShell.</li>
+<li><code translate="no" v-pre>integration/plex_integration.sh</code> tourne avec <code translate="no" v-pre>make integration-test</code> et <code translate="no" v-pre>make integration-test-media</code>. Sur une machine sans serveur Plex, il s&#x27;ignore en affichant un avertissement bien visible, donc lisez la sortie plutôt que le code de sortie. <code translate="no" v-pre>scripts/plex-e2e-test.sh</code> est un test de lecture autonome qui lit <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> dans <code translate="no" v-pre>config.yml</code>.</li>
 </ul>
 <h2 id="recommended-plex-settings">Paramètres Plex recommandés</h2>
 <p>Les réglages par défaut de Plex supposent des disques locaux toujours présents et faciles à lire. Un montage zurg n&#x27;est ni l&#x27;un ni l&#x27;autre : ses données viennent d&#x27;un fournisseur en HTTP, et il peut être brièvement illisible pendant que rclone se reconnecte. Plusieurs réglages par défaut de Plex sont carrément nuisibles dans ces conditions.</p>
@@ -775,7 +769,7 @@ plex_settings_ignore:
 <h3 id="the-maintenance-window">La fenêtre de maintenance</h3>
 <p>zurg ne touche pas à <code translate="no" v-pre>ButlerStartHour</code>/<code translate="no" v-pre>ButlerEndHour</code>, car il n&#x27;existe pas d&#x27;heure qui convienne à tout le monde. Ça vaut la peine de les régler à la main : Plex utilise par défaut 02:00–05:00, et une plage qui chevauche les heures où quelqu&#x27;un regarde transforme chaque tâche de maintenance en blocage. Tout ce qui reste dans le palier de bande passante s&#x27;exécute dans cette plage.</p>
 <h3 id="stopping-a-pass-already-in-flight">Arrêter une passe déjà en cours</h3>
-<p>Changer une préférence arrête les <em>futurs</em> lancements, pas celui qui tourne déjà. Plex Media Server relance ses processus enfants du scanner, donc les tuer ne sert à rien :</p>
+<p>Modifier une préférence arrête les <em>futures</em> exécutions, pas celle qui est déjà en cours. Plex Media Server relance ses processus enfants du scanner, donc les arrêter ne sert à rien :</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-et-macos">
 <template #title>Linux et macOS</template>
@@ -788,10 +782,10 @@ plex_settings_ignore:
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">curl.exe -X DELETE &quot;http://localhost:32400/butler?X-Plex-Token=$TOKEN&quot;</code></pre>
 </doc-codeblock></div>
+<p>Dans Windows PowerShell 5.1, <code translate="no" v-pre>curl</code> est un autre nom de <code translate="no" v-pre>Invoke-WebRequest</code>, donc tapez <code translate="no" v-pre>curl.exe</code>.</p>
 </doc-tab>
 </doc-tabs>
-<p>Dans Windows PowerShell 5.1, <code translate="no" v-pre>curl</code> est un autre nom de <code translate="no" v-pre>Invoke-WebRequest</code>, donc tape <code translate="no" v-pre>curl.exe</code>.</p>
-<p>Commence par définir <code translate="no" v-pre>$TOKEN</code> avec ton token Plex : <code translate="no" v-pre>TOKEN=your-token</code> dans un shell, <code translate="no" v-pre>$TOKEN = 'your-token'</code> dans PowerShell.</p>
+<p>Commencez par définir <code translate="no" v-pre>$TOKEN</code> avec votre jeton Plex : <code translate="no" v-pre>TOKEN=your-token</code> dans un shell, <code translate="no" v-pre>$TOKEN = 'your-token'</code> dans PowerShell.</p>
 
                 
                 <!-- Required only on API pages -->

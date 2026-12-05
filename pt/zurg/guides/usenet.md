@@ -1,28 +1,26 @@
 # Usenet com o zurg {#usenet-with-zurg}
 
-zurg-nzb
-
-Como o backend `nzb` do zurg transforma arquivos `.nzb` em uma biblioteca montada. Não há downloader nem pasta de concluídos.
-Nada é baixado antes de reproduzir. Ele guarda os NZBs e caches limitados em `data/bytecache` e `data/par2`,
-além de registros de índice. `nzb_article_disk_cache_mb` vem com padrão de 512 MiB. Ao fazer um seek, o zurg busca apenas os artigos
+zurg com o backend `nzb` transforma arquivos `.nzb` em uma biblioteca montada. Não há downloader nem pasta de concluídos.
+Nada é baixado antes de tocar. Ele guarda os NZBs e caches limitados em `data/bytecache` e `data/par2`,
+além de registros de índice. `nzb_article_disk_cache_mb` vem com 512 MiB por padrão. Ao fazer seek, o zurg busca só os artigos
 que cobrem aqueles bytes. Um remux de 60 GB não precisa de 60 GB de disco.
 
-Usenet usa os mesmos filtros de biblioteca, mount e integração com servidor de mídia que os backends de debrid. Conteúdo de Usenet pode
-ficar junto com conteúdo do Real-Debrid ou TorBox. Você pode usar só Usenet.
+O Usenet usa os mesmos filtros de biblioteca, mount e integração com servidor de mídia que os backends de debrid. Lançamentos de Usenet podem
+ficar ao lado de conteúdo do Real-Debrid ou do TorBox. Você pode usar só o Usenet.
 
-**Vários provedores de Usenet são suportados.** Uma entrada `nzb` pode ter quantas contas de notícias você quiser — provedores ilimitados, contas de bloco, o que você tiver — e o zurg faz fallback entre elas artigo por artigo. Isso importa mais aqui do que redundância costuma importar: a retenção é por provedor, então uma segunda conta muitas vezes é a diferença entre buscar mais um artigo e reconstruir um release inteiro a partir do PAR2. Veja [Mais de um provedor de Usenet](#more-than-one-usenet-provider).
+**Vários provedores de Usenet são suportados.** Uma entrada `nzb` pode ter quantas contas de notícias você quiser — provedores ilimitados, contas de bloco, o que você tiver — e o zurg faz fallback entre elas artigo por artigo. Isso importa mais aqui do que normalmente importa a redundância: a retenção é por provedor, então uma segunda conta muitas vezes é a diferença entre buscar um artigo a mais e refazer um lançamento inteiro a partir de PAR2. Veja [Mais de um provedor de Usenet](#more-than-one-usenet-provider).
 
 Este guia cobre contas de notícias, NZBs, o mount e o Plex.
 
 | | |
 |---|---|
 | Referência de configuração | [config.md → Usenet accounts](../reference/config.md#usenet-accounts) |
-| Dashboard | `http://localhost:9999/config/` → Essentials → Providers |
+| Painel | `http://localhost:9999/config/` → Essentials → Providers |
 | Onde fica o código | `internal/nzb` (backend), `internal/nntp` (cliente de notícias), `internal/par2` (matemática de reparo) |
 | Pasta de monitoramento | `nzbs/`, no diretório de trabalho do zurg (`/config` no Docker) |
 | Cache de reparo | `data/par2/` |
-| Nomes resolvidos | `data/nzb-names/`, para que um release ofuscado seja lido pelos nomes uma vez, e não uma vez a cada reinício |
-| Índice de artigos | `data/nzb-index/`, sob `nzb_segments: mmap` — o padrão no Linux, macOS e BSD |
+| Nomes resolvidos | `data/nzb-names/`, para que um lançamento ofuscado seja lido pelos nomes uma vez, e não uma vez por reinício |
+| Índice de artigos | `data/nzb-index/`, sob `nzb_segments: mmap` — o padrão em Linux, macOS e BSD |
 
 ---
 
@@ -137,7 +135,7 @@ O levantamento que decide se um release precisa de reparo pergunta a todas as co
 
 ### Configurando provedores no Dashboard {#configuring-providers-in-the-dashboard}
 
-`http://localhost:9999/config/` → **Essentials** → **Providers** faz a mesma coisa sem editar YAML. A tabela lista todas as contas na ordem do config:
+`http://localhost:9999/config/` → **Essentials** → **Providers** faz a mesma coisa sem precisar editar o YAML. A tabela lista todas as contas na ordem do config:
 
 ```
 #  Name        Type        Token                Flags
@@ -145,30 +143,32 @@ O levantamento que decide se um release precisa de reparo pergunta a todas as co
 2  nzb         nzb         news.example.com     —          [Edit] [Delete]
 ```
 
-Para uma linha `nzb`, a coluna Token mostra o **host do servidor de news** em vez de uma dica de token, já que não há token para ocultar. Depois vem quantos outros servidores de news ela tem.
+Para uma linha `nzb`, a coluna Token mostra o **host do servidor de notícias** no lugar de uma dica de token, porque não há token para ocultar. Depois vem a quantidade de outros servidores de notícias que ele tem.
 
 **Para adicionar uma conta Usenet:**
 
 1. Clique em **Add provider**.
 2. Defina **Type** como `nzb`. Os campos de token somem e os campos NNTP aparecem no lugar deles.
-3. Deixe **Name** vazio, a menos que queira algo diferente de `nzb`. Esse nome é o da pasta da conta, então `usenet` aqui resulta em `__usenet__` no mount.
+3. Deixe **Name** vazio, a menos que queira outro nome além de `nzb`. Ele é o nome da pasta da conta, então `usenet` aqui gera `__usenet__` no mount.
 4. Preencha **NNTP host**, **Port**, **TLS** (marcado por padrão, deixe ativado), **Username**, **Password**, **Connections** (placeholder `8`; coloque aqui o limite real do seu plano) e **Cache size MB** (placeholder `512`).
-5. Deixe **Watchlist target** desmarcado. O backend não consegue adicionar conteúdo, e salvar com ele marcado é rejeitado. **Disabled** mantém a entrada no `config.yml` sem carregá-la.
-6. Clique em **Save**.
+5. Deixe **Watchlist target** desmarcado. O backend não consegue adicionar conteúdo, e salvar com essa opção marcada é recusado. **Disabled** mantém a entrada no `config.yml` sem carregá-la.
+6. **Save**.
 
-O formulário é validado como se a edição já tivesse sido aplicada, então erros aparecem como um alerta e não como um config quebrado. Adicionar um **segundo** provedor `nzb` é recusado nessa tela. A mensagem de erro aponta para **Further news servers** (ou `nntp.servers`), que é onde ficam as contas de news adicionais.
+O formulário é validado como se a edição já tivesse sido aplicada, então erros aparecem como um alerta, e não como um config quebrado. Adicionar um **segundo** provider `nzb` é recusado ali. O erro aponta para **Further news servers** (ou `nntp.servers`), que é onde ficam as contas de notícias extras.
 
-**Para adicionar outro servidor de news**, seja uma segunda conta ou uma conta de bloco em outro backbone, clique em **Edit** na linha `nzb` e depois em **Add news server** em **Further news servers**. Cada servidor tem seu próprio **Name**, **NNTP host**, **Port**, **TLS**, **Username**, **Password**, **Connections**, **Priority**, **Backbone** e **Backup only**. **Remove server** remove um deles. **Save** grava todos em `nntp.servers`.
+**Para adicionar outro servidor de notícias**, seja uma segunda conta ou uma conta de block em outro backbone, clique em **Edit** na linha `nzb` e depois em **Add news server**, em **Further news servers**. Cada servidor tem seu próprio **Name**, **NNTP host**, **Port**, **TLS**, **Username**, **Password**, **Connections**, **Priority**, **Backbone** e **Backup only**. **Remove server** tira um deles. **Save** grava todos em `nntp.servers`.
 
-**Para editar um**, clique em **Edit** na linha dele. O formulário carrega tudo, exceto as senhas, tanto a da primeira conta quanto a de cada servidor adicional. Elas ficam em branco e significam *manter a existente*. Digite uma nova senha só se quiser trocá-la. As configurações que o formulário não tem campo para elas são mantidas como estão no `config.yml`.
+**Para editar um**, clique em **Edit** na linha dele. O formulário carrega tudo, exceto as senhas, tanto a da primeira conta quanto a de cada servidor extra. Elas ficam em branco e significam *manter a atual*. Digite uma nova senha só se quiser trocá-la. As configurações para as quais o formulário não tem campo são mantidas como estão no `config.yml`.
 
-**Delete** pede confirmação e depois remove a entrada do provedor do `config.yml`. Ele não mexe no seu diretório `nzbs/`: os arquivos NZB continuam onde estão e voltam junto com o provedor. O último provedor habilitado não pode ser deletado nem desabilitado.
+**Delete** pede confirmação e depois remove a entrada do provider do `config.yml`. Ele não mexe na sua pasta `nzbs/`. Os arquivos NZB continuam onde estão e voltam junto com o provider. O último provider habilitado não pode ser excluído nem desabilitado.
 
 Toda alteração feita aqui é gravada direto no `config.yml` e mostra:
 
 > Provider changes saved to config.yml — restart zurg to apply
 
-As edições de provedores **não** são recarregadas a quente. Reinicie o zurg antes de esperar que algo mude.
+As edições de providers **não** são recarregadas a quente. Reinicie o zurg antes de esperar que algo mude.
+
+---
 
 ## 2. Inicie o zurg e confirme as contas {#2-start-zurg-and-confirm-the-accounts}
 
@@ -291,9 +291,11 @@ Só é renomeado o arquivo que claramente é a release: a maior entrada do archi
 
 ### Substituindo e removendo {#replacing-and-removing}
 
-- **Remover** um NZB de `nzbs/` tira a release da biblioteca, descarta o leitor em cache e o cache de artigos, e esquece quaisquer bytes reparados que ele guardava.
-- **Apagar uma release Usenet pelo Dashboard apaga o arquivo `.nzb` do disco.** Não há outro lugar onde ele possa ficar. Isso não é o mesmo que apagar um torrent de uma conta debrid, onde o arquivo continua no serviço.
-- **Substituir um NZB no lugar é o jeito mais lento.** Sobrescrever um arquivo não muda o diretório, então o monitoramento acima não consegue ver isso; quem percebe é a verificação periódica de mudanças, que lê a data de modificação do arquivo e o analisa de novo — na primeira checagem de `check_for_changes_every_secs` que acontecer mais de 15 segundos depois da última leitura do diretório (cerca de 30 segundos no padrão). Remover o arquivo antigo e adicionar o novo é percebido em um ou dois segundos, e é o que um indexador ou o endpoint do SABnzbd já faz de qualquer forma.
+- **Remover** um NZB de `nzbs/` tira a release da biblioteca, descarta o leitor em cache e o cache de artigos, e esquece os bytes reparados que ela tinha.
+- **Apagar uma release Usenet pelo Dashboard apaga o arquivo `.nzb` do disco.** Não há outro lugar para ele ficar. Isso não é o mesmo que apagar um torrent de uma conta debrid, em que o arquivo continua no serviço.
+- **Substituir um NZB no lugar é o jeito mais lento.** Escrever por cima de um arquivo não muda o diretório, então o monitoramento acima não consegue ver isso; quem percebe é a checagem periódica de mudanças, que lê a data de modificação do arquivo e o analisa de novo, até a primeira checagem de `check_for_changes_every_secs` que acontecer mais de 15 segundos depois da última leitura do diretório (cerca de 30 segundos com o padrão). Remover o arquivo antigo e adicionar o novo é percebido em um ou dois segundos, e é o que um indexador ou o endpoint do SABnzbd já faz de qualquer forma.
+
+---
 
 ## 4. Onde os releases aparecem no mount {#4-where-releases-land-in-the-mount}
 
@@ -434,28 +436,30 @@ Isso exige um host Linux para o mount. O Docker Desktop no macOS e no Windows ro
 
 ## 6. Aponte o Plex para ele {#6-point-plex-at-it}
 
-1. **Informe ao zurg suas credenciais do Plex**, para que ele possa pedir ao Plex que escaneie só os caminhos que mudaram, em vez de deixar você esperando por um escaneamento completo periódico. O jeito mais fácil é pelo fluxo de autenticação do Plex no Dashboard, que grava os valores de volta no `config.yml`:
+Nada aqui é específico de Usenet, exceto a última subseção, mas a ordem importa.
+
+1. **Dê ao zurg suas credenciais do Plex**, para que ele possa pedir ao Plex que escaneie só os caminhos que mudaram, em vez de deixar você esperando por um scan completo periódico. O jeito mais fácil é pelo fluxo de autenticação do Plex no Dashboard, que grava os valores de volta no `config.yml`:
 
    ```yaml
    plex_server_url: "http://localhost:32400"
    plex_token: YOUR_PLEX_TOKEN
    ```
 
-2. **Adicione bibliotecas apontando para subpastas do mount**, nunca para a raiz do mount:
+2. **Adicione bibliotecas apontando para subdiretórios do mount**, nunca para a raiz do mount:
 
    - Movies → `/mnt/zurg/movies` (`/Volumes/Zurg/movies` no macOS, `Z:\movies` no Windows)
    - TV Shows → `/mnt/zurg/shows` (`/Volumes/Zurg/shows` no macOS, `Z:\shows` no Windows)
 
-   No Windows, o Plex só enxerga `Z:` quando roda na mesma sessão de logon do zurg, que é o que a tarefa de logon do `zurg setup` oferece: veja [as regras de sessão](../setup/windows.md#keeping-it-running-the-session-rules).
+   No Windows, o Plex só enxerga `Z:` quando roda na mesma sessão de logon do zurg, que é o que a tarefa de logon do `zurg setup` garante: veja [as regras de sessão](../setup/windows.md#keeping-it-running-the-session-rules).
 
-   O mesmo lançamento aparece em cada pasta cujo filtro ele atende *e* em `__all__` e `__nzb__`. Se você apontar o Plex para a raiz, ele escaneia o mesmo arquivo várias vezes.
+   O mesmo lançamento aparece em cada diretório cujo filtro corresponde a ele *e* em `__all__` e `__nzb__`. Se você apontar o Plex para a raiz, ele escaneia o mesmo arquivo várias vezes.
 
 3. **Defina duas opções da biblioteca** em Edit → Advanced de cada biblioteca:
 
-   - **Desmarque "Empty trash automatically after every scan".** Esta é a mais importante. Se o mount falhar por um instante enquanto o Plex está escaneando (um restart do zurg, uma remontagem do rclone), o Plex conclui que todos os arquivos foram apagados. Com essa opção ligada, eles são removidos de vez e na hora; com ela desligada, ficam na lixeira e voltam quando o mount volta. Isso já custou uma biblioteca de 30.000 itens antes.
-   - **Desmarque "Generate video preview thumbnails".** Cada miniatura é uma busca em todo o arquivo; no Usenet, isso significa uma leitura completa do lançamento pela sua cota de conexão.
+   - **Desmarque "Empty trash automatically after every scan".** Esta é a que importa. Se o mount falhar enquanto o Plex está escaneando — um restart do zurg, um remount do rclone — o Plex conclui que todos os arquivos foram apagados. Com o esvaziamento automático ligado, eles são removidos de forma permanente e imediatamente; com ele desligado, ficam na lixeira e voltam quando o mount voltar. Isso já custou uma biblioteca de 30.000 itens antes.
+   - **Desmarque "Generate video preview thumbnails".** Cada miniatura é um seek pelo arquivo inteiro; em Usenet, isso significa uma leitura completa do lançamento pela sua cota de conexão.
 
-4. **Nunca reinicie o zurg durante um escaneamento do Plex.** Verifique antes de fazer isso:
+4. **Nunca reinicie o zurg durante um scan do Plex.** Verifique antes de fazer isso:
 
    ```bash
    TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d "\"'")
@@ -471,46 +475,48 @@ Isso exige um host Linux para o mount. O Docker Desktop no macOS e no Windows ro
    @((Invoke-RestMethod "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN").MediaContainer.Directory | Where-Object refreshing -eq 1).Count
    ```
 
-   Sessões em `size="0"` (`0` no Windows) e uma contagem que se atualiza em `0` significam que é seguro. Se a linha de sessões não imprimir nada, o Plex recusou o token ou não respondeu, e o `0` abaixo dela não quer dizer nada: verifique o `plex_token` antes de reiniciar. (No PowerShell, a recusa aparece como um erro `401`.) (Use `grep -o … | wc -l`, e não `grep -c`: o grep retorna código de erro quando não encontra nada, que é o caso *bom*, e vai interromper uma cadeia `&&` justamente antes do restart que ela estava protegendo.)
+   Sessões com `size="0"` (`0` no Windows) e uma contagem atualizada de `0` significam que é seguro. Se a linha de sessões não imprimir nada, o Plex recusou o token ou não respondeu, e o `0` abaixo dela não quer dizer nada: verifique `plex_token` antes de reiniciar. (No PowerShell, a recusa aparece como um erro `401`.) (Use `grep -o … | wc -l`, não `grep -c`: o grep retorna código de saída diferente de zero quando não encontra nada, que é o caso *bom*, e vai abortar uma cadeia `&&` logo antes do restart que ele estava protegendo.)
 
-5. **Escaneamentos parciais.** O `on_library_update` recebe cada caminho alterado; o `plex_update.sh` na raiz do repositório é o script de referência:
+5. **Scans parciais.** `on_library_update` recebe cada caminho alterado; `plex_update.sh` na raiz do repositório é o script de referência:
 
    ```yaml
    on_library_update: sh plex_update.sh "$@"
    ```
 
-   O script precisa de `curl`, `xmllint` e `python3`, que a imagem Docker já tem, e da linha `zurg_mount` configurada com o caminho do seu mount. No Windows, o hook roda em PowerShell e não em `sh`, então este script não roda lá. Cada caminho alterado chega como um elemento de `$args`, relativo ao mount e com barras normais (`movies/Big Buck Bunny`); passe-os para um script PowerShell com `@args`:
+   O script precisa de `curl`, `xmllint` e `python3`, que a imagem Docker já tem, e da linha `zurg_mount` com o caminho do seu mount. No Windows, o hook roda no PowerShell em vez de `sh`, então este script não roda lá. Cada caminho alterado chega como um elemento de `$args`, relativo ao mount e com barras normais (`movies/Big Buck Bunny`); passe-os para um script PowerShell com `@args`:
 
    ```yaml
    on_library_update: '& C:\zurg\my_update.ps1 @args'
    ```
 
-   O zurg já pede ao Plex que escaneie os caminhos alterados assim que o passo 1 estiver feito e o `mount_path` estiver definido, então um hook só é necessário para outras coisas.
+   O zurg já pede ao Plex que escaneie os caminhos alterados assim que o passo 1 estiver feito e `mount_path` estiver definido, então um hook só é necessário para outras coisas.
 
-**O que o Plex não recebe do conteúdo Usenet:** nada até o zurg tê-lo analisado (veja a seção 4), então o Plex pode fazer a própria análise na primeira reprodução, como faria com qualquer arquivo local. Os tamanhos dos arquivos se estabilizam logo depois que um lançamento é escaneado: a primeira listagem pode mostrar uma estimativa barata, baseada na contagem de artigos, e o tamanho exato chega depois, do índice de recuperação quando existe e, senão, a partir de um artigo por arquivo. Para um arquivo grande de múltiplos volumes cujo índice de recuperação já informa todos os tamanhos exatos, um volume verificado pode estabelecer o passo de artigos compartilhado; cada volume irmão confere essa inferência com o próprio cabeçalho antes de servir o primeiro byte. Assim que um tamanho é definido, a biblioteca é avisada de que o lançamento mudou, então o mount e o Plex veem o tamanho real. O zurg calcula o tamanho de até oito lançamentos por vez (nunca mais que as conexões da conta) em contas de doze conexões ou menos, e mais em contas maiores (doze com 16 conexões, dezesseis a partir de 20). Quando a aquisição verifica um lançamento nos servidores de notícias, essa verificação entra na fila ao lado deste cálculo de tamanho e da leitura antecipada, e nunca toma a conexão reservada para uma leitura que o player está esperando.
+**O que o Plex não vai obter do conteúdo de Usenet:** nada até que o zurg o analise (veja a seção 4), então o Plex pode fazer a própria análise na primeira reprodução, como faria com qualquer arquivo local. Os tamanhos dos arquivos se estabilizam logo depois que um lançamento é escaneado: a primeira listagem pode mostrar uma estimativa barata baseada na contagem de artigos, e o tamanho exato chega depois, pelo índice de recuperação quando existe um, e senão lendo um artigo por arquivo. Para um arquivo grande de múltiplos volumes cujo índice de recuperação já declara todos os tamanhos exatos, um volume verificado pode estabelecer o passo de artigos compartilhado; cada irmão confere essa inferência contra o próprio cabeçalho antes de servir o primeiro byte. Assim que um tamanho é definido, a biblioteca é avisada de que o lançamento mudou, então o mount e o Plex veem o tamanho real. O zurg calcula até oito lançamentos por vez (nunca mais que o número de conexões da conta) em uma conta de até doze conexões, e mais em uma conta maior (doze com 16 conexões, dezesseis a partir de 20). Quando a aquisição verifica um lançamento com os servidores de notícias, essa verificação entra na fila ao lado deste cálculo e da leitura antecipada, e nunca toma a conexão reservada para uma leitura que um player está esperando.
 
 ### Jellyfin / Emby / Infuse
 
-Jellyfin e Emby usam `jellyfin_server_url` / `jellyfin_token` e `emby_server_url` / `emby_token` e recebem as mesmas notificações de escaneamento; veja [jellyfin.md](jellyfin.md). O Infuse pode apontar direto para `http://<host>:9999/dav/` e você pode pular o rclone por completo.
+Jellyfin e Emby usam `jellyfin_server_url` / `jellyfin_token` e `emby_server_url` / `emby_token` e recebem as mesmas notificações de scan; veja [jellyfin.md](jellyfin.md). O Infuse pode apontar direto para `http://<host>:9999/dav/` e dispensar o rclone por completo.
+
+---
 
 ## 7. Quando um artigo está faltando {#7-when-an-article-is-missing}
 
-Esse é o problema que o Usenet tem e o debrid não tem. Os artigos saem da retenção de um provedor ou são removidos, e um release pode aparecer listado perfeitamente enquanto alguns dos seus artigos já sumiram.
+Esse é o modo de falha que o Usenet tem e o debrid não tem. Artigos expiram da retenção de um provedor ou são removidos, e um release pode aparecer listado perfeitamente enquanto alguns dos seus artigos já sumiram.
 
 A resposta do zurg, em ordem de preferência:
 
-1. **Peça a outro servidor de notícias.** Um artigo que saiu da retenção de um provedor geralmente ainda está em outro. É só uma busca — veja [Mais de um provedor de Usenet](#more-than-one-usenet-provider).
-2. **Reconstrua a partir dos próprios arquivos PAR2 do release.** É para isso que eles são postados. Custa uma leitura do *release inteiro* — o Reed-Solomon precisa combinar cada fatia que sobrou para resolver uma faltando — então, num post de 200 GB, são 200 GB de leitura para recuperar alguns megabytes.
+1. **Peça a outro servidor de notícias.** Um artigo que expirou em um provedor muitas vezes ainda está em outro. É uma única busca — veja [Mais de um provedor Usenet](#more-than-one-usenet-provider).
+2. **Reconstrua a partir dos próprios arquivos PAR2 do release.** É para isso que eles são postados. Custa uma leitura do *release inteiro* — o Reed-Solomon precisa combinar cada fatia sobrevivente para resolver uma faltante — então, em um post de 200 GB, são 200 GB de leitura para recuperar alguns megabytes.
 3. **Entregue silêncio.** Só quando nenhuma das opções acima consegue responder.
 
-O reparo com PAR2 roda em segundo plano, no máximo dois releases por vez, e precisa de:
+O reparo PAR2 roda em segundo plano, no máximo dois releases por vez, e precisa de:
 
 ```yaml
 enable_repair: true            # the default; set false to turn PAR2 repair off
 par2_patch_cache_mb: 512       # budget for data/par2/; -1 keeps repairs in memory only
 ```
 
-Os bytes reconstruídos são gravados em `data/par2/<nzb-id>/` e recarregados quando o arquivo é aberto da próxima vez, então um reinício não custa uma releitura completa do release. Só os trechos que realmente sumiram são guardados — um release danificado costuma custar poucos megabytes — e releases inteiros são descartados começando pelo menos usado (LRU) quando o orçamento é ultrapassado. Os trechos de cada release são marcados com a data de modificação do NZB do qual foram reconstruídos, então um NZB salvo de novo descarta esses trechos, em vez de servir bytes em posições que podem ter mudado.
+Os bytes reconstruídos são gravados em `data/par2/<nzb-id>/` e são retomados quando o arquivo é aberto da próxima vez, então um reinício não custa uma releitura completa do release. Só os trechos que realmente sumiram são mantidos — um release danificado costuma custar poucos megabytes — e releases inteiros são descartados do menos usado recentemente primeiro quando o orçamento é excedido. Os trechos de cada release são marcados com a data de modificação do NZB do qual foram reconstruídos, então um NZB salvo de novo descarta esses trechos em vez de servir bytes em offsets que podem ter mudado.
 
 Um reparo se anuncia e depois informa quanto custou:
 
@@ -521,31 +527,35 @@ PAR2 repair of Some.Release rebuilt 5 slice(s) in 55s on the avx2 kernel, keepin
 
 Duas coisas que vale saber:
 
-- **A reprodução sempre tem prioridade sobre o reparo.** As conexões são distribuídas por quem está esperando: primeiro a leitura sob demanda, depois o read-ahead, e o reparo por último — exceto que o reparo tem garantido um quarto da cota em relação ao read-ahead, para que o arquivo que está sendo reproduzido ainda consiga reparar o trecho em que está travado.
-- **O reparo em nível de biblioteca do zurg não ajuda aqui.** Esse mecanismo adiciona de novo um torrent à conta de onde ele veio; um backend que não consegue adicionar conteúdo pode marcar um release como quebrado, mas não consegue consertá-lo. Para o Usenet, o PAR2 *é* o reparo.
+- **A reprodução sempre tem prioridade sobre um reparo.** As conexões são distribuídas por quem está esperando: uma leitura sob demanda primeiro, depois o read-ahead, e o reparo por último — com a exceção de que o reparo tem garantido um quarto da cota em relação ao read-ahead, para que o arquivo que está sendo reproduzido ainda consiga reparar o trecho em que está travado.
+- **O reparo em nível de biblioteca do zurg não ajuda aqui.** Esse mecanismo adiciona de novo um torrent à conta de onde ele veio; um backend que não consegue adicionar conteúdo pode informar que um release está quebrado, mas não consegue consertá-lo. No Usenet, o PAR2 *é* o reparo.
 
-Um release sem arquivos PAR2 no seu NZB e sem segunda conta de notícias não tem nenhum caminho de recuperação. Isso é uma característica do post, não do zurg.
+Um release sem arquivos PAR2 no seu NZB e sem uma segunda conta de notícias não tem nenhum caminho de recuperação. Isso é uma característica do post, não do zurg.
+
+---
 
 ## Desempenho {#performance}
+
+Medido em uma conta de notícias ativa com um limite de conexões alto:
 
 | | |
 |---|---|
 | Fluxo único, arquivo direto | ~100 Mbit/s |
 | Fluxo único, de um conjunto RAR | 90–106 Mbit/s |
-| Dois fluxos simultâneos, total | ~124 Mbit/s |
+| Dois fluxos simultâneos, agregado | ~124 Mbit/s |
 
-A sua franquia de conexões define o primeiro teto da velocidade de um fluxo único. O zurg mantém essa franquia cheia ao dimensionar a leitura antecipada em artigos e em bytes: posts com artigos pequenos de arquivo recebem pelo menos 64 MiB de alcance, enquanto posts de vários megabytes mantêm a janela de conexões e pipeline que já tinham. Então:
+O limite de conexões define o primeiro teto da velocidade de um fluxo único. O zurg mantém esse limite carregado dimensionando o read-ahead em artigos e em bytes: posts de arquivo com artigos pequenos recebem pelo menos 64 MiB de alcance, enquanto posts de vários megabytes mantêm a janela de conexões e pipeline que já tinham. Então:
 
 - **Defina `connections` com o número real do seu plano.** Esse é o botão de ajuste. Oito conexões não vão transmitir um remux.
-- **Duas contas primárias somam.** As leituras são feitas na soma da franquia das contas que não são `backup` e que compartilham a menor `priority` ativa. Assim, um segundo provedor ilimitado com a mesma prioridade também aumenta esse teto, além de cobrir as lacunas de retenção do primeiro. Uma conta `backup` não entra nessa soma.
-- **`warm_connections` (4 por padrão) melhora a latência, não a velocidade.** Ele mantém esse número de conexões abertas, ociosas e autenticadas, para que a primeira leitura depois de um início ou de um período parado não gaste ~0,8s discando antes do primeiro byte: 1,5s até o primeiro byte a frio contra 0,15s a quente. Depois que um fluxo está rodando, ele não muda nada.
-- **As conexões que acontecem ficam presas a um backend, então as sessões TLS são retomadas.** Uma conexão nova custa cerca de 0,8s, medido em um servidor de news real em 29/08/2026: 106ms de TCP, 213ms de handshake TLS, 256ms de saudação e 218ms para as duas trocas de `AUTHINFO`. O nome de host de um provedor é um rodízio (este resolve para 11 endereços), e um ticket de sessão TLS só vale na máquina que o emitiu. Por isso, discar de novo para o endereço que o resolvedor citou primeiro retomou **0 de 3** sessões, enquanto discar de novo para o mesmo endereço retomou **3 de 3**. Cada conta agora disca de novo para o endereço da sua última conexão, o que tira **110–140ms de cada nova conexão** ali. Um handshake retomado leva 109–141ms, contra 225–261ms de um completo. Um servidor com ida e volta de ~18ms economiza menos. O vínculo é desfeito e o nome é resolvido de novo assim que esse endereço para de responder, então nada fica preso a uma máquina que o provedor já aposentou. Já uma recusa que chega ao NNTP (a conta no limite de conexões ou uma senha rejeitada) mantém o vínculo, porque essa é a resposta da conta, e não do backend. Cada conexão registra suas fases em nível debug, incluindo `resumed=`.
-- `cache_size_mb` (512 por padrão) é compartilhado entre todos os arquivos sendo lidos. Aumente-o se você roda vários fluxos simultâneos; ele não deixa um fluxo mais rápido. Leituras especulativas podem reservar no máximo metade dele, entre no máximo dois leitores, deixando a outra metade para artigos já consumidos ou prestes a serem consumidos.
-- Se um lançamento vem empacotado em RAR ou como arquivos simples já não importa muito para a velocidade.
+- **Duas contas primárias somam.** As leituras são feitas no limite combinado das contas que não são `backup` e que compartilham a menor `priority` ativa. Assim, um segundo provedor ilimitado na mesma prioridade aumenta o teto e também cobre as lacunas de retenção do primeiro. Uma conta `backup` não entra nessa conta.
+- **`warm_connections` (4 por padrão) melhora a latência, não a velocidade.** Ele mantém essa quantidade de conexões abertas, ociosas e autenticadas, para que a primeira leitura depois de um início ou de um período parado não gaste cerca de 0,8 s discando antes do primeiro byte: 1,5 s até o primeiro byte a frio, contra 0,15 s a quente. Depois que um fluxo está rodando, ele não muda nada.
+- **As conexões que ainda são feitas ficam presas a um único backend, então as sessões TLS são retomadas.** Uma conexão nova custa cerca de 0,8 s, medido em um servidor de notícias ativo em 2026-08-29: 106 ms de TCP, 213 ms de handshake TLS, 256 ms de saudação, 218 ms para as duas trocas de `AUTHINFO`. O nome de um provedor é um rodízio (aquele resolve para 11 endereços), e um ticket de sessão TLS só vale na máquina que o emitiu. Assim, rediscar o endereço que o resolvedor informou primeiro retomou **0 de 3** sessões, enquanto rediscar o mesmo endereço retomou **3 de 3**. Cada conta agora rediscа o endereço de onde veio sua última conexão, o que tira **110–140 ms de cada reconexão** ali. Um handshake retomado leva 109–141 ms, contra 225–261 ms de um completo. Um servidor com cerca de 18 ms de ida e volta economiza menos. O vínculo é desfeito e o nome é resolvido de novo assim que aquele endereço deixa de responder, então nada fica preso a uma máquina que o provedor já desativou. Uma recusa que chega ao NNTP, como a conta no seu limite de conexões ou uma senha rejeitada, mantém o vínculo, porque essa é a resposta da conta e não do backend. Cada conexão registra suas fases em nível de debug, incluindo `resumed=`.
+- `cache_size_mb` (512 por padrão) é compartilhado entre todos os arquivos que estão sendo lidos. Aumente se você rodar vários fluxos simultâneos. Ele não deixa um fluxo mais rápido. Leituras especulativas podem reservar no máximo metade dele, para no máximo dois leitores, deixando a outra metade para artigos já consumidos ou prestes a serem consumidos.
+- Se um lançamento está empacotado em RAR ou postado como arquivos simples já não importa tanto para a velocidade.
 
-**Um artigo lento não trava mais o fluxo.** Uma leitura sequencial com média de ~90 MB/s ainda cai para 1–5 MB/s por cerca de um segundo de cada vez, e todas essas quedas têm a mesma causa: um artigo deixa de chegar enquanto as outras conexões terminam os seus e ficam ociosas. Quando uma leitura está parada em um artigo há mais tempo do que aquele leitor aprendeu a esperar, o zurg pede o mesmo artigo a uma **segunda conexão** e entrega a resposta que chegar primeiro. Um lote em pipeline travado pode bloquear vários artigos seguidos da posição de reprodução no mesmo socket morto, então até cinco artigos distintos de um mesmo leitor podem ser duplicados juntos, ou um ou dois em um post cujos artigos têm menos de 1 MiB. Nenhum artigo é pedido duas vezes. A conta paga por no máximo 20 pedidos duplicados por minuto. O prazo continua sendo o dobro da espera recente do próprio leitor, nunca menos de 250 ms (125 ms para posts com artigos menores que 1 MiB) e nunca mais de 2 s. Só é duplicada uma leitura que um cliente está de fato esperando. Leitura antecipada, pré-carregamento do próximo volume e reparo não são duplicados. Um artigo que os servidores acabaram de *recusar* também não é duplicado, pois ele já está esperando a própria confirmação um segundo depois, e pedir dentro dessa janela não prova nada. Cada duplicação escreve uma linha em nível debug dizendo quanto tempo a leitura ficou bloqueada, e a linha seguinte diz se o segundo pedido venceu.
+**Um artigo lento não trava mais o fluxo.** Uma leitura sequencial com média de cerca de 90 MB/s ainda cai para 1–5 MB/s por cerca de um segundo de cada vez, e todas essas quedas têm a mesma causa: um artigo deixa de chegar enquanto as outras conexões terminam os delas e ficam ociosas. Quando uma leitura está parada em um artigo há mais tempo do que aquele leitor aprendeu a esperar, o zurg pede o mesmo artigo a uma **segunda conexão** e entrega a resposta que chegar primeiro. Um lote em pipeline travado pode bloquear vários artigos consecutivos do ponto de reprodução no mesmo socket morto, então até cinco artigos distintos de um mesmo leitor podem ser pedidos de novo juntos, ou um ou dois em um post cujos artigos têm menos de 1 MiB. Nenhum artigo é pedido duas vezes. A conta paga por no máximo 20 segundos pedidos por minuto. O prazo continua sendo o dobro da espera recente do próprio leitor, nunca abaixo de 250 ms (125 ms para posts com artigos menores que 1 MiB) e nunca acima de 2 s. Só é refeita a leitura que um cliente está de fato esperando. Read-ahead, prefetch do próximo volume e reparo não entram nisso. Um artigo que os servidores acabaram de *recusar* também não é refeito, porque ele já está aguardando a própria confirmação um segundo depois, e pedir dentro dessa janela não prova nada. Cada refeita escreve uma linha em nível de debug dizendo quanto tempo a leitura ficou bloqueada, e a linha seguinte diz se o segundo pedido venceu.
 
-Para intervalos declarados, o artigo da posição de reprodução entra no agendador de prioridades antes que os bytes seguintes sejam oferecidos. As conexões em pipeline então recebem rodadas consecutivas de artigos, e não blocos contíguos, de modo que os primeiros artigos úteis se espalham pela franquia. Uma requisição de pelo menos 64 MiB é tratada como reprodução e recebe a fronteira completa de intervalo. Uma busca pequena continua sendo uma sondagem e abre apenas uma rampa estreita.
+Para intervalos declarados, o artigo do ponto de reprodução entra no escalonador de prioridade antes que os bytes seguintes sejam oferecidos. As conexões em pipeline então recebem rodadas consecutivas de artigos, e não blocos contíguos, de modo que os primeiros artigos úteis ficam espalhados pelo limite de conexões. Um pedido de pelo menos 64 MiB é tratado como reprodução e recebe a fronteira completa do intervalo. Um seek pequeno continua sendo uma sondagem e abre apenas uma rampa estreita.
 
 ### Cruzando um limite de volume {#crossing-a-volume-boundary}
 
@@ -557,42 +567,44 @@ Os reparos são lentos por natureza, já que leem o release inteiro, mas rodam c
 
 ### Memória: quanto custa um diretório de monitoramento {#memory-what-a-watch-directory-costs}
 
-Um NZB é uma lista de artigos, e uma biblioteca grande é muitos artigos. Ao fazer o parse de um NZB, o zurg guarda os message ids e seus offsets na memória para que uma leitura consiga encontrá-los. As versões anteriores mantinham todos eles durante toda a vida do processo. Medido em um diretório de observação com 2,636 NZBs e 27.6 million `<segment>` elements, isso dava **1.52 GB de heap em uso**, cerca de 58 bytes por artigo, além do cache de artigos. Quase nada disso é usado: uma listagem precisa só de nomes, tamanhos e contagens, e só um arquivo que está sendo lido ou reparado precisa saber como se chamam os seus artigos.
+Um NZB é uma lista de artigos, e uma biblioteca grande é um monte de artigos. Ao fazer o parse de um, o zurg guarda na memória os message ids e os seus offsets para que uma leitura consiga encontrá-los, e as versões anteriores mantinham todos eles vivos durante toda a vida do processo. Medido em um diretório de monitoramento com 2,636 NZBs — 27.6 million elementos `<segment>` — isso dá **1.52 GB de heap em uso**, cerca de 58 bytes por artigo, além do cache de artigos. Quase nada disso está em uso: uma listagem precisa apenas de nomes, tamanhos e contagens, e só um arquivo que está sendo lido ou reparado precisa saber como se chamam os seus artigos.
 
-`nzb_segments` decide se o zurg mantém essas informações:
+`nzb_segments` decide se o zurg os mantém:
 
 ```yaml
 nzb_segments: mmap             # mmap (default) | reparse | resident
 nzb_segments_idle_secs: 120    # how long a release's articles are kept after the last read
 ```
 
-- **`mmap`**: as listas são gravadas em `data/nzb-index/<id>.bin` e esse arquivo é mapeado sob demanda. Assim, os bytes ficam no page cache e não no heap do zurg, e o kernel os libera quando a memória está sob pressão. **O padrão no Linux, macOS e BSD.** Gasta aproximadamente tanto disco quanto as próprias listas.
-- **`reparse`**: as listas são descartadas depois que um release se estabiliza, e o NZB é lido de novo do disco quando uma leitura ou um reparo precisa delas. Não gasta nenhum disco, e é por isso que você escolheria esse modo: um host onde `data/` não pode crescer.
-- **`resident`**: todas as listas de artigos ficam sempre na memória. **O comportamento anterior**, o que todas as versões antigas faziam. Continua suportado, mas não é mais o padrão.
+- **`mmap`** — as listas são gravadas em `data/nzb-index/<id>.bin` e esse arquivo é mapeado sob demanda, então os bytes ficam no page cache em vez de no heap do zurg, e o kernel os libera quando há pressão de memória. **O padrão no Linux, macOS e BSD.** Custa mais ou menos o mesmo espaço em disco que as próprias listas.
+- **`reparse`** — as listas são devolvidas assim que uma release se estabiliza, e o NZB é lido de novo do disco quando uma leitura ou um reparo precisa delas. Não custa nenhum espaço em disco, e esse é o motivo para escolhê-lo: um host onde `data/` não pode crescer.
+- **`resident`** — todas as listas de artigos sempre na memória. **O comportamento anterior**, e o que todas as versões anteriores faziam. Continua suportado; só não é mais o que você recebe por padrão.
 
-Seja qual for o modo, uma listagem nunca carrega nada. O nome, o tamanho e a contagem de artigos de um arquivo são respondidos sem que a lista de artigos chegue perto da memória. Assim, uma atualização da biblioteca, uma checagem de fingerprint ou um *arr perguntando se um job já se estabilizou continuam sem custo. O que os modos lazy custam é a primeira leitura de um release que ninguém tocou por `nzb_segments_idle_secs` (uma varredura roda a cada 30 segundos). Além disso, todos os arquivos de um release são carregados juntos. Por isso, percorrer em ordem os volumes rar de um season pack paga esse custo uma vez só.
+Seja qual for a configuração, uma listagem nunca carrega nada: o nome de um arquivo, seu tamanho e sua contagem de artigos são respondidos sem que a lista de artigos chegue perto da memória, então uma atualização da biblioteca, uma verificação de fingerprint e um *arr perguntando se um job já se estabilizou continuam sem custo. O que os modos lazy custam é a primeira leitura de uma release que ninguém tocou por `nzb_segments_idle_secs` — uma varredura roda a cada 30 segundos — e o conjunto inteiro de arquivos de uma release é carregado de uma vez, então percorrer os volumes rar de um season pack em ordem paga isso uma única vez.
 
-Medido em um release com 60 arquivos e 30,000 segmentos:
+Medido em uma release de 60 arquivos com 30,000 segmentos:
 
-| | heap por release | primeira leitura de um release ocioso | por artigo no caminho de leitura |
+| | heap por release | primeira leitura de uma release ociosa | por artigo no caminho de leitura |
 |---|---|---|---|
 | `resident` | 1.74 MB | — | 6 ns |
 | `reparse` | 21.3 kB | 39 ms | 52 ns |
 | `mmap` | 16.6 kB | 0.27 ms | 63 ns |
 
-Cinquenta nanossegundos por artigo não são nada perto dos milissegundos que levam para buscar um artigo, então os números do caminho de leitura importam menos do que parecem. O que vale considerar é o reload. O `reparse` lê e faz o parse do documento XML inteiro de novo, o que, em um season pack, leva dezenas de milissegundos antes que o primeiro byte se mova. O `mmap` é uma chamada de `mmap`, um cabeçalho de slice por arquivo e um checksum do índice que acabou de ser mapeado: 0.08 ms dos três. Os outros 0.19 ms são o preço de detectar um byte ruim em vez de servi-lo como um message id.
+Cinquenta nanossegundos por artigo não são nada perto dos milissegundos que levam para buscar um. Então os números do caminho de leitura importam menos do que parecem. O que pesa é o recarregamento: `reparse` relê e refaz o parse do documento XML inteiro, o que em um season pack são dezenas de milissegundos antes de o primeiro byte se mover; `mmap` é uma chamada de `mmap`, um cabeçalho de slice por arquivo e um checksum do índice que acabou de mapear — 0.08 ms desses três, e os outros 0.19 ms são o preço de detectar um byte ruim em vez de servi-lo como message id.
 
-E considerando a biblioteca inteira, e não um release só (2,636 NZBs, 27.6 million artigos, o mesmo binário executado três vezes sobre o mesmo corpus, ocioso depois de uma varredura):
+E sobre a biblioteca inteira, e não uma release só — 2,636 NZBs, 27.6 million artigos, o mesmo binário executado três vezes sobre o mesmo corpus, ocioso após uma varredura:
 
-| | resident set | heap em uso | CPU ociosa | abertura a frio, p50 | índice em disco |
+| | resident set | heap em uso | CPU ociosa | abertura fria, p50 | índice em disco |
 |---|---|---|---|---|---|
 | `resident` | 2,921 MB | 2,677 MB | 23 % | 806 ms | — |
 | `reparse` | 1,188 MB | 987 MB | 31 % | 1,018 ms | — |
 | `mmap` | **1,135 MB** | **921 MB** | 23 % | **694 ms** | 1,456 MB |
 
-As aberturas a quente (1 ms), a vazão de streaming (38–39 MB/s) e o tempo de inicialização não tiveram diferença perceptível entre os três modos. O `mmap` abre um release frio *mais rápido* do que manter tudo na memória, porque um release que não foi aberto nesta execução também precisa ser parseado no `resident`. E mapear uma arena já escrita é uma syscall, enquanto fazer o parse são megabytes de XML.
+As aberturas quentes (1 ms), a vazão de streaming (38–39 MB/s) e o tempo de inicialização foram indistinguíveis nos três. `mmap` abre uma release fria *mais rápido* do que manter tudo na memória, porque uma release que não foi aberta nesta execução também precisa ser parseada no `resident`, e mapear um arquivo já escrito é uma syscall, enquanto o parse são megabytes de XML.
 
-O índice se reescreve sempre que o NZB muda, se repara sozinho caso fique ilegível (voltando ao NZB e gravando de novo) e é removido quando o NZB sai do diretório de observação. Tanto o cabeçalho quanto o conteúdo têm checksum, então um byte ruim é detectado em vez de servido como um message id que ninguém postou. O tamanho atual do índice aparece na página inicial do **Dashboard**, em **Article Index**, e na linha que o backend registra na inicialização. No **Windows** não há mapeamento: o índice seria lido para o heap, o que equivale à memória residente *mais* um reload. Por isso, o padrão ali continua sendo `resident`, e o modo lazy que vale a pena escolher é o `reparse`.
+O índice se reescreve sempre que o NZB muda, se repara sozinho caso fique ilegível — voltando ao NZB e gravando-o de novo — e é removido quando o NZB sai do diretório de monitoramento. Tanto o cabeçalho quanto o conteúdo têm checksum, então um byte ruim é detectado em vez de servido como um message id que ninguém postou. Quanto ele pesa agora aparece na página inicial do Dashboard, em **Article Index**, e na linha que o backend registra no log na inicialização. No **Windows** não há mapeamento: o índice seria lido para o heap, o que equivale à memória residente *mais* um recarregamento, então o padrão lá continua sendo `resident`, e `reparse` é o modo lazy que vale a pena escolher.
+
+---
 
 ## Solução de problemas {#troubleshooting}
 

@@ -129,28 +129,25 @@ Une release servie depuis une archive RAR, ZIP ou 7z affiche le contenu de l'arc
 
 `internal/torrent/manager.go`, `internal/torrent/provider_directories.go`
 
-Intégrés et réservés :
+Intégrés, et réservés :
 
     __all__          chaque release
-    __unplayable__   releases sans aucun fichier lisible
-    __dump__         torrents déversés
-    __downloads__    la vue des téléchargements
-    __magic__        la couche inscriptible, le seul répertoire dont la disposition
-                     est stockée plutôt que calculée. Son propre `__all__` reflète
-                     la bibliothèque : chaque release contenue dans `__all__` y
-                     apparaît sous forme de l'arborescence que décrivent les valeurs
-                     `File.Path` de ses fichiers, et non aplatie
-                     (`internal/magic/tree.go`). Tout ce qui se trouve à côté de ce
-                     miroir est ce que l'utilisateur a stocké. Le miroir est calculé,
-                     donc rien ne peut y être écrit ; `MirrorDirectory` dans
-                     `internal/magic/resolve.go` le désigne
-    int__all__       index de hash interne
+    __unplayable__   releases sans rien de lisible
+    __dump__         torrents écartés
+    __downloads__    la vue downloads
+    __magic__        la surcouche inscriptible, le seul répertoire dont la structure est
+                     stockée plutôt que calculée. Son propre `__all__` reflète la
+                     bibliothèque — chaque release que `__all__` contient, chacune sous
+                     forme de l'arborescence de dossiers que décrivent ses valeurs
+                     `File.Path`, et non aplatie (`internal/magic/tree.go`) — et tout ce
+                     qui se trouve à côté de ce miroir est ce que l'utilisateur a
+                     stocké. Le miroir est calculé, donc rien ne peut y être écrit ;
+                     `MirrorDirectory` dans `internal/magic/resolve.go` le désigne
+    int__all__       index de hachage interne
 
-`__downloads__` et `__magic__` ne sont pas des filtres : ils sont donc ajoutés à la main à la liste de la racine, et `__magic__` n'apparaît que si magic est activé. Tout nom commençant par `int__` est entièrement ignoré dans la liste de la racine.
+`__downloads__` et `__magic__` ne sont pas des filtres : ils sont ajoutés à la main à la liste racine, et `__magic__` n'apparaît que lorsque magic est activé. Tout nom commençant par `int__` est complètement ignoré dans la liste racine.
 
-Pour chaque compte, il existe un répertoire de plus, `"__" + account name + "__"` — `__realdebrid__`, `__torbox__`, `__nzb__` — construit à partir du bloc providers. Il décide aussi d'où viennent les lectures : un fichier ouvert sous `__torbox__` est servi par TorBox, même si un autre compte possède la même release et l'emporterait selon l'ordre de la config. Un compte dont le nom entrerait en collision avec un nom réservé n'en obtient aucun, et zurg affiche un avertissement.
-
-Tout le reste à la racine est une clé du bloc `directories:`, telle quelle.
+Par compte, il y en a un de plus, `"__" + account name + "__"` — `__realdebrid__`, `__torbox__`, `__nzb__` — construit à partir du bloc providers. Il décide aussi d'où viennent les lectures : un fichier ouvert sous `__torbox__` est servi par TorBox, même si un autre compte détient la même release et serait prioritaire selon l'ordre de la configuration. Un compte dont le nom entrerait en collision avec un nom réservé n'en reçoit aucun, et zurg affiche un avertissement. Tout le reste à la racine est une clé du bloc `directories:`, telle quelle.
 
 ## 9. Renommages par l'utilisateur {#9-user-renames}
 

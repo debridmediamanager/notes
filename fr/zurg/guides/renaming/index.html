@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062259326" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769064231" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -585,13 +585,14 @@ Le miroir fait exception, et ce n&#x27;est pas à cause de cette clé : <code tr
 et les dossiers de releases directement à l&#x27;intérieur sont la structure propre de la bibliothèque, donc une écriture visant l&#x27;un d&#x27;eux est refusée, quelle que soit la valeur de ce réglage. À l&#x27;intérieur d&#x27;un dossier de release, c&#x27;est à nouveau normal.
 <code translate="no" v-pre>mount_read_only</code> l&#x27;emporte sur tout, au niveau du noyau, et c&#x27;est aussi le seul moyen d&#x27;empêcher un <code translate="no" v-pre>DELETE</code> sur le montage — voir <a href="../../reference/config/">config.md</a> pour savoir pourquoi c&#x27;est plus important que le renommage.</p>
 <h2 id="why-a-move-is-refused-when-a-rename-is-not">Pourquoi un déplacement est refusé alors qu&#x27;un renommage ne l&#x27;est pas</h2>
+<p>Je n&#x27;ai reçu aucun texte à traduire. Pourriez-vous coller le passage en anglais que vous voulez voir traduit en français ?</p>
 <retype-table copy-text="| Tentative | Statut |
 |---|---|
-| Un dossier de release vers un autre répertoire | `403` |
-| Un fichier vers une autre release | `403` |
-| Un fichier vers un sous-dossier de sa propre release | `400` |
-| Un répertoire de premier niveau renommé ou déplacé | `405` |
-| Tout élément sorti de `__magic__` | `403` |
+| Déplacer un dossier de version dans un autre répertoire | `403` |
+| Déplacer un fichier dans une autre version | `403` |
+| Déplacer un fichier dans un sous-dossier de sa propre version | `400` |
+| Renommer ou déplacer un répertoire de premier niveau | `405` |
+| Tout déplacement sortant de `__magic__` | `403` |
 | Une écriture dans `__magic__/__all__`, ou dans un nom directement à l'intérieur | `403` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -603,23 +604,23 @@ et les dossiers de releases directement à l&#x27;intérieur sont la structure p
 </thead>
 <tbody>
 <tr>
-<td>Un dossier de release vers un autre répertoire</td>
+<td>Déplacer un dossier de version dans un autre répertoire</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td>Un fichier vers une autre release</td>
+<td>Déplacer un fichier dans une autre version</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td>Un fichier vers un sous-dossier de sa propre release</td>
+<td>Déplacer un fichier dans un sous-dossier de sa propre version</td>
 <td><code translate="no" v-pre>400</code></td>
 </tr>
 <tr>
-<td>Un répertoire de premier niveau renommé ou déplacé</td>
+<td>Renommer ou déplacer un répertoire de premier niveau</td>
 <td><code translate="no" v-pre>405</code></td>
 </tr>
 <tr>
-<td>Tout élément sorti de <code translate="no" v-pre>__magic__</code></td>
+<td>Tout déplacement sortant de <code translate="no" v-pre>__magic__</code></td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
@@ -630,10 +631,11 @@ et les dossiers de releases directement à l&#x27;intérieur sont la structure p
 </table>
 </div>
 </retype-table>
-<p>La règle de fond est la même à chaque fois : <strong>un renommage a un endroit où être stocké, un déplacement n&#x27;en a pas.</strong></p>
-<p>Le nom d&#x27;une release est une simple chaîne attachée à la release. Écrire un nouveau nom revient donc à assigner un champ que chaque recherche ultérieure relit. Mais un répertoire de premier niveau n&#x27;est pas un dossier : c&#x27;est un filtre enregistré, et son contenu est recalculé à partir de la configuration <code translate="no" v-pre>directories:</code> à chaque rafraîchissement. Déplacer une release « dans » <code translate="no" v-pre>movies</code> n&#x27;écrirait rien, car rien ne relit une réponse stockée à cette question. Au prochain rafraîchissement, l&#x27;appartenance serait recalculée à partir des filtres et annulerait le déplacement. Refuser est donc la réponse honnête. Il en va de même pour un sous-dossier à l&#x27;intérieur d&#x27;une release, dont la forme vient de la liste de fichiers du compte lui-même.</p>
-<p><code translate="no" v-pre>__magic__</code> existe parce que la disposition stockée est vraiment utile. Il résout le problème de stockage au lieu de faire comme s&#x27;il n&#x27;existait pas : un déplacement à l&#x27;intérieur écrit une ligne dans une petite table indexée par hash de contenu. C&#x27;est pour cela qu&#x27;il survit à une réparation qui rajoute la release sous un nouvel identifiant. Cette table est volontairement limitée à cet unique espace de noms.</p>
-<p>Il y a une seconde raison de ne pas élargir la liste des refus à la légère. <a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> documente ce qu&#x27;un <code translate="no" v-pre>MOVE</code> refusé fait à un client qui ne s&#x27;y attendait pas. Avec rclone 1.72.0, l&#x27;entrée VFS reste pointée sur la destination tentée, et un appelant qui retombe sur copier-puis-supprimer lit EOF et annonce un succès. Il produit alors un fichier de zéro octet qu&#x27;il croit avoir écrit. Chacun des refus ci-dessus est un refus que quelque chose doit pouvoir encaisser.</p>
+<p>La règle de fond est la même à chaque fois : <strong>un renommage a besoin d&#x27;un endroit où être enregistré, et un déplacement non.</strong></p>
+<p>Le nom d&#x27;une release est une simple chaîne de caractères sur la release, donc en écrire un nouveau revient à assigner un champ que chaque recherche ultérieure relit. Mais un répertoire de premier niveau n&#x27;est pas un dossier : c&#x27;est un filtre enregistré, et ses membres sont recalculés à partir de la configuration <code translate="no" v-pre>directories:</code> à chaque rafraîchissement. Déplacer une release « dans » <code translate="no" v-pre>movies</code> n&#x27;écrirait rien, car rien ne relit une réponse stockée à cette question ; le rafraîchissement suivant recalculerait l&#x27;appartenance à partir des filtres et annulerait le déplacement. Refuser est la réponse honnête. Il en va de même pour un sous-dossier à l&#x27;intérieur d&#x27;une release, dont la forme vient de la propre liste de fichiers du compte.</p>
+<p><code translate="no" v-pre>__magic__</code> existe parce que la disposition stockée est vraiment utile, et qu&#x27;elle règle le problème de stockage au lieu de faire comme s&#x27;il n&#x27;existait pas : un déplacement à l&#x27;intérieur écrit une ligne dans une petite table indexée par hash de contenu, ce qui explique qu&#x27;il survive à une réparation qui rajoute la release sous un nouvel id. Cette table est volontairement limitée à cet unique namespace.</p>
+<p>Il y a une deuxième raison de ne pas élargir la surface de refus à la légère.
+<a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> décrit ce qui se passe, pour un client qui ne s&#x27;y attendait pas, quand un <code translate="no" v-pre>MOVE</code> est refusé : avec rclone 1.72.0, l&#x27;entrée VFS reste pointée vers la destination qui a été tentée, et un client qui se rabat sur copie puis suppression lit EOF et annonce un succès, ce qui produit un fichier de zéro octet qu&#x27;il croit avoir écrit. Chaque refus évoqué plus haut est un refus que quelque chose doit pouvoir encaisser.</p>
 
                 
                 <!-- Required only on API pages -->

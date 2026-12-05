@@ -62,41 +62,43 @@ providers:
 
 ### 手动迁移还是用面板迁移 {#migrating-by-hand-vs-by-dashboard}
 
-Dashboard 可以帮你完成这一步。未迁移的配置能正常加载，所以可以打开 providers 编辑器，它会列出你顶层键所对应的 Real-Debrid 账号。保存任意一个账号后，这些键就会被移到磁盘上的 `providers` 块中。
+仪表盘可以替你完成这一步。未迁移的配置也能正常加载，因此可以打开服务商编辑器，它会列出你顶层键所对应的 Real-Debrid 账户。保存任意一个账户后，这些顶层键就会被移入磁盘上的 `providers` 块。手动编辑文件并重启也能达到同样的效果；如果配置根本无法加载，这就是唯一的办法。
 
-手动编辑文件并重启也能达到同样的效果。如果配置根本无法加载，这是唯一的办法。
-
-Dashboard 现在不再接受一项内容：`POST /config` 以前可以接收顶层的 `token`、`download_tokens` 和 `strm_link_token`，现在会返回 `400 Unknown config option`。现在改为按账号分别编辑凭据。凡是用脚本操作这三个字段的，都需要更新。
+有一点仪表盘不再接受：`POST /config` 以前支持把 `token`、`download_tokens` 和 `strm_link_token` 作为顶层键提交，现在会返回 `400 Unknown config option`。凭据改为按账户单独编辑。如果有脚本在处理这三个字段，需要相应更新。
 
 ### 升级时还有哪些变化 {#what-else-changes-when-you-upgrade}
 
-**过滤器现在能看到压缩包内部。** `any_file_inside_regex`、`any_file_inside_contains`、`any_file_inside_size_gte`/`_lte`、它们的 `not_` 形式，以及 `has_episodes` 和 `is_music`，以前是拿压缩包本身来判断的：一条记录叫 `Show.part01.rar`，大小就是分卷的大小。现在 zurg 列出压缩包之后，这些过滤器改为判断压缩包里的内容，包括真实的文件名、真实的文件大小，并且刻意*不再*使用压缩包自身的大小，因为它会把里面的文件都压得没了存在感。以前显示为一个超大文件的整季合集，现在能匹配 `has_episodes` 了；`any_file_inside_regex: /\.mkv$/i` 以前匹配不上，现在能匹配了；而 `any_file_inside_not_regex` 以前能通过的，现在可能不再通过。另外，如果一个发布版本的所有文件都是 `.rar`/`.r00`/`.par2`，它现在会进入过滤器，而以前会直接被归入 `__unplayable__`。
+下面每个指令的名称、类型和值都保持不变。变化的是读取它们的代码，所以同样的配置可能产生不同的结果。这里的内容都不需要你修改。这只是告诉你会发生什么，只有当你不同意这种行为时，才需要改动配置。
 
-这个变化是逐个发布版本生效的，而不是一次性全部生效：它只作用于 zurg 已经列出过的压缩包，并且由旧版解析器写入的列表会被丢弃，所以一个发布版本会在第一次被打开时才发生变化。如果你的某个目录依赖旧的判断方式，可以改用 `regex`/`not_regex` 针对压缩包名称来写，它们仍然匹配发布版本的名称。
+**过滤器现在能看到压缩包内部。** `any_file_inside_regex`、`any_file_inside_contains`、`any_file_inside_size_gte`/`_lte`、它们的 `not_` 形式、`has_episodes` 和 `is_music`，以前都是针对压缩包本身来判断的：比如一个名为 `Show.part01.rar` 的条目，大小就是分卷的大小。现在 zurg 列出压缩包之后，这些过滤器会改为判断压缩包的内容，包括真实的文件名、真实的文件大小，并且刻意*不*使用压缩包自身的大小，因为压缩包本身的大小会远远超过其中的任何文件。以前读作一个超大文件的整季合集，现在能匹配 `has_episodes` 了；`any_file_inside_regex: /\.mkv$/i` 以前匹配不上，现在能匹配了；而 `any_file_inside_not_regex` 以前能通过的，现在会被排除。另外，所有文件都是 `.rar`/`.r00`/`.par2` 的发布资源，现在也能进入过滤器了，以前它们会直接被归入 `__unplayable__`。
 
-**标签过滤器不再误抓从未探测过的发布版本。** `zurg_*` 标签来自 ffprobe。如果一个发布版本根本无法探测，所有等级表都会落到最低档，而该版本仍会被打上 `zurg_sdr`、`zurg_very_low_video_bitrate`、`zurg_very_low_audio_bitrate` 和 `zurg_0to20mins_duration` 这几个标签，等于在描述一个没人测量过的文件。现在不再输出这四个标签。如果你的过滤器用到了其中某个标签，那么对于无法探测的发布版本，含义会变：`has_tag`、`tags_match_all` 和 `tags_match_any` 不再能抓到它们；而值得留意的是另一个方向：`not_has_tag`、`tags_missing_all` 和 `tags_missing_any` **会开始**抓到它们。使用其他等级标签的过滤器不受影响。
+这个变化是逐个发布资源生效的，不是一次性全部生效。它只适用于 zurg 已经列出过的压缩包，而且由旧版解析器写入的列表会被丢弃，所以某个发布资源会在第一次被打开时才发生变化。如果你的某个目录依赖旧的读取方式，可以改用压缩包名称来写过滤条件，也就是用 `regex`/`not_regex`，它们仍然匹配发布资源的名称。
 
-**`added_within_hours` / `added_within_days` / `added_after` / `added_before` 对重复项读取的是更早的时间戳。** 当同一个发布版本出现多次时，现在条目报告的是最早的添加时间，而不再是第一次见到的时间。这样一来，一个旧发布版本的第二份副本就不会再显得像是刚添加的了。因此，一个 `recent` 风格的目录可能会丢掉之前保留的某个发布版本。
+**标签过滤器不再匹配从未探测过的发布资源。** `zurg_*` 标签来自 ffprobe。如果一个发布资源无法被探测，所有层级表都会落到最底层，但它仍然会被打上 `zurg_sdr`、`zurg_very_low_video_bitrate`、`zurg_very_low_audio_bitrate` 和 `zurg_0to20mins_duration` 这些标签，这等于在描述一个没有人测量过的文件。现在不再输出这四个标签了。如果过滤器指定了其中任何一个，对于无法探测的发布资源，它的含义就变了：`has_tag`、`tags_match_all` 和 `tags_match_any` 不再能匹配到它们；而值得留意的是另一个方向，`not_has_tag`、`tags_missing_all` 和 `tags_missing_any` **开始**匹配到它们。指定其他层级标签的过滤器不受影响。
 
-**挂载点现在会把目录列表缓存 12 小时。** 以前 `check_for_changes_every_secs` 会设置 rclone 的 `--dir-cache-time`，所以默认情况下列表每 15 秒就过期一次。现在列表会保留 12 小时，并且每当库发生变化时，zurg 会明确地让受影响的条目失效，这样媒体服务器的扫描就能保持缓存命中。如果要恢复原来的行为，可以直接覆盖它：`rclone_extra_args` 的优先级高于任何内置参数：
+**`added_within_hours` / `added_within_days` / `added_after` / `added_before` 对重复项读取的是更早的时间戳。** 当同一个发布资源出现了不止一次时，条目现在会报告最早的添加时间，而不再是第一次看到的时间。这样一来，一个旧发布资源的第二份副本就不会再显得像是刚刚添加的了。因此，一个 `recent` 风格的目录可能会丢掉它之前保留的某个发布资源。
+
+**挂载点现在会把目录列表缓存 12 小时。** 以前 `check_for_changes_every_secs` 会设置 rclone 的 `--dir-cache-time`，所以默认情况下列表每 15 秒就过期一次。现在它们会保留 12 小时，并且每当库发生变化时，zurg 会明确地让受影响的条目失效，这样媒体服务器的扫描能保持缓存命中。如果想恢复原来的行为，可以直接覆盖它：`rclone_extra_args` 的优先级高于任何内置参数：
 
 ```yaml
 rclone_extra_args: ["--dir-cache-time", "15s"]
 ```
 
-**每个账户都会有一个 `__<account>__` 目录。** 它由 `providers` 配置块创建，而不是由 `directories` 创建，包含该账户持有的全部内容，忽略你的目录过滤器，并且把读取固定到该账户上。`directories` 无法关掉它。当配置了多个账户时，它会出现在挂载点根目录下。在 nightly 2026.10.24.0551 之前的版本中，单个账户的文件夹也会列在那里；从这个 nightly 开始，它不再出现在挂载点的根目录列表中，因为 `__all__` 包含的是同一个库。直接的 HTTP 和 WebDAV 路径（例如 `/http/__realdebrid__/`）仍然可以访问。通过挂载点访问时，它也不能再解析了；如果有任何媒体库或脚本使用了 `__<name>__`，请改为指向 `__all__`。
+**每个账户都会有一个 `__<account>__` 目录。** 它是根据 `providers` 配置块创建的，而不是根据 `directories` 创建的，包含该账户持有的全部内容，忽略你的目录过滤器，并且把读取固定到这个账户上。`directories` 无法隐藏它。如果配置了多个账户，它会列在挂载点的根目录下。在 nightly 2026.10.24.0551 之前的版本，即使只有一个账户，也会把它的文件夹列在根目录下；从这个 nightly 版本开始，它不再出现在挂载点的根目录列表中，因为 `__all__` 包含的是同一个库。直接的 HTTP 和 WebDAV 路径，例如 `/http/__realdebrid__/`，仍然可以访问。但通过挂载点访问时，它也不再能解析。任何使用 `__<name>__` 的媒体库或脚本，都应改为指向 `__all__`。
 
-**两个同名的发布版本现在是两个条目。** 以前它们会被合并成一个，一个发布版本的文件会悄悄被并入另一个的内容中。不保留原始名称的那个会加上其 info hash 的六个字符作为后缀，例如 `Movie.2024 {a1b2c3}`。`regex`、`not_regex`、`contains` 和 `not_contains` 匹配的就是这个带后缀的字符串，所以使用了锚定的模式会匹配不到它。另外，因重复基础文件名而被区分开的条目，会在升级时一次性重命名：从账户生成的文件 ID 改为基于路径派生的标签。
+**以前同名的两个发布资源会被合并成一个条目，现在它们是两个独立的条目。** 以前，两者会悄悄合并，一个发布资源的文件会被并入另一个的条目中。现在，不保留原始名称的那一个会加上其 info hash 的六个字符作为后缀，例如 `Movie.2024 {a1b2c3}`。`regex`、`not_regex`、`contains` 和 `not_contains` 匹配的就是这个带后缀的字符串，所以使用了锚定的模式可能会匹配不到它。另外，因重复基本文件名而区分出来的条目，在升级时会被重命名一次：文件 ID 从账户生成的形式改为由路径派生的标签。
 
-**`.strm` 文件的格式变了。** 启用 `serve_strm_files` 后，挂载点提供的每个 `.strm` 文件，其内容和报告的大小都会改变：URL 现在指向的是库中的条目，而不再是某个账户的链接，因此它能自动切换故障源，并且在修复之后依然有效。媒体服务器会看到每个 `.strm` 都发生了变化。启用 `save_strm_files` 后，已经写好的文件会在 zurg 首次启动时以相同的文件名原地重写，媒体服务器会在下一次扫描时获取新的 URL。新格式使用存放在 `data/strm_secret` 的密钥进行签名；如果无法写入该文件，zurg 会记录一条警告并照常启动，但在下次重启后这些链接将无法解析，这一点值得重视，别忽略。
+**`.strm` 文件的结构变了。** 启用 `serve_strm_files` 后，挂载点提供的每个 `.strm` 的内容和报告的大小都会变化。现在 URL 指向的是库中的条目，而不再是某个账户的链接，所以它能自动故障转移，并且在修复后依然有效。媒体服务器会看到每一个 `.strm` 都发生了变化。启用 `save_strm_files` 后，zurg 第一次启动时，已经写入的文件会以相同的文件名被原地重写，媒体服务器在下一次扫描时就会获取新的 URL。新格式使用保存在 `data/strm_secret` 的密钥签名。如果无法写入这个文件，zurg 会记录一条警告并继续启动，但链接会在下次重启后失效，所以这一点值得重视，不要忽略。
 
-**`load_dumped_torrents` 不会加载升级前的 `dump/`。** 缓存的种子现在会带上它们来自哪个账户的标记，没有这个标记的会被跳过。主缓存会在下一次刷新时从账户重新导入；而 `dump/` 背后没有账户，所以它会是空的，并在日志中给出警告。如果你需要这些数据，请从正在运行的实例上重新导出。
+**`load_dumped_torrents` 无法加载升级前的 `dump/` 目录。** 缓存的种子现在会带上它们所属账户的标记，没有这个标记的会被跳过。主缓存会在下一次刷新时从账户重新导入；而 `dump/` 背后没有账户，所以加载后会是空的，并在日志中输出一条警告。如果你需要这些数据，请从正在运行的实例中重新导出。
 
-**当 `restrict_repair_to_cached` 和 `only_full_torrent_repair` 都为 false 时，修复的路径不同了。** 两个配置项设为 `true` 时的行为没有变化。两者都关闭时（即默认情况），原来的逐文件和批量策略被替换为一次重新添加，并指明损坏的文件。意图相同，但发给账户的请求不同了。
+**当 `restrict_repair_to_cached` 和 `only_full_torrent_repair` 都为 false 时，修复会走另一条路径。** 这两个键设为 `true` 时的行为没有变化。关闭它们时，也就是默认情况，原来的逐文件策略和批量策略被替换为一次重新添加，并指明损坏的文件。目的相同，但发送给账户的请求不同。
 
-**其他小变化。** `ignore_renames` 现在也决定磁盘上 `.zurgtorrent` 文件的名称（加载时会自动迁移）。`retries_until_failed` 现在限制 Real-Debrid 公平使用策略的重试次数，以前是无限重试。`auto_analyze_new_torrents: false` 和缺少 `ffprobe_binary` 不再会阻止缓存清理，以前清理会和分析一起被跳过。如果某个大小过滤器排除了压缩包的第一个分卷，现在会整个隐藏该压缩包，而不再回退到后面的分卷。未认证的静态资源范围从 `/static/css/*` 扩大到了 `/static/*`；但没有任何原本受保护的路由因此变成公开的。
+**其他较小的变化。** `ignore_renames` 现在也会决定磁盘上 `.zurgtorrent` 文件的名称，加载时会自动完成迁移。`retries_until_failed` 现在会限制 Real-Debrid 公平使用策略的重试次数，以前这种重试是无限的。`auto_analyze_new_torrents: false` 和缺少 `ffprobe_binary` 不再会阻止缓存清理，以前缓存清理会和分析一起被跳过。如果大小过滤器排除了压缩包的第一个分卷，现在会直接隐藏整个压缩包，而不再回退到后面的分卷。未经认证的静态资源范围从 `/static/css/*` 扩大到 `/static/*`，但没有任何以前受保护的路由因此变成公开的。
 
 ## Windows 配置 {#windows-configuration}
+
+在 Windows 上运行 zurg 时，路径的写法需要有所不同：
 
 ```yaml
 # Mount path - use drive letter with escaped backslash or forward slash
@@ -112,11 +114,11 @@ ffprobe_binary: "Q://zurg//bin//ffprobe.exe"
 rclone_binary: "Q://zurg//bin//rclone.exe"
 ```
 
-**Windows 下的关键要点：**
+**Windows 的要点：**
 - 所有路径都要用引号括起来
-- 对于 `mount_path`：使用盘符，例如 `P:\`（在 YAML 中写成 `P:\\`）或 `P:/`
-- 对于二进制文件路径：正斜杠 `/` 可用，还能避免转义问题
-- 可执行文件记得带上 `.exe` 扩展名
+- 对于 `mount_path`：使用盘符，比如 `P:\`（在 YAML 中写作 `P:\\`），或者使用 `P:/`
+- 对于可执行文件路径：正斜杠 `/` 也可以用，还能避免转义问题
+- 可执行文件要确保包含 `.exe` 扩展名
 
 ## 1. 基础设置（先做这一步） {#1-essentials-setup-first}
 
@@ -140,22 +142,20 @@ base_url: "http://192.168.0.123:9999"
 
 ### 账户 {#accounts}
 
-第一段:
-
-每个 `providers` 中的条目都是一个账户。可以同时运行任意数量的账户,比如 Real-Debrid、TorBox、AllDebrid、Premiumize、Debrid-Link 和 Offcloud 一起用,或者同一服务下有多个账户。
+每个 `providers` 条目对应一个账户。可以同时运行任意数量的账户，比如 Real-Debrid、TorBox、AllDebrid、Premiumize、Debrid-Link 和 Offcloud 一起用，或者同一个服务开多个账户。
 
 | 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `type` | 字符串 | *(必填)* | 该账户使用哪个后端:`realdebrid`、`torbox`、`alldebrid`、`premiumize`、`debridlink`、`offcloud`、`nzb` 或 `torbox_nzb`([TorBox 托管的 Usenet](../providers/torbox-nzb.md))。 |
-| `name` | 字符串 | `type` 的值 | 用来区分同类型的不同账户。它是 `provider` 过滤器、[按账户目录](#per-account-directories)、缓存路径和仪表盘使用的名称。各条目的名称必须唯一,而且 `e` 为 STRM 链接路由保留。 |
-| `token` | 字符串 | *(必填)* | 账户的 API token 或 key。Real-Debrid 的 token 从 http://real-debrid.com/?id=20475782 获取,TorBox 的从 https://torbox.app/settings 获取,AllDebrid 的从 https://alldebrid.com/apikeys?uid=1kk5i 获取。`nzb` 不使用它,而是通过 `nntp` 进行认证。首次运行时,也可以通过 `TOKEN` 或 `RD_TOKEN` 环境变量提供 Real-Debrid 的 token,以自动创建配置。 |
-| `download_tokens` | 列表 | `[]` | **Real-Debrid 和 AllDebrid:** 同一服务的备用 API token,在当前 token 的带宽额度用完时使用。它们使用该条目的目录(包括[本地目录](#local-debrid-catalogs)),但不会导入额外账户的种子库。**TorBox:** 可以设置,但轮换时不会重新映射账户专属的种子/文件 ID;不同账户请使用单独的 provider 条目。`nzb` 不使用此项。Premiumize、Debrid-Link 和 Offcloud 需要单独的账户条目,因为它们保存的文件 ID 只属于列出它们的那个账户。 |
-| `strm_link_token` | 字符串 | `""` | 一个单独的 API token,用来解析到达 `/strm/` 端点的读取请求,这样播放器打开 `.strm` 文件时就不会占用实时挂载所用的 token。未设置时回退到 `token`。**Real-Debrid 和 AllDebrid**——这两个后端会轮换凭据,所以只有它们才需要为 `.strm` 流量单独指定一个 key。在 `torbox` 和 `nzb` 条目上可以设置,但不会使用。Premiumize、Debrid-Link 和 Offcloud 在这里只接受账户自己的 `token`。 |
-| `disabled` | 布尔 | `false` | 让账户保留在配置中但不加载。如果所有条目都被禁用,加载会失败。 |
-| `watchlist` | 布尔 | `false` | 将该账户标记为新种子添加时优先尝试的账户。这包括下载客户端端点以及 acquisition 的 Torznab 索引器。最多只能有一个条目设置它,并且 `nzb` 和 `torbox_nzb` 条目不能设置。如果都没设置,则使用第一个能添加种子的账户。acquisition 的 NZB 会交给 Usenet 后端,绝不会交给这个账户。参见[观察列表](#watchlist)。 |
-| `add_torrents` | 布尔 | `true` | 该账户是否会接收新种子,包括下载客户端端点交给它的种子,以及 acquisition 从 Torznab 索引器获取的种子。如果是归档账户,或者配额已经被占用的账户,请设为 `false`:它仍会继续提供和读取其库内容,但不会再有新内容加入。**`providers:` 列表的顺序就是接收新添加的账户的尝试顺序**,所以这个键和该顺序要一起看;标记为 `watchlist: true` 的账户无论位于哪里都会最先尝试。不能与同一条目上的 `watchlist: true` 同时使用。在 `nzb` 条目上它会被忽略,并在启动时给出警告,因为新闻服务器永远不会收到种子。参见 [`qbittorrent`](#qbittorrent-the-torrent-download-client-sonarr-and-radarr-see)。 |
-| `warm_connections` | 整数 | `1` | 该账户对它**已经使用过的每个主机**保持多少个已拨号并完成握手的连接,这样读取时就不必再临时建立连接。上限为 4。`-1` 表示不保留任何连接。在 `nzb` 条目上会被忽略,其下限按账户设置,位于 [`nntp.warm_connections`](../guides/usenet.md)。参见[预热连接](#warm-connections)。 |
-| `nntp` | 块 | *(`nzb` 必填)* | 新闻服务器凭据。`nzb` 类型必填,其他类型会忽略它。 |
+| `type` | string | *(必填)* | 该账户使用的后端：`realdebrid`、`torbox`、`alldebrid`、`premiumize`、`debridlink`、`offcloud`、`nzb` 或 `torbox_nzb`（[TorBox 托管的 Usenet](../providers/torbox-nzb.md)）。 |
+| `name` | string | `type` 的值 | 用来区分同类型的不同账户。它会被 `provider` 过滤器、[按账户目录](#per-account-directories)、缓存路径和仪表板使用。各条目的名称必须唯一，并且 `e` 为 STRM 链接路由保留。 |
+| `token` | string | *(必填)* | 账户的 API token 或 key。Real-Debrid 的 token 从 http://real-debrid.com/?id=20475782 获取，TorBox 的从 https://torbox.app/settings 获取，AllDebrid 的从 https://alldebrid.com/apikeys?uid=1kk5i 获取。`nzb` 不使用此项，它通过 `nntp` 进行认证。首次运行时，如果设置了 `TOKEN` 或 `RD_TOKEN` 环境变量，也可以用其中的 Real-Debrid token 自动创建配置。 |
+| `download_tokens` | list | `[]` | **Real-Debrid 和 AllDebrid：** 同一服务的备用 API token，当当前 token 的带宽配额用尽时使用。它们使用本条目的目录（包括[本地目录](#local-debrid-catalogs)），而不会导入额外账户的种子库。**TorBox：** 可以填写，但轮换时不会重新映射账户专属的种子/文件 ID；如果要用不同账户，请为每个账户单独添加 provider 条目。`nzb` 不使用此项。Premiumize、Debrid-Link 和 Offcloud 需要单独的账户条目，因为它们保存的文件 ID 属于列出该文件的账户。 |
+| `strm_link_token` | string | `""` | 一个单独的 API token，用于处理发往 `/strm/` 端点的读取请求，这样播放器打开 `.strm` 文件时，不会消耗实时挂载正在使用的 token。未设置时使用 `token`。**Real-Debrid 和 AllDebrid**：这两个后端会轮换凭证，因此只有在它们上面，把 `.strm` 流量固定到专用 key 才有意义。在 `torbox` 和 `nzb` 条目上可以填写，但不会使用。Premiumize、Debrid-Link 和 Offcloud 在这里只接受账户自己的 `token`。 |
+| `disabled` | bool | `false` | 让账户保留在配置中但不加载。如果所有条目都被禁用，加载会失败。 |
+| `watchlist` | bool | `false` | 标记为新种子添加时优先尝试的账户。这包括下载客户端端点，以及 acquisition 的 Torznab 索引器。最多只能有一个条目设置此项，且不能是 `nzb` 或 `torbox_nzb` 条目。如果没有设置，则使用第一个能够添加种子的账户。acquisition 的 NZB 会发送到 Usenet 后端，而不会发送到这个账户。参见 [关注列表](#watchlist)。 |
+| `add_torrents` | bool | `true` | 该账户是否接收新种子：包括交给下载客户端端点的种子，以及 acquisition 从 Torznab 索引器获取的种子。如果是归档账户，或者配额已被占用的账户，请设为 `false`。这样它仍然会提供服务并读取其库，但不会再有新内容加入。**`providers:` 列表的顺序就是接收添加的账户的尝试顺序**，所以这个选项和该顺序要一起看；标记为 `watchlist: true` 的账户无论位于哪里都会优先尝试。不能与同一条目上的 `watchlist: true` 同时使用。在 `nzb` 条目上，此项会被忽略并在启动时给出警告，因为新闻服务器永远不会接收种子。参见 [`qbittorrent`](#qbittorrent-the-torrent-download-client-sonarr-and-radarr-see)。 |
+| `warm_connections` | int | `1` | 对于该账户正在使用的**每个主机**，保持多少个已拨号并完成握手的连接，这样读取时就不必再建立连接。上限为 4。`-1` 表示不保留任何连接。对 `nzb` 条目无效，因为它的下限是按账户设置的，位于 [`nntp.warm_connections`](../guides/usenet.md)。参见[预热连接](#warm-connections)。 |
+| `nntp` | block | *(`nzb` 必填)* | 新闻服务器凭证。类型为 `nzb` 时必填，其他类型会忽略此项。 |
 
 ```yaml
 providers:
@@ -174,7 +174,7 @@ providers:
     disabled: true
 ```
 
-TorBox 的 `download_tokens` 设置不提供 RD 和 AD 锁定链接所支持的跨账户播放回退。它的解析器会更换 API key,同时保留现有源中的种子/文件 ID。使用单独的 TorBox provider 条目,可以让每个账户的 ID 和目录保持独立。对于本地库,请把可移植的 manifest 放到每个条目自己的源目录中。
+TorBox 的 `download_tokens` 设置不提供 RD 和 AD 锁定链接所允许的跨账户播放回退。它的解析器会更换 API key，但保留现有来源中的种子/文件 ID。单独的 TorBox provider 条目可以让每个账户的 ID 和目录保持独立。对于本地库，请把可移植的清单放在每个条目自己的源目录中。
 
 #### TorBox 做种 {#torbox-seeding}
 
@@ -286,7 +286,7 @@ providers:
 
 `mmap` 重新加载的时间中，有三分之二花在对刚映射的索引做校验和上，而映射本身只需 0.08 ms。这笔开销是值得的：没有它，arena 中哪怕一个错误字节，都会被当作一个没人发布过的 message id 去服务，新闻服务器会回复它为失效文章，而上层的每一层都会把这当成发布本身受损。
 
-再看一个真实的库：2,636 个 NZB，2750 万个分段，同一个二进制文件在同一批语料上运行三次，扫描后保持空闲：
+再看一个真实的库：2,636 个 NZB，2760 万个分段，同一个二进制文件在同一批语料上运行三次，扫描后保持空闲：
 
 | | 常驻内存集 | 活动堆内存 | 空闲 CPU | 冷打开，p50 | 磁盘上的索引 |
 |---|---|---|---|---|---|
@@ -870,17 +870,15 @@ on_library_update: |
 
 #### 自动压力检测 {#automatic-pressure-detection}
 
-`auto` 每 30 秒采样一次。在已测得的预算中，如果两次读数至少间隔 30 秒，且都达到或超过 **90%**，就开始驱逐。每次清理最多驱逐 **128 个空闲表**，分批进行。驱逐会一直持续到使用率降到 **80%** 或以下，然后至少暂停一分钟，之后才会考虑新的一轮。短暂的峰值不会触发驱逐。配置的空闲时间窗口始终生效。
+`auto` 每 30 秒采样一次。至少相隔 30 秒的两次读数，若都达到已测得预算的 **90%** 或以上，就开始驱逐，每次扫描最多驱逐 **128 个空闲表**，分批进行。驱逐会持续到用量降到 **80%** 或以下，然后至少暂停一分钟，再考虑新的一轮。短暂的峰值不会触发驱逐。配置的空闲窗口始终生效。
 
-决策以可用的最严格读数为准：
+决定以最紧张的那个读数为准：
 
-- **Host memory:** 宿主机内存：总量减去可用量，包括操作系统估算的可回收缓存。文件系统缓存被占满本身并不代表内存不足。
+- **主机内存：** 总内存减去可用内存，其中包含操作系统对可回收缓存的估计。文件系统缓存被占满本身并不代表内存不足。
+- **Linux 容器和服务限制：** cgroup v2 的 `memory.max` 和 `memory.high`，或 v1 的 `memory.limit_in_bytes`，并加上每个可见祖先 cgroup 自身的用量。冷文件缓存会被扣除。容器限制会在运行时重新读取；私有 cgroup 命名空间可能会隐藏可见根节点以上的限制。
+- **显式的运行时预算：** 一个正数的 `memory_limit_mb`（单位 MiB），会与 Go 管理的内存进行比较。若设置了 `GOMEMLIMIT`，则以它为准；`GOMEMLIMIT=off` 会关闭这一特定信号。主机和容器的内存压力仍然适用。由 Usenet 缓存推导出的 Go 自动上限会被忽略，因为它会随存活堆增长而升高，并不能衡量可用内存。
 
-- **Linux containers and service limits:** Linux 容器和服务限制：cgroup v2 的 `memory.max` 和 `memory.high`，或 v1 的 `memory.limit_in_bytes`，并加上每个可见祖先 cgroup 自身的使用量。冷文件缓存会被扣除。容器限制会在运行时重新读取；私有 cgroup 命名空间可能会隐藏可见根节点之上的限制。
-
-- **An explicit runtime budget:** 明确的运行时预算：正数的 `memory_limit_mb`（单位 MiB）与 Go 管理的内存进行比较。如果设置了 `GOMEMLIMIT`，则它优先；`GOMEMLIMIT=off` 会禁用这一特定信号。宿主机和容器的内存压力仍然生效。由 Usenet 缓存推算出的自动 Go 上限会被忽略，因为它会随活动堆增长而上升，并不能反映可用内存。
-
-启用 `auto` 不需要额外的预算：
+不需要额外的预算即可启用 `auto`：
 
 ```yaml
 library_detail: auto
@@ -889,9 +887,7 @@ library_detail_idle_secs: 300
 # memory_limit_mb: 1024
 ```
 
-如果没有可用的测量值，自动驱逐会暂停。
-
-这是一种逐步的内存优化，**不是硬性的内存上限**：正在使用的文件、未保存的更改、恢复快照以及其他缓存可能占据大部分内存，而突发的内存分配也可能快过清理程序。`memory_limit_mb` 仍然只是一个软性的回收器限制；如果把它设得低于实际的活动数据量，可能会导致过于频繁的垃圾回收。
+如果没有可用的测量值，自动驱逐会暂停。这是一种渐进式的内存优化，**不是硬性内存上限**：活动文件、未保存的更改、恢复快照和其他缓存都可能占用大量内存，而突发的内存分配速度可能超过清理器的速度。`memory_limit_mb` 仍然只是一个软性的垃圾回收限制；如果把它设得低于实际存活数据量，可能会导致过度的垃圾回收。
 
 #### 数据完整性与成本 {#data-integrity-and-cost}
 
@@ -927,13 +923,13 @@ port: 9999
 
 ### 预热连接 {#warm-connections}
 
-打开一个到 debrid 服务的连接成本很高，而用它传输数据几乎没有成本。根据 2026-08-29 从一台实际主机上的测量，新建一个到 Real-Debrid 下载主机的连接，在真正请求文件中的任何一个字节之前，要先花一次 TCP 往返，再加上 68–85 毫秒的 TLS 握手。而 zurg 的 HTTP 传输层在读取真正需要数据之前什么都不会打开，并且在空闲 90 秒后会主动丢弃未使用的连接。除了非常繁忙的库，在一段安静时间之后的那次读取，都要在观众自己的路径上付出这笔代价。
+打开一个到 debrid 服务的连接代价很高，而使用一个已建立的连接几乎不花什么。2026-08-29 在一台在线主机上测得，新建一个到 Real-Debrid 下载主机的连接，要先花一次 TCP 往返，然后还要 68–85 毫秒的 TLS 握手，之后才会请求文件的任何一个字节。zurg 的 HTTP 传输层在读取真正需要之前什么都不会打开，而且一个未使用的连接在 90 秒后会被丢弃。在不太繁忙的库里，安静一段时间后的第一次读取，就会把这部分开销算在观众自己的等待时间上。
 
-预热下限会把这笔代价移出观众的路径：每个账户会保持指定数量的连接，提前拨号并完成握手，这样读取请求到达时，传输层手边就已经有一个可用的连接。
+预热下限可以把这部分开销移出观众的等待路径：每个账户都会保留指定数量的连接，提前拨号并完成握手，这样读取到来时，传输层手里就已经有一个可用的连接。
 
 | 选项 | 类型 | 默认值 | 说明 |
-|--------|------|---------|-------------|
-| `warm_connections` | int | *(未设置)* | 所有未自行设置该项的账户的预热下限。未设置时，每个后端使用其默认值：debrid 账户每个主机 1 个，news 账户每个账户 2 个。`-1` 会在所有地方关闭预热。账户自己的 `warm_connections` 始终优先，包括优先于全局的 `-1`。 |
+|------|------|--------|------|
+| `warm_connections` | int | *(未设置)* | 对未自行设置该值的每个账户生效的下限。未设置时，每个后端保持其默认值：debrid 账户每个主机 1 个，news 账户每个账户 2 个。`-1` 表示在所有地方关闭预热。账户自己的 `warm_connections` 始终优先，包括优先于全局的 `-1`。 |
 
 ```yaml
 warm_connections: 2        # every account keeps 2, unless it says otherwise
@@ -947,25 +943,23 @@ providers:
     warm_connections: -1   # and this one keeps none
 ```
 
-**预热的收益取决于主机，对 debrid 服务来说，比听起来要小。** 一个没有发送任何数据的连接，是这些服务最先回收的，而且回收得很快。根据 2026-08-29 从实际主机上的计时，保持一个静默连接打开，等待对方把它断开：
+**这能带来多大收益取决于主机，对 debrid 服务来说比听起来要少。** 没有发送任何数据的连接，是这些服务最先回收的，而且回收得很快。2026-08-29 在一台在线主机上计时，保持一个静默连接打开，等待对方把它断开：
 
-| 主机 | 静默连接 | 处理完一次请求之后 |
+| 主机 | 静默连接 | 发送请求后 |
 |---|---|---|
-| Real-Debrid 下载主机 | 30 秒后关闭 | 立即关闭 |
+| 一个 Real-Debrid 下载主机 | 30 秒后关闭 | 立即关闭 |
 | `api.alldebrid.com` | 15 秒后关闭 | 4 分钟后仍保持打开 |
 | `api.torbox.app` | 15 秒后关闭 | 4 分钟后仍保持打开 |
 | `api.real-debrid.com` | 4 秒后关闭 | 5 秒后关闭 |
 
-所以预热下限只对下载主机比较值得，对其他地方作用不大。Real-Debrid 的 API 根本无法预热：任何下限都赶不上 4 秒就挂断的机制，除非制造流量来保持连接存活，而 zurg 不会这么做。
+所以，预热下限只对下载主机比较值得保留，对其他主机收益不大。Real-Debrid 的 API 根本无法预热：除非人为制造流量来保持连接存活（zurg 不会这样做），否则没有任何下限能撑过 4 秒的断开。不过与其假设，**下限会自行测量**：它会在 15 秒时回收自己的连接，并检查每个连接在被回收时是否仍然可用。如果某个主机总是在读取能用上连接之前就把它们关掉，下限就会放弃该主机，它的读取会照常新建连接。这一切都无需额外配置，而且在安静的库里下限没被读取，也不会被误判为该主机的问题。
 
-与其凭假设，**预热下限会自己测量**：它每 15 秒淘汰自己的连接，并在淘汰时检查每个连接是否仍然存活。如果某个主机总是在读取能使用连接之前就把它们关掉，预热就会放弃该主机，它的读取会像以前一样拨号。无需为此做任何配置，而且冷清库中没有被读取的下限也不会被误判。
+在调高该值之前，还有两点值得了解：
 
-在提高该值之前，还有两点值得了解：
+- **debrid 账户的下限按主机计算，news 账户的下限按账户计算。** 一个 debrid 账户会访问多个主机，包括一个 API 主机名，以及每个链接对应的下载主机；而具体会用到哪些主机，要等链接生成之后才知道，因此被保持预热的主机，是该账户实际用过的那些。同时最多保留 16 个，超过 10 分钟未使用的会被回收。news 账户只对应配置中指定的一个主机，并且只要套餐允许就一直保持会话，因此它的下限是最能稳定见效的那一个。参见 [Usenet](../guides/usenet.md)。
+- **预热连接是真实的连接，会计入服务商所限制的每主机连接上限**，即 Real-Debrid 和 AllDebrid 为 32，TorBox 为 20。因此 debrid 下限被限制为 4：这个数量基本不会占用上限，而数量太大则会把上限耗在不承载任何数据的 socket 上。
 
-- **debrid 账户的下限按主机计算，news 账户的下限按账户计算。** debrid 账户会通过多个主机访问，包括一个 API 主机名，以及每个链接对应的下载主机。具体是哪些主机，要等链接生成之后才能知道，所以被预热的主机是账户实际用过的那些。同时最多保留 16 个，超过 10 分钟未使用的会被淘汰。news 账户只有一个主机，在配置中指定，并在套餐允许的时间内一直保持会话，这也是它的下限能够稳定发挥作用的原因。参见 [Usenet](../guides/usenet.md)。
-- **预热连接是真实的连接，会计入服务商限制的每主机上限**：Real-Debrid 和 AllDebrid 为 32，TorBox 为 20。这也是 debrid 下限上限为 4 的原因：这个大小基本不会占用上限，而更大的下限会把这些名额浪费在没有传输任何数据的套接字上。
-
-当设置了 `proxy` 时，预热下限会被禁用。HTTP 或 SOCKS 代理会让 zurg 连接代理而不是目标主机，代理另一端没有什么值得保持打开的东西。
+当设置了 `proxy` 时，预热下限会被禁用。因为 HTTP 或 SOCKS 代理会让 zurg 连接代理而不是目标主机，而代理另一端并没有值得保持打开的东西。
 
 ### 身份验证与代理 {#authentication--proxy}
 

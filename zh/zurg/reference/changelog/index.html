@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -427,8 +427,7 @@
 <p>老旧的 Usenet 帖子常常会丢失 .nfo 文件，但所有视频和压缩包分卷都还在。zurg 却把这种情况当成整个资源都坏了。每遇到这样的 .nfo，它就会启动一次修复，重启后又会再来一遍。真正需要的修复因此要排在几百个无用的修复后面等待。有些原本能正常播放的资源被标记为无法修复，唯一的办法就是删掉 .nfo。</p>
 <p>现在，视频旁边缺失的 .nfo 或其他小文件会被当作空白处理，不会再要求修复，也不会再把资源标记为无法修复。视频旁边的 .nfo 不见了，损坏的视频就能重新修复。之前因此被标记为无法修复的资源，会在大约一天内被重新检查，并自动恢复正常。</p>
 <h2 id="usenet-files-no-longer-play-silence-where-a-server-sent-another-uploads-article">Usenet 文件不再在服务器返回其他上传内容的文章处播放静音</h2>
-<p>有些新闻服务器在响应你文件中某一篇文章的请求时，会返回另一个上传、但编号相同的文章。zurg 只有在另一个上传的文章数少于你的文件时才会发现这个问题。对于 RAR 分卷和短剧集这类较短的文件，它会取到错误的文章，并在那一段播放静音。日志把这种情况称为 <code translate="no" v-pre>an internal mapping failure in zurg</code>，并写道偏移量 <code translate="no" v-pre>falls between two articles that are both present and neither covers</code>。</p>
-<p>现在 zurg 还会检查每篇文章声明的文件大小。它会拒绝来自其他文件的文章，并向你的其他新闻账号索要正确的那一篇。旧版本已经保存到文章缓存中的文章也会被拒绝。如果只有一个账号，那一段仍会播放为静音。现在日志会说明是服务器发送了另一个文件的文章，而不是把问题归咎于 zurg。</p>
+<p>有些新闻服务器在响应文件中某篇文章的请求时，会返回另一个上传内容中编号相同的文章。zurg 只有在另一个上传内容的文章数量少于你的文件时才会发现这个问题。对于 RAR 分卷和较短的剧集等小文件，zurg 会取错文章，在那一段播放出静音。日志原本会显示 <code translate="no" v-pre>an internal mapping failure in zurg</code>，并提示偏移量 <code translate="no" v-pre>falls between two articles that are both present and neither covers</code>。现在 zurg 还会检查每篇文章声明的文件大小。如果文章来自另一个文件，zurg 会拒绝它，并向你的其他新闻账户请求正确的文章。旧版本已经保存到文章缓存中的文章也会被拒绝。如果只有一个账户，这一段仍然会播放出静音。现在日志会明确说明是服务器发来了其他文件的文章，而不是把问题归咎于 zurg。</p>
 <h2 id="usenet-connections-come-back-at-full-speed-after-another-app-stops-using-the-account">另一个应用停止使用账号后，Usenet 连接会恢复全速</h2>
 <p>如果你的新闻服务商曾因为连接数过多而拒绝 zurg（例如其他程序或之前的 zurg 仍占用着部分连接），zurg 会在运行期间每秒增加一个连接，即使连接数已经恢复正常，它仍会继续增加。每次安静一段时间后，下载请求又会从两个预热连接重新开始爆发式增长，因此连接数较多的账户需要一分多钟才能恢复全速，导入任务也会排在后面等待。调试日志中会出现 &quot;waited 5s for a connection (queued for the account&#x27;s allowance)&quot;。现在，服务商再次接受连接，并且一分钟内没有再次拒绝之后，zurg 会立即打开所需的全部连接。</p>
 <h2 id="the-debug-log-says-when-a-fetch-waits-for-a-connection-with-several-news-servers-configured">配置了多个新闻服务器时，调试日志会说明某次获取何时在等待连接</h2>
@@ -447,8 +446,7 @@
 <h2 id="acquisition-can-skip-releases-by-words-in-their-names">抓取时可以按资源名称中的关键词跳过资源</h2>
 <p>在 <code translate="no" v-pre>acquisition:</code> 块里设置 <code translate="no" v-pre>exclude_words</code>，zurg 就永远不会选中名字里含有这些词的资源。<code translate="no" v-pre>exclude_words: [DV, HDR10+]</code> 可以让电视无法播放的杜比视界（Dolby Vision）和 HDR10+ 资源不被选中，同时仍然会选择普通 HDR 的 4K 资源。它对 Plex 观看列表、Seerr、Radarr 和 Sonarr 都有效，对 Usenet 和种子资源也都有效。只匹配完整单词。<code translate="no" v-pre>DV</code> 不会匹配 <code translate="no" v-pre>DVDRip</code>，也不会匹配一部叫 Adventures 的电影。<code translate="no" v-pre>DV</code>、<code translate="no" v-pre>DoVi</code> 和 <code translate="no" v-pre>Dolby Vision</code> 表示的是同一个意思，<code translate="no" v-pre>HDR10+</code> 和 <code translate="no" v-pre>HDR10Plus</code> 也是如此。Radarr 和 Sonarr 永远不会被询问被排除的资源。</p>
 <h2 id="radarr-and-sonarr-can-take-the-profiles-best-quality-first">Radarr 和 Sonarr 可以优先选择配置文件中的最佳画质</h2>
-<p>zurg 通常会先抓允许的版本里检查起来最快的那个。电影一般是 1080p WEB-DL。之后的升级流程再逐步朝你的配置文件中的 cutoff 靠近。剧集会优先抓整季包，然后才是零散的单集。所以即使有 2160p 的单集，一个 1080p 整季包也可能先把整季填上。</p>
-<p>在 <code translate="no" v-pre>acquisition:</code> 下设置 <code translate="no" v-pre>best_first: true</code>，首次抓取就会改为按你的 Radarr 或 Sonarr 质量配置文件来走。它会先选允许的最高分辨率。达到或超过 cutoff 的版本就算够好了。如果某个版本发现已经不可用，zurg 会沿着配置文件往下找。第一个文件可能要等更久才能到，因为最好的版本通常是体积很大的多分卷发布。这个选项默认是关闭的。</p>
+<p>zurg 通常会优先选择允许的、最快能检查完的发布版本。对电影来说，这通常是 1080p WEB-DL。之后的升级流程会逐步朝着你配置文件的截止质量（cutoff）靠拢。剧集会先选整季合集，然后才是零散的单集。所以即使有 2160p 的单集可用，1080p 的合集也可能被用来填满整季。在 <code translate="no" v-pre>acquisition:</code> 下设置 <code translate="no" v-pre>best_first: true</code>，首次下载就会改为遵循你的 Radarr 或 Sonarr 质量配置文件。它会先选择配置允许的最高分辨率。达到或高于截止质量的版本，都算作足够好。如果某个发布版本已经失效，zurg 会沿着配置文件往下依次尝试。首个文件可能需要更长时间才能到达，因为最好的发布版本通常是体积很大的多分卷帖子。该选项默认关闭。</p>
 <h2 id="torrent-results-no-longer-crowd-out-nzbs-where-no-account-takes-torrents">在没有任何账号接受种子的情况下，种子结果不再挤掉 NZB</h2>
 <p>在一个只有 NZB 提供方、没有支持种子的 debrid 账号的实例上，获取流程仍然会搜索你的 Torznab 索引器。它找到的每个种子都会消耗掉每次尝试中，单集或整季合集可用的三个发布版本之一。使用 <code translate="no" v-pre>prefer: torrents</code>，或者 4K 种子排在 1080p NZB 之前时，NZB 从未被尝试，结果这一集就失败了。现在在这种情况下会跳过 Torznab 索引器，并在日志中写一行说明。实例无处安放的发布版本也不再计入一次尝试。电影也不再向 Radarr 询问此类种子。</p>
 <h2 id="acquisition-no-longer-counts-an-nzb-as-done-where-nothing-can-play-it">在无法播放的情况下，抓取不再将 NZB 计为完成</h2>
@@ -486,8 +484,7 @@
 <h2 id="plex-picks-up-a-movie-or-episode-as-soon-as-radarr-or-sonarr-imports-it-into-__magic__">Radarr 或 Sonarr 一把电影或剧集导入 <code translate="no" v-pre>__magic__</code> 后，Plex 立即识别</h2>
 <p>Radarr 或 Sonarr 把文件移动到 <code translate="no" v-pre>__magic__</code> 下的某个文件夹后，zurg 会让 Plex 扫描这个文件。Plex 只扫描文件夹，所以它回复&quot;一切正常&quot;，什么也没添加，电影就一直缺失，直到 Plex 下一次计划扫描。现在 zurg 会让 Plex 扫描文件落入的那个文件夹。升级替换文件时也一样，旧版本会被移出，手动扫描接口、MCP <code translate="no" v-pre>zurg_plex_scan_releases</code> 工具、重命名或删除文件后的扫描，以及交给 <code translate="no" v-pre>on_library_update</code> 的路径，也都改成了这样。</p>
 <h2 id="the-manage-page-lists-duplicate-releases-and-which-one-radarr-or-sonarr-uses">管理页面会列出重复的资源，以及 Radarr 或 Sonarr 正在使用哪一个</h2>
-<p>升级后，被替换的版本会留在你的库里。而且从不同索引器抓取时，同一部电影或同一季可能会有多个副本。管理页面上新增的 Duplicates 视图会把保存同一部电影或同一批剧集的版本归为一组，并显示 Radarr 或 Sonarr 正在使用哪一个。zurg 是根据文件在 <code translate="no" v-pre>__magic__</code> 中的位置来判断的，而不是看版本名称。</p>
-<p>对于整季，它会列出每一集被多个版本保存的情况，以及 Sonarr 的文件位于哪个版本中。因此，Sonarr 只从中取了几集的整包，仍会显示为正在使用。其他所有版本都会标记为 &quot;No reference found&quot; 或 &quot;Unknown&quot;，并附上原因。选中你想删除的版本后，zurg 会在删除前重新读取 Radarr 和 Sonarr，并排除此后已投入使用的任何内容。系统从不会自动删除任何东西。</p>
+<p>升级后，被替换的版本会留在你的库里；另外，从不同索引器抓取的内容也可能让同一部电影或同一季有多个副本。管理页面上新的“Duplicates”视图会把包含相同电影或相同剧集的版本归到一组，并显示 Radarr 或 Sonarr 正在使用哪一个。zurg 是根据文件在 <code translate="no" v-pre>__magic__</code> 中的位置来判断的，而不是看版本名称。对于一整季，它会列出被多个版本同时包含的每一集，以及 Sonarr 的文件位于哪个版本中，因此 Sonarr 只从中取了几集的整季包仍会显示为正在使用。其他所有版本都会标为“No reference found”或“Unknown”，并附上原因。选中你想删除的版本后，zurg 在删除前会重新读取 Radarr 和 Sonarr 的状态，并跳过之后才被使用的内容。系统从不会自动删除任何东西。</p>
 <h2 id="torboxs-busy-download-slots-are-counted-the-way-torbox-counts-them">TorBox 繁忙的下载位按 TorBox 自己的计数方式统计</h2>
 <p>在为 TorBox 添加种子进行修复或首次播放之前，zurg 会先检查账户是否还有空闲的下载名额。以前它统计的是所有未完全下载的种子。这样会漏掉正在做种的种子（TorBox 会把它们计入你的套餐，最长可达 30 天），同时又会把内容已过期的种子也算进去，而这些种子其实不占用任何名额。资料库里只要有几个过期种子，修复就可能像所有名额都被占满一样一直等待。
 现在 zurg 只统计 TorBox 标记为活动状态的种子，不多不少。</p>
@@ -495,8 +492,7 @@
 <p>新设置 <code translate="no" v-pre>tb_seed_torrents</code> 决定 zurg 添加到 TorBox 的种子是否做种。除非你手动修改，否则它保持为 <code translate="no" v-pre>never</code>，所以不改它的人不会有任何变化。如果私有种子站需要你的分享率，就把它设为 <code translate="no" v-pre>always</code>；如果想让 TorBox 账户上的做种设置来决定，就设为 <code translate="no" v-pre>auto</code>。你可以在仪表盘的 Health &amp; Repairs 部分修改它，修改后在下一次添加时生效。</p>
 <p>一个正在做种的种子会占用你 TorBox 套餐的一个活动名额，只要它还在做种，Pro 套餐最长可达 30 天。如果做种的种子把所有名额都占满了，该账户上新的抓取和修复就得等有名额空出来才能进行。</p>
 <h2 id="rar-sets-whose-volumes-are-named-out-of-order-now-play">分卷命名顺序错乱的 RAR 集合现在可以播放</h2>
-<p>一个发布的 RAR 分卷，如果每个分卷都用了不同的名字（比如随机名字，或者 <code translate="no" v-pre>Movie 2026 part1.rar</code> 这样的名字），以前会被显示成一个分卷一个压缩包。第一个分卷能列出电影，但播放到第一个分卷就停了，其他分卷什么都不显示。现在 zurg 会从分卷内部读取它属于哪一部分，然后把整套分卷重新拼好。以前需要手动把分卷重命名为 <code translate="no" v-pre>part001.rar</code> 及之后的格式才能解决的问题，现在不用再这么做了。</p>
-<p>只有当这些分卷的编号能组成一套完整的分卷时，zurg 才会这样处理。如果缺了某一个分卷，或者有两个分卷占用了同一个位置，zurg 就保持该发布原样不动，并在日志里说明原因。压缩包的分卷如果是乱序发布的，现在也能正常播放了。</p>
+<p>以前，如果一个发布的 RAR 分卷每卷的文件名都不一样（比如每卷一个随机名字，或者叫 <code translate="no" v-pre>Movie 2026 part1.rar</code>），就会被当成一个个单独的压缩包显示出来。第一卷会列出影片，但播放到第一卷就停了，其他分卷则什么都不显示。现在 zurg 会从分卷内部读取它属于哪个位置，并把整套分卷重新拼好。以前需要手动把分卷改名为 <code translate="no" v-pre>part001.rar</code> 及之后的格式才能解决的问题，现在不用再这么做了。只有当分卷的编号能拼成一套完整的分卷时才会这样处理。如果缺了某一卷，或者有两卷占用了同一个位置，这个发布就保持原样不动，日志里会写明原因。经过压缩的压缩包，即使分卷发布时顺序是乱的，现在也能正常播放了。</p>
 <h2 id="a-plex-scan-that-is-still-analysing-is-no-longer-reported-as-stuck">仍在分析中的 Plex 扫描不再被误报为卡住</h2>
 <p>Plex 在分析扫描发现的文件时，扫描进度和当前文件夹会保持不变，在大型或远程库上这可能要花很长时间。以前，控制面板会把这种情况当成扫描卡住，并建议你在扫描途中重启 Plex。现在 zurg 会监听 Plex 自己的更新信息流，并统计 Plex 报告仍在处理的项目数，因此只有真正停止的扫描才会被标记出来。</p>
 <h2 id="cached-only-torrent-uploads-preserve-the-refusing-add-on-rate-paced-providers">仅限缓存的种子上传在有速率限制的提供商上保留拒绝添加的行为</h2>
@@ -568,17 +564,12 @@
 <h2 id="a-usenet-release-repaired-with-par2-stays-repaired-while-it-is-read">使用 PAR2 修复的 Usenet 发布在读取期间保持修复状态</h2>
 <p>当某些文章从新闻服务器上消失时，zurg 会用该资源的 PAR2 文件重建它们，并提供重建后的数据。zurg 中负责在播放器前面预先读取数据的部分并不知道这些重建好的分片，于是它又向服务器请求那些缺失的文章。服务器上仍然没有，zurg 就再次把资源报告为损坏，尽管它提供的每个字节都是正确的。在导入过程中修复好的资源，可能过了一会儿就被判定为失败，下载客户端也会丢弃一份好的副本，转而去抓取另一份。现在 zurg 不会再向服务器请求任何它已经重建过的内容。</p>
 <h2 id="radarr-can-hand-its-wanted-movies-to-zurg">Radarr 可以把想要的电影交给 zurg</h2>
-<p>zurg 现在可以从 Radarr 获取列表了。在 <code translate="no" v-pre>acquisition.sources</code> 下添加一个 <code translate="no" v-pre>radarr</code> 源，填入 Radarr 的 URL 和 API key，zurg 就会处理 Radarr 缺失的或需要升级的电影。它会搜索你的索引器，检查新闻服务器上是否还有这个版本，然后把视频放进 <code translate="no" v-pre>__magic__</code> 里对应电影的文件夹，并请 Radarr 重新扫描这部电影。使用这个功能不需要 Radarr 配置索引器或下载客户端。</p>
-<p>zurg 取用的每个版本，都先经过 Radarr 自己的解析器检查，所以一定是正确的电影，并且符合该电影的质量配置：质量要在允许范围内，自定义格式分数要达到最低要求，文件大小要在限制之内，升级也只会朝着 cutoff 进行。zurg 会挑出第一个符合要求、且检查起来最快的版本，WEB 版本优先。配置里更偏好的质量则留给后面的升级流程处理。</p>
-<p>只有在准备检查某个版本时，zurg 才会去问 Radarr 这个版本的信息，而且一次只问一个。如果版本标题里带有配置中没有对应质量的分辨率，它就根本不会去问。这样即使 Radarr 比较繁忙，大多数电影也只需要问一到三次，而不是为每个搜索结果都问一次。</p>
-<p>如果 Radarr 看到的 zurg 挂载路径和 zurg 不同，请把 <code translate="no" v-pre>library_path</code> 设为 Radarr 看到 <code translate="no" v-pre>__magic__</code> 的位置。</p>
-<p>仪表盘上新增了一个 Acquisition 页面，会显示 zurg 正在处理的每一部电影、它当前正在做什么，以及每个版本被放到了哪里。</p>
-<p>Radarr 这一侧的设置步骤，请参阅 <code translate="no" v-pre>docs/acquisition.md</code>。</p>
+<p>zurg 现在可以从 Radarr 获取列表了。在 <code translate="no" v-pre>acquisition.sources</code> 下添加一个 <code translate="no" v-pre>radarr</code> 源，填入 Radarr 的 URL 和 API 密钥，zurg 就会处理 Radarr 缺少的或想要升级的电影。它会搜索你的索引器，检查新闻服务器是否仍然有这个版本，然后把视频放进 <code translate="no" v-pre>__magic__</code> 里该电影的文件夹，并让 Radarr 重新扫描这部电影。这个功能不需要 Radarr 配置索引器或下载客户端。zurg 选取的每个版本都会先经过 Radarr 自己的解析器，所以一定是正确的电影，并且符合该电影的质量配置文件：质量要在允许范围内，自定义格式分数要达到最低要求，文件大小要在限制内，升级也只会升到截止质量为止。zurg 会挑选第一个允许的版本，优先选检查最快的，网络版本优先。配置文件里的首选质量则留给后面的升级处理。只有在即将检查某个版本时，zurg 才会逐个向 Radarr 询问，而且遇到标题中写明了配置文件里没有对应质量的分辨率时，它从不询问。因此对大多数电影，即使 Radarr 很忙，它也只需回答一到三次问题，而不是每个搜索结果都问一次。如果 Radarr 看到 zurg 的挂载路径不同，就把 <code translate="no" v-pre>library_path</code> 设置为 Radarr 中 <code translate="no" v-pre>__magic__</code> 所在的位置。仪表盘上新增了一个 Acquisition 页面，显示 zurg 正在处理的每个标题、它现在正在做什么，以及每个版本被放在了哪里。<code translate="no" v-pre>docs/acquisition.md</code> 介绍了 Radarr 这一侧的设置方法。</p>
 <h2 id="acquisition-picks-the-usenet-release-that-is-quickest-to-confirm">获取过程会选择最快确认的 Usenet 发布</h2>
 <p>当 zurg 获取电影时，它会先查看只包含一个视频文件的发布，这类发布在新闻服务器上通常更完整，确认只需读取两次文章。它会在保存任何内容之前先读取每个候选发布的 NZB，保存找到的第一个单视频发布。只有在没有单视频发布可选时，才会退而使用多卷压缩包集，并且按从小到大的顺序处理，同时最多只处理六个。标题是分卷发布中某一部分的结果会被跳过。在 IMDb Top 100 的测试中，这种选择方式让 zurg 需要获取的 NZB 数量从 517 个降到了 156 个。现在，搜索和 NZB 下载共用每个索引器的同时进行请求数上限，遇到表示忙碌的索引器时会等待。没有质量配置文件的电影请求，仍会优先获取它所要求的分辨率。剧集获取的逻辑没有变化。</p>
 <h2 id="acquisition-checks-a-release-once-zurg-knows-its-sizes">zurg 知道文件大小后，获取过程会检查该发布</h2>
-<p>zurg 以前会在新版本出现在库里的那一刻就去新闻服务器检查它，同时还在读取同一个版本以获取文件大小。两者都向同一批连接请求相同的文章，因此列表较长时两边都会非常慢。在一个包含 99 部电影的列表里，最后一部要过将近九分钟才会到达 Radarr。现在 zurg 会在某个版本的文件大小已知之后再检查它，与它通过 SABnzbd 端点为 Sonarr 和 Radarr 所做的方式一致；每次最多检查六个版本；并且当大小检查已经下载过的第一篇文章仍然可用时，会直接复用它。一批保存的版本现在只会触发一次库刷新，而不是每个版本各触发一次。</p>
-<p>检查某个版本现在会排在其他版本的大小检查之前，但永远不会排在播放之前。拥有超过十二个连接的账户，现在一次可以同时获取最多十六个版本的大小，而不是八个。</p>
+<p>zurg 以前会在新版本出现在库里的那一刻就去新闻服务器上检查它，而此时它还在读取同一个版本以获取文件大小。两者都向相同的服务器请求相同的文章，走相同的连接，所以列表一长，两边都会变慢。一份包含 99 部电影的列表，最后一部要等将近九分钟才能到达 Radarr。现在 zurg 会在一个版本的文件大小确定之后再去检查它，和它对 Sonarr 和 Radarr 通过 SABnzbd 端点所做的处理方式一样。同一时间最多检查六个版本，并且如果大小检查已经下载过的第一篇文章仍然保留着，就直接复用它。一批保存的版本现在只会触发一次库刷新，而不是每个版本各刷新一次。
+检查某个版本现在会排在其他版本的大小检查之前，但永远不会排在播放之前。拥有十二个以上连接的账户，现在可以同时获取最多十六个版本的大小，而不是之前的八个。</p>
 <h2 id="a-grabbed-usenet-release-with-a-few-missing-pieces-is-repaired-before-it-is-failed">已抓取但缺少少量分段的 Usenet 发布会先修复再标记为失败</h2>
 <p>在 Radarr 或 Sonarr 被告知下载已完成之前，zurg 会先检查该版本的分卷是否仍然保存在新闻服务器上。以前只要这项检查发现有缺失，zurg 会立刻把下载标记为失败，哪怕该版本自带的 PAR2 文件本来可以修复缺失的部分。随后 Radarr 会放弃这个版本，转而去找另一个，而那个往往质量更差。现在 zurg 会先尝试重建缺失的分卷，只有在重建无效时才会报告下载失败。在一周的实际抓取中，因此失败的大多数版本其实都带有能够挽救它们的 PAR2 文件。</p>
 <h2 id="damaged-usenet-releases-wait-their-turn-for-a-repair-instead-of-being-failed">损坏的 Usenet 发布会排队等待修复，而不是直接标记为失败</h2>
@@ -594,7 +585,7 @@
 <h2 id="files-from-wrapped-usenet-posts-keep-their-real-names">包装在外层 Usenet 帖子中的文件保留其真实名称</h2>
 <p>有些发帖工具会把每个文件名包在主题行里，例如 <code translate="no" v-pre>[PRiVATE]-[EnCrYpTnZb]-[Show - 48.mkv]-[3/4]</code>，并且通常的引号文件名留空。zurg 之前会把这层包装保留在名称里，于是剧集被列为 <code translate="no" v-pre>[PRiVATE]-[EnCrYpTnZb]-[Show - 48.mkv</code>，Sonarr 和媒体服务器都无法匹配。现在 zurg 会把文件名从包装中取出来。资源库中已有的发布内容会重新读取一次，以获取更正后的名称。</p>
 <h2 id="downloads-already-reported-failed-no-longer-take-repair-slots-from-new-ones">已报告失败的下载不再占用新下载的修复名额</h2>
-<p>Zurg 一旦告诉 Radarr 或 Sonarr 某个下载失败了，客户端就会丢弃它并去找其他来源。以前 zurg 每次重启都还是会去修复这类下载，这些没用的修复可能会占满它的两个修复名额，导致还能挽救的新下载一直排队等待。现在 zurg 在报告某个下载失败之后，就不会再修复它了。</p>
+<p>zurg 一旦告诉 Radarr 或 Sonarr 某个下载失败了，客户端就会丢弃它并去找其他来源。以前 zurg 每次重启都还是会去修复这类下载，这些没用的修复可能会占满它的两个修复名额，导致还能挽救的新下载一直排队等待。现在 zurg 在报告某个下载失败之后，就不会再修复它了。</p>
 <h2 id="damage-reports-name-every-file">损坏报告会列出每个文件的名称</h2>
 <p>当 Usenet 发布缺少部分分段时,zurg 的失败消息会按文件名列出受损的文件。但如果帖子本身没有提到某个文件的名字,它就会显示成空白:&quot;across 4 file(s): , , , &quot;。现在这类文件会按它在发布中的位置列出,例如 &quot;file 12 of 73&quot;,这样消息就能说明哪些文件受到了影响。</p>
 <h2 id="stremio-skips-a-release-whose-video-starts-with-nothing">Stremio 会跳过开头没有画面的版本</h2>
@@ -621,7 +612,6 @@
 <p>这还可能让你丢失文件。当区分两个文件的唯一依据位于最后一个带重音符号的字符之后时，两个文件会输出成同一个名字，而文件名就是路径。一个法语发布含十个修复卷，十个卷都被简化成同名，结果只发布了四个文件，而帖子里有十三个。修复数据因此无法被找到。</p>
 <p>zurg 现在会把纯 ASCII 以上的每个字符都当作文件名的一部分，这本来就是它应有的样子：分卷计数、<code translate="no" v-pre>yEnc</code> 标记、方括号以及发布者写的文件扩展名都是纯 ASCII，因此其他字符都属于标题。使用纯 ASCII 命名的发布不受影响，输出结果与之前完全一致。</p>
 <p>库中已有的发布会保留它们当时被记录的文件名，因为 zurg 不会重新处理已经记录过的文件列表。重新添加受影响的发布即可获得更正后的文件名。</p>
-<p>（此前的译文因代码片段不一致被驳回（<code translate="no" v-pre>was served as</code>）。请保持结构完全一致。）</p>
 <h2 id="a-name-written-in-japanese-korean-chinese-thai-or-arabic-is-left-alone">日文、韩文、中文、泰文或阿拉伯文的名称保持不变</h2>
 <p>zurg 会在压缩包内重命名文件，前提是文件名看不出它装的是什么内容。这样一来，以哈希值命名的发布内容，就会改用发布者本来的名字。以前判断时要比较大小写字母，但很多文字系统根本没有大小写之分。像 <code translate="no" v-pre>오징어 게임 S01E01</code> 这样的文件，大小写字母数都是零，于是被当作普通名字判断失败，最后连 S01E01 一起被当成哈希重命名了。汉字、假名、谚文、泰文、希伯来文和阿拉伯文都受到了影响。</p>
 <p>现在，没有大小写的字母会直接结束这个判断，而不再算作判断失败。这些文字写成的名字会保持发布时的样子，哈希值仍然像以前一样重命名。</p>
@@ -677,10 +667,11 @@ Mairimashita! Iruma-kun (2026) [22].mp4  -&gt;   Iruma-kun (2026) [22].mp4</code
 <p><code translate="no" v-pre>zurg doctor</code> 只检查了仪表板的端口是否有响应，然后就停下了，这对 <code translate="no" v-pre>/mcp</code> 的状态一无所知。配置里开启了某个端点，但服务器随后拒绝提供服务（比如 <code translate="no" v-pre>username</code> 为空时就会这样），从外面看一切正常，而原因只在启动日志里的一行中说明，别处都没有。</p>
 <p>设置了 <code translate="no" v-pre>mcp.enabled</code> 后，<code translate="no" v-pre>doctor</code> 现在会按协议与 <code translate="no" v-pre>/mcp</code> 通信，并报告返回的结果：正在响应、拒绝已配置的凭据，或者已启用但未提供服务。端点没有开启的实例不会被检查，也不会输出相关的行。</p>
 <h2 id="opening-the-mcp-endpoint-in-a-browser-now-tells-you-what-it-is">在浏览器中打开 MCP 端点时，现在会告诉你它是什么</h2>
-<p>在浏览器中打开 <code translate="no" v-pre>/mcp</code> 时，页面会显示 &quot;Bad Request: GET requires an Mcp-Session-Id header&quot;。这个回复本身没错，只是回答了一个没人问的问题。</p>
-<p>现在，端点在浏览器中打开时会自我介绍：它使用的协议、客户端应该连接的地址、stdio 桥接的配置片段、当前的构建版本，以及目前提供的每个工具。工具按 toolset 分组，并标注哪些工具只会描述它将执行的操作，并等待你确认后才执行。</p>
-<p>这份列表来自工具注册的实际结果，而不是另外手动维护的一份副本。因此，被 <code translate="no" v-pre>read_only</code>、你的 toolsets 或生命周期开关排除的工具，不会被列为可以调用的工具。如果端点是在没有身份验证的情况下提供服务，页面也会明确说明。</p>
-<p>任何客户端都不受影响。页面只会在收到不带 session、并且明确要求 HTML 的 GET 请求时返回，这种请求来自浏览器，而不会来自 MCP 客户端。客户端自己发出的 GET 仍然会像以前一样打开事件流。</p>
+<p>在浏览器中打开 <code translate="no" v-pre>/mcp</code> 时，它返回 &quot;Bad Request: GET requires an
+Mcp-Session-Id header&quot;。这个答复本身没错，但没人问这个问题。
+现在，浏览器打开该端点时，它会自我说明：支持的协议、客户端应指向的地址、stdio 桥接的代码片段、当前构建版本，以及它目前提供的每个工具。工具按工具集分组，并标明哪些工具只描述它会做什么、等待确认后才执行。</p>
+<p>这份列表来自注册过程的实际结果，而不是另外手动维护的一份副本，所以被 <code translate="no" v-pre>read_only</code>、你的工具集或生命周期开关排除的工具，不会被列为你可以调用的工具。如果端点在未启用身份验证的情况下提供服务，页面也会明确说明。</p>
+<p>没有任何客户端会受影响。页面仅在 GET 请求要求 HTML 且不携带会话时才提供，这种请求来自浏览器，而不会来自 MCP 客户端。客户端自己的 GET 仍会像以前一样打开事件流。</p>
 <h2 id="usenet-playback-fills-the-connection-allowance-sooner">Usenet 播放会更快地用满连接配额</h2>
 <p>Usenet 读取现在会先把播放头所在的文章放进账户调度器，然后再安排所请求范围的其余部分。当一个大范围被分到多个流水线连接上时，连续的文章会轮流分配到各个连接，而不是第一个连接拿前四篇、第二个连接拿接下来的四篇，依此类推。这样，最先需要的文章就能在第一轮连接中返回，而不用排在后面的字节后面等待。</p>
 <p>小文章的压缩包帖子会获得一个至少覆盖 64 MiB 的预读窗口；带有数 MB 大文章的新式帖子则保持原有的窗口。文章数量增加并不会增加内存占用：推测性加载的正文限制为两个读取器和 <code translate="no" v-pre>cache_size_mb</code> 的一半（默认为 256 MiB），而文章缓存仍保持原有的硬性上限。播放所需大小的请求从 64 MiB 而不是 128 MiB 开始，因此 90 MiB 的播放器缓冲不再落入寻址/探测路径；小幅跳转仍然会走这条路径。</p>
@@ -740,14 +731,9 @@ API 里有，但文档里完全没写，而 zurg 之前也没用它：仅限缓�
 <p>它清楚哪些事情不能悄悄去做。任何会删除或移除东西的操作，都会先说明它打算做什么，只有在你确认这份具体计划之后才会执行。<code translate="no" v-pre>read_only: true</code> 会隐藏所有会做出更改的工具。能让 zurg 或挂载点停止运行的工具，则放在各自独立的开关后面。任何结果都不会包含令牌、密码或解析后的链接。</p>
 <p>参见 <a href="../mcp/">MCP 服务器</a>。</p>
 <h2 id="zurg-says-when-your-build-is-out-of-date">zurg 会提示你的构建版本已过期</h2>
-<p>直到现在,zurg 从来不会告诉你当前构建有多旧。这就是为什么 8 月修好的一个缺陷,在 9 月的 bug 报告里出现时,修复其实已经过去三周了,而讨论串里也没人有理由去怀疑这一点。现在 zurg 每天会向公共仓库询问最新发布版本。如果你的构建早于它,就会输出一行信息,写明该版本名称、发布日期以及你的构建日期。</p>
-<p>其余时间它都很安静:你已是最新版本时不输出任何内容,GitHub 无法访问时也不输出任何内容。至于不知道自己构建于何时的构建(也就是 Docker 镜像),它不会去猜。</p>
-<p>使用 nightly 版本的赞助者,版本始终领先于最近的公开发布版,因此完全不会看到这条提示。</p>
-<p>结果会缓存一天,因此重启不会额外发出请求;如果请求被拒绝,要到第二天才会重试。整个功能可以通过 <code translate="no" v-pre>disable_update_check: true</code> 关闭。</p>
+<p>zurg 之前从来不显示构建版本的时间，所以 8 月修好的一个缺陷，到了 9 月的 bug 报告里，修复版本其实已经发布三周了，但线程里没人有理由怀疑这一点。现在 zurg 每天会向公开仓库查询最新的发布版本。如果你当前的构建早于它，就输出一行，写明发布版本名称、发布日期和你的版本。其余时间它很安静：你是最新版本时不输出任何内容，无法连接 GitHub 时也不输出任何内容。对于不知道自己构建时间的版本（即 Docker 镜像），它也不会去猜。赞助者使用的每日构建版本总是领先于最近一次公开发布，所以他们永远看不到这条提示。查询结果会缓存一天，因此重启不会额外发出请求；被拒绝的请求要到第二天才会重试。如果想完全关闭这个功能，设置 <code translate="no" v-pre>disable_update_check: true</code> 即可。</p>
 <h2 id="a-dead-link-inside-an-archived-release-stops-being-declared-healthy-every-sweep">已归档资源中的失效链接不会再在每次扫描中被判定为健康</h2>
-<p>当一个发布资源只以单个压缩包的形式提供，而修复无法再缩小重新添加的范围时，zurg 会检查这个压缩包本身是否还能正常读取。如果能读，它就会解除该资源上的损坏标记，而不是判定它失效。结果所有标记都被解除了，包括那些账户通过各自独立链接直接提供的文件上的标记。一个已验证的压缩包链接只能证明压缩包能读，对这些文件什么也证明不了。于是，账户已经停止提供链接的文件，因为一次无关的读取成功，又被改回健康状态。下一次扫描对它执行 unrestrict，发现它又失效了，资源再次被判定为失效。而那次判定之后的这一轮处理，最后又把它恢复了。</p>
-<p>在一个有 64 个文件、其中 9 个链接已被账户停止提供的发布资源上，这个循环一周内跑了 111 次，其中有两次发生在同一个 40 秒内，每轮处理会添加两个 magnet。</p>
-<p>现在，豁免只针对压缩包实际提供的文件，也就是那些没有自己链接的文件。账户直接提供链接的文件，保留它自己链接所得出的判定，并进入修复流程。只有修复流程能为它重新生成一个可用的链接。</p>
+<p>当某个版本以单个压缩包的形式提供，而修复已经无法再缩小重新添加的范围时，zurg 会先检查压缩包本身是否还能读取。如果能读取，它就不会判定该版本失效，而是解除该版本上的损坏标记。问题在于，它把所有标记都解除了，包括那些账户用各自独立链接直接访问的文件上的标记。一个已验证可用的压缩包链接只能证明压缩包能读取，对这些文件却什么也证明不了。因此，某个账户已停止提供链接的文件，仅凭一次无关的读取就被恢复为健康状态；下一次扫描取消了它的限制，又发现它已失效，于是该版本再次被判定失效，而判定它失效的那一轮最终又把它恢复了。在一个包含 64 个文件、其中 9 个链接已被账户停止提供的版本上，这种情况一周内发生了 111 次，其中有两次发生在同一个 40 秒内，每轮会添加两个 magnet。现在，解除标记的范围只限于压缩包实际提供的文件，也就是那些没有自己独立链接的文件。账户直接访问的文件则保留其自身链接所得出的判定，并进入修复流程，因为只有修复流程才能为它生成一个可用的链接。</p>
 <h2 id="downloads-that-only-partly-arrive-no-longer-sit-in-the-queue-for-ever">只部分到达的下载不再永久停留在队列中</h2>
 <p>当一个资源的部分文件无法读取时，zurg 会把它的下载保留在队列里，等待它永远不会获得的精确文件大小。而检查这个问题的步骤，只有在这些大小到达后才会运行。Sonarr 和 Radarr 会把这样的下载显示为 0%，剩余时间为空，只要 zurg 一直在运行，就一直这样显示。它们也从不会把该资源加入黑名单，或去搜索其他资源。</p>
 <p>zurg 现在会在某个资源等待满三十分钟后，向新闻服务器查询它。如果其文章已经不存在，或者根本无法向服务器查询，zurg 就会报告该下载失败。大小仍在路上的资源不受影响，依然会被暂时搁置，直到大小到达。</p>
@@ -761,11 +747,7 @@ API 里有，但文档里完全没写，而 zurg 之前也没用它：仅限缓�
 <h2 id="an-alldebrid-backup-key-no-longer-answers-for-your-library">AllDebrid 的备用密钥不再能访问你的库</h2>
 <p><code translate="no" v-pre>download_tokens</code> 是 AllDebrid 账户上的独立 AllDebrid 账户，它们只为提供下载额度而存在。当账户自己的密钥达到上限并退出轮换后，其他所有调用都会转到备用密钥上：磁力列表、某个资源的文件列表、添加、删除、重启、<code translate="no" v-pre>__downloads__</code> 背后保存的链接，以及变更检测探测。这样一来，库刷新可能会列出备用账户的磁力，并把它们当成你自己的收录；删除请求也可能发到从未持有该磁力的账户上，返回结果却像是它已经被删除了一样。更糟的是，所有密钥都达到上限后，整个目录会完全失效，而这只是对流量的一个限制。现在只有解锁链接时才会轮换密钥。所有与你账户相关的操作，都只会询问你自己的账户。</p>
 <h2 id="a-healthy-release-stops-flapping-in-and-out-of-the-broken-list">健康的资源不再在损坏列表中反复出现和消失</h2>
-<p>一个发布项的账户一直提供同一个失效链接，它可能每小时有一半时间停留在仪表盘的 Broken 列表里，而其中每个文件其实都能正常播放。修复程序会在某个链接连续三个周期都返回 <code translate="no" v-pre>hoster_unavailable</code> 后将其丢弃，以便为该发布项重新分配链接。它还会记住这次丢弃，这样下一次列表刷新就不会再把这个失效链接拿回来。</p>
-<p>但这份记录随后被错误的操作清除了：任何修复成功结束的过程都会清除它，包括那些什么新链接都没生成、只是确认条目现有寻址仍然可用的过程。&quot;提供该内容的压缩包仍可读取&quot;是最极端的情况。它只能证明为该发布项提供服务的那个链接可用，对账户曾经拒绝过的链接却毫无说明。</p>
-<p>结果，放弃记录被忘掉了，下一次刷新又采用了同一个失效链接，修复程序无法再次为其分配链接，于是再次判定该条目失效。这个循环每三十分钟一轮，而且永远无法结束。</p>
-<p>在一个正式使用的库上连续三天的统计显示：某个发布项被重复判定失效 129 次，整个库一周内共 556 次判定失效，每个周期都要花费两到四次磁力添加。</p>
-<p>现在只有真正为发布项重新分配了链接的修复，才会清除放弃记录。手动修复仍会清除所有放弃记录，因此管理员可以手动把链接重新交还给该发布项。</p>
+<p>一个资源的账户如果一直返回一个失效的链接，它可能会在仪表盘的 Broken 列表里每小时停留半小时，而其中每个文件其实都能正常播放。修复会丢弃一个对 <code translate="no" v-pre>hoster_unavailable</code> 连续三轮都返回错误的链接，以便重新为该资源分配地址，同时记下这次丢弃，免得下一次列表把这个失效链接又交回来。但这份记录后来被错误的操作清掉了：只要修复成功结束，不论做了什么，记录都会被清除，包括那些什么都没生成、只是确认已有地址仍然可用的修复。“提供该资源的压缩包仍然可用”是最极端的例子，它只能证明为该资源提供服务的那一个链接是好的，对账户拒绝过的链接却只字未提。于是放弃的记录丢失了，下一次刷新又采用了同一个失效链接，修复无法再次为它分配地址，又把这一条判定为失效，如此在三十分钟一轮的周期里无限循环。在一个真实资料库上测了三天：一个资源被重复判定失效 129 次，整个资料库一周内共 556 次判定失效，每一轮都要花费两到四次添加磁力链接的操作。现在只有真正重新分配了地址的修复才会清除放弃记录，而手动修复仍会清除所有记录，因此操作者可以手动把某个链接重新交还回去。</p>
 <h2 id="a-release-served-as-one-archive-is-no-longer-marked-broken-every-sweep">单个压缩包形式发布的资源不再在每次扫描时被标记为损坏</h2>
 <p>有些资源是以单个压缩包的形式提供的。这个 <code translate="no" v-pre>.rar</code> 带着账户唯一的一个链接，压缩包里的每一集都作为独立文件列出，但没有任何链接。修复扫描仍然会就这些内部文件去询问账户。其实没有可用于查询的东西，因此没有咨询任何账户，也没有做任何检测，但结果依然是&quot;file is broken&quot;。扫描把这个结果写到每个文件上，并以此判定整个资源损坏。接下来的过程浪费了两次磁力添加：账户只被询问了损坏的文件，却返回了它一直持有的同一个单一压缩包链接，然后归档回退机制验证了这个链接，并把刚刚被判定损坏的每个文件都恢复了。在一个真实运行的库中测量到：一个 4.9 GB 压缩包的 44 集，每半小时就经历一次这样的循环。现在，没有任何账户持有链接的文件会被保留不动。压缩包本身的文件判定方式和以前完全一样：当真正提供该资源的链接无法解析时，该文件会被标记为损坏，资源也随之损坏。</p>
 <h2 id="traffic-goes-back-to-your-own-accounts-token-once-its-allowance-resets">流量会在账户的额度重置后回到你自己账户的 token 上</h2>
@@ -859,9 +841,8 @@ NTFS 不区分大小写，因此这两个路径指向同一个目录；此前如
 <p>现在，zurg 会在挂载启动时询问 rclone 当前正在使用哪个缓存目录，然后删除其他的目录。它会记录释放了多少空间。如果 <code translate="no" v-pre>rclone_extra_args</code> 里设置了自己的 <code translate="no" v-pre>--cache-dir</code>，zurg 就会跳过这次清理。如果你想保留旧的缓存目录，可以设置 <code translate="no" v-pre>rclone_cache_reclaim: false</code>。</p>
 <p>另外，当前使用的缓存比大多数人想象的要大。它默认会增长到 256G，并且一直保持在这个大小。媒体服务器的夜间扫描会访问每个文件，所以 72 小时的过期限制几乎不会清除任何内容。规划时请以大小上限为准。关于如何调低它，请参阅<a href="../config/#disk-the-mount-uses">配置参考</a>。</p>
 <h2 id="posters-and-nfo-files-keep-landing-in-__magic__">海报和 .nfo 文件不再落入 <code translate="no" v-pre>__magic__</code></h2>
-<p>通过 zurg 挂载点写入文件的客户端会把新文件放进 <code translate="no" v-pre>data/local</code>。这正是 <code translate="no" v-pre>__magic__</code> 存放 sidecar 的文件夹。zurg 会把这里的每个文件都计入 <code translate="no" v-pre>sidecar_budget_mb</code>。几部由 *arr 通过挂载点写入的视频就可能耗尽整个预算。之后的每个 .nfo 和海报都会被拒绝，就像目录已经满了一样。提高预算也从来没有用。</p>
-<p>大于 <code translate="no" v-pre>sidecar_max_mb</code> 的文件不可能是通过 zurg 的 sidecar 路径进来的。这些文件不再计入预算。zurg 会在启动时把它们列出一次，因为它们仍然占用磁盘空间。</p>
-<p>删除一个已经不存在的 <code translate="no" v-pre>__magic__</code> 路径现在会成功。挂载点可以从两侧删除共享的 sidecar，而不会破坏导入的清理流程。</p>
+<p>一个通过 zurg 挂载点写入的客户端会把新文件放进 <code translate="no" v-pre>data/local</code>。这正是 <code translate="no" v-pre>__magic__</code> 保存 sidecar 的文件夹。zurg 过去会把这里的每个文件都计入 <code translate="no" v-pre>sidecar_budget_mb</code>。*arr 通过挂载点写入的几个视频就可能把整个预算用光。之后的每个 .nfo 和海报都会被拒绝，提示好像目录已经满了。提高预算从来没有用。超过 <code translate="no" v-pre>sidecar_max_mb</code> 的文件不可能是经由 zurg 的 sidecar 路径写入的。这些文件现在不再计入预算。由于它们仍然占用磁盘空间，zurg 会在启动时把它们列出一次。</p>
+<p>删除一个已经不存在的 <code translate="no" v-pre>__magic__</code> 路径现在会直接成功。挂载点可以从共享 sidecar 的两侧都删除它，而不会破坏导入时的清理操作。</p>
 <h2 id="a-stremio-play-tries-the-next-release-when-the-first-has-aged-off">第一个资源过期后，Stremio 播放会尝试下一个资源</h2>
 <p>以前在 Stremio 里点一次播放，只会尝试一个版本。如果这个版本里没有可播放的内容，播放就会失败并返回 404。通常原因是这个帖子已经从新闻服务器上过期了。而流列表里其实可能还有十几个其他版本。</p>
 <p>现在，播放被拒绝时，会从同一个排序列表里再尝试最多两个版本。尝试从你所选行的下一行开始。所以备选版本的分辨率相同且体积更小，或者是低一档的版本。绝不会去选你跳过的更大的版本。如果某个版本仍在获取中，会像以前一样返回 503，再次点击播放就能拿到它。每次尝试都会消耗一次索引器抓取，并且会把该版本保留在库中。这次改动之前生成的播放链接，行为和以前一样。</p>
@@ -919,10 +900,7 @@ NTFS 不区分大小写，因此这两个路径指向同一个目录；此前如
 <p>TorBox 链接的签名令牌过期后，现在会自动换一个新的。同一个文件的多个读取请求会共用这一次查询。连续失败时会暂停播放，但不会把文件标记为损坏。</p>
 <p>当 TorBox、Real-Debrid 或 AllDebrid 的下载服务器要求 zurg 等待时，它现在会等到服务器指定的时长。如果某个服务器持续拒绝请求，zurg 也会停止重试它。这对播放、链接检查和压缩包读取都适用。通过 <code translate="no" v-pre>__downloads__</code> 打开已被撤销的链接时，也会自动获取一个新的。</p>
 <h2 id="zurg-updates-itself">zurg 会自动更新</h2>
-<p><code translate="no" v-pre>zurg update</code> 会用最新的赞助者 nightly 版本替换正在运行的二进制文件。它会先使用 GitHub CLI 的登录信息读取发布信息；如果没有登录，则使用 <code translate="no" v-pre>GITHUB_TOKEN</code> 或 <code translate="no" v-pre>GH_TOKEN</code>。在替换之前，它会检查下载的文件能否正常运行，并确认报告的版本与预期一致。替换时通过重命名（rename）换入新文件，因此即使 zurg 正在运行，更新也不会失败。</p>
-<p>如果当前构建已经是最新 nightly 版本，或者比它更新，就不会做任何改动。</p>
-<p>在容器内运行时，该命令会拒绝执行，并提示你改为拉取新镜像来更新。原因是容器里被替换的二进制文件会在下一次重建（recreate）时丢失。如需强制执行，可以加上 <code translate="no" v-pre>--force</code>。</p>
-<p>安装脚本新增了对应的 <code translate="no" v-pre>update</code> 模式，供那些太旧、不支持该命令的构建版本使用。</p>
+<p><code translate="no" v-pre>zurg update</code> 会用最新的赞助者每夜构建版替换正在运行的二进制文件。它优先使用 GitHub CLI 的登录凭据读取发布信息；没有的话，则使用 <code translate="no" v-pre>GITHUB_TOKEN</code> 或 <code translate="no" v-pre>GH_TOKEN</code>。在替换之前，它会检查下载的文件能否运行，并确认版本号与预期一致。替换时通过重命名完成，因此 zurg 运行期间更新不会失败。如果当前构建已经是最新的每夜版，或者比它还新，则不做任何改动。在容器内运行时，该命令会拒绝执行，并提示你改为拉取镜像，因为在容器里替换的二进制文件会在下次重建时丢失；使用 <code translate="no" v-pre>--force</code> 可以强制执行。对于太旧、不支持该命令的构建，安装脚本新增了对应的 <code translate="no" v-pre>update</code> 模式。</p>
 <p>各平台说明：<a href="../../setup/linux/#updating-zurg">Linux</a>、<a href="../../setup/macos/#update-zurg">macOS</a>、<a href="../../setup/windows/#updating-zurg">Windows</a>、<a href="../../setup/docker/">Docker</a>。</p>
 <h2 id="one-plex-setting-can-be-opted-out-of-the-policy">Plex 的某个设置可以选择不受该策略约束</h2>
 <p><code translate="no" v-pre>plex_settings_ignore</code> 会让 zurg 不去管某些 Plex 设置，不论 <code translate="no" v-pre>plex_settings_policy</code> 怎么设。它是给确实需要改动其中某一项的场景准备的。比如，媒体库的文件会在文件夹之间移动，这种情况下要靠 Plex 清空自己的回收站，才能清掉留下的旧条目。而默认策略会关掉这个设置。如果为了把它开回来而把策略降到 <code translate="no" v-pre>warn</code>，那旁边的文件系统事件防护也会一起失效。被忽略的设置仍然会被读取、仍然会在仪表盘上显示，在 <code translate="no" v-pre>zurg plex-settings</code> 里也会显示为 <code translate="no" v-pre>skip</code>。它只是不会被写入、不会触发警告，也不会出现在回收站横幅里。忽略安全相关的设置风险自负，zurg 会在启动时提醒你一次。如果某个 id 对应不到任何设置，zurg 会报告出来，并且该设置仍保持受保护。这样一个拼错的 id 就不会被误当成了退出保护。</p>
@@ -935,11 +913,8 @@ NTFS 不区分大小写，因此这两个路径指向同一个目录；此前如
 <p>Sonarr 和 Radarr 会向 SABnzbd 索要所有排队中的任务，但历史记录只要最新的六十条。对于真正的下载客户端来说，这种做法通常没问题：任务是陆续完成的，客户端在导入每个任务后就会把它移除。缓存的 NZB 库则不同。一次整季批量搜索可能在客户端下一次轮询前就完成数百个单集任务。以前 zurg 会把这些任务全部从队列中移除，历史记录却只返回六十条。超出这一页的任务在两边的返回结果里都找不到，所以客户端既不会导入它们，也不会把它们标记为失败，它们的发布版本就会一直留在 <code translate="no" v-pre>__magic__</code> 的根目录里。</p>
 <p>现在 zurg 会把超出可见页的已完成任务保留在队列中。客户端导入并移除前六十条后，后面的已完成任务会顺次进入历史记录。因此，作为单集抓取的整季会分批有序地处理，不会和一个固定大小的窗口赛跑。季包仍然算作一个任务。</p>
 <h2 id="a-delete-through-the-mount-always-works-and-dav_allow_delete-is-gone">通过挂载点执行删除操作始终有效，<code translate="no" v-pre>dav_allow_delete</code> 已被移除</h2>
-<p>以前，媒体服务器指向挂载点后删除文件，界面上看不到任何反应：zurg 会用 403 拒绝 WebDAV DELETE，rclone 把它转成 I/O 错误，客户端只报告失败，却不说明原因。Plex 只会返回一个普通的 <code translate="no" v-pre>400 Bad Request</code>，也不写日志，所以那个按钮就是没用，而且没人告诉你为什么。</p>
-<p>允许这么做的开关 <code translate="no" v-pre>dav_allow_delete</code> 已经删除了。现在通过挂载点发起的 DELETE 在任何地方都会被执行，不需要任何配置。配置文件里如果还保留这个键，也不会报错，未知的键会被忽略，只是它不再起任何作用。</p>
-<p>这个开关原本防住的风险依然存在，所以需要说清楚：rclone 没办法表达“覆盖”，它会把重写的文件刷新成先 DELETE 再 PUT。这意味着，只要程序是原地重写文件（比如 <code translate="no" v-pre>.nfo</code> 写入器、trickplay 处理、一次 *arr 重命名，或者一个误触的 <code translate="no" v-pre>touch</code>），它就会把这个版本从 debrid 账号里删掉，而不是替换文件。而且挂载点用的是 rclone 自己的凭据，上游无法把这种情况和真正的删除区分开。</p>
-<p>PUT 那一半仍然会被拒绝，这正是防止整个操作悄悄完成的关键。</p>
-<p>如果有任何程序会写入你的挂载点，请设置 <code translate="no" v-pre>mount_read_only: true</code>。这样写入会在内核层面就失败，根本不会到达 zurg。</p>
+<p>以前，如果从媒体服务器指向挂载点删除文件，几乎看不到任何反应：zurg 会以 403 拒绝 WebDAV DELETE 请求，rclone 把它转成 I/O 错误，客户端只报告失败，却没有给出原因。Plex 只会返回一个普通的 <code translate="no" v-pre>400 Bad Request</code>，也不记录任何日志，所以按钮就是没法用，也没有任何提示说明原因。允许这一操作的开关 <code translate="no" v-pre>dav_allow_delete</code> 已被移除；现在通过挂载点发起的 DELETE 在所有地方都会被执行，无需任何配置。配置文件中如果仍然设置了该键，不会报错，因为未知的键会被忽略，只是它不再起任何作用。</p>
+<p>这个开关原本保护的东西并没有消失，所以有必要明确说明。rclone 无法表达&quot;覆盖&quot;，它会把重写的文件以 DELETE 加 PUT 的方式刷新。这意味着，凡是原地重写文件的程序，比如 <code translate="no" v-pre>.nfo</code> 写入程序、trickplay 处理、*arr 重命名，或者一次误操作的 <code translate="no" v-pre>touch</code>，都会从 debrid 账户中删除该资源，而不是替换文件。挂载点使用的是 rclone 自己的凭据，因此上游无法区分这是故意删除还是意外删除。PUT 那一半仍然会被拒绝，这正是防止整个序列悄无声息地完成的原因。如果有任何程序会写入你的挂载点，请设置 <code translate="no" v-pre>mount_read_only: true</code>，这样写入会在内核层面就失败，根本到不了 zurg。</p>
 <h2 id="the-plex-watchlist-acquires-through-your-newznab-indexers">Plex 观看列表通过你的 Newznab 索引器获取内容</h2>
 <p>监控器现在可以用了，而且使用你自己的索引器。旧版本通过 DMM API key 搜索，而 Plex 把 watchlist 迁移到 discover 主机后，它轮询的端点开始返回 404，于是旧版本悄无声息地停止工作了。现在它会轮询正确的主机。每个新的 watchlist 条目都会在你已经配置好的 Newznab 索引器上搜索：电影会选出最匹配的最佳版本；剧集则按季获取，<strong>优先选择整季合集</strong>而不是零散的单集。如果某一季没有人发布整季合集，就退而获取零散单集，每集选最佳版本。如果选中的版本其 NZB 链接获取失败（比如索引器的突发限流 429），就会改用排名第二的候选版本，而不会让这个条目白白失败。选中的 NZB 会通过与 SABnzbd 端点和 Stremio 插件相同的命名规则放入 Usenet 后端，因此这三个入口能识别彼此的下载任务，而不会重复下载。只有真正获取到内容之后，条目才会从 watchlist 中移除。旧的顺序是先删除、之后再考虑问题，所以任何失败都会悄悄把条目从你的列表里吃掉。</p>
 <p>使用新的 <code translate="no" v-pre>watchlist:</code> 配置块进行设置：<code translate="no" v-pre>enabled</code>、<code translate="no" v-pre>check_every_secs</code>（默认 60）、<code translate="no" v-pre>indexers</code>（留空则借用 <code translate="no" v-pre>stremio.indexers</code>）、<code translate="no" v-pre>max_size_gb</code>（默认 40，适用于电影和单集）、<code translate="no" v-pre>max_season_size_gb</code>（默认 100，适用于整季合集），以及 <code translate="no" v-pre>quality</code>（<code translate="no" v-pre>best</code>、<code translate="no" v-pre>4k</code>、<code translate="no" v-pre>1080p</code>、<code translate="no" v-pre>720p</code>、<code translate="no" v-pre>smallest</code>）。旧的 <code translate="no" v-pre>plex_watchlist_*</code> 配置键保持原有含义。只需要一个 <code translate="no" v-pre>plex_token</code> 就够了。监控器与 Plex 的云服务通信，所以即使实例没有 <code translate="no" v-pre>plex_server_url</code> 也能正常运行。电视剧搜索优先使用 TVDB id，如果找不到结果，会再用 IMDb id 重试一次。索引器是按 TVDB 为剧集建立索引的，而它们的剧集级 IMDb 映射并不完整，所以索引较多的剧集用 imdbid 搜索时，可能会返回零结果。</p>
@@ -958,12 +933,10 @@ NTFS 不区分大小写，因此这两个路径指向同一个目录；此前如
 <p>现在两个账户都能接收文件了。TorBox 的 <code translate="no" v-pre>createtorrent</code> 和 AllDebrid 的 <code translate="no" v-pre>magnet/upload/file</code> 都可以代替 magnet 接收文件，并且返回格式与 magnet 添加时相同，因此添加之后的流程都不需要改动。AllDebrid 仍然会在上传操作本身上报告内容是否已经存在于其服务器中，这也是该账户唯一的缓存结果反馈。我们通过 zurg 自己的添加路径在两个账户上进行了实时验证：一个已缓存的资源上传后，几秒内就读取到状态为 <code translate="no" v-pre>done</code>、进度 100%，并返回了文件列表；而一个没有人持有的资源，读取到的是已命名、已确定大小、但因缺少对等节点而停滞的状态。这是端点可以处理的状态。相比之下，哈希添加的结果是一个永远无法解析、也永远不会完成的 torrent。</p>
 <p>现在有一种拒绝情况也变得可读了。TorBox 返回 4xx 时，调用方收到的是共享 HTTP 客户端的通用错误 &quot;unexpected status code: 400&quot;，因为 TorBox 放置自身错误代码和详情的响应正文被丢弃了，只保留了那个错误。因此 TorBox 不会处理的 <code translate="no" v-pre>.torrent</code>，只会以一个状态码数字报告给 *arr，别无其他信息。现在会先读取响应正文，账户自身给出的拒绝原因也会随拒绝一起返回。</p>
 <p>关于设置索引器的说明，请参阅：<a href="../../guides/sonarr-radarr-torrents/">Sonarr 和 Radarr，torrents</a>。</p>
-<p>（之前的译文被拒绝：代码片段不一致。请保持结构完全一致。）</p>
 <h2 id="compressed-archive-entries-stream-decoded-on-demand">压缩归档条目可以流式播放，按需解码</h2>
-<p>压缩的 RAR 或 deflate zip 条目无法像存储条目那样响应范围读取。它的字节只能通过解码器获得，而解码器必须从条目开头开始运行。因此 zurg 拒绝了它们：只含压缩条目的发布返回 415，与存储条目同属一组的压缩条目则被跳过。这对流媒体来说是诚实的结果，但它掩盖了 Usenet 上大部分较早的资源：那些用压缩方式打包的发布者，他们的内容全都被挡在外面。</p>
-<p>现在，这些条目通过按需向前解码来提供，解码结果放在一个有上限的内存窗口里。不写入磁盘，也不解码任何未被读取请求的部分。顺序播放（播放器生成的访问模式）会一直停在窗口边缘，并随每次读取小幅推进。如果向后拖动进度，超出窗口保留范围，解码就会从条目开头重新开始。整个条目的字节与 unrar 解压出的结果一致：一个真实的压缩 RAR4 卷中的三个 jpg 条目，与同一测试样本经独立解码器完整读取的结果逐一比对，md5 完全相同。</p>
-<p>要遍历分卷压缩包的各个卷，需要 rardecode 的卷链功能，但它会从文件系统中打开 <code translate="no" v-pre>.part02.rar</code>。而 zurg 的卷位于基于范围请求的网络读取器之后，无法这样工作。现在解码器已被 vendor 到 <code translate="no" v-pre>internal/rardecode</code> 下（MIT 许可，上游版本 v1.1.3），只做了一处改动：<code translate="no" v-pre>OpenReaderOver</code> 接收一个打开器（opener），这样每个后续卷都可以按压缩包本身推导出的文件名，从该组中获取。</p>
-<p>列表的结构也相应变化。只含压缩条目的发布现在会展示其有效载荷（设置 <code translate="no" v-pre>stream_compressed_archives: false</code> 可恢复原来的拒绝行为）。混合压缩包则会把其中的压缩同级条目与存储条目一同列出。列表版本升至 15。</p>
+<p>压缩的 RAR 或 deflate zip 条目无法像存储（stored）条目那样响应范围读取。它的字节只能通过解码器获得，而解码必须从条目开头开始运行。因此 zurg 拒绝了这些条目：只包含压缩文件的发布返回 415，与存储条目同在一个归档里的压缩条目则被跳过。对流媒体来说，这样处理是诚实的，但也掩盖了 Usenet 上大部分较老的内容：那些用压缩方式打包的发布者，他们的整个内容都被挡在外面。</p>
+<p>现在，这些条目通过按需从头解码的方式提供，解码结果写入一个有上限的内存窗口。不会写入磁盘，也不会解码任何读取请求之外的内容。播放器产生的顺序播放会停在窗口边缘，每次读取时窗口只向前推进一点。如果向后拖动进度，超出窗口保留范围的部分，解码就会从条目开头重新开始。整个条目的字节与 unrar 解压出来的完全一致：对于一个真实的压缩 RAR4 分卷，其中三个 jpg 条目与独立解码器的结果逐个比对，md5 完全相同。</p>
+<p>遍历分卷集需要用到 rardecode 的分卷链，但它是从文件系统中打开 <code translate="no" v-pre>.part02.rar</code> 的，而 zurg 的分卷是通过范围网络读取器提供的。现在 rardecode 已经内置到 <code translate="no" v-pre>internal/rardecode</code> 下（MIT 许可，上游版本 v1.1.3），只做了一处修改：<code translate="no" v-pre>OpenReaderOver</code> 接受一个 opener，这样每个后续分卷都能根据归档自己推导出的名字，从集合中取出。因此列表的结构也随之改变：只包含压缩文件的发布会展示其内容（设置 <code translate="no" v-pre>stream_compressed_archives: false</code> 可以恢复之前的拒绝行为）；混合归档则会把压缩条目与存储条目一起列出。列表版本升至 15。</p>
 <h2 id="sonarr-and-radarr-can-grab-torrents-and-prowlarr-can-push-them">Sonarr 和 Radarr 可以抓取种子，Prowlarr 也可以推送种子</h2>
 <p>zurg 可以像 qBittorrent 一样回应 *arrs。它们会把磁力链接或 <code translate="no" v-pre>.torrent</code> 交给 zurg，zurg 会把信息哈希添加到一个 debrid 账户中（Real-Debrid、TorBox 或 AllDebrid，取决于你配置的是哪个）。一旦该版本进入库中，这个种子就会显示为已完成，并附带一个位于 <code translate="no" v-pre>__magic__</code> 下的文件夹供导入。这次导入与 SABnzbd 端点对 Usenet 抓取一直以来使用的重命名方式相同：只是 <code translate="no" v-pre>__magic__</code> 表中的一行，不移动任何字节。</p>
 <p>该端点注册在 <code translate="no" v-pre>/api/v2</code> 和 <code translate="no" v-pre>/qbittorrent/api/v2</code> 上，默认关闭，需要主动开启，并由 API 密钥保护，客户端通过 bearer token 发送该密钥。抓取请求会按 <code translate="no" v-pre>providers:</code> 中的顺序提供给每个接受种子的账户。如果一次抓取停止推进，即在 <code translate="no" v-pre>qbittorrent.download_timeout_mins</code> 分钟内（默认 15 分钟）既没有状态变化，也没有进度增长，它会被从该账户移除，并转交下一个账户重试。<code translate="no" v-pre>0</code> 表示只接受账户中已缓存的内容，其余内容在添加时直接拒绝，这是唯一会被 *arrs 采取行动的拒绝情形。账户对下载任务的状态会被映射为客户端能够理解的状态，速率、节点数和剩余时间也会在账户提供时一并显示。</p>
@@ -971,11 +944,11 @@ NTFS 不区分大小写，因此这两个路径指向同一个目录；此前如
 <p>Prowlarr 与同一个端点通信的方式，就是把它当作下载客户端：手动把版本推送到账户。Prowlarr 推送之后不会进行导入，那是 *arrs 的工作。</p>
 <p>完整的操作演示（基于实际运行的安装截取）：<a href="../../guides/sonarr-radarr-torrents/">Sonarr &amp; Radarr，种子</a>。</p>
 <h2 id="__magic__-a-directory-you-can-organise"><code translate="no" v-pre>__magic__</code>，一个可以自行整理的目录</h2>
-<p>每个 zurg 提供的目录都是一个保存的过滤器。一个版本之所以出现在 <code translate="no" v-pre>movies</code> 里，是因为它符合 movies 过滤器；同时它又出现在 <code translate="no" v-pre>__all__</code>、<code translate="no" v-pre>recent</code> 和 <code translate="no" v-pre>movies</code> 中。所以库里一直没有地方可以让你把东西<em>放进去</em>。这在程序需要移动文件之前都还好。Radarr 和 Sonarr 通过移动来导入，而如果挂载点不能接收移动操作，它们就会改为复制：每次导入都要把整个版本从 debrid 主机或 Usenet 拉下来，而这正是挂载点要避免的事。</p>
-<p><code translate="no" v-pre>__magic__</code> 是一个新的顶层目录，初始内容与 <code translate="no" v-pre>__all__</code> 完全一致。每个版本都是一个文件夹，内容与 <code translate="no" v-pre>__all__/&lt;release&gt;/</code> 中的完全相同，包括虚拟化压缩包的内容。你可以在 <code translate="no" v-pre>__magic__</code> 里把任何东西移动到任何地方。执行 <code translate="no" v-pre>mkdir -p /mnt/zurg/__magic__/tv/Show/Season 01</code>，再用 <code translate="no" v-pre>mv</code> 把一集放进去，这一集就出现在那里：没有移动任何字节，没有重命名任何种子，也没有重新下载，<code translate="no" v-pre>__all__</code> 保持不变。移动只会改写一个小表中的一行，该表以版本的内容哈希和文件在其中的自身路径作为键。因此，即使修复操作重新添加了版本，并围绕它重建了所有 ID，你的放置位置也不会丢失。从仪表盘重命名版本同样不会丢失。</p>
-<p>移动是双向的。文件既可以移入版本文件夹，也可以移出。文件夹会把它与版本自身的条目一起列出，这正是需要把东西放回导入来源文件夹的程序所需要看到的。当同一个名称同时来自两个地方时，你有意的那个胜出：你移动的内容胜过版本自己为该名称指定的内容，而后者又胜过位于 <code translate="no" v-pre>data/local</code> 中的文件。失败的那个不会被列出，也不会列两次。</p>
-<p>删除是另一面，默认情况下它只是隐藏，而不是销毁。在 <code translate="no" v-pre>__magic__</code> 中执行 <code translate="no" v-pre>rm</code> 会把条目从 <code translate="no" v-pre>__magic__</code> 中移除，但它仍保留在 <code translate="no" v-pre>__all__</code> 和每个过滤器目录中。因此，客户端整理库时不会丢失任何东西。版本文件夹也能以同样方式消失，这正是让 Sonarr 在导入后删除任务文件夹、又不影响它刚导入来源版本的原因。<code translate="no" v-pre>magic.allow_delete: true</code> 会为文件启用更强的含义，此时内容也会被删除。版本文件夹和目录则无论该设置为何，都只会隐藏。</p>
-<p>这个功能默认关闭，因为它是一个可写的树。如果 *arr 的根文件夹设置错了，它可能会重新组织整个库：</p>
+<p>zurg 提供的每个目录都是一个保存的过滤器。一个资源之所以在 <code translate="no" v-pre>movies</code> 里，是因为它匹配 movies 过滤器；同时它又在 <code translate="no" v-pre>__all__</code>、<code translate="no" v-pre>recent</code> 和 <code translate="no" v-pre>movies</code> 里。所以库里从来没有一个地方可以用来<em>放置</em>东西。这在程序想移动文件之前都没问题。Radarr 和 Sonarr 靠移动来导入，如果挂载点不能接收移动，它们就只能改为复制：每次导入都要把整个资源从 debrid 主机或 Usenet 拉下来，而这正是挂载本该避免的事。</p>
+<p><code translate="no" v-pre>__magic__</code> 是一个新的顶级目录，一开始是 <code translate="no" v-pre>__all__</code> 的完整副本：每个资源都是一个文件夹，内容与 <code translate="no" v-pre>__all__/&lt;release&gt;/</code> 中的完全一致，包括虚拟化归档的内容。在 <code translate="no" v-pre>__magic__</code> 里，任何东西都可以移动到任何位置。执行 <code translate="no" v-pre>mkdir -p /mnt/zurg/__magic__/tv/Show/Season 01</code>，再用 <code translate="no" v-pre>mv</code> 把一集移进去，这一集就出现在那里了：没有搬动任何字节，没有重命名任何种子，也没有重新下载，<code translate="no" v-pre>__all__</code> 保持不变。一次移动只会改写一个小表中的一行，而这张表以资源的内容哈希和文件在资源内部的路径作为键，所以即使修复操作重新添加了资源并重建了围绕它的所有 id，你放置过的位置也不会丢失。从仪表盘重命名资源同样不会丢失。</p>
+<p>移动是双向的。文件既可以移入资源文件夹，也可以移出。文件夹会把它与资源自身的条目列在一起，这正是那种把东西放回导入源文件夹的程序所需要看到的。如果同一个名字同时来自两个地方，那么你刻意的那一个胜出：你移动过的文件胜过资源给该名字的命名，而资源命名又胜过 <code translate="no" v-pre>data/local</code> 中的文件。落败的那一项不会被列出两次，而是直接不列出。</p>
+<p>删除是另一半。默认情况下它只是隐藏，而不是销毁。在 <code translate="no" v-pre>__magic__</code> 里执行 <code translate="no" v-pre>rm</code> 会把条目从 <code translate="no" v-pre>__magic__</code> 中移除，但会保留在 <code translate="no" v-pre>__all__</code> 以及每个过滤器目录里，所以整理库的客户端不会让任何内容丢失。资源文件夹也可以以同样的方式消失，这正是让 Sonarr 在导入后删除任务文件夹、却不影响它刚刚导入的资源的原因。<code translate="no" v-pre>magic.allow_delete: true</code> 会为文件启用更强的含义，即内容也一并删除；无论该项如何设置，资源文件夹和目录都只会隐藏。</p>
+<p>它默认关闭，因为这是一个可写的目录树，而指向错误根文件夹的 *arr 可能会重新整理整个库：</p>
 <div id="__magic__-a-directory-you-can-organise-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">magic:
   enabled: true
@@ -983,13 +956,12 @@ NTFS 不区分大小写，因此这两个路径指向同一个目录；此前如
   sidecar_max_mb: 32
   sidecar_budget_mb: 2048</code></pre>
 </doc-codeblock></div>
-<p>两个 <code translate="no" v-pre>sidecar_</code> 键供直接挂载 <code translate="no" v-pre>/dav</code> 而非通过 zurg 自带挂载点的客户端使用。这些客户端会向 zurg 发送新 <code translate="no" v-pre>.nfo</code>、海报或字幕轨的 <code translate="no" v-pre>PUT</code> 请求。zurg 现在会把请求体写入 <code translate="no" v-pre>data/local/__magic__/…</code>，也就是 zurg 自己的挂载点写入此类文件的同一棵树。因此两种视图显示的是同一个目录，而不是两个。该文件读取时支持范围请求、长度和修改时间，与其他文件一样。这些上限防止它悄悄演变成通用文件存储：超过 <code translate="no" v-pre>sidecar_max_mb</code> 的文件会被以 413 拒绝，而写入后会使该树超出 <code translate="no" v-pre>sidecar_budget_mb</code> 的文件会被以 507 拒绝。库对外提供的任何内容都不能被覆盖写入。版本文件夹、其中的条目，或被移动到的路径，都会返回 403。移动操作也绝不会为了给一行腾位置而销毁真实文件。</p>
-<p>在开始使用之前，有两点值得了解。过滤器目录按设计保持不变，因此在 <code translate="no" v-pre>__magic__</code> 中移动的版本仍会以其原名出现在 <code translate="no" v-pre>recent</code> 和 <code translate="no" v-pre>movies</code> 中。请只让媒体服务器指向 <code translate="no" v-pre>__magic__</code>，<strong>或者</strong>指向过滤器，不要两者都指。另外，挂载点一直只在一个方向上可写：任何真正新写入其中的内容，比如一个 <code translate="no" v-pre>.nfo</code>、字幕或海报，都会落到 zurg 自己的 <code translate="no" v-pre>data/local</code> 中，并合并到列表里。这就是版本旁边的 sidecar 文件能直接工作的原因，也是 *arr 的根文件夹写入测试能够通过的原因。</p>
-<p><code translate="no" v-pre>dav_allow_rename</code> 和 <code translate="no" v-pre>dav_allow_delete</code> 与上述内容无关。它们保护的是重命名和删除 debrid 账户所持内容的路径，而 <code translate="no" v-pre>__magic__</code> 下的写入不会触及任何账户。<code translate="no" v-pre>mount_read_only: true</code> 仍然会覆盖一切。</p>
-<p>仪表盘在 <code translate="no" v-pre>/magic/</code> 有一个专门页面。它会显示表中保存的每一行。这些行按版本分组，说明每一行是什么、来自哪个版本的哪个文件，以及该文件现在从哪里提供。页面还会显示共有多少行，日志和快照在磁盘上占用多少空间，以及库旁边的真实文件占用了 <code translate="no" v-pre>sidecar_budget_mb</code> 的多少。它还会报告整个 <code translate="no" v-pre>data/local</code> 的大小。这个数字能告诉你某个导入是否在通过复制进行：一个复制而非移动的客户端会把字节写到那里，而仪表盘上没有任何其他地方会显示这一点。</p>
-<p>页面上有三种状态，客户端根本无法触发。一个放置可以被 <strong>reset</strong>，文件会回到库原本放置它的位置。一个墓碑可以被 <strong>unhidden</strong>，该条目会重新被列出。一个 <strong>dangling</strong> 行，即其所属版本或版本内的文件已不在库中的行，可以被删除，既可以逐个删除，也可以一次全部删除。最后这一项是新增的功能。这样的行解析不到任何东西，因此没有任何客户端能列出、移动或删除它。我们刻意保留它而不删除，因为一旦修复操作让版本回来，放置位置也会随之回来。在此之前，没有地方可以清理这类行。</p>
-<p>Sidecar 也会被列出，并应用相同的分类。如果一个真实文件位于一个库中已无任何东西对应的文件夹里，比如某个已离开库的版本旁边的 <code translate="no" v-pre>.nfo</code>，或已被遗忘的放置位置内的文件，它会被显示为 <strong>orphaned</strong>，并与其他文件分开计数。与 dangling 行一样，这些内容不会被自动清理。文件仍然属于你，而修复操作使版本回归后，会重新关联该文件夹。在那里删除一个文件会真正删除该文件，与通过挂载点执行 <code translate="no" v-pre>DELETE</code> 完全一样。上述每个按钮都会通知挂载点，让它忘记被改动的列表，因为挂载点会缓存目录十二小时，且轮询已关闭。</p>
-<p><code translate="no" v-pre>magic:</code> 和 <code translate="no" v-pre>sabnzbd:</code> 现在都可以在配置页面中编辑，并且两者都标记为 <strong>Restart Required</strong>，因为它们确实需要重启。<code translate="no" v-pre>__magic__</code> 的路由和 SABnzbd 端点只在启动时根据这些值决定一次。开启其中任何一项会把它写入 <code translate="no" v-pre>config.yml</code>，但不会改变当前正在运行、并已经作出回应的进程。<code translate="no" v-pre>__magic__</code> 页面会明确说明这一点，而不是把空的命名空间渲染成一切正常的样子。</p>
+<p>两个 <code translate="no" v-pre>sidecar_</code> 键是给那些直接挂载 <code translate="no" v-pre>/dav</code>、而不是通过 zurg 自带挂载的客户端用的。这些客户端会向 zurg 发送新的 <code translate="no" v-pre>.nfo</code>、海报或字幕轨的 <code translate="no" v-pre>PUT</code> 请求，zurg 现在会把请求体写入 <code translate="no" v-pre>data/local/__magic__/…</code>，也就是 zurg 自带挂载原本写这类文件的同一目录树。这样两个视图显示的是同一个目录，而不是两个。写入的文件读取时也支持范围请求，有长度和修改时间，与其他文件一样。这些上限防止它悄悄变成一个通用文件存储：超过 <code translate="no" v-pre>sidecar_max_mb</code> 的文件会被以 413 拒绝，而会让目录树超过 <code translate="no" v-pre>sidecar_budget_mb</code> 的文件则以 507 拒绝。库所提供的任何内容都不能被覆盖写入：资源文件夹、其中的条目，或被移动到的某个路径，都会返回 403。移动操作也绝不会为了给一行腾位置而销毁真实文件。</p>
+<p>在对任何东西指向它之前，有两件事值得了解。过滤器目录按设计保持不变，因此在 <code translate="no" v-pre>__magic__</code> 里移动的资源，仍会以原名出现在 <code translate="no" v-pre>recent</code> 和 <code translate="no" v-pre>movies</code> 中。请让媒体服务器指向 <code translate="no" v-pre>__magic__</code> <strong>或者</strong>指向过滤器，不要两者都指。另外，挂载一直以一个方向可写：任何真正新写入的内容（<code translate="no" v-pre>.nfo</code>、字幕、海报）都会落到 zurg 自己的 <code translate="no" v-pre>data/local</code> 中，并合并进列表里。这也就是为什么资源旁边的附属文件能正常工作，以及为什么 *arr 的根文件夹写入测试能通过。</p>
+<p><code translate="no" v-pre>dav_allow_rename</code> 和 <code translate="no" v-pre>dav_allow_delete</code> 与这些毫无关系。它们管的是重命名和删除 debrid 账户中实际持有内容的路径，而 <code translate="no" v-pre>__magic__</code> 下的写入不会触及任何账户。<code translate="no" v-pre>mount_read_only: true</code> 仍然会覆盖一切。</p>
+<p>仪表盘在 <code translate="no" v-pre>/magic/</code> 有一个对应页面。它显示表中保存的每一行，按资源分组，说明每一行是什么、来自哪个资源的哪个文件，以及该文件现在从哪里提供。页面同时还显示共有多少行、日志和快照在磁盘上占用多少，以及真实附属文件占用了 <code translate="no" v-pre>sidecar_budget_mb</code> 的多少。它还会报告整个 <code translate="no" v-pre>data/local</code> 的大小，这个数字可以说明导入是不是靠复制完成的：如果客户端没有移动而是复制，字节就会落在那里，而仪表盘上的其他任何地方都不会显示这一点。</p>
+<p>页面上显示的三种状态，客户端根本无法触发。一个放置记录可以被 <strong>reset</strong>，文件会回到库原本放置它的位置；一个墓碑标记可以被 <strong>unhidden</strong>，条目会重新被列出；一个 <strong>dangling</strong> 行（即其资源，或其资源内的文件，已不再被库持有的行）可以被删除，既可以逐个删除，也可以一次全部删除。最后这一项是全新的功能：这样的行会解析为空，因此没有任何客户端能列出、移动或删除它。我们有意保留它而不删除，因为修复操作如果让资源回来，也会把放置记录一并带回。在此之前，没有地方可以清理这类行。附属文件也会被列出，并应用相同的分类：一个真实文件位于一个已无任何东西对应的文件夹中，例如某个已离开库的资源旁的 <code translate="no" v-pre>.nfo</code>，或某个已被遗忘的放置记录内的文件，会显示为 <strong>orphaned</strong>，并与其他文件分开计数。我们不会自动清扫，原因与 dangling 行不被删除相同：文件仍然属于你，而修复操作让资源回来时会重新接管这个文件夹。在这里删除一个文件，会真的删除它，与通过挂载执行 <code translate="no" v-pre>DELETE</code> 完全一样。上述每个按钮都会通知挂载，让它忘记自己改动过的列表，因为挂载会缓存目录十二小时，且轮询是关闭的。</p>
+<p><code translate="no" v-pre>magic:</code> 和 <code translate="no" v-pre>sabnzbd:</code> 现在都可以在配置页面中编辑，并且都标有 <strong>Restart Required</strong>，因为它们确实需要重启：服务 <code translate="no" v-pre>__magic__</code> 的路由和 SABnzbd 端点，都是在启动时一次性根据这些值决定的。打开其中一项会把它写入 <code translate="no" v-pre>config.yml</code>，但不会改变正在运行并已作出回应的那一轮。<code translate="no" v-pre>__magic__</code> 页面会明确说出这一点，而不是把一个空的命名空间渲染得仿佛一切正常。</p>
 <h3 id="sonarr-and-radarr-can-now-hand-zurg-an-nzb">Sonarr 和 Radarr 现在可以把 NZB 交给 zurg</h3>
 <p><code translate="no" v-pre>__magic__</code> 存在的原因是让 *arr 有个地方可以导入内容，而 zurg 现在补上了另一半：<code translate="no" v-pre>/api</code> 端点会像 SABnzbd 一样回应 Sonarr 和 Radarr。把它们指向 zurg 的主机和端口，填入 API 密钥，抓取的内容就会落到 <code translate="no" v-pre>nzbs/</code> 中，供 Usenet 后端使用。发布内容进入库之后，任务会报告 Completed，并给出 <code translate="no" v-pre>__magic__</code> 下的一个文件夹。导入过程只是挂载点内部的一次重命名：表中一行，不读取任何字节，也不会从 Usenet 下载任何东西来放进剧集文件夹。</p>
 <div id="sonarr-and-radarr-can-now-hand-zurg-an-nzb-code-1" class="codeblock-wrapper"><doc-codeblock>

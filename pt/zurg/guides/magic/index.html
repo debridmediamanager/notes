@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -465,7 +465,7 @@ __magic__/__all__/Show.S01/Extras/Gag Reel.mkv</code></pre>
 <p>Todo o resto de uma pasta de release continua igual, inclusive um arquivo: um conjunto RAR ainda pode ser navegado como diretório, agora ficando onde quer que os volumes dele estejam na árvore, e um release servido a partir de um arquivo achatado ainda lista o conteúdo desse arquivo.</p>
 <p><code translate="no" v-pre>__all__</code> e os filtros <code translate="no" v-pre>directories:</code> continuam planos. É para eles que um servidor de mídia deve apontar, e nada neles muda.</p>
 <h2 id="organising-it">Organizando</h2>
-<p>Pela montagem, com comandos comuns:</p>
+<p>Pelo mount, com comandos comuns:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux">
 <template #title>Linux</template>
@@ -490,11 +490,11 @@ mv /Volumes/Zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv \
 Move-Item -LiteralPath &quot;Z:\__magic__\__all__\Some.Release.S01E01.1080p\ep1.mkv&quot; `
   -Destination &quot;Z:\__magic__\tv\The Show\Season 01\S01E01.mkv&quot;</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>-LiteralPath</code> impede que os colchetes que muitos nomes de release têm sejam lidos como curinga.</p>
+<p><code translate="no" v-pre>-LiteralPath</code> evita que os colchetes que muitos nomes de release trazem sejam lidos como curinga.</p>
 </doc-tab>
 </doc-tabs>
 <p>O arquivo agora fica no novo caminho e sumiu do antigo. Ele continua sendo transmitido da mesma conta de sempre.</p>
-<p>Pastas de release inteiras também podem ser movidas, em uma única linha:</p>
+<p>Pastas inteiras de release também podem ser movidas, como uma única linha:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-1">
 <template #title>Linux</template>
@@ -515,14 +515,13 @@ Move-Item -LiteralPath &quot;Z:\__magic__\__all__\Some.Release.S01E01.1080p\ep1.
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>Diretórios são movidos com tudo o que está dentro, em um único lote. As movimentações funcionam nos dois sentidos: um arquivo pode ser movido <em>para dentro</em> de uma pasta de release, assim como para fora dela, e a pasta lista o arquivo ao lado dos itens próprios do release. Isso é o que um programa que devolve algo para a pasta de onde está importando precisa ver. Quando um nome aparece de dois lugares ao mesmo tempo, vence o que foi intencional: o que você moveu ganha do que o release chama por aquele nome, que por sua vez ganha de um arquivo real em <code translate="no" v-pre>data/local</code>. O perdedor fica de fora, em vez de aparecer duas vezes.</p>
-<p>Um caso falha na montagem embutida, e só com o padrão <code translate="no" v-pre>union_writable: local</code>: renomear um diretório <em>que você criou pela montagem</em>, ou seja, <code translate="no" v-pre>mkdir</code> e depois, mais tarde, <code translate="no" v-pre>mv</code> desse diretório. Com a ordem padrão, o <code translate="no" v-pre>mkdir</code> cria o diretório no upstream local do próprio rclone, enquanto as linhas dentro dele fazem o mesmo diretório existir do lado do servidor. Assim, o rclone renomeia a cópia local, move as linhas uma a uma (o zurg responde corretamente a cada uma delas) e então falha ao remover uma origem que já foi renomeada:</p>
+<p>Diretórios são movidos com tudo o que há dentro, em um único lote. A movimentação vale nos dois sentidos: um arquivo pode ser movido <em>para dentro</em> de uma pasta de release, assim como para fora dela, e a pasta lista o arquivo ao lado das entradas próprias da release. É isso que um programa que devolve algo à pasta de onde está importando precisa enxergar. Quando um nome chega de duas fontes ao mesmo tempo, vale a escolha deliberada: o que você moveu vence o que a release chama por aquele nome, que por sua vez vence um arquivo real em <code translate="no" v-pre>data/local</code>, e o perdedor fica de fora em vez de aparecer duas vezes.</p>
+<p>Um formato falha pelo mount embutido, e somente com o padrão <code translate="no" v-pre>union_writable: local</code>: renomear um diretório <em>que você criou pelo mount</em>, ou seja, um <code translate="no" v-pre>mkdir</code> seguido, mais tarde, de <code translate="no" v-pre>mv</code> nesse diretório. Com a ordem padrão, o <code translate="no" v-pre>mkdir</code> cria o diretório no upstream local do rclone, enquanto as linhas abaixo dele fazem o mesmo diretório existir no servidor. Assim, o rclone renomeia a cópia local, move as linhas um arquivo por vez (o zurg responde corretamente a cada uma delas) e depois falha ao remover uma origem que já foi renomeada:</p>
 <div id="organising-it-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">ERROR : __magic__/tv/Saul: Dir.Rename error: RenameDir rmdir: object not found</code></pre>
 </doc-codeblock></div>
-<p>As linhas acabam exatamente onde você pediu: o zurg serve o novo caminho e retorna 404 para o antigo. Mas o <code translate="no" v-pre>mv</code> termina com código 1, e a montagem continua mostrando o diretório de origem vazio, e não o destino, até que a listagem seja lida de novo. Nenhuma requisição para essa remoção chega ao zurg, então nada que o zurg faça pode impedi-la.</p>
-<p>Mover arquivos e mover uma pasta de release inteira funcionam com qualquer uma das duas ordens. Se você reorganizar diretórios pela montagem, defina <a href="../../reference/config/#rclone-settings"><code translate="no" v-pre>union_writable: server</code></a>, em que o diretório existe apenas no namespace e a renomeação é uma única operação do lado do servidor. Medido com rclone 1.71.2.</p>
-<p><code translate="no" v-pre>rm</code> oculta coisas: veja <doc-anchor-trigger to="#deleting-hides-it-does-not-destroy">Apagar oculta, não destrói</doc-anchor-trigger>.</p>
+<p>As linhas acabam exatamente onde você pediu: o zurg serve o novo caminho e responde 404 para o antigo. Mas o <code translate="no" v-pre>mv</code> termina com código 1, e o mount continua mostrando o diretório de origem vazio, e não o destino, até que a listagem seja lida de novo. Nenhuma requisição dessa remoção chega ao zurg, então nada que o zurg faça consegue evitá-la. Mover arquivos e mover uma pasta inteira de release funciona nas duas ordens. Se você reorganiza diretórios pelo mount, defina <a href="../../reference/config/#rclone-settings"><code translate="no" v-pre>union_writable: server</code></a>, em que o diretório existe apenas no namespace e o rename é uma única operação no servidor. Medido com rclone 1.71.2.</p>
+<p><code translate="no" v-pre>rm</code> oculta coisas; veja <doc-anchor-trigger to="#deleting-hides-it-does-not-destroy">Excluir oculta, não destrói</doc-anchor-trigger>.</p>
 <h2 id="__movies__-and-__shows__-sorted-by-title"><code translate="no" v-pre>__movies__</code> e <code translate="no" v-pre>__shows__</code>, ordenados por título</h2>
 <p>Kodi e o Plex descobrem o que é cada arquivo pela pasta e pelos nomes dos arquivos, e um nome de release como <code translate="no" v-pre>Succession.S01.MULTi.1080p.BluRay.REMUX.AVC-DEMS</code> costuma ser mais do que eles conseguem ler. Apontados para nomes de release, o Kodi reconheceu 8 de 56 séries no nosso teste. Com uma chave de patrocinador do DMM, o zurg organiza todo release que o DMM identificou em duas pastas, com nomes que os players reconhecem logo de cara:</p>
 <div id="__movies__-and-__shows__-sorted-by-title-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -610,15 +609,16 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <li><strong>Sem uma chave de patrocinador do DMM, nada é catalogado.</strong> Remover a chave, ou desativar o <code translate="no" v-pre>__magic__</code>, deixa o que já foi catalogado onde está.</li>
 </ul>
 <h2 id="a-move-survives-repair-rename-and-re-listing">Uma movimentação sobrevive a reparo, renomeação e nova listagem</h2>
-<p>O zurg conserta um lançamento quebrado adicionando-o de novo à conta. O id do torrent muda, a chave de acesso muda, os ids dos arquivos mudam. Por isso, se a tabela usasse qualquer um desses valores como chave, você perderia todas as posições na primeira vez que um link apodrecesse. Em vez disso, as linhas são identificadas pelo <strong>hash de conteúdo</strong> do lançamento e pelo <strong>caminho do arquivo dentro do lançamento</strong>. Nenhum dos dois muda com um conserto.</p>
-<p>As consequências são todas intencionais:</p>
+<p>Esta é a parte mais importante, porque errar aqui esvaziaria silenciosamente uma biblioteca organizada.</p>
+<p>O zurg conserta uma release quebrada adicionando-a de novo à conta. O id do torrent muda, a chave de acesso muda, os ids dos arquivos mudam. Assim, uma tabela indexada por qualquer um deles perderia todas as posições na primeira vez que um link apodrecesse. Em vez disso, as linhas são indexadas pelo <strong>hash de conteúdo</strong> da release mais o <strong>caminho do arquivo dentro da release</strong>, e nenhum dos dois muda com o conserto.</p>
+<p>As consequências, todas intencionais:</p>
 <ul>
-<li><strong>Um conserto mantém a sua organização.</strong> O lançamento volta com um id novo e os arquivos continuam onde você os colocou.</li>
-<li><strong>Renomear um lançamento não move nada.</strong> Um rename, e o sufixo que o zurg adiciona quando dois lançamentos diferentes teriam o mesmo nome de pasta, mudam o nome da pasta padrão do lançamento. As posições não são afetadas.</li>
-<li><strong>Um arquivo que some não é esquecido.</strong> Se um conserto muda o conjunto de arquivos (o caso mais comum é o Real-Debrid reempacotar um lançamento em rar), uma linha cujo arquivo não existe mais é <em>mantida, mas não listada</em>. Se o arquivo voltar, a posição dele volta junto. Linhas nesse estado aparecem no dashboard como <strong>dangling</strong>, e aí você pode removê-las.</li>
-<li><strong>Apagar um lançamento e adicioná-lo de novo também mantém a sua organização.</strong> O reinsert do DMM, ou um delete seguido de um add novo do mesmo lançamento, traz de volta o mesmo hash. Os arquivos voltam para onde você os colocou, e uma pasta que você apagou, como a pasta de trabalho que um *arr remove depois de importar, continua oculta. Para ter o lançamento de novo em <code translate="no" v-pre>__magic__/__all__</code>, pesquise por ele na página <code translate="no" v-pre>__magic__</code> do dashboard e pressione <strong>Unhide</strong> na lápide do lançamento.</li>
+<li><strong>Um conserto mantém o seu layout.</strong> A release volta com um novo id e os arquivos continuam onde você os colocou.</li>
+<li><strong>Renomear uma release não move nada.</strong> Um renomeio e o sufixo que o zurg adiciona quando duas releases diferentes teriam o mesmo nome de pasta mudam o nome padrão da pasta de uma release. As posições não são afetadas.</li>
+<li><strong>Um arquivo que some não é esquecido.</strong> Se um conserto muda o conjunto de arquivos (o Real-Debrid reempacotando uma release em rar é a causa mais comum), uma linha cujo arquivo não existe mais é <em>mantida, mas não listada</em>. Se o arquivo voltar, a posição dele volta junto. Linhas nesse estado aparecem no dashboard como <strong>dangling</strong>, onde você pode removê-las.</li>
+<li><strong>Apagar uma release e adicioná-la de novo também mantém o seu layout.</strong> O reinsert do DMM, ou apagar e depois adicionar de novo a mesma release, traz de volta o mesmo hash. Os arquivos voltam para onde você os colocou, e uma pasta que você apagou, como a pasta de trabalho que um *arr remove depois de uma importação, continua oculta. Para ter a release em <code translate="no" v-pre>__magic__/__all__</code> de novo, pesquise por ela na página <code translate="no" v-pre>__magic__</code> do dashboard e pressione <strong>Unhide</strong> no tombstone da release.</li>
 </ul>
-<p>Um backend precisa de mais do que uma correspondência exata de caminho. Os nomes de arquivo de um post de Usenet são <em>resolvidos</em>, e não fornecidos: são recalculados a cada carregamento e nunca armazenados. Por isso, um post lido pela primeira vez enquanto o servidor de notícias estava inacessível mantém os nomes ofuscados até que um carregamento posterior recupere os nomes reais. Para esses casos, a linha usa como fallback o índice do arquivo dentro do NZB e, depois, o nome base mais o tamanho, desde que exatamente um arquivo corresponda.</p>
+<p>Um backend precisa de mais do que uma correspondência exata de caminho. Os nomes de arquivo de um post da Usenet são <em>resolvidos</em> em vez de informados: são recalculados a cada carregamento e nunca armazenados. Assim, um post lido pela primeira vez enquanto o servidor de notícias estava inacessível mantém os nomes ofuscados até que um carregamento posterior recupere os nomes reais. Nesses casos, a linha recorre ao índice do arquivo dentro do NZB e, depois, ao nome-base mais o tamanho, quando exatamente um arquivo corresponde.</p>
 <h2 id="deleting-hides-it-does-not-destroy">Excluir oculta, não destrói</h2>
 <p><code translate="no" v-pre>rm</code> em <code translate="no" v-pre>__magic__</code> grava uma <strong>lápide</strong> (tombstone): a entrada some de <code translate="no" v-pre>__magic__</code>, mas continua exatamente onde estava em <code translate="no" v-pre>__all__</code>, em todas as pastas de filtro e na conta do debrid. Nada é apagado.</p>
 <p>Isso não é timidez. É o que torna um *arr seguro para apontar para ele. Num upgrade de qualidade, um *arr apaga o arquivo antigo e, na importação, apaga a pasta inteira do job. Se esses apagamentos removessem o conteúdo, um upgrade destruiria a release. E se um apagamento removesse só a <em>linha</em>, o arquivo reapareceria no local padrão, bem de volta na pasta de onde o *arr importa.</p>

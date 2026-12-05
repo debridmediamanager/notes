@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -538,17 +538,17 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 <p><strong>拡張子を変えると、ファイルの扱いも変わります。</strong> <code translate="no" v-pre>episode.mkv</code> を <code translate="no" v-pre>episode.txt</code> に変えることは止められません。拒否されるのは区切り文字だけです。ただ、ファイルが見えるかどうかはクライアントが見る名前で判定されるため、リネーム後のファイルは <code translate="no" v-pre>only_show_the_biggest_file</code> の対象から外れたり、再生可能ファイルの判定から外れたり、メディアサーバーのスキャンに引っかからなくなったりします。</p>
 <p><strong>すでに別の場所に渡した <code translate="no" v-pre>.strm</code> の URL は壊れます。</strong> 署名付きトークンにはアクセスキーとファイル名が含まれているため、リネーム前に取得した URL はリネーム後には解決できず、<code translate="no" v-pre>404</code> が返ります。zurg が作る <code translate="no" v-pre>.strm</code> のツリーは書き換えられますが、そこから URL をコピーして別の場所で使っているものは書き換えられません。</p>
 <h2 id="turning-it-off">無効にする方法</h2>
-<retype-table copy-text="| キー | デフォルト | 効果 |
+<retype-table copy-text="| キー | 既定値 | 効果 |
 |---|---|---|
-| `dav_allow_rename` | `true` | `false` にすると、マウントからの `MOVE` を `403` で拒否します。本文にはキー名が表示されます。 |
-| `ignore_renames` | `false` | `true` にすると、保存されたリネームをすべて無視して計算された名前を返します。また、マウント経由の新しいリネームは `403` で拒否されます。 |
-| `mount_read_only` | `false` | `true` にすると、rclone が `--read-only` 付きで起動します。そのため、zurg に届く前にカーネルが書き込みを拒否します。 |">
+| `dav_allow_rename` | `true` | `false` にすると、マウント経由の `MOVE` を `403` で拒否し、本文にキー名を書きます |
+| `ignore_renames` | `false` | `true` にすると、保存済みのリネームはすべて無視して計算された名前を返し、マウント経由の新しいリネームは `403` で拒否します |
+| `mount_read_only` | `false` | `true` にすると rclone を `--read-only` 付きで起動するので、書き込みは zurg に届く前にカーネルが拒否します |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>キー</th>
-<th>デフォルト</th>
+<th>既定値</th>
 <th>効果</th>
 </tr>
 </thead>
@@ -556,77 +556,80 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 <tr>
 <td><code translate="no" v-pre>dav_allow_rename</code></td>
 <td><code translate="no" v-pre>true</code></td>
-<td><code translate="no" v-pre>false</code> にすると、マウントからの <code translate="no" v-pre>MOVE</code> を <code translate="no" v-pre>403</code> で拒否します。本文にはキー名が表示されます。</td>
+<td><code translate="no" v-pre>false</code> にすると、マウント経由の <code translate="no" v-pre>MOVE</code> を <code translate="no" v-pre>403</code> で拒否し、本文にキー名を書きます</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>ignore_renames</code></td>
 <td><code translate="no" v-pre>false</code></td>
-<td><code translate="no" v-pre>true</code> にすると、保存されたリネームをすべて無視して計算された名前を返します。また、マウント経由の新しいリネームは <code translate="no" v-pre>403</code> で拒否されます。</td>
+<td><code translate="no" v-pre>true</code> にすると、保存済みのリネームはすべて無視して計算された名前を返し、マウント経由の新しいリネームは <code translate="no" v-pre>403</code> で拒否します</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>mount_read_only</code></td>
 <td><code translate="no" v-pre>false</code></td>
-<td><code translate="no" v-pre>true</code> にすると、rclone が <code translate="no" v-pre>--read-only</code> 付きで起動します。そのため、zurg に届く前にカーネルが書き込みを拒否します。</td>
+<td><code translate="no" v-pre>true</code> にすると rclone を <code translate="no" v-pre>--read-only</code> 付きで起動するので、書き込みは zurg に届く前にカーネルが拒否します</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>dav_allow_rename</code> はマウントを対象とします。ダッシュボードのエンドポイントは対象外で、デブリッドアカウントに接続されない <code translate="no" v-pre>__magic__</code> 配下への書き込みも対象外です。
-ミラーだけは例外ですが、これはこのキーが理由ではありません。<code translate="no" v-pre>__magic__/__all__</code> と、その直下にあるリリースフォルダーは、ライブラリ自体のレイアウトです。そのため、この設定に関係なく、いずれへの書き込みも拒否されます。リリースフォルダーの中は通常どおり扱われます。</p>
-<p><code translate="no" v-pre>mount_read_only</code> はすべてを上書きし、カーネルレベルで効きます。マウントの <code translate="no" v-pre>DELETE</code> を止められる唯一の方法でもあります。リネームより重要な理由は <a href="../../reference/config/">config.md</a> を参照してください。</p>
+<p><code translate="no" v-pre>dav_allow_rename</code> はマウントだけが対象です。ダッシュボードのエンドポイントは制御せず、
+<code translate="no" v-pre>__magic__</code> 配下への書き込みも制御しません。<code translate="no" v-pre>__magic__</code> はどの debrid アカウントにも届かないからです。
+ミラーだけは例外ですが、理由はこのキーではありません。<code translate="no" v-pre>__magic__/__all__</code> とその直下のリリースフォルダは
+ライブラリ自身のレイアウトなので、この設定に関係なく、どちらへの書き込みも拒否されます。
+リリースフォルダの中は普通に扱われます。
+<code translate="no" v-pre>mount_read_only</code> はすべてに優先し、カーネルレベルで効きます。マウントへの <code translate="no" v-pre>DELETE</code> を止められるのもこれだけです。
+リネームよりこちらが重要な理由は <a href="../../reference/config/">config.md</a> を見てください。</p>
 <h2 id="why-a-move-is-refused-when-a-rename-is-not">名前変更は拒否されず、移動が拒否される理由</h2>
-<retype-table copy-text="| 試すこと | ステータス |
+<retype-table copy-text="| 試行 | ステータス |
 |---|---|
-| リリースフォルダを別のディレクトリに移動 | `403` |
-| ファイルを別のリリースに移動 | `403` |
-| ファイルを、同じリリース内のサブフォルダに移動 | `400` |
-| トップレベルのディレクトリの名前変更や移動 | `405` |
-| `__magic__` の外へ移動 | `403` |
-| `__magic__/__all__` への書き込み、またはその直下の名前への書き込み | `403` |">
+| リリースのフォルダを別のディレクトリへ入れる | `403` |
+| ファイルを別のリリースへ入れる | `403` |
+| ファイルを、同じリリース内のサブフォルダへ入れる | `400` |
+| 最上位のディレクトリの名前を変更する、または移動する | `405` |
+| `__magic__` の外へ出す | `403` |
+| `__magic__/__all__`、またはその直下の名前への書き込み | `403` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>試すこと</th>
+<th>試行</th>
 <th>ステータス</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>リリースフォルダを別のディレクトリに移動</td>
+<td>リリースのフォルダを別のディレクトリへ入れる</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td>ファイルを別のリリースに移動</td>
+<td>ファイルを別のリリースへ入れる</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td>ファイルを、同じリリース内のサブフォルダに移動</td>
+<td>ファイルを、同じリリース内のサブフォルダへ入れる</td>
 <td><code translate="no" v-pre>400</code></td>
 </tr>
 <tr>
-<td>トップレベルのディレクトリの名前変更や移動</td>
+<td>最上位のディレクトリの名前を変更する、または移動する</td>
 <td><code translate="no" v-pre>405</code></td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>__magic__</code> の外へ移動</td>
+<td><code translate="no" v-pre>__magic__</code> の外へ出す</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>__magic__/__all__</code> への書き込み、またはその直下の名前への書き込み</td>
+<td><code translate="no" v-pre>__magic__/__all__</code>、またはその直下の名前への書き込み</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>どの場合も根っこにあるルールは同じです。<strong>名前の変更は保存先がありますが、移動にはありません。</strong></p>
-<p>リリースの名前はリリース自身が持つ1つの文字列なので、新しい名前を書き込むのはフィールドへの代入になります。以降のすべての検索はその値を読み返します。</p>
-<p>でもトップレベルのディレクトリはフォルダではなく、保存されたフィルターです。その所属は、更新のたびに <code translate="no" v-pre>directories:</code> の設定から計算し直されます。リリースを <code translate="no" v-pre>movies</code> に「入れる」移動をしても何も書き込まれません。その問いへの保存済みの答えを読む者がいないからです。次の更新でフィルターから所属が計算し直され、移動は取り消されてしまいます。拒否するのが正直な答えです。</p>
-<p>リリース内のサブフォルダも同じです。その形はアカウント自身のファイル一覧から決まります。</p>
-<p><code translate="no" v-pre>__magic__</code> が存在するのは、保存されたレイアウトが本当に役立つからです。また、保存先がないふりをせず、その問題を解決しています。この中での移動は、コンテンツハッシュをキーにした小さなテーブルに1行書き込みます。だから、リリースが新しいIDで再登録される修復を経ても残ります。そのテーブルは、意図的に1つの名前空間に限定されています。</p>
-<p>拒否の範囲を気軽に広げない理由が、もう1つあります。<a href="../../internals/rclone-move-refusal/">rclone の移動拒否に関するドキュメント</a>では、移動を予期していないクライアントに対して、拒否された <code translate="no" v-pre>MOVE</code> が何をするかを説明しています。rclone 1.72.0 では、VFSエントリが試みた移動先を指したままになります。さらに、copy-then-delete にフォールバックする呼び出し元は EOF を読んで成功と報告し、本人は書いたつもりの0バイトのファイルができあがります。上のすべての拒否は、何かが耐えなければならない拒否なのです。</p>
+<p>以下はすべて拒否されます。</p>
+<p><strong>名前の変更には保存先があるが、移動には保存先がない。</strong></p>
+<p>リリースの名前は、リリース上の一つの文字列です。そのため新しい名前を書くのは、フィールドへの代入になります。以降の検索はそれを読み返します。ところが最上位のディレクトリはフォルダではなく、保存されたフィルターです。そのメンバーシップは、<code translate="no" v-pre>directories:</code> の設定から、更新のたびに再計算されます。リリースを <code translate="no" v-pre>movies</code> に「移動」しても何も書き込まれません。その問いに対する保存済みの答えを読む箇所がないからです。次の更新でフィルターから再計算され、移動は取り消されてしまいます。拒否するのが正直な答えです。リリース内のサブフォルダも同じで、その構造はアカウント自身のファイル一覧から来るものです。</p>
+<p><code translate="no" v-pre>__magic__</code> は、保存されたレイアウトが本当に役立つために存在し、保存の問題を無視するのではなく解決しています。その中での移動は、コンテンツのハッシュをキーとする小さなテーブルに行を書き込みます。そのため、修復でリリースが新しい ID で再追加されても残ります。そのテーブルは意図的に一つの名前空間に限定されています。</p>
+<p>拒否の範囲を気軽に広げないもう一つの理由があります。<a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> では、予期していないクライアントに対して拒否された <code translate="no" v-pre>MOVE</code> が何をするかが文書化されています。rclone 1.72.0 では、VFS のエントリは試みられた移動先を指したままになります。そして、コピーしてから削除する方式にフォールバックする呼び出し元は、EOF を読んで成功と報告し、書き込んだつもりの 0 バイトのファイルを作ってしまいます。上記のすべての拒否は、何かが耐えなければならない拒否なのです。</p>
 
                 
                 <!-- Required only on API pages -->

@@ -377,12 +377,14 @@ Para el lado del cliente (Sonarr, Radarr, categorías, carpetas raíz bajo `Z:\_
 
 ## Mantenerlo en marcha: las reglas de la sesión {#keeping-it-running-the-session-rules}
 
+Una letra de unidad pertenece a la sesión de inicio de sesión que la montó. En la práctica, en la máquina donde se capturó esta página:
+
 | Cómo se inició zurg | El montaje |
 |---|---|
-| Una ventana de PowerShell que abriste | `Z:` en tu escritorio |
-| SSH (`ssh you@machine … zurg.exe`) | Funciona y sirve, pero es **invisible en el escritorio**: la sesión de inicio de sesión de SSH no es la tuya |
-| `Invoke-CimMethod Win32_Process Create` desde SSH | Lo mismo: el nuevo proceso hereda la sesión de inicio de sesión del que lo llama |
-| PsExec `-i 1` | Proceso en la sesión interactiva, pero en su **propia** sesión de inicio de sesión: el montaje sigue invisible para el escritorio |
+| Una ventana de PowerShell que abriste tú | `Z:` en tu escritorio |
+| SSH (`ssh you@machine … zurg.exe`) | Funciona, sirve, **invisible en el escritorio**: la sesión de inicio de sesión de SSH no es la tuya |
+| `Invoke-CimMethod Win32_Process Create` desde SSH | Igual: el nuevo proceso hereda la sesión de inicio de sesión de quien lo llama |
+| PsExec `-i 1` | Proceso en la sesión interactiva, pero en su **propia** sesión de inicio de sesión; el montaje sigue siendo invisible para el escritorio |
 | **Una tarea programada interactiva** | **`Z:` en tu escritorio** |
 
 `zurg setup` crea automáticamente la tarea interactiva que funciona. Gestiónala desde el directorio de zurg:
@@ -395,9 +397,9 @@ Para el lado del cliente (Sonarr, Radarr, categorías, carpetas raíz bajo `Z:\_
 .\zurg.exe service uninstall
 ```
 
-Detener y reiniciar primero le piden a zurg que se apague de forma ordenada, para que su proceso hijo rclone libere la unidad. `uninstall` elimina la tarea, pero deja el binario, la configuración, los datos, los logs y la caché.
+Detener y reiniciar piden primero a zurg que se cierre con calma, para que su proceso hijo de rclone libere la unidad. `uninstall` elimina la tarea, pero deja el binario, la configuración, los datos, los registros y la caché.
 
-El equivalente manual es una tarea programada que se ejecuta con tu usuario solo cuando tienes la sesión iniciada:
+El equivalente manual es una tarea programada que se ejecute como tú solo cuando hayas iniciado sesión:
 
 ```powershell
 $wdir = "C:\Users\you\zurg"
@@ -412,14 +414,14 @@ Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
 Start-ScheduledTask -TaskName "zurg"
 ```
 
-Un **desencadenador de inicio de sesión** (`New-ScheduledTaskTrigger -AtLogOn`) en lugar de `-Once` hace que la tarea vuelva a arrancar tras reiniciar el equipo. `ExecutionTimeLimit ([TimeSpan]::Zero)` es importante: sin él, Task Scheduler mata la tarea tras 72 horas.
+Un **disparador de inicio de sesión** (`New-ScheduledTaskTrigger -AtLogOn`) en lugar de `-Once` hace que vuelva a arrancar al reiniciar el equipo. `ExecutionTimeLimit ([TimeSpan]::Zero)` es importante: sin él, el Programador de tareas mata la tarea después de 72 horas.
 
 Dos trampas que medimos en esta máquina:
 
-- **Una consola con `-NoExit` bloquea la ranura de la tarea.** Si el lanzador deja una ventana abierta tras detenerse zurg, el programador considera que la tarea sigue en ejecución y cada `Start-ScheduledTask` posterior se rechaza con `0x800710E0`. Ejecuta `Stop-ScheduledTask zurg` antes de volver a iniciarla, o ejecuta el binario directamente como se indicó arriba para que la tarea termine cuando termine zurg.
-- **`Get-PSDrive` en una ventana no desmiente el montaje.** La unidad es visible para los procesos de la *misma sesión de inicio de sesión* (tus aplicaciones de escritorio), no para todas las ventanas de PowerShell que abras. Si `Z:` no aparece en una ventana, comprueba de dónde viene la sesión de esa ventana antes de concluir que el montaje se cayó.
+- **Una consola con `-NoExit` bloquea la ranura de la tarea.** Si el lanzador deja una ventana abierta después de que zurg se detenga, el programador considera que la tarea sigue en ejecución y todos los `Start-ScheduledTask` posteriores se rechazan con `0x800710E0`. Ejecuta `Stop-ScheduledTask zurg` antes de volver a iniciarla, o ejecuta el binario directamente como se indicó arriba para que la tarea termine cuando termine zurg.
+- **`Get-PSDrive` en una ventana no demuestra que el montaje haya fallado.** La unidad es visible para los procesos de la *misma sesión de inicio de sesión*, es decir, tus aplicaciones de escritorio, no para cada PowerShell que abras. Si `Z:` no aparece en una ventana, comprueba de dónde viene la sesión de esa ventana antes de dar por muerto el montaje.
 
-Si no necesitas Explorer en absoluto (una máquina sin interfaz, o clientes que hablan HTTP), nada de esto importa: ejecuta zurg como quieras y apunta a `http://localhost:9999/dav/` o a los endpoints. La regla de sesiones solo afecta a la letra de la unidad.
+Si no necesitas el Explorador en absoluto (un equipo sin pantalla o clientes que hablan HTTP), nada de esto importa: ejecuta zurg como quieras y apunta a `http://localhost:9999/dav/` o a los endpoints. La regla de la sesión solo afecta a la letra de la unidad.
 
 ## Acceder a zurg desde otra máquina {#reaching-zurg-from-another-machine}
 

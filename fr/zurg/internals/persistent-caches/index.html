@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062259326" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769064231" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -414,14 +414,13 @@
 <h1 id="persistent-read-caches">Caches de lecture persistants</h1>
 <p>Les entrées importées depuis des NZB, Real-Debrid, AllDebrid et TorBox conservent toutes leur état de bibliothèque dans <code translate="no" v-pre>data/*.zurgtorrent</code>. Ces fichiers décrivent la bibliothèque. Les caches de préparation de lecture et d&#x27;octets se trouvent à côté, si bien que modifier ou vider un cache dérivé ne réécrit pas la bibliothèque et ne fait pas perdre les tags, les noms ni les associations de comptes.</p>
 <h2 id="what-survives-a-restart">Ce qui survit à un redémarrage</h2>
-<p>Ce tableau et les paragraphes qui suivent sont en anglais, je les traduis en français.</p>
 <retype-table copy-text="| Cache | Emplacement | Travail évité |
 | --- | --- | --- |
-| Manifestes des documents NZB | `data/nzb-manifests/` | Analyser à nouveau du XML inchangé pour les noms, les tailles, la classification de récupération, les mots de passe et le nombre de segments |
-| Index des articles NZB | `data/nzb-index/` | Reconstruire les références d'articles ; utilisé par les modes `mmap` et `resident` |
+| Manifestes de documents NZB | `data/nzb-manifests/` | Analyser à nouveau du XML inchangé pour retrouver les noms, les tailles, la classification de récupération, les mots de passe et le nombre de segments |
+| Index d'articles NZB | `data/nzb-index/` | Reconstruire les références d'articles ; utilisé par les modes `mmap` et `resident` |
 | Articles Usenet décodés | `data/bytecache/articles/` | Récupérer et décoder en yEnc un article déjà lu |
-| Structures des archives | `data/archive-layouts/` | Relire les en-têtes d'archive pour reconstruire les plages de volumes, les entrées imbriquées et les décalages ZIP appris |
-| Blocs d'archive décompressés | `data/bytecache/decoded/` | Tout décoder à nouveau pour atteindre les plages d'octets conservées après un redémarrage ou un retour en arrière |
+| Dispositions d'archives | `data/archive-layouts/` | Relire les en-têtes d'archives pour reconstruire les plages de volumes, les entrées imbriquées et les décalages ZIP appris |
+| Blocs d'archives décompressés | `data/bytecache/decoded/` | Décoder à nouveau pour atteindre les plages d'octets conservées après un redémarrage ou un retour en arrière |
 | État des fournisseurs | `data/provider-cache/` | Reconstruire une fenêtre de téléchargements RD inchangée ou récupérer une nouvelle table de régions TorBox |
 | Liens de livraison | `data/linkcache/` | Résoudre à nouveau une URL encore valide |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -435,12 +434,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Manifestes des documents NZB</td>
+<td>Manifestes de documents NZB</td>
 <td><code translate="no" v-pre>data/nzb-manifests/</code></td>
-<td>Analyser à nouveau du XML inchangé pour les noms, les tailles, la classification de récupération, les mots de passe et le nombre de segments</td>
+<td>Analyser à nouveau du XML inchangé pour retrouver les noms, les tailles, la classification de récupération, les mots de passe et le nombre de segments</td>
 </tr>
 <tr>
-<td>Index des articles NZB</td>
+<td>Index d&#x27;articles NZB</td>
 <td><code translate="no" v-pre>data/nzb-index/</code></td>
 <td>Reconstruire les références d&#x27;articles ; utilisé par les modes <code translate="no" v-pre>mmap</code> et <code translate="no" v-pre>resident</code></td>
 </tr>
@@ -450,14 +449,14 @@
 <td>Récupérer et décoder en yEnc un article déjà lu</td>
 </tr>
 <tr>
-<td>Structures des archives</td>
+<td>Dispositions d&#x27;archives</td>
 <td><code translate="no" v-pre>data/archive-layouts/</code></td>
-<td>Relire les en-têtes d&#x27;archive pour reconstruire les plages de volumes, les entrées imbriquées et les décalages ZIP appris</td>
+<td>Relire les en-têtes d&#x27;archives pour reconstruire les plages de volumes, les entrées imbriquées et les décalages ZIP appris</td>
 </tr>
 <tr>
-<td>Blocs d&#x27;archive décompressés</td>
+<td>Blocs d&#x27;archives décompressés</td>
 <td><code translate="no" v-pre>data/bytecache/decoded/</code></td>
-<td>Tout décoder à nouveau pour atteindre les plages d&#x27;octets conservées après un redémarrage ou un retour en arrière</td>
+<td>Décoder à nouveau pour atteindre les plages d&#x27;octets conservées après un redémarrage ou un retour en arrière</td>
 </tr>
 <tr>
 <td>État des fournisseurs</td>
@@ -473,10 +472,22 @@
 </table>
 </div>
 </retype-table>
-<p>Les structures d&#x27;archive prennent en charge les entrées RAR/ZIP stockées ou compressées, les sources imbriquées, les plages chiffrées et les archives fractionnées prises en charge. Elles contiennent des références de source et des décalages, et non des lecteurs HTTP actifs. Les URL actuelles des fournisseurs sont rattachées lors de la restauration. Les structures incomplètes, avec des volumes manquants, sont reconstruites à partir de la source. Les décalages de charge utile ZIP appris sont enregistrés après la première lecture, sans récupérer d&#x27;en-tête pour chaque entrée pendant la liste d&#x27;un répertoire.</p>
-<p>Les manifestes NZB sont vérifiés par rapport à la taille du fichier source, à son heure de modification en nanosecondes et à la version de l&#x27;analyseur. <code translate="no" v-pre>mmap</code> restaure les métadonnées immédiatement et mappe l&#x27;index des articles au besoin. <code translate="no" v-pre>resident</code> charge cet index dans la mémoire heap. <code translate="no" v-pre>reparse</code> restaure les métadonnées immédiatement, mais analyse toujours le XML lorsque les références d&#x27;articles sont nécessaires. Les bibliothèques existantes construisent les manifestes lors de leur premier scan avec cette version ; l&#x27;enregistrement au démarrage s&#x27;applique aux scans suivants et aux redémarrages.</p>
-<p>Les requêtes simultanées AllDebrid et TorBox pour le même fichier non mis en cache sur un même compte partagent désormais une seule résolution. Annuler l&#x27;appel d&#x27;un demandeur n&#x27;annule pas la résolution d&#x27;un autre. RD conserve sa mutualisation existante. TorBox utilise les noms et les tailles déjà connus du catalogue lors de la résolution d&#x27;un fichier, au lieu de récupérer à nouveau ces détails.</p>
-<p>Les enregistrements de détails des fournisseurs dans <code translate="no" v-pre>data/info/</code> sont mis en mémoire cache après le premier décodage JSON par processus. Chaque réutilisation vérifie l&#x27;identité du fichier, sa taille et son heure de modification, et renvoie une copie indépendante. Les fichiers de bibliothèque et de détails sont remplacés de manière atomique.</p>
+<p>Les dispositions d&#x27;archives prennent en charge les entrées RAR/ZIP stockées et compressées, les sources imbriquées,
+les plages chiffrées et les archives fractionnées prises en charge. Elles contiennent des références de source et des
+décalages, et non des lecteurs HTTP actifs. Les URL de fournisseur actuelles sont rattachées à la restauration.
+Les dispositions incomplètes avec des volumes manquants sont reconstruites à partir de la source. Les décalages de charge utile ZIP
+appris sont enregistrés après la première lecture, sans récupérer d&#x27;en-tête pour chaque entrée pendant l&#x27;affichage d&#x27;un répertoire.</p>
+<p>Les manifestes NZB sont vérifiés par rapport à la taille du fichier source, à son heure de modification en nanosecondes et à la
+version de l&#x27;analyseur. <code translate="no" v-pre>mmap</code> restaure immédiatement les métadonnées et mappe l&#x27;index d&#x27;articles au besoin.
+<code translate="no" v-pre>resident</code> charge cet index dans la mémoire tas. <code translate="no" v-pre>reparse</code> restaure immédiatement les métadonnées, mais analyse quand même le XML
+lorsque les références d&#x27;articles sont nécessaires. Les bibliothèques existantes créent les manifestes lors de leur premier scan avec cette
+version ; l&#x27;enregistrement au démarrage s&#x27;applique aux scans suivants et aux redémarrages.</p>
+<p>Les requêtes simultanées AllDebrid et TorBox pour le même fichier non mis en cache, sur le même compte, partagent désormais une seule résolution.
+Annuler un appelant n&#x27;annule pas la résolution d&#x27;un autre appelant. RD conserve sa fusion existante des requêtes. TorBox utilise les noms
+et les tailles déjà connus du catalogue lors de la résolution d&#x27;un fichier, au lieu de les récupérer à nouveau.</p>
+<p>Les fiches de détail des fournisseurs dans <code translate="no" v-pre>data/info/</code> sont mémorisées après le premier décodage JSON par processus. Chaque réutilisation vérifie
+l&#x27;identité du fichier, sa taille et sa date de modification, puis renvoie une copie indépendante. Les fichiers de bibliothèque et de détail sont
+remplacés de manière atomique.</p>
 <h2 id="storage-budgets">Budgets de stockage</h2>
 <p>Ces paramètres optionnels de premier niveau sont exprimés en MiB et prennent effet après un redémarrage :</p>
 <div id="storage-budgets-code-1" class="codeblock-wrapper"><doc-codeblock>

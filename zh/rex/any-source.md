@@ -681,12 +681,10 @@ docker compose up -d
 
 ### 将 rex 迁移到另一台机器 {#move-rex-to-another-machine}
 
-以下是翻译内容：
+备份方法同 [step 5](#step-5-watch-something)，然后按 [移除 rex](#remove-rex) 第一个代码块的做法，在旧机器上永久停止 rex。在新机器上，先执行 [step 1](#step-1-install-rex)，但在把 rex 设为服务之前，先把备份中的文件复制到 rex 的文件夹里。对你的 Plex 应用来说，它还是同一台服务器，仍然已认领并已共享。然后：
 
-备份方法与 [第 5 步](#step-5-watch-something) 相同，然后按 [删除 rex](#remove-rex) 第一个代码块的做法，在旧机器上彻底停止 rex。在新机器上执行 [第 1 步](#step-1-install-rex)，但在把 rex 注册为服务之前，先把备份文件复制到 rex 的文件夹中。对你的 Plex 应用来说，这还是同一台服务器，仍然已认领并已共享。然后：
-
-- 按照 [第 4 步](#step-4-connect-your-app) 的做法，把应用改为新机器的局域网 IP。
-- 在 rex 在新机器上启动之前，把路由器的端口转发改到新机器，或者更新 IPv6 防火墙规则。rex-direct 域名保持不变，公网 IP 变化后会自动跟随。Tailscale serve 和 Caddy 需要在新机器上重新设置。
+- 按照 [step 4](#step-4-connect-your-app) 的方法，把你的应用改成新机器的局域网 IP。
+- 把路由器的端口转发改到新机器上；如果用的是 IPv6 防火墙规则，则要在 rex 在新机器上启动之前完成修改。rex-direct 这个名称保持不变，会自动跟随新的公网 IP。Tailscale serve 和 Caddy 需要在新机器上重新设置。
 
 ### 将 rex 迁移到另一个 Plex 账号 {#move-rex-to-another-plex-account}
 
@@ -698,6 +696,8 @@ rex 没有 version 命令。nightly 的日期写在下载的文件名里（`2026
 
 ### 移除 rex {#remove-rex}
 
+停止 rex 的运行:
+
 +++ Linux
 ```bash
 systemctl --user disable --now rex && rm ~/.config/systemd/user/rex.service
@@ -707,7 +707,7 @@ systemctl --user disable --now rex && rm ~/.config/systemd/user/rex.service
 launchctl unload ~/Library/LaunchAgents/com.rex.plist && rm ~/Library/LaunchAgents/com.rex.plist
 ```
 +++ Windows
-在管理员身份运行的 PowerShell 中：
+在以管理员身份运行的 PowerShell 中:
 
 ```powershell
 Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex
@@ -719,7 +719,7 @@ cd ~/rex && docker compose down
 ```
 +++
 
-然后停止你的应用向 rex 推送内容。在 app.plex.tv 中，用新账号打开 **Settings**，进入 **Authorized Devices**，按 **Servers** 筛选，然后移除 rex。删除路由器上的端口转发（或 IPv6 防火墙规则），并删除 rex 的文件夹。
+然后停止你的应用继续向 rex 推送。在 app.plex.tv 上用新账号登录，打开 **Settings**，再打开 **Authorized Devices**，按 **Servers** 筛选，然后移除 rex。删除路由器上的端口转发（或 IPv6 防火墙规则），并删除 rex 的文件夹。
 
 ### 获取帮助 {#getting-help}
 

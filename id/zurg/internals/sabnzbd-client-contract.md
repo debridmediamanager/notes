@@ -362,8 +362,10 @@ Kesetaraan string ordinal. Item di kategori `*` hanya diterima kalau kategori ya
 
 - `mode=retry&value={id}` (`SabnzbdProxy.cs:148-160`, response `{status, nzo_id}` →
   `Responses/SabnzbdRetryResponse.cs`). `ISabnzbdProxy.RetryDownload` tidak punya **pemanggil** di kedua repo.
-- `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, yaitu `mode=get_cats`) sepenuhnya **tidak dipakai** di kedua repo.
-- `Sabnzbd.ValidatePath` (`Sabnzbd.cs:576-592`) bersifat private dan tidak pernah dipanggil (mati).
+- `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, yaitu `mode=get_cats`) sepenuhnya **tidak direferensikan** di kedua repo.
+- `Sabnzbd.ValidatePath` (`Sabnzbd.cs:576-592`) bersifat private dan tidak pernah dipanggil (dead code).
+
+---
 
 ## 2. `SabnzbdDownloadStatus` dan `SabnzbdPriority` — anggota persis, penanganan unknown/null {#2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling}
 

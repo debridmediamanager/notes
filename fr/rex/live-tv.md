@@ -121,13 +121,11 @@ Sur macOS, arrêtez-le avec Ctrl+C, lancez `git pull` dans `~/rex-live-sports` p
 
 ## Ce qu'il ne peut pas faire {#what-it-cannot-do}
 
-Voici la traduction française :
-
-- **Rien n'est enregistré.** Plex Web et Plex pour Android n'affichent aucun bouton Enregistrer.
+- **Rien n'est enregistré.** Plex Web et Plex pour Android n'affichent aucun bouton d'enregistrement.
 - **Les guides sont associés par nom.** Une chaîne peut recevoir le guide d'un autre flux de la même marque, et beaucoup de chaînes d'événements n'en ont aucun.
-- **Un créneau trouve le flux d'un match à partir des équipes dans son nom.** Un flux nommé autrement (`nfl ravens`) n'est pas trouvé, et un match pour lequel aucun flux n'existe figure dans le guide mais ne se lance pas.
-- **Plex classe une émission sans numéro d'épisode comme un film, comme avec n'importe quel guide TV ; les matchs apparaissent donc aussi sous les films de What's On.**
-- **Le Live TV a été testé dans Plex Web et Plex pour Android.** Les autres applications Plex n'ont pas été essayées.
-- **Toute personne pouvant atteindre l'adresse de rex-live-sports peut lire à travers elle.** Gardez `listen` sur `127.0.0.1`.
+- **Un créneau trouve le flux d'un match grâce aux équipes indiquées dans son nom.** Un flux nommé autrement (`nfl ravens`) n'est pas trouvé, et un match pour lequel aucun flux n'existe apparaît dans le guide mais ne se lance pas.
+- **Plex classe une émission sans numéro d'épisode comme un film, comme pour n'importe quel guide TV ; les matchs apparaissent donc aussi dans les films de What's On.**
+- **Le TV en direct a été testé dans Plex Web et Plex pour Android.** Les autres applications Plex n'ont pas été essayées.
+- **Quiconque peut joindre l'adresse de rex-live-sports peut lire à travers elle.** Gardez `listen` sur `127.0.0.1`.
 
-Pour ajouter vos propres chaînes, avec un guide que vous possédez déjà, consultez [Créer des addons pour rex](addons.md#live-tv).
+Pour ajouter vos propres chaînes, avec un guide que vous avez déjà, voir [Créer des addons rex](addons.md#live-tv).

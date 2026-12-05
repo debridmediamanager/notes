@@ -43,7 +43,7 @@
 - [在 Sonarr 和 Radarr 中关注列表](https://notes.debridmediamanager.com/zh/zurg/guides/import-lists.md): Sonarr 和 Radarr 可以订阅一个剧集或电影列表。列表上的每个标题都会被添加并搜索。把 zurg 设为下载客户端后，每次抓取的内容都会落到你的 debrid 账户里，并像其他内容一样导入
 - [使用 Bazarr 获取字幕](https://notes.debridmediamanager.com/zh/zurg/guides/subtitles.md): Bazarr 为 Sonarr 和 Radarr 导入的内容查找字幕，并把每个字幕文件保存在对应视频旁边。使用 zurg 时，视频位于 __magic__ 中，字幕也在那里。指向 __magic__ 的 Plex 和 Jellyfin 媒体库会像读取磁盘上的任何字幕一样读取它，rex
 - [Whisparr](https://notes.debridmediamanager.com/zh/zurg/guides/whisparr.md): Whisparr 是用于成人电影和场景的 Radarr。它把 zurg 当作自己的 qBittorrent 客户端使用。抓取的内容会发送到你的 debrid 账户。导入只是重命名 __magic__ 里面的一个路径，不会下载或复制任何内容。
-- [__magic__，一个可以自行整理的目录](https://notes.debridmediamanager.com/zh/zurg/guides/magic.md): 零碎的其他 zurg 目录都是动态计算出来的。movies 会套用 movies 过滤器，__all__ 包含所有内容。
+- [__magic__，一个可以自行整理的目录](https://notes.debridmediamanager.com/zh/zurg/guides/magic.md): 每个其他的 zurg 目录都是动态计算出来的。movies 应用电影过滤器，__all__ 包含全部内容。 一个发布版本文件夹包含账户报告的内容。目录结构会在每次刷新时重建。
 - [重命名发布与文件](https://notes.debridmediamanager.com/zh/zurg/guides/renaming.md): zurg 的挂载目录只允许一种写操作：你可以重命名某个版本文件夹或其中的文件，位置不限。这个功能默认开启。不会复制任何内容，不会下载，也不会动你的网盘账户。新名称会保存在该版本旁边，并优先于 zurg 原本计算出的名称。
 - [一个 Docker Compose 文件搞定 zurg、Plex 和 rex](https://notes.debridmediamanager.com/zh/zurg/guides/docker-compose.md): 一份经过测试的 docker-compose.yml，可在一台 Linux 机器上同时运行 zurg、Plex Media Server 和 rex，从安装到在 Plex 中播放，并附上常见错误的解决办法。
 - [Plex 功能与能力](https://notes.debridmediamanager.com/zh/zurg/guides/plex.md): 是和 Plex Media Server 一起运行 rex，还是用 rex 替代它？从 Plex 迁移到 rex 说明了 zurg 中哪些内容要保留（包括你的 rclone 挂载），以及要删除 zurg 的哪些 Plex 设置。
@@ -80,10 +80,10 @@
 - [架构](https://notes.debridmediamanager.com/zh/zurg/internals/architecture.md): 这是一份关于 zurg 整体结构的地图：它是什么，各个部分如何衔接，以及每个包为什么存在。目标读者是即将修改代码的人：这里会点明关键的架构决策，以及那些很容易在不知不觉中被破坏的不变量。
 - [持久化读取缓存](https://notes.debridmediamanager.com/zh/zurg/internals/persistent-caches.md): 导入的 NZB、Real-Debrid、AllDebrid 和 TorBox 条目的库状态都保存在 data/*.zurgtorrent 里。这些文件描述的是库本身。读取准备数据和字节缓存都放在它们旁边，所以修改或清除派生缓存时，不会改写库，也不会丢失标签、名称和账户关联。
 - [debrid 基线](https://notes.debridmediamanager.com/zh/zurg/internals/debrid-baseline.md): zurg 在 debrid 路径上的成本和速度如何，适用于 Real-Debrid、AllDebrid 和 TorBox。这里没有竞争对手。挑战者是之后的 zurg 版本，而这份文件就是它需要超越的基准。
-- [Real-Debrid、AllDebrid 和 TorBox 上的种子生命周期](https://notes.debridmediamanager.com/zh/zurg/internals/torrent-lifecycle.md): 2026-08-30 使用真实账号测量。下文标为 observed 的内容都来自抓包结果。标为 inferred 的内容则不是来自抓包，文中会说明原因。
+- [Real-Debrid、AllDebrid 和 TorBox 上的种子生命周期](https://notes.debridmediamanager.com/zh/zurg/internals/torrent-lifecycle.md): 2026-08-30 用真实账号测得。下面标了 实测 的内容都来自抓包。标了 推断 的则没有抓包依据，我会说明原因。
 - [qBittorrent Web API 约定（Sonarr 和 Radarr 所用，develop 分支）](https://notes.debridmediamanager.com/zh/zurg/internals/qbittorrent-client-contract.md): 事实依据：从 raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... 以及 qbittorrent/qBittorrent/master 获取的文件，获取日期为 2026-08-27。下面每个行号都是从这些文件中读出的。
 - [zurg 命名](https://notes.debridmediamanager.com/zh/zurg/internals/naming.md): 几乎 zurg 显示的所有名称都是实时计算的，从不存储。一个发布版本的文件夹名、其中文件的名称，以及其缓存记录在磁盘上的文件名，都会在每次查找时根据种子重新推导。没有任何东西会把这些名称写下来再读回去，因为存储的名称就成了需要和库保持同步的第二份数据。而修复或 NZB 重新解析，恰恰会破坏这种同步。
-- [SABnzbd API 协议（Sonarr 和 Radarr 所用，develop 分支）](https://notes.debridmediamanager.com/zh/zurg/internals/sabnzbd-client-contract.md): 来源依据：2026-08-22 从 raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... 获取的文件。下面每个行号都是从这些文件里读出来的。
+- [SABnzbd API 协议（Sonarr 和 Radarr 所用，develop 分支）](https://notes.debridmediamanager.com/zh/zurg/internals/sabnzbd-client-contract.md): 事实来源：从 raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... 拉取的文件， 抓取日期为 2026-08-22。下面每个行号都是从这些文件中读取的。
 - [让 Plex 清理扫描与 zurg 自身的文件状态保持一致](https://notes.debridmediamanager.com/zh/zurg/internals/plex-trash-sweep.md): Plex 的 trash sweep 目前决定从 Plex 库中删除什么，依据是文件是否存在加上一个时间计时器。zurg 其实已经知道一件更有用的事：这个文件背后的内容是还能修复，还是已经永久失效。但它目前并没有用上这份信息。
 - [代理流超时回归](https://notes.debridmediamanager.com/zh/zurg/internals/stream-timeout-regression.md): zurg 把 download_timeout_secs 当成代理 HTTP 下载的总时长上限来用。它的默认值是 15 秒，所以只要某个上游响应的正文超过 15 秒才传完，就会被截断，哪怕数据一直在正常传输。
 - [移动被拒绝后导入为空](https://notes.debridmediamanager.com/zh/zurg/internals/rclone-move-refusal.md): 使用 rclone 1.72.0、本地优先的 union、VFS 完整缓存，以及 Sonarr 4.0.19.2979 所用的 .NET 6 File.Move(source, destination) 复现了该问题。

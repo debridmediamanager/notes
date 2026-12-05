@@ -39,12 +39,14 @@ removida*.
 
 ### O timer é um substituto para uma pergunta que o zurg consegue responder diretamente {#the-timer-is-a-proxy-for-a-question-zurg-can-answer-directly}
 
-`plex_trash_sweep_min_age_days` espera 14 dias antes de remover uma entrada, com a ideia de que o ícone vermelho da lixeira é o único aviso que o operador recebe de que o conteúdo sumiu, e que apagar a entrada destrói esse aviso.
+`plex_trash_sweep_min_age_days` espera 14 dias antes de remover uma entrada, com a ideia de que o ícone vermelho da lixeira é o único aviso que o operador recebe de que um conteúdo sumiu, e que apagar a entrada elimina esse aviso.
 
-A intenção está certa; o mecanismo é um palpite. Ele erra nos dois sentidos:
+A intenção está certa; o mecanismo é um chute. Ele erra nos dois sentidos:
 
-- Um torrent marcado como `infringing torrent` está **morto desde o início**. Deixar a entrada do Plex parada por duas semanas não ajuda ninguém, porque esperar não vai trazê-lo de volta.
+- Um torrent marcado como `infringing torrent` está **morto de imediato**. Deixar a entrada no Plex por duas semanas não ajuda ninguém, já que esperar não vai fazer ele voltar.
 - Um torrent que ainda está sendo tentado de novo pode levar **mais de 14 dias** para voltar. O timer apaga a entrada enquanto o zurg ainda está trabalhando nele. Esse é o erro pior, porque destrói uma entrada da biblioteca de um conteúdo que depois volta.
+
+---
 
 ## 2. Fatos verificados {#2-verified-facts}
 
@@ -94,8 +96,6 @@ Então os três níveis respondem a três perguntas diferentes, e **nenhum deles
 | `File.State` | se este arquivo está ok / quebrado / excluído | se ele está permanentemente morto |
 | `TorrentCopy.UnrepairableReason` | que a cópia desta conta está morta | nada sobre as outras contas |
 | `Torrent.UnrepairableReason` | que nenhuma conta consegue reparar isto | quanto do release é afetado |
-
-(Uma tradução anterior foi rejeitada: as linhas da tabela estavam diferentes. Mantenha a estrutura exatamente.)
 
 ### 2.2 Medições ao vivo (uma biblioteca de produção, 2026-08-16) {#22-live-measurements-a-production-library-2026-08-16}
 
@@ -240,28 +240,30 @@ elas nunca autorizam uma remoção que o código atual recusaria.
 
 | # | Passo | Arquivos |
 |---|---|---|
-| 0 | Confirme que a divisão entre permanente e recuperável é o critério certo, com uma contagem de simulação (dry-run) numa biblioteca real antes de qualquer exclusão | — |
-| 1 | `AllFilesBroken()` + testes unitários (release vazia, mista, toda quebrada, toda apagada) | `internal/torrent/` |
-| 2 | Consulta somente leitura de status: caminho → torrent → arquivo, retornando um valor de veredito pequeno | novo arquivo em `internal/torrent/` ou `internal/plexsweep/` |
-| 3 | Defina o tipo de veredito (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`) para que o sweep nunca lide diretamente com os internos do zurg | `internal/plexsweep` |
-| 4 | Conecte a consulta ao `Sweeper` por trás de uma interface, do mesmo jeito que `Mount`/`Library`/`Trash` já são | `internal/plexsweep/sweep.go` |
-| 5 | Aplique a tabela de decisão; mantenha a janela de idade como fallback de `StatusUnknown` | `internal/plexsweep/sweep.go` |
+| 0 | Confirme que a divisão entre permanente e recuperável é o critério certo, com uma contagem em dry-run numa biblioteca real, antes que qualquer coisa seja apagada | — |
+| 1 | `AllFilesBroken()` + testes unitários (release vazio, misto, todos quebrados, todos apagados) | `internal/torrent/` |
+| 2 | Consulta de status somente leitura: caminho → torrent → arquivo, retornando um pequeno valor de veredito | novo arquivo em `internal/torrent/` ou `internal/plexsweep/` |
+| 3 | Defina o tipo de veredito (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`) para que a varredura nunca lide diretamente com os detalhes internos do zurg | `internal/plexsweep` |
+| 4 | Conecte a consulta ao `Sweeper` atrás de uma interface, como `Mount`/`Library`/`Trash` já são | `internal/plexsweep/sweep.go` |
+| 5 | Aplique a tabela de decisão; mantenha a janela de idade como fallback para `StatusUnknown` | `internal/plexsweep/sweep.go` |
 | 6 | Injete o `TorrentManager` no ponto de chamada | `internal/app.go` |
-| 7 | Testes: um para cada linha da tabela de decisão, mais um teste de falha na consulta provando que um caso não resolvível nunca remove nada | `internal/plexsweep/sweep_test.go` |
+| 7 | Testes: um para cada linha da tabela de decisão, mais um teste de falha de consulta provando que o que não puder ser resolvido nunca é removido | `internal/plexsweep/sweep_test.go` |
 | 8 | Documentação: `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, e reescreva o rótulo do painel | docs + templates |
 
-Observação sobre a ordem: os passos 1–3 são apenas adições, sem mudança de comportamento, e podem entrar
-em um único commit; o passo 5 é o único que muda o que é apagado.
+Nota sobre a ordem: os passos 1 a 3 são apenas adições, sem mudança de comportamento, e podem entrar como um único commit. O passo 5 é o único que muda o que é apagado.
+
+---
 
 ## 6. Riscos e perguntas em aberto {#6-risks-and-open-questions}
 
-1. **Ordem de montagem.** Confirmado: `startPlexTrashSweep` é chamado em
-   `internal/app.go:268`, e `TorrentManager` é construído em `internal/app.go:285` — depois dele. A chamada precisa ser movida para depois, ou usar um setter. É preciso verificar se mais alguma coisa depende da posição atual.
-2. **Ambiguidade na busca.** Dois torrents cujas chaves colidem no mesmo componente de caminho. Resolução: se mais de um candidato corresponder, tratar como `StatusUnknown` em vez de escolher um.
-3. **`only_show_the_biggest_file`.** O diretório de filmes oculta arquivos, então um caminho do Plex pode apontar para um arquivo que não é o que o zurg serviria. A busca não pode presumir que o nome de arquivo do Plex aparece em `File.Path` exatamente como está.
-4. **Custo.** Construir o índice de chaves a cada varredura é O(biblioteca). Com alguns milhares de torrents isso é trivial, e a varredura roda diariamente. Construa o índice por varredura, não por item.
-5. ~~**O `Unfixable` algum dia é limpo?**~~ **Resolvido: sim.** `refresh.go:851-857` limpa quando um torrent é verificado e volta para `ok_torrent` ("all links intact, no broken files"), e `repair.go:165-181` limpa — a entrada e todas as cópias — quando um reparo é forçado. Ou seja, uma release recuperada não carrega uma condenação antiga, e o design não precisa se defender disso.
-6. **Os torrents quebrados mas presentes.** Fora do escopo aqui: o Plex nunca os marca como removidos, então a varredura nunca os vê. Vale notar que eles ficam invisíveis tanto para o Plex quanto para este recurso até que a reprodução falhe.
+1. **Ordem de inicialização.** Confirmado: `startPlexTrashSweep` é chamado em `internal/app.go:268`, e `TorrentManager` é construído em `internal/app.go:285`, ou seja, depois dele. A chamada precisa ser movida para depois, ou usar um setter. Precisa verificar se mais alguma coisa depende da posição atual.
+2. **Ambiguidade na busca.** Dois torrents cujas chaves colidem com o mesmo componente de caminho. Resolução: se mais de um candidato corresponder, tratar como `StatusUnknown` em vez de escolher um.
+3. **`only_show_the_biggest_file`.** O diretório de filmes oculta arquivos, então um caminho do Plex pode apontar para um arquivo que não é o que o zurg serviria. A busca não deve presumir que o nome de arquivo do Plex aparece em `File.Path` exatamente como está.
+4. **Custo.** Construir o índice de chaves a cada varredura é O(biblioteca). Com alguns milhares de torrents isso é irrelevante, e a varredura roda diariamente. Construir por varredura, não por item.
+5. ~~**`Unfixable` algum dia é limpo?**~~ **Resolvido: sim.** `refresh.go:851-857` limpa quando um torrent é verificado sem problemas e volta para `ok_torrent` ("all links intact, no broken files"), e `repair.go:165-181` limpa (a entrada e todas as cópias) quando um reparo é forçado. Assim, uma release recuperada não carrega uma condenação antiga, e o design não precisa se proteger contra isso.
+6. **Os torrents quebrados mas presentes.** Fora do escopo aqui: o Plex nunca os marca como removidos, então a varredura nunca os vê. Vale notar que eles ficam invisíveis tanto para o Plex quanto para esta funcionalidade até que a reprodução falhe.
+
+---
 
 ## 7. Como foi implementado (2026-08-16) {#7-how-it-was-implemented-2026-08-16}
 

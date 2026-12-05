@@ -343,8 +343,6 @@ return response.Ids.First();
   **`nzo_ids` precisa ser um array de strings não vazio.** `"nzo_ids": null` equivale a ausente
   (`NullValueHandling.Ignore` mantém a lista vazia do construtor) e falha do mesmo jeito.
 
-(Uma tradução anterior foi rejeitada: os trechos de código estavam diferentes. Mantenha a estrutura exatamente como está.)
-
 ### 1.9 Status da fila → `DownloadItemStatus` (`Sabnzbd.cs:60-103`) {#19-queue-status--downloaditemstatus-sabnzbdcs60-103}
 
 ```
@@ -378,9 +376,11 @@ Igualdade de string ordinal. Um item na categoria `*` só é aceito quando a cat
 ### 1.11 Modos que existem no proxy mas nunca são chamados {#111-modes-that-exist-in-the-proxy-but-are-never-called}
 
 - `mode=retry&value={id}` (`SabnzbdProxy.cs:148-160`, resposta `{status, nzo_id}` →
-  `Responses/SabnzbdRetryResponse.cs`). `ISabnzbdProxy.RetryDownload` **não tem nenhum caller** em nenhum dos dois repositórios.
+  `Responses/SabnzbdRetryResponse.cs`). `ISabnzbdProxy.RetryDownload` **não tem nenhum chamador** em nenhum dos dois repositórios.
 - `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, ou seja, `mode=get_cats`) está **totalmente sem referência** nos dois repositórios.
 - `Sabnzbd.ValidatePath` (`Sabnzbd.cs:576-592`) é privado e nunca é chamado (código morto).
+
+---
 
 ## 2. `SabnzbdDownloadStatus` e `SabnzbdPriority` — membros exatos, tratamento de desconhecido/nulo {#2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling}
 
@@ -454,11 +454,13 @@ namespace NzbDrone.Core.Download.Clients.Sabnzbd
 }
 ```
 
-- **Nenhum conversor por propriedade.** O `StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }` registrado globalmente (`Json.cs:32`) cuida disso.
-- Um **nome desconhecido gera exceção** (Newtonsoft `EnumUtils.ParseEnum` → `JsonSerializationException`), e como `GetQueue`/`GetHistory` usam `Json.Deserialize` (e não Try), a chamada inteira de fila ou histórico falha. **Nunca envie um status fora desta lista.**
-- Envie os nomes canônicos do SAB exatamente como acima (`"Downloading"`, `"QuickCheck"`, `"Completed"`, `"Failed"`, `"Propagating"`, ...). O casamento de enum do Newtonsoft até aceita sem diferenciar maiúsculas de minúsculas, mas a grafia exata é a única coisa em que vale a pena confiar.
+- **Sem conversor por propriedade.** O `StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }` (`Json.cs:32`) registrado globalmente cuida disso.
+- Um **nome desconhecido gera exceção** (Newtonsoft `EnumUtils.ParseEnum` → `JsonSerializationException`). Como `GetQueue`/`GetHistory` usam `Json.Deserialize` (e não Try), a chamada inteira de fila ou histórico falha. **Nunca envie um status que não esteja nesta lista.**
+- Use exatamente os nomes canônicos do SAB, como acima (`"Downloading"`, `"QuickCheck"`, `"Completed"`, `"Failed"`, `"Propagating"`, ...). O casamento de enum do Newtonsoft até aceita sem diferenciar maiúsculas de minúsculas, mas o formato exato é a única coisa em que vale a pena confiar.
 - Inteiros também são aceitos (`AllowIntegerValues` é true por padrão), mas não os use.
-- Um `null` em JSON para `status` é ignorado por causa do `NullValueHandling.Ignore` e o membro continua como `Grabbing` (0): um slot da fila vira `Queued` silenciosamente, e um slot do histórico vira `Downloading` silenciosamente. Sempre envie um status explícito.
+- Um `null` em JSON para `status` é ignorado por `NullValueHandling.Ignore` e o membro continua `Grabbing` (0). Ou seja, um slot da fila vira `Queued` em silêncio, e um slot do histórico vira `Downloading` em silêncio. Sempre envie um status explícito.
+
+---
 
 ## 3. `get_config`: exatamente o que é lido, e as regras de validação {#3-get_config-exactly-what-is-read-and-the-validation-rules}
 
@@ -934,8 +936,8 @@ switch (importMode)
 
 ### 5.5 Uma falha no Move volta para uma cópia? — **Não. Uma falha no Move é uma falha na importação.** {#55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import}
 
-`src/NzbDrone.Common/Disk/DiskTransferService.cs` (idêntico byte a byte entre os dois repositórios — verificado).
-`TransferFile`, `:256-392`; o branch `TransferMode.Move` em `:360-389`:
+`src/NzbDrone.Common/Disk/DiskTransferService.cs` (byte a byte idêntico entre os dois repositórios — verificado).
+`TransferFile`, `:256-392`; o ramo `TransferMode.Move` em `:360-389`:
 
 ```csharp
 if (mode.HasFlag(TransferMode.Move))
@@ -960,8 +962,8 @@ if (mode.HasFlag(TransferMode.Move))
 }
 ```
 
-- O **único** fallback de cópia é o caso especial `isCifs && !isSameMount` em `:378-385`, baseado em `targetMount.DriveFormat == "cifs"` (`:342`). Ele é escolhido *logo no início* a partir do formato do drive, nunca como reação a uma falha.
-- `TryMoveFileVerified` (`:487-503`) captura a exceção, chama `RollbackPartialMove` (a não ser que a exceção seja `FileAlreadyExistsException`) e **relança** a exceção:
+- O **único** fallback de cópia é o caso especial `isCifs && !isSameMount` em `:378-385`, baseado em `targetMount.DriveFormat == "cifs"` (`:342`). Ele é escolhido *logo de início* pelo formato do drive, nunca como reação a uma falha.
+- `TryMoveFileVerified` (`:487-503`) captura a exceção, chama `RollbackPartialMove` (a menos que a exceção seja `FileAlreadyExistsException`) e **relança**:
 
 ```csharp
 private void TryMoveFileVerified(string sourcePath, string targetPath, long originalSize)
@@ -981,11 +983,13 @@ private void TryMoveFileVerified(string sourcePath, string targetPath, long orig
 
 - `VerifyFile` (`:505-524`) compara o tamanho do destino com o tamanho da origem, espera 3 s (`WaitForIO`, `:467-471`), verifica de novo e então lança `IOException("File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.")`.
 - Essa `IOException` sobe por `EpisodeFileMovingService.TransferFile` (`:151`) até o `catch (Exception e)` genérico em `ImportApprovedEpisodes.cs:218-222` (Radarr `:197-201`), gerando `ImportResult(importDecision, "Failed to import episode")` / `"Failed to import movie"`. **Nenhuma cópia é tentada.**
-- Outras `IOException`s de verificação prévia no mesmo método: origem == destino (`:270`, `:277`) e "Destination cannot be a child of the source" (`:312-315`).
+- Outras `IOException`s de verificação prévia no mesmo método: origem == destino (`:270`, `:277`), e "Destination cannot be a child of the source" (`:312-315`).
 
-Uma ressalva, e ela é um fato do runtime do .NET, não código do Sonarr: `DiskProviderBase.MoveFileInternal` (`src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301`) é um `File.Move` simples, e o .NET no Unix faz fallback para copiar e apagar quando `rename()` retorna `EXDEV`. Ou seja, um move entre sistemas de arquivos diferentes geralmente ainda funciona — como fallback em *tempo de execução*, não do Sonarr. O que **não** é tolerado é um destino com tamanho diferente da origem, ou qualquer exceção que o próprio `File.Move` lance (EACCES, EPERM, EROFS na origem, …).
+Ressalva, e é um fato do runtime do .NET, não código do Sonarr: `DiskProviderBase.MoveFileInternal` (`src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301`) é um `File.Move` simples, e o .NET no Unix cai para cópia + exclusão quando `rename()` retorna `EXDEV`. Ou seja, um move entre sistemas de arquivos normalmente ainda funciona — como fallback de *runtime*, não do Sonarr. O que **não** é tolerado é um destino cujo tamanho difere da origem, ou qualquer exceção que o próprio `File.Move` gere (EACCES, EPERM, EROFS na origem, …).
 
 `TransferFolder` (`:44-137`) é usado por outros caminhos de código; repare em `:124-131` — depois de um Move de pasta, ele se recusa a apagar a origem se ainda restarem mais de 100 MB de arquivos (`IOException("Large files still exist in {sourcePath} after folder move, not deleting source folder")`).
+
+---
 
 ## 6. As duas verificações de saúde {#6-the-two-health-checks}
 
@@ -1050,60 +1054,65 @@ na linha `:17`. O resultado é `HealthCheckResult.Warning` com a âncora `#downl
 interpola `folder.FullPath` no Sonarr e `folder.Path` no Radarr (`:60` nos dois). Ambas ignoram silenciosamente `DownloadClientException` e `HttpRequestException` (log de debug) e registram qualquer outra exceção
 como erro.
 
-(Uma tradução anterior foi rejeitada: os trechos de código não batiam. Mantenha a estrutura exatamente como está.)
-
 ### 6.2 `RemotePathMappingCheck` — o caminho do cliente local (`src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs`) {#62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs}
 
-Curto-circuito em `:51-54`: se `EnableCompletedDownloadHandling` estiver desligado, a verificação não faz nada.
+Curto-circuito em `:51-54`: se `EnableCompletedDownloadHandling` estiver desativado, a verificação não faz nada.
 
 Para cada `folder` em `client.GetStatus().OutputRootFolders`:
 
 1. **`!folder.IsValid`** (`:68`) — `OsPath.IsValid` = `_path.IsPathValid(PathValidationType.CurrentOs)`
-   (`OsPath.cs:228`). Fora do Windows, isso se reduz a `path.StartsWith("/")` mais uma verificação de `Path.GetInvalidPathChars()` (`PathExtensions.cs:143-182`, `:403-411`). Erros, nesta ordem:
-   - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage` (chave no Radarr: `RemotePathMappingCheckWrongOSPath`), âncora `#bad-remote-path-mapping`
+   (`OsPath.cs:228`). Em sistemas não-Windows, isso se reduz a `path.StartsWith("/")` mais uma varredura com `Path.GetInvalidPathChars()` (`PathExtensions.cs:143-182`, `:403-411`). Erros, em ordem:
+   - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage` (chave do Radarr: `RemotePathMappingCheckWrongOSPath`), âncora `#bad-remote-path-mapping`
    - `_osInfo.IsDocker` → …`BadDockerPath`, âncora `#docker-bad-remote-path-mapping`
    - caso contrário → …`LocalWrongOSPath`, âncora `#bad-download-client-settings`
-2. Se **`!_diskProvider.FolderExists(folder.FullPath)`** (`:115`):
+2. **`!_diskProvider.FolderExists(folder.FullPath)`** (`:115`):
    - `_osInfo.IsDocker` → …`DockerFolderMissing`, `#docker-bad-remote-path-mapping`
    - `!status.IsLocalhost` → …`LocalFolderMissing`, `#bad-remote-path-mapping`
    - caso contrário → …`GenericPermissions`, `#permissions-error`
 
-**Para um cliente local (`IsLocalhost` verdadeiro, sem Docker), isso se reduz a exatamente dois requisitos:**
-a pasta raiz de saída informada precisa ser um caminho absoluto *para o sistema operacional em que o Sonarr/Radarr roda*, e ela precisa **existir no host do Sonarr/Radarr** como um diretório. `/mnt/zurg/__magic__/__all__` precisa estar visível para o processo do *arr, não só para o emulador. **Não existe verificação de permissão de escrita aqui.**
+**Para um cliente local (`IsLocalhost` verdadeiro, sem ser Docker), isso se reduz a exatamente dois requisitos:**
+a pasta raiz de saída informada precisa ser um caminho absoluto *para o SO em que o Sonarr/Radarr roda*, e
+ela precisa **existir no host do Sonarr/Radarr** como diretório. `/mnt/zurg/__magic__/__all__` precisa estar visível para o
+processo do *arr, não só para o emulador. **Não há verificação de gravação aqui.**
 
-A sobrecarga orientada a eventos (`:178-368`) dispara em `EpisodeImportFailedEvent` (no Radarr: `MovieImportFailedEvent`) e, o que é importante, chama `client.GetItems()` de novo para buscar o `OutputPath` do download que falhou (`:232`).
+A sobrecarga orientada a eventos (`:178-368`) dispara em `EpisodeImportFailedEvent` (Radarr:
+`MovieImportFailedEvent`) e, o que merece atenção, chama `client.GetItems()` de novo para buscar o `OutputPath` do download que falhou (`:232`).
 
-Nenhuma verificação de saúde exige que a pasta de saída seja *gravável*. `FolderWritable` (`DiskProviderBase.cs:126-143` no Sonarr / `:127-144` no Radarr) — que grava e apaga `sonarr_write_test.txt` / `radarr_write_test.txt` — é usada por `RootFolderService.Add` (Sonarr `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`) e por `DownloadClientBase.TestFolder` (`:167-187`), e **`TestFolder` nunca é chamada pelo cliente SAB.**
+Nenhuma verificação de saúde exige que a pasta de saída seja *gravável*. `FolderWritable` (`DiskProviderBase.cs:126-143` Sonarr / `:127-144` Radarr) — que escreve e apaga `sonarr_write_test.txt` / `radarr_write_test.txt` — é usado por `RootFolderService.Add` (Sonarr `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`) e por `DownloadClientBase.TestFolder` (`:167-187`), e **`TestFolder` nunca é chamado pelo cliente SAB.**
+
+---
 
 ## 7. Sonarr vs Radarr — o diff completo {#7-sonarr-vs-radarr--the-complete-diff}
 
-Todos os arquivos baixados foram comparados com diff. Resultados:
+**Todos os arquivos baixados foram comparados. Resultados:**
 
-**Idênticos byte a byte, exceto por um BOM UTF-8 nas cópias do Sonarr** (os números de linha, portanto, batem exatamente):
+**Idênticos byte a byte, exceto pela UTF-8 BOM nas cópias do Sonarr** (portanto, os números de linha coincidem exatamente):
 
 `SabnzbdCategory.cs` (sem BOM em nenhum dos lados, realmente idêntico), `SabnzbdDownloadStatus.cs`,
 `SabnzbdPriority.cs`, `SabnzbdFullStatus.cs`, `SabnzbdJsonError.cs`, `SabnzbdQueue.cs`,
 `SabnzbdQueueItem.cs`, `SabnzbdHistory.cs`, `SabnzbdHistoryItem.cs`,
-`JsonConverters/*.cs` (os três), `Responses/*.cs` (todos os seis),
+`JsonConverters/*.cs` (os três), `Responses/*.cs` (os seis),
 `src/NzbDrone.Common/Disk/DiskTransferService.cs`, `src/NzbDrone.Core/Download/DownloadEventHub.cs`.
 
-**Diferem apenas pela renomeação `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie` (sem mudança no número de linhas, mesmos números de linha):**
+**Diferem apenas pela renomeação de `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie` (sem mudança no número de linhas, mesmos números de linha):**
 
-- `Sabnzbd.cs` — `:40-52` (`AddFromNzbFile`; o teste de recência do Radarr é `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`, enquanto o do Sonarr é `remoteEpisode.IsRecentEpisode()`), `:190`, `:251`, `:265/269/273`, `:458`, e todos os nomes de campo `NzbDroneValidationFailure` em `TestCategory` (`"TvCategory"` → `"MovieCategory"`).
+- `Sabnzbd.cs` — `:40-52` (`AddFromNzbFile`; o teste de recência do Radarr é `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`, enquanto o do Sonarr é `remoteEpisode.IsRecentEpisode()`), `:190`, `:251`, `:265/269/273`, `:458`, e todos os nomes de campo de `NzbDroneValidationFailure` em `TestCategory` (`"TvCategory"` → `"MovieCategory"`).
 - `SabnzbdProxy.cs` — `:50`, `:122-124`, `:138-140`.
-- `SabnzbdSettings.cs` — padrões `TvCategory = "tv"` vs `MovieCategory = "movies"`; `RecentTvPriority`/`OlderTvPriority` vs `RecentMoviePriority`/`OlderMoviePriority` (ambos com padrão `(int)SabnzbdPriority.Default`). Fora isso, o validador é idêntico: `Host` válido, `Port` de 1 a 65535, `ApiKey` obrigatório quando o username está em branco, `Username`/`Password` obrigatórios quando o ApiKey está em branco, categoria `NotEmpty` **como aviso**.
-- `UsenetClientBase.cs` — o Radarr também define `request.AllowAutoRedirect = true` (`:51`) e trata HTTP `410 Gone` como `404` (`:63`) ao buscar o NZB no indexador. **Isso diz respeito ao indexador, não ao SAB.**
-- `DownloadClientBase.cs` — apenas o texto literal "Sonarr"/"Radarr" no texto de detalhe de `TestFolder`.
-- `RemotePathMappingCheck.cs` — nomes das chaves de localização (`RemotePathMapping*HealthCheckMessage` vs `RemotePathMappingCheck*`), `EpisodeImportFailedEvent` vs `MovieImportFailedEvent`, mais o `[CheckOn(ProviderAddedEvent<IDownloadClient>)]` extra do Radarr. **Os predicados são idênticos.**
-- `DiskProviderBase.cs` — o arquivo de teste do `FolderWritable` é `sonarr_write_test.txt` vs `radarr_write_test.txt` (Sonarr `:132`, Radarr `:133`).
+- `SabnzbdSettings.cs` — valores padrão `TvCategory = "tv"` vs `MovieCategory = "movies"`; `RecentTvPriority`/`OlderTvPriority` vs `RecentMoviePriority`/`OlderMoviePriority` (ambos usam `(int)SabnzbdPriority.Default` como padrão). O validador é, no mais, idêntico: `Host` válido, `Port` de 1–65535, `ApiKey` obrigatório quando o username estiver em branco, `Username`/`Password` obrigatórios quando ApiKey estiver em branco, categoria `NotEmpty` **como aviso**.
+- `UsenetClientBase.cs` — o Radarr também define `request.AllowAutoRedirect = true` (`:51`) e trata o HTTP `410 Gone` como `404` (`:63`) ao buscar o NZB no indexador. **Isso diz respeito ao indexador, não ao SAB.**
+- `DownloadClientBase.cs` — apenas os textos "Sonarr"/"Radarr" literais no detalhe de `TestFolder`.
+- `RemotePathMappingCheck.cs` — nomes das chaves de localização (`RemotePathMapping*HealthCheckMessage` vs `RemotePathMappingCheck*`), `EpisodeImportFailedEvent` vs `MovieImportFailedEvent`, além do `[CheckOn(ProviderAddedEvent<IDownloadClient>)]` extra do Radarr. **Os predicados são idênticos.**
+- `DiskProviderBase.cs` — arquivo de teste do `FolderWritable`, `sonarr_write_test.txt` vs `radarr_write_test.txt` (Sonarr `:132`, Radarr `:133`).
 
-**Diferença real de comportamento — exatamente uma:**
+**Diferença de comportamento real, exatamente uma:**
 
 - **`DownloadClientRootFolderCheck.cs:51`.** O Sonarr avisa apenas em `PathEquals`; o Radarr também avisa quando uma pasta raiz é ancestral da pasta de saída. Tabela completa na §6.1.
 
-Todo o resto — modos, parâmetros, formatos JSON, enums, conversores, `CheckForError`, `RemoveItem`, `DeleteItemData`, modo de transferência, `DiskTransferService` — é idêntico. **Um único emulador atende aos dois.**
+Todo o resto (modos, parâmetros, formatos JSON, enums, conversores, `CheckForError`, `RemoveItem`, `DeleteItemData`, modo de transferência, `DiskTransferService`) é idêntico. **Um único emulador atende aos dois.**
 
-Padrões de configuração idênticos nos dois: `DownloadClientHistoryLimit = 60`, `RemoveCompletedDownloads = true`, `RemoveFailedDownloads = true`.
+Os valores padrão de configuração são idênticos nos dois: `DownloadClientHistoryLimit = 60`, `RemoveCompletedDownloads = true`, `RemoveFailedDownloads = true`.
+
+---
 
 ## 8. Exemplos de payloads mínimos mas completos {#8-minimal-but-complete-example-payloads}
 
@@ -1416,9 +1425,9 @@ exibida exatamente como veio, mas não é classificada.
 
 ## Configurando uma janela de conclusão maior {#configuring-a-larger-completion-window}
 
-Os dois clientes usam 60 como padrão para `DownloadClientHistoryLimit`. O zurg espelha essa janela quando guarda o excedente já concluído na `queue`. Se você aumentar só o limite do cliente, alguns jobs vão aparecer tanto na fila quanto no histórico, e a fila é que prevalece.
+Ambos os clientes usam 60 como padrão para `DownloadClientHistoryLimit`. O zurg espelha essa janela quando mantém o excedente concluído na `queue`. Aumentar só o limite do cliente faria algumas tarefas aparecerem na fila e no histórico ao mesmo tempo, e nesse caso a fila tem prioridade.
 
-Para uma fila grande, defina `sabnzbd.history_limit` no zurg e `DownloadClientHistoryLimit` nos clientes com o mesmo valor, por exemplo 500. Isso expõe mais jobs concluídos e com falha a cada consulta. Deixe o zurg no menor limite do cliente quando vários clientes usam valores diferentes. Essa configuração avançada do cliente não é exposta no recurso de configuração de download-client da API do Sonarr v4; faça backup e pare o cliente antes de editar a configuração salva dele.
+Para um acúmulo grande de tarefas, defina `sabnzbd.history_limit` no zurg e `DownloadClientHistoryLimit` nos clientes com o mesmo valor, por exemplo 500. Assim, mais tarefas concluídas e com falha aparecem a cada consulta. Quando vários clientes usam valores diferentes, deixe o zurg no menor limite de cliente. Essa configuração avançada do cliente não é exposta no recurso de configuração de cliente de download da API do Sonarr v4. Faça um backup e pare o cliente antes de editar a configuração armazenada.
 
 ```yaml
 sabnzbd:
@@ -1426,9 +1435,8 @@ sabnzbd:
   history_limit: 500
 ```
 
-O padrão continua sendo 60; valores zero e negativos usam esse padrão. Uma requisição de histórico de diagnóstico com um limite diferente nunca altera a janela configurada. Avisos que o cliente não consegue resolver ainda precisam de revisão; uma janela maior permite que outros jobs cheguem à importação enquanto esses avisos ocupam espaços no histórico.
+O padrão continua sendo 60. Valores zero e negativos também usam esse padrão. Uma requisição de histórico de diagnóstico com outro limite nunca altera a janela configurada. Avisos que o cliente não consegue resolver ainda precisam de revisão. Uma janela maior permite que outras tarefas cheguem à importação enquanto esses avisos ocupam espaços no histórico.
 
-A verificação de disponibilidade antes da conclusão amostra os primeiros dezesseis artigos e o último artigo de cada arquivo de conteúdo. Isso pega um artigo faltando no cabeçalho da mídia, que o antigo canário do primeiro artigo deixava passar. Ela baixa o primeiro artigo de cada arquivo de conteúdo, o que confere a identidade do artigo e se o corpo ainda está disponível (um provedor pode responder STAT para um artigo cujo corpo ele já removeu), mais artigos sorteados aleatoriamente até dezesseis corpos para um release com menos arquivos que isso, e no máximo sessenta e quatro corpos no total. Um corpo que o cache de artigos já tem não é baixado de novo. O STAT cobre o restante da amostra. Ela não valida todos os artigos nem prova que a mídia decodifica.
-
-As requisições STAT são agrupadas por arquivo, então a amostra usa uma reserva do pool em vez de dezessete, sem aumentar o limite de conexões da conta. Se um lote não puder ser usado, cai para STATs individuais.
-Falhas do servidor deixam o job na fila para nova tentativa; artigos ausentes confirmados geram um download com falha antes da primeira notificação de conclusão.
+A verificação de disponibilidade antes da conclusão amostra os primeiros dezesseis artigos e o último artigo de cada arquivo de conteúdo. Isso pega um artigo ausente no cabeçalho da mídia, que o antigo canário do primeiro artigo deixava passar. Ela baixa o primeiro artigo de cada arquivo de conteúdo, o que verifica a identidade do artigo e se o corpo ainda é servido (um provedor pode responder STAT para um artigo cujo corpo ele já retirou). Também sorteia artigos aleatoriamente, até dezesseis corpos para um lançamento com menos arquivos que isso, e no máximo sessenta e quatro corpos no total. Um corpo que o cache de artigos já tem não é buscado de novo. STAT cobre o restante da amostra. Ela não valida todos os artigos nem comprova que a mídia decodifica.
+As requisições STAT são agrupadas por arquivo, então a amostra usa uma única reserva do pool em vez de dezessete, sem aumentar o limite de conexões da conta. Um lote inutilizável volta para STATs individuais.
+Falhas do servidor deixam a tarefa na fila para nova tentativa. Artigos ausentes confirmados geram um download com falha antes da primeira notificação de conclusão.

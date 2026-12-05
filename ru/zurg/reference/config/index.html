@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -420,8 +420,8 @@
 <p>Если ваш конфиг был написан до появления поддержки нескольких аккаунтов, он всё равно запустится: верхнеуровневые ключи <code translate="no" v-pre>token:</code>, <code translate="no" v-pre>download_tokens:</code> и <code translate="no" v-pre>strm_link_token:</code> читаются так, как их и можно было понимать, то есть как один аккаунт Real-Debrid, и при запуске появляется предупреждение, что они устарели. Перенести их в запись <code translate="no" v-pre>providers</code> — единственное изменение, которое нужно внести в файл конфига, и делать это можно когда удобно: никакой другой ключ не был переименован, не изменил тип и не удалён.</p>
 <p>Однако это не единственное изменение. Несколько директив сохранили имя и значение, но теперь работают немного иначе, потому что код, который их читает, поменялся. Они перечислены в разделе <doc-anchor-trigger to="#what-else-changes-when-you-upgrade">Что ещё меняется при обновлении</doc-anchor-trigger> ниже — стоит прочитать, если вы фильтруете архивы, теги или дату добавления релиза.</p>
 <h3 id="the-one-change-to-make">Одно изменение, которое нужно сделать</h3>
-<p>Раньше один аккаунт Real-Debrid задавался тремя ключами верхнего уровня. Теперь все три живут внутри одной записи <code translate="no" v-pre>providers</code>.</p>
-<p>Раньше:</p>
+<p>Раньше один аккаунт Real-Debrid задавался тремя ключами верхнего уровня. Теперь все три переехали внутрь одной записи <code translate="no" v-pre>providers</code>.</p>
+<p>Было:</p>
 <div id="the-one-change-to-make-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">zurg: v1
 token: YOUR_RD_API_TOKEN
@@ -429,7 +429,7 @@ download_tokens:
   - ANOTHER_RD_API_TOKEN
 strm_link_token: RD_TOKEN_FOR_STRM</code></pre>
 </doc-codeblock></div>
-<p>Теперь:</p>
+<p>Стало:</p>
 <div id="the-one-change-to-make-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">zurg: v1
 providers:
@@ -439,10 +439,9 @@ providers:
       - ANOTHER_RD_API_TOKEN
     strm_link_token: RD_TOKEN_FOR_STRM</code></pre>
 </doc-codeblock></div>
-<p>Удали старые ключи после переноса. Если они остаются рядом с блоком <code translate="no" v-pre>providers</code>, который уже настраивает Real-Debrid, они игнорируются, а при запуске выводится предупреждение. Так два варианта никогда не смогут незаметно разойтись в том, какой токен актуален.</p>
-<p>Больше в файле ничего трогать не нужно: все остальные ключи сохранили имя и смысл, а конфиг, где единственным credential был <code translate="no" v-pre>token:</code>, требует только этой правки.</p>
-<p>Миграция необязательна. Конфиг без переноса всё равно запустится: три ключа будут прочитаны как один аккаунт Real-Debrid с именем <code translate="no" v-pre>realdebrid</code>, а при запуске будет указано, какие ключи прочитаны и что написать вместо них. Они помечены как устаревшие и не поддерживаются: новые возможности аккаунтов доступны только через запись <code translate="no" v-pre>providers</code>.</p>
-<p>Переменные окружения <code translate="no" v-pre>TOKEN</code> / <code translate="no" v-pre>RD_TOKEN</code> по-прежнему работают и по-прежнему автоматически создают конфиг при первом запуске.</p>
+<p>Когда значения перенесены, удалите старые ключи. Если они останутся рядом с блоком <code translate="no" v-pre>providers</code>, который уже настраивает Real-Debrid, они будут проигнорированы, а при запуске появится предупреждение. Так два набора настроек не смогут незаметно расходиться в том, какой токен действует. Больше в вашем файле ничего менять не нужно: все остальные ключи сохранили имя и смысл, а конфиг, где единственным учётными данными был <code translate="no" v-pre>token:</code>, требует только этой правки.</p>
+<p>Делать это необязательно. Конфиг без миграции всё равно запустится: три ключа будут прочитаны как один аккаунт Real-Debrid с именем <code translate="no" v-pre>realdebrid</code>, а при запуске программа назовёт прочитанные ключи и скажет, что записать вместо них. Эти ключи считаются устаревшими, а не поддерживаемыми: новые возможности аккаунтов доступны только через запись в <code translate="no" v-pre>providers</code>.</p>
+<p>Переменные окружения <code translate="no" v-pre>TOKEN</code> и <code translate="no" v-pre>RD_TOKEN</code> по-прежнему работают и, как и раньше, автоматически создают конфиг при первом запуске.</p>
 <h3 id="what-became-possible-that-you-may-want">Что стало возможным и может пригодиться</h3>
 <p>Ничего из этого не обязательно. Вот что дал блок <code translate="no" v-pre>providers</code>:</p>
 <retype-table copy-text="| Что теперь доступно | Где |
@@ -537,17 +536,18 @@ rclone_binary: &quot;Q://zurg//bin//rclone.exe&quot;</code></pre>
 <li>Не забудьте расширение <code translate="no" v-pre>.exe</code> у исполняемых файлов</li>
 </ul>
 <h2 id="1-essentials-setup-first">1. Основное (настройте в первую очередь)</h2>
-<retype-table copy-text="| Параметр | Тип | По умолчанию | Описание |
-|--------|------|---------|-------------|
-| `zurg` | строка | *(обязательно)* | Идентификатор версии конфигурации. Должен быть `v1`. Любое другое значение (включая отсутствие ключа) не даёт загрузить конфиг. |
-| `providers` | список | *(обязательно)* | Ваши аккаунты Debrid и Usenet, по одной записи на каждый. См. [Аккаунты](#accounts) ниже. Старые верхнеуровневые ключи `token`, `download_tokens` и `strm_link_token` устарели: они всё ещё работают и добавляют один аккаунт Real-Debrid, но при запуске выводится предупреждение. Если блок `providers` уже настраивает Real-Debrid, он важнее, а лишний ключ игнорируется. |
-| `mount_path` | строка | зависит от ОС | Путь в файловой системе, где находится ваш монтированный rclone. zurg использует его, чтобы сказать медиасерверам (Plex, Jellyfin, Emby), где искать файлы. Также используется как точка монтирования, когда `rclone_enabled` равен true. По умолчанию это `/mnt/zurg` (Linux), `/Volumes/Zurg` (macOS) или `Z:` (Windows). Пользователям Docker стоит указать `/zurg_mnt/zurg` и добавить монтирование томов `/zurg_mnt:/zurg_mnt:rshared` (см. [docker.md](../setup/docker.md)). |
-| `base_url` | строка | `&quot;&quot;` | Внешний URL вашего экземпляра zurg, доступный из сети. Вставляется в STRM-файлы, чтобы медиасерверы могли стримить контент. Если не задан, в STRM-файлах будут адреса `localhost`, которые не работают с других устройств. Используйте IP вашего Tailscale, IP локальной сети или домен через обратный прокси. Пример: `http://100.x.x.x:9999` |">
+<p>Это обязательные условия, без которых сервер не запустится.</p>
+<retype-table copy-text="| Опция | Тип | По умолчанию | Описание |
+|-------|-----|--------------|----------|
+| `zurg` | string | *(обязательно)* | Идентификатор версии конфигурации. Должен быть установлен в `v1`; любое другое значение (включая отсутствующий ключ) не даёт загрузить конфиг. |
+| `providers` | list | *(обязательно)* | Ваши аккаунты debrid и Usenet, по одной записи на каждый. См. [Аккаунты](#accounts) ниже. Ключи верхнего уровня `token`, `download_tokens` и `strm_link_token`, которые были до `providers`, устарели: они всё ещё загружаются и подключают один аккаунт Real-Debrid, а при запуске выводится предупреждение. Блок `providers`, в котором уже настроен Real-Debrid, имеет приоритет, и лишний ключ игнорируется. |
+| `mount_path` | string | зависит от ОС | Путь в файловой системе, где находится ваш монт rclone. zurg использует его, чтобы сообщить медиасерверам (Plex, Jellyfin, Emby), где искать файлы. Также используется как точка монтирования, когда `rclone_enabled` равно true. По умолчанию `/mnt/zurg` (Linux), `/Volumes/Zurg` (macOS) или `Z:` (Windows). Пользователям Docker следует установить это значение в `/zurg_mnt/zurg` с томом `/zurg_mnt:/zurg_mnt:rshared` (см. [docker.md](../setup/docker.md)). |
+| `base_url` | string | `&quot;&quot;` | Внешний доступный URL вашего экземпляра zurg. Встраивается в файлы STRM, чтобы медиасерверы могли воспроизводить контент. Если не задан, файлы STRM будут содержать URL с `localhost`, которые не будут работать с других устройств. Используйте ваш IP Tailscale, IP в локальной сети или домен за обратным прокси. Пример: `http://100.x.x.x:9999` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>Параметр</th>
+<th>Опция</th>
 <th>Тип</th>
 <th>По умолчанию</th>
 <th>Описание</th>
@@ -556,27 +556,27 @@ rclone_binary: &quot;Q://zurg//bin//rclone.exe&quot;</code></pre>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>zurg</code></td>
-<td>строка</td>
+<td>string</td>
 <td><em>(обязательно)</em></td>
-<td>Идентификатор версии конфигурации. Должен быть <code translate="no" v-pre>v1</code>. Любое другое значение (включая отсутствие ключа) не даёт загрузить конфиг.</td>
+<td>Идентификатор версии конфигурации. Должен быть установлен в <code translate="no" v-pre>v1</code>; любое другое значение (включая отсутствующий ключ) не даёт загрузить конфиг.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>providers</code></td>
-<td>список</td>
+<td>list</td>
 <td><em>(обязательно)</em></td>
-<td>Ваши аккаунты Debrid и Usenet, по одной записи на каждый. См. <doc-anchor-trigger to="#accounts">Аккаунты</doc-anchor-trigger> ниже. Старые верхнеуровневые ключи <code translate="no" v-pre>token</code>, <code translate="no" v-pre>download_tokens</code> и <code translate="no" v-pre>strm_link_token</code> устарели: они всё ещё работают и добавляют один аккаунт Real-Debrid, но при запуске выводится предупреждение. Если блок <code translate="no" v-pre>providers</code> уже настраивает Real-Debrid, он важнее, а лишний ключ игнорируется.</td>
+<td>Ваши аккаунты debrid и Usenet, по одной записи на каждый. См. <doc-anchor-trigger to="#accounts">Аккаунты</doc-anchor-trigger> ниже. Ключи верхнего уровня <code translate="no" v-pre>token</code>, <code translate="no" v-pre>download_tokens</code> и <code translate="no" v-pre>strm_link_token</code>, которые были до <code translate="no" v-pre>providers</code>, устарели: они всё ещё загружаются и подключают один аккаунт Real-Debrid, а при запуске выводится предупреждение. Блок <code translate="no" v-pre>providers</code>, в котором уже настроен Real-Debrid, имеет приоритет, и лишний ключ игнорируется.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>mount_path</code></td>
-<td>строка</td>
+<td>string</td>
 <td>зависит от ОС</td>
-<td>Путь в файловой системе, где находится ваш монтированный rclone. zurg использует его, чтобы сказать медиасерверам (Plex, Jellyfin, Emby), где искать файлы. Также используется как точка монтирования, когда <code translate="no" v-pre>rclone_enabled</code> равен true. По умолчанию это <code translate="no" v-pre>/mnt/zurg</code> (Linux), <code translate="no" v-pre>/Volumes/Zurg</code> (macOS) или <code translate="no" v-pre>Z:</code> (Windows). Пользователям Docker стоит указать <code translate="no" v-pre>/zurg_mnt/zurg</code> и добавить монтирование томов <code translate="no" v-pre>/zurg_mnt:/zurg_mnt:rshared</code> (см. <a href="../../setup/docker/">docker.md</a>).</td>
+<td>Путь в файловой системе, где находится ваш монт rclone. zurg использует его, чтобы сообщить медиасерверам (Plex, Jellyfin, Emby), где искать файлы. Также используется как точка монтирования, когда <code translate="no" v-pre>rclone_enabled</code> равно true. По умолчанию <code translate="no" v-pre>/mnt/zurg</code> (Linux), <code translate="no" v-pre>/Volumes/Zurg</code> (macOS) или <code translate="no" v-pre>Z:</code> (Windows). Пользователям Docker следует установить это значение в <code translate="no" v-pre>/zurg_mnt/zurg</code> с томом <code translate="no" v-pre>/zurg_mnt:/zurg_mnt:rshared</code> (см. <a href="../../setup/docker/">docker.md</a>).</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>base_url</code></td>
-<td>строка</td>
+<td>string</td>
 <td><code translate="no" v-pre>&quot;&quot;</code></td>
-<td>Внешний URL вашего экземпляра zurg, доступный из сети. Вставляется в STRM-файлы, чтобы медиасерверы могли стримить контент. Если не задан, в STRM-файлах будут адреса <code translate="no" v-pre>localhost</code>, которые не работают с других устройств. Используйте IP вашего Tailscale, IP локальной сети или домен через обратный прокси. Пример: <code translate="no" v-pre>http://100.x.x.x:9999</code></td>
+<td>Внешний доступный URL вашего экземпляра zurg. Встраивается в файлы STRM, чтобы медиасерверы могли воспроизводить контент. Если не задан, файлы STRM будут содержать URL с <code translate="no" v-pre>localhost</code>, которые не будут работать с других устройств. Используйте ваш IP Tailscale, IP в локальной сети или домен за обратным прокси. Пример: <code translate="no" v-pre>http://100.x.x.x:9999</code></td>
 </tr>
 </tbody>
 </table>
@@ -728,20 +728,19 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <p><strong>Раздающий торрент занимает один из активных слотов твоего тарифа, пока раздаётся.</strong> TorBox считает раздающий торрент так же, как загружающийся. На тарифах Essential, Standard и Pro доступно 3, 5 или 10 одновременных слотов, а раздача длится до 24 часов, 14 дней или 30 дней. Как только все слоты заняты раздающими торрентами, новые загрузки и репаки на этом аккаунте встанут, пока слот не освободится: либо когда закончится время раздачи, либо когда ты удалишь торрент в TorBox. Раздача также засчитывается как отдача по лимитам fair-use у TorBox. При <code translate="no" v-pre>never</code> ничего из этого не происходит, поэтому это значение по умолчанию.</p>
 <p><code translate="no" v-pre>auto</code> вообще не передаёт TorBox никаких предпочтений по раздаче, так что действует то, что написано в настройке раздачи твоего аккаунта. Если на аккаунте её никто не менял, это значит, что работает собственный Auto от TorBox. <code translate="no" v-pre>always</code> и <code translate="no" v-pre>never</code> переопределяют настройку аккаунта только для торрентов, которые добавляет zurg, а всё остальное на аккаунте не трогают.</p>
 <h4 id="usenet-accounts">Аккаунты Usenet</h4>
-<p>Тип <code translate="no" v-pre>nzb</code> — это не дебрид-сервис, а Usenet. Файлы <code translate="no" v-pre>.nzb</code>, которые ты кладёшь в каталог <code translate="no" v-pre>nzbs/</code>, превращаются в торренты в библиотеке, а чтение работает так: статьи загружаются с твоего новостного сервера и декодируются по запросу. Поддерживается только одна включённая запись <code translate="no" v-pre>nzb</code>, потому что обе будут сканировать один и тот же каталог. Дополнительные новостные серверы добавляй в <code translate="no" v-pre>nntp.servers</code> этой записи: они отдают ту же библиотеку, а не вторую копию.</p>
-<p>Запись <code translate="no" v-pre>nzb</code> рядом с записью <a href="../../providers/torbox-nzb/"><code translate="no" v-pre>torbox_nzb</code></a> тоже отклоняется по той же причине. Запускай этот тип в отдельном экземпляре со своим рабочим каталогом.</p>
+<p>Тип <code translate="no" v-pre>nzb</code> - это не дебрид-сервис, а Usenet. Файлы <code translate="no" v-pre>.nzb</code>, которые попадают в каталог <code translate="no" v-pre>nzbs/</code>, становятся торрентами в библиотеке, а чтение выполняется так: zurg запрашивает статьи с вашего новостного сервера и декодирует их по мере необходимости. Поддерживается только одна включённая запись <code translate="no" v-pre>nzb</code>, так как обе сканировали бы один и тот же каталог. Дополнительные новостные серверы указываются в <code translate="no" v-pre>nntp.servers</code> этой записи. Они работают с той же библиотекой, а не создают вторую копию. Запись <code translate="no" v-pre>nzb</code> рядом с записью <a href="../../providers/torbox-nzb/"><code translate="no" v-pre>torbox_nzb</code></a> тоже не принимается по той же причине. Запускайте этот тип в отдельном экземпляре со своим рабочим каталогом.</p>
 <retype-table copy-text="| Параметр | Тип | По умолчанию | Описание |
 |--------|------|---------|-------------|
 | `host` | string | *(обязательно)* | Имя хоста новостного сервера, например `news.example.com`. |
-| `port` | int | `563` с TLS, `119` без TLS | Порт новостного сервера. |
+| `port` | int | `563` с TLS, `119` без него | Порт новостного сервера. |
 | `tls` | bool | `false` | Оборачивает соединение в TLS. |
 | `username` | string | `&quot;&quot;` | Имя пользователя аккаунта. |
 | `password` | string | `&quot;&quot;` | Пароль аккаунта. |
-| `connections` | int | `8` | Допустимое число одновременных подключений для аккаунта. zurg читает именно столько потоков: одно соединение даёт только часть пропускной способности тарифа, поэтому стриминг должен загружать весь лимит, а не запрашивать статьи по одной. Если превысить то, что разрешает тариф, подключения будут отклоняться, так что указывай реальное число. |
-| `pipeline_depth` | int | `4` | Сколько статей zurg запрашивает сразу в одном соединении. Максимум — 8. Поставь `1` для сервера, который не может обрабатывать несколько команд одновременно. zurg сам переходит на 1 и выводит предупреждение, если пакеты постоянно рвутся. |
-| `socket_receive_buffer_kb` | int | не задано | Фиксирует буфер приёма ядра для каждого соединения на этом количестве KiB. Лучше оставить не заданным. Зафиксированный буфер перестаёт подстраиваться под ядро. В Linux это держит окно приёма около 64 KiB и на линии с любой задержкой теряет большую часть пропускной способности аккаунта. Параметр нужен для ядер, которые вообще не настраивают буфер, или для тех, у которых потолок задан слишком низко. |
+| `connections` | int | `8` | Допустимое число одновременных соединений аккаунта. zurg читает именно столько соединений. Одно соединение даёт только часть скорости тарифа, поэтому стриминг загружает всю доступную полосу, а не одну статью за раз. Если превысить лимит тарифа, соединения будут отклоняться, поэтому укажите реальное значение. |
+| `pipeline_depth` | int | `4` | Сколько статей zurg запрашивает сразу в одном соединении. Максимум 8. Поставьте `1`, если сервер не справляется с несколькими командами одновременно. Если пакеты постоянно обрываются, zurg сам переходит на 1 и выводит предупреждение. |
+| `socket_receive_buffer_kb` | int | не задано | Фиксирует буфер приёма ядра для каждого соединения на указанном количестве KiB. Оставьте не заданным. Зафиксированный буфер перестаёт настраивать ядро. В Linux это ограничивает окно приёма примерно 64 KiB и на канале с любой задержкой отнимает большую часть скорости аккаунта. Параметр нужен для ядер, которые вообще не настраивают буфер или у которых слишком низкий потолок. |
 | `cache_size_mb` | int | `512` | Сколько декодированных данных статей хранится в памяти. Лимит общий для всех читаемых файлов, а не на каждый файл. |
-| `servers` | list | `[]` | Дополнительные новостные аккаунты, на которые zurg переключается статья за статьёй. См. [несколько новостных серверов](#more-than-one-news-server). |">
+| `servers` | list | `[]` | Дополнительные новостные аккаунты, на которые zurg переходит постатейно при сбое. См. [несколько новостных серверов](#more-than-one-news-server). |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -762,7 +761,7 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <tr>
 <td><code translate="no" v-pre>port</code></td>
 <td>int</td>
-<td><code translate="no" v-pre>563</code> с TLS, <code translate="no" v-pre>119</code> без TLS</td>
+<td><code translate="no" v-pre>563</code> с TLS, <code translate="no" v-pre>119</code> без него</td>
 <td>Порт новостного сервера.</td>
 </tr>
 <tr>
@@ -787,19 +786,19 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <td><code translate="no" v-pre>connections</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>8</code></td>
-<td>Допустимое число одновременных подключений для аккаунта. zurg читает именно столько потоков: одно соединение даёт только часть пропускной способности тарифа, поэтому стриминг должен загружать весь лимит, а не запрашивать статьи по одной. Если превысить то, что разрешает тариф, подключения будут отклоняться, так что указывай реальное число.</td>
+<td>Допустимое число одновременных соединений аккаунта. zurg читает именно столько соединений. Одно соединение даёт только часть скорости тарифа, поэтому стриминг загружает всю доступную полосу, а не одну статью за раз. Если превысить лимит тарифа, соединения будут отклоняться, поэтому укажите реальное значение.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>pipeline_depth</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>4</code></td>
-<td>Сколько статей zurg запрашивает сразу в одном соединении. Максимум — 8. Поставь <code translate="no" v-pre>1</code> для сервера, который не может обрабатывать несколько команд одновременно. zurg сам переходит на 1 и выводит предупреждение, если пакеты постоянно рвутся.</td>
+<td>Сколько статей zurg запрашивает сразу в одном соединении. Максимум 8. Поставьте <code translate="no" v-pre>1</code>, если сервер не справляется с несколькими командами одновременно. Если пакеты постоянно обрываются, zurg сам переходит на 1 и выводит предупреждение.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>socket_receive_buffer_kb</code></td>
 <td>int</td>
 <td>не задано</td>
-<td>Фиксирует буфер приёма ядра для каждого соединения на этом количестве KiB. Лучше оставить не заданным. Зафиксированный буфер перестаёт подстраиваться под ядро. В Linux это держит окно приёма около 64 KiB и на линии с любой задержкой теряет большую часть пропускной способности аккаунта. Параметр нужен для ядер, которые вообще не настраивают буфер, или для тех, у которых потолок задан слишком низко.</td>
+<td>Фиксирует буфер приёма ядра для каждого соединения на указанном количестве KiB. Оставьте не заданным. Зафиксированный буфер перестаёт настраивать ядро. В Linux это ограничивает окно приёма примерно 64 KiB и на канале с любой задержкой отнимает большую часть скорости аккаунта. Параметр нужен для ядер, которые вообще не настраивают буфер или у которых слишком низкий потолок.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>cache_size_mb</code></td>
@@ -811,7 +810,7 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 <td><code translate="no" v-pre>servers</code></td>
 <td>list</td>
 <td><code translate="no" v-pre>[]</code></td>
-<td>Дополнительные новостные аккаунты, на которые zurg переключается статья за статьёй. См. <doc-anchor-trigger to="#more-than-one-news-server">несколько новостных серверов</doc-anchor-trigger>.</td>
+<td>Дополнительные новостные аккаунты, на которые zurg переходит постатейно при сбое. См. <doc-anchor-trigger to="#more-than-one-news-server">несколько новостных серверов</doc-anchor-trigger>.</td>
 </tr>
 </tbody>
 </table>
@@ -1054,7 +1053,6 @@ base_url: &quot;http://192.168.0.123:9999&quot;</code></pre>
 </div>
 </retype-table>
 <p>Тёплые открытия, пропускная способность стриминга и время запуска были неразличимы. <code translate="no" v-pre>mmap</code> выбран по умолчанию везде, где есть настоящий mapping, потому что он выигрывает по всем показателям, кроме диска. Холодное открытие тоже входит в это: mapping уже записанной арены это один системный вызов, а повторный разбор NZB это мегабайты XML. Режим стоит около 55 байт диска на статью и одну дополнительную запись на релиз во время сканирования. Индекс перезаписывается, когда меняется NZB, и удаляется, когда NZB удаляют. Выбирайте <code translate="no" v-pre>reparse</code> на хосте, где <code translate="no" v-pre>data/</code> не должна расти. В Windows mapping нет: индекс пришлось бы читать в кучу, а это обычная память плюс перезагрузка. Поэтому там значение по умолчанию остаётся <code translate="no" v-pre>resident</code>, а ленивый режим, который стоит выбрать, это <code translate="no" v-pre>reparse</code>.</p>
-<p>(Предыдущий перевод был отклонён: не совпали фрагменты кода. Сохраняйте структуру в точности.)</p>
 <h2 id="2-media-server-integration">2. Интеграция с медиасервером</h2>
 <p>Подключите zurg к вашему медиасерверу, чтобы обновления библиотеки, сопоставление метаданных и отслеживание списка желаемого работали автоматически.</p>
 <h3 id="premiumize-debrid-link-and-offcloud">Premiumize, Debrid-Link и Offcloud</h3>
@@ -1925,7 +1923,6 @@ ignore_renames: false</code></pre>
 <div id="directory-listing-cache-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">curl -s -o /dev/null -D - -X PROPFIND -H 'Depth: 1' http://localhost:9999/dav/__all__/ | grep -i x-zurg-listing</code></pre>
 </doc-codeblock></div>
-<p>(Предыдущий перевод был отклонён: строки таблицы отличались. Сохраняйте структуру в точности.)</p>
 <h3 id="__magic__-a-directory-you-can-organise"><code translate="no" v-pre>__magic__</code>, папка, которую можно упорядочить</h3>
 <p>Все остальные директории — это сохранённые фильтры: релиз лежит в <code translate="no" v-pre>movies</code>, потому что подходит под фильтр movies. Поэтому в библиотеке негде <em>что-то положить</em>. Исключение — <code translate="no" v-pre>__magic__</code>: <code translate="no" v-pre>__magic__/__all__</code> — точная копия <code translate="no" v-pre>__all__</code>, а корень рядом с ней ваш, и любой объект можно перенести из зеркала куда угодно в пространстве имён. Перемещение переписывает строку в <code translate="no" v-pre>data/magic.journal</code>, которая затем сворачивается в <code translate="no" v-pre>data/magic.json</code>. Байты не двигаются, торрент не переименовывается. Строки привязаны к хешу содержимого релиза, поэтому ремонт, который пересобирает релиз, не теряет то, куда вы что-то положили. Благодаря этому Radarr и Sonarr могут импортировать переименованием, а не копированием.</p>
 <p>Полное описание, включая то, что переживает ремонт, и что означает каждый отказ, — в <a href="../../guides/magic/">docs/magic.md</a>.</p>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -908,15 +908,14 @@ zurg [command]</code></pre>
 </div>
 </retype-table>
 <h3 id="zurg-nzb-share">zurg nzb-share</h3>
-<p>Собирает из ваших NZB набор, который можно опубликовать. На выходе получается папка с <code translate="no" v-pre>manifest.json</code> и одним <code translate="no" v-pre>.nzb.gz</code> на каждый релиз. Имя файла — хеш содержимого.</p>
-<p>Сначала каждый NZB очищается. Удаляются комментарии, DOCTYPE и метаданные водяных знаков. Также удаляются исходные имена файлов. Удаляются и постеры с датами, а каждому файлу ставится одна и та же фиксированная группа новостей. Дело в том, что некоторые индексаторы меняют все три при каждой загрузке. Отметки аккаунта, которые индексатор прячет в теме, заголовке или пароле, тоже вырезаются. В опубликованном наборе есть название релиза, но никогда не указывается аккаунт, который его скачал. Настоящие пароли к архивам остаются, потому что получателям они нужны, чтобы открыть релиз.</p>
-<p>Публикуйте папку на любом статическом хостинге. Подойдёт git-репозиторий, сайт на Pages или <code translate="no" v-pre>rclone serve</code>. Отчёт о том, что было вырезано, остаётся на вашем компьютере и выводится здесь. В нём как раз те идентификаторы, ради удаления которых и нужна очистка.</p>
+<p>Создаёт общий набор ваших NZB, который можно опубликовать. Результат — папка с <code translate="no" v-pre>manifest.json</code> и одним файлом <code translate="no" v-pre>.nzb.gz</code> на каждый релиз, названным по хешу содержимого. Каждый NZB сначала очищается. Удаляются комментарии, DOCTYPE и метаданные водяных знаков. Также удаляются исходные имена файлов. Удаляются и постеры с датами, а каждому файлу задаётся одна и та же фиксированная группа новостей, потому что некоторые индексаторы меняют все три при каждой загрузке. Отметки аккаунта, которые индексатор прячет в теме, заголовке или пароле, вырезаются. Опубликованная папка называет релиз, но никогда не называет аккаунт, который его скачал. Настоящие пароли к архивам остаются, потому что получателям они нужны, чтобы открыть релиз.</p>
+<p>Опубликовать папку можно где угодно, где есть статичный хостинг. Подойдёт репозиторий git. Подойдёт и сайт Pages, и <code translate="no" v-pre>rclone serve</code>. Аудит того, что было вырезано, остаётся на вашем компьютере и выводится здесь. В нём есть именно те идентификаторы, ради удаления которых и нужна очистка.</p>
 <retype-table copy-text="| Флаг | Что делает |
 |---|---|
-| `--from` | Папка с наблюдением, которой нужно поделиться. Обходится рекурсивно. По умолчанию `nzbs`. |
-| `--out` | Папка для результата. По умолчанию `nzb-share-&lt;timestamp&gt;`. |
-| `--title` | Название, которое записывается в manifest. |
-| `--filter` | Делится только путями источников, которые подходят под это регулярное выражение. |">
+| `--from` | Папка наблюдения, которой нужно поделиться. Обходится рекурсивно. По умолчанию `nzbs`. |
+| `--out` | Выходная папка. По умолчанию `nzb-share-&lt;timestamp&gt;`. |
+| `--title` | Название, которое записывается в манифест. |
+| `--filter` | Делится только путями источников, подходящими под это регулярное выражение. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -928,25 +927,25 @@ zurg [command]</code></pre>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>--from</code></td>
-<td>Папка с наблюдением, которой нужно поделиться. Обходится рекурсивно. По умолчанию <code translate="no" v-pre>nzbs</code>.</td>
+<td>Папка наблюдения, которой нужно поделиться. Обходится рекурсивно. По умолчанию <code translate="no" v-pre>nzbs</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--out</code></td>
-<td>Папка для результата. По умолчанию <code translate="no" v-pre>nzb-share-&lt;timestamp&gt;</code>.</td>
+<td>Выходная папка. По умолчанию <code translate="no" v-pre>nzb-share-&lt;timestamp&gt;</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--title</code></td>
-<td>Название, которое записывается в manifest.</td>
+<td>Название, которое записывается в манифест.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--filter</code></td>
-<td>Делится только путями источников, которые подходят под это регулярное выражение.</td>
+<td>Делится только путями источников, подходящими под это регулярное выражение.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Дашборд тоже может раздавать набор. См. <a href="../config/#public-nzb-sharing">Публичный обмен NZB</a>.</p>
+<p>Дашборд тоже может раздавать общий набор. См. <a href="../config/#public-nzb-sharing">Публичный обмен NZB</a>.</p>
 <h3 id="zurg-nzb-sync">zurg nzb-sync</h3>
 <p>Подтягивает общую библиотеку в вашу папку наблюдения. Он берёт <code translate="no" v-pre>manifest.json</code> шары по URL или из локального пути. Перед записью каждый NZB проверяется по хешу из манифеста. Сами байты скачивают ваши собственные аккаунты новостных серверов.</p>
 <div id="zurg-nzb-sync-code-1" class="codeblock-wrapper"><doc-codeblock>

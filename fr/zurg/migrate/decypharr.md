@@ -146,34 +146,36 @@ Parfois, les dossiers torrent diffèrent *systématiquement*. Une extension est 
 
 ## Basculer {#cut-over}
 
-**1. Active `__magic__`** puis redémarre. Les routes sont enregistrées au démarrage, donc un interrupteur du tableau de bord ne suffit pas : il faut redémarrer avant que l'espace de noms réponde.
+**Une seule voie, quelle que soit votre installation actuelle. Rien ici ne déplace d'octets.**
+
+**1. Activez `__magic__`** puis redémarrez. Les routes sont enregistrées au démarrage, donc une bascule dans le tableau de bord nécessite un redémarrage avant que l'espace de noms réponde.
 
 ```yaml
 magic:
   enabled: true
 ```
 
-**2. Crée les dossiers racines.** Ils vont à la racine de `__magic__`, à côté de `__all__` que zurg garde là. Pas `__magic__/__all__`, pas `__magic__` lui-même, et pas la racine du montage. Les deux \*arrs lèvent une alerte de contrôle de santé pour ces emplacements ; les dossiers frères n'en déclenchent aucune.
+**2. Créez les dossiers racines.** Ils vont à la racine de `__magic__`, à côté du `__all__` que zurg y conserve. Pas `__magic__/__all__`, pas `__magic__` lui-même, et pas la racine du montage. Sonarr et Radarr signalent un health check pour ces emplacements ; les frères et sœurs n'en déclenchent aucun.
 
-Avec Docker, les \*arrs doivent accéder à `__all__` et à ces dossiers racines via un seul volume. Les configurations decypharr montent souvent un dossier de téléchargements et un dossier média séparément. Deux volumes transforment chaque import en copie complète. Monte plutôt une seule fois le dossier parent du montage de zurg. Le [guide pas à pas](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders) le montre.
+Dans Docker, Sonarr et Radarr doivent atteindre `__all__` et ces dossiers racines via un seul volume. Les installations decypharr montent souvent un dossier de téléchargements et un dossier média séparément. Deux volumes transforment chaque import en copie complète. Montez plutôt le dossier parent du montage de zurg, une seule fois. Le [guide pas à pas](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders) le montre.
 
 ```bash
 mkdir -p /mnt/zurg/__magic__/tv /mnt/zurg/__magic__/movies
 ls /mnt/zurg/__magic__/__all__/   # your releases are already listed here
 ```
 
-`__magic__/__all__` reflète la bibliothèque, donc chaque release est présente avant que tu organises quoi que ce soit.
+`__magic__/__all__` reflète la bibliothèque, donc chaque release est présente avant que vous ne commenciez à organiser quoi que ce soit.
 
-**3. Organise.** Un `mv` à l'intérieur de `__magic__` écrit une ligne et ne déplace aucun octet.
+**3. Organisez-la.** Un `mv` à l'intérieur de `__magic__` écrit une ligne et ne déplace aucun octet.
 
 ```bash
 mv "/mnt/zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv" \
    "/mnt/zurg/__magic__/tv/The Show/Season 01/S01E01.mkv"
 ```
 
-**Si Sonarr et Radarr ont organisé ton ancienne bibliothèque, fais-la entrer avec un seul script.** Il renomme chaque fichier que l'ancienne bibliothèque relie vers un nouveau dossier racine sous `__magic__`. Chacun atterrit au chemin que le \*arr attend déjà. Rien n'est copié. Ensuite tu changes le dossier racine du \*arr sans le laisser rien déplacer. Les étapes et le script se trouvent sur [la page commune](index.md#coming-off-a-symlink-library). Ne laisse jamais un \*arr déplacer les fichiers lui-même. Cela franchit la frontière du montage : c'est une copie, et elle retélécharge ta bibliothèque.
+**Si Sonarr et Radarr ont organisé votre ancienne bibliothèque, transférez-la avec un seul script.** Il renomme chaque fichier auquel l'ancienne bibliothèque fait un lien vers un nouveau dossier racine sous `__magic__`. Chacun atterrit au chemin que l'*arr attend déjà. Rien n'est copié. Ensuite, vous changez le dossier racine de l'*arr sans lui laisser déplacer quoi que ce soit. Les étapes et le script se trouvent sur [la page commune](index.md#coming-off-a-symlink-library). Ne laissez jamais un *arr déplacer les fichiers lui-même. Cela franchit la frontière du montage. C'est une copie, et elle télécharge votre bibliothèque.
 
-Le script a besoin d'une fonction `zurg_path` pour les liens de decypharr. Enregistre-la sous `zurg_path.sh` à côté de lui et règle `OLDMOUNT` sur l'emplacement où decypharr est monté.
+Le script a besoin d'une fonction `zurg_path` pour les liens de decypharr. Enregistrez-la sous `zurg_path.sh` à côté de lui, et définissez `OLDMOUNT` à l'endroit où decypharr est monté.
 
 ```bash
 OLDMOUNT=/mnt/decypharr         # decypharr's mount, where the old links point
@@ -193,13 +195,13 @@ zurg_path() {
 }
 ```
 
-Un lien vers une release debrid ou une release NZB multi-fichiers désigne le même fichier sur les deux serveurs. decypharr a renommé deux types de releases NZB. Il a nommé une vidéo isolée d'après le job, et il a fusionné le dossier et le fichier d'une archive en un seul nom. La fonction retrouve la copie de zurg pour les deux cas. Un job contenant plus d'une vidéo n'est jamais deviné. La fonction affiche `NOT IN ZURG` à la place.
+Un lien vers une release debrid ou une release NZB à plusieurs fichiers désigne le même fichier sur les deux serveurs. decypharr a renommé deux types de releases NZB. Il a nommé une vidéo isolée d'après la tâche, et il a soudé le dossier et le fichier d'une archive en un seul nom. La fonction trouve la copie de zurg dans les deux cas. Une tâche contenant plus d'une vidéo n'est jamais devinée. Elle affiche `NOT IN ZURG` à la place.
 
-**4. Pointe Plex vers les dossiers racines que tu as créés** — `__magic__/tv` et `__magic__/movies` — et uniquement vers eux. Jamais vers la racine de `__magic__`, qui contient aussi toute la bibliothèque dans `__magic__/__all__`, et jamais vers `__magic__` *et* un dossier de filtre en même temps, sinon chaque épisode est trouvé deux fois. Vérifie que `autoEmptyTrash` vaut `0`. Ajoute le nouvel emplacement et lance un scan. Ensuite supprime l'ancien. C'est soit le chemin de bibliothèque de ton \*arr, soit le montage decypharr si Plex le lisait directement.
+**4. Pointez Plex vers les dossiers racines que vous avez créés** — `__magic__/tv` et `__magic__/movies` — et uniquement vers eux. Jamais la racine de `__magic__`, qui contient aussi toute la bibliothèque dans `__magic__/__all__`, et jamais `__magic__` *et* un dossier de filtre, sinon chaque épisode est trouvé deux fois. Vérifiez que `autoEmptyTrash` vaut `0`. Ajoutez le nouvel emplacement et lancez un scan. Ensuite, supprimez l'ancien. C'est le chemin de bibliothèque de votre *arr, ou le montage decypharr si Plex le lisait directement.
 
-**5. Vide la corbeille** une fois que tu as vérifié quelques éléments au hasard. L'état de visionnage revient grâce à la correspondance GUID. Les collections et les choix d'images, eux, ne reviennent pas.
+**5. Videz la Empty Trash** une fois que vous avez vérifié quelques éléments au hasard. L'état de visionnage revient grâce à la correspondance GUID. Les collections et les choix d'illustrations, eux, ne reviennent pas.
 
-Laisse decypharr en marche jusque-là. Ça ne coûte rien et c'est ton plan de retour arrière. Ne supprime pas non plus sa configuration, ni ses états `db/` ou `usenet/`. Une fois que tu as terminé, arrête-le.
+Laissez decypharr en marche jusque-là. Ça ne coûte rien, et c'est votre retour arrière. Ne supprimez pas non plus sa configuration, ni son état `db/` ou `usenet/`. Quand vous avez terminé, arrêtez-le.
 
 ```bash
 sudo systemctl stop decypharr

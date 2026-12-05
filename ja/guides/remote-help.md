@@ -103,12 +103,8 @@ ssh AbCdEfGhIjKlMnOpQrSt:dXB0ZXJt...@upterm.debridmediamanager.com -p 2222
 
 ## サポート担当者向け {#for-helpers}
 
-送られてきた SSH のコマンドを実行してください。どの SSH 鍵でも使えます。持っていない場合は、先に `ssh-keygen -t ed25519` を一度実行してください。
+送られてきたSSHのコマンドを実行してください。SSHキーは何でも使えます。持っていない場合は、先に `ssh-keygen -t ed25519` を一度実行してください。相手のターミナルに入ります。WindowsではPowerShell、LinuxやmacOSでは相手の通常のシェルです。
 
-接続すると相手のターミナルに入ります。Windows では PowerShell、Linux と macOS では相手の通常のシェルです。
-
-ファイルをコピーするときは、セッション ID の `:` が `scp` を混乱させるので、代わりにユーザー名として渡してください：
-
-`scp -P 2222 -o User=<everything before the @> file upterm.debridmediamanager.com:file`
+ファイルをコピーするには、セッションIDの `:` が `scp` を混乱させるので、代わりにユーザーとして渡してください: `scp -P 2222 -o User=<everything before the @> file upterm.debridmediamanager.com:file`。
 
 終わったら、相手に `exit` と入力してもらってください。

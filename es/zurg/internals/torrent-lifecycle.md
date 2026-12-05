@@ -133,30 +133,37 @@ Frente a los 100 s que Sonarr y Radarr permiten para una llamada a `torrents/add
 
 ### Rarezas que un mapeador de etapas tiene que sobrevivir {#quirks-a-stage-mapper-has-to-survive}
 
-- **`selectFiles` responde 404 mientras el torrent sigue en `magnet_conversion` y el error engaña.**
-  El cuerpo es `{"error":"parameter_missing","error_code":1,"error_details":"{files} is missing"}` aunque se envió
-  `files=all`. Simplemente todavía no hay archivos que seleccionar. No es un fallo del add y el torrent sigue vivo.
-  Ambas ejecuciones que lo sufrieron siguieron vivas otros 318 s.
-- **El hash de un tracker privado puede darse por condenado de inmediato y no tras 318 s.** El hash detrás del informe de qBittorrent del
-  2026-08-31 (un remux de CiNEPHiLES de un indexador UNIT3D, `45e1ec0d…`) respondió `magnet_error` con cero archivos en la
-  primera lectura después de addMagnet, sin ninguna ventana de `magnet_conversion`, segundos después del add. Tanto si Real-Debrid
-  reconoció el hash como si falló rápido con él, lo observable es lo mismo: un hash privado no tiene enjambre DHT, así que
-  addMagnet nunca puede tener éxito con uno, y selectFiles sobre la instancia muerta responde el 404 engañoso de arriba.
-- **`addTorrent` no omite nada con contenido no cacheado, pero lo omite todo con contenido cacheado.** Un `.torrent` subido para contenido
-  que Real-Debrid no tiene (un Big Buck Bunny de archive.org, sembrado pero no cacheado) pasó a `magnet_conversion` igual que un
-  magnet suelto: los metadatos del archivo no se usan para resolver. Uno cacheado (una ISO de Ubuntu) respondió
-  `waiting_files_selection` con su lista de archivos en la primera lectura, se seleccionó y terminó `downloaded` en menos de
-  dos segundos, sin pasar nunca por `magnet_conversion`. Así que el valor de la subida es la búsqueda inmediata hash→caché, que
-  es lo que hace que el release de un tracker privado sea añadible siempre que el contenido esté cacheado, y nunca añadible como magnet.
-- **La resolución de metadatos se rinde a los 318 s.** Dos ejecuciones independientes pasaron de `magnet_conversion` a
-  `magnet_error` a los 317.9 s y 318.0 s. Ese es el límite al que llega un magnet sin peers alcanzables. Es
-  igual tanto si existe un torrent para el hash como si no.
-- **`seeders` miente durante `magnet_conversion`.** El hash aleatorio de 40 hex reportó `seeders: 1` a los
+- **`selectFiles` responde 404 mientras el torrent sigue en `magnet_conversion`, y el error engaña.**
+  El cuerpo es `{"error":"parameter_missing","error_code":1,"error_details":"{files} is missing"}` aunque se
+  envió `files=all`. Simplemente todavía no hay archivos que seleccionar. No es un fallo del
+  añadido y el torrent sigue vivo. Las dos ejecuciones que lo sufrieron siguieron vivas otros 318 s.
+- **El hash de un tracker privado puede darse por muerto de inmediato y no tras 318 s.** El hash del informe de qBittorrent de
+  2026-08-31 (un remux de CiNEPHiLES de un indexador UNIT3D, `45e1ec0d…`) respondió `magnet_error` sin archivos en la
+  primera lectura después de addMagnet, sin ninguna ventana de `magnet_conversion`, a los pocos segundos del añadido. Haya
+  reconocido Real-Debrid el hash o haya fallado rápido con él, lo observable es lo mismo: un hash privado no tiene
+  enjambre DHT, así que addMagnet nunca puede tener éxito con uno, y selectFiles sobre la instancia muerta responde el
+  404 engañoso de arriba.
+- **`addTorrent` no se salta nada con contenido sin caché, pero sí todo con contenido en caché.** Un `.torrent` subido para
+  contenido que Real-Debrid no tiene (un Big Buck Bunny de archive.org, sembrado pero sin caché) pasó a
+  `magnet_conversion` igual que un magnet suelto; los metadatos del archivo no se usan para resolver. Uno en caché (una
+  ISO de Ubuntu) respondió `waiting_files_selection` con su lista de archivos en la primera lectura, se seleccionó y
+  terminó en `downloaded` en menos de dos segundos, sin pasar nunca por `magnet_conversion`. Así que el valor de subir
+  el archivo es la búsqueda inmediata de hash→caché, que es lo que hace que un release de un tracker privado se pueda
+  añadir siempre que el contenido esté en caché, y nunca se pueda añadir como magnet.
+- **La resolución de metadatos se rinde tras 318 s.** Dos ejecuciones independientes pasaron de `magnet_conversion` a
+  `magnet_error` a los 317.9 s y 318.0 s. Ese es el límite que alcanza un magnet sin peers accesibles. Es igual
+  exista o no un torrent para ese hash.
+- **`seeders` miente durante `magnet_conversion`.** El hash aleatorio de 40 hex informó `seeders: 1` a los
   80.9 s. No existe ningún torrent para él.
-- **`ended` en un torrent cacheado recién añadido lleva una fecha antigua.** Las capturas tienen
-  `2025-12-28` y `2026-07-28` para torrents añadidos el 2026-08-30. Es cuando Real-Debrid tuvo por primera vez el
-  contenido y no cuando esta instancia terminó. No calcules una antigüedad a partir de él.
-- **Un magnet sin peers muere en la resolución de metadatos y nunca llega al webseed.** Real-Debrid sí respeta los webseeds una vez que tiene el torrent. No puede obtener el torrent de un magnet sin peers. Así que un elemento que solo tiene webseed, añadido como magnet, termina en `magnet_error`. Eso es un fallo de metadatos y no de webseed, y los dos se ven idénticos desde `/torrents/info`.
+- **`ended` en un torrent en caché recién añadido lleva una fecha antigua.** Las capturas tienen
+  `2025-12-28` y `2026-07-28` para torrents añadidos el 2026-08-30. Es el momento en que Real-Debrid tuvo por primera vez
+  el contenido, no cuando esta instancia terminó. No calcules una antigüedad a partir de él.
+- **Un magnet sin peers muere en la resolución de metadatos y nunca llega al webseed.** Real-Debrid sí respeta los
+  webseeds una vez que tiene el torrent. No puede obtener el torrent a partir de un magnet sin peers. Así que un
+  elemento que solo tiene webseed y se añade como magnet termina en `magnet_error`. Es un fallo de metadatos y no de
+  webseed, y desde `/torrents/info` los dos parecen idénticos.
+
+---
 
 ## AllDebrid
 
@@ -293,8 +300,6 @@ como lo hace Real-Debrid a los 318 s.
 
 **Subir el `.torrent` se salta esa espera por completo, y es toda la diferencia para el release de un tracker privado.** Medido el 2026-09-01 en la cuenta de arriba, el mismo torrent privado sintético se envió de las dos formas. Como hash: aceptado con un `torrent_id`, y luego `checking` con `name` igual al hash en bruto, `size: -1`, `files: null` y `eta: 8640000`. TorBox buscando un swarm que no está en la DHT, algo que hará hasta el tope sin reportar nada. Como archivo, en `POST /torrents/createtorrent` con los bytes en una parte multipart `file`: leído tres segundos después con el nombre propio del torrent, su tamaño real y `stalled (no seeds)`. Es el mismo contenido que nadie tiene, pero ahora descrito. La etapa es lo importante. `checking` con `size: -1` se mapea a `StageResolvingMetadata`, que indica que hay trabajo en curso y no se puede concluir nada; `stalled (no seeds)` se mapea a `StageStalledNoPeers`, sobre el que el endpoint de qBittorrent sí puede actuar. Un release en caché se leyó como `done` al 100% con su lista de archivos dentro de esos mismos tres segundos. El nombre de la parte es crítico: un archivo enviado con cualquier otro nombre no se ve en absoluto, y el endpoint responde `MISSING_REQUIRED_OPTION`, "You must provide either a file or magnet link".
 
-(Una traducción anterior fue rechazada: los fragmentos de código no coinciden (` maps to `). Mantén la estructura exactamente.)
-
 ### Qué campos del wire existen en cada estado {#which-wire-fields-exist-in-which-status-2}
 
 TorBox envía el mismo conjunto de claves en cada estado y solo cambia los valores. Por eso es el más fácil de leer de los
@@ -358,8 +363,6 @@ Una ejecución aparte con un poll de 0.5 s contra Debian 13.5.0 amd64 netinst
 Lee las últimas tres filas dos veces. TorBox pone `download_finished` a true y `progress` a 1 unos diez segundos **antes** de que los datos estén presentes. Luego vuelve a `downloading` con un valor de progreso más bajo que el que acaba de reportar. Tanto `progress` como `download_state` retroceden en una descarga sana.
 
 ---
-
-(Una traducción anterior fue rechazada: los fragmentos de código no coincidían. Mantén la estructura exactamente.)
 
 ## La tabla de etapas {#the-stage-table}
 
@@ -506,7 +509,10 @@ POST /v1/api/torrents/controltorrent  {"torrent_id":86695315,"operation":"delete
 
 ### El throttling de Real-Debrid no apareció {#real-debrid-throttling-did-not-appear}
 
-Nueve adds con 20 s de separación no produjeron ningún 451 ni ningún 429 en toda la campaña. Eso coincide con la nota del `CLAUDE.md` de la raíz, que dice que 6 adds separados 10 s dieron 0/6 y que esos mismos 6 con 20 s dieron 6/6. El límite de 20 s hace un trabajo real y no es superstición.
+Nueve adds con 20 s de separación no produjeron ningún 451 ni ningún 429 en toda la campaña. Eso coincide con la nota del `CLAUDE.md` de la raíz, que dice que 6 adds separados 10 s dieron 0/6 y que esos mismos 6 a 20 s dieron 6/6.
+El límite de 20 s sí hace su trabajo y no es una superstición.
+
+---
 
 ## Volver a ejecutar la campaña {#re-running-the-campaign}
 

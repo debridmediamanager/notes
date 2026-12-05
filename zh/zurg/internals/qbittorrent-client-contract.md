@@ -224,20 +224,23 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 
 ### 0.7 所有 `version >=` 判断，集中一览 {#07-every-version--gate-in-one-place}
 
-`ProxyApiVersion` 就是 `_proxySelector.GetApiVersion(Settings)`（`QBittorrent.cs:50`），也就是缓存的 `app/webapiVersion`。各个判断条件如下：
+`ProxyApiVersion` 就是 `_proxySelector.GetApiVersion(Settings)`（`QBittorrent.cs:50`），也就是缓存的
+`app/webapiVersion`。各个判断条件如下：
 
-| 门槛 | 位置 | 低于门槛时的影响 |
+| 判断条件 | 位置 | 低于该阈值时的效果 |
 |---|---|---|
 | `>= 1.5` | `QBittorrent.cs:436` | 测试失败："qBittorrent version should be at least 3.2.4. Version reported is {v}" |
 | `>= 1.6` | `:445` | 如果配置了分类，测试失败："Category is not supported" |
-| `>= 2.0` | `:379`（`GetStatus`）、`:520`（`TestCategory`） | 不会读取分类的 `savePath`，分类也不会被检查或创建 |
-| `>= 2.6.1` | `:314` | `OutputPath` **不会**从 `content_path` 获取；`GetImportItem` 改为遍历 `torrents/files`（见 §4.2） |
-| `>= 2.8.1` | `:79`、`:136` | 分享限制无法随 `torrents/add` 一起提交，只能之后通过 `torrents/setShareLimits` 应用 |
-| `>= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` 发送的是 `paused=`，而不是 `stopped=` |
+| `>= 2.0` | `:379`（`GetStatus`），`:520`（`TestCategory`） | 不读取分类的 `savePath`，分类既不检查也不创建 |
+| `>= 2.6.1` | `:314` | `OutputPath` 不会从 `content_path` 获取；`GetImportItem` 改为遍历 `torrents/files`（见 §4.2） |
+| `>= 2.8.1` | `:79`，`:136` | 分享限制不能随 `torrents/add` 一起发送，而是之后通过 `torrents/setShareLimits` 应用 |
+| `>= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` 发送 `paused=` 而不是 `stopped=` |
 
-`Version.Parse`（`QBittorrentProxyV2.cs:75`）至少需要 **`major.minor`** 格式。如果只给一个 `"2"`，会抛出 `FormatException`。这个异常是在代理里所有 `try` 之外抛出的，所以会直接穿透 `GetApiVersion`。建议填写类似 `2.11.2` 的版本号。
+`Version.Parse`（`QBittorrentProxyV2.cs:75`）至少需要 **`major.minor`** 格式。只写一个 `"2"` 会抛出 `FormatException`，而且这个异常是在代理里所有 `try` 之外抛出的，所以会直接穿透 `GetApiVersion`。建议填写类似 `2.11.2` 这样的版本号。
 
-**shim 的推荐值：`2.11.2`。** 它能通过所有门槛判断，让 `content_path` 走 `torrents/info` 这条导入路径（这是唯一合理的导入方式），并在添加时使用 qBittorrent 5.x 的 `stopped=` 写法。
+**shim（兼容层）的推荐值：`2.11.2`。** 这个版本能通过所有判断条件，让 `content_path` 走 `torrents/info` 路径（这是唯一合理的导入方式），并且在添加时使用 qBittorrent 5.x 的 `stopped=` 写法。
+
+---
 
 ## 1. 所有端点，按客户端的调用顺序列出 {#1-every-endpoint-in-the-order-the-client-calls-them}
 
@@ -296,14 +299,16 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled && config.MaxSee
 
 ### 1.5 `GET /api/v2/torrents/categories` — `GetLabels`（`QBittorrentProxyV2.cs:221-225`） {#15-get-apiv2torrentscategories--getlabels-qbittorrentproxyv2cs221-225}
 
-**请求：** 无参数。
+请求:无参数。
 
-**响应：** 一个 JSON **对象**，`{"<name>": {"name": "...", "savePath": "..."}}`，反序列化为 `Dictionary<string, QBittorrentLabel>`。注意是 **驼峰命名的 `savePath`**，见 §0.6 和 wiki 中的 *Get all categories* 示例。这里如果是数组就会抛出异常。
+响应:一个 JSON **对象**,`{"<name>": {"name": "...", "savePath": "..."}}`,反序列化为
+`Dictionary<string, QBittorrentLabel>` —— 注意是 **驼峰式 `savePath`**(camelCase),参见 §0.6 以及维基中的 *Get all categories* 示例。如果这里返回的是数组,就会抛出异常。
 
-请重点看两处：
+请重点看两处:
 
-1. `TestCategory`（`QBittorrent.cs:525-553`）：只需要检查键是否存在（见 §6.3）。
-2. `GetStatus`（`:379-402`）：配置的分类中的 `savePath` 会成为下载客户端的输出根文件夹：
+1. `TestCategory`(`QBittorrent.cs:525-553`)—— 只看键是否存在(§6.3)。
+2. `GetStatus`(`:379-402`)—— 配置的分类的 `savePath` 会成为下载客户端的输出根文件夹:
+   输出根文件夹:
 
 ```csharp
 if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) && label.SavePath.IsNotNullOrWhiteSpace())
@@ -318,9 +323,9 @@ if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) &&
 }
 ```
 
-**相对路径**的 `savePath` 会追加到全局的 `save_path` 后面；**绝对路径**则会替换掉它。以 `//` 开头的 `savePath` 会被转换成反斜杠的 UNC 路径。Sonarr 的测试样例（`QBittorrentFixture.cs:563-589`，Radarr 的是 `:562-588`）固定了这一行为：`"//server/store/downloads"` → `\\server\store\downloads`。**绝对不要输出以 `//` 开头的路径。**
-
-最简单的正确做法是 `"savePath": ""`，这样根文件夹就保持为全局的 `save_path`。
+**相对路径**的 `savePath` 会追加到全局 `save_path` 后面;**绝对路径**的则会替换它。以 `//` 开头的 `savePath` 会被转换成反斜杠的 UNC 路径 —— Sonarr 的测试样例固定了 `"//server/store/downloads"` → `\\server\store\downloads`
+(Sonarr `QBittorrentFixture.cs:563-589`,Radarr `:562-588`)。**永远不要输出以 `//` 开头的内容。**
+最简单的正确答案是 `"savePath": ""`,这样根文件夹就会保持为全局的 `save_path`。
 
 ### 1.6 `POST /api/v2/torrents/createCategory` — `AddLabel`（`QBittorrentProxyV2.cs:213-219`） {#16-post-apiv2torrentscreatecategory--addlabel-qbittorrentproxyv2cs213-219}
 
@@ -333,29 +338,30 @@ if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) &&
 ### 1.7 `POST /api/v2/torrents/add` — `AddTorrentFromUrl` / `AddTorrentFromFile`
 
 `AddTorrentFromUrl`（`QBittorrentProxyV2.cs:146-166`）：表单字段 **`urls`** 的值是 magnet URI。
-
-`AddTorrentFromFile`（`:168-188`）：表单上传 **`torrents`**，文件名为 `{CleanFileName(release title)}.torrent`（`TorrentClientBase.cs:199`），`Content-Type: application/octet-stream`（`HttpRequestBuilder.cs:379`）。
+`AddTorrentFromFile`（`:168-188`）：表单上传字段 **`torrents`**，文件名为
+`{CleanFileName(release title)}.torrent`（`TorrentClientBase.cs:199`），
+`Content-Type: application/octet-stream`（`HttpRequestBuilder.cs:379`）。
 
 两者随后都会添加 `AddTorrentDownloadFormParameters`（`QBittorrentProxyV2.cs:243-284`）中的参数：
 
 | 表单字段 | 值 | 条件 | 行号 |
 |---|---|---|---|
-| `category` | `Settings.TvCategory` / `MovieCategory` | category 非空白 | `:245-248` |
-| `stopped`（webapi `>= 2.11.0`）或 `paused`（更低版本） | Start 时为 `False`，Stop 时为 `True` | `InitialState` 为 Start 或 Stop；**Force Start 两者都不发送** | `:251-264` |
-| `sequentialDownload` | `True` | `SequentialOrder` 设置已开启 | `:266-269` |
-| `firstLastPiecePrio` | `True` | `FirstAndLast` 设置已开启 | `:271-274` |
-| `contentLayout` | `"Original"` 或 `"Subfolder"` | `ContentLayout` 设置为 Original 或 Subfolder；**Default 不发送任何值** | `:276-283` |
+| `category` | `Settings.TvCategory` / `MovieCategory` | 分类不为空 | `:245-248` |
+| `stopped`（webapi `>= 2.11.0`）或 `paused`（低于此版本） | Start 时为 `False`，Stop 时为 `True` | `InitialState` 为 Start 或 Stop 时；**Force Start 两者都不发送** | `:251-264` |
+| `sequentialDownload` | `True` | 开启 `SequentialOrder` 设置 | `:266-269` |
+| `firstLastPiecePrio` | `True` | 开启 `FirstAndLast` 设置 | `:271-274` |
+| `contentLayout` | `"Original"` 或 `"Subfolder"` | `ContentLayout` 设置为 Original 或 Subfolder；**Default 不发送任何内容** | `:276-283` |
 
-当配置了分享限制**并且** webapi `>= 2.8.1`（`QBittorrent.cs:79`，`:136`）时，还会添加 `AddTorrentSeedingFormParameters(request, seedConfiguration)`（`QBittorrentProxyV2.cs:227-241`）中的参数：
+以及，当配置了分享限制**并且** webapi `>= 2.8.1`（`QBittorrent.cs:79`、`:136`）时，会调用 `AddTorrentSeedingFormParameters(request, seedConfiguration)`（`QBittorrentProxyV2.cs:227-241`）：
 
 | 表单字段 | 值 | 条件 |
 |---|---|---|
 | `ratioLimit` | `seedConfiguration.Ratio` 或 `-2` | 仅当不为 `-2` 时（`:232`） |
 | `seedingTimeLimit` | `seedConfiguration.SeedTime.TotalMinutes` 或 `-2` | 仅当不为 `-2` 时（`:237`） |
 
-wiki 中为 `torrents/add` 记录的其他参数**一律不会发送**：没有 `savepath`、没有 `cookie`、没有 `tags`、没有 `skip_checking`、没有 `root_folder`、没有 `rename`、没有 `upLimit`、没有 `dlLimit`、没有 `autoTMM`。添加时没有 `priority` 参数，队列优先级是单独的 `topPrio` 调用（§1.10）。
+**wiki 中记录的 `torrents/add` 其他参数一律不会发送**：没有 `savepath`、`cookie`、`tags`、`skip_checking`、`root_folder`、`rename`、`upLimit`、`dlLimit`、`autoTMM`。添加时也没有 `priority` 参数，队列优先级是单独的 `topPrio` 调用（§1.10）。
 
-响应处理（`:159-165`，`:181-187`）：
+响应处理（`:159-165`、`:181-187`）：
 
 ```csharp
 var result = ProcessRequest(request, settings);
@@ -363,25 +369,23 @@ var result = ProcessRequest(request, settings);
 if (result == "Fails.") { throw new DownloadClientException("Download client failed to add torrent by url"); }
 ```
 
-所以：**除了字面内容为 `Fails.` 之外，返回 200 和任何响应体都算成功。** 通常的返回是 `Ok.`。HTTP 415（wiki 中的 "torrent file is not valid"）会通过 `:389` 变成 `DownloadClientException`。
+所以：**HTTP 200 且响应体不是字面量 `Fails.` 即表示成功。** `Ok.` 是常规的返回内容。HTTP 415（wiki 中的 "torrent file is not valid"）会通过 `:389` 变成 `DownloadClientException`。
 
-下载 ID 并不来自这次调用。它是在发送请求之前由客户端计算出来的：
+**下载 id 并不来自此调用。** 它在请求发出前由客户端计算：
 
 - magnet → `MagnetLink.Parse(magnetUrl).InfoHash.ToHex()`（`TorrentClientBase.cs:224`）
 - `.torrent` → `_torrentFileInfoReader.GetHashFromTorrentFile(torrentFile)`（`:200`）
 
-而 `AddFromMagnetLink` / `AddFromTorrentFile` 会原样返回同一个 `hash`（`QBittorrent.cs:130`，`:187`）。**shim 必须用这个 infohash 作为种子的键**，否则 Sonarr 会丢失这次抓取的记录。`TorrentClientBase.cs:206-212` 和 `:238-244` 只会为此输出一行 Debug 日志。
-
-对于 magnet，会先检查 DHT 前提条件：
+`AddFromMagnetLink` / `AddFromTorrentFile` 会原样返回同一个 `hash`（`QBittorrent.cs:130`、`:187`）。**shim 必须以这个 infohash 作为 torrent 的键**，否则 Sonarr 会丢失这次抓取的记录。`TorrentClientBase.cs:206-212` 和 `:238-244` 只会打一条 Debug 日志提醒。magnet 会先检查 DHT 前置条件：
 
 ```csharp
 if (!Proxy.GetConfig(Settings).DhtEnabled && !magnetLink.Contains("&tr="))
     throw new NotSupportedException("Magnet Links without trackers not supported if DHT is disabled");   // :73-76
 ```
 
-在没有 `.torrent` 备用方案时，调用方会将其转换为 `ReleaseDownloadException("Magnet not supported by download client…")`（`TorrentClientBase.cs:111-119`）。**请报告 `dht: true`。**
+如果没有 `.torrent` 回退，调用方会把它转成 `ReleaseDownloadException("Magnet not supported by download client…")`（`TorrentClientBase.cs:111-119`）。**请报告 `dht: true`。**
 
-添加之后，`WaitForTorrent`（`QBittorrent.cs:190-214`）会轮询 `IsTorrentLoaded`，**每次间隔 100 ms，共 10 次**，但只有在还有后续工作要做时才会这样（添加后的分享限制、顶部优先级或 force start；`:86`，`:143`）。它的失败信息写的是 "within 500 ms"，而循环实际是 10 × 100 ms。无论如何，它都会放弃等待并返回 hash（`:212-213`）。
+添加之后，只有在还有后续工作要做时（添加后的分享限制、顶部优先级或强制开始；`:86`、`:143`），`WaitForTorrent`（`QBittorrent.cs:190-214`）才会以 100 ms 的间隔轮询 `IsTorrentLoaded`，共 **10 次**。它的失败消息写的是 "within 500 ms"，而循环实际是 10 × 100 ms。不管怎样，它都会放弃并返回 hash（`:212-213`）。
 
 ### 1.7a 客户端等待 `torrents/add` 的时长 — **100 秒**，测试于 2026-08-30 {#17a-how-long-the-client-waits-for-torrentsadd--100-seconds-measured-2026-08-30}
 
@@ -549,14 +553,21 @@ public override void RemoveItem(DownloadClientItem item, bool deleteData)
 
 ### 1.17 v1 路由映射（仅供参考，不需实现） {#117-the-v1-route-map-for-completeness-do-not-implement}
 
-`QBittorrentProxyV1.cs`：`/version/api`（`:30`、`:64` —— 客户端会在任何返回内容前面加上 `"1."`，
-见 `:65`），`/version/qbittorrent`（`:73`），`/query/preferences`（`:81`），`/query/torrents?label=&category=`（`:89-94` —— **两个**参数都要有），`/query/propertiesGeneral/{hash}`（`:103`、`:120`），`/query/propertiesFiles/{hash}`（`:128`），`/command/download`（`:136`），`/command/upload`（`:166`），`/command/delete` 或 `/command/deletePerm`（`:196` —— delete 和 deleteFiles 的区别是两条不同的路由，而不是一个参数），`/command/setCategory`，在 404 时回退到 `/command/setLabel`（`:205-225`），`/command/addCategory`（`:230`），`/command/topPrio`（`:248`），`/command/setForceStart`（`:269`），`/login`（`:345`）。
+`QBittorrentProxyV1.cs`：`/version/api`（`:30`、`:64` —— 客户端会在任何返回值前面加上 `"1."`，
+返回值，`:65`），`/version/qbittorrent`（`:73`），`/query/preferences`（`:81`），
+`/query/torrents?label=&category=`（`:89-94` —— **两个**参数都要有），`/query/propertiesGeneral/{hash}`
+（`:103`、`:120`），`/query/propertiesFiles/{hash}`（`:128`），`/command/download`（`:136`），
+`/command/upload`（`:166`），`/command/delete` 或 `/command/deletePerm`（`:196` —— delete 和 deleteFiles
+的区别是两条不同的路由，而不是一个参数），`/command/setCategory`，404 时改用 `/command/setLabel`（`:205-225`），
+`/command/addCategory`（`:230`），`/command/topPrio`（`:248`），`/command/setForceStart`（`:269`），`/login`（`:345`）。
+
+---
 
 ## 2. `state` → `DownloadItemStatus`
 
-`QBittorrent.GetItems`（`:247-312`）。状态字符串是 qBittorrent 自己的，由 `torrentStateToString`（`qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87`）生成。
+`QBittorrent.GetItems`（`:247-312`）。这些状态是 qBittorrent 自己的字符串，由 `torrentStateToString`（`qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87`）生成。
 
-| `state` | `DownloadItemStatus` | `Message` | 行 |
+| `state` | `DownloadItemStatus` | `Message` | 行号 |
 |---|---|---|---|
 | `error` | **Warning** | "qBittorrent is reporting an error" | `:249-252` |
 | `stoppedDL` | Paused | — | `:254` |
@@ -573,7 +584,7 @@ public override void RemoveItem(DownloadClientItem item, bool deleteData)
 | `forcedUP` | Completed | — | `:271` |
 | `stalledDL` | **Warning** | "The download is stalled with no connections" | `:276-279` |
 | `missingFiles` | **Warning** | "qBittorrent is reporting missing files" | `:281-284` |
-| `metaDL` | Queued **如果 `dht: true`**，否则为 Warning | "qBittorrent is downloading metadata" / "qBittorrent cannot resolve magnet link with DHT disabled" | `:286-299` |
+| `metaDL` | 若 `dht: true` 则为 Queued，否则为 Warning | "qBittorrent is downloading metadata" / "qBittorrent cannot resolve magnet link with DHT disabled" | `:286-299` |
 | `forcedMetaDL` | 与 `metaDL` 相同 | 与 `metaDL` 相同 | `:287` |
 | `forcedDL` | Downloading | — | `:301` |
 | `moving` | Downloading | — | `:302` |
@@ -582,12 +593,14 @@ public override void RemoveItem(DownloadClientItem item, bool deleteData)
 
 shim 需要注意的几点：
 
-- **未知状态不会抛出异常。** 它会记录 `_logger.Info($"Unknown download state: {torrent.State}")`，然后落到 Downloading（`:307-311`）。这与 SAB 客户端正好相反：在 SAB 中，未知的状态名会在反序列化器里抛出异常，导致整个轮询中断。不过还是要注意：只发送这个表里列出的名称。
-- **只有 Completed 状态的下载才能被导入。** 除非 `Status == Completed`，否则 `CompletedDownloadService.Check` 会直接返回（`src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71`）。
-- **每个 Completed 状态都会把 `RemainingTime` 重置为零**（`:273`，注释写的是 "qBittorrent sends eta=8640000 for completed torrents"）。
-- `metaDL` / `forcedMetaDL` 是"磁力链接、还没有元数据"的阶段。客户端里**没有超时**：只要 shim 一直返回 `metaDL`，它就一直是 Queued，本身也不会升级为失败。唯一会把它变成 Warning 的是 `app/preferences` 里的 `dht: false`（`:288`）。Sonarr 的下载失败处理看的是抓取时间的长短，而不是这个状态。
-- `stalledDL` 是运维人员在看到一个没有动静的种子时会看到的*警告*。如果 shim 没有 peers 的概念，就永远不要使用它。对一个被跟踪的下载来说，Warning 会在队列中显示为问题，而 `FailedDownloadService` 正是检查这个状态的。
-- `error` 和 `missingFiles` 被刻意设为 Warning，"so failed download handling isn't triggered"（`:249`）。如果 shim 想让 Sonarr 把这个下载加入黑名单并重新抓取，那么用 Warning **不是**正确的做法。
+- **未知状态不会抛异常。** 它会执行 `_logger.Info($"Unknown download state: {torrent.State}")`，然后落到 Downloading（`:307-311`）。这和 SAB 客户端相反：SAB 遇到未知的状态名时，会在反序列化阶段抛异常，导致整次轮询失败。不过，shim 仍然只应发送此表中的名称。
+- **只有 Completed 状态可以被导入。** 除非 `Status == Completed`，否则 `CompletedDownloadService.Check` 会直接返回（`src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71`）。
+- **每个 Completed 状态都会把 `RemainingTime` 重置为零**（`:273`，注释为 "qBittorrent sends eta=8640000 for completed torrents"）。
+- `metaDL` / `forcedMetaDL` 是 "magnet 还没有元数据" 的阶段。客户端里没有超时：只要 shim 一直返回 `metaDL`，它就一直是 Queued，本身也不会升级为失败。唯一能把它变成 Warning 的是 `app/preferences` 里的 `dht: false`（`:288`）。Sonarr 的失败下载处理是根据抓取时长升级的，而不是根据这个状态。
+- `stalledDL` 是运营者看到的、表示种子没有在动的 *警告*。没有 peers 概念的 shim 永远不应该使用它。被跟踪下载上的 Warning 会在队列中显示为问题，也正是 `FailedDownloadService` 检查的对象。
+- `error` 和 `missingFiles` 被特意设为 Warning，目的是 "so failed download handling isn't triggered"（`:249`）。如果 shim 想让 Sonarr 拉黑并重新抓取，不能通过 Warning 来请求。
+
+---
 
 ## 3. 移动还是复制 — 确切条件与操作方法 {#3-move-vs-copy--the-exact-condition-and-the-recipe}
 
@@ -677,25 +690,28 @@ if (importMode == ImportMode.Auto)
 
 ### 3.4 使用 qBittorrent 默认设置时，导入是**复制** {#34-with-qbittorrents-own-defaults-the-import-is-a-copy}
 
-| 字段 | 值 | 效果 |
+适配层报告的种子如果用的是 qBittorrent 默认值（也是模型里的默认值），情况如下：
+
+| Field | Value | Effect |
 |---|---|---|
-| `state` | `stoppedUP` | 条件 2 ✓ |
-| `ratio_limit` | `-2`（默认值，`QBittorrentTorrent.cs:33`） | 落到全局分支 |
-| `max_ratio_enabled` | `false`（qBittorrent 自身的默认值；wiki 示例正文 `:684`） | 全局分支不成立 |
+| `state` | `stoppedUP` | conjunct 2 ✓ |
+| `ratio_limit` | `-2` (default, `QBittorrentTorrent.cs:33`) | 落到全局分支 |
+| `max_ratio_enabled` | `false` (qBittorrent's own default; wiki example body `:684`) | 全局分支失败 |
 | `seeding_time_limit` | `-2` | 需要 `max_seeding_time_enabled` |
-| `max_seeding_time_enabled` | `false`（wiki `:686`） | 不成立 |
+| `max_seeding_time_enabled` | `false` (wiki `:686`) | 失败 |
 | `inactive_seeding_time_limit` | `-2` | 需要 `max_inactive_seeding_time_enabled` |
-| `max_inactive_seeding_time_enabled` | `false` | 不成立 |
+| `max_inactive_seeding_time_enabled` | `false` | 失败 |
 
-⇒ `HasReachedSeedLimit` 为 false ⇒ `CanMoveFiles` 为 false ⇒ `copyOnly` 为 true ⇒ `TransferMode.Copy` ⇒ **\*arr 会把这个发布的每个字节从挂载点读出来，再整个写回去。** 在 debrid 挂载上，这正是整个设计要避免的结果，而且它是无声失败的：没有任何警告，导入只会耗上好几个小时，还会把磁盘填满。
+⇒ `HasReachedSeedLimit` false ⇒ `CanMoveFiles` false ⇒ `copyOnly` true ⇒ `TransferMode.Copy` ⇒ **the
+\*arr 会把发布的每个字节从挂载点读出来，再写回去。** 在 debrid 挂载上，这正是整个设计要避免的结果，而且它是静默失败的，没有任何警告，导入只会花上好几个小时，还会占满磁盘。
 
-这个 fixture 正好覆盖了这种情况：
+测试夹具固定了这个确切的情况：
 `should_not_be_removable_and_should_not_allow_move_files_if_max_ratio_is_not_set`
-（Sonarr `QBittorrentFixture.cs:691-701`，Radarr `:690-700`）。全局限制关闭，种子处于暂停状态，ratio 为 1.0，`CanMoveFiles == false`。
+（Sonarr `QBittorrentFixture.cs:691-701`，Radarr `:690-700`）— 全局限制关闭，种子已暂停，分享率 1.0，`CanMoveFiles == false`。
 
 ### 3.5 操作方法 {#35-the-recipe}
 
-对于 shim 想要用 **move** 方式导入的每个种子：
+对于每个 shim 要用 **move** 方式导入的种子：
 
 ```json
 {
@@ -708,11 +724,16 @@ if (importMode == ImportMode.Auto)
 }
 ```
 
-`ratio_limit: 0` 会走第一个分支（`0 >= 0`，并且 `0 - 0 <= 0.001`），全局偏好设置根本不会被读取。所以 `max_ratio_enabled` 可以保持 `false`，`DownloadClientRemovesCompletedDownloadsCheck` 健康检查也会保持安静。只要 `ratio_limit >= ratio` 且差值在 `0.001` 以内，都可以工作；`0`/`0` 是不需要任何协调的那一组。
+`ratio_limit: 0` 会走第一个分支（`0 >= 0`，且 `0 - 0 <= 0.001`），全局设置
+根本不会被读取，所以 `max_ratio_enabled` 可以保持 `false`，
+`DownloadClientRemovesCompletedDownloadsCheck` 健康检查也不会报警。只要 `ratio_limit >= ratio`
+且差值在 `0.001` 以内就行；`0`/`0` 是不需要任何协调的那一组。
 
-关于 `pausedUP` 和 `stoppedUP`：**develop 分支对它们的处理完全一样**，无论是在 `CanMoveFiles` 检查（`:244`）里，还是在状态映射（`:266-267`）里，而且每个 seed-limit 测试夹具都是同时覆盖这两种状态的 `[TestCase]` 组合。`stoppedUP` 是 qBittorrent 5 的写法（`serialize_torrent.cpp:54-55`；master 分支里已经没有 `pausedUP` 了）。如果要兼容*已发布*的 \*arr 版本，`pausedUP` 更稳妥，因为 `stoppedUP` 分支是在 qBittorrent 5 发布时才加入的，较旧的 Sonarr v4 / Radarr v5 版本只认识 `pausedUP`。最后这一点是对旧标签的推断，上面引用的 develop 源码并不能直接证明。
+关于 `pausedUP` 和 `stoppedUP`：**develop 分支对它们的处理完全一样**，无论是 `CanMoveFiles` 判断（`:244`）还是状态映射（`:266-267`），而且每个做种限制的测试用例都是这两种状态的 `[TestCase]` 组合。`stoppedUP` 是 qBittorrent 5 的写法（`serialize_torrent.cpp:54-55`；master 中已经没有 `pausedUP` 了）。如果要兼容已发布的 \*arr 版本，`pausedUP` 更稳妥，因为 `stoppedUP` 分支是随着 qBittorrent 5 一起加入的，而较旧的 Sonarr v4 / Radarr v5 版本只认识 `pausedUP`。最后这一点是我对旧版标签的推断，上面的 develop 源码并不能直接证明。
 
-还有一件不在 shim 控制范围内的事：**\*arr 的下载客户端设置里，"Remove Completed" 必须保持开启。** 它默认就是开启的（`DownloadClientDefinition.cs:17`）。请一定把这点写进文档，因为一旦关掉，每次导入都会变成完整下载。
+还有一件 shim 管不了的事：**必须在 \*arr 的下载客户端设置里保持 "Remove Completed" 开启。** 它默认就是开启的（`DownloadClientDefinition.cs:17`）。要把这一点写进文档，因为一旦关掉，每次导入都会悄悄变成完整下载。
+
+---
 
 ## 4. `OutputPath` — 告诉 \*arr 从哪里导入 {#4-outputpath--where-the-arr-is-told-to-import-from}
 
@@ -897,9 +918,13 @@ qBittorrent 的情况形式相同，只有一点不同：在这个 API 上，删
 
 ### 5.3 `MarkItemAsImported` 与导入后的分类 {#53-markitemasimported-and-the-post-import-category}
 
-`QBittorrent.cs:52-69` 会在配置了 `TvImportedCategory` / `MovieImportedCategory` 且与主分类不同时设置导入后的分类。它会在**每一次**导入完成时调用（`DownloadEventHub.cs:54`），且在删除决定之前。
+`QBittorrent.cs:52-69` 在配置了 `TvImportedCategory` /
+`MovieImportedCategory` 且与主分类不同时，会设置导入后的分类。它会在**每次**
+完成的导入时调用（`DownloadEventHub.cs:54`），并且在删除决定之前。
 
-如果某个兼容层真的执行了 `setCategory`，把种子移出了被轮询的分类，那么种子就会从下一次 `torrents/info?category=…` 的结果中消失。这正是该设置的用途，也是 UI 显示 `DownloadClientHasPostImportCategory` 的原因（`src/NzbDrone.Core/Queue/QueueService.cs:84`，数据来源于 `DownloadClientItemClientInfo.HasPostImportCategory`，`QBittorrent.cs:234`）。接受该调用并记录新分类是正确的做法；拒绝它只会产生一条警告（`:62-67`）。
+如果兼容层真正遵守 `setCategory`，把种子从被轮询的分类中移走，那么种子就会从下一次 `torrents/info?category=…` 中消失。这正是该设置的用途，也是 UI 显示为 `DownloadClientHasPostImportCategory`（`src/NzbDrone.Core/Queue/QueueService.cs:84`，来源于 `DownloadClientItemClientInfo.HasPostImportCategory`，`QBittorrent.cs:234`）的内容。接受该调用并记录新分类才是正确的行为；拒绝它只会产生一条警告（`:62-67`）。
+
+---
 
 ## 6. `Test()` —— 每项检查（按顺序）及其消息 {#6-test--every-check-in-order-and-its-message}
 
@@ -994,7 +1019,10 @@ your qBittorrent settings. Enable it in qBittorrent or select 'Last' as priority
 
 ### 6.5 `dht` 检查 {#65-the-dht-check}
 
-在 `Test()` 中没有专门的 DHT 检查。`dht` 会在抓取时被检查（`:73-76`，没有 tracker 的磁力链接），也会在轮询时被检查（`:288`，`metaDL` 分支）。如果 shim 返回 `dht: false`，它会通过连接测试，然后拒绝每一个没有 tracker 的磁力链接，并报错 `ReleaseDownloadException("Magnet not supported by download client. …")`（`TorrentClientBase.cs:115`）。**请返回 `dht: true`。**
+`Test()` 中**没有**专门的 DHT 检查。`dht` 会在抓取时（`:73-76`，没有 tracker 的磁力链接）和轮询时（`:288`，`metaDL` 分支）被读取。
+如果 shim 报告 `dht: false`，它会通过连接测试，但之后每个没有 tracker 的磁力链接都会被拒绝，并抛出 `ReleaseDownloadException("Magnet not supported by download client. …")`（`TorrentClientBase.cs:115`）。**请报告 `dht: true`。**
+
+---
 
 ## 7. shim 应当了解的解析与导入影响 {#7-parsing-and-import-consequences-a-shim-should-know}
 
@@ -1079,18 +1107,20 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@"^\.(_|u
 
 | 条件 | 结果 | 行号（Sonarr） |
 |---|---|---|
-| 导入路径是剧集/电影文件夹 | `ImportRejectionReason.SeriesFolder` — "Import path is mapped to a series folder"（Radarr 为 `MovieFolder`，"…a movie folder"） | `:175-182`（Radarr `:183-190`） |
-| 文件夹名无法匹配到已知的剧集/电影 | `UnknownSeriesResult("Unknown Series")` | `:160-168` |
+| 导入路径是剧集或电影文件夹 | `ImportRejectionReason.SeriesFolder`，提示 "Import path is mapped to a series folder"（Radarr 为 `MovieFolder`，提示 "…a movie folder"） | `:175-182`（Radarr `:183-190`） |
+| 文件夹名无法对应到已知的剧集或电影 | `UnknownSeriesResult("Unknown Series")` | `:160-168` |
 | 文件名以 `._` 开头 | `InvalidFilePath` | `:251-259` |
 | 扩展名在 `FileExtensions.DangerousExtensions` 中 | `DangerousFile` | `:263-271` |
 | 扩展名在 `FileExtensions.ExecutableExtensions` 中 | `ExecutableFile` | `:273-281` |
 | 扩展名不在 `MediaFileExtensions.Extensions` 中 | `UnsupportedExtension` | `:283-293` |
 
-**`SeriesPathExists` / `MoviePathExists` 是最容易坑 `__magic__` 布局的那个。** 如果 \*arr 的根文件夹是 `/mnt/zurg/__magic__/tv`，而某个剧集文件夹是 `/mnt/zurg/__magic__/tv/The Show`，那么恰好*就是*剧集文件夹的导入路径会被直接拒绝。所以下载文件夹（`content_path`）必须和根文件夹是同级关系，而不能放在根文件夹里面。这也是 [sabnzbd.md](../guides/sonarr-radarr.md) 里已经规定的做法：`save_path` = `/mnt/zurg/__magic__/__all__`，根文件夹为 `/mnt/zurg/__magic__/tv` 和 `/mnt/zurg/__magic__/movies`，下载内容位于 `/mnt/zurg/__magic__/__all__/<release>`。
+**`SeriesPathExists` / `MoviePathExists` 是会在 `__magic__` 布局下出问题的那个。** 如果 \*arr 的根文件夹是 `/mnt/zurg/__magic__/tv`，而某个剧集文件夹是 `/mnt/zurg/__magic__/tv/The Show`，那么导入路径恰好*就是*一个剧集文件夹时，会被直接拒绝。这也是为什么下载文件夹（`content_path`）必须与根文件夹同级，而不能放在根文件夹里面。这正是 [sabnzbd.md](../guides/sonarr-radarr.md) 已经规定的做法：`save_path` = `/mnt/zurg/__magic__/__all__`，根文件夹为 `/mnt/zurg/__magic__/tv` 和 `/mnt/zurg/__magic__/movies`，各个释出内容位于 `/mnt/zurg/__magic__/__all__/<release>`。
 
-`_UNPACK_` 和 `_FAILED_` 会在解析前从文件夹名中去掉（`GetCleanedUpFolderName`，`:311-317`）。
+在解析之前，文件夹名中的 `_UNPACK_` 和 `_FAILED_` 会被去掉（`GetCleanedUpFolderName`，`:311-317`）。
 
-当下载客户端中存在对应项目时，`IsFileLocked` 会被**完全跳过**（`:187-199`，`:295-304`）。文件锁检测只会在手动扫描或根文件夹扫描时运行，所以垫片完全不用担心它。
+只要下载客户端中存在对应项目，`IsFileLocked` 就会被**完全跳过**（`:187-199`，`:295-304`）。锁定检测只会在手动或根文件夹扫描时运行。shim 完全不用担心这个问题。
+
+---
 
 ## 8. 健康检查 {#8-the-health-checks}
 
@@ -1108,26 +1138,26 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@"^\.(_|u
 
 ## 9. Sonarr 与 Radarr —— 完整差异 {#9-sonarr-vs-radarr--the-complete-diff}
 
+已通过对获取到的文件两两做 diff 验证（已统一 BOM 和 CRLF）。
+
 | 文件 | 差异 |
 |---|---|
 | `QBittorrent.cs` | `TvCategory`→`MovieCategory`、`TvImportedCategory`→`MovieImportedCategory`、`RecentTvPriority`→`RecentMoviePriority`、`OlderTvPriority`→`OlderMoviePriority`、`RemoteEpisode`→`RemoteMovie`；`remoteEpisode.IsRecentEpisode()` → `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`（`:80`、`:137`）。**行号一一对应。** |
-| `QBittorrentSettings.cs` | 同样的重命名；默认分类从 `"tv-sonarr"` 改为 `"radarr"`（`:36`）；帮助文本标记从 `…EpisodeHelpText` 改为 `…MovieHelpText`。行号一致。 |
-| `QBittorrentProxyV2.cs` | 分类重命名；`new[] { HttpStatusCode.Forbidden }` → `[HttpStatusCode.Forbidden]`（集合表达式，Sonarr `:401` / Radarr `:400`）；Sonarr 在第 13 行多一个空行 → **对于 N ≥ 14，Sonarr 第 N 行 = Radarr 第 N−1 行**。 |
+| `QBittorrentSettings.cs` | 同样的重命名；默认分类 `"tv-sonarr"` → `"radarr"`（`:36`）；帮助文本标记 `…EpisodeHelpText` → `…MovieHelpText`。行号一致。 |
+| `QBittorrentProxyV2.cs` | 分类重命名；`new[] { HttpStatusCode.Forbidden }` → `[HttpStatusCode.Forbidden]`（集合表达式，Sonarr `:401` / Radarr `:400`）；Sonarr 在第 13 行多一个空行 → **当 N ≥ 14 时，Sonarr 第 N 行 = Radarr 第 N−1 行**。 |
 | `QBittorrentProxyV1.cs` | 分类重命名；同样的空行偏移。 |
-| `QBittorrentProxySelector.cs` | Sonarr 的构造函数中有一个多余的双空格（`:46`）；第 3 行多一个空行 → 对于 N ≥ 4，Sonarr 第 N 行 = Radarr 第 N−1 行。 |
+| `QBittorrentProxySelector.cs` | Sonarr 构造函数中有一处多余的双空格（`:46`）；第 3 行空行 → 当 N ≥ 4 时，Sonarr 第 N 行 = Radarr 第 N−1 行。 |
 | `QBittorrentPreferences.cs`、`QBittorrentTorrent.cs`、`QBittorrentState.cs`、`QBittorrentLabel.cs`、`QBittorrentPriority.cs`、`QBittorrentContentLayout.cs` | **字节完全相同。** |
-| `TorrentClientBase.cs` | 全文 `RemoteEpisode`→`RemoteMovie`；获取 `.torrent` 时，Radarr 还会把 HTTP **410 Gone** 和 404 一样处理（`:175`），Sonarr 只处理 404。两者都是 274 行。 |
-| `QBittorrentFixture.cs` | 测试内容相同，但顺序不同：`missingFiles_item_should_have_required_properties` 在 Sonarr 的 `:296-315` 和 Radarr 的 `:402-420`。**Radarr 的副本没有 `[Test]` 特性**（`:401` 为空行），所以在 Radarr 中它永远不会运行。Sonarr `:318-421` = Radarr `:297-400`；从 Sonarr `:423` 开始，Radarr 行号 = Sonarr 行号 − 1。Sonarr 共 1000 行，Radarr 共 998 行。 |
-| `DiskScanService.cs` | `ExcludedExtrasSubFolderRegex`：Radarr 使用 `sample[s]?`，Sonarr 使用 `samples`（两者都在 `:72`）。其他三个正则表达式相同。 |
-| 导入服务 | `Series`/`Episode` 对应 `Movie`；Sonarr 的 `AggregateEpisodes` 标题优先级判断没有 Radarr 对应项（§7.1）。两者都会先拒绝导入路径本身就是媒体库文件夹的情况（Sonarr `:175-182`，Radarr `:183-190`），然后再解析文件夹名（Sonarr `:184`，Radarr `:195`）；Radarr 还会在该处通过 `DownloadId` 查询抓取历史（`:193-194`）。 |
-| `ImportApprovedEpisodes.cs` / `ImportApprovedMovie.cs` | `copyOnly` 开关相同，Sonarr `:139-152` / Radarr `:116-129`。 |
-| `DiskTransferService.cs`、`DownloadClientBase.cs`、`DownloadEventHub.cs`、`Json.cs`、`HttpClient.cs`、`HttpRequestBuilder.cs` | 共享文件，字节完全相同。 |
+| `TorrentClientBase.cs` | 全文 `RemoteEpisode`→`RemoteMovie`；获取 `.torrent` 时，Radarr 还会把 HTTP **410 Gone** 当作 404 处理（`:175`），Sonarr 只处理 404。两者都是 274 行。 |
+| `QBittorrentFixture.cs` | 测试相同，但顺序不同：`missingFiles_item_should_have_required_properties` 在 Sonarr 的 `:296-315` 和 Radarr 的 `:402-420`，而且 **Radarr 的那份没有 `[Test]` 特性**（`:401` 是空的），所以在 Radarr 中不会运行。Sonarr `:318-421` = Radarr `:297-400`；从 Sonarr `:423` 开始，Radarr 行号 = Sonarr 行号 − 1。Sonarr 共 1000 行，Radarr 共 998 行。 |
+| `DiskScanService.cs` | `ExcludedExtrasSubFolderRegex`：Radarr 是 `sample[s]?`，Sonarr 是 `samples`（两者都在 `:72`）。其余三个正则完全相同。 |
+| 导入服务 | `Series`/`Episode` 对应 `Movie`；Sonarr 的 `AggregateEpisodes` 标题优先级判断没有 Radarr 对应项（§7.1）。两者都会先拒绝导入路径本身就是媒体库文件夹的情况（Sonarr `:175-182`，Radarr `:183-190`），然后再解析文件夹名（Sonarr `:184`，Radarr `:195`）；Radarr 还会在这里通过 `DownloadId` 查找抓取历史（`:193-194`）。 |
+| `ImportApprovedEpisodes.cs` / `ImportApprovedMovie.cs` | `copyOnly` 分支完全相同，Sonarr `:139-152` / Radarr `:116-129`。 |
+| `DiskTransferService.cs`、`DownloadClientBase.cs`、`DownloadEventHub.cs`、`Json.cs`、`HttpClient.cs`、`HttpRequestBuilder.cs` | 共享代码，字节完全相同。 |
 
-除 Series/Movie 的差别外，本文档中的其他所有内容都**字节完全相同**，并且同样适用于两者的相同行号。
+除 Series/Movie 的替换外，本文档中的其他内容字节完全相同，并且在两者的相同行号上都适用。
 
 ---
-
-（之前的译文被拒绝：长度比为 0.04。请严格保持结构。）
 
 ## 10. 最小但完整的示例负载 {#10-minimal-but-complete-example-payloads}
 
@@ -1393,30 +1423,17 @@ Ok.
 
 ## 12. 实现检查清单（14 点） {#12-implementation-checklist-14-points}
 
-1. **仅支持 API v2。** 对 `/api/v2/app/webapiVersion` 返回 `2.11.2`；对 `/version/api` 返回 **404**，让 v1 探测干净地失败。
-
-2. **认证：** 接受 `Authorization: Bearer <key>` 请求头、预先发送的 `Authorization: Basic`、`SID` cookie，或者什么都不带。对 `POST /api/v2/auth/login` 返回 **200 + `Ok.` + `Set-Cookie: SID=…`**；凭据错误时返回 `Fails.`（仍为 200），绝不返回 401。不要要求 `Referer` 或 `Origin`。
-
-3. **错误用 HTTP 状态码表示，而不是 JSON。** 403 表示"重新登录"，会重试一次；第二次 403 要以连接错误的形式抛出，而不是认证错误。404 在 `torrents/properties`（未知 hash）和 `torrents/setShareLimits`（不支持）上有意义；409 在 `torrents/topPrio`（队列功能关闭）上有意义。其他所有情况都必须返回 200。
-
-4. **`torrents/add` 要同时解析两种表单编码**：urlencoded，以及当任一值超过 1024 字节或上传了 `.torrent` 文件时使用的 multipart。每个布尔值都要同时接受 `True`/`False` 和 `true`/`false`。
-
-5. **`torrents/info` 返回数组；`torrents/categories` 返回对象**，字段名为驼峰式的 `savePath`。遵守 `category` 查询参数，客户端不会再次过滤。
-
-6. **hash 在所有响应中都用小写，在所有请求中都不区分大小写匹配**，并且始终使用 \*arr 从 magnet 或 `.torrent` 计算出的 infohash。`torrents/properties` 是唯一可能收到 `torrents/info` 所用任意大小写形式 hash 的路由。
-
-7. **移动配方：** `state: "pausedUP"`、`ratio: 0`、`ratio_limit: 0`、`seeding_time_limit: -2`、`inactive_seeding_time_limit: -2`。少了任何一项，导入就会变成**复制**，也就是整个发布内容都会被完整下载。需要说明的是，\*arr 的 "Remove Completed" 设置必须保持开启，因为这个 shim 无法替它补偿。
-
-8. **`content_path` 必须是绝对路径，必须存在于 \*arr 主机上，并且不能等于 `save_path`。** 只有在发布内容真正可以导入时才设置它，也就是已被列出，且文件大小已稳定。在此之前，报告 `queuedDL`，让客户端继续轮询；没有重试次数限制。
-
-9. **`save_path`**（来自 `app/preferences`，加上任何分类的 `savePath`）必须作为目录存在于 \*arr 主机上，否则 `RemotePathMappingCheck` 会报错。它不需要可写。绝不要输出以 `//` 开头的 `savePath`。
-
-10. **保持连接测试通过：** `dht: true`、`queueing_enabled: true`、`max_ratio_enabled: false`、`max_seeding_time_enabled: false`、`max_ratio_act: 0`（整数）。要么预先创建已配置的分类，要么遵守 `createCategory`，并在紧接着的下一次 `torrents/categories` 响应中体现出来。
-
-11. **`torrents/delete` 只删除记录，不做其他操作。** 对于 provider 的 torrent，忽略 `deleteFiles`，正如 `internal/sabnzbd` 的 `deleteFromHistory` 忽略 `del_files` 一样（`internal/sabnzbd/api.go:596-609`）。对未知 hash 返回 200。接受 `setCategory` 并记录新的分类。
-
-12. **预计 \*arr 在 Move 导入后会自行 `rm -rf` 发布文件夹**（`DownloadedEpisodesImportService.cs:209-223`）。这会变成一个 `__magic__` 墓碑，之后它还会调用 `torrents/delete`。这两者都是正常的，都不会破坏任何东西。
-
-13. **只使用 §2 中的状态名，大小写必须完全一致。** 未知的状态名在这里不会抛出异常（不像 SAB），但会记录日志并默认为 Downloading。对于临时等待，绝不要使用 `stalledDL`、`error` 或 `missingFiles`，这三个都会被视为警告（Warnings）。
-
-14. **不要把根文件夹设在输出文件夹本身或其上级。** 当 `save_path` 为 `/mnt/zurg/__magic__/__all__` 时，应使用 `/mnt/zurg/__magic__/tv` 和 `/mnt/zurg/__magic__/movies` 作为根文件夹，并把发布内容保存在 `/mnt/zurg/__magic__/__all__/<release>` 下。否则 `SeriesPathExists`/`MoviePathExists` 会直接拒绝导入（§7.4），而 Radarr 的 `DownloadClientRootFolderCheck` 每次启动都会报错。
+1. **仅支持 API v2。** 对 `/api/v2/app/webapiVersion` 返回 `2.11.2`，对 `/version/api` 返回 **404**，让 v1 探测干净地失败。
+2. **认证：** 接受 `Authorization: Bearer <key>` 请求头、预先发送的 `Authorization: Basic`、`SID` Cookie，或者什么都不带。对 `POST /api/v2/auth/login` 返回 **200 + `Ok.` + `Set-Cookie: SID=…`**；凭据错误时返回 `Fails.`（仍为 200），绝不返回 401。不要求 `Referer` 或 `Origin`。
+3. **错误用 HTTP 状态码表示，而不是 JSON。** 403 表示“重新登录”，会自动重试一次；第二次 403 要作为连接错误抛出，而不是认证错误。404 只在 `torrents/properties`（未知 hash）和 `torrents/setShareLimits`（不支持）上有意义；409 只在 `torrents/topPrio`（队列功能关闭）上有意义。其他情况一律返回 200。
+4. **`torrents/add` 要同时解析两种表单编码**：urlencoded，以及当任一值超过 1024 字节或上传了 `.torrent` 文件时使用的 multipart。所有布尔值都要同时接受 `True`/`False` 和 `true`/`false`。
+5. **`torrents/info` 返回数组；`torrents/categories` 返回对象**，字段名为驼峰式的 `savePath`。要遵守 `category` 查询参数，客户端不会再次过滤。
+6. **Hash 在所有响应中都用小写，在所有请求中都不区分大小写地匹配**，并且始终使用 \*arr 从磁力链接或 `.torrent` 计算出的 infohash。`torrents/properties` 是唯一可以接收与 `torrents/info` 所用大小写相同的 hash 的路由。
+7. **Move 的做法：** `state: "pausedUP"`，`ratio: 0`，`ratio_limit: 0`，`seeding_time_limit: -2`，`inactive_seeding_time_limit: -2`。少了任何一项，导入就会变成**复制**，也就是把整个资源完整下载一遍。需要说明：\*arr 里的 "Remove Completed" 设置必须保持开启，因为垫片无法替它补偿。
+8. **`content_path` 必须是绝对路径，必须在 \*arr 主机上存在，并且不能等于 `save_path`。** 只有在资源真正可以导入时才设置它，也就是已经列出，且文件大小已经稳定。在此之前报告 `queuedDL`，让客户端继续轮询；这里没有重试次数上限。
+9. **`save_path`**（来自 `app/preferences`，以及任何分类的 `savePath`）必须在 \*arr 主机上作为目录存在，否则 `RemotePathMappingCheck` 会报错。它不需要可写。绝不要输出以 `//` 开头的 `savePath`。
+10. **保持连接测试通过：** `dht: true`，`queueing_enabled: true`，`max_ratio_enabled: false`，`max_seeding_time_enabled: false`，`max_ratio_act: 0`（整数），并且要么预先创建已配置的分类，要么处理 `createCategory`，并在下一次 `torrents/categories` 响应中体现出来。
+11. **`torrents/delete` 只删除记录，不动其他东西。** 对于 provider 的 torrent，忽略 `deleteFiles`，与 `internal/sabnzbd` 的 `deleteFromHistory` 忽略 `del_files` 完全一致（`internal/sabnzbd/api.go:596-609`）。对未知 hash 返回 200。接受 `setCategory` 并记录新的分类。
+12. **预计 \*arr 会在 Move 导入后自行 `rm -rf` 掉资源文件夹**（`DownloadedEpisodesImportService.cs:209-223`），这会变成一个 `__magic__` 墓碑标记；之后它还会调用 `torrents/delete`。这两种情况都是正常的，都不会破坏任何东西。
+13. **只使用 §2 中的状态名，大小写必须完全一致。** 未知的状态名不会在这里抛出异常（这点与 SAB 不同），但会记录日志并默认为 Downloading。对于临时等待，绝不要使用 `stalledDL`、`error` 或 `missingFiles`，这三个都是 Warning。
+14. **不要把根文件夹设在输出文件夹本身或其上级。** 当 `save_path` 为 `/mnt/zurg/__magic__/__all__` 时，应使用 `/mnt/zurg/__magic__/tv` 和 `/mnt/zurg/__magic__/movies` 作为根文件夹，并将资源保存在 `/mnt/zurg/__magic__/__all__/<release>` 下。否则 `SeriesPathExists`/`MoviePathExists` 会直接拒绝导入（§7.4），并且 Radarr 的 `DownloadClientRootFolderCheck` 每次启动都会报错。

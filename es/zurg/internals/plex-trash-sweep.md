@@ -90,11 +90,11 @@ Así que los tres niveles responden tres preguntas distintas, y **ninguno respon
 
 ### 2.2 Mediciones en vivo (una biblioteca de producción, 2026-08-16) {#22-live-measurements-a-production-library-2026-08-16}
 
-Las cuotas de abajo son de los torrents rotos, que eran alrededor del **3% de la biblioteca**.
+Las cifras de abajo son de los torrents rotos, que eran alrededor del **3% de la biblioteca**.
 
 **Casi todos los rotos (98%) tienen un motivo `Unfixable`**:
 
-| Reason | Parte de los rotos |
+| Motivo | Parte de los rotos |
 |---|---|
 | stalled download | 38% |
 | infringing torrent | 37% |
@@ -109,50 +109,53 @@ Las cuotas de abajo son de los torrents rotos, que eran alrededor del **3% de la
 
 **El resto (2%) está roto sin motivo**, pero aún se puede reparar.
 
-**Pero `Unfixable` no significa muerto.** zurg ya clasifica estos motivos en
+**Pero `Unfixable` no es lo mismo que muerto.** zurg ya separa estos motivos en
 permanentes y recuperables (`internal/torrent/unrepairable_reasons.go:44-70`).
-`permanentReasons` contiene ocho veredictos que ningún reintento puede cambiar: infringing,
+`permanentReasons` contiene ocho veredictos que ningún reintento puede cambiar (infringing,
 unsupported, unavailable, invalid, too big, not allowed, no repairable files,
-invalid file ids, más cualquier motivo que empiece con `repair failed, download status:`.
-Todo lo demás, incluidos los dos grupos más grandes de arriba, está marcado explícitamente
-como temporal: `stalled download`, `repair failed`, `duplicate file IDs`,
+invalid file ids), además de cualquier motivo con el prefijo `repair failed, download status:`.
+Todo lo demás, incluidos los dos grupos más grandes de arriba, se marca explícitamente como
+temporal: `stalled download`, `repair failed`, `duplicate file IDs`,
 `rar'ed by RD`, `not cached`, `the lone cached file is broken`,
 `full torrent repair failed`.
 
-`repair failed, no seeders` era el noveno cuando se tomaron las cuotas de arriba, pero
-las entradas que lo tienen aquí son la razón por la que ya no lo es: ningún backend con el que zurg
-habla informa de seeders, así que nunca se midió ese veredicto; se dedujo de una reparación
-que se quedó sin tiempo. Ahora es temporal y, además, no se puede registrar
-(`verdictClaims`), así que esas entradas se retiran y se vuelven a intentar como cualquier otra.
+`repair failed, no seeders` era el noveno cuando se tomaron las cifras de arriba, y
+las entradas que lo llevan aquí son la razón por la que ya no lo es: ningún backend con el que zurg
+habla informa de seeders, así que nunca se midió ese veredicto; se dedujo de que una reparación
+se quedó sin tiempo. Ahora es transitorio, y además no se puede registrar (`verdictClaims`),
+así que esas entradas se retiran y se vuelven a intentar como cualquier otra.
 
-Aplicando esa división a las cuotas de arriba:
+Aplicando esa división a las cifras de arriba:
 
 | | Parte de los rotos |
 |---|---|
-| Irreparable de forma permanente | **39%** |
-| Irreparable pero recuperable | **59%** |
-| Roto, sin motivo todavía | 2% |
+| Irreparables de forma permanente | **39%** |
+| Irreparables pero recuperables | **59%** |
+| Rotos, sin motivo todavía | 2% |
 
 Un motivo no reconocido (`provider cannot re-add torrents`, una entrada aquí) no está en
 ninguna de las dos listas, y `IsPermanentlyUnrepairable` devuelve false para él: la respuesta
 conservadora, que es la que queremos.
 
-Esto es lo más importante del diseño: **una regla basada en que "`Unfixable` está activo"
-eliminaría entradas de Plex de dos veces y media más lanzamientos de los que realmente están muertos.**
+Este es el hallazgo más importante para el diseño: **una regla basada en que
+`Unfixable` esté puesto eliminaría entradas de Plex de dos veces y media más lanzamientos
+de los que realmente están muertos.**
 
-Y, lo crucial, es dónde están esos torrents rotos respecto al mount:
+Y lo crucial es dónde están esos torrents rotos respecto al mount:
 
 | | Parte de los rotos | Lo que ve Plex |
 |---|---|---|
-| Rotos, **todavía en el mount** | alrededor de tres de cada cuatro | El archivo parece existir → nunca se marca como tombstone. No aparece el icono de papelera; falla solo al reproducirse |
-| Rotos, **ya fuera del mount** | alrededor de uno de cada cuatro | Archivo desaparecido → marcado como tombstone → **estos son los candidatos del barrido** |
+| Rotos, **todavía en el mount** | alrededor de tres de cada cuatro | El archivo parece existir → nunca se marca como tombstone. No hay icono de papelera; falla solo al reproducir |
+| Rotos, **ya fuera del mount** | alrededor de uno de cada cuatro | El archivo falta → se marca como tombstone → **estos son los candidatos del barrido** |
 
 Esta es la medición clave. Significa que el barrido solo se encuentra con el segundo grupo,
 y para ese grupo zurg normalmente ya tiene un veredicto.
 
-Lado de Plex, mismo host: un montón de elementos enviados a la papelera, **ninguno** de ellos más allá de la
-ventana de 14 días (la lápida más antigua es de 2026-08-11). Además, algunas carcasas vacías de series y
-unas cuantas decenas de carcasas vacías de temporadas.
+Lado de Plex, mismo host: un montón de episodios en la papelera, **ninguno** pasado de la
+ventana de 14 días (el tombstone más antiguo es de 2026-08-11). Además, unas cuantas carpetas de series vacías
+y unas cuantas docenas de carpetas de temporada vacías.
+
+---
 
 ## 3. La brecha {#3-the-gap}
 
@@ -251,28 +254,31 @@ nunca autorizan una eliminación que el código actual rechazaría.
 
 | # | Paso | Archivos |
 |---|---|---|
-| 0 | Confirma que la división permanente/recuperable es el filtro correcto haciendo un conteo en modo simulación contra una biblioteca real antes de que algo borre | — |
-| 1 | `AllFilesBroken()` + pruebas unitarias (release vacío, mixto, todo roto, todo borrado) | `internal/torrent/` |
-| 2 | Búsqueda de estado de solo lectura: ruta → torrent → archivo, devolviendo un valor de veredicto pequeño | archivo nuevo en `internal/torrent/` o `internal/plexsweep/` |
-| 3 | Define el tipo de veredicto (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`) para que el barrido nunca maneje los detalles internos de zurg directamente | `internal/plexsweep` |
-| 4 | Conecta la búsqueda a `Sweeper` detrás de una interfaz, igual que ya están `Mount`/`Library`/`Trash` | `internal/plexsweep/sweep.go` |
-| 5 | Aplica la tabla de decisiones; mantén la ventana de antigüedad como fallback de `StatusUnknown` | `internal/plexsweep/sweep.go` |
+| 0 | Confirma que la división permanente/recuperable es la compuerta correcta con un conteo en seco contra una biblioteca real antes de que algo borre | — |
+| 1 | `AllFilesBroken()` + pruebas unitarias (release vacío, mixto, todo roto, todo eliminado) | `internal/torrent/` |
+| 2 | Consulta de estado de solo lectura: ruta → torrent → archivo, devolviendo un valor de veredicto pequeño | archivo nuevo en `internal/torrent/` o `internal/plexsweep/` |
+| 3 | Define el tipo de veredicto (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`) para que el barrido nunca maneje los internos de zurg directamente | `internal/plexsweep` |
+| 4 | Conecta la consulta a `Sweeper` detrás de una interfaz, como ya lo están `Mount`/`Library`/`Trash` | `internal/plexsweep/sweep.go` |
+| 5 | Aplica la tabla de decisiones; mantén la ventana de antigüedad como respaldo para `StatusUnknown` | `internal/plexsweep/sweep.go` |
 | 6 | Inyecta el `TorrentManager` en el punto de llamada | `internal/app.go` |
-| 7 | Pruebas: una por cada fila de la tabla de decisiones, más una prueba de fallo de búsqueda que demuestre que lo no resoluble nunca elimina | `internal/plexsweep/sweep_test.go` |
-| 8 | Docs: `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, y reformula la etiqueta del panel | docs + plantillas |
+| 7 | Pruebas: una por fila de la tabla de decisiones, más una prueba de fallo de consulta que demuestre que lo no resoluble nunca elimina | `internal/plexsweep/sweep_test.go` |
+| 8 | Documentación: `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, y reformula la etiqueta del panel | docs + plantillas |
 
-Nota sobre el orden: los pasos 1–3 son adiciones puras sin cambio de comportamiento y pueden entrar
+Nota sobre el orden: los pasos 1–3 son solo adiciones sin cambio de comportamiento y pueden entrar
 en un solo commit; el paso 5 es el único que cambia lo que se borra.
+
+---
 
 ## 6. Riesgos y preguntas abiertas {#6-risks-and-open-questions}
 
-1. **Orden de conexión.** Confirmado: `startPlexTrashSweep` se llama en
-   `internal/app.go:268`, y `TorrentManager` se construye en `internal/app.go:285`, es decir, después. La llamada debe moverse después de ese punto, o usar un setter. Hay que comprobar que nada más depende de la posición actual.
+1. **Orden de conexión.** Confirmado: `startPlexTrashSweep` se llama en `internal/app.go:268`, y `TorrentManager` se construye en `internal/app.go:285`, es decir, después. La llamada debe moverse después de ese punto o usar un setter. Hay que comprobar que nada más depende de la posición actual.
 2. **Ambigüedad en la búsqueda.** Dos torrents cuyas claves coinciden con el mismo componente de ruta. Resolución: si más de un candidato coincide, tratarlo como `StatusUnknown` en lugar de elegir uno.
-3. **`only_show_the_biggest_file`.** El directorio de películas oculta archivos, así que una ruta de Plex puede nombrar un archivo que no es el que zurg serviría. La búsqueda no debe asumir que el nombre de archivo de Plex aparece tal cual en `File.Path`.
-4. **Coste.** Construir el índice de claves en cada barrido es O(biblioteca). Con unos pocos miles de torrents es trivial, y el barrido se ejecuta a diario. Construirlo por barrido, no por elemento.
-5. ~~**¿Se borra alguna vez `Unfixable`?**~~ **Resuelto: sí.** `refresh.go:851-857` lo borra cuando un torrent se verifica limpio y vuelve a `ok_torrent` ("all links intact, no broken files"), y `repair.go:165-181` lo borra (la entrada y cada copia) cuando se fuerza una reparación. Así que una release recuperada no arrastra una condena obsoleta, y el diseño no necesita protegerse contra eso.
-6. **Los torrents rotos pero presentes.** Quedan fuera del alcance de este documento: Plex nunca los marca como eliminados, así que el barrido nunca los ve. Conviene señalar que son invisibles tanto para Plex como para esta función hasta que la reproducción falla.
+3. **`only_show_the_biggest_file`.** El directorio de películas oculta archivos, así que una ruta de Plex puede nombrar un archivo que no es el que zurg serviría. La búsqueda no debe suponer que el nombre de archivo de Plex aparece literalmente en `File.Path`.
+4. **Coste.** Construir el índice de claves en cada barrido es O(biblioteca). Con unos pocos miles de torrents es trivial, y el barrido se ejecuta a diario. Construir el índice por barrido, no por elemento.
+5. ~~**¿Se borra alguna vez `Unfixable`?**~~ **Resuelto: sí.** `refresh.go:851-857` lo borra cuando un torrent se verifica limpio y vuelve a `ok_torrent` ("all links intact, no broken files"), y `repair.go:165-181` lo borra (la entrada y cada copia) cuando se fuerza una reparación. Así que una versión recuperada no conserva una condena obsoleta, y el diseño no necesita protegerse contra ella.
+6. **Los torrents rotos pero presentes.** Quedan fuera del alcance aquí: Plex nunca los marca como eliminados, así que el barrido nunca los ve. Conviene señalar que son invisibles tanto para Plex como para esta función hasta que falla la reproducción.
+
+---
 
 ## 7. Cómo se implementó (2026-08-16) {#7-how-it-was-implemented-2026-08-16}
 

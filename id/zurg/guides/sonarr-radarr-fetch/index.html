@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -524,7 +524,7 @@
 <li><strong>Kamu menjalankan nightly dari 26 September 2026 atau lebih baru.</strong> Build yang lebih lama tidak mengenal sumber <code translate="no" v-pre>radarr</code> atau <code translate="no" v-pre>sonarr</code>.</li>
 </ol>
 <h2 id="1-tell-zurg-about-radarr-and-sonarr">1. Beri tahu zurg tentang Radarr dan Sonarr</h2>
-<p>Tambahkan source <code translate="no" v-pre>radarr</code> dan source <code translate="no" v-pre>sonarr</code> di bawah <code translate="no" v-pre>acquisition</code> dalam <code translate="no" v-pre>config.yml</code> lalu restart zurg. Belum ada form dashboard untuk blok ini. Jangan tulis yang tidak kamu pakai.</p>
+<p>Tambahkan sumber <code translate="no" v-pre>radarr</code> dan sumber <code translate="no" v-pre>sonarr</code> di bawah <code translate="no" v-pre>acquisition</code> dalam <code translate="no" v-pre>config.yml</code>, lalu restart zurg. Belum ada form dashboard untuk blok ini. Hapus salah satu yang tidak kamu pakai.</p>
 <div id="1-tell-zurg-about-radarr-and-sonarr-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">acquisition:
   quality: best
@@ -548,10 +548,9 @@
       library_path: /mnt/zurg/__magic__
       check_every_secs: 30</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>url</code> dan <code translate="no" v-pre>api_key</code> milik aplikasinya sendiri. API key-nya ada di <strong>Settings &gt; General</strong> di kedua aplikasi.</p>
-<p><code translate="no" v-pre>check_every_secs</code> adalah seberapa sering zurg menanyakan apa yang mereka inginkan. Setiap poll adalah satu request untuk daftarnya. Indexer yang sama melayani kedua source.</p>
-<p><code translate="no" v-pre>library_path</code> adalah tempat aplikasinya melihat direktori <code translate="no" v-pre>__magic__</code> milik zurg. zurg membutuhkannya untuk mengubah folder Radarr menjadi lokasi di dalam <code translate="no" v-pre>__magic__</code>. Dengan config di atas, film yang disimpan Radarr di <code translate="no" v-pre>/mnt/zurg/__magic__/movies/Heat (1995)</code> akan ditempatkan di <code translate="no" v-pre>movies/Heat (1995)</code> di dalam <code translate="no" v-pre>__magic__</code> milik zurg. Path Windows seperti <code translate="no" v-pre>Z:\__magic__</code> bekerja dengan cara yang sama. Jangan isi <code translate="no" v-pre>library_path</code> hanya jika aplikasinya berjalan di host yang sama dengan zurg dan melihat mount tempat zurg di-mount.</p>
-<p><code translate="no" v-pre>concurrency</code> adalah berapa banyak judul yang dikerjakan zurg sekaligus, defaultnya delapan. Daftar yang besar tetap aman dengan default ini. Hanya saja prosesnya jadi lebih lama.</p>
+<p><code translate="no" v-pre>url</code> dan <code translate="no" v-pre>api_key</code> milik aplikasinya sendiri. API key ada di <strong>Settings &gt; General</strong> di kedua aplikasi. <code translate="no" v-pre>check_every_secs</code> adalah seberapa sering zurg menanyakan apa yang mereka mau. Setiap poll adalah satu request untuk daftar tersebut. Kedua sumber memakai indexer yang sama.</p>
+<p><code translate="no" v-pre>library_path</code> adalah lokasi direktori <code translate="no" v-pre>__magic__</code> milik zurg yang terlihat dari aplikasi. zurg membutuhkannya untuk mengubah folder Radarr menjadi tempat di dalam <code translate="no" v-pre>__magic__</code>. Dengan config di atas, film yang disimpan Radarr di <code translate="no" v-pre>/mnt/zurg/__magic__/movies/Heat (1995)</code> akan ditempatkan di <code translate="no" v-pre>movies/Heat (1995)</code> di dalam <code translate="no" v-pre>__magic__</code> milik zurg. Path Windows seperti <code translate="no" v-pre>Z:\__magic__</code> bekerja dengan cara yang sama. Kamu hanya boleh menghapus <code translate="no" v-pre>library_path</code> jika aplikasinya berjalan di host yang sama dengan zurg dan melihat mount di tempat zurg me-mount-nya.</p>
+<p><code translate="no" v-pre>concurrency</code> adalah berapa banyak judul yang dikerjakan zurg sekaligus, dan defaultnya adalah delapan. Daftar yang besar tidak masalah dengan default ini. Hanya saja prosesnya jadi lebih lama.</p>
 <h2 id="2-put-the-root-folders-inside-__magic__">2. Letakkan root folder di dalam <code translate="no" v-pre>__magic__</code></h2>
 <p>Root folder harus berada di dalam <code translate="no" v-pre>__magic__</code> dan satu level di bawahnya. <code translate="no" v-pre>/mnt/zurg/__magic__/movies</code> untuk Radarr dan <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> untuk Sonarr adalah bentuk yang sebaiknya kamu contoh (<code translate="no" v-pre>/Volumes/Zurg/__magic__/movies</code> di macOS, <code translate="no" v-pre>Z:\__magic__\movies</code> di Windows). Jangan pakai <code translate="no" v-pre>__magic__</code> itu sendiri dan jangan pakai <code translate="no" v-pre>__magic__/__all__</code>. Judul yang foldernya ada di tempat lain akan dilewati, dan zurg akan memberi tahu hal itu sekali di log-nya.</p>
 <p>Di Radarr, buka <strong>Settings &gt; Media Management</strong> dan tambahkan root folder-nya.</p>

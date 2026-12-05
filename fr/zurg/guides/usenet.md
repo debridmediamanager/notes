@@ -132,7 +132,7 @@ Le recensement qui détermine si une release doit être réparée interroge chaq
 
 ### Configurer les fournisseurs dans le tableau de bord {#configuring-providers-in-the-dashboard}
 
-`http://localhost:9999/config/` → **Essentials** → **Providers** fait la même chose sans éditer le YAML. Le tableau liste tous les comptes dans l'ordre du config :
+`http://localhost:9999/config/` → **Essentials** → **Providers** fait la même chose sans éditer le YAML. Le tableau liste chaque compte dans l'ordre du fichier de config :
 
 ```
 #  Name        Type        Token                Flags
@@ -140,30 +140,32 @@ Le recensement qui détermine si une release doit être réparée interroge chaq
 2  nzb         nzb         news.example.com     —          [Edit] [Delete]
 ```
 
-Pour une ligne `nzb`, la colonne Token affiche le **nom d'hôte du serveur de news** à la place d'un indice de token, car il n'y a pas de token à masquer, suivi du nombre de serveurs de news supplémentaires.
+Pour une ligne `nzb`, la colonne Token affiche le **nom d'hôte du serveur de news** à la place d'un indice de token (il n'y a pas de token à masquer), suivi du nombre d'autres serveurs de news que ce compte possède.
 
 **Pour ajouter un compte Usenet :**
 
 1. Clique sur **Add provider**.
 2. Mets **Type** sur `nzb`. Les champs de token disparaissent et les champs NNTP apparaissent à leur place.
-3. Laisse **Name** vide, sauf si tu veux autre chose que `nzb`. Ce nom sert à nommer le dossier du compte. Donc `usenet` ici te donne `__usenet__` dans le montage.
-4. Remplis **NNTP host**, **Port**, **TLS** (coché par défaut, laisse-le activé), **Username**, **Password**, **Connections** (valeur indicative `8` ; mets ici le nombre de connexions réel de ton abonnement) et **Cache size MB** (valeur indicative `512`).
-5. Laisse **Watchlist target** décoché. Le backend ne peut pas ajouter de contenu, et si tu le coches, la sauvegarde est refusée. **Disabled** garde l'entrée dans `config.yml` sans la charger.
-6. Clique sur **Save**.
+3. Laisse **Name** vide sauf si tu veux autre chose que `nzb`. C'est le nom du dossier propre au compte : `usenet` ici te donne `__usenet__` dans le montage.
+4. Remplis **NNTP host**, **Port**, **TLS** (coché par défaut, laisse-le activé), **Username**, **Password**, **Connections** (valeur indicative `8` ; mets ici le quota réel de ton forfait) et **Cache size MB** (valeur indicative `512`).
+5. Laisse **Watchlist target** décoché : le backend ne peut pas ajouter de contenu, et l'enregistrement avec la case cochée est refusé. **Disabled** garde l'entrée dans `config.yml` sans la charger.
+6. **Save**.
 
-Le formulaire est validé comme si la modification avait été appliquée. Les erreurs remontent donc sous forme d'alerte, sans casser le config. Ajouter un **deuxième** provider `nzb` est refusé à ce stade : l'erreur te renvoie vers **Further news servers** (ou `nntp.servers`), où vont les comptes de news supplémentaires.
+Le formulaire est validé comme si la modification avait déjà été appliquée, donc les erreurs apparaissent sous forme d'alerte au lieu de casser la config. Ajouter un **deuxième** provider `nzb` est refusé à ce stade : l'erreur te renvoie vers **Further news servers** (ou `nntp.servers`), qui est l'endroit où ajouter les autres comptes de news.
 
 **Pour ajouter un autre serveur de news** (un second compte, ou un compte block sur un autre backbone), clique sur **Edit** sur la ligne `nzb`, puis sur **Add news server** sous **Further news servers**. Chaque serveur a ses propres **Name**, **NNTP host**, **Port**, **TLS**, **Username**, **Password**, **Connections**, **Priority**, **Backbone** et **Backup only**. **Remove server** en retire un. **Save** écrit tous les serveurs dans `nntp.servers`.
 
-**Pour en modifier un**, clique sur **Edit** sur sa ligne. Le formulaire charge tout sauf les mots de passe, celui du premier compte comme ceux de chaque serveur supplémentaire. Ils restent vides et signifient *garder l'existant*. Tape un nouveau mot de passe seulement si tu veux le changer. Les réglages pour lesquels le formulaire n'a pas de champ sont conservés tels qu'ils sont dans `config.yml`.
+**Pour en modifier un**, clique sur **Edit** sur sa ligne. Le formulaire charge tout sauf les mots de passe (celui du premier compte comme celui de chaque serveur de news supplémentaire), qui restent vides et signifient *garder l'existant*. Tape un nouveau mot de passe seulement si tu veux le changer. Les réglages pour lesquels le formulaire n'a pas de champ sont conservés tels qu'ils sont dans `config.yml`.
 
-**Delete** demande une confirmation, puis supprime l'entrée du provider dans `config.yml`. Il ne touche pas à ton dossier `nzbs/` : les fichiers NZB restent où ils sont et reviennent avec le provider. Le dernier provider activé ne peut être ni supprimé, ni désactivé.
+**Delete** demande une confirmation, puis supprime l'entrée du provider dans `config.yml`. Ça ne touche pas à ton dossier `nzbs/` : les fichiers NZB restent à leur place et reviennent avec le provider. Le dernier provider activé ne peut être ni supprimé ni désactivé.
 
-Chaque modification faite ici est écrite directement dans `config.yml` et affiche :
+Chaque modification ici est écrite directement dans `config.yml` et affiche :
 
 > Provider changes saved to config.yml — restart zurg to apply
 
 Les modifications de providers ne sont **pas** rechargées à chaud. Redémarre zurg avant de t'attendre à voir un changement.
+
+---
 
 ## 2. Démarrer zurg et confirmer les comptes {#2-start-zurg-and-confirm-the-accounts}
 
@@ -286,9 +288,11 @@ Seul le fichier qui correspond clairement à la release est renommé : le plus g
 
 ### Remplacer et supprimer {#replacing-and-removing}
 
-- **Supprimer** un NZB dans `nzbs/` retire la release de la bibliothèque, supprime son lecteur en cache ainsi que son cache d'articles, et oublie les octets réparés qu'elle contenait.
-- **Supprimer une release Usenet depuis le Dashboard supprime le fichier `.nzb` du disque.** Il n'y a nulle part ailleurs où il pourrait être conservé. Ce n'est pas la même chose que supprimer un torrent d'un compte debrid, où le fichier reste chez le service.
-- **Remplacer un NZB en place est la méthode la plus lente.** Écrire par-dessus un fichier ne modifie pas le répertoire, donc la surveillance ci-dessus ne peut pas le voir. C'est la vérification périodique des changements qui s'en charge : elle lit la date de modification du fichier et le réanalyse, à la première vérification `check_for_changes_every_secs` qui intervient plus de 15 secondes après la dernière lecture du répertoire (environ 30 secondes par défaut). Supprimer l'ancien fichier puis ajouter le nouveau est détecté en une ou deux secondes, et c'est de toute façon ce que fait un indexeur ou le point de terminaison SABnzbd.
+- **Supprimer** un NZB dans `nzbs/` retire la release de la bibliothèque, supprime son lecteur en cache et son cache d'articles, et oublie les octets réparés qu'elle contenait.
+- **Supprimer une release Usenet depuis le tableau de bord supprime le fichier `.nzb` du disque.** Il n'a nulle part ailleurs où aller. Ce n'est pas la même chose que supprimer un torrent d'un compte debrid, où le fichier reste chez le service.
+- **Remplacer un NZB en écrasant le fichier est la méthode lente.** Écrire par-dessus un fichier ne modifie pas le répertoire, donc la surveillance ci-dessus ne le voit pas ; c'est la vérification périodique des changements qui le remarque. Elle lit la date de modification du fichier et le réanalyse, à la première vérification `check_for_changes_every_secs` qui arrive plus de 15 secondes après la dernière lecture du répertoire (environ 30 secondes par défaut). Supprimer l'ancien fichier et ajouter le nouveau est détecté en une ou deux secondes, et c'est de toute façon ce que font un indexeur ou le point d'accès SABnzbd.
+
+---
 
 ## 4. Où atterrissent les releases dans le montage {#4-where-releases-land-in-the-mount}
 
@@ -529,24 +533,26 @@ Une release sans fichier PAR2 dans son NZB et sans second compte de news n'a auc
 
 ## Performances {#performance}
 
+Mesuré sur un compte Usenet en direct avec une grosse allocation de connexions :
+
 | | |
 |---|---|
 | Flux unique, fichier direct | ~100 Mbit/s |
 | Flux unique, depuis un jeu RAR | 90–106 Mbit/s |
 | Deux flux simultanés, cumulé | ~124 Mbit/s |
 
-Le quota de connexions fixe le premier plafond du débit d'un flux unique. zurg garde ce quota chargé en dimensionnant la lecture anticipée en articles et en octets : les posts d'archives à petits articles reçoivent au moins 64 MiB d'avance, tandis que les posts de plusieurs mégaoctets gardent la fenêtre connexions-et-pipeline qu'ils avaient déjà. Donc :
+L'allocation de connexions fixe le premier plafond du débit d'un flux unique. zurg garde cette allocation chargée en dimensionnant la lecture anticipée en articles et en octets : les posts à petits articles d'archive ont au moins 64 MiB de portée, tandis que les posts de plusieurs mégaoctets gardent la fenêtre connexions-et-pipeline qu'ils avaient déjà. Donc :
 
-- **Mets `connections` au nombre réel de ton forfait.** C'est le réglage principal. Huit connexions ne suffiront pas pour streamer un remux.
-- **Deux comptes principaux s'additionnent.** Les lectures sont pilotées par le quota combiné des comptes non-`backup` qui partagent la plus petite `priority` active. Donc un second fournisseur illimité à la même priorité relève aussi le plafond, en plus de couvrir les trous de rétention du premier. Un compte `backup` ne compte pas dans ce total.
-- **`warm_connections` (4 par défaut) achète de la latence, pas du débit.** Il garde ce nombre de connexions ouvertes, inactives et authentifiées, pour que la première lecture après un démarrage ou une période calme ne passe pas ~0,8 s à se connecter avant son premier octet : 1,5 s jusqu'au premier octet à froid contre 0,15 s à chaud. Une fois un flux lancé, il ne change rien.
-- **Les connexions qui s'ouvrent restent sur un même backend, donc leurs sessions TLS reprennent.** Ouvrir une connexion coûte environ 0,8 s. Mesuré sur un vrai serveur news le 2026-08-29 : 106 ms de TCP, 213 ms de handshake TLS, 256 ms de greeting, 218 ms pour les deux échanges `AUTHINFO`. Le nom d'hôte d'un fournisseur est une rotation (celui-là se résout en 11 adresses) et un ticket de session TLS n'est valable que sur la machine qui l'a émis. Donc reconnecter à l'adresse que le résolveur a citée en premier n'a repris **0 sessions sur 3**, alors que reconnecter à la même adresse en a repris **3 sur 3**. Chaque compte reconnecte désormais à l'adresse de sa dernière connexion, ce qui fait gagner **110–140 ms à chaque reconnexion** : un handshake repris prend 109–141 ms contre 225–261 ms pour un handshake complet. Un serveur avec un aller-retour d'environ 18 ms gagne moins. L'épingle est relâchée et le nom est de nouveau résolu dès que cette adresse cesse de répondre, donc rien ne reste collé à une machine que le fournisseur a retirée. Un refus qui arrive jusqu'au NNTP (le compte à son plafond de connexions, un mot de passe rejeté) garde l'épingle, car c'est la réponse du compte et non celle du backend. Chaque ouverture de connexion journalise ses phases au niveau debug, `resumed=` compris.
-- `cache_size_mb` (512 par défaut) est partagé entre tous les fichiers en cours de lecture. Augmente-le si tu lances plusieurs flux simultanés ; ça ne rend pas un flux unique plus rapide. Les lectures spéculatives peuvent réserver au maximum la moitié de ce cache, pour au plus deux lecteurs, afin de laisser l'autre moitié aux articles déjà consommés ou sur le point de l'être.
-- Que la release soit en RAR ou publiée en fichiers simples ne compte plus beaucoup pour le débit.
+- **Réglez `connections` sur le nombre réel de votre forfait.** C'est le bouton de réglage principal. Huit connexions ne suffiront pas pour streamer un remux.
+- **Deux comptes principaux s'additionnent.** Les lectures sont pilotées sur l'allocation combinée des comptes non `backup` qui partagent la plus basse `priority` active. Un second fournisseur illimité au même niveau de priorité fait donc aussi monter le plafond, en plus de couvrir les trous de rétention du premier. Un compte `backup` ne compte pas dans ce total.
+- **`warm_connections` (4 par défaut) achète de la latence, pas du débit.** Il garde ce nombre de connexions ouvertes, inactives et authentifiées, pour que la première lecture après un démarrage ou une période calme ne passe pas ~0,8 s à composer le numéro avant son premier octet : 1,5 s jusqu'au premier octet à froid contre 0,15 s à chaud. Une fois un flux lancé, cela ne change rien.
+- **Les connexions qui sont réellement établies restent sur un seul backend, donc leurs sessions TLS sont reprises.** Une connexion coûte environ 0,8 s, mesurés sur un vrai serveur Usenet le 29/08/2026 : 106 ms de TCP, 213 ms de handshake TLS, 256 ms de message d'accueil, 218 ms pour les deux échanges `AUTHINFO`. Le nom d'hôte d'un fournisseur est une rotation (celui-là se résout en 11 adresses), et un ticket de session TLS n'est valable que sur la machine qui l'a émis. Redialer l'adresse que le résolveur donnait en premier a donc repris **0 sessions sur 3**, alors que redialer la même adresse en a repris **3 sur 3**. Chaque compte redial maintenant l'adresse de sa dernière connexion, ce qui fait gagner **110 à 140 ms à chaque redial**. Une reprise de handshake prend 109 à 141 ms, contre 225 à 261 ms pour un handshake complet. Un serveur avec un aller-retour d'environ 18 ms gagne moins. L'épingle est retirée et le nom est de nouveau résolu dès que cette adresse ne répond plus, donc rien ne reste accroché à une machine que le fournisseur a retirée. Un refus qui arrive jusqu'au NNTP (le compte à son plafond de connexions, un mot de passe rejeté) garde l'épingle, car c'est la réponse du compte et non celle du backend. Chaque connexion écrit ses phases au niveau debug, `resumed=` compris.
+- `cache_size_mb` (512 par défaut) est partagé entre tous les fichiers en cours de lecture. Augmentez-le si vous lancez plusieurs flux simultanés. Il ne rend pas un flux unique plus rapide. Les lectures spéculatives peuvent réserver au maximum la moitié de ce cache, pour au maximum deux lecteurs, afin de laisser l'autre moitié aux articles déjà consommés ou sur le point de l'être.
+- Que la release soit en RAR ou publiée en fichiers simples ne change plus grand-chose au débit.
 
-**Un article lent ne bloque plus le flux.** Une lecture séquentielle qui fait en moyenne ~90 Mo/s tombe quand même à 1–5 Mo/s pendant environ une seconde à la fois. Chacune de ces chutes a la même cause : un article cesse d'arriver pendant que les autres connexions finissent les leurs et restent inactives. Quand une lecture reste bloquée sur un article plus longtemps que ce que ce lecteur a appris à attendre, zurg demande le même article à une **seconde connexion** et sert la réponse qui arrive en premier. Un lot pipeliné bloqué peut bloquer plusieurs articles consécutifs de la tête de lecture sur le même socket mort. Donc jusqu'à cinq articles distincts d'un même lecteur peuvent être doublés ensemble, ou un ou deux sur un post dont les articles font moins de 1 MiB. Un article n'est jamais demandé deux fois. Le compte paie au maximum 20 demandes secondes par minute. Le délai reste deux fois l'attente récente du lecteur, jamais sous 250 ms (125 ms pour les posts dont les articles font moins de 1 MiB) et jamais au-delà de 2 s. Seule une lecture qu'un client attend réellement est doublée : l'anticipation, le préchargement du volume suivant et la réparation ne le sont pas. Un article que les serveurs viennent de *refuser* n'est pas non plus doublé. Celui-là attend déjà sa confirmation une seconde plus tard, et demander dans cette fenêtre ne prouve rien. Chaque doublon écrit une ligne au niveau debug indiquant combien de temps la lecture a bloqué, et la ligne suivante dit si la seconde demande a gagné.
+**Un article lent ne bloque plus le flux.** Une lecture séquentielle qui fait en moyenne ~90 Mo/s retombe encore à 1–5 Mo/s pendant environ une seconde à la fois, et chacune de ces chutes a la même cause : un article cesse d'arriver pendant que les autres connexions terminent les leurs et restent inactives. Quand une lecture est bloquée sur un article depuis plus longtemps que ce que son lecteur a appris à attendre, zurg demande le même article à une **seconde connexion** et sert la réponse qui arrive en premier. Un lot pipeliné bloqué peut retenir plusieurs articles consécutifs de la tête de lecture sur le même socket mort. Jusqu'à cinq articles distincts d'un même lecteur peuvent donc être demandés en double ensemble, ou un ou deux sur un post dont les articles font moins de 1 MiB. Un article n'est jamais demandé deux fois. Le compte ne paie pas plus de 20 secondes demandes par minute. Le délai reste égal à deux fois l'attente récente du lecteur lui-même, jamais inférieur à 250 ms (125 ms pour les posts dont les articles font moins de 1 MiB) et jamais supérieur à 2 s. Seule une lecture qu'un client attend vraiment est doublée. La lecture anticipée, le préchargement du volume suivant et la réparation ne le sont pas. Un article que les serveurs viennent de *refuser* n'est pas non plus doublé : celui-là attend déjà sa propre confirmation une seconde plus tard, et redemander dans cette fenêtre ne prouve rien. Chaque demande double écrit une ligne au niveau debug indiquant combien de temps la lecture a été bloquée, et la ligne suivante indique si la seconde demande a gagné.
 
-Pour les plages déclarées, l'article de la tête de lecture entre dans l'ordonnanceur de priorité avant que les octets suivants ne soient proposés. Les connexions pipelinées reçoivent ensuite des tours d'articles consécutifs plutôt que des morceaux contigus, donc les premiers articles utiles sont répartis sur tout le quota. Une requête d'au moins 64 MiB est traitée comme de la lecture et obtient toute la frontière de plage. Une petite recherche reste une sonde et n'ouvre qu'une rampe étroite.
+Pour les plages déclarées, l'article de la tête de lecture entre dans l'ordonnanceur de priorité avant que les octets suivants ne soient proposés. Les connexions pipelinées reçoivent ensuite des tours d'articles consécutifs plutôt que des morceaux contigus, si bien que les premiers articles utiles sont répartis sur toute l'allocation. Une requête d'au moins 64 MiB est traitée comme une lecture et obtient la frontière de plage complète. Une petite recherche reste une sonde et n'ouvre qu'une rampe étroite.
 
 ### Franchir une limite de volume {#crossing-a-volume-boundary}
 
@@ -558,20 +564,20 @@ Les réparations sont lentes par nature, car elles lisent toute la release, mais
 
 ### Mémoire : ce que coûte un dossier surveillé {#memory-what-a-watch-directory-costs}
 
-Un NZB est une liste d'articles, et une grosse bibliothèque, ça fait beaucoup d'articles. Parser un NZB garde en mémoire leurs identifiants de messages et leurs décalages, pour qu'une lecture puisse les retrouver. Les versions précédentes gardaient tous ces éléments en mémoire pendant toute la durée de vie du processus. Mesuré sur un répertoire surveillé de 2,636 NZB, soit 27.6 millions d'éléments `<segment>`, cela représente **1.52 Go de tas actif**, environ 58 octets par article, en plus du cache d'articles. Or presque rien n'est utilisé : un listing n'a besoin que des noms, des tailles et des nombres, et seul un fichier en cours de lecture ou de réparation doit connaître le nom de ses articles.
+An NZB est une liste d'articles, et une grosse bibliothèque représente beaucoup d'articles. L'analyse d'un NZB garde en mémoire les identifiants de messages et leurs décalages pour qu'une lecture puisse les retrouver, et les versions précédentes gardaient tous ces identifiants pendant toute la durée du processus. Mesuré sur un dossier surveillé de 2,636 NZB, soit 27.6 millions d'éléments `<segment>`, cela représente **1.52 GB de tas actif**, soit environ 58 octets par article, en plus du cache d'articles. Presque rien n'est utilisé : une liste n'a besoin que des noms, des tailles et des nombres, et seul un fichier en cours de lecture ou de réparation a besoin de savoir comment s'appellent ses articles.
 
-`nzb_segments` décide si zurg les conserve :
+`nzb_segments` détermine si zurg les garde en mémoire :
 
 ```yaml
 nzb_segments: mmap             # mmap (default) | reparse | resident
 nzb_segments_idle_secs: 120    # how long a release's articles are kept after the last read
 ```
 
-- **`mmap`** — les listes sont écrites dans `data/nzb-index/<id>.bin`, et ce fichier est mappé à la demande. Les octets restent alors dans le cache de pages plutôt que sur le tas de zurg, et le noyau peut les récupérer sous pression mémoire. **La valeur par défaut sous Linux, macOS et BSD.** Cela coûte à peu près autant d'espace disque que les listes elles-mêmes.
-- **`reparse`** — les listes sont rendues une fois qu'une release s'est stabilisée, et le NZB est relu depuis le disque quand une lecture ou une réparation en a besoin. Cela ne coûte aucun espace disque, et c'est la raison de le choisir : un hôte où `data/` ne doit pas grossir.
-- **`resident`** — toutes les listes d'articles en mémoire, en permanence. **Le comportement précédent**, celui de toutes les versions antérieures. Toujours pris en charge, mais ce n'est plus la valeur par défaut.
+- **`mmap`** — les listes sont écrites dans `data/nzb-index/<id>.bin` et ce fichier est mappé à la demande. Les octets restent ainsi dans le cache de pages plutôt que dans le tas de zurg, et le noyau les libère quand la mémoire manque. **Le réglage par défaut sous Linux, macOS et BSD.** Prend à peu près autant d'espace disque que les listes elles-mêmes.
+- **`reparse`** — les listes sont libérées une fois qu'une release s'est stabilisée, et le NZB est relu depuis le disque quand une lecture ou une réparation en a besoin. Ne prend aucun espace disque, et c'est la raison de le choisir : pour un hôte où `data/` ne doit pas grossir.
+- **`resident`** — toutes les listes d'articles restent en mémoire, en permanence. **Le comportement précédent**, celui de toutes les versions antérieures. Toujours pris en charge, mais ce n'est plus le réglage par défaut.
 
-Quel que soit le réglage, un listing ne charge jamais rien : le nom, la taille et le nombre d'articles d'un fichier sont fournis sans que la liste d'articles ne soit proche de la mémoire. Un rafraîchissement de bibliothèque, une vérification d'empreinte et une requête *arr demandant si un job est stabilisé restent donc gratuits. Ce que coûtent les modes paresseux, c'est la première lecture d'une release que personne n'a touchée depuis `nzb_segments_idle_secs` (un balayage tourne toutes les 30 secondes). De plus, l'ensemble des fichiers d'une release se charge d'un coup : parcourir les volumes rar d'un season pack dans l'ordre ne paie donc ce coût qu'une fois.
+Quel que soit le réglage, un listing ne charge jamais rien : le nom, la taille et le nombre d'articles d'un fichier sont donnés sans que la liste d'articles soit proche de la mémoire. Un rafraîchissement de bibliothèque, une vérification d'empreinte et une demande d'un *arr pour savoir si un job est stabilisé restent donc gratuits. Le coût des modes paresseux se paie à la première lecture d'une release que rien n'a touchée depuis `nzb_segments_idle_secs`, un balayage passant toutes les 30 secondes. L'ensemble des fichiers d'une release se charge d'un coup, donc parcourir dans l'ordre les volumes rar d'un season pack ne le paie qu'une fois.
 
 Mesuré sur une release de 60 fichiers et 30,000 segments :
 
@@ -581,9 +587,9 @@ Mesuré sur une release de 60 fichiers et 30,000 segments :
 | `reparse` | 21.3 kB | 39 ms | 52 ns |
 | `mmap` | 16.6 kB | 0.27 ms | 63 ns |
 
-Cinquante nanosecondes par article, c'est peu de chose à côté des millisecondes nécessaires pour récupérer un article. Le chiffre à peser est donc le rechargement. `reparse` relit et reparse tout le document XML, ce qui prend des dizaines de millisecondes sur un season pack avant que le moindre octet ne bouge. `mmap`, lui, fait un appel `mmap`, un en-tête de slice par fichier et une somme de contrôle de l'index qu'il vient de mapper. Cela représente 0.08 ms sur les trois, et les 0.19 ms restants sont le prix de la détection d'un octet corrompu, plutôt que de le servir comme identifiant de message.
+Cinquante nanosecondes par article, ce n'est rien à côté des millisecondes nécessaires pour en récupérer un. Les chiffres du chemin de lecture comptent donc moins qu'il n'y paraît. Celui qui pèse vraiment, c'est le rechargement : `reparse` relit et réanalyse tout le document XML, ce qui représente sur un season pack des dizaines de millisecondes avant que le premier octet ne bouge. `mmap`, lui, c'est un appel `mmap`, un en-tête de tranche par fichier et une somme de contrôle de l'index qui vient d'être mappé. Cela fait 0.08 ms sur les trois, et les 0.19 ms restants sont le prix pour détecter un mauvais octet plutôt que de le servir comme identifiant de message.
 
-Et sur une bibliothèque entière plutôt qu'une seule release (2,636 NZB, 27.6 millions d'articles, le même binaire lancé trois fois sur le même corpus, au repos après un scan) :
+Et sur une bibliothèque entière plutôt que sur une seule release, soit 2,636 NZB et 27.6 millions d'articles, avec le même binaire lancé trois fois sur le même corpus, inactif après un scan :
 
 | | ensemble résident | tas actif | CPU au repos | ouverture à froid, p50 | index sur disque |
 |---|---|---|---|---|---|
@@ -591,9 +597,11 @@ Et sur une bibliothèque entière plutôt qu'une seule release (2,636 NZB, 27.6 
 | `reparse` | 1,188 MB | 987 MB | 31 % | 1,018 ms | — |
 | `mmap` | **1,135 MB** | **921 MB** | 23 % | **694 ms** | 1,456 MB |
 
-Les ouvertures à chaud (1 ms), le débit de streaming (38–39 MB/s) et le temps de démarrage étaient indiscernables entre les trois modes. `mmap` ouvre une release à froid *plus vite* que si tout était gardé en mémoire, parce qu'une release jamais ouverte depuis le démarrage doit aussi être parsée sous `resident`. Or mapper une arène déjà écrite est un simple appel système, alors que parser des mégaoctets de XML ne l'est pas.
+Les ouvertures à chaud (1 ms), le débit en streaming (38–39 MB/s) et le temps de démarrage étaient indiscernables entre les trois. `mmap` ouvre une release à froid *plus vite* que si tout était gardé en mémoire, parce qu'une release jamais ouverte pendant cette exécution doit aussi être analysée avec `resident`. Mapper une arène écrite est un simple appel système, là où l'analyse représente des mégaoctets de XML.
 
-L'index se réécrit dès que le NZB change, et se répare lui-même s'il devient illisible : il revient alors au NZB et le réécrit. Il est supprimé quand le NZB quitte le répertoire surveillé. Son en-tête et son contenu sont tous deux protégés par une somme de contrôle, donc un octet corrompu est détecté au lieu d'être servi comme un identifiant de message que personne n'a jamais posté. Sa taille actuelle figure sur la page d'accueil du Dashboard, sous **Article Index**, ainsi que dans la ligne que le backend écrit au démarrage. Sous **Windows**, il n'y a pas de mapping : l'index serait lu dans le tas à la place, ce qui revient à la mémoire résidente *plus* un rechargement. La valeur par défaut y reste donc `resident`, et `reparse` est le mode paresseux qui vaut la peine d'être choisi.
+L'index se réécrit chaque fois que le NZB change, et il se répare tout seul s'il devient illisible : il revient alors au NZB et le réécrit. Il est supprimé quand le NZB quitte le dossier surveillé. Son en-tête et son contenu ont tous deux une somme de contrôle, donc un mauvais octet est détecté au lieu d'être servi comme identifiant de message que personne n'a jamais publié. Sa taille actuelle figure sur la page d'accueil du Dashboard, sous **Article Index**, et dans la ligne que le backend écrit dans les logs au démarrage. Sous **Windows**, il n'y a pas de mapping : l'index serait lu dans le tas à la place, ce qui revient à de la mémoire résidente *plus* un rechargement. Le réglage par défaut y reste donc `resident`, et `reparse` est le mode paresseux à privilégier.
+
+---
 
 ## Dépannage {#troubleshooting}
 

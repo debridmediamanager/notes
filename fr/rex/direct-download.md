@@ -23,18 +23,16 @@ Ne continuez que si ces risques vous conviennent. Garder le mode proxy par défa
 
 ## Choisis le niveau de rigueur {#choose-how-strict}
 
-Voici la traduction :
-
 | | `redirect` | `redirect-only` |
 |---|---|---|
-| Une app lit le fichier tel quel | L'app télécharge depuis ton fournisseur | L'app télécharge depuis ton fournisseur |
-| Une app a besoin que le fichier soit converti (qualité plus basse, audio qu'elle ne peut pas lire, sous-titres incrustés) | rex le convertit en lisant le fichier depuis ta source, comme avant | Refusé : l'app affiche une erreur |
-| Fichiers que ta source envoie elle-même, pas sous forme de lien (les fichiers Usenet de zurg, par exemple) | Lecture via rex, comme avant | Refusé |
-| Plex Web | Lecture, via rex | Chaque fichier Real-Debrid est refusé (voir ci-dessous) |
+| Une app lit le fichier tel quel | L'app télécharge depuis votre fournisseur | L'app télécharge depuis votre fournisseur |
+| Une app a besoin que le fichier soit converti (qualité plus basse, audio qu'elle ne sait pas lire, sous-titres incrustés) | rex le convertit, en lisant le fichier depuis votre source comme avant | Refusé : l'app affiche une erreur |
+| Fichiers que votre source envoie elle-même, pas sous forme de lien (les fichiers Usenet de zurg, par exemple) | Lecture via rex comme avant | Refusé |
+| Plex Web | Lit, via rex | Chaque fichier Real-Debrid est refusé (voir plus bas) |
 
-Choisis `redirect` si tu veux que tout continue de jouer et économiser ce que tu peux. Choisis `redirect-only` si la machine rex ne doit jamais faire transiter un film, par exemple un petit VPS avec un quota de données.
+Choisissez `redirect` si vous voulez que tout continue de lire et économiser ce que vous pouvez. Choisissez `redirect-only` si la machine rex ne doit jamais faire transiter un film, par exemple un petit VPS avec un quota de données.
 
-Quel que soit ton choix, chaque app et chaque personne avec qui tu partages rex reçoit le lien que ta source a fourni à rex pour ce qu'elle lit, et le service derrière ce lien, ton service debrid par exemple, voit chacune d'elles télécharger le fichier.
+Quel que soit votre choix, chaque app et chaque personne avec qui vous partagez rex reçoit le lien que votre source a donné à rex pour ce qu'elle lit, et le service derrière ce lien, votre service debrid par exemple, voit chacune d'elles le télécharger.
 
 ## Étape 1. Laisse ta source distribuer les liens {#step-1-let-your-source-hand-out-links}
 

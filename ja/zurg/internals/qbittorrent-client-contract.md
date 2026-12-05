@@ -34,24 +34,22 @@ throw new DownloadClientException("Unable to determine qBittorrent API version")
 ```
 
 `QBittorrentProxyV2.IsApiSupported`（`QBittorrentProxyV2.cs:28-70`）は、**認証なし**で
-`GET /api/v2/app/webapiVersion` を呼び出します。`SuppressHttpError = true` を指定し、次の表のように結果を判断します。
+`GET /api/v2/app/webapiVersion` を `SuppressHttpError = true` 付きで呼び出し、次のように判断します:
 
 | 応答 | 結果 |
 |---|---|
 | `404` | v2 ではない → v1 にフォールバック |
 | `403` | **v2 対応**（`:44-47`）。これは「まだログインしていない」という応答です |
 | `401` | `DownloadClientException("Failed to connect to qBittorrent. Check your settings and qBittorrent configuration.")`（`:49-52`） |
-| それ以外の `>= 400` | `DownloadClientException("Failed to connect to qBittorrent, check your settings.")`（`:54-57`） |
+| その他の `>= 400` | `DownloadClientException("Failed to connect to qBittorrent, check your settings.")`（`:54-57`） |
 | `WebExceptionStatus.TrustFailure` | `DownloadClientUnavailableException("Unable to connect to qBittorrent, certificate validation failed.")`（`:63-66`） |
 | `200` | v2 対応 |
 
-`QBittorrentProxyV1.IsApiSupported`（`QBittorrentProxyV1.cs:27-59`）も同じことを `GET /version/api` に対して行います。ただし、**先頭の `/api/v2` はありません**。また、401 は *特別扱いされていません*。
+`QBittorrentProxyV1.IsApiSupported`（`QBittorrentProxyV1.cs:27-59`）も同じことを `GET /version/api` に対して行います。こちらは先頭に `/api/v2` が**付いていない**点と、401 が**特別扱いされていない**点に注意してください。
 
-`(proxy, version)` の組は、`{Host}_{Port}` をキーにして **10 分間** キャッシュされます（`QBittorrentProxySelector.cs:68-78`）。`GetProxy(settings, force: true)` でこれを削除します。接続テストもまさにそれを行っており（`QBittorrent.cs:435`, `:519`）、フィクスチャでもそれが検証されています（Sonarr `QBittorrentFixture.cs:986-998`, Radarr `:984-996`）。
+`(proxy, version)` のペアは、`{Host}_{Port}` をキーにして **10 分間** キャッシュされます（`QBittorrentProxySelector.cs:68-78`）。`GetProxy(settings, force: true)` がこのキャッシュを削除します。接続テストもまさにこれを行っており（`QBittorrent.cs:435`、`:519`）、フィクスチャがそれを検証しています（Sonarr `QBittorrentFixture.cs:986-998`、Radarr `:984-996`）。
 
-**shim は `/api/v2/app/webapiVersion` に応答し、v1 のルートは決して公開しないようにしてください。** v1 は 4.1 より前の API（`/version/api`, `/query/torrents`, `/command/download`, …）です。新しい実装には不要で、インポートの処理にはまったく対応できません。`GetLabels` が `NotSupportedException("qBittorrent api v1 does not support getting all torrent categories")` を投げ（`QBittorrentProxyV1.cs:236-239`）、`SetTorrentSeedingConfiguration` は何もしない no-op だからです（`:241-244`）。
-
-このドキュメントの残りは API v2 のみを扱います。§1.17 に、参考として v1 のルートマップを載せています。
+**シムは `/api/v2/app/webapiVersion` に応答すべきで、v1 のルートは決して公開しないでください。** v1 は 4.1 より前の API（`/version/api`、`/query/torrents`、`/command/download` など）で、新しい実装にとっては無駄な荷物です。しかも、インポートの処理をまったく満たせません。`GetLabels` は `NotSupportedException("qBittorrent api v1 does not support getting all torrent categories")`（`QBittorrentProxyV1.cs:236-239`）を投げ、`SetTorrentSeedingConfiguration` は何もしない実装（`:241-244`）だからです。この文書の残りは API v2 のみを扱います。v1 のルートの一覧は完全性のため §1.17 にあります。
 
 ### 0.2 URL の形 {#02-url-shape}
 
@@ -303,8 +301,6 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled && config.MaxSee
 
 このフラグは接続テスト（`:468`）と `DownloadClientRemovesCompletedDownloadsCheck` ヘルスチェック（`src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:44-53`）の両方に使われます。`max_ratio_enabled: false` かつ `max_seeding_time_enabled: false` の場合は、`max_ratio_act` の値に関係なく false になります。とはいえ、`max_ratio_act: 0` は送っておいてください。
 
-（以前の翻訳は却下されました: 長さの比率 0.09。構造はそのまま維持してください。）
-
 ### 1.5 `GET /api/v2/torrents/categories` — `GetLabels`（`QBittorrentProxyV2.cs:221-225`） {#15-get-apiv2torrentscategories--getlabels-qbittorrentproxyv2cs221-225}
 
 リクエスト: パラメータなし。
@@ -333,11 +329,10 @@ if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) &&
 
 ### 1.6 `POST /api/v2/torrents/createCategory` — `AddLabel`（`QBittorrentProxyV2.cs:213-219`） {#16-post-apiv2torrentscreatecategory--addlabel-qbittorrentproxyv2cs213-219}
 
-フォーム: `category=<name>`。**`savePath` は送信されません**。クライアントがカテゴリの保存パスを設定することはありません。
+フォーム: `category=<name>`。**`savePath` は送信されません**。クライアントはカテゴリの保存パスを一切設定しません。
+レスポンスの本文は無視され、エラーでないステータスだけが重要です。
 
-レスポンスの本文は無視されます。見るのはエラーではないステータスだけです。
-
-`TestCategory`（`QBittorrent.cs:529`、`:543`）からのみ呼ばれ、カテゴリが存在しないときに実行されます。
+`TestCategory`（`QBittorrent.cs:529`、`:543`）からのみ呼ばれ、カテゴリが存在しないときに呼ばれます。
 `torrents/editCategory` と `torrents/removeCategories` は**一度も呼ばれません**。
 
 ### 1.7 `POST /api/v2/torrents/add` — `AddTorrentFromUrl` / `AddTorrentFromFile`
@@ -566,7 +561,13 @@ public override void RemoveItem(DownloadClientItem item, bool deleteData)
 
 ### 1.17 v1 のルートマップ（参考用、実装は不要） {#117-the-v1-route-map-for-completeness-do-not-implement}
 
-`QBittorrentProxyV1.cs`: `/version/api`（`:30`、`:64` — クライアントは返ってきた値の前に `"1."` を付けます。`:65`）、`/version/qbittorrent`（`:73`）、`/query/preferences`（`:81`）、`/query/torrents?label=&category=`（`:89-94` — **両方**のパラメータ）、`/query/propertiesGeneral/{hash}`（`:103`、`:120`）、`/query/propertiesFiles/{hash}`（`:128`）、`/command/download`（`:136`）、`/command/upload`（`:166`）、`/command/delete` または `/command/deletePerm`（`:196` — delete と deleteFiles の違いはパラメータではなく、2つの別々のルートです）、`/command/setCategory`（`:205-225` — 404 のときは `/command/setLabel` にフォールバックします）、`/command/addCategory`（`:230`）、`/command/topPrio`（`:248`）、`/command/setForceStart`（`:269`）、`/login`（`:345`）。
+`QBittorrentProxyV1.cs`: `/version/api` (`:30`, `:64`。クライアントは返ってきた値の前に `"1."` を付けます。`:65`)、`/version/qbittorrent` (`:73`)、`/query/preferences` (`:81`)、
+`/query/torrents?label=&category=` (`:89-94`。**両方の**パラメータを使います)、`/query/propertiesGeneral/{hash}`
+(`:103`、`:120`)、`/query/propertiesFiles/{hash}` (`:128`)、`/command/download` (`:136`)、
+`/command/upload` (`:166`)、`/command/delete` または `/command/deletePerm` (`:196`。delete と deleteFiles の違いはパラメータではなく、2つの別のルートです)、`/command/setCategory` で、404 のときは `/command/setLabel` にフォールバック (`:205-225`)、`/command/addCategory` (`:230`)、
+`/command/topPrio` (`:248`)、`/command/setForceStart` (`:269`)、`/login` (`:345`)。
+
+---
 
 ## 2. `state` → `DownloadItemStatus`
 
@@ -660,8 +661,6 @@ else                                      { return false; }
 ```
 
 その後、リスト API から `torrent.SeedingTime` が渡されていればそれを使います（`:672-676`）。なければ 5 分間のキャッシュを確認し、キャッシュになければ `seeding_time` を取得するために **`torrents/properties`** を呼び出します（`:678-716`、`:739-744`）。`HasReachedInactiveSeedingTimeLimit`（`:719-737`）も同じ形ですが、`now - last_activity` を `inactive_seeding_time_limit`（またはグローバル設定）と比較し、2 回目の呼び出しは必要ありません。
-
-（以前の翻訳は却下されました：プレースホルダーが一致していませんでした。構造をそのまま維持してください。）
 
 ### 3.3 `CanMoveFiles` の判定内容 {#33-what-canmovefiles-decides}
 
@@ -762,20 +761,20 @@ if (version >= new Version("2.6.1") && item.Status == DownloadItemStatus.Complet
 }
 ```
 
-警告テキスト（`src/NzbDrone.Core/Localization/Core/en.json`）:
+警告文 (`src/NzbDrone.Core/Localization/Core/en.json`):
 
 > Unable to Import. Path matches client base download directory, it's possible 'Keep top-level folder'
 > is disabled for this torrent or 'Torrent Content Layout' is NOT set to 'Original' or 'Create Subfolder'?
 
-シムが満たすべきルールは次のとおりです:
+shim が満たすべきルール:
 
-- `content_path` は **`save_path` と同じであってはいけません**。同じ値は「フォールバック」ではなく失敗です。そのアイテムは Warning になり、インポートされることはありません。
-- `content_path` は **\*arr が動作している OS で有効な絶対パス**である必要があります。そうでない場合、`CompletedDownloadService.ValidatePath`（`CompletedDownloadService.cs:295-313`）によって拒否され、"[{0}] is not a valid local path. You may need a Remote Path Mapping." と表示されます。
-- \*arr ホスト上に **フォルダまたはファイル**として存在している必要があります。`ProcessPath`（`DownloadedEpisodesImportService.cs:80-105`）は `FolderExists`、次に `FileExists` で分岐し、どちらでもない場合は `LogInaccessiblePathError` を出力して空の結果になります。
-- 空の `content_path` は送らないでください。空の値は空でない `save_path` と「異なる」と判定されるため、`OutputPath` が空の `OsPath` に設定されます。その結果 `item.OutputPath.IsEmpty` が true になり、`GetImportItem` は `torrents/files` の走査（§4.2）にフォールスルーします（`:341-344`）。
-- このブロックは **Completed** のアイテムに対してのみ実行されるため、`content_path` が重要になるのは、状態が §2 の Completed セットのいずれかになったときだけです。
+- `content_path` は **`save_path` と同じであってはいけません**。同じだと失敗扱いで、フォールバックはありません。そのアイテムは Warning になり、インポートされません。
+- `content_path` は **\*arr が動いている OS で有効な絶対パス**である必要があります。そうでないと `CompletedDownloadService.ValidatePath` (`CompletedDownloadService.cs:295-313`) に弾かれ、"[{0}] is not a valid local path. You may need a Remote Path Mapping." と表示されます。
+- パスは \*arr ホスト上に **フォルダかファイルとして存在**している必要があります。`ProcessPath` (`DownloadedEpisodesImportService.cs:80-105`) は `FolderExists`、次に `FileExists` で分岐し、どちらも該当しなければ `LogInaccessiblePathError` を出して空の結果になります。
+- 空の `content_path` は送らないでください。空の値は空でない `save_path` と "differs" (異なる) と判定されるため、`OutputPath` が空の `OsPath` に設定されます。すると `item.OutputPath.IsEmpty` が true になり、`GetImportItem` は `torrents/files` の走査 (§4.2) にフォールスルーします (`:341-344`)。
+- このブロックは **Completed** のアイテムにしか実行されないので、`content_path` が意味を持つのは、状態が §2 の Completed セットのいずれかになってからです。
 
-実際の qBittorrent がそこに入れる値は、`TorrentImpl::contentPath()`（`qBittorrent/src/base/bittorrent/torrentimpl.cpp:577-587`）で決まります:
+実際の qBittorrent がそこに入れる値 — `TorrentImpl::contentPath()` (`qBittorrent/src/base/bittorrent/torrentimpl.cpp:577-587`):
 
 ```cpp
 Path TorrentImpl::contentPath() const
@@ -787,11 +786,10 @@ Path TorrentImpl::contentPath() const
 }
 ```
 
-`rootPath()` は `actualStorageLocation() / Path::findRootFolder(filePaths())`（`:565-575`）です。つまり:
+`rootPath()` は `actualStorageLocation() / Path::findRootFolder(filePaths())` です (`:565-575`)。つまり:
+**単一ファイル**のトレントの `content_path` はそのファイル自身になります。共通のルートフォルダを持つ複数ファイルのトレントは、そのフォルダになります。共通のルートがない複数ファイルのトレントは `save_path` になり、これこそクライアントの `content_path == save_path` 警告が指しているケースです。
 
-**単一ファイル**のトレントでは `content_path` はそのファイル自体になります。共通のルートフォルダを持つ複数ファイルのトレントでは、そのフォルダが入ります。共通のルートを**持たない**複数ファイルのトレントでは `save_path` になります。まさにこのケースが、クライアントの `content_path == save_path` 警告の対象です。
-
-`RemapRemoteToLocal(Settings.Host, …)` は、設定された **Host** の文字列をキーにしてユーザーの Remote Path Mappings を適用します。\*arr がコンテナ内で動いていて、シムがホスト側のパスを報告する場合は、マッピングが必要です。[sabnzbd.md](../guides/sonarr-radarr.md#8-if-your-arr-is-in-docker) を参照してください。そこで説明している内容はそのまま当てはまります。
+`RemapRemoteToLocal(Settings.Host, …)` はユーザーの Remote Path Mappings を適用します。キーは設定された **Host** の文字列です。\*arr がコンテナで動いていて shim がホスト側のパスを返す場合は、Mapping が必要になります。詳しくは [sabnzbd.md](../guides/sonarr-radarr.md#8-if-your-arr-is-in-docker) を見てください。この内容はそのまま当てはまります。
 
 ### 4.2 2.6.1 より前のパス: `GetImportItem` が `torrents/files` をたどる {#42-the-pre-261-path-getimportitem-walks-torrentsfiles}
 
@@ -911,20 +909,21 @@ trackedDownload.DownloadItem.Removed = true;
 // __magic__ tombstone.
 ```
 
-qBittorrent の場合も形は同じですが、一点違いがあります。この API では、データの削除を行うのは *クライアント* の仕事で、\*arr の仕事ではありません。`RemoveItem` は `DeleteItemData` を呼ばないからです（§1.15）。ただ、\*arr は上の手順 2 ですでにフォルダ自体を削除しています。マウント経由での削除ですが、`__magic__` の下では tombstone が書き込まれます。エントリは `__magic__` から消えますが、`__all__` ではそのまま残り、どのフィルタディレクトリにも、debrid アカウント上にも残ります（[magic.md](../guides/magic.md#deleting-hides-it-does-not-destroy)）。
+qBittorrentの場合も形は同じですが、一点違いがあります。このAPIではデータの削除は\*arrではなく*クライアント*の仕事です。`RemoveItem` は `DeleteItemData` を呼ばないからです（§1.15）。ただし\*arrは上のステップ2で、マウント経由でフォルダ自体をすでに削除しています。`__magic__` の下では、これは墓石（tombstone）を書き込みます。エントリは `__magic__` から消えますが、`__all__` の元の場所にそのまま残り、すべてのフィルタディレクトリ、そしてdebridアカウント上にも残ります（[magic.md](../guides/magic.md#deleting-hides-it-does-not-destroy)）。
 
 そのため:
 
-- **`torrents/delete` は、shim が \*arr 向けに保持している torrent *レコード* を削除します。** 応答は 200 です。
-- **`deleteFiles` でプロバイダー側の torrent を削除してはいけません。** \*arr がインポートしたばかりのリリースは、まだその torrent から配信されています。削除すると、インポートされたものそのものが壊れます。本当の削除が正しいと言えるのは、何もインポートしていない torrent、つまり失敗したダウンロードの場合だけです。ただ、そこでも debrid の torrent は作業用の一時ダウンロードではなく、共有ライブラリの状態なので、安全な既定の動作は次のとおりです: **プロバイダー側の torrent は決して削除せず、tombstone だけにする。** これは、[sabnzbd.md](../guides/sonarr-radarr.md) の *What works, and what does not* でやっているのと同じ形で、ユーザー向けのドキュメントにもそのまま書いてください。
-
-存在しない hash に対する `torrents/delete` も、引き続き 200 を返すべきです。本物の qBittorrent も同じ動きをします（wiki の *Delete torrents*、「200 | All scenarios」）。ここでエラーを返すと、エラーとしてログに残り、ポーリングのたびに永遠に再試行されてしまいます。
+- **`torrents/delete` は、\*arr向けにshimが保持しているtorrentの*レコード*を削除します。** 200を返します。
+- **`deleteFiles` はprovider上のtorrentを削除してはいけません。** \*arrがインポートしたリリースはまだそのtorrentから配信されており、削除するとインポートしたものそのものを壊してしまいます。本当に削除して問題ない唯一の場面は、何もインポートしていないtorrent、つまり失敗したダウンロードの場合ですが、その場合でもdebridのtorrentは一時的なダウンロード先ではなく、共有ライブラリの状態です。そのため安全なデフォルトは次の通りです。**providerのtorrentは決して削除せず、墓石だけを書き込む。** これはユーザー向けドキュメントに明記してください。[sabnzbd.md](../guides/sonarr-radarr.md) が *What works, and what does not* の下で書いている方法に倣ってください。
+- **不明なhashに対する `torrents/delete` も200を返すべきです。** 実際のqBittorrentもそうします（wiki、*Delete torrents*: "200 | All scenarios"）。ここでエラーを返すと、エラーとしてログに残り、毎回のポーリングでずっと再試行されてしまいます。
 
 ### 5.3 `MarkItemAsImported` とインポート後のカテゴリ {#53-markitemasimported-and-the-post-import-category}
 
-`QBittorrent.cs:52-69` は、`TvImportedCategory` や `MovieImportedCategory` が設定されていて、メインのカテゴリと異なる場合に、インポート後のカテゴリを設定します。これは完了したインポートのたびに呼ばれ(`DownloadEventHub.cs:54`)、削除するかどうかの判断より前に行われます。
+`QBittorrent.cs:52-69` は、`TvImportedCategory` / `MovieImportedCategory` が設定されていて、メインのカテゴリと異なる場合に、インポート後のカテゴリを設定します。これは**完了したすべての**インポートごとに呼び出され（`DownloadEventHub.cs:54`）、削除の判断より前に行われます。
 
-shim が `setCategory` を実際に受け入れて、torrent をポーリング対象のカテゴリから移動させると、次の `torrents/info?category=…` で torrent が見えなくなります。これこそがこの設定の目的であり、UI では `DownloadClientHasPostImportCategory` として表示されます(`src/NzbDrone.Core/Queue/QueueService.cs:84`。元になるのは `DownloadClientItemClientInfo.HasPostImportCategory` で、`QBittorrent.cs:234`)。この呼び出しを受け入れて新しいカテゴリを記録するのが正しい動作です。拒否すると警告が出るだけです(`:62-67`)。
+shim が `setCategory` を受け入れて、実際に torrent をポーリング対象のカテゴリから移動させると、次の `torrents/info?category=…` で torrent が見えなくなります。これはまさにこの設定の目的であり、UI では `DownloadClientHasPostImportCategory` として表示されるものです（`src/NzbDrone.Core/Queue/QueueService.cs:84`。元は `DownloadClientItemClientInfo.HasPostImportCategory`、`QBittorrent.cs:234`）。呼び出しを受け入れて新しいカテゴリを記録するのが正しい動作です。拒否すると警告が出るだけです（`:62-67`）。
+
+---
 
 ## 6. `Test()` — すべてのチェックを順番に、そのメッセージ付きで {#6-test--every-check-in-order-and-its-message}
 
@@ -982,15 +981,16 @@ if (Settings.TvCategory.IsNotNullOrWhiteSpace() && !labels.ContainsKey(Settings.
 }
 // …identical block for TvImportedCategory at :541-553
 ```
+
 失敗: プロパティ `TvCategory` / `MovieCategory`（または `TvImportedCategory` / `MovieImportedCategory`）、
 メッセージ "Configuration of category failed"、詳細 "{appName} was unable to add the label to
 qBittorrent."
 
-なので shim には選択肢が2つあります。設定されたカテゴリを最初から用意して、`torrents/categories` に最初から含まれている状態にするか、`createCategory` を受け付けて、次の `torrents/categories` のレスポンスにすぐ反映するかです。**選択肢はこれだけです**。クライアントは再読み込みして、キーがまだ無ければ失敗します。カテゴリ名は**完全一致・大文字小文字を区別**して照合されます（デフォルトの序数比較子を使う `Dictionary<string, …>.ContainsKey`）。
+つまりシムには選択肢が二つあります。設定されたカテゴリを最初から用意しておき、`torrents/categories` の時点ですでに含まれているようにするか、`createCategory` を受け付けて、次の `torrents/categories` のレスポンスにそれを反映するかです。**三つ目の選択肢はありません**。クライアントは再読み込みを行い、キーがまだ無ければ失敗します。カテゴリ名は**完全一致**で、大文字と小文字も区別されます（デフォルトの序数比較子を使う `Dictionary<string, …>.ContainsKey`）。
 
-`TvImportedCategory` の扱いに注意してください。インポート後のカテゴリもここでチェックされ、必要なら作成もされます。インポート後にしか使われないとしても同じです。オペレーターがこれを設定した場合は、必ず存在している必要があります。
+`TvImportedCategory` の扱いにも注意してください。インポート後のカテゴリもここでチェックされ、作成されます。インポート後にしか使われないものでも同じです。オペレーターがこれを設定した場合は、必ず存在している必要があります。
 
-`QBittorrentSettingsValidator`（`QBittorrentSettings.cs:23-24`）は、リクエストを送る前に、`^([^\\\/](\/?[^\\\/])*)?$` に一致しないカテゴリ名をすでに弾いています。つまり、バックスラッシュ、`//`、先頭または末尾の `/` は使えません。
+`QBittorrentSettingsValidator`（`QBittorrentSettings.cs:23-24`）は、リクエストを送る前に、`^([^\\\/](\/?[^\\\/])*)?$` にマッチするカテゴリ名を既に拒否しています。つまり、バックスラッシュ、`//`、先頭または末尾の `/` は使えません。
 
 ### 6.3 `TestPrioritySupport` (`:558-597`) — `queueing` のヘルスチェック {#63-testprioritysupport-558-597--the-queueing-health-check}
 
@@ -1018,7 +1018,9 @@ your qBittorrent settings. Enable it in qBittorrent or select 'Last' as priority
 
 ### 6.5 `dht` のチェック {#65-the-dht-check}
 
-`Test()` には専用の DHT チェックはありません。`dht` は grab 時（`:73-76`、トラッカーのない magnet の場合）と poll 時（`:288`、`metaDL` の分岐）に参照されます。`dht: false` を返す shim は接続テストには通りますが、その後トラッカーのない magnet をすべて `ReleaseDownloadException("Magnet not supported by download client. …")`（`TorrentClientBase.cs:115`）で拒否します。**`dht: true` を返してください。**
+あります。`Test()` には DHT 専用のチェックはありません。`dht` は取得時（`:73-76`、トラッカーのないマグネット）と、ポーリング時（`:288`、`metaDL` の分岐）に参照されます。`dht: false` を返すシムは接続テストには通りますが、その後トラッカーのないマグネットをすべて拒否し、`ReleaseDownloadException("Magnet not supported by download client. …")`（`TorrentClientBase.cs:115`）を投げます。**`dht: true` を返してください。**
+
+---
 
 ## 7. シムが知っておくべき解析とインポートへの影響 {#7-parsing-and-import-consequences-a-shim-should-know}
 
@@ -1126,22 +1128,24 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@"^\.(_|u
 
 ## 9. Sonarr と Radarr — 完全な差分 {#9-sonarr-vs-radarr--the-complete-diff}
 
-| ファイル | 相違点 |
-|---|---|
-| `QBittorrent.cs` | `TvCategory`→`MovieCategory`、`TvImportedCategory`→`MovieImportedCategory`、`RecentTvPriority`→`RecentMoviePriority`、`OlderTvPriority`→`OlderMoviePriority`、`RemoteEpisode`→`RemoteMovie`。`remoteEpisode.IsRecentEpisode()` → `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`（`:80`、`:137`）。**行番号は1対1で一致。** |
-| `QBittorrentSettings.cs` | 同じ名前の変更。デフォルトカテゴリは `"tv-sonarr"` → `"radarr"`（`:36`）。ヘルプテキストのトークン `…EpisodeHelpText` → `…MovieHelpText`。行番号は一致。 |
-| `QBittorrentProxyV2.cs` | カテゴリ名の変更。`new[] { HttpStatusCode.Forbidden }` → `[HttpStatusCode.Forbidden]`（コレクション式。Sonarr `:401` / Radarr `:400`）。Sonarr は13行目に余分な空行がある → **N ≥ 14 で Sonarr の N行目 = Radarr の N−1行目**。 |
-| `QBittorrentProxyV1.cs` | カテゴリ名の変更。同じ空行によるずれあり。 |
-| `QBittorrentProxySelector.cs` | Sonarr のコンストラクタ（`:46`）に余分なスペースが1つ。3行目に空行があり → **N ≥ 4 で Sonarr の N行目 = Radarr の N−1行目**。 |
-| `QBittorrentPreferences.cs`、`QBittorrentTorrent.cs`、`QBittorrentState.cs`、`QBittorrentLabel.cs`、`QBittorrentPriority.cs`、`QBittorrentContentLayout.cs` | **バイト単位で同一。** |
-| `TorrentClientBase.cs` | `RemoteEpisode`→`RemoteMovie` を全体で変更。Radarr は `.torrent` 取得時に HTTP **410 Gone** も 404 と同じように扱う（`:175`）。Sonarr は 404 のみ。どちらも274行。 |
-| `QBittorrentFixture.cs` | 同じテストだが順序が入れ替わっている。`missingFiles_item_should_have_required_properties` は Sonarr の `:296-315` と Radarr の `:402-420` にある。**Radarr 側のコピーには `[Test]` 属性がない**（`:401` は空行）ため、そこでは実行されない。Sonarr `:318-421` = Radarr `:297-400`。Sonarr `:423` 以降は Radarr = Sonarr − 1。Sonarr は1000行、Radarr は998行。 |
-| `DiskScanService.cs` | `ExcludedExtrasSubFolderRegex` — Radarr は `sample[s]?`、Sonarr は `samples`（どちらも `:72`）。他の3つの正規表現は同一。 |
-| インポートサービス | `Series`/`Episode` と `Movie` の違い。Sonarr の `AggregateEpisodes` にあるタイトル優先のゲートは Radarr には対応するものがない（§7.1）。どちらもインポートパスがライブラリフォルダの場合は、他の処理より前に拒否する（Sonarr `:175-182`、Radarr `:183-190`）。フォルダ名の解析はその後に行う（Sonarr `:184`、Radarr `:195`）。Radarr はさらにそこで `DownloadId` によりグラブ履歴を検索する（`:193-194`）。 |
-| `ImportApprovedEpisodes.cs` / `ImportApprovedMovie.cs` | `copyOnly` の switch は同一。Sonarr `:139-152` / Radarr `:116-129`。 |
-| `DiskTransferService.cs`、`DownloadClientBase.cs`、`DownloadEventHub.cs`、`Json.cs`、`HttpClient.cs`、`HttpRequestBuilder.cs` | 共通。バイト単位で同一。 |
+取得したファイルをペアごとに diff して検証しました（BOM と CRLF は正規化済み）。
 
-その他、この文書の残りの内容は**Series/Movie を除きバイト単位で同一**で、両方とも同じ行に当てはまります。
+| ファイル | 違い |
+|---|---|
+| `QBittorrent.cs` | `TvCategory`→`MovieCategory`、`TvImportedCategory`→`MovieImportedCategory`、`RecentTvPriority`→`RecentMoviePriority`、`OlderTvPriority`→`OlderMoviePriority`、`RemoteEpisode`→`RemoteMovie`。`remoteEpisode.IsRecentEpisode()` → `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`（`:80`、`:137`）。**行番号は一対一で一致します。** |
+| `QBittorrentSettings.cs` | 同じ名前変更。デフォルトのカテゴリ `"tv-sonarr"` → `"radarr"`（`:36`）。ヘルプテキストのトークン `…EpisodeHelpText` → `…MovieHelpText`。行番号は一致。 |
+| `QBittorrentProxyV2.cs` | カテゴリの名前変更。`new[] { HttpStatusCode.Forbidden }` → `[HttpStatusCode.Forbidden]`（コレクション式。Sonarr `:401` / Radarr `:400`）。Sonarr には13行目に余分な空行があります → **N ≥ 14 では Sonarr の N行目 = Radarr の N−1行目**。 |
+| `QBittorrentProxyV1.cs` | カテゴリの名前変更。空行のずれも同じ。 |
+| `QBittorrentProxySelector.cs` | Sonarr のコンストラクタに余分な二重スペース（`:46`）。3行目に空行があり → **N ≥ 4 では Sonarr の N行目 = Radarr の N−1行目**。 |
+| `QBittorrentPreferences.cs`、`QBittorrentTorrent.cs`、`QBittorrentState.cs`、`QBittorrentLabel.cs`、`QBittorrentPriority.cs`、`QBittorrentContentLayout.cs` | **バイト単位で同一。** |
+| `TorrentClientBase.cs` | 全体で `RemoteEpisode`→`RemoteMovie`。`.torrent` を取得する際、Radarr は HTTP **410 Gone** も 404 と同様に扱います（`:175`）。Sonarr は 404 のみ。どちらも274行。 |
+| `QBittorrentFixture.cs` | 同じテストですが順序が入れ替わっています。`missingFiles_item_should_have_required_properties` は Sonarr の `:296-315` と Radarr の `:402-420` にあります。さらに **Radarr 側のコピーには `[Test]` 属性がなく**（`:401` は空行）、そのため実行されません。Sonarr の `:318-421` = Radarr の `:297-400`。Sonarr の `:423` 以降は Radarr = Sonarr − 1。Sonarr は1000行、Radarr は998行。 |
+| `DiskScanService.cs` | `ExcludedExtrasSubFolderRegex` — Radarr は `sample[s]?`、Sonarr は `samples`（どちらも `:72`）。残りの3つの正規表現は同一。 |
+| インポートサービス | `Series`/`Episode` と `Movie` の違い。Sonarr の `AggregateEpisodes` のタイトル優先ゲートに対応する Radarr 側はありません（§7.1）。どちらも、何よりも先にライブラリフォルダであるインポートパスを拒否し（Sonarr `:175-182`、Radarr `:183-190`）、その後にフォルダ名を解析します（Sonarr `:184`、Radarr `:195`）。Radarr はさらにそこで `DownloadId` によって grab 履歴を検索します（`:193-194`）。 |
+| `ImportApprovedEpisodes.cs` / `ImportApprovedMovie.cs` | `copyOnly` の switch は同一。Sonarr `:139-152` / Radarr `:116-129`。 |
+| `DiskTransferService.cs`、`DownloadClientBase.cs`、`DownloadEventHub.cs`、`Json.cs`、`HttpClient.cs`、`HttpRequestBuilder.cs` | 共通、バイト単位で同一。 |
+
+このドキュメントのそれ以外の部分は、**Series/Movie の違いを除きバイト単位で同一**で、両方に同じ行で当てはまります。
 
 ---
 
@@ -1277,25 +1281,21 @@ JSON の **オブジェクト** で、`savePath` は **camelCase** です。`//`
 ]
 ```
 
-要件（必ず守ってください）:
+ハード要件:
 
-- JSON の**配列**（`List<QBittorrentTorrent>`）にしてください。オブジェクトだと `GetTorrents` 内で例外になり、`TestGetTorrents`（§6.4）が失敗します。
-
-- `hash` は**小文字**（§1.8）で、\*arr がマグネットリンクや `.torrent` から計算した infohash と完全に一致させてください（§1.7）。
-
-- `size` は**バイト単位**、`progress` は 0〜1 の割合です。`RemainingSize = size × (1 − progress)` で計算されます。
-
-- `eta: 8640000` は「不明」として扱われ、`RemainingTime` は null になります（`:622-625`）。Completed の項目は、この値に関係なく `TimeSpan.Zero` になります（`:273`）。
-
-- `state` は §2 の表から、大文字小文字を含めてそのまま使ってください。
-
-- Completed の項目では、`content_path` は**絶対パスで、実際に存在し、`save_path` とは異なる**必要があります（§4.1）。Completed 以外の間は空でも構いません。
-
-- `ratio_limit: 0` と `ratio: 0` の組み合わせが、移動用の設定です（§3.5）。
-
-- `category` はクライアントに設定されたカテゴリと一致している必要があります。クライアント側では再フィルタリングしないので、クエリパラメータの指定どおりに返してください。
-
-- `seeding_time` は省略しても構いません。その場合、クライアントは `torrents/properties` を参照します。これはシーディング時間の制限が実際に有効な場合のみです。
+- JSON の **array**（`List<QBittorrentTorrent>`）であること。object だと `GetTorrents` の中で例外が出て、
+  `TestGetTorrents`（§6.4）が失敗します。
+- `hash` は **lowercase**（§1.8）にして、\*arr が magnet または
+  `.torrent`（§1.7）から計算した infohash と完全に一致させること。
+- `size` は **bytes** 単位、`progress` は 0..1 の割合。`RemainingSize = size × (1 − progress)`。
+- `eta: 8640000` は「不明」として扱われ、null の `RemainingTime` になります（`:622-625`）。Completed の項目は、それに関係なく
+  `TimeSpan.Zero` になります（`:273`）。
+- `state` は §2 の表から、大文字小文字まで正確に合わせること。
+- Completed の項目では `content_path` が **絶対パスで、存在し、かつ `save_path` と異なる**こと（§4.1）。Completed ではない間は空でも構いません。
+- `ratio_limit: 0` と `ratio: 0` の組み合わせが move のやり方です（§3.5）。
+- `category` はクライアントに設定された category と一致している必要があります。クライアントは再フィルタしないので、
+  query parameter の指定を守ってください。
+- `seeding_time` は完全に省略しても構いません。その場合クライアントは `torrents/properties` にフォールバックしますが、それは seeding-time の制限が実際に有効な場合だけです。
 
 ### 10.6 `GET /api/v2/torrents/properties?hash=<hash>`
 
@@ -1353,7 +1353,9 @@ Ok.
 
 ### 10.10 `POST /api/v2/torrents/createCategory`、`setCategory`、`setShareLimits`、`topPrio`、`setForceStart` {#1010-post-apiv2torrentscreatecategory-setcategory-setsharelimits-topprio-setforcestart}
 
-すべて urlencoded フォームを受け付け、どれも空のボディで `200` を返します。`topPrio` は「キューイングが無効」という意味で **409** を返すことがあります。クライアントはこのステータスだけを無視します（§1.10）。`setShareLimits` は「サポートされていない」という意味で **404** を返すことがあります。これも無視されます（§1.9）。
+すべて urlencoded フォームを受け付け、空の本文とともに `200` を返します。`topPrio` は **409** を返すことがあり、これは「キューイングが無効」という意味です。クライアントはこのステータスだけを無視します（§1.10）。`setShareLimits` は **404** を返すことがあり、これは「未対応」という意味です。これも無視されます（§1.9）。
+
+---
 
 ## 11. 本物の qBittorrent との違い — zurg のモデルが狭い、または広いところ {#11-differences-from-real-qbittorrent--where-zurgs-model-is-narrower-or-wider}
 

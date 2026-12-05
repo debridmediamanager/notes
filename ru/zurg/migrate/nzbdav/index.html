@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -520,24 +520,25 @@ mount_path: &quot;/mnt/zurg&quot;</code></pre>
 ls /mnt/zurg/__all__/ | wc -l     # should approach your release count</code></pre>
 </doc-codeblock></div>
 <h2 id="cut-over">Переключитесь</h2>
-<p><strong>1. Включите <code translate="no" v-pre>__magic__</code></strong> и перезапустите. Маршруты регистрируются при запуске, поэтому переключатель в дашборде не сработает, пока вы не перезапустите сервис и пространство имён не начнёт отвечать.</p>
+<p>Для этого нужен только один путь, тот, что у вас уже есть. Ничего здесь не перемещает байты.</p>
+<p><strong>1. Включите <code translate="no" v-pre>__magic__</code></strong> и перезапустите. Маршруты регистрируются при старте, поэтому переключатель на панели требует перезапуска, прежде чем пространство имён начнёт отвечать.</p>
 <div id="cut-over-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">magic:
   enabled: true</code></pre>
 </doc-codeblock></div>
-<p><strong>2. Создайте корневые папки.</strong> Они должны лежать в корне <code translate="no" v-pre>__magic__</code>, рядом с <code translate="no" v-pre>__all__</code>, который zurg держит там сам. Не <code translate="no" v-pre>__magic__/__all__</code>, не сам <code translate="no" v-pre>__magic__</code> и не корень маунта. Оба *arr выдают проверку состояния на такие места, а соседние папки её не вызывают.</p>
+<p><strong>2. Создайте корневые папки.</strong> Они лежат в корне <code translate="no" v-pre>__magic__</code>, рядом с <code translate="no" v-pre>__all__</code>, который там оставляет zurg. Не <code translate="no" v-pre>__magic__/__all__</code>, не сам <code translate="no" v-pre>__magic__</code> и не корень монтирования. Оба *arr выдают проверку состояния на такие места, а соседние папки ничего не вызывают.</p>
 <div id="cut-over-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mkdir -p /mnt/zurg/__magic__/tv /mnt/zurg/__magic__/movies
 ls /mnt/zurg/__magic__/__all__/   # your releases are already listed here</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>__magic__/__all__</code> повторяет библиотеку, так что каждый релиз уже на месте до того, как вы что-то начнёте раскладывать.</p>
-<p><strong>3. Разложите файлы.</strong> <code translate="no" v-pre>mv</code> внутри <code translate="no" v-pre>__magic__</code> только записывает строку и не двигает байты.</p>
+<p><code translate="no" v-pre>__magic__/__all__</code> зеркалит библиотеку, так что каждый релиз виден ещё до того, как вы начнёте что-то раскладывать.</p>
+<p><strong>3. Разложите файлы.</strong> <code translate="no" v-pre>mv</code> внутри <code translate="no" v-pre>__magic__</code> только записывает строку и не перемещает байты.</p>
 <div id="cut-over-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mv &quot;/mnt/zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv&quot; \
    &quot;/mnt/zurg/__magic__/tv/The Show/Season 01/S01E01.mkv&quot;</code></pre>
 </doc-codeblock></div>
-<p><strong>Если Sonarr и Radarr раскладывали вашу старую библиотеку, перенесите её одним скриптом.</strong> Он переименовывает каждый файл, на который ссылается старая библиотека, в новую корневую папку внутри <code translate="no" v-pre>__magic__</code>. Каждый файл попадает туда, где его уже ждёт *arr. Ничего не копируется. Потом вы меняете корневую папку в *arr, не давая ему ничего переносить. Шаги и сам скрипт описаны на <a href="../#coming-off-a-symlink-library">общей странице</a>. Никогда не позволяйте *arr переносить файлы самостоятельно. Это пересекает границу маунта, то есть превращается в копирование, и скачивает вашу библиотеку заново.</p>
-<p>Скрипту нужна функция <code translate="no" v-pre>zurg_path</code> для ссылок nzbdav. Сохраните её как <code translate="no" v-pre>zurg_path.sh</code> рядом со скриптом и укажите в <code translate="no" v-pre>OLDMOUNT</code> место, куда смонтирован nzbdav.</p>
+<p><strong>Если Sonarr и Radarr раскладывали вашу старую библиотеку, перенесите её одним скриптом.</strong> Он переименовывает каждый файл, на который ссылается старая библиотека, в новую корневую папку внутри <code translate="no" v-pre>__magic__</code>. Каждый файл попадает по тому пути, который уже ожидает *arr. Ничего не копируется. Потом вы переключаете корневую папку в *arr так, чтобы он ничего не перемещал. Шаги и сам скрипт есть на <a href="../#coming-off-a-symlink-library">общей странице</a>. Никогда не позволяйте *arr перемещать файлы самостоятельно. Это пересекает границу монтирования, получается копия, и ваша библиотека скачивается заново.</p>
+<p>Скрипту нужна функция <code translate="no" v-pre>zurg_path</code> для ссылок nzbdav. Сохраните её как <code translate="no" v-pre>zurg_path.sh</code> рядом со скриптом и укажите в <code translate="no" v-pre>OLDMOUNT</code> путь, куда смонтирован nzbdav.</p>
 <div id="cut-over-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">OLDMOUNT=/mnt/nzbdav            # nzbdav's mount, where the old links point
 # The map from each .ids name to its release and file. Built once while nzbdav runs.
@@ -557,10 +558,10 @@ zurg_path() {
   [ &quot;$(printf '%s\n' &quot;$videos&quot; | grep -c .)&quot; -eq 1 ] &amp;&amp; echo &quot;$videos&quot;
 }</code></pre>
 </doc-codeblock></div>
-<p>Ссылки nzbdav ведут в его хранилище <code translate="no" v-pre>.ids</code>, а у zurg такого нет. Поэтому функция один раз читает дерево <code translate="no" v-pre>completed-symlinks</code> в nzbdav, чтобы понять, какому релизу и файлу соответствует каждое имя из <code translate="no" v-pre>.ids</code>. Держите nzbdav запущенным, пока скрипт не закончит работу. nzbdav ничего не переименовывает, так что каждое найденное имя — то, что zurg уже отдаёт.</p>
-<p><strong>4. Укажите Plex на созданные корневые папки</strong> — <code translate="no" v-pre>__magic__/tv</code> и <code translate="no" v-pre>__magic__/movies</code> — и только на них. Никогда не указывайте корень <code translate="no" v-pre>__magic__</code>: там лежит вся библиотека в <code translate="no" v-pre>__magic__/__all__</code>, и тогда каждый эпизод будет найден дважды. Никогда не указывайте одновременно <code translate="no" v-pre>__magic__</code> и папку с фильтром, по той же причине. Убедитесь, что <code translate="no" v-pre>autoEmptyTrash</code> равен <code translate="no" v-pre>0</code>. Добавьте новое расположение и запустите сканирование. Потом удалите старое. Старое — это путь к библиотеке в *arr или маунт nzbdav, если Plex читал его напрямую.</p>
-<p><strong>5. Очистите корзину</strong> после того, как выборочно проверите несколько элементов. Статус просмотра переходит по совпадению GUID. Коллекции и выбор постеров не переходят.</p>
-<p>Оставьте nzbdav запущенным до этого момента. Он ничего не стоит и служит вам откатом. Когда всё готово, остановите его.</p>
+<p>Ссылки nzbdav указывают в его хранилище <code translate="no" v-pre>.ids</code>, а у zurg такого нет. Поэтому функция один раз читает дерево <code translate="no" v-pre>completed-symlinks</code> в nzbdav, чтобы понять, какому релизу и файлу соответствует каждое имя из <code translate="no" v-pre>.ids</code>. Держите nzbdav запущенным, пока скрипт не закончит работу. nzbdav ничего не переименовывает, так что каждое найденное имя — это то, что zurg тоже отдаёт.</p>
+<p><strong>4. Укажите Plex на корневые папки, которые вы создали</strong>, то есть <code translate="no" v-pre>__magic__/tv</code> и <code translate="no" v-pre>__magic__/movies</code>, и только на них. Никогда не указывайте корень <code translate="no" v-pre>__magic__</code>: там вся библиотека лежит ещё и в <code translate="no" v-pre>__magic__/__all__</code>. И никогда не указывайте одновременно <code translate="no" v-pre>__magic__</code> и папку-фильтр, иначе каждый эпизод будет найден дважды. Убедитесь, что <code translate="no" v-pre>autoEmptyTrash</code> равен <code translate="no" v-pre>0</code>. Добавьте новое расположение и запустите сканирование. Потом удалите старое. Это путь к библиотеке в *arr или монтирование nzbdav, если Plex читал его напрямую.</p>
+<p><strong>5. Очистите корзину</strong>, когда просмотрите несколько элементов и убедитесь, что всё в порядке. Состояние просмотра возвращается через совпадение GUID. Коллекции и выбор обложек — нет.</p>
+<p>Пока всё не готово, оставьте nzbdav запущенным. Он ничего не стоит и служит вашим путём отката. Когда закончите, остановите его.</p>
 <div id="cut-over-code-5" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop nzbdav</code></pre>
 </doc-codeblock></div>

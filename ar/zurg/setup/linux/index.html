@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -422,21 +422,22 @@
 <p>يستطيع الملف التنفيذي zurg بناء بقية التثبيت بنفسه. يكتب ملف الإعدادات، وينزّل rclone الصحيح (وffprobe، إلا إذا كان موجوداً بالفعل في PATH لديك) الملائم للجهاز، وينشئ نقطة التركيب (mount)، ويسجّل خدمة systemd مفعّلة.</p>
 <p>تم التحقق من هذا المسار في 4 September 2026 على خوادم Ubuntu 24.04 نظيفة بمعمارية ARM64 وx86_64.</p>
 <h2 id="1-install-fuse-3">1. تثبيت FUSE 3</h2>
+<p>على Debian وUbuntu ومشتقاتهما:</p>
 <div id="1-install-fuse-3-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo apt-get update
 sudo apt-get install -y fuse3</code></pre>
 </doc-codeblock></div>
-<p>تستخدم توزيعات أخرى حزمة <code translate="no" v-pre>fuse3</code> بالاسم نفسه أيضًا: <code translate="no" v-pre>sudo dnf install fuse3</code> على Fedora، و<code translate="no" v-pre>sudo pacman -S fuse3</code> على Arch، و<code translate="no" v-pre>sudo zypper install fuse3</code> على openSUSE.</p>
-<p>تأكد من أن المساعد والجهاز موجودان:</p>
+<p>تستخدم التوزيعات الأخرى أيضًا الحزمة <code translate="no" v-pre>fuse3</code>: الأمر <code translate="no" v-pre>sudo dnf install fuse3</code> على Fedora، و<code translate="no" v-pre>sudo pacman -S fuse3</code> على Arch، و<code translate="no" v-pre>sudo zypper install fuse3</code> على openSUSE.</p>
+<p>تحقق من أن الأداة المساعدة والجهاز موجودان:</p>
 <div id="1-install-fuse-3-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">command -v fusermount3
 test -c /dev/fuse</code></pre>
 </doc-codeblock></div>
-<p>إذا كان Plex أو Jellyfin أو أي عملية أخرى تعمل بمستخدم Unix مختلف، فعِّل <code translate="no" v-pre>allow_other</code> مرة واحدة:</p>
+<p>إذا كان Plex أو Jellyfin أو عملية أخرى تعمل تحت مستخدم Unix مختلف، فعَّل <code translate="no" v-pre>allow_other</code> مرة واحدة:</p>
 <div id="1-install-fuse-3-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">echo user_allow_other | sudo tee -a /etc/fuse.conf</code></pre>
 </doc-codeblock></div>
-<p>بدون هذا الإعداد يبقى الـ mount يعمل، لكن الحساب الذي يشغّل zurg وحده يستطيع فتحه. يُظهر <code translate="no" v-pre>zurg doctor</code> هذا الفرق.</p>
+<p>بدون هذا الإعداد يبقى التركيب (mount) يعمل، لكن الحساب الذي يشغّل zurg وحده يستطيع فتحه. يعرض <code translate="no" v-pre>zurg doctor</code> الفرق بين الحالتين.</p>
 <h2 id="2-download-zurg">2. تنزيل zurg</h2>
 <p>قم بتنزيل أرشيف Linux المناسب من <a href="https://github.com/debridmediamanager/zurg/releases">إصدارات الرعاة</a>. اختر <code translate="no" v-pre>linux-amd64</code> لجهاز Intel أو AMD، و<code translate="no" v-pre>linux-arm64</code> لجهاز ARM.</p>
 <p>خذ أحدث نسخة nightly. وهي الإصدار التجريبي الموجود في أعلى القائمة. لا تأخذ الإصدار الذي يحمل علامة <strong>Latest</strong> على GitHub، فهذا هو v1.0.0. وهو أقدم من <code translate="no" v-pre>zurg setup</code> ويرد عليه بـ <code translate="no" v-pre>unknown command</code>.</p>

@@ -120,17 +120,19 @@ Gunakan ini hanya di jaringan yang kamu percaya: password dikirim tanpa enkripsi
 
 ## Apa yang dikirim aplikasi dan ke mana {#what-the-app-sends-and-where}
 
-| Tujuan | Apa | Kapan |
-|---|---|---|
-| GitHub | Login kamu, lalu permintaan untuk rilis sponsor | Saat kamu login dan saat **Updates** memeriksa |
-| Penyedia kamu | Token akun atau login Usenet kamu, dan permintaan untuk pustaka dan file kamu | Selama pustakamu berjalan |
-| debridmediamanager.com | Nama rilis kamu, untuk mengetahui isi tiap rilis, beserta kunci API DMM kamu jika kamu memasukkannya | Selama pustakamu berjalan dengan rex aktif |
-| plex.tv dan layanan metadata Plex | Permintaan kode masuk (di ponsel atau tablet, satu lagi untuk halaman masuk Plex); lalu nama server, alamat, dan id judul kamu, untuk mengambil poster dan deskripsi | Saat kamu masuk ke Plex, dan selama rex berjalan dalam keadaan sudah masuk |
-| debridmediamanager.com (rex-direct) | Identifier rex, token server yang diberikan Plex, alamat IP dan port-nya, agar aplikasi Plex bisa terhubung lewat HTTPS | Setelah masuk ke Plex, lalu setiap 6 jam |
-| Situs web tiap addon dan repositori yang kamu tambahkan | Apa yang diminta addon | Saat addon sinkron atau judul diputar |
-| logs.debridmediamanager.com | Versi, model perangkat, log aplikasi dan engine, serta config kamu, dengan kunci, sandi, dan token diganti dengan `[redacted]` | Hanya saat kamu menekan **Send** di bawah **Send logs to support**, setelah melihat semuanya. Dihapus setelah 7 hari |
+zurg+rex tidak punya iklan dan tidak punya analitik. Berikut semua yang keluar dari perangkat Anda:
 
-Token GitHub kamu disimpan terenkripsi di perangkat. Menghapus aplikasi akan menghapus semua yang pernah disimpannya.
+| Tujuan | Apa yang dikirim | Kapan |
+|---|---|---|
+| GitHub | Proses sign-in Anda, lalu permintaan untuk rilis sponsor | Saat Anda sign in dan saat **Updates** memeriksa pembaruan |
+| Penyedia Anda | Token akun atau login Usenet Anda, dan permintaan untuk pustaka dan file Anda | Selama pustaka Anda berjalan |
+| debridmediamanager.com | Nama rilis Anda, untuk mengetahui jenis masing-masing rilis, beserta kunci API DMM Anda jika Anda memasukkannya | Selama pustaka Anda berjalan dengan rex aktif |
+| plex.tv dan layanan metadata Plex | Permintaan kode sign-in (di ponsel atau tablet, satu lagi untuk halaman sign-in Plex); lalu nama server, alamat, dan ID judul Anda, untuk mengambil poster dan deskripsi | Saat Anda sign in ke Plex, dan selama rex berjalan dalam keadaan sudah sign in |
+| debridmediamanager.com (rex-direct) | Identifier rex, token server yang diberikan Plex kepadanya, alamat IP dan port-nya, agar aplikasi Plex bisa menjangkaunya melalui HTTPS | Setelah sign in ke Plex, lalu setiap 6 jam |
+| Situs web setiap addon dan repositori yang Anda tambahkan | Apa pun yang diminta addon | Saat addon melakukan sinkronisasi atau saat judul diputar |
+| logs.debridmediamanager.com | Versi, model perangkat, log aplikasi dan engine, serta konfigurasi Anda, dengan kunci, sandi, dan token diganti dengan `[redacted]` | Hanya saat Anda menekan **Send** di bawah **Send logs to support**, setelah melihat semuanya. Dihapus setelah 7 hari |
+
+Token GitHub Anda disimpan terenkripsi di perangkat. Saat Anda menghapus instalasi aplikasi, semua yang pernah disimpannya ikut terhapus.
 
 ## Batasan {#limits}
 

@@ -14,29 +14,34 @@ Périmètre : `internal/plexsweep`, `internal/plexdb`, et une nouvelle requête 
 
 ## 1. Contexte — ce qui a été livré et pourquoi il faut le revoir {#1-background--what-shipped-and-why-it-needs-revisiting}
 
-| Commit | Quoi |
+Quatre commits ont introduit le nettoyage :
+
+| Commit | Contenu |
 |---|---|
-| `4737b677` | Avertir quand `autoEmptyTrash` de Plex est activé |
-| `020042a3` | Le balayage : détection, garde-fous, réparation, suppression élément par élément |
-| `51cc9f69` | Interface de configuration du tableau de bord et documentation |
-| `1a481a8f` | Compter les réparations dans le plafond, pas seulement les suppressions |
-| `c6f41621` | `plex_trash_sweep_min_age_days`, 14 par défaut |
+| `4737b677` | Avertit quand `autoEmptyTrash` de Plex est activé |
+| `020042a3` | Le nettoyeur : détection, garde-fous, réparation, suppression élément par élément |
+| `51cc9f69` | Interface de configuration du dashboard et documentation |
+| `1a481a8f` | Compte les réparations dans la limite, pas seulement les suppressions |
+| `c6f41621` | `plex_trash_sweep_min_age_days`, valeur par défaut 14 |
 
-L'invariant principal du balayage ne change pas et reste en place : **rien qui a encore un
-fichier n'est jamais supprimé.** Les éléments avec un fichier disponible sont réparés, ou laissés tels quels
-avec leur icône de corbeille. Les séries et saisons qui ont encore des épisodes disponibles ne sont jamais touchées. La suppression se fait
-élément par élément, jamais avec `emptyTrash` de Plex à l'échelle de la section.
+L'invariant principal du nettoyage ne change pas et reste en place : **rien qui possède encore un
+fichier n'est jamais supprimé.** Les éléments avec un fichier actif sont réparés, ou laissés tels quels
+avec leur icône de corbeille. Les séries et saisons avec des épisodes actifs ne sont jamais touchées. La suppression
+se fait élément par élément, jamais via le `emptyTrash` de toute la section de Plex.
 
-Ce qu'on revoit, c'est seulement la règle qui définit *quand une entrée réellement absente peut être supprimée*.
+Ce qui est revu, c'est uniquement la règle sur *quand une entrée réellement absente peut être
+supprimée*.
 
 ### La minuterie est un substitut à une question que zurg peut répondre directement {#the-timer-is-a-proxy-for-a-question-zurg-can-answer-directly}
 
-`plex_trash_sweep_min_age_days` attend 14 jours avant de supprimer une entrée, en partant du principe que l'icône de corbeille rouge est le seul avertissement qu'un opérateur reçoit lorsqu'un contenu a disparu, et que purger l'entrée supprime cet avertissement.
+`plex_trash_sweep_min_age_days` attend 14 jours avant de supprimer une entrée, en partant du principe que l'icône de corbeille rouge est le seul signal qu'un opérateur reçoit pour savoir qu'un contenu a disparu, et que purger l'entrée supprime ce signal.
 
-L'intention est bonne, mais le mécanisme repose sur une supposition. Il est faux dans les deux sens :
+L'intention est bonne ; le mécanisme, lui, repose sur une supposition. Il se trompe dans les deux sens :
 
 - Un torrent marqué `infringing torrent` est **considéré comme mort immédiatement**. Laisser son entrée Plex traîner pendant deux semaines n'aide personne : attendre ne le fera pas revenir.
-- Un torrent encore en cours de nouvelle tentative peut mettre **plus de 14 jours** à revenir. La minuterie supprime son entrée alors que zurg travaille encore dessus. C'est l'erreur la plus grave, car elle détruit une entrée de la bibliothèque pour un contenu qui revient ensuite.
+- Un torrent encore en cours de nouvelle tentative peut mettre **plus de 14 jours** à revenir. Le minuteur supprime son entrée alors que zurg travaille toujours dessus. C'est l'erreur la plus grave, car elle détruit une entrée de bibliothèque pour un contenu qui revient ensuite.
+
+---
 
 ## 2. Faits vérifiés {#2-verified-facts}
 
@@ -219,52 +224,57 @@ et les renommages ne se résolvent correctement que via `GetKey`.
 
 ### 4.4 Ce qui ne change pas {#44-what-does-not-change}
 
-- L'invariant : rien qui contient un fichier actif n'est supprimé.
-- Les séries et saisons qui ont des descendants actifs ne sont jamais touchées.
+- L'invariant : rien qui contient un fichier vivant n'est supprimé.
+- Les séries et les saisons qui ont des descendants vivants ne sont jamais touchées.
 - Suppression par élément avec `DELETE`, jamais `emptyTrash`.
-- Garde-fous : rclone géré et en cours d'exécution, lecture du montage, Plex qui ne scanne pas.
+- Garde-fous : rclone géré et en cours d'exécution, lecture du montage, Plex ne scanne pas.
 - Instantané avant toute modification ; les plafonds s'appliquent aux réparations *et* aux suppressions.
 
-Les nouvelles règles ne font jamais que rendre le balayage **plus** prudent ou **plus** précis —
-elles n'autorisent jamais une suppression que le code actuel refuserait.
+Les nouvelles règles ne font que rendre le balayage **plus** prudent ou **plus** précis : elles n'autorisent jamais une suppression que le code actuel refuserait.
+
+---
 
 ## 5. Plan d'implémentation {#5-implementation-plan}
 
-| # | Étape | Fichiers |
+| # | Step | Files |
 |---|---|---|
-| 0 | Confirmer que la séparation permanent/récupérable est le bon garde-fou, avec un comptage à blanc sur une bibliothèque réelle avant que quoi que ce soit ne supprime | — |
+| 0 | Confirmez que la séparation permanent/récupérable est le bon filtre avec un comptage à blanc sur une bibliothèque en service, avant que quoi que ce soit ne supprime | — |
 | 1 | `AllFilesBroken()` + tests unitaires (release vide, mixte, tout cassé, tout supprimé) | `internal/torrent/` |
-| 2 | Recherche de statut en lecture seule : chemin → torrent → fichier, qui renvoie une petite valeur de verdict | nouveau fichier dans `internal/torrent/` ou `internal/plexsweep/` |
-| 3 | Définir le type de verdict (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`) pour que le balayage ne gère jamais directement les internes de zurg | `internal/plexsweep` |
-| 4 | Brancher la recherche dans `Sweeper` derrière une interface, comme c'est déjà le cas pour `Mount`/`Library`/`Trash` | `internal/plexsweep/sweep.go` |
-| 5 | Appliquer la table de décision ; garder la fenêtre d'âge comme solution de repli `StatusUnknown` | `internal/plexsweep/sweep.go` |
-| 6 | Injecter le `TorrentManager` au point d'appel | `internal/app.go` |
-| 7 | Tests : un par ligne de la table de décision, plus un test d'échec de recherche qui prouve qu'un cas non résolu ne supprime jamais rien | `internal/plexsweep/sweep_test.go` |
-| 8 | Docs : `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, et reformuler le libellé du tableau de bord | docs + modèles |
+| 2 | Recherche de statut en lecture seule : chemin → torrent → fichier, renvoyant une petite valeur de verdict | nouveau fichier dans `internal/torrent/` ou `internal/plexsweep/` |
+| 3 | Définissez le type de verdict (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`) pour que le balayage ne gère jamais directement les composants internes de zurg | `internal/plexsweep` |
+| 4 | Branchez la recherche dans `Sweeper` derrière une interface, comme `Mount`/`Library`/`Trash` le sont déjà | `internal/plexsweep/sweep.go` |
+| 5 | Appliquez la table de décision ; gardez la fenêtre d'âge comme solution de repli `StatusUnknown` | `internal/plexsweep/sweep.go` |
+| 6 | Injectez le `TorrentManager` au point d'appel | `internal/app.go` |
+| 7 | Tests : un par ligne de la table de décision, plus un test d'échec de recherche prouvant qu'un cas non résolvable ne supprime jamais | `internal/plexsweep/sweep_test.go` |
+| 8 | Docs : `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, et reformulez le libellé du tableau de bord | docs + templates |
 
-Note sur l'ordre : les étapes 1 à 3 sont de pures additions sans changement de comportement et peuvent être regroupées dans un seul commit ; l'étape 5 est la seule qui modifie ce qui est supprimé.
+Remarque sur l'ordre : les étapes 1 à 3 sont de simples ajouts sans changement de comportement et peuvent être
+regroupées dans un seul commit ; l'étape 5 est la seule qui modifie ce qui est supprimé.
+
+---
 
 ## 6. Risques et questions ouvertes {#6-risks-and-open-questions}
 
-1. **Ordre de câblage.** Confirmé : `startPlexTrashSweep` est appelé à `internal/app.go:268`, et `TorrentManager` est construit à `internal/app.go:285`, donc après. L'appel doit être déplacé après, ou passer par un setter. Il faut vérifier que rien d'autre ne dépend de la position actuelle.
-2. **Ambiguïté de recherche.** Deux torrents dont les clés entrent en collision avec le même composant de chemin. Résolution : si plus d'un candidat correspond, on le traite comme `StatusUnknown` plutôt que d'en choisir un.
-3. **`only_show_the_biggest_file`.** Le répertoire films masque des fichiers, donc un chemin Plex peut désigner un fichier qui n'est pas celui que zurg servirait. La recherche ne doit pas supposer que le nom de fichier Plex apparaît tel quel dans `File.Path`.
-4. **Coût.** Construire l'index des clés à chaque sweep est en O(bibliothèque). Avec quelques milliers de torrents, c'est négligeable, et le sweep tourne chaque jour. On construit l'index par sweep, pas par élément.
-5. ~~**Est-ce que `Unfixable` se réinitialise un jour ?**~~ **Résolu : oui.** `refresh.go:851-857` le réinitialise quand un torrent passe la vérification et revient à `ok_torrent` ("all links intact, no broken files"), et `repair.go:165-181` le réinitialise (entrée et chaque copie) quand une réparation est forcée. Donc une release récupérée ne garde pas une condamnation périmée, et la conception n'a pas besoin de s'en protéger.
-6. **Les torrents cassés mais présents.** Hors périmètre ici : Plex ne les marque jamais comme supprimés, donc le sweep ne les voit jamais. Bon à savoir : ils sont invisibles à la fois pour Plex et pour cette fonctionnalité tant que la lecture n'échoue pas.
+1. **Ordre de branchement.** Confirmé : `startPlexTrashSweep` est appelé à `internal/app.go:268`, et `TorrentManager` est construit à `internal/app.go:285`, donc après. L'appel doit être déplacé après lui, ou passer par un setter. Il faut vérifier qu'aucun autre élément ne dépend de la position actuelle.
+2. **Ambiguïté de recherche.** Deux torrents dont les clés correspondent au même composant de chemin. Solution : si plusieurs candidats correspondent, on les traite comme `StatusUnknown` plutôt que d'en choisir un.
+3. **`only_show_the_biggest_file`.** Le dossier des films masque des fichiers, donc un chemin Plex peut désigner un fichier qui n'est pas celui que zurg servirait. La recherche ne doit pas supposer que le nom de fichier Plex apparaît tel quel dans `File.Path`.
+4. **Coût.** Construire l'index des clés à chaque balayage est en O(bibliothèque). Avec quelques milliers de torrents, c'est négligeable, et le balayage tourne une fois par jour. Il faut construire l'index une fois par balayage, pas une fois par élément.
+5. ~~**Est-ce que `Unfixable` se réinitialise un jour ?**~~ **Résolu : oui.** `refresh.go:851-857` le réinitialise quand un torrent passe la vérification et revient à `ok_torrent` (« all links intact, no broken files »), et `repair.go:165-181` le réinitialise (entrée et toutes les copies) quand une réparation est forcée. Une release récupérée ne garde donc pas une condamnation périmée, et la conception n'a pas besoin de se prémunir contre cela.
+6. **Les torrents cassés mais présents.** Hors périmètre ici : Plex ne les marque jamais comme supprimés, donc le balayage ne les voit jamais. Il est bon de noter qu'ils sont invisibles à la fois pour Plex et pour cette fonctionnalité, jusqu'à ce que la lecture échoue.
+
+---
 
 ## 7. Comment cela a été implémenté (2026-08-16) {#7-how-it-was-implemented-2026-08-16}
 
-`feat: decide plex trash sweep removals from zurg's repair verdicts`
-
+Intégré sous la forme `feat: decide plex trash sweep removals from zurg's repair verdicts`.
 Là où l'implémentation a tranché une question que ce document laissait ouverte, ou s'est écartée du §4, voici la décision et sa raison :
 
-- **La recherche compare exactement le répertoire parent du chemin** avec `DirectoryMap[INT_ALL]`, au lieu de parcourir chaque composant du chemin (§4.3). Le montage présente une release à plat, sous la forme `<library dir>/<key>/<visible name>`, et Plex a enregistré le chemin depuis le montage, qui sert la clé telle quelle. Une absence exacte répond unknown, et l'ambiguïté des collisions de clés (risque 2) disparaît : des clés exactes ne peuvent pas entrer en collision.
-- **La ligne 1 de la table de décision a changé.** Un `ok_file` qui est pourtant absent du montage est un fichier masqué par les filtres, et non un fichier « vraiment disparu ». le conserver indéfiniment laisserait une icône de corbeille permanente après un changement de filtre. On revient donc à la fenêtre d'âge.
-- **`deleted_file` compte avec `broken_file`** dans toutes les règles, et pas seulement dans `AllFilesBroken()` : les lignes de la table disent « pas `ok_file` ».
-- **Les items à versions multiples sont jugés comme un tout** (la table raisonnait par fichier, alors que l'unité de balayage est un item Plex avec ses parties) : une partie récupérable suffit à garder tout l'item ; l'item n'est mort que si chaque partie l'est ; tout autre mélange retombe sur la fenêtre d'âge.
-- **Un nom de fichier qui correspond à un torrent mais pas à un fichier** (renommage, listage d'archive, `only_show_the_biggest_file`, risque 3) n'est mort que si la raison de l'entrée est permanente **et** `AllFilesBroken()` ; il est récupérable si le torrent est cassé sans verdict permanent ; sinon unknown. Un nom sans correspondance n'est jamais condamné par association tant qu'un fichier reste lisible.
-- **Câblage (risque 1) :** `startPlexTrashSweep` a été déplacé sous la construction du manager dans `internal/app.go` ; rien ne dépendait de son ancienne position. Les verdicts arrivent au balayage via `plexsweep.Verdicts`, implémenté par `TorrentManager.FileStatusForMountPath`. Avant que le premier refresh ne remplisse `INT_ALL`, chaque recherche répond unknown, et le balayage se comporte exactement comme la version à fenêtre d'âge.
+- **La recherche compare exactement le dossier parent du chemin** avec `DirectoryMap[INT_ALL]`, au lieu de parcourir chaque composant du chemin (§4.3). Le montage range une release à plat — `<library dir>/<key>/<visible name>` — et Plex a enregistré le chemin depuis le montage, qui sert la clé telle quelle. Une correspondance exacte absente répond inconnu, et l'ambiguïté de collision de clés (risque 2) disparaît : des clés exactes ne peuvent pas entrer en collision.
+- **La ligne 1 du tableau de décision a changé.** Un `ok_file` absent du montage malgré tout est un fichier que les filtres masquent, et non « pas vraiment supprimé » — le garder pour toujours laisserait une icône de corbeille permanente après un changement de filtre. Il revient à la fenêtre d'âge à la place.
+- **`deleted_file` compte avec `broken_file`** dans chaque règle, et pas seulement dans `AllFilesBroken()` — les lignes du tableau se lisent « pas `ok_file` ».
+- **Les éléments multi-versions sont jugés comme un tout** (le tableau était par fichier, alors que l'unité du balayage est un élément Plex avec ses parties) : une seule partie récupérable garde tout l'élément ; l'élément n'est mort que si toutes ses parties le sont ; tout autre mélange revient à la fenêtre d'âge.
+- **Un nom de fichier qui correspond à un torrent mais pas à un fichier** (renommage, listing d'archive, `only_show_the_biggest_file` — risque 3) n'est mort que si la raison de l'entrée est permanente **et** `AllFilesBroken()` ; il est récupérable quand le torrent est cassé sans verdict permanent ; sinon inconnu. Un nom sans correspondance n'est jamais condamné par association tant qu'un fichier se lit encore.
+- **Câblage (risque 1) :** `startPlexTrashSweep` a été déplacé sous la construction du gestionnaire dans `internal/app.go` ; rien ne dépendait de son ancienne position. Les verdicts atteignent le balayage via `plexsweep.Verdicts`, implémenté par `TorrentManager.FileStatusForMountPath`. Avant que le premier rafraîchissement remplisse `INT_ALL`, chaque recherche répond inconnu et le balayage se comporte exactement comme la version à fenêtre d'âge.
 
 ## 8. Explicitement hors périmètre {#8-explicitly-out-of-scope}
 

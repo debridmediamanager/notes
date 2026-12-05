@@ -28,20 +28,19 @@ zurg admite tanto la verificación con HEAD (por defecto, rápida) como la verif
 
 # Compartir enlaces en caché entre cuentas (medido el 2026-08-19) {#cached-link-sharing-across-accounts-measured-2026-08-19}
 
-RD devuelve IDs de enlace en dos longitudes: 13 caracteres (~70%) y 16 caracteres (~30%). Esos 3 caracteres extra cambian QUIÉN puede desbloquear el enlace:
-- Si lo recortas a los primeros 13 caracteres, un enlace /d/ se desbloquea desde CUALQUIER cuenta premium, no solo desde la que lo generó. La biblioteca de torrents de quien llama no se toca; el único efecto secundario es una entrada en el historial de descargas de quien llama.
-- Si lo envías con su ID completo de 16 caracteres, ese mismo enlace solo se desbloquea desde la cuenta que lo generó. Todas las demás cuentas reciben "unavailable_file", incluso mientras el torrent que lo generó sigue activo, incluso si quien llama tiene el mismo infohash en su propia biblioteca, y sin importar el parámetro ip.
+RD devuelve los IDs de los enlaces en dos longitudes, 13 caracteres (~70%) y 16 caracteres (~30%), y esos 3 caracteres extra cambian QUIÉN puede desbloquear el enlace:
+- Cortado a los primeros 13 caracteres, un enlace /d/ se desbloquea desde CUALQUIER cuenta premium, no solo desde la que lo generó. La biblioteca de torrents de quien llama no se ve afectada; el único efecto secundario es una entrada en el historial de descargas de quien llama.
+- Enviado con su ID completo de 16 caracteres, el mismo enlace se desbloquea ÚNICAMENTE desde la cuenta que lo generó. Cualquier otra cuenta recibe "unavailable_file", incluso mientras el torrent que lo generó sigue activo, incluso si quien llama tiene el mismo infohash en su propia biblioteca, y sin importar el parámetro ip.
+Por eso, siempre corta el ID a 13 caracteres antes de desbloquear un enlace guardado. Probar con IDs sin cortar "demuestra" falsamente que compartir enlaces es imposible.
 
-Por eso, siempre recorta a 13 caracteres antes de desbloquear un enlace guardado. Probar con IDs sin recortar "demuestra" falsamente que compartir enlaces es imposible.
-
-Los enlaces en caché sobreviven a que la cuenta que los generó borre su torrent, pero caducan con la edad. Según un muestreo a gran escala: los enlaces generados hace 1-2 meses seguían desbloqueándose entre cuentas; los de más de unos ~3 meses devolvían todos "hoster_unavailable". Por separado, RD puede desalojar el contenido en sí de su caché (un hash confirmado como en caché hace un mes puede pasar a downloading con 0 seeders al mes siguiente). Entonces el enlace devuelve "unavailable_file" para todos, incluida la cuenta que lo generó.
+Los enlaces en caché sobreviven a que la cuenta que los generó borre su torrent, pero caducan con el tiempo. Según un muestreo a gran escala: los enlaces generados hace 1 o 2 meses seguían desbloqueándose desde otras cuentas; los enlaces con más de ~3 meses devolvieron todos "hoster_unavailable". Por otro lado, RD puede eliminar el contenido en sí de su caché (un hash que estaba en caché hace un mes puede pasar a downloading con 0 seeders al siguiente): en ese caso el enlace devuelve "unavailable_file" para todos, incluida la cuenta que lo generó.
 
 Cómo interpretar un error de desbloqueo en un enlace en caché guardado:
-- 13 caracteres + hoster_unavailable -> el enlace caducó; volver a añadir el torrent con la misma selección genera enlaces nuevos (ver reparación más abajo)
-- 13 caracteres + unavailable_file -> RD desalojó el contenido por completo; los enlaces nuevos requieren una descarga real desde seeders
-- 16 caracteres + unavailable_file -> no dice nada sobre la disponibilidad: simplemente no eres la cuenta que lo generó; recorta y vuelve a intentarlo
+- Enlace de 13 caracteres + hoster_unavailable -> el enlace caducó; volver a añadir el torrent con la misma selección genera enlaces nuevos (ver reparación más abajo).
+- Enlace de 13 caracteres + unavailable_file -> RD eliminó el contenido por completo; los enlaces nuevos requieren una descarga real desde seeders.
+- Enlace de 16 caracteres + unavailable_file -> no dice nada sobre la disponibilidad: simplemente no eres la cuenta que lo generó; corta el ID a 13 caracteres y vuelve a intentarlo.
 
-Los enlaces desbloqueados (las URL de host *.download) están ligados a la IP mediante seguimiento del lado del servidor, no por rechazo: el CDN sirve felizmente una IP ajena con un 206, pero real-debrid registra las IP de descarga, y usar los enlaces de una misma cuenta desde varias IP le acarrea una advertencia de compartir cuenta. Pasa la IP del descargador a unrestrict/link (el parámetro ip) para que el enlace se genere para la IP que va a descargar los bytes.
+Los enlaces desbloqueados (las URLs de host *.download) están vinculados a la IP mediante un seguimiento en el servidor, no por rechazo: el CDN sirve sin problemas una IP ajena con un 206, pero real-debrid registra las IPs de descarga y el uso de una misma cuenta desde varias IPs genera una advertencia por compartir cuenta. Pasa la IP de quien descarga a unrestrict/link (el parámetro ip) para que el enlace se genere para la IP que va a descargar los bytes.
 
 # Reparación de enlaces en caché rotos {#repairing-broken-cached-links}
 

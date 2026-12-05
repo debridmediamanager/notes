@@ -25,15 +25,13 @@ Plex Media Serverを使っていて、rexを試してみたいとします。Ple
 
 ## 手順 1. rex を Plex と並べてセットアップする {#step-1-set-up-rex-beside-plex}
 
-[rex をご自身のアプリで使う](any-source.md)、[rex を Stremio のアドオンと一緒に使う](stremio.md)、[rex と zurg の併用](with-zurg.md) のように、rex に中身を入れてくれるソースを設定して、何か見られるところまで進めてください。
+[独自アプリで rex を使う](any-source.md)、[Stremio アドオンで rex を使う](stremio.md)、または [zurg で rex を使う](with-zurg.md) のように、rex を動かすソースを用意して、映像を見られるところまで設定してください。すでに Plex 用に zurg を動かしている場合は、zurg のインストールは飛ばして、rex with zurg の手順 1 に書かれているとおりに更新してください。zurg は nightly **2026.10.27** 以降から rex にデータを送ります。
 
-すでに Plex 用に zurg を動かしていますか？ その場合は zurg のインストールはスキップして、rex with zurg の手順 1 に書かれている通りに更新してください。zurg は nightly **2026.10.27** 以降から rex にデータを送れます。
+- **Plex が同じマシンで動いていますか？** [Install rex](any-source.md#step-1-install-rex) にあるその場合の案内どおりに、rex をポート `32500` で動かし、ソースにも同じポートを設定してください。アプリには、マシン名のサーバーが2つ表示されます。共有されている方が rex で、その横に新しいアカウントの名前が付きます。名前の変更方法は [Install rex](any-source.md#step-1-install-rex) に書かれています。
+- **新しい Plex アカウントに rex を登録してください。** Plex サーバーがあるアカウントには登録しないでください。方法は [Add it to a Plex account](any-source.md#step-3-add-it-to-a-plex-account) で説明しています。
+- **rex-direct を使って外出先から見ますか？** ルーターのポート 32400 はすでに Plex に転送されています。ポート `32500` も rex のマシンに転送するか、[IPv6 の場合](any-source.md#rex-direct-over-ipv6)は `32500` の受信を rex のマシンに通してください。
 
-- **Plex を同じマシンで動かしていますか？** [rex のインストール](any-source.md#step-1-install-rex) に書かれている通り、その場合は rex をポート `32500` に置き、ソース側にもそのポートを設定してください。そうすると、アプリには同じマシン名のサーバーが2つ表示されます。共有されている方が rex で、その横に新しいアカウントの名前が付きます。名前の変更方法は [rex のインストール](any-source.md#step-1-install-rex) を見てください。
-- **rex は新しい Plex アカウントに登録してください。** Plex サーバーがあるアカウントではなくです。詳しくは [Plex アカウントへの追加](any-source.md#step-3-add-it-to-a-plex-account) を参照してください。
-- **rex-direct で外出先から使いますか？** ルーターのポート 32400 はすでに Plex に転送されているはずです。ポート `32500` も rex のマシンに転送してください。または、[IPv6 の場合](any-source.md#rex-direct-over-ipv6) は、`32500` を rex のマシンへ通してください。
-
-zurg を使っていますか？ 両方が動いている間は、zurg が両方にデータを送ります。Plex 用に zurg で設定しているものは、そのまま残してください（`plex_server_url`、`plex_token`、rclone のマウント、スキャン用スクリプトなど）。Plex はこれまで通り動き続け、`rex_url` を追加すると rex も加わります。
+zurg を使っていますか？ 両方が動いている間は、zurg が Plex と rex の両方にデータを送ります。Plex 用の zurg の設定は、そのまま残してください（`plex_server_url`、`plex_token`、rclone のマウント、スキャンスクリプトなど）。Plex は今までどおり動き、`rex_url` を追加すると rex も加わります。
 
 ## 手順 2. 視聴履歴を持ってくる {#step-2-bring-your-watch-history}
 
@@ -45,27 +43,29 @@ zurg を使っていますか？ 両方が動いている間は、zurg が両方
 
 ## 手順 4. Plex を引退させる（任意） {#step-4-retire-plex-optional}
 
-**Plex を完全に停止します。** Linux では `sudo systemctl disable --now plexmediaserver` を実行します。Docker では、そのコンテナを停止して compose ファイルから削除します。Windows と macOS では、Plex Media Server を終了し、ログイン時に起動するアプリの一覧から外します。
+Plexを置き換える場合だけ。両方残すなら、この部分は飛ばしてください。
 
-**rex を 32400 番ポートに移します。** 同じマシンで Plex と並んで `32500` を使っていた場合は、次の手順で変更します:
+**Plexを完全に止めましょう。** Linuxでは `sudo systemctl disable --now plexmediaserver` を実行します。Dockerなら、そのコンテナを止めて、composeファイルから消します。WindowsとmacOSでは、Plex Media Serverを終了して、ログイン時に起動するアプリの一覧から外します。
 
-1. rex の起動コマンド（Docker の場合は `command:` の行）から `--port 32500` を削除し、[rex のインストール](any-source.md#step-1-install-rex) に書かれた手順に従って rex を再起動します。Windows では、その手順どおりに 32400 番と探索用の 2 つのポートをファイアウォールで許可してください。
-2. ソース側に rex の新しいアドレス `http://192.168.1.20:32400`（rex の LAN IP）を設定して、再起動します。zurg の `rex_url`、または rex-stremio の設定ページにある **rex's address** です。
-3. rex のアドレスを設定した他の場所（Kometa など）でも、`32500` を `32400` に変更します。
-4. rex-direct を使っている場合は、ルーターのポート 32400 の転送先を rex のマシンに向け、`32500` の転送設定は削除します。IPv6 の場合は、ファイアウォールのルールを `32500` から `32400` に変更し、rex を再起動して新しいポートで IPv6 を提供させます。
+**rexをポート32400に移しましょう。** 同じマシンでPlexと並んで`32500`を使っていた場合:
 
-これで rex は 32400 番ポートで応答します。家庭内の Plex アプリは、ネットワーク上で自動的に rex を見つけます。
+1. rexの起動コマンド（Dockerなら`command:`の行）から`--port 32500`を削除し、[rexのインストール](any-source.md#step-1-install-rex)にあるお使いのシステム向けの手順どおりにrexを再起動します。Windowsでは、その手順どおりに32400と2つのディスカバリー用ポートをファイアウォールで許可してください。
+2. ソースにrexの新しいアドレス`http://192.168.1.20:32400`（rexのLAN IP）を設定して、再起動します。zurgなら`rex_url`、rex-stremioの設定ページなら**rex's address**です。
+3. rexのアドレスを書いたほかの場所（Kometaなど）にある`32500`は、すべて`32400`に変えます。
+4. rex-directを使っている場合は、ルーターのポート32400転送の宛先をrexのマシンに向け直し、`32500`の転送は削除します。IPv6では、ファイアウォールのルールを`32500`から`32400`に変えて、rexを再起動してください。新しいポートでIPv6を配布するようになります。
 
-**zurg を使っている場合は、Plex の設定を整理します。** zurg の設定には、停止した Plex がまだ残っているかもしれません:
+これでrexはポート32400で応答し、家にあるPlexアプリが、ネットワーク上のrexを自分で見つけます。
 
-| zurg の `config.yml` の項目 | 対応 |
+**zurgを使っていますか？ Plexの設定を整理しましょう。** zurgの設定がまだ止めたPlexを指している場合があります:
+
+| zurgの`config.yml`で | やること |
 |---|---|
-| `plex_server_url` と `plex_token` | 両方を削除するか、zurg のダッシュボード（設定ページの **Media Server Integration**）で Plex の横にある **Remove** を押してください。zurg の [Plex ウォッチリスト](../zurg/guides/plex-watchlist.md) を使っていますか？ その場合は `plex_server_url` だけを削除してください。ウォッチリストは `plex_token` を使って plex.tv から読み込まれ、Plex サーバーは不要です。代わりに rex を指定することもできます。そのページで **Re-Auth** を押し、新しいアカウントでサインインして rex を選んでください。zurg 2026.10.27 以降では、サーバーが rex だと認識され、スキャン、Plex のマッチング、シーズン修正、Plex 設定の確認は送られなくなります。このときのトークンは新しいアカウントのものになるので、Plex ウォッチリストもそのアカウントに従います |
-| Plex のスキャンを実行する `on_library_update`（例: `plex_update.sh`） | 削除してください。rex は zurg から直接すべての変更を受け取ります |
-| `plex_database_path`、`plex_scan_check_url`、`plex_scan_check_token` | 削除してください。これらは停止した Plex を指しています |
-| rclone のマウント（`rclone_enabled: true`、または自分で実行している rclone） | Sonarr、Radarr、Bazarr など、そこのファイルを読むものがあれば残してください。Plex だけが読んでいたなら、オフにしても構いません。rex は各ファイルを zurg から直接読みます |
+| `plex_server_url`と`plex_token` | 両方を削除するか、zurgのダッシュボード（設定ページ、**Media Server Integration**）でPlexの横にある**Remove**を押します。zurgの[Plexウォッチリスト](../zurg/guides/plex-watchlist.md)を使っていますか？ その場合は`plex_server_url`だけを削除してください。ウォッチリストはplex.tvから`plex_token`を使って読み込まれるので、Plexサーバーは不要です。代わりにrexを指すこともできます。そこで**Re-Auth**を押し、新しいアカウントでサインインしてrexを選んでください。zurg 2026.10.27以降では、サーバーがrexだと認識し、スキャン、Plexのマッチング、シーズン修正、Plexの設定チェックを送らなくなります。トークンは新しいアカウントのものになるので、Plexウォッチリストもそのアカウントに従います |
+| Plexのスキャンを実行する`on_library_update`（例: `plex_update.sh`） | 削除します。rexはすべての変更をzurgから直接受け取るためです |
+| `plex_database_path`、`plex_scan_check_url`、`plex_scan_check_token` | 削除します。これらは止めたPlexを指しているためです |
+| rcloneマウント（`rclone_enabled: true`、または自分で動かしているrclone） | Sonarr、Radarr、Bazarrなど、そこのファイルを読むものがあれば残してください。読んでいたのがPlexだけなら、オフにできます。rexはzurgから直接ファイルを読むためです |
 
-設定を編集したら、zurg を再起動してください。
+zurgの設定を編集したら、zurgを再起動してください。
 
 ## 引き継がれるものと引き継がれないもの {#what-comes-along-and-what-does-not}
 

@@ -155,26 +155,6 @@ sudo systemctl stop nzbdav
 
 ## Après {#afterwards}
 
-Garde le dossier de configuration de nzbdav jusqu'à ce que tu aies streamé depuis un échantillon représentatif.
-C'est la seule autre copie de tes NZB.
+Gardez le dossier de configuration de nzbdav jusqu'à avoir lu depuis un échantillon représentatif. C'est la seule autre copie de vos NZB.
 
-Passons maintenant à l'acquisition. zurg propose un [point d'accès compatible SABnzbd](../guides/sonarr-radarr.md) (à activer manuellement) que Sonarr et Radarr peuvent utiliser pour récupérer les fichiers.
-Il remplace nzbdav comme client de téléchargement de ces applications.
-Le téléchargement arrive dans `__magic__/__all__`, et l'import le déplace par simple renommage.
-Rien n'est copié.
-zurg vérifie chaque téléchargement avant de le signaler comme terminé.
-Il interroge les serveurs Usenet sur le début et la fin de chaque fichier.
-Il télécharge aussi le premier article de chaque fichier.
-Cela représente jusqu'à soixante-quatre articles, plus quelques autres pour une release qui ne comporte que quelques fichiers.
-Certains serveurs Usenet annoncent encore qu'un article existe alors que son contenu a été retiré, et seul un téléchargement permet de le voir.
-zurg reconstruit une release dont des articles manquent à partir de ses fichiers PAR2, quand c'est possible.
-Une release qu'il ne peut pas reconstruire est signalée **Failed**.
-Sonarr et Radarr la mettent alors en liste noire et en récupèrent une autre.
-La vérification ne porte que sur un échantillon, pas sur le post complet.
-Un post qui a perdu une partie que l'échantillon n'a pas atteinte est tout de même signalé Completed, et il échoue au moment de la lecture qui tombe sur le trou.
-
-Garde les dossiers racines de Sonarr et Radarr à l'intérieur de `__magic__`.
-Un dossier racine ailleurs entraîne une copie complète de chaque import.
-Avec Docker, donne à l'application *arr un seul volume qui contient tout le montage de zurg.
-Un dossier de téléchargement et des dossiers racines sur deux volumes entraînent eux aussi une copie de chaque import.
-Voir [un seul volume](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
+Penchons-nous maintenant sur l'acquisition. zurg propose un [point d'accès compatible SABnzbd](../guides/sonarr-radarr.md), à activer soi-même, par lequel Sonarr et Radarr peuvent récupérer leurs téléchargements. Il remplace nzbdav comme client de téléchargement de ces applications. Le téléchargement arrive dans `__magic__/__all__`, et l'import le déplace en le renommant. Rien n'est copié. zurg vérifie chaque téléchargement avant de le signaler comme terminé. Il interroge les serveurs de news sur le début et la fin de chaque fichier. Il télécharge aussi le premier article de chaque fichier. Cela représente jusqu'à soixante-quatre articles, plus quelques autres pour une release qui ne compte que quelques fichiers. Certains serveurs de news affirment encore qu'un article existe alors que son contenu a été retiré, et seul un téléchargement permet de le voir. zurg reconstruit une release dont des articles manquent à l'aide de ses fichiers PAR2, quand c'est possible. Si elle ne peut pas la reconstruire, elle est signalée **Failed**. Les \*arr l'ajoutent alors à la liste noire et en récupèrent une autre. La vérification ne porte que sur un échantillon, pas sur la totalité du post. Un post qui a perdu un morceau que l'échantillon n'a pas atteint sera quand même signalé Completed, et échouera à la lecture qui tombe sur le trou. Gardez les dossiers racines des \*arr à l'intérieur de `__magic__`. Un dossier racine ailleurs entraîne une copie complète de chaque import. Dans Docker, donnez au \*arr un seul volume qui contient tout le montage de zurg. Un dossier de téléchargement et des dossiers racines sur deux volumes entraînent aussi une copie de chaque import. Voir [one volume](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).

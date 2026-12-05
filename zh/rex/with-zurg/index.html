@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1159,8 +1159,7 @@ docker compose up -d</code></pre>
 <h3 id="which-rex-do-i-run">我该运行哪个 rex？</h3>
 <p>rex 没有 version 命令。nightly 的日期写在下载的文件名里（<code translate="no" v-pre>2026.10.30.0040-nightly</code>），程序文件的修改时间也是同一个日期：Linux/macOS 用 <code translate="no" v-pre>ls -l ~/rex/rex</code>，Windows 用 <code translate="no" v-pre>(Get-Item $HOME\rex\rex.exe).LastWriteTime</code>。你的应用里显示的 Plex 版本不是 rex 的版本：rex 特意上报当前 Plex Media Server 的版本，所以应用会把它当作最新版，<strong>Check for Updates</strong> 也总是显示已是最新。</p>
 <h3 id="start-over">重新开始</h3>
-<p>要从 zurg 重新填充资料库，同时保留认领和共享设置，请先把 zurg 从来源中移除：运行 <code translate="no" v-pre>curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg</code>，然后在五分钟内对它返回的 <code translate="no" v-pre>confirm</code> 路径发送一个 <code translate="no" v-pre>DELETE</code> 请求。接着重启 zurg。这样会清除 zurg 所发送内容的观看记录。</p>
-<p>如果要从零开始，先停止 rex，删除 <code translate="no" v-pre>rex.db</code>、<code translate="no" v-pre>rex.db-wal</code>、<code translate="no" v-pre>rex.db-shm</code>、<code translate="no" v-pre>claim_state.json</code> 和 <code translate="no" v-pre>rex-direct.json</code>，再启动 rex。然后按下面的说明，从新账户中移除旧服务器，接着完成<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">第 3 步</doc-anchor-trigger>，最后重启 zurg。</p>
+<p>要从 zurg 重新填充资料库，同时保留认领和共享设置：先把 zurg 从来源中移除（运行 <code translate="no" v-pre>curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg</code>，然后在五分钟内对它返回的 <code translate="no" v-pre>confirm</code> 路径执行一次 <code translate="no" v-pre>DELETE</code>），再重启 zurg。这样会清掉 zurg 发送过的观看记录。要从零开始，先停止 rex，删除 <code translate="no" v-pre>rex.db</code>、<code translate="no" v-pre>rex.db-wal</code>、<code translate="no" v-pre>rex.db-shm</code>、<code translate="no" v-pre>claim_state.json</code> 和 <code translate="no" v-pre>rex-direct.json</code>，再启动 rex，然后按下面的说明在全新账户中移除旧服务器，接着执行<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">第 3 步</doc-anchor-trigger>，最后重启 zurg。</p>
 <h3 id="remove-rex">移除 rex</h3>
 <p>停止 rex 的运行：</p>
 <doc-tabs>

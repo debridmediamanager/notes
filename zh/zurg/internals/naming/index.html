@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -484,19 +484,30 @@ Name 和 OriginalName 都是 releaseName，种子的 Hash 则是 release id。�
 之所以以文件名为准，是因为它是索引站写下的名字、下载器保存的名字，也是自动化工具用来查找该发布的名字。而索引站经常重新发布，元数据块里的 subject 行可能会不一样。
 <code translate="no" v-pre>stemLooksJunk</code>、<code translate="no" v-pre>looksLikeHash</code> 和 <code translate="no" v-pre>sanitizeReleaseName</code>（位于 <code translate="no" v-pre>internal/nzb/parse.go</code>）负责解决这三个问题。把它们当作黑盒看待即可。</p>
 <h2 id="4-the-three-name-suffixes">4. 三种名称后缀</h2>
-<p><code translate="no" v-pre> {xxxxxx}</code>   用在发布文件夹上，当两个不同的发布名称相同时：
-该发布自身信息哈希（infohash）的六位十六进制字符。在同名组内，最近添加的发布保留原始名称，其他的都加上该标签。这个决定在每次刷新时由一次能看到整个库的遍历来完成，并以 KeySuffixed 持久化，因此 GetKey 始终是仅依赖于种子本身的纯函数（<code translate="no" v-pre>internal/torrent/key.go</code>，disambiguateNames）。Real-Debrid 种子和同一发布的 NZB 在这里被视为两个不同的发布，因为 NZB 的哈希是其文件名的 sha1。</p>
-<p><code translate="no" v-pre> (tag).ext</code>  用在文件上，当同一发布内文件的基本名重复时，因为 zurg 会把种子的目录树压平成单个目录。标签取自已能区分这些冲突文件的目录，即在整个组中互不相同的最浅路径组件；如果没有，则取文件路径 sha1 的六位十六进制字符。哪一层深度符合条件，以及组件在文件名中可以保留什么，由 <code translate="no" v-pre>internal/torrent/dupenames.go</code> 中的 <code translate="no" v-pre>dupeTags</code> 和 <code translate="no" v-pre>sanitizeTag</code> 决定；请把两者都当作黑盒处理。该组包含列表中的每个文件，无论是否被选中，因此一个不再被选中的文件仍会解析到它当初归档时使用的键。<code translate="no" v-pre>__magic__</code> 是唯一的例外：它显示发布的真实目录树且不带任何标签，因为目录本身已经能区分这些文件，见第 8 节。</p>
-<p><code translate="no" v-pre>_xxxxxxxx</code>   用在磁盘上的文件名上，当其输入包含任何非 ASCII 字符时：该输入 sha256 的八位十六进制字符。见第 6 节。挂载点上永远不会出现。</p>
+<p>有三种后缀格式，它们彼此无关。</p>
+<p><code translate="no" v-pre> {xxxxxx}</code>   在资源文件夹上，当两个不同的资源名字相同时使用：
+该资源自身 infohash 的六位十六进制字符。在同名组里，最近添加的资源保留原名，
+其余的都加上这个标签。每次刷新时，由一个能看到整个库的扫描过程决定一次，
+并以 KeySuffixed 的形式保存，因此 GetKey 始终只是 torrent 的纯函数
+（<code translate="no" v-pre>internal/torrent/key.go</code>，disambiguateNames）。RD torrent 和同一资源的 NZB
+在这里是两个不同的资源，因为 NZB 的哈希是其文件名的 sha1。</p>
+<p><code translate="no" v-pre> (tag).ext</code>  在文件上使用，当其文件名（basename）在同一资源内重复时，
+因为 zurg 会把 torrent 的目录树压平成单个目录。标签取的是那个能区分冲突文件的目录，
+即在整个组中不同的最浅路径组件；如果没有，则取该文件路径的 sha1 的六位十六进制字符。
+哪一层深度符合条件，以及组件能在文件名中带入什么内容，由
+<code translate="no" v-pre>internal/torrent/dupenames.go</code> 中的 <code translate="no" v-pre>dupeTags</code> 和 <code translate="no" v-pre>sanitizeTag</code> 决定；
+请把两者都当作黑盒处理。这个组包含列表中的每个文件，无论是否被选中，
+因此一个已被取消选择的文件仍会解析为它最初归档时的键。
+<code translate="no" v-pre>__magic__</code> 是唯一的例外：它显示的是资源真实的目录树，且不含任何标签，
+因为此时目录已经能区分文件，见第 8 节。</p>
+<p><code translate="no" v-pre>_xxxxxxxx</code>   在磁盘上的文件名（ON-DISK）上使用，当其输入包含任何非 ASCII 字符时：
+该输入的 sha256 的八位十六进制字符。见第 6 节。从不出现在挂载点上。</p>
 <h2 id="5-file-names-inside-a-release">5. 版本内的文件名</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>。VisibleName(key, file) 是唯一的依据，决定挂载点显示什么名称，以及查找时必须匹配哪个名称。如果有 File.Rename，并且 <code translate="no" v-pre>ignore_renames</code> 为 false，就用 File.Rename；否则用 SelectedFiles 的 key，这个 key 已经带上了第 4 节中提到的标签。GetFilename 改为返回 <code translate="no" v-pre>filepath.Base(file.Path)</code>，所以会把标签丢掉。显示和查找都必须经过 VisibleName，否则对带标签名称的请求会找不到任何结果，而 N 个文件会共用同一个不带标签的名字。</p>
 <h2 id="6-on-disk-filenames">6. 磁盘上的文件名</h2>
 <p><code translate="no" v-pre>internal/torrent/utils.go</code> 里的 sanitizeFilename 比较晦涩，而且它<strong>只</strong>作用于 zurg 在宿主机上写入的文件（<code translate="no" v-pre>data/&lt;name&gt;.zurgtorrent</code> 和 STRM 目录树），从不影响挂载提供的内容。它比上面提到的任何规则都激进得多：一个挂载文件夹名为 <code translate="no" v-pre>Три богатыря</code> 的版本，其缓存文件名是一串下划线加上 <code translate="no" v-pre>_xxxxxxxx</code> 后缀，这个后缀用来把它和下一个西里尔字母标题区分开。这是另一个命名空间，本来就不打算和挂载的名字对应。</p>
 <h2 id="7-archive-interiors">7. 压缩包内部</h2>
-<p>通过 RAR、ZIP 或 7z 提供的版本会列出压缩包内的内容，而不是分卷。下面两条规则会改变这些内容的显示名称。</p>
-<p><code translate="no" v-pre>stripRedundantRoot</code>（<code translate="no" v-pre>internal/universal/rar_streamer.go</code>）会移除包裹整个压缩包的前导目录。<code translate="no" v-pre>payloadRenames</code>（<code translate="no" v-pre>internal/universal/deobfuscate.go</code>）会把单个混淆的主文件用发布名称显示，并同时移动所有与它主干名相同的条目。</p>
-<p>判断是否混淆的是同一文件中的 <code translate="no" v-pre>looksObfuscated</code>，它是 zurg 对 SABnzbd 测试的移植版。它要判断的是 opaque（不透明名称），周围的守卫条件也一并在此处理。</p>
-<p>磁盘上的文件不会被改写。<code translate="no" v-pre>archiveName</code> 也会解析压缩包自身的原始拼写。</p>
+<p>使用 RAR、ZIP 或 7z 提供的版本会列出压缩包内的内容，而不是分卷，而有两条规则会改变这些内容的命名方式。<code translate="no" v-pre>stripRedundantRoot</code>（<code translate="no" v-pre>internal/universal/rar_streamer.go</code>）会删除包裹整个压缩包的前置目录；<code translate="no" v-pre>payloadRenames</code>（<code translate="no" v-pre>internal/universal/deobfuscate.go</code>）会把单个混淆的主体文件以发布版本的名称展示，并同时移动所有与它主名相同的条目。什么算作混淆，由同一文件中的 <code translate="no" v-pre>looksObfuscated</code> 决定，这是 zurg 对 SABnzbd 测试的移植版本，判断过程不透明，周围的保护逻辑也是如此。磁盘上的文件不会被改写，<code translate="no" v-pre>archiveName</code> 也会解析压缩包本身的原始拼写。</p>
 <h2 id="8-directory-names">8. 目录名称</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>, <code translate="no" v-pre>internal/torrent/provider_directories.go</code></p>
 <p>内置且保留的名称：</p>

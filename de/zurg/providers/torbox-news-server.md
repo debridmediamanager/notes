@@ -191,6 +191,6 @@ Aussage über einen einzelnen Artikel und kein Urteil über ein ganzes Release.
 
 Das Konto kostet nichts extra, weil es bei Pro schon dabei ist. Das ist das stärkste Argument dafür.
 
-Es ist kein Retention-Backbone, und wer es so einrichtet, wird enttäuscht sein. Es hat einen kleineren Teil einer echten Bibliothek beantwortet als die drei bezahlten Konten, mit denen es verglichen wurde, und es hat keinen einzigen Artikel geliefert, den ein anderes Konto nicht schon abgelehnt hatte. Ein Stack, der bereits ein Omicron-Konto hat, gewinnt nichts, wenn er dieses hier dazunimmt.
+Es ist kein Retention-Backbone, und wer es so einrichtet, wird enttäuscht sein. Es hat einen kleineren Teil einer echten Bibliothek beantwortet als die drei bezahlten Konten, mit denen es verglichen wurde, und es hat keinen einzigen Artikel geliefert, den ein anderes Konto bereits abgelehnt hatte. Ein Stack, der bereits ein Omicron-Konto hat, gewinnt nichts, wenn er dieses hier dazunimmt.
 
 Zwei ehrliche Einsatzzwecke bleiben. Ein Setup mit nur einem Provider bekommt eine kostenlose zweite Meinung, und jede zweite Meinung ist besser als keine. Und `backup: true` macht einen falschen Tipp billig, weil ein Backup-Konto erst gefragt wird, nachdem alle primären Konten gesagt haben, dass es den Artikel nicht gibt.

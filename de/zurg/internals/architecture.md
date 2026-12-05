@@ -216,13 +216,12 @@ Zwei Routing-Lektionen stehen in den Kommentaren, und man sollte sie sich besser
 
 ### Auflistungen {#listings}
 
-`internal/dav` erzeugt PROPFIND-XML und verarbeitet DELETE, MOVE (Umbenennungen, mit Prüfung über Verzeichnisse und Torrents hinweg) sowie die Infuse-Varianten.
+`internal/dav` erzeugt PROPFIND-XML und behandelt DELETE, MOVE (Umbenennungen, mit Prüfung von Verzeichnis- und Torrent-übergreifenden Verschiebungen) sowie die Infuse-Varianten.
+`pkg/dav` baut das XML selbst mit optimiertem Stringaufbau statt über XML-Marshalling, wandelt RFC 3339 in RFC 1123 um, wie es WebDAV-Clients verlangen, und maskiert Pfade sowohl für URLs als auch für XML.
 
-`pkg/dav` erstellt das XML selbst mit optimiertem String-Aufbau statt XML-Marshalling, wandelt RFC 3339 in RFC 1123 um, wie es WebDAV-Clients verlangen, und maskiert Pfade sowohl für URL als auch für XML.
+`internal/htmlindex` rendert denselben Baum als HTML für `/http/`.
 
-`internal/htmlindex` stellt denselben Baum als HTML für `/http/` dar.
-
-Beide wenden dieselben Sichtbarkeitsregeln an (nur die größte Datei, Größenschwellen, Status kaputt/gelöscht), und beide fassen mehrteilige RAR-Archive zusammen, sodass nur der erste Teil sichtbar ist.
+Beide wenden dieselben Sichtbarkeitsregeln an: nur die größte Datei, Größenschwellen, Status broken/deleted. Außerdem werden mehrteilige RAR-Archive in beiden zusammengefasst, sodass nur der erste Teil sichtbar ist.
 
 ### Der Byte-Pfad {#the-byte-path}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062248605" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769048985" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -632,10 +632,16 @@ zurg_path() {
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop infinidysk infinidysk-rclone-mount</code></pre>
 </doc-codeblock></div>
 <h2 id="afterwards">Después</h2>
-<p>Mantén <code translate="no" v-pre>{CONFIG_PATH}/blobs/</code> y tu conjunto de NZB recuperados hasta que hayas hecho streaming desde una muestra representativa.</p>
-<p>Ahora piensa en la adquisición. zurg tiene un <a href="../../guides/sonarr-radarr/">endpoint compatible con SABnzbd</a> opcional que Sonarr y Radarr pueden usar para descargar. Reemplaza a InfiniDysk como cliente de descarga. La descarga aterriza en <code translate="no" v-pre>__magic__/__all__</code> y la importación la mueve fuera con un rename. No se copia nada.</p>
-<p>zurg revisa cada descarga antes de marcarla como terminada. Le pregunta a los servidores de noticias por el inicio y el final de cada archivo. También descarga el primer artículo de cada archivo. Eso son hasta sesenta y cuatro más unos cuantos extra si la release tiene solo unos pocos archivos. Algunos servidores de noticias siguen diciendo que un artículo existe después de que su contenido fue retirado, y solo una descarga lo muestra. zurg reconstruye una release con artículos perdidos a partir de sus archivos PAR2 cuando puede. Si no puede reconstruirla, se reporta como <strong>Failed</strong>. Entonces el *arr la pone en la lista negra y busca otra. La revisión es una muestra y no todo el post. Un post que perdió un tramo que la muestra no alcanzó seguirá reportándose como Completed y fallará en la lectura que llegue al hueco.</p>
-<p>Mantén las carpetas raíz de los *arr dentro de <code translate="no" v-pre>__magic__</code>. Una carpeta raíz en cualquier otro lugar recibe una copia completa de cada importación. En Docker dale al *arr un solo volumen que contenga todo el montaje de zurg. Una carpeta de descarga y carpetas raíz en dos volúmenes también copian cada importación. Consulta <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">un solo volumen</a>.</p>
+<p>Mantén <code translate="no" v-pre>{CONFIG_PATH}/blobs/</code> y tu conjunto de NZB recuperados hasta que hayas transmitido
+desde una muestra representativa.</p>
+<p>Ahora piensa en la adquisición. zurg tiene un
+<a href="../../guides/sonarr-radarr/">endpoint compatible con SABnzbd</a> opcional que Sonarr y Radarr pueden usar para descargar.
+Reemplaza a InfiniDysk como su cliente de descargas. La descarga aterriza en
+<code translate="no" v-pre>__magic__/__all__</code> y la importación la mueve fuera renombrándola. No se copia nada.
+zurg revisa cada descarga antes de reportarla como terminada. Le pregunta a los servidores de noticias por el inicio y el final de cada archivo.
+También descarga el primer artículo de cada archivo. Eso son hasta sesenta y cuatro más unos cuantos extra si la publicación tiene solo unos pocos archivos. Algunos servidores de noticias siguen diciendo que un artículo existe después de que su contenido fue retirado, y solo una descarga lo demuestra. zurg reconstruye una publicación con artículos perdidos en sus archivos PAR2 cuando puede. Si no puede reconstruirla, se reporta como <strong>Failed</strong>. Entonces el *arr la pone en la lista de bloqueo y pide otra. La revisión es una muestra y no toda la publicación. Una publicación que perdió un tramo que la muestra no alcanzó seguirá reportándose como Completed y fallará en la lectura que llegue al hueco.
+Mantén las carpetas raíz de los *arrs dentro de <code translate="no" v-pre>__magic__</code>. Una carpeta raíz en cualquier otro lugar recibe una copia completa de cada importación. En Docker, dale al *arr un solo volumen que contenga todo el montaje de zurg. Una carpeta de descargas y carpetas raíz en dos volúmenes también copian cada importación. Consulta
+<a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">un solo volumen</a>.</p>
 
                 
                 <!-- Required only on API pages -->

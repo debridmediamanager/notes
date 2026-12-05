@@ -251,8 +251,6 @@ Files`, así Plex indexa localmente sin consultar un agente de metadatos en lín
 
 El paso 5 pide a zurg ejecutar los efectos secundarios mediante `POST /manage/{hash}/scan` en lugar de esperar a una pasada de actualización. El disparador de asignación de directorio se activa una vez, al descubrirse un torrent, lo que necesariamente ocurre antes de que exista la sección; esperar a la siguiente pasada completa cuesta decenas de minutos en una cuenta con unos pocos miles de torrents. El mapeo que se prueba no cambia: zurg sigue teniendo que resolver por sí mismo la ruta de su biblioteca hacia la sección correcta.
 
-(Una traducción anterior fue rechazada: los spans de código no coinciden. Mantén la estructura exactamente.)
-
 ### Regresión del benchmark de Usenet {#usenet-benchmark-regression}
 
 ```bash

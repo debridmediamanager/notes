@@ -115,19 +115,21 @@ auf einen davon wird deshalb abgelehnt, egal wie dieser Wert gesetzt ist. Innerh
 
 ## Warum ein Verschieben abgelehnt wird, ein Umbenennen aber nicht {#why-a-move-is-refused-when-a-rename-is-not}
 
+Jede dieser Anfragen wird abgelehnt:
+
 | Versuch | Status |
 |---|---|
 | Ein Release-Ordner in ein anderes Verzeichnis | `403` |
 | Eine Datei in ein anderes Release | `403` |
 | Eine Datei in einen Unterordner des eigenen Releases | `400` |
-| Ein Top-Level-Verzeichnis umbenannt oder verschoben | `405` |
+| Ein oberstes Verzeichnis umbenennen oder verschieben | `405` |
 | Alles aus `__magic__` heraus | `403` |
 | Ein Schreibzugriff auf `__magic__/__all__` oder auf einen Namen direkt darin | `403` |
 
-Die Regel dahinter ist jedes Mal dieselbe: **ein Umbenennen hat einen Ort, an dem es gespeichert werden kann, ein Verschieben nicht.**
+Die Regel dahinter ist jedes Mal dieselbe: **Für ein Umbenennen gibt es einen Ort, an dem es gespeichert werden kann, für ein Verschieben nicht.**
 
-Der Name eines Releases ist ein einzelner String am Release. Einen neuen zu schreiben ist also eine Feldzuweisung, die jede spätere Suche wieder liest. Ein Top-Level-Verzeichnis ist aber kein Ordner, sondern ein gespeicherter Filter, und seine Zugehörigkeit wird bei jedem Refresh aus der `directories:`-Konfiguration neu berechnet. Ein Release "in" `movies` zu verschieben würde nichts schreiben, weil nichts eine gespeicherte Antwort auf diese Frage liest. Der nächste Refresh würde die Zugehörigkeit aus den Filtern neu berechnen und es wieder rückgängig machen. Ablehnen ist hier die ehrliche Antwort. Dasselbe gilt für einen Unterordner innerhalb eines Releases, dessen Struktur aus der eigenen Dateiliste des Accounts stammt.
+Der Name eines Releases ist ein einzelner String am Release. Ein neuer Name ist also nur eine Feldzuweisung, die jede spätere Abfrage wieder ausliest. Ein oberstes Verzeichnis ist aber kein Ordner, sondern ein gespeicherter Filter. Seine Zugehörigkeit wird bei jedem Refresh aus der Konfiguration `directories:` neu berechnet. Ein Release "in" `movies` zu verschieben würde nichts schreiben, denn niemand liest eine gespeicherte Antwort auf diese Frage. Beim nächsten Refresh würde die Zugehörigkeit aus den Filtern neu berechnet und das Verschieben rückgängig gemacht. Ablehnen ist hier die ehrliche Antwort. Dasselbe gilt für einen Unterordner innerhalb eines Releases, dessen Struktur aus der eigenen Dateiliste des Accounts stammt.
 
-`__magic__` gibt es, weil gespeicherte Struktur wirklich nützlich ist, und es löst das Speicherproblem, statt so zu tun, als gäbe es keins: Ein Verschieben darin schreibt eine Zeile in eine kleine Tabelle, die über den Content-Hash geschlüsselt ist. Deshalb übersteht sie auch eine Reparatur, die das Release unter einer neuen ID wieder hinzufügt. Diese Tabelle ist absichtlich auf genau diesen einen Namespace beschränkt.
+`__magic__` gibt es, weil eine gespeicherte Struktur tatsächlich nützlich ist. Es löst das Speicherproblem, statt so zu tun, als gäbe es es nicht: Ein Verschieben innerhalb von `__magic__` schreibt eine Zeile in eine kleine Tabelle, die über den Content-Hash referenziert wird. Deshalb übersteht sie auch, wenn eine Reparatur das Release unter einer neuen ID wieder hinzufügt. Diese Tabelle ist absichtlich auf diesen einen Namespace beschränkt.
 
-Es gibt noch einen zweiten Grund, die Liste der Ablehnungen nicht leichtfertig zu erweitern. [rclone-move-refusal.md](../internals/rclone-move-refusal.md) dokumentiert, was ein abgelehnter `MOVE` bei einem Client anrichtet, der damit nicht rechnet: Unter rclone 1.72.0 zeigt der VFS-Eintrag weiter auf das versuchte Ziel, und ein Aufrufer, der auf Kopieren-dann-Löschen zurückfällt, liest EOF und meldet Erfolg. Dadurch entsteht eine Datei mit null Bytes, von der er glaubt, sie geschrieben zu haben. Jede Ablehnung oben ist eine, die etwas überstehen muss.
+Es gibt noch einen zweiten Grund, die Ablehnungen nicht leichtfertig auszuweiten. [rclone-move-refusal.md](../internals/rclone-move-refusal.md) beschreibt, was ein abgelehntes `MOVE` bei einem Client anrichtet, der damit nicht rechnet. Unter rclone 1.72.0 bleibt der VFS-Eintrag auf das versuchte Ziel gerichtet. Ein Caller, der auf Copy-then-Delete zurückfällt, liest EOF und meldet Erfolg. Er erzeugt dann eine Datei mit null Bytes, von der er glaubt, sie geschrieben zu haben. Jede Ablehnung oben ist eine, die irgendetwas überstehen muss.

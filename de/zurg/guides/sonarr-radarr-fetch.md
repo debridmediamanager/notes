@@ -186,15 +186,13 @@ Ein Film mit einem Datum in der Zukunft wartet, bis Radarr ihn als verfügbar me
 
 ### Serien {#series-1}
 
-Eine Staffel ist eine zusammenhängende Einheit. Wenn jede Folge einer Staffel fehlt und die Staffel schon komplett ausgestrahlt ist, probiert zurg zuerst ein Staffel-Pack aus. Ansonsten holt es die fehlenden Folgen einzeln.
+Eine Staffel ist ein zusammenhängendes Stück Arbeit. Wenn jede Episode einer Staffel fehlt und die Staffel schon komplett ausgestrahlt ist, probiert zurg zuerst ein Staffel-Pack. Ansonsten holt es die fehlenden Episoden einzeln. Eine Staffel, die schon ein paar Dateien hat, bekommt nie ein Pack. Sonst würde der Ordner die Episoden doppelt enthalten.
 
-Eine Staffel, die schon einige Dateien hat, bekommt nie ein Pack. Sonst würden diese Folgen ein zweites Mal im Ordner landen.
+Ein Release muss zur richtigen Serie und zur richtigen Staffel passen. Ein Pack muss die ganze Staffel umfassen. Ein Episoden-Release darf nur diese eine Episode enthalten. Das Größenlimit bezieht sich auf die Laufzeit der Episoden, die das Release enthält.
 
-Ein Release muss zu dieser Serie und dieser Staffel passen. Ein Pack muss die ganze Staffel enthalten. Ein Episoden-Release darf nur genau diese eine Folge enthalten. Das Größenlimit bezieht sich auf die Laufzeit der Folgen, die im Release enthalten sind.
+Wenn für eine Episode einer Staffel noch nichts passt, das zurg holen kann, die restlichen Episoden aber schon verfügbar sind, werden diese trotzdem sofort abgelegt und Sonarr wird direkt informiert. Die fehlende Episode sucht zurg später nach dem üblichen Wiederholungsplan erneut.
 
-Wenn für eine Folge einer Staffel noch nichts da ist, das zurg nehmen kann, werden die übrigen Folgen trotzdem eingeordnet, und Sonarr erfährt sofort davon. Die fehlende Folge wird später nach dem üblichen Wiederholungsplan erneut gesucht.
-
-Eine Episodendatei unterhalb des Cutoffs ist ein Upgrade, wenn das Profil Upgrades erlaubt. Unterhalb des Cutoffs heißt unterhalb der Cutoff-Qualität oder unterhalb des Cutoff-Custom-Format-Scores. zurg zählt beides so, wie es Sonarrs Upgrade-Regel tut. Sonarrs eigene Liste **Cutoff Unmet** zeigt nur das Erste an. Ein Upgrade ersetzt nur die eigene Folge, und der Rest des Staffelordners bleibt, wo er ist.
+Eine Episodendatei unterhalb des Cutoffs ist ein Upgrade, wenn das Profil Upgrades erlaubt. Unterhalb des Cutoffs heißt: unter der Cutoff-Qualität oder unter dem Cutoff-Score für Custom Formats. zurg zählt beides so, wie es Sonarrs Upgrade-Regel tut. Sonarrs eigene Liste **Cutoff Unmet** zeigt nur den ersten Fall. Ein Upgrade ersetzt nur seine eigene Episode, der Rest des Staffelordners bleibt unverändert.
 
 ## Wichtige Hinweise {#things-to-know}
 

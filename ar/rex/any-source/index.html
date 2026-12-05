@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1083,9 +1083,7 @@ docker compose logs -f rex</code></pre>
 <h2 id="keep-the-port-private">إبقاء المنفذ خاصًا</h2>
 <p>لا يطلب rex كلمة مرور على واجهة الـ feed API الخاصة به. وهو يرد على هذه الواجهة فقط من هذا الجهاز، ومن شبكتك المنزلية (10.x، و172.16-31.x، و192.168.x، و169.254.x، وعناوين IPv6 الخاصة)، ومن Tailscale (100.64-127.x). أما من عداهم فيرد كأن الواجهة غير موجودة. لذلك فإن إعادة توجيه منفذ rex من أجل <doc-anchor-trigger to="#rex-direct">rex-direct</doc-anchor-trigger>، أو السماح بالدخول عبر IPv6، لا يفتح الواجهة للخارج. أما الراوتر الذي يمنح الزوار من الخارج عنوانه هو، فيجعلهم يبدون وكأنهم من الشبكة المحلية، وهذا يفتح الـ feed على الإنترنت. لذلك يجب أن يرسل تطبيقك البيانات من إحدى هذه الشبكات. إذا كنت خلف راوتر منزلي، فإن أي جهاز له عنوان IPv6 ضمن نطاق شبكتك المنزلية يُعتبر مقبولاً أيضاً، لذا يعمل اسم المضيف الذي يُحلّ إلى عنوان IPv6 الخاص بـ rex داخل المنزل. أما على VPS، فحدّد rex باستخدام عنوان من شبكة خاصة. يبدو البروكسي الموجود على جهاز rex محلياً بالنسبة إلى rex، لذا احجب <code translate="no" v-pre>/rex/*</code> في أي بروكسي يواجه الإنترنت، كما يفعل مثال <doc-anchor-trigger to="#caddy">Caddy</doc-anchor-trigger>.</p>
 <h2 id="updating">التحديث</h2>
-<p>لا يُحدِّث rex نفسه أبداً. شغّل كتلة التنزيل في <doc-anchor-trigger to="#step-1-install-rex">الخطوة 1</doc-anchor-trigger> مرة أخرى، فهي تستبدل البرنامج و<code translate="no" v-pre>data/</code>، وتترك <code translate="no" v-pre>rex.db</code> ومفاتيحك و<code translate="no" v-pre>claim_state.json</code> و<code translate="no" v-pre>rex-direct.json</code> كما هي. ثم أعد تشغيل rex كما تُظهر الخطوة 1.</p>
-<p>على Windows، شغّل <code translate="no" v-pre>Stop-Process -Name rex</code> قبل كتلة التنزيل، لأن Windows لا يسمح باستبدال <code translate="no" v-pre>rex.exe</code> while قيد التشغيل، وشغّل <code translate="no" v-pre>Start-ScheduledTask rex</code> بعدها.</p>
-<p>إذا خرج rex بعد ذلك مع <code translate="no" v-pre>unrecognized arguments</code>، فاحذف الخيارات التي يذكرها من أمر تشغيل rex، لأن rex لم تعد تدعمها.</p>
+<p>rex لا يُحدّث نفسه أبدًا. أعد تشغيل كتلة التنزيل في <doc-anchor-trigger to="#step-1-install-rex">الخطوة 1</doc-anchor-trigger> (تستبدل البرنامج و<code translate="no" v-pre>data/</code>، وتترك <code translate="no" v-pre>rex.db</code> ومفاتيحك و<code translate="no" v-pre>claim_state.json</code> و<code translate="no" v-pre>rex-direct.json</code> كما هي)، ثم أعد تشغيل rex كما تُظهر الخطوة 1. على Windows، شغّل <code translate="no" v-pre>Stop-Process -Name rex</code> قبل كتلة التنزيل، لأن Windows لا يسمح باستبدال <code translate="no" v-pre>rex.exe</code> وهو قيد التشغيل، وشغّل <code translate="no" v-pre>Start-ScheduledTask rex</code> بعدها. إذا خرج rex بعد ذلك برسالة <code translate="no" v-pre>unrecognized arguments</code>، فاحذف الخيارات التي يذكرها من أمر تشغيل rex، لأن rex لم يعد يدعمها.</p>
 <h2 id="later-restore-move-remove">لاحقًا: الاستعادة والنقل والإزالة</h2>
 <h3 id="restore-a-backup">استعادة نسخة احتياطية</h3>
 <p>أوقف rex، واحذف <code translate="no" v-pre>rex.db</code> والملفين <code translate="no" v-pre>rex.db-wal</code> و<code translate="no" v-pre>rex.db-shm</code> اللذين بجانبه، ثم ضع ملفات النسخة الاحتياطية في مجلد rex وشغّل rex. ترك ملف <code translate="no" v-pre>rex.db-wal</code> القديم في مكانه يلغي الاستعادة.</p>

@@ -31,7 +31,6 @@ zurg mendukung dua cara verifikasi: HEAD (default, cepat) dan berbasis Range (GE
 RD mengembalikan ID link dalam dua panjang: 13 karakter (~70%) dan 16 karakter (~30%). 3 karakter ekstra itu menentukan SIAPA yang boleh melakukan unrestrict pada link tersebut:
 - Kalau dipotong jadi 13 karakter pertama, link /d/ bisa di-unrestrict dari akun premium MANA PUN, tidak hanya akun yang membuatnya. Library torrent pemanggil tidak berubah. Satu-satunya efek sampingnya adalah entri di riwayat downloads pemanggil.
 - Kalau dikirim dengan ID 16 karakter penuh, link yang sama hanya bisa di-unrestrict dari akun yang membuatnya. Akun lain akan mendapat "unavailable_file", bahkan saat torrent asalnya masih hidup, bahkan kalau pemanggil punya infohash yang sama di library-nya sendiri, dan terlepas dari parameter ip.
-
 Jadi selalu potong jadi 13 karakter sebelum melakukan unrestrict pada link yang tersimpan. Tes dengan ID yang tidak dipotong akan "membuktikan" secara keliru bahwa berbagi link itu mustahil.
 
 Link cache tetap bertahan saat akun pembuatnya menghapus torrent-nya, tetapi link itu mati karena umur. Dari sampel skala besar: link yang dibuat 1-2 bulan lalu masih bisa di-unrestrict lintas akun, sedangkan link yang lebih tua dari sekitar 3 bulan semuanya mengembalikan "hoster_unavailable". Terpisah dari itu, RD bisa mengeluarkan kontennya sendiri dari cache-nya (hash yang sebulan lalu terbukti cached bisa jadi downloading-from-0-seeders bulan berikutnya). Dalam kasus itu, link mengembalikan "unavailable_file" untuk semua orang, termasuk akun pembuatnya.

@@ -162,29 +162,11 @@ sudo systemctl stop nzbdav
 
 ## Danach {#afterwards}
 
-Behalte das Config-Verzeichnis von nzbdav, bis du von einer repräsentativen
+Behalte das Konfigurationsverzeichnis von nzbdav, bis du von einer repräsentativen
 Stichprobe gestreamt hast. Es ist die einzige andere Kopie deiner NZBs.
 
-Jetzt zur Beschaffung. zurg hat einen optionalen [SABnzbd-kompatiblen
-Endpunkt](../guides/sonarr-radarr.md), über den Sonarr und Radarr Grabs
-ausführen können. Er ersetzt nzbdav als Download-Client der beiden. Der Grab
-landet in `__magic__/__all__`, und der Import verschiebt ihn per Umbenennen
-heraus. Es wird nichts kopiert. zurg prüft jeden Grab, bevor er als fertig
-gemeldet wird. Dabei fragt er die News-Server nach Anfang und Ende jeder Datei.
-Außerdem lädt er den ersten Artikel jeder Datei herunter. Das sind bis zu
-vierundsechzig davon, plus ein paar mehr bei einem Release mit nur wenigen
-Dateien. Manche News-Server melden noch, dass ein Artikel existiert, obwohl
-sein Inhalt längst entfernt wurde. Das zeigt nur ein tatsächlicher Download.
-zurg baut ein Release mit fehlenden Artikeln wieder auf, wenn es das über die
-PAR2-Dateien schafft. Eins, das sich nicht wiederherstellen lässt, wird als
-**Failed** gemeldet. Dann setzt der \*arr es auf die Blockliste und holt sich
-einen anderen. Die Prüfung ist nur eine Stichprobe und nicht der ganze Post.
-Ein Post, dem ein Stück fehlt, das die Stichprobe nicht erreicht hat, wird
-trotzdem als Completed gemeldet und fällt beim Lesen auf die Lücke auf.
-
-Halte die Root-Ordner der \*arrs innerhalb von `__magic__`. Ein Root-Ordner
-irgendwo anders erzeugt bei jedem Import eine vollständige Kopie. Bei Docker
-gib dem \*arr ein einziges Volume, das den gesamten Mount von zurg enthält.
-Ein Download-Ordner und Root-Ordner auf zwei verschiedenen Volumes kopieren
-ebenfalls bei jedem Import. Siehe
-[ein Volume](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
+Jetzt zur Beschaffung. zurg hat einen optionalen [SABnzbd-kompatiblen Endpunkt](../guides/sonarr-radarr.md), über den Sonarr und Radarr Downloads anfordern können.
+Er ersetzt nzbdav als Download-Client der beiden. Der Download landet in `__magic__/__all__`, und der Import verschiebt ihn per Umbenennung heraus. Es wird nichts kopiert.
+zurg prüft jeden Download, bevor er als fertig gemeldet wird. Dazu fragt es die News-Server nach Anfang und Ende jeder Datei. Außerdem lädt es den ersten Artikel jeder Datei herunter. Das sind bis zu vierundsechzig davon, plus ein paar mehr bei einem Release mit nur wenigen Dateien. Manche News-Server behaupten noch, ein Artikel existiere, obwohl sein Inhalt entfernt wurde, und das zeigt sich erst bei einem Download. zurg baut ein Release, dem Artikel fehlen, nach Möglichkeit mit den PAR2-Dateien wieder auf. Eines, das sich nicht wiederherstellen lässt, wird als **Failed** gemeldet. Dann setzen die \*arrs es auf die Blockliste und holen ein anderes.
+Die Prüfung ist eine Stichprobe und nicht der ganze Post. Ein Post, dem ein Stück fehlt, das die Stichprobe nicht erreicht hat, wird trotzdem als Completed gemeldet und scheitert erst beim Lesen der Stelle, an der die Lücke ist.
+Lass die Root-Ordner der \*arrs innerhalb von `__magic__`. Ein Root-Ordner irgendwo anders bekommt bei jedem Import eine vollständige Kopie. Gib in Docker dem \*arr ein einziges Volume, das das gesamte Mount von zurg enthält. Ein Download-Ordner und Root-Ordner auf zwei Volumes kopieren ebenfalls bei jedem Import. Siehe [ein Volume für den Download-Ordner und die Root-Ordner](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).

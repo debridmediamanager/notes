@@ -27,7 +27,7 @@ Fang neben Plex an, auch wenn du es ersetzen willst: Zum Kopieren deines Sehverl
 
 Richte rex mit der Quelle ein, die es füllt, wie in [rex mit deiner eigenen App](any-source.md), [rex mit deinen Stremio-Addons](stremio.md) oder [rex mit zurg](with-zurg.md), bis du etwas anschauen kannst. Nutzt du zurg schon für Plex? Dann überspring die Installation und aktualisiere es, wie Schritt 1 von rex mit zurg zeigt: zurg versorgt rex ab dem Nightly **2026.10.27**.
 
-- **Läuft Plex auf demselben Rechner?** Setz rex auf Port `32500`, wie [Rex installieren](any-source.md#step-1-install-rex) es für diesen Fall beschreibt, und gib auch deiner Quelle diesen Port. Deine Apps zeigen dann zwei Server mit dem Namen des Rechners: rex ist der, der mit dir geteilt wird, daneben steht der Name des neuen Accounts. [Rex installieren](any-source.md#step-1-install-rex) erklärt, wie du ihn umbenennst.
+- **Läuft Plex auf demselben Rechner?** Setz rex auf Port `32500`, wie [rex installieren](any-source.md#step-1-install-rex) es für diesen Fall beschreibt, und gib auch deiner Quelle diesen Port. Deine Apps zeigen dann zwei Server mit dem Namen des Rechners: rex ist der, der mit dir geteilt wird, daneben steht der Name des neuen Accounts. [rex installieren](any-source.md#step-1-install-rex) erklärt, wie du ihn umbenennst.
 - **Registriere rex mit einem neuen Plex-Account,** nicht mit dem, auf dem dein Plex-Server läuft, wie [Zu einem Plex-Account hinzufügen](any-source.md#step-3-add-it-to-a-plex-account) erklärt.
 - **Unterwegs mit rex-direct?** Der Port 32400 deines Routers zeigt bereits auf Plex. Leite zusätzlich Port `32500` an den rex-Rechner weiter oder, [über IPv6](any-source.md#rex-direct-over-ipv6), lass `32500` zu ihm durch.
 
@@ -56,7 +56,7 @@ Nur zum Ersetzen von Plex. Überspringen, um beides zu behalten.
 
 rex antwortet dann auf Port 32400, und Plex-Apps zu Hause finden es selbstständig in deinem Netzwerk.
 
-**Zurg im Einsatz? Räum seine Plex-Einstellungen auf.** zurgs Konfiguration zeigt womöglich noch auf den Plex, den du beendet hast:
+**zurg im Einsatz? Räum seine Plex-Einstellungen auf.** zurgs Konfiguration zeigt womöglich noch auf den Plex, den du beendet hast:
 
 | In zurgs `config.yml` | Was zu tun ist |
 |---|---|

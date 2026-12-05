@@ -206,8 +206,6 @@ ein zurg-Bug. Daher prüft der Test zuerst die Region und überspringt sie – s
 fehlzuschlagen –, wenn Real-Debrid dafür keinen Link erstellt oder der Host, den es zurückgibt,
 keine Daten ausliefert.
 
-(Eine frühere Übersetzung wurde abgelehnt: Die Code-Spans stimmten nicht überein. Behalte die Struktur genau bei.)
-
 ### Network-Test-Cache-Integrationstest {#network-test-cache-integration-test}
 
 ```bash
@@ -276,49 +274,47 @@ Die getestete Zuordnung bleibt unverändert – zurg muss seinen Bibliothekspfad
 make nzb-bench-test
 ```
 
-Nichts anderes in der Suite liest ein Byte über NNTP. Eine Änderung am Artikel-Fetcher, am yEnc-Decoder, an der PAR2-Reparatur oder am Archiv-Reader könnte den Durchsatz halbieren, den Speicherbedarf verdoppeln oder Stille ausliefern, wo ein Artikel fehlt, und jeder andere Test würde trotzdem bestehen. Dieser liest vier vorbereitete Releases über ein temporäres zurg und prüft sowohl die Zahlen als auch die Bytes.
+Kein anderer Test in der Suite liest ein einziges Byte über NNTP. Eine Änderung am Artikel-Fetcher, am yEnc-Decoder, an der PAR2-Reparatur oder am Archivleser könnte den Durchsatz halbieren, den Speicherbedarf verdoppeln oder anfangen, Stille auszuliefern, wo ein Artikel fehlt, und alle anderen Tests würden trotzdem bestehen. Dieser liest vier vorbereitete Releases durch eine temporäre zurg und prüft sowohl die Zahlen als auch die Bytes.
 
-**Warum ein A/B-Vergleich und keine gespeicherte Zahl.** Der Durchsatz auf einem Live-News-Server schwankt im Lauf eines Abends um 10–20 %. Sechs Lesevorgänge desselben Releases lagen in einer Sitzung zwischen 34 und 50 MB/s. Ein enges Toleranzband gegenüber einem Wert von letzter Woche würde also am Wetter scheitern, nicht am Code. Der Test misst deshalb zwei Binaries im selben Zeitfenster auf demselben Host. Die Reihenfolge wechselt von Durchlauf zu Durchlauf, damit das Aufwärmen auf Seite des Providers beiden zugutekommt. Verglichen werden die Mediane.
+**Warum ein A/B-Vergleich und keine gespeicherte Zahl.** Der Durchsatz auf einem Live-Newsserver schwankt im Laufe eines Abends um 10–20% – sechs Lesevorgänge desselben Releases lagen in einer Sitzung zwischen 34 und 50 MB/s. Ein enges Toleranzband gegenüber einem Wert von letzter Woche würde also wegen des Wetters scheitern und nicht wegen des Codes. Der Test misst deshalb zwei Binaries im selben Zeitfenster auf demselben Host, wechselt die Reihenfolge von Durchlauf zu Durchlauf, damit das Aufwärmen auf Providerseite beiden zugutekommt, und vergleicht ihre Mediane.
 
-A ist die Baseline: standardmäßig der neueste `*-nightly`-Tag, der von `HEAD` aus erreichbar ist. Er wird mit `git archive` extrahiert und einmal gebaut, danach unter dem Work-Dir zwischengespeichert, damit spätere Läufe ihn wiederverwenden. B ist der Kandidat, also das `zurg`, das dieses Repo gerade gebaut hat. **Eine Metrik schlägt fehl, wenn B um mehr als 5 % schlechter ist als A** (`BENCH_TOLERANCE`). Besser wird als Verbesserung gemeldet. Fehlt eine Metrik auf einer Seite, ist sie `n/a` und keine Regression.
+A ist die Baseline: standardmäßig der neueste `*-nightly`-Tag, der von `HEAD` aus erreichbar ist. Er wird mit `git archive` extrahiert, einmal gebaut und dann im Work-Verzeichnis gecacht, damit spätere Läufe ihn wiederverwenden. B ist der Kandidat, also die `zurg`, die dieses Repo gerade gebaut hat. **Eine Metrik schlägt fehl, wenn B um mehr als 5% schlechter ist als A** (`BENCH_TOLERANCE`). Besser wird als Verbesserung gemeldet. Eine Metrik, die auf einer Seite fehlt, ist `n/a` und keine Regression. Pro Durchlauf misst der Test ein Cold Open, die Zeit bis zum ersten Byte, einen 64-MiB-Lesevorgang und dasselbe 64-MiB-Relesen im warmen Zustand, einen Scrub mit acht Punkten, einen 256-MiB-Lesevorgang mit CPU-Sekunden pro Gigabyte und daneben die Spitzen-RSS (nur Linux – beides stammt aus `/proc`) sowie das Auslesen der Containerdauer durch `ffprobe`.
 
-Pro Durchlauf misst der Test einen Kaltstart, die Zeit bis zum ersten Byte, einen Lesevorgang von 64 MiB und dasselbe 64 MiB noch einmal warm gelesen, einen Scrub über acht Punkte und einen Lesevorgang von 256 MiB. Dazu kommen CPU-Sekunden pro Gigabyte und Peak-RSS (nur Linux, beides aus `/proc`) sowie die Containerdauer, die `ffprobe` liefert.
+Die Korrektheit wird nur am Kandidaten geprüft und niemals über die Uhr. Jeder Lesevorgang erfasst eine md5, die mit einer hinterlegten Konstante übereinstimmen und zwischen den beiden Binaries gleich sein muss. Das beschädigte Release muss die Originalbytes oder Stille liefern und nichts anderes. Danach muss die Reparatur das Original erreichen und auch nach einem Neustart noch korrekt sein.
 
-Korrektheit wird nur am Kandidaten geprüft, nie über die Uhr. Jeder Lesevorgang protokolliert einen md5-Wert, der einer hinterlegten Konstante entsprechen und zwischen beiden Binaries übereinstimmen muss. Das beschädigte Release darf nur die Originalbytes oder Stille ausliefern, sonst nichts. Danach muss die Reparatur das Original erreichen und auch nach einem Neustart noch korrekt sein.
+Das Korpus liegt im Repo unter `integration/nzbbench/corpus/`, sechs NZBs für sechs Fragen:
 
-Der Korpus liegt eingecheckt unter `integration/nzbbench/corpus/`: sechs NZBs für sechs Fragen.
+| NZB | Was es ist | Wofür es ist |
+|-----|------------|--------------|
+| `ToyStory5.nzb` | ein 6.61 GB WEB-DL, 1,576 × 4-MiB-Artikel | jede Durchsatz- und Latenzzahl sowie die ffprobe-Prüfung |
+| `ToyStory5Damaged.nzb` | dasselbe Release, bei dem die Message-ID von Artikel 21 beschädigt ist, sodass jeder Server mit `430` antwortet | das Loch muss als Originalbytes oder als Stille gelesen werden – alles andere ist ein Korrektheitsfehler. Danach muss PAR2 es reparieren, und die Reparatur muss einen Neustart überstehen |
+| `Obfuscated.nzb` | derselbe Film, als sieben Dateien unter `<hex> [n/7] yEnc` gepostet; sein echter Name ist nur aus dem PAR2-Index rekonstruierbar | die Namenserkennung: Er muss unter dem echten `.mkv`-Namen in der richtigen Größe gelistet werden, ohne sichtbare `.par2`-Dateien |
+| `FatherBrown.nzb` | ein RAR mit 11 Volumes, das eine Episode, ein `Sample/`-Verzeichnis und eine nfo enthält | der Archivleser: die Ordnerstruktur muss erhalten bleiben. Lesevorgänge innerhalb des Archivs haben eine eigene Durchsatzzahl (`rar_read_MBps`, ein Lesevorgang pro Durchlauf) |
+| `WrongTurn3.nzb.gz` | ein 58 GB großes, unkomprimiertes 7z in 54 Volumes zu je 1 GiB (das letzte kleiner) plus sieben PAR2-Dateien, ein vollständiger UHD-BluRay-Baum; gzipped, weil die NZB unkomprimiert 7 MB groß ist | der Reader für geteiltes 7z: Die Volumes müssen zusammengefügt und der Header am Ende des letzten gelesen werden, bevor irgendetwas aufgelistet wird. Genau diese Auflistung wird gemessen (`sevenzip_list_s`, einmal pro Durchlauf aus einem geleerten Layout). Der 57.6-GB-Hauptstream muss danach bei 8 GiB 16 MiB mit der hinterlegten md5 liefern. Das ist eine Korrektheitsprüfung und keine Zeitmessung. Keine Durchsatzzahl – bei diesem Release fehlen bei diesem Provider in jedem Volume etwa ein Fünftel der Artikel, daher würde ein gemessener Lesevorgang vor allem das Finden der Lücken messen |
+| `NestedRar.nzb` | ein XviD-Repost mit zwei CDs: ein äußeres RAR5-Volume-Set, dessen Mitglieder die Volumes von zwei weiteren RAR-Sets sind, in `CD1/` und `CD2/`, plus ein Clip in `Sample/` und eine nfo | der Reader für verschachtelte Archive: Beide inneren Sets müssen geöffnet werden. Der flache Test lehnt zwei vergleichbare Sets ab, und die Verzeichnisse des Posters sind es, die sie gruppieren. Beide Filme werden in ihrer echten Größe gelistet, mit einer eigenen Durchsatzzahl (`nested_read_MBps`, ein Lesevorgang pro Durchlauf) |
 
-| NZB | Was es ist | Wofür es da ist |
-|-----|------------|-----------------|
-| `ToyStory5.nzb` | ein 6,61 GB WEB-DL mit 1.576 × 4 MiB Artikeln | alle Durchsatz- und Latenzwerte sowie die ffprobe-Prüfung |
-| `ToyStory5Damaged.nzb` | dasselbe Release, bei dem die Message-ID von Artikel 21 verfälscht ist, sodass jeder Server mit `430` antwortet | das Loch muss die Originalbytes oder Stille liefern, alles andere ist ein Korrektheitsfehler. Danach muss PAR2 es reparieren, und die Reparatur muss einen Neustart überstehen |
-| `Obfuscated.nzb` | derselbe Film, verteilt auf sieben Dateien unter `<hex> [n/7] yEnc`, dessen echter Name nur aus dem PAR2-Index hervorgeht | die Benennungsprüfung: Er muss unter dem echten `.mkv`-Namen in der richtigen Größe erscheinen, und keine `.par2`-Datei darf sichtbar sein |
-| `FatherBrown.nzb` | ein 11-teiliges RAR mit einer Episode, einem Verzeichnis `Sample/` und einer nfo | der Archiv-Reader: Die Ordnerstruktur muss erhalten bleiben, und Lesevorgänge innerhalb des Archivs bekommen eine eigene Durchsatzzahl (`rar_read_MBps`, ein Lesevorgang pro Durchlauf) |
-| `WrongTurn3.nzb.gz` | ein 58 GB großes gespeichertes 7z in 54 Volumes zu je 1 GiB (das letzte kürzer) plus sieben PAR2-Dateien, ein vollständiger UHD-BluRay-Baum. Gzip-komprimiert, weil die NZB unkomprimiert 7 MB groß ist | der Split-7z-Reader: Die Volumes müssen zusammengefügt und der Header am Ende des letzten Volumes gelesen werden, bevor irgendetwas aufgelistet wird. Gemessen wird diese Auflistung (`sevenzip_list_s`, eine pro Durchlauf aus einem geleerten Layout). Der 57,6 GB große Feature-Stream muss danach bei 8 GiB 16 MiB mit dem hinterlegten md5 liefern. Das ist eine Korrektheitsprüfung, keine Zeitmessung. Es gibt keine Durchsatzzahl: Bei diesem Provider fehlt in jedem Volume dieses Releases etwa ein Fünftel der Artikel, und ein zeitgemessenes Lesen würde nur das Suchen nach Löchern messen |
-| `NestedRar.nzb` | ein Repost mit zwei CDs in XviD: ein äußerer RAR5-Volume-Satz, dessen Member die Volumes von zwei weiteren RAR-Sätzen in `CD1/` und `CD2/` sind, dazu ein Clip in `Sample/` und eine nfo | der Reader für verschachtelte Archive: Beide inneren Sätze müssen geöffnet werden. Der flache Test verweigert zwei vergleichbare Sätze, und die Verzeichnisse des Posters sind das, was sie gruppiert. Beide Filme müssen mit ihrer echten Größe aufgelistet werden und haben eine eigene Durchsatzzahl (`nested_read_MBps`, ein Lesevorgang pro Durchlauf) |
+**Ein Account, eine Instanz.** Eine zweite zurg auf einem Newsaccount konkurriert mit der ersten um deren Verbindungskontingent, und der Server lehnt die *ältere* ab. Auf `fun` belegt die produktive `zurg-usenet` jede Verbindung, die der Plan des Accounts erlaubt. Deshalb läuft der Benchmark mit 10 (`BENCH_NNTP_CONNECTIONS`), und eine Ablehnung mit `Too many connections` wird als **Skip, kein Fehler** gemeldet. Dasselbe gilt für einen nicht erreichbaren Server oder ein abgelehntes `AUTHINFO`: Die Umgebung konnte die Frage nicht beantworten, also sagt der Test das, statt dem Build die Schuld zu geben.
 
-**Ein Account, eine Instanz.** Eine zweite zurg-Instanz auf demselben News-Account konkurriert mit der ersten um deren Verbindungskontingent, und der Server weist die *ältere* ab. Auf `fun` belegt die produktive `zurg-usenet` alle Verbindungen, die der Plan des Accounts erlaubt. Deshalb läuft der Benchmark mit 10 Verbindungen (`BENCH_NNTP_CONNECTIONS`). Eine Ablehnung mit `Too many connections` wird als **Skip, nicht als Fehler** gemeldet. Dasselbe gilt für einen nicht erreichbaren Server oder ein abgelehntes `AUTHINFO`. Die Umgebung konnte die Frage nicht beantworten, deshalb sagt der Test das, statt dem Build die Schuld zu geben.
-
-Mit den vier Standard-Durchläufen dauert das etwa 15–20 Minuten, dazu kommen einmalig ein paar Minuten, wenn die Baseline zum ersten Mal gebaut werden muss.
+Ungefähr 15–20 Minuten bei den Standard-vier-Durchläufen, plus einmalig ein paar Minuten beim ersten Mal, wenn die Baseline gebaut werden muss.
 
 | Variable | Standard | Beschreibung |
 |----------|----------|--------------|
-| `PORT` | `12358` | Port für die zurg-Instanzen des Benchmarks (jeweils eine zur Zeit) |
-| `WORK_DIR` | `$TMPDIR/zurg-nzb-bench` | Enthält die generierte Konfiguration, die Run-Verzeichnisse und Logs beider Binaries, `report.json` und das zwischengespeicherte Baseline-Binary. Bleibt zwischen Läufen erhalten. Das gespeicherte `data/` sorgt dafür, dass spätere Durchläufe einen Neustart messen und kein Neulernen von Null |
-| `BENCH_ENV_FILE` | `~/.config/zurg/bench-account.env` | Account-Datei, wird eingelesen, wenn sie existiert. Enthält `KEY=value`-Zeilen für die `BENCH_NNTP_*`-Variablen. **Der unterstützte Weg, dem Benchmark einen eigenen Account zu geben.** So bleiben Zugangsdaten aus dem Repo und aus der Shell-History heraus |
-| `CONFIG_PATH` | `config.yml` | Konfiguration, aus der der News-Account übernommen wird, wenn weder Umgebung noch Account-Datei einen angeben: der `nntp:`-Block des ersten Providers mit `type: nzb`. Die Übernahme wird verweigert, wenn dieser Account hier bereits offene Verbindungen hat (siehe unten) |
-| `BENCH_NNTP_HOST` / `_PORT` / `_TLS` / `_USER` / `_PASS` | *(aus `BENCH_ENV_FILE`, dann `CONFIG_PATH`)* | Der News-Account. Ein exportierter Wert schlägt die Account-Datei. Wird nichts gefunden, gibt es einen Skip |
-| `BENCH_NNTP_CONNECTIONS` | `10` | Verbindungen, die der Benchmark öffnet. Das ist eine Obergrenze: Ein Account, der für weniger konfiguriert ist, behält seine eigene Zahl |
-| `BENCH_ALLOW_SHARED_ACCOUNT` | *(nicht gesetzt)* | Auf `1` setzen, um einen übernommenen Account zu benchmarken, der bereits offene Verbindungen hat. Nur, wenn du sicher bist, dass der Account genug Luft hat |
-| `BASELINE_REF` | neuester `*-nightly` von `HEAD` aus erreichbar | Womit verglichen wird. Wird nach einem Best-Effort-`git fetch --tags` aufgelöst |
-| `BASELINE_BIN` | *(aus `BASELINE_REF` gebaut)* | Eine vorgebaute Baseline, die unverändert verwendet wird. Der Weg, gegen etwas zu vergleichen, das hier nicht mehr baut |
-| `BENCH_REPS` | `4` | Durchläufe pro Binary. Die Mediane werden über diese gebildet |
+| `PORT` | `12358` | Port für die zurg-Instanzen des Benchmarks (jeweils eine nach der anderen) |
+| `WORK_DIR` | `$TMPDIR/zurg-nzb-bench` | Enthält die generierte Config, die Run-Verzeichnisse und Logs beider Binaries, `report.json` und das gecachte Baseline-Binary. Bleibt zwischen den Läufen erhalten. Das gespeicherte `data/` sorgt dafür, dass spätere Durchläufe einen Neustart messen statt ein Kaltlernen |
+| `BENCH_ENV_FILE` | `~/.config/zurg/bench-account.env` | Account-Datei, wird eingelesen, wenn sie existiert. `KEY=value`-Zeilen für die `BENCH_NNTP_*`-Variablen. **Der unterstützte Weg, dem Benchmark einen eigenen Account zu geben**, und das, was Zugangsdaten aus dem Repo und aus der Shell-History heraushält |
+| `CONFIG_PATH` | `config.yml` | Config, aus der der Newsaccount ausgeliehen wird, wenn weder die Umgebung noch die Account-Datei einen nennt: der `nntp:`-Block des ersten `type: nzb`-Providers. Ausleihen wird verweigert, wenn dieser Account hier bereits offene Verbindungen hat – siehe unten |
+| `BENCH_NNTP_HOST` / `_PORT` / `_TLS` / `_USER` / `_PASS` | *(aus `BENCH_ENV_FILE`, dann `CONFIG_PATH`)* | Der Newsaccount. Ein exportierter Wert schlägt die Account-Datei. Wird nirgends etwas gefunden, dann Skip |
+| `BENCH_NNTP_CONNECTIONS` | `10` | Verbindungen, die der Benchmark öffnet. Eine Obergrenze: Ein Account, der für weniger konfiguriert ist, behält seine eigene Zahl |
+| `BENCH_ALLOW_SHARED_ACCOUNT` | *(nicht gesetzt)* | Auf `1` setzen, um auf einem ausgeliehenen Account zu messen, der bereits offene Verbindungen hat. Nur wenn du sicher bist, dass der Account Platz hat |
+| `BASELINE_REF` | neuester `*-nightly` von `HEAD` aus erreichbar | Womit verglichen wird. Wird nach einem `git fetch --tags` nach bestem Bemühen aufgelöst |
+| `BASELINE_BIN` | *(gebaut aus `BASELINE_REF`)* | Eine vorgebaute Baseline, wird unverändert verwendet. Der Weg, gegen etwas zu vergleichen, das hier nicht mehr baut |
+| `BENCH_REPS` | `4` | Durchläufe pro Binary. Die Mediane werden darüber gebildet |
 | `BENCH_TOLERANCE` | `0.05` | Wie viel schlechter B sein darf, bevor es eine Regression ist |
-| `BENCH_SKIP` | *(keine)* | Kommagetrennte Liste der Phasen, die ausgelassen werden: `repair`, `obfuscated`, `rar`, `ffprobe`. `ffprobe` wird automatisch hinzugefügt, wenn es weder im `PATH` noch in `bin/` liegt |
-| `REPORT_JSON` | `$WORK_DIR/report.json` | Wo der Bericht abgelegt wird |
-| `STREAM_LOGS` | `true` | Verfolgt die `zurg.log` des Kandidaten auf stderr. Der Fortschritt des Tools selbst wird in beiden Fällen ausgegeben |
+| `BENCH_SKIP` | *(keine)* | Komma-Liste der Phasen, die ausgelassen werden: `repair`, `obfuscated`, `rar`, `ffprobe`. `ffprobe` wird automatisch hinzugefügt, wenn es weder im `PATH` noch in `bin/` vorhanden ist |
+| `REPORT_JSON` | `$WORK_DIR/report.json` | Wo der Bericht landet |
+| `STREAM_LOGS` | `true` | Folgt der `zurg.log` des Kandidaten auf stderr. Der Fortschritt des Tools selbst wird so oder so ausgegeben |
 
-`report.json` enthält jede Zeile pro Durchlauf für beide Binaries, die Mediane, die Urteile pro Metrik, die `version`-Ausgabe beider Binaries sowie Host und OS. So lässt sich jede Zahl darin gegen den Code lesen, der sie erzeugt hat. Um Zahlen aufzuzeichnen, ohne etwas zu vergleichen, ruft man das Tool direkt mit einem einzigen `--bin` auf. Es misst, schreibt das JSON und endet mit Exit-Code 0:
+`report.json` enthält jede Zeile pro Durchlauf für beide Binaries, die Mediane, die Urteile pro Metrik, die `version`-Ausgabe beider Binaries sowie Host und OS. So lässt sich eine Zahl darin gegen den Code lesen, der sie erzeugt hat. Um eine Reihe von Zahlen festzuhalten, ohne etwas zu vergleichen, ruf das Tool direkt mit einem einzigen `--bin` auf. Es misst, schreibt das JSON und beendet sich mit 0:
 
 ```bash
 cd integration/nzbbench && go build -o /tmp/nzbbench . && cd -
@@ -351,9 +347,9 @@ Die Config muss deine eigene sein: Die, die der Wrapper erzeugt, enthält das Pa
 
 ### Dem Benchmark ein eigenes News-Konto geben {#give-the-benchmark-its-own-news-account}
 
-Ein Verbindungskontingent gehört zum **Konto**, nicht zu einem Prozess. Richtest du den Benchmark auf das Konto, auf dem bereits eine Produktiv-Instanz läuft, überschreiten beide zusammen das Limit. Dann lehnt der Server den *älteren* Verbindungsinhaber ab: die Produktiv-Instanz, die nichts vom Benchmark weiß, der das verursacht hat.
+Ein Verbindungskontingent gehört zum **Konto**, nicht zu einem Prozess. Richtest du den Benchmark auf ein Konto, auf dem bereits eine produktive Instanz läuft, teilen sich beide den Plan. Dann verweigert der Server die *ältere* Verbindung, also die der produktiven Instanz, die nichts vom Benchmark weiß, der das Problem verursacht hat.
 
-Deshalb greift der Benchmark nur als Ausweichlösung auf `CONFIG_PATH` zurück und **weigert sich, ein Konto zu übernehmen, auf dem auf diesem Host bereits Verbindungen offen sind**. Gib ihm ein eigenes Konto in `~/.config/zurg/bench-account.env`:
+Deshalb leiht sich der Benchmark von `CONFIG_PATH` nur als Ausweichlösung etwas aus, und **er übernimmt kein Konto, auf dem auf diesem Host bereits Verbindungen offen sind**. Gib ihm ein eigenes Konto in `~/.config/zurg/bench-account.env`:
 
 ```
 BENCH_NNTP_HOST=news.example.net
@@ -364,9 +360,7 @@ BENCH_NNTP_PASS=...
 BENCH_NNTP_CONNECTIONS=25
 ```
 
-Wähle ein Konto mit Reserve, von der nichts abhängt. Am besten ein Server, dessen gemessene Obergrenze weit über dem liegt, was irgendeine Instanz konfiguriert hat, damit ein Benchmark keinen Leser aushungern kann.
-
-Was du in der Kommandozeile exportierst, hat weiterhin Vorrang vor der Datei. Mit `BENCH_ALLOW_SHARED_ACCOUNT=1` umgehst du die Weigerung, wenn du dich vergewissert hast, dass der Spielraum tatsächlich vorhanden ist.
+Wähle ein Konto mit Reserve, die von nichts anderem genutzt wird. Gemeint ist ein Server, dessen gemessene Obergrenze weit über dem liegt, was irgendeine Instanz konfiguriert hat, damit der Benchmark keinen Leser aushungern kann. Was du auf der Kommandozeile exportierst, hat weiterhin Vorrang vor der Datei. `BENCH_ALLOW_SHARED_ACCOUNT=1` hebt die Verweigerung auf, wenn du bestätigt hast, dass genug Platz vorhanden ist.
 
 ### Nicht in der Suite {#not-in-the-suite}
 

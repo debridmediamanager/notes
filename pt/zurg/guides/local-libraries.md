@@ -141,8 +141,8 @@ Lançamentos de arquivos compactados locais listam seus volumes de origem sem ex
 
 ## Migrar um dump antigo {#migrate-an-old-dump}
 
-Exporte `dump/` com o comando acima, coloque os resultados no diretório `torrents/<name>/` da conta de destino e ative `library.source: local`.
+Exporte `dump/` com o comando acima, coloque os resultados no diretório `torrents/<name>/` da conta receptora e ative `library.source: local`. Desative `load_dumped_torrents` após a migração. O antigo leitor `__dump__`, de adesão opcional, continua disponível por compatibilidade; as novas bibliotecas locais não o usam. Caches de execução sem um tipo de conta precisam ser reexportados de uma instância que conheça o provedor deles antes de poderem ser compartilhados.
 
-Desative `load_dumped_torrents` depois da migração. O leitor antigo `__dump__`, de adesão opcional, continua disponível por compatibilidade; bibliotecas locais novas não o usam. Caches de runtime sem um tipo de conta precisam ser exportados novamente de uma instância que conheça o provedor deles antes de poderem ser compartilhados.
-
-Backups gerados por esta build usam o formato 2 para incluir as novas raízes duradouras. O comando de restauração ainda lê backups no formato 1. Builds mais antigas recusam o formato 2 em vez de descartar silenciosamente uma biblioteca local.
+Backups criados por esta build usam o formato 2 para incluir os novos roots duráveis.
+O comando de restore ainda lê backups no formato 1. Builds mais antigas recusam o formato 2
+em vez de descartar silenciosamente uma biblioteca local.

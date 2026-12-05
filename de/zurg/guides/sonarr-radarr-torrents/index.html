@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1053,6 +1053,7 @@ size=1446325722</code></pre>
 </figure>
 <p>Das Release landet auf dem Konto genau so wie ein Grab eines *arr. Derselbe Hinzufügeweg, dieselben Kategorien, derselbe <code translate="no" v-pre>__magic__</code>-Ordner. Dieses hier war gecacht und stand innerhalb einer Sekunde auf <code translate="no" v-pre>finished</code>. Aber es wird nichts importiert. Es liegt im Konto und wird vom Mount ausgeliefert, und genau darum geht es: Der Push von Prowlarr bedeutet <em>leg das jetzt auf mein Debrid-Konto</em>, nicht die automatisierte Pipeline aus Grab, Import und Aufräumen. Dafür lässt du Sonarr und Radarr auf den Endpunkt zeigen und Prowlarr die Indexer verwalten.</p>
 <h2 id="11-adding-a-release-by-hand">11. Einen Release von Hand hinzufügen</h2>
+<p>Das Dashboard von zurg hat keinen Hinzufügen-Button. Du kannst zurg trotzdem selbst ein Release übergeben und es an die richtige Sonarr- oder Radarr-Instanz schicken. Füg es über diesen Endpoint mit der Kategorie dieser App hinzu. Jede App schaut nur in ihre eigene Kategorie. Bei vier Apps mit je vier Kategorien sieht jede App nur die eigenen Hinzufügungen.</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-und-macos-4">
 <template #title>Linux und macOS</template>
@@ -1075,21 +1076,21 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 </doc-tab>
 </doc-tabs>
 <p>Eine <code translate="no" v-pre>.torrent</code>-Datei funktioniert auch. Schick sie als
-<code translate="no" v-pre>-F 'torrents=@Movie.Title.2012.1080p.WEB.torrent'</code> statt <code translate="no" v-pre>urls</code>.</p>
-<p>Vier Dinge entscheiden, ob die App es importiert.</p>
+<code translate="no" v-pre>-F 'torrents=@Movie.Title.2012.1080p.WEB.torrent'</code> anstelle von <code translate="no" v-pre>urls</code>.</p>
+<p>Vier Dinge entscheiden, ob die App sie importiert.</p>
 <ol>
-<li><strong>Der Film oder die Serie muss schon in dieser App sein.</strong> Sie importiert nur, was sie einem Eintrag zuordnen kann, den sie selbst verwaltet.</li>
-<li><strong>Der Name muss sagen, worum es sich handelt.</strong> Der Name eines Magnets ist sein <code translate="no" v-pre>dn</code>. Der Name einer <code translate="no" v-pre>.torrent</code>-Datei ist ihr Dateiname. zurg ignoriert das Feld <code translate="no" v-pre>rename</code> von qBittorrent. Radarr konnte <code translate="no" v-pre>Sintel</code> nicht parsen und hat es als <em>Unable to parse download</em> zurückgehalten. <code translate="no" v-pre>Sintel.2010.1080p.WEB-DL</code> wurde importiert. Gib dem Namen also ein Jahr.</li>
-<li><strong>Bring den Namen in Ordnung, bevor die App ihn zum ersten Mal sieht.</strong> Sobald Radarr einen Download als nicht parsbar eingestuft hat, behält es dieses Urteil bis zu einem Neustart von Radarr. Ein erneutes Hinzufügen mit besserem Namen hat daran nichts geändert. Nach einem Neustart wurde es importiert.</li>
-<li><strong>Die Kategorie ist nur ein Etikett.</strong> Eine Kategorie, die nicht in <code translate="no" v-pre>qbittorrent.categories</code> steht, wird trotzdem akzeptiert. Sie taucht nur nicht in der Kategorieliste auf. Du kannst ein Release später an eine andere App weitergeben. Die App, der die neue Kategorie gehört, importiert es bei ihrer nächsten Prüfung.</li>
+<li><strong>Der Film oder die Serie muss schon in dieser App sein.</strong> Sie importiert nur, was sie einem Eintrag zuordnen kann, den sie verwaltet.</li>
+<li><strong>Der Name muss sagen, was es ist.</strong> Bei einem Magnet ist der Name das <code translate="no" v-pre>dn</code>. Bei einer <code translate="no" v-pre>.torrent</code>-Datei ist es der Dateiname. zurg ignoriert das Feld <code translate="no" v-pre>rename</code> von qBittorrent. Radarr konnte <code translate="no" v-pre>Sintel</code> nicht auswerten und hielt es als <em>Unable to parse download</em> zurück. <code translate="no" v-pre>Sintel.2010.1080p.WEB-DL</code> wurde importiert. Gib dem Namen ein Jahr.</li>
+<li><strong>Bring den Namen in Ordnung, bevor die App das Release zum ersten Mal sieht.</strong> Sobald Radarr ein Download als nicht auswertbar eingestuft hat, behält es dieses Urteil, bis Radarr neu startet. Das erneute Hinzufügen mit einem besseren Namen hat daran nichts geändert. Nach einem Neustart wurde es importiert.</li>
+<li><strong>Die Kategorie ist nur ein Label.</strong> Eine Kategorie, die nicht in <code translate="no" v-pre>qbittorrent.categories</code> steht, wird akzeptiert. Sie taucht nur nicht in der Kategorieliste auf. Du kannst ein Release später an eine andere App weitergeben. Die App, der die neue Kategorie gehört, importiert es bei ihrer nächsten Prüfung.</li>
 </ol>
 <div id="11-adding-a-release-by-hand-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">curl -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/torrents/setCategory \
   -F hashes=&lt;hash&gt; -F category=radarr</code></pre>
 </doc-codeblock></div>
-<p>Unter Windows ist das <code translate="no" v-pre>curl.exe</code> in einer Zeile, mit <code translate="no" v-pre>$KEY</code> wie oben gesetzt.</p>
-<p>Ein Release, das schon auf deinem Account liegt, funktioniert genauso. Dazu gehört auch eines, das du von DMM aus dorthin geschickt hast. zurg erkennt, dass es schon in der Bibliothek ist, und trägt es unter der Kategorie ein, ohne es doppelt hinzuzufügen. Ein Release, das du nie über diesen Endpunkt hinzufügst, bleibt für Sonarr und Radarr unsichtbar. zurg zeigt ihnen nur das, was über ihn hereingekommen ist.</p>
-<p>Gemessen am 2026-10-04 mit einem AllDebrid-Account und Radarr 6.3. Jeder Film wurde durch Umbenennen nach <code translate="no" v-pre>__magic__/movies</code> importiert, kopiert wurde nichts. Ein Radarr mit einer anderen Kategorie hat ihn nie gesehen. Sonarr wurde nicht getestet.</p>
+<p>Unter Windows ist es <code translate="no" v-pre>curl.exe</code> in einer Zeile, mit <code translate="no" v-pre>$KEY</code> wie oben gesetzt.</p>
+<p>Ein Release, das schon in deinem Account liegt, funktioniert genauso. Dazu gehört auch eines, das du von DMM dorthin geschickt hast. zurg erkennt, dass es schon in der Bibliothek ist, und trägt es unter der Kategorie ein, ohne es doppelt hinzuzufügen. Ein Release, das du nie über diesen Endpoint hinzufügst, bleibt für Sonarr und Radarr unsichtbar. zurg zeigt ihnen nur, was über ihn gekommen ist.</p>
+<p>Gemessen am 2026-10-04 mit einem AllDebrid-Account und Radarr 6.3. Jeder Film wurde per Rename nach <code translate="no" v-pre>__magic__/movies</code> importiert, nichts wurde kopiert. Ein Radarr mit einer anderen Kategorie hat ihn nie gesehen. Sonarr wurde nicht getestet.</p>
 <h2 id="12-plex-reads-one-set-of-folders">12. Plex liest nur einen Satz Ordner</h2>
 <p>Ein Import holt ein Release nicht aus zurgs eigenen Ordnern heraus. Ein Film, den Radarr in <code translate="no" v-pre>__magic__/movies</code> abgelegt hat, liegt weiterhin in <code translate="no" v-pre>movies</code> und in <code translate="no" v-pre>__all__</code>. Plex muss also einen Satz Ordner lesen und niemals beide.</p>
 <retype-table copy-text="| Plex liest | Du bekommst |

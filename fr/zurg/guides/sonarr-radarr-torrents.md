@@ -18,14 +18,16 @@ Tout ce qui suit a été capturé avec zurg `2026.08.30.0459-nightly-73-g5b4c979
 
 ## Avant de commencer {#before-you-start}
 
-**zurg a un compte qui peut ajouter des torrents** : Real-Debrid, AllDebrid, TorBox, Premiumize, Debrid-Link ou Offcloud. Les six acceptent le fichier `.torrent` lui-même, ce qui permet d'ajouter la release d'un tracker privé. Un compte Usenet n'accepte un torrent sous aucune de ces formes : une installation dont le seul fournisseur est `nzb` accepte chaque grab, puis le refuse. zurg le signale au démarrage.
-2. **`magic.enabled` vaut `true`.** Sans cela, le chemin de sauvegarde n'existe pas et chaque import échoue. Voir [`__magic__`](magic.md).
-3. **Le montage est visible par le \*arr au chemin que zurg indique.** Si le \*arr tourne dans un conteneur, lis [l'étape 8](#8-if-your-arr-is-in-docker) avant de configurer quoi que ce soit. Installé comme une application classique sur la même machine, il voit le montage là où zurg le monte, avec une précaution par système :
-   - **Linux :** un \*arr qui tourne sous un autre utilisateur que zurg voit un dossier vide tant que `user_allow_other` n'est pas activé. Voir [Configuration Linux](../setup/linux.md#1-install-fuse-3).
-   - **macOS :** lance-le avec le même utilisateur que zurg. Le montage est `/Volumes/Zurg`, sauf si tu as modifié `mount_path`.
-   - **Windows :** lance Sonarr et Radarr en application de la zone de notification, comme le propose leur installeur, et non en service Windows. Le lecteur `Z:` de zurg appartient à la session dans laquelle tu es connecté, et un service s'exécute en dehors de cette session, donc il ne voit pas le lecteur. Voir [les règles de session](../setup/windows.md#keeping-it-running-the-session-rules).
+Trois conditions doivent être remplies. Vérifiez-les maintenant, car chacune finit par causer un problème qui semble sans rapport.
 
-Vérifie les deux premiers directement dans le fichier de configuration, dans le répertoire de travail de zurg. Sous Windows, ouvre `config.yml` dans Notepad à la place.
+1. **zurg a un compte capable d'ajouter des torrents** : Real-Debrid, AllDebrid, TorBox, Premiumize, Debrid-Link ou Offcloud. Tous les six acceptent le fichier `.torrent` envoyé tel quel, ce qui permet d'ajouter une version provenant d'un tracker privé. Un compte Usenet n'accepte de torrent sous aucune forme : une installation dont le seul fournisseur est `nzb` accepte chaque demande, puis la refuse. zurg le signale au démarrage.
+2. **`magic.enabled` vaut `true`.** Sans cela, le chemin de sauvegarde n'existe pas et chaque import échoue. Voir [`__magic__`](magic.md).
+3. **Le montage est visible par le \*arr au chemin indiqué par zurg.** Si le \*arr tourne dans un conteneur, lisez d'abord [étape 8](#8-if-your-arr-is-in-docker) avant de rien configurer. Installé comme une application ordinaire sur la même machine, il voit le montage là où zurg le monte, avec une particularité sur chaque système :
+   - **Linux :** un \*arr qui tourne sous un autre utilisateur que zurg voit un dossier vide tant que `user_allow_other` n'est pas activé. Voir [Installation sous Linux](../setup/linux.md#1-install-fuse-3).
+   - **macOS :** lancez-le avec le même utilisateur que zurg. Le montage se trouve dans `/Volumes/Zurg`, sauf si vous avez modifié `mount_path`.
+   - **Windows :** lancez Sonarr et Radarr via l'application dans la zone de notification, que propose leur programme d'installation, et non comme service Windows. Le lecteur `Z:` de zurg appartient à la session dans laquelle vous êtes connecté, et un service s'exécute en dehors de cette session, donc il ne voit pas le lecteur. Voir [les règles de session](../setup/windows.md#keeping-it-running-the-session-rules).
+
+Vérifiez les deux premières directement dans le fichier de configuration, dans le répertoire de travail de zurg. Sous Windows, ouvrez `config.yml` dans Notepad.
 
 ```bash
 $ grep -A3 '^providers:' config.yml
@@ -39,9 +41,9 @@ magic:
   allow_delete: false
 ```
 
-**L'ordre de la liste `providers:` compte ici.** Une demande de grab est proposée à chaque compte qui accepte les torrents, dans cet ordre. Un compte qui refuse ou bloque dessus est abandonné, et le suivant est essayé. Si tu as deux comptes, mets en premier celui que tu préfères dépenser en premier.
+**L'ordre de la liste `providers:` compte ici.** Une demande est proposée à chaque compte qui accepte les torrents, dans cet ordre. Un compte qui refuse la demande ou qui bloque dessus est écarté, et le suivant est essayé. Si vous avez deux comptes, mettez en premier celui que vous préférez utiliser.
 
-Deux clés sortent un compte de cet ordre. `watchlist: true` place un compte en premier, peu importe sa position dans le fichier. `add_torrents: false` le retire complètement de la rotation : il continue de servir et de lire sa bibliothèque, mais plus rien de nouveau ne lui est ajouté. C'est le cas d'un compte d'archive, ou d'un compte dont le quota est déjà réservé. Un compte Usenet ne se voit jamais proposer de torrent, dans aucun des deux cas. Les deux clés sont décrites dans [la référence de configuration](../reference/config.md#accounts).
+Deux clés permettent de sortir un compte de cet ordre. `watchlist: true` place un compte en premier, quel que soit son emplacement dans le fichier. `add_torrents: false` le retire complètement de la rotation : il continue de servir et de lire sa bibliothèque, mais rien de nouveau ne lui est jamais ajouté. C'est le cas d'un compte d'archive, ou d'un compte dont le quota est déjà réservé. Un compte Usenet ne reçoit jamais de torrent, quel que soit le réglage. Les deux clés sont décrites dans [la référence de configuration](../reference/config.md#accounts).
 
 ## 1. Activer l'endpoint {#1-turn-the-endpoint-on}
 

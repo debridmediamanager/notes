@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062248605" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769048985" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -547,7 +547,6 @@ curl -b jar -s -G http://localhost:8585/api/files/export-nzb \
 </doc-codeblock></div>
 <p>Toma las rutas virtuales de la vista de archivos de la UI de AltMount o de <code translate="no" v-pre>/api/files/info</code> en lugar de adivinar el formato. La descarga se llama <code translate="no" v-pre>&lt;queueID&gt;-&lt;name&gt;.nzb</code>. Renómbrala a <code translate="no" v-pre>&lt;Release&gt;.nzb</code> para que zurg nombre bien la carpeta.</p>
 <p>Una comprobación de cordura: el número de <code translate="no" v-pre>.nzb</code> recuperados debería ser igual al número de carpetas de <code translate="no" v-pre>metadata/complete/*/</code>.</p>
-<p>(Una traducción anterior fue rechazada: los fragmentos de código no coinciden. Mantén la estructura exactamente.)</p>
 <h2 id="build-zurg-alongside">Monta zurg en paralelo</h2>
 <p>AltMount sigue sirviendo todo el tiempo. Ejecuta zurg en el puerto 9999. No hay conflicto con el 8585 de AltMount.</p>
 <div id="build-zurg-alongside-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -612,11 +611,19 @@ zurg_path() {
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop altmount</code></pre>
 </doc-codeblock></div>
 <h2 id="afterwards">Después</h2>
-<p>No des de baja AltMount hasta que hayas hecho streaming desde una muestra representativa. Su directorio de configuración guarda el almacén <code translate="no" v-pre>.nzbz</code>, y ese es la única otra copia de tus NZB.</p>
-<p>Ahora piensa en la adquisición. zurg tiene un <a href="../../guides/sonarr-radarr/">endpoint compatible con SABnzbd</a>, opcional, por el que Sonarr y Radarr pueden hacer sus grabs.
-Reemplaza a AltMount como cliente de descarga de ambos.
-zurg revisa cada grab antes de reportarlo como terminado. Pregunta a los servidores de noticias por el inicio y el final de cada archivo. También descarga el primer artículo de cada archivo. Son hasta sesenta y cuatro, más unos cuantos extra en una release con solo unos pocos archivos. Algunos servidores de noticias siguen diciendo que un artículo existe después de que su contenido fue retirado, y solo una descarga lo muestra. zurg reconstruye una release con artículos perdidos en sus archivos PAR2 cuando puede. Una que no puede reconstruir se reporta como <strong>Failed</strong>. Entonces el *arr la añade a la lista negra y toma otra. La revisión es una muestra y no el post completo. Un post que perdió un tramo que la muestra no alcanzó sigue reportándose como Completed y falla en la lectura que llega al hueco.</p>
-<p>Mantén las carpetas raíz de los *arr dentro de <code translate="no" v-pre>__magic__</code>. Una carpeta raíz en cualquier otro lugar recibe una copia completa de cada importación. En Docker, dale al *arr un solo volumen que contenga todo el montaje de zurg. Una carpeta de descargas y carpetas raíz en dos volúmenes también copian cada importación. Mira <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">un solo volumen</a>.</p>
+<p>No desmantelés AltMount hasta que hayas hecho streaming desde una muestra representativa.
+Su directorio de configuración guarda el almacén <code translate="no" v-pre>.nzbz</code>, y ese es la única otra copia de tus NZBs.</p>
+<p>Ahora piensa en la adquisición. zurg tiene un <a href="../../guides/sonarr-radarr/">endpoint compatible con SABnzbd</a>, opcional, por el que Sonarr y Radarr pueden descargar.
+Reemplaza a AltMount como su cliente de descargas. zurg comprueba cada descarga antes de reportarla como terminada.
+Pregunta a los servidores de noticias por el inicio y el final de cada archivo. También descarga el primer artículo de cada archivo.
+Eso son hasta sesenta y cuatro, más algunos extra en una release con solo unos pocos archivos.
+Algunos servidores de noticias siguen diciendo que un artículo existe después de que su contenido fue retirado, y solo una descarga lo muestra.
+zurg reconstruye una release con artículos faltantes en sus archivos PAR2 cuando puede. Una que no puede reconstruir se reporta como <strong>Failed</strong>.
+Entonces el *arr la pone en la lista negra y descarga otra.
+La comprobación es una muestra y no el post completo. Un post que perdió un tramo que la muestra no alcanzó sigue reportándose como Completed y falla en la lectura que llega al hueco.
+Mantén las carpetas raíz de los *arr dentro de <code translate="no" v-pre>__magic__</code>. Una carpeta raíz en cualquier otro lugar recibe una copia completa de cada importación.
+En Docker, dale al *arr un solo volumen que contenga todo el montaje de zurg. Una carpeta de descargas y carpetas raíz en dos volúmenes también copian cada importación.
+Consulta <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">un solo volumen</a>.</p>
 
                 
                 <!-- Required only on API pages -->

@@ -21,6 +21,8 @@ curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/p
 
 ## 安装程序在容器中做了什么 {#what-the-installer-does-in-a-container}
 
+这些标志是故意这样设置的：
+
 ```bash
 docker compose run --rm zurg setup \
   --no-service \
@@ -28,12 +30,12 @@ docker compose run --rm zurg setup \
   --mount-path /zurg_mnt/zurg
 ```
 
-- `setup` 会询问要配置哪些提供商，只提示输入它们的凭据，并把 `config.yml` 写入，权限为 `0600`。
+- `setup` 会询问要配置哪些服务商，只提示输入这些服务商的凭据，然后把 `config.yml` 写入，权限为 `0600`。
 - `--no-service` 把自动启动交给 Docker 的 `restart: unless-stopped` 策略处理，而不是尝试在 Alpine 里安装 systemd。
-- `--skip-downloads` 直接使用镜像中已经安装的 rclone 和 ffprobe。
-- `--mount-path` 记录哪个子目录的 FUSE 挂载会传播回主机。
+- `--skip-downloads` 直接使用镜像里已经安装好的 rclone 和 ffprobe。
+- `--mount-path` 记录的是子目录，它的 FUSE 挂载会同步回宿主机。
 
-再次运行 setup 是安全的。它会验证并更新安装，但不会替换已有的 `config.yml`。
+重新运行 setup 是安全的。它会检查并更新安装内容，但不会替换已有的 `config.yml`。
 
 ## 1. 安装 Docker 并解锁镜像 {#1-install-docker-and-unlock-the-image}
 
@@ -159,6 +161,8 @@ ls -la /zurg_mnt/zurg/
 
 ## 7. 让共享的父目录在重启后保持有效 {#7-make-the-shared-parent-survive-reboots}
 
+自绑定（第 2 步中的操作）在重启后不会保留。请在主机上创建一个 systemd oneshot 单元：
+
 ```bash
 sudo tee /etc/systemd/system/rshared-zurg-mnt.service << 'EOF'
 [Unit]
@@ -176,7 +180,7 @@ EOF
 sudo systemctl enable rshared-zurg-mnt.service
 ```
 
-下一次重启时，主机会先准备好共享的父目录，然后 Docker 再恢复 zurg 容器。
+下次重启时，主机会在 Docker 恢复 zurg 容器之前，先准备好共享的父目录。
 
 ## Up 与 ready 的区别 {#up-versus-ready}
 
@@ -335,12 +339,14 @@ docker compose restart zurg
 
 ### FUSE 设备不可用 {#fuse-device-is-unavailable}
 
+立即加载该模块,并确保之后每次开机都会加载:
+
 ```bash
 sudo modprobe fuse
 echo fuse | sudo tee /etc/modules-load.d/fuse.conf
 ```
 
-然后确认 compose 服务中仍包含 `/dev/fuse`、`SYS_ADMIN` 以及 AppArmor 设置。
+然后确认 compose 服务中仍然包含 `/dev/fuse`、`SYS_ADMIN` 和 AppArmor 设置。
 
 ### 挂载点为空 {#mount-is-empty}
 

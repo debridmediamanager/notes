@@ -13,7 +13,7 @@ Yang kamu dapatkan:
 
 | Yang Anda butuhkan | Alasannya |
 |---|---|
-| Rex nightly bertanggal 2026.11.02 atau yang lebih baru | Musik masuk di build itu |
+| rex nightly bertanggal 2026.11.02 atau yang lebih baru | Musik masuk di build itu |
 | rex sudah disiapkan seperti di [rex dengan aplikasi Anda sendiri](any-source.md) | Di situlah pustaka musik muncul |
 | Addon musik | Program apa pun yang mengirim lagu lewat feed API rex. Untuk folder album di disk Anda sendiri, [Tutorial: addon musik](addon-music.md) adalah contoh lengkap dalam satu file Python |
 | [Konversi video](any-source.md#converting-video-optional), opsional | rex hanya mengonversi lagu untuk aplikasi yang diatur ke kualitas musik lebih rendah dari aslinya |

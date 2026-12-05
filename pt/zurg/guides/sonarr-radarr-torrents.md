@@ -415,9 +415,11 @@ Um grab que o cliente decide não importar fica na fila como um aviso. O que apa
 
 ### Confirme que o arquivo é real {#prove-the-file-is-real}
 
+A importação moveu o arquivo para a pasta raiz. Leia as duas pontas de um deles e pergunte ao ffprobe o que ele é:
+
 +++ Linux e macOS
 
-Se o seu shell não encontrar `ffprobe`, use `~/zurg/bin/ffprobe`: o setup coloca uma cópia dele ali quando nenhum foi instalado.
+Se o seu shell não encontrar `ffprobe`, use `~/zurg/bin/ffprobe`: o setup coloca uma cópia própria ali quando nenhum foi instalado.
 
 ```bash
 $ F="/mnt/zurg_qbt/__magic__/tv/One Piece/Season 23/[AnoZu] One Piece S23E21 1080p CR WEB-DL AAC 2.0 H.264.mkv"
@@ -437,7 +439,7 @@ size=1446325722
 
 +++ Windows
 
-No PowerShell, a partir da pasta do zurg. O setup colocou `bin\ffprobe.exe` lá, a menos que já existisse um `ffprobe` no seu PATH; nesse caso, digite `ffprobe` no lugar:
+No PowerShell, a partir da pasta do zurg. O setup colocou `bin\ffprobe.exe` ali, a menos que um `ffprobe` já estivesse no seu PATH; nesse caso, digite `ffprobe`:
 
 ```powershell
 PS> $F = Get-Item -LiteralPath "Z:\__magic__\tv\One Piece\Season 23\[AnoZu] One Piece S23E21 1080p CR WEB-DL AAC 2.0 H.264.mkv"
@@ -452,7 +454,7 @@ size=1446325722
 
 +++
 
-Esse é um download do Sonarr: um episódio pego do mesmo jeito, importado para `tv/One Piece/Season 23/`. Um Matroska de 23 minutos, lido direto da conta do debrid. Os bytes chegam quando alguma coisa os lê, e não quando o \*arr faz a importação.
+Esse é um grab do Sonarr: um episódio puxado da mesma forma e importado para `tv/One Piece/Season 23/`. Um Matroska de 23 minutos, lido direto da conta de debrid. Os bytes chegam quando algo os lê, não quando o \*arr importa.
 
 ### No Sonarr, parece igual {#from-sonarr-it-looks-the-same}
 

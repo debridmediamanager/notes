@@ -297,8 +297,6 @@ POST /v1/api/torrents/controltorrent     {"torrent_id":N,"operation":"delete"}
 
 **Mengunggah `.torrent` melewati tahap tunggu itu sepenuhnya, dan itulah perbedaan utamanya untuk rilis private tracker.** Diukur pada 2026-09-01 di akun di atas, torrent private sintetis yang sama dikirim dengan dua cara. Sebagai hash: diterima dengan `torrent_id`, lalu `checking` dengan `name` berisi hash mentah, `size: -1`, `files: null` dan `eta: 8640000`. TorBox mencari swarm yang tidak ada di DHT, dan akan terus begitu sampai batas waktu tanpa melaporkan apa pun. Sebagai file, lewat `POST /torrents/createtorrent` dengan byte-byte di dalam bagian multipart `file`: tiga detik kemudian dibaca kembali dengan nama asli torrent, ukuran aslinya, dan `stalled (no seeds)`. Kontennya sama yang tidak dipegang siapa pun, tapi sekarang sudah dideskripsikan. Tahapnya yang penting. `checking` dengan `size: -1` dipetakan ke `StageResolvingMetadata`, yang artinya pekerjaan masih berjalan dan belum ada kesimpulan yang bisa diambil. `stalled (no seeds)` dipetakan ke `StageStalledNoPeers`, yang bisa ditindaklanjuti oleh endpoint qBittorrent. Rilis yang sudah ter-cache terbaca `done` dengan 100% beserta daftar filenya dalam tiga detik yang sama. Nama part itu penting sekali: file yang dikirim dengan nama lain sama sekali tidak terdeteksi, dan endpoint akan menjawab `MISSING_REQUIRED_OPTION`, "You must provide either a file or magnet link".
 
-(Terjemahan sebelumnya ditolak: span kode berbeda (` maps to `). Pertahankan struktur persis seperti aslinya.)
-
 ### Field wire mana yang ada di status mana {#which-wire-fields-exist-in-which-status-2}
 
 TorBox mengirim set key yang sama di setiap state dan hanya mengubah value-nya. Jadi ini yang paling mudah dibaca dari ketiganya. Value-nya yang membawa artinya.
@@ -365,8 +363,6 @@ padahal download-nya sehat.
 
 ---
 
-(Terjemahan sebelumnya ditolak: code span berbeda (`download_state`). Pertahankan struktur persis.)
-
 ## Tabel stage {#the-stage-table}
 
 The enum stage yang akan digunakan shim adalah `resolving-metadata` `queued` `downloading` `stalled-no-peers` `finalizing` `done` `failed`, dan string kosong untuk status yang tidak dikenal.
@@ -425,16 +421,18 @@ peringatan di bawah.
 
 ## Yang tidak bisa diukur {#what-could-not-be-measured}
 
-- **Kasus seedless berhasil direproduksi pada satu dari dua kandidat.** Keduanya punya nol peer dari tracker.
-  ubuntu-16.04.6-desktop-i386 tetap terunduh di ketiga provider karena DHT memberi peer yang tidak diketahui tracker. ubuntu-24.04-beta-live-server-s390x macet di Real-Debrid sampai batas waktunya habis dan inilah observasi macet di atas. Nilai nol dari scrape tracker itu prediktor yang lemah. Tetap simpan dua kandidat di kasus ini. Real-Debrid tetap menyimpan metadata untuk keduanya dan melaporkan `bytes` serta `filename` dengan benar sejak pembacaan `queued` pertama.
-- **Status `compressing` dari Real-Debrid tidak pernah terlihat.** Setiap run yang selesai langsung beralih dari `downloading` ke `uploading`.
-- **Kode status 2 dari AllDebrid tidak pernah terlihat.** Setiap capture langsung beralih dari 1 ke 3.
-- **Tidak ada provider yang sampai memunculkan kosakata error-nya sendiri.** Status `error`, `virus`, dan `dead` dari Real-Debrid, semua kode AllDebrid di atas 4, serta semua status gagal dari TorBox belum pernah diuji. Untuk memunculkannya dibutuhkan konten yang diblokir, terinfeksi, atau kedaluwarsa, bukan ISO FOSS.
-- **TorBox jarang bisa dipantau sampai selesai.** Empat torrent kampanye dan satu torrent lanjutan dihapus di tengah unduhan oleh zurg lain di akun yang sama. Lihat bahaya di bawah. Hanya citra 754 MiB yang selesai sebelum proses tersebut melakukan polling berikutnya.
+- **Kasus seedless direproduksi pada satu kandidat dari dua.** Keduanya memiliki nol peer tracker.
+  ubuntu-16.04.6-desktop-i386 tetap terunduh di ketiga provider karena DHT memberikan peer yang tidak diketahui tracker. ubuntu-24.04-beta-live-server-s390x macet di Real-Debrid selama batas maksimum penuh dan merupakan pengamatan stall di atas. Angka nol pada scrape tracker adalah prediktor yang lemah. Pertahankan dua kandidat dalam kasus ini. Real-Debrid tetap menyimpan metadata untuk keduanya dan melaporkan `bytes` dan `filename` dengan benar pada pembacaan `queued` yang pertama.
+- **Status `compressing` Real-Debrid tidak pernah terlihat.** Setiap run yang selesai langsung berpindah dari `downloading` ke `uploading`.
+- **Kode status 2 AllDebrid tidak pernah terlihat.** Setiap tangkapan berpindah dari 1 langsung ke 3.
+- **Tidak ada provider yang didorong ke kosakata error-nya sendiri.** `error`, `virus`, dan `dead` milik Real-Debrid, serta setiap kode AllDebrid di atas 4 dan setiap status gagal TorBox, belum pernah diukur. Untuk memicunya diperlukan konten yang diblokir, terinfeksi, atau kedaluwarsa, bukan ISO FOSS.
+- **TorBox jarang bisa diamati sampai selesai.** Empat torrent kampanye dan satu tindak lanjut dihapus di tengah unduhan oleh zurg lain pada akun tersebut. Lihat bahaya di bawah. Hanya image 754 MiB yang selesai sebelum proses itu melakukan polling berikutnya.
+
+---
 
 ## Bahaya yang ditemukan di jalan {#hazards-found-on-the-way}
 
-### Zurg kedua di akun TorBox menghapus unduhan yang sehat {#a-second-zurg-on-the-torbox-account-deletes-healthy-downloads}
+### zurg kedua di akun TorBox menghapus unduhan yang sehat {#a-second-zurg-on-the-torbox-account-deletes-healthy-downloads}
 
 Instance zurg lain dimuat dengan akun TorBox yang sama. Config-nya berbunyi
 
@@ -471,7 +469,7 @@ Ada tiga akibatnya. Unduhan TorBox yang dilihat pengguna selesai di UI TorBox bi
 
 **Belum diperbaiki di sini.** Phase 0 hanya mengukur. Perbaikannya ada di pekerjaan stage. Di sana `download_finished && !download_present` menjadi `finalizing`, bukan `failed`.
 
-### Zurg kedua di akun AllDebrid lolos tanpa masalah {#a-second-zurg-on-the-alldebrid-account-got-away-with-it}
+### zurg kedua di akun AllDebrid lolos tanpa masalah {#a-second-zurg-on-the-alldebrid-account-got-away-with-it}
 
 Kunci AllDebrid yang dipakai kampanye ini juga dimuat oleh instance zurg lain, dengan tiga setting sweep yang sama seperti di TorBox.
 

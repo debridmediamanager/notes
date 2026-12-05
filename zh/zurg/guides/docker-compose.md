@@ -108,8 +108,6 @@ docker compose ps
 
 按照 [rex 搭配 zurg](../../rex/with-zurg.md) 中从 [D3](../../rex/with-zurg.md#d3-add-it-to-a-plex-account) 到 [D5](../../rex/with-zurg.md#d5-watch) 的步骤操作，只是凡是写 `32400` 的地方都改用 `32500`。例如 zurg 的那一行是 `rex_url: http://192.168.1.20:32500`，IP 用 rex 的局域网 IP。这样你的 Plex 应用就会同时列出两个服务器：[rex 搭配 zurg 的第 2 步](../../rex/with-zurg.md#step-2-install-rex) 说明了如何区分它们。
 
-（之前的译文被拒绝了：代码片段有差异（`32400`）。请保持结构完全不变。）
-
 ## 更新 {#updating}
 
 ```bash

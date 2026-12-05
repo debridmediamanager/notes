@@ -89,11 +89,9 @@ INFO    FEED stremio upsert: ...
 
 ## 第 4 步：共享新的媒体库并开始观看 {#step-4-share-the-new-libraries-and-watch}
 
-我们在页面结构中，链接目标保持不变。
+在 rex-stremio 创建的媒体库是新的，你自己的账号暂时还看不到。请按照[第 3 步](any-source.md#share-it-with-your-own-account)与你自己的账号共享这些媒体库，登录时使用新账号，并与其他需要使用 rex 的人共享。
 
-刚由 rex-stremio 创建的库，你自己的账号暂时还看不到。请按照 [第 3 步](any-source.md#share-it-with-your-own-account) 把它们分享给你自己的账号，登录时使用这个新账号，同时也分享给其他需要使用 rex 的人。
-
-然后用自己的 Plex 应用打开，播放任意一个内容。这时 rex-stremio 会向你的流媒体插件索取链接，rex 再进行播放。如果想在外出时观看，或者在 app.plex.tv 上观看，请为 rex 设置一个专属地址：[在家以外使用](any-source.md#use-it-outside-your-home-optional)。
+然后以你自己的身份打开 Plex 应用，播放任意内容。rex-stremio 会在那一刻向你的流媒体插件请求链接，rex 再进行播放。如果要在外出时或在 app.plex.tv 中观看，请为 rex 设置一个独立的地址：[在家庭网络之外使用](any-source.md#use-it-outside-your-home-optional)。
 
 ## 在 Docker 中 {#in-docker}
 

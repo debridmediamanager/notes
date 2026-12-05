@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -556,9 +556,9 @@ private static readonly Regex VersionRegex = new Regex(@&quot;(?&lt;major&gt;\d+
 </ul>
 <p>バージョンは <code translate="no" v-pre>HasVersion</code> (<code translate="no" v-pre>Sabnzbd.cs:294-332</code>) で、もう一度取得されます (<code translate="no" v-pre>mode=version</code> へのリクエストが 2 回目になります)。<strong>キャッシュはされません</strong>。</p>
 <h3 id="12-modeget_config--sabnzbdproxygetconfig-sabnzbdproxycs97-104">1.2 <code translate="no" v-pre>mode=get_config</code> — <code translate="no" v-pre>SabnzbdProxy.GetConfig</code>（<code translate="no" v-pre>SabnzbdProxy.cs:97-104</code>）</h3>
-<p><code translate="no" v-pre>GET /api?mode=get_config&amp;apikey=KEY&amp;output=json</code></p>
-<p><code translate="no" v-pre>Json.Deserialize</code> を使っています（<strong>Try</strong> ではありません）。不正なボディがあると <code translate="no" v-pre>GetConfig</code> から例外が投げられます。</p>
-<p>トップレベルは <code translate="no" v-pre>{&quot;config&quot;: {...}}</code> である必要があります（<code translate="no" v-pre>Responses/SabnzbdConfigResponse.cs:5</code>）。フィールドについては §3 を参照してください。</p>
+<p>リクエスト: <code translate="no" v-pre>GET /api?mode=get_config&amp;apikey=KEY&amp;output=json</code></p>
+<p><code translate="no" v-pre>Json.Deserialize</code> を使用します（Try <strong>ではなく</strong>）。不正な本文の場合、<code translate="no" v-pre>GetConfig</code> から例外が投げられます。
+トップレベルは <code translate="no" v-pre>{&quot;config&quot;: {...}}</code> でなければなりません（<code translate="no" v-pre>Responses/SabnzbdConfigResponse.cs:5</code>）。フィールドについては §3 を参照してください。</p>
 <h3 id="13-modefullstatus--sabnzbdproxygetfullstatus-sabnzbdproxycs106-114">1.3 <code translate="no" v-pre>mode=fullstatus</code> — <code translate="no" v-pre>SabnzbdProxy.GetFullStatus</code>（<code translate="no" v-pre>SabnzbdProxy.cs:106-114</code>）</h3>
 <p>リクエスト: <code translate="no" v-pre>GET /api?mode=fullstatus&amp;skip_dashboard=1&amp;apikey=KEY&amp;output=json</code></p>
 <p>最上位は <code translate="no" v-pre>{&quot;status&quot;: {...}}</code> です（<code translate="no" v-pre>Responses/SabnzbdFullStatusResponse.cs:5</code>）。読み取るフィールドは1つだけです:</p>
@@ -1032,10 +1032,19 @@ everything else                               -&gt; Downloading   (:93)</code></
 <p>ordinal（序数）による文字列の完全一致です。カテゴリが <code translate="no" v-pre>*</code> のアイテムは、設定されたカテゴリが空欄の場合だけ受け入れられます。</p>
 <h3 id="111-modes-that-exist-in-the-proxy-but-are-never-called">1.11 プロキシには存在するが、一度も呼ばれないモード</h3>
 <ul>
-<li><code translate="no" v-pre>mode=retry&amp;value={id}</code> (<code translate="no" v-pre>SabnzbdProxy.cs:148-160</code>、レスポンス <code translate="no" v-pre>{status, nzo_id}</code> → <code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>)。<code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> は、どちらのリポジトリにも<strong>呼び出し元がありません</strong>。</li>
-<li><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code>（<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>、つまり <code translate="no" v-pre>mode=get_cats</code>）は、どちらのリポジトリでも<strong>完全に参照されていません</strong>。</li>
-<li><code translate="no" v-pre>Sabnzbd.ValidatePath</code>（<code translate="no" v-pre>Sabnzbd.cs:576-592</code>）は private で、一度も呼ばれていません（デッドコード）。</li>
+<li>
+<p><code translate="no" v-pre>mode=retry&amp;value={id}</code>（<code translate="no" v-pre>SabnzbdProxy.cs:148-160</code>、レスポンス <code translate="no" v-pre>{status, nzo_id}</code> →
+<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>）。<code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> は両方のリポジトリで<strong>呼び出し元がありません</strong>。</p>
+</li>
+<li>
+<p><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code>（<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>、つまり <code translate="no" v-pre>mode=get_cats</code>）は
+<strong>両方のリポジトリで完全に参照されていません</strong>。</p>
+</li>
+<li>
+<p><code translate="no" v-pre>Sabnzbd.ValidatePath</code>（<code translate="no" v-pre>Sabnzbd.cs:576-592</code>）は private で、一度も呼び出されていません（デッドコード）。</p>
+</li>
 </ul>
+<hr>
 <h2 id="2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling">2. <code translate="no" v-pre>SabnzbdDownloadStatus</code> と <code translate="no" v-pre>SabnzbdPriority</code> — 正確なメンバーと unknown/null の扱い</h2>
 <h3 id="21-sabnzbdprioritycs-complete-file">2.1 <code translate="no" v-pre>SabnzbdPriority.cs</code>（ファイル全体）</h3>
 <div id="21-sabnzbdprioritycs-complete-file-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1141,7 +1150,7 @@ everything else                               -&gt; Downloading   (:93)</code></
 }</code></pre>
 </doc-codeblock></div>
 <h3 id="32-configmisc--the-complete-set-of-keys-read-sabnzbdcategorycs23-37">3.2 <code translate="no" v-pre>config.misc.*</code> — 読み取るキーの全一覧（<code translate="no" v-pre>SabnzbdCategory.cs:23-37</code>）</h3>
-<retype-table copy-text="| JSON キー | C# 型 | 読み込み位置 | 用途 |
+<retype-table copy-text="| JSON キー | C# 型 | 読み取り箇所 | 用途 |
 |---|---|---|---|
 | `complete_dir` | `string` | `Sabnzbd.cs:218` | すべてのカテゴリパスの基準になります。 |
 | `tv_categories` | `string[]` | `Sabnzbd.cs:265, 493` | |
@@ -1151,7 +1160,7 @@ everything else                               -&gt; Downloading   (:93)</code></
 | `date_categories` | `string[]` **via `SabnzbdStringArrayConverter`** | `Sabnzbd.cs:273, 511` | |
 | `enable_date_sorting` | `bool` | `Sabnzbd.cs:273, 511` | |
 | `pre_check` | `bool` | `Sabnzbd.cs:443` | |
-| `history_retention` | `string` | `Sabnzbd.cs:540, 561-573` | 旧バージョン向け。SAB &lt; 4.3。 |
+| `history_retention` | `string` | `Sabnzbd.cs:540, 561-573` | 旧バージョン、SAB &lt; 4.3。 |
 | `history_retention_option` | `string` | `Sabnzbd.cs:541, 544` | SAB &gt;= 4.3。 |
 | `history_retention_number` | `int` | `Sabnzbd.cs:542, 553` | SAB &gt;= 4.3。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -1160,7 +1169,7 @@ everything else                               -&gt; Downloading   (:93)</code></
 <tr>
 <th>JSON キー</th>
 <th>C# 型</th>
-<th>読み込み位置</th>
+<th>読み取り箇所</th>
 <th>用途</th>
 </tr>
 </thead>
@@ -1217,7 +1226,7 @@ everything else                               -&gt; Downloading   (:93)</code></
 <td><code translate="no" v-pre>history_retention</code></td>
 <td><code translate="no" v-pre>string</code></td>
 <td><code translate="no" v-pre>Sabnzbd.cs:540, 561-573</code></td>
-<td>旧バージョン向け。SAB &lt; 4.3。</td>
+<td>旧バージョン、SAB &lt; 4.3。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>history_retention_option</code></td>
@@ -1235,8 +1244,7 @@ everything else                               -&gt; Downloading   (:93)</code></
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>SabnzbdStringArrayConverter</code>（<code translate="no" v-pre>JsonConverters/SabnzbdStringArrayConverter.cs:25-39</code>）は、
-<code translate="no" v-pre>date_categories</code>（<code translate="no" v-pre>SabnzbdCategory.cs:30</code>）にだけ適用されます:</p>
+<p><code translate="no" v-pre>SabnzbdStringArrayConverter</code>（<code translate="no" v-pre>JsonConverters/SabnzbdStringArrayConverter.cs:25-39</code>）は、<code translate="no" v-pre>date_categories</code>（<code translate="no" v-pre>SabnzbdCategory.cs:30</code>）にだけ適用されます：</p>
 <div id="32-configmisc--the-complete-set-of-keys-read-sabnzbdcategorycs23-37-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">if (reader.TokenType == JsonToken.String || reader.TokenType == JsonToken.Null)
 {
@@ -1251,35 +1259,34 @@ else
     throw new JsonReaderException(&quot;Expected array&quot;);
 }</code></pre>
 </doc-codeblock></div>
-<p>JSON の<strong>文字列</strong>は要素が1つの配列になります。<strong>null</strong> は <code translate="no" v-pre>[null]</code>（null を1つ含む配列）になります。<strong>配列</strong>はふつうどおりデシリアライズされます。それ以外（数値、オブジェクト）は例外が発生します。</p>
-<p>ドキュメントコメント（<code translate="no" v-pre>:7-9</code>）: &quot;On some properties sab serializes array of single item as plain string.&quot;</p>
+<p>JSON の<strong>文字列</strong>は要素が1つの配列になります。<strong>null</strong> は <code translate="no" v-pre>[null]</code>（null を含む要素が1つの配列）になります。<strong>配列</strong>は普通にデシリアライズされます。それ以外（数値、オブジェクト）は例外を投げます。ドキュメントコメント（<code translate="no" v-pre>:7-9</code>）には次のように書かれています：「一部のプロパティでは、sab は要素が1つの配列を単純な文字列としてシリアライズします。」</p>
 <h3 id="33-configcategories--sabnzbdcategory-sabnzbdcategorycs39-48">3.3 <code translate="no" v-pre>config.categories[]</code> — <code translate="no" v-pre>SabnzbdCategory</code>（<code translate="no" v-pre>SabnzbdCategory.cs:39-48</code>）</h3>
-<retype-table copy-text="| JSON key | C# | 読み込み箇所 |
+<retype-table copy-text="| JSONキー | C# | 読み取り箇所 |
 |---|---|---|
-| `priority` | `int Priority` | 読み込まれない |
-| `pp` | `string PP` | 読み込まれない（`PP` の camelCase は `pp`） |
+| `priority` | `int Priority` | 読み取られない |
+| `pp` | `string PP` | 読み取られない（`PP` のcamelCaseは `pp`） |
 | `name` | `string Name` | `Sabnzbd.cs:251, 255, 458` |
-| `script` | `string Script` | 読み込まれない |
+| `script` | `string Script` | 読み取られない |
 | `dir` | `string Dir` | `Sabnzbd.cs:238`（`Dir.TrimEnd('*')`）、`Sabnzbd.cs:462`（`Dir.EndsWith(&quot;*&quot;)`） |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>JSON key</th>
+<th>JSONキー</th>
 <th>C#</th>
-<th>読み込み箇所</th>
+<th>読み取り箇所</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>priority</code></td>
 <td><code translate="no" v-pre>int Priority</code></td>
-<td>読み込まれない</td>
+<td>読み取られない</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>pp</code></td>
 <td><code translate="no" v-pre>string PP</code></td>
-<td>読み込まれない（<code translate="no" v-pre>PP</code> の camelCase は <code translate="no" v-pre>pp</code>）</td>
+<td>読み取られない（<code translate="no" v-pre>PP</code> のcamelCaseは <code translate="no" v-pre>pp</code>）</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>name</code></td>
@@ -1289,7 +1296,7 @@ else
 <tr>
 <td><code translate="no" v-pre>script</code></td>
 <td><code translate="no" v-pre>string Script</code></td>
-<td>読み込まれない</td>
+<td>読み取られない</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>dir</code></td>
@@ -1300,7 +1307,7 @@ else
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>FullPath</code>（<code translate="no" v-pre>OsPath</code>）は逆シリアル化されず、計算で求められます。</p>
+<p><code translate="no" v-pre>FullPath</code>（<code translate="no" v-pre>OsPath</code>）はデシリアライズされるのではなく、計算されます。</p>
 <p>パスの組み立て — <code translate="no" v-pre>Sabnzbd.GetCategories</code>（<code translate="no" v-pre>Sabnzbd.cs:216-244</code>）:</p>
 <div id="33-configcategories--sabnzbdcategory-sabnzbdcategorycs39-48-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">var completeDir = new OsPath(config.Misc.complete_dir);
@@ -1327,8 +1334,10 @@ foreach (var category in config.Categories)
     yield return category;
 }</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>right.IsEmpty</code> のとき <code translate="no" v-pre>OsPath.operator+</code>（<code translate="no" v-pre>src/NzbDrone.Common/Disk/OsPath.cs:420-448</code>）は <code translate="no" v-pre>left</code> を返すので、<code translate="no" v-pre>dir: &quot;&quot;</code> の場合は <code translate="no" v-pre>FullPath</code> がそのまま <code translate="no" v-pre>complete_dir</code> になります。Unix 系のパスの <code translate="no" v-pre>IsRooted</code> は <code translate="no" v-pre>_path.StartsWith(&quot;/&quot;)</code>（<code translate="no" v-pre>OsPath.cs:142-145</code>）です。パスの種類は文字列から判定されます（<code translate="no" v-pre>OsPath.cs:43-60</code>）。先頭が <code translate="no" v-pre>/</code> なら Unix、<code translate="no" v-pre>\</code> やドライブレターなら Windows です。Unix 系のパスを Windows 上で動いている Sonarr に渡すと、<code translate="no" v-pre>CompletedDownloadService.ValidatePath</code>（<code translate="no" v-pre>:305-310</code>）で失敗します。</p>
-<p>（以前の翻訳は、コードスパンが異なるとして却下されました（<code translate="no" v-pre>FullPath == complete_dir</code>）。構造はそのまま維持してください。）</p>
+<p><code translate="no" v-pre>OsPath.operator+</code>（<code translate="no" v-pre>src/NzbDrone.Common/Disk/OsPath.cs:420-448</code>）は <code translate="no" v-pre>right.IsEmpty</code> のとき <code translate="no" v-pre>left</code> を返すため、
+<code translate="no" v-pre>dir: &quot;&quot;</code> の場合は正確に <code translate="no" v-pre>FullPath == complete_dir</code> になります。Unix系のパスの <code translate="no" v-pre>IsRooted</code> は
+<code translate="no" v-pre>_path.StartsWith(&quot;/&quot;)</code>（<code translate="no" v-pre>OsPath.cs:142-145</code>）です。パスの種類は文字列から判定されます
+（<code translate="no" v-pre>OsPath.cs:43-60</code>）。先頭が <code translate="no" v-pre>/</code> なら Unix、<code translate="no" v-pre>\</code> やドライブ文字なら Windows です。Unix系のパスを Windows 上で動作する Sonarr に渡すと、<code translate="no" v-pre>CompletedDownloadService.ValidatePath</code>（<code translate="no" v-pre>:305-310</code>）で失敗します。</p>
 <h3 id="34-the-two-nre-landmines-and-what-is-actually-safe">3.4 NRE の 2 つの落とし穴（と実際に安全な部分）</h3>
 <retype-table copy-text="| ペイロードの形 | 結果 |
 |---|---|
@@ -1851,17 +1860,19 @@ switch (importMode)
 <p><code translate="no" v-pre>PathEquals</code>(<code translate="no" v-pre>PathExtensions.cs:55-73</code>)は、Unicode を正規化し、<code translate="no" v-pre>DiskProviderBase.PathStringComparison</code>(Windows では <code translate="no" v-pre>OrdinalIgnoreCase</code>、それ以外では <code translate="no" v-pre>Ordinal</code>。<code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskProviderBase.cs:17-23</code>)を使い、<code translate="no" v-pre>CleanFilePath()</code> で再試行します(末尾のスラッシュは区別しません)。</p>
 <p>どちらのバージョンも、<code translate="no" v-pre>ProviderUpdatedEvent</code> / <code translate="no" v-pre>ProviderDeletedEvent</code> / <code translate="no" v-pre>ModelEvent&lt;RootFolder&gt;</code> / <code translate="no" v-pre>ModelEvent&lt;RemotePathMapping&gt;</code> の発生時に再実行されます。Radarr は <code translate="no" v-pre>:17</code> で <code translate="no" v-pre>[CheckOn(typeof(ProviderAddedEvent&lt;IDownloadClient&gt;))]</code> も追加しています。結果は <code translate="no" v-pre>HealthCheckResult.Warning</code> で、アンカーは <code translate="no" v-pre>#downloads-in-root-folder</code> です。メッセージには、Sonarr では <code translate="no" v-pre>folder.FullPath</code>、Radarr では <code translate="no" v-pre>folder.Path</code> が埋め込まれます(どちらも <code translate="no" v-pre>:60</code>)。両方とも <code translate="no" v-pre>DownloadClientException</code> と <code translate="no" v-pre>HttpRequestException</code> は黙って握りつぶし(デバッグログのみ)、それ以外の例外はエラーとしてログに残します。</p>
 <h3 id="62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs">6.2 <code translate="no" v-pre>RemotePathMappingCheck</code> — ローカルクライアントのパス (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs</code>)</h3>
-<p><code translate="no" v-pre>:51-54</code> で早期リターンします。<code translate="no" v-pre>EnableCompletedDownloadHandling</code> がオフの場合、このチェックは何もしません。</p>
-<p><code translate="no" v-pre>client.GetStatus().OutputRootFolders</code> の各 <code translate="no" v-pre>folder</code> について:</p>
+<p><code translate="no" v-pre>:51-54</code> で早期終了します。<code translate="no" v-pre>EnableCompletedDownloadHandling</code> がオフの場合、このチェックは何もしません。</p>
+<p><code translate="no" v-pre>client.GetStatus().OutputRootFolders</code> 内の各 <code translate="no" v-pre>folder</code> について、次のとおりチェックします:</p>
 <ol>
-<li><strong><code translate="no" v-pre>!folder.IsValid</code></strong> (<code translate="no" v-pre>:68</code>): <code translate="no" v-pre>OsPath.IsValid</code> = <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code> (<code translate="no" v-pre>OsPath.cs:228</code>)。Windows 以外では、<code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> の確認と <code translate="no" v-pre>Path.GetInvalidPathChars()</code> のスキャンに相当します (<code translate="no" v-pre>PathExtensions.cs:143-182</code>, <code translate="no" v-pre>:403-411</code>)。エラーは次の順に判定されます:
+<li>
+<p><strong><code translate="no" v-pre>!folder.IsValid</code></strong>（<code translate="no" v-pre>:68</code>）— <code translate="no" v-pre>OsPath.IsValid</code> = <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code>
+（<code translate="no" v-pre>OsPath.cs:228</code>）。Windows 以外では、<code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> と <code translate="no" v-pre>Path.GetInvalidPathChars()</code> のスキャン（<code translate="no" v-pre>PathExtensions.cs:143-182</code>、<code translate="no" v-pre>:403-411</code>）に相当します。エラーは次の順にチェックされます:</p>
 <ul>
-<li><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code> (Radarr のキー: <code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>)、アンカー <code translate="no" v-pre>#bad-remote-path-mapping</code></li>
+<li><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code>（Radarr のキー: <code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>）、アンカー <code translate="no" v-pre>#bad-remote-path-mapping</code></li>
 <li><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>BadDockerPath</code>、アンカー <code translate="no" v-pre>#docker-bad-remote-path-mapping</code></li>
 <li>それ以外 → …<code translate="no" v-pre>LocalWrongOSPath</code>、アンカー <code translate="no" v-pre>#bad-download-client-settings</code></li>
 </ul>
 </li>
-<li><strong><code translate="no" v-pre>!_diskProvider.FolderExists(folder.FullPath)</code></strong> (<code translate="no" v-pre>:115</code>):
+<li><strong><code translate="no" v-pre>!_diskProvider.FolderExists(folder.FullPath)</code></strong>（<code translate="no" v-pre>:115</code>）:
 <ul>
 <li><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>DockerFolderMissing</code>、<code translate="no" v-pre>#docker-bad-remote-path-mapping</code></li>
 <li><code translate="no" v-pre>!status.IsLocalhost</code> → …<code translate="no" v-pre>LocalFolderMissing</code>、<code translate="no" v-pre>#bad-remote-path-mapping</code></li>
@@ -1869,32 +1880,55 @@ switch (importMode)
 </ul>
 </li>
 </ol>
-<p><strong>ローカルのクライアント (<code translate="no" v-pre>IsLocalhost</code> が true で Docker ではない) の場合、要件は実質この 2 つだけです。</strong> 報告された出力ルートフォルダは、Sonarr/Radarr が動く OS にとっての絶対パスであること、そして Sonarr/Radarr のホスト上にディレクトリとして <strong>存在すること</strong> です。<code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> は、エミュレーターからだけでなく、*arr のプロセスからも見えている必要があります。<strong>ここには書き込み可能かどうかのチェックはありません。</strong></p>
-<p>イベント駆動のオーバーロード (<code translate="no" v-pre>:178-368</code>) は <code translate="no" v-pre>EpisodeImportFailedEvent</code> (Radarr では <code translate="no" v-pre>MovieImportFailedEvent</code>) で発火します。特に、失敗したダウンロードの <code translate="no" v-pre>OutputPath</code> を探すために <code translate="no" v-pre>client.GetItems()</code> をもう一度呼び出します (<code translate="no" v-pre>:232</code>)。</p>
-<p>出力フォルダが <em>書き込み可能</em> であることを要求するヘルスチェックはありません。<code translate="no" v-pre>FolderWritable</code> (Sonarr は <code translate="no" v-pre>DiskProviderBase.cs:126-143</code>、Radarr は <code translate="no" v-pre>:127-144</code>) は <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code> を書き込んで削除しますが、これは <code translate="no" v-pre>RootFolderService.Add</code> (Sonarr の <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) と <code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>) から使われています。そして <strong><code translate="no" v-pre>TestFolder</code> は SAB クライアントからは一度も呼ばれません。</strong></p>
+<p><strong>ローカルクライアント（<code translate="no" v-pre>IsLocalhost</code> が true で Docker ではない場合）では、要件は次の 2 つだけになります:</strong>
+報告された出力ルートフォルダーは、Sonarr/Radarr が動作する OS での絶対パスである必要があり、かつ Sonarr/Radarr のホスト上にディレクトリとして <strong>存在している</strong> 必要があります。<code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> は、エミュレーターからだけでなく *arr プロセスからも見える必要があります。<strong>ここで書き込み可能かどうかのチェックは行われません。</strong></p>
+<p>イベント駆動のオーバーロード（<code translate="no" v-pre>:178-368</code>）は <code translate="no" v-pre>EpisodeImportFailedEvent</code>（Radarr では <code translate="no" v-pre>MovieImportFailedEvent</code>）で発火し、特に、失敗したダウンロードの <code translate="no" v-pre>OutputPath</code> を調べるために <code translate="no" v-pre>client.GetItems()</code> をもう一度呼び出します（<code translate="no" v-pre>:232</code>）。</p>
+<p>どのヘルスチェックも、出力フォルダーが <em>書き込み可能</em> であることを要求しません。<code translate="no" v-pre>FolderWritable</code>（Sonarr の <code translate="no" v-pre>DiskProviderBase.cs:126-143</code> / Radarr の <code translate="no" v-pre>:127-144</code>）は、<code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code> を書き込んで削除するもので、<code translate="no" v-pre>RootFolderService.Add</code>（Sonarr の <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>）と <code translate="no" v-pre>DownloadClientBase.TestFolder</code>（<code translate="no" v-pre>:167-187</code>）から使われています。そして <strong><code translate="no" v-pre>TestFolder</code> は SAB クライアントからは一度も呼ばれません。</strong></p>
+<hr>
 <h2 id="7-sonarr-vs-radarr--the-complete-diff">7. Sonarr と Radarr — 完全な差分</h2>
-<p><strong>Sonarr 版のコピーにだけ UTF-8 BOM が付いている以外は、バイト単位で同一でした</strong>（そのため行番号も完全に一致します）:</p>
-<p><code translate="no" v-pre>SabnzbdCategory.cs</code>（両方とも BOM なしで、本当に同一）、<code translate="no" v-pre>SabnzbdDownloadStatus.cs</code>、
+<p>すべての取得ファイルを diff しました。結果は次のとおりです。</p>
+<p><strong>Sonarr 側のコピーだけ UTF-8 BOM が付いていることを除けばバイト単位で同一です</strong>（そのため行番号も完全に一致します）:</p>
+<p><code translate="no" v-pre>SabnzbdCategory.cs</code>（両側とも BOM なし、本当に同一）、<code translate="no" v-pre>SabnzbdDownloadStatus.cs</code>、
 <code translate="no" v-pre>SabnzbdPriority.cs</code>、<code translate="no" v-pre>SabnzbdFullStatus.cs</code>、<code translate="no" v-pre>SabnzbdJsonError.cs</code>、<code translate="no" v-pre>SabnzbdQueue.cs</code>、
 <code translate="no" v-pre>SabnzbdQueueItem.cs</code>、<code translate="no" v-pre>SabnzbdHistory.cs</code>、<code translate="no" v-pre>SabnzbdHistoryItem.cs</code>、
-<code translate="no" v-pre>JsonConverters/*.cs</code>（3 つすべて）、<code translate="no" v-pre>Responses/*.cs</code>（6 つすべて）、
+<code translate="no" v-pre>JsonConverters/*.cs</code>（3つすべて）、<code translate="no" v-pre>Responses/*.cs</code>（6つすべて）、
 <code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code>、<code translate="no" v-pre>src/NzbDrone.Core/Download/DownloadEventHub.cs</code>。</p>
-<p><strong><code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> と <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code> の名前変更だけが違うもの</strong>（行数は変わらず、行番号も同じ）:</p>
+<p><strong><code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> と <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code> の名前変更によってのみ異なります</strong>（行数の変化なし、行番号も同じ）：</p>
 <ul>
-<li><code translate="no" v-pre>Sabnzbd.cs</code> — <code translate="no" v-pre>:40-52</code>（<code translate="no" v-pre>AddFromNzbFile</code>。Radarr の新しさの判定は <code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code>、Sonarr は <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code>）、<code translate="no" v-pre>:190</code>、<code translate="no" v-pre>:251</code>、<code translate="no" v-pre>:265/269/273</code>、<code translate="no" v-pre>:458</code>、そして <code translate="no" v-pre>TestCategory</code> 内のすべての <code translate="no" v-pre>NzbDroneValidationFailure</code> のフィールド名（<code translate="no" v-pre>&quot;TvCategory&quot;</code> → <code translate="no" v-pre>&quot;MovieCategory&quot;</code>）。</li>
-<li><code translate="no" v-pre>SabnzbdProxy.cs</code> — <code translate="no" v-pre>:50</code>、<code translate="no" v-pre>:122-124</code>、<code translate="no" v-pre>:138-140</code>。</li>
-<li><code translate="no" v-pre>SabnzbdSettings.cs</code> — デフォルト値は <code translate="no" v-pre>TvCategory = &quot;tv&quot;</code> と <code translate="no" v-pre>MovieCategory = &quot;movies&quot;</code>。<code translate="no" v-pre>RecentTvPriority</code>/<code translate="no" v-pre>OlderTvPriority</code> と <code translate="no" v-pre>RecentMoviePriority</code>/<code translate="no" v-pre>OlderMoviePriority</code>（どちらもデフォルトは <code translate="no" v-pre>(int)SabnzbdPriority.Default</code>）。バリデーターはそれ以外同じです: <code translate="no" v-pre>Host</code> が有効、<code translate="no" v-pre>Port</code> は 1〜65535、<code translate="no" v-pre>ApiKey</code> は username が空のときに必須、<code translate="no" v-pre>Username</code>/<code translate="no" v-pre>Password</code> は ApiKey が空のときに必須、カテゴリの <code translate="no" v-pre>NotEmpty</code> は <strong>警告</strong>として扱われます。</li>
-<li><code translate="no" v-pre>UsenetClientBase.cs</code> — Radarr は、インデクサーから NZB を取得するときに <code translate="no" v-pre>request.AllowAutoRedirect = true</code>（<code translate="no" v-pre>:51</code>）も設定し、HTTP <code translate="no" v-pre>410 Gone</code> を <code translate="no" v-pre>404</code> と同じように扱います（<code translate="no" v-pre>:63</code>）。<strong>これはインデクサーの話で、SAB の話ではありません。</strong></li>
-<li><code translate="no" v-pre>DownloadClientBase.cs</code> — <code translate="no" v-pre>TestFolder</code> の詳細テキスト内の、リテラルの &quot;Sonarr&quot;/&quot;Radarr&quot; だけ。</li>
-<li><code translate="no" v-pre>RemotePathMappingCheck.cs</code> — ローカライズキーの名前（<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> と <code translate="no" v-pre>RemotePathMappingCheck*</code>）、<code translate="no" v-pre>EpisodeImportFailedEvent</code> と <code translate="no" v-pre>MovieImportFailedEvent</code>、さらに Radarr 独自の <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code>。<strong>判定ロジックは同一です。</strong></li>
-<li><code translate="no" v-pre>DiskProviderBase.cs</code> — <code translate="no" v-pre>FolderWritable</code> のプローブファイルが <code translate="no" v-pre>sonarr_write_test.txt</code> と <code translate="no" v-pre>radarr_write_test.txt</code>（Sonarr は <code translate="no" v-pre>:132</code>、Radarr は <code translate="no" v-pre>:133</code>）。</li>
+<li>
+<p><code translate="no" v-pre>Sabnzbd.cs</code> — <code translate="no" v-pre>:40-52</code>（<code translate="no" v-pre>AddFromNzbFile</code>。Radarr の新しさ判定は
+<code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code>、Sonarr は <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code>）、<code translate="no" v-pre>:190</code>、<code translate="no" v-pre>:251</code>、<code translate="no" v-pre>:265/269/273</code>、<code translate="no" v-pre>:458</code>、そして <code translate="no" v-pre>TestCategory</code> 内のすべての <code translate="no" v-pre>NzbDroneValidationFailure</code> のフィールド名（<code translate="no" v-pre>&quot;TvCategory&quot;</code> → <code translate="no" v-pre>&quot;MovieCategory&quot;</code>）。</p>
+</li>
+<li>
+<p><code translate="no" v-pre>SabnzbdProxy.cs</code> — <code translate="no" v-pre>:50</code>、<code translate="no" v-pre>:122-124</code>、<code translate="no" v-pre>:138-140</code>。</p>
+</li>
+<li>
+<p><code translate="no" v-pre>SabnzbdSettings.cs</code> — デフォルト値は <code translate="no" v-pre>TvCategory = &quot;tv&quot;</code> と <code translate="no" v-pre>MovieCategory = &quot;movies&quot;</code>。
+<code translate="no" v-pre>RecentTvPriority</code>/<code translate="no" v-pre>OlderTvPriority</code> と <code translate="no" v-pre>RecentMoviePriority</code>/<code translate="no" v-pre>OlderMoviePriority</code>
+（どちらも <code translate="no" v-pre>(int)SabnzbdPriority.Default</code> がデフォルト）。バリデーターはそれ以外まったく同じです。<code translate="no" v-pre>Host</code> は有効であること、
+<code translate="no" v-pre>Port</code> は 1〜65535、username が空のときは <code translate="no" v-pre>ApiKey</code> が必須、ApiKey が空のときは <code translate="no" v-pre>Username</code>/<code translate="no" v-pre>Password</code> が必須、
+カテゴリの <code translate="no" v-pre>NotEmpty</code> は<strong>警告扱い</strong>です。</p>
+</li>
+<li>
+<p><code translate="no" v-pre>UsenetClientBase.cs</code> — Radarr はインデクサーから NZB を取得するときに、さらに <code translate="no" v-pre>request.AllowAutoRedirect = true</code>（<code translate="no" v-pre>:51</code>）を設定し、HTTP <code translate="no" v-pre>410 Gone</code> を <code translate="no" v-pre>404</code> と同じように扱います（<code translate="no" v-pre>:63</code>）。<strong>これはインデクサーの話で、SAB の話ではありません。</strong></p>
+</li>
+<li>
+<p><code translate="no" v-pre>DownloadClientBase.cs</code> — <code translate="no" v-pre>TestFolder</code> の詳細テキストにある「Sonarr」/「Radarr」という文字列だけです。</p>
+</li>
+<li>
+<p><code translate="no" v-pre>RemotePathMappingCheck.cs</code> — ローカライズキー名（<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> と <code translate="no" v-pre>RemotePathMappingCheck*</code>）、<code translate="no" v-pre>EpisodeImportFailedEvent</code> と <code translate="no" v-pre>MovieImportFailedEvent</code>、そして Radarr だけ追加の <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code> があります。<strong>判定条件は同一です。</strong></p>
+</li>
+<li>
+<p><code translate="no" v-pre>DiskProviderBase.cs</code> — <code translate="no" v-pre>FolderWritable</code> のプローブファイルが <code translate="no" v-pre>sonarr_write_test.txt</code> と <code translate="no" v-pre>radarr_write_test.txt</code>（Sonarr は <code translate="no" v-pre>:132</code>、Radarr は <code translate="no" v-pre>:133</code>）。</p>
+</li>
 </ul>
-<p><strong>動作上の違いは、実質ひとつだけです:</strong></p>
+<p><strong>実際の動作の違いは 1 か所だけです：</strong></p>
 <ul>
-<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck.cs:51</code>。</strong> Sonarr は <code translate="no" v-pre>PathEquals</code> のときだけ警告しますが、Radarr は、ルートフォルダーが出力フォルダーの祖先にあたる場合も警告します。詳しい表は §6.1 にあります。</li>
+<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck.cs:51</code>。</strong> Sonarr は <code translate="no" v-pre>PathEquals</code> のときだけ警告します。Radarr は、ルートフォルダーが出力フォルダーの祖先にあたる場合も警告します。詳しい表は §6.1 にあります。</li>
 </ul>
-<p>それ以外（モード、パラメーター、JSON の形、列挙型、コンバーター、<code translate="no" v-pre>CheckForError</code>、<code translate="no" v-pre>RemoveItem</code>、<code translate="no" v-pre>DeleteItemData</code>、転送モード、<code translate="no" v-pre>DiskTransferService</code>）はすべて同一です。<strong>一つのエミュレーターで両方に対応できます。</strong></p>
-<p>両方の設定のデフォルト値も同じです: <code translate="no" v-pre>DownloadClientHistoryLimit = 60</code>、<code translate="no" v-pre>RemoveCompletedDownloads = true</code>、<code translate="no" v-pre>RemoveFailedDownloads = true</code>。</p>
+<p>それ以外（モード、パラメーター、JSON の形、enum、コンバーター、<code translate="no" v-pre>CheckForError</code>、<code translate="no" v-pre>RemoveItem</code>、<code translate="no" v-pre>DeleteItemData</code>、転送モード、<code translate="no" v-pre>DiskTransferService</code>）はすべて同一です。<strong>1 つのエミュレーターで両方に対応できます。</strong></p>
+<p>設定のデフォルト値は両方で同一です：<code translate="no" v-pre>DownloadClientHistoryLimit = 60</code>、
+<code translate="no" v-pre>RemoveCompletedDownloads = true</code>、<code translate="no" v-pre>RemoveFailedDownloads = true</code>。</p>
 <hr>
 <h2 id="8-minimal-but-complete-example-payloads">8. 最小限でも完全なサンプルペイロード</h2>
 <p>前提: <code translate="no" v-pre>complete_dir = /mnt/zurg/__magic__/__all__</code>。カテゴリは <code translate="no" v-pre>*</code>、<code translate="no" v-pre>tv</code>、<code translate="no" v-pre>movies</code> で、いずれも <code translate="no" v-pre>dir: &quot;&quot;</code> です。
@@ -2216,19 +2250,17 @@ Sonarr（カテゴリ <code translate="no" v-pre>tv</code>）と Radarr（カテ
 <p><code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> は、エミュレーターが動いている場所だけでなく、<strong>Sonarr/Radarr のホスト上に</strong> ディレクトリとして存在している必要があります。そうしないと <code translate="no" v-pre>RemotePathMappingCheck</code> がエラーを出します。書き込み可能である必要はありません。</p>
 </li>
 </ol>
-<p>(前回の翻訳は、コードスパンが一致しないため却下されました（<code translate="no" v-pre>history_retention_option: &quot;all&quot;</code>）。構造はそのまま正確に保ってください。)</p>
 <h2 id="configuring-a-larger-completion-window">完了ウィンドウを大きくする</h2>
-<p>2つのクライアントはどちらも <code translate="no" v-pre>DownloadClientHistoryLimit</code> の初期値が60です。zurgは完了したあぶれ分を <code translate="no" v-pre>queue</code> に残すとき、この範囲に合わせます。クライアントの上限だけを増やすと、一部のジョブがキューと履歴の両方に表示されてしまい、その場合はキューが優先されます。</p>
-<p>ジョブが大量にたまっている場合は、zurgの <code translate="no" v-pre>sabnzbd.history_limit</code> と各クライアントの <code translate="no" v-pre>DownloadClientHistoryLimit</code> を同じ値（たとえば500）に設定してください。そうすると、1回のポーリングで完了・失敗したジョブをより多く表示できます。複数のクライアントで異なる値を使っている場合は、zurgの値を最も小さいクライアント上限のままにしておきます。この詳細なクライアント設定は、Sonarr v4のダウンロードクライアント設定APIリソースでは公開されていません。保存されている設定を編集する前に、クライアントをバックアップして停止してください。</p>
+<p>両方のクライアントは <code translate="no" v-pre>DownloadClientHistoryLimit</code> の初期値が 60 です。zurg は完了済みで溢れた分を <code translate="no" v-pre>queue</code> に残すときに、この範囲に合わせます。クライアント側の上限だけを増やすと、一部のジョブが queue と history の両方に表示され、その場合は queue が優先されます。</p>
+<p>大量のバックログがある場合は、zurg の <code translate="no" v-pre>sabnzbd.history_limit</code> と各クライアントの <code translate="no" v-pre>DownloadClientHistoryLimit</code> を同じ値（例: 500）に設定してください。そうすると、1 回のポーリングで完了済みと失敗したジョブをより多く表示できます。複数のクライアントで異なる値を使っている場合は、zurg の設定を最も小さいクライアント上限に合わせたままにしてください。この高度なクライアント設定は Sonarr v4 のダウンロードクライアント設定 API リソースには公開されていないため、保存されている設定を編集する前に、バックアップを取ってクライアントを停止してください。</p>
 <div id="configuring-a-larger-completion-window-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">sabnzbd:
   enabled: true
   history_limit: 500</code></pre>
 </doc-codeblock></div>
-<p>初期値は60のままです。0や負の値を指定すると、この初期値が使われます。異なる上限を指定した診断用の履歴リクエストが、設定済みの表示範囲を変えることはありません。クライアントが解決できない警告は、引き続き確認が必要です。範囲を広げると、そうした警告が履歴の枠を使っている間も、他のジョブがインポートまで進めるようになります。</p>
-<p>完了前の可用性チェックでは、各コンテンツファイルの先頭16記事と最後の記事をサンプリングします。これにより、以前の先頭記事のカナリア方式では見逃していたメディアヘッダー内の欠落記事を検出できます。チェックでは、各コンテンツファイルの先頭記事を転送して、記事の識別子と、本文がまだ提供されているかを確認します（プロバイダーが本文を削除していても、記事に対してSTATで応答することがあるためです）。さらに、ファイル数がその数に満たないリリースでは、ランダムに選んだ記事を最大16本文まで追加で取得します。全体では最大64本文までです。記事キャッシュにすでにある本文は、再度取得しません。残りのサンプルはSTATで確認します。すべての記事を検証するわけでも、メディアがデコードできることを証明するわけでもありません。</p>
-<p>STATリクエストはファイルごとにまとめて送るため、サンプル全体で17回ではなく1回のプール予約で済みます。アカウントの接続数の上限は変わりません。まとめて送ったバッチが使えない場合は、個別のSTATに切り替えます。
-サーバー側の障害では、ジョブはキューに残り再試行されます。欠落記事が確定した場合は、完了通知が出る前に失敗したダウンロードとして扱われます。</p>
+<p>初期値は 60 のままです。0 や負の値を指定すると、この初期値が使われます。異なる上限を指定した診断用の history リクエストは、設定済みの範囲を変更しません。クライアントが解決できない警告は引き続き確認が必要です。範囲を広げると、そうした警告が history の枠を占有している間も、他のジョブがインポートに進めるようになります。</p>
+<p>完了前の可用性チェックでは、各コンテンツファイルの最初の 16 記事と最後の記事をサンプリングします。これにより、以前の最初の記事だけを見るカナリアチェックでは見逃していた、メディアヘッダー内の欠落記事を検出できます。各ファイルの最初の記事を取得して、記事の識別子と、本文がまだ提供されているかを確認します（プロバイダーは記事を STAT で応答しつつ、本文を削除している場合があります）。さらに、ファイル数が 16 未満のリリースでは、ランダムに選んだ記事を最大 16 本文まで取得します。全体では最大 64 本文までです。記事キャッシュにすでにある本文は再取得しません。STAT はサンプルの残りをカバーします。すべての記事を検証するものではなく、メディアがデコードできることを証明するものでもありません。STAT リクエストはファイルごとにまとめて送るため、サンプル 17 件ごとではなく 1 回の接続プールの確保で済みます。アカウントの接続上限は引き上げません。まとめたバッチが使えない場合は、個別の STAT にフォールバックします。
+サーバー側の障害の場合、ジョブはキューに残って再試行されます。欠落が確認された記事があれば、最初の完了通知より前に、ダウンロードが失敗として扱われます。</p>
 
                 
                 <!-- Required only on API pages -->

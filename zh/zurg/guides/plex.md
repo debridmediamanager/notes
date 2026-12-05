@@ -75,20 +75,19 @@
 - 刷新流程只会在初始化完成后才运行 STRM 生成和副作用,以避免过早触发 Plex 扫描(`internal/torrent/refresh.go`)。
 
 ## 基础设施与脚本 {#infrastructure--scripts}
-Nginx 示例虚拟主机，用于代理 Plex 流量（`nginx/plex.conf`）。
-
-- `plex_update.sh` 是 `on_library_update: sh plex_update.sh "$@"` 对应的参考部分扫描脚本。把它放在 `docker-compose.yml` 旁边，因为该文件所在的文件夹挂载到了 `/config`，所以脚本已经在容器里了。
-- 在 Windows 上，hook 是通过 PowerShell 运行的，而不是 `/bin/sh`（`pkg/script/script.go`），所以这个脚本在那里不会运行。[Usenet → 让 Plex 指向它](usenet.md#6-point-plex-at-it) 展示了 PowerShell 的写法。
-- 运行 `make integration-test` 和 `make integration-test-media` 时会执行 `integration/plex_integration.sh`。如果主机上没有 Plex 服务器，它会明显地跳过，所以要看输出内容，而不是只看退出码。
-- `scripts/plex-e2e-test.sh` 是一个独立的播放检查脚本，它会从 `config.yml` 中读取 `plex_server_url`/`plex_token`。
+- 用于代理 Plex 流量的 Nginx 虚拟主机示例（`nginx/plex.conf`）。
+- `plex_update.sh` 是 `on_library_update: sh plex_update.sh "$@"` 对应的参考分段扫描脚本。把它放在 `docker-compose.yml` 旁边，这个文件夹会挂载到 `/config`，所以脚本已经在容器里了。在 Windows 上，hook 通过 PowerShell 运行，而不是 `/bin/sh`（`pkg/script/script.go`），所以这个脚本在那里不会运行。[Usenet → 在 Plex 中指定它](usenet.md#6-point-plex-at-it) 展示了 PowerShell 的写法。
+- `integration/plex_integration.sh` 在 `make integration-test` 和 `make integration-test-media` 下运行。如果主机上没有 Plex 服务器，它会明显地跳过，所以要看输出，而不是看退出码。`scripts/plex-e2e-test.sh` 是一个独立的播放检查，它从 `config.yml` 中读取 `plex_server_url`/`plex_token`。
 
 ## 推荐的 Plex 设置 {#recommended-plex-settings}
 
-zurg 在每次 Plex 状态刷新时都会检查并调整这些设置。`plex_settings_policy` 决定它做到什么程度：`off`、`warn`、`guard`（默认）或 `enforce`。设置列表在 `pkg/plex/settings.go`（`RecommendedSettings`）里，策略逻辑在 `pkg/plex/reconcile.go` 里。
+Plex 的默认设置是按本地磁盘来设计的：磁盘一直在线，随时都能读。zurg 的挂载点却不是这样：数据通过 HTTP 从服务商那里取回，rclone 重新连接时，挂载点可能会短暂无法读取。在这种情况下，Plex 的几个默认值会带来实际的问题。
 
-如果 Plex 服务器没有报告某个设置，就会跳过它，所以缺少该设置的 Plex 版本不会被误报为配置有问题。
+zurg 每次 Plex 刷新状态时都会检查这些设置。`plex_settings_policy` 决定它做到什么程度，可选值有 `off`、`warn`、`guard`（默认）和 `enforce`。设置列表在 `pkg/plex/settings.go` 的 `RecommendedSettings` 里，策略逻辑在 `pkg/plex/reconcile.go` 中。
 
-下面 16 个值里有 九 个与 Plex 自带的默认值不同，属于纠正项。其余 七 个与默认值一致，它们是守护项，只有在运维人员手动开启了对应功能时才会触发。这些行在两列里显示相同的值，这并不是错误：Plex 出厂时 `GenerateBIFBehavior` 是 `never`，而用于测量的服务器当时设为 `scheduled`。Plex 会在 `/:/prefs` 里报告每个设置的默认值，所以下表中的「Plex 出厂值」一列是从服务器读取的，而不是假设的（于 2026-09-05 在 Plex 1.42.2 上测得）。
+如果服务器没有报告某个设置，zurg 会跳过它，因此缺少该设置的 Plex 版本不会被误报为配置有误。
+
+下面 16 个值中，有 9 个与 Plex 自身的默认值不同，属于需要纠正的项；其余 7 个与默认值一致，它们是防护项而不是纠正项，只有当管理员手动开启了对应选项时才会触发。这些行的两列值相同，这并不是错误：Plex 出厂时 `GenerateBIFBehavior` 为 `never`，而用来测量的那台服务器当时设置为 `scheduled`。Plex 会在 `/:/prefs` 中报告每项设置自己的默认值，因此下表中的“Plex 出厂”一列是从服务器读取的，而不是假定的（测量于 2026-09-05，Plex 版本 1.42.2）。
 
 ### 关闭某个设置 {#opting-out-of-one-setting}
 

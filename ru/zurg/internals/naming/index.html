@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -470,15 +470,33 @@
 <p>Real-Debrid   <code translate="no" v-pre>internal/realdebrid/types.go</code>
 Name = <code translate="no" v-pre>filename</code>, OriginalName = <code translate="no" v-pre>original_filename</code></p>
 <p>TorBox        <code translate="no" v-pre>internal/torbox/types.go</code>, wireTorrent.originalName
-Name = <code translate="no" v-pre>name</code>. OriginalName = единственная директория, в которой лежат все файлы, если она одна. Файлы в корне дерева берут <code translate="no" v-pre>name</code>, кроме случая с одним файлом без папки: у него используется собственное имя.</p>
+Name = <code translate="no" v-pre>name</code>. OriginalName = единственная папка, в которой
+лежат все файлы, если такая есть ровно одна; файлы в корне
+дерева берут <code translate="no" v-pre>name</code>, кроме одиночного файла без папки, для
+которого используется его собственное имя.</p>
 <p>AllDebrid     <code translate="no" v-pre>internal/alldebrid/types.go</code>, originalName
-То же правило, что и у TorBox, применяется к плоскому списку файлов. Если не сработало, берётся <code translate="no" v-pre>filename</code> из magnet.</p>
+То же правило, что и у TorBox, применяется к плоскому списку
+файлов, а если его нет, берётся <code translate="no" v-pre>filename</code> из magnet.</p>
 <p>NZB           <code translate="no" v-pre>internal/nzb/provider.go</code>
-Name и OriginalName оба равны releaseName, а Hash торрента является id релиза. См. раздел 3.</p>
-<p>Поскольку бэкенды дебрид-сервисов берут OriginalName из корневой папки самого торрента, два аккаунта с одинаковым содержимым дают одинаковое имя папки.</p>
-<p>Что на самом деле значат два поля Real-Debrid. Проверено 2026-08-27 на тестовом аккаунте примерно с 84k торрентов; 252 из них выборочно просмотрены только на чтение через <code translate="no" v-pre>GET /torrents/info</code>: <code translate="no" v-pre>original_filename</code> во всех случаях было тем именем, которое торрент заявлял сам, то есть названием пака или папки, и никогда именем одного файла.</p>
-<p><code translate="no" v-pre>filename</code> — не то. Оно сводится к базовому имени одного файла, и происходит это ровно тогда, когда в торренте из нескольких файлов выбран один файл: 90 из 112 выборочно просмотренных торрентов такой формы, против 0 из 34 с несколькими, но не всеми выбранными файлами, и 0 из 24 со всеми выбранными. На паке из 221 файла, где выбрана одна серия, <code translate="no" v-pre>original_filename</code> показывало <code translate="no" v-pre>Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ</code>, а <code translate="no" v-pre>filename</code> показывало <code translate="no" v-pre>Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv</code>.</p>
-<p>Итак, по умолчанию выдаётся имя пака, а <code translate="no" v-pre>retain_rd_torrent_name: true</code> даёт имя отдельного файла. Поэтому флаг и помечен как устаревший: <code translate="no" v-pre>filename</code> зависит от состояния аккаунта, а ключ доступа — не должен.</p>
+Name и OriginalName оба равны releaseName, а Hash торрента
+является id релиза. Раздел 3.</p>
+<p>Поскольку бэкенды debrid выводят OriginalName из корневой папки самого
+торрента, два аккаунта с одинаковым содержимым дают одинаковое имя папки.</p>
+<p>Что означают два поля Real-Debrid, проверено 2026-08-27 на тестовом аккаунте
+примерно с 84 тысячами торрентов: 252 из них были выбраны выборочно и
+прочитаны только на чтение через <code translate="no" v-pre>GET /torrents/info</code>. <code translate="no" v-pre>original_filename</code>
+во всех случаях было именем, которое торрент объявлял, то есть названием
+пака или папки, и никогда не было именем одного файла. <code translate="no" v-pre>filename</code> ведёт себя
+иначе. Оно сводится к базовому имени одного файла, и происходит это ровно
+тогда, когда в многофайловом торренте выбран один файл: из 112 выбранных
+таким образом торрентов это было в 90 случаях, против 0 из 34 с несколькими,
+но не всеми выбранными файлами, и 0 из 24 со всеми выбранными. На паке из
+221 файла с одной выбранной серией <code translate="no" v-pre>original_filename</code> содержало
+<code translate="no" v-pre>Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ</code>, а <code translate="no" v-pre>filename</code>
+содержало <code translate="no" v-pre>Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv</code>.
+Поэтому по умолчанию вы получаете имя пака, а <code translate="no" v-pre>retain_rd_torrent_name: true</code>
+даёт имя отдельного файла. Именно поэтому флаг помечен как устаревший:
+<code translate="no" v-pre>filename</code> зависит от состояния аккаунта, а ключ доступа от него зависеть не должен.</p>
 <h2 id="3-nzb-release-naming">3. Именование релизов NZB</h2>
 <p><code translate="no" v-pre>internal/nzb/provider.go</code>, releaseName; <code translate="no" v-pre>internal/nzb/parse.go</code></p>
 <p>Id релиза, который также является его Hash, это <code translate="no" v-pre>hex(sha1(lowercase(nzb filename)))</code>
@@ -515,30 +533,20 @@ Name и OriginalName оба равны releaseName, а Hash торрента я�
 <h2 id="6-on-disk-filenames">6. Имена файлов на диске</h2>
 <p><code translate="no" v-pre>internal/torrent/utils.go</code>, sanitizeFilename — штука непрозрачная, и применяется она ТОЛЬКО к файлам, которые zurg пишет на хост (<code translate="no" v-pre>data/&lt;name&gt;.zurgtorrent</code> и дерево STRM), а то, что отдаёт маунт, она не трогает. Она гораздо агрессивнее всего, что описано выше. Релиз, у которого папка на маунте называется <code translate="no" v-pre>Три богатыря</code>, получает файл кэша, в имени которого идёт набор символов подчёркивания плюс суффикс <code translate="no" v-pre>_xxxxxxxx</code>. Этот суффикс нужен, чтобы имя не совпало со следующим тайтлом на кириллице. Это другое пространство имён, и совпадать с маунтом оно не должно.</p>
 <h2 id="7-archive-interiors">7. Содержимое архивов</h2>
-<p>Релиз, который раздаётся из RAR, ZIP или 7z, показывает содержимое архива, а не его тома, и два правила меняют то, как эти элементы называются.</p>
-<p><code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) удаляет ведущие папки, которые оборачивают весь архив. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) показывает единственный обфусцированный основной файл под именем РЕЛИЗА и переносит все записи с тем же базовым именем.</p>
-<p>Что считается обфусцированным, решает <code translate="no" v-pre>looksObfuscated</code> в том же файле. Это порт проверки из SABnzbd в zurg: непонятное имя плюс проверки вокруг него. Ничего не переписывается на диске, а <code translate="no" v-pre>archiveName</code> понимает и собственное написание архива.</p>
+<p>Релиз, который отдаётся из RAR, ZIP или 7z, показывает содержимое архива, а не его тома, и для таких файлов действуют два правила, которые меняют их имена. <code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) убирает ведущие папки, в которые завёрнут весь архив. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) показывает единственный обфусцированный файл под НАЗВАНИЕМ РЕЛИЗА и переносит вместе с ним все записи с тем же основным именем. Что считать обфусцированным, определяет <code translate="no" v-pre>looksObfuscated</code> в том же файле. Это порт теста из SABnzbd в zurg, и он непрозрачен, как и защитные проверки вокруг него. На диске ничего не переписывается, а <code translate="no" v-pre>archiveName</code> определяет и написание самого имени архива.</p>
 <h2 id="8-directory-names">8. Имена папок</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>, <code translate="no" v-pre>internal/torrent/provider_directories.go</code></p>
 <p>Встроенные и зарезервированные:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
-<pre translate="no" class="language-none"><code v-pre class="language-none">__all__          каждый релиз
-__unplayable__   релизы, в которых нет ничего, что можно воспроизвести
-__dump__         сброшенные торренты
+<pre translate="no" class="language-none"><code v-pre class="language-none">__all__          все релизы
+__unplayable__   релизы, в которых нет ничего воспроизводимого
+__dump__         выгруженные торренты
 __downloads__    представление загрузок
-__magic__        записываемый оверлей, единственный каталог, структура которого
-                 хранится, а не вычисляется. Его собственный `__all__` повторяет
-                 библиотеку: в нём каждый релиз из `__all__`, но в виде дерева
-                 каталогов, которое описывают значения `File.Path` его файлов,
-                 а не в плоском виде (`internal/magic/tree.go`). Всё, что лежит
-                 рядом с этим зеркалом, — то, что сохранил пользователь.
-                 Зеркало вычисляется, поэтому в него ничего нельзя записывать;
-                 `MirrorDirectory` в `internal/magic/resolve.go` называет его
-
+__magic__        записываемый оверлей, единственный каталог, раскладка которого хранится, а не вычисляется. Его собственный `__all__` повторяет библиотеку: каждый релиз из `__all__` представлен деревом каталогов, которое описывают значения `File.Path` его файлов, а не сплющенным списком (`internal/magic/tree.go`). Всё, что лежит рядом с этим зеркалом, сохранил пользователь. Зеркало вычисляется, поэтому в него ничего нельзя записать. `MirrorDirectory` в `internal/magic/resolve.go` называет его
 int__all__       внутренний индекс хешей</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>__downloads__</code> и <code translate="no" v-pre>__magic__</code> не являются фильтрами, поэтому их добавляют в корневой список вручную, а <code translate="no" v-pre>__magic__</code> появляется только тогда, когда magic включён. Любое имя, начинающееся с <code translate="no" v-pre>int__</code>, в корневом списке полностью пропускается.</p>
-<p>Для каждого аккаунта есть ещё один каталог: <code translate="no" v-pre>&quot;__&quot; + account name + &quot;__&quot;</code>, например <code translate="no" v-pre>__realdebrid__</code>, <code translate="no" v-pre>__torbox__</code>, <code translate="no" v-pre>__nzb__</code>. Он строится из блока providers. Этот каталог также определяет, откуда читать: файл, открытый в <code translate="no" v-pre>__torbox__</code>, отдаёт TorBox, даже если другой аккаунт содержит тот же релиз и по порядку в конфиге был бы первым. Аккаунт, имя которого совпало бы с зарезервированным, такого каталога не получает, и zurg выводит предупреждение. Всё остальное в корне — это ключ из блока <code translate="no" v-pre>directories:</code>, без изменений.</p>
+<p><code translate="no" v-pre>__downloads__</code> и <code translate="no" v-pre>__magic__</code> не являются фильтрами, поэтому их добавляют в корневой список вручную. <code translate="no" v-pre>__magic__</code> появляется только тогда, когда включён magic. Любое имя, начинающееся с <code translate="no" v-pre>int__</code>, полностью пропускается в корневом списке.</p>
+<p>Для каждого аккаунта есть ещё одно имя: <code translate="no" v-pre>&quot;__&quot; + account name + &quot;__&quot;</code>, то есть <code translate="no" v-pre>__realdebrid__</code>, <code translate="no" v-pre>__torbox__</code>, <code translate="no" v-pre>__nzb__</code>. Оно строится из блока providers. Это имя также определяет, откуда читаются данные: файл, открытый в <code translate="no" v-pre>__torbox__</code>, отдаёт TorBox, даже если другой аккаунт содержит тот же релиз и выиграл бы по порядку в конфиге. Аккаунт, имя которого совпало бы с зарезервированным, такого имени не получает, и zurg выводит предупреждение. Всё остальное в корне — это ключ из блока <code translate="no" v-pre>directories:</code> без изменений.</p>
 <h2 id="9-user-renames">9. Переименования пользователем</h2>
 <p><code translate="no" v-pre>internal/torrent/rename.go</code>, <code translate="no" v-pre>internal/torrent/rename_bulk.go</code></p>
 <p>Переименование — это просто представление, а не изменение чего-либо в аккаунте debrid. Оно хранится как Torrent.Rename или File.Rename и имеет приоритет над всеми вычислениями выше, пока <code translate="no" v-pre>ignore_renames: true</code> не заставит zurg полностью его игнорировать.</p>

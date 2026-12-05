@@ -182,10 +182,13 @@ sudo systemctl stop infinidysk infinidysk-rclone-mount
 
 ## Depois {#afterwards}
 
-Mantenha `{CONFIG_PATH}/blobs/` e o conjunto de NZBs recuperados até você ter feito streaming de uma amostra representativa.
+Mantenha `{CONFIG_PATH}/blobs/` e o seu conjunto de NZBs recuperados até você ter feito streaming
+de uma amostra representativa.
 
-Agora pense na aquisição. O zurg tem um [endpoint compatível com SABnzbd](../guides/sonarr-radarr.md) opcional que o Sonarr e o Radarr podem usar para baixar. Ele substitui o InfiniDysk como cliente de download deles. O grab cai em `__magic__/__all__` e a importação move o arquivo para fora por renomeação. Nada é copiado.
-
-O zurg verifica cada grab antes de informar que ele terminou. Ele pergunta aos servidores de notícias sobre o início e o fim de cada arquivo. Também baixa o primeiro artigo de cada arquivo. São até sessenta e quatro deles, mais alguns a mais no caso de um release com poucos arquivos. Alguns servidores de notícias ainda dizem que um artigo existe depois que o conteúdo foi removido, e só um download mostra isso. Quando pode, o zurg reconstrói um release que perdeu artigos nos seus arquivos PAR2. Um release que ele não consegue reconstruir é informado como **Failed**. Aí o \*arr o coloca na blocklist e pega outro. A verificação é uma amostra e não o post inteiro. Um post que perdeu um trecho que a amostra não alcançou ainda aparece como Completed e falha na leitura que chega ao buraco.
-
-Mantenha as root folders dos \*arrs dentro de `__magic__`. Uma root folder em qualquer outro lugar recebe uma cópia completa de cada importação. No Docker, dê ao \*arr um único volume que contenha todo o mount do zurg. Uma pasta de download e root folders em dois volumes também copiam cada importação. Veja [um volume](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
+Agora pense na aquisição. O zurg tem um [endpoint compatível com SABnzbd](../guides/sonarr-radarr.md) opcional
+que o Sonarr e o Radarr podem usar para baixar. Ele substitui o InfiniDysk como cliente de download. O download cai em
+`__magic__/__all__` e a importação o move dali por renomeação. Nada é copiado.
+O zurg verifica cada download antes de informar que terminou. Ele pergunta aos servidores de news sobre o início e o fim de cada arquivo. Ele também baixa o primeiro artigo
+de cada arquivo. São até sessenta e quatro deles, mais alguns a mais em uma release com poucos arquivos. Alguns servidores de news ainda dizem que um artigo existe depois que o conteúdo foi removido, e só um download mostra isso. O zurg reconstrói uma release com artigos faltando nos seus arquivos PAR2 quando consegue. Uma que ele não consegue reconstruir é informada como **Failed**. Aí o \*arr a coloca na blocklist e baixa outra. A verificação é uma amostra e não o post inteiro. Um post que perdeu um trecho que a amostra não alcançou ainda aparece como Completed e falha na leitura que chega à lacuna.
+Mantenha as root folders dos \*arrs dentro de `__magic__`. Uma root folder em qualquer outro lugar recebe uma cópia completa de cada importação. No Docker, dê ao \*arr um único volume que contenha todo o mount do zurg. Uma pasta de download e root folders em dois volumes também copiam cada importação. Veja
+[um volume](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).

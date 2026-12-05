@@ -146,20 +146,18 @@ Une config déjà présente dans le répertoire est laissée intacte. Ce fichier
 
 ### zurg benchmark-my-setup
 
-Lit de vrais octets comme le ferait un lecteur et affiche la dispersion plutôt qu'un seul chiffre.
+Il lit de vraies données comme le ferait un lecteur et affiche la répartition plutôt qu'un seul chiffre. Il fonctionne en trois phases. D'abord, chaque compte seul. C'est le chiffre à comparer à ce que le service promet. Ensuite, tous les comptes en même temps. Des comptes qui font chacun 70 MiB/s seuls et 25 MiB/s ensemble partagent une même liaison montante saturée. Enfin, il lit via le montage rclone. L'écart avec la première phase correspond à ce que coûtent FUSE et le VFS.
 
-Il tourne en trois phases. D'abord chaque compte seul. C'est le chiffre à comparer à ce que promet le service. Ensuite tous les comptes en même temps. Des comptes qui font chacun 70 MiB/s seuls et 25 MiB/s ensemble partagent une seule liaison montante saturée. Enfin il lit via le montage rclone. L'écart avec la première phase correspond au coût de FUSE et du VFS.
+Les échantillons sont pris à des décalages aléatoires. Chaque couche en dessous met en cache, et relire le même décalage mesurerait le cache au lieu de la liaison.
 
-Les échantillons sont lus à des décalages aléatoires. Chaque couche en dessous met en cache, et relire un même décalage mesurerait le cache au lieu du lien.
+Il n'ajoute et ne supprime rien. Par contre, il utilise votre bande passante. Chaque compte lit la taille d'échantillon multipliée par le nombre d'itérations, deux fois. La phase de montage s'ajoute par-dessus.
 
-Il n'ajoute ni ne supprime rien. Par contre, il consomme ta bande passante. Chaque compte lit la taille d'échantillon multipliée par le nombre d'itérations, deux fois. La phase de montage s'ajoute par-dessus.
-
-| Option | Ce que ça fait |
+| Option | Ce qu'elle fait |
 |---|---|
 | `-n`, `--iterations` | Échantillons par compte et par phase. Valeur par défaut : 3. |
-| `--sample-mb` | MiB lus par échantillon. Valeur par défaut : 128. Utilise 1024 pour dépasser la montée en charge du chunk de lecture de rclone et obtenir un chiffre soutenu pour le montage. |
-| `--provider` | Ne teste que ces comptes, par nom. Répétable. |
-| `--skip-concurrent` | Saute la phase avec tous les comptes. |
+| `--sample-mb` | MiB lus par échantillon. Valeur par défaut : 128. Utilisez 1024 pour dépasser la montée en charge des blocs de lecture de rclone et obtenir un chiffre soutenu pour le montage. |
+| `--provider` | Ne teste que ces comptes, désignés par leur nom. Peut être répété. |
+| `--skip-concurrent` | Saute la phase de tous les comptes. |
 | `--skip-mount` | Saute la phase de montage. |
 | `--json` | Affiche le rapport au format JSON. |
 
@@ -210,19 +208,15 @@ Il lit `data/*.zurgtorrent` ou un ancien fichier de dump. Indiquez un fichier ou
 
 ### zurg nzb-share
 
-Crée un partage de tes NZB que tu peux publier. Le résultat est un dossier contenant un `manifest.json` et un `.nzb.gz` par release, nommé d'après le hash de son contenu.
+Crée une copie partagée de vos NZB que vous pouvez publier. Le résultat est un dossier contenant un `manifest.json` et un fichier `.nzb.gz` par release, nommé d'après son hash de contenu. Chaque NZB est d'abord nettoyé. Les commentaires, les DOCTYPE et les métadonnées de filigrane sont supprimés. Les noms de fichiers d'origine le sont aussi. Les posters et les dates disparaissent également, et chaque fichier reçoit le même newsgroup fixe, car certains indexeurs modifient ces trois éléments à chaque téléchargement. Les marqueurs de compte qu'un indexeur cache dans un sujet, un titre ou un mot de passe sont coupés. Ce que vous publiez nomme la release, jamais le compte qui l'a téléchargée. Les vrais mots de passe d'archive restent, car les destinataires en ont besoin pour lire la release.
 
-Chaque NZB est d'abord nettoyé. Les commentaires, les DOCTYPE et les métadonnées de filigrane sont supprimés. Les noms de fichiers d'origine le sont aussi. Les posters et les dates sont supprimés eux aussi, et chaque fichier reçoit le même groupe de discussion fixe, car certains indexeurs modifient ces trois éléments à chaque téléchargement. Les marques de compte qu'un indexeur cache dans un sujet, un titre ou un mot de passe sont retirées. Ce que tu publies désigne la release, jamais le compte qui l'a téléchargée. Les vrais mots de passe d'archive sont conservés, car les destinataires en ont besoin pour lire la release.
-
-Publie le dossier sur n'importe quel hébergement statique. Un dépôt git fonctionne. Un site Pages ou `rclone serve` aussi.
-
-L'audit de ce qui a été retiré reste sur ta machine et s'affiche ici. Il contient justement les identifiants que le nettoyage sert à supprimer.
+Publiez le dossier sur n'importe quel hébergement statique. Un dépôt git convient. Un site Pages convient aussi, tout comme `rclone serve`. L'audit de ce qui a été retiré reste sur votre machine et s'affiche ici. Il contient justement les identifiants que le nettoyage sert à supprimer.
 
 | Option | Ce qu'elle fait |
 |---|---|
-| `--from` | Le dossier de surveillance à partager. Parcouru récursivement. Par défaut `nzbs`. |
+| `--from` | Le dossier surveillé à partager. Parcouru récursivement. Par défaut `nzbs`. |
 | `--out` | Le dossier de sortie. Par défaut `nzb-share-<timestamp>`. |
-| `--title` | Un titre enregistré dans le manifeste. |
+| `--title` | Un titre enregistré dans le manifest. |
 | `--filter` | Ne partage que les chemins source qui correspondent à cette expression régulière. |
 
 Le tableau de bord peut aussi servir un partage. Voir [Partage public de NZB](config.md#public-nzb-sharing).

@@ -136,19 +136,19 @@ Nirgends ein Engpass, egal wie groß die Bibliothek ist.
 
 ### Auf Play drücken {#press-play}
 
+Ein 7.31 GB großes File, jeweils gelesen auf einer frisch gestarteten Instanz.
+
 | | Real-Debrid | AllDebrid | TorBox |
 |---|---|---|---|
 | Kaltes Öffnen, 1 MB | 1.294 s | **0.476 s** | 0.565 s |
 | Zeit bis zum ersten Byte, 64 MB | **0.158 s** | 0.203 s | 0.208 s |
 | Scrub, Median aus 8 | 0.343 s | **0.259 s** | 0.356 s |
-| Warmes erneutes Lesen, 64 MB | 2.065 s | 2.163 s | **1.960 s** |
+| Warmes Neulesen, 64 MB | 2.065 s | 2.163 s | **1.960 s** |
 | ffprobe | 1.98 s | 1.34 s | **0.99 s** |
 | RSS | 75 MB | **30 MB** | 50 MB |
 
-**Das warme erneute Lesen ist genauso langsam wie das kalte Lesen.** Beim Usenet-Pfad kommt
-ein wiederholtes Lesen in 0.05-0.17 s aus dem 512-MB-LRU zurück. Hier kostet es dagegen einen
-vollen Abruf, weil der Debrid-Pfad den CDN-Traffic nur durchreicht und nichts zwischenspeichert. Mit `rclone_enabled: false`
-läuft das nur über zurg allein. In einer normalen Installation fängt der VFS-Cache von rclone das ab. Als Eigenschaft von zurg selbst gibt es aber gar keinen Warm-Pfad.
+**Das warme Neulesen ist genauso langsam wie das kalte Lesen.** Auf dem Usenet-Pfad kommt ein wiederholtes Lesen
+in 0.05-0.17 s aus dem 512 MB großen LRU-Cache zurück. Hier kostet es dagegen einen vollen Abruf, weil der Debrid-Pfad den CDN nur durchreicht und nichts zwischenspeichert. Mit `rclone_enabled: false` läuft das nur über zurg allein. In einer normalen Installation fängt der VFS-Cache von rclone das ab. Als Eigenschaft von zurg selbst gibt es aber gar keinen warmen Pfad.
 
 ### Durchsatz {#throughput}
 
@@ -386,17 +386,20 @@ Der Fall, vor dem man sich fürchten sollte: Ein Scan gegen einen gerade fehlerh
 
 ## Fehler, die dieser Durchlauf aufgedeckt hat {#defects-this-run-surfaced}
 
-1. **Ein vorübergehendes 503 hinterlässt ein Release als leeren Ordner.** 85 x 503 während eines kalten Builds haben 84 Releases in `broken_torrent` gebracht, und ein kaputtes Release wird ohne Dateien aufgelistet. Mit deaktivierter Reparatur verschwindet es nie; mit aktivierter wird es erst gelöscht, wenn ein Durchlauf es erreicht. Bei TorBox gibt es gar keinen Weg zur erneuten Prüfung (`StoredLinksCanRot: false`), und das eine dort kaputte Release war 68 Minuten später immer noch kaputt, obwohl der Anbieter es als gecacht und vorhanden meldete.
-2. **Das Aufräumen der Download-Einträge ist kaputt, und die Kosten summieren sich.** 3,992 `unrestrict/link`-Aufrufe stehen 23 `downloads/delete`-Aufrufen gegenüber, und **22 von diesen 23 gaben 404 zurück**. Die Bereinigung löscht also IDs, die es nicht gibt. Das Konto ist über zwei weitere kalte Builds von 12.469 Einträgen auf **18.768** gewachsen, und zurg lädt beim Start die ganze Liste seitenweise zu je 5.000. Dadurch wird aus dem Leck ein Startaufwand, der mit ihm wächst.
-3. **589 Ratenlimit-Ablehnungen in einem kalten Build.** Alle betreffen `unrestrict/link`, etwa 8% des Durchlaufs. Der Standardwert `api_rate_limit_per_minute: 250` hält unrestrict nicht innerhalb des echten Limits von Real-Debrid. Diese Ablehnungen und die 503er sind dasselbe Ereignis, das Punkt 1 auslöst.
-4. **Ein Start während eines Anbieter-Ausfalls ergibt ein leeres Mount**, und ein Lesezugriff auf Real-Debrid oder AllDebrid hängt dann, bis das eigene Timeout des Clients greift, statt sofort zu scheitern. TorBox antwortet in 35 ms mit 400.
-5. ~~**AllDebrid bringt keine gleichzeitigen Lesezugriffe auf verschiedene Dateien mehr zu Ende.**~~ **Zurückgezogen am 23.08.2026 — siehe den Hinweis unter „Mehrere Leser, verschiedene Dateien" weiter oben.** Die Ursache waren drei null-geroutete AllDebrid-CDN-Hosts mit 15,6% der Links, kein Concurrency-Limit. Direkt nachgetestet löst AD 24 gleichzeitige verschiedene Links zu 100% auf und hält 24/24 Streams. Der ursprüngliche Text bleibt unten zur Dokumentation erhalten.
+Nach Kosten sortiert.
 
-   2 von 4, 3 von 8, 4 von 12. Dieselben Stufen bei *einer einzelnen* Datei sind in Ordnung (4/4, 8/8). Die Grenze liegt also bei der gleichzeitigen Link-Auflösung, nicht bei der Bandbreite oder einem Limit pro Torrent. Vier gleichzeitig laufende Dateien sind für einen Haushalt ein ganz normaler Abend.
-6. **Ein Release mit mehreren Konten wird immer vom selben Konto ausgeliefert.** `File.PrimarySource` gibt `Sources[0]` zurück, die Wahl fällt also auf das Konto, das zuerst gesehen wurde. Geprüft: 7 von 7 Korpus-Releases wurden von Real-Debrid ausgeliefert, obwohl AllDebrid und TorBox identische Kopien hatten. Es wählt nie das schnellere oder weniger ausgelastete Konto.
-7. **Failover funktioniert nur in eine Richtung und nie inline.** Als Real-Debrids CDN Anfragen ablehnte, wechselten Lesezugriffe zu AllDebrid. Als das CDN von AllDebrid ablehnte, wurden 0 von 3 Lesezugriffen bedient, und jeder gab in 0,1 s 500 zurück, ohne die beiden Konten zu versuchen, die dieselbe Datei hatten. Nur Real-Debrid setzt `StoredLinksCanRot`, also werden nur dessen Links beim Aktualisieren erneut geprüft, und nur dessen Fehler stufen eine Quelle herab. Der Lesepfad versucht bei einem Fehler nie ein zweites Konto.
-8. **Der Netzwerktest beim Start läuft für jedes Backend.** 88 HEAD-Anfragen an Real-Debrid-Download-Hosts laufen auf einer reinen TorBox- und einer reinen AllDebrid-Instanz, die das Ergebnis gar nicht brauchen.
-9. **Der eigene PROPFIND-href einer Collection liefert 404.** zurg gibt `<d:href>/all/…</d:href>` aus und lässt das `/dav`-Präfix weg. Ein Abruf dieses Pfads gibt 404 zurück. Kinder werden als nackte relative hrefs ausgegeben, sodass nur der Selbsteintrag falsch ist. RFC 4918 verlangt einen href, den ein Client auflösen kann. rclone und Plex kommen nur damit klar, weil sie ihn nicht verwenden.
+1. **Ein vorübergehendes 503 hinterlässt ein Release als leeren Ordner.** 85 x 503 bei einem kalten Build haben 84 Releases in `broken_torrent` geschoben, und ein kaputtes Release wird ohne Dateien aufgelistet. Bei deaktivierter Reparatur wird es nie gelöscht. Bei aktivierter Reparatur wird es nur gelöscht, wenn ein Durchlauf es erreicht. Bei TorBox gibt es überhaupt keinen Weg zur erneuten Prüfung (`StoredLinksCanRot: false`), und das eine dort kaputte Release war noch 68 Minuten später kaputt, obwohl der Anbieter es als gecacht und vorhanden meldete.
+2. **Die Bereinigung der Download-Einträge ist kaputt, und die Kosten summieren sich.** 3.992 `unrestrict/link` stehen 23 `downloads/delete` gegenüber, und **22 dieser 23 gaben 404 zurück**. Die Bereinigung löscht also IDs, die es nicht gibt. Der Account ist bei zwei weiteren kalten Builds von 12.469 Einträgen auf **18.768** gewachsen, und zurg lädt beim Start die ganze Liste seitenweise zu je 5.000 Einträgen. Damit wird der Leak zu Startkosten, die mit ihm wachsen.
+3. **589 Ablehnungen wegen Rate-Limit bei einem kalten Build.** Alle betreffen `unrestrict/link`, etwa 8 % des Durchlaufs. Der Standardwert `api_rate_limit_per_minute: 250` hält unrestrict nicht innerhalb des echten Limits von Real-Debrid. Diese Fälle und die 503er sind dasselbe Ereignis, das Defekt 1 auslöst.
+4. **Der Start während eines Anbieterausfalls ergibt ein leeres Mount**, und ein Lesezugriff auf Real-Debrid oder AllDebrid hängt dann, bis das eigene Timeout des Clients greift, statt schnell zu scheitern. TorBox antwortet in 35 ms mit 400.
+5. ~~**AllDebrid stoppt bei gleichzeitigen Lesezugriffen auf verschiedene Dateien.**~~ **Zurückgezogen am 2026-08-23 — siehe den Hinweis unter „Mehrere Leser, verschiedene Dateien“ oben.** Die Ursache waren drei null-geroutete AllDebrid-CDN-Hosts, auf denen 15,6 % der Links lagen, und kein Limit für gleichzeitige Verarbeitung. Bei einer direkten Nachprüfung löst AD 24 gleichzeitige verschiedene Links zu 100 % auf und hält 24/24 Streams durch. Der ursprüngliche Text bleibt unten zur Dokumentation erhalten.
+
+   2 von 4, 3 von 8,
+   4 von 12. Dieselben Stufen gegen eine *einzelne* Datei sind in Ordnung (4/4, 8/8). Das Limit liegt also bei der gleichzeitigen Link-Auflösung und nicht bei der Bandbreite oder einer Obergrenze pro Torrent. Vier gleichzeitig laufende Dateien sind für einen Haushalt ein ganz normaler Abend.
+6. **Ein Release mit mehreren Accounts wird immer vom selben Account ausgeliefert.** `File.PrimarySource` gibt `Sources[0]` zurück, die Wahl fällt also auf den zuerst gesehenen Account. Geprüft: 7 von 7 Korpus-Releases wurden von Real-Debrid ausgeliefert, obwohl AllDebrid und TorBox identische Kopien hielten. Es wird nie der schnellere oder weniger ausgelastete Account gewählt.
+7. **Failover funktioniert nur in eine Richtung und nie inline.** Als die CDN von Real-Debrid ablehnte, wechselten Lesezugriffe zu AllDebrid. Als die von AllDebrid ablehnte, wurden 0 von 3 Lesezugriffen bedient, und jeder gab in 0,1 s 500 zurück, ohne die beiden Accounts auszuprobieren, die dieselbe Datei hielten. Nur Real-Debrid setzt `StoredLinksCanRot`, also werden nur dessen Links bei der Aktualisierung erneut geprüft, und nur dessen Fehler stufen eine Quelle herab. Im Lesepfad wird bei einem Fehler nie ein zweiter Account versucht.
+8. **Der Netzwerktest beim Start läuft für jedes Backend.** 88 HEAD-Anfragen gegen Real-Debrid-Download-Hosts auf einer reinen TorBox- und einer reinen AllDebrid-Instanz, die das Ergebnis gar nicht brauchen.
+9. **Der eigene PROPFIND-href einer Collection liefert 404.** zurg gibt `<d:href>/all/…</d:href>` aus und lässt das Präfix `/dav` weg. Ein Abruf dieses Pfads gibt 404 zurück. Kinder werden als nackte relative hrefs ausgegeben, daher ist nur der Eintrag für das Element selbst falsch. RFC 4918 verlangt einen href, den ein Client auflösen kann. rclone und Plex kommen nur zurecht, weil sie ihn nicht verwenden.
 10. **`user`/`user/me` wird bei jedem Start dreimal aufgerufen**, kalt oder warm, bei TorBox und AllDebrid gleichermaßen.
 
 ## Keine Fehler, aber gut zu wissen {#not-defects-but-worth-knowing}

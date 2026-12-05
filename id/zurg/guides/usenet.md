@@ -289,9 +289,11 @@ Hanya file yang jelas merupakan rilisan yang diganti namanya: entri terbesar di 
 
 ### Mengganti dan menghapus {#replacing-and-removing}
 
-- **Menghapus** NZB dari `nzbs/` akan menghapus rilis itu dari library, membuang reader dan article cache-nya, serta melupakan byte hasil perbaikan yang dulu disimpannya.
-- **Menghapus rilis Usenet dari Dashboard akan menghapus file `.nzb` dari disk.** Tidak ada tempat lain untuk file itu. Ini berbeda dengan menghapus torrent dari akun debrid, yang file-nya tetap ada di layanan.
-- **Mengganti NZB di tempat adalah cara yang lambat.** Menimpa file tidak mengubah direktori, jadi watch di atas tidak akan mendeteksinya. Yang mendeteksi adalah pengecekan perubahan berkala, yang membaca waktu modifikasi file dan mem-parse ulang file tersebut, yaitu pada pengecekan `check_for_changes_every_secs` pertama yang terjadi lebih dari 15 detik setelah pembacaan direktori terakhir (sekitar 30 detik pada pengaturan default). Menghapus file lama lalu menambahkan file baru terdeteksi dalam satu atau dua detik, dan itu juga yang dilakukan indexer atau endpoint SABnzbd.
+- **Menghapus** NZB dari `nzbs/` akan menghapus rilis itu dari library, membuang cached reader dan article cache-nya, serta melupakan byte hasil repair yang disimpannya.
+- **Menghapus rilis Usenet dari Dashboard akan menghapus file `.nzb` dari disk.** Tidak ada tempat lain untuk file itu. Ini berbeda dengan menghapus torrent dari akun debrid, di mana file tetap ada di layanan.
+- **Mengganti NZB secara langsung adalah cara yang lambat.** Menimpa file tidak mengubah direktori, jadi watch di atas tidak bisa mendeteksinya. Yang mendeteksinya adalah pengecekan perubahan berkala, yang membaca waktu modifikasi file dan mem-parse ulang file tersebut, yaitu pada pengecekan `check_for_changes_every_secs` pertama yang terjadi lebih dari 15 detik setelah pembacaan direktori terakhir (sekitar 30 detik dengan pengaturan default). Menghapus file lama lalu menambahkan file baru akan terdeteksi dalam satu atau dua detik, dan inilah yang memang dilakukan indexer atau endpoint SABnzbd.
+
+---
 
 ## 4. Tempat rilis muncul di mount {#4-where-releases-land-in-the-mount}
 
@@ -432,7 +434,9 @@ Untuk mount ini kamu butuh host Linux. Docker Desktop di macOS dan Windows menja
 
 ## 6. Arahkan Plex ke sana {#6-point-plex-at-it}
 
-1. **Berikan kredensial Plex ke zurg**, supaya zurg bisa meminta Plex memindai hanya path yang berubah, alih-alih membuatmu menunggu pemindaian penuh berkala. Cara termudah adalah lewat alur autentikasi Plex di Dashboard, yang akan menulis nilainya kembali ke `config.yml`:
+Tidak ada yang khusus Usenet di sini kecuali subbagian terakhir, tapi urutannya penting.
+
+1. **Berikan kredensial Plex kamu ke zurg**, supaya zurg bisa meminta Plex memindai hanya path yang berubah, bukan membuatmu menunggu pemindaian penuh berkala. Paling mudah lewat alur autentikasi Plex di Dashboard, yang menulis nilainya kembali ke `config.yml`:
 
    ```yaml
    plex_server_url: "http://localhost:32400"
@@ -444,14 +448,14 @@ Untuk mount ini kamu butuh host Linux. Docker Desktop di macOS dan Windows menja
    - Movies → `/mnt/zurg/movies` (`/Volumes/Zurg/movies` di macOS, `Z:\movies` di Windows)
    - TV Shows → `/mnt/zurg/shows` (`/Volumes/Zurg/shows` di macOS, `Z:\shows` di Windows)
 
-   Di Windows, Plex hanya bisa melihat `Z:` jika berjalan di sesi logon yang sama dengan zurg. Task logon dari `zurg setup` memastikan hal itu. Lihat [aturan sesi](../setup/windows.md#keeping-it-running-the-session-rules).
+   Di Windows Plex hanya melihat `Z:` jika berjalan di sesi logon yang sama dengan zurg, yang didapat dari logon task milik `zurg setup`: lihat [aturan sesi](../setup/windows.md#keeping-it-running-the-session-rules).
 
-   Rilis yang sama muncul di setiap direktori yang filternya cocok *dan* di bawah `__all__` dan `__nzb__`. Jika Plex diarahkan ke root, file yang sama akan dipindai berulang kali.
+   Rilis yang sama muncul di setiap direktori yang filter-nya cocok *dan* di bawah `__all__` dan `__nzb__`. Kalau kamu arahkan Plex ke root, file yang sama akan dipindai berkali-kali.
 
-3. **Atur dua opsi library** di Edit → Advanced untuk setiap library:
+3. **Atur dua opsi library** di Edit → Advanced tiap library:
 
-   - **Hilangkan centang "Empty trash automatically after every scan".** Ini yang paling penting. Jika mount bermasalah sebentar saat Plex sedang memindai (misalnya zurg restart atau rclone di-remount), Plex akan menganggap semua file sudah dihapus. Dengan auto-empty aktif, file langsung dihapus permanen. Dengan opsi ini mati, file tetap ada di trash dan kembali saat mount pulih. Ini pernah membuat library berisi 30,000 item hilang.
-   - **Hilangkan centang "Generate video preview thumbnails".** Setiap thumbnail butuh seek ke seluruh file. Di Usenet, itu berarti membaca penuh rilis lewat jatah koneksimu.
+   - **Hilangkan centang "Empty trash automatically after every scan".** Ini yang paling penting. Jika mount sebentar bermasalah saat Plex memindai — misalnya zurg restart atau rclone remount — Plex menganggap semua file sudah terhapus. Dengan auto-empty aktif, file langsung dihapus permanen; dengan opsi ini mati, file tetap di trash dan kembali saat mount pulih. Hal ini pernah merugikan library dengan 30.000 item.
+   - **Hilangkan centang "Generate video preview thumbnails".** Setiap thumbnail adalah seek ke seluruh file; di Usenet itu berarti membaca penuh rilisnya lewat kuota koneksimu.
 
 4. **Jangan pernah restart zurg saat Plex sedang memindai.** Cek dulu sebelum melakukannya:
 
@@ -461,7 +465,7 @@ Untuk mount ini kamu butuh host Linux. Docker Desktop di macOS dan Windows menja
    curl -s "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN" | grep -o 'refreshing="1"' | wc -l
    ```
 
-   Di Windows, jalankan ini di PowerShell dari folder zurg:
+   Di Windows, di PowerShell dari folder zurg:
 
    ```powershell
    $TOKEN = ((Select-String -Path config.yml -Pattern '^plex_token:').Line -split '\s+')[1].Trim('"', "'")
@@ -469,27 +473,29 @@ Untuk mount ini kamu butuh host Linux. Docker Desktop di macOS dan Windows menja
    @((Invoke-RestMethod "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN").MediaContainer.Directory | Where-Object refreshing -eq 1).Count
    ```
 
-   Jika sesi menampilkan `size="0"` (`0` di Windows) dan hitungan yang di-refresh menunjukkan `0`, berarti aman. Jika baris sesi tidak menampilkan apa pun, Plex menolak token atau tidak merespons, dan `0` di bawahnya tidak berarti apa-apa. Periksa `plex_token` sebelum restart. (PowerShell menampilkannya sebagai error `401`.) (Gunakan `grep -o … | wc -l`, bukan `grep -c`. grep keluar dengan kode non-zero saat tidak menemukan apa-apa, dan itu justru kondisi *baik*. Jika tidak, rantai `&&` akan terhenti tepat sebelum restart yang seharusnya dijaga.)
+   Jika sessions di `size="0"` (`0` di Windows) dan hitungan yang terus diperbarui `0`, berarti aman. Jika baris sessions tidak mencetak apa pun sama sekali, Plex menolak token atau tidak merespons, dan `0` di bawahnya tidak berarti apa-apa: cek `plex_token` sebelum restart. (PowerShell menampilkan penolakan itu sebagai error `401`.) (Gunakan `grep -o … | wc -l`, bukan `grep -c`: grep keluar dengan status non-zero saat tidak menemukan apa-apa, yang justru kondisi *baik*, dan akan menggagalkan rantai `&&` tepat sebelum restart yang seharusnya dijaga.)
 
-5. **Pemindaian parsial.** `on_library_update` menerima setiap path yang berubah. `plex_update.sh` di root repo adalah skrip referensinya:
+5. **Pemindaian parsial.** `on_library_update` menerima setiap path yang berubah; `plex_update.sh` di root repo adalah skrip acuannya:
 
    ```yaml
    on_library_update: sh plex_update.sh "$@"
    ```
 
-   Skrip ini membutuhkan `curl`, `xmllint`, dan `python3`, yang sudah ada di Docker image. Baris `zurg_mount` juga harus diatur ke path mount-mu. Di Windows, hook dijalankan di PowerShell, bukan `sh`, jadi skrip ini tidak berjalan di sana. Setiap path yang berubah masuk sebagai satu elemen `$args`, relatif terhadap mount, dengan garis miring maju (`movies/Big Buck Bunny`). Berikan path-path itu ke skrip PowerShell dengan `@args`:
+   Skrip ini membutuhkan `curl`, `xmllint`, dan `python3`, yang sudah ada di Docker image, serta baris `zurg_mount` yang diatur ke path mount kamu. Di Windows hook berjalan di PowerShell, bukan `sh`, jadi skrip ini tidak berjalan di sana. Setiap path yang berubah masuk sebagai satu elemen `$args`, relatif terhadap mount dan memakai garis miring maju (`movies/Big Buck Bunny`); berikan ke skrip PowerShell dengan `@args`:
 
    ```yaml
    on_library_update: '& C:\zurg\my_update.ps1 @args'
    ```
 
-   zurg sudah meminta Plex memindai path yang berubah setelah langkah 1 selesai dan `mount_path` diatur. Jadi hook hanya perlu untuk keperluan lain.
+   zurg sudah meminta Plex memindai path yang berubah setelah langkah 1 selesai dan `mount_path` diatur, jadi hook hanya perlu untuk hal lain.
 
-**Yang tidak akan didapat Plex dari konten Usenet:** Tidak ada apa pun sampai zurg menganalisisnya (lihat bagian 4). Jadi Plex mungkin melakukan analisis sendiri saat pertama kali diputar, seperti yang dilakukannya untuk file lokal lainnya. Ukuran file akan stabil tak lama setelah rilis dipindai. Daftar pertama mungkin menampilkan perkiraan murah berdasarkan jumlah artikel, lalu panjang yang tepat menyusul. Panjang itu diambil dari recovery index jika ada, dan jika tidak, dari satu artikel per file. Untuk arsip multi-volume besar yang recovery index-nya sudah mencantumkan panjang tepat setiap file, satu volume yang sudah diverifikasi bisa menentukan jarak artikel (stride) yang sama. Setiap volume lain akan memeriksa inferensi itu terhadap header-nya sendiri sebelum menyajikan byte pertamanya. Begitu sebuah panjang tercatat, library diberi tahu bahwa rilis berubah, sehingga mount dan Plex sama-sama melihat panjang yang sebenarnya. zurg memproses hingga delapan rilis sekaligus, dan tidak pernah lebih dari jumlah koneksi akun. Ini berlaku untuk akun dengan dua belas koneksi atau kurang. Akun yang lebih besar memproses lebih banyak: dua belas rilis untuk 16 koneksi, enam belas mulai dari 20 koneksi. Saat akuisisi memeriksa rilis dengan news server, pemeriksaan itu antre bersama sizing dan read-ahead ini. Pemeriksaan tidak pernah mengambil koneksi yang disimpan untuk read yang sedang ditunggu pemutar.
+**Yang tidak akan didapat Plex dari konten Usenet:** belum ada apa-apa sampai zurg menganalisisnya (lihat bagian 4), jadi Plex mungkin melakukan analisis sendiri saat pertama diputar, seperti untuk file lokal lainnya. Ukuran file menjadi stabil tak lama setelah rilis dipindai: listing pertama mungkin menampilkan perkiraan murah dari jumlah artikel, dan panjang yang tepat menyusul — dari recovery index jika ada, dan jika tidak, dari satu artikel per file. Untuk arsip multi-volume besar yang recovery index-nya sudah mencantumkan setiap panjang yang tepat, satu volume yang terverifikasi bisa menetapkan stride artikel bersama; setiap sibling memeriksa inferensi itu terhadap header-nya sendiri sebelum menyajikan byte pertamanya. Begitu sebuah panjang tercatat, library diberi tahu bahwa rilis berubah, sehingga mount dan Plex sama-sama melihat panjang yang sebenarnya. zurg memproses hingga delapan rilis sekaligus (tidak pernah lebih dari jumlah koneksi akun) pada akun dengan dua belas koneksi atau kurang, dan lebih banyak pada akun yang lebih besar (dua belas pada 16 koneksi, enam belas mulai dari 20), dan ketika akuisisi memeriksa rilis dengan news server, pemeriksaan itu mengantre di samping sizing dan read-ahead ini serta tidak pernah mengambil koneksi yang disimpan untuk pembacaan yang sedang ditunggu player.
 
 ### Jellyfin / Emby / Infuse
 
-Jellyfin dan Emby memakai `jellyfin_server_url` / `jellyfin_token` dan `emby_server_url` / `emby_token`, lalu menerima notifikasi scan yang sama; lihat [jellyfin.md](jellyfin.md). Infuse bisa langsung diarahkan ke `http://<host>:9999/dav/` tanpa perlu rclone sama sekali.
+Jellyfin dan Emby memakai `jellyfin_server_url` / `jellyfin_token` dan `emby_server_url` / `emby_token`, lalu menerima notifikasi pemindaian yang sama; lihat [jellyfin.md](jellyfin.md). Infuse bisa langsung diarahkan ke `http://<host>:9999/dav/` dan melewati rclone sepenuhnya.
+
+---
 
 ## 7. Ketika sebuah artikel hilang {#7-when-an-article-is-missing}
 
@@ -530,22 +536,29 @@ Rilis yang NZB-nya tidak punya file PAR2 dan kamu tidak punya akun server berita
 
 | | |
 |---|---|
-| Satu stream, file langsung | ~100 Mbit/s |
-| Satu stream, dari set RAR | 90–106 Mbit/s |
-| Dua stream bersamaan, total | ~124 Mbit/s |
+| Aliran tunggal, file langsung | ~100 Mbit/s |
+| Aliran tunggal, dari set RAR | 90–106 Mbit/s |
+| Dua aliran bersamaan, agregat | ~124 Mbit/s |
 
-Jatah koneksi menentukan batas pertama untuk kecepatan single-stream. zurg menjaga jatah itu tetap terisi dengan mengatur read-ahead dalam artikel dan byte: posting artikel kecil untuk arsip mendapat jangkauan minimal 64 MiB, sementara posting berukuran beberapa megabyte tetap memakai jendela koneksi-dan-pipeline yang sudah ada. Jadi:
+Diukur dengan akun berita live yang punya jatah koneksi besar:
 
-- **Atur `connections` sesuai jumlah koneksi paket kamu.** Ini adalah pengaturan utama untuk tuning. Delapan koneksi tidak akan cukup untuk men-stream remux.
-- **Dua akun primary itu saling menambah.** Pembacaan diatur sesuai gabungan jatah koneksi dari akun non-`backup` yang memakai `priority` terendah yang aktif. Jadi penyedia unlimited kedua dengan priority yang sama juga menaikkan batas atas, sekaligus menutupi celah retensi dari yang pertama. Akun `backup` tidak dihitung.
-- **`warm_connections` (4 secara default) membeli latency, bukan throughput.** Ia menahan sejumlah koneksi tetap terbuka, idle, dan sudah terautentikasi, sehingga read pertama setelah start atau setelah jeda lama tidak menghabiskan ~0.8 detik untuk dial sebelum byte pertama: 1.5 detik sampai byte pertama saat dingin, dibanding 0.15 detik saat hangat. Setelah stream berjalan, ia tidak mengubah apa pun.
-- **Dial yang memang terjadi dipaku ke satu backend, sehingga TLS session-nya bisa di-resume.** Satu dial memakan sekitar 0.8 detik, diukur dengan server news live pada 2026-08-29: 106ms TCP, 213ms TLS handshake, 256ms greeting, 218ms untuk dua pertukaran `AUTHINFO`. Hostname provider adalah rotasi (yang satu ini resolve ke 11 alamat), dan TLS session ticket hanya berlaku di mesin yang mengeluarkannya. Jadi dial ulang ke alamat mana pun yang pertama kali diberikan resolver hanya me-resume **0 dari 3** sesi, sementara dial ulang ke alamat yang sama me-resume **3 dari 3**. Setiap akun sekarang dial ulang ke alamat tempat koneksi terakhirnya berasal, dan itu menghemat **110–140ms di setiap dial ulang**. Handshake yang di-resume memakan 109–141ms, dibanding 225–261ms untuk handshake penuh. Server dengan round trip ~18ms akan menghemat lebih sedikit. Pin dilepas dan nama di-resolve ulang begitu alamat itu berhenti merespons, jadi tidak ada yang terkunci ke mesin yang sudah dipensiunkan provider. Penolakan yang sampai ke NNTP, seperti akun yang sudah mencapai batas koneksinya atau password yang ditolak, tetap mempertahankan pin, karena itu jawaban dari akun, bukan dari backend. Setiap dial mencatat fasenya di level debug, termasuk `resumed=`.
-- `cache_size_mb` (default 512) dipakai bersama oleh semua file yang sedang dibaca. Naikkan jika kamu menjalankan beberapa stream bersamaan. Ini tidak membuat satu stream lebih cepat. Speculative read boleh memakai paling banyak setengahnya untuk paling banyak dua reader, sisanya disisakan untuk artikel yang sudah dikonsumsi atau akan segera dikonsumsi.
-- Apakah sebuah rilis dikemas RAR atau diposting sebagai file biasa sekarang tidak terlalu berpengaruh pada throughput.
+Jatah koneksi menentukan batas pertama kecepatan satu aliran. zurg menjaga jatah itu tetap terisi dengan mengatur read-ahead dalam jumlah artikel dan byte: posting arsip dengan artikel kecil mendapat jangkauan minimal 64 MiB, sedangkan posting berukuran beberapa megabyte tetap memakai jendela koneksi-dan-pipeline yang sudah mereka punya. Jadi:
 
-**Satu artikel lambat tidak lagi menghentikan stream.** Sebuah sequential read dengan rata-rata ~90 MB/s tetap bisa turun ke 1–5 MB/s selama sekitar satu detik setiap kali, dan setiap penurunan itu penyebabnya sama: sebuah artikel berhenti datang sementara koneksi lain menyelesaikan artikel mereka lalu idle. Ketika sebuah read sudah menunggu satu artikel lebih lama dari yang biasanya diperkirakan reader itu, zurg meminta artikel yang sama ke **koneksi kedua** dan melayani jawaban mana pun yang datang lebih dulu. Batch pipelined yang macet bisa menahan beberapa artikel playhead berturut-turut di socket mati yang sama, jadi hingga lima artikel berbeda dari satu reader boleh di-hedge bersamaan, atau satu sampai dua pada post yang artikelnya di bawah 1 MiB. Satu artikel tidak pernah diminta dua kali. Akun tetap hanya membayar untuk paling banyak 20 permintaan kedua per menit. Deadline tetap dua kali lipat dari waktu tunggu terakhir reader itu sendiri, tidak pernah kurang dari 250 ms (125 ms untuk post yang artikelnya di bawah 1 MiB) dan tidak pernah lebih dari 2 s. Hanya read yang benar-benar ditunggu client yang di-hedge. Read-ahead, prefetch volume berikutnya, dan repair tidak. Artikel yang baru saja *ditolak* server juga tidak di-hedge: artikel itu sudah menunggu konfirmasinya sendiri satu detik kemudian, dan meminta di dalam jendela itu tidak membuktikan apa-apa. Setiap hedge menulis satu baris di level debug yang menyatakan berapa lama read tadi terblokir, dan baris berikutnya menyatakan apakah permintaan kedua yang menang.
+- **Atur `connections` sesuai jumlah asli paket Anda.** Ini adalah tombol penyetelan utamanya. Delapan koneksi tidak akan cukup untuk streaming remux.
+- **Dua akun utama saling menjumlahkan.** Pembacaan dijalankan pada gabungan jatah akun non-`backup` yang berbagi `priority` terendah yang aktif, jadi penyedia tanpa batas kedua dengan `priority` yang sama akan menaikkan batas atas sekaligus menutup celah retensi milik yang pertama. Akun `backup` tidak dihitung di dalamnya.
+- **`warm_connections` (4 secara default) membeli latensi, bukan throughput.** Ia menjaga koneksi sebanyak itu tetap terbuka, menganggur, dan sudah terautentikasi, sehingga pembacaan pertama setelah start atau jeda sepi tidak menghabiskan ~0.8s untuk men-dial sebelum byte pertamanya: 1.5s sampai byte pertama saat dingin, dibanding 0.15s saat hangat. Begitu aliran berjalan, ia tidak mengubah apa pun.
+- **Dial yang memang terjadi tetap menempel pada satu backend, sehingga sesi TLS-nya bisa dilanjutkan.** Satu dial memakan sekitar 0.8s — diukur pada server berita live tanggal 2026-08-29: 106ms TCP, 213ms jabat tangan TLS, 256ms greeting, 218ms untuk dua pertukaran `AUTHINFO`. Nama host penyedia adalah rotasi (yang satu ini di-resolve ke 11 alamat), dan tiket sesi TLS hanya berlaku di mesin yang mengeluarkannya. Jadi, men-dial ulang alamat mana pun yang disebut resolver pertama tadi hanya melanjutkan **0 dari 3** sesi, sedangkan men-dial ulang alamat yang sama melanjutkan **3 dari 3**. Setiap akun sekarang men-dial ulang alamat tempat koneksi terakhirnya berasal, yang memangkas **110–140ms dari setiap dial ulang** di sana. Jabat tangan yang dilanjutkan memakan 109–141ms, dibanding 225–261ms untuk jabat tangan penuh. Server dengan round trip ~18ms menghemat lebih sedikit. Pin dilepas dan nama di-resolve ulang segera setelah alamat itu berhenti merespons, sehingga tidak ada yang tertahan pada mesin yang sudah dipensiunkan penyedia. Penolakan yang sampai ke NNTP, misalnya akun yang sudah mencapai batas koneksinya atau kata sandi yang ditolak, tetap mempertahankan pin, karena itu adalah jawaban dari akun, bukan dari backend. Setiap dial mencatat fasenya pada level debug, termasuk `resumed=`.
+- `cache_size_mb` (512 secara default) dipakai bersama oleh setiap file yang sedang dibaca. Naikkan jika Anda menjalankan beberapa aliran bersamaan; nilai ini tidak membuat satu aliran menjadi lebih cepat. Pembacaan spekulatif boleh memesan paling banyak separuhnya untuk paling banyak dua pembaca, sehingga separuh sisanya tersedia untuk artikel yang sudah dikonsumsi atau yang akan segera dikonsumsi.
+- Apakah sebuah rilis dikemas RAR atau diposting sebagai file biasa tidak lagi terlalu berpengaruh pada throughput.
 
-Untuk rentang yang dideklarasikan, artikel playhead masuk ke priority scheduler sebelum byte-byte berikutnya ditawarkan. Koneksi pipelined kemudian dibagi per putaran artikel berurutan, bukan per potongan berdampingan, sehingga artikel berguna pertama tersebar di seluruh jatah koneksi. Request minimal 64 MiB diperlakukan sebagai playback dan mendapat full range frontier. Seek kecil tetap dianggap probe dan hanya membuka ramp yang sempit.
+**Satu artikel yang lambat tidak lagi menghentikan aliran.** Pembacaan berurutan yang rata-ratanya ~90 MB/s tetap turun ke 1–5 MB/s selama sekitar satu detik setiap kali, dan setiap penurunan itu disebabkan hal yang sama: sebuah artikel berhenti datang sementara koneksi lain menyelesaikan artikelnya dan menganggur. Ketika sebuah pembacaan sudah menunggu satu artikel lebih lama daripada yang pernah dipelajari pembaca tersebut, zurg meminta **koneksi kedua** untuk artikel yang sama dan melayani jawaban mana pun yang tiba lebih dulu. Satu batch pipeline yang macet bisa menahan beberapa artikel berurutan di posisi putar pada soket mati yang sama, jadi hingga lima artikel berbeda dari satu pembaca boleh di-hedge bersamaan, atau satu sampai dua artikel pada posting yang artikelnya di bawah 1 MiB. Satu artikel tidak pernah diminta dua kali. Akun tetap hanya membayar paling banyak 20 permintaan kedua per menit. Tenggat waktunya tetap dua kali lipat dari tunggu terakhir pembaca itu sendiri, tidak pernah di bawah 250 ms (125 ms untuk posting yang artikelnya di bawah 1 MiB) dan tidak pernah di atas 2 s. Hanya pembacaan yang benar-benar sedang ditunggu klien yang di-hedge; read-ahead, prefetch volume berikutnya, dan perbaikan tidak. Artikel yang baru saja *ditolak* server juga tidak di-hedge, karena artikel itu sudah menunggu konfirmasinya sendiri satu detik kemudian, dan meminta dalam rentang itu tidak membuktikan apa-apa. Setiap hedge menulis satu baris pada level debug yang menyatakan berapa lama pembacaan tersebut terblokir, dan baris berikutnya menyatakan apakah permintaan kedua yang menang.
+
+Untuk rentang yang dideklarasikan, artikel posisi putar masuk ke penjadwal prioritas sebelum
+byte-byte berikutnya ditawarkan. Koneksi berpipeline kemudian dibagi giliran artikel yang
+berurutan, bukan potongan yang bersambung, sehingga artikel bermanfaat pertama tersebar
+di seluruh jatah koneksi. Permintaan sebesar 64 MiB atau lebih diperlakukan sebagai
+pemutaran dan mendapat frontier rentang penuh; seek kecil tetap menjadi probe dan
+hanya membuka ramp yang sempit.
 
 ### Melintasi batas volume {#crossing-a-volume-boundary}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -447,65 +447,66 @@
 </doc-codeblock></div>
 <p>Pada saat itu response <code translate="no" v-pre>206</code> sudah terkirim dan tidak bisa diganti dengan status error. Dengan request logging dimatikan, tidak ada yang mencatat kenapa body-nya terpotong. Akibatnya, client di sisi hilir menerima response partial-content yang terlihat sukses, padahal body-nya berakhir sebelum panjang yang dijanjikan tercapai.</p>
 <h2 id="regression-history">Riwayat regresi</h2>
-<retype-table copy-text="| Tanggal | Commit | Efek |
+<p>Commit-commit terkait membentuk rantai yang lebih panjang daripada nightly tempat masalah ini dilaporkan:</p>
+<retype-table copy-text="| Tanggal | Commit | Dampak |
 |---|---|---|
-| 2024-06-28 | `c3aea427` | Memindahkan pembacaan serving yang sudah ada ke `DownloadFile`. Ini tidak mengubah perilaku karena download client saat itu belum punya timeout untuk seluruh request. |
-| 2024-11-17 | `6edeaa8c` | Menambahkan `http.Client.Timeout` ke download client. Ini adalah regresi yang mulai memotong body proxy yang biasa. |
-| 2026-02-26 | `dea98d34` | Dengan benar mendiagnosis batas 15 detik yang sama untuk pembacaan arsip RAR, menambahkan streaming client tanpa timeout, dan hanya memindahkan jalur RAR ke sana. Serving file biasa tetap memakai `DownloadFile`. |
-| 2026-08-02 | `e9318e66` | Memindahkan download ke interface `debrid.Provider` yang mendukung banyak provider, dan memindahkan panggilan serving biasa apa adanya. Ini tidak membuat bug Real-Debrid, tapi provider HTTP baru ikut mewarisi method yang tidak aman. |
-| 2026-08-21 | `fc2a21f` | Nightly yang dipakai di laporan. Nightly ini memang berisi bug-nya, tapi bukan yang memperkenalkannya. |
-| 2026-08-21 | `41db7245` | Mengubah playback proxy biasa agar memakai `DownloadFileStreaming`, dan menambahkan regression test end-to-end pertama untuk timeout. |
-| 2026-08-21 | `eff972b8` | Membuat `DownloadFile` setiap HTTP provider tanpa timeout sebagai pengaman struktural, dan memperluas cakupan test ke Real-Debrid, AllDebrid, TorBox, serta sebuah NZB sebagai kontrol. |">
+| 2024-06-28 | `c3aea427` | Membuat pembacaan serving yang sudah ada diarahkan lewat `DownloadFile`. Ini tidak mengubah perilaku karena download client masih belum punya timeout untuk seluruh request. |
+| 2024-11-17 | `6edeaa8c` | Menambahkan `http.Client.Timeout` ke download client. Ini adalah regresi yang mulai memotong body proxy biasa. |
+| 2026-02-26 | `dea98d34` | Mendiagnosis dengan benar cutoff 15 detik yang sama untuk pembacaan arsip RAR, menambahkan streaming client tanpa timeout, dan hanya memindahkan jalur RAR ke client tersebut. Serving file biasa tetap memakai `DownloadFile`. |
+| 2026-08-02 | `e9318e66` | Memindahkan download ke interface `debrid.Provider` yang mendukung banyak provider, dan membawa pemanggilan serving biasa tanpa perubahan. Ini tidak menyebabkan bug Real-Debrid, tetapi provider HTTP baru ikut mewarisi method yang tidak aman. |
+| 2026-08-21 | `fc2a21f` | Nightly yang dipakai dalam laporan. Nightly ini memuat bug tersebut, tetapi tidak memperkenalkannya. |
+| 2026-08-21 | `41db7245` | Mengubah playback proxy biasa agar memakai `DownloadFileStreaming`, dan menambahkan tes regresi timeout end-to-end pertama. |
+| 2026-08-21 | `eff972b8` | Membuat `DownloadFile` setiap provider HTTP tanpa timeout sebagai pengaman struktural, dan memperluas cakupan ke Real-Debrid, AllDebrid, TorBox, serta kontrol NZB. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>Tanggal</th>
 <th>Commit</th>
-<th>Efek</th>
+<th>Dampak</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>2024-06-28</td>
 <td><code translate="no" v-pre>c3aea427</code></td>
-<td>Memindahkan pembacaan serving yang sudah ada ke <code translate="no" v-pre>DownloadFile</code>. Ini tidak mengubah perilaku karena download client saat itu belum punya timeout untuk seluruh request.</td>
+<td>Membuat pembacaan serving yang sudah ada diarahkan lewat <code translate="no" v-pre>DownloadFile</code>. Ini tidak mengubah perilaku karena download client masih belum punya timeout untuk seluruh request.</td>
 </tr>
 <tr>
 <td>2024-11-17</td>
 <td><code translate="no" v-pre>6edeaa8c</code></td>
-<td>Menambahkan <code translate="no" v-pre>http.Client.Timeout</code> ke download client. Ini adalah regresi yang mulai memotong body proxy yang biasa.</td>
+<td>Menambahkan <code translate="no" v-pre>http.Client.Timeout</code> ke download client. Ini adalah regresi yang mulai memotong body proxy biasa.</td>
 </tr>
 <tr>
 <td>2026-02-26</td>
 <td><code translate="no" v-pre>dea98d34</code></td>
-<td>Dengan benar mendiagnosis batas 15 detik yang sama untuk pembacaan arsip RAR, menambahkan streaming client tanpa timeout, dan hanya memindahkan jalur RAR ke sana. Serving file biasa tetap memakai <code translate="no" v-pre>DownloadFile</code>.</td>
+<td>Mendiagnosis dengan benar cutoff 15 detik yang sama untuk pembacaan arsip RAR, menambahkan streaming client tanpa timeout, dan hanya memindahkan jalur RAR ke client tersebut. Serving file biasa tetap memakai <code translate="no" v-pre>DownloadFile</code>.</td>
 </tr>
 <tr>
 <td>2026-08-02</td>
 <td><code translate="no" v-pre>e9318e66</code></td>
-<td>Memindahkan download ke interface <code translate="no" v-pre>debrid.Provider</code> yang mendukung banyak provider, dan memindahkan panggilan serving biasa apa adanya. Ini tidak membuat bug Real-Debrid, tapi provider HTTP baru ikut mewarisi method yang tidak aman.</td>
+<td>Memindahkan download ke interface <code translate="no" v-pre>debrid.Provider</code> yang mendukung banyak provider, dan membawa pemanggilan serving biasa tanpa perubahan. Ini tidak menyebabkan bug Real-Debrid, tetapi provider HTTP baru ikut mewarisi method yang tidak aman.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>fc2a21f</code></td>
-<td>Nightly yang dipakai di laporan. Nightly ini memang berisi bug-nya, tapi bukan yang memperkenalkannya.</td>
+<td>Nightly yang dipakai dalam laporan. Nightly ini memuat bug tersebut, tetapi tidak memperkenalkannya.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>41db7245</code></td>
-<td>Mengubah playback proxy biasa agar memakai <code translate="no" v-pre>DownloadFileStreaming</code>, dan menambahkan regression test end-to-end pertama untuk timeout.</td>
+<td>Mengubah playback proxy biasa agar memakai <code translate="no" v-pre>DownloadFileStreaming</code>, dan menambahkan tes regresi timeout end-to-end pertama.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>eff972b8</code></td>
-<td>Membuat <code translate="no" v-pre>DownloadFile</code> setiap HTTP provider tanpa timeout sebagai pengaman struktural, dan memperluas cakupan test ke Real-Debrid, AllDebrid, TorBox, serta sebuah NZB sebagai kontrol.</td>
+<td>Membuat <code translate="no" v-pre>DownloadFile</code> setiap provider HTTP tanpa timeout sebagai pengaman struktural, dan memperluas cakupan ke Real-Debrid, AllDebrid, TorBox, serta kontrol NZB.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Near miss yang penting adalah fix RAR di bulan Februari. Pesan commit-nya secara eksplisit menyebutkan bahwa <code translate="no" v-pre>http.Client.Timeout</code> mencakup body, dan bahwa default 15 detik itu yang mematikan stream RAR. Diagnosisnya benar, tapi fix-nya hanya dibatasi ke reader RAR. Dengan memisahkan method <code translate="no" v-pre>DownloadFile</code> dan <code translate="no" v-pre>DownloadFileStreaming</code>, jalur serving biasa tetap memakai pilihan yang tidak aman itu selama enam bulan lagi.</p>
+<p>Near miss yang penting adalah perbaikan RAR di bulan Februari. Pesan commit-nya secara eksplisit menyebutkan bahwa <code translate="no" v-pre>http.Client.Timeout</code> mencakup body, dan bahwa default 15 detik sedang mematikan stream RAR. Diagnosisnya benar, tetapi perbaikannya hanya dibatasi pada reader RAR. Dengan tetap memisahkan method <code translate="no" v-pre>DownloadFile</code> dan <code translate="no" v-pre>DownloadFileStreaming</code>, jalur serving biasa tetap mempertahankan pilihan yang tidak aman itu selama enam bulan lagi.</p>
 <h2 id="why-it-stayed-hidden">Mengapa tidak terdeteksi</h2>
 <p>Beberapa hal membuat regresi ini tersembunyi selama sekitar 21 bulan:</p>
 <ol>

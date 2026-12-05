@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -540,6 +540,7 @@ sabnzbd:
 <p><strong>如果你自己设置了 <code translate="no" v-pre>api_key</code></strong>，它就写在 <code translate="no" v-pre>config.yml</code> 里，不会生成任何文件。仪表盘会告诉你属于哪种情况：在第 1 步那个代码块的底部，它会显示 <em>pinned in config.yml under <code translate="no" v-pre>sabnzbd.api_key</code></em>，或者 <em>generated and kept in <code translate="no" v-pre>data/sabnzbd-apikey</code></em> 之一。</p>
 <p><strong>这个端点不在 zurg 的基本认证范围内。</strong> Sonarr 和 Radarr 从来不会向下载客户端发送基本认证，而且它们的 HTTP 层会把 401 变成一句“无法连接”，并且没有任何可操作的提示。所以 zurg 特意把 <code translate="no" v-pre>/api</code> 排除在外。API key 就是唯一的防线。请像对待 zurg 的其他部分一样对待这个端口：只在可信网络中使用，或者放在其他防护措施之后。</p>
 <h2 id="3-prove-it-answers">3. 验证它能正常响应</h2>
+<p>先做这一步，再去动 Sonarr。只要十秒钟，就能在整个设置过程中分清问题出在 zurg 还是 *arr。</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-和-macos">
 <template #title>Linux 和 macOS</template>
@@ -558,7 +559,7 @@ $ curl -s &quot;http://$ZURG/api?mode=get_config&amp;apikey=$SAB&amp;output=json
 </doc-tab>
 <doc-tab v-cloak id="windows">
 <template #title>Windows</template>
-<p>在 PowerShell 中操作。输入 <code translate="no" v-pre>curl.exe</code>，而不是 <code translate="no" v-pre>curl</code>：Windows PowerShell 里的 <code translate="no" v-pre>curl</code> 是另一个命令。</p>
+<p>在 PowerShell 里执行。输入 <code translate="no" v-pre>curl.exe</code>，不要输入 <code translate="no" v-pre>curl</code>，因为 Windows PowerShell 里的 <code translate="no" v-pre>curl</code> 是另一个命令。</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">PS&gt; $SAB = &quot;0123456789abcdef0123456789abcdef&quot;
 PS&gt; $ZURG = &quot;192.168.88.245:9996&quot;
@@ -571,8 +572,8 @@ Z:/__magic__/__all__</code></pre>
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p><code translate="no" v-pre>complete_dir</code> 是 zurg 交给客户端的路径，现在就确认一下 <em>它们</em> 能不能打开这个路径。</p>
-<p>然后确认错误的 key 确实会被拒绝（在 Windows 上，用同样的 URL 配合 <code translate="no" v-pre>curl.exe</code>）：</p>
+<p><code translate="no" v-pre>complete_dir</code> 是 zurg 交给客户端的路径。现在就检查一下，确认它是<em>客户端</em>能打开的路径。</p>
+<p>然后检查错误的密钥是否真的会被拒绝（在 Windows 上，用同样的 URL 执行 <code translate="no" v-pre>curl.exe</code>）：</p>
 <div id="3-prove-it-answers-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">$ curl -s &quot;http://$ZURG/api?mode=queue&amp;apikey=wrongkey&amp;output=json&quot;
 {&quot;status&quot;:false,&quot;error&quot;:&quot;API Key Incorrect&quot;}
@@ -580,11 +581,11 @@ Z:/__magic__/__all__</code></pre>
 $ curl -s &quot;http://$ZURG/api?mode=queue&amp;output=json&quot;
 {&quot;status&quot;:false,&quot;error&quot;:&quot;API Key Required&quot;}</code></pre>
 </doc-codeblock></div>
-<p><strong><code translate="no" v-pre>mode=version</code> 不是认证测试。</strong> 即使 key 错误，它也会返回 <code translate="no" v-pre>{&quot;version&quot;:&quot;4.5.1&quot;}</code>。真正的 SABnzbd 就是这样运行的，zurg 也照做了。如果你真正想测试的是 key，请使用 <code translate="no" v-pre>mode=queue</code> 或 <code translate="no" v-pre>mode=get_config</code>。</p>
-<p>两种 URL 形式都可以用，所以在客户端的 <strong>URL Base</strong> 字段里填哪一种都行：</p>
+<p><strong><code translate="no" v-pre>mode=version</code> 不能用来测试身份验证。</strong> 即使密钥错误，它也会返回 <code translate="no" v-pre>{&quot;version&quot;:&quot;4.5.1&quot;}</code>。真正的 SABnzbd 就是这样工作的，zurg 也照着做了。如果你要测试的是密钥，请改用 <code translate="no" v-pre>mode=queue</code> 或 <code translate="no" v-pre>mode=get_config</code>。</p>
+<p>两种 URL 格式都可以用，所以在客户端的 <strong>URL Base</strong> 字段里填哪种都行：</p>
 <retype-table copy-text="| 路径 | Sonarr / Radarr 中的 URL Base | 是否有响应 |
 |---|---|---|
-| `/api` | *（留空）* | 是 |
+| `/api` | *(留空)* | 是 |
 | `/sabnzbd/api` | `/sabnzbd` | 是 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -598,7 +599,7 @@ $ curl -s &quot;http://$ZURG/api?mode=queue&amp;output=json&quot;
 <tbody>
 <tr>
 <td><code translate="no" v-pre>/api</code></td>
-<td><em>（留空）</em></td>
+<td><em>(留空)</em></td>
 <td>是</td>
 </tr>
 <tr>
@@ -610,7 +611,7 @@ $ curl -s &quot;http://$ZURG/api?mode=queue&amp;output=json&quot;
 </table>
 </div>
 </retype-table>
-<p>如果 <code translate="no" v-pre>/api</code> 返回普通的 <strong>404</strong>，说明 <code translate="no" v-pre>sabnzbd.enabled</code> 仍为 false，或者你修改后还没有重启 zurg。</p>
+<p>如果访问 <code translate="no" v-pre>/api</code> 返回普通的 <strong>404</strong>，说明 <code translate="no" v-pre>sabnzbd.enabled</code> 仍然是 false，或者你修改后还没有重启 zurg。</p>
 <h2 id="4-make-the-root-folders">4. 创建根文件夹</h2>
 <p>先创建这些文件夹，再添加它们，因为 *arr 的 Add Root Folder 对话框会浏览实时文件系统，不会列出不存在的文件夹。</p>
 <doc-tabs>

@@ -109,6 +109,8 @@ $ cat data/sabnzbd-apikey
 
 ## 3. 验证它能正常响应 {#3-prove-it-answers}
 
+先做这一步，再去动 Sonarr。只要十秒钟，就能在整个设置过程中分清问题出在 zurg 还是 *arr。
+
 +++ Linux 和 macOS
 
 ```bash
@@ -126,7 +128,7 @@ $ curl -s "http://$ZURG/api?mode=get_config&apikey=$SAB&output=json" \
 
 +++ Windows
 
-在 PowerShell 中操作。输入 `curl.exe`，而不是 `curl`：Windows PowerShell 里的 `curl` 是另一个命令。
+在 PowerShell 里执行。输入 `curl.exe`，不要输入 `curl`，因为 Windows PowerShell 里的 `curl` 是另一个命令。
 
 ```powershell
 PS> $SAB = "0123456789abcdef0123456789abcdef"
@@ -141,9 +143,9 @@ Z:/__magic__/__all__
 
 +++
 
-`complete_dir` 是 zurg 交给客户端的路径，现在就确认一下 *它们* 能不能打开这个路径。
+`complete_dir` 是 zurg 交给客户端的路径。现在就检查一下，确认它是*客户端*能打开的路径。
 
-然后确认错误的 key 确实会被拒绝（在 Windows 上，用同样的 URL 配合 `curl.exe`）：
+然后检查错误的密钥是否真的会被拒绝（在 Windows 上，用同样的 URL 执行 `curl.exe`）：
 
 ```bash
 $ curl -s "http://$ZURG/api?mode=queue&apikey=wrongkey&output=json"
@@ -153,16 +155,16 @@ $ curl -s "http://$ZURG/api?mode=queue&output=json"
 {"status":false,"error":"API Key Required"}
 ```
 
-**`mode=version` 不是认证测试。** 即使 key 错误，它也会返回 `{"version":"4.5.1"}`。真正的 SABnzbd 就是这样运行的，zurg 也照做了。如果你真正想测试的是 key，请使用 `mode=queue` 或 `mode=get_config`。
+**`mode=version` 不能用来测试身份验证。** 即使密钥错误，它也会返回 `{"version":"4.5.1"}`。真正的 SABnzbd 就是这样工作的，zurg 也照着做了。如果你要测试的是密钥，请改用 `mode=queue` 或 `mode=get_config`。
 
-两种 URL 形式都可以用，所以在客户端的 **URL Base** 字段里填哪一种都行：
+两种 URL 格式都可以用，所以在客户端的 **URL Base** 字段里填哪种都行：
 
 | 路径 | Sonarr / Radarr 中的 URL Base | 是否有响应 |
 |---|---|---|
-| `/api` | *（留空）* | 是 |
+| `/api` | *(留空)* | 是 |
 | `/sabnzbd/api` | `/sabnzbd` | 是 |
 
-如果 `/api` 返回普通的 **404**，说明 `sabnzbd.enabled` 仍为 false，或者你修改后还没有重启 zurg。
+如果访问 `/api` 返回普通的 **404**，说明 `sabnzbd.enabled` 仍然是 false，或者你修改后还没有重启 zurg。
 
 ## 4. 创建根文件夹 {#4-make-the-root-folders}
 

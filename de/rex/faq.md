@@ -29,13 +29,15 @@ rex wird nicht von Plex entwickelt, und Plex könnte gegen einen Account vorgehe
 
 ### Welche Plex-Apps funktionieren? {#which-plex-apps-work}
 
+Wie weit die einzelnen Plex-Apps mit rex getestet wurden:
+
 | App | Getestet |
 |---|---|
-| Plex Web (app.plex.tv) | Am meisten: Durchsuchen, Wiedergabe, Konvertieren, Untertitel, Musik, Live-TV und Wiedergabe unterwegs mit kostenlosen Konten auf beiden Seiten |
-| Plex for Android (Handy) | Auf einem Pixel 6: Wiedergabe, Konvertieren und [Herunterladen von deinem Anbieter](direct-download.md). Auf einem Emulator: Musik und Live-TV |
+| Plex Web (app.plex.tv) | Am meisten: Durchsuchen, Wiedergabe, Konvertieren, Untertitel, Musik, Live TV und Wiedergabe unterwegs mit kostenlosen Accounts auf beiden Seiten |
+| Plex for Android (Handy) | Auf einem Pixel 6: Wiedergabe, Konvertieren und [Herunterladen von deinem Anbieter](direct-download.md). Auf einem Emulator: Musik und Live TV |
 | Plexamp | Auf einem Android-Emulator: Durchsuchen und Abspielen einer Musikbibliothek, mit Künstlerbildern und Playlists |
 | Plex for iOS | Auf einem iPad: Wiedergabe und Konvertieren. Dolby Vision hat einen App-Fehler (siehe unten) |
-| Plex for Apple TV | Wiedergabe, einschließlich Live-Kanäle in einer Bibliothek |
+| Plex for Apple TV | Wiedergabe, auch Live-Kanäle in einer Bibliothek |
 | Plex Desktop | Plex for Mac: Wiedergabe und Konvertieren |
 | Plezy | Auf einem Pixel 6: Wiedergabe und Herunterladen von deinem Anbieter |
 | Plex HTPC | Noch nicht getestet |

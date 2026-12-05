@@ -14,9 +14,9 @@ DMM Cast は Debrid Media Manager の Stremio アドオンです。DMM を Strem
 ## セットアップ {#set-it-up}
 
 1. [debridmediamanager.com](https://debridmediamanager.com) でプロバイダーを使ってサインインします。Easynews は **Settings** からサインインします。
-2. DMM のホーム画面で **Cast for RD**、**Cast for TB** などのボタンを押します。複数のアカウントにサインインしている場合は、プロバイダーごとのボタンが並んだ **Cast** の行が1つ表示されます。各プロバイダーには専用の Cast ページがあります:
+2. DMM のホームページで **Cast for RD**、**Cast for TB** などのボタンを押します。複数のアカウントにサインインしている場合は、プロバイダーごとにボタンがある **Cast** の行が1つ表示されます。各プロバイダーには専用の Cast ページがあります：
 
-   | Provider | Cast page |
+   | プロバイダー | Cast ページ |
    |---|---|
    | Real-Debrid | [debridmediamanager.com/stremio](https://debridmediamanager.com/stremio) |
    | TorBox | [debridmediamanager.com/stremio-torbox](https://debridmediamanager.com/stremio-torbox) |
@@ -26,18 +26,19 @@ DMM Cast は Debrid Media Manager の Stremio アドオンです。DMM を Strem
    | Debrid-Link | [debridmediamanager.com/stremio-debridlink](https://debridmediamanager.com/stremio-debridlink) |
    | Easynews | [debridmediamanager.com/stremio-easynews](https://debridmediamanager.com/stremio-easynews) |
 
-   ![Premiumize 用の DMM Cast ページ。アドオンのアドレスはぼかしてあります](../assets/dmm-stremio/01-dmm-cast-page.webp)
+   ![アドレスをぼかした Premiumize 用の DMM Cast ページ](../assets/dmm-stremio/01-dmm-cast-page.webp)
 
-3. **Install (web)** を押します。Stremio Web がアドオン付きで開くので、そこで **Install** を押します。
+3. **Install (web)** を押します。Stremio Web がアドオン付きで開きます。そこで **Install** を押します。
 
-   ![DMM Cast をインストールするか確認する Stremio Web](../assets/dmm-stremio/02-stremio-install.webp)
+   ![DMM Cast のインストールを求める Stremio Web](../assets/dmm-stremio/02-stremio-install.webp)
 
-   別の Stremio を使う場合は、ボタンの下に表示されているアドレスをコピーして、そこに追加します。Stremio Web なら **Addons** → **Add addon** → 貼り付け → **Add** → **Install** の順に進みます。このアドレスはあなたのアカウント専用です。絶対に他人に教えないでください。
-4. DMM に戻って映画かシリーズを検索し、開きます。プロバイダーにすでにあるリリースには **Cast** ボタンが表示されます: **Cast (RD)**、**Cast (TB)**、**Cast (AD)**、**Cast (PM)**、**Cast (OC)**、**Cast (DL)** のいずれかです。それを押します。DMM が **Cast started in Stremio** と表示します（シリーズの場合は **Casting succeeded.** と、キャストしたエピソード数が表示されます）。そして Stremio アプリでタイトルを開こうとします。
+   別の Stremio を使う場合は、ボタンの下に表示されるアドレスをコピーして、そこに追加します。Stremio Web では **Addons** → **Add addon** → 貼り付け → **Add** → **Install** の順に操作します。このアドレスはあなたのアカウント専用なので、絶対に他人に教えないでください。
+
+4. DMM に戻り、映画や番組を検索して開きます。プロバイダーに既にあるリリースには **Cast** ボタンが表示されます：**Cast (RD)**、**Cast (TB)**、**Cast (AD)**、**Cast (PM)**、**Cast (OC)**、**Cast (DL)** のいずれかです。それを押します。DMM は **Cast started in Stremio**（番組の場合は **Casting succeeded.** と、キャストしたエピソード数）と表示し、Stremio アプリでそのタイトルを開こうとします。
 
    ![DMM で Cast (PM) を押したところ](../assets/dmm-stremio/03-dmm-cast-button.webp)
 
-5. Stremio でタイトルを開きます。キャストは **DMM Cast PM (Yours)** として表示されます（他のプロバイダーなら RD、TB などになります）。それを押すと再生できます。
+5. Stremio でタイトルを開きます。キャストは **DMM Cast PM (Yours)** として表示されます（他のプロバイダーでは RD、TB など）。それを押して再生します。
 
    ![Stremio に DMM Cast PM (Yours) として表示されたキャスト](../assets/dmm-stremio/04-stremio-streams.webp)
 

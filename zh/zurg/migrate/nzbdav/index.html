@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -563,9 +563,8 @@ zurg_path() {
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop nzbdav</code></pre>
 </doc-codeblock></div>
 <h2 id="afterwards">之后</h2>
-<p>在你从一批有代表性的文件中完成串流之前，请保留 nzbdav 的配置目录。它是你 NZB 的唯一另一份副本。</p>
-<p>现在来考虑获取。zurg 提供了一个可选的<a href="../../guides/sonarr-radarr/">兼容 SABnzbd 的端点</a>，Sonarr 和 Radarr 可以通过它抓取内容。它会取代 nzbdav，成为它们的下载客户端。抓取的内容会落到 <code translate="no" v-pre>__magic__/__all__</code>，导入时通过重命名将其移出，不会复制任何东西。zurg 在报告抓取完成之前会先检查每个内容。它会向新闻服务器询问每个文件的开头和结尾。它还会下载每个文件的第一篇文章。文件多的话最多可达六十四篇，文件少的发布内容则会再加上几篇。有些新闻服务器在内容已被下架后仍然声称文章存在，只有实际下载才能发现问题。zurg 会在可能的情况下，利用 PAR2 文件修复缺失了文章的发布内容。无法修复的则会被报告为 <strong>Failed</strong>。随后 *arr 会将其加入黑名单，并抓取另一个版本。这项检查只是抽样，并不是检查整个帖子。如果某个帖子缺失的部分不在抽样范围内，它仍会报告为 Completed，但会在读取到缺口时失败。</p>
-<p>请把 *arr 的根文件夹放在 <code translate="no" v-pre>__magic__</code> 里面。如果根文件夹放在其他位置，每次导入都会产生一份完整的副本。在 Docker 中，请只给 *arr 挂载一个卷，并让它包含 zurg 的整个挂载点。如果下载文件夹和根文件夹分别在两个卷上，每次导入同样会产生副本。请参阅<a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">单一卷</a>。</p>
+<p>保留 nzbdav 的配置目录，直到你用有代表性的样本完成串流测试。它是你 NZB 的唯一另一份副本。</p>
+<p>现在来说说获取内容。zurg 提供了一个可选开启的 <a href="../../guides/sonarr-radarr/">SABnzbd 兼容接口</a>，Sonarr 和 Radarr 可以通过它抓取内容。它取代 nzbdav，成为它们的下载客户端。抓取的内容会落在 <code translate="no" v-pre>__magic__/__all__</code> 中，导入时通过重命名把它移出去，不会复制任何东西。zurg 在报告 Completed 之前会先检查每一次抓取。它会向新闻服务器询问每个文件开头和结尾的情况，还会下载每个文件的第一篇文章。一般最多六十四篇，文件较少的发布则会再加上几篇。有些新闻服务器在内容被下架后仍然说文章存在，只有真正下载才能发现问题。对于 PAR2 文件中缺失了文章的发布，zurg 会尽量用 PAR2 重建。无法重建的会被报告为 <strong>Failed</strong>。随后 *arr 会将其加入黑名单，并抓取另一个版本。这项检查只是抽样，并不是检查整个帖子。如果帖子中有一段缺失，而抽样没有覆盖到，它仍然会报告 Completed，并在读取到那处缺口时失败。请将 *arr 的根文件夹保留在 <code translate="no" v-pre>__magic__</code> 内。位于其他位置的根文件夹，每次导入都会完整复制一份。在 Docker 中，给 *arr 只挂载一个卷，该卷包含 zurg 的整个挂载内容。如果下载文件夹和根文件夹分别位于两个卷上，同样每次导入都会复制。请参阅<a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">单卷设置</a>。</p>
 
                 
                 <!-- Required only on API pages -->

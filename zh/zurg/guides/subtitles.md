@@ -6,8 +6,6 @@ Bazarr 为 Sonarr 和 Radarr 导入的内容查找字幕，并把每个字幕文
 
 以下所有内容均于 2026-10-23 测试，使用 Radarr `6.3.0.10514`、当前的 `lscr.io/linuxserver/bazarr` 镜像、当日的 zurg 和 rex，以及一个 Real-Debrid 账户。
 
-(之前的译文因代码片段不一致被拒绝：代码片段不一致。请保持结构完全不变。)
-
 ## 开始之前 {#before-you-start}
 
 Radarr（或 Sonarr）已经通过 zurg 导入内容，其根文件夹位于 `__magic__` 内，例如 `/mnt/zurg/__magic__/movies`（macOS 上为 `/Volumes/Zurg/__magic__/movies`，Windows 上为 `Z:\__magic__\movies`）。如果还没有，请先按照 [Sonarr 与 Radarr 的种子设置](sonarr-radarr-torrents.md)，或 [Usenet 版本](sonarr-radarr.md) 的说明进行设置。

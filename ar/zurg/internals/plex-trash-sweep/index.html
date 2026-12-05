@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -419,19 +419,20 @@
 <p>النطاق: <code translate="no" v-pre>internal/plexsweep</code> و<code translate="no" v-pre>internal/plexdb</code> واستعلام جديد للقراءة فقط في <code translate="no" v-pre>internal/torrent</code>. لا تغيير على سلوك الإصلاح نفسه.</p>
 <hr>
 <h2 id="1-background--what-shipped-and-why-it-needs-revisiting">1. الخلفية — ما الذي شُحن ولماذا يحتاج إلى مراجعة</h2>
-<retype-table copy-text="| الـ commit | ما الذي فعله |
+<p>أدخلت أربعة commits عملية الكنس:</p>
+<retype-table copy-text="| Commit | المحتوى |
 |---|---|
 | `4737b677` | تحذير عند تفعيل `autoEmptyTrash` في Plex |
-| `020042a3` | الـ sweeper: الاكتشاف والحمايات والإصلاح والإزالة لكل عنصر على حدة |
-| `51cc9f69` | واجهة الإعدادات في لوحة التحكم والتوثيق |
-| `1a481a8f` | احتساب عمليات الإصلاح ضمن الحد الأقصى، وليس الإزالات وحدها |
+| `020042a3` | الكنّاس: الاكتشاف والضوابط والإصلاح والإزالة لكل عنصر على حدة |
+| `51cc9f69` | واجهة إعدادات لوحة التحكم والتوثيق |
+| `1a481a8f` | احتساب الإصلاحات ضمن الحد الأقصى، وليس الإزالات فقط |
 | `c6f41621` | `plex_trash_sweep_min_age_days`، والقيمة الافتراضية 14 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>الـ commit</th>
-<th>ما الذي فعله</th>
+<th>Commit</th>
+<th>المحتوى</th>
 </tr>
 </thead>
 <tbody>
@@ -441,15 +442,15 @@
 </tr>
 <tr>
 <td><code translate="no" v-pre>020042a3</code></td>
-<td>الـ sweeper: الاكتشاف والحمايات والإصلاح والإزالة لكل عنصر على حدة</td>
+<td>الكنّاس: الاكتشاف والضوابط والإصلاح والإزالة لكل عنصر على حدة</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>51cc9f69</code></td>
-<td>واجهة الإعدادات في لوحة التحكم والتوثيق</td>
+<td>واجهة إعدادات لوحة التحكم والتوثيق</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>1a481a8f</code></td>
-<td>احتساب عمليات الإصلاح ضمن الحد الأقصى، وليس الإزالات وحدها</td>
+<td>احتساب الإصلاحات ضمن الحد الأقصى، وليس الإزالات فقط</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>c6f41621</code></td>
@@ -459,11 +460,9 @@
 </table>
 </div>
 </retype-table>
-<p>القاعدة الحاكمة للـ sweep لم تتغير وستبقى كما هي: <strong>لا يُزال أي عنصر ما زال يحتوي على ملف أبداً.</strong>
-العناصر التي لها ملف حي تُصلح، أو تُترك كما هي مع أيقونة سلة المهملات الخاصة بها.
-المسلسلات والمواسم التي فيها حلقات حية لا تُمس أبداً.
-الإزالة تتم لكل عنصر على حدة، ولا تُستخدم أبداً أمر <code translate="no" v-pre>emptyTrash</code> الخاص بالقسم في Plex.</p>
-<p>ما يُعاد النظر فيه هو فقط القاعدة الخاصة بـ <em>متى يجوز إزالة مدخل غائب فعلاً</em>.</p>
+<p>المبدأ الحاكم لعملية الكنس لم يتغير وما زال كما هو: <strong>لا يُزال أي عنصر ما زال فيه ملف أبداً.</strong>
+العناصر التي فيها ملف حي تُصلح، أو تُترك كما هي مع أيقونة سلة المهملات. المسلسلات والمواسم التي فيها حلقات حية لا تُمس أبداً. والإزالة تكون لكل عنصر على حدة، وليس عبر <code translate="no" v-pre>emptyTrash</code> الخاص بالقسم كله في Plex.</p>
+<p>ما يُعاد النظر فيه هو فقط القاعدة الخاصة بـ<em>متى</em> يجوز إزالة إدخال غائب فعلياً.</p>
 <h3 id="the-timer-is-a-proxy-for-a-question-zurg-can-answer-directly">المؤقت وكيل لسؤال يستطيع zurg الإجابة عنه مباشرة</h3>
 <p><code translate="no" v-pre>plex_trash_sweep_min_age_days</code> ينتظر 14 يومًا قبل إزالة المدخل، والمنطق وراء ذلك أن أيقونة سلة المهملات الحمراء هي الإشعار الوحيد الذي يصل المشغّل بأن المحتوى اختفى، وحذف المدخل يلغي هذا الإشعار.</p>
 <p>النية صحيحة، لكن الآلية مجرد تخمين. وهي خاطئة في الاتجاهين:</p>
@@ -697,9 +696,10 @@ if entryCondemned {
 <p>على جانب Plex، وعلى المضيف نفسه: تراكم من الحلقات المحذوفة، <strong>ولا واحدة</strong> منها تجاوزت نافذة الـ 14 يومًا (أقدم علامة حذف بتاريخ 2026-08-11). إضافةً إلى بضعة هياكل فارغة للمسلسلات وبضع عشرات من هياكل المواسم الفارغة.</p>
 <hr>
 <h2 id="3-the-gap">3. الفجوة</h2>
-<p><code translate="no" v-pre>broken_torrent</code> يعني &quot;هناك شيء واحد على الأقل معطّل&quot;. وهذا المستوى من التفصيل غير مناسب للمسح.</p>
-<p>بشكل ملموس: لنفترض حزمة من عشر حلقات، وملف حلقة واحدة فيها مفقود بشكل دائم، لكن التورنت ككل ما زال قابلاً للإصلاح. عند السؤال عن التورنت يأتي الرد &quot;still repairable&quot;، فسيُبقي المسح على مدخل Plex الخاص بتلك الحلقة الميتة <strong>إلى الأبد</strong>.</p>
-<p>لا توجد حالة تعني &quot;هذا الإصدار كله ميت&quot; بشكل منفصل عن &quot;هناك شيء معطّل في هذا الإصدار&quot;.</p>
+<p><code translate="no" v-pre>broken_torrent</code> يعني &quot;هناك شيء واحد على الأقل معطل&quot;. وهذا ليس المستوى المناسب للمسح.</p>
+<p>بشكل ملموس: حزمة من عشر حلقات، وملف حلقة واحدة فيها مفقود نهائياً، لكن التورنت يبقى قابلاً للإصلاح بشكل عام. عند السؤال عن التورنت، تكون النتيجة &quot;ما زال قابلاً للإصلاح&quot;، لذلك سيُبقي المسح على مدخل Plex الخاص بتلك الحلقة الميتة <strong>إلى الأبد</strong>.</p>
+<p>لا توجد حالة تعني &quot;هذا الإصدار بأكمله ميت&quot; كما تختلف عن &quot;هناك شيء معطل داخل هذا الإصدار&quot;.</p>
+<hr>
 <h2 id="4-design">4. التصميم</h2>
 <h3 id="41-do-not-add-a-fourth-persisted-state">4.1 لا تُضِف حالة ثالثة مُخزّنة</h3>
 <p>الخيار الواضح هو إضافة حالة جديدة للتورنت، مثل <code translate="no" v-pre>dead_torrent</code> أو ما شابهها. <strong>تم رفض هذا الخيار.</strong></p>
@@ -854,35 +854,24 @@ func (t *Torrent) AllFilesBroken() bool</code></pre>
 <hr>
 <h2 id="6-risks-and-open-questions">6. المخاطر والأسئلة المفتوحة</h2>
 <ol>
-<li><strong>ترتيب التهيئة.</strong> تأكدنا: يُستدعى <code translate="no" v-pre>startPlexTrashSweep</code> في <code translate="no" v-pre>internal/app.go:268</code>، بينما يُنشأ <code translate="no" v-pre>TorrentManager</code> في <code translate="no" v-pre>internal/app.go:285</code>، أي بعده. يجب نقل الاستدعاء إلى ما بعد إنشاء <code translate="no" v-pre>TorrentManager</code>، أو تمرير setter بدلاً من ذلك. ويلزم التحقق من أن لا شيء آخر يعتمد على موضعه الحالي.</li>
-<li><strong>غموض البحث.</strong> يحدث هذا عندما تتصادم مفاتيح torrentين مع نفس مكوّن المسار. الحل: إذا تطابق أكثر من مرشح واحد، يُعامَل كـ <code translate="no" v-pre>StatusUnknown</code> بدلاً من اختيار أحدهما.</li>
-<li><strong><code translate="no" v-pre>only_show_the_biggest_file</code>.</strong> مجلد الأفلام يُخفي بعض الملفات، لذا قد يشير مسار Plex إلى ملف ليس هو الذي سيقدّمه zurg. يجب ألا يفترض البحث أن اسم ملف Plex يظهر حرفياً في <code translate="no" v-pre>File.Path</code>.</li>
-<li><strong>التكلفة.</strong> بناء فهرس المفاتيح في كل عملية مسح يكلّف O(library). عند بضعة آلاف من torrents تكون التكلفة ضئيلة، وعملية المسح تعمل يومياً. ابنِ الفهرس لكل عملية مسح، لا لكل عنصر.</li>
-<li><del><strong>هل يُمسح <code translate="no" v-pre>Unfixable</code> يوماً؟</strong></del> <strong>تم الحل: نعم.</strong> يمسحه <code translate="no" v-pre>refresh.go:851-857</code> عندما يجتاز torrent التحقق ويعود إلى <code translate="no" v-pre>ok_torrent</code> (&quot;all links intact, no broken files&quot;)، ويمسحه <code translate="no" v-pre>repair.go:165-181</code> (الإدخال وكل نسخة) عند فرض الإصلاح. لذلك لا يحمل الإصدار المستعاد حكماً قديماً بالفشل، ولا يحتاج التصميم إلى الدفاع ضد ذلك.</li>
-<li><strong>الـ torrents المعطوبة لكنها موجودة.</strong> خارج نطاق هذا الجزء: لا يُنشئ Plex شواهد حذف لها أبداً، لذا لا يراها المسح أبداً. تجدر الإشارة إلى أنها غير مرئية لكل من Plex وهذه الميزة إلى أن تفشل عملية التشغيل.</li>
+<li><strong>ترتيب الربط.</strong> تم التأكد: يُستدعى <code translate="no" v-pre>startPlexTrashSweep</code> في <code translate="no" v-pre>internal/app.go:268</code>، بينما يُنشأ <code translate="no" v-pre>TorrentManager</code> في <code translate="no" v-pre>internal/app.go:285</code>، أي بعده. يجب نقل الاستدعاء ليأتي بعده، أو استخدام setter. ويلزم التحقق من عدم وجود أي شيء آخر يعتمد على موضعه الحالي.</li>
+<li><strong>غموض البحث.</strong> توجد تورنتان تتصادم مفاتيحهما مع نفس مكوّن المسار. الحل: إذا تطابق أكثر من مرشح، يُعامل على أنه <code translate="no" v-pre>StatusUnknown</code> بدلاً من اختيار واحد منهما.</li>
+<li><strong><code translate="no" v-pre>only_show_the_biggest_file</code>.</strong> مجلد الأفلام يخفي بعض الملفات، لذلك قد يشير مسار Plex إلى ملف ليس هو الملف الذي سيقدمه zurg. يجب ألا يفترض البحث أن اسم الملف في Plex يظهر حرفياً في <code translate="no" v-pre>File.Path</code>.</li>
+<li><strong>التكلفة.</strong> بناء فهرس المفاتيح في كل عملية مسح يتناسب مع حجم المكتبة كلها (O(library)). عند بضعة آلاف من التورنتات تكون التكلفة ضئيلة، وعملية المسح تعمل يومياً. ابنِ الفهرس مرة واحدة لكل عملية مسح، لا لكل عنصر.</li>
+<li><del><strong>هل يُلغى <code translate="no" v-pre>Unfixable</code> أبداً؟</strong></del> <strong>تم الحل: نعم.</strong> يلغيه <code translate="no" v-pre>refresh.go:851-857</code> عندما يتحقق التورنت من سلامته ويعود إلى <code translate="no" v-pre>ok_torrent</code> (&quot;all links intact, no broken files&quot;)، ويلغيه <code translate="no" v-pre>repair.go:165-181</code>، أي الإدخال وكل النسخ، عند فرض الإصلاح. وبذلك لا يحمل الإصدار المستعاد إدانة قديمة، ولا يحتاج التصميم إلى الحماية منها.</li>
+<li><strong>التورنتات التالفة التي لا تزال موجودة.</strong> خارج نطاق هذا العمل: لا يضع Plex عليها علامة حذف أبداً، لذلك لا يراها المسح أبداً. تجدر الإشارة إلى أنها غير مرئية لكل من Plex وهذه الميزة حتى يفشل التشغيل.</li>
 </ol>
+<hr>
 <h2 id="7-how-it-was-implemented-2026-08-16">7. كيف نُفّذ (2026-08-16)</h2>
-<p>تم دمج التغيير بهذا العنوان: <code translate="no" v-pre>feat: decide plex trash sweep removals from zurg's repair verdicts</code>.
-عند حسم التنفيذ لسؤال تركه هذا المستند مفتوحًا، أو عند الخروج عن §4، ترد هنا القرار وسببه:</p>
+<p>تم دمجه باسم <code translate="no" v-pre>feat: decide plex trash sweep removals from zurg's repair verdicts</code>.
+في الحالات التي حسم فيها التطبيق سؤالاً تركه هذا المستند مفتوحاً، أو خرج فيها عن §4، فيما يلي القرار وسببه:</p>
 <ul>
-<li>
-<p><strong>البحث يطابق المجلد الأب للمسار مطابقةً تامة</strong> مع <code translate="no" v-pre>DirectoryMap[INT_ALL]</code>، بدلًا من فحص كل مكوّن في المسار (§4.3). تُرتَّب نقطة التركيب (mount) الإصدار بشكل مسطّح: <code translate="no" v-pre>&lt;library dir&gt;/&lt;key&gt;/&lt;visible name&gt;</code>، وقد سجّل Plex المسار من نقطة التركيب، التي تقدّم المفتاح كما هو. إذا لم تتطابق المطابقة التامة، يكون الجواب unknown، ويختفي الالتباس الناتج عن تصادم المفاتيح (المخاطرة 2)، لأن المفاتيح المطابقة تمامًا لا يمكن أن تتصادم.</p>
-</li>
-<li>
-<p><strong>تغيّر الصف الأول في جدول القرارات.</strong> الملف <code translate="no" v-pre>ok_file</code> الذي يكون مع ذلك غائبًا عن نقطة التركيب هو ملف تُخفيه الفلاتر، وليس ملفًا &quot;محذوفًا فعليًا&quot;. فالاحتفاظ به إلى الأبد سيترك أيقونة سلة المهملات دائمة بعد تغيير في الفلاتر، لذلك يُرجَع إلى نافذة العمر بدلًا من ذلك.</p>
-</li>
-<li>
-<p><strong>يُحسب <code translate="no" v-pre>deleted_file</code> مع <code translate="no" v-pre>broken_file</code></strong> في كل قاعدة، لا في <code translate="no" v-pre>AllFilesBroken()</code> وحدها، لأن صفوف الجدول تقرأ &quot;ليس <code translate="no" v-pre>ok_file</code>&quot;.</p>
-</li>
-<li>
-<p><strong>تُقيَّم العناصر متعددة الإصدارات ككتلة واحدة</strong> (كان الجدول يعمل لكل ملف، أما وحدة عملية التنظيف فهي عنصر Plex له أجزاء): جزء واحد قابل للاسترداد يُبقي العنصر كله. ولا يُعدّ العنصر ميتًا إلا إذا كانت كل أجزائه ميتة. وأي خليط آخر يرجع إلى نافذة العمر.</p>
-</li>
-<li>
-<p><strong>اسم الملف الذي يُحلّ إلى torrent لكن لا يُحلّ إلى ملف</strong> (إعادة تسمية، أو قائمة أرشيف، أو <code translate="no" v-pre>only_show_the_biggest_file</code> — المخاطرة 3) لا يكون ميتًا إلا إذا كان سبب الإدخال دائمًا <strong>و</strong> <code translate="no" v-pre>AllFilesBroken()</code>. ويكون قابلًا للاسترداد إذا كان الـtorrent معطوبًا دون حكم دائم، وفي غير ذلك يكون unknown. ولا يُدان الاسم غير المطابق بالارتباط أبدًا طالما أن أي ملف ما زال يُقرأ.</p>
-</li>
-<li>
-<p><strong>الربط (المخاطرة 1):</strong> نُقل <code translate="no" v-pre>startPlexTrashSweep</code> إلى ما بعد إنشاء المدير في <code translate="no" v-pre>internal/app.go</code>، ولم يكن شيء يعتمد على موضعه القديم. تصل الأحكام إلى عملية التنظيف عبر <code translate="no" v-pre>plexsweep.Verdicts</code>، ويُنفّذها <code translate="no" v-pre>TorrentManager.FileStatusForMountPath</code>. قبل أن يملأ أول تحديث <code translate="no" v-pre>INT_ALL</code>، تُجيب كل عملية بحث بـunknown، فتسلك عملية التنظيف تمامًا كما كانت تسلك في نسخة نافذة العمر.</p>
-</li>
+<li><strong>يطابق البحث المجلد الأب للمسار مطابقةً تامة</strong> مع <code translate="no" v-pre>DirectoryMap[INT_ALL]</code>، بدلاً من فحص كل مقطع في المسار (§4.3). يعرض الـ mount الإصدار بشكل مسطّح — <code translate="no" v-pre>&lt;library dir&gt;/&lt;key&gt;/&lt;visible name&gt;</code> — وسجّل Plex المسار من الـ mount، الذي يقدّم المفتاح كما هو. إذا لم تتطابق المطابقة التامة يكون الجواب unknown، ويزول الغموض الناتج عن تصادم المفاتيح (خطر 2): فالمفاتيح التامة لا يمكن أن تتصادم.</li>
+<li><strong>تغيّر الصف الأول من جدول القرار.</strong> الـ <code translate="no" v-pre>ok_file</code> الذي يغيب مع ذلك عن الـ mount هو ملف تُخفيه الفلاتر، وليس ملفاً «ليس محذوفاً فعلاً» — فالإبقاء عليه إلى الأبد سيترك أيقونة المهملات دائمة بعد أي تغيير في الفلاتر. بل يرجع إلى نافذة العمر.</li>
+<li><strong>يُحسب <code translate="no" v-pre>deleted_file</code> إلى جانب <code translate="no" v-pre>broken_file</code></strong> في كل قاعدة، لا في <code translate="no" v-pre>AllFilesBroken()</code> فقط — إذ تُقرأ صفوف الجدول بمعنى «ليس <code translate="no" v-pre>ok_file</code>».</li>
+<li><strong>تُقيَّم العناصر متعددة النسخ ككتلة واحدة</strong> (كان الجدول يعمل على مستوى الملف، بينما وحدة المسح هي عنصر Plex له أجزاء): جزء واحد قابل للاسترداد يُبقي العنصر كله؛ ولا يُعدّ العنصر ميتاً إلا إذا كانت كل أجزائه كذلك؛ وأي خليط آخر يرجع إلى نافذة العمر.</li>
+<li><strong>اسم ملف يُحلّ إلى تورنت لا إلى ملف</strong> (إعادة تسمية، أو قائمة أرشيف، أو <code translate="no" v-pre>only_show_the_biggest_file</code> — خطر 3) لا يُعدّ ميتاً إلا إذا كان سبب الإدخال دائماً <strong>و</strong> <code translate="no" v-pre>AllFilesBroken()</code>؛ ويكون قابلاً للاسترداد إذا كان التورنت معطوباً دون حكم دائم؛ وفي غير ذلك يكون unknown. ولا يُدان اسم غير متطابق بالارتباط أبداً طالما أن أي ملف ما زال يُقرأ.</li>
+<li><strong>الربط (خطر 1):</strong> نُقلت <code translate="no" v-pre>startPlexTrashSweep</code> إلى ما بعد إنشاء المدير في <code translate="no" v-pre>internal/app.go</code>؛ ولم يكن أي شيء يعتمد على موضعها القديم. تصل الأحكام إلى المسح عبر <code translate="no" v-pre>plexsweep.Verdicts</code>، الذي تنفّذه <code translate="no" v-pre>TorrentManager.FileStatusForMountPath</code>. قبل أن يملأ أول تحديث <code translate="no" v-pre>INT_ALL</code>، يجيب كل بحث بـ unknown، ويتصرف المسح تماماً كما كان يتصرف في نسخة نافذة العمر.</li>
 </ul>
 <h2 id="8-explicitly-out-of-scope">8. خارج النطاق صراحةً</h2>
 <ul>

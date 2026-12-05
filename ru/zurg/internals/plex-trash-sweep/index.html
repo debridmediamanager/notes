@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -419,12 +419,13 @@
 <p>Охват: <code translate="no" v-pre>internal/plexsweep</code>, <code translate="no" v-pre>internal/plexdb</code> и новый запрос только для чтения в <code translate="no" v-pre>internal/torrent</code>. Сама логика починки не меняется.</p>
 <hr>
 <h2 id="1-background--what-shipped-and-why-it-needs-revisiting">1. Предыстория — что уже выпущено и почему это нужно пересмотреть</h2>
+<p>Четыре коммита внесли свип:</p>
 <retype-table copy-text="| Коммит | Что |
 |---|---|
 | `4737b677` | Предупреждение, если в Plex включён `autoEmptyTrash` |
-| `020042a3` | Очистка: обнаружение, защитные проверки, ремонт, удаление по отдельным элементам |
-| `51cc9f69` | Интерфейс настроек в Dashboard и документация |
-| `1a481a8f` | Ремонты учитываются в лимите, а не только удаления |
+| `020042a3` | Свипер: обнаружение, защитные проверки, восстановление, удаление по одному элементу |
+| `51cc9f69` | UI настроек в дашборде и документация |
+| `1a481a8f` | Восстановления теперь тоже учитываются в лимите, а не только удаления |
 | `c6f41621` | `plex_trash_sweep_min_age_days`, по умолчанию 14 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -441,15 +442,15 @@
 </tr>
 <tr>
 <td><code translate="no" v-pre>020042a3</code></td>
-<td>Очистка: обнаружение, защитные проверки, ремонт, удаление по отдельным элементам</td>
+<td>Свипер: обнаружение, защитные проверки, восстановление, удаление по одному элементу</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>51cc9f69</code></td>
-<td>Интерфейс настроек в Dashboard и документация</td>
+<td>UI настроек в дашборде и документация</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>1a481a8f</code></td>
-<td>Ремонты учитываются в лимите, а не только удаления</td>
+<td>Восстановления теперь тоже учитываются в лимите, а не только удаления</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>c6f41621</code></td>
@@ -459,9 +460,8 @@
 </table>
 </div>
 </retype-table>
-<p>Главный инвариант очистки не меняется и остаётся в силе: <strong>ничего, что ещё имеет файл, никогда не удаляется.</strong>
-Элементы с живым файлом либо ремонтируются, либо остаются нетронутыми со своим значком корзины. Сериалы и сезоны с живыми эпизодами не трогаются вообще. Удаление происходит по отдельным элементам, а не через <code translate="no" v-pre>emptyTrash</code> на уровне всей секции в Plex.</p>
-<p>Пересматривается только правило того, <em>когда можно удалять действительно отсутствующую запись</em>.</p>
+<p>Главный инвариант свипа не меняется и остаётся в силе: <strong>ничего, у чего ещё есть файл, никогда не удаляется.</strong> Элементы с живым файлом либо восстанавливаются, либо остаются на месте со своей иконкой корзины. Сериалы и сезоны с живыми эпизодами не трогаются никогда. Удаление идёт поштучно, по элементу, а не через общий для секции <code translate="no" v-pre>emptyTrash</code> в Plex.</p>
+<p>Пересматривается только правило о том, <em>когда можно удалять действительно отсутствующую запись</em>.</p>
 <h3 id="the-timer-is-a-proxy-for-a-question-zurg-can-answer-directly">Таймер — это заменитель вопроса, на который zurg может ответить напрямую</h3>
 <p><code translate="no" v-pre>plex_trash_sweep_min_age_days</code> ждёт 14 дней, прежде чем удалить запись, исходя из того, что красная иконка корзины — единственное уведомление, которое получает оператор о том, что контент пропал, а удаление записи уничтожает это уведомление.</p>
 <p>Сама идея верная, а механизм — догадка. Он ошибается в обе стороны:</p>
@@ -866,13 +866,28 @@ zurg «не имеет мнения», и переходим к запасном
 <hr>
 <h2 id="6-risks-and-open-questions">6. Риски и открытые вопросы</h2>
 <ol>
-<li><strong>Порядок инициализации.</strong> Подтверждено: <code translate="no" v-pre>startPlexTrashSweep</code> вызывается в <code translate="no" v-pre>internal/app.go:268</code>, а <code translate="no" v-pre>TorrentManager</code> создаётся в <code translate="no" v-pre>internal/app.go:285</code>, то есть уже после него. Вызов нужно перенести ниже или использовать сеттер. Нужно проверить, не зависит ли от текущего места что-то ещё.</li>
-<li><strong>Неоднозначность поиска.</strong> Два торрента могут иметь ключи, которые совпадают по одному и тому же компоненту пути. Решение: если подходит больше одного кандидата, считать <code translate="no" v-pre>StatusUnknown</code>, а не выбирать один из них.</li>
-<li><strong><code translate="no" v-pre>only_show_the_biggest_file</code>.</strong> В каталоге фильмов часть файлов скрыта, поэтому путь в Plex может указывать на файл, который zurg не отдаёт. Поиск не должен считать, что имя файла из Plex дословно есть в <code translate="no" v-pre>File.Path</code>.</li>
-<li><strong>Стоимость.</strong> Построение индекса ключей на каждом проходе зависит от размера библиотеки, O(размер библиотеки). При нескольких тысячах торрентов это несущественно, а проход запускается раз в день. Индекс нужно строить на каждый проход, а не на каждый элемент.</li>
-<li><del><strong>Снимается ли <code translate="no" v-pre>Unfixable</code> когда-либо?</strong></del> <strong>Решено: да.</strong> <code translate="no" v-pre>refresh.go:851-857</code> снимает его, когда торрент проходит проверку и возвращается в <code translate="no" v-pre>ok_torrent</code> (&quot;all links intact, no broken files&quot;). <code translate="no" v-pre>repair.go:165-181</code> снимает его (запись и все копии) при принудительном восстановлении. Поэтому восстановленный релиз не несёт устаревшей пометки, и дизайн не должен от неё защищаться.</li>
-<li><strong>Битые, но присутствующие торренты.</strong> Это вне рамок данной задачи: Plex никогда не помечает их как удалённые, поэтому проход их не видит. Стоит отметить, что до момента сбоя воспроизведения они невидимы и для Plex, и для этой функции.</li>
+<li>
+<p><strong>Порядок инициализации.</strong> Подтверждено: <code translate="no" v-pre>startPlexTrashSweep</code> вызывается в
+<code translate="no" v-pre>internal/app.go:268</code>, а <code translate="no" v-pre>TorrentManager</code> создаётся в <code translate="no" v-pre>internal/app.go:285</code>, то есть уже после него. Вызов нужно перенести ниже или сделать через setter. Надо проверить, не зависит ли что-нибудь ещё от текущего места вызова.</p>
+</li>
+<li>
+<p><strong>Неоднозначность при поиске.</strong> Два торрента могут давать одинаковые ключи с одним и тем же компонентом пути. Решение: если подходит больше одного кандидата, считать статус <code translate="no" v-pre>StatusUnknown</code>, а не выбирать один из них.</p>
+</li>
+<li>
+<p><strong><code translate="no" v-pre>only_show_the_biggest_file</code>.</strong> В каталоге фильмов файлы скрыты, поэтому путь в Plex может указывать на файл, который zurg не отдаёт. Поиск не должен считать, что имя файла из Plex точно совпадает с <code translate="no" v-pre>File.Path</code>.</p>
+</li>
+<li>
+<p><strong>Стоимость.</strong> Построение индекса ключей при каждом проходе зависит от размера библиотеки, O(library). При нескольких тысячах торрентов это несущественно, а проход запускается раз в день. Индекс нужно строить один раз на проход, а не на каждый элемент.</p>
+</li>
+<li>
+<p><del><strong>Снимается ли <code translate="no" v-pre>Unfixable</code> когда-нибудь?</strong></del> <strong>Решено: да.</strong>
+<code translate="no" v-pre>refresh.go:851-857</code> снимает флаг, когда торрент проходит проверку без ошибок и возвращается в <code translate="no" v-pre>ok_torrent</code> («all links intact, no broken files»), а <code translate="no" v-pre>repair.go:165-181</code> снимает его (запись и все копии) при принудительном ремонте. Поэтому восстановленный релиз не сохраняет устаревший статус, и дизайн не должен от него защищаться.</p>
+</li>
+<li>
+<p><strong>Торренты, которые сломаны, но присутствуют.</strong> Здесь они не рассматриваются: Plex никогда не помечает их как удалённые, поэтому проход их не видит. Стоит отметить, что для Plex и для этой функции они невидимы, пока воспроизведение не завершится ошибкой.</p>
+</li>
 </ol>
+<hr>
 <h2 id="7-how-it-was-implemented-2026-08-16">7. Как это было реализовано (2026-08-16)</h2>
 <p>Внесено как <code translate="no" v-pre>feat: decide plex trash sweep removals from zurg's repair verdicts</code>.
 Там, где реализация решила вопрос, который этот документ оставлял открытым, или отошла от §4, указаны решение и причина:</p>

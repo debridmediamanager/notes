@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -856,45 +856,43 @@ DELETE /rest/1.0/torrents/delete/{id}                                           
 <li>
 <p><strong><code translate="no" v-pre>selectFiles</code> responde 404 enquanto o torrent ainda está em <code translate="no" v-pre>magnet_conversion</code>, e o erro engana.</strong>
 O corpo é <code translate="no" v-pre>{&quot;error&quot;:&quot;parameter_missing&quot;,&quot;error_code&quot;:1,&quot;error_details&quot;:&quot;{files} is missing&quot;}</code> mesmo
-quando <code translate="no" v-pre>files=all</code> foi enviado. Simplesmente ainda não há arquivos para selecionar. Não é uma falha
-do add e o torrent continua vivo. As duas execuções que bateram nisso sobreviveram mais 318 s.</p>
+tendo enviado <code translate="no" v-pre>files=all</code>. Simplesmente ainda não há arquivos para selecionar. Não é uma falha do
+add e o torrent continua vivo. As duas execuções que bateram nisso sobreviveram mais 318 s.</p>
 </li>
 <li>
-<p><strong>O hash de um tracker privado pode ser descartado de imediato, e não após 318 s.</strong> O hash por trás do relatório do qBittorrent de
-2026-08-31 (um remux da CiNEPHiLES de um indexador UNIT3D, <code translate="no" v-pre>45e1ec0d…</code>) respondeu <code translate="no" v-pre>magnet_error</code> com zero arquivos na
-primeira leitura após o addMagnet, sem nenhuma janela de <code translate="no" v-pre>magnet_conversion</code>, segundos após o add. Se o Real-Debrid
-reconheceu o hash ou falhou rápido nele, o resultado observável é o mesmo: um hash privado não tem enxame DHT, então o
-addMagnet nunca pode funcionar para ele, e o selectFiles na instância morta responde com o 404 enganoso descrito acima.</p>
+<p><strong>O hash de um tracker privado pode ser condenado logo de cara, e não depois de 318 s.</strong> O hash por trás do relatório do
+qBittorrent de 2026-08-31 (um remux da CiNEPHiLES de um indexador UNIT3D, <code translate="no" v-pre>45e1ec0d…</code>) respondeu <code translate="no" v-pre>magnet_error</code> com zero arquivos na
+primeira leitura após o addMagnet — nenhuma janela de <code translate="no" v-pre>magnet_conversion</code>, segundos depois do add. Se o Real-Debrid
+reconheceu o hash ou falhou rápido nele, o resultado observável é o mesmo: um hash privado não tem swarm DHT, então o
+addMagnet nunca pode dar certo para ele, e o selectFiles na instância morta responde o 404 enganoso de cima.</p>
 </li>
 <li>
-<p><strong>O <code translate="no" v-pre>addTorrent</code> não pula nada para conteúdo não cacheado, mas pula tudo para o cacheado.</strong> Um <code translate="no" v-pre>.torrent</code> enviado para conteúdo que o
-Real-Debrid não tem (um Big Buck Bunny do archive.org, semeado mas não cacheado) foi para <code translate="no" v-pre>magnet_conversion</code> como um
-magnet simples; os metadados do arquivo não são usados para resolver. Um cacheado (uma ISO do Ubuntu) respondeu
+<p><strong>O <code translate="no" v-pre>addTorrent</code> não pula nada para conteúdo não cacheado, mas pula tudo para o cacheado.</strong> Um <code translate="no" v-pre>.torrent</code> enviado para um conteúdo
+que o Real-Debrid não tem (um Big Buck Bunny do archive.org, semeado mas não cacheado) foi para <code translate="no" v-pre>magnet_conversion</code> como um
+magnet puro — os metadados do arquivo não foram usados para resolver. Um cacheado (uma ISO do Ubuntu) respondeu
 <code translate="no" v-pre>waiting_files_selection</code> com a lista de arquivos já na primeira leitura, foi selecionado e terminou <code translate="no" v-pre>downloaded</code> em
-menos de dois segundos, sem passar por <code translate="no" v-pre>magnet_conversion</code>. Ou seja, o valor do upload está na busca imediata de hash→cache, que
-é o que torna o lançamento de um tracker privado adicionável sempre que o conteúdo está cacheado, e nunca adicionável como magnet.</p>
+menos de dois segundos, sem passar por <code translate="no" v-pre>magnet_conversion</code>. Ou seja, o valor do upload está na busca imediata de hash→cache — e é
+isso que permite adicionar o release de um tracker privado quando o conteúdo está cacheado, e nunca como magnet.</p>
 </li>
 <li>
-<p><strong>A resolução de metadados desiste após 318 s.</strong> Duas execuções independentes foram de <code translate="no" v-pre>magnet_conversion</code> para <code translate="no" v-pre>magnet_error</code> em
-317,9 s e 318,0 s. Esse é o limite que um magnet sem peers alcançáveis atinge. É o mesmo
-esteja ou não um torrent existindo para o hash.</p>
+<p><strong>A resolução de metadados desiste após 318 s.</strong> Duas execuções independentes foram de <code translate="no" v-pre>magnet_conversion</code> para
+<code translate="no" v-pre>magnet_error</code> em 317,9 s e 318,0 s. Esse é o limite que um magnet sem peers alcançáveis atinge. É
+o mesmo, tendo ou não um torrent para o hash.</p>
 </li>
 <li>
-<p><strong><code translate="no" v-pre>seeders</code> mente durante <code translate="no" v-pre>magnet_conversion</code>.</strong> O hash aleatório de 40 hex reportou <code translate="no" v-pre>seeders: 1</code> em
-80,9 s. Não existe torrent para ele.</p>
+<p><strong>O <code translate="no" v-pre>seeders</code> engana durante o <code translate="no" v-pre>magnet_conversion</code>.</strong> O hash aleatório de 40 hex mostrou <code translate="no" v-pre>seeders: 1</code> em
+80,9 s. Não existe torrent algum para ele.</p>
 </li>
 <li>
-<p><strong><code translate="no" v-pre>ended</code> em um torrent cacheado recém-adicionado traz uma data antiga.</strong> As capturas trazem
-<code translate="no" v-pre>2025-12-28</code> e <code translate="no" v-pre>2026-07-28</code> para torrents adicionados em 2026-08-30. É quando o Real-Debrid teve o
-conteúdo pela primeira vez, e não quando esta instância terminou. Não calcule uma idade a partir dele.</p>
+<p><strong>O <code translate="no" v-pre>ended</code> de um torrent cacheado recém-adicionado traz uma data antiga.</strong> As capturas têm
+<code translate="no" v-pre>2025-12-28</code> e <code translate="no" v-pre>2026-07-28</code> para torrents adicionados em 2026-08-30. É quando o Real-Debrid obteve o conteúdo pela primeira vez, e não quando esta instância terminou. Não calcule uma idade a partir dele.</p>
 </li>
 <li>
-<p><strong>Um magnet sem peers morre na resolução de metadados e nunca chega ao webseed.</strong> O Real-Debrid respeita webseeds quando já tem
-o torrent. Ele não consegue obter o torrent a partir de um magnet sem peers. Assim,
-um item só com webseed adicionado como magnet termina em <code translate="no" v-pre>magnet_error</code>. Isso é uma falha de metadados, e não
-de webseed, e os dois parecem iguais vistos de <code translate="no" v-pre>/torrents/info</code>.</p>
+<p><strong>Um magnet sem peers morre na resolução de metadados e nunca chega ao webseed.</strong> O Real-Debrid respeita webseeds depois que já tem o torrent. Ele não consegue obter o torrent a partir de um magnet sem peers. Então
+um item só com webseed adicionado como magnet termina em <code translate="no" v-pre>magnet_error</code>. Isso é uma falha de metadados, e não de webseed, e os dois parecem iguais no <code translate="no" v-pre>/torrents/info</code>.</p>
 </li>
 </ul>
+<hr>
 <h2 id="alldebrid">AllDebrid</h2>
 <h3 id="endpoints-1">Endpoints</h3>
 <p><code translate="no" v-pre>v4</code> e <code translate="no" v-pre>v4.1</code> não são intercambiáveis, e essa diferença nos pegou nesta campanha.</p>
@@ -1259,8 +1257,9 @@ atribuído, mas ainda não começou, e isso não é uma falha.</p>
 <p>Uma execução que começou logo de cara serve de contraste. Debian 13.3.0 arm64 DVD-1 foi de <code translate="no" v-pre>In queue</code> para
 contadores de bytes reais em 6.5 s. Ou seja, a espera é uma fila e não um atraso fixo.</p>
 <h3 id="the-ready-flag-is-a-real-cache-answer">A flag <code translate="no" v-pre>ready</code> é uma resposta real de cache</h3>
-<p><code translate="no" v-pre>ready</code> na resposta de <code translate="no" v-pre>/v4/magnet/upload</code> veio como true para todos os hashes que a TorBox também marcou como cacheados, e como false para os dois que a campanha baixou. A AllDebrid não tem uma consulta de cache separada, então essa flag é todo o sinal de cache. O zurg agora passa esse valor pelos dois caminhos de adição, o do magnet e o do upload de arquivo, como <code translate="no" v-pre>MagnetResponse.Cached</code> com <code translate="no" v-pre>CacheKnown</code> definido. Assim, um backend que não consegue responder nunca é confundido com um que informa um miss.</p>
-<p><strong>Um <code translate="no" v-pre>ready</code> false significa que o magnet já foi adicionado.</strong> Não há como perguntar à AllDebrid se um hash está em cache sem adicioná-lo. Um caminho somente-cacheado na AllDebrid precisa apagar o miss.</p>
+<p><code translate="no" v-pre>ready</code> na resposta de <code translate="no" v-pre>/v4/magnet/upload</code> veio como true para todos os hashes que o TorBox também marcou como em cache, e como false para os dois que a campanha baixou. A AllDebrid não tem uma consulta de cache separada, então essa flag é todo o sinal de cache. O zurg agora repassa esse valor dos dois caminhos de adição, o do magnet e o do upload de arquivo, como <code translate="no" v-pre>MagnetResponse.Cached</code> com <code translate="no" v-pre>CacheKnown</code> definido, para que um backend que não consegue responder nunca seja confundido com um que informou um miss.</p>
+<p><strong>Um <code translate="no" v-pre>ready</code> false significa que o magnet já foi adicionado.</strong> Não há como perguntar à AllDebrid se um hash está em cache sem adicioná-lo. Um caminho somente-cache na AllDebrid precisa apagar o miss.</p>
+<hr>
 <h2 id="torbox">TorBox</h2>
 <h3 id="endpoints-2">Endpoints</h3>
 <div id="endpoints-2-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1288,7 +1287,6 @@ ninguém tem, mas agora descrito. A fase é o que importa. <code translate="no" 
 Um release em cache voltou como <code translate="no" v-pre>done</code> com 100%, e com a lista de arquivos dentro dos mesmos três
 segundos. O nome da parte é fundamental: um arquivo enviado com qualquer outro nome simplesmente não
 é visto, e o endpoint responde <code translate="no" v-pre>MISSING_REQUIRED_OPTION</code>, &quot;You must provide either a file or magnet link&quot;.</p>
-<p>(Uma tradução anterior foi rejeitada: os trechos de código não batiam (<code translate="no" v-pre>maps to</code>). Mantenha a estrutura exatamente.)</p>
 <h3 id="which-wire-fields-exist-in-which-status-2">Quais campos do wire existem em cada status</h3>
 <p>TorBox envia o mesmo conjunto de chaves em todos os estados e muda apenas os valores. Por isso é o mais fácil de ler dos três. Os valores é que carregam o significado.</p>
 <retype-table copy-text="| Estado | `download_finished` | `download_present` | `cached` | `active` | `progress` | `eta` | `size` |
@@ -1783,12 +1781,12 @@ segundos. O nome da parte é fundamental: um arquivo enviado com qualquer outro 
 </retype-table>
 <p><strong>AllDebrid não tem um padrão observável de travamento.</strong> Um job que o AllDebrid colocou na fila e um job que o AllDebrid não consegue avançar têm a mesma aparência na resposta. Os dois são <code translate="no" v-pre>statusCode</code> 1 com <code translate="no" v-pre>size</code> 0 e todos os contadores zerados. O item Prelinger ficou exatamente nesse estado durante todo o limite de 907,8 s e outros dois torrents ficaram nele por dez minutos cada e depois terminaram. Assim, nada na resposta do AllDebrid diferencia os dois casos, e um veredito de travamento no AllDebrid só pode vir de um relógio.</p>
 <h3 id="torbox-1">TorBox</h3>
-<retype-table copy-text="| `download_state` bruto | Etapa | Base |
+<retype-table copy-text="| Raw `download_state` | Stage | Basis |
 |---|---|---|
 | `metaDL` | `resolving-metadata` | **observado**. `size` 0 e `name` igual ao hash |
-| `checking` | `resolving-metadata` | **observado**. `size` **-1** enquanto dura. É aqui que a TorBox espera o torrent e não uma verificação de hash. Não está na tabela do zurg hoje |
+| `checking` | `resolving-metadata` | **observado**. `size` **-1** enquanto dura. É aqui que a TorBox espera pelo torrent e não uma verificação de hash. Não está na tabela do zurg hoje |
 | `stalledDL` | `stalled-no-peers` | **observado**. Não está na tabela do zurg hoje |
-| `stalled (no seeds)` | `stalled-no-peers` | **observado**. O nome exagera. Duas capturas tinham `seeds` 1 e 2 nesse estado. O zurg mapeia para `queued` hoje |
+| `stalled (no seeds)` | `stalled-no-peers` | **observado**. O nome exagera. Duas capturas tinham `seeds` 1 e 2 enquanto estavam nesse estado. O zurg mapeia para `queued` hoje |
 | `downloading` | `downloading` | **observado** |
 | `processing` | `finalizing` | **observado**. Não está na tabela do zurg hoje |
 | `uploading (no peers)` | `finalizing` | **observado** quando `download_present` é false |
@@ -1799,9 +1797,9 @@ segundos. O nome da parte é fundamental: um arquivo enviado com qualquer outro 
 <table class="comfortable">
 <thead>
 <tr>
-<th><code translate="no" v-pre>download_state</code> bruto</th>
-<th>Etapa</th>
-<th>Base</th>
+<th>Raw <code translate="no" v-pre>download_state</code></th>
+<th>Stage</th>
+<th>Basis</th>
 </tr>
 </thead>
 <tbody>
@@ -1813,7 +1811,7 @@ segundos. O nome da parte é fundamental: um arquivo enviado com qualquer outro 
 <tr>
 <td><code translate="no" v-pre>checking</code></td>
 <td><code translate="no" v-pre>resolving-metadata</code></td>
-<td><strong>observado</strong>. <code translate="no" v-pre>size</code> <strong>-1</strong> enquanto dura. É aqui que a TorBox espera o torrent e não uma verificação de hash. Não está na tabela do zurg hoje</td>
+<td><strong>observado</strong>. <code translate="no" v-pre>size</code> <strong>-1</strong> enquanto dura. É aqui que a TorBox espera pelo torrent e não uma verificação de hash. Não está na tabela do zurg hoje</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>stalledDL</code></td>
@@ -1823,7 +1821,7 @@ segundos. O nome da parte é fundamental: um arquivo enviado com qualquer outro 
 <tr>
 <td><code translate="no" v-pre>stalled (no seeds)</code></td>
 <td><code translate="no" v-pre>stalled-no-peers</code></td>
-<td><strong>observado</strong>. O nome exagera. Duas capturas tinham <code translate="no" v-pre>seeds</code> 1 e 2 nesse estado. O zurg mapeia para <code translate="no" v-pre>queued</code> hoje</td>
+<td><strong>observado</strong>. O nome exagera. Duas capturas tinham <code translate="no" v-pre>seeds</code> 1 e 2 enquanto estavam nesse estado. O zurg mapeia para <code translate="no" v-pre>queued</code> hoje</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>downloading</code></td>
@@ -1859,32 +1857,37 @@ segundos. O nome da parte é fundamental: um arquivo enviado com qualquer outro 
 </table>
 </div>
 </retype-table>
-<p><strong>O par <code translate="no" v-pre>download_finished</code> e <code translate="no" v-pre>download_present</code> não substitui a string de estado.</strong> Tanto <code translate="no" v-pre>processing</code> quanto <code translate="no" v-pre>uploading (no peers)</code> e parte de <code translate="no" v-pre>downloading</code> trazem <code translate="no" v-pre>download_finished: true</code> com <code translate="no" v-pre>download_present: false</code>. Essa combinação é uma fase normal de finalização e não um torrent morto. Veja o hazard abaixo.</p>
+<p><strong>O par <code translate="no" v-pre>download_finished</code> e <code translate="no" v-pre>download_present</code> não substitui a string de estado.</strong> Tanto <code translate="no" v-pre>processing</code> quanto <code translate="no" v-pre>uploading (no peers)</code> e parte de <code translate="no" v-pre>downloading</code> trazem <code translate="no" v-pre>download_finished: true</code> com <code translate="no" v-pre>download_present: false</code>. Essa combinação é uma fase normal de finalização e não um torrent morto. Veja o alerta abaixo.</p>
+<hr>
 <h2 id="what-could-not-be-measured">O que não pôde ser medido</h2>
 <ul>
 <li>
-<p><strong>O caso sem seeds foi reproduzido em um candidato de dois.</strong> Ambos tinham zero peers no tracker.
+<p><strong>O caso sem seeds foi reproduzido em um candidato de dois.</strong> Os dois tinham zero peers no tracker.
 ubuntu-16.04.6-desktop-i386 baixou mesmo assim nos três provedores porque a DHT forneceu peers que o
-tracker não conhecia. ubuntu-24.04-beta-live-server-s390x travou no Real-Debrid pelo limite total
-e é a observação de travamento acima. Um zero em uma consulta ao tracker é um preditor fraco. Mantenha
-dois candidatos no caso. O Real-Debrid trouxe os metadados dos dois de qualquer forma e informou <code translate="no" v-pre>bytes</code> e
+tracker não conhecia. ubuntu-24.04-beta-live-server-s390x ficou travado na Real-Debrid pelo tempo máximo
+inteiro e é a observação de travamento acima. Um zero em uma consulta ao tracker é um preditor fraco. Mantenha
+dois candidatos no caso. A Real-Debrid tinha os metadados dos dois de qualquer forma e informou <code translate="no" v-pre>bytes</code> e
 <code translate="no" v-pre>filename</code> corretamente já na primeira leitura <code translate="no" v-pre>queued</code>.</p>
 </li>
 <li>
-<p><strong>O status <code translate="no" v-pre>compressing</code> do Real-Debrid nunca apareceu.</strong> Todas as execuções concluídas foram de <code translate="no" v-pre>downloading</code> direto para
-<code translate="no" v-pre>uploading</code>.</p>
+<p><strong>O status <code translate="no" v-pre>compressing</code> da Real-Debrid nunca apareceu.</strong> Toda execução concluída foi de <code translate="no" v-pre>downloading</code> direto
+para <code translate="no" v-pre>uploading</code>.</p>
 </li>
 <li>
-<p><strong>O código de status 2 do AllDebrid nunca apareceu.</strong> Todas as capturas foram de 1 direto para 3.</p>
+<p><strong>O código de status 2 da AllDebrid nunca apareceu.</strong> Todas as capturas foram de 1 direto para 3.</p>
 </li>
 <li>
-<p><strong>Nenhum provedor foi levado ao próprio vocabulário de erros.</strong> Os <code translate="no" v-pre>error</code>, <code translate="no" v-pre>virus</code> e <code translate="no" v-pre>dead</code> do Real-Debrid, todos os códigos do AllDebrid acima de 4 e todos os estados de falha do TorBox continuam não medidos.
-Para produzi-los, é preciso um conteúdo bloqueado, infectado ou expirado, e não uma ISO do FOSS.</p>
+<p><strong>Nenhum provedor foi levado ao próprio vocabulário de erro.</strong> Os <code translate="no" v-pre>error</code>, <code translate="no" v-pre>virus</code> e <code translate="no" v-pre>dead</code> da Real-Debrid, todos
+os códigos da AllDebrid acima de 4 e todos os estados de falha da TorBox continuam não medidos. Para provocá-los
+é preciso um conteúdo bloqueado, infectado ou expirado, e não uma ISO de software livre.</p>
 </li>
 <li>
-<p><strong>Não foi possível acompanhar o TorBox até o fim com frequência.</strong> Quatro torrents da campanha e um do acompanhamento foram apagados no meio do download pelo outro zurg na conta. Veja o aviso abaixo. Só uma imagem de 754 MiB terminou antes que esse processo consultasse novamente.</p>
+<p><strong>A TorBox raramente pôde ser acompanhada até o fim.</strong> Quatro torrents da campanha e um de acompanhamento foram
+apagados no meio do download pelo outro zurg da conta. Veja o aviso abaixo. Só uma imagem de 754 MiB terminou
+antes que esse processo consultasse novamente.</p>
 </li>
 </ul>
+<hr>
 <h2 id="hazards-found-on-the-way">Armadilhas encontradas no caminho</h2>
 <h3 id="a-second-zurg-on-the-torbox-account-deletes-healthy-downloads">Um segundo zurg na conta do TorBox apaga downloads saudáveis</h3>
 <p>Outra instância do zurg foi carregada com a mesma conta do TorBox. Sua configuração diz:</p>

@@ -35,28 +35,36 @@ OBSOLETO. `retain_folder_name_extension` e `retain_rd_torrent_name` estão obsol
                 Name = `filename`, OriginalName = `original_filename`
 
   TorBox        `internal/torbox/types.go`, wireTorrent.originalName
-                Name = `name`. OriginalName é o único diretório onde todos os arquivos
-                ficam, quando existe exatamente um; arquivos na raiz da árvore usam
-                `name` como fallback, exceto um arquivo único solto, cujo próprio nome é
-                usado.
+                Name = `name`. OriginalName = o único diretório em que todos os
+                arquivos ficam, quando existe exatamente um; arquivos na raiz
+                da árvore usam `name` como fallback, exceto um arquivo solto
+                sozinho, cujo próprio nome é usado.
 
   AllDebrid     `internal/alldebrid/types.go`, originalName
-                Mesma regra do TorBox, aplicada sobre a lista de arquivos achatada,
+                Mesma regra do TorBox, aplicada à lista achatada de arquivos,
                 com fallback para o `filename` do magnet.
 
   NZB           `internal/nzb/provider.go`
                 Name e OriginalName são ambos releaseName, e o Hash do torrent
                 é o id do release. Seção 3.
 
-Como os backends de debrid derivam o OriginalName da pasta raiz do próprio torrent, duas contas com o mesmo conteúdo geram o mesmo nome de pasta.
+Como os backends de debrid derivam o OriginalName da pasta raiz do próprio
+torrent, duas contas com o mesmo conteúdo geram o mesmo nome de pasta.
 
-O que os dois campos do Real-Debrid significam, medido em 2026-08-27 numa conta de teste com ~84k torrents, com 252 deles amostrados somente leitura via `GET /torrents/info`:
-`original_filename` era sempre o nome que o torrent declarava — o nome do pack ou da pasta — em todos os casos, nunca o nome de um arquivo isolado. `filename` não é isso. Ele colapsa para o basename de um único arquivo, e faz isso exatamente quando um único arquivo de um torrent com vários arquivos está selecionado: 90 dos 112 torrents amostrados nesse formato, contra 0 dos 34 com vários, mas não todos, selecionados e 0 dos 24 com todos selecionados.
-
-Num pack de 221 arquivos com um episódio selecionado, `original_filename`
-retornava `Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ` enquanto
-`filename` retornava `Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv`.
-Então o padrão entrega o nome do pack, e `retain_rd_torrent_name: true` entrega o nome do arquivo individual — e é por isso que a flag está obsoleta: `filename` segue o estado da conta, e a chave de acesso não deve seguir.
+O que os dois campos do Real-Debrid significam, medido em 2026-08-27 numa conta
+de teste com ~84k torrents, com 252 deles amostrados somente leitura via
+`GET /torrents/info`: `original_filename` era, em todos os casos, o nome que o
+torrent declarava (o nome do pack ou da pasta), e nunca o nome de um único
+arquivo. `filename` não é isso. Ele se reduz ao nome-base de um único arquivo,
+e isso acontece exatamente quando um arquivo de um torrent com vários arquivos
+está selecionado: 90 dos 112 torrents amostrados nesse formato, contra 0 dos 34
+com vários selecionados mas não todos, e 0 dos 24 com todos selecionados. Em um
+pack de 221 arquivos com um episódio selecionado, `original_filename` mostrava
+`Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ`, enquanto
+`filename` mostrava `Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv`.
+Assim, o padrão entrega o nome do pack, e `retain_rd_torrent_name: true` entrega
+o nome do arquivo individual. É por isso que a flag está descontinuada: `filename`
+segue o estado da conta, e a chave de acesso não deve seguir.
 
 ## 3. Nomeação de releases NZB {#3-nzb-release-naming}
 
@@ -70,30 +78,13 @@ O nome do arquivo tem prioridade porque é o nome que o indexador escreveu, que 
 
 ## 4. Os três sufixos de nome {#4-the-three-name-suffixes}
 
-  ` {xxxxxx}`   Em uma pasta de release, quando dois releases DIFERENTES têm o mesmo nome:
-                seis caracteres hexadecimais do próprio infohash daquele release. Dentro do
-                grupo, o release ADICIONADO MAIS RECENTEMENTE mantém o nome puro e
-                todos os outros recebem a tag. Isso é decidido uma vez a cada atualização, por uma passagem
-                que enxerga a biblioteca inteira, e fica salvo como KeySuffixed, então
-                GetKey continua sendo uma função pura do torrent
-                (`internal/torrent/key.go`, disambiguateNames). Um torrent do RD e um NZB do
-                mesmo release são dois releases diferentes aqui, já que o hash de um NZB é um sha1 do nome do arquivo.
+Existem três formatos de sufixo. Eles não têm relação entre si.
 
-  ` (tag).ext`  Em um ARQUIVO cujo nome base se repete dentro de um mesmo release, já que o zurg
-                achata a árvore de um torrent em um único diretório. A tag é o
-                diretório que já diferencia os arquivos em conflito (o componente de caminho
-                mais raso que é distinto dentro do grupo), senão seis caracteres hexadecimais do sha1 do
-                caminho do arquivo. Qual profundidade se qualifica, e o que um componente pode levar
-                para um nome de arquivo, são `dupeTags` e `sanitizeTag` em
-                `internal/torrent/dupenames.go`; trate ambos como opacos. O
-                grupo são todos os arquivos da listagem, selecionados ou não, então um
-                arquivo que deixa de ser selecionado continua resolvendo para a chave sob a qual foi registrado. `__magic__` é a
-                única exceção: ele mostra a árvore real do release sem tags, porque as pastas
-                diferenciam os arquivos ali — seção 8.
+  ` {xxxxxx}`   Em uma pasta de release, quando dois releases DIFERENTES têm o mesmo nome: seis caracteres hexadecimais do próprio infohash daquele release. Dentro do grupo, o release MAIS RECENTEMENTE ADICIONADO mantém o nome puro e todos os outros recebem a tag. Isso é decidido uma vez a cada refresh, por uma passagem que enxerga a biblioteca inteira, e é salvo como KeySuffixed, para que GetKey continue sendo uma função pura do torrent (`internal/torrent/key.go`, disambiguateNames). Um torrent do RD e um NZB do mesmo release são dois releases diferentes aqui, já que o hash de um NZB é um sha1 do nome do arquivo.
 
-  `_xxxxxxxx`   Em um nome de arquivo NO DISCO cuja entrada tinha qualquer caractere não ASCII:
-                oito caracteres hexadecimais do sha256 dessa entrada. Seção 6. Nunca
-                aparece na montagem.
+  ` (tag).ext`  Em um ARQUIVO cujo nome base se repete dentro de um mesmo release, já que o zurg achata a árvore de um torrent em um único diretório. A tag é o diretório que já diferencia os arquivos em colisão: o componente de caminho mais raso que é distinto dentro do grupo; se nenhum existir, seis caracteres hexadecimais de sha1 do caminho do arquivo. Qual profundidade serve, e o que um componente pode carregar para dentro de um nome de arquivo, são `dupeTags` e `sanitizeTag` em `internal/torrent/dupenames.go`; trate ambos como opacos. O grupo é formado por todos os arquivos da listagem, selecionados ou não, então um arquivo que deixa de ser selecionado continua resolvendo para a chave sob a qual foi registrado. `__magic__` é a única exceção: ele mostra a árvore real do release, sem tags, porque ali os diretórios já diferenciam os arquivos. Veja a seção 8.
+
+  `_xxxxxxxx`   Em um nome de arquivo NO DISCO cuja entrada tinha qualquer caractere não ASCII: oito caracteres hexadecimais de sha256 dessa entrada. Seção 6. Nunca aparece no mount.
 
 ## 5. Nomes de arquivos dentro de um release {#5-file-names-inside-a-release}
 
@@ -105,9 +96,8 @@ O nome do arquivo tem prioridade porque é o nome que o indexador escreveu, que 
 
 ## 7. Conteúdo de arquivos compactados {#7-archive-interiors}
 
-A release servido a partir de um RAR, ZIP ou 7z lista o conteúdo do arquivo, e não os seus volumes. Duas regras mudam como esses itens são chamados.
-
-`stripRedundantRoot` (`internal/universal/rar_streamer.go`) remove os diretórios de nível superior que envolvem o arquivo inteiro. `payloadRenames` (`internal/universal/deobfuscate.go`) apresenta um único payload ofuscado com o nome do RELEASE, movendo todas as entradas que compartilham o mesmo nome base com ele. O que conta como ofuscado é `looksObfuscated`, no mesmo arquivo, que é a porta do zurg para o teste do SABnzbd: opaco, junto com as proteções ao redor dele. Nada é reescrito no disco, e `archiveName` também resolve a grafia original do próprio arquivo.
+Uma release servida de um RAR, ZIP ou 7z lista o conteúdo do arquivo em vez de seus volumes, e duas regras mudam como esses itens são chamados.
+`stripRedundantRoot` (`internal/universal/rar_streamer.go`) remove os diretórios raiz que envolvem o arquivo inteiro; `payloadRenames` (`internal/universal/deobfuscate.go`) apresenta um único payload ofuscado com o nome da RELEASE, movendo toda entrada que compartilhe o mesmo radical com ele. O que conta como ofuscado é `looksObfuscated` no mesmo arquivo, o port do teste do SABnzbd feito pelo zurg — opaco, junto com as guardas ao redor dele. Nada é reescrito no disco, e `archiveName` também resolve a grafia original do próprio arquivo.
 
 ## 8. Nomes de diretórios {#8-directory-names}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -815,7 +815,6 @@ curl -s http://192.168.1.20:32400/rex/feed/myapp/held  | head -c 600   # what wa
 <li>Os arquivos chegam, mas não aparecem linhas <code translate="no" v-pre>identified</code>: seu app não envia <code translate="no" v-pre>kind</code> nem <code translate="no" v-pre>ids</code> (arquivos held e reenvios sem mudança também não mostram nada). Esses títulos ficam sem correspondência até isso acontecer. Mesmo assim, você pode corrigir um deles manualmente com <strong>Fix Match</strong> em um app Plex logado com a conta nova. A sua própria conta, com a qual o rex é compartilhado, é recusada.</li>
 <li>Os títulos aparecem, mas nada toca: o rex não consegue alcançar seu app no endereço indicado em <code translate="no" v-pre>registered at</code>. A linha <code translate="no" v-pre>upstream failed</code> de <doc-anchor-trigger to="#when-something-is-wrong">Quando algo está errado</doc-anchor-trigger> verifica isso.</li>
 </ul>
-<p>(Uma tradução anterior foi rejeitada: os trechos de código estavam diferentes. Mantenha a estrutura exatamente como está.)</p>
 <h2 id="step-5-watch-something">Passo 5. Assista algo</h2>
 <p><strong>O que faz.</strong> Abre o rex em um app do Plex, do mesmo jeito que você abriria qualquer servidor Plex.</p>
 <p><strong>Por que importa.</strong> Este é o ponto de toda a configuração. Também comprova o último elo: o rex lendo um arquivo do seu app enquanto você assiste.</p>
@@ -922,8 +921,9 @@ Start-ScheduledTask rex</code></pre>
 <li><strong>Fazer port forward da porta 32400 sem rex-direct ou um certificado próprio.</strong> Os apps do Plex receberiam um endereço HTTP simples, que o app.plex.tv recusa.</li>
 </ul>
 <h3 id="rex-direct">rex-direct</h3>
-<p>Depois que o rex for reivindicado, o DMM lhe dá dois nomes: <code translate="no" v-pre>&lt;hash&gt;.rex-direct.debridmediamanager.com</code>, apontando para o IP público da sua casa, e <code translate="no" v-pre>lan.&lt;hash&gt;.rex-direct.debridmediamanager.com</code>, apontando para o IP da LAN do rex, com um certificado para os dois. O primeiro certificado leva alguns minutos; o log do rex avisa que ele está sendo emitido e depois mostra cada nome em uma linha <code translate="no" v-pre>rex-direct:</code>. Um novo IP de casa e as renovações de certificado são detectados automaticamente. Uma conta do Plex pode ter até dez nomes rex-direct. Em casa, os apps do Plex, incluindo o app.plex.tv, podem usar o nome <code translate="no" v-pre>lan.</code>, que chega ao rex direto pela sua rede, então o redirecionamento de porta só serve para quando você está fora de casa. No app.plex.tv, permita o acesso a dispositivos da sua rede local quando o Chrome pedir; caso contrário, ele usa o nome público, que depende do redirecionamento de porta. <doc-anchor-trigger to="#what-you-should-see">O que você deve ver</doc-anchor-trigger> verifica os dois nomes.</p>
-<p>Se o seu roteador encaminhar para o rex uma porta externa diferente, adicione a chave <code translate="no" v-pre>REX_DIRECT_PORT=&lt;that port&gt;</code> como mostra o <doc-anchor-trigger to="#step-1-install-rex">passo 1</doc-anchor-trigger> para o seu sistema e reinicie o rex. O redirecionamento de porta não abre a API do feed: veja <doc-anchor-trigger to="#keep-the-port-private">Mantenha a porta privada</doc-anchor-trigger>.</p>
+<p>rex-direct é a resposta da DMM ao plex.direct, e vem ligado por padrão. No seu roteador, encaminhe a porta 32400 (TCP) para a máquina do rex. Só isso, e não precisa reiniciar nada.</p>
+<p>Depois de vinculado, o rex recebe dois nomes da DMM: <code translate="no" v-pre>&lt;hash&gt;.rex-direct.debridmediamanager.com</code>, apontando para o IP público da sua casa, e <code translate="no" v-pre>lan.&lt;hash&gt;.rex-direct.debridmediamanager.com</code>, apontando para o IP da rede local do rex, com um certificado para os dois. O primeiro certificado leva alguns minutos; o log do rex avisa que está sendo emitido e depois mostra cada nome em uma linha <code translate="no" v-pre>rex-direct:</code>. Um novo IP de casa e as renovações do certificado são detectados sozinhos. Uma conta do Plex pode ter até dez nomes rex-direct. Em casa, os apps do Plex, inclusive o app.plex.tv, podem usar o nome <code translate="no" v-pre>lan.</code>, que chega ao rex direto pela sua rede, então o encaminhamento de porta só é necessário para quando você estiver fora de casa. No app.plex.tv, permita o acesso a dispositivos na sua rede local quando o Chrome perguntar; senão ele usa o nome público, que precisa do encaminhamento de porta. <doc-anchor-trigger to="#what-you-should-see">O que você deve ver</doc-anchor-trigger> mostra como verificar os dois nomes.</p>
+<p>Se o seu roteador encaminhar uma porta externa diferente para o rex, adicione a chave <code translate="no" v-pre>REX_DIRECT_PORT=&lt;that port&gt;</code> como mostra o <doc-anchor-trigger to="#step-1-install-rex">passo 1</doc-anchor-trigger> para o seu sistema e reinicie o rex. O encaminhamento de porta não abre a API do feed: veja <doc-anchor-trigger to="#keep-the-port-private">Mantenha a porta privada</doc-anchor-trigger>.</p>
 <h3 id="rex-direct-over-ipv6">rex-direct sobre IPv6</h3>
 <p>Para uma conexão sem IPv4 público (CGNAT ou DS-Lite) que tenha IPv6. Quando o DMM se conectar ao rex pelo endereço IPv6 e encontrar o mesmo servidor ali, ele também aponta o nome rex-direct do rex para esse endereço. Você precisa do rex nightly 2026.11.08 ou mais recente e, no Docker, do modo de rede host.</p>
 <p>O IPv6 não tem port forward nem port mapping: o rex precisa usar a mesma porta por dentro e por fora, então deixe <code translate="no" v-pre>REX_DIRECT_PORT</code> sem definir. No firewall do seu roteador, permita conexões TCP de entrada na porta 32400 para a máquina do rex pelo IPv6. O rex publica o seu IPv6 um minuto depois de iniciar (ou de ser reivindicado) e, depois, a cada 6 horas. Por isso, adicione a regra antes de iniciar o rex, ou reinicie o rex depois de adicioná-la. Um minuto depois, mais ou menos, o log dele mostra os dois endereços:</p>

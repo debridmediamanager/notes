@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>SABnzbd API 协议（Sonarr 和 Radarr 所用，develop 分支） | DMM + zurg + rex</title>
     <meta name="title" content="SABnzbd API 协议（Sonarr 和 Radarr 所用，develop 分支） | DMM + zurg + rex">
-    <meta name="description" content="来源依据：2026-08-22 从 raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... 获取的文件。下面每个行号都是从这些文件里读出来的。">
+    <meta name="description" content="事实来源：从 raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... 拉取的文件， 抓取日期为 2026-08-22。下面每个行号都是从这些文件中读取的。">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/zh/zurg/internals/sabnzbd-client-contract/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/zh/zurg/internals/sabnzbd-client-contract/">
     <meta property="og:title" content="SABnzbd API 协议（Sonarr 和 Radarr 所用，develop 分支） | DMM + zurg + rex">
-    <meta property="og:description" content="来源依据：2026-08-22 从 raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... 获取的文件。下面每个行号都是从这些文件里读出来的。">
+    <meta property="og:description" content="事实来源：从 raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... 拉取的文件， 抓取日期为 2026-08-22。下面每个行号都是从这些文件中读取的。">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="zh_CN">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/zh/zurg/internals/sabnzbd-client-contract/">
     <meta name="twitter:title" content="SABnzbd API 协议（Sonarr 和 Radarr 所用，develop 分支） | DMM + zurg + rex">
-    <meta name="twitter:description" content="来源依据：2026-08-22 从 raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... 获取的文件。下面每个行号都是从这些文件里读出来的。">
+    <meta name="twitter:description" content="事实来源：从 raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... 拉取的文件， 抓取日期为 2026-08-22。下面每个行号都是从这些文件中读取的。">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/zh/zurg/internals/sabnzbd-client-contract.md">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -412,10 +412,19 @@
 
                 <!-- Page content  -->
 <h1 id="sabnzbd-api-contract-as-consumed-by-sonarr-and-radarr-develop">SABnzbd API 协议（Sonarr 和 Radarr 所用，develop 分支）</h1>
-<p>来源依据：2026-08-22 从 <code translate="no" v-pre>raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...</code> 获取的文件。下面每个行号都是从这些文件里读出来的。</p>
-<p>这里保留这些内容，用来说明 <code translate="no" v-pre>internal/sabnzbd</code> 为什么要以现在的结构返回数据。在没看过这里对应的段落、弄清楚客户端如何处理该字段之前，请不要修改这个包里的任何内容。标签写错不会报错，只会让客户端读到零值；枚举值写错则会在它的反序列化器里抛出异常，连带让整次轮询中断。关于如何让 Sonarr 或 Radarr 指向 zurg，请参阅 <a href="../../guides/sonarr-radarr/">sabnzbd.md</a>。</p>
-<p>除非某个小节另有说明，<strong>两个仓库中的 SAB 文件除了 UTF-8 BOM 以及 <code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> / <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code> 的重命名之外，字节完全一致，行号也一一对应。</strong> 因此，每一条 <code translate="no" v-pre>Sabnzbd*</code> 引用都同时适用于两个仓库的同一行。两个仓库中的路径都是 <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/Sabnzbd/...</code>。已核实的差异记录在 §6 中。</p>
-<p>这里没有任何关于 SAB 本身的推测：每一条论断都描述的是<em>客户端</em>的行为。凡是涉及 Newtonsoft.Json 或 .NET 运行时语义（而不是 Sonarr 代码）的地方，我都会明确说明。</p>
+<p>事实来源：从 <code translate="no" v-pre>raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...</code> 拉取的文件，
+抓取日期为 <strong>2026-08-22</strong>。下面每个行号都是从这些文件中读取的。</p>
+<p>这里记录了 <code translate="no" v-pre>internal/sabnzbd</code> 为什么会返回现在这种结构，作为依据。修改该包中的任何内容前，
+请先阅读这里对应的段落，弄清客户端如何处理该字段。结构标签写错不会报错，只会让客户端读到零值；
+枚举值写错则会在其反序列化器中抛出异常，并连带中断整个轮询。关于如何让 Sonarr 或 Radarr 指向 zurg，
+请参阅 <a href="../../guides/sonarr-radarr/">sabnzbd.md</a>。</p>
+<p>除非某个章节另有说明，<strong>两个仓库中的 SAB 文件除了 UTF-8 BOM
+以及 <code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> / <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code> 的重命名之外，字节完全相同，行号也一一对应。</strong>
+因此，所有 <code translate="no" v-pre>Sabnzbd*</code> 的引用同时适用于两个仓库的同一行。
+两个仓库中的路径都是 <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/Sabnzbd/...</code>。已验证的差异记录在第 6 节。</p>
+<p>这里的内容都不是对 SAB 本身的猜测：每一条论述描述的都是<em>客户端</em>的行为。
+凡是涉及 Newtonsoft.Json 或 .NET 运行时语义（而非 Sonarr 代码）的地方，我都会明确说明。</p>
+<hr>
 <h2 id="0-transport-level-rules-these-bite-first">0. 传输层规则（这些规则最先生效）</h2>
 <h3 id="01-url-shape">0.1 URL 结构</h3>
 <p><code translate="no" v-pre>SabnzbdProxy.BuildRequest</code> (<code translate="no" v-pre>SabnzbdProxy.cs:162-185</code>):</p>
@@ -456,11 +465,10 @@
 </li>
 </ul>
 <h3 id="02-always-answer-http-200--even-for-errors">0.2 始终返回 HTTP 200，即使出错也是如此</h3>
-<p><code translate="no" v-pre>HttpClient.Execute</code> 会对任何 &gt;= 400 的状态码抛出异常（<code translate="no" v-pre>src/NzbDrone.Common/Http/HttpClient.cs:106-121</code>；
+<p><code translate="no" v-pre>HttpClient.Execute</code> 在任何状态码 &gt;= 400 时都会抛出异常（<code translate="no" v-pre>src/NzbDrone.Common/Http/HttpClient.cs:106-121</code>；
 <code translate="no" v-pre>HttpResponse.cs:54</code> — <code translate="no" v-pre>HasHttpError =&gt; (int)StatusCode &gt;= 400</code>；429 会变成 <code translate="no" v-pre>TooManyRequestsException</code>）。
 <code translate="no" v-pre>SabnzbdProxy.ProcessRequest</code>（<code translate="no" v-pre>SabnzbdProxy.cs:199-215</code>）会把它转换成 <code translate="no" v-pre>DownloadClientException(&quot;Unable to connect to SABnzbd, {0}&quot;)</code>。</p>
-<p><code translate="no" v-pre>HttpException</code> 的消息是 <code translate="no" v-pre>&quot;HTTP request failed: [401:Unauthorized] [GET] at [url]&quot;</code>（<code translate="no" v-pre>src/NzbDrone.Common/Http/HttpException.cs:18</code>），<strong>消息里不包含响应体</strong>。所以返回 <code translate="no" v-pre>{&quot;error&quot;:&quot;API Key Incorrect&quot;}</code> 的 401 不会被 <code translate="no" v-pre>TestAuthentication</code> 识别（<code translate="no" v-pre>Sabnzbd.cs:424,429</code> 是通过 <code translate="no" v-pre>ex.Message</code> 来匹配的），连接测试会改为显示通用的 &quot;Test was aborted due to an error&quot;。</p>
-<p><strong>模拟 SAB：返回 HTTP 200 加上 <code translate="no" v-pre>{&quot;status&quot;: false, &quot;error&quot;: &quot;...&quot;}</code>。</strong></p>
+<p><code translate="no" v-pre>HttpException</code> 的消息是 <code translate="no" v-pre>&quot;HTTP request failed: [401:Unauthorized] [GET] at [url]&quot;</code>（<code translate="no" v-pre>src/NzbDrone.Common/Http/HttpException.cs:18</code>）——<strong>消息里不包含响应正文</strong>。所以返回 <code translate="no" v-pre>{&quot;error&quot;:&quot;API Key Incorrect&quot;}</code> 的 401 不会被 <code translate="no" v-pre>TestAuthentication</code> 识别（<code translate="no" v-pre>Sabnzbd.cs:424,429</code> 是按 <code translate="no" v-pre>ex.Message</code> 匹配的），连接测试会改为显示通用的 &quot;Test was aborted due to an error&quot;。<strong>要模拟 SAB：返回 HTTP 200 加 <code translate="no" v-pre>{&quot;status&quot;: false, &quot;error&quot;: &quot;...&quot;}</code>。</strong></p>
 <h3 id="03-deserializer-settings-drives-every-field-name-and-type-question">0.3 反序列化器设置（决定所有字段名和类型的问题）</h3>
 <p>所有 SAB 负载都经过 <code translate="no" v-pre>NzbDrone.Common.Serializer.Json</code>（<code translate="no" v-pre>src/NzbDrone.Common/Serializer/Newtonsoft.Json/Json.cs:21-37</code>）处理。注意是 <strong>Newtonsoft</strong>，不是 System.Text.Json：</p>
 <div id="03-deserializer-settings-drives-every-field-name-and-type-question-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1030,17 +1038,11 @@ everything else                               -&gt; Downloading   (:93)</code></
 <p>字符串序号相等。分类为 <code translate="no" v-pre>*</code> 的条目只有在配置的分类为空时才会被接受。</p>
 <h3 id="111-modes-that-exist-in-the-proxy-but-are-never-called">1.11 代理中存在但从未被调用的模式</h3>
 <ul>
-<li>
-<p><code translate="no" v-pre>mode=retry&amp;value={id}</code>（<code translate="no" v-pre>SabnzbdProxy.cs:148-160</code>，响应 <code translate="no" v-pre>{status, nzo_id}</code> →
-<code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>）。<code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> 在两个仓库中都<strong>没有调用方</strong>。</p>
-</li>
-<li>
-<p><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code>（<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>，即 <code translate="no" v-pre>mode=get_cats</code>）在两个仓库中<strong>完全没有被引用</strong>。</p>
-</li>
-<li>
-<p><code translate="no" v-pre>Sabnzbd.ValidatePath</code>（<code translate="no" v-pre>Sabnzbd.cs:576-592</code>）是 private 的，而且从未被调用（死代码）。</p>
-</li>
+<li><code translate="no" v-pre>mode=retry&amp;value={id}</code>（<code translate="no" v-pre>SabnzbdProxy.cs:148-160</code>，响应 <code translate="no" v-pre>{status, nzo_id}</code> → <code translate="no" v-pre>Responses/SabnzbdRetryResponse.cs</code>）。<code translate="no" v-pre>ISabnzbdProxy.RetryDownload</code> 在两个仓库中都<strong>没有调用方</strong>。</li>
+<li><code translate="no" v-pre>Responses/SabnzbdCategoryResponse.cs</code>（<code translate="no" v-pre>{&quot;categories&quot;: [...]}</code>，即 <code translate="no" v-pre>mode=get_cats</code>）在两个仓库中都<strong>完全没有被引用</strong>。</li>
+<li><code translate="no" v-pre>Sabnzbd.ValidatePath</code>（<code translate="no" v-pre>Sabnzbd.cs:576-592</code>）是私有方法，从未被调用（已失效）。</li>
 </ul>
+<hr>
 <h2 id="2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling">2. <code translate="no" v-pre>SabnzbdDownloadStatus</code> 和 <code translate="no" v-pre>SabnzbdPriority</code> — 确切成员，未知值和 null 的处理</h2>
 <h3 id="21-sabnzbdprioritycs-complete-file">2.1 <code translate="no" v-pre>SabnzbdPriority.cs</code>（完整文件）</h3>
 <div id="21-sabnzbdprioritycs-complete-file-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1732,8 +1734,8 @@ switch (importMode)
 <p><code translate="no" v-pre>CanMoveFiles: true</code> ⇒ <code translate="no" v-pre>copyOnly == false</code> ⇒ <strong><code translate="no" v-pre>TransferMode.Move</code></strong>（<code translate="no" v-pre>src/NzbDrone.Core/MediaFiles/EpisodeFileMovingService.cs:91</code>）。如果是 <code translate="no" v-pre>copyOnly</code> 导入，那么在开启 &quot;Use Hardlinks instead of Copy&quot; 时会使用 <code translate="no" v-pre>TransferMode.HardLinkOrCopy</code>，否则使用 <code translate="no" v-pre>TransferMode.Copy</code>（<code translate="no" v-pre>:94-108</code>）。</p>
 <p><code translate="no" v-pre>TransferMode</code>（<code translate="no" v-pre>src/NzbDrone.Common/Disk/TransferMode.cs:5-15</code>）是 <code translate="no" v-pre>[Flags]</code> 枚举：<code translate="no" v-pre>None=0, Move=1, Copy=2, HardLink=4, HardLinkOrCopy = Copy|HardLink</code>。</p>
 <h3 id="55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import">5.5 移动失败时会回退为复制吗？ — <strong>不会。移动失败就是导入失败。</strong></h3>
-<p><code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code>（两个仓库中的内容逐字节相同，已核对）。
-<code translate="no" v-pre>TransferFile</code>，<code translate="no" v-pre>:256-392</code>；<code translate="no" v-pre>TransferMode.Move</code> 分支位于 <code translate="no" v-pre>:360-389</code>：</p>
+<p><code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code>（两个仓库中字节完全相同，已验证）。
+<code translate="no" v-pre>TransferFile</code>，<code translate="no" v-pre>:256-392</code>；<code translate="no" v-pre>TransferMode.Move</code> 分支在 <code translate="no" v-pre>:360-389</code>：</p>
 <div id="55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">if (mode.HasFlag(TransferMode.Move))
 {
@@ -1757,12 +1759,8 @@ switch (importMode)
 }</code></pre>
 </doc-codeblock></div>
 <ul>
-<li>
-<p><strong>唯一</strong>的复制回退是 <code translate="no" v-pre>:378-385</code> 处的 <code translate="no" v-pre>isCifs &amp;&amp; !isSameMount</code> 特殊情况，它依据 <code translate="no" v-pre>targetMount.DriveFormat == &quot;cifs&quot;</code>（<code translate="no" v-pre>:342</code>）判断。这个分支是<em>事先</em>根据驱动器格式选定的，而不是对失败做出的反应。</p>
-</li>
-<li>
-<p><code translate="no" v-pre>TryMoveFileVerified</code>（<code translate="no" v-pre>:487-503</code>）会捕获异常，调用 <code translate="no" v-pre>RollbackPartialMove</code>（如果异常是 <code translate="no" v-pre>FileAlreadyExistsException</code> 则除外），然后<strong>重新抛出</strong>：</p>
-</li>
+<li><strong>唯一</strong>的复制回退是 <code translate="no" v-pre>:378-385</code> 的 <code translate="no" v-pre>isCifs &amp;&amp; !isSameMount</code> 特殊情况，判断依据是 <code translate="no" v-pre>targetMount.DriveFormat == &quot;cifs&quot;</code>（<code translate="no" v-pre>:342</code>）。它是<em>事先</em>根据盘符格式选定的，而不是对失败的反应。</li>
+<li><code translate="no" v-pre>TryMoveFileVerified</code>（<code translate="no" v-pre>:487-503</code>）会捕获异常，调用 <code translate="no" v-pre>RollbackPartialMove</code>（如果异常不是 <code translate="no" v-pre>FileAlreadyExistsException</code>），然后<strong>重新抛出</strong>：</li>
 </ul>
 <div id="55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">private void TryMoveFileVerified(string sourcePath, string targetPath, long originalSize)
@@ -1780,14 +1778,13 @@ switch (importMode)
 }</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><code translate="no" v-pre>VerifyFile</code>（<code translate="no" v-pre>:505-524</code>）会比较目标文件大小和源文件大小，休眠 3 秒（<code translate="no" v-pre>WaitForIO</code>，<code translate="no" v-pre>:467-471</code>），再检查一次，然后抛出 <code translate="no" v-pre>IOException(&quot;File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.&quot;)</code>。</li>
-<li>这个 <code translate="no" v-pre>IOException</code> 会经 <code translate="no" v-pre>EpisodeFileMovingService.TransferFile</code>（<code translate="no" v-pre>:151</code>）向上传播，进入 <code translate="no" v-pre>ImportApprovedEpisodes.cs:218-222</code> 中的通用 <code translate="no" v-pre>catch (Exception e)</code>（Radarr 中是 <code translate="no" v-pre>:197-201</code>），生成 <code translate="no" v-pre>ImportResult(importDecision, &quot;Failed to import episode&quot;)</code> 或 <code translate="no" v-pre>&quot;Failed to import movie&quot;</code>。<strong>不会尝试复制。</strong></li>
-<li>同一方法中的其他预检 <code translate="no" v-pre>IOException</code>：源路径与目标路径相同（<code translate="no" v-pre>:270</code>、<code translate="no" v-pre>:277</code>），以及 &quot;Destination cannot be a child of the source&quot;（<code translate="no" v-pre>:312-315</code>）。</li>
+<li><code translate="no" v-pre>VerifyFile</code>（<code translate="no" v-pre>:505-524</code>）会比较目标大小和源大小，等待 3 秒（<code translate="no" v-pre>WaitForIO</code>，<code translate="no" v-pre>:467-471</code>），再次检查，然后抛出 <code translate="no" v-pre>IOException(&quot;File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.&quot;)</code>。</li>
+<li>这个 <code translate="no" v-pre>IOException</code> 会沿着 <code translate="no" v-pre>EpisodeFileMovingService.TransferFile</code>（<code translate="no" v-pre>:151</code>）往上传，进入 <code translate="no" v-pre>ImportApprovedEpisodes.cs:218-222</code>（Radarr 是 <code translate="no" v-pre>:197-201</code>）中的通用 <code translate="no" v-pre>catch (Exception e)</code>，最终生成 <code translate="no" v-pre>ImportResult(importDecision, &quot;Failed to import episode&quot;)</code> / <code translate="no" v-pre>&quot;Failed to import movie&quot;</code>。<strong>不会尝试复制。</strong></li>
+<li>同一个方法里其他的预检 <code translate="no" v-pre>IOException</code>：源和目标相同（<code translate="no" v-pre>:270</code>、<code translate="no" v-pre>:277</code>），以及 &quot;Destination cannot be a child of the source&quot;（<code translate="no" v-pre>:312-315</code>）。</li>
 </ul>
-<p>注意，这是 .NET 运行时的特性，而不是 Sonarr 的代码：<code translate="no" v-pre>DiskProviderBase.MoveFileInternal</code>（<code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301</code>）只是普通的 <code translate="no" v-pre>File.Move</code>，而在 Unix 上，当 <code translate="no" v-pre>rename()</code> 返回 <code translate="no" v-pre>EXDEV</code> 时，.NET 会回退为复制后删除。所以跨文件系统的移动通常仍会成功，但这是<em>运行时</em>的回退，而不是 Sonarr 的回退。真正不会被容忍的是目标大小与源大小不一致，或者 <code translate="no" v-pre>File.Move</code> 本身抛出的任何异常（EACCES、EPERM、源端的 EROFS 等）。</p>
-<p><code translate="no" v-pre>TransferFolder</code>（<code translate="no" v-pre>:44-137</code>）被其他代码路径使用；注意 <code translate="no" v-pre>:124-131</code>：文件夹移动之后，如果仍有超过 100 MB 的文件留在源目录中，它会拒绝删除源文件夹（<code translate="no" v-pre>IOException(&quot;Large files still exist in {sourcePath} after folder move, not deleting source folder&quot;)</code>）。</p>
+<p>有个注意点，它是 .NET 运行时的特性，不是 Sonarr 的代码：<code translate="no" v-pre>DiskProviderBase.MoveFileInternal</code>（<code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301</code>）就是一个普通的 <code translate="no" v-pre>File.Move</code>，而在 Unix 上，当 <code translate="no" v-pre>rename()</code> 返回 <code translate="no" v-pre>EXDEV</code> 时，.NET 会回退为 copy+delete。所以跨文件系统的移动通常仍然能成功，但这是<em>运行时</em>的回退，不是 Sonarr 的回退。不能容忍的情况是目标大小和源大小不一致，或者 <code translate="no" v-pre>File.Move</code> 本身抛出的任何异常（EACCES、EPERM、源端的 EROFS 等）。</p>
+<p><code translate="no" v-pre>TransferFolder</code>（<code translate="no" v-pre>:44-137</code>）被其他代码路径使用；注意 <code translate="no" v-pre>:124-131</code>：文件夹移动之后，如果还剩超过 100 MB 的文件，它会拒绝删除源文件夹（<code translate="no" v-pre>IOException(&quot;Large files still exist in {sourcePath} after folder move, not deleting source folder&quot;)</code>）。</p>
 <hr>
-<p>（之前的译文被拒绝了：长度比例只有 0.12。请保持结构完全不变。）</p>
 <h2 id="6-the-two-health-checks">6. 两项健康检查</h2>
 <h3 id="61-downloadclientrootfoldercheck--the-one-place-sonarr-and-radarr-genuinely-differ">6.1 <code translate="no" v-pre>DownloadClientRootFolderCheck</code> — <strong>Sonarr 和 Radarr 真正有差异的唯一地方</strong></h3>
 <p>Sonarr <code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/DownloadClientRootFolderCheck.cs:51</code>：</p>
@@ -1865,12 +1862,13 @@ switch (importMode)
 <p><code translate="no" v-pre>PathEquals</code>（<code translate="no" v-pre>PathExtensions.cs:55-73</code>）会对 Unicode 做规范化，使用 <code translate="no" v-pre>DiskProviderBase.PathStringComparison</code>（Windows 上为 <code translate="no" v-pre>OrdinalIgnoreCase</code>，其他系统为 <code translate="no" v-pre>Ordinal</code>——<code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskProviderBase.cs:17-23</code>），并在失败后用 <code translate="no" v-pre>CleanFilePath()</code> 重试（不区分末尾斜杠）。</p>
 <p>两个版本都会在 <code translate="no" v-pre>ProviderUpdatedEvent</code> / <code translate="no" v-pre>ProviderDeletedEvent</code> / <code translate="no" v-pre>ModelEvent&lt;RootFolder&gt;</code> /
 <code translate="no" v-pre>ModelEvent&lt;RemotePathMapping&gt;</code> 事件时重新运行；Radarr 还在 <code translate="no" v-pre>:17</code> 行添加了 <code translate="no" v-pre>[CheckOn(typeof(ProviderAddedEvent&lt;IDownloadClient&gt;))]</code>。结果为 <code translate="no" v-pre>HealthCheckResult.Warning</code>，锚点为 <code translate="no" v-pre>#downloads-in-root-folder</code>。消息中，Sonarr 插入 <code translate="no" v-pre>folder.FullPath</code>，Radarr 插入 <code translate="no" v-pre>folder.Path</code>（两者都在 <code translate="no" v-pre>:60</code> 行）。两个版本都会静默忽略 <code translate="no" v-pre>DownloadClientException</code> 和 <code translate="no" v-pre>HttpRequestException</code>（仅记录 debug 日志），其他异常则作为错误记录。</p>
-<p>（之前的译文被拒绝：代码片段不一致。请完全保持结构。）</p>
 <h3 id="62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs">6.2 <code translate="no" v-pre>RemotePathMappingCheck</code> — 本地客户端路径（<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs</code>）</h3>
-<p>在 <code translate="no" v-pre>:51-54</code> 处直接短路返回：如果 <code translate="no" v-pre>EnableCompletedDownloadHandling</code> 关闭，这个检查什么都不做。</p>
+<p>在 <code translate="no" v-pre>:51-54</code> 处短路：如果 <code translate="no" v-pre>EnableCompletedDownloadHandling</code> 关闭，这个检查什么都不做。</p>
 <p>对 <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code> 中的每个 <code translate="no" v-pre>folder</code>：</p>
 <ol>
-<li><strong><code translate="no" v-pre>!folder.IsValid</code></strong>（<code translate="no" v-pre>:68</code>）— <code translate="no" v-pre>OsPath.IsValid</code> 即 <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code>（<code translate="no" v-pre>OsPath.cs:228</code>）。在非 Windows 系统上，它实际上就是检查 <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code>，外加一次 <code translate="no" v-pre>Path.GetInvalidPathChars()</code> 扫描（<code translate="no" v-pre>PathExtensions.cs:143-182</code>、<code translate="no" v-pre>:403-411</code>）。依次报的错误如下：
+<li>
+<p><strong><code translate="no" v-pre>!folder.IsValid</code></strong>（<code translate="no" v-pre>:68</code>）— <code translate="no" v-pre>OsPath.IsValid</code> = <code translate="no" v-pre>_path.IsPathValid(PathValidationType.CurrentOs)</code>
+（<code translate="no" v-pre>OsPath.cs:228</code>）。在非 Windows 系统上，这相当于 <code translate="no" v-pre>path.StartsWith(&quot;/&quot;)</code> 加上 <code translate="no" v-pre>Path.GetInvalidPathChars()</code> 扫描（<code translate="no" v-pre>PathExtensions.cs:143-182</code>，<code translate="no" v-pre>:403-411</code>）。错误按以下顺序检查：</p>
 <ul>
 <li><code translate="no" v-pre>!status.IsLocalhost</code> → <code translate="no" v-pre>RemotePathMappingWrongOSPathHealthCheckMessage</code>（Radarr 中的键名：<code translate="no" v-pre>RemotePathMappingCheckWrongOSPath</code>），锚点 <code translate="no" v-pre>#bad-remote-path-mapping</code></li>
 <li><code translate="no" v-pre>_osInfo.IsDocker</code> → …<code translate="no" v-pre>BadDockerPath</code>，锚点 <code translate="no" v-pre>#docker-bad-remote-path-mapping</code></li>
@@ -1885,32 +1883,36 @@ switch (importMode)
 </ul>
 </li>
 </ol>
-<p><strong>对于本地客户端（<code translate="no" v-pre>IsLocalhost</code> 为 true，且不在 Docker 中），这实际上只有两个要求：</strong> 上报的输出根文件夹必须是 <em>Sonarr/Radarr 所运行的操作系统</em> 上的绝对路径，而且它必须 <strong>在 Sonarr/Radarr 所在主机上作为目录存在</strong>。<code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> 必须对 *arr 进程可见，而不只是对模拟器可见。<strong>这里没有可写性检查。</strong></p>
-<p>事件驱动的重载（<code translate="no" v-pre>:178-368</code>）会在 <code translate="no" v-pre>EpisodeImportFailedEvent</code> 触发（Radarr 中为 <code translate="no" v-pre>MovieImportFailedEvent</code>），而且值得注意的是，它会再次调用 <code translate="no" v-pre>client.GetItems()</code>，以查找失败下载的 <code translate="no" v-pre>OutputPath</code>（<code translate="no" v-pre>:232</code>）。</p>
-<p>没有任何健康检查要求输出文件夹 <em>可写</em>。<code translate="no" v-pre>FolderWritable</code>（Sonarr 中为 <code translate="no" v-pre>DiskProviderBase.cs:126-143</code>，Radarr 中为 <code translate="no" v-pre>:127-144</code>）——它会写入并删除 <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code>——它被用于 <code translate="no" v-pre>RootFolderService.Add</code>（Sonarr 的 <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>）以及 <code translate="no" v-pre>DownloadClientBase.TestFolder</code>（<code translate="no" v-pre>:167-187</code>）。<strong>SAB 客户端从不调用 <code translate="no" v-pre>TestFolder</code>。</strong></p>
+<p><strong>对于本地客户端（<code translate="no" v-pre>IsLocalhost</code> 为 true，且不是 Docker）来说，这实际上只有两个要求：</strong>
+报告的输出根文件夹必须是 Sonarr/Radarr 运行所在操作系统上的绝对路径，并且必须在 Sonarr/Radarr 主机上作为目录<strong>存在</strong>。<code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> 必须对 *arr 进程可见，而不仅仅是对模拟器可见。<strong>这里没有任何可写性检查。</strong></p>
+<p>事件驱动的重载（<code translate="no" v-pre>:178-368</code>）会在 <code translate="no" v-pre>EpisodeImportFailedEvent</code>（Radarr：<code translate="no" v-pre>MovieImportFailedEvent</code>）触发时运行，值得注意的是，它还会再次调用 <code translate="no" v-pre>client.GetItems()</code>，以查找失败下载的 <code translate="no" v-pre>OutputPath</code>（<code translate="no" v-pre>:232</code>）。</p>
+<p>没有任何健康检查要求输出文件夹可写。<code translate="no" v-pre>FolderWritable</code>（Sonarr 的 <code translate="no" v-pre>DiskProviderBase.cs:126-143</code> / Radarr 的 <code translate="no" v-pre>:127-144</code>）会写入并删除 <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code>。它被 <code translate="no" v-pre>RootFolderService.Add</code>（Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>）以及 <code translate="no" v-pre>DownloadClientBase.TestFolder</code>（<code translate="no" v-pre>:167-187</code>）使用，而 <strong><code translate="no" v-pre>TestFolder</code> 从不被 SAB 客户端调用。</strong></p>
+<hr>
 <h2 id="7-sonarr-vs-radarr--the-complete-diff">7. Sonarr 与 Radarr — 完整差异对比</h2>
-<p><strong>除了 Sonarr 副本带有 UTF-8 BOM 之外，字节完全相同</strong>（因此行号完全对应）：</p>
-<p><code translate="no" v-pre>SabnzbdCategory.cs</code>（两边都没有 BOM，真正完全相同）、<code translate="no" v-pre>SabnzbdDownloadStatus.cs</code>、
-<code translate="no" v-pre>SabnzbdPriority.cs</code>、<code translate="no" v-pre>SabnzbdFullStatus.cs</code>、<code translate="no" v-pre>SabnzbdJsonError.cs</code>、<code translate="no" v-pre>SabnzbdQueue.cs</code>、
-<code translate="no" v-pre>SabnzbdQueueItem.cs</code>、<code translate="no" v-pre>SabnzbdHistory.cs</code>、<code translate="no" v-pre>SabnzbdHistoryItem.cs</code>、
-<code translate="no" v-pre>JsonConverters/*.cs</code>（全部三个）、<code translate="no" v-pre>Responses/*.cs</code>（全部六个）、
+<p>每个抓取的文件都做了 diff。结果如下：</p>
+<p><strong>除了 Sonarr 副本带有 UTF-8 BOM 之外，字节完全相同</strong>（因此行号完全一致）：</p>
+<p><code translate="no" v-pre>SabnzbdCategory.cs</code>（两边都没有 BOM，确实完全相同）、<code translate="no" v-pre>SabnzbdDownloadStatus.cs</code>，
+<code translate="no" v-pre>SabnzbdPriority.cs</code>、<code translate="no" v-pre>SabnzbdFullStatus.cs</code>、<code translate="no" v-pre>SabnzbdJsonError.cs</code>、<code translate="no" v-pre>SabnzbdQueue.cs</code>，
+<code translate="no" v-pre>SabnzbdQueueItem.cs</code>、<code translate="no" v-pre>SabnzbdHistory.cs</code>、<code translate="no" v-pre>SabnzbdHistoryItem.cs</code>，
+<code translate="no" v-pre>JsonConverters/*.cs</code>（三个都是）、<code translate="no" v-pre>Responses/*.cs</code>（六个都是）、
 <code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code>、<code translate="no" v-pre>src/NzbDrone.Core/Download/DownloadEventHub.cs</code>。</p>
 <p><strong>仅因 <code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> / <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code> 重命名而不同（行数不变，行号相同）：</strong></p>
 <ul>
-<li><code translate="no" v-pre>Sabnzbd.cs</code> — <code translate="no" v-pre>:40-52</code>（<code translate="no" v-pre>AddFromNzbFile</code>；Radarr 的近期判断是 <code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code>，Sonarr 则是 <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code>）、<code translate="no" v-pre>:190</code>、<code translate="no" v-pre>:251</code>、<code translate="no" v-pre>:265/269/273</code>、<code translate="no" v-pre>:458</code>，以及 <code translate="no" v-pre>TestCategory</code> 中每个 <code translate="no" v-pre>NzbDroneValidationFailure</code> 的字段名（<code translate="no" v-pre>&quot;TvCategory&quot;</code> → <code translate="no" v-pre>&quot;MovieCategory&quot;</code>）。</li>
-<li><code translate="no" v-pre>SabnzbdProxy.cs</code> — <code translate="no" v-pre>:50</code>、<code translate="no" v-pre>:122-124</code>、<code translate="no" v-pre>:138-140</code>。</li>
-<li><code translate="no" v-pre>SabnzbdSettings.cs</code> — 默认值 <code translate="no" v-pre>TvCategory = &quot;tv&quot;</code> 与 <code translate="no" v-pre>MovieCategory = &quot;movies&quot;</code>；<code translate="no" v-pre>RecentTvPriority</code>/<code translate="no" v-pre>OlderTvPriority</code> 与 <code translate="no" v-pre>RecentMoviePriority</code>/<code translate="no" v-pre>OlderMoviePriority</code>（两者默认都是 <code translate="no" v-pre>(int)SabnzbdPriority.Default</code>）。验证器其他部分相同：<code translate="no" v-pre>Host</code> 有效，<code translate="no" v-pre>Port</code> 为 1–65535，<code translate="no" v-pre>ApiKey</code> 在 username 为空时必填，<code translate="no" v-pre>Username</code>/<code translate="no" v-pre>Password</code> 在 ApiKey 为空时必填，category 的 <code translate="no" v-pre>NotEmpty</code> <strong>作为警告</strong>。</li>
-<li><code translate="no" v-pre>UsenetClientBase.cs</code> — Radarr 在从索引器获取 NZB 时还会设置 <code translate="no" v-pre>request.AllowAutoRedirect = true</code>（<code translate="no" v-pre>:51</code>），并把 HTTP <code translate="no" v-pre>410 Gone</code> 当作 <code translate="no" v-pre>404</code> 处理（<code translate="no" v-pre>:63</code>）。<strong>这与索引器有关，与 SAB 无关。</strong></li>
-<li><code translate="no" v-pre>DownloadClientBase.cs</code> — 仅 <code translate="no" v-pre>TestFolder</code> 详细文本中字面的 &quot;Sonarr&quot;/&quot;Radarr&quot; 不同。</li>
-<li><code translate="no" v-pre>RemotePathMappingCheck.cs</code> — 本地化键名（<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> 与 <code translate="no" v-pre>RemotePathMappingCheck*</code>）、<code translate="no" v-pre>EpisodeImportFailedEvent</code> 与 <code translate="no" v-pre>MovieImportFailedEvent</code>，以及 Radarr 额外的 <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code>。<strong>谓词完全相同。</strong></li>
-<li><code translate="no" v-pre>DiskProviderBase.cs</code> — <code translate="no" v-pre>FolderWritable</code> 的探测文件名为 <code translate="no" v-pre>sonarr_write_test.txt</code> 与 <code translate="no" v-pre>radarr_write_test.txt</code>（Sonarr 在 <code translate="no" v-pre>:132</code>，Radarr 在 <code translate="no" v-pre>:133</code>）。</li>
+<li><code translate="no" v-pre>Sabnzbd.cs</code>：<code translate="no" v-pre>:40-52</code>（<code translate="no" v-pre>AddFromNzbFile</code>；Radarr 的新近性判断是 <code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code>，Sonarr 的是 <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code>）、<code translate="no" v-pre>:190</code>、<code translate="no" v-pre>:251</code>、<code translate="no" v-pre>:265/269/273</code>、<code translate="no" v-pre>:458</code>，以及 <code translate="no" v-pre>TestCategory</code> 中每个 <code translate="no" v-pre>NzbDroneValidationFailure</code> 的字段名（<code translate="no" v-pre>&quot;TvCategory&quot;</code> → <code translate="no" v-pre>&quot;MovieCategory&quot;</code>）。</li>
+<li><code translate="no" v-pre>SabnzbdProxy.cs</code>：<code translate="no" v-pre>:50</code>、<code translate="no" v-pre>:122-124</code>、<code translate="no" v-pre>:138-140</code>。</li>
+<li><code translate="no" v-pre>SabnzbdSettings.cs</code>：默认值 <code translate="no" v-pre>TvCategory = &quot;tv&quot;</code> 对比 <code translate="no" v-pre>MovieCategory = &quot;movies&quot;</code>；<code translate="no" v-pre>RecentTvPriority</code>/<code translate="no" v-pre>OlderTvPriority</code> 对比 <code translate="no" v-pre>RecentMoviePriority</code>/<code translate="no" v-pre>OlderMoviePriority</code>（两者默认都是 <code translate="no" v-pre>(int)SabnzbdPriority.Default</code>）。验证器其余部分相同：<code translate="no" v-pre>Host</code> 有效、<code translate="no" v-pre>Port</code> 为 1–65535、<code translate="no" v-pre>ApiKey</code> 在用户名为空时必填、<code translate="no" v-pre>Username</code>/<code translate="no" v-pre>Password</code> 在 ApiKey 为空时必填，分类的 <code translate="no" v-pre>NotEmpty</code> <strong>以警告形式</strong>出现。</li>
+<li><code translate="no" v-pre>UsenetClientBase.cs</code>：从索引器获取 NZB 时，Radarr 还会设置 <code translate="no" v-pre>request.AllowAutoRedirect = true</code>（<code translate="no" v-pre>:51</code>），并把 HTTP <code translate="no" v-pre>410 Gone</code> 当作 <code translate="no" v-pre>404</code> 处理（<code translate="no" v-pre>:63</code>）。<strong>这与索引器有关，而不是 SAB。</strong></li>
+<li><code translate="no" v-pre>DownloadClientBase.cs</code>：只有 <code translate="no" v-pre>TestFolder</code> 详细信息文本中的字面量 &quot;Sonarr&quot;/&quot;Radarr&quot; 不同。</li>
+<li><code translate="no" v-pre>RemotePathMappingCheck.cs</code>：本地化键名不同（<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> 对比 <code translate="no" v-pre>RemotePathMappingCheck*</code>）、<code translate="no" v-pre>EpisodeImportFailedEvent</code> 对比 <code translate="no" v-pre>MovieImportFailedEvent</code>，另外 Radarr 多了一个 <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code>。<strong>判断条件完全相同。</strong></li>
+<li><code translate="no" v-pre>DiskProviderBase.cs</code>：<code translate="no" v-pre>FolderWritable</code> 的探测文件不同，<code translate="no" v-pre>sonarr_write_test.txt</code> 对比 <code translate="no" v-pre>radarr_write_test.txt</code>（Sonarr 在 <code translate="no" v-pre>:132</code>，Radarr 在 <code translate="no" v-pre>:133</code>）。</li>
 </ul>
 <p><strong>真正的行为差异——只有一处：</strong></p>
 <ul>
-<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck.cs:51</code>。</strong> Sonarr 只在 <code translate="no" v-pre>PathEquals</code> 时发出警告；Radarr 还会在某个根文件夹是输出文件夹的祖先时发出警告。完整对照表见 §6.1。</li>
+<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck.cs:51</code>。</strong> Sonarr 只在 <code translate="no" v-pre>PathEquals</code> 时发出警告；Radarr 还会在根文件夹是输出文件夹的祖先目录时发出警告。完整对照表见 §6.1。</li>
 </ul>
-<p>除上述之外的一切——模式、参数、JSON 结构、枚举、转换器、<code translate="no" v-pre>CheckForError</code>、<code translate="no" v-pre>RemoveItem</code>、<code translate="no" v-pre>DeleteItemData</code>、传输模式、<code translate="no" v-pre>DiskTransferService</code>——都相同。<strong>一个模拟器同时服务两者。</strong></p>
+<p>其他所有内容（模式、参数、JSON 结构、枚举、转换器、<code translate="no" v-pre>CheckForError</code>、<code translate="no" v-pre>RemoveItem</code>、<code translate="no" v-pre>DeleteItemData</code>、传输模式、<code translate="no" v-pre>DiskTransferService</code>）都完全相同。<strong>同一个模拟器同时服务两者。</strong></p>
 <p>两者的配置默认值相同：<code translate="no" v-pre>DownloadClientHistoryLimit = 60</code>、<code translate="no" v-pre>RemoveCompletedDownloads = true</code>、<code translate="no" v-pre>RemoveFailedDownloads = true</code>。</p>
+<hr>
 <h2 id="8-minimal-but-complete-example-payloads">8. 最小但完整的示例负载</h2>
 <p>给定: <code translate="no" v-pre>complete_dir = /mnt/zurg/__magic__/__all__</code>；分类 <code translate="no" v-pre>*</code>、<code translate="no" v-pre>tv</code>、<code translate="no" v-pre>movies</code>，都设置 <code translate="no" v-pre>dir: &quot;&quot;</code>。
 每个响应都是 <strong>HTTP 200</strong>，<code translate="no" v-pre>Content-Type: application/json</code>。</p>
@@ -1962,7 +1964,6 @@ switch (importMode)
 <li><code translate="no" v-pre>history_retention_option: &quot;all&quot;</code> 会让 <code translate="no" v-pre>RemovesCompletedDownloads == false</code>（<code translate="no" v-pre>Sabnzbd.cs:546-547</code>），所以不会出现健康检查警告。</li>
 <li><code translate="no" v-pre>complete_dir</code> 是绝对路径，<code translate="no" v-pre>IsRooted</code> 为 true，因此永远不会去检查 <code translate="no" v-pre>mode=fullstatus</code> 或 <code translate="no" v-pre>queue.my_home</code>（<code translate="no" v-pre>Sabnzbd.cs:220</code>）。</li>
 </ul>
-<p>（之前的译文被拒绝了：代码片段不一致（<code translate="no" v-pre>enable_*_sorting: false</code>）。请保持结构完全一致。）</p>
 <h3 id="83-modefullstatusskip_dashboard1">8.3 <code translate="no" v-pre>mode=fullstatus&amp;skip_dashboard=1</code></h3>
 <div id="83-modefullstatusskip_dashboard1-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-json"><code v-pre class="language-json">{

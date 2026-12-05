@@ -641,11 +641,7 @@ docker compose logs -f rex
 
 ## التحديث {#updating}
 
-لا يُحدِّث rex نفسه أبداً. شغّل كتلة التنزيل في [الخطوة 1](#step-1-install-rex) مرة أخرى، فهي تستبدل البرنامج و`data/`، وتترك `rex.db` ومفاتيحك و`claim_state.json` و`rex-direct.json` كما هي. ثم أعد تشغيل rex كما تُظهر الخطوة 1.
-
-على Windows، شغّل `Stop-Process -Name rex` قبل كتلة التنزيل، لأن Windows لا يسمح باستبدال `rex.exe` while قيد التشغيل، وشغّل `Start-ScheduledTask rex` بعدها.
-
-إذا خرج rex بعد ذلك مع `unrecognized arguments`، فاحذف الخيارات التي يذكرها من أمر تشغيل rex، لأن rex لم تعد تدعمها.
+rex لا يُحدّث نفسه أبدًا. أعد تشغيل كتلة التنزيل في [الخطوة 1](#step-1-install-rex) (تستبدل البرنامج و`data/`، وتترك `rex.db` ومفاتيحك و`claim_state.json` و`rex-direct.json` كما هي)، ثم أعد تشغيل rex كما تُظهر الخطوة 1. على Windows، شغّل `Stop-Process -Name rex` قبل كتلة التنزيل، لأن Windows لا يسمح باستبدال `rex.exe` وهو قيد التشغيل، وشغّل `Start-ScheduledTask rex` بعدها. إذا خرج rex بعد ذلك برسالة `unrecognized arguments`، فاحذف الخيارات التي يذكرها من أمر تشغيل rex، لأن rex لم يعد يدعمها.
 
 ## لاحقًا: الاستعادة والنقل والإزالة {#later-restore-move-remove}
 

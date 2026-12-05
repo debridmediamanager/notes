@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -412,17 +412,19 @@
 
                 <!-- Page content  -->
 <h1 id="qbittorrent-web-api-contract-as-consumed-by-sonarr-and-radarr-develop">Antarmuka Web API qBittorrent yang dipakai Sonarr dan Radarr (develop)</h1>
-<p>Sumber kebenaran: file yang diambil dari <code translate="no" v-pre>raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...</code> dan dari <code translate="no" v-pre>qbittorrent/qBittorrent/master</code> pada <strong>2026-08-27</strong>. Setiap nomor baris di bawah dibaca langsung dari file-file tersebut.</p>
-<p>Ini adalah versi torrent dari <a href="../sabnzbd-client-contract/">kontrak klien sabnzbd</a>. Dokumen itu mencatat alasan <code translate="no" v-pre>internal/sabnzbd</code> menjawab dengan bentuk-bentuk tertentu; dokumen ini adalah spesifikasi yang harus dipenuhi oleh shim qBittorrent <em>sebelum</em> ditulis, supaya grab, poll, import <strong>sebagai move</strong>, dan cleanup setelah import berfungsi di kedua klien. Jika kedua klien memakai mekanisme yang sama (lapisan HTTP, serializer JSON, <code translate="no" v-pre>DiskTransferService</code>, health check), dokumen ini mengutip baris yang sama dan merujuk kembali, tanpa mengulang analisisnya.</p>
-<p>Kecuali disebutkan lain di sebuah bagian, <strong>file qBittorrent di kedua repo identik, hanya berbeda pada rename <code translate="no" v-pre>Tv*</code> → <code translate="no" v-pre>Movie*</code></strong>, dengan ketentuan:</p>
+<p>Sumber kebenaran: file yang diambil dari <code translate="no" v-pre>raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...</code>
+dan dari <code translate="no" v-pre>qbittorrent/qBittorrent/master</code> pada <strong>2026-08-27</strong>. Setiap nomor baris di bawah ini dibaca langsung dari
+file-file tersebut.</p>
+<p>Ini adalah pasangan dari <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md</a>. Dokumen itu mencatat alasan <code translate="no" v-pre>internal/sabnzbd</code> menjawab dengan bentuk respons seperti yang ada; dokumen ini adalah spesifikasi yang harus dipenuhi shim qBittorrent <em>sebelum</em> ditulis, supaya grab, poll, import <strong>sebagai move</strong>, dan pembersihan setelah import berfungsi di kedua client. Jika kedua client memakai mekanisme yang sama (lapisan HTTP, serializer JSON, <code translate="no" v-pre>DiskTransferService</code>, health check), dokumen ini merujuk baris yang sama dan menunjuk kembali ke sana, tanpa mengulang analisisnya.</p>
+<p>Kecuali jika suatu bagian menyebutkan lain, <strong>file qBittorrent di kedua repo identik kecuali penggantian nama <code translate="no" v-pre>Tv*</code> → <code translate="no" v-pre>Movie*</code></strong>, dan:</p>
 <retype-table copy-text="| File | Nomor baris |
 |---|---|
-| `QBittorrent.cs` (746 baris di keduanya) | **cocok satu per satu** |
-| `QBittorrentPreferences.cs`, `QBittorrentTorrent.cs`, `QBittorrentState.cs`, `QBittorrentLabel.cs`, `QBittorrentPriority.cs`, `QBittorrentContentLayout.cs` | **identik byte per byte**, cocok satu per satu |
-| `QBittorrentSettings.cs` (91 baris di keduanya) | cocok satu per satu |
-| `QBittorrentProxyV2.cs`, `QBittorrentProxyV1.cs` | Sonarr punya baris kosong di baris 13 yang tidak ada di Radarr (terverifikasi: Sonarr `:12` adalah komentar `// API https://…`, `:13` kosong, `:14` adalah `public class QBittorrentProxyV2`; deklarasi class di Radarr ada di `:13`). **Baris Sonarr N = baris Radarr N−1 untuk N ≥ 14.** |
+| `QBittorrent.cs` (746 baris di kedua repo) | **cocok baris per baris** |
+| `QBittorrentPreferences.cs`, `QBittorrentTorrent.cs`, `QBittorrentState.cs`, `QBittorrentLabel.cs`, `QBittorrentPriority.cs`, `QBittorrentContentLayout.cs` | **identik byte per byte**, cocok baris per baris |
+| `QBittorrentSettings.cs` (91 baris di kedua repo) | cocok baris per baris |
+| `QBittorrentProxyV2.cs`, `QBittorrentProxyV1.cs` | Sonarr punya baris kosong di baris 13 yang tidak ada di Radarr (sudah diverifikasi: Sonarr `:12` adalah komentar `// API https://…`, `:13` kosong, `:14` adalah `public class QBittorrentProxyV2`; deklarasi class Radarr ada di `:13`). **Baris Sonarr N = baris Radarr N−1 untuk N ≥ 14.** |
 | `QBittorrentProxySelector.cs` | sama, mulai dari baris 3 |
-| `QBittorrentFixture.cs` | urutannya diubah, bukan digeser; dikutip per repo |">
+| `QBittorrentFixture.cs` | urutannya diubah, bukan digeser — dikutip per repo |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -433,20 +435,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code translate="no" v-pre>QBittorrent.cs</code> (746 baris di keduanya)</td>
-<td><strong>cocok satu per satu</strong></td>
+<td><code translate="no" v-pre>QBittorrent.cs</code> (746 baris di kedua repo)</td>
+<td><strong>cocok baris per baris</strong></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentPreferences.cs</code>, <code translate="no" v-pre>QBittorrentTorrent.cs</code>, <code translate="no" v-pre>QBittorrentState.cs</code>, <code translate="no" v-pre>QBittorrentLabel.cs</code>, <code translate="no" v-pre>QBittorrentPriority.cs</code>, <code translate="no" v-pre>QBittorrentContentLayout.cs</code></td>
-<td><strong>identik byte per byte</strong>, cocok satu per satu</td>
+<td><strong>identik byte per byte</strong>, cocok baris per baris</td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>QBittorrentSettings.cs</code> (91 baris di keduanya)</td>
-<td>cocok satu per satu</td>
+<td><code translate="no" v-pre>QBittorrentSettings.cs</code> (91 baris di kedua repo)</td>
+<td>cocok baris per baris</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentProxyV2.cs</code>, <code translate="no" v-pre>QBittorrentProxyV1.cs</code></td>
-<td>Sonarr punya baris kosong di baris 13 yang tidak ada di Radarr (terverifikasi: Sonarr <code translate="no" v-pre>:12</code> adalah komentar <code translate="no" v-pre>// API https://…</code>, <code translate="no" v-pre>:13</code> kosong, <code translate="no" v-pre>:14</code> adalah <code translate="no" v-pre>public class QBittorrentProxyV2</code>; deklarasi class di Radarr ada di <code translate="no" v-pre>:13</code>). <strong>Baris Sonarr N = baris Radarr N−1 untuk N ≥ 14.</strong></td>
+<td>Sonarr punya baris kosong di baris 13 yang tidak ada di Radarr (sudah diverifikasi: Sonarr <code translate="no" v-pre>:12</code> adalah komentar <code translate="no" v-pre>// API https://…</code>, <code translate="no" v-pre>:13</code> kosong, <code translate="no" v-pre>:14</code> adalah <code translate="no" v-pre>public class QBittorrentProxyV2</code>; deklarasi class Radarr ada di <code translate="no" v-pre>:13</code>). <strong>Baris Sonarr N = baris Radarr N−1 untuk N ≥ 14.</strong></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentProxySelector.cs</code></td>
@@ -454,14 +456,15 @@
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentFixture.cs</code></td>
-<td>urutannya diubah, bukan digeser; dikutip per repo</td>
+<td>urutannya diubah, bukan digeser — dikutip per repo</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Path-nya adalah <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/QBittorrent/...</code> di kedua repo. Kutipan di bawah memakai nomor baris <strong>Sonarr</strong> kecuali ditandai lain. Diff lengkapnya ada di §9.</p>
-<p>Tidak ada yang di sini berupa tebakan tentang qBittorrent itu sendiri: setiap klaim adalah apa yang dilakukan <em>klien</em>. Jika klaim menyangkut perilaku qBittorrent sendiri, dokumen ini mengutip <code translate="no" v-pre>qbittorrent/qBittorrent</code> master. Jika menyangkut semantik runtime .NET atau Newtonsoft, dokumen ini menyebutkannya secara eksplisit.</p>
+<p>Path-nya adalah <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/QBittorrent/...</code> di kedua repo. Kutipan di bawah ini memakai nomor baris <strong>Sonarr</strong> kecuali ditandai lain. Diff lengkapnya ada di §9.</p>
+<p>Tidak ada yang di sini merupakan spekulasi tentang qBittorrent itu sendiri: setiap klaim adalah tentang apa yang dilakukan <em>client</em>. Jika klaim menyangkut perilaku qBittorrent sendiri, dikutip dari <code translate="no" v-pre>qbittorrent/qBittorrent</code> master; jika menyangkut semantik runtime .NET atau Newtonsoft, dinyatakan secara eksplisit.</p>
+<hr>
 <h2 id="0-transport-level-rules-these-bite-first">0. Aturan tingkat transport (ini yang pertama kena)</h2>
 <h3 id="01-the-client-picks-v1-or-v2-before-it-does-anything-else">0.1 Klien memilih v1 atau v2 sebelum melakukan hal lain</h3>
 <p><code translate="no" v-pre>QBittorrentProxySelector.FetchProxy</code> (<code translate="no" v-pre>QBittorrentProxySelector.cs:80-95</code>):</p>
@@ -797,22 +800,22 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 <p><code translate="no" v-pre>Eta</code> adalah <code translate="no" v-pre>System.Numerics.BigInteger</code> (<code translate="no" v-pre>QBittorrentTorrent.cs:17</code>, dengan komentar &quot;QBit contains a bug exceeding ulong limits&quot;). Fixture Sonarr memastikan <code translate="no" v-pre>18446744073709335000</code> tetap bisa di-parse (Sonarr <code translate="no" v-pre>QBittorrentFixture.cs:974-984</code>, Radarr <code translate="no" v-pre>:973-982</code>).</p>
 <p><code translate="no" v-pre>Json.Deserialize&lt;T&gt;</code> melempar ulang <code translate="no" v-pre>JsonReaderException</code> dengan pesan yang lebih rapi (<code translate="no" v-pre>Json.cs:39-50</code>). Tidak ada panggilan proxy qBittorrent yang memakai <code translate="no" v-pre>TryDeserialize</code>, jadi <strong>body yang rusak atau bentuknya salah akan throw keluar dari proxy</strong> dan menjadi unhandled exception di tempat pemanggilan. Untuk <code translate="no" v-pre>GetItems()</code>, itu menghentikan seluruh poll.</p>
 <h3 id="07-every-version--gate-in-one-place">0.7 Setiap gerbang <code translate="no" v-pre>version &gt;=</code>, dalam satu tempat</h3>
-<p><code translate="no" v-pre>ProxyApiVersion</code> adalah <code translate="no" v-pre>_proxySelector.GetApiVersion(Settings)</code> (<code translate="no" v-pre>QBittorrent.cs:50</code>), yaitu cache dari <code translate="no" v-pre>app/webapiVersion</code>. Gate-gatenya:</p>
-<retype-table copy-text="| Gate | Lokasi | Efek di bawah ambang |
+<p><code translate="no" v-pre>ProxyApiVersion</code> adalah <code translate="no" v-pre>_proxySelector.GetApiVersion(Settings)</code> (<code translate="no" v-pre>QBittorrent.cs:50</code>), yaitu <code translate="no" v-pre>app/webapiVersion</code> yang di-cache. Gerbangnya:</p>
+<retype-table copy-text="| Gerbang | Lokasi | Efek di bawah ambang batas |
 |---|---|---|
 | `&gt;= 1.5` | `QBittorrent.cs:436` | Test gagal: &quot;qBittorrent version should be at least 3.2.4. Version reported is {v}&quot; |
 | `&gt;= 1.6` | `:445` | Test gagal jika kategori dikonfigurasi: &quot;Category is not supported&quot; |
-| `&gt;= 2.0` | `:379` (`GetStatus`), `:520` (`TestCategory`) | `savePath` kategori tidak dibaca, dan kategori tidak dicek maupun dibuat |
-| `&gt;= 2.6.1` | `:314` | `OutputPath` **tidak** diambil dari `content_path`; `GetImportItem` malah membaca `torrents/files` (§4.2) |
-| `&gt;= 2.8.1` | `:79`, `:136` | batas share tidak bisa ikut di `torrents/add`; batas itu diterapkan setelahnya dengan `torrents/setShareLimits` |
-| `&gt;= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` mengirim `paused=` sebagai ganti `stopped=` |">
+| `&gt;= 2.0` | `:379` (`GetStatus`), `:520` (`TestCategory`) | `savePath` kategori tidak dibaca, dan kategori tidak dicek ataupun dibuat |
+| `&gt;= 2.6.1` | `:314` | `OutputPath` **tidak** diambil dari `content_path`; `GetImportItem` malah menelusuri `torrents/files` (§4.2) |
+| `&gt;= 2.8.1` | `:79`, `:136` | share limit tidak bisa ikut di `torrents/add`; diterapkan setelahnya dengan `torrents/setShareLimits` |
+| `&gt;= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` mengirim `paused=` alih-alih `stopped=` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable" v="">
 <thead>
 <tr>
-<th>Gate</th>
+<th>Gerbang</th>
 <th>Lokasi</th>
-<th>Efek di bawah ambang</th>
+<th>Efek di bawah ambang batas</th>
 </tr>
 </thead>
 <tbody>
@@ -829,29 +832,30 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.0</code></td>
 <td><code translate="no" v-pre>:379</code> (<code translate="no" v-pre>GetStatus</code>), <code translate="no" v-pre>:520</code> (<code translate="no" v-pre>TestCategory</code>)</td>
-<td><code translate="no" v-pre>savePath</code> kategori tidak dibaca, dan kategori tidak dicek maupun dibuat</td>
+<td><code translate="no" v-pre>savePath</code> kategori tidak dibaca, dan kategori tidak dicek ataupun dibuat</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.6.1</code></td>
 <td><code translate="no" v-pre>:314</code></td>
-<td><code translate="no" v-pre>OutputPath</code> <strong>tidak</strong> diambil dari <code translate="no" v-pre>content_path</code>; <code translate="no" v-pre>GetImportItem</code> malah membaca <code translate="no" v-pre>torrents/files</code> (§4.2)</td>
+<td><code translate="no" v-pre>OutputPath</code> <strong>tidak</strong> diambil dari <code translate="no" v-pre>content_path</code>; <code translate="no" v-pre>GetImportItem</code> malah menelusuri <code translate="no" v-pre>torrents/files</code> (§4.2)</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.8.1</code></td>
 <td><code translate="no" v-pre>:79</code>, <code translate="no" v-pre>:136</code></td>
-<td>batas share tidak bisa ikut di <code translate="no" v-pre>torrents/add</code>; batas itu diterapkan setelahnya dengan <code translate="no" v-pre>torrents/setShareLimits</code></td>
+<td>share limit tidak bisa ikut di <code translate="no" v-pre>torrents/add</code>; diterapkan setelahnya dengan <code translate="no" v-pre>torrents/setShareLimits</code></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.11.0</code></td>
 <td><code translate="no" v-pre>QBittorrentProxyV2.cs:253</code></td>
-<td><code translate="no" v-pre>torrents/add</code> mengirim <code translate="no" v-pre>paused=</code> sebagai ganti <code translate="no" v-pre>stopped=</code></td>
+<td><code translate="no" v-pre>torrents/add</code> mengirim <code translate="no" v-pre>paused=</code> alih-alih <code translate="no" v-pre>stopped=</code></td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>Version.Parse</code> (<code translate="no" v-pre>QBittorrentProxyV2.cs:75</code>) butuh <strong>minimal <code translate="no" v-pre>major.minor</code></strong>. Angka <code translate="no" v-pre>&quot;2&quot;</code> saja akan melempar <code translate="no" v-pre>FormatException</code>, dan exception itu dilempar di luar setiap <code translate="no" v-pre>try</code> di proxy, jadi lolos begitu saja dari <code translate="no" v-pre>GetApiVersion</code>. Isi sesuatu seperti <code translate="no" v-pre>2.11.2</code>.</p>
-<p><strong>Nilai yang disarankan untuk shim: <code translate="no" v-pre>2.11.2</code>.</strong> Nilai ini melewati semua gate, menaruh <code translate="no" v-pre>content_path</code> di jalur <code translate="no" v-pre>torrents/info</code> (satu-satunya rute impor yang masuk akal), dan memilih penulisan <code translate="no" v-pre>stopped=</code> dari qBittorrent 5.x saat add.</p>
+<p><code translate="no" v-pre>Version.Parse</code> (<code translate="no" v-pre>QBittorrentProxyV2.cs:75</code>) butuh <strong>minimal <code translate="no" v-pre>major.minor</code></strong>. Kalau cuma <code translate="no" v-pre>&quot;2&quot;</code>, akan muncul <code translate="no" v-pre>FormatException</code>, dan exception itu dilempar di luar setiap <code translate="no" v-pre>try</code> di proxy, sehingga lolos begitu saja dari <code translate="no" v-pre>GetApiVersion</code>. Gunakan nilai seperti <code translate="no" v-pre>2.11.2</code>.</p>
+<p><strong>Nilai yang direkomendasikan untuk shim: <code translate="no" v-pre>2.11.2</code>.</strong> Nilai ini melewati semua gerbang, membuat <code translate="no" v-pre>content_path</code> dipakai di jalur <code translate="no" v-pre>torrents/info</code> (satu-satunya jalur impor yang masuk akal), dan memilih penulisan <code translate="no" v-pre>stopped=</code> untuk qBittorrent 5.x saat add.</p>
+<hr>
 <h2 id="1-every-endpoint-in-the-order-the-client-calls-them">1. Setiap endpoint, sesuai urutan yang dipanggil klien</h2>
 <p>Antarmuka: <code translate="no" v-pre>IQBittorrentProxy</code> (<code translate="no" v-pre>QBittorrentProxySelector.cs:9-30</code>). Implementasinya: <code translate="no" v-pre>QBittorrentProxyV2</code>. Setiap pemanggilan di <code translate="no" v-pre>QBittorrent.cs</code> tercantum di <code translate="no" v-pre>:49-741</code>.</p>
 <h3 id="11-get-apiv2appwebapiversion--getapiversion-qbittorrentproxyv2cs72-78">1.1 <code translate="no" v-pre>GET /api/v2/app/webapiVersion</code> — <code translate="no" v-pre>GetApiVersion</code> (<code translate="no" v-pre>QBittorrentProxyV2.cs:72-78</code>)</h3>
@@ -1384,7 +1388,6 @@ return TimeSpan.FromSeconds((int)torrent.Eta);</code></pre>
 <p>Respons: sebuah JSON array yang di-deserialize ke <code translate="no" v-pre>List&lt;QBittorrentTorrentFile&gt;</code>, yang hanya punya <strong>satu member</strong>: <code translate="no" v-pre>Name</code> (<code translate="no" v-pre>QBittorrentTorrent.cs:59-62</code>), yang di-bind ke <code translate="no" v-pre>name</code>. Isinya path file <strong>relatif terhadap save path</strong>, dengan pemisah <code translate="no" v-pre>/</code> di semua OS (&quot;QBittorrent returns <code translate="no" v-pre>/</code> path separators even on windows&quot;, <code translate="no" v-pre>QBittorrent.cs:358</code>).</p>
 <p>Hanya dipanggil dari <code translate="no" v-pre>GetImportItem</code> (<code translate="no" v-pre>:346</code>) dan hanya ketika <code translate="no" v-pre>OutputPath</code> masih kosong, yaitu pada webapi <code translate="no" v-pre>&lt; 2.6.1</code>, atau ketika <code translate="no" v-pre>content_path</code> kembali kosong. <code translate="no" v-pre>index</code>, <code translate="no" v-pre>size</code>, <code translate="no" v-pre>progress</code>, <code translate="no" v-pre>priority</code>, <code translate="no" v-pre>is_seed</code>, <code translate="no" v-pre>piece_range</code> dan <code translate="no" v-pre>availability</code> semuanya diabaikan.</p>
 <p>Array kosong juga ditangani: <code translate="no" v-pre>_logger.Debug(&quot;No files found for torrent {0} in qBittorrent&quot;)</code> dipanggil dan item dikembalikan tanpa perubahan (<code translate="no" v-pre>:347-351</code>). Akibatnya item itu gagal di <code translate="no" v-pre>ValidatePath</code>.</p>
-<p>(Terjemahan sebelumnya ditolak: code span-nya berbeda (<code translate="no" v-pre>ValidatePath</code>). Pertahankan struktur persis.)</p>
 <h3 id="114-post-apiv2torrentssetcategory--settorrentlabel-204-211">1.14 <code translate="no" v-pre>POST /api/v2/torrents/setCategory</code> — <code translate="no" v-pre>SetTorrentLabel</code> (<code translate="no" v-pre>:204-211</code>)</h3>
 <p>Form: <code translate="no" v-pre>hashes=&lt;lowercase hash&gt;</code>, <code translate="no" v-pre>category=&lt;post-import category&gt;</code>.</p>
 <p>Dipanggil hanya dari <code translate="no" v-pre>MarkItemAsImported</code> (<code translate="no" v-pre>QBittorrent.cs:52-69</code>), dan hanya saat pengaturan opsional
@@ -1412,11 +1415,12 @@ return TimeSpan.FromSeconds((int)torrent.Eta);</code></pre>
 <code translate="no" v-pre>app/shutdown</code>, <code translate="no" v-pre>sync/maindata</code>, <code translate="no" v-pre>transfer/*</code>, <code translate="no" v-pre>auth/logout</code>. Pause dan resume hanya ada sebagai field form <code translate="no" v-pre>paused=</code>/<code translate="no" v-pre>stopped=</code> pada <code translate="no" v-pre>torrents/add</code>.</p>
 <p>Ada di interface tapi tidak pernah dipanggil dari <code translate="no" v-pre>QBittorrent.cs</code>: <code translate="no" v-pre>GetVersion</code> (§1.2).</p>
 <h3 id="117-the-v1-route-map-for-completeness-do-not-implement">1.17 Peta rute v1 (untuk kelengkapan; jangan diimplementasikan)</h3>
-<p><code translate="no" v-pre>QBittorrentProxyV1.cs</code>: <code translate="no" v-pre>/version/api</code> (<code translate="no" v-pre>:30</code>, <code translate="no" v-pre>:64</code>. Klien menambahkan awalan <code translate="no" v-pre>&quot;1.&quot;</code> pada apa pun yang dikembalikan, <code translate="no" v-pre>:65</code>), <code translate="no" v-pre>/version/qbittorrent</code> (<code translate="no" v-pre>:73</code>), <code translate="no" v-pre>/query/preferences</code> (<code translate="no" v-pre>:81</code>),
-<code translate="no" v-pre>/query/torrents?label=&amp;category=</code> (<code translate="no" v-pre>:89-94</code>. <strong>Kedua</strong> parameter), <code translate="no" v-pre>/query/propertiesGeneral/{hash}</code>
+<p><code translate="no" v-pre>QBittorrentProxyV1.cs</code>: <code translate="no" v-pre>/version/api</code> (<code translate="no" v-pre>:30</code>, <code translate="no" v-pre>:64</code> — klien menambahkan <code translate="no" v-pre>&quot;1.&quot;</code> ke apa pun yang dikembalikan, <code translate="no" v-pre>:65</code>), <code translate="no" v-pre>/version/qbittorrent</code> (<code translate="no" v-pre>:73</code>), <code translate="no" v-pre>/query/preferences</code> (<code translate="no" v-pre>:81</code>),
+<code translate="no" v-pre>/query/torrents?label=&amp;category=</code> (<code translate="no" v-pre>:89-94</code> — <strong>kedua</strong> parameter), <code translate="no" v-pre>/query/propertiesGeneral/{hash}</code>
 (<code translate="no" v-pre>:103</code>, <code translate="no" v-pre>:120</code>), <code translate="no" v-pre>/query/propertiesFiles/{hash}</code> (<code translate="no" v-pre>:128</code>), <code translate="no" v-pre>/command/download</code> (<code translate="no" v-pre>:136</code>),
-<code translate="no" v-pre>/command/upload</code> (<code translate="no" v-pre>:166</code>), <code translate="no" v-pre>/command/delete</code> atau <code translate="no" v-pre>/command/deletePerm</code> (<code translate="no" v-pre>:196</code>. Pembedaan delete/deleteFiles adalah dua rute yang berbeda, bukan parameter), <code translate="no" v-pre>/command/setCategory</code> dengan cadangan <code translate="no" v-pre>/command/setLabel</code> jika terjadi 404 (<code translate="no" v-pre>:205-225</code>), <code translate="no" v-pre>/command/addCategory</code> (<code translate="no" v-pre>:230</code>),
+<code translate="no" v-pre>/command/upload</code> (<code translate="no" v-pre>:166</code>), <code translate="no" v-pre>/command/delete</code> atau <code translate="no" v-pre>/command/deletePerm</code> (<code translate="no" v-pre>:196</code> — perbedaan delete/deleteFiles adalah dua rute yang berbeda, bukan parameter), <code translate="no" v-pre>/command/setCategory</code> dengan fallback ke <code translate="no" v-pre>/command/setLabel</code> jika 404 (<code translate="no" v-pre>:205-225</code>), <code translate="no" v-pre>/command/addCategory</code> (<code translate="no" v-pre>:230</code>),
 <code translate="no" v-pre>/command/topPrio</code> (<code translate="no" v-pre>:248</code>), <code translate="no" v-pre>/command/setForceStart</code> (<code translate="no" v-pre>:269</code>), <code translate="no" v-pre>/login</code> (<code translate="no" v-pre>:345</code>).</p>
+<hr>
 <h2 id="2-state--downloaditemstatus">2. <code translate="no" v-pre>state</code> → <code translate="no" v-pre>DownloadItemStatus</code></h2>
 <p><code translate="no" v-pre>QBittorrent.GetItems</code> (<code translate="no" v-pre>:247-312</code>). State-state ini adalah string bawaan qBittorrent sendiri, yang dihasilkan oleh <code translate="no" v-pre>torrentStateToString</code> (<code translate="no" v-pre>qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87</code>).</p>
 <retype-table copy-text="| `state` | `DownloadItemStatus` | `Message` | Line |
@@ -2078,9 +2082,9 @@ if (Settings.TvCategory.IsNotNullOrWhiteSpace() &amp;&amp; !labels.ContainsKey(S
 <p appName="">Kegagalan: properti <code translate="no" v-pre>TvCategory</code> / <code translate="no" v-pre>MovieCategory</code> (atau <code translate="no" v-pre>TvImportedCategory</code> / <code translate="no" v-pre>MovieImportedCategory</code>),
 pesan &quot;Configuration of category failed&quot;, detail &quot; was unable to add the label to
 qBittorrent.&quot;</p>
-<p>Jadi shim punya dua pilihan: langsung menyediakan kategori yang dikonfigurasi supaya <code translate="no" v-pre>torrents/categories</code> sudah berisi kategori tersebut, atau menerima <code translate="no" v-pre>createCategory</code> dan memastikan kategori itu muncul di respons <code translate="no" v-pre>torrents/categories</code> berikutnya. <strong>Tidak ada pilihan ketiga</strong> — client akan membaca ulang dan gagal kalau key-nya masih belum ada. Nama kategori dicocokkan <strong>persis</strong>, peka huruf besar-kecil (<code translate="no" v-pre>Dictionary&lt;string, …&gt;.ContainsKey</code> dengan default ordinal comparer).</p>
-<p>Perhatikan penanganan <code translate="no" v-pre>TvImportedCategory</code>: kategori pasca-impor juga dicek dan dibuat di sini, walaupun hanya dipakai setelah impor. Kalau operator mengaturnya, kategori itu harus sudah ada.</p>
-<p><code translate="no" v-pre>QBittorrentSettingsValidator</code> (<code translate="no" v-pre>QBittorrentSettings.cs:23-24</code>) sudah menolak nama kategori yang cocok dengan <code translate="no" v-pre>^([^\\\/](\/?[^\\\/])*)?$</code> — tidak boleh ada backslash, tidak boleh <code translate="no" v-pre>//</code>, dan tidak boleh diawali atau diakhiri <code translate="no" v-pre>/</code> — sebelum request apa pun dikirim.</p>
+<p>Jadi shim punya dua pilihan: entah mengirim kategori yang sudah dikonfigurasi di awal supaya <code translate="no" v-pre>torrents/categories</code> sudah berisi kategori tersebut, atau menerima <code translate="no" v-pre>createCategory</code> dan langsung mencerminkannya di respons <code translate="no" v-pre>torrents/categories</code> berikutnya. <strong>Tidak ada pilihan ketiga</strong> — klien membaca ulang dan gagal jika kuncinya masih belum ada. Nama kategori dicocokkan <strong>persis</strong>, dan case-sensitive (<code translate="no" v-pre>Dictionary&lt;string, …&gt;.ContainsKey</code> dengan default ordinal comparer).</p>
+<p>Perhatikan penanganan <code translate="no" v-pre>TvImportedCategory</code>: kategori pasca-impor juga dicek dan dibuat di sini, meskipun hanya dipakai setelah impor. Jika operator mengaturnya, kategori itu harus ada.</p>
+<p><code translate="no" v-pre>QBittorrentSettingsValidator</code> (<code translate="no" v-pre>QBittorrentSettings.cs:23-24</code>) sudah menolak nama kategori yang cocok dengan <code translate="no" v-pre>^([^\\\/](\/?[^\\\/])*)?$</code> — tanpa backslash, tanpa <code translate="no" v-pre>//</code>, tanpa <code translate="no" v-pre>/</code> di awal atau akhir — sebelum permintaan apa pun dibuat.</p>
 <h3 id="63-testprioritysupport-558-597--the-queueing-health-check">6.3 <code translate="no" v-pre>TestPrioritySupport</code> (<code translate="no" v-pre>:558-597</code>) — pemeriksaan kesehatan <code translate="no" v-pre>queueing</code></h3>
 <div id="63-testprioritysupport-558-597--the-queueing-health-check-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">var recentPriorityDefault = Settings.RecentTvPriority == (int)QBittorrentPriority.Last;
@@ -2099,6 +2103,7 @@ your qBittorrent settings. Enable it in qBittorrent or select &#x27;Last&#x27; a
 <p><code translate="no" v-pre>Proxy.GetTorrents(Settings)</code>; setiap exception akan menjadi <code translate="no" v-pre>(&quot;&quot;, &quot;Failed to get the list of torrents: {exceptionMessage}&quot;)</code>. Ini adalah pengecekan yang menangkap body <code translate="no" v-pre>torrents/info</code> yang tidak valid: objek JSON, bukan array, enum yang salah, atau <code translate="no" v-pre>size</code> yang bukan angka.</p>
 <h3 id="65-the-dht-check">6.5 Pemeriksaan <code translate="no" v-pre>dht</code></h3>
 <p>Tidak ada pemeriksaan DHT khusus di <code translate="no" v-pre>Test()</code>. <code translate="no" v-pre>dht</code> diperiksa saat grab (<code translate="no" v-pre>:73-76</code>, magnet tanpa tracker) dan saat poll (<code translate="no" v-pre>:288</code>, cabang <code translate="no" v-pre>metaDL</code>). Shim yang melaporkan <code translate="no" v-pre>dht: false</code> lolos tes koneksi, lalu menolak setiap magnet tanpa tracker dengan <code translate="no" v-pre>ReleaseDownloadException(&quot;Magnet not supported by download client. …&quot;)</code> (<code translate="no" v-pre>TorrentClientBase.cs:115</code>). <strong>Laporkan <code translate="no" v-pre>dht: true</code>.</strong></p>
+<hr>
 <h2 id="7-parsing-and-import-consequences-a-shim-should-know">7. Parsing dan konsekuensi impor yang perlu diketahui shim</h2>
 <h3 id="71-name-becomes-title-and-title-is-used-for-three-different-things">7.1 <code translate="no" v-pre>name</code> menjadi <code translate="no" v-pre>Title</code>, dan <code translate="no" v-pre>Title</code> dipakai untuk tiga hal berbeda</h3>
 <p><code translate="no" v-pre>DownloadClientItem.Title = torrent.Name</code> (<code translate="no" v-pre>QBittorrent.cs:232</code>). Dampaknya ke bagian lain:</p>
@@ -2224,19 +2229,22 @@ file specials, <code translate="no" v-pre>.flv</code>, dan <code translate="no" 
 <p><code translate="no" v-pre>IsFileLocked</code> <strong>dilewati sepenuhnya jika ada item download client</strong> (<code translate="no" v-pre>:187-199</code>, <code translate="no" v-pre>:295-304</code>). Pengecekan lock hanya berjalan untuk scan manual/root-folder. Shim tidak perlu khawatir soal ini.</p>
 <hr>
 <h2 id="8-the-health-checks">8. Pemeriksaan kesehatan</h2>
-<p>Ketiganya dipakai bersama dengan client SAB dan dibahas di <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §6</a>. Yang khusus untuk qBittorrent adalah:</p>
+<p>Ketiganya dipakai bersama klien SAB dan dianalisis di <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §6</a>. Yang khusus untuk qBittorrent:</p>
 <ul>
 <li>
-<p><strong><code translate="no" v-pre>RemotePathMappingCheck</code></strong> (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs:59-173</code>) menelusuri <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code>. Untuk qBittorrent, isinya hanya satu folder yang dihitung di <code translate="no" v-pre>QBittorrent.cs:377-407</code>: <code translate="no" v-pre>save_path</code> global, yang ditimpa atau diperpanjang oleh <code translate="no" v-pre>savePath</code> dari kategori yang dikonfigurasi (§1.5). Path itu harus valid untuk <strong>OS tempat *arr berjalan</strong> (<code translate="no" v-pre>:68-113</code>) dan harus <strong>ada di host *arr</strong> (<code translate="no" v-pre>:115-158</code>). Path itu tidak perlu bisa ditulisi.
-<code translate="no" v-pre>IsLocalhost</code> adalah <code translate="no" v-pre>Settings.Host == &quot;127.0.0.1&quot; || Settings.Host == &quot;localhost&quot;</code> (<code translate="no" v-pre>:406</code>) dan hanya menentukan salah satu dari tiga pesan error yang muncul.</p>
+<p><strong><code translate="no" v-pre>RemotePathMappingCheck</code></strong> (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs:59-173</code>)
+menelusuri <code translate="no" v-pre>client.GetStatus().OutputRootFolders</code>. Untuk qBittorrent, isinya hanya satu folder yang dihitung di <code translate="no" v-pre>QBittorrent.cs:377-407</code>: <code translate="no" v-pre>save_path</code> global, yang ditimpa atau diperluas oleh <code translate="no" v-pre>savePath</code> dari kategori yang dikonfigurasi (§1.5). Path itu harus valid untuk OS tempat *arr berjalan (<code translate="no" v-pre>:68-113</code>) dan harus <strong>ada di host *arr</strong> (<code translate="no" v-pre>:115-158</code>). Path itu tidak perlu bisa ditulis.
+<code translate="no" v-pre>IsLocalhost</code> adalah <code translate="no" v-pre>Settings.Host == &quot;127.0.0.1&quot; || Settings.Host == &quot;localhost&quot;</code> (<code translate="no" v-pre>:406</code>) dan hanya mengubah pesan error mana dari tiga yang dihasilkan.</p>
 </li>
 <li>
-<p><strong><code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code></strong> (<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:33-66</code>) memberi peringatan setiap kali <code translate="no" v-pre>GetStatus().RemovesCompletedDownloads</code> bernilai true, yaitu setiap kali flag turunan di §1.4 bernilai true. Selama <code translate="no" v-pre>max_ratio_enabled</code> dan <code translate="no" v-pre>max_seeding_time_enabled</code> tetap false (yang memang sudah dilakukan resep di §3.5), check ini tetap diam.</p>
+<p><strong><code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code></strong>
+(<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:33-66</code>) memberi peringatan setiap kali <code translate="no" v-pre>GetStatus().RemovesCompletedDownloads</code> bernilai true, yaitu setiap kali flag turunan dari §1.4 bernilai true. Biarkan <code translate="no" v-pre>max_ratio_enabled</code> dan <code translate="no" v-pre>max_seeding_time_enabled</code> false (yang sudah dilakukan resep §3.5) dan pemeriksaan ini akan tetap diam.</p>
 </li>
 <li>
-<p><strong><code translate="no" v-pre>DownloadClientRootFolderCheck</code></strong> adalah satu-satunya tempat kedua repo benar-benar berbeda. Sonarr hanya memberi peringatan jika root folder <em>sama dengan</em> output folder, sedangkan Radarr juga memberi peringatan jika root folder <em>berisi</em> output folder. Analisis lengkapnya ada di <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §6.1</a>. Aturan praktisnya sama di sini: jangan taruh root folder sama dengan atau di atas save path, dan jangan taruh root folder di dalamnya. <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> itu saudara sejajar dari <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code>.</p>
+<p><strong><code translate="no" v-pre>DownloadClientRootFolderCheck</code></strong> adalah satu-satunya tempat kedua repo benar-benar berbeda. Sonarr memberi peringatan hanya ketika root folder <em>sama dengan</em> output folder, sedangkan Radarr juga memberi peringatan ketika root folder <em>berisi</em> output folder. Analisis lengkapnya ada di <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §6.1</a>. Aturan praktisnya sama di sini: jangan taruh root folder sama dengan atau di atas save path, dan jangan taruh root folder di dalamnya. <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> adalah saudara dari <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code>.</p>
 </li>
 </ul>
+<hr>
 <h2 id="9-sonarr-vs-radarr--the-complete-diff">9. Sonarr vs Radarr — perbedaan lengkap</h2>
 <p>Sudah diverifikasi dengan membandingkan file-file yang diambil satu per satu (BOM dan CRLF sudah dinormalisasi).</p>
 <retype-table copy-text="| File | Perbedaan |
@@ -2316,7 +2324,6 @@ file specials, <code translate="no" v-pre>.flv</code>, dan <code translate="no" 
 </retype-table>
 <p>Semua bagian lain dalam dokumen ini <strong>identik byte per byte kecuali Series/Movie</strong> dan berlaku untuk keduanya di baris yang sama.</p>
 <hr>
-<p>(Terjemahan sebelumnya ditolak: rasio panjang 0,10. Pertahankan struktur persis seperti aslinya.)</p>
 <h2 id="10-minimal-but-complete-example-payloads">10. Contoh payload minimal tapi lengkap</h2>
 <h3 id="101-get-apiv2appwebapiversion">10.1 <code translate="no" v-pre>GET /api/v2/app/webapiVersion</code></h3>
 <div id="101-get-apiv2appwebapiversion-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -2546,11 +2553,10 @@ Ok.</code></pre>
 <p>Jangan pakai <code translate="no" v-pre>metaDL</code> untuk kondisi menunggu kecuali <code translate="no" v-pre>dht: true</code> juga dilaporkan. Hanya dalam kasus itu statusnya Queued (<code translate="no" v-pre>:288-297</code>). <code translate="no" v-pre>queuedDL</code> tidak bersyarat dan tidak membawa pesan apa pun.</p>
 <p>Jangan pakai <code translate="no" v-pre>stalledDL</code>, <code translate="no" v-pre>error</code>, atau <code translate="no" v-pre>missingFiles</code> untuk masa tunggu sementara. Ketiganya adalah <strong>Warnings</strong> (§2) dan akan muncul di antrean sebagai masalah.</p>
 <h3 id="115-deleting-hides-it-does-not-destroy">11.5 Menghapus hanya menyembunyikan; tidak menghancurkan</h3>
-<p><code translate="no" v-pre>torrents/delete?deleteFiles=true</code> di qBittorrent asli menghapus torrent-nya dan menjalankan <code translate="no" v-pre>rm -rf</code> pada datanya.
-Di sini, endpoint ini harus hanya menghapus catatannya: rilisnya tetap disajikan dari torrent penyedia, dan
-folder yang memang ingin dihapus oleh *arr sudah ditandai sendiri lewat mount (§5.2,
-<a href="../../guides/magic/#deleting-hides-it-does-not-destroy">magic.md</a>). Ini persis alasan yang dicatat <code translate="no" v-pre>deleteFromHistory</code> di <code translate="no" v-pre>internal/sabnzbd/api.go:596-609</code>.</p>
-<p>(Terjemahan sebelumnya ditolak: code span berbeda (<code translate="no" v-pre>internal/sabnzbd</code>). Pertahankan struktur persis seperti aslinya.)</p>
+<p><code translate="no" v-pre>torrents/delete?deleteFiles=true</code> di qBittorrent asli menghapus torrent dan menjalankan <code translate="no" v-pre>rm -rf</code> pada datanya.
+Di sini, perintah itu hanya boleh menghapus catatannya. Rilisnya tetap disajikan dari torrent provider, dan
+folder yang diminta *arr untuk dihapus sudah menandai dirinya sendiri sebagai terhapus lewat mount (§5.2,
+<a href="../../guides/magic/#deleting-hides-it-does-not-destroy">magic.md</a>). Ini persis alasan yang dicatat <code translate="no" v-pre>deleteFromHistory</code> di <code translate="no" v-pre>internal/sabnzbd</code> pada <code translate="no" v-pre>internal/sabnzbd/api.go:596-609</code>.</p>
 <h3 id="116-everything-the-client-can-ask-for-that-has-nothing-to-apply-to">11.6 Semua yang bisa diminta klien tapi tidak punya apa-apa untuk diterapkan</h3>
 <p><code translate="no" v-pre>sequentialDownload</code>, <code translate="no" v-pre>firstLastPiecePrio</code>, <code translate="no" v-pre>contentLayout</code>, <code translate="no" v-pre>stopped</code>/<code translate="no" v-pre>paused</code>, <code translate="no" v-pre>setForceStart</code>,
 <code translate="no" v-pre>topPrio</code>, <code translate="no" v-pre>setShareLimits</code>, <code translate="no" v-pre>dlLimit</code>/<code translate="no" v-pre>upLimit</code>: terima semuanya, balas 200, tapi tidak menerapkan apa-apa. Hanya dua yang punya dampak nyata jika ditolak: <code translate="no" v-pre>topPrio</code> (409 diabaikan, selain itu muncul peringatan) dan <code translate="no" v-pre>setShareLimits</code> (404 diabaikan). Keduanya tidak memblokir grab.</p>
@@ -2558,48 +2564,20 @@ folder yang memang ingin dihapus oleh *arr sudah ditandai sendiri lewat mount (�
 <hr>
 <h2 id="12-implementation-checklist-14-points">12. Daftar periksa implementasi (14 poin)</h2>
 <ol>
-<li>
-<p><strong>Hanya API v2.</strong> Jawab <code translate="no" v-pre>/api/v2/app/webapiVersion</code> dengan <code translate="no" v-pre>2.11.2</code>, dan kembalikan <strong>404</strong> untuk <code translate="no" v-pre>/version/api</code> supaya probe v1 gagal dengan bersih.</p>
-</li>
-<li>
-<p><strong>Auth:</strong> terima header <code translate="no" v-pre>Authorization: Bearer &lt;key&gt;</code>, <code translate="no" v-pre>Authorization: Basic</code> yang dikirim lebih dulu (preemptive), cookie <code translate="no" v-pre>SID</code>, atau tanpa auth sama sekali. Jawab <code translate="no" v-pre>POST /api/v2/auth/login</code> dengan <strong>200 + <code translate="no" v-pre>Ok.</code> + <code translate="no" v-pre>Set-Cookie: SID=…</code></strong>. Untuk kredensial yang salah, jawab <code translate="no" v-pre>Fails.</code> (tetap 200), jangan pernah 401. Jangan wajibkan <code translate="no" v-pre>Referer</code> atau <code translate="no" v-pre>Origin</code>.</p>
-</li>
-<li>
-<p><strong>Error berupa status HTTP, bukan JSON.</strong> 403 berarti &quot;login lagi&quot; dan akan dicoba ulang sekali. 403 kedua muncul sebagai connection error, bukan auth error. 404 bermakna pada <code translate="no" v-pre>torrents/properties</code> (hash tidak dikenal) dan pada <code translate="no" v-pre>torrents/setShareLimits</code> (tidak didukung). 409 bermakna pada <code translate="no" v-pre>torrents/topPrio</code> (queueing mati). Selain itu semuanya harus 200.</p>
-</li>
-<li>
-<p><strong>Parse kedua encoding form pada <code translate="no" v-pre>torrents/add</code>:</strong> urlencoded, dan multipart jika ada nilai yang lebih dari 1024 byte atau <code translate="no" v-pre>.torrent</code> diunggah. Terima <code translate="no" v-pre>True</code>/<code translate="no" v-pre>False</code> selain <code translate="no" v-pre>true</code>/<code translate="no" v-pre>false</code> untuk setiap boolean.</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>torrents/info</code> mengembalikan array, <code translate="no" v-pre>torrents/categories</code> mengembalikan objek</strong> dengan <code translate="no" v-pre>savePath</code> dalam camelCase. Hormati parameter query <code translate="no" v-pre>category</code>. Client tidak memfilter ulang.</p>
-</li>
-<li>
-<p><strong>Hash: huruf kecil di setiap response, dan dicocokkan tanpa memedulikan huruf besar-kecil di setiap request.</strong> Selalu gunakan infohash yang dihitung *arr dari magnet atau <code translate="no" v-pre>.torrent</code>. <code translate="no" v-pre>torrents/properties</code> adalah satu-satunya route yang boleh menerima hash dalam kapitalisasi apa pun yang dipakai <code translate="no" v-pre>torrents/info</code>.</p>
-</li>
-<li>
-<p><strong>Resep move:</strong> <code translate="no" v-pre>state: &quot;pausedUP&quot;</code>, <code translate="no" v-pre>ratio: 0</code>, <code translate="no" v-pre>ratio_limit: 0</code>, <code translate="no" v-pre>seeding_time_limit: -2</code>, <code translate="no" v-pre>inactive_seeding_time_limit: -2</code>. Kalau kurang dari ini, impor jadi <strong>salinan</strong>, yaitu download penuh dari release. Dokumentasikan bahwa pengaturan &quot;Remove Completed&quot; di *arr harus tetap aktif, karena shim tidak bisa mengompensasinya.</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>content_path</code> harus absolut, harus ada di host *arr, dan tidak boleh sama dengan <code translate="no" v-pre>save_path</code>.</strong> Set hanya setelah release benar-benar bisa diimpor, yaitu sudah tercantum dan ukuran file-nya sudah stabil. Sampai saat itu, laporkan <code translate="no" v-pre>queuedDL</code> dan biarkan client terus polling. Tidak ada batas retry.</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>save_path</code></strong> (dari <code translate="no" v-pre>app/preferences</code>, ditambah <code translate="no" v-pre>savePath</code> kategori mana pun) harus ada sebagai direktori di host *arr. Kalau tidak, <code translate="no" v-pre>RemotePathMappingCheck</code> akan memunculkan error. Direktorinya tidak harus bisa ditulis. Jangan pernah mengeluarkan <code translate="no" v-pre>savePath</code> yang diawali <code translate="no" v-pre>//</code>.</p>
-</li>
-<li>
-<p><strong>Jaga connection test tetap hijau:</strong> <code translate="no" v-pre>dht: true</code>, <code translate="no" v-pre>queueing_enabled: true</code>, <code translate="no" v-pre>max_ratio_enabled: false</code>, <code translate="no" v-pre>max_seeding_time_enabled: false</code>, dan <code translate="no" v-pre>max_ratio_act: 0</code> (integer). Lalu pilih salah satu: buat dulu kategori yang sudah dikonfigurasi, atau hormati <code translate="no" v-pre>createCategory</code> dan tampilkan hasilnya di response <code translate="no" v-pre>torrents/categories</code> berikutnya.</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>torrents/delete</code> hanya menghapus record-nya, tidak ada yang lain.</strong> Abaikan <code translate="no" v-pre>deleteFiles</code> untuk torrent provider, sama seperti <code translate="no" v-pre>deleteFromHistory</code> di <code translate="no" v-pre>internal/sabnzbd</code> mengabaikan <code translate="no" v-pre>del_files</code> (<code translate="no" v-pre>internal/sabnzbd/api.go:596-609</code>). Jawab 200 untuk hash yang tidak dikenal. Terima <code translate="no" v-pre>setCategory</code> dan catat kategori barunya.</p>
-</li>
-<li>
-<p><strong>Harapkan *arr menjalankan <code translate="no" v-pre>rm -rf</code> sendiri pada folder release</strong> setelah impor Move (<code translate="no" v-pre>DownloadedEpisodesImportService.cs:209-223</code>). Folder itu akan menjadi tombstone <code translate="no" v-pre>__magic__</code>. Setelahnya *arr juga memanggil <code translate="no" v-pre>torrents/delete</code>. Keduanya normal, dan tidak ada yang rusak.</p>
-</li>
-<li>
-<p><strong>Hanya pakai nama state dari §2, dengan huruf persis.</strong> Nama yang tidak dikenal tidak akan melempar error di sini (berbeda dengan SAB), tetapi akan dicatat ke log dan default ke Downloading. Jangan pernah pakai <code translate="no" v-pre>stalledDL</code>, <code translate="no" v-pre>error</code>, atau <code translate="no" v-pre>missingFiles</code> untuk jeda sementara. Ketiganya adalah Warning.</p>
-</li>
-<li>
-<p><strong>Jangan taruh root folder sama dengan atau di atas folder output.</strong> Dengan <code translate="no" v-pre>save_path</code> = <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code>, gunakan <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> dan <code translate="no" v-pre>/mnt/zurg/__magic__/movies</code> sebagai root folder, dan simpan release di <code translate="no" v-pre>/mnt/zurg/__magic__/__all__/&lt;release&gt;</code>. Kalau tidak, <code translate="no" v-pre>SeriesPathExists</code>/<code translate="no" v-pre>MoviePathExists</code> akan langsung menolak impor (§7.4), dan <code translate="no" v-pre>DownloadClientRootFolderCheck</code> di Radarr akan mengeluh setiap kali start.</p>
-</li>
+<li><strong>Hanya API v2.</strong> Jawab <code translate="no" v-pre>/api/v2/app/webapiVersion</code> dengan <code translate="no" v-pre>2.11.2</code>; kembalikan <strong>404</strong> pada <code translate="no" v-pre>/version/api</code> supaya probe v1 gagal dengan rapi.</li>
+<li><strong>Auth:</strong> terima header <code translate="no" v-pre>Authorization: Bearer &lt;key&gt;</code>, <code translate="no" v-pre>Authorization: Basic</code> secara preemptif, cookie <code translate="no" v-pre>SID</code>, atau tanpa auth sama sekali. Jawab <code translate="no" v-pre>POST /api/v2/auth/login</code> dengan <strong>200 + <code translate="no" v-pre>Ok.</code> + <code translate="no" v-pre>Set-Cookie: SID=…</code></strong>; jawab <code translate="no" v-pre>Fails.</code> (tetap 200) untuk kredensial yang salah, jangan pernah 401. Jangan wajibkan <code translate="no" v-pre>Referer</code> atau <code translate="no" v-pre>Origin</code>.</li>
+<li><strong>Error berupa status HTTP, bukan JSON.</strong> 403 berarti &quot;login ulang&quot; dan dicoba ulang sekali; 403 kedua muncul sebagai connection error, bukan auth error. 404 bermakna pada <code translate="no" v-pre>torrents/properties</code> (hash tidak dikenal) dan pada <code translate="no" v-pre>torrents/setShareLimits</code> (tidak didukung); 409 bermakna pada <code translate="no" v-pre>torrents/topPrio</code> (queueing mati). Selain itu, semuanya harus 200.</li>
+<li><strong>Parse kedua encoding form pada <code translate="no" v-pre>torrents/add</code></strong>: urlencoded, dan multipart jika ada value yang lebih dari 1024 byte atau <code translate="no" v-pre>.torrent</code> diunggah. Terima <code translate="no" v-pre>True</code>/<code translate="no" v-pre>False</code> sama seperti <code translate="no" v-pre>true</code>/<code translate="no" v-pre>false</code> untuk setiap boolean.</li>
+<li><strong><code translate="no" v-pre>torrents/info</code> mengembalikan array; <code translate="no" v-pre>torrents/categories</code> mengembalikan object</strong> dengan <code translate="no" v-pre>savePath</code> dalam camelCase. Hormati query parameter <code translate="no" v-pre>category</code>; klien tidak memfilter ulang.</li>
+<li><strong>Hash: huruf kecil di setiap response, dicocokkan tanpa memedulikan huruf besar-kecil di setiap request</strong>, dan selalu infohash yang dihitung *arr dari magnet atau <code translate="no" v-pre>.torrent</code>. <code translate="no" v-pre>torrents/properties</code> adalah satu-satunya route yang boleh menerima hash dengan huruf apa pun yang dipakai <code translate="no" v-pre>torrents/info</code>.</li>
+<li><strong>Resep move:</strong> <code translate="no" v-pre>state: &quot;pausedUP&quot;</code>, <code translate="no" v-pre>ratio: 0</code>, <code translate="no" v-pre>ratio_limit: 0</code>, <code translate="no" v-pre>seeding_time_limit: -2</code>, <code translate="no" v-pre>inactive_seeding_time_limit: -2</code>. Kalau kurang dari itu, impor menjadi <strong>copy</strong>, yaitu download penuh dari release. Dokumentasikan bahwa pengaturan &quot;Remove Completed&quot; di *arr harus tetap aktif, karena shim tidak bisa mengompensasinya.</li>
+<li><strong><code translate="no" v-pre>content_path</code> harus absolut, harus ada di host *arr, dan tidak boleh sama dengan <code translate="no" v-pre>save_path</code>.</strong> Set hanya setelah release benar-benar siap diimpor: sudah tercantum, dan ukuran file-nya sudah stabil. Sampai saat itu, laporkan <code translate="no" v-pre>queuedDL</code> dan biarkan klien terus melakukan polling; tidak ada batas retry.</li>
+<li><strong><code translate="no" v-pre>save_path</code></strong> (dari <code translate="no" v-pre>app/preferences</code>, ditambah <code translate="no" v-pre>savePath</code> kategori apa pun) harus ada sebagai direktori di host *arr, atau <code translate="no" v-pre>RemotePathMappingCheck</code> akan memunculkan error. Direktori itu tidak perlu bisa ditulis. Jangan pernah mengirim <code translate="no" v-pre>savePath</code> yang diawali <code translate="no" v-pre>//</code>.</li>
+<li><strong>Jaga connection test tetap hijau:</strong> <code translate="no" v-pre>dht: true</code>, <code translate="no" v-pre>queueing_enabled: true</code>, <code translate="no" v-pre>max_ratio_enabled: false</code>, <code translate="no" v-pre>max_seeding_time_enabled: false</code>, <code translate="no" v-pre>max_ratio_act: 0</code> (integer), dan pilih salah satu: pre-create kategori yang dikonfigurasi, atau hormati <code translate="no" v-pre>createCategory</code> dan tampilkan di response <code translate="no" v-pre>torrents/categories</code> berikutnya.</li>
+<li><strong><code translate="no" v-pre>torrents/delete</code> hanya menghapus record, tidak lebih.</strong> Abaikan <code translate="no" v-pre>deleteFiles</code> untuk torrent provider, sama seperti <code translate="no" v-pre>deleteFromHistory</code> di <code translate="no" v-pre>internal/sabnzbd</code> mengabaikan <code translate="no" v-pre>del_files</code> (<code translate="no" v-pre>internal/sabnzbd/api.go:596-609</code>). Jawab 200 untuk hash yang tidak dikenal. Terima <code translate="no" v-pre>setCategory</code> dan catat kategori barunya.</li>
+<li><strong>Harapkan *arr menjalankan <code translate="no" v-pre>rm -rf</code> sendiri pada folder release</strong> setelah impor Move (<code translate="no" v-pre>DownloadedEpisodesImportService.cs:209-223</code>). Itu akan menjadi tombstone <code translate="no" v-pre>__magic__</code>, dan *arr akan memanggil <code translate="no" v-pre>torrents/delete</code> setelahnya. Keduanya normal; tidak ada yang dihancurkan.</li>
+<li><strong>Hanya pakai nama state dari §2</strong>, dengan huruf persis sama. Nama yang tidak dikenal tidak akan error di sini (berbeda dengan SAB), tetapi akan tercatat di log dan default ke Downloading. Jangan pernah pakai <code translate="no" v-pre>stalledDL</code>, <code translate="no" v-pre>error</code>, atau <code translate="no" v-pre>missingFiles</code> untuk masa tunggu sementara; ketiganya berstatus Warnings.</li>
+<li><strong>Jangan letakkan root folder di folder output atau di atasnya.</strong> Dengan <code translate="no" v-pre>save_path</code> = <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code>, gunakan <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> dan <code translate="no" v-pre>/mnt/zurg/__magic__/movies</code> sebagai root folder, dan simpan release di <code translate="no" v-pre>/mnt/zurg/__magic__/__all__/&lt;release&gt;</code>. Kalau tidak, <code translate="no" v-pre>SeriesPathExists</code>/<code translate="no" v-pre>MoviePathExists</code> akan menolak impor begitu saja (§7.4), dan <code translate="no" v-pre>DownloadClientRootFolderCheck</code> di Radarr akan mengeluh setiap kali start.</li>
 </ol>
 
                 

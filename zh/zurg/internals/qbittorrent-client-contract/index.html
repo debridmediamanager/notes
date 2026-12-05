@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -781,22 +781,23 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 <p><code translate="no" v-pre>Eta</code> 的类型是 <code translate="no" v-pre>System.Numerics.BigInteger</code>（<code translate="no" v-pre>QBittorrentTorrent.cs:17</code>，注释写着 &quot;QBit contains a bug exceeding ulong limits&quot;）。Sonarr 的测试夹具里固定了 <code translate="no" v-pre>18446744073709335000</code> 可以被正常解析（Sonarr <code translate="no" v-pre>QBittorrentFixture.cs:974-984</code>，Radarr <code translate="no" v-pre>:973-982</code>）。</p>
 <p><code translate="no" v-pre>Json.Deserialize&lt;T&gt;</code> 会重新抛出 <code translate="no" v-pre>JsonReaderException</code>，但消息更友好（<code translate="no" v-pre>Json.cs:39-50</code>）。所有 qBittorrent 代理调用都没有使用 <code translate="no" v-pre>TryDeserialize</code>，所以<strong>格式错误或结构不对的响应体会直接从代理里抛出</strong>，在调用处变成未处理的异常。以 <code translate="no" v-pre>GetItems()</code> 为例，这会让整个轮询直接中断。</p>
 <h3 id="07-every-version--gate-in-one-place">0.7 所有 <code translate="no" v-pre>version &gt;=</code> 判断，集中一览</h3>
-<p><code translate="no" v-pre>ProxyApiVersion</code> 就是 <code translate="no" v-pre>_proxySelector.GetApiVersion(Settings)</code>（<code translate="no" v-pre>QBittorrent.cs:50</code>），也就是缓存的 <code translate="no" v-pre>app/webapiVersion</code>。各个判断条件如下：</p>
-<retype-table copy-text="| 门槛 | 位置 | 低于门槛时的影响 |
+<p><code translate="no" v-pre>ProxyApiVersion</code> 就是 <code translate="no" v-pre>_proxySelector.GetApiVersion(Settings)</code>（<code translate="no" v-pre>QBittorrent.cs:50</code>），也就是缓存的
+<code translate="no" v-pre>app/webapiVersion</code>。各个判断条件如下：</p>
+<retype-table copy-text="| 判断条件 | 位置 | 低于该阈值时的效果 |
 |---|---|---|
 | `&gt;= 1.5` | `QBittorrent.cs:436` | 测试失败：&quot;qBittorrent version should be at least 3.2.4. Version reported is {v}&quot; |
 | `&gt;= 1.6` | `:445` | 如果配置了分类，测试失败：&quot;Category is not supported&quot; |
-| `&gt;= 2.0` | `:379`（`GetStatus`）、`:520`（`TestCategory`） | 不会读取分类的 `savePath`，分类也不会被检查或创建 |
-| `&gt;= 2.6.1` | `:314` | `OutputPath` **不会**从 `content_path` 获取；`GetImportItem` 改为遍历 `torrents/files`（见 §4.2） |
-| `&gt;= 2.8.1` | `:79`、`:136` | 分享限制无法随 `torrents/add` 一起提交，只能之后通过 `torrents/setShareLimits` 应用 |
-| `&gt;= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` 发送的是 `paused=`，而不是 `stopped=` |">
+| `&gt;= 2.0` | `:379`（`GetStatus`），`:520`（`TestCategory`） | 不读取分类的 `savePath`，分类既不检查也不创建 |
+| `&gt;= 2.6.1` | `:314` | `OutputPath` 不会从 `content_path` 获取；`GetImportItem` 改为遍历 `torrents/files`（见 §4.2） |
+| `&gt;= 2.8.1` | `:79`，`:136` | 分享限制不能随 `torrents/add` 一起发送，而是之后通过 `torrents/setShareLimits` 应用 |
+| `&gt;= 2.11.0` | `QBittorrentProxyV2.cs:253` | `torrents/add` 发送 `paused=` 而不是 `stopped=` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable" v="">
 <thead>
 <tr>
-<th>门槛</th>
+<th>判断条件</th>
 <th>位置</th>
-<th>低于门槛时的影响</th>
+<th>低于该阈值时的效果</th>
 </tr>
 </thead>
 <tbody>
@@ -812,30 +813,31 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 </tr>
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.0</code></td>
-<td><code translate="no" v-pre>:379</code>（<code translate="no" v-pre>GetStatus</code>）、<code translate="no" v-pre>:520</code>（<code translate="no" v-pre>TestCategory</code>）</td>
-<td>不会读取分类的 <code translate="no" v-pre>savePath</code>，分类也不会被检查或创建</td>
+<td><code translate="no" v-pre>:379</code>（<code translate="no" v-pre>GetStatus</code>），<code translate="no" v-pre>:520</code>（<code translate="no" v-pre>TestCategory</code>）</td>
+<td>不读取分类的 <code translate="no" v-pre>savePath</code>，分类既不检查也不创建</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.6.1</code></td>
 <td><code translate="no" v-pre>:314</code></td>
-<td><code translate="no" v-pre>OutputPath</code> <strong>不会</strong>从 <code translate="no" v-pre>content_path</code> 获取；<code translate="no" v-pre>GetImportItem</code> 改为遍历 <code translate="no" v-pre>torrents/files</code>（见 §4.2）</td>
+<td><code translate="no" v-pre>OutputPath</code> 不会从 <code translate="no" v-pre>content_path</code> 获取；<code translate="no" v-pre>GetImportItem</code> 改为遍历 <code translate="no" v-pre>torrents/files</code>（见 §4.2）</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.8.1</code></td>
-<td><code translate="no" v-pre>:79</code>、<code translate="no" v-pre>:136</code></td>
-<td>分享限制无法随 <code translate="no" v-pre>torrents/add</code> 一起提交，只能之后通过 <code translate="no" v-pre>torrents/setShareLimits</code> 应用</td>
+<td><code translate="no" v-pre>:79</code>，<code translate="no" v-pre>:136</code></td>
+<td>分享限制不能随 <code translate="no" v-pre>torrents/add</code> 一起发送，而是之后通过 <code translate="no" v-pre>torrents/setShareLimits</code> 应用</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>&gt;= 2.11.0</code></td>
 <td><code translate="no" v-pre>QBittorrentProxyV2.cs:253</code></td>
-<td><code translate="no" v-pre>torrents/add</code> 发送的是 <code translate="no" v-pre>paused=</code>，而不是 <code translate="no" v-pre>stopped=</code></td>
+<td><code translate="no" v-pre>torrents/add</code> 发送 <code translate="no" v-pre>paused=</code> 而不是 <code translate="no" v-pre>stopped=</code></td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>Version.Parse</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:75</code>）至少需要 <strong><code translate="no" v-pre>major.minor</code></strong> 格式。如果只给一个 <code translate="no" v-pre>&quot;2&quot;</code>，会抛出 <code translate="no" v-pre>FormatException</code>。这个异常是在代理里所有 <code translate="no" v-pre>try</code> 之外抛出的，所以会直接穿透 <code translate="no" v-pre>GetApiVersion</code>。建议填写类似 <code translate="no" v-pre>2.11.2</code> 的版本号。</p>
-<p><strong>shim 的推荐值：<code translate="no" v-pre>2.11.2</code>。</strong> 它能通过所有门槛判断，让 <code translate="no" v-pre>content_path</code> 走 <code translate="no" v-pre>torrents/info</code> 这条导入路径（这是唯一合理的导入方式），并在添加时使用 qBittorrent 5.x 的 <code translate="no" v-pre>stopped=</code> 写法。</p>
+<p><code translate="no" v-pre>Version.Parse</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:75</code>）至少需要 <strong><code translate="no" v-pre>major.minor</code></strong> 格式。只写一个 <code translate="no" v-pre>&quot;2&quot;</code> 会抛出 <code translate="no" v-pre>FormatException</code>，而且这个异常是在代理里所有 <code translate="no" v-pre>try</code> 之外抛出的，所以会直接穿透 <code translate="no" v-pre>GetApiVersion</code>。建议填写类似 <code translate="no" v-pre>2.11.2</code> 这样的版本号。</p>
+<p><strong>shim（兼容层）的推荐值：<code translate="no" v-pre>2.11.2</code>。</strong> 这个版本能通过所有判断条件，让 <code translate="no" v-pre>content_path</code> 走 <code translate="no" v-pre>torrents/info</code> 路径（这是唯一合理的导入方式），并且在添加时使用 qBittorrent 5.x 的 <code translate="no" v-pre>stopped=</code> 写法。</p>
+<hr>
 <h2 id="1-every-endpoint-in-the-order-the-client-calls-them">1. 所有端点，按客户端的调用顺序列出</h2>
 <p>接口：<code translate="no" v-pre>IQBittorrentProxy</code>（<code translate="no" v-pre>QBittorrentProxySelector.cs:9-30</code>）。实现：<code translate="no" v-pre>QBittorrentProxyV2</code>。<code translate="no" v-pre>QBittorrent.cs</code> 中的每个调用位置都列在 <code translate="no" v-pre>:49-741</code>。</p>
 <h3 id="11-get-apiv2appwebapiversion--getapiversion-qbittorrentproxyv2cs72-78">1.1 <code translate="no" v-pre>GET /api/v2/app/webapiVersion</code> — <code translate="no" v-pre>GetApiVersion</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:72-78</code>）</h3>
@@ -948,12 +950,14 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled &amp;&amp; confi
 </doc-codeblock></div>
 <p>它会同时影响连接测试（<code translate="no" v-pre>:468</code>）和 <code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code> 健康检查（<code translate="no" v-pre>src/NzbDrone.Core/HealthCheck/Checks/RemovesCompletedCheck.cs:44-53</code>）。如果 <code translate="no" v-pre>max_ratio_enabled: false</code> 且 <code translate="no" v-pre>max_seeding_time_enabled: false</code>，无论 <code translate="no" v-pre>max_ratio_act</code> 是什么值，它都是 false。不过仍然要发送 <code translate="no" v-pre>max_ratio_act: 0</code>。</p>
 <h3 id="15-get-apiv2torrentscategories--getlabels-qbittorrentproxyv2cs221-225">1.5 <code translate="no" v-pre>GET /api/v2/torrents/categories</code> — <code translate="no" v-pre>GetLabels</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:221-225</code>）</h3>
-<p><strong>请求：</strong> 无参数。</p>
-<p><strong>响应：</strong> 一个 JSON <strong>对象</strong>，<code translate="no" v-pre>{&quot;&lt;name&gt;&quot;: {&quot;name&quot;: &quot;...&quot;, &quot;savePath&quot;: &quot;...&quot;}}</code>，反序列化为 <code translate="no" v-pre>Dictionary&lt;string, QBittorrentLabel&gt;</code>。注意是 <strong>驼峰命名的 <code translate="no" v-pre>savePath</code></strong>，见 §0.6 和 wiki 中的 <em>Get all categories</em> 示例。这里如果是数组就会抛出异常。</p>
-<p>请重点看两处：</p>
+<p>请求:无参数。</p>
+<p>响应:一个 JSON <strong>对象</strong>,<code translate="no" v-pre>{&quot;&lt;name&gt;&quot;: {&quot;name&quot;: &quot;...&quot;, &quot;savePath&quot;: &quot;...&quot;}}</code>,反序列化为
+<code translate="no" v-pre>Dictionary&lt;string, QBittorrentLabel&gt;</code> —— 注意是 <strong>驼峰式 <code translate="no" v-pre>savePath</code></strong>(camelCase),参见 §0.6 以及维基中的 <em>Get all categories</em> 示例。如果这里返回的是数组,就会抛出异常。</p>
+<p>请重点看两处:</p>
 <ol>
-<li><code translate="no" v-pre>TestCategory</code>（<code translate="no" v-pre>QBittorrent.cs:525-553</code>）：只需要检查键是否存在（见 §6.3）。</li>
-<li><code translate="no" v-pre>GetStatus</code>（<code translate="no" v-pre>:379-402</code>）：配置的分类中的 <code translate="no" v-pre>savePath</code> 会成为下载客户端的输出根文件夹：</li>
+<li><code translate="no" v-pre>TestCategory</code>(<code translate="no" v-pre>QBittorrent.cs:525-553</code>)—— 只看键是否存在(§6.3)。</li>
+<li><code translate="no" v-pre>GetStatus</code>(<code translate="no" v-pre>:379-402</code>)—— 配置的分类的 <code translate="no" v-pre>savePath</code> 会成为下载客户端的输出根文件夹:
+输出根文件夹:</li>
 </ol>
 <div id="15-get-apiv2torrentscategories--getlabels-qbittorrentproxyv2cs221-225-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">if (Proxy.GetLabels(Settings).TryGetValue(Settings.TvCategory, out var label) &amp;&amp; label.SavePath.IsNotNullOrWhiteSpace())
@@ -967,24 +971,27 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled &amp;&amp; confi
     destDir = labelDir.IsRooted ? labelDir : destDir + labelDir;   // :393-400
 }</code></pre>
 </doc-codeblock></div>
-<p><strong>相对路径</strong>的 <code translate="no" v-pre>savePath</code> 会追加到全局的 <code translate="no" v-pre>save_path</code> 后面；<strong>绝对路径</strong>则会替换掉它。以 <code translate="no" v-pre>//</code> 开头的 <code translate="no" v-pre>savePath</code> 会被转换成反斜杠的 UNC 路径。Sonarr 的测试样例（<code translate="no" v-pre>QBittorrentFixture.cs:563-589</code>，Radarr 的是 <code translate="no" v-pre>:562-588</code>）固定了这一行为：<code translate="no" v-pre>&quot;//server/store/downloads&quot;</code> → <code translate="no" v-pre>\\server\store\downloads</code>。<strong>绝对不要输出以 <code translate="no" v-pre>//</code> 开头的路径。</strong></p>
-<p>最简单的正确做法是 <code translate="no" v-pre>&quot;savePath&quot;: &quot;&quot;</code>，这样根文件夹就保持为全局的 <code translate="no" v-pre>save_path</code>。</p>
+<p><strong>相对路径</strong>的 <code translate="no" v-pre>savePath</code> 会追加到全局 <code translate="no" v-pre>save_path</code> 后面;<strong>绝对路径</strong>的则会替换它。以 <code translate="no" v-pre>//</code> 开头的 <code translate="no" v-pre>savePath</code> 会被转换成反斜杠的 UNC 路径 —— Sonarr 的测试样例固定了 <code translate="no" v-pre>&quot;//server/store/downloads&quot;</code> → <code translate="no" v-pre>\\server\store\downloads</code>
+(Sonarr <code translate="no" v-pre>QBittorrentFixture.cs:563-589</code>,Radarr <code translate="no" v-pre>:562-588</code>)。<strong>永远不要输出以 <code translate="no" v-pre>//</code> 开头的内容。</strong>
+最简单的正确答案是 <code translate="no" v-pre>&quot;savePath&quot;: &quot;&quot;</code>,这样根文件夹就会保持为全局的 <code translate="no" v-pre>save_path</code>。</p>
 <h3 id="16-post-apiv2torrentscreatecategory--addlabel-qbittorrentproxyv2cs213-219">1.6 <code translate="no" v-pre>POST /api/v2/torrents/createCategory</code> — <code translate="no" v-pre>AddLabel</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:213-219</code>）</h3>
 <p>表单：<code translate="no" v-pre>category=&lt;name&gt;</code>。<strong>不会发送 <code translate="no" v-pre>savePath</code></strong>，客户端从不设置分类的保存路径。
 响应正文会被忽略，只看状态码是否为非错误。</p>
 <p>仅在分类缺失时，由 <code translate="no" v-pre>TestCategory</code>（<code translate="no" v-pre>QBittorrent.cs:529</code>、<code translate="no" v-pre>:543</code>）调用。
 <code translate="no" v-pre>torrents/editCategory</code> 和 <code translate="no" v-pre>torrents/removeCategories</code> <strong>从不被调用</strong>。</p>
 <h3 id="17-post-apiv2torrentsadd--addtorrentfromurl--addtorrentfromfile">1.7 <code translate="no" v-pre>POST /api/v2/torrents/add</code> — <code translate="no" v-pre>AddTorrentFromUrl</code> / <code translate="no" v-pre>AddTorrentFromFile</code></h3>
-<p><code translate="no" v-pre>AddTorrentFromUrl</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:146-166</code>）：表单字段 <strong><code translate="no" v-pre>urls</code></strong> 的值是 magnet URI。</p>
-<p><code translate="no" v-pre>AddTorrentFromFile</code>（<code translate="no" v-pre>:168-188</code>）：表单上传 <strong><code translate="no" v-pre>torrents</code></strong>，文件名为 <code translate="no" v-pre>{CleanFileName(release title)}.torrent</code>（<code translate="no" v-pre>TorrentClientBase.cs:199</code>），<code translate="no" v-pre>Content-Type: application/octet-stream</code>（<code translate="no" v-pre>HttpRequestBuilder.cs:379</code>）。</p>
+<p><code translate="no" v-pre>AddTorrentFromUrl</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:146-166</code>）：表单字段 <strong><code translate="no" v-pre>urls</code></strong> 的值是 magnet URI。
+<code translate="no" v-pre>AddTorrentFromFile</code>（<code translate="no" v-pre>:168-188</code>）：表单上传字段 <strong><code translate="no" v-pre>torrents</code></strong>，文件名为
+<code translate="no" v-pre>{CleanFileName(release title)}.torrent</code>（<code translate="no" v-pre>TorrentClientBase.cs:199</code>），
+<code translate="no" v-pre>Content-Type: application/octet-stream</code>（<code translate="no" v-pre>HttpRequestBuilder.cs:379</code>）。</p>
 <p>两者随后都会添加 <code translate="no" v-pre>AddTorrentDownloadFormParameters</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:243-284</code>）中的参数：</p>
 <retype-table copy-text="| 表单字段 | 值 | 条件 | 行号 |
 |---|---|---|---|
-| `category` | `Settings.TvCategory` / `MovieCategory` | category 非空白 | `:245-248` |
-| `stopped`（webapi `&gt;= 2.11.0`）或 `paused`（更低版本） | Start 时为 `False`，Stop 时为 `True` | `InitialState` 为 Start 或 Stop；**Force Start 两者都不发送** | `:251-264` |
-| `sequentialDownload` | `True` | `SequentialOrder` 设置已开启 | `:266-269` |
-| `firstLastPiecePrio` | `True` | `FirstAndLast` 设置已开启 | `:271-274` |
-| `contentLayout` | `&quot;Original&quot;` 或 `&quot;Subfolder&quot;` | `ContentLayout` 设置为 Original 或 Subfolder；**Default 不发送任何值** | `:276-283` |">
+| `category` | `Settings.TvCategory` / `MovieCategory` | 分类不为空 | `:245-248` |
+| `stopped`（webapi `&gt;= 2.11.0`）或 `paused`（低于此版本） | Start 时为 `False`，Stop 时为 `True` | `InitialState` 为 Start 或 Stop 时；**Force Start 两者都不发送** | `:251-264` |
+| `sequentialDownload` | `True` | 开启 `SequentialOrder` 设置 | `:266-269` |
+| `firstLastPiecePrio` | `True` | 开启 `FirstAndLast` 设置 | `:271-274` |
+| `contentLayout` | `&quot;Original&quot;` 或 `&quot;Subfolder&quot;` | `ContentLayout` 设置为 Original 或 Subfolder；**Default 不发送任何内容** | `:276-283` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -999,38 +1006,38 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled &amp;&amp; confi
 <tr>
 <td><code translate="no" v-pre>category</code></td>
 <td><code translate="no" v-pre>Settings.TvCategory</code> / <code translate="no" v-pre>MovieCategory</code></td>
-<td>category 非空白</td>
+<td>分类不为空</td>
 <td><code translate="no" v-pre>:245-248</code></td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>stopped</code>（webapi <code translate="no" v-pre>&gt;= 2.11.0</code>）或 <code translate="no" v-pre>paused</code>（更低版本）</td>
+<td><code translate="no" v-pre>stopped</code>（webapi <code translate="no" v-pre>&gt;= 2.11.0</code>）或 <code translate="no" v-pre>paused</code>（低于此版本）</td>
 <td>Start 时为 <code translate="no" v-pre>False</code>，Stop 时为 <code translate="no" v-pre>True</code></td>
-<td><code translate="no" v-pre>InitialState</code> 为 Start 或 Stop；<strong>Force Start 两者都不发送</strong></td>
+<td><code translate="no" v-pre>InitialState</code> 为 Start 或 Stop 时；<strong>Force Start 两者都不发送</strong></td>
 <td><code translate="no" v-pre>:251-264</code></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>sequentialDownload</code></td>
 <td><code translate="no" v-pre>True</code></td>
-<td><code translate="no" v-pre>SequentialOrder</code> 设置已开启</td>
+<td>开启 <code translate="no" v-pre>SequentialOrder</code> 设置</td>
 <td><code translate="no" v-pre>:266-269</code></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>firstLastPiecePrio</code></td>
 <td><code translate="no" v-pre>True</code></td>
-<td><code translate="no" v-pre>FirstAndLast</code> 设置已开启</td>
+<td>开启 <code translate="no" v-pre>FirstAndLast</code> 设置</td>
 <td><code translate="no" v-pre>:271-274</code></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>contentLayout</code></td>
 <td><code translate="no" v-pre>&quot;Original&quot;</code> 或 <code translate="no" v-pre>&quot;Subfolder&quot;</code></td>
-<td><code translate="no" v-pre>ContentLayout</code> 设置为 Original 或 Subfolder；<strong>Default 不发送任何值</strong></td>
+<td><code translate="no" v-pre>ContentLayout</code> 设置为 Original 或 Subfolder；<strong>Default 不发送任何内容</strong></td>
 <td><code translate="no" v-pre>:276-283</code></td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>当配置了分享限制<strong>并且</strong> webapi <code translate="no" v-pre>&gt;= 2.8.1</code>（<code translate="no" v-pre>QBittorrent.cs:79</code>，<code translate="no" v-pre>:136</code>）时，还会添加 <code translate="no" v-pre>AddTorrentSeedingFormParameters(request, seedConfiguration)</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:227-241</code>）中的参数：</p>
+<p>以及，当配置了分享限制<strong>并且</strong> webapi <code translate="no" v-pre>&gt;= 2.8.1</code>（<code translate="no" v-pre>QBittorrent.cs:79</code>、<code translate="no" v-pre>:136</code>）时，会调用 <code translate="no" v-pre>AddTorrentSeedingFormParameters(request, seedConfiguration)</code>（<code translate="no" v-pre>QBittorrentProxyV2.cs:227-241</code>）：</p>
 <retype-table copy-text="| 表单字段 | 值 | 条件 |
 |---|---|---|
 | `ratioLimit` | `seedConfiguration.Ratio` 或 `-2` | 仅当不为 `-2` 时（`:232`） |
@@ -1059,27 +1066,26 @@ return (config.MaxRatioEnabled || (config.MaxSeedingTimeEnabled &amp;&amp; confi
 </table>
 </div>
 </retype-table>
-<p>wiki 中为 <code translate="no" v-pre>torrents/add</code> 记录的其他参数<strong>一律不会发送</strong>：没有 <code translate="no" v-pre>savepath</code>、没有 <code translate="no" v-pre>cookie</code>、没有 <code translate="no" v-pre>tags</code>、没有 <code translate="no" v-pre>skip_checking</code>、没有 <code translate="no" v-pre>root_folder</code>、没有 <code translate="no" v-pre>rename</code>、没有 <code translate="no" v-pre>upLimit</code>、没有 <code translate="no" v-pre>dlLimit</code>、没有 <code translate="no" v-pre>autoTMM</code>。添加时没有 <code translate="no" v-pre>priority</code> 参数，队列优先级是单独的 <code translate="no" v-pre>topPrio</code> 调用（§1.10）。</p>
-<p>响应处理（<code translate="no" v-pre>:159-165</code>，<code translate="no" v-pre>:181-187</code>）：</p>
+<p><strong>wiki 中记录的 <code translate="no" v-pre>torrents/add</code> 其他参数一律不会发送</strong>：没有 <code translate="no" v-pre>savepath</code>、<code translate="no" v-pre>cookie</code>、<code translate="no" v-pre>tags</code>、<code translate="no" v-pre>skip_checking</code>、<code translate="no" v-pre>root_folder</code>、<code translate="no" v-pre>rename</code>、<code translate="no" v-pre>upLimit</code>、<code translate="no" v-pre>dlLimit</code>、<code translate="no" v-pre>autoTMM</code>。添加时也没有 <code translate="no" v-pre>priority</code> 参数，队列优先级是单独的 <code translate="no" v-pre>topPrio</code> 调用（§1.10）。</p>
+<p>响应处理（<code translate="no" v-pre>:159-165</code>、<code translate="no" v-pre>:181-187</code>）：</p>
 <div id="17-post-apiv2torrentsadd--addtorrentfromurl--addtorrentfromfile-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">var result = ProcessRequest(request, settings);
 // Note: Older qbit versions returned nothing, so we can't do != &quot;Ok.&quot; here.
 if (result == &quot;Fails.&quot;) { throw new DownloadClientException(&quot;Download client failed to add torrent by url&quot;); }</code></pre>
 </doc-codeblock></div>
-<p>所以：<strong>除了字面内容为 <code translate="no" v-pre>Fails.</code> 之外，返回 200 和任何响应体都算成功。</strong> 通常的返回是 <code translate="no" v-pre>Ok.</code>。HTTP 415（wiki 中的 &quot;torrent file is not valid&quot;）会通过 <code translate="no" v-pre>:389</code> 变成 <code translate="no" v-pre>DownloadClientException</code>。</p>
-<p>下载 ID 并不来自这次调用。它是在发送请求之前由客户端计算出来的：</p>
+<p>所以：<strong>HTTP 200 且响应体不是字面量 <code translate="no" v-pre>Fails.</code> 即表示成功。</strong> <code translate="no" v-pre>Ok.</code> 是常规的返回内容。HTTP 415（wiki 中的 &quot;torrent file is not valid&quot;）会通过 <code translate="no" v-pre>:389</code> 变成 <code translate="no" v-pre>DownloadClientException</code>。</p>
+<p><strong>下载 id 并不来自此调用。</strong> 它在请求发出前由客户端计算：</p>
 <ul>
 <li>magnet → <code translate="no" v-pre>MagnetLink.Parse(magnetUrl).InfoHash.ToHex()</code>（<code translate="no" v-pre>TorrentClientBase.cs:224</code>）</li>
 <li><code translate="no" v-pre>.torrent</code> → <code translate="no" v-pre>_torrentFileInfoReader.GetHashFromTorrentFile(torrentFile)</code>（<code translate="no" v-pre>:200</code>）</li>
 </ul>
-<p>而 <code translate="no" v-pre>AddFromMagnetLink</code> / <code translate="no" v-pre>AddFromTorrentFile</code> 会原样返回同一个 <code translate="no" v-pre>hash</code>（<code translate="no" v-pre>QBittorrent.cs:130</code>，<code translate="no" v-pre>:187</code>）。<strong>shim 必须用这个 infohash 作为种子的键</strong>，否则 Sonarr 会丢失这次抓取的记录。<code translate="no" v-pre>TorrentClientBase.cs:206-212</code> 和 <code translate="no" v-pre>:238-244</code> 只会为此输出一行 Debug 日志。</p>
-<p>对于 magnet，会先检查 DHT 前提条件：</p>
+<p><code translate="no" v-pre>AddFromMagnetLink</code> / <code translate="no" v-pre>AddFromTorrentFile</code> 会原样返回同一个 <code translate="no" v-pre>hash</code>（<code translate="no" v-pre>QBittorrent.cs:130</code>、<code translate="no" v-pre>:187</code>）。<strong>shim 必须以这个 infohash 作为 torrent 的键</strong>，否则 Sonarr 会丢失这次抓取的记录。<code translate="no" v-pre>TorrentClientBase.cs:206-212</code> 和 <code translate="no" v-pre>:238-244</code> 只会打一条 Debug 日志提醒。magnet 会先检查 DHT 前置条件：</p>
 <div id="17-post-apiv2torrentsadd--addtorrentfromurl--addtorrentfromfile-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-csharp"><code v-pre class="language-csharp">if (!Proxy.GetConfig(Settings).DhtEnabled &amp;&amp; !magnetLink.Contains(&quot;&amp;tr=&quot;))
     throw new NotSupportedException(&quot;Magnet Links without trackers not supported if DHT is disabled&quot;);   // :73-76</code></pre>
 </doc-codeblock></div>
-<p>在没有 <code translate="no" v-pre>.torrent</code> 备用方案时，调用方会将其转换为 <code translate="no" v-pre>ReleaseDownloadException(&quot;Magnet not supported by download client…&quot;)</code>（<code translate="no" v-pre>TorrentClientBase.cs:111-119</code>）。<strong>请报告 <code translate="no" v-pre>dht: true</code>。</strong></p>
-<p>添加之后，<code translate="no" v-pre>WaitForTorrent</code>（<code translate="no" v-pre>QBittorrent.cs:190-214</code>）会轮询 <code translate="no" v-pre>IsTorrentLoaded</code>，<strong>每次间隔 100 ms，共 10 次</strong>，但只有在还有后续工作要做时才会这样（添加后的分享限制、顶部优先级或 force start；<code translate="no" v-pre>:86</code>，<code translate="no" v-pre>:143</code>）。它的失败信息写的是 &quot;within 500 ms&quot;，而循环实际是 10 × 100 ms。无论如何，它都会放弃等待并返回 hash（<code translate="no" v-pre>:212-213</code>）。</p>
+<p>如果没有 <code translate="no" v-pre>.torrent</code> 回退，调用方会把它转成 <code translate="no" v-pre>ReleaseDownloadException(&quot;Magnet not supported by download client…&quot;)</code>（<code translate="no" v-pre>TorrentClientBase.cs:111-119</code>）。<strong>请报告 <code translate="no" v-pre>dht: true</code>。</strong></p>
+<p>添加之后，只有在还有后续工作要做时（添加后的分享限制、顶部优先级或强制开始；<code translate="no" v-pre>:86</code>、<code translate="no" v-pre>:143</code>），<code translate="no" v-pre>WaitForTorrent</code>（<code translate="no" v-pre>QBittorrent.cs:190-214</code>）才会以 100 ms 的间隔轮询 <code translate="no" v-pre>IsTorrentLoaded</code>，共 <strong>10 次</strong>。它的失败消息写的是 &quot;within 500 ms&quot;，而循环实际是 10 × 100 ms。不管怎样，它都会放弃并返回 hash（<code translate="no" v-pre>:212-213</code>）。</p>
 <h3 id="17a-how-long-the-client-waits-for-torrentsadd--100-seconds-measured-2026-08-30">1.7a 客户端等待 <code translate="no" v-pre>torrents/add</code> 的时长 — <strong>100 秒</strong>，测试于 2026-08-30</h3>
 <p>从 <code translate="no" v-pre>Sonarr/Sonarr@32a5d492</code> 和 <code translate="no" v-pre>Radarr/Radarr@40bb746c</code>（都是 <code translate="no" v-pre>develop</code> 分支）于 2026-08-30 读取。这决定了 shim 在 add 调用内同步执行的所有操作的时长上限，所以值得引用源码出处，而不是凭感觉假设。</p>
 <p>qBittorrent 这条路径上没有设置任何超时，所以这个值会穿过四层，最终落到固定的 100 秒：</p>
@@ -1371,11 +1377,17 @@ windows&quot;，<code translate="no" v-pre>QBittorrent.cs:358</code>）。</p>
 <p>以下接口在界面上完全没有，因此从不调用：<code translate="no" v-pre>torrents/pause</code>、<code translate="no" v-pre>torrents/resume</code>、<code translate="no" v-pre>torrents/stop</code>、<code translate="no" v-pre>torrents/start</code>、<code translate="no" v-pre>torrents/setLocation</code>、<code translate="no" v-pre>torrents/rename</code>、<code translate="no" v-pre>torrents/recheck</code>、<code translate="no" v-pre>torrents/reannounce</code>、<code translate="no" v-pre>torrents/filePrio</code>、<code translate="no" v-pre>torrents/setDownloadLimit</code>、<code translate="no" v-pre>torrents/setUploadLimit</code>、<code translate="no" v-pre>torrents/toggleSequentialDownload</code>、<code translate="no" v-pre>torrents/setAutoManagement</code>、<code translate="no" v-pre>torrents/editCategory</code>、<code translate="no" v-pre>torrents/removeCategories</code>、标签、RSS、搜索、<code translate="no" v-pre>app/setPreferences</code>、<code translate="no" v-pre>app/defaultSavePath</code>、<code translate="no" v-pre>app/shutdown</code>、<code translate="no" v-pre>sync/maindata</code>、<code translate="no" v-pre>transfer/*</code>、<code translate="no" v-pre>auth/logout</code>。暂停和恢复只能通过 <code translate="no" v-pre>torrents/add</code> 上的 <code translate="no" v-pre>paused=</code>/<code translate="no" v-pre>stopped=</code> 表单字段来实现。</p>
 <p>界面上有但 <code translate="no" v-pre>QBittorrent.cs</code> 从未调用的接口：<code translate="no" v-pre>GetVersion</code>（§1.2）。</p>
 <h3 id="117-the-v1-route-map-for-completeness-do-not-implement">1.17 v1 路由映射（仅供参考，不需实现）</h3>
-<p><code translate="no" v-pre>QBittorrentProxyV1.cs</code>：<code translate="no" v-pre>/version/api</code>（<code translate="no" v-pre>:30</code>、<code translate="no" v-pre>:64</code> —— 客户端会在任何返回内容前面加上 <code translate="no" v-pre>&quot;1.&quot;</code>，
-见 <code translate="no" v-pre>:65</code>），<code translate="no" v-pre>/version/qbittorrent</code>（<code translate="no" v-pre>:73</code>），<code translate="no" v-pre>/query/preferences</code>（<code translate="no" v-pre>:81</code>），<code translate="no" v-pre>/query/torrents?label=&amp;category=</code>（<code translate="no" v-pre>:89-94</code> —— <strong>两个</strong>参数都要有），<code translate="no" v-pre>/query/propertiesGeneral/{hash}</code>（<code translate="no" v-pre>:103</code>、<code translate="no" v-pre>:120</code>），<code translate="no" v-pre>/query/propertiesFiles/{hash}</code>（<code translate="no" v-pre>:128</code>），<code translate="no" v-pre>/command/download</code>（<code translate="no" v-pre>:136</code>），<code translate="no" v-pre>/command/upload</code>（<code translate="no" v-pre>:166</code>），<code translate="no" v-pre>/command/delete</code> 或 <code translate="no" v-pre>/command/deletePerm</code>（<code translate="no" v-pre>:196</code> —— delete 和 deleteFiles 的区别是两条不同的路由，而不是一个参数），<code translate="no" v-pre>/command/setCategory</code>，在 404 时回退到 <code translate="no" v-pre>/command/setLabel</code>（<code translate="no" v-pre>:205-225</code>），<code translate="no" v-pre>/command/addCategory</code>（<code translate="no" v-pre>:230</code>），<code translate="no" v-pre>/command/topPrio</code>（<code translate="no" v-pre>:248</code>），<code translate="no" v-pre>/command/setForceStart</code>（<code translate="no" v-pre>:269</code>），<code translate="no" v-pre>/login</code>（<code translate="no" v-pre>:345</code>）。</p>
+<p><code translate="no" v-pre>QBittorrentProxyV1.cs</code>：<code translate="no" v-pre>/version/api</code>（<code translate="no" v-pre>:30</code>、<code translate="no" v-pre>:64</code> —— 客户端会在任何返回值前面加上 <code translate="no" v-pre>&quot;1.&quot;</code>，
+返回值，<code translate="no" v-pre>:65</code>），<code translate="no" v-pre>/version/qbittorrent</code>（<code translate="no" v-pre>:73</code>），<code translate="no" v-pre>/query/preferences</code>（<code translate="no" v-pre>:81</code>），
+<code translate="no" v-pre>/query/torrents?label=&amp;category=</code>（<code translate="no" v-pre>:89-94</code> —— <strong>两个</strong>参数都要有），<code translate="no" v-pre>/query/propertiesGeneral/{hash}</code>
+（<code translate="no" v-pre>:103</code>、<code translate="no" v-pre>:120</code>），<code translate="no" v-pre>/query/propertiesFiles/{hash}</code>（<code translate="no" v-pre>:128</code>），<code translate="no" v-pre>/command/download</code>（<code translate="no" v-pre>:136</code>），
+<code translate="no" v-pre>/command/upload</code>（<code translate="no" v-pre>:166</code>），<code translate="no" v-pre>/command/delete</code> 或 <code translate="no" v-pre>/command/deletePerm</code>（<code translate="no" v-pre>:196</code> —— delete 和 deleteFiles
+的区别是两条不同的路由，而不是一个参数），<code translate="no" v-pre>/command/setCategory</code>，404 时改用 <code translate="no" v-pre>/command/setLabel</code>（<code translate="no" v-pre>:205-225</code>），
+<code translate="no" v-pre>/command/addCategory</code>（<code translate="no" v-pre>:230</code>），<code translate="no" v-pre>/command/topPrio</code>（<code translate="no" v-pre>:248</code>），<code translate="no" v-pre>/command/setForceStart</code>（<code translate="no" v-pre>:269</code>），<code translate="no" v-pre>/login</code>（<code translate="no" v-pre>:345</code>）。</p>
+<hr>
 <h2 id="2-state--downloaditemstatus">2. <code translate="no" v-pre>state</code> → <code translate="no" v-pre>DownloadItemStatus</code></h2>
-<p><code translate="no" v-pre>QBittorrent.GetItems</code>（<code translate="no" v-pre>:247-312</code>）。状态字符串是 qBittorrent 自己的，由 <code translate="no" v-pre>torrentStateToString</code>（<code translate="no" v-pre>qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87</code>）生成。</p>
-<retype-table copy-text="| `state` | `DownloadItemStatus` | `Message` | 行 |
+<p><code translate="no" v-pre>QBittorrent.GetItems</code>（<code translate="no" v-pre>:247-312</code>）。这些状态是 qBittorrent 自己的字符串，由 <code translate="no" v-pre>torrentStateToString</code>（<code translate="no" v-pre>qBittorrent/src/webui/api/serialize/serialize_torrent.cpp:44-87</code>）生成。</p>
+<retype-table copy-text="| `state` | `DownloadItemStatus` | `Message` | 行号 |
 |---|---|---|---|
 | `error` | **Warning** | &quot;qBittorrent is reporting an error&quot; | `:249-252` |
 | `stoppedDL` | Paused | — | `:254` |
@@ -1392,7 +1404,7 @@ windows&quot;，<code translate="no" v-pre>QBittorrent.cs:358</code>）。</p>
 | `forcedUP` | Completed | — | `:271` |
 | `stalledDL` | **Warning** | &quot;The download is stalled with no connections&quot; | `:276-279` |
 | `missingFiles` | **Warning** | &quot;qBittorrent is reporting missing files&quot; | `:281-284` |
-| `metaDL` | Queued **如果 `dht: true`**，否则为 Warning | &quot;qBittorrent is downloading metadata&quot; / &quot;qBittorrent cannot resolve magnet link with DHT disabled&quot; | `:286-299` |
+| `metaDL` | 若 `dht: true` 则为 Queued，否则为 Warning | &quot;qBittorrent is downloading metadata&quot; / &quot;qBittorrent cannot resolve magnet link with DHT disabled&quot; | `:286-299` |
 | `forcedMetaDL` | 与 `metaDL` 相同 | 与 `metaDL` 相同 | `:287` |
 | `forcedDL` | Downloading | — | `:301` |
 | `moving` | Downloading | — | `:302` |
@@ -1405,7 +1417,7 @@ windows&quot;，<code translate="no" v-pre>QBittorrent.cs:358</code>）。</p>
 <th><code translate="no" v-pre>state</code></th>
 <th><code translate="no" v-pre>DownloadItemStatus</code></th>
 <th><code translate="no" v-pre>Message</code></th>
-<th>行</th>
+<th>行号</th>
 </tr>
 </thead>
 <tbody>
@@ -1501,7 +1513,7 @@ windows&quot;，<code translate="no" v-pre>QBittorrent.cs:358</code>）。</p>
 </tr>
 <tr>
 <td><code translate="no" v-pre>metaDL</code></td>
-<td>Queued <strong>如果 <code translate="no" v-pre>dht: true</code></strong>，否则为 Warning</td>
+<td>若 <code translate="no" v-pre>dht: true</code> 则为 Queued，否则为 Warning</td>
 <td>&quot;qBittorrent is downloading metadata&quot; / &quot;qBittorrent cannot resolve magnet link with DHT disabled&quot;</td>
 <td><code translate="no" v-pre>:286-299</code></td>
 </tr>
@@ -1541,13 +1553,14 @@ windows&quot;，<code translate="no" v-pre>QBittorrent.cs:358</code>）。</p>
 </retype-table>
 <p>shim 需要注意的几点：</p>
 <ul>
-<li><strong>未知状态不会抛出异常。</strong> 它会记录 <code translate="no" v-pre>_logger.Info($&quot;Unknown download state: {torrent.State}&quot;)</code>，然后落到 Downloading（<code translate="no" v-pre>:307-311</code>）。这与 SAB 客户端正好相反：在 SAB 中，未知的状态名会在反序列化器里抛出异常，导致整个轮询中断。不过还是要注意：只发送这个表里列出的名称。</li>
-<li><strong>只有 Completed 状态的下载才能被导入。</strong> 除非 <code translate="no" v-pre>Status == Completed</code>，否则 <code translate="no" v-pre>CompletedDownloadService.Check</code> 会直接返回（<code translate="no" v-pre>src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71</code>）。</li>
-<li><strong>每个 Completed 状态都会把 <code translate="no" v-pre>RemainingTime</code> 重置为零</strong>（<code translate="no" v-pre>:273</code>，注释写的是 &quot;qBittorrent sends eta=8640000 for completed torrents&quot;）。</li>
-<li><code translate="no" v-pre>metaDL</code> / <code translate="no" v-pre>forcedMetaDL</code> 是&quot;磁力链接、还没有元数据&quot;的阶段。客户端里<strong>没有超时</strong>：只要 shim 一直返回 <code translate="no" v-pre>metaDL</code>，它就一直是 Queued，本身也不会升级为失败。唯一会把它变成 Warning 的是 <code translate="no" v-pre>app/preferences</code> 里的 <code translate="no" v-pre>dht: false</code>（<code translate="no" v-pre>:288</code>）。Sonarr 的下载失败处理看的是抓取时间的长短，而不是这个状态。</li>
-<li><code translate="no" v-pre>stalledDL</code> 是运维人员在看到一个没有动静的种子时会看到的<em>警告</em>。如果 shim 没有 peers 的概念，就永远不要使用它。对一个被跟踪的下载来说，Warning 会在队列中显示为问题，而 <code translate="no" v-pre>FailedDownloadService</code> 正是检查这个状态的。</li>
-<li><code translate="no" v-pre>error</code> 和 <code translate="no" v-pre>missingFiles</code> 被刻意设为 Warning，&quot;so failed download handling isn&#x27;t triggered&quot;（<code translate="no" v-pre>:249</code>）。如果 shim 想让 Sonarr 把这个下载加入黑名单并重新抓取，那么用 Warning <strong>不是</strong>正确的做法。</li>
+<li><strong>未知状态不会抛异常。</strong> 它会执行 <code translate="no" v-pre>_logger.Info($&quot;Unknown download state: {torrent.State}&quot;)</code>，然后落到 Downloading（<code translate="no" v-pre>:307-311</code>）。这和 SAB 客户端相反：SAB 遇到未知的状态名时，会在反序列化阶段抛异常，导致整次轮询失败。不过，shim 仍然只应发送此表中的名称。</li>
+<li><strong>只有 Completed 状态可以被导入。</strong> 除非 <code translate="no" v-pre>Status == Completed</code>，否则 <code translate="no" v-pre>CompletedDownloadService.Check</code> 会直接返回（<code translate="no" v-pre>src/NzbDrone.Core/Download/CompletedDownloadService.cs:68-71</code>）。</li>
+<li><strong>每个 Completed 状态都会把 <code translate="no" v-pre>RemainingTime</code> 重置为零</strong>（<code translate="no" v-pre>:273</code>，注释为 &quot;qBittorrent sends eta=8640000 for completed torrents&quot;）。</li>
+<li><code translate="no" v-pre>metaDL</code> / <code translate="no" v-pre>forcedMetaDL</code> 是 &quot;magnet 还没有元数据&quot; 的阶段。客户端里没有超时：只要 shim 一直返回 <code translate="no" v-pre>metaDL</code>，它就一直是 Queued，本身也不会升级为失败。唯一能把它变成 Warning 的是 <code translate="no" v-pre>app/preferences</code> 里的 <code translate="no" v-pre>dht: false</code>（<code translate="no" v-pre>:288</code>）。Sonarr 的失败下载处理是根据抓取时长升级的，而不是根据这个状态。</li>
+<li><code translate="no" v-pre>stalledDL</code> 是运营者看到的、表示种子没有在动的 <em>警告</em>。没有 peers 概念的 shim 永远不应该使用它。被跟踪下载上的 Warning 会在队列中显示为问题，也正是 <code translate="no" v-pre>FailedDownloadService</code> 检查的对象。</li>
+<li><code translate="no" v-pre>error</code> 和 <code translate="no" v-pre>missingFiles</code> 被特意设为 Warning，目的是 &quot;so failed download handling isn&#x27;t triggered&quot;（<code translate="no" v-pre>:249</code>）。如果 shim 想让 Sonarr 拉黑并重新抓取，不能通过 Warning 来请求。</li>
 </ul>
+<hr>
 <h2 id="3-move-vs-copy--the-exact-condition-and-the-recipe">3. 移动还是复制 — 确切条件与操作方法</h2>
 <h3 id="31-the-gate">3.1 判断条件</h3>
 <p><code translate="no" v-pre>QBittorrent.cs:240-245</code>，逐字照抄，包括解释它的注释：</p>
@@ -1625,39 +1638,40 @@ if (importMode == ImportMode.Auto)
 <p><code translate="no" v-pre>copyOnly == false</code> → <code translate="no" v-pre>TransferMode.Move</code>（<code translate="no" v-pre>src/NzbDrone.Core/MediaFiles/EpisodeFileMovingService.cs:91</code>）；<code translate="no" v-pre>copyOnly == true</code> 时，如果开启了 &quot;Use Hardlinks instead of Copy&quot;，则为 <code translate="no" v-pre>TransferMode.HardLinkOrCopy</code>，否则为 <code translate="no" v-pre>TransferMode.Copy</code>（<code translate="no" v-pre>:103</code>、<code translate="no" v-pre>:107</code>）。<code translate="no" v-pre>TransferMode</code> 是 <code translate="no" v-pre>[Flags] None=0, Move=1, Copy=2, HardLink=4, HardLinkOrCopy=Copy|HardLink</code>（<code translate="no" v-pre>src/NzbDrone.Common/Disk/TransferMode.cs:5-15</code>）。</p>
 <p><strong>失败的 Move 永远不会回退到 Copy。</strong> 完整论证及行号见 <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §5.5</a>；<code translate="no" v-pre>DiskTransferService.cs</code> 是共享的，两个仓库中的字节级完全相同。简单来说：<code translate="no" v-pre>TransferFile</code> 的 Move 分支（<code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs:360-389</code>）只有一条复制路径，它是事先根据 <code translate="no" v-pre>targetMount.DriveFormat == &quot;cifs&quot;</code>（<code translate="no" v-pre>:342</code>、<code translate="no" v-pre>:378-385</code>）选定的，而不是对某次失败的反应。<code translate="no" v-pre>TryMoveFileVerified</code> 会重新抛出异常（<code translate="no" v-pre>:487-503</code>）；<code translate="no" v-pre>VerifyFile</code> 在目标文件大小与源文件不一致时，会抛出 <code translate="no" v-pre>IOException(&quot;File move incomplete, data loss may have occurred. …&quot;)</code>（<code translate="no" v-pre>:505-524</code>）。</p>
 <h3 id="34-with-qbittorrents-own-defaults-the-import-is-a-copy">3.4 使用 qBittorrent 默认设置时，导入是<strong>复制</strong></h3>
-<retype-table copy-text="| 字段 | 值 | 效果 |
+<p>适配层报告的种子如果用的是 qBittorrent 默认值（也是模型里的默认值），情况如下：</p>
+<retype-table copy-text="| Field | Value | Effect |
 |---|---|---|
-| `state` | `stoppedUP` | 条件 2 ✓ |
-| `ratio_limit` | `-2`（默认值，`QBittorrentTorrent.cs:33`） | 落到全局分支 |
-| `max_ratio_enabled` | `false`（qBittorrent 自身的默认值；wiki 示例正文 `:684`） | 全局分支不成立 |
+| `state` | `stoppedUP` | conjunct 2 ✓ |
+| `ratio_limit` | `-2` (default, `QBittorrentTorrent.cs:33`) | 落到全局分支 |
+| `max_ratio_enabled` | `false` (qBittorrent's own default; wiki example body `:684`) | 全局分支失败 |
 | `seeding_time_limit` | `-2` | 需要 `max_seeding_time_enabled` |
-| `max_seeding_time_enabled` | `false`（wiki `:686`） | 不成立 |
+| `max_seeding_time_enabled` | `false` (wiki `:686`) | 失败 |
 | `inactive_seeding_time_limit` | `-2` | 需要 `max_inactive_seeding_time_enabled` |
-| `max_inactive_seeding_time_enabled` | `false` | 不成立 |">
+| `max_inactive_seeding_time_enabled` | `false` | 失败 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>字段</th>
-<th>值</th>
-<th>效果</th>
+<th>Field</th>
+<th>Value</th>
+<th>Effect</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>state</code></td>
 <td><code translate="no" v-pre>stoppedUP</code></td>
-<td>条件 2 ✓</td>
+<td>conjunct 2 ✓</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>ratio_limit</code></td>
-<td><code translate="no" v-pre>-2</code>（默认值，<code translate="no" v-pre>QBittorrentTorrent.cs:33</code>）</td>
+<td><code translate="no" v-pre>-2</code> (default, <code translate="no" v-pre>QBittorrentTorrent.cs:33</code>)</td>
 <td>落到全局分支</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>max_ratio_enabled</code></td>
-<td><code translate="no" v-pre>false</code>（qBittorrent 自身的默认值；wiki 示例正文 <code translate="no" v-pre>:684</code>）</td>
-<td>全局分支不成立</td>
+<td><code translate="no" v-pre>false</code> (qBittorrent&#x27;s own default; wiki example body <code translate="no" v-pre>:684</code>)</td>
+<td>全局分支失败</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>seeding_time_limit</code></td>
@@ -1666,8 +1680,8 @@ if (importMode == ImportMode.Auto)
 </tr>
 <tr>
 <td><code translate="no" v-pre>max_seeding_time_enabled</code></td>
-<td><code translate="no" v-pre>false</code>（wiki <code translate="no" v-pre>:686</code>）</td>
-<td>不成立</td>
+<td><code translate="no" v-pre>false</code> (wiki <code translate="no" v-pre>:686</code>)</td>
+<td>失败</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>inactive_seeding_time_limit</code></td>
@@ -1677,18 +1691,19 @@ if (importMode == ImportMode.Auto)
 <tr>
 <td><code translate="no" v-pre>max_inactive_seeding_time_enabled</code></td>
 <td><code translate="no" v-pre>false</code></td>
-<td>不成立</td>
+<td>失败</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>⇒ <code translate="no" v-pre>HasReachedSeedLimit</code> 为 false ⇒ <code translate="no" v-pre>CanMoveFiles</code> 为 false ⇒ <code translate="no" v-pre>copyOnly</code> 为 true ⇒ <code translate="no" v-pre>TransferMode.Copy</code> ⇒ <strong>*arr 会把这个发布的每个字节从挂载点读出来，再整个写回去。</strong> 在 debrid 挂载上，这正是整个设计要避免的结果，而且它是无声失败的：没有任何警告，导入只会耗上好几个小时，还会把磁盘填满。</p>
-<p>这个 fixture 正好覆盖了这种情况：
+<p>⇒ <code translate="no" v-pre>HasReachedSeedLimit</code> false ⇒ <code translate="no" v-pre>CanMoveFiles</code> false ⇒ <code translate="no" v-pre>copyOnly</code> true ⇒ <code translate="no" v-pre>TransferMode.Copy</code> ⇒ <strong>the
+*arr 会把发布的每个字节从挂载点读出来，再写回去。</strong> 在 debrid 挂载上，这正是整个设计要避免的结果，而且它是静默失败的，没有任何警告，导入只会花上好几个小时，还会占满磁盘。</p>
+<p>测试夹具固定了这个确切的情况：
 <code translate="no" v-pre>should_not_be_removable_and_should_not_allow_move_files_if_max_ratio_is_not_set</code>
-（Sonarr <code translate="no" v-pre>QBittorrentFixture.cs:691-701</code>，Radarr <code translate="no" v-pre>:690-700</code>）。全局限制关闭，种子处于暂停状态，ratio 为 1.0，<code translate="no" v-pre>CanMoveFiles == false</code>。</p>
+（Sonarr <code translate="no" v-pre>QBittorrentFixture.cs:691-701</code>，Radarr <code translate="no" v-pre>:690-700</code>）— 全局限制关闭，种子已暂停，分享率 1.0，<code translate="no" v-pre>CanMoveFiles == false</code>。</p>
 <h3 id="35-the-recipe">3.5 操作方法</h3>
-<p>对于 shim 想要用 <strong>move</strong> 方式导入的每个种子：</p>
+<p>对于每个 shim 要用 <strong>move</strong> 方式导入的种子：</p>
 <div id="35-the-recipe-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-json"><code v-pre class="language-json">{
   &quot;state&quot;: &quot;pausedUP&quot;,
@@ -1699,9 +1714,13 @@ if (importMode == ImportMode.Auto)
   &quot;last_activity&quot;: 1756252800
 }</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>ratio_limit: 0</code> 会走第一个分支（<code translate="no" v-pre>0 &gt;= 0</code>，并且 <code translate="no" v-pre>0 - 0 &lt;= 0.001</code>），全局偏好设置根本不会被读取。所以 <code translate="no" v-pre>max_ratio_enabled</code> 可以保持 <code translate="no" v-pre>false</code>，<code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code> 健康检查也会保持安静。只要 <code translate="no" v-pre>ratio_limit &gt;= ratio</code> 且差值在 <code translate="no" v-pre>0.001</code> 以内，都可以工作；<code translate="no" v-pre>0</code>/<code translate="no" v-pre>0</code> 是不需要任何协调的那一组。</p>
-<p>关于 <code translate="no" v-pre>pausedUP</code> 和 <code translate="no" v-pre>stoppedUP</code>：<strong>develop 分支对它们的处理完全一样</strong>，无论是在 <code translate="no" v-pre>CanMoveFiles</code> 检查（<code translate="no" v-pre>:244</code>）里，还是在状态映射（<code translate="no" v-pre>:266-267</code>）里，而且每个 seed-limit 测试夹具都是同时覆盖这两种状态的 <code translate="no" v-pre>[TestCase]</code> 组合。<code translate="no" v-pre>stoppedUP</code> 是 qBittorrent 5 的写法（<code translate="no" v-pre>serialize_torrent.cpp:54-55</code>；master 分支里已经没有 <code translate="no" v-pre>pausedUP</code> 了）。如果要兼容<em>已发布</em>的 *arr 版本，<code translate="no" v-pre>pausedUP</code> 更稳妥，因为 <code translate="no" v-pre>stoppedUP</code> 分支是在 qBittorrent 5 发布时才加入的，较旧的 Sonarr v4 / Radarr v5 版本只认识 <code translate="no" v-pre>pausedUP</code>。最后这一点是对旧标签的推断，上面引用的 develop 源码并不能直接证明。</p>
-<p>还有一件不在 shim 控制范围内的事：<strong>*arr 的下载客户端设置里，&quot;Remove Completed&quot; 必须保持开启。</strong> 它默认就是开启的（<code translate="no" v-pre>DownloadClientDefinition.cs:17</code>）。请一定把这点写进文档，因为一旦关掉，每次导入都会变成完整下载。</p>
+<p><code translate="no" v-pre>ratio_limit: 0</code> 会走第一个分支（<code translate="no" v-pre>0 &gt;= 0</code>，且 <code translate="no" v-pre>0 - 0 &lt;= 0.001</code>），全局设置
+根本不会被读取，所以 <code translate="no" v-pre>max_ratio_enabled</code> 可以保持 <code translate="no" v-pre>false</code>，
+<code translate="no" v-pre>DownloadClientRemovesCompletedDownloadsCheck</code> 健康检查也不会报警。只要 <code translate="no" v-pre>ratio_limit &gt;= ratio</code>
+且差值在 <code translate="no" v-pre>0.001</code> 以内就行；<code translate="no" v-pre>0</code>/<code translate="no" v-pre>0</code> 是不需要任何协调的那一组。</p>
+<p>关于 <code translate="no" v-pre>pausedUP</code> 和 <code translate="no" v-pre>stoppedUP</code>：<strong>develop 分支对它们的处理完全一样</strong>，无论是 <code translate="no" v-pre>CanMoveFiles</code> 判断（<code translate="no" v-pre>:244</code>）还是状态映射（<code translate="no" v-pre>:266-267</code>），而且每个做种限制的测试用例都是这两种状态的 <code translate="no" v-pre>[TestCase]</code> 组合。<code translate="no" v-pre>stoppedUP</code> 是 qBittorrent 5 的写法（<code translate="no" v-pre>serialize_torrent.cpp:54-55</code>；master 中已经没有 <code translate="no" v-pre>pausedUP</code> 了）。如果要兼容已发布的 *arr 版本，<code translate="no" v-pre>pausedUP</code> 更稳妥，因为 <code translate="no" v-pre>stoppedUP</code> 分支是随着 qBittorrent 5 一起加入的，而较旧的 Sonarr v4 / Radarr v5 版本只认识 <code translate="no" v-pre>pausedUP</code>。最后这一点是我对旧版标签的推断，上面的 develop 源码并不能直接证明。</p>
+<p>还有一件 shim 管不了的事：<strong>必须在 *arr 的下载客户端设置里保持 &quot;Remove Completed&quot; 开启。</strong> 它默认就是开启的（<code translate="no" v-pre>DownloadClientDefinition.cs:17</code>）。要把这一点写进文档，因为一旦关掉，每次导入都会悄悄变成完整下载。</p>
+<hr>
 <h2 id="4-outputpath--where-the-arr-is-told-to-import-from">4. <code translate="no" v-pre>OutputPath</code> — 告诉 *arr 从哪里导入</h2>
 <h3 id="41-the-261-path-content_path">4.1 2.6.1 及以上版本：<code translate="no" v-pre>content_path</code></h3>
 <p><code translate="no" v-pre>QBittorrent.cs:314-325</code>:</p>
@@ -1891,8 +1910,11 @@ to allow the failed item to be removed from the client&quot;）——<strong>所
 <li>对于<strong>未知 hash</strong> 的 <code translate="no" v-pre>torrents/delete</code>，仍然应该返回 200。真正的 qBittorrent 就是这样（wiki，<em>Delete torrents</em>：&quot;200 | All scenarios&quot;）。如果这里返回错误，就会被记录为错误，并且每次轮询都会一直重试下去。</li>
 </ul>
 <h3 id="53-markitemasimported-and-the-post-import-category">5.3 <code translate="no" v-pre>MarkItemAsImported</code> 与导入后的分类</h3>
-<p><code translate="no" v-pre>QBittorrent.cs:52-69</code> 会在配置了 <code translate="no" v-pre>TvImportedCategory</code> / <code translate="no" v-pre>MovieImportedCategory</code> 且与主分类不同时设置导入后的分类。它会在<strong>每一次</strong>导入完成时调用（<code translate="no" v-pre>DownloadEventHub.cs:54</code>），且在删除决定之前。</p>
-<p>如果某个兼容层真的执行了 <code translate="no" v-pre>setCategory</code>，把种子移出了被轮询的分类，那么种子就会从下一次 <code translate="no" v-pre>torrents/info?category=…</code> 的结果中消失。这正是该设置的用途，也是 UI 显示 <code translate="no" v-pre>DownloadClientHasPostImportCategory</code> 的原因（<code translate="no" v-pre>src/NzbDrone.Core/Queue/QueueService.cs:84</code>，数据来源于 <code translate="no" v-pre>DownloadClientItemClientInfo.HasPostImportCategory</code>，<code translate="no" v-pre>QBittorrent.cs:234</code>）。接受该调用并记录新分类是正确的做法；拒绝它只会产生一条警告（<code translate="no" v-pre>:62-67</code>）。</p>
+<p><code translate="no" v-pre>QBittorrent.cs:52-69</code> 在配置了 <code translate="no" v-pre>TvImportedCategory</code> /
+<code translate="no" v-pre>MovieImportedCategory</code> 且与主分类不同时，会设置导入后的分类。它会在<strong>每次</strong>
+完成的导入时调用（<code translate="no" v-pre>DownloadEventHub.cs:54</code>），并且在删除决定之前。</p>
+<p>如果兼容层真正遵守 <code translate="no" v-pre>setCategory</code>，把种子从被轮询的分类中移走，那么种子就会从下一次 <code translate="no" v-pre>torrents/info?category=…</code> 中消失。这正是该设置的用途，也是 UI 显示为 <code translate="no" v-pre>DownloadClientHasPostImportCategory</code>（<code translate="no" v-pre>src/NzbDrone.Core/Queue/QueueService.cs:84</code>，来源于 <code translate="no" v-pre>DownloadClientItemClientInfo.HasPostImportCategory</code>，<code translate="no" v-pre>QBittorrent.cs:234</code>）的内容。接受该调用并记录新分类才是正确的行为；拒绝它只会产生一条警告（<code translate="no" v-pre>:62-67</code>）。</p>
+<hr>
 <h2 id="6-test--every-check-in-order-and-its-message">6. <code translate="no" v-pre>Test()</code> —— 每项检查（按顺序）及其消息</h2>
 <p><code translate="no" v-pre>DownloadClientBase.Test()</code>（<code translate="no" v-pre>src/NzbDrone.Core/Download/DownloadClientBase.cs:148-163</code>）包住了整个流程：<strong>任何从里面逃出来的异常都会变成</strong>
 <code translate="no" v-pre>ValidationFailure(&quot;&quot;, &quot;Test was aborted due to an error: &quot; + ex.Message)</code>。</p>
@@ -2040,7 +2062,9 @@ your qBittorrent settings. Enable it in qBittorrent or select &#x27;Last&#x27; a
 <h3 id="64-testgettorrents-599-612">6.4 <code translate="no" v-pre>TestGetTorrents</code>（<code translate="no" v-pre>:599-612</code>）</h3>
 <p><code translate="no" v-pre>Proxy.GetTorrents(Settings)</code>；任何异常都会变成 <code translate="no" v-pre>(&quot;&quot;, &quot;Failed to get the list of torrents: {exceptionMessage}&quot;)</code>。这就是用来捕获格式错误的 <code translate="no" v-pre>torrents/info</code> 返回内容的检查，比如返回的是 JSON 对象而不是数组、枚举值不对，或者 <code translate="no" v-pre>size</code> 不是数字。</p>
 <h3 id="65-the-dht-check">6.5 <code translate="no" v-pre>dht</code> 检查</h3>
-<p>在 <code translate="no" v-pre>Test()</code> 中没有专门的 DHT 检查。<code translate="no" v-pre>dht</code> 会在抓取时被检查（<code translate="no" v-pre>:73-76</code>，没有 tracker 的磁力链接），也会在轮询时被检查（<code translate="no" v-pre>:288</code>，<code translate="no" v-pre>metaDL</code> 分支）。如果 shim 返回 <code translate="no" v-pre>dht: false</code>，它会通过连接测试，然后拒绝每一个没有 tracker 的磁力链接，并报错 <code translate="no" v-pre>ReleaseDownloadException(&quot;Magnet not supported by download client. …&quot;)</code>（<code translate="no" v-pre>TorrentClientBase.cs:115</code>）。<strong>请返回 <code translate="no" v-pre>dht: true</code>。</strong></p>
+<p><code translate="no" v-pre>Test()</code> 中<strong>没有</strong>专门的 DHT 检查。<code translate="no" v-pre>dht</code> 会在抓取时（<code translate="no" v-pre>:73-76</code>，没有 tracker 的磁力链接）和轮询时（<code translate="no" v-pre>:288</code>，<code translate="no" v-pre>metaDL</code> 分支）被读取。
+如果 shim 报告 <code translate="no" v-pre>dht: false</code>，它会通过连接测试，但之后每个没有 tracker 的磁力链接都会被拒绝，并抛出 <code translate="no" v-pre>ReleaseDownloadException(&quot;Magnet not supported by download client. …&quot;)</code>（<code translate="no" v-pre>TorrentClientBase.cs:115</code>）。<strong>请报告 <code translate="no" v-pre>dht: true</code>。</strong></p>
+<hr>
 <h2 id="7-parsing-and-import-consequences-a-shim-should-know">7. shim 应当了解的解析与导入影响</h2>
 <h3 id="71-name-becomes-title-and-title-is-used-for-three-different-things">7.1 <code translate="no" v-pre>name</code> 变为 <code translate="no" v-pre>Title</code>，而 <code translate="no" v-pre>Title</code> 用于三件不同的事</h3>
 <p><code translate="no" v-pre>DownloadClientItem.Title = torrent.Name</code>（<code translate="no" v-pre>QBittorrent.cs:232</code>）。下游会用到它：</p>
@@ -2109,8 +2133,8 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@&quot;^\
 <h3 id="74-the-refusals-in-processfolder--processfile">7.4 <code translate="no" v-pre>ProcessFolder</code> / <code translate="no" v-pre>ProcessFile</code> 中的拒绝逻辑</h3>
 <retype-table copy-text="| 条件 | 结果 | 行号（Sonarr） |
 |---|---|---|
-| 导入路径是剧集/电影文件夹 | `ImportRejectionReason.SeriesFolder` — &quot;Import path is mapped to a series folder&quot;（Radarr 为 `MovieFolder`，&quot;…a movie folder&quot;） | `:175-182`（Radarr `:183-190`） |
-| 文件夹名无法匹配到已知的剧集/电影 | `UnknownSeriesResult(&quot;Unknown Series&quot;)` | `:160-168` |
+| 导入路径是剧集或电影文件夹 | `ImportRejectionReason.SeriesFolder`，提示 &quot;Import path is mapped to a series folder&quot;（Radarr 为 `MovieFolder`，提示 &quot;…a movie folder&quot;） | `:175-182`（Radarr `:183-190`） |
+| 文件夹名无法对应到已知的剧集或电影 | `UnknownSeriesResult(&quot;Unknown Series&quot;)` | `:160-168` |
 | 文件名以 `._` 开头 | `InvalidFilePath` | `:251-259` |
 | 扩展名在 `FileExtensions.DangerousExtensions` 中 | `DangerousFile` | `:263-271` |
 | 扩展名在 `FileExtensions.ExecutableExtensions` 中 | `ExecutableFile` | `:273-281` |
@@ -2126,12 +2150,12 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@&quot;^\
 </thead>
 <tbody>
 <tr>
-<td>导入路径是剧集/电影文件夹</td>
-<td><code translate="no" v-pre>ImportRejectionReason.SeriesFolder</code> — &quot;Import path is mapped to a series folder&quot;（Radarr 为 <code translate="no" v-pre>MovieFolder</code>，&quot;…a movie folder&quot;）</td>
+<td>导入路径是剧集或电影文件夹</td>
+<td><code translate="no" v-pre>ImportRejectionReason.SeriesFolder</code>，提示 &quot;Import path is mapped to a series folder&quot;（Radarr 为 <code translate="no" v-pre>MovieFolder</code>，提示 &quot;…a movie folder&quot;）</td>
 <td><code translate="no" v-pre>:175-182</code>（Radarr <code translate="no" v-pre>:183-190</code>）</td>
 </tr>
 <tr>
-<td>文件夹名无法匹配到已知的剧集/电影</td>
+<td>文件夹名无法对应到已知的剧集或电影</td>
 <td><code translate="no" v-pre>UnknownSeriesResult(&quot;Unknown Series&quot;)</code></td>
 <td><code translate="no" v-pre>:160-168</code></td>
 </tr>
@@ -2159,9 +2183,10 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@&quot;^\
 </table>
 </div>
 </retype-table>
-<p><strong><code translate="no" v-pre>SeriesPathExists</code> / <code translate="no" v-pre>MoviePathExists</code> 是最容易坑 <code translate="no" v-pre>__magic__</code> 布局的那个。</strong> 如果 *arr 的根文件夹是 <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code>，而某个剧集文件夹是 <code translate="no" v-pre>/mnt/zurg/__magic__/tv/The Show</code>，那么恰好<em>就是</em>剧集文件夹的导入路径会被直接拒绝。所以下载文件夹（<code translate="no" v-pre>content_path</code>）必须和根文件夹是同级关系，而不能放在根文件夹里面。这也是 <a href="../../guides/sonarr-radarr/">sabnzbd.md</a> 里已经规定的做法：<code translate="no" v-pre>save_path</code> = <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code>，根文件夹为 <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> 和 <code translate="no" v-pre>/mnt/zurg/__magic__/movies</code>，下载内容位于 <code translate="no" v-pre>/mnt/zurg/__magic__/__all__/&lt;release&gt;</code>。</p>
-<p><code translate="no" v-pre>_UNPACK_</code> 和 <code translate="no" v-pre>_FAILED_</code> 会在解析前从文件夹名中去掉（<code translate="no" v-pre>GetCleanedUpFolderName</code>，<code translate="no" v-pre>:311-317</code>）。</p>
-<p>当下载客户端中存在对应项目时，<code translate="no" v-pre>IsFileLocked</code> 会被<strong>完全跳过</strong>（<code translate="no" v-pre>:187-199</code>，<code translate="no" v-pre>:295-304</code>）。文件锁检测只会在手动扫描或根文件夹扫描时运行，所以垫片完全不用担心它。</p>
+<p><strong><code translate="no" v-pre>SeriesPathExists</code> / <code translate="no" v-pre>MoviePathExists</code> 是会在 <code translate="no" v-pre>__magic__</code> 布局下出问题的那个。</strong> 如果 *arr 的根文件夹是 <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code>，而某个剧集文件夹是 <code translate="no" v-pre>/mnt/zurg/__magic__/tv/The Show</code>，那么导入路径恰好<em>就是</em>一个剧集文件夹时，会被直接拒绝。这也是为什么下载文件夹（<code translate="no" v-pre>content_path</code>）必须与根文件夹同级，而不能放在根文件夹里面。这正是 <a href="../../guides/sonarr-radarr/">sabnzbd.md</a> 已经规定的做法：<code translate="no" v-pre>save_path</code> = <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code>，根文件夹为 <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> 和 <code translate="no" v-pre>/mnt/zurg/__magic__/movies</code>，各个释出内容位于 <code translate="no" v-pre>/mnt/zurg/__magic__/__all__/&lt;release&gt;</code>。</p>
+<p>在解析之前，文件夹名中的 <code translate="no" v-pre>_UNPACK_</code> 和 <code translate="no" v-pre>_FAILED_</code> 会被去掉（<code translate="no" v-pre>GetCleanedUpFolderName</code>，<code translate="no" v-pre>:311-317</code>）。</p>
+<p>只要下载客户端中存在对应项目，<code translate="no" v-pre>IsFileLocked</code> 就会被<strong>完全跳过</strong>（<code translate="no" v-pre>:187-199</code>，<code translate="no" v-pre>:295-304</code>）。锁定检测只会在手动或根文件夹扫描时运行。shim 完全不用担心这个问题。</p>
+<hr>
 <h2 id="8-the-health-checks">8. 健康检查</h2>
 <p>这三项都与 SAB 客户端共用,并在
 <a href="../sabnzbd-client-contract/">sabnzbd-client-contract.md §6</a>中分析。下面是 qBittorrent 特有的部分:</p>
@@ -2181,20 +2206,21 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@&quot;^\
 </ul>
 <hr>
 <h2 id="9-sonarr-vs-radarr--the-complete-diff">9. Sonarr 与 Radarr —— 完整差异</h2>
+<p>已通过对获取到的文件两两做 diff 验证（已统一 BOM 和 CRLF）。</p>
 <retype-table copy-text="| 文件 | 差异 |
 |---|---|
 | `QBittorrent.cs` | `TvCategory`→`MovieCategory`、`TvImportedCategory`→`MovieImportedCategory`、`RecentTvPriority`→`RecentMoviePriority`、`OlderTvPriority`→`OlderMoviePriority`、`RemoteEpisode`→`RemoteMovie`；`remoteEpisode.IsRecentEpisode()` → `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`（`:80`、`:137`）。**行号一一对应。** |
-| `QBittorrentSettings.cs` | 同样的重命名；默认分类从 `&quot;tv-sonarr&quot;` 改为 `&quot;radarr&quot;`（`:36`）；帮助文本标记从 `…EpisodeHelpText` 改为 `…MovieHelpText`。行号一致。 |
-| `QBittorrentProxyV2.cs` | 分类重命名；`new[] { HttpStatusCode.Forbidden }` → `[HttpStatusCode.Forbidden]`（集合表达式，Sonarr `:401` / Radarr `:400`）；Sonarr 在第 13 行多一个空行 → **对于 N ≥ 14，Sonarr 第 N 行 = Radarr 第 N−1 行**。 |
+| `QBittorrentSettings.cs` | 同样的重命名；默认分类 `&quot;tv-sonarr&quot;` → `&quot;radarr&quot;`（`:36`）；帮助文本标记 `…EpisodeHelpText` → `…MovieHelpText`。行号一致。 |
+| `QBittorrentProxyV2.cs` | 分类重命名；`new[] { HttpStatusCode.Forbidden }` → `[HttpStatusCode.Forbidden]`（集合表达式，Sonarr `:401` / Radarr `:400`）；Sonarr 在第 13 行多一个空行 → **当 N ≥ 14 时，Sonarr 第 N 行 = Radarr 第 N−1 行**。 |
 | `QBittorrentProxyV1.cs` | 分类重命名；同样的空行偏移。 |
-| `QBittorrentProxySelector.cs` | Sonarr 的构造函数中有一个多余的双空格（`:46`）；第 3 行多一个空行 → 对于 N ≥ 4，Sonarr 第 N 行 = Radarr 第 N−1 行。 |
+| `QBittorrentProxySelector.cs` | Sonarr 构造函数中有一处多余的双空格（`:46`）；第 3 行空行 → 当 N ≥ 4 时，Sonarr 第 N 行 = Radarr 第 N−1 行。 |
 | `QBittorrentPreferences.cs`、`QBittorrentTorrent.cs`、`QBittorrentState.cs`、`QBittorrentLabel.cs`、`QBittorrentPriority.cs`、`QBittorrentContentLayout.cs` | **字节完全相同。** |
-| `TorrentClientBase.cs` | 全文 `RemoteEpisode`→`RemoteMovie`；获取 `.torrent` 时，Radarr 还会把 HTTP **410 Gone** 和 404 一样处理（`:175`），Sonarr 只处理 404。两者都是 274 行。 |
-| `QBittorrentFixture.cs` | 测试内容相同，但顺序不同：`missingFiles_item_should_have_required_properties` 在 Sonarr 的 `:296-315` 和 Radarr 的 `:402-420`。**Radarr 的副本没有 `[Test]` 特性**（`:401` 为空行），所以在 Radarr 中它永远不会运行。Sonarr `:318-421` = Radarr `:297-400`；从 Sonarr `:423` 开始，Radarr 行号 = Sonarr 行号 − 1。Sonarr 共 1000 行，Radarr 共 998 行。 |
-| `DiskScanService.cs` | `ExcludedExtrasSubFolderRegex`：Radarr 使用 `sample[s]?`，Sonarr 使用 `samples`（两者都在 `:72`）。其他三个正则表达式相同。 |
-| 导入服务 | `Series`/`Episode` 对应 `Movie`；Sonarr 的 `AggregateEpisodes` 标题优先级判断没有 Radarr 对应项（§7.1）。两者都会先拒绝导入路径本身就是媒体库文件夹的情况（Sonarr `:175-182`，Radarr `:183-190`），然后再解析文件夹名（Sonarr `:184`，Radarr `:195`）；Radarr 还会在该处通过 `DownloadId` 查询抓取历史（`:193-194`）。 |
-| `ImportApprovedEpisodes.cs` / `ImportApprovedMovie.cs` | `copyOnly` 开关相同，Sonarr `:139-152` / Radarr `:116-129`。 |
-| `DiskTransferService.cs`、`DownloadClientBase.cs`、`DownloadEventHub.cs`、`Json.cs`、`HttpClient.cs`、`HttpRequestBuilder.cs` | 共享文件，字节完全相同。 |">
+| `TorrentClientBase.cs` | 全文 `RemoteEpisode`→`RemoteMovie`；获取 `.torrent` 时，Radarr 还会把 HTTP **410 Gone** 当作 404 处理（`:175`），Sonarr 只处理 404。两者都是 274 行。 |
+| `QBittorrentFixture.cs` | 测试相同，但顺序不同：`missingFiles_item_should_have_required_properties` 在 Sonarr 的 `:296-315` 和 Radarr 的 `:402-420`，而且 **Radarr 的那份没有 `[Test]` 特性**（`:401` 是空的），所以在 Radarr 中不会运行。Sonarr `:318-421` = Radarr `:297-400`；从 Sonarr `:423` 开始，Radarr 行号 = Sonarr 行号 − 1。Sonarr 共 1000 行，Radarr 共 998 行。 |
+| `DiskScanService.cs` | `ExcludedExtrasSubFolderRegex`：Radarr 是 `sample[s]?`，Sonarr 是 `samples`（两者都在 `:72`）。其余三个正则完全相同。 |
+| 导入服务 | `Series`/`Episode` 对应 `Movie`；Sonarr 的 `AggregateEpisodes` 标题优先级判断没有 Radarr 对应项（§7.1）。两者都会先拒绝导入路径本身就是媒体库文件夹的情况（Sonarr `:175-182`，Radarr `:183-190`），然后再解析文件夹名（Sonarr `:184`，Radarr `:195`）；Radarr 还会在这里通过 `DownloadId` 查找抓取历史（`:193-194`）。 |
+| `ImportApprovedEpisodes.cs` / `ImportApprovedMovie.cs` | `copyOnly` 分支完全相同，Sonarr `:139-152` / Radarr `:116-129`。 |
+| `DiskTransferService.cs`、`DownloadClientBase.cs`、`DownloadEventHub.cs`、`Json.cs`、`HttpClient.cs`、`HttpRequestBuilder.cs` | 共享代码，字节完全相同。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -2210,11 +2236,11 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@&quot;^\
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentSettings.cs</code></td>
-<td>同样的重命名；默认分类从 <code translate="no" v-pre>&quot;tv-sonarr&quot;</code> 改为 <code translate="no" v-pre>&quot;radarr&quot;</code>（<code translate="no" v-pre>:36</code>）；帮助文本标记从 <code translate="no" v-pre>…EpisodeHelpText</code> 改为 <code translate="no" v-pre>…MovieHelpText</code>。行号一致。</td>
+<td>同样的重命名；默认分类 <code translate="no" v-pre>&quot;tv-sonarr&quot;</code> → <code translate="no" v-pre>&quot;radarr&quot;</code>（<code translate="no" v-pre>:36</code>）；帮助文本标记 <code translate="no" v-pre>…EpisodeHelpText</code> → <code translate="no" v-pre>…MovieHelpText</code>。行号一致。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentProxyV2.cs</code></td>
-<td>分类重命名；<code translate="no" v-pre>new[] { HttpStatusCode.Forbidden }</code> → <code translate="no" v-pre>[HttpStatusCode.Forbidden]</code>（集合表达式，Sonarr <code translate="no" v-pre>:401</code> / Radarr <code translate="no" v-pre>:400</code>）；Sonarr 在第 13 行多一个空行 → <strong>对于 N ≥ 14，Sonarr 第 N 行 = Radarr 第 N−1 行</strong>。</td>
+<td>分类重命名；<code translate="no" v-pre>new[] { HttpStatusCode.Forbidden }</code> → <code translate="no" v-pre>[HttpStatusCode.Forbidden]</code>（集合表达式，Sonarr <code translate="no" v-pre>:401</code> / Radarr <code translate="no" v-pre>:400</code>）；Sonarr 在第 13 行多一个空行 → <strong>当 N ≥ 14 时，Sonarr 第 N 行 = Radarr 第 N−1 行</strong>。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentProxyV1.cs</code></td>
@@ -2222,7 +2248,7 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@&quot;^\
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentProxySelector.cs</code></td>
-<td>Sonarr 的构造函数中有一个多余的双空格（<code translate="no" v-pre>:46</code>）；第 3 行多一个空行 → 对于 N ≥ 4，Sonarr 第 N 行 = Radarr 第 N−1 行。</td>
+<td>Sonarr 构造函数中有一处多余的双空格（<code translate="no" v-pre>:46</code>）；第 3 行空行 → 当 N ≥ 4 时，Sonarr 第 N 行 = Radarr 第 N−1 行。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentPreferences.cs</code>、<code translate="no" v-pre>QBittorrentTorrent.cs</code>、<code translate="no" v-pre>QBittorrentState.cs</code>、<code translate="no" v-pre>QBittorrentLabel.cs</code>、<code translate="no" v-pre>QBittorrentPriority.cs</code>、<code translate="no" v-pre>QBittorrentContentLayout.cs</code></td>
@@ -2230,35 +2256,34 @@ private static readonly Regex ExcludedFilesRegex           = new Regex(@&quot;^\
 </tr>
 <tr>
 <td><code translate="no" v-pre>TorrentClientBase.cs</code></td>
-<td>全文 <code translate="no" v-pre>RemoteEpisode</code>→<code translate="no" v-pre>RemoteMovie</code>；获取 <code translate="no" v-pre>.torrent</code> 时，Radarr 还会把 HTTP <strong>410 Gone</strong> 和 404 一样处理（<code translate="no" v-pre>:175</code>），Sonarr 只处理 404。两者都是 274 行。</td>
+<td>全文 <code translate="no" v-pre>RemoteEpisode</code>→<code translate="no" v-pre>RemoteMovie</code>；获取 <code translate="no" v-pre>.torrent</code> 时，Radarr 还会把 HTTP <strong>410 Gone</strong> 当作 404 处理（<code translate="no" v-pre>:175</code>），Sonarr 只处理 404。两者都是 274 行。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>QBittorrentFixture.cs</code></td>
-<td>测试内容相同，但顺序不同：<code translate="no" v-pre>missingFiles_item_should_have_required_properties</code> 在 Sonarr 的 <code translate="no" v-pre>:296-315</code> 和 Radarr 的 <code translate="no" v-pre>:402-420</code>。<strong>Radarr 的副本没有 <code translate="no" v-pre>[Test]</code> 特性</strong>（<code translate="no" v-pre>:401</code> 为空行），所以在 Radarr 中它永远不会运行。Sonarr <code translate="no" v-pre>:318-421</code> = Radarr <code translate="no" v-pre>:297-400</code>；从 Sonarr <code translate="no" v-pre>:423</code> 开始，Radarr 行号 = Sonarr 行号 − 1。Sonarr 共 1000 行，Radarr 共 998 行。</td>
+<td>测试相同，但顺序不同：<code translate="no" v-pre>missingFiles_item_should_have_required_properties</code> 在 Sonarr 的 <code translate="no" v-pre>:296-315</code> 和 Radarr 的 <code translate="no" v-pre>:402-420</code>，而且 <strong>Radarr 的那份没有 <code translate="no" v-pre>[Test]</code> 特性</strong>（<code translate="no" v-pre>:401</code> 是空的），所以在 Radarr 中不会运行。Sonarr <code translate="no" v-pre>:318-421</code> = Radarr <code translate="no" v-pre>:297-400</code>；从 Sonarr <code translate="no" v-pre>:423</code> 开始，Radarr 行号 = Sonarr 行号 − 1。Sonarr 共 1000 行，Radarr 共 998 行。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>DiskScanService.cs</code></td>
-<td><code translate="no" v-pre>ExcludedExtrasSubFolderRegex</code>：Radarr 使用 <code translate="no" v-pre>sample[s]?</code>，Sonarr 使用 <code translate="no" v-pre>samples</code>（两者都在 <code translate="no" v-pre>:72</code>）。其他三个正则表达式相同。</td>
+<td><code translate="no" v-pre>ExcludedExtrasSubFolderRegex</code>：Radarr 是 <code translate="no" v-pre>sample[s]?</code>，Sonarr 是 <code translate="no" v-pre>samples</code>（两者都在 <code translate="no" v-pre>:72</code>）。其余三个正则完全相同。</td>
 </tr>
 <tr>
 <td>导入服务</td>
-<td><code translate="no" v-pre>Series</code>/<code translate="no" v-pre>Episode</code> 对应 <code translate="no" v-pre>Movie</code>；Sonarr 的 <code translate="no" v-pre>AggregateEpisodes</code> 标题优先级判断没有 Radarr 对应项（§7.1）。两者都会先拒绝导入路径本身就是媒体库文件夹的情况（Sonarr <code translate="no" v-pre>:175-182</code>，Radarr <code translate="no" v-pre>:183-190</code>），然后再解析文件夹名（Sonarr <code translate="no" v-pre>:184</code>，Radarr <code translate="no" v-pre>:195</code>）；Radarr 还会在该处通过 <code translate="no" v-pre>DownloadId</code> 查询抓取历史（<code translate="no" v-pre>:193-194</code>）。</td>
+<td><code translate="no" v-pre>Series</code>/<code translate="no" v-pre>Episode</code> 对应 <code translate="no" v-pre>Movie</code>；Sonarr 的 <code translate="no" v-pre>AggregateEpisodes</code> 标题优先级判断没有 Radarr 对应项（§7.1）。两者都会先拒绝导入路径本身就是媒体库文件夹的情况（Sonarr <code translate="no" v-pre>:175-182</code>，Radarr <code translate="no" v-pre>:183-190</code>），然后再解析文件夹名（Sonarr <code translate="no" v-pre>:184</code>，Radarr <code translate="no" v-pre>:195</code>）；Radarr 还会在这里通过 <code translate="no" v-pre>DownloadId</code> 查找抓取历史（<code translate="no" v-pre>:193-194</code>）。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>ImportApprovedEpisodes.cs</code> / <code translate="no" v-pre>ImportApprovedMovie.cs</code></td>
-<td><code translate="no" v-pre>copyOnly</code> 开关相同，Sonarr <code translate="no" v-pre>:139-152</code> / Radarr <code translate="no" v-pre>:116-129</code>。</td>
+<td><code translate="no" v-pre>copyOnly</code> 分支完全相同，Sonarr <code translate="no" v-pre>:139-152</code> / Radarr <code translate="no" v-pre>:116-129</code>。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>DiskTransferService.cs</code>、<code translate="no" v-pre>DownloadClientBase.cs</code>、<code translate="no" v-pre>DownloadEventHub.cs</code>、<code translate="no" v-pre>Json.cs</code>、<code translate="no" v-pre>HttpClient.cs</code>、<code translate="no" v-pre>HttpRequestBuilder.cs</code></td>
-<td>共享文件，字节完全相同。</td>
+<td>共享代码，字节完全相同。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>除 Series/Movie 的差别外，本文档中的其他所有内容都<strong>字节完全相同</strong>，并且同样适用于两者的相同行号。</p>
+<p>除 Series/Movie 的替换外，本文档中的其他内容字节完全相同，并且在两者的相同行号上都适用。</p>
 <hr>
-<p>（之前的译文被拒绝：长度比为 0.04。请严格保持结构。）</p>
 <h2 id="10-minimal-but-complete-example-payloads">10. 最小但完整的示例负载</h2>
 <h3 id="101-get-apiv2appwebapiversion">10.1 <code translate="no" v-pre>GET /api/v2/app/webapiVersion</code></h3>
 <div id="101-get-apiv2appwebapiversion-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -2498,48 +2523,20 @@ Ok.</code></pre>
 <hr>
 <h2 id="12-implementation-checklist-14-points">12. 实现检查清单（14 点）</h2>
 <ol>
-<li>
-<p><strong>仅支持 API v2。</strong> 对 <code translate="no" v-pre>/api/v2/app/webapiVersion</code> 返回 <code translate="no" v-pre>2.11.2</code>；对 <code translate="no" v-pre>/version/api</code> 返回 <strong>404</strong>，让 v1 探测干净地失败。</p>
-</li>
-<li>
-<p><strong>认证：</strong> 接受 <code translate="no" v-pre>Authorization: Bearer &lt;key&gt;</code> 请求头、预先发送的 <code translate="no" v-pre>Authorization: Basic</code>、<code translate="no" v-pre>SID</code> cookie，或者什么都不带。对 <code translate="no" v-pre>POST /api/v2/auth/login</code> 返回 <strong>200 + <code translate="no" v-pre>Ok.</code> + <code translate="no" v-pre>Set-Cookie: SID=…</code></strong>；凭据错误时返回 <code translate="no" v-pre>Fails.</code>（仍为 200），绝不返回 401。不要要求 <code translate="no" v-pre>Referer</code> 或 <code translate="no" v-pre>Origin</code>。</p>
-</li>
-<li>
-<p><strong>错误用 HTTP 状态码表示，而不是 JSON。</strong> 403 表示&quot;重新登录&quot;，会重试一次；第二次 403 要以连接错误的形式抛出，而不是认证错误。404 在 <code translate="no" v-pre>torrents/properties</code>（未知 hash）和 <code translate="no" v-pre>torrents/setShareLimits</code>（不支持）上有意义；409 在 <code translate="no" v-pre>torrents/topPrio</code>（队列功能关闭）上有意义。其他所有情况都必须返回 200。</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>torrents/add</code> 要同时解析两种表单编码</strong>：urlencoded，以及当任一值超过 1024 字节或上传了 <code translate="no" v-pre>.torrent</code> 文件时使用的 multipart。每个布尔值都要同时接受 <code translate="no" v-pre>True</code>/<code translate="no" v-pre>False</code> 和 <code translate="no" v-pre>true</code>/<code translate="no" v-pre>false</code>。</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>torrents/info</code> 返回数组；<code translate="no" v-pre>torrents/categories</code> 返回对象</strong>，字段名为驼峰式的 <code translate="no" v-pre>savePath</code>。遵守 <code translate="no" v-pre>category</code> 查询参数，客户端不会再次过滤。</p>
-</li>
-<li>
-<p><strong>hash 在所有响应中都用小写，在所有请求中都不区分大小写匹配</strong>，并且始终使用 *arr 从 magnet 或 <code translate="no" v-pre>.torrent</code> 计算出的 infohash。<code translate="no" v-pre>torrents/properties</code> 是唯一可能收到 <code translate="no" v-pre>torrents/info</code> 所用任意大小写形式 hash 的路由。</p>
-</li>
-<li>
-<p><strong>移动配方：</strong> <code translate="no" v-pre>state: &quot;pausedUP&quot;</code>、<code translate="no" v-pre>ratio: 0</code>、<code translate="no" v-pre>ratio_limit: 0</code>、<code translate="no" v-pre>seeding_time_limit: -2</code>、<code translate="no" v-pre>inactive_seeding_time_limit: -2</code>。少了任何一项，导入就会变成<strong>复制</strong>，也就是整个发布内容都会被完整下载。需要说明的是，*arr 的 &quot;Remove Completed&quot; 设置必须保持开启，因为这个 shim 无法替它补偿。</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>content_path</code> 必须是绝对路径，必须存在于 *arr 主机上，并且不能等于 <code translate="no" v-pre>save_path</code>。</strong> 只有在发布内容真正可以导入时才设置它，也就是已被列出，且文件大小已稳定。在此之前，报告 <code translate="no" v-pre>queuedDL</code>，让客户端继续轮询；没有重试次数限制。</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>save_path</code></strong>（来自 <code translate="no" v-pre>app/preferences</code>，加上任何分类的 <code translate="no" v-pre>savePath</code>）必须作为目录存在于 *arr 主机上，否则 <code translate="no" v-pre>RemotePathMappingCheck</code> 会报错。它不需要可写。绝不要输出以 <code translate="no" v-pre>//</code> 开头的 <code translate="no" v-pre>savePath</code>。</p>
-</li>
-<li>
-<p><strong>保持连接测试通过：</strong> <code translate="no" v-pre>dht: true</code>、<code translate="no" v-pre>queueing_enabled: true</code>、<code translate="no" v-pre>max_ratio_enabled: false</code>、<code translate="no" v-pre>max_seeding_time_enabled: false</code>、<code translate="no" v-pre>max_ratio_act: 0</code>（整数）。要么预先创建已配置的分类，要么遵守 <code translate="no" v-pre>createCategory</code>，并在紧接着的下一次 <code translate="no" v-pre>torrents/categories</code> 响应中体现出来。</p>
-</li>
-<li>
-<p><strong><code translate="no" v-pre>torrents/delete</code> 只删除记录，不做其他操作。</strong> 对于 provider 的 torrent，忽略 <code translate="no" v-pre>deleteFiles</code>，正如 <code translate="no" v-pre>internal/sabnzbd</code> 的 <code translate="no" v-pre>deleteFromHistory</code> 忽略 <code translate="no" v-pre>del_files</code> 一样（<code translate="no" v-pre>internal/sabnzbd/api.go:596-609</code>）。对未知 hash 返回 200。接受 <code translate="no" v-pre>setCategory</code> 并记录新的分类。</p>
-</li>
-<li>
-<p><strong>预计 *arr 在 Move 导入后会自行 <code translate="no" v-pre>rm -rf</code> 发布文件夹</strong>（<code translate="no" v-pre>DownloadedEpisodesImportService.cs:209-223</code>）。这会变成一个 <code translate="no" v-pre>__magic__</code> 墓碑，之后它还会调用 <code translate="no" v-pre>torrents/delete</code>。这两者都是正常的，都不会破坏任何东西。</p>
-</li>
-<li>
-<p><strong>只使用 §2 中的状态名，大小写必须完全一致。</strong> 未知的状态名在这里不会抛出异常（不像 SAB），但会记录日志并默认为 Downloading。对于临时等待，绝不要使用 <code translate="no" v-pre>stalledDL</code>、<code translate="no" v-pre>error</code> 或 <code translate="no" v-pre>missingFiles</code>，这三个都会被视为警告（Warnings）。</p>
-</li>
-<li>
-<p><strong>不要把根文件夹设在输出文件夹本身或其上级。</strong> 当 <code translate="no" v-pre>save_path</code> 为 <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> 时，应使用 <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> 和 <code translate="no" v-pre>/mnt/zurg/__magic__/movies</code> 作为根文件夹，并把发布内容保存在 <code translate="no" v-pre>/mnt/zurg/__magic__/__all__/&lt;release&gt;</code> 下。否则 <code translate="no" v-pre>SeriesPathExists</code>/<code translate="no" v-pre>MoviePathExists</code> 会直接拒绝导入（§7.4），而 Radarr 的 <code translate="no" v-pre>DownloadClientRootFolderCheck</code> 每次启动都会报错。</p>
-</li>
+<li><strong>仅支持 API v2。</strong> 对 <code translate="no" v-pre>/api/v2/app/webapiVersion</code> 返回 <code translate="no" v-pre>2.11.2</code>，对 <code translate="no" v-pre>/version/api</code> 返回 <strong>404</strong>，让 v1 探测干净地失败。</li>
+<li><strong>认证：</strong> 接受 <code translate="no" v-pre>Authorization: Bearer &lt;key&gt;</code> 请求头、预先发送的 <code translate="no" v-pre>Authorization: Basic</code>、<code translate="no" v-pre>SID</code> Cookie，或者什么都不带。对 <code translate="no" v-pre>POST /api/v2/auth/login</code> 返回 <strong>200 + <code translate="no" v-pre>Ok.</code> + <code translate="no" v-pre>Set-Cookie: SID=…</code></strong>；凭据错误时返回 <code translate="no" v-pre>Fails.</code>（仍为 200），绝不返回 401。不要求 <code translate="no" v-pre>Referer</code> 或 <code translate="no" v-pre>Origin</code>。</li>
+<li><strong>错误用 HTTP 状态码表示，而不是 JSON。</strong> 403 表示“重新登录”，会自动重试一次；第二次 403 要作为连接错误抛出，而不是认证错误。404 只在 <code translate="no" v-pre>torrents/properties</code>（未知 hash）和 <code translate="no" v-pre>torrents/setShareLimits</code>（不支持）上有意义；409 只在 <code translate="no" v-pre>torrents/topPrio</code>（队列功能关闭）上有意义。其他情况一律返回 200。</li>
+<li><strong><code translate="no" v-pre>torrents/add</code> 要同时解析两种表单编码</strong>：urlencoded，以及当任一值超过 1024 字节或上传了 <code translate="no" v-pre>.torrent</code> 文件时使用的 multipart。所有布尔值都要同时接受 <code translate="no" v-pre>True</code>/<code translate="no" v-pre>False</code> 和 <code translate="no" v-pre>true</code>/<code translate="no" v-pre>false</code>。</li>
+<li><strong><code translate="no" v-pre>torrents/info</code> 返回数组；<code translate="no" v-pre>torrents/categories</code> 返回对象</strong>，字段名为驼峰式的 <code translate="no" v-pre>savePath</code>。要遵守 <code translate="no" v-pre>category</code> 查询参数，客户端不会再次过滤。</li>
+<li><strong>Hash 在所有响应中都用小写，在所有请求中都不区分大小写地匹配</strong>，并且始终使用 *arr 从磁力链接或 <code translate="no" v-pre>.torrent</code> 计算出的 infohash。<code translate="no" v-pre>torrents/properties</code> 是唯一可以接收与 <code translate="no" v-pre>torrents/info</code> 所用大小写相同的 hash 的路由。</li>
+<li><strong>Move 的做法：</strong> <code translate="no" v-pre>state: &quot;pausedUP&quot;</code>，<code translate="no" v-pre>ratio: 0</code>，<code translate="no" v-pre>ratio_limit: 0</code>，<code translate="no" v-pre>seeding_time_limit: -2</code>，<code translate="no" v-pre>inactive_seeding_time_limit: -2</code>。少了任何一项，导入就会变成<strong>复制</strong>，也就是把整个资源完整下载一遍。需要说明：*arr 里的 &quot;Remove Completed&quot; 设置必须保持开启，因为垫片无法替它补偿。</li>
+<li><strong><code translate="no" v-pre>content_path</code> 必须是绝对路径，必须在 *arr 主机上存在，并且不能等于 <code translate="no" v-pre>save_path</code>。</strong> 只有在资源真正可以导入时才设置它，也就是已经列出，且文件大小已经稳定。在此之前报告 <code translate="no" v-pre>queuedDL</code>，让客户端继续轮询；这里没有重试次数上限。</li>
+<li><strong><code translate="no" v-pre>save_path</code></strong>（来自 <code translate="no" v-pre>app/preferences</code>，以及任何分类的 <code translate="no" v-pre>savePath</code>）必须在 *arr 主机上作为目录存在，否则 <code translate="no" v-pre>RemotePathMappingCheck</code> 会报错。它不需要可写。绝不要输出以 <code translate="no" v-pre>//</code> 开头的 <code translate="no" v-pre>savePath</code>。</li>
+<li><strong>保持连接测试通过：</strong> <code translate="no" v-pre>dht: true</code>，<code translate="no" v-pre>queueing_enabled: true</code>，<code translate="no" v-pre>max_ratio_enabled: false</code>，<code translate="no" v-pre>max_seeding_time_enabled: false</code>，<code translate="no" v-pre>max_ratio_act: 0</code>（整数），并且要么预先创建已配置的分类，要么处理 <code translate="no" v-pre>createCategory</code>，并在下一次 <code translate="no" v-pre>torrents/categories</code> 响应中体现出来。</li>
+<li><strong><code translate="no" v-pre>torrents/delete</code> 只删除记录，不动其他东西。</strong> 对于 provider 的 torrent，忽略 <code translate="no" v-pre>deleteFiles</code>，与 <code translate="no" v-pre>internal/sabnzbd</code> 的 <code translate="no" v-pre>deleteFromHistory</code> 忽略 <code translate="no" v-pre>del_files</code> 完全一致（<code translate="no" v-pre>internal/sabnzbd/api.go:596-609</code>）。对未知 hash 返回 200。接受 <code translate="no" v-pre>setCategory</code> 并记录新的分类。</li>
+<li><strong>预计 *arr 会在 Move 导入后自行 <code translate="no" v-pre>rm -rf</code> 掉资源文件夹</strong>（<code translate="no" v-pre>DownloadedEpisodesImportService.cs:209-223</code>），这会变成一个 <code translate="no" v-pre>__magic__</code> 墓碑标记；之后它还会调用 <code translate="no" v-pre>torrents/delete</code>。这两种情况都是正常的，都不会破坏任何东西。</li>
+<li><strong>只使用 §2 中的状态名，大小写必须完全一致。</strong> 未知的状态名不会在这里抛出异常（这点与 SAB 不同），但会记录日志并默认为 Downloading。对于临时等待，绝不要使用 <code translate="no" v-pre>stalledDL</code>、<code translate="no" v-pre>error</code> 或 <code translate="no" v-pre>missingFiles</code>，这三个都是 Warning。</li>
+<li><strong>不要把根文件夹设在输出文件夹本身或其上级。</strong> 当 <code translate="no" v-pre>save_path</code> 为 <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> 时，应使用 <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code> 和 <code translate="no" v-pre>/mnt/zurg/__magic__/movies</code> 作为根文件夹，并将资源保存在 <code translate="no" v-pre>/mnt/zurg/__magic__/__all__/&lt;release&gt;</code> 下。否则 <code translate="no" v-pre>SeriesPathExists</code>/<code translate="no" v-pre>MoviePathExists</code> 会直接拒绝导入（§7.4），并且 Radarr 的 <code translate="no" v-pre>DownloadClientRootFolderCheck</code> 每次启动都会报错。</li>
 </ol>
 
                 

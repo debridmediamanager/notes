@@ -228,17 +228,17 @@ providers:
 
 ##### Lebih dari satu news server {#more-than-one-news-server}
 
-Retensi berlaku per provider: artikel yang sudah hilang di satu server sering kali masih ada di server lain. Tanpa akun kedua, satu-satunya cara memulihkan artikel yang mati adalah PAR2, dan itu berarti membaca **seluruh rilis**. Jadi server kedua membuat bedanya antara mengambil satu artikel dan membaca ulang semuanya.
+Retensi berlaku per penyedia: artikel yang sudah habis masa simpannya di satu server sering kali masih ada di server lain. Tanpa akun kedua, satu-satunya cara memulihkan artikel yang mati adalah PAR2, dan itu berarti harus membaca **seluruh release** lagi. Jadi server kedua adalah pembeda antara mengambil satu artikel saja dan membaca ulang semuanya.
 
-Kunci di atas menjelaskan akun pertama. Apa pun di bawah `servers` adalah akun tambahan, yang hanya ditanyakan ketika akun sebelumnya tidak punya artikelnya. Konfigurasi satu server yang sudah ada tetap berjalan tanpa perubahan.
+Kunci di atas menggambarkan akun pertama. Apa pun di bawah `servers` adalah akun tambahan, yang hanya ditanyai jika akun sebelumnya tidak punya artikelnya. Config server tunggal yang sudah ada tetap berjalan tanpa perubahan.
 
-| Opsi | Tipe | Default | Deskripsi |
+| Opsi | Tipe | Bawaan | Deskripsi |
 |--------|------|---------|-------------|
-| `name` | string | nilai `host` | Memberi label pada akun di log. |
-| `host`, `port`, `tls`, `username`, `password`, `connections`, `pipeline_depth`, `warm_connections`, `socket_receive_buffer_kb` | | | Sama seperti di atas. Setiap akun punya jatah koneksinya sendiri. Pipelining dan receive buffer diatur per akun karena toleransi terhadapnya bergantung pada server. |
-| `priority` | int | `0` | Siapa yang ditanya lebih dulu, yang nilainya paling rendah lebih dulu. Akun dengan prioritas yang sama ditanya sesuai urutan penulisannya, kecuali akun yang masih punya koneksi bebas didahulukan daripada akun yang jatahnya sudah habis. Jadi dua akun yang sama akan berbagi beban. |
-| `backup` | bool | `false` | Menandai block account, yang baru ditanyai setelah semua primary menjawab *no such article*. Primary yang **sibuk** belum cukup: zurg menunggunya, daripada menghabiskan byte berbayar (metered) untuk sesuatu yang bisa dilayani akun tak terbatas. |
-| `backbone` | string | `""` | Spool artikel yang dituju akun ini. Dua akun di backbone yang sama menyimpan artikel yang sama, jadi begitu salah satunya menyatakan tidak punya suatu artikel, akun satunya dilewati alih-alih ditanya hal yang sama. |
+| `name` | string | nilai dari `host` | Memberi label pada akun di log. |
+| `host`, `port`, `tls`, `username`, `password`, `connections`, `pipeline_depth`, `warm_connections`, `socket_receive_buffer_kb` | | | Seperti di atas. Setiap akun punya jatah koneksinya sendiri. Pipelining dan receive buffer diatur per akun karena toleransi terhadap keduanya bergantung pada servernya. |
+| `priority` | int | `0` | Siapa yang ditanya lebih dulu, dari yang terendah. Akun dengan prioritas sama ditanya sesuai urutan penulisan, kecuali akun yang masih punya koneksi kosong lebih diutamakan daripada akun yang jatahnya sudah habis, sehingga dua akun yang setara berbagi beban. |
+| `backup` | bool | `false` | Menandai akun cadangan, yang hanya dipanggil setelah semua primary menjawab *no such article*. Primary yang **sibuk** tidak cukup: zurg menunggunya, daripada menghabiskan byte berbayar untuk sesuatu yang bisa dilayani akun tak terbatas. |
+| `backbone` | string | `""` | Spool artikel tempat akun ini mengarah. Dua akun di backbone yang sama menyimpan artikel yang sama, jadi setelah salah satu bilang tidak punya artikel, yang lain dilewati daripada ditanya hal yang sama. |
 
 ```yaml
 providers:
@@ -265,42 +265,40 @@ providers:
           backbone: omicron
 ```
 
-Sensus yang memutuskan apakah sebuah rilis perlu diperbaiki akan menanyai setiap akun sebelum menyatakan artikel hilang. Dengan begitu, rilis yang punya lubang di satu provider tidak memicu pembangunan ulang PAR2 kalau provider lain masih bisa menyajikannya.
+Sensus yang menentukan apakah sebuah release perlu diperbaiki akan menanyai setiap akun sebelum menyatakan artikel hilang, sehingga release yang berlubang di satu provider tidak memicu rebuild PAR2 jika provider lain masih bisa menyajikannya.
 
-Kunci tingkat atas mengatur apa yang ditinggalkan perbaikan:
+Kunci level atas mengatur apa yang ditinggalkan oleh perbaikan:
 
-| Opsi | Tipe | Default | Deskripsi |
+| Opsi | Tipe | Bawaan | Deskripsi |
 |--------|------|---------|-------------|
-| `par2_patch_cache_mb` | int | `512` | Seberapa besar bagian `data/par2/` yang boleh dipakai oleh byte hasil rekonstruksi perbaikan PAR2. Byte ini satu-satunya hal yang tidak bisa diminta ulang dari server berita, karena artikel pembawanya sudah hilang. Jadi dengan menyimpannya, restart tidak memaksa pembacaan ulang seluruh rilis hanya untuk memulihkan beberapa megabyte yang sama. Hanya rentang artikel yang mati yang disimpan, yang besarnya satu digit megabyte per rilis rusak. Seluruh rilis dibuang, yang paling lama tidak dipakai dulu, saat anggaran terlampaui. Nilai negatif mematikan persistensi dan menjaga perbaikan tetap di memori selama proses berjalan. |
+| `par2_patch_cache_mb` | int | `512` | Seberapa besar bagian dari `data/par2/` yang boleh ditempati byte hasil rebuild PAR2. Byte ini satu-satunya yang tidak bisa diminta lagi dari news server, karena artikel pembawanya sudah hilang. Jadi dengan menyimpannya, restart tidak memaksa membaca ulang seluruh release hanya untuk memulihkan beberapa megabyte tadi. Hanya span artikel yang mati yang disimpan, yaitu satu digit megabyte per release yang rusak. Release utuh dibuang, yang paling lama tidak dipakai lebih dulu, saat anggaran terlampaui. Nilai negatif mematikan persistensi dan menyimpan perbaikan di memori selama proses hidup. |
 
-Dua kunci berikut mengatur berapa memori yang dipakai NZB yang sudah di-parse:
+Dan dua kunci berikut mengatur berapa memori yang dipakai sebuah NZB yang sudah di-parse:
 
-| Opsi | Tipe | Default | Deskripsi |
+| Opsi | Tipe | Bawaan | Deskripsi |
 |--------|------|---------|-------------|
-| `nzb_segments` | string | `mmap` di Linux/macOS/BSD, `resident` di Windows | Cara daftar artikel dari NZB yang sudah di-parse disimpan. **Perlu restart.** `mmap` menulis daftar ke `data/nzb-index/<id>.bin` dan memetakan file itu saat dibutuhkan, sehingga byte-nya ada di page cache, bukan di heap zurg. `reparse` melepaskannya setelah rilis stabil dan membaca ulang NZB dari disk saat pembacaan atau perbaikan membutuhkannya, tanpa memakan ruang disk sama sekali. `resident` menyimpan semuanya di memori selama proses berjalan: **perilaku sebelumnya**, dan yang dipakai setiap build sebelumnya. Nilai yang tidak dikenali memakai default dan disebut dalam peringatan saat startup. Mode yang benar-benar aktif selalu dicatat saat startup. |
-| `nzb_segments_idle_secs` | int | `120` | Berapa lama daftar artikel sebuah rilis disimpan setelah pembacaan terakhir, pada mode lazy. **Perlu restart.** Sapuan berjalan setiap 30 detik, jadi 10 adalah jendela terpendek yang bisa dipenuhi dan batas minimum di Dashboard. Diabaikan saat `resident`, karena mode itu tidak pernah melepaskan apa pun. `0` memakai default. |
+| `nzb_segments` | string | `mmap` di Linux/macOS/BSD, `resident` di Windows | Cara daftar artikel dari NZB yang sudah di-parse disimpan. **Perlu restart.** `mmap` menulis daftar ke `data/nzb-index/<id>.bin` dan memetakan file itu saat dibutuhkan, sehingga byte-nya hidup di page cache, bukan di heap zurg. `reparse` melepaskannya setelah release stabil dan membaca ulang NZB dari disk saat read atau repair membutuhkannya, tanpa memakai disk sama sekali. `resident` menyimpan semua daftar di memori selama proses hidup — **perilaku sebelumnya**, dan yang dipakai setiap build sebelumnya. Nilai yang tidak dikenali memakai bawaan dan akan disebutkan dalam peringatan saat startup; mode yang benar-benar aktif selalu dicatat saat startup. |
+| `nzb_segments_idle_secs` | int | `120` | Berapa lama daftar artikel sebuah release disimpan setelah pembacaan terakhir, di bawah mode lazy. **Perlu restart.** Sweep berjalan setiap 30 detik, jadi 10 adalah jendela terpendek yang bisa dipenuhinya dan batas bawah di Dashboard. Diabaikan di `resident`, yang tidak pernah melepaskan apa pun. `0` memakai bawaan. |
 
-Pertukarannya perlu dijelaskan terang-terangan, karena ini bukan pertukaran memori-untuk-kecepatan yang biasa. Sebuah listing (refresh library, pengecekan fingerprint, atau *arr yang menanyakan apakah sebuah job sudah selesai) tidak pernah menyentuh artikel di mode apa pun. Nama file, ukuran, dan jumlah artikelnya dijawab langsung dari entri itu sendiri. Yang harus dibayar mode lazy adalah pembacaan *pertama* dari rilis yang tidak disentuh selama `nzb_segments_idle_secs`. Yang mereka hemat adalah heap yang ditempati daftar artikel di sisa waktu.
+Pertukarannya layak dijelaskan dengan jelas, karena ini bukan pertukaran memori-untuk-kecepatan yang biasa. Listing — refresh library, pengecekan fingerprint, atau *arr yang menanyakan apakah sebuah job sudah selesai — tidak pernah menyentuh artikel di mode apa pun: nama file, ukuran, dan jumlah artikelnya dijawab langsung dari entri itu sendiri. Yang harus dibayar mode lazy adalah pembacaan *pertama* dari release yang tidak disentuh selama `nzb_segments_idle_secs`, dan yang dihemat adalah heap yang ditempati daftar artikel di sisa waktu. Diukur pada release 60 file, 30.000 segmen (Apple M3 Pro):
 
-Diukur pada rilis 60 file, 30.000 segmen (Apple M3 Pro):
-
-| | heap per rilis, sudah stabil | pembacaan pertama rilis yang menganggur | per artikel di jalur pembacaan |
+| | heap per release, sudah stabil | pembacaan pertama release yang idle | per artikel di jalur baca |
 |---|---|---|---|
-| `resident` | 1.74 MB (58 B/segment) | — | 6 ns |
-| `reparse` | 21.3 kB (0.71 B/segment) | 39 ms | 52 ns |
-| `mmap` | 16.6 kB (0.55 B/segment) | 0.27 ms | 63 ns |
+| `resident` | 1.74 MB (58 B/segmen) | — | 6 ns |
+| `reparse` | 21.3 kB (0.71 B/segmen) | 39 ms | 52 ns |
+| `mmap` | 16.6 kB (0.55 B/segmen) | 0.27 ms | 63 ns |
 
-Dua pertiga waktu muat ulang `mmap` adalah checksum atas indeks yang baru saja dipetakan. Pemetaannya sendiri hanya 0.08 ms. Checksum itu sepadan: tanpa checksum, satu byte rusak di dalam arena akan disajikan sebagai message id yang tidak pernah diposting. Server berita menjawabnya sebagai artikel mati, dan setiap lapisan di atasnya membacanya sebagai kerusakan pada rilis.
+Dua pertiga waktu reload `mmap` adalah checksum atas indeks yang baru dipetakan — peta itu sendiri hanya 0.08 ms — dan itu sepadan: tanpa checksum, satu byte rusak di dalam arena akan disajikan sebagai message id yang tidak pernah diposting siapa pun, yang oleh news server dianggap artikel mati, dan setiap lapisan di atasnya membacanya sebagai kerusakan pada release.
 
-Dan pada library sungguhan (2,636 NZB, 27.6 juta segmen, binary yang sama dijalankan tiga kali atas korpus yang sama, dalam keadaan menganggur setelah scan):
+Dan pada library sungguhan — 2,636 NZB, 27.6 juta segmen, binary yang sama dijalankan tiga kali pada korpus yang sama, idle setelah scan:
 
-| | resident set | heap hidup | CPU saat menganggur | cold open, p50 | indeks di disk |
+| | resident set | heap aktif | CPU saat idle | cold open, p50 | indeks di disk |
 |---|---|---|---|---|---|
 | `resident` | 2,921 MB | 2,677 MB | 23 % | 806 ms | — |
 | `reparse` | 1,188 MB | 987 MB | 31 % | 1,018 ms | — |
 | `mmap` | **1,135 MB** | **921 MB** | 23 % | **694 ms** | 1,456 MB |
 
-Open dalam kondisi hangat, throughput streaming, dan waktu startup tidak terlihat bedanya. `mmap` menjadi default di mana pun ada pemetaan sungguhan karena unggul di semua aspek kecuali disk. Itu termasuk cold open, karena memetakan arena yang sudah ditulis hanyalah satu syscall, sedangkan mem-parse NZB lagi berarti megabyte XML. Biayanya sekitar 55 byte disk per artikel dan satu penulisan tambahan per rilis saat scan. Indeks ditulis ulang setiap kali NZB berubah dan dihapus saat NZB dihapus. Pilih `reparse` di host yang `data/`-nya tidak boleh membesar. Di Windows tidak ada pemetaan. Indeks akan dibaca ke heap, yang berarti memori resident *ditambah* muat ulang. Jadi default di sana tetap `resident`, dan `reparse` adalah mode lazy yang layak dipilih.
+Warm open, throughput streaming, dan waktu startup tidak bisa dibedakan. `mmap` adalah bawaan di mana pun ada pemetaan sungguhan karena unggul di setiap aspek kecuali disk — termasuk cold open, sebab memetakan arena yang sudah ditulis hanya satu syscall, sementara mem-parse NZB lagi berarti megabyte XML. Biayanya sekitar 55 byte disk per artikel dan satu penulisan ekstra per release saat scan; indeks ditulis ulang setiap kali NZB berubah dan dihapus saat NZB-nya dihapus. Pilih `reparse` di host yang `data/`-nya tidak boleh membesar. Di Windows tidak ada pemetaan — indeks akan dibaca ke heap, yang berarti memori resident *ditambah* reload — jadi bawaannya tetap `resident` dan `reparse` adalah mode lazy yang layak dipilih.
 
 ## 2. Integrasi Media Server {#2-media-server-integration}
 
@@ -334,7 +332,7 @@ URL delivery diperbarui saat cache-nya kedaluwarsa atau saat pembacaan membuatny
 |--------|------|---------|-------------|
 | `plex_server_url` | string | `""` | URL server Plex Anda. Wajib untuk pencocokan Plex dan fitur watchlist. Contoh: `http://localhost:32400` |
 | `plex_token` | string | `""` | Token autentikasi Plex Anda. Wajib diisi bersama `plex_server_url`. |
-| `plex_scan_check_url` | string | nilai dari `plex_server_url` | Server Plex tempat zurg bertanya apakah pemindaian library sedang berjalan sebelum me-restart mount. Zurg akan menunggu selama pemindaian masih berjalan. Mount yang hilang di tengah pemindaian membuat Plex membuang semua yang tidak bisa dilihatnya. Atur ini pada instance yang tidak menjalankan integrasi Plex sendiri. Biasanya satu instance per provider. Mengatur `plex_server_url` di sana juga akan memulai pencocokan Plex. |
+| `plex_scan_check_url` | string | nilai dari `plex_server_url` | Server Plex tempat zurg bertanya apakah pemindaian library sedang berjalan sebelum me-restart mount. zurg akan menunggu selama pemindaian masih berjalan. Mount yang hilang di tengah pemindaian membuat Plex membuang semua yang tidak bisa dilihatnya. Atur ini pada instance yang tidak menjalankan integrasi Plex sendiri. Biasanya satu instance per provider. Mengatur `plex_server_url` di sana juga akan memulai pencocokan Plex. |
 | `plex_scan_check_token` | string | nilai dari `plex_token` | Token untuk `plex_scan_check_url`. |
 | `plex_match_every_mins` | int | `1440` | Seberapa sering (dalam menit) zurg memindai library Plex Anda untuk mencocokkan torrent dengan item Plex. Ini mengaktifkan fitur seperti menampilkan torrent mana yang sesuai dengan media Plex mana. Minimal 1; `0` memakai nilai default. Membutuhkan `mount_path` diatur. |
 | `plex_watchlist_enabled` | bool | `false` | Nama lama dari `watchlist.enabled` (lihat [Watchlist](#watchlist)); tetap didukung. |
@@ -573,19 +571,17 @@ Risiko ini berlaku untuk redirect mount dengan `disable_stream_proxy: true` maup
 
 #### Apa yang dijangkau dan tidak dijangkau oleh `disable_stream_proxy` {#what-disable_stream_proxy-does-and-does-not-reach}
 
-Ini mengatur mount. Ini tidak berlaku untuk endpoint `/strm/`, di backend mana pun:
+Ini mengatur mount. Ini tidak menjangkau endpoint `/strm/`, di backend mana pun:
 
-| Pembacaan datang lewat | Real-Debrid / TorBox / AllDebrid | Usenet |
+| Pembacaan datang via | Real-Debrid / TorBox / AllDebrid | Usenet |
 |---|---|---|
 | Mount, proxy aktif (default) | di-proxy lewat zurg | di-proxy |
 | Mount, proxy nonaktif | `302` ke URL akun | di-proxy — tidak ada URL untuk di-redirect |
-| File `.strm`, pengaturan yang mana pun | `307` ke URL akun | di-proxy |
+| File `.strm`, pengaturan apa pun | `307` ke URL akun | di-proxy |
 
-File `.strm` dibuka oleh player yang tidak punya sesi dengan zurg, jadi endpoint hanya bisa memberikan URL yang bisa diambil sendiri oleh player. Menyalakan proxy tidak membuat lalu lintas itu lewat zurg lagi.
+A `.strm` file dibuka oleh player yang tidak punya sesi dengan zurg, jadi endpoint hanya bisa memberikan URL yang bisa diambil sendiri oleh player. Mengaktifkan proxy tidak mengarahkan lalu lintas itu kembali melewati zurg. Konsekuensinya perlu diketahui: pembacaan yang datang dari file `.strm` tidak mendapat pencatatan bandwidth, tidak ada failover ke akun lain di tengah streaming, dan tidak ada deteksi tautan rusak, padahal semua itu didapat oleh pembacaan mount. Karena itu, library yang sebagian besar disajikan lewat `.strm` hampir tidak terpengaruh oleh `disable_stream_proxy`, baik diaktifkan maupun tidak.
 
-Yang perlu kamu tahu: pembacaan dari file `.strm` tidak mendapat penghitungan bandwidth, tidak ada failover di tengah stream ke akun lain, dan tidak ada deteksi link rusak, padahal semua itu didapat oleh pembacaan mount. Jadi library yang disajikan terutama lewat `.strm` hampir tidak merasakan efek `disable_stream_proxy`, baik nyala maupun mati.
-
-`serve_strm_files` dan `disable_stream_proxy` itu terpisah, meskipun versi lama halaman ini bilang sebaliknya. File `.strm` disajikan sebagai teks sebelum keputusan streaming diambil, jadi keduanya bisa diaktifkan bersamaan. Tapi dengan `serve_strm_files` aktif, setiap pemutaran akan datang ke endpoint `/strm/`, yaitu baris di atas tempat `disable_stream_proxy` tidak berpengaruh apa-apa.
+`serve_strm_files` dan `disable_stream_proxy` itu independen, meskipun versi lama halaman ini bilang sebaliknya. `.strm` disajikan sebagai teks sebelum keputusan streaming apa pun diambil, jadi keduanya bisa diaktifkan bersamaan. Tapi dengan `serve_strm_files` aktif, setiap pemutaran akan masuk ke endpoint `/strm/`, dan itulah baris di atas di mana `disable_stream_proxy` tidak mengubah apa-apa.
 
 ### Penyaringan & Deteksi File {#file-filtering--detection}
 
@@ -804,21 +800,23 @@ ffprobe_binary: "ffprobe"
 
 ## 4. Kesehatan & Perbaikan (Otomatisasi) {#4-health--repairs-automation}
 
+Bagian "set it and forget it". Mengatur cara zurg menjaga perpustakaan Anda tetap sehat dengan mendeteksi dan memperbaiki torrent yang rusak secara otomatis.
+
 | Opsi | Tipe | Default | Deskripsi |
-|--------|------|---------|-------------|
-| `enable_repair` | bool | `true` | Mengaktifkan perbaikan torrent otomatis. Jika tidak diatur, berarti aktif. Saat torrent menjadi tidak tersedia (misalnya dihapus dari cache RD), zurg akan mencoba mencari dan menambahkan pengganti. Di AllDebrid, zurg juga memulai ulang magnet yang gagal karena alasan yang bisa diperbaiki dengan percobaan kedua, seperti `no peers` atau `tracker error`, alih-alih membiarkannya gagal. **Penting:** Hanya satu instance zurg yang boleh mengaktifkan repair agar tidak terjadi konflik. Jika opsi ini dan `delete_error_torrents` sama-sama nonaktif, zurg membiarkan torrent yang gagal di akun persis seperti apa adanya dan hanya mencatatnya di log. |
-| `repair_every_mins` | int | `60` | Seberapa sering (dalam menit) zurg memindai torrent yang rusak dan perlu diperbaiki. Nilai yang lebih kecil membuat masalah terdeteksi lebih cepat, tapi penggunaan API jadi lebih banyak. |
-| `repair_timeout_mins` | int | `30` | Waktu maksimum (dalam menit) zurg menunggu operasi perbaikan selesai. Jika perbaikan lebih lama dari ini, torrent ditandai rusak dan dilewati sampai siklus perbaikan berikutnya. |
-| `stalled_download_mins` | int | `10` | Jumlah menit minimum sebelum torrent yang sedang diunduh dianggap macet. Ambang batas sebenarnya adalah `max(GB_downloaded, stalled_download_mins)`, jadi unduhan besar otomatis mendapat waktu lebih lama. Tambah nilai ini untuk torrent yang lambat atau sedikit seeder (misalnya tracker publik) yang butuh waktu lebih lama untuk selesai. |
-| `restrict_repair_to_cached` | bool | `false` | Jika true, zurg hanya memakai torrent yang sudah ada di cache Real-Debrid untuk perbaikan. Artinya perbaikan lebih cepat (tidak perlu menunggu unduhan), tapi bisa gagal jika tidak ada alternatif yang sudah di-cache. Jika false, zurg bisa menambahkan torrent yang belum di-cache dan butuh waktu untuk diunduh. |
-| `only_full_torrent_repair` | bool | `false` | Jika true, perbaikan memasukkan ulang seluruh torrent dengan pilihan file aslinya, atau menyerah. Jika langkah pertama ini gagal, torrent langsung ditandai rusak dan melewati strategi arsip serta per-file yang seharusnya dijalankan setelahnya. |
-| `check_for_changes_every_secs` | int | `15` | Seberapa sering (dalam detik) zurg mengecek Real-Debrid untuk mendeteksi perubahan library (torrent baru, torrent yang dihapus, perubahan status). Nilai yang lebih kecil berarti media server kamu diperbarui lebih cepat, tapi panggilan API lebih banyak. |
-| `library_resync_every_mins` | int | `10` | Seberapa sering pengecekan perubahan dibangun ulang dari daftar lengkap, bukan dari probe ringan. Ini adalah jaring pengaman yang menangkap drift yang mungkin terlewat oleh probe. Ini bukan seberapa sering zurg melakukan polling. Real-Debrid mengambil jalurnya sendiri dan mengabaikan opsi ini. |
-| `library_detail` | string | `resident` | `resident` menyimpan detail file di memori. `lazy` melepas detail yang idle. `auto` hanya melepas detail yang idle saat tekanan memori berlangsung terus-menerus. Semua provider memakai kebijakan ini untuk seluruh instance. Perlu restart. Lihat [Detail library](#library-detail). |
-| `library_detail_idle_secs` | int | `300` | Waktu minimum tanpa pembacaan detail sebelum `lazy` atau `auto` boleh melepas sebuah tabel. Penyapuan berjalan setiap 30 detik. Diabaikan oleh `resident`; nilai nol atau tidak valid memakai 300. Perlu restart. |
-| `downloads_every_mins` | int | `720` | Seberapa sering (dalam menit) zurg mengambil ulang unduhan RD kamu (tautan unrestricted, tautan file locker) dan me-mount-nya. Ini adalah unduhan non-torrent dari RD. |
-| `delete_error_torrents` | bool | `false` | Jika true, zurg otomatis menghapus torrent dari RD yang berada dalam status error (misalnya torrent mati yang tidak bisa diunduh). Ini menjaga library RD kamu tetap bersih, tapi torrent dihapus permanen. Di AllDebrid, magnet yang gagal dan bisa diperbaiki dengan percobaan kedua akan dimulai ulang alih-alih dihapus, bahkan saat repair nonaktif, dan baru dihapus jika memulai ulang tidak membantu. |
-| `on_library_update` | string | `""` | Perintah shell yang dijalankan setiap kali zurg mendeteksi perubahan library. Setiap path direktori yang berubah diteruskan sebagai argumen. Biasanya dipakai untuk memicu pemindaian library Plex/Jellyfin pada folder tertentu agar update lebih cepat. |
+|------|------|---------|-----------|
+| `enable_repair` | bool | `true` | Mengaktifkan perbaikan torrent otomatis. Jika tidak diatur, berarti aktif. Saat torrent menjadi tidak tersedia (misalnya dihapus dari cache RD), zurg akan mencoba mencari dan menambahkan pengganti. Di AllDebrid, zurg juga memulai ulang magnet yang gagal karena alasan yang bisa diperbaiki dengan percobaan kedua, seperti tidak ada peer atau error tracker, alih-alih membiarkannya gagal. **Penting:** Hanya satu instance zurg yang sebaiknya mengaktifkan repair untuk menghindari konflik. Jika opsi ini dan `delete_error_torrents` sama-sama nonaktif, zurg membiarkan torrent yang gagal di akun persis seperti apa adanya dan hanya mencatatnya di log. |
+| `repair_every_mins` | int | `60` | Seberapa sering (dalam menit) zurg memindai torrent yang rusak dan perlu diperbaiki. Nilai yang lebih kecil menangkap masalah lebih cepat tetapi menambah penggunaan API. |
+| `repair_timeout_mins` | int | `30` | Waktu maksimum (dalam menit) untuk menunggu operasi perbaikan selesai. Jika perbaikan memakan waktu lebih lama dari ini, torrent ditandai rusak dan dilewati sampai siklus perbaikan berikutnya. |
+| `stalled_download_mins` | int | `10` | Jumlah menit minimum sebelum torrent yang sedang diunduh dianggap macet. Ambang batas sebenarnya adalah `max(GB_downloaded, stalled_download_mins)` — jadi unduhan besar otomatis mendapat waktu lebih lama. Tingkatkan nilai ini untuk torrent yang lambat atau sedikit seeder (misalnya tracker publik) yang butuh waktu lebih lama untuk selesai. |
+| `restrict_repair_to_cached` | bool | `false` | Jika true, zurg hanya menggunakan torrent yang sudah di-cache di Real-Debrid untuk perbaikan. Ini berarti perbaikan lebih cepat (tanpa menunggu unduhan) tetapi bisa gagal jika tidak ada alternatif yang sudah di-cache. Jika false, zurg bisa menambahkan torrent yang belum di-cache dan perlu waktu untuk diunduh. |
+| `only_full_torrent_repair` | bool | `false` | Jika true, perbaikan memasukkan ulang seluruh torrent dengan pilihan file aslinya atau menyerah. Jika langkah pertama ini gagal, torrent langsung ditandai rusak, dan melewati strategi arsip dan per-file yang seharusnya dijalankan setelahnya. |
+| `check_for_changes_every_secs` | int | `15` | Seberapa sering (dalam detik) zurg memeriksa Real-Debrid untuk mendeteksi perubahan perpustakaan (torrent baru, torrent yang dihapus, perubahan status). Nilai yang lebih kecil berarti pembaruan di media server lebih cepat tetapi panggilan API lebih banyak. |
+| `library_resync_every_mins` | int | `10` | Seberapa sering pemeriksaan perubahan dibangun ulang dari daftar lengkap, bukan dari probe ringan. Ini adalah jaring pengaman yang menangkap perbedaan yang mungkin terlewat oleh probe. Ini bukan seberapa sering zurg melakukan polling. Real-Debrid menggunakan jalurnya sendiri dan mengabaikan opsi ini. |
+| `library_detail` | string | `resident` | `resident` menyimpan detail file di memori. `lazy` melepaskan detail yang tidak aktif. `auto` hanya melepaskan detail yang tidak aktif saat tekanan memori berlangsung terus-menerus. Semua provider memakai kebijakan instance-wide ini. Perlu restart. Lihat [Detail library](#library-detail). |
+| `library_detail_idle_secs` | int | `300` | Waktu minimum tanpa pembacaan detail sebelum `lazy` atau `auto` boleh melepaskan sebuah tabel. Sweep berjalan setiap 30 detik. Diabaikan oleh `resident`; nilai nol atau tidak valid memakai 300. Perlu restart. |
+| `downloads_every_mins` | int | `720` | Seberapa sering (dalam menit) zurg mengambil ulang unduhan RD Anda (tautan unrestricted, tautan file locker) dan memasangnya. Ini adalah unduhan non-torrent dari RD. |
+| `delete_error_torrents` | bool | `false` | Jika true, zurg otomatis menghapus torrent di RD yang berada dalam status error (misalnya torrent mati yang tidak bisa diunduh). Ini menjaga pustaka RD Anda tetap bersih, tetapi berarti torrent tersebut dihapus secara permanen. Di AllDebrid, magnet yang gagal dan bisa diperbaiki dengan percobaan kedua akan dimulai ulang alih-alih dihapus, bahkan saat repair nonaktif, dan hanya dihapus jika memulai ulang tidak membantu. |
+| `on_library_update` | string | `""` | Perintah shell yang dijalankan setiap kali zurg mendeteksi perubahan perpustakaan. Setiap path direktori yang berubah diteruskan sebagai argumen. Biasanya dipakai untuk memicu pemindaian library Plex/Jellyfin pada folder tertentu agar pembaruan lebih cepat. |
 
 ```yaml
 enable_repair: true
@@ -876,13 +874,13 @@ Nama, ukuran, rename, dan visibilitas tetap tersedia untuk listing di semua mode
 
 #### Deteksi tekanan otomatis {#automatic-pressure-detection}
 
-`auto` mengambil sampel setiap 30 detik. Dua pembacaan yang berjarak minimal 30 detik dan berada di atas atau sama dengan **90%** dari anggaran yang terukur akan memulai eviction, dalam batch maksimal **128 tabel idle** per sapuan. Eviction terus berjalan sampai pemakaian mencapai **80%** atau kurang, lalu berhenti sebentar selama minimal satu menit sebelum mempertimbangkan episode baru. Lonjakan singkat tidak memicu eviction. Jendela idle yang sudah dikonfigurasi selalu berlaku.
+`auto` mengambil sampel setiap 30 detik. Dua pembacaan yang berjarak minimal 30 detik dan berada di atas atau sama dengan **90%** dari anggaran yang diukur akan memulai eviction, dalam kelompok maksimal **128 idle tables** per sapuan. Eviction terus berjalan sampai pemakaian mencapai **80%** atau kurang, lalu berhenti sejenak minimal satu menit sebelum mempertimbangkan episode baru. Lonjakan sesaat tidak memicu eviction. Jendela idle yang sudah dikonfigurasi selalu berlaku.
 
-Pembacaan yang paling ketat dari yang tersedia yang menentukan keputusan:
+Pembacaan paling ketat yang tersedia menentukan keputusan:
 
-- **Memori host:** total dikurangi memori yang tersedia, termasuk perkiraan OS atas cache yang bisa direklaim. Filesystem cache yang penuh saja bukan berarti RAM kekurangan.
-- **Container Linux dan batas layanan:** `memory.max` dan `memory.high` cgroup v2, atau `memory.limit_in_bytes` v1, beserta pemakaian masing-masing leluhur yang terlihat. Cache file dingin dikurangi perhitungannya. Batas container dibaca ulang saat runtime; namespace cgroup privat dapat menyembunyikan batas di atas root yang terlihat.
-- **Anggaran runtime yang eksplisit:** `memory_limit_mb` yang positif, dalam MiB, dibandingkan dengan memori yang dikelola Go. `GOMEMLIMIT`, jika diatur, lebih diutamakan; `GOMEMLIMIT=off` menonaktifkan sinyal khusus ini. Tekanan dari host dan container tetap berlaku. Batas Go otomatis yang berasal dari cache Usenet diabaikan karena naik seiring heap aktif dan tidak mengukur RAM yang tersedia.
+- **Memori host:** total dikurangi memori yang tersedia, termasuk perkiraan OS tentang cache yang bisa dibebaskan. Cache filesystem yang penuh saja bukan berarti RAM kekurangan.
+- **Container Linux dan batas layanan:** `memory.max` dan `memory.high` cgroup v2, atau `memory.limit_in_bytes` v1, beserta pemakaian masing-masing leluhur yang terlihat. Cache file dingin dihitung sebagai diskon. Batas container dibaca ulang saat runtime; namespace cgroup privat dapat menyembunyikan batas di atas root yang terlihat.
+- **Anggaran runtime eksplisit:** `memory_limit_mb` yang positif, dalam MiB, dibandingkan dengan memori yang dikelola Go. `GOMEMLIMIT`, jika diatur, lebih diutamakan; `GOMEMLIMIT=off` menonaktifkan sinyal khusus ini. Tekanan dari host dan container tetap berlaku. Batas Go otomatis yang diturunkan dari cache Usenet diabaikan karena naik seiring heap yang aktif dan tidak mengukur RAM yang tersedia.
 
 Tidak perlu anggaran tambahan untuk mengaktifkan `auto`:
 
@@ -893,9 +891,7 @@ library_detail_idle_secs: 300
 # memory_limit_mb: 1024
 ```
 
-Tanpa pengukuran yang bisa dipakai, eviction otomatis akan berhenti sementara.
-
-Ini adalah optimasi memori yang bertahap, **bukan batas memori yang keras**: file yang sedang aktif, perubahan yang belum disimpan, snapshot pemulihan, dan cache lain bisa mendominasi memori, dan lonjakan alokasi mendadak bisa lebih cepat daripada sapuan. `memory_limit_mb` tetap berupa batas collector yang lunak; mengaturnya di bawah data live bisa menyebabkan garbage collection berlebihan.
+Tanpa pengukuran yang bisa dipakai, eviction otomatis berhenti sementara. Ini adalah optimasi memori yang bertahap, **bukan batas memori yang keras**: file yang aktif, perubahan yang belum disimpan, snapshot pemulihan, dan cache lain bisa mendominasi memori, dan lonjakan alokasi mendadak bisa lebih cepat dari sapuan. `memory_limit_mb` tetap menjadi batas collector yang lunak; mengaturnya di bawah data yang aktif dapat menyebabkan garbage collection berlebihan.
 
 #### Integritas data dan biaya {#data-integrity-and-cost}
 
@@ -931,9 +927,13 @@ port: 9999
 
 ### Koneksi hangat {#warm-connections}
 
+Membuka koneksi ke layanan debrid itu mahal, sedangkan memakainya hampir gratis. Diukur dari host live pada 2026-08-29, koneksi baru ke host download Real-Debrid memakan satu TCP round trip, lalu 68–85 ms untuk TLS handshake sebelum satu byte file pun diminta. Transport HTTP zurg tidak membuka apa pun sampai ada read yang membutuhkannya, dan koneksi yang tidak terpakai ditutup lagi setelah 90 detik. Kecuali pada pustaka yang sibuk, read yang datang setelah masa sepi akan menanggung biaya itu di jalur penonton sendiri.
+
+Warm floor memindahkan biaya itu dari jalur tersebut: setiap akun menyimpan jumlah koneksi yang sudah ditentukan, yang sudah di-dial dan di-handshake sebelum diminta, sehingga transport sudah punya satu koneksi siap saat read datang.
+
 | Opsi | Tipe | Default | Deskripsi |
 |--------|------|---------|-------------|
-| `warm_connections` | int | *(tidak diisi)* | Batas minimum untuk setiap akun yang tidak menetapkan nilainya sendiri. Jika tidak diisi, setiap backend memakai default-nya: 1 per host untuk akun debrid, 2 per akun untuk akun news. `-1` mematikan warming di semua tempat. Nilai `warm_connections` milik akun selalu menang, termasuk atas `-1` global. |
+| `warm_connections` | int | *(tidak diatur)* | Batas minimum untuk setiap akun yang tidak menentukan sendiri. Jika tidak diatur, tiap backend memakai default-nya: 1 per host untuk akun debrid, 2 per akun untuk akun berita. `-1` mematikan warming di semua akun. `warm_connections` milik akun selalu didahulukan, termasuk di atas `-1` global. |
 
 ```yaml
 warm_connections: 2        # every account keeps 2, unless it says otherwise
@@ -947,23 +947,23 @@ providers:
     warm_connections: -1   # and this one keeps none
 ```
 
-**Seberapa besar manfaatnya bergantung pada host, dan untuk layanan debrid hasilnya lebih kecil dari yang terdengar.** Koneksi yang tidak mengirim apa pun adalah yang pertama dibersihkan layanan ini, dan mereka melakukannya dengan cepat. Diukur dari host live pada 2026-08-29, dengan membiarkan koneksi diam tetap terbuka sambil menunggu sampai diputus:
+**Seberapa besar manfaatnya bergantung pada host, dan untuk layanan debrid manfaatnya lebih kecil dari kelihatannya.** Koneksi yang tidak mengirim apa-apa adalah yang pertama dipangkas layanan-layanan ini, dan mereka melakukannya dengan cepat. Diukur dari host live pada 2026-08-29, dengan menahan koneksi diam dan menunggu sampai diputus:
 
 | Host | Koneksi diam | Setelah melayani permintaan |
 |---|---|---|
-| host unduh Real-Debrid | ditutup setelah 30s | langsung ditutup |
-| `api.alldebrid.com` | ditutup setelah 15s | masih terbuka di menit ke-4 |
-| `api.torbox.app` | ditutup setelah 15s | masih terbuka di menit ke-4 |
-| `api.real-debrid.com` | ditutup setelah 4s | ditutup setelah 5s |
+| host download Real-Debrid | ditutup setelah 30 detik | ditutup seketika |
+| `api.alldebrid.com` | ditutup setelah 15 detik | masih terbuka pada menit ke-4 |
+| `api.torbox.app` | ditutup setelah 15 detik | masih terbuka pada menit ke-4 |
+| `api.real-debrid.com` | ditutup setelah 4 detik | ditutup setelah 5 detik |
 
-Jadi, warm floor hanya layak dipakai untuk host unduh, dan tidak banyak gunanya di tempat lain. API Real-Debrid sama sekali tidak bisa di-warm. Tidak ada floor yang bisa mengalahkan pemutusan 4 detik tanpa membuat traffic palsu agar koneksi tetap hidup, dan zurg memang tidak akan melakukan itu. Daripada menebak, **floor ini mengukur sendiri**: ia menutup koneksinya sendiri setelah 15 detik dan memeriksa apakah tiap koneksi masih hidup saat itu. Jika sebuah host terus-menerus menutup koneksi sebelum read sempat memakainya, floor berhenti dipakai untuk host itu dan read-nya kembali melakukan dial seperti biasa. Kamu tidak perlu mengatur apa pun untuk ini, dan floor yang tidak terpakai di library yang sepi tidak akan salah dianggap gagal.
+Jadi floor hanya layak dipertahankan untuk host download, dan tidak banyak manfaatnya di tempat lain. API Real-Debrid sama sekali tidak bisa di-warm: tidak ada floor yang bisa mengalahkan pemutusan empat detik tanpa membuat trafik palsu agar koneksi tetap hidup, dan zurg tidak akan melakukan itu. Daripada berasumsi, **floor mengukur sendiri**: ia menutup koneksinya sendiri setelah 15 detik dan memeriksa apakah tiap koneksi masih hidup saat itu. Host yang terus menutup koneksi sebelum sempat dipakai read akan ditinggalkan, dan read-nya kembali di-dial seperti biasa. Tidak ada yang perlu dikonfigurasi untuk ini, dan floor yang tidak terpakai di pustaka yang sepi tidak akan disalahartikan sebagai host seperti itu.
 
-Ada dua hal lagi yang perlu kamu tahu sebelum menaikkan nilainya:
+Ada dua hal lagi yang perlu diketahui sebelum menaikkannya:
 
-- **Floor akun debrid berlaku per host, sedangkan floor akun news berlaku per akun.** Akun debrid terhubung ke banyak host: satu hostname API dan satu host pengiriman untuk tiap link. Host mana saja yang dipakai baru bisa diketahui setelah link dibuat, jadi host yang dijaga tetap hangat adalah host yang benar-benar sudah dipakai akun tersebut. Paling banyak 16 host dijaga sekaligus, dan host yang tidak dipakai selama 10 menit akan dilepas. Akun news hanya punya satu host, yang disebut di config, dan ia menahan sesinya selama paket mengizinkan. Itulah sebabnya floor akun news paling bisa diandalkan manfaatnya. Lihat [Usenet](../guides/usenet.md).
-- **Warm connection adalah koneksi sungguhan, dan mereka ikut dihitung ke batas per host yang diawasi provider**, yaitu 32 di Real-Debrid dan AllDebrid, dan 20 di TorBox. Itu sebabnya floor debrid dibatasi maksimal 4. Dengan ukuran itu, batas tersebut hampir tidak terpakai. Jika floor-nya besar, batas itu akan habis untuk soket yang tidak membawa apa-apa.
+- **Floor akun debrid berlaku per host, floor akun berita berlaku per akun.** Akun debrid dihubungi lewat banyak host: hostname API dan host pengiriman untuk tiap link. Host mana saja yang dipakai tidak bisa diketahui sebelum link dibuat, sehingga host yang tetap di-warm adalah host yang benar-benar pernah dipakai akun tersebut. Paling banyak 16 host yang disimpan sekaligus, dan host yang tidak dipakai selama 10 menit akan dipensiunkan. Akun berita hanya satu host, yang disebutkan di konfigurasi, dan menahan sesinya selama paket mengizinkan. Itulah sebabnya floor-nya yang paling andal memberi hasil. Lihat [Usenet](../guides/usenet.md).
+- **Warm connection adalah koneksi sungguhan, dan dihitung terhadap batas per host yang diawasi provider**: 32 di Real-Debrid dan AllDebrid, 20 di TorBox. Itulah sebabnya floor debrid dibatasi 4. Floor sebesar itu hampir tidak memakan batas, sedangkan floor besar akan menghabiskannya untuk soket yang tidak membawa apa-apa.
 
-Floor ini dinonaktifkan saat `proxy` diatur, karena proxy HTTP atau SOCKS membuat zurg melakukan dial ke proxy, bukan ke host tujuan. Jadi tidak ada yang layak ditahan terbuka di sisi seberangnya.
+Floor dinonaktifkan saat `proxy` diatur, karena proxy HTTP atau SOCKS membuat zurg men-dial proxy, bukan host, dan di sisi seberang tidak ada yang layak ditahan terbuka.
 
 ### Autentikasi & Proxy {#authentication--proxy}
 
@@ -987,7 +987,7 @@ proxy: "http://[username:password@]host:port"
 | `rclone_binary` | string | `"rclone"` | Path ke executable rclone. Hanya perlu diisi jika rclone tidak ada di PATH sistem kamu. |
 | `rclone_extra_args` | list | `[]` | Flag command-line tambahan yang diteruskan ke perintah mount rclone. Gunakan ini untuk menimpa default VFS hasil benchmark milik zurg (lihat tabel di bawah). Setiap entri adalah satu string flag. Pengaturan RC dan flag backend `--union-*`/`--webdav-*` ditolak, karena zurg membuatnya sendiri. Flag yang kamu tulis akan mengalahkan apa yang sudah dibangun zurg, dan `union_writable` jadi tidak lagi menggambarkan mount yang sebenarnya. |
 | `mount_read_only` | bool | `false` | Jika true, mount dijalankan dengan `--read-only` milik rclone, sehingga kernel menolak penulisan sebelum sampai ke zurg. Tidak ada mekanisme lain yang membatasi DELETE pada mount, jadi ini satu-satunya cara untuk menolaknya. Meski begitu, ini tidak mencakup klien yang berbicara langsung ke endpoint WebDAV. Ini juga menghentikan penulisan nyasar agar tidak masuk ke upstream union lokal mount. Timpa per flag dengan `rclone_extra_args: ["--read-only=false"]`. |
-| `rclone_cache_reclaim` | bool | `true` | Menentukan apakah zurg menghapus pohon cache VFS yang tertinggal dari konfigurasi mount sebelumnya. rclone menamai cache-nya sesuai nama remote, dan nama itu di-hash dari upstream union, yang memuat path absolut `data/local`. Jadi memindahkan direktori zurg atau mengubah `union_writable` akan mengganti nama cache dan meninggalkan pohon lama di tempat yang tidak dihitung batas mana pun dan tidak pernah dikunjungi pembersih. Saat mount dimulai, zurg bertanya ke rclone yang sedang berjalan pohon mana yang aktif, lalu menghapus sisanya dan mencatat berapa banyak ruang yang dibebaskan. Zurg tidak melakukan apa-apa kecuali pohon aktif berada di lokasi yang dilaporkan rclone, dan melewati penyapuan sepenuhnya jika `rclone_extra_args` mengatur `--cache-dir`. Atur ke `false` jika kamu ingin menyimpan semua pohon yang tertinggal. Lihat [Disk yang dipakai mount](#disk-the-mount-uses). |
+| `rclone_cache_reclaim` | bool | `true` | Menentukan apakah zurg menghapus pohon cache VFS yang tertinggal dari konfigurasi mount sebelumnya. rclone menamai cache-nya sesuai nama remote, dan nama itu di-hash dari upstream union, yang memuat path absolut `data/local`. Jadi memindahkan direktori zurg atau mengubah `union_writable` akan mengganti nama cache dan meninggalkan pohon lama di tempat yang tidak dihitung batas mana pun dan tidak pernah dikunjungi pembersih. Saat mount dimulai, zurg bertanya ke rclone yang sedang berjalan pohon mana yang aktif, lalu menghapus sisanya dan mencatat berapa banyak ruang yang dibebaskan. zurg tidak melakukan apa-apa kecuali pohon aktif berada di lokasi yang dilaporkan rclone, dan melewati penyapuan sepenuhnya jika `rclone_extra_args` mengatur `--cache-dir`. Atur ke `false` jika kamu ingin menyimpan semua pohon yang tertinggal. Lihat [Disk yang dipakai mount](#disk-the-mount-uses). |
 | `union_writable` | string | `"local"` | Menentukan sisi union mount tertanam mana tempat file baru ditulis. `local`, nilai default, langsung menaruhnya ke upstream lokal (`data/local`) tanpa dilihat zurg. `server` menempatkan upstream WebDAV di urutan pertama, sehingga pembuatan file sampai ke zurg: ditolak di luar `__magic__`, dan ditulis sebagai sidecar berukuran terbatas di dalamnya. Penulisan yang ditolak tidak pernah sampai ke disk. Cache VFS rclone menerimanya lalu mencoba upload ulang dengan backoff, sehingga dibatasi oleh batas cache dan terlihat di `logs/rclone.log`. Dengan urutan `local`, byte tanpa batas akan masuk ke `data/local`. Satu catatan yang teramati di bawah `server`: mengganti nama file sidecar lewat mount bisa menghasilkan error. File terlihat di kedua upstream, jadi rclone menerapkan perpindahan ke masing-masing. Pemindahan release di dalam `__magic__`, yaitu jalur import *arr, tidak terpengaruh. Beralih ke `server` hanya mengubah lokasi pembuatan file *baru* dan tidak ada yang lain. Apa pun yang sudah ditulis urutan `local` ke `data/local` tetap ada sampai kamu menghapusnya. Baris yang dicatat zurg saat startup menyebutkan mode yang aktif (`new files go to zurg over WebDAV (union_writable: server)`), jadi itu yang sebaiknya kamu cek, bukan keberadaan path `data/local`. Path itu tetap bagian dari union di kedua urutan. |
 
 ```yaml

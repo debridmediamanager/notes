@@ -121,19 +121,22 @@ et les dossiers de releases directement à l'intérieur sont la structure propre
 
 ## Pourquoi un déplacement est refusé alors qu'un renommage ne l'est pas {#why-a-move-is-refused-when-a-rename-is-not}
 
+Je n'ai reçu aucun texte à traduire. Pourriez-vous coller le passage en anglais que vous voulez voir traduit en français ?
+
 | Tentative | Statut |
 |---|---|
-| Un dossier de release vers un autre répertoire | `403` |
-| Un fichier vers une autre release | `403` |
-| Un fichier vers un sous-dossier de sa propre release | `400` |
-| Un répertoire de premier niveau renommé ou déplacé | `405` |
-| Tout élément sorti de `__magic__` | `403` |
+| Déplacer un dossier de version dans un autre répertoire | `403` |
+| Déplacer un fichier dans une autre version | `403` |
+| Déplacer un fichier dans un sous-dossier de sa propre version | `400` |
+| Renommer ou déplacer un répertoire de premier niveau | `405` |
+| Tout déplacement sortant de `__magic__` | `403` |
 | Une écriture dans `__magic__/__all__`, ou dans un nom directement à l'intérieur | `403` |
 
-La règle de fond est la même à chaque fois : **un renommage a un endroit où être stocké, un déplacement n'en a pas.**
+La règle de fond est la même à chaque fois : **un renommage a besoin d'un endroit où être enregistré, et un déplacement non.**
 
-Le nom d'une release est une simple chaîne attachée à la release. Écrire un nouveau nom revient donc à assigner un champ que chaque recherche ultérieure relit. Mais un répertoire de premier niveau n'est pas un dossier : c'est un filtre enregistré, et son contenu est recalculé à partir de la configuration `directories:` à chaque rafraîchissement. Déplacer une release « dans » `movies` n'écrirait rien, car rien ne relit une réponse stockée à cette question. Au prochain rafraîchissement, l'appartenance serait recalculée à partir des filtres et annulerait le déplacement. Refuser est donc la réponse honnête. Il en va de même pour un sous-dossier à l'intérieur d'une release, dont la forme vient de la liste de fichiers du compte lui-même.
+Le nom d'une release est une simple chaîne de caractères sur la release, donc en écrire un nouveau revient à assigner un champ que chaque recherche ultérieure relit. Mais un répertoire de premier niveau n'est pas un dossier : c'est un filtre enregistré, et ses membres sont recalculés à partir de la configuration `directories:` à chaque rafraîchissement. Déplacer une release « dans » `movies` n'écrirait rien, car rien ne relit une réponse stockée à cette question ; le rafraîchissement suivant recalculerait l'appartenance à partir des filtres et annulerait le déplacement. Refuser est la réponse honnête. Il en va de même pour un sous-dossier à l'intérieur d'une release, dont la forme vient de la propre liste de fichiers du compte.
 
-`__magic__` existe parce que la disposition stockée est vraiment utile. Il résout le problème de stockage au lieu de faire comme s'il n'existait pas : un déplacement à l'intérieur écrit une ligne dans une petite table indexée par hash de contenu. C'est pour cela qu'il survit à une réparation qui rajoute la release sous un nouvel identifiant. Cette table est volontairement limitée à cet unique espace de noms.
+`__magic__` existe parce que la disposition stockée est vraiment utile, et qu'elle règle le problème de stockage au lieu de faire comme s'il n'existait pas : un déplacement à l'intérieur écrit une ligne dans une petite table indexée par hash de contenu, ce qui explique qu'il survive à une réparation qui rajoute la release sous un nouvel id. Cette table est volontairement limitée à cet unique namespace.
 
-Il y a une seconde raison de ne pas élargir la liste des refus à la légère. [rclone-move-refusal.md](../internals/rclone-move-refusal.md) documente ce qu'un `MOVE` refusé fait à un client qui ne s'y attendait pas. Avec rclone 1.72.0, l'entrée VFS reste pointée sur la destination tentée, et un appelant qui retombe sur copier-puis-supprimer lit EOF et annonce un succès. Il produit alors un fichier de zéro octet qu'il croit avoir écrit. Chacun des refus ci-dessus est un refus que quelque chose doit pouvoir encaisser.
+Il y a une deuxième raison de ne pas élargir la surface de refus à la légère.
+[rclone-move-refusal.md](../internals/rclone-move-refusal.md) décrit ce qui se passe, pour un client qui ne s'y attendait pas, quand un `MOVE` est refusé : avec rclone 1.72.0, l'entrée VFS reste pointée vers la destination qui a été tentée, et un client qui se rabat sur copie puis suppression lit EOF et annonce un succès, ce qui produit un fichier de zéro octet qu'il croit avoir écrit. Chaque refus évoqué plus haut est un refus que quelque chose doit pouvoir encaisser.

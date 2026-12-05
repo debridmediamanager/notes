@@ -115,19 +115,21 @@ jadi penulisan ke salah satu dari itu akan ditolak apa pun nilai key ini. Di dal
 
 ## Mengapa pemindahan ditolak sedangkan ganti nama tidak {#why-a-move-is-refused-when-a-rename-is-not}
 
+Semua ini ditolak:
+
 | Percobaan | Status |
 |---|---|
-| Memindahkan folder rilis ke direktori lain | `403` |
-| Memindahkan file ke rilis lain | `403` |
-| Memindahkan file ke subfolder di dalam rilisnya sendiri | `400` |
-| Men-rename atau memindahkan direktori level atas | `405` |
-| Memindahkan apa pun keluar dari `__magic__` | `403` |
-| Menulis di `__magic__/__all__`, atau di nama yang langsung ada di dalamnya | `403` |
+| Folder rilis ke direktori lain | `403` |
+| File ke rilis lain | `403` |
+| File ke subfolder dari rilisnya sendiri | `400` |
+| Direktori tingkat atas di-rename atau dipindah | `405` |
+| Apa pun dari `__magic__` | `403` |
+| Penulisan di `__magic__/__all__`, atau di nama yang langsung ada di dalamnya | `403` |
 
-Aturan dasarnya selalu sama: **rename punya tempat untuk disimpan, sedangkan move tidak.**
+Aturan di baliknya selalu sama: **rename punya tempat untuk disimpan, sedangkan move tidak.**
 
-Nama rilis adalah satu string di rilis itu, jadi menulis nama baru cukup dengan mengubah field, dan setiap lookup berikutnya akan membacanya kembali. Tapi direktori level atas bukan folder, melainkan saved filter, dan isinya dihitung ulang dari config `directories:` setiap kali refresh. Memindahkan rilis "ke" `movies` tidak akan menulis apa-apa, karena tidak ada yang membaca jawaban tersimpan untuk pertanyaan itu. Refresh berikutnya akan menghitung ulang isinya dari filter dan membatalkan perubahan tadi. Menolak adalah jawaban yang jujur. Hal yang sama berlaku untuk subfolder di dalam rilis, karena bentuknya berasal dari daftar file milik akun itu sendiri.
+Nama rilis adalah satu string pada rilis itu, jadi menulis nama baru berarti penugasan field yang akan dibaca lagi oleh setiap pencarian berikutnya. Tapi direktori tingkat atas bukan folder. Itu adalah filter tersimpan, dan keanggotaannya dihitung ulang dari konfigurasi `directories:` setiap kali refresh. Memindahkan rilis "ke" `movies` tidak akan menulis apa pun, karena tidak ada yang membaca jawaban tersimpan untuk pertanyaan itu. Refresh berikutnya akan menghitung ulang keanggotaan dari filter dan membatalkannya. Menolak adalah jawaban yang jujur. Hal yang sama berlaku untuk subfolder di dalam rilis, yang bentuknya berasal dari daftar file milik akun.
 
-`__magic__` ada karena layout yang tersimpan memang sangat berguna, dan ia menyelesaikan masalah penyimpanan alih-alih berpura-pura masalahnya tidak ada. Move di dalamnya menulis satu baris ke tabel kecil yang dikunci dengan content hash, sehingga tetap bertahan ketika repair menambahkan lagi rilis itu dengan id baru. Tabel itu sengaja dibatasi hanya untuk satu namespace.
+`__magic__` ada karena tata letak yang tersimpan memang berguna, dan ini mengatasi masalah penyimpanan, bukan berpura-pura masalahnya tidak ada: move di dalamnya menulis satu baris ke tabel kecil yang dikunci dengan hash konten. Karena itulah ia tetap bertahan saat perbaikan menambahkan kembali rilis dengan id baru. Tabel itu sengaja dibatasi hanya untuk satu namespace.
 
-Ada alasan kedua untuk tidak memperluas daftar penolakan begitu saja. [rclone-move-refusal.md](../internals/rclone-move-refusal.md) mendokumentasikan apa yang terjadi pada `MOVE` yang ditolak jika client tidak menyangkanya: di rclone 1.72.0, entry VFS dibiarkan menunjuk ke tujuan yang dicoba, dan client yang kembali ke copy lalu delete membaca EOF dan melaporkan sukses, sehingga menghasilkan file berukuran nol yang dia kira sudah ditulis. Setiap penolakan di atas adalah penolakan yang harus bisa ditangani oleh sistem.
+Ada alasan kedua untuk tidak memperluas daftar penolakan secara sembarangan. [rclone-move-refusal.md](../internals/rclone-move-refusal.md) mendokumentasikan apa yang terjadi pada client yang tidak menyangka `MOVE` ditolak: di rclone 1.72.0, entri VFS tetap menunjuk ke tujuan yang dicoba, dan caller yang beralih ke salin-lalu-hapus akan membaca EOF dan melaporkan sukses, sehingga menghasilkan file berukuran nol byte yang dia kira sudah ditulis. Setiap penolakan di atas adalah penolakan yang harus bisa dilewati dengan aman.

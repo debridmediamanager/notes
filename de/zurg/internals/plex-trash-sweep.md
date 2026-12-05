@@ -95,53 +95,53 @@ Die drei Ebenen beantworten also drei verschiedene Fragen, und **keine davon bea
 
 ### 2.2 Live-Messungen (eine Produktionsbibliothek, 2026-08-16) {#22-live-measurements-a-production-library-2026-08-16}
 
-Die Anteile unten beziehen sich auf die kaputten Torrents, die etwa **3% der Bibliothek** ausmachten.
+Die Anteile unten beziehen sich auf die defekten Torrents, die etwa **3 % der Bibliothek** ausmachten.
 
-**Fast alle kaputten (98%) haben einen `Unfixable`-Grund**:
+**Fast alle defekten (98 %) tragen einen `Unfixable`-Grund**:
 
-| Grund | Anteil der kaputten |
+| Grund | Anteil der defekten |
 |---|---|
-| stalled download | 38% |
-| infringing torrent | 37% |
-| repair failed | 15% |
-| duplicate file IDs (pack torrent) | 4% |
-| rar'ed by RD | 1% |
-| repair failed, no seeders | 1% |
-| the lone cached file is broken | unter 1% |
-| invalid file ids | unter 1% |
-| repair failed, download status: error | unter 1% |
-| provider cannot re-add torrents | unter 1% |
+| stalled download | 38 % |
+| infringing torrent | 37 % |
+| repair failed | 15 % |
+| duplicate file IDs (pack torrent) | 4 % |
+| rar'ed by RD | 1 % |
+| repair failed, no seeders | 1 % |
+| the lone cached file is broken | unter 1 % |
+| invalid file ids | unter 1 % |
+| repair failed, download status: error | unter 1 % |
+| provider cannot re-add torrents | unter 1 % |
 
-**Die restlichen (2%) sind kaputt, ohne dass ein Grund angegeben ist** – sie lassen sich aber noch reparieren.
+**Der Rest (2 %) ist defekt ohne Grund, aber trotzdem reparierbar.**
 
-**Aber `Unfixable` heißt nicht gleich tot.** zurg sortiert diese Gründe schon in dauerhaft und wiederherstellbar ein (`internal/torrent/unrepairable_reasons.go:44-70`).
-`permanentReasons` enthält acht Urteile, die kein erneuter Versuch ändern kann: infringing, unsupported, unavailable, invalid, too big, not allowed, no repairable files, invalid file ids – dazu jeder Grund mit dem Präfix `repair failed, download status:`.
-Alles andere, auch die beiden größten Gruppen oben, ist ausdrücklich nur vorübergehend: `stalled download`, `repair failed`, `duplicate file IDs`, `rar'ed by RD`, `not cached`, `the lone cached file is broken`, `full torrent repair failed`.
+**Aber `Unfixable` heißt nicht dasselbe wie tot.** zurg sortiert diese Gründe bereits in dauerhaft und behebbar ein (`internal/torrent/unrepairable_reasons.go:44-70`). `permanentReasons` enthält acht Urteile, die kein erneuter Versuch ändern kann: infringing, unsupported, unavailable, invalid, too big, not allowed, no repairable files, invalid file ids. Dazu kommt jeder Grund mit dem Präfix `repair failed, download status:`. Alles andere, einschließlich der beiden größten Gruppen oben, ist ausdrücklich vorübergehend: `stalled download`, `repair failed`, `duplicate file IDs`, `rar'ed by RD`, `not cached`, `the lone cached file is broken`, `full torrent repair failed`.
 
-`repair failed, no seeders` war der neunte Grund, als die Anteile oben erhoben wurden. Die Einträge, die diesen Grund hier noch tragen, sind der Grund, warum er es nicht mehr ist: Kein Backend, mit dem zurg spricht, meldet Seeder, also wurde dieses Urteil nie gemessen. Es wurde aus einer Reparatur abgeleitet, der die Zeit ausgegangen ist. Jetzt ist es vorübergehend und zusätzlich nicht speicherbar (`verdictClaims`). Diese Einträge werden deshalb ausgetragen und wie alle anderen erneut versucht.
+`repair failed, no seeders` war zum Zeitpunkt der obigen Anteile der neunte Eintrag. Dass die Einträge hier diesen Grund tragen, zeigt, warum er das nicht mehr ist: Kein Backend, mit dem zurg spricht, meldet Seeder. Dieses Urteil wurde also nie gemessen, sondern aus einer Reparatur abgeleitet, die die Zeit überschritten hat. Jetzt ist es vorübergehend und außerdem nicht speicherbar (`verdictClaims`). Diese Einträge werden deshalb ausgemustert und wie alle anderen erneut versucht.
 
-Wenn man diese Aufteilung auf die Anteile oben anwendet:
+Wenn man diese Aufteilung auf die obigen Anteile anwendet:
 
-| | Anteil der kaputten |
+| | Anteil der defekten |
 |---|---|
-| **Dauerhaft nicht reparierbar** | **39%** |
-| **Nicht reparierbar, aber wiederherstellbar** | **59%** |
-| Kaputt, noch ohne Grund | 2% |
+| Dauerhaft nicht reparierbar | **39 %** |
+| Nicht reparierbar, aber behebbar | **59 %** |
+| Defekt, noch ohne Grund | 2 % |
 
-Ein unbekannter Grund (`provider cannot re-add torrents`, ein Eintrag hier) steht in keiner der beiden Listen. Dafür gibt `IsPermanentlyUnrepairable` false zurück, und das ist die vorsichtige Antwort, die wir wollen.
+Ein nicht erkannter Grund (`provider cannot re-add torrents`, ein Eintrag hier) steht in keiner der beiden Listen, und `IsPermanentlyUnrepairable` gibt dafür false zurück. Das ist die konservative Antwort, und genau die wollen wir.
 
-Das ist der wichtigste Befund für das Design: **Eine Regel, die nur auf „`Unfixable` ist gesetzt“ prüft, würde Plex-Einträge für zweieinhalbmal so viele Releases entfernen, wie tatsächlich tot sind.**
+Das ist der wichtigste Befund für das Design: **Eine Regel, die nur prüft, ob `Unfixable` gesetzt ist, würde Plex-Einträge für zweieinhalbmal so viele Releases entfernen, wie tatsächlich tot sind.**
 
-Entscheidend ist außerdem, wo diese kaputten Torrents im Verhältnis zum Mount liegen:
+Entscheidend ist außerdem, wo diese defekten Torrents im Verhältnis zum Mount liegen:
 
-| | Anteil der kaputten | Was Plex sieht |
+| | Anteil der defekten | Was Plex sieht |
 |---|---|---|
-| Kaputt, **noch auf dem Mount** | etwa drei von vier | Die Datei scheint zu existieren → wird nie als tombstone markiert. Kein Papierkorb-Symbol; der Fehler zeigt sich erst beim Abspielen |
-| Kaputt, **nicht mehr auf dem Mount** | etwa eins von vier | Datei fehlt → wird als tombstone markiert → **diese sind die Kandidaten für den Sweep** |
+| Defekt, **noch auf dem Mount** | etwa drei von vier | Datei scheint vorhanden zu sein → wird nie als Tombstone markiert. Kein Papierkorb-Symbol; es schlägt nur bei der Wiedergabe fehl |
+| Defekt, **vom Mount verschwunden** | etwa eins von vier | Datei fehlt → als Tombstone markiert → **das sind die Kandidaten des Aufräumlaufs** |
 
-Das ist die zentrale Messung. Sie bedeutet, dass der Sweep nur auf die zweite Gruppe trifft, und für diese Gruppe hat zurg meist schon ein Urteil.
+Das ist die zentrale Messung. Sie bedeutet, dass der Aufräumlauf nur die zweite Gruppe trifft, und bei dieser Gruppe hat zurg meist schon ein Urteil.
 
-Plex-Seite, gleicher Host: ein Rückstau an gelöschten Episoden, **keine** davon älter als das 14-Tage-Fenster (ältester tombstone 2026-08-11). Dazu ein paar leere Serien-Hüllen und ein paar Dutzend leere Staffel-Hüllen.
+Plex-Seite, gleicher Host: ein Rückstau an in den Papierkorb verschobenen Einträgen, **keiner** davon älter als das 14-Tage-Fenster (ältester Tombstone 2026-08-11). Dazu kommen einige leere Serien-Hüllen und ein paar Dutzend leere Staffel-Hüllen.
+
+---
 
 ## 3. Die Lücke {#3-the-gap}
 
@@ -223,44 +223,45 @@ Sie erlauben nie eine Entfernung, die der aktuelle Code verweigern würde.
 
 | # | Schritt | Dateien |
 |---|---|---|
-| 0 | Bestätige mit einer Trockenlauf-Zählung gegen eine echte Bibliothek, dass die Trennung zwischen dauerhaft und wiederherstellbar die richtige Schranke ist, bevor irgendetwas gelöscht wird | — |
+| 0 | Bestätige mit einem Trockenlauf gegen eine laufende Bibliothek, dass die Trennung in permanent/wiederherstellbar das richtige Gate ist, bevor irgendetwas löscht | — |
 | 1 | `AllFilesBroken()` + Unit-Tests (leeres Release, gemischt, alle defekt, alle gelöscht) | `internal/torrent/` |
-| 2 | Nur-Lesen-Statusabfrage: Pfad → Torrent → Datei, gibt einen kleinen Ergebniswert zurück | neue Datei in `internal/torrent/` oder `internal/plexsweep/` |
-| 3 | Definiere den Ergebnistyp (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`), damit der Sweep nie direkt mit zurg-Interna zu tun hat | `internal/plexsweep` |
-| 4 | Binde die Abfrage hinter einem Interface in `Sweeper` ein, so wie es bei `Mount`/`Library`/`Trash` bereits ist | `internal/plexsweep/sweep.go` |
-| 5 | Wende die Entscheidungstabelle an; behalte das Altersfenster als Fallback für `StatusUnknown` | `internal/plexsweep/sweep.go` |
-| 6 | Injiziere den `TorrentManager` an der Aufrufstelle | `internal/app.go` |
-| 7 | Tests: einer pro Zeile der Entscheidungstabelle, plus ein Test für Lookup-Fehler, der beweist, dass nicht auflösbare Einträge nie entfernen | `internal/plexsweep/sweep_test.go` |
-| 8 | Doku: `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, und formuliere die Dashboard-Beschriftung neu | Doku + Vorlagen |
+| 2 | Schreibgeschützte Statusabfrage: Pfad → Torrent → Datei, gibt einen kleinen Urteilswert zurück | neue Datei in `internal/torrent/` oder `internal/plexsweep/` |
+| 3 | Den Urteilstyp definieren (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`), damit der Sweep nie direkt mit zurg-Interna zu tun hat | `internal/plexsweep` |
+| 4 | Die Abfrage über ein Interface in `Sweeper` einbinden, so wie `Mount`/`Library`/`Trash` schon eingebunden sind | `internal/plexsweep/sweep.go` |
+| 5 | Die Entscheidungstabelle anwenden; das Altersfenster als Fallback für `StatusUnknown` beibehalten | `internal/plexsweep/sweep.go` |
+| 6 | `TorrentManager` an der Aufrufstelle injizieren | `internal/app.go` |
+| 7 | Tests: einer pro Zeile der Entscheidungstabelle, plus ein Test für Abfragefehler, der belegt, dass ein nicht auflösbarer Eintrag nie etwas entfernt | `internal/plexsweep/sweep_test.go` |
+| 8 | Doku: `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, und das Dashboard-Label neu formulieren | Doku + Templates |
 
-Hinweis zur Reihenfolge: Die Schritte 1–3 sind reine Ergänzungen ohne Verhaltensänderung und können zusammen als ein einziger Commit eingespielt werden; Schritt 5 ist der einzige, der ändert, was gelöscht wird.
+Hinweis zur Reihenfolge: Die Schritte 1–3 sind reine Ergänzungen ohne Verhaltensänderung und können als ein Commit
+eingespielt werden; Schritt 5 ist der einzige, der ändert, was gelöscht wird.
+
+---
 
 ## 6. Risiken und offene Fragen {#6-risks-and-open-questions}
 
-1. **Reihenfolge der Verdrahtung.** Bestätigt: `startPlexTrashSweep` wird in `internal/app.go:268` aufgerufen, und `TorrentManager` wird in `internal/app.go:285` erstellt, also danach. Der Aufruf muss hinter diese Stelle wandern oder einen Setter bekommen. Du musst prüfen, ob irgendetwas anderes von der aktuellen Position abhängt.
+1. **Reihenfolge beim Verdrahten.** Bestätigt: `startPlexTrashSweep` wird in
+   `internal/app.go:268` aufgerufen, und `TorrentManager` wird in `internal/app.go:285` erstellt, also danach. Der Aufruf muss nach hinten verschoben werden oder einen Setter bekommen. Es muss noch geprüft werden, ob irgendetwas anderes von der aktuellen Position abhängt.
+2. **Mehrdeutige Suche.** Zwei Torrents, deren Schlüssel mit derselben Pfadkomponente kollidieren. Lösung: Wenn mehr als ein Kandidat passt, wird `StatusUnknown` gesetzt, statt einen davon auszuwählen.
+3. **`only_show_the_biggest_file`.** Das Filme-Verzeichnis blendet Dateien aus. Ein Plex-Pfad kann daher eine Datei nennen, die nicht die ist, die zurg ausliefern würde. Die Suche darf nicht davon ausgehen, dass der Plex-Dateiname wortgleich in `File.Path` vorkommt.
+4. **Aufwand.** Den Schlüsselindex bei jedem Sweep neu aufzubauen ist O(Bibliothek). Bei ein paar tausend Torrents ist das trivial, und der Sweep läuft täglich. Der Index wird pro Sweep gebaut, nicht pro Eintrag.
+5. ~~**Wird `Unfixable` jemals zurückgesetzt?**~~ **Geklärt: ja.**
+   `refresh.go:851-857` entfernt die Markierung, wenn ein Torrent sauber verifiziert wird und zu `ok_torrent` zurückkehrt ("all links intact, no broken files"). `repair.go:165-181` entfernt sie, Eintrag und jede Kopie, wenn eine Reparatur erzwungen wird. Ein wiederhergestelltes Release behält also keine veraltete Markierung, und das Design muss sich nicht dagegen absichern.
+6. **Die defekten, aber vorhandenen Torrents.** Die sind hier nicht Thema: Plex markiert sie nie als gelöscht, daher sieht der Sweep sie nie. Erwähnenswert ist, dass sie sowohl für Plex als auch für dieses Feature unsichtbar bleiben, bis die Wiedergabe fehlschlägt.
 
-2. **Mehrdeutige Suche.** Zwei Torrents haben Schlüssel, die mit derselben Pfadkomponente kollidieren. Lösung: Wenn mehr als ein Kandidat passt, behandle es als `StatusUnknown`, statt einen auszuwählen.
-
-3. **`only_show_the_biggest_file`.** Das Filme-Verzeichnis blendet Dateien aus. Ein Plex-Pfad kann also eine Datei nennen, die nicht die ist, die zurg ausliefern würde. Die Suche darf nicht davon ausgehen, dass der Plex-Dateiname wortwörtlich in `File.Path` steht.
-
-4. **Kosten.** Den Schlüssel-Index bei jedem Sweep aufzubauen ist O(Bibliothek). Bei ein paar tausend Torrents ist das trivial, und der Sweep läuft täglich. Baue den Index pro Sweep, nicht pro Eintrag.
-
-5. ~~**Wird `Unfixable` je wieder gelöscht?**~~ **Geklärt: ja.** `refresh.go:851-857` löscht es, wenn ein Torrent sauber verifiziert wird und zurück zu `ok_torrent` geht ("all links intact, no broken files"). `repair.go:165-181` löscht es, Eintrag und jede Kopie, wenn eine Reparatur erzwungen wird. Ein wiederhergestellter Release trägt also keinen veralteten Vermerk mehr mit sich, und das Design muss sich nicht dagegen absichern.
-
-6. **Die kaputten, aber vorhandenen Torrents.** Die sind hier außen vor. Plex markiert sie nie als gelöscht, also sieht der Sweep sie nie. Wichtig zu wissen: Sie sind sowohl für Plex als auch für dieses Feature unsichtbar, bis die Wiedergabe fehlschlägt.
+---
 
 ## 7. Wie es umgesetzt wurde (2026-08-16) {#7-how-it-was-implemented-2026-08-16}
 
 Umgesetzt als `feat: decide plex trash sweep removals from zurg's repair verdicts`.
+Wo die Implementierung eine Frage gelöst hat, die dieses Dokument offen gelassen hat, oder von §4 abweicht, stehen hier die Entscheidung und ihr Grund:
 
-Wo die Umsetzung eine Frage geklärt hat, die dieses Dokument offen gelassen hat, oder von §4 abweicht, stehen hier die Entscheidung und ihr Grund:
-
-- **Die Suche gleicht das übergeordnete Verzeichnis des Pfads exakt** mit `DirectoryMap[INT_ALL]` ab, statt jede Pfadkomponente zu durchsuchen (§4.3). Der Mount legt ein Release flach ab – `<library dir>/<key>/<visible name>` – und Plex hat den Pfad vom Mount übernommen, der den Schlüssel unverändert ausliefert. Ein exakter Fehltreffer liefert „unbekannt“ zurück, und die Mehrdeutigkeit durch Schlüsselkollisionen (Risiko 2) entfällt: exakte Schlüssel können nicht kollidieren.
-- **Zeile 1 der Entscheidungstabelle wurde geändert.** Eine `ok_file`, die trotzdem nicht im Mount vorhanden ist, ist eine Datei, die die Filter ausblenden, und nicht „nicht wirklich weg“. Würde man sie dauerhaft behalten, bliebe nach einer Filteränderung ein dauerhaftes Papierkorb-Symbol. Stattdessen greift das Altersfenster.
-- **`deleted_file` zählt zusammen mit `broken_file`** in jeder Regel, nicht nur in `AllFilesBroken()` – die Zeilen der Tabelle lauten „nicht `ok_file`“.
-- **Items mit mehreren Versionen werden als Ganzes bewertet** (die Tabelle war dateibezogen, die Einheit des Sweeps ist ein Plex-Item mit Parts): Ein wiederherstellbarer Part hält das ganze Item; das Item ist nur dann tot, wenn jeder Part tot ist; jede andere Mischung fällt auf das Altersfenster zurück.
-- **Ein Dateiname, der auf einen Torrent, aber nicht auf eine Datei auflöst** (Umbenennung, Archivauflistung, `only_show_the_biggest_file` – Risiko 3), ist nur dann tot, wenn der Grund des Eintrags dauerhaft ist **und** `AllFilesBroken()` zutrifft; wiederherstellbar, wenn der Torrent kaputt ist, ohne dass ein dauerhaftes Urteil vorliegt; sonst unbekannt. Ein nicht zugeordneter Name wird durch die Zuordnung nie verurteilt, solange noch eine Datei lesbar ist.
-- **Verdrahtung (Risiko 1):** `startPlexTrashSweep` wurde in `internal/app.go` unter die Erstellung des Managers verschoben; nichts hing von seiner alten Position ab. Die Urteile erreichen den Sweep über `plexsweep.Verdicts`, implementiert von `TorrentManager.FileStatusForMountPath`. Bevor der erste Refresh `INT_ALL` befüllt, liefert jede Suche „unbekannt“, und der Sweep verhält sich genau wie die Version mit dem reinen Altersfenster.
+- **Die Suche gleicht das übergeordnete Verzeichnis des Pfads exakt ab** gegen `DirectoryMap[INT_ALL]`, statt jede Pfadkomponente zu durchsuchen (§4.3). Der Mount legt ein Release flach ab (`<library dir>/<key>/<visible name>`), und Plex hat den Pfad vom Mount übernommen, der den Schlüssel unverändert ausliefert. Ein exakter Fehltreffer liefert unbekannt, und die Schlüsselkollision (Risiko 2) entfällt damit, weil exakte Schlüssel nicht kollidieren können.
+- **Zeile 1 der Entscheidungstabelle hat sich geändert.** Eine `ok_file`, die trotzdem nicht im Mount vorhanden ist, ist eine Datei, die von den Filtern ausgeblendet wird, und nicht „wirklich weg". Sie dauerhaft zu behalten würde nach einer Filteränderung ein dauerhaftes Papierkorb-Symbol hinterlassen. Stattdessen fällt sie auf das Altersfenster zurück.
+- **`deleted_file` zählt in jeder Regel mit, genau wie `broken_file`**, nicht nur in `AllFilesBroken()`. Die Zeilen der Tabelle lauten schließlich „nicht `ok_file`".
+- **Items mit mehreren Versionen werden als Einheit beurteilt.** Die Tabelle war pro Datei angelegt, die Einheit des Sweeps ist aber ein Plex-Item mit Parts. Ein wiederherstellbarer Part behält das ganze Item. Das Item gilt nur dann als tot, wenn jeder Part tot ist. Jede andere Mischung fällt auf das Altersfenster zurück.
+- **Ein Dateiname, der auf ein Torrent, aber nicht auf eine Datei auflöst** (Umbenennung, Archivlisting, `only_show_the_biggest_file`, Risiko 3), ist nur tot, wenn der Grund des Eintrags dauerhaft ist **und** `AllFilesBroken()` zutrifft. Er ist wiederherstellbar, wenn der Torrent kaputt ist, aber kein dauerhaftes Urteil vorliegt. Sonst bleibt es unbekannt. Ein nicht zugeordneter Name wird nie allein durch die Zuordnung verurteilt, solange noch eine Datei lesbar ist.
+- **Verkabelung (Risiko 1):** `startPlexTrashSweep` wurde in `internal/app.go` unterhalb der Erstellung des Managers verschoben. Nichts hing von der alten Position ab. Die Urteile erreichen den Sweep über `plexsweep.Verdicts`, implementiert von `TorrentManager.FileStatusForMountPath`. Bevor der erste Refresh `INT_ALL` füllt, liefert jede Suche unbekannt, und der Sweep verhält sich genau so wie die Version mit dem Altersfenster.
 
 ## 8. Ausdrücklich außerhalb des Umfangs {#8-explicitly-out-of-scope}
 

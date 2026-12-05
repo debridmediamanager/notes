@@ -499,6 +499,8 @@ Das Release landet auf dem Konto genau so wie ein Grab eines \*arr. Derselbe Hin
 
 ## 11. Einen Release von Hand hinzufügen {#11-adding-a-release-by-hand}
 
+Das Dashboard von zurg hat keinen Hinzufügen-Button. Du kannst zurg trotzdem selbst ein Release übergeben und es an die richtige Sonarr- oder Radarr-Instanz schicken. Füg es über diesen Endpoint mit der Kategorie dieser App hinzu. Jede App schaut nur in ihre eigene Kategorie. Bei vier Apps mit je vier Kategorien sieht jede App nur die eigenen Hinzufügungen.
+
 +++ Linux und macOS
 
 ```bash
@@ -522,25 +524,25 @@ curl.exe -H "Authorization: Bearer $KEY" http://localhost:9999/api/v2/torrents/a
 +++
 
 Eine `.torrent`-Datei funktioniert auch. Schick sie als
-`-F 'torrents=@Movie.Title.2012.1080p.WEB.torrent'` statt `urls`.
+`-F 'torrents=@Movie.Title.2012.1080p.WEB.torrent'` anstelle von `urls`.
 
-Vier Dinge entscheiden, ob die App es importiert.
+Vier Dinge entscheiden, ob die App sie importiert.
 
-1. **Der Film oder die Serie muss schon in dieser App sein.** Sie importiert nur, was sie einem Eintrag zuordnen kann, den sie selbst verwaltet.
-2. **Der Name muss sagen, worum es sich handelt.** Der Name eines Magnets ist sein `dn`. Der Name einer `.torrent`-Datei ist ihr Dateiname. zurg ignoriert das Feld `rename` von qBittorrent. Radarr konnte `Sintel` nicht parsen und hat es als *Unable to parse download* zurückgehalten. `Sintel.2010.1080p.WEB-DL` wurde importiert. Gib dem Namen also ein Jahr.
-3. **Bring den Namen in Ordnung, bevor die App ihn zum ersten Mal sieht.** Sobald Radarr einen Download als nicht parsbar eingestuft hat, behält es dieses Urteil bis zu einem Neustart von Radarr. Ein erneutes Hinzufügen mit besserem Namen hat daran nichts geändert. Nach einem Neustart wurde es importiert.
-4. **Die Kategorie ist nur ein Etikett.** Eine Kategorie, die nicht in `qbittorrent.categories` steht, wird trotzdem akzeptiert. Sie taucht nur nicht in der Kategorieliste auf. Du kannst ein Release später an eine andere App weitergeben. Die App, der die neue Kategorie gehört, importiert es bei ihrer nächsten Prüfung.
+1. **Der Film oder die Serie muss schon in dieser App sein.** Sie importiert nur, was sie einem Eintrag zuordnen kann, den sie verwaltet.
+2. **Der Name muss sagen, was es ist.** Bei einem Magnet ist der Name das `dn`. Bei einer `.torrent`-Datei ist es der Dateiname. zurg ignoriert das Feld `rename` von qBittorrent. Radarr konnte `Sintel` nicht auswerten und hielt es als *Unable to parse download* zurück. `Sintel.2010.1080p.WEB-DL` wurde importiert. Gib dem Namen ein Jahr.
+3. **Bring den Namen in Ordnung, bevor die App das Release zum ersten Mal sieht.** Sobald Radarr ein Download als nicht auswertbar eingestuft hat, behält es dieses Urteil, bis Radarr neu startet. Das erneute Hinzufügen mit einem besseren Namen hat daran nichts geändert. Nach einem Neustart wurde es importiert.
+4. **Die Kategorie ist nur ein Label.** Eine Kategorie, die nicht in `qbittorrent.categories` steht, wird akzeptiert. Sie taucht nur nicht in der Kategorieliste auf. Du kannst ein Release später an eine andere App weitergeben. Die App, der die neue Kategorie gehört, importiert es bei ihrer nächsten Prüfung.
 
 ```bash
 curl -H "Authorization: Bearer $KEY" http://localhost:9999/api/v2/torrents/setCategory \
   -F hashes=<hash> -F category=radarr
 ```
 
-Unter Windows ist das `curl.exe` in einer Zeile, mit `$KEY` wie oben gesetzt.
+Unter Windows ist es `curl.exe` in einer Zeile, mit `$KEY` wie oben gesetzt.
 
-Ein Release, das schon auf deinem Account liegt, funktioniert genauso. Dazu gehört auch eines, das du von DMM aus dorthin geschickt hast. zurg erkennt, dass es schon in der Bibliothek ist, und trägt es unter der Kategorie ein, ohne es doppelt hinzuzufügen. Ein Release, das du nie über diesen Endpunkt hinzufügst, bleibt für Sonarr und Radarr unsichtbar. zurg zeigt ihnen nur das, was über ihn hereingekommen ist.
+Ein Release, das schon in deinem Account liegt, funktioniert genauso. Dazu gehört auch eines, das du von DMM dorthin geschickt hast. zurg erkennt, dass es schon in der Bibliothek ist, und trägt es unter der Kategorie ein, ohne es doppelt hinzuzufügen. Ein Release, das du nie über diesen Endpoint hinzufügst, bleibt für Sonarr und Radarr unsichtbar. zurg zeigt ihnen nur, was über ihn gekommen ist.
 
-Gemessen am 2026-10-04 mit einem AllDebrid-Account und Radarr 6.3. Jeder Film wurde durch Umbenennen nach `__magic__/movies` importiert, kopiert wurde nichts. Ein Radarr mit einer anderen Kategorie hat ihn nie gesehen. Sonarr wurde nicht getestet.
+Gemessen am 2026-10-04 mit einem AllDebrid-Account und Radarr 6.3. Jeder Film wurde per Rename nach `__magic__/movies` importiert, nichts wurde kopiert. Ein Radarr mit einer anderen Kategorie hat ihn nie gesehen. Sonarr wurde nicht getestet.
 
 ## 12. Plex liest nur einen Satz Ordner {#12-plex-reads-one-set-of-folders}
 

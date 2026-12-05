@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -500,13 +500,14 @@ archive_decoded_disk_cache_mb: 512</code></pre>
 <p>لا تُقبل لقطات RD إلا إذا كانت للرمز نفسه وحد التنزيل نفسه المضبوط، وكانت خلال ساعة واحدة، وبعد أن يتفق فحص مباشر (live probe) على أحدث عنصر وعدد العناصر الإجمالي. وإذا تغيّرت القائمة يبدأ مطابقة كاملة. تحتفظ جداول مناطق TorBox بمدة صلاحيتها الحالية البالغة ست ساعات. ولم تتغير مدد صلاحية عناوين التسليم ولا طريقة التعامل مع أعطال المزوّد: إذ يفتح التخطيط الدافئ (warm layout) حمولته قبل تأكيد نجاح HTTP، فيتيح لعنوان مُلغى أن يمر عبر مسار الحل وإعادة المحاولة المعتاد.</p>
 <p>تؤدي تعديلات روابط التسليم إلى تفريغ مدمج للقرص بعد نحو ثانية واحدة. ويبقى إعادة المحاولة كل خمس دقائق وتفريغ الإيقاف قائمَين. ويمنع الاستبدال الذري القرّاء من رؤية سجلات مكتوبة جزئيًا، لكنه ليس ضمانة fsync ضد انقطاع الطاقة. تستخدم ملفات الذاكرة المؤقتة الجديدة الوضع <code translate="no" v-pre>0600</code> على Unix، لأن الروابط وتخطيطات الأرشيف المشفرة قد تحمل بيانات اعتماد أو مفاتيح مشتقة. أما Windows فيعتمد على قوائم ACLs الخاصة بالمجلد الذي يحتوي الملف بدلًا من أذونات Unix الرقمية.</p>
 <h2 id="backups-with-warm-caches">النسخ الاحتياطية مع الذاكرات المؤقتة الجاهزة</h2>
-<p>النسخة الاحتياطية الافتراضية ما زالت تحفظ الحالة الأساسية. لتضمين الذاكرات المؤقتة المشتقة وذاكرة rclone المؤقتة الخاصة بالمثيل (VFS):</p>
+<p>النسخة الاحتياطية الافتراضية ما زالت تحفظ الحالة الأساسية المرجعية. لتضمين الذاكرات المؤقتة المشتقة وذاكرة rclone VFS المحلية الخاصة بالنسخة:</p>
 <div id="backups-with-warm-caches-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./zurg backup --include-caches --out warm.zurgbackup</code></pre>
 </doc-codeblock></div>
-<p>قد تكون هذه النسخة أكبر بكثير من النسخة الاحتياطية العادية. فهي تشمل الجذور المذكورة أعلاه، وذاكرات NZB المؤقتة الخاصة بالتسمية والحجم وPAR2، وحالة اختبارات الشبكة. أما السجلات ولقطات قاعدة بيانات Plex فتبقى مستثناة. ولا تُضمَّن ذاكرات rclone المؤقتة الموجودة خارج <code translate="no" v-pre>data/rclone-cache/</code>. أوقف المثيل عندما تكون لقطة متسقة من الذاكرات النشطة مهمة.</p>
-<p>لاستعادة النسخة، أوقف المثيل أولاً ثم نفّذ <code translate="no" v-pre>./zurg restore-backup warm.zurgbackup</code>.</p>
-<p>تحافظ النسخ الاحتياطية على الطوابع الزمنية الأصلية بدقة النانوثانية، حتى تحتفظ ملفات NZB التي لم تتغير بفهارسها وبياناتها الوصفية. وتخضع الذاكرات المستعادة لعمليات التحقق والانتهاء الاعتيادية. تحتوي النسخ الاحتياطية أيضاً على الرموز المميزة وبيانات الاعتماد المخزنة مؤقتاً الموجودة في الإعدادات.</p>
+<p>قد تكون هذه النسخة أكبر بكثير من النسخة الاحتياطية القياسية. وهي تشمل المسارات الجذرية المذكورة أعلاه، وذاكرات التسمية والحجم وPAR2 الخاصة بملفات NZB، وحالة اختبارات الشبكة. تبقى السجلات ولقطات قاعدة بيانات Plex مستبعدة. ذاكرات rclone الموجودة خارج <code translate="no" v-pre>data/rclone-cache/</code> لا تُضمَّن. أوقف النسخة عندما يكون للحصول على لقطة متسقة من الذاكرات النشطة أهمية.</p>
+<p>للاستعادة، أوقف النسخة أولاً ثم شغّل <code translate="no" v-pre>./zurg restore-backup warm.zurgbackup</code>.
+تحافظ النسخ الاحتياطية على طوابع الوقت بالنانوثانية للمصدر، حتى تحتفظ ملفات NZB التي لم تتغير بفهارسها وبياناتها الوصفية. لا تزال الذاكرات المستعادة تخضع لفحوصات الصلاحية والانتهاء المعتادة.
+تحتوي النسخ الاحتياطية على الرموز (tokens) وبيانات الاعتماد المخزنة مؤقتاً الموجودة في ملف الإعدادات.</p>
 <h2 id="reproducible-checks">الفحوصات القابلة للتكرار</h2>
 <p><code translate="no" v-pre>BenchmarkParsedDocumentStartup</code> يقارن بين تحليل XML وكل وضع لاستعادة الـ manifest، باستخدام 60 ملفاً و30,000 segment. أما <code translate="no" v-pre>BenchmarkDetailJSONRefresh</code> فيقارن بين مسار قراءة JSON والوصول المخزَّن مؤقتاً (memoized) لسجل يضم 1,000 ملف. الاختباران محليان على نظام ملفات دافئ (warm)، وليسا قياساً لوقت بدء التشغيل الفعلي في الإنتاج من البداية إلى النهاية.</p>
 <p>تم القياس على جهاز Apple M3 Pro، بثلاث جولات مدة كل واحدة 500 ms، بتاريخ 2026-09-05 (الوسيط لكل عملية):</p>

@@ -198,14 +198,20 @@ Kalau Usenet adalah satu-satunya akun kamu, folder `__nzb__` tidak ditampilkan d
 
 ### Library Plex pertama {#the-first-plex-library}
 
-Arahkan library ke **subdirektori** dari mount, seperti `/mnt/zurg/movies` dan `/mnt/zurg/shows`. Jangan pernah ke root. Rilis yang sama muncul di `__all__` dan di setiap direktori yang cocok, jadi kalau root yang di-scan, isinya akan ter-scan berkali-kali. Kalau Usenet adalah satu-satunya akun kamu, `__nzb__` tidak muncul di daftar root mount dan tidak bisa di-resolve lewat mount, karena `__all__` sudah berisi file yang sama. Beri zurg `plex_server_url` dan `plex_token` supaya zurg bisa meminta partial scan.
+Arahkan library ke **subdirektori** mount seperti `/mnt/zurg/movies`
+dan `/mnt/zurg/shows`. Jangan pernah ke root. Rilis yang sama muncul di `__all__`
+dan setiap direktori yang cocok, jadi root akan ter-scan berkali-kali lipat.
+Jika Usenet adalah satu-satunya akun Anda, `__nzb__` tidak ditampilkan di daftar root mount
+dan tidak bisa diakses lewat mount, karena `__all__` berisi file yang sama.
+Berikan `plex_server_url` dan `plex_token` ke zurg supaya bisa meminta partial scan.
 
-Ada dua pengaturan library yang penting dari scan pertama, baik library-nya baru maupun sudah lama. Masalah yang ingin dicegah adalah mount yang sempat putus *selama* scan berjalan.
+Ada dua pengaturan library yang penting sejak scan pertama, baik library baru maupun lama.
+Masalah yang ingin dicegah adalah mount yang sempat putus *saat* scan berjalan.
 
-1. **Hilangkan centang "Empty trash automatically after every scan"** supaya `autoEmptyTrash` bernilai 0. Kalau mount hilang di tengah scan, Plex akan menganggap semua file sudah terhapus. Restart zurg atau remount rclone sudah cukup untuk memicu ini. Kalau auto-empty aktif, file langsung dihapus permanen. Kalau dimatikan, file hanya masuk ke trash dan akan kembali saat mount hidup lagi. Masalah seperti ini pernah membuat puluhan ribu item hilang.
-2. **Hilangkan centang "Generate video preview thumbnails".** Di Usenet, setiap proses thumbnail berarti membaca penuh rilis tersebut dan memakai kuota koneksi kamu.
+1. **Hilangkan centang "Empty trash automatically after every scan"** supaya `autoEmptyTrash` bernilai 0. Jika mount hilang di tengah scan, Plex akan menganggap semua file sudah dihapus. Restart zurg atau remount rclone saja sudah cukup untuk memicunya. Dengan auto-empty aktif, file langsung dihapus permanen. Dengan opsi ini mati, file hanya masuk ke trash dan akan kembali saat mount tersambung lagi. Masalah seperti ini pernah menghilangkan puluhan ribu item.
+2. **Hilangkan centang "Generate video preview thumbnails".** Di Usenet, setiap proses thumbnail adalah pembacaan penuh rilis tersebut yang memakan jatah koneksi Anda.
 
-Dan jangan pernah restart zurg saat Plex sedang scan. Pemeriksaan awal dan kedua poin di atas harus bernilai nol.
+Dan jangan pernah restart zurg saat Plex sedang scan. Pemeriksaan awal dan kedua pengaturan di atas harus bernilai nol.
 
 ```bash
 TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d "\"'")
@@ -213,9 +219,11 @@ curl -s "http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN" | grep -o '
 curl -s "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN" | grep -o 'refreshing="1"' | wc -l # want 0
 ```
 
-Pakai `grep -o … | wc -l` dan bukan `grep -c`. grep akan keluar dengan status non-zero kalau tidak menemukan apa-apa, dan itu justru kondisi *yang baik* di sini. Hasilnya, rantai `&&` atau script dengan `set -e` akan berhenti tepat sebelum restart yang seharusnya dijaga.
+Gunakan `grep -o … | wc -l` dan bukan `grep -c`. grep akan keluar dengan kode non-zero ketika tidak menemukan apa pun, dan di sini itu justru kondisi *yang baik*. Hal itu akan menghentikan rantai `&&` atau skrip `set -e` tepat sebelum restart yang seharusnya dijaga.
 
-Ukuran file baru stabil beberapa saat setelah rilis pertama kali muncul di daftar. NZB tidak mencatat berapa panjang sebuah file. Jadi daftar pertama memperkirakan ukurannya dari ukuran artikel yang tercatat di NZB. Perkiraan ini bisa meleset sampai sekitar 3 persen lebih tinggi. Setelah itu zurg mempelajari panjang file yang sebenarnya di latar belakang dan menyimpannya. Scan yang berjalan sebelum itu akan melihat nilai perkiraan. Plex kemudian menganggap file tersebut sudah berubah dan menganalisisnya sekali lagi. Tidak ada yang terhapus.
+Ukuran file baru stabil sedikit setelah rilis pertama kali muncul di daftar. NZB tidak menyebutkan panjang setiap file. Maka daftar pertama memperkirakannya dari ukuran artikel yang dicatat di NZB. Perkiraan ini bisa lebih tinggi sekitar 3 persen. Setelah itu zurg mempelajari panjang pasti di latar belakang dan menyimpannya. Scan yang berjalan sebelum itu akan melihat perkiraannya. Plex kemudian menganggap file tersebut berubah dan menganalisisnya sekali lagi. Tidak ada yang dihapus.
+
+---
 
 ## Menjalankan keduanya secara bersamaan {#running-both-side-by-side}
 

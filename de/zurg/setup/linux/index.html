@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -503,13 +503,12 @@ ls /mnt/zurg/version.txt</code></pre>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">curl -fsS http://127.0.0.1:9999/ready</code></pre>
 </doc-codeblock></div>
 <h2 id="disk-the-mount-uses">Festplatte, die der Mount nutzt</h2>
-<p>Der Mount speichert jede Datei, die er liest, unter <code translate="no" v-pre>~/zurg/data/rclone-cache</code> zwischen. Nach dem Ende der Wiedergabe behält er die ganze Datei.</p>
-<p>Lässt du ihn so, wächst dieser Cache auf <strong>256G</strong> an und bleibt dort. Er wird auch nicht geleert, wenn ein Video stoppt. Auch die Altersgrenze von 72h hilft dir da nicht weiter. rclone zählt eine Datei als frisch genutzt, sobald sie irgendjemand liest, und der nächtliche Wartungslauf deines Medienservers liest die komplette Bibliothek.</p>
-<p>Schau nach, was darin liegt.</p>
+<p>Der Mount speichert jede Datei, die er liest, unter <code translate="no" v-pre>~/zurg/data/rclone-cache</code>. Nach dem Ende der Wiedergabe behält er die ganze Datei. Bleibt das so, wächst der Cache auf <strong>256G</strong> und bleibt dort. Er wird auch nicht geleert, wenn ein Video stoppt. Auch das 72h-Alterslimit hilft dir nicht. rclone zählt eine Datei als frisch genutzt, sobald irgendetwas sie liest, und der nächtliche Wartungslauf deines Media-Servers liest die komplette Bibliothek.</p>
+<p>Prüfe, was darin liegt.</p>
 <div id="disk-the-mount-uses-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">du -sh ~/zurg/data/rclone-cache</code></pre>
 </doc-codeblock></div>
-<p>Wenn dir 256G zu viel für die Festplatte sind, setz das Limit in <code translate="no" v-pre>config.yml</code> niedriger.</p>
+<p>Wenn 256G mehr ist, als die Festplatte entbehren kann, dann begrenze den Cache niedriger in <code translate="no" v-pre>config.yml</code>.</p>
 <div id="disk-the-mount-uses-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">rclone_extra_args:
   - &quot;--vfs-cache-max-size&quot;
@@ -517,11 +516,11 @@ ls /mnt/zurg/version.txt</code></pre>
   - &quot;--vfs-cache-min-free-space&quot;
   - &quot;20G&quot;</code></pre>
 </doc-codeblock></div>
-<p>Starte danach zurg neu. Um den Cache von Hand zu leeren, beende zurg zuerst und führe dann dies aus.</p>
+<p>Starte zurg danach neu. Um ihn von Hand zu leeren, stoppe zuerst zurg und führe dann dies aus.</p>
 <div id="disk-the-mount-uses-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">rm -rf ~/zurg/data/rclone-cache/vfs/* ~/zurg/data/rclone-cache/vfsMeta/*</code></pre>
 </doc-codeblock></div>
-<p>Verschiebst du das zurg-Verzeichnis, wird der Cache umbenannt und die alte Kopie bleibt liegen. zurg räumt diese beim nächsten Start auf und protokolliert, was es freigegeben hat. Details und die Möglichkeit, das abzuschalten, stehen in <a href="../../reference/config/#disk-the-mount-uses">der Konfigurationsreferenz</a>.</p>
+<p>Wenn du das zurg-Verzeichnis verschiebst, wird der Cache umbenannt und die alte Kopie bleibt zurück. zurg räumt diese beim nächsten Start auf und protokolliert, wie viel Platz es freigegeben hat. Die Details und die Opt-out-Option findest du in <a href="../../reference/config/#disk-the-mount-uses">der Konfigurationsreferenz</a>.</p>
 <h2 id="managing-zurg">zurg verwalten</h2>
 <p>Führe diese Befehle im zurg-Verzeichnis aus:</p>
 <div id="managing-zurg-code-1" class="codeblock-wrapper"><doc-codeblock>

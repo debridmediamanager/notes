@@ -58,12 +58,27 @@ release id（也就是它的 Hash）是 `hex(sha1(lowercase(nzb filename)))` 的
 
 ## 4. 三种名称后缀 {#4-the-three-name-suffixes}
 
-  ` {xxxxxx}`   用在发布文件夹上，当两个不同的发布名称相同时：
-                该发布自身信息哈希（infohash）的六位十六进制字符。在同名组内，最近添加的发布保留原始名称，其他的都加上该标签。这个决定在每次刷新时由一次能看到整个库的遍历来完成，并以 KeySuffixed 持久化，因此 GetKey 始终是仅依赖于种子本身的纯函数（`internal/torrent/key.go`，disambiguateNames）。Real-Debrid 种子和同一发布的 NZB 在这里被视为两个不同的发布，因为 NZB 的哈希是其文件名的 sha1。
+有三种后缀格式，它们彼此无关。
 
-  ` (tag).ext`  用在文件上，当同一发布内文件的基本名重复时，因为 zurg 会把种子的目录树压平成单个目录。标签取自已能区分这些冲突文件的目录，即在整个组中互不相同的最浅路径组件；如果没有，则取文件路径 sha1 的六位十六进制字符。哪一层深度符合条件，以及组件在文件名中可以保留什么，由 `internal/torrent/dupenames.go` 中的 `dupeTags` 和 `sanitizeTag` 决定；请把两者都当作黑盒处理。该组包含列表中的每个文件，无论是否被选中，因此一个不再被选中的文件仍会解析到它当初归档时使用的键。`__magic__` 是唯一的例外：它显示发布的真实目录树且不带任何标签，因为目录本身已经能区分这些文件，见第 8 节。
+  ` {xxxxxx}`   在资源文件夹上，当两个不同的资源名字相同时使用：
+                该资源自身 infohash 的六位十六进制字符。在同名组里，最近添加的资源保留原名，
+                其余的都加上这个标签。每次刷新时，由一个能看到整个库的扫描过程决定一次，
+                并以 KeySuffixed 的形式保存，因此 GetKey 始终只是 torrent 的纯函数
+                （`internal/torrent/key.go`，disambiguateNames）。RD torrent 和同一资源的 NZB
+                在这里是两个不同的资源，因为 NZB 的哈希是其文件名的 sha1。
 
-  `_xxxxxxxx`   用在磁盘上的文件名上，当其输入包含任何非 ASCII 字符时：该输入 sha256 的八位十六进制字符。见第 6 节。挂载点上永远不会出现。
+  ` (tag).ext`  在文件上使用，当其文件名（basename）在同一资源内重复时，
+                因为 zurg 会把 torrent 的目录树压平成单个目录。标签取的是那个能区分冲突文件的目录，
+                即在整个组中不同的最浅路径组件；如果没有，则取该文件路径的 sha1 的六位十六进制字符。
+                哪一层深度符合条件，以及组件能在文件名中带入什么内容，由
+                `internal/torrent/dupenames.go` 中的 `dupeTags` 和 `sanitizeTag` 决定；
+                请把两者都当作黑盒处理。这个组包含列表中的每个文件，无论是否被选中，
+                因此一个已被取消选择的文件仍会解析为它最初归档时的键。
+                `__magic__` 是唯一的例外：它显示的是资源真实的目录树，且不含任何标签，
+                因为此时目录已经能区分文件，见第 8 节。
+
+  `_xxxxxxxx`   在磁盘上的文件名（ON-DISK）上使用，当其输入包含任何非 ASCII 字符时：
+                该输入的 sha256 的八位十六进制字符。见第 6 节。从不出现在挂载点上。
 
 ## 5. 版本内的文件名 {#5-file-names-inside-a-release}
 
@@ -75,13 +90,7 @@ release id（也就是它的 Hash）是 `hex(sha1(lowercase(nzb filename)))` 的
 
 ## 7. 压缩包内部 {#7-archive-interiors}
 
-通过 RAR、ZIP 或 7z 提供的版本会列出压缩包内的内容，而不是分卷。下面两条规则会改变这些内容的显示名称。
-
-`stripRedundantRoot`（`internal/universal/rar_streamer.go`）会移除包裹整个压缩包的前导目录。`payloadRenames`（`internal/universal/deobfuscate.go`）会把单个混淆的主文件用发布名称显示，并同时移动所有与它主干名相同的条目。
-
-判断是否混淆的是同一文件中的 `looksObfuscated`，它是 zurg 对 SABnzbd 测试的移植版。它要判断的是 opaque（不透明名称），周围的守卫条件也一并在此处理。
-
-磁盘上的文件不会被改写。`archiveName` 也会解析压缩包自身的原始拼写。
+使用 RAR、ZIP 或 7z 提供的版本会列出压缩包内的内容，而不是分卷，而有两条规则会改变这些内容的命名方式。`stripRedundantRoot`（`internal/universal/rar_streamer.go`）会删除包裹整个压缩包的前置目录；`payloadRenames`（`internal/universal/deobfuscate.go`）会把单个混淆的主体文件以发布版本的名称展示，并同时移动所有与它主名相同的条目。什么算作混淆，由同一文件中的 `looksObfuscated` 决定，这是 zurg 对 SABnzbd 测试的移植版本，判断过程不透明，周围的保护逻辑也是如此。磁盘上的文件不会被改写，`archiveName` 也会解析压缩包本身的原始拼写。
 
 ## 8. 目录名称 {#8-directory-names}
 

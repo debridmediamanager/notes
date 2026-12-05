@@ -118,17 +118,19 @@ de uma pasta de release, tudo volta ao normal.
 
 | Tentativa | Status |
 |---|---|
-| Mover uma pasta de release para outro diretório | `403` |
-| Mover um arquivo para outro release | `403` |
-| Mover um arquivo para uma subpasta do próprio release | `400` |
-| Renomear ou mover um diretório de nível superior | `405` |
-| Mover qualquer coisa para fora de `__magic__` | `403` |
-| Escrever em `__magic__/__all__`, ou em um nome diretamente dentro dele | `403` |
+| Uma pasta de release para outro diretório | `403` |
+| Um arquivo para outro release | `403` |
+| Um arquivo para uma subpasta do próprio release | `400` |
+| Um diretório de nível superior renomeado ou movido | `405` |
+| Qualquer coisa saindo de `__magic__` | `403` |
+| Uma escrita em `__magic__/__all__`, ou em um nome diretamente dentro dele | `403` |
 
-A regra por trás de tudo isso é a mesma em cada caso: **um renomeio tem onde ser guardado, e um movimento não.**
+Todas estas são recusadas:
 
-O nome de um release é uma única string no próprio release, então escrever um nome novo é uma atribuição de campo que toda consulta seguinte lê de volta. Já um diretório de nível superior não é uma pasta de verdade: é um filtro salvo, e os membros dele são recalculados a partir da configuração `directories:` a cada atualização. Mover um release "para dentro" de `movies` não gravaria nada, porque nada lê uma resposta guardada para essa pergunta; na próxima atualização, os membros seriam recalculados a partir dos filtros e o movimento seria desfeito. Recusar é a resposta honesta. O mesmo vale para uma subpasta dentro de um release, cujo formato vem da própria lista de arquivos da conta.
+A regra por trás é a mesma em todos os casos: **um renomear tem onde ser armazenado, e um mover não tem.**
 
-`__magic__` existe porque um layout guardado é realmente útil, e ele resolve o problema de armazenamento em vez de fingir que ele não existe: um movimento dentro dele grava uma linha em uma tabela pequena indexada pelo hash do conteúdo, e é por isso que ele sobrevive a um reparo que readiciona o release com um novo id. Essa tabela é restrita a um único namespace de propósito.
+O nome de um release é uma única string no próprio release, então gravar um novo nome é uma atribuição de campo que toda consulta posterior lê de volta. Mas um diretório de nível superior não é uma pasta: é um filtro salvo, e a sua composição é recalculada a partir da configuração `directories:` a cada atualização. Mover um release "para dentro" de `movies` não gravaria nada, porque nada lê uma resposta armazenada para essa pergunta; a próxima atualização recalcularia a composição a partir dos filtros e desfaria a mudança. Recusar é a resposta honesta. O mesmo vale para uma subpasta dentro de um release, cuja forma vem da própria lista de arquivos da conta.
 
-Há um segundo motivo para não ampliar a superfície de recusas sem cuidado. [rclone-move-refusal.md](../internals/rclone-move-refusal.md) documenta o que um `MOVE` recusado faz com um cliente que não esperava por ele: no rclone 1.72.0, a entrada do VFS fica apontando para o destino tentado, e um cliente que recorre a copiar-e-apagar lê EOF e informa sucesso, produzindo um arquivo de zero bytes que ele acredita ter gravado. Cada recusa acima é uma recusa que algo precisa sobreviver.
+`__magic__` existe porque um layout armazenado é realmente útil, e ele resolve o problema de armazenamento em vez de fingir que ele não existe: um mover dentro dele grava uma linha em uma pequena tabela indexada pelo hash do conteúdo, por isso sobrevive a um reparo que readiciona o release com um novo id. Essa tabela é restrita a esse único namespace de propósito.
+
+Existe um segundo motivo para não ampliar a lista de recusas de forma descuidada. [rclone-move-refusal.md](../internals/rclone-move-refusal.md) documenta o que uma `MOVE` recusada faz com um cliente que não estava esperando uma: no rclone 1.72.0, a entrada do VFS fica apontando para o destino tentado, e um cliente que recorre a copiar e depois apagar lê EOF e informa sucesso, produzindo um arquivo de zero bytes que ele acredita ter gravado. Cada recusa acima é uma recusa que algo precisa sobreviver.

@@ -1,12 +1,22 @@
 # SABnzbd API 协议（Sonarr 和 Radarr 所用，develop 分支） {#sabnzbd-api-contract-as-consumed-by-sonarr-and-radarr-develop}
 
-来源依据：2026-08-22 从 `raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...` 获取的文件。下面每个行号都是从这些文件里读出来的。
+事实来源：从 `raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...` 拉取的文件，
+抓取日期为 **2026-08-22**。下面每个行号都是从这些文件中读取的。
 
-这里保留这些内容，用来说明 `internal/sabnzbd` 为什么要以现在的结构返回数据。在没看过这里对应的段落、弄清楚客户端如何处理该字段之前，请不要修改这个包里的任何内容。标签写错不会报错，只会让客户端读到零值；枚举值写错则会在它的反序列化器里抛出异常，连带让整次轮询中断。关于如何让 Sonarr 或 Radarr 指向 zurg，请参阅 [sabnzbd.md](../guides/sonarr-radarr.md)。
+这里记录了 `internal/sabnzbd` 为什么会返回现在这种结构，作为依据。修改该包中的任何内容前，
+请先阅读这里对应的段落，弄清客户端如何处理该字段。结构标签写错不会报错，只会让客户端读到零值；
+枚举值写错则会在其反序列化器中抛出异常，并连带中断整个轮询。关于如何让 Sonarr 或 Radarr 指向 zurg，
+请参阅 [sabnzbd.md](../guides/sonarr-radarr.md)。
 
-除非某个小节另有说明，**两个仓库中的 SAB 文件除了 UTF-8 BOM 以及 `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie` 的重命名之外，字节完全一致，行号也一一对应。** 因此，每一条 `Sabnzbd*` 引用都同时适用于两个仓库的同一行。两个仓库中的路径都是 `src/NzbDrone.Core/Download/Clients/Sabnzbd/...`。已核实的差异记录在 §6 中。
+除非某个章节另有说明，**两个仓库中的 SAB 文件除了 UTF-8 BOM
+以及 `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie` 的重命名之外，字节完全相同，行号也一一对应。**
+因此，所有 `Sabnzbd*` 的引用同时适用于两个仓库的同一行。
+两个仓库中的路径都是 `src/NzbDrone.Core/Download/Clients/Sabnzbd/...`。已验证的差异记录在第 6 节。
 
-这里没有任何关于 SAB 本身的推测：每一条论断都描述的是*客户端*的行为。凡是涉及 Newtonsoft.Json 或 .NET 运行时语义（而不是 Sonarr 代码）的地方，我都会明确说明。
+这里的内容都不是对 SAB 本身的猜测：每一条论述描述的都是*客户端*的行为。
+凡是涉及 Newtonsoft.Json 或 .NET 运行时语义（而非 Sonarr 代码）的地方，我都会明确说明。
+
+---
 
 ## 0. 传输层规则（这些规则最先生效） {#0-transport-level-rules-these-bite-first}
 
@@ -44,13 +54,11 @@ private HttpRequestBuilder BuildRequest(string mode, SabnzbdSettings settings)
 
 ### 0.2 始终返回 HTTP 200，即使出错也是如此 {#02-always-answer-http-200--even-for-errors}
 
-`HttpClient.Execute` 会对任何 >= 400 的状态码抛出异常（`src/NzbDrone.Common/Http/HttpClient.cs:106-121`；
+`HttpClient.Execute` 在任何状态码 >= 400 时都会抛出异常（`src/NzbDrone.Common/Http/HttpClient.cs:106-121`；
 `HttpResponse.cs:54` — `HasHttpError => (int)StatusCode >= 400`；429 会变成 `TooManyRequestsException`）。
 `SabnzbdProxy.ProcessRequest`（`SabnzbdProxy.cs:199-215`）会把它转换成 `DownloadClientException("Unable to connect to SABnzbd, {0}")`。
 
-`HttpException` 的消息是 `"HTTP request failed: [401:Unauthorized] [GET] at [url]"`（`src/NzbDrone.Common/Http/HttpException.cs:18`），**消息里不包含响应体**。所以返回 `{"error":"API Key Incorrect"}` 的 401 不会被 `TestAuthentication` 识别（`Sabnzbd.cs:424,429` 是通过 `ex.Message` 来匹配的），连接测试会改为显示通用的 "Test was aborted due to an error"。
-
-**模拟 SAB：返回 HTTP 200 加上 `{"status": false, "error": "..."}`。**
+`HttpException` 的消息是 `"HTTP request failed: [401:Unauthorized] [GET] at [url]"`（`src/NzbDrone.Common/Http/HttpException.cs:18`）——**消息里不包含响应正文**。所以返回 `{"error":"API Key Incorrect"}` 的 401 不会被 `TestAuthentication` 识别（`Sabnzbd.cs:424,429` 是按 `ex.Message` 匹配的），连接测试会改为显示通用的 "Test was aborted due to an error"。**要模拟 SAB：返回 HTTP 200 加 `{"status": false, "error": "..."}`。**
 
 ### 0.3 反序列化器设置（决定所有字段名和类型的问题） {#03-deserializer-settings-drives-every-field-name-and-type-question}
 
@@ -356,10 +364,11 @@ foreach (var downloadClientItem in GetQueue().Concat(GetHistory()))
 
 ### 1.11 代理中存在但从未被调用的模式 {#111-modes-that-exist-in-the-proxy-but-are-never-called}
 
-- `mode=retry&value={id}`（`SabnzbdProxy.cs:148-160`，响应 `{status, nzo_id}` →
-  `Responses/SabnzbdRetryResponse.cs`）。`ISabnzbdProxy.RetryDownload` 在两个仓库中都**没有调用方**。
-- `Responses/SabnzbdCategoryResponse.cs`（`{"categories": [...]}`，即 `mode=get_cats`）在两个仓库中**完全没有被引用**。
-- `Sabnzbd.ValidatePath`（`Sabnzbd.cs:576-592`）是 private 的，而且从未被调用（死代码）。
+- `mode=retry&value={id}`（`SabnzbdProxy.cs:148-160`，响应 `{status, nzo_id}` → `Responses/SabnzbdRetryResponse.cs`）。`ISabnzbdProxy.RetryDownload` 在两个仓库中都**没有调用方**。
+- `Responses/SabnzbdCategoryResponse.cs`（`{"categories": [...]}`，即 `mode=get_cats`）在两个仓库中都**完全没有被引用**。
+- `Sabnzbd.ValidatePath`（`Sabnzbd.cs:576-592`）是私有方法，从未被调用（已失效）。
+
+---
 
 ## 2. `SabnzbdDownloadStatus` 和 `SabnzbdPriority` — 确切成员，未知值和 null 的处理 {#2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling}
 
@@ -879,8 +888,8 @@ Sonarr `src/NzbDrone.Core/MediaFiles/EpisodeImport/ImportApprovedEpisodes.cs:139
 
 ### 5.5 移动失败时会回退为复制吗？ — **不会。移动失败就是导入失败。** {#55-does-a-failed-move-fall-back-to-a-copy--no-a-failed-move-is-a-failed-import}
 
-`src/NzbDrone.Common/Disk/DiskTransferService.cs`（两个仓库中的内容逐字节相同，已核对）。
-`TransferFile`，`:256-392`；`TransferMode.Move` 分支位于 `:360-389`：
+`src/NzbDrone.Common/Disk/DiskTransferService.cs`（两个仓库中字节完全相同，已验证）。
+`TransferFile`，`:256-392`；`TransferMode.Move` 分支在 `:360-389`：
 
 ```csharp
 if (mode.HasFlag(TransferMode.Move))
@@ -905,9 +914,8 @@ if (mode.HasFlag(TransferMode.Move))
 }
 ```
 
-- **唯一**的复制回退是 `:378-385` 处的 `isCifs && !isSameMount` 特殊情况，它依据 `targetMount.DriveFormat == "cifs"`（`:342`）判断。这个分支是*事先*根据驱动器格式选定的，而不是对失败做出的反应。
-
-- `TryMoveFileVerified`（`:487-503`）会捕获异常，调用 `RollbackPartialMove`（如果异常是 `FileAlreadyExistsException` 则除外），然后**重新抛出**：
+- **唯一**的复制回退是 `:378-385` 的 `isCifs && !isSameMount` 特殊情况，判断依据是 `targetMount.DriveFormat == "cifs"`（`:342`）。它是*事先*根据盘符格式选定的，而不是对失败的反应。
+- `TryMoveFileVerified`（`:487-503`）会捕获异常，调用 `RollbackPartialMove`（如果异常不是 `FileAlreadyExistsException`），然后**重新抛出**：
 
 ```csharp
 private void TryMoveFileVerified(string sourcePath, string targetPath, long originalSize)
@@ -925,17 +933,15 @@ private void TryMoveFileVerified(string sourcePath, string targetPath, long orig
 }
 ```
 
-- `VerifyFile`（`:505-524`）会比较目标文件大小和源文件大小，休眠 3 秒（`WaitForIO`，`:467-471`），再检查一次，然后抛出 `IOException("File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.")`。
-- 这个 `IOException` 会经 `EpisodeFileMovingService.TransferFile`（`:151`）向上传播，进入 `ImportApprovedEpisodes.cs:218-222` 中的通用 `catch (Exception e)`（Radarr 中是 `:197-201`），生成 `ImportResult(importDecision, "Failed to import episode")` 或 `"Failed to import movie"`。**不会尝试复制。**
-- 同一方法中的其他预检 `IOException`：源路径与目标路径相同（`:270`、`:277`），以及 "Destination cannot be a child of the source"（`:312-315`）。
+- `VerifyFile`（`:505-524`）会比较目标大小和源大小，等待 3 秒（`WaitForIO`，`:467-471`），再次检查，然后抛出 `IOException("File move incomplete, data loss may have occurred. [{target}] was {n} bytes long instead of the expected {m}.")`。
+- 这个 `IOException` 会沿着 `EpisodeFileMovingService.TransferFile`（`:151`）往上传，进入 `ImportApprovedEpisodes.cs:218-222`（Radarr 是 `:197-201`）中的通用 `catch (Exception e)`，最终生成 `ImportResult(importDecision, "Failed to import episode")` / `"Failed to import movie"`。**不会尝试复制。**
+- 同一个方法里其他的预检 `IOException`：源和目标相同（`:270`、`:277`），以及 "Destination cannot be a child of the source"（`:312-315`）。
 
-注意，这是 .NET 运行时的特性，而不是 Sonarr 的代码：`DiskProviderBase.MoveFileInternal`（`src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301`）只是普通的 `File.Move`，而在 Unix 上，当 `rename()` 返回 `EXDEV` 时，.NET 会回退为复制后删除。所以跨文件系统的移动通常仍会成功，但这是*运行时*的回退，而不是 Sonarr 的回退。真正不会被容忍的是目标大小与源大小不一致，或者 `File.Move` 本身抛出的任何异常（EACCES、EPERM、源端的 EROFS 等）。
+有个注意点，它是 .NET 运行时的特性，不是 Sonarr 的代码：`DiskProviderBase.MoveFileInternal`（`src/NzbDrone.Common/Disk/DiskProviderBase.cs:293-301`）就是一个普通的 `File.Move`，而在 Unix 上，当 `rename()` 返回 `EXDEV` 时，.NET 会回退为 copy+delete。所以跨文件系统的移动通常仍然能成功，但这是*运行时*的回退，不是 Sonarr 的回退。不能容忍的情况是目标大小和源大小不一致，或者 `File.Move` 本身抛出的任何异常（EACCES、EPERM、源端的 EROFS 等）。
 
-`TransferFolder`（`:44-137`）被其他代码路径使用；注意 `:124-131`：文件夹移动之后，如果仍有超过 100 MB 的文件留在源目录中，它会拒绝删除源文件夹（`IOException("Large files still exist in {sourcePath} after folder move, not deleting source folder")`）。
+`TransferFolder`（`:44-137`）被其他代码路径使用；注意 `:124-131`：文件夹移动之后，如果还剩超过 100 MB 的文件，它会拒绝删除源文件夹（`IOException("Large files still exist in {sourcePath} after folder move, not deleting source folder")`）。
 
 ---
-
-（之前的译文被拒绝了：长度比例只有 0.12。请保持结构完全不变。）
 
 ## 6. 两项健康检查 {#6-the-two-health-checks}
 
@@ -993,15 +999,14 @@ public static bool IsParentPath(this string parentPath, string childPath)
 两个版本都会在 `ProviderUpdatedEvent` / `ProviderDeletedEvent` / `ModelEvent<RootFolder>` /
 `ModelEvent<RemotePathMapping>` 事件时重新运行；Radarr 还在 `:17` 行添加了 `[CheckOn(typeof(ProviderAddedEvent<IDownloadClient>))]`。结果为 `HealthCheckResult.Warning`，锚点为 `#downloads-in-root-folder`。消息中，Sonarr 插入 `folder.FullPath`，Radarr 插入 `folder.Path`（两者都在 `:60` 行）。两个版本都会静默忽略 `DownloadClientException` 和 `HttpRequestException`（仅记录 debug 日志），其他异常则作为错误记录。
 
-（之前的译文被拒绝：代码片段不一致。请完全保持结构。）
-
 ### 6.2 `RemotePathMappingCheck` — 本地客户端路径（`src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs`） {#62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs}
 
-在 `:51-54` 处直接短路返回：如果 `EnableCompletedDownloadHandling` 关闭，这个检查什么都不做。
+在 `:51-54` 处短路：如果 `EnableCompletedDownloadHandling` 关闭，这个检查什么都不做。
 
 对 `client.GetStatus().OutputRootFolders` 中的每个 `folder`：
 
-1. **`!folder.IsValid`**（`:68`）— `OsPath.IsValid` 即 `_path.IsPathValid(PathValidationType.CurrentOs)`（`OsPath.cs:228`）。在非 Windows 系统上，它实际上就是检查 `path.StartsWith("/")`，外加一次 `Path.GetInvalidPathChars()` 扫描（`PathExtensions.cs:143-182`、`:403-411`）。依次报的错误如下：
+1. **`!folder.IsValid`**（`:68`）— `OsPath.IsValid` = `_path.IsPathValid(PathValidationType.CurrentOs)`
+   （`OsPath.cs:228`）。在非 Windows 系统上，这相当于 `path.StartsWith("/")` 加上 `Path.GetInvalidPathChars()` 扫描（`PathExtensions.cs:143-182`，`:403-411`）。错误按以下顺序检查：
    - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage`（Radarr 中的键名：`RemotePathMappingCheckWrongOSPath`），锚点 `#bad-remote-path-mapping`
    - `_osInfo.IsDocker` → …`BadDockerPath`，锚点 `#docker-bad-remote-path-mapping`
    - 其他情况 → …`LocalWrongOSPath`，锚点 `#bad-download-client-settings`
@@ -1010,39 +1015,46 @@ public static bool IsParentPath(this string parentPath, string childPath)
    - `!status.IsLocalhost` → …`LocalFolderMissing`，`#bad-remote-path-mapping`
    - 其他情况 → …`GenericPermissions`，`#permissions-error`
 
-**对于本地客户端（`IsLocalhost` 为 true，且不在 Docker 中），这实际上只有两个要求：** 上报的输出根文件夹必须是 *Sonarr/Radarr 所运行的操作系统* 上的绝对路径，而且它必须 **在 Sonarr/Radarr 所在主机上作为目录存在**。`/mnt/zurg/__magic__/__all__` 必须对 *arr 进程可见，而不只是对模拟器可见。**这里没有可写性检查。**
+**对于本地客户端（`IsLocalhost` 为 true，且不是 Docker）来说，这实际上只有两个要求：**
+报告的输出根文件夹必须是 Sonarr/Radarr 运行所在操作系统上的绝对路径，并且必须在 Sonarr/Radarr 主机上作为目录**存在**。`/mnt/zurg/__magic__/__all__` 必须对 *arr 进程可见，而不仅仅是对模拟器可见。**这里没有任何可写性检查。**
 
-事件驱动的重载（`:178-368`）会在 `EpisodeImportFailedEvent` 触发（Radarr 中为 `MovieImportFailedEvent`），而且值得注意的是，它会再次调用 `client.GetItems()`，以查找失败下载的 `OutputPath`（`:232`）。
+事件驱动的重载（`:178-368`）会在 `EpisodeImportFailedEvent`（Radarr：`MovieImportFailedEvent`）触发时运行，值得注意的是，它还会再次调用 `client.GetItems()`，以查找失败下载的 `OutputPath`（`:232`）。
 
-没有任何健康检查要求输出文件夹 *可写*。`FolderWritable`（Sonarr 中为 `DiskProviderBase.cs:126-143`，Radarr 中为 `:127-144`）——它会写入并删除 `sonarr_write_test.txt` / `radarr_write_test.txt`——它被用于 `RootFolderService.Add`（Sonarr 的 `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`）以及 `DownloadClientBase.TestFolder`（`:167-187`）。**SAB 客户端从不调用 `TestFolder`。**
+没有任何健康检查要求输出文件夹可写。`FolderWritable`（Sonarr 的 `DiskProviderBase.cs:126-143` / Radarr 的 `:127-144`）会写入并删除 `sonarr_write_test.txt` / `radarr_write_test.txt`。它被 `RootFolderService.Add`（Sonarr `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`）以及 `DownloadClientBase.TestFolder`（`:167-187`）使用，而 **`TestFolder` 从不被 SAB 客户端调用。**
+
+---
 
 ## 7. Sonarr 与 Radarr — 完整差异对比 {#7-sonarr-vs-radarr--the-complete-diff}
 
-**除了 Sonarr 副本带有 UTF-8 BOM 之外，字节完全相同**（因此行号完全对应）：
+每个抓取的文件都做了 diff。结果如下：
 
-`SabnzbdCategory.cs`（两边都没有 BOM，真正完全相同）、`SabnzbdDownloadStatus.cs`、
-`SabnzbdPriority.cs`、`SabnzbdFullStatus.cs`、`SabnzbdJsonError.cs`、`SabnzbdQueue.cs`、
-`SabnzbdQueueItem.cs`、`SabnzbdHistory.cs`、`SabnzbdHistoryItem.cs`、
-`JsonConverters/*.cs`（全部三个）、`Responses/*.cs`（全部六个）、
+**除了 Sonarr 副本带有 UTF-8 BOM 之外，字节完全相同**（因此行号完全一致）：
+
+`SabnzbdCategory.cs`（两边都没有 BOM，确实完全相同）、`SabnzbdDownloadStatus.cs`，
+`SabnzbdPriority.cs`、`SabnzbdFullStatus.cs`、`SabnzbdJsonError.cs`、`SabnzbdQueue.cs`，
+`SabnzbdQueueItem.cs`、`SabnzbdHistory.cs`、`SabnzbdHistoryItem.cs`，
+`JsonConverters/*.cs`（三个都是）、`Responses/*.cs`（六个都是）、
 `src/NzbDrone.Common/Disk/DiskTransferService.cs`、`src/NzbDrone.Core/Download/DownloadEventHub.cs`。
 
 **仅因 `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie` 重命名而不同（行数不变，行号相同）：**
 
-- `Sabnzbd.cs` — `:40-52`（`AddFromNzbFile`；Radarr 的近期判断是 `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`，Sonarr 则是 `remoteEpisode.IsRecentEpisode()`）、`:190`、`:251`、`:265/269/273`、`:458`，以及 `TestCategory` 中每个 `NzbDroneValidationFailure` 的字段名（`"TvCategory"` → `"MovieCategory"`）。
-- `SabnzbdProxy.cs` — `:50`、`:122-124`、`:138-140`。
-- `SabnzbdSettings.cs` — 默认值 `TvCategory = "tv"` 与 `MovieCategory = "movies"`；`RecentTvPriority`/`OlderTvPriority` 与 `RecentMoviePriority`/`OlderMoviePriority`（两者默认都是 `(int)SabnzbdPriority.Default`）。验证器其他部分相同：`Host` 有效，`Port` 为 1–65535，`ApiKey` 在 username 为空时必填，`Username`/`Password` 在 ApiKey 为空时必填，category 的 `NotEmpty` **作为警告**。
-- `UsenetClientBase.cs` — Radarr 在从索引器获取 NZB 时还会设置 `request.AllowAutoRedirect = true`（`:51`），并把 HTTP `410 Gone` 当作 `404` 处理（`:63`）。**这与索引器有关，与 SAB 无关。**
-- `DownloadClientBase.cs` — 仅 `TestFolder` 详细文本中字面的 "Sonarr"/"Radarr" 不同。
-- `RemotePathMappingCheck.cs` — 本地化键名（`RemotePathMapping*HealthCheckMessage` 与 `RemotePathMappingCheck*`）、`EpisodeImportFailedEvent` 与 `MovieImportFailedEvent`，以及 Radarr 额外的 `[CheckOn(ProviderAddedEvent<IDownloadClient>)]`。**谓词完全相同。**
-- `DiskProviderBase.cs` — `FolderWritable` 的探测文件名为 `sonarr_write_test.txt` 与 `radarr_write_test.txt`（Sonarr 在 `:132`，Radarr 在 `:133`）。
+- `Sabnzbd.cs`：`:40-52`（`AddFromNzbFile`；Radarr 的新近性判断是 `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`，Sonarr 的是 `remoteEpisode.IsRecentEpisode()`）、`:190`、`:251`、`:265/269/273`、`:458`，以及 `TestCategory` 中每个 `NzbDroneValidationFailure` 的字段名（`"TvCategory"` → `"MovieCategory"`）。
+- `SabnzbdProxy.cs`：`:50`、`:122-124`、`:138-140`。
+- `SabnzbdSettings.cs`：默认值 `TvCategory = "tv"` 对比 `MovieCategory = "movies"`；`RecentTvPriority`/`OlderTvPriority` 对比 `RecentMoviePriority`/`OlderMoviePriority`（两者默认都是 `(int)SabnzbdPriority.Default`）。验证器其余部分相同：`Host` 有效、`Port` 为 1–65535、`ApiKey` 在用户名为空时必填、`Username`/`Password` 在 ApiKey 为空时必填，分类的 `NotEmpty` **以警告形式**出现。
+- `UsenetClientBase.cs`：从索引器获取 NZB 时，Radarr 还会设置 `request.AllowAutoRedirect = true`（`:51`），并把 HTTP `410 Gone` 当作 `404` 处理（`:63`）。**这与索引器有关，而不是 SAB。**
+- `DownloadClientBase.cs`：只有 `TestFolder` 详细信息文本中的字面量 "Sonarr"/"Radarr" 不同。
+- `RemotePathMappingCheck.cs`：本地化键名不同（`RemotePathMapping*HealthCheckMessage` 对比 `RemotePathMappingCheck*`）、`EpisodeImportFailedEvent` 对比 `MovieImportFailedEvent`，另外 Radarr 多了一个 `[CheckOn(ProviderAddedEvent<IDownloadClient>)]`。**判断条件完全相同。**
+- `DiskProviderBase.cs`：`FolderWritable` 的探测文件不同，`sonarr_write_test.txt` 对比 `radarr_write_test.txt`（Sonarr 在 `:132`，Radarr 在 `:133`）。
 
 **真正的行为差异——只有一处：**
 
-- **`DownloadClientRootFolderCheck.cs:51`。** Sonarr 只在 `PathEquals` 时发出警告；Radarr 还会在某个根文件夹是输出文件夹的祖先时发出警告。完整对照表见 §6.1。
+- **`DownloadClientRootFolderCheck.cs:51`。** Sonarr 只在 `PathEquals` 时发出警告；Radarr 还会在根文件夹是输出文件夹的祖先目录时发出警告。完整对照表见 §6.1。
 
-除上述之外的一切——模式、参数、JSON 结构、枚举、转换器、`CheckForError`、`RemoveItem`、`DeleteItemData`、传输模式、`DiskTransferService`——都相同。**一个模拟器同时服务两者。**
+其他所有内容（模式、参数、JSON 结构、枚举、转换器、`CheckForError`、`RemoveItem`、`DeleteItemData`、传输模式、`DiskTransferService`）都完全相同。**同一个模拟器同时服务两者。**
 
 两者的配置默认值相同：`DownloadClientHistoryLimit = 60`、`RemoveCompletedDownloads = true`、`RemoveFailedDownloads = true`。
+
+---
 
 ## 8. 最小但完整的示例负载 {#8-minimal-but-complete-example-payloads}
 
@@ -1102,8 +1114,6 @@ public static bool IsParentPath(this string parentPath, string childPath)
 - `pre_check: false` 会跳过 `TestGlobalConfig` 里的 `HasVersion(1,1)` 往返检查（`Sabnzbd.cs:443`）。
 - `history_retention_option: "all"` 会让 `RemovesCompletedDownloads == false`（`Sabnzbd.cs:546-547`），所以不会出现健康检查警告。
 - `complete_dir` 是绝对路径，`IsRooted` 为 true，因此永远不会去检查 `mode=fullstatus` 或 `queue.my_home`（`Sabnzbd.cs:220`）。
-
-（之前的译文被拒绝了：代码片段不一致（`enable_*_sorting: false`）。请保持结构完全一致。）
 
 ### 8.3 `mode=fullstatus&skip_dashboard=1`
 

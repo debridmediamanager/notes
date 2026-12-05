@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -638,6 +638,7 @@ Z:/__magic__/__all__</code></pre>
 </div>
 </retype-table>
 <h2 id="4-make-the-root-folders">4. Buat root folder</h2>
+<p>Buat foldernya dulu sebelum menambahkannya, karena dialog Add Root Folder di *arr menelusuri filesystem yang sedang berjalan dan tidak akan menampilkan folder yang belum ada.</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-dan-macos-2">
 <template #title>Linux dan macOS</template>
@@ -657,10 +658,10 @@ $ ls -d /mnt/zurg_qbt/__magic__/tv /mnt/zurg_qbt/__magic__/movies
 <p>Atau buat kedua folder itu lewat Explorer.</p>
 </doc-tab>
 </doc-tabs>
-<p>Ganti <code translate="no" v-pre>/mnt/zurg_qbt</code> dengan <code translate="no" v-pre>mount_path</code> milikmu sendiri. Jika tidak diisi, nilainya <code translate="no" v-pre>/mnt/zurg</code> di Linux, <code translate="no" v-pre>/Volumes/Zurg</code> di macOS, dan <code translate="no" v-pre>Z:</code> di Windows.</p>
-<p><strong>Folder root harus berada di samping save path, bukan di save path dan bukan di atasnya.</strong> Aturannya sama dengan panduan Usenet, dengan alasan yang sama: zurg melaporkan <code translate="no" v-pre>__magic__/__all__</code> sebagai save path. Kedua client akan memunculkan pemeriksaan kesehatan jika folder root <em>adalah</em> folder output download client. Radarr juga memunculkannya jika folder root <em>berisi</em> folder tersebut. Folder yang bersaudara tidak memicu keduanya. <a href="../sonarr-radarr/#4-make-the-root-folders">Panduan itu</a> berisi tangkapan layar tentang kesalahan ini.</p>
-<p>Ada alasan kedua yang khusus untuk torrent. Pemindahan yang tujuannya di luar <code translate="no" v-pre>__magic__</code> adalah pemindahan antar dua filesystem, yang berarti salinan. Menyalin dari mount debrid akan membaca seluruh rilis lewat jaringan. <code translate="no" v-pre>Remove Completed</code> yang tetap aktif (<doc-anchor-trigger to="#if-the-import-copies-instead-of-moving">di bawah</doc-anchor-trigger>) membuat impor tetap berupa ganti nama. Folder root di luar namespace akan membatalkan itu juga.</p>
-<p>Pemindahan antar dua volume juga merupakan salinan. Ini penting di Docker. Langkah 8 membahasnya.</p>
+<p>Ganti <code translate="no" v-pre>/mnt/zurg_qbt</code> dengan <code translate="no" v-pre>mount_path</code> Anda sendiri. Jika tidak diatur, nilainya <code translate="no" v-pre>/mnt/zurg</code> di Linux, <code translate="no" v-pre>/Volumes/Zurg</code> di macOS, dan <code translate="no" v-pre>Z:</code> di Windows.</p>
+<p><strong>Root folder ditaruh di sebelah save path, bukan di save path itu sendiri dan bukan di atasnya.</strong> Aturannya sama dengan panduan Usenet, dengan alasan yang sama: zurg melaporkan <code translate="no" v-pre>__magic__/__all__</code> sebagai save path, kedua client akan memunculkan health check jika root folder <em>sama dengan</em> folder output download client, Radarr juga memunculkannya jika root folder <em>berisi</em> folder itu, sedangkan folder yang bersebelahan tidak memicu keduanya. <a href="../sonarr-radarr/#4-make-the-root-folders">Panduan itu</a> punya tangkapan layar tentang kesalahan ini.</p>
+<p>Ada alasan kedua yang khusus untuk torrent: perpindahan yang tujuannya di luar <code translate="no" v-pre>__magic__</code> adalah perpindahan antar dua filesystem, dan itu berarti copy. Copy dari mount debrid membaca seluruh release lewat jaringan. Opsi <code translate="no" v-pre>Remove Completed</code> yang tetap aktif (<doc-anchor-trigger to="#if-the-import-copies-instead-of-moving">di bawah</doc-anchor-trigger>) membuat impor tetap berupa rename. Root folder di luar namespace akan membatalkan itu juga.</p>
+<p>Perpindahan antar dua volume juga merupakan copy. Ini penting di Docker. Langkah 8 membahasnya.</p>
 <h2 id="5-add-the-client-in-sonarr">5. Tambahkan client di Sonarr</h2>
 <p>Sonarr yang baru dipasang langsung menampilkan layar first-run yang memblokir semua akses. Pilih <strong>Forms (Login Page)</strong>, isi username dan password, lalu klik <strong>Save</strong>.</p>
 <figure class="content-center">

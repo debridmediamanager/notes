@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -534,11 +534,11 @@ qbittorrent:
 <li><strong>Mantenha <code translate="no" v-pre>magic.enabled: true</code></strong> se algum dia você quiser que o Sonarr ou o Radarr importem a partir desta máquina. Uma importação é um rename dentro de <code translate="no" v-pre>__magic__</code>, e sem isso cada importação vira um download completo. O mesmo vale para o passo de Usenet abaixo.</li>
 </ul>
 <h3 id="start-it-and-read-the-log">Inicie e leia o log</h3>
-<p>Por enquanto, inicie o zurg do jeito simples: uma janela do PowerShell na pasta:</p>
+<p>Inicie o zurg do jeito simples por enquanto: uma janela do PowerShell na pasta:</p>
 <div id="start-it-and-read-the-log-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">PS C:\Users\you\zurg&gt; .\zurg.exe --config config.yml</code></pre>
 </doc-codeblock></div>
-<p>A primeira coisa que ele faz é o teste de rede do Real-Debrid: ele desbloqueia links de teste em todas as regiões de download e mede a latência, o que leva uns vinte segundos. Depois, as linhas que importam:</p>
+<p>A primeira coisa que ele faz é o teste de rede do Real-Debrid. Ele desbloqueia links de teste em cada região de download e mede a latência, o que leva uns vinte segundos. Depois vêm as linhas que importam:</p>
 <div id="start-it-and-read-the-log-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">INFO  network_test  Network test completed!
 INFO  zurg          Provider realdebrid ready (type=realdebrid)
@@ -548,12 +548,11 @@ INFO  router.qbittorrent  qBittorrent: generated an API key in data/qbittorrent-
 INFO  zurg          Starting server on http://[::]:9999
 INFO  rclone        rclone started with mount Z:, union local C:\Users\you\zurg\data\local</code></pre>
 </doc-codeblock></div>
-<p>O log nunca mostra a chave em si. Ela fica em <code translate="no" v-pre>data\qbittorrent-apikey</code>. Depois começa a varredura da biblioteca: na primeira vez, o zurg lê todos os torrents da conta, e em contas grandes isso demora um pouco. A varredura divide o limite de API do provedor com tudo o mais que roda na conta.</p>
-<p><strong>Enquanto a varredura roda, <code translate="no" v-pre>__magic__</code> responde <em>Library is still loading</em>.</strong> Isso é esperado, não é um erro.</p>
-<p>Um aviso que você pode ver, conhecido e não fatal:</p>
+<p>O log nunca mostra a chave em si. Ela fica em <code translate="no" v-pre>data\qbittorrent-apikey</code>. Em seguida começa a leitura da biblioteca: na primeira vez, o zurg lê todos os torrents da conta, e numa conta grande isso demora um pouco. Essa leitura divide o orçamento de API do provedor com tudo o que mais está na conta. <strong>Enquanto ela roda, <code translate="no" v-pre>__magic__</code> responde <em>Library is still loading</em>.</strong> Isso é esperado, não é um erro.</p>
+<p>Um aviso que você pode ver, conhecido e que não é fatal:</p>
 <retype-table copy-text="| Aviso | O que é |
 |---|---|
-| `Debug logging is enabled` | A configuração gerada vem detalhada por padrão. Adicione `log_level: INFO` para deixar o log mais silencioso. |">
+| `Debug logging is enabled` | A configuração gerada é detalhada por padrão. Adicione `log_level: INFO` para deixar o log mais silencioso. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -565,15 +564,15 @@ INFO  rclone        rclone started with mount Z:, union local C:\Users\you\zurg\
 <tbody>
 <tr>
 <td><code translate="no" v-pre>Debug logging is enabled</code></td>
-<td>A configuração gerada vem detalhada por padrão. Adicione <code translate="no" v-pre>log_level: INFO</code> para deixar o log mais silencioso.</td>
+<td>A configuração gerada é detalhada por padrão. Adicione <code translate="no" v-pre>log_level: INFO</code> para deixar o log mais silencioso.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
 <figure class="content-center">
-    <img src="../../../assets/windows-setup/20-console-rd.webp" alt="zurg rodando em uma janela do PowerShell" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">zurg rodando em uma janela do PowerShell</figcaption>
+    <img src="../../../assets/windows-setup/20-console-rd.webp" alt="zurg em uma janela do PowerShell" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">zurg em uma janela do PowerShell</figcaption>
 </figure>
 <h3 id="the-dashboard">O painel</h3>
 <p><code translate="no" v-pre>http://localhost:9999/</code> — tamanho da biblioteca subindo conforme a varredura avança, tráfego servido, memória. Os <strong>Quick Links</strong> são toda a interface: Torrent Manager, Config, Directories, Magic, Logs.</p>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -738,10 +738,12 @@
 <p>Его представление дубликатов — <code translate="no" v-pre>internal/duplicates</code>. <code translate="no" v-pre>internal/arrinventory</code> и читатели <code translate="no" v-pre>Inventory</code> рядом с адаптерами Radarr и Sonarr читают каждый файл, который хранит *arr, только для чтения и не участвуют в получении релизов. <code translate="no" v-pre>magic.Resolver.HolderOf</code> прослеживает путь каждого файла до релиза, из которого он пришёл, а пакет группирует релизы, которые могут содержать один и тот же фильм или одни и те же эпизоды. Группировка идёт по названиям, IMDb id и истории *arr. Используется ли релиз, решают только прослеженные пути.</p>
 <p><code translate="no" v-pre>internal/static</code> встраивает CSS, favicon, логотип и robots.txt через <code translate="no" v-pre>go:embed</code>, так что бинарник самодостаточен.</p>
 <h2 id="layer-5--the-mount">Уровень 5 — Монтирование</h2>
-<p><code translate="no" v-pre>internal/rclone</code> управляет rclone как подпроцессом: собирает команду монтирования (WebDAV-удалённый сервер, указывающий на собственный <code translate="no" v-pre>/dav/</code> zurg), запускает и останавливает её, проверяет состояние каждые 30 с и перезапускает при сбое. Задержка между перезапусками растёт экспоненциально, от 1 с до 60 с.</p>
-<p>При старте выбирается временный RC-порт из диапазона 49152–65535 для сброса VFS-кэша и запросов статуса. Сброс важен в двух моментах: когда загрузка кэшированной библиотеки завершится и ещё раз после первого полного обновления. Иначе частичные списки, которые монтирование успело взять посреди загрузки, будут висеть всё время, пока действует <code translate="no" v-pre>--dir-cache-time</code>.</p>
-<p>Учётные данные передаются через переменные окружения, никогда через командную строку.</p>
-<p><code translate="no" v-pre>Controller</code> — это интерфейс, которым пользуются обработчики и дашборд. <code translate="no" v-pre>Runner</code> и <code translate="no" v-pre>Command</code> абстрагируют управление процессами для тестов.</p>
+<p><code translate="no" v-pre>internal/rclone</code> контролирует rclone как подпроцесс: строит команду mount
+(WebDAV-remote, указывающий на собственный <code translate="no" v-pre>/dav/</code> zurg), запускает и останавливает её,
+проверяет состояние каждые 30 с с экспоненциальной задержкой перед перезапуском (от 1 с до 60 с)
+и перезапускает при сбое.</p>
+<p>Случайный RC-порт из диапазона 49152–65535 выбирается при запуске для сброса кеша VFS и запросов статуса. Сброс важен в два момента: когда кешированная библиотека закончила загрузку, и снова после первого полного обновления. Иначе частичные списки, которые mount успел захватить во время загрузки, останутся на весь <code translate="no" v-pre>--dir-cache-time</code>.</p>
+<p>Учётные данные передаются через переменную окружения, никогда через командную строку. <code translate="no" v-pre>Controller</code> — это интерфейс, который используют обработчики и панель управления. <code translate="no" v-pre>Runner</code> и <code translate="no" v-pre>Command</code> абстрагируют управление процессами для тестов.</p>
 <h2 id="layer-6--media-servers">Уровень 6 — Медиасерверы</h2>
 <p>Два разных понятия имеют одно и то же слово «Plex»:</p>
 <ul>

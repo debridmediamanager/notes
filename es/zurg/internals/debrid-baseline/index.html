@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062248605" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769048985" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1552,34 +1552,36 @@ decenas de miles de elementos de Plex en <code translate="no" v-pre>fun</code>.<
 </retype-table>
 <p><strong>Un escaneo no deja sin recursos a un stream.</strong> El espectador mantiene prácticamente todo su throughput, y su time-to-first-byte incluso mejora (de 1.18 s a 0.15 s) porque para entonces el enlace ya está caliente. Es el único punto en el que la ruta de debrid se comporta mejor de lo que se temía.</p>
 <h2 id="defects-this-run-surfaced">Defectos que sacó a la luz esta ejecución</h2>
+<p>Ordenados por lo que cuestan.</p>
 <ol>
 <li>
-<p><strong>Un 503 transitorio deja un release como una carpeta vacía.</strong> 85 x 503 durante una compilación en frío dejó 84 releases en <code translate="no" v-pre>broken_torrent</code>, y un release roto aparece sin archivos dentro. Con repair desactivado nunca se limpia; con repair activado solo se limpia cuando una pasada llega hasta él. En TorBox no existe ninguna ruta de re-verificación (<code translate="no" v-pre>StoredLinksCanRot: false</code>), y el único release roto allí seguía roto 68 minutos después, mientras el proveedor lo reportaba como cacheado y presente.</p>
+<p><strong>Un 503 transitorio deja una release como carpeta vacía.</strong> 85 x 503 durante una construcción en frío dejaron 84 releases en <code translate="no" v-pre>broken_torrent</code>, y una release rota aparece sin archivos dentro. Con la reparación desactivada nunca se limpia; con la reparación activada solo se limpia cuando una pasada llega hasta ella. En TorBox no hay ninguna ruta de re-verificación (<code translate="no" v-pre>StoredLinksCanRot: false</code>), y la única release rota allí seguía rota 68 minutos después, aunque el proveedor la reportaba como cacheada y presente.</p>
 </li>
 <li>
-<p><strong>La limpieza de entradas de descarga está rota, y el coste se acumula.</strong> 3,992 <code translate="no" v-pre>unrestrict/link</code> frente a 23 <code translate="no" v-pre>downloads/delete</code>, y <strong>22 de esos 23 devolvieron 404</strong>: la limpieza borra ids que no existen. La cuenta pasó de 12,469 entradas a <strong>18,768</strong> en dos compilaciones en frío más, y zurg pagina la lista completa al arrancar de 5,000 en 5,000, así que la fuga se convierte en un coste de arranque que crece con ella.</p>
+<p><strong>La limpieza de entradas de descarga está rota, y el coste se acumula.</strong> 3.992 llamadas a <code translate="no" v-pre>unrestrict/link</code> frente a 23 <code translate="no" v-pre>downloads/delete</code>, y <strong>22 de esas 23 devolvieron 404</strong>: la limpieza borra ids que no existen. La cuenta pasó de 12.469 entradas a <strong>18.768</strong> en dos construcciones en frío más, y zurg pagina toda la lista al arrancar de 5.000 en 5.000, así que la fuga se convierte en un coste de arranque que crece con ella.</p>
 </li>
 <li>
-<p><strong>589 rechazos por límite de tasa en una compilación en frío.</strong> Todos en <code translate="no" v-pre>unrestrict/link</code>, alrededor del 8% de la pasada. El valor por defecto <code translate="no" v-pre>api_rate_limit_per_minute: 250</code> no mantiene unrestrict dentro del límite real de Real-Debrid. Estos y los 503 son el mismo evento que produce el defecto 1.</p>
+<p><strong>589 rechazos por límite de tasa en una sola construcción en frío.</strong> Todos en <code translate="no" v-pre>unrestrict/link</code>, alrededor del 8% de la pasada. El valor por defecto <code translate="no" v-pre>api_rate_limit_per_minute: 250</code> no mantiene unrestrict dentro del límite real de Real-Debrid. Estos y los 503 son el mismo evento que produce el defecto 1.</p>
 </li>
 <li>
-<p><strong>Arrancar durante una caída del proveedor deja un montaje vacío</strong>, y una lectura contra Real-Debrid o AllDebrid se queda colgada hasta el timeout propio del cliente en lugar de fallar rápido. TorBox responde 400 en 35 ms.</p>
+<p><strong>Arrancar durante una caída del proveedor deja un montaje vacío</strong>, y una lectura contra Real-Debrid o AllDebrid se queda colgada hasta el timeout del propio cliente en vez de fallar rápido. TorBox responde 400 en 35 ms.</p>
 </li>
 <li>
-<p><del><strong>AllDebrid deja de completar lecturas concurrentes de archivos distintos.</strong></del> <strong>Retirado el 2026-08-23; mira la nota en &quot;Múltiples lectores, archivos distintos&quot; más arriba.</strong> La causa eran tres hosts CDN de AllDebrid con null-route que llevaban el 15.6% de los enlaces, no un límite de concurrencia; probado de nuevo directamente, AD resuelve 24 enlaces distintos concurrentes al 100% y sostiene 24/24 streams. El texto original se conserva abajo para el registro.</p>
-<p>2 de 4, 3 de 8, 4 de 12. Los mismos niveles contra un <em>solo</em> archivo están bien (4/4, 8/8), así que el límite es la resolución concurrente de enlaces, no el ancho de banda ni un tope por torrent. Cuatro archivos reproduciéndose a la vez es una tarde normal para un hogar.</p>
+<p><del><strong>AllDebrid deja de completar lecturas concurrentes de archivos distintos.</strong></del> <strong>Retirado el 2026-08-23; mira la nota en &quot;Múltiples lectores, archivos distintos&quot; más arriba.</strong> La causa eran tres hosts CDN de AllDebrid redirigidos a la nada, que llevaban el 15,6% de los enlaces, no un límite de concurrencia; volviendo a probarlo directamente, AD resuelve 24 enlaces distintos concurrentes al 100% y sostiene 24/24 streams. El texto original se conserva abajo como registro.</p>
+<p>2 de 4, 3 de 8,
+4 de 12. Los mismos niveles contra un <em>único</em> archivo están bien (4/4, 8/8), así que el límite es la resolución concurrente de enlaces, no el ancho de banda ni un tope por torrent. Cuatro archivos reproduciéndose a la vez es una tarde normal para un hogar.</p>
 </li>
 <li>
-<p><strong>Un release con varias cuentas siempre se sirve desde la misma cuenta.</strong> <code translate="no" v-pre>File.PrimarySource</code> devuelve <code translate="no" v-pre>Sources[0]</code>, así que la elección es la cuenta que se vio primero: verificado en 7 de 7 releases del corpus servidos por Real-Debrid, mientras AllDebrid y TorBox tenían copias idénticas. Nunca elige la cuenta más rápida ni la menos cargada.</p>
+<p><strong>Una release con varias cuentas siempre se sirve desde la misma cuenta.</strong> <code translate="no" v-pre>File.PrimarySource</code> devuelve <code translate="no" v-pre>Sources[0]</code>, así que la elección es la cuenta que se vio primero; verificado: 7 de 7 releases del corpus servidas por Real-Debrid mientras AllDebrid y TorBox tenían copias idénticas. Nunca elige la cuenta más rápida ni la menos cargada.</p>
 </li>
 <li>
-<p><strong>El failover funciona en una sola dirección, y nunca en línea.</strong> Con el CDN de Real-Debrid rechazando, las lecturas pasaron a AllDebrid; con el de AllDebrid rechazando, 0 de 3 lecturas se sirvieron y cada una devolvió 500 en 0.1 s sin probar las dos cuentas que tenían el mismo archivo. Solo Real-Debrid establece <code translate="no" v-pre>StoredLinksCanRot</code>, así que solo sus enlaces se re-verifican durante la actualización, y solo sus fallos degradan una fuente. Nada en la ruta de lectura prueba una segunda cuenta ante un error.</p>
+<p><strong>El failover funciona en una sola dirección, y nunca en línea.</strong> Con el CDN de Real-Debrid rechazando, las lecturas pasaron a AllDebrid; con el de AllDebrid rechazando, 0 de 3 lecturas se sirvieron y cada una devolvió 500 en 0,1 s sin probar las dos cuentas que tenían el mismo archivo. Solo Real-Debrid activa <code translate="no" v-pre>StoredLinksCanRot</code>, así que solo sus enlaces se re-verifican durante el refresco, y solo sus fallos degradan una fuente. Nada en la ruta de lectura prueba una segunda cuenta ante un error.</p>
 </li>
 <li>
-<p><strong>La prueba de red al arrancar se ejecuta para cada backend.</strong> 88 peticiones HEAD contra hosts de descarga de Real-Debrid en una instancia solo de TorBox y otra solo de AllDebrid, que no tienen ningún uso para el resultado.</p>
+<p><strong>La prueba de red al arrancar se ejecuta para todos los backends.</strong> 88 peticiones HEAD contra hosts de descarga de Real-Debrid en una instancia solo de TorBox y otra solo de AllDebrid, que no tienen ningún uso para el resultado.</p>
 </li>
 <li>
-<p><strong>El href propio del PROPFIND de una colección da 404.</strong> zurg emite <code translate="no" v-pre>&lt;d:href&gt;/all/…&lt;/d:href&gt;</code>, omitiendo el prefijo <code translate="no" v-pre>/dav</code>; pedir esa ruta devuelve 404. Los hijos se emiten como hrefs relativos sin más, así que solo la entrada propia está mal. RFC 4918 quiere un href que el cliente pueda resolver, y rclone y Plex solo funcionan porque no lo usan.</p>
+<p><strong>El href propio del PROPFIND de una colección devuelve 404.</strong> zurg emite <code translate="no" v-pre>&lt;d:href&gt;/all/…&lt;/d:href&gt;</code>, quitando el prefijo <code translate="no" v-pre>/dav</code>; pedir esa ruta devuelve 404. Los hijos se emiten como hrefs relativos sin más, así que solo la entrada propia está mal. RFC 4918 pide un href que un cliente pueda resolver, y rclone y Plex solo funcionan porque no lo usan.</p>
 </li>
 <li>
 <p><strong><code translate="no" v-pre>user</code>/<code translate="no" v-pre>user/me</code> se llama tres veces en cada arranque</strong>, en frío o en caliente, tanto en TorBox como en AllDebrid.</p>

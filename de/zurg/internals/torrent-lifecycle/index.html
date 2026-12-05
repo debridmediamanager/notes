@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Lebenszyklus eines Torrents bei Real-Debrid, AllDebrid und TorBox | DMM + zurg + rex</title>
     <meta name="title" content="Lebenszyklus eines Torrents bei Real-Debrid, AllDebrid und TorBox | DMM + zurg + rex">
-    <meta name="description" content="Gemessen am 2026-08-30 gegen Live-Accounts. Alles, was unten als beobachtet markiert ist, stammt aus einem Mitschnitt. Alles, was als abgeleitet markiert ist, nicht.">
+    <meta name="description" content="Gemessen am 2026-08-30 gegen echte Konten. Alles, was unten als observed markiert ist, stammt aus einem Mitschnitt. Alles, was als inferred markiert ist, stammt nicht daraus, und es steht dabei, warum.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/de/zurg/internals/torrent-lifecycle/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/de/zurg/internals/torrent-lifecycle/">
     <meta property="og:title" content="Lebenszyklus eines Torrents bei Real-Debrid, AllDebrid und TorBox | DMM + zurg + rex">
-    <meta property="og:description" content="Gemessen am 2026-08-30 gegen Live-Accounts. Alles, was unten als beobachtet markiert ist, stammt aus einem Mitschnitt. Alles, was als abgeleitet markiert ist, nicht.">
+    <meta property="og:description" content="Gemessen am 2026-08-30 gegen echte Konten. Alles, was unten als observed markiert ist, stammt aus einem Mitschnitt. Alles, was als inferred markiert ist, stammt nicht daraus, und es steht dabei, warum.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="de_DE">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/de/zurg/internals/torrent-lifecycle/">
     <meta name="twitter:title" content="Lebenszyklus eines Torrents bei Real-Debrid, AllDebrid und TorBox | DMM + zurg + rex">
-    <meta name="twitter:description" content="Gemessen am 2026-08-30 gegen Live-Accounts. Alles, was unten als beobachtet markiert ist, stammt aus einem Mitschnitt. Alles, was als abgeleitet markiert ist, nicht.">
+    <meta name="twitter:description" content="Gemessen am 2026-08-30 gegen echte Konten. Alles, was unten als observed markiert ist, stammt aus einem Mitschnitt. Alles, was als inferred markiert ist, stammt nicht daraus, und es steht dabei, warum.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/de/zurg/internals/torrent-lifecycle.md">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -412,9 +412,11 @@
 
                 <!-- Page content  -->
 <h1 id="torrent-lifecycle-on-real-debrid-alldebrid-and-torbox">Lebenszyklus eines Torrents bei Real-Debrid, AllDebrid und TorBox</h1>
-<p>Gemessen am 2026-08-30 gegen Live-Accounts. Alles, was unten als <strong>beobachtet</strong> markiert ist, stammt aus einem Mitschnitt. Alles, was als <strong>abgeleitet</strong> markiert ist, nicht. Dort steht dann auch der Grund.</p>
-<p>zurg braucht das, weil der qBittorrent-Shim Sonarr und Radarr sagen muss, in welcher Phase ein Download gerade ist. Das kann er heute nicht. <code translate="no" v-pre>TorrentInfo.Status</code> enthält das Statusvokabular von Real-Debrid, und die AllDebrid- und TorBox-Pakete übersetzen in dieses Vokabular, bevor zurgs eigener Code einen Torrent überhaupt sieht. TorBox <code translate="no" v-pre>stalled (no seeds)</code> kommt als <code translate="no" v-pre>queued</code> an. Seeder, Geschwindigkeit oder eta werden gar nicht übertragen. Die Phasentabelle musste deshalb aus dem Wire-Format aufgebaut werden und nicht aus den Provider-Paketen, die es vorher schon vereinheitlichen.</p>
-<p>Das Harness ist <code translate="no" v-pre>scripts/torrent_lifecycle_probe.py</code>. Es spricht direkt die rohen REST-APIs an, damit die Mitschnitte den Wire-Status enthalten. Es löscht alles, was es hinzufügt, auch wenn du mit Ctrl-C abbrichst.</p>
+<p>Gemessen am 2026-08-30 gegen echte Konten. Alles, was unten als <strong>observed</strong> markiert ist, stammt aus einem
+Mitschnitt. Alles, was als <strong>inferred</strong> markiert ist, stammt nicht daraus, und es steht dabei, warum.</p>
+<p>zurg braucht das, weil der qBittorrent-Shim Sonarr und Radarr mitteilen muss, in welcher Phase sich ein Download gerade befindet. Das kann er heute nicht. <code translate="no" v-pre>TorrentInfo.Status</code> enthält das Status-Vokabular von Real-Debrid, und die AllDebrid- und TorBox-Pakete übersetzen in dieses Vokabular, bevor zurgs eigener Code einen Torrent überhaupt zu sehen bekommt. TorBox <code translate="no" v-pre>stalled (no seeds)</code> kommt als <code translate="no" v-pre>queued</code> an. Seeder, Geschwindigkeit und ETA werden überhaupt nicht übergeben. Die Stufen-Tabelle musste daher aus dem Wire-Status aufgebaut werden und nicht aus den Provider-Paketen, die ihn bereits normalisieren und dabei verwischen.</p>
+<p>Der Test-Harness ist <code translate="no" v-pre>scripts/torrent_lifecycle_probe.py</code>. Er spricht die rohen REST-APIs an, damit die Mitschnitte den Wire-Status zeigen. Alles, was er auf dem Weg hinzufügt, löscht er wieder, auch bei Ctrl-C.</p>
+<hr>
 <h2 id="how-this-was-measured">So haben wir gemessen</h2>
 <h3 id="the-accounts">Die Konten</h3>
 <retype-table copy-text="| Anbieter | Account | Warum dieser |
@@ -1240,8 +1242,9 @@ POST /v4/magnet/delete      id=&lt;id&gt;                                -&gt; 2
 <p><strong>Ein Timeout ohne Bewegung von zehn Minuten würde gesunde AllDebrid-Jobs abbrechen.</strong> Der vorgeschlagene Standardwert <code translate="no" v-pre>download_timeout_mins</code> von 10 liegt in beiden Durchläufen genau in diesem Fenster. Entweder muss das Timeout länger sein als dieses Fenster, oder AllDebrid-<code translate="no" v-pre>Downloading</code> mit <code translate="no" v-pre>size</code> 0 muss als eigene Stufe gelten, für die die Uhr nicht läuft. Dass Name und Größe fehlen, zeigt, dass der Job zugewiesen, aber noch nicht gestartet ist. Das ist kein Fehler.</p>
 <p>Ein Durchlauf, der sofort gestartet ist, zeigt den Gegensatz. Debian 13.3.0 arm64 DVD-1 ging von <code translate="no" v-pre>In queue</code> in 6.5 s zu echten Byte-Zählern über. Die Wartezeit ist also eine Warteschlange und kein fester Verzug.</p>
 <h3 id="the-ready-flag-is-a-real-cache-answer">Das <code translate="no" v-pre>ready</code>-Flag ist eine echte Cache-Antwort</h3>
-<p><code translate="no" v-pre>ready</code> im <code translate="no" v-pre>/v4/magnet/upload</code>-Response war für jeden Hash true, den TorBox ebenfalls als cached gemeldet hat, und false für die zwei, die die Kampagne heruntergeladen hat. AllDebrid hat keine separate Cache-Abfrage, daher ist dieses Flag das gesamte Cache-Signal. zurg gibt es jetzt aus beiden Add-Pfaden weiter, dem des Magnets und dem des Datei-Uploads, als <code translate="no" v-pre>MagnetResponse.Cached</code> mit gesetztem <code translate="no" v-pre>CacheKnown</code>. So wird ein Backend, das nicht antworten kann, nie mit einem Backend verwechselt, das einen Miss meldet.</p>
-<p><strong>Ein false-<code translate="no" v-pre>ready</code> bedeutet, dass der Magnet bereits hinzugefügt ist.</strong> Es gibt keine Möglichkeit, AllDebrid zu fragen, ob ein Hash gecached ist, ohne ihn hinzuzufügen. Ein reiner Cache-Pfad bei AllDebrid muss den Miss deshalb wieder löschen.</p>
+<p><code translate="no" v-pre>ready</code> in der Antwort von <code translate="no" v-pre>/v4/magnet/upload</code> war für jeden Hash true, den TorBox ebenfalls als cached meldete, und false für die beiden, die die Kampagne heruntergeladen hat. AllDebrid hat keine separate Cache-Abfrage, daher ist dieses Flag das gesamte Cache-Signal. zurg übernimmt es jetzt aus beiden Add-Pfaden, dem des Magnets und dem des File-Uploads, als <code translate="no" v-pre>MagnetResponse.Cached</code> mit gesetztem <code translate="no" v-pre>CacheKnown</code>. So wird ein Backend, das keine Antwort geben kann, nie mit einem Backend verwechselt, das einen Miss meldet.</p>
+<p><strong>Ein false bei <code translate="no" v-pre>ready</code> heißt, dass der Magnet schon hinzugefügt ist.</strong> Es gibt keine Möglichkeit, AllDebrid zu fragen, ob ein Hash gecached ist, ohne ihn hinzuzufügen. Ein reiner Cached-Pfad bei AllDebrid muss den Miss wieder löschen.</p>
+<hr>
 <h2 id="torbox">TorBox</h2>
 <h3 id="endpoints-2">Endpunkte</h3>
 <div id="endpoints-2-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1261,7 +1264,6 @@ als <code translate="no" v-pre>downloading</code> gemeldet.</p>
 nie antwortet, geht auf <code translate="no" v-pre>metaDL</code>, dann auf <code translate="no" v-pre>checking</code> und bleibt dort hängen. Der zufällige 40-stellige Hex-Hash stand bei der 910-s-Grenze noch immer auf
 <code translate="no" v-pre>checking</code>, und das Prelinger-Item ohne Peers bei 911 s genauso. TorBox gibt nie auf, so wie Real-Debrid es bei 318 s tut.</p>
 <p><strong>Das Hochladen der <code translate="no" v-pre>.torrent</code>-Datei überspringt diese Wartezeit komplett, und genau darin liegt der ganze Unterschied für das Release eines privaten Trackers.</strong> Gemessen am 2026-09-01 auf dem oben genannten Konto, mit demselben synthetischen privaten Torrent, der auf beide Arten gesendet wurde. Als Hash: angenommen mit einer <code translate="no" v-pre>torrent_id</code>, danach <code translate="no" v-pre>checking</code> mit <code translate="no" v-pre>name</code> auf den nackten Hash gesetzt, <code translate="no" v-pre>size: -1</code>, <code translate="no" v-pre>files: null</code> und <code translate="no" v-pre>eta: 8640000</code> — TorBox sucht nach einem Swarm, der nicht im DHT steht. Das macht es bis zur Grenze, ohne dazu etwas zu melden. Als Datei, bei <code translate="no" v-pre>POST /torrents/createtorrent</code> mit den Bytes in einem multipart-<code translate="no" v-pre>file</code>-Teil: drei Sekunden später zurückgelesen mit dem eigenen Namen des Torrents, der echten Größe und <code translate="no" v-pre>stalled (no seeds)</code> — derselbe Inhalt, den niemand hält, der jetzt aber beschrieben ist. Die Phase ist der Punkt. <code translate="no" v-pre>checking</code> mit <code translate="no" v-pre>size: -1</code> wird auf <code translate="no" v-pre>StageResolvingMetadata</code> abgebildet, was heißt, dass noch gearbeitet wird und man nichts abschließend sagen kann. <code translate="no" v-pre>stalled (no seeds)</code> wird auf <code translate="no" v-pre>StageStalledNoPeers</code> abgebildet, und damit kann der qBittorrent-Endpunkt etwas anfangen. Ein gecachtes Release kam innerhalb derselben drei Sekunden als <code translate="no" v-pre>done</code> mit 100 % und seiner Dateiliste zurück. Der Teilname ist entscheidend: Eine Datei unter einem anderen Namen wird gar nicht gesehen, und der Endpunkt antwortet mit <code translate="no" v-pre>MISSING_REQUIRED_OPTION</code>, &quot;You must provide either a file or magnet link&quot;.</p>
-<p>(Eine frühere Übersetzung wurde abgelehnt: Code-Spans stimmen nicht überein (<code translate="no" v-pre>maps to</code>). Behalte die Struktur exakt bei.)</p>
 <h3 id="which-wire-fields-exist-in-which-status-2">Welche Felder in welchem Status vorhanden sind</h3>
 <p>TorBox sendet in jedem Zustand dieselben Schlüssel und ändert nur die Werte. Deshalb ist es das einfachste der drei zum Lesen.
 Die Werte tragen die Bedeutung.</p>
@@ -1612,7 +1614,6 @@ Die Werte tragen die Bedeutung.</p>
 <p>Lies die letzten drei Zeilen zweimal. TorBox setzt <code translate="no" v-pre>download_finished</code> auf true und <code translate="no" v-pre>progress</code> auf 1 etwa
 zehn Sekunden <strong>bevor</strong> die Daten vorhanden sind. Danach fällt es zurück auf <code translate="no" v-pre>downloading</code> mit einem Fortschrittswert, der niedriger ist als der gerade gemeldete. Sowohl <code translate="no" v-pre>progress</code> als auch <code translate="no" v-pre>download_state</code> springen bei einem gesunden Download rückwärts.</p>
 <hr>
-<p>(Eine frühere Übersetzung wurde abgelehnt: Die Code-Spans stimmten nicht überein. Behalte die Struktur exakt bei.)</p>
 <h2 id="the-stage-table">Die Stage-Tabelle</h2>
 <p>Das Stage-Enum, das der Shim sprechen wird, ist <code translate="no" v-pre>resolving-metadata</code> <code translate="no" v-pre>queued</code> <code translate="no" v-pre>downloading</code> <code translate="no" v-pre>stalled-no-peers</code>
 <code translate="no" v-pre>finalizing</code> <code translate="no" v-pre>done</code> <code translate="no" v-pre>failed</code> und der leere String für unbekannt.</p>
@@ -1760,19 +1761,18 @@ zehn Sekunden <strong>bevor</strong> die Daten vorhanden sind. Danach fällt es 
 </retype-table>
 <p><strong>AllDebrid hat kein beobachtbares Stall-Muster.</strong> Ein Job, den AllDebrid in die Warteschlange gestellt hat, und ein Job, bei dem AllDebrid nicht vorankommt, sehen auf der Leitung identisch aus. Beide haben <code translate="no" v-pre>statusCode</code> 1 mit <code translate="no" v-pre>size</code> 0 und allen Zählern auf null. Der Prelinger-Eintrag saß genau in diesem Zustand die volle 907.8-s-Obergrenze lang, und zwei andere Torrents hingen zehn Minuten lang so fest und waren danach fertig. Die AllDebrid-Antwort verrät also nicht, welcher der beiden Fälle vorliegt. Ein Stall-Urteil bei AllDebrid kann deshalb nur aus einer Uhr stammen.</p>
 <h3 id="torbox-1">TorBox</h3>
-<p>Diese Tabelle übersetzen wir nicht vollständig, weil die Zeilen unten ein paar Punkte enthalten, die ich unverändert lassen muss. Hier die Übersetzung:</p>
 <retype-table copy-text="| Roher `download_state` | Stufe | Grundlage |
 |---|---|---|
 | `metaDL` | `resolving-metadata` | **beobachtet**. `size` 0 und `name` gleich dem Hash |
-| `checking` | `resolving-metadata` | **beobachtet**. `size` **-1**, solange der Zustand anhält. Hier wartet TorBox auf den Torrent und nicht auf eine Hash-Prüfung. Steht heute nicht in zurgs Tabelle |
-| `stalledDL` | `stalled-no-peers` | **beobachtet**. Steht heute nicht in zurgs Tabelle |
-| `stalled (no seeds)` | `stalled-no-peers` | **beobachtet**. Der Name übertreibt. Zwei Aufnahmen hatten im selben Zustand `seeds` 1 und 2. zurg ordnet ihn heute `queued` zu |
+| `checking` | `resolving-metadata` | **beobachtet**. `size` **-1**, solange es läuft. Hier wartet TorBox auf den Torrent und prüft keinen Hash. Heute nicht in zurgs Tabelle |
+| `stalledDL` | `stalled-no-peers` | **beobachtet**. Heute nicht in zurgs Tabelle |
+| `stalled (no seeds)` | `stalled-no-peers` | **beobachtet**. Der Name übertreibt. Zwei Aufnahmen zeigten in diesem Zustand `seeds` 1 und 2. zurg ordnet ihn heute `queued` zu |
 | `downloading` | `downloading` | **beobachtet** |
-| `processing` | `finalizing` | **beobachtet**. Steht heute nicht in zurgs Tabelle |
+| `processing` | `finalizing` | **beobachtet**. Heute nicht in zurgs Tabelle |
 | `uploading (no peers)` | `finalizing` | **beobachtet**, wenn `download_present` false ist |
 | `uploading` | `done` | **beobachtet**, wenn `download_present` true ist |
-| `cached` `completed` `seeding` | `done` | `cached` **beobachtet**. Die anderen beiden **abgeleitet** |
-| `expired` `reported missing` `failed` `error` `missingfiles` | `failed` | **abgeleitet**. Keiner gesehen |">
+| `cached` `completed` `seeding` | `done` | `cached` **beobachtet**. Die beiden anderen **abgeleitet** |
+| `expired` `reported missing` `failed` `error` `missingfiles` | `failed` | **abgeleitet**. Nie gesehen |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1791,17 +1791,17 @@ zehn Sekunden <strong>bevor</strong> die Daten vorhanden sind. Danach fällt es 
 <tr>
 <td><code translate="no" v-pre>checking</code></td>
 <td><code translate="no" v-pre>resolving-metadata</code></td>
-<td><strong>beobachtet</strong>. <code translate="no" v-pre>size</code> <strong>-1</strong>, solange der Zustand anhält. Hier wartet TorBox auf den Torrent und nicht auf eine Hash-Prüfung. Steht heute nicht in zurgs Tabelle</td>
+<td><strong>beobachtet</strong>. <code translate="no" v-pre>size</code> <strong>-1</strong>, solange es läuft. Hier wartet TorBox auf den Torrent und prüft keinen Hash. Heute nicht in zurgs Tabelle</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>stalledDL</code></td>
 <td><code translate="no" v-pre>stalled-no-peers</code></td>
-<td><strong>beobachtet</strong>. Steht heute nicht in zurgs Tabelle</td>
+<td><strong>beobachtet</strong>. Heute nicht in zurgs Tabelle</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>stalled (no seeds)</code></td>
 <td><code translate="no" v-pre>stalled-no-peers</code></td>
-<td><strong>beobachtet</strong>. Der Name übertreibt. Zwei Aufnahmen hatten im selben Zustand <code translate="no" v-pre>seeds</code> 1 und 2. zurg ordnet ihn heute <code translate="no" v-pre>queued</code> zu</td>
+<td><strong>beobachtet</strong>. Der Name übertreibt. Zwei Aufnahmen zeigten in diesem Zustand <code translate="no" v-pre>seeds</code> 1 und 2. zurg ordnet ihn heute <code translate="no" v-pre>queued</code> zu</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>downloading</code></td>
@@ -1811,7 +1811,7 @@ zehn Sekunden <strong>bevor</strong> die Daten vorhanden sind. Danach fällt es 
 <tr>
 <td><code translate="no" v-pre>processing</code></td>
 <td><code translate="no" v-pre>finalizing</code></td>
-<td><strong>beobachtet</strong>. Steht heute nicht in zurgs Tabelle</td>
+<td><strong>beobachtet</strong>. Heute nicht in zurgs Tabelle</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>uploading (no peers)</code></td>
@@ -1826,18 +1826,21 @@ zehn Sekunden <strong>bevor</strong> die Daten vorhanden sind. Danach fällt es 
 <tr>
 <td><code translate="no" v-pre>cached</code> <code translate="no" v-pre>completed</code> <code translate="no" v-pre>seeding</code></td>
 <td><code translate="no" v-pre>done</code></td>
-<td><code translate="no" v-pre>cached</code> <strong>beobachtet</strong>. Die anderen beiden <strong>abgeleitet</strong></td>
+<td><code translate="no" v-pre>cached</code> <strong>beobachtet</strong>. Die beiden anderen <strong>abgeleitet</strong></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>expired</code> <code translate="no" v-pre>reported missing</code> <code translate="no" v-pre>failed</code> <code translate="no" v-pre>error</code> <code translate="no" v-pre>missingfiles</code></td>
 <td><code translate="no" v-pre>failed</code></td>
-<td><strong>abgeleitet</strong>. Keiner gesehen</td>
+<td><strong>abgeleitet</strong>. Nie gesehen</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><strong>Das Paar <code translate="no" v-pre>download_finished</code> und <code translate="no" v-pre>download_present</code> ersetzt den Zustandsstring nicht.</strong> Sowohl <code translate="no" v-pre>processing</code> als auch <code translate="no" v-pre>uploading (no peers)</code> und ein Teil von <code translate="no" v-pre>downloading</code> haben <code translate="no" v-pre>download_finished: true</code> mit <code translate="no" v-pre>download_present: false</code>. Diese Kombination ist eine normale Finalisierungsphase und kein toter Torrent. Siehe den Hinweis unten.</p>
+<p><strong>Das Paar <code translate="no" v-pre>download_finished</code> und <code translate="no" v-pre>download_present</code> ersetzt den Statusstring nicht.</strong> Sowohl
+<code translate="no" v-pre>processing</code> als auch <code translate="no" v-pre>uploading (no peers)</code> und ein Teil von <code translate="no" v-pre>downloading</code> haben <code translate="no" v-pre>download_finished: true</code> mit
+<code translate="no" v-pre>download_present: false</code>. Diese Kombination ist eine normale Finalisierungsphase und kein toter Torrent. Siehe
+den Hinweis unten.</p>
 <hr>
 <h2 id="what-could-not-be-measured">Was sich nicht messen ließ</h2>
 <ul>
@@ -1909,7 +1912,8 @@ stalled_download_mins: 120</code></pre>
 </doc-codeblock></div>
 <p><code translate="no" v-pre>GET /torrents/mylist?id=&lt;gone&gt;</code> antwortet genauso. Ein Torrent, der nicht mehr existiert, lässt sich anhand des Statuscodes allein also nicht von einem TorBox-Ausfall unterscheiden. zurg meldet das als <code translate="no" v-pre>account temporarily unavailable</code>. Das Journal der anderen Instanz zeigt, dass sie das Löschen einer bereits gelöschten ID alle 15 s wiederholt. Der Harness umgeht das, indem er nach einem fehlgeschlagenen Löschen <code translate="no" v-pre>mylist</code> abfragt und einen nicht mehr vorhandenen Torrent als gelöscht behandelt.</p>
 <h3 id="real-debrid-throttling-did-not-appear">Real-Debrid-Drosselung ist nicht aufgetreten</h3>
-<p>Neun Adds mit 20 s Abstand ergaben über die gesamte Kampagne null 451 und null 429. Das passt zu der Notiz in der <code translate="no" v-pre>CLAUDE.md</code> im Hauptverzeichnis, dass 6 Adds mit 10 s Abstand 0/6 ergaben und dieselben 6 mit 20 s 6/6. Der 20-s-Mindestabstand bringt also echten Nutzen und ist kein Aberglaube.</p>
+<p>Neun Adds im Abstand von 20 s ergaben über die gesamte Kampagne null 451 und null 429. Das passt zu der Notiz in der <code translate="no" v-pre>CLAUDE.md</code> im Root, laut der 6 Adds im Abstand von 10 s 0/6 ergaben und dieselben 6 bei 20 s 6/6. Die 20-s-Untergrenze bringt also echten Nutzen und ist kein Aberglaube.</p>
+<hr>
 <h2 id="re-running-the-campaign">Die Messkampagne erneut ausführen</h2>
 <div id="re-running-the-campaign-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">export RD_TOKEN=…   # a Real-Debrid test account

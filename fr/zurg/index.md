@@ -40,21 +40,23 @@ Pointez zurg vers un compte. Chaque page explique l'identifiant et l'entrée `co
 
 ## Guides
 
+Travailler avec la bibliothèque.
+
 - [Usenet](guides/usenet.md) — le backend `nzb` de bout en bout : comptes news, NZB, le montage, Plex
-- [Sonarr & Radarr pour Usenet](guides/sonarr-radarr.md) — les \*arrs cherchent et zurg répond comme un SABnzbd, donc les imports sont un simple renommage et non un téléchargement
-- [Sonarr & Radarr pour les torrents](guides/sonarr-radarr-torrents.md) — pareil, avec zurg qui répond comme un qBittorrent ; Prowlarr aussi
-- [zurg cherche pour Sonarr & Radarr](guides/sonarr-radarr-fetch.md). Radarr et Sonarr gardent la liste, et zurg trouve et place la release. Aucun indexeur ni client de téléchargement dans les deux.
-- [`__magic__`](guides/magic.md) — le seul dossier dont la structure est enregistrée, et donc à toi d'arranger comme tu veux, avec ta bibliothèque classée par titre pour Kodi et Plex
+- [Sonarr et Radarr pour Usenet](guides/sonarr-radarr.md) — les \*arrs cherchent et zurg répond comme un SABnzbd, donc les imports ne sont qu'un renommage et pas un téléchargement
+- [Sonarr et Radarr pour les torrents](guides/sonarr-radarr-torrents.md) — la même chose, avec zurg qui répond comme un qBittorrent ; Prowlarr aussi
+- [zurg cherche pour Sonarr et Radarr](guides/sonarr-radarr-fetch.md). Radarr et Sonarr gardent la liste, et zurg trouve et place la release. Ni indexeurs ni client de téléchargement dans aucun des deux.
+- [`__magic__`](guides/magic.md) — le seul dossier dont la disposition est enregistrée, donc à toi de l'organiser, avec ta bibliothèque classée par titre pour Kodi et Plex
 - [Renommage](guides/renaming.md) — renomme une release ou un fichier n'importe où dans la bibliothèque. Un déplacement est refusé et la page explique pourquoi
 - [Plex](guides/plex.md) — ce que zurg fait avec un token Plex, et ce qu'il ne fait volontairement pas
-- [Jellyfin](guides/jellyfin.md) — pareil, pour Jellyfin
-- [rex avec zurg](../rex/with-zurg.md) — un serveur multimédia pour les apps Plex qui ne possède aucun fichier, alimenté par zurg depuis ton compte debrid. Plus d'infos dans [rex](../rex/index.md)
+- [Jellyfin](guides/jellyfin.md) — la même chose, pour Jellyfin
+- [rex avec zurg](../rex/with-zurg.md) — un serveur média pour les apps Plex qui ne possède aucun fichier, alimenté par zurg depuis ton compte debrid. Plus d'infos dans [rex](../rex/index.md)
 - [L'addon Stremio](guides/stremio.md) — Stremio cherche dans tes propres indexeurs et lit directement depuis le backend Usenet
-- [Watchlist et Seerr](guides/acquisition.md) récupère ce que tu demandes via tes propres indexeurs
-- [Watchlist Plex](guides/plex-watchlist.md) est la partie Plex de cela
-- [Liste de souhaits DMM](guides/dmm-wanted.md) récupère ce sur quoi tu appuies sur Want dans DMM, sans rien d'autre à configurer
-- [Bibliothèques locales](guides/local-libraries.md) lit une liste partagée de releases avec ton propre compte
-- [Android et Google TV](guides/android.md) fait tourner toute la bibliothèque sur un téléphone ou un boîtier TV
+- [Watchlist et Seerr](guides/acquisition.md) récupèrent ce que tu demandes via tes propres indexeurs
+- [La watchlist Plex](guides/plex-watchlist.md) est le côté Plex de tout ça
+- [La wanted list de DMM](guides/dmm-wanted.md) récupère ce sur quoi tu cliques Want dans DMM, sans rien d'autre à configurer
+- [Bibliothèques locales](guides/local-libraries.md) lit une liste partagée de releases via ton propre compte
+- [Android et Google TV](guides/android.md) fait tourner toute la bibliothèque sur un téléphone ou une box TV
 
 ## Migration {#migrating}
 

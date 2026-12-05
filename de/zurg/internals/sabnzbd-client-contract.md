@@ -368,9 +368,11 @@ Ordinale Zeichenketten-Gleichheit. Ein Element in der Kategorie `*` wird nur akz
 ### 1.11 Modi, die im Proxy existieren, aber nie aufgerufen werden {#111-modes-that-exist-in-the-proxy-but-are-never-called}
 
 - `mode=retry&value={id}` (`SabnzbdProxy.cs:148-160`, Antwort `{status, nzo_id}` →
-  `Responses/SabnzbdRetryResponse.cs`). `ISabnzbdProxy.RetryDownload` hat **keinen Aufrufer** in beiden Repos.
-- `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, also `mode=get_cats`) ist **komplett unreferenziert** in beiden Repos.
+  `Responses/SabnzbdRetryResponse.cs`). `ISabnzbdProxy.RetryDownload` hat in beiden Repos **keinen Aufrufer**.
+- `Responses/SabnzbdCategoryResponse.cs` (`{"categories": [...]}`, also `mode=get_cats`) wird in beiden Repos **gar nicht referenziert**.
 - `Sabnzbd.ValidatePath` (`Sabnzbd.cs:576-592`) ist privat und wird nie aufgerufen (toter Code).
+
+---
 
 ## 2. `SabnzbdDownloadStatus` und `SabnzbdPriority` — genaue Mitglieder, Behandlung von unbekannten Werten und null {#2-sabnzbddownloadstatus-and-sabnzbdpriority--exact-members-unknownnull-handling}
 
@@ -441,15 +443,13 @@ namespace NzbDrone.Core.Download.Clients.Sabnzbd
 }
 ```
 
-- **Kein Konverter pro Eigenschaft.** Der global registrierte
-  `StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }` (`Json.cs:32`) übernimmt das.
-- Ein **unbekannter Name wirft eine Exception** (Newtonsoft `EnumUtils.ParseEnum` → `JsonSerializationException`).
-  Und weil `GetQueue`/`GetHistory` `Json.Deserialize` verwenden (nicht Try), schlägt der *gesamte* Queue- oder History-Aufruf fehl. **Sende niemals einen Status, der nicht in dieser Liste steht.**
-- Schreib SABs kanonische Schreibweisen genau so wie oben (`"Downloading"`, `"QuickCheck"`, `"Completed"`,
-  `"Failed"`, `"Propagating"`, ...). Newtonsofts Enum-Zuordnung fällt zwar auf Groß-/Kleinschreibung-egal zurück,
-  aber nur die exakte Schreibweise solltest du dir wirklich zunutze machen.
-- Ganzzahlen werden auch akzeptiert (`AllowIntegerValues` ist standardmäßig true), aber verwende sie nicht.
-- Ein JSON-`null` für `status` wird von `NullValueHandling.Ignore` ignoriert und das Mitglied bleibt `Grabbing` (0). Ein Queue-Slot wird dann stillschweigend zu `Queued`, ein History-Slot stillschweigend zu `Downloading`. Sende immer einen expliziten Status.
+- **Kein Konverter pro Property.** Der global registrierte `StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }` (`Json.cs:32`) übernimmt das.
+- Ein **unbekannter Name wirft eine Exception** (Newtonsoft `EnumUtils.ParseEnum` → `JsonSerializationException`). Da `GetQueue`/`GetHistory` `Json.Deserialize` verwenden (nicht Try), schlägt der *gesamte* Queue- oder History-Aufruf fehl. **Sende nie einen Status, der nicht in dieser Liste steht.**
+- Verwende die kanonischen SAB-Schreibweisen genau so wie oben (`"Downloading"`, `"QuickCheck"`, `"Completed"`, `"Failed"`, `"Propagating"`, ...). Newtonsofts Enum-Matching fällt zwar auf Groß-/Kleinschreibung-unabhängig zurück, aber nur die exakte Schreibweise ist wirklich verlässlich.
+- Ganzzahlen werden ebenfalls akzeptiert (`AllowIntegerValues` ist standardmäßig true), aber verwende sie nicht.
+- Ein JSON-`null` für `status` wird durch `NullValueHandling.Ignore` ignoriert, und das Member bleibt `Grabbing` (0). Ein Queue-Slot wird dann stillschweigend zu `Queued`, ein History-Slot stillschweigend zu `Downloading`. Sende immer einen expliziten Status.
+
+---
 
 ## 3. `get_config`: genau was gelesen wird und die Validierungsregeln {#3-get_config-exactly-what-is-read-and-the-validation-rules}
 
@@ -1037,11 +1037,12 @@ Beide Versionen werden bei `ProviderUpdatedEvent` / `ProviderDeletedEvent` / `Mo
 
 ### 6.2 `RemotePathMappingCheck` — der lokale Client-Pfad (`src/NzbDrone.Core/HealthCheck/Checks/RemotePathMappingCheck.cs`) {#62-remotepathmappingcheck--the-local-client-path-srcnzbdronecorehealthcheckchecksremotepathmappingcheckcs}
 
-Kurzschluss bei `:51-54`: Wenn `EnableCompletedDownloadHandling` ausgeschaltet ist, macht die Prüfung nichts.
+Kurzschluss bei `:51-54`: Wenn `EnableCompletedDownloadHandling` aus ist, macht die Prüfung nichts.
 
 Für jeden `folder` in `client.GetStatus().OutputRootFolders`:
 
-1. **`!folder.IsValid`** (`:68`): `OsPath.IsValid` = `_path.IsPathValid(PathValidationType.CurrentOs)` (`OsPath.cs:228`). Auf Nicht-Windows-Systemen läuft das auf `path.StartsWith("/")` plus eine Prüfung mit `Path.GetInvalidPathChars()` hinaus (`PathExtensions.cs:143-182`, `:403-411`). Fehler, in dieser Reihenfolge:
+1. **`!folder.IsValid`** (`:68`) — `OsPath.IsValid` = `_path.IsPathValid(PathValidationType.CurrentOs)`
+   (`OsPath.cs:228`). Auf Nicht-Windows läuft das auf `path.StartsWith("/")` plus einen Scan mit `Path.GetInvalidPathChars()` hinaus (`PathExtensions.cs:143-182`, `:403-411`). Fehler, in dieser Reihenfolge:
    - `!status.IsLocalhost` → `RemotePathMappingWrongOSPathHealthCheckMessage` (Radarr-Schlüssel: `RemotePathMappingCheckWrongOSPath`), Anker `#bad-remote-path-mapping`
    - `_osInfo.IsDocker` → …`BadDockerPath`, Anker `#docker-bad-remote-path-mapping`
    - sonst → …`LocalWrongOSPath`, Anker `#bad-download-client-settings`
@@ -1050,19 +1051,23 @@ Für jeden `folder` in `client.GetStatus().OutputRootFolders`:
    - `!status.IsLocalhost` → …`LocalFolderMissing`, `#bad-remote-path-mapping`
    - sonst → …`GenericPermissions`, `#permissions-error`
 
-**Für einen lokalen Client (`IsLocalhost` true, nicht Docker) bleiben damit genau zwei Anforderungen übrig:** Der gemeldete Output-Root-Ordner muss ein absoluter Pfad *für das Betriebssystem sein, auf dem Sonarr/Radarr läuft*, und er muss **auf dem Sonarr/Radarr-Host als Verzeichnis existieren**. `/mnt/zurg/__magic__/__all__` muss für den *arr-Prozess sichtbar sein, nicht nur für den Emulator. **Eine Schreibbarkeitsprüfung gibt es hier nicht.**
+**Bei einem lokalen Client (`IsLocalhost` true, nicht Docker) bleiben genau zwei Anforderungen:**
+der gemeldete Output-Root-Ordner muss ein absoluter Pfad *für das Betriebssystem sein, auf dem Sonarr/Radarr läuft*, und er
+muss **auf dem Sonarr/Radarr-Host als Verzeichnis existieren**. `/mnt/zurg/__magic__/__all__` muss für den *arr-Prozess sichtbar sein, nicht nur für den Emulator. **Eine Schreibbarkeitsprüfung gibt es hier nicht.**
 
-Der ereignisgesteuerte Overload (`:178-368`) wird bei `EpisodeImportFailedEvent` ausgelöst (Radarr: `MovieImportFailedEvent`). Er ruft außerdem, das ist wichtig, `client.GetItems()` erneut auf, um den `OutputPath` des fehlgeschlagenen Downloads nachzuschlagen (`:232`).
+Die ereignisgesteuerte Überladung (`:178-368`) wird bei `EpisodeImportFailedEvent` ausgelöst (Radarr: `MovieImportFailedEvent`) und ruft, das ist wichtig, `client.GetItems()` erneut auf, um den `OutputPath` des fehlgeschlagenen Downloads nachzuschlagen (`:232`).
 
-Kein Health Check verlangt, dass der Output-Ordner *beschreibbar* ist. `FolderWritable` (`DiskProviderBase.cs:126-143` bei Sonarr / `:127-144` bei Radarr), das `sonarr_write_test.txt` bzw. `radarr_write_test.txt` schreibt und wieder löscht, wird von `RootFolderService.Add` (Sonarr `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`) und von `DownloadClientBase.TestFolder` (`:167-187`) verwendet. **`TestFolder` wird vom SAB-Client aber nie aufgerufen.**
+Keine Health-Check-Prüfung verlangt, dass der Output-Ordner *schreibbar* ist. `FolderWritable` (`DiskProviderBase.cs:126-143` Sonarr / `:127-144` Radarr) — das `sonarr_write_test.txt` / `radarr_write_test.txt` schreibt und wieder löscht — wird von `RootFolderService.Add` (Sonarr `src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120`) und von `DownloadClientBase.TestFolder` (`:167-187`) genutzt, und **`TestFolder` wird vom SAB-Client nie aufgerufen.**
+
+---
 
 ## 7. Sonarr vs. Radarr — der vollständige Unterschied {#7-sonarr-vs-radarr--the-complete-diff}
 
-Jede abgerufene Datei wurde mit diff verglichen. Ergebnisse:
+Jede abgerufene Datei wurde per Diff verglichen. Ergebnisse:
 
-**Byte-identisch, bis auf eine UTF-8-BOM bei den Sonarr-Kopien (Zeilennummern stimmen daher exakt überein):**
+**Byte-identisch bis auf ein UTF-8-BOM bei den Sonarr-Kopien** (die Zeilennummern stimmen daher exakt überein):
 
-`SabnzbdCategory.cs` (auf beiden Seiten kein BOM, wirklich identisch), `SabnzbdDownloadStatus.cs`,
+`SabnzbdCategory.cs` (auf keiner Seite ein BOM, also wirklich identisch), `SabnzbdDownloadStatus.cs`,
 `SabnzbdPriority.cs`, `SabnzbdFullStatus.cs`, `SabnzbdJsonError.cs`, `SabnzbdQueue.cs`,
 `SabnzbdQueueItem.cs`, `SabnzbdHistory.cs`, `SabnzbdHistoryItem.cs`,
 `JsonConverters/*.cs` (alle drei), `Responses/*.cs` (alle sechs),
@@ -1071,31 +1076,34 @@ Jede abgerufene Datei wurde mit diff verglichen. Ergebnisse:
 **Unterscheiden sich nur durch die Umbenennung `TvCategory` → `MovieCategory` / `RemoteEpisode` → `RemoteMovie` (keine Änderung der Zeilenanzahl, gleiche Zeilennummern):**
 
 - `Sabnzbd.cs` — `:40-52` (`AddFromNzbFile`; Radarrs Aktualitätstest ist
-  `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie` statt Sonarrs `remoteEpisode.IsRecentEpisode()`), `:190`, `:251`, `:265/269/273`, `:458`, sowie alle `NzbDroneValidationFailure`-Feldnamen in
+  `remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie`, Sonarrs ist `remoteEpisode.IsRecentEpisode()`),
+  `:190`, `:251`, `:265/269/273`, `:458`, und jeder `NzbDroneValidationFailure`-Feldname in
   `TestCategory` (`"TvCategory"` → `"MovieCategory"`).
 - `SabnzbdProxy.cs` — `:50`, `:122-124`, `:138-140`.
 - `SabnzbdSettings.cs` — Standardwerte `TvCategory = "tv"` vs. `MovieCategory = "movies"`;
   `RecentTvPriority`/`OlderTvPriority` vs. `RecentMoviePriority`/`OlderMoviePriority`
-  (beide Standard `(int)SabnzbdPriority.Default`). Der Validator ist sonst identisch: `Host` gültig,
+  (beide haben als Standard `(int)SabnzbdPriority.Default`). Der Validator ist ansonsten identisch: `Host` gültig,
   `Port` 1–65535, `ApiKey` erforderlich, wenn Username leer ist, `Username`/`Password` erforderlich, wenn ApiKey
   leer ist, Kategorie `NotEmpty` **als Warnung**.
 - `UsenetClientBase.cs` — Radarr setzt zusätzlich `request.AllowAutoRedirect = true` (`:51`) und
   behandelt HTTP `410 Gone` wie `404` (`:63`), wenn die NZB vom Indexer geholt wird. **Das betrifft den Indexer, nicht SAB.**
-- `DownloadClientBase.cs` — nur das wörtliche "Sonarr"/"Radarr" im Detailtext von `TestFolder`.
-- `RemotePathMappingCheck.cs` — Namen der Lokalisierungsschlüssel (`RemotePathMapping*HealthCheckMessage` vs. `RemotePathMappingCheck*`), `EpisodeImportFailedEvent` vs. `MovieImportFailedEvent`, plus Radarrs zusätzliches `[CheckOn(ProviderAddedEvent<IDownloadClient>)]`.
+- `DownloadClientBase.cs` — nur die wörtlichen "Sonarr"/"Radarr" im Detailtext von `TestFolder`.
+- `RemotePathMappingCheck.cs` — Namen der Lokalisierungsschlüssel
+  (`RemotePathMapping*HealthCheckMessage` vs. `RemotePathMappingCheck*`), `EpisodeImportFailedEvent`
+  vs. `MovieImportFailedEvent`, plus Radarrs zusätzliches `[CheckOn(ProviderAddedEvent<IDownloadClient>)]`.
   **Die Prädikate sind identisch.**
-- `DiskProviderBase.cs` — Probedatei von `FolderWritable`: `sonarr_write_test.txt` vs. `radarr_write_test.txt`
+- `DiskProviderBase.cs` — die Testdatei von `FolderWritable` heißt `sonarr_write_test.txt` vs. `radarr_write_test.txt`
   (Sonarr `:132`, Radarr `:133`).
 
-**Echter Verhaltensunterschied — genau einer:**
+**Echter Verhaltensunterschied, genau einer:**
 
-- **`DownloadClientRootFolderCheck.cs:51`.** Sonarr warnt nur bei `PathEquals`; Radarr warnt zusätzlich, wenn ein Root-Ordner ein übergeordneter Ordner des Ausgabeordners ist. Vollständige Tabelle in §6.1.
+- **`DownloadClientRootFolderCheck.cs:51`.** Sonarr warnt nur bei `PathEquals`; Radarr warnt auch, wenn ein Root-Ordner ein Vorfahre des Ausgabeordners ist. Die vollständige Tabelle steht in §6.1.
 
-Alles andere — Modi, Parameter, JSON-Formate, Enums, Converter, `CheckForError`, `RemoveItem`,
-`DeleteItemData`, Transfermodus, `DiskTransferService` — ist identisch. **Ein Emulator bedient beide.**
+Alles andere (Modi, Parameter, JSON-Formen, Enums, Converter, `CheckForError`, `RemoveItem`, `DeleteItemData`, Übertragungsmodus, `DiskTransferService`) ist identisch. **Ein Emulator bedient beide.**
 
-Konfigurationsstandards in beiden identisch: `DownloadClientHistoryLimit = 60`,
-`RemoveCompletedDownloads = true`, `RemoveFailedDownloads = true`.
+Die Konfigurationsstandards sind bei beiden gleich: `DownloadClientHistoryLimit = 60`, `RemoveCompletedDownloads = true`, `RemoveFailedDownloads = true`.
+
+---
 
 ## 8. Minimale, aber vollständige Beispiel-Payloads {#8-minimal-but-complete-example-payloads}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -527,15 +527,16 @@ sabnzbd:
 </figure>
 <p>Для эндпоинта достаточно одной строки <code translate="no" v-pre>nzb</code> или <code translate="no" v-pre>torbox_nzb</code>.</p>
 <h2 id="2-find-the-api-key">2. Найдите API-ключ</h2>
-<p><strong>Если ты оставил <code translate="no" v-pre>api_key</code> пустым</strong>, zurg сгенерировал ключ при первом запуске и записал его в <code translate="no" v-pre>data/sabnzbd-apikey</code>:</p>
+<p>API-ключ — это единственная защита этого эндпоинта, поэтому укажите его правильно один раз и нигде публично не вставляйте.</p>
+<p><strong>Если вы оставили <code translate="no" v-pre>api_key</code> пустым</strong>, zurg сгенерировал ключ при первом запуске и записал его в <code translate="no" v-pre>data/sabnzbd-apikey</code>:</p>
 <div id="2-find-the-api-key-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">$ cat data/sabnzbd-apikey
 0123456789abcdef0123456789abcdef
 </code></pre>
 </doc-codeblock></div>
-<p>Это пример, у тебя будет другой ключ. Файл сохраняется после перезапусков, так что ключ остаётся прежним после генерации.</p>
-<p><strong>Если ты задал <code translate="no" v-pre>api_key</code> сам</strong>, он лежит в <code translate="no" v-pre>config.yml</code>, и файл с ключом не создаётся. Дашборд подскажет, в каком ты варианте, внизу блока на шаге 1. Там будет либо <em>pinned in config.yml under <code translate="no" v-pre>sabnzbd.api_key</code></em>, либо <em>generated and kept in <code translate="no" v-pre>data/sabnzbd-apikey</code></em>.</p>
-<p><strong>Этот эндпоинт не защищён базовой аутентификацией zurg.</strong> Ни Sonarr, ни Radarr никогда не отправляют базовую аутентификацию download client, а их HTTP-слой превращает 401 в &quot;unable to connect&quot; без какой-либо полезной информации. Поэтому zurg намеренно исключает <code translate="no" v-pre>/api</code> из проверки. API-ключ — единственная защита. Относись к этому порту так же, как ко всему остальному в zurg: держи его в доверенной сети или за чем-то, что его защищает.</p>
+<p>Это пример, у вас ключ будет другой. Файл сохраняется после перезапусков, поэтому после генерации ключ не меняется.</p>
+<p><strong>Если вы сами задали <code translate="no" v-pre>api_key</code></strong>, он лежит в <code translate="no" v-pre>config.yml</code>, и никакой файл не создаётся. Дашборд сообщит, какой из двух вариантов у вас, внизу блока на шаге 1. Там будет либо <em>pinned in config.yml under <code translate="no" v-pre>sabnzbd.api_key</code></em>, либо <em>generated and kept in <code translate="no" v-pre>data/sabnzbd-apikey</code></em>.</p>
+<p><strong>Этот эндпоинт не входит в базовую авторизацию zurg.</strong> Ни Sonarr, ни Radarr никогда не отправляют базовую авторизацию download-клиенту, а их HTTP-слой превращает 401 в «unable to connect» без какой-либо полезной информации. Поэтому zurg намеренно исключает <code translate="no" v-pre>/api</code> из проверки. API-ключ — это единственная преграда. Относитесь к этому порту так же, как ко всему остальному в zurg: работайте в доверенной сети или за чем-то, что её защищает.</p>
 <h2 id="3-prove-it-answers">3. Проверьте, что он отвечает</h2>
 <p>Сделайте это до того, как трогать Sonarr. Это займёт десять секунд, и на всю остальную настройку станет понятно, где проблема: в zurg или в *arr.</p>
 <doc-tabs>
@@ -965,6 +966,9 @@ size=4920958828</code></pre>
 </doc-tabs>
 <p>Это 78-минутный Matroska, который стримится из статей Usenet по требованию. Байты приходят, когда что-то их читает, а не когда *arr импортирует файл.</p>
 <h2 id="10-adding-a-release-by-hand">10. Добавление релиза вручную</h2>
+<p>Иногда Sonarr или Radarr так и не схватывают нужный релиз. Индексаторы, по которым они ищут, могут его не содержать, либо профиль качества или пользовательский формат его отсеивает.
+Можно самому передать zurg NZB под категорией того приложения, которое должно его импортировать. Оно импортирует его так, будто сама его и схватила.</p>
+<p>Если релиз есть у индексатора, по которому ищет приложение, сначала попробуйте приложение. <strong>Interactive Search</strong> показывает и отклонённые релизы. Если схватить один из них, он уйдёт в zurg так же, как любой другой захват. Radarr схватил релиз IMAX, который его профиль отклонил с баллом 0 по обязательному пользовательскому формату, и импортировал его.</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-и-macos-2">
 <template #title>Linux и macOS</template>
@@ -987,7 +991,7 @@ $ curl -s -G &quot;http://$ZURG/api&quot; \
 </doc-tab>
 <doc-tab v-cloak id="windows-3">
 <template #title>Windows</template>
-<p>В PowerShell, с <code translate="no" v-pre>curl.exe</code>, а не <code translate="no" v-pre>curl</code>. Каждая команда отвечает <code translate="no" v-pre>{&quot;status&quot;:true,&quot;nzo_ids&quot;:[…]}</code>, как показано выше.</p>
+<p>В PowerShell, с <code translate="no" v-pre>curl.exe</code>, а не <code translate="no" v-pre>curl</code>. Каждый из них отвечает <code translate="no" v-pre>{&quot;status&quot;:true,&quot;nzo_ids&quot;:[…]}</code>, как показано выше.</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">$SAB = &quot;0123456789abcdef0123456789abcdef&quot;
 $ZURG = &quot;192.168.88.245:9996&quot;
@@ -1003,17 +1007,28 @@ curl.exe -s -G &quot;http://$ZURG/api&quot; `
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p><code translate="no" v-pre>--data-urlencode</code> сохраняет собственные <code translate="no" v-pre>?</code> и <code translate="no" v-pre>&amp;</code> ссылки внутри <code translate="no" v-pre>name</code>. Задание появится в очереди приложения при следующей проверке, в течение минуты.</p>
-<p>Дальше всё определяют пять вещей.</p>
+<p><code translate="no" v-pre>--data-urlencode</code> сохраняет собственные <code translate="no" v-pre>?</code> и <code translate="no" v-pre>&amp;</code> ссылки внутри <code translate="no" v-pre>name</code>. Задача появится в очереди приложения при его следующей проверке, в течение минуты.</p>
+<p>Пять вещей решают, что будет дальше.</p>
 <ol>
-<li><strong>Фильм или сериал уже должен быть в этом приложении.</strong> Оно импортирует только то, что может сопоставить с чем-то из своей библиотеки.</li>
-<li><strong>Имя должно говорить, что это за релиз.</strong> Задание берёт имя файла NZB или <code translate="no" v-pre>nzbname</code>, если вы его передали. Без <code translate="no" v-pre>nzbname</code> <code translate="no" v-pre>addurl</code> использует имя файла, которое отдаёт индексатор. Укажите в имени год.</li>
-<li><strong>Категория выбирает приложение.</strong> <code translate="no" v-pre>cat=movies</code> попадает в тот Radarr, чей клиент загрузки использует <code translate="no" v-pre>movies</code>. Каждое приложение смотрит только на свою категорию.</li>
-<li><strong>Профиль качества не блокирует импорт. Блокировать может уже имеющийся файл.</strong> При импорте Radarr не проверяет ни разрешённые качества, ни минимальную оценку пользовательского формата. Он импортировал 720p BluRay с оценкой 0 в профиль, который разрешает только 2160p и требует оценку 100. Он также импортировал 1080p WEBRip в фильм, чей профиль разрешает только 720p. Затем он заменил его 1080p BluRay как обновлением и удалил WEBRip. WEB-DL, добавленный после этого, остановился в Activity с сообщением <em>Not an upgrade for existing movie file</em>. <strong>Activity → Queue → Manual Import</strong> всё равно импортирует его и заменит файл.</li>
-<li><strong>Ошибки придётся убирать самому.</strong> Приложение никогда не блокирует и не удаляет загрузку, которую не взяло само. Релиз, чьи статьи устарели на новостных серверах, вернулся из zurg со статусом Failed и остался в очереди Radarr с сообщением <em>Download has failed wasn&#x27;t grabbed by Radarr, skipping automatic download handling</em>. Уберите его из очереди и выберите другой релиз.</li>
+<li>
+<p><strong>Фильм или сериал уже должен быть в этом приложении.</strong> Оно импортирует только то, что может сопоставить с чем-то из своей библиотеки.</p>
+</li>
+<li>
+<p><strong>Имя должно говорить, что это за релиз.</strong> Задача берёт имя файла NZB или <code translate="no" v-pre>nzbname</code>, если вы его передали. Без <code translate="no" v-pre>nzbname</code> <code translate="no" v-pre>addurl</code> использует имя файла, которое отдаёт индексатор. Укажите в имени год.</p>
+</li>
+<li>
+<p><strong>Категория выбирает приложение.</strong> <code translate="no" v-pre>cat=movies</code> попадает в тот Radarr, у которого клиент загрузки использует <code translate="no" v-pre>movies</code>. Каждое приложение смотрит только на свою категорию.</p>
+</li>
+<li>
+<p><strong>Профиль качества не блокирует импорт. Блокировать может файл, который у вас уже есть.</strong> Radarr при импорте не проверяет ни разрешённые качества, ни минимальный балл пользовательского формата. Он импортировал 720p BluRay с баллом 0 в профиль, который разрешает только 2160p и требует балл 100. Также он импортировал 1080p WEBRip в фильм, чей профиль разрешал только 720p.
+Потом он поверх взял 1080p BluRay как обновление и удалил WEBRip. Добавленный после этого WEB-DL остановился во вкладке Activity со статусом <em>Not an upgrade for existing movie file</em>. <strong>Activity → Queue → Manual Import</strong> всё равно импортирует его и заменит файл.</p>
+</li>
+<li>
+<p><strong>Сбой разгребаете вы сами.</strong> Приложение никогда не вносит в чёрный список и не удаляет загрузку, которую само не схватило. Релиз, чьи статьи устарели на новостных серверах, пришёл из zurg со статусом Failed и остался в очереди Radarr с сообщением <em>Download has failed wasn&#x27;t grabbed by Radarr, skipping automatic download handling</em>. Удалите его из очереди и выберите другой релиз.</p>
+</li>
 </ol>
-<p>Проверено 2026-10-10 на Radarr 6.3 с использованием <code translate="no" v-pre>addfile</code> и <code translate="no" v-pre>addurl</code>, включая профиль, который требует пользовательский формат, построенный по имени релиза. Каждый импорт был переименованием в <code translate="no" v-pre>__magic__/movies</code>, ничего не копировалось. Sonarr не тестировался.</p>
-<p>Спасибо <strong>.telmen</strong> из Discord за вопрос о том, как это сделать с Usenet.</p>
+<p>Измерено 2026-10-10 на Radarr 6.3, с использованием и <code translate="no" v-pre>addfile</code>, и <code translate="no" v-pre>addurl</code>, включая профиль, который требует пользовательский формат, построенный по имени релиза. Каждый импорт был переименованием в <code translate="no" v-pre>__magic__/movies</code>, ничего не копировалось. Sonarr не тестировался.</p>
+<p>Спасибо <strong>.telmen</strong> в Discord за вопрос о том, как это сделать с Usenet.</p>
 <h2 id="watching-from-zurgs-side">Наблюдение со стороны zurg</h2>
 <p>Страница <code translate="no" v-pre>/magic/</code> в zurg показывает каждый NZB, который когда-либо был передан эндпоинту. Sonarr и Radarr удаляют задания, которые они забрали, но запись хранится ещё неделю, чтобы опрос, пересекающийся с удалением, отвечал одинаково дважды. Задание со статусом <strong>Failed</strong> или <strong>Stuck</strong> (в очереди больше часа), которое никакой клиент уже не удалит, например после того как ты перестал использовать zurg как клиент загрузки, можно очистить, удерживая кнопку <strong>Clear</strong>. При очистке удаляется его NZB, если только импорт ещё его не использует.</p>
 <figure class="content-center">
@@ -1145,13 +1160,12 @@ curl.exe -s -G &quot;http://$ZURG/api&quot; `
 </retype-table>
 <p>Всё ещё застряли? Задайте вопрос в форуме <strong>zurg-support</strong> на <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. В <a href="../../../guides/remote-help/">разделе о получении помощи</a> описано, что нужно указать.</p>
 <h3 id="where-the-state-lives">Где хранится состояние</h3>
-<p>Вот таблица на русском, с сохранённой структурой и кодом.</p>
 <retype-table copy-text="| Путь | Что это |
 |---|---|
-| `nzbs/&lt;name&gt;.nzb` | Сам NZB-файл, получает имя один раз и больше не переименовывается. Бэкенд Usenet определяет идентичность релиза по этому имени файла, поэтому переименование оторвёт релиз от него и от всех размещений, созданных на его основе. |
-| `data/sabnzbd-jobs.json` | Какие NZB были загружены, в какой категории и когда. |
+| `nzbs/&lt;name&gt;.nzb` | Сам NZB-файл, получает имя один раз и больше никогда не переименовывается: бэкенд Usenet берёт идентификатор релиза из имени файла, поэтому переименование оставит релиз без связи и все размещения, созданные из него. |
+| `data/sabnzbd-jobs.json` | Какие NZB были взяты, в какой категории и когда. |
 | `data/sabnzbd-apikey` | Сгенерированный API-ключ. Не записывается, если задан `sabnzbd.api_key`. |
-| `data/magic.json` | Таблица `__magic__` со всеми размещениями и надгробиями (tombstones), которые создали импорты. |">
+| `data/magic.json` | Таблица `__magic__` — все размещения и надгробия, которые создали импорты. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1163,11 +1177,11 @@ curl.exe -s -G &quot;http://$ZURG/api&quot; `
 <tbody>
 <tr>
 <td><code translate="no" v-pre>nzbs/&lt;name&gt;.nzb</code></td>
-<td>Сам NZB-файл, получает имя один раз и больше не переименовывается. Бэкенд Usenet определяет идентичность релиза по этому имени файла, поэтому переименование оторвёт релиз от него и от всех размещений, созданных на его основе.</td>
+<td>Сам NZB-файл, получает имя один раз и больше никогда не переименовывается: бэкенд Usenet берёт идентификатор релиза из имени файла, поэтому переименование оставит релиз без связи и все размещения, созданные из него.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>data/sabnzbd-jobs.json</code></td>
-<td>Какие NZB были загружены, в какой категории и когда.</td>
+<td>Какие NZB были взяты, в какой категории и когда.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>data/sabnzbd-apikey</code></td>
@@ -1175,7 +1189,7 @@ curl.exe -s -G &quot;http://$ZURG/api&quot; `
 </tr>
 <tr>
 <td><code translate="no" v-pre>data/magic.json</code></td>
-<td>Таблица <code translate="no" v-pre>__magic__</code> со всеми размещениями и надгробиями (tombstones), которые создали импорты.</td>
+<td>Таблица <code translate="no" v-pre>__magic__</code> — все размещения и надгробия, которые создали импорты.</td>
 </tr>
 </tbody>
 </table>

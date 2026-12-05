@@ -85,15 +85,13 @@ rex を Plex Media Server と並べて使いますか、それとも Plex の代
 
 ## 推奨されるPlexの設定 {#recommended-plex-settings}
 
-Plex のデフォルト設定は、ローカルディスクが常に存在し、いつでも読み取れることを前提にしています。zurg のマウントはそうではありません。データはプロバイダーから HTTP 経由で届き、rclone が再接続している間は一時的に読めなくなることがあります。こうした条件では、Plex のデフォルトの一部がむしろ問題を起こします。
+Plex のデフォルトは、ローカルディスクが常にあって、いつでも読めることを前提にしています。zurg のマウントはどちらにも当てはまりません。中身はプロバイダから HTTP 経由で届き、rclone が再接続する間は一時的に読めなくなることがあります。そのため、Plex のデフォルトのいくつかはこの状況では逆効果になります。
 
-zurg は Plex のステータス更新のたびに、これらの設定を調整します。どこまで踏み込むかは `plex_settings_policy` で決まり、`off`、`warn`、`guard`（デフォルト）、`enforce` から選べます。設定の一覧は `pkg/plex/settings.go`（`RecommendedSettings`）にあり、ポリシーは `pkg/plex/reconcile.go` にあります。
+zurg は Plex のステータス更新のたびにこれらの設定を照合します。どこまで手を入れるかは `plex_settings_policy` で決まり、`off`、`warn`、`guard`（デフォルト）、`enforce` から選べます。設定の一覧は `pkg/plex/settings.go`（`RecommendedSettings`）に、ポリシーは `pkg/plex/reconcile.go` にあります。
 
-サーバーが報告しない設定はスキップされます。そのため、その設定を持たない Plex バージョンが設定ミスとして報告されることはありません。
+サーバーが報告しない設定はスキップされます。そのため、ある設定を持たない Plex のバージョンが、設定ミスとして報告されることはありません。
 
-下記の16個の値のうち9個は Plex のデフォルト値に反するものです。残りの7個は Plex のデフォルト値と同じで、修正ではなくガードとして働きます。これらはユーザーが該当の設定を有効にした場合にのみ発動します。ガードの行では両方の列に同じ値が表示されていますが、これは間違いではありません。Plex は `GenerateBIFBehavior` を `never` で出荷していますが、測定に使ったサーバーでは `scheduled` になっていました。
-
-Plex は各設定のデフォルト値を `/:/prefs` で報告します。そのため、下の「Plex ships」列は想定ではなく、サーバーから読み取った値です（2026-09-05、Plex 1.42.2で測定）。
+下の 16 個の値のうち 9 個は、Plex 自身のデフォルトとは異なる値です。残りの 7 個は Plex のデフォルトと同じ値で、訂正ではなくガードとして働きます。これらは、オペレーターが該当の設定を有効にしたときだけ発動します。これらの行で両方の列が同じ値になっているのは間違いではありません。Plex は `GenerateBIFBehavior` を `never` で出荷しますが、検証に使ったサーバーでは `scheduled` になっていました。"Plex ships" の列は推測ではなく、サーバーの `/:/prefs` で各設定が報告するデフォルト値から読み取っています（Plex 1.42.2 に対して 2026-09-05 に計測）。
 
 ### 1つの設定をオプトアウトする {#opting-out-of-one-setting}
 
@@ -115,13 +113,11 @@ plex_settings_ignore:
 
 ### ゴミ箱を空にするのは誰か {#who-empties-the-trash}
 
-`autoEmptyTrash` をオフにすると、仕事が1つ残ったままになります。Plex は、ファイルが消えたエントリを消さないように指示されています。zurg 側の削除も長いあいだオプトインだったので、初期設定ではライブラリに無効なエントリがたまり続け、それを回収する仕組みがありませんでした。どちらが間違っていたわけでもありませんが、このすき間は実際に問題でした。ファイルがライブラリのフォルダー間で移動され、古いエントリが残り続ける、というときに困ることになります。
+`autoEmptyTrash` を off にすると、ひとつの作業が途中で止まってしまいます。Plex は、ファイルがなくなったエントリを消さないよう指示されています。zurg の削除機能も長い間オプトインだったため、初期状態ではライブラリに古いエントリがたまり続け、それを片付ける仕組みがありませんでした。どちらも間違っていたわけではなく、このすき間は実際にありました。ファイルをライブラリのフォルダ間で移動すると、古いエントリが永久に残ってしまう、というのがその典型例です。
 
-zurg は、手放していた仕事を再び引き受けるようになりました。`plex_trash_sweep_every_mins` を未設定のままにすると、[トラッシュ掃除](../internals/plex-trash-sweep.md) が60分ごとにエントリを削除します。ただし、ほかに削除を行っている者がいないときだけです。`plex_settings_policy` が `off` か `warn` になっている場合や、`autoEmptyTrash` が `plex_settings_ignore` に入っている場合など、Plex がまだ自分のゴミ箱を空にしているときは、zurg は手を引いて Plex に任せます。1つのライブラリに掃除役が2つあると、両者の食い違いがそのまま削除につながってしまうからです。
+zurg は、以前手放した仕事を再び引き受けるようになりました。`plex_trash_sweep_every_mins` を未設定のままにすると、[trash sweep](../internals/plex-trash-sweep.md) が60分ごとにエントリを削除します。ただし、ほかに削除を行うものがない場合に限ります。`plex_settings_policy` が `off` か `warn` になっている場合、または `autoEmptyTrash` が `plex_settings_ignore` に入っている場合は、Plex がごみ箱を自分で空にしているので、zurg は手を引いて Plex に任せます。同じライブラリに収集役が二つあると、その食い違いがそのまま削除につながってしまうからです。
 
-トラッシュ掃除は、Plex 自身の空にする処理よりずっと控えめです。だからこそ、こちらを優先する価値があります。1回に1エントリだけを削除し、まだファイルが残っているエントリは決して削除しません。また、その時点で読み取れているマウントからのみ動作し、1回の実行で削除は50件まで、ゴミ箱の10%までに制限されています。判定のつかないエントリは、削除前に14日間、壊れたものとして表示され続けます。
-
-さらに `plex_database_path` の設定が必要なので、Plex がこのホスト上で動いている場合にだけ動きます。また、zurg 自身がマウントを動かしている必要があります（`rclone_enabled` を有効にし、`mount_path` を設定）。zurg は Plex がインストールする `Plex SQLite` プログラムでデータベースを読みます。Linux、macOS、Windows では、Plex のインストーラーがそれを置く場所を自動的に探すので、設定するキーは `plex_database_path` の1つだけです。
+sweep は Plex 自身の削除よりずっと控えめです。そこが、こちらを優先して使う理由です。一度に一件だけ削除し、ファイルがまだ存在するエントリは削除しません。また、その時点で読み込めているマウントからのみ動作します。1回の実行で最大50件、かつごみ箱の10%までに制限されます。判定が付かないエントリは、削除前に14日間は壊れたものとして表示され続けます。さらに、`plex_database_path` の設定が必要なので、Plex がこのホスト上にある場合にのみ動きます。zurg 自身がマウントを動かしている必要もあります（`rclone_enabled` と `mount_path` を設定）。zurg は、Plex が入れる `Plex SQLite` プログラムを使ってそのデータベースを読みます。Linux、macOS、Windows の各 Plex インストーラーが配置する場所を自動で見つけるので、設定すべきキーは `plex_database_path` だけです:
 
 +++ Linux
 ```yaml
@@ -135,14 +131,14 @@ plex_database_path: "/Users/YOU/Library/Application Support/Plex Media Server/Pl
 ```yaml
 plex_database_path: 'C:\Users\YOU\AppData\Local\Plex Media Server\Plug-in Support\Databases\com.plexapp.plugins.library.db'
 ```
-シングルクォートはそのまま残してください。ダブルクォートの中では、YAML がバックスラッシュをエスケープとして読んでしまいます。`plex_sqlite_binary` を設定するのは、32ビット版の Plex など、別の場所にインストールされた Plex を使う場合だけです。例: `'C:\Program Files (x86)\Plex\Plex Media Server\Plex SQLite.exe'`
+シングルクォートはそのまま残してください。二重引用符の中では、YAML がバックスラッシュをエスケープとして読んでしまいます。`plex_sqlite_binary` は、32ビット版の Plex など別の場所にインストールされた Plex の場合にのみ設定します。例: `'C:\Program Files (x86)\Plex\Plex Media Server\Plex SQLite.exe'`。
 +++
 
-`YOU` は自分のユーザー名に置き換えてください。zurg は `~` も `%LOCALAPPDATA%` も展開しません。トラッシュ掃除は、Plex が保存しているパスを `mount_path` と照合します。その際、`Z:` のようなドライブ文字も扱えます（`pkg/utils/path_within.go`）。
+`YOU` をあなたのユーザー名に置き換えてください。zurg は `~` も `%LOCALAPPDATA%` も展開しません。sweep は、Plex が保存しているパスを `mount_path` と照合します。その際、`Z:` のようなドライブ文字も扱えます（`pkg/utils/path_within.go`）。
 
-削除を無効にして、自分でゴミ箱を空にしたい場合は、`plex_trash_sweep_every_mins: 0` と書いてください。これは明示的に「いいえ」と指定することで、キーを省略した状態とは区別されます。
+削除を止めて、ごみ箱を自分で空にしたい場合は `plex_trash_sweep_every_mins: 0` と書いてください。これは明示的に「不要」と指定するもので、キーを省略した状態とは区別されます。
 
-このキーがオフにするのは、zurg 自身の削除だけです。Plex の設定を元に戻すわけではありません。`guard` の下では、zurg は依然として `autoEmptyTrash` をオフに書き込みます。そのため、スキャン後に Plex はゴミ箱を空にせず、エントリが回収されないままたまり続けます。Plex にその仕事を返すには、ダッシュボードのスイッチか `plex_settings_ignore` を使ってください。
+そのキーが切るのは zurg 自身の削除だけです。Plex の設定は元に戻しません。`guard` のもとでは、zurg は依然として `autoEmptyTrash` を off に書き込むので、Plex はスキャン後もごみ箱を空にしないままです。その結果、エントリがたまり続け、それを片付ける者がいなくなります。Plex にその仕事を返すには、ダッシュボードのスイッチか `plex_settings_ignore` を使ってください。
 
 ### 安全性 — `guard` と `enforce` の下で修正 {#safety--corrected-under-guard-and-enforce}
 
@@ -185,14 +181,16 @@ plex_database_path: 'C:\Users\YOU\AppData\Local\Plex Media Server\Plug-in Suppor
 
 ### 好み — 常に報告され、修正されない {#taste--always-reported-never-corrected}
 
-| 設定 | Plex の既定値 | zurg の推奨 | 理由 |
+ご自身で好きな設定を選べるよう、zurg は各値の代償を説明するだけにして、判断は任せています。理由は単純で、機能を勝手に切ると、運用者が見られるものがなくなってしまうからです。帯域を節約できるとしても、それを決めるのは zurg の役目ではありません。最初の 2 つについては、安い方の選択肢なら機能は残したまま、作業を maintenance window に回せます。残りの項目は、機能か帯域かのどちらかを選ぶことになります。
+
+| 設定 | Plex の初期値 | zurg の提案 | 理由 |
 |---|---|---|---|
-| `GenerateIntroMarkerBehavior` | `asap` | `scheduled` または `never` | `asap` は、ファイルが届いた瞬間にメンテナンス時間帯の外でも各ファイルをデコードします。`scheduled` なら Skip Intro ボタンは残したまま、作業をその時間帯に移せます。 |
-| `GenerateCreditsMarkerBehavior` | `asap` | `scheduled` または `never` | 同じ理由で、Skip Credits についても同様です。 |
-| `GenerateBIFBehavior` | `never` | `never` | 動画全体をデコードして、シーク時に表示される画像ストリップを作ります。再生には不要です。 |
-| `GenerateChapterThumbBehavior` | `scheduled` | `never` | ファイルをデコードして、チャプター一覧の各項目の横に表示する画像用に、チャプターごとに 1 フレームを取り出します。 |
-| `LoudnessAnalysisBehavior` | `scheduled` | `never` | 各ファイルの音声を完全にデコードして音量を測定します。トラックやタイトル間の音量をそろえるためです。 |
-| `MusicAnalysisBehavior` | `scheduled` | `never` | すべてのトラックをデコードします。ファイル数が多いため、アカウントがレート制限されるほどのリクエスト数になります。得られるのは音の解析で、類似トラックのミックスやビジュアライザーに使われます。 |
+| `GenerateIntroMarkerBehavior` | `asap` | `scheduled` または `never` | `asap` は、ファイルが届いた瞬間に、maintenance window の外でも各ファイルをデコードします。`scheduled` なら Skip Intro ボタンは残り、作業は window に回ります。 |
+| `GenerateCreditsMarkerBehavior` | `asap` | `scheduled` または `never` | 同じく、Skip Credits についての設定です。 |
+| `GenerateBIFBehavior` | `never` | `never` | 動画全体をデコードして、シーク時に表示されるサムネイルの帯を作ります。再生そのものには不要です。 |
+| `GenerateChapterThumbBehavior` | `scheduled` | `never` | チャプター一覧で各項目の横に出る画像のために、チャプターごとに 1 フレームを取り出すためファイルをデコードします。 |
+| `LoudnessAnalysisBehavior` | `scheduled` | `never` | トラックやタイトル間の音量をそろえるために、各ファイルの音声を最後までデコードして測定します。 |
+| `MusicAnalysisBehavior` | `scheduled` | `never` | すべてのトラックをデコードします。小さなファイルが大量にあるので、アカウントのレート制限に引っかかるのはこのリクエスト数です。得られるのは、音の特徴を使った類似トラックのミックスやビジュアライザーです。 |
 
 ### メンテナンスウィンドウ {#the-maintenance-window}
 

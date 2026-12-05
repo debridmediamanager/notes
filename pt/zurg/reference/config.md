@@ -197,24 +197,20 @@ Deixe em `never`, a menos que você precise. Essa opção existe para trackers p
 
 #### Contas de Usenet {#usenet-accounts}
 
-O tipo `nzb` é Usenet, não um serviço debrid: arquivos `.nzb` colocados no diretório `nzbs/` viram torrents na biblioteca, e as leituras são atendidas buscando artigos do seu servidor de notícias e decodificando-os sob demanda.
-
-Só é aceita uma entrada `nzb` habilitada, já que duas leriam o mesmo diretório. Servidores de notícias extras vão em `nntp.servers` dessa entrada, onde servem a mesma biblioteca em vez de uma segunda cópia dela.
-
-Uma entrada `nzb` ao lado de uma [`torbox_nzb`](../providers/torbox-nzb.md) também é recusada pelo mesmo motivo. Rode esse tipo em uma instância própria, com seu próprio diretório de trabalho.
+O tipo `nzb` é Usenet, não um serviço debrid: os arquivos `.nzb` colocados no diretório `nzbs/` viram torrents na biblioteca, e as leituras são atendidas buscando artigos do seu servidor de notícias e decodificando-os sob demanda. Só é suportada uma entrada `nzb` habilitada, já que as duas escaneariam o mesmo diretório. Servidores de notícias extras vão em `nntp.servers` dessa entrada, onde atendem à mesma biblioteca em vez de uma segunda cópia dela. Uma entrada `nzb` ao lado de uma [`torbox_nzb`](../providers/torbox-nzb.md) é recusada pelo mesmo motivo. Rode esse tipo em uma instância própria, com seu próprio diretório de trabalho.
 
 | Opção | Tipo | Padrão | Descrição |
-|--------|------|---------|-------------|
-| `host` | texto | *(obrigatório)* | O nome do host do servidor de notícias, ex.: `news.example.com`. |
-| `port` | inteiro | `563` com TLS, `119` sem | A porta do servidor de notícias. |
-| `tls` | booleano | `false` | Envolve a conexão em TLS. |
-| `username` | texto | `""` | O nome de usuário da conta. |
-| `password` | texto | `""` | A senha da conta. |
-| `connections` | inteiro | `8` | O limite de conexões simultâneas da conta. O zurg lê nesse número — uma conexão carrega só uma fração da velocidade do plano, então o streaming usa todo o limite em vez de buscar um artigo por vez. Passar do que o plano permite faz as conexões serem recusadas, então defina o valor real. |
-| `pipeline_depth` | inteiro | `4` | Quantos artigos o zurg pede de uma vez em uma conexão. O limite é 8. Defina como `1` para um servidor que não aguenta vários comandos em andamento. O zurg cai para 1 sozinho, com um aviso, quando os lotes continuam se rompendo. |
-| `socket_receive_buffer_kb` | inteiro | não definido | Fixa o buffer de recepção do kernel de cada conexão neste tanto de KiB. Deixe sem definir. Um buffer fixo é um que o kernel para de ajustar. No Linux, isso mantém a janela de recepção perto de 64 KiB e custa a maior parte da velocidade da conta em qualquer link com latência. Existe para kernels que nunca ajustam ou cujo teto está configurado baixo demais. |
-| `cache_size_mb` | inteiro | `512` | Quanto dado de artigo decodificado fica guardado na memória, somando todos os arquivos sendo lidos, e não por arquivo. |
-| `servers` | lista | `[]` | Outras contas de notícias para usar como fallback, artigo por artigo. Veja [mais de um servidor de notícias](#more-than-one-news-server). |
+|--------|------|---------|-----------|
+| `host` | string | *(obrigatório)* | O nome do host do servidor de notícias, por exemplo `news.example.com`. |
+| `port` | int | `563` com TLS, `119` sem | A porta do servidor de notícias. |
+| `tls` | bool | `false` | Envolve a conexão em TLS. |
+| `username` | string | `""` | O nome de usuário da conta. |
+| `password` | string | `""` | A senha da conta. |
+| `connections` | int | `8` | O limite de conexões simultâneas da conta. O zurg lê usando esse número. Uma conexão carrega só uma fração da velocidade do plano, então o streaming precisa usar todo o limite, e não buscar um artigo por vez. Passar do que o plano permite faz as conexões serem recusadas, então coloque o número real. |
+| `pipeline_depth` | int | `4` | Quantos artigos o zurg pede de uma vez em uma mesma conexão. O máximo é 8. Use `1` para um servidor que não aguenta vários comandos em andamento. O zurg passa para 1 sozinho, com um aviso, quando os lotes continuam falhando. |
+| `socket_receive_buffer_kb` | int | não definido | Fixa o buffer de recebimento do kernel de cada conexão neste tamanho em KiB. Deixe não definido. Um buffer fixo é um que o kernel para de ajustar. No Linux, isso mantém a janela de recebimento perto de 64 KiB e custa a maior parte da velocidade da conta em qualquer link com alguma latência. Ele existe para kernels que nunca ajustam ou cujo teto está configurado baixo demais. |
+| `cache_size_mb` | int | `512` | Quantos dados de artigos decodificados ficam guardados na memória, somando todos os arquivos sendo lidos, e não por arquivo. |
+| `servers` | list | `[]` | Contas extras de notícias para usar como alternativa, artigo por artigo. Veja [mais de um servidor de notícias](#more-than-one-news-server). |
 
 ```yaml
 providers:
@@ -485,19 +481,21 @@ Um item com várias versões é avaliado como uma unidade: se uma versão ainda 
 
 #### O ícone da lixeira é um status, então a remoção espera {#the-trash-icon-is-a-status-so-removal-waits}
 
+Plex tem três estados, e só o do meio aparece como problema:
+
 | Estado | O que você vê |
 |---|---|
-| Live | um item normal que toca |
-| **Trashed** | o item **continua na sua biblioteca e continua sendo contado**, em cinza, com um **ícone de lixeira vermelho**, e não toca |
-| Purged | nada: o item foi removido do Plex por completo |
+| Live | uma entrada normal que reproduz |
+| **Trashed** | a entrada **continua na sua biblioteca e continua sendo contada**, esmaecida, com um **ícone vermelho de lixeira**, e não reproduz |
+| Purged | nada — a entrada sumiu totalmente do Plex |
 
-O ícone de lixeira é o único aviso de que um conteúdo sumiu, e apagar o item leva esse aviso junto: o item deixa de parecer quebrado e simplesmente deixa de existir. Por isso, um item que o zurg não tem veredito sobre fica intacto até ter exibido o ícone por `plex_trash_sweep_min_age_days`. Esse período é a sua chance de ver o item e buscá-lo de novo. Qualquer coisa que continue quebrada depois disso era lixo que valia a pena limpar.
+O ícone da lixeira é o único aviso de que um conteúdo sumiu, e purgar a entrada leva esse aviso junto: o item deixa de aparecer como quebrado e simplesmente deixa de existir. Por isso, uma entrada sobre a qual o zurg não tem veredito fica intocada até ter carregado o ícone por `plex_trash_sweep_min_age_days`. Essa janela é sua chance de ver o item e baixá-lo de novo. Qualquer coisa que continue quebrada depois disso era lixo que valia a pena limpar.
 
-Ele também funciona como uma terceira camada de segurança, além dos limites e da verificação do mount. Um problema passageiro no mount se resolve muito antes de esse período acabar.
+Ela também funciona como uma terceira camada de segurança, por baixo dos limites e da verificação do mount: um problema passageiro no mount se resolve muito antes de a janela acabar.
 
-O período de espera vale **apenas para a remoção**. Um reparo coloca de volta na biblioteca um item que pode ser tocado, então ele acontece na próxima varredura, independentemente disso: esperar deixaria um item funcionando com ícone de lixeira à toa.
+O período de carência vale **só para a remoção**. Um reparo coloca de volta na biblioteca um item reproduzível, então ele acontece na próxima varredura de qualquer forma: esperar deixaria um item que funciona com o ícone de lixeira à toa.
 
-Nenhum desses estados mexe nos arquivos. O arquivo já tinha sumido do mount, e foi isso que causou o tombstone. Nada é apagado da sua conta de debrid.
+Nenhum desses estados mexe nos arquivos. O arquivo já tinha sumido do mount — foi isso que causou o tombstone — e nada é apagado da sua conta de debrid.
 
 #### Quando ele se recusa a rodar {#when-it-refuses-to-run}
 
@@ -1103,8 +1101,6 @@ rclone_extra_args:
 ```
 
 Flags de RC (`--rc`, `--rc-addr` e qualquer outra que comece com `rc-`) são rejeitadas: o zurg executa o controle remoto do rclone por conta própria para invalidar o cache do VFS quando a biblioteca muda.
-
-(Uma tradução anterior foi rejeitada: os trechos de código não batiam. Mantenha a estrutura exatamente como está.)
 
 ### User Agent e Rede {#user-agent--network}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -568,24 +568,25 @@ ls /mnt/zurg/__all__/ | wc -l          # should approach your release count</cod
 </doc-codeblock></div>
 <p><code translate="no" v-pre>__all__</code> には、ディレクトリのフィルターに関係なく、すべてのリリースが入っています。</p>
 <h2 id="cut-over">切り替える</h2>
-<p><strong>1. <code translate="no" v-pre>__magic__</code> を有効にして</strong>、再起動してください。ルートは起動時に登録されるので、ダッシュボードのトグルだけでは再起動するまで名前空間が応答しません。</p>
+<p>今お使いの環境に関係なく、方法は一つだけです。ここではバイトは一切動きません。</p>
+<p><strong>1. <code translate="no" v-pre>__magic__</code>を有効にして</strong>再起動してください。ルートは起動時に登録されるため、ダッシュボードのトグルだけでは、再起動するまで名前空間が応答しません。</p>
 <div id="cut-over-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">magic:
   enabled: true</code></pre>
 </doc-codeblock></div>
-<p><strong>2. ルートフォルダを作ります。</strong> <code translate="no" v-pre>__magic__</code> 直下、zurg がそこに残している <code translate="no" v-pre>__all__</code> の隣に置きます。<code translate="no" v-pre>__magic__/__all__</code> でも、<code translate="no" v-pre>__magic__</code> 自体でも、マウントのルートでもありません。両方の *arr がこれらの場所についてヘルスチェックの警告を出しますが、兄弟の位置に作ればどちらも警告を出しません。</p>
+<p><strong>2. ルートフォルダを作ります。</strong> <code translate="no" v-pre>__magic__</code>の直下、zurgがそこに置いている<code translate="no" v-pre>__all__</code>の隣に作ってください。<code translate="no" v-pre>__magic__/__all__</code>の中でも、<code translate="no" v-pre>__magic__</code>そのものでも、マウントのルートでもだめです。両方の*arrは、それらの場所に対してヘルスチェックの警告を出します。兄弟として並べたフォルダは、どちらも警告を出しません。</p>
 <div id="cut-over-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mkdir -p /mnt/zurg/__magic__/tv /mnt/zurg/__magic__/movies
 ls /mnt/zurg/__magic__/__all__/   # your releases are already listed here</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>__magic__/__all__</code> はライブラリをそのまま映し出すので、何かを整理する前に、すべてのリリースがそこに揃っています。</p>
-<p><strong>3. 整理します。</strong> <code translate="no" v-pre>__magic__</code> 内での <code translate="no" v-pre>mv</code> は行を書き込むだけで、バイトは一切動きません。</p>
+<p><code translate="no" v-pre>__magic__/__all__</code>はライブラリをそのまま映しているので、整理する前にすべてのリリースが揃っています。</p>
+<p><strong>3. 整理します。</strong> <code translate="no" v-pre>__magic__</code>の中での<code translate="no" v-pre>mv</code>は行を一つ書くだけで、バイトは動きません。</p>
 <div id="cut-over-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mv &quot;/mnt/zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv&quot; \
    &quot;/mnt/zurg/__magic__/tv/The Show/Season 01/S01E01.mkv&quot;</code></pre>
 </doc-codeblock></div>
-<p><strong>古いライブラリを Sonarr と Radarr で整理していた場合は、1 つのスクリプトでまとめて移せます。</strong> これは古いライブラリがリンクしているすべてのファイルを、<code translate="no" v-pre>__magic__</code> 配下の新しいルートフォルダへリネームします。各ファイルは、*arr がすでに期待しているパスに配置されます。コピーは一切行いません。その後、*arr のルートフォルダを切り替えますが、この時点で *arr にファイルを動かさせることはありません。手順とスクリプトは <a href="../#coming-off-a-symlink-library">共通ページ</a> にあります。*arr にファイルを自分で動かさせることは、絶対にしないでください。マウントの境界をまたぐため、コピーになってしまい、ライブラリ全体をダウンロードし直すことになります。</p>
-<p>このスクリプトには、InfiniDysk のリンク用に <code translate="no" v-pre>zurg_path</code> 関数が必要です。以下を <code translate="no" v-pre>zurg_path.sh</code> という名前で隣に保存し、<code translate="no" v-pre>OLDMOUNT</code> を InfiniDysk のマウント先に設定してください。</p>
+<p><strong>Sonarr と Radarr が古いライブラリを整理していた場合は、スクリプト一本で移行できます。</strong> 古いライブラリがリンクしている各ファイルを、<code translate="no" v-pre>__magic__</code>の下に作った新しいルートフォルダへリネームします。それぞれ、*arrが期待しているパスに置かれます。コピーは一切発生しません。そのあと、*arrに何も移動させないまま、*arrのルートフォルダを切り替えます。手順とスクリプトは<a href="../#coming-off-a-symlink-library">共通ページ</a>にあります。ファイルを*arr自身に動かさせるのは絶対にやめてください。マウントの境界をまたぐのでコピーになり、ライブラリ全体をダウンロードしてしまいます。</p>
+<p>スクリプトには、InfiniDysk のリンク用に<code translate="no" v-pre>zurg_path</code>関数が必要です。これを<code translate="no" v-pre>zurg_path.sh</code>という名前でスクリプトの隣に保存し、<code translate="no" v-pre>OLDMOUNT</code>にInfiniDyskのマウント先を設定してください。</p>
 <div id="cut-over-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">OLDMOUNT=/mnt/remote/infinidysk # InfiniDysk's mount, where the old links point
 # The map from each .ids name to its release and file. Built once while InfiniDysk runs.
@@ -605,19 +606,16 @@ zurg_path() {
   [ &quot;$(printf '%s\n' &quot;$videos&quot; | grep -c .)&quot; -eq 1 ] &amp;&amp; echo &quot;$videos&quot;
 }</code></pre>
 </doc-codeblock></div>
-<p>InfiniDysk のリンクは <code translate="no" v-pre>.ids</code> ストアを指していますが、zurg にはそのようなものはありません。そこで関数は、InfiniDysk の <code translate="no" v-pre>completed-symlinks</code> ツリーを一度だけ読み込み、各 <code translate="no" v-pre>.ids</code> の名前がどのリリースのどのファイルに対応するかを調べます。InfiniDysk が単独の動画にリリース名を付けていた場合は、そのリリースに zurg が配信している動画がちょうど 1 本あれば、それを使います。動画が複数あるリリースは推測せず、代わりに <code translate="no" v-pre>NOT IN ZURG</code> と表示します。スクリプトが終わるまで、InfiniDysk は動かしたままにしてください。</p>
-<p><strong>4. Plex を、作成したルートフォルダ、つまり <code translate="no" v-pre>__magic__/tv</code> と <code translate="no" v-pre>__magic__/movies</code> だけに向けます。</strong> <code translate="no" v-pre>__magic__</code> 直下は指定しないでください。そこには <code translate="no" v-pre>__magic__/__all__</code> を含むライブラリ全体があるため、同じ項目が二重に見つかってしまいます。<code translate="no" v-pre>__magic__</code> と、フィルタ用ディレクトリの両方を指定するのも避けてください。理由は同じく、すべてのエピソードが二重に見つかるからです。<code translate="no" v-pre>autoEmptyTrash</code> が <code translate="no" v-pre>0</code> であることを確認します。新しい場所を追加してスキャンします。そのあとで古い場所を削除します。古い場所とは、*arr のライブラリパス、または Plex が直接読んでいた場合は InfiniDysk のマウントです。</p>
-<p><strong>5. 数件を抜き取りで確認したら、Empty Trash を実行します。</strong> 視聴状態は GUID 照合を通じて戻ってきます。ただし、コレクションとアートワークの選択は戻りません。</p>
-<p>それまでは InfiniDysk を動かしたままにしてください。コストはかかりませんし、ロールバック用に必要です。作業が終わったら停止してください。</p>
+<p>InfiniDyskのリンクは<code translate="no" v-pre>.ids</code>ストアを指していますが、zurgにはそのようなものはありません。そこで関数は、InfiniDyskの<code translate="no" v-pre>completed-symlinks</code>ツリーを一度読み込み、各<code translate="no" v-pre>.ids</code>名がどのリリースのどのファイルに当たるかを調べます。InfiniDyskが単独の動画にリリース名を付けていた場合は、関数がそのリリースでzurgが配信している唯一の動画を選びます。動画が複数あるリリースについては、推測は一切しません。その場合は<code translate="no" v-pre>NOT IN ZURG</code>と表示されます。スクリプトが終わるまでInfiniDyskは動かしたままにしてください。</p>
+<p><strong>4. Plexには、作ったルートフォルダだけを指定します</strong> — <code translate="no" v-pre>__magic__/tv</code>と<code translate="no" v-pre>__magic__/movies</code>です。それ以外は指定しないでください。<code translate="no" v-pre>__magic__</code>のルートはだめです。<code translate="no" v-pre>__magic__/__all__</code>にライブラリ全体が入っているためです。<code translate="no" v-pre>__magic__</code>と、フィルタ用ディレクトリの両方を指すのもだめです。すべてのエピソードが二重に見つかってしまいます。<code translate="no" v-pre>autoEmptyTrash</code>が<code translate="no" v-pre>0</code>になっているか確認してください。新しい場所を追加してスキャンします。そのあと古い場所を削除します。古い場所とは、*arrのライブラリパス、またはPlexがInfiniDyskのマウントを直接読んでいた場合はそのマウントです。</p>
+<p><strong>5. 数点を抜き取り確認したら、ゴミ箱を空にします。</strong> 視聴状態はGUIDマッチで戻ります。コレクションとアートワークの選択は戻りません。</p>
+<p>それまではInfiniDyskを動かしたままにしてください。費用はかかりませんし、元に戻すための保険になります。終わったら停止してください。</p>
 <div id="cut-over-code-5" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop infinidysk infinidysk-rclone-mount</code></pre>
 </doc-codeblock></div>
 <h2 id="afterwards">移行後</h2>
-<p>代表的なサンプルからストリーミングできたことを確認するまで、<code translate="no" v-pre>{CONFIG_PATH}/blobs/</code> と復元した NZB のセットは残しておいてください。</p>
-<p>次に取得(acquisition)について考えましょう。zurg には、オプトイン式の <a href="../../guides/sonarr-radarr/">SABnzbd 互換エンドポイント</a> があり、Sonarr と Radarr はここ経由で取得できます。これが、両者のダウンロードクライアントとして InfiniDysk の代わりになります。取得したものは <code translate="no" v-pre>__magic__/__all__</code> に置かれ、インポート時に名前を変更して移動されます。コピーは行われません。</p>
-<p>zurg は、完了を報告する前に取得ごとにチェックします。すべてのファイルについて、先頭と末尾の記事をニュースサーバーに問い合わせます。また、各ファイルの最初の記事をダウンロードします。ファイル数は最大 64 件で、ファイル数が少ないリリースではさらに数件分を加えます。ニュースサーバーによっては、内容が削除された後も記事が存在すると応答することがあり、それを確かめられるのは実際のダウンロードだけです。zurg は、可能な場合は PAR2 ファイルを使って、記事が欠けたリリースを復元します。復元できないものは <strong>Failed</strong> と報告されます。すると *arr はそれをブロックリストに入れ、別のものを取得します。</p>
-<p>このチェックはサンプルであり、投稿全体を確認するものではありません。サンプルが届かなかった範囲で欠落している投稿は、それでも Completed と報告され、欠けている箇所に到達した読み込み時に失敗します。</p>
-<p>*arr のルートフォルダは <code translate="no" v-pre>__magic__</code> の中に置いてください。それ以外の場所にルートフォルダがあると、インポートのたびにファイルが丸ごとコピーされます。Docker では、*arr には zurg のマウント全体を含む 1 つのボリュームを渡してください。ダウンロードフォルダとルートフォルダが別々の 2 つのボリュームにあると、やはりインポートのたびにコピーが発生します。詳しくは <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">1 つのボリューム</a> を参照してください。</p>
+<p><code translate="no" v-pre>{CONFIG_PATH}/blobs/</code> と回収したNZBセットは、代表的なサンプルをストリーミングできるまで残しておいてください。</p>
+<p>次に取得について考えましょう。zurgには、オプトインの<a href="../../guides/sonarr-radarr/">SABnzbd互換エンドポイント</a>があり、SonarrとRadarrはそこからグラブできます。これはInfiniDyskに代わって、両者のダウンロードクライアントになります。グラブは<code translate="no" v-pre>__magic__/__all__</code>に入り、インポート時にリネームで移動されます。何もコピーされません。zurgは、完了を報告する前に各グラブをチェックします。ニュースサーバーに各ファイルの先頭と末尾について問い合わせ、各ファイルの最初の記事もダウンロードします。ファイル数が少ないリリースでも、最大64本に加えてさらにいくつかを取得します。ニュースサーバーによっては、内容が削除された後も記事が存在すると応答し続けることがあり、それはダウンロードしてみて初めて分かります。zurgは、できる場合はPAR2ファイルを使って記事が欠けたリリースを再構築します。再構築できないものは<strong>Failed</strong>と報告されます。すると*arrはそれをブロックリストに入れ、別のものをグラブします。このチェックはサンプルであり、投稿全体ではありません。サンプルが届かなかった範囲が欠けている投稿は、それでもCompletedと報告され、ギャップに到達した読み込みで失敗します。*arrのルートフォルダは<code translate="no" v-pre>__magic__</code>の内側に置いてください。外に置くと、インポートのたびに完全なコピーが作られます。Dockerでは、*arrにzurgのマウント全体を含む1つのボリュームを与えてください。ダウンロードフォルダとルートフォルダを2つのボリュームに分けると、やはりインポートのたびにコピーされます。詳しくは<a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">単一のボリューム</a>を参照してください。</p>
 
                 
                 <!-- Required only on API pages -->

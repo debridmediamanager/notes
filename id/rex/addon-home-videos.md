@@ -277,8 +277,6 @@ Setiap bagian dari berkas ini adalah satu langkah dari [Membangun addon rex](add
 
 Pengaman menjaga agar momen buruk tidak mengosongkan library Anda: folder kosong atau hilang tidak mengirim apa pun, video yang tidak bisa dibaca `ffprobe` dilewati dan dicatat, dan rex sendiri menolak snapshot yang akan menghapus lebih dari separuh video.
 
-(Terjemahan sebelumnya ditolak: tautan tujuannya berbeda. Pertahankan struktur persis seperti semula.)
-
 ## Ubah {#change-it}
 
 - **Serial TV, bukan film.** Kirim `"kind": "episode"` dengan nomor `season` dan `episode`, lalu `display.show`, dan daftarkan direktorinya sebagai `"shows"`. Beri nomor episode supaya video baru tidak menggeser yang lain: berdasarkan tanggal, bukan posisi di folder. Lihat [Langkah 3](addons.md#step-3-describe-each-video).

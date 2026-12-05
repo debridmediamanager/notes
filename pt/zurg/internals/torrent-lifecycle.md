@@ -133,31 +133,30 @@ Comparado aos 100 s que o Sonarr e o Radarr permitem para uma chamada `torrents/
 
 - **`selectFiles` responde 404 enquanto o torrent ainda está em `magnet_conversion`, e o erro engana.**
   O corpo é `{"error":"parameter_missing","error_code":1,"error_details":"{files} is missing"}` mesmo
-  quando `files=all` foi enviado. Simplesmente ainda não há arquivos para selecionar. Não é uma falha
-  do add e o torrent continua vivo. As duas execuções que bateram nisso sobreviveram mais 318 s.
-- **O hash de um tracker privado pode ser descartado de imediato, e não após 318 s.** O hash por trás do relatório do qBittorrent de
-  2026-08-31 (um remux da CiNEPHiLES de um indexador UNIT3D, `45e1ec0d…`) respondeu `magnet_error` com zero arquivos na
-  primeira leitura após o addMagnet, sem nenhuma janela de `magnet_conversion`, segundos após o add. Se o Real-Debrid
-  reconheceu o hash ou falhou rápido nele, o resultado observável é o mesmo: um hash privado não tem enxame DHT, então o
-  addMagnet nunca pode funcionar para ele, e o selectFiles na instância morta responde com o 404 enganoso descrito acima.
-- **O `addTorrent` não pula nada para conteúdo não cacheado, mas pula tudo para o cacheado.** Um `.torrent` enviado para conteúdo que o
-  Real-Debrid não tem (um Big Buck Bunny do archive.org, semeado mas não cacheado) foi para `magnet_conversion` como um
-  magnet simples; os metadados do arquivo não são usados para resolver. Um cacheado (uma ISO do Ubuntu) respondeu
+  tendo enviado `files=all`. Simplesmente ainda não há arquivos para selecionar. Não é uma falha do
+  add e o torrent continua vivo. As duas execuções que bateram nisso sobreviveram mais 318 s.
+- **O hash de um tracker privado pode ser condenado logo de cara, e não depois de 318 s.** O hash por trás do relatório do
+  qBittorrent de 2026-08-31 (um remux da CiNEPHiLES de um indexador UNIT3D, `45e1ec0d…`) respondeu `magnet_error` com zero arquivos na
+  primeira leitura após o addMagnet — nenhuma janela de `magnet_conversion`, segundos depois do add. Se o Real-Debrid
+  reconheceu o hash ou falhou rápido nele, o resultado observável é o mesmo: um hash privado não tem swarm DHT, então o
+  addMagnet nunca pode dar certo para ele, e o selectFiles na instância morta responde o 404 enganoso de cima.
+- **O `addTorrent` não pula nada para conteúdo não cacheado, mas pula tudo para o cacheado.** Um `.torrent` enviado para um conteúdo
+  que o Real-Debrid não tem (um Big Buck Bunny do archive.org, semeado mas não cacheado) foi para `magnet_conversion` como um
+  magnet puro — os metadados do arquivo não foram usados para resolver. Um cacheado (uma ISO do Ubuntu) respondeu
   `waiting_files_selection` com a lista de arquivos já na primeira leitura, foi selecionado e terminou `downloaded` em
-  menos de dois segundos, sem passar por `magnet_conversion`. Ou seja, o valor do upload está na busca imediata de hash→cache, que
-  é o que torna o lançamento de um tracker privado adicionável sempre que o conteúdo está cacheado, e nunca adicionável como magnet.
-- **A resolução de metadados desiste após 318 s.** Duas execuções independentes foram de `magnet_conversion` para `magnet_error` em
-  317,9 s e 318,0 s. Esse é o limite que um magnet sem peers alcançáveis atinge. É o mesmo
-  esteja ou não um torrent existindo para o hash.
-- **`seeders` mente durante `magnet_conversion`.** O hash aleatório de 40 hex reportou `seeders: 1` em
-  80,9 s. Não existe torrent para ele.
-- **`ended` em um torrent cacheado recém-adicionado traz uma data antiga.** As capturas trazem
-  `2025-12-28` e `2026-07-28` para torrents adicionados em 2026-08-30. É quando o Real-Debrid teve o
-  conteúdo pela primeira vez, e não quando esta instância terminou. Não calcule uma idade a partir dele.
-- **Um magnet sem peers morre na resolução de metadados e nunca chega ao webseed.** O Real-Debrid respeita webseeds quando já tem
-  o torrent. Ele não consegue obter o torrent a partir de um magnet sem peers. Assim,
-  um item só com webseed adicionado como magnet termina em `magnet_error`. Isso é uma falha de metadados, e não
-  de webseed, e os dois parecem iguais vistos de `/torrents/info`.
+  menos de dois segundos, sem passar por `magnet_conversion`. Ou seja, o valor do upload está na busca imediata de hash→cache — e é
+  isso que permite adicionar o release de um tracker privado quando o conteúdo está cacheado, e nunca como magnet.
+- **A resolução de metadados desiste após 318 s.** Duas execuções independentes foram de `magnet_conversion` para
+  `magnet_error` em 317,9 s e 318,0 s. Esse é o limite que um magnet sem peers alcançáveis atinge. É
+  o mesmo, tendo ou não um torrent para o hash.
+- **O `seeders` engana durante o `magnet_conversion`.** O hash aleatório de 40 hex mostrou `seeders: 1` em
+  80,9 s. Não existe torrent algum para ele.
+- **O `ended` de um torrent cacheado recém-adicionado traz uma data antiga.** As capturas têm
+  `2025-12-28` e `2026-07-28` para torrents adicionados em 2026-08-30. É quando o Real-Debrid obteve o conteúdo pela primeira vez, e não quando esta instância terminou. Não calcule uma idade a partir dele.
+- **Um magnet sem peers morre na resolução de metadados e nunca chega ao webseed.** O Real-Debrid respeita webseeds depois que já tem o torrent. Ele não consegue obter o torrent a partir de um magnet sem peers. Então
+  um item só com webseed adicionado como magnet termina em `magnet_error`. Isso é uma falha de metadados, e não de webseed, e os dois parecem iguais no `/torrents/info`.
+
+---
 
 ## AllDebrid
 
@@ -266,9 +265,11 @@ contadores de bytes reais em 6.5 s. Ou seja, a espera é uma fila e não um atra
 
 ### A flag `ready` é uma resposta real de cache {#the-ready-flag-is-a-real-cache-answer}
 
-`ready` na resposta de `/v4/magnet/upload` veio como true para todos os hashes que a TorBox também marcou como cacheados, e como false para os dois que a campanha baixou. A AllDebrid não tem uma consulta de cache separada, então essa flag é todo o sinal de cache. O zurg agora passa esse valor pelos dois caminhos de adição, o do magnet e o do upload de arquivo, como `MagnetResponse.Cached` com `CacheKnown` definido. Assim, um backend que não consegue responder nunca é confundido com um que informa um miss.
+`ready` na resposta de `/v4/magnet/upload` veio como true para todos os hashes que o TorBox também marcou como em cache, e como false para os dois que a campanha baixou. A AllDebrid não tem uma consulta de cache separada, então essa flag é todo o sinal de cache. O zurg agora repassa esse valor dos dois caminhos de adição, o do magnet e o do upload de arquivo, como `MagnetResponse.Cached` com `CacheKnown` definido, para que um backend que não consegue responder nunca seja confundido com um que informou um miss.
 
-**Um `ready` false significa que o magnet já foi adicionado.** Não há como perguntar à AllDebrid se um hash está em cache sem adicioná-lo. Um caminho somente-cacheado na AllDebrid precisa apagar o miss.
+**Um `ready` false significa que o magnet já foi adicionado.** Não há como perguntar à AllDebrid se um hash está em cache sem adicioná-lo. Um caminho somente-cache na AllDebrid precisa apagar o miss.
+
+---
 
 ## TorBox
 
@@ -304,8 +305,6 @@ ninguém tem, mas agora descrito. A fase é o que importa. `checking` com `size:
 Um release em cache voltou como `done` com 100%, e com a lista de arquivos dentro dos mesmos três
 segundos. O nome da parte é fundamental: um arquivo enviado com qualquer outro nome simplesmente não
 é visto, e o endpoint responde `MISSING_REQUIRED_OPTION`, "You must provide either a file or magnet link".
-
-(Uma tradução anterior foi rejeitada: os trechos de código não batiam (` maps to `). Mantenha a estrutura exatamente.)
 
 ### Quais campos do wire existem em cada status {#which-wire-fields-exist-in-which-status-2}
 
@@ -406,12 +405,12 @@ The enum de estágio que o shim vai usar é `resolving-metadata` `queued` `downl
 
 ### TorBox
 
-| `download_state` bruto | Etapa | Base |
+| Raw `download_state` | Stage | Basis |
 |---|---|---|
 | `metaDL` | `resolving-metadata` | **observado**. `size` 0 e `name` igual ao hash |
-| `checking` | `resolving-metadata` | **observado**. `size` **-1** enquanto dura. É aqui que a TorBox espera o torrent e não uma verificação de hash. Não está na tabela do zurg hoje |
+| `checking` | `resolving-metadata` | **observado**. `size` **-1** enquanto dura. É aqui que a TorBox espera pelo torrent e não uma verificação de hash. Não está na tabela do zurg hoje |
 | `stalledDL` | `stalled-no-peers` | **observado**. Não está na tabela do zurg hoje |
-| `stalled (no seeds)` | `stalled-no-peers` | **observado**. O nome exagera. Duas capturas tinham `seeds` 1 e 2 nesse estado. O zurg mapeia para `queued` hoje |
+| `stalled (no seeds)` | `stalled-no-peers` | **observado**. O nome exagera. Duas capturas tinham `seeds` 1 e 2 enquanto estavam nesse estado. O zurg mapeia para `queued` hoje |
 | `downloading` | `downloading` | **observado** |
 | `processing` | `finalizing` | **observado**. Não está na tabela do zurg hoje |
 | `uploading (no peers)` | `finalizing` | **observado** quando `download_present` é false |
@@ -419,22 +418,29 @@ The enum de estágio que o shim vai usar é `resolving-metadata` `queued` `downl
 | `cached` `completed` `seeding` | `done` | `cached` **observado**. Os outros dois **inferidos** |
 | `expired` `reported missing` `failed` `error` `missingfiles` | `failed` | **inferido**. Nenhum visto |
 
-**O par `download_finished` e `download_present` não substitui a string de estado.** Tanto `processing` quanto `uploading (no peers)` e parte de `downloading` trazem `download_finished: true` com `download_present: false`. Essa combinação é uma fase normal de finalização e não um torrent morto. Veja o hazard abaixo.
+**O par `download_finished` e `download_present` não substitui a string de estado.** Tanto `processing` quanto `uploading (no peers)` e parte de `downloading` trazem `download_finished: true` com `download_present: false`. Essa combinação é uma fase normal de finalização e não um torrent morto. Veja o alerta abaixo.
+
+---
 
 ## O que não pôde ser medido {#what-could-not-be-measured}
 
-- **O caso sem seeds foi reproduzido em um candidato de dois.** Ambos tinham zero peers no tracker.
+- **O caso sem seeds foi reproduzido em um candidato de dois.** Os dois tinham zero peers no tracker.
   ubuntu-16.04.6-desktop-i386 baixou mesmo assim nos três provedores porque a DHT forneceu peers que o
-  tracker não conhecia. ubuntu-24.04-beta-live-server-s390x travou no Real-Debrid pelo limite total
-  e é a observação de travamento acima. Um zero em uma consulta ao tracker é um preditor fraco. Mantenha
-  dois candidatos no caso. O Real-Debrid trouxe os metadados dos dois de qualquer forma e informou `bytes` e
+  tracker não conhecia. ubuntu-24.04-beta-live-server-s390x ficou travado na Real-Debrid pelo tempo máximo
+  inteiro e é a observação de travamento acima. Um zero em uma consulta ao tracker é um preditor fraco. Mantenha
+  dois candidatos no caso. A Real-Debrid tinha os metadados dos dois de qualquer forma e informou `bytes` e
   `filename` corretamente já na primeira leitura `queued`.
-- **O status `compressing` do Real-Debrid nunca apareceu.** Todas as execuções concluídas foram de `downloading` direto para
-  `uploading`.
-- **O código de status 2 do AllDebrid nunca apareceu.** Todas as capturas foram de 1 direto para 3.
-- **Nenhum provedor foi levado ao próprio vocabulário de erros.** Os `error`, `virus` e `dead` do Real-Debrid, todos os códigos do AllDebrid acima de 4 e todos os estados de falha do TorBox continuam não medidos.
-  Para produzi-los, é preciso um conteúdo bloqueado, infectado ou expirado, e não uma ISO do FOSS.
-- **Não foi possível acompanhar o TorBox até o fim com frequência.** Quatro torrents da campanha e um do acompanhamento foram apagados no meio do download pelo outro zurg na conta. Veja o aviso abaixo. Só uma imagem de 754 MiB terminou antes que esse processo consultasse novamente.
+- **O status `compressing` da Real-Debrid nunca apareceu.** Toda execução concluída foi de `downloading` direto
+  para `uploading`.
+- **O código de status 2 da AllDebrid nunca apareceu.** Todas as capturas foram de 1 direto para 3.
+- **Nenhum provedor foi levado ao próprio vocabulário de erro.** Os `error`, `virus` e `dead` da Real-Debrid, todos
+  os códigos da AllDebrid acima de 4 e todos os estados de falha da TorBox continuam não medidos. Para provocá-los
+  é preciso um conteúdo bloqueado, infectado ou expirado, e não uma ISO de software livre.
+- **A TorBox raramente pôde ser acompanhada até o fim.** Quatro torrents da campanha e um de acompanhamento foram
+  apagados no meio do download pelo outro zurg da conta. Veja o aviso abaixo. Só uma imagem de 754 MiB terminou
+  antes que esse processo consultasse novamente.
+
+---
 
 ## Armadilhas encontradas no caminho {#hazards-found-on-the-way}
 

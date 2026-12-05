@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -643,20 +643,27 @@ ls /mnt/zurg/__all__/</code></pre>
 </doc-codeblock></div>
 <p>Kalau Usenet adalah satu-satunya akun kamu, folder <code translate="no" v-pre>__nzb__</code> tidak ditampilkan di daftar root mount, dan <code translate="no" v-pre>__all__</code> berisi file yang sama. Jadi, tes pemutaran lewat <code translate="no" v-pre>__all__</code> di mount, atau buka jalur HTTP langsung <code translate="no" v-pre>http://localhost:9999/http/__nzb__/</code>. Subdirektori di dalam <code translate="no" v-pre>nzbs/</code> dilewati, dan <code translate="no" v-pre>.nzb.gz</code> tidak dibaca.</p>
 <h3 id="the-first-plex-library">Library Plex pertama</h3>
-<p>Arahkan library ke <strong>subdirektori</strong> dari mount, seperti <code translate="no" v-pre>/mnt/zurg/movies</code> dan <code translate="no" v-pre>/mnt/zurg/shows</code>. Jangan pernah ke root. Rilis yang sama muncul di <code translate="no" v-pre>__all__</code> dan di setiap direktori yang cocok, jadi kalau root yang di-scan, isinya akan ter-scan berkali-kali. Kalau Usenet adalah satu-satunya akun kamu, <code translate="no" v-pre>__nzb__</code> tidak muncul di daftar root mount dan tidak bisa di-resolve lewat mount, karena <code translate="no" v-pre>__all__</code> sudah berisi file yang sama. Beri zurg <code translate="no" v-pre>plex_server_url</code> dan <code translate="no" v-pre>plex_token</code> supaya zurg bisa meminta partial scan.</p>
-<p>Ada dua pengaturan library yang penting dari scan pertama, baik library-nya baru maupun sudah lama. Masalah yang ingin dicegah adalah mount yang sempat putus <em>selama</em> scan berjalan.</p>
+<p>Arahkan library ke <strong>subdirektori</strong> mount seperti <code translate="no" v-pre>/mnt/zurg/movies</code>
+dan <code translate="no" v-pre>/mnt/zurg/shows</code>. Jangan pernah ke root. Rilis yang sama muncul di <code translate="no" v-pre>__all__</code>
+dan setiap direktori yang cocok, jadi root akan ter-scan berkali-kali lipat.
+Jika Usenet adalah satu-satunya akun Anda, <code translate="no" v-pre>__nzb__</code> tidak ditampilkan di daftar root mount
+dan tidak bisa diakses lewat mount, karena <code translate="no" v-pre>__all__</code> berisi file yang sama.
+Berikan <code translate="no" v-pre>plex_server_url</code> dan <code translate="no" v-pre>plex_token</code> ke zurg supaya bisa meminta partial scan.</p>
+<p>Ada dua pengaturan library yang penting sejak scan pertama, baik library baru maupun lama.
+Masalah yang ingin dicegah adalah mount yang sempat putus <em>saat</em> scan berjalan.</p>
 <ol>
-<li><strong>Hilangkan centang &quot;Empty trash automatically after every scan&quot;</strong> supaya <code translate="no" v-pre>autoEmptyTrash</code> bernilai 0. Kalau mount hilang di tengah scan, Plex akan menganggap semua file sudah terhapus. Restart zurg atau remount rclone sudah cukup untuk memicu ini. Kalau auto-empty aktif, file langsung dihapus permanen. Kalau dimatikan, file hanya masuk ke trash dan akan kembali saat mount hidup lagi. Masalah seperti ini pernah membuat puluhan ribu item hilang.</li>
-<li><strong>Hilangkan centang &quot;Generate video preview thumbnails&quot;.</strong> Di Usenet, setiap proses thumbnail berarti membaca penuh rilis tersebut dan memakai kuota koneksi kamu.</li>
+<li><strong>Hilangkan centang &quot;Empty trash automatically after every scan&quot;</strong> supaya <code translate="no" v-pre>autoEmptyTrash</code> bernilai 0. Jika mount hilang di tengah scan, Plex akan menganggap semua file sudah dihapus. Restart zurg atau remount rclone saja sudah cukup untuk memicunya. Dengan auto-empty aktif, file langsung dihapus permanen. Dengan opsi ini mati, file hanya masuk ke trash dan akan kembali saat mount tersambung lagi. Masalah seperti ini pernah menghilangkan puluhan ribu item.</li>
+<li><strong>Hilangkan centang &quot;Generate video preview thumbnails&quot;.</strong> Di Usenet, setiap proses thumbnail adalah pembacaan penuh rilis tersebut yang memakan jatah koneksi Anda.</li>
 </ol>
-<p>Dan jangan pernah restart zurg saat Plex sedang scan. Pemeriksaan awal dan kedua poin di atas harus bernilai nol.</p>
+<p>Dan jangan pernah restart zurg saat Plex sedang scan. Pemeriksaan awal dan kedua pengaturan di atas harus bernilai nol.</p>
 <div id="the-first-plex-library-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d &quot;\&quot;'&quot;)
 curl -s &quot;http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN&quot; | grep -o 'size=&quot;[0-9]*&quot;'          # want size=&quot;0&quot;
 curl -s &quot;http://localhost:32400/library/sections?X-Plex-Token=$TOKEN&quot; | grep -o 'refreshing=&quot;1&quot;' | wc -l # want 0</code></pre>
 </doc-codeblock></div>
-<p>Pakai <code translate="no" v-pre>grep -o … | wc -l</code> dan bukan <code translate="no" v-pre>grep -c</code>. grep akan keluar dengan status non-zero kalau tidak menemukan apa-apa, dan itu justru kondisi <em>yang baik</em> di sini. Hasilnya, rantai <code translate="no" v-pre>&amp;&amp;</code> atau script dengan <code translate="no" v-pre>set -e</code> akan berhenti tepat sebelum restart yang seharusnya dijaga.</p>
-<p>Ukuran file baru stabil beberapa saat setelah rilis pertama kali muncul di daftar. NZB tidak mencatat berapa panjang sebuah file. Jadi daftar pertama memperkirakan ukurannya dari ukuran artikel yang tercatat di NZB. Perkiraan ini bisa meleset sampai sekitar 3 persen lebih tinggi. Setelah itu zurg mempelajari panjang file yang sebenarnya di latar belakang dan menyimpannya. Scan yang berjalan sebelum itu akan melihat nilai perkiraan. Plex kemudian menganggap file tersebut sudah berubah dan menganalisisnya sekali lagi. Tidak ada yang terhapus.</p>
+<p>Gunakan <code translate="no" v-pre>grep -o … | wc -l</code> dan bukan <code translate="no" v-pre>grep -c</code>. grep akan keluar dengan kode non-zero ketika tidak menemukan apa pun, dan di sini itu justru kondisi <em>yang baik</em>. Hal itu akan menghentikan rantai <code translate="no" v-pre>&amp;&amp;</code> atau skrip <code translate="no" v-pre>set -e</code> tepat sebelum restart yang seharusnya dijaga.</p>
+<p>Ukuran file baru stabil sedikit setelah rilis pertama kali muncul di daftar. NZB tidak menyebutkan panjang setiap file. Maka daftar pertama memperkirakannya dari ukuran artikel yang dicatat di NZB. Perkiraan ini bisa lebih tinggi sekitar 3 persen. Setelah itu zurg mempelajari panjang pasti di latar belakang dan menyimpannya. Scan yang berjalan sebelum itu akan melihat perkiraannya. Plex kemudian menganggap file tersebut berubah dan menganalisisnya sekali lagi. Tidak ada yang dihapus.</p>
+<hr>
 <h2 id="running-both-side-by-side">Menjalankan keduanya secara bersamaan</h2>
 <p>Tidak ada yang bentrok di port. streamnzb memakai 7000 dan 119, dan zurg memakai 9999. Jadi cara transisi yang masuk akal adalah tetap membiarkan streamnzb melayani Stremio selagi library zurg terisi.</p>
 <p>Satu-satunya resource yang dipakai bersama adalah akun news. <strong>Keduanya membaca dari jatah koneksi yang sama, dan provider menegakkannya untuk keduanya.</strong> Paket dengan 50 koneksi tidak bisa menjalankan streamnzb di 50 dan zurg di 30. Kelebihannya akan ditolak, dan di sisi zurg itu terlihat seperti stream yang lambat atau macet. Bagi secara eksplisit. Coba <code translate="no" v-pre>PROVIDER_1_CONNECTIONS=20</code> di streamnzb dan <code translate="no" v-pre>connections: 30</code> di zurg. Beri zurg seluruh jatah ketika streamnzb sudah dipensiunkan, karena throughput single-stream zurg ditentukan oleh angka itu.</p>

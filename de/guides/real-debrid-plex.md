@@ -1,6 +1,6 @@
 # Eine Real-Debrid-Bibliothek in Plex mit zurg {#a-real-debrid-library-in-plex-with-zurg}
 
-Zurg zeigt alles, was in deinem Real-Debrid-Konto liegt, als Ordner auf deinem Computer an, bereits sortiert in `movies` und `shows`. Füg diese beiden Ordner zu Plex Media Server hinzu, und deine gesamte Real-Debrid-Bibliothek lässt sich in jeder Plex-App abspielen, gestreamt von Real-Debrid, ohne dass vorher etwas heruntergeladen werden muss. Zurg installierst du einmal; es bringt seinen eigenen rclone mit, du musst also nichts weiter einrichten.
+zurg zeigt alles, was in deinem Real-Debrid-Konto liegt, als Ordner auf deinem Computer an, bereits sortiert in `movies` und `shows`. Füg diese beiden Ordner zu Plex Media Server hinzu, und deine gesamte Real-Debrid-Bibliothek lässt sich in jeder Plex-App abspielen, gestreamt von Real-Debrid, ohne dass vorher etwas heruntergeladen werden muss. zurg installierst du einmal; es bringt seinen eigenen rclone mit, du musst also nichts weiter einrichten.
 
 Du willst lieber keinen Plex Media Server oder kein eingebundenes Laufwerk betreiben? [rex mit zurg](../rex/with-zurg.md) zeigt dir dieselbe Bibliothek für die Plex-Apps, ohne dass eines von beidem nötig ist.
 

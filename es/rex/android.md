@@ -71,23 +71,19 @@ Para actualizar, instala el archivo nuevo encima del viejo. rex se vuelve a inic
 
 ## Paso 2. Inicia rex {#step-2-start-rex}
 
-**rex**'ı açın. İlk ekranda **Welcome to rex.** yazar.
+**rex** Ábrelo. La primera pantalla dice **Welcome to rex.**
 
-Bu da Spanish... wait, I must write in Spanish.
+1. Pulsa **Allow notifications** y luego **Allow**. rex se ejecuta en segundo plano con una notificación con la que puedes detenerlo.
+2. Pulsa **Let rex keep running in the background**. En la lista que se abre, elige **rex** y selecciona **Don't optimize**. En Android más reciente es **Allow background usage** y luego **Unrestricted**. Vuelve a rex. Ahora los dos botones empiezan con un ✓.
+3. **Name** es el nombre con el que las apps de Plex muestran este servidor. Cámbialo si quieres.
+4. Deja **Port** en `32400`. Si ya hay otro servidor de Plex en este dispositivo, rex te dice **Another app here already uses this port, maybe a Plex server. Try 32500.** Escribe `32500`.
+5. Pulsa **Start rex**.
 
-**rex**'ı abre. La primera pantalla dice **Welcome to rex.**
+**Lo que deberías ver.** **2 / 2** y **Sign in to Plex.**
 
-1. Pulse **Allow notifications** y luego **Allow**. rex se ejecuta en segundo plano con una notificación con la que puedes detenerlo.
-2. Pulse **Let rex keep running in the background**. En la lista que se abre, elija **rex** y seleccione **Don't optimize**. En Android más nuevos es **Allow background usage** y luego **Unrestricted**. Vuelva a rex. Ahora ambos botones empiezan con un ✓.
-3. **Name** es el nombre que las apps de Plex muestran para este servidor. Cámbielo si quiere.
-4. Deje **Port** en `32400`. Si otro servidor de Plex ya se ejecuta en este dispositivo, rex muestra **Another app here already uses this port, maybe a Plex server. Try 32500.** Escriba `32500`.
-5. Pulse **Start rex**.
-
-**Qué debería ver.** **2 / 2** y **Sign in to Plex.**
-
-| La primera pantalla | La página de la película en la app de Plex (paso 4) |
+| La primera pantalla | La página de la película en la app de Plex (Paso 4) |
 |---|---|
-| ![La primera pantalla de rex para Android, con los campos de nombre y puerto y Start rex](../assets/rex/android-setup.webp) | ![Una película muda de 1916 de Internet Archive en su página en Plex para Android](../assets/rex/android-plex-film.webp) |
+| ![La primera pantalla de rex para Android, con los campos de nombre y puerto y Start rex](../assets/rex/android-setup.webp) | ![Una película muda de 1916 del Internet Archive en su página en Plex para Android](../assets/rex/android-plex-film.webp) |
 
 ## Paso 3. Inicia sesión en Plex {#step-3-sign-in-to-plex}
 

@@ -6,8 +6,6 @@ Bazarr は Sonarr や Radarr がインポートした作品の字幕を探して
 
 以下の内容はすべて、2026-10-23 に、Radarr `6.3.0.10514`、現在の `lscr.io/linuxserver/bazarr` イメージ、その日の zurg と rex、そして Real-Debrid アカウントを使ってテストしました。
 
-（以前の翻訳は、コードスパンが一致しないという理由で差し戻されました。構造はそのまま維持してください。）
-
 ## 始める前に {#before-you-start}
 
 Radarr（または Sonarr）が、ルートフォルダーを `__magic__` 内に置いた状態で、すでに zurg 経由でインポートできている必要があります。例：`/mnt/zurg/__magic__/movies`（macOS では `/Volumes/Zurg/__magic__/movies`、Windows では `Z:\__magic__\movies`）。まだの場合は、先に [torrent 向けの Sonarr & Radarr](sonarr-radarr-torrents.md) か、[Usenet 向け](sonarr-radarr.md) の手順に従ってください。
@@ -72,23 +70,19 @@ Night Of The Living Dead 1968 Upscaled BluRay 2160p HDR10 HEVC.mkv
 
 ## rexでは {#in-rex}
 
-zurg は、Radarr や Sonarr が動画を移動させた先がどこであっても、`__magic__` 内で動画の隣にあるすべての字幕を rex に送ります。zurg は 1 分ごとに新規・変更・削除された字幕を確認します。そのため、Bazarr が保存した字幕は約 1 分以内に rex に表示され、削除した字幕も同じくらい素早く消えます。
+zurgは、`__magic__`内の動画の横にある字幕をすべてrexに送ります。動画の場所をRadarrやSonarrが移動していても同じです。zurgは1分ごとに新規・変更・削除された字幕を確認します。そのため、Bazarrが保存した字幕は約1分以内にrexに表示され、削除した字幕も同じくらいの速さで消えます。設定が必要なのは、zurgの設定にある`rex_url`だけです。これは[rexのガイド](../../rex/with-zurg.md)で既に設定しているはずです。
 
-設定は、zurg の設定で `rex_url` を指定するだけで済みます。これは [rex ガイド](../../rex/with-zurg.md) で既に設定しているはずです。
+ファイル名を見れば、字幕の種類がわかります。Plexが字幕名を読むときと同じ仕組みです。
 
-Plex が字幕名を読むのと同じように、ファイル名で字幕の種類が決まります:
-
-| ファイル名の末尾 | rex での表示 |
+| ファイル名の末尾 | rexの表示 |
 |---|---|
 | `.srt` | Unknown (SRT External) |
 | `.en.srt` | English (SRT External) |
 | `.en.forced.srt` | English Forced (SRT External) |
 | `.en.hi.srt`, `.en.sdh.srt`, `.en.cc.srt` | English SDH (SRT External) |
 
-`.srt`、`.ass`、`.ssa`、`.smi`、`.txt` のファイルが読み込まれます。
+読み込まれるのは`.srt`、`.ass`、`.ssa`、`.smi`、`.txt`のファイルです。言語コードは2文字または3文字で書けます（`en`、`eng`、`de`、`ger`など）。その前の名前は、Bazarrが書くとおりに動画本体と同じ名前にしておく必要があります。
 
-言語は 2 文字または 3 文字のコード（`en`、`eng`、`de`、`ger`）で指定できます。その前の名前は、Bazarr が書き込む形式の動画自体の名前と一致している必要があります。
+rexに届くのは`__magic__`内の字幕だけです。zurgの別のフォルダ（たとえば`/mnt/zurg/movies`）にある動画の横に保存された字幕は送られません。
 
-rex に送られるのは `__magic__` 内の字幕だけです。`/mnt/zurg/movies` など、zurg の別のフォルダ内にあるファイルの隣に保存された字幕は送信されません。
-
-rex は字幕を自分で検索することもできます。どの Plex アプリでも **Search Subtitles** を使えば、Bazarr は一切不要です。詳しくは [rex の字幕](../../rex/with-zurg.md#subtitles) をご覧ください。
+rexは、Bazarrがなくても字幕を自分で検索できます。どのPlexアプリでも**Search Subtitles**を使えます。詳しくは[rexの字幕](../../rex/with-zurg.md#subtitles)をご覧ください。

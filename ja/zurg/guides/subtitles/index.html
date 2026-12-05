@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -415,7 +415,6 @@
 <p>Bazarr は Sonarr や Radarr がインポートした作品の字幕を探して、それぞれの動画の横に保存します。zurg を使うと、動画も字幕も <code translate="no" v-pre>__magic__</code> に置かれます。<code translate="no" v-pre>__magic__</code> を指定した Plex や Jellyfin のライブラリは、字幕をディスク上の字幕と同じように読み込みます。rex も字幕メニューに <strong>English (SRT External)</strong> として表示します。</p>
 <p>これを使うには、2026-10-24 以降のナイトリー版の zurg と rex が必要です。</p>
 <p>以下の内容はすべて、2026-10-23 に、Radarr <code translate="no" v-pre>6.3.0.10514</code>、現在の <code translate="no" v-pre>lscr.io/linuxserver/bazarr</code> イメージ、その日の zurg と rex、そして Real-Debrid アカウントを使ってテストしました。</p>
-<p>（以前の翻訳は、コードスパンが一致しないという理由で差し戻されました。構造はそのまま維持してください。）</p>
 <h2 id="before-you-start">始める前に</h2>
 <p>Radarr（または Sonarr）が、ルートフォルダーを <code translate="no" v-pre>__magic__</code> 内に置いた状態で、すでに zurg 経由でインポートできている必要があります。例：<code translate="no" v-pre>/mnt/zurg/__magic__/movies</code>（macOS では <code translate="no" v-pre>/Volumes/Zurg/__magic__/movies</code>、Windows では <code translate="no" v-pre>Z:\__magic__\movies</code>）。まだの場合は、先に <a href="../sonarr-radarr-torrents/">torrent 向けの Sonarr &amp; Radarr</a> か、<a href="../sonarr-radarr/">Usenet 向け</a> の手順に従ってください。</p>
 <h2 id="1-run-bazarr">1. Bazarrを起動</h2>
@@ -460,10 +459,9 @@ Night Of The Living Dead 1968 Upscaled BluRay 2160p HDR10 HEVC.mkv</code></pre>
 </doc-codeblock></div>
 <p>字幕は zurg のディスク上にある実際のファイルで、<code translate="no" v-pre>data/local/__magic__/</code> に置かれます（<a href="../magic/#sidecars-nfo-posters-subtitles">サイドカー</a> を参照）。動画は引き続きアカウントからストリーミングされます。</p>
 <h2 id="in-rex">rexでは</h2>
-<p>zurg は、Radarr や Sonarr が動画を移動させた先がどこであっても、<code translate="no" v-pre>__magic__</code> 内で動画の隣にあるすべての字幕を rex に送ります。zurg は 1 分ごとに新規・変更・削除された字幕を確認します。そのため、Bazarr が保存した字幕は約 1 分以内に rex に表示され、削除した字幕も同じくらい素早く消えます。</p>
-<p>設定は、zurg の設定で <code translate="no" v-pre>rex_url</code> を指定するだけで済みます。これは <a href="../../../rex/with-zurg/">rex ガイド</a> で既に設定しているはずです。</p>
-<p>Plex が字幕名を読むのと同じように、ファイル名で字幕の種類が決まります:</p>
-<retype-table copy-text="| ファイル名の末尾 | rex での表示 |
+<p>zurgは、<code translate="no" v-pre>__magic__</code>内の動画の横にある字幕をすべてrexに送ります。動画の場所をRadarrやSonarrが移動していても同じです。zurgは1分ごとに新規・変更・削除された字幕を確認します。そのため、Bazarrが保存した字幕は約1分以内にrexに表示され、削除した字幕も同じくらいの速さで消えます。設定が必要なのは、zurgの設定にある<code translate="no" v-pre>rex_url</code>だけです。これは<a href="../../../rex/with-zurg/">rexのガイド</a>で既に設定しているはずです。</p>
+<p>ファイル名を見れば、字幕の種類がわかります。Plexが字幕名を読むときと同じ仕組みです。</p>
+<retype-table copy-text="| ファイル名の末尾 | rexの表示 |
 |---|---|
 | `.srt` | Unknown (SRT External) |
 | `.en.srt` | English (SRT External) |
@@ -474,7 +472,7 @@ Night Of The Living Dead 1968 Upscaled BluRay 2160p HDR10 HEVC.mkv</code></pre>
 <thead>
 <tr>
 <th>ファイル名の末尾</th>
-<th>rex での表示</th>
+<th>rexの表示</th>
 </tr>
 </thead>
 <tbody>
@@ -498,10 +496,9 @@ Night Of The Living Dead 1968 Upscaled BluRay 2160p HDR10 HEVC.mkv</code></pre>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>.srt</code>、<code translate="no" v-pre>.ass</code>、<code translate="no" v-pre>.ssa</code>、<code translate="no" v-pre>.smi</code>、<code translate="no" v-pre>.txt</code> のファイルが読み込まれます。</p>
-<p>言語は 2 文字または 3 文字のコード（<code translate="no" v-pre>en</code>、<code translate="no" v-pre>eng</code>、<code translate="no" v-pre>de</code>、<code translate="no" v-pre>ger</code>）で指定できます。その前の名前は、Bazarr が書き込む形式の動画自体の名前と一致している必要があります。</p>
-<p>rex に送られるのは <code translate="no" v-pre>__magic__</code> 内の字幕だけです。<code translate="no" v-pre>/mnt/zurg/movies</code> など、zurg の別のフォルダ内にあるファイルの隣に保存された字幕は送信されません。</p>
-<p>rex は字幕を自分で検索することもできます。どの Plex アプリでも <strong>Search Subtitles</strong> を使えば、Bazarr は一切不要です。詳しくは <a href="../../../rex/with-zurg/#subtitles">rex の字幕</a> をご覧ください。</p>
+<p>読み込まれるのは<code translate="no" v-pre>.srt</code>、<code translate="no" v-pre>.ass</code>、<code translate="no" v-pre>.ssa</code>、<code translate="no" v-pre>.smi</code>、<code translate="no" v-pre>.txt</code>のファイルです。言語コードは2文字または3文字で書けます（<code translate="no" v-pre>en</code>、<code translate="no" v-pre>eng</code>、<code translate="no" v-pre>de</code>、<code translate="no" v-pre>ger</code>など）。その前の名前は、Bazarrが書くとおりに動画本体と同じ名前にしておく必要があります。</p>
+<p>rexに届くのは<code translate="no" v-pre>__magic__</code>内の字幕だけです。zurgの別のフォルダ（たとえば<code translate="no" v-pre>/mnt/zurg/movies</code>）にある動画の横に保存された字幕は送られません。</p>
+<p>rexは、Bazarrがなくても字幕を自分で検索できます。どのPlexアプリでも<strong>Search Subtitles</strong>を使えます。詳しくは<a href="../../../rex/with-zurg/#subtitles">rexの字幕</a>をご覧ください。</p>
 
                 
                 <!-- Required only on API pages -->

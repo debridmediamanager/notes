@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062280923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769080495" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -579,14 +579,15 @@ dan folder rilis yang langsung ada di dalamnya adalah layout asli library,
 jadi penulisan ke salah satu dari itu akan ditolak apa pun nilai key ini. Di dalam folder rilis, aturannya kembali normal.
 <code translate="no" v-pre>mount_read_only</code> berlaku di atas semua hal, di level kernel, dan juga satu-satunya cara untuk menghentikan <code translate="no" v-pre>DELETE</code> pada mount. Lihat <a href="../../reference/config/">config.md</a> untuk alasan kenapa itu lebih penting daripada rename.</p>
 <h2 id="why-a-move-is-refused-when-a-rename-is-not">Mengapa pemindahan ditolak sedangkan ganti nama tidak</h2>
+<p>Semua ini ditolak:</p>
 <retype-table copy-text="| Percobaan | Status |
 |---|---|
-| Memindahkan folder rilis ke direktori lain | `403` |
-| Memindahkan file ke rilis lain | `403` |
-| Memindahkan file ke subfolder di dalam rilisnya sendiri | `400` |
-| Men-rename atau memindahkan direktori level atas | `405` |
-| Memindahkan apa pun keluar dari `__magic__` | `403` |
-| Menulis di `__magic__/__all__`, atau di nama yang langsung ada di dalamnya | `403` |">
+| Folder rilis ke direktori lain | `403` |
+| File ke rilis lain | `403` |
+| File ke subfolder dari rilisnya sendiri | `400` |
+| Direktori tingkat atas di-rename atau dipindah | `405` |
+| Apa pun dari `__magic__` | `403` |
+| Penulisan di `__magic__/__all__`, atau di nama yang langsung ada di dalamnya | `403` |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -597,37 +598,37 @@ jadi penulisan ke salah satu dari itu akan ditolak apa pun nilai key ini. Di dal
 </thead>
 <tbody>
 <tr>
-<td>Memindahkan folder rilis ke direktori lain</td>
+<td>Folder rilis ke direktori lain</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td>Memindahkan file ke rilis lain</td>
+<td>File ke rilis lain</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td>Memindahkan file ke subfolder di dalam rilisnya sendiri</td>
+<td>File ke subfolder dari rilisnya sendiri</td>
 <td><code translate="no" v-pre>400</code></td>
 </tr>
 <tr>
-<td>Men-rename atau memindahkan direktori level atas</td>
+<td>Direktori tingkat atas di-rename atau dipindah</td>
 <td><code translate="no" v-pre>405</code></td>
 </tr>
 <tr>
-<td>Memindahkan apa pun keluar dari <code translate="no" v-pre>__magic__</code></td>
+<td>Apa pun dari <code translate="no" v-pre>__magic__</code></td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 <tr>
-<td>Menulis di <code translate="no" v-pre>__magic__/__all__</code>, atau di nama yang langsung ada di dalamnya</td>
+<td>Penulisan di <code translate="no" v-pre>__magic__/__all__</code>, atau di nama yang langsung ada di dalamnya</td>
 <td><code translate="no" v-pre>403</code></td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Aturan dasarnya selalu sama: <strong>rename punya tempat untuk disimpan, sedangkan move tidak.</strong></p>
-<p>Nama rilis adalah satu string di rilis itu, jadi menulis nama baru cukup dengan mengubah field, dan setiap lookup berikutnya akan membacanya kembali. Tapi direktori level atas bukan folder, melainkan saved filter, dan isinya dihitung ulang dari config <code translate="no" v-pre>directories:</code> setiap kali refresh. Memindahkan rilis &quot;ke&quot; <code translate="no" v-pre>movies</code> tidak akan menulis apa-apa, karena tidak ada yang membaca jawaban tersimpan untuk pertanyaan itu. Refresh berikutnya akan menghitung ulang isinya dari filter dan membatalkan perubahan tadi. Menolak adalah jawaban yang jujur. Hal yang sama berlaku untuk subfolder di dalam rilis, karena bentuknya berasal dari daftar file milik akun itu sendiri.</p>
-<p><code translate="no" v-pre>__magic__</code> ada karena layout yang tersimpan memang sangat berguna, dan ia menyelesaikan masalah penyimpanan alih-alih berpura-pura masalahnya tidak ada. Move di dalamnya menulis satu baris ke tabel kecil yang dikunci dengan content hash, sehingga tetap bertahan ketika repair menambahkan lagi rilis itu dengan id baru. Tabel itu sengaja dibatasi hanya untuk satu namespace.</p>
-<p>Ada alasan kedua untuk tidak memperluas daftar penolakan begitu saja. <a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> mendokumentasikan apa yang terjadi pada <code translate="no" v-pre>MOVE</code> yang ditolak jika client tidak menyangkanya: di rclone 1.72.0, entry VFS dibiarkan menunjuk ke tujuan yang dicoba, dan client yang kembali ke copy lalu delete membaca EOF dan melaporkan sukses, sehingga menghasilkan file berukuran nol yang dia kira sudah ditulis. Setiap penolakan di atas adalah penolakan yang harus bisa ditangani oleh sistem.</p>
+<p>Aturan di baliknya selalu sama: <strong>rename punya tempat untuk disimpan, sedangkan move tidak.</strong></p>
+<p>Nama rilis adalah satu string pada rilis itu, jadi menulis nama baru berarti penugasan field yang akan dibaca lagi oleh setiap pencarian berikutnya. Tapi direktori tingkat atas bukan folder. Itu adalah filter tersimpan, dan keanggotaannya dihitung ulang dari konfigurasi <code translate="no" v-pre>directories:</code> setiap kali refresh. Memindahkan rilis &quot;ke&quot; <code translate="no" v-pre>movies</code> tidak akan menulis apa pun, karena tidak ada yang membaca jawaban tersimpan untuk pertanyaan itu. Refresh berikutnya akan menghitung ulang keanggotaan dari filter dan membatalkannya. Menolak adalah jawaban yang jujur. Hal yang sama berlaku untuk subfolder di dalam rilis, yang bentuknya berasal dari daftar file milik akun.</p>
+<p><code translate="no" v-pre>__magic__</code> ada karena tata letak yang tersimpan memang berguna, dan ini mengatasi masalah penyimpanan, bukan berpura-pura masalahnya tidak ada: move di dalamnya menulis satu baris ke tabel kecil yang dikunci dengan hash konten. Karena itulah ia tetap bertahan saat perbaikan menambahkan kembali rilis dengan id baru. Tabel itu sengaja dibatasi hanya untuk satu namespace.</p>
+<p>Ada alasan kedua untuk tidak memperluas daftar penolakan secara sembarangan. <a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> mendokumentasikan apa yang terjadi pada client yang tidak menyangka <code translate="no" v-pre>MOVE</code> ditolak: di rclone 1.72.0, entri VFS tetap menunjuk ke tujuan yang dicoba, dan caller yang beralih ke salin-lalu-hapus akan membaca EOF dan melaporkan sukses, sehingga menghasilkan file berukuran nol byte yang dia kira sudah ditulis. Setiap penolakan di atas adalah penolakan yang harus bisa dilewati dengan aman.</p>
 
                 
                 <!-- Required only on API pages -->

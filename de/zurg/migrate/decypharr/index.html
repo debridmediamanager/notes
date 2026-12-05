@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -604,25 +604,26 @@ diff decypharr-jobs.txt zurg-jobs.txt</code></pre>
 </doc-codeblock></div>
 <p>Manchmal unterscheiden sich die Torrent-Ordner <em>systematisch</em>. Eine Dateiendung ist vorhanden oder fehlt. Statt des Originalnamens taucht der RD-Umbenennungsname auf. In dem Fall schaltest du <code translate="no" v-pre>retain_rd_torrent_name</code> oder <code translate="no" v-pre>retain_folder_name_extension</code> um und scannst neu, statt etwas von Hand zu korrigieren. Ordner, die nur auf der decypharr-Seite existieren, sind die Usenet-Jobs. Die Ordnernamen von Premiumize und Debrid-Link wurden nicht mit denen von decypharr verglichen. Prüfe die Ordner dieser Konten hier also ebenfalls.</p>
 <h2 id="cut-over">Umschalten</h2>
-<p><strong>1. Schalte <code translate="no" v-pre>__magic__</code> ein</strong> und starte neu. Die Routen werden beim Start registriert. Deshalb braucht ein Schalter im Dashboard einen Neustart, bevor der Namespace antwortet.</p>
+<p>Eine Variante, egal was du heute hast. Hier werden keine Daten verschoben.</p>
+<p><strong>1. Schalte <code translate="no" v-pre>__magic__</code> ein</strong> und starte neu. Die Routen werden beim Start registriert. Deshalb reicht ein Dashboard-Schalter allein nicht, der Namespace antwortet erst nach einem Neustart.</p>
 <div id="cut-over-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">magic:
   enabled: true</code></pre>
 </doc-codeblock></div>
-<p><strong>2. Lege die Root-Ordner an.</strong> Sie kommen in die Root von <code translate="no" v-pre>__magic__</code>, neben das <code translate="no" v-pre>__all__</code>, das zurg dort behält. Nicht <code translate="no" v-pre>__magic__/__all__</code>, nicht <code translate="no" v-pre>__magic__</code> selbst und nicht der Mount-Root. Beide *arrs melden dafür einen Health-Check. Geschwisterordner lösen keinen aus.</p>
-<p>In Docker müssen die *arrs <code translate="no" v-pre>__all__</code> und diese Root-Ordner über ein Volume erreichen. decypharr-Setups binden oft einen Downloads-Ordner und einen Medien-Ordner getrennt ein. Zwei Volumes machen jeden Import zu einer vollständigen Kopie. Binde stattdessen einmal das übergeordnete Verzeichnis des zurg-Mounts ein. Die <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">Anleitung</a> zeigt, wie das geht.</p>
+<p><strong>2. Lege die Root-Ordner an.</strong> Sie kommen in die Wurzel von <code translate="no" v-pre>__magic__</code>, neben das <code translate="no" v-pre>__all__</code>, das zurg dort anlegt. Nicht <code translate="no" v-pre>__magic__/__all__</code>, nicht <code translate="no" v-pre>__magic__</code> selbst und nicht der Mount-Root. Sonarr und Radarr melden dafür einen Health-Check-Fehler. Geschwister-Ordner lösen keinen aus.</p>
+<p>In Docker müssen Sonarr und Radarr <code translate="no" v-pre>__all__</code> und diese Root-Ordner über ein und dasselbe Volume erreichen. decypharr-Setups binden oft einen Downloads-Ordner und einen Medien-Ordner getrennt. Zwei Volumes machen aus jedem Import eine volle Kopie. Binde stattdessen einmal den übergeordneten Ordner von zurgs Mount. Die <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">Anleitung</a> zeigt, wie.</p>
 <div id="cut-over-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mkdir -p /mnt/zurg/__magic__/tv /mnt/zurg/__magic__/movies
 ls /mnt/zurg/__magic__/__all__/   # your releases are already listed here</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>__magic__/__all__</code> spiegelt die Bibliothek, damit jedes Release schon da ist, bevor du etwas organisierst.</p>
-<p><strong>3. Organisiere es.</strong> Ein <code translate="no" v-pre>mv</code> innerhalb von <code translate="no" v-pre>__magic__</code> schreibt nur eine Zeile und bewegt keine Bytes.</p>
+<p><code translate="no" v-pre>__magic__/__all__</code> spiegelt die Bibliothek, damit jede Veröffentlichung schon da ist, bevor du etwas sortierst.</p>
+<p><strong>3. Sortiere es.</strong> Ein <code translate="no" v-pre>mv</code> innerhalb von <code translate="no" v-pre>__magic__</code> schreibt nur eine Zeile und verschiebt keine Daten.</p>
 <div id="cut-over-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mv &quot;/mnt/zurg/__magic__/__all__/Some.Release.S01E01.1080p/ep1.mkv&quot; \
    &quot;/mnt/zurg/__magic__/tv/The Show/Season 01/S01E01.mkv&quot;</code></pre>
 </doc-codeblock></div>
-<p><strong>Wenn Sonarr und Radarr deine alte Bibliothek organisiert haben, verschiebe sie mit einem einzigen Skript.</strong> Es benennt jede Datei, auf die deine alte Bibliothek verlinkt, in einen neuen Root-Ordner unter <code translate="no" v-pre>__magic__</code> um. Jede landet an dem Pfad, den der *arr bereits erwartet. Nichts wird kopiert. Danach stellst du den Root-Ordner des *arr um, ohne dass er etwas verschiebt. Die Schritte und das Skript findest du auf <a href="../#coming-off-a-symlink-library">der gemeinsamen Seite</a>. Lass einen *arr die Dateien niemals selbst verschieben. Das überschreitet die Mount-Grenze. Es wird zu einer Kopie, und dabei wird deine Bibliothek heruntergeladen.</p>
-<p>Das Skript braucht eine Funktion <code translate="no" v-pre>zurg_path</code> für die Links von decypharr. Speichere sie als <code translate="no" v-pre>zurg_path.sh</code> daneben und setze <code translate="no" v-pre>OLDMOUNT</code> auf den Ort, an dem decypharr gemountet ist.</p>
+<p><strong>Wenn Sonarr und Radarr deine alte Bibliothek sortiert haben, verschiebe sie mit einem einzigen Skript.</strong> Das Skript benennt jede Datei, auf die deine alte Bibliothek verlinkt, in einen neuen Root-Ordner unter <code translate="no" v-pre>__magic__</code> um. Jede landet an dem Pfad, den der *arr schon erwartet. Es wird nichts kopiert. Danach stellst du den Root-Ordner im *arr um, ohne dass er etwas verschiebt. Die Schritte und das Skript findest du auf <a href="../#coming-off-a-symlink-library">der gemeinsamen Seite</a>. Lass einen *arr die Dateien niemals selbst verschieben. Das geht über die Mount-Grenze hinweg. Dabei wird kopiert und deine Bibliothek heruntergeladen.</p>
+<p>Das Skript braucht für decypharrs Links eine Funktion <code translate="no" v-pre>zurg_path</code>. Speichere sie als <code translate="no" v-pre>zurg_path.sh</code> neben dem Skript und setze <code translate="no" v-pre>OLDMOUNT</code> auf den Ort, an dem decypharr gemountet ist.</p>
 <div id="cut-over-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">OLDMOUNT=/mnt/decypharr         # decypharr's mount, where the old links point
 zurg_path() {
@@ -640,10 +641,10 @@ zurg_path() {
   [ &quot;$(printf '%s\n' &quot;$videos&quot; | grep -c .)&quot; -eq 1 ] &amp;&amp; echo &quot;$videos&quot;
 }</code></pre>
 </doc-codeblock></div>
-<p>Ein Link auf ein Debrid-Release oder ein NZB-Release mit mehreren Dateien verweist auf beiden Servern auf dieselbe Datei. decypharr hat zwei Arten von NZB-Releases umbenannt. Es hat ein einzelnes Video nach dem Job benannt und den Ordner und die Datei eines Archivs zu einem Namen zusammengeklebt. Die Funktion findet die Kopie von zurg für beide Fälle. Ein Job mit mehr als einem Video wird nie geraten. Stattdessen gibt er <code translate="no" v-pre>NOT IN ZURG</code> aus.</p>
-<p><strong>4. Zeige Plex auf die Root-Ordner, die du angelegt hast</strong> — <code translate="no" v-pre>__magic__/tv</code> und <code translate="no" v-pre>__magic__/movies</code> — und nur auf diese. Niemals auf die Root von <code translate="no" v-pre>__magic__</code>, denn dort liegt zusätzlich die ganze Bibliothek unter <code translate="no" v-pre>__magic__/__all__</code>. Und niemals <code translate="no" v-pre>__magic__</code> <em>und</em> ein Filterverzeichnis zusammen, sonst wird jede Episode zweimal gefunden. Prüfe, dass <code translate="no" v-pre>autoEmptyTrash</code> auf <code translate="no" v-pre>0</code> steht. Füge den neuen Speicherort hinzu und starte einen Scan. Entferne danach den alten. Das ist dein Bibliothekspfad des *arr oder der decypharr-Mount, falls Plex ihn direkt gelesen hat.</p>
-<p><strong>5. Leere den Papierkorb</strong>, sobald du ein paar Einträge stichprobenartig geprüft hast. Der Wiedergabestatus kommt über den GUID-Abgleich zurück. Sammlungen und Cover-Auswahl nicht.</p>
-<p>Lass decypharr bis dahin laufen. Es kostet nichts und ist dein Rückweg. Lösche auch nicht seine Konfiguration oder die Zustände in <code translate="no" v-pre>db/</code> und <code translate="no" v-pre>usenet/</code>. Wenn du fertig bist, stoppe es.</p>
+<p>Ein Link auf eine Debrid-Veröffentlichung oder auf eine NZB-Veröffentlichung mit mehreren Dateien nennt auf beiden Servern dieselbe Datei. decypharr hat zwei Arten von NZB-Veröffentlichungen umbenannt. Ein einzelnes Video hat es nach dem Job benannt, und bei einem Archiv hat es Ordner und Datei zu einem Namen zusammengeklebt. Die Funktion findet zurgs Kopie in beiden Fällen. Ein Job mit mehr als einem Video wird nicht geraten. Stattdessen gibt sie <code translate="no" v-pre>NOT IN ZURG</code> aus.</p>
+<p><strong>4. Richte Plex auf die Root-Ordner, die du angelegt hast, aus</strong> — <code translate="no" v-pre>__magic__/tv</code> und <code translate="no" v-pre>__magic__/movies</code> — und nur auf diese. Niemals auf die Wurzel von <code translate="no" v-pre>__magic__</code>, denn dort liegt auch die ganze Bibliothek unter <code translate="no" v-pre>__magic__/__all__</code>. Und niemals <code translate="no" v-pre>__magic__</code> <em>und</em> einen Filter-Ordner gleichzeitig, sonst wird jede Episode doppelt gefunden. Prüfe, ob <code translate="no" v-pre>autoEmptyTrash</code> auf <code translate="no" v-pre>0</code> steht. Füge den neuen Speicherort hinzu und starte einen Scan. Danach entfernst du den alten. Das ist der Bibliothekspfad in Sonarr oder Radarr, oder der decypharr-Mount, falls Plex ihn direkt liest.</p>
+<p><strong>5. Leere den Papierkorb</strong>, wenn du ein paar Einträge stichprobenartig geprüft hast. Der Wiedergabestatus kommt über den GUID-Abgleich zurück. Sammlungen und Cover-Bilder dagegen nicht.</p>
+<p>Lass decypharr bis dahin laufen. Das kostet nichts, und es ist dein Rollback. Lösche auch nicht seine Konfiguration oder die Zustände in <code translate="no" v-pre>db/</code> und <code translate="no" v-pre>usenet/</code>. Wenn du fertig bist, stoppe es.</p>
 <div id="cut-over-code-5" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl stop decypharr</code></pre>
 </doc-codeblock></div>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -471,11 +471,10 @@ zurg が <em>少なく</em> しか公開していないのは par2 のパリテ�
 </ul>
 <p>つまり *arr でリネームを有効にしている場合、サーバーごとのリネーム表は<strong>あなたのライブラリを説明していません</strong>。それは *arr がインポート時に受け取った内容を説明しています。とはいえ、これは今も重要です。元のファイル名がわかりやすいほど解析の精度が上がり、このあと再インポートする予定だからです。</p>
 <h3 id="windows-no-symlink-layer-at-all">Windows。symlink の層はまったくありません</h3>
-<p>Linux/macOS向けのシェルコマンドは、ドライブレターを使う Windows では使えません。</p>
-<p><code translate="no" v-pre>rclone mount --links</code> を使ったシンボリックリストのファームには、Windows のセットアップは含まれていません。マウントは WinFsp を通したドライブレターとして作られ、Plex や *arrs はそこを直接指定します。そのため <strong>Plex にはサーバー側の元のファイル名が表示されます</strong>。名前変更の表には、実際に何がどう変わるかが正確に書かれています。ドライブレターとそのセッションのルールについては、<a href="../setup/windows/">Windowsセットアップ</a>のページを参照してください。</p>
-<p>サーバーごとのページにあるシェルコマンドは Linux と macOS 向けに書かれています（macOS では <code translate="no" v-pre>/mnt/zurg</code> を <code translate="no" v-pre>/Volumes/Zurg</code> と読み替えてください）。Windows では <code translate="no" v-pre>/mnt/zurg</code> を <code translate="no" v-pre>Z:\</code> と読み替えてください。古いサーバーは、どの方法で起動したかに関係なく停止してください。フォルダの作成やファイルの移動は、<code translate="no" v-pre>__magic__</code> 内で <a href="../guides/magic/"><code translate="no" v-pre>__magic__</code>ガイド</a>の PowerShell コマンドを使って行ってください。</p>
+<p>シンボリックリンクファームには <code translate="no" v-pre>rclone mount --links</code> が必要ですが、これは Windows のセットアップには含まれません。マウントは WinFsp 経由のドライブレターになり、Plex と *arrs はそこを直接指します。そのため <strong>Plex にはサーバー側の元のファイル名が表示され</strong>、名前変更の表で変わる部分が正確にわかります。<a href="../setup/windows/">Windows のセットアップ</a> のページでは、ドライブレターとそのセッションのルールを説明しています。</p>
+<p>サーバーごとのページにあるシェルコマンドは Linux と macOS 向けに書かれています（macOS では <code translate="no" v-pre>/mnt/zurg</code> を <code translate="no" v-pre>/Volumes/Zurg</code> と読み替えてください）。Windows では <code translate="no" v-pre>/mnt/zurg</code> を <code translate="no" v-pre>Z:\</code> と読み替え、古いサーバーはどの方法で起動したかに関係なく停止してください。また <code translate="no" v-pre>__magic__</code> 内のフォルダ作成やファイル移動は、<a href="../guides/magic/"><code translate="no" v-pre>__magic__</code> ガイド</a> にある PowerShell コマンドで行ってください。</p>
 <h3 id="coming-off-a-symlink-library">symlink ライブラリからの移行</h3>
-<p>あなたがやるのはライブラリの移動ではなく、作り直しです。<code translate="no" v-pre>__magic__</code> を使うと、シンボリックリンクのファームがなくても *arr には以前と同じものが見えます。*arr はその中で、今まで通り自由に移動や名前変更ができます。ただし、移動のたびにファイル操作ではなく行の書き込みになります。</p>
+<p>ライブラリを移動するのではなく、作り直すのです。<code translate="no" v-pre>__magic__</code> は、symlink の農場が *arr に与えていたものを、その農場なしで同じように与えます。*arr は中で今までと同じくらい自由に移動やリネームができます。移動の一回ごとが、ファイル操作ではなく行の書き込みになります。</p>
 <div class="flex mb-6">
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-danger"></div>
     <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
@@ -488,18 +487,18 @@ zurg が <em>少なく</em> しか公開していないのは par2 のパリテ�
             </svg>
         </div>
         <div class="pr-5 ml-3 w-full">
-            <h5>古いライブラリを <code translate="no" v-pre>__magic__</code> に *arr で移動させないでください</h5>
-<p>シリーズや映画のルートフォルダを変更すると、Sonarr や Radarr からファイルを<strong>移動</strong>するか聞かれます。そこでは No を選んでください。<code translate="no" v-pre>__magic__</code> の中での移動は無料です。それ以外の場所からの移動はマウントの境界をまたぐので、コピーになります。同じマウント内でも、ボリュームが2つに分かれていればコピーになります。Docker では、zurg のマウント全体を含むボリュームを1つだけ *arr に渡してください。ストリーミングのマウントからコピーすると、ニューズやデブリッドの枠を使ってライブラリ全体をダウンロードすることになります。古いライブラリはシンボリックリンクの集まりなので、コピーされるのはリンクがたどり着く先のファイルすべてです。</p>
+            <h5>*arr に古いライブラリを <code translate="no" v-pre>__magic__</code> へ移動させないこと</h5>
+<p>シリーズや映画のルートフォルダを変更すると、Sonarr や Radarr からファイルを<strong>移動</strong>するかどうか聞かれます。そこでは No と答えてください。<code translate="no" v-pre>__magic__</code> の中での移動は無料です。それ以外の場所からの移動はマウントの境界を越えるので、コピーになります。同じマウント内の二つのボリュームの間の移動もコピーになります。Docker では、*arr には zurg のマウント全体を含む一つのボリュームだけを渡してください。ストリーミングのマウントからコピーすると、ニュースサーバーやデブリッドの許容量を通じてライブラリ全体を引き下ろしてしまいます。古いライブラリは symlink の木なので、コピーされるのは、そのリンクがたどり着く先のファイルすべてです。</p>
         </div>
     </div>
 </div>
-<p>代わりに、ファイルを自分で一つずつ正しい場所へ移動させます。移動はそれぞれ zurg のマウントを通した一回の rename です。何もコピーされず、あなたのアカウントにも変化はありません。以下のスクリプトは、古いシンボリックリンクのライブラリから移動を行います。リンクの古いルートフォルダ以下のパスが、Sonarr や Radarr が期待するエピソードや映画の場所です。リンクのターゲットがファイル名を示します。つまり、各ファイルは、古いルートフォルダでリンクがあったのと同じパスに、新しいルートフォルダの下で置かれます。古いライブラリは読み取られるだけです。*arr を切り替えるまでは、今までどおり動きます。</p>
+<p>代わりに、各ファイルを自分で所定の場所へ移してください。移動は一回ごとに zurg のマウント越しの名前変更一回になります。何もコピーされず、アカウントにも変化はありません。下のスクリプトは、古いライブラリの symlink からそれを行います。リンクの古いルートフォルダ以下のパスが、Sonarr や Radarr が期待するエピソードや映画の場所です。リンクの参照先がファイル名を示します。そのため各ファイルは、リンクが古いルートフォルダで持っていたのと同じパスで、新しいルートフォルダの下に置かれます。古いライブラリは読み取られるだけです。*arr を切り替えるまで、そのまま動き続けます。</p>
 <ol>
-<li><strong>古いサーバーの横に zurg を構築します</strong>。ページの手順に従ってください。ライブラリ全体の一覧を最初に作らせてください。</li>
-<li><strong>ページの手順に従って <code translate="no" v-pre>__magic__</code> を有効にします</strong>。Plex のスキャンはオフのままにし、*arr のキューは一時停止しておきます。</li>
-<li><strong>サーバーのページにある <code translate="no" v-pre>zurg_path</code> 関数を保存します</strong>。ファイル名は <code translate="no" v-pre>zurg_path.sh</code> とし、スクリプトと同じフォルダに置いてください。これは古いリンクのターゲットを、zurg が配信するファイルに変換します。サーバーごとにファイルの配置が違うので、この関数が必要です。</li>
+<li><strong>古いサーバーの横に zurg を構築する</strong>。そのページに書かれたとおりに行ってください。まずライブラリ全体の一覧を作らせてください。</li>
+<li><strong><code translate="no" v-pre>__magic__</code> を有効にする</strong>。そのページに書かれたとおりに行ってください。Plex のスキャンはオフのままにし、*arr のキューは一時停止してください。</li>
+<li><strong>サーバーのページにある <code translate="no" v-pre>zurg_path</code> 関数を保存する</strong>。ファイル名は <code translate="no" v-pre>zurg_path.sh</code> とし、スクリプトの横に置いてください。古いリンクの参照先を、zurg が配信するファイルに変換する関数です。サーバーごとにファイルの配置が違うためです。</li>
 <li>
-<p><strong>ルートフォルダごとにスクリプトを一度ずつ実行します</strong>。ルートフォルダごとに <code translate="no" v-pre>OLD</code>、<code translate="no" v-pre>NEW</code>、<code translate="no" v-pre>LOG</code> を設定してください。通常のペアに加えて <code translate="no" v-pre>sonarr4k</code> と <code translate="no" v-pre>radarr4k</code> がある場合は、四回実行する必要があります。</p>
+<p><strong>スクリプトを実行する</strong>。ルートフォルダごとに一回ずつ実行してください。各回で <code translate="no" v-pre>OLD</code>、<code translate="no" v-pre>NEW</code>、<code translate="no" v-pre>LOG</code> を設定します。通常のペアに加えて <code translate="no" v-pre>sonarr4k</code> と <code translate="no" v-pre>radarr4k</code> がある構成では、四回の実行が必要です。</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">#!/bin/bash
 # adopt.sh — move every file an old root folder links to into __magic__.
@@ -528,19 +527,19 @@ find &quot;$OLD&quot; -type f -size -32M | while IFS= read -r file; do
   [ -e &quot;$dest&quot; ] || { mkdir -p &quot;$(dirname &quot;$dest&quot;)&quot; &amp;&amp; cp &quot;$file&quot; &quot;$dest&quot;; }
 done</code></pre>
 </doc-codeblock></div>
-<p>スクリプトは、そのまま残したリンクごとに行を出力します。</p>
+<p>そのまま残すリンクごとに一行を表示します。</p>
 <ul>
-<li><code translate="no" v-pre>NOT IN ZURG</code> は、zurg にないファイルへのリンクです。NZB を回収できなかったか、そのアカウントが zurg の設定に入っていません。</li>
-<li><code translate="no" v-pre>FAILED</code> は、zurg が拒否した移動です。スクリプトがすでに移動したファイルへの二つ目のリンクは、<code translate="no" v-pre>No such file or directory</code> という <code translate="no" v-pre>mv</code> の行の後にこれが出力されます。ファイルは <code translate="no" v-pre>__magic__</code> 内で一つのパスにしか置けません。最初のリンクが置いた場所に残ります。</li>
-<li><code translate="no" v-pre>ALREADY THERE</code> は、新しいルートフォルダにすでにあるパスです。スクリプトを再実行すると、以前に配置したものはすべてスキップされます。</li>
+<li><code translate="no" v-pre>NOT IN ZURG</code> は、zurg が持っていないファイルへのリンクです。その NZB が回収できなかったか、アカウントが zurg の設定に入っていないかのどちらかです。</li>
+<li><code translate="no" v-pre>FAILED</code> は、zurg が拒否した移動です。スクリプトがすでに移動したファイルへの二つ目のリンクは、<code translate="no" v-pre>No such file or directory</code> という <code translate="no" v-pre>mv</code> の行の後にこれを表示します。ファイルは <code translate="no" v-pre>__magic__</code> の中で一つのパスにしか置けません。最初のリンクが置いた場所に残ります。</li>
+<li><code translate="no" v-pre>ALREADY THERE</code> は、新しいルートフォルダにすでにあるパスです。スクリプトを再実行すると、以前に配置したものはすべて飛ばされます。</li>
 </ul>
 </li>
-<li><strong>各 *arr を切り替えます</strong>。すべてのシリーズまたは映画を選択して、まとめて編集してください。ルートフォルダを <code translate="no" v-pre>__magic__</code> の下の新しいものに設定します。ファイルを移動するか尋ねられたら <strong>No, I&#x27;ll Move the Files Myself</strong> を選んでください。スクリプトがすでにファイルを配置済みです。その後 <strong>Update All</strong> を実行して、*arr にファイルを見つけさせます。</li>
-<li><strong>Plex は新しいルートフォルダだけに向けて、他のものは指定しないでください</strong>。次の注意書きに理由があります。</li>
+<li><strong>各 *arr を切り替える</strong>。シリーズをすべて、または映画をすべて選び、まとめて編集してください。ルートフォルダを <code translate="no" v-pre>__magic__</code> の下の新しいものに設定します。ファイルを移動するか尋ねられたら、<strong>No, I&#x27;ll Move the Files Myself</strong> と答えてください。スクリプトがすでにファイルを所定の場所へ置いています。その後、<strong>Update All</strong> を実行して見つけさせてください。</li>
+<li><strong>Plex は新しいルートフォルダだけを指すようにする</strong>。ほかは指さないでください。理由は次の注意書きにあります。</li>
 </ol>
-<p>各移動はテストライブラリで約15ミリ秒かかり、何もコピーされませんでした。スクリプトの実行中は、zurg の <code translate="no" v-pre>/magic/</code> ダッシュボードで <code translate="no" v-pre>data/local</code> を確認してください。増えるのは、スクリプトがコピーする字幕などの小さなファイルの分だけです。数字がギガバイト単位で増えていたら、何かがコピーされています。すぐに止めて確認してください。</p>
-<p>古いリンクは引き続き動きます。移動したファイルは、新しいパスに加えて古い <code translate="no" v-pre>__all__</code> のパスにも表示されます。2026.10.04 のナイトリーより前のビルドでは、zurg がそのパスでまだ配信していても、古いパスからは最大12時間隠れていました。そうしたビルドを使っている場合は、スクリプトが終わったら一度 zurg を再起動してください。その作業が終わるまで、Plex を古いフォルダと <code translate="no" v-pre>__all__</code> から離しておいてください。</p>
-<p>この zurg 側の動作は2026-10-03に測定したものです。*arr 側は通常のルートフォルダ変更で、このガイドでは検証していません。最初に一つのシリーズで試してください。</p>
+<p>移動は、テストライブラリで一回あたり約 15 ミリ秒で、何もコピーされませんでした。スクリプトの実行中は、zurg の <code translate="no" v-pre>/magic/</code> ダッシュボードで <code translate="no" v-pre>data/local</code> を見ていてください。増えるのは、スクリプトがコピーする字幕などの小さなファイルの分だけです。数値がギガバイト単位で増えていたら、何かがコピーされています。止めて確認してください。</p>
+<p>古いリンクは引き続き動作します。移動したファイルは、新しいパスに加えて古い <code translate="no" v-pre>__all__</code> のパスからも見えたままです。2026.10.04 のナイトリーより前のビルドでは、zurg がまだそこで配信していても、古いパスからは最大 12 時間非表示になっていました。そのビルドを使っている場合は、スクリプトが終わったら zurg を一度再起動してください。それまで、古いフォルダや <code translate="no" v-pre>__all__</code> には Plex を近づけないでください。</p>
+<p>この zurg 側の内容は 2026-10-03 に測定したものです。*arr 側はごく普通のルートフォルダの編集で、このガイド用には試験していません。まず一つのシリーズで試してください。</p>
 <div class="flex mb-6">
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
     <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
@@ -553,8 +552,8 @@ done</code></pre>
             </svg>
         </div>
         <div class="pr-5 ml-3 w-full">
-            <h5>Plex のライブラリは一つのディレクトリだけに向けてください</h5>
-<p><code translate="no" v-pre>movies</code> や <code translate="no" v-pre>shows</code>、<code translate="no" v-pre>__all__</code> のようなフィルターディレクトリを読むライブラリが、同時に <code translate="no" v-pre>__magic__</code> も読むと、すべてのエピソードが二重に見つかります。しかも <code translate="no" v-pre>__magic__</code> は自分の <code translate="no" v-pre>__all__</code> を持っているので、ネームスペースのルートに向けると、整理したものに加えてライブラリ全体がスキャンされます。どちらか一つを選んでください。*arr を使うなら、作成したルートフォルダ <code translate="no" v-pre>__magic__/tv</code> と <code translate="no" v-pre>__magic__/movies</code> に Plex を向けてください。誰も整理していないライブラリを閲覧するなら、フィルターディレクトリを選び、<code translate="no" v-pre>__magic__</code> は含めないでください。</p>
+            <h5>Plex の各ライブラリは、二つではなく一つのディレクトリだけを指す</h5>
+<p><code translate="no" v-pre>movies</code> や <code translate="no" v-pre>shows</code> や <code translate="no" v-pre>__all__</code> のようなフィルターディレクトリをスキャンし、<strong>かつ</strong> <code translate="no" v-pre>__magic__</code> もスキャンするライブラリは、すべてのエピソードを二重に見つけます。さらに <code translate="no" v-pre>__magic__</code> は独自の <code translate="no" v-pre>__all__</code> を持つので、名前空間のルートを指すと、整理したものと一緒にライブラリ全体をスキャンしてしまいます。どちらか一つを選んでください。*arr を使うなら、作成したルートフォルダ <code translate="no" v-pre>__magic__/tv</code> と <code translate="no" v-pre>__magic__/movies</code> を Plex で指定してください。誰も整理していないライブラリを閲覧したいなら、フィルターディレクトリを選び、<code translate="no" v-pre>__magic__</code> は外してください。</p>
         </div>
     </div>
 </div>
@@ -578,12 +577,13 @@ curl.exe -s -X PUT &quot;http://localhost:32400/:/prefs?autoEmptyTrash=0&amp;X-P
 <p>こうした簡易ガイドでは、この設定は以前より重要な役割を担っています。<strong>ゴミ箱は、新しいアイテムを確認している間、古いアイテムを待たせておく場所です。</strong> 確認が済んで満足してから、ゴミ箱を空にしてください。それより前は絶対に空にしないでください。ゴミ箱を空にする操作だけが本当に取り返しのつかない損失になり、このガイドの中で唯一元に戻せない操作です。</p>
 <p>ついでに、対象のライブラリで <strong>&quot;Generate video preview thumbnails&quot;</strong> もオフにしてください。ストリーミングマウントでは、サムネイルを作るたびに、Usenet や debrid の利用枠を使ってリリース全体を読み込むことになります。移行では Plex に新しいアイテムが一度に大量に渡されるため、特にこの設定に注意が必要です。</p>
 <h2 id="what-every-migration-gains">どの移行でも得られるもの</h2>
+<p>これらのうち2つは、Plexがすでにスキャンしているフォルダに新しく現れるファイルです。驚かされる前に知っておくと安心です。</p>
 <ul>
-<li><strong>サンプル動画。</strong> 5つのツールの中で、RARリリースの <code translate="no" v-pre>Sample/</code> ディレクトリ内にサンプルファイルを公開するのは zurg だけです。Plex が 9 MB の <code translate="no" v-pre>-sample.mp4</code> を追加コンテンツとして、またはエピソードの2つ目のバージョンとして拾ってしまうことがあります。それが困る場合は、メディアライブラリがスキャンするディレクトリで <a href="../reference/config/"><code translate="no" v-pre>only_show_the_biggest_file: true</code></a> を設定してください。</li>
-<li><strong><code translate="no" v-pre>.nfo</code> ファイル。</strong> 残すのは zurg だけです。Plex のデフォルトエージェントでは何の効果もありません。XBMC and NFO エージェントを使っていれば、そのエージェントがこれらを読み込みます。</li>
-<li><strong><code translate="no" v-pre>thumbnail.jpg</code> と <code translate="no" v-pre>.url</code> の広告ファイル。</strong> 効果はありません。<code translate="no" v-pre>thumbnail.jpg</code> は Plex がポスターとして使うファイル名ではなく、<code translate="no" v-pre>.url</code> ファイルは投稿元の宣伝用です。</li>
-<li><strong>空のフォルダ。</strong> リリースのアーカイブが途中で壊れている場合に出てきます。Plex は中にメディアがないディレクトリを無視します。</li>
-<li><strong>par2 と sfv が消えます。</strong> zurg はファイル名ではなく、ファイルの実際の中身を見て判断してこれらを隠します。Plex はもともとこれらを項目として扱わないため、ライブラリからは見えません。影響があるのは、これらを走査していたツールだけです。</li>
+<li><strong>サンプル動画。</strong> 5つのツールの中で、RAR リリースの <code translate="no" v-pre>Sample/</code> ディレクトリ内にサンプルファイルを出すのは zurg だけです。Plex は 9 MB の <code translate="no" v-pre>-sample.mp4</code> を特典として拾ったり、そのエピソードの2つ目のバージョンとして扱ったりすることがあります。それが不要な場合は、メディアライブラリがスキャンするディレクトリで <a href="../reference/config/"><code translate="no" v-pre>only_show_the_biggest_file: true</code></a> を設定してください。</li>
+<li><strong><code translate="no" v-pre>.nfo</code> ファイル。</strong> 5つのうちこれを残すのは zurg だけです。Plex のデフォルトエージェントでは何の働きもしません。使っている場合、XBMC と NFO エージェントがこれを読み込みます。</li>
+<li><strong><code translate="no" v-pre>thumbnail.jpg</code> と <code translate="no" v-pre>.url</code> の広告。</strong> 何の働きもしません。<code translate="no" v-pre>thumbnail.jpg</code> は Plex がポスターに使うファイル名ではなく、<code translate="no" v-pre>.url</code> ファイルはポスターの宣伝用です。</li>
+<li><strong>空のフォルダ。</strong> リリースのアーカイブのつながりが途切れている場合に現れます。Plex はメディアが入っていないディレクトリを無視します。</li>
+<li><strong>par2 と sfv が消える。</strong> zurg はファイル名ではなく、ファイルの中身を読んで判断して非表示にします。Plex はもともとこれらを項目として登録しないので、ライブラリ上では見えません。影響があるのは、これらを走査していたツールだけです。</li>
 </ul>
 <h2 id="the-guides">ガイド一覧</h2>
 <ul>

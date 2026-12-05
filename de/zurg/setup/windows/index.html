@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -534,11 +534,11 @@ qbittorrent:
 <li><strong>Lass <code translate="no" v-pre>magic.enabled: true</code> aktiviert</strong>, falls Sonarr oder Radarr jemals von diesem Rechner aus importieren sollen. Ein Import ist ein Umbenennen innerhalb von <code translate="no" v-pre>__magic__</code>, und ohne diese Option wird jeder Import zu einem vollständigen Download. Dasselbe gilt für den Usenet-Teil weiter unten.</li>
 </ul>
 <h3 id="start-it-and-read-the-log">Starten und das Log lesen</h3>
-<p>Starte zurg vorerst auf die einfache Art: ein PowerShell-Fenster im Ordner:</p>
+<p>Starte zurg einfach so, fürs Erste: ein PowerShell-Fenster im Ordner:</p>
 <div id="start-it-and-read-the-log-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">PS C:\Users\you\zurg&gt; .\zurg.exe --config config.yml</code></pre>
 </doc-codeblock></div>
-<p>Als Erstes führt es den Netzwerktest von Real-Debrid durch. Dabei werden Testlinks an jede Download-Region entsperrt und die Latenz gemessen. Das dauert etwa zwanzig Sekunden. Danach kommen die wichtigen Zeilen:</p>
+<p>Als Erstes führt es Real-Debrids Netzwerktest durch. Dabei entsperrt es Testlinks auf jeder Download-Region und misst die Latenz. Das dauert etwa zwanzig Sekunden. Danach kommen die Zeilen, auf die es ankommt:</p>
 <div id="start-it-and-read-the-log-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">INFO  network_test  Network test completed!
 INFO  zurg          Provider realdebrid ready (type=realdebrid)
@@ -548,10 +548,9 @@ INFO  router.qbittorrent  qBittorrent: generated an API key in data/qbittorrent-
 INFO  zurg          Starting server on http://[::]:9999
 INFO  rclone        rclone started with mount Z:, union local C:\Users\you\zurg\data\local</code></pre>
 </doc-codeblock></div>
-<p>Der Log zeigt den Schlüssel nie an. Er steht in <code translate="no" v-pre>data\qbittorrent-apikey</code>. Danach beginnt der Bibliotheks-Durchlauf. Beim ersten Start werden alle Torrents im Konto gelesen, und bei einem großen Konto dauert das eine Weile. Der Durchlauf teilt sich das API-Kontingent des Anbieters mit allem anderen im Konto.</p>
-<p><strong>Während der Durchlauf läuft, antwortet <code translate="no" v-pre>__magic__</code> mit <em>Library is still loading</em>.</strong> Das ist normal und kein Fehler.</p>
-<p>Eine Warnung kannst du sehen. Sie ist bekannt und nicht schlimm:</p>
-<retype-table copy-text="| Warnung | Was es ist |
+<p>Das Log zeigt den Schlüssel selbst nie an. Er steht in <code translate="no" v-pre>data\qbittorrent-apikey</code>. Dann beginnt der Bibliotheksdurchlauf. Beim ersten Start werden alle Torrents auf dem Konto eingelesen, und bei einem großen Konto dauert das eine Weile. Der Durchlauf teilt sich das API-Kontingent des Anbieters mit allem anderen auf dem Konto. <strong>Während er läuft, antwortet <code translate="no" v-pre>__magic__</code> mit <em>Library is still loading</em></strong>. Das ist erwartet und kein Fehler.</p>
+<p>Eine Warnung, die du eventuell siehst, ist bekannt und nicht fatal:</p>
+<retype-table copy-text="| Warnung | Was sie bedeutet |
 |---|---|
 | `Debug logging is enabled` | Die generierte Konfiguration ist standardmäßig ausführlich. Füge `log_level: INFO` hinzu, um sie ruhiger zu machen. |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -559,7 +558,7 @@ INFO  rclone        rclone started with mount Z:, union local C:\Users\you\zurg\
 <thead>
 <tr>
 <th>Warnung</th>
-<th>Was es ist</th>
+<th>Was sie bedeutet</th>
 </tr>
 </thead>
 <tbody>

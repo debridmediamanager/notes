@@ -53,13 +53,11 @@ Ein Post, den TorBox nicht abrufen kann, wird an Sonarr oder Radarr als fehlgesc
 
 ## Was sich von `nzb` unterscheidet {#what-differs-from-nzb}
 
-Hier ist die Übersetzung ins Deutsche:
-
-- **Kein News-Account.** Es gibt kein Verbindungskontingent, das man festlegen müsste, und keine Aufbewahrungszeit der Provider, die man abwägen müsste. Der eigene Spool von TorBox entscheidet, woraus ein Post geladen werden kann.
-- **Hier werden keine Artikel dekodiert.** TorBox lädt das gesamte Release. Artikel-Download, PAR2-Reparatur, der Artikel-Cache und Artikelprüfungen entfallen; der Disk-Cache für dekodierte Archive gilt weiterhin. Ein Grab gilt als fertig, sobald TorBox es geladen hat.
-- **Ein 30-Tage-Cache.** Ein Release, das ein anderer bereits auf TorBox geladen hat, ist sofort verfügbar. TorBox entfernt ein Release 30 Tage nachdem es TorBox gecacht hat. Der Reparatur-Button im Dashboard lädt es erneut, indem er seine NZB noch einmal postet. Lass die Dateien deshalb in `nzbs/`. zurg postet nie von selbst erneut, da TorBox unbeaufsichtigte erneute Downloads als Missbrauch wertet.
-- **Ein Slot pro NZB in Bearbeitung.** Ein Post, den TorBox noch lädt, belegt einen deiner aktiven Slots deines Tarifs. Ein `torbox`-Eintrag mit demselben Key nutzt für seine Torrents dieselben Slots.
-- **60 Posts pro Stunde.** TorBox nimmt pro Key so viele neue NZBs pro Stunde an. Ein großer Rückstand, etwa ein volles `nzbs/` beim ersten Start, wird erst über Stunden abgearbeitet.
+- **Kein News-Konto.** Es gibt kein Verbindungskontingent, das man berechnen müsste, und keine Aufbewahrungsdauer der Provider, die man abwägen müsste. Der eigene Spool von TorBox entscheidet, welche Posts abgerufen werden können.
+- **Hier werden keine Artikel dekodiert.** TorBox lädt das ganze Release. Artikelabruf, PAR2-Reparatur, der Artikel-Cache und Artikelprüfungen entfallen; der Festplatten-Cache für dekodierte Archive gilt weiterhin. Ein Download wird daran geprüft, ob TorBox ihn abgerufen hat.
+- **Ein 30-Tage-Cache.** Ein Release, das schon jemand anderes auf TorBox abgerufen hat, ist sofort bereit. TorBox wirft ein Release 30 Tage nach dem Caching wieder raus. Der Repair-Button im Dashboard holt es erneut, indem die NZB noch einmal gepostet wird. Deshalb die Dateien in `nzbs/` behalten. zurg postet nie von allein erneut, weil TorBox unbeaufsichtigte erneute Downloads als Missbrauch zählt.
+- **Ein Slot pro NZB im Abruf.** Ein Post, den TorBox noch abruft, belegt einen der aktiven Slots deines Tarifs. Ein `torbox`-Eintrag mit demselben Key nutzt für seine Torrents dieselben Slots.
+- **60 Posts pro Stunde.** TorBox nimmt pro Key so viele neue NZBs pro Stunde an. Ein großer Rückstau, etwa ein volles `nzbs/` beim ersten Start, wird erst über Stunden abgearbeitet.
 
 ## Ein NZB-Konto pro Instanz {#one-nzb-account-per-instance}
 

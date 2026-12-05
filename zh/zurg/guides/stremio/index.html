@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -461,9 +461,9 @@ tailscale funnel --bg --set-path /strm/e http://127.0.0.1:9999/strm/e</code></pr
 </doc-codeblock></div>
 <p>配置页面不在这个地址上。像平时一样打开页面，复制插件地址，然后把开头换成 <code translate="no" v-pre>https://&lt;machine&gt;.&lt;tailnet&gt;.ts.net</code>。Tailscale 会限制 Funnel 的带宽，4K remux 可能会卡顿。</p>
 <h3 id="your-own-reverse-proxy">你自己的反向代理</h3>
-<p>已经在用反向代理，并且有域名和证书？那就把 zurg 加进去。</p>
-<p>Caddy 会保留 <code translate="no" v-pre>Host</code> 请求头，并自动发送 <code translate="no" v-pre>X-Forwarded-Proto</code>。
-这样只会公开两个 Stremio 路径，其他内容都不会暴露。</p>
+<p>已经在运行带域名和证书的反向代理？把 zurg 加进去就行。
+Caddy 会保留 <code translate="no" v-pre>Host</code> 请求头，并自动发送 <code translate="no" v-pre>X-Forwarded-Proto</code>。
+这样只会公开两个 Stremio 路径，其他内容都不会公开。</p>
 <div id="your-own-reverse-proxy-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">zurg.example.com {
     handle /stremio/* {
@@ -477,7 +477,7 @@ tailscale funnel --bg --set-path /strm/e http://127.0.0.1:9999/strm/e</code></pr
     }
 }</code></pre>
 </doc-codeblock></div>
-<p>nginx 默认不会发送这两个请求头，除非你明确配置。</p>
+<p>除非你两个头都明确配置，否则 nginx 默认两个都不会发送。</p>
 <div id="your-own-reverse-proxy-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-nginx"><code v-pre class="language-nginx">location ~ ^/(stremio|strm/e)/ {
     proxy_pass http://127.0.0.1:9999;
@@ -486,7 +486,7 @@ tailscale funnel --bg --set-path /strm/e http://127.0.0.1:9999/strm/e</code></pr
     proxy_buffering off;
 }</code></pre>
 </doc-codeblock></div>
-<p>把它放进已经监听 443 端口、并配有证书的 <code translate="no" v-pre>server</code> 块里。<code translate="no" v-pre>proxy_buffering off</code> 能让视频流直接传输，而不经过 nginx 的缓冲区。</p>
+<p>把下面这段放进已经在 443 端口监听并配有证书的 <code translate="no" v-pre>server</code> 块里。<code translate="no" v-pre>proxy_buffering off</code> 能让视频流直接传输，而不是先经过 nginx 的缓冲区。</p>
 <h3 id="cloudflare-tunnel">Cloudflare Tunnel</h3>
 <p>具名隧道可以让 zurg 通过你在 Cloudflare 上的域名获得一个 <code translate="no" v-pre>https</code> 地址，而且不需要开放端口。Cloudflare 会保留 <code translate="no" v-pre>Host</code> 请求头，并自己发送 <code translate="no" v-pre>X-Forwarded-Proto</code>。只在隧道的 <code translate="no" v-pre>config.yml</code> 里为 Stremio 的路径配置路由。</p>
 <div id="cloudflare-tunnel-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -498,11 +498,10 @@ tailscale funnel --bg --set-path /strm/e http://127.0.0.1:9999/strm/e</code></pr
 </doc-codeblock></div>
 <p>先说两件事。Cloudflare 在请求超过 100 秒后会放弃。某个版本的第一次播放可能会超过这个时间。这时再按一次播放就能开始了。另外，Cloudflare 的条款允许它限制没有付费套餐、却通过其网络传输大量视频的账户。每次播放都会经过这条隧道。</p>
 <h2 id="what-a-play-does">播放时会发生什么</h2>
-<p>选择一个视频流就等于执行一次 grab：zurg 从索引器下载 NZB，把它放进 <code translate="no" v-pre>nzbs/</code>（使用与 SABnzbd 端点相同的命名规则，所以同一个版本被 grab 两次，或者已经被 *arr grab 过，都会被找到，而不会重复添加）。然后它等待库中列出这个文件，再把播放器重定向到已签名的 <code translate="no" v-pre>/strm/e/</code> 端点。每个 <code translate="no" v-pre>.strm</code> 文件本来就是通过这个端点播放的，支持范围读取、账号故障转移，以及 RAR/7z 包内读取。</p>
-<p>所以一个版本的第一次播放会比 debrid 视频流慢。需要获取并解析 NZB，还要读取压缩包内部，通常几秒钟；如果是混淆过的帖子，需要先运行命名识别流程，可能要一两分钟。超过等待时间的播放会返回带 Retry-After 的 503，再点一次播放就会走快速路径。之后的每次播放都是即时的。</p>
-<p>如果一个版本列出来后发现里面没有可播放的内容，点击就还没有结束。这通常是因为它已经从 spool 里消失了，或者新闻服务器检查把所有文件都标记为损坏。播放 URL 带着生成它时的请求，所以 zurg 会重新给这个标题的版本排序，然后依次尝试所选条目之后的那些行。每一行都走同样的 grab 和列出流程。第一个能播放的版本就是播放器被重定向到的地方。它会遍历整个结果，而不只是列表里显示的那些行。<code translate="no" v-pre>max_results</code> 是用户想滚动查看多少条，如果让它同时限制恢复尝试，那么一个显示在第十行的标题，最多只能尝试九个，不管搜索实际找到了多少。选中项<em>之后</em>的那些行是有意为之的：它们分辨率相同、体积更小，或者分辨率更低，绝不会是用户跳过的更大版本。</p>
-<p>作为备选的版本如果仍在拉取中，同样返回 503。再次点击播放会解决这个问题：已被拒绝的版本会立即被拒绝，备选版本则走快速路径找到。只有最终的拒绝会继续往下尝试，503 永远不会继续往下尝试。每次尝试都会消耗一次索引器 grab，并且像其他 grab 一样把版本留在库里，所以整个链条受 25 秒预算和 6 次尝试上限的约束。预算是真正的限制，因为每次尝试的代价并不相同：已经从 spool 里消失的版本会在一秒内被拒绝，而一个需要拉取并打开压缩包、最后才发现里面没有内容的版本，可能单独就占满整个预算。如果所有尝试过的行都被拒绝，结果就是原来一直返回的 404。每次回退都会以 info 级别记录日志，包括被拒绝的版本和接下来尝试的版本。</p>
-<p>基于 2026 年 9 月 7 日对另外三个基于 Usenet 的 Stremio 插件的测评：stremio-addon-findings-2026-09-07.md。简单来说，按分辨率的上限修复了上一轮发现的问题，但覆盖率仍然减少了一半。原因是只有五层的分组，在第一个可播放的条目是已经从 spool 里消失的版本时，就无路可走了。上面的回退机制是那一轮的第一个修复。此后分组已从五个扩大到十个。</p>
+<p>选择一个流就是一次 grab（抓取）：zurg 从索引器下载 NZB，放进 <code translate="no" v-pre>nzbs/</code>（使用与 SABnzbd 端点相同的命名规则，因此同一个版本抓取两次，或已被 *arr 抓取过，会被找到而不是重复添加），等待库列出它，然后把播放器重定向到已签名的 <code translate="no" v-pre>/strm/e/</code> 端点。每个 <code translate="no" v-pre>.strm</code> 文件都是通过这个端点播放的，支持范围读取、账户故障转移、RAR/7z 内部文件。</p>
+<p>因此，一个版本的首次播放会比 debrid 流慢。需要获取并解析 NZB，还要读取压缩包内部，通常需要几秒；如果是混淆过的帖子，需要运行命名检测，可能要一两分钟。超过等待时间的播放会返回 503 并带 Retry-After，再次点击播放即可走快速路径。之后的每次播放都是即时的。</p>
+<p>列出了但结果里没有任何可播放内容的版本，并不意味着这次点击就此结束。这类版本通常是已从缓存池中清除的，或是被新闻服务器检查标记为损坏的所有文件。播放 URL 带有生成它时的请求，因此 zurg 会重新对该标题的版本排序，依次尝试所选条目之后的各行，每一行都走同样的抓取并列出流程。第一个能播放的版本就是播放器被重定向到的目标。它会遍历整个结果，而不只是列表中显示的那些行：<code translate="no" v-pre>max_results</code> 是用户想滚动浏览的数量，如果让它也限制恢复过程，那么显示在第十行的标题只能尝试九个，无论搜索实际找到了多少。选择之后的各行是有意为之的：它们分辨率相同且更小，或分辨率更低，绝不会是用户跳过的更大版本。备用版本如果仍在摄入中，同样返回 503，再次点击播放即可解决：被拒的版本会立即被拒绝，备用版本则走快速路径。只有最后一次拒绝会继续往下，503 永远不会。每次尝试都会消耗一次索引器抓取，并像其他抓取一样把版本留在库中，因此整个链条受限于 25 秒的预算和 6 次尝试的上限。之所以以预算为准，是因为各次尝试的代价并不相同：已从缓存池清除的版本会在不到一秒内被拒绝，而一个需要摄入并打开压缩包后才发现没有内容的版本，可能单独就占满大部分预算。当所有尝试过的行都被拒绝时，结果仍是原来的 404。每次回退都会以 info 级别记录日志，写明被拒的版本和接下来尝试的版本。</p>
+<p>与另外三个基于 Usenet 的 Stremio 插件在 2026 年 9 月 7 日的对比测试：stremio-addon-findings-2026-09-07.md。简而言之，每分辨率上限解决了上一轮发现的问题，但覆盖率仍然减半，因为当桶里第一个可播放的条目是一个已从缓存池清除的版本时，只有五项的桶无路可走。上面的回退机制是那一轮的第一个修复；此后，桶已从五项扩大到十项。</p>
 <h2 id="search-behaviour">搜索行为</h2>
 <ul>
 <li>电影搜索使用 <code translate="no" v-pre>t=movie</code>，剧集使用 <code translate="no" v-pre>t=tvsearch</code> 加上 <code translate="no" v-pre>season</code>/<code translate="no" v-pre>ep</code>，两者都按 <code translate="no" v-pre>imdbid</code> 搜索。请使用纯数字，因为有几个索引器对 <code translate="no" v-pre>tt</code> 格式会返回零结果。</li>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -613,7 +613,7 @@ $ curl -s &quot;http://$ZURG/api?mode=queue&amp;output=json&quot;
 </retype-table>
 <p><code translate="no" v-pre>/api</code> で素の <strong>404</strong> が返ってくる場合は、<code translate="no" v-pre>sabnzbd.enabled</code> がまだ false のままか、設定を変えた後に zurg を再起動していないかのどちらかです。</p>
 <h2 id="4-make-the-root-folders">4. ルートフォルダを作る</h2>
-<p>追加する前に先にフォルダーを作成してください。*arr の Add Root Folder ダイアログは実際のファイルシステムを参照するため、存在しないフォルダーは候補に出てきません。</p>
+<p>先にフォルダを作ってから追加してください。*arr の Add Root Folder ダイアログはライブのファイルシステムを参照するので、存在しないフォルダは候補に出てこないからです。</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-と-macos-1">
 <template #title>Linux と macOS</template>
@@ -630,23 +630,22 @@ $ ls -d /mnt/zurg_usenet/__magic__/tv /mnt/zurg_usenet/__magic__/movies
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">PS&gt; New-Item -ItemType Directory -Force Z:\__magic__\tv, Z:\__magic__\movies</code></pre>
 </doc-codeblock></div>
-<p>または Explorer で 2 つのフォルダーを作成してください。</p>
+<p>または、エクスプローラーで2つのフォルダを作ってください。</p>
 </doc-tab>
 </doc-tabs>
-<p><code translate="no" v-pre>/mnt/zurg_usenet</code> の部分は、ご自身の <code translate="no" v-pre>mount_path</code> に置き換えてください。未設定の場合、Linux では <code translate="no" v-pre>/mnt/zurg</code>、macOS では <code translate="no" v-pre>/Volumes/Zurg</code>、Windows では <code translate="no" v-pre>Z:</code> になります。フォルダー名は自由に決められます。<code translate="no" v-pre>tv</code> と <code translate="no" v-pre>movies</code> はカテゴリに合わせただけです。</p>
-<p><strong>ルートフォルダーは、完了ディレクトリの隣に置きます。その中や上には置きません。</strong></p>
-<p>zurg はクライアントに <code translate="no" v-pre>__magic__/__all__</code> を渡します。これは <code translate="no" v-pre>__all__</code> が一覧にしているライブラリそのものです。ルートフォルダーは、その隣の <code translate="no" v-pre>__magic__/tv</code> と <code translate="no" v-pre>__magic__/movies</code> に置きます。<strong><code translate="no" v-pre>__magic__/__all__</code> は不可</strong>、<strong><code translate="no" v-pre>__magic__</code> 自体も不可</strong>、<strong><code translate="no" v-pre>/mnt/zurg_usenet</code> も不可</strong>です。ルートフォルダーがダウンロードクライアントの出力フォルダー <em>そのもの</em> の場合、両方のクライアントがヘルスチェックの警告を出します。また Radarr は、ルートフォルダーが出力フォルダーを <em>含んでいる</em> 場合にも警告を出します。兄弟のフォルダーであればどちらにも該当せず、完了ディレクトリを指定した手動インポートでは、ライブラリ全体ではなく1つのリリースだけを確認すれば済みます。</p>
-<p>間違えるとこうなります。どちらも実際のスクリーンショットで、2 つのクライアントから取得したものです。撮影したのは、完了ディレクトリが <code translate="no" v-pre>__magic__/__all__</code> に移動する前なので、画像内のパスはご自身のものより 1 階層上になっています。示されている 2 つのルールは同じものです。</p>
+<p><code translate="no" v-pre>/mnt/zurg_usenet</code> の部分は、ご自身の <code translate="no" v-pre>mount_path</code> に置き換えてください。未設定の場合は、Linux では <code translate="no" v-pre>/mnt/zurg</code>、macOS では <code translate="no" v-pre>/Volumes/Zurg</code>、Windows では <code translate="no" v-pre>Z:</code> になります。フォルダ名は自由に決めてOKです。<code translate="no" v-pre>tv</code> と <code translate="no" v-pre>movies</code> はカテゴリに合わせただけです。</p>
+<p><strong>ルートフォルダは完了ディレクトリの隣に置いてください。中でも上でもありません。</strong> zurg はクライアントに <code translate="no" v-pre>__magic__/__all__</code> を渡します。これは <code translate="no" v-pre>__all__</code> が一覧にするライブラリです。ルートフォルダはその隣、<code translate="no" v-pre>__magic__/tv</code> と <code translate="no" v-pre>__magic__/movies</code> に置きます。<strong><code translate="no" v-pre>__magic__/__all__</code> ではなく、<code translate="no" v-pre>__magic__</code> 自体でもなく、<code translate="no" v-pre>/mnt/zurg_usenet</code> でもありません。</strong> 両方のクライアントは、ルートフォルダがダウンロードクライアントの出力フォルダ<em>そのもの</em>だと、ヘルスチェックの警告を出します。Radarr はさらに、ルートフォルダが出力フォルダを<em>含んでいる</em>場合も警告します。兄弟フォルダならどちらにも引っかからず、完了ディレクトリを指定して手動インポートしたときも、見るのは1つのリリースだけで済みます（ライブラリ全体ではなく）。</p>
+<p>これが間違えたときの見え方です。どちらも実際の2つのクライアントからのものです。完了ディレクトリが <code translate="no" v-pre>__magic__/__all__</code> に移される前に撮ったので、画面のパスはあなたのものより1階層上になっています。示している2つのルールは同じものです。</p>
 <figure class="content-center">
-    <img src="../../../assets/sonarr-radarr/30-sonarr-health-rootfolder-warning.webp" alt="完了ディレクトリに対するルートフォルダーの警告が表示された Sonarr のヘルスチェック" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">完了ディレクトリに対するルートフォルダーの警告が表示された Sonarr のヘルスチェック</figcaption>
+    <img src="../../../assets/sonarr-radarr/30-sonarr-health-rootfolder-warning.webp" alt="Sonarr のヘルスチェック警告：完了ディレクトリにあるルートフォルダについて" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">Sonarr のヘルスチェック警告：完了ディレクトリにあるルートフォルダについて</figcaption>
 </figure>
-<p>完了ディレクトリそのものをルートフォルダーとして追加した Sonarr。ルートフォルダーが出力フォルダー <em>そのもの</em> なので警告が出ています。</p>
+<p>完了ディレクトリそのものをルートフォルダとして追加した Sonarr。ルートフォルダが出力フォルダ<em>そのもの</em>なので警告が出ています。</p>
 <figure class="content-center">
-    <img src="../../../assets/sonarr-radarr/31-radarr-health-rootfolder-warning.webp" alt="完了ディレクトリの親フォルダーに対するルートフォルダーの警告が表示された Radarr のヘルスチェック" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">完了ディレクトリの親フォルダーに対するルートフォルダーの警告が表示された Radarr のヘルスチェック</figcaption>
+    <img src="../../../assets/sonarr-radarr/31-radarr-health-rootfolder-warning.webp" alt="Radarr のヘルスチェック警告：完了ディレクトリより上にあるルートフォルダについて" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">Radarr のヘルスチェック警告：完了ディレクトリより上にあるルートフォルダについて</figcaption>
 </figure>
-<p><code translate="no" v-pre>/mnt/zurg_usenet</code> を追加した Radarr。親フォルダーに対しても警告が出ます（Sonarr では出ません）。ルートフォルダーを完了ディレクトリの隣に移せば、両方の警告が消えます。</p>
+<p><code translate="no" v-pre>/mnt/zurg_usenet</code> をルートフォルダとして追加した Radarr。親フォルダについても警告が出ます。Sonarr はこれを警告しません。ルートフォルダを完了ディレクトリの隣に移せば、両方の警告が消えます。</p>
 <h2 id="5-add-the-client-in-sonarr">5. Sonarr にクライアントを追加する</h2>
 <p>新しい Sonarr は、最初の起動時に表示される画面ですべてがブロックされています。<strong>Forms (Login Page)</strong> を選び、ユーザー名とパスワードを設定して、<strong>Save</strong> をクリックしてください。</p>
 <figure class="content-center">
@@ -895,19 +894,18 @@ zurg{PGSq4}:    1.0P     0  1.0P   0% /mnt/zurg_usenet</code></pre>
 <h2 id="9-watch-one-grab-go-through">9. 1 回のグラブが通る流れを見る</h2>
 <p>1つだけ追加して、手動で取得し、最後まで追いかけてみてください。以下はすべて、上記の設定を使った実際の取得です。</p>
 <h3 id="grab-it">Grab it</h3>
-<p>Ausgabe ist Japanese, so:</p>
-<p>映画（またはエピソード）を開き、<strong>Interactive Search</strong> をクリックして、リリースを1つ選んでください。</p>
+<p>映画（またはエピソード）を開き、<strong>Interactive Search</strong> をクリックして、リリースを1つ選びます。</p>
 <figure class="content-center">
     <img src="../../../assets/sonarr-radarr/60-radarr-interactive-search.webp" alt="Radarr's interactive search results" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
     <figcaption class="caption">Radarr's interactive search results</figcaption>
 </figure>
-<p><strong>Source</strong> 列には <code translate="no" v-pre>nzb</code> と表示されます。これは zurg が扱えるプロトコルです。</p>
-<p>行の末尾にある丸い矢印のボタンをクリックして、そのリリースを取得します。リリースがきれいに一致しない場合は、クライアントが先にマッピングの確認を求めてきます。</p>
+<p><strong>Source</strong> 列に <code translate="no" v-pre>nzb</code> と表示されていれば、それが zurg で使えるプロトコルです。</p>
+<p>行の末尾にある丸い矢印のボタンをクリックすると、取得されます。リリースがきれいに一致しない場合は、クライアントが先にマッピングの確認を求めてきます。</p>
 <figure class="content-center">
     <img src="../../../assets/sonarr-radarr/60b-radarr-override-and-grab.webp" alt="Radarr's Override and Grab dialog" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
     <figcaption class="caption">Radarr's Override and Grab dialog</figcaption>
 </figure>
-<p><strong>Override and Grab</strong> は、クライアントがそのリリースの内容を確認してほしいときに表示されます。マッピングを確認して <strong>Grab Release</strong> をクリックしてください。通常の自動取得では、このダイアログは表示されません。</p>
+<p><strong>Override and Grab</strong> は、クライアントがリリースの内容を確認してほしいときに表示されます。マッピングを確認して <strong>Grab Release</strong> をクリックしてください。通常の自動取得では、このダイアログは表示されません。</p>
 <h3 id="it-lands-in-the-queue">キューに入ります</h3>
 <figure class="content-center">
     <img src="../../../assets/sonarr-radarr/61-radarr-queue-01.webp" alt="Radarr のグラブ直後のキュー" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />

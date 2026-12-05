@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -651,31 +651,32 @@ providers:
 </doc-codeblock></div>
 <p>Die Prüfung, die entscheidet, ob ein Release repariert werden muss, fragt jeden Account, bevor sie einen Artikel als fehlend einstuft. Dabei fragt sie jeden nur nach dem, was seine Vorgänger nicht hatten. Ein Übertragungsfehler wird nie mit einem abgelaufenen Artikel verwechselt: Wenn ein Account in einer Zeitüberschreitung hängen blieb oder den Artikel mittendrin abbrach, wird genau dieser Fehler gemeldet. So sorgt ein Timeout nie dafür, dass Stille ausgeliefert oder eine Reparatur für etwas angestoßen wird, das gar nicht weg war. Ein Account, der überhaupt nicht erreicht werden konnte, zählt nicht. Sagt ein anderer Account, der Artikel sei weg, dann gilt er als weg.</p>
 <h3 id="configuring-providers-in-the-dashboard">Anbieter im Dashboard konfigurieren</h3>
-<p><code translate="no" v-pre>http://localhost:9999/config/</code> → <strong>Essentials</strong> → <strong>Providers</strong> macht dasselbe, ohne dass du YAML bearbeiten musst. Die Tabelle listet jeden Account in der Reihenfolge der Config auf:</p>
+<p><code translate="no" v-pre>http://localhost:9999/config/</code> → <strong>Essentials</strong> → <strong>Providers</strong> macht dasselbe, ohne dass du YAML bearbeiten musst. Die Tabelle listet jeden Account in der Reihenfolge aus der Config auf:</p>
 <div id="configuring-providers-in-the-dashboard-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">#  Name        Type        Token                Flags
 1  realdebrid  realdebrid  …DFFND4OA            —          [Edit] [Delete]
 2  nzb         nzb         news.example.com     —          [Edit] [Delete]</code></pre>
 </doc-codeblock></div>
-<p>Bei einer <code translate="no" v-pre>nzb</code>-Zeile zeigt die Spalte Token den <strong>Hostnamen des News-Servers</strong> statt eines Token-Hinweises an, weil es hier kein Token zu schwärzen gibt. Danach steht, wie viele weitere News-Server der Provider hat.</p>
+<p>Bei einer <code translate="no" v-pre>nzb</code>-Zeile zeigt die Spalte Token statt eines Token-Hinweises den <strong>news server host</strong> an, weil es kein Token gibt, das man schwärzen müsste. Danach steht, wie viele weitere News-Server der Account hat.</p>
 <p><strong>So fügst du einen Usenet-Account hinzu:</strong></p>
 <ol>
 <li>Klicke auf <strong>Add provider</strong>.</li>
 <li>Stelle <strong>Type</strong> auf <code translate="no" v-pre>nzb</code>. Die Token-Felder verschwinden, und an ihrer Stelle erscheinen die NNTP-Felder.</li>
-<li>Lass <strong>Name</strong> leer, außer du willst etwas anderes als <code translate="no" v-pre>nzb</code>. Daraus ergibt sich der Name des Ordners für den Account. Wenn du hier <code translate="no" v-pre>usenet</code> einträgst, bekommst du im Mount <code translate="no" v-pre>__usenet__</code>.</li>
-<li>Fülle <strong>NNTP host</strong>, <strong>Port</strong>, <strong>TLS</strong> (standardmäßig aktiviert, lass es an), <strong>Username</strong>, <strong>Password</strong>, <strong>Connections</strong> (Platzhalter <code translate="no" v-pre>8</code>; trag hier das echte Kontingent deines Tarifs ein) und <strong>Cache size MB</strong> (Platzhalter <code translate="no" v-pre>512</code>) aus.</li>
-<li>Lass <strong>Watchlist target</strong> deaktiviert. Das Backend kann keine Inhalte hinzufügen, und wenn du es aktivierst, wird das Speichern abgelehnt. Mit <strong>Disabled</strong> bleibt der Eintrag in <code translate="no" v-pre>config.yml</code>, wird aber nicht geladen.</li>
+<li>Lass <strong>Name</strong> leer, außer du willst etwas anderes als <code translate="no" v-pre>nzb</code>. Daraus wird der Name des Verzeichnisses für den Account. <code translate="no" v-pre>usenet</code> ergibt hier also <code translate="no" v-pre>__usenet__</code> im Mount.</li>
+<li>Fülle <strong>NNTP host</strong>, <strong>Port</strong>, <strong>TLS</strong> (standardmäßig angehakt, lass es an), <strong>Username</strong>, <strong>Password</strong>, <strong>Connections</strong> (Platzhalter <code translate="no" v-pre>8</code>; trag hier das echte Kontingent deines Tarifs ein) und <strong>Cache size MB</strong> (Platzhalter <code translate="no" v-pre>512</code>) aus.</li>
+<li>Lass <strong>Watchlist target</strong> nicht angehakt. Das Backend kann keine Inhalte hinzufügen, und wenn das Feld angehakt ist, wird das Speichern abgelehnt. <strong>Disabled</strong> behält den Eintrag in <code translate="no" v-pre>config.yml</code>, ohne ihn zu laden.</li>
 <li>Klicke auf <strong>Save</strong>.</li>
 </ol>
-<p>Das Formular wird so geprüft, als wäre die Änderung schon übernommen. Fehler kommen deshalb als Alert zurück und nicht als kaputte Config. Ein <strong>zweiter</strong> <code translate="no" v-pre>nzb</code>-Provider wird hier abgelehnt. Die Fehlermeldung verweist dich auf <strong>Further news servers</strong> (oder <code translate="no" v-pre>nntp.servers</code>). Dort gehören weitere News-Accounts hin.</p>
-<p><strong>So fügst du einen weiteren News-Server hinzu</strong>, also einen zweiten Account oder einen Block-Account auf einem anderen Backbone: Klicke bei der <code translate="no" v-pre>nzb</code>-Zeile auf <strong>Edit</strong> und dann unter <strong>Further news servers</strong> auf <strong>Add news server</strong>. Jeder Server hat eigene Felder für <strong>Name</strong>, <strong>NNTP host</strong>, <strong>Port</strong>, <strong>TLS</strong>, <strong>Username</strong>, <strong>Password</strong>, <strong>Connections</strong>, <strong>Priority</strong>, <strong>Backbone</strong> und <strong>Backup only</strong>. Mit <strong>Remove server</strong> entfernst du einen Server. <strong>Save</strong> schreibt alle Server nach <code translate="no" v-pre>nntp.servers</code>.</p>
-<p><strong>So bearbeitest du einen Eintrag:</strong> Klicke bei seiner Zeile auf <strong>Edit</strong>. Das Formular lädt alles außer den Passwörtern. Das gilt für den ersten Account und für jeden weiteren Server. Die Passwortfelder bleiben leer und bedeuten <em>das bestehende behalten</em>. Gib nur dann ein neues Passwort ein, wenn du es ändern willst. Einstellungen, für die das Formular kein Feld hat, bleiben so erhalten, wie sie in <code translate="no" v-pre>config.yml</code> stehen.</p>
-<p><strong>Delete</strong> fragt nach einer Bestätigung und entfernt danach den Provider-Eintrag aus <code translate="no" v-pre>config.yml</code>. Dein <code translate="no" v-pre>nzbs/</code>-Verzeichnis bleibt unberührt. Die NZB-Dateien bleiben, wo sie sind, und kommen mit dem Provider wieder. Der letzte aktive Provider kann weder gelöscht noch deaktiviert werden.</p>
-<p>Jede Änderung hier wird direkt in <code translate="no" v-pre>config.yml</code> geschrieben und zeigt an:</p>
+<p>Das Formular wird so geprüft, als wäre die Änderung schon angewendet. Fehler kommen daher als Alert zurück und nicht als kaputte Config. Einen <strong>zweiten</strong> <code translate="no" v-pre>nzb</code>-Provider lehnt das Formular ab. Die Fehlermeldung verweist dich auf <strong>Further news servers</strong> (oder <code translate="no" v-pre>nntp.servers</code>). Dorthin gehören weitere News-Accounts.</p>
+<p><strong>Um einen weiteren News-Server hinzuzufügen</strong>, also einen zweiten Account oder einen Block-Account bei einem anderen Backbone, klickst du beim <code translate="no" v-pre>nzb</code>-Eintrag auf <strong>Edit</strong> und dann unter <strong>Further news servers</strong> auf <strong>Add news server</strong>. Jeder Server hat eigene Felder: <strong>Name</strong>, <strong>NNTP host</strong>, <strong>Port</strong>, <strong>TLS</strong>, <strong>Username</strong>, <strong>Password</strong>, <strong>Connections</strong>, <strong>Priority</strong>, <strong>Backbone</strong> und <strong>Backup only</strong>. <strong>Remove server</strong> entfernt einen Server. <strong>Save</strong> schreibt alle Server nach <code translate="no" v-pre>nntp.servers</code>.</p>
+<p><strong>Um einen Provider zu bearbeiten</strong>, klicke auf <strong>Edit</strong> in seiner Zeile. Das Formular lädt alles außer den Passwörtern. Das gilt für das Passwort des ersten Accounts und für das jedes weiteren Servers. Diese Felder bleiben leer und bedeuten <em>das bestehende behalten</em>. Tippe nur dann ein neues Passwort ein, wenn du es ändern willst. Einstellungen, für die das Formular kein Feld hat, bleiben so erhalten, wie sie in <code translate="no" v-pre>config.yml</code> stehen.</p>
+<p><strong>Delete</strong> fragt nach einer Bestätigung und entfernt dann den Provider-Eintrag aus <code translate="no" v-pre>config.yml</code>. Dein <code translate="no" v-pre>nzbs/</code>-Verzeichnis bleibt unangetastet. Die NZB-Dateien bleiben, wo sie sind, und kommen mit dem Provider wieder. Der letzte aktivierte Provider kann weder gelöscht noch deaktiviert werden.</p>
+<p>Jede Änderung hier wird direkt in <code translate="no" v-pre>config.yml</code> geschrieben und zeigt Folgendes an:</p>
 <blockquote>
 <p>Provider changes saved to config.yml — restart zurg to apply</p>
 </blockquote>
 <p>Provider-Änderungen werden <strong>nicht</strong> im laufenden Betrieb übernommen. Starte zurg neu, bevor du erwartest, dass sich etwas ändert.</p>
+<hr>
 <h2 id="2-start-zurg-and-confirm-the-accounts">2. Starte zurg und bestätige die Konten</h2>
 <doc-tabs>
 <doc-tab v-cloak id="linux-und-macos">
@@ -773,10 +774,11 @@ nzbs/indexer_download_48213.nzb</code></pre>
 <p>Umbenannt wird nur die Datei, die eindeutig das Release ist: der größte Eintrag im Archiv, und zwar nur dann, wenn er mindestens dreimal so groß ist wie der nächstgrößte. Außerdem darf seine Endung kein Teil einer Disc-Struktur sein (<code translate="no" v-pre>.vob</code>, <code translate="no" v-pre>.m2ts</code>, <code translate="no" v-pre>.mpls</code>), und sein Name darf nichts aussagen. Untertitel und Samples, die denselben Namen teilen, folgen ihm. Ein Archiv mit mehreren Dateien ähnlicher Größe, etwa ein Staffel-Pack, bleibt unangetastet, weil keine davon das Release ist. Die ursprünglichen Namen im Archiv funktionieren weiterhin als Adressen. Ein Player, der vor einem erneuten Scan gestartet wurde, verliert die Datei also nicht.</p>
 <h3 id="replacing-and-removing">Ersetzen und Entfernen</h3>
 <ul>
-<li><strong>Das Entfernen</strong> einer NZB aus <code translate="no" v-pre>nzbs/</code> entfernt die Version aus der Bibliothek, verwirft ihren gecachten Reader und den Artikel-Cache und vergisst alle reparierten Bytes, die sie gehalten hat.</li>
-<li><strong>Das Löschen eines Usenet-Releases im Dashboard löscht die <code translate="no" v-pre>.nzb</code>-Datei von der Festplatte.</strong> Sie hat keinen anderen Ort, an dem sie liegen könnte. Das ist nicht dasselbe wie das Löschen eines Torrents aus einem Debrid-Konto, wo die Datei beim Dienst bleibt.</li>
-<li><strong>Eine NZB direkt zu überschreiben ist der langsame Weg.</strong> Wenn du eine Datei überschreibst, ändert sich das Verzeichnis nicht, deshalb sieht die oben beschriebene Überwachung das nicht. Bemerkt wird es erst durch die regelmäßige Änderungsprüfung. Diese liest die Änderungszeit der Datei und parst sie neu, und zwar beim ersten <code translate="no" v-pre>check_for_changes_every_secs</code>-Durchlauf, der mehr als 15 Sekunden nach dem letzten Verzeichnis-Lesen kommt (bei der Standardeinstellung etwa 30 Sekunden). Wenn du die alte Datei entfernst und die neue hinzufügst, wird das innerhalb von ein bis zwei Sekunden bemerkt. Genau so machen es ohnehin ein Indexer oder der SABnzbd-Endpunkt.</li>
+<li><strong>Das Entfernen</strong> einer NZB aus <code translate="no" v-pre>nzbs/</code> entfernt das Release aus der Bibliothek, löscht den zwischengespeicherten Reader und den Artikel-Cache und vergisst alle reparierten Bytes, die dafür gespeichert waren.</li>
+<li><strong>Das Löschen eines Usenet-Releases im Dashboard löscht die <code translate="no" v-pre>.nzb</code>-Datei von der Festplatte.</strong> Sie hat keinen anderen Ort, an dem sie liegen könnte. Das ist nicht dasselbe wie das Löschen eines Torrents von einem Debrid-Konto, bei dem die Datei beim Dienst bleibt.</li>
+<li><strong>Eine NZB direkt zu überschreiben ist der langsame Weg.</strong> Wenn man über eine Datei schreibt, ändert sich das Verzeichnis nicht, deshalb sieht die oben beschriebene Überwachung das nicht. Bemerkt wird es erst durch die regelmäßige Änderungsprüfung. Die liest das Änderungsdatum der Datei und parst sie neu, und zwar bei der ersten <code translate="no" v-pre>check_for_changes_every_secs</code>-Prüfung, die mehr als 15 Sekunden nach dem letzten Verzeichnislesen kommt (standardmäßig etwa 30 Sekunden). Wenn man die alte Datei entfernt und die neue hinzufügt, wird das innerhalb von ein bis zwei Sekunden bemerkt. Genau so macht es ein Indexer oder der SABnzbd-Endpunkt ohnehin.</li>
 </ul>
+<hr>
 <h2 id="4-where-releases-land-in-the-mount">4. Wo die Releases im Mount landen</h2>
 <p>Eine Usenet-Veröffentlichung ist ein ganz normaler Bibliothekseintrag, daher gelten deine bestehenden <code translate="no" v-pre>directories:</code>-Filter unverändert auch für sie:</p>
 <div id="4-where-releases-land-in-the-mount-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -905,32 +907,33 @@ rclone mount zurg: /Volumes/Zurg --config rclone.conf --dir-cache-time 10s --vfs
 </blockquote>
 <hr>
 <h2 id="6-point-plex-at-it">6. Plex darauf verweisen</h2>
+<p>Hier ist nichts Usenet-spezifisch, außer dem letzten Abschnitt, aber die Reihenfolge ist wichtig.</p>
 <ol>
 <li>
-<p><strong>Gib zurg deine Plex-Zugangsdaten</strong>, damit es Plex bitten kann, nur die Pfade zu scannen, die sich geändert haben, statt dass du auf einen periodischen Komplett-Scan warten musst. Am einfachsten geht das über den Plex-Auth-Ablauf im Dashboard, der die Werte zurück in <code translate="no" v-pre>config.yml</code> schreibt:</p>
+<p><strong>Gib zurg deine Plex-Zugangsdaten</strong>, damit es Plex bitten kann, nur die geänderten Pfade zu scannen, statt dass du auf einen periodischen Vollscan warten musst. Am einfachsten geht das über den Plex-Auth-Ablauf im Dashboard, der die Werte zurück in <code translate="no" v-pre>config.yml</code> schreibt:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">plex_server_url: &quot;http://localhost:32400&quot;
 plex_token: YOUR_PLEX_TOKEN</code></pre>
 </doc-codeblock></div>
 </li>
 <li>
-<p><strong>Füge Bibliotheken hinzu, die auf Unterordner des Mounts zeigen</strong>, niemals auf die Mount-Wurzel:</p>
+<p><strong>Füge Bibliotheken hinzu, die auf Unterverzeichnisse des Mounts zeigen</strong>, niemals auf die Mount-Wurzel:</p>
 <ul>
-<li>Filme → <code translate="no" v-pre>/mnt/zurg/movies</code> (<code translate="no" v-pre>/Volumes/Zurg/movies</code> unter macOS, <code translate="no" v-pre>Z:\movies</code> unter Windows)</li>
-<li>Serien → <code translate="no" v-pre>/mnt/zurg/shows</code> (<code translate="no" v-pre>/Volumes/Zurg/shows</code> unter macOS, <code translate="no" v-pre>Z:\shows</code> unter Windows)</li>
+<li>Movies → <code translate="no" v-pre>/mnt/zurg/movies</code> (<code translate="no" v-pre>/Volumes/Zurg/movies</code> unter macOS, <code translate="no" v-pre>Z:\movies</code> unter Windows)</li>
+<li>TV Shows → <code translate="no" v-pre>/mnt/zurg/shows</code> (<code translate="no" v-pre>/Volumes/Zurg/shows</code> unter macOS, <code translate="no" v-pre>Z:\shows</code> unter Windows)</li>
 </ul>
-<p>Unter Windows sieht Plex <code translate="no" v-pre>Z:</code> nur, wenn es in derselben Anmeldesitzung läuft wie zurg. Das erreichst du mit der Anmelde-Aufgabe von <code translate="no" v-pre>zurg setup</code>: siehe <a href="../../setup/windows/#keeping-it-running-the-session-rules">die Sitzungsregeln</a>.</p>
-<p>Dieselbe Veröffentlichung taucht in jedem Verzeichnis auf, dessen Filter sie trifft, und außerdem unter <code translate="no" v-pre>__all__</code> und <code translate="no" v-pre>__nzb__</code>. Zeigst du Plex auf die Wurzel, scannt es dieselben Dateien mehrfach.</p>
+<p>Unter Windows sieht Plex <code translate="no" v-pre>Z:</code> nur, wenn es in derselben Anmeldesitzung läuft wie zurg. Genau das erreicht die Anmeldeaufgabe von <code translate="no" v-pre>zurg setup</code>: siehe <a href="../../setup/windows/#keeping-it-running-the-session-rules">die Sitzungsregeln</a>.</p>
+<p>Dieselbe Veröffentlichung taucht in jedem Verzeichnis auf, dessen Filter sie trifft, und außerdem unter <code translate="no" v-pre>__all__</code> und <code translate="no" v-pre>__nzb__</code>. Zeigst du Plex auf die Wurzel, scannt es dieselbe Datei mehrfach.</p>
 </li>
 <li>
-<p><strong>Stelle zwei Bibliotheksoptionen</strong> unter Edit → Advanced jeder Bibliothek ein:</p>
+<p><strong>Setze zwei Bibliotheksoptionen</strong> unter Edit → Advanced bei jeder Bibliothek:</p>
 <ul>
-<li><strong>Deaktiviere &quot;Empty trash automatically after every scan&quot;.</strong> Das ist die wichtigste. Wenn der Mount während eines Plex-Scans kurz ausfällt – ein zurg-Neustart, ein rclone-Remount –, schließt Plex, dass alle Dateien gelöscht wurden. Mit aktiviertem automatischem Leeren werden sie sofort und endgültig entfernt; ohne diese Option liegen sie im Papierkorb und kommen zurück, sobald der Mount wieder da ist. Das hat früher schon einmal eine Bibliothek mit 30.000 Einträgen gekostet.</li>
-<li><strong>Deaktiviere &quot;Generate video preview thumbnails&quot;.</strong> Jedes Vorschaubild ist ein Sprung über die ganze Datei; bei Usenet bedeutet das ein komplettes Lesen der Veröffentlichung über dein Verbindungskontingent.</li>
+<li><strong>Hake &quot;Empty trash automatically after every scan&quot; ab.</strong> Das ist die wichtigste. Wenn der Mount während eines Plex-Scans kurz ausfällt, etwa durch einen zurg-Neustart oder einen rclone-Remount, schließt Plex daraus, dass alle Dateien gelöscht wurden. Ist das automatische Leeren aktiv, werden sie sofort und endgültig entfernt. Ist es aus, landen sie im Papierkorb und kommen wieder, sobald der Mount zurück ist. Das hat früher schon eine Bibliothek mit 30.000 Einträgen gekostet.</li>
+<li><strong>Hake &quot;Generate video preview thumbnails&quot; ab.</strong> Jedes Vorschaubild ist ein Sprung über die ganze Datei. Bei Usenet bedeutet das ein vollständiges Lesen der Veröffentlichung über dein Verbindungskontingent.</li>
 </ul>
 </li>
 <li>
-<p><strong>Starte zurg nie während eines Plex-Scans neu.</strong> Prüfe vorher:</p>
+<p><strong>Starte zurg niemals während eines Plex-Scans neu.</strong> Prüfe vorher:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">TOKEN=$(grep ^plex_token: config.yml | awk '{print $2}' | tr -d &quot;\&quot;'&quot;)
 curl -s &quot;http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN&quot; | grep -o 'size=&quot;[0-9]*&quot;'
@@ -942,23 +945,24 @@ curl -s &quot;http://localhost:32400/library/sections?X-Plex-Token=$TOKEN&quot; 
 (Invoke-RestMethod &quot;http://localhost:32400/status/sessions?X-Plex-Token=$TOKEN&quot;).MediaContainer.size
 @((Invoke-RestMethod &quot;http://localhost:32400/library/sections?X-Plex-Token=$TOKEN&quot;).MediaContainer.Directory | Where-Object refreshing -eq 1).Count</code></pre>
 </doc-codeblock></div>
-<p>Sitzungen mit <code translate="no" v-pre>size=&quot;0&quot;</code> (<code translate="no" v-pre>0</code> unter Windows) und ein sich aktualisierender Zähler von <code translate="no" v-pre>0</code> bedeuten, dass es sicher ist. Gibt die Sitzungszeile gar nichts aus, hat Plex den Token abgelehnt oder nicht geantwortet, und die <code translate="no" v-pre>0</code> darunter bedeutet nichts: prüfe <code translate="no" v-pre>plex_token</code>, bevor du neu startest. (PowerShell zeigt die Ablehnung stattdessen als <code translate="no" v-pre>401</code>-Fehler.) (Verwende <code translate="no" v-pre>grep -o … | wc -l</code>, nicht <code translate="no" v-pre>grep -c</code>: grep beendet sich mit einem Fehlercode, wenn nichts gefunden wird, und das ist der <em>gute</em> Fall. Dann bricht es eine <code translate="no" v-pre>&amp;&amp;</code>-Kette genau vor dem Neustart ab, den sie absichern soll.)</p>
+<p>Sitzungen mit <code translate="no" v-pre>size=&quot;0&quot;</code> (<code translate="no" v-pre>0</code> unter Windows) und eine sich aktualisierende Anzahl von <code translate="no" v-pre>0</code> bedeuten, dass es sicher ist. Gibt die Sitzungszeile gar nichts aus, hat Plex das Token abgelehnt oder nicht geantwortet, und die <code translate="no" v-pre>0</code> darunter bedeutet nichts. Prüfe dann <code translate="no" v-pre>plex_token</code>, bevor du neu startest. (PowerShell zeigt die Ablehnung stattdessen als <code translate="no" v-pre>401</code>-Fehler an.) (Verwende <code translate="no" v-pre>grep -o … | wc -l</code> statt <code translate="no" v-pre>grep -c</code>: grep beendet sich mit einem Fehlercode, wenn nichts gefunden wird, was der <em>gute</em> Fall ist. Sonst würde eine <code translate="no" v-pre>&amp;&amp;</code>-Kette genau vor dem Neustart abbrechen, den sie absichern soll.)</p>
 </li>
 <li>
-<p><strong>Teilscans.</strong> <code translate="no" v-pre>on_library_update</code> erhält jeden geänderten Pfad; <code translate="no" v-pre>plex_update.sh</code> im Repo-Wurzelverzeichnis ist das Referenzskript:</p>
+<p><strong>Teilscans.</strong> <code translate="no" v-pre>on_library_update</code> bekommt jeden geänderten Pfad übergeben. <code translate="no" v-pre>plex_update.sh</code> im Repo-Wurzelverzeichnis ist das Referenzskript:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">on_library_update: sh plex_update.sh &quot;$@&quot;</code></pre>
 </doc-codeblock></div>
-<p>Das Skript braucht <code translate="no" v-pre>curl</code>, <code translate="no" v-pre>xmllint</code> und <code translate="no" v-pre>python3</code>, die im Docker-Image enthalten sind, und die Zeile <code translate="no" v-pre>zurg_mount</code> muss auf deinen Mount-Pfad gesetzt sein. Unter Windows läuft der Hook in PowerShell statt in <code translate="no" v-pre>sh</code>, daher läuft dieses Skript dort nicht. Jeder geänderte Pfad kommt als ein Element von <code translate="no" v-pre>$args</code> an, relativ zum Mount und mit Schrägstrichen (<code translate="no" v-pre>movies/Big Buck Bunny</code>). Übergib sie mit <code translate="no" v-pre>@args</code> an ein PowerShell-Skript:</p>
+<p>Das Skript braucht <code translate="no" v-pre>curl</code>, <code translate="no" v-pre>xmllint</code> und <code translate="no" v-pre>python3</code>, die im Docker-Image enthalten sind, und seine Zeile <code translate="no" v-pre>zurg_mount</code> muss auf deinen Mount-Pfad zeigen. Unter Windows läuft der Hook in PowerShell statt <code translate="no" v-pre>sh</code>, deshalb läuft dieses Skript dort nicht. Jeder geänderte Pfad kommt als ein Element von <code translate="no" v-pre>$args</code> an, relativ zum Mount und mit Schrägstrichen (<code translate="no" v-pre>movies/Big Buck Bunny</code>). Übergib sie mit <code translate="no" v-pre>@args</code> an ein PowerShell-Skript:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">on_library_update: '&amp; C:\zurg\my_update.ps1 @args'</code></pre>
 </doc-codeblock></div>
-<p>zurg bittet Plex bereits, die geänderten Pfade zu scannen, sobald Schritt 1 erledigt und <code translate="no" v-pre>mount_path</code> gesetzt ist. Ein Hook brauchst du also nur für alles Übrige.</p>
+<p>zurg bittet Plex bereits, die geänderten Pfade zu scannen, sobald Schritt 1 erledigt ist und <code translate="no" v-pre>mount_path</code> gesetzt ist. Ein Hook brauchst du also nur für alles andere.</p>
 </li>
 </ol>
-<p><strong>Was Plex bei Usenet-Inhalten nicht bekommt:</strong> nichts, bis zurg sie analysiert hat (siehe Abschnitt 4). Daher kann Plex beim ersten Abspielen eigene Analysen durchführen, wie bei jeder lokalen Datei. Dateigrößen stabilisieren sich kurz nachdem eine Veröffentlichung gescannt wurde: Die erste Auflistung kann eine grobe Schätzung aus der Artikelanzahl zeigen, und die exakte Länge folgt danach. Sie kommt aus dem Recovery-Index, falls vorhanden, sonst aus einem Artikel pro Datei. Bei einem großen mehrteiligen Archiv, dessen Recovery-Index bereits jede exakte Länge angibt, kann ein verifizierter Teil den gemeinsamen Artikel-Abstand festlegen. Jede Schwesterdatei prüft diese Ableitung anhand ihres eigenen Headers, bevor sie das erste Byte ausliefert. Sobald eine Länge feststeht, wird der Bibliothek mitgeteilt, dass sich die Veröffentlichung geändert hat, sodass Mount und Plex beide die echte Länge sehen. zurg bereitet höchstens acht Veröffentlichungen gleichzeitig vor (nie mehr als die Verbindungen des Accounts) bei einem Account mit zwölf oder weniger Verbindungen, und mehr bei einem größeren (zwölf bei 16 Verbindungen, sechzehn ab 20). Wenn die Beschaffung eine Veröffentlichung bei den News-Servern prüft, reiht sich diese Prüfung neben dieser Größenbestimmung und dem Read-ahead ein. Sie nimmt nie die Verbindung weg, die für einen Lesezugriff reserviert ist, auf den ein Player gerade wartet.</p>
+<p><strong>Was Plex bei Usenet-Inhalten nicht bekommt:</strong> nichts, bis zurg sie analysiert hat (siehe Abschnitt 4). Plex kann deshalb beim ersten Abspielen eigene Analysen durchführen, so wie bei jeder lokalen Datei. Dateigrößen stabilisieren sich kurz nachdem eine Veröffentlichung gescannt wurde. Die erste Auflistung zeigt womöglich eine grobe Schätzung aus der Artikelanzahl, und die exakte Länge folgt danach, aus dem Wiederherstellungsindex, falls vorhanden, und sonst aus einem Artikel pro Datei. Bei einem großen mehrteiligen Archiv, dessen Wiederherstellungsindex bereits jede exakte Länge angibt, kann ein verifiziertes Teil den gemeinsamen Artikelabstand festlegen. Jedes Geschwisterteil prüft diese Ableitung anhand seines eigenen Headers, bevor es sein erstes Byte ausliefert. Sobald eine Länge feststeht, wird der Bibliothek mitgeteilt, dass sich die Veröffentlichung geändert hat, sodass Mount und Plex beide die echte Länge sehen. zurg ermittelt die Größe von bis zu acht Veröffentlichungen gleichzeitig, nie mehr als die Verbindungen des Kontos. Bei einem Konto mit zwölf Verbindungen oder weniger sind es acht, bei einem größeren Konto mehr (zwölf bei 16 Verbindungen, sechzehn ab 20). Wenn die Beschaffung eine Veröffentlichung bei den News-Servern prüft, reiht sich diese Prüfung neben dieser Größenermittlung und dem Vorauslesen ein. Sie nimmt niemals die Verbindung, die für einen Lesevorgang reserviert ist, auf den ein Player gerade wartet.</p>
 <h3 id="jellyfin--emby--infuse">Jellyfin / Emby / Infuse</h3>
 <p>Jellyfin und Emby nehmen <code translate="no" v-pre>jellyfin_server_url</code> / <code translate="no" v-pre>jellyfin_token</code> bzw. <code translate="no" v-pre>emby_server_url</code> / <code translate="no" v-pre>emby_token</code> entgegen und bekommen dieselben Scan-Benachrichtigungen; siehe <a href="../jellyfin/">jellyfin.md</a>. Infuse kann direkt auf <code translate="no" v-pre>http://&lt;host&gt;:9999/dav/</code> zeigen und rclone komplett überspringen.</p>
+<hr>
 <h2 id="7-when-an-article-is-missing">7. Wenn ein Artikel fehlt</h2>
 <p>Das ist der Fehlerfall, den Usenet hat und Debrid nicht. Artikel fallen aus der Aufbewahrungszeit eines Anbieters heraus oder werden entfernt, und ein Release kann im Index völlig in Ordnung aussehen, während ein paar seiner Artikel fehlen.</p>
 <p>zurgs Antwort, in der Reihenfolge ihrer Priorität:</p>

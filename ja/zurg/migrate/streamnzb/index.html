@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062291682">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769096426">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062291682" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769096426" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062291682" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062291682" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769096426" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769096426" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -434,15 +434,15 @@
 <h2 id="the-model-change">モデルの変更</h2>
 <retype-table copy-text="| | streamnzb | zurg |
 |---|---|---|
-| コンテンツの取得 | 再生リクエストごとに Newznab インデクサーを検索 | [Stremio アドオン](../guides/stremio.md)は再生リクエストごとに Newznab インデクサーを検索します。ライブラリは `.nzb` ファイルと SABnzbd エンドポイントからも埋まり、[取得](../guides/acquisition.md)の仕組みも使えます |
-| ランキングと選択 | jhin traits とフィルタープロファイル、AvailNZB チェック | まず解像度で並べ、そのあと各解像度の中でサイズを幅広く分けます。traits もフィルタープロファイルもありません |
-| 保持 | 何も残しません。再生のたびに新しく検索します | 永続的なライブラリです。アドオン経由で再生したリリースはライブラリに残ります |
-| クライアント | Stremio。アドオンがメタデータプロバイダーも兼ねます | zurg のアドオン経由の Stremio（ストリームのみ応答）。マウント経由ならどのメディアサーバーでも使えます。Infuse には WebDAV を直接使えます |
-| ファイルシステム | なし | rclone FUSE マウント + WebDAV + シンプルな HTTP インデックス |
-| アーカイブ | RAR と 7z は **STORE のみ**。圧縮されたリリースは再生できません | 圧縮された RAR と 7z も透過的にストリーミングします |
-| 難読化された投稿 | 拒否 | yEnc ヘッダーと PAR2 から名前を復元します。ペイロードはリリース名で表示されます |
-| 破損した投稿 | AvailNZB でスキップ | PAR2 で欠けた記事を再構築します。先頭が消えているリリースはアドオンがスキップして、次のリリースを試します |
-| SABnzbd API | なし。代わりにポート 119 で NNTP プロキシがあります | あります（オプトイン）。取得のたびにニュースサーバーで確認します。PAR2 で再構築できない死んだ投稿は **Failed** と報告されます |">
+| Content acquisition | 再生リクエストごとに Newznab インデクサーを検索 | [Stremio アドオン](../guides/stremio.md) は再生リクエストごとに Newznab インデクサーを検索します。ライブラリには `.nzb` ファイルと SABnzbd エンドポイントからも入ります。また [取得機能](../guides/acquisition.md) も使えます |
+| Ranking and selection | jhin の traits とフィルタープロファイル、AvailNZB チェック | まず解像度、次に各解像度内でのサイズの幅で並べます。traits やフィルタープロファイルはありません |
+| Retention | 何も保持しません。再生のたびに新たに検索します | 永続ライブラリです。アドオン経由で再生したリリースはライブラリに残ります |
+| Client | Stremio。アドオンがメタデータプロバイダーも兼ねます | zurg のアドオン経由の Stremio（ストリームのみを返します）。マウント経由で任意のメディアサーバー。Infuse 用には WebDAV を直接使えます |
+| Filesystem | なし | rclone FUSE マウント、WebDAV、そしてプレーンな HTTP インデックス |
+| Archives | RAR と 7z は **STORE のみ**。圧縮されたリリースは再生できません | 圧縮された RAR と 7z を透過的にストリーミング |
+| Obfuscated posts | 拒否 | yEnc ヘッダーと PAR2 から名前を復元。ペイロードはリリース名で提示 |
+| Damaged posts | AvailNZB 経由でスキップ | PAR2 修復で欠落した記事を再構築。アドオンは先頭が失われたリリースをスキップし、次を試します |
+| SABnzbd API | いいえ。代わりに 119 番ポートで NNTP プロキシがあります | はい、オプトイン。各 grab はニュースサーバーで確認されます。死んだ投稿は可能なら PAR2 から再構築し、不可能な場合は **Failed** と報告します |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -454,68 +454,68 @@
 </thead>
 <tbody>
 <tr>
-<td>コンテンツの取得</td>
+<td>Content acquisition</td>
 <td>再生リクエストごとに Newznab インデクサーを検索</td>
-<td><a href="../../guides/stremio/">Stremio アドオン</a>は再生リクエストごとに Newznab インデクサーを検索します。ライブラリは <code translate="no" v-pre>.nzb</code> ファイルと SABnzbd エンドポイントからも埋まり、<a href="../../guides/acquisition/">取得</a>の仕組みも使えます</td>
+<td><a href="../../guides/stremio/">Stremio アドオン</a> は再生リクエストごとに Newznab インデクサーを検索します。ライブラリには <code translate="no" v-pre>.nzb</code> ファイルと SABnzbd エンドポイントからも入ります。また <a href="../../guides/acquisition/">取得機能</a> も使えます</td>
 </tr>
 <tr>
-<td>ランキングと選択</td>
-<td>jhin traits とフィルタープロファイル、AvailNZB チェック</td>
-<td>まず解像度で並べ、そのあと各解像度の中でサイズを幅広く分けます。traits もフィルタープロファイルもありません</td>
+<td>Ranking and selection</td>
+<td>jhin の traits とフィルタープロファイル、AvailNZB チェック</td>
+<td>まず解像度、次に各解像度内でのサイズの幅で並べます。traits やフィルタープロファイルはありません</td>
 </tr>
 <tr>
-<td>保持</td>
-<td>何も残しません。再生のたびに新しく検索します</td>
-<td>永続的なライブラリです。アドオン経由で再生したリリースはライブラリに残ります</td>
+<td>Retention</td>
+<td>何も保持しません。再生のたびに新たに検索します</td>
+<td>永続ライブラリです。アドオン経由で再生したリリースはライブラリに残ります</td>
 </tr>
 <tr>
-<td>クライアント</td>
+<td>Client</td>
 <td>Stremio。アドオンがメタデータプロバイダーも兼ねます</td>
-<td>zurg のアドオン経由の Stremio（ストリームのみ応答）。マウント経由ならどのメディアサーバーでも使えます。Infuse には WebDAV を直接使えます</td>
+<td>zurg のアドオン経由の Stremio（ストリームのみを返します）。マウント経由で任意のメディアサーバー。Infuse 用には WebDAV を直接使えます</td>
 </tr>
 <tr>
-<td>ファイルシステム</td>
+<td>Filesystem</td>
 <td>なし</td>
-<td>rclone FUSE マウント + WebDAV + シンプルな HTTP インデックス</td>
+<td>rclone FUSE マウント、WebDAV、そしてプレーンな HTTP インデックス</td>
 </tr>
 <tr>
-<td>アーカイブ</td>
+<td>Archives</td>
 <td>RAR と 7z は <strong>STORE のみ</strong>。圧縮されたリリースは再生できません</td>
-<td>圧縮された RAR と 7z も透過的にストリーミングします</td>
+<td>圧縮された RAR と 7z を透過的にストリーミング</td>
 </tr>
 <tr>
-<td>難読化された投稿</td>
+<td>Obfuscated posts</td>
 <td>拒否</td>
-<td>yEnc ヘッダーと PAR2 から名前を復元します。ペイロードはリリース名で表示されます</td>
+<td>yEnc ヘッダーと PAR2 から名前を復元。ペイロードはリリース名で提示</td>
 </tr>
 <tr>
-<td>破損した投稿</td>
-<td>AvailNZB でスキップ</td>
-<td>PAR2 で欠けた記事を再構築します。先頭が消えているリリースはアドオンがスキップして、次のリリースを試します</td>
+<td>Damaged posts</td>
+<td>AvailNZB 経由でスキップ</td>
+<td>PAR2 修復で欠落した記事を再構築。アドオンは先頭が失われたリリースをスキップし、次を試します</td>
 </tr>
 <tr>
 <td>SABnzbd API</td>
-<td>なし。代わりにポート 119 で NNTP プロキシがあります</td>
-<td>あります（オプトイン）。取得のたびにニュースサーバーで確認します。PAR2 で再構築できない死んだ投稿は <strong>Failed</strong> と報告されます</td>
+<td>いいえ。代わりに 119 番ポートで NNTP プロキシがあります</td>
+<td>はい、オプトイン。各 grab はニュースサーバーで確認されます。死んだ投稿は可能なら PAR2 から再構築し、不可能な場合は <strong>Failed</strong> と報告します</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>普段の使い方なら、Stremio はそのままで大丈夫です。zurg のアドオンを追加して、いつもどおりタイトルを選ぶだけです。zurg がインデクサーを検索し、選んだものを再生します。セットアップは <a href="../../guides/stremio/">Stremio のページ</a>にまとめてあります。リリースを最初に再生するときは、zurg が NZB を取得してリリースを一覧にするため少し待ちます。普通は数秒ほどです。そのリリースの2回目以降の再生は、すぐに始まります。</p>
-<p>メディアサーバー用のライブラリには、中身を入れる仕組みが必要です。</p>
+<p>日常的には Stremio はそのままで大丈夫です。zurg のアドオンを追加して、以前と同じようにタイトルを選んでください。zurg がインデクサーを検索し、選んだものを再生します。<a href="../../guides/stremio/">Stremio ページ</a> にセットアップが書いてあります。リリースの最初の再生では、zurg が NZB を取得してリリースを一覧化する間待たされます。通常は数秒程度です。そのリリースの以降の再生はすぐ始まります。</p>
+<p>メディアサーバー用のライブラリには、それを埋める仕組みが必要です。</p>
 <ul>
-<li><strong>SABnzbd エンドポイント。</strong> <code translate="no" v-pre>sabnzbd.enabled: true</code> を設定すると、zurg がダウンロードクライアントとして Sonarr と Radarr に応答するようになります。インポートは <code translate="no" v-pre>__magic__</code> 内のリネームです。取得したものは <code translate="no" v-pre>__magic__/__all__</code> に入ります。インポートでは、そこから隣に作ったルートフォルダへファイルを移動します。コピーは行われません。ほとんどのライブラリ構成ではこれを使うのがおすすめです。詳しくは <a href="../../guides/sonarr-radarr/">Sonarr と Radarr</a> を参照してください。zurg は完了を報告する前に、取得のたびにニュースサーバーで確認します。すべてのファイルについて先頭と末尾を問い合わせます。さらに各ファイルの先頭記事もダウンロードします。ファイル数が少ないリリースでも、最大64記事に加えてもう少し確認します。ニュースサーバーによっては、内容が削除された後も記事があると答えることがあり、実際にダウンロードしてみないとわからない場合があります。zurg は、記事が欠けていても PAR2 ファイルから再構築できる場合は再構築します。再構築できないものは <strong>Failed</strong> と報告されます。すると *arr がそれをブロックリストに入れ、別のものを取得します。</li>
-<li><strong>取得機能。</strong> zurg は自分でリクエストを取得することもできます。リクエストは Plex のウォッチリストや Seerr、*arr から来ます。zurg は Newznab インデクサーを検索し、取得したものを同じ方法で確認します。詳しくは <a href="../../guides/acquisition/">取得</a>を参照してください。</li>
-<li><strong>手動でのドロップ。</strong> インデクサーのサイトから <code translate="no" v-pre>.nzb</code> をダウンロードして、<code translate="no" v-pre>nzbs/</code> にコピーします。ファイル名は固定で、ディレクトリは15秒ほどごとに再スキャンされます。ファイルは移動も消費もされません。いつでも動く確実な基本の方法です。</li>
-<li><strong>Sonarr と Radarr の &quot;Usenet Blackhole&quot;。</strong> *arr は、<em>Nzb Folder</em> を zurg の <code translate="no" v-pre>nzbs/</code> に指定した Blackhole ダウンロードクライアントを使うように設定できます。これで、エンドポイントなしでも検索と取得の自動化を取り戻せます。ただし代償があります。*arr は、ウォッチフォルダーに完了したダウンロードが現れるのを待ってからインポートします。zurg はリリースをマウントに表示するだけで、そのようなファイルは作りません。そのため *arr のキューでは、そのアイテムは完了しないままに見えます。得られるのは自動化された NZB 配信であり、*arr のインポートとリネームの流れではありません。この方法の *arr 側は、ガイド用に再確認していません。zurg 側は <code translate="no" v-pre>internal/nzb/provider.go:30</code> のコードで確認しています。</li>
-<li><strong>インデクサー独自の RSS やカートからディレクトリへのダウンロード。</strong> これは完全にインデクサー次第で、取得をスクリプトで組む必要があります。未検証で、一部のインデクサーが提供している、という点だけ触れておきます。</li>
+<li><strong>SABnzbd エンドポイント。</strong> <code translate="no" v-pre>sabnzbd.enabled: true</code> を設定すると、zurg は Sonarr と Radarr にダウンロードクライアントとして応答します。インポートは <code translate="no" v-pre>__magic__</code> 内でのリネームです。grab は <code translate="no" v-pre>__magic__/__all__</code> に入ります。インポートでは、そこからファイルを隣に作ったルートフォルダーへ移動します。コピーはされません。ほとんどのライブラリ構成ではこれを使うべきです。<a href="../../guides/sonarr-radarr/">Sonarr &amp; Radarr</a> を参照してください。zurg は完了と報告する前に、各 grab をニュースサーバーで確認します。すべてのファイルについて先頭と末尾を確認します。さらに各ファイルの最初の記事もダウンロードします。ファイル数が少ないリリースでは最大 64 記事に加え少しの記事になります。一部のニュースサーバーは、コンテンツが削除された後も記事が存在すると応答し、ダウンロードして初めて分かります。zurg は記事が欠けたリリースを、可能であれば PAR2 ファイルから再構築します。再構築できないものは <strong>Failed</strong> と報告されます。その後 *arr がそれをブロックリストに入れ、別のものを grab します。</li>
+<li><strong>取得機能。</strong> zurg はリクエストを自動で取得できます。リクエストは Plex のウォッチリスト、Seerr、*arr から届きます。Newznab インデクサーを検索し、各 grab を同じ方法で確認します。<a href="../../guides/acquisition/">取得機能</a> を参照してください。</li>
+<li><strong>手動ドロップ。</strong> インデクサーのサイトから <code translate="no" v-pre>.nzb</code> をダウンロードし、<code translate="no" v-pre>nzbs/</code> にコピーします。名前は固定で、ディレクトリは 15 秒ほどごとに再スキャンされ、ファイルが移動または消費されることはありません。常に動作し、最も正直な基準です。</li>
+<li><strong>Sonarr と Radarr の「Usenet Blackhole」。</strong> *arr は、<em>Nzb Folder</em> が zurg の <code translate="no" v-pre>nzbs/</code> を指す Blackhole ダウンロードクライアントとして設定できます。エンドポイントなしで検索と grab の自動化を取り戻せますが、代償があります。*arr はウォッチフォルダーに完了したダウンロードが現れるのを待ってインポートします。zurg はそれを生成しません。代わりにリリースがマウントに現れるからです。そのため *arr のキューでは、アイテムが終わらないまま表示されます。得られるのは、*arr のインポートとリネームの流れではなく、自動化された NZB の配送です。この部分の *arr 側はガイド用に再検証されていません。zurg 側はコードで <code translate="no" v-pre>internal/nzb/provider.go:30</code> にて検証済みです。</li>
+<li><strong>インデクサー独自の RSS やカート経由のディレクトリへのダウンロード。</strong> これはインデクサーと、取得をスクリプト化するあなた次第です。未検証で、一部のインデクサーが提供しているため言及するだけです。</li>
 </ul>
-<p><strong>ドロップする前にファイル名を付けてください。</strong> マウント内のリリースフォルダーの名前は NZB の <em>ファイル名</em> から付けられます。<code translate="no" v-pre>&lt;meta type=&quot;name&quot;&gt;</code> ヘッダーは、ファイル名がハッシュのように見える場合にのみ使われます。これは 2026-08-19 に5つのサーバーすべてで確認しました。<code translate="no" v-pre>indexer_download_48213.nzb</code> のようなファイルでは、Plex が照合する材料がありません。そのため、先にリリース名へリネームしてください。こうすればフォルダー名は完全に自分の管理下に置けます。同じ名前の別々のリリースには、<code translate="no" v-pre> {shorthash}</code> のサフィックスが付きます。</p>
+<p><strong>ドロップ前にファイル名を付けてください。</strong> マウント内のリリースフォルダーは NZB の <em>ファイル名</em> にちなんで命名されます。<code translate="no" v-pre>&lt;meta type=&quot;name&quot;&gt;</code> ヘッダーが使われるのは、ファイル名がハッシュに見える場合だけです。これは 2026-08-19 に 5 台すべてのサーバーで計測されたものです。<code translate="no" v-pre>indexer_download_48213.nzb</code> という名前のファイルは Plex が照合するものがないので、まずリリース名に変更してください。これによりフォルダー名は完全に自分の管理下に置けます。同じ名前の別々のリリースには <code translate="no" v-pre> {shorthash}</code> のサフィックスが付きます。</p>
+<hr>
 <h2 id="configuration-that-carries-over">引き継がれる設定</h2>
-<p>移行できるものは2つあります。</p>
-<p>1つ目は Usenet プロバイダーです。streamnzb ではプロバイダーを <strong>Settings → Providers</strong> で設定します。ホスト、ポート、ユーザー名、パスワード、接続数を指定します。環境変数でも設定できます。同じアカウントは zurg の <code translate="no" v-pre>nntp</code> ブロックになります。</p>
-<p>変更前（streamnzb）。ドキュメントに記載のキー名を使った環境変数の形式です。</p>
+<p>最初は Usenet プロバイダーです。streamnzb では <strong>Settings → Providers</strong> で、ホスト、ポート、ユーザー名、パスワード、接続数を設定します。環境変数でも設定できます。同じアカウントは zurg では <code translate="no" v-pre>nntp</code> ブロックになります。</p>
+<p>変換前（streamnzb）です。ドキュメントに載っているキー名を使った環境変数の形式です。</p>
 <div id="configuration-that-carries-over-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">PROVIDER_1_HOST=news.example.com
 PROVIDER_1_PORT=563
@@ -525,7 +525,7 @@ PROVIDER_1_PASSWORD=PASSWORD
 PROVIDER_1_CONNECTIONS=30
 PROVIDER_1_PRIORITY=1</code></pre>
 </doc-codeblock></div>
-<p>変更後（zurg の <code translate="no" v-pre>config.yml</code>）。</p>
+<p>変換後（zurg の <code translate="no" v-pre>config.yml</code>）です。</p>
 <div id="configuration-that-carries-over-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">providers:
   - type: nzb
@@ -538,8 +538,8 @@ PROVIDER_1_PRIORITY=1</code></pre>
       connections: 30      # your plan's real allowance and the tuning knob
       cache_size_mb: 512</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>PROVIDER_2_*</code> のような2つ目の streamnzb プロバイダーは <code translate="no" v-pre>nntp.servers</code> に入れます。zurg は記事ごとにアカウントを順番に試します。<code translate="no" v-pre>priority</code> はそのまま対応します。zurg には streamnzb にない概念が2つあります。<code translate="no" v-pre>backup: true</code> を設定すると、従量課金のブロックアカウントになり、すべてのプライマリが <em>no such article</em> と返した場合にのみ使われます。<code translate="no" v-pre>backbone</code> を設定すると、同じ spool にある2つのアカウントに同じ問い合わせを二重に送ることを防ぎます。<code translate="no" v-pre>nzb</code> プロバイダーのエントリーは1つしか作れません。追加のニュースアカウントは、その隣ではなく、このエントリーの中に入れます。</p>
-<p>2つ目はインデクサーです。<code translate="no" v-pre>stremio.indexers</code> の下に、同じ URL と API キーを入れます。Acquisition は独自のリストがない場合、同じリストを使います。</p>
+<p>2つ目の streamnzb プロバイダー（<code translate="no" v-pre>PROVIDER_2_*</code> など）は <code translate="no" v-pre>nntp.servers</code> に入れます。zurg は記事ごとにアカウントを順番に試していきます。<code translate="no" v-pre>priority</code> はそのまま対応します。zurg には streamnzb にない考え方が2つあります。<code translate="no" v-pre>backup: true</code> を設定すると、従量課金のブロックアカウントになります。このアカウントは、すべての主要なサーバーが <em>no such article</em> と返した場合にだけ使われます。<code translate="no" v-pre>backbone</code> を設定すると、同じスプール上の2つのアカウントに同じ問い合わせを二度送るのを防げます。<code translate="no" v-pre>nzb</code> プロバイダーのエントリーは1つだけ使えます。追加のニュースアカウントは、その隣ではなく、このエントリーの中に入れてください。</p>
+<p>2つ目はインデクサーです。<code translate="no" v-pre>stremio.indexers</code> の下に、同じ URL と API キーを入れます。ダウンロード処理は、独自のリストがない場合、同じリストを使います。</p>
 <div id="configuration-that-carries-over-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">stremio:
   enabled: true
@@ -548,7 +548,7 @@ PROVIDER_1_PRIORITY=1</code></pre>
       url: https://indexer.example
       api_key: YOUR_INDEXER_API_KEY</code></pre>
 </doc-codeblock></div>
-<p>streamnzb の <code translate="no" v-pre>data/config.json</code> のそれ以外の内容は移行できません。<code translate="no" v-pre>streams</code> と <code translate="no" v-pre>filter_profiles</code> のブロックは、streamnzb のアドオンが提供する内容を決めていました。zurg のアドオンは、タイトルごとに1つのリストと独自のランキングを持っています。近い設定は2つだけです。<code translate="no" v-pre>max_size_gb</code> は、指定したサイズを超えるリリースを除外します。<code translate="no" v-pre>max_results</code> は、解像度ごとに残すリリースの数を指定します。その他は <a href="../../guides/stremio/">Stremio ページ</a> を参照してください。</p>
+<p>streamnzb の <code translate="no" v-pre>data/config.json</code> にあるそれ以外の項目は、どれも移行されません。<code translate="no" v-pre>streams</code> と <code translate="no" v-pre>filter_profiles</code> のブロックは、streamnzb のアドオンが何を提供するかを決めていました。zurg のアドオンは、タイトルごとに1つのリストと独自のランキングを持っています。近い設定項目は2つだけです。<code translate="no" v-pre>max_size_gb</code> は指定したサイズより大きいリリースを除外します。<code translate="no" v-pre>max_results</code> は解像度ごとに残すリリースの数を決めます。残りの項目は <a href="../../guides/stremio/">Stremio ページ</a> を見てください。</p>
 <hr>
 <h2 id="watch-history">視聴履歴</h2>
 <p>streamnzb は、ストリームごとの再生履歴をデータベースに保存します。デフォルトでは <code translate="no" v-pre>data/streamnzb.db</code> の SQLite ですが、Postgres も選べます。Continue Watching と Because You Watched の行は、このデータから作られています。ドキュメントでは中身を「library, search and play history, bad releases, and metrics」と説明しています。</p>
@@ -569,12 +569,14 @@ sqlite3 data/streamnzb.db &quot;select * from &lt;table&gt; limit 20;&quot;</cod
 <li><strong>複数アカウントへの対応力。</strong> 優先度の設定、従量課金の <code translate="no" v-pre>backup</code> アカウント、<code translate="no" v-pre>backbone</code> による重複排除があり、すべてのアカウントで見つからなかった場合の修復経路もあります。</li>
 </ul>
 <h2 id="what-you-lose">失われるもの</h2>
+<p>これらを軽く見ないでください。これこそが製品そのものでした。</p>
 <ul>
-<li><strong>jhin とフィルタープロファイル。</strong> zurg のアドオンもインデクサーを検索します。ランク付けは解像度とサイズだけで行います。jhin の特性、フィルタープロファイル、スコアはありません。</li>
-<li><strong>AvailNZB チェック。</strong> zurg は、リリースが生きているかどうかを他に誰にも問い合わせません。アドオンは、選んだリリースの先頭を読んで確かめます。その先頭が欠けていれば、リストの次のリリースに移ります。Sonarr や Radarr からの取得は、ニュースサーバーに照合してから完了扱いになります。ファイルの奥で壊れている箇所は、読み取りがそこに届いたときに見つかります。投稿に十分なリカバリーデータがあれば、PAR2 修復で再構築されます。2026-08-19 には、ボリュームが丸ごと欠けた RAR セットがエラーではなく空のフォルダーとして表示されていました。</li>
-<li><strong>streamnzb のカタログと行。</strong> 組み込みのカタログとメタデータ、そして Continue Watching と Because You Watched の行は、streamnzb 自身の履歴から作られていました。zurg のアドオンはストリームにだけ応答します。メディアサーバーには、ライブラリ用にそれらの行の独自版があります。</li>
-<li><strong>ポート 119 の NNTP プロキシ。</strong> SABnzbd や NZBGet をニュースサーバーとして streamnzb に向けていた場合、再び本物のプロバイダーの認証情報が必要になります。</li>
+<li><strong>jhin と filter profiles。</strong> zurg のアドオンは、インデクサーも検索します。ただし順位付けは解像度とサイズだけです。jhin のトレイトも filter profiles もスコアもありません。</li>
+<li><strong>AvailNZB チェック。</strong> zurg は、リリースがまだ生きているかどうかを他の誰にも確認しません。アドオンは、選んだリリースの先頭部分を読むことでそれを確かめます。そこが読めなくなると、リストの次のリリースに移ります。Sonarr や Radarr からの grab は、ニュースサーバーで確認されてから完了扱いになります。ファイルの奥で壊れている部分は、読み取りがそこに届いたときに見つかります。投稿に十分なリカバリーデータがあれば、PAR2 修復がそこを再構築します。2026-08-19 には、ボリュームが丸ごと欠けていた RAR セットが、エラーではなく空のフォルダーとして表示されました。</li>
+<li><strong>streamnzb のカタログと行。</strong> 組み込みのカタログとメタデータ、そして Continue Watching と Because You Watched の行は、streamnzb 自身の履歴から来ていました。zurg のアドオンはストリームだけに応答します。ライブラリ用のそれらの行は、メディアサーバーが独自に持っています。</li>
+<li><strong>ポート 119 の NNTP プロキシ。</strong> SABnzbd や NZBGet がニュースサーバーとして streamnzb を指していた場合、再び実際のプロバイダーの認証情報が必要になります。</li>
 </ul>
+<hr>
 <h2 id="standing-up-zurg">zurg のセットアップ</h2>
 <p>Usenet専用の動作する <code translate="no" v-pre>config.yml</code>です。</p>
 <div id="standing-up-zurg-code-1" class="codeblock-wrapper"><doc-codeblock>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062237683">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769032857">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062237683" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769032857" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062237683" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062237683" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769032857" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769032857" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -579,12 +579,13 @@ und die Release-Ordner direkt darin sind das eigene Layout der Bibliothek. Ein S
 auf einen davon wird deshalb abgelehnt, egal wie dieser Wert gesetzt ist. Innerhalb eines Release-Ordners ist es wieder normal.
 <code translate="no" v-pre>mount_read_only</code> hat im Kernel immer Vorrang vor allem anderen und ist außerdem der einzige Weg, ein Mount-<code translate="no" v-pre>DELETE</code> zu stoppen. Warum das wichtiger ist als das Umbenennen, steht in <a href="../../reference/config/">config.md</a>.</p>
 <h2 id="why-a-move-is-refused-when-a-rename-is-not">Warum ein Verschieben abgelehnt wird, ein Umbenennen aber nicht</h2>
+<p>Jede dieser Anfragen wird abgelehnt:</p>
 <retype-table copy-text="| Versuch | Status |
 |---|---|
 | Ein Release-Ordner in ein anderes Verzeichnis | `403` |
 | Eine Datei in ein anderes Release | `403` |
 | Eine Datei in einen Unterordner des eigenen Releases | `400` |
-| Ein Top-Level-Verzeichnis umbenannt oder verschoben | `405` |
+| Ein oberstes Verzeichnis umbenennen oder verschieben | `405` |
 | Alles aus `__magic__` heraus | `403` |
 | Ein Schreibzugriff auf `__magic__/__all__` oder auf einen Namen direkt darin | `403` |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -609,7 +610,7 @@ auf einen davon wird deshalb abgelehnt, egal wie dieser Wert gesetzt ist. Innerh
 <td><code translate="no" v-pre>400</code></td>
 </tr>
 <tr>
-<td>Ein Top-Level-Verzeichnis umbenannt oder verschoben</td>
+<td>Ein oberstes Verzeichnis umbenennen oder verschieben</td>
 <td><code translate="no" v-pre>405</code></td>
 </tr>
 <tr>
@@ -624,10 +625,10 @@ auf einen davon wird deshalb abgelehnt, egal wie dieser Wert gesetzt ist. Innerh
 </table>
 </div>
 </retype-table>
-<p>Die Regel dahinter ist jedes Mal dieselbe: <strong>ein Umbenennen hat einen Ort, an dem es gespeichert werden kann, ein Verschieben nicht.</strong></p>
-<p>Der Name eines Releases ist ein einzelner String am Release. Einen neuen zu schreiben ist also eine Feldzuweisung, die jede spätere Suche wieder liest. Ein Top-Level-Verzeichnis ist aber kein Ordner, sondern ein gespeicherter Filter, und seine Zugehörigkeit wird bei jedem Refresh aus der <code translate="no" v-pre>directories:</code>-Konfiguration neu berechnet. Ein Release &quot;in&quot; <code translate="no" v-pre>movies</code> zu verschieben würde nichts schreiben, weil nichts eine gespeicherte Antwort auf diese Frage liest. Der nächste Refresh würde die Zugehörigkeit aus den Filtern neu berechnen und es wieder rückgängig machen. Ablehnen ist hier die ehrliche Antwort. Dasselbe gilt für einen Unterordner innerhalb eines Releases, dessen Struktur aus der eigenen Dateiliste des Accounts stammt.</p>
-<p><code translate="no" v-pre>__magic__</code> gibt es, weil gespeicherte Struktur wirklich nützlich ist, und es löst das Speicherproblem, statt so zu tun, als gäbe es keins: Ein Verschieben darin schreibt eine Zeile in eine kleine Tabelle, die über den Content-Hash geschlüsselt ist. Deshalb übersteht sie auch eine Reparatur, die das Release unter einer neuen ID wieder hinzufügt. Diese Tabelle ist absichtlich auf genau diesen einen Namespace beschränkt.</p>
-<p>Es gibt noch einen zweiten Grund, die Liste der Ablehnungen nicht leichtfertig zu erweitern. <a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> dokumentiert, was ein abgelehnter <code translate="no" v-pre>MOVE</code> bei einem Client anrichtet, der damit nicht rechnet: Unter rclone 1.72.0 zeigt der VFS-Eintrag weiter auf das versuchte Ziel, und ein Aufrufer, der auf Kopieren-dann-Löschen zurückfällt, liest EOF und meldet Erfolg. Dadurch entsteht eine Datei mit null Bytes, von der er glaubt, sie geschrieben zu haben. Jede Ablehnung oben ist eine, die etwas überstehen muss.</p>
+<p>Die Regel dahinter ist jedes Mal dieselbe: <strong>Für ein Umbenennen gibt es einen Ort, an dem es gespeichert werden kann, für ein Verschieben nicht.</strong></p>
+<p>Der Name eines Releases ist ein einzelner String am Release. Ein neuer Name ist also nur eine Feldzuweisung, die jede spätere Abfrage wieder ausliest. Ein oberstes Verzeichnis ist aber kein Ordner, sondern ein gespeicherter Filter. Seine Zugehörigkeit wird bei jedem Refresh aus der Konfiguration <code translate="no" v-pre>directories:</code> neu berechnet. Ein Release &quot;in&quot; <code translate="no" v-pre>movies</code> zu verschieben würde nichts schreiben, denn niemand liest eine gespeicherte Antwort auf diese Frage. Beim nächsten Refresh würde die Zugehörigkeit aus den Filtern neu berechnet und das Verschieben rückgängig gemacht. Ablehnen ist hier die ehrliche Antwort. Dasselbe gilt für einen Unterordner innerhalb eines Releases, dessen Struktur aus der eigenen Dateiliste des Accounts stammt.</p>
+<p><code translate="no" v-pre>__magic__</code> gibt es, weil eine gespeicherte Struktur tatsächlich nützlich ist. Es löst das Speicherproblem, statt so zu tun, als gäbe es es nicht: Ein Verschieben innerhalb von <code translate="no" v-pre>__magic__</code> schreibt eine Zeile in eine kleine Tabelle, die über den Content-Hash referenziert wird. Deshalb übersteht sie auch, wenn eine Reparatur das Release unter einer neuen ID wieder hinzufügt. Diese Tabelle ist absichtlich auf diesen einen Namespace beschränkt.</p>
+<p>Es gibt noch einen zweiten Grund, die Ablehnungen nicht leichtfertig auszuweiten. <a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> beschreibt, was ein abgelehntes <code translate="no" v-pre>MOVE</code> bei einem Client anrichtet, der damit nicht rechnet. Unter rclone 1.72.0 bleibt der VFS-Eintrag auf das versuchte Ziel gerichtet. Ein Caller, der auf Copy-then-Delete zurückfällt, liest EOF und meldet Erfolg. Er erzeugt dann eine Datei mit null Bytes, von der er glaubt, sie geschrieben zu haben. Jede Ablehnung oben ist eine, die irgendetwas überstehen muss.</p>
 
                 
                 <!-- Required only on API pages -->

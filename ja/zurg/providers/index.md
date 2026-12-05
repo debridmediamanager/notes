@@ -54,11 +54,10 @@ Providers (comma-separated numbers or names): 2,4
 
 ### 既存のインストールならダッシュボードを使う {#on-an-existing-install-use-the-dashboard}
 
-`http://localhost:9999/config/` を開き、Essentials の下にある **Add provider** を使ってください。
+`http://localhost:9999/config/` を開いて、Essentials の下にある **Add provider** を使います。
+タイプを選びます。トークンを貼り付けます。Save を押します。Dashboard が、エントリを compose ファイルの隣にある同じ `config.yml` に書き戻します。
 
-種類を選びます。トークンを貼り付けます。Save を押します。Dashboard は、その項目を compose ファイルと同じ場所にある `config.yml` に書き戻します。
-
-プロバイダーの変更は、反映される前に再起動が必要です。Dashboard にもそう表示されますし、再起動はコマンド1つで済みます。
+プロバイダーの変更は、有効になる前に再起動が必要です。Dashboard にもそう表示されますし、再起動はコマンド1つで済みます。
 
 ```bash
 docker compose restart zurg

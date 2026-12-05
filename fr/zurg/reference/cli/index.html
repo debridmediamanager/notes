@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062259326">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769064231">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062259326" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769064231" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062259326" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769064231" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -769,16 +769,15 @@ zurg [command]</code></pre>
 <p>Une config déjà présente dans le répertoire est laissée intacte. Ce fichier contient les tokens dont dépend toute la bibliothèque. Passe <code translate="no" v-pre>--force-config</code> pour l&#x27;écraser.</p>
 <h2 id="measuring">Mesures</h2>
 <h3 id="zurg-benchmark-my-setup">zurg benchmark-my-setup</h3>
-<p>Lit de vrais octets comme le ferait un lecteur et affiche la dispersion plutôt qu&#x27;un seul chiffre.</p>
-<p>Il tourne en trois phases. D&#x27;abord chaque compte seul. C&#x27;est le chiffre à comparer à ce que promet le service. Ensuite tous les comptes en même temps. Des comptes qui font chacun 70 MiB/s seuls et 25 MiB/s ensemble partagent une seule liaison montante saturée. Enfin il lit via le montage rclone. L&#x27;écart avec la première phase correspond au coût de FUSE et du VFS.</p>
-<p>Les échantillons sont lus à des décalages aléatoires. Chaque couche en dessous met en cache, et relire un même décalage mesurerait le cache au lieu du lien.</p>
-<p>Il n&#x27;ajoute ni ne supprime rien. Par contre, il consomme ta bande passante. Chaque compte lit la taille d&#x27;échantillon multipliée par le nombre d&#x27;itérations, deux fois. La phase de montage s&#x27;ajoute par-dessus.</p>
-<retype-table copy-text="| Option | Ce que ça fait |
+<p>Il lit de vraies données comme le ferait un lecteur et affiche la répartition plutôt qu&#x27;un seul chiffre. Il fonctionne en trois phases. D&#x27;abord, chaque compte seul. C&#x27;est le chiffre à comparer à ce que le service promet. Ensuite, tous les comptes en même temps. Des comptes qui font chacun 70 MiB/s seuls et 25 MiB/s ensemble partagent une même liaison montante saturée. Enfin, il lit via le montage rclone. L&#x27;écart avec la première phase correspond à ce que coûtent FUSE et le VFS.</p>
+<p>Les échantillons sont pris à des décalages aléatoires. Chaque couche en dessous met en cache, et relire le même décalage mesurerait le cache au lieu de la liaison.</p>
+<p>Il n&#x27;ajoute et ne supprime rien. Par contre, il utilise votre bande passante. Chaque compte lit la taille d&#x27;échantillon multipliée par le nombre d&#x27;itérations, deux fois. La phase de montage s&#x27;ajoute par-dessus.</p>
+<retype-table copy-text="| Option | Ce qu'elle fait |
 |---|---|
 | `-n`, `--iterations` | Échantillons par compte et par phase. Valeur par défaut : 3. |
-| `--sample-mb` | MiB lus par échantillon. Valeur par défaut : 128. Utilise 1024 pour dépasser la montée en charge du chunk de lecture de rclone et obtenir un chiffre soutenu pour le montage. |
-| `--provider` | Ne teste que ces comptes, par nom. Répétable. |
-| `--skip-concurrent` | Saute la phase avec tous les comptes. |
+| `--sample-mb` | MiB lus par échantillon. Valeur par défaut : 128. Utilisez 1024 pour dépasser la montée en charge des blocs de lecture de rclone et obtenir un chiffre soutenu pour le montage. |
+| `--provider` | Ne teste que ces comptes, désignés par leur nom. Peut être répété. |
+| `--skip-concurrent` | Saute la phase de tous les comptes. |
 | `--skip-mount` | Saute la phase de montage. |
 | `--json` | Affiche le rapport au format JSON. |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -786,7 +785,7 @@ zurg [command]</code></pre>
 <thead>
 <tr>
 <th>Option</th>
-<th>Ce que ça fait</th>
+<th>Ce qu&#x27;elle fait</th>
 </tr>
 </thead>
 <tbody>
@@ -796,15 +795,15 @@ zurg [command]</code></pre>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--sample-mb</code></td>
-<td>MiB lus par échantillon. Valeur par défaut : 128. Utilise 1024 pour dépasser la montée en charge du chunk de lecture de rclone et obtenir un chiffre soutenu pour le montage.</td>
+<td>MiB lus par échantillon. Valeur par défaut : 128. Utilisez 1024 pour dépasser la montée en charge des blocs de lecture de rclone et obtenir un chiffre soutenu pour le montage.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--provider</code></td>
-<td>Ne teste que ces comptes, par nom. Répétable.</td>
+<td>Ne teste que ces comptes, désignés par leur nom. Peut être répété.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--skip-concurrent</code></td>
-<td>Saute la phase avec tous les comptes.</td>
+<td>Saute la phase de tous les comptes.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--skip-mount</code></td>
@@ -909,15 +908,13 @@ zurg [command]</code></pre>
 </div>
 </retype-table>
 <h3 id="zurg-nzb-share">zurg nzb-share</h3>
-<p>Crée un partage de tes NZB que tu peux publier. Le résultat est un dossier contenant un <code translate="no" v-pre>manifest.json</code> et un <code translate="no" v-pre>.nzb.gz</code> par release, nommé d&#x27;après le hash de son contenu.</p>
-<p>Chaque NZB est d&#x27;abord nettoyé. Les commentaires, les DOCTYPE et les métadonnées de filigrane sont supprimés. Les noms de fichiers d&#x27;origine le sont aussi. Les posters et les dates sont supprimés eux aussi, et chaque fichier reçoit le même groupe de discussion fixe, car certains indexeurs modifient ces trois éléments à chaque téléchargement. Les marques de compte qu&#x27;un indexeur cache dans un sujet, un titre ou un mot de passe sont retirées. Ce que tu publies désigne la release, jamais le compte qui l&#x27;a téléchargée. Les vrais mots de passe d&#x27;archive sont conservés, car les destinataires en ont besoin pour lire la release.</p>
-<p>Publie le dossier sur n&#x27;importe quel hébergement statique. Un dépôt git fonctionne. Un site Pages ou <code translate="no" v-pre>rclone serve</code> aussi.</p>
-<p>L&#x27;audit de ce qui a été retiré reste sur ta machine et s&#x27;affiche ici. Il contient justement les identifiants que le nettoyage sert à supprimer.</p>
+<p>Crée une copie partagée de vos NZB que vous pouvez publier. Le résultat est un dossier contenant un <code translate="no" v-pre>manifest.json</code> et un fichier <code translate="no" v-pre>.nzb.gz</code> par release, nommé d&#x27;après son hash de contenu. Chaque NZB est d&#x27;abord nettoyé. Les commentaires, les DOCTYPE et les métadonnées de filigrane sont supprimés. Les noms de fichiers d&#x27;origine le sont aussi. Les posters et les dates disparaissent également, et chaque fichier reçoit le même newsgroup fixe, car certains indexeurs modifient ces trois éléments à chaque téléchargement. Les marqueurs de compte qu&#x27;un indexeur cache dans un sujet, un titre ou un mot de passe sont coupés. Ce que vous publiez nomme la release, jamais le compte qui l&#x27;a téléchargée. Les vrais mots de passe d&#x27;archive restent, car les destinataires en ont besoin pour lire la release.</p>
+<p>Publiez le dossier sur n&#x27;importe quel hébergement statique. Un dépôt git convient. Un site Pages convient aussi, tout comme <code translate="no" v-pre>rclone serve</code>. L&#x27;audit de ce qui a été retiré reste sur votre machine et s&#x27;affiche ici. Il contient justement les identifiants que le nettoyage sert à supprimer.</p>
 <retype-table copy-text="| Option | Ce qu'elle fait |
 |---|---|
-| `--from` | Le dossier de surveillance à partager. Parcouru récursivement. Par défaut `nzbs`. |
+| `--from` | Le dossier surveillé à partager. Parcouru récursivement. Par défaut `nzbs`. |
 | `--out` | Le dossier de sortie. Par défaut `nzb-share-&lt;timestamp&gt;`. |
-| `--title` | Un titre enregistré dans le manifeste. |
+| `--title` | Un titre enregistré dans le manifest. |
 | `--filter` | Ne partage que les chemins source qui correspondent à cette expression régulière. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -930,7 +927,7 @@ zurg [command]</code></pre>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>--from</code></td>
-<td>Le dossier de surveillance à partager. Parcouru récursivement. Par défaut <code translate="no" v-pre>nzbs</code>.</td>
+<td>Le dossier surveillé à partager. Parcouru récursivement. Par défaut <code translate="no" v-pre>nzbs</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--out</code></td>
@@ -938,7 +935,7 @@ zurg [command]</code></pre>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--title</code></td>
-<td>Un titre enregistré dans le manifeste.</td>
+<td>Un titre enregistré dans le manifest.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>--filter</code></td>

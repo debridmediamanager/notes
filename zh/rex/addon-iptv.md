@@ -262,8 +262,6 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 插件会每 30 分钟检查一次播放列表并重新发送节目指南。要让它持续运行，请按照家庭视频插件的设置方式进行：[第 4 步](addon-home-videos.md#step-4-keep-it-running)，只需把 `homevideos.py` 换成 `iptv.py`。
 
-（之前的译文被拒绝：标记不一致。请完全保持结构不变。）
-
 ## 工作原理 {#how-it-works}
 
 | 部分 | 作用 |

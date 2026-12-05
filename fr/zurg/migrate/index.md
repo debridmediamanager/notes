@@ -56,18 +56,18 @@ Les commandes shell des pages par serveur sont écrites pour Linux et macOS (sur
 
 ### Quitter une bibliothèque de liens symboliques {#coming-off-a-symlink-library}
 
-Vous ne déplacez pas une bibliothèque. Vous la reconstruisez. Et `__magic__` donne aux \*arrs exactement ce que la ferme de liens symboliques leur donnait, sans la ferme. Ils peuvent toujours déplacer et renommer dedans aussi librement qu'avant. Chaque déplacement devient une écriture de ligne au lieu d'une opération sur fichier.
+Vous ne déplacez pas une bibliothèque. Vous la reconstruisez. Et `__magic__` donne aux \*arrs exactement ce que la ferme de symlinks leur donnait, sans la ferme. Ils peuvent déplacer et renommer des fichiers à l'intérieur aussi librement qu'avant. Chaque déplacement est une écriture de ligne au lieu d'une opération sur fichier.
 
 !!!danger Ne laissez jamais un \*arr déplacer l'ancienne bibliothèque dans `__magic__`
-Changer le dossier racine d'une série ou d'un film fait proposer à Sonarr ou Radarr de **déplacer** les fichiers. Répondez non. Un déplacement à l'intérieur de `__magic__` est gratuit. Un déplacement depuis ailleurs traverse la frontière du montage, et c'est une copie. C'est aussi le cas d'un déplacement entre deux volumes du même montage. Dans Docker, donnez au \*arr un seul volume qui contient tout le montage de zurg. Une copie depuis un montage de streaming télécharge toute votre bibliothèque et consomme votre quota Usenet ou débrid. Votre ancienne bibliothèque est un arbre de liens symboliques, donc ce qui serait copié, c'est chaque cible vers laquelle ils pointent.
+Changer le dossier racine d'une série ou d'un film fait proposer à Sonarr ou Radarr de **déplacer** les fichiers. Répondez non. Un déplacement à l'intérieur de `__magic__` est gratuit. Un déplacement depuis n'importe où ailleurs traverse la frontière du montage, et c'est alors une copie. Un déplacement entre deux volumes du même montage est aussi une copie. Dans Docker, donnez au \*arr un seul volume qui contient tout le montage de zurg. Une copie depuis un montage de streaming tire toute votre bibliothèque à travers votre quota Usenet ou debrid. Votre ancienne bibliothèque est un arbre de symlinks, donc ce qui serait copié, c'est chaque cible vers laquelle ils pointent.
 !!!
 
-Déplacez plutôt chaque fichier vous-même. Chaque déplacement est un seul renommage à travers le montage de zurg. Rien n'est copié et rien ne change sur votre compte. Le script ci-dessous le fait à partir de votre ancienne bibliothèque de liens symboliques. Le chemin d'un lien sous l'ancien dossier racine est l'endroit où Sonarr ou Radarr attend l'épisode ou le film. Sa cible donne le nom du fichier. Chaque fichier arrive donc au même chemin sous le nouveau dossier racine que son lien avait sous l'ancien. L'ancienne bibliothèque n'est que lue. Elle continue de fonctionner jusqu'à ce que vous basculiez les \*arrs.
+Déplacez plutôt chaque fichier à sa place vous-même. Chaque déplacement est un seul renommage à travers le montage de zurg. Rien n'est copié et rien ne change sur votre compte. Le script ci-dessous le fait à partir de votre ancienne bibliothèque de symlinks. Le chemin d'un lien sous l'ancien dossier racine est l'endroit où Sonarr ou Radarr attend l'épisode ou le film. Sa cible désigne le fichier. Chaque fichier atterrit donc au même chemin sous le nouveau dossier racine que son lien avait sous l'ancien. L'ancienne bibliothèque n'est que lue. Elle continue de fonctionner jusqu'à ce que vous basculiez les \*arrs.
 
-1. **Installez zurg à côté de l'ancien serveur** comme indiqué sur sa page. Laissez-le d'abord lister toute la bibliothèque.
-2. **Activez `__magic__`** comme indiqué sur sa page. Gardez les scans Plex désactivés et les files des \*arrs en pause.
+1. **Construisez zurg à côté de l'ancien serveur** comme l'indique sa page. Laissez-le d'abord lister toute la bibliothèque.
+2. **Activez `__magic__`** comme l'indique sa page. Gardez les scans Plex désactivés et les files des \*arrs en pause.
 3. **Enregistrez la fonction `zurg_path` de la page de votre serveur** sous le nom `zurg_path.sh` à côté du script. Elle transforme la cible d'un ancien lien en fichier que zurg sert. Chaque serveur organise ses fichiers différemment.
-4. **Lancez le script** une fois par dossier racine. Définissez `OLD`, `NEW` et `LOG` pour chacun. Une configuration avec `sonarr4k` et `radarr4k` à côté de la paire habituelle nécessite quatre exécutions.
+4. **Lancez le script** une fois par dossier racine. Définissez `OLD`, `NEW` et `LOG` pour chacun. Une installation avec `sonarr4k` et `radarr4k` à côté de la paire habituelle nécessite quatre exécutions.
 
    ```bash
    #!/bin/bash
@@ -100,20 +100,21 @@ Déplacez plutôt chaque fichier vous-même. Chaque déplacement est un seul ren
 
    Il affiche une ligne pour chaque lien qu'il laisse de côté.
 
-   - `NOT IN ZURG` désigne un lien vers un fichier que zurg n'a pas. Son NZB n'a pas pu être récupéré, ou son compte ne figure pas dans la configuration de zurg.
-   - `FAILED` désigne un déplacement que zurg a refusé. Un second lien vers un fichier que le script a déjà déplacé affiche ceci, après une ligne de `mv` indiquant `No such file or directory`. Un fichier ne peut être qu'à un seul chemin dans `__magic__`. Il reste là où le premier lien l'a placé.
-   - `ALREADY THERE` désigne un chemin que le nouveau dossier racine contient déjà. Relancer le script saute tout ce qu'il a placé auparavant.
+   - `NOT IN ZURG` est un lien vers un fichier que zurg n'a pas. Son NZB n'a pas pu être récupéré, ou son compte n'est pas dans la configuration de zurg.
+   - `FAILED` est un déplacement que zurg a refusé. Un second lien vers un fichier que le script a déjà déplacé affiche ceci après une ligne de `mv` qui dit `No such file or directory`. Un fichier ne peut se trouver qu'à un seul chemin dans `__magic__`. Il reste là où le premier lien l'a placé.
+   - `ALREADY THERE` est un chemin que le nouveau dossier racine contient déjà. Relancer le script saute tout ce qu'il a déjà placé.
+
 5. **Basculez chaque \*arr.** Sélectionnez toutes les séries ou tous les films et modifiez-les ensemble. Définissez le dossier racine sur le nouveau, sous `__magic__`. Quand il demande s'il faut déplacer les fichiers, répondez **No, I'll Move the Files Myself**. Le script les a déjà placés. Puis lancez **Update All** pour qu'il les trouve.
-6. **Pointez Plex vers les nouveaux dossiers racines**, et vers rien d'autre. La boîte suivante explique pourquoi.
+6. **Pointez Plex vers les nouveaux dossiers racines, et vers rien d'autre.** La boîte suivante explique pourquoi.
 
-Chaque déplacement a pris environ 15 millisecondes sur une bibliothèque de test, et rien n'a été copié. Surveillez `data/local` sur le tableau de bord `/magic/` de zurg pendant l'exécution du script. Il ne grossit que des sous-titres et autres petits fichiers que le script copie. Si ce nombre grossit de gigaoctets, quelque chose est en train d'être copié. Arrêtez-vous et regardez.
+Chaque déplacement a pris environ 15 millisecondes sur une bibliothèque de test, et rien n'a été copié. Surveillez `data/local` sur le tableau de bord `/magic/` de zurg pendant que le script tourne. Il ne grossit que des sous-titres et autres petits fichiers que le script copie. Un nombre qui grossit de plusieurs gigaoctets signifie que quelque chose est copié. Arrêtez et vérifiez.
 
-Les anciens liens continuent de fonctionner. Un fichier déplacé apparaît toujours à son ancien chemin `__all__`, en plus de son nouveau. Les builds antérieurs à la nightly du 2026.10.04 le cachaient à l'ancien chemin pendant jusqu'à 12 heures, alors que zurg le servait encore à cet endroit. Sur l'un de ces builds, redémarrez zurg une fois le script terminé. Tenez Plex à l'écart des anciens dossiers et de `__all__` jusque-là.
+Les anciens liens continuent de fonctionner. Un fichier déplacé reste aussi visible à son ancien chemin `__all__` qu'à son nouveau. Les versions antérieures à la nightly du 2026.10.04 le masquaient à l'ancien chemin pendant jusqu'à 12 heures, alors que zurg le servait toujours là. Sur l'une de ces versions, redémarrez zurg une fois le script terminé. Gardez Plex à l'écart des anciens dossiers et de `__all__` jusque-là.
 
-La partie zurg de ce guide a été mesurée le 2026-10-03. La modification de dossier racine côté \*arr est l'édition ordinaire de ce réglage et n'a pas été testée pour ce guide. Faites d'abord une seule série.
+La partie zurg de ceci a été mesurée le 2026-10-03. La partie \*arr correspond à sa modification ordinaire du dossier racine et n'a pas été testée pour ce guide. Commencez par une seule série.
 
-!!!warning Pointez chaque bibliothèque Plex vers un seul répertoire, pas vers deux
-Une bibliothèque qui analyse un répertoire de filtrage comme `movies`, `shows` ou `__all__` **et** analyse `__magic__` trouve chaque épisode deux fois. De plus, `__magic__` contient son propre `__all__`, donc pointer une bibliothèque vers la racine de l'espace de noms analyse toute la bibliothèque en plus de ce que vous avez organisé. Choisissez-en un. Si vous utilisez les \*arrs, pointez Plex vers les dossiers racines que vous avez créés, `__magic__/tv` et `__magic__/movies`. Si vous parcourez une bibliothèque que personne n'organise, choisissez les répertoires de filtrage et laissez `__magic__` de côté.
+!!!warning Pointez chaque bibliothèque Plex vers un seul dossier, pas deux
+Une bibliothèque qui scanne un dossier de filtre comme `movies`, `shows` ou `__all__` **et** scanne `__magic__` trouve chaque épisode deux fois. Et comme `__magic__` contient son propre `__all__`, pointer une bibliothèque vers la racine de l'espace de noms scanne toute la bibliothèque en plus de ce que vous avez organisé. Choisissez-en un. Si vous utilisez les \*arrs, pointez Plex vers les dossiers racines que vous avez créés, `__magic__/tv` et `__magic__/movies`. Si vous parcourez une bibliothèque que personne n'organise, choisissez les dossiers de filtre et laissez `__magic__` de côté.
 !!!
 
 ## La seule garde à ne surtout pas sauter {#the-one-guard-you-must-not-skip}

@@ -29,22 +29,24 @@ rex ليس من إنتاج Plex، وقد تتخذ Plex إجراءً ضد حسا�
 
 ### ما تطبيقات Plex التي تعمل معه؟ {#which-plex-apps-work}
 
-| التطبيق | ما تم اختباره |
+Quanto تم اختبار كل تطبيق من تطبيقات Plex مع rex
+
+| التطبيق | الاختبار |
 |---|---|
-| Plex Web (app.plex.tv) | الأكثر: التصفح والتشغيل والتحويل والترجمات والموسيقى وLive TV، والتشغيل خارج المنزل باستخدام حسابات مجانية على الطرفين |
-| Plex for Android (phone) | على Pixel 6: التشغيل والتحويل و[التنزيل من مزودك](direct-download.md). على محاكي: الموسيقى وLive TV |
+| Plex Web (app.plex.tv) | الأكثر: التصفح والتشغيل والتحويل والترجمات والموسيقى والبث المباشر (Live TV) والتشغيل من خارج المنزل بحسابات مجانية على الطرفين |
+| Plex for Android (phone) | على Pixel 6: التشغيل والتحويل و[التنزيل من مزودك](direct-download.md). على محاكي: الموسيقى والبث المباشر (Live TV) |
 | Plexamp | على محاكي Android: تصفح مكتبة موسيقى وتشغيلها، مع صور الفنانين وقوائم التشغيل |
 | Plex for iOS | على iPad: التشغيل والتحويل. يوجد خلل في التطبيق مع Dolby Vision (انظر أدناه) |
 | Plex for Apple TV | التشغيل، بما في ذلك القنوات المباشرة في المكتبة |
 | Plex Desktop | Plex for Mac: التشغيل والتحويل |
 | Plezy | على Pixel 6: التشغيل، والتنزيل من مزودك |
 | Plex HTPC | لم يُختبر بعد |
-| Plex for Android TV وNVIDIA Shield وGoogle TV | لم يُختبر بعد |
+| Plex for Android TV, NVIDIA Shield, Google TV | لم يُختبر بعد |
 | Plex for Roku | لم يُختبر بعد |
-| تطبيقات Smart TV (Samsung وLG وغيرها) | لم يُختبر بعد |
+| تطبيقات Smart TV (Samsung, LG وغيرها) | لم يُختبر بعد |
 | Infuse | لم يُختبر بعد |
 
-خارج المنزل، لم يُختبر سوى Plex Web.
+أما خارج المنزل، فلم يُختبر إلا Plex Web.
 
 ### هل يشغّل 4K وHDR وDolby Vision؟ {#does-it-play-4k-hdr-and-dolby-vision}
 

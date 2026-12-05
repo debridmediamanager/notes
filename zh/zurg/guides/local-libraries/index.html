@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062322594" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769142564" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -428,9 +428,10 @@
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p><code translate="no" v-pre>--provider</code> 是已配置账户的<strong>名称</strong>，包括自定义名称。省略它即可导出所有受支持的 debrid 副本。输入也可以是单个运行时缓存文件、旧版 <code translate="no" v-pre>dump/</code> 目录，或现有的便携式目录。对于本地库，请导出其源目录（<code translate="no" v-pre>torrents/&lt;account&gt;</code>），这样可以保留它对其他提供方的可选引用。</p>
-<p>导出过程不需要联网。它会在写入前验证所有输入以及目标文件名冲突，报告并跳过没有选定文件元数据的运行时条目，按哈希合并各个资源，并写入 <code translate="no" v-pre>&lt;hash&gt;.zurgtorrent</code>。内容完全相同的已有导出文件可以安全地重复导出。对于包含格式错误的旧版缓存条目的批量迁移，<code translate="no" v-pre>--skip-invalid</code> 会导出有效条目，并报告省略了多少个。如果不加该参数，遇到第一个无效条目就会中止，且不会写入任何内容。<code translate="no" v-pre>--replace</code> 允许替换相同哈希的便携式导出文件；它绝不会授权覆盖运行时缓存。</p>
-<p>只有导出的文件适合分享。<code translate="no" v-pre>data/*.zurgtorrent</code> 仍然是私有的运行时状态。<code translate="no" v-pre>.zurgbackup</code> 还包含账户凭据，它是实例备份，不是可分享的库。</p>
+<p>在导出实例的工作目录中执行。</p>
+<p><code translate="no" v-pre>--provider</code> 是已配置账户的<strong>名称</strong>，包括自定义名称。如果省略它，就会导出所有受支持的 debrid 副本。输入也可以是一个运行时缓存文件、旧版 <code translate="no" v-pre>dump/</code> 目录，或者现有的便携式目录。对于本地库，请导出其源目录（<code translate="no" v-pre>torrents/&lt;account&gt;</code>），这样它指向其他提供商的可选引用才会被保留。</p>
+<p>导出是离线进行的。它会在写入前验证所有输入和目标文件冲突，报告并跳过没有选定文件元数据的运行时条目，按哈希合并 release，并写入 <code translate="no" v-pre>&lt;hash&gt;.zurgtorrent</code>。已存在且完全相同的导出可以安全地重复执行。对于包含损坏旧版缓存条目的批量迁移，<code translate="no" v-pre>--skip-invalid</code> 会导出有效条目，并报告被省略的数量。如果不加这个参数，遇到第一个无效条目时就会中止，并且不会写入任何内容。<code translate="no" v-pre>--replace</code> 允许替换同一哈希的便携式导出；它绝不会授权覆盖运行时缓存。</p>
+<p>只有导出的文件适合分享。<code translate="no" v-pre>data/*.zurgtorrent</code> 仍然是私有的运行时状态。<code translate="no" v-pre>.zurgbackup</code> 还包含账户凭据，它是实例备份，而不是可以分享的库。</p>
 <h2 id="receive-a-library">接收库</h2>
 <p>将导出的文件放入 <code translate="no" v-pre>torrents/rd-local/</code>，然后配置接收端账户：</p>
 <div id="receive-a-library-code-1" class="codeblock-wrapper"><doc-codeblock>

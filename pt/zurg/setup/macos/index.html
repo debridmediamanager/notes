@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -447,16 +447,17 @@ chmod +x zurg</code></pre>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./zurg version</code></pre>
 </doc-codeblock></div>
 <h2 id="recommended-let-zurg-finish-the-setup">Recomendado: deixe o zurg concluir a configuração</h2>
+<p>Dentro do diretório extraído, execute:</p>
 <div id="recommended-let-zurg-finish-the-setup-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./zurg setup
 ./zurg doctor</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>setup</code> pergunta quais provedores você quer configurar. Escolha um ou vários entre Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link e Offcloud, na ordem de prioridade. Por exemplo, digite <code translate="no" v-pre>2,4</code> para TorBox seguido de Usenet. Ele pede apenas as credenciais dos provedores escolhidos, cria o <code translate="no" v-pre>config.yml</code> com modo <code translate="no" v-pre>0600</code>, baixa o rclone (e o ffprobe, a menos que você já tenha um no seu PATH), prepara o <code translate="no" v-pre>/Volumes/Zurg</code> e instala a inicialização automática.</p>
-<p>Ele escolhe um LaunchAgent quando o usuário atual tem um domínio GUI do launchd. Em um Mac sem interface gráfica, sem nenhum usuário logado, ele instala um LaunchDaemon do sistema que continua executando o zurg como o usuário atual. Esse caminho não exige login automático.</p>
-<p>A verificação de pré-requisitos diferencia um pacote macFUSE instalado de uma extensão que o macOS realmente consegue carregar. Em Macs com Apple silicon, a primeira instalação do macFUSE pode exigir uma alteração de segurança única no Recovery, a aprovação em <strong>System Settings &gt; Privacy &amp; Security</strong> e uma reinicialização. Nenhum instalador consegue contornar essas confirmações.</p>
-<p>O setup pode ser executado novamente com segurança. Ele atualiza o serviço do launchd gerado, mas não substitui um <code translate="no" v-pre>config.yml</code> que já exista.</p>
-<p>Antes de fazer streaming pelo mount, abra o <code translate="no" v-pre>config.yml</code> ou o Dashboard em <code translate="no" v-pre>http://localhost:9999/config/</code> e defina <code translate="no" v-pre>--vfs-cache-max-size</code> e <code translate="no" v-pre>--vfs-cache-min-free-space</code> em <code translate="no" v-pre>rclone_extra_args</code>. Mantenha o tamanho máximo abaixo da metade do espaço livre atual em disco e reserve pelo menos <code translate="no" v-pre>20G</code> com a configuração de espaço livre mínimo. Depois, execute <code translate="no" v-pre>./zurg service restart</code>.</p>
-<p>O restante desta página explica a configuração do config e a configuração do Plex. Os passos 3, 4, 5 e 7 são a alternativa manual e podem ser ignorados depois que o <code translate="no" v-pre>zurg setup</code> for concluído com sucesso.</p>
+<p>O <code translate="no" v-pre>setup</code> pergunta quais provedores você quer configurar. Escolha um ou vários entre Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link e Offcloud, na ordem de prioridade. Por exemplo, digite <code translate="no" v-pre>2,4</code> para TorBox seguido de Usenet. Ele pede só as credenciais dos provedores escolhidos, cria o <code translate="no" v-pre>config.yml</code> com modo <code translate="no" v-pre>0600</code>, baixa o rclone (e o ffprobe, a menos que já exista um no seu PATH), prepara <code translate="no" v-pre>/Volumes/Zurg</code> e instala o início automático.</p>
+<p>Ele escolhe um LaunchAgent quando o usuário atual tem um domínio GUI do launchd. Em um Mac headless, sem nenhum usuário GUI logado, ele instala um LaunchDaemon do sistema que, mesmo assim, roda o zurg como o usuário atual. Esse caminho não exige login automático.</p>
+<p>A verificação de pré-requisitos diferencia um pacote macFUSE instalado de uma extensão que o macOS realmente consegue carregar. Em Macs com Apple silicon, a primeira instalação do macFUSE ainda pode exigir uma mudança de segurança única no Recovery, a aprovação em <strong>System Settings &gt; Privacy &amp; Security</strong> e uma reinicialização. Nenhum instalador consegue contornar essas confirmações.</p>
+<p>Dá para rodar o setup de novo sem problemas. Ele atualiza o serviço launchd gerado, mas não substitui um <code translate="no" v-pre>config.yml</code> que já exista.</p>
+<p>Antes de fazer streaming pelo mount, abra o <code translate="no" v-pre>config.yml</code> ou o Dashboard em <code translate="no" v-pre>http://localhost:9999/config/</code> e defina <code translate="no" v-pre>--vfs-cache-max-size</code> e <code translate="no" v-pre>--vfs-cache-min-free-space</code> em <code translate="no" v-pre>rclone_extra_args</code>. Mantenha o máximo abaixo da metade do espaço livre atual em disco e reserve pelo menos <code translate="no" v-pre>20G</code> com a configuração de espaço livre mínimo. Depois, execute <code translate="no" v-pre>./zurg service restart</code>.</p>
+<p>O restante desta página explica a configuração e a configuração do Plex. Os passos 3, 4, 5 e 7 são a alternativa manual e podem ser pulados depois que o <code translate="no" v-pre>zurg setup</code> concluir com sucesso.</p>
 <h2 id="step-3-configure-zurg-manually">Passo 3: Configurar o zurg manualmente</h2>
 <p>Crie um arquivo de configuração com o seu token de API do Real-Debrid:</p>
 <div id="step-3-configure-zurg-manually-code-1" class="codeblock-wrapper"><doc-codeblock>

@@ -144,13 +144,13 @@ Hier stehen drei Windows-Besonderheiten:
 
 ### Starten und das Log lesen {#start-it-and-read-the-log}
 
-Starte zurg vorerst auf die einfache Art: ein PowerShell-Fenster im Ordner:
+Starte zurg einfach so, fürs Erste: ein PowerShell-Fenster im Ordner:
 
 ```powershell
 PS C:\Users\you\zurg> .\zurg.exe --config config.yml
 ```
 
-Als Erstes führt es den Netzwerktest von Real-Debrid durch. Dabei werden Testlinks an jede Download-Region entsperrt und die Latenz gemessen. Das dauert etwa zwanzig Sekunden. Danach kommen die wichtigen Zeilen:
+Als Erstes führt es Real-Debrids Netzwerktest durch. Dabei entsperrt es Testlinks auf jeder Download-Region und misst die Latenz. Das dauert etwa zwanzig Sekunden. Danach kommen die Zeilen, auf die es ankommt:
 
 ```
 INFO  network_test  Network test completed!
@@ -162,13 +162,11 @@ INFO  zurg          Starting server on http://[::]:9999
 INFO  rclone        rclone started with mount Z:, union local C:\Users\you\zurg\data\local
 ```
 
-Der Log zeigt den Schlüssel nie an. Er steht in `data\qbittorrent-apikey`. Danach beginnt der Bibliotheks-Durchlauf. Beim ersten Start werden alle Torrents im Konto gelesen, und bei einem großen Konto dauert das eine Weile. Der Durchlauf teilt sich das API-Kontingent des Anbieters mit allem anderen im Konto.
+Das Log zeigt den Schlüssel selbst nie an. Er steht in `data\qbittorrent-apikey`. Dann beginnt der Bibliotheksdurchlauf. Beim ersten Start werden alle Torrents auf dem Konto eingelesen, und bei einem großen Konto dauert das eine Weile. Der Durchlauf teilt sich das API-Kontingent des Anbieters mit allem anderen auf dem Konto. **Während er läuft, antwortet `__magic__` mit *Library is still loading***. Das ist erwartet und kein Fehler.
 
-**Während der Durchlauf läuft, antwortet `__magic__` mit *Library is still loading*.** Das ist normal und kein Fehler.
+Eine Warnung, die du eventuell siehst, ist bekannt und nicht fatal:
 
-Eine Warnung kannst du sehen. Sie ist bekannt und nicht schlimm:
-
-| Warnung | Was es ist |
+| Warnung | Was sie bedeutet |
 |---|---|
 | `Debug logging is enabled` | Die generierte Konfiguration ist standardmäßig ausführlich. Füge `log_level: INFO` hinzu, um sie ruhiger zu machen. |
 

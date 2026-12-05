@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062312032">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769126688">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Жизненный цикл торрента на Real-Debrid, AllDebrid и TorBox | DMM + zurg + rex</title>
     <meta name="title" content="Жизненный цикл торрента на Real-Debrid, AllDebrid и TorBox | DMM + zurg + rex">
-    <meta name="description" content="Проверено 2026-08-30 на живых аккаунтах. Всё, что помечено наблюдалось, получено из захвата трафика. Всё, что помечено выведено, из захвата не получено, и в тексте написано почему.">
+    <meta name="description" content="Измерено 2026-08-30 на живых аккаунтах. Всё, что отмечено наблюдаемо, получено из захвата трафика. Всё, что отмечено выведено, из захвата не получено, и там сказано почему.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/ru/zurg/internals/torrent-lifecycle/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ru/zurg/internals/torrent-lifecycle/">
     <meta property="og:title" content="Жизненный цикл торрента на Real-Debrid, AllDebrid и TorBox | DMM + zurg + rex">
-    <meta property="og:description" content="Проверено 2026-08-30 на живых аккаунтах. Всё, что помечено наблюдалось, получено из захвата трафика. Всё, что помечено выведено, из захвата не получено, и в тексте написано почему.">
+    <meta property="og:description" content="Измерено 2026-08-30 на живых аккаунтах. Всё, что отмечено наблюдаемо, получено из захвата трафика. Всё, что отмечено выведено, из захвата не получено, и там сказано почему.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="ru_RU">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ru/zurg/internals/torrent-lifecycle/">
     <meta name="twitter:title" content="Жизненный цикл торрента на Real-Debrid, AllDebrid и TorBox | DMM + zurg + rex">
-    <meta name="twitter:description" content="Проверено 2026-08-30 на живых аккаунтах. Всё, что помечено наблюдалось, получено из захвата трафика. Всё, что помечено выведено, из захвата не получено, и в тексте написано почему.">
+    <meta name="twitter:description" content="Измерено 2026-08-30 на живых аккаунтах. Всё, что отмечено наблюдаемо, получено из захвата трафика. Всё, что отмечено выведено, из захвата не получено, и там сказано почему.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/ru/zurg/internals/torrent-lifecycle.md">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062312032" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769126688" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062312032" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062312032" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769126688" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769126688" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -412,9 +412,10 @@
 
                 <!-- Page content  -->
 <h1 id="torrent-lifecycle-on-real-debrid-alldebrid-and-torbox">Жизненный цикл торрента на Real-Debrid, AllDebrid и TorBox</h1>
-<p>Проверено 2026-08-30 на живых аккаунтах. Всё, что помечено <strong>наблюдалось</strong>, получено из захвата трафика. Всё, что помечено <strong>выведено</strong>, из захвата не получено, и в тексте написано почему.</p>
-<p>zurg это нужно, потому что qBittorrent-прослойка должна сообщать Sonarr и Radarr, на каком этапе находится загрузка. Сейчас она не может. <code translate="no" v-pre>TorrentInfo.Status</code> хранит словарь статусов Real-Debrid, а пакеты AllDebrid и TorBox переводят статусы в него ещё до того, как код zurg увидит торрент. TorBox <code translate="no" v-pre>stalled (no seeds)</code> приходит как <code translate="no" v-pre>queued</code>. Сидеров, скорость и eta вообще никуда не передаются. Поэтому таблицу стадий пришлось строить по сырым ответам из сети, а не по пакетам провайдеров, которые эти статусы уже приводят к одному виду.</p>
-<p>Харнесс это <code translate="no" v-pre>scripts/torrent_lifecycle_probe.py</code>. Он обращается напрямую к REST API, так что захваченные статусы идут от провайдера без изменений. При выходе он удаляет всё, что добавил, в том числе при Ctrl-C.</p>
+<p>Измерено 2026-08-30 на живых аккаунтах. Всё, что отмечено <strong>наблюдаемо</strong>, получено из захвата трафика. Всё, что отмечено <strong>выведено</strong>, из захвата не получено, и там сказано почему.</p>
+<p>zurg нужен этот шаг, потому что qBittorrent-прослойка должна сообщать Sonarr и Radarr, на каком этапе находится загрузка. Сейчас она этого не может. <code translate="no" v-pre>TorrentInfo.Status</code> содержит словарь статусов Real-Debrid, а пакеты AllDebrid и TorBox переводят свои статусы в него ещё до того, как код zurg увидит торрент. TorBox <code translate="no" v-pre>stalled (no seeds)</code> приходит как <code translate="no" v-pre>queued</code>. Ни seeders, ни speed, ни eta вообще не передаются. Поэтому таблицу этапов пришлось строить по данным из сети, а не по пакетам провайдеров, которые всё это уже нормализуют и отбрасывают.</p>
+<p>Скрипт проверки — <code translate="no" v-pre>scripts/torrent_lifecycle_probe.py</code>. Он обращается напрямую к REST API провайдеров, поэтому захваты содержат статус в исходном виде, как он приходит по сети. Он удаляет всё, что добавил, при выходе, в том числе по Ctrl-C.</p>
+<hr>
 <h2 id="how-this-was-measured">Как это измерялось</h2>
 <h3 id="the-accounts">Аккаунты</h3>
 <retype-table copy-text="| Провайдер | Аккаунт | Почему именно этот |
@@ -558,9 +559,9 @@ capture.</p>
 <p>Нули настоящие, а не признак мёртвого трекера. <code translate="no" v-pre>torrent.ubuntu.com</code> опрашивали дважды для всех трёх записей Ubuntu в одном цикле: для 26.04.1 он ответил сначала 22, потом 27 сидов, а для двух записей без сидов отвечал пустым <code translate="no" v-pre>d5:filesdee</code>. То же самое с <code translate="no" v-pre>bt1.archive.org</code> и элементом Prelinger.</p>
 <p>TorBox <code translate="no" v-pre>checkcached</code> проверили по каждому хэшу до добавления чего-либо. Это единственный из трёх способов проверки кэша, который ничего не меняет. Он сказал «в кэше» для трёх строк с кэшем и «не в кэше» для остальных шести. Именно такое разделение и заявлено в названиях кейсов.</p>
 <h3 id="poll-cadence-and-caps">Частота опроса и лимиты</h3>
-<p>3 s на первые 2 минуты, потом 15 s. 1 s для кэшированного случая, потому что весь жизненный цикл там может
-завершиться внутри одного обычного опроса. Лимит 15 минут на торрент для кампании, а не значение по умолчанию в скрипте, равное 30. Предлагаемый в shim таймаут по умолчанию составляет 10 минут, а торрент, который всё ещё движется на 15-й минуте, уже вышел за единственное окно, которое имеет значение. Добавления в Real-Debrid разносятся минимум на 20 s друг от друга.</p>
-<p>Каждый провайдер запускался как отдельный процесс со своим выходным каталогом. Это сохраняет честное соблюдение интервала между добавлениями в Real-Debrid внутри одного процесса и позволяет всем трём работать одновременно.</p>
+<p>3 с первые 2 минуты, затем 15 с. 1 с для закэшированного случая, потому что весь жизненный цикл там может завершиться внутри одного обычного опроса. Лимит 15 минут на торрент для кампании, а не значение по умолчанию в скрипте, равное 30. Предлагаемый в shim таймаут по умолчанию — 10 минут, а торрент, который всё ещё движется на 15-й минуте, уже вышел за единственное окно, которое имеет значение. Добавления в Real-Debrid разнесены минимум на 20 с.</p>
+<p>Каждый провайдер запускался как отдельный процесс со своим выходным каталогом. Это сохраняет интервал добавлений в Real-Debrid честным внутри одного процесса и позволяет всем трём работать одновременно.</p>
+<hr>
 <h2 id="real-debrid">Real-Debrid</h2>
 <h3 id="endpoints">Эндпоинты</h3>
 <div id="endpoints-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -855,14 +856,31 @@ DELETE /rest/1.0/torrents/delete/{id}                                           
 <p>Sonarr и Radarr дают на вызов <code translate="no" v-pre>torrents/add</code> 100 s (см. <a href="../qbittorrent-client-contract/">qbittorrent-client-contract.md §1.7a</a>). На этом фоне окно проверки cached-only в пару секунд ничего не стоит. Причин ставить его в десятки секунд нет.</p>
 <h3 id="quirks-a-stage-mapper-has-to-survive">Особенности, с которыми должен справляться маппер стадий</h3>
 <ul>
-<li><strong><code translate="no" v-pre>selectFiles</code> отвечает 404, пока торрент ещё в <code translate="no" v-pre>magnet_conversion</code>, и ошибка врёт.</strong> Тело ответа: <code translate="no" v-pre>{&quot;error&quot;:&quot;parameter_missing&quot;,&quot;error_code&quot;:1,&quot;error_details&quot;:&quot;{files} is missing&quot;}</code>, хотя <code translate="no" v-pre>files=all</code> был отправлен. Файлов просто ещё нет, чтобы их выбрать. Это не сбой добавления, и торрент остаётся живым. Оба прогона, где это случилось, прожили ещё 318 s.</li>
-<li><strong>Хеш приватного трекера может быть сразу признан мёртвым, а не через 318 s.</strong> Хеш из отчёта qBittorrent от 2026-08-31 (ремукс CiNEPHiLES с индексатора UNIT3D, <code translate="no" v-pre>45e1ec0d…</code>) при первом чтении после addMagnet, через несколько секунд после добавления, вернул <code translate="no" v-pre>magnet_error</code> с нулём файлов. Окна <code translate="no" v-pre>magnet_conversion</code> не было вообще. Узнал ли Real-Debrid хеш или быстро отказал, наблюдаемый результат один и тот же: у приватного хеша нет DHT-роя, поэтому addMagnet для него never не может пройти, а selectFiles на мёртвом экземпляре отвечает тем самым обманчивым 404.</li>
-<li><strong><code translate="no" v-pre>addTorrent</code> ничего не пропускает для некэшированного контента, но всё пропускает для кэшированного.</strong> <code translate="no" v-pre>.torrent</code>, загруженный для контента, которого нет у Real-Debrid (Big Buck Bunny с archive.org, раздаётся, но не в кэше), попал в <code translate="no" v-pre>magnet_conversion</code>, как голая магнит-ссылка: метаданные файла для разрешения не использовались. Кэшированный (Ubuntu ISO) сразу при первом чтении ответил <code translate="no" v-pre>waiting_files_selection</code> со списком файлов, был выбран и за две секунды перешёл в <code translate="no" v-pre>downloaded</code>, вообще не проходя через <code translate="no" v-pre>magnet_conversion</code>. Значит, польза загрузки файла в том, что он даёт мгновенную проверку хеша по кэшу. Именно поэтому релиз с приватного трекера можно добавить, если контент в кэше, и никогда нельзя добавить как магнит.</li>
-<li><strong>Разрешение метаданных сдаётся через 318 s.</strong> Два независимых прогона перешли из <code translate="no" v-pre>magnet_conversion</code> в <code translate="no" v-pre>magnet_error</code> на 317.9 s и 318.0 s. Это предел, на котором останавливается магнит без доступных пиров. Так происходит независимо от того, существует ли торрент для этого хеша.</li>
-<li><strong><code translate="no" v-pre>seeders</code> врёт во время <code translate="no" v-pre>magnet_conversion</code>.</strong> Случайный 40-символьный хеш показал <code translate="no" v-pre>seeders: 1</code> на 80.9 s. Торрента для него не существует.</li>
-<li><strong><code translate="no" v-pre>ended</code> у только что добавленного кэшированного торрента несёт старую дату.</strong> В захваченных данных для торрентов, добавленных 2026-08-30, стоят <code translate="no" v-pre>2025-12-28</code> и <code translate="no" v-pre>2026-07-28</code>. Это момент, когда Real-Debrid впервые получил контент, а не когда этот экземпляр его закончил. Не вычисляй по ней возраст.</li>
-<li><strong>Магнит без пиров умирает на этапе разрешения метаданных и до веб-сида не доходит.</strong> Real-Debrid учитывает веб-сиды, как только получил торрент. Но получить торрент из магнита без пиров он не может. Поэтому элемент, который состоит только из веб-сида и добавлен как магнит, заканчивается <code translate="no" v-pre>magnet_error</code>. Это ошибка метаданных, а не веб-сида, и из <code translate="no" v-pre>/torrents/info</code> они выглядят одинаково.</li>
+<li>
+<p><strong><code translate="no" v-pre>selectFiles</code> отвечает 404, пока торрент ещё в <code translate="no" v-pre>magnet_conversion</code>, и ошибка врёт.</strong>
+Тело ответа: <code translate="no" v-pre>{&quot;error&quot;:&quot;parameter_missing&quot;,&quot;error_code&quot;:1,&quot;error_details&quot;:&quot;{files} is missing&quot;}</code>, хотя <code translate="no" v-pre>files=all</code> был отправлен.
+Файлов для выбора просто ещё нет. Это не сбой добавления, торрент остаётся живым. Оба запуска, на которых это проявилось, прожили ещё 318 с.</p>
+</li>
+<li>
+<p><strong>Хэш приватного трекера может быть признан мёртвым сразу, а не через 318 с.</strong> Хэш, стоящий за отчётом qBittorrent от 2026-08-31 (ремукс CiNEPHiLES с индексатора UNIT3D, <code translate="no" v-pre>45e1ec0d…</code>), ответил <code translate="no" v-pre>magnet_error</code> с нулём файлов при первом чтении после addMagnet. Окна <code translate="no" v-pre>magnet_conversion</code> не было вообще, прошло всего несколько секунд после добавления. Распознал ли Real-Debrid хэш или быстро его отверг, наблюдаемый результат один и тот же: у приватного хэша нет роя DHT, поэтому addMagnet для него никогда не сработает, а selectFiles на мёртвом экземпляре отвечает тем самым лживым 404 выше.</p>
+</li>
+<li>
+<p><strong><code translate="no" v-pre>addTorrent</code> ничего не пропускает для незакэшированного контента, но пропускает всё для закэшированного.</strong> Загруженный <code translate="no" v-pre>.torrent</code> для контента, которого нет у Real-Debrid (archive.org Big Buck Bunny, раздаётся, но не в кэше), ушёл в <code translate="no" v-pre>magnet_conversion</code>, как голый магнит. Метаданные файла для разрешения не использовались. Закэшированный (ISO Ubuntu) ответил <code translate="no" v-pre>waiting_files_selection</code> со списком файлов уже при первом чтении, был выбран и за две секунды завершился <code translate="no" v-pre>downloaded</code>, вообще не пройдя <code translate="no" v-pre>magnet_conversion</code>. Значит, ценность загрузки в немедленном поиске хэша в кэше. Именно это делает релиз приватного трекера добавляемым, если контент закэширован, и никогда не делает его добавляемым как магнит.</p>
+</li>
+<li>
+<p><strong>Разрешение метаданных сдаётся через 318 с.</strong> Два независимых запуска перешли из <code translate="no" v-pre>magnet_conversion</code> в <code translate="no" v-pre>magnet_error</code> на 317.9 с и 318.0 с. Это предел, до которого доходит магнит без доступных пиров. Так происходит независимо от того, есть ли торрент для этого хэша.</p>
+</li>
+<li>
+<p><strong><code translate="no" v-pre>seeders</code> врёт во время <code translate="no" v-pre>magnet_conversion</code>.</strong> Случайный 40-символьный хэш показал <code translate="no" v-pre>seeders: 1</code> на 80.9 с. Торрента для него не существует.</p>
+</li>
+<li>
+<p><strong><code translate="no" v-pre>ended</code> у только что добавленного закэшированного торрента несёт старую дату.</strong> В данных есть <code translate="no" v-pre>2025-12-28</code> и <code translate="no" v-pre>2026-07-28</code> для торрентов, добавленных 2026-08-30. Это момент, когда Real-Debrid впервые получил контент, а не момент, когда этот экземпляр его завершил. Не считайте по нему возраст.</p>
+</li>
+<li>
+<p><strong>Магнит без пиров умирает на разрешении метаданных и до вебсида не доходит.</strong> Real-Debrid учитывает вебсиды, когда у него уже есть торрент. Но получить торрент из магнита без пиров он не может. Поэтому элемент, у которого есть только вебсид и который добавлен как магнит, заканчивается <code translate="no" v-pre>magnet_error</code>. Это сбой метаданных, а не вебсида, и из <code translate="no" v-pre>/torrents/info</code> они выглядят одинаково.</p>
+</li>
 </ul>
+<hr>
 <h2 id="alldebrid">AllDebrid</h2>
 <h3 id="endpoints-1">Эндпоинты</h3>
 <p><code translate="no" v-pre>v4</code> и <code translate="no" v-pre>v4.1</code> не взаимозаменяемы, и эта разница аукнулась в этой кампании.</p>
@@ -1219,8 +1237,9 @@ POST /v4/magnet/delete      id=&lt;id&gt;                                -&gt; 2
 <p><strong>Таймаут на отсутствие движения в десять минут отменил бы здоровые задания AllDebrid.</strong> Предложенное значение по умолчанию <code translate="no" v-pre>download_timeout_mins</code>, равное 10, попадает в это окно в обоих из двух случаев. Либо таймаут должен быть длиннее, либо AllDebrid <code translate="no" v-pre>Downloading</code> с <code translate="no" v-pre>size</code> 0 должен считаться отдельным этапом, на который таймер не распространяется. Потеря имени и размера — это способ AllDebrid показать, что задание назначено, но ещё не запущено, а не ошибка.</p>
 <p>Контрастом служит прогон, который стартовал сразу. Debian 13.3.0 arm64 DVD-1 перешёл из <code translate="no" v-pre>In queue</code> к реальным счётчикам байтов за 6.5 с. Значит, ожидание — это очередь, а не фиксированная задержка.</p>
 <h3 id="the-ready-flag-is-a-real-cache-answer">Флаг <code translate="no" v-pre>ready</code> — это настоящий ответ кеша</h3>
-<p>Поле <code translate="no" v-pre>ready</code> в ответе <code translate="no" v-pre>/v4/magnet/upload</code> было true для каждого хэша, который TorBox тоже считал закешированным, и false для двух, которые кампания скачала. У AllDebrid нет отдельной проверки кеша, так что этот флаг и есть весь сигнал о кеше. zurg теперь передаёт его из обоих путей добавления, из магнет-ссылки и из загрузки файла, как <code translate="no" v-pre>MagnetResponse.Cached</code> с установленным <code translate="no" v-pre>CacheKnown</code>. Так бэкенд, который не может ответить, никогда не примут за бэкенд, который сообщает о промахе.</p>
-<p><strong>Ложное <code translate="no" v-pre>ready</code> означает, что магнет уже добавлен.</strong> Спросить AllDebrid, закеширован ли хэш, не добавив его, нельзя. Путь «только закешированное» на AllDebrid должен удалять промах.</p>
+<p><code translate="no" v-pre>ready</code> в ответе <code translate="no" v-pre>/v4/magnet/upload</code> было true для каждого хэша, который TorBox тоже считал закэшированным, и false для двух, которые кампания скачала. AllDebrid не имеет отдельного способа проверить кэш, поэтому этот флаг — единственный сигнал о кэше. zurg теперь передаёт его из обоих путей добавления — магнет-ссылки и загрузки файла — как <code translate="no" v-pre>MagnetResponse.Cached</code> с установленным <code translate="no" v-pre>CacheKnown</code>, так что бэкенд, который не может ответить, никогда не принимается за тот, который сообщает о промахе.</p>
+<p><strong>Ложное значение <code translate="no" v-pre>ready</code> означает, что магнет уже добавлен.</strong> Нет способа спросить у AllDebrid, закэширован ли хэш, не добавив его. Путь только для кэша на AllDebrid должен удалять промах.</p>
+<hr>
 <h2 id="torbox">TorBox</h2>
 <h3 id="endpoints-2">Эндпоинты</h3>
 <div id="endpoints-2-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1233,12 +1252,11 @@ POST /v1/api/torrents/controltorrent     {&quot;torrent_id&quot;:N,&quot;operati
 <h3 id="status-values-observed-2">Наблюдаемые значения статуса</h3>
 <p><code translate="no" v-pre>metaDL</code> <code translate="no" v-pre>checking</code> <code translate="no" v-pre>stalledDL</code> <code translate="no" v-pre>stalled (no seeds)</code> <code translate="no" v-pre>downloading</code> <code translate="no" v-pre>processing</code>
 <code translate="no" v-pre>uploading (no peers)</code> <code translate="no" v-pre>uploading</code> <code translate="no" v-pre>cached</code></p>
-<p><code translate="no" v-pre>processing</code>, <code translate="no" v-pre>checking</code> и <code translate="no" v-pre>stalledDL</code> <strong>отсутствуют в таблице переводов zurg</strong>
-(<code translate="no" v-pre>internal/torbox/types.go</code>, <code translate="no" v-pre>normalizeStatus</code>). Все три попадают в ветку по умолчанию и отображаются
-как <code translate="no" v-pre>downloading</code>.</p>
-<p><code translate="no" v-pre>checking</code> — это этап, на котором TorBox ждёт метаданные, а не проверяет хеш. Если рой (swarm) для magnet-ссылки не отвечает, статус переходит из <code translate="no" v-pre>metaDL</code> в <code translate="no" v-pre>checking</code> и там и остаётся. Случайный 40-hex хеш всё ещё был в <code translate="no" v-pre>checking</code> на лимите 910 с, и элемент Prelinger без пиров в 911 с тоже. TorBox никогда не сдаётся так, как Real-Debrid в 318 с.</p>
-<p><strong>Загрузка <code translate="no" v-pre>.torrent</code> пропускает это ожидание целиком, и именно в этом вся разница для релиза с приватного трекера.</strong> Измерено 2026-09-01 на аккаунте выше: один и тот же синтетический приватный торрент отправлялся двумя способами. Как хеш: принят с <code translate="no" v-pre>torrent_id</code>, затем <code translate="no" v-pre>checking</code> с <code translate="no" v-pre>name</code>, равным голому хешу, <code translate="no" v-pre>size: -1</code>, <code translate="no" v-pre>files: null</code> и <code translate="no" v-pre>eta: 8640000</code> — TorBox ищет рой, которого нет в DHT, и будет так делать до лимита, ничего об этом не сообщая. Как файл, на <code translate="no" v-pre>POST /torrents/createtorrent</code> с байтами в multipart-части <code translate="no" v-pre>file</code>: через три секунды в ответе было собственное имя торрента, его реальный размер и <code translate="no" v-pre>stalled (no seeds)</code> — тот же контент, который никто не раздаёт, но теперь он описан. Важен именно этап. <code translate="no" v-pre>checking</code> с <code translate="no" v-pre>size: -1</code> соответствует <code translate="no" v-pre>StageResolvingMetadata</code>, что означает «работа идёт, выводов делать нельзя»; <code translate="no" v-pre>stalled (no seeds)</code> соответствует <code translate="no" v-pre>StageStalledNoPeers</code>, с которым может работать эндпоинт qBittorrent. Закэшированный релиз через те же три секунды вернулся как <code translate="no" v-pre>done</code> со 100% и списком файлов. Имя части имеет значение: файл, отправленный под любым другим именем, вообще не виден, и эндпоинт отвечает <code translate="no" v-pre>MISSING_REQUIRED_OPTION</code>, &quot;You must provide either a file or magnet link&quot;.</p>
-<p>(Предыдущий вариант перевода был отклонён: кодовые фрагменты различаются (<code translate="no" v-pre>maps to</code>). Сохраните структуру в точности.)</p>
+<p><code translate="no" v-pre>processing</code>, <code translate="no" v-pre>checking</code> и <code translate="no" v-pre>stalledDL</code> <strong>нет в таблице перевода zurg</strong>
+(<code translate="no" v-pre>internal/torbox/types.go</code> <code translate="no" v-pre>normalizeStatus</code>). Все три попадают в ветку по умолчанию и отображаются как
+<code translate="no" v-pre>downloading</code>.</p>
+<p><code translate="no" v-pre>checking</code> — это этап, на котором TorBox ждет метаданные, а не проверяет хеш. Magnet, рой которого не отвечает, переходит в <code translate="no" v-pre>metaDL</code>, затем в <code translate="no" v-pre>checking</code> и так там и остается. Случайный 40-символьный hex-хеш все еще был в <code translate="no" v-pre>checking</code> на отметке 910 с, а элемент Prelinger без пиров — на 911 с. TorBox никогда не сдается так, как Real-Debrid на отметке 318 с.</p>
+<p><strong>Загрузка <code translate="no" v-pre>.torrent</code> файла полностью пропускает это ожидание, и в этом вся разница для релиза с приватного трекера.</strong> Измерено 2026-09-01 на аккаунте выше: один и тот же синтетический приватный торрент отправили двумя способами. Как хеш: принят с <code translate="no" v-pre>torrent_id</code>, затем <code translate="no" v-pre>checking</code> с <code translate="no" v-pre>name</code>, равным голому хешу, <code translate="no" v-pre>size: -1</code>, <code translate="no" v-pre>files: null</code> и <code translate="no" v-pre>eta: 8640000</code>. TorBox ищет рой, которого нет в DHT, и будет делать это до предела, не сообщая ничего другого. Как файл, через <code translate="no" v-pre>POST /torrents/createtorrent</code> с байтами в multipart-части <code translate="no" v-pre>file</code>: через три секунды прочитан с собственным именем торрента, реальным размером и <code translate="no" v-pre>stalled (no seeds)</code>. Это тот же контент, который никто не раздает, но теперь он описан. Важна именно стадия. <code translate="no" v-pre>checking</code> с <code translate="no" v-pre>size: -1</code> отображается в <code translate="no" v-pre>StageResolvingMetadata</code>, что означает, что работа идет и ничего нельзя заключить. <code translate="no" v-pre>stalled (no seeds)</code> отображается в <code translate="no" v-pre>StageStalledNoPeers</code>, с чем может работать эндпоинт qBittorrent. Кэшированный релиз через те же три секунды вернулся как <code translate="no" v-pre>done</code> со 100% и списком файлов. Имя части имеет значение: файл, отправленный под любым другим именем, вообще не виден, и эндпоинт отвечает <code translate="no" v-pre>MISSING_REQUIRED_OPTION</code>, &quot;You must provide either a file or magnet link&quot;.</p>
 <h3 id="which-wire-fields-exist-in-which-status-2">Какие поля ответа есть в каком статусе</h3>
 <p>TorBox отдаёт один и тот же набор ключей в каждом состоянии и меняет только значения. Поэтому его проще всего читать из трёх. Смысл несут значения.</p>
 <retype-table copy-text="| Состояние | `download_finished` | `download_present` | `cached` | `active` | `progress` | `eta` | `size` |
@@ -1819,22 +1837,23 @@ POST /v1/api/torrents/controltorrent     {&quot;torrent_id&quot;:N,&quot;operati
 <h2 id="what-could-not-be-measured">Что не удалось измерить</h2>
 <ul>
 <li>
-<p><strong>Случай без сидов удалось воспроизвести на одном кандидате из двух.</strong> У обоих было ноль пиров по данным трекера.
-ubuntu-16.04.6-desktop-i386 всё равно скачался на всех трёх провайдерах, потому что DHT дал пиров, которых трекер не знал. ubuntu-24.04-beta-live-server-s390x завис на Real-Debrid на весь лимит, и это и есть наблюдение о зависании выше. Ноль в ответе трекера — слабый признак. Оставь в кейсе два кандидата. Real-Debrid в любом случае получил метаданные для обоих и правильно вернул <code translate="no" v-pre>bytes</code> и <code translate="no" v-pre>filename</code> уже в самом первом ответе <code translate="no" v-pre>queued</code>.</p>
+<p><strong>Случай без сидов воспроизвёлся на одном кандидате из двух.</strong> У обоих нулевое число пиров от трекера.
+ubuntu-16.04.6-desktop-i386 всё равно скачался на всех трёх провайдерах, потому что DHT выдал пиров, которых трекер не знал. ubuntu-24.04-beta-live-server-s390x застрял на Real-Debrid на весь лимит ожидания и является наблюдением о зависании, описанным выше. Ноль в ответе трекера — слабый признак. Оставляем в кейсе два кандидата. Real-Debrid в любом случае держал метаданные для обоих и корректно вернул <code translate="no" v-pre>bytes</code> и <code translate="no" v-pre>filename</code> уже в первом ответе <code translate="no" v-pre>queued</code>.</p>
 </li>
 <li>
-<p><strong>Статус <code translate="no" v-pre>compressing</code> у Real-Debrid не наблюдался ни разу.</strong> Каждый завершённый запуск переходил из <code translate="no" v-pre>downloading</code> сразу в <code translate="no" v-pre>uploading</code>.</p>
+<p><strong>Статус <code translate="no" v-pre>compressing</code> у Real-Debrid не был замечен никогда.</strong> Каждый завершённый запуск переходил от <code translate="no" v-pre>downloading</code> сразу к <code translate="no" v-pre>uploading</code>.</p>
 </li>
 <li>
-<p><strong>Код статуса 2 у AllDebrid не наблюдался ни разу.</strong> Каждый замер шёл сразу с 1 на 3.</p>
+<p><strong>Код статуса 2 у AllDebrid не был замечен никогда.</strong> Каждый захват переходил с 1 сразу на 3.</p>
 </li>
 <li>
-<p><strong>Ни один провайдер не был доведён до своих ошибок.</strong> Статусы <code translate="no" v-pre>error</code>, <code translate="no" v-pre>virus</code> и <code translate="no" v-pre>dead</code> у Real-Debrid, все коды AllDebrid выше 4 и все состояния сбоя у TorBox пока не проверены. Чтобы их получить, нужен контент, который заблокирован, заражён или просрочен, а не FOSS-образ ISO.</p>
+<p><strong>Ни один провайдер не был доведён до собственного словаря ошибок.</strong> Real-Debrid <code translate="no" v-pre>error</code>, <code translate="no" v-pre>virus</code> и <code translate="no" v-pre>dead</code>, а также все коды AllDebrid выше 4 и все состояния ошибок TorBox остаются не проверены. Чтобы их получить, нужен контент, который заблокирован, заражён или просрочен, а не FOSS-образ ISO.</p>
 </li>
 <li>
-<p><strong>Торрент на TorBox редко удавалось довести до конца.</strong> Четыре торрента кампании и один дополнительный удалил другой zurg на том же аккаунте прямо во время загрузки. См. опасность ниже. Только образ на 754 MiB успел закончиться до того, как этот процесс опросил состояние в следующий раз.</p>
+<p><strong>TorBox редко удавалось довести до конца.</strong> Четыре торрента кампании и один последующий были удалены посреди загрузки другим zurg на этом аккаунте. См. опасность ниже. Только образ 754 MiB завершился до того, как этот процесс опросил сервер в следующий раз.</p>
 </li>
 </ul>
+<hr>
 <h2 id="hazards-found-on-the-way">Опасности, найденные по ходу</h2>
 <h3 id="a-second-zurg-on-the-torbox-account-deletes-healthy-downloads">Второй zurg на аккаунте TorBox удаляет здоровые загрузки</h3>
 <p>Запущен ещё один экземпляр zurg с тем же аккаунтом TorBox. Его конфиг выглядит так:</p>
@@ -1876,7 +1895,8 @@ stalled_download_mins: 120</code></pre>
 </doc-codeblock></div>
 <p><code translate="no" v-pre>GET /torrents/mylist?id=&lt;gone&gt;</code> отвечает так же. Поэтому торрент, которого больше нет, по коду статуса не отличить от сбоя TorBox. zurg сообщает об этом как <code translate="no" v-pre>account temporarily unavailable</code>. В журнале другого экземпляра видно, что он каждые 15 с повторяет удаление уже удалённого id. Харнесс обходит это так: после неудачного удаления запрашивает <code translate="no" v-pre>mylist</code> и считает пропавший торрент удалённым.</p>
 <h3 id="real-debrid-throttling-did-not-appear">Троттлинга Real-Debrid не обнаружено</h3>
-<p>Девять добавлений с интервалом 20 с не дали ни одного 451 и ни одного 429 за всю кампанию. Это совпадает с заметкой в корневом <code translate="no" v-pre>CLAUDE.md</code>: 6 добавлений с интервалом 10 с дали 0/6, а те же 6 с интервалом 20 с дали 6/6. Минимум в 20 с действительно работает и не является суеверием.</p>
+<p>Девять добавлений с интервалом 20 с дали ноль ошибок 451 и ноль ошибок 429 за всю кампанию. Это совпадает с заметкой в корневом <code translate="no" v-pre>CLAUDE.md</code>: 6 добавлений с интервалом 10 с дали 0/6, а те же 6 с интервалом 20 с дали 6/6. Ограничение в 20 с действительно работает и не является суеверием.</p>
+<hr>
 <h2 id="re-running-the-campaign">Повторный запуск кампании</h2>
 <div id="re-running-the-campaign-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">export RD_TOKEN=…   # a Real-Debrid test account

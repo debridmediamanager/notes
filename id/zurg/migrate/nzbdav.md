@@ -157,12 +157,10 @@ sudo systemctl stop nzbdav
 
 ## Setelahnya {#afterwards}
 
-Simpan folder config nzbdav sampai kamu sudah melakukan streaming dari sampel yang representatif. Itu satu-satunya salinan lain dari NZB kamu.
+Simpan folder config nzbdav sampai kamu sudah streaming dari sampel yang mewakili.
+Itu satu-satunya salinan lain dari NZB kamu.
 
-Sekarang, pikirkan soal cara mengambil file. zurg punya [endpoint yang kompatibel dengan SABnzbd](../guides/sonarr-radarr.md) yang bisa diaktifkan secara opsional, dan Sonarr serta Radarr bisa mengambil file lewat endpoint itu. Endpoint ini menggantikan nzbdav sebagai download client mereka. Hasil ambil file masuk ke `__magic__/__all__`, lalu proses import memindahkannya keluar dengan cara rename. Tidak ada yang disalin.
-
-zurg memeriksa setiap hasil ambil file sebelum melaporkannya selesai. Ia bertanya ke server news tentang awal dan akhir setiap file. Ia juga mengunduh artikel pertama dari setiap file. Itu bisa sampai enam puluh empat artikel, ditambah beberapa lagi untuk rilis yang hanya punya sedikit file. Beberapa server news masih bilang sebuah artikel ada padahal isinya sudah dihapus, dan hanya unduhan yang bisa menunjukkan itu. zurg membangun ulang rilis yang artikelnya hilang dari file PAR2 jika memungkinkan. Rilis yang tidak bisa dibangun ulang akan dilaporkan **Failed**. Lalu \*arr memasukkannya ke blocklist dan mengambil rilis lain.
-
-Pemeriksaan ini hanya sampel, bukan seluruh post. Post yang kehilangan bagian yang tidak tercakup sampel tetap dilaporkan Completed, dan akan gagal saat pembacaan yang mengenai celah tersebut.
-
-Pastikan root folder \*arr berada di dalam `__magic__`. Root folder di tempat lain akan membuat salinan penuh setiap import. Di Docker, berikan \*arr satu volume yang berisi seluruh mount zurg. Download folder dan root folder di dua volume terpisah juga akan menyalin setiap import. Lihat [satu volume](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
+Sekarang pikirkan soal pengambilan. zurg punya [endpoint yang kompatibel dengan SABnzbd](../guides/sonarr-radarr.md) yang bisa dipilih (opt-in), dan Sonarr serta Radarr bisa mengambil lewat endpoint itu.
+Endpoint ini menggantikan nzbdav sebagai download client mereka. Hasil unduhan masuk ke `__magic__/__all__`, lalu proses import memindahkannya keluar dengan rename. Tidak ada yang disalin.
+zurg mengecek setiap unduhan sebelum melaporkannya selesai. Ia menanyakan ke news server tentang awal dan akhir setiap file. Ia juga mengunduh artikel pertama dari setiap file. Itu bisa sampai enam puluh empat artikel, ditambah beberapa lagi untuk rilis dengan file yang sedikit. Beberapa news server masih bilang sebuah artikel ada setelah isinya dihapus, dan hanya unduhan yang bisa menunjukkan hal itu. zurg membangun ulang rilis dengan artikel yang hilang dari file PAR2-nya jika memungkinkan. Rilis yang tidak bisa dibangun ulang akan dilaporkan sebagai **Failed**. Lalu \*arr memasukkannya ke blocklist dan mengambil yang lain. Pengecekan ini hanya sampel, bukan seluruh post. Post yang kehilangan bagian yang tidak dijangkau sampel tetap dilaporkan Completed, dan baru gagal saat pembacaan yang mengenai celah itu.
+Simpan root folder \*arr di dalam `__magic__`. Root folder di tempat lain akan menyalin penuh setiap hasil import. Di Docker, beri \*arr satu volume yang memuat seluruh mount zurg. Download folder dan root folder di dua volume juga akan menyalin setiap hasil import. Lihat [satu volume](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).

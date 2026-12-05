@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>عقد واجهة SABnzbd API كما تستخدمه Sonarr وRadarr (develop) | DMM + zurg + rex</title>
     <meta name="title" content="عقد واجهة SABnzbd API كما تستخدمه Sonarr وRadarr (develop) | DMM + zurg + rex">
-    <meta name="description" content="المصدر الموثوق: الملفات التي جُلبت من raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... بتاريخ 2026-08-22. كل رقم سطر وارد أدناه قُرئ من تلك الملفات.">
+    <meta name="description" content="المصدر الموثوق: ملفات جُلبت من raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... بتاريخ 2026-08-22. كل رقم سطر يرد أدناه قُرئ من تلك الملفات.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/ar/zurg/internals/sabnzbd-client-contract/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ar/zurg/internals/sabnzbd-client-contract/">
     <meta property="og:title" content="عقد واجهة SABnzbd API كما تستخدمه Sonarr وRadarr (develop) | DMM + zurg + rex">
-    <meta property="og:description" content="المصدر الموثوق: الملفات التي جُلبت من raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... بتاريخ 2026-08-22. كل رقم سطر وارد أدناه قُرئ من تلك الملفات.">
+    <meta property="og:description" content="المصدر الموثوق: ملفات جُلبت من raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... بتاريخ 2026-08-22. كل رقم سطر يرد أدناه قُرئ من تلك الملفات.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="ar_SA">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ar/zurg/internals/sabnzbd-client-contract/">
     <meta name="twitter:title" content="عقد واجهة SABnzbd API كما تستخدمه Sonarr وRadarr (develop) | DMM + zurg + rex">
-    <meta name="twitter:description" content="المصدر الموثوق: الملفات التي جُلبت من raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... بتاريخ 2026-08-22. كل رقم سطر وارد أدناه قُرئ من تلك الملفات.">
+    <meta name="twitter:description" content="المصدر الموثوق: ملفات جُلبت من raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/... بتاريخ 2026-08-22. كل رقم سطر يرد أدناه قُرئ من تلك الملفات.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/ar/zurg/internals/sabnzbd-client-contract.md">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -412,12 +412,19 @@
 
                 <!-- Page content  -->
 <h1 id="sabnzbd-api-contract-as-consumed-by-sonarr-and-radarr-develop">عقد واجهة SABnzbd API كما تستخدمه Sonarr وRadarr (develop)</h1>
-<p>المصدر الموثوق: الملفات التي جُلبت من <code translate="no" v-pre>raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...</code>
-بتاريخ <strong>2026-08-22</strong>. كل رقم سطر وارد أدناه قُرئ من تلك الملفات.</p>
-<p>نحتفظ بهذا هنا كسجلّ لسبب رد <code translate="no" v-pre>internal/sabnzbd</code> بالأشكال التي يرد بها. لا ينبغي تغيير أي شيء في تلك الحزمة من دون الفقرة الموجودة هنا التي تشرح ما يفعله العميل بالحقل. وسم بنية (struct tag) خاطئ لا يُفشل شيئًا، بل يترك العميل يقرأ صفرًا، وقيمة تعداد (enum) خاطئة ترمي استثناءً داخل مُحلِّل البيانات الخاص به فتُسقط الاستطلاع كله معها. أما كيفية توجيه Sonarr أو Radarr نحو zurg، فانظر <a href="../../guides/sonarr-radarr/">sabnzbd.md</a>.</p>
-<p>ما لم يذكر قسم غير ذلك، <strong>ملفات SAB في المستودعين متطابقة بايت بايت، باستثناء BOM بترميز UTF-8 وإعادة التسمية <code translate="no" v-pre>TvCategory</code> → <code translate="no" v-pre>MovieCategory</code> / <code translate="no" v-pre>RemoteEpisode</code> → <code translate="no" v-pre>RemoteMovie</code>، وأرقام الأسطر متطابقة سطرًا بسطر.</strong> لذلك ينطبق كل استشهاد <code translate="no" v-pre>Sabnzbd*</code> على المستودعين معًا عند السطر نفسه. المسارات هي <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/Sabnzbd/...</code> في الاثنين. الفروق المتحقق منها مسجلة في §6.</p>
-<p>لا شيء هنا تخمين عن SAB نفسه: كل ادعاء يصف ما يفعله <em>العميل</em>. وحيثما أذكر سلوك Newtonsoft.Json أو وقت تشغيل .NET (وليس كود Sonarr)، أذكر ذلك صراحةً.</p>
-<p>(رُفضت ترجمة سابقة لأن أكواد المقاطع (code spans) كانت مختلفة. حافظ على البنية تمامًا.)</p>
+<p>المصدر الموثوق: ملفات جُلبت من <code translate="no" v-pre>raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...</code>
+بتاريخ <strong>2026-08-22</strong>. كل رقم سطر يرد أدناه قُرئ من تلك الملفات.</p>
+<p>احتُفظ بهذا هنا كسجل لسبب استجابة <code translate="no" v-pre>internal/sabnzbd</code> بالأشكال التي تستجيب بها. لا ينبغي تغيير أي شيء في تلك
+الحزمة دون الفقرة الموجودة هنا التي تشرح ما يفعله العميل بالحقل
+— وسم بنية خاطئ لا يُسبب فشلاً، بل يترك العميل يقرأ صفراً، وقيمة تعداد خاطئة
+تُطلق استثناءً داخل مُفكِّك التسلسل الخاص بها فتُسقط معها الاستطلاع كله. أما كيفية توجيه Sonarr أو
+Radarr إلى zurg فانظر <a href="../../guides/sonarr-radarr/">sabnzbd.md</a>.</p>
+<p>ما لم يذكر قسم خلاف ذلك، <strong>ملفات SAB في المستودعين متطابقة بايتاً بايت باستثناء BOM من UTF-8
+وإعادة التسمية من <code translate="no" v-pre>TvCategory</code> ← <code translate="no" v-pre>MovieCategory</code> و<code translate="no" v-pre>RemoteEpisode</code> ← <code translate="no" v-pre>RemoteMovie</code>، وأرقام الأسطر متطابقة
+سطراً بسطر.</strong> لذلك ينطبق كل استشهاد <code translate="no" v-pre>Sabnzbd*</code> على المستودعين معاً عند السطر نفسه.
+المسارات هي <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/Sabnzbd/...</code> في الاثنين. الفروقات المُتحقَّق منها مسجلة في §6.</p>
+<p>ليس في هذا شيء من التخمين حول SAB نفسه: كل ادعاء هو ما يفعله <em>العميل</em>. وحيثما أذكر دلالات Newtonsoft.Json أو وقت تشغيل .NET (وليس كود Sonarr) أقول ذلك صراحةً.</p>
+<hr>
 <h2 id="0-transport-level-rules-these-bite-first">0. قواعد على مستوى النقل (هذه أول ما يسبب المشاكل)</h2>
 <h3 id="01-url-shape">0.1 شكل الرابط URL</h3>
 <p><code translate="no" v-pre>SabnzbdProxy.BuildRequest</code> (<code translate="no" v-pre>SabnzbdProxy.cs:162-185</code>):</p>
@@ -1105,12 +1112,13 @@ everything else                               -&gt; Downloading   (:93)</code></
 }</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><strong>لا يوجد محوّل لكل خاصية.</strong> المحوّل <code translate="no" v-pre>StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }</code> المسجّل عالمياً (<code translate="no" v-pre>Json.cs:32</code>) يتولى ذلك.</li>
-<li><strong>الاسم غير المعروف يسبب خطأً.</strong> (<code translate="no" v-pre>EnumUtils.ParseEnum</code> في Newtonsoft يرمي <code translate="no" v-pre>JsonSerializationException</code>)، ولأن <code translate="no" v-pre>GetQueue</code>/<code translate="no" v-pre>GetHistory</code> يستخدمان <code translate="no" v-pre>Json.Deserialize</code> (وليس Try)، فإن استدعاء الطابور أو السجل كله يفشل. <strong>لا ترسل أبداً حالةً خارج هذه القائمة.</strong></li>
-<li>أرسل الصيغ القياسية لـ SAB تماماً كما هي أعلاه (<code translate="no" v-pre>&quot;Downloading&quot;</code>، <code translate="no" v-pre>&quot;QuickCheck&quot;</code>، <code translate="no" v-pre>&quot;Completed&quot;</code>، <code translate="no" v-pre>&quot;Failed&quot;</code>، <code translate="no" v-pre>&quot;Propagating&quot;</code>، ...). مطابقة الـ enum في Newtonsoft تتراجع إلى المقارنة غير الحساسة لحالة الأحرف، لكن الحالة الدقيقة هي الشيء الوحيد الذي يستحق الاعتماد عليه.</li>
-<li>الأرقام الصحيحة مقبولة أيضاً (<code translate="no" v-pre>AllowIntegerValues</code> القيمة الافتراضية فيه true)، لكن لا تستخدمها.</li>
-<li>قيمة JSON من نوع <code translate="no" v-pre>null</code> للحقل <code translate="no" v-pre>status</code> يتم تجاهلها بسبب <code translate="no" v-pre>NullValueHandling.Ignore</code>، ويبقى العضو على <code translate="no" v-pre>Grabbing</code> (0)، أي أن خانة الطابور تتحول بصمت إلى <code translate="no" v-pre>Queued</code>، وخانة السجل تتحول بصمت إلى <code translate="no" v-pre>Downloading</code>. أرسل دائماً حالة صريحة.</li>
+<li><strong>لا يوجد محوّل لكل خاصية.</strong> المحوّل المسجّل عالمياً <code translate="no" v-pre>StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }</code> (<code translate="no" v-pre>Json.cs:32</code>) يتولى ذلك.</li>
+<li><strong>الاسم غير المعروف يُسبب خطأً</strong> (في Newtonsoft <code translate="no" v-pre>EnumUtils.ParseEnum</code> ← <code translate="no" v-pre>JsonSerializationException</code>)، ولأن <code translate="no" v-pre>GetQueue</code>/<code translate="no" v-pre>GetHistory</code> يستخدمان <code translate="no" v-pre>Json.Deserialize</code> (وليس Try)، فإن استدعاء الطابور أو السجل بالكامل يفشل. <strong>لا ترسل أبداً حالة خارج هذه القائمة.</strong></li>
+<li>أرسل الأسماء القياسية لـ SAB تماماً كما هي موضحة أعلاه (<code translate="no" v-pre>&quot;Downloading&quot;</code>, <code translate="no" v-pre>&quot;QuickCheck&quot;</code>, <code translate="no" v-pre>&quot;Completed&quot;</code>, <code translate="no" v-pre>&quot;Failed&quot;</code>, <code translate="no" v-pre>&quot;Propagating&quot;</code>, ...). مطابقة التعداد في Newtonsoft تعود إلى المقارنة غير الحساسة لحالة الأحرف، لكن الحالة الدقيقة هي الشيء الوحيد الذي يستحق الاعتماد عليه.</li>
+<li>الأرقام الصحيحة مقبولة أيضاً (<code translate="no" v-pre>AllowIntegerValues</code> القيمة الافتراضية true)، لكن لا تستخدمها.</li>
+<li>قيمة JSON من نوع <code translate="no" v-pre>null</code> للحقل <code translate="no" v-pre>status</code> يتجاهلها <code translate="no" v-pre>NullValueHandling.Ignore</code> ويبقى العضو على <code translate="no" v-pre>Grabbing</code> (0) — فتتحول خانة الطابور بصمت إلى <code translate="no" v-pre>Queued</code>، وتتحول خانة السجل بصمت إلى <code translate="no" v-pre>Downloading</code>. أرسل دائماً حالة صريحة.</li>
 </ul>
+<hr>
 <h2 id="3-get_config-exactly-what-is-read-and-the-validation-rules">3. <code translate="no" v-pre>get_config</code>: ما الذي يُقرأ بالضبط، وقواعد التحقق</h2>
 <h3 id="31-the-model--sabnzbdcategorycs">3.1 النموذج — <code translate="no" v-pre>SabnzbdCategory.cs</code></h3>
 <p>هذا الملف الواحد يحتوي على <code translate="no" v-pre>SabnzbdConfig</code> و<code translate="no" v-pre>SabnzbdConfigMisc</code> و<code translate="no" v-pre>SabnzbdCategory</code> <strong>و</strong> <code translate="no" v-pre>SabnzbdSorter</code>.
@@ -1897,29 +1905,44 @@ switch (importMode)
 <p>لا يشترط أي فحص صحي أن يكون مجلد الإخراج <em>قابلاً للكتابة</em>. تُستخدم <code translate="no" v-pre>FolderWritable</code> (<code translate="no" v-pre>DiskProviderBase.cs:126-143</code> في Sonarr، و <code translate="no" v-pre>:127-144</code> في Radarr)، والتي تكتب ملف <code translate="no" v-pre>sonarr_write_test.txt</code> / <code translate="no" v-pre>radarr_write_test.txt</code> ثم تحذفه، من قِبل <code translate="no" v-pre>RootFolderService.Add</code> (Sonarr <code translate="no" v-pre>src/NzbDrone.Core/RootFolders/RootFolderService.cs:117-120</code>) ومن قِبل <code translate="no" v-pre>DownloadClientBase.TestFolder</code> (<code translate="no" v-pre>:167-187</code>)، و<strong>لا يستدعي عميل SAB أبداً <code translate="no" v-pre>TestFolder</code></strong>.</p>
 <hr>
 <h2 id="7-sonarr-vs-radarr--the-complete-diff">7. Sonarr مقابل Radarr — الفرق الكامل</h2>
-<p><strong>متطابقة بايت لبايت ما عدا BOM بترميز UTF-8 في نسخ Sonarr (لذلك تتطابق أرقام الأسطر تماماً):</strong></p>
-<p><code translate="no" v-pre>SabnzbdCategory.cs</code> (بدون BOM في الجهتين، متطابق تماماً)، <code translate="no" v-pre>SabnzbdDownloadStatus.cs</code>،
+<p>قمتُ بمقارنة كل ملف تم جلبه. النتائج:</p>
+<p><strong>متطابق بايتًا بايت باستثناء علامة UTF-8 BOM في نسخ Sonarr</strong> (لذلك تتطابق أرقام الأسطر تمامًا):</p>
+<p><code translate="no" v-pre>SabnzbdCategory.cs</code> (لا يوجد BOM في الطرفين، فهو متطابق تمامًا)، <code translate="no" v-pre>SabnzbdDownloadStatus.cs</code>،
 <code translate="no" v-pre>SabnzbdPriority.cs</code>، <code translate="no" v-pre>SabnzbdFullStatus.cs</code>، <code translate="no" v-pre>SabnzbdJsonError.cs</code>، <code translate="no" v-pre>SabnzbdQueue.cs</code>،
 <code translate="no" v-pre>SabnzbdQueueItem.cs</code>، <code translate="no" v-pre>SabnzbdHistory.cs</code>، <code translate="no" v-pre>SabnzbdHistoryItem.cs</code>،
-<code translate="no" v-pre>JsonConverters/*.cs</code> (الثلاثة كلها)، <code translate="no" v-pre>Responses/*.cs</code> (الستة كلها)،
+<code translate="no" v-pre>JsonConverters/*.cs</code> (الثلاثة جميعها)، <code translate="no" v-pre>Responses/*.cs</code> (الستة جميعها)،
 <code translate="no" v-pre>src/NzbDrone.Common/Disk/DiskTransferService.cs</code>، <code translate="no" v-pre>src/NzbDrone.Core/Download/DownloadEventHub.cs</code>.</p>
-<p><strong>تختلف فقط بسبب إعادة التسمية <code translate="no" v-pre>TvCategory</code> ← <code translate="no" v-pre>MovieCategory</code> و <code translate="no" v-pre>RemoteEpisode</code> ← <code translate="no" v-pre>RemoteMovie</code> (دون تغيير في عدد الأسطر، والأرقام نفسها):</strong></p>
+<p><strong>يختلفان فقط في إعادة التسمية من <code translate="no" v-pre>TvCategory</code> إلى <code translate="no" v-pre>MovieCategory</code> و<code translate="no" v-pre>RemoteEpisode</code> إلى <code translate="no" v-pre>RemoteMovie</code> (لا تغيير في عدد الأسطر، وأرقام الأسطر نفسها):</strong></p>
 <ul>
-<li><code translate="no" v-pre>Sabnzbd.cs</code> — <code translate="no" v-pre>:40-52</code> (<code translate="no" v-pre>AddFromNzbFile</code>؛ اختبار الحداثة في Radarr هو <code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code> مقابل <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code> في Sonarr)، <code translate="no" v-pre>:190</code>، <code translate="no" v-pre>:251</code>، <code translate="no" v-pre>:265/269/273</code>، <code translate="no" v-pre>:458</code>، وكل أسماء حقول <code translate="no" v-pre>NzbDroneValidationFailure</code> في <code translate="no" v-pre>TestCategory</code> (<code translate="no" v-pre>&quot;TvCategory&quot;</code> ← <code translate="no" v-pre>&quot;MovieCategory&quot;</code>).</li>
-<li><code translate="no" v-pre>SabnzbdProxy.cs</code> — <code translate="no" v-pre>:50</code>، <code translate="no" v-pre>:122-124</code>، <code translate="no" v-pre>:138-140</code>.</li>
-<li><code translate="no" v-pre>SabnzbdSettings.cs</code> — القيم الافتراضية <code translate="no" v-pre>TvCategory = &quot;tv&quot;</code> مقابل <code translate="no" v-pre>MovieCategory = &quot;movies&quot;</code>؛ و <code translate="no" v-pre>RecentTvPriority</code>/<code translate="no" v-pre>OlderTvPriority</code> مقابل <code translate="no" v-pre>RecentMoviePriority</code>/<code translate="no" v-pre>OlderMoviePriority</code> (القيمتان الافتراضيتان هما <code translate="no" v-pre>(int)SabnzbdPriority.Default</code>). المدقق متطابق في الباقي: <code translate="no" v-pre>Host</code> صالح، و <code translate="no" v-pre>Port</code> بين 1 و 65535، و <code translate="no" v-pre>ApiKey</code> مطلوب عندما يكون اسم المستخدم فارغاً، و <code translate="no" v-pre>Username</code>/<code translate="no" v-pre>Password</code> مطلوبان عندما يكون ApiKey فارغاً، والتحقق من الفئة <code translate="no" v-pre>NotEmpty</code> <strong>كتحذير</strong>.</li>
-<li><code translate="no" v-pre>UsenetClientBase.cs</code> — تضيف Radarr أيضاً <code translate="no" v-pre>request.AllowAutoRedirect = true</code> (<code translate="no" v-pre>:51</code>) وتعامل رمز HTTP <code translate="no" v-pre>410 Gone</code> مثل <code translate="no" v-pre>404</code> (<code translate="no" v-pre>:63</code>) عند جلب ملف NZB من المفهرس. <strong>هذا يخص المفهرس، وليس SAB.</strong></li>
-<li><code translate="no" v-pre>DownloadClientBase.cs</code> — الفرق الوحيد هو كلمتا &quot;Sonarr&quot;/&quot;Radarr&quot; الحرفيتان في نص تفاصيل <code translate="no" v-pre>TestFolder</code>.</li>
-<li><code translate="no" v-pre>RemotePathMappingCheck.cs</code> — أسماء مفاتيح الترجمة (<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> مقابل <code translate="no" v-pre>RemotePathMappingCheck*</code>)، و <code translate="no" v-pre>EpisodeImportFailedEvent</code> مقابل <code translate="no" v-pre>MovieImportFailedEvent</code>، بالإضافة إلى <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code> الإضافي في Radarr. <strong>المسندات (Predicates) متطابقة.</strong></li>
-<li><code translate="no" v-pre>DiskProviderBase.cs</code> — ملف الاختبار لـ <code translate="no" v-pre>FolderWritable</code> هو <code translate="no" v-pre>sonarr_write_test.txt</code> مقابل <code translate="no" v-pre>radarr_write_test.txt</code> (Sonarr <code translate="no" v-pre>:132</code>، Radarr <code translate="no" v-pre>:133</code>).</li>
+<li>
+<p><code translate="no" v-pre>Sabnzbd.cs</code> — <code translate="no" v-pre>:40-52</code> (<code translate="no" v-pre>AddFromNzbFile</code>؛ اختبار الحداثة في Radarr هو
+<code translate="no" v-pre>remoteMovie.Movie.MovieMetadata.Value.IsRecentMovie</code> مقابل <code translate="no" v-pre>remoteEpisode.IsRecentEpisode()</code> في Sonarr)، <code translate="no" v-pre>:190</code>، <code translate="no" v-pre>:251</code>، <code translate="no" v-pre>:265/269/273</code>، <code translate="no" v-pre>:458</code>، وكل أسماء الحقول في <code translate="no" v-pre>NzbDroneValidationFailure</code> داخل <code translate="no" v-pre>TestCategory</code> (<code translate="no" v-pre>&quot;TvCategory&quot;</code> → <code translate="no" v-pre>&quot;MovieCategory&quot;</code>).</p>
+</li>
+<li>
+<p><code translate="no" v-pre>SabnzbdProxy.cs</code> — <code translate="no" v-pre>:50</code>، <code translate="no" v-pre>:122-124</code>، <code translate="no" v-pre>:138-140</code>.</p>
+</li>
+<li>
+<p><code translate="no" v-pre>SabnzbdSettings.cs</code> — القيم الافتراضية <code translate="no" v-pre>TvCategory = &quot;tv&quot;</code> مقابل <code translate="no" v-pre>MovieCategory = &quot;movies&quot;</code>؛ و<code translate="no" v-pre>RecentTvPriority</code>/<code translate="no" v-pre>OlderTvPriority</code> مقابل <code translate="no" v-pre>RecentMoviePriority</code>/<code translate="no" v-pre>OlderMoviePriority</code> (كلاهما افتراضيه <code translate="no" v-pre>(int)SabnzbdPriority.Default</code>). المُحقِّق متطابق في بقية الأمور: <code translate="no" v-pre>Host</code> صالح، و<code translate="no" v-pre>Port</code> بين 1 و65535، و<code translate="no" v-pre>ApiKey</code> مطلوب عند ترك <code translate="no" v-pre>Username</code> فارغًا، و<code translate="no" v-pre>Username</code>/<code translate="no" v-pre>Password</code> مطلوبان عند ترك <code translate="no" v-pre>ApiKey</code> فارغًا، وفئة <code translate="no" v-pre>NotEmpty</code> <strong>كتحذير</strong>.</p>
+</li>
+<li>
+<p><code translate="no" v-pre>UsenetClientBase.cs</code> — يضبط Radarr أيضًا <code translate="no" v-pre>request.AllowAutoRedirect = true</code> (<code translate="no" v-pre>:51</code>) ويعامل رمز HTTP <code translate="no" v-pre>410 Gone</code> معاملة <code translate="no" v-pre>404</code> (<code translate="no" v-pre>:63</code>) عند جلب ملف NZB من المفهرس. <strong>هذا متعلق بالمفهرس، وليس بـ SAB.</strong></p>
+</li>
+<li>
+<p><code translate="no" v-pre>DownloadClientBase.cs</code> — فقط النص الحرفي &quot;Sonarr&quot;/&quot;Radarr&quot; في نص التفاصيل الخاص بـ <code translate="no" v-pre>TestFolder</code>.</p>
+</li>
+<li>
+<p><code translate="no" v-pre>RemotePathMappingCheck.cs</code> — أسماء مفاتيح الترجمة (<code translate="no" v-pre>RemotePathMapping*HealthCheckMessage</code> مقابل <code translate="no" v-pre>RemotePathMappingCheck*</code>)، و<code translate="no" v-pre>EpisodeImportFailedEvent</code> مقابل <code translate="no" v-pre>MovieImportFailedEvent</code>، إضافة إلى <code translate="no" v-pre>[CheckOn(ProviderAddedEvent&lt;IDownloadClient&gt;)]</code> الإضافي في Radarr. <strong>الشروط المنطقية متطابقة.</strong></p>
+</li>
+<li>
+<p><code translate="no" v-pre>DiskProviderBase.cs</code> — ملف الاختبار في <code translate="no" v-pre>FolderWritable</code> هو <code translate="no" v-pre>sonarr_write_test.txt</code> مقابل <code translate="no" v-pre>radarr_write_test.txt</code> (Sonarr في السطر <code translate="no" v-pre>:132</code>، وRadarr في <code translate="no" v-pre>:133</code>).</p>
+</li>
 </ul>
-<p><strong>فرق سلوكي حقيقي — واحد فقط:</strong></p>
+<p><strong>فرق سلوكي حقيقي واحد فقط:</strong></p>
 <ul>
-<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck.cs:51</code>.</strong> يحذّر Sonarr فقط عند <code translate="no" v-pre>PathEquals</code>، بينما يحذّر Radarr أيضاً عندما يكون مجلد الجذر أحد الأسلاف لمجلد الإخراج. الجدول الكامل في §6.1.</li>
+<li><strong><code translate="no" v-pre>DownloadClientRootFolderCheck.cs:51</code>.</strong> يحذر Sonarr فقط عند <code translate="no" v-pre>PathEquals</code>، بينما يحذر Radarr أيضًا عندما يكون مجلد الجذر سلفًا لمجلد الإخراج. الجدول الكامل في §6.1.</li>
 </ul>
-<p>كل شيء آخر — الأوضاع، والمعاملات، وأشكال JSON، والتعدادات، والمحوّلات، و<code translate="no" v-pre>CheckForError</code>، و<code translate="no" v-pre>RemoveItem</code>، و<code translate="no" v-pre>DeleteItemData</code>، ووضع النقل، و<code translate="no" v-pre>DiskTransferService</code> — متطابق. <strong>محاكٍ واحد يخدم الاثنين.</strong></p>
-<p>الإعدادات الافتراضية متطابقة في الاثنين: <code translate="no" v-pre>DownloadClientHistoryLimit = 60</code>،
-<code translate="no" v-pre>RemoveCompletedDownloads = true</code>، <code translate="no" v-pre>RemoveFailedDownloads = true</code>.</p>
+<p>كل ما عدا ذلك (الأوضاع، والمعاملات، وأشكال JSON، والتعدادات، والمحوّلات، و<code translate="no" v-pre>CheckForError</code>، و<code translate="no" v-pre>RemoveItem</code>، و<code translate="no" v-pre>DeleteItemData</code>، ووضع النقل، و<code translate="no" v-pre>DiskTransferService</code>) متطابق. <strong>محاكٍ واحد يخدم الاثنين.</strong></p>
+<p>القيم الافتراضية للإعدادات متطابقة في الاثنين: <code translate="no" v-pre>DownloadClientHistoryLimit = 60</code>، و<code translate="no" v-pre>RemoveCompletedDownloads = true</code>، و<code translate="no" v-pre>RemoveFailedDownloads = true</code>.</p>
 <hr>
 <h2 id="8-minimal-but-complete-example-payloads">8. نماذج بيانات مختصرة لكن كاملة</h2>
 <p>المعطيات: <code translate="no" v-pre>complete_dir = /mnt/zurg/__magic__/__all__</code>؛ والفئات <code translate="no" v-pre>*</code> و<code translate="no" v-pre>tv</code> و<code translate="no" v-pre>movies</code>، وكلها بـ <code translate="no" v-pre>dir: &quot;&quot;</code>.
@@ -1990,7 +2013,6 @@ switch (importMode)
 <p><code translate="no" v-pre>complete_dir</code> مطلق → <code translate="no" v-pre>IsRooted</code> تكون true → لا يتم الرجوع أبداً إلى <code translate="no" v-pre>mode=fullstatus</code> / <code translate="no" v-pre>queue.my_home</code> (<code translate="no" v-pre>Sabnzbd.cs:220</code>).</p>
 </li>
 </ul>
-<p>(تم رفض ترجمة سابقة: الأكواد البرمجية داخل النص مختلفة. حافظ على البنية تماماً.)</p>
 <h3 id="83-modefullstatusskip_dashboard1">8.3 <code translate="no" v-pre>mode=fullstatus&amp;skip_dashboard=1</code></h3>
 <div id="83-modefullstatusskip_dashboard1-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-json"><code v-pre class="language-json">{
@@ -2020,7 +2042,7 @@ switch (importMode)
   }
 }</code></pre>
 </doc-codeblock></div>
-<p>لا يُقرأ سوى <code translate="no" v-pre>completedir</code> (<code translate="no" v-pre>SabnzbdFullStatus.cs:9-10</code>). مفتاح الغلاف <strong>يجب</strong> أن يكون <code translate="no" v-pre>status</code>
+<p>لا يُقرأ من الاستجابة إلا <code translate="no" v-pre>completedir</code> (<code translate="no" v-pre>SabnzbdFullStatus.cs:9-10</code>). ويجب أن يكون مفتاح الغلاف <strong><code translate="no" v-pre>status</code></strong>
 (<code translate="no" v-pre>Responses/SabnzbdFullStatusResponse.cs:5</code>).</p>
 <h3 id="84-modeaddfile-response">8.4 استجابة <code translate="no" v-pre>mode=addfile</code></h3>
 <div id="84-modeaddfile-response-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -2249,7 +2271,6 @@ switch (importMode)
 <p>يجب أن يوجد <code translate="no" v-pre>/mnt/zurg/__magic__/__all__</code> كمجلد <strong>على جهاز Sonarr/Radarr</strong>، وليس فقط حيث يعمل المحاكي، وإلا يرمي <code translate="no" v-pre>RemotePathMappingCheck</code> خطأ. لا يلزم أن يكون قابلاً للكتابة.</p>
 </li>
 </ol>
-<p>(رُفضت ترجمة سابقة: الـ code spans لم تتطابق. حافظ على البنية تماماً كما هي.)</p>
 <h2 id="configuring-a-larger-completion-window">ضبط نافذة اكتمال أكبر</h2>
 <p>كلا العميلين يستخدمان القيمة الافتراضية <code translate="no" v-pre>DownloadClientHistoryLimit</code> وهي 60. يعكس zurg هذه النافذة نفسها عندما يحتفظ بالمهام المكتملة الزائدة في <code translate="no" v-pre>queue</code>. أما زيادة حد العميل وحده فستجعل بعض المهام تظهر في الطابور والسجل معاً، وعندها تكون الأولوية للطابور.</p>
 <p>للمكتبات الكبيرة المتراكمة، اضبط <code translate="no" v-pre>sabnzbd.history_limit</code> في zurg و<code translate="no" v-pre>DownloadClientHistoryLimit</code> في العملاء على القيمة نفسها، مثلاً 500. يتيح ذلك عرض عدد أكبر من المهام المكتملة والفاشلة في كل استطلاع. وإذا كانت لديك عدة عملاء بقيم مختلفة، فاترك zurg على أصغر حد بين العملاء. هذا الإعداد المتقدم للعميل غير متاح في مورد API الخاص بإعدادات عميل التحميل في Sonarr v4، لذلك خذ نسخة احتياطية وأوقف العميل قبل تعديل إعداداته المحفوظة.</p>

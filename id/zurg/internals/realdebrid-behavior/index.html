@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062280923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769080495">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062280923" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769080495" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062280923" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769080495" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -435,9 +435,9 @@ zurg mendukung dua cara verifikasi: HEAD (default, cepat) dan berbasis Range (GE
 <p>RD mengembalikan ID link dalam dua panjang: 13 karakter (<sub>70%) dan 16 karakter (</sub>30%). 3 karakter ekstra itu menentukan SIAPA yang boleh melakukan unrestrict pada link tersebut:</p>
 <ul>
 <li>Kalau dipotong jadi 13 karakter pertama, link /d/ bisa di-unrestrict dari akun premium MANA PUN, tidak hanya akun yang membuatnya. Library torrent pemanggil tidak berubah. Satu-satunya efek sampingnya adalah entri di riwayat downloads pemanggil.</li>
-<li>Kalau dikirim dengan ID 16 karakter penuh, link yang sama hanya bisa di-unrestrict dari akun yang membuatnya. Akun lain akan mendapat &quot;unavailable_file&quot;, bahkan saat torrent asalnya masih hidup, bahkan kalau pemanggil punya infohash yang sama di library-nya sendiri, dan terlepas dari parameter ip.</li>
+<li>Kalau dikirim dengan ID 16 karakter penuh, link yang sama hanya bisa di-unrestrict dari akun yang membuatnya. Akun lain akan mendapat &quot;unavailable_file&quot;, bahkan saat torrent asalnya masih hidup, bahkan kalau pemanggil punya infohash yang sama di library-nya sendiri, dan terlepas dari parameter ip.
+Jadi selalu potong jadi 13 karakter sebelum melakukan unrestrict pada link yang tersimpan. Tes dengan ID yang tidak dipotong akan &quot;membuktikan&quot; secara keliru bahwa berbagi link itu mustahil.</li>
 </ul>
-<p>Jadi selalu potong jadi 13 karakter sebelum melakukan unrestrict pada link yang tersimpan. Tes dengan ID yang tidak dipotong akan &quot;membuktikan&quot; secara keliru bahwa berbagi link itu mustahil.</p>
 <p>Link cache tetap bertahan saat akun pembuatnya menghapus torrent-nya, tetapi link itu mati karena umur. Dari sampel skala besar: link yang dibuat 1-2 bulan lalu masih bisa di-unrestrict lintas akun, sedangkan link yang lebih tua dari sekitar 3 bulan semuanya mengembalikan &quot;hoster_unavailable&quot;. Terpisah dari itu, RD bisa mengeluarkan kontennya sendiri dari cache-nya (hash yang sebulan lalu terbukti cached bisa jadi downloading-from-0-seeders bulan berikutnya). Dalam kasus itu, link mengembalikan &quot;unavailable_file&quot; untuk semua orang, termasuk akun pembuatnya.</p>
 <p>Cara membaca error unrestrict pada link cache yang tersimpan:</p>
 <ul>

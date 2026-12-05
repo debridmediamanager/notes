@@ -10,11 +10,13 @@ Este fluxo foi verificado em 4 de setembro de 2026 com o Docker Engine 29.1.1. U
 
 ## Opção de uma linha {#one-line-option}
 
+Em um host Linux novo, o bootstrap opcional pode instalar o Docker quando você aprovar, configurar a propagação de montagem FUSE de forma persistente, fazer login no registro do patrocinador, criar o projeto do Compose, rodar o seletor de provedor e verificar o resultado:
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/install-docker.sh | bash
 ```
 
-Arquivos e configurações existentes do Compose são preservados. As seções abaixo mostram cada passo para quem prefere a rota manual.
+Arquivos e configs existentes do Compose são preservados. As seções abaixo mostram cada passo para quem prefere a rota manual.
 
 ## O que o instalador faz em um contêiner {#what-the-installer-does-in-a-container}
 

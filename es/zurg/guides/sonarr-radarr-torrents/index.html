@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062248605">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769048985">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062248605" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769048985" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062248605" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062248605" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769048985" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769048985" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -545,7 +545,6 @@ fedcba9876543210fedcba9876543210
 <li><strong>La clave como contraseña</strong> en <code translate="no" v-pre>auth/login</code>, con cualquier nombre de usuario. Úsala si prefieres rellenar Username y Password.</li>
 <li><strong>El usuario y la contraseña del propio panel de zurg</strong>, si <code translate="no" v-pre>username:</code> y <code translate="no" v-pre>password:</code> están definidos en <code translate="no" v-pre>config.yml</code>.</li>
 </ul>
-<p>(Una traducción anterior fue rechazada: los fragmentos de código no coincidían. Mantén la estructura exactamente.)</p>
 <h2 id="3-prove-it-answers">3. Comprueba que responde</h2>
 <p>Haz esto antes de tocar Sonarr. Diez segundos, y te dice si el fallo está en zurg o en el *arr durante el resto de la configuración.</p>
 <doc-tabs>
@@ -1178,6 +1177,7 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 <p><strong>El *arr no dice nada si ha copiado.</strong> La importación se marca como correcta en cualquiera de los dos casos. Un move aparece como una línea <code translate="no" v-pre>MOVE __magic__</code> en el log de zurg. Una copia a través del propio mount de zurg cae en <code translate="no" v-pre>data/local</code>, y zurg la encuentra allí en unos dos minutos, la convierte de nuevo en una colocación, borra la copia y registra <code translate="no" v-pre>A client copied …</code> con un banner en el dashboard. Una copia a través de un mount propio es un <code translate="no" v-pre>PUT</code> con el número total de bytes de la release, y zurg lo rechaza. Los bytes de la descarga que costó la copia no se pueden recuperar.</p>
 <p><strong>Use Hardlinks instead of Copy</strong> no es un sustituto: el cliente solo lo consulta una vez que ya ha decidido copiar, así que no puede convertir una copia en un move.</p>
 <h2 id="timeouts-and-cached-only-mode">Timeouts y modo solo-cacheado</h2>
+<p>Por defecto, zurg solo acepta una solicitud si la cuenta ya tiene el contenido en caché. Desactiva eso y una solicitud no cacheada se descarga en la cuenta. Si una descarga deja de avanzar, sale de esa cuenta y se le ofrece a la siguiente.</p>
 <div id="timeouts-and-cached-only-mode-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">qbittorrent:
   cached_only: true
@@ -1185,8 +1185,8 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 </doc-codeblock></div>
 <retype-table copy-text="| Ajuste | Qué hace |
 |---|---|
-| `cached_only: true` | Es el valor por defecto. Un envío solo se acepta en una cuenta que ya tenga el contenido en caché, y si no, se rechaza directamente. `download_timeout_mins` no se usa. |
-| `cached_only: false` | Un envío no cacheado se descarga en la cuenta. Si pasan `download_timeout_mins` (por defecto quince) sin que avance, se descarta y se prueba la siguiente cuenta. Un tiempo de espera negativo nunca se rinde. |">
+| `cached_only: true` | El valor por defecto. Una solicitud solo se acepta en una cuenta que ya tiene el contenido, y se rechaza sin más en otro caso. `download_timeout_mins` no se usa. |
+| `cached_only: false` | Una solicitud no cacheada se descarga en la cuenta. Si pasa `download_timeout_mins` (por defecto quince) sin avanzar, se abandona y se prueba la siguiente cuenta. Un timeout negativo nunca abandona. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1198,29 +1198,29 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 <tbody>
 <tr>
 <td><code translate="no" v-pre>cached_only: true</code></td>
-<td>Es el valor por defecto. Un envío solo se acepta en una cuenta que ya tenga el contenido en caché, y si no, se rechaza directamente. <code translate="no" v-pre>download_timeout_mins</code> no se usa.</td>
+<td>El valor por defecto. Una solicitud solo se acepta en una cuenta que ya tiene el contenido, y se rechaza sin más en otro caso. <code translate="no" v-pre>download_timeout_mins</code> no se usa.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>cached_only: false</code></td>
-<td>Un envío no cacheado se descarga en la cuenta. Si pasan <code translate="no" v-pre>download_timeout_mins</code> (por defecto quince) sin que avance, se descarta y se prueba la siguiente cuenta. Un tiempo de espera negativo nunca se rinde.</td>
+<td>Una solicitud no cacheada se descarga en la cuenta. Si pasa <code translate="no" v-pre>download_timeout_mins</code> (por defecto quince) sin avanzar, se abandona y se prueba la siguiente cuenta. Un timeout negativo nunca abandona.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><strong>Configuraciones antiguas.</strong> Antes de que existiera <code translate="no" v-pre>cached_only</code>, el modo solo en caché se escribía como <code translate="no" v-pre>download_timeout_mins: 0</code>. Una configuración que escribe <code translate="no" v-pre>download_timeout_mins</code> y no <code translate="no" v-pre>cached_only</code> mantiene ese significado: <code translate="no" v-pre>0</code> es solo en caché y cualquier otro valor descarga. Si se escriben los dos y no coinciden, <code translate="no" v-pre>cached_only</code> gana y zurg muestra una advertencia al arrancar.</p>
-<p><strong>Qué cuenta como avance</strong> es un cambio de etapa o un aumento del progreso, medido por la fracción en bruto que informa la cuenta y no por porcentaje entero. Un uno por ciento de una release de 100 GB son mil millones de bytes, es decir, un gigabyte. Una release que la cuenta está descomprimiendo no cuenta para el reloj: esa etapa se queda en la misma cifra todo el tiempo que haga falta.</p>
-<p><strong>Quince se midió, no se eligió.</strong> AllDebrid deja un trabajo sano en su propia cola con todos los contadores a cero. En dos pruebas de dos, el trabajo se quedó ahí 580 y 622 segundos antes de descargarse en segundos y terminar. Un valor por defecto de diez minutos los habría descartado a los dos. Las capturas, y la tabla que relaciona las palabras propias de cada cuenta con los cinco estados que entienden los *arrs, están en <a href="../../internals/torrent-lifecycle/">Ciclo de vida del torrent</a>.</p>
-<p><strong>Qué borra un tiempo de espera.</strong> La instancia de esa cuenta, y solo esa: el borrado alcanza únicamente a una instancia que zurg añadió por sí mismo para este envío y que nunca terminó, y a nada más. Cuando no queda ninguna cuenta, el envío se marca con error y el motivo nombra cada cuenta y lo que hizo.</p>
-<p><strong>Un torrent que borras a mano en la cuenta</strong> pasa el envío a la siguiente cuenta de inmediato. Los seis servicios indican claramente cuándo un torrent ya no existe.</p>
-<p><strong>Todo el añadido tiene un presupuesto de 75 segundos.</strong> Los *arrs cancelan un <code translate="no" v-pre>torrents/add</code> a los 100 segundos y notifican la expiración como un fallo de conexión, sin forma de aumentarlo. Todas las cuentas comparten ese único plazo, así que tres cuentas caben cómodamente y una cuarta recibe lo que las tres anteriores no gastaron.</p>
-<p><strong>El modo solo en caché</strong> rechaza dentro del añadido, y ese rechazo es la única señal a la que reaccionan los *arrs: fallan el envío y pasan a la siguiente release de la lista. Todo lo que ocurre después del añadido les llega como una advertencia de descarga en curso, y esperan. Así se pregunta a cada cuenta:</p>
+<p><strong>Configuraciones antiguas.</strong> Antes de que existiera <code translate="no" v-pre>cached_only</code>, el modo solo caché se escribía <code translate="no" v-pre>download_timeout_mins: 0</code>. Una configuración que escribe <code translate="no" v-pre>download_timeout_mins</code> y no <code translate="no" v-pre>cached_only</code> mantiene ese significado: <code translate="no" v-pre>0</code> es solo caché y cualquier otro valor descarga. Si se escriben ambos y no coinciden, <code translate="no" v-pre>cached_only</code> gana y zurg registra un aviso al arrancar.</p>
+<p><strong>Qué cuenta como avanzar</strong> es un cambio de etapa o un aumento del progreso, medido sobre la fracción sin redondear que informa la cuenta y no sobre el porcentaje entero: un uno por ciento de una release de 100 GB es un gigabyte. Una release que la cuenta está descomprimiendo queda exenta del reloj: esa etapa se mantiene en la misma cifra todo el tiempo que haga falta.</p>
+<p><strong>Quince se ha medido, no elegido.</strong> AllDebrid deja un trabajo sano en su propia cola con todos los contadores a cero. Dos de dos ejecuciones se quedaron ahí 580 y 622 segundos antes de descargar en segundos y terminar. Un valor por defecto de diez minutos habría abandonado las dos. Las capturas, y la tabla que asigna las palabras de cada cuenta a los cinco estados que entienden los *arrs, están en <a href="../../internals/torrent-lifecycle/">Ciclo de vida del torrent</a>.</p>
+<p><strong>Qué borra un timeout.</strong> La instancia en esa cuenta, y solo esa: el borrado llega a una instancia que zurg añadió por sí mismo para esta solicitud y que nunca terminó, y a nada más. Cuando no queda ninguna cuenta, la solicitud se informa con error y un motivo que nombra cada cuenta y lo que hizo.</p>
+<p><strong>Si borras a mano un torrent en la cuenta</strong>, la solicitud pasa de inmediato a la siguiente cuenta. Los seis servicios indican claramente cuándo un torrent ya no existe.</p>
+<p><strong>Todo el añadido tiene un presupuesto de 75 segundos.</strong> Los *arrs cancelan un <code translate="no" v-pre>torrents/add</code> a los 100 segundos y notifican la expiración como un fallo de conexión, sin forma de subir ese límite. Todas las cuentas comparten el mismo plazo, así que tres cuentas caben holgadas y una cuarta recibe lo que las tres primeras no gastaron.</p>
+<p><strong>El modo solo caché rechaza dentro del añadido.</strong> Un rechazo ahí es la única señal en la que actúan los *arrs: fallan la solicitud y pasan a la siguiente release de la lista. Todo lo que ocurre después del añadido les llega como un aviso de descarga en curso, y esperan a que termine. Así se pregunta a cada cuenta:</p>
 <retype-table copy-text="| Cuenta | Cómo lo pregunta zurg |
 |---|---|
-| TorBox | Un magnet con `add_only_if_cached=true`, así que un fallo no añade nada. Aun así gasta una de las 60 adiciones no cacheadas por hora de TorBox. |
+| TorBox | Un magnet con `add_only_if_cached=true`, así que un fallo no añade nada. Aun así gasta una de las 60 altas no cacheadas por hora de TorBox. |
 | Debrid-Link | El info hash desnudo, que Debrid-Link rechaza sin añadir nada cuando no tiene el contenido. |
-| AllDebrid, Offcloud | La propia adición responde: el servicio indica en la respuesta si ya tenía el contenido, y si no lo tenía, se borra enseguida. |
-| Real-Debrid, Premiumize | Se añade el torrent, se seleccionan sus archivos y se vigila durante hasta cinco segundos. El contenido en caché termina casi al instante (entre 0.4 y 1.5 segundos después de seleccionar los archivos en Real-Debrid). Lo que siga en marcha a los cinco segundos es una descarga real y se borra. |">
+| AllDebrid, Offcloud | La propia petición de añadido responde: el servicio indica en la respuesta si ya tenía el contenido, y un fallo se borra de inmediato. |
+| Real-Debrid, Premiumize | Se añade el torrent, se seleccionan sus archivos y se vigila hasta cinco segundos. El contenido en caché se completa casi al instante (de 0,4 a 1,5 segundos tras la selección de archivos en Real-Debrid). Lo que siga en marcha a los cinco segundos es una descarga real y se borra. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1232,7 +1232,7 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 <tbody>
 <tr>
 <td>TorBox</td>
-<td>Un magnet con <code translate="no" v-pre>add_only_if_cached=true</code>, así que un fallo no añade nada. Aun así gasta una de las 60 adiciones no cacheadas por hora de TorBox.</td>
+<td>Un magnet con <code translate="no" v-pre>add_only_if_cached=true</code>, así que un fallo no añade nada. Aun así gasta una de las 60 altas no cacheadas por hora de TorBox.</td>
 </tr>
 <tr>
 <td>Debrid-Link</td>
@@ -1240,17 +1240,17 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 </tr>
 <tr>
 <td>AllDebrid, Offcloud</td>
-<td>La propia adición responde: el servicio indica en la respuesta si ya tenía el contenido, y si no lo tenía, se borra enseguida.</td>
+<td>La propia petición de añadido responde: el servicio indica en la respuesta si ya tenía el contenido, y un fallo se borra de inmediato.</td>
 </tr>
 <tr>
 <td>Real-Debrid, Premiumize</td>
-<td>Se añade el torrent, se seleccionan sus archivos y se vigila durante hasta cinco segundos. El contenido en caché termina casi al instante (entre 0.4 y 1.5 segundos después de seleccionar los archivos en Real-Debrid). Lo que siga en marcha a los cinco segundos es una descarga real y se borra.</td>
+<td>Se añade el torrent, se seleccionan sus archivos y se vigila hasta cinco segundos. El contenido en caché se completa casi al instante (de 0,4 a 1,5 segundos tras la selección de archivos en Real-Debrid). Lo que siga en marcha a los cinco segundos es una descarga real y se borra.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>zurg no consulta <code translate="no" v-pre>checkcached</code> de TorBox ni las demás búsquedas de caché. Esas indican si el servicio tiene el contenido, no si tu cuenta acaba teniendo una copia utilizable.</p>
+<p>zurg no consulta el <code translate="no" v-pre>checkcached</code> de TorBox ni las demás consultas de caché. Dicen si el servicio tiene el contenido, no si tu cuenta termina teniendo una copia utilizable.</p>
 <h2 id="what-works-and-what-does-not">Qué funciona y qué no</h2>
 <p>Funciona:</p>
 <ul>

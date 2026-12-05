@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062301381">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769111136">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062301381" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769111136" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062301381" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062301381" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769111136" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769111136" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -731,21 +731,19 @@ Para uma biblioteca local, coloque os manifests portáteis no diretório de font
 <p><strong>Um torrent em seed ocupa um dos slots ativos do seu plano enquanto estiver fazendo seed.</strong> O TorBox conta um torrent em seed da mesma forma que um torrent baixando. Os planos permitem 3, 5 ou 10 ao mesmo tempo (Essential, Standard, Pro) e fazem seed por até 24 horas, 14 dias ou 30 dias. Quando todos os slots estiverem ocupados por torrents em seed, novas capturas e reparos nessa conta ficam parados até que um slot seja liberado, seja quando o tempo de seed do torrent acabar, seja quando você o excluir no TorBox. O seed também conta como upload para os limites de uso justo do TorBox. Com <code translate="no" v-pre>never</code>, nada disso acontece, por isso é o padrão.</p>
 <p><code translate="no" v-pre>auto</code> não envia ao TorBox nenhuma preferência de seeding, então vale o que a configuração de seeding da sua conta disser. Em uma conta em que ninguém tenha mudado isso, vale o Auto do próprio TorBox. <code translate="no" v-pre>always</code> e <code translate="no" v-pre>never</code> substituem a configuração da conta apenas para os torrents que o zurg adiciona e não mexem no resto da conta.</p>
 <h4 id="usenet-accounts">Contas de Usenet</h4>
-<p>O tipo <code translate="no" v-pre>nzb</code> é Usenet, não um serviço debrid: arquivos <code translate="no" v-pre>.nzb</code> colocados no diretório <code translate="no" v-pre>nzbs/</code> viram torrents na biblioteca, e as leituras são atendidas buscando artigos do seu servidor de notícias e decodificando-os sob demanda.</p>
-<p>Só é aceita uma entrada <code translate="no" v-pre>nzb</code> habilitada, já que duas leriam o mesmo diretório. Servidores de notícias extras vão em <code translate="no" v-pre>nntp.servers</code> dessa entrada, onde servem a mesma biblioteca em vez de uma segunda cópia dela.</p>
-<p>Uma entrada <code translate="no" v-pre>nzb</code> ao lado de uma <a href="../../providers/torbox-nzb/"><code translate="no" v-pre>torbox_nzb</code></a> também é recusada pelo mesmo motivo. Rode esse tipo em uma instância própria, com seu próprio diretório de trabalho.</p>
+<p>O tipo <code translate="no" v-pre>nzb</code> é Usenet, não um serviço debrid: os arquivos <code translate="no" v-pre>.nzb</code> colocados no diretório <code translate="no" v-pre>nzbs/</code> viram torrents na biblioteca, e as leituras são atendidas buscando artigos do seu servidor de notícias e decodificando-os sob demanda. Só é suportada uma entrada <code translate="no" v-pre>nzb</code> habilitada, já que as duas escaneariam o mesmo diretório. Servidores de notícias extras vão em <code translate="no" v-pre>nntp.servers</code> dessa entrada, onde atendem à mesma biblioteca em vez de uma segunda cópia dela. Uma entrada <code translate="no" v-pre>nzb</code> ao lado de uma <a href="../../providers/torbox-nzb/"><code translate="no" v-pre>torbox_nzb</code></a> é recusada pelo mesmo motivo. Rode esse tipo em uma instância própria, com seu próprio diretório de trabalho.</p>
 <retype-table copy-text="| Opção | Tipo | Padrão | Descrição |
-|--------|------|---------|-------------|
-| `host` | texto | *(obrigatório)* | O nome do host do servidor de notícias, ex.: `news.example.com`. |
-| `port` | inteiro | `563` com TLS, `119` sem | A porta do servidor de notícias. |
-| `tls` | booleano | `false` | Envolve a conexão em TLS. |
-| `username` | texto | `&quot;&quot;` | O nome de usuário da conta. |
-| `password` | texto | `&quot;&quot;` | A senha da conta. |
-| `connections` | inteiro | `8` | O limite de conexões simultâneas da conta. O zurg lê nesse número — uma conexão carrega só uma fração da velocidade do plano, então o streaming usa todo o limite em vez de buscar um artigo por vez. Passar do que o plano permite faz as conexões serem recusadas, então defina o valor real. |
-| `pipeline_depth` | inteiro | `4` | Quantos artigos o zurg pede de uma vez em uma conexão. O limite é 8. Defina como `1` para um servidor que não aguenta vários comandos em andamento. O zurg cai para 1 sozinho, com um aviso, quando os lotes continuam se rompendo. |
-| `socket_receive_buffer_kb` | inteiro | não definido | Fixa o buffer de recepção do kernel de cada conexão neste tanto de KiB. Deixe sem definir. Um buffer fixo é um que o kernel para de ajustar. No Linux, isso mantém a janela de recepção perto de 64 KiB e custa a maior parte da velocidade da conta em qualquer link com latência. Existe para kernels que nunca ajustam ou cujo teto está configurado baixo demais. |
-| `cache_size_mb` | inteiro | `512` | Quanto dado de artigo decodificado fica guardado na memória, somando todos os arquivos sendo lidos, e não por arquivo. |
-| `servers` | lista | `[]` | Outras contas de notícias para usar como fallback, artigo por artigo. Veja [mais de um servidor de notícias](#more-than-one-news-server). |">
+|--------|------|---------|-----------|
+| `host` | string | *(obrigatório)* | O nome do host do servidor de notícias, por exemplo `news.example.com`. |
+| `port` | int | `563` com TLS, `119` sem | A porta do servidor de notícias. |
+| `tls` | bool | `false` | Envolve a conexão em TLS. |
+| `username` | string | `&quot;&quot;` | O nome de usuário da conta. |
+| `password` | string | `&quot;&quot;` | A senha da conta. |
+| `connections` | int | `8` | O limite de conexões simultâneas da conta. O zurg lê usando esse número. Uma conexão carrega só uma fração da velocidade do plano, então o streaming precisa usar todo o limite, e não buscar um artigo por vez. Passar do que o plano permite faz as conexões serem recusadas, então coloque o número real. |
+| `pipeline_depth` | int | `4` | Quantos artigos o zurg pede de uma vez em uma mesma conexão. O máximo é 8. Use `1` para um servidor que não aguenta vários comandos em andamento. O zurg passa para 1 sozinho, com um aviso, quando os lotes continuam falhando. |
+| `socket_receive_buffer_kb` | int | não definido | Fixa o buffer de recebimento do kernel de cada conexão neste tamanho em KiB. Deixe não definido. Um buffer fixo é um que o kernel para de ajustar. No Linux, isso mantém a janela de recebimento perto de 64 KiB e custa a maior parte da velocidade da conta em qualquer link com alguma latência. Ele existe para kernels que nunca ajustam ou cujo teto está configurado baixo demais. |
+| `cache_size_mb` | int | `512` | Quantos dados de artigos decodificados ficam guardados na memória, somando todos os arquivos sendo lidos, e não por arquivo. |
+| `servers` | list | `[]` | Contas extras de notícias para usar como alternativa, artigo por artigo. Veja [mais de um servidor de notícias](#more-than-one-news-server). |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -759,63 +757,63 @@ Para uma biblioteca local, coloque os manifests portáteis no diretório de font
 <tbody>
 <tr>
 <td><code translate="no" v-pre>host</code></td>
-<td>texto</td>
+<td>string</td>
 <td><em>(obrigatório)</em></td>
-<td>O nome do host do servidor de notícias, ex.: <code translate="no" v-pre>news.example.com</code>.</td>
+<td>O nome do host do servidor de notícias, por exemplo <code translate="no" v-pre>news.example.com</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>port</code></td>
-<td>inteiro</td>
+<td>int</td>
 <td><code translate="no" v-pre>563</code> com TLS, <code translate="no" v-pre>119</code> sem</td>
 <td>A porta do servidor de notícias.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>tls</code></td>
-<td>booleano</td>
+<td>bool</td>
 <td><code translate="no" v-pre>false</code></td>
 <td>Envolve a conexão em TLS.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>username</code></td>
-<td>texto</td>
+<td>string</td>
 <td><code translate="no" v-pre>&quot;&quot;</code></td>
 <td>O nome de usuário da conta.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>password</code></td>
-<td>texto</td>
+<td>string</td>
 <td><code translate="no" v-pre>&quot;&quot;</code></td>
 <td>A senha da conta.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>connections</code></td>
-<td>inteiro</td>
+<td>int</td>
 <td><code translate="no" v-pre>8</code></td>
-<td>O limite de conexões simultâneas da conta. O zurg lê nesse número — uma conexão carrega só uma fração da velocidade do plano, então o streaming usa todo o limite em vez de buscar um artigo por vez. Passar do que o plano permite faz as conexões serem recusadas, então defina o valor real.</td>
+<td>O limite de conexões simultâneas da conta. O zurg lê usando esse número. Uma conexão carrega só uma fração da velocidade do plano, então o streaming precisa usar todo o limite, e não buscar um artigo por vez. Passar do que o plano permite faz as conexões serem recusadas, então coloque o número real.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>pipeline_depth</code></td>
-<td>inteiro</td>
+<td>int</td>
 <td><code translate="no" v-pre>4</code></td>
-<td>Quantos artigos o zurg pede de uma vez em uma conexão. O limite é 8. Defina como <code translate="no" v-pre>1</code> para um servidor que não aguenta vários comandos em andamento. O zurg cai para 1 sozinho, com um aviso, quando os lotes continuam se rompendo.</td>
+<td>Quantos artigos o zurg pede de uma vez em uma mesma conexão. O máximo é 8. Use <code translate="no" v-pre>1</code> para um servidor que não aguenta vários comandos em andamento. O zurg passa para 1 sozinho, com um aviso, quando os lotes continuam falhando.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>socket_receive_buffer_kb</code></td>
-<td>inteiro</td>
+<td>int</td>
 <td>não definido</td>
-<td>Fixa o buffer de recepção do kernel de cada conexão neste tanto de KiB. Deixe sem definir. Um buffer fixo é um que o kernel para de ajustar. No Linux, isso mantém a janela de recepção perto de 64 KiB e custa a maior parte da velocidade da conta em qualquer link com latência. Existe para kernels que nunca ajustam ou cujo teto está configurado baixo demais.</td>
+<td>Fixa o buffer de recebimento do kernel de cada conexão neste tamanho em KiB. Deixe não definido. Um buffer fixo é um que o kernel para de ajustar. No Linux, isso mantém a janela de recebimento perto de 64 KiB e custa a maior parte da velocidade da conta em qualquer link com alguma latência. Ele existe para kernels que nunca ajustam ou cujo teto está configurado baixo demais.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>cache_size_mb</code></td>
-<td>inteiro</td>
+<td>int</td>
 <td><code translate="no" v-pre>512</code></td>
-<td>Quanto dado de artigo decodificado fica guardado na memória, somando todos os arquivos sendo lidos, e não por arquivo.</td>
+<td>Quantos dados de artigos decodificados ficam guardados na memória, somando todos os arquivos sendo lidos, e não por arquivo.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>servers</code></td>
-<td>lista</td>
+<td>list</td>
 <td><code translate="no" v-pre>[]</code></td>
-<td>Outras contas de notícias para usar como fallback, artigo por artigo. Veja <doc-anchor-trigger to="#more-than-one-news-server">mais de um servidor de notícias</doc-anchor-trigger>.</td>
+<td>Contas extras de notícias para usar como alternativa, artigo por artigo. Veja <doc-anchor-trigger to="#more-than-one-news-server">mais de um servidor de notícias</doc-anchor-trigger>.</td>
 </tr>
 </tbody>
 </table>
@@ -1525,11 +1523,12 @@ watchlist:
 </retype-table>
 <p>Um item com várias versões é avaliado como uma unidade: se uma versão ainda estiver em reparo, a entrada inteira é mantida, e uma entrada só é considerada morta quando todas as versões estiverem mortas. Uma consulta que falha nunca é motivo para apagar nada: tudo que o zurg não consegue confirmar é tratado pela janela de idade abaixo, exatamente como antes.</p>
 <h4 id="the-trash-icon-is-a-status-so-removal-waits">O ícone da lixeira é um status, então a remoção espera</h4>
+<p>Plex tem três estados, e só o do meio aparece como problema:</p>
 <retype-table copy-text="| Estado | O que você vê |
 |---|---|
-| Live | um item normal que toca |
-| **Trashed** | o item **continua na sua biblioteca e continua sendo contado**, em cinza, com um **ícone de lixeira vermelho**, e não toca |
-| Purged | nada: o item foi removido do Plex por completo |">
+| Live | uma entrada normal que reproduz |
+| **Trashed** | a entrada **continua na sua biblioteca e continua sendo contada**, esmaecida, com um **ícone vermelho de lixeira**, e não reproduz |
+| Purged | nada — a entrada sumiu totalmente do Plex |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1541,24 +1540,24 @@ watchlist:
 <tbody>
 <tr>
 <td>Live</td>
-<td>um item normal que toca</td>
+<td>uma entrada normal que reproduz</td>
 </tr>
 <tr>
 <td><strong>Trashed</strong></td>
-<td>o item <strong>continua na sua biblioteca e continua sendo contado</strong>, em cinza, com um <strong>ícone de lixeira vermelho</strong>, e não toca</td>
+<td>a entrada <strong>continua na sua biblioteca e continua sendo contada</strong>, esmaecida, com um <strong>ícone vermelho de lixeira</strong>, e não reproduz</td>
 </tr>
 <tr>
 <td>Purged</td>
-<td>nada: o item foi removido do Plex por completo</td>
+<td>nada — a entrada sumiu totalmente do Plex</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>O ícone de lixeira é o único aviso de que um conteúdo sumiu, e apagar o item leva esse aviso junto: o item deixa de parecer quebrado e simplesmente deixa de existir. Por isso, um item que o zurg não tem veredito sobre fica intacto até ter exibido o ícone por <code translate="no" v-pre>plex_trash_sweep_min_age_days</code>. Esse período é a sua chance de ver o item e buscá-lo de novo. Qualquer coisa que continue quebrada depois disso era lixo que valia a pena limpar.</p>
-<p>Ele também funciona como uma terceira camada de segurança, além dos limites e da verificação do mount. Um problema passageiro no mount se resolve muito antes de esse período acabar.</p>
-<p>O período de espera vale <strong>apenas para a remoção</strong>. Um reparo coloca de volta na biblioteca um item que pode ser tocado, então ele acontece na próxima varredura, independentemente disso: esperar deixaria um item funcionando com ícone de lixeira à toa.</p>
-<p>Nenhum desses estados mexe nos arquivos. O arquivo já tinha sumido do mount, e foi isso que causou o tombstone. Nada é apagado da sua conta de debrid.</p>
+<p>O ícone da lixeira é o único aviso de que um conteúdo sumiu, e purgar a entrada leva esse aviso junto: o item deixa de aparecer como quebrado e simplesmente deixa de existir. Por isso, uma entrada sobre a qual o zurg não tem veredito fica intocada até ter carregado o ícone por <code translate="no" v-pre>plex_trash_sweep_min_age_days</code>. Essa janela é sua chance de ver o item e baixá-lo de novo. Qualquer coisa que continue quebrada depois disso era lixo que valia a pena limpar.</p>
+<p>Ela também funciona como uma terceira camada de segurança, por baixo dos limites e da verificação do mount: um problema passageiro no mount se resolve muito antes de a janela acabar.</p>
+<p>O período de carência vale <strong>só para a remoção</strong>. Um reparo coloca de volta na biblioteca um item reproduzível, então ele acontece na próxima varredura de qualquer forma: esperar deixaria um item que funciona com o ícone de lixeira à toa.</p>
+<p>Nenhum desses estados mexe nos arquivos. O arquivo já tinha sumido do mount — foi isso que causou o tombstone — e nada é apagado da sua conta de debrid.</p>
 <h4 id="when-it-refuses-to-run">Quando ele se recusa a rodar</h4>
 <ul>
 <li>O zurg não está gerenciando o rclone (<code translate="no" v-pre>rclone_enabled: false</code>). Ele não pode garantir um mount que não é dele, então &quot;o arquivo está faltando&quot; não quer dizer nada.</li>
@@ -2972,7 +2971,6 @@ union_writable: &quot;local&quot;</code></pre>
   - &quot;--vfs-read-chunk-size=2M&quot;  # Smaller chunks</code></pre>
 </doc-codeblock></div>
 <p>Flags de RC (<code translate="no" v-pre>--rc</code>, <code translate="no" v-pre>--rc-addr</code> e qualquer outra que comece com <code translate="no" v-pre>rc-</code>) são rejeitadas: o zurg executa o controle remoto do rclone por conta própria para invalidar o cache do VFS quando a biblioteca muda.</p>
-<p>(Uma tradução anterior foi rejeitada: os trechos de código não batiam. Mantenha a estrutura exatamente como está.)</p>
 <h3 id="user-agent--network">User Agent e Rede</h3>
 <retype-table copy-text="| Opção | Tipo | Padrão | Descrição |
 |--------|------|---------|-----------|

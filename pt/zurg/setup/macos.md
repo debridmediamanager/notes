@@ -51,22 +51,24 @@ Verifique:
 
 ## Recomendado: deixe o zurg concluir a configuração {#recommended-let-zurg-finish-the-setup}
 
+Dentro do diretório extraído, execute:
+
 ```bash
 ./zurg setup
 ./zurg doctor
 ```
 
-`setup` pergunta quais provedores você quer configurar. Escolha um ou vários entre Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link e Offcloud, na ordem de prioridade. Por exemplo, digite `2,4` para TorBox seguido de Usenet. Ele pede apenas as credenciais dos provedores escolhidos, cria o `config.yml` com modo `0600`, baixa o rclone (e o ffprobe, a menos que você já tenha um no seu PATH), prepara o `/Volumes/Zurg` e instala a inicialização automática.
+O `setup` pergunta quais provedores você quer configurar. Escolha um ou vários entre Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link e Offcloud, na ordem de prioridade. Por exemplo, digite `2,4` para TorBox seguido de Usenet. Ele pede só as credenciais dos provedores escolhidos, cria o `config.yml` com modo `0600`, baixa o rclone (e o ffprobe, a menos que já exista um no seu PATH), prepara `/Volumes/Zurg` e instala o início automático.
 
-Ele escolhe um LaunchAgent quando o usuário atual tem um domínio GUI do launchd. Em um Mac sem interface gráfica, sem nenhum usuário logado, ele instala um LaunchDaemon do sistema que continua executando o zurg como o usuário atual. Esse caminho não exige login automático.
+Ele escolhe um LaunchAgent quando o usuário atual tem um domínio GUI do launchd. Em um Mac headless, sem nenhum usuário GUI logado, ele instala um LaunchDaemon do sistema que, mesmo assim, roda o zurg como o usuário atual. Esse caminho não exige login automático.
 
-A verificação de pré-requisitos diferencia um pacote macFUSE instalado de uma extensão que o macOS realmente consegue carregar. Em Macs com Apple silicon, a primeira instalação do macFUSE pode exigir uma alteração de segurança única no Recovery, a aprovação em **System Settings > Privacy & Security** e uma reinicialização. Nenhum instalador consegue contornar essas confirmações.
+A verificação de pré-requisitos diferencia um pacote macFUSE instalado de uma extensão que o macOS realmente consegue carregar. Em Macs com Apple silicon, a primeira instalação do macFUSE ainda pode exigir uma mudança de segurança única no Recovery, a aprovação em **System Settings > Privacy & Security** e uma reinicialização. Nenhum instalador consegue contornar essas confirmações.
 
-O setup pode ser executado novamente com segurança. Ele atualiza o serviço do launchd gerado, mas não substitui um `config.yml` que já exista.
+Dá para rodar o setup de novo sem problemas. Ele atualiza o serviço launchd gerado, mas não substitui um `config.yml` que já exista.
 
-Antes de fazer streaming pelo mount, abra o `config.yml` ou o Dashboard em `http://localhost:9999/config/` e defina `--vfs-cache-max-size` e `--vfs-cache-min-free-space` em `rclone_extra_args`. Mantenha o tamanho máximo abaixo da metade do espaço livre atual em disco e reserve pelo menos `20G` com a configuração de espaço livre mínimo. Depois, execute `./zurg service restart`.
+Antes de fazer streaming pelo mount, abra o `config.yml` ou o Dashboard em `http://localhost:9999/config/` e defina `--vfs-cache-max-size` e `--vfs-cache-min-free-space` em `rclone_extra_args`. Mantenha o máximo abaixo da metade do espaço livre atual em disco e reserve pelo menos `20G` com a configuração de espaço livre mínimo. Depois, execute `./zurg service restart`.
 
-O restante desta página explica a configuração do config e a configuração do Plex. Os passos 3, 4, 5 e 7 são a alternativa manual e podem ser ignorados depois que o `zurg setup` for concluído com sucesso.
+O restante desta página explica a configuração e a configuração do Plex. Os passos 3, 4, 5 e 7 são a alternativa manual e podem ser pulados depois que o `zurg setup` concluir com sucesso.
 
 ## Passo 3: Configurar o zurg manualmente {#step-3-configure-zurg-manually}
 

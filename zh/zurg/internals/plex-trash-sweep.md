@@ -220,44 +220,42 @@ Sweep 会先把 Plex 路径解析为 zurg 文件，然后按以下规则处理�
 
 | # | 步骤 | 文件 |
 |---|---|---|
-| 0 | 在删除任何内容之前，先对真实库做一次试运行（dry-run）计数，确认永久/可恢复的划分是正确的门槛 | — |
-| 1 | `AllFilesBroken()` 加单元测试（空版本、混合、全部损坏、全部已删除） | `internal/torrent/` |
-| 2 | 只读状态查询：路径 → 种子 → 文件，返回一个小的判定值 | `internal/torrent/` 或 `internal/plexsweep/` 中的新文件 |
-| 3 | 定义判定类型（`StatusOK`、`StatusRecoverable`、`StatusPermanentlyDead`、`StatusUnknown`），让清理逻辑不直接处理 zurg 内部细节 | `internal/plexsweep` |
-| 4 | 把查询接入 `Sweeper`，通过接口实现，和 `Mount`/`Library`/`Trash` 现在的做法一样 | `internal/plexsweep/sweep.go` |
-| 5 | 应用决策表；保留时间窗口作为 `StatusUnknown` 的回退方案 | `internal/plexsweep/sweep.go` |
+| 0 | 在对真实库做任何删除之前，先用试运行计数确认"永久/可恢复"的划分是正确的门槛 | — |
+| 1 | `AllFilesBroken()` + 单元测试（空版本、混合、全部损坏、全部已删除） | `internal/torrent/` |
+| 2 | 只读状态查询：path → torrent → file，返回一个简单的判定值 | 在 `internal/torrent/` 或 `internal/plexsweep/` 中新建文件 |
+| 3 | 定义判定类型（`StatusOK`、`StatusRecoverable`、`StatusPermanentlyDead`、`StatusUnknown`），这样清理逻辑就不需要直接处理 zurg 内部细节 | `internal/plexsweep` |
+| 4 | 按 `Mount`/`Library`/`Trash` 现在的做法，通过接口把查询接入 `Sweeper` | `internal/plexsweep/sweep.go` |
+| 5 | 应用决策表；保留时间窗口，作为 `StatusUnknown` 的回退方案 | `internal/plexsweep/sweep.go` |
 | 6 | 在调用处注入 `TorrentManager` | `internal/app.go` |
-| 7 | 测试：决策表的每一行各一个，外加一个查询失败的测试，证明无法解析的情况绝不会删除 | `internal/plexsweep/sweep_test.go` |
-| 8 | 文档：`docs/config.md`、`config.example.yml`、`docs/CHANGELOG.md`，并重新措辞仪表盘标签 | 文档 + 模板 |
+| 7 | 测试：决策表的每一行各写一个测试，外加一个查询失败的测试，证明无法解析时绝不删除 | `internal/plexsweep/sweep_test.go` |
+| 8 | 文档：`docs/config.md`、`config.example.yml`、`docs/CHANGELOG.md`，并修改仪表盘标签的措辞 | 文档 + 模板 |
 
-排序说明：步骤 1–3 是纯新增，不改变行为，可以合并为一次提交；步骤 5 是唯一会改变删除内容的一步。
+排序说明：步骤 1–3 是纯新增，不改变行为，可以合并成一次提交；只有步骤 5 会改变删除的内容。
+
+---
 
 ## 6. 风险与待解决问题 {#6-risks-and-open-questions}
 
-1. **接线顺序。** 已确认:`startPlexTrashSweep` 在 `internal/app.go:268` 被调用,而 `TorrentManager` 在 `internal/app.go:285` 才被构造,排在它之后。调用必须移到它之后,或者改用 setter。需要检查是否有其他东西依赖当前的位置。
+1. **接线顺序。** 已确认：`startPlexTrashSweep` 在 `internal/app.go:268` 被调用，而 `TorrentManager` 在 `internal/app.go:285` 才被创建，位置在它之后。这个调用必须移到后面，或者改用 setter。还需要检查是否有其他代码依赖当前的位置。
+2. **查找时的歧义。** 两个种子的键会与同一个路径组件相撞。解决办法：如果匹配到的候选项超过一个，就视为 `StatusUnknown`，而不是随便挑一个。
+3. **`only_show_the_biggest_file`。** 电影目录会隐藏部分文件，所以 Plex 路径指向的文件，可能不是 zurg 实际会提供的那个。查找时不能假设 Plex 的文件名会原样出现在 `File.Path` 中。
+4. **开销。** 每次扫描都构建键索引，开销与库的大小成正比。种子只有几千个时，这点开销可以忽略，而且扫描每天才运行一次。应当每次扫描构建一次索引，而不是每个条目都构建。
+5. ~~**`Unfixable` 会被清除吗？**~~ **已解决：会。** `refresh.go:851-857` 在种子校验通过、回到 `ok_torrent`（"all links intact, no broken files"）时会清除它；`repair.go:165-181` 在强制修复时会清除它，包括条目本身和所有副本。所以修复成功的资源不会残留过时的判定，设计上也不需要防范这种情况。
+6. **链接损坏但文件仍在的种子。** 这部分不在本次范围内：Plex 从不会给它们打墓碑标记，所以扫描永远看不到它们。值得注意的是，在播放失败之前，它们对 Plex 和本功能来说都是不可见的。
 
-2. **查找歧义。** 两个 torrent 的 key 与同一个路径组件冲突。处理方式:如果匹配到的候选项不止一个,就按 `StatusUnknown` 处理,而不是随便挑一个。
-
-3. **`only_show_the_biggest_file`。** 电影目录会隐藏部分文件,所以 Plex 中的路径可能指向的并不是 zurg 实际提供的那个文件。查找时不能假定 Plex 的文件名会原样出现在 `File.Path` 中。
-
-4. **开销。** 每次扫描都构建 key 索引,复杂度是 O(库大小)。在几千个 torrent 的规模下这没什么问题,而且扫描每天只跑一次。应该每次扫描构建一次,而不是每个条目构建一次。
-
-5. ~~**`Unfixable` 会被清除吗?**~~ **已解决:会。** `refresh.go:851-857` 在 torrent 校验通过、回到 `ok_torrent`("all links intact, no broken files")时会清除它;`repair.go:165-181` 在强制修复时会清除它,包括条目本身和所有副本。所以恢复的版本不会带着过时的判定,设计上也不需要防范这种情况。
-
-6. **损坏但仍存在的 torrent。** 不在本次范围内:Plex 从不会把它们标记为已删除,所以扫描也永远看不到它们。值得注意的是,在播放失败之前,它们对 Plex 和本功能来说都是不可见的。
+---
 
 ## 7. 实施经过（2026-08-16） {#7-how-it-was-implemented-2026-08-16}
 
-已合并为 `feat: decide plex trash sweep removals from zurg's repair verdicts`。
+已合入为 `feat: decide plex trash sweep removals from zurg's repair verdicts`。
+凡是实现上解决了本文档留下的问题，或偏离了 §4 的地方，都在下面列出决定及原因：
 
-凡是实现过程中解决了本文档未决的问题，或偏离了 §4 的地方，都在下面列出决定及原因：
-
-- **查找时会将路径的父目录与 `DirectoryMap[INT_ALL]` 做精确匹配**，而不是逐个扫描路径的每一段（§4.3）。挂载点以扁平方式组织资源，即 `<library dir>/<key>/<visible name>`，而 Plex 记录的路径来自挂载点，挂载点会原样提供 key。精确未命中时返回未知，key 冲突的歧义（风险 2）也随之消失：精确的 key 不会发生冲突。
-- **决策表第 1 行已修改。** 一个 `ok_file` 如果在挂载点上仍然缺失，说明它是被过滤器隐藏了，而不是"确实已经没了"。如果一直保留，过滤器改动后 Plex 里就会留下一个永久的垃圾桶图标。因此它改为回退到时间窗口判断。
-- **`deleted_file` 在每条规则中都与 `broken_file` 一同计算**，而不只是在 `AllFilesBroken()` 中。表中各行写的是"非 `ok_file`"。
-- **多版本项目以整体为单位判断**（表格原本是按文件判断的，而清理扫描的单位是带有多个 part 的 Plex 项目）。只要有一个 part 可恢复，整个项目就保留；只有当所有 part 都已失效时，该项目才算失效；其他任何混合情况都回退到时间窗口判断。
-- **文件名对应到一个种子、却对应不到具体文件时**（重命名、压缩包列表、`only_show_the_biggest_file`，即风险 3）：只有当该条目的原因是永久性的**且** `AllFilesBroken()` 为真时才判为失效；如果种子已损坏但没有永久性判定，则判为可恢复；其他情况判为未知。只要仍有任何文件可读，无法匹配的文件名就不会因关联关系而被判定为失效。
-- **接线（风险 1）：** `startPlexTrashSweep` 已移到 `internal/app.go` 中管理器构造之后；原先的位置没有任何依赖。判定结果通过 `plexsweep.Verdicts` 传给清理扫描，由 `TorrentManager.FileStatusForMountPath` 实现。在第一次刷新填充 `INT_ALL` 之前，所有查找都返回未知，清理扫描的行为与原先的按时间窗口版本完全一致。
+- **查找时，路径的父目录要与 `DirectoryMap[INT_ALL]` 完全匹配**，而不是逐个扫描路径的每一段（§4.3）。挂载点把每个版本平铺成 `<library dir>/<key>/<visible name>` 的结构，而 Plex 记录的路径来自挂载点，挂载点会原样提供 key。完全匹配不上时返回 unknown，key 冲突的问题（风险 2）也就不存在了：完整的 key 不会互相冲突。
+- **决策表的第 1 行改了。** 如果某个 `ok_file` 仍然不在挂载点上，说明它是被过滤器隐藏了，并不是“真的没了”。如果一直保留，过滤器一改动，就会留下一个永久的垃圾桶图标。所以这种情况改为回退到时间窗口判断。
+- **在每条规则里，`deleted_file` 都与 `broken_file` 一起计算**，而不只是在 `AllFilesBroken()` 里。表中各行的意思是“不是 `ok_file`”。
+- **多版本项目按整体判断**（原表是按单个文件写的，而清理的单位是带有多个 part 的 Plex 项目）：只要有一个 part 还能恢复，就保留整个项目；只有所有 part 都死掉，项目才算死掉；其他混合情况回退到时间窗口。
+- **文件名能对应到种子但对应不到具体文件**（重命名、压缩包列表、`only_show_the_biggest_file`，见风险 3）时，只有当该条目的原因是永久性的**并且** `AllFilesBroken()` 成立，才算死掉；如果种子已损坏但没有永久性判定，则算可恢复；其他情况为 unknown。只要还有任何文件能读取，就不会因为关联关系而判定一个未匹配的文件名死掉。
+- **接线（风险 1）：** `startPlexTrashSweep` 挪到了 `internal/app.go` 中 manager 构造之后；没有任何代码依赖它原来的位置。判定结果通过 `plexsweep.Verdicts` 传给清理流程，由 `TorrentManager.FileStatusForMountPath` 实现。在第一次刷新填充 `INT_ALL` 之前，所有查找都返回 unknown，清理行为与纯时间窗口版本完全一致。
 
 ## 8. 明确排除在范围之外的内容 {#8-explicitly-out-of-scope}
 

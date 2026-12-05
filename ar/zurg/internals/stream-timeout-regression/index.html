@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062227527">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769017555">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062227527" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769017555" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062227527" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849062227527" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769017555" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849769017555" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -447,21 +447,22 @@
 </doc-codeblock></div>
 <p>وبحلول ذلك الوقت كانت استجابة <code translate="no" v-pre>206</code> قد أُرسلت فعلاً ولا يمكن استبدالها برمز خطأ. ومع تعطيل تسجيل الطلبات، لم يكن هناك ما يوضح سبب نقص الجسم. لذلك رأى العميل النهائي استجابة محتوى جزئي ناجحة، انتهى جسمها قبل الطول المعلَن عنه.</p>
 <h2 id="regression-history">سجل الانحدارات</h2>
-<retype-table copy-text="| التاريخ | Commit | الأثر |
+<p>تشكّل الالتزامات ذات الصلة سلسلةً أطول من النسخة الليلية التي أُبلغ فيها عن المشكلة:</p>
+<retype-table copy-text="| التاريخ | الالتزام | الأثر |
 |---|---|---|
-| 2024-06-28 | `c3aea427` | وجّهت قراءة البث الموجودة عبر `DownloadFile`. كان ذلك محافظاً على السلوك لأن عميل التنزيل لم يكن يملك بعد مهلة للطلب كاملاً. |
-| 2024-11-17 | `6edeaa8c` | أضفت `http.Client.Timeout` إلى عميل التنزيل. هذا هو التراجع الذي بدأ يقطع أجسام الاستجابات المُمرّرة العادية. |
-| 2026-02-26 | `dea98d34` | شخّص القطع نفسه بعد 15 ثانية لقراءات أرشيفات RAR بشكل صحيح، وأضاف عميل بث بلا مهلة، ونقل مسار RAR إليه وحده. بقي بث الملفات العادي على `DownloadFile`. |
-| 2026-08-02 | `e9318e66` | نقل التنزيلات خلف واجهة `debrid.Provider` متعددة المزودين، وأبقى استدعاء البث العادي كما هو دون تغيير. لم يُنشئ هذا خطأ Real-Debrid، لكن المزودين الجدد المعتمدين على HTTP ورثوا الطريقة غير الآمنة. |
-| 2026-08-21 | `fc2a21f` | النسخة الليلية المستخدمة في البلاغ. كانت تحتوي على الخطأ لكنها لم تُدخله. |
-| 2026-08-21 | `41db7245` | غيّرت تشغيل المحتوى المُمرّر العادي ليستخدم `DownloadFileStreaming`، وأضفت أول اختبار تراجع للمهلة من طرف إلى طرف. |
-| 2026-08-21 | `eff972b8` | جعلت `DownloadFile` لكل مزود HTTP خالياً من المهلة كحماية بنيوية، ووسّعت التغطية لتشمل Real-Debrid وAllDebrid وTorBox وعيّنة تحكم من NZB. |">
+| 2024-06-28 | `c3aea427` | وجّه قراءة الخدمة الموجودة عبر `DownloadFile`. لم يغيّر هذا السلوك لأن عميل التنزيل لم يكن يملك بعد مهلةً للطلب كاملاً. |
+| 2024-11-17 | `6edeaa8c` | أضاف `http.Client.Timeout` إلى عميل التنزيل. وهذا هو التراجع الذي بدأ يقطع أجسام الاستجابات المُمرَّرة العادية. |
+| 2026-02-26 | `dea98d34` | شخّص بشكل صحيح القطع نفسه بعد 15 ثانية في قراءات أرشيف RAR، وأضاف عميل بثٍّ بلا مهلة، ونقل مسار RAR إليه وحده. بقيت خدمة الملفات العادية على `DownloadFile`. |
+| 2026-08-02 | `e9318e66` | نقل التنزيلات خلف واجهة `debrid.Provider` متعددة المزوّدين، ونقل استدعاء الخدمة العادي كما هو دون تغيير. لم يُنشئ خطأ Real-Debrid، غير أن المزوّدين الجدد المعتمدين على HTTP ورثوا الطريقة غير الآمنة. |
+| 2026-08-21 | `fc2a21f` | النسخة الليلية المستخدمة في البلاغ. احتوت على الخطأ لكنها لم تُدخله. |
+| 2026-08-21 | `41db7245` | غيّر تشغيل المحتوى المُمرَّر العادي ليستخدم `DownloadFileStreaming`، وأضاف أول اختبار تراجع شامل للمهلة. |
+| 2026-08-21 | `eff972b8` | جعل `DownloadFile` لكل مزوّد HTTP بلا مهلة كحماية بنيوية، ووسّع التغطية لتشمل Real-Debrid وAllDebrid وTorBox واختبار مرجعي لـNZB. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>التاريخ</th>
-<th>Commit</th>
+<th>الالتزام</th>
 <th>الأثر</th>
 </tr>
 </thead>
@@ -469,43 +470,43 @@
 <tr>
 <td>2024-06-28</td>
 <td><code translate="no" v-pre>c3aea427</code></td>
-<td>وجّهت قراءة البث الموجودة عبر <code translate="no" v-pre>DownloadFile</code>. كان ذلك محافظاً على السلوك لأن عميل التنزيل لم يكن يملك بعد مهلة للطلب كاملاً.</td>
+<td>وجّه قراءة الخدمة الموجودة عبر <code translate="no" v-pre>DownloadFile</code>. لم يغيّر هذا السلوك لأن عميل التنزيل لم يكن يملك بعد مهلةً للطلب كاملاً.</td>
 </tr>
 <tr>
 <td>2024-11-17</td>
 <td><code translate="no" v-pre>6edeaa8c</code></td>
-<td>أضفت <code translate="no" v-pre>http.Client.Timeout</code> إلى عميل التنزيل. هذا هو التراجع الذي بدأ يقطع أجسام الاستجابات المُمرّرة العادية.</td>
+<td>أضاف <code translate="no" v-pre>http.Client.Timeout</code> إلى عميل التنزيل. وهذا هو التراجع الذي بدأ يقطع أجسام الاستجابات المُمرَّرة العادية.</td>
 </tr>
 <tr>
 <td>2026-02-26</td>
 <td><code translate="no" v-pre>dea98d34</code></td>
-<td>شخّص القطع نفسه بعد 15 ثانية لقراءات أرشيفات RAR بشكل صحيح، وأضاف عميل بث بلا مهلة، ونقل مسار RAR إليه وحده. بقي بث الملفات العادي على <code translate="no" v-pre>DownloadFile</code>.</td>
+<td>شخّص بشكل صحيح القطع نفسه بعد 15 ثانية في قراءات أرشيف RAR، وأضاف عميل بثٍّ بلا مهلة، ونقل مسار RAR إليه وحده. بقيت خدمة الملفات العادية على <code translate="no" v-pre>DownloadFile</code>.</td>
 </tr>
 <tr>
 <td>2026-08-02</td>
 <td><code translate="no" v-pre>e9318e66</code></td>
-<td>نقل التنزيلات خلف واجهة <code translate="no" v-pre>debrid.Provider</code> متعددة المزودين، وأبقى استدعاء البث العادي كما هو دون تغيير. لم يُنشئ هذا خطأ Real-Debrid، لكن المزودين الجدد المعتمدين على HTTP ورثوا الطريقة غير الآمنة.</td>
+<td>نقل التنزيلات خلف واجهة <code translate="no" v-pre>debrid.Provider</code> متعددة المزوّدين، ونقل استدعاء الخدمة العادي كما هو دون تغيير. لم يُنشئ خطأ Real-Debrid، غير أن المزوّدين الجدد المعتمدين على HTTP ورثوا الطريقة غير الآمنة.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>fc2a21f</code></td>
-<td>النسخة الليلية المستخدمة في البلاغ. كانت تحتوي على الخطأ لكنها لم تُدخله.</td>
+<td>النسخة الليلية المستخدمة في البلاغ. احتوت على الخطأ لكنها لم تُدخله.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>41db7245</code></td>
-<td>غيّرت تشغيل المحتوى المُمرّر العادي ليستخدم <code translate="no" v-pre>DownloadFileStreaming</code>، وأضفت أول اختبار تراجع للمهلة من طرف إلى طرف.</td>
+<td>غيّر تشغيل المحتوى المُمرَّر العادي ليستخدم <code translate="no" v-pre>DownloadFileStreaming</code>، وأضاف أول اختبار تراجع شامل للمهلة.</td>
 </tr>
 <tr>
 <td>2026-08-21</td>
 <td><code translate="no" v-pre>eff972b8</code></td>
-<td>جعلت <code translate="no" v-pre>DownloadFile</code> لكل مزود HTTP خالياً من المهلة كحماية بنيوية، ووسّعت التغطية لتشمل Real-Debrid وAllDebrid وTorBox وعيّنة تحكم من NZB.</td>
+<td>جعل <code translate="no" v-pre>DownloadFile</code> لكل مزوّد HTTP بلا مهلة كحماية بنيوية، ووسّع التغطية لتشمل Real-Debrid وAllDebrid وTorBox واختبار مرجعي لـNZB.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>كان إصلاح RAR في فبراير هو الحادثة القريبة المهمة. تنص رسالة الـ commit الخاصة به صراحةً على أن <code translate="no" v-pre>http.Client.Timeout</code> يشمل الجسم، وأن المهلة الافتراضية البالغة 15 ثانية كانت تقتل بثّ RAR. كان التشخيص صحيحاً، لكن الإصلاح اقتصر على قارئ RAR. الإبقاء على طريقتين منفصلتين، <code translate="no" v-pre>DownloadFile</code> و<code translate="no" v-pre>DownloadFileStreaming</code>، سمح لمسار البث العادي بالاحتفاظ بالخيار غير الآمن لمدة ستة أشهر أخرى.</p>
+<p>كان إصلاح RAR في فبراير هو الاقتراب الفائت المهم. تذكر رسالة الالتزام صراحةً أن <code translate="no" v-pre>http.Client.Timeout</code> يشمل الجسم وأن المهلة الافتراضية البالغة 15 ثانية كانت تقتل بثّ RAR. كان التشخيص صحيحاً، لكن الإصلاح اقتصر على قارئ RAR. أبقت الدالتان المنفصلتان <code translate="no" v-pre>DownloadFile</code> و<code translate="no" v-pre>DownloadFileStreaming</code> مسار الخدمة العادي على الخيار غير الآمن لمدة ستة أشهر أخرى.</p>
 <h2 id="why-it-stayed-hidden">لماذا بقي مخفيًا</h2>
 <p>لعدة أسباب مجتمعة أخفت هذا التراجع لنحو 21 شهرًا:</p>
 <ol>

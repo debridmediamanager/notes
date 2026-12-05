@@ -30,15 +30,11 @@ curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/p
 
 ## الخطوة 2: تنزيل zurg {#step-2-download-zurg}
 
-افتح [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) في متصفح مسجّل الدخول فيه إلى حساب GitHub الذي له صلاحية الوصول إلى zurg. خذ أحدث نسخة ليلية، وهي الإصدار التجريبي المسبق الموجود في أعلى القائمة. نزّل ملف zip الخاص بها `darwin-arm64`، أو `darwin-amd64` إذا كان جهازك Intel Mac.
+افتح [إصدارات GitHub](https://github.com/debridmediamanager/zurg/releases) في متصفح سجلت فيه الدخول إلى حساب GitHub الذي له صلاحية الوصول إلى zurg. خذ أحدث نسخة nightly. وهي الإصدار المسبق الموجود في أعلى القائمة. حمّل ملف zip الخاص بها `darwin-arm64`، أو `darwin-amd64` إذا كان جهازك Intel Mac. لا تأخذ الإصدار الذي يعلّمه GitHub بكلمة **Latest**. فهذا هو v1.0.0. وهو أقدم من الأمر `zurg setup`، ويرد عليه بـ `unknown command`.
 
-لا تأخذ الإصدار الذي يضع عليه GitHub علامة **Latest**. فهذا هو v1.0.0، وهو أقدم من `zurg setup` ويرد عليه بالخطأ `unknown command`.
+نسخ nightly مخصصة للداعمين. وإلى أن يحصل حساب GitHub الخاص بك على الصلاحية، ستظهر لك تلك الصفحة برمز 404. ادعم عبر [gatekeeper](https://gatekeeper.debridmediamanager.com/) لمنح الحساب الصلاحية. أما النسخة العامة المجانية فهي v1.0.0 من [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). وهي لا تحتوي على `zurg setup`. اضبطها يدوياً كما يشرح [ملف README الخاص بها](https://github.com/debridmediamanager/zurg-public#readme) بدلاً من اتباع الخطوات أدناه.
 
-النسخ الليلية مخصّصة للداعمين. وقبل أن يحصل حساب GitHub الخاص بك على الصلاحية، ستعرض تلك الصفحة الخطأ 404. ادعم عبر [gatekeeper](https://gatekeeper.debridmediamanager.com/) لتحصل على الصلاحية.
-
-النسخة العامة المجانية هي v1.0.0 من [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). لا تحتوي على `zurg setup`. قم بإعدادها يدوياً كما يشرح [ملف README الخاص بها](https://github.com/debridmediamanager/zurg-public#readme)، بدلاً من اتباع الخطوات أدناه.
-
-ثم فك ضغط الملف.
+ثم فك ضغطها.
 
 ```bash
 mkdir -p ~/zurg && cd ~/zurg
@@ -46,7 +42,7 @@ unzip -o ~/Downloads/zurg-*-darwin-arm64.zip   # on an Intel Mac: zurg-*-darwin-
 chmod +x zurg
 ```
 
-للتحقق:
+تحقق:
 
 ```bash
 ./zurg version
@@ -435,15 +431,14 @@ tail -100 ~/zurg/logs/service-stderr.log   # manual LaunchAgent: launchd-stderr.
 
 ### كان كل شيء يعمل لكنه توقف بعد إعادة التشغيل {#everything-was-working-but-stopped-after-reboot}
 
-إذا ثبّتَّ LaunchAgent يدويًا ولم يكن تسجيل الدخول التلقائي مفعّلًا، فيجب أن تسجّل الدخول قبل أن يبدأ. يمكنك أن تفعل أحد هذه الأمور:
-
+إذا ثبّتَّ LaunchAgent اليدوي ولم يكن تسجيل الدخول التلقائي مفعّلًا، فيجب أن تسجّل الدخول قبل أن يبدأ. يمكنك أن تختار أحد هذه الطرق:
 - فعّل تسجيل الدخول التلقائي (راجع الخطوة 10)
-- اتصل عبر SSH؛ فستكون LaunchAgents محمّلة بالفعل بمجرد وجود جلسة المستخدم
+- اتصل عبر SSH: ستُحمَّل LaunchAgents تلقائيًا بمجرد وجود جلسة المستخدم
 - استخدم VNC/Screen Sharing لتسجيل الدخول عن بُعد
 
-أما التثبيت الذي ينشئه `zurg setup` على جهاز Mac بلا شاشة، فيستخدم LaunchDaemon ولا يحتاج إلى تسجيل دخول عبر الواجهة الرسومية. تحقّق من ذلك بتشغيل `cd ~/zurg && ./zurg service status`.
+التثبيت الذي ينشئه `zurg setup` على جهاز Mac بدون شاشة يستخدم LaunchDaemon، ولا يحتاج إلى تسجيل دخول عبر الواجهة الرسومية. تحقّق من ذلك بالأمر `cd ~/zurg && ./zurg service status`.
 
-ما زلت عالقًا؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يشرح [الحصول على المساعدة](../../guides/remote-help.md) ما يجب تضمينه.
+ما زلتَ عالقًا؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضّح [الحصول على المساعدة](../../guides/remote-help.md) ما يجب أن تذكره.
 
 ## نظرة عامة على البنية {#architecture-overview}
 

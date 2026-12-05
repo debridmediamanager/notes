@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849062322594">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849769142564">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849062322594" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.849769142564" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849062322594" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849769142564" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -456,31 +456,30 @@ zurg 支持两种验证方式：默认的 HEAD（速度快），以及基于 Ran
 如果选中它之后还是返回坏掉的缓存链接，就再往选择里加入另一个文件。
 一直这样重复，直到拿到新的、能正常使用的缓存链接为止。</p>
 <h1 id="rar-behavior">RAR 行为</h1>
-<p>Real-Debrid 有个行为：如果你选择了无法流式播放的不支持文件类型，它会把种子存成 RAR 文件（不压缩）。</p>
-<p>已确认的视频文件类型：.avi .flv .m2ts .m4v .mkv .mov .mp4 .mpg .mpeg .ts .webm .wmv
-已确认的音频文件类型：.mp3 .flac .m4a</p>
-<p>在 Real-Debrid 中选择这些文件类型时，会得到可以流式播放的单独文件链接。
-如果选择了其他任何类型，Real-Debrid 肯定会把它存进 RAR 压缩包。
-如果你同时选择了 .mkv 视频和 .sub 字幕，它也会被打包成 RAR。
-只选一张 .jpg 海报，同样会被打包成 RAR。</p>
-<p>即使是多文件的种子，只要被打包成 RAR，也只会返回一个缓存链接（指向 RAR 文件）。
-如果你只选择了已确认的视频/音频文件类型，就不会打包成 RAR，你选的每个文件都会得到一个缓存链接。</p>
+<p>Real-Debrid 有个行为：如果你选了不支持流式播放的文件类型，它会把种子存成 RAR 文件（不压缩）。
+已确认的视频文件类型：.avi .flv .m2ts .m4v .mkv .mov .mp4 .mpg .mpeg .ts .webm .wmv
+已确认的音频文件类型：.mp3 .flac .m4a
+在 Real-Debrid 里选中这些文件类型，就会得到每个文件单独的可流式播放链接。
+如果你选了其他任何类型，Real-Debrid 肯定会把它放进 RAR 压缩包里。
+如果你同时选了 .mkv 视频和 .sub 字幕，它也会被打成 RAR。
+只选了 .jpg 海报也一样，会被打成 RAR。</p>
+<p>种子即使有多个文件，只要被打成 RAR，就只会返回一个缓存链接（指向那个 RAR 文件）。
+如果你只选了已确认的视频/音频文件类型，就不会打成 RAR，你选的每个文件都会有一个缓存链接。</p>
 <h1 id="deleting-a-downloads-list-row-revokes-the-url-it-minted">删除下载列表中的一行会撤销它生成的 URL</h1>
-<p>2026-08-22 在测试账号上测得，每个用例只做一次 unrestrict。</p>
-<p>一次 unrestrict 会在 /downloads 里生成一行记录，并在某个编号主机上生成一个 URL，例如 <a href="https://124-4.download.real-debrid.com/d/">https://124-4.download.real-debrid.com/d/</a>&lt;13-char code&gt;/<filename>。这个 code 不绑定主机：在该行被删除之前，同一个 code 在 44-4、125-4 以及它自己的 124-4 上都会返回 200。路径末尾的文件名段是可选的，zurg 会去掉它，两种写法的返回结果完全相同。</p>
-<p>DELETE /downloads/delete/<id> 会撤销该 code，而哪些主机还能继续使用，取决于此前哪些主机提供过它：</p>
+<p>2026-08-22 在测试账号上测得，每种情况只做一次 unrestrict。</p>
+<p>一次 unrestrict 会在 /downloads 里生成一行记录，并在某个编号主机上生成一个 URL，例如
+<a href="https://124-4.download.real-debrid.com/d/">https://124-4.download.real-debrid.com/d/</a>&lt;13-char code&gt;/<filename>。该代码
+不绑定主机：在该行被删除之前，同一个代码在 44-4、125-4 以及它自己的 124-4 上都返回 200。
+末尾的文件名部分全程都是可选的；zurg 会去掉它，两种写法的响应完全相同。</p>
+<p>DELETE /downloads/delete/<id> 会吊销该代码，哪些主机还能继续用，取决于它们之前是否已经提供过这个文件：</p>
 <ul>
-<li>
-<p>删除行时该 URL 从未被访问过：所有主机都返回 404，并带 X-Error: invalid_download_code。30 秒后仍然是 404，这个状态不会自行恢复。</p>
-</li>
-<li>
-<p>通过 44-4 访问过一次后再删除行：44-4 继续返回 200，而生成它的 124-4 和没被访问过的 125-4 都返回 404 invalid_download_code。</p>
-</li>
+<li>行被删除时 URL 从未被访问过：所有主机都返回 404，并附带 X-Error: invalid_download_code。30 秒后仍然是 404，不会自行恢复。</li>
+<li>行被删除时，已经通过 44-4 访问过一次：44-4 仍然返回 200，而生成它的主机 124-4 和没被访问过的 125-4 都返回 404 invalid_download_code。</li>
 </ul>
-<p>所以，访问会在提供服务的那台主机上激活该 code，而行记录则是让其他所有主机继续提供服务的关键。这与 downloads 列表清理功能最初所依据的假设恰好相反。这一点很重要，因为 zurg 会按请求选择下载主机（ensureReachableDownloadServer 会改写为 N 台最快主机之一）：验证用的 HEAD 请求落在哪台主机上，并不代表下一个请求会选中同一台。因此，行被删除后仍留在链接缓存中的解析结果，几乎会在之后的每次请求中返回 404 invalid_download_code。这看起来像链接已失效，于是把一个健康的版本标记为损坏。</p>
-<p>删除后再次对同一链接执行 unrestrict，最终会在新主机上生成一个新 id，并且可以正常工作。id 不会被复用。</p>
-<p>但并不是立即生效。第一次测量结论是&quot;不受影响&quot;，是因为测量时间离删除已过去几分钟。2026-08-23 在测试账号上重新测量：执行 DELETE /downloads/delete/<id> 之后，unrestrict/link 在 75 秒内持续返回同一个已失效的 id，直到 t+81s 才生成新的 id。</p>
-<p>由此得出两点，并且都体现在代码中。downloadsCleanupMinAge 会在行被清理前保留两分钟，因此在这段时间内，另一个实例解析同一链接时仍能拿到有效的 code。而服务路径中的重新 unrestrict 链最多四次尝试、约六秒内完成，全部落在这个窗口之内。所以，即使这条链耗尽，也不能说明文件本身有问题：当每次解析返回的都是刚刚返回 404 的那个 URL 时，zurg 会拒绝这次读取并返回 Retry-After，而不是把该版本标记为损坏。</p>
+<p>所以，一次访问会让该代码在提供它的主机上生效，而这行记录则是让其他所有主机继续可用的原因。这与下载列表清理逻辑所依据的假设正好相反，而且很重要：zurg 会在每次请求时选择下载主机（ensureReachableDownloadServer 会改写到 N 个最快的主机之一）。验证用的 HEAD 请求落在哪台主机上，并不代表下一次请求会选中哪台。因此，行被删除后仍留在链接缓存里的解析结果，之后几乎每次请求都会返回 404 invalid_download_code。这看起来像链接已失效，于是把一个健康的发布标记为损坏。</p>
+<p>删除之后，对同一链接重新执行 unrestrict 最终会在新主机上生成一个新 id，并且能正常工作。id 不会被复用。</p>
+<p>但这并不是立即生效的。第一次测量结果写着&quot;不受影响&quot;，是因为它是在几分钟之后测的。2026-08-23 在测试账号上重新测量：执行 DELETE /downloads/delete/<id> 之后，unrestrict/link 在 75 秒内一直返回<em>同一个已失效的 id</em>，直到 t+81s 才生成新的 id。</p>
+<p>由此得出两点，两点都体现在代码里。downloadsCleanupMinAge 会把一行记录保留两分钟后再清理，因此在这段时间内，另一个实例解析同一链接时仍能拿到有效的代码。另外，服务路径上的重新 unrestrict 重试链（约 6 秒内四次尝试）完全落在这个时间窗口之内，所以把它耗尽并不能说明文件本身有问题：当每次解析返回的都是刚刚返回 404 的那个 URL 时，zurg 会拒绝这次读取并返回 Retry-After，而不是把发布标记为损坏。</p>
 
                 
                 <!-- Required only on API pages -->

@@ -143,8 +143,6 @@ Immer noch hängen geblieben? Frag im Forum **zurg-support** auf [Discord](https
 
 Vergleiche es mit dem oben stehenden. Am wichtigsten ist: zurg bindet `/zurg_mnt` mit `rshared`, Plex bindet dasselbe `/zurg_mnt` mit `rslave`, und rex verwendet das Image `ghcr.io/debridmediamanager/rex` mit `network_mode: host`. Ein Dienst namens `rex`, der `plexinc/pms-docker` ausführt, ist nur ein zweiter Plex Media Server, nicht rex.
 
-(Eine frühere Übersetzung wurde abgelehnt: Code-Spans unterscheiden sich (`plexinc/pms-docker`). Behalte die Struktur exakt bei.)
-
 ### Brauche ich einen separaten rclone-Container? {#do-i-need-a-separate-rclone-container}
 
 Nein. zurg startet rclone in seinem eigenen Container und stellt deine Bibliothek selbst unter `/zurg_mnt/zurg` bereit.

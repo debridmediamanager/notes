@@ -60,29 +60,30 @@ Dashboard und deine Bibliothek.
 
 ### Tailscale Serve
 
-Die einfachste Option, wenn jedes Gerät, auf dem Stremio läuft, Tailscale ausführen kann. zurg bleibt vom Internet getrennt.
+Die einfachste Option, wenn jedes Gerät, auf dem Stremio läuft, Tailscale ausführen kann. zurg
+bleibt dabei vom Internet getrennt.
 
 1. Schalte in der Tailscale-Admin-Konsole MagicDNS und HTTPS-Zertifikate ein.
-2. Führe dies auf dem Rechner aus, auf dem zurg läuft. Nutze deinen eigenen Port, falls zurg nicht auf 9999 läuft.
+2. Führe das hier auf dem zurg-Rechner aus. Nutze deinen eigenen Port, falls zurg nicht auf 9999 läuft.
 
    ```bash
    tailscale serve --bg 9999
    ```
 
-   Unter Windows führst du den gleichen Befehl in PowerShell aus. Wenn er "access denied" meldet, öffne PowerShell als Administrator und versuche es dort erneut.
-   Unter Linux setzt du `sudo` davor, es sei denn, du hast dich selbst als Tailscale-Operator eingetragen (`sudo tailscale set --operator=$USER`). Unter macOS ist, falls `tailscale` nicht gefunden wird, die eigene Kopie der Tailscale-App `/Applications/Tailscale.app/Contents/MacOS/Tailscale`.
-3. Öffne `https://<machine>.<tailnet>.ts.net/config/` und kopiere die Addon-URL aus der Karte **Stremio Addon**.
+   Unter Windows führst du denselben Befehl in PowerShell aus. Wenn er access denied meldet, nimmst du eine als Administrator geöffnete PowerShell. Unter Linux setzt du `sudo` davor, es sei denn, du hast dich selbst zum Tailscale-Operator gemacht (`sudo tailscale set --operator=$USER`). Unter macOS liegt die eigene Kopie der Tailscale-App unter `/Applications/Tailscale.app/Contents/MacOS/Tailscale`, falls `tailscale` mit „not found“ abbricht.
 
-Tailscale holt sich das Zertifikat und schickt beide Header. `tailscale serve reset` schaltet es wieder ab.
+3. Öffne `https://<machine>.<tailnet>.ts.net/config/` und kopiere die Addon-URL aus der **Stremio Addon**-Karte.
 
-Ein Gerät, das Tailscale nicht ausführen kann, kann stattdessen Tailscale Funnel nutzen. Damit wird dieselbe Adresse im Internet veröffentlicht. Veröffentliche nur, was Stremio braucht.
+Tailscale besorgt das Zertifikat und schickt beide Header. `tailscale serve reset` schaltet es wieder aus.
+
+Ein Gerät, das Tailscale nicht ausführen kann, kann stattdessen Tailscale Funnel nutzen. Funnel legt dieselbe Adresse ins Internet. Veröffentliche nur das, was Stremio braucht.
 
 ```bash
 tailscale funnel --bg --set-path /stremio http://127.0.0.1:9999/stremio
 tailscale funnel --bg --set-path /strm/e http://127.0.0.1:9999/strm/e
 ```
 
-Die Config-Seite ist unter dieser Adresse nicht erreichbar. Kopiere die Addon-URL von der Seite, so wie du sie normal öffnest, und ersetze den Anfang durch `https://<machine>.<tailnet>.ts.net`. Tailscale begrenzt die Bandbreite, die ein Funnel bekommt. Ein 4K-Remux kann ruckeln.
+Die Config-Seite liegt nicht unter dieser Adresse. Kopiere die Addon-URL von der Seite, so wie du sie normalerweise öffnest, und ersetze den Anfang durch `https://<machine>.<tailnet>.ts.net`. Tailscale begrenzt die Bandbreite eines Funnels. Ein 4K-Remux kann dann ruckeln.
 
 ### Dein eigener Reverse Proxy {#your-own-reverse-proxy}
 
@@ -133,18 +134,18 @@ Zwei Dinge solltest du vorher wissen. Cloudflare bricht eine Anfrage nach 100 Se
 
 ## Was ein Play macht {#what-a-play-does}
 
-Einen Stream auszuwählen ist ein Grab: zurg lädt die NZB vom Indexer herunter und legt sie in `nzbs/` ab (über dieselben Namensregeln wie der SABnzbd-Endpoint, sodass ein Release, das zweimal gegrabbt wurde, oder schon von einem *arr gegrabbt wurde, gefunden und nicht doppelt angelegt wird), wartet, bis die Bibliothek es auflistet, und leitet den Player in den signierten `/strm/e/`-Endpoint weiter, über den jede `.strm`-Datei ohnehin abgespielt wird: Range-Lesevorgänge, Konto-Failover, RAR/7z-Archivinhalte.
+Einen Stream auszuwählen ist ein Grab: zurg lädt die NZB vom Indexer herunter und legt sie in
+`nzbs/` ab (mit denselben Namensregeln wie der SABnzbd-Endpoint, sodass ein Release, das zweimal gegrabbt wird, oder schon von einem *arr gegrabbt wurde,
+gefunden und nicht doppelt angelegt wird). Dann wartet zurg, bis die Bibliothek es auflistet, und leitet den Player
+auf den signierten Endpoint `/strm/e/` um, über den jede `.strm`-Datei bereits abspielt:
+Range-Reads, Account-Failover, RAR/7z-Innereien.
 
-Der erste Abruf eines Releases dauert deshalb länger als ein Debrid-Stream. Die NZB muss geladen und geparst werden, und dann kommt noch das Lesen eines Archivinhalts dazu. Meist sind es ein paar Sekunden, bei einem verschleierten Post, dessen Namensprüfung laufen muss, auch eine bis zwei Minuten. Dauert ein Abspielvorgang länger als die Wartezeit, antwortet zurg mit 503 und einem Retry-After. Drückst du erneut auf Play, landest du auf dem schnellen Pfad. Jeder weitere Abruf ist sofort da.
+Der erste Abspielvorgang eines Releases dauert deshalb länger als ein Debrid-Stream. Die NZB muss geholt und geparst werden, und das Lesen aus einem Archiv muss erst erfolgen. Das dauert typischerweise ein paar Sekunden, bei einem verschleierten Post, dessen Namenspass laufen muss, bis zu ein oder zwei Minuten. Ein Abspielen, das länger dauert als die Wartezeit, antwortet mit 503 und einem Retry-After. Wenn du erneut auf Play drückst, landet es auf dem schnellen Pfad. Jeder weitere Abspielvorgang ist sofort da.
 
-Ein Release, das gelistet wird und sich dann als nichts Abspielbares herausstellt (meist, weil es aus dem Spool gefallen ist und der News-Server-Check jede Datei als defekt markiert hat), ist noch nicht das Ende des Klicks. Die Play-URL trägt die Anfrage, für die sie erstellt wurde. zurg ordnet deshalb die Releases des Titels neu ein und probiert die Zeilen nach dem gewählten durch, jede über denselben Grab-and-List-Pfad. Das erste, das abspielt, ist das, wohin der Player weitergeleitet wird. Dabei geht zurg die ganze Antwort durch und nicht nur die Zeilen, die die Liste angezeigt hat. `max_results` ist, wie viel jemand scrollen möchte. Würde es auch die Wiederherstellung begrenzen, könnte ein Titel, der zehn Zeilen tief angezeigt wird, nur neun probieren, egal wie viel die Suche schon gefunden hat.
+Ein Release, das aufgelistet wird und sich dann als nicht abspielbar erweist, meist weil es vom Spool gefallen ist und der News-Server-Check jede Datei als kaputt markiert hat, ist nicht das Ende des Klicks. Die Play-URL trägt die Anfrage, für die sie erzeugt wurde. zurg rankt die Releases des Titels also neu und probiert die Zeilen nach der gewählten aus, jeweils über denselben Grab-und-Listen-Pfad. Das erste Release, das abspielt, ist das, wohin der Player umgeleitet wird. zurg geht durch die gesamte Antwort und nicht nur durch die Zeilen, die die Liste gerendert hat. `max_results` gibt an, wie viel jemand scrollen möchte. Wenn das auch die Wiederherstellung begrenzt, könnte ein Titel, der zehn Zeilen tief angezeigt wird, nur neun versuchen, egal wie viel die Suche schon gefunden hat. Die Zeilen *nach* der Auswahl sind absichtlich so gewählt: Sie haben dieselbe Auflösung und sind kleiner, oder sie haben die Auflösung darunter. Es wird nie ein größeres Release probiert, das der Nutzer übergangen hat. Ein Fallback, der selbst noch ingestiert wird, antwortet mit demselben 503. Wenn du erneut auf Play drückst, ist es aufgelöst: Das abgelehnte Release wird sofort abgelehnt, und der Fallback wird auf dem schnellen Pfad gefunden. Nur diese letzte Ablehnung fällt durch, ein 503 nie. Jeder Versuch kostet einen Indexer-Grab und bleibt wie jeder andere Grab als Release in der Bibliothek. Deshalb ist die Kette durch ein Zeitbudget von fünfundzwanzig Sekunden und eine Notbremse von sechs Versuchen begrenzt. Das Budget ist der eigentliche Regler, weil die Versuche nicht gleich viel kosten. Ein Release, das vom Spool gefallen ist, wird in unter einer Sekunde abgelehnt. Eines, das ingestiert wird und erst ein Archiv öffnet, bevor es sich als leer erweist, kann dagegen das ganze Budget allein verbrauchen. Wenn jede versuchte Zeile abgelehnt wird, lautet die Antwort wie immer 404. Jeder Fallback wird auf Info-Level geloggt, mit dem abgelehnten Release und dem Release, das als Nächstes versucht wird.
 
-Die Zeilen *nach* der Auswahl sind Absicht: Sie haben dieselbe Auflösung und sind kleiner, oder sie haben die Auflösung darunter. Ein größeres Release, das der Nutzer übergangen hat, wird nie probiert. Ein Fallback, der selbst noch ingestet, antwortet mit demselben 503. Erneutes Drücken auf Play löst ihn auf: Das abgelehnte Release wird sofort abgelehnt, und der Fallback wird auf dem schnellen Pfad gefunden. Nur diese letzte Ablehnung wird weitergereicht, ein 503 nie.
-
-Jeder Versuch verbraucht einen Indexer-Grab und hinterlässt sein Release in der Bibliothek wie jeder andere Grab. Deshalb ist die Kette begrenzt: durch ein Budget von fünfundzwanzig Sekunden und eine Obergrenze von sechs Versuchen. Das Budget ist die Bremse, weil die Versuche nicht gleich viel kosten. Ein Release, das aus dem Spool gefallen ist, wird in unter einer Sekunde abgelehnt. Eines, das ingestet und ein Archiv öffnet, bevor es sich als leer herausstellt, kann dagegen fast das ganze Budget allein aufbrauchen. Wenn jede probierte Zeile abgelehnt wird, lautet die Antwort wie bisher 404. Jeder Fallback wird mit info protokolliert, mit dem abgelehnten Release und dem Release, das als Nächstes probiert wird.
-
-Gemessen wurde am 7. September 2026 gegen drei andere Usenet-basierte Stremio-Addons: stremio-addon-findings-2026-09-07.md.
-Kurz gesagt: Die Obergrenze pro Auflösung hat behoben, was die letzte Runde gefunden hatte, aber die Abdeckung hat sich trotzdem halbiert. Eine Gruppe mit fünf Einträgen kann nirgendwo ausweichen, wenn ihr erster abspielbarer Eintrag ein Release ist, das aus dem Spool gefallen ist. Der oben beschriebene Fallback ist der erste Fix aus dieser Runde. Die Gruppe ist inzwischen von fünf auf zehn gewachsen.
+Gemessen an drei anderen Usenet-basierten Stremio-Addons am 7. September 2026: stremio-addon-findings-2026-09-07.md.
+Die Kurzfassung: Das Limit pro Auflösung hat das behoben, was die vorherige Runde gefunden hatte, aber die Abdeckung hat sich trotzdem halbiert. Ein Bucket mit fünf Einträgen hat keinen Ausweg, wenn sein erster abspielbarer Eintrag ein Release ist, das vom Spool gefallen ist. Der Fallback oben ist der erste Fix aus dieser Runde. Der Bucket ist seitdem von fünf auf zehn gewachsen.
 
 ## Suchverhalten {#search-behaviour}
 

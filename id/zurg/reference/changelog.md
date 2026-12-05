@@ -2,11 +2,7 @@
 
 ## zurg menemukan anime, acara harian, dan special untuk Sonarr {#zurg-finds-anime-daily-shows-and-specials-for-sonarr}
 
-Dulu, sumber Sonarr melewati serial harian, serial anime, dan episode spesial sebuah serial, masing-masing dengan satu peringatan. Sekarang, episode yang hilang dari acara harian juga diminta berdasarkan tanggal tayangnya (`The Daily Show 2026.11.03`). Untuk anime, permintaannya berdasarkan nomor yang dihitung oleh serinya sendiri (`Jujutsu Kaisen 30` adalah episode keenam musim kedua). Episode spesial diminta sebagai musim `00`. Semua ini berjalan di samping pencarian biasa berdasarkan musim dan episode. Parser Sonarr sendiri yang menentukan episode mana yang dimaksud tiap rilis, seperti untuk serial apa pun, dan profil kualitas menilainya seperti biasa.
-
-Video yang disimpan untuk anime atau acara harian dinamai `JUJUTSU KAISEN - S02E06 - <the release's own name>`, karena pemindaian ulang Sonarr membaca file hanya dari namanya. Kalau tidak, `2nd Season - 06` akan masuk ke musim 1. Video untuk serial biasa dan episode spesial tetap memakai nama aslinya.
-
-Episode spesial masuk ke folder yang dinamai oleh **Specials Folder Format** di Sonarr. Hanya rilis yang bernama `S00Exx` yang bisa cocok dengan episode spesial. Lihat [Apa yang diminta zurg dari Sonarr](../guides/acquisition.md#what-zurg-asks-sonarr-for).
+Sumber Sonarr dulu melewatkan serial harian, serial anime, dan special sebuah serial, masing-masing dengan satu peringatan. Sekarang, episode yang hilang dari acara harian juga diminta berdasarkan tanggal tayangnya (`The Daily Show 2026.11.03`), anime diminta berdasarkan nomor yang dipakai acara itu untuk menghitung (`Jujutsu Kaisen 30` adalah episode keenam musim kedua), dan special diminta sebagai season `00`, di samping pencarian biasa berdasarkan season dan episode. Parser Sonarr sendiri yang menentukan episode apa yang dimaksud setiap rilis, seperti untuk serial lain, dan quality profile menilainya seperti sebelumnya. Video yang ditempatkan untuk anime atau acara harian diberi nama `JUJUTSU KAISEN - S02E06 - <the release's own name>`, karena rescan Sonarr membaca file hanya dari namanya dan akan menempatkan `2nd Season - 06` di season 1. Video untuk serial standar dan special tetap memakai namanya. Special masuk ke folder yang dinamai oleh **Specials Folder Format** di Sonarr, dan hanya rilis yang bernama `S00Exx` yang bisa cocok dengan special. Lihat [Apa yang diminta zurg dari Sonarr](../guides/acquisition.md#what-zurg-asks-sonarr-for).
 
 ## Simpan film yang diinginkan di 1080p dan 4K {#keep-a-wanted-film-at-1080p-and-at-4k}
 
@@ -58,11 +54,9 @@ Dengan `magic.allow_delete`, video yang dihapus yang tidak berada di dalam arsip
 
 ## Unduhan Usenet yang diganti dan gagal tidak lagi menumpuk {#replaced-and-failed-usenet-downloads-no-longer-pile-up}
 
-Dengan `magic.allow_delete`, menghapus episode atau film yang berasal dari arsip RAR dulu hanya menyembunyikannya. Download asalnya tetap ada di library, dan NZB-nya tetap tersimpan di `nzbs/` selamanya. Saat kamu meng-upgrade episode satuan ke season pack, satu download seperti ini tertinggal untuk setiap episode.
+Dengan `magic.allow_delete`, episode atau film yang dihapus dan berasal dari arsip RAR hanya disembunyikan. Download asalnya tetap ada di library, dan NZB-nya tetap tersimpan di `nzbs/` selamanya. Saat episode tunggal ditingkatkan ke season pack, setiap episode meninggalkan satu sisa seperti ini. Sekarang seluruh download dihapus begitu tidak ada lagi yang memakainya di `__magic__`. Download tetap disimpan selama episode lain dari arsip yang sama masih ada di library Anda. Download juga tetap disimpan selama folder miliknya masih punya sesuatu untuk diimpor.
 
-Sekarang seluruh download akan dihapus begitu tidak ada lagi yang memakainya di `__magic__`. Download tetap disimpan selama episode lain dari arsip yang sama masih ada di library kamu. Download juga tetap disimpan selama folder-nya sendiri masih punya sesuatu yang bisa di-import.
-
-Sonarr dan Radarr meminta file dari download yang gagal dihapus saat mereka menghapusnya. zurg tetap menyimpan NZB-nya. Sekarang zurg akan menghapusnya jika tidak ada yang di-import dari rilis tersebut. Download yang selesai dan sudah di-import tetap menyimpan NZB-nya seperti biasa, karena file yang di-import masih diputar dari NZB tersebut.
+Sonarr dan Radarr meminta file dari download yang gagal dihapus saat mereka menghapusnya. zurg tetap menyimpan NZB-nya. Sekarang zurg menghapusnya jika tidak ada yang diimpor dari rilis tersebut. Download yang sudah selesai dan diimpor tetap menyimpan NZB-nya seperti sebelumnya, karena file yang diimpor masih diputar dari situ.
 
 ## zurg sekarang memberi tahu ketika library selesai dimuat {#zurg-now-says-when-the-library-has-finished-loading}
 
@@ -103,13 +97,11 @@ Ketika semua slot unduhan di akun TorBox sedang terpakai, TorBox memasukkan grab
 
 ## Kamu bisa mencari satu rilis di halaman `__magic__` {#you-can-search-for-one-release-on-the-__magic__-page}
 
-Di library yang diatur Sonarr atau Radarr, setiap impor meninggalkan folder job tersembunyi. Halaman `__magic__` hanya menampilkan seribu baris pertama yang tersimpan. Rilis yang kamu cari biasanya tidak ada di daftar itu, jadi tombol Unhide dan Reset-nya tidak bisa dijangkau. Catatan di bawah daftar malah menunjuk ke data/magic.json.
+Di perpustakaan yang diatur Sonarr atau Radarr, setiap impor meninggalkan folder pekerjaan tersembunyi. Halaman `__magic__` hanya menampilkan seribu baris pertama yang tersimpan. Rilis yang Anda cari biasanya tidak ada di daftar itu, jadi tombol Unhide dan Reset-nya tidak bisa dijangkau. Catatan di bawah daftar malah menunjuk ke data/magic.json. Mengedit file itu saat zurg berjalan tidak berhasil. zurg akan menulisnya ulang dari memori saat berhenti, sehingga baris-baris tadi kembali lagi setelah restart.
 
-Mengedit file itu saat zurg berjalan tidak akan berhasil. zurg akan menulisnya ulang dari memori saat berhenti, jadi barisnya akan muncul lagi setelah restart.
+Baris tersimpan dan halaman yang menggantung sekarang punya kotak pencarian. Ketik nama rilis, path dari mount Anda, atau hash. Setiap baris yang tersimpan tentang rilis itu akan ditampilkan lengkap dengan tombolnya, berapa pun besar tabelnya.
 
-Baris yang tersimpan dan halaman yang menggantung sekarang punya kotak pencarian. Ketik nama rilis, path dari mount kamu, atau hash. Setiap baris yang tersimpan tentang rilis itu akan ditampilkan lengkap dengan tombolnya, berapa pun besar tabelnya.
-
-Ini juga cara mengembalikan rilis yang ada di `__all__` tapi tidak pernah muncul di `__magic__/__all__.` Menghapus rilis lalu menambahkannya lagi, atau memasukkannya ulang dari DMM, tetap menjaga hash-nya. Jadi rilis itu kembali dengan semua yang pernah disimpan `__magic__` tentangnya, termasuk folder job yang dihapus setelah impornya. Cari rilisnya, lalu tekan Unhide pada baris release-tombstone-nya.
+Cara ini juga dipakai untuk mengembalikan rilis yang ada di `__all__` tetapi tidak pernah muncul di `__magic__/__all__.` Menghapus rilis lalu menambahkannya lagi, atau memasukkannya kembali dari DMM, tetap menyimpan hash-nya. Jadi rilis itu kembali dengan semua yang pernah tersimpan di `__magic__` tentangnya, termasuk folder pekerjaan yang dihapus setelah impornya. Cari rilis itu, lalu tekan Unhide pada baris release-tombstone-nya.
 
 ## `__magic__` di Windows berhenti menambah journal-nya selamanya {#__magic__-on-windows-stops-growing-its-journal-forever}
 
@@ -165,7 +157,6 @@ indexer yang berbeda bisa membuat lebih dari satu salinan film atau season. Tamp
 Duplicates di halaman Manage mengelompokkan rilisan yang berisi film atau episode yang sama, dan
 menunjukkan rilisan mana yang sedang dipakai Radarr atau Sonarr. zurg mencari tahu itu dari lokasi
 file di `__magic__`, bukan dari nama rilisnya.
-
 Untuk season, zurg menampilkan setiap episode yang dimiliki lebih dari satu rilisan dan
 rilisan mana tempat file Sonarr berada. Jadi, pack yang hanya diambil beberapa episode oleh Sonarr
 tetap ditandai sebagai sedang dipakai. Rilisan lainnya ditandai "No reference found" atau
@@ -326,9 +317,7 @@ File-file itu melewati pengaturan `only_show_the_biggest_file` dan
 
 ## Rilis Usenet yang file PAR2 terbesarnya lebih dari 512 MB kini bisa diperbaiki {#usenet-releases-whose-largest-par2-file-is-over-512-mb-can-be-repaired}
 
-Ketika sebuah rilis kekurangan potongan, zurg membangunnya kembali dari file PAR2 milik rilis itu sendiri. Dulu zurg menolak membaca file PAR2 yang lebih besar dari 512 MB, padahal pada rilis besar file itu menyimpan lebih banyak data perbaikan dibanding file lain, dan sering kali itu satu-satunya file yang ada. Rilis seperti itu tidak bisa diperbaiki seberapa pun sedikit bagian yang hilang, dan zurg terus mencoba lagi, mengunduh semua file PAR2 yang lebih kecil setiap kali sebelum akhirnya menyerah. Sekarang zurg bisa membaca file PAR2 dengan ukuran berapa pun.
-
-Rilis yang kerusakannya lebih besar dari yang bisa ditampung satu perbaikan di memori langsung ditolak begitu kerusakannya dihitung, sebelum file PAR2 mana pun diunduh.
+Saat sebuah rilis kekurangan bagian, zurg memperbaikinya menggunakan file PAR2 milik rilis itu sendiri. Dulu zurg menolak membaca file PAR2 yang lebih besar dari 512 MB, padahal pada rilis besar file itu menyimpan data perbaikan paling banyak dibanding file lainnya, dan sering kali itu satu-satunya file yang ada. Akibatnya, rilis seperti ini tidak bisa diperbaiki seberapa pun sedikit bagian yang hilang, dan zurg terus mencoba lagi, mengunduh semua file PAR2 yang lebih kecil setiap kali sebelum akhirnya menyerah. Sekarang zurg bisa membaca file PAR2 berapa pun ukurannya. Rilis dengan kerusakan lebih besar dari yang bisa ditampung satu proses perbaikan di memori akan langsung ditolak begitu kerusakannya dihitung, sebelum file PAR2 mana pun diunduh.
 
 ## Sonarr dapat menyerahkan episode yang hilang ke zurg {#sonarr-can-hand-its-missing-episodes-to-zurg}
 
@@ -348,11 +337,7 @@ Saat beberapa artikel dari sebuah release hilang dari news server, zurg membangu
 
 ## Radarr dapat menyerahkan film yang diinginkan ke zurg {#radarr-can-hand-its-wanted-movies-to-zurg}
 
-zurg sekarang bisa mengambil daftarnya dari Radarr. Tambahkan sumber `radarr` di bawah `acquisition.sources` dengan URL dan API key Radarr, lalu zurg akan mengerjakan film-film yang belum ada di Radarr atau yang ingin di-upgrade. Ia mencari di indexer kamu, mengecek apakah news server masih menyimpan release tersebut, menaruh file video di folder film itu di dalam `__magic__`, lalu meminta Radarr untuk rescan film tersebut. Untuk cara ini, Radarr tidak perlu indexer atau download client.
-
-Setiap release yang diambil zurg sudah lebih dulu lewat parser milik Radarr sendiri, jadi dipastikan filmnya benar dan sesuai dengan quality profile: kualitas yang diizinkan, skor custom format minimum, batas ukuran, dan upgrade hanya ke arah cutoff. zurg memilih release pertama yang diizinkan dan paling cepat dicek, dengan web release didahulukan, dan membiarkan kualitas yang menjadi preferensi profile untuk upgrade berikutnya. zurg hanya bertanya ke Radarr tentang sebuah release saat akan mengeceknya, satu per satu, dan tidak pernah bertanya tentang release yang judulnya menyebut resolusi yang tidak ada kualitasnya di profile. Jadi, untuk sebagian besar film, Radarr yang sedang sibuk hanya perlu menjawab satu sampai tiga pertanyaan, bukan satu untuk setiap hasil pencarian.
-
-Jika Radarr melihat mount zurg di path yang berbeda, atur `library_path` ke lokasi tempat Radarr melihat `__magic__`. Halaman Acquisition baru di dashboard menampilkan setiap judul yang sedang dikerjakan zurg, apa yang sedang dilakukannya sekarang, dan di mana setiap release ditempatkan. `docs/acquisition.md` berisi panduan setup untuk sisi Radarr.
+`zurg` sekarang bisa mengambil daftar dari Radarr. Tambahkan sumber `radarr` di bawah `acquisition.sources` dengan URL dan API key Radarr, lalu `zurg` akan memproses film-film yang belum ada di Radarr atau yang ingin ditingkatkan kualitasnya. `zurg` mencari di indexer kamu, memastikan server Usenet masih menyimpan rilisnya, menaruh file video di folder film tersebut di dalam `__magic__`, lalu meminta Radarr memindai ulang film itu. Radarr tidak perlu indexer atau download client untuk fitur ini. Setiap rilis yang diambil `zurg` sudah lebih dulu diperiksa oleh parser Radarr sendiri, jadi dipastikan itu film yang benar dan sesuai dengan profil kualitas film: kualitasnya termasuk yang diizinkan, skor custom format minimumnya terpenuhi, batas ukurannya sesuai, dan peningkatan hanya dilakukan sampai batas cutoff. `zurg` memilih rilis pertama yang diizinkan dan paling cepat dicek, dengan rilis web didahulukan, dan membiarkan kualitas yang diutamakan profil untuk peningkatan berikutnya. `zurg` hanya bertanya ke Radarr tentang sebuah rilis ketika akan memeriksanya, satu per satu, dan tidak pernah bertanya tentang rilis yang judulnya menyebut resolusi yang tidak ada kualitasnya di profil. Dengan begitu, Radarr yang sedang sibuk cukup menjawab satu sampai tiga pertanyaan untuk kebanyakan film, bukan satu pertanyaan untuk setiap hasil pencarian. Jika Radarr melihat mount `zurg` di path yang berbeda, atur `library_path` ke lokasi tempat Radarr melihat `__magic__`. Halaman Acquisition yang baru di dashboard menampilkan setiap judul yang sedang dikerjakan `zurg`, apa yang sedang dilakukannya saat ini, dan di mana setiap rilis ditempatkan. `docs/acquisition.md` menjelaskan pengaturan di sisi Radarr.
 
 ## Akuisisi memilih rilis Usenet yang paling cepat dikonfirmasi {#acquisition-picks-the-usenet-release-that-is-quickest-to-confirm}
 
@@ -455,8 +440,6 @@ Ini juga bisa membuat Anda kehilangan file. Ketika satu-satunya hal yang membeda
 zurg sekarang membaca setiap karakter di atas ASCII biasa sebagai bagian dari nama file, yang memang itulah sifatnya: penghitung part, penanda `yEnc`, tanda kurung, dan ekstensi file yang dipakai poster semuanya ASCII biasa, jadi karakter selain itu termasuk bagian dari judul. Rilis dengan nama ASCII biasa tidak terpengaruh dan keluar persis seperti sebelumnya.
 
 File rilis yang sudah ada di library Anda tetap memakai nama yang dulu dipakai saat diarsipkan, karena zurg tidak meninjau ulang daftar file yang sudah dicatat. Tambahkan ulang rilis yang terdampak dan nama yang sudah diperbaiki akan diambil.
-
-(Terjemahan sebelumnya ditolak: rentang kode berbeda (` was served as `). Pertahankan struktur persis seperti semula.)
 
 ## Nama yang ditulis dalam bahasa Jepang, Korea, Mandarin, Thai atau Arab dibiarkan apa adanya {#a-name-written-in-japanese-korean-chinese-thai-or-arabic-is-left-alone}
 
@@ -716,19 +699,12 @@ Sebuah release yang akunnya terus menawarkan satu link mati bisa nyangkut di daf
 
 ## Rilis yang disajikan sebagai satu arsip tidak lagi ditandai rusak di setiap sweep {#a-release-served-as-one-archive-is-no-longer-marked-broken-every-sweep}
 
-Beberapa rilis disajikan sebagai satu arsip tunggal: file `.rar` membawa satu-satunya tautan akun, dan setiap episode di dalamnya tercantum sebagai file tersendiri tanpa tautan apa pun. Meski begitu, repair sweep tetap menanyakan akun tentang file-file di dalam arsip itu. Tidak ada yang bisa ditanyakan, jadi tidak ada akun yang dihubungi dan tidak ada yang diukur. Tapi jawabannya tetap muncul sebagai "file is broken", dan sweep menulis status itu ke setiap file lalu memakainya untuk menghukum seluruh rilis.
-
-Akibatnya, dua kali magnet add terbuang. Akun diminta hanya untuk file yang rusak, lalu menjawab dengan tautan arsip tunggal yang sama seperti sebelumnya. Fallback arsip kemudian memverifikasi tautan itu dan memulihkan setiap file yang tadi sudah dihukum. Saat diuji di library yang hidup, 44 episode dari satu arsip 4,9 GB mengalami siklus ini setiap setengah jam.
-
-Sekarang, file yang tidak punya tautan dari akun mana pun akan dibiarkan begitu saja. File arsip itu sendiri dinilai seperti sebelumnya. Jika tautan yang benar-benar melayani rilis itu berhenti bisa di-resolve, file tersebut ditandai broken, dan rilisnya ikut broken.
+Beberapa rilis disajikan sebagai satu arsip: `.rar` itu membawa satu-satunya tautan milik akun, dan setiap episode di dalamnya tercantum sebagai file tersendiri tanpa tautan apa pun. Penyapuan perbaikan tetap menanyakan akun tentang file-file di dalam arsip itu. Tidak ada yang bisa ditanyakan, jadi tidak ada akun yang dihubungi dan tidak ada yang diukur. Meski begitu, jawabannya tetap "file is broken", dan penyapuan menulisnya ke setiap file lalu memakainya untuk menghukum seluruh rilis. Akibatnya, dua magnet ditambahkan dengan sia-sia: akun hanya diminta untuk file yang rusak, lalu menjawab dengan tautan arsip tunggal yang sama seperti sebelumnya, dan fallback arsip kemudian memverifikasi tautan itu dan memulihkan setiap file yang baru saja dihukum. Diukur pada perpustakaan langsung: 44 episode dari satu arsip 4,9 GB melewati siklus itu setiap setengah jam. Sekarang, file yang tidak punya tautan di akun mana pun dibiarkan begitu saja, dan file arsip itu sendiri dinilai seperti sebelumnya. Jika tautan yang benar-benar melayani rilis itu berhenti berfungsi, file tersebut ditandai rusak, dan rilisnya ikut rusak.
 
 ## Lalu lintas kembali ke token akun Anda sendiri begitu jatah kuotanya di-reset {#traffic-goes-back-to-your-own-accounts-token-once-its-allowance-resets}
 
-Akun Real-Debrid yang sudah menghabiskan jatah hariannya akan memindahkan traffic-nya ke entri `download_tokens` pertama yang masih punya jatah. Watcher memasukkan kembali token akun itu ke rotasi begitu akun bisa mengirim byte lagi.
-
-Tapi mendapatkan token kembali tidak otomatis mengembalikan traffic. Rotasi melanjutkan dari titik terakhir dia berhenti dan hanya mengecek apakah token itu sedang kena batas. Akibatnya, akun cadangan terus menerima semua byte sepanjang hari, padahal counter akun utama sudah di nol.
-
-Sekarang urutan di `download_tokens` berfungsi sebagai preferensi, bukan posisi yang harus dilewati satu per satu. Token yang paling depan dan masih bisa melayani yang akan dipakai. Jadi akun utama kembali menerima traffic dalam waktu satu menit setelah counter-nya di-reset.
+A akun Real-Debrid yang menghabiskan jatah hariannya akan memindahkan lalu lintasnya ke entri `download_tokens` pertama yang masih punya sisa jatah, dan watcher akan memasukkan kembali token akun itu ke dalam rotasi begitu bisa melayani byte lagi.
+Namun, mendapatkan kembali token tidak otomatis mengembalikan lalu lintasnya. Rotasi menjawab dari posisi terakhir ia berhenti dan hanya memeriksa apakah token tertentu itu masih kena batas, sehingga akun cadangan terus mengambil setiap byte sepanjang hari padahal penghitung di akun utama sudah nol. Urutan di `download_tokens` sekarang berfungsi sebagai preferensi, bukan posisi yang harus dilalui satu per satu: token yang paling depan dan masih bisa melayani itulah yang akan melayani. Dengan begitu, akun utama mengambil kembali lalu lintasnya dalam satu menit setelah penghitungnya di-reset.
 
 ## Remote rclone yang mengarah ke alamat yang salah kini memberitahukannya {#an-rclone-remote-pointed-at-the-wrong-address-now-says-so}
 
@@ -902,17 +878,15 @@ Beberapa jalur penulisan juga meminta media server untuk memindai sebelum file `
 
 Cache rclone mount menyimpan apa yang dibacanya di `data/rclone-cache`. rclone memberi nama cache itu sesuai konfigurasinya sendiri. Konfigurasi itu mencakup path lengkap folder `data/local` milik zurg. Memindahkan folder zurg atau mengubah `union_writable` membuat cache mendapat nama baru. Pohon lama tetap tersimpan di disk, tempat batas ukuran tidak menghitungnya dan tidak ada yang membersihkannya. Beberapa kali pindah bisa meninggalkan sampai terabyte.
 
-Saat mount dimulai, zurg sekarang meminta rclone untuk mengecek pohon cache mana yang aktif, lalu menghapus yang lain. Zurg mencatat berapa banyak ruang yang dibebaskan. Pembersihan dilewati jika `rclone_extra_args` sudah mengatur `--cache-dir` sendiri. Atur `rclone_cache_reclaim: false` jika Anda ingin menyimpan pohon lama.
+Saat mount dimulai, zurg sekarang meminta rclone untuk mengecek pohon cache mana yang aktif, lalu menghapus yang lain. zurg mencatat berapa banyak ruang yang dibebaskan. Pembersihan dilewati jika `rclone_extra_args` sudah mengatur `--cache-dir` sendiri. Atur `rclone_cache_reclaim: false` jika Anda ingin menyimpan pohon lama.
 
 Cache yang aktif juga lebih besar dari perkiraan kebanyakan orang. Ukurannya naik sampai 256G secara default dan tetap di situ. Proses malam hari di media server menyentuh setiap file, jadi batas usia 72 jam hampir tidak pernah menghapus apa pun. Rencanakan dengan batas ukuran. Cara menurunkannya ada di [the configuration reference](config.md#disk-the-mount-uses).
 
 ## Poster dan file .nfo terus masuk ke `__magic__` {#posters-and-nfo-files-keep-landing-in-__magic__}
 
-Klien yang menulis lewat mount zurg menaruh file baru di `data/local`. Itu folder tempat `__magic__` menyimpan sidecar-nya. zurg menghitung setiap file di sana terhadap `sidecar_budget_mb`. Beberapa video yang ditulis \*arr lewat mount bisa menghabiskan seluruh anggaran. Setelah itu, setiap .nfo dan poster ditolak seolah-olah foldernya penuh. Menaikkan anggaran juga tidak pernah membantu.
+Klien yang menulis lewat mount zurg menaruh file baru di `data/local`. Itu folder tempat `__magic__` menyimpan sidecar-nya. zurg menghitung setiap file di sana terhadap `sidecar_budget_mb`. Beberapa video yang ditulis \*arr lewat mount bisa menghabiskan seluruh anggaran. Setiap .nfo dan poster sesudahnya ditolak seolah-olah foldernya sudah penuh. Menaikkan anggaran tidak pernah membantu. File yang lebih besar dari `sidecar_max_mb` tidak mungkin datang lewat jalur sidecar zurg. File-file itu sekarang tidak lagi dihitung terhadap anggaran. zurg menyebutkannya sekali saat startup karena file itu tetap memakan ruang disk.
 
-File yang lebih besar dari `sidecar_max_mb` tidak mungkin datang lewat jalur sidecar zurg. File-file itu sekarang tidak lagi dihitung terhadap anggaran. zurg akan menyebutkannya sekali saat startup, karena file-file itu tetap memakan ruang disk.
-
-Menghapus path `__magic__` yang sudah tidak ada sekarang berhasil. Mount bisa menghapus sidecar bersama dari kedua sisinya tanpa merusak pembersihan impor.
+Menghapus path `__magic__` yang sudah tidak ada sekarang berhasil. Mount bisa menghapus sidecar bersama dari kedua sisinya tanpa merusak pembersihan milik impor.
 
 ## Pemutaran Stremio mencoba rilis berikutnya saat yang pertama sudah tidak tersedia {#a-stremio-play-tries-the-next-release-when-the-first-has-aged-off}
 
@@ -922,15 +896,13 @@ Sekarang, saat pemutaran ditolak, sistem mencoba hingga dua baris lagi dari daft
 
 ## Daftar Stremio menampilkan setiap resolusi dan berbagai ukuran {#stremio-lists-show-every-resolution-and-a-spread-of-sizes}
 
-Batas jumlah stream dulu dihitung untuk seluruh daftar. Hasil 4K selalu tampil paling atas, dan judul yang populer punya lebih banyak hasil seperti itu daripada batasnya. Akibatnya, daftar bisa penuh dengan remux 20 sampai 40 GB dan menyembunyikan semua rilis 1080p dan 720p yang ditemukan pencarian.
+Batas jumlah di daftar stream dulu dihitung untuk seluruh daftar. Hasil 4K selalu tampil paling atas, dan judul yang populer punya lebih banyak hasil 4K daripada batasnya. Daftar itu bisa penuh dengan remux 20 sampai 40 GB dan menyembunyikan semua rilis 1080p dan 720p yang sudah ditemukan pencarian. `stremio.max_results` sekarang dihitung per resolusi dan default-nya 5. Nilai yang kamu atur sendiri tetap sama angkanya, tetapi sekarang berlaku untuk setiap resolusi.
 
-`stremio.max_results` sekarang dihitung per resolusi dan default-nya 5. Nilai yang kamu atur sendiri tetap angkanya, tapi sekarang berlaku untuk tiap resolusi.
+Dalam satu resolusi, daftar dulu hanya menyimpan rilis yang paling besar. Encode 4 GB yang bisa diputar di HP atau laptop justru yang terpotong. Sekarang setiap resolusi menyimpan pilihan yang jaraknya merata, mulai dari rilis terbesar sampai yang terkecil. Kedua ujungnya selalu disertakan.
 
-Dalam satu resolusi, daftar dulu hanya menyimpan rilis yang paling besar. Encode 4 GB yang bisa diputar di HP atau laptop justru yang terpotong. Sekarang tiap resolusi menyimpan pilihan dengan jarak yang merata, mulai dari rilis terbesar sampai yang terkecil. Kedua ujungnya selalu disertakan.
+Deskripsi setiap stream sekarang diakhiri dengan berapa lama lalu rilis itu diposting. Tertulisnya `3d`, `126d`, atau `2y`. Umur adalah petunjuk terbaik bahwa sebuah posting mungkin sudah hilang dari news server. Hasil yang di-cache sebelum perubahan ini tidak menampilkan umur sampai cache judul tersebut diperbarui.
 
-Deskripsi tiap stream sekarang diakhiri dengan berapa lama lalu rilis itu diposting. Tampilannya `3d`, `126d`, atau `2y`. Umur rilis adalah petunjuk terbaik bahwa postingan mungkin sudah hilang dari news server. Hasil yang di-cache sebelum perubahan ini tidak menampilkan umur sampai cache judul tersebut diperbarui.
-
-Manifest addon sekarang memuat versi build yang sebenarnya, bukan `0.1.0`. `zurg --version` mencetak detail build yang sama dengan `zurg version` dan tidak membutuhkan file config.
+Manifest addon sekarang memuat versi build yang sebenarnya, bukan `0.1.0`. `zurg --version` menampilkan detail build yang sama dengan `zurg version` dan tidak memerlukan file konfigurasi.
 
 ## Rilis yang sehat tidak lagi hilang dari pustaka {#healthy-releases-stop-disappearing-from-the-library}
 
@@ -1098,13 +1070,11 @@ Cara mengatur indexer: [Sonarr & Radarr, torrent](../guides/sonarr-radarr-torren
 
 ## Entri arsip terkompresi di-stream, didekode sesuai kebutuhan {#compressed-archive-entries-stream-decoded-on-demand}
 
-Entri RAR atau zip deflate yang terkompresi tidak bisa menjawab ranged read seperti entri stored. Byte-nya hanya ada di balik decoder yang harus berjalan dari awal entri. Karena itu zurg menolaknya: rilis yang isinya hanya terkompresi dijawab dengan 415, dan sibling terkompresi dari entri stored dilewati. Itu jawaban yang jujur untuk streamer, tapi juga menyembunyikan sebagian besar katalog Usenet yang lebih lama, yaitu setiap poster yang mengemas dengan kompresi, utuh dan lengkap.
+Entri RAR terkompresi atau zip deflate tidak bisa menjawab pembacaan berbatas (ranged read) seperti entri yang tersimpan (stored). Byte-nya hanya ada di balik decoder yang harus berjalan dari awal entri. Karena itu zurg menolaknya: rilis yang isinya hanya terkompresi dijawab dengan 415, dan entri terkompresi yang bersaudara dengan entri tersimpan dilewati. Untuk streamer, jawaban itu memang jujur, tapi itu juga menyembunyikan sebagian besar katalog Usenet yang lama: setiap poster yang mengemas dengan kompresi, utuh dan lengkap.
 
-Entri-entri ini sekarang disajikan dengan men-decode maju sesuai permintaan ke dalam window memori yang dibatasi. Tidak ada yang ditulis ke disk, dan tidak ada yang di-decode kecuali yang diminta oleh read. Playback berurutan, pola yang dihasilkan player, akan sampai di tepi window dan memajukannya sedikit setiap read. Seek mundur melewati apa yang disimpan window akan memulai ulang decode dari awal entri. Seluruh byte entri sama persis dengan yang akan diekstrak unrar: tiga entri jpg dari volume RAR4 terkompresi asli di-decode persis byte per byte dibandingkan fixture yang sama yang dibaca oleh pass decoder independen, md5 demi md5.
+Sekarang entri-entri ini disajikan dengan cara men-decode maju sesuai permintaan ke dalam jendela (window) di memori yang terbatas. Tidak ada yang ditulis ke disk, dan tidak ada yang di-decode kalau tidak diminta oleh pembacaan. Pemutaran berurutan, pola yang dibuat player, akan sampai di tepi jendela dan memajukannya sedikit demi sedikit setiap kali dibaca. Kalau seek mundur melewati apa yang disimpan jendela, decode akan dimulai ulang dari awal entri. Seluruh byte entri sama dengan hasil ekstraksi unrar: volume RAR4 terkompresi asli dengan tiga entri jpg ter-decode persis byte per byte dibandingkan dengan fixture yang sama yang dibaca oleh pass decoder independen, md5 demi md5.
 
-Menelusuri volume dari split set membutuhkan volume chain dari rardecode, yang membuka `.part02.rar` dari filesystem. Volume zurg berada di balik ranged network reader. Decoder sekarang di-vendor di `internal/rardecode` (MIT, upstream v1.1.3) dengan satu perubahan: `OpenReaderOver` menerima opener, sehingga setiap volume berikutnya diambil dari set berdasarkan nama yang diturunkan sendiri oleh archive.
-
-Bentuk listing ikut berubah. Rilis yang isinya hanya terkompresi sekarang menampilkan payload-nya (`stream_compressed_archives: false` mengembalikan penolakan lama), dan archive campuran mendaftarkan sibling terkompresinya di samping entri stored-nya. Listing versi 15.
+Menelusuri volume dari set split membutuhkan volume chain milik rardecode, yang membuka `.part02.rar` langsung dari filesystem. Padahal volume zurg berada di balik reader jaringan dengan ranged read. Decoder itu sekarang di-vendor di `internal/rardecode` (MIT, upstream v1.1.3) dengan satu perubahan: `OpenReaderOver` menerima opener, sehingga setiap volume berikutnya diambil dari set berdasarkan nama yang diturunkan sendiri oleh arsip. Karena itu daftar (listing) juga berubah bentuk. Rilis yang isinya hanya terkompresi sekarang menampilkan payload-nya (`stream_compressed_archives: false` mengembalikan penolakan lama), dan arsip campuran mendaftarkan entri terkompresi yang bersaudara di samping entri yang tersimpan. Listing versi 15.
 
 ## Sonarr dan Radarr bisa mengambil torrent, dan Prowlarr bisa mendorongnya {#sonarr-and-radarr-can-grab-torrents-and-prowlarr-can-push-them}
 
