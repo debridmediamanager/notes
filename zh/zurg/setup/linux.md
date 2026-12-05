@@ -42,13 +42,13 @@ echo user_allow_other | sudo tee -a /etc/fuse.conf
 
 ## 2. 下载 zurg {#2-download-zurg}
 
-从[赞助者版本发布页](https://github.com/debridmediamanager/zurg/releases)下载对应的 Linux 压缩包。Intel 或 AMD 机器选 `linux-amd64`，ARM 机器选 `linux-arm64`。
+下载与你的系统匹配的 Linux 压缩包，地址在[赞助者版本发布页](https://github.com/debridmediamanager/zurg/releases)。Intel 或 AMD 机器选 `linux-amd64`，ARM 机器选 `linux-arm64`。
 
-选最新的每夜构建版，也就是列表顶部的预发布版本。不要选 GitHub 标记为 **Latest** 的那个版本，那是 v1.0.0。它比 `zurg setup` 更旧，运行这个命令会返回 `unknown command`。
+选最新的 nightly。它是列表顶部的预发布版本。不要选 GitHub 标记为 **Latest** 的那个，那是 v1.0.0。它比 `zurg setup` 更旧，运行这个命令会返回 `unknown command`。
 
-每夜构建版只提供给赞助者。在你的 GitHub 账号获得访问权限之前，该页面会返回 404。请在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上赞助，以获得访问权限。免费的公开版本是 [zurg-public](https://github.com/debridmediamanager/zurg-public/releases) 上的 v1.0.0。它没有 `zurg setup` 命令。请按照 [其 README](https://github.com/debridmediamanager/zurg-public#readme) 的说明手动设置，不要照着下面的步骤做。
+Nightly 版只面向赞助者。在你的 GitHub 账号获得访问权限之前，该页面会返回 404。请在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上赞助，以获得访问权限。免费的公开版本是 [zurg-public](https://github.com/debridmediamanager/zurg-public/releases) 上的 v1.0.1。它没有 `zurg setup`，所以请按[它的 README](https://github.com/debridmediamanager/zurg-public#readme) 中的说明手动设置，而不要按照下面的步骤操作。
 
-将其解压到应该存放整个安装内容的目录中：
+将压缩包解压到应该存放整个安装内容的目录中：
 
 ```bash
 mkdir -p ~/zurg
@@ -57,7 +57,7 @@ cd ~/zurg
 chmod +x zurg
 ```
 
-zurg 保存的所有内容都放在该二进制文件旁边：`config.yml`、下载的辅助程序、库状态、日志和 rclone 缓存。
+zurg 保存的所有内容都会放在该二进制文件旁边：`config.yml`、下载的辅助程序、库状态、日志和 rclone 缓存。
 
 ## 3. 运行设置 {#3-run-setup}
 

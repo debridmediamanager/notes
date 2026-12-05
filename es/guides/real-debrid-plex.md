@@ -32,7 +32,7 @@ El primer inicio lee toda tu cuenta de Real-Debrid. Hasta que termine, las carpe
 
 ## 3. Añade las carpetas en Plex {#3-add-the-folders-in-plex}
 
-In Plex Web, pulsa **Add Library**, el botón junto al nombre de tu servidor en la barra lateral:
+En Plex Web, pulsa **Add Library**, el botón junto al nombre de tu servidor en la barra lateral:
 
 1. Elige **Movies** y pulsa **Next**.
 2. Pulsa **Browse for media folder** y elige la carpeta `movies` de zurg de la tabla de arriba, como `Z:\movies` en Windows.
@@ -53,11 +53,11 @@ A partir de ese momento, zurg le pide a Plex que escanee cada carpeta que cambia
 | Lo que ves | Qué hacer |
 |---|---|
 | Plex no encuentra nada, o las carpetas de zurg están vacías | zurg todavía está leyendo tu cuenta. Espera hasta que `http://localhost:9999/ready` diga `ready`, y luego vuelve a escanear en Plex. |
-| En Windows no hay unidad `Z:`, o Plex no encuentra `Z:\movies` | `Z:` pertenece a tu sesión de escritorio de Windows, y el instalador de zurg lo inicia ahí cuando inicias sesión. Un PowerShell abierto como administrador tampoco lo ve. [When something is wrong on Windows](../zurg/setup/windows.md#when-something-is-wrong) cubre cada caso. |
+| En Windows no hay unidad `Z:`, o Plex no encuentra `Z:\movies` | `Z:` pertenece a tu sesión de escritorio de Windows, y el instalador de zurg lo inicia ahí cuando inicias sesión. Un PowerShell abierto como administrador tampoco lo ve. [Cuando algo falla en Windows](../zurg/setup/windows.md#when-something-is-wrong) cubre cada caso. |
 | En Linux, Plex ve una carpeta vacía o no puede abrirla, y `./zurg doctor` dice `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex se ejecuta con un usuario distinto al de zurg. Permite el acceso a otros usuarios con <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code>, y luego ejecuta `./zurg service restart` en la carpeta de zurg. |
-| En Docker, las bibliotecas de Plex se quedan vacías después de que zurg se reinicia, y `docker exec plex ls /zurg_mnt/zurg` dice `Transport endpoint is not connected` | Dale al contenedor de Plex la carpeta de zurg con `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [One Docker Compose file](../zurg/guides/docker-compose.md) lo incluye. |
+| En Docker, las bibliotecas de Plex se quedan vacías después de que zurg se reinicia, y `docker exec plex ls /zurg_mnt/zurg` dice `Transport endpoint is not connected` | Dale al contenedor de Plex la carpeta de zurg con `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [Un solo archivo de Docker Compose](../zurg/guides/docker-compose.md) lo incluye. |
 | Aparecen cosas nuevas en las carpetas de zurg pero no en Plex | Haz el paso 4. Hasta entonces, pulsa **Scan Library Files** en la biblioteca de Plex. |
-| zurg dice `bad_token` | El token de Real-Debrid está mal o incompleto. [Your Real-Debrid API token](real-debrid-api-token.md#when-something-is-wrong) tiene la solución. |
+| zurg dice `bad_token` | El token de Real-Debrid está mal o incompleto. [Tu token de API de Real-Debrid](real-debrid-api-token.md#when-something-is-wrong) tiene la solución. |
 | Tu disco se llena | zurg guarda una copia de lo que reproduces, hasta 256G por defecto. Limítalo como indica [Mantener la caché pequeña](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) o [Disco que usa el montaje](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
 
 ¿Sigues atascado? Pregunta en el foro **zurg-support** de [Discord](https://discord.com/invite/7u4YjMThXP). [Obtener ayuda](remote-help.md) explica qué incluir.

@@ -93,7 +93,7 @@ flowchart LR
     N --> F[Compatible Jellyfin clients]
 ```
 
-Plugin adalah integrasi yang terpisah. “zurg” dalam nama plugin **tidak** berarti Anda harus menjalankan aplikasi zurg. Fiturnya juga belum tentu sama. Pustaka torrent dari plugin TorBox terpisah dari backend NZB yang di-host zurg.
+Plugin adalah integrasi yang terpisah. “zurg” dalam nama plugin **tidak** berarti Anda harus menjalankan aplikasi zurg. Fiturnya juga belum tentu sama. Pustaka torrent dari plugin TorBox terpisah dari backend zurg untuk NZB yang di-host.
 
 ## Pilih dari mana file berasal {#choose-where-the-files-come-from}
 

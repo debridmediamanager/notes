@@ -17,9 +17,9 @@ Chaque page d'installation commence par un installateur d'une seule ligne. Quand
 
 | Votre ordinateur | Installer avec | Votre bibliothèque apparaît dans |
 |---|---|---|
-| Windows | [zurg on Windows](../zurg/setup/windows.md) | `Z:\movies` et `Z:\shows` |
-| Linux | [zurg on Linux](../zurg/setup/linux.md) | `/mnt/zurg/movies` et `/mnt/zurg/shows` |
-| Mac | [zurg on macOS](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` et `/Volumes/Zurg/shows` |
+| Windows | [zurg sous Windows](../zurg/setup/windows.md) | `Z:\movies` et `Z:\shows` |
+| Linux | [zurg sous Linux](../zurg/setup/linux.md) | `/mnt/zurg/movies` et `/mnt/zurg/shows` |
+| Mac | [zurg sous macOS](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` et `/Volumes/Zurg/shows` |
 | Linux avec Docker | [Un seul fichier Docker Compose](../zurg/guides/docker-compose.md), qui fait tourner Plex Media Server à côté de zurg | `/zurg_mnt/zurg/movies` et `/zurg_mnt/zurg/shows` |
 
 L'installateur se termine par `zurg doctor`, une liste de lignes `PASS`.
@@ -55,7 +55,7 @@ Ensuite, zurg demande à Plex de scanner chaque dossier qui change. Il désactiv
 | Plex ne trouve rien, ou les dossiers de zurg sont vides | zurg est encore en train de lire votre compte. Attendez que `http://localhost:9999/ready` affiche `ready`, puis relancez l'analyse dans Plex. |
 | Sous Windows, il n'y a pas de lecteur `Z:`, ou Plex ne trouve pas `Z:\movies` | `Z:` appartient à votre session de bureau Windows, et l'installateur de zurg démarre zurg dans cette session à votre connexion. Un PowerShell ouvert en administrateur ne le voit pas non plus. [Quand quelque chose ne va pas sous Windows](../zurg/setup/windows.md#when-something-is-wrong) détaille chaque cas. |
 | Sous Linux, Plex voit un dossier vide ou n'arrive pas à l'ouvrir, et `./zurg doctor` affiche `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex tourne avec un autre utilisateur que zurg. Autorisez les autres utilisateurs avec <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code>, puis lancez `./zurg service restart` dans le dossier de zurg. |
-| Dans Docker, les bibliothèques de Plex se vident après un redémarrage de zurg, et `docker exec plex ls /zurg_mnt/zurg` affiche `Transport endpoint is not connected` | Donnez au conteneur de Plex le dossier de zurg avec `rslave` : `/zurg_mnt:/zurg_mnt:rslave`. [Un fichier Docker Compose complet](../zurg/guides/docker-compose.md) contient cette option. |
+| Dans Docker, les bibliothèques de Plex se vident après un redémarrage de zurg, et `docker exec plex ls /zurg_mnt/zurg` affiche `Transport endpoint is not connected` | Donnez au conteneur de Plex le dossier de zurg avec `rslave` : `/zurg_mnt:/zurg_mnt:rslave`. [Un seul fichier Docker Compose](../zurg/guides/docker-compose.md) contient cette option. |
 | De nouveaux éléments apparaissent dans les dossiers de zurg mais pas dans Plex | Faites l'étape 4. En attendant, appuyez sur **Scan Library Files** sur la bibliothèque dans Plex. |
 | zurg affiche `bad_token` | Le jeton Real-Debrid est faux ou incomplet. [Votre jeton d'API Real-Debrid](real-debrid-api-token.md#when-something-is-wrong) explique la marche à suivre. |
 | Votre disque se remplit | zurg garde une copie de ce que vous lisez, jusqu'à 256G par défaut. Limitez-la comme l'indiquent [Garder le cache petit](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) ou [Espace disque utilisé par le montage](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |

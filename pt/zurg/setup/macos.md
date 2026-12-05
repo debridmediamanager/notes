@@ -31,9 +31,9 @@ Se `macFUSE is ready` não aparecer, o macOS ainda não permitiu a extensão. Em
 
 ## Passo 2: Baixar o zurg {#step-2-download-zurg}
 
-Abra o [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) em um navegador em que você esteja logado na conta do GitHub que tem acesso ao zurg. Pegue a nightly mais recente. Ela é a pré-release no topo da lista. Baixe o zip `darwin-arm64` ou `darwin-amd64` se você tiver um Mac Intel. Não pegue a release que o GitHub marca como **Latest**. Essa é a v1.0.0. Ela é mais antiga que o `zurg setup` e responde com `unknown command`.
+Abra o [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) em um navegador onde você esteja logado na conta do GitHub que tem acesso ao zurg. Pegue a nightly mais recente. Ela é o pré-lançamento no topo da lista. Baixe o zip `darwin-arm64` ou `darwin-amd64` se você tiver um Mac Intel. Não pegue a versão que o GitHub marca como **Latest**. Essa é a v1.0.0. Ela é mais antiga que o `zurg setup` e responde a ele com `unknown command`.
 
-As nightlies são para apoiadores. Até a sua conta do GitHub ter acesso, essa página responde 404. Apoie no [gatekeeper](https://gatekeeper.debridmediamanager.com/) para liberar o acesso. A build pública gratuita é a v1.0.0, em [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Ela não tem o `zurg setup`. Configure-a manualmente como o [README dela](https://github.com/debridmediamanager/zurg-public#readme) explica, em vez de seguir os passos abaixo.
+As nightlies são para patrocinadores. Enquanto a sua conta do GitHub não tiver acesso, essa página responde 404. Patrocine no [gatekeeper](https://gatekeeper.debridmediamanager.com/) para liberar o acesso. A versão pública gratuita é a v1.0.1, em [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Ela não tem o `zurg setup`. Configure-a manualmente, como explica o [README dela](https://github.com/debridmediamanager/zurg-public#readme), em vez de seguir os passos abaixo.
 
 Depois, descompacte.
 

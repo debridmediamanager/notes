@@ -23,7 +23,7 @@ Aucun serveur n'est nécessaire pour aucun de ces outils.
 
 ## Alimenter rex {#feeding-rex}
 
-| Name | What it does |
+| Nom | Ce que ça fait |
 |---|---|
 | [rex-stremio](../rex/stremio.md) | Transforme vos addons Stremio en bibliothèques rex, pour qu'ils se lisent dans les applis Plex |
 | [rex addons](../rex/addons.md) | Petits programmes qui donnent à rex quelque chose à lire : vidéos personnelles, musique, IPTV, ou tout ce que vous écrivez |
@@ -41,11 +41,11 @@ Aucun serveur n'est nécessaire pour aucun de ces outils.
 
 ## Ajouter des titres pour vous {#adding-titles-for-you}
 
-| Name | What it does |
+| Nom | Ce qu'il fait |
 |---|---|
-| [Acquisition](../zurg/guides/acquisition.md) | Le récupérateur de zurg : il prend les titres de votre watchlist Plex, de votre liste Wanted ou de Seerr, les trouve via le Torznab et le Newznab de DMM, et suit chacun jusqu'à son arrivée. Pour les sponsors |
+| [Acquisition](../zurg/guides/acquisition.md) | Le récupérateur de zurg : il prend les titres de votre watchlist Plex, de votre liste de souhaits ou de Seerr, les trouve via le Torznab et le Newznab de DMM, et suit chacun jusqu'à son arrivée. Pour les sponsors |
 | [Wanted](../zurg/guides/dmm-wanted.md) | Appuyez sur **Want** dans DMM et votre zurg le récupère, nouveaux épisodes inclus. Pour les sponsors |
-| [Seerr via DMM](../dmm/seerr.md) | Les demandes de la famille dans Seerr vont dans votre liste Wanted. Pour les sponsors |
+| [Seerr via DMM](../dmm/seerr.md) | Les demandes de la famille dans Seerr vont dans votre liste de souhaits. Pour les sponsors |
 | [Torznab](https://debridmediamanager.com/torznab) et [Newznab](https://debridmediamanager.com/newznab) | DMM comme indexeur pour Sonarr, Radarr et Prowlarr. Pour les sponsors |
 | zurg comme client de téléchargement | zurg répond à Sonarr et Radarr comme qBittorrent pour les [torrents](../zurg/guides/sonarr-radarr-torrents.md) et comme SABnzbd pour l'[Usenet](../zurg/guides/sonarr-radarr.md), donc vous n'avez besoin d'aucun des deux. Pour les sponsors |
 | [Addon Stremio de zurg](../zurg/guides/stremio.md) | Cherche sur Usenet quand vous appuyez sur lecture dans Stremio et le diffuse via zurg. Pour les sponsors |

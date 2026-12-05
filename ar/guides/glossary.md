@@ -1,6 +1,6 @@
 # ما الذي تفعله كل قطعة {#what-each-piece-does}
 
-إذا لم تكن الأسماء واضحة بما يكفي لمعرفة وظيفة كل منها، فإليك سطر واحد لكل منها. كل ما ليس مميزًا بعبارة **For sponsors** مجاني. ولمعرفة ما تحتاجه منها، استخدم [اختر إعدادك](choose-your-setup.md).
+لا تدل الأسماء على وظيفة أيٍّ منها، فإليك سطر واحد لكل منها. كل ما ليس مميزًا بعبارة **For sponsors** مجاني. ولمعرفة ما تحتاجه منها، استخدم [اختر إعدادك](choose-your-setup.md).
 
 ## المشاريع الثلاثة {#the-three-projects}
 
@@ -29,7 +29,7 @@
 | [rex addons](../rex/addons.md) | برامج صغيرة تمنح rex شيئاً يشغّله: فيديوهات منزلية، موسيقى، IPTV، أو أي شيء تكتبه بنفسك |
 | [rex-live-sports](../rex/live-tv.md) | إضافة rex تضع قنوات الرياضة المباشرة ودليل البرامج ضمن Live TV في تطبيقات Plex |
 | [rex-direct](../rex/any-source.md#rex-direct) | يمنح rex الخاص بك عنواناً آمناً خاصاً به، فتصل إليه تطبيقات Plex من خارج المنزل |
-| [rex لأندرويد](../rex/android.md) | rex وإضافاته على هاتف Android أو جهاز TV box، دون الحاجة إلى حاسوب |
+| [rex لأندرويد](../rex/android.md) | rex وإضافاته على هاتف Android أو جهاز تلفزيون، دون الحاجة إلى حاسوب |
 | [zurg+rex for Android](../zurg/guides/android.md) | خادم Plex على هاتفك: zurg وrex معاً على جهاز Android واحد، مع مكتبة debrid وUsenet الخاصة بك. للرعاة |
 
 ## داخل Jellyfin وEmby {#inside-jellyfin-and-emby}

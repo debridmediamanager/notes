@@ -42,13 +42,13 @@ Sin esa opción el montaje sigue funcionando, pero solo la cuenta que ejecuta zu
 
 ## 2. Descargar zurg {#2-download-zurg}
 
-Descarga el archivo Linux correspondiente desde las [releases para patrocinadores](https://github.com/debridmediamanager/zurg/releases). Elige `linux-amd64` si tu equipo es Intel o AMD, y `linux-arm64` si es ARM.
+Descarga el archivo Linux correspondiente desde las [releases de patrocinadores](https://github.com/debridmediamanager/zurg/releases). Elige `linux-amd64` si tienes una máquina Intel o AMD, y `linux-arm64` si tienes una máquina ARM.
 
-Usa la nightly más reciente. Es la pre-release que aparece arriba de la lista. No uses la release que GitHub marca como **Latest**. Esa es v1.0.0. Es más antigua que `zurg setup` y responde `unknown command` cuando la usas.
+Toma la nightly más reciente. Es la pre-release que aparece arriba en la lista. No tomes la release que GitHub marca como **Latest**. Esa es la v1.0.0. Es más antigua que `zurg setup` y responde a ese comando con `unknown command`.
 
-Las nightlies son solo para patrocinadores. Hasta que tu cuenta de GitHub tenga acceso, esa página responde 404. Patrocina en [gatekeeper](https://gatekeeper.debridmediamanager.com/) para darle acceso. La build pública gratuita es v1.0.0 y está en [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). No tiene `zurg setup`. Configúrala a mano como explica [su README](https://github.com/debridmediamanager/zurg-public#readme), en lugar de seguir los pasos de abajo.
+Las nightlies son solo para patrocinadores. Hasta que tu cuenta de GitHub tenga acceso, esa página responde 404. Patrocina en [gatekeeper](https://gatekeeper.debridmediamanager.com/) para darle acceso. La build pública gratuita es la v1.0.1 de [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). No tiene `zurg setup`. Configúrala a mano tal como explica [su README](https://github.com/debridmediamanager/zurg-public#readme), en lugar de seguir los pasos de abajo.
 
-Descomprímelo en el directorio que debería contener toda la instalación:
+Extráelo en el directorio que debe contener toda la instalación:
 
 ```bash
 mkdir -p ~/zurg
@@ -57,7 +57,7 @@ cd ~/zurg
 chmod +x zurg
 ```
 
-Todo lo que zurg guarda se queda junto a ese binario: `config.yml`, los helpers descargados, el estado de la biblioteca, los logs y la caché de rclone.
+Todo lo que zurg guarda se queda junto a ese binario: `config.yml`, los auxiliares descargados, el estado de la biblioteca, los logs y la caché de rclone.
 
 ## 3. Ejecutar la configuración {#3-run-setup}
 

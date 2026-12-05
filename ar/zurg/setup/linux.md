@@ -43,11 +43,11 @@ echo user_allow_other | sudo tee -a /etc/fuse.conf
 
 ## 2. تنزيل zurg {#2-download-zurg}
 
-قم بتنزيل أرشيف Linux المناسب من [إصدارات الرعاة](https://github.com/debridmediamanager/zurg/releases). اختر `linux-amd64` لجهاز Intel أو AMD، و`linux-arm64` لجهاز ARM.
+قم بتنزيل أرشيف Linux المناسب من [إصدارات الرعاة](https://github.com/debridmediamanager/zurg/releases). اختر `linux-amd64` إذا كان جهازك Intel أو AMD، واختر `linux-arm64` إذا كان جهازك ARM.
 
-خذ أحدث نسخة nightly. وهي الإصدار التجريبي الموجود في أعلى القائمة. لا تأخذ الإصدار الذي يحمل علامة **Latest** على GitHub، فهذا هو v1.0.0. وهو أقدم من `zurg setup` ويرد عليه بـ `unknown command`.
+خذ أحدث نسخة ليلية. وهي الإصدار التجريبي المسبق الموجود في أعلى القائمة. لا تأخذ الإصدار الذي يعلّمه GitHub بعبارة **Latest**. هذا هو v1.0.0. وهو أقدم من `zurg setup` ويرد عليه بـ `unknown command`.
 
-نسخ nightly مخصصة للرعاة فقط. وحتى يصبح حساب GitHub الخاص بك لديه صلاحية الوصول، تعرض تلك الصفحة خطأ 404. ارعَ عبر [gatekeeper](https://gatekeeper.debridmediamanager.com/) لمنحه الوصول. النسخة العامة المجانية هي v1.0.0 من [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). وليس فيها `zurg setup`. قم بإعدادها يدوياً كما يشرح [ملف README الخاص بها](https://github.com/debridmediamanager/zurg-public#readme) بدلاً من اتباع الخطوات أدناه.
+النسخ الليلية مخصصة للرعاة. وحتى يُمنح حساب GitHub الخاص بك الوصول، تعرض تلك الصفحة الخطأ 404. كن راعيًا على [gatekeeper](https://gatekeeper.debridmediamanager.com/) لتحصل على الوصول. النسخة العامة المجانية هي v1.0.1 من [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). وهي لا تحتوي على `zurg setup`. اضبطها يدويًا كما يشرح [ملف README الخاص بها](https://github.com/debridmediamanager/zurg-public#readme)، بدلًا من اتباع الخطوات أدناه.
 
 فك ضغط الأرشيف داخل المجلد الذي يجب أن يحتوي على التثبيت بأكمله:
 
@@ -58,7 +58,7 @@ cd ~/zurg
 chmod +x zurg
 ```
 
-كل ما يحتفظ به zurg يبقى بجانب هذا الملف التنفيذي: `config.yml`، والمساعدات التي يتم تنزيلها، وحالة المكتبة، والسجلات، وذاكرة التخزين المؤقت لـ rclone.
+كل ما يحتفظ به zurg يبقى بجانب هذا الملف التنفيذي: `config.yml`، والمساعدات التي يتم تنزيلها، وحالة المكتبة، وملفات السجل، وذاكرة التخزين المؤقت لـ rclone.
 
 ## 3. تشغيل الإعداد {#3-run-setup}
 

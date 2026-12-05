@@ -14,7 +14,7 @@
 
 Сервер для любого из них не нужен.
 
-| Name | What it does |
+| Название | Что делает |
 |---|---|
 | [DMM Cast](https://debridmediamanager.com/stremio) | Аддон для Stremio, который воспроизводит релизы из вашего аккаунта debrid или Easynews. Работает и в Nuvio |
 | [DMM Kodi addon](https://debridmediamanager.com/kodi) | Просмотр, поиск и воспроизведение из вашего аккаунта debrid или Easynews прямо в Kodi |
@@ -34,18 +34,18 @@
 
 ## Внутри Jellyfin и Emby {#inside-jellyfin-and-emby}
 
-| Name | Что делает |
+| Название | Что делает |
 |---|---|
-| [Debrid plugins](https://debridmediamanager.com/jellyfin) (RD zurg, AD zurg, TB zurg, PM zurg, OC zurg, DL zurg) | Один плагин на каждого провайдера дебрид: Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud и Debrid-Link. Твоя библиотека дебрид появляется в Jellyfin или [Emby](https://debridmediamanager.com/emby) без приложения zurg и без монтирования. Для спонсоров |
+| [Debrid plugins](https://debridmediamanager.com/jellyfin) (RD zurg, AD zurg, TB zurg, PM zurg, OC zurg, DL zurg) | Один плагин на каждого провайдера debrid: Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud и Debrid-Link. Твоя библиотека debrid появляется в Jellyfin или [Emby](https://debridmediamanager.com/emby) без приложения zurg и без монтирования. Для спонсоров |
 | [NZB zurg](https://debridmediamanager.com/jellyfin) | Плагин для Jellyfin, который стримит NZB через твой собственный аккаунт Usenet. Для спонсоров |
 
 ## Добавляем тайтлы для вас {#adding-titles-for-you}
 
-| Name | What it does |
+| Название | Что делает |
 |---|---|
-| [Acquisition](../zurg/guides/acquisition.md) | Фетчер zurg: он берёт тайтлы из вашего списка Plex watchlist, Wanted или Seerr, ищет их через Torznab и Newznab DMM и отслеживает, пока каждый не появится. Для спонсоров |
+| [Acquisition](../zurg/guides/acquisition.md) | Фетчер zurg: он берёт тайтлы из вашего списка Plex watchlist, списка желаемого или Seerr, ищет их через Torznab и Newznab DMM и отслеживает, пока каждый не появится. Для спонсоров |
 | [Wanted](../zurg/guides/dmm-wanted.md) | Нажмите **Want** в DMM, и ваш zurg скачает его, включая новые серии. Для спонсоров |
-| [Seerr через DMM](../dmm/seerr.md) | Запросы семьи в Seerr попадают в ваш список Wanted. Для спонсоров |
+| [Seerr через DMM](../dmm/seerr.md) | Запросы семьи в Seerr попадают в ваш список желаемого. Для спонсоров |
 | [Torznab](https://debridmediamanager.com/torznab) и [Newznab](https://debridmediamanager.com/newznab) | DMM как индексатор для Sonarr, Radarr и Prowlarr. Для спонсоров |
 | zurg как клиент загрузки | zurg отвечает Sonarr и Radarr как qBittorrent для [торрентов](../zurg/guides/sonarr-radarr-torrents.md) и как SABnzbd для [Usenet](../zurg/guides/sonarr-radarr.md), поэтому ничего из этого запускать не нужно. Для спонсоров |
 | [Стриминговый аддон zurg для Stremio](../zurg/guides/stremio.md) | Ищет в Usenet, когда вы нажимаете play в Stremio, и стримит через zurg. Для спонсоров |
@@ -53,13 +53,13 @@
 
 ## Остальное в DMM {#the-rest-of-dmm}
 
-| Name | What it does |
+| Название | Что делает |
 |---|---|
 | [Usenet tab](usenet-for-beginners.md#where-dmm-fits) | Отправляет релиз из Usenet в вашу библиотеку Real-Debrid, без аккаунта Usenet. Спонсоры идут первыми и получают больший дневной лимит |
 | [TB → RD](../dmm/torbox.md#can-i-use-torbox-and-real-debrid-together) | Кнопка на релизах, которые есть у вашего TorBox, но нет у Real-Debrid: она отправляет релиз из TorBox в Real-Debrid. Чтобы её увидеть, войдите в оба аккаунта |
 | [Request board](https://debridmediamanager.com/requests) | Запросите релиз, которого нет в Real-Debrid. Другой пользователь DMM переносит его в вашу библиотеку. Выполните 10 запросов и получите 7 дней бонусов спонсора DMM |
 | [Списки хешей](https://debridmediamanager.com/hashlists) | Делитесь списком релизов, чтобы другие могли добавить их в свои аккаунты |
-| Browser extension | Добавляет кнопки DMM на сайты с фильмами и сериалами и рядом с magnet-ссылками. Для [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) и [Safari](../dmm/safari.md) |
+| Расширение для браузера | Добавляет кнопки DMM на сайты с фильмами и сериалами и рядом с magnet-ссылками. Для [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) и [Safari](../dmm/safari.md) |
 | [gatekeeper](https://gatekeeper.debridmediamanager.com) | Сайт спонсорства. Станьте спонсором там, привяжите свой взнос Patreon или GitHub Sponsors и получите свой ключ API DMM. [Что даёт спонсорство](sponsorship.md) |
 
 ## Слова, которые вы встретите в гайдах {#words-youll-see-in-the-guides}
@@ -74,9 +74,9 @@
 | NZB | Небольшой файл, который указывает, где находится релиз Usenet, так же как торрент-файл делает это для торрентов |
 | News server | Место, где хранятся посты Usenet. Провайдер Usenet продаёт вам логин к такому серверу, а zurg читает из него релизы |
 | Indexer | Поисковый сайт для релизов. Sonarr и Radarr используют его, чтобы что-то найти |
-| Sonarr, Radarr and Prowlarr | Приложения, которые получают тайтлы за вас: Sonarr для сериалов, Radarr для фильмов. Prowlarr хранит их индексаторы в одном месте |
+| Sonarr, Radarr и Prowlarr | Приложения, которые получают тайтлы за вас: Sonarr для сериалов, Radarr для фильмов. Prowlarr хранит их индексаторы в одном месте |
 | Seerr | Сайт заявок для семьи и друзей. Overseerr и Jellyseerr работают так же |
-| Stremio, Nuvio and Kodi | Приложения-медиаплееры. Аддоны дают им, что воспроизвести. Nuvio принимает аддоны Stremio |
+| Stremio, Nuvio и Kodi | Приложения-медиаплееры. Аддоны дают им, что воспроизвести. Nuvio принимает аддоны Stremio |
 | DMM API key | Ключ спонсора от gatekeeper. Вставляйте его туда, где этого просит гайд, и храните в секрете, как пароль |
 | Nightly | Самая новая сборка zurg или rex, которая собирается каждую ночь. Ночные сборки zurg доступны спонсорам |
 | WebDAV | Способ делиться файлами через веб. Infuse, Kodi и многие ТВ-плееры могут его открыть |
@@ -85,7 +85,7 @@
 | `.strm` | Небольшой файл, который содержит ссылку вместо видео, для плееров вроде Kodi |
 | Source | Всё, что сообщает rex, что у него есть, и отдаёт файлы: zurg, rex-stremio или аддон |
 | Claim | Привязка rex к аккаунту Plex, чтобы он мог показывать тайтлы и постеры, а приложения Plex могли его найти |
-| Plex Media Server vs Plex apps | Сервер хранит вашу библиотеку. Приложения на телевизоре и телефоне её воспроизводят. rex заменяет сервер, а не приложения |
+| Plex Media Server и приложения Plex | Сервер хранит вашу библиотеку. Приложения на телевизоре и телефоне её воспроизводят. rex заменяет сервер, а не приложения |
 
 ## Как части связаны между собой {#how-the-pieces-connect}
 

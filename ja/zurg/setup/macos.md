@@ -32,11 +32,11 @@ macFUSEを使うと、rcloneでzurgの仮想ファイルシステムをMac上の
 
 ## ステップ 2: zurg をダウンロード {#step-2-download-zurg}
 
-[GitHub のリリースページ](https://github.com/debridmediamanager/zurg/releases) を、zurg にアクセスできる GitHub アカウントでサインインした状態のブラウザで開いてください。一番新しいナイトリービルドを選びます。リストの一番上にあるプレリリースです。その `darwin-arm64` の zip を取得してください。Intel Mac の場合は `darwin-amd64` を取ります。GitHub で **Latest** と表示されているリリースは取らないでください。それは v1.0.0 で、`zurg setup` より古く、`unknown command` と返されます。
+[GitHub Releases](https://github.com/debridmediamanager/zurg/releases) を、zurg へのアクセス権がある GitHub アカウントでサインインしたブラウザで開いてください。最新のナイトリービルドを選びます。リストの一番上にあるプレリリースです。Intel Mac なら `darwin-amd64`、それ以外なら `darwin-arm64` の zip を取ってください。GitHub で **Latest** と表示されているリリースは選ばないでください。それは v1.0.0 です。`zurg setup` より古く、これを実行すると `unknown command` と返されます。
 
-ナイトリーはスポンサー向けです。GitHub アカウントにアクセス権が付くまで、そのページは 404 を返します。アクセス権を得るには [gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになってください。無料の公開ビルドは [zurg-public](https://github.com/debridmediamanager/zurg-public/releases) にある v1.0.0 です。`zurg setup` はありません。以下の手順に従うのではなく、[そのREADME](https://github.com/debridmediamanager/zurg-public#readme) の説明どおりに手動でセットアップしてください。
+ナイトリービルドはスポンサー向けです。GitHub アカウントにアクセス権が付くまで、そのページは 404 を返します。アクセス権を得るには、[gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになってください。無料の公開ビルドは [zurg-public](https://github.com/debridmediamanager/zurg-public/releases) の v1.0.1 です。こちらには `zurg setup` がありません。以下の手順に従うのではなく、[そのREADME](https://github.com/debridmediamanager/zurg-public#readme) の説明に沿って手動で設定してください。
 
-次にアーカイブを展開します。
+次に、zip を展開します。
 
 ```bash
 mkdir -p ~/zurg && cd ~/zurg

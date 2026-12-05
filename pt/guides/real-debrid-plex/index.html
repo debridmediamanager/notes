@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849790719503">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849799712076">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,11 +45,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849790719503" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849799712076" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849790719503" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849799712076" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849790719503" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849799712076" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -494,7 +494,7 @@
 | O Plex não encontra nada, ou as pastas do zurg estão vazias | O zurg ainda está lendo sua conta. Espere até que `http://localhost:9999/ready` diga `ready`, depois escaneie de novo no Plex. |
 | No Windows não existe a unidade `Z:`, ou o Plex não encontra `Z:\movies` | A `Z:` pertence à sessão da sua área de trabalho do Windows, e o instalador do zurg inicia o zurg ali quando você faz login. Um PowerShell aberto como administrador também não a enxerga. [Quando algo está errado no Windows](../zurg/setup/windows.md#when-something-is-wrong) cobre cada caso. |
 | No Linux, o Plex vê uma pasta vazia ou não consegue abri-la, e `./zurg doctor` diz `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | O Plex roda com um usuário diferente do zurg. Libere o acesso para outros usuários com &lt;code&gt;echo user_allow_other &amp;#124; sudo tee -a /etc/fuse.conf&lt;/code&gt;, depois rode `./zurg service restart` na pasta do zurg. |
-| No Docker, as bibliotecas do Plex ficam vazias depois que o zurg reinicia, e `docker exec plex ls /zurg_mnt/zurg` diz `Transport endpoint is not connected` | Dê à pasta do zurg para o container do Plex usando `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [Um arquivo do Docker Compose](../zurg/guides/docker-compose.md) já tem isso. |
+| No Docker, as bibliotecas do Plex ficam vazias depois que o zurg reinicia, e `docker exec plex ls /zurg_mnt/zurg` diz `Transport endpoint is not connected` | Dê ao container do Plex a pasta do zurg usando `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [Um arquivo do Docker Compose](../zurg/guides/docker-compose.md) já tem isso. |
 | Coisas novas aparecem nas pastas do zurg, mas não no Plex | Faça o passo 4. Até lá, clique em **Scan Library Files** na biblioteca no Plex. |
 | O zurg diz `bad_token` | O token da API do Real-Debrid está errado ou cortado. [Seu token da API do Real-Debrid](real-debrid-api-token.md#when-something-is-wrong) tem a solução. |
 | Seu disco enche | O zurg guarda uma cópia do que você assiste, até 256G por padrão. Limite isso como mostram [Mantendo o cache pequeno](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) ou [Disco que o mount usa](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |">
@@ -521,7 +521,7 @@
 </tr>
 <tr>
 <td>No Docker, as bibliotecas do Plex ficam vazias depois que o zurg reinicia, e <code translate="no" v-pre>docker exec plex ls /zurg_mnt/zurg</code> diz <code translate="no" v-pre>Transport endpoint is not connected</code></td>
-<td>Dê à pasta do zurg para o container do Plex usando <code translate="no" v-pre>rslave</code>: <code translate="no" v-pre>/zurg_mnt:/zurg_mnt:rslave</code>. <a href="../../zurg/guides/docker-compose/">Um arquivo do Docker Compose</a> já tem isso.</td>
+<td>Dê ao container do Plex a pasta do zurg usando <code translate="no" v-pre>rslave</code>: <code translate="no" v-pre>/zurg_mnt:/zurg_mnt:rslave</code>. <a href="../../zurg/guides/docker-compose/">Um arquivo do Docker Compose</a> já tem isso.</td>
 </tr>
 <tr>
 <td>Coisas novas aparecem nas pastas do zurg, mas não no Plex</td>
@@ -546,9 +546,9 @@
 <h3 id="do-the-movies-download-to-my-computer">Os filmes são baixados para o meu computador?</h3>
 <p>Não. O Plex lê cada arquivo do Real-Debrid através do zurg quando você aperta play. O zurg mantém um cache do que foi reproduzido, e ele pode crescer bastante: veja a linha de disco acima.</p>
 <h3 id="can-i-skip-plex-media-server">Posso pular o Plex Media Server?</h3>
-<p>Sim, com o rex. <a href="../../rex/with-zurg/">rex com o zurg</a> mostra sua biblioteca do zurg nos apps do Plex, sem Plex Media Server e sem mount. Você também pode rodar os dois: <a href="../../zurg/guides/docker-compose/">Um arquivo Docker Compose</a> roda o zurg, o Plex Media Server e o rex em uma única máquina.</p>
+<p>Sim, com o rex. <a href="../../rex/with-zurg/">rex com o zurg</a> mostra sua biblioteca do zurg nos apps do Plex, sem Plex Media Server e sem montagem. Você também pode rodar os dois: <a href="../../zurg/guides/docker-compose/">Um arquivo Docker Compose</a> roda o zurg, o Plex Media Server e o rex em uma única máquina.</p>
 <h3 id="does-it-work-with-torbox-or-usenet-too">Também funciona com TorBox ou Usenet?</h3>
-<p>Sim. O instalador do zurg também oferece TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud e Usenet, e coloca todos eles nas mesmas pastas <code translate="no" v-pre>movies</code> e <code translate="no" v-pre>shows</code>. A <a href="../../zurg/providers/">Provedores</a> tem uma página para cada um.</p>
+<p>Sim. O instalador do zurg também oferece TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud e Usenet, e coloca todos eles nas mesmas pastas <code translate="no" v-pre>movies</code> e <code translate="no" v-pre>shows</code>. A seção <a href="../../zurg/providers/">Provedores</a> tem uma página para cada um.</p>
 
                 
                 <!-- Required only on API pages -->

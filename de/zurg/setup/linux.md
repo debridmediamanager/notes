@@ -42,13 +42,13 @@ Ohne diese Einstellung funktioniert der Mount trotzdem, aber nur das Konto, unte
 
 ## 2. zurg herunterladen {#2-download-zurg}
 
-Lade das passende Linux-Archiv von den [Sponsor-Releases](https://github.com/debridmediamanager/zurg/releases) herunter. Wähle `linux-amd64` für einen Intel- oder AMD-Rechner und `linux-arm64` für einen ARM-Rechner.
+Lade das passende Linux-Archiv von den [Sponsoren-Releases](https://github.com/debridmediamanager/zurg/releases) herunter. Nimm `linux-amd64` für einen Intel- oder AMD-Rechner und `linux-arm64` für einen ARM-Rechner.
 
-Nimm die neueste Nightly. Sie ist das Pre-Release ganz oben in der Liste. Nimm nicht das Release, das GitHub als **Latest** markiert. Das ist v1.0.0. Es ist älter als `zurg setup` und antwortet darauf mit `unknown command`.
+Nimm die neueste Nightly. Das ist das Pre-Release ganz oben in der Liste. Nimm nicht das Release, das GitHub als **Latest** markiert. Das ist v1.0.0. Es ist älter als `zurg setup` und antwortet darauf mit `unknown command`.
 
-Nightlies sind für Sponsoren. Solange dein GitHub-Konto keinen Zugriff hat, zeigt diese Seite 404 an. Werde Sponsor auf [gatekeeper](https://gatekeeper.debridmediamanager.com/), um Zugriff zu bekommen. Der kostenlose öffentliche Build ist v1.0.0 aus [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Er hat kein `zurg setup`. Richte ihn manuell ein, wie es [seine README](https://github.com/debridmediamanager/zurg-public#readme) erklärt, statt den Schritten unten zu folgen.
+Nightlies sind für Sponsoren gedacht. Solange dein GitHub-Konto keinen Zugriff hat, zeigt diese Seite 404. Werde auf [gatekeeper](https://gatekeeper.debridmediamanager.com/) Sponsor, um Zugriff zu bekommen. Der kostenlose öffentliche Build ist v1.0.1 aus [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Er hat kein `zurg setup`. Richte ihn von Hand ein, so wie es [seine README](https://github.com/debridmediamanager/zurg-public#readme) erklärt, statt den Schritten unten zu folgen.
 
-Entpacke es in das Verzeichnis, das die ganze Installation enthalten soll:
+Entpacke es in das Verzeichnis, in dem die gesamte Installation liegen soll:
 
 ```bash
 mkdir -p ~/zurg
@@ -57,7 +57,7 @@ cd ~/zurg
 chmod +x zurg
 ```
 
-Alles, was zurg speichert, bleibt neben dieser Binärdatei: `config.yml`, heruntergeladene Helfer, Bibliotheksstatus, Logs und der rclone-Cache.
+Alles, was zurg speichert, liegt neben dieser Binary: `config.yml`, heruntergeladene Helfer, Bibliotheksstatus, Logs und der rclone-Cache.
 
 ## 3. Setup ausführen {#3-run-setup}
 

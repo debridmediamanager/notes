@@ -17,11 +17,11 @@
 
 - [ما هو DMM وكيفية استخدامه](../dmm/index.md): تسجيل الدخول، البحث، الأزرار الموجودة على الإصدار ومكتبتك
 - [DMM في Stremio](../dmm/stremio.md): المشاهدة في Stremio عبر إضافة DMM Cast، وما يجب فعله عند حدوث مشكلة
-- [قوائم الهاش](../dmm/hashlists.md): البحث عن القوائم المشتركة، وإضافتها إلى مكتبة الدебريد الخاصة بك، ومشاركة قائمتك
+- [قوائم الهاش](../dmm/hashlists.md): البحث عن القوائم المشتركة، وإضافتها إلى مكتبة debrid الخاصة بك، ومشاركة قائمتك
 - [TorBox في DMM](../dmm/torbox.md): تسجيل الدخول، وما الذي تقدمه كل خطة، وInstant TB، وCast، وإرسال إصدارات Usenet إلى TorBox Pro
 - [أزرار DMM في Safari](../dmm/safari.md): إضافة المتصفح كسكربت مستخدم (userscript) على Mac وiPhone وiPad
 - [Seerr عبر DMM](../dmm/seerr.md)
-- [قائمة DMM المطلوبة](../zurg/guides/dmm-wanted.md): يجلب zurg ما تضغط عليه **Want**
+- [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md): يجلب zurg ما تضغط عليه **Want**
 
 ## zurg
 

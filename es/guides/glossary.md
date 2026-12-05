@@ -14,7 +14,7 @@ Los nombres no dicen para qué sirve cada cosa, así que aquí tienes una línea
 
 No hace falta servidor para ninguno de estos.
 
-| Name | What it does |
+| Nombre | Qué hace |
 |---|---|
 | [DMM Cast](https://debridmediamanager.com/stremio) | Un addon de Stremio que reproduce los releases de tu cuenta de debrid o de Easynews. También funciona en Nuvio |
 | [DMM Kodi addon](https://debridmediamanager.com/kodi) | Explora, busca y reproduce desde tu cuenta de debrid o de Easynews dentro de Kodi |

@@ -42,11 +42,11 @@ echo user_allow_other | sudo tee -a /etc/fuse.conf
 
 ## 2. Скачайте zurg {#2-download-zurg}
 
-Скачайте подходящий архив для Linux со страницы [релизов для спонсоров](https://github.com/debridmediamanager/zurg/releases). Выберите `linux-amd64` для машины с процессором Intel или AMD и `linux-arm64` для машины с ARM.
+Скачайте подходящий архив для Linux со [страницы релизов для спонсоров](https://github.com/debridmediamanager/zurg/releases). Выберите `linux-amd64`, если у вас машина Intel или AMD, и `linux-arm64`, если машина ARM.
 
-Берите самый новый nightly. Это предрелиз вверху списка. Не берите релиз, который GitHub помечает **Latest**. Это v1.0.0. Он старше `zurg setup` и отвечает на него `unknown command`.
+Возьмите самую новую ночную сборку. Это предварительный выпуск (pre-release) в самом верху списка. Не берите релиз, который GitHub помечает как **Latest**. Это v1.0.0. Он старше `zurg setup`, и на эту команду он отвечает `unknown command`.
 
-Nightly-сборки доступны только спонсорам. Пока у вашего аккаунта GitHub нет доступа, эта страница отвечает 404. Станьте спонсором на [gatekeeper](https://gatekeeper.debridmediamanager.com/), чтобы получить доступ. Бесплатная публичная сборка — v1.0.0 из [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). В ней нет `zurg setup`. Настраивайте её вручную, как описано в [её README](https://github.com/debridmediamanager/zurg-public#readme), а не по шагам ниже.
+Ночные сборки доступны только спонсорам. Пока у вашего аккаунта GitHub нет доступа, эта страница отвечает 404. Станьте спонсором на [gatekeeper](https://gatekeeper.debridmediamanager.com/), чтобы получить доступ. Бесплатная публичная сборка — v1.0.1 со страницы [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). В ней нет `zurg setup`. Настройте её вручную, как объясняется в [её README](https://github.com/debridmediamanager/zurg-public#readme), а не по шагам ниже.
 
 Распакуйте архив в каталог, который должен содержать всю установку:
 
@@ -57,7 +57,7 @@ cd ~/zurg
 chmod +x zurg
 ```
 
-Всё, что zurg хранит, лежит рядом с этим бинарником: `config.yml`, загруженные вспомогательные программы, состояние библиотеки, логи и кеш rclone.
+Всё, что хранит zurg, остаётся рядом с этим бинарником: `config.yml`, загруженные вспомогательные программы, состояние библиотеки, логи и кэш rclone.
 
 ## 3. Запустите настройку {#3-run-setup}
 

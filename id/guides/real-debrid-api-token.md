@@ -21,7 +21,7 @@ Perlakukan token ini seperti kata sandi. Token ini tidak kedaluwarsa, dan siapa 
 
 ![DMM's Connect Real-Debrid page](../assets/real-debrid-api-token/02-dmm-paste-key.webp)
 
-DMM sebenarnya tidak perlu token: **Sign in with Real-Debrid** menampilkan kode yang kamu setujui di real-debrid.com/device. Dengan cara itu DMM punya sign-in sendiri, dan akan diperbarui otomatis. Selengkapnya di [Apa itu DMM dan bagaimana cara memakainya?](../dmm/index.md#sign-in)
+DMM sebenarnya tidak perlu token: **Sign in with Real-Debrid** menampilkan kode yang kamu setujui di real-debrid.com/device. Dengan cara itu DMM punya sign-in sendiri, dan akan diperbarui otomatis. Selengkapnya di [Apa itu DMM dan bagaimana cara menggunakannya?](../dmm/index.md#sign-in)
 
 ## Masukkan ke zurg {#put-it-in-zurg}
 
@@ -34,7 +34,7 @@ providers:
     token: YOUR_RD_API_TOKEN
 ```
 
-Atau di Dashboard zurg di `http://localhost:9999`: buka **Config**, tekan **Edit** pada baris realdebrid di bawah **Providers**, tempel token ke **Token**, lalu tekan **Save**. Restart zurg dengan salah satu cara tersebut. [Real-Debrid dengan zurg](../zurg/providers/realdebrid.md) berisi sisanya, termasuk pengaturan `TOKEN` untuk Docker.
+Atau di Dashboard zurg di `http://localhost:9999`: buka **Config**, tekan **Edit** pada baris realdebrid di bawah **Providers**, tempel token ke **Token**, lalu tekan **Save**. Apa pun cara yang dipakai, restart zurg setelahnya. [Real-Debrid dengan zurg](../zurg/providers/realdebrid.md) berisi sisanya, termasuk pengaturan `TOKEN` untuk Docker.
 
 Untuk mengecek apa kata zurg:
 
@@ -73,7 +73,7 @@ Error dari Real-Debrid selalu datang dengan nama dan nomor. zurg menampilkan ked
 | `service_unavailable`, code 25 | Real-Debrid sendiri sedang bermasalah. Tidak ada yang perlu Anda ubah. Cek [Is Real-Debrid down or just me?](https://debridmediamanager.com/is-real-debrid-down-or-just-me) dan coba lagi nanti. |
 | **403-Forbidden** di real-debrid.com/apitoken | Anda belum masuk ke Real-Debrid. Masuk dan buka halaman itu lagi. |
 
-Setiap kode tercantum di [API docs Real-Debrid](https://api.real-debrid.com/), di bagian bawah.
+Setiap kode tercantum di [dokumentasi API Real-Debrid](https://api.real-debrid.com/), di bagian bawah.
 
 ## Pertanyaan {#questions}
 
@@ -91,4 +91,4 @@ Tidak, token API tidak punya tanggal berakhir. Login lewat aplikasi itu berbeda:
 
 ### Apakah aman memberikan token saya ke addon atau situs web? {#is-it-safe-to-give-my-token-to-an-addon-or-website}
 
-Hanya untuk aplikasi yang Anda percaya. Token ini membuka seluruh akun Anda, dan Real-Debrid menyatakan token tersebut tidak dimaksudkan untuk aplikasi publik. Jika aplikasi menyediakan sign-in dengan kode, gunakan cara itu saja.
+Hanya untuk aplikasi yang Anda percaya. Token ini membuka seluruh akun Anda, dan Real-Debrid menyatakan token tersebut tidak dimaksudkan untuk aplikasi publik. Jika aplikasi menyediakan cara masuk dengan kode, gunakan cara itu saja.

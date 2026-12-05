@@ -12,7 +12,7 @@ Votre jeton d'API Real-Debrid se trouve sur [real-debrid.com/apitoken](https://r
 
 Traitez-le comme un mot de passe. Il n'expire pas, et quiconque le possède peut utiliser tout votre compte. L'avertissement de Real-Debrid lui-même, sur cette page : **This token is not meant to be used into public apps, it is insecure !**
 
-**Refresh** sur cette page génère un nouveau token. Real-Debrid le suggère si vous pensez que quelqu'un d'autre possède le vôtre. Après un refresh, collez le nouveau token dans chaque application qui utilisait l'ancien.
+**Refresh** sur cette page génère un nouveau token. Real-Debrid le suggère si vous pensez que quelqu'un d'autre possède le vôtre. Après un renouvellement, collez le nouveau token dans chaque application qui utilisait l'ancien.
 
 ## Le mettre dans DMM {#put-it-in-dmm}
 

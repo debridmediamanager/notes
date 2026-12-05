@@ -21,7 +21,7 @@
 - [DMM 中的 TorBox](../dmm/torbox.md)：登录、各套餐的功能、Instant TB、Cast，以及将 Usenet 发布版本发送到 TorBox Pro
 - [Safari 中的 DMM 按钮](../dmm/safari.md)：在 Mac、iPhone 和 iPad 上以用户脚本形式使用的浏览器扩展
 - [通过 DMM 使用 Seerr](../dmm/seerr.md)
-- [DMM 想看列表](../zurg/guides/dmm-wanted.md)：zurg 会获取你按下 **Want** 的内容
+- [DMM Wanted 列表](../zurg/guides/dmm-wanted.md)：zurg 会获取你按下 **Want** 的内容
 
 ## zurg
 
@@ -40,7 +40,7 @@
 - [Stremio 插件](../zurg/guides/stremio.md)
 - [Watchlist 和 Seerr](../zurg/guides/acquisition.md)
 - [Plex 观看列表](../zurg/guides/plex-watchlist.md)
-- [DMM 想看列表](../zurg/guides/dmm-wanted.md)
+- [DMM Wanted 列表](../zurg/guides/dmm-wanted.md)
 - [本地媒体库](../zurg/guides/local-libraries.md)
 - [Android 和 Google TV](../zurg/guides/android.md)
 - [从其他工具迁移](../zurg/migrate/index.md)
@@ -63,4 +63,4 @@
   - [你的插件还能做更多](../rex/addon-more.md)
 - [导入你的观看历史](../rex/import-watched.md)
 - [将 rex 与 Kometa 配合使用](../rex/kometa.md)
-- [从服务商直接下载的应用](../rex/direct-download.md)
+- [让应用直接从你的服务商下载](../rex/direct-download.md)

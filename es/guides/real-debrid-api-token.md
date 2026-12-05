@@ -10,7 +10,7 @@ Tu token de API de Real-Debrid está en [real-debrid.com/apitoken](https://real-
 
 ![Página API Private Token de Real-Debrid, token difuminado](../assets/real-debrid-api-token/01-apitoken.webp)
 
-Trátalo como si fuera una contraseña. No caduca, y cualquiera que lo tenga puede usar toda tu cuenta. La advertencia de Real-Debrid en esa página: **Este token no está pensado para usarse en apps públicas, es inseguro !**
+Trátalo como si fuera una contraseña. No caduca, y cualquiera que lo tenga puede usar toda tu cuenta. La advertencia de Real-Debrid en esa página: **This token is not meant to be used into public apps, it is insecure !** (este token no está pensado para usarse en apps públicas, es inseguro)
 
 **Refresh** en esa página genera un token nuevo. Real-Debrid lo sugiere si crees que alguien más tiene el tuyo. Después de regenerarlo, pega el token nuevo en todas las apps que usaban el anterior.
 
@@ -34,7 +34,7 @@ providers:
     token: YOUR_RD_API_TOKEN
 ```
 
-O en el Dashboard de zurg en `http://localhost:9999`: abre **Config**, pulsa **Edit** en la fila de realdebrid bajo **Providers**, pega el token en **Token** y pulsa **Save**. Reinicia zurg de cualquiera de las dos formas. [Real-Debrid con zurg](../zurg/providers/realdebrid.md) tiene el resto, incluido el ajuste `TOKEN` de Docker.
+O en el Dashboard de zurg en `http://localhost:9999`: abre **Config**, pulsa **Edit** en la fila de realdebrid bajo **Providers**, pega el token en **Token** y pulsa **Save**. En ambos casos, reinicia zurg. [Real-Debrid con zurg](../zurg/providers/realdebrid.md) tiene el resto, incluido el ajuste `TOKEN` de Docker.
 
 Para comprobar qué opina zurg al respecto:
 

@@ -65,13 +65,13 @@ curl -H "Authorization: Bearer YOUR_RD_API_TOKEN" https://api.real-debrid.com/re
 
 | ما تراه | ما معناه وما الذي تفعله |
 |---|---|
-| `bad_token`, code 8. In zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30s` | Real-Debrid لا يعرف هذا الرمز. نُسخ بشكل خاطئ أو قُطع أو استُبدل. انسخه مرة أخرى من [real-debrid.com/apitoken](https://real-debrid.com/apitoken)، كاملاً دون أي شيء قبله أو بعده، ثم أعد تشغيل zurg. |
+| `bad_token`، الرمز 8. في zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30s` | Real-Debrid لا يعرف هذا الرمز. نُسخ بشكل خاطئ أو قُطع أو استُبدل. انسخه مرة أخرى من [real-debrid.com/apitoken](https://real-debrid.com/apitoken)، كاملاً دون أي شيء قبله أو بعده، ثم أعد تشغيل zurg. |
 | zurg: `Account realdebrid refused zurg (credential rejected)` | نفس حالة `bad_token`. حساباتك الأخرى تستمر في العمل، ويسأل zurg Real-Debrid مرة أخرى كل 10 دقائق. |
 | DMM: **Real-Debrid rejected that API key.** | نفس حالة `bad_token`. انسخه مرة أخرى، أو اضغط **Sign in with Real-Debrid** بدلاً من ذلك. |
-| `permission_denied`, code 9. In zurg: `RD Permission denied (code=9)` | رفض Real-Debrid الحساب وليس الرمز. تذكر وثائقه حساباً مقفلاً، وفي بعض الطلبات حساباً غير مميز. سجّل الدخول على real-debrid.com وتحقق من الحساب وأيام **Premium**. إذا بدا كل شيء سليماً، اضغط **Refresh** في صفحة الرمز والصق الرمز الجديد، كما تقول رسالة zurg. |
-| `ip_not_allowed`, code 22. In zurg: `RD refused link generation from this IP (code=22, ip_not_allowed)` | ليست المشكلة في الرمز. Real-Debrid لا ينشئ روابط تحميل لعناوين IP الخاصة بالخوادم وخوادم VPS. شغّله من اتصال منزلي، أو اشترِ Remote Traffic من Real-Debrid. |
-| `service_unavailable`, code 25 | Real-Debrid نفسه يعاني من مشكلة. لا شيء تغيّره من جهتك. راجع [هل Real-Debrid متوقف أم أنا فقط؟](https://debridmediamanager.com/is-real-debrid-down-or-just-me) وجرّب لاحقاً. |
-| **403-Forbidden** on real-debrid.com/apitoken | لست مسجّل الدخول إلى Real-Debrid. سجّل الدخول وافتح الصفحة مرة أخرى. |
+| `permission_denied`، الرمز 9. في zurg: `RD Permission denied (code=9)` | رفض Real-Debrid الحساب وليس الرمز. تذكر وثائقه حساباً مقفلاً، وفي بعض الطلبات حساباً غير مميز. سجّل الدخول على real-debrid.com وتحقق من الحساب وأيام **Premium**. إذا بدا كل شيء سليماً، اضغط **Refresh** في صفحة الرمز والصق الرمز الجديد، كما تقول رسالة zurg. |
+| `ip_not_allowed`، الرمز 22. في zurg: `RD refused link generation from this IP (code=22, ip_not_allowed)` | ليست المشكلة في الرمز. Real-Debrid لا ينشئ روابط تحميل لعناوين IP الخاصة بالخوادم وخوادم VPS. شغّله من اتصال منزلي، أو اشترِ Remote Traffic من Real-Debrid. |
+| `service_unavailable`، الرمز 25 | Real-Debrid نفسه يعاني من مشكلة. لا شيء تغيّره من جهتك. راجع [هل Real-Debrid متوقف أم أنا فقط؟](https://debridmediamanager.com/is-real-debrid-down-or-just-me) وجرّب لاحقاً. |
+| **403-Forbidden** في real-debrid.com/apitoken | لست مسجّل الدخول إلى Real-Debrid. سجّل الدخول وافتح الصفحة مرة أخرى. |
 
 كل الرموز مدرجة في [وثائق API الخاصة بـ Real-Debrid](https://api.real-debrid.com/)، في الأسفل.
 

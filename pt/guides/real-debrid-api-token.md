@@ -1,6 +1,6 @@
 # Seu token de API do Real-Debrid: onde pegar e o que significam os erros {#your-real-debrid-api-token-where-to-get-it-and-what-the-errors-mean}
 
-Seu token de API do Real-Debrid está em [real-debrid.com/apitoken](https://real-debrid.com/apitoken). Entre no Real-Debrid, abra essa página e copie o código em **API Private Token**. Cole no DMM ou no zurg. Quando um app mostrar `bad_token`, o token que ele tem está errado ou incompleto: copie de novo essa página.
+Seu token de API do Real-Debrid está em [real-debrid.com/apitoken](https://real-debrid.com/apitoken). Entre no Real-Debrid, abra essa página e copie o código em **API Private Token**. Cole no DMM ou no zurg. Quando um app mostrar `bad_token`, o token que ele tem está errado ou incompleto: copie-o de novo dessa página.
 
 ## Pegue seu token {#get-your-token}
 
@@ -21,7 +21,7 @@ Trate ele como uma senha. Ele não expira, e quem tiver ele pode usar sua conta 
 
 ![Página Connect Real-Debrid do DMM](../assets/real-debrid-api-token/02-dmm-paste-key.webp)
 
-O DMM não precisa do token: **Sign in with Real-Debrid** mostra um código que você aprova em real-debrid.com/device. Assim o DMM tem o próprio login, que se renova sozinho. Mais detalhes em [O que é o DMM e como eu uso?](../dmm/index.md#sign-in)
+O DMM não precisa do token: **Sign in with Real-Debrid** mostra um código que você aprova em real-debrid.com/device. Assim o DMM tem o próprio login, que se renova sozinho. Mais detalhes em [O que é o DMM e como usá-lo?](../dmm/index.md#sign-in)
 
 ## Coloque no zurg {#put-it-in-zurg}
 

@@ -31,11 +31,11 @@ macFUSE 可以让 rclone 把 zurg 的虚拟文件系统挂载成你 Mac 上的�
 
 ## 第 2 步：下载 zurg {#step-2-download-zurg}
 
-在已登录拥有 zurg 访问权限的 GitHub 账号的浏览器中打开 [GitHub Releases](https://github.com/debridmediamanager/zurg/releases)。选最新的 nightly 版本，就是列表顶部那个 pre-release。下载它的 `darwin-arm64` zip 压缩包；如果你是 Intel 芯片的 Mac，就下载 `darwin-amd64`。不要选 GitHub 标记为 **Latest** 的那个版本，那是 v1.0.0。它比 `zurg setup` 还早，运行时会返回 `unknown command`。
+在浏览器中打开 [GitHub Releases](https://github.com/debridmediamanager/zurg/releases),登录到有 zurg 访问权限的 GitHub 账号。选择最新的 nightly,也就是列表顶部的预发布版本。下载它的 `darwin-arm64` zip 包;如果是 Intel 芯片的 Mac,则下载 `darwin-amd64`。不要选 GitHub 标记为 **Latest** 的版本,那是 v1.0.0。它比 `zurg setup` 还旧,运行该命令时会返回 `unknown command`。
 
-Nightly 版本只面向赞助者。在你的 GitHub 账号获得访问权限之前，这个页面会返回 404。想获得访问权限，可以到 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 赞助。免费公开版是 v1.0.0，来自 [zurg-public](https://github.com/debridmediamanager/zurg-public/releases)。它没有 `zurg setup`，所以请按 [它的 README](https://github.com/debridmediamanager/zurg-public#readme) 里的说明手动设置，而不是照着下面的步骤做。
+Nightly 版本仅供赞助者使用。在你的 GitHub 账号获得访问权限之前,该页面会返回 404。请先在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上赞助,以获得访问权限。免费的公开版本是 v1.0.1,可以从 [zurg-public](https://github.com/debridmediamanager/zurg-public/releases) 下载。它没有 `zurg setup` 命令,需要按照[它的 README](https://github.com/debridmediamanager/zurg-public#readme)的说明手动设置,而不是按下面的步骤操作。
 
-然后解压。
+然后解压它。
 
 ```bash
 mkdir -p ~/zurg && cd ~/zurg
@@ -43,7 +43,7 @@ unzip -o ~/Downloads/zurg-*-darwin-arm64.zip   # on an Intel Mac: zurg-*-darwin-
 chmod +x zurg
 ```
 
-验证：
+验证:
 
 ```bash
 ./zurg version

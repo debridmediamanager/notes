@@ -31,9 +31,9 @@ macFUSE позволяет rclone монтировать виртуальную 
 
 ## Шаг 2: Скачивание zurg {#step-2-download-zurg}
 
-Откройте [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) в браузере, где вы вошли в аккаунт GitHub с доступом к zurg. Возьмите самый новый nightly. Это pre-release вверху списка. Скачайте его zip `darwin-arm64`, а на Mac с Intel — `darwin-amd64`. Не берите релиз, который GitHub отмечает как **Latest**. Это v1.0.0. Он старше `zurg setup` и отвечает на него `unknown command`.
+Откройте [Releases на GitHub](https://github.com/debridmediamanager/zurg/releases) в браузере, где вы вошли в аккаунт GitHub с доступом к zurg. Возьмите самую новую ночную сборку. Это pre-release вверху списка. Скачайте её zip-архив `darwin-arm64`, а на Intel Mac — `darwin-amd64`. Не берите релиз, который GitHub помечает **Latest**. Это v1.0.0. Он старше `zurg setup` и отвечает на эту команду `unknown command`.
 
-Nightly-сборки доступны только спонсорам. Пока у вашего аккаунта GitHub нет доступа, эта страница отвечает 404. Станьте спонсором на [gatekeeper](https://gatekeeper.debridmediamanager.com/), чтобы получить доступ. Бесплатная публичная сборка — это v1.0.0 из [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). В ней нет `zurg setup`. Настройте её вручную, как описано в [её README](https://github.com/debridmediamanager/zurg-public#readme), а не по шагам ниже.
+Ночные сборки доступны только спонсорам. Пока у вашего аккаунта GitHub нет доступа, эта страница отвечает 404. Станьте спонсором на [gatekeeper](https://gatekeeper.debridmediamanager.com/), чтобы получить доступ. Бесплатная публичная сборка — v1.0.1 из [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). В ней нет `zurg setup`. Настройте её вручную, как описано в [README](https://github.com/debridmediamanager/zurg-public#readme), вместо того чтобы следовать шагам ниже.
 
 Затем распакуйте архив.
 

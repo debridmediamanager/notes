@@ -29,9 +29,9 @@ Si no aparece `macFUSE is ready`, macOS todavía no ha permitido la extensión. 
 
 ## Paso 2: Descargar zurg {#step-2-download-zurg}
 
-Abre [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) en un navegador donde hayas iniciado sesión con la cuenta de GitHub que tiene acceso a zurg. Toma la nightly más reciente. Es la pre-release que aparece arriba de la lista. Descarga su zip `darwin-arm64`, o `darwin-amd64` si tienes un Mac con Intel. No tomes la release que GitHub marca como **Latest**. Esa es la v1.0.0. Es más antigua que `zurg setup` y responde con `unknown command`.
+Abre [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) en un navegador en el que hayas iniciado sesión con la cuenta de GitHub que tiene acceso a zurg. Elige la nightly más reciente. Es la pre-release que aparece arriba de la lista. Descarga su zip `darwin-arm64` o `darwin-amd64` si tienes un Mac con Intel. No elijas la versión que GitHub marca como **Latest**. Esa es la v1.0.0. Es anterior a `zurg setup` y responde a ese comando con `unknown command`.
 
-Las nightlies son para patrocinadores. Hasta que tu cuenta de GitHub tenga acceso, esa página responde 404. Patrocina en [gatekeeper](https://gatekeeper.debridmediamanager.com/) para darle acceso. La versión pública gratuita es la v1.0.0 de [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). No tiene `zurg setup`. Configúrala a mano como explica [su README](https://github.com/debridmediamanager/zurg-public#readme) en lugar de seguir los pasos de abajo.
+Las nightly son para los patrocinadores. Hasta que tu cuenta de GitHub tenga acceso, esa página responde 404. Hazte patrocinador en [gatekeeper](https://gatekeeper.debridmediamanager.com/) para obtener acceso. La versión pública gratuita es la v1.0.1 de [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). No tiene `zurg setup`. Configúrala a mano como explica [su README](https://github.com/debridmediamanager/zurg-public#readme), en lugar de seguir los pasos de abajo.
 
 Luego descomprímelo.
 

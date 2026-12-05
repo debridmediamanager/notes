@@ -30,11 +30,11 @@ Si `macFUSE is ready` n'apparaît pas, macOS n'a pas encore autorisé l'extensio
 
 ## Étape 2 : Télécharger zurg {#step-2-download-zurg}
 
-Ouvre [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) dans un navigateur où tu es connecté avec le compte GitHub qui a accès à zurg. Prends la dernière nightly. C'est la pré-version tout en haut de la liste. Prends son zip `darwin-arm64`, ou `darwin-amd64` sur un Mac Intel. Ne prends pas la release que GitHub marque **Latest**. C'est la v1.0.0. Elle est plus ancienne que `zurg setup` et répond `unknown command`.
+Ouvrez [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) dans un navigateur où vous êtes connecté au compte GitHub qui a accès à zurg. Prenez la dernière nightly. C'est la pré-version en haut de la liste. Prenez son zip `darwin-arm64`, ou `darwin-amd64` sur un Mac Intel. Ne prenez pas la version que GitHub marque **Latest**. C'est la v1.0.0. Elle est plus ancienne que `zurg setup` et répond `unknown command` à cette commande.
 
-Les nightlies sont réservées aux sponsors. Tant que ton compte GitHub n'a pas accès, cette page renvoie 404. Deviens sponsor sur [gatekeeper](https://gatekeeper.debridmediamanager.com/) pour lui donner accès. La build publique gratuite est la v1.0.0, disponible sur [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Elle n'a pas de `zurg setup`. Configure-la à la main comme l'explique [son README](https://github.com/debridmediamanager/zurg-public#readme), au lieu de suivre les étapes ci-dessous.
+Les nightlies sont réservées aux sponsors. Tant que votre compte GitHub n'a pas accès, cette page affiche 404. Devenez sponsor sur [gatekeeper](https://gatekeeper.debridmediamanager.com/) pour obtenir l'accès. La version publique gratuite est la v1.0.1, disponible sur [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Elle n'a pas de `zurg setup`. Configurez-la à la main comme l'explique [son README](https://github.com/debridmediamanager/zurg-public#readme), au lieu de suivre les étapes ci-dessous.
 
-Ensuite, décompresse-le.
+Décompressez-la ensuite.
 
 ```bash
 mkdir -p ~/zurg && cd ~/zurg
@@ -42,7 +42,7 @@ unzip -o ~/Downloads/zurg-*-darwin-arm64.zip   # on an Intel Mac: zurg-*-darwin-
 chmod +x zurg
 ```
 
-Vérifie :
+Vérifiez :
 
 ```bash
 ./zurg version

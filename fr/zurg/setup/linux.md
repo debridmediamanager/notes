@@ -42,13 +42,13 @@ Sans ce réglage, le montage fonctionne quand même, mais seul le compte qui ex�
 
 ## 2. Télécharger zurg {#2-download-zurg}
 
-Téléchargez l'archive Linux correspondante depuis les [releases sponsor](https://github.com/debridmediamanager/zurg/releases). Choisissez `linux-amd64` pour une machine Intel ou AMD, et `linux-arm64` pour une machine ARM.
+Téléchargez l'archive Linux correspondante depuis les [releases réservées aux sponsors](https://github.com/debridmediamanager/zurg/releases). Choisissez `linux-amd64` pour une machine Intel ou AMD, et `linux-arm64` pour une machine ARM.
 
-Prenez la dernière nightly. C'est la pré-version en haut de la liste. Ne prenez pas la release que GitHub marque **Latest**. C'est v1.0.0. Elle est plus ancienne que `zurg setup` et répond `unknown command` à cette commande.
+Prenez la dernière nightly. C'est la pré-version en haut de la liste. Ne prenez pas la release que GitHub marque **Latest**. C'est la v1.0.0. Elle est plus ancienne que `zurg setup` et répond `unknown command` à cette commande.
 
-Les nightlies sont réservées aux sponsors. Tant que votre compte GitHub n'y a pas accès, cette page répond 404. Devenez sponsor sur [gatekeeper](https://gatekeeper.debridmediamanager.com/) pour obtenir l'accès. La version publique gratuite est v1.0.0, disponible sur [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Elle n'a pas de `zurg setup`. Configurez-la à la main comme l'explique [son README](https://github.com/debridmediamanager/zurg-public#readme), au lieu de suivre les étapes ci-dessous.
+Les nightlies sont réservées aux sponsors. Tant que votre compte GitHub n'y a pas accès, cette page affiche 404. Devenez sponsor sur [gatekeeper](https://gatekeeper.debridmediamanager.com/) pour obtenir l'accès. La version publique gratuite est la v1.0.1, disponible dans [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Elle n'a pas de `zurg setup`. Installez-la à la main comme l'explique [son README](https://github.com/debridmediamanager/zurg-public#readme), au lieu de suivre les étapes ci-dessous.
 
-Décompressez-la dans le répertoire qui doit contenir toute l'installation :
+Extrayez l'archive dans le dossier qui doit contenir toute l'installation :
 
 ```bash
 mkdir -p ~/zurg
@@ -57,7 +57,7 @@ cd ~/zurg
 chmod +x zurg
 ```
 
-Tout ce que zurg conserve reste à côté de ce binaire : `config.yml`, les helpers téléchargés, l'état de la bibliothèque, les logs et le cache rclone.
+Tout ce que zurg conserve se trouve à côté de ce binaire : `config.yml`, les outils auxiliaires téléchargés, l'état de la bibliothèque, les journaux et le cache rclone.
 
 ## 3. Lancer la configuration {#3-run-setup}
 

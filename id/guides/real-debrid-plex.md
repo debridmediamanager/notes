@@ -17,9 +17,9 @@ Setiap halaman setup dimulai dengan installer satu baris. Saat muncul tulisan `C
 
 | Komputer Anda | Install dengan | Library Anda muncul di |
 |---|---|---|
-| Windows | [zurg on Windows](../zurg/setup/windows.md) | `Z:\movies` dan `Z:\shows` |
-| Linux | [zurg on Linux](../zurg/setup/linux.md) | `/mnt/zurg/movies` dan `/mnt/zurg/shows` |
-| Mac | [zurg on macOS](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` dan `/Volumes/Zurg/shows` |
+| Windows | [zurg di Windows](../zurg/setup/windows.md) | `Z:\movies` dan `Z:\shows` |
+| Linux | [zurg di Linux](../zurg/setup/linux.md) | `/mnt/zurg/movies` dan `/mnt/zurg/shows` |
+| Mac | [zurg di macOS](../zurg/setup/macos.md) | `/Volumes/Zurg/movies` dan `/Volumes/Zurg/shows` |
 | Linux dengan Docker | [Satu file Docker Compose](../zurg/guides/docker-compose.md), yang menjalankan Plex Media Server di samping zurg | `/zurg_mnt/zurg/movies` dan `/zurg_mnt/zurg/shows` |
 
 Installer diakhiri dengan `zurg doctor`, berupa daftar baris `PASS`.
@@ -66,7 +66,7 @@ Masih buntu? Tanya di forum **zurg-support** di [Discord](https://discord.com/in
 
 ### Apakah ada panduan untuk mengatur DMM, zurg, dan rclone agar bisa streaming di Plex? {#is-there-a-guide-to-set-up-dmm-zurg-and-rclone-to-stream-in-plex}
 
-Halaman ini. Anda tidak perlu mengatur rclone sendiri: installer zurg akan mengunduhnya dan zurg yang menjalankannya. DMM adalah tempat Anda mencari rilis dan menambahkannya ke akun Real-Debrid Anda ([What DMM is and how to use it](../dmm/index.md)). zurg lalu menampilkannya di folder-folder miliknya dan Plex akan mengambilnya.
+Halaman ini. Anda tidak perlu mengatur rclone sendiri: installer zurg akan mengunduhnya dan zurg yang menjalankannya. DMM adalah tempat Anda mencari rilis dan menambahkannya ke akun Real-Debrid Anda ([Apa itu DMM dan cara menggunakannya](../dmm/index.md)). zurg lalu menampilkannya di folder-folder miliknya dan Plex akan mengambilnya.
 
 ### Apakah film diunduh ke komputer saya? {#do-the-movies-download-to-my-computer}
 

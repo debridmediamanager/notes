@@ -83,7 +83,7 @@ Auf [real-debrid.com/apitoken](https://real-debrid.com/apitoken) einloggen und d
 
 ### Mein Token funktioniert in einer anderen App, aber zurg sagt, er sei ungültig. Warum? {#my-token-works-in-another-app-but-zurg-says-its-invalid-why}
 
-Dein Account hat einen API-Token. Viele Apps verwenden ihn gar nicht, sondern melden sich stattdessen mit einem Code an, etwa bei DMMs **Sign in with Real-Debrid**. Dass eine andere App funktioniert, heißt also nicht, dass zurg den richtigen Token hat. Kopiere ihn erneut von der Token-Seite in zurg, ohne Leerzeichen davor oder danach, und starte zurg neu.
+Dein Account hat einen API-Token. Viele Apps verwenden ihn gar nicht, sondern melden sich stattdessen mit einem Code an, etwa bei DMMs **Sign in with Real-Debrid**. Dass eine andere App funktioniert, heißt also nicht, dass zurg den richtigen Token hat. Kopiere ihn erneut von der Token-Seite in zurg, ohne irgendetwas davor oder danach, und starte zurg neu.
 
 ### Läuft der Token ab? {#does-the-token-expire}
 

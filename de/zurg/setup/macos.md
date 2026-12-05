@@ -31,9 +31,9 @@ Wenn `macFUSE is ready` nicht erscheint, hat macOS die Erweiterung noch nicht er
 
 ## Schritt 2: zurg herunterladen {#step-2-download-zurg}
 
-Öffne [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) in einem Browser, in dem du mit dem GitHub-Konto angemeldet bist, das Zugriff auf zurg hat. Nimm den neuesten Nightly-Build. Das ist das Pre-Release ganz oben in der Liste. Lade die ZIP-Datei `darwin-arm64` herunter, oder `darwin-amd64` auf einem Intel-Mac. Nimm nicht das Release, das GitHub als **Latest** markiert. Das ist v1.0.0. Es ist älter als `zurg setup` und antwortet darauf mit `unknown command`.
+Öffne [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) in einem Browser, in dem du beim GitHub-Konto angemeldet bist, das Zugriff auf zurg hat. Nimm die neueste Nightly. Sie ist das Pre-Release ganz oben in der Liste. Lade die `darwin-arm64`-ZIP herunter oder `darwin-amd64` auf einem Intel-Mac. Nimm nicht das Release, das GitHub als **Latest** markiert. Das ist v1.0.0. Es ist älter als `zurg setup` und antwortet darauf mit `unknown command`.
 
-Nightlies sind für Sponsoren gedacht. Solange dein GitHub-Konto keinen Zugriff hat, zeigt diese Seite 404 an. Werde Sponsor auf [gatekeeper](https://gatekeeper.debridmediamanager.com/), dann bekommt das Konto Zugriff. Die kostenlose öffentliche Version ist v1.0.0 von [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Sie hat kein `zurg setup`. Richte sie von Hand ein, so wie es [die README](https://github.com/debridmediamanager/zurg-public#readme) erklärt, statt den Schritten unten zu folgen.
+Nightlies sind für Sponsoren gedacht. Bis dein GitHub-Konto Zugriff hat, zeigt diese Seite 404 an. Werde Sponsor auf [gatekeeper](https://gatekeeper.debridmediamanager.com/), damit dein Konto Zugriff bekommt. Der kostenlose öffentliche Build ist v1.0.1 von [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Er hat kein `zurg setup`. Richte ihn manuell ein, so wie es [die README](https://github.com/debridmediamanager/zurg-public#readme) erklärt, anstatt den unten stehenden Schritten zu folgen.
 
 Entpacke sie dann.
 

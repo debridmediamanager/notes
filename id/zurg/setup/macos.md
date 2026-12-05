@@ -29,11 +29,11 @@ Jika `macFUSE is ready` tidak muncul, berarti macOS belum mengizinkan extension-
 
 ## Langkah 2: Unduh zurg {#step-2-download-zurg}
 
-Buka [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) di browser yang sudah kamu login dengan akun GitHub yang punya akses ke zurg. Ambil nightly terbaru. Itu pre-release yang ada paling atas di daftar. Ambil zip `darwin-arm64`-nya, atau `darwin-amd64` kalau pakai Mac Intel. Jangan ambil release yang ditandai **Latest** oleh GitHub. Itu v1.0.0. Versi itu lebih lama dari `zurg setup` dan akan membalas `unknown command`.
+Buka [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) di browser tempat Anda sudah masuk ke akun GitHub yang memiliki akses zurg. Ambil nightly terbaru. Itu adalah pre-release yang ada di urutan paling atas daftar. Ambil zip `darwin-arm64`, atau `darwin-amd64` jika Anda memakai Mac Intel. Jangan ambil rilis yang ditandai **Latest** oleh GitHub. Itu v1.0.0. Versi itu lebih lama dari `zurg setup` dan akan menjawab dengan `unknown command`.
 
-Nightly itu khusus untuk sponsor. Sampai akun GitHub kamu punya akses, halaman itu akan menampilkan 404. Jadi sponsor dulu di [gatekeeper](https://gatekeeper.debridmediamanager.com/) untuk memberi akses. Build publik gratis adalah v1.0.0 dari [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Versi itu tidak punya `zurg setup`. Pasang secara manual seperti yang dijelaskan di [README-nya](https://github.com/debridmediamanager/zurg-public#readme), jangan ikuti langkah di bawah ini.
+Nightly hanya untuk sponsor. Sampai akun GitHub Anda punya akses, halaman itu akan menampilkan 404. Jadilah sponsor di [gatekeeper](https://gatekeeper.debridmediamanager.com/) untuk memberi akses tersebut. Build publik gratis adalah v1.0.1 dari [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Versi ini tidak punya `zurg setup`. Atur secara manual seperti yang dijelaskan [README-nya](https://github.com/debridmediamanager/zurg-public#readme), jangan ikuti langkah-langkah di bawah ini.
 
-Lalu ekstrak.
+Lalu ekstrak file-nya.
 
 ```bash
 mkdir -p ~/zurg && cd ~/zurg

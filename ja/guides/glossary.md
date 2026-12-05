@@ -16,9 +16,9 @@
 
 | 名前 | 何をするもの |
 |---|---|
-| [DMM Cast](https://debridmediamanager.com/stremio) | デブリッドまたは Easynews のアカウントにあるリリースを再生する Stremio アドオンです。Nuvio でも使えます |
-| [DMM Kodi addon](https://debridmediamanager.com/kodi) | Kodi の中で、デブリッドまたは Easynews のアカウントを閲覧、検索、再生できます |
-| [DMM Mobile](https://debridmediamanager.com/mobile) | DMM のアプリです。デブリッドアカウントにある映画やシリーズを、Android のスマホ、タブレット、テレビで再生できます。iPhone や iPad では AltStore または SideStore を使います |
+| [DMM Cast](https://debridmediamanager.com/stremio) | debrid または Easynews のアカウントにあるリリースを再生する Stremio アドオンです。Nuvio でも使えます |
+| [DMM Kodi addon](https://debridmediamanager.com/kodi) | Kodi の中で、debrid または Easynews のアカウントを閲覧、検索、再生できます |
+| [DMM Mobile](https://debridmediamanager.com/mobile) | DMM のアプリです。debrid アカウントにある映画やシリーズを、Android のスマホ、タブレット、テレビで再生できます。iPhone や iPad では AltStore または SideStore を使います |
 | [DMM Watch](../dmm/index.md#what-the-buttons-on-a-release-mean) | DMM にあるボタンで、VLC や Infuse などお使いのプレーヤーでファイルを開けます |
 
 ## rexにフィードする {#feeding-rex}
@@ -36,7 +36,7 @@
 
 | 名前 | 役割 |
 |---|---|
-| [Debrid plugins](https://debridmediamanager.com/jellyfin) (RD zurg, AD zurg, TB zurg, PM zurg, OC zurg, DL zurg) | デブリッドのプロバイダーごとに 1 つずつのプラグインです。対象は Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud、Debrid-Link です。zurg アプリもマウントも使わずに、デブリッドのライブラリを Jellyfin や [Emby](https://debridmediamanager.com/emby) に表示できます。スポンサー向けです。 |
+| [Debrid plugins](https://debridmediamanager.com/jellyfin) (RD zurg, AD zurg, TB zurg, PM zurg, OC zurg, DL zurg) | debrid のプロバイダーごとに 1 つずつのプラグインです。対象は Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud、Debrid-Link です。zurg アプリもマウントも使わずに、debrid のライブラリを Jellyfin や [Emby](https://debridmediamanager.com/emby) に表示できます。スポンサー向けです。 |
 | [NZB zurg](https://debridmediamanager.com/jellyfin) | 自分の Usenet アカウント経由で NZB をストリーミングする Jellyfin プラグインです。スポンサー向けです。 |
 
 ## 自動でタイトルを追加する {#adding-titles-for-you}
@@ -47,7 +47,7 @@
 | [Wanted](../zurg/guides/dmm-wanted.md) | DMM で **Want** を押すと、zurg がそれを取得します。新しいエピソードも含みます。スポンサー向け |
 | [Seerr を DMM 経由で使う](../dmm/seerr.md) | Seerr でのファミリーのリクエストが Wanted リストに届きます。スポンサー向け |
 | [Torznab](https://debridmediamanager.com/torznab) と [Newznab](https://debridmediamanager.com/newznab) | DMM を Sonarr、Radarr、Prowlarr のインデクサーとして使えます。スポンサー向け |
-| ダウンロードクライアントとしての zurg | zurg は Sonarr と Radarr に対して、[torrents](../zurg/guides/sonarr-radarr-torrents.md) では qBittorrent として、[Usenet](../zurg/guides/sonarr-radarr.md) では SABnzbd として応答します。そのため、どちらも別途動かす必要はありません。スポンサー向け |
+| ダウンロードクライアントとしての zurg | zurg は Sonarr と Radarr に対して、[トレント](../zurg/guides/sonarr-radarr-torrents.md) では qBittorrent として、[Usenet](../zurg/guides/sonarr-radarr.md) では SABnzbd として応答します。そのため、どちらも別途動かす必要はありません。スポンサー向け |
 | [zurg の Stremio アドオン](../zurg/guides/stremio.md) | Stremio で再生を押すと Usenet を検索し、zurg 経由でストリーミングします。スポンサー向け |
 | [`__magic__`](../zurg/guides/magic.md) | 自分で組んだ zurg フォルダー、または Sonarr と Radarr に組んでもらうフォルダーです。スポンサー向け |
 
@@ -90,6 +90,6 @@
 ## 各部分のつながり {#how-the-pieces-connect}
 
 1. **見つける:** DMMはトレントとUsenetを検索します。リリースを自分で追加するか、Wanted、Seerr、Sonarr、Radarrが代わりに追加してくれます。
-2. **保存:** リリースはデブリッドアカウントまたはUsenetプロバイダー上に置かれます。マシンには何もダウンロードされません。
+2. **保存:** リリースはdebridアカウントまたはUsenetプロバイダー上に置かれます。マシンには何もダウンロードされません。
 3. **サーバーなしで再生:** DMM Cast、Kodiアドオン、DMM Mobile、DMM Watchが、そこから直接再生します。
 4. **またはライブラリを作る:** zurgはアカウント内のすべてを1つのライブラリにまとめます。Plex、Jellyfin、Emby はそれをフォルダとして読み込み、rexはすべてのPlexアプリにそれを表示します。

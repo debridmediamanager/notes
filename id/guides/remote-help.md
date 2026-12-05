@@ -81,7 +81,7 @@ Pertama kali, upterm akan bertanya apakah akan mempercayai `upterm.debridmediama
 SHA256:r1LtSiydnfetLGxGt8hy+ULyqtN2KgnZSHtRgHzDr58
 ```
 
-### 3. Kirim baris SSH ke helper kamu {#3-send-the-ssh-line-to-your-helper}
+### 3. Kirim baris SSH ke orang yang membantu kamu {#3-send-the-ssh-line-to-your-helper}
 
 upterm menampilkan beberapa baris. Salin baris di bawah **SSH**, yang tampilannya seperti ini.
 
@@ -101,7 +101,7 @@ Menutup jendela saja tidak cukup: sesinya tetap berjalan. Kalau kamu sudah menut
 
 Untuk minta bantuan lagi nanti, tempel saja baris dari langkah 2 lagi. Setiap sesi mendapat baris yang baru.
 
-## Untuk helper {#for-helpers}
+## Untuk orang yang membantu {#for-helpers}
 
 Jalankan baris SSH yang dikirim ke kamu. Kunci SSH apa pun bisa dipakai. Kalau belum punya, jalankan `ssh-keygen -t ed25519` sekali dulu. Kamu akan masuk ke terminal mereka: PowerShell di Windows, dan shell biasa mereka di Linux dan macOS.
 

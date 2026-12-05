@@ -42,13 +42,13 @@ echo user_allow_other | sudo tee -a /etc/fuse.conf
 
 ## 2. zurg をダウンロード {#2-download-zurg}
 
-[スポンサー向けリリース](https://github.com/debridmediamanager/zurg/releases)から、お使いの環境に合う Linux アーカイブをダウンロードしてください。Intel または AMD のマシンなら `linux-amd64`、ARM のマシンなら `linux-arm64` を選びます。
+[スポンサー向けリリース](https://github.com/debridmediamanager/zurg/releases)から、対応する Linux アーカイブをダウンロードしてください。Intel または AMD のマシンなら `linux-amd64`、ARM のマシンなら `linux-arm64` を選びます。
 
-最新のナイトリーを取ってください。リストの一番上にあるプレリリースです。GitHub で **Latest** と表示されているリリースは選ばないでください。それは v1.0.0 で、`zurg setup` より古く、`unknown command` と返ってきます。
+最新のナイトリービルドを選んでください。リストの一番上にあるプレリリースです。GitHub で **Latest** と表示されているリリースは選ばないでください。それは v1.0.0 です。`zurg setup` より古く、これを実行すると `unknown command` と返されます。
 
-ナイトリーはスポンサー向けです。GitHub アカウントにアクセス権が付与されるまで、そのページは 404 を返します。アクセス権を得るには [gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになってください。無料の公開ビルドは [zurg-public](https://github.com/debridmediamanager/zurg-public/releases) の v1.0.0 です。こちらには `zurg setup` がありません。下の手順に従わず、[その README](https://github.com/debridmediamanager/zurg-public#readme) の説明どおりに手動でセットアップしてください。
+ナイトリービルドはスポンサー向けです。GitHub アカウントにアクセス権が付与されるまで、そのページは 404 を返します。アクセス権を得るには [gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになってください。無料の公開ビルドは [zurg-public](https://github.com/debridmediamanager/zurg-public/releases) の v1.0.1 です。こちらには `zurg setup` がありません。以下の手順ではなく、[その README](https://github.com/debridmediamanager/zurg-public#readme) の説明に従って手動で設定してください。
 
-インストール全体を置くディレクトリに展開してください:
+アーカイブを、インストール全体を置くディレクトリに展開してください:
 
 ```bash
 mkdir -p ~/zurg
@@ -57,7 +57,7 @@ cd ~/zurg
 chmod +x zurg
 ```
 
-zurg が保持するものはすべて、そのバイナリの隣に置かれます。`config.yml`、ダウンロードされたヘルパー、ライブラリの状態、ログ、rclone キャッシュなどです。
+zurg が保存するものはすべて、そのバイナリの隣に置かれます。`config.yml`、ダウンロードされたヘルパー、ライブラリの状態、ログ、rclone のキャッシュなどです。
 
 ## 3. セットアップを実行 {#3-run-setup}
 

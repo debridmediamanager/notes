@@ -1,6 +1,6 @@
 # Apa fungsi masing-masing bagian {#what-each-piece-does}
 
-The nama-nama ini tidak menjelaskan fungsinya, jadi di sini ada satu baris untuk masing-masing. Yang tidak ditandai **For sponsors** itu gratis. Untuk mengetahui mana yang kamu butuhkan, gunakan [Pilih pengaturan Anda](choose-your-setup.md).
+Nama-nama ini tidak menjelaskan fungsinya, jadi di sini ada satu baris untuk masing-masing. Yang tidak ditandai **For sponsors** itu gratis. Untuk mengetahui mana yang kamu butuhkan, gunakan [Pilih pengaturan Anda](choose-your-setup.md).
 
 ## Tiga proyeknya {#the-three-projects}
 
@@ -8,13 +8,13 @@ The nama-nama ini tidak menjelaskan fungsinya, jadi di sini ada satu baris untuk
 |---|---|
 | [DMM](https://debridmediamanager.com) (Debrid Media Manager) | Situs web untuk mencari rilis dan menambahkannya ke akun debrid kamu. Situs ini juga mencari di Usenet dan Easynews |
 | [zurg](../zurg/index.md) | Menggabungkan setiap akun debrid dan Usenet menjadi satu perpustakaan. Plex, Jellyfin dan Emby membacanya sebagai folder, Infuse dan Kodi lewat WebDAV, dan rex mengambilnya langsung. Build terbaru hanya untuk sponsor |
-| [rex](../rex/index.md) | Media server untuk aplikasi Plex yang tidak punya file sendiri. zurg atau addon memberi tahu rex apa saja yang ada. Gratis untuk penggunaan pribadi |
+| [rex](../rex/index.md) | Media server tanpa file sendiri untuk aplikasi Plex. zurg atau addon memberi tahu rex apa saja yang ada. Gratis untuk penggunaan pribadi |
 
 ## Menonton langsung dari DMM {#watching-straight-from-dmm}
 
 Tidak perlu server untuk semua ini.
 
-| Name | What it does |
+| Nama | Fungsinya |
 |---|---|
 | [DMM Cast](https://debridmediamanager.com/stremio) | Addon Stremio yang memutar rilis dari akun debrid atau Easynews kamu. Addon ini juga bisa dipakai di Nuvio |
 | [DMM Kodi addon](https://debridmediamanager.com/kodi) | Jelajahi, cari, dan putar dari akun debrid atau Easynews kamu langsung di dalam Kodi |
@@ -23,7 +23,7 @@ Tidak perlu server untuk semua ini.
 
 ## Memberi makan rex {#feeding-rex}
 
-| Name | What it does |
+| Nama | Fungsinya |
 |---|---|
 | [rex-stremio](../rex/stremio.md) | Mengubah addon Stremio Anda menjadi library rex, sehingga bisa diputar di aplikasi Plex |
 | [rex addons](../rex/addons.md) | Program kecil yang memberi rex sesuatu untuk diputar: video rumahan, musik, IPTV, atau apa pun yang Anda tulis sendiri |
@@ -41,11 +41,11 @@ Tidak perlu server untuk semua ini.
 
 ## Menambahkan judul untukmu {#adding-titles-for-you}
 
-| Name | What it does |
+| Nama | Fungsinya |
 |---|---|
-| [Acquisition](../zurg/guides/acquisition.md) | Fetcher milik zurg: ia mengambil judul dari watchlist Plex, daftar Wanted, atau Seerr, mencarinya lewat Torznab dan Newznab milik DMM, dan terus memantau sampai tiap judul masuk. Untuk sponsor |
+| [Acquisition](../zurg/guides/acquisition.md) | Fetcher milik zurg: ia mengambil judul dari watchlist Plex, daftar keinginan, atau Seerr, mencarinya lewat Torznab dan Newznab milik DMM, dan terus memantau sampai tiap judul masuk. Untuk sponsor |
 | [Wanted](../zurg/guides/dmm-wanted.md) | Tekan **Want** di DMM dan zurg kamu akan mengambilnya, termasuk episode baru. Untuk sponsor |
-| [Seerr lewat DMM](../dmm/seerr.md) | Permintaan keluarga di Seerr masuk ke daftar Wanted kamu. Untuk sponsor |
+| [Seerr lewat DMM](../dmm/seerr.md) | Permintaan keluarga di Seerr masuk ke daftar keinginan kamu. Untuk sponsor |
 | [Torznab](https://debridmediamanager.com/torznab) dan [Newznab](https://debridmediamanager.com/newznab) | DMM sebagai indexer untuk Sonarr, Radarr, dan Prowlarr. Untuk sponsor |
 | zurg sebagai download client | zurg menjawab Sonarr dan Radarr sebagai qBittorrent untuk [torrent](../zurg/guides/sonarr-radarr-torrents.md) dan SABnzbd untuk [Usenet](../zurg/guides/sonarr-radarr.md), jadi kamu tidak perlu menjalankan keduanya. Untuk sponsor |
 | [Addon Stremio dari zurg](../zurg/guides/stremio.md) | Mencari di Usenet saat kamu menekan play di Stremio dan memutarnya lewat zurg. Untuk sponsor |
@@ -53,13 +53,13 @@ Tidak perlu server untuk semua ini.
 
 ## Fitur DMM lainnya {#the-rest-of-dmm}
 
-| Name | What it does |
+| Nama | Fungsinya |
 |---|---|
 | [Usenet tab](usenet-for-beginners.md#where-dmm-fits) | Mengirim rilis Usenet ke library Real-Debrid kamu, tanpa perlu akun Usenet. Sponsor didahulukan dan mendapat jatah harian yang lebih besar |
 | [TB → RD](../dmm/torbox.md#can-i-use-torbox-and-real-debrid-together) | Tombol pada rilis yang ada di TorBox kamu tetapi tidak ada di Real-Debrid kamu: tombol ini mengirim rilis dari TorBox ke Real-Debrid. Login ke keduanya untuk melihatnya |
 | [Request board](https://debridmediamanager.com/requests) | Minta rilis yang tidak ada di Real-Debrid. Pengguna DMM lain akan memindahkannya ke library kamu. Isi 10 request dan dapatkan 7 hari fitur sponsor DMM |
 | [Daftar hash](https://debridmediamanager.com/hashlists) | Bagikan daftar rilis supaya orang lain bisa menambahkannya ke akun mereka |
-| Browser extension | Menambahkan tombol DMM ke situs film dan TV serta di samping magnet link. Untuk [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) dan [Safari](../dmm/safari.md) |
+| Ekstensi browser | Menambahkan tombol DMM ke situs film dan TV serta di samping magnet link. Untuk [Chrome](https://chromewebstore.google.com/detail/Debrid%20Media%20Manager/oeojlegjfhgefhnbjdnaebgdfkbipghm), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/debrid-media-manager/) dan [Safari](../dmm/safari.md) |
 | [gatekeeper](https://gatekeeper.debridmediamanager.com) | Situs sponsor. Jadi sponsor di sana, hubungkan pledge Patreon atau GitHub Sponsors kamu dan dapatkan API key DMM kamu. [Manfaat yang didapat dari sponsorship](sponsorship.md) |
 
 ## Istilah yang akan kamu temui di panduan {#words-youll-see-in-the-guides}

@@ -30,11 +30,11 @@ curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/p
 
 ## الخطوة 2: تنزيل zurg {#step-2-download-zurg}
 
-افتح [إصدارات GitHub](https://github.com/debridmediamanager/zurg/releases) في متصفح سجلت فيه الدخول إلى حساب GitHub الذي له صلاحية الوصول إلى zurg. خذ أحدث نسخة nightly. وهي الإصدار المسبق الموجود في أعلى القائمة. حمّل ملف zip الخاص بها `darwin-arm64`، أو `darwin-amd64` إذا كان جهازك Intel Mac. لا تأخذ الإصدار الذي يعلّمه GitHub بكلمة **Latest**. فهذا هو v1.0.0. وهو أقدم من الأمر `zurg setup`، ويرد عليه بـ `unknown command`.
+افتح [GitHub Releases](https://github.com/debridmediamanager/zurg/releases) في متصفح تكون فيه مسجّلاً الدخول إلى حساب GitHub الذي له صلاحية الوصول إلى zurg. خذ أحدث نسخة ليلية. وهي الإصدار المسبق (pre-release) الموجود في أعلى القائمة. حمّل ملف الضغط `darwin-arm64` الخاص بها، أو `darwin-amd64` إذا كان جهازك Mac من Intel. لا تأخذ الإصدار الذي يضع GitHub عليه علامة **Latest**، فهذا هو v1.0.0. وهو أقدم من `zurg setup` ويرد عليه بـ `unknown command`.
 
-نسخ nightly مخصصة للداعمين. وإلى أن يحصل حساب GitHub الخاص بك على الصلاحية، ستظهر لك تلك الصفحة برمز 404. ادعم عبر [gatekeeper](https://gatekeeper.debridmediamanager.com/) لمنح الحساب الصلاحية. أما النسخة العامة المجانية فهي v1.0.0 من [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). وهي لا تحتوي على `zurg setup`. اضبطها يدوياً كما يشرح [ملف README الخاص بها](https://github.com/debridmediamanager/zurg-public#readme) بدلاً من اتباع الخطوات أدناه.
+النسخ الليلية مخصّصة للداعمين. وإلى أن يُمنح حساب GitHub الخاص بك الصلاحية، تعرض تلك الصفحة خطأ 404. لكي تحصل على الصلاحية، ادعم المشروع عبر [gatekeeper](https://gatekeeper.debridmediamanager.com/). النسخة العامة المجانية هي v1.0.1 من [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). ولا يحتوي هذا الإصدار على `zurg setup`. اضبطه يدوياً كما يشرح [ملف README الخاص به](https://github.com/debridmediamanager/zurg-public#readme)، بدلاً من اتباع الخطوات أدناه.
 
-ثم فك ضغطها.
+ثم فكّ ضغط الملف.
 
 ```bash
 mkdir -p ~/zurg && cd ~/zurg
@@ -42,7 +42,7 @@ unzip -o ~/Downloads/zurg-*-darwin-arm64.zip   # on an Intel Mac: zurg-*-darwin-
 chmod +x zurg
 ```
 
-تحقق:
+تحقّق:
 
 ```bash
 ./zurg version

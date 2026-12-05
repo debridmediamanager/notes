@@ -30,9 +30,9 @@ zurg のドライブまたはフォルダを開いてください。`movies`、`
 
 初回起動時には、Real-Debrid アカウント全体の読み込みが行われます。それが終わるまで、フォルダは空のままです。確認するには、ブラウザで `http://localhost:9999/ready` を開いてください。ライブラリの読み込みが完了すると `ready` と表示されます。
 
-## 3. PlexにフォルダをAddする {#3-add-the-folders-in-plex}
+## 3. Plexにフォルダを追加する {#3-add-the-folders-in-plex}
 
-In Plex Web で、サイドバーにあるサーバー名の横の **Add Library** ボタンを押します。
+Plex Web で、サイドバーにあるサーバー名の横の **Add Library** ボタンを押します。
 
 1. **Movies** を選んで **Next** を押します。
 2. **Browse for media folder** を押し、上の表にある zurg の `movies` フォルダーを選びます。Windows なら `Z:\movies` のようになります。
@@ -66,11 +66,11 @@ Plexは、Real-Debridアカウントに新しいものが追加されても気�
 
 ### DMM、zurg、rcloneをセットアップして、Plexでストリーミングする方法のガイドはありますか？ {#is-there-a-guide-to-set-up-dmm-zurg-and-rclone-to-stream-in-plex}
 
-これはこのページです。rclone を自分で設定する必要はありません。zurg のインストーラーが rclone をダウンロードし、zurg がそれを実行します。DMM ではリリースを探して、Real-Debrid アカウントに追加できます（[What DMM is and how to use it](../dmm/index.md)）。その後、zurg がフォルダーにリリースを表示し、Plex がそれを読み取ります。
+これはこのページです。rclone を自分で設定する必要はありません。zurg のインストーラーが rclone をダウンロードし、zurg がそれを実行します。DMM ではリリースを探して、Real-Debrid アカウントに追加できます（[DMM とは何か、その使い方](../dmm/index.md)）。その後、zurg がフォルダーにリリースを表示し、Plex がそれを読み取ります。
 
 ### 映画はパソコンにダウンロードされますか？ {#do-the-movies-download-to-my-computer}
 
-いいえ。Plex は再生ボタンを押すと、zurg を経由して Real-Debrid からファイルを読み込みます。zurg は再生したものの履歴をキャッシュとして保存しており、その容量は大きくなることがあります。上の表の disk の行を参照してください。
+いいえ。Plex は再生ボタンを押すと、zurg を経由して Real-Debrid からファイルを読み込みます。zurg は再生したもののキャッシュを保持しており、その容量は大きくなることがあります。上の表の disk の行を参照してください。
 
 ### Plex Media Serverは使わなくてもいいですか？ {#can-i-skip-plex-media-server}
 

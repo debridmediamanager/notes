@@ -38,7 +38,7 @@
 - [Один файл Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server и rex на одной Linux-машине
 - [Jellyfin](../zurg/guides/jellyfin.md)
 - [Дополнение Stremio](../zurg/guides/stremio.md)
-- [Список желаемого и Seerr](../zurg/guides/acquisition.md)
+- [Список просмотра и Seerr](../zurg/guides/acquisition.md)
 - [Список просмотра Plex](../zurg/guides/plex-watchlist.md)
 - [Список желаемого DMM](../zurg/guides/dmm-wanted.md)
 - [Локальные библиотеки](../zurg/guides/local-libraries.md)

@@ -45,9 +45,9 @@ Tanpa pengaturan itu, mount tetap berfungsi, tetapi hanya akun yang menjalankan 
 
 Unduh arsip Linux yang sesuai dari [rilis sponsor](https://github.com/debridmediamanager/zurg/releases). Pilih `linux-amd64` untuk mesin Intel atau AMD, dan `linux-arm64` untuk mesin ARM.
 
-Ambil nightly terbaru. Itu adalah pre-release di urutan paling atas. Jangan ambil rilis yang diberi tanda **Latest** oleh GitHub. Itu adalah v1.0.0. Versi itu lebih lama dari `zurg setup` dan akan membalasnya dengan `unknown command`.
+Ambil nightly terbaru. Itu adalah pre-release paling atas dalam daftar. Jangan ambil rilis yang ditandai GitHub sebagai **Latest**. Itu adalah v1.0.0. Versi itu lebih lama dari `zurg setup` dan membalasnya dengan `unknown command`.
 
-Nightly hanya untuk sponsor. Sampai akun GitHub kamu punya akses, halaman itu akan menampilkan 404. Jadi sponsor dulu di [gatekeeper](https://gatekeeper.debridmediamanager.com/) untuk memberi akses. Build publik gratis adalah v1.0.0 dari [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Build itu tidak punya `zurg setup`. Atur secara manual sesuai [README-nya](https://github.com/debridmediamanager/zurg-public#readme), jangan ikuti langkah di bawah ini.
+Nightly hanya untuk sponsor. Sampai akun GitHub Anda punya akses, halaman itu menampilkan 404. Sponsori di [gatekeeper](https://gatekeeper.debridmediamanager.com/) untuk memberi akses tersebut. Build publik gratis adalah v1.0.1 dari [zurg-public](https://github.com/debridmediamanager/zurg-public/releases). Versi ini tidak punya `zurg setup`. Atur secara manual seperti yang dijelaskan [README-nya](https://github.com/debridmediamanager/zurg-public#readme), jangan ikuti langkah-langkah di bawah ini.
 
 Ekstrak ke direktori yang seharusnya menampung seluruh instalasi:
 

@@ -30,7 +30,7 @@ Cuando un hilo no lo soluciona, un ayudante puede escribir en tu terminal mientr
 
 Esta página lo configura con [upterm](https://github.com/owenthereal/upterm) a través de `upterm.debridmediamanager.com`. Funciona en Linux, macOS y Windows.
 
-No necesitas contraseña de cuenta, cambios en el router ni instalaciones previas. Los comandos descargan e inician upterm. Sigue cada comando en la misma terminal. Escribe `exit` para terminar la sesión.
+No necesitas cuenta, contraseña, cambios en el router ni instalaciones previas. Los comandos descargan e inician upterm. Sigue cada comando en la misma terminal. Escribe `exit` para terminar la sesión.
 
 ### 1. Elige la máquina {#1-pick-the-machine}
 

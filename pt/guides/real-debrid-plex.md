@@ -55,7 +55,7 @@ A partir daí, o zurg pede ao Plex para escanear cada pasta que muda. Ele també
 | O Plex não encontra nada, ou as pastas do zurg estão vazias | O zurg ainda está lendo sua conta. Espere até que `http://localhost:9999/ready` diga `ready`, depois escaneie de novo no Plex. |
 | No Windows não existe a unidade `Z:`, ou o Plex não encontra `Z:\movies` | A `Z:` pertence à sessão da sua área de trabalho do Windows, e o instalador do zurg inicia o zurg ali quando você faz login. Um PowerShell aberto como administrador também não a enxerga. [Quando algo está errado no Windows](../zurg/setup/windows.md#when-something-is-wrong) cobre cada caso. |
 | No Linux, o Plex vê uma pasta vazia ou não consegue abri-la, e `./zurg doctor` diz `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | O Plex roda com um usuário diferente do zurg. Libere o acesso para outros usuários com <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code>, depois rode `./zurg service restart` na pasta do zurg. |
-| No Docker, as bibliotecas do Plex ficam vazias depois que o zurg reinicia, e `docker exec plex ls /zurg_mnt/zurg` diz `Transport endpoint is not connected` | Dê à pasta do zurg para o container do Plex usando `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [Um arquivo do Docker Compose](../zurg/guides/docker-compose.md) já tem isso. |
+| No Docker, as bibliotecas do Plex ficam vazias depois que o zurg reinicia, e `docker exec plex ls /zurg_mnt/zurg` diz `Transport endpoint is not connected` | Dê ao container do Plex a pasta do zurg usando `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [Um arquivo do Docker Compose](../zurg/guides/docker-compose.md) já tem isso. |
 | Coisas novas aparecem nas pastas do zurg, mas não no Plex | Faça o passo 4. Até lá, clique em **Scan Library Files** na biblioteca no Plex. |
 | O zurg diz `bad_token` | O token da API do Real-Debrid está errado ou cortado. [Seu token da API do Real-Debrid](real-debrid-api-token.md#when-something-is-wrong) tem a solução. |
 | Seu disco enche | O zurg guarda uma cópia do que você assiste, até 256G por padrão. Limite isso como mostram [Mantendo o cache pequeno](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) ou [Disco que o mount usa](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
@@ -74,8 +74,8 @@ Não. O Plex lê cada arquivo do Real-Debrid através do zurg quando você apert
 
 ### Posso pular o Plex Media Server? {#can-i-skip-plex-media-server}
 
-Sim, com o rex. [rex com o zurg](../rex/with-zurg.md) mostra sua biblioteca do zurg nos apps do Plex, sem Plex Media Server e sem mount. Você também pode rodar os dois: [Um arquivo Docker Compose](../zurg/guides/docker-compose.md) roda o zurg, o Plex Media Server e o rex em uma única máquina.
+Sim, com o rex. [rex com o zurg](../rex/with-zurg.md) mostra sua biblioteca do zurg nos apps do Plex, sem Plex Media Server e sem montagem. Você também pode rodar os dois: [Um arquivo Docker Compose](../zurg/guides/docker-compose.md) roda o zurg, o Plex Media Server e o rex em uma única máquina.
 
 ### Também funciona com TorBox ou Usenet? {#does-it-work-with-torbox-or-usenet-too}
 
-Sim. O instalador do zurg também oferece TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud e Usenet, e coloca todos eles nas mesmas pastas `movies` e `shows`. A [Provedores](../zurg/providers/index.md) tem uma página para cada um.
+Sim. O instalador do zurg também oferece TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud e Usenet, e coloca todos eles nas mesmas pastas `movies` e `shows`. A seção [Provedores](../zurg/providers/index.md) tem uma página para cada um.

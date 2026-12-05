@@ -44,7 +44,7 @@ Mach dasselbe mit **TV Shows** und dem Ordner `shows`. Plex scannt dann beide un
 
 Plex merkt nicht, wenn etwas Neues in deinem Real-Debrid-Konto landet. zurg kann es ihm sagen. Öffne das Dashboard von zurg unter `http://localhost:9999/config/`, geh zu **Media Server Integration** und drück auf **Login with Plex**. Melde dich bei Plex an und wähle deinen Server aus.
 
-![The Media Server Integration section of zurg's dashboard, with the Login with Plex button](../assets/real-debrid-plex/01-zurg-login-with-plex.webp)
+![Der Abschnitt Media Server Integration im Dashboard von zurg, mit dem Button Login with Plex](../assets/real-debrid-plex/01-zurg-login-with-plex.webp)
 
 Ab dann bittet zurg Plex, jeden Ordner zu scannen, der sich ändert. Außerdem schaltet es ein paar Plex-Einstellungen ab, die bei einer gestreamten Bibliothek riskant sind, zum Beispiel **Empty trash automatically after every scan**: [Empfohlene Plex-Einstellungen](../zurg/guides/plex.md#recommended-plex-settings) listet sie auf.
 
