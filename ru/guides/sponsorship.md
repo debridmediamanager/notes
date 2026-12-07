@@ -19,7 +19,7 @@ DMM бесплатный. Спонсорство оплачивает хости
 | Ваш список желаемого из DMM, который забирает zurg | [список желаемого DMM](../zurg/guides/dmm-wanted.md) |
 | Поиск по индексаторам Usenet и торрентов DMM, если у вас нет своих | `dmm_api_key` плюс провайдер Usenet или аккаунт debrid, который умеет добавлять торренты |
 | Релизы, подобранные по оригинальному языку каждого тайтла | `original` в [аудио- и субтитровых языках](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
-| Фильм, которого нет ни у одного индексатора, стримится с его официальной загрузки на YouTube | [Стриминг фильма с YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
+| Фильм из списка желаемого, которого нет ни у одного индексатора, стримится с его официальной загрузки на YouTube | [Стриминг фильма с YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 
 Функции `dmm_api_key` требуют ночной сборки zurg. Бесплатная публичная сборка их не включает.
 

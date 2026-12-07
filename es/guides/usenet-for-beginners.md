@@ -54,7 +54,7 @@ Lo que puede hacer una fila depende de con qué cuenta hayas iniciado sesión:
 
 Los patrocinadores reciben dos opciones más:
 
-- **zurg busca en los indexadores de DMM por ti.** Con tu clave de API de DMM en la configuración de zurg como `dmm_api_key` y sin indexadores propios, zurg busca en los de DMM cuando obtiene tu [lista de deseados de DMM](../zurg/guides/dmm-wanted.md) o tu [watchlist](../zurg/guides/acquisition.md).
+- **zurg busca en los indexadores de DMM por ti.** Con tu clave de API de DMM en la configuración de zurg como `dmm_api_key` y sin indexadores propios, zurg busca en los de DMM cuando obtiene tu [lista de deseados de DMM](../zurg/guides/dmm-wanted.md) o tu [lista de seguimiento](../zurg/guides/acquisition.md).
 - **DMM como indexador Newznab** para Sonarr, Radarr y Prowlarr. Configúralo en la [página de Newznab de DMM](https://debridmediamanager.com/newznab). Cada clave tiene 30 búsquedas y 15 descargas por minuto, y 250 descargas al día.
 
 ## Cuando algo va mal {#when-something-is-wrong}
@@ -94,7 +94,7 @@ Sí, en las compilaciones nocturnas para patrocinadores. Dale los datos de tu pr
 
 TorBox tiene dos funciones de Usenet en su plan Pro. Su página de precios muestra Usenet solo en Pro (comprobado el 14 de noviembre de 2026).
 
-- **Descargas de Usenet alojadas.** TorBox descarga la versión completa por ti y la sirve como cualquier otra descarga de TorBox. Envía los NZB desde la pestaña Usenet de DMM o desde el proveedor `torbox_nzb` de zurg. No necesitas un inicio de sesión en ningún servidor de noticias. Consulta [TorBox alojado en Usenet](../zurg/providers/torbox-nzb.md).
+- **Descargas de Usenet alojadas.** TorBox descarga la versión completa por ti y la sirve como cualquier otra descarga de TorBox. Envía los NZB desde la pestaña Usenet de DMM o desde el proveedor `torbox_nzb` de zurg. No necesitas un inicio de sesión en ningún servidor de noticias. Consulta [Usenet alojado de TorBox](../zurg/providers/torbox-nzb.md).
 - **Un inicio de sesión en servidor de noticias (NNTP).** Úsalo en zurg como cualquier otro proveedor. Permite 10 conexiones. Medido en septiembre de 2026, encontró menos biblioteca real que otros tres proveedores de pago, así que funciona mejor como respaldo. Consulta [Servidor de noticias de TorBox](../zurg/providers/torbox-news-server.md).
 
 ### ¿Puedo usar una cuenta de Usenet en dos lugares? {#can-i-use-one-usenet-account-in-two-places}

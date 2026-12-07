@@ -54,7 +54,7 @@ Apa yang bisa dilakukan tiap baris bergantung pada akun yang kamu pakai untuk ma
 
 Sponsor mendapat dua fitur tambahan:
 
-- **zurg mencari di indexer DMM untuk kamu.** Dengan DMM API key kamu di config zurg sebagai `dmm_api_key` dan tanpa indexer sendiri, zurg akan mencari di indexer DMM saat mengambil [daftar wanted DMM](../zurg/guides/dmm-wanted.md) atau [watchlist](../zurg/guides/acquisition.md) kamu.
+- **zurg mencari di indexer DMM untuk kamu.** Dengan DMM API key kamu di config zurg sebagai `dmm_api_key` dan tanpa indexer sendiri, zurg akan mencari di indexer DMM saat mengambil [daftar keinginan DMM](../zurg/guides/dmm-wanted.md) atau [watchlist](../zurg/guides/acquisition.md) kamu.
 - **DMM sebagai indexer Newznab** untuk Sonarr, Radarr dan Prowlarr. Atur di [halaman Newznab](https://debridmediamanager.com/newznab) milik DMM. Setiap key mendapat 30 pencarian dan 15 grab per menit, serta 250 grab per hari.
 
 ## Ketika ada yang salah {#when-something-is-wrong}

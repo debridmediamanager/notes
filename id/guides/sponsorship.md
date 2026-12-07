@@ -16,7 +16,7 @@ Perk mengikuti sponsorship. Saat sponsorship berakhir, DMM menghentikan perk-nya
 | Setiap rilis yang diberi nama sesuai rex dan Plex | `dmm_api_key` di [config zurg](../zurg/reference/config.md) |
 | Detail media DMM tanpa membaca file dulu, dan pengecekan bahasa sebelum rilis ditambahkan | Tidak ada selain `dmm_api_key` |
 | Folder `__magic__` yang diurutkan otomatis saat diaktifkan | [\_\_sihir\_\_](../zurg/guides/magic.md) |
-| Daftar wanted DMM Anda yang diambil oleh zurg | [Daftar wanted DMM](../zurg/guides/dmm-wanted.md) |
+| Daftar keinginan DMM Anda yang diambil oleh zurg | [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md) |
 | Indexer Usenet dan torrent milik DMM yang dicari saat Anda tidak punya indexer sendiri | `dmm_api_key` plus penyedia Usenet atau akun debrid yang bisa menambahkan torrent |
 | Rilis dipilih berdasarkan bahasa asli setiap judul | `original` di [bahasa audio dan subtitle](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
 | Film yang diinginkan tapi tidak ada di indexer mana pun, di-stream dari unggahan YouTube resminya | [Streaming film dari YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |

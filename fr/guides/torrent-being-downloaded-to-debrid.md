@@ -1,6 +1,6 @@
 # Ce que signifie « Torrent is being downloaded to debrid » {#what-torrent-is-being-downloaded-to-debrid-means}
 
-L'écran vert **Torrent is being downloaded to debrid...** signifie que la version que tu as choisie n'est pas encore en cache sur ton service debrid. Torrentio, l'addon Stremio qui affiche ce résultat, vient d'ajouter ce torrent à ton compte Real-Debrid, TorBox ou autre compte debrid, et le service est en train de le télécharger. Une fois que c'est fini, le même résultat se lance comme les autres.
+L'écran vert **Torrent is being downloaded to debrid...** signifie que la version que tu as choisie n'est pas encore en cache sur ton service debrid. Torrentio, l'addon Stremio qui affiche cet écran, vient d'ajouter ce torrent à ton compte Real-Debrid, TorBox ou autre compte debrid, et le service est en train de le télécharger. Une fois que c'est fini, le même résultat se lance comme les autres.
 
 ## Que faire {#what-to-do}
 

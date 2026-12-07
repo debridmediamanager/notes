@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849804194209">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993934218">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849804194209" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.849993934218" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849804194209" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849993934218" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849804194209" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849804194209" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849993934218" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849993934218" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -1169,7 +1169,7 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 <h3 id="getting-help">Mendapatkan bantuan</h3>
 <p>Tanyakan di forum <strong>rex-support</strong> <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> DMM: <a href="../../guides/remote-help/">Mendapatkan bantuan</a> menjelaskan apa saja yang perlu disertakan, dan cara sponsor mendapatkan bantuan jarak jauh.</p>
 <h2 id="when-something-is-wrong">Ketika ada yang salah</h2>
-<p><strong>Meminta bantuan di Discord.</strong> Kirim kode dukungan di sana, jangan log rex: thread dukungan bersifat publik dan log bisa berisi token. <code translate="no" v-pre>rex support</code> mengirim log rex dan tampilan aplikasi Anda dari mesin rex ke server dukungan DMM, dengan token dan kata sandi disembunyikan, lalu menampilkan kodenya. Hanya staf dukungan DMM yang bisa membukanya, dan kode itu dihapus setelah 7 hari. Perintah ini tersedia di rilis nightly rex mulai 2026-12-06 dan di rilis pertama setelah 0.6.0. Rex yang lebih lama akan menjawab bahwa perintah itu tidak dikenal: perbarui rex terlebih dahulu.</p>
+<p><strong>Meminta bantuan di Discord.</strong> Kirim kode dukungan di sana, bukan log rex: thread dukungan bersifat publik dan log dapat memuat token. <code translate="no" v-pre>rex support</code> mengirim log rex dan tampilan aplikasi Anda dari mesin rex ke server dukungan DMM, dengan token dan kata sandi disembunyikan, lalu menampilkan kodenya. Hanya staf dukungan DMM yang dapat membukanya, dan kode itu dihapus setelah 7 hari. Perintah ini ada di rex nightly sejak 2026-12-06 dan di rilis pertama setelah 0.6.0. rex yang lebih lama akan menjawab bahwa perintah itu tidak dikenal: perbarui rex terlebih dahulu.</p>
 <div id="when-something-is-wrong-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cd ~/rex &amp;&amp; ./rex support                                          # macOS
 journalctl --user -u rex -n 20000 | ~/rex/rex support --log -      # Linux
@@ -1178,116 +1178,116 @@ docker logs rex 2&gt;&amp;1 | docker exec -i rex /rex/rex support --log - # Dock
 <div id="when-something-is-wrong-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">cd $HOME\rex; .\rex.exe support</code></pre>
 </doc-codeblock></div>
-<retype-table copy-text="| What you see | What to do |
+<retype-table copy-text="| Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| `/rex/sources` stays `{&quot;size&quot;:0}` | Your app has not registered. Check the address it was given and that it can reach rex's port |
-| A push answers `404 no such source` | Your app pushed before registering. It must `PUT /rex/sources/&lt;name&gt;` first |
-| rex's log says `held ... no media_info yet` | Your app sent the file without ffprobe output. It appears once that arrives |
-| Titles show file names and no posters | rex is not on a Plex account. Do [step 3](#step-3-add-it-to-a-plex-account). If rex was claimed after your app sent its library, they are named by themselves once the claim lands |
-| A title is in the wrong show, or a film is titled as its file | Your app sent no `kind` and `ids` for it, or the wrong ones. Fix it in your app, or use **Fix Match** in a Plex app signed in as the fresh account; a Fix Match stays as you set it |
-| Every title fails on every device, often with &quot;This server is not powerful enough to convert video&quot;, and rex's log shows `upstream failed` or `502` right after you press Play (with FFmpeg set up, `TRANSCODE ... exited` with a refused or timed-out connection) | rex cannot reach your app at the address it registered, and FFmpeg does not fix that. `curl -s http://192.168.1.20:32400/rex/sources` shows that address as your app's `url`. On the rex machine, run `curl -I` on it: any HTTP answer, `401` included, is fine; `Failed to connect` means rex cannot reach your app there. Your app must register an address that works from the rex machine: a `172.` address is a container's own, which rex reaches only from the same Linux machine. Newer builds say so outright: rex logs `SOURCES &lt;name&gt;: cannot reach ... from this machine` |
-| rex's log shows `upstream failed: no source ... configured` | rex has no registration from your app. Have it register again: restart it |
-| rex's log shows `part ... is unavailable upstream` | Your app answered 404 for that file: it does not have it now |
-| Nothing plays, 401 or 403 | Your app refused its own login. Have it register again with the current one |
-| A snapshot answers 409 `would remove more than half` | rex's guard against an app that sends a half-loaded library. If the removal is real, your app must send the whole snapshot again from part 0, with `&quot;force&quot;: true` on its last part. Resending only the last part is refused, and sending it as a new snapshot of its own with `force` removes everything the earlier parts named |
-| Deleting in a Plex app fails and rex logs `DELETE refused by the source` | Your app does not accept a `DELETE` of the file. Remove it in your app instead |
-| Only some files fail with &quot;This server is not powerful enough to convert video&quot;, often only in a web browser | The device cannot play the file as it is. Try a Plex app on a TV or phone, or set up [Converting video](#converting-video-optional) |
-| A Dolby Vision file fails and rex's log says `DoVi (Profile 5) color space is not supported` | rex has no FFmpeg, or one that is not jellyfin-ffmpeg. Install jellyfin-ffmpeg as [Converting video](#converting-video-optional) shows, and keep **Enable HDR tone mapping** on (Settings, Transcoder) |
-| rex exits with `cannot bind ...:32400 (another rex or Plex on this port? ...)` | Another program holds the port. Plex Media Server on this machine: use `--port 32500` as [step 1](#step-1-install-rex) says. Another rex, such as one you started by hand: stop that one |
-| A device at home cannot connect, and rex's `heartbeat ... -&gt;` line shows no `http://192.168.1.20:32400` | rex announces the private address of the network it reaches the internet through; behind a VPN or a Tailscale exit node that is not your home network. End rex's start command ([step 1](#step-1-install-rex)) with `--announce-url http://192.168.1.20:32400` and restart rex |
-| At home, app.plex.tv does not reach rex, and the `lan.` address from [Yang seharusnya Anda lihat](#what-you-should-see) does not answer | Some routers and DNS filters block a public name that points at a home address (DNS rebind protection). Allow `rex-direct.debridmediamanager.com` there, as Plex users allow `plex.direct` |
-| Another machine cannot reach rex on Windows, although step 1's firewall rules exist | If you ever clicked **Cancel** when Windows asked whether to allow rex, Windows saved a rule that blocks it, and that wins over the port rules. Remove it in PowerShell as administrator: &lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt; (with rex elsewhere, its own path) |
-| rex is not in the Plex apps away from home | Not claimed, or the device cannot reach the HTTPS address ([rex-direct melalui IPv6](#rex-direct-over-ipv6) needs IPv6 on that device's network) |
-| rex exits with `argument --announce-url: '...' is not an http:// or https:// address` | Give `--announce-url` the address alone, such as `https://myhost.tailnet.ts.net:443`: no brackets, quotes or link around it |
-| rex stops when you log out | On Linux, run `sudo loginctl enable-linger &quot;$USER&quot;` (step 1). On macOS and Windows, rex as step 1 sets it up runs while you are logged in |">
+| `/rex/sources` tetap `{&quot;size&quot;:0}` | Aplikasi Anda belum terdaftar. Periksa alamat yang diberikan kepadanya dan pastikan aplikasi itu dapat menjangkau port rex |
+| Push dijawab `404 no such source` | Aplikasi Anda melakukan push sebelum mendaftar. Aplikasi harus melakukan `PUT /rex/sources/&lt;name&gt;` terlebih dahulu |
+| Log rex menampilkan `held ... no media_info yet` | Aplikasi Anda mengirim file tanpa output ffprobe. Output itu akan muncul setelah diterima |
+| Judul menampilkan nama file dan tanpa poster | rex belum berada di akun Plex. Lakukan [langkah 3](#step-3-add-it-to-a-plex-account). Jika rex diklaim setelah aplikasi Anda mengirim pustakanya, judul akan diberi nama otomatis setelah klaim berhasil |
+| Judul berada di acara yang salah, atau film diberi judul sesuai nama filenya | Aplikasi Anda tidak mengirim `kind` dan `ids` untuknya, atau mengirim yang salah. Perbaiki di aplikasi Anda, atau gunakan **Fix Match** di aplikasi Plex yang masuk dengan akun baru; Fix Match tetap sesuai pengaturan Anda |
+| Setiap judul gagal di setiap perangkat, sering dengan pesan &quot;This server is not powerful enough to convert video&quot;, dan log rex menampilkan `upstream failed` atau `502` tepat setelah Anda menekan Play (jika FFmpeg sudah disiapkan, `TRANSCODE ... exited` dengan koneksi ditolak atau waktu habis) | rex tidak dapat menjangkau aplikasi Anda di alamat yang didaftarkannya, dan FFmpeg tidak memperbaiki hal itu. `curl -s http://192.168.1.20:32400/rex/sources` menampilkan alamat itu sebagai `url` aplikasi Anda. Di mesin rex, jalankan `curl -I` ke alamat tersebut: jawaban HTTP apa pun, termasuk `401`, sudah cukup; `Failed to connect` berarti rex tidak dapat menjangkau aplikasi Anda di sana. Aplikasi Anda harus mendaftarkan alamat yang dapat diakses dari mesin rex: alamat `172.` adalah milik container, yang hanya dapat dijangkau rex dari mesin Linux yang sama. Build yang lebih baru menyatakannya secara langsung: rex mencatat `SOURCES &lt;name&gt;: cannot reach ... from this machine` |
+| Log rex menampilkan `upstream failed: no source ... configured` | rex tidak memiliki pendaftaran dari aplikasi Anda. Minta aplikasi mendaftar ulang: mulai ulang aplikasinya |
+| Log rex menampilkan `part ... is unavailable upstream` | Aplikasi Anda menjawab 404 untuk file itu: file tersebut tidak tersedia sekarang |
+| Tidak ada yang bisa diputar, 401 atau 403 | Aplikasi Anda menolak loginnya sendiri. Minta aplikasi mendaftar ulang dengan login yang berlaku |
+| Snapshot menjawab 409 `would remove more than half` | Ini adalah penjaga rex terhadap aplikasi yang mengirim pustaka setengah dimuat. Jika penghapusan memang benar, aplikasi Anda harus mengirim ulang seluruh snapshot dari part 0, dengan `&quot;force&quot;: true` pada part terakhirnya. Mengirim ulang hanya part terakhir akan ditolak, dan mengirimnya sebagai snapshot baru yang berdiri sendiri dengan `force` akan menghapus semua yang disebutkan oleh part sebelumnya |
+| Penghapusan di aplikasi Plex gagal dan rex mencatat `DELETE refused by the source` | Aplikasi Anda tidak menerima `DELETE` untuk file tersebut. Hapus filenya di aplikasi Anda saja |
+| Hanya sebagian file yang gagal dengan &quot;This server is not powerful enough to convert video&quot;, sering kali hanya di peramban web | Perangkat tidak dapat memutar file dalam kondisi aslinya. Coba aplikasi Plex di TV atau ponsel, atau siapkan [Konversi video](#converting-video-optional) |
+| File Dolby Vision gagal dan log rex menyatakan `DoVi (Profile 5) color space is not supported` | rex tidak memiliki FFmpeg, atau FFmpeg yang terpasang bukan jellyfin-ffmpeg. Pasang jellyfin-ffmpeg seperti yang ditunjukkan di [Konversi video](#converting-video-optional), dan pastikan **Enable HDR tone mapping** aktif (Settings, Transcoder) |
+| rex keluar dengan `cannot bind ...:32400 (another rex or Plex on this port? ...)` | Program lain memakai port tersebut. Plex Media Server di mesin ini: gunakan `--port 32500` seperti yang dijelaskan di [langkah 1](#step-1-install-rex). rex lain, misalnya yang Anda jalankan secara manual: hentikan rex tersebut |
+| Perangkat di rumah tidak dapat tersambung, dan baris `heartbeat ... -&gt;` di rex tidak menampilkan `http://192.168.1.20:32400` | rex mengumumkan alamat privat dari jaringan yang digunakannya untuk terhubung ke internet; di belakang VPN atau exit node Tailscale, itu bukan jaringan rumah Anda. Akhiri perintah start rex ([langkah 1](#step-1-install-rex)) dengan `--announce-url http://192.168.1.20:32400` lalu mulai ulang rex |
+| Di rumah, app.plex.tv tidak dapat menjangkau rex, dan alamat `lan.` dari [Yang seharusnya Anda lihat](#what-you-should-see) tidak merespons | Beberapa router dan filter DNS memblokir nama publik yang mengarah ke alamat rumah (perlindungan DNS rebind). Izinkan `rex-direct.debridmediamanager.com` di sana, sebagaimana pengguna Plex mengizinkan `plex.direct` |
+| Mesin lain tidak dapat menjangkau rex di Windows, meskipun aturan firewall dari langkah 1 sudah ada | Jika Anda pernah mengklik **Cancel** saat Windows menanyakan apakah rex diizinkan, Windows menyimpan aturan yang memblokirnya, dan aturan itu lebih diutamakan daripada aturan port. Hapus di PowerShell sebagai administrator: &lt;code&gt;Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; &amp;#124; Get-NetFirewallRule &amp;#124; Where-Object Action -eq Block &amp;#124; Remove-NetFirewallRule&lt;/code&gt; (jika rex berada di tempat lain, gunakan path-nya sendiri) |
+| rex tidak tampil di aplikasi Plex saat Anda berada di luar rumah | Belum diklaim, atau perangkat tidak dapat menjangkau alamat HTTPS ([rex-direct melalui IPv6](#rex-direct-over-ipv6) memerlukan IPv6 pada jaringan perangkat tersebut) |
+| rex keluar dengan `argument --announce-url: '...' is not an http:// or https:// address` | Berikan `--announce-url` hanya alamatnya, misalnya `https://myhost.tailnet.ts.net:443`: tanpa tanda kurung siku, tanda kutip, atau tautan di sekitarnya |
+| rex berhenti saat Anda logout | Di Linux, jalankan `sudo loginctl enable-linger &quot;$USER&quot;` (langkah 1). Di macOS dan Windows, rex yang disiapkan sesuai langkah 1 berjalan selama Anda masuk |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>What you see</th>
-<th>What to do</th>
+<th>Yang Anda lihat</th>
+<th>Yang harus dilakukan</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code translate="no" v-pre>/rex/sources</code> stays <code translate="no" v-pre>{&quot;size&quot;:0}</code></td>
-<td>Your app has not registered. Check the address it was given and that it can reach rex&#x27;s port</td>
+<td><code translate="no" v-pre>/rex/sources</code> tetap <code translate="no" v-pre>{&quot;size&quot;:0}</code></td>
+<td>Aplikasi Anda belum terdaftar. Periksa alamat yang diberikan kepadanya dan pastikan aplikasi itu dapat menjangkau port rex</td>
 </tr>
 <tr>
-<td>A push answers <code translate="no" v-pre>404 no such source</code></td>
-<td>Your app pushed before registering. It must <code translate="no" v-pre>PUT /rex/sources/&lt;name&gt;</code> first</td>
+<td>Push dijawab <code translate="no" v-pre>404 no such source</code></td>
+<td>Aplikasi Anda melakukan push sebelum mendaftar. Aplikasi harus melakukan <code translate="no" v-pre>PUT /rex/sources/&lt;name&gt;</code> terlebih dahulu</td>
 </tr>
 <tr>
-<td>rex&#x27;s log says <code translate="no" v-pre>held ... no media_info yet</code></td>
-<td>Your app sent the file without ffprobe output. It appears once that arrives</td>
+<td>Log rex menampilkan <code translate="no" v-pre>held ... no media_info yet</code></td>
+<td>Aplikasi Anda mengirim file tanpa output ffprobe. Output itu akan muncul setelah diterima</td>
 </tr>
 <tr>
-<td>Titles show file names and no posters</td>
-<td>rex is not on a Plex account. Do <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">step 3</doc-anchor-trigger>. If rex was claimed after your app sent its library, they are named by themselves once the claim lands</td>
+<td>Judul menampilkan nama file dan tanpa poster</td>
+<td>rex belum berada di akun Plex. Lakukan <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">langkah 3</doc-anchor-trigger>. Jika rex diklaim setelah aplikasi Anda mengirim pustakanya, judul akan diberi nama otomatis setelah klaim berhasil</td>
 </tr>
 <tr>
-<td>A title is in the wrong show, or a film is titled as its file</td>
-<td>Your app sent no <code translate="no" v-pre>kind</code> and <code translate="no" v-pre>ids</code> for it, or the wrong ones. Fix it in your app, or use <strong>Fix Match</strong> in a Plex app signed in as the fresh account; a Fix Match stays as you set it</td>
+<td>Judul berada di acara yang salah, atau film diberi judul sesuai nama filenya</td>
+<td>Aplikasi Anda tidak mengirim <code translate="no" v-pre>kind</code> dan <code translate="no" v-pre>ids</code> untuknya, atau mengirim yang salah. Perbaiki di aplikasi Anda, atau gunakan <strong>Fix Match</strong> di aplikasi Plex yang masuk dengan akun baru; Fix Match tetap sesuai pengaturan Anda</td>
 </tr>
 <tr>
-<td>Every title fails on every device, often with &quot;This server is not powerful enough to convert video&quot;, and rex&#x27;s log shows <code translate="no" v-pre>upstream failed</code> or <code translate="no" v-pre>502</code> right after you press Play (with FFmpeg set up, <code translate="no" v-pre>TRANSCODE ... exited</code> with a refused or timed-out connection)</td>
-<td>rex cannot reach your app at the address it registered, and FFmpeg does not fix that. <code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code> shows that address as your app&#x27;s <code translate="no" v-pre>url</code>. On the rex machine, run <code translate="no" v-pre>curl -I</code> on it: any HTTP answer, <code translate="no" v-pre>401</code> included, is fine; <code translate="no" v-pre>Failed to connect</code> means rex cannot reach your app there. Your app must register an address that works from the rex machine: a <code translate="no" v-pre>172.</code> address is a container&#x27;s own, which rex reaches only from the same Linux machine. Newer builds say so outright: rex logs <code translate="no" v-pre>SOURCES &lt;name&gt;: cannot reach ... from this machine</code></td>
+<td>Setiap judul gagal di setiap perangkat, sering dengan pesan &quot;This server is not powerful enough to convert video&quot;, dan log rex menampilkan <code translate="no" v-pre>upstream failed</code> atau <code translate="no" v-pre>502</code> tepat setelah Anda menekan Play (jika FFmpeg sudah disiapkan, <code translate="no" v-pre>TRANSCODE ... exited</code> dengan koneksi ditolak atau waktu habis)</td>
+<td>rex tidak dapat menjangkau aplikasi Anda di alamat yang didaftarkannya, dan FFmpeg tidak memperbaiki hal itu. <code translate="no" v-pre>curl -s http://192.168.1.20:32400/rex/sources</code> menampilkan alamat itu sebagai <code translate="no" v-pre>url</code> aplikasi Anda. Di mesin rex, jalankan <code translate="no" v-pre>curl -I</code> ke alamat tersebut: jawaban HTTP apa pun, termasuk <code translate="no" v-pre>401</code>, sudah cukup; <code translate="no" v-pre>Failed to connect</code> berarti rex tidak dapat menjangkau aplikasi Anda di sana. Aplikasi Anda harus mendaftarkan alamat yang dapat diakses dari mesin rex: alamat <code translate="no" v-pre>172.</code> adalah milik container, yang hanya dapat dijangkau rex dari mesin Linux yang sama. Build yang lebih baru menyatakannya secara langsung: rex mencatat <code translate="no" v-pre>SOURCES &lt;name&gt;: cannot reach ... from this machine</code></td>
 </tr>
 <tr>
-<td>rex&#x27;s log shows <code translate="no" v-pre>upstream failed: no source ... configured</code></td>
-<td>rex has no registration from your app. Have it register again: restart it</td>
+<td>Log rex menampilkan <code translate="no" v-pre>upstream failed: no source ... configured</code></td>
+<td>rex tidak memiliki pendaftaran dari aplikasi Anda. Minta aplikasi mendaftar ulang: mulai ulang aplikasinya</td>
 </tr>
 <tr>
-<td>rex&#x27;s log shows <code translate="no" v-pre>part ... is unavailable upstream</code></td>
-<td>Your app answered 404 for that file: it does not have it now</td>
+<td>Log rex menampilkan <code translate="no" v-pre>part ... is unavailable upstream</code></td>
+<td>Aplikasi Anda menjawab 404 untuk file itu: file tersebut tidak tersedia sekarang</td>
 </tr>
 <tr>
-<td>Nothing plays, 401 or 403</td>
-<td>Your app refused its own login. Have it register again with the current one</td>
+<td>Tidak ada yang bisa diputar, 401 atau 403</td>
+<td>Aplikasi Anda menolak loginnya sendiri. Minta aplikasi mendaftar ulang dengan login yang berlaku</td>
 </tr>
 <tr>
-<td>A snapshot answers 409 <code translate="no" v-pre>would remove more than half</code></td>
-<td>rex&#x27;s guard against an app that sends a half-loaded library. If the removal is real, your app must send the whole snapshot again from part 0, with <code translate="no" v-pre>&quot;force&quot;: true</code> on its last part. Resending only the last part is refused, and sending it as a new snapshot of its own with <code translate="no" v-pre>force</code> removes everything the earlier parts named</td>
+<td>Snapshot menjawab 409 <code translate="no" v-pre>would remove more than half</code></td>
+<td>Ini adalah penjaga rex terhadap aplikasi yang mengirim pustaka setengah dimuat. Jika penghapusan memang benar, aplikasi Anda harus mengirim ulang seluruh snapshot dari part 0, dengan <code translate="no" v-pre>&quot;force&quot;: true</code> pada part terakhirnya. Mengirim ulang hanya part terakhir akan ditolak, dan mengirimnya sebagai snapshot baru yang berdiri sendiri dengan <code translate="no" v-pre>force</code> akan menghapus semua yang disebutkan oleh part sebelumnya</td>
 </tr>
 <tr>
-<td>Deleting in a Plex app fails and rex logs <code translate="no" v-pre>DELETE refused by the source</code></td>
-<td>Your app does not accept a <code translate="no" v-pre>DELETE</code> of the file. Remove it in your app instead</td>
+<td>Penghapusan di aplikasi Plex gagal dan rex mencatat <code translate="no" v-pre>DELETE refused by the source</code></td>
+<td>Aplikasi Anda tidak menerima <code translate="no" v-pre>DELETE</code> untuk file tersebut. Hapus filenya di aplikasi Anda saja</td>
 </tr>
 <tr>
-<td>Only some files fail with &quot;This server is not powerful enough to convert video&quot;, often only in a web browser</td>
-<td>The device cannot play the file as it is. Try a Plex app on a TV or phone, or set up <doc-anchor-trigger to="#converting-video-optional">Converting video</doc-anchor-trigger></td>
+<td>Hanya sebagian file yang gagal dengan &quot;This server is not powerful enough to convert video&quot;, sering kali hanya di peramban web</td>
+<td>Perangkat tidak dapat memutar file dalam kondisi aslinya. Coba aplikasi Plex di TV atau ponsel, atau siapkan <doc-anchor-trigger to="#converting-video-optional">Konversi video</doc-anchor-trigger></td>
 </tr>
 <tr>
-<td>A Dolby Vision file fails and rex&#x27;s log says <code translate="no" v-pre>DoVi (Profile 5) color space is not supported</code></td>
-<td>rex has no FFmpeg, or one that is not jellyfin-ffmpeg. Install jellyfin-ffmpeg as <doc-anchor-trigger to="#converting-video-optional">Converting video</doc-anchor-trigger> shows, and keep <strong>Enable HDR tone mapping</strong> on (Settings, Transcoder)</td>
+<td>File Dolby Vision gagal dan log rex menyatakan <code translate="no" v-pre>DoVi (Profile 5) color space is not supported</code></td>
+<td>rex tidak memiliki FFmpeg, atau FFmpeg yang terpasang bukan jellyfin-ffmpeg. Pasang jellyfin-ffmpeg seperti yang ditunjukkan di <doc-anchor-trigger to="#converting-video-optional">Konversi video</doc-anchor-trigger>, dan pastikan <strong>Enable HDR tone mapping</strong> aktif (Settings, Transcoder)</td>
 </tr>
 <tr>
-<td>rex exits with <code translate="no" v-pre>cannot bind ...:32400 (another rex or Plex on this port? ...)</code></td>
-<td>Another program holds the port. Plex Media Server on this machine: use <code translate="no" v-pre>--port 32500</code> as <doc-anchor-trigger to="#step-1-install-rex">step 1</doc-anchor-trigger> says. Another rex, such as one you started by hand: stop that one</td>
+<td>rex keluar dengan <code translate="no" v-pre>cannot bind ...:32400 (another rex or Plex on this port? ...)</code></td>
+<td>Program lain memakai port tersebut. Plex Media Server di mesin ini: gunakan <code translate="no" v-pre>--port 32500</code> seperti yang dijelaskan di <doc-anchor-trigger to="#step-1-install-rex">langkah 1</doc-anchor-trigger>. rex lain, misalnya yang Anda jalankan secara manual: hentikan rex tersebut</td>
 </tr>
 <tr>
-<td>A device at home cannot connect, and rex&#x27;s <code translate="no" v-pre>heartbeat ... -&gt;</code> line shows no <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
-<td>rex announces the private address of the network it reaches the internet through; behind a VPN or a Tailscale exit node that is not your home network. End rex&#x27;s start command (<doc-anchor-trigger to="#step-1-install-rex">step 1</doc-anchor-trigger>) with <code translate="no" v-pre>--announce-url http://192.168.1.20:32400</code> and restart rex</td>
+<td>Perangkat di rumah tidak dapat tersambung, dan baris <code translate="no" v-pre>heartbeat ... -&gt;</code> di rex tidak menampilkan <code translate="no" v-pre>http://192.168.1.20:32400</code></td>
+<td>rex mengumumkan alamat privat dari jaringan yang digunakannya untuk terhubung ke internet; di belakang VPN atau exit node Tailscale, itu bukan jaringan rumah Anda. Akhiri perintah start rex (<doc-anchor-trigger to="#step-1-install-rex">langkah 1</doc-anchor-trigger>) dengan <code translate="no" v-pre>--announce-url http://192.168.1.20:32400</code> lalu mulai ulang rex</td>
 </tr>
 <tr>
-<td>At home, app.plex.tv does not reach rex, and the <code translate="no" v-pre>lan.</code> address from <doc-anchor-trigger to="#what-you-should-see">Yang seharusnya Anda lihat</doc-anchor-trigger> does not answer</td>
-<td>Some routers and DNS filters block a public name that points at a home address (DNS rebind protection). Allow <code translate="no" v-pre>rex-direct.debridmediamanager.com</code> there, as Plex users allow <code translate="no" v-pre>plex.direct</code></td>
+<td>Di rumah, app.plex.tv tidak dapat menjangkau rex, dan alamat <code translate="no" v-pre>lan.</code> dari <doc-anchor-trigger to="#what-you-should-see">Yang seharusnya Anda lihat</doc-anchor-trigger> tidak merespons</td>
+<td>Beberapa router dan filter DNS memblokir nama publik yang mengarah ke alamat rumah (perlindungan DNS rebind). Izinkan <code translate="no" v-pre>rex-direct.debridmediamanager.com</code> di sana, sebagaimana pengguna Plex mengizinkan <code translate="no" v-pre>plex.direct</code></td>
 </tr>
 <tr>
-<td>Another machine cannot reach rex on Windows, although step 1&#x27;s firewall rules exist</td>
-<td>If you ever clicked <strong>Cancel</strong> when Windows asked whether to allow rex, Windows saved a rule that blocks it, and that wins over the port rules. Remove it in PowerShell as administrator: <code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code> (with rex elsewhere, its own path)</td>
+<td>Mesin lain tidak dapat menjangkau rex di Windows, meskipun aturan firewall dari langkah 1 sudah ada</td>
+<td>Jika Anda pernah mengklik <strong>Cancel</strong> saat Windows menanyakan apakah rex diizinkan, Windows menyimpan aturan yang memblokirnya, dan aturan itu lebih diutamakan daripada aturan port. Hapus di PowerShell sebagai administrator: <code>Get-NetFirewallApplicationFilter -Program &quot;$HOME\rex\rex.exe&quot; | Get-NetFirewallRule | Where-Object Action -eq Block | Remove-NetFirewallRule</code> (jika rex berada di tempat lain, gunakan path-nya sendiri)</td>
 </tr>
 <tr>
-<td>rex is not in the Plex apps away from home</td>
-<td>Not claimed, or the device cannot reach the HTTPS address (<doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct melalui IPv6</doc-anchor-trigger> needs IPv6 on that device&#x27;s network)</td>
+<td>rex tidak tampil di aplikasi Plex saat Anda berada di luar rumah</td>
+<td>Belum diklaim, atau perangkat tidak dapat menjangkau alamat HTTPS (<doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct melalui IPv6</doc-anchor-trigger> memerlukan IPv6 pada jaringan perangkat tersebut)</td>
 </tr>
 <tr>
-<td>rex exits with <code translate="no" v-pre>argument --announce-url: '...' is not an http:// or https:// address</code></td>
-<td>Give <code translate="no" v-pre>--announce-url</code> the address alone, such as <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>: no brackets, quotes or link around it</td>
+<td>rex keluar dengan <code translate="no" v-pre>argument --announce-url: '...' is not an http:// or https:// address</code></td>
+<td>Berikan <code translate="no" v-pre>--announce-url</code> hanya alamatnya, misalnya <code translate="no" v-pre>https://myhost.tailnet.ts.net:443</code>: tanpa tanda kurung siku, tanda kutip, atau tautan di sekitarnya</td>
 </tr>
 <tr>
-<td>rex stops when you log out</td>
-<td>On Linux, run <code translate="no" v-pre>sudo loginctl enable-linger &quot;$USER&quot;</code> (step 1). On macOS and Windows, rex as step 1 sets it up runs while you are logged in</td>
+<td>rex berhenti saat Anda logout</td>
+<td>Di Linux, jalankan <code translate="no" v-pre>sudo loginctl enable-linger &quot;$USER&quot;</code> (langkah 1). Di macOS dan Windows, rex yang disiapkan sesuai langkah 1 berjalan selama Anda masuk</td>
 </tr>
 </tbody>
 </table>

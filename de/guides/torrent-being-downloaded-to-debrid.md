@@ -1,6 +1,6 @@
 # Was „Torrent is being downloaded to debrid“ bedeutet {#what-torrent-is-being-downloaded-to-debrid-means}
 
-Der grüne Bildschirm **Torrent is being downloaded to debrid...** bedeutet, dass die Version, die du ausgewählt hast, bei deinem Debrid-Dienst noch nicht im Cache liegt. Torrentio, das Stremio-Addon, das sie anzeigt, hat den Torrent gerade zu deinem Real-Debrid-, TorBox- oder anderen Debrid-Konto hinzugefügt, und der Dienst lädt ihn jetzt herunter. Sobald das fertig ist, lässt sich dasselbe Ergebnis wie jedes andere abspielen.
+Der grüne Bildschirm **Torrent is being downloaded to debrid...** bedeutet, dass die Version, die du ausgewählt hast, bei deinem Debrid-Dienst noch nicht im Cache liegt. Torrentio, das Stremio-Addon, das ihn anzeigt, hat den Torrent gerade zu deinem Real-Debrid-, TorBox- oder anderen Debrid-Konto hinzugefügt, und der Dienst lädt ihn jetzt herunter. Sobald das fertig ist, lässt sich dasselbe Ergebnis wie jedes andere abspielen.
 
 ## Was zu tun ist {#what-to-do}
 
@@ -26,7 +26,7 @@ Debrid-Dienste speichern, was ihre Nutzer herunterladen. Hat jemand die genaue V
 
 ### Warum hat ein `[RD+]`-Ergebnis das angezeigt? {#why-did-an-rd-result-show-it}
 
-Real-Debrid erlaubt Addons nicht, abzufragen, was gecacht ist. Bei Real-Debrid bedeutet das `+` bei Torrentio also, dass die Version vor Kurzem für jemand anderen abgespielt wurde, nicht dass Real-Debrid es gerade eben bestätigt hat. Hat Real-Debrid sie seitdem entfernt, wird sie erneut heruntergeladen. Wähl dann ein anderes `+`-Ergebnis oder warte.
+Real-Debrid erlaubt Addons nicht, abzufragen, was gecacht ist. Bei Real-Debrid bedeutet das `+` bei Torrentio also, dass die Version vor Kurzem für jemanden abgespielt wurde, nicht dass Real-Debrid es gerade eben bestätigt hat. Hat Real-Debrid sie seitdem entfernt, wird sie erneut heruntergeladen. Wähl dann ein anderes `+`-Ergebnis oder warte.
 
 ### Ist mein Debrid kaputt? {#is-my-debrid-broken}
 

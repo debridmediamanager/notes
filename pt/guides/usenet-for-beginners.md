@@ -30,7 +30,7 @@ Você não precisa de:
 
 Vale adicionar depois: **um segundo provedor.** Uma postagem que um provedor perdeu muitas vezes ainda está em outro. Quando um não tem uma parte, o zurg pede ao próximo. Com só um, o zurg precisa ler o release inteiro para reconstruir essa parte. Veja [um segundo servidor de notícias](../zurg/providers/usenet.md#a-second-news-server-is-worth-more-than-it-looks).
 
-## Como o zurg faz isso {#how-zurg-plays-it}
+## Como o zurg reproduz {#how-zurg-plays-it}
 
 1. Um NZB cai na pasta `nzbs/` do zurg. Você coloca ele lá, ou o Sonarr, o Radarr ou o próprio zurg coloca.
 2. Em um ou dois segundos o zurg lê o arquivo e lista o release na biblioteca dele, com o nome tirado do NZB.

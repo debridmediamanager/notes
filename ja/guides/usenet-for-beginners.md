@@ -1,6 +1,6 @@
 # Usenetのはじめの一歩：何を買うか、zurgとどう組み合わせるか {#usenet-for-beginners-what-to-buy-and-how-it-fits-with-zurg}
 
-zurgでUsenetをストリーミングするには、ファイルを保存している**Usenetプロバイダー**のアカウントと、各リリースの場所を示す**NZBファイル**が必要です。**インデクサー**はNZBを検索するサイトですが、購入する必要はありません。DMMの**Usenet**タブなら、どの映画や番組のNZBでも見つけられます。その後、zurgは何もダウンロードせずに、プロバイダーから直接リリースを再生します。
+zurgでUsenetをストリーミングするには、ファイルを保存している**Usenetプロバイダー**のアカウントと、各リリースの場所を示す**NZBファイル**が必要です。**インデクサー**はNZBを検索するサイトですが、購入する必要はありません。DMMの**Usenet**タブなら、どの映画や番組のNZBでも見つけられます。その後、zurgは事前に何もダウンロードせずに、プロバイダーから直接リリースを再生します。
 
 ## 3つの構成要素 {#the-three-pieces}
 
@@ -23,9 +23,9 @@ Usenet 上のリリースは、何千もの小さな断片として投稿され�
 次のものは必要ありません:
 
 - **SABnzbd や NZBGet のようなダウンロードクライアント。** zurg がリリースをストリーミングします。Sonarr と Radarr では、zurg が SABnzbd の代わりを務めます。詳しくは [Sonarr と Radarr で Usenet を使う](../zurg/guides/sonarr-radarr.md) を見てください。
-- **リリース全体を入れるディスク。** zurg は再生中の部分を cover する分だけ取得します。60 GB のリミックス映像でも 60 GB のディスクは要りません。
+- **リリース全体を入れるディスク。** zurg は再生中の部分をカバーする分だけ取得します。60 GB のリマックスでも 60 GB のディスクは要りません。
 - **展開や修復のツール。** zurg は RAR セットの中から直接再生し、足りない部分はリリースの PAR2 ファイルから自分で復元します。
-- **デブリッドのアカウント。** Usenet だけでも使えますし、同じ zurg のライブラリで Real-Debrid や TorBox と並べて使うこともできます。
+- **debrid のアカウント。** Usenet だけでも使えますし、同じ zurg のライブラリで Real-Debrid や TorBox と並べて使うこともできます。
 - **インデクサーの会員登録。** 少なくとも最初は不要です。下の [インデクサーの話](#do-you-have-to-have-lifetime-memberships-with-the-usenet-indexers) を見てください。
 
 後から追加するとよいもの: **2 つ目のプロバイダー。** あるプロバイダーで失われた投稿が、別のプロバイダーにはまだ残っていることがよくあります。1 つのプロバイダーが部品を持っていないとき、zurg は次のプロバイダーに問い合わせます。プロバイダーが 1 つしかないと、zurg はその部品を復元するためにリリース全体を読まなければなりません。詳しくは [2 つ目のニュースサーバーの価値](../zurg/providers/usenet.md#a-second-news-server-is-worth-more-than-it-looks) を見てください。
@@ -54,7 +54,7 @@ Usenet 上のリリースは、何千もの小さな断片として投稿され�
 
 スポンサーの方は、さらに次の 2 つが使えます。
 
-- **zurg が DMM のインデクサーを代わりに検索します。** zurg の設定ファイルに DMM の API キーを `dmm_api_key` として書き、自分のインデクサーを設定しない場合、zurg は [DMM のウィッシュリスト](../zurg/guides/dmm-wanted.md)や[ウォッチリスト](../zurg/guides/acquisition.md)を取得するときに DMM のインデクサーを検索します。
+- **zurg が DMM のインデクサーを代わりに検索します。** zurg の設定ファイルに DMM の API キーを `dmm_api_key` として書き、自分のインデクサーを設定しない場合、zurg は [DMM の Wanted リスト](../zurg/guides/dmm-wanted.md)や[ウォッチリスト](../zurg/guides/acquisition.md)を取得するときに DMM のインデクサーを検索します。
 - **Sonarr、Radarr、Prowlarr 向けの Newznab インデクサーとしての DMM。** DMM の [Newznab ページ](https://debridmediamanager.com/newznab)で設定できます。キーごとに、1 分あたり 30 回の検索と 15 回の取得、1 日あたり 250 回の取得が可能です。
 
 ## 問題が起きたとき {#when-something-is-wrong}
@@ -80,7 +80,7 @@ Usenetは、投稿を保存するニュースサーバーのネットワーク�
 
 ### Usenetのインデクサーは買い切り（ライフタイム）会員である必要がありますか？ {#do-you-have-to-have-lifetime-memberships-with-the-usenet-indexers}
 
-いいえ、始めるのにインデクサーは不要です。DMMのUsenetタブがNZBを探してくれますし、スポンサーのzurgならDMMのインデクサーを自分で検索できます。より多くの結果が欲しい場合は、どのプランを選んでも、Newznab対応のインデクサーならzurg、Sonarr、Radarrで使えます。
+いいえ、始めるのにインデクサーは不要です。DMMのUsenetタブがNZBを探してくれますし、スポンサーのzurgならDMMのインデクサーを自分で検索できます。より多くの結果を得るために自分のインデクサーを使いたい場合は、どのプランを選んでも、Newznab対応のインデクサーならzurg、Sonarr、Radarrで使えます。
 
 ### Usenetのファイル名はどう付ければいいですか？ {#how-are-the-files-supposed-to-be-named-for-usenet}
 

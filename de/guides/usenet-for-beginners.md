@@ -28,9 +28,9 @@ Das brauchst du nicht:
 - **Ein Debrid-Konto.** Usenet funktioniert allein oder neben Real-Debrid und TorBox in derselben zurg-Bibliothek.
 - **Eine Mitgliedschaft bei einem Indexer**, zumindest zum Start. Siehe unten [die Indexer-Frage](#do-you-have-to-have-lifetime-memberships-with-the-usenet-indexers).
 
-Lohnt sich später: **ein zweiter Provider.** Ein Beitrag, den ein Provider verloren hat, ist oft noch auf einem anderen vorhanden. Fehlt bei einem ein Teil, fragt zurg den nächsten. Mit nur einem Provider muss zurg das ganze Release lesen, um diesen Teil neu zu bauen. Siehe [a second news server](../zurg/providers/usenet.md#a-second-news-server-is-worth-more-than-it-looks).
+Lohnt sich später: **ein zweiter Provider.** Ein Beitrag, den ein Provider verloren hat, ist oft noch auf einem anderen vorhanden. Fehlt bei einem ein Teil, fragt zurg den nächsten. Mit nur einem Provider muss zurg das ganze Release lesen, um diesen Teil neu zu bauen. Siehe [einen zweiten News-Server](../zurg/providers/usenet.md#a-second-news-server-is-worth-more-than-it-looks).
 
-## So spielt zurg mit {#how-zurg-plays-it}
+## So spielt zurg es ab {#how-zurg-plays-it}
 
 1. Eine NZB landet im Ordner `nzbs/` von zurg. Du legst sie dort ab, oder Sonarr, Radarr oder zurg selbst tun das.
 2. Innerhalb von ein oder zwei Sekunden liest zurg sie ein und listet das Release in seiner Bibliothek auf, benannt nach der NZB.

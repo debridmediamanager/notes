@@ -13,13 +13,13 @@ DMM 免费使用。赞助费用用于支付托管费用，并让 zurg 和 rex �
 | 每日构建版，包含所有服务商和 Usenet，以及 Docker 镜像 | 接受 GitHub 邀请后，查看 [zurg 设置](../zurg/setup/index.md) |
 | zurg+rex Android 应用，可以在你的手机上运行 Plex 服务器 | 接受 GitHub 邀请后，查看 [Android 指南](../zurg/guides/android.md) |
 | 完整的 zurg 源代码 | GitHub 上的私有仓库 |
-| 每个以 rex 和 Plex 命名的发布版本 | [zurg 配置](../zurg/reference/config.md) 中的 `dmm_api_key` |
+| 为 rex 和 Plex 规范命名的每个发布版本 | [zurg 配置](../zurg/reference/config.md) 中的 `dmm_api_key` |
 | 无需先读取文件即可获取 DMM 媒体详情，并在添加发布版本前进行语言检查 | 除 `dmm_api_key` 外无其他要求 |
 | 启用后，自动为你整理 `__magic__` 文件夹 | [\_\_magic\_\_](../zurg/guides/magic.md) |
-| 由 zurg 获取你的 DMM 想看列表 | [DMM 想看列表](../zurg/guides/dmm-wanted.md) |
+| 由 zurg 获取你的 DMM Wanted 列表 | [DMM Wanted 列表](../zurg/guides/dmm-wanted.md) |
 | 当你没有自己的索引器时，搜索 DMM 的 Usenet 和 torrent 索引器 | `dmm_api_key`，加上 Usenet 服务商或可以添加 torrent 的 debrid 账户 |
 | 按每部作品的原始语言选择发布版本 | [音频和字幕语言](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) 中的 `original` |
-| 没有任何索引器收录的想看电影，改为从其官方 YouTube 上传版本串流播放 | [从 YouTube 串流电影](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
+| 没有任何索引器收录的 Wanted 列表中的电影，改为从其官方 YouTube 上传版本串流播放 | [从 YouTube 串流电影](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 
 `dmm_api_key` 相关功能需要 zurg 每日构建版。免费公开版不包含这些功能。
 
@@ -48,12 +48,12 @@ rex 免费使用，不需要赞助，Android 上也一样：[rex 安卓版](../r
 
 | 你能得到什么 | 位置 |
 |---|---|
-| 在你看视频的同时，在你自己的终端里免费获得 zurg 和 rex 的远程帮助 | [获取帮助](remote-help.md) |
+| 在你自己的终端里免费获得 zurg 和 rex 的远程帮助，你可以在一旁看着整个操作过程 | [获取帮助](remote-help.md) |
 | Discord 上的 Sponsor 角色 | 在 gatekeeper 上连接 Discord |
 
 ## 免费也能获得 {#earn-it-without-paying}
 
-在 DMM 的[请求板](https://debridmediamanager.com/requests)上完成请求。每完成 10 个请求可获得 7 天的 DMM 权益。同一个人每天只有一次完成会计入。从请求板上的免费 gatekeeper 账户中获取密钥,即可领取这些时长。
+在 DMM 的[请求板](https://debridmediamanager.com/requests)上完成请求。每完成 10 个请求可获得 7 天的 DMM 权益。同一个人每天只有一次完成会计入。在请求板上关联免费 gatekeeper 账户的密钥,即可领取这些时长。
 
 获得的时长只会开通上文提到的 DMM 表格,不会开通 zurg 每夜版、源代码、Discord 身份组、远程帮助或 Android 应用。这些需要付费赞助。`dmm_api_key` 相关功能还需要每夜版。
 

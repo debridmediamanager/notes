@@ -1,16 +1,16 @@
 # Usenet 新手入门：该买什么，以及它如何与 zurg 配合 {#usenet-for-beginners-what-to-buy-and-how-it-fits-with-zurg}
 
-要用 zurg 串流 Usenet，你需要一个 **Usenet provider** 账号（它存放文件），以及 **NZB files**（它记录每个版本的位置）。**indexer** 是搜索 NZB 的网站，但你不必自己购买：DMM 的 **Usenet** 标签页可以为任何电影或剧集找到 NZB。之后 zurg 会直接从你的 provider 播放该版本，无需先下载。
+要用 zurg 串流 Usenet，你需要一个 **Usenet 提供商**账号（它存放文件），以及 **NZB 文件**（它记录每个版本的位置）。**索引器**（indexer）是搜索 NZB 的网站，但你不必自己购买：DMM 的 **Usenet** 标签页可以为任何电影或剧集找到 NZB。之后 zurg 会直接从你的提供商播放该版本，无需先下载。
 
 ## 三个组成部分 {#the-three-pieces}
 
 | 组成部分 | 它是什么 | 要花钱吗？ |
 |---|---|---|
-| Provider 或 news server | 存放帖子的服务。你会拿到服务器地址、用户名、密码和连接数。zurg 从它那里读取内容。 | 要。这是你唯一必须买的东西。 |
+| 提供商（provider）或新闻服务器（news server） | 存放帖子的服务。你会拿到服务器地址、用户名、密码和连接数。zurg 从它那里读取内容。 | 要。这是你唯一必须买的东西。 |
 | NZB | 一个小文件，列出某个版本的所有分片，就像 `.torrent` 文件对 torrent 所做的那样。 | 不用。 |
-| Indexer | 一个生成 NZB 的搜索网站。Sonarr、Radarr 和 Prowlarr 都会搜索它。 | 可选。 |
+| 索引站（indexer） | 一个生成 NZB 的搜索网站。Sonarr、Radarr 和 Prowlarr 都会搜索它。 | 可选。 |
 
-Usenet 上的一个版本会被发布成成千上万个小分片。NZB 把这些分片列出来，你的 provider 提供它们，zurg 再把它们拼回播放器要请求的视频。
+Usenet 上的一个版本会被发布成成千上万个小分片。NZB 把这些分片列出来，你的提供商提供它们，zurg 再把它们拼回播放器要请求的视频。
 
 ## 你需要准备 {#what-you-need}
 
@@ -30,7 +30,7 @@ Usenet 上的一个版本会被发布成成千上万个小分片。NZB 把这些
 
 以后值得添加的是**第二个服务商**。一个服务商丢失的帖子，往往还能在另一个服务商那里找到。当一个服务商没有某个分段时，zurg 会去问下一个。如果只有一个服务商，zurg 就必须读取整个资源才能重建那个分段。请参阅[第二个新闻服务器](../zurg/providers/usenet.md#a-second-news-server-is-worth-more-than-it-looks)。
 
-## zurg 如何使用它 {#how-zurg-plays-it}
+## zurg 如何播放它 {#how-zurg-plays-it}
 
 1. 一个 NZB 文件会被放进 zurg 的 `nzbs/` 文件夹。可以是你自己放进去的,也可以是 Sonarr、Radarr 或 zurg 自己放进去的。
 2. zurg 会在一两秒内读取它,并把这个版本列在库里,名字与 NZB 相同。
@@ -54,7 +54,7 @@ Usenet 上的一个版本会被发布成成千上万个小分片。NZB 把这些
 
 赞助者还能用到另外两个功能:
 
-- **zurg 替你搜索 DMM 的索引源。** 如果你在 zurg 配置中把 DMM API 密钥填为 `dmm_api_key`,并且没有自己的索引源,那么 zurg 在获取你的 [DMM 想看列表](../zurg/guides/dmm-wanted.md) 或 [关注列表](../zurg/guides/acquisition.md) 时,会搜索 DMM 的索引源。
+- **zurg 替你搜索 DMM 的索引源。** 如果你在 zurg 配置中把 DMM API 密钥填为 `dmm_api_key`,并且没有自己的索引源,那么 zurg 在获取你的 [DMM Wanted 列表](../zurg/guides/dmm-wanted.md) 或 [关注列表](../zurg/guides/acquisition.md) 时,会搜索 DMM 的索引源。
 - **把 DMM 当作 Sonarr、Radarr 和 Prowlarr 的 Newznab 索引源。** 在 DMM 的 [Newznab 页面](https://debridmediamanager.com/newznab) 上设置即可。每个密钥每分钟可以搜索 30 次、抓取 15 次,每天可以抓取 250 次。
 
 ## 出现问题时 {#when-something-is-wrong}

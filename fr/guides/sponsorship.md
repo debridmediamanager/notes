@@ -10,15 +10,15 @@ Les avantages suivent le sponsoring. Quand il se termine, DMM les arrête dès l
 
 | Ce que vous obtenez | Où |
 |---|---|
-| Les builds nightly avec tous les fournisseurs et Usenet, ainsi que l'image Docker | [zurg setup](../zurg/setup/index.md) après avoir accepté l'invitation GitHub |
-| L'application Android zurg+rex, un serveur Plex sur votre téléphone | [Android guide](../zurg/guides/android.md) après avoir accepté l'invitation GitHub |
+| Les builds nightly avec tous les fournisseurs et Usenet, ainsi que l'image Docker | [installation de zurg](../zurg/setup/index.md) après avoir accepté l'invitation GitHub |
+| L'application Android zurg+rex, un serveur Plex sur votre téléphone | [Guide Android](../zurg/guides/android.md) après avoir accepté l'invitation GitHub |
 | Le code source complet de zurg | Le dépôt privé sur GitHub |
-| Chaque version publiée pour rex et Plex | `dmm_api_key` dans la [zurg config](../zurg/reference/config.md) |
+| Chaque version nommée pour rex et Plex | `dmm_api_key` dans la [configuration de zurg](../zurg/reference/config.md) |
 | Les détails média DMM sans lire le fichier au préalable, et les vérifications de langue avant l'ajout d'une version | Rien au-delà de `dmm_api_key` |
 | Les dossiers `__magic__` triés pour vous lorsque l'option est activée | [\_\_magic\_\_](../zurg/guides/magic.md) |
 | Votre liste de souhaits DMM récupérée par zurg | [Liste de souhaits DMM](../zurg/guides/dmm-wanted.md) |
 | Les indexeurs Usenet et torrent de DMM interrogés lorsque vous n'en avez aucun à vous | `dmm_api_key` plus un fournisseur Usenet ou un compte debrid capable d'ajouter des torrents |
-| Les versions choisies selon la langue originale de chaque titre | `original` dans [audio and subtitle languages](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
+| Les versions choisies selon la langue originale de chaque titre | `original` dans [langues audio et de sous-titres](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
 | Un film souhaité qu'aucun indexeur ne propose, diffusé depuis sa mise en ligne officielle sur YouTube | [Diffuser un film depuis YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 
 Les fonctionnalités `dmm_api_key` nécessitent un build nightly de zurg. Le build public gratuit ne les inclut pas.

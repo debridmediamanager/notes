@@ -1,6 +1,6 @@
 # Usenet pour débutants : quoi acheter et comment ça s'articule avec zurg {#usenet-for-beginners-what-to-buy-and-how-it-fits-with-zurg}
 
-Pour streamer du Usenet avec zurg, il vous faut un compte **Usenet provider**, qui héberge les fichiers, et des **fichiers NZB**, qui indiquent où se trouve chaque release. Un **indexer** est un site de recherche de NZB, mais vous n'êtes pas obligé d'en acheter un : l'onglet **Usenet** de DMM trouve les NZB pour n'importe quel film ou n'importe quelle série. zurg lit ensuite la release directement depuis votre provider, sans rien télécharger au préalable.
+Pour streamer du Usenet avec zurg, il vous faut un compte chez un **fournisseur Usenet**, qui héberge les fichiers, et des **fichiers NZB**, qui indiquent où se trouve chaque release. Un **indexeur** est un site de recherche de NZB, mais vous n'êtes pas obligé d'en acheter un : l'onglet **Usenet** de DMM trouve les NZB pour n'importe quel film ou n'importe quelle série. zurg lit ensuite la release directement depuis votre fournisseur, sans rien télécharger au préalable.
 
 ## Les trois éléments {#the-three-pieces}
 
@@ -74,7 +74,7 @@ Le tableau de dépannage complet se trouve dans [Usenet avec zurg](../zurg/guide
 
 ## Questions
 
-### Peux-tu m'expliquer le système Usenet ? {#can-someone-explain-the-usenet-system-to-me}
+### Quelqu'un peut-il m'expliquer le système Usenet ? {#can-someone-explain-the-usenet-system-to-me}
 
 Usenet est un réseau de serveurs de news qui stockent des messages. Une release est publiée sous forme de milliers de petits morceaux. Un fournisseur vous vend l'accès à ses serveurs, un NZB liste les morceaux d'une release, et un indexeur est l'endroit où vous cherchez les NZB. zurg prend un NZB et lit la release directement depuis votre fournisseur.
 

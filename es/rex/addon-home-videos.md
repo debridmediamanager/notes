@@ -273,7 +273,7 @@ Cada parte del archivo es un paso de [Creación de complementos para rex](addons
 | `sync()`, primera línea | [2. Register](addons.md#step-2-register-with-rex) | `PUT /rex/sources/homevideos` con la dirección del addon y un solo directorio, `home`, como biblioteca de películas. Se envía en cada ronda: registrarse otra vez no cambia nada |
 | `describe()` | [3. Describe each video](addons.md#step-3-describe-each-video) | El `id` del video es su ruta en tu carpeta, así que si renombras un archivo se convierte en un título nuevo, sin su historial de reproducción. `kind: "movie"` hace que cada video sea una película propia, así que no hay que numerar nada. `media_info` es la salida de `ffprobe`, completa |
 | `describe()`, `display` | [4. Name and dress it](addons.md#step-4-name-and-dress-it) | Título, resumen, fecha e imágenes. La URL del fotograma está bajo la dirección del propio addon, que es el único lugar de tu red desde el que rex descarga imágenes |
-| `sync()`, el resto | [5. Send it](addons.md#step-5-send-it) | Una instantánea de todos los videos, con 200 una petición, así que un video que borres de la carpeta sale de la biblioteca en la siguiente ronda |
+| `sync()`, el resto | [5. Send it](addons.md#step-5-send-it) | Una instantánea de todos los videos, 200 por petición, así que un video que borres de la carpeta sale de la biblioteca en la siguiente ronda |
 
 Las protecciones evitan que un mal momento vacíe tu biblioteca: una carpeta vacía o inexistente no envía nada, un video que `ffprobe` no puede leer se omite y se registra en el log, y el propio rex rechaza una instantánea que eliminaría más de la mitad de los videos.
 

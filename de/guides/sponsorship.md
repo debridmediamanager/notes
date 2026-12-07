@@ -2,7 +2,7 @@
 
 DMM ist kostenlos. Sponsoring bezahlt das Hosting und hält zurg und rex am Laufen. Diese Seite listet jeden Vorteil auf und zeigt, wo du ihn einrichtest.
 
-Werde Sponsor auf [gatekeeper](https://gatekeeper.debridmediamanager.com/). Melde dich dort an, um deinen DMM-API-Key zu sehen. **Open DMM with this key** verknüpft ihn im Browser. Trag denselben Key in den anderen Diensten ein, die danach fragen. Behalte ihn für dich, denn er funktioniert wie ein Passwort.
+Werde Sponsor auf [gatekeeper](https://gatekeeper.debridmediamanager.com/). Melde dich dort an, um deinen DMM-API-Key zu sehen. **Open DMM with this key** verknüpft ihn in diesem Browser. Trag denselben Key in den anderen Diensten ein, die danach fragen. Behalte ihn für dich, denn er funktioniert wie ein Passwort.
 
 Vorteile hängen am Sponsoring. Endet es, stoppt DMM sie bei der nächsten Anfrage. Jellyfin- und Emby-Plugins, die du schon installiert hast, funktionieren weiter, aber neue Downloads und Updates hören auf. Gatekeeper entzieht beim nächsten Check den zurg-Zugang und die Discord-Rolle. **Reset key** macht den alten Key auf einen Schlag überall ungültig.
 
@@ -13,7 +13,7 @@ Vorteile hängen am Sponsoring. Endet es, stoppt DMM sie bei der nächsten Anfra
 | Nightly-Builds mit allen Providern und Usenet sowie das Docker-Image | [zurg-Setup](../zurg/setup/index.md), nachdem du die GitHub-Einladung angenommen hast |
 | Die zurg+rex-Android-App, ein Plex-Server auf deinem Handy | [Android-Anleitung](../zurg/guides/android.md), nachdem du die GitHub-Einladung angenommen hast |
 | Der komplette zurg-Quellcode | Das private Repository auf GitHub |
-| Jedes Release, das nach rex und Plex benannt ist | `dmm_api_key` in der [zurg-Konfiguration](../zurg/reference/config.md) |
+| Jedes Release, für rex und Plex benannt | `dmm_api_key` in der [zurg-Konfiguration](../zurg/reference/config.md) |
 | DMM-Mediendetails ohne vorheriges Lesen der Datei und Sprachprüfungen, bevor ein Release hinzugefügt wird | Nichts außer `dmm_api_key` |
 | Die `__magic__`-Ordner, wenn aktiviert, für dich sortiert | [\_\_Magie\_\_](../zurg/guides/magic.md) |
 | Deine DMM-Wunschliste, die von zurg abgerufen wird | [DMM-Wunschliste](../zurg/guides/dmm-wanted.md) |

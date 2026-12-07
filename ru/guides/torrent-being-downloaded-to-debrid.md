@@ -8,11 +8,11 @@
 2. **Или подождите несколько минут и снова нажмите на тот же результат.** Пока он ещё загружается, вы снова увидите зелёный экран. Когда загрузка закончится, он начнёт играть.
 3. **Следите за загрузкой** на [странице торрентов Real-Debrid](https://real-debrid.com/torrents), в [панели TorBox](https://torbox.app/dashboard) или в [библиотеке DMM](https://debridmediamanager.com/library). DMM показывает процент, сиды и скорость для каждой незавершённой загрузки.
 4. **Застряло на 0% и нет сидов?** Сейчас никто не раздаёт этот релиз, так что он может так и не докачаться. Выберите другой.
-5. **Не хотите видеть такие результаты вообще?** Откройте [страницу настроек Torrentio](https://torrentio.strem.fun/configure), укажите свой дебрид-сервис и ключ, как раньше, отметьте **Don't show download to debrid links** в разделе **Options** и нажмите **INSTALL**. Тогда будут показываться только готовые результаты.
+5. **Не хотите видеть такие результаты вообще?** Откройте [страницу настроек Torrentio](https://torrentio.strem.fun/configure), укажите свой debrid-сервис и ключ, как раньше, отметьте **Don't show download to debrid links** в разделе **Options** и нажмите **INSTALL**. Тогда будут показываться только готовые результаты.
 
 ## Смотрите, что уже в кэше, перед тем как нажать play {#see-whats-cached-before-you-press-play}
 
-Войдите в [DMM](https://debridmediamanager.com/) через ваш дебрид-сервис и найдите нужный тайтл. На его странице зелёная кнопка **Instant RD** означает, что Real-Debrid уже закешировал этот релиз, поэтому он начинает воспроизводиться сразу. Кнопка **DL with RD** означает, что релиза нет в кеше и сначала нужно его загрузить. Нажмите на чип **RD** над результатами, чтобы скрыть всё, что не закешировано. TorBox, AllDebrid, Premiumize и Offcloud получают такие же кнопки (**Instant TB**, **DL with TB** и так далее).
+Войдите в [DMM](https://debridmediamanager.com/) через ваш debrid-сервис и найдите нужный тайтл. На его странице зелёная кнопка **Instant RD** означает, что Real-Debrid уже закешировал этот релиз, поэтому он начинает воспроизводиться сразу. Кнопка **DL with RD** означает, что релиза нет в кеше и сначала нужно его загрузить. Нажмите на чип **RD** над результатами, чтобы скрыть всё, что не закешировано. TorBox, AllDebrid, Premiumize и Offcloud получают такие же кнопки (**Instant TB**, **DL with TB** и так далее).
 
 ## Вопросы {#questions}
 
@@ -22,7 +22,7 @@
 
 ### Почему это бывает у одних результатов и не у других? {#why-does-it-happen-on-some-results-and-not-others}
 
-Дебрид-сервисы хранят то, что скачивают их пользователи. Если кто-то уже получил именно этот релиз, он закеширован и воспроизводится мгновенно. Если его никто не получал или сервис его уже удалил, ваш аккаунт сначала должен скачать его. Именно в этом разница между `[RD+]` и `[RD download]`. TorBox [объясняет, как работает его кеш](https://support.torbox.app/en/articles/9923071-how-does-the-torbox-cache-work).
+Debrid-сервисы хранят то, что скачивают их пользователи. Если кто-то уже получил именно этот релиз, он закеширован и воспроизводится мгновенно. Если его никто не получал или сервис его уже удалил, ваш аккаунт сначала должен скачать его. Именно в этом разница между `[RD+]` и `[RD download]`. TorBox [объясняет, как работает его кеш](https://support.torbox.app/en/articles/9923071-how-does-the-torbox-cache-work).
 
 ### Почему результат `[RD+]` показал это? {#why-did-an-rd-result-show-it}
 
@@ -34,4 +34,4 @@ Real-Debrid не позволяет дополнениям спрашивать,
 
 ### Мой аддон пишет что-то другое {#my-addon-says-something-else}
 
-Точные формулировки взяты из Torrentio и его self-hosted копий. Другие аддоны говорят то же самое по-своему. AIOStreams показывает "The file is being downloaded to your debrid. Try again later", Comet — "The media you tried to play is not cached yet on this debrid service", а StremThru — "Downloading to Store". Причина та же, и решение тоже.
+Точные формулировки взяты из Torrentio и его копий, размещённых на собственных серверах. Другие аддоны говорят то же самое по-своему. AIOStreams показывает "The file is being downloaded to your debrid. Try again later", Comet — "The media you tried to play is not cached yet on this debrid service", а StremThru — "Downloading to Store". Причина та же, и решение тоже.

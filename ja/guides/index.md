@@ -10,10 +10,10 @@
 - [Your Real-Debrid API token](real-debrid-api-token.md): 取得方法、DMM と zurg での設定場所、`bad_token` などのエラーの意味
 - [Usenet入門](usenet-for-beginners.md): プロバイダー、インデクサー、NZB、購入が必要なもの、zurg と DMM の関係
 - [A Real-Debrid library in Plex](real-debrid-plex.md): Plex Media Server での zurg の `movies` と `shows` フォルダー、システムごとの設定、よくある問題
-- [Mount Real-Debrid as a drive](../zurg/guides/mount-real-debrid.md): zurg の公開ビルドなら無料、Linux、Windows、Docker に対応
-- [TorBox with Jellyfin](../zurg/guides/torbox-jellyfin.md): zurg のフォルダーか TB zurg プラグイン
+- [Real-Debridをドライブとしてマウントする](../zurg/guides/mount-real-debrid.md): zurg の公開ビルドなら無料、Linux、Windows、Docker に対応
+- [TorBox と Jellyfin](../zurg/guides/torbox-jellyfin.md): zurg のフォルダーか TB zurg プラグイン
 - [Stream Usenet in Plex](../zurg/guides/usenet-plex.md): Plex が再生する間、zurg が各リリースをプロバイダーから読み込みます
-- [Debrid library in Plex on your TV](../rex/debrid-plex-tv.md): rex を使い、ファイルを保持する Plex サーバーなしで再生します
+- [debridライブラリをテレビのPlexアプリで見る](../rex/debrid-plex-tv.md): rex を使い、ファイルを保持する Plex サーバーなしで再生します
 - [Sonarr・Radarr 用のインデクサー](../dmm/sonarr-radarr-indexer.md): ダウンロードクライアントとして zurg を使い、DMM の Torznab および Newznab フィードを利用します
 - [ヘルプの入手方法](remote-help.md): zurg と rex のサポート窓口、聞く前に伝える内容、スポンサー向けのリモートサポート
 - [スポンサーシップで得られるもの](sponsorship.md): 特典の一覧と設定場所、または DMM の特典をリクエストボードで獲得する方法

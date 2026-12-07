@@ -1,6 +1,6 @@
 # Qué significa "Torrent is being downloaded to debrid" {#what-torrent-is-being-downloaded-to-debrid-means}
 
-El verde **Torrent is being downloaded to debrid...** significa que la versión que elegiste todavía no está en caché en tu servicio de debrid. Torrentio, el addon de Stremio que la muestra, acaba de añadir ese torrent a tu cuenta de Real-Debrid, TorBox u otro servicio de debrid, y el servicio lo está descargando ahora mismo. Cuando termine, el mismo resultado se reproduce como cualquier otro.
+La pantalla verde **Torrent is being downloaded to debrid...** significa que la versión que elegiste todavía no está en caché en tu servicio de debrid. Torrentio, el addon de Stremio que la muestra, acaba de añadir ese torrent a tu cuenta de Real-Debrid, TorBox u otro servicio de debrid, y el servicio lo está descargando ahora mismo. Cuando termine, el mismo resultado se reproduce como cualquier otro.
 
 ## Qué hacer {#what-to-do}
 
@@ -24,7 +24,7 @@ Depende de cuántas personas compartan ese torrent. Un lanzamiento popular suele
 
 Los servicios debrid guardan lo que descargan sus usuarios. Si alguien ya descargó esa versión exacta, está en caché y se reproduce al instante. Si nadie la ha descargado, o si el servicio la ha eliminado después, tu cuenta tiene que descargarla primero. Esa es la diferencia entre `[RD+]` y `[RD download]`. TorBox [explica cómo funciona su caché](https://support.torbox.app/en/articles/9923071-how-does-the-torbox-cache-work).
 
-### ¿Por qué salió un resultado de `[RD+]`? {#why-did-an-rd-result-show-it}
+### ¿Por qué lo mostró un resultado `[RD+]`? {#why-did-an-rd-result-show-it}
 
 Real-Debrid no deja que los addons pregunten qué está en caché. Así que en Real-Debrid, el `+` de Torrentio significa que el release se reprodujo para alguien hace poco, no que Real-Debrid lo haya confirmado en este momento. Si Real-Debrid lo quitó desde entonces, se vuelve a descargar. Elige otro resultado con `+` o espera.
 

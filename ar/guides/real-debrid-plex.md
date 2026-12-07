@@ -74,7 +74,7 @@ zurg يعرض كل ما في حسابك على Real-Debrid كمجلدات على
 
 ### هل يمكنني تخطي Plex Media Server؟ {#can-i-skip-plex-media-server}
 
-نعم، مع rex. [rex مع zurg](../rex/with-zurg.md) يعرض مكتبة zurg الخاصة بك داخل تطبيقات Plex، من دون الحاجة إلى Plex Media Server ومن دون أي mount. ويمكنك أيضاً تشغيل الاثنين معاً: [ملف Docker Compose واحد](../zurg/guides/docker-compose.md) يشغّل zurg وPlex Media Server وrex على جهاز واحد.
+نعم، مع rex. [rex مع zurg](../rex/with-zurg.md) يعرض مكتبة zurg الخاصة بك داخل تطبيقات Plex، من دون الحاجة إلى Plex Media Server ومن دون أي نقطة تركيب. ويمكنك أيضاً تشغيل الاثنين معاً: [ملف Docker Compose واحد](../zurg/guides/docker-compose.md) يشغّل zurg وPlex Media Server وrex على جهاز واحد.
 
 ### هل يعمل مع TorBox أو Usenet أيضًا؟ {#does-it-work-with-torbox-or-usenet-too}
 
