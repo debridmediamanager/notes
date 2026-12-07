@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the whole site into .retype: English at the root, each translation under /<lang>/.
 # Translations come from i18n/translate.py (cached in i18n/cache; new or changed sections are sent to
-# OpenRouter only when OPENROUTER_TRANSLATE_KEY is set, otherwise they stay English for now).
+# the Claude API only when ANTHROPIC_TRANSLATE_KEY is set, otherwise they stay English for now).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 retype=$(command -v retype || echo "npx --yes retypeapp@latest")  # CI installs it globally; npx works on a Mac

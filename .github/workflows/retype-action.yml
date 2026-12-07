@@ -21,16 +21,20 @@ jobs:
       - name: Install Retype
         run: npm install --global --silent retypeapp@latest
 
+      # translate.py calls the Claude API through the official SDK.
+      - name: Install the Claude API SDK
+        run: python3 -m pip install --quiet --break-system-packages anthropic==2.18.0
+
       - name: Translator self-test
         run: python3 i18n/test_translate.py
 
       # Translates the English sections that changed and builds English plus every language into .retype.
-      # Text that cannot be translated stays English for now (exit 3, a warning); if OpenRouter itself fails
+      # Text that cannot be translated stays English for now (exit 3, a warning); if the Claude API itself fails
       # (exit 4) the cached site still ships and the run fails.
       - name: Translate and build
         id: build
         env:
-          OPENROUTER_TRANSLATE_KEY: ${{ secrets.OPENROUTER_TRANSLATE_KEY }}
+          ANTHROPIC_TRANSLATE_KEY: ${{ secrets.ANTHROPIC_TRANSLATE_KEY }}
         run: |
           set +e
           bash i18n/build.sh 2>&1 | tee "$RUNNER_TEMP/build.log"
@@ -93,7 +97,7 @@ jobs:
         if: steps.build.outputs.code == '3' || steps.build.outputs.code == '4'
         run: |
           if [ "${{ steps.build.outputs.code }}" = 4 ]; then
-            echo "::error::OpenRouter failed (key, monthly limit or outage). The site shipped with cached translations only."
+            echo "::error::The Claude API failed (key, credit or outage). The site shipped with cached translations only."
             exit 1
           fi
           echo "::warning::Some sections could not be translated and were published in English. They are tried again on the next push."
