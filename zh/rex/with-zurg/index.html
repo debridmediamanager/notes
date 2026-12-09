@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993973011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170795753">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849993973011" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850170795753" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849993973011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849993973011" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849993973011" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170795753" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -512,8 +512,8 @@ sudo loginctl enable-linger &quot;$USER&quot;</code></pre>
 <p><strong>你应该看到什么。</strong> 安装结束时，会列出一系列 <code translate="no" v-pre>PASS</code> 行，并显示 <code translate="no" v-pre>==&gt; zurg is installed in</code> 加上 zurg 的文件夹路径。接着 zurg 会加载你的资源库：账号较小只需几秒钟，在 Real-Debrid 上有一千个资源的账号大约需要十分钟。在浏览器中打开 zurg 的仪表盘 <code translate="no" v-pre>http://&lt;this machine&gt;:9999</code>。等加载完成后，<strong>Library Size</strong> 会显示你的项目数量。</p>
 <p>已经运行过 zurg 了？用下面的命令更新并重启：<code translate="no" v-pre>cd ~/zurg &amp;&amp; ./zurg update &amp;&amp; ./zurg service restart</code>（在 Windows 上使用 <code translate="no" v-pre>cd $HOME\zurg; .\zurg.exe update; .\zurg.exe service restart</code>）。</p>
 <h2 id="step-2-install-rex">第 2 步：安装 rex</h2>
-<p><strong>作用。</strong> 把 rex 下载到 <code translate="no" v-pre>~/rex</code>（Windows 上是 <code translate="no" v-pre>$HOME\rex</code>），并将它作为服务启动，后面几步需要的东西都会准备好。这一步之后的步骤不需要重启；只有下面可选的部分才需要。</p>
-<p><strong>为什么重要。</strong> rex 是你的 Plex 应用所连接的对象。第一次启动时会创建 <code translate="no" v-pre>rex.db</code>，里面保存你的媒体库、zurg 发来的所有内容，以及你的观看记录。</p>
+<p><strong>做什么。</strong> 把 rex 下载到 <code translate="no" v-pre>~/rex</code>（Windows 上为 <code translate="no" v-pre>$HOME\rex</code>），并将其作为服务启动，后面各步骤所需的内容都会一并准备好。后面的步骤不需要重启；只有下文可选的部分才需要。</p>
+<p><strong>为什么重要。</strong> rex 是你的 Plex 应用与之通信的服务。首次启动会创建 <code translate="no" v-pre>rex.db</code>，其中保存你的媒体库、zurg 发来的所有内容以及观看历史。</p>
 <p>在 Linux 上，你也可以改用 Docker 运行 zurg 和 rex：参见<doc-anchor-trigger to="#run-rex-in-docker">在 Docker 中运行 rex</doc-anchor-trigger>。</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-和-macos">
@@ -527,7 +527,7 @@ curl -fL &quot;https://github.com/debridmediamanager/rex/releases/download/$TAG/
 </doc-tab>
 <doc-tab v-cloak id="windows-1">
 <template #title>Windows</template>
-<p>在 PowerShell 中：</p>
+<p>在 PowerShell 中执行：</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">New-Item -ItemType Directory -Force $HOME\rex | Out-Null; cd $HOME\rex
 $tag = (Invoke-RestMethod 'https://api.github.com/repos/debridmediamanager/rex/releases?per_page=1')[0].tag_name
@@ -536,9 +536,9 @@ tar -xf &quot;rex-$tag-windows-amd64.zip&quot; --strip-components=1; Remove-Item
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>这会为你的机器下载 rex 的最新版本，通常是 nightly 构建。</p>
-<p>找到 rex 的局域网 IP，也就是它在你家庭网络中的地址。在 Linux 上，<code translate="no" v-pre>hostname -I</code> 会打印出好几个地址：选那个位于你家庭网络的，不要选以 <code translate="no" v-pre>172.17.</code>（Docker）或 <code translate="no" v-pre>100.</code>（Tailscale）开头的。在 macOS 上，<code translate="no" v-pre>ipconfig getifaddr en0</code> 会打印它（如果它没有输出，就试 <code translate="no" v-pre>en1</code>）。在 Windows 上，<code translate="no" v-pre>ipconfig</code> 会在你的 Wi-Fi 或以太网适配器下面把它列为 <strong>IPv4 Address</strong>。<strong>本页所有地方都写作 <code translate="no" v-pre>192.168.1.20</code>：请把你自己的地址填在对应位置。</strong> Plex 应用、zurg 以及你自己的命令都通过这个地址连接 rex。</p>
-<p><strong>Plex Media Server 和 rex 在同一台机器上运行吗？</strong> 请把下面 rex 启动命令的末尾改为 <code translate="no" v-pre>--port 32500</code>，并且在所有命令或设置中凡是写 <code translate="no" v-pre>32400</code> 的地方都改用 <code translate="no" v-pre>32500</code>，包括 Windows 防火墙规则。Plex 已经占用了 32400 端口，以及应用用来查找服务器的端口；如果 rex 用其他端口，就不会和 Plex 冲突。这样你的应用里会出现两个同名的服务器：一个是 rex（与你共享的那个），旁边是新账户的名字。当 rex 已经绑定到它的 Plex 账户后（<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">第 3 步</doc-anchor-trigger>），你可以给它改名：用该账户登录 Plex，打开 rex 的 <strong>Settings</strong>，进入 <strong>General</strong>，修改 <strong>Friendly name</strong> 并保存，然后像下面那样重启 rex。重启后，Plex 应用会以新名字显示它。</p>
+<p>这会下载适用于你这台机器的 rex 最新版本，通常是 nightly 版。</p>
+<p>查找 rex 的局域网 IP，也就是它在家庭网络中的地址。在 Linux 上，<code translate="no" v-pre>hostname -I</code> 会输出多个地址：请选择家庭网络上的那个，而不是以 <code translate="no" v-pre>172.17.</code>（Docker）或 <code translate="no" v-pre>100.</code>（Tailscale）开头的地址。在 macOS 上，<code translate="no" v-pre>ipconfig getifaddr en0</code> 会输出该地址（如果没有输出，则用 <code translate="no" v-pre>en1</code>）。在 Windows 上，<code translate="no" v-pre>ipconfig</code> 会在你的 Wi-Fi 或以太网适配器下以 <strong>IPv4 Address</strong> 列出它。<strong>本页在所有地方都写作 <code translate="no" v-pre>192.168.1.20</code>：请把它替换成你自己的地址。</strong> Plex 应用、zurg 以及你自己的命令都通过这个地址访问 rex。</p>
+<p><strong>Plex Media Server 与 rex 运行在同一台机器上？</strong> 请在下面的启动命令末尾加上 <code translate="no" v-pre>--port 32500</code>，并把所有命令或设置中出现 <code translate="no" v-pre>32400</code> 的地方（包括 Windows 防火墙规则）都改成 <code translate="no" v-pre>32500</code>。原因是 Plex 已占用端口 32400 以及应用用来查找服务器的端口，若 rex 使用其他端口，就不会与 Plex 冲突。这样，你的应用中会列出两个以本机名称命名的服务器：rex 是与你共享的那个，旁边是新账户的名称。在 rex 登录 Plex 账户之后（<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">第 3 步</doc-anchor-trigger>），你可以为它改名：以该账户登录 Plex，打开 rex 的 <strong>Settings</strong>、<strong>General</strong>，修改 <strong>Friendly name</strong> 并保存，然后按下文重启 rex。重启后，Plex 应用会显示新名称。</p>
 <p>现在把它设置为服务：</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-1">
@@ -568,11 +568,11 @@ WantedBy=default.target</code></pre>
 systemctl --user enable --now rex
 journalctl --user -u rex -f</code></pre>
 </doc-codeblock></div>
-<p>rex 的<strong>启动命令</strong>就是 <code translate="no" v-pre>ExecStart</code> 那一行，密钥放在 <code translate="no" v-pre>~/rex/rex.env</code> 中，每行一个 <code translate="no" v-pre>NAME=value</code>。修改后，运行 <code translate="no" v-pre>systemctl --user daemon-reload &amp;&amp; systemctl --user restart rex</code> 来重启 rex。<code translate="no" v-pre>journalctl --user -u rex -f</code> 可以查看它的日志。</p>
+<p>rex 的<strong>启动命令</strong>就是 <code translate="no" v-pre>ExecStart</code> 那一行，密钥写在 <code translate="no" v-pre>~/rex/rex.env</code> 中，每行一个 <code translate="no" v-pre>NAME=value</code>。修改后执行 <code translate="no" v-pre>systemctl --user daemon-reload &amp;&amp; systemctl --user restart rex</code> 即可重启 rex。<code translate="no" v-pre>journalctl --user -u rex -f</code> 可查看其日志。</p>
 </doc-tab>
 <doc-tab v-cloak id="macos-1">
 <template #title>macOS</template>
-<p><code translate="no" v-pre>run.sh</code> 会在它所在的文件夹中启动 rex，而 LaunchAgent 会在你登录时启动 <code translate="no" v-pre>run.sh</code>：</p>
+<p><code translate="no" v-pre>run.sh</code> 会在其所在目录中启动 rex，而 LaunchAgent 会在你登录时启动 <code translate="no" v-pre>run.sh</code>：</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cp ~/rex/examples/run.sh.example ~/rex/run.sh
 mkdir -p ~/Library/LaunchAgents
@@ -590,12 +590,12 @@ PLIST
 launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log</code></pre>
 </doc-codeblock></div>
-<p>rex 的<strong>启动命令</strong>是 <code translate="no" v-pre>~/rex/run.sh</code> 的最后一行，密钥放在 <code translate="no" v-pre>~/rex/rex.env</code> 中，每行一个 <code translate="no" v-pre>NAME=value</code>。修改后，运行 <code translate="no" v-pre>launchctl kickstart -k gui/$(id -u)/com.rex</code> 来重启 rex。<code translate="no" v-pre>tail -f ~/rex/rex.log</code> 可以查看它的日志。</p>
-<p>只有在你登录这台 Mac 期间，rex 才会运行。如果这台 Mac 会自行重启，请开启自动登录（<strong>System Settings</strong>，<strong>Users &amp; Groups</strong>）。如果开启了 macOS 防火墙，请在 macOS 询问时允许 rex，或者在防火墙的 <strong>Options</strong> 中添加 <code translate="no" v-pre>~/rex/rex</code>。</p>
+<p>rex 的<strong>启动命令</strong>是 <code translate="no" v-pre>~/rex/run.sh</code> 的最后一行，密钥写在 <code translate="no" v-pre>~/rex/rex.env</code> 中，每行一个 <code translate="no" v-pre>NAME=value</code>。修改后执行 <code translate="no" v-pre>launchctl kickstart -k gui/$(id -u)/com.rex</code> 即可重启 rex。<code translate="no" v-pre>tail -f ~/rex/rex.log</code> 可查看其日志。</p>
+<p>rex 只在你登录该 Mac 期间运行。如果你希望 Mac 在重启后自动运行，请开启自动登录（<strong>系统设置</strong>、<strong>用户与群组</strong>）。如果开启了 macOS 防火墙，请在系统询问时允许 rex，或在防火墙的 <strong>Options</strong> 中添加 <code translate="no" v-pre>~/rex/rex</code>。</p>
 </doc-tab>
 <doc-tab v-cloak id="windows-2">
 <template #title>Windows</template>
-<p>以<strong>管理员身份</strong>打开 PowerShell，然后用 <code translate="no" v-pre>cd $HOME\rex</code> 进入 rex 的文件夹。先创建 <code translate="no" v-pre>run.cmd</code>，它会在自己所在的文件夹中启动 rex，并把日志写入 <code translate="no" v-pre>rex.log</code>。记事本会提示你创建这个文件：</p>
+<p>以<strong>管理员身份</strong>打开 PowerShell，并用 <code translate="no" v-pre>cd $HOME\rex</code> 进入 rex 的文件夹。先创建 <code translate="no" v-pre>run.cmd</code>，它会在 rex 所在目录中启动 rex，并把日志写入 <code translate="no" v-pre>rex.log</code>。记事本会提示你创建该文件：</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">notepad run.cmd</code></pre>
 </doc-codeblock></div>
@@ -604,28 +604,31 @@ tail -F ~/rex/rex.log</code></pre>
 cd /d &quot;%~dp0&quot;
 rex.exe 2&gt;&gt; rex.log</code></pre>
 </doc-codeblock></div>
-<p>保存文件。然后在 Windows 防火墙中允许 rex 的端口和两个发现端口通过，并立即启动 rex，以及以后每次登录时自动启动：</p>
+<p>保存文件。然后在 Windows 防火墙中放行 rex 的端口以及两个发现端口，并让 Windows 在开机时后台运行 rex，无论是否登录：</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName &quot;rex discovery&quot; -Protocol UDP -LocalPort 32410,32414
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute &quot;$HOME\rex\run.cmd&quot;) -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $settings
+$boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
+$watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
+Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute &quot;$HOME\rex\run.cmd&quot;) -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait</code></pre>
 </doc-codeblock></div>
-<p>rex 的<strong>启动命令</strong>就是 <code translate="no" v-pre>run.cmd</code> 中的 <code translate="no" v-pre>rex.exe</code> 那一行，密钥放在它上面，每行一个 <code translate="no" v-pre>set NAME=value</code>。修改后，运行 <code translate="no" v-pre>Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code> 来重启 rex。<code translate="no" v-pre>Get-Content $HOME\rex\rex.log -Wait</code> 可以查看它的日志。</p>
-<p>如果你是在 PowerShell 中手动启动的 rex，那么它的日志只会出现在那个窗口里，不会有 <code translate="no" v-pre>rex.log</code>，而且重启后也没有任务会自动启动它。rex 会把数据库和绑定信息保存在它启动时所在的文件夹中，所以从其他文件夹启动的 rex 会是一个新的、未绑定的服务器。用 Ctrl+C 停止它，然后用相同的参数在 rex 的文件夹中重新启动；更好的做法是设置上面的任务。</p>
-<p>rex 只会在你登录 Windows 期间运行，并且是在它自己的窗口中：请保持该窗口开着。在 PowerShell 中，本页提到 <code translate="no" v-pre>curl</code> 的地方请输入 <code translate="no" v-pre>curl.exe</code>：Windows PowerShell 自带的 <code translate="no" v-pre>curl</code> 是另一个命令。</p>
+<p>rex 的<strong>启动命令</strong>是 <code translate="no" v-pre>run.cmd</code> 中的 <code translate="no" v-pre>rex.exe</code> 那一行，密钥写在其上方，每行一个 <code translate="no" v-pre>set NAME=value</code>。修改后，在以管理员身份运行的 PowerShell 中执行 <code translate="no" v-pre>Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code> 即可重启 rex。<code translate="no" v-pre>Get-Content $HOME\rex\rex.log -Wait</code> 可查看其日志。</p>
+<p>如果你是在 PowerShell 中手动启动 rex 的，那么它的日志只会出现在那个窗口中，不会生成 <code translate="no" v-pre>rex.log</code>，而且重启后也没有任务会再次启动它。rex 把数据库和认领信息保存在它启动时所在的文件夹中，因此从其他文件夹启动的 rex 会是一个新的、未被认领的服务器。请按 Ctrl+C 停止它，然后在 rex 的文件夹中以相同参数重新启动；更好的做法是设置上面的任务。</p>
+<p>rex 无窗口运行，因此不会出现误关窗口的情况：Windows 会在开机一分钟后启动它，无论是否有人登录；如果它停止了，第二个触发器会在 5 分钟内再次启动它。如果你之前设置的是在登录时以窗口方式启动的旧任务，请先删除它：在以管理员身份运行的 PowerShell 中执行 <code translate="no" v-pre>Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex</code>，然后再运行上面的代码块。在 PowerShell 中，本页所有写 <code translate="no" v-pre>curl</code> 的地方请输入 <code translate="no" v-pre>curl.exe</code>：Windows PowerShell 自带的 <code translate="no" v-pre>curl</code> 是另一个命令。</p>
 </doc-tab>
 </doc-tabs>
-<p><strong>你应该看到什么。</strong> 前面几行中会有：</p>
+<p><strong>你应该看到什么。</strong> 在最初的几行中：</p>
 <div id="step-2-install-rex-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">INFO    seeded rex.db: an empty library named yourhost, machine=...
 INFO    no source yet: a source registers itself once pointed at this server (PUT /rex/sources/{name}, docs/feed-api.md)
 INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy</code></pre>
 </doc-codeblock></div>
-<p>rex 会用机器的名字来命名自己，你的 Plex 应用会显示这个名字。<code translate="no" v-pre>no source yet</code> 是正常的，因为还没有告诉 zurg 关于 rex 的事。保持日志窗口打开。</p>
+<p>rex 会以机器名称为自己命名，你的 Plex 应用会显示这个名称。<code translate="no" v-pre>no source yet</code> 是正常的，表示尚未告诉 zurg 有关 rex 的信息。保持日志窗口打开。</p>
 <h2 id="step-3-add-it-to-a-plex-account">第 3 步：添加到 Plex 账号</h2>
 <p><strong>它的作用。</strong> 将 rex 注册到一个 Plex 账号上，就像注册真正的 Plex Media Server 一样，并把它共享给你自己的账号。</p>
 <p><strong>为什么重要。</strong> rex 从 Plex 自身的元数据中获取每个影片的名称、海报、简介和剧集名称，而且只有在它加入账号之后才可能向 Plex 请求这些信息。在注册之前由 zurg 发送的影片，会在注册完成后立即显示名称。它还能让 Fix Match 正常工作，去掉 &quot;unclaimed&quot; 提示，并且是<doc-anchor-trigger to="#use-it-outside-your-home-optional">在家庭网络之外使用 rex</doc-anchor-trigger>所必需的。</p>
@@ -766,21 +769,21 @@ INFO    FEED zurg upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected<
 </figure>
 <h2 id="step-5-watch-something">第 5 步：观看内容</h2>
 <p><strong>作用。</strong> 在 Plex 应用中打开 rex，和打开任何 Plex 服务器的方式一样。</p>
-<p><strong>为什么重要。</strong> 这是整个设置的核心。它也验证了最后一环：你观看时，rex 能从 zurg 读取文件。</p>
-<p>在<strong>同一家庭网络</strong>中的手机、电视或电脑上打开 Plex 应用（不是网页浏览器）。rex 会以该设备的名称出现，下面有 <strong>Movies</strong> 和 <strong>TV Shows</strong>。选一部电影，然后按播放。</p>
+<p><strong>为什么重要。</strong> 这正是整套设置的目的。它也验证了最后一个环节：观看时 rex 能从 zurg 读取文件。</p>
+<p>在<strong>同一家庭网络</strong>中的手机、电视或电脑上打开 Plex 应用（不是网页浏览器）。rex 会以该机器的名称出现，并带有 <strong>Movies</strong> 和 <strong>TV Shows</strong>。选择一部电影并按下播放。</p>
 <figure class="content-center">
-    <img src="../../assets/rex/10-plex-server-libraries.webp" alt="Plex 应用侧边栏中显示 rex 服务器的 Movies 和 TV Shows，旁边是一排电影海报" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">Plex 应用侧边栏中显示 rex 服务器的 Movies 和 TV Shows，旁边是一排电影海报</figcaption>
+    <img src="../../assets/rex/10-plex-server-libraries.webp" alt="Plex 应用侧边栏显示 rex 服务器的 Movies 和 TV Shows，旁边是电影海报网格" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">Plex 应用侧边栏显示 rex 服务器的 Movies 和 TV Shows，旁边是电影海报网格</figcaption>
 </figure>
-<p>在家里不需要额外设置：Plex 应用通过 Plex 自带的本地发现功能找到 rex，并通过你的网络连接。这要求设备与 rex 在同一网络（不能是访客 Wi-Fi 或单独的 VLAN）。发现功能使用 UDP 端口 32410 和 32414，因此运行 rex 的机器上的防火墙必须放行这两个端口（在 Windows 上，第 2 步的防火墙规则会处理这件事）。rex 使用端口 32400 时会响应发现请求。如果因为 Plex 和 rex 运行在同一台机器上，你把 rex 改到了 32500，那么发现工作就交给那个 Plex 处理，应用会通过 rex 所<doc-anchor-trigger to="#share-it-with-your-own-account">共享到的</doc-anchor-trigger>Plex 账户找到 rex。在家里，网页浏览器中的 app.plex.tv 也可以用，走的是 <doc-anchor-trigger to="#rex-direct">rex-direct</doc-anchor-trigger> 在 rex 被认领后分配给它的 HTTPS 地址（需要 rex nightly 2026.11.02 或更新版本）。第一次使用时，Chrome 会询问是否允许 app.plex.tv 访问本地网络设备：请选择允许。<code translate="no" v-pre>http://192.168.1.20:32400/web</code> 不是 Plex Web：rex 没有自己的网页应用，那个页面只会告诉你 rex 是否已被认领，以及该去哪里观看。</p>
-<p><strong>你应该看到什么。</strong> 海报、标题和年份和任何 Plex 服务器一样，电影可以正常播放。</p>
+<p>在家中无需其他设置：Plex 应用通过 Plex 自带的本地发现功能找到 rex，并通过你的网络连接。这要求设备与 rex 位于同一网络（不能是访客 Wi-Fi 或单独的 VLAN）。发现功能使用 UDP 端口 32410 和 32414，因此 rex 所在机器的防火墙必须允许这些端口（在 Windows 上，第 2 步的防火墙规则会处理此问题）。rex 使用端口 32400 时会响应发现请求。如果因为同一台机器上运行了 Plex，你把 rex 改到了 32500，发现功能就交给那个 Plex 处理，Plex 应用会通过 rex 所<doc-anchor-trigger to="#share-it-with-your-own-account">共享到的</doc-anchor-trigger> Plex 账户找到它。在家中，网页浏览器中的 app.plex.tv 同样可用，使用 <doc-anchor-trigger to="#rex-direct">rex-direct</doc-anchor-trigger> 在 rex 被认领后为其分配的 HTTPS 地址（需要 rex nightly 2026.11.02 或更新版本）。首次使用时，Chrome 会询问是否允许 app.plex.tv 访问本地网络设备：请允许。<code translate="no" v-pre>http://192.168.1.20:32400/web</code> 并不是 Plex Web：rex 没有自己的网页应用，该页面只会显示 rex 是否已被认领以及在哪里观看。</p>
+<p><strong>你应该看到什么。</strong> 与任何 Plex 服务器一样的海报、标题和年份，电影可以正常播放。</p>
 <p>你可能会遇到两种情况：</p>
 <ul>
-<li><strong>&quot;yourhost server is unclaimed and not secure&quot;。</strong> Plex 应用对任何不在 Plex 账户下的服务器都会显示这条提示，而在加入账户之前，rex 无法播放任何内容。请完成<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">第 3 步</doc-anchor-trigger>。不要在以你自己身份登录时按 <strong>Claim it now</strong>：这会把 rex 注册到你自己的账户下。</li>
-<li><strong>&quot;This server is not powerful enough to convert video&quot;。</strong> 如果每个设备上的每个标题都失败，请在按下播放后立即查看 rex 的日志：如果里面有 <code translate="no" v-pre>upstream failed</code> 或 <code translate="no" v-pre>502</code>，说明 rex 连不上 zurg，FFmpeg 也解决不了这个问题。<doc-anchor-trigger to="#when-something-is-wrong">出现问题时</doc-anchor-trigger>表格中的 <code translate="no" v-pre>upstream failed</code> 一行说明了该怎么做。如果只有部分文件失败，通常只在网页浏览器中出现，那说明设备无法直接播放这些文件，常见原因是 AC3 或 DTS 音频。电视和手机上的 Plex 应用大多数文件都能直接播放。要在所有设备上播放所有文件，请设置<doc-anchor-trigger to="#converting-video-optional">转换视频</doc-anchor-trigger>。</li>
+<li><strong>&quot;yourhost server is unclaimed and not secure&quot;。</strong> 对于未绑定 Plex 账户的服务器，Plex 应用都会显示这条提示，在绑定之前 rex 无法播放任何内容。请完成<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">第 3 步</doc-anchor-trigger>。不要在以你自己身份登录时点击 <strong>Claim it now</strong>：那会把 rex 注册到你自己的账户上。</li>
+<li><strong>&quot;This server is not powerful enough to convert video&quot;。</strong> 如果所有设备上的所有影片都失败，请在按下播放后立即查看 rex 的日志：如果里面出现 <code translate="no" v-pre>upstream failed</code> 或 <code translate="no" v-pre>502</code>，说明 rex 无法连接到 zurg，FFmpeg 也无法解决这个问题。<doc-anchor-trigger to="#when-something-is-wrong">出现问题时</doc-anchor-trigger>表格中的 <code translate="no" v-pre>upstream failed</code> 一行说明了该怎么做。如果只有部分文件失败，通常只在网页浏览器中出现，说明设备无法直接播放这些文件，常见原因是 AC3 或 DTS 音轨。电视和手机上的 Plex 应用大多数文件可以直接播放。要在所有设备上播放所有内容，请设置<doc-anchor-trigger to="#converting-video-optional">转码视频</doc-anchor-trigger>。</li>
 </ul>
-<p>zurg 中除 <code translate="no" v-pre>movies</code> 和 <code translate="no" v-pre>shows</code> 以外的文件夹（例如 <code translate="no" v-pre>anime</code>）不需要任何额外设置：每个文件会根据 zurg 对它的判断，进入 <strong>Movies</strong> 或 <strong>TV Shows</strong>。zurg 无法判断类型的文件，如果是剧集，会先留在 <strong>Movies</strong> 中。</p>
-<p>如果你想为这些文件夹单独建立媒体库，请在 zurg 的 <code translate="no" v-pre>config.yml</code> 中、过滤器旁边，给相应文件夹添加 <code translate="no" v-pre>rex_movies</code>（用于电影文件夹）、<code translate="no" v-pre>rex_shows</code>（用于剧集文件夹），只有文件夹同时包含两者时才同时添加两者。然后按<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">第 4 步</doc-anchor-trigger>重启 zurg。每一项都会建立一个媒体库，即使是空的也会建立，因此一个包含电影的文件夹如果加了 <code translate="no" v-pre>rex_shows</code>，就会得到一个空的 TV 媒体库。DMM 会把一个文件夹中的部分文件归为电影，部分归为剧集；没有自身标题的那类文件会进入 <strong>Movies</strong> 或 <strong>TV Shows</strong>：</p>
+<p>zurg 中除 <code translate="no" v-pre>movies</code> 和 <code translate="no" v-pre>shows</code> 之外的文件夹（例如 <code translate="no" v-pre>anime</code>）无需额外设置：每个文件会根据 zurg 对它的判断，进入 <strong>Movies</strong> 或 <strong>TV Shows</strong>。zurg 无法判断类型的文件，如果是剧集，会先放在 <strong>Movies</strong> 中。</p>
+<p>如果想为这些文件夹单独建立媒体库，请在 zurg 的 <code translate="no" v-pre>config.yml</code> 中、过滤器旁边，为电影文件夹添加 <code translate="no" v-pre>rex_movies</code>，为剧集文件夹添加 <code translate="no" v-pre>rex_shows</code>，只有当文件夹同时包含两者时才同时添加，然后按<doc-anchor-trigger to="#step-4-connect-zurg-to-rex">第 4 步</doc-anchor-trigger>重启 zurg。每一项都会创建一个媒体库，即使是空的也会创建：例如，只有电影的文件夹加上 <code translate="no" v-pre>rex_shows</code> 会得到一个空的 TV 媒体库。DMM 会把文件夹中的一部分文件当作电影放置，另一部分当作剧集，没有自身标题的那类文件会进入 <strong>Movies</strong> 或 <strong>TV Shows</strong>：</p>
 <div id="step-5-watch-something-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">directories:
   anime:
@@ -789,10 +792,10 @@ INFO    FEED zurg upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected<
   films:
     rex_movies: Films</code></pre>
 </doc-codeblock></div>
-<p>zurg 加载完成后，rex 会建立 <strong>Anime</strong>、<strong>Anime Movies</strong> 和 <strong>Films</strong>，并把它们已经从 <code translate="no" v-pre>anime</code> 中显示的内容原样移入其中：观看记录、Fix Match 以及所做的编辑都会保留。打开的 Plex Web 会在侧边栏的 <strong>More</strong> 下立即列出它们，你可以把它们固定在那里。按<doc-anchor-trigger to="#share-it-with-your-own-account">共享到自己账户</doc-anchor-trigger>中的方法把它们分享给你自己的账户。你可以在 Plex 应用中随意重命名它们。如果你删除其中一个，它会保持删除状态，其文件则回到 <strong>Movies</strong> 或 <strong>TV Shows</strong>，直到你用 <strong>Add Library</strong> 重新添加它为止，<strong>Add Library</strong> 的文件夹列表会显示 zurg 的文件夹。之后如果从 zurg 配置中移除 <code translate="no" v-pre>rex_shows</code> 或 <code translate="no" v-pre>rex_movies</code>，rex 为它建立的媒体库会保留，无论是否为空：请以新账户身份登录 Plex 应用后将其删除。如果媒体库没有出现，zurg 的日志或 rex 的日志会说明原因。</p>
+<p>zurg 加载完成后，rex 会创建 <strong>Anime</strong>、<strong>Anime Movies</strong> 和 <strong>Films</strong>，并把 <code translate="no" v-pre>anime</code> 中已有的内容原样移入其中，包括观看记录、Fix Match 和编辑内容。打开的 Plex Web 会在侧边栏的 <strong>More</strong> 下立即列出它们，你可以将其固定。按照<doc-anchor-trigger to="#share-it-with-your-own-account">共享到你自己的账户</doc-anchor-trigger>中的方法与你的账户共享。你可以在 Plex 应用中随意重命名它们。如果删除某个媒体库，它会保持删除状态，其文件会回到 <strong>Movies</strong> 或 <strong>TV Shows</strong>，直到你用 <strong>Add Library</strong> 重新添加它，其文件夹列表会显示 zurg 的文件夹。之后从 zurg 配置中移除 <code translate="no" v-pre>rex_shows</code> 或 <code translate="no" v-pre>rex_movies</code>，rex 为其创建的媒体库会保留，无论是否为空：请以新账户身份登录，在 Plex 应用中删除它。如果媒体库没有出现，zurg 的日志或 rex 的日志会说明原因。</p>
 <figure class="content-center">
-    <img src="../../assets/rex/14-plex-add-library-folders.webp" alt="Add Library 的文件夹选择器列出了来源中的文件夹 anime、kids 和 movies" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">Add Library 的文件夹选择器列出了来源中的文件夹 anime、kids 和 movies</figcaption>
+    <img src="../../assets/rex/14-plex-add-library-folders.webp" alt="Add Library 的文件夹选择器，列出 anime、kids 和 movies 等来源文件夹" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">Add Library 的文件夹选择器，列出 anime、kids 和 movies 等来源文件夹</figcaption>
 </figure>
 <div class="flex mb-6">
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
@@ -806,17 +809,17 @@ INFO    FEED zurg upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected<
             </svg>
         </div>
         <div class="pr-5 ml-3 w-full">
-            <h5>在 Plex 应用中删除，会从你的 debrid 账户中删除内容</h5>
-<p>以新账户身份登录时，电影或剧集上的 <strong>Delete</strong> 也会在 zurg 处删除其文件；当某个种子的文件全部删除后，zurg 会把该种子从你的 debrid 账户中移除。与 rex 共享的账户（包括你自己的账户）无法删除。要关闭删除功能：在 app.plex.tv 中以新账户身份打开 <strong>Settings</strong>，进入 rex 服务器的 <strong>Library</strong>，点击 <strong>Show Advanced</strong>，取消勾选 <strong>Allow media deletion</strong> 并保存。之后 rex 会拒绝所有删除操作。</p>
+            <h5>在 Plex 应用中删除会同时删除你的 debrid 账户中的文件</h5>
+<p>以新账户身份登录时，电影或剧集上的 <strong>Delete</strong> 也会在 zurg 中删除其文件，并且当某个种子的所有文件都被删除后，zurg 会将该种子从你的 debrid 账户中移除。rex 所共享的账户（包括你自己的账户）都无法删除。要关闭删除功能：在 app.plex.tv 中以新账户身份登录，打开 <strong>Settings</strong>，进入 rex 服务器的 <strong>Library</strong>，点击 <strong>Show Advanced</strong>，取消勾选 <strong>Allow media deletion</strong> 并保存。之后 rex 会拒绝所有删除操作。</p>
         </div>
     </div>
 </div>
 <figure class="content-center">
-    <img src="../../assets/rex/32-plex-allow-media-deletion.webp" alt="rex 服务器的 Library 设置，已展开 Show Advanced，Allow media deletion 处有高亮框" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
-    <figcaption class="caption">rex 服务器的 Library 设置，已展开 Show Advanced，Allow media deletion 处有高亮框</figcaption>
+    <img src="../../assets/rex/32-plex-allow-media-deletion.webp" alt="rex 服务器的 Library 设置，已展开 Show Advanced，Allow media deletion 处被框出" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">rex 服务器的 Library 设置，已展开 Show Advanced，Allow media deletion 处被框出</figcaption>
 </figure>
-<p>如果某个标题在你的 debrid 账户中以其他方式消失（在那边被移除，或被 zurg 移除），它会像在 Plex 中一样进入 rex 中该媒体库的回收站：它会保留下来，显示为不可用，并保留观看记录；如果 zurg 之后重新获得它，它会恢复原样。在媒体库上点击 <strong>Empty Trash</strong> 可以永久删除它；<strong>Empty trash automatically after every scan</strong>（位于 Settings、Library 中）会自动完成这件事，但它默认是关闭的。</p>
-<p><strong>备份</strong> rex 文件夹中的 <code translate="no" v-pre>rex.db</code>（它包含你的媒体库、观看记录和 zurg 的登录信息，所以请妥善保管），以及在生成后的 <code translate="no" v-pre>claim_state.json</code> 和 <code translate="no" v-pre>rex-direct.json</code>（分别是认领信息和 rex-direct 的证书私钥）：</p>
+<p>如果某个标题以其他方式从你的 debrid 账户中消失（在那边被移除，或由 zurg 移除），它会像在 Plex 中一样进入 rex 中该媒体库的回收站：它会保留下来，标记为不可用，并保留观看记录；如果 zurg 再次提供它，它会恢复原状。媒体库上的 <strong>Empty Trash</strong> 会将其永久删除，而 <strong>Empty trash automatically after every scan</strong>（Settings、Library 中）会自动执行此操作；该选项默认关闭。</p>
+<p><strong>备份</strong>rex 文件夹中的 <code translate="no" v-pre>rex.db</code>（它包含你的媒体库、观看记录和 zurg 的登录信息，请妥善保管），以及在生成后备份 <code translate="no" v-pre>claim_state.json</code> 和 <code translate="no" v-pre>rex-direct.json</code>（认领状态和 rex-direct 的证书私钥）：</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-和-macos-2">
 <template #title>Linux 和 macOS</template>
@@ -829,18 +832,18 @@ cp ~/rex/*.json ~/rex-backup/</code></pre>
 </doc-tab>
 <doc-tab v-cloak id="windows-4">
 <template #title>Windows</template>
-<p>Windows 上没有 <code translate="no" v-pre>sqlite3</code>，所以请先暂时停止 rex，然后复制 <code translate="no" v-pre>rex.db</code> 以及同目录下以相同名称开头的两个文件：</p>
+<p>Windows 没有 <code translate="no" v-pre>sqlite3</code>，因此请以管理员身份打开 PowerShell，先暂时停止 rex，并禁用其计划任务以免它在复制过程中重新启动 rex，然后复制 <code translate="no" v-pre>rex.db</code> 以及旁边以相同名称开头的两个文件：</p>
 <div class="codeblock-wrapper"><doc-codeblock>
-<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Stop-Process -Name rex; Start-Sleep 1
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 New-Item -ItemType Directory -Force $HOME\rex-backup | Out-Null
 Copy-Item $HOME\rex\rex.db*, $HOME\rex\*.json $HOME\rex-backup
-Start-ScheduledTask rex</code></pre>
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>在 Docker 中，这些文件位于 <code translate="no" v-pre>~/rex/config</code>，且只有 root 用户可以读取。请在容器内部备份：运行 <code translate="no" v-pre>docker exec rex sqlite3 /config/rex.db &quot;.backup /config/rex.db.bak&quot;</code>，然后运行 <code translate="no" v-pre>mkdir -p ~/rex-backup &amp;&amp; sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/</code>。</p>
-<p><doc-anchor-trigger to="#restore-a-backup">恢复备份</doc-anchor-trigger>可以把它们放回原位。</p>
-<p>你已经完成了。下面的章节都是可选的。</p>
+<p>在 Docker 中，这些文件位于 <code translate="no" v-pre>~/rex/config</code>，且仅 root 可读。请在容器内备份：<code translate="no" v-pre>docker exec rex sqlite3 /config/rex.db &quot;.backup /config/rex.db.bak&quot;</code>，然后执行 <code translate="no" v-pre>mkdir -p ~/rex-backup &amp;&amp; sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/</code>。</p>
+<p><doc-anchor-trigger to="#restore-a-backup">恢复备份</doc-anchor-trigger>会将它们放回原处。</p>
+<p>至此设置完成。以下各节为可选内容。</p>
 <h2 id="use-it-outside-your-home-optional">在家庭网络之外使用（可选）</h2>
 <p><strong>作用。</strong> 为 rex 提供一个 HTTPS 地址，让离家在外的 Plex 应用也能访问它，并把这个地址告知 plex.tv。</p>
 <p><strong>为什么重要。</strong> 离家在外时，app.plex.tv 只会连接 HTTPS 地址，而其他 Plex 应用也更倾向于使用它。真正的 Plex 服务器在无法直连时可以回退到 Plex 的中继；rex 没有这个功能，所以需要你自己选择访问方式。rex 必须先<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">绑定</doc-anchor-trigger>到 Plex 账户，面向互联网的代理还必须屏蔽 <code translate="no" v-pre>/rex/</code>（<doc-anchor-trigger to="#keep-the-port-private">保持端口私有</doc-anchor-trigger>）。</p>
@@ -1104,12 +1107,12 @@ docker compose restart zurg</code></pre>
 <p>rex 的 feed API（zurg 推送内容所用的接口）不需要密码。它只响应来自本机、家庭网络和 Tailscale 的请求，所以转发 rex 的端口（用于 <doc-anchor-trigger to="#rex-direct">rex-direct</doc-anchor-trigger>），或者通过 IPv6 放行，都不会把它暴露出去。如果路由器会把外部访问者的请求伪装成自己的地址，他们就会被当成本地访问，这样 feed 就会向互联网开放。rex 所在机器上的代理在 rex 看来是本地来源，因此凡是面向互联网的代理，都要像 <doc-anchor-trigger to="#caddy">Caddy</doc-anchor-trigger> 示例那样屏蔽 <code translate="no" v-pre>/rex/*</code>。</p>
 <h2 id="updating">更新</h2>
 <ul>
-<li><strong>zurg：</strong> 同<doc-anchor-trigger to="#step-1-install-zurg">第 1 步</doc-anchor-trigger>。</li>
-<li><strong>rex：</strong> rex 不会自动更新。再运行一次<doc-anchor-trigger to="#step-2-install-rex">第 2 步</doc-anchor-trigger>中的下载代码块（它会替换程序和 <code translate="no" v-pre>data/</code>，但保留 <code translate="no" v-pre>rex.db</code>、你的密钥、<code translate="no" v-pre>claim_state.json</code> 和 <code translate="no" v-pre>rex-direct.json</code>），然后按第 2 步所示重启 rex。在 Windows 上，下载代码块之前先运行 <code translate="no" v-pre>Stop-Process -Name rex</code>，因为 Windows 不允许替换正在运行的 <code translate="no" v-pre>rex.exe</code>；下载完成后再运行 <code translate="no" v-pre>Start-ScheduledTask rex</code>。如果 rex 随后以 <code translate="no" v-pre>unrecognized arguments</code> 退出，请从 rex 的启动命令中删除它提示的那些参数：rex 已经不再支持它们了。</li>
+<li><strong>zurg:</strong> 同 <doc-anchor-trigger to="#step-1-install-zurg">第 1 步</doc-anchor-trigger> 一样。</li>
+<li><strong>rex:</strong> rex 从不自动更新。再次运行 <doc-anchor-trigger to="#step-2-install-rex">第 2 步</doc-anchor-trigger> 中的下载代码块（它会替换程序和 <code translate="no" v-pre>data/</code>，同时保留 <code translate="no" v-pre>rex.db</code>、你的密钥、<code translate="no" v-pre>claim_state.json</code> 和 <code translate="no" v-pre>rex-direct.json</code>），然后按第 2 步所示重启 rex。在 Windows 上，以管理员身份打开 PowerShell，在下载代码块之前运行 <code translate="no" v-pre>Disable-ScheduledTask rex; Stop-Process -Name rex</code>，因为 Windows 不允许替换正在运行的 <code translate="no" v-pre>rex.exe</code>，而计划任务会再次启动 rex。下载完成后运行 <code translate="no" v-pre>Enable-ScheduledTask rex; Start-ScheduledTask rex</code>。如果 rex 随后以 <code translate="no" v-pre>unrecognized arguments</code> 退出，请从 rex 的启动命令中删除它提示的参数：rex 已不再支持这些参数。</li>
 </ul>
 <h2 id="later-restore-move-remove">之后：恢复、迁移、移除</h2>
 <h3 id="restore-a-backup">恢复备份</h3>
-<p>停止 rex，删除旁边的 <code translate="no" v-pre>rex.db</code>、<code translate="no" v-pre>rex.db-wal</code> 和 <code translate="no" v-pre>rex.db-shm</code>，把备份文件放进 rex 的文件夹，然后启动 rex。如果保留旧的 <code translate="no" v-pre>rex.db-wal</code>，恢复就会被撤销。</p>
+<p>停止 rex，删除它旁边的 <code translate="no" v-pre>rex.db</code>、<code translate="no" v-pre>rex.db-wal</code> 和 <code translate="no" v-pre>rex.db-shm</code>，然后把备份文件放进 rex 的文件夹，再启动 rex。如果保留旧的 <code translate="no" v-pre>rex.db-wal</code>，恢复就会被撤销。</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-3">
 <template #title>Linux</template>
@@ -1132,10 +1135,10 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist</code></pre>
 <doc-tab v-cloak id="windows-6">
 <template #title>Windows</template>
 <div class="codeblock-wrapper"><doc-codeblock>
-<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Stop-Process -Name rex; Start-Sleep 1
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 Remove-Item $HOME\rex\rex.db*
 Copy-Item $HOME\rex-backup\* $HOME\rex
-Start-ScheduledTask rex</code></pre>
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 </doc-codeblock></div>
 </doc-tab>
 <doc-tab v-cloak id="docker">

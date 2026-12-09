@@ -34,7 +34,7 @@ Rien d'autre. L'installateur intégré télécharge rclone, et ffprobe aussi sau
 
 ## Recommandé : laisser zurg terminer la configuration {#recommended-let-zurg-finish-the-setup}
 
-Crée un dossier, place-y `zurg.exe` et lance l'installateur depuis PowerShell :
+Créez un dossier, placez-y `zurg.exe` et lancez l'installateur depuis PowerShell :
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\zurg" | Out-Null
@@ -44,25 +44,27 @@ Set-Location "$HOME\zurg"
 .\zurg.exe doctor
 ```
 
-`setup` te demande quels fournisseurs configurer. Choisis-en un ou plusieurs parmi Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link et Offcloud, dans l'ordre de priorité. Il ne demande que les identifiants des fournisseurs sélectionnés. Ensuite, il :
+`setup` vous demande quels fournisseurs configurer. Choisissez-en un ou plusieurs parmi Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link et Offcloud, dans l'ordre de priorité. Il ne demande que les identifiants des fournisseurs sélectionnés. Il effectue ensuite les opérations suivantes :
 
 1. Crée et valide `config.yml`.
-2. Restreint ses ACL à ton utilisateur, à SYSTEM et aux Administrateurs.
-3. Télécharge `bin\rclone.exe`, ainsi que `bin\ffprobe.exe`, sauf si un ffprobe est déjà présent dans ton PATH (dans ce cas, `config.yml` contient `ffprobe_binary: ffprobe`).
+2. Restreint son ACL à votre utilisateur, à SYSTEM et aux Administrateurs.
+3. Télécharge `bin\rclone.exe`, ainsi que `bin\ffprobe.exe` sauf si un ffprobe est déjà présent dans votre PATH (dans ce cas, `config.yml` indique `ffprobe_binary: ffprobe`).
 4. Active le montage rclone sur `Z:`.
-5. Enregistre `\Zurg\zurg` comme tâche de connexion interactive et la démarre lorsqu'un utilisateur est connecté au bureau.
+5. Enregistre `\Zurg\zurg` comme tâche de connexion interactive et la démarre dès qu'un utilisateur du bureau est connecté.
 
-Si nécessaire, choisis un autre lecteur libre :
+Choisissez une autre lettre de lecteur libre si nécessaire :
 
 ```powershell
 .\zurg.exe setup --mount-path "Y:"
 ```
 
-Tu peux relancer `setup` sans risque. Il met à jour la tâche générée, mais ne remplace pas un `config.yml` existant.
+Vous pouvez relancer `setup` sans risque. Il met à jour la tâche générée, mais il ne remplace pas un `config.yml` existant.
 
-La tâche interactive est un choix délibéré. Les montages de lecteur WinFsp appartiennent à la session de connexion Windows qui les crée. Un service Windows classique s'exécute dans la session 0, et son lecteur reste invisible pour Plex et l'Explorateur sur le bureau. Ce comportement de l'installateur a été vérifié sur Windows 11 le 4 septembre 2026.
+La tâche interactive est volontaire. Les montages de lecteur WinFsp appartiennent à la session de connexion Windows qui les crée. Un service Windows classique s'exécute dans la session 0, et son lecteur serait invisible pour Plex et l'Explorateur du bureau. Ce comportement de l'installateur a été vérifié sous Windows 11 le 4 septembre 2026.
 
-Le guide ci-dessous présente les fichiers et la configuration derrière l'installateur, puis construit les configurations des clients de téléchargement Real-Debrid et Usenet. Le premier lancement manuel et la recette de tâche planifiée sont utiles si tu veux assembler ces éléments toi-même.
+À partir de la version nightly 2026.12.10, la tâche relance également zurg dans les 5 minutes qui suivent son arrêt, par exemple lorsque sa fenêtre est fermée. `.\zurg.exe service stop` désactive ce comportement jusqu'à `.\zurg.exe service start` ; relancez `.\zurg.exe setup` pour l'ajouter à une tâche créée avec une version plus ancienne.
+
+Le guide ci-dessous présente les fichiers et la configuration qui se cachent derrière l'installateur, puis met en place les configurations de clients de téléchargement pour Real-Debrid et Usenet. La première exécution manuelle et la recette de tâche planifiée sont utiles si vous voulez assembler ces éléments vous-même.
 
 ## 1. Premier lancement manuel : zurg crée son propre dossier {#1-manual-first-run-zurg-builds-its-own-home}
 

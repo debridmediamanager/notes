@@ -14,7 +14,7 @@ Es folgt [Eigene rex-Addons bauen](addons.md) und dessen Abschnitt [Live-TV](add
 | FFmpeg dort, wo rex läuft | rex wandelt einen Kanal um, während ihn jemand anschaut. Siehe [Video umwandeln](any-source.md#converting-video-optional) |
 | Python 3.8 oder neuer und `ffprobe` dort, wo das Addon läuft | Das Addon nutzt nur die Standardbibliothek. `ffprobe` prüft jeden Kanal einmal am Tag |
 | Eine M3U-Playlist | Eine URL oder eine Datei mit `#EXTINF`-Zeilen. `tvg-id` verknüpft einen Kanal mit seinem Programm, `tvg-chno` gibt seine Nummer an, `tvg-logo` sein Logo, `group-title` seine Gruppe |
-| Ein XMLTV-Programm (optional) | Eine URL oder eine Datei, gzipped oder nicht. Ohne eines werden die Kanäle ohne Programm in der Übersicht angezeigt |
+| Ein XMLTV-Programm (optional) | Eine URL oder eine Datei, gzip-komprimiert oder nicht. Ohne eines werden die Kanäle ohne Programm in der Übersicht angezeigt |
 
 Diese Seite schreibt die Adresse von rex als `192.168.1.20:32400` und startet das Addon auf dem Rechner von rex.
 
@@ -262,7 +262,7 @@ SECTION create Live Channels (movie) for iptv's tv
 FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 ```
 
-Öffne in Plex Web oder Plex für Android **Live TV**: Ein Tab mit dem Namen deines rex listet die Kanäle mit ihren Nummern auf, dazu die Programmübersicht von vor drei Stunden bis eine Woche voraus. Wähle aus, was gerade läuft, und drück auf **Watch Now**: Es startet nach ein paar Sekunden, so lange braucht rex, um es umzuwandeln. What's On zeigt, was jetzt und später läuft. Eine Folge, die in der Programmübersicht in der Kategorie `News` oder `Sports` steht, landet in diesen Bereichen.
+Öffne in Plex Web oder Plex für Android **Live TV**: Ein Tab mit dem Namen deines rex listet die Kanäle mit ihren Nummern auf, dazu die Programmübersicht von vor drei Stunden bis eine Woche voraus. Wähle aus, was gerade läuft, und drück auf **Watch Now**: Es startet nach ein paar Sekunden, so lange braucht rex, um mit dem Umwandeln zu beginnen. What's On zeigt, was jetzt und später läuft. Eine Folge, die in der Programmübersicht in der Kategorie `News` oder `Sports` steht, landet in diesen Bereichen.
 
 Das Addon prüft die Playlist und schickt die Programmübersicht alle 30 Minuten neu. Damit es dauerhaft läuft, richte es so ein wie das Addon für Heimvideos: [Step 4](addon-home-videos.md#step-4-keep-it-running), nur mit `iptv.py` statt `homevideos.py`.
 
@@ -281,7 +281,7 @@ Das Addon prüft die Playlist und schickt die Programmübersicht alle 30 Minuten
 ## Ändern {#change-it}
 
 - **Streams, die nicht HLS sind.** Viele Anbieter bieten jeden Kanal auch als MPEG-TS (`.ts`) an. rex nimmt einen Live-Kanal nur als HLS-Stream (`.m3u8`) an, deshalb überspringt dieses Addon die anderen: Frag deinen Anbieter nach HLS-Links (oft `output=m3u8` in der Playlist-URL).
-- **Deine eigenen Nummern.** Bearbeite die Nummern in `~/.rex-iptv.json`, während das Addon gestoppt ist. Die nächste Runde übernimmt sie.
+- **Deine eigenen Nummern.** Bearbeite die Nummern in `~/.rex-iptv.json`, während das Addon gestoppt ist. Die nächste Runde sendet sie.
 - **Logos.** `tvg-logo` wird zum Bild des Kanals in seiner Bibliothek. Das Programmraster zeigt Nummern und Namen.
 - **Ein Programm von woanders.** Alles, was den Sendeplan kennt, kann `guide` füllen: eine JSON-API eines Anbieters, ein Sportspielplan oder eine feste Schleife. rex-live-sports baut Programme aus dem Scoreboard von ESPN, siehe [Live TV mit rex](live-tv.md).
 

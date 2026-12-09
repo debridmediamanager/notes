@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993973011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170795753">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849993973011" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850170795753" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849993973011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849993973011" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849993973011" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170795753" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -416,7 +416,7 @@
 <p>所有示例都已发送到 rex nightly 2026.11.02。完整参考文档见 <a href="https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md">docs/feed-api.md</a>。</p>
 <h2 id="films-and-shows-plex-knows">Plex 认识的电影和剧集</h2>
 <p><strong>作用。</strong> 让 Plex 显示影片或剧集的名称、海报、演员、简介和评分，而不是你的 <code translate="no" v-pre>display</code>。</p>
-<p>发送 <code translate="no" v-pre>kind</code> 和影片的 id：影片的 IMDb（<code translate="no" v-pre>tt...</code>）或 TMDB id；如果是剧集，则发送<strong>剧集所属剧集</strong>的 id，并用 TMDB 的编号方式提供 <code translate="no" v-pre>season</code> 和 <code translate="no" v-pre>episode</code>：</p>
+<p>发送 <code translate="no" v-pre>kind</code> 和影片的 id：影片的 IMDb（<code translate="no" v-pre>tt...</code>）或 TMDB id；如果是剧集，则发送该集所属<strong>节目</strong>的 id，并用 TMDB 的编号方式提供 <code translate="no" v-pre>season</code> 和 <code translate="no" v-pre>episode</code>：</p>
 <div id="films-and-shows-plex-knows-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-json"><code v-pre class="language-json">{&quot;id&quot;: &quot;films/Big Buck/film.mkv&quot;, &quot;path&quot;: &quot;films/Big Buck/film.mkv&quot;,
  &quot;kind&quot;: &quot;movie&quot;, &quot;ids&quot;: {&quot;tmdb&quot;: 10378}, &quot;media_info&quot;: { &quot;...&quot;: &quot;ffprobe's output&quot; }}</code></pre>
@@ -530,7 +530,7 @@
 </doc-codeblock></div>
 <p>再次带上 <code translate="no" v-pre>media_info</code> 发送这些条目。快照会把想要的条目视为已发送，因此不会因此被移除。请确认你的 rex 支持这一功能：<a href="../addons/#step-2-register-with-rex">注册</a>的回复中应列出 <code translate="no" v-pre>&quot;features&quot;: [&quot;probe_digest&quot;]</code>。</p>
 <h2 id="what-people-fixed-fix-match">用户修复了什么：Fix Match</h2>
-<p><strong>功能说明。</strong> 告诉你的插件，它的哪些视频被人在 Plex 应用里手动匹配过（Fix Match），这样插件之后就能直接发送它们。</p>
+<p><strong>功能说明。</strong> 告诉你的插件，它的哪些视频被人在 Plex 应用里手动匹配过（Fix Match），这样插件从此以后就能正确地发送它们。</p>
 <div id="what-people-fixed-fix-match-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">curl -s http://192.168.1.20:32400/rex/feed/myaddon/matches</code></pre>
 </doc-codeblock></div>
@@ -549,7 +549,7 @@ curl -s -X DELETE http://192.168.1.20:32400/rex/sources/myaddon/confirm/eae4...
 </doc-codeblock></div>
 <p>观看历史会随记录一起删除。之后重新注册并再次发送，会从零开始，生成新的记录。若想用新版本<strong>替换</strong>某个插件，请保留它的名称、ID 以及路径的第一段：新版本会更新同一批记录。rex 从不删除媒体库；如果你想删掉它们，请在 Plex 应用中自行删除。</p>
 <h2 id="who-may-send-to-rex">谁可以发送到 rex</h2>
-<p>rex 的 feed（<code translate="no" v-pre>/rex/sources</code> 和 <code translate="no" v-pre>/rex/feed</code>）不需要 token。它只响应 rex 所在机器本身、你的家庭网络（<code translate="no" v-pre>192.168.x.x</code>、<code translate="no" v-pre>10.x.x.x</code>、<code translate="no" v-pre>172.16-31.x.x</code> 以及私有 IPv6 地址）和 Tailscale（<code translate="no" v-pre>100.64-127.x.x</code>）上的程序；对于其他人来说，这些地址根本不存在，即使你为 rex-direct 转发了 rex 的端口，或者通过 IPv6 允许访问也一样。如果你在 rex 所在的机器上放了反向代理，它会把请求当作本地程序来访问 rex，所以如果你在 rex 前面放了反向代理，要在那里屏蔽 <code translate="no" v-pre>/rex/</code>。</p>
+<p>rex 的 feed（<code translate="no" v-pre>/rex/sources</code> 和 <code translate="no" v-pre>/rex/feed</code>）不需要 token。它只响应 rex 所在机器本身、你的家庭网络（<code translate="no" v-pre>192.168.x.x</code>、<code translate="no" v-pre>10.x.x.x</code>、<code translate="no" v-pre>172.16-31.x.x</code> 以及私有 IPv6 地址）和 Tailscale（<code translate="no" v-pre>100.64-127.x.x</code>）上的程序；对于其他人来说，这个 feed 根本不存在，即使你为 rex-direct 转发了 rex 的端口，或者通过 IPv6 允许访问也一样。如果你在 rex 所在的机器上放了反向代理，它会把请求当作本地程序来访问 rex，所以如果你在 rex 前面放了反向代理，要在那里屏蔽 <code translate="no" v-pre>/rex/</code>。</p>
 
                 
                 <!-- Required only on API pages -->

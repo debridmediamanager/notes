@@ -272,12 +272,12 @@ Addon ini mengecek playlist dan mengirim guide lagi setiap 30 menit. Agar tetap 
 | `probe()` | `ffprobe` dari stream, disimpan selama sehari. rex membutuhkannya untuk mengetahui gambar dan suara channel, dan menganggap channel sebagai live karena hasil probe-nya tidak punya durasi. Stream yang bukan HLS, atau tidak merespons, dilewati pada putaran ini |
 | `guides()` | Membaca file XMLTV sekali per putaran dan menyimpan program setiap channel dari tiga jam yang lalu sampai seminggu ke depan: judul, deskripsi, kategori, gambar, dan `previously-shown` (pengulangan). Program dengan nomor episode `xmltv_ns` menjadi episode dari acaranya, dinomori mulai dari 1 (XMLTV menghitung dari 0) |
 | `number_for()` | Memberi setiap channel nomornya sekali dan menyimpannya di `~/.rex-iptv.json`: `tvg-chno` dari playlist jika tidak ada channel lain yang memakainya, jika tidak, nomor bebas berikutnya dari `FIRST`. Favorit di aplikasi Plex disimpan berdasarkan nomor, jadi channel harus mempertahankan nomornya |
-| `sync()` | Mendaftar dengan `"trash": false`, sehingga channel yang keluar dari playlist akan dihapus, bukan disimpan di tempat sampah rex. Setiap channel dikirim bersama `channel`-nya: nomor, nama, dan guide. Ini snapshot dari setiap channel, 100 per permintaan (masing-masing dengan seminggu guide) |
+| `sync()` | Mendaftar dengan `"trash": false`, sehingga channel yang keluar dari playlist akan dihapus, bukan disimpan di tempat sampah rex. Setiap channel dikirim bersama `channel`-nya: nomor, nama, dan panduan acara. Ini snapshot dari setiap channel, 100 per permintaan (masing-masing dengan panduan acara seminggu) |
 
 ## Ubah {#change-it}
 
 - **Stream yang bukan HLS.** Banyak penyedia juga menawarkan setiap channel dalam format MPEG-TS (`.ts`). rex hanya menerima channel live sebagai stream HLS (`.m3u8`), jadi addon ini melewati yang lain. Minta link HLS ke penyedia Anda (biasanya `output=m3u8` ada di URL playlist).
-- **Angka Anda sendiri.** Edit angka di `~/.rex-iptv.json` saat addon dihentikan. Putaran berikutnya akan memakai angka tersebut.
+- **Angka Anda sendiri.** Edit angka di `~/.rex-iptv.json` saat addon dihentikan. Putaran berikutnya akan mengirimkan angka tersebut.
 - **Logo.** `tvg-logo` menjadi gambar channel di library-nya. Grid panduan menampilkan nomor dan nama.
 - **Panduan dari sumber lain.** Apa pun yang tahu jadwal bisa mengisi `guide`: API JSON dari penyedia, jadwal olahraga, atau loop tetap. rex-live-sports membuat panduan dari scoreboard ESPN, lihat [Live TV dengan rex](live-tv.md).
 

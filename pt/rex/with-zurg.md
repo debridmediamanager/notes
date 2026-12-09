@@ -67,13 +67,13 @@ Já tem o zurg rodando? Atualize e reinicie com `cd ~/zurg && ./zurg update && .
 
 ## Passo 2. Instale o rex {#step-2-install-rex}
 
-**O que ele faz.** Baixa o rex para `~/rex` (`$HOME\rex` no Windows) e o inicia como serviço, com tudo que os próximos passos precisam. Os passos seguintes não precisam de reinício; só as seções opcionais mais abaixo precisam.
+**O que faz.** Baixa o rex para `~/rex` (`$HOME\rex` no Windows) e o inicia como serviço, com tudo o que os passos seguintes precisam. Os passos seguintes não exigem reinício; só as seções opcionais mais adiante exigem.
 
-**Por que isso importa.** O rex é com quem os seus apps do Plex conversam. A primeira inicialização cria o `rex.db`, que guarda suas bibliotecas, tudo que o zurg envia e seu histórico de exibição.
+**Por que importa.** O rex é o que os seus apps do Plex conversam. A primeira inicialização cria o `rex.db`, que guarda suas bibliotecas, tudo o que o zurg envia e seu histórico de exibição.
 
-No Linux, você pode rodar o zurg e o rex no Docker: veja [Rodar o rex no Docker](#run-rex-in-docker).
+No Linux você pode, em vez disso, rodar zurg e rex no Docker: veja [Rodar o rex no Docker](#run-rex-in-docker).
 
-+++ Linux and macOS
++++ Linux e macOS
 ```bash
 mkdir -p ~/rex && cd ~/rex
 TAG=$(curl -fsSL 'https://api.github.com/repos/debridmediamanager/rex/releases?per_page=1' | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)
@@ -91,13 +91,13 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-Isso baixa a build mais nova do rex, normalmente uma nightly, para a sua máquina.
+Isso baixa a build mais recente do rex, geralmente uma nightly, para a sua máquina.
 
-Descubra o IP da rede local do rex, o endereço dele na sua rede de casa. No Linux, `hostname -I` mostra vários: pegue o da sua rede de casa, não um que começa com `172.17.` (Docker) ou `100.` (Tailscale). No macOS, `ipconfig getifaddr en0` mostra (use `en1` se essa não mostrar nada). No Windows, `ipconfig` lista como **IPv4 Address** no adaptador Wi-Fi ou Ethernet. **Esta página escreve `192.168.1.20` em todo lugar: coloque o seu no lugar.** Os apps do Plex, o zurg e os seus próprios comandos falam com o rex por esse endereço.
+Descubra o IP LAN do rex, o endereço dele na sua rede doméstica. No Linux, `hostname -I` mostra vários: pegue o da sua rede doméstica, não um que começa com `172.17.` (Docker) ou `100.` (Tailscale). No macOS, `ipconfig getifaddr en0` mostra (`en1` se esse não imprimir nada). No Windows, `ipconfig` lista como **IPv4 Address** no adaptador Wi-Fi ou Ethernet. **Esta página escreve `192.168.1.20` em todos os lugares: coloque o seu no lugar.** Os apps do Plex, o zurg e os seus próprios comandos chegam ao rex por ali.
 
-**O Plex Media Server roda na mesma máquina?** Termine o comando de início do rex abaixo com `--port 32500` e use `32500` onde um comando ou configuração disser `32400`, incluindo a regra do firewall do Windows. O Plex já usa a porta 32400 e as portas que os apps usam para encontrar servidores; em qualquer outra porta, o rex deixa essas portas para o Plex. Assim, seus apps vão listar dois servidores com o nome da máquina: o rex é o que foi compartilhado com você, com o nome da conta nova ao lado. Quando o rex estiver na conta do Plex ([passo 3](#step-3-add-it-to-a-plex-account)), você pode renomeá-lo: entre no Plex com essa conta, abra **Settings** do rex, **General**, troque **Friendly name** e salve, depois reinicie o rex como abaixo. Os apps do Plex mostram o novo nome depois do reinício.
+**O Plex Media Server roda na mesma máquina?** Termine o comando de início do rex abaixo com `--port 32500` e use `32500` onde um comando ou configuração disser `32400`, incluindo a regra do firewall do Windows. O Plex já ocupa a porta 32400 e as portas que os apps usam para encontrar servidores, e em qualquer outra porta o rex deixa essas para o Plex. Os seus apps então listam dois servidores com o nome da máquina: o rex é o que é compartilhado com você, com o nome da conta nova ao lado. Quando o rex estiver na conta do Plex ([passo 3](#step-3-add-it-to-a-plex-account)), você pode renomeá-lo: entrado no Plex com essa conta, abra **Settings** do rex, **General**, altere **Friendly name** e salve, depois reinicie o rex como abaixo. Os apps do Plex mostram o novo nome depois do reinício.
 
-Agora, transforme ele em serviço:
+Agora torne-o um serviço:
 
 +++ Linux
 Crie `~/.config/systemd/user/rex.service`:
@@ -129,9 +129,9 @@ systemctl --user enable --now rex
 journalctl --user -u rex -f
 ```
 
-A **start command** do rex é a linha `ExecStart`, e as chaves vão em `~/rex/rex.env`, uma `NAME=value` por linha. Depois de uma mudança, `systemctl --user daemon-reload && systemctl --user restart rex` reinicia o rex. `journalctl --user -u rex -f` mostra o log.
+O **comando de início** do rex é a linha `ExecStart`, e as chaves vão em `~/rex/rex.env`, uma `NAME=value` por linha. Depois de uma mudança, `systemctl --user daemon-reload && systemctl --user restart rex` reinicia o rex. `journalctl --user -u rex -f` mostra o log dele.
 +++ macOS
-`run.sh` inicia o rex na pasta dele, e um LaunchAgent inicia o `run.sh` quando você faz login:
+`run.sh` inicia o rex na pasta dele, e um LaunchAgent inicia o `run.sh` quando você entra:
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -151,11 +151,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-A **start command** do rex é a última linha de `~/rex/run.sh`, e as chaves vão em `~/rex/rex.env`, uma `NAME=value` por linha. Depois de uma mudança, `launchctl kickstart -k gui/$(id -u)/com.rex` reinicia o rex. `tail -f ~/rex/rex.log` mostra o log.
+O **comando de início** do rex é a última linha de `~/rex/run.sh`, e as chaves vão em `~/rex/rex.env`, uma `NAME=value` por linha. Depois de uma mudança, `launchctl kickstart -k gui/$(id -u)/com.rex` reinicia o rex. `tail -f ~/rex/rex.log` mostra o log dele.
 
 O rex roda enquanto você estiver logado no Mac. Para um Mac que reinicia sozinho, ative o login automático (**System Settings**, **Users & Groups**). Se o firewall do macOS estiver ligado, permita o rex quando o macOS perguntar, ou adicione `~/rex/rex` em **Options** do firewall.
 +++ Windows
-Abra o PowerShell **como administrador** e vá para a pasta do rex com `cd $HOME\rex`. Primeiro crie o `run.cmd`, que inicia o rex na pasta dele e grava o log em `rex.log`. O Bloco de Notas oferece criar o arquivo:
+Abra o PowerShell **como administrador** e vá para a pasta do rex com `cd $HOME\rex`. Primeiro crie o `run.cmd`, que inicia o rex na pasta dele e grava o log em `rex.log`. O Bloco de Notas oferece para criar o arquivo:
 
 ```powershell
 notepad run.cmd
@@ -167,22 +167,25 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-Salve. Depois, libere o seu rede no Firewall do Windows para a porta do rex e para as duas portas de descoberta, e inicie o rex agora e sempre que você fizer login:
+Salve. Depois libere no Firewall do Windows a porta do rex e as duas portas de descoberta, e faça o Windows rodar o rex em segundo plano desde a inicialização, logado ou não:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $settings
+$boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
+$watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
+Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-A **start command** do rex é a linha `rex.exe` do `run.cmd`, e as chaves vão acima dela, uma `set NAME=value` por linha. Depois de uma mudança, `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` reinicia o rex. `Get-Content $HOME\rex\rex.log -Wait` mostra o log.
+O **comando de início** do rex é a linha `rex.exe` do `run.cmd`, e as chaves vão acima dela, uma `set NAME=value` por linha. Depois de uma mudança, `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` no PowerShell como administrador reinicia o rex. `Get-Content $HOME\rex\rex.log -Wait` mostra o log dele.
 
-Iniciou o rex na mão no PowerShell? Então o log fica só naquela janela, sem `rex.log`, e nenhuma tarefa o inicia depois de reiniciar o PC. O rex guarda o banco de dados e a reivindicação na pasta de onde ele inicia, então um rex iniciado de outra pasta é um servidor novo e sem dono. Pare com Ctrl+C e inicie de novo a partir da pasta do rex com as mesmas flags ou, melhor ainda, configure a tarefa acima.
+Iniciou o rex manualmente no PowerShell? Então o log existe só naquela janela, sem `rex.log`, e nenhuma tarefa o inicia depois de reiniciar. O rex guarda o banco de dados e a reivindicação na pasta em que é iniciado, então um rex iniciado de outra pasta é um servidor novo e não reivindicado. Pare-o com Ctrl+C e inicie-o de novo a partir da pasta do rex com as mesmas flags, ou, melhor, configure a tarefa acima.
 
-O rex roda enquanto você estiver logado no Windows, em uma janela própria: deixe-a aberta. No PowerShell, digite `curl.exe` onde esta página disser `curl`: o `curl` do próprio Windows PowerShell é outro comando.
+O rex roda sem janela, então não há nada que você possa fechar por engano: o Windows o inicia um minuto depois de ligar, logado ou não, e o segundo gatilho o inicia de novo em até 5 minutos se ele parar. Configurou o rex com a tarefa antiga que o iniciava no logon, numa janela? Remova-a antes, no PowerShell como administrador, com `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, e depois rode o bloco acima. No PowerShell, digite `curl.exe` onde esta página disser `curl`: o `curl` do próprio Windows PowerShell é outro comando.
 +++
 
 **O que você deve ver.** Entre as primeiras linhas:
@@ -194,7 +197,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-O rex se nomeia com o nome da máquina; seus apps do Plex mostram esse nome. `no source yet` é o esperado: o zurg ainda não foi avisado sobre o rex. Deixe o log aberto.
+O rex se nomeia com base na máquina; os seus apps do Plex mostram esse nome. `no source yet` está certo: o zurg ainda não foi informado sobre o rex. Deixe o log aberto.
 
 ## Passo 3. Adicione a uma conta Plex {#step-3-add-it-to-a-plex-account}
 
@@ -314,24 +317,24 @@ O painel do zurg mostra o que ele fez com cada release: abra o release em **Torr
 
 **O que faz.** Abre o rex em um app do Plex, do mesmo jeito que você abriria qualquer servidor Plex.
 
-**Por que importa.** Este é o ponto de toda a configuração. Também comprova o último elo: o rex lendo um arquivo do zurg enquanto você assiste.
+**Por que importa.** Este é o objetivo de toda a configuração. Também comprova o último elo: o rex lendo um arquivo do zurg enquanto você assiste.
 
 Abra um app do Plex (não um navegador) em um celular, TV ou computador **na mesma rede doméstica**. O rex aparece com o nome da máquina, com **Movies** e **TV Shows**. Escolha um filme e aperte play.
 
 ![Um app do Plex mostrando as bibliotecas Movies e TV Shows do servidor rex na barra lateral, ao lado de uma grade de filmes](../assets/rex/10-plex-server-libraries.webp)
 
-Em casa, não é preciso mais nada: os apps do Plex encontram o rex pela descoberta local do próprio Plex e se conectam a ele pela sua rede. Para isso, o dispositivo precisa estar na mesma rede que o rex (não em uma rede de visitantes nem em uma VLAN separada). A descoberta usa as portas UDP 32410 e 32414, então um firewall na máquina do rex precisa liberá-las (no Windows, as regras de firewall do passo 2 já fazem isso). O rex responde à descoberta quando usa a porta 32400. Se você mudou o rex para a 32500 porque o Plex roda na mesma máquina, a descoberta fica com o Plex, e os apps encontram o rex pela conta do Plex com a qual ele está [compartilhado](#share-it-with-your-own-account). O app.plex.tv em um navegador também funciona em casa, pelo endereço HTTPS que o [rex-direct](#rex-direct) dá ao rex depois que ele é reivindicado (rex nightly 2026.11.02 ou mais novo). Na primeira vez, o Chrome pergunta se o app.plex.tv pode acessar dispositivos da sua rede local: permita. `http://192.168.1.20:32400/web` não é o Plex Web: o rex não tem app web próprio, e essa página só informa se o rex foi reivindicado e onde assistir.
+Em casa não é preciso mais nada: os apps do Plex encontram o rex pela descoberta local própria do Plex e se conectam a ele pela sua rede. Isso exige que o dispositivo esteja na mesma rede que o rex (não uma rede de visitantes nem uma VLAN separada). A descoberta usa as portas UDP 32410 e 32414, então um firewall na máquina do rex precisa deixá-las passar (no Windows, as regras de firewall do passo 2 já fazem isso). O rex responde à descoberta quando usa a porta 32400. Se você mudou o rex para a 32500 porque o Plex roda na mesma máquina, a descoberta fica por conta desse Plex, e os apps encontram o rex pela conta Plex com a qual ele está [compartilhado](#share-it-with-your-own-account). O app.plex.tv em um navegador também funciona em casa, pelo endereço HTTPS que o [rex-direct](#rex-direct) dá ao rex depois de reivindicado (rex nightly 2026.11.02 ou mais recente). Na primeira vez, o Chrome pergunta se o app.plex.tv pode acessar dispositivos na sua rede local: permita. `http://192.168.1.20:32400/web` não é o Plex Web: o rex não tem app web próprio, e essa página apenas informa se o rex está reivindicado e onde assistir.
 
 **O que você deve ver.** Pôsteres, títulos e anos como em qualquer servidor Plex, e o filme toca.
 
 Duas coisas que você pode encontrar:
 
-- **"yourhost server is unclaimed and not secure".** Um app do Plex diz isso sobre qualquer servidor que não está em uma conta Plex, e o rex não reproduz nada até que ele esteja em uma. Faça o [passo 3](#step-3-add-it-to-a-plex-account). Não aperte **Claim it now** enquanto estiver logado como você mesmo: isso registra o rex na sua própria conta.
-- **"This server is not powerful enough to convert video".** Se todos os títulos falham em todos os dispositivos, olhe o log do rex logo depois que você aperta Play: `upstream failed` ou `502` ali significam que o rex não consegue alcançar o zurg, e o FFmpeg não resolve isso. A linha `upstream failed` de [Quando algo dá errado](#when-something-is-wrong) diz o que fazer. Se só alguns arquivos falham, muitas vezes só em um navegador, o dispositivo não consegue reproduzi-los como estão, em geral por causa de som AC3 ou DTS. Os apps do Plex em TVs e celulares reproduzem a maioria dos arquivos sem conversão. Para reproduzir tudo em todos os lugares, configure a [Conversão de vídeo](#converting-video-optional).
+- **"yourhost server is unclaimed and not secure".** Um app do Plex diz isso sobre qualquer servidor que não esteja em uma conta Plex, e o rex não reproduz nada até estar em uma. Faça o [passo 3](#step-3-add-it-to-a-plex-account). Não aperte **Claim it now** conectado como você mesmo: isso registra o rex na sua própria conta.
+- **"This server is not powerful enough to convert video".** Se todos os títulos falham em todos os dispositivos, veja o log do rex logo depois de apertar Play: `upstream failed` ou `502` ali significam que o rex não consegue alcançar o zurg, e o FFmpeg não resolve isso. A linha `upstream failed` de [Quando algo está errado](#when-something-is-wrong) diz o que fazer. Se só alguns arquivos falham, muitas vezes só em um navegador, o dispositivo não consegue reproduzi-los como estão, em geral por causa de som AC3 ou DTS. Os apps do Plex em TVs e celulares reproduzem a maioria dos arquivos como estão. Para reproduzir tudo em todo lugar, configure a [Conversão de vídeo](#converting-video-optional).
 
 As pastas do zurg além de `movies` e `shows`, como `anime`, não precisam de nada: cada arquivo vai para **Movies** ou **TV Shows** conforme o que o zurg diz que ele é. Um arquivo que o zurg não consegue identificar como episódio fica em **Movies**.
 
-Para dar a uma dessas pastas bibliotecas próprias, adicione `rex_movies` abaixo dela no `config.yml` do zurg para uma pasta de filmes, `rex_shows` para uma pasta de séries, e os dois somente quando ela tiver ambos, ao lado de seus filtros, e depois reinicie o zurg como no [passo 4](#step-4-connect-zurg-to-rex). Cada um cria uma biblioteca, mesmo vazia: uma pasta de filmes com `rex_shows` gera uma biblioteca de TV vazia. O DMM coloca parte dos arquivos de uma pasta como filmes e parte como episódios, e o tipo sem título próprio vai para **Movies** ou **TV Shows**:
+Para dar a uma dessas pastas bibliotecas próprias, adicione `rex_movies` abaixo dela no `config.yml` do zurg para uma pasta de filmes, `rex_shows` para uma pasta de séries, e os dois só quando ela tiver ambos, ao lado dos seus filtros, e então reinicie o zurg como no [passo 4](#step-4-connect-zurg-to-rex). Cada um cria uma biblioteca, até uma vazia: uma pasta de filmes com `rex_shows` gera uma biblioteca de TV vazia. O DMM coloca alguns arquivos de uma pasta como filmes e outros como episódios, e o tipo sem título próprio vai para **Movies** ou **TV Shows**:
 
 ```yaml
 directories:
@@ -342,19 +345,19 @@ directories:
     rex_movies: Films
 ```
 
-Quando o zurg carregar, o rex cria **Anime**, **Anime Movies** e **Films** e move para elas o que já estava exibindo vindo de `anime`, do jeito que estava: histórico de exibição, Fix Match e edições incluídos. Um Plex Web aberto lista essas bibliotecas de imediato em **More** na barra lateral, onde você pode fixá-las. Compartilhe-as com a sua conta como no [passo 3](#share-it-with-your-own-account). Renomeie-as em um app do Plex como quiser. Se você apagar uma, ela continua apagada, e seus arquivos voltam para **Movies** ou **TV Shows**, até que você a adicione de novo com **Add Library**, cuja lista de pastas mostra as pastas do zurg. Se você tirar `rex_shows` ou `rex_movies` da configuração do zurg depois, a biblioteca que o rex criou para ela fica, vazia ou não: apague-a em um app do Plex, logado com a conta nova. Se uma biblioteca não aparecer, o log do zurg ou o do rex diz por quê.
+Quando o zurg carregar, o rex cria **Anime**, **Anime Movies** e **Films** e move para elas o que já mostrava de `anime`, do jeito que estava: histórico de exibição, Fix Match e edições incluídos. Um Plex Web aberto as lista de imediato em **More** na barra lateral, onde você pode fixá-las. Compartilhe-as com a sua conta como em [Compartilhe com sua própria conta](#share-it-with-your-own-account). Renomeie-as num app do Plex como quiser. Se apagar uma, ela continua apagada, e os arquivos voltam para **Movies** ou **TV Shows**, até você adicioná-la de novo com **Add Library**, cuja lista de pastas mostra as pastas do zurg. Tirar `rex_shows` ou `rex_movies` da configuração do zurg depois mantém a biblioteca que o rex criou para ela, vazia ou não: apague-a num app do Plex, conectado com a conta nova. Se uma biblioteca não aparecer, o log do zurg ou o do rex diz por quê.
 
-![Seletor de pastas do Add Library listando as pastas da fonte anime, kids e movies](../assets/rex/14-plex-add-library-folders.webp)
+![O seletor de pastas do Add Library listando as pastas da fonte anime, kids e movies](../assets/rex/14-plex-add-library-folders.webp)
 
 !!!warning Apagar em um app do Plex apaga da sua conta debrid
-Logado com a conta nova, **Delete** em um filme ou episódio também apaga o arquivo no zurg, e o zurg remove o torrent da sua conta debrid assim que nenhum dos arquivos dele sobrar. As contas com as quais o rex está compartilhado, a sua inclusive, não podem apagar. Para desligar a exclusão: no app.plex.tv, logado com a conta nova, abra **Settings**, a **Library** do servidor rex, **Show Advanced**, desmarque **Allow media deletion** e salve. O rex então recusa todas as exclusões.
+Conectado com a conta nova, **Delete** em um filme ou episódio também apaga o arquivo no zurg, e o zurg remove o torrent da sua conta debrid quando nenhum de seus arquivos sobra. As contas com as quais o rex está compartilhado, a sua inclusive, não podem apagar. Para desligar a exclusão: no app.plex.tv, conectado com a conta nova, abra **Settings**, a **Library** do servidor rex, **Show Advanced**, desmarque **Allow media deletion** e salve. O rex então recusa toda exclusão.
 !!!
 
-![As configurações de Library do servidor rex com Show Advanced aberto e Allow media deletion destacado](../assets/rex/32-plex-allow-media-deletion.webp)
+![As configurações Library do servidor rex com Show Advanced aberto e Allow media deletion destacado](../assets/rex/32-plex-allow-media-deletion.webp)
 
-Um título que sai da sua conta debrid pelo outro lado, removido lá ou pelo zurg, vai para a lixeira da biblioteca no rex, como faria no Plex: ele fica, indisponível, com seu histórico de exibição, e volta como estava se o zurg o tiver de novo. **Empty Trash** na biblioteca o remove para sempre, e **Empty trash automatically after every scan** (Settings, Library) faz isso sozinho; essa opção vem desligada.
+Um título que sai da sua conta debrid por outro caminho, removido lá ou pelo zurg, vai para a lixeira da biblioteca no rex, como faria no Plex: fica lá, indisponível, com o histórico de exibição, e volta como estava se o zurg o tiver de novo. **Empty Trash** na biblioteca o remove definitivamente, e **Empty trash automatically after every scan** (Settings, Library) faz isso sozinho; essa opção vem desligada.
 
-**Faça backup** do `rex.db` na pasta do rex (ele guarda sua biblioteca, seu histórico de exibição e o login do zurg, então mantenha-o privado) e, depois que existirem, do `claim_state.json` e do `rex-direct.json` (a reivindicação e a chave do certificado do rex-direct):
+**Faça backup** do `rex.db` na pasta do rex (ele guarda sua biblioteca, o histórico de exibição e o login do zurg, então mantenha-o privado) e, quando existirem, do `claim_state.json` e do `rex-direct.json` (a reivindicação e a chave do certificado do rex-direct):
 
 +++ Linux e macOS
 ```bash
@@ -364,21 +367,21 @@ sqlite3 ~/rex/rex.db ".backup $HOME/rex-backup/rex.db"
 cp ~/rex/*.json ~/rex-backup/
 ```
 +++ Windows
-O Windows não tem `sqlite3`, então pare o rex por um momento e copie o `rex.db` junto com os dois arquivos ao lado dele que começam do mesmo jeito:
+O Windows não tem `sqlite3`, então no PowerShell como administrador pare o rex por um momento, com a tarefa desativada para que ele não reinicie no meio da cópia, e copie o `rex.db` junto com os dois arquivos ao lado que começam do mesmo jeito:
 
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 New-Item -ItemType Directory -Force $HOME\rex-backup | Out-Null
 Copy-Item $HOME\rex\rex.db*, $HOME\rex\*.json $HOME\rex-backup
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++
 
-No Docker, os arquivos ficam em `~/rex/config`, legíveis apenas pelo root. Faça o backup de dentro do container com `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"`, depois `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/`.
+No Docker os arquivos ficam em `~/rex/config`, legíveis só pelo root. Faça o backup de dentro do container com `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"`, depois `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/`.
 
 [Restaurar um backup](#restore-a-backup) os devolve ao lugar.
 
-Pronto, você terminou. As seções abaixo são opcionais.
+Pronto. As seções abaixo são opcionais.
 
 ## Use fora da sua casa (opcional) {#use-it-outside-your-home-optional}
 
@@ -703,14 +706,14 @@ rex-direct, a API de feed do rex, que o zurg envia dados, não pede senha. Ela s
 
 ## Atualizando {#updating}
 
-- **zurg:** como no [passo 1](#step-1-install-zurg).
-- **rex:** o rex nunca se atualiza sozinho. Execute de novo o bloco de download do [passo 2](#step-2-install-rex) (ele substitui o programa e a pasta `data/`, e deixa o `rex.db`, suas chaves, o `claim_state.json` e o `rex-direct.json` intactos), depois reinicie o rex como o passo 2 mostra. No Windows, execute `Stop-Process -Name rex` antes do bloco de download, porque o Windows não deixa substituir um `rex.exe` em execução, e `Start-ScheduledTask rex` depois dele. Se o rex então sair com `unrecognized arguments`, apague das opções de inicialização do rex as flags que ele indicar: o rex não as usa mais.
+- **zurg:** conforme o [passo 1](#step-1-install-zurg).
+- **rex:** o rex nunca se atualiza sozinho. Execute novamente o bloco de download do [passo 2](#step-2-install-rex) (ele substitui o programa e a pasta `data/`, e deixa `rex.db`, suas chaves, `claim_state.json` e `rex-direct.json` intactos) e depois reinicie o rex conforme o passo 2 mostra. No Windows, no PowerShell como administrador, execute `Disable-ScheduledTask rex; Stop-Process -Name rex` antes do bloco de download, pois o Windows não permite substituir um `rex.exe` em execução e a tarefa iniciaria o rex de novo, e `Enable-ScheduledTask rex; Start-ScheduledTask rex` depois dele. Se o rex então sair com `unrecognized arguments`, apague dos comandos de inicialização do rex as opções que ele indicar: o rex não as aceita mais.
 
 ## Depois: restaurar, mover, remover {#later-restore-move-remove}
 
 ### Restaure um backup {#restore-a-backup}
 
-Pare o rex, apague `rex.db` e os arquivos `rex.db-wal` e `rex.db-shm` que estão ao lado dele, coloque os arquivos do seu backup na pasta do rex e inicie o rex de novo. Deixar o `rex.db-wal` antigo no lugar desfaz a restauração.
+Pare o rex, apague o `rex.db` e os arquivos `rex.db-wal` e `rex.db-shm` que estão ao lado dele, coloque os arquivos do seu backup na pasta do rex e inicie o rex de novo. Deixar o `rex.db-wal` antigo no lugar desfaz a restauração.
 
 +++ Linux
 ```bash
@@ -728,10 +731,10 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 ```
 +++ Windows
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 Remove-Item $HOME\rex\rex.db*
 Copy-Item $HOME\rex-backup\* $HOME\rex
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++ Docker
 ```bash

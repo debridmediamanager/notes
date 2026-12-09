@@ -34,7 +34,7 @@ Tidak ada yang lain. Installer bawaan akan mengunduh rclone, dan ffprobe juga, k
 
 ## Disarankan: biarkan zurg menyelesaikan pengaturan {#recommended-let-zurg-finish-the-setup}
 
-Buat folder, taruh `zurg.exe` di dalamnya, lalu jalankan installer dari PowerShell:
+Buat folder, letakkan `zurg.exe` di dalamnya, lalu jalankan installer dari PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\zurg" | Out-Null
@@ -44,25 +44,27 @@ Set-Location "$HOME\zurg"
 .\zurg.exe doctor
 ```
 
-`setup` akan menanyakan provider mana yang ingin kamu atur. Pilih satu atau beberapa dari Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link, dan Offcloud, sesuai urutan prioritas. Installer hanya meminta kredensial untuk provider yang kamu pilih. Setelah itu, installer akan:
+`setup` akan menanyakan provider mana yang ingin dikonfigurasi. Pilih satu atau beberapa dari Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link, dan Offcloud, sesuai urutan prioritas. Setup hanya meminta kredensial untuk provider yang dipilih. Setelah itu, setup akan:
 
 1. Membuat dan memvalidasi `config.yml`.
-2. Membatasi ACL-nya hanya untuk akun kamu, SYSTEM, dan Administrators.
-3. Mengunduh `bin\rclone.exe`, dan `bin\ffprobe.exe` kecuali ffprobe sudah ada di PATH kamu (dalam kasus itu, `config.yml` akan berisi `ffprobe_binary: ffprobe`).
+2. Membatasi ACL-nya hanya untuk user Anda, SYSTEM, dan Administrators.
+3. Mengunduh `bin\rclone.exe`, dan `bin\ffprobe.exe` kecuali ffprobe sudah ada di PATH Anda (dalam kasus itu, `config.yml` akan berisi `ffprobe_binary: ffprobe`).
 4. Mengaktifkan mount rclone di `Z:`.
-5. Mendaftarkan `\Zurg\zurg` sebagai tugas interactive logon dan menjalankannya saat ada pengguna desktop yang sedang login.
+5. Mendaftarkan `\Zurg\zurg` sebagai tugas interactive logon dan menjalankannya saat user desktop sedang login.
 
-Kalau perlu, pilih drive lain yang belum dipakai:
+Pilih drive lain yang belum terpakai jika diperlukan:
 
 ```powershell
 .\zurg.exe setup --mount-path "Y:"
 ```
 
-Setup aman dijalankan ulang. Installer akan memperbarui tugas yang dibuat, tetapi tidak akan mengganti `config.yml` yang sudah ada.
+Setup aman dijalankan ulang. Setup akan memperbarui tugas yang dibuat, tetapi tidak akan menggantikan `config.yml` yang sudah ada.
 
-Tugas interactive ini disengaja. Mount drive WinFsp hanya bisa dibuat dan dilihat oleh sesi logon Windows tempat mount itu dibuat. Layanan Windows biasa berjalan di session 0, dan drive-nya tidak akan terlihat oleh Plex maupun Explorer di desktop. Perilaku installer ini sudah diverifikasi di Windows 11 pada 4 September 2026.
+Tugas interactive ini sengaja dipilih. Drive mount WinFsp menjadi milik sesi logon Windows yang membuatnya. Service Windows biasa berjalan di session 0, dan drive-nya tidak akan terlihat oleh Plex maupun Explorer di desktop. Perilaku installer ini sudah diverifikasi di Windows 11 pada 4 September 2026.
 
-Panduan di bawah ini menunjukkan file dan konfigurasi di balik installer, lalu membuat setup download client untuk Real-Debrid dan Usenet. Langkah manual untuk first run dan resep tugas terjadwal berguna kalau kamu ingin merakit bagian-bagian itu sendiri.
+Mulai dari nightly 2026.12.10, tugas tersebut juga akan menjalankan ulang zurg dalam waktu 5 menit setiap kali zurg berhenti, misalnya saat jendelanya ditutup. `.\zurg.exe service stop` mematikan fitur ini sampai Anda menjalankan `.\zurg.exe service start`; jalankan `.\zurg.exe setup` lagi untuk menambahkannya ke tugas yang dibuat oleh build lama.
+
+Panduan di bawah ini menunjukkan file dan konfigurasi di balik installer, lalu membangun pengaturan download client untuk Real-Debrid dan Usenet. Langkah menjalankan manual pertama dan resep scheduled task berguna jika Anda ingin merakit bagian-bagian tersebut sendiri.
 
 ## 1. Jalankan pertama secara manual: zurg membuat rumahnya sendiri {#1-manual-first-run-zurg-builds-its-own-home}
 

@@ -212,7 +212,7 @@ python homevideos.py
 ```
 +++
 
-**ما يجب أن تراه.** في التشغيل الأول يفحص rex كل فيديو ويقتطع منه صورة ثابتة، ثم يرسلها:
+**ما يجب أن تراه.** في التشغيل الأول تفحص الإضافة كل فيديو وتقتطع منه صورة ثابتة، ثم ترسلها:
 
 ```
 serving /home/you/Videos/Home at http://127.0.0.1:9981
@@ -261,7 +261,7 @@ journalctl --user -u homevideos -f
 
 لو شغّلت `sudo loginctl enable-linger "$USER"` عشان rex، الإضافة هتفضل شغالة حتى بعد ما تسجّل خروج كمان.
 +++ macOS و Windows
-ابدأها بنفس الطريقة اللي بتبدأ بيها rex في الخطوة 1 من [rex مع تطبيقك الخاص](any-source.md#step-1-install-rex): LaunchAgent على macOS، أو scheduled task على Windows، مع `python3 homevideos.py` (`python homevideos.py` على Windows) كأمر، ومجلد الإضافة كمجلد شغل.
+ابدأها بنفس الطريقة اللي بتبدأ بيها rex في الخطوة 1 من [rex مع تطبيقك الخاص](any-source.md#step-1-install-rex): LaunchAgent على macOS، أو مهمة مجدولة (scheduled task) على Windows، مع `python3 homevideos.py` (`python homevideos.py` على Windows) كأمر، ومجلد الإضافة كمجلد شغل.
 +++
 
 ## كيف تعمل {#how-it-works}

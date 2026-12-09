@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993973011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170795753">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849993973011" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850170795753" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849993973011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849993973011" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849993973011" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170795753" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -735,7 +735,7 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected</code></
 <h2 id="how-it-works">工作原理</h2>
 <retype-table copy-text="| 部分 | 作用 |
 |---|---|
-| `channels()` | 读取播放列表:每个 `#EXTINF` 行以及其后的 URL。频道的键(在 rex 中长期作为其 `id`)是它的 `tvg-id`(或其名称) |
+| `channels()` | 读取播放列表:每个 `#EXTINF` 行以及其后的 URL。频道的键(在 rex 中永久作为其 `id`)是它的 `tvg-id`(或其名称) |
 | `Handler` | 将 `/tv/&lt;key&gt;.m3u8` 作为指向频道流的重定向来提供。每次有人调台时 rex 都会跟随这个重定向,插件会在那一刻查找流,因此即将过期的链接仍然能正常工作 |
 | `best_variant()` | 从提供多种画质的流(HLS 主播放列表)中选取最佳画质,这样播放的内容就是经过检查的内容 |
 | `probe()` | 对流运行 `ffprobe`,结果保留一天。rex 需要它来了解频道的画面和声音,并且因为探测结果没有时长,会将该频道视为直播。非 HLS 或无响应的流会在本轮被跳过 |
@@ -753,7 +753,7 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected</code></
 <tbody>
 <tr>
 <td><code translate="no" v-pre>channels()</code></td>
-<td>读取播放列表:每个 <code translate="no" v-pre>#EXTINF</code> 行以及其后的 URL。频道的键(在 rex 中长期作为其 <code translate="no" v-pre>id</code>)是它的 <code translate="no" v-pre>tvg-id</code>(或其名称)</td>
+<td>读取播放列表:每个 <code translate="no" v-pre>#EXTINF</code> 行以及其后的 URL。频道的键(在 rex 中永久作为其 <code translate="no" v-pre>id</code>)是它的 <code translate="no" v-pre>tvg-id</code>(或其名称)</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Handler</code></td>
@@ -783,7 +783,7 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected</code></
 </table>
 </div>
 </retype-table>
-<h2 id="change-it">修改设置</h2>
+<h2 id="change-it">修改插件</h2>
 <ul>
 <li><strong>不是 HLS 的流。</strong> 很多提供商也会把每个频道提供为 MPEG-TS（<code translate="no" v-pre>.ts</code>）格式。rex 只接受 HLS 格式（<code translate="no" v-pre>.m3u8</code>）的直播频道，所以这个插件会跳过其他格式。请向提供商索要 HLS 链接（通常是播放列表 URL 中带 <code translate="no" v-pre>output=m3u8</code>）。</li>
 <li><strong>自己的数字。</strong> 插件停止运行时，编辑 <code translate="no" v-pre>~/.rex-iptv.json</code> 里的数字即可，下一轮就会生效。</li>

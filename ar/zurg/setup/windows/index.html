@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993894710">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170658673">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849993894710" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850170658673" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849993894710" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850170658673" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849993894710" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849993894710" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850170658673" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850170658673" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -442,7 +442,7 @@ Start-Process msiexec.exe -ArgumentList &quot;/i&quot;, &quot;$env:TEMP\winfsp.m
 </ul>
 <p>لا شيء غير ذلك. يقوم المثبّت المدمج بتنزيل rclone، وffprobe أيضًا ما لم يكن موجودًا بالفعل في PATH لديك.</p>
 <h2 id="recommended-let-zurg-finish-the-setup">موصى به: دع zurg يُكمل الإعداد</h2>
-<p>أنشئ مجلداً، وضع فيه <code translate="no" v-pre>zurg.exe</code>، ثم شغّل المثبّت من PowerShell:</p>
+<p>مجلّد جديد، ضع فيه <code translate="no" v-pre>zurg.exe</code> وشغّل المُثبِّت من PowerShell:</p>
 <div id="recommended-let-zurg-finish-the-setup-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">New-Item -ItemType Directory -Force &quot;$HOME\zurg&quot; | Out-Null
 Set-Location &quot;$HOME\zurg&quot;
@@ -450,21 +450,22 @@ Set-Location &quot;$HOME\zurg&quot;
 .\zurg.exe setup
 .\zurg.exe doctor</code></pre>
 </doc-codeblock></div>
-<p>يسألك <code translate="no" v-pre>setup</code> عن المزوّدين الذين تريد إعدادهم. اختر واحداً أو أكثر من Real-Debrid وTorBox وAllDebrid وUsenet وPremiumize وDebrid-Link وOffcloud، بحسب ترتيب الأولوية. يطلب بيانات الاعتماد المختارة فقط. ثم يقوم بما يلي:</p>
+<p>يسألك <code translate="no" v-pre>setup</code> عن مزوّدي الخدمة الذين تريد إعدادهم. اختر واحدًا أو أكثر من Real-Debrid وTorBox وAllDebrid وUsenet وPremiumize وDebrid-Link وOffcloud، بالترتيب الذي تفضّله من حيث الأولوية. ولا يطلب منك إلا بيانات الاعتماد الخاصة بالخدمات التي اخترتها. ثم يقوم بالخطوات التالية:</p>
 <ol>
-<li>ينشئ <code translate="no" v-pre>config.yml</code> ويتحقق من صحته.</li>
-<li>يقيّد صلاحيات ACL الخاصة به على مستخدمك وSYSTEM وAdministrators.</li>
-<li>ينزّل <code translate="no" v-pre>bin\rclone.exe</code>، وكذلك <code translate="no" v-pre>bin\ffprobe.exe</code> ما لم يكن ffprobe موجوداً بالفعل في PATH لديك (وفي هذه الحالة يكتب <code translate="no" v-pre>config.yml</code> القيمة <code translate="no" v-pre>ffprobe_binary: ffprobe</code>).</li>
-<li>يفعّل تركيب rclone على <code translate="no" v-pre>Z:</code>.</li>
-<li>يسجّل <code translate="no" v-pre>\Zurg\zurg</code> كمهمة تسجيل دخول تفاعلية، ويشغّلها عندما يسجّل مستخدم سطح المكتب الدخول.</li>
+<li>ينشئ ملف <code translate="no" v-pre>config.yml</code> ويتحقّق من صحته.</li>
+<li>يقصر صلاحيات الوصول (ACL) إليه على حسابك، وعلى SYSTEM وAdministrators.</li>
+<li>يُنزّل <code translate="no" v-pre>bin\rclone.exe</code>، وكذلك <code translate="no" v-pre>bin\ffprobe.exe</code> ما لم يكن ffprobe موجودًا بالفعل في PATH لديك، وفي هذه الحالة يكتب <code translate="no" v-pre>config.yml</code> القيمة <code translate="no" v-pre>ffprobe_binary: ffprobe</code>.</li>
+<li>يفعّل تركيب rclone على المسار <code translate="no" v-pre>Z:</code>.</li>
+<li>يسجّل <code translate="no" v-pre>\Zurg\zurg</code> مهمةً تعمل عند تسجيل دخول المستخدم تفاعليًا، ويبدأها عند تسجيل دخول أحد مستخدمي سطح المكتب.</li>
 </ol>
-<p>اختر محرك أقراص آخر غير مستخدم عند الحاجة:</p>
+<p>إذا احتجت إلى حرف محرك أقراص آخر غير مستخدم، فاختره بنفسك:</p>
 <div id="recommended-let-zurg-finish-the-setup-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">.\zurg.exe setup --mount-path &quot;Y:&quot;</code></pre>
 </doc-codeblock></div>
-<p>يمكن تشغيل الإعداد مرة أخرى بأمان. يحدّث المهمة المولَّدة، لكنه لا يستبدل <code translate="no" v-pre>config.yml</code> الموجود.</p>
-<p>المهمة التفاعلية مقصودة. تنتمي تركيبات محركات WinFsp إلى جلسة تسجيل دخول Windows التي أنشأتها. تعمل خدمة Windows العادية في الجلسة 0، لذلك يكون محركها غير مرئي لـ Plex وExplorer على سطح المكتب. تم التحقق من سلوك هذا المثبّت على Windows 11 بتاريخ 4 سبتمبر 2026.</p>
-<p>يوضح الشرح أدناه الملفات والإعدادات التي يقوم عليها المثبّت، ثم يبني إعدادات عملاء التنزيل لـ Real-Debrid وUsenet. وتفيدك وصفة التشغيل الأول اليدوي ووصفة المهمة المجدولة إذا أردت تجميع هذه الأجزاء بنفسك.</p>
+<p>يمكنك تشغيل الإعداد أكثر من مرة دون أي ضرر. فهو يحدّث المهمة المُنشأة تلقائيًا، لكنه لا يستبدل ملف <code translate="no" v-pre>config.yml</code> الموجود.</p>
+<p>استخدام مهمة تفاعلية أمر مقصود. فتركيبات محركات أقراص WinFsp تنتمي إلى جلسة تسجيل دخول Windows التي أنشأتها. أما خدمة Windows العادية فتعمل في الجلسة 0، ويكون محرك الأقراص الذي تركّبه غير مرئي لـ Plex وExplorer على سطح المكتب. تم التحقق من سلوك هذا المُثبِّت على Windows 11 بتاريخ 4 سبتمبر 2026.</p>
+<p>ابتداءً من الإصدار الليلي 2026.12.10، تعيد المهمة أيضًا تشغيل zurg خلال 5 دقائق في حال توقّفه، مثلًا عند إغلاق نافذته. الأمر <code translate="no" v-pre>.\zurg.exe service stop</code> يوقف هذه الإعادة حتى تشغّل <code translate="no" v-pre>.\zurg.exe service start</code>. وإذا كانت لديك مهمة أُنشئت بإصدار أقدم، فشغّل <code translate="no" v-pre>.\zurg.exe setup</code> مرة أخرى لإضافة هذه الميزة إليها.</p>
+<p>يعرض الشرح التالي الملفات والإعدادات التي يقوم عليها المُثبِّت، ثم يبني إعدادات عميل التنزيل لـ Real-Debrid وUsenet. وتفيدك وصفة التشغيل الأول اليدوي ووصفة المهمة المجدولة إذا أردت تجميع هذه المكوّنات بنفسك.</p>
 <h2 id="1-manual-first-run-zurg-builds-its-own-home">1. التشغيل الأول يدوياً: zurg يبني مجلده الخاص</h2>
 <p>أنشئ مجلدًا، وضع فيه الملف التنفيذي، ثم شغّله مرة واحدة من دون ملف إعدادات:</p>
 <div id="1-manual-first-run-zurg-builds-its-own-home-code-1" class="codeblock-wrapper"><doc-codeblock>

@@ -67,13 +67,13 @@ Sudah pernah menjalankan zurg? Perbarui dan restart dengan `cd ~/zurg && ./zurg 
 
 ## Langkah 2. Pasang rex {#step-2-install-rex}
 
-**Apa yang dilakukannya.** Mengunduh rex ke `~/rex` (`$HOME\rex` di Windows) dan menjalankannya sebagai service, lengkap dengan semua yang dibutuhkan langkah-langkah berikutnya. Langkah setelah ini tidak perlu restart. Hanya bagian opsional di bawah yang mungkin perlu.
+**Apa yang dilakukannya.** Mengunduh rex ke `~/rex` (`$HOME\rex` di Windows) dan menjalankannya sebagai layanan, dengan semua yang dibutuhkan langkah-langkah berikutnya. Langkah setelah ini tidak memerlukan restart; hanya bagian opsional di bawah yang memerlukannya.
 
-**Kenapa ini penting.** rex adalah bagian yang diajak bicara oleh aplikasi Plex kamu. Start pertama akan membuat `rex.db`, yang menyimpan library kamu, semua yang dikirim zurg, dan riwayat tontonan kamu.
+**Mengapa ini penting.** rex adalah yang diajak bicara aplikasi Plex Anda. Start pertama membuat `rex.db`, yang menyimpan pustaka Anda, semua yang dikirim zurg, dan riwayat tontonan Anda.
 
-Di Linux, kamu juga bisa menjalankan zurg dan rex di Docker. Lihat [Jalankan rex di Docker](#run-rex-in-docker).
+Di Linux Anda bisa menjalankan zurg dan rex di Docker sebagai gantinya: lihat [Jalankan rex di Docker](#run-rex-in-docker).
 
-+++ Linux and macOS
++++ Linux dan macOS
 ```bash
 mkdir -p ~/rex && cd ~/rex
 TAG=$(curl -fsSL 'https://api.github.com/repos/debridmediamanager/rex/releases?per_page=1' | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)
@@ -91,13 +91,13 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-Ini akan mengambil build terbaru rex, biasanya nightly, yang cocok untuk mesin kamu.
+Ini mengambil build rex terbaru, biasanya nightly, untuk mesin Anda.
 
-Cari LAN IP rex, yaitu alamatnya di jaringan rumah kamu. Di Linux, `hostname -I` menampilkan beberapa alamat: ambil yang ada di jaringan rumah kamu, bukan yang diawali `172.17.` (Docker) atau `100.` (Tailscale). Di macOS, `ipconfig getifaddr en0` menampilkannya (`en1` kalau yang itu tidak menampilkan apa-apa). Di Windows, `ipconfig` mencantumkannya sebagai **IPv4 Address** di bawah adapter Wi-Fi atau Ethernet kamu. **Halaman ini menulisnya sebagai `192.168.1.20` di mana-mana: ganti dengan alamat kamu sendiri.** Aplikasi Plex, zurg, dan perintah-perintah kamu sendiri akan menghubungi rex lewat alamat itu.
+Cari IP LAN rex, alamatnya di jaringan rumah Anda. Di Linux `hostname -I` mencetak beberapa alamat: pilih yang ada di jaringan rumah Anda, bukan yang diawali `172.17.` (Docker) atau `100.` (Tailscale). Di macOS `ipconfig getifaddr en0` mencetaknya (`en1` jika itu kosong). Di Windows `ipconfig` menampilkannya sebagai **IPv4 Address** di bawah adapter Wi-Fi atau Ethernet Anda. **Halaman ini menulisnya sebagai `192.168.1.20` di mana-mana: ganti dengan milik Anda.** Aplikasi Plex, zurg, dan perintah Anda sendiri menjangkau rex di alamat itu.
 
-Plex Media Server berjalan di mesin yang sama? Akhiri start command rex di bawah dengan `--port 32500`, dan pakai `32500` di mana pun perintah atau pengaturan menulis `32400`, termasuk aturan firewall Windows. Plex sudah memakai port 32400 dan port yang dipakai aplikasi untuk menemukan server. Di port lain, rex membiarkan port-port itu untuk Plex. Aplikasi Plex kamu nanti akan menampilkan dua server dengan nama mesin yang sama: rex adalah yang dibagikan kepada kamu, dengan nama akun baru di sebelahnya. Setelah rex ada di akun Plex-nya ([langkah 3](#step-3-add-it-to-a-plex-account)), kamu bisa mengganti namanya. Masuk ke Plex sebagai akun itu, buka **Settings** rex, **General**, ubah **Friendly name**, lalu simpan. Setelah itu restart rex seperti di bawah. Aplikasi Plex akan menampilkannya dengan nama baru setelah restart.
+**Plex Media Server berjalan di mesin yang sama?** Akhiri perintah start rex di bawah dengan `--port 32500` dan gunakan `32500` di mana pun perintah atau pengaturan menyebut `32400`, termasuk aturan firewall Windows: Plex sudah memakai port 32400 dan port yang digunakan aplikasi untuk menemukan server, dan di port lain rex tidak mengganggu itu. Aplikasi Plex Anda kemudian akan mencantumkan dua server dengan nama mesin: rex adalah yang dibagikan kepada Anda, dengan nama akun baru di sebelahnya. Setelah rex masuk ke akun Plex-nya ([langkah 3](#step-3-add-it-to-a-plex-account)), Anda bisa menggantinya namanya: masuk ke Plex sebagai akun itu, buka **Settings** rex, **General**, ubah **Friendly name** dan simpan, lalu restart rex seperti di bawah. Aplikasi Plex akan menampilkannya dengan nama baru setelah restart.
 
-Sekarang jadikan ini sebagai service:
+Sekarang jadikan rex sebagai layanan:
 
 +++ Linux
 Buat `~/.config/systemd/user/rex.service`:
@@ -129,9 +129,9 @@ systemctl --user enable --now rex
 journalctl --user -u rex -f
 ```
 
-Start command rex adalah baris `ExecStart`, dan key ditaruh di `~/rex/rex.env`, satu `NAME=value` per baris. Setelah ada perubahan, jalankan `systemctl --user daemon-reload && systemctl --user restart rex` untuk restart rex. `journalctl --user -u rex -f` menampilkan log-nya.
+**Perintah start** rex adalah baris `ExecStart`, dan kunci ditulis di `~/rex/rex.env`, satu `NAME=value` per baris. Setelah perubahan, `systemctl --user daemon-reload && systemctl --user restart rex` me-restart rex. `journalctl --user -u rex -f` menampilkan lognya.
 +++ macOS
-`run.sh` menjalankan rex di foldernya, dan LaunchAgent menjalankan `run.sh` saat kamu login:
+`run.sh` menjalankan rex di foldernya, dan LaunchAgent menjalankan `run.sh` saat Anda log in:
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -151,11 +151,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-Start command rex adalah baris terakhir di `~/rex/run.sh`, dan key ditaruh di `~/rex/rex.env`, satu `NAME=value` per baris. Setelah ada perubahan, jalankan `launchctl kickstart -k gui/$(id -u)/com.rex` untuk restart rex. `tail -f ~/rex/rex.log` menampilkan log-nya.
+**Perintah start** rex adalah baris terakhir `~/rex/run.sh`, dan kunci ditulis di `~/rex/rex.env`, satu `NAME=value` per baris. Setelah perubahan, `launchctl kickstart -k gui/$(id -u)/com.rex` me-restart rex. `tail -f ~/rex/rex.log` menampilkan lognya.
 
-rex berjalan selama kamu login di Mac. Untuk Mac yang restart sendiri, nyalakan automatic login (**System Settings**, **Users & Groups**). Kalau firewall macOS aktif, izinkan rex saat macOS menanyakannya, atau tambahkan `~/rex/rex` di **Options** firewall.
+rex berjalan selama Anda log in ke Mac. Untuk Mac yang restart sendiri, aktifkan automatic login (**System Settings**, **Users & Groups**). Jika firewall macOS aktif, izinkan rex saat macOS memintanya, atau tambahkan `~/rex/rex` di **Options** firewall.
 +++ Windows
-Buka PowerShell **sebagai administrator** dan pergi ke folder rex dengan `cd $HOME\rex`. Pertama, buat `run.cmd`, yang menjalankan rex di foldernya dan menulis log-nya ke `rex.log`. Notepad akan menawarkan untuk membuat file-nya:
+Buka PowerShell **sebagai administrator** dan pindah ke folder rex dengan `cd $HOME\rex`. Pertama buat `run.cmd`, yang menjalankan rex di foldernya dan menulis lognya ke `rex.log`. Notepad akan menawarkan untuk membuat file tersebut:
 
 ```powershell
 notepad run.cmd
@@ -167,25 +167,28 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-Simpan. Lalu izinkan jaringan kamu lewat Windows Firewall ke port rex dan dua port discovery, dan start rex sekarang serta setiap kali kamu login:
+Simpan. Lalu izinkan jaringan Anda melalui Windows Firewall ke port rex dan dua port penemuan, dan minta Windows menjalankan rex di latar belakang sejak startup, baik Anda log in maupun tidak:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $settings
+$boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
+$watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
+Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-Start command rex adalah baris `rex.exe` di `run.cmd`, dan key ditaruh di atasnya, satu `set NAME=value` per baris. Setelah ada perubahan, jalankan `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` untuk restart rex. `Get-Content $HOME\rex\rex.log -Wait` menampilkan log-nya.
+**Perintah start** rex adalah baris `rex.exe` di `run.cmd`, dan kunci ditulis di atasnya, satu `set NAME=value` per baris. Setelah perubahan, `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` di PowerShell sebagai administrator me-restart rex. `Get-Content $HOME\rex\rex.log -Wait` menampilkan lognya.
 
-Menjalankan rex secara manual di PowerShell? Maka log-nya hanya ada di jendela itu, tanpa `rex.log`, dan tidak ada task yang menjalankannya setelah reboot. rex menyimpan database dan klaimnya di folder tempat ia dijalankan, jadi rex yang dijalankan dari folder lain akan menjadi server baru yang belum diklaim. Hentikan dengan Ctrl+C, lalu jalankan lagi dari folder rex dengan flag yang sama. Atau, lebih baik, atur task di atas.
+Sudah menjalankan rex secara manual di PowerShell? Maka lognya hanya ada di jendela itu, tanpa `rex.log`, dan tidak ada task yang menjalankannya setelah reboot. rex menyimpan database dan klaimnya di folder tempat ia dijalankan, sehingga rex yang dijalankan dari folder lain adalah server baru yang belum diklaim. Hentikan dengan Ctrl+C, lalu jalankan lagi dari folder rex dengan flag yang sama, atau lebih baik, siapkan task di atas.
 
-rex berjalan selama kamu login ke Windows, di jendela tersendiri. Biarkan jendela itu terbuka. Di PowerShell, ketik `curl.exe` di mana pun halaman ini menulis `curl`, karena `curl` bawaan Windows PowerShell adalah perintah yang berbeda.
+rex berjalan tanpa jendela, jadi tidak ada yang bisa tertutup tidak sengaja: Windows menjalankannya satu menit setelah boot, baik Anda log in maupun tidak, dan pemicu kedua menjalankannya lagi dalam 5 menit jika ia berhenti. Sudah menyiapkan rex dengan task lama yang menjalankannya saat logon di jendela? Hapus task itu dulu, di PowerShell sebagai administrator, dengan `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, lalu jalankan blok di atas. Di PowerShell, ketik `curl.exe` di mana pun halaman ini menulis `curl`: `curl` bawaan Windows PowerShell adalah perintah yang berbeda.
 +++
 
-**Yang harus kamu lihat.** Di antara baris-baris pertama:
+**Apa yang harus Anda lihat.** Di antara baris-baris pertama:
 
 ```
 INFO    seeded rex.db: an empty library named yourhost, machine=...
@@ -194,7 +197,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-rex memberi nama dirinya sesuai nama mesin, dan aplikasi Plex kamu akan menampilkan nama itu. `no source yet` itu normal: zurg belum diberi tahu tentang rex. Biarkan log tetap terbuka.
+rex menamai dirinya sesuai mesin; aplikasi Plex Anda menampilkan nama itu. `no source yet` itu wajar: zurg belum diberi tahu tentang rex. Biarkan log tetap terbuka.
 
 ## Langkah 3. Tambahkan ke akun Plex {#step-3-add-it-to-a-plex-account}
 
@@ -312,26 +315,26 @@ Dashboard zurg menunjukkan apa yang dilakukannya untuk setiap rilis: buka rilis 
 
 ## Langkah 5. Tonton sesuatu {#step-5-watch-something}
 
-**Fungsinya.** Membuka rex di aplikasi Plex, sama seperti kamu membuka server Plex lain.
+**Apa yang dilakukannya.** Membuka rex di aplikasi Plex, sama seperti saat membuka server Plex mana pun.
 
-**Kenapa ini penting.** Ini inti dari seluruh setup. Ini juga membuktikan mata rantai terakhir: rex membaca file dari zurg saat kamu sedang menonton.
+**Mengapa penting.** Inilah tujuan dari seluruh penyiapan ini. Ini juga membuktikan mata rantai terakhir: rex membaca file dari zurg saat kamu menonton.
 
-Buka aplikasi Plex (bukan browser web) di ponsel, TV, atau komputer **yang ada di jaringan rumah yang sama**. rex muncul di bawah nama mesin itu, dengan **Movies** dan **TV Shows**. Pilih film lalu tekan play.
+Buka aplikasi Plex (bukan browser web) di ponsel, TV, atau komputer **di jaringan rumah yang sama**. rex akan muncul di bawah nama mesinnya, dengan **Movies** dan **TV Shows**. Pilih film dan tekan play.
 
-![Aplikasi Plex yang menampilkan Movies dan TV Shows dari server rex di sidebar, di samping grid film](../assets/rex/10-plex-server-libraries.webp)
+![Aplikasi Plex yang menampilkan Movies dan TV Shows milik server rex di sidebar, di sebelah grid film](../assets/rex/10-plex-server-libraries.webp)
 
-Di rumah, tidak perlu tambahan apa pun: aplikasi Plex menemukan rex lewat fitur penemuan lokal milik Plex dan terhubung melalui jaringanmu. Perangkatnya harus berada di jaringan yang sama dengan rex (bukan Wi-Fi tamu atau VLAN terpisah). Penemuan berjalan di port UDP 32410 dan 32414, jadi firewall di mesin rex harus mengizinkannya (di Windows, aturan firewall di langkah 2 sudah mengurusnya). rex menjawab penemuan saat memakai port 32400. Kalau kamu memindahkan rex ke 32500 karena Plex berjalan di mesin yang sama, penemuan diserahkan ke Plex itu, dan aplikasi menemukan rex lewat akun Plex tempat rex [dibagikan](#share-it-with-your-own-account). app.plex.tv di browser web juga berfungsi di rumah, lewat alamat HTTPS yang diberikan [rex-direct](#rex-direct) ke rex setelah diklaim (rex nightly 2026.11.02 atau lebih baru). Pertama kali, Chrome akan bertanya apakah app.plex.tv boleh mengakses perangkat di jaringan lokal: izinkan. `http://192.168.1.20:32400/web` bukan Plex Web: rex tidak punya aplikasi web sendiri, dan halaman itu hanya memberi tahu apakah rex sudah diklaim dan di mana kamu bisa menonton.
+Di rumah tidak perlu tambahan apa pun: aplikasi Plex menemukan rex dengan fitur penemuan lokal milik Plex dan tersambung ke rex lewat jaringanmu. Itu mensyaratkan perangkat berada di jaringan yang sama dengan rex (bukan Wi-Fi tamu atau VLAN terpisah). Penemuan berjalan di port UDP 32410 dan 32414, jadi firewall di mesin rex harus mengizinkannya (di Windows, aturan firewall pada langkah 2 sudah mencakupnya). rex menjawab penemuan saat ia memakai port 32400. Jika kamu memindahkan rex ke 32500 karena Plex berjalan di mesin yang sama, penemuan diserahkan ke Plex itu, dan aplikasi menemukan rex lewat akun Plex tempat ia [dibagikan](#share-it-with-your-own-account). app.plex.tv di browser web juga berfungsi di rumah, lewat alamat HTTPS yang diberikan [rex-direct](#rex-direct) ke rex setelah diklaim (rex nightly 2026.11.02 atau yang lebih baru). Pertama kali, Chrome menanyakan apakah app.plex.tv boleh mengakses perangkat di jaringan lokalmu: izinkan. `http://192.168.1.20:32400/web` bukan Plex Web: rex tidak punya aplikasi web sendiri, dan halaman itu hanya menunjukkan apakah rex sudah diklaim dan ke mana harus menonton.
 
-**Yang seharusnya kamu lihat.** Poster, judul, dan tahun seperti di server Plex mana pun, dan filmnya bisa diputar.
+**Apa yang seharusnya kamu lihat.** Poster, judul, dan tahun seperti di server Plex mana pun, dan filmnya diputar.
 
 Ada dua hal yang mungkin kamu temui:
 
-- **"yourhost server is unclaimed and not secure".** Aplikasi Plex menampilkan ini untuk server mana pun yang belum ada di akun Plex, dan rex tidak akan memutar apa pun sampai server itu masuk ke akun. Lakukan [langkah 3](#step-3-add-it-to-a-plex-account). Jangan tekan **Claim it now** saat kamu login sebagai diri sendiri: itu akan mendaftarkan rex ke akun pribadimu.
-- **"This server is not powerful enough to convert video".** Kalau semua judul gagal di semua perangkat, lihat log rex tepat setelah kamu menekan Play: `upstream failed` atau `502` di sana berarti rex tidak bisa menjangkau zurg, dan FFmpeg tidak akan memperbaikinya. Baris `upstream failed` di [Ketika ada yang salah](#when-something-is-wrong) menjelaskan apa yang harus dilakukan. Kalau hanya beberapa file yang gagal, sering kali hanya di browser web, berarti perangkatnya tidak bisa memutar file itu apa adanya, biasanya karena suara AC3 atau DTS. Aplikasi Plex di TV dan ponsel memutar sebagian besar file apa adanya. Untuk memutar semuanya di mana saja, atur [Converting video](#converting-video-optional).
+- **"yourhost server is unclaimed and not secure".** Aplikasi Plex mengatakan ini tentang server mana pun yang belum ada di akun Plex, dan rex tidak memutar apa pun sampai ia ada di akun. Lakukan [langkah 3](#step-3-add-it-to-a-plex-account). Jangan tekan **Claim it now** saat masuk sebagai dirimu sendiri: itu mendaftarkan rex ke akunmu sendiri.
+- **"This server is not powerful enough to convert video".** Jika setiap judul gagal di setiap perangkat, lihat log rex tepat setelah kamu menekan Play: baris `upstream failed` atau `502` di sana berarti rex tidak bisa menjangkau zurg, dan FFmpeg tidak akan memperbaikinya. Baris `upstream failed` pada [Saat ada yang salah](#when-something-is-wrong) menjelaskan apa yang harus dilakukan. Jika hanya beberapa file yang gagal, sering kali hanya di browser web, perangkat tidak bisa memutarnya apa adanya, sering kali karena suara AC3 atau DTS. Aplikasi Plex di TV dan ponsel memutar sebagian besar file apa adanya. Untuk memutar semuanya di mana saja, siapkan [Konversi video](#converting-video-optional).
 
-Folder zurg selain `movies` dan `shows`, misalnya `anime`, tidak perlu apa-apa: setiap file masuk ke **Movies** atau **TV Shows** sesuai dengan jenis yang dikatakan zurg. File yang tidak bisa dikenali zurg sebagai episode akan menunggu di **Movies**.
+Folder zurg selain `movies` dan `shows`, seperti `anime`, tidak memerlukan apa pun: setiap file masuk ke **Movies** atau **TV Shows** sesuai yang dikatakan zurg. File yang tidak bisa dikenali zurg sebagai episode akan menunggu di **Movies**.
 
-Untuk memberi folder-folder itu library sendiri, tambahkan `rex_movies` di bawahnya di `config.yml` zurg untuk folder film, `rex_shows` untuk folder serial, dan keduanya hanya jika folder itu berisi keduanya, di samping filter-nya, lalu restart zurg seperti di [langkah 4](#step-4-connect-zurg-to-rex). Setiap opsi membuat satu library, termasuk library kosong, jadi folder film dengan `rex_shows` akan menghasilkan library TV yang kosong. DMM menempatkan sebagian file dalam sebuah folder sebagai film dan sebagian sebagai episode, dan jenis yang tidak punya judul sendiri akan masuk ke **Movies** atau **TV Shows**:
+Untuk memberi salah satu folder itu pustaka sendiri, tambahkan `rex_movies` di bawahnya dalam `config.yml` zurg untuk folder berisi film, `rex_shows` untuk folder berisi serial, dan keduanya hanya jika folder itu berisi keduanya, di sebelah filter-nya, lalu mulai ulang zurg seperti di [langkah 4](#step-4-connect-zurg-to-rex). Setiap kunci membuat satu pustaka, termasuk pustaka kosong, jadi folder film dengan `rex_shows` akan mendapat pustaka TV yang kosong. DMM menempatkan sebagian file dalam folder sebagai film dan sebagian sebagai episode, dan jenis yang tidak punya judul sendiri masuk ke **Movies** atau **TV Shows**:
 
 ```yaml
 directories:
@@ -342,19 +345,19 @@ directories:
     rex_movies: Films
 ```
 
-Setelah zurg selesai dimuat, rex membuat **Anime**, **Anime Movies**, dan **Films**, lalu memindahkan apa yang sudah ditampilkannya dari `anime` ke dalamnya apa adanya: riwayat tontonan, Fix Match, dan edit ikut terbawa. Plex Web yang terbuka langsung menampilkannya di bawah **More** di sidebar, dan kamu bisa menyematkannya. Bagikan ke akunmu sendiri seperti di [langkah 3](#share-it-with-your-own-account). Kamu bebas mengganti nama library di aplikasi Plex. Kalau kamu menghapus satu library, library itu tetap terhapus, dan file-filenya kembali ke **Movies** atau **TV Shows**, sampai kamu menambahkannya lagi dengan **Add Library**, yang daftar foldernya menampilkan folder-folder zurg. Menghapus `rex_shows` atau `rex_movies` dari config zurg nanti tidak menghapus library yang sudah dibuat rex untuknya, baik kosong maupun tidak: hapus sendiri di aplikasi Plex, dengan login sebagai akun baru. Kalau library tidak muncul, log zurg atau log rex akan menjelaskan alasannya.
+Setelah zurg dimuat, rex membuat **Anime**, **Anime Movies**, dan **Films** dan memindahkan isi `anime` yang sudah ditampilkan ke dalamnya apa adanya: riwayat tontonan, Fix Match, dan suntingan ikut terbawa. Plex Web yang terbuka langsung menampilkannya di bawah **More** di sidebar-nya, tempat kamu bisa menyematkannya. Bagikan ke akunmu sendiri seperti di [langkah 3](#share-it-with-your-own-account). Ganti namanya di aplikasi Plex sesuka hati. Jika kamu menghapus satu pustaka, ia tetap terhapus, dan file-nya kembali ke **Movies** atau **TV Shows**, sampai kamu menambahkannya lagi lewat **Add Library**, yang daftar foldernya menampilkan folder-folder zurg. Menghapus `rex_shows` atau `rex_movies` dari config zurg nanti tetap menyisakan pustaka yang dibuat rex untuknya, kosong atau tidak: hapus di aplikasi Plex, masuk sebagai akun baru. Jika sebuah pustaka tidak muncul, log zurg atau log rex akan menjelaskan alasannya.
 
-![Pemilih folder di Add Library yang menampilkan folder anime, kids, dan movies dari sumber](../assets/rex/14-plex-add-library-folders.webp)
+![Pemilih folder Add Library menampilkan folder dari sumber: anime, kids, dan movies](../assets/rex/14-plex-add-library-folders.webp)
 
-!!!warning Menghapus di aplikasi Plex juga menghapus dari akun debrid kamu
-Saat login sebagai akun baru, **Delete** pada film atau episode juga menghapus file-nya di zurg, dan zurg menghapus torrent dari akun debrid kamu begitu tidak ada lagi file darinya yang tersisa. Akun yang dibagikan ke rex, termasuk akunmu, tidak bisa menghapus. Untuk mematikan fitur hapus: di app.plex.tv saat login sebagai akun baru, buka **Settings**, **Library** milik server rex, **Show Advanced**, hilangkan centang **Allow media deletion**, lalu simpan. rex kemudian menolak semua penghapusan.
+!!!warning Menghapus di aplikasi Plex menghapus dari akun debrid kamu
+Saat masuk sebagai akun baru, **Delete** pada film atau episode juga menghapus file-nya di zurg, dan zurg menghapus torrent dari akun debrid kamu begitu tidak ada lagi file-nya yang tersisa. Akun tempat rex dibagikan, termasuk akunmu, tidak bisa menghapus. Untuk mematikan penghapusan: di app.plex.tv sebagai akun baru, buka **Settings**, **Library** milik server rex, **Show Advanced**, hilangkan centang **Allow media deletion**, lalu simpan. rex kemudian menolak setiap penghapusan.
 !!!
 
 ![Pengaturan Library server rex dengan Show Advanced terbuka dan Allow media deletion diberi garis tepi](../assets/rex/32-plex-allow-media-deletion.webp)
 
-Judul yang keluar dari akun debrid kamu lewat jalur lain, dihapus di sana atau oleh zurg, akan masuk ke tempat sampah library di rex seperti di Plex: judul itu tetap ada, tidak tersedia, beserta riwayat tontonannya, dan kembali seperti semula kalau zurg memilikinya lagi. **Empty Trash** di library menghapusnya selamanya, dan **Empty trash automatically after every scan** (Settings, Library) melakukannya otomatis; opsi ini dimatikan secara default.
+Judul yang keluar dari akun debrid kamu dengan cara lain, dihapus di sana atau oleh zurg, masuk ke tong sampah pustaka di rex seperti di Plex: ia tetap ada, tidak tersedia, beserta riwayat tontonannya, dan kembali seperti semula jika zurg memilikinya lagi. **Empty Trash** pada pustaka menghapusnya selamanya, dan **Empty trash automatically after every scan** (Settings, Library) melakukannya sendiri; opsi ini dimatikan secara bawaan.
 
-**Backup** `rex.db` di folder rex (berisi library, riwayat tontonan, dan login zurg-mu, jadi jaga kerahasiaannya) dan, setelah kamu punya, `claim_state.json` dan `rex-direct.json` (klaim, dan kunci sertifikat rex-direct):
+**Cadangkan** `rex.db` di folder rex (berisi pustaka, riwayat tontonan, dan login zurg-mu, jadi jaga kerahasiaannya) dan, jika sudah ada, `claim_state.json` dan `rex-direct.json` (klaim, dan kunci sertifikat rex-direct):
 
 +++ Linux dan macOS
 ```bash
@@ -364,21 +367,21 @@ sqlite3 ~/rex/rex.db ".backup $HOME/rex-backup/rex.db"
 cp ~/rex/*.json ~/rex-backup/
 ```
 +++ Windows
-Windows tidak punya `sqlite3`, jadi hentikan rex sebentar lalu salin `rex.db` bersama dua file di sebelahnya yang namanya diawali sama:
+Windows tidak punya `sqlite3`, jadi di PowerShell sebagai administrator hentikan rex sebentar, dengan task-nya dinonaktifkan agar tidak menyalakan rex lagi di tengah penyalinan, lalu salin `rex.db` bersama dua file di sebelahnya yang namanya diawali sama:
 
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 New-Item -ItemType Directory -Force $HOME\rex-backup | Out-Null
 Copy-Item $HOME\rex\rex.db*, $HOME\rex\*.json $HOME\rex-backup
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++
 
-Di Docker, file-filenya ada di `~/rex/config`, yang hanya bisa dibaca root. Backup dari dalam container dengan `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"`, lalu `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/`.
+Di Docker, file-file itu berada di `~/rex/config`, yang hanya bisa dibaca root. Cadangkan dari dalam container dengan `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"`, lalu `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/`.
 
 [Pulihkan cadangan](#restore-a-backup) mengembalikannya.
 
-Selesai. Bagian-bagian di bawah ini bersifat opsional.
+Kamu sudah selesai. Bagian di bawah ini bersifat opsional.
 
 ## Gunakan di luar rumah (opsional) {#use-it-outside-your-home-optional}
 
@@ -704,7 +707,7 @@ rex-nya feed API, yang didorong oleh zurg, tidak memerlukan password. API ini ha
 ## Memperbarui {#updating}
 
 - **zurg:** seperti di [langkah 1](#step-1-install-zurg).
-- **rex:** rex tidak pernah memperbarui dirinya sendiri. Jalankan lagi blok unduh di [langkah 2](#step-2-install-rex) (blok ini mengganti program dan `data/`, dan membiarkan `rex.db`, kunci kamu, `claim_state.json`, dan `rex-direct.json` tetap utuh), lalu mulai ulang rex seperti yang ditunjukkan langkah 2. Di Windows, jalankan `Stop-Process -Name rex` sebelum blok unduh, karena Windows tidak mengizinkan `rex.exe` yang sedang berjalan diganti, dan `Start-ScheduledTask rex` setelah blok unduh. Kalau setelah itu rex berhenti dengan `unrecognized arguments`, hapus flag yang disebutkan dari perintah start rex: rex sudah tidak punya flag tersebut lagi.
+- **rex:** rex tidak pernah memperbarui dirinya sendiri. Jalankan lagi blok unduh di [langkah 2](#step-2-install-rex) (blok itu menggantikan program dan `data/`, dan membiarkan `rex.db`, kunci Anda, `claim_state.json`, serta `rex-direct.json` tetap utuh), lalu mulai ulang rex seperti yang ditunjukkan langkah 2. Di Windows, di PowerShell sebagai administrator, jalankan `Disable-ScheduledTask rex; Stop-Process -Name rex` sebelum blok unduh, karena Windows tidak mengizinkan `rex.exe` yang sedang berjalan diganti, dan tugas terjadwal akan menjalankan rex lagi. Jalankan `Enable-ScheduledTask rex; Start-ScheduledTask rex` setelah blok unduh. Jika rex kemudian keluar dengan `unrecognized arguments`, hapus flag yang disebutkan dari perintah start rex, karena rex sudah tidak memilikinya.
 
 ## Nanti: pulihkan, pindahkan, hapus {#later-restore-move-remove}
 
@@ -728,10 +731,10 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 ```
 +++ Windows
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 Remove-Item $HOME\rex\rex.db*
 Copy-Item $HOME\rex-backup\* $HOME\rex
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++ Docker
 ```bash

@@ -32,7 +32,7 @@ Envía `kind` y los ids del título: un id de IMDb (`tt...`) o de TMDB de la pel
 | `forced`, `hearing_impaired` | `true` para marcarlo así |
 | `size` | Su tamaño en bytes. rex vuelve a leer el archivo solo cuando su ruta es nueva o su tamaño cambió |
 
-**Qué deberías ver.** El video muestra un subtítulo **English (SRT External)**. Si omites `subtitles`, se mantiene lo que enviaste antes; `[]` elimina los tuyos (un subtítulo subido o descargado se conserva). Un archivo que rex no puede leer se deja fuera y se registra en el log, y el video se sigue reproduciendo.
+**Qué deberías ver.** El video muestra un subtítulo **English (SRT External)**. Si omites `subtitles`, se mantiene lo que enviaste antes; `[]` elimina los tuyos (un subtítulo subido o descargado se conserva). Un archivo que rex no puede leer se deja fuera y se registra en el log, y el video se acepta igualmente.
 
 ## Tráilers y otros extras {#trailers-and-other-extras}
 
@@ -105,11 +105,11 @@ rex responde `"unchanged": 1`. Cuando no tiene ese `probe` (un video nuevo, o un
 {"created": 0, "updated": 0, "held": 0, "unchanged": 0, "wants": ["films/Big Buck/film.mkv"]}
 ```
 
-Envía de nuevo esos elementos con su `media_info`. Una instantánea cuenta un elemento deseado como enviado, así que nunca se elimina por ello. Comprueba que tu rex lo admite: la respuesta a [registering](addons.md#step-2-register-with-rex) lista `"features": ["probe_digest"]`.
+Envía de nuevo esos elementos con su `media_info`. Una instantánea cuenta un elemento deseado como enviado, así que nunca se elimina por ello. Comprueba que tu rex lo admite: la respuesta a [el registro](addons.md#step-2-register-with-rex) lista `"features": ["probe_digest"]`.
 
 ## Lo que la gente arregló: Fix Match {#what-people-fixed-fix-match}
 
-**Qué hace.** Le indica a tu addon cuáles de sus vídeos alguien asignó a mano en una app de Plex (Fix Match), para que a partir de ahí los pueda enviar directamente.
+**Qué hace.** Le indica a tu addon cuáles de sus vídeos alguien asignó a mano en una app de Plex (Fix Match), para que a partir de ahí los pueda enviar correctamente.
 
 ```bash
 curl -s http://192.168.1.20:32400/rex/feed/myaddon/matches
@@ -123,7 +123,7 @@ Cada entrada es un `release` (una carpeta, a menos que envíes `release`) y los 
 
 ## Quitar tu addon {#removing-your-addon}
 
-**Qué hace.** Quita tu addon y todo lo que envió desde rex, sin tocar sus archivos.
+**Qué hace.** Quita de rex tu addon y todo lo que envió, sin tocar sus archivos.
 
 Hace dos solicitudes: la primera indica cuánto se eliminaría y da un enlace válido durante cinco minutos; la segunda lo borra.
 
@@ -138,4 +138,4 @@ El historial de reproducción se borra junto con las filas. Registrarlo y enviar
 
 ## Quién puede enviar a rex {#who-may-send-to-rex}
 
-rex's feed (`/rex/sources` y `/rex/feed`) no requiere token. Solo responde a programas que estén en la propia máquina de rex, en tu red doméstica (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x` y direcciones IPv6 privadas) y en Tailscale (`100.64-127.x.x`). Para cualquier otro, esa ruta no existe, incluso si reenvías el puerto de rex para rex-direct o lo dejas entrar por IPv6. Un reverse proxy en la máquina de rex accede a ella como un programa local, así que si pones uno delante de rex, bloquea `/rex/` ahí.
+El feed de rex (`/rex/sources` y `/rex/feed`) no requiere token. Solo responde a programas que estén en la propia máquina de rex, en tu red doméstica (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x` y direcciones IPv6 privadas) y en Tailscale (`100.64-127.x.x`). Para cualquier otro, esa ruta no existe, incluso si reenvías el puerto de rex para rex-direct o lo dejas entrar por IPv6. Un reverse proxy en la máquina de rex accede a ella como un programa local, así que si pones uno delante de rex, bloquea `/rex/` ahí.

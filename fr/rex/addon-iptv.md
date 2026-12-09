@@ -283,7 +283,7 @@ L'addon vérifie la playlist et renvoie le guide toutes les 30 minutes. Pour le 
 - **Flux qui ne sont pas HLS.** Beaucoup de fournisseurs proposent aussi chaque chaîne en MPEG-TS (`.ts`). rex accepte une chaîne en direct sous forme de flux HLS (`.m3u8`), donc cet addon ignore les autres : demandez à votre fournisseur des liens HLS (souvent `output=m3u8` dans l'URL de la playlist).
 - **Vos propres numéros.** Modifiez les numéros dans `~/.rex-iptv.json` pendant que l'addon est arrêté ; le prochain cycle les enverra.
 - **Logos.** `tvg-logo` devient l'image de la chaîne dans sa bibliothèque. La grille du guide affiche les numéros et les noms.
-- **Un guide d'ailleurs.** Tout ce qui connaît le programme peut alimenter `guide` : une API JSON de fournisseur, un calendrier sportif, une boucle fixe. rex-live-sports construit des guides à partir du scoreboard d'ESPN, voir [Live TV avec rex](live-tv.md).
+- **Un guide d'ailleurs.** Tout ce qui connaît le programme peut alimenter `guide` : une API JSON de fournisseur, un calendrier sportif, une boucle fixe. rex-live-sports construit des guides à partir du tableau des scores d'ESPN, voir [Live TV avec rex](live-tv.md).
 
 ## Dépannage {#troubleshooting}
 

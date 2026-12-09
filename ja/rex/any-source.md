@@ -44,13 +44,13 @@ rex は個人利用であれば無料です（PolyForm Noncommercial）。スポ
 
 ## ステップ 1. rex をインストール {#step-1-install-rex}
 
-**何をするか。** rex を `~/rex`（Windows では `$HOME\rex`）にダウンロードして、サービスとして起動します。後の手順に必要なものはすべて揃います。この後の手順では再起動は不要です。再起動が必要なのは、下のオプションのセクションだけです。
+**内容。** `~/rex`(Windows では `$HOME\rex`)に rex をダウンロードし、後の手順に必要なものをすべて揃えてサービスとして起動します。この後の手順では再起動は不要です。再起動が必要なのは、このページ後半にあるオプションのセクションだけです。
 
-**なぜ大切か。** rex は Plex アプリが通信する相手です。最初に起動すると `rex.db` が作られます。このファイルには、ライブラリ、アプリから送られてくるすべてのデータ、視聴履歴が入ります。
+**重要な理由。** rex は Plex アプリが通信する相手です。最初の起動時に `rex.db` が作られ、ここにライブラリ、アプリから送られたすべてのデータ、視聴履歴が保存されます。
 
-Linux では、代わりに rex の Docker イメージを使うこともできます。[Docker で rex を動かす](#run-rex-in-docker) を見てください。
+Linux では、rex の Docker イメージを代わりに使うこともできます。[Docker で rex を実行](#run-rex-in-docker) を参照してください。
 
-+++ Linux と macOS
++++ Linux and macOS
 ```bash
 mkdir -p ~/rex && cd ~/rex
 TAG=$(curl -fsSL 'https://api.github.com/repos/debridmediamanager/rex/releases?per_page=1' | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)
@@ -58,7 +58,7 @@ P=$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 curl -fL "https://github.com/debridmediamanager/rex/releases/download/$TAG/rex-$TAG-$P.tar.gz" | tar xz --strip-components=1
 ```
 +++ Windows
-PowerShell で次を実行します:
+PowerShell で実行します:
 
 ```powershell
 New-Item -ItemType Directory -Force $HOME\rex | Out-Null; cd $HOME\rex
@@ -68,13 +68,13 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-これで、お使いのマシン向けの rex の最新ビルド（通常はナイトリービルド）が取得されます。
+これで、お使いのマシン向けの rex の最新ビルド(通常は nightly)が取得されます。
 
-rex の LAN IP、つまりご自宅ネットワーク上のアドレスを調べます。Linux では `hostname -I` がいくつか表示します。ご自宅ネットワーク用のものを選んでください。`172.17.`（Docker）や `100.`（Tailscale）で始まるものは選ばないでください。macOS では `ipconfig getifaddr en0` で表示されます（何も表示されなければ `en1`）。Windows では `ipconfig` の出力に、Wi-Fi または Ethernet のアダプターの下で **IPv4 Address** として表示されます。**このページでは、すべての箇所で `192.168.1.20` と書いています。ご自身のアドレスに置き換えてください。** Plex アプリ、お使いのアプリ、そして手元のコマンドは、すべてそのアドレスで rex に接続します。
+rex の LAN IP(ホームネットワーク上のアドレス)を確認します。Linux では `hostname -I` が複数の値を表示するので、ホームネットワーク側のものを選んでください。`172.17.` で始まるもの(Docker)や `100.` で始まるもの(Tailscale)は除外します。macOS では `ipconfig getifaddr en0` で表示されます(何も表示されなければ `en1` を試してください)。Windows では `ipconfig` を実行し、Wi-Fi または Ethernet アダプターの **IPv4 Address** を確認します。**このページでは、ここで確認した IP を一律 `192.168.1.20` と書いています。ご自身の IP に読み替えてください。** Plex アプリ、お使いのアプリ、そしてご自身のコマンドは、この IP で rex にアクセスします。
 
-**同じマシンで Plex Media Server も動かしていますか？** 下の rex の起動コマンドの末尾に `--port 32500` を付け、コマンドや設定で `32400` と書いてある箇所はすべて `32500` にしてください。Windows のファイアウォールルールも同様です。Plex はすでにポート 32400 と、アプリがサーバーを探すのに使うポートを確保しています。別のポートなら、rex はそれらを Plex に任せます。その後、アプリにはマシン名の付いたサーバーが2つ表示されます。共有されているのが rex で、その横に新しいアカウントの名前が表示されます。rex が Plex アカウントに登録されたら（[手順 3](#step-3-add-it-to-a-plex-account)）、名前を変更できます。そのアカウントで Plex にサインインした状態で、rex の **Settings** → **General** を開き、**Friendly name** を変更して保存してください。その後、下の方法で rex を再起動します。再起動後、Plex アプリには新しい名前で表示されます。
+**同じマシンで Plex Media Server も動かしていますか?** 下の起動コマンドの末尾に `--port 32500` を付け、コマンドや設定で `32400` と書かれている箇所(Windows ファイアウォールのルールを含む)はすべて `32500` に置き換えてください。Plex はすでにポート 32400 と、アプリがサーバーを探すためのポートを使用しています。32400 以外のポートで動かすと、rex はそれらのポートを Plex に任せます。この設定にすると、アプリには同じマシン名のサーバーが 2 つ表示されます。共有されているほうが rex で、その横に新しいアカウント名が付きます。rex を Plex アカウントに紐付けたら([手順 3](#step-3-add-it-to-a-plex-account))、名前を変更できます。その Plex アカウントでサインインした状態で rex の **Settings**、**General** を開き、**Friendly name** を変更して保存してください。その後、下記の方法で rex を再起動すると、Plex アプリに新しい名前が表示されます。
 
-では、サービスとして登録します:
+ここからサービスとして登録します:
 
 +++ Linux
 `~/.config/systemd/user/rex.service` を作成します:
@@ -107,9 +107,9 @@ sudo loginctl enable-linger "$USER"
 journalctl --user -u rex -f
 ```
 
-rex の**起動コマンド**は `ExecStart` の行です。キーは `~/rex/rex.env` に、1行に1つ `NAME=value` の形式で書きます。変更後は `systemctl --user daemon-reload && systemctl --user restart rex` で rex を再起動します。`journalctl --user -u rex -f` でログを表示できます。`loginctl enable-linger` を実行すると、ログアウトしても rex が動き続けます。
+rex の **起動コマンド** は `ExecStart` の行です。キーは `~/rex/rex.env` に、1 行に 1 つずつ `NAME=value` の形式で書きます。変更後は `systemctl --user daemon-reload && systemctl --user restart rex` で rex を再起動します。`journalctl --user -u rex -f` でログを確認できます。ログアウト後も rex を動かし続けるには `loginctl enable-linger` を実行します。
 +++ macOS
-`run.sh` は rex をそのフォルダー内で起動します。LaunchAgent がログイン時に `run.sh` を起動します:
+`run.sh` は、そのフォルダ内で rex を起動します。LaunchAgent はログイン時に `run.sh` を起動します:
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -129,11 +129,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-rex の**起動コマンド**は `~/rex/run.sh` の最終行です。キーは `~/rex/rex.env` に、1行に1つ `NAME=value` の形式で書きます。変更後は `launchctl kickstart -k gui/$(id -u)/com.rex` で rex を再起動します。`tail -f ~/rex/rex.log` でログを表示できます。
+rex の **起動コマンド** は `~/rex/run.sh` の最終行です。キーは `~/rex/rex.env` に、1 行に 1 つずつ `NAME=value` の形式で書きます。変更後は `launchctl kickstart -k gui/$(id -u)/com.rex` で rex を再起動します。`tail -f ~/rex/rex.log` でログを確認できます。
 
-rex は Mac にログインしている間は動作します。自動的に再起動する Mac の場合は、自動ログインをオンにしてください（**System Settings**、**Users & Groups**）。macOS のファイアウォールが有効なら、macOS から確認されたときに rex を許可するか、ファイアウォールの **Options** に `~/rex/rex` を追加してください。
+rex は、Mac にログインしている間だけ動作します。Mac が自動で再起動する環境では、自動ログインを有効にしてください(**System Settings**、**Users & Groups**)。macOS のファイアウォールが有効な場合は、macOS から許可を求められたときに rex を許可するか、ファイアウォールの **Options** で `~/rex/rex` を追加してください。
 +++ Windows
-PowerShell を**管理者として**開き、`cd $HOME\rex` で rex のフォルダーに移動します。まず `run.cmd` を作ります。これは rex をそのフォルダー内で起動し、ログを `rex.log` に書き出します。メモ帳がファイルの作成を提案してきます:
+**管理者として** PowerShell を開き、`cd $HOME\rex` で rex のフォルダに移動します。まず `run.cmd` を作成します。このファイルは、rex をそのフォルダ内で起動し、ログを `rex.log` に書き出します。メモ帳がファイルの作成を提案してきます:
 
 ```powershell
 notepad run.cmd
@@ -145,25 +145,28 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-保存してください。次に、rex のポートと 2 つの検出用ポートへの通信を Windows Firewall で許可し、今すぐ、そして今後ログインするたびに rex を起動するようにします:
+保存します。次に、Windows ファイアウォールで rex のポートと 2 つの検出用ポートへの通信を許可し、ログインの有無に関係なく起動時から rex をバックグラウンドで実行するように設定します:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $settings
+$boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
+$watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
+Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-rex の**起動コマンド**は `run.cmd` の `rex.exe` の行です。キーはその上に、1行に1つ `set NAME=value` の形式で書きます。変更後は `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` で rex を再起動します。`Get-Content $HOME\rex\rex.log -Wait` でログを表示できます。
+rex の **起動コマンド** は `run.cmd` の `rex.exe` の行です。キーはその上に、1 行に 1 つずつ `set NAME=value` の形式で書きます。変更後は、管理者として PowerShell で `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` を実行して rex を再起動します。`Get-Content $HOME\rex\rex.log -Wait` でログを確認できます。
 
-PowerShell で手動で rex を起動しましたか？ その場合、ログはそのウィンドウにだけ表示され、`rex.log` は作られません。また、再起動後に自動で起動するタスクもありません。rex はデータベースと登録情報を、起動したフォルダーに保存します。そのため、別のフォルダーから起動した rex は、新しい未登録のサーバーになってしまいます。Ctrl+C で停止し、同じフラグを付けて rex のフォルダーから再度起動してください。できれば、上のタスクを設定するのがおすすめです。
+PowerShell で rex を手動で起動した場合は、ログがその PowerShell ウィンドウにしか出ず、`rex.log` は作られません。また、再起動後に rex を起動するタスクもありません。rex はデータベースと所有者の情報を、起動したフォルダに保存します。別のフォルダから起動すると、所有者のない別のサーバーとして扱われます。Ctrl+C で停止し、rex のフォルダから同じフラグで起動し直してください。できればタスクを設定するほうが確実です。
 
-rex は Windows にログインしている間、専用のウィンドウで動作します。ウィンドウは開いたままにしてください。PowerShell では、このページで `curl` と書かれている箇所にはすべて `curl.exe` と入力してください。Windows PowerShell 標準の `curl` は別のコマンドです。
+rex はウィンドウを表示せずに動作するので、誤って閉じてしまう心配はありません。Windows はマシンの起動から 1 分後に、ログインの有無にかかわらず rex を起動します。停止した場合も、2 つ目のトリガーが 5 分以内に再度起動します。以前の設定でウィンドウ付きのログオン時起動タスクを使っていた場合は、まず管理者として PowerShell で `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex` を実行して古いタスクを削除してから、上のブロックを実行してください。PowerShell では、このページで `curl` と書いている箇所に `curl.exe` と入力してください。Windows PowerShell の `curl` は別のコマンドです。
 +++
 
-**表示されるはずの内容。** 最初の行の中に次が出ます:
+**期待される表示。** ログの最初の数行に次のような表示が出ます:
 
 ```
 INFO    seeded rex.db: an empty library named yourhost, machine=...
@@ -172,7 +175,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-rex は自分の名前をマシン名から取ります。Plex アプリにはその名前が表示されます。`no source yet` で正常です。まだアプリが登録されていないためです。ログは開いたままにしてください。
+rex はマシン名を自分の名前として使い、Plex アプリにはその名前が表示されます。`no source yet` は正常です。まだどのアプリも登録していないためです。ログは開いたままにしておいてください。
 
 ## ステップ 2. 手動で動作を確認 {#step-2-see-it-work-by-hand}
 
@@ -339,34 +342,34 @@ curl -s http://192.168.1.20:32400/rex/feed/myapp/held  | head -c 600   # what wa
 
 ## ステップ 5. 何か視聴してみる {#step-5-watch-something}
 
-**何をするか。** Plex アプリで rex を開きます。ほかの Plex サーバーを開くのとまったく同じ方法です。
+**What it does.** rex を Plex アプリで開きます。ほかの Plex サーバーを開くのと同じ手順です。
 
-**なぜ大事か。** これがこの設定全体の目的です。また、最後のつながりも確認できます。つまり、見ている最中に rex がアプリからファイルを読み込めているかどうかです。
+**Why it matters.** これがこの構成の要です。最後の部分、つまり視聴中に rex がアプリ側のファイルを読めているかも確かめられます。
 
-Plex アプリを、スマホ、テレビ、パソコンのどれかで開いてください。ただし **同じホームネットワーク** につながっている必要があります。マシン名の下に rex が表示され、**Movies** と **TV Shows** が並んでいます。映画を選んで再生を押しましょう。
+**同じホームネットワーク**上の携帯電話、テレビ、またはパソコンで Plex アプリを開いてください。rex がマシン名の下に **Movies** と **TV Shows** と一緒に表示されます。映画を選んで再生を押してください。
 
-![サイドバーに rex サーバーの Movies と TV Shows があり、その横に映画のグリッドが並んでいる Plex アプリ](../assets/rex/10-plex-server-libraries.webp)
+![A Plex app showing the rex server's Movies and TV Shows in the sidebar beside a grid of films](../assets/rex/10-plex-server-libraries.webp)
 
-自宅ならほかに必要なものはありません。Plex アプリは Plex 独自のローカル検出機能で rex を見つけ、ネットワーク経由で接続します。そのためには、デバイスが rex と同じネットワーク上にある必要があります（ゲスト Wi-Fi や別の VLAN では不可です）。検出には UDP ポート 32410 と 32414 を使うので、rex のマシンのファイアウォールでこれらを通す必要があります（Windows では、手順 1 のファイアウォールルールで設定されます）。rex がポート 32400 を使っている場合、rex は検出に応答します。Plex と同じマシンで動いているため rex を 32500 に変えた場合は、検出は Plex 側が担当します。その場合、アプリは [共有先のアカウント](#share-it-with-your-own-account) を通じて rex を見つけます。Web ブラウザで app.plex.tv を開いても、自宅では使えます。rex に名前を付けた後は、[rex-direct](#rex-direct) が rex に与える HTTPS アドレスで使えます（rex nightly 2026.11.02 以降）。初回は、Chrome から app.plex.tv がローカルネットワーク上のデバイスにアクセスすることを許可するか聞かれるので、許可してください。`http://192.168.1.20:32400/web` は Plex Web ではありません。rex には独自の Web アプリがなく、そのページは rex が要求済みかどうかと、どこで見ればよいかを示すだけです。
+自宅ではほかに必要なものはありません。Plex アプリは Plex 独自のローカル検出機能で rex を見つけ、ネットワーク経由で接続します。そのため、デバイスは rex と同じネットワーク上にある必要があります(ゲスト Wi-Fi や別の VLAN は不可)。検出は UDP ポート 32410 と 32414 で行われるので、rex のマシンのファイアウォールがこれらを通す必要があります(Windows では手順 1 のファイアウォール規則でこれが設定されます)。rex がポート 32400 を使っている場合、rex は検出に応答します。同じマシンで Plex が動いているため rex を 32500 に変えた場合、検出は Plex に任されるので、アプリは rex を[共有された](#share-it-with-your-own-account) Plex アカウント経由で見つけます。ウェブブラウザで app.plex.tv を開いても自宅では動きます。その場合は、rex がアカウントに紐付いた(claimed)あとに [rex-direct](#rex-direct) が rex に与える HTTPS アドレスを使います(rex nightly 2026.11.02 以降)。初回は Chrome が app.plex.tv にローカルネットワーク上のデバイスへのアクセスを許可するか尋ねるので、許可してください。`http://192.168.1.20:32400/web` は Plex Web ではありません。rex には独自のウェブアプリがなく、そのページは rex が要求済みかどうかと視聴先を示すだけです。
 
-**見えるはずのもの。** どの Plex サーバーとも同じように、ポスター、タイトル、公開年が表示されます。再生は数秒以内に始まります。
+**What you should see.** どの Plex サーバーでも同じように、ポスター、タイトル、公開年が表示されます。再生は数秒以内に始まります。
 
-見かけることがある表示は次の 2 つです。
+遭遇する可能性がある二つの表示:
 
-- **"yourhost server is unclaimed and not secure"**。Plex アプリは、Plex アカウントに紐付いていないサーバーに対してこの表示を出します。紐付けるまで、rex は何も再生しません。[手順 3](#step-3-add-it-to-a-plex-account) を実行してください。
-- **"This server is not powerful enough to convert video"**。すべてのデバイスですべてのタイトルが失敗する場合は、再生を押した直後の rex のログを確認してください。そこに `upstream failed` や `502` があれば、rex がアプリに到達できていません。この場合、FFmpeg では直りません。[問題が起きたとき](#when-something-is-wrong) の `upstream failed` の行に対処法が書かれています。一部のファイルだけが失敗する場合（特に Web ブラウザで多い場合）は、デバイスがそのままでは再生できないファイルです。AC3 や DTS の音声であることが多いです。テレビやスマホの Plex アプリは、ほとんどのファイルをそのまま再生できます。どの環境でもすべて再生したい場合は、[Converting video](#converting-video-optional) を設定してください。
+- **"yourhost server is unclaimed and not secure".** Plex アプリは、Plex アカウントに紐付いていないサーバーに対してこの表示を出します。rex はアカウントに紐付くまで何も再生しません。[手順 3](#step-3-add-it-to-a-plex-account) を行ってください。
+- **"This server is not powerful enough to convert video".** すべてのデバイスですべてのタイトルが失敗する場合は、再生を押した直後に rex のログを確認してください。そこに `upstream failed` や `502` があれば、rex がアプリに到達できていません。FFmpeg では直りません。対処法は[問題が起きたとき](#when-something-is-wrong) の `upstream failed` の行にあります。一部のファイルだけが失敗する場合(多くはウェブブラウザでのみ)は、デバイスがそのままでは再生できないファイルです。多くは AC3 や DTS の音声です。テレビや携帯電話の Plex アプリは、ほとんどのファイルをそのまま再生できます。どこでもすべて再生するには、[Converting video](#converting-video-optional) を設定してください。
 
-**削除はアプリ側で行われます。** 新しく作ったアカウントでサインインした状態で、Plex アプリのタイトルで **Delete** を押すと、rex は [アプリに必要なこと](#what-your-app-must-do) に書かれているとおり、アプリにそのファイルの削除を依頼します。rex を共有しているほかのアカウントでは削除できません。削除を無効にするには、新しいアカウントで app.plex.tv を開き、**Settings**、rex サーバーの **Library**、**Show Advanced** の順に進みます。**Allow media deletion** のチェックを外して保存してください。
+**Deleting deletes at your app.** 新しく作ったアカウントでサインインした状態で、Plex アプリでタイトルの **Delete** を押すと、[アプリに必要なこと](#what-your-app-must-do) に書かれているとおり、rex はアプリにファイルの削除を依頼します。rex を共有しているほかのアカウントは削除できません。削除を無効にするには、app.plex.tv で新しいアカウントとしてサインインし、**Settings**、rex サーバーの **Library**、**Show Advanced** を開いて、**Allow media deletion** のチェックを外して保存します。
 
-![Show Advanced を開いた rex サーバーの Library 設定。Allow media deletion が枠で囲まれている](../assets/rex/32-plex-allow-media-deletion.webp)
+![The rex server's Library settings with Show Advanced open and Allow media deletion outlined](../assets/rex/32-plex-allow-media-deletion.webp)
 
-アプリがファイルを削除すると、Plex と同じようにライブラリのゴミ箱に移動します。ファイルは利用不可の状態で残り、視聴履歴も保持されます。アプリが再度送ってくると、元どおりに戻ります。ライブラリの **Empty Trash** を押すと完全に消えます。**Empty trash automatically after every scan**（Settings、Library にあり、初期値はオフ）をオンにすると、これも自動で行われます。
+アプリが削除したファイルは、Plex と同じくライブラリのゴミ箱に入ります。ファイルは利用不可の状態で視聴履歴とともに残り、アプリが再び送ってくると元どおりに戻ります。ライブラリの **Empty Trash** を押すと完全に削除され、設定(Settings、Library)の **Empty trash automatically after every scan**(初期値はオフ)を有効にすると、これが自動で行われます。
 
-各ファイルは、アプリが送ってきた `kind` によって **Movies** か **TV Shows** に振り分けられます。`kind` がないファイルは、最初のフォルダで判断します。`shows` なら TV Shows、それ以外は Movies になります。
+各ファイルは、アプリが送った `kind` によって **Movies** か **TV Shows** に入ります。`kind` がないファイルは、最初のフォルダで決まります。`shows` なら TV Shows、それ以外は Movies です。
 
-フォルダごとに独自のライブラリを作るには、アプリが登録時に `directories` を追加します。これはファイルパスの最初のフォルダ名と、ライブラリのタイトルを指定するものです。例は `{"url": ..., "directories": [{"name": "anime", "shows": "Anime", "movies": "Anime Movies"}]}` です。タイトルはどちらか一方だけでも構いません。rex は、アプリが登録したときにそのライブラリを作成し、そのフォルダにすでにあるものをそのまま移動します。視聴履歴、Fix Match、編集内容も含まれます。不正な項目はスキップされ、その理由とともに回答の `ignored` に表示されます。ライブラリ名は Plex アプリで自由に変更できます。ライブラリを削除しても、そのまま削除された状態が続き、ファイルは Movies や TV Shows に戻ります。**Add Library** で追加し直すと、フォルダの一覧にアプリのフォルダが表示されます。ルールについては [Libraries a source declares](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md#libraries-a-source-declares) を参照してください。
+フォルダごとに専用のライブラリを作るには、アプリが登録内容に `directories` を追加し、ファイルパスの最初のフォルダ名と、ライブラリのタイトルを指定します。例: `{"url": ..., "directories": [{"name": "anime", "shows": "Anime", "movies": "Anime Movies"}]}`。タイトルはどちらか一方だけでも構いません。アプリが登録すると rex はこれらのライブラリを作り、そのフォルダにすでにあるものを視聴履歴、Fix Match、編集内容を含めてそのまま移します。不正なエントリはスキップされ、回答の `ignored` に理由とともに一覧されます。名前は Plex アプリで自由に変更できます。削除したライブラリは削除されたままになり、ファイルは Movies か TV Shows に戻ります。**Add Library** で再び追加するまでそのままです。その際のフォルダ一覧には、アプリのフォルダが表示されます。ルールについては [Libraries a source declares](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md#libraries-a-source-declares) を参照してください。
 
-**バックアップ**を取るには、rex のフォルダにある `rex.db`（ライブラリ、視聴履歴、アプリのログイン情報が入っているため、取り扱いに注意してください）、`claim_state.json`、そして rex-direct が rex に名前を付けた後は `rex-direct.json`（証明書の秘密鍵）をコピーします。
+rex のフォルダにある **`rex.db`** をバックアップしてください(ライブラリ、視聴履歴、アプリのログイン情報を含むため、非公開で保管してください)。また、`claim_state.json` と、rex-direct が rex に名前を付けたあとの `rex-direct.json`(証明書の鍵)もバックアップしてください。
 
 +++ Linux and macOS
 ```bash
@@ -376,21 +379,21 @@ sqlite3 ~/rex/rex.db ".backup $HOME/rex-backup/rex.db"
 cp ~/rex/*.json ~/rex-backup/
 ```
 +++ Windows
-Windows には `sqlite3` がないため、いったん rex を停止し、`rex.db` と、同じ名前で始まる 2 つのファイルをコピーしてください。
+Windows には `sqlite3` がないため、管理者として PowerShell で rex を一時停止してください。rex のタスクを無効にして、コピー中に rex が再び起動しないようにします。そのうえで、同じ接頭辞で始まる二つのファイルと一緒に `rex.db` をコピーします:
 
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 New-Item -ItemType Directory -Force $HOME\rex-backup | Out-Null
 Copy-Item $HOME\rex\rex.db*, $HOME\rex\*.json $HOME\rex-backup
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++
 
-Docker では、ファイルは `~/rex/config` にあり、root だけが読めます。コンテナ内から `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"` でバックアップを取り、その後 `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/` を実行します。
+Docker の場合、ファイルは `~/rex/config` にあり、root だけが読めます。コンテナ内からバックアップするには `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"` を実行し、続けて `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/` を実行します。
 
-元に戻すには [バックアップを復元](#restore-a-backup) を見てください。
+元に戻すには [バックアップを復元](#restore-a-backup) を参照してください。
 
-これで完了です。以下のセクションは任意です。
+以上で設定は完了です。以下のセクションは任意です。
 
 ## 家の外から使う (任意) {#use-it-outside-your-home-optional}
 
@@ -642,13 +645,13 @@ rex はフィード API にパスワードを求めません。この API には
 
 ## アップデート {#updating}
 
-rex は自動では更新されません。[ステップ 1](#step-1-install-rex) のダウンロードブロックをもう一度実行してください（プログラムと `data/` は置き換えられ、`rex.db`、キー、`claim_state.json`、`rex-direct.json` はそのまま残ります）。その後、ステップ 1 に書かれた方法で rex を再起動します。Windows では、実行中の `rex.exe` は置き換えられないため、ダウンロードブロックの前に `Stop-Process -Name rex` を実行し、後に `Start-ScheduledTask rex` を実行してください。その後 rex が `unrecognized arguments` で終了した場合は、rex の起動コマンドから、エラーに出てくるフラグを削除してください。rex にはそのフラグがもうないためです。
+rex は自動で更新されません。[step 1](#step-1-install-rex) のダウンロードブロックをもう一度実行してください (プログラムと `data/` が置き換えられ、`rex.db`、お使いのキー、`claim_state.json`、`rex-direct.json` はそのまま残ります)。その後、step 1 に示すとおりに rex を再起動します。Windows では、管理者として PowerShell で、ダウンロードブロックの前に `Disable-ScheduledTask rex; Stop-Process -Name rex` を実行してください。Windows では実行中の `rex.exe` を置き換えられず、タスクが rex を再び起動してしまうためです。ダウンロードブロックの後には `Enable-ScheduledTask rex; Start-ScheduledTask rex` を実行します。その後 rex が `unrecognized arguments` で終了する場合は、そのエラーに表示されたフラグを rex の起動コマンドから削除してください。rex にはそれらのフラグがもうありません。
 
 ## あとで: 復元、移動、削除 {#later-restore-move-remove}
 
 ### バックアップを復元 {#restore-a-backup}
 
-rex を停止し、その横にある `rex.db`、`rex.db-wal`、`rex.db-shm` を削除してください。バックアップのファイルを rex のフォルダに入れてから、rex を起動します。古い `rex.db-wal` を残したままにすると、復元が元に戻ってしまいます。
+rex を停止し、`rex.db` と、その隣にある `rex.db-wal` および `rex.db-shm` を削除してください。そのあとバックアップのファイルを rex のフォルダに入れ、rex を起動します。古い `rex.db-wal` を残したままにすると、復元が元に戻ってしまいます。
 
 +++ Linux
 ```bash
@@ -666,10 +669,10 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 ```
 +++ Windows
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 Remove-Item $HOME\rex\rex.db*
 Copy-Item $HOME\rex-backup\* $HOME\rex
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++ Docker
 ```bash
@@ -728,7 +731,7 @@ DMM [Discord](https://discord.com/invite/7u4YjMThXP) の **rex-support** フォ�
 
 ## 問題が起きたとき {#when-something-is-wrong}
 
-**Discord でサポートを頼む。** サポートのスレッドは公開されていて、rex のログにはトークンが含まれることがあるので、rex のログは貼らず、サポートコードを投稿してください。`rex support` は rex のログと、rex のマシンから見たアプリの状態を、トークンとパスワードを隠した上で DMM のサポートサーバーに送り、コードを表示します。開けるのは DMM のサポートスタッフだけで、7 日後に削除されます。rex nightly の 2026-12-06 以降と、0.6.0 の次のリリースから使えます。古い rex はこのコマンドを知らないと答えます。先に rex を更新してください。
+**Discord でサポートを依頼する。** サポートのスレッドは公開されるうえ、rex のログにはトークンが含まれることがあるため、rex のログは投稿せず、サポートコードを投稿してください。`rex support` は、rex のログと、rex のマシンから見たアプリの状態を、トークンやパスワードを隠したうえで DMM のサポートサーバーに送り、コードを表示します。開けるのは DMM のサポートスタッフだけで、7 日後に削除されます。rex のナイトリービルドでは 2026-12-06 以降、リリースでは 0.6.0 の次のリリースから使えます。古い rex はこのコマンドを知らないと答えます。その場合は先に rex を更新してください。
 
 ```bash
 cd ~/rex && ./rex support                                          # macOS
@@ -740,25 +743,25 @@ docker logs rex 2>&1 | docker exec -i rex /rex/rex support --log - # Docker
 cd $HOME\rex; .\rex.exe support
 ```
 
-| 見えている内容 | 対処 |
+| 表示される内容 | 対処 |
 |---|---|
-| `/rex/sources` が `{"size":0}` のまま | アプリが登録されていません。アプリに指定したアドレスと、rex のポートに届くかを確認してください |
-| push が `404 no such source` を返す | アプリが登録より前に push しています。先に `PUT /rex/sources/<name>` で登録する必要があります |
-| rex のログに `held ... no media_info yet` | アプリが ffprobe の出力なしにファイルを送っています。その出力が届けば表示されます |
-| タイトルがファイル名で表示され、ポスターがない | rex が Plex アカウントに紐づいていません。[手順3](#step-3-add-it-to-a-plex-account) を行ってください。アプリがライブラリを送った後に rex を claim した場合、claim が反映されると自動で正しい名前になります |
-| タイトルが別の番組に入っている、または映画がファイル名のままになっている | アプリが該当の `kind` と `ids` を送っていないか、間違った値を送っています。アプリ側で直すか、新しく作ったアカウントでサインインした Plex アプリで **Fix Match** を使ってください。Fix Match は設定したとおりに残ります |
-| どの端末でもすべてのタイトルが失敗し、多くは「This server is not powerful enough to convert video」と表示され、rex のログには Play を押した直後に `upstream failed` または `502` が出る（FFmpeg を設定している場合は、接続拒否またはタイムアウトによる `TRANSCODE ... exited`） | rex が登録されたアドレスでアプリに届いていません。FFmpeg ではこれは直りません。`curl -s http://192.168.1.20:32400/rex/sources` で、そのアドレスがアプリの `url` として表示されます。rex のマシン上で、そのアドレスに対して `curl -I` を実行してください。`401` を含む何らかの HTTP 応答があれば問題ありません。`Failed to connect` は、rex がそこでアプリに届かないことを意味します。アプリは rex のマシンから届くアドレスを登録する必要があります。`172.` のアドレスはコンテナ自身のアドレスなので、rex が届くのは同じ Linux マシン上にある場合だけです。新しいビルドでは、rex がはっきり `SOURCES <name>: cannot reach ... from this machine` と記録します |
-| rex のログに `upstream failed: no source ... configured` | rex にアプリの登録がありません。再度登録させてください。アプリを再起動してください |
-| rex のログに `part ... is unavailable upstream` | アプリがそのファイルに対して 404 を返しました。今はアプリがそのファイルを持っていません |
-| 何も再生されない、401 または 403 | アプリが自身のログインを拒否しています。現在のログインで再度登録させてください |
-| スナップショットが 409 `would remove more than half` を返す | 半分しか読み込まれていないライブラリを送るアプリに対する rex の保護です。削除が正しい場合は、アプリは part 0 から全体のスナップショットを送り直す必要があります。最後の part には `"force": true` を付けてください。最後の part だけを再送すると拒否されます。新しいスナップショットとして最後の part だけを `force` 付きで送ると、それ以前の part で指定したものがすべて削除されます |
-| Plex アプリで削除に失敗し、rex のログに `DELETE refused by the source` | アプリはファイルへの `DELETE` を受け付けません。代わりにアプリ内で削除してください |
-| 一部のファイルだけが「This server is not powerful enough to convert video」で失敗する。多くはウェブブラウザだけで発生する | その端末はファイルをそのままでは再生できません。テレビやスマートフォンの Plex アプリを試すか、[動画の変換](#converting-video-optional) を設定してください |
-| Dolby Vision のファイルが失敗し、rex のログに `DoVi (Profile 5) color space is not supported` | rex に FFmpeg がないか、jellyfin-ffmpeg ではないものが入っています。[動画の変換](#converting-video-optional) に示すとおりに jellyfin-ffmpeg を入れ、Settings の Transcoder にある **Enable HDR tone mapping** をオンのままにしてください |
-| rex が `cannot bind ...:32400 (another rex or Plex on this port? ...)` で終了する | 別のプログラムがポートを使っています。このマシンの Plex Media Server: [手順1](#step-1-install-rex) の説明どおり `--port 32500` を使ってください。別の rex（手動で起動したものなど）: その rex を停止してください |
-| 自宅の端末が接続できず、rex の `heartbeat ... ->` の行に `http://192.168.1.20:32400` が表示されない | rex は、インターネットへ出るために使っているネットワークのプライベートアドレスを通知します。VPN や Tailscale の exit node の裏では、それが自宅のネットワークではありません。rex の起動コマンド（[手順1](#step-1-install-rex)）の末尾に `--announce-url http://192.168.1.20:32400` を付けて、rex を再起動してください |
-| 自宅で app.plex.tv から rex に届かず、[期待される表示](#what-you-should-see) の `lan.` アドレスも応答しない | 一部のルーターや DNS フィルターは、家庭内のアドレスを指す公開名をブロックします（DNS rebind protection）。Plex ユーザーが `plex.direct` を許可するのと同じように、そこで `rex-direct.debridmediamanager.com` を許可してください |
-| Windows で別のマシンから rex に届かない。手順1のファイアウォールルールはあるのに | rex を許可するかと Windows に聞かれたときに **Cancel** を押したことがあると、Windows はそれをブロックするルールを保存します。そのルールはポートのルールより優先されます。管理者権限の PowerShell で削除してください: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（rex が別の場所にある場合は、その場所のパス） |
-| 外出先の Plex アプリに rex が出てこない | claim されていないか、端末が HTTPS アドレスに届かない（[IPv6 経由の rex-direct](#rex-direct-over-ipv6) には、その端末のネットワークで IPv6 が必要です） |
-| rex が `argument --announce-url: '...' is not an http:// or https:// address` で終了する | `--announce-url` には、`https://myhost.tailnet.ts.net:443` のようにアドレスだけを渡してください。前後に括弧、引用符、リンク記号を付けないでください |
-| ログアウトすると rex が止まる | Linux では `sudo loginctl enable-linger "$USER"` を実行してください（手順1）。macOS と Windows では、手順1 で設定した rex はログイン中に動きます |
+| `/rex/sources` が `{"size":0}` のまま | アプリが登録していません。アプリに設定したアドレスと、rex のポートに届くかを確認してください |
+| プッシュが `404 no such source` を返す | アプリが登録より前にプッシュしています。先に `PUT /rex/sources/<name>` で登録する必要があります |
+| rex のログに `held ... no media_info yet` と出る | アプリが ffprobe の出力なしでファイルを送っています。その出力が届くと表示されます |
+| タイトルがファイル名になり、ポスターが出ない | rex が Plex アカウントに紐付いていません。[手順 3](#step-3-add-it-to-a-plex-account) を行ってください。アプリがライブラリを送った後に rex が紐付けられた場合は、紐付けが完了すると自動的に名前が付きます |
+| タイトルが違う番組に入っている、または映画がファイル名のままになる | アプリがそのタイトルに `kind` と `ids` を送っていないか、誤った値を送っています。アプリで修正するか、新しいアカウントでサインインした Plex アプリで **Fix Match** を使ってください。Fix Match で設定した内容は保持されます |
+| すべてのデバイスですべてのタイトルが失敗し、多くの場合「This server is not powerful enough to convert video」と表示される。再生を押した直後に rex のログに `upstream failed` または `502` が出る（FFmpeg を設定済みなら `TRANSCODE ... exited` と、接続拒否またはタイムアウトが出る） | rex が、登録されたアドレスでアプリに接続できていません。FFmpeg では解決しません。`curl -s http://192.168.1.20:32400/rex/sources` を実行すると、アプリの `url` としてそのアドレスが表示されます。rex のマシンで、そのアドレスに対して `curl -I` を実行します。`401` を含め何らかの HTTP 応答があれば問題ありません。`Failed to connect` なら、rex がそこでアプリに届いていません。アプリは rex のマシンから届くアドレスを登録する必要があります。`172.` のアドレスはコンテナ自身のアドレスで、rex が届くのは同じ Linux マシン上にある場合だけです。新しいビルドでは、rex が `SOURCES <name>: cannot reach ... from this machine` と明示します |
+| rex のログに `upstream failed: no source ... configured` と出る | rex にアプリからの登録がありません。再起動して登録し直させてください |
+| rex のログに `part ... is unavailable upstream` と出る | アプリがそのファイルに対して 404 を返しています。現在は持っていません |
+| 再生できない、401 または 403 | アプリが自身のログインを拒否しています。現在のログインで登録し直させてください |
+| スナップショットが 409 `would remove more than half` を返す | 読み込みが途中のライブラリを送るアプリに対する rex のガードです。削除が本当に必要なら、アプリは最初のパート（part 0）から全体のスナップショットを送り直し、最後のパートに `"force": true` を付けてください。最後のパートだけを再送すると拒否されます。また、それを新しいスナップショットとして `force` 付きで送ると、先のパートで指定したものがすべて削除されます |
+| Plex アプリで削除しようとすると失敗し、rex のログに `DELETE refused by the source` と出る | アプリがファイルの `DELETE` を受け付けていません。代わりにアプリ側で削除してください |
+| 一部のファイルだけ「This server is not powerful enough to convert video」と表示される。多くはウェブブラウザでのみ起こる | そのデバイスではファイルをそのままでは再生できません。テレビやスマートフォンの Plex アプリを試すか、[動画の変換](#converting-video-optional) を設定してください |
+| Dolby Vision のファイルが失敗し、rex のログに `DoVi (Profile 5) color space is not supported` と出る | rex に FFmpeg がないか、jellyfin-ffmpeg ではありません。[動画の変換](#converting-video-optional) の手順に従って jellyfin-ffmpeg をインストールし、（設定の Transcoder で）**Enable HDR tone mapping** をオンのままにしてください |
+| rex が `cannot bind ...:32400 (another rex or Plex on this port? ...)` と出て終了する | 別のプログラムがポートを使っています。このマシンの Plex Media Server の場合は、[手順 1](#step-1-install-rex) のとおり `--port 32500` を使ってください。別の rex（手動で起動したものなど）の場合は、そちらを停止してください |
+| 家庭内のデバイスが接続できず、rex の `heartbeat ... ->` の行に `http://192.168.1.20:32400` が表示されない | rex は、インターネットに出ていくネットワークのプライベートアドレスを通知します。VPN や Tailscale の出口ノードの背後では、それが自宅のネットワークではありません。rex の起動コマンド（[手順 1](#step-1-install-rex)）の末尾に `--announce-url http://192.168.1.20:32400` を付けて、rex を再起動してください |
+| 自宅で app.plex.tv から rex に届かず、[期待される結果](#what-you-should-see) の `lan.` アドレスも応答しない | 一部のルーターや DNS フィルターは、家庭内のアドレスを指す公開名をブロックします（DNS リバインディング保護）。そこで `rex-direct.debridmediamanager.com` を許可してください。Plex ユーザーが `plex.direct` を許可するのと同じです |
+| Windows で、手順 1 のファイアウォールルールがあるのに、他のマシンから rex に届かない | Windows が rex の許可を尋ねたときに **Cancel** を押したことがあると、ポートのルールより優先される、rex をブロックするルールが保存されています。管理者として PowerShell で削除してください: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（rex が別の場所にある場合は、そのパスを指定）|
+| 外出先の Plex アプリに rex が表示されない | 紐付けがされていないか、デバイスが HTTPS アドレスに届かない（[rex-direct over IPv6](#rex-direct-over-ipv6) はそのデバイスのネットワークで IPv6 が必要） |
+| rex が `argument --announce-url: '...' is not an http:// or https:// address` と出て終了する | `--announce-url` にはアドレスだけを指定してください（例: `https://myhost.tailnet.ts.net:443`）。角かっこ、引用符、リンクで囲まないでください |
+| ログアウトすると rex が停止する | Linux では `sudo loginctl enable-linger "$USER"` を実行してください（手順 1）。macOS では、手順 1 で設定した rex はログイン中だけ動作します。Windows では、誰もログインしていなくても動作します |

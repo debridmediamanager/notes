@@ -44,11 +44,11 @@ rex مجاني للاستخدام الشخصي (PolyForm Noncommercial): لا ت
 
 ## الخطوة 1. تثبيت rex {#step-1-install-rex}
 
-**ماذا يفعل.** ينزّل rex داخل `~/rex` (`$HOME\rex` على ويندوز) ويشغّله كخدمة، مع كل ما تحتاجه الخطوات اللاحقة. الخطوات التي تلي هذه لا تحتاج إعادة تشغيل، والأقسام الاختيارية أدناه فقط هي التي تحتاجها.
+**ما الذي يفعله.** يُنزّل rex إلى `~/rex` (أو `$HOME\rex` على ويندوز) ويشغّله كخدمة، مع كل ما تحتاجه الخطوات اللاحقة. لا تحتاج الخطوات التي تلي هذه إلى إعادة تشغيل؛ فقط الأقسام الاختيارية الواردة لاحقًا في هذه الصفحة هي التي تحتاجها.
 
-**لماذا هذا مهم.** rex هو ما تتصل به تطبيقات Plex لديك. أول تشغيل ينشئ `rex.db`، وفيه مكتباتك وكل ما يرسله تطبيقك وسجل مشاهدتك.
+**لماذا هو مهم.** rex هو ما تتصل به تطبيقات Plex لديك. أول تشغيل ينشئ `rex.db`، وهو الملف الذي يحتفظ بمكتباتك وكل ما يرسله تطبيقك وسجل مشاهدتك.
 
-على لينكس يمكنك تشغيل صورة rex من Docker بدلاً من ذلك: انظر [تشغيل rex في Docker](#run-rex-in-docker).
+على لينكس يمكنك تشغيل صورة Docker الخاصة بـ rex بدلًا من ذلك: انظر [تشغيل rex في Docker](#run-rex-in-docker).
 
 +++ Linux and macOS
 ```bash
@@ -68,16 +68,16 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-هذا يأخذ أحدث نسخة من rex لجهازك، وعادةً تكون نسخة nightly.
+يجلب هذا أحدث إصدار من rex لجهازك، وعادةً يكون إصدارًا ليليًا (nightly).
 
-اعرف عنوان rex على الشبكة المحلية LAN، أي عنوانه على شبكتك المنزلية. على لينكس يطبع `hostname -I` عدة عناوين: خذ العنوان الذي على شبكتك المنزلية، لا العنوان الذي يبدأ بـ `172.17.` (Docker) أو `100.` (Tailscale). على macOS يطبعه `ipconfig getifaddr en0` (أو `en1` إذا لم يطبع الأمر شيئاً). على ويندوز يعرضه `ipconfig` باسم **IPv4 Address** تحت محول Wi-Fi أو Ethernet لديك. **تكتب هذه الصفحة العنوان `192.168.1.20` في كل مكان: ضع عنوانك أنت مكانه.** تصل تطبيقات Plex وتطبيقك وأوامرك الخاصة إلى rex عبر هذا العنوان.
+اعثر على عنوان rex على الشبكة المحلية (LAN)، أي عنوانه على شبكتك المنزلية. على لينكس، يطبع الأمر `hostname -I` عدة عناوين: اختر العنوان الذي يخص شبكتك المنزلية، لا العنوان الذي يبدأ بـ `172.17.` (Docker) أو `100.` (Tailscale). على macOS، يطبعه الأمر `ipconfig getifaddr en0` (أو `en1` إذا لم يطبع الأمر الأول شيئًا). على ويندوز، يُدرج الأمر `ipconfig` العنوان تحت **IPv4 Address** ضمن مهايئ Wi-Fi أو Ethernet. **تكتب هذه الصفحة العنوان `192.168.1.20` في كل موضع: ضع عنوانك مكانه.** تصل تطبيقات Plex وتطبيقك وأوامرك كلها إلى rex عبره.
 
-**هل يعمل Plex Media Server على الجهاز نفسه؟** أنهِ أمر التشغيل الخاص بـ rex أدناه بـ `--port 32500`، واستخدم `32500` في كل مكان يذكر فيه أمر أو إعداد الرقم `32400`، بما في ذلك قاعدة جدار حماية ويندوز. Plex يحتفظ أصلاً بالمنفذ 32400 والمنافذ التي تستخدمها التطبيقات للعثور على الخوادم، وعلى أي منفذ آخر يترك rex هذه المنافذ لـ Plex. عندها ستجد تطبيقاتك خادمين باسم الجهاز: rex هو الخادم الذي شاركته معك، واسم الحساب الجديد بجانبه. بعد أن يصبح rex على حساب Plex الخاص به ([الخطوة 3](#step-3-add-it-to-a-plex-account))، يمكنك تغيير اسمه: سجّل الدخول إلى Plex بهذا الحساب، وافتح **Settings** في rex ثم **General**، وغيّر **Friendly name** واحفظ، ثم أعد تشغيل rex كما يلي. تعرض تطبيقات Plex الاسم الجديد بعد إعادة التشغيل.
+**هل يعمل Plex Media Server على الجهاز نفسه؟** أنهِ أمر التشغيل أدناه بـ `--port 32500`، واستخدم `32500` في كل مكان تقول فيه أمر أو إعداد `32400`، بما في ذلك قاعدة جدار حماية ويندوز. فـ Plex يشغل المنفذ 32400 والمنافذ التي تستخدمها التطبيقات لإيجاد الخوادم، وعلى أي منفذ آخر يترك rex تلك المنافذ لـ Plex. عندها تعرض تطبيقاتك خادمين باسم الجهاز: rex هو الخادم الذي شُورِك معك، واسم الحساب الجديد بجانبه. بعد أن يصبح rex على حساب Plex الخاص به ([الخطوة 3](#step-3-add-it-to-a-plex-account))، يمكنك تغيير اسمه: سجّل الدخول إلى Plex بذلك الحساب، وافتح **Settings** في rex ثم **General**، وغيّر **Friendly name** واحفظ، ثم أعد تشغيل rex كما يلي. تعرضه تطبيقات Plex باسمه الجديد بعد إعادة التشغيل.
 
-الآن اجعله خدمة:
+والآن اجعله خدمة:
 
 +++ Linux
-أنشئ `~/.config/systemd/user/rex.service`:
+أنشئ الملف `~/.config/systemd/user/rex.service`:
 
 ```bash
 mkdir -p ~/.config/systemd/user
@@ -107,9 +107,9 @@ sudo loginctl enable-linger "$USER"
 journalctl --user -u rex -f
 ```
 
-**أمر التشغيل** الخاص بـ rex هو سطر `ExecStart`، وتوضع المفاتيح في `~/rex/rex.env`، بمعدل `NAME=value` في كل سطر. بعد أي تغيير، يعيد الأمر `systemctl --user daemon-reload && systemctl --user restart rex` تشغيل rex. يعرض `journalctl --user -u rex -f` سجله. ويُبقي `loginctl enable-linger` rex يعمل عند تسجيل الخروج.
+**أمر تشغيل** rex هو السطر `ExecStart`، وتوضع المفاتيح في `~/rex/rex.env`، بمعدل `NAME=value` في كل سطر. بعد أي تغيير، يعيد الأمر `systemctl --user daemon-reload && systemctl --user restart rex` تشغيل rex. يعرض `journalctl --user -u rex -f` سجلّه. يُبقي `loginctl enable-linger` rex قيد التشغيل عندما تسجّل الخروج.
 +++ macOS
-يشغّل `run.sh` rex داخل مجلده، ويشغّل LaunchAgent الملف `run.sh` عند تسجيل دخولك:
+يشغّل `run.sh` rex داخل مجلده، ويشغّل LaunchAgent الملف `run.sh` عندما تسجّل الدخول:
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -129,11 +129,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-**أمر التشغيل** الخاص بـ rex هو السطر الأخير في `~/rex/run.sh`، وتوضع المفاتيح في `~/rex/rex.env`، بمعدل `NAME=value` في كل سطر. بعد أي تغيير، يعيد الأمر `launchctl kickstart -k gui/$(id -u)/com.rex` تشغيل rex. يعرض `tail -f ~/rex/rex.log` سجله.
+**أمر تشغيل** rex هو السطر الأخير في `~/rex/run.sh`، وتوضع المفاتيح في `~/rex/rex.env`، بمعدل `NAME=value` في كل سطر. بعد أي تغيير، يعيد الأمر `launchctl kickstart -k gui/$(id -u)/com.rex` تشغيل rex. يعرض `tail -f ~/rex/rex.log` سجلّه.
 
-يعمل rex طالما أنت مسجّل الدخول إلى الماك. إذا كان الماك يُعاد تشغيله وحده، ففعّل تسجيل الدخول التلقائي (**System Settings**، ثم **Users & Groups**). إذا كان جدار حماية macOS مفعّلاً، فاسمح لـ rex حين يسأل macOS، أو أضف `~/rex/rex` تحت **Options** الخاصة بجدار الحماية.
+يعمل rex طالما أنك مسجّل الدخول إلى الماك. إذا كان جهاز الماك يُعاد تشغيله تلقائيًا، فشغّل تسجيل الدخول التلقائي (**System Settings**، ثم **Users & Groups**). إذا كان جدار حماية macOS مفعّلًا، فاسمح لـ rex عندما يطلب macOS ذلك، أو أضف `~/rex/rex` ضمن **Options** في جدار الحماية.
 +++ Windows
-افتح PowerShell **كمسؤول** وانتقل إلى مجلد rex بالأمر `cd $HOME\rex`. أولاً أنشئ `run.cmd`، وهو يشغّل rex داخل مجلده ويكتب سجله في `rex.log`. ستعرض Notepad إنشاء الملف:
+افتح PowerShell **بصلاحيات المسؤول**، وانتقل إلى مجلد rex بالأمر `cd $HOME\rex`. أولًا أنشئ `run.cmd`، الذي يشغّل rex داخل مجلده ويكتب سجلّه في `rex.log`. سيعرض Notepad إنشاء الملف:
 
 ```powershell
 notepad run.cmd
@@ -145,25 +145,28 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-احفظه. ثم اسمح لشبكتك عبر جدار حماية ويندوز إلى منفذ rex والمنفذين الخاصين بالاكتشاف، وشغّل rex الآن وكلما سجلت الدخول:
+احفظه. ثم اسمح بمرور شبكتك عبر جدار حماية ويندوز إلى منفذ rex ومنفذي الاكتشاف، واجعل ويندوز يشغّل rex في الخلفية منذ بدء التشغيل، سواء سجّلت الدخول أم لا:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $settings
+$boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
+$watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
+Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-**أمر التشغيل** الخاص بـ rex هو سطر `rex.exe` في `run.cmd`، وتوضع المفاتيح فوقه، بمعدل `set NAME=value` في كل سطر. بعد أي تغيير، يعيد الأمر `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` تشغيل rex. يعرض `Get-Content $HOME\rex\rex.log -Wait` سجله.
+**أمر تشغيل** rex هو السطر `rex.exe` في `run.cmd`، وتوضع المفاتيح فوقه، بمعدل `set NAME=value` في كل سطر. بعد أي تغيير، يعيد الأمر `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` في PowerShell بصلاحيات المسؤول تشغيل rex. يعرض `Get-Content $HOME\rex\rex.log -Wait` سجلّه.
 
-هل شغّلت rex يدوياً في PowerShell بدلاً من ذلك؟ عندها يكون سجله في تلك النافذة فقط، دون `rex.log`، ولا توجد مهمة تشغّله بعد إعادة التشغيل. يحتفظ rex بقاعدة بياناته ومطالبته بالملكية في المجلد الذي يبدأ منه، لذا فإن rex الذي يبدأ من مجلد آخر يصبح خادماً جديداً غير مطالَب به. أوقفه بـ Ctrl+C، ثم شغّله مجدداً من مجلد rex بالخيارات نفسها، أو الأفضل أن تُعدّ المهمة أعلاه.
+هل شغّلت rex يدويًا في PowerShell؟ عندها يكون سجلّه في تلك النافذة فقط، دون `rex.log`، ولا توجد مهمة تشغّله بعد إعادة التشغيل. يحتفظ rex بقاعدة بياناته وبملكيته داخل المجلد الذي يبدأ فيه، لذلك فإن rex الذي يُشغَّل من مجلد آخر يكون خادمًا جديدًا غير مُطالَب به. أوقفه بالضغط على Ctrl+C، ثم شغّله مجددًا من مجلد rex بالخيارات نفسها، أو الأفضل أن تُعدّ المهمة الموضحة أعلاه.
 
-يعمل rex طالما أنت مسجّل الدخول إلى ويندوز، في نافذة خاصة به، فاتركها مفتوحة. في PowerShell، اكتب `curl.exe` حيثما تقول هذه الصفحة `curl`، لأن الأمر `curl` الخاص بـ Windows PowerShell أمر مختلف.
+يعمل rex بلا نافذة، فلا يوجد شيء تغلقه بالخطأ: يبدأ ويندوز تشغيله بعد دقيقة من الإقلاع، سواء سجّل أحد الدخول أم لا، ويعيد المشغّل الثاني تشغيله خلال 5 دقائق إذا توقف يومًا. هل أعددت rex بالمهمة القديمة التي كانت تشغّله عند تسجيل الدخول في نافذة؟ أزل تلك المهمة أولًا، في PowerShell بصلاحيات المسؤول، بالأمر `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`، ثم نفّذ الكتلة أعلاه. وفي PowerShell، اكتب `curl.exe` في كل موضع تقول فيه هذه الصفحة `curl`، فالأمر `curl` المدمج في Windows PowerShell أمر مختلف.
 +++
 
-**ما الذي يجب أن تراه.** من بين أول الأسطر:
+**ما الذي يجب أن تراه.** من بين الأسطر الأولى:
 
 ```
 INFO    seeded rex.db: an empty library named yourhost, machine=...
@@ -172,7 +175,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-يسمّي rex نفسه باسم الجهاز، وتعرض تطبيقات Plex هذا الاسم. الرسالة `no source yet` طبيعية، فلم يسجّل أي تطبيق بعد. اترك السجل مفتوحاً.
+يسمّي rex نفسه باسم الجهاز، وتعرض تطبيقات Plex لديك هذا الاسم. الرسالة `no source yet` طبيعية: لم يُسجّل أي تطبيق بعد. أبقِ السجل مفتوحًا.
 
 ## الخطوة 2. شاهده يعمل يدويًا {#step-2-see-it-work-by-hand}
 
@@ -339,36 +342,36 @@ curl -s http://192.168.1.20:32400/rex/feed/myapp/held  | head -c 600   # what wa
 
 ## الخطوة 5. شاهد شيئًا {#step-5-watch-something}
 
-**ما تفعله.** تفتح rex داخل تطبيق Plex، تماماً كما تفتح أي خادم Plex آخر.
+**ما الذي يفعله.** يفتح rex في تطبيق Plex، تماماً كما تفتح أي خادم Plex آخر.
 
-**لماذا هي مهمة.** هذه هي الغاية من الإعداد كله. كما أنها تثبت الحلقة الأخيرة: أن rex يقرأ ملفاً من تطبيقك أثناء مشاهدتك.
+**لماذا هو مهم.** هذه هي الغاية من الإعداد كله. كما أنه يثبت الحلقة الأخيرة: قراءة rex لملف من تطبيقك أثناء المشاهدة.
 
-افتح تطبيق Plex على هاتف أو تلفاز أو حاسوب **على نفس الشبكة المنزلية**. سيظهر rex تحت اسم الجهاز، مع **Movies** و**TV Shows**. اختر فيلماً واضغط على تشغيل.
+افتح تطبيق Plex على هاتف أو تلفاز أو حاسوب **على الشبكة المنزلية نفسها**. سيظهر rex تحت اسم الجهاز، مع **Movies** و**TV Shows**. اختر فيلماً واضغط على تشغيل.
 
-![تطبيق Plex يعرض Movies وTV Shows لخادم rex في الشريط الجانبي، بجانب شبكة من الأفلام](../assets/rex/10-plex-server-libraries.webp)
+![تطبيق Plex يعرض Movies و TV Shows لخادم rex في الشريط الجانبي إلى جانب شبكة من الأفلام](../assets/rex/10-plex-server-libraries.webp)
 
-في المنزل لا تحتاج إلى شيء آخر: تجد تطبيقات Plex خادم rex عبر الاكتشاف المحلي الخاص بـPlex وتتصل به عبر شبكتك. يتطلب ذلك أن يكون الجهاز على الشبكة نفسها التي يعمل عليها rex (لا شبكة Wi-Fi للضيوف ولا VLAN منفصلة). يعمل الاكتشاف على منفذي UDP رقم 32410 و32414، لذا يجب أن يسمح جدار الحماية على جهاز rex بمرورهما (على Windows، تتكفل بذلك قواعد جدار الحماية في الخطوة 1). يجيب rex على الاكتشاف عندما يستخدم المنفذ 32400. وإذا نقلت rex إلى المنفذ 32500 لأن Plex يعمل على الجهاز نفسه، يُترك الاكتشاف لـPlex، وتجد التطبيقات rex عبر حساب Plex الذي [تشاركه معه](#share-it-with-your-own-account). يعمل app.plex.tv في متصفح الويب داخل المنزل أيضاً، عبر عنوان HTTPS الذي يمنحه [rex-direct](#rex-direct) لـrex بعد أن تطالب به (الإصدار الليلي rex nightly 2026.11.02 أو أحدث). في المرة الأولى، يسألك Chrome إن كان app.plex.tv مسموحاً له بالوصول إلى الأجهزة على شبكتك المحلية: اسمح بذلك. الصفحة `http://192.168.1.20:32400/web` ليست Plex Web: فليس لدى rex تطبيق ويب خاص به، وتقتصر تلك الصفحة على إخبارك إن كان rex مرتبطاً بحساب وأين تشاهد.
+في المنزل لا يلزم شيء آخر: تطبيقات Plex تجد rex عبر الاكتشاف المحلي الخاص بـ Plex وتتصل به عبر شبكتك. يتطلب ذلك أن يكون الجهاز على الشبكة نفسها التي يوجد عليها rex (وليس شبكة Wi-Fi للضيوف أو VLAN منفصلة). يعمل الاكتشاف على المنفذين UDP 32410 و32414، لذا يجب أن يسمح جدار الحماية على جهاز rex بمرورهما (على Windows، تتكفل بذلك قواعد جدار الحماية في الخطوة 1). يجيب rex على الاكتشاف عندما يستخدم المنفذ 32400. إذا نقلت rex إلى المنفذ 32500 لأن Plex يعمل على الجهاز نفسه، فإن الاكتشاف يُترك لذلك الـ Plex، وتجد التطبيقات rex عبر حساب Plex الذي [تشاركه معه](#share-it-with-your-own-account). يعمل app.plex.tv في متصفح الويب في المنزل أيضاً، عبر عنوان HTTPS الذي يمنحه [rex-direct](#rex-direct) لـ rex بعد المطالبة به (rex nightly 2026.11.02 أو أحدث). في المرة الأولى، سيسألك Chrome إن كان يُسمح لـ app.plex.tv بالوصول إلى الأجهزة على شبكتك المحلية: اسمح بذلك. الصفحة `http://192.168.1.20:32400/web` ليست Plex Web: فليس لدى rex تطبيق ويب خاص به، والصفحة تكتفي بإخبارك إن كان rex مطالَباً به وأين تشاهد.
 
-**ماذا يجب أن ترى.** ملصقات وعناوين وسنوات كما في أي خادم Plex. يبدأ التشغيل خلال ثوانٍ قليلة.
+**ما الذي يجب أن تراه.** ملصقات وعناوين وسنوات كما في أي خادم Plex. يبدأ التشغيل خلال بضع ثوانٍ.
 
-أمران قد تصادفهما:
+قد تصادف أمرين:
 
-- **"yourhost server is unclaimed and not secure".** تقول تطبيقات Plex هذا عن أي خادم غير مرتبط بحساب Plex، ولا يشغّل rex شيئاً حتى يُربط بحساب. نفّذ [الخطوة 3](#step-3-add-it-to-a-plex-account).
-- **"This server is not powerful enough to convert video".** إذا فشل كل عنوان على كل جهاز، فانظر في سجل rex فوراً بعد أن تضغط Play: إن ظهرت هناك `upstream failed` أو `502` فهذا يعني أن rex لا يستطيع الوصول إلى تطبيقك، ولن يصلح FFmpeg ذلك. يخبرك الصف `upstream failed` في [عند حدوث خطأ](#when-something-is-wrong) بما يجب فعله. وإذا فشلت بعض الملفات فقط، وغالباً فقط في متصفح الويب، فالجهاز لا يستطيع تشغيلها بحالتها الحالية، وغالباً بسبب صوت AC3 أو DTS. تشغّل تطبيقات Plex على التلفاز والهاتف معظم الملفات كما هي. ولتشغيل كل شيء على كل جهاز، أعدّ [تحويل الفيديو](#converting-video-optional).
+- **"yourhost server is unclaimed and not secure".** تقول تطبيقات Plex هذا عن أي خادم غير مرتبط بحساب Plex، ولا يشغّل rex شيئاً قبل أن يُربط بحساب. نفّذ [الخطوة 3](#step-3-add-it-to-a-plex-account).
+- **"This server is not powerful enough to convert video".** إذا فشلت كل العناوين على كل الأجهزة، فتحقق من سجل rex مباشرة بعد ضغطك على تشغيل: إذا ظهر `upstream failed` أو `502` هناك، فهذا يعني أن rex لا يستطيع الوصول إلى تطبيقك، ولن ينفعك FFmpeg في ذلك. يوضح الصف `upstream failed` في [عند حدوث خطأ](#when-something-is-wrong) ما يجب فعله. أما إذا فشلت بعض الملفات فقط، وغالباً فقط في متصفح الويب، فالجهاز لا يستطيع تشغيلها كما هي، وغالباً بسبب صوت AC3 أو DTS. تطبيقات Plex على التلفاز والهاتف تشغّل معظم الملفات كما هي. لتشغيل كل شيء على كل الأجهزة، أعدّ [تحويل الفيديو](#converting-video-optional).
 
-**الحذف يحذف عند تطبيقك.** عند تسجيل الدخول بالحساب الجديد، يطلب rex من تطبيقك حذف الملف حين تضغط **Delete** على عنوان في تطبيق Plex، كما يذكر [ما يجب أن يفعله تطبيقك](#what-your-app-must-do). الحسابات التي شاركت معها rex لا تستطيع الحذف. لإيقاف الحذف: في app.plex.tv بالحساب الجديد، افتح **Settings**، ثم **Library** لخادم rex، ثم **Show Advanced**، وألغِ تحديد **Allow media deletion** واحفظ.
+**الحذف يحذف عند تطبيقك.** عند تسجيل الدخول بالحساب الجديد، يؤدي **Delete** على عنوان في تطبيق Plex إلى أن يطلب rex من تطبيقك حذف الملف، كما يوضح [ما يجب أن يفعله تطبيقك](#what-your-app-must-do). الحسابات التي شاركت معها rex لا تستطيع الحذف. لإيقاف الحذف: في app.plex.tv بالحساب الجديد، افتح **Settings**، ثم **Library** لخادم rex، ثم **Show Advanced**، وألغِ تحديد **Allow media deletion** واحفظ.
 
-![إعدادات Library لخادم rex مع فتح Show Advanced وتحديد Allow media deletion بإطار](../assets/rex/32-plex-allow-media-deletion.webp)
+![إعدادات Library لخادم rex مع Show Advanced مفتوحاً وAllow media deletion محاطاً بإطار](../assets/rex/32-plex-allow-media-deletion.webp)
 
-الملف الذي يزيله تطبيقك ينتقل إلى سلة المهملات الخاصة بالمكتبة كما يحدث في Plex: يبقى غير متاح مع سجل مشاهدته، ويعود كما كان إذا أرسله تطبيقك مرة أخرى. يحذفه **Empty Trash** على المكتبة نهائياً، وتفعل ذلك وحدها **Empty trash automatically after every scan** (في Settings ثم Library، وهي معطّلة).
+الملف الذي يزيله تطبيقك ينتقل إلى سلة المهملات الخاصة بالمكتبة كما في Plex: يبقى غير متاح مع سجل مشاهدته، ويعود كما كان إذا أرسله تطبيقك مرة أخرى. يزيله **Empty Trash** على المكتبة نهائياً، والخيار **Empty trash automatically after every scan** (Settings، Library) وهو معطّل، يفعل ذلك تلقائياً.
 
-يذهب كل ملف إلى **Movies** أو **TV Shows** حسب `kind` الذي أرسله تطبيقك. الملف الذي لا يحمل `kind` يُصنَّف حسب مجلده الأول: `shows` إلى TV Shows، وأي شيء آخر إلى Movies.
+يذهب كل ملف إلى **Movies** أو **TV Shows** حسب `kind` الذي أرسله تطبيقك. الملف الذي لا يحمل `kind` يُحدَّد حسب مجلده الأول: `shows` تذهب إلى TV Shows، وأي شيء آخر إلى Movies.
 
-لإعطاء مجلد مكتباته الخاصة، يضيف تطبيقك `directories` إلى تسجيله، مع تسمية المجلد الأول من مسارات الملفات وعناوين المكتبات: `{"url": ..., "directories": [{"name": "anime", "shows": "Anime", "movies": "Anime Movies"}]}`، ويكفي عنوان واحد لأي منهما. يُنشئ rex المكتبات عند تسجيل تطبيقك وينقل إليها ما يحويه ذلك المجلد كما هو: سجل المشاهدة وFix Match والتعديلات مشمولة. يُتخطى المدخل المشوّه ويُدرج تحت `ignored` في الرد مع السبب. أعد تسميتها في تطبيق Plex كما تشاء. وإذا حذفت واحدة، فستبقى محذوفة وتعود ملفاتها إلى Movies أو TV Shows، حتى تضيفها من جديد بـ**Add Library** التي تعرض قائمة المجلدات، ومنها مجلدات تطبيقك. يشرح [المكتبات التي يعلنها المصدر](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md#libraries-a-source-declares) القواعد.
+لمنح مجلد مكتبات خاصة به، يضيف تطبيقك `directories` إلى تسجيله، مسمياً المجلد الأول من مسارات الملفات وعناوين المكتبات: `{"url": ..., "directories": [{"name": "anime", "shows": "Anime", "movies": "Anime Movies"}]}`، ويكفي عنوان واحد منهما. يُنشئ rex هذه المكتبات عند تسجيل تطبيقك وينقل إليها ما يحويه ذلك المجلد بحالته: سجل المشاهدة وFix Match والتعديلات تبقى كما هي. يُتخطى الإدخال المعيب ويُدرج تحت `ignored` في الرد مع السبب. يمكنك إعادة تسميتها في تطبيق Plex كما تشاء. إذا حذفتها تبقى محذوفة، وتعود ملفاتها إلى Movies أو TV Shows، إلى أن تضيفها من جديد بـ**Add Library** التي تعرض قائمة مجلدات تطبيقك. يشرح [المكتبات التي يصرّح بها المصدر](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md#libraries-a-source-declares) القواعد.
 
-**انسخ احتياطياً** `rex.db` من مجلد rex (يحتوي مكتبتك وسجل مشاهدتك وتسجيل دخول تطبيقك، لذا أبقه خاصاً)، و`claim_state.json` و، بعد أن يمنح rex-direct اسماً لـrex، `rex-direct.json` (مفتاح شهادته):
+**انسخ احتياطياً** الملف `rex.db` في مجلد rex (يحوي مكتبتك وسجل مشاهدتك وتسجيل دخول تطبيقك، فاحفظه بعيداً عن الآخرين)، والملف `claim_state.json`، وبعد أن يمنح rex-direct لـ rex اسماً، الملف `rex-direct.json` (مفتاح شهادته):
 
-+++ Linux and macOS
++++ Linux و macOS
 ```bash
 sudo apt install -y sqlite3    # once, on Linux; macOS has it
 mkdir -p ~/rex-backup
@@ -376,21 +379,21 @@ sqlite3 ~/rex/rex.db ".backup $HOME/rex-backup/rex.db"
 cp ~/rex/*.json ~/rex-backup/
 ```
 +++ Windows
-ليس في Windows أداة `sqlite3`، لذا أوقف rex للحظة وانسخ `rex.db` مع الملفين اللذين يبدآن بالاسم نفسه بجانبه:
+لا يحوي Windows الأداة `sqlite3`، لذا في PowerShell بصلاحيات المسؤول أوقف rex لحظة، مع تعطيل مهمته حتى لا يعيد تشغيله أثناء النسخ، ثم انسخ `rex.db` مع الملفين اللذين يبدآن بالاسم نفسه بجانبه:
 
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 New-Item -ItemType Directory -Force $HOME\rex-backup | Out-Null
 Copy-Item $HOME\rex\rex.db*, $HOME\rex\*.json $HOME\rex-backup
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++
 
-في Docker تقع الملفات في `~/rex/config`، ولا يقرؤها إلا root. انسخ احتياطياً من داخل الحاوية بالأمر `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"`، ثم `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/`.
+في Docker تقع الملفات في `~/rex/config`، ولا يقرؤها إلا root. انسخ من داخل الحاوية بالأمر `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"`، ثم `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/`.
 
-[استعادة نسخة احتياطية](#restore-a-backup) تعيدها إلى مكانها.
+يعيد [استعادة نسخة احتياطية](#restore-a-backup) الملفات إلى مكانها.
 
-انتهيت. الأقسام أدناه اختيارية.
+لقد انتهيت. الأقسام التالية اختيارية.
 
 ## الاستخدام خارج منزلك (اختياري) {#use-it-outside-your-home-optional}
 
@@ -641,13 +644,13 @@ docker compose logs -f rex
 
 ## التحديث {#updating}
 
-rex لا يُحدّث نفسه أبدًا. أعد تشغيل كتلة التنزيل في [الخطوة 1](#step-1-install-rex) (تستبدل البرنامج و`data/`، وتترك `rex.db` ومفاتيحك و`claim_state.json` و`rex-direct.json` كما هي)، ثم أعد تشغيل rex كما تُظهر الخطوة 1. على Windows، شغّل `Stop-Process -Name rex` قبل كتلة التنزيل، لأن Windows لا يسمح باستبدال `rex.exe` وهو قيد التشغيل، وشغّل `Start-ScheduledTask rex` بعدها. إذا خرج rex بعد ذلك برسالة `unrecognized arguments`، فاحذف الخيارات التي يذكرها من أمر تشغيل rex، لأن rex لم يعد يدعمها.
+rex لا يُحدِّث نفسه أبدًا. شغِّل كتلة التنزيل في [الخطوة 1](#step-1-install-rex) من جديد (تستبدل البرنامج و`data/`، وتترك `rex.db` ومفاتيحك و`claim_state.json` و`rex-direct.json` كما هي)، ثم أعد تشغيل rex كما توضح الخطوة 1. على Windows، شغِّل في PowerShell بصلاحيات المسؤول الأمر `Disable-ScheduledTask rex; Stop-Process -Name rex` قبل كتلة التنزيل، لأن Windows لا يسمح باستبدال `rex.exe` وهو قيد التشغيل، ولأن المهمة المجدولة كانت ستعيد تشغيل rex. وبعد التنزيل شغِّل `Enable-ScheduledTask rex; Start-ScheduledTask rex`. وإذا خرج rex بعد ذلك برسالة `unrecognized arguments`، فاحذف الخيارات التي يذكرها من أمر تشغيل rex، لأن rex لم يعد يدعمها.
 
 ## لاحقًا: الاستعادة والنقل والإزالة {#later-restore-move-remove}
 
 ### استعادة نسخة احتياطية {#restore-a-backup}
 
-أوقف rex، واحذف `rex.db` والملفين `rex.db-wal` و`rex.db-shm` اللذين بجانبه، ثم ضع ملفات النسخة الاحتياطية في مجلد rex وشغّل rex. ترك ملف `rex.db-wal` القديم في مكانه يلغي الاستعادة.
+أوقف rex، واحذف `rex.db` والملفين `rex.db-wal` و`rex.db-shm` اللذين بجانبه، ثم ضع ملفات نسختك الاحتياطية في مجلد rex وشغّل rex من جديد. ترك ملف `rex.db-wal` القديم في مكانه يلغي الاستعادة.
 
 +++ Linux
 ```bash
@@ -665,10 +668,10 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 ```
 +++ Windows
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 Remove-Item $HOME\rex\rex.db*
 Copy-Item $HOME\rex-backup\* $HOME\rex
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++ Docker
 ```bash
@@ -727,7 +730,7 @@ cd ~/rex && docker compose down
 
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 
-**طلب المساعدة في Discord.** انشر رمز دعم هناك، لا سجل rex، لأن مواضيع الدعم عامة وقد يحتوي السجل على رموز مميزة. يرسل الأمر `rex support` سجل rex وكيف يبدو تطبيقك من جهاز rex إلى خادم الدعم الخاص بـ DMM، مع إخفاء الرموز المميزة وكلمات المرور، ثم يطبع الرمز. لا يستطيع فتحه إلا موظفو دعم DMM، ويُحذف بعد 7 أيام. هذا الأمر متوفر في إصدارات rex الليلية من 2026-12-06 فصاعدًا، وفي أول إصدار يلي 0.6.0. إذا كان rex أقدم، فسيرد بأنه لا يعرف الأمر، لذا حدّث rex أولًا.
+**احصل على مساعدة في Discord.** انشر رمز الدعم هناك، لا سجل rex: مواضيع الدعم عامة وقد يحتوي السجل على رموز مميزة. يرسل الأمر `rex support` سجل rex وشكل تطبيقك من جهاز rex إلى خادم الدعم الخاص بـ DMM، مع إخفاء الرموز المميزة وكلمات المرور، ثم يعرض الرمز. لا يستطيع فتحه إلا فريق دعم DMM، ويُحذف بعد 7 أيام. هذا الأمر متوفر في إصدارات rex الليلية من 2026-12-06 فصاعدًا، وفي أول إصدار يلي 0.6.0. إذا أجاب rex القديم بأنه لا يعرف الأمر، فحدّث rex أولًا.
 
 ```bash
 cd ~/rex && ./rex support                                          # macOS
@@ -739,25 +742,25 @@ docker logs rex 2>&1 | docker exec -i rex /rex/rex support --log - # Docker
 cd $HOME\rex; .\rex.exe support
 ```
 
-| ما تراه | ما تفعله |
+| ما تراه | ما الذي يجب فعله |
 |---|---|
-| `/rex/sources` يبقى `{"size":0}` | لم يسجّل تطبيقك بعد. تحقق من العنوان الذي أُعطي له، ومن أنه يصل إلى منفذ rex. |
-| الدفع يرد بـ `404 no such source` | رفع تطبيقك البيانات قبل أن يسجّل. يجب أن يرسل `PUT /rex/sources/<name>` أولاً. |
-| سجل rex يقول `held ... no media_info yet` | أرسل تطبيقك الملف دون مخرجات ffprobe. تظهر بعد أن تصل. |
-| تعرض العناوين أسماء الملفات دون ملصقات | rex غير مضاف إلى حساب Plex. نفّذ [الخطوة 3](#step-3-add-it-to-a-plex-account). إذا طُولبَ بـ rex بعد أن أرسل تطبيقك مكتبته، تُسمّى العناوين تلقائياً بمجرد وصول المطالبة. |
-| يظهر عنوان في مسلسل خاطئ، أو يُعنوَن فيلم باسم ملفه | لم يرسل تطبيقك `kind` و`ids` لهذا العنوان، أو أرسل قيماً خاطئة. أصلحها في تطبيقك، أو استخدم **Fix Match** في تطبيق Plex مسجّل الدخول بالحساب الجديد؛ يبقى Fix Match كما ضبطته. |
-| تفشل كل العناوين على كل الأجهزة، غالباً مع رسالة "This server is not powerful enough to convert video"، ويُظهر سجل rex `upstream failed` أو `502` فور ضغطك Play (مع إعداد FFmpeg، يظهر `TRANSCODE ... exited` مع اتصال مرفوض أو منتهي المهلة) | لا يستطيع rex الوصول إلى تطبيقك على العنوان الذي سجّله، وFFmpeg لا يحل ذلك. يُظهر `curl -s http://192.168.1.20:32400/rex/sources` هذا العنوان كـ `url` لتطبيقك. على جهاز rex، شغّل `curl -I` عليه: أي رد HTTP، بما فيه `401`، مقبول؛ أما `Failed to connect` فتعني أن rex لا يستطيع الوصول إلى تطبيقك هناك. يجب أن يسجّل تطبيقك عنواناً يعمل من جهاز rex: عنوان `172.` هو عنوان الحاوية نفسها، ولا يصل إليه rex إلا من جهاز Linux نفسه. الإصدارات الأحدث تقول ذلك صراحة: يسجّل rex `SOURCES <name>: cannot reach ... from this machine`. |
-| يُظهر سجل rex `upstream failed: no source ... configured` | لم يسجّل تطبيقك لدى rex. اطلب منه التسجيل من جديد: أعد تشغيله. |
-| يُظهر سجل rex `part ... is unavailable upstream` | ردّ تطبيقك بـ 404 على ذلك الملف: لم يعد متوفراً لديه الآن. |
-| لا شيء يُشغَّل، أو 401 أو 403 | رفض تطبيقك تسجيل دخوله الخاص. اطلب منه التسجيل من جديد باستخدام الحالي. |
-| ترد اللقطة برمز 409 `would remove more than half` | هذه حماية rex من تطبيق يرسل مكتبة نصف محمّلة. إذا كانت الإزالة حقيقية، يجب على تطبيقك إرسال اللقطة كاملة من الجزء 0 من جديد، مع `"force": true` في جزئها الأخير. إعادة إرسال الجزء الأخير وحده مرفوضة، وإرساله كلقطة جديدة مستقلة مع `force` يزيل كل ما سمّته الأجزاء السابقة. |
-| فشل الحذف في تطبيق Plex ويسجّل rex `DELETE refused by the source` | لا يقبل تطبيقك حذف الملف بـ `DELETE`. احذفه من تطبيقك بدلاً من ذلك. |
-| تفشل بعض الملفات فقط مع رسالة "This server is not powerful enough to convert video"، وغالباً في المتصفح فقط | الجهاز لا يستطيع تشغيل الملف كما هو. جرّب تطبيق Plex على التلفاز أو الهاتف، أو أعدّ [تحويل الفيديو](#converting-video-optional). |
-| يفشل ملف Dolby Vision ويقول سجل rex `DoVi (Profile 5) color space is not supported` | لا يوجد FFmpeg لدى rex، أو يوجد نسخة غير jellyfin-ffmpeg. ثبّت jellyfin-ffmpeg كما يوضح [تحويل الفيديو](#converting-video-optional)، وأبقِ **Enable HDR tone mapping** مفعّلاً (Settings، Transcoder). |
-| يتوقف rex مع `cannot bind ...:32400 (another rex or Plex on this port? ...)` | برنامج آخر يحجز المنفذ. إن كان Plex Media Server على هذا الجهاز: استخدم `--port 32500` كما تقول [الخطوة 1](#step-1-install-rex). إن كان rex آخر، مثل نسخة شغّلتها يدوياً: أوقف تلك النسخة. |
-| لا يستطيع جهاز في المنزل الاتصال، ولا يظهر في سطر `heartbeat ... ->` في سجل rex العنوان `http://192.168.1.20:32400` | يعلن rex العنوان الخاص للشبكة التي يصل منها إلى الإنترنت؛ وخلف VPN أو Tailscale exit node لا تكون تلك شبكتك المنزلية. أنهِ أمر تشغيل rex ([الخطوة 1](#step-1-install-rex)) بـ `--announce-url http://192.168.1.20:32400` وأعد تشغيل rex. |
-| في المنزل، لا يصل app.plex.tv إلى rex، ولا يستجيب عنوان `lan.` من [ما يجب أن تراه](#what-you-should-see) | تحجب بعض أجهزة التوجيه ومرشحات DNS اسماً عاماً يشير إلى عنوان منزلي (حماية DNS rebind). اسمح بـ `rex-direct.debridmediamanager.com` هناك، كما يسمح مستخدمو Plex بـ `plex.direct`. |
-| جهاز آخر لا يصل إلى rex على Windows، رغم وجود قواعد جدار الحماية في الخطوة 1 | إن نقرت يوماً **Cancel** حين سألك Windows عن السماح لـ rex، فقد حفظ Windows قاعدة تمنعه، وهذه القاعدة تغلب قواعد المنافذ. احذفها في PowerShell بصلاحيات المسؤول: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code> (إن كان rex في مكان آخر، فاستخدم مساره) |
-| rex غير ظاهر في تطبيقات Plex خارج المنزل | لم يُطالَب به بعد، أو لا يستطيع الجهاز الوصول إلى عنوان HTTPS ([rex-direct عبر IPv6](#rex-direct-over-ipv6) يحتاج IPv6 على شبكة ذلك الجهاز). |
-| يتوقف rex مع `argument --announce-url: '...' is not an http:// or https:// address` | أعطِ `--announce-url` العنوان وحده، مثل `https://myhost.tailnet.ts.net:443`: دون أقواس أو علامات تنصيص أو رابط حوله. |
-| يتوقف rex عند تسجيل الخروج | على Linux، شغّل `sudo loginctl enable-linger "$USER"` (الخطوة 1). على macOS وWindows، يعمل rex كما تضبطه الخطوة 1 طالما أنت مسجّل الدخول. |
+| يبقى `/rex/sources` على `{"size":0}` | لم يُسجّل تطبيقك. تحقق من العنوان الذي أُعطي له وأنه يستطيع الوصول إلى منفذ rex |
+| يرد الدفع بـ `404 no such source` | دفع تطبيقك قبل التسجيل. يجب أن ينفذ `PUT /rex/sources/<name>` أولًا |
+| يقول سجل rex `held ... no media_info yet` | أرسل تطبيقك الملف دون مخرجات ffprobe. تظهر بمجرد وصولها |
+| تعرض العناوين أسماء الملفات ولا صور ملصقات | rex ليس على حساب Plex. نفّذ [الخطوة 3](#step-3-add-it-to-a-plex-account). إذا طُالب بـ rex بعد أن أرسل تطبيقك مكتبته، تُسمّى العناوين تلقائيًا بمجرد اكتمال المطالبة |
+| عنوان في المسلسل الخطأ، أو فيلم يحمل اسم ملفه | لم يرسل تطبيقك `kind` و`ids` لهذا العنوان، أو أرسل قيمًا خاطئة. صحّحها في تطبيقك، أو استخدم **Fix Match** في تطبيق Plex مسجّل الدخول بالحساب الجديد؛ يبقى Fix Match كما ضبطته |
+| يفشل كل عنوان على كل جهاز، غالبًا مع "This server is not powerful enough to convert video"، ويعرض سجل rex `upstream failed` أو `502` مباشرة بعد الضغط على Play (مع إعداد FFmpeg يظهر `TRANSCODE ... exited` مع اتصال مرفوض أو منتهي المهلة) | لا يستطيع rex الوصول إلى تطبيقك على العنوان الذي سجّله، ولا يحل FFmpeg هذه المشكلة. يُظهر `curl -s http://192.168.1.20:32400/rex/sources` ذلك العنوان كـ `url` لتطبيقك. على جهاز rex شغّل `curl -I` عليه: أي رد HTTP، بما فيه `401`، مقبول؛ أما `Failed to connect` فتعني أن rex لا يستطيع الوصول إلى تطبيقك هناك. يجب أن يسجّل تطبيقك عنوانًا يعمل من جهاز rex: عنوان `172.` هو عنوان حاوية خاصة به، ولا يصل إليه rex إلا من جهاز Linux نفسه. الإصدارات الأحدث تذكر ذلك صراحةً: يسجّل rex `SOURCES <name>: cannot reach ... from this machine` |
+| يُظهر سجل rex `upstream failed: no source ... configured` | لا يملك rex تسجيلًا من تطبيقك. اطلب من التطبيق إعادة التسجيل: أعد تشغيله |
+| يُظهر سجل rex `part ... is unavailable upstream` | أجاب تطبيقك بـ 404 لذلك الملف: لم يعد يملكه |
+| لا شيء يُشغَّل، أو 401 أو 403 | رفض تطبيقك تسجيل دخوله الخاص. اطلب منه إعادة التسجيل ببيانات الدخول الحالية |
+| تجيب اللقطة بـ 409 `would remove more than half` | هذه حماية rex من تطبيق يرسل مكتبة غير مكتملة. إذا كانت الإزالة حقيقية، فيجب أن يرسل تطبيقك اللقطة كاملة من الجزء 0 من جديد، مع `"force": true` في جزئها الأخير. إرسال الجزء الأخير وحده مرفوض، وإرساله كلقطة جديدة مستقلة مع `force` يزيل كل ما ذكرته الأجزاء السابقة |
+| فشل الحذف في تطبيق Plex ويسجل rex `DELETE refused by the source` | لا يقبل تطبيقك `DELETE` للملف. أزله من تطبيقك بدلًا من ذلك |
+| تفشل بعض الملفات فقط مع "This server is not powerful enough to convert video"، وغالبًا فقط في متصفح الويب | لا يستطيع الجهاز تشغيل الملف كما هو. جرّب تطبيق Plex على تلفاز أو هاتف، أو أعدّ [تحويل الفيديو](#converting-video-optional) |
+| يفشل ملف Dolby Vision ويقول سجل rex `DoVi (Profile 5) color space is not supported` | لا يملك rex برنامج FFmpeg، أو يملك نسخة ليست jellyfin-ffmpeg. ثبّت jellyfin-ffmpeg كما يوضح [تحويل الفيديو](#converting-video-optional)، وأبقِ **Enable HDR tone mapping** مفعّلًا (Settings، Transcoder) |
+| يخرج rex برسالة `cannot bind ...:32400 (another rex or Plex on this port? ...)` | يحتل برنامج آخر المنفذ. Plex Media Server على هذا الجهاز: استخدم `--port 32500` كما تقول [الخطوة 1](#step-1-install-rex). rex آخر، مثل نسخة شغّلتها يدويًا: أوقف تلك النسخة |
+| لا يستطيع جهاز في المنزل الاتصال، ولا يظهر في سطر `heartbeat ... ->` في السجل `http://192.168.1.20:32400` | يعلن rex عنوانه الخاص على الشبكة التي يصل منها إلى الإنترنت؛ وخلف VPN أو Tailscale exit node فهذه ليست شبكتك المنزلية. أنهِ أمر تشغيل rex ([الخطوة 1](#step-1-install-rex)) بـ `--announce-url http://192.168.1.20:32400` وأعد تشغيل rex |
+| لا يصل app.plex.tv في المنزل إلى rex، ولا يستجيب عنوان `lan.` من [ما الذي يجب أن تراه](#what-you-should-see) | تحجب بعض أجهزة التوجيه ومرشحات DNS الاسم العام الذي يشير إلى عنوان منزلي (حماية DNS rebind). اسمح بـ `rex-direct.debridmediamanager.com` هناك، كما يسمح مستخدمو Plex بـ `plex.direct` |
+| لا يستطيع جهاز آخر الوصول إلى rex على Windows، رغم وجود قواعد جدار الحماية من الخطوة 1 | إذا نقرت يومًا **Cancel** حين سألك Windows عن السماح لـ rex، فقد حفظ Windows قاعدة تحجبه، وهي تتغلب على قواعد المنفذ. أزلها في PowerShell كمسؤول: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code> (إذا كان rex في مكان آخر، فاستخدم مساره) |
+| rex ليس ظاهرًا في تطبيقات Plex خارج المنزل | لم تتم المطالبة به، أو لا يستطيع الجهاز الوصول إلى عنوان HTTPS ([rex-direct عبر IPv6](#rex-direct-over-ipv6) يحتاج IPv6 على شبكة ذلك الجهاز) |
+| يخرج rex برسالة `argument --announce-url: '...' is not an http:// or https:// address` | أعطِ `--announce-url` العنوان وحده، مثل `https://myhost.tailnet.ts.net:443`: دون أقواس أو علامات تنصيص أو رابط حوله |
+| يتوقف rex عند تسجيل الخروج | على Linux، شغّل `sudo loginctl enable-linger "$USER"` (الخطوة 1). على macOS، يعمل rex الذي تُعدّه الخطوة 1 أثناء تسجيل دخولك. على Windows يعمل سواء سجّل أحد الدخول أم لا |

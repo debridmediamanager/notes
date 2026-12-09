@@ -211,7 +211,7 @@ python homevideos.py
 ```
 +++
 
-**O que você deve ver.** Na primeira execução, o rex faz a sondagem de cada vídeo, gera um quadro de cada um e envia tudo:
+**O que você deve ver.** Na primeira execução, o addon faz a sondagem de cada vídeo, gera um quadro de cada um e envia tudo:
 
 ```
 serving /home/you/Videos/Home at http://127.0.0.1:9981

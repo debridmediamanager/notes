@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993962801">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170779039">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849993962801" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850170779039" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849993962801" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170779039" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849993962801" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849993962801" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170779039" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170779039" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -415,7 +415,7 @@
 <p>Этот урок создаёт аддон rex в одном Python-файле. Он добавляет ваши клипы с телефона, файлы с камеры или записи экрана в библиотеку <strong>Home Videos</strong> во всех приложениях Plex. Для каждого видео есть название, дата и постер-кадр.
 Ничего не копируется и не загружается. rex читает файл из вашего аддона, когда вы нажимаете «играть».</p>
 <p>Это самая короткая рабочая версия <a href="../addons/">Создание дополнений для rex</a>, шаги с 1 по 5. На этой странице написано, что именно набирать.
-Там объясняется, почему. Уроки <a href="../addon-music/">music</a> и <a href="../addon-iptv/">IPTV</a> используют тот же каркас.</p>
+Там объясняется, почему. Уроки <a href="../addon-music/">о музыке</a> и <a href="../addon-iptv/">IPTV</a> используют тот же каркас.</p>
 <retype-table copy-text="| Что нужно | Зачем |
 |---|---|
 | rex, настроенный как в [rex с собственным приложением](any-source.md) (шаги с 1 по 3) | Там появляется библиотека. Claimed, чтобы приложения Plex её видели |
@@ -672,7 +672,7 @@ if __name__ == &quot;__main__&quot;:
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p><strong>Что вы должны увидеть.</strong> При первом запуске rex проверяет каждое видео и вырезает из него кадр, а затем отправляет их:</p>
+<p><strong>Что вы должны увидеть.</strong> При первом запуске аддон проверяет каждое видео и вырезает из него кадр, а затем отправляет их:</p>
 <div id="step-3-run-it-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">serving /home/you/Videos/Home at http://127.0.0.1:9981
 sent 3 videos: 3 created, 0 updated, 0 unchanged</code></pre>
@@ -722,7 +722,7 @@ journalctl --user -u homevideos -f</code></pre>
 <retype-table copy-text="| Часть | Шаг | Что делает |
 |---|---|---|
 | `Handler` | [1. Отдача байтов](addons.md#step-1-serve-the-bytes) | Отвечает на `GET /home/&lt;file&gt;` самим файлом, а на запрос с `Range` отдаёт только нужные байты (`206`), так что перемотка не читает всё с начала. `GET /stills/&lt;name&gt;.jpg` отдаёт постеры. Всё, что лежит вне папки, получает `404` |
-| `sync()`, первая строка | [2. Регистрация](addons.md#step-2-register-with-rex) | `PUT /rex/sources/homevideos` с адресом дополнения и одной директорией, `home`, как медиатекой. Отправляется каждый раунд: повторная регистрация ничего не меняет |
+| `sync()`, первая строка | [2. Регистрация](addons.md#step-2-register-with-rex) | `PUT /rex/sources/homevideos` с адресом дополнения и одной директорией, `home`, как медиатекой фильмов. Отправляется каждый раунд: повторная регистрация ничего не меняет |
 | `describe()` | [3. Описание каждого видео](addons.md#step-3-describe-each-video) | `id` видео — это его путь в твоей папке, так что если переименуешь файл, он станет новым тайтлом, без истории просмотра. `kind: &quot;movie&quot;` делает каждое видео отдельным фильмом, так что нумеровать ничего не нужно. `media_info` — это полный вывод `ffprobe` |
 | `describe()`, `display` | [4. Назови и оформи](addons.md#step-4-name-and-dress-it) | Название, описание, дата и картинки. URL кадра идёт под собственным адресом дополнения, и это единственное место в твоей сети, откуда rex берёт картинки |
 | `sync()`, остальное | [5. Отправка](addons.md#step-5-send-it) | Снимок всех видео, 200 за один запрос, так что видео, которое ты удалишь из папки, уйдёт из медиатеки при следующем раунде |">
@@ -744,7 +744,7 @@ journalctl --user -u homevideos -f</code></pre>
 <tr>
 <td><code translate="no" v-pre>sync()</code>, первая строка</td>
 <td><a href="../addons/#step-2-register-with-rex">2. Регистрация</a></td>
-<td><code translate="no" v-pre>PUT /rex/sources/homevideos</code> с адресом дополнения и одной директорией, <code translate="no" v-pre>home</code>, как медиатекой. Отправляется каждый раунд: повторная регистрация ничего не меняет</td>
+<td><code translate="no" v-pre>PUT /rex/sources/homevideos</code> с адресом дополнения и одной директорией, <code translate="no" v-pre>home</code>, как медиатекой фильмов. Отправляется каждый раунд: повторная регистрация ничего не меняет</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>describe()</code></td>

@@ -271,13 +271,13 @@ journalctl --user -u homevideos -f
 |---|---|---|
 | `Handler` | [1. 提供文件内容](addons.md#step-1-serve-the-bytes) | 对 `GET /home/<file>` 返回文件本身；对带 `Range` 的请求只返回那部分字节（`206`），这样拖动进度条时不必从头读取。`GET /stills/<name>.jpg` 提供海报。文件夹之外的任何路径都返回 `404` |
 | `sync()`，第一行 | [2. 注册](addons.md#step-2-register-with-rex) | `PUT /rex/sources/homevideos`，带上插件的地址和一个目录 `home`，作为电影库。每轮都会发送：重复注册不会有任何变化 |
-| `describe()` | [3. 描述每个视频](addons.md#step-3-describe-each-video) | 视频的 `id` 就是它在你文件夹中的路径，所以重命名文件会变成一个新标题，观看记录也不会跟过来。`kind: "movie"` 会让每个视频都成为独立的电影，因此不需要给它们编号。`media_info` 是 `ffprobe` 的完整输出。 |
+| `describe()` | [3. 描述每个视频](addons.md#step-3-describe-each-video) | 视频的 `id` 就是它在你文件夹中的路径，所以重命名文件会变成一个新条目，观看记录也不会跟过来。`kind: "movie"` 会让每个视频都成为独立的电影，因此不需要给它们编号。`media_info` 是 `ffprobe` 的完整输出。 |
 | `describe()`，`display` | [4. 命名并美化](addons.md#step-4-name-and-dress-it) | 标题、简介、日期和图片。剧照的 URL 位于插件自己的地址下，这是 rex 在你的网络中唯一获取图片的地方。 |
-| `sync()`，其余部分 | [5. 发送](addons.md#step-5-send-it) | 每个视频的快照，每次请求返回 200，因此你从文件夹中删除的视频会在下一轮从库中移除。 |
+| `sync()`，其余部分 | [5. 发送](addons.md#step-5-send-it) | 每个视频的快照，每次请求 200 个，因此你从文件夹中删除的视频会在下一轮从库中移除。 |
 
 这些保护措施可以避免糟糕的时刻清空你的库：空的或缺失的文件夹不会发送任何内容；`ffprobe` 无法读取的视频会被跳过并记录日志；rex 本身也会拒绝会移除超过一半视频的快照。
 
-## 修改设置 {#change-it}
+## 修改插件 {#change-it}
 
 - **剧集而非电影。** 发送 `"kind": "episode"`，并附上 `season` 和 `episode` 编号以及 `display.show`，同时把该目录注册为 `"shows"`。给剧集编号时要保证新增视频不会打乱其他集的顺序：按日期编号，而不是按文件夹里的位置。参见 [第 3 步](addons.md#step-3-describe-each-video)。
 - **自定义标题。** 从 sidecar 文件或视频的标签（`media_info["format"]["tags"]`）中读取标题，而不是使用文件名。

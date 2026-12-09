@@ -33,7 +33,7 @@ Mehr brauchst du nicht. Der eingebaute Installer lädt rclone herunter, und ffpr
 
 ## Empfohlen: zurg die Einrichtung fertigstellen lassen {#recommended-let-zurg-finish-the-setup}
 
-Erstelle einen Ordner, leg `zurg.exe` hinein und starte den Installer in PowerShell:
+Erstelle einen Ordner, lege `zurg.exe` hinein und starte den Installer aus PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\zurg" | Out-Null
@@ -43,25 +43,27 @@ Set-Location "$HOME\zurg"
 .\zurg.exe doctor
 ```
 
-`setup` fragt, welche Provider du einrichten willst. Wähle einen oder mehrere aus Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link und Offcloud, in Prioritätsreihenfolge. Es fragt nur nach den Zugangsdaten der ausgewählten Provider. Danach passiert Folgendes:
+`setup` fragt, welche Anbieter du einrichten willst. Wähle einen oder mehrere aus Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link und Offcloud, und zwar in Prioritätsreihenfolge. Es fragt nur nach den Zugangsdaten der ausgewählten Anbieter. Danach:
 
-1. Es erstellt `config.yml` und prüft sie.
-2. Es beschränkt die ACL auf deinen Benutzer, SYSTEM und Administrators.
-3. Es lädt `bin\rclone.exe` herunter sowie `bin\ffprobe.exe`, außer wenn ffprobe schon in deinem PATH liegt. In dem Fall steht in `config.yml` `ffprobe_binary: ffprobe`.
-4. Es aktiviert den rclone-Mount auf `Z:`.
-5. Es registriert `\Zurg\zurg` als interaktive Anmeldeaufgabe und startet sie, sobald ein Desktop-Benutzer angemeldet ist.
+1. Erstellt und prüft `config.yml`.
+2. Beschränkt die ACL darauf auf deinen Benutzer, SYSTEM und Administratoren.
+3. Lädt `bin\rclone.exe` herunter, und `bin\ffprobe.exe`, sofern kein ffprobe bereits in deinem PATH liegt (in diesem Fall steht in `config.yml` `ffprobe_binary: ffprobe`).
+4. Aktiviert den rclone-Mount auf `Z:`.
+5. Registriert `\Zurg\zurg` als interaktive Anmeldeaufgabe und startet sie, sobald ein Desktop-Benutzer angemeldet ist.
 
-Wenn nötig, wähle einen anderen freien Laufwerksbuchstaben:
+Wenn nötig, wähle ein anderes freies Laufwerk:
 
 ```powershell
 .\zurg.exe setup --mount-path "Y:"
 ```
 
-Setup kannst du gefahrlos erneut ausführen. Dabei wird die erstellte Aufgabe aktualisiert, eine vorhandene `config.yml` aber nicht ersetzt.
+`setup` lässt sich gefahrlos erneut ausführen. Es aktualisiert die erzeugte Aufgabe, ersetzt aber keine bestehende `config.yml`.
 
-Die interaktive Aufgabe ist Absicht. WinFsp-Laufwerksmounts gehören zur Windows-Anmeldesitzung, die sie erstellt. Ein normaler Windows-Dienst läuft in Session 0, und sein Laufwerk ist für Plex und Explorer auf dem Desktop unsichtbar. Dieses Installer-Verhalten wurde am 4. September 2026 unter Windows 11 geprüft.
+Die interaktive Aufgabe ist bewusst so gewählt. WinFsp-Laufwerksmounts gehören zu der Windows-Anmeldesitzung, die sie erstellt. Ein normaler Windows-Dienst läuft in Session 0, und sein Laufwerk ist für Plex und den Explorer auf dem Desktop unsichtbar. Dieses Installationsverhalten wurde am 4. September 2026 unter Windows 11 geprüft.
 
-Die Anleitung unten zeigt dir die Dateien und die Konfiguration hinter dem Installer und baut danach Einrichtungen für Real-Debrid und Usenet als Download-Clients auf. Der manuelle erste Start und das Rezept für die geplante Aufgabe helfen dir, wenn du diese Teile selbst zusammenbauen willst.
+Ab Nightly 2026.12.10 startet die Aufgabe zurg außerdem innerhalb von 5 Minuten neu, wenn es beendet wird, etwa wenn du das Fenster schließt. `.\zurg.exe service stop` schaltet das bis zu `.\zurg.exe service start` ab. Führe `.\zurg.exe setup` erneut aus, um es zu einer mit einem älteren Build erstellten Aufgabe hinzuzufügen.
+
+Die folgende Anleitung zeigt zuerst die Dateien und die Konfiguration hinter dem Installer und baut danach Download-Client-Setups für Real-Debrid und Usenet. Der manuelle erste Start und das Rezept für die geplante Aufgabe sind nützlich, wenn du diese Teile selbst zusammensetzen willst.
 
 ## 1. Erster manueller Start: zurg baut sein eigenes Zuhause {#1-manual-first-run-zurg-builds-its-own-home}
 

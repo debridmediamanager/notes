@@ -266,7 +266,7 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 | 部分 | 作用 |
 |---|---|
-| `channels()` | 读取播放列表:每个 `#EXTINF` 行以及其后的 URL。频道的键(在 rex 中长期作为其 `id`)是它的 `tvg-id`(或其名称) |
+| `channels()` | 读取播放列表:每个 `#EXTINF` 行以及其后的 URL。频道的键(在 rex 中永久作为其 `id`)是它的 `tvg-id`(或其名称) |
 | `Handler` | 将 `/tv/<key>.m3u8` 作为指向频道流的重定向来提供。每次有人调台时 rex 都会跟随这个重定向,插件会在那一刻查找流,因此即将过期的链接仍然能正常工作 |
 | `best_variant()` | 从提供多种画质的流(HLS 主播放列表)中选取最佳画质,这样播放的内容就是经过检查的内容 |
 | `probe()` | 对流运行 `ffprobe`,结果保留一天。rex 需要它来了解频道的画面和声音,并且因为探测结果没有时长,会将该频道视为直播。非 HLS 或无响应的流会在本轮被跳过 |
@@ -274,7 +274,7 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 | `number_for()` | 为每个频道分配一次编号,并保存在 `~/.rex-iptv.json` 中:如果没有其他频道使用播放列表中的 `tvg-chno`,就使用它;否则从 `FIRST` 开始取下一个空闲编号。Plex 应用中的收藏是按编号保存的,所以频道必须保持其编号 |
 | `sync()` | 注册时使用 `"trash": false`,这样离开播放列表的频道会被直接删除,而不是保留在 rex 的回收站中。每个频道都通过 `channel` 发送:编号、名称和节目指南。每次请求发送 100 个频道(每个频道附带一周的节目指南),以生成所有频道的快照 |
 
-## 修改设置 {#change-it}
+## 修改插件 {#change-it}
 
 - **不是 HLS 的流。** 很多提供商也会把每个频道提供为 MPEG-TS（`.ts`）格式。rex 只接受 HLS 格式（`.m3u8`）的直播频道，所以这个插件会跳过其他格式。请向提供商索要 HLS 链接（通常是播放列表 URL 中带 `output=m3u8`）。
 - **自己的数字。** 插件停止运行时，编辑 `~/.rex-iptv.json` 里的数字即可，下一轮就会生效。

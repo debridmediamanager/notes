@@ -67,11 +67,11 @@ zurg は `$HOME\zurg`（`C:\Users\you\zurg`）にインストールされます�
 
 ## ステップ 2. rex をインストールする {#step-2-install-rex}
 
-**概要。** rex を `~/rex`（Windows では `$HOME\rex`）にダウンロードして、サービスとして起動します。後の手順に必要なものはすべて揃います。この後の手順では再起動は不要です。再起動が必要なのは、下のオプションのセクションだけです。
+**何をするか。** rex を `~/rex`（Windows では `$HOME\rex`）にダウンロードし、後の手順に必要なものをすべて揃えてサービスとして起動します。この後の手順では再起動は要りません。再起動が必要なのは、この先にあるオプションの節だけです。
 
-**重要な理由。** rex は Plex アプリがつながる先です。最初に起動すると `rex.db` が作られ、ここにライブラリ、zurg から送られてきたもの、視聴履歴がすべて保存されます。
+**なぜ大切か。** rex は Plex アプリが接続する先です。最初の起動で `rex.db` が作られ、ここにライブラリ、zurg が送ってくるすべてのもの、視聴履歴が保存されます。
 
-Linux では、代わりに Docker で zurg と rex を動かすこともできます。[Docker で rex を動かす](#run-rex-in-docker)を見てください。
+Linux では、zurg と rex を Docker で動かすこともできます。詳しくは [Docker で rex を動かす](#run-rex-in-docker) を参照してください。
 
 +++ Linux and macOS
 ```bash
@@ -81,7 +81,7 @@ P=$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 curl -fL "https://github.com/debridmediamanager/rex/releases/download/$TAG/rex-$TAG-$P.tar.gz" | tar xz --strip-components=1
 ```
 +++ Windows
-PowerShell で:
+PowerShell で次を実行します。
 
 ```powershell
 New-Item -ItemType Directory -Force $HOME\rex | Out-Null; cd $HOME\rex
@@ -91,16 +91,16 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-このコマンドは、お使いのマシン向けの rex の最新ビルドを取得します。通常はナイトリービルドです。
+これでお使いのマシン向けの rex の最新ビルドを取得します。通常はナイトリービルドです。
 
-rex の LAN IP、つまり自宅ネットワーク上のアドレスを調べてください。Linux では `hostname -I` がいくつか表示します。自宅ネットワーク側のものを選び、`172.17.`（Docker）や `100.`（Tailscale）で始まるものは選ばないでください。macOS では `ipconfig getifaddr en0` で表示できます（何も出なければ `en1`）。Windows では `ipconfig` の Wi-Fi または Ethernet アダプターの下に **IPv4 Address** として出ます。**このページでは、どこでも `192.168.1.20` と書いています。ご自身のアドレスに置き換えてください。** Plex アプリ、zurg、自分で打つコマンドは、すべてこのアドレスで rex に接続します。
+rex の LAN IP、つまりホームネットワーク上のアドレスを調べます。Linux では `hostname -I` が複数の値を表示するので、ホームネットワークのものを選んでください。`172.17.`（Docker）や `100.`（Tailscale）で始まるものは選ばないでください。macOS では `ipconfig getifaddr en0` で表示されます（何も表示されなければ `en1`）。Windows では `ipconfig` の Wi-Fi または Ethernet アダプターの下にある **IPv4 Address** に表示されます。**このページでは、すべて `192.168.1.20` と書いています。ご自身のアドレスに読み替えてください。** Plex アプリ、zurg、そしてご自身のコマンドはいずれもこのアドレスで rex に接続します。
 
-**Plex Media Server も同じマシンで動いていますか?** 下の rex の起動コマンドの末尾に `--port 32500` を付けてください。コマンドや設定で `32400` となっている箇所は、すべて `32500` に読み替えます。Windows ファイアウォールのルールも同じです。Plex はすでにポート 32400 と、アプリがサーバーを探すためのポートを使っています。rex は別のポートを使うことで、それらを Plex に任せられます。そうすると、アプリには同じマシン名のサーバーが2つ表示されます。共有されているほうが rex で、その隣に新しいアカウントの名前が出ます。rex を Plex アカウントに紐付けたら（[ステップ3](#step-3-add-it-to-a-plex-account)）、名前を変更できます。そのアカウントで Plex にサインインした状態で、rex の **Settings** の **General** を開き、**Friendly name** を変更して保存してください。その後、下の方法で rex を再起動します。再起動後、Plex アプリには新しい名前が表示されます。
+**同じマシンで Plex Media Server も動かしていますか？** 下の rex の起動コマンドの末尾に `--port 32500` を付け、コマンドや設定で `32400` と書かれている箇所はすべて `32500` に置き換えてください。Windows のファイアウォールのルールも同様です。Plex はすでにポート 32400 と、アプリがサーバーを見つけるためのポートを使っています。rex を別のポートで動かせば、rex はそれらのポートを Plex に任せます。こうすると、Plex アプリにはマシン名のサーバーが2つ表示されます。共有されているのが rex で、その隣に新しいアカウントの名前が付きます。rex を Plex アカウントに登録したら（[手順 3](#step-3-add-it-to-a-plex-account)）、名前を変更できます。その Plex アカウントでサインインした状態で、rex の **Settings** から **General** を開き、**Friendly name** を変更して保存してください。その後、下の方法で rex を再起動します。Plex アプリには再起動後に新しい名前が表示されます。
 
-では、サービスとして登録しましょう。
+では、rex をサービスにします。
 
 +++ Linux
-`~/.config/systemd/user/rex.service` を作成します:
+`~/.config/systemd/user/rex.service` を作成します。
 
 ```bash
 mkdir -p ~/.config/systemd/user
@@ -129,9 +129,9 @@ systemctl --user enable --now rex
 journalctl --user -u rex -f
 ```
 
-rex の **start command** は `ExecStart` の行です。キーは `~/rex/rex.env` に、1行に1つずつ `NAME=value` の形で書きます。変更したら `systemctl --user daemon-reload && systemctl --user restart rex` で rex を再起動できます。`journalctl --user -u rex -f` でログを確認できます。
+rex の **起動コマンド** は `ExecStart` の行です。キーは `~/rex/rex.env` に、1行に1つ `NAME=value` の形式で書きます。変更後は `systemctl --user daemon-reload && systemctl --user restart rex` で rex を再起動します。`journalctl --user -u rex -f` でログを確認できます。
 +++ macOS
-`run.sh` は自分のフォルダ内で rex を起動します。LaunchAgent はログインしたときに `run.sh` を起動します:
+`run.sh` は rex をそのフォルダーで起動し、LaunchAgent はログイン時に `run.sh` を起動します。
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -151,11 +151,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-rex の **start command** は `~/rex/run.sh` の最終行です。キーは `~/rex/rex.env` に、1行に1つずつ `NAME=value` の形で書きます。変更したら `launchctl kickstart -k gui/$(id -u)/com.rex` で rex を再起動できます。`tail -f ~/rex/rex.log` でログを確認できます。
+rex の **起動コマンド** は `~/rex/run.sh` の最終行です。キーは `~/rex/rex.env` に、1行に1つ `NAME=value` の形式で書きます。変更後は `launchctl kickstart -k gui/$(id -u)/com.rex` で rex を再起動します。`tail -f ~/rex/rex.log` でログを確認できます。
 
-rex は Mac にログインしている間だけ動きます。Mac が自動で再起動する場合は、自動ログインをオンにしてください（**System Settings** の **Users & Groups**）。macOS のファイアウォールが有効なら、macOS が聞いてきたときに rex を許可してください。または、ファイアウォールの **Options** に `~/rex/rex` を追加します。
+rex は Mac にログインしている間だけ動きます。Mac が自動で再起動する場合は、自動ログインを有効にしてください（**システム設定** の **ユーザとグループ** から設定できます）。macOS のファイアウォールが有効なら、macOS の確認が出たときに rex を許可するか、ファイアウォールの **オプション** から `~/rex/rex` を追加してください。
 +++ Windows
-PowerShell を**管理者として**開き、`cd $HOME\rex` で rex のフォルダに移動します。まず `run.cmd` を作ります。これは自分のフォルダ内で rex を起動し、ログを `rex.log` に書き出すファイルです。メモ帳がファイルの作成を提案してくるので、それに従ってください:
+PowerShell を**管理者として**開き、`cd $HOME\rex` で rex のフォルダーに移動します。まず `run.cmd` を作成します。これは rex をそのフォルダーで起動し、ログを `rex.log` に書き出すファイルです。ファイルがなければ、メモ帳が新規作成するか尋ねてきます。
 
 ```powershell
 notepad run.cmd
@@ -167,25 +167,28 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-保存します。次に、Windows ファイアウォールで rex のポートと2つのディスカバリー用ポートを通します。そのうえで、rex を今すぐ起動し、ログインするたびに起動するようにします:
+保存したら、Windows ファイアウォールで rex のポートと 2 つの検出用ポートを通し、ログオンしているかどうかに関係なく、起動時に rex がバックグラウンドで動くようにします。
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $settings
+$boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
+$watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
+Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-rex の **start command** は `run.cmd` の `rex.exe` の行です。キーはその上に、1行に1つずつ `set NAME=value` の形で書きます。変更したら `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` で rex を再起動できます。`Get-Content $HOME\rex\rex.log -Wait` でログを確認できます。
+rex の **起動コマンド** は `run.cmd` の `rex.exe` の行です。キーはその上に、1行に1つ `set NAME=value` の形式で書きます。変更後は、管理者権限の PowerShell で `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` を実行すると rex を再起動できます。`Get-Content $HOME\rex\rex.log -Wait` でログを確認できます。
 
-PowerShell で rex を手動で起動した場合は、ログはそのウィンドウにしか出ず、`rex.log` はできません。また、再起動後にそれを起動するタスクもありません。rex はデータベースと紐付けの情報を、起動したフォルダに保存します。そのため、別のフォルダから起動した rex は、紐付けのない新しいサーバーになります。Ctrl+C で停止し、rex のフォルダから同じフラグを付けて起動し直してください。できれば、上で設定したタスクを使うのがおすすめです。
+PowerShell で rex を手動で起動した場合は、ログがそのウィンドウにしか出ず、`rex.log` は作られません。また、再起動後に起動するタスクもありません。rex はデータベースと所有権の情報を起動したフォルダーに保存するため、別のフォルダーから起動すると、所有者のいない新しいサーバーになってしまいます。Ctrl+C で停止し、rex のフォルダーから同じフラグを付けて起動し直してください。できれば、上のタスクを設定するのがおすすめです。
 
-rex は Windows にログインしている間、専用のウィンドウで動きます。そのウィンドウは開いたままにしてください。PowerShell で、このページに `curl` と書かれている箇所には `curl.exe` と入力してください。Windows PowerShell 独自の `curl` は別のコマンドです。
+rex はウィンドウを開かずに動くので、誤って閉じてしまう心配はありません。Windows は起動後 1 分で rex を起動します。誰かがログオンしているかどうかは関係ありません。また、もし停止しても、2 つ目のトリガーが 5 分以内に再度起動します。以前ログオン時にウィンドウで起動するタスクを使って rex を設定していた場合は、先にそのタスクを削除してください。管理者権限の PowerShell で `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex` を実行し、その後で上のブロックを実行します。PowerShell では、このページで `curl` と書かれている箇所に `curl.exe` と入力してください。Windows PowerShell 独自の `curl` は別のコマンドです。
 +++
 
-**表示される内容。** 最初のほうの行には、次のようなものが出ます:
+**表示されるはずの内容。** ログの最初の方に次の行が出ます。
 
 ```
 INFO    seeded rex.db: an empty library named yourhost, machine=...
@@ -194,7 +197,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-rex は自分をマシン名で名乗ります。Plex アプリにはその名前が表示されます。`no source yet` と出るのは正常です。zurg にはまだ rex のことを伝えていないためです。ログは開いたままにしておいてください。
+rex はマシン名で自身を名乗ります。Plex アプリにはこの名前が表示されます。`no source yet` は正常です。zurg にはまだ rex を伝えていないためです。ログは開いたままにしておいてください。
 
 ## ステップ 3. Plex アカウントに追加 {#step-3-add-it-to-a-plex-account}
 
@@ -312,26 +315,26 @@ zurgのダッシュボードには、各リリースに対して何をしたか�
 
 ## ステップ 5. 何か視聴してみる {#step-5-watch-something}
 
-**何をするか。** Plex アプリで rex を開きます。ほかの Plex サーバーを開くのとまったく同じ方法です。
+**What it does.** rex を Plex アプリで開きます。ほかの Plex サーバーを開くのと同じ手順です。
 
-**なぜ大事か。** これがこの構成全体の要です。また、最後のつながりが機能していることも確認できます。つまり、視聴中に rex が zurg からファイルを読み込めている、ということです。
+**Why it matters.** これがこの設定の目的です。また、最後のつながりが確認できます。つまり、視聴中に rex が zurg からファイルを読み込めているかどうかです。
 
-スマホ、テレビ、パソコンで Plex アプリ（ウェブブラウザではなく）を開き、**同じホームネットワーク**に接続してください。rex がマシン名の下に表示され、**Movies** と **TV Shows** が並びます。映画を選んで再生を押してください。
+同じホームネットワーク上にある、スマートフォン、テレビ、またはパソコンの Plex アプリ（Web ブラウザーではなくアプリ）を開きます。rex がマシン名の下に **Movies** と **TV Shows** とともに表示されます。映画を選んで再生を押してください。
 
-![サイドバーに rex サーバーの Movies と TV Shows、その横に映画のグリッドを表示している Plex アプリ](../assets/rex/10-plex-server-libraries.webp)
+![A Plex app showing the rex server's Movies and TV Shows in the sidebar beside a grid of films](../assets/rex/10-plex-server-libraries.webp)
 
-家では、ほかに必要なものはありません。Plex アプリは Plex 独自のローカル検出機能で rex を見つけ、ネットワーク経由で接続します。そのためには、デバイスが rex と同じネットワーク上にある必要があります（ゲスト Wi-Fi や別の VLAN は不可）。検出は UDP ポート 32410 と 32414 で行われるため、rex マシンのファイアウォールがこれらを通す必要があります（Windows の場合は、手順 2 のファイアウォールルールで対応できます）。rex は 32400 番ポートを使っているときに検出に応答します。Plex と同じマシンで動いているため rex を 32500 番に移した場合、検出は Plex 側に任され、アプリは rex を [共有している](#share-it-with-your-own-account) Plex アカウント経由で見つけます。ウェブブラウザの app.plex.tv も家庭内では使えます。その場合は、rex の claim 後に [rex-direct](#rex-direct) が rex に割り当てる HTTPS アドレスを使います（rex nightly 2026.11.02 以降）。初回は、Chrome が app.plex.tv にローカルネットワーク上のデバイスへのアクセスを許可するかを尋ねてくるので、許可してください。`http://192.168.1.20:32400/web` は Plex Web ではありません。rex には独自のウェブアプリがなく、そのページは rex が claim 済みかどうかと、どこで視聴すればよいかを示すだけです。
+自宅では、ほかに必要なものはありません。Plex アプリは Plex 独自のローカル検出機能で rex を見つけ、ネットワーク経由で接続します。そのためには、デバイスが rex と同じネットワーク上にある必要があります（ゲスト Wi-Fi や別の VLAN ではだめです）。検出は UDP ポート 32410 と 32414 で行われるため、rex のマシンのファイアウォールでこれらを通す必要があります（Windows では、手順 2 のファイアウォールルールでこれが行われます）。rex がポート 32400 を使っている場合、rex は検出に応答します。Plex が同じマシンで動いているために rex をポート 32500 に移した場合、検出は Plex に任されるため、アプリは [共有されている](#share-it-with-your-own-account) Plex アカウント経由で rex を見つけます。Web ブラウザーで app.plex.tv を開いても、自宅では動作します。rex が登録された後に [rex-direct](#rex-direct) が rex に割り当てる HTTPS アドレスを使います（rex nightly 2026.11.02 以降）。初回は Chrome が app.plex.tv にローカルネットワーク上のデバイスへのアクセスを許可するか尋ねるので、許可してください。`http://192.168.1.20:32400/web` は Plex Web ではありません。rex には独自の Web アプリがなく、そのページは rex が登録済みかどうかと、どこで視聴できるかを示すだけです。
 
-**表示されるもの。** ほかの Plex サーバーと同じように、ポスター、タイトル、公開年が表示され、映画が再生されます。
+**What you should see.** ほかの Plex サーバーと同じように、ポスター、タイトル、公開年が表示され、映画が再生されます。
 
-見かけることがある2つのこと:
+起こりうることが 2 つあります。
 
-- **"yourhost server is unclaimed and not secure"。** Plex アプリは、Plex アカウントに入っていないサーバーすべてについてこう表示します。rex はアカウントに入るまで何も再生しません。[手順 3](#step-3-add-it-to-a-plex-account) を行ってください。自分のアカウントでサインインした状態で **Claim it now** を押さないでください。押すと rex が自分のアカウントに登録されてしまいます。
-- **"This server is not powerful enough to convert video"。** どの端末でもすべてのタイトルが失敗する場合は、再生を押した直後の rex のログを確認してください。そこに `upstream failed` や `502` があれば、rex が zurg に到達できていないということで、FFmpeg では直りません。[問題が起きたとき](#when-something-is-wrong) の `upstream failed` の行に対処法が書かれています。一部のファイルだけが失敗する場合（多くはウェブブラウザだけ）は、そのままでは端末が再生できないということです。多くは AC3 や DTS の音声です。テレビやスマホの Plex アプリでは、ほとんどのファイルがそのまま再生できます。どの端末でも全部再生できるようにするには、[動画の変換](#converting-video-optional) を設定してください。
+- **"yourhost server is unclaimed and not secure".** Plex アプリは、Plex アカウントに登録されていないサーバーに対してこの表示を出します。登録されるまで rex は何も再生しません。[手順 3](#step-3-add-it-to-a-plex-account) を行ってください。自分のアカウントでサインインした状態で **Claim it now** を押さないでください。押すと rex が自分のアカウントに登録されてしまいます。
+- **"This server is not powerful enough to convert video".** すべてのデバイスですべてのタイトルが失敗する場合は、再生を押した直後の rex のログを確認してください。そこに `upstream failed` や `502` があれば、rex が zurg に到達できていないということで、FFmpeg では解決しません。[問題が起きたとき](#when-something-is-wrong) の `upstream failed` の行に対処方法があります。一部のファイルだけが失敗する場合（特に Web ブラウザーでの再生）、そのデバイスはファイルをそのままでは再生できません。多くは AC3 や DTS の音声です。テレビやスマートフォンの Plex アプリはほとんどのファイルをそのまま再生できます。すべてをどこでも再生できるようにするには、[Converting video](#converting-video-optional) を設定してください。
 
-`anime` など、`movies` と `shows` 以外の zurg のフォルダは何も必要ありません。各ファイルは、zurg がそれを何だと判断したかによって **Movies** か **TV Shows** に入ります。zurg に判別できないファイル（エピソードである場合）は **Movies** で待機します。
+`movies` と `shows` 以外の zurg のフォルダー（たとえば `anime`）には、特別な設定は必要ありません。各ファイルは zurg がそれを何と判断したかに従って **Movies** か **TV Shows** に振り分けられます。zurg が判断できないファイルは、エピソードであっても **Movies** に入ります。
 
-そのフォルダーに専用のライブラリを持たせるには、zurg の `config.yml` のフィルターと並べて、映画のフォルダーには `rex_movies`、番組のフォルダーには `rex_shows`、両方を含むときだけ両方を、そのフォルダーの下に追加してください。その後、[手順 4](#step-4-connect-zurg-to-rex) のとおり zurg を再起動します。それぞれがライブラリを1つ作ります。中身が空でも作られるため、`rex_shows` を付けた映画のフォルダーからは空の TV ライブラリができます。DMM はフォルダーのファイルの一部を映画として、一部をエピソードとして配置します。独自のタイトルを持たない種類のものは **Movies** か **TV Shows** に入ります:
+それらのフォルダーに専用のライブラリを持たせたい場合は、zurg の `config.yml` でそのフォルダーの下に、映画のフォルダーには `rex_movies`、番組のフォルダーには `rex_shows` を追加します。両方を含む場合のみ両方を書いてください。フィルターの横に書き、[手順 4](#step-4-connect-zurg-to-rex) のとおり zurg を再起動します。それぞれがライブラリを 1 つ作ります。中身が空でも作られます。たとえば映画のフォルダーに `rex_shows` を付けると、空の TV ライブラリができます。DMM はフォルダーのファイルの一部を映画として、一部をエピソードとして配置します。タイトルを持たない種類のものは **Movies** か **TV Shows** に入ります。
 
 ```yaml
 directories:
@@ -342,21 +345,21 @@ directories:
     rex_movies: Films
 ```
 
-zurg が読み込まれると、rex は **Anime**、**Anime Movies**、**Films** を作成し、それまで `anime` から表示していたものを、視聴履歴、Fix Match、編集内容もそのままに、そこへ移動します。Plex Web を開いていれば、サイドバーの **More** の下にすぐ表示されるので、ピン留めできます。[手順 3](#share-it-with-your-own-account) のとおり、自分のアカウントと共有してください。Plex アプリでお好みの名前に変更できます。1つ削除すると、削除したままになり、ファイルは **Movies** か **TV Shows** に戻ります。**Add Library** で再度追加するまでそのままです。**Add Library** のフォルダー一覧には zurg のフォルダーが表示されます。あとで zurg の設定から `rex_shows` や `rex_movies` を外しても、rex がそれ用に作ったライブラリは残ります。中身が空かどうかは関係ありません。削除したい場合は、新しいアカウントでサインインして Plex アプリから削除してください。ライブラリが表示されない場合は、zurg のログか rex のログに理由が書かれています。
+zurg が読み込まれると、rex は **Anime**、**Anime Movies**、**Films** を作り、`anime` にすでにあったものをそのまま移動します。視聴履歴、Fix Match、編集内容もすべて引き継がれます。開いている Plex Web では、サイドバーの **More** に直ちに表示され、ピン留めもできます。[手順 3](#share-it-with-your-own-account) のとおり、自分のアカウントと共有してください。Plex アプリで自由に名前を変更できます。ライブラリを削除すると、削除したままになり、そのファイルは **Movies** または **TV Shows** に戻ります。ただし、zurg のフォルダーを表示する **Add Library** のフォルダー一覧から再度追加すれば復活します。後で zurg の設定から `rex_shows` や `rex_movies` を削除しても、rex が作ったライブラリは空でも残ります。削除するには、新しいアカウントでサインインして Plex アプリから行ってください。ライブラリが表示されない場合は、zurg のログか rex のログに理由が書かれています。
 
-![Add Library のフォルダー選択画面。ソースのフォルダー anime、kids、movies が並んでいる](../assets/rex/14-plex-add-library-folders.webp)
+![Add Library's folder picker listing the source's folders anime, kids and movies](../assets/rex/14-plex-add-library-folders.webp)
 
-!!!warning Plex アプリでの削除は、debrid アカウントからも削除されます
-新しいアカウントでサインインしている状態で、映画やエピソードの **Delete** を押すと、zurg 上のファイルも削除されます。そのファイルが残っていなければ、zurg は debrid アカウントからそのトレントも削除します。rex が共有しているアカウント（あなた自身のものを含む）は削除できません。削除を無効にするには、新しいアカウントで app.plex.tv を開き、**Settings**、rex サーバーの **Library**、**Show Advanced** の順に進み、**Allow media deletion** のチェックを外して保存します。すると rex はすべての削除を拒否します。
+!!!warning Deleting in a Plex app deletes from your debrid account
+新しいアカウントでサインインした状態で、映画やエピソードの **Delete** を押すと、zurg 上のファイルも削除されます。ファイルが 1 つも残らなくなると、zurg はそのトレントを debrid アカウントから削除します。rex と共有しているアカウント（自分のアカウントも含む）は削除できません。削除を無効にするには、新しいアカウントで app.plex.tv を開き、**Settings**、rex サーバーの **Library**、**Show Advanced** の順に進み、**Allow media deletion** のチェックを外して保存します。すると rex はすべての削除を拒否します。
 !!!
 
-![Show Advanced を開き、Allow media deletion が枠で囲まれている rex サーバーの Library 設定](../assets/rex/32-plex-allow-media-deletion.webp)
+![The rex server's Library settings with Show Advanced open and Allow media deletion outlined](../assets/rex/32-plex-allow-media-deletion.webp)
 
-debrid アカウントから別の方法で消えたタイトル（そこで削除された場合や zurg が削除した場合）は、Plex と同じように rex のライブラリのゴミ箱に入ります。ゴミ箱の中では、利用不可の状態で視聴履歴とともに残り、zurg が再び持つようになれば元のとおりに戻ります。ライブラリの **Empty Trash** を押すと完全に削除されます。**Empty trash automatically after every scan**（Settings、Library）を使うと、これが自動で行われます。初期状態ではオフです。
+debrid アカウントからタイトルが別の方法で消えた場合（そこで削除された場合や zurg によって削除された場合）は、Plex と同じように rex のライブラリのごみ箱に移ります。タイトルは利用不可の状態で残り、視聴履歴も保持されます。zurg が再び取得すれば、元の状態で戻ります。ライブラリの **Empty Trash** を押すと完全に削除されます。**Empty trash automatically after every scan**（Settings、Library）を有効にすると、スキャンのたびに自動で削除されます。この設定は初期状態では無効です。
 
-**バックアップ**として、rex のフォルダー内の `rex.db`（ライブラリ、視聴履歴、zurg のログイン情報が入っているので、非公開にしてください）と、用意できていれば `claim_state.json` と `rex-direct.json`（claim の情報と rex-direct の証明書の鍵）を保存してください:
+**Back up** rex のフォルダーにある `rex.db`（ライブラリ、視聴履歴、zurg のログイン情報が含まれるので、非公開で保管してください）と、それらができたら `claim_state.json` と `rex-direct.json`（登録情報と rex-direct の証明書の鍵）もバックアップします。
 
-+++ Linux と macOS
++++ Linux and macOS
 ```bash
 sudo apt install -y sqlite3    # once, on Linux; macOS has it
 mkdir -p ~/rex-backup
@@ -364,19 +367,19 @@ sqlite3 ~/rex/rex.db ".backup $HOME/rex-backup/rex.db"
 cp ~/rex/*.json ~/rex-backup/
 ```
 +++ Windows
-Windows には `sqlite3` がないため、rex を一時停止し、`rex.db` と、同じ名前で始まる横にある2つのファイルをコピーしてください:
+Windows には `sqlite3` がないため、管理者として PowerShell で、rex を一時停止してからコピーします。その際、rex が途中で再起動しないように、そのタスクを無効にしておきます。`rex.db` と、同じ名前で始まる 2 つのファイルをコピーします。
 
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 New-Item -ItemType Directory -Force $HOME\rex-backup | Out-Null
 Copy-Item $HOME\rex\rex.db*, $HOME\rex\*.json $HOME\rex-backup
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++
 
-Docker では、ファイルは `~/rex/config` にあり、読めるのは root だけです。コンテナ内から `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"` でバックアップし、その後 `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/` を実行してください。
+Docker では、ファイルは `~/rex/config` にあり、root だけが読めます。コンテナー内からバックアップするには、`docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"` を実行し、続けて `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/` を実行します。
 
-[バックアップを復元する](#restore-a-backup) で元に戻せます。
+[バックアップを復元](#restore-a-backup) で元に戻せます。
 
 これで完了です。以下のセクションは任意です。
 
@@ -703,14 +706,14 @@ rex のフィード API（zurg がプッシュする先）はパスワードを�
 
 ## アップデート {#updating}
 
-- **zurg:** [手順1](#step-1-install-zurg) を参照してください。
-- **rex:** rex は自分でアップデートしません。[手順2](#step-2-install-rex) のダウンロードブロックをもう一度実行してください（プログラムと `data/` が置き換わりますが、`rex.db`、キー、`claim_state.json`、`rex-direct.json` はそのまま残ります）。その後、手順2に示したとおりに rex を再起動します。Windows では、実行中の `rex.exe` は置き換えられないため、ダウンロードブロックの前に `Stop-Process -Name rex` を実行し、後に `Start-ScheduledTask rex` を実行してください。それでも rex が `unrecognized arguments` で終了する場合は、rex の起動コマンドから、エラーで指摘されたフラグを削除してください。rex にはそのフラグがもうありません。
+- **zurg:** [ステップ 1](#step-1-install-zurg) と同じ手順です。
+- **rex:** rex は自分で更新されません。[ステップ 2](#step-2-install-rex) のダウンロードブロックをもう一度実行してください(プログラムと `data/` が置き換えられ、`rex.db`、お使いのキー、`claim_state.json`、`rex-direct.json` はそのまま残ります)。その後、ステップ 2 に示されているとおりに rex を再起動します。Windows では、実行中の `rex.exe` は置き換えられず、タスクが rex を再び起動してしまうため、ダウンロードブロックの前に、管理者として PowerShell で `Disable-ScheduledTask rex; Stop-Process -Name rex` を実行してください。ダウンロードの後には `Enable-ScheduledTask rex; Start-ScheduledTask rex` を実行します。その後、rex が `unrecognized arguments` で終了する場合は、rex の起動コマンドから、エラーで指摘されたフラグを削除してください。rex にはそれらのフラグがもうありません。
 
 ## あとで: 復元、移動、削除 {#later-restore-move-remove}
 
 ### バックアップを復元 {#restore-a-backup}
 
-rex を停止し、その横にある `rex.db`、`rex.db-wal`、`rex.db-shm` を削除してください。バックアップのファイルを rex のフォルダに入れてから、rex を起動します。古い `rex.db-wal` を残したままにすると、復元が元に戻ってしまいます。
+rex を停止し、その隣にある `rex.db`、`rex.db-wal`、`rex.db-shm` を削除してください。次に、バックアップのファイルを rex のフォルダーに置き、rex を起動します。古い `rex.db-wal` を残しておくと、リストアが取り消されてしまうので注意してください。
 
 +++ Linux
 ```bash
@@ -728,10 +731,10 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 ```
 +++ Windows
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 Remove-Item $HOME\rex\rex.db*
 Copy-Item $HOME\rex-backup\* $HOME\rex
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++ Docker
 ```bash

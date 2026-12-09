@@ -32,7 +32,7 @@ Docker も WSL も不要です。フォルダーに zurg の `.exe` を置き、
 
 ## おすすめ: セットアップは zurg に任せる {#recommended-let-zurg-finish-the-setup}
 
-フォルダーを作成し、その中に`zurg.exe`を置いて、PowerShellからインストーラーを実行します:
+フォルダを作り、`zurg.exe` をそこに置いて、PowerShell からインストーラーを実行します:
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\zurg" | Out-Null
@@ -42,25 +42,27 @@ Set-Location "$HOME\zurg"
 .\zurg.exe doctor
 ```
 
-`setup`は、どのプロバイダーを設定するかを尋ねます。Real-Debrid、TorBox、AllDebrid、Usenet、Premiumize、Debrid-Link、Offcloudの中から、優先順位の順に1つ以上を選べます。選んだプロバイダーの認証情報だけを求められます。その後、次の処理を行います:
+`setup` は、構成するプロバイダーを尋ねてきます。Real-Debrid、TorBox、AllDebrid、Usenet、Premiumize、Debrid-Link、Offcloud のうち、1 つまたは複数を優先順位の順に選んでください。選んだプロバイダーの認証情報だけを求めてきます。その後、次の処理を行います:
 
-1. `config.yml`を作成し、検証します。
-2. `config.yml`へのアクセス制御リスト(ACL)を、自分のユーザー、SYSTEM、Administratorsのみに制限します。
-3. `bin\rclone.exe`をダウンロードします。ただしPATHにffprobeがすでにある場合は`bin\ffprobe.exe`をダウンロードせず、`config.yml`に`ffprobe_binary: ffprobe`と書き込みます。
-4. `Z:`ドライブにrcloneマウントを有効にします。
-5. `\Zurg\zurg`をインタラクティブなログオンタスクとして登録し、デスクトップユーザーがログインしたときに起動するようにします。
+1. `config.yml` を作成して検証します。
+2. その ACL を、あなたのユーザー、SYSTEM、Administrators に限定します。
+3. `bin\rclone.exe` をダウンロードし、PATH 上に ffprobe がない場合は `bin\ffprobe.exe` もダウンロードします(ffprobe がある場合は、`config.yml` に `ffprobe_binary: ffprobe` と書かれます)。
+4. `Z:` に rclone のマウントを有効にします。
+5. `\Zurg\zurg` を対話型ログオンタスクとして登録し、デスクトップユーザーがログインしている場合はタスクを起動します。
 
-必要があれば、未使用の別のドライブレターを選べます:
+必要に応じて、別の未使用のドライブを選んでください:
 
 ```powershell
 .\zurg.exe setup --mount-path "Y:"
 ```
 
-セットアップは何度実行しても問題ありません。生成されたタスクは更新されますが、既存の`config.yml`は置き換えられません。
+`setup` は何度実行しても安全です。生成されたタスクを更新しますが、既存の `config.yml` は置き換えません。
 
-インタラクティブタスクにしているのは意図的な設計です。WinFspのドライブマウントは、それを作成したWindowsのログオンセッションに紐づきます。通常のWindowsサービスはセッション0で動作するため、そのドライブはPlexやデスクトップ上のExplorerからは見えません。このインストーラーの動作は、2026年9月4日にWindows 11で確認しています。
+対話型タスクにしているのは意図的な設計です。WinFsp のドライブマウントは、それを作成した Windows のログオンセッションに属します。通常の Windows サービスはセッション 0 で動くため、そのドライブはデスクトップ上の Plex やエクスプローラーからは見えません。このインストーラーの動作は、2026 年 9 月 4 日に Windows 11 で確認済みです。
 
-以下の手順では、インストーラーの裏側にあるファイルと設定を説明し、そのあとReal-DebridとUsenetのダウンロードクライアント構成を組み立てます。手動での初回実行とスケジュールタスクの手順は、これらの部品を自分で組み立てたいときに役立ちます。
+nightly 2026.12.10 以降では、このタスクは zurg が停止した場合(たとえばウィンドウを閉じたときなど)にも、5 分以内に zurg を再び起動します。`.\zurg.exe service stop` でこの自動再起動を止め、`.\zurg.exe service start` で再開できます。古いビルドで作成されたタスクにこの機能を追加するには、`.\zurg.exe setup` をもう一度実行してください。
+
+以下の解説では、インストーラーの裏側にあるファイルと設定を示したうえで、Real-Debrid と Usenet のダウンロードクライアント構成を組み立てます。手動での初回実行とスケジュールタスクの手順は、これらの部品を自分で組み立てたいときに役立ちます。
 
 ## 1. 最初の手動起動: zurg が自分のホームを作る {#1-manual-first-run-zurg-builds-its-own-home}
 

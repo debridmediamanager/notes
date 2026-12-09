@@ -293,7 +293,7 @@ Pengaman menjaga agar momen buruk tidak mengosongkan library Anda: folder kosong
 | `no videos found in ...: not sending a snapshot` | Folder kosong, tidak ada, atau tidak berisi file video | Perbaiki `FOLDER` |
 | `skipped <file>: ...` | `ffprobe` tidak bisa membacanya (file rusak atau belum selesai) | Akan dicoba lagi pada putaran berikutnya |
 | `rejected: {'id': ..., 'reason': ...}` | rex menolak satu video, dan memberi tahu alasannya | Lihat [Membangun addon rex, Pemecahan Masalah](addons.md#troubleshooting) |
-| Librarynya ada tapi posternya kosong | `ffmpeg` belum terpasang, atau rex tidak bisa mengakses `LISTEN` | Pasang FFmpeg; jika addon berjalan di mesin lain, atur `LISTEN` ke IP LAN mesin tersebut, bukan `127.0.0.1` |
+| Pustakanya ada tapi posternya kosong | `ffmpeg` belum terpasang, atau rex tidak bisa mengakses `LISTEN` | Pasang FFmpeg; jika addon berjalan di mesin lain, atur `LISTEN` ke IP LAN mesin tersebut, bukan `127.0.0.1` |
 | Pemutaran gagal, dan log rex menulis `PART ... upstream failed: <urlopen error Connection refused ...>` | Addon tidak berjalan, atau rex tidak bisa mengakses `LISTEN` | Jalankan addon. Jika addon ada di mesin lain, atur `LISTEN` ke IP LAN mesin tersebut |
 
 Masih bingung? Tanyakan di forum **rex-support** di [Discord](https://discord.com/invite/7u4YjMThXP).

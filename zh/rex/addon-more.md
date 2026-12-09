@@ -8,7 +8,7 @@
 
 **作用。** 让 Plex 显示影片或剧集的名称、海报、演员、简介和评分，而不是你的 `display`。
 
-发送 `kind` 和影片的 id：影片的 IMDb（`tt...`）或 TMDB id；如果是剧集，则发送**剧集所属剧集**的 id，并用 TMDB 的编号方式提供 `season` 和 `episode`：
+发送 `kind` 和影片的 id：影片的 IMDb（`tt...`）或 TMDB id；如果是剧集，则发送该集所属**节目**的 id，并用 TMDB 的编号方式提供 `season` 和 `episode`：
 
 ```json
 {"id": "films/Big Buck/film.mkv", "path": "films/Big Buck/film.mkv",
@@ -109,7 +109,7 @@ rex 会回复 `"unchanged": 1`。如果它没有该 `probe`（新视频，或 pr
 
 ## 用户修复了什么：Fix Match {#what-people-fixed-fix-match}
 
-**功能说明。** 告诉你的插件，它的哪些视频被人在 Plex 应用里手动匹配过（Fix Match），这样插件之后就能直接发送它们。
+**功能说明。** 告诉你的插件，它的哪些视频被人在 Plex 应用里手动匹配过（Fix Match），这样插件从此以后就能正确地发送它们。
 
 ```bash
 curl -s http://192.168.1.20:32400/rex/feed/myaddon/matches
@@ -138,4 +138,4 @@ curl -s -X DELETE http://192.168.1.20:32400/rex/sources/myaddon/confirm/eae4...
 
 ## 谁可以发送到 rex {#who-may-send-to-rex}
 
-rex 的 feed（`/rex/sources` 和 `/rex/feed`）不需要 token。它只响应 rex 所在机器本身、你的家庭网络（`192.168.x.x`、`10.x.x.x`、`172.16-31.x.x` 以及私有 IPv6 地址）和 Tailscale（`100.64-127.x.x`）上的程序；对于其他人来说，这些地址根本不存在，即使你为 rex-direct 转发了 rex 的端口，或者通过 IPv6 允许访问也一样。如果你在 rex 所在的机器上放了反向代理，它会把请求当作本地程序来访问 rex，所以如果你在 rex 前面放了反向代理，要在那里屏蔽 `/rex/`。
+rex 的 feed（`/rex/sources` 和 `/rex/feed`）不需要 token。它只响应 rex 所在机器本身、你的家庭网络（`192.168.x.x`、`10.x.x.x`、`172.16-31.x.x` 以及私有 IPv6 地址）和 Tailscale（`100.64-127.x.x`）上的程序；对于其他人来说，这个 feed 根本不存在，即使你为 rex-direct 转发了 rex 的端口，或者通过 IPv6 允许访问也一样。如果你在 rex 所在的机器上放了反向代理，它会把请求当作本地程序来访问 rex，所以如果你在 rex 前面放了反向代理，要在那里屏蔽 `/rex/`。

@@ -62,6 +62,8 @@ Setup is safe to run again. It updates the generated task but does not replace a
 
 The interactive task is deliberate. WinFsp drive mounts belong to the Windows logon session that creates them. A normal Windows service runs in session 0 and its drive is invisible to Plex and Explorer on the desktop. This installer behavior was verified on Windows 11 on 4 September 2026.
 
+From nightly 2026.12.10 the task also starts zurg again within 5 minutes whenever it stops, for example when its window is closed. `.\zurg.exe service stop` switches that off until `.\zurg.exe service start`; run `.\zurg.exe setup` again to add it to a task made by an older build.
+
 The walkthrough below shows the files and configuration behind the installer and then builds Real-Debrid and Usenet download-client setups. The manual first run and scheduled-task recipe are useful when you want to assemble those pieces yourself.
 
 ## 1. Manual first run: zurg builds its own home

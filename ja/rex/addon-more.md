@@ -9,7 +9,7 @@
 
 ## Plex が認識している映画・番組 {#films-and-shows-plex-knows}
 
-**何をするか。** ファイル名の代わりに、Plex に映画やエピソードの名前、ポスター、キャスト、あらすじ、評価を表示させます。`display` の代わりになります。
+**何をするか。** Plex に映画やエピソードの名前、ポスター、キャスト、あらすじ、評価を表示させます。`display` の代わりになります。
 
 `kind` と作品の ID を送ります。映画なら IMDb（`tt...`）または TMDB の ID、エピソードなら**番組**の ID を指定します。`season` と `episode` は TMDB の番号付けで指定します:
 
@@ -46,15 +46,15 @@
  "kind": "extra", "extra_type": "trailer", "media_info": { "...": "ffprobe's output" }}
 ```
 
-特典映像は、同じ `release` にある他の動画のタイトルに属します（デフォルトでは、そのフォルダ）。`extra_type` は `trailer`、`deleted`、`featurette`、`behindthescenes`、`interview`、`scene`、`short`、`opening`、`ending`、`other` のいずれかです。rex は、ファイル名やフォルダ名だけで動画を特典映像と判断することはありません。`kind: "extra"` を指定したものだけが特典映像になります。
+特典映像は、同じ `release` にある他の動画のタイトルに属します（デフォルトでは、そのフォルダ）。`extra_type` は `trailer`、`deleted`、`featurette`、`behindthescenes`、`interview`、`scene`、`short`、`opening`、`ending`、`other` のいずれかです。rex は、ファイル名やフォルダ名で動画を特典映像と判断することはありません。`kind: "extra"` を指定したものだけが特典映像になります。
 
 **見え方。** 映画のページの Extras に予告編が表示され、ライブラリには一覧されません。
 
 ## チャプター {#chapters}
 
-**何をするもの。** プレイヤーでチャプター間を簡単に移動できるようになります。
+**何をするもの。** プレイヤーでチャプター間を移動できるようになります。
 
-`-show_chapters` を付けて `ffprobe` も実行し、その出力をそのまま送ってください:
+`ffprobe` を `-show_chapters` も付けて実行し、その出力をそのまま送ってください:
 
 ```bash
 ffprobe -v error -print_format json -show_format -show_streams -show_chapters film.mkv
@@ -94,7 +94,7 @@ ffprobe -v error -print_format json -show_format -show_streams -show_chapters fi
 
 ## 大きなライブラリ: プローブは一度だけ送信 {#big-libraries-send-probes-once}
 
-**What it does.** 数千本の動画のスナップショットを送るときに、`ffprobe` の出力をほとんど送らずに済ませられます。そのため、データが小さく、処理も速くなります。
+**機能.** 数千本の動画のスナップショットを送るときに、`ffprobe` の出力をほとんど送らずに済ませられます。そのため、データが小さく、処理も速くなります。
 
 `probe` を送ります。これは、動画のprobeが変わったときに変わる短いテキストで、自分で用意します（`ffprobe` 出力のハッシュ値が使えます）。rex がその `probe` を持つ動画を把握したら、`media_info` を付けずに `probe` だけを送ります:
 
@@ -108,7 +108,7 @@ rex は `"unchanged": 1` と返します。rex がその `probe` を持ってい
 {"created": 0, "updated": 0, "held": 0, "unchanged": 0, "wants": ["films/Big Buck/film.mkv"]}
 ```
 
-その項目を `media_info` 付きで改めて送ってください。スナップショットでは、送信済みとして扱われた wanted 項目は、そのために削除されることはありません。お使いの rex がこの機能に対応しているか確認してください。[登録](addons.md#step-2-register-with-rex)の応答に `"features": ["probe_digest"]` が含まれていれば対応しています。
+その項目を `media_info` 付きで改めて送ってください。スナップショットでは、rex が求めた項目も送信済みとして数えられるため、そのせいで削除されることはありません。お使いの rex がこの機能に対応しているか確認してください。[登録](addons.md#step-2-register-with-rex)の応答に `"features": ["probe_digest"]` が含まれていれば対応しています。
 
 ## みんなが直したこと: Fix Match {#what-people-fixed-fix-match}
 

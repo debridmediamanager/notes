@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993962801">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170779039">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849993962801" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850170779039" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849993962801" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850170779039" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849993962801" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849993962801" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850170779039" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850170779039" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -443,7 +443,7 @@ Start-Process msiexec.exe -ArgumentList &quot;/i&quot;, &quot;$env:TEMP\winfsp.m
 </ul>
 <p>Больше ничего не нужно. Встроенный установщик скачает rclone, а также ffprobe, если его нет в вашем PATH.</p>
 <h2 id="recommended-let-zurg-finish-the-setup">Рекомендуется: пусть zurg сам завершит настройку</h2>
-<p>Создай папку, положи в неё <code translate="no" v-pre>zurg.exe</code> и запусти установщик из PowerShell:</p>
+<p>Создайте папку, поместите в неё <code translate="no" v-pre>zurg.exe</code> и запустите установщик из PowerShell:</p>
 <div id="recommended-let-zurg-finish-the-setup-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">New-Item -ItemType Directory -Force &quot;$HOME\zurg&quot; | Out-Null
 Set-Location &quot;$HOME\zurg&quot;
@@ -451,21 +451,22 @@ Set-Location &quot;$HOME\zurg&quot;
 .\zurg.exe setup
 .\zurg.exe doctor</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>setup</code> спрашивает, каких провайдеров настроить. Выбери один или несколько из Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link и Offcloud в порядке приоритета. Он запрашивает только учётные данные для выбранных сервисов. Затем он:</p>
+<p><code translate="no" v-pre>setup</code> спрашивает, какие провайдеры настроить. Выберите один или несколько из Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link и Offcloud, в порядке приоритета. Он запрашивает только учётные данные для выбранных провайдеров. Затем он:</p>
 <ol>
 <li>Создаёт и проверяет <code translate="no" v-pre>config.yml</code>.</li>
-<li>Ограничивает его ACL твоим пользователем, SYSTEM и Administrators.</li>
-<li>Скачивает <code translate="no" v-pre>bin\rclone.exe</code> и <code translate="no" v-pre>bin\ffprobe.exe</code>, если ffprobe уже есть в PATH (тогда в <code translate="no" v-pre>config.yml</code> будет <code translate="no" v-pre>ffprobe_binary: ffprobe</code>).</li>
-<li>Включает монтирование rclone на <code translate="no" v-pre>Z:</code>.</li>
-<li>Регистрирует <code translate="no" v-pre>\Zurg\zurg</code> как задачу интерактивного входа и запускает её, когда на рабочем столе выполнен вход пользователя.</li>
+<li>Ограничивает ACL до вашего пользователя, SYSTEM и группы Administrators.</li>
+<li>Скачивает <code translate="no" v-pre>bin\rclone.exe</code>, а <code translate="no" v-pre>bin\ffprobe.exe</code> — только если ffprobe ещё не найден в вашем PATH (тогда в <code translate="no" v-pre>config.yml</code> будет указано <code translate="no" v-pre>ffprobe_binary: ffprobe</code>).</li>
+<li>Включает монтирование rclone на диск <code translate="no" v-pre>Z:</code>.</li>
+<li>Регистрирует <code translate="no" v-pre>\Zurg\zurg</code> как интерактивную задачу входа в систему и запускает её, когда пользователь вошёл в рабочий стол.</li>
 </ol>
-<p>Если нужно, выбери другую свободную букву диска:</p>
+<p>Если нужно, выберите другой свободный диск:</p>
 <div id="recommended-let-zurg-finish-the-setup-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">.\zurg.exe setup --mount-path &quot;Y:&quot;</code></pre>
 </doc-codeblock></div>
 <p>Установщик можно запускать повторно. Он обновит созданную задачу, но не заменит существующий <code translate="no" v-pre>config.yml</code>.</p>
-<p>Интерактивная задача сделана намеренно. Монтирования дисков WinFsp принадлежат сеансу входа в Windows, который их создаёт. Обычная служба Windows работает в сеансе 0, и её диск не виден Plex и Проводнику на рабочем столе. Это поведение установщика проверено на Windows 11 4 сентября 2026 года.</p>
-<p>В руководстве ниже показаны файлы и конфигурация, которые стоят за установщиком, а затем настраиваются загрузочные клиенты для Real-Debrid и Usenet. Ручной первый запуск и рецепт запланированной задачи полезны, если хочешь собрать эти части сам.</p>
+<p>Интерактивная задача — это намеренное решение. Монтирования дисков WinFsp принадлежат сеансу входа в Windows, который их создаёт. Обычная служба Windows работает в сеансе 0, и её диск не виден ни Plex, ни Проводнику на рабочем столе. Это поведение установщика проверено в Windows 11 4 сентября 2026 года.</p>
+<p>Начиная с ночной сборки 2026.12.10, задача также перезапускает zurg в течение 5 минут после его остановки, например при закрытии его окна. <code translate="no" v-pre>.\zurg.exe service stop</code> отключает это до тех пор, пока вы не выполните <code translate="no" v-pre>.\zurg.exe service start</code>. Чтобы добавить этот перезапуск в задачу, созданную старой сборкой, снова выполните <code translate="no" v-pre>.\zurg.exe setup</code>.</p>
+<p>В руководстве ниже показаны файлы и конфигурация, стоящие за установщиком, а затем описаны настройки клиента загрузки для Real-Debrid и Usenet. Ручной первый запуск и рецепт запланированной задачи полезны, если вы хотите собрать эти части самостоятельно.</p>
 <h2 id="1-manual-first-run-zurg-builds-its-own-home">1. Первый ручной запуск: zurg создаёт свой дом</h2>
 <p>Создайте папку, положите туда бинарный файл и запустите его один раз без файла конфигурации:</p>
 <div id="1-manual-first-run-zurg-builds-its-own-home-code-1" class="codeblock-wrapper"><doc-codeblock>

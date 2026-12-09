@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993884631">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170641156">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -44,12 +44,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849993884631" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850170641156" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849993884631" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170641156" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849993884631" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849993884631" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170641156" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170641156" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -603,18 +603,21 @@ tail -F ~/rex/rex.log</code></pre>
 cd /d &quot;%~dp0&quot;
 rex.exe 2&gt;&gt; rex.log</code></pre>
 </doc-codeblock></div>
-<p>Save it. Then let your network through Windows Firewall to rex&#x27;s port and the two discovery ports, and start rex now and whenever you log in:</p>
+<p>Save it. Then let your network through Windows Firewall to rex&#x27;s port and the two discovery ports, and have Windows run rex in the background from startup, logged in or not:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName &quot;rex discovery&quot; -Protocol UDP -LocalPort 32410,32414
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute &quot;$HOME\rex\run.cmd&quot;) -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $settings
+$boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
+$watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
+Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute &quot;$HOME\rex\run.cmd&quot;) -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait</code></pre>
 </doc-codeblock></div>
-<p>rex&#x27;s <strong>start command</strong> is the <code translate="no" v-pre>rex.exe</code> line of <code translate="no" v-pre>run.cmd</code>, and keys go above it, one <code translate="no" v-pre>set NAME=value</code> a line. After a change, <code translate="no" v-pre>Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code> restarts rex. <code translate="no" v-pre>Get-Content $HOME\rex\rex.log -Wait</code> shows its log.</p>
+<p>rex&#x27;s <strong>start command</strong> is the <code translate="no" v-pre>rex.exe</code> line of <code translate="no" v-pre>run.cmd</code>, and keys go above it, one <code translate="no" v-pre>set NAME=value</code> a line. After a change, <code translate="no" v-pre>Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code> in PowerShell as administrator restarts rex. <code translate="no" v-pre>Get-Content $HOME\rex\rex.log -Wait</code> shows its log.</p>
 <p>Started rex by hand in PowerShell instead? Then its log is only in that window, with no <code translate="no" v-pre>rex.log</code>, and no task starts it after a reboot. rex keeps its database and its claim in the folder it starts in, so a rex started from another folder is a new, unclaimed server. Stop it with Ctrl+C, then start it again from rex&#x27;s folder with the same flags, or better, set up the task above.</p>
-<p>rex runs while you are logged in to Windows, in a window of its own: leave it open. In PowerShell, type <code translate="no" v-pre>curl.exe</code> wherever this page says <code translate="no" v-pre>curl</code>: Windows PowerShell&#x27;s own <code translate="no" v-pre>curl</code> is a different command.</p>
+<p>rex runs with no window, so there is nothing to close by mistake: Windows starts it a minute after it boots, whether or not anyone logs in, and the second trigger starts it again within 5 minutes if it ever stops. Set rex up with the older task that started it at logon in a window? Remove that one first, in PowerShell as administrator, with <code translate="no" v-pre>Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex</code>, then run the block above. In PowerShell, type <code translate="no" v-pre>curl.exe</code> wherever this page says <code translate="no" v-pre>curl</code>: Windows PowerShell&#x27;s own <code translate="no" v-pre>curl</code> is a different command.</p>
 </doc-tab>
 </doc-tabs>
 <p><strong>What you should see.</strong> Among the first lines:</p>
@@ -828,12 +831,12 @@ cp ~/rex/*.json ~/rex-backup/</code></pre>
 </doc-tab>
 <doc-tab v-cloak id="windows-4">
 <template #title>Windows</template>
-<p>Windows has no <code translate="no" v-pre>sqlite3</code>, so stop rex for a moment and copy <code translate="no" v-pre>rex.db</code> with the two files beside it that start the same way:</p>
+<p>Windows has no <code translate="no" v-pre>sqlite3</code>, so in PowerShell as administrator stop rex for a moment, with its task disabled so it does not start rex again mid-copy, and copy <code translate="no" v-pre>rex.db</code> with the two files beside it that start the same way:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
-<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Stop-Process -Name rex; Start-Sleep 1
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 New-Item -ItemType Directory -Force $HOME\rex-backup | Out-Null
 Copy-Item $HOME\rex\rex.db*, $HOME\rex\*.json $HOME\rex-backup
-Start-ScheduledTask rex</code></pre>
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
@@ -1104,7 +1107,7 @@ docker compose restart zurg</code></pre>
 <h2 id="updating">Updating</h2>
 <ul>
 <li><strong>zurg:</strong> as in <doc-anchor-trigger to="#step-1-install-zurg">step 1</doc-anchor-trigger>.</li>
-<li><strong>rex:</strong> rex never updates itself. Run the download block of <doc-anchor-trigger to="#step-2-install-rex">step 2</doc-anchor-trigger> again (it replaces the program and <code translate="no" v-pre>data/</code>, and leaves <code translate="no" v-pre>rex.db</code>, your keys, <code translate="no" v-pre>claim_state.json</code> and <code translate="no" v-pre>rex-direct.json</code> alone), then restart rex as step 2 shows. On Windows, run <code translate="no" v-pre>Stop-Process -Name rex</code> before the download block, as Windows does not let a running <code translate="no" v-pre>rex.exe</code> be replaced, and <code translate="no" v-pre>Start-ScheduledTask rex</code> after it. If rex then exits with <code translate="no" v-pre>unrecognized arguments</code>, delete the flags it names from rex&#x27;s start command: rex no longer has them.</li>
+<li><strong>rex:</strong> rex never updates itself. Run the download block of <doc-anchor-trigger to="#step-2-install-rex">step 2</doc-anchor-trigger> again (it replaces the program and <code translate="no" v-pre>data/</code>, and leaves <code translate="no" v-pre>rex.db</code>, your keys, <code translate="no" v-pre>claim_state.json</code> and <code translate="no" v-pre>rex-direct.json</code> alone), then restart rex as step 2 shows. On Windows, in PowerShell as administrator, run <code translate="no" v-pre>Disable-ScheduledTask rex; Stop-Process -Name rex</code> before the download block, as Windows does not let a running <code translate="no" v-pre>rex.exe</code> be replaced and the task would start rex again, and <code translate="no" v-pre>Enable-ScheduledTask rex; Start-ScheduledTask rex</code> after it. If rex then exits with <code translate="no" v-pre>unrecognized arguments</code>, delete the flags it names from rex&#x27;s start command: rex no longer has them.</li>
 </ul>
 <h2 id="later-restore-move-remove">Later: restore, move, remove</h2>
 <h3 id="restore-a-backup">Restore a backup</h3>
@@ -1131,10 +1134,10 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist</code></pre>
 <doc-tab v-cloak id="windows-6">
 <template #title>Windows</template>
 <div class="codeblock-wrapper"><doc-codeblock>
-<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Stop-Process -Name rex; Start-Sleep 1
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 Remove-Item $HOME\rex\rex.db*
 Copy-Item $HOME\rex-backup\* $HOME\rex
-Start-ScheduledTask rex</code></pre>
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 </doc-codeblock></div>
 </doc-tab>
 <doc-tab v-cloak id="docker">

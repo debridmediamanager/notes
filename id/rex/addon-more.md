@@ -37,7 +37,7 @@ Kirim `kind` dan id judulnya: id IMDb (`tt...`) atau TMDB dari film, atau dari *
 
 **Yang akan kamu lihat.** Video akan menampilkan subtitle **English (SRT External)**. Jika `subtitles` tidak kamu sertakan, yang kamu kirim sebelumnya tetap dipakai. Mengirim `[]` akan menghapus milikmu (subtitle yang diunggah atau yang diunduh tetap ada). File yang tidak bisa dibaca rex akan dilewati dan dicatat di log, tapi videonya tetap diambil.
 
-## Trailer dan extras lainnya {#trailers-and-other-extras}
+## Trailer dan ekstra lainnya {#trailers-and-other-extras}
 
 **Apa fungsinya.** Menaruh trailer, featurette, atau adegan yang dihapus di bawah film atau acara TV-nya, di bagian **Extras**, alih-alih menjadikannya judul tersendiri.
 
@@ -48,7 +48,7 @@ Kirim `kind` dan id judulnya: id IMDb (`tt...`) atau TMDB dari film, atau dari *
 
 Sebuah extra termasuk ke judul dari video lain dalam `release`-nya (secara default folder-nya). `extra_type` bisa berupa `trailer`, `deleted`, `featurette`, `behindthescenes`, `interview`, `scene`, `short`, `opening`, `ending`, atau `other`. rex tidak pernah menentukan sebuah video sebagai extra berdasarkan nama atau folder-nya: hanya `kind: "extra"` yang membuatnya menjadi extra.
 
-**Yang akan kamu lihat.** Halaman film menampilkan trailer di bawah Extras, dan library tidak mencantumkannya.
+**Yang akan kamu lihat.** Halaman film menampilkan trailer di bawah Extras, dan pustaka tidak mencantumkannya.
 
 ## Chapter {#chapters}
 
@@ -76,7 +76,7 @@ ffprobe -v error -print_format json -show_format -show_streams -show_chapters fi
 | `collections` | Koleksi tempat judul ini berada, berdasarkan nama. Setiap koleksi dibuat saat pertama kali sebuah judul menyebutnya |
 | `playlists` | Playlist tempat file ini berada, berdasarkan judul, beserta urutannya di tiap playlist mulai dari 1. Setiap playlist milik pemilik server, berupa audio jika lagu pertamanya berupa track, dan video jika tidak |
 
-Pengguna tetap menyimpan perubahan mereka: judul yang dikeluarkan seseorang dari koleksi tetap di luar, lagu yang ditambahkan seseorang ke playlist Anda tetap pada posisinya, dan playlist yang diganti namanya tetap menjadi miliknya. Jika field dibiarkan kosong, yang sudah Anda kirim sebelumnya tetap dipertahankan; `[]` (atau `{}` untuk playlist) akan mengeluarkan file dari semua yang dimasukkan addon Anda.
+Pengguna tetap menyimpan perubahan mereka: judul yang dikeluarkan seseorang dari koleksi tetap di luar, lagu yang ditambahkan seseorang ke playlist Anda tetap pada posisinya, dan playlist yang diganti namanya tetap menjadi miliknya. Jika field tidak disertakan, yang sudah Anda kirim sebelumnya tetap dipertahankan; `[]` (atau `{}` untuk playlist) akan mengeluarkan file dari semua yang dimasukkan addon Anda.
 
 **Yang akan Anda lihat.** Tab Collections di perpustakaan menampilkan **Summer 2026**; Playlists menampilkan **Road trip**, sesuai urutan Anda.
 
@@ -108,11 +108,11 @@ rex akan menjawab `"unchanged": 1`. Jika rex belum memiliki `probe` tersebut (vi
 {"created": 0, "updated": 0, "held": 0, "unchanged": 0, "wants": ["films/Big Buck/film.mkv"]}
 ```
 
-Kirim lagi item tersebut beserta `media_info`-nya. Snapshot menganggap item yang diinginkan sebagai sudah terkirim, jadi item itu tidak akan dihapus karenanya. Pastikan rex Anda mendukung fitur ini: jawaban untuk [registering](addons.md#step-2-register-with-rex) mencantumkan `"features": ["probe_digest"]`.
+Kirim lagi item tersebut beserta `media_info`-nya. Snapshot menganggap item yang diinginkan sebagai sudah terkirim, jadi item itu tidak akan dihapus karenanya. Pastikan rex Anda mendukung fitur ini: jawaban untuk [pendaftaran](addons.md#step-2-register-with-rex) mencantumkan `"features": ["probe_digest"]`.
 
 ## Yang orang perbaiki: Fix Match {#what-people-fixed-fix-match}
 
-**Fungsinya.** Memberi tahu addon kamu video mana yang dicocokkan secara manual oleh seseorang di aplikasi Plex (Fix Match), supaya addon bisa langsung mengirimkannya mulai dari situ.
+**Fungsinya.** Memberi tahu addon kamu video mana yang dicocokkan secara manual oleh seseorang di aplikasi Plex (Fix Match), supaya addon bisa mengirimkannya dengan benar mulai saat itu.
 
 ```bash
 curl -s http://192.168.1.20:32400/rex/feed/myaddon/matches

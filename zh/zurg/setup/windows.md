@@ -34,7 +34,7 @@ irm https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/i
 
 ## 推荐：让 zurg 自动完成设置 {#recommended-let-zurg-finish-the-setup}
 
-新建一个文件夹，把 `zurg.exe` 放进去，然后在 PowerShell 里运行安装程序：
+制作一个文件夹，把 `zurg.exe` 放进去，然后在 PowerShell 中运行安装程序：
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\zurg" | Out-Null
@@ -44,25 +44,27 @@ Set-Location "$HOME\zurg"
 .\zurg.exe doctor
 ```
 
-`setup` 会问你要配置哪些服务商。你可以从 Real-Debrid、TorBox、AllDebrid、Usenet、Premiumize、Debrid-Link 和 Offcloud 里选一个或多个，并按优先级排序。它只会要求你填所选服务商的凭据。之后它会：
+`setup` 会询问要配置哪些提供商。请按优先顺序选择一个或多个：Real-Debrid、TorBox、AllDebrid、Usenet、Premiumize、Debrid-Link 和 Offcloud。它只会索取所选提供商的凭据。之后它会：
 
 1. 创建并验证 `config.yml`。
-2. 把它的 ACL 限制为你的用户、SYSTEM 和 Administrators。
-3. 下载 `bin\rclone.exe`；如果你的 PATH 里已经有 ffprobe，就不下载 `bin\ffprobe.exe`，此时 `config.yml` 会写着 `ffprobe_binary: ffprobe`。
-4. 在 `Z:` 启用 rclone 挂载。
-5. 把 `\Zurg\zurg` 注册为交互式登录任务，并在有桌面用户登录时启动它。
+2. 将其 ACL 限制为你的用户、SYSTEM 和 Administrators。
+3. 下载 `bin\rclone.exe`；如果 PATH 中已经有 ffprobe，则不再下载 `bin\ffprobe.exe`（此时 `config.yml` 中会写着 `ffprobe_binary: ffprobe`）。
+4. 在 `Z:` 上启用 rclone 挂载。
+5. 将 `\Zurg\zurg` 注册为交互式登录任务，并在桌面用户登录时启动它。
 
-如果需要，可以换一个没被占用的盘符：
+需要时可以选择其他未使用的盘符：
 
 ```powershell
 .\zurg.exe setup --mount-path "Y:"
 ```
 
-安装程序可以重复运行，不会有问题。它会更新生成的任务，但不会替换已有的 `config.yml`。
+安装程序可以安全地重复运行。它会更新生成的任务，但不会替换已存在的 `config.yml`。
 
-这里特意使用交互式任务。WinFsp 驱动器挂载属于创建它的 Windows 登录会话。普通的 Windows 服务运行在会话 0 中，它挂载的驱动器在桌面上对 Plex 和资源管理器都是不可见的。这个安装程序的行为已于 2026 年 9 月 4 日在 Windows 11 上验证过。
+之所以使用交互式任务，是有意为之。WinFsp 驱动器挂载属于创建它的 Windows 登录会话。普通的 Windows 服务运行在会话 0 中，其驱动器对桌面上的 Plex 和资源管理器不可见。此安装程序的行为已于 2026 年 9 月 4 日在 Windows 11 上验证。
 
-下面的演练会先展示安装程序背后的文件和配置，然后搭建 Real-Debrid 和 Usenet 下载客户端的设置。如果你想自己组装这些部分，手动首次运行和计划任务的步骤会很有用。
+从 nightly 2026.12.10 开始，只要 zurg 停止（例如关闭了它的窗口），任务还会在 5 分钟内将其重新启动。`.\zurg.exe service stop` 会关闭此行为，直到你执行 `.\zurg.exe service start`；如果要为旧版本创建的任务添加此功能，请再次运行 `.\zurg.exe setup`。
+
+下面的演练会先说明安装程序背后的文件和配置，然后搭建 Real-Debrid 和 Usenet 下载客户端的设置。当你想自己组装这些部分时，手动首次运行和计划任务的步骤会很有用。
 
 ## 1. 手动首次运行：zurg 会建立自己的目录 {#1-manual-first-run-zurg-builds-its-own-home}
 

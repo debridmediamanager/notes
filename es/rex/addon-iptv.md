@@ -221,7 +221,7 @@ if __name__ == "__main__":
 
 ## Paso 2. Rellena la configuración {#step-2-fill-in-the-settings}
 
-| Setting | Poner |
+| Ajuste | Poner |
 |---|---|
 | `PLAYLIST` | La URL de tu M3U, o su ruta en esta máquina |
 | `GUIDE` | La URL o ruta de tu guía XMLTV. El enlace de la guía de un proveedor normalmente termina en `xmltv.php`, `.xml` o `.xml.gz` |

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993934218">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170728207">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849993934218" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850170728207" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849993934218" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170728207" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849993934218" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849993934218" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170728207" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170728207" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -741,7 +741,7 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected</code></
 | `probe()` | `ffprobe` dari stream, disimpan selama sehari. rex membutuhkannya untuk mengetahui gambar dan suara channel, dan menganggap channel sebagai live karena hasil probe-nya tidak punya durasi. Stream yang bukan HLS, atau tidak merespons, dilewati pada putaran ini |
 | `guides()` | Membaca file XMLTV sekali per putaran dan menyimpan program setiap channel dari tiga jam yang lalu sampai seminggu ke depan: judul, deskripsi, kategori, gambar, dan `previously-shown` (pengulangan). Program dengan nomor episode `xmltv_ns` menjadi episode dari acaranya, dinomori mulai dari 1 (XMLTV menghitung dari 0) |
 | `number_for()` | Memberi setiap channel nomornya sekali dan menyimpannya di `~/.rex-iptv.json`: `tvg-chno` dari playlist jika tidak ada channel lain yang memakainya, jika tidak, nomor bebas berikutnya dari `FIRST`. Favorit di aplikasi Plex disimpan berdasarkan nomor, jadi channel harus mempertahankan nomornya |
-| `sync()` | Mendaftar dengan `&quot;trash&quot;: false`, sehingga channel yang keluar dari playlist akan dihapus, bukan disimpan di tempat sampah rex. Setiap channel dikirim bersama `channel`-nya: nomor, nama, dan guide. Ini snapshot dari setiap channel, 100 per permintaan (masing-masing dengan seminggu guide) |">
+| `sync()` | Mendaftar dengan `&quot;trash&quot;: false`, sehingga channel yang keluar dari playlist akan dihapus, bukan disimpan di tempat sampah rex. Setiap channel dikirim bersama `channel`-nya: nomor, nama, dan panduan acara. Ini snapshot dari setiap channel, 100 per permintaan (masing-masing dengan panduan acara seminggu) |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -777,7 +777,7 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected</code></
 </tr>
 <tr>
 <td><code translate="no" v-pre>sync()</code></td>
-<td>Mendaftar dengan <code translate="no" v-pre>&quot;trash&quot;: false</code>, sehingga channel yang keluar dari playlist akan dihapus, bukan disimpan di tempat sampah rex. Setiap channel dikirim bersama <code translate="no" v-pre>channel</code>-nya: nomor, nama, dan guide. Ini snapshot dari setiap channel, 100 per permintaan (masing-masing dengan seminggu guide)</td>
+<td>Mendaftar dengan <code translate="no" v-pre>&quot;trash&quot;: false</code>, sehingga channel yang keluar dari playlist akan dihapus, bukan disimpan di tempat sampah rex. Setiap channel dikirim bersama <code translate="no" v-pre>channel</code>-nya: nomor, nama, dan panduan acara. Ini snapshot dari setiap channel, 100 per permintaan (masing-masing dengan panduan acara seminggu)</td>
 </tr>
 </tbody>
 </table>
@@ -786,7 +786,7 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected</code></
 <h2 id="change-it">Ubah</h2>
 <ul>
 <li><strong>Stream yang bukan HLS.</strong> Banyak penyedia juga menawarkan setiap channel dalam format MPEG-TS (<code translate="no" v-pre>.ts</code>). rex hanya menerima channel live sebagai stream HLS (<code translate="no" v-pre>.m3u8</code>), jadi addon ini melewati yang lain. Minta link HLS ke penyedia Anda (biasanya <code translate="no" v-pre>output=m3u8</code> ada di URL playlist).</li>
-<li><strong>Angka Anda sendiri.</strong> Edit angka di <code translate="no" v-pre>~/.rex-iptv.json</code> saat addon dihentikan. Putaran berikutnya akan memakai angka tersebut.</li>
+<li><strong>Angka Anda sendiri.</strong> Edit angka di <code translate="no" v-pre>~/.rex-iptv.json</code> saat addon dihentikan. Putaran berikutnya akan mengirimkan angka tersebut.</li>
 <li><strong>Logo.</strong> <code translate="no" v-pre>tvg-logo</code> menjadi gambar channel di library-nya. Grid panduan menampilkan nomor dan nama.</li>
 <li><strong>Panduan dari sumber lain.</strong> Apa pun yang tahu jadwal bisa mengisi <code translate="no" v-pre>guide</code>: API JSON dari penyedia, jadwal olahraga, atau loop tetap. rex-live-sports membuat panduan dari scoreboard ESPN, lihat <a href="../live-tv/">Live TV dengan rex</a>.</li>
 </ul>

@@ -228,7 +228,7 @@ FEED homevideos upsert: 3 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 Öffne eine Plex-App: **Home Videos** findest du unter More (pinn es an, dann siehst du es auf Home). Jedes Video hat seinen Dateinamen als Titel, den Ordner, in dem es liegt, als Zusammenfassung, das Datum der Datei als Erscheinungsdatum und ein Standbild von einem Zehntel des Weges als Poster und Hintergrund. Drück auf Play: Es spielt ab, und Vorspulen klappt sofort.
 
-Stoppe das Addon mit Ctrl+C. Startest du es erneut, sendet es dieselben Videos als `unchanged`, ohne etwas zu prüfen. Die Probes und Standbilder liegen im Ordner `.rex` innerhalb des Ordners deiner Videos.
+Stoppe das Addon mit Ctrl+C. Startest du es erneut, sendet es dieselben Videos als `unchanged`, ohne etwas zu prüfen. Die Prüfergebnisse und Standbilder liegen im Ordner `.rex` innerhalb des Ordners deiner Videos.
 
 ## Schritt 4. Dafür sorgen, dass es weiterläuft {#step-4-keep-it-running}
 

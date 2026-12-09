@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993973011">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170795753">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.849993973011" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850170795753" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.849993973011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.849993973011" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.849993973011" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170795753" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -723,9 +723,9 @@ journalctl --user -u homevideos -f</code></pre>
 |---|---|---|
 | `Handler` | [1. 提供文件内容](addons.md#step-1-serve-the-bytes) | 对 `GET /home/&lt;file&gt;` 返回文件本身；对带 `Range` 的请求只返回那部分字节（`206`），这样拖动进度条时不必从头读取。`GET /stills/&lt;name&gt;.jpg` 提供海报。文件夹之外的任何路径都返回 `404` |
 | `sync()`，第一行 | [2. 注册](addons.md#step-2-register-with-rex) | `PUT /rex/sources/homevideos`，带上插件的地址和一个目录 `home`，作为电影库。每轮都会发送：重复注册不会有任何变化 |
-| `describe()` | [3. 描述每个视频](addons.md#step-3-describe-each-video) | 视频的 `id` 就是它在你文件夹中的路径，所以重命名文件会变成一个新标题，观看记录也不会跟过来。`kind: &quot;movie&quot;` 会让每个视频都成为独立的电影，因此不需要给它们编号。`media_info` 是 `ffprobe` 的完整输出。 |
+| `describe()` | [3. 描述每个视频](addons.md#step-3-describe-each-video) | 视频的 `id` 就是它在你文件夹中的路径，所以重命名文件会变成一个新条目，观看记录也不会跟过来。`kind: &quot;movie&quot;` 会让每个视频都成为独立的电影，因此不需要给它们编号。`media_info` 是 `ffprobe` 的完整输出。 |
 | `describe()`，`display` | [4. 命名并美化](addons.md#step-4-name-and-dress-it) | 标题、简介、日期和图片。剧照的 URL 位于插件自己的地址下，这是 rex 在你的网络中唯一获取图片的地方。 |
-| `sync()`，其余部分 | [5. 发送](addons.md#step-5-send-it) | 每个视频的快照，每次请求返回 200，因此你从文件夹中删除的视频会在下一轮从库中移除。 |">
+| `sync()`，其余部分 | [5. 发送](addons.md#step-5-send-it) | 每个视频的快照，每次请求 200 个，因此你从文件夹中删除的视频会在下一轮从库中移除。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -749,7 +749,7 @@ journalctl --user -u homevideos -f</code></pre>
 <tr>
 <td><code translate="no" v-pre>describe()</code></td>
 <td><a href="../addons/#step-3-describe-each-video">3. 描述每个视频</a></td>
-<td>视频的 <code translate="no" v-pre>id</code> 就是它在你文件夹中的路径，所以重命名文件会变成一个新标题，观看记录也不会跟过来。<code translate="no" v-pre>kind: &quot;movie&quot;</code> 会让每个视频都成为独立的电影，因此不需要给它们编号。<code translate="no" v-pre>media_info</code> 是 <code translate="no" v-pre>ffprobe</code> 的完整输出。</td>
+<td>视频的 <code translate="no" v-pre>id</code> 就是它在你文件夹中的路径，所以重命名文件会变成一个新条目，观看记录也不会跟过来。<code translate="no" v-pre>kind: &quot;movie&quot;</code> 会让每个视频都成为独立的电影，因此不需要给它们编号。<code translate="no" v-pre>media_info</code> 是 <code translate="no" v-pre>ffprobe</code> 的完整输出。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>describe()</code>，<code translate="no" v-pre>display</code></td>
@@ -759,14 +759,14 @@ journalctl --user -u homevideos -f</code></pre>
 <tr>
 <td><code translate="no" v-pre>sync()</code>，其余部分</td>
 <td><a href="../addons/#step-5-send-it">5. 发送</a></td>
-<td>每个视频的快照，每次请求返回 200，因此你从文件夹中删除的视频会在下一轮从库中移除。</td>
+<td>每个视频的快照，每次请求 200 个，因此你从文件夹中删除的视频会在下一轮从库中移除。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
 <p>这些保护措施可以避免糟糕的时刻清空你的库：空的或缺失的文件夹不会发送任何内容；<code translate="no" v-pre>ffprobe</code> 无法读取的视频会被跳过并记录日志；rex 本身也会拒绝会移除超过一半视频的快照。</p>
-<h2 id="change-it">修改设置</h2>
+<h2 id="change-it">修改插件</h2>
 <ul>
 <li><strong>剧集而非电影。</strong> 发送 <code translate="no" v-pre>&quot;kind&quot;: &quot;episode&quot;</code>，并附上 <code translate="no" v-pre>season</code> 和 <code translate="no" v-pre>episode</code> 编号以及 <code translate="no" v-pre>display.show</code>，同时把该目录注册为 <code translate="no" v-pre>&quot;shows&quot;</code>。给剧集编号时要保证新增视频不会打乱其他集的顺序：按日期编号，而不是按文件夹里的位置。参见 <a href="../addons/#step-3-describe-each-video">第 3 步</a>。</li>
 <li><strong>自定义标题。</strong> 从 sidecar 文件或视频的标签（<code translate="no" v-pre>media_info[&quot;format&quot;][&quot;tags&quot;]</code>）中读取标题，而不是使用文件名。</li>

@@ -32,7 +32,7 @@ Nada más. El instalador integrado descarga rclone, y ffprobe también, a menos 
 
 ## Recomendado: deja que zurg termine la configuración {#recommended-let-zurg-finish-the-setup}
 
-Crea una carpeta, mete `zurg.exe` dentro y ejecuta el instalador desde PowerShell:
+Crea una carpeta, pon `zurg.exe` dentro y ejecuta el instalador desde PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\zurg" | Out-Null
@@ -42,25 +42,27 @@ Set-Location "$HOME\zurg"
 .\zurg.exe doctor
 ```
 
-`setup` te pregunta qué proveedores quieres configurar. Elige uno o varios de Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link y Offcloud, en orden de prioridad. Solo pide las credenciales de los seleccionados. Después:
+`setup` pregunta qué proveedores quieres configurar. Elige uno o varios de Real-Debrid, TorBox, AllDebrid, Usenet, Premiumize, Debrid-Link y Offcloud, en orden de prioridad. Solo pide las credenciales de los seleccionados. Después:
 
 1. Crea y valida `config.yml`.
 2. Restringe su ACL a tu usuario, SYSTEM y Administrators.
-3. Descarga `bin\rclone.exe`, y `bin\ffprobe.exe` a menos que ya haya un ffprobe en tu PATH (en ese caso, `config.yml` dice `ffprobe_binary: ffprobe`).
+3. Descarga `bin\rclone.exe`, y `bin\ffprobe.exe` salvo que ya tengas un ffprobe en el PATH (en ese caso `config.yml` dice `ffprobe_binary: ffprobe`).
 4. Activa el montaje de rclone en `Z:`.
-5. Registra `\Zurg\zurg` como tarea de inicio de sesión interactiva y la arranca cuando haya un usuario de escritorio con sesión iniciada.
+5. Registra `\Zurg\zurg` como tarea de inicio de sesión interactiva y la arranca cuando hay un usuario de escritorio conectado.
 
-Si hace falta, elige otra letra de unidad libre:
+Si hace falta, elige otra unidad libre:
 
 ```powershell
 .\zurg.exe setup --mount-path "Y:"
 ```
 
-Puedes volver a ejecutar `setup` sin problema. Actualiza la tarea generada, pero no reemplaza un `config.yml` existente.
+Puedes volver a ejecutar setup sin problemas. Actualiza la tarea generada, pero no reemplaza un `config.yml` que ya exista.
 
-La tarea interactiva es intencionada. Los montajes de unidad de WinFsp pertenecen a la sesión de inicio de Windows que los crea. Un servicio normal de Windows se ejecuta en la sesión 0 y su unidad es invisible para Plex y el Explorador en el escritorio. Este comportamiento del instalador se verificó en Windows 11 el 4 de septiembre de 2026.
+La tarea interactiva es intencionada. Los montajes de unidad de WinFsp pertenecen a la sesión de inicio de sesión de Windows que los crea. Un servicio normal de Windows se ejecuta en la sesión 0 y su unidad no es visible para Plex ni para el Explorador en el escritorio. Este comportamiento del instalador se verificó en Windows 11 el 4 de septiembre de 2026.
 
-La guía de abajo muestra los archivos y la configuración que hay detrás del instalador y después construye las configuraciones de cliente de descarga para Real-Debrid y Usenet. La primera ejecución manual y la receta de tarea programada son útiles si quieres montar esas piezas tú mismo.
+Desde la nightly 2026.12.10, la tarea también vuelve a arrancar zurg en un plazo de 5 minutos cada vez que se detiene, por ejemplo al cerrar su ventana. `.\zurg.exe service stop` desactiva esto hasta que ejecutes `.\zurg.exe service start`; vuelve a ejecutar `.\zurg.exe setup` para añadirlo a una tarea creada con una versión anterior.
+
+El recorrido de abajo muestra los archivos y la configuración que hay detrás del instalador, y después construye configuraciones de cliente de descarga para Real-Debrid y Usenet. La primera ejecución manual y la receta de tarea programada son útiles si quieres montar esas piezas tú mismo.
 
 ## 1. Primer arranque manual: zurg crea su propia carpeta {#1-manual-first-run-zurg-builds-its-own-home}
 

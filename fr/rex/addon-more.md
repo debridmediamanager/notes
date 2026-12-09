@@ -60,7 +60,7 @@ Lancez aussi `ffprobe` avec `-show_chapters`, et envoyez sa sortie telle quelle 
 ffprobe -v error -print_format json -show_format -show_streams -show_chapters film.mkv
 ```
 
-**Ce que vous devriez voir.** Les chapitres de la vidéo, avec leurs noms et leurs heures. Pour ajouter des chapitres aux vidéos que rex a déjà, renvoyez leurs probes avec `-show_chapters` dans le prochain snapshot.
+**Ce que vous devriez voir.** Les chapitres de la vidéo, avec leurs noms et leurs horodatages. Pour ajouter des chapitres aux vidéos que rex a déjà, renvoyez leurs probes avec `-show_chapters` dans le prochain snapshot.
 
 ## Collections et listes de lecture {#collections-and-playlists}
 
@@ -76,7 +76,7 @@ ffprobe -v error -print_format json -show_format -show_streams -show_chapters fi
 | `collections` | Les collections dans lesquelles se trouve le titre, par nom. Chacune est créée la première fois qu'un titre la mentionne |
 | `playlists` | Les playlists dans lesquelles se trouve le fichier, par titre, avec sa place dans chacune à partir de 1. Chacune est une playlist du propriétaire du serveur, audio si sa première chanson est une piste, vidéo sinon |
 
-Tes modifications sont conservées : un titre que quelqu'un a retiré d'une collection reste retiré, une chanson ajoutée à ta playlist garde sa place, et une playlist renommée reste à son nouveau nom. Si tu omets le champ, ce que tu as envoyé auparavant est conservé. En revanche, `[]` (ou `{}` pour les playlists) retire le fichier de tout ce où ton addon l'avait mis.
+Les gens conservent leurs modifications : un titre que quelqu'un a retiré d'une collection reste retiré, une chanson ajoutée à ta playlist garde sa place, et une playlist que quelqu'un a renommée lui appartient désormais. Si tu omets le champ, ce que tu as envoyé auparavant est conservé. En revanche, `[]` (ou `{}` pour les playlists) retire le fichier de tout ce où ton addon l'avait mis.
 
 **Ce que tu devrais voir.** L'onglet Collections de la bibliothèque affiche **Summer 2026**, et Playlists affiche **Road trip**, dans l'ordre que tu as défini.
 
@@ -112,7 +112,7 @@ Renvoyez alors ces éléments avec leur `media_info`. Un instantané compte un �
 
 ## Ce que les gens ont corrigé : Fix Match {#what-people-fixed-fix-match}
 
-**Ce que ça fait.** Indique à votre addon quelles de ses vidéos ont été associées manuellement dans une application Plex (Fix Match), afin qu'il puisse les envoyer directement à partir de là.
+**Ce que ça fait.** Indique à votre addon quelles de ses vidéos ont été associées manuellement dans une application Plex (Fix Match), afin qu'il puisse les envoyer correctement à partir de là.
 
 ```bash
 curl -s http://192.168.1.20:32400/rex/feed/myaddon/matches
@@ -126,7 +126,7 @@ Chaque entrée est un `release` (un dossier, sauf si vous envoyez `release`) et 
 
 ## Supprimer votre addon {#removing-your-addon}
 
-**Ce que ça fait.** Retire ton addon et tout ce qu'il a envoyé depuis rex, sans toucher à ses fichiers.
+**Ce que ça fait.** Retire de rex ton addon et tout ce qu'il a envoyé, sans toucher à ses fichiers.
 
 Il faut deux requêtes : la première indique combien d'éléments seraient supprimés et fournit un lien valide pendant cinq minutes ; la seconde supprime le tout.
 

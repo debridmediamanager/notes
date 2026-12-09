@@ -16,8 +16,8 @@ Um lançamento no Usenet é postado como milhares de pequenas partes. O NZB list
 
 1. **Um patrocínio do zurg.** O Usenet está nas builds noturnas do zurg, que vêm com um [patrocínio](sponsorship.md). O zurg público e gratuito funciona só com Real-Debrid.
 2. **Uma conta de provedor de Usenet.** Dois números importam na hora de comparar planos:
-   - **Retention**: quantos dias para trás o servidor guarda as postagens. Filmes e séries mais antigos precisam de mais.
-   - **Connections**: quantas conexões o plano permite ao mesmo tempo. O zurg lê nesse número, então coloque no config o número real do seu plano.
+   - **Retenção**: quantos dias para trás o servidor guarda as postagens. Filmes e séries mais antigos precisam de mais.
+   - **Conexões**: quantas conexões o plano permite ao mesmo tempo. O zurg lê nesse número, então coloque no config o número real do seu plano.
 3. **NZBs.** Salve pela aba Usenet do DMM, pegue no seu próprio indexador, ou deixe o Sonarr, o Radarr ou o zurg encontrarem.
 
 Você não precisa de:
@@ -66,7 +66,7 @@ Os apoiadores ganham mais duas opções:
 | Seu provedor recusa conexões, por exemplo `502 Too many connections` | O valor de `connections` na configuração do zurg é maior do que o seu plano permite, ou outro app está usando o mesmo login. Diminua para o número do seu plano. |
 | Um release aparece como `indexer_download_48213` ou algo parecido | O zurg dá ao release o nome do arquivo NZB. Renomeie o `.nzb` para o nome do release. |
 | Um arquivo dentro do release tem um nome aleatório | O post escondeu os nomes dos arquivos e o zurg não conseguiu recuperá-los. Escolha outro release. |
-| Log do zurg: `rar: RAR4 header-encrypted archives are not supported` | O arquivo compactado desse release está em um formato antigo que o zurg não consegue abrir. Escolha outro release. |
+| Log do zurg: `rar: RAR4 header-encrypted archives are not supported` | O arquivo compactado desse release está protegido em um formato antigo que o zurg não consegue abrir. Escolha outro release. |
 | A reprodução trava ou um trecho toca sem som | Partes do release sumiram do seu provedor. O zurg reconstrói essas partes a partir dos arquivos PAR2, quando o post os tem. Um segundo provedor resolve a maioria desses casos. |
 | DMM: **No Usenet results found.** | Os indexadores do DMM não têm nada para esse título. Tente a aba **Torrents** ou o seu próprio indexador. |
 

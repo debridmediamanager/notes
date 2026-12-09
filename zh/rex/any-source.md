@@ -44,13 +44,13 @@ rex 对个人使用免费（PolyForm Noncommercial 许可）：没有赞助者�
 
 ## 第 1 步：安装 rex {#step-1-install-rex}
 
-**它做什么。** 把 rex 下载到 `~/rex`（Windows 上是 `$HOME\rex`），并把它作为服务启动，后面几步需要的东西都会准备好。接下来的步骤不需要重启；只有下面的可选部分才需要。
+**作用。** 将 rex 下载到 `~/rex`（Windows 上为 `$HOME\rex`），并将其作为服务启动，包含后续步骤所需的一切。后续步骤无需重启；只有下文的可选部分需要重启。
 
-**为什么重要。** rex 是你的 Plex 应用所连接的对象。第一次启动时会创建 `rex.db`，里面保存你的媒体库、应用发送的所有内容以及观看历史。
+**为什么重要。** rex 是你的 Plex 应用与之通信的程序。首次启动时会创建 `rex.db`，其中保存你的媒体库、应用发送的所有内容以及观看历史。
 
-在 Linux 上，你也可以改为运行 rex 的 Docker 镜像：见 [在 Docker 中运行 rex](#run-rex-in-docker)。
+在 Linux 上，你也可以改为运行 rex 的 Docker 镜像：参见 [在 Docker 中运行 rex](#run-rex-in-docker)。
 
-+++ Linux and macOS
++++ Linux 和 macOS
 ```bash
 mkdir -p ~/rex && cd ~/rex
 TAG=$(curl -fsSL 'https://api.github.com/repos/debridmediamanager/rex/releases?per_page=1' | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)
@@ -68,11 +68,11 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-这一步会为你的机器下载 rex 的最新版本，通常是 nightly 构建。
+这一步会为你的机器获取 rex 的最新构建，通常是每日构建（nightly）版。
 
-找到 rex 的局域网 IP，也就是它在家庭网络中的地址。在 Linux 上，`hostname -I` 会输出好几个地址：选家庭网络那个，不要选以 `172.17.`（Docker）或 `100.`（Tailscale）开头的。在 macOS 上，`ipconfig getifaddr en0` 会输出它（如果没有输出，就用 `en1`）。在 Windows 上，`ipconfig` 会在你的 Wi-Fi 或以太网适配器下面以 **IPv4 Address** 列出它。**本页所有地方都写作 `192.168.1.20`：请替换成你自己的地址。** Plex 应用、你的应用以及你自己的命令都会通过这个地址连接 rex。
+找到 rex 的局域网 IP，即它在家庭网络中的地址。在 Linux 上，`hostname -I` 会打印多个地址：选择家庭网络上的那个，不要选以 `172.17.`（Docker）或 `100.`（Tailscale）开头的地址。在 macOS 上，`ipconfig getifaddr en0` 会打印该地址（如果没有输出，则改用 `en1`）。在 Windows 上，`ipconfig` 会在你的 Wi-Fi 或以太网适配器下将其列为 **IPv4 Address**。**本页在所有地方都将其写为 `192.168.1.20`：请替换为你自己的地址。** Plex 应用、你的应用以及你自己的命令都通过该地址访问 rex。
 
-**Plex Media Server 和 rex 在同一台机器上吗？** 请在下面的启动命令末尾加上 `--port 32500`，并且在所有命令或设置中把 `32400` 换成 `32500`，包括 Windows 防火墙规则。Plex 已经占用了 32400 端口，以及应用用来查找服务器的端口；如果 rex 用其他端口，就会把这些端口留给 Plex。这样你的应用里会出现两个同名的服务器：rex 是分享给你的那个，旁边会带着新账号的名字。等 rex 绑定到它的 Plex 账号之后（[第 3 步](#step-3-add-it-to-a-plex-account)），你可以给它改名：用该账号登录 Plex，打开 rex 的 **Settings**，进入 **General**，修改 **Friendly name** 并保存，然后按下面的方法重启 rex。重启后，Plex 应用会显示新名字。
+**Plex Media Server 与 rex 运行在同一台机器上？** 请在下面的启动命令末尾加上 `--port 32500`，并且在所有命令或设置中把 `32400` 换成 `32500`，包括 Windows 防火墙规则。Plex 已占用端口 32400 以及应用用来查找服务器的端口，rex 使用其他端口时，会把这些端口留给 Plex。这样，你的应用会列出两个以该机器名称命名的服务器：rex 是与你共享的那个，旁边会显示新账户的名称。当 rex 绑定到其 Plex 账户后（[第 3 步](#step-3-add-it-to-a-plex-account)），你可以重命名它：以该账户登录 Plex，打开 rex 的 **Settings**，进入 **General**，修改 **Friendly name** 并保存，然后按下面的方法重启 rex。重启后，Plex 应用会以新名称显示它。
 
 现在把它设置为服务：
 
@@ -107,9 +107,9 @@ sudo loginctl enable-linger "$USER"
 journalctl --user -u rex -f
 ```
 
-rex 的**启动命令**是 `ExecStart` 那一行，密钥写在 `~/rex/rex.env` 中，每行一个 `NAME=value`。修改后，执行 `systemctl --user daemon-reload && systemctl --user restart rex` 即可重启 rex。`journalctl --user -u rex -f` 可以查看它的日志。`loginctl enable-linger` 可以让 rex 在你注销后继续运行。
+rex 的**启动命令**就是 `ExecStart` 这一行，密钥则写在 `~/rex/rex.env` 中，每行一个 `NAME=value`。修改后，运行 `systemctl --user daemon-reload && systemctl --user restart rex` 即可重启 rex。`journalctl --user -u rex -f` 可查看其日志。`loginctl enable-linger` 可让 rex 在你注销后继续运行。
 +++ macOS
-`run.sh` 会在它所在的文件夹中启动 rex，而 LaunchAgent 会在你登录时启动 `run.sh`：
+`run.sh` 会在其所在文件夹中启动 rex，而一个 LaunchAgent 会在你登录时启动 `run.sh`：
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -129,11 +129,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-rex 的**启动命令**是 `~/rex/run.sh` 的最后一行，密钥写在 `~/rex/rex.env` 中，每行一个 `NAME=value`。修改后，执行 `launchctl kickstart -k gui/$(id -u)/com.rex` 即可重启 rex。`tail -f ~/rex/rex.log` 可以查看它的日志。
+rex 的**启动命令**是 `~/rex/run.sh` 的最后一行，密钥则写在 `~/rex/rex.env` 中，每行一个 `NAME=value`。修改后，运行 `launchctl kickstart -k gui/$(id -u)/com.rex` 即可重启 rex。`tail -f ~/rex/rex.log` 可查看其日志。
 
-只要你登录了这台 Mac，rex 就会一直运行。如果这台 Mac 会自己重启，请打开自动登录（**System Settings**，**Users & Groups**）。如果开启了 macOS 防火墙，请在系统询问时允许 rex，或者在防火墙的 **Options** 中添加 `~/rex/rex`。
+只有在你登录该 Mac 时 rex 才会运行。如果希望 Mac 重启后自动运行，请开启自动登录（**System Settings**，**Users & Groups**）。如果 macOS 防火墙已开启，请在 macOS 询问时允许 rex，或在防火墙的 **Options** 中添加 `~/rex/rex`。
 +++ Windows
-以**管理员身份**打开 PowerShell，然后用 `cd $HOME\rex` 进入 rex 的文件夹。首先创建 `run.cmd`，它会在 rex 所在的文件夹中启动 rex，并把日志写入 `rex.log`。记事本会提示你创建该文件：
+请**以管理员身份**打开 PowerShell，并用 `cd $HOME\rex` 进入 rex 的文件夹。首先创建 `run.cmd`，它会在 rex 的文件夹中启动 rex，并将日志写入 `rex.log`。记事本会提示你创建该文件：
 
 ```powershell
 notepad run.cmd
@@ -145,25 +145,28 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-保存文件。然后在 Windows 防火墙中放行 rex 的端口以及两个发现端口，并立即启动 rex，之后每次登录时也自动启动：
+保存文件。然后允许 Windows 防火墙放行 rex 的端口以及两个发现端口，并让 Windows 在开机时后台运行 rex，无论是否登录：
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $settings
+$boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
+$watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
+Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-rex 的**启动命令**是 `run.cmd` 中的 `rex.exe` 那一行，密钥写在它上面，每行一个 `set NAME=value`。修改后，执行 `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` 即可重启 rex。`Get-Content $HOME\rex\rex.log -Wait` 可以查看它的日志。
+rex 的**启动命令**是 `run.cmd` 中的 `rex.exe` 那一行，密钥则写在它上方，每行一个 `set NAME=value`。修改后，在以管理员身份运行的 PowerShell 中执行 `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` 即可重启 rex。`Get-Content $HOME\rex\rex.log -Wait` 可查看其日志。
 
-如果你是在 PowerShell 中手动启动的 rex，那么它的日志只会显示在那个窗口里，不会生成 `rex.log`，重启后也没有任务会帮你启动它。rex 会把数据库和认领信息保存在它启动时所在的文件夹中，所以从其他文件夹启动的 rex 会是一个新的、未被认领的服务器。请按 Ctrl+C 停止它，然后在 rex 的文件夹中用相同的参数重新启动；更好的做法是设置上面的任务。
+如果你是在 PowerShell 中手动启动的 rex，那么它的日志只会出现在该窗口中，不会生成 `rex.log`，并且重启后也不会有任务自动启动它。rex 的数据库和绑定信息保存在它启动时所在的文件夹中，因此从其他文件夹启动的 rex 会是一个新的、未绑定的服务器。请按 Ctrl+C 停止它，然后从 rex 的文件夹中使用相同的参数重新启动；更好的做法是设置上面的任务。
 
-rex 只有在你登录 Windows 时才会运行，并且会在自己的窗口中运行：请保持窗口打开。在 PowerShell 中，本页提到 `curl` 的地方请输入 `curl.exe`：Windows PowerShell 自带的 `curl` 是另一个命令。
+rex 无窗口运行，因此不会因误操作而被关闭：Windows 会在开机一分钟后启动它，无论是否有人登录；如果它意外停止，第二个触发器会在 5 分钟内再次启动它。如果你之前设置的是在登录时以窗口方式启动 rex 的旧任务，请先删除它：在以管理员身份运行的 PowerShell 中执行 `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`，然后再运行上面的代码块。在 PowerShell 中，本页提到 `curl` 的地方请输入 `curl.exe`：Windows PowerShell 自带的 `curl` 是另一个命令。
 +++
 
-**你应该看到什么。** 前几行日志中会有：
+**你应该看到什么。** 在最初的几行日志中：
 
 ```
 INFO    seeded rex.db: an empty library named yourhost, machine=...
@@ -172,7 +175,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-rex 会以机器名称命名自己，你的 Plex 应用会显示这个名字。`no source yet` 是正常的：还没有应用注册。保持日志窗口打开。
+rex 会以机器名称为自己命名，你的 Plex 应用会显示这个名称。`no source yet` 是正常的：还没有应用注册。请保持日志窗口打开。
 
 ## 第 2 步：手动验证它能工作 {#step-2-see-it-work-by-hand}
 
@@ -339,36 +342,36 @@ curl -s http://192.168.1.20:32400/rex/feed/myapp/held  | head -c 600   # what wa
 
 ## 第 5 步：观看内容 {#step-5-watch-something}
 
-**作用。** 在 Plex 应用中打开 rex，和打开任何 Plex 服务器的方式一样。
+**作用。** 在 Plex 应用中打开 rex，与打开任何 Plex 服务器的方式相同。
 
-**为什么重要。** 这是整个设置的核心。它也验证了最后一环：你观看时，rex 能从你的应用中读取文件。
+**为什么重要。** 这是整个设置的重点，也证明了最后一环：你观看时 rex 能从你的应用中读取文件。
 
-在**同一个家庭网络**中的手机、电视或电脑上打开 Plex 应用。rex 会显示在该设备名称下，并带有 **Movies** 和 **TV Shows**。选一部电影，然后按播放。
+在**同一家庭网络**中的手机、电视或电脑上打开 Plex 应用。rex 会以该机器的名称出现，并带有 **Movies** 和 **TV Shows**。选择一部电影并按下播放。
 
 ![Plex 应用的侧边栏显示 rex 服务器的 Movies 和 TV Shows，旁边是电影网格](../assets/rex/10-plex-server-libraries.webp)
 
-在家里不需要其他设置：Plex 应用通过 Plex 自带的本地发现功能找到 rex，然后通过你的网络连接。这要求设备与 rex 位于同一网络（不能是访客 Wi-Fi 或单独的 VLAN）。发现功能使用 UDP 端口 32410 和 32414，所以运行 rex 的机器上的防火墙必须允许这些端口（在 Windows 上，第 1 步的防火墙规则已经包含这些）。rex 使用端口 32400 时会响应发现请求。如果因为 Plex 和 rex 运行在同一台机器上，你把 rex 改到了 32500，那么发现功能就交给 Plex 处理，应用会通过 rex 所[共享到的](#share-it-with-your-own-account) Plex 账户找到它。在家里，网页浏览器中的 app.plex.tv 也能用，使用 [rex-direct](#rex-direct) 在 rex 被认领后分配给它的 HTTPS 地址（需要 rex nightly 2026.11.02 或更新版本）。第一次使用时，Chrome 会询问 app.plex.tv 是否可以访问本地网络上的设备：请允许。`http://192.168.1.20:32400/web` 不是 Plex Web：rex 没有自己的网页应用，那个页面只显示 rex 是否已被认领以及在哪里观看。
+在家中无需其他设置：Plex 应用会通过 Plex 自带的本地发现功能找到 rex，并通过你的网络连接。这要求设备与 rex 位于同一网络（不能是访客 Wi-Fi 或单独的 VLAN）。发现功能使用 UDP 端口 32410 和 32414，因此运行 rex 的机器上的防火墙必须允许这些端口（在 Windows 上，第 1 步中的防火墙规则已经完成这一点）。rex 使用端口 32400 时会应答发现请求。如果因为 Plex 与 rex 运行在同一台机器上而将 rex 改到了 32500，发现功能则交由该 Plex 处理，应用会通过与 rex 共享的 Plex 账户找到它（[与你自己的账户共享](#share-it-with-your-own-account)）。在家中，网页浏览器中的 app.plex.tv 也可以使用，通过 [rex-direct](#rex-direct) 在 rex 被认领后分配的 HTTPS 地址访问（需要 rex nightly 2026.11.02 或更新版本）。首次使用时，Chrome 会询问 app.plex.tv 是否可以访问本地网络上的设备：请允许。`http://192.168.1.20:32400/web` 并不是 Plex Web：rex 没有自己的网页应用，该页面只显示 rex 是否已被认领以及在哪里观看。
 
-**你应该看到的。** 海报、标题和年份，和任何 Plex 服务器一样。播放会在几秒内开始。
+**你应该看到的。** 与任何 Plex 服务器一样显示海报、标题和年份。几秒钟内开始播放。
 
-你可能会遇到两种情况：
+你可能会遇到以下两种情况：
 
-- **"yourhost server is unclaimed and not secure"。** Plex 应用对任何不在 Plex 账户上的服务器都会显示这条提示，在它加入账户之前，rex 无法播放任何内容。请完成[第 3 步](#step-3-add-it-to-a-plex-account)。
-- **"This server is not powerful enough to convert video"。** 如果每个设备上的每个标题都失败，请在按下播放后立即查看 rex 的日志：那里如果出现 `upstream failed` 或 `502`，说明 rex 无法连接到你的应用，FFmpeg 无法解决这个问题。[出现问题时](#when-something-is-wrong)表格中的 `upstream failed` 一行说明了该怎么做。如果只有部分文件失败，通常是在网页浏览器中，说明该设备无法直接播放这些文件，常见原因是 AC3 或 DTS 音频。电视和手机上的 Plex 应用大多数文件都能直接播放。要在所有设备上播放所有内容，请设置[转换视频](#converting-video-optional)。
+- **"yourhost server is unclaimed and not secure"。** Plex 应用对任何未绑定 Plex 账户的服务器都会显示这条信息，在绑定之前 rex 无法播放任何内容。请完成[第 3 步](#step-3-add-it-to-a-plex-account)。
+- **"This server is not powerful enough to convert video"。** 如果每个设备上的每个标题都失败，请在按下播放后立即查看 rex 的日志：如果其中出现 `upstream failed` 或 `502`，说明 rex 无法连接到你的应用，FFmpeg 也无法解决这个问题。[故障排查](#when-something-is-wrong)表中的 `upstream failed` 一行说明了应如何处理。如果只有部分文件失败，通常只在网页浏览器中出现，说明设备无法直接播放这些文件，常见原因是 AC3 或 DTS 音轨。电视和手机上的 Plex 应用大多可以直接播放文件。若要在所有设备上播放所有内容，请设置[视频转码](#converting-video-optional)。
 
-**删除会在你的应用中生效。** 使用新账户登录后，在 Plex 应用中对某个标题点击 **Delete**，rex 就会让你的应用删除该文件，具体见[你的应用必须做什么](#what-your-app-must-do)。与 rex 共享的其他账户无法删除。要关闭删除功能：在 app.plex.tv 中以新账户登录，打开 **Settings**，进入 rex 服务器的 **Library**，点击 **Show Advanced**，取消勾选 **Allow media deletion** 并保存。
+**删除会在你的应用中执行。** 使用新账户登录后，在 Plex 应用中对某个标题点击 **Delete**，rex 会要求你的应用删除该文件，见[你的应用必须做什么](#what-your-app-must-do)。与 rex 共享的其他账户无法删除。若要关闭删除功能：在 app.plex.tv 中以新账户登录，打开 **Settings**，进入 rex 服务器的 **Library**，点击 **Show Advanced**，取消勾选 **Allow media deletion** 并保存。
 
-![rex 服务器的 Library 设置，已展开 Show Advanced，Allow media deletion 被框选](../assets/rex/32-plex-allow-media-deletion.webp)
+![rex 服务器的 Library 设置，展开了 Show Advanced，Allow media deletion 被框选](../assets/rex/32-plex-allow-media-deletion.webp)
 
-你的应用删除的文件会像在 Plex 中一样进入库的回收站：文件会保留，显示为不可用，并保留观看历史；如果你的应用再次发送该文件，它会恢复原样。在库中点击 **Empty Trash** 会永久删除它们。**Empty trash automatically after every scan**（位于 Settings，Library 中）默认关闭，开启后会自动完成这项操作。
+你的应用移除的文件会像在 Plex 中一样进入资料库的回收站：文件保留但不可用，并保留观看记录，如果你的应用再次发送该文件，它会恢复原样。在资料库上点击 **Empty Trash** 可永久删除，而 **Empty trash automatically after every scan**（在 Settings、Library 中，默认关闭）会自动执行此操作。
 
-每个文件会根据你的应用发送的 `kind` 归入 **Movies** 或 **TV Shows**。没有 `kind` 的文件则根据其第一级文件夹决定：`shows` 归入 TV Shows，其他一律归入 Movies。
+每个文件会根据你的应用发送的 `kind` 归入 **Movies** 或 **TV Shows**。没有 `kind` 的文件则根据其第一级文件夹决定：`shows` 归入 TV Shows，其他归入 Movies。
 
-要为某个文件夹单独创建库，你的应用需要在注册信息中添加 `directories`，指明文件路径的第一级文件夹以及库的标题：`{"url": ..., "directories": [{"name": "anime", "shows": "Anime", "movies": "Anime Movies"}]}`。只写其中一个标题也可以。rex 会在你的应用注册时创建这些库，并把该文件夹中已有的内容原样移入，包括观看历史、Fix Match 和编辑内容。格式错误的条目会被跳过，并在响应的 `ignored` 中列出原因。你可以在 Plex 应用中随意重命名这些库。删除某个库后它会保持删除状态，其文件会回到 Movies 或 TV Shows，直到你用 **Add Library** 重新添加它，其文件夹列表会显示你应用中的文件夹。[来源声明的库](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md#libraries-a-source-declares)中有相关规则。
+若要为某个文件夹单独建立资料库，你的应用可以在注册时在 `directories` 中指定文件路径的第一级文件夹以及资料库的名称：`{"url": ..., "directories": [{"name": "anime", "shows": "Anime", "movies": "Anime Movies"}]}`，只填写其中一个名称也可以。rex 会在应用注册时创建这些资料库，并将该文件夹中已有的内容原样移入，包括观看记录、Fix Match 和编辑内容。格式错误的条目会被跳过，并在返回结果的 `ignored` 中列出原因。你可以在 Plex 应用中随意重命名这些资料库。如果删除某个资料库，它会保持删除状态，其文件会回到 Movies 或 TV Shows，直到你用 **Add Library** 重新添加，其文件夹列表会显示你的应用的文件夹。[来源声明的资料库](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md#libraries-a-source-declares)中有详细规则。
 
-**备份** rex 文件夹中的 `rex.db`（它包含你的库、观看历史和应用登录信息，请妥善保管），以及 `claim_state.json`，并且在 rex-direct 为 rex 分配名称后，还要备份 `rex-direct.json`（它是证书密钥）：
+**备份** rex 文件夹中的 `rex.db`（它包含你的资料库、观看记录以及你应用的登录信息，请妥善保管）、`claim_state.json`，以及在 rex-direct 为 rex 分配名称后生成的 `rex-direct.json`（其证书密钥）：
 
-+++ Linux and macOS
++++ Linux 和 macOS
 ```bash
 sudo apt install -y sqlite3    # once, on Linux; macOS has it
 mkdir -p ~/rex-backup
@@ -376,21 +379,21 @@ sqlite3 ~/rex/rex.db ".backup $HOME/rex-backup/rex.db"
 cp ~/rex/*.json ~/rex-backup/
 ```
 +++ Windows
-Windows 没有 `sqlite3`，所以先暂停 rex，然后复制 `rex.db` 以及旁边两个文件名开头相同的文件：
+Windows 上没有 `sqlite3`，因此请以管理员身份打开 PowerShell，先暂时停止 rex，并禁用其计划任务以免复制过程中 rex 重新启动，然后复制 `rex.db` 以及同目录下以相同前缀开头的两个文件：
 
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 New-Item -ItemType Directory -Force $HOME\rex-backup | Out-Null
 Copy-Item $HOME\rex\rex.db*, $HOME\rex\*.json $HOME\rex-backup
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++
 
-在 Docker 中，这些文件位于 `~/rex/config`，且只有 root 用户可以读取。请在容器内备份：先运行 `docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"`，然后运行 `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/`。
+在 Docker 中，这些文件位于 `~/rex/config`，且仅 root 可读。请在容器内备份：`docker exec rex sqlite3 /config/rex.db ".backup /config/rex.db.bak"`，然后执行 `mkdir -p ~/rex-backup && sudo cp ~/rex/config/rex.db.bak ~/rex/config/*.json ~/rex-backup/`。
 
-[恢复备份](#restore-a-backup)可以把它们放回原处。
+[恢复备份](#restore-a-backup)会将它们放回原处。
 
-到这里就完成了。下面的内容都是可选的。
+至此你已完成设置。以下各节均为可选内容。
 
 ## 在家庭网络之外使用（可选） {#use-it-outside-your-home-optional}
 
@@ -641,13 +644,13 @@ rex 的 feed API 不需要密码。它只响应来自本机、家庭网络（10.
 
 ## 更新 {#updating}
 
-rex 不会自动更新。请再次运行[第 1 步](#step-1-install-rex)中的下载代码块（它会替换程序和 `data/`，并保留 `rex.db`、你的密钥、`claim_state.json` 和 `rex-direct.json`），然后按第 1 步所示重新启动 rex。在 Windows 上，下载代码块之前先运行 `Stop-Process -Name rex`，因为 Windows 不允许替换正在运行的 `rex.exe`；下载之后运行 `Start-ScheduledTask rex`。如果 rex 随后以 `unrecognized arguments` 退出，请从 rex 的启动命令中删除它指出的参数：rex 已不再支持这些参数。
+rex 从不自动更新。请重新运行[第 1 步](#step-1-install-rex)中的下载代码块（它会替换程序和 `data/`，并保留 `rex.db`、你的密钥、`claim_state.json` 和 `rex-direct.json`），然后按第 1 步所示重新启动 rex。在 Windows 上，请以管理员身份打开 PowerShell，在下载代码块之前运行 `Disable-ScheduledTask rex; Stop-Process -Name rex`，因为 Windows 不允许替换正在运行的 `rex.exe`，而计划任务会再次启动 rex。下载完成后运行 `Enable-ScheduledTask rex; Start-ScheduledTask rex`。如果 rex 随后因 `unrecognized arguments` 退出，请从 rex 的启动命令中删除它提示的那些参数：rex 已经不再支持这些参数了。
 
 ## 之后：恢复、迁移、移除 {#later-restore-move-remove}
 
 ### 恢复备份 {#restore-a-backup}
 
-停止 rex，删除旁边的 `rex.db`、`rex.db-wal` 和 `rex.db-shm`，把备份文件放进 rex 的文件夹，然后启动 rex。如果保留旧的 `rex.db-wal`，恢复就会被撤销。
+停止 rex，删除 `rex.db` 以及它旁边的 `rex.db-wal` 和 `rex.db-shm`，把备份中的文件放进 rex 的文件夹，然后启动 rex。如果保留旧的 `rex.db-wal`，恢复就会被撤销。
 
 +++ Linux
 ```bash
@@ -665,10 +668,10 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 ```
 +++ Windows
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 Remove-Item $HOME\rex\rex.db*
 Copy-Item $HOME\rex-backup\* $HOME\rex
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++ Docker
 ```bash
@@ -727,7 +730,7 @@ cd ~/rex && docker compose down
 
 ## 出现问题时 {#when-something-is-wrong}
 
-**在 Discord 求助。** 请贴上支持代码，不要贴 rex 的日志。支持帖子是公开的，日志里可能包含令牌。`rex support` 会把 rex 的日志，以及从 rex 所在机器看到的你的应用状态，发送到 DMM 的支持服务器，同时隐藏令牌和密码，并输出一个代码。只有 DMM 的支持人员能打开它，它会在 7 天后自动删除。这个命令从 2026-12-06 起的 rex nightly 版本中可用，也包含在 0.6.0 之后的第一个正式版中。更旧的 rex 会提示它不认识这个命令，请先更新 rex。
+**在 Discord 中求助。** 请在那里发布支持代码，不要直接贴 rex 的日志：支持帖子是公开的，日志里可能有令牌。`rex support` 会把 rex 的日志，以及从 rex 所在机器看到的你的应用的状态，发送到 DMM 的支持服务器，其中的令牌和密码会被隐藏，然后打印出代码。只有 DMM 的支持人员能打开它，并且它会在 7 天后被删除。该命令在 2026-12-06 起的 rex nightly 版本以及 0.6.0 之后的第一个正式版中可用。如果是更旧的 rex，它会回复不认识该命令：请先更新 rex。
 
 ```bash
 cd ~/rex && ./rex support                                          # macOS
@@ -741,23 +744,23 @@ cd $HOME\rex; .\rex.exe support
 
 | 你看到的情况 | 该怎么做 |
 |---|---|
-| `/rex/sources` 一直是 `{"size":0}` | 你的应用还没有注册。检查它拿到的地址，以及它能否访问 rex 的端口 |
+| `/rex/sources` 一直显示 `{"size":0}` | 你的应用还没有注册。检查它拿到的地址，以及它能否访问 rex 的端口 |
 | 推送时返回 `404 no such source` | 你的应用在注册之前就推送了。它必须先执行 `PUT /rex/sources/<name>` |
-| rex 的日志显示 `held ... no media_info yet` | 你的应用发送文件时没有附带 ffprobe 的输出。等这些信息到达后，该文件就会出现 |
-| 标题只显示文件名，没有海报 | rex 还没有关联到 Plex 账号。请做[第 3 步](#step-3-add-it-to-a-plex-account)。如果是在你的应用发送库之后才认领 rex 的，等认领完成后，标题就会自动显示正常名称 |
-| 某个标题出现在错误的剧集里，或者电影被显示成文件名 | 你的应用没有为它发送 `kind` 和 `ids`，或者发送的值不对。请在你的应用里修正，或者用已登录新账号的 Plex 应用执行 **Fix Match**。Fix Match 的设置会保留 |
-| 每个设备上的每个标题都播放失败，常见提示为 "This server is not powerful enough to convert video"，并且你一按播放，rex 的日志就显示 `upstream failed` 或 `502`（如果已安装 FFmpeg，则显示 `TRANSCODE ... exited`，并伴随连接被拒绝或超时） | rex 无法通过它注册的地址访问你的应用，安装 FFmpeg 也无法解决这个问题。`curl -s http://192.168.1.20:32400/rex/sources` 会显示该地址是你的应用的 `url`。在 rex 所在的机器上对它执行 `curl -I`：只要返回任何 HTTP 响应（包括 `401`）就没问题；如果显示 `Failed to connect`，说明 rex 在那里无法访问你的应用。你的应用必须注册一个 rex 所在机器能访问的地址：`172.` 开头的地址属于容器内部，只有同一台 Linux 机器上的 rex 才能访问。较新的版本会直接说明这一点：rex 会记录 `SOURCES <name>: cannot reach ... from this machine` |
-| rex 的日志显示 `upstream failed: no source ... configured` | rex 没有收到你的应用的注册信息。让应用重新注册：重启它即可 |
-| rex 的日志显示 `part ... is unavailable upstream` | 你的应用对该文件返回了 404，说明它现在没有这个文件 |
-| 无法播放，返回 401 或 403 | 你的应用拒绝了自己的登录。让它用当前的登录信息重新注册 |
-| 快照返回 409 `would remove more than half` | 这是 rex 的保护机制，用于防止应用发送只加载了一半的库。如果确实要删除这些内容，你的应用必须从第 0 部分开始重新发送整个快照，并在最后一部分加上 `"force": true`。只重发最后一部分会被拒绝；如果把它当作一个独立的新快照并带上 `force` 发送，则会删除之前各部分指定的所有内容 |
-| 在 Plex 应用中删除失败，rex 的日志显示 `DELETE refused by the source` | 你的应用不接受对文件执行 `DELETE`。请改在你的应用里删除 |
-| 只有部分文件报 "This server is not powerful enough to convert video"，而且通常只在网页浏览器中出现 | 该设备无法直接播放这个文件。请试试电视或手机上的 Plex 应用，或者按[转换视频（可选）](#converting-video-optional)进行设置 |
-| 杜比视界文件播放失败，rex 的日志显示 `DoVi (Profile 5) color space is not supported` | rex 没有安装 FFmpeg，或者装的不是 jellyfin-ffmpeg。请按[转换视频（可选）](#converting-video-optional)中的说明安装 jellyfin-ffmpeg，并在（Settings，Transcoder）中保持 **Enable HDR tone mapping** 开启 |
-| rex 退出，提示 `cannot bind ...:32400 (another rex or Plex on this port? ...)` | 端口被其他程序占用。如果是本机上的 Plex Media Server，请按[第 1 步](#step-1-install-rex)的说明改用 `--port 32500`。如果是另一个 rex，比如你手动启动的那个，请把它停掉 |
-| 家里的设备无法连接，并且 rex 的 `heartbeat ... ->` 那一行没有显示 `http://192.168.1.20:32400` | rex 会公布它访问互联网时所用网络的内网地址；如果你使用了 VPN 或 Tailscale 出口节点，这个地址就不是你家里的网络。请在 rex 的启动命令（[第 1 步](#step-1-install-rex)）末尾加上 `--announce-url http://192.168.1.20:32400`，然后重启 rex |
-| 在家里，app.plex.tv 无法连到 rex，而[你应该看到的内容](#what-you-should-see)中的 `lan.` 地址也没有响应 | 有些路由器和 DNS 过滤器会屏蔽指向家庭内网地址的公共域名（DNS 重绑定保护）。请在它们中放行 `rex-direct.debridmediamanager.com`，就像 Plex 用户需要放行 `plex.direct` 一样 |
-| 在 Windows 上，其他机器无法连接 rex，尽管第 1 步的防火墙规则已经创建 | 如果你曾在 Windows 询问是否允许 rex 时点了 **Cancel**，Windows 会保存一条阻止 rex 的规则，而这条规则会覆盖端口规则。请以管理员身份在 PowerShell 中删除它：<code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（如果 rex 放在其他位置，请换成它自己的路径） |
-| 离开家后，Plex 应用里找不到 rex | rex 未被认领，或者该设备无法访问 HTTPS 地址（[通过 IPv6 的 rex-direct](#rex-direct-over-ipv6) 需要该设备所在网络支持 IPv6） |
-| rex 退出，提示 `argument --announce-url: '...' is not an http:// or https:// address` | `--announce-url` 只能填写地址本身，例如 `https://myhost.tailnet.ts.net:443`，不要在外面加方括号、引号或链接格式 |
-| 你退出登录后 rex 就停止了 | 在 Linux 上，请运行 `sudo loginctl enable-linger "$USER"`（第 1 步）。在 macOS 和 Windows 上，按第 1 步设置后，rex 只会在你登录时运行 |
+| rex 的日志显示 `held ... no media_info yet` | 你的应用发送文件时没有附带 ffprobe 的输出。等它送达后就会出现 |
+| 标题显示为文件名，没有海报 | rex 还没有绑定到 Plex 账号。请执行[第 3 步](#step-3-add-it-to-a-plex-account)。如果你的应用在 rex 被认领之前就发送了库，那么认领完成后它们会自动命名 |
+| 某个标题被归到了错误的剧集下，或者电影显示为文件名 | 你的应用没有为它发送 `kind` 和 `ids`，或者发送的值不对。请在你的应用里修正，或者在用新账号登录的 Plex 应用中使用 **Fix Match**；Fix Match 的设置会保留 |
+| 在所有设备上，每个标题都失败，常常提示"This server is not powerful enough to convert video"，并且你在按下播放后，rex 的日志里紧接着出现 `upstream failed` 或 `502`（如果已设置 FFmpeg，则是 `TRANSCODE ... exited`，连接被拒绝或超时） | rex 无法在它注册的地址上连接到你的应用，FFmpeg 解决不了这个问题。`curl -s http://192.168.1.20:32400/rex/sources` 会显示你的应用的 `url` 就是这个地址。在 rex 所在机器上对它执行 `curl -I`：任何 HTTP 回复都可以，包括 `401`；如果是 `Failed to connect`，说明 rex 在那里无法连接到你的应用。你的应用必须注册一个 rex 所在机器能访问的地址：`172.` 开头的地址是容器自己的地址，只有同一台 Linux 机器上的 rex 才能访问。较新的版本会直接告诉你：rex 会记录 `SOURCES <name>: cannot reach ... from this machine` |
+| rex 的日志显示 `upstream failed: no source ... configured` | rex 没有你的应用的注册信息。让应用重新注册：重启它 |
+| rex 的日志显示 `part ... is unavailable upstream` | 你的应用对该文件返回了 404：它现在没有这个文件 |
+| 无法播放，出现 401 或 403 | 你的应用拒绝了它自己的登录。让它用当前的登录信息重新注册 |
+| 快照返回 409 `would remove more than half` | 这是 rex 的保护机制，用于拦截发送了不完整库的应用。如果确实需要删除，你的应用必须从第 0 部分开始重新发送整个快照，并在最后一部分加上 `"force": true`。只重发最后一部分会被拒绝；把它当作一个全新的快照并带上 `force` 发送，则会删除之前各部分中列出的所有内容 |
+| 在 Plex 应用中删除失败，rex 的日志显示 `DELETE refused by the source` | 你的应用不接受对该文件的 `DELETE` 请求。请改在你的应用中删除 |
+| 只有部分文件出现"This server is not powerful enough to convert video"，通常只在网页浏览器中出现 | 该设备无法直接播放此文件。可以试试电视或手机上的 Plex 应用，或者设置[视频转码](#converting-video-optional) |
+| 杜比视界文件播放失败，rex 的日志显示 `DoVi (Profile 5) color space is not supported` | rex 没有安装 FFmpeg，或者安装的不是 jellyfin-ffmpeg。请按照[视频转码](#converting-video-optional)的说明安装 jellyfin-ffmpeg，并保持 **Enable HDR tone mapping**（Settings, Transcoder）处于开启状态 |
+| rex 退出，并提示 `cannot bind ...:32400 (another rex or Plex on this port? ...)` | 端口被其他程序占用。如果本机运行着 Plex Media Server：按[第 1 步](#step-1-install-rex)的说明使用 `--port 32500`。如果是另一个 rex（例如你手动启动的那个）：请停止它 |
+| 家里的某台设备无法连接，并且 rex 的 `heartbeat ... ->` 行中没有 `http://192.168.1.20:32400` | rex 会公布它访问互联网所用网络的内网地址；如果处于 VPN 或 Tailscale 出口节点之后，那就不是你的家庭网络。请在 rex 的启动命令（[第 1 步](#step-1-install-rex)）末尾加上 `--announce-url http://192.168.1.20:32400`，然后重启 rex |
+| 在家里，app.plex.tv 无法连接到 rex，并且[你应该看到的内容](#what-you-should-see)中的 `lan.` 地址也无响应 | 部分路由器和 DNS 过滤器会屏蔽指向内网地址的公共域名（DNS 重绑定保护）。请在这些设备上允许 `rex-direct.debridmediamanager.com`，就像 Plex 用户需要允许 `plex.direct` 一样 |
+| 在 Windows 上，另一台机器无法连接到 rex，尽管第 1 步中的防火墙规则已经存在 | 如果你曾在 Windows 询问是否允许 rex 时点了**取消**，Windows 会保存一条阻止 rex 的规则，而该规则优先于端口规则。请以管理员身份在 PowerShell 中删除它：<code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（如果 rex 安装在其他位置，请使用其自己的路径） |
+| 离开家后，rex 不在 Plex 应用中显示 | 尚未认领，或者设备无法访问该 HTTPS 地址（[IPv6 上的 rex-direct](#rex-direct-over-ipv6) 需要该设备所在网络支持 IPv6） |
+| rex 退出，并提示 `argument --announce-url: '...' is not an http:// or https:// address` | `--announce-url` 只需填写地址本身，例如 `https://myhost.tailnet.ts.net:443`：不要加方括号、引号或链接格式 |
+| 你注销后 rex 停止运行 | 在 Linux 上，运行 `sudo loginctl enable-linger "$USER"`（第 1 步）。在 macOS 上，按第 1 步设置的 rex 只在你登录期间运行。在 Windows 上，无论是否有人登录，它都会运行 |

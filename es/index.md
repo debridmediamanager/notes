@@ -7,8 +7,8 @@ Guías y referencia para DMM, zurg y rex.
 
 | Proyecto | Qué es | Empieza aquí |
 |---|---|---|
-| [zurg](zurg/index.md) | Una carpeta para cada cuenta de debrid y biblioteca de Usenet. Plex Jellyfin y Emby la leen como una unidad normal | [Configuración](zurg/setup/index.md) |
+| [zurg](zurg/index.md) | Una sola carpeta para todas las cuentas de debrid y bibliotecas de Usenet. Plex Jellyfin y Emby la leen como una unidad normal | [Configuración](zurg/setup/index.md) |
 | [rex](rex/index.md) | Un servidor de medios que no guarda ningún archivo. Los addons de Stremio, zurg o tu propia app pueden llenarlo | [Elige una configuración](rex/index.md) |
 | [DMM](dmm/index.md) | Busca versiones y mantén una biblioteca en tu cuenta de debrid | [debridmediamanager.com](https://debridmediamanager.com) |
 
-[Guías](guides/index.md) enumera todas las guías, incluida [la ayuda remota](guides/remote-help.md) con zurg y rex.
+[Guías](guides/index.md) enumera todas las guías, incluida [cómo obtener ayuda](guides/remote-help.md) con zurg y rex.

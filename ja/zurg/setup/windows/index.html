@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849993943887">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170745763">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.849993943887" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850170745763" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.849993943887" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850170745763" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.849993943887" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.849993943887" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850170745763" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850170745763" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -442,7 +442,7 @@ Start-Process msiexec.exe -ArgumentList &quot;/i&quot;, &quot;$env:TEMP\winfsp.m
 </ul>
 <p>これ以外は不要です。内蔵インストーラーがrcloneをダウンロードします。ffprobeも、PATHにまだない場合はダウンロードされます。</p>
 <h2 id="recommended-let-zurg-finish-the-setup">おすすめ: セットアップは zurg に任せる</h2>
-<p>フォルダーを作成し、その中に<code translate="no" v-pre>zurg.exe</code>を置いて、PowerShellからインストーラーを実行します:</p>
+<p>フォルダを作り、<code translate="no" v-pre>zurg.exe</code> をそこに置いて、PowerShell からインストーラーを実行します:</p>
 <div id="recommended-let-zurg-finish-the-setup-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">New-Item -ItemType Directory -Force &quot;$HOME\zurg&quot; | Out-Null
 Set-Location &quot;$HOME\zurg&quot;
@@ -450,21 +450,22 @@ Set-Location &quot;$HOME\zurg&quot;
 .\zurg.exe setup
 .\zurg.exe doctor</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>setup</code>は、どのプロバイダーを設定するかを尋ねます。Real-Debrid、TorBox、AllDebrid、Usenet、Premiumize、Debrid-Link、Offcloudの中から、優先順位の順に1つ以上を選べます。選んだプロバイダーの認証情報だけを求められます。その後、次の処理を行います:</p>
+<p><code translate="no" v-pre>setup</code> は、構成するプロバイダーを尋ねてきます。Real-Debrid、TorBox、AllDebrid、Usenet、Premiumize、Debrid-Link、Offcloud のうち、1 つまたは複数を優先順位の順に選んでください。選んだプロバイダーの認証情報だけを求めてきます。その後、次の処理を行います:</p>
 <ol>
-<li><code translate="no" v-pre>config.yml</code>を作成し、検証します。</li>
-<li><code translate="no" v-pre>config.yml</code>へのアクセス制御リスト(ACL)を、自分のユーザー、SYSTEM、Administratorsのみに制限します。</li>
-<li><code translate="no" v-pre>bin\rclone.exe</code>をダウンロードします。ただしPATHにffprobeがすでにある場合は<code translate="no" v-pre>bin\ffprobe.exe</code>をダウンロードせず、<code translate="no" v-pre>config.yml</code>に<code translate="no" v-pre>ffprobe_binary: ffprobe</code>と書き込みます。</li>
-<li><code translate="no" v-pre>Z:</code>ドライブにrcloneマウントを有効にします。</li>
-<li><code translate="no" v-pre>\Zurg\zurg</code>をインタラクティブなログオンタスクとして登録し、デスクトップユーザーがログインしたときに起動するようにします。</li>
+<li><code translate="no" v-pre>config.yml</code> を作成して検証します。</li>
+<li>その ACL を、あなたのユーザー、SYSTEM、Administrators に限定します。</li>
+<li><code translate="no" v-pre>bin\rclone.exe</code> をダウンロードし、PATH 上に ffprobe がない場合は <code translate="no" v-pre>bin\ffprobe.exe</code> もダウンロードします(ffprobe がある場合は、<code translate="no" v-pre>config.yml</code> に <code translate="no" v-pre>ffprobe_binary: ffprobe</code> と書かれます)。</li>
+<li><code translate="no" v-pre>Z:</code> に rclone のマウントを有効にします。</li>
+<li><code translate="no" v-pre>\Zurg\zurg</code> を対話型ログオンタスクとして登録し、デスクトップユーザーがログインしている場合はタスクを起動します。</li>
 </ol>
-<p>必要があれば、未使用の別のドライブレターを選べます:</p>
+<p>必要に応じて、別の未使用のドライブを選んでください:</p>
 <div id="recommended-let-zurg-finish-the-setup-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">.\zurg.exe setup --mount-path &quot;Y:&quot;</code></pre>
 </doc-codeblock></div>
-<p>セットアップは何度実行しても問題ありません。生成されたタスクは更新されますが、既存の<code translate="no" v-pre>config.yml</code>は置き換えられません。</p>
-<p>インタラクティブタスクにしているのは意図的な設計です。WinFspのドライブマウントは、それを作成したWindowsのログオンセッションに紐づきます。通常のWindowsサービスはセッション0で動作するため、そのドライブはPlexやデスクトップ上のExplorerからは見えません。このインストーラーの動作は、2026年9月4日にWindows 11で確認しています。</p>
-<p>以下の手順では、インストーラーの裏側にあるファイルと設定を説明し、そのあとReal-DebridとUsenetのダウンロードクライアント構成を組み立てます。手動での初回実行とスケジュールタスクの手順は、これらの部品を自分で組み立てたいときに役立ちます。</p>
+<p><code translate="no" v-pre>setup</code> は何度実行しても安全です。生成されたタスクを更新しますが、既存の <code translate="no" v-pre>config.yml</code> は置き換えません。</p>
+<p>対話型タスクにしているのは意図的な設計です。WinFsp のドライブマウントは、それを作成した Windows のログオンセッションに属します。通常の Windows サービスはセッション 0 で動くため、そのドライブはデスクトップ上の Plex やエクスプローラーからは見えません。このインストーラーの動作は、2026 年 9 月 4 日に Windows 11 で確認済みです。</p>
+<p>nightly 2026.12.10 以降では、このタスクは zurg が停止した場合(たとえばウィンドウを閉じたときなど)にも、5 分以内に zurg を再び起動します。<code translate="no" v-pre>.\zurg.exe service stop</code> でこの自動再起動を止め、<code translate="no" v-pre>.\zurg.exe service start</code> で再開できます。古いビルドで作成されたタスクにこの機能を追加するには、<code translate="no" v-pre>.\zurg.exe setup</code> をもう一度実行してください。</p>
+<p>以下の解説では、インストーラーの裏側にあるファイルと設定を示したうえで、Real-Debrid と Usenet のダウンロードクライアント構成を組み立てます。手動での初回実行とスケジュールタスクの手順は、これらの部品を自分で組み立てたいときに役立ちます。</p>
 <h2 id="1-manual-first-run-zurg-builds-its-own-home">1. 最初の手動起動: zurg が自分のホームを作る</h2>
 <p>フォルダを作って、バイナリをその中に入れてください。設定ファイルがない状態で一度実行します:</p>
 <div id="1-manual-first-run-zurg-builds-its-own-home-code-1" class="codeblock-wrapper"><doc-codeblock>

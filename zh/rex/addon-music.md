@@ -289,7 +289,7 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 rex 自己不读取任何标签。Plex 显示的所有内容都来自 release id；如果 Plex 没有相关信息，则来自你的 `display`。
 
-## 修改设置 {#change-it}
+## 修改插件 {#change-it}
 
 - **另一种布局。** 一张专辑如果被拆成多个碟片文件夹（`CD1/`、`CD2/`），在这个插件眼里就是两张专辑，每张的曲目都太少，无法匹配。请在 `albums()` 中把这些文件夹归为一组，并为它们所有文件只发送一个 `release`；参见 [音乐](addons.md#music)。
 - **用歌手自己的照片。** 发送 `display.artist.poster`，并以 `"artwork": "source"` 注册：参见 [你的插件中的更多内容](addon-more.md#artist-pictures)。
