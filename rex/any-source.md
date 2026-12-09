@@ -151,22 +151,25 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-Save it. Then let your network through Windows Firewall to rex's port and the two discovery ports, and start rex now and whenever you log in:
+Save it. Then let your network through Windows Firewall to rex's port and the two discovery ports, and have Windows run rex in the background from startup, logged in or not:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $settings
+$boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
+$watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
+Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-rex's **start command** is the `rex.exe` line of `run.cmd`, and keys go above it, one `set NAME=value` a line. After a change, `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` restarts rex. `Get-Content $HOME\rex\rex.log -Wait` shows its log.
+rex's **start command** is the `rex.exe` line of `run.cmd`, and keys go above it, one `set NAME=value` a line. After a change, `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` in PowerShell as administrator restarts rex. `Get-Content $HOME\rex\rex.log -Wait` shows its log.
 
 Started rex by hand in PowerShell instead? Then its log is only in that window, with no `rex.log`, and no task starts it after a reboot. rex keeps its database and its claim in the folder it starts in, so a rex started from another folder is a new, unclaimed server. Stop it with Ctrl+C, then start it again from rex's folder with the same flags, or better, set up the task above.
 
-rex runs while you are logged in to Windows, in a window of its own: leave it open. In PowerShell, type `curl.exe` wherever this page says `curl`: Windows PowerShell's own `curl` is a different command.
+rex runs with no window, so there is nothing to close by mistake: Windows starts it a minute after it boots, whether or not anyone logs in, and the second trigger starts it again within 5 minutes if it ever stops. Set rex up with the older task that started it at logon in a window? Remove that one first, in PowerShell as administrator, with `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, then run the block above. In PowerShell, type `curl.exe` wherever this page says `curl`: Windows PowerShell's own `curl` is a different command.
 +++
 
 **What you should see.** Among the first lines:
@@ -382,13 +385,13 @@ sqlite3 ~/rex/rex.db ".backup $HOME/rex-backup/rex.db"
 cp ~/rex/*.json ~/rex-backup/
 ```
 +++ Windows
-Windows has no `sqlite3`, so stop rex for a moment and copy `rex.db` with the two files beside it that start the same way:
+Windows has no `sqlite3`, so in PowerShell as administrator stop rex for a moment, with its task disabled so it does not start rex again mid-copy, and copy `rex.db` with the two files beside it that start the same way:
 
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 New-Item -ItemType Directory -Force $HOME\rex-backup | Out-Null
 Copy-Item $HOME\rex\rex.db*, $HOME\rex\*.json $HOME\rex-backup
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++
 
@@ -647,7 +650,7 @@ rex takes no password on its feed API. It answers that API only from this machin
 
 ## Updating
 
-rex never updates itself. Run the download block of [step 1](#step-1-install-rex) again (it replaces the program and `data/`, and leaves `rex.db`, your keys, `claim_state.json` and `rex-direct.json` alone), then restart rex as step 1 shows. On Windows, run `Stop-Process -Name rex` before the download block, as Windows does not let a running `rex.exe` be replaced, and `Start-ScheduledTask rex` after it. If rex then exits with `unrecognized arguments`, delete the flags it names from rex's start command: rex no longer has them.
+rex never updates itself. Run the download block of [step 1](#step-1-install-rex) again (it replaces the program and `data/`, and leaves `rex.db`, your keys, `claim_state.json` and `rex-direct.json` alone), then restart rex as step 1 shows. On Windows, in PowerShell as administrator, run `Disable-ScheduledTask rex; Stop-Process -Name rex` before the download block, as Windows does not let a running `rex.exe` be replaced and the task would start rex again, and `Enable-ScheduledTask rex; Start-ScheduledTask rex` after it. If rex then exits with `unrecognized arguments`, delete the flags it names from rex's start command: rex no longer has them.
 
 ## Later: restore, move, remove
 
@@ -671,10 +674,10 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 ```
 +++ Windows
 ```powershell
-Stop-Process -Name rex; Start-Sleep 1
+Disable-ScheduledTask rex | Out-Null; Stop-Process -Name rex; Start-Sleep 1
 Remove-Item $HOME\rex\rex.db*
 Copy-Item $HOME\rex-backup\* $HOME\rex
-Start-ScheduledTask rex
+Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 ```
 +++ Docker
 ```bash
@@ -766,4 +769,4 @@ cd $HOME\rex; .\rex.exe support
 | Another machine cannot reach rex on Windows, although step 1's firewall rules exist | If you ever clicked **Cancel** when Windows asked whether to allow rex, Windows saved a rule that blocks it, and that wins over the port rules. Remove it in PowerShell as administrator: <code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code> (with rex elsewhere, its own path) |
 | rex is not in the Plex apps away from home | Not claimed, or the device cannot reach the HTTPS address ([rex-direct over IPv6](#rex-direct-over-ipv6) needs IPv6 on that device's network) |
 | rex exits with `argument --announce-url: '...' is not an http:// or https:// address` | Give `--announce-url` the address alone, such as `https://myhost.tailnet.ts.net:443`: no brackets, quotes or link around it |
-| rex stops when you log out | On Linux, run `sudo loginctl enable-linger "$USER"` (step 1). On macOS and Windows, rex as step 1 sets it up runs while you are logged in |
+| rex stops when you log out | On Linux, run `sudo loginctl enable-linger "$USER"` (step 1). On macOS, rex as step 1 sets it up runs while you are logged in. On Windows it runs whether or not anyone is logged in |
