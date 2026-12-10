@@ -19,6 +19,8 @@ Four views onto the same library:
 | `/infuse/` | WebDAV variant with Infuse's quirks accommodated |
 | `/strm/` | Signed URLs inside `.strm` files, for players that want a URL not a mount |
 
+[Compare zurg with Decypharr, NzbDav, AltMount and Warpbox](compare.md) for repair, Usenet read performance and provider support.
+
 ## Setup
 
 [Choose your setup](../guides/choose-your-setup.md) compares playback, providers and acquisition. Once you have a route, install zurg on your host.
