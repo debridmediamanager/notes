@@ -23,6 +23,7 @@ Working with the library: Usenet, the arrs, `__magic__`, and media servers. rex 
 - [Plex](plex.md)
 - [One Docker Compose file for zurg, Plex and rex](docker-compose.md)
 - [Jellyfin](jellyfin.md)
+- [Jellyfin and Emby scan report](library-scan-report.md)
 - [The Stremio addon](stremio.md)
 - [Watchlist and Seerr](acquisition.md)
 - [Plex watchlist](plex-watchlist.md)
