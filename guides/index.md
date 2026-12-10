@@ -38,6 +38,7 @@ Every guide on this site, by project.
 
 ## zurg
 
+- [Mount Real-Debrid on Unraid](../zurg/setup/unraid.md) with the public zurg template and a read-only media container mount
 - [Mount Real-Debrid as a drive](../zurg/guides/mount-real-debrid.md)
 - [TorBox with Jellyfin](../zurg/guides/torbox-jellyfin.md)
 - [Stream Usenet in Plex](../zurg/guides/usenet-plex.md)
