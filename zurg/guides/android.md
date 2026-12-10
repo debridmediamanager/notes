@@ -30,9 +30,9 @@ On the device, download the file for its processor. No sign-in is needed, and ea
 
 | Your device | Download |
 |---|---|
-| Most phones, tablets and TV boxes (64-bit) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
-| Older 32-bit phones and TV sticks | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
-| Chromebooks and emulators | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
+| Most phones, tablets and TV boxes (64-bit) | [zurg-rex-android-arm64-v8a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-arm64-v8a.apk) |
+| Older 32-bit phones and TV sticks | [zurg-rex-android-armeabi-v7a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebooks and emulators | [zurg-rex-android-x86_64.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-x86_64.apk) |
 
 One file works on phones and TVs alike. The same files are on the [download page](https://zurg.debridmediamanager.com/download.html#android).
 
