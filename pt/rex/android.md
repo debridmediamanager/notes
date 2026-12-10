@@ -61,7 +61,7 @@ No dispositivo, baixe o arquivo para o processador dele. Cada link sempre aponta
 | Fire TV e TV boxes mais antigos ou mais baratos de 32 bits | [rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/rex-android/releases/latest/download/rex-android-armeabi-v7a.apk) |
 | Emuladores no PC | [rex-android-x86_64.apk](https://github.com/debridmediamanager/rex-android/releases/latest/download/rex-android-x86_64.apk) |
 
-Todas as versões e suas mudanças estão em [the releases page](https://github.com/debridmediamanager/rex-android/releases). Não tem certeza? Tente `arm64-v8a` primeiro. Um único arquivo funciona tanto em celulares quanto em TVs.
+Todas as versões e suas mudanças estão em [a página de versões](https://github.com/debridmediamanager/rex-android/releases). Não tem certeza? Tente `arm64-v8a` primeiro. Um único arquivo funciona tanto em celulares quanto em TVs.
 
 Abra o arquivo baixado. O Android diz que **não tem permissão para instalar apps desconhecidos a partir desta fonte**. Toque em **Settings**, ative **Allow from this source**, volte e toque em **Install**.
 
@@ -71,7 +71,7 @@ Para atualizar, instale o novo arquivo por cima do antigo. O rex inicia de novo 
 
 ## Passo 2. Inicie o rex {#step-2-start-rex}
 
-**rex**. Abra o **rex**. A primeira tela diz **Welcome to rex.**
+Abra o **rex**. A primeira tela diz **Welcome to rex.**
 
 1. Toque em **Allow notifications** e depois em **Allow**. O rex roda em segundo plano com uma notificação que você pode usar para pará-lo.
 2. Toque em **Let rex keep running in the background**. Na lista que abrir, escolha **rex** e selecione **Don't optimize**. Em versões mais novas do Android, é **Allow background usage** e depois **Unrestricted**. Volte para o rex. Os dois botões agora começam com um ✓.
@@ -87,14 +87,14 @@ Para atualizar, instale o novo arquivo por cima do antigo. O rex inicia de novo 
 
 ## Passo 3. Entre no Plex {#step-3-sign-in-to-plex}
 
-Pressione **Sign in to Plex**. O rex mostra um código: **On any phone or computer, go to plex.tv/link and enter** it.
+Pressione **Sign in to Plex**. O rex mostra um código: **On any phone or computer, go to plex.tv/link and enter** (o código).
 
-- **On a phone or tablet** o seu navegador também abre uma página do Plex que diz **rex for Android would like to sign in to your Plex account**. Entre por lá.
-- **On a TV** acesse [plex.tv/link](https://plex.tv/link) no seu celular ou computador, entre na sua conta e digite o código.
+- **Em um celular ou tablet** o seu navegador também abre uma página do Plex que diz **rex for Android would like to sign in to your Plex account**. Entre por lá.
+- **Em uma TV** acesse [plex.tv/link](https://plex.tv/link) no seu celular ou computador, entre na sua conta e digite o código.
 
 Use a conta com a qual seus apps do Plex estão conectados. Você pode pressionar **Skip for now** e entrar depois em **Status**.
 
-![rex for Android on a TV showing the code to enter at plex.tv/link](../assets/rex/android-tv-signin.webp)
+![rex para Android em uma TV mostrando o código a ser digitado em plex.tv/link](../assets/rex/android-tv-signin.webp)
 
 **O que você deve ver.** **Signed in. rex shows up in the Plex apps as** o nome do seu servidor. Pressione **Done**. **Status** mostra **RUNNING** e **Ready for the Plex apps.**
 
@@ -141,7 +141,7 @@ Para deixar a família assistir com as próprias contas do Plex, veja [Compartil
 
 ## Limites {#limits}
 
-- **Funciona em casa.** Fora de casa, os apps do Plex precisam de um endereço HTTPS que chegue ao aparelho, o que exige um port forward no seu roteador apontando para ele. Veja [Use it outside your home](any-source.md#use-it-outside-your-home-optional).
+- **Funciona em casa.** Fora de casa, os apps do Plex precisam de um endereço HTTPS que chegue ao aparelho, o que exige um port forward no seu roteador apontando para ele. Veja [Usar fora de casa](any-source.md#use-it-outside-your-home-optional).
 - **O aparelho é o servidor.** Mantenha-o ligado, no Wi-Fi ou Ethernet, e na tomada. Converter vídeo para um player que não consegue tocar um arquivo usa o hardware do próprio aparelho e pode ser lento em uma caixa mais barata.
 - **Só o que os addons trazem.** Ele não tem uma biblioteca de arquivos no próprio aparelho.
 

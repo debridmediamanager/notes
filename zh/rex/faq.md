@@ -99,7 +99,7 @@ Plex 应用里有 **Downloads**。rex 会在自己所在的机器上准备下载
 
 不在家时？家庭网络中的 Plex 应用无需更改路由器设置即可找到 rex。app.plex.tv 也可以通过 [rex-direct](any-source.md#rex-direct) 给出的已认领 rex 的 HTTPS 地址访问。
 
-rex 需要自己的地址，才能在外面观看或供其他家庭使用。最简单的方法是做一次端口转发（[rex-direct](any-source.md#rex-direct)）。如果你有 IPv6 但没有公网 IPv4，请使用 [rex-direct over IPv6](any-source.md#rex-direct-over-ipv6)。在运行 Tailscale 的设备上，[Tailscale serve](any-source.md#tailscale-serve) 无需端口转发。[在家以外使用](any-source.md#use-it-outside-your-home-optional) 对这些方案做了比较。
+rex 需要自己的地址，才能在外面观看或供其他家庭使用。最简单的方法是做一次端口转发（[rex-direct](any-source.md#rex-direct)）。如果你有 IPv6 但没有公网 IPv4，请使用 [通过 IPv6 使用 rex-direct](any-source.md#rex-direct-over-ipv6)。在运行 Tailscale 的设备上，[Tailscale serve](any-source.md#tailscale-serve) 无需端口转发。[在家以外使用](any-source.md#use-it-outside-your-home-optional) 对这些方案做了比较。
 
 ### 它不能做什么？ {#what-does-it-not-do}
 

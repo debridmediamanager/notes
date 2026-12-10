@@ -87,14 +87,14 @@ Zum Aktualisieren installierst du die neue Datei einfach über die alte. rex sta
 
 ## Schritt 3: Bei Plex anmelden {#step-3-sign-in-to-plex}
 
-Drücke **Sign in to Plex**. rex zeigt einen Code an: **On any phone or computer, go to plex.tv/link and enter** it.
+Drücke **Sign in to Plex**. rex zeigt einen Code an: **On any phone or computer, go to plex.tv/link and enter** ihn dort ein.
 
 - **Auf einem Handy oder Tablet** öffnet dein Browser außerdem eine Plex-Seite, auf der **rex for Android would like to sign in to your Plex account** steht. Melde dich dort an.
 - **Auf einem Fernseher** rufe [plex.tv/link](https://plex.tv/link) auf deinem Handy oder Computer auf, melde dich an und gib den Code ein.
 
 Nimm das Konto, mit dem deine Plex-Apps angemeldet sind. Du kannst **Skip for now** drücken und dich später über **Status** anmelden.
 
-![rex for Android on a TV showing the code to enter at plex.tv/link](../assets/rex/android-tv-signin.webp)
+![rex for Android auf einem Fernseher mit dem Code, der auf plex.tv/link einzugeben ist](../assets/rex/android-tv-signin.webp)
 
 **Was du sehen solltest.** **Signed in. rex shows up in the Plex apps as** den Namen deines Servers. Drücke **Done**. **Status** zeigt **RUNNING** und **Ready for the Plex apps.**
 
@@ -130,13 +130,13 @@ Addons kommen aus **repositories**: Git-Repositories, in denen Addons liegen. De
 
 Jede Plex-App, die mit demselben Konto angemeldet ist, findet rex in deinem Heimnetzwerk anhand seines Namens: dein Fernseher, ein anderes Handy, Plex Web auf einem Computer. **Status** zeigt dir die Adresse von rex im Heimnetz, zum Beispiel `http://192.168.1.20:32400`.
 
-Wenn du Familie und Freunde mit ihren eigenen Plex-Konten schauen lassen willst, lies [rex mit Familie und Freunden teilen](sharing.md).
+Wenn du deine Familie mit ihren eigenen Plex-Konten schauen lassen willst, lies [rex mit Familie und Freunden teilen](sharing.md).
 
 ## Im Dauerbetrieb lassen {#keep-it-running}
 
 - rex läuft, solange das Gerät eingeschaltet ist. Mit **Stop** in der Benachrichtigung beendest du es; unter **Status** gibt es **Start**, **Stop** und **Restart**.
 - Schalte in **Settings** die Option **Start when this device turns on** ein. Andernfalls öffnest du rex nach einem Neustart und drückst auf **Start**.
-- Manche Handys beenden Hintergrund-Apps trotzdem. [Don't kill my app](https://dontkillmyapp.com/) erklärt, was deine App dafür braucht.
+- Manche Handys beenden Hintergrund-Apps trotzdem. [Don't kill my app](https://dontkillmyapp.com/) erklärt, was dein Handy dafür braucht.
 - Um den Server umzubenennen, öffne in einer Plex-App **Settings**, **General** und ändere **Friendly name**.
 
 ## Limits
@@ -154,8 +154,8 @@ Wenn du Familie und Freunde mit ihren eigenen Plex-Konten schauen lassen willst,
 | **Use a number from 1024 to 65535** | Der Port muss eine Zahl in diesem Bereich sein |
 | Der Server ist nicht in der Plex-App | Melde die Plex-App mit demselben Konto an, das du in Schritt 3 benutzt hast, und lass beide Geräte im selben Heimnetzwerk |
 | Die Bibliothek ist leer | Die erste Synchronisierung läuft noch: Warte, bis **Status** eine Anzahl an Titeln zeigt |
-| **Sign in needed** under an addon | Drück auf den Button **Sign in** des Addons und gib den Code ein |
-| **Needs an update** under an addon | Diese Version der App kann diese Kopie des Addons nicht mehr ausführen. Aktualisiere dessen Repository und drück auf **Update**. Die Titel bleiben in der Zwischenzeit erhalten |
+| **Sign in needed** unter einem Addon | Drück auf den Button **Sign in** des Addons und gib den Code ein |
+| **Needs an update** unter einem Addon | Diese Version der App kann diese Kopie des Addons nicht mehr ausführen. Aktualisiere dessen Repository und drück auf **Update**. Die Titel bleiben in der Zwischenzeit erhalten |
 | **That isn't a repository link. Try github.com/user/repo.** | Gib den Link des Repositorys ein, zum Beispiel `github.com/user/repo` |
 | **no public git repository there (it asks for a login)** | Der Link ist falsch oder das Repository ist privat. Prüf ihn im Browser |
 | rex stoppt, wenn der Bildschirm aus ist | Stell die Hintergrund-Einstellung aus Schritt 2 noch einmal ein und schau dir [Don't kill my app](https://dontkillmyapp.com/) an |

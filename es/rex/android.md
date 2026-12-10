@@ -87,7 +87,7 @@ Para actualizar, instala el archivo nuevo encima del viejo. rex se vuelve a inic
 
 ## Paso 3. Inicia sesión en Plex {#step-3-sign-in-to-plex}
 
-Pulsa **Sign in to Plex**. rex muestra un código: **On any phone or computer, go to plex.tv/link and enter** it.
+Pulsa **Sign in to Plex**. rex muestra un código: **On any phone or computer, go to plex.tv/link and enter** el código.
 
 - **En un teléfono o tableta** tu navegador también abre una página de Plex que dice **rex for Android would like to sign in to your Plex account**. Inicia sesión ahí.
 - **En una TV** ve a [plex.tv/link](https://plex.tv/link) desde tu teléfono o computadora, inicia sesión e introduce el código.
@@ -162,6 +162,6 @@ Si quieres que tu familia vea contenido con sus propias cuentas de Plex, consult
 
 **Logs** muestra lo que rex y los addons dijeron recientemente, con las claves y contraseñas ocultas. Si el soporte te pide los logs, pulsa **Send logs to support**: verás todo antes de que se envíe nada, luego pulsa **Send** y publica el código que recibas.
 
-Lo que envía la app y dónde se guarda está en su [política de privacidad](android-privacy.md).
+Lo que envía la app y a dónde lo envía está en su [política de privacidad](android-privacy.md).
 
 ¿Te quedaste atascado? Pregunta en el foro **rex-support** de [Discord](https://discord.com/invite/7u4YjMThXP).

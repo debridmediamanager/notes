@@ -1,15 +1,17 @@
 # zurg
 
-zurg 把你的 debrid 账号和 Usenet 库合并到一个虚拟文件夹里。它本身不存储任何本地视频。在播放器请求之前，不会下载任何内容。一个 60 GB 的 remux 并不会占用 60 GB 的本地磁盘。
+zurg 把你的 debrid 账户和 Usenet 资料库合并到同一个虚拟文件夹里。它不在本地存储任何视频。只有播放器真正请求时才会去获取内容。一个 60 GB 的 remux 并不会占用 60 GB 的本地磁盘空间。
 
-同一个库提供四种访问方式：
+同一个资料库的四种访问方式：
 
 | 端点 | 用途 |
 |---|---|
 | `/dav/` | WebDAV，rclone 挂载的就是它 |
 | `/http/` | HTML 目录浏览器 |
-| `/infuse/` | 针对 Infuse 特性做了兼容的 WebDAV 变体 |
-| `/strm/` | `.strm` 文件中的签名 URL，适用于需要 URL 而不是挂载的播放器 |
+| `/infuse/` | 针对 Infuse 的特殊情况做了适配的 WebDAV 变体 |
+| `/strm/` | `.strm` 文件中的签名 URL，适用于只需要 URL 而不需要挂载的播放器 |
+
+关于修复、Usenet 读取性能以及提供商支持，请参阅 [zurg 与 Decypharr、NzbDav、AltMount 和 Warpbox 的对比](compare.md)。
 
 ## 设置 {#setup}
 

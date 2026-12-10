@@ -2,9 +2,9 @@
 
 rex は、Plex アプリ向けのメディアサーバーです。ファイルは一切持ちません。rex for Android を使えば、スマートフォン、タブレット、Android TV、Google TV、Fire TV などで、パソコンなしで動かせます。お使いの機器の Plex アプリは、rex を他の Plex サーバーと同じように見つけて、そこから再生します。
 
-再生する内容は **addons** から来ます。最初から入っているのは Internet Archive のパブリックドメイン映画です。Stremio のアドオンや YouTube、Spotify などのアドオンは、リポジトリを追加すれば、アプリ内からインストールできます。
+再生する内容は **アドオン** から来ます。最初から入っているのは Internet Archive のパブリックドメイン映画です。Stremio のアドオンや YouTube、Spotify などのアドオンは、リポジトリを追加すれば、アプリ内からインストールできます。
 
-rex for Android は無料です。debrid アカウントや Usenet も使いたいですか？ それなら zurg+rex がおすすめです。zurg を内蔵した Plex サーバーをスマートフォンで動かせて、スポンサー特典が付いています: [zurg+rex for Android](../zurg/guides/android.md)
+rex for Android は無料です。debrid アカウントや Usenet も使いたいですか？ それなら zurg+rex がおすすめです。zurg を内蔵した Plex サーバーをスマートフォンで動かせて、スポンサーになると利用できます: [zurg+rex for Android](../zurg/guides/android.md)
 
 ## 始める前に {#before-you-start}
 
@@ -24,7 +24,7 @@ rex for Android は無料です。debrid アカウントや Usenet も使いた�
 | [Amazon Appstore](https://www.amazon.com/dp/B0HRQM5GGW) | Fire TV と Fire タブレット |
 | [Obtainium](#with-obtainium) | スマホとタブレット。アップデートが出ると知らせてくれます |
 | [Downloader](#with-downloader-on-fire-tv) | Fire TV とテレビボックス |
-| [GitHub のファイルを使う](#the-file-from-github) | どの端末でも。更新は自分でインストールします |
+| [GitHub のファイル](#the-file-from-github) | どの端末でも。更新は自分でインストールします |
 
 **方法は混ぜられません。** Google Play、Amazon Appstore、GitHub のファイル（Obtainium や Downloader でインストールするものも含む）は署名の仕方が違うため、ある方法でインストールした rex を別の方法で更新することはできません。方法を切り替えるには、rex をアンインストールして、手順 2 と 3 をやり直し、アドオンもインストールし直してください。
 
@@ -87,10 +87,10 @@ rex for Android は無料です。debrid アカウントや Usenet も使いた�
 
 ## ステップ 3. Plex にサインインする {#step-3-sign-in-to-plex}
 
-**Sign in to Plex** を押します。rex にコードが表示されます。**On any phone or computer, go to plex.tv/link and enter** it.
+**Sign in to Plex** を押します。rex にコードが表示されます。**On any phone or computer, go to plex.tv/link and enter** と表示されます。
 
-- **On a phone or tablet** ブラウザーでも Plex のページが開きます。そこには **rex for Android would like to sign in to your Plex account** と表示されるので、そこでサインインしてください。
-- **On a TV** スマートフォンかパソコンで [plex.tv/link](https://plex.tv/link) を開き、サインインしてコードを入力してください。
+- **スマートフォンやタブレットでは**、ブラウザーでも Plex のページが開きます。そこには **rex for Android would like to sign in to your Plex account** と表示されるので、そこでサインインしてください。
+- **テレビでは**、スマートフォンかパソコンで [plex.tv/link](https://plex.tv/link) を開き、サインインしてコードを入力してください。
 
 Plex アプリにサインインしているのと同じアカウントを使ってください。**Skip for now** を押せば、あとで **Status** からサインインすることもできます。
 
@@ -130,13 +130,13 @@ Internet Archiveの最初の同期には時間がかかります。テスト用�
 
 Plex に同じアカウントでサインインしているアプリはすべて、ホームネットワーク上で rex を名前で見つけられます。テレビ、別のスマートフォン、パソコンの Plex Web などです。**Status** には、ホームでの rex のアドレスが `http://192.168.1.20:32400` のように表示されます。
 
-ご家族が自分の Plex アカウントで一緒に見られるようにしたい場合は、[家族や友達と rex を共有する](sharing.md) をご覧ください。
+ご家族が自分の Plex アカウントで一緒に見られるようにしたい場合は、[rex を家族や友人と共有する](sharing.md) をご覧ください。
 
 ## 実行し続ける {#keep-it-running}
 
 - rex は端末の電源が入っている間ずっと動きます。通知の **Stop** で停止できます。**Status** には **Start**、**Stop**、**Restart** があります。
 - **Settings** で **Start when this device turns on** をオンにしてください。オンにしていない場合は、再起動後に rex を開いて **Start** を押す必要があります。
-- 端末によっては、バックグラウンドのアプリを止めてしまうことがあります。必要な設定は [Don't kill my app](https://dontkillmyapp.com/) で確認できます。
+- それでも端末によっては、バックグラウンドのアプリを止めてしまうことがあります。必要な設定は [Don't kill my app](https://dontkillmyapp.com/) で確認できます。
 - サーバーの名前を変えたいときは、Plex アプリで **Settings**、**General** を開き、**Friendly name** を変更してください。
 
 ## 制限 {#limits}

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850208716348">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850220121103">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850208716348" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850220121103" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850208716348" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850220121103" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850208716348" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850208716348" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850220121103" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850220121103" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -427,7 +427,7 @@
 <li><strong>Seu app decide o que cada arquivo é.</strong> Ele diz se um arquivo é um filme ou um episódio, a qual título ele pertence (pelo id do IMDb e do TMDB) e, no caso de um episódio, a temporada e o número. O rex nunca adivinha pelo nome do arquivo.</li>
 <li><strong>O Plex descreve o conteúdo.</strong> Quando o rex está em uma conta Plex, ele mostra cada título com o nome, o pôster, a sinopse e os nomes dos episódios que os metadados próprios do Plex têm para esses ids. Para coisas que nenhum agente do Plex conhece, seu app dá o nome por conta própria: veja <a href="../addons/">Criando addons para o rex</a>.</li>
 </ul>
-<p>O rex é gratuito para uso pessoal (PolyForm Noncommercial): não há plano de patrocinador e você não precisa de conta para baixá-lo. Veja <a href="https://rex.debridmediamanager.com/pt/">rex.debridmediamanager.com</a>. Só tem celular ou TV box? <a href="../android/">rex para Android</a> roda o rex e os addons nele. Para patrocinadores, o <a href="../../zurg/guides/android/">zurg+rex</a>, um servidor Plex no seu celular, também conecta sua biblioteca debrid e Usenet ao rex.</p>
+<p>O rex é gratuito para uso pessoal (PolyForm Noncommercial): você não precisa de plano de patrocinador nem de conta para baixá-lo. Veja <a href="https://rex.debridmediamanager.com/pt/">rex.debridmediamanager.com</a>. Só tem celular ou TV box? <a href="../android/">rex para Android</a> roda o rex e os addons nele. Para patrocinadores, o <a href="../../zurg/guides/android/">zurg+rex</a>, um servidor Plex no seu celular, também conecta sua biblioteca debrid e Usenet ao rex.</p>
 <h2 id="before-you-start">Antes de começar</h2>
 <retype-table copy-text="| Você precisa | Por quê |
 |---|---|
@@ -492,7 +492,7 @@
 | Registrar no rex | `PUT /rex/sources/&lt;name&gt;` (letras, dígitos, `-` e `_`) com `{&quot;url&quot;: ...}` e, se tiver login, `&quot;user&quot;` e `&quot;password&quot;` ou `&quot;bearer&quot;`, nunca dentro da url. De novo sempre que iniciar | O rex não tem de onde ler |
 | Enviar todos os arquivos que tiver | `POST /rex/feed/&lt;name&gt;/items`, algumas centenas de arquivos por requisição | O rex fica vazio |
 | Enviar a saída do ffprobe de cada arquivo | O JSON do `-show_format -show_streams` do ffprobe, completo, como `media_info` | O arquivo fica **retido**: armazenado mas não mostrado, porque os apps do Plex se recusam a tocar um arquivo sem ele |
-| Dizer o que cada arquivo é | `kind` (`movie`, `episode` ou `extra`) e `ids`: o `imdb` ou `tmdb` do filme ou da **série** (qualquer um basta), nunca o do episódio. Para um episódio, `season` e `episode` no próprio item (ao lado de `kind`, não dentro de `ids`), na numeração do TMDB; `episode_end` para um arquivo que tenha vários episódios | O arquivo fica sem correspondência: um filme com o título do arquivo, um episódio numa série com o nome do lançamento, numerado na ordem do arquivo |
+| Dizer o que cada arquivo é | `kind` (`movie`, `episode` ou `extra`) e `ids`: o `imdb` ou `tmdb` do filme ou da **série** (qualquer um basta), nunca o do episódio. Para um episódio, `season` e `episode` no próprio item (ao lado de `kind`, não dentro de `ids`), na numeração do TMDB; `episode_end` para um arquivo que tenha vários episódios | O arquivo fica sem correspondência: um filme com o título do arquivo, um episódio numa série com o nome do lançamento, numerado na ordem dos arquivos |
 | Manter o mesmo `id` para um arquivo para sempre | Mesmo quando ele for renomeado | Um arquivo renomeado vira um novo título e perde o histórico de exibição |
 | Enviar as mudanças conforme acontecem | O mesmo `POST` para arquivos novos ou alterados, `DELETE /rex/feed/&lt;name&gt;/items` para os removidos | A biblioteca fica desatualizada |
 | Enviar a biblioteca inteira de vez em quando | `PUT /rex/feed/&lt;name&gt;/snapshot`. O rex remove tudo o que o snapshot não citar | Arquivos que seu app perdeu de vista continuam no rex |
@@ -530,7 +530,7 @@
 <tr>
 <td>Dizer o que cada arquivo é</td>
 <td><code translate="no" v-pre>kind</code> (<code translate="no" v-pre>movie</code>, <code translate="no" v-pre>episode</code> ou <code translate="no" v-pre>extra</code>) e <code translate="no" v-pre>ids</code>: o <code translate="no" v-pre>imdb</code> ou <code translate="no" v-pre>tmdb</code> do filme ou da <strong>série</strong> (qualquer um basta), nunca o do episódio. Para um episódio, <code translate="no" v-pre>season</code> e <code translate="no" v-pre>episode</code> no próprio item (ao lado de <code translate="no" v-pre>kind</code>, não dentro de <code translate="no" v-pre>ids</code>), na numeração do TMDB; <code translate="no" v-pre>episode_end</code> para um arquivo que tenha vários episódios</td>
-<td>O arquivo fica sem correspondência: um filme com o título do arquivo, um episódio numa série com o nome do lançamento, numerado na ordem do arquivo</td>
+<td>O arquivo fica sem correspondência: um filme com o título do arquivo, um episódio numa série com o nome do lançamento, numerado na ordem dos arquivos</td>
 </tr>
 <tr>
 <td>Manter o mesmo <code translate="no" v-pre>id</code> para um arquivo para sempre</td>
@@ -755,12 +755,12 @@ Stop-Process -InputObject $server</code></pre>
 <p><strong>Se não der certo.</strong></p>
 <ul>
 <li><code translate="no" v-pre>&quot;held&quot;:1</code>: o <code translate="no" v-pre>media_info</code> está faltando ou não tem streams. Confira se o <code translate="no" v-pre>ffprobe</code> imprimiu JSON para o arquivo.</li>
-<li>Uma resposta com <code translate="no" v-pre>rejected</code>: o arquivo não é um vídeo pela extensão, é uma amostra, não tem <code translate="no" v-pre>id</code> ou <code translate="no" v-pre>path</code>, tem um caminho malformado, ou outro <code translate="no" v-pre>id</code> já usa o seu path. A resposta e o log do rex mostram cada motivo.</li>
+<li>Uma resposta com <code translate="no" v-pre>rejected</code>: o arquivo não é um vídeo pela extensão, é uma amostra, não tem <code translate="no" v-pre>id</code> ou <code translate="no" v-pre>path</code>, tem um caminho malformado, ou outro <code translate="no" v-pre>id</code> já usa o seu caminho. A resposta e o log do rex mostram cada motivo.</li>
 <li><code translate="no" v-pre>404 no such source</code>: o <code translate="no" v-pre>PUT /rex/sources/test</code> não aconteceu antes.</li>
 </ul>
 <h2 id="step-3-add-it-to-a-plex-account">Passo 3. Adicione a uma conta Plex</h2>
 <p><strong>O que faz.</strong> Registra o rex em uma conta do Plex, como você faria com um Plex Media Server de verdade, e compartilha com a sua própria conta.</p>
-<p><strong>Por que importa.</strong> O rex pega o nome, o pôster, a sinopse e os nomes dos episódios de cada título a partir dos próprios metadados do Plex, e só consegue consultar o Plex depois que ele está em uma conta. Tudo o que o seu app envia antes da reivindicação recebe nome assim que chega, e o Fix Match não tem nada para oferecer até lá. Essa etapa também remove o aviso &quot;unclaimed&quot; e é necessária antes de <doc-anchor-trigger to="#use-it-outside-your-home-optional">usar o rex fora da sua casa</doc-anchor-trigger>.</p>
+<p><strong>Por que importa.</strong> O rex pega o nome, o pôster, a sinopse e os nomes dos episódios de cada título a partir dos próprios metadados do Plex, e só consegue consultar o Plex depois que ele está em uma conta. Tudo o que o seu app envia antes da reivindicação recebe nome assim que a reivindicação é concluída, e o Fix Match não tem nada para oferecer até lá. Essa etapa também remove o aviso &quot;unclaimed&quot; e é necessária antes de <doc-anchor-trigger to="#use-it-outside-your-home-optional">usar o rex fora da sua casa</doc-anchor-trigger>.</p>
 <p><strong>Use uma conta nova do Plex para isso, não a sua.</strong> O rex não é feito pelo Plex, e o Plex pode tomar medidas contra uma conta que registre o rex. Mantenha a sua conta principal, com o histórico de exibição, os amigos e qualquer Plex Pass, fora do alcance: crie uma conta gratuita nova em <a href="https://www.plex.tv">plex.tv</a> com um endereço de e-mail que você não use em outro lugar, registre o rex nessa conta e compartilhe o rex com a sua própria conta. Assim você assiste logado como você mesmo, do mesmo jeito que assistiria ao servidor de um amigo. O rex não reproduz nada enquanto essa etapa não estiver concluída.</p>
 <h3 id="register-rex-on-the-fresh-account">Registre o rex na conta nova</h3>
 <ol>
@@ -919,7 +919,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 </retype-table>
 <p>Não recomendado:</p>
 <ul>
-<li><strong>Cloudflare tunnel.</strong> Cada byte passa pela Cloudflare, que também descarta o <code translate="no" v-pre>Range</code> da primeira leitura de um arquivo, então cada início de reprodução baixa o arquivo inteiro para o seu app.</li>
+<li><strong>Cloudflare tunnel.</strong> Cada byte passa pela Cloudflare, que também descarta o <code translate="no" v-pre>Range</code> da primeira leitura de um arquivo, então cada início de reprodução puxa o arquivo inteiro do seu app.</li>
 <li><strong>Tailscale Funnel, ngrok e outros túneis hospedados.</strong> Eles limitam a largura de banda ou o volume mensal de dados, que um filme consome rapidamente. O Tailscale Funnel também publica todo o rex, incluindo a API de feed: qualquer pessoa na internet poderia adicionar ou apagar itens da sua biblioteca.</li>
 <li><strong>Fazer port forward da porta 32400 sem rex-direct ou um certificado próprio.</strong> Os apps do Plex receberiam um endereço HTTP simples, que o app.plex.tv recusa.</li>
 </ul>
@@ -955,7 +955,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 	reverse_proxy 192.168.1.20:32400
 }</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>respond /rex/* 403</code> impede que a API de feed fique exposta na internet; seu app continua acessando o rex diretamente. Depois, recarregue o Caddy (<code translate="no" v-pre>sudo systemctl reload caddy</code> com o pacote do Linux). No macOS e no Windows, inicie o <code translate="no" v-pre>caddy run</code> na pasta dele e mantenha-o rodando do mesmo jeito que o <doc-anchor-trigger to="#step-1-install-rex">passo 1</doc-anchor-trigger> mantém o rex rodando; no Windows, libere também a porta TCP 443 no firewall, como o passo 1 faz com a 32400. Em seguida, termine o comando de inicialização do rex com <code translate="no" v-pre>--announce-url https://rex.example.com:443</code> e reinicie o rex.</p>
+<p><code translate="no" v-pre>respond /rex/* 403</code> impede que a API de feed fique exposta na internet; seu app continua acessando o rex diretamente. Depois, recarregue o Caddy (<code translate="no" v-pre>sudo systemctl reload caddy</code> com o pacote do Linux). No macOS e no Windows, em vez disso, inicie o <code translate="no" v-pre>caddy run</code> na pasta dele e mantenha-o rodando do mesmo jeito que o <doc-anchor-trigger to="#step-1-install-rex">passo 1</doc-anchor-trigger> mantém o rex rodando; no Windows, libere também a porta TCP 443 no firewall, como o passo 1 faz com a 32400. Em seguida, termine o comando de inicialização do rex com <code translate="no" v-pre>--announce-url https://rex.example.com:443</code> e reinicie o rex.</p>
 <h3 id="a-small-vps">Um VPS pequeno</h3>
 <p>Para uma conexão sem nenhum IP público, ou quando você assiste em redes sem IPv6: nesse caso, a VPS carrega todo o streaming, no lugar do <doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct sobre IPv6</doc-anchor-trigger>. O rex não tem relay e não vai ter um, então um servidor que você aluga faz o papel do seu roteador: ele tem o IP público, e um túnel a partir da máquina do rex leva tudo até o rex. Qualquer VPS com IPv4 público serve, uns poucos euros por mês. <strong>Escolha uma cujo tráfego mensal cubra o que você assiste fora de casa:</strong> cada byte passa por ela, e um plano com limite de dados pequeno vai acabar.</p>
 <p>Você precisa do IP da VPS (<code translate="no" v-pre>1.2.3.4</code> abaixo), das portas 443, 80 e 7000 abertas nela, e de uma string aleatória longa para o túnel (<code translate="no" v-pre>openssl rand -hex 32</code>).</p>
@@ -999,7 +999,7 @@ remotePort = 32400</code></pre>
 </doc-codeblock></div>
 <p>O rex imprime isso a cada inicialização. Problemas aparecem depois como <code translate="no" v-pre>heartbeat failed</code> ou <code translate="no" v-pre>announced but NOT visible</code>. Caso contrário, o servidor lista esses endereços no plex.tv, e o app do Plex fora de casa escolhe o que conseguir alcançar. Se o rex registrar <code translate="no" v-pre>waiting for a claim</code>, faça antes o <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">passo 3</doc-anchor-trigger>.</p>
 <h2 id="your-watch-history-from-another-plex-server-optional">Seu histórico de exibição de outro servidor Plex (opcional)</h2>
-<p>Já assistiu no outro servidor Plex antes? Depois que sua biblioteca estiver no rex, <a href="../import-watched/">Traga seu histórico de exibição</a> copia o que você assistiu, onde parou e suas avaliações com estrelas de lá, para cada pessoa separadamente.</p>
+<p>Já assistiu em outro servidor Plex antes? Depois que sua biblioteca estiver no rex, <a href="../import-watched/">Traga seu histórico de exibição</a> copia o que você assistiu, onde parou e suas avaliações com estrelas de lá, para cada pessoa separadamente.</p>
 <h2 id="converting-video-optional">Convertendo vídeo (opcional)</h2>
 <p><strong>O que faz.</strong> Permite que o rex converta o que um dispositivo não consegue reproduzir, do mesmo jeito que o Plex faz.</p>
 <p><strong>Por que importa.</strong> Sem isso, um dispositivo que não consegue reproduzir um arquivo do jeito que ele está recebe &quot;This server is not powerful enough to convert video&quot;. Navegadores web são os que mais sofrem com isso, por exemplo com som AC3 ou DTS. Quando todos os títulos falham em todos os dispositivos, a causa é outra: veja o <doc-anchor-trigger to="#step-5-watch-something">passo 5</doc-anchor-trigger>.</p>
@@ -1084,7 +1084,7 @@ docker compose logs -f rex</code></pre>
 <p>Você deve ver as mesmas linhas do <doc-anchor-trigger to="#step-1-install-rex">passo 1</doc-anchor-trigger>. Depois, faça os passos 2 a 5 como acima. Se o seu app também roda em um container, ele precisa registrar um endereço que o rex consiga alcançar a partir da máquina, e não um que só outros containers enxergam.</p>
 <p>Para atualizar, use <code translate="no" v-pre>docker compose pull &amp;&amp; docker compose up -d</code>. A imagem já traz o jellyfin-ffmpeg, então para <doc-anchor-trigger to="#converting-video-optional">converter vídeo</doc-anchor-trigger> basta passar o chip gráfico. HTTPS funciona como acima: Tailscale, Caddy e frp rodam na própria máquina, e o <code translate="no" v-pre>--announce-url ...</code> vai no <code translate="no" v-pre>command:</code> do arquivo compose.</p>
 <h2 id="keep-the-port-private">Mantenha a porta privada</h2>
-<p>A API de feed do rex não pede senha. Ela só responde a essa API a partir desta máquina, da sua rede doméstica (10.x, 172.16-31.x, 192.168.x, 169.254.x e endereços IPv6 privados) e do Tailscale (100.64-127.x). Para todo mundo else, ela age como se a API nem existisse. Por isso, encaminhar a porta do rex para o <doc-anchor-trigger to="#rex-direct">rex-direct</doc-anchor-trigger>, ou deixar entrar por IPv6, não a abre. Um roteador que dá aos visitantes de fora o próprio endereço faz com que eles pareçam locais, e isso abre o feed para a internet. Por isso, seu app precisa enviar os dados a partir de uma dessas redes. Atrás de um roteador doméstico, um dispositivo com endereço IPv6 dentro da faixa da sua rede doméstica também conta, então um nome de host que resolve para o IPv6 do rex funciona em casa. Em um VPS, use um endereço de rede privada para se referir ao rex. Um proxy na máquina do rex parece local para o rex, então mantenha <code translate="no" v-pre>/rex/*</code> bloqueado em qualquer proxy voltado para a internet, como faz o exemplo do <doc-anchor-trigger to="#caddy">Caddy</doc-anchor-trigger>.</p>
+<p>A API de feed do rex não pede senha. Ela só responde a essa API a partir desta máquina, da sua rede doméstica (10.x, 172.16-31.x, 192.168.x, 169.254.x e endereços IPv6 privados) e do Tailscale (100.64-127.x). Para todos os outros, ela age como se a API nem existisse. Por isso, encaminhar a porta do rex para o <doc-anchor-trigger to="#rex-direct">rex-direct</doc-anchor-trigger>, ou deixar entrar por IPv6, não a abre. Um roteador que dá aos visitantes de fora o próprio endereço faz com que eles pareçam locais, e isso abre o feed para a internet. Por isso, seu app precisa enviar os dados a partir de uma dessas redes. Atrás de um roteador doméstico, um dispositivo com endereço IPv6 dentro da faixa da sua rede doméstica também conta, então um nome de host que resolve para o IPv6 do rex funciona em casa. Em um VPS, use um endereço de rede privada para se referir ao rex. Um proxy na máquina do rex parece local para o rex, então mantenha <code translate="no" v-pre>/rex/*</code> bloqueado em qualquer proxy voltado para a internet, como faz o exemplo do <doc-anchor-trigger to="#caddy">Caddy</doc-anchor-trigger>.</p>
 <h2 id="updating">Atualizando</h2>
 <p>rex nunca se atualiza sozinho. Execute o bloco de download do <doc-anchor-trigger to="#step-1-install-rex">passo 1</doc-anchor-trigger> novamente (ele substitui o programa e a pasta <code translate="no" v-pre>data/</code>, e mantém <code translate="no" v-pre>rex.db</code>, suas chaves, <code translate="no" v-pre>claim_state.json</code> e <code translate="no" v-pre>rex-direct.json</code> intactos), depois reinicie o rex como o passo 1 mostra. No Windows, no PowerShell como administrador, execute <code translate="no" v-pre>Disable-ScheduledTask rex; Stop-Process -Name rex</code> antes do bloco de download, pois o Windows não permite substituir um <code translate="no" v-pre>rex.exe</code> em execução e a tarefa iniciaria o rex de novo. Depois do download, execute <code translate="no" v-pre>Enable-ScheduledTask rex; Start-ScheduledTask rex</code>. Se o rex então sair com <code translate="no" v-pre>unrecognized arguments</code>, apague dos comandos de inicialização do rex as flags que ele indicar: o rex não usa mais essas flags.</p>
 <h2 id="later-restore-move-remove">Depois: restaurar, mover, remover</h2>

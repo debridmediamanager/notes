@@ -525,7 +525,7 @@ O rex imprime isso a cada inicialização. Problemas aparecem depois como `heart
 
 ## Seu histórico de exibição de outro servidor Plex (opcional) {#your-watch-history-from-another-plex-server-optional}
 
-Já assistiu no outro servidor Plex antes? Depois que sua biblioteca estiver no rex, [Traga seu histórico de exibição](import-watched.md) copia o que você assistiu, onde parou e suas avaliações com estrelas de lá, para cada pessoa separadamente.
+Já assistiu em outro servidor Plex antes? Depois que sua biblioteca estiver no rex, [Traga seu histórico de exibição](import-watched.md) copia o que você assistiu, onde parou e suas avaliações com estrelas de lá, para cada pessoa separadamente.
 
 ## Sonarr, Radarr e Bazarr (opcional) {#sonarr-radarr-and-bazarr-optional}
 

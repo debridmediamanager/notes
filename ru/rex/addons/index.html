@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850208727225">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850220130876">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850208727225" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850220130876" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850208727225" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850220130876" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850208727225" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850208727225" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850220130876" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850220130876" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -613,7 +613,7 @@
 |---|---|---|
 | `id` | да | Ваш ключ для этого видео, **навсегда**. rex хранит на него историю просмотра |
 | `path` | да | Где лежат его данные под вашим `url`. Первый сегмент выбирает библиотеку |
-| `media_info` | да, на практике | JSON от ffprobe `-show_format -show_streams` для видео (для стрима пробуйте его URL). Без него файл **задерживается**: он сохраняется, но не показывается, потому что приложения Plex не воспроизводят видео, о которых ничего не знают. Стрим (`.m3u8`) без него отклоняется с ошибкой `not a video file`, поэтому отправляйте стрим, только когда уже проверили его probe'ом |
+| `media_info` | да, на практике | JSON от ffprobe `-show_format -show_streams` для видео (для стрима прогоните через ffprobe его URL). Без него файл **задерживается**: он сохраняется, но не показывается, потому что приложения Plex не воспроизводят видео, о которых ничего не знают. Стрим (`.m3u8`) без него отклоняется с ошибкой `not a video file`, поэтому отправляйте стрим, только когда уже проверили его probe'ом |
 | `kind` | для сериала | `episode` или `movie`. Без него ничто не раскладывает видео: в библиотеке сериалов это эпизод сериала с именем из `name`, пронумерованный по порядку файлов; в библиотеке фильмов это фильм с названием как у файла |
 | `season`, `episode` | для эпизода | Куда его положить. Нумеруйте эпизоды так, чтобы новый никогда не сдвигал остальные |
 | `name` | нет | Название сериала и то, по чему группируются его эпизоды. По умолчанию это имя папки (имя файла для пути без папки) |
@@ -642,7 +642,7 @@
 <tr>
 <td><code translate="no" v-pre>media_info</code></td>
 <td>да, на практике</td>
-<td>JSON от ffprobe <code translate="no" v-pre>-show_format -show_streams</code> для видео (для стрима пробуйте его URL). Без него файл <strong>задерживается</strong>: он сохраняется, но не показывается, потому что приложения Plex не воспроизводят видео, о которых ничего не знают. Стрим (<code translate="no" v-pre>.m3u8</code>) без него отклоняется с ошибкой <code translate="no" v-pre>not a video file</code>, поэтому отправляйте стрим, только когда уже проверили его probe&#x27;ом</td>
+<td>JSON от ffprobe <code translate="no" v-pre>-show_format -show_streams</code> для видео (для стрима прогоните через ffprobe его URL). Без него файл <strong>задерживается</strong>: он сохраняется, но не показывается, потому что приложения Plex не воспроизводят видео, о которых ничего не знают. Стрим (<code translate="no" v-pre>.m3u8</code>) без него отклоняется с ошибкой <code translate="no" v-pre>not a video file</code>, поэтому отправляйте стрим, только когда уже проверили его probe&#x27;ом</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>kind</code></td>
@@ -972,17 +972,17 @@ curl.exe -s http://192.168.1.20:32400/rex/feed/myaddon/held    # what waits for 
 </retype-table>
 <p>Чтобы <strong>заменить</strong> аддон (или скрипт), который уже заполнил библиотеку, сохраните его имя источника, id и первый сегмент пути. Ваша первая отправка обновит его строки на месте, включая историю просмотров, вместо того чтобы создать новые.</p>
 <h2 id="example-rex-stremio">Пример: rex-stremio</h2>
-<p><a href="https://github.com/debridmediamanager/rex-stremio">rex-stremio</a> превращает каталоги ваших аддонов Stremio в библиотеки rex: фильмы в библиотеку фильмов, сериалы в библиотеку сериалов, live-каналы в библиотеку Live TV (а не в гид Live TV). Он делает Шаги с 1 по 5 и представляет собой один файл на Python, только стандартная библиотека. Он не удаляет ничего: титулы каталога не его, чтобы их удалять.</p>
-<p><strong>Регистрация.</strong> Каждый отмеченный каталог называет библиотеку: Stremio Films, Stremio Shows или Live TV, если вы её не переименовали. rex-stremio регистрируется как <code translate="no" v-pre>stremio</code> с одним каталогом на библиотеку, названным по ней (<code translate="no" v-pre>stremio-films</code>), и объявляет эту библиотеку как титул <code translate="no" v-pre>shows</code> для сериальных каталогов или как <code translate="no" v-pre>movies</code> для каталогов фильмов и live TV.</p>
+<p><a href="https://github.com/debridmediamanager/rex-stremio">rex-stremio</a> превращает каталоги ваших аддонов Stremio в библиотеки rex: фильмы в библиотеку фильмов, сериалы в библиотеку сериалов, live-каналы в библиотеку Live TV (а не в гид Live TV). Он делает Шаги с 1 по 5 и представляет собой один файл на Python, только стандартная библиотека. Он не принимает удаления: титулы каталога не его, чтобы их удалять.</p>
+<p><strong>Регистрация.</strong> Каждый отмеченный каталог называет библиотеку: Stremio Films, Stremio Shows или Live TV, если вы её не переименовали. rex-stremio регистрируется как <code translate="no" v-pre>stremio</code> с одной директорией на библиотеку, названным по ней (<code translate="no" v-pre>stremio-films</code>), и объявляет эту библиотеку как титул <code translate="no" v-pre>shows</code> для сериальных каталогов или как <code translate="no" v-pre>movies</code> для каталогов фильмов и live TV.</p>
 <p><strong>Отдача.</strong> Ссылки аддонов-стримов истекают, поэтому rex-stremio не хранит ссылки. Он отдаёт URL на каждый титул, <code translate="no" v-pre>/&lt;directory&gt;/&lt;catalog&gt;/&lt;id&gt;.&lt;ext&gt;</code>, и отвечает редиректом на ссылку, которую запрашивает в этот момент:</p>
 <div id="example-rex-stremio-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-python"><code v-pre class="language-python">url = app.sync.resolve(vid)   # ask every stream addon, rank, take the first link that opens
 self.send_response(302)
 self.send_header(&quot;Location&quot;, url)</code></pre>
 </doc-codeblock></div>
-<p>Он спрашивает каждый аддон, который отдаёт титул (<code translate="no" v-pre>/stream/&lt;movie or series&gt;/&lt;id&gt;.json</code>), оставляет только обычные ссылки <code translate="no" v-pre>http(s)</code> (<code translate="no" v-pre>infoHash</code> торрента не файл, который rex может прочитать), отбрасывает всё, что выше ваших лимитов по разрешению или размеру, и пробует остальные, начиная с самого высокого разрешения. Открывающаяся ссылка кешируется до часа до истечения срока (или на час, если в ссылке его нет). rex следует за редиректом и читает файл, включая перемотку, прямо по ссылке. Ссылку, которой нужны свои заголовки, rex-stremio ретранслирует сам, а HLS master playlist отдаёт только с лучшим вариантом.</p>
+<p>Он спрашивает каждый аддон, который отдаёт титул (<code translate="no" v-pre>/stream/&lt;movie or series&gt;/&lt;id&gt;.json</code>), оставляет только обычные ссылки <code translate="no" v-pre>http(s)</code> (<code translate="no" v-pre>infoHash</code> торрента не файл, который rex может прочитать), отбрасывает всё, что выше ваших лимитов по разрешению или размеру, и пробует остальные, начиная с самого высокого разрешения. Открывающаяся ссылка кешируется до момента за час до истечения срока (или на час, если в ссылке его нет). rex следует за редиректом и читает файл, включая перемотку, прямо по ссылке. Ссылку, которой нужны свои заголовки, rex-stremio ретранслирует сам, а HLS master playlist отдаёт только с лучшим вариантом.</p>
 <p><strong>Пробинг.</strong> Один раз на титул rex-stremio запускает ffprobe на собственный URL, чтобы <code translate="no" v-pre>media_info</code> описывал именно то, что будет читать rex, и кеширует результат. Он проверяет одновременно до <code translate="no" v-pre>probe_workers</code> титулов (по умолчанию 4), но каждому хосту аддона обращается не чаще раза в <code translate="no" v-pre>stream_interval_seconds</code>. Поток, из которого взят пробинг, запоминается и пробуется первым при каждом воспроизведении, так что играет именно то, о чём rex был уведомлён. Контейнер пробинга определяет расширение пути: <code translate="no" v-pre>.mkv</code>, <code translate="no" v-pre>.mp4</code>, <code translate="no" v-pre>.ts</code>, <code translate="no" v-pre>.avi</code> или <code translate="no" v-pre>.m3u8</code> для HLS.</p>
-<p><strong>Сохранённые пробинги.</strong> С ключом API DMM (<code translate="no" v-pre>dmm_api_key</code> или <strong>DMM</strong> на странице настроек) торрент-поток пропускает ffprobe, если DMM уже хранит пробинг его файла. Хеш торрента берётся из <code translate="no" v-pre>infoHash</code> потока или из его ссылки (в ссылках дебрид-Torrentio хеш есть в пути). rex-stremio получает размер файла из ответа на ссылку на однобайтовый <code translate="no" v-pre>Range</code> и запрашивает у DMM <code translate="no" v-pre>POST /api/sponsor/mediainfo</code> до 100 хешей за раз. Он берёт пробинг DMM, только если ровно один файл этого релиза имеет такой размер, и это имя, когда поток называет свой файл. Во всех остальных случаях пробинг делается, как описано выше, и результат отправляется обратно в DMM (<code translate="no" v-pre>POST /api/sponsor/probes</code>: хеш торрента, размер файла, его имя, если поток его называет, и вывод ffprobe без адреса, который он читал), чтобы следующий спонсор, встретивший этот файл, пропустил пробинг. DMM хранит первый пробинг файла и сначала отдаёт снимки самого zurg. <code translate="no" v-pre>share_probes: false</code> оставляет их только у rex-stremio; пробинги DMM при этом всё равно используются. Пробинг плейлиста никогда не отправляется.</p>
+<p><strong>Сохранённые пробинги.</strong> С ключом API DMM (<code translate="no" v-pre>dmm_api_key</code> или <strong>DMM</strong> на странице настроек) торрент-поток пропускает ffprobe, если DMM уже хранит пробинг его файла. Хеш торрента берётся из <code translate="no" v-pre>infoHash</code> потока или из его ссылки (в debrid-ссылках Torrentio хеш есть в пути). rex-stremio получает размер файла из ответа на ссылку на однобайтовый <code translate="no" v-pre>Range</code> и запрашивает у DMM <code translate="no" v-pre>POST /api/sponsor/mediainfo</code> до 100 хешей за раз. Он берёт пробинг DMM, только если ровно один файл этого релиза имеет такой размер, и это имя, когда поток называет свой файл. Во всех остальных случаях пробинг делается, как описано выше, и результат отправляется обратно в DMM (<code translate="no" v-pre>POST /api/sponsor/probes</code>: хеш торрента, размер файла, его имя, если поток его называет, и вывод ffprobe без адреса, который он читал), чтобы следующий спонсор, встретивший этот файл, пропустил пробинг. DMM хранит первый пробинг файла и сначала отдаёт снимки самого zurg. <code translate="no" v-pre>share_probes: false</code> оставляет их только у rex-stremio; пробинги DMM при этом всё равно используются. Пробинг плейлиста никогда не отправляется.</p>
 <p><strong>Именование.</strong> Каждый фильм и эпизод передаётся в rex с <code translate="no" v-pre>kind</code> и своим IMDb id в <code translate="no" v-pre>ids</code>, поэтому Plex называет его так же, как в <a href="../any-source/">rex со своим приложением</a>. Название, описание, дата и постер каталога идут в <code translate="no" v-pre>display</code>, который показывается только до тех пор, пока Plex не назовёт титул. Live-канал или титул, известный только его аддону, не имеет IMDb id, поэтому называет его один <code translate="no" v-pre>display</code>.</p>
 <p><strong>Нумерация.</strong> Фильм это фильм. Сезоны и эпизоды сериала берутся из Cinemeta, чьи id совпадают с IMDb, и сохраняют свои номера, так что новый эпизод не сдвигает остальные. rex раскладывает их по номерам TMDB, поэтому там, где номера Cinemeta отличаются, эпизод попадает не на своё место.</p>
 <p><strong>Id.</strong> Id это каталог плюс IMDb id (и сезон с эпизодом), например <code translate="no" v-pre>st-&lt;catalog&gt;-tt0111161</code>. Он никогда не меняется, поэтому один фильм в двух каталогах это два элемента. Если включена настройка <strong>Catalogs as collections</strong>, фильм или сериал, который перечисляют несколько каталогов одной библиотеки, становится одним титулом там, в коллекции каждого каталога.</p>
@@ -992,7 +992,7 @@ self.send_header(&quot;Location&quot;, url)</code></pre>
 |---|---|---|
 | `rejected`: `not a video file` | В имени файла нет расширения видео, или это `.m3u8`, у которого probe не `hls` | Назовите потоки `.m3u8` и пришлите их probe. Песне нужен `&quot;kind&quot;: &quot;track&quot;` |
 | `rejected`: `no music library holds &lt;file&gt;` | Ни одна музыкальная библиотека не принимает трек | Объявите её через `music` на Шаге 2 |
-| Альбомы показывают ваши имена файлов под `[Unknown Artist]` | Нет `ids.mbid` или release id, который Plex не знает, и нет `display` | Пришлите MusicBrainz release id альбома или `display` |
+| Альбомы показывают ваши имена файлов под `[Unknown Artist]` | Нет `ids.mbid` или указан release id, который Plex не знает, и нет `display` | Пришлите MusicBrainz release id альбома или `display` |
 | В альбоме неправильные треки | `ids.mbid` указывает на другое издание, например deluxe, с большим числом треков | Выберите релиз с вашим количеством треков |
 | Канала нет в программе Live TV | Нет `channel`; он был отклонён, и лог rex говорит почему (`channel.guide[...]`); или другой канал уже занял этот номер, и это не записывается в лог | Исправьте поле, которое указано в логе, или выберите свободный номер |
 | Live TV не видно в приложениях Plex | Ещё не отправлен ни один элемент с `channel`, или приложение не тестировалось | Отправьте `channel` и используйте Plex Web или Plex for Android, это проверенные приложения |
@@ -1027,7 +1027,7 @@ self.send_header(&quot;Location&quot;, url)</code></pre>
 </tr>
 <tr>
 <td>Альбомы показывают ваши имена файлов под <code translate="no" v-pre>[Unknown Artist]</code></td>
-<td>Нет <code translate="no" v-pre>ids.mbid</code> или release id, который Plex не знает, и нет <code translate="no" v-pre>display</code></td>
+<td>Нет <code translate="no" v-pre>ids.mbid</code> или указан release id, который Plex не знает, и нет <code translate="no" v-pre>display</code></td>
 <td>Пришлите MusicBrainz release id альбома или <code translate="no" v-pre>display</code></td>
 </tr>
 <tr>

@@ -521,7 +521,7 @@ Log rex menyebutkan alamat yang diumumkannya:
 INFO    heartbeat every 600s for machine ... -> https://myhost.tailnet.ts.net:443,http://192.168.1.20:32400
 ```
 
-rex mencetak ini setiap kali mulai. Masalah akan terlihat nanti sebagai `heartbeat failed` atau `announced but NOT visible`. Selain itu, server mendaftarkan alamat-alamat tersebut di plex.tv, dan aplikasi Plex di luar rumah memilih alamat yang bisa dijangkaunya. Jika rex mencatat `waiting for a claim`, lakukan [langkah 3](#step-3-add-it-to-a-plex-account) dulu.
+rex mencetak ini setiap kali mulai. Masalah akan terlihat nanti sebagai `heartbeat failed` atau `announced but NOT visible`. Jika tidak ada masalah, server mendaftarkan alamat-alamat tersebut di plex.tv, dan aplikasi Plex di luar rumah memilih alamat yang bisa dijangkaunya. Jika rex mencatat `waiting for a claim`, lakukan [langkah 3](#step-3-add-it-to-a-plex-account) dulu.
 
 ## Riwayat tontonan Anda dari server Plex lain (opsional) {#your-watch-history-from-another-plex-server-optional}
 

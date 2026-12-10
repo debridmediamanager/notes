@@ -400,7 +400,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 | 你的路由器有公网 IP，并且可以做端口转发 | **[rex-direct](#rex-direct)**（最简单） | 默认开启：只需转发一个端口。DMM 会为 rex 分配一个域名和证书，并让该域名始终指向你家的 IP |
 | 你可以在要看片的设备上安装 Tailscale | **[Tailscale serve](#tailscale-serve)**（最佳） | 路由器上不需要开任何端口，在任何网络环境下都能用。证书会自动续期，tailnet 之外的人无法访问 rex |
 | 有些设备上没有 Tailscale（比如朋友家的电视、酒店），并且你的路由器有公网 IP | **[Caddy](#caddy)**，使用你自己的域名，或使用免费的 `sslip.io` 域名 | 直接连接，中间没有第三方，证书免费且会自动续期。需要转发 443 端口 |
-| 你的宽带没有公网 IPv4（CGNAT 或 DS-Lite，常见于有线宽带、移动网络和部分光纤运营商），但有 IPv6 | **[rex-direct over IPv6](#rex-direct-over-ipv6)** | 不需要端口转发，也不需要租用任何服务：只需允许 IPv6 访问 32400 端口。你要看片的设备也需要 IPv6，大多数移动网络都支持 |
+| 你的宽带没有公网 IPv4（CGNAT 或 DS-Lite，常见于有线宽带、移动网络和部分光纤运营商），但有 IPv6 | **[通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6)** | 不需要端口转发，也不需要租用任何服务：只需允许 IPv6 访问 32400 端口。你要看片的设备也需要 IPv6，大多数移动网络都支持 |
 | 你的宽带完全没有公网 IP，或者你要在不支持 IPv6 的网络上观看，并且有设备没有 Tailscale | **[小型 VPS](#a-small-vps)** | rex 没有中继，也不会提供中继。你租用的 VPS 有公网 IP，隧道会把所有流量转发到 rex，速度取决于 VPS 的全部带宽 |
 
 不推荐：
@@ -417,7 +417,7 @@ rex-direct 是 DMM 对 plex.direct 的回应，默认开启。在路由器上，
 
 如果你的路由器把不同的外部端口转发到 rex，请按照[第 2 步](#step-2-install-rex)中针对你系统的说明添加 `REX_DIRECT_PORT=<that port>` 这个键，然后重启 rex。端口转发不会开放 zurg 推送到的 API：见[保持端口私密](#keep-the-port-private)。
 
-### rex-direct over IPv6
+### 通过 IPv6 使用 rex-direct {#rex-direct-over-ipv6}
 
 对于没有公网 IPv4（CGNAT 或 DS-Lite），但有 IPv6 的网络连接。DMM 通过 IPv6 地址连上 rex 并确认是同一台服务器后，会把 rex 的 rex-direct 域名也指向这个地址。你需要 rex nightly 2026.11.08 或更新版本，并且在 Docker 中使用主机网络模式（host networking）。
 
@@ -465,7 +465,7 @@ Caddy 加载这个文件时会自动获取证书，并且会自己续期。把 r
 
 ### 小型 VPS {#a-small-vps}
 
-对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，就需要用 VPS 来承载所有流量，这样就不能用 [rex-direct over IPv6](#rex-direct-over-ipv6) 了。rex 没有中继功能，也不会加入这个功能。所以你可以租一台服务器代替你的路由器：它有公网 IP，再通过一条隧道把 rex 机器上的所有流量转发给 rex。任何带公网 IPv4 的 VPS 都可以用，每月几欧元就够。**选一个月流量足够你在外观看的套餐：** 所有数据都会经过它，流量上限太小的套餐很快就会用完。
+对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，就需要用 VPS 来承载所有流量，这样就不能用 [通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6) 了。rex 没有中继功能，也不会加入这个功能。所以你可以租一台服务器代替你的路由器：它有公网 IP，再通过一条隧道把 rex 机器上的所有流量转发给 rex。任何带公网 IPv4 的 VPS 都可以用，每月几欧元就够。**选一个月流量足够你在外观看的套餐：** 所有数据都会经过它，流量上限太小的套餐很快就会用完。
 
 你需要 VPS 的 IP（下面用 `1.2.3.4` 表示），并且要在它上面开放 443、80 和 7000 端口。另外还要为隧道生成一个很长的随机字符串（用 `openssl rand -hex 32` 即可）。
 
@@ -826,7 +826,7 @@ cd $HOME\rex; .\rex.exe support
 | 家里的设备无法连接，rex 的 `heartbeat ... ->` 那一行里没有 `http://192.168.1.20:32400` | rex 会公布它访问互联网所用网络的内网地址；如果你在 VPN 或 Tailscale exit node 后面，那就不是你的家庭网络。请在 rex 的启动命令（[第 2 步](#step-2-install-rex)）末尾加上 `--announce-url http://192.168.1.20:32400`，然后重启 rex |
 | 在家里，app.plex.tv 连不上 rex，并且 [你应该看到什么](#what-you-should-see) 中的 `lan.` 地址也没有响应 | 一些路由器和 DNS 过滤器会屏蔽指向家庭地址的公共域名（DNS rebind 保护）。请在那里允许 `rex-direct.debridmediamanager.com`，就像 Plex 用户需要允许 `plex.direct` 一样 |
 | Windows 上其他机器无法访问 rex，尽管第 2 步的防火墙规则已经存在 | 如果你曾在 Windows 询问是否允许 rex 时点了 **Cancel**，Windows 会保存一条阻止 rex 的规则，它的优先级高于端口规则。请以管理员身份在 PowerShell 中删除它：<code>Get-NetFirewallApplicationFilter -Program "$HOME\rex\rex.exe" &#124; Get-NetFirewallRule &#124; Where-Object Action -eq Block &#124; Remove-NetFirewallRule</code>（如果 rex 放在别处，请换成它的路径） |
-| 离开家后，rex 没有出现在 Plex 应用中 | 尚未认领，或者该设备无法访问 HTTPS 地址（仅 tailnet 可用的地址需要该设备上装有 Tailscale；[rex-direct over IPv6](#rex-direct-over-ipv6) 需要该设备所在的网络支持 IPv6） |
+| 离开家后，rex 没有出现在 Plex 应用中 | 尚未认领，或者该设备无法访问 HTTPS 地址（仅 tailnet 可用的地址需要该设备上装有 Tailscale；[通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6) 需要该设备所在的网络支持 IPv6） |
 | 日志显示 `waiting for a claim` | 做 [第 3 步](#step-3-add-it-to-a-plex-account) |
 | rex 退出，显示 `argument --announce-url: '...' is not an http:// or https:// address` | `--announce-url` 只填地址本身，例如 `https://myhost.tailnet.ts.net:443`：不要在外面加方括号、引号或链接 |
 | 你注销后 zurg 停止运行 | 在 Linux 上运行 `sudo loginctl enable-linger "$USER"`（第 1 步） |

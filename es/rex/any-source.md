@@ -11,7 +11,7 @@ Cuatro cosas que conviene saber antes de empezar:
 - **Tu app decide qué es cada archivo.** Indica si un archivo es una película o un episodio, a qué título pertenece (por id de IMDb y TMDB) y, en el caso de un episodio, su temporada y número. rex nunca adivina a partir del nombre del archivo.
 - **Plex lo describe.** Una vez que rex está en una cuenta de Plex, muestra cada título con el nombre, el póster, el resumen y los nombres de los episodios que los metadatos propios de Plex tienen para esos ids. Para las cosas que ningún agente de Plex conoce, tu app les pone nombre: mira [Crear addons para rex](addons.md).
 
-rex es gratis para uso personal (PolyForm Noncommercial): no hay nivel de patrocinio y no hace falta cuenta para descargarlo. Consulta [rex.debridmediamanager.com](https://rex.debridmediamanager.com/es/). ¿Solo tienes un teléfono o una caja para TV? [rex para Android](android.md) ejecuta rex y sus addons en él. Para patrocinadores, [zurg+rex](../zurg/guides/android.md), un servidor Plex en tu teléfono, también conecta tu biblioteca de debrid y Usenet con rex.
+rex es gratis para uso personal (PolyForm Noncommercial): no hace falta nivel de patrocinio ni cuenta para descargarlo. Consulta [rex.debridmediamanager.com](https://rex.debridmediamanager.com/es/). ¿Solo tienes un teléfono o una caja para TV? [rex para Android](android.md) ejecuta rex y sus addons en él. Para patrocinadores, [zurg+rex](../zurg/guides/android.md), un servidor Plex en tu teléfono, también conecta tu biblioteca de debrid y Usenet con rex.
 
 ## Antes de empezar {#before-you-start}
 
@@ -249,7 +249,7 @@ INFO    FEED test upsert: 1 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 Sintel ya está en **Movies**, reproduciéndose desde el pequeño servidor web. Ninguna app de Plex puede abrir rex antes del [paso 3](#step-3-add-it-to-a-plex-account), así que este paso solo comprueba el feed.
 
-**Limpieza** antes de seguir: al eliminar la fuente de prueba se borra todo lo que envió. La primera petición responde con una ruta `confirm`; envía un `DELETE` a esa ruta dentro de cinco minutos.
+**Limpieza** antes de seguir: al eliminar la fuente de prueba se borra todo lo que envió. La primera petición responde con una ruta `confirm`; envía un `DELETE` a esa ruta antes de que pasen cinco minutos.
 
 +++ Linux y macOS
 ```bash
@@ -415,7 +415,7 @@ Elijas la opción que elijas, cada byte que veas fuera de casa sale por la veloc
 
 No recomendado:
 
-- **Túnel de Cloudflare.** Cada byte pasa por Cloudflare, que además descarta el `Range` de la primera lectura de un archivo, así que cada inicio de reproducción descarga el archivo entero en tu app.
+- **Túnel de Cloudflare.** Cada byte pasa por Cloudflare, que además descarta el `Range` de la primera lectura de un archivo, así que cada inicio de reproducción descarga el archivo entero desde tu app.
 - **Tailscale Funnel, ngrok y otros túneles alojados.** Limitan el ancho de banda o los datos mensuales, que una película consume enseguida. Tailscale Funnel además publica todo rex, incluida la API del feed: cualquiera en internet podría añadir o borrar cosas de tu biblioteca.
 - **Abrir el puerto 32400 sin rex-direct ni un certificado propio.** Las apps de Plex recibirían una dirección HTTP sin cifrar, que app.plex.tv rechaza.
 
@@ -469,7 +469,7 @@ rex.example.com {
 }
 ```
 
-`respond /rex/* 403` evita que la API de feeds quede expuesta a internet; tu app sigue conectándose a rex directamente. Luego recarga Caddy (`sudo systemctl reload caddy` con el paquete de Linux). En macOS y Windows, inicia `caddy run` en su carpeta y mantenlo en marcha igual que el [paso 1](#step-1-install-rex) mantiene rex; en Windows, además permite el puerto TCP 443 en el firewall, como hace el paso 1 con el 32400. Después termina el comando de inicio de rex con `--announce-url https://rex.example.com:443` y reinicia rex.
+`respond /rex/* 403` evita que la API de feeds quede expuesta a internet; tu app sigue conectándose a rex directamente. Luego recarga Caddy (`sudo systemctl reload caddy` con el paquete de Linux). En macOS y Windows, en su lugar, inicia `caddy run` en su carpeta y mantenlo en marcha igual que el [paso 1](#step-1-install-rex) mantiene rex; en Windows, además permite el puerto TCP 443 en el firewall, como hace el paso 1 con el 32400. Después termina el comando de inicio de rex con `--announce-url https://rex.example.com:443` y reinicia rex.
 
 ### Un VPS pequeño {#a-small-vps}
 

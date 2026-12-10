@@ -19,7 +19,7 @@ rex gratis untuk penggunaan pribadi (PolyForm Noncommercial): tidak ada tier spo
 |---|---|
 | Nightly rex bertanggal 2026.10.25 atau yang lebih baru | Langkah 1 mengunduh yang paling baru |
 | Mesin yang selalu menyala: Linux (Ubuntu 22.04 atau yang lebih baru), macOS, atau Windows (64 bit) | rex adalah server: aplikasi Plex kamu menghubunginya setiap kali kamu menekan play. Jika perintahnya berbeda, sebuah langkah punya tab untuk tiap sistem. [Docker](#run-rex-in-docker) ada di bagian bawah, untuk Linux |
-| RAM 1 GB | Dengan 4,062 film dan 656 serial (34,678 episode), rex memakai kurang dari 500 MB saat mulai dan sekitar 730 MB saat perpustakaan dijelajahi. Mengonversi video memakai lebih banyak, plus core atau chip grafis yang lebih banyak |
+| RAM 1 GB | Dengan 4,062 film dan 656 serial (34,678 episode), rex memakai kurang dari 500 MB saat mulai dan sekitar 730 MB saat perpustakaan dijelajahi. Mengonversi video memakai lebih banyak, plus lebih banyak core atau sebuah chip grafis |
 | Aplikasi yang melakukan apa yang tercantum di [Yang harus dilakukan aplikasi kamu](#what-your-app-must-do) | Dari situlah perpustakaan kamu berasal |
 | Aplikasi kamu mengirim dari mesin ini, jaringan rumahmu, atau Tailscale | rex hanya menerima feed dari sana ([Jaga port tetap privat](#keep-the-port-private)). Aplikasi di seedbox atau server cloud tidak bisa mengirim ke rex kecuali server itu ada di tailnet kamu; file-nya sendiri bisa dilayani dari mana saja yang bisa dijangkau rex |
 | File ada di disk mesin ini? Sesuatu yang melayaninya lewat HTTP dan mengirimkannya | rex tidak pernah membaca disk. [Langkah 2](#step-2-see-it-work-by-hand) melakukannya secara manual untuk satu file; selain itu, tetap pakai Plex untuk file tersebut |
@@ -337,7 +337,7 @@ curl -s http://192.168.1.20:32400/rex/feed/myapp/held  | head -c 600   # what wa
 **Jika tidak.**
 
 - Log rex kosong: aplikasimu tidak pernah sampai ke rex. Periksa alamat yang kamu berikan, dan pastikan port rex terbuka di antara kedua mesin.
-- File masuk tapi tidak ada baris `identified`: aplikasimu tidak mengirim `kind` dan `ids` (file `held` dan kiriman ulang yang tidak berubah juga tidak mencetak apa pun). Judul-judul itu tetap tidak cocok sampai aplikasimu mengirimnya. Kamu tetap bisa memperbaiki satu per satu secara manual dengan **Fix Match** di aplikasi Plex yang login dengan akun baru. Akun utamamu, yang dipakai bersama rex, akan ditolak.
+- File masuk tapi tidak ada baris `identified`: aplikasimu tidak mengirim `kind` dan `ids` (file `held` dan kiriman ulang yang tidak berubah juga tidak mencetak apa pun). Judul-judul itu tetap tidak cocok sampai aplikasimu mengirimnya. Kamu tetap bisa memperbaiki satu per satu secara manual dengan **Fix Match** di aplikasi Plex yang login dengan akun baru. Akun utamamu, yang menerima berbagi dari rex, akan ditolak.
 - Judul muncul tapi tidak ada yang bisa diputar: rex tidak bisa menjangkau aplikasimu di alamat `registered at`. Baris `upstream failed` di [Saat ada yang salah](#when-something-is-wrong) memeriksanya.
 
 ## Langkah 5. Tonton sesuatu {#step-5-watch-something}
@@ -399,7 +399,7 @@ Selesai. Bagian di bawah ini bersifat opsional.
 
 **Apa yang dilakukannya.** Memberi rex alamat HTTPS yang bisa diakses aplikasi Plex dari luar rumah, lalu memberi tahu plex.tv tentang alamat itu.
 
-**Kenapa ini penting.** Di luar rumah, app.plex.tv hanya bisa terhubung ke alamat HTTPS, dan aplikasi Plex lain juga lebih memilih HTTPS. Server Plex sungguhan bisa kembali memakai relay Plex, tapi rex tidak bisa, jadi kamu yang memilih cara aksesnya. rex harus sudah [claimed](#step-3-add-it-to-a-plex-account) dulu. Proxy yang menghadap internet harus memblokir `/rex/`: lihat [Jaga port tetap privat](#keep-the-port-private).
+**Kenapa ini penting.** Di luar rumah, app.plex.tv hanya bisa terhubung ke alamat HTTPS, dan aplikasi Plex lain juga lebih memilih HTTPS. Server Plex sungguhan bisa kembali memakai relay Plex, tapi rex tidak bisa, jadi kamu yang memilih cara aksesnya. rex harus sudah [diklaim](#step-3-add-it-to-a-plex-account) dulu. Proxy yang menghadap internet harus memblokir `/rex/`: lihat [Jaga port tetap privat](#keep-the-port-private).
 
 **Plex Pass.** Plex Web bisa diputar di luar rumah tanpa Plex Pass atau Remote Watch Pass di kedua akun. Aplikasi Plex lain belum diuji di luar rumah.
 
@@ -415,7 +415,7 @@ Apa pun pilihanmu, setiap data yang kamu tonton di luar rumah akan keluar lewat 
 
 Tidak direkomendasikan:
 
-- **Tunnel Cloudflare.** Semua data lewat Cloudflare, yang juga membuang `Range` pada pembacaan pertama sebuah file, sehingga setiap kali pemutaran dimulai aplikasimu menarik seluruh file.
+- **Tunnel Cloudflare.** Semua data lewat Cloudflare, yang juga membuang `Range` pada pembacaan pertama sebuah file, sehingga setiap kali pemutaran dimulai seluruh file ditarik dari aplikasimu.
 - **Tailscale Funnel, ngrok, dan tunnel hosted lainnya.** Mereka membatasi bandwidth atau data bulanan, yang cepat habis oleh satu film. Tailscale Funnel juga mempublikasikan seluruh rex, termasuk feed API: siapa pun di internet bisa menambah atau menghapus isi pustakamu.
 - **Forward port 32400 tanpa rex-direct atau sertifikat sendiri.** Aplikasi Plex akan mendapat alamat HTTP biasa, dan app.plex.tv menolaknya.
 
@@ -529,7 +529,7 @@ Log rex menyebutkan alamat yang diumumkannya:
 INFO    heartbeat every 600s for machine ... -> https://myhost.tailnet.ts.net:443,http://192.168.1.20:32400
 ```
 
-rex mencetak ini setiap kali mulai. Masalah akan terlihat nanti sebagai `heartbeat failed` atau `announced but NOT visible`. Selain itu, server mendaftarkan alamat-alamat tersebut di plex.tv, dan aplikasi Plex di luar rumah memilih alamat yang bisa dijangkaunya. Jika rex mencatat `waiting for a claim`, lakukan [langkah 3](#step-3-add-it-to-a-plex-account) dulu.
+rex mencetak ini setiap kali mulai. Masalah akan terlihat nanti sebagai `heartbeat failed` atau `announced but NOT visible`. Jika tidak ada masalah, server mendaftarkan alamat-alamat tersebut di plex.tv, dan aplikasi Plex di luar rumah memilih alamat yang bisa dijangkaunya. Jika rex mencatat `waiting for a claim`, lakukan [langkah 3](#step-3-add-it-to-a-plex-account) dulu.
 
 ## Riwayat tontonan Anda dari server Plex lain (opsional) {#your-watch-history-from-another-plex-server-optional}
 
@@ -587,7 +587,7 @@ Di Windows, rex mengonversi memakai encoder kartu NVIDIA jika ada, dan memakai p
 
 **Yang seharusnya kamu lihat.** Log rex punya baris `transcoder:` yang menyebutkan FFmpeg dan perangkat keras yang ditemukan (`hardware none` berarti prosesor). `transcoder off` saat start berarti tidak ada yang ditemukan. File yang tadinya gagal sekarang bisa diputar. Log menunjukkan apa yang dikonversi, misalnya `video=copy h264 audio=ac3->aac`.
 
-Subtitle dalam file yang dikonversi: subtitle gambar akan dibakar ke dalam gambar, dan subtitle teks yang kamu unggah ikut terbawa. Plex untuk Android dan iOS juga menyimpan subtitle teks sebagai track; aplikasi lain menggambarnya ke dalam gambar. Unduhan offline yang sudah dikonversi tetap tidak menyertakan subtitle teks.
+Subtitle dalam file yang dikonversi: subtitle gambar akan dibakar ke dalam gambar, dan subtitle yang kamu unggah ikut terbawa. Plex untuk Android dan iOS juga menyimpan subtitle teks sebagai track; di aplikasi lain subtitle itu digambar ke dalam gambar. Unduhan offline yang sudah dikonversi tetap tidak menyertakan subtitle teks.
 
 ## Subtitle {#subtitles}
 

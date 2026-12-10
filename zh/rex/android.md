@@ -24,7 +24,7 @@ rex for Android 是免费的。如果你也想把 debrid 账户和 Usenet 加进
 | [Amazon Appstore](https://www.amazon.com/dp/B0HRQM5GGW) | Fire TV 和 Fire 平板 |
 | [Obtainium](#with-obtainium) | 手机和平板。有更新时会通知你 |
 | [Downloader](#with-downloader-on-fire-tv) | Fire TV 和电视盒子 |
-| [从 GitHub 下载文件](#the-file-from-github) | 任何设备。更新需要你自己安装 |
+| [来自 GitHub 的文件](#the-file-from-github) | 任何设备。更新需要你自己安装 |
 
 **这些方式不能混用。** Google Play、Amazon Appstore 和来自 GitHub 的文件（Obtainium 和 Downloader 也会安装这个文件）使用的签名不同，所以一种方式无法更新另一种安装的版本。要切换的话，先卸载 rex，再重新执行第 2 步和第 3 步，然后重新安装你的插件。
 
@@ -71,7 +71,7 @@ rex for Android 是免费的。如果你也想把 debrid 账户和 Usenet 加进
 
 ## 第 2 步：启动 rex {#step-2-start-rex}
 
-**rex** 打开。第一个界面显示 **Welcome to rex.**
+打开 **rex**。第一个界面显示 **Welcome to rex.**
 
 1. 点 **Allow notifications**，然后点 **Allow**。rex 会在后台运行，并显示一条通知，你可以通过它停止 rex。
 2. 点 **Let rex keep running in the background**。在打开的列表中，选择 **rex**，然后选 **Don't optimize**。在较新的 Android 上，应该是 **Allow background usage**，然后选 **Unrestricted**。返回 rex。这两个按钮现在前面都有 ✓。
@@ -87,7 +87,7 @@ rex for Android 是免费的。如果你也想把 debrid 账户和 Usenet 加进
 
 ## 第 3 步：登录 Plex {#step-3-sign-in-to-plex}
 
-按下 **Sign in to Plex**。rex 会显示一个代码：**On any phone or computer, go to plex.tv/link and enter** it。
+按下 **Sign in to Plex**。rex 会显示一个代码：**On any phone or computer, go to plex.tv/link and enter** 该代码。
 
 - **在手机或平板上**，你的浏览器也会打开一个 Plex 页面，上面写着 **rex for Android would like to sign in to your Plex account**。在那里登录即可。
 - **在电视上**，请用手机或电脑打开 [plex.tv/link](https://plex.tv/link)，登录并输入代码。
@@ -106,11 +106,11 @@ rex for Android 是免费的。如果你也想把 debrid 账户和 Usenet 加进
 
 Internet Archive 的首次同步需要一些时间:在我们的测试设备上大约半小时,rex 会逐个检查每部影片。在完成之前,**Status** 会显示 **Syncing**,完成后显示数量,例如 **Ready · 97 titles**。随便选一部影片播放即可。
 
-![在电视上通过 Plex 应用播放 rex 提供的 1914 年卓别林短片](../assets/rex/android-tv-playing.webp)
+![在电视上通过 Plex 应用播放同一台电视上 rex 提供的 1914 年卓别林短片](../assets/rex/android-tv-playing.webp)
 
 ## 附加组件 {#addons}
 
-**Addons** 列出你安装过的插件。每个插件都会显示它的标题和上次同步的时间。它的按钮有 **Sync now**、**Settings**、**Log** 和 **Remove**；在手机上，把这一排按钮左右滑动即可看到全部。**Enabled** 开关可以在不删除插件的情况下将其关闭。
+**Addons** 列出你安装过的插件。每个插件都会显示它包含的影视条目和上次同步的时间。它的按钮有 **Sync now**、**Settings**、**Log** 和 **Remove**；在手机上，把这一排按钮左右滑动即可看到全部。**Enabled** 开关可以在不删除插件的情况下将其关闭。
 
 插件来自 **repositories**（仓库）：即保存插件的 git 仓库。Internet Archive 插件已预装。如需更多插件，请添加 [rex-community-addons](https://github.com/debridmediamanager/rex-community-addons)（见下方 **Add a repository**），它提供以下插件：
 
@@ -136,7 +136,7 @@ Plex 应用只要登录的是同一个账号，就能在家庭网络里通过名
 
 - rex 在设备开机期间持续运行。通知中的 **Stop** 可以停止它；**Status** 中有 **Start**、**Stop** 和 **Restart**。
 - 在 **Settings** 中打开 **Start when this device turns on**。否则重启后，请打开 rex 并按 **Start**。
-- 一些手机仍会关闭后台应用。[Don't kill my app](https://dontkillmyapp.com/) 说明了你的应用需要哪些设置。
+- 一些手机仍会关闭后台应用。[Don't kill my app](https://dontkillmyapp.com/) 说明了你的手机需要哪些设置。
 - 要重命名服务器，请在 Plex 应用中打开 **Settings**、**General**，然后修改 **Friendly name**。
 
 ## 限制 {#limits}

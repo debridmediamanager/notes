@@ -1,15 +1,17 @@
 # zurg
 
-zurg menyatukan akun debrid dan library Usenet kamu dalam satu folder virtual. zurg tidak menyimpan video lokal apa pun. Tidak ada yang diambil sampai player memintanya. Remux 60 GB tidak memakan 60 GB ruang disk lokal.
+zurg menyatukan akun debrid dan pustaka Usenet Anda ke dalam satu folder virtual. zurg tidak menyimpan video apa pun di lokal. Tidak ada yang diambil sampai pemutar memintanya. Remux 60 GB tidak memakai 60 GB ruang disk lokal.
 
-Empat tampilan untuk library yang sama:
+Empat tampilan ke pustaka yang sama:
 
 | Endpoint | Untuk |
 |---|---|
 | `/dav/` | WebDAV, yang di-mount oleh rclone |
-| `/http/` | Browser direktori HTML |
+| `/http/` | Penjelajah direktori HTML |
 | `/infuse/` | Varian WebDAV yang menyesuaikan keunikan Infuse |
-| `/strm/` | URL bertanda tangan di dalam file `.strm`, untuk player yang butuh URL, bukan mount |
+| `/strm/` | URL bertanda tangan di dalam file `.strm`, untuk pemutar yang butuh URL, bukan mount |
+
+[Bandingkan zurg dengan Decypharr, NzbDav, AltMount, dan Warpbox](compare.md) untuk perbaikan, performa baca Usenet, dan dukungan penyedia.
 
 ## Pengaturan {#setup}
 

@@ -1,16 +1,17 @@
 # zurg
 
-zurg legt deine Debrid-Konten und deine Usenet-Bibliothek in einem virtuellen Ordner zusammen. Es speichert keine lokalen
-Videos. Erst wenn ein Player etwas anfordert, wird es geladen. Ein 60-GB-Remux belegt also nicht 60 GB auf deiner lokalen Festplatte.
+zurg legt deine Debrid-Konten und deine Usenet-Bibliothek in einem virtuellen Ordner zusammen. Dabei speichert zurg kein Video lokal. Erst wenn ein Player es anfordert, wird etwas geladen. Ein 60 GB großes Remux belegt deshalb nicht 60 GB lokalen Speicherplatz.
 
-Vier Zugänge zur selben Bibliothek:
+Vier Ansichten auf dieselbe Bibliothek:
 
-| Endpoint | Für |
+| Endpunkt | Für |
 |---|---|
-| `/dav/` | WebDAV, das rclone einbindet |
+| `/dav/` | WebDAV, was rclone einbindet |
 | `/http/` | HTML-Verzeichnisbrowser |
-| `/infuse/` | WebDAV-Variante, angepasst an Infuses Eigenheiten |
-| `/strm/` | Signierte URLs in `.strm`-Dateien, für Player, die eine URL statt einer Einbindung wollen |
+| `/infuse/` | WebDAV-Variante, die auf Infuses Eigenheiten eingeht |
+| `/strm/` | Signierte URLs in `.strm`-Dateien, für Player, die eine URL statt eines Mounts wollen |
+
+[Vergleiche zurg mit Decypharr, NzbDav, AltMount und Warpbox](compare.md) in Bezug auf Reparatur, Leseleistung bei Usenet und Anbieterunterstützung.
 
 ## Einrichtung {#setup}
 

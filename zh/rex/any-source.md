@@ -1,6 +1,6 @@
 # rex 与你自己的应用 {#rex-with-your-own-app}
 
-[rex](https://rex.debridmediamanager.com/zh/) 是一个给官方 Plex 应用用的媒体服务器，它自己不存放任何文件。官方 Plex 应用会把它当作一台普通的 Plex 服务器。另一个程序（本页称之为 **your app**）负责告诉 rex 库里有哪些内容，并提供文件。当你按下播放时，rex 直接从你的应用串流文件，不需要先下载。
+[rex](https://rex.debridmediamanager.com/zh/) 是一个给官方 Plex 应用用的媒体服务器，它自己不存放任何文件。官方 Plex 应用会把它当作一台普通的 Plex 服务器。另一个程序（本页称之为 **你的应用**）负责告诉 rex 库里有哪些内容，并提供文件。当你按下播放时，rex 直接从你的应用串流文件，不需要先下载。
 
 本页会带你从零开始，一步一步播放一部电影。这里不假设你用的是某个特定应用。页面会明确说明 rex 对应用有哪些要求，方便你检查自己的应用是否符合，或者自己动手做一个。每一步都会说明它做什么、为什么重要，以及在进入下一步之前你应该看到什么。
 
@@ -249,7 +249,7 @@ INFO    FEED test upsert: 1 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 Sintel 现在出现在 **Movies** 里，并从这个小型网页服务器播放。在 [第 3 步](#step-3-add-it-to-a-plex-account) 之前，没有任何 Plex 应用能打开 rex，所以这一步只检查数据源本身。
 
-**清理。** 继续之前，删除测试数据源会同时删除它发送过的所有内容。第一次请求会返回一个 `confirm` 路径；在五分钟内向该路径发送 `DELETE` 请求。
+**清理。** 继续之前请先清理：删除测试数据源会同时删除它发送过的所有内容。第一次请求会返回一个 `confirm` 路径；在五分钟内向该路径发送 `DELETE` 请求。
 
 +++ Linux and macOS
 ```bash
@@ -275,7 +275,7 @@ Stop-Process -InputObject $server
 
 **具体作用。** 把 rex 注册到一个 Plex 账号上，就像注册一台真正的 Plex Media Server 一样，并把它共享给你自己的账号。
 
-**为什么重要。** rex 从 Plex 自身的元数据中获取每个影片的名称、海报、简介和剧集名称，而且只有在 rex 绑定到某个账号之后，它才能向 Plex 请求这些信息。在绑定之前，你的应用发送的内容会在到达时就被直接命名，而 Fix Match 在此之前没有任何可选项。绑定还会去掉"unclaimed"提示，并且是[在家庭网络之外使用 rex](#use-it-outside-your-home-optional)所必需的。
+**为什么重要。** rex 从 Plex 自身的元数据中获取每个影片的名称、海报、简介和剧集名称，而且只有在 rex 绑定到某个账号之后，它才能向 Plex 请求这些信息。你的应用在绑定之前发送的内容，会在绑定完成后立即被命名，而 Fix Match 在此之前没有任何可选项。绑定还会去掉"unclaimed"提示，并且是[在家庭网络之外使用 rex](#use-it-outside-your-home-optional)所必需的。
 
 **为此请使用一个新的 Plex 账号，不要用你自己的。** rex 不是 Plex 官方出品的，Plex 可能会对注册了它的账号采取措施。请让你的真实账号（包括观看历史、好友和任何 Plex Pass）远离这件事：在 [plex.tv](https://www.plex.tv) 上新建一个免费账号，使用一个你没在其他地方用过的邮箱地址，在这个账号上注册 rex，然后把 rex 共享给你自己的账号。这样你就能以自己的身份登录观看，就像观看朋友的服务器一样。在完成这一步之前，rex 不会播放任何内容。
 
@@ -326,7 +326,7 @@ INFO    FEED identified "Some.Movie.2019.1080p" -> movie tmdb:12345 (placed)
 INFO    FEED myapp upsert: 180 created, 0 updated, 20 held, 0 unchanged, 0 rejected
 ```
 
-rex 会从 `registered at` 那一行的地址读取每个文件，所以你的应用必须能在该地址被访问；只有地址变化时，rex 才会再次记录这一行。`held` 文件正在等待 ffprobe 输出，你的应用一发送结果，它们就会出现。随时都可以从你的应用检查 rex 拥有的内容（在 Windows 上使用 `curl.exe`，不要加 `| head -c 600`）：
+rex 会从 `registered at` 那一行的地址读取每个文件，所以你的应用必须能在该地址被访问；只有地址变化时，rex 才会再次记录这一行。`held` 文件正在等待 ffprobe 输出，你的应用一发送结果，它们就会出现。随时都可以检查 rex 已从你的应用收到了哪些内容（在 Windows 上使用 `curl.exe`，不要加 `| head -c 600`）：
 
 ```bash
 curl -s http://192.168.1.20:32400/rex/sources                # the apps that registered, and their addresses
@@ -337,7 +337,7 @@ curl -s http://192.168.1.20:32400/rex/feed/myapp/held  | head -c 600   # what wa
 **如果没有。**
 
 - rex 日志里完全没有内容：你的应用没有连到 rex。检查你填写的地址，以及两台机器之间 rex 的端口是否开放。
-- 文件到了，但没有 `identified` 行：你的应用没有发送 `kind` 和 `ids`（held 文件和内容未变的重复发送也不会打印这些）。在此之前，这些标题都不会被匹配；你仍然可以用一个新账户登录的 Plex 应用，通过 **Fix Match** 手动修正。与 rex 共享的你自己的账户会被拒绝。
+- 文件到了，但没有 `identified` 行：你的应用没有发送 `kind` 和 `ids`（held 文件和内容未变的重复发送也不会打印这些）。在此之前，这些标题都不会被匹配；你仍然可以用那个新账户登录的 Plex 应用，通过 **Fix Match** 手动修正。与 rex 共享的你自己的账户会被拒绝。
 - 标题出现了，但无法播放：rex 无法访问你的应用在 `registered at` 中的地址。[出问题时怎么办](#when-something-is-wrong)表格中的 `upstream failed` 一行会帮你检查这一点。
 
 ## 第 5 步：观看内容 {#step-5-watch-something}
@@ -410,7 +410,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 | 你的路由器有公网 IP，并且可以转发端口 | **[rex-direct](#rex-direct)**（最简单） | 默认开启：只需转发一个端口。DMM 会为 rex 分配一个域名和证书，并让域名始终指向你的家庭 IP |
 | 你能在要观看的设备上安装 Tailscale | **[Tailscale serve](#tailscale-serve)**（最佳） | 路由器上无需开放任何端口，在任何互联网连接下都能用。证书会自动续期，tailnet 之外的人无法访问 rex |
 | 没有 Tailscale 的设备（朋友家的电视、酒店），并且你的路由器有公网 IP | **[Caddy](#caddy)**，使用你自己的域名，或免费的 `sslip.io` 域名 | 直连，中间没有第三方，证书免费且自动续期。需要转发 443 端口 |
-| 你的宽带没有公网 IPv4（CGNAT 或 DS-Lite，常见于有线宽带、移动网络和部分光纤运营商），但有 IPv6 | **[rex-direct over IPv6](#rex-direct-over-ipv6)** | 无需端口转发，也无需租用任何服务：只需在 IPv6 上放行 32400 端口。你观看的设备也需要 IPv6，大多数移动网络都支持 |
+| 你的宽带没有公网 IPv4（CGNAT 或 DS-Lite，常见于有线宽带、移动网络和部分光纤运营商），但有 IPv6 | **[通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6)** | 无需端口转发，也无需租用任何服务：只需在 IPv6 上放行 32400 端口。你观看的设备也需要 IPv6，大多数移动网络都支持 |
 | 你的宽带完全没有公网 IP，或者你观看的网络没有 IPv6，并且设备上没有 Tailscale | **[小型 VPS](#a-small-vps)** | rex 没有中继，也不会有。你租用的 VPS 拥有公网 IP，隧道把所有流量转发给 rex，带宽为 VPS 的全部带宽 |
 
 不推荐：
@@ -427,7 +427,7 @@ rex 被认领后，DMM 会给它两个域名：`<hash>.rex-direct.debridmediaman
 
 如果你的路由器把另一个外部端口转发到 rex，请按照 [第 1 步](#step-1-install-rex) 中对应你系统的说明添加键 `REX_DIRECT_PORT=<that port>`，然后重启 rex。端口转发不会开放 feed API：请参阅 [保持端口私密](#keep-the-port-private)。
 
-### rex-direct over IPv6
+### 通过 IPv6 使用 rex-direct {#rex-direct-over-ipv6}
 
 对于没有公网 IPv4（CGNAT 或 DS-Lite），但有 IPv6 的网络连接。DMM 通过 IPv6 地址连上 rex 并确认是同一台服务器后，会把 rex 的 rex-direct 域名也指向这个地址。你需要 rex nightly 2026.11.08 或更新版本，并且在 Docker 中使用主机网络模式（host networking）。
 
@@ -473,7 +473,7 @@ rex.example.com {
 
 ### 小型 VPS {#a-small-vps}
 
-对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，VPS 会承载所有流量，替代 [rex-direct over IPv6](#rex-direct-over-ipv6) 的做法。rex 没有中继，也不会提供中继，所以你租用的服务器要代替路由器：它拥有公网 IP，并通过一条隧道把 rex 所在机器的流量全部转发给 rex。任何带公网 IPv4 的 VPS 都可以，每月几欧元就够。**请选择月流量能覆盖你在外观看用量的套餐：** 每个字节都会经过它，流量上限小的套餐很快就会用完。
+对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，VPS 会承载所有流量，替代 [通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6) 的做法。rex 没有中继，也不会提供中继，所以你租用的服务器要代替路由器：它拥有公网 IP，并通过一条隧道把 rex 所在机器的流量全部转发给 rex。任何带公网 IPv4 的 VPS 都可以，每月几欧元就够。**请选择月流量能覆盖你在外观看用量的套餐：** 每个字节都会经过它，流量上限小的套餐很快就会用完。
 
 你需要 VPS 的 IP（下文用 `1.2.3.4` 表示），它上面要开放端口 443、80 和 7000，还需要一个用于隧道的长随机字符串（`openssl rand -hex 32`）。
 

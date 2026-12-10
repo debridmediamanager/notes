@@ -1,15 +1,17 @@
 # zurg
 
-zurg reúne tus cuentas de debrid y tu biblioteca de Usenet en una sola carpeta virtual. No guarda ningún video en local. Nada se descarga hasta que un reproductor lo pide. Un remux de 60 GB no ocupa 60 GB de espacio en tu disco.
+zurg reúne tus cuentas de debrid y tu biblioteca de Usenet en una sola carpeta virtual. No guarda vídeo en local. No se descarga nada hasta que un reproductor lo pide. Un remux de 60 GB no ocupa 60 GB de disco local.
 
-Cuatro vistas de la misma biblioteca:
+Cuatro vistas sobre la misma biblioteca:
 
 | Endpoint | Para |
 |---|---|
 | `/dav/` | WebDAV, lo que monta rclone |
-| `/http/` | Explorador de directorios en HTML |
-| `/infuse/` | Variante de WebDAV con los detalles de Infuse resueltos |
-| `/strm/` | URLs firmadas dentro de archivos `.strm`, para reproductores que quieren una URL y no un montaje |
+| `/http/` | Navegador de directorios en HTML |
+| `/infuse/` | Variante de WebDAV adaptada a las particularidades de Infuse |
+| `/strm/` | URLs firmadas dentro de archivos `.strm`, para reproductores que prefieren una URL en lugar de un montaje |
+
+[Compara zurg con Decypharr, NzbDav, AltMount y Warpbox](compare.md) para ver reparación, rendimiento de lectura de Usenet y soporte de proveedores.
 
 ## Configuración {#setup}
 

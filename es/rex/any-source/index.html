@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850208673923">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850220080988">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850208673923" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850220080988" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850208673923" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850220080988" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850208673923" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850208673923" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850220080988" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850220080988" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -427,7 +427,7 @@
 <li><strong>Tu app decide qué es cada archivo.</strong> Indica si un archivo es una película o un episodio, a qué título pertenece (por id de IMDb y TMDB) y, en el caso de un episodio, su temporada y número. rex nunca adivina a partir del nombre del archivo.</li>
 <li><strong>Plex lo describe.</strong> Una vez que rex está en una cuenta de Plex, muestra cada título con el nombre, el póster, el resumen y los nombres de los episodios que los metadatos propios de Plex tienen para esos ids. Para las cosas que ningún agente de Plex conoce, tu app les pone nombre: mira <a href="../addons/">Crear addons para rex</a>.</li>
 </ul>
-<p>rex es gratis para uso personal (PolyForm Noncommercial): no hay nivel de patrocinio y no hace falta cuenta para descargarlo. Consulta <a href="https://rex.debridmediamanager.com/es/">rex.debridmediamanager.com</a>. ¿Solo tienes un teléfono o una caja para TV? <a href="../android/">rex para Android</a> ejecuta rex y sus addons en él. Para patrocinadores, <a href="../../zurg/guides/android/">zurg+rex</a>, un servidor Plex en tu teléfono, también conecta tu biblioteca de debrid y Usenet con rex.</p>
+<p>rex es gratis para uso personal (PolyForm Noncommercial): no hace falta nivel de patrocinio ni cuenta para descargarlo. Consulta <a href="https://rex.debridmediamanager.com/es/">rex.debridmediamanager.com</a>. ¿Solo tienes un teléfono o una caja para TV? <a href="../android/">rex para Android</a> ejecuta rex y sus addons en él. Para patrocinadores, <a href="../../zurg/guides/android/">zurg+rex</a>, un servidor Plex en tu teléfono, también conecta tu biblioteca de debrid y Usenet con rex.</p>
 <h2 id="before-you-start">Antes de empezar</h2>
 <retype-table copy-text="| Lo que necesitas | Por qué |
 |---|---|
@@ -733,7 +733,7 @@ Invoke-RestMethod -Method Post http://192.168.1.20:32400/rex/feed/test/items -Co
 INFO    FEED test upsert: 1 created, 0 updated, 0 held, 0 unchanged, 0 rejected</code></pre>
 </doc-codeblock></div>
 <p>Sintel ya está en <strong>Movies</strong>, reproduciéndose desde el pequeño servidor web. Ninguna app de Plex puede abrir rex antes del <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">paso 3</doc-anchor-trigger>, así que este paso solo comprueba el feed.</p>
-<p><strong>Limpieza</strong> antes de seguir: al eliminar la fuente de prueba se borra todo lo que envió. La primera petición responde con una ruta <code translate="no" v-pre>confirm</code>; envía un <code translate="no" v-pre>DELETE</code> a esa ruta dentro de cinco minutos.</p>
+<p><strong>Limpieza</strong> antes de seguir: al eliminar la fuente de prueba se borra todo lo que envió. La primera petición responde con una ruta <code translate="no" v-pre>confirm</code>; envía un <code translate="no" v-pre>DELETE</code> a esa ruta antes de que pasen cinco minutos.</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-y-macos-2">
 <template #title>Linux y macOS</template>
@@ -919,7 +919,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 </retype-table>
 <p>No recomendado:</p>
 <ul>
-<li><strong>Túnel de Cloudflare.</strong> Cada byte pasa por Cloudflare, que además descarta el <code translate="no" v-pre>Range</code> de la primera lectura de un archivo, así que cada inicio de reproducción descarga el archivo entero en tu app.</li>
+<li><strong>Túnel de Cloudflare.</strong> Cada byte pasa por Cloudflare, que además descarta el <code translate="no" v-pre>Range</code> de la primera lectura de un archivo, así que cada inicio de reproducción descarga el archivo entero desde tu app.</li>
 <li><strong>Tailscale Funnel, ngrok y otros túneles alojados.</strong> Limitan el ancho de banda o los datos mensuales, que una película consume enseguida. Tailscale Funnel además publica todo rex, incluida la API del feed: cualquiera en internet podría añadir o borrar cosas de tu biblioteca.</li>
 <li><strong>Abrir el puerto 32400 sin rex-direct ni un certificado propio.</strong> Las apps de Plex recibirían una dirección HTTP sin cifrar, que app.plex.tv rechaza.</li>
 </ul>
@@ -955,7 +955,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 	reverse_proxy 192.168.1.20:32400
 }</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>respond /rex/* 403</code> evita que la API de feeds quede expuesta a internet; tu app sigue conectándose a rex directamente. Luego recarga Caddy (<code translate="no" v-pre>sudo systemctl reload caddy</code> con el paquete de Linux). En macOS y Windows, inicia <code translate="no" v-pre>caddy run</code> en su carpeta y mantenlo en marcha igual que el <doc-anchor-trigger to="#step-1-install-rex">paso 1</doc-anchor-trigger> mantiene rex; en Windows, además permite el puerto TCP 443 en el firewall, como hace el paso 1 con el 32400. Después termina el comando de inicio de rex con <code translate="no" v-pre>--announce-url https://rex.example.com:443</code> y reinicia rex.</p>
+<p><code translate="no" v-pre>respond /rex/* 403</code> evita que la API de feeds quede expuesta a internet; tu app sigue conectándose a rex directamente. Luego recarga Caddy (<code translate="no" v-pre>sudo systemctl reload caddy</code> con el paquete de Linux). En macOS y Windows, en su lugar, inicia <code translate="no" v-pre>caddy run</code> en su carpeta y mantenlo en marcha igual que el <doc-anchor-trigger to="#step-1-install-rex">paso 1</doc-anchor-trigger> mantiene rex; en Windows, además permite el puerto TCP 443 en el firewall, como hace el paso 1 con el 32400. Después termina el comando de inicio de rex con <code translate="no" v-pre>--announce-url https://rex.example.com:443</code> y reinicia rex.</p>
 <h3 id="a-small-vps">Un VPS pequeño</h3>
 <p>Para una conexión sin IP pública, o cuando miras en redes sin IPv6, el VPS transporta todo el streaming, en lugar de <doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct sobre IPv6</doc-anchor-trigger>. rex no tiene relay ni lo tendrá, así que un servidor que alquiles hace de tu router: tiene la IP pública, y un túnel desde la máquina de rex lleva todo hasta rex. Sirve cualquier VPS con IPv4 pública, por unos pocos euros al mes. <strong>Elige uno cuyo tráfico mensual cubra lo que ves fuera de casa:</strong> cada byte pasa por él, y un plan con poco límite de datos se quedará sin cuota.</p>
 <p>Necesitas la IP del VPS (<code translate="no" v-pre>1.2.3.4</code> más abajo), los puertos 443, 80 y 7000 abiertos en él, y una cadena aleatoria larga para el túnel (<code translate="no" v-pre>openssl rand -hex 32</code>).</p>

@@ -11,7 +11,7 @@ Quatro coisas para saber antes de começar:
 - **Seu app decide o que cada arquivo é.** Ele diz se um arquivo é um filme ou um episódio, a qual título ele pertence (pelo id do IMDb e do TMDB) e, no caso de um episódio, a temporada e o número. O rex nunca adivinha pelo nome do arquivo.
 - **O Plex descreve o conteúdo.** Quando o rex está em uma conta Plex, ele mostra cada título com o nome, o pôster, a sinopse e os nomes dos episódios que os metadados próprios do Plex têm para esses ids. Para coisas que nenhum agente do Plex conhece, seu app dá o nome por conta própria: veja [Criando addons para o rex](addons.md).
 
-O rex é gratuito para uso pessoal (PolyForm Noncommercial): não há plano de patrocinador e você não precisa de conta para baixá-lo. Veja [rex.debridmediamanager.com](https://rex.debridmediamanager.com/pt/). Só tem celular ou TV box? [rex para Android](android.md) roda o rex e os addons nele. Para patrocinadores, o [zurg+rex](../zurg/guides/android.md), um servidor Plex no seu celular, também conecta sua biblioteca debrid e Usenet ao rex.
+O rex é gratuito para uso pessoal (PolyForm Noncommercial): você não precisa de plano de patrocinador nem de conta para baixá-lo. Veja [rex.debridmediamanager.com](https://rex.debridmediamanager.com/pt/). Só tem celular ou TV box? [rex para Android](android.md) roda o rex e os addons nele. Para patrocinadores, o [zurg+rex](../zurg/guides/android.md), um servidor Plex no seu celular, também conecta sua biblioteca debrid e Usenet ao rex.
 
 ## Antes de começar {#before-you-start}
 
@@ -36,7 +36,7 @@ Passe esta lista para quem faz o seu app. A referência da API do próprio rex e
 | Registrar no rex | `PUT /rex/sources/<name>` (letras, dígitos, `-` e `_`) com `{"url": ...}` e, se tiver login, `"user"` e `"password"` ou `"bearer"`, nunca dentro da url. De novo sempre que iniciar | O rex não tem de onde ler |
 | Enviar todos os arquivos que tiver | `POST /rex/feed/<name>/items`, algumas centenas de arquivos por requisição | O rex fica vazio |
 | Enviar a saída do ffprobe de cada arquivo | O JSON do `-show_format -show_streams` do ffprobe, completo, como `media_info` | O arquivo fica **retido**: armazenado mas não mostrado, porque os apps do Plex se recusam a tocar um arquivo sem ele |
-| Dizer o que cada arquivo é | `kind` (`movie`, `episode` ou `extra`) e `ids`: o `imdb` ou `tmdb` do filme ou da **série** (qualquer um basta), nunca o do episódio. Para um episódio, `season` e `episode` no próprio item (ao lado de `kind`, não dentro de `ids`), na numeração do TMDB; `episode_end` para um arquivo que tenha vários episódios | O arquivo fica sem correspondência: um filme com o título do arquivo, um episódio numa série com o nome do lançamento, numerado na ordem do arquivo |
+| Dizer o que cada arquivo é | `kind` (`movie`, `episode` ou `extra`) e `ids`: o `imdb` ou `tmdb` do filme ou da **série** (qualquer um basta), nunca o do episódio. Para um episódio, `season` e `episode` no próprio item (ao lado de `kind`, não dentro de `ids`), na numeração do TMDB; `episode_end` para um arquivo que tenha vários episódios | O arquivo fica sem correspondência: um filme com o título do arquivo, um episódio numa série com o nome do lançamento, numerado na ordem dos arquivos |
 | Manter o mesmo `id` para um arquivo para sempre | Mesmo quando ele for renomeado | Um arquivo renomeado vira um novo título e perde o histórico de exibição |
 | Enviar as mudanças conforme acontecem | O mesmo `POST` para arquivos novos ou alterados, `DELETE /rex/feed/<name>/items` para os removidos | A biblioteca fica desatualizada |
 | Enviar a biblioteca inteira de vez em quando | `PUT /rex/feed/<name>/snapshot`. O rex remove tudo o que o snapshot não citar | Arquivos que seu app perdeu de vista continuam no rex |
@@ -268,14 +268,14 @@ Stop-Process -InputObject $server
 **Se não der certo.**
 
 - `"held":1`: o `media_info` está faltando ou não tem streams. Confira se o `ffprobe` imprimiu JSON para o arquivo.
-- Uma resposta com `rejected`: o arquivo não é um vídeo pela extensão, é uma amostra, não tem `id` ou `path`, tem um caminho malformado, ou outro `id` já usa o seu path. A resposta e o log do rex mostram cada motivo.
+- Uma resposta com `rejected`: o arquivo não é um vídeo pela extensão, é uma amostra, não tem `id` ou `path`, tem um caminho malformado, ou outro `id` já usa o seu caminho. A resposta e o log do rex mostram cada motivo.
 - `404 no such source`: o `PUT /rex/sources/test` não aconteceu antes.
 
 ## Passo 3. Adicione a uma conta Plex {#step-3-add-it-to-a-plex-account}
 
 **O que faz.** Registra o rex em uma conta do Plex, como você faria com um Plex Media Server de verdade, e compartilha com a sua própria conta.
 
-**Por que importa.** O rex pega o nome, o pôster, a sinopse e os nomes dos episódios de cada título a partir dos próprios metadados do Plex, e só consegue consultar o Plex depois que ele está em uma conta. Tudo o que o seu app envia antes da reivindicação recebe nome assim que chega, e o Fix Match não tem nada para oferecer até lá. Essa etapa também remove o aviso "unclaimed" e é necessária antes de [usar o rex fora da sua casa](#use-it-outside-your-home-optional).
+**Por que importa.** O rex pega o nome, o pôster, a sinopse e os nomes dos episódios de cada título a partir dos próprios metadados do Plex, e só consegue consultar o Plex depois que ele está em uma conta. Tudo o que o seu app envia antes da reivindicação recebe nome assim que a reivindicação é concluída, e o Fix Match não tem nada para oferecer até lá. Essa etapa também remove o aviso "unclaimed" e é necessária antes de [usar o rex fora da sua casa](#use-it-outside-your-home-optional).
 
 **Use uma conta nova do Plex para isso, não a sua.** O rex não é feito pelo Plex, e o Plex pode tomar medidas contra uma conta que registre o rex. Mantenha a sua conta principal, com o histórico de exibição, os amigos e qualquer Plex Pass, fora do alcance: crie uma conta gratuita nova em [plex.tv](https://www.plex.tv) com um endereço de e-mail que você não use em outro lugar, registre o rex nessa conta e compartilhe o rex com a sua própria conta. Assim você assiste logado como você mesmo, do mesmo jeito que assistiria ao servidor de um amigo. O rex não reproduz nada enquanto essa etapa não estiver concluída.
 
@@ -415,7 +415,7 @@ Seja qual for a opção escolhida, tudo o que você assistir fora de casa sai pe
 
 Não recomendado:
 
-- **Cloudflare tunnel.** Cada byte passa pela Cloudflare, que também descarta o `Range` da primeira leitura de um arquivo, então cada início de reprodução baixa o arquivo inteiro para o seu app.
+- **Cloudflare tunnel.** Cada byte passa pela Cloudflare, que também descarta o `Range` da primeira leitura de um arquivo, então cada início de reprodução puxa o arquivo inteiro do seu app.
 - **Tailscale Funnel, ngrok e outros túneis hospedados.** Eles limitam a largura de banda ou o volume mensal de dados, que um filme consome rapidamente. O Tailscale Funnel também publica todo o rex, incluindo a API de feed: qualquer pessoa na internet poderia adicionar ou apagar itens da sua biblioteca.
 - **Fazer port forward da porta 32400 sem rex-direct ou um certificado próprio.** Os apps do Plex receberiam um endereço HTTP simples, que o app.plex.tv recusa.
 
@@ -469,7 +469,7 @@ rex.example.com {
 }
 ```
 
-`respond /rex/* 403` impede que a API de feed fique exposta na internet; seu app continua acessando o rex diretamente. Depois, recarregue o Caddy (`sudo systemctl reload caddy` com o pacote do Linux). No macOS e no Windows, inicie o `caddy run` na pasta dele e mantenha-o rodando do mesmo jeito que o [passo 1](#step-1-install-rex) mantém o rex rodando; no Windows, libere também a porta TCP 443 no firewall, como o passo 1 faz com a 32400. Em seguida, termine o comando de inicialização do rex com `--announce-url https://rex.example.com:443` e reinicie o rex.
+`respond /rex/* 403` impede que a API de feed fique exposta na internet; seu app continua acessando o rex diretamente. Depois, recarregue o Caddy (`sudo systemctl reload caddy` com o pacote do Linux). No macOS e no Windows, em vez disso, inicie o `caddy run` na pasta dele e mantenha-o rodando do mesmo jeito que o [passo 1](#step-1-install-rex) mantém o rex rodando; no Windows, libere também a porta TCP 443 no firewall, como o passo 1 faz com a 32400. Em seguida, termine o comando de inicialização do rex com `--announce-url https://rex.example.com:443` e reinicie o rex.
 
 ### Um VPS pequeno {#a-small-vps}
 
@@ -533,7 +533,7 @@ O rex imprime isso a cada inicialização. Problemas aparecem depois como `heart
 
 ## Seu histórico de exibição de outro servidor Plex (opcional) {#your-watch-history-from-another-plex-server-optional}
 
-Já assistiu no outro servidor Plex antes? Depois que sua biblioteca estiver no rex, [Traga seu histórico de exibição](import-watched.md) copia o que você assistiu, onde parou e suas avaliações com estrelas de lá, para cada pessoa separadamente.
+Já assistiu em outro servidor Plex antes? Depois que sua biblioteca estiver no rex, [Traga seu histórico de exibição](import-watched.md) copia o que você assistiu, onde parou e suas avaliações com estrelas de lá, para cada pessoa separadamente.
 
 ## Convertendo vídeo (opcional) {#converting-video-optional}
 
@@ -640,7 +640,7 @@ Para atualizar, use `docker compose pull && docker compose up -d`. A imagem já 
 
 ## Mantenha a porta privada {#keep-the-port-private}
 
-A API de feed do rex não pede senha. Ela só responde a essa API a partir desta máquina, da sua rede doméstica (10.x, 172.16-31.x, 192.168.x, 169.254.x e endereços IPv6 privados) e do Tailscale (100.64-127.x). Para todo mundo else, ela age como se a API nem existisse. Por isso, encaminhar a porta do rex para o [rex-direct](#rex-direct), ou deixar entrar por IPv6, não a abre. Um roteador que dá aos visitantes de fora o próprio endereço faz com que eles pareçam locais, e isso abre o feed para a internet. Por isso, seu app precisa enviar os dados a partir de uma dessas redes. Atrás de um roteador doméstico, um dispositivo com endereço IPv6 dentro da faixa da sua rede doméstica também conta, então um nome de host que resolve para o IPv6 do rex funciona em casa. Em um VPS, use um endereço de rede privada para se referir ao rex. Um proxy na máquina do rex parece local para o rex, então mantenha `/rex/*` bloqueado em qualquer proxy voltado para a internet, como faz o exemplo do [Caddy](#caddy).
+A API de feed do rex não pede senha. Ela só responde a essa API a partir desta máquina, da sua rede doméstica (10.x, 172.16-31.x, 192.168.x, 169.254.x e endereços IPv6 privados) e do Tailscale (100.64-127.x). Para todos os outros, ela age como se a API nem existisse. Por isso, encaminhar a porta do rex para o [rex-direct](#rex-direct), ou deixar entrar por IPv6, não a abre. Um roteador que dá aos visitantes de fora o próprio endereço faz com que eles pareçam locais, e isso abre o feed para a internet. Por isso, seu app precisa enviar os dados a partir de uma dessas redes. Atrás de um roteador doméstico, um dispositivo com endereço IPv6 dentro da faixa da sua rede doméstica também conta, então um nome de host que resolve para o IPv6 do rex funciona em casa. Em um VPS, use um endereço de rede privada para se referir ao rex. Um proxy na máquina do rex parece local para o rex, então mantenha `/rex/*` bloqueado em qualquer proxy voltado para a internet, como faz o exemplo do [Caddy](#caddy).
 
 ## Atualizando {#updating}
 
