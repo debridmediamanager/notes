@@ -275,7 +275,7 @@ Stop-Process -InputObject $server
 
 **何をするか。** 本物の Plex Media Server を登録するのと同じ手順で、rex を Plex アカウントに登録し、自分のアカウントと共有します。
 
-**なぜ重要か。** rex は、すべてのタイトルの名前、ポスター、あらすじ、エピソード名を Plex 自身のメタデータから取得します。Plex にはアカウントに登録されてからしか問い合わせできないことがあります。登録前にアプリが送ったものは、届いた時点で名前が付けられるので、それまで Fix Match には何も表示されません。また、この登録で "unclaimed" の通知も消え、[自宅の外で rex を使う](#use-it-outside-your-home-optional)ためにも必要です。
+**なぜ重要か。** rex は、すべてのタイトルの名前、ポスター、あらすじ、エピソード名を Plex 自身のメタデータから取得します。Plex に問い合わせてよいのは、アカウントに登録されてからだけです。登録前にアプリが送ったものは、登録が完了するとすぐに名前が付けられます。それまで Fix Match には何も表示されません。また、この登録で "unclaimed" の通知も消え、[自宅の外で rex を使う](#use-it-outside-your-home-optional)ためにも必要です。
 
 **このためには、自分のアカウントではなく新しい Plex アカウントを使ってください。** rex は Plex が作ったものではなく、rex を登録したアカウントに対して Plex が措置を取る可能性があります。そこで、視聴履歴、友達、Plex Pass を含む本来のアカウントは守ってください。[plex.tv](https://www.plex.tv) で、ほかで使っていないメールアドレスを使って無料の新しいアカウントを作成し、そのアカウントに rex を登録して、rex を自分のアカウントと共有します。こうすると、友達のサーバーを見るのと同じように、自分のアカウントでサインインして視聴できます。この手順を終えるまで、rex は何も再生しません。
 
@@ -399,11 +399,11 @@ Docker の場合、ファイルは `~/rex/config` にあり、root だけが読�
 
 **これは何をするか。** rex に、家の外にいる Plex アプリから届く HTTPS アドレスを与え、その情報を plex.tv に伝えます。
 
-**なぜ重要か。** 家の外では、app.plex.tv は HTTPS アドレスにしか接続できず、他の Plex アプリも HTTPS を優先します。本物の Plex サーバーなら Plex のリレーに切り替えられますが、rex はそれができません。そのため、接続方法は自分で選ぶ必要があります。rex は先に [claimed](#step-3-add-it-to-a-plex-account) しておいてください。インターネットに面したプロキシを使う場合は、`/rex/` をブロックしてください。詳しくは [ポートを非公開にする](#keep-the-port-private) を見てください。
+**なぜ重要か。** 家の外では、app.plex.tv は HTTPS アドレスにしか接続できず、他の Plex アプリも HTTPS を優先します。本物の Plex サーバーなら Plex のリレーに切り替えられますが、rex はそれができません。そのため、接続方法は自分で選ぶ必要があります。rex は先に [Plex アカウントに登録（claim）](#step-3-add-it-to-a-plex-account)しておいてください。インターネットに面したプロキシを使う場合は、`/rex/` をブロックしてください。詳しくは [ポートを非公開にする](#keep-the-port-private) を見てください。
 
 **Plex Pass。** Plex Web は、どちらのアカウントにも Plex Pass や Remote Watch Pass がなくても、家の外で再生できます。他の Plex アプリは、家の外での動作をまだテストしていません。
 
-どの方法を選んでも、家の外で見るデータはすべて、自宅回線の**アップロード**速度を通ります。目安として、20 Mbit/s のアップロードで 1080p WEB-DL 1本は流せますが、リミックスは無理です。
+どの方法を選んでも、家の外で見るデータはすべて、自宅回線の**アップロード**速度を通ります。目安として、20 Mbit/s のアップロードで 1080p WEB-DL 1本は流せますが、リマックスは無理です。
 
 | 自分の環境 | 使う方法 | 理由 |
 |---|---|---|
@@ -415,7 +415,7 @@ Docker の場合、ファイルは `~/rex/config` にあり、root だけが読�
 
 おすすめしないもの:
 
-- **Cloudflare tunnel。** すべてのデータが Cloudflare を通ります。さらに、ファイルの最初の読み込みで使われる `Range` が落とされるため、再生を始めるたびにアプリがファイル全体を取り直します。
+- **Cloudflare tunnel。** すべてのデータが Cloudflare を通ります。さらに、ファイルの最初の読み込みで使われる `Range` が落とされるため、再生を始めるたびにアプリからファイル全体が引き出されます。
 - **Tailscale Funnel、ngrok などのホスト型トンネル。** 帯域や月間データ量に上限があり、映画1本でもすぐに使い切ってしまいます。また Tailscale Funnel は、フィード API を含む rex 全体を公開します。インターネット上の誰もがライブラリに追加したり削除したりできてしまいます。
 - **rex-direct や自分の証明書なしでポート 32400 を転送する。** Plex アプリは平文の HTTP アドレスを受け取ることになり、app.plex.tv はそれを拒否します。
 
@@ -473,7 +473,7 @@ rex.example.com {
 
 ### 小さな VPS {#a-small-vps}
 
-接続に公開IPがまったくない場合や、IPv6が使えないネットワークで視聴する場合は、すべてのストリームをVPSが中継します。これは[IPv6経由のrex-direct](#rex-direct-over-ipv6)の代わりになります。rexには中継機能がなく、今後も追加される予定はありません。そのため、レンタルしたサーバーがルーターの役割を果たします。公開IPを持ち、rexマシンからのトンネルがすべての通信をrexへ届けます。公開IPv4があるVPSなら何でも使えて、月数ユーロで済みます。**自宅の外で視聴する分の月間トラフィックをカバーできるプランを選んでください。** すべてのデータがこのVPSを通るため、データ量の上限が少ないプランだとすぐに使い切ってしまいます。
+接続に公開IPがまったくない場合や、IPv6が使えないネットワークで視聴する場合は、すべてのストリームをVPSが中継します。これは[IPv6経由のrex-direct](#rex-direct-over-ipv6)の代わりになります。rexには中継機能がなく、今後も追加されることはありません。そのため、レンタルしたサーバーがルーターの役割を果たします。公開IPを持ち、rexマシンからのトンネルがすべての通信をrexへ届けます。公開IPv4があるVPSなら何でも使えて、月数ユーロで済みます。**自宅の外で視聴する分の月間トラフィックをカバーできるプランを選んでください。** すべてのデータがこのVPSを通るため、データ量の上限が少ないプランだとすぐに使い切ってしまいます。
 
 必要なものは、VPSのIP(以下では`1.2.3.4`)、VPSで開放するポート443、80、7000、そしてトンネル用の長いランダム文字列(`openssl rand -hex 32`で生成)です。
 
@@ -560,7 +560,7 @@ B=$( [ "$(uname -m)" = aarch64 ] && echo linuxarm64 || echo linux64 )
 mkdir -p ~/rex/ffmpeg && curl -fL "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v8.1.3-1/jellyfin-ffmpeg_8.1.3-1_portable_${B}-gpl.tar.xz" | tar xJ -C ~/rex/ffmpeg
 ```
 
-Intel または AMD のグラフィックスチップを使っている場合は、`sudo usermod -aG render "$USER"` も実行し、サービスがそのグループを持てるように再起動してください。LXC の場合は、GPU をパススルーしてください。チップがあると変換は速くなります。チップがなければ、rex はプロセッサーを使います。Intel でも AMD でもない場合、rex は NVIDIA カードのエンコーダーも試します。Intel の場合、`sudo apt install intel-opencl-icd` を実行すると、HDR と Dolby Vision もチップ上で変換できます。小型の Intel なら、4K でおおよそリアルタイムで変換できます。入れなければ、それらはプロセッサーで変換されます。低消費電力の Intel では、4K をリアルタイムで変換するのは難しいです。
+Intel または AMD のグラフィックスチップを使っている場合は、`sudo usermod -aG render "$USER"` も実行し、サービスがそのグループを持てるように再起動してください。LXC の場合は、GPU をパススルーしてください。チップがあると変換は速くなります。チップがなければ、rex はプロセッサーを使います。Intel でも AMD でもない場合、rex は NVIDIA カードのエンコーダーも試します。Intel の場合、`sudo apt install intel-opencl-icd` を実行すると、HDR と Dolby Vision もチップ上で変換できます。小型の Intel なら、4K でおおよそリアルタイムで変換できます。入れなければ、それらはプロセッサーで変換されます。低消費電力の Intel では、4K をリアルタイムで変換することはできません。
 +++ macOS
 ポータブル版は `~/rex/ffmpeg` に置いてください。rex はこの場所を探します。
 
@@ -603,9 +603,9 @@ Windows では、NVIDIA カードがあればそのエンコーダーで変換�
 
 ## 映画と TV の機能 {#movie-and-tv-capabilities}
 
-Downloads、イントロとクレジットの検出、シークサムネイル、その他の Plex サーバー機能と、その設定は、[rexのセットアップガイド](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#movie-and-tv-capabilities)に載っています。音楽とライブ TV は、それを送ってくれるソースから届きます（[rexの制限事項](https://github.com/debridmediamanager/rex#limits)）。たとえばライブチャンネルなら[rex-live-sports](https://github.com/debridmediamanager/rex-live-sports)を使います。DVR はないので、録画はできません。写真は、写真を送ってくるソースからのみ届きます（[フィード API](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md#photos)）。たとえば zurg 経由のコミックブックです。Plex Web では表示されますが、Plex for Android には写真ライブラリが表示されません。
+ダウンロード、イントロとクレジットの検出、シークサムネイル、その他の Plex サーバー機能と、その設定は、[rexのセットアップガイド](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#movie-and-tv-capabilities)に載っています。音楽とライブ TV は、それを送ってくれるソースから届きます（[rexの制限事項](https://github.com/debridmediamanager/rex#limits)）。たとえばライブチャンネルなら[rex-live-sports](https://github.com/debridmediamanager/rex-live-sports)を使います。DVR はないので、録画はできません。写真は、写真を送ってくるソースからのみ届きます（[フィード API](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md#photos)）。たとえば zurg 経由のコミックブックです。Plex Web では表示されますが、Plex for Android には写真ライブラリが表示されません。
 
-共有 debrid 再生では、デフォルトのプロキシモードのままにしてください。Real-Debrid は、ダウンロードを行う各ダウンローダーのパブリック IP を追跡します。1 つのアカウントを複数の IP から使うと、ダウンロードが成功していても共有に関する警告が出ることがあります。TorBox のダウンロード URL には API キー全体が含まれています。そのためリダイレクトすると、すべてのクライアントと共有ユーザーアカウントがアクセスでき、削除もできてしまいます。アプリにプロバイダーからダウンロードさせる前に、[リダイレクトのリスクとセットアップ](direct-download.md#before-you-start)を必ず読んでください。
+共有 debrid 再生では、デフォルトのプロキシモードのままにしてください。Real-Debrid は、ダウンロードを行う各ダウンローダーのパブリック IP を追跡します。1 つのアカウントを複数の IP から使うと、ダウンロードが成功していても共有に関する警告が出ます。TorBox のダウンロード URL には API キー全体が含まれています。そのためリダイレクトすると、すべてのクライアントと共有ユーザーアカウントがアクセスでき、削除もできてしまいます。アプリにプロバイダーからダウンロードさせる前に、[リダイレクトのリスクとセットアップ](direct-download.md#before-you-start)を必ず読んでください。
 
 ## Docker で rex を実行 {#run-rex-in-docker}
 
@@ -635,7 +635,7 @@ docker compose up -d
 docker compose logs -f rex
 ```
 
-[手順 1](#step-1-install-rex) と同じログが表示されるはずです。そのあとは、上と同じように手順 2 から 5 を進めてください。アプリもコンテナで動かしている場合は、rex がマシンから到達できるアドレスを登録する必要があります。他のコンテナからしか見えないアドレスではだめです。
+[手順 1](#step-1-install-rex) と同じログが表示されるはずです。そのあとは、上と同じように手順 2 から 5 を進めてください。アプリもコンテナで動かしている場合は、アプリは、rex がマシンから到達できるアドレスを登録する必要があります。他のコンテナからしか見えないアドレスではだめです。
 
 更新するには `docker compose pull && docker compose up -d` を実行します。イメージには jellyfin-ffmpeg が含まれているので、[動画の変換](#converting-video-optional) にはグラフィックチップを渡すだけで済みます。HTTPS も上と同じように使えます。Tailscale、Caddy、frp はマシン上で動かし、`--announce-url ...` は compose ファイルの `command:` に書きます。
 

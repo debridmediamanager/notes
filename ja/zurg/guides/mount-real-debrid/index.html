@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850220111579">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850222000089">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850220111579" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850222000089" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850220111579" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850222000089" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850220111579" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850220111579" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850222000089" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850222000089" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -545,47 +545,55 @@ ls /mnt/zurg/movies</code></pre>
 </ul>
 <p><a href="../../../dmm/">DMM</a> やほかの方法で Real-Debrid に追加したものは、自動的にフォルダへ表示されます。</p>
 <h2 id="when-something-is-wrong">問題が起きたとき</h2>
-<retype-table copy-text="| 見えるもの | やること |
+<retype-table copy-text="| 見えるもの | 対処 |
 |---|---|
-| zurg のログ: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | トークンが間違っているか、途中で切れています。[real-debrid.com/apitoken](https://real-debrid.com/apitoken) からもう一度コピーして、`config.yml` に貼り直してください。 |
-| zurg のログ: `Config failed to load` | `config.yml` にタイプミスがあります。よくあるのは、貼り付けた行が前の行の末尾にくっついてしまうケースです。設定はすべて、それぞれ別の行に書く必要があります。 |
-| zurg は動いているのに、フォルダやドライブが空のまま | `rclone_enabled: true` が抜けています。これがないと zurg は WebDAV を提供するだけで、何もマウントしません。追加して、zurg を起動し直してください。 |
-| Linux で Plex から見るとフォルダが空っぽ | Plex は別のユーザーとして動いています。手順 1 のように `/etc/fuse.conf` に `user_allow_other` を追加してから、zurg を再起動してください。 |
-| Docker で zurg を再起動すると、Plex のコンテナからフォルダが見えなくなる | 上で説明したように、そのコンテナには `rslave` を付けてフォルダを渡してください。 |">
+| zurg のログ: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | トークンが間違っているか、途中で切れています。[real-debrid.com/apitoken](https://real-debrid.com/apitoken) からもう一度コピーし、`config.yml` に貼り直してください。 |
+| zurg のログ: `Config failed to load` | `config.yml` にタイプミスがあります。よくあるのは、貼り付けた行が直前の行の末尾にくっついているケースです。設定はすべて、それぞれ独立した行に書く必要があります。 |
+| zurg は動いているのに、フォルダやドライブが空のまま | `rclone_enabled: true` が抜けています。これがないと zurg は WebDAV を提供するだけで、何もマウントしません。追加して zurg を再起動してください。 |
+| Linux で Plex から見るとフォルダが空 | Plex は別のユーザーとして動いています。手順 1 のとおり `/etc/fuse.conf` に `user_allow_other` を追加して、zurg を再起動してください。 |
+| Docker で zurg を再起動すると、Plex のコンテナからフォルダが消える | 前述のとおり、そのコンテナには `rslave` を指定してフォルダを渡してください。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>見えるもの</th>
-<th>やること</th>
+<th>対処</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>zurg のログ: <code translate="no" v-pre>Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds</code></td>
-<td>トークンが間違っているか、途中で切れています。<a href="https://real-debrid.com/apitoken">real-debrid.com/apitoken</a> からもう一度コピーして、<code translate="no" v-pre>config.yml</code> に貼り直してください。</td>
+<td>トークンが間違っているか、途中で切れています。<a href="https://real-debrid.com/apitoken">real-debrid.com/apitoken</a> からもう一度コピーし、<code translate="no" v-pre>config.yml</code> に貼り直してください。</td>
 </tr>
 <tr>
 <td>zurg のログ: <code translate="no" v-pre>Config failed to load</code></td>
-<td><code translate="no" v-pre>config.yml</code> にタイプミスがあります。よくあるのは、貼り付けた行が前の行の末尾にくっついてしまうケースです。設定はすべて、それぞれ別の行に書く必要があります。</td>
+<td><code translate="no" v-pre>config.yml</code> にタイプミスがあります。よくあるのは、貼り付けた行が直前の行の末尾にくっついているケースです。設定はすべて、それぞれ独立した行に書く必要があります。</td>
 </tr>
 <tr>
 <td>zurg は動いているのに、フォルダやドライブが空のまま</td>
-<td><code translate="no" v-pre>rclone_enabled: true</code> が抜けています。これがないと zurg は WebDAV を提供するだけで、何もマウントしません。追加して、zurg を起動し直してください。</td>
+<td><code translate="no" v-pre>rclone_enabled: true</code> が抜けています。これがないと zurg は WebDAV を提供するだけで、何もマウントしません。追加して zurg を再起動してください。</td>
 </tr>
 <tr>
-<td>Linux で Plex から見るとフォルダが空っぽ</td>
-<td>Plex は別のユーザーとして動いています。手順 1 のように <code translate="no" v-pre>/etc/fuse.conf</code> に <code translate="no" v-pre>user_allow_other</code> を追加してから、zurg を再起動してください。</td>
+<td>Linux で Plex から見るとフォルダが空</td>
+<td>Plex は別のユーザーとして動いています。手順 1 のとおり <code translate="no" v-pre>/etc/fuse.conf</code> に <code translate="no" v-pre>user_allow_other</code> を追加して、zurg を再起動してください。</td>
 </tr>
 <tr>
-<td>Docker で zurg を再起動すると、Plex のコンテナからフォルダが見えなくなる</td>
-<td>上で説明したように、そのコンテナには <code translate="no" v-pre>rslave</code> を付けてフォルダを渡してください。</td>
+<td>Docker で zurg を再起動すると、Plex のコンテナからフォルダが消える</td>
+<td>前述のとおり、そのコンテナには <code translate="no" v-pre>rslave</code> を指定してフォルダを渡してください。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>それでも解決しない場合は、<a href="https://discord.com/invite/7u4YjMThXP">Discord</a> の <strong>zurg-support</strong> フォーラムで聞いてください。何を書けばいいかは <a href="../../../guides/remote-help/">ヘルプの入手方法</a> に書いてあります。</p>
+<h3 id="the-dashboard-never-opens-and-the-network-test-keeps-retrying">ダッシュボードが開かず、ネットワークテストが再試行を繰り返す</h3>
+<p>zurg の <code translate="no" v-pre>logs/zurg.log</code> に <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code> が繰り返し出ている場合、公開されている Linux バイナリが起動時のネットワークテストを待っている状態です。このガイドのネットワーク設定のデフォルトを使っている v1.0.0 または v1.0.1 のネイティブインストールなら、テストを個別に実行し、その結果を zurg に使わせることができます。このコマンドはシステムの DNS 設定と <code translate="no" v-pre>PROXY</code> 環境変数を使います。<code translate="no" v-pre>config.yml</code> でプロキシや DNS サーバーを設定している場合、このコマンドは別の経路をテストする可能性があります。</p>
+<ol>
+<li>zurg を停止します。後の手順 5 の Linux サービスなら <code translate="no" v-pre>systemctl --user stop zurg</code> を実行します。ターミナルで起動した場合は <code translate="no" v-pre>Ctrl+C</code> を押します。</li>
+<li>zurg の通常の作業ディレクトリ（このガイドでは <code translate="no" v-pre>cd ~/zurg</code>）から、同じユーザーで <code translate="no" v-pre>./zurg network-test</code> を実行します。結果は <code translate="no" v-pre>data/</code> に書き込まれます。<code translate="no" v-pre>Network test completed!</code> と表示されるまで待ちます。<code translate="no" v-pre>Server list tested</code> の行で、使用している IP バージョンに対応する番号付きのホストを確認します。単独のコマンドはアカウントのトークンなしで実行されるため、到達可能な geo ホストが 0 件なのは想定どおりです。レイテンシーの確認にフォールバックした場合は、代わりに <code translate="no" v-pre>Found</code> のホスト数を確認します。</li>
+<li>いつもの方法で zurg を起動します（サービスなら <code translate="no" v-pre>systemctl --user start zurg</code>、ターミナルなら <code translate="no" v-pre>./zurg</code>）。<code translate="no" v-pre>logs/zurg.log</code> に <code translate="no" v-pre>Using cached network test results</code> があるかを確認し、ダッシュボードを開きます。それでも再試行が続く場合は、サポートに質問する際に <code translate="no" v-pre>logs/network-test.log</code> のホスト数やフォールバックのメッセージを含めてください。</li>
+</ol>
+<p>デフォルトの 24 時間のテスト間隔はそのままにしておいてください。そうすると、動作中のサービスがご自身のアカウントを使って地域のホストを確認できます。後で再起動した際にもまた止まる場合は、同じ手順を繰り返してください。</p>
+<p>それでも解決しない場合は、<a href="https://discord.com/invite/7u4YjMThXP">Discord</a> の <strong>zurg-support</strong> フォーラムで質問してください。<a href="../../../guides/remote-help/">ヘルプの求め方</a> に、含めるべき情報が書かれています。</p>
 <h2 id="questions">よくある質問</h2>
 <h3 id="is-zurg-free">zurg は無料ですか？</h3>
 <p>Real-Debrid なら、はい。zurg の公開ビルド v1.0.1 は無料で、対応しているのは Real-Debrid だけです。TorBox、その他の debrid サービス、Usenet は、<a href="https://gatekeeper.debridmediamanager.com/">スポンサー</a> 向けのナイトリービルドに入っています。</p>

@@ -169,13 +169,23 @@ Apa pun yang kamu tambahkan ke Real-Debrid dari [DMM](../../dmm/index.md) atau t
 
 | Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| Log zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | Token salah atau terpotong. Salin ulang dari [real-debrid.com/apitoken](https://real-debrid.com/apitoken) ke `config.yml`. |
-| Log zurg: `Config failed to load` | `config.yml` ada salah ketik. Yang sering terjadi adalah baris yang di-paste menempel di ujung baris sebelumnya. Setiap pengaturan harus punya barisnya sendiri. |
-| zurg berjalan, tapi folder atau drive tetap kosong | `rclone_enabled: true` belum ada. Tanpa itu zurg hanya menyajikan WebDAV dan tidak me-mount apa pun. Tambahkan lalu jalankan zurg lagi. |
-| Di Linux, Plex melihat folder kosong | Plex berjalan sebagai pengguna lain. Tambahkan `user_allow_other` ke `/etc/fuse.conf` seperti pada langkah 1, lalu restart zurg. |
-| Di Docker, container Plex kehilangan folder setelah zurg restart | Berikan folder itu ke container tersebut dengan `rslave`, seperti di atas. |
+| Log zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | Token-nya salah atau terpotong. Salin lagi dari [real-debrid.com/apitoken](https://real-debrid.com/apitoken) ke `config.yml`. |
+| Log zurg: `Config failed to load` | Ada salah ketik di `config.yml`. Penyebab umum adalah baris yang tertempel di ujung baris sebelumnya saat ditempel. Setiap pengaturan harus punya barisnya sendiri. |
+| zurg berjalan, tetapi folder atau drive tetap kosong | Baris `rclone_enabled: true` belum ada. Tanpa itu, zurg hanya menyajikan WebDAV dan tidak me-mount apa pun. Tambahkan baris tersebut lalu jalankan ulang zurg. |
+| Di Linux, Plex melihat folder kosong | Plex berjalan dengan user lain. Tambahkan `user_allow_other` ke `/etc/fuse.conf` seperti pada langkah 1, lalu restart zurg. |
+| Di Docker, container Plex kehilangan folder setelah zurg di-restart | Berikan folder itu ke container tersebut dengan `rslave`, seperti yang dijelaskan di atas. |
 
-Masih bermasalah? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Meminta bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
+### Dasbor tidak pernah terbuka dan tes jaringan terus mencoba ulang {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
+
+Jika `logs/zurg.log` terus-menerus menampilkan `No reachable hosts found. Trying again in 5 minutes.`, binary Linux publik sedang menunggu tes jaringan saat startup. Untuk instalasi native v1.0.0 atau v1.0.1 dengan pengaturan jaringan default dari panduan ini, Anda dapat menjalankan tes tersebut secara terpisah dan membiarkan zurg menggunakan hasilnya. Perintahnya memakai pengaturan DNS sistem dan environment variable `PROXY`. Jika Anda mengatur proxy atau server DNS di `config.yml`, perintah ini bisa menguji jalur yang berbeda.
+
+1. Hentikan zurg. Untuk service Linux di langkah 5, jalankan `systemctl --user stop zurg`. Jika Anda memulainya di terminal, tekan `Ctrl+C`.
+2. Dari direktori kerja zurg yang biasa dipakai (`cd ~/zurg` untuk panduan ini), jalankan `./zurg network-test` sebagai user yang sama. Hasilnya ditulis ke `data/`. Tunggu sampai muncul `Network test completed!`. Pada baris `Server list tested`, periksa host bernomor untuk versi IP yang Anda gunakan. Perintah mandiri ini berjalan tanpa token akun Anda, jadi jumlah host geo yang terjangkau bernilai nol itu wajar. Jika ia beralih ke pemeriksaan latensi, cari jumlah host `Found` sebagai gantinya.
+3. Mulai zurg seperti biasa (`systemctl --user start zurg` untuk service, atau `./zurg` di terminal). Periksa `logs/zurg.log` untuk `Using cached network test results` dan buka dashboard. Jika masih mencoba ulang, sertakan jumlah host atau pesan fallback dari `logs/network-test.log` saat meminta bantuan.
+
+Biarkan interval tes default 24 jam tetap aktif agar service yang berjalan dapat memeriksa host regional dengan akun Anda. Jika restart berikutnya macet lagi, ulangi langkah-langkahnya.
+
+Masih macet? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
 
 ## Pertanyaan {#questions}
 

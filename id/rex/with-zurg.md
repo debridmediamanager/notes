@@ -758,7 +758,7 @@ Kalau akun yang dipakai untuk claim rex hilang atau kena banned, atau kamu mau p
 
 ### rex yang mana yang harus saya jalankan? {#which-rex-do-i-run}
 
-rex tidak punya perintah version. Tanggal nightly ada di nama unduhannya (`2026.10.30.0040-nightly`), dan file program juga membawa tanggal yang sama: `ls -l ~/rex/rex` (di Windows `(Get-Item $HOME\rex\rex.exe).LastWriteTime`). Versi Plex yang ditampilkan aplikasi Anda bukan versi rex: rex sengaja melaporkan versi Plex Media Server yang terbaru, sehingga aplikasi menganggapnya sudah up to date, dan **Check for Updates** selalu menyatakan begitu.
+rex tidak punya perintah version. Tanggal nightly ada di nama unduhannya (`2026.10.30.0040-nightly`), dan file program juga membawa tanggal yang sama: `ls -l ~/rex/rex` (di Windows `(Get-Item $HOME\rex\rex.exe).LastWriteTime`). Versi Plex yang ditampilkan aplikasi Anda bukan versi rex: rex sengaja melaporkan versi Plex Media Server yang terbaru, sehingga aplikasi menganggapnya sudah mutakhir, dan **Check for Updates** selalu menyatakan begitu.
 
 ### Mulai dari awal {#start-over}
 

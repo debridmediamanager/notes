@@ -1,36 +1,34 @@
 # zurg+rex 用于 Android 和 Google TV {#zurgrex-for-android-and-google-tv}
 
-zurg+rex 是装在你手机上的 Plex 服务器。zurg 接入你的 debrid 账户和 Usenet，rex 再把它们提供给你家里的每一个 Plex 应用，包括海报、季信息和观看进度。它可以运行在手机、平板、Android TV、Google TV 或 Fire TV 上，不需要电脑。
+zurg+rex 就是一台装在手机上的 Plex 服务器。zurg 接入你的 debrid 账号和 Usenet,rex 则把这些内容提供给家里的每一个 Plex 应用,带海报、季信息和观看进度。它可以运行在手机、平板、Android TV、Google TV 或 Fire TV 上,不需要电脑。
 
-它需要赞助才能使用。不想赞助？[rex 安卓版](../../rex/android.md) 是免费的，播放它的插件提供的内容。
+该应用可以免费下载和分享。要运行它,需要 **zurg 2.0 赞助者权限**,可在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 获取。没有赞助?[rex 安卓版](../../rex/android.md) 免费,可以播放其插件提供的内容。
 
-| 应用本身 | 在 Plex 应用中 | 在其他 Plex 应用中 |
+| 应用本身 | Plex 应用中 | 其他 Plex 应用中 |
 |---|---|---|
-| ![zurg+rex 中的状态页，库已就绪，rex 已登录 Plex](../../assets/zurg/android-status.webp) | ![Plex 应用中的 Big Buck Bunny 详情页，由同一部手机提供](../../assets/zurg/android-plex.webp) | ![Plezy 应用中同一个开放电影库](../../assets/zurg/android-plezy.webp) |
+| ![zurg+rex 的 Status 页面,库已就绪,rex 已登录 Plex](../../assets/zurg/android-status.webp) | ![Plex 应用中的 Big Buck Bunny 详情页,内容来自同一部手机](../../assets/zurg/android-plex.webp) | ![Plezy 应用中同一个开放电影库](../../assets/zurg/android-plezy.webp) |
 
 ## 开始之前 {#before-you-start}
 
 | 你需要 | 原因 |
 |---|---|
-| 运行 Android 8.0 或更新版本的设备 | 手机、平板、Android TV、Google TV 或 Fire TV。Usenet 需要 64 位设备 |
-| 在 GitHub 账号上关联的赞助 | 应用及其引擎从赞助者仓库下载。请在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上赞助并关联 GitHub |
-| 一个网盘账号或一个 Usenet 账号 | zurg 接入的内容来源。TorBox 托管的 NZB（`torbox_nzb`）在 Android 上不可用 |
-| 一个 Plex 账号 | rex 会出现在登录该账号的 Plex 应用中。免费账号即可 |
-| 你的 DMM API key（来自 gatekeeper，可选） | 有了它，更多影片能获取名称和海报 |
+| 一台运行 Android 8.0 或更新版本的设备 | 手机、平板、Android TV、Google TV 或 Fire TV。Usenet 需要 64 位设备 |
+| zurg 2.0 赞助者权限，并已绑定你的 GitHub 账号 | 该应用免费，但其引擎（zurg 和 rex）从赞助者版本发布页下载。请在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上赞助并绑定 GitHub |
+| 一个 debrid 账号或一个 Usenet 账号 | zurg 用来获取内容的来源。Android 上不支持 TorBox 托管的 NZB（`torbox_nzb`） |
+| 一个 Plex 账号 | rex 会出现在已登录该账号的 Plex 应用中。免费账号即可 |
+| 你的 DMM API 密钥，从 gatekeeper 获取（可选） | 有了它，更多影片可以显示名称和海报 |
 
 ## 第 1 步：下载 {#step-1-download-it}
 
-在设备上打开[下载页面](https://zurg.debridmediamanager.com/zh/download.html#android)，使用你的赞助者账号登录 GitHub，然后选择适合其处理器的文件：
+在设备上,下载适合其处理器的文件。无需登录,每个链接始终指向最新的每夜构建版本:
 
-| 你的设备 | 文件 |
+| 你的设备 | 下载 |
 |---|---|
-| 大多数手机、平板和电视盒子（64 位） | `android-arm64-v8a.apk` |
-| 较旧的 32 位手机和电视棒 | `android-armeabi-v7a.apk` |
-| Chromebook 和模拟器 | `android-x86_64.apk` |
+| 大多数手机、平板和电视盒子(64 位) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
+| 较旧的 32 位手机和电视棒 | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebook 和模拟器 | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
 
-同一个文件在手机和电视上都能用。
-
-**GitHub 显示 404？** 你登录的账号还没有赞助者访问权限。如果你刚刚赞助过，请先[接受邀请](https://github.com/debridmediamanager/zurg/invitations)；邀请会在 15 分钟内发出。
+同一个文件在手机和电视上都能用。这些文件也可以在[下载页面](https://zurg.debridmediamanager.com/zh/download.html#android)找到。
 
 ## 第 2 步：安装 {#step-2-install-it}
 
@@ -42,10 +40,12 @@ zurg+rex 是装在你手机上的 Plex 服务器。zurg 接入你的 debrid 账�
 
 打开应用。它显示 **Welcome to zurg+rex.**
 
-1. 按 **Sign in with GitHub**。应用会显示一个代码：按 **Open GitHub**，输入代码并批准。由于赞助者版本是私有的，GitHub 会请求 `repo` 访问权限。
-2. **安装引擎。** 引擎就是 zurg 和 rex 本身，它们单独打包，所以可以独立于应用更新。按 **Install**。Android 会在安装前询问：允许即可。
+1. 按 **Sign in with GitHub**。应用会显示一个代码:按 **Open GitHub**,输入代码并批准。GitHub 会请求 `repo` 访问权限,因为赞助者版本是私有的。
+2. **安装引擎。** 引擎就是 zurg 和 rex 本身,单独打包,这样它们可以与应用分开更新。按 **Install**。Android 会先询问是否安装,允许即可。
 
-**你应该看到的。** **Add your providers.**
+**你应该看到的画面。** **Add your providers.**
+
+**如果提示 "This GitHub account has no zurg 2.0 sponsor access yet"?** 请先在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上赞助并关联该 GitHub 账号。如果你刚刚完成赞助,请先[接受邀请](https://github.com/debridmediamanager/zurg/invitations);邀请最多需要 15 分钟才会发出。然后再次按 **Sign in with GitHub**。
 
 ## 第 4 步：添加你的服务商 {#step-4-add-your-providers}
 

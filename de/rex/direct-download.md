@@ -88,7 +88,7 @@ docker compose restart zurg
 
 ## Schritt 2. Lass rex die Links weitergeben {#step-2-let-rex-pass-the-links-on}
 
-**Was es macht.** rex gibt der App den Link, den deine Quelle ihr geliefert hat, anstatt den Film für sie herunterzuladen.
+**Was es macht.** rex gibt der App den Link, den deine Quelle ihm geliefert hat, anstatt den Film für sie herunterzuladen.
 
 Hänge `--part-mode redirect` (oder `--part-mode redirect-only`) an das Ende des Startbefehls von rex an, starte rex dann neu und öffne sein Log. [rex installieren](any-source.md#step-1-install-rex) zeigt dir, wo der Startbefehl auf deinem System steht und wie du rex neu startest und sein Log ansiehst. Unter Linux steht in der Zeile `ExecStart` in `~/.config/systemd/user/rex.service` danach, und sonst nichts:
 
@@ -145,7 +145,7 @@ Hast du schon `command: --port 32500`? Dann ändere sie zu `command: --port 3250
 |---|---|
 | rex beendet sich mit `invalid choice` bei `--part-mode` | rex ist älter als 2026.10.26. Aktualisiere es, wie im Abschnitt [Aktualisieren](any-source.md#updating) von rex beschrieben |
 | Das Log von rex zeigt `-> 206 len=...` bei jedem Lesevorgang | Die Quelle schickt die Datei noch selbst. Bei zurg: `disable_stream_proxy: true` fehlt in der zurg-Konfiguration, oder zurg wurde nach Schritt 1 nicht neu gestartet |
-| `-> 206 len=...` nur bei manchen Titeln | Diese schickt die Quelle selbst: zurgs Usenet-Dateien oder rex-stremio-Links, die rex weiterleiten muss |
+| `-> 206 len=...` nur bei manchen Titeln | Diese schickt die Quelle selbst: zurgs Usenet-Dateien oder rex-stremio-Links, die rex-stremio weiterleiten muss |
 | `-> 403: the source answered with the bytes, not a link` | `redirect-only` lehnt eine Datei ab, die die Quelle selbst geschickt hat, aus denselben Gründen wie oben |
 | Keine `PART`-Zeilen, während ein Film läuft | Die App spielt eine Konvertierung ab, nicht die Datei selbst. Stelle die Qualität auf Original ein |
 

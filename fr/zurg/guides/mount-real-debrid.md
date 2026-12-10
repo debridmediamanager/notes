@@ -169,13 +169,23 @@ Ce que vous ajoutez à Real-Debrid depuis [DMM](../../dmm/index.md) ou ailleurs 
 
 | Ce que vous voyez | Quoi faire |
 |---|---|
-| Journal de zurg : `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | Le jeton est faux ou incomplet. Copiez-le à nouveau depuis [real-debrid.com/apitoken](https://real-debrid.com/apitoken) dans `config.yml`. |
-| Journal de zurg : `Config failed to load` | `config.yml` contient une faute de frappe. Un cas fréquent : une ligne collée à la fin de la ligne précédente. Chaque paramètre doit avoir sa propre ligne. |
-| zurg tourne, mais le dossier ou le lecteur reste vide | `rclone_enabled: true` manque. Sans lui, zurg sert du WebDAV et ne monte rien. Ajoutez-le puis relancez zurg. |
+| Journal de zurg : `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | Le jeton est erroné ou tronqué. Copiez-le à nouveau depuis [real-debrid.com/apitoken](https://real-debrid.com/apitoken) dans `config.yml`. |
+| Journal de zurg : `Config failed to load` | `config.yml` contient une faute de frappe. Un cas fréquent : une ligne collée à la fin de la ligne précédente. Chaque réglage doit avoir sa propre ligne. |
+| zurg tourne, mais le dossier ou le lecteur reste vide | `rclone_enabled: true` manque. Sans lui, zurg sert du WebDAV et ne monte rien. Ajoutez-le et relancez zurg. |
 | Sous Linux, Plex voit un dossier vide | Plex tourne avec un autre utilisateur. Ajoutez `user_allow_other` dans `/etc/fuse.conf` comme à l'étape 1, puis redémarrez zurg. |
-| Dans Docker, le conteneur de Plex perd le dossier après un redémarrage de zurg | Donnez ce dossier à ce conteneur avec `rslave`, comme plus haut. |
+| Avec Docker, le conteneur de Plex perd le dossier après un redémarrage de zurg | Donnez à ce conteneur le dossier avec `rslave`, comme indiqué plus haut. |
 
-Toujours bloqué ? Posez votre question dans le forum **zurg-support** sur [Discord](https://discord.com/invite/7u4YjMThXP). [Demander de l'aide](../../guides/remote-help.md) explique quoi inclure.
+### Le tableau de bord ne s'ouvre jamais et le test réseau continue de réessayer {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
+
+Si `logs/zurg.log` répète `No reachable hosts found. Trying again in 5 minutes.`, le binaire Linux public attend son test réseau de démarrage. Pour une installation native v1.0.0 ou v1.0.1 utilisant les paramètres réseau par défaut de ce guide, vous pouvez lancer le test séparément et laisser zurg utiliser le résultat. La commande utilise les paramètres DNS du système et la variable d'environnement `PROXY`. Si vous définissez un proxy ou des serveurs DNS dans `config.yml`, la commande peut tester un autre chemin réseau.
+
+1. Arrêtez zurg. Pour le service Linux de l'étape 5, lancez `systemctl --user stop zurg`. Si vous l'avez démarré dans un terminal, appuyez sur `Ctrl+C`.
+2. Depuis le répertoire de travail habituel de zurg (`cd ~/zurg` pour ce guide), lancez `./zurg network-test` avec le même utilisateur. Les résultats sont écrits dans `data/`. Attendez la ligne `Network test completed!`. Dans la ligne `Server list tested`, vérifiez les hôtes numérotés correspondant à la version IP que vous utilisez. La commande autonome s'exécute sans votre jeton de compte, donc zéro hôte géographique accessible est normal. Si elle revient à un test de latence, cherchez plutôt les nombres d'hôtes `Found`.
+3. Démarrez zurg de la façon habituelle (`systemctl --user start zurg` pour le service, ou `./zurg` dans le terminal). Vérifiez dans `logs/zurg.log` la ligne `Using cached network test results` et ouvrez le tableau de bord. S'il réessaie encore, incluez les nombres d'hôtes ou le message de repli trouvés dans `logs/network-test.log` lorsque vous demandez de l'aide.
+
+Conservez l'intervalle de test par défaut de 24 heures pour que le service en cours d'exécution puisse vérifier les hôtes régionaux avec votre compte. Si un redémarrage ultérieur se bloque à nouveau, répétez les étapes.
+
+Toujours bloqué ? Posez la question dans le forum **zurg-support** sur [Discord](https://discord.com/invite/7u4YjMThXP). [Obtenir de l'aide](../../guides/remote-help.md) indique ce qu'il faut inclure.
 
 ## Questions
 

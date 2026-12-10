@@ -167,15 +167,25 @@ ls /mnt/zurg/movies
 
 ## 出现问题时 {#when-something-is-wrong}
 
-| 你看到的 | 该怎么做 |
+| 你看到的内容 | 该怎么做 |
 |---|---|
-| zurg 日志：`Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | token 不对，或者被截断了。请从 [real-debrid.com/apitoken](https://real-debrid.com/apitoken) 重新复制一次，粘贴到 `config.yml` 里。 |
-| zurg 日志：`Config failed to load` | `config.yml` 有拼写错误。常见情况是粘贴时，一行内容被接到了上一行的末尾。每个设置都必须单独占一行。 |
-| zurg 能运行，但文件夹或驱动器一直是空的 | 缺少 `rclone_enabled: true`。没有它，zurg 只会提供 WebDAV，不会挂载任何东西。请加上它，然后重新启动 zurg。 |
-| 在 Linux 上，Plex 看到的是空文件夹 | Plex 是以另一个用户身份运行的。请按第 1 步的方法，在 `/etc/fuse.conf` 中加入 `user_allow_other`，然后重启 zurg。 |
-| 在 Docker 中，zurg 重启后 Plex 的容器就丢失了文件夹 | 按上面的方法，用 `rslave` 把文件夹挂载给这个容器。 |
+| zurg 日志:`Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | Token 错误或被截断。请从 [real-debrid.com/apitoken](https://real-debrid.com/apitoken) 重新复制,然后粘贴到 `config.yml` 中。 |
+| zurg 日志:`Config failed to load` | `config.yml` 有拼写错误。常见情况是粘贴时把一行内容接在了上一行末尾。每个设置都必须单独占一行。 |
+| zurg 在运行,但文件夹或驱动器一直是空的 | 缺少 `rclone_enabled: true`。没有它,zurg 只提供 WebDAV,不会挂载任何东西。请加上后重新启动 zurg。 |
+| 在 Linux 上,Plex 看到的是空文件夹 | Plex 以另一个用户身份运行。请按第 1 步的方法在 `/etc/fuse.conf` 中添加 `user_allow_other`,然后重启 zurg。 |
+| 在 Docker 中,zurg 重启后 Plex 的容器就找不到文件夹了 | 按上面的方法,用 `rslave` 把文件夹挂载给该容器。 |
 
-还是搞不定？请到 [Discord](https://discord.com/invite/7u4YjMThXP) 上的 **zurg-support** 论坛提问。[获取帮助](../../guides/remote-help.md) 中说明了需要提供哪些信息。
+### 仪表盘一直打不开，网络测试也一直在重试 {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
+
+如果 `logs/zurg.log` 不断重复出现 `No reachable hosts found. Trying again in 5 minutes.`,说明公开的 Linux 二进制文件正在等待启动时的网络测试。对于本指南中使用默认网络设置的原生 v1.0.0 或 v1.0.1 安装,你可以单独运行该测试,并让 zurg 使用其结果。该命令使用系统 DNS 设置和 `PROXY` 环境变量。如果你在 `config.yml` 中设置了代理或 DNS 服务器,该命令测试的可能是另一条路由。
+
+1. 停止 zurg。对于第 5 步中的 Linux 服务,运行 `systemctl --user stop zurg`。如果你是在终端中启动的,按 `Ctrl+C`。
+2. 在 zurg 通常的工作目录下(本指南中为 `cd ~/zurg`),以同一用户身份运行 `./zurg network-test`。结果会写入 `data/`。等待出现 `Network test completed!`。在 `Server list tested` 行中,检查你所用 IP 版本对应的编号主机。独立运行的命令不使用你的账户令牌,因此地理主机可达数为零是正常的。如果它回退到延迟检测,请改为查看 `Found` 的主机数量。
+3. 按平常的方式启动 zurg(服务使用 `systemctl --user start zurg`,终端使用 `./zurg`)。检查 `logs/zurg.log` 中是否出现 `Using cached network test results`,然后打开仪表盘。如果仍然不断重试,请在求助时附上 `logs/network-test.log` 中的主机数量或回退信息。
+
+保留默认的 24 小时测试间隔,这样正在运行的服务就能用你的账户检查区域主机。如果之后重启又卡住,重复以上步骤即可。
+
+仍然无法解决?请到 [Discord](https://discord.com/invite/7u4YjMThXP) 的 **zurg-support** 论坛提问。[获取帮助](../../guides/remote-help.md) 中说明了需要提供哪些信息。
 
 ## 常见问题 {#questions}
 

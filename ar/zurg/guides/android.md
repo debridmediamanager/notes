@@ -1,36 +1,34 @@
 # zurg+rex لأجهزة Android وGoogle TV {#zurgrex-for-android-and-google-tv}
 
-zurg+rex هو خادم Plex يعمل على هاتفك. يضيف zurg حساباتك لدى خدمات Debrid وحساب Usenet، ويقدّم rex هذه المحتويات لكل تطبيقات Plex في منزلك، مع الملصقات والمواسم وتقدّم المشاهدة. يعمل على الهاتف أو الجهاز اللوحي أو Android TV أو Google TV أو Fire TV، ولا تحتاج إلى حاسوب.
+zurg+rex هو خادم Plex يعمل على هاتفك. يُدخل zurg حساباتك على debrid وUsenet، ويقدّم rex هذه المكتبة لكل تطبيقات Plex في منزلك، مع الملصقات والمواسم وتقدّم المشاهدة. يعمل على هاتف أو جهاز لوحي أو Android TV أو Google TV أو Fire TV، دون الحاجة إلى حاسوب.
 
-يأتي مع اشتراك رعاية. لا تريد الاشتراك في الرعاية؟ [rex لأندرويد](../../rex/android.md) مجاني، ويشغّل ما تجلبه إضافاته.
+التطبيق مجاني للتنزيل والمشاركة. لتشغيله تحتاج إلى **وصول الرعاة إلى zurg 2.0**، ويُطلب من [gatekeeper](https://gatekeeper.debridmediamanager.com/). ليست لديك رعاية؟ [rex لنظام Android](../../rex/android.md) مجاني، ويشغّل ما تجلبه إضافاته.
 
 | التطبيق | في تطبيق Plex | في أي تطبيق Plex آخر |
 |---|---|---|
-| ![شاشة Status في zurg+rex والمكتبة جاهزة و rex مسجّل الدخول إلى Plex](../../assets/zurg/android-status.webp) | ![Big Buck Bunny في صفحته داخل تطبيق Plex، ويُعرض من الهاتف نفسه](../../assets/zurg/android-plex.webp) | ![المكتبة نفسها من الأفلام المفتوحة المصدر في تطبيق Plezy](../../assets/zurg/android-plezy.webp) |
+| ![الحالة في zurg+rex مع جاهزية المكتبة وتسجيل rex الدخول إلى Plex](../../assets/zurg/android-status.webp) | ![Big Buck Bunny في صفحته داخل تطبيق Plex، يُقدَّم من الهاتف نفسه](../../assets/zurg/android-plex.webp) | ![المكتبة نفسها من الأفلام المفتوحة في تطبيق Plezy](../../assets/zurg/android-plezy.webp) |
 
 ## قبل أن تبدأ {#before-you-start}
 
 | تحتاج إلى | السبب |
 |---|---|
 | جهاز يعمل بنظام Android 8.0 أو أحدث | هاتف أو جهاز لوحي أو Android TV أو Google TV أو Fire TV. يحتاج Usenet إلى جهاز 64 بت |
-| رعاية مرتبطة بحساب GitHub الخاص بك | يتم تنزيل التطبيق ومحركه من مستودع الراعي. قم بالرعاية واربط GitHub على [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| حساب debrid أو حساب Usenet | ما يجلبه zurg إلى مكتبتك. لا تتوفر ملفات NZB المستضافة على TorBox (`torbox_nzb`) على Android |
-| حساب Plex | يظهر rex في تطبيقات Plex عند تسجيل الدخول إليه. يكفي حساب مجاني |
+| وصول zurg 2.0 للرعاة، مع ربط حساب GitHub الخاص بك | التطبيق مجاني، لكن محركه (zurg و rex) يُنزَّل من إصدارات الرعاة. قم بالرعاية وربط GitHub عبر [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
+| حساب debrid أو حساب Usenet | ما يجلبه zurg. ملفات NZB المستضافة في TorBox (`torbox_nzb`) غير متاحة على Android |
+| حساب Plex | يظهر rex في تطبيقات Plex عند تسجيل الدخول إليه. الحساب المجاني يكفي |
 | مفتاح API الخاص بـ DMM من gatekeeper (اختياري) | مع هذا المفتاح، تحصل المزيد من العناوين على اسمها وملصقها |
 
 ## الخطوة 1. نزّله {#step-1-download-it}
 
-على الجهاز، افتح [صفحة التنزيل](https://zurg.debridmediamanager.com/ar/download.html#android)، وسجّل الدخول إلى GitHub بحساب الراعي الخاص بك، ثم اختر الملف المناسب لمعالج جهازك:
+على الجهاز، حمّل الملف الذي يناسب معالجه. لا حاجة إلى تسجيل الدخول، وكل رابط يشير دائماً إلى أحدث نسخة ليلية:
 
-| جهازك | الملف |
+| جهازك | التحميل |
 |---|---|
-| معظم الهواتف والأجهزة اللوحية وصناديق التلفزيون (64 بت) | `android-arm64-v8a.apk` |
-| الهواتف القديمة 32 بت وأجهزة TV Stick | `android-armeabi-v7a.apk` |
-| أجهزة Chromebook والمحاكيات | `android-x86_64.apk` |
+| معظم الهواتف والأجهزة اللوحية وصناديق التلفزيون (64 بت) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
+| الهواتف القديمة ذات 32 بت وعصيّ التلفزيون | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
+| أجهزة Chromebook والمحاكيات | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
 
-ملف واحد يعمل على الهواتف والتلفاز على حد سواء.
-
-**GitHub يعرض 404؟** الحساب الذي سجّلت الدخول به ليس لديه صلاحية الوصول للرعاة بعد. إذا كنت قد أصبحت راعياً للتو، [فاقبل الدعوة](https://github.com/debridmediamanager/zurg/invitations) أولاً؛ تُرسل الدعوات خلال 15 دقيقة.
+ملف واحد يعمل على الهواتف والتلفزيونات على حد سواء. والملفات نفسها متوفرة في [صفحة التحميل](https://zurg.debridmediamanager.com/ar/download.html#android).
 
 ## الخطوة 2. ثبّته {#step-2-install-it}
 
@@ -40,12 +38,14 @@ zurg+rex هو خادم Plex يعمل على هاتفك. يضيف zurg حسابا
 
 ## الخطوة 3. سجّل الدخول إلى GitHub وثبّت المحرك {#step-3-sign-in-to-github-and-install-the-engine}
 
-افتح التطبيق. يظهر فيه **Welcome to zurg+rex.**
+افتح التطبيق. ستظهر لك رسالة **Welcome to zurg+rex.**
 
-1. اضغط **Sign in with GitHub**. يعرض التطبيق رمزًا: اضغط **Open GitHub**، وأدخل الرمز ثم وافق. يطلب GitHub صلاحية الوصول `repo` لأن إصدارات الداعمين خاصة.
-2. **ثبّت المحرك.** المحرك هو zurg و rex نفسهما، ومحفوظان في حزمة منفصلة خاصة بهما حتى يتم تحديثهما بشكل مستقل عن التطبيق. اضغط **Install**. يسألك Android قبل التثبيت: اسمح بذلك.
+1. اضغط **Sign in with GitHub**. سيعرض التطبيق رمزًا: اضغط **Open GitHub**، وأدخل الرمز ووافق عليه. سيطلب GitHub صلاحية `repo` لأن إصدارات الرعاة خاصة.
+2. **ثبّت المحرك.** المحرك هو zurg وrex نفسهما، وهما محفوظان في حزمة مستقلة بهما، فيتحدّثان بمعزل عن التطبيق. اضغط **Install**. سيسألك Android قبل التثبيت: اسمح بذلك.
 
-**ما يجب أن تراه.** **أضف مزوّديك.**
+**ما الذي يجب أن تراه.** **Add your providers.**
+
+**تظهر رسالة "This GitHub account has no zurg 2.0 sponsor access yet"؟** قدّم الدعم واربط حساب GitHub هذا على [gatekeeper](https://gatekeeper.debridmediamanager.com/). إذا كنت قد قدّمت الدعم للتو، فاقبل [الدعوة](https://github.com/debridmediamanager/zurg/invitations) أولًا؛ تُرسل الدعوات خلال 15 دقيقة. ثم اضغط **Sign in with GitHub** مرة أخرى.
 
 ## الخطوة 4. أضف مزوّدي الخدمة {#step-4-add-your-providers}
 

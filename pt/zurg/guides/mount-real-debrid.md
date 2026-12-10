@@ -169,13 +169,23 @@ O que você adicionar ao Real-Debrid pelo [DMM](../../dmm/index.md) ou por qualq
 
 | O que você vê | O que fazer |
 |---|---|
-| Log do zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | O token está errado ou incompleto. Copie-o de novo em [real-debrid.com/apitoken](https://real-debrid.com/apitoken) e cole no `config.yml`. |
-| Log do zurg: `Config failed to load` | O `config.yml` tem um erro de digitação. Um comum é uma linha colada grudada no fim da linha anterior. Cada configuração precisa ficar na sua própria linha. |
-| O zurg roda, mas a pasta ou o drive fica vazio | Falta `rclone_enabled: true`. Sem ele, o zurg serve WebDAV e não monta nada. Adicione a linha e inicie o zurg de novo. |
+| Log do zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | O token está errado ou incompleto. Copie-o novamente de [real-debrid.com/apitoken](https://real-debrid.com/apitoken) e cole no `config.yml`. |
+| Log do zurg: `Config failed to load` | O `config.yml` tem um erro de digitação. Um comum é uma linha colada grudada no fim da linha anterior. Cada configuração precisa ficar em sua própria linha. |
+| O zurg roda, mas a pasta ou o drive continua vazio | Está faltando `rclone_enabled: true`. Sem ele, o zurg serve WebDAV e não monta nada. Adicione a linha e inicie o zurg novamente. |
 | No Linux, o Plex vê uma pasta vazia | O Plex roda com outro usuário. Adicione `user_allow_other` em `/etc/fuse.conf`, como no passo 1, e reinicie o zurg. |
-| No Docker, o container do Plex perde a pasta depois que o zurg reinicia | Dê a esse container a pasta com `rslave`, como explicado acima. |
+| No Docker, o container do Plex perde a pasta depois que o zurg reinicia | Dê a esse container acesso à pasta com `rslave`, como explicado acima. |
 
-Ainda travado? Pergunte no fórum **zurg-support** do [Discord](https://discord.com/invite/7u4YjMThXP). [Como obter ajuda](../../guides/remote-help.md) explica o que incluir.
+### O painel nunca abre e o teste de rede continua tentando novamente {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
+
+Se `logs/zurg.log` repetir `No reachable hosts found. Trying again in 5 minutes.`, o binário Linux público está aguardando o teste de rede de inicialização. Para uma instalação nativa da v1.0.0 ou v1.0.1 usando as configurações padrão de rede deste guia, você pode executar o teste separadamente e deixar o zurg usar o resultado. O comando usa as configurações de DNS do sistema e a variável de ambiente `PROXY`. Se você definir um proxy ou servidores DNS no `config.yml`, o comando pode testar uma rota diferente.
+
+1. Pare o zurg. Para o serviço Linux do passo 5, execute `systemctl --user stop zurg`. Se você o iniciou em um terminal, pressione `Ctrl+C`.
+2. A partir do diretório de trabalho habitual do zurg (`cd ~/zurg` para este guia), execute `./zurg network-test` com o mesmo usuário. Ele grava os resultados em `data/`. Aguarde a linha `Network test completed!`. Na linha `Server list tested`, verifique os hosts numerados para a versão de IP que você usa. O comando independente é executado sem o token da sua conta, então zero hosts geográficos acessíveis é o esperado. Se ele recorrer a uma verificação de latência, procure, em vez disso, as contagens de hosts `Found`.
+3. Inicie o zurg da forma usual (`systemctl --user start zurg` para o serviço, ou `./zurg` no terminal). Verifique em `logs/zurg.log` se aparece `Using cached network test results` e abra o painel. Se ele ainda tentar novamente, inclua as contagens de hosts ou a mensagem de fallback de `logs/network-test.log` ao pedir ajuda.
+
+Mantenha o intervalo padrão de teste de 24 horas para que o serviço em execução possa verificar hosts regionais com a sua conta. Se uma reinicialização posterior travar novamente, repita os passos.
+
+Ainda travado? Pergunte no fórum **zurg-support** no [Discord](https://discord.com/invite/7u4YjMThXP). [Obtendo ajuda](../../guides/remote-help.md) explica o que incluir.
 
 ## Perguntas {#questions}
 

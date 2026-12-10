@@ -33,10 +33,10 @@ Pásale esta lista a quien haga tu app. La referencia de la API de rex está en 
 | Tu app debe | Cómo | Si no lo hace |
 |---|---|---|
 | Sirve cada archivo por HTTP | `GET <address>/<path>` responde con el archivo. Las peticiones `Range` hacen que buscar sea rápido; las redirecciones se siguen. Se admite autenticación básica o un bearer token | Nada se reproduce: rex registra 502 |
-| Regístrate en rex | `PUT /rex/sources/<name>` (letras, dígitos, `-` y `_`) con `{"url": ...}` y, si tiene inicio de sesión, `"user"` y `"password"` o `"bearer"`, nunca dentro de la url. Otra vez cada vez que se inicie | rex no tiene de dónde leer |
+| Se registra en rex | `PUT /rex/sources/<name>` (letras, dígitos, `-` y `_`) con `{"url": ...}` y, si tiene inicio de sesión, `"user"` y `"password"` o `"bearer"`, nunca dentro de la url. Otra vez cada vez que se inicie | rex no tiene de dónde leer |
 | Envía todos los archivos que tiene | `POST /rex/feed/<name>/items`, unos cientos de archivos por petición | rex se queda vacío |
 | Envía la salida de ffprobe de cada archivo | La salida JSON de `-show_format -show_streams` de ffprobe, completa, como `media_info` | El archivo queda **retenido**: se guarda pero no se muestra, porque las apps de Plex se niegan a reproducir un archivo sin ella |
-| Indica qué es cada archivo | `kind` (`movie`, `episode` o `extra`) e `ids`: el `imdb` o `tmdb` de la película o de la **serie** (basta con uno), nunca el de un episodio. Para un episodio, `season` y `episode` en el propio elemento (junto a `kind`, no dentro de `ids`), con la numeración de TMDB; `episode_end` para un archivo que contiene varios episodios | El archivo no se empareja: una película con el título de su archivo, un episodio en una serie con el nombre de su release, numerado según el orden del archivo |
+| Indica qué es cada archivo | `kind` (`movie`, `episode` o `extra`) e `ids`: el `imdb` o `tmdb` de la película o de la **serie** (basta con uno), nunca el de un episodio. Para un episodio, `season` y `episode` en el propio elemento (junto a `kind`, no dentro de `ids`), con la numeración de TMDB; `episode_end` para un archivo que contiene varios episodios | El archivo no se empareja: una película con el título de su archivo, un episodio en una serie con el nombre de su release, numerado según el orden de los archivos |
 | Mantén el mismo `id` para un archivo para siempre | Incluso si lo renombra | Un archivo renombrado se convierte en un título nuevo y pierde su historial de visualización |
 | Envía los cambios en cuanto ocurren | El mismo `POST` para archivos nuevos o cambiados, `DELETE /rex/feed/<name>/items` para los eliminados | La biblioteca queda desactualizada |
 | Envía la biblioteca completa de vez en cuando | `PUT /rex/feed/<name>/snapshot`. rex elimina lo que el snapshot no nombra | Los archivos que tu app ha perdido de vista se quedan en rex |
@@ -533,7 +533,7 @@ rex imprime esto en cada arranque. Los problemas aparecen luego como `heartbeat 
 
 ## Tu historial de visualización de otro servidor de Plex (opcional) {#your-watch-history-from-another-plex-server-optional}
 
-¿Ya lo viste en otro servidor de Plex? Una vez que tu biblioteca esté en rex, [Trae tu historial de visualización](import-watched.md) copia lo que viste, dónde te quedaste y tus calificaciones con estrellas, para cada persona por separado.
+¿Ya lo viste en otro servidor de Plex? Una vez que tu biblioteca esté en rex, [Trae tu historial de visualización](import-watched.md) copia lo que viste, dónde te quedaste y tus calificaciones con estrellas desde ese servidor, para cada persona por separado.
 
 ## Convertir vídeo (opcional) {#converting-video-optional}
 
@@ -560,7 +560,7 @@ B=$( [ "$(uname -m)" = aarch64 ] && echo linuxarm64 || echo linux64 )
 mkdir -p ~/rex/ffmpeg && curl -fL "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v8.1.3-1/jellyfin-ffmpeg_8.1.3-1_portable_${B}-gpl.tar.xz" | tar xJ -C ~/rex/ffmpeg
 ```
 
-Con una gráfica Intel o AMD, ejecuta también `sudo usermod -aG render "$USER"` y reinicia para que el servicio obtenga el grupo; en un LXC, pasa la GPU al contenedor. La gráfica hace la conversión rápida; sin ella, rex usa el procesador. Si no hay gráfica Intel ni AMD, rex también intenta el codificador de una tarjeta NVIDIA. En Intel, `sudo apt install intel-opencl-icd` también convierte HDR y Dolby Vision en la gráfica, a casi tiempo real para 4K en un Intel pequeño; sin él, se convierten en el procesador, que un Intel de bajo consumo no puede hacer en tiempo real a 4K.
+Con una gráfica Intel o AMD, ejecuta también `sudo usermod -aG render "$USER"` y reinicia para que el servicio obtenga el grupo; en un LXC, pasa la GPU al contenedor. La gráfica hace la conversión rápida; sin ella, rex usa el procesador. Si no hay gráfica Intel ni AMD, rex también intenta el codificador de una tarjeta NVIDIA. En Intel, `sudo apt install intel-opencl-icd` también convierte HDR y Dolby Vision en la gráfica, aproximadamente en tiempo real para 4K en un Intel pequeño; sin él, se convierten en el procesador, que un Intel de bajo consumo no puede hacer en tiempo real a 4K.
 +++ macOS
 La build portable va en `~/rex/ffmpeg`, donde rex la busca:
 
@@ -587,7 +587,7 @@ En Windows, rex convierte con el codificador de una tarjeta NVIDIA cuando la hay
 
 **Qué deberías ver.** El log de rex tiene una línea `transcoder:` que indica el FFmpeg y el hardware que encontró (`hardware none` significa procesador); `transcoder off` al arrancar significa que no encontró ninguno. Un archivo que antes fallaba ahora se reproduce; el log muestra qué se convirtió, por ejemplo `video=copy h264 audio=ac3->aac`.
 
-Subtítulos en un archivo convertido: un subtítulo de imagen se quema en la imagen y un subtítulo que subiste se mantiene. Plex para Android e iOS también conserva un subtítulo de texto como pista; las demás apps lo dibujan en la imagen. Las descargas sin conexión convertidas siguen sin incluir subtítulos de texto.
+Subtítulos en un archivo convertido: un subtítulo de imagen se quema en la imagen y un subtítulo que subiste se mantiene. Plex para Android e iOS también conserva un subtítulo de texto como pista; a las demás apps les llega dibujado en la imagen. Las descargas sin conexión convertidas siguen sin incluir subtítulos de texto.
 
 ## Subtítulos {#subtitles}
 
@@ -687,7 +687,7 @@ docker compose up -d
 Haz una copia de seguridad como en el [paso 5](#step-5-watch-something), y luego detén rex en la máquina antigua de forma definitiva, como indica el primer bloque de [Eliminar rex](#remove-rex). En la nueva, sigue el [paso 1](#step-1-install-rex), pero copia los archivos de tu copia de seguridad en la carpeta de rex antes de convertirlo en un servicio. Para tus apps de Plex sigue siendo el mismo servidor, todavía reclamado y compartido. Después:
 
 - Pon en tu app la nueva IP de la LAN, como en el [paso 4](#step-4-connect-your-app).
-- Mueve el port forward de tu router a la nueva máquina, o la regla del firewall de IPv6, antes de que rex arranque ahí. El nombre de rex-direct sigue igual y se actualiza solo si cambia la IP pública. Tailscale serve y Caddy se vuelven a configurar en la nueva máquina.
+- Mueve la redirección de puertos de tu router a la nueva máquina, o la regla del firewall de IPv6, antes de que rex arranque ahí. El nombre de rex-direct sigue igual y se actualiza solo si cambia la IP pública. Tailscale serve y Caddy se vuelven a configurar en la nueva máquina.
 
 ### Mueve rex a otra cuenta de Plex {#move-rex-to-another-plex-account}
 

@@ -2,9 +2,9 @@
 
 rex adalah server media untuk aplikasi Plex yang tidak menyimpan file apa pun. rex untuk Android menjalankannya di ponsel, tablet, Android TV, Google TV, atau Fire TV, tanpa perlu komputer. Aplikasi Plex di perangkat Anda menemukannya seperti server Plex biasa dan memutar konten darinya.
 
-Konten yang bisa diputar berasal dari **addon**. Awalnya ada film domain publik dari Internet Archive. Addon lain, seperti addon Stremio Anda, YouTube, dan Spotify, dapat dipasang dari dalam aplikasi setelah Anda menambahkan repository-nya.
+Apa yang diputar berasal dari **addon**. Awalnya tersedia film domain publik dari Internet Archive. Addon lain, seperti addon Stremio Anda, YouTube, dan Spotify, dapat dipasang dari dalam aplikasi setelah Anda menambahkan repository-nya.
 
-rex untuk Android gratis. Ingin akun debrid dan Usenet Anda juga ada di sini? zurg+rex, server Plex di ponsel dengan zurg sudah terpasang, hadir dengan sponsorship: lihat [zurg+rex for Android](../zurg/guides/android.md).
+rex untuk Android gratis. Ingin akun debrid dan Usenet Anda juga masuk ke sana? zurg+rex, server Plex di ponsel Anda dengan zurg bawaan, gratis untuk diunduh dan berjalan dengan akses sponsor zurg 2.0: lihat [zurg+rex untuk Android](../zurg/guides/android.md).
 
 ## Sebelum kamu mulai {#before-you-start}
 

@@ -8,20 +8,20 @@ DMM 免费使用。赞助费用用于支付托管费用，并让 zurg 和 rex �
 
 ## zurg
 
-| 你能获得什么 | 位置 |
+| 你能获得的内容 | 位置 |
 |---|---|
-| 每日构建版，包含所有服务商和 Usenet，以及 Docker 镜像 | 接受 GitHub 邀请后，查看 [zurg 设置](../zurg/setup/index.md) |
-| zurg+rex Android 应用，可以在你的手机上运行 Plex 服务器 | 接受 GitHub 邀请后，查看 [Android 指南](../zurg/guides/android.md) |
+| 包含所有提供商和 Usenet 的每夜构建版，以及 Docker 镜像 | 接受 GitHub 邀请后，见 [zurg 设置](../zurg/setup/index.md) |
+| 运行 zurg+rex Android 应用，在手机上运行 Plex 服务器（zurg 2.0 赞助者权限；应用本身可免费下载） | 接受 GitHub 邀请后，见 [Android 指南](../zurg/guides/android.md) |
 | 完整的 zurg 源代码 | GitHub 上的私有仓库 |
-| 为 rex 和 Plex 规范命名的每个发布版本 | [zurg 配置](../zurg/reference/config.md) 中的 `dmm_api_key` |
-| 无需先读取文件即可获取 DMM 媒体详情，并在添加发布版本前进行语言检查 | 除 `dmm_api_key` 外无其他要求 |
-| 启用后，自动为你整理 `__magic__` 文件夹 | [\_\_magic\_\_](../zurg/guides/magic.md) |
+| 每个以 rex 和 Plex 命名的版本 | [zurg 配置](../zurg/reference/config.md)中的 `dmm_api_key` |
+| 无需读取文件即可获取 DMM 的媒体详情，并在添加版本前进行语言检查 | 除 `dmm_api_key` 外无需其他配置 |
+| 启用后自动整理好的 `__magic__` 文件夹 | [\_\_magic\_\_](../zurg/guides/magic.md) |
 | 由 zurg 获取你的 DMM Wanted 列表 | [DMM Wanted 列表](../zurg/guides/dmm-wanted.md) |
-| 当你没有自己的索引器时，搜索 DMM 的 Usenet 和 torrent 索引器 | `dmm_api_key`，加上 Usenet 服务商或可以添加 torrent 的 debrid 账户 |
-| 按每部作品的原始语言选择发布版本 | [音频和字幕语言](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) 中的 `original` |
-| 没有任何索引器收录的 Wanted 列表中的电影，改为从其官方 YouTube 上传版本串流播放 | [从 YouTube 串流电影](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
+| 当你没有自己的索引器时，搜索 DMM 的 Usenet 和种子索引器 | `dmm_api_key`，加上 Usenet 提供商或可添加种子的 debrid 账户 |
+| 按每部作品的原始语言挑选版本 | [音频和字幕语言](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language)中的 `original` |
+| 没有任何索引器收录的 Wanted 列表中的电影，从其官方 YouTube 上传内容中串流播放 | [从 YouTube 串流电影](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 
-`dmm_api_key` 相关功能需要 zurg 每日构建版。免费公开版不包含这些功能。
+`dmm_api_key` 相关功能需要 zurg 每夜版本。免费的公开版本不包含这些功能。
 
 ## DMM
 

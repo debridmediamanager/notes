@@ -1,10 +1,10 @@
 # rex 安卓版 {#rex-for-android}
 
-rex 是一个用于 Plex 应用的媒体服务器，本身不拥有任何文件。rex for Android 可以把它直接跑在手机、平板、Android TV、Google TV 或 Fire TV 上，不需要电脑。你设备上的 Plex 应用会像找普通 Plex 服务器一样找到它，并从它那里播放内容。
+rex 是一个为 Plex 应用提供服务的媒体服务器，它本身不存储任何文件。rex for Android 可以直接在手机、平板、Android TV、Google TV 或 Fire TV 上运行，无需电脑。你设备上的 Plex 应用会像发现其他 Plex 服务器一样找到它，并从中播放内容。
 
-它能播放的内容来自 **addons**（插件）。一开始就有互联网档案馆（Internet Archive）的公共领域电影。更多插件，比如你的 Stremio 插件、YouTube 和 Spotify，在添加它们的仓库后可以直接在应用里安装。
+它能播放的内容来自 **addons**（插件）。默认包含 Internet Archive 提供的公共领域电影。其他插件，例如你的 Stremio 插件、YouTube 和 Spotify，在添加其软件源后即可直接在应用内安装。
 
-rex for Android 是免费的。如果你也想把 debrid 账户和 Usenet 加进来，可以用 zurg+rex：一个在手机上运行、内置 zurg 的 Plex 服务器，需要赞助才能使用。详见 [zurg+rex for Android](../zurg/guides/android.md)。
+rex for Android 是免费的。想把你的 debrid 账户和 Usenet 也接入进来吗？zurg+rex 是一个在手机上运行、内置 zurg 的 Plex 服务器，同样可以免费下载，并通过 zurg 2.0 赞助者访问使用：参见 [zurg+rex for Android](../zurg/guides/android.md)。
 
 ## 开始之前 {#before-you-start}
 

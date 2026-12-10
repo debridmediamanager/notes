@@ -417,7 +417,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 
 - **Cloudflare tunnel.** كل بايت يمر عبر Cloudflare، وهي أيضاً تُسقط `Range` في أول قراءة للملف، فيسحب كل بدء تشغيل الملف كاملاً من تطبيقك.
 - **Tailscale Funnel وngrok وأنفاق مستضافة أخرى.** تحدّ من عرض النطاق الترددي أو البيانات الشهرية، وفيلم واحد يستهلكها بسرعة. كما ينشر Tailscale Funnel كل rex، بما فيه واجهة برمجة الـ feed، فيستطيع أي شخص على الإنترنت الإضافة إلى مكتبتك أو الحذف منها.
-- **توجيه المنفذ 32400 دون rex-direct أو شهادة خاصة بك.** ستحصل تطبيقات Plex على عنوان HTTP عادي، وyرفضه app.plex.tv.
+- **توجيه المنفذ 32400 دون rex-direct أو شهادة خاصة بك.** ستحصل تطبيقات Plex على عنوان HTTP عادي، ويرفضه app.plex.tv.
 
 ### rex-direct
 

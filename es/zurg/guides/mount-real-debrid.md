@@ -169,13 +169,23 @@ Lo que añadas a Real-Debrid desde [DMM](../../dmm/index.md) o desde cualquier o
 
 | Lo que ves | Qué hacer |
 |---|---|
-| Log de zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | El token está mal o incompleto. Cópialo de nuevo desde [real-debrid.com/apitoken](https://real-debrid.com/apitoken) y pégalo en `config.yml`. |
-| Log de zurg: `Config failed to load` | `config.yml` tiene un error de escritura. Uno común es una línea pegada al final de la línea anterior. Cada ajuste necesita su propia línea. |
-| zurg se ejecuta, pero la carpeta o la unidad sigue vacía | Falta `rclone_enabled: true`. Sin ese ajuste, zurg sirve WebDAV y no monta nada. Añádelo y vuelve a iniciar zurg. |
-| En Linux, Plex ve una carpeta vacía | Plex se ejecuta con otro usuario. Añade `user_allow_other` a `/etc/fuse.conf`, como en el paso 1, y después reinicia zurg. |
-| En Docker, el contenedor de Plex pierde la carpeta después de que zurg se reinicie | Dale a ese contenedor la carpeta con `rslave`, como se indicó antes. |
+| Registro de zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | El token es incorrecto o está incompleto. Cópialo de nuevo desde [real-debrid.com/apitoken](https://real-debrid.com/apitoken) y pégalo en `config.yml`. |
+| Registro de zurg: `Config failed to load` | `config.yml` tiene una errata. Un caso frecuente es una línea pegada al final de la anterior. Cada ajuste necesita su propia línea. |
+| zurg se ejecuta, pero la carpeta o la unidad sigue vacía | Falta `rclone_enabled: true`. Sin esa línea, zurg sirve WebDAV y no monta nada. Añádela y vuelve a iniciar zurg. |
+| En Linux, Plex ve una carpeta vacía | Plex se ejecuta con otro usuario. Añade `user_allow_other` a `/etc/fuse.conf` como en el paso 1 y reinicia zurg. |
+| En Docker, el contenedor de Plex pierde la carpeta después de reiniciar zurg | Da a ese contenedor acceso a la carpeta con `rslave`, como se indicó antes. |
 
-¿Sigues atascado? Pregunta en el foro **zurg-support** de [Discord](https://discord.com/invite/7u4YjMThXP). [Cómo pedir ayuda](../../guides/remote-help.md) explica qué incluir.
+### El panel nunca se abre y la prueba de red sigue reintentándose {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
+
+Si `logs/zurg.log` repite `No reachable hosts found. Trying again in 5 minutes.`, el binario público de Linux está esperando a su prueba de red de arranque. En una instalación nativa de v1.0.0 o v1.0.1 con la configuración de red predeterminada de esta guía, puedes ejecutar la prueba por separado y dejar que zurg use el resultado. El comando usa la configuración DNS del sistema y la variable de entorno `PROXY`. Si configuras un proxy o servidores DNS en `config.yml`, el comando puede probar una ruta distinta.
+
+1. Detén zurg. Para el servicio de Linux del paso 5, ejecuta `systemctl --user stop zurg`. Si lo iniciaste en una terminal, pulsa `Ctrl+C`.
+2. Desde el directorio de trabajo habitual de zurg (`cd ~/zurg` para esta guía), ejecuta `./zurg network-test` con el mismo usuario. Escribe los resultados en `data/`. Espera a que aparezca `Network test completed!`. En la línea `Server list tested`, revisa los hosts numerados de la versión de IP que usas. El comando independiente se ejecuta sin tu token de cuenta, así que es normal que no haya hosts geográficos accesibles. Si recurre a una comprobación de latencia, busca en su lugar los recuentos de hosts `Found`.
+3. Inicia zurg de la forma habitual (`systemctl --user start zurg` para el servicio, o `./zurg` en la terminal). Revisa `logs/zurg.log` en busca de `Using cached network test results` y abre el panel. Si sigue reintentando, incluye los recuentos de hosts o el mensaje de la comprobación alternativa de `logs/network-test.log` al pedir ayuda.
+
+Deja el intervalo de prueba predeterminado de 24 horas para que el servicio en ejecución pueda comprobar los hosts regionales con tu cuenta. Si un reinicio posterior vuelve a quedarse bloqueado, repite los pasos.
+
+¿Sigues atascado? Pregunta en el foro **zurg-support** de [Discord](https://discord.com/invite/7u4YjMThXP). [Obtener ayuda](../../guides/remote-help.md) explica qué incluir.
 
 ## Preguntas {#questions}
 

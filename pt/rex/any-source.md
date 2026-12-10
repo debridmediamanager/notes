@@ -587,7 +587,7 @@ No Windows o rex converte no encoder de uma placa NVIDIA quando há uma, e no pr
 
 **O que você deve ver.** O log do rex tem uma linha `transcoder:` com o FFmpeg e o hardware que ele encontrou (`hardware none` significa o processador). `transcoder off` no início significa que ele não encontrou nenhum. Um arquivo que falhava antes agora toca, e o log mostra o que foi convertido, por exemplo `video=copy h264 audio=ac3->aac`.
 
-Legendas em um arquivo convertido: uma legenda em imagem é gravada na imagem, e uma legenda que você enviou vem junto. O Plex para Android e iOS também mantém uma legenda de texto como faixa; os outros apps a desenham na imagem. Downloads offline convertidos continuam sem as legendas de texto.
+Legendas em um arquivo convertido: uma legenda em imagem é gravada na imagem, e uma legenda que você enviou vem junto. O Plex para Android e iOS também mantém uma legenda de texto como faixa; nos outros apps ela vem desenhada na imagem. Downloads offline convertidos continuam sem as legendas de texto.
 
 ## Legendas {#subtitles}
 

@@ -1,10 +1,10 @@
 # rex for Android
 
-rex は、Plex アプリ向けのメディアサーバーです。ファイルは一切持ちません。rex for Android を使えば、スマートフォン、タブレット、Android TV、Google TV、Fire TV などで、パソコンなしで動かせます。お使いの機器の Plex アプリは、rex を他の Plex サーバーと同じように見つけて、そこから再生します。
+rex は、ファイルを一切持たない Plex 用のメディアサーバーです。rex for Android を使うと、コンピューターなしでスマートフォン、タブレット、Android TV、Google TV、Fire TV 上で動かせます。お手持ちの Plex アプリは、ほかの Plex サーバーと同じように rex を見つけて、そこから再生します。
 
-再生する内容は **アドオン** から来ます。最初から入っているのは Internet Archive のパブリックドメイン映画です。Stremio のアドオンや YouTube、Spotify などのアドオンは、リポジトリを追加すれば、アプリ内からインストールできます。
+再生できる内容は **アドオン** から来ます。最初から入っているのは Internet Archive のパブリックドメイン映画です。Stremio のアドオン、YouTube、Spotify などのほかのアドオンは、リポジトリを追加すればアプリ内からインストールできます。
 
-rex for Android は無料です。debrid アカウントや Usenet も使いたいですか？ それなら zurg+rex がおすすめです。zurg を内蔵した Plex サーバーをスマートフォンで動かせて、スポンサーになると利用できます: [zurg+rex for Android](../zurg/guides/android.md)
+rex for Android は無料です。debrid アカウントや Usenet もこの中で使いたい場合は、zurg+rex を使ってください。zurg+rex は、zurg を内蔵した Plex サーバーをスマートフォン上で動かすもので、無料でダウンロードでき、zurg 2.0 のスポンサーアクセスで動作します。詳しくは [zurg+rex for Android](../zurg/guides/android.md) をご覧ください。
 
 ## 始める前に {#before-you-start}
 

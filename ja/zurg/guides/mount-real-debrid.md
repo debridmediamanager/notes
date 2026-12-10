@@ -167,15 +167,25 @@ Mac の場合は、[macOS 版 zurg の手順](../setup/macos.md#step-1-install-m
 
 ## 問題が起きたとき {#when-something-is-wrong}
 
-| 見えるもの | やること |
+| 見えるもの | 対処 |
 |---|---|
-| zurg のログ: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | トークンが間違っているか、途中で切れています。[real-debrid.com/apitoken](https://real-debrid.com/apitoken) からもう一度コピーして、`config.yml` に貼り直してください。 |
-| zurg のログ: `Config failed to load` | `config.yml` にタイプミスがあります。よくあるのは、貼り付けた行が前の行の末尾にくっついてしまうケースです。設定はすべて、それぞれ別の行に書く必要があります。 |
-| zurg は動いているのに、フォルダやドライブが空のまま | `rclone_enabled: true` が抜けています。これがないと zurg は WebDAV を提供するだけで、何もマウントしません。追加して、zurg を起動し直してください。 |
-| Linux で Plex から見るとフォルダが空っぽ | Plex は別のユーザーとして動いています。手順 1 のように `/etc/fuse.conf` に `user_allow_other` を追加してから、zurg を再起動してください。 |
-| Docker で zurg を再起動すると、Plex のコンテナからフォルダが見えなくなる | 上で説明したように、そのコンテナには `rslave` を付けてフォルダを渡してください。 |
+| zurg のログ: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | トークンが間違っているか、途中で切れています。[real-debrid.com/apitoken](https://real-debrid.com/apitoken) からもう一度コピーし、`config.yml` に貼り直してください。 |
+| zurg のログ: `Config failed to load` | `config.yml` にタイプミスがあります。よくあるのは、貼り付けた行が直前の行の末尾にくっついているケースです。設定はすべて、それぞれ独立した行に書く必要があります。 |
+| zurg は動いているのに、フォルダやドライブが空のまま | `rclone_enabled: true` が抜けています。これがないと zurg は WebDAV を提供するだけで、何もマウントしません。追加して zurg を再起動してください。 |
+| Linux で Plex から見るとフォルダが空 | Plex は別のユーザーとして動いています。手順 1 のとおり `/etc/fuse.conf` に `user_allow_other` を追加して、zurg を再起動してください。 |
+| Docker で zurg を再起動すると、Plex のコンテナからフォルダが消える | 前述のとおり、そのコンテナには `rslave` を指定してフォルダを渡してください。 |
 
-それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで聞いてください。何を書けばいいかは [ヘルプの入手方法](../../guides/remote-help.md) に書いてあります。
+### ダッシュボードが開かず、ネットワークテストが再試行を繰り返す {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
+
+zurg の `logs/zurg.log` に `No reachable hosts found. Trying again in 5 minutes.` が繰り返し出ている場合、公開されている Linux バイナリが起動時のネットワークテストを待っている状態です。このガイドのネットワーク設定のデフォルトを使っている v1.0.0 または v1.0.1 のネイティブインストールなら、テストを個別に実行し、その結果を zurg に使わせることができます。このコマンドはシステムの DNS 設定と `PROXY` 環境変数を使います。`config.yml` でプロキシや DNS サーバーを設定している場合、このコマンドは別の経路をテストする可能性があります。
+
+1. zurg を停止します。後の手順 5 の Linux サービスなら `systemctl --user stop zurg` を実行します。ターミナルで起動した場合は `Ctrl+C` を押します。
+2. zurg の通常の作業ディレクトリ（このガイドでは `cd ~/zurg`）から、同じユーザーで `./zurg network-test` を実行します。結果は `data/` に書き込まれます。`Network test completed!` と表示されるまで待ちます。`Server list tested` の行で、使用している IP バージョンに対応する番号付きのホストを確認します。単独のコマンドはアカウントのトークンなしで実行されるため、到達可能な geo ホストが 0 件なのは想定どおりです。レイテンシーの確認にフォールバックした場合は、代わりに `Found` のホスト数を確認します。
+3. いつもの方法で zurg を起動します（サービスなら `systemctl --user start zurg`、ターミナルなら `./zurg`）。`logs/zurg.log` に `Using cached network test results` があるかを確認し、ダッシュボードを開きます。それでも再試行が続く場合は、サポートに質問する際に `logs/network-test.log` のホスト数やフォールバックのメッセージを含めてください。
+
+デフォルトの 24 時間のテスト間隔はそのままにしておいてください。そうすると、動作中のサービスがご自身のアカウントを使って地域のホストを確認できます。後で再起動した際にもまた止まる場合は、同じ手順を繰り返してください。
+
+それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。[ヘルプの求め方](../../guides/remote-help.md) に、含めるべき情報が書かれています。
 
 ## よくある質問 {#questions}
 

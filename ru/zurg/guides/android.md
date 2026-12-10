@@ -1,8 +1,8 @@
 # zurg+rex для Android и Google TV {#zurgrex-for-android-and-google-tv}
 
-zurg+rex — это Plex-сервер прямо на телефоне. zurg подключает твои debrid-аккаунты и Usenet, а rex отдаёт их всем приложениям Plex у тебя дома, с постерами, сезонами и прогрессом просмотра. Работает на телефоне, планшете, Android TV, Google TV или Fire TV, без компьютера.
+zurg+rex — это Plex-сервер на вашем телефоне. zurg подключает ваши debrid-аккаунты и Usenet, а rex раздаёт их всем Plex-приложениям в вашем доме, с постерами, сезонами и прогрессом просмотра. Работает на телефоне, планшете, Android TV, Google TV или Fire TV, без компьютера.
 
-Идёт вместе с спонсорством. Нет спонсорства? [rex для Android](../../rex/android.md) бесплатный и воспроизводит то, что приносят его аддоны.
+Приложение бесплатно скачать и передавать другим. Для работы нужен **доступ спонсора zurg 2.0**, его можно получить на [gatekeeper](https://gatekeeper.debridmediamanager.com/). Нет спонсорства? [rex для Android](../../rex/android.md) тоже бесплатен и проигрывает то, что приносят его аддоны.
 
 | Приложение | В приложении Plex | В любом другом приложении Plex |
 |---|---|---|
@@ -10,27 +10,25 @@ zurg+rex — это Plex-сервер прямо на телефоне. zurg п�
 
 ## Перед началом {#before-you-start}
 
-| Вам понадобится | Зачем |
+| Что нужно | Зачем |
 |---|---|
 | Устройство с Android 8.0 или новее | Телефон, планшет, Android TV, Google TV или Fire TV. Для Usenet нужно 64-битное устройство |
-| Спонсорство с привязанным аккаунтом GitHub | Приложение и его движок скачиваются из репозитория спонсора. Станьте спонсором и привяжите GitHub в [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| Аккаунт debrid или аккаунт Usenet | То, из чего zurg берёт контент. Хостируемые NZB от TorBox (`torbox_nzb`) на Android недоступны |
+| Доступ спонсора zurg 2.0 с привязанным аккаунтом GitHub | Приложение бесплатное, но его движок (zurg и rex) загружается из релизов для спонсоров. Станьте спонсором и привяжите GitHub на [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
+| Аккаунт debrid или аккаунт Usenet | То, что zurg подключает к библиотеке. Размещённые NZB от TorBox (`torbox_nzb`) на Android не работают |
 | Аккаунт Plex | rex появляется в приложениях Plex, в которые вы вошли. Бесплатного аккаунта достаточно |
-| Ваш API-ключ DMM из gatekeeper (необязательно) | С ним больше тайтлов получат название и постер |
+| Ваш ключ API DMM с gatekeeper (необязательно) | С ним больше названий получат имя и постер |
 
 ## Шаг 1. Скачайте его {#step-1-download-it}
 
-На устройстве откройте [страницу загрузки](https://zurg.debridmediamanager.com/ru/download.html#android), войдите в GitHub под своим аккаунтом спонсора и выберите файл для процессора вашего устройства:
+На устройстве скачайте файл под его процессор. Вход в аккаунт не нужен, а каждая ссылка всегда ведёт на самую свежую ночную сборку:
 
-| Ваше устройство | Файл |
+| Ваше устройство | Загрузка |
 |---|---|
-| Большинство телефонов, планшетов и ТВ-боксов (64-бит) | `android-arm64-v8a.apk` |
-| Старые 32-битные телефоны и ТВ-стики | `android-armeabi-v7a.apk` |
-| Chromebook и эмуляторы | `android-x86_64.apk` |
+| Большинство телефонов, планшетов и ТВ-приставок (64-бит) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
+| Старые 32-битные телефоны и ТВ-стики | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebook и эмуляторы | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
 
-Один и тот же файл работает и на телефонах, и на телевизорах.
-
-**GitHub пишет 404?** У аккаунта, под которым вы вошли, пока нет доступа спонсора. Если вы только что стали спонсором, сначала [примите приглашение](https://github.com/debridmediamanager/zurg/invitations): приглашения приходят в течение 15 минут.
+Один файл работает и на телефонах, и на ТВ. Те же файлы есть на [странице загрузки](https://zurg.debridmediamanager.com/ru/download.html#android).
 
 ## Шаг 2. Установите его {#step-2-install-it}
 
@@ -42,10 +40,12 @@ zurg+rex — это Plex-сервер прямо на телефоне. zurg п�
 
 Откройте приложение. Там написано **Welcome to zurg+rex.**
 
-1. Нажмите **Sign in with GitHub**. Приложение покажет код: нажмите **Open GitHub**, введите код и подтвердите. GitHub попросит доступ `repo`, потому что релизы для спонсоров закрытые.
-2. **Install the engine.** Движок — это сами zurg и rex, они лежат в отдельном пакете, поэтому обновляются отдельно от приложения. Нажмите **Install**. Android спросит разрешение на установку: разрешите.
+1. Нажмите **Sign in with GitHub**. Приложение покажет код: нажмите **Open GitHub**, введите код и подтвердите. GitHub запросит доступ `repo`, потому что релизы для спонсоров закрытые.
+2. **Установите движок.** Движок — это сами zurg и rex, они лежат в отдельном пакете, так что обновляются независимо от приложения. Нажмите **Install**. Android спросит разрешение на установку: разрешите.
 
 **Что вы должны увидеть.** **Add your providers.**
+
+**Пишет "This GitHub account has no zurg 2.0 sponsor access yet"?** Станьте спонсором и привяжите этот аккаунт GitHub на [gatekeeper](https://gatekeeper.debridmediamanager.com/). Если вы только что стали спонсором, сначала [примите приглашение](https://github.com/debridmediamanager/zurg/invitations): приглашения отправляются в течение 15 минут. Потом снова нажмите **Sign in with GitHub**.
 
 ## Шаг 4. Добавьте провайдеров {#step-4-add-your-providers}
 

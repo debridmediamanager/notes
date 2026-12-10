@@ -169,13 +169,23 @@ Was du über [DMM](../../dmm/index.md) oder anderswo zu Real-Debrid hinzufügst,
 
 | Was du siehst | Was zu tun ist |
 |---|---|
-| zurg log: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | Der Token ist falsch oder abgeschnitten. Kopier ihn erneut von [real-debrid.com/apitoken](https://real-debrid.com/apitoken) in `config.yml`. |
-| zurg log: `Config failed to load` | `config.yml` hat einen Tippfehler. Ein häufiger ist eine eingefügte Zeile, die am Ende der Zeile davor klebt. Jede Einstellung braucht ihre eigene Zeile. |
-| zurg läuft, aber der Ordner oder das Laufwerk bleibt leer | `rclone_enabled: true` fehlt. Ohne sie stellt zurg nur WebDAV bereit und bindet nichts ein. Füg sie hinzu und starte zurg neu. |
-| Unter Linux sieht Plex einen leeren Ordner | Plex läuft als anderer Benutzer. Füg `user_allow_other` wie in Schritt 1 zu `/etc/fuse.conf` hinzu und starte zurg dann neu. |
+| zurg-Log: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | Der Token ist falsch oder abgeschnitten. Kopiere ihn erneut von [real-debrid.com/apitoken](https://real-debrid.com/apitoken) in `config.yml`. |
+| zurg-Log: `Config failed to load` | In `config.yml` steckt ein Tippfehler. Ein häufiger Fall ist eine eingefügte Zeile, die am Ende der davorliegenden Zeile klebt. Jede Einstellung braucht ihre eigene Zeile. |
+| zurg läuft, aber der Ordner oder das Laufwerk bleibt leer | `rclone_enabled: true` fehlt. Ohne diese Zeile stellt zurg nur WebDAV bereit und hängt nichts ein. Füge sie hinzu und starte zurg neu. |
+| Unter Linux sieht Plex einen leeren Ordner | Plex läuft unter einem anderen Benutzer. Füge `user_allow_other` wie in Schritt 1 zu `/etc/fuse.conf` hinzu und starte dann zurg neu. |
 | In Docker verliert der Plex-Container den Ordner, nachdem zurg neu gestartet wurde | Gib diesem Container den Ordner mit `rslave`, wie oben beschrieben. |
 
-Immer noch festgefahren? Frag im Forum **zurg-support** auf [Discord](https://discord.com/invite/7u4YjMThXP). [Hilfe holen](../../guides/remote-help.md) sagt dir, was du angeben solltest.
+### Das Dashboard öffnet sich nie, und der Netzwerktest versucht es immer wieder {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
+
+Wenn `logs/zurg.log` immer wieder `No reachable hosts found. Trying again in 5 minutes.` ausgibt, wartet das öffentliche Linux-Binary auf seinen Netzwerktest beim Start. Bei einer nativen Installation von v1.0.0 oder v1.0.1 mit den Netzwerk-Standardeinstellungen aus dieser Anleitung kannst du den Test separat ausführen und zurg das Ergebnis übernehmen lassen. Der Befehl verwendet die DNS-Einstellungen des Systems und die Umgebungsvariable `PROXY`. Wenn du in `config.yml` einen Proxy oder DNS-Server festgelegt hast, testet der Befehl möglicherweise einen anderen Weg.
+
+1. Stoppe zurg. Beim Linux-Dienst aus Schritt 5 führst du `systemctl --user stop zurg` aus. Wenn du zurg in einem Terminal gestartet hast, drücke `Ctrl+C`.
+2. Führe im üblichen Arbeitsverzeichnis von zurg (in dieser Anleitung `cd ~/zurg`) als derselbe Benutzer `./zurg network-test` aus. Die Ergebnisse werden in `data/` geschrieben. Warte auf `Network test completed!`. Prüfe in der Zeile `Server list tested` die nummerierten Hosts für die IP-Version, die du verwendest. Der eigenständige Befehl läuft ohne dein Konto-Token, daher ist null erreichbare geografische Hosts zu erwarten. Falls er auf eine Latenzprüfung zurückfällt, achte stattdessen auf die Anzahl der `Found`-Hosts.
+3. Starte zurg wie gewohnt (`systemctl --user start zurg` für den Dienst oder `./zurg` im Terminal). Prüfe in `logs/zurg.log` auf `Using cached network test results` und öffne das Dashboard. Wenn es weiterhin neu versucht, füge beim Hilfesuchen die Anzahl der Hosts oder die Fallback-Meldung aus `logs/network-test.log` bei.
+
+Lass das Standard-Testintervall von 24 Stunden unverändert, damit der laufende Dienst die regionalen Hosts mit deinem Konto prüfen kann. Wenn ein späterer Neustart erneut hängen bleibt, wiederhole die Schritte.
+
+Immer noch hängen? Frag im Forum **zurg-support** auf [Discord](https://discord.com/invite/7u4YjMThXP). [Hilfe bekommen](../../guides/remote-help.md) beschreibt, was du angeben solltest.
 
 ## Fragen {#questions}
 

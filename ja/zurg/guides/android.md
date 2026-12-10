@@ -1,36 +1,34 @@
 # zurg+rex の Android と Google TV 向け {#zurgrex-for-android-and-google-tv}
 
-zurg+rex は、スマホの中で動く Plex サーバーです。zurg がデバッドのアカウントと Usenet を取り込み、rex が家の中のすべての Plex アプリに配信します。ポスター、シーズン、視聴の続きからの再生も使えます。スマホ、タブレット、Android TV、Google TV、Fire TV で動き、パソコンは要りません。
+zurg+rexは、スマートフォンで動くPlexサーバーです。zurgがdebridのアカウントとUsenetを取り込み、rexがそれを家庭内のすべてのPlexアプリに配信します。ポスター、シーズン、視聴の進行状況もそのまま表示されます。動作させるのはスマートフォン、タブレット、Android TV、Google TV、Fire TVで、パソコンは必要ありません。
 
-スポンサー特典付きで提供されています。スポンサーではない場合は、[Android 版 rex](../../rex/android.md) が無料で使えます。アドオンが提供するものを再生します。
+このアプリは無料でダウンロードでき、共有も自由です。ただし動かすには**zurg 2.0のスポンサー権限**が必要で、取得は[gatekeeper](https://gatekeeper.debridmediamanager.com/)からできます。スポンサーではない場合でも、[Android 版 rex](../../rex/android.md)は無料で使え、アドオンが用意したコンテンツを再生できます。
 
-| アプリ | Plex アプリ内 | 他のどの Plex アプリでも |
+| このアプリ | Plexアプリ内 | その他のPlexアプリ |
 |---|---|---|
-| ![ライブラリの準備が整い、rex が Plex にサインインしている zurg+rex のステータス画面](../../assets/zurg/android-status.webp) | ![Plex アプリで表示された Big Buck Bunny のページ。同じスマホから配信されています](../../assets/zurg/android-plex.webp) | ![Plezy アプリで表示された、同じオープンムービーのライブラリ](../../assets/zurg/android-plezy.webp) |
+| ![zurg+rexのステータス画面。ライブラリの準備ができ、rexがPlexにサインインしている様子](../../assets/zurg/android-status.webp) | ![同じスマートフォンから配信されている、Plexアプリ内の『Big Buck Bunny』のページ](../../assets/zurg/android-plex.webp) | ![Plezyアプリで表示した、同じオープンムービーのライブラリ](../../assets/zurg/android-plezy.webp) |
 
 ## 始める前に {#before-you-start}
 
 | 必要なもの | 理由 |
 |---|---|
-| Android 8.0 以降のデバイス | スマートフォン、タブレット、Android TV、Google TV、Fire TV。Usenet には 64 ビットのデバイスが必要です |
-| GitHub アカウントを連携したスポンサー登録 | アプリとそのエンジンは、スポンサー向けリポジトリからダウンロードされます。[gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになり、GitHub を連携してください |
-| debrid アカウントまたは Usenet アカウント | zurg が取り込むもの。TorBox のホストする NZB (`torbox_nzb`) は Android では利用できません |
-| Plex アカウント | rex は、そのアカウントでサインインした Plex アプリに表示されます。無料アカウントで十分です |
-| DMM の API キー (gatekeeper から取得、任意) | これがあると、より多くのタイトルで名前とポスターが表示されます |
+| Android 8.0 以降の端末 | スマートフォン、タブレット、Android TV、Google TV、Fire TV のいずれか。Usenet には 64 ビット端末が必要 |
+| zurg 2.0 のスポンサー権限と、リンク済みの GitHub アカウント | このアプリは無料だが、エンジン（zurg と rex）はスポンサー向けリリースからダウンロードする。[gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになり、GitHub をリンクする |
+| debrid アカウントまたは Usenet アカウント | zurg が取り込む元となるもの。TorBox のホスト型 NZB（`torbox_nzb`）は Android では使えない |
+| Plex アカウント | rex は、同じアカウントでサインインしている Plex アプリに表示される。無料アカウントでも十分 |
+| DMM の API キー（gatekeeper で取得、任意） | 設定すると、より多くのタイトルで名前やポスターが表示される |
 
 ## ステップ 1. ダウンロードする {#step-1-download-it}
 
-デバイスで、[ダウンロードページ](https://zurg.debridmediamanager.com/ja/download.html#android)を開き、スポンサー用のアカウントで GitHub にサインインして、お使いのプロセッサに合ったファイルを選んでください。
+デバイスでは、お使いのプロセッサ向けのファイルをダウンロードしてください。サインインは不要で、各リンクは常に最新のナイトリービルドです:
 
-| お使いのデバイス | ファイル |
+| お使いのデバイス | ダウンロード |
 |---|---|
-| ほとんどのスマートフォン、タブレット、TVボックス（64ビット） | `android-arm64-v8a.apk` |
-| 古い32ビットのスマートフォンやTVスティック | `android-armeabi-v7a.apk` |
-| Chromebook やエミュレーター | `android-x86_64.apk` |
+| ほとんどのスマートフォン、タブレット、TVボックス（64ビット） | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
+| 古い32ビットのスマートフォンとTVスティック | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebookとエミュレータ | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
 
-1つのファイルでスマートフォンもTVも動きます。
-
-**GitHub で 404 と表示される？** サインインしているアカウントにはまだスポンサーとしてのアクセス権がありません。スポンサーになったばかりなら、まず[招待を承認](https://github.com/debridmediamanager/zurg/invitations)してください。招待は15分以内に届きます。
+1つのファイルでスマートフォンとTVの両方で動作します。同じファイルは[ダウンロードページ](https://zurg.debridmediamanager.com/ja/download.html#android)にもあります。
 
 ## ステップ 2. インストールする {#step-2-install-it}
 
@@ -40,12 +38,14 @@ zurg+rex は、スマホの中で動く Plex サーバーです。zurg がデバ
 
 ## ステップ3. GitHubにサインインしてエンジンをインストール {#step-3-sign-in-to-github-and-install-the-engine}
 
-Appを開きます。画面に **Welcome to zurg+rex.** と表示されます。
+アプリを開きます。**Welcome to zurg+rex.** と表示されます。
 
-1. **Sign in with GitHub** を押します。Appにコードが表示されるので、**Open GitHub** を押し、コードを入力して承認してください。スポンサー向けのリリースは非公開のため、GitHubが `repo` へのアクセスを求めてきます。
-2. **エンジンをインストールします。** エンジンはzurgとrex本体で、Appとは別のパッケージに入っているため、Appとは別に更新されます。**Install** を押してください。Androidがインストール前に確認してくるので、許可してください。
+1. **Sign in with GitHub** を押します。アプリにコードが表示されるので、**Open GitHub** を押し、コードを入力して承認してください。sponsor 向けのリリースは非公開のため、GitHub は `repo` へのアクセスを求めます。
+2. **エンジンをインストールします。** エンジンとは zurg と rex 本体のことで、アプリとは別のパッケージに入っているため、アプリとは個別に更新されます。**Install** を押してください。Android がインストールの許可を求めてきますので、許可してください。
 
-**表示されるはずの画面。** **Add your providers.**
+**表示される内容:** **Add your providers.**
+
+**"This GitHub account has no zurg 2.0 sponsor access yet" と表示される場合:** [gatekeeper](https://gatekeeper.debridmediamanager.com/) で sponsor になり、その GitHub アカウントをリンクしてください。たった今 sponsor になったばかりなら、先に [招待を承諾](https://github.com/debridmediamanager/zurg/invitations) してください。招待は 15 分以内に届きます。その後、もう一度 **Sign in with GitHub** を押してください。
 
 ## ステップ4. プロバイダーを追加 {#step-4-add-your-providers}
 

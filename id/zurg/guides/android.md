@@ -1,36 +1,34 @@
 # zurg+rex untuk Android dan Google TV {#zurgrex-for-android-and-google-tv}
 
-zurg+rex adalah server Plex di ponsel kamu. zurg membawa akun debrid dan Usenet kamu, lalu rex menyajikannya ke setiap aplikasi Plex di rumahmu, lengkap dengan poster, musim, dan progres tontonan. Berjalan di ponsel, tablet, Android TV, Google TV, atau Fire TV, tanpa komputer.
+zurg+rex adalah server Plex yang berjalan di ponsel Anda. zurg membawa akun debrid dan Usenet Anda masuk, dan rex menyajikannya ke setiap aplikasi Plex di rumah Anda, lengkap dengan poster, musim, dan progres tontonan. Aplikasi ini berjalan di ponsel, tablet, Android TV, Google TV, atau Fire TV, tanpa perlu komputer.
 
-Ada sponsornya. Tidak punya sponsor? [rex untuk Android](../../rex/android.md) gratis dan memutar apa pun yang dibawa oleh addon-nya.
+Aplikasinya gratis diunduh dan dibagikan. Untuk menjalankannya dibutuhkan **akses sponsor zurg 2.0**, yang didapat dari [gatekeeper](https://gatekeeper.debridmediamanager.com/). Belum punya sponsor? [rex untuk Android](../../rex/android.md) gratis dan memutar apa pun yang dibawa addon-nya.
 
-| Aplikasinya | Di aplikasi Plex | Di aplikasi Plex lain |
+| Aplikasinya | Di aplikasi Plex | Di aplikasi Plex lainnya |
 |---|---|---|
-| ![Status di zurg+rex dengan library siap dan rex sudah masuk ke Plex](../../assets/zurg/android-status.webp) | ![Big Buck Bunny di halaman-nya di aplikasi Plex, disajikan dari ponsel yang sama](../../assets/zurg/android-plex.webp) | ![Library yang sama berisi film-film terbuka di aplikasi Plezy](../../assets/zurg/android-plezy.webp) |
+| ![Status di zurg+rex dengan pustaka sudah siap dan rex sudah masuk ke Plex](../../assets/zurg/android-status.webp) | ![Big Buck Bunny di halamannya di aplikasi Plex, disajikan dari ponsel yang sama](../../assets/zurg/android-plex.webp) | ![Pustaka film terbuka yang sama di aplikasi Plezy](../../assets/zurg/android-plezy.webp) |
 
 ## Sebelum kamu mulai {#before-you-start}
 
-| Kebutuhan Anda | Alasannya |
+| Yang Anda butuhkan | Alasannya |
 |---|---|
-| Perangkat dengan Android 8.0 atau lebih baru | Ponsel, tablet, Android TV, Google TV, atau Fire TV. Usenet membutuhkan perangkat 64-bit |
-| Sponsorship dengan akun GitHub Anda yang sudah tertaut | Aplikasi dan mesinnya diunduh dari repositori sponsor. Jadikan sponsor dan tautkan GitHub di [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| Akun debrid atau akun Usenet | Sumber yang dibawa zurg. NZB yang di-host TorBox (`torbox_nzb`) tidak tersedia di Android |
-| Akun Plex | rex muncul di aplikasi Plex yang sudah masuk dengan akun tersebut. Akun gratis sudah cukup |
-| API key DMM Anda, dari gatekeeper (opsional) | Dengan ini, lebih banyak judul akan mendapatkan nama dan poster |
+| Perangkat dengan Android 8.0 atau lebih baru | Ponsel, tablet, Android TV, Google TV, atau Fire TV. Usenet memerlukan perangkat 64-bit |
+| Akses sponsor zurg 2.0, dengan akun GitHub Anda sudah tertaut | Aplikasinya gratis, tetapi mesinnya (zurg dan rex) mengunduh dari rilis sponsor. Jadikan diri Anda sponsor dan tautkan GitHub di [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
+| Akun debrid atau akun Usenet | Sumber yang dibawa zurg ke perpustakaan Anda. NZB yang di-host TorBox (`torbox_nzb`) tidak tersedia di Android |
+| Akun Plex | rex muncul di aplikasi Plex yang sudah masuk ke akun tersebut. Akun gratis sudah cukup |
+| Kunci API DMM Anda, dari gatekeeper (opsional) | Dengan kunci ini, lebih banyak judul akan mendapatkan nama dan posternya |
 
 ## Langkah 1. Unduh {#step-1-download-it}
 
-Di perangkat, buka [halaman unduh](https://zurg.debridmediamanager.com/id/download.html#android), masuk ke GitHub dengan akun sponsor Anda, lalu pilih file sesuai prosesornya:
+Di perangkat, unduh file sesuai prosesornya. Tidak perlu masuk akun, dan setiap tautan selalu mengarah ke nightly terbaru:
 
-| Perangkat Anda | File |
+| Perangkat Anda | Unduhan |
 |---|---|
-| Sebagian besar ponsel, tablet, dan TV box (64-bit) | `android-arm64-v8a.apk` |
-| Ponsel 32-bit yang lebih lama dan TV stick | `android-armeabi-v7a.apk` |
-| Chromebook dan emulator | `android-x86_64.apk` |
+| Sebagian besar ponsel, tablet, dan TV box (64-bit) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
+| Ponsel 32-bit lama dan TV stick | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebook dan emulator | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
 
-Satu file bisa dipakai di ponsel maupun TV.
-
-**GitHub menampilkan 404?** Akun yang Anda pakai untuk masuk belum punya akses sponsor. Kalau Anda baru saja menjadi sponsor, [terima undangannya](https://github.com/debridmediamanager/zurg/invitations) dulu. Undangan biasanya dikirim dalam 15 menit.
+Satu file berfungsi di ponsel maupun TV. File yang sama juga tersedia di [halaman unduhan](https://zurg.debridmediamanager.com/id/download.html#android).
 
 ## Langkah 2. Pasang {#step-2-install-it}
 
@@ -40,12 +38,14 @@ Buka file yang sudah diunduh dan izinkan pemasangan dari aplikasi yang membukany
 
 ## Langkah 3. Masuk ke GitHub dan pasang engine {#step-3-sign-in-to-github-and-install-the-engine}
 
-Buka aplikasinya. Tertulis **Welcome to zurg+rex.**
+Buka aplikasi. Muncul tulisan **Welcome to zurg+rex.**
 
-1. Tekan **Sign in with GitHub**. Aplikasi akan menampilkan sebuah kode: tekan **Open GitHub**, masukkan kodenya, lalu setujui. GitHub meminta akses `repo` karena rilis untuk sponsor bersifat privat.
-2. **Pasang engine-nya.** Engine itu adalah zurg dan rex sendiri, disimpan dalam paket tersendiri agar bisa diperbarui terpisah dari aplikasi. Tekan **Install**. Android akan bertanya sebelum memasangnya: izinkan.
+1. Tekan **Sign in with GitHub**. Aplikasi akan menampilkan sebuah kode: tekan **Open GitHub**, masukkan kodenya, lalu setujui. GitHub meminta akses `repo` karena rilis sponsor bersifat privat.
+2. **Pasang engine.** Engine adalah zurg dan rex itu sendiri, disimpan dalam paket tersendiri sehingga pembaruannya terpisah dari aplikasi. Tekan **Install**. Android akan meminta izin sebelum memasang: izinkan.
 
 **Yang seharusnya kamu lihat.** **Add your providers.**
+
+**Muncul tulisan "This GitHub account has no zurg 2.0 sponsor access yet"?** Jadikan akun GitHub tersebut sponsor dan tautkan akunnya di [gatekeeper](https://gatekeeper.debridmediamanager.com/). Jika kamu baru saja menjadi sponsor, [terima undangannya](https://github.com/debridmediamanager/zurg/invitations) terlebih dahulu; undangan dikirim dalam waktu 15 menit. Setelah itu, tekan **Sign in with GitHub** lagi.
 
 ## Langkah 4. Tambahkan penyedia Anda {#step-4-add-your-providers}
 

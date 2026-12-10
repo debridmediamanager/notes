@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850220140672">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850222051351">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850220140672" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850222051351" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850220140672" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850222051351" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850220140672" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850220140672" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850222051351" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850222051351" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -545,47 +545,55 @@ ls /mnt/zurg/movies</code></pre>
 </ul>
 <p>你在 <a href="../../../dmm/">DMM</a> 或其他地方添加到 Real-Debrid 的内容，会自动出现在这些文件夹中。</p>
 <h2 id="when-something-is-wrong">出现问题时</h2>
-<retype-table copy-text="| 你看到的 | 该怎么做 |
+<retype-table copy-text="| 你看到的内容 | 该怎么做 |
 |---|---|
-| zurg 日志：`Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | token 不对，或者被截断了。请从 [real-debrid.com/apitoken](https://real-debrid.com/apitoken) 重新复制一次，粘贴到 `config.yml` 里。 |
-| zurg 日志：`Config failed to load` | `config.yml` 有拼写错误。常见情况是粘贴时，一行内容被接到了上一行的末尾。每个设置都必须单独占一行。 |
-| zurg 能运行，但文件夹或驱动器一直是空的 | 缺少 `rclone_enabled: true`。没有它，zurg 只会提供 WebDAV，不会挂载任何东西。请加上它，然后重新启动 zurg。 |
-| 在 Linux 上，Plex 看到的是空文件夹 | Plex 是以另一个用户身份运行的。请按第 1 步的方法，在 `/etc/fuse.conf` 中加入 `user_allow_other`，然后重启 zurg。 |
-| 在 Docker 中，zurg 重启后 Plex 的容器就丢失了文件夹 | 按上面的方法，用 `rslave` 把文件夹挂载给这个容器。 |">
+| zurg 日志:`Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | Token 错误或被截断。请从 [real-debrid.com/apitoken](https://real-debrid.com/apitoken) 重新复制,然后粘贴到 `config.yml` 中。 |
+| zurg 日志:`Config failed to load` | `config.yml` 有拼写错误。常见情况是粘贴时把一行内容接在了上一行末尾。每个设置都必须单独占一行。 |
+| zurg 在运行,但文件夹或驱动器一直是空的 | 缺少 `rclone_enabled: true`。没有它,zurg 只提供 WebDAV,不会挂载任何东西。请加上后重新启动 zurg。 |
+| 在 Linux 上,Plex 看到的是空文件夹 | Plex 以另一个用户身份运行。请按第 1 步的方法在 `/etc/fuse.conf` 中添加 `user_allow_other`,然后重启 zurg。 |
+| 在 Docker 中,zurg 重启后 Plex 的容器就找不到文件夹了 | 按上面的方法,用 `rslave` 把文件夹挂载给该容器。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>你看到的</th>
+<th>你看到的内容</th>
 <th>该怎么做</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>zurg 日志：<code translate="no" v-pre>Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds</code></td>
-<td>token 不对，或者被截断了。请从 <a href="https://real-debrid.com/apitoken">real-debrid.com/apitoken</a> 重新复制一次，粘贴到 <code translate="no" v-pre>config.yml</code> 里。</td>
+<td>zurg 日志:<code translate="no" v-pre>Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds</code></td>
+<td>Token 错误或被截断。请从 <a href="https://real-debrid.com/apitoken">real-debrid.com/apitoken</a> 重新复制,然后粘贴到 <code translate="no" v-pre>config.yml</code> 中。</td>
 </tr>
 <tr>
-<td>zurg 日志：<code translate="no" v-pre>Config failed to load</code></td>
-<td><code translate="no" v-pre>config.yml</code> 有拼写错误。常见情况是粘贴时，一行内容被接到了上一行的末尾。每个设置都必须单独占一行。</td>
+<td>zurg 日志:<code translate="no" v-pre>Config failed to load</code></td>
+<td><code translate="no" v-pre>config.yml</code> 有拼写错误。常见情况是粘贴时把一行内容接在了上一行末尾。每个设置都必须单独占一行。</td>
 </tr>
 <tr>
-<td>zurg 能运行，但文件夹或驱动器一直是空的</td>
-<td>缺少 <code translate="no" v-pre>rclone_enabled: true</code>。没有它，zurg 只会提供 WebDAV，不会挂载任何东西。请加上它，然后重新启动 zurg。</td>
+<td>zurg 在运行,但文件夹或驱动器一直是空的</td>
+<td>缺少 <code translate="no" v-pre>rclone_enabled: true</code>。没有它,zurg 只提供 WebDAV,不会挂载任何东西。请加上后重新启动 zurg。</td>
 </tr>
 <tr>
-<td>在 Linux 上，Plex 看到的是空文件夹</td>
-<td>Plex 是以另一个用户身份运行的。请按第 1 步的方法，在 <code translate="no" v-pre>/etc/fuse.conf</code> 中加入 <code translate="no" v-pre>user_allow_other</code>，然后重启 zurg。</td>
+<td>在 Linux 上,Plex 看到的是空文件夹</td>
+<td>Plex 以另一个用户身份运行。请按第 1 步的方法在 <code translate="no" v-pre>/etc/fuse.conf</code> 中添加 <code translate="no" v-pre>user_allow_other</code>,然后重启 zurg。</td>
 </tr>
 <tr>
-<td>在 Docker 中，zurg 重启后 Plex 的容器就丢失了文件夹</td>
-<td>按上面的方法，用 <code translate="no" v-pre>rslave</code> 把文件夹挂载给这个容器。</td>
+<td>在 Docker 中,zurg 重启后 Plex 的容器就找不到文件夹了</td>
+<td>按上面的方法,用 <code translate="no" v-pre>rslave</code> 把文件夹挂载给该容器。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>还是搞不定？请到 <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 上的 <strong>zurg-support</strong> 论坛提问。<a href="../../../guides/remote-help/">获取帮助</a> 中说明了需要提供哪些信息。</p>
+<h3 id="the-dashboard-never-opens-and-the-network-test-keeps-retrying">仪表盘一直打不开，网络测试也一直在重试</h3>
+<p>如果 <code translate="no" v-pre>logs/zurg.log</code> 不断重复出现 <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>,说明公开的 Linux 二进制文件正在等待启动时的网络测试。对于本指南中使用默认网络设置的原生 v1.0.0 或 v1.0.1 安装,你可以单独运行该测试,并让 zurg 使用其结果。该命令使用系统 DNS 设置和 <code translate="no" v-pre>PROXY</code> 环境变量。如果你在 <code translate="no" v-pre>config.yml</code> 中设置了代理或 DNS 服务器,该命令测试的可能是另一条路由。</p>
+<ol>
+<li>停止 zurg。对于第 5 步中的 Linux 服务,运行 <code translate="no" v-pre>systemctl --user stop zurg</code>。如果你是在终端中启动的,按 <code translate="no" v-pre>Ctrl+C</code>。</li>
+<li>在 zurg 通常的工作目录下(本指南中为 <code translate="no" v-pre>cd ~/zurg</code>),以同一用户身份运行 <code translate="no" v-pre>./zurg network-test</code>。结果会写入 <code translate="no" v-pre>data/</code>。等待出现 <code translate="no" v-pre>Network test completed!</code>。在 <code translate="no" v-pre>Server list tested</code> 行中,检查你所用 IP 版本对应的编号主机。独立运行的命令不使用你的账户令牌,因此地理主机可达数为零是正常的。如果它回退到延迟检测,请改为查看 <code translate="no" v-pre>Found</code> 的主机数量。</li>
+<li>按平常的方式启动 zurg(服务使用 <code translate="no" v-pre>systemctl --user start zurg</code>,终端使用 <code translate="no" v-pre>./zurg</code>)。检查 <code translate="no" v-pre>logs/zurg.log</code> 中是否出现 <code translate="no" v-pre>Using cached network test results</code>,然后打开仪表盘。如果仍然不断重试,请在求助时附上 <code translate="no" v-pre>logs/network-test.log</code> 中的主机数量或回退信息。</li>
+</ol>
+<p>保留默认的 24 小时测试间隔,这样正在运行的服务就能用你的账户检查区域主机。如果之后重启又卡住,重复以上步骤即可。</p>
+<p>仍然无法解决?请到 <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 的 <strong>zurg-support</strong> 论坛提问。<a href="../../../guides/remote-help/">获取帮助</a> 中说明了需要提供哪些信息。</p>
 <h2 id="questions">常见问题</h2>
 <h3 id="is-zurg-free">zurg 免费吗？</h3>
 <p>对于 Real-Debrid 来说，是的。zurg 的公开版本 v1.0.1 免费，并且只支持 Real-Debrid。TorBox、其他 debrid 服务和 Usenet 则在<a href="https://gatekeeper.debridmediamanager.com/">赞助者</a>可用的每日构建版本中。</p>

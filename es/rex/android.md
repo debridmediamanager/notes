@@ -1,10 +1,10 @@
 # rex para Android {#rex-for-android}
 
-rex es un servidor de medios para las apps de Plex que no posee ningún archivo. rex para Android lo ejecuta en un teléfono, tablet, Android TV, Google TV o Fire TV, sin necesidad de ordenador. Las apps de Plex en tus dispositivos lo encuentran como cualquier servidor de Plex y reproducen desde él.
+rex es un servidor de medios para las apps de Plex que no posee ningún archivo. rex para Android lo ejecuta en un teléfono, tableta, Android TV, Google TV o Fire TV, sin necesidad de computadora. Las apps de Plex en tus dispositivos lo encuentran como cualquier servidor de Plex y reproducen desde él.
 
-Lo que se reproduce viene de **addons**. Empieza con las películas de dominio público del Internet Archive. Más addons, como tus addons de Stremio, YouTube y Spotify, se instalan desde dentro de la app una vez que añades su repositorio.
+Lo que se reproduce proviene de **addons**. Empieza con las películas de dominio público del Internet Archive. Más addons, como tus addons de Stremio, YouTube y Spotify, se instalan desde dentro de la app una vez que añades su repositorio.
 
-rex para Android es gratis. ¿Quieres también tus cuentas de debrid y Usenet? zurg+rex, un servidor de Plex en tu teléfono con zurg integrado, viene con un patrocinio: consulta [zurg+rex para Android](../zurg/guides/android.md).
+rex para Android es gratis. ¿Quieres también tus cuentas de debrid y Usenet? zurg+rex, un servidor de Plex en tu teléfono con zurg integrado, es gratis de descargar y funciona con acceso de patrocinador de zurg 2.0: consulta [zurg+rex para Android](../zurg/guides/android.md).
 
 ## Antes de empezar {#before-you-start}
 

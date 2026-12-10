@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850220140672">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850222051351">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850220140672" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850222051351" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850220140672" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850222051351" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850220140672" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850220140672" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850222051351" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850222051351" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -438,7 +438,7 @@
 | 你的应用从这台机器、你的家庭网络或 Tailscale 推送数据 | rex 只接受来自这些地方的数据推送（[保持端口私密](#keep-the-port-private)）。位于种子盒或云服务器上的应用无法向 rex 推送，除非该服务器在你的 tailnet 中；文件本身可以从 rex 能访问到的任何地方提供 |
 | 文件存放在这台机器的磁盘上？需要一个通过 HTTP 提供并推送这些文件的服务 | rex 从不直接读取磁盘。[第 2 步](#step-2-see-it-work-by-hand) 会手动为一个文件演示这一过程；其他文件请继续使用 Plex 管理 |
 | Usenet？需要一个能读取它的源，例如 zurg | rex 从不与 Usenet 提供商通信。zurg 是能做到这一点的源：参见 [rex 与 zurg](with-zurg.md) |
-| 专为 rex 新建的 Plex 账户 | rex 会在[添加到 Plex 账户](#step-3-add-it-to-a-plex-account)后从 Plex 获取所有标题、海报、简介和剧集名称。在此之前，标题会保留文件名，且没有海报 |">
+| 专为 rex 新建的 Plex 账户 | rex 会在[添加到 Plex 账户](#step-3-add-it-to-a-plex-account)后从 Plex 获取所有标题、海报、简介和分集名称。在此之前，标题会保留文件名，且没有海报 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -478,7 +478,7 @@
 </tr>
 <tr>
 <td>专为 rex 新建的 Plex 账户</td>
-<td>rex 会在<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">添加到 Plex 账户</doc-anchor-trigger>后从 Plex 获取所有标题、海报、简介和剧集名称。在此之前，标题会保留文件名，且没有海报</td>
+<td>rex 会在<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">添加到 Plex 账户</doc-anchor-trigger>后从 Plex 获取所有标题、海报、简介和分集名称。在此之前，标题会保留文件名，且没有海报</td>
 </tr>
 </tbody>
 </table>
@@ -919,7 +919,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 </retype-table>
 <p>不推荐：</p>
 <ul>
-<li><strong>Cloudflare tunnel。</strong> 每个字节都要经过 Cloudflare，而且它会丢弃文件首次读取时的 <code translate="no" v-pre>Range</code>，因此每次开始播放，你的应用都要把整个文件拉下来。</li>
+<li><strong>Cloudflare tunnel。</strong> 每个字节都要经过 Cloudflare，而且它会丢弃文件首次读取时的 <code translate="no" v-pre>Range</code>，因此每次开始播放，都要从你的应用拉取整个文件。</li>
 <li><strong>Tailscale Funnel、ngrok 和其他托管隧道。</strong> 它们会限制带宽或每月流量，一部电影很快就会用完。Tailscale Funnel 还会公开 rex 的全部内容，包括订阅源 API：互联网上的任何人都能向你的库中添加或删除内容。</li>
 <li><strong>在不使用 rex-direct 或自有证书的情况下转发 32400 端口。</strong> Plex 应用只能拿到明文 HTTP 地址，而 app.plex.tv 会拒绝这种地址。</li>
 </ul>
@@ -957,7 +957,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 </doc-codeblock></div>
 <p><code translate="no" v-pre>respond /rex/* 403</code> 会让 feed API 不对外网开放，你的应用仍然可以直接访问 rex。然后重新加载 Caddy（Linux 软件包执行 <code translate="no" v-pre>sudo systemctl reload caddy</code>）。在 macOS 和 Windows 上，请改为在其文件夹中启动 <code translate="no" v-pre>caddy run</code>，并像<doc-anchor-trigger to="#step-1-install-rex">步骤 1</doc-anchor-trigger> 保持 rex 运行那样让它保持运行；在 Windows 上，还要像步骤 1 为 32400 端口做的那样，在防火墙中放行 TCP 443 端口。最后，在 rex 的启动命令末尾加上 <code translate="no" v-pre>--announce-url https://rex.example.com:443</code>，然后重启 rex。</p>
 <h3 id="a-small-vps">小型 VPS</h3>
-<p>对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，VPS 会承载所有流量，替代 <doc-anchor-trigger to="#rex-direct-over-ipv6">通过 IPv6 使用 rex-direct</doc-anchor-trigger> 的做法。rex 没有中继，也不会提供中继，所以你租用的服务器要代替路由器：它拥有公网 IP，并通过一条隧道把 rex 所在机器的流量全部转发给 rex。任何带公网 IPv4 的 VPS 都可以，每月几欧元就够。<strong>请选择月流量能覆盖你在外观看用量的套餐：</strong> 每个字节都会经过它，流量上限小的套餐很快就会用完。</p>
+<p>对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，VPS 会承载所有流量，替代 <doc-anchor-trigger to="#rex-direct-over-ipv6">通过 IPv6 使用 rex-direct</doc-anchor-trigger> 的做法。rex 没有中继，也不会提供中继，所以你租用的服务器要代替路由器：它拥有公网 IP，并由一条从 rex 所在机器发起的隧道把所有流量转发给 rex。任何带公网 IPv4 的 VPS 都可以，每月几欧元就够。<strong>请选择月流量能覆盖你在外观看用量的套餐：</strong> 每个字节都会经过它，流量上限小的套餐很快就会用完。</p>
 <p>你需要 VPS 的 IP（下文用 <code translate="no" v-pre>1.2.3.4</code> 表示），它上面要开放端口 443、80 和 7000，还需要一个用于隧道的长随机字符串（<code translate="no" v-pre>openssl rand -hex 32</code>）。</p>
 <p><strong>在 VPS 上</strong>，安装 <a href="https://github.com/fatedier/frp/releases">frp</a>（<code translate="no" v-pre>frps</code> 程序）和 <a href="https://caddyserver.com/docs/install">Caddy</a>。创建 <code translate="no" v-pre>frps.toml</code>：</p>
 <div id="a-small-vps-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -1045,7 +1045,7 @@ Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code></pre>
 </doc-tab>
 </doc-tabs>
 <p><strong>你应该看到什么。</strong> rex 的日志中会有一行 <code translate="no" v-pre>transcoder:</code>,说明找到的 FFmpeg 和硬件(<code translate="no" v-pre>hardware none</code> 表示使用处理器);启动时如果显示 <code translate="no" v-pre>transcoder off</code>,说明没有找到任何 FFmpeg。之前失败的文件现在可以播放了,日志会显示转换的内容,例如 <code translate="no" v-pre>video=copy h264 audio=ac3-&gt;aac</code>。</p>
-<p>关于转换后文件中的字幕:图形字幕会被烧录进画面,你上传的字幕会一起带过来。Plex 的 Android 和 iOS 应用还会把文本字幕保留为一个音轨,其他应用则会把它绘制到画面里。转换后的离线下载仍然不包含文本字幕。</p>
+<p>关于转换后文件中的字幕:图形字幕会被烧录进画面,你上传的字幕会一起带过来。Plex 的 Android 和 iOS 应用还会把文本字幕保留为一个字幕轨,其他应用则会把它绘制到画面里。转换后的离线下载仍然不包含文本字幕。</p>
 <h2 id="subtitles">字幕</h2>
 <p><strong>功能说明。</strong> 在 Plex 应用中搜索字幕时，一旦 rex 认领成功，就能从 Plex 自带的提供方找到字幕。rex 会把你选中的字幕和文件对照检查，如果字幕时间偏晚，或者是为其他帧率制作的，它会修正时间轴。当你的 Plex 账户设置为显示字幕，而某个影片没有你所用语言的字幕时，rex 会在播放开始前最多花 3 秒寻找字幕。</p>
 <p><strong>为什么重要。</strong> Plex 自带的第一条搜索结果，往往与文件不同步。</p>
@@ -1139,7 +1139,7 @@ docker compose up -d</code></pre>
 <h3 id="which-rex-do-i-run">我该运行哪个 rex？</h3>
 <p>rex 没有 version 命令。nightly 的日期写在下载的文件名里（<code translate="no" v-pre>2026.10.30.0040-nightly</code>），程序文件的修改时间也是同一个日期：Linux/macOS 用 <code translate="no" v-pre>ls -l ~/rex/rex</code>，Windows 用 <code translate="no" v-pre>(Get-Item $HOME\rex\rex.exe).LastWriteTime</code>。你的应用里显示的 Plex 版本不是 rex 的版本：rex 特意上报当前 Plex Media Server 的版本，所以应用会把它当作最新版，<strong>Check for Updates</strong> 也总是显示已是最新。</p>
 <h3 id="remove-rex">移除 rex</h3>
-<p>停止 rex 的运行:</p>
+<p>永久停止 rex 的运行:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-3">
 <template #title>Linux</template>

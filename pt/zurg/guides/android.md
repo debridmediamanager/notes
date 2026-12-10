@@ -1,36 +1,34 @@
 # zurg+rex para Android e Google TV {#zurgrex-for-android-and-google-tv}
 
-zurg+rex é um servidor Plex no seu celular. O zurg traz suas contas de debrid e Usenet, e o rex serve tudo para cada app do Plex da sua casa, com pôsteres, temporadas e progresso de exibição. Ele roda em celular, tablet, Android TV, Google TV ou Fire TV, sem precisar de computador.
+zurg+rex é um servidor Plex no seu celular. O zurg traz suas contas debrid e o Usenet, e o rex os entrega a todos os apps Plex da sua casa, com pôsteres, temporadas e progresso de exibição. Ele roda em um celular, tablet, Android TV, Google TV ou Fire TV, sem precisar de computador.
 
-Ele vem com um patrocínio. Não tem patrocínio? [rex para Android](../../rex/android.md) é gratuito e reproduz o que os addons dele trouxerem.
+O app é gratuito para baixar e compartilhar. Para rodá-lo é necessário **acesso de patrocinador ao zurg 2.0**, obtido em [gatekeeper](https://gatekeeper.debridmediamanager.com/). Sem patrocínio? O [rex para Android](../../rex/android.md) é gratuito e reproduz o que os seus addons trouxerem.
 
 | O app | No app Plex | Em qualquer outro app Plex |
 |---|---|---|
-| ![Status no zurg+rex com a biblioteca pronta e o rex conectado ao Plex](../../assets/zurg/android-status.webp) | ![Big Buck Bunny na página dele no app Plex, servido pelo mesmo celular](../../assets/zurg/android-plex.webp) | ![A mesma biblioteca de filmes abertos no app Plezy](../../assets/zurg/android-plezy.webp) |
+| ![Status no zurg+rex com a biblioteca pronta e o rex conectado ao Plex](../../assets/zurg/android-status.webp) | ![Big Buck Bunny na sua página no app Plex, servido pelo mesmo celular](../../assets/zurg/android-plex.webp) | ![A mesma biblioteca de filmes abertos no app Plezy](../../assets/zurg/android-plezy.webp) |
 
 ## Antes de começar {#before-you-start}
 
 | Você precisa | Por quê |
 |---|---|
 | Um dispositivo com Android 8.0 ou mais recente | Celular, tablet, Android TV, Google TV ou Fire TV. Usenet precisa de um dispositivo de 64 bits |
-| Um apoio com sua conta do GitHub vinculada | O app e o motor dele são baixados do repositório do apoiador. Apoie e vincule o GitHub no [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| Uma conta de debrid ou uma conta de Usenet | O que o zurg traz para dentro. NZBs hospedados no TorBox (`torbox_nzb`) não estão disponíveis no Android |
-| Uma conta do Plex | O rex aparece nos apps do Plex conectados a ela. Uma conta gratuita já basta |
+| Acesso de patrocinador ao zurg 2.0, com sua conta do GitHub vinculada | O app é gratuito, mas o motor dele (zurg e rex) baixa das versões de patrocinador. Torne-se patrocinador e vincule o GitHub no [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
+| Uma conta de debrid ou uma conta de Usenet | Aquilo que o zurg traz para dentro. NZBs hospedados no TorBox (`torbox_nzb`) não estão disponíveis no Android |
+| Uma conta do Plex | O rex aparece nos apps do Plex conectados a ela. Uma conta gratuita basta |
 | Sua chave de API do DMM, obtida no gatekeeper (opcional) | Com ela, mais títulos recebem nome e pôster |
 
 ## Passo 1. Baixe {#step-1-download-it}
 
-No seu dispositivo, abra a [página de download](https://zurg.debridmediamanager.com/pt/download.html#android), conectado ao GitHub com a sua conta de apoiador, e escolha o arquivo para o processador dele:
+No dispositivo, baixe o arquivo referente ao processador dele. Não é preciso fazer login, e cada link sempre aponta para a versão nightly mais recente:
 
-| Seu dispositivo | Arquivo |
+| Seu dispositivo | Download |
 |---|---|
-| A maioria dos celulares, tablets e TV boxes (64 bits) | `android-arm64-v8a.apk` |
-| Celulares de 32 bits mais antigos e TV sticks | `android-armeabi-v7a.apk` |
-| Chromebooks e emuladores | `android-x86_64.apk` |
+| A maioria dos celulares, tablets e TV boxes (64 bits) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
+| Celulares de 32 bits mais antigos e TV sticks | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebooks e emuladores | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
 
-Um único arquivo funciona tanto em celulares quanto em TVs.
-
-**O GitHub diz 404?** A conta com a qual você está conectado ainda não tem acesso de apoiador. Se você acabou de apoiar, [aceite o convite](https://github.com/debridmediamanager/zurg/invitations) primeiro; os convites são enviados em até 15 minutos.
+Um único arquivo funciona tanto em celulares quanto em TVs. Os mesmos arquivos estão na [página de downloads](https://zurg.debridmediamanager.com/pt/download.html#android).
 
 ## Passo 2. Instale {#step-2-install-it}
 
@@ -40,12 +38,14 @@ Abra o arquivo baixado e permita a instalação pelo app que o abriu. O Android 
 
 ## Passo 3. Entre no GitHub e instale o motor {#step-3-sign-in-to-github-and-install-the-engine}
 
-Abra o app. Ele mostra **Welcome to zurg+rex.**
+Abra o app. Ele diz **Welcome to zurg+rex.**
 
-1. Pressione **Sign in with GitHub**. O app mostra um código: pressione **Open GitHub**, digite o código e aprove. O GitHub pede acesso `repo` porque as versões de patrocinadores são privadas.
-2. **Instale o engine.** O engine é o próprio zurg e rex, guardado em um pacote separado para que ele seja atualizado independentemente do app. Pressione **Install**. O Android pergunta antes de instalar: permita.
+1. Pressione **Sign in with GitHub**. O app mostra um código: pressione **Open GitHub**, digite o código e aprove. O GitHub pede acesso `repo` porque as releases para patrocinadores são privadas.
+2. **Instale o engine.** O engine são o próprio zurg e o rex, guardados em um pacote separado para que sejam atualizados à parte do app. Pressione **Install**. O Android pede confirmação antes de instalar: permita.
 
 **O que você deve ver.** **Add your providers.**
+
+**Apareceu "This GitHub account has no zurg 2.0 sponsor access yet"?** Torne-se patrocinador e vincule essa conta do GitHub no [gatekeeper](https://gatekeeper.debridmediamanager.com/). Se você acabou de patrocinar, [aceite o convite](https://github.com/debridmediamanager/zurg/invitations) primeiro; os convites são enviados em até 15 minutos. Depois, pressione **Sign in with GitHub** de novo.
 
 ## Passo 4. Adicione seus provedores {#step-4-add-your-providers}
 

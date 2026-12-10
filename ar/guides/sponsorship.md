@@ -8,20 +8,20 @@ DMM مجاني. رعاية الداعمين تغطي تكلفة استضافته
 
 ## zurg
 
-| ما ستحصل عليه | أين |
+| ما تحصل عليه | أين تجده |
 |---|---|
-| البنيات الليلية مع كل المزودين وUsenet مع صورة Docker | [إعداد zurg](../zurg/setup/index.md) بعد قبول دعوة GitHub |
-| تطبيق zurg+rex على Android، وخادم Plex على هاتفك | [دليل Android](../zurg/guides/android.md) بعد قبول دعوة GitHub |
-| الكود المصدري الكامل لـ zurg | المستودع الخاص على GitHub |
-| كل إصدار مُسمّى حسب rex وPlex | `dmm_api_key` في [إعدادات zurg](../zurg/reference/config.md) |
-| تفاصيل الوسائط من DMM دون قراءة الملف أولاً، وفحص اللغات قبل إضافة أي إصدار | لا شيء إضافي غير `dmm_api_key` |
-| مجلدات `__magic__` مرتّبة تلقائياً عند التفعيل | [\_\_السحر\_\_](../zurg/guides/magic.md) |
-| قائمة المطلوبات الخاصة بك في DMM يجلبها zurg | [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md) |
-| البحث في فهارس Usenet والتورنت الخاصة بـ DMM عندما لا يكون لديك فهارس خاصة بك | `dmm_api_key` مع مزود Usenet أو حساب debrid يمكنه إضافة التورنتات |
+| البناءات الليلية مع كل المزودين وUsenet بالإضافة إلى صورة Docker | [إعداد zurg](../zurg/setup/index.md) بعد قبول دعوة GitHub |
+| تشغيل تطبيق zurg+rex على Android، أي خادم Plex على هاتفك (وصول zurg 2.0 للرعاة؛ التطبيق نفسه متاح للتحميل مجاناً) | [دليل Android](../zurg/guides/android.md) بعد قبول دعوة GitHub |
+| الشيفرة المصدرية الكاملة لـ zurg | المستودع الخاص على GitHub |
+| كل الإصدارات مسمّاة بالشكل الذي يناسب rex وPlex | `dmm_api_key` في [إعدادات zurg](../zurg/reference/config.md) |
+| تفاصيل الوسائط من DMM دون قراءة الملف أولاً، وفحوص اللغة قبل إضافة أي إصدار | لا شيء غير `dmm_api_key` |
+| مجلدات `__magic__` مرتّبة تلقائياً عند تفعيلها | [\_\_السحر\_\_](../zurg/guides/magic.md) |
+| قائمة المطلوبات في DMM يجلبها zurg لك | [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md) |
+| البحث في فهارس DMM للـ Usenet والتورنت عندما لا تملك فهارس خاصة بك | `dmm_api_key` مع مزود Usenet أو حساب debrid يستطيع إضافة التورنت |
 | اختيار الإصدارات حسب اللغة الأصلية لكل عنوان | `original` في [لغات الصوت والترجمة](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
-| فيلم مطلوب لا يوجد في أي فهرس يُبثّ من نسخته الرسمية على YouTube | [بث فيلم من YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
+| فيلم مطلوب لم تحمله أي فهارس يُبث من رفعه الرسمي على YouTube | [بث فيلم من YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 
-تحتاج ميزات `dmm_api_key` إلى بناء ليلي من zurg. البناء العام المجاني لا يتضمنها.
+تحتاج ميزات `dmm_api_key` إلى بناء zurg ليلي. البناء العام المجاني لا يتضمنها.
 
 ## DMM
 

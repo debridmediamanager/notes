@@ -24,7 +24,7 @@ rex 对个人使用免费（PolyForm Noncommercial 许可）：没有赞助者�
 | 你的应用从这台机器、你的家庭网络或 Tailscale 推送数据 | rex 只接受来自这些地方的数据推送（[保持端口私密](#keep-the-port-private)）。位于种子盒或云服务器上的应用无法向 rex 推送，除非该服务器在你的 tailnet 中；文件本身可以从 rex 能访问到的任何地方提供 |
 | 文件存放在这台机器的磁盘上？需要一个通过 HTTP 提供并推送这些文件的服务 | rex 从不直接读取磁盘。[第 2 步](#step-2-see-it-work-by-hand) 会手动为一个文件演示这一过程；其他文件请继续使用 Plex 管理 |
 | Usenet？需要一个能读取它的源，例如 zurg | rex 从不与 Usenet 提供商通信。zurg 是能做到这一点的源：参见 [rex 与 zurg](with-zurg.md) |
-| 专为 rex 新建的 Plex 账户 | rex 会在[添加到 Plex 账户](#step-3-add-it-to-a-plex-account)后从 Plex 获取所有标题、海报、简介和剧集名称。在此之前，标题会保留文件名，且没有海报 |
+| 专为 rex 新建的 Plex 账户 | rex 会在[添加到 Plex 账户](#step-3-add-it-to-a-plex-account)后从 Plex 获取所有标题、海报、简介和分集名称。在此之前，标题会保留文件名，且没有海报 |
 
 ## 你的应用需要做什么 {#what-your-app-must-do}
 
@@ -415,7 +415,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 
 不推荐：
 
-- **Cloudflare tunnel。** 每个字节都要经过 Cloudflare，而且它会丢弃文件首次读取时的 `Range`，因此每次开始播放，你的应用都要把整个文件拉下来。
+- **Cloudflare tunnel。** 每个字节都要经过 Cloudflare，而且它会丢弃文件首次读取时的 `Range`，因此每次开始播放，都要从你的应用拉取整个文件。
 - **Tailscale Funnel、ngrok 和其他托管隧道。** 它们会限制带宽或每月流量，一部电影很快就会用完。Tailscale Funnel 还会公开 rex 的全部内容，包括订阅源 API：互联网上的任何人都能向你的库中添加或删除内容。
 - **在不使用 rex-direct 或自有证书的情况下转发 32400 端口。** Plex 应用只能拿到明文 HTTP 地址，而 app.plex.tv 会拒绝这种地址。
 
@@ -473,7 +473,7 @@ rex.example.com {
 
 ### 小型 VPS {#a-small-vps}
 
-对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，VPS 会承载所有流量，替代 [通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6) 的做法。rex 没有中继，也不会提供中继，所以你租用的服务器要代替路由器：它拥有公网 IP，并通过一条隧道把 rex 所在机器的流量全部转发给 rex。任何带公网 IPv4 的 VPS 都可以，每月几欧元就够。**请选择月流量能覆盖你在外观看用量的套餐：** 每个字节都会经过它，流量上限小的套餐很快就会用完。
+对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，VPS 会承载所有流量，替代 [通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6) 的做法。rex 没有中继，也不会提供中继，所以你租用的服务器要代替路由器：它拥有公网 IP，并由一条从 rex 所在机器发起的隧道把所有流量转发给 rex。任何带公网 IPv4 的 VPS 都可以，每月几欧元就够。**请选择月流量能覆盖你在外观看用量的套餐：** 每个字节都会经过它，流量上限小的套餐很快就会用完。
 
 你需要 VPS 的 IP（下文用 `1.2.3.4` 表示），它上面要开放端口 443、80 和 7000，还需要一个用于隧道的长随机字符串（`openssl rand -hex 32`）。
 
@@ -587,7 +587,7 @@ Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex
 
 **你应该看到什么。** rex 的日志中会有一行 `transcoder:`,说明找到的 FFmpeg 和硬件(`hardware none` 表示使用处理器);启动时如果显示 `transcoder off`,说明没有找到任何 FFmpeg。之前失败的文件现在可以播放了,日志会显示转换的内容,例如 `video=copy h264 audio=ac3->aac`。
 
-关于转换后文件中的字幕:图形字幕会被烧录进画面,你上传的字幕会一起带过来。Plex 的 Android 和 iOS 应用还会把文本字幕保留为一个音轨,其他应用则会把它绘制到画面里。转换后的离线下载仍然不包含文本字幕。
+关于转换后文件中的字幕:图形字幕会被烧录进画面,你上传的字幕会一起带过来。Plex 的 Android 和 iOS 应用还会把文本字幕保留为一个字幕轨,其他应用则会把它绘制到画面里。转换后的离线下载仍然不包含文本字幕。
 
 ## 字幕 {#subtitles}
 
@@ -699,7 +699,7 @@ rex 没有 version 命令。nightly 的日期写在下载的文件名里（`2026
 
 ### 移除 rex {#remove-rex}
 
-停止 rex 的运行:
+永久停止 rex 的运行:
 
 +++ Linux
 ```bash

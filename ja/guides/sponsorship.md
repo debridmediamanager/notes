@@ -8,20 +8,20 @@ DMMは無料です。スポンサーからの支援で、ホスティング費�
 
 ## zurg
 
-| 手に入るもの | 場所 |
+| 提供内容 | 場所 |
 |---|---|
-| すべてのプロバイダーと Usenet に対応したナイトリービルドと Docker イメージ | GitHub の招待を承諾した後に [zurg setup](../zurg/setup/index.md) |
-| zurg+rex の Android アプリ（スマホ上で動く Plex サーバー） | GitHub の招待を承諾した後に [Android guide](../zurg/guides/android.md) |
+| すべてのプロバイダーと Usenet を含む毎晩のビルド、および Docker イメージ | GitHub の招待を承諾した後に [zurg のセットアップ](../zurg/setup/index.md) |
+| zurg+rex の Android アプリの実行、スマートフォン上の Plex サーバー (zurg 2.0 スポンサー向けアクセス。アプリ本体は無料ダウンロード) | GitHub の招待を承諾した後に [Android ガイド](../zurg/guides/android.md) |
 | zurg の完全なソースコード | GitHub 上のプライベートリポジトリ |
-| rex と Plex 向けに名前を付けたすべてのリリース | [zurg config](../zurg/reference/config.md) にある `dmm_api_key` |
-| ファイルを先に読み込まずに DMM のメディア詳細を取得でき、リリースを追加する前に言語チェックも行えます | `dmm_api_key` 以外は不要 |
-| 有効にすると `__magic__` フォルダーを自動で整理 | [\_\_magic\_\_](../zurg/guides/magic.md) |
-| zurg が DMM の Wanted リストを取得 | [DMM のウォントリスト](../zurg/guides/dmm-wanted.md) |
-| 自分のインデクサーがない場合、DMM の Usenet とトレントのインデクサーを検索 | `dmm_api_key` に加えて Usenet プロバイダー、またはトレントを追加できる debrid アカウント |
-| 各タイトルの原語に合わせてリリースを選択 | [audio and subtitle languages](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) の `original` |
-| どのインデクサーにもない欲しい映画を、公式 YouTube アップロードからストリーミング | [YouTube から映画をストリーミングする](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
+| rex と Plex 向けに名前が付けられたすべてのリリース | [zurg の設定](../zurg/reference/config.md) の `dmm_api_key` |
+| 先にファイルを読まなくても DMM のメディア詳細が分かり、リリースを追加する前に言語チェックも行われる | `dmm_api_key` のみ |
+| 有効にすると `__magic__` フォルダーが自動で整理される | [\_\_magic\_\_](../zurg/guides/magic.md) |
+| zurg が取得する DMM の Wanted リスト | [DMM の Wanted リスト](../zurg/guides/dmm-wanted.md) |
+| 自分のインデクサーがない場合に検索される DMM の Usenet およびトレントインデクサー | `dmm_api_key` に加え、Usenet プロバイダーまたはトレントを追加できる debrid アカウント |
+| 各タイトルの原語に基づいて選ばれるリリース | [音声と字幕の言語](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) の `original` |
+| どのインデクサーにもない Wanted の映画は、公式の YouTube アップロードからストリーミング | [YouTube から映画をストリーミングする](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 
-`dmm_api_key` の機能には zurg のナイトリービルドが必要です。無料の公開ビルドには含まれていません。
+`dmm_api_key` の機能には zurg の毎晩のビルドが必要です。無料で公開されているビルドにはこれらの機能は含まれていません。
 
 ## DMM
 

@@ -167,15 +167,25 @@ ls /mnt/zurg/movies
 
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 
-| ماذا تری | ماذا تفعل |
+| ما تراه | ما الذي تفعله |
 |---|---|
-| سجل zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | الرمز المميز خاطئ أو مقطوع. انسخه من جديد من [real-debrid.com/apitoken](https://real-debrid.com/apitoken) والصقه في `config.yml`. |
-| سجل zurg: `Config failed to load` | في `config.yml` خطأ إملائي. من الأخطاء الشائعة سطر ملصوق في نهاية السطر الذي قبله. كل إعداد يحتاج إلى سطر خاص به. |
-| zurg يعمل، لكن المجلد أو القرص يبقى فارغًا. | السطر `rclone_enabled: true` مفقود. بدونه يقدم zurg خدمة WebDAV ولا يركّب أي شيء. أضفه ثم أعد تشغيل zurg. |
-| على Linux، يرى Plex مجلدًا فارغًا. | Plex يعمل بمستخدم آخر. أضف `user_allow_other` إلى `/etc/fuse.conf` كما في الخطوة 1، ثم أعد تشغيل zurg. |
-| في Docker، تفقد حاوية Plex المجلد بعد إعادة تشغيل zurg. | امنح تلك الحاوية المجلد باستخدام `rslave` كما ورد أعلاه. |
+| سجل zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | الرمز غير صحيح أو مقطوع. انسخه من جديد من [real-debrid.com/apitoken](https://real-debrid.com/apitoken) وضعه في `config.yml`. |
+| سجل zurg: `Config failed to load` | يوجد خطأ مطبعي في `config.yml`. من الأخطاء الشائعة سطر ملصوق في نهاية السطر الذي قبله. يجب أن يكون لكل إعداد سطر خاص به. |
+| zurg يعمل، لكن المجلد أو القرص يبقى فارغًا | الإعداد `rclone_enabled: true` مفقود. بدونه يقدّم zurg خدمة WebDAV ولا يركّب شيئًا. أضفه ثم أعد تشغيل zurg. |
+| على Linux، يرى Plex مجلدًا فارغًا | Plex يعمل بمستخدم آخر. أضف `user_allow_other` إلى `/etc/fuse.conf` كما في الخطوة 1، ثم أعد تشغيل zurg. |
+| في Docker، يفقد حاوية Plex المجلد بعد إعادة تشغيل zurg | امنح تلك الحاوية المجلد باستخدام `rslave` كما هو موضح أعلاه. |
 
-لا تزال عالقًا؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يشرح [طلب المساعدة](../../guides/remote-help.md) ما يجب ذكره.
+### لوحة التحكم لا تفتح أبداً واختبار الشبكة يستمر في إعادة المحاولة {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
+
+إذا كان `logs/zurg.log` يكرر السطر `No reachable hosts found. Trying again in 5 minutes.`، فهذا يعني أن الملف الثنائي العام لنظام Linux ينتظر اختبار الشبكة الذي يُجرى عند بدء التشغيل. في حالة التثبيت الأصلي للإصدار v1.0.0 أو v1.0.1 باستخدام إعدادات الشبكة الافتراضية في هذا الدليل، يمكنك تشغيل الاختبار بشكل منفصل وترك zurg يستخدم نتيجته. يستخدم الأمر إعدادات DNS الخاصة بالنظام ومتغير البيئة `PROXY`. وإذا ضبطت وكيلاً (proxy) أو خوادم DNS في `config.yml`، فقد يختبر الأمر مساراً مختلفاً.
+
+1. أوقف zurg. بالنسبة لخدمة Linux في الخطوة 5، شغّل الأمر `systemctl --user stop zurg`. وإذا كنت قد شغّلته في الطرفية، فاضغط على `Ctrl+C`.
+2. من مجلد العمل المعتاد لـ zurg (`cd ~/zurg` في هذا الدليل)، شغّل الأمر `./zurg network-test` بنفس المستخدم. سيكتب النتائج في `data/`. انتظر ظهور `Network test completed!`. في السطر `Server list tested`، تحقق من الخوادم المرقمة لإصدار IP الذي تستخدمه. يعمل الأمر المستقل بدون رمز حسابك (account token)، لذلك يُتوقع ألا تُعثر على أي خوادم جغرافية قابلة للوصول. وإذا عاد الأمر إلى فحص زمن الاستجابة (latency)، فابحث عن أعداد الخوادم المعروضة في `Found`.
+3. ابدأ تشغيل zurg بالطريقة المعتادة (`systemctl --user start zurg` للخدمة، أو `./zurg` في الطرفية). تحقق من `logs/zurg.log` بحثاً عن `Using cached network test results`، ثم افتح لوحة المعلومات. وإذا استمر في إعادة المحاولة، فأرفق أعداد الخوادم أو رسالة الرجوع (fallback) من `logs/network-test.log` عند طلب المساعدة.
+
+اترك فترة الاختبار الافتراضية كل 24 ساعة كما هي، حتى تتمكن الخدمة قيد التشغيل من فحص الخوادم الإقليمية باستخدام حسابك. وإذا عَلِق التشغيل مرة أخرى عند إعادة التشغيل لاحقاً، فكرر الخطوات.
+
+ما زالت المشكلة قائمة؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [الحصول على المساعدة](../../guides/remote-help.md) ما يجب تضمينه.
 
 ## أسئلة {#questions}
 

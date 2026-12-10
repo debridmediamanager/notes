@@ -525,7 +525,7 @@ rex imprime esto en cada arranque. Los problemas aparecen luego como `heartbeat 
 
 ## Tu historial de visualización de otro servidor de Plex (opcional) {#your-watch-history-from-another-plex-server-optional}
 
-¿Ya lo viste en otro servidor de Plex? Una vez que tu biblioteca esté en rex, [Trae tu historial de visualización](import-watched.md) copia lo que viste, dónde te quedaste y tus calificaciones con estrellas, para cada persona por separado.
+¿Ya lo viste en otro servidor de Plex? Una vez que tu biblioteca esté en rex, [Trae tu historial de visualización](import-watched.md) copia lo que viste, dónde te quedaste y tus calificaciones con estrellas desde ese servidor, para cada persona por separado.
 
 ## Sonarr, Radarr y Bazarr (opcional) {#sonarr-radarr-and-bazarr-optional}
 

@@ -1,4 +1,4 @@
-# プロバイダーからアプリをダウンロードする {#apps-download-from-your-provider}
+# アプリがプロバイダーからダウンロードする {#apps-download-from-your-provider}
 
 通常、rex はソースからすべての映画を読み取り、それを Plex に渡します。ソースがデバッグリンクなどのファイルリンクを返す場合、rex はそれを Plex に渡せます。すると Plex がファイルを直接ダウンロードするので、rex のマシンはメディアを一切持ちません。
 
@@ -8,7 +8,7 @@
 
 ## 始める前に {#before-you-start}
 
-**共有のデブリッドアカウントで再生するときは、デフォルトのプロキシモードのままにしてください。** リダイレクトは、1つのデブリッドアカウントを共有する安全な方法ではありません。
+**共有の debrid アカウントで再生するときは、デフォルトのプロキシモードのままにしてください。** リダイレクトは、1つの debrid アカウントを共有する安全な方法ではありません。
 
 - **Real-Debrid は、ダウンロードした各端末のパブリック IP を記録します。** CDN からファイルを問題なく配信できていても、1つのアカウントを複数の IP から使うと共有の警告が付きます。そのアカウントの利用はすべて、1つのパブリック IP に限定してください。リモートのアプリが直接ダウンロードしている一方で、rex やそのソースがサーバーの IP からプローブや変換を行うと、このルールに違反します。再生が成功したからといって、安全だという証明にはなりません。
 - **TorBox のダウンロード URL には、`?token=` の中に APIキー全体が含まれています。** リダイレクトすると、どのクライアントや共有ユーザーアカウントでも、削除を含めてアクセスできるようになります。ファイルへのアクセスだけでは済みません。プレーヤーのログやブラウザの履歴にキーが残ることもあります。信頼できないクライアントには、これらのリンクを渡さないでください。
@@ -123,8 +123,8 @@ INFO    PART 1000010 range=bytes=0- -> 302 to 129-4.download.real-debrid.com
 | App | `redirect` | `redirect-only` |
 |---|---|---|
 | Plezy | プロバイダーからダウンロードされます | 同じ |
-| Plex for Android, Original quality | rex がファイルをそのまま再生できる場合は、プロバイダーからダウンロードされます | 同じ |
-| Plex for Android, a lower quality, or audio it cannot play | rex が変換します | "Playback Error: This item can't be played right now. Please try again." |
+| Plex for Android, Original quality | rex がファイルをそのまま再生させる場合は、プロバイダーからダウンロードされます | 同じ |
+| Plex for Android、低い画質、または再生できない音声 | rex が変換します | "Playback Error: This item can't be played right now. Please try again." |
 | Plex Web | rex 経由で再生されます | "Playback Error: This server is not powerful enough to convert video." |
 
 Plex Web は Real-Debrid のリンクをまったく使えません。Real-Debrid はファイルを動画ではなくダウンロードとして扱うため、ブラウザーが再生を拒否します。`redirect` の場合、Plex Web は 1 秒以内に rex 経由の変換へ静かに切り替わるので、問題なく動きます。`redirect-only` では切り替え先がありません。
@@ -151,6 +151,6 @@ Plex Web は Real-Debrid のリンクをまったく使えません。Real-Debri
 
 まだ解決しませんか？ [Discord](https://discord.com/invite/7u4YjMThXP) の **rex-support** フォーラムで質問してください。[サポートを受ける方法](../guides/remote-help.md)に、何を含めればよいか書いてあります。
 
-## 前のページに戻る {#going-back}
+## 元に戻す {#going-back}
 
 rex の起動コマンドから `--part-mode ...` を削除し（Docker の場合は `command:` の行から削除し）、rex を再起動してください。ソースは引き続きリンクを発行してかまいません。rex の設定を外した状態では、rex がそれらのリンクを自分で処理します。zurg の場合は、`disable_stream_proxy` を `false` に戻して zurg を再起動すると、zurg がファイルを再び自分で中継するようになります。rclone や、そのファイルを読み取る他のアプリにも対応します。

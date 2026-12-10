@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850220130876">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850222034084">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850220130876" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850222034084" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850220130876" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850222034084" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850220130876" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850220130876" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850222034084" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850222034084" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -548,10 +548,10 @@ ls /mnt/zurg/movies</code></pre>
 <retype-table copy-text="| Что вы видите | Что делать |
 |---|---|
 | Лог zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | Токен неверный или обрезан. Скопируйте его заново с [real-debrid.com/apitoken](https://real-debrid.com/apitoken) в `config.yml`. |
-| Лог zurg: `Config failed to load` | В `config.yml` опечатка. Частая причина: вставленная строка приклеилась к концу предыдущей. Каждая настройка должна быть на своей строке. |
-| zurg работает, но папка или диск пустые | Не хватает `rclone_enabled: true`. Без неё zurg раздаёт WebDAV и ничего не монтирует. Добавьте строку и перезапустите zurg. |
-| В Linux Plex видит пустую папку | Plex работает от другого пользователя. Добавьте `user_allow_other` в `/etc/fuse.conf`, как в шаге 1, и перезапустите zurg. |
-| В Docker контейнер Plex теряет папку после перезапуска zurg | Подключите папку этому контейнеру с `rslave`, как описано выше. |">
+| Лог zurg: `Config failed to load` | В `config.yml` опечатка. Частая причина: строка приклеилась к концу предыдущей. У каждой настройки должна быть своя строка. |
+| zurg работает, но папка или диск остаются пустыми | Не хватает `rclone_enabled: true`. Без него zurg раздаёт WebDAV и ничего не монтирует. Добавьте строку и перезапустите zurg. |
+| В Linux Plex видит пустую папку | Plex запущен от другого пользователя. Добавьте `user_allow_other` в `/etc/fuse.conf`, как в шаге 1, и перезапустите zurg. |
+| В Docker контейнер Plex теряет папку после перезапуска zurg | Передайте папку этому контейнеру с `rslave`, как описано выше. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -567,25 +567,33 @@ ls /mnt/zurg/movies</code></pre>
 </tr>
 <tr>
 <td>Лог zurg: <code translate="no" v-pre>Config failed to load</code></td>
-<td>В <code translate="no" v-pre>config.yml</code> опечатка. Частая причина: вставленная строка приклеилась к концу предыдущей. Каждая настройка должна быть на своей строке.</td>
+<td>В <code translate="no" v-pre>config.yml</code> опечатка. Частая причина: строка приклеилась к концу предыдущей. У каждой настройки должна быть своя строка.</td>
 </tr>
 <tr>
-<td>zurg работает, но папка или диск пустые</td>
-<td>Не хватает <code translate="no" v-pre>rclone_enabled: true</code>. Без неё zurg раздаёт WebDAV и ничего не монтирует. Добавьте строку и перезапустите zurg.</td>
+<td>zurg работает, но папка или диск остаются пустыми</td>
+<td>Не хватает <code translate="no" v-pre>rclone_enabled: true</code>. Без него zurg раздаёт WebDAV и ничего не монтирует. Добавьте строку и перезапустите zurg.</td>
 </tr>
 <tr>
 <td>В Linux Plex видит пустую папку</td>
-<td>Plex работает от другого пользователя. Добавьте <code translate="no" v-pre>user_allow_other</code> в <code translate="no" v-pre>/etc/fuse.conf</code>, как в шаге 1, и перезапустите zurg.</td>
+<td>Plex запущен от другого пользователя. Добавьте <code translate="no" v-pre>user_allow_other</code> в <code translate="no" v-pre>/etc/fuse.conf</code>, как в шаге 1, и перезапустите zurg.</td>
 </tr>
 <tr>
 <td>В Docker контейнер Plex теряет папку после перезапуска zurg</td>
-<td>Подключите папку этому контейнеру с <code translate="no" v-pre>rslave</code>, как описано выше.</td>
+<td>Передайте папку этому контейнеру с <code translate="no" v-pre>rslave</code>, как описано выше.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Всё ещё не получается? Спросите на форуме <strong>zurg-support</strong> в <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. В <a href="../../../guides/remote-help/">инструкции по получению помощи</a> написано, что указать.</p>
+<h3 id="the-dashboard-never-opens-and-the-network-test-keeps-retrying">Панель не открывается, а проверка сети постоянно повторяется</h3>
+<p>Если в <code translate="no" v-pre>logs/zurg.log</code> постоянно повторяется <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>, публичный бинарный файл для Linux ждёт результата проверки сети при запуске. Для нативной установки v1.0.0 или v1.0.1 с сетевыми настройками по умолчанию из этого руководства можно запустить проверку отдельно, и zurg использует её результат. Команда берёт системные настройки DNS и переменную окружения <code translate="no" v-pre>PROXY</code>. Если вы задали прокси или DNS-серверы в <code translate="no" v-pre>config.yml</code>, команда может проверять другой маршрут.</p>
+<ol>
+<li>Остановите zurg. Если zurg работает как сервис Linux из шага 5, выполните <code translate="no" v-pre>systemctl --user stop zurg</code>. Если вы запустили его в терминале, нажмите <code translate="no" v-pre>Ctrl+C</code>.</li>
+<li>Из обычной рабочей папки zurg (для этого руководства это <code translate="no" v-pre>cd ~/zurg</code>) запустите <code translate="no" v-pre>./zurg network-test</code> от того же пользователя. Результаты записываются в <code translate="no" v-pre>data/</code>. Дождитесь строки <code translate="no" v-pre>Network test completed!</code>. В строке <code translate="no" v-pre>Server list tested</code> проверьте пронумерованные хосты для той версии IP, которую вы используете. Отдельная команда запускается без токена вашего аккаунта, поэтому ноль доступных гео-хостов здесь ожидаем. Если она переключилась на проверку задержки, ищите вместо этого количество найденных хостов в строках <code translate="no" v-pre>Found</code>.</li>
+<li>Запустите zurg обычным способом (<code translate="no" v-pre>systemctl --user start zurg</code> для сервиса или <code translate="no" v-pre>./zurg</code> в терминале). Проверьте <code translate="no" v-pre>logs/zurg.log</code> на наличие <code translate="no" v-pre>Using cached network test results</code> и откройте панель управления. Если повторные попытки продолжаются, при обращении за помощью приложите количество хостов или сообщение о переходе к запасному варианту из <code translate="no" v-pre>logs/network-test.log</code>.</li>
+</ol>
+<p>Оставьте интервал проверки по умолчанию, 24 часа, чтобы работающий сервис мог проверять региональные хосты с вашим аккаунтом. Если при следующем перезапуске снова будет зависание, повторите шаги.</p>
+<p>Всё ещё не работает? Задайте вопрос на форуме <strong>zurg-support</strong> в <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. В <a href="../../../guides/remote-help/">разделе о получении помощи</a> написано, что нужно указать.</p>
 <h2 id="questions">Вопросы</h2>
 <h3 id="is-zurg-free">Zurg бесплатный?</h3>
 <p>Для Real-Debrid да. Публичная сборка zurg v1.0.1 бесплатна и работает только с Real-Debrid. TorBox, другие debrid-сервисы и Usenet есть в ночных сборках для <a href="https://gatekeeper.debridmediamanager.com/">спонсоров</a>.</p>

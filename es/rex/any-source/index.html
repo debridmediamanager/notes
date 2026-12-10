@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850220080988">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850221946968">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850220080988" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850221946968" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850220080988" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850221946968" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850220080988" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850220080988" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850221946968" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850221946968" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -489,10 +489,10 @@
 <retype-table copy-text="| Tu app debe | Cómo | Si no lo hace |
 |---|---|---|
 | Sirve cada archivo por HTTP | `GET &lt;address&gt;/&lt;path&gt;` responde con el archivo. Las peticiones `Range` hacen que buscar sea rápido; las redirecciones se siguen. Se admite autenticación básica o un bearer token | Nada se reproduce: rex registra 502 |
-| Regístrate en rex | `PUT /rex/sources/&lt;name&gt;` (letras, dígitos, `-` y `_`) con `{&quot;url&quot;: ...}` y, si tiene inicio de sesión, `&quot;user&quot;` y `&quot;password&quot;` o `&quot;bearer&quot;`, nunca dentro de la url. Otra vez cada vez que se inicie | rex no tiene de dónde leer |
+| Se registra en rex | `PUT /rex/sources/&lt;name&gt;` (letras, dígitos, `-` y `_`) con `{&quot;url&quot;: ...}` y, si tiene inicio de sesión, `&quot;user&quot;` y `&quot;password&quot;` o `&quot;bearer&quot;`, nunca dentro de la url. Otra vez cada vez que se inicie | rex no tiene de dónde leer |
 | Envía todos los archivos que tiene | `POST /rex/feed/&lt;name&gt;/items`, unos cientos de archivos por petición | rex se queda vacío |
 | Envía la salida de ffprobe de cada archivo | La salida JSON de `-show_format -show_streams` de ffprobe, completa, como `media_info` | El archivo queda **retenido**: se guarda pero no se muestra, porque las apps de Plex se niegan a reproducir un archivo sin ella |
-| Indica qué es cada archivo | `kind` (`movie`, `episode` o `extra`) e `ids`: el `imdb` o `tmdb` de la película o de la **serie** (basta con uno), nunca el de un episodio. Para un episodio, `season` y `episode` en el propio elemento (junto a `kind`, no dentro de `ids`), con la numeración de TMDB; `episode_end` para un archivo que contiene varios episodios | El archivo no se empareja: una película con el título de su archivo, un episodio en una serie con el nombre de su release, numerado según el orden del archivo |
+| Indica qué es cada archivo | `kind` (`movie`, `episode` o `extra`) e `ids`: el `imdb` o `tmdb` de la película o de la **serie** (basta con uno), nunca el de un episodio. Para un episodio, `season` y `episode` en el propio elemento (junto a `kind`, no dentro de `ids`), con la numeración de TMDB; `episode_end` para un archivo que contiene varios episodios | El archivo no se empareja: una película con el título de su archivo, un episodio en una serie con el nombre de su release, numerado según el orden de los archivos |
 | Mantén el mismo `id` para un archivo para siempre | Incluso si lo renombra | Un archivo renombrado se convierte en un título nuevo y pierde su historial de visualización |
 | Envía los cambios en cuanto ocurren | El mismo `POST` para archivos nuevos o cambiados, `DELETE /rex/feed/&lt;name&gt;/items` para los eliminados | La biblioteca queda desactualizada |
 | Envía la biblioteca completa de vez en cuando | `PUT /rex/feed/&lt;name&gt;/snapshot`. rex elimina lo que el snapshot no nombra | Los archivos que tu app ha perdido de vista se quedan en rex |
@@ -513,7 +513,7 @@
 <td>Nada se reproduce: rex registra 502</td>
 </tr>
 <tr>
-<td>Regístrate en rex</td>
+<td>Se registra en rex</td>
 <td><code translate="no" v-pre>PUT /rex/sources/&lt;name&gt;</code> (letras, dígitos, <code translate="no" v-pre>-</code> y <code translate="no" v-pre>_</code>) con <code translate="no" v-pre>{&quot;url&quot;: ...}</code> y, si tiene inicio de sesión, <code translate="no" v-pre>&quot;user&quot;</code> y <code translate="no" v-pre>&quot;password&quot;</code> o <code translate="no" v-pre>&quot;bearer&quot;</code>, nunca dentro de la url. Otra vez cada vez que se inicie</td>
 <td>rex no tiene de dónde leer</td>
 </tr>
@@ -530,7 +530,7 @@
 <tr>
 <td>Indica qué es cada archivo</td>
 <td><code translate="no" v-pre>kind</code> (<code translate="no" v-pre>movie</code>, <code translate="no" v-pre>episode</code> o <code translate="no" v-pre>extra</code>) e <code translate="no" v-pre>ids</code>: el <code translate="no" v-pre>imdb</code> o <code translate="no" v-pre>tmdb</code> de la película o de la <strong>serie</strong> (basta con uno), nunca el de un episodio. Para un episodio, <code translate="no" v-pre>season</code> y <code translate="no" v-pre>episode</code> en el propio elemento (junto a <code translate="no" v-pre>kind</code>, no dentro de <code translate="no" v-pre>ids</code>), con la numeración de TMDB; <code translate="no" v-pre>episode_end</code> para un archivo que contiene varios episodios</td>
-<td>El archivo no se empareja: una película con el título de su archivo, un episodio en una serie con el nombre de su release, numerado según el orden del archivo</td>
+<td>El archivo no se empareja: una película con el título de su archivo, un episodio en una serie con el nombre de su release, numerado según el orden de los archivos</td>
 </tr>
 <tr>
 <td>Mantén el mismo <code translate="no" v-pre>id</code> para un archivo para siempre</td>
@@ -999,7 +999,7 @@ remotePort = 32400</code></pre>
 </doc-codeblock></div>
 <p>rex imprime esto en cada arranque. Los problemas aparecen luego como <code translate="no" v-pre>heartbeat failed</code> o <code translate="no" v-pre>announced but NOT visible</code>. Si no, el servidor muestra esas direcciones en plex.tv, y una app de Plex fuera de casa elige la que pueda alcanzar. Si rex registra <code translate="no" v-pre>waiting for a claim</code>, haz primero el <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">paso 3</doc-anchor-trigger>.</p>
 <h2 id="your-watch-history-from-another-plex-server-optional">Tu historial de visualización de otro servidor de Plex (opcional)</h2>
-<p>¿Ya lo viste en otro servidor de Plex? Una vez que tu biblioteca esté en rex, <a href="../import-watched/">Trae tu historial de visualización</a> copia lo que viste, dónde te quedaste y tus calificaciones con estrellas, para cada persona por separado.</p>
+<p>¿Ya lo viste en otro servidor de Plex? Una vez que tu biblioteca esté en rex, <a href="../import-watched/">Trae tu historial de visualización</a> copia lo que viste, dónde te quedaste y tus calificaciones con estrellas desde ese servidor, para cada persona por separado.</p>
 <h2 id="converting-video-optional">Convertir vídeo (opcional)</h2>
 <p><strong>Qué hace.</strong> Permite que rex convierta lo que un dispositivo no puede reproducir, igual que hace Plex.</p>
 <p><strong>Por qué importa.</strong> Sin esto, un dispositivo que no puede reproducir un archivo tal como está muestra &quot;This server is not powerful enough to convert video&quot;. Los navegadores web son los que más lo sufren, por ejemplo con sonido AC3 o DTS. Cuando todos los títulos fallan en todos los dispositivos, la causa es otra: consulta el <doc-anchor-trigger to="#step-5-watch-something">paso 5</doc-anchor-trigger>.</p>
@@ -1019,7 +1019,7 @@ systemctl --user restart rex</code></pre>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">B=$( [ &quot;$(uname -m)&quot; = aarch64 ] &amp;&amp; echo linuxarm64 || echo linux64 )
 mkdir -p ~/rex/ffmpeg &amp;&amp; curl -fL &quot;https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v8.1.3-1/jellyfin-ffmpeg_8.1.3-1_portable_${B}-gpl.tar.xz&quot; | tar xJ -C ~/rex/ffmpeg</code></pre>
 </doc-codeblock></div>
-<p>Con una gráfica Intel o AMD, ejecuta también <code translate="no" v-pre>sudo usermod -aG render &quot;$USER&quot;</code> y reinicia para que el servicio obtenga el grupo; en un LXC, pasa la GPU al contenedor. La gráfica hace la conversión rápida; sin ella, rex usa el procesador. Si no hay gráfica Intel ni AMD, rex también intenta el codificador de una tarjeta NVIDIA. En Intel, <code translate="no" v-pre>sudo apt install intel-opencl-icd</code> también convierte HDR y Dolby Vision en la gráfica, a casi tiempo real para 4K en un Intel pequeño; sin él, se convierten en el procesador, que un Intel de bajo consumo no puede hacer en tiempo real a 4K.</p>
+<p>Con una gráfica Intel o AMD, ejecuta también <code translate="no" v-pre>sudo usermod -aG render &quot;$USER&quot;</code> y reinicia para que el servicio obtenga el grupo; en un LXC, pasa la GPU al contenedor. La gráfica hace la conversión rápida; sin ella, rex usa el procesador. Si no hay gráfica Intel ni AMD, rex también intenta el codificador de una tarjeta NVIDIA. En Intel, <code translate="no" v-pre>sudo apt install intel-opencl-icd</code> también convierte HDR y Dolby Vision en la gráfica, aproximadamente en tiempo real para 4K en un Intel pequeño; sin él, se convierten en el procesador, que un Intel de bajo consumo no puede hacer en tiempo real a 4K.</p>
 </doc-tab>
 <doc-tab v-cloak id="macos-1">
 <template #title>macOS</template>
@@ -1045,7 +1045,7 @@ Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code></pre>
 </doc-tab>
 </doc-tabs>
 <p><strong>Qué deberías ver.</strong> El log de rex tiene una línea <code translate="no" v-pre>transcoder:</code> que indica el FFmpeg y el hardware que encontró (<code translate="no" v-pre>hardware none</code> significa procesador); <code translate="no" v-pre>transcoder off</code> al arrancar significa que no encontró ninguno. Un archivo que antes fallaba ahora se reproduce; el log muestra qué se convirtió, por ejemplo <code translate="no" v-pre>video=copy h264 audio=ac3-&gt;aac</code>.</p>
-<p>Subtítulos en un archivo convertido: un subtítulo de imagen se quema en la imagen y un subtítulo que subiste se mantiene. Plex para Android e iOS también conserva un subtítulo de texto como pista; las demás apps lo dibujan en la imagen. Las descargas sin conexión convertidas siguen sin incluir subtítulos de texto.</p>
+<p>Subtítulos en un archivo convertido: un subtítulo de imagen se quema en la imagen y un subtítulo que subiste se mantiene. Plex para Android e iOS también conserva un subtítulo de texto como pista; a las demás apps les llega dibujado en la imagen. Las descargas sin conexión convertidas siguen sin incluir subtítulos de texto.</p>
 <h2 id="subtitles">Subtítulos</h2>
 <p><strong>Qué hace.</strong> La búsqueda de subtítulos en una app de Plex encuentra subtítulos del proveedor propio de Plex una vez que rex está vinculado. rex comprueba el que elijas contra el archivo y corrige su sincronización cuando va retrasado o cuando está hecho para otra tasa de fotogramas. Si tu cuenta de Plex está configurada para mostrar subtítulos y un título no tiene ninguno en tu idioma, rex busca uno durante hasta 3 segundos antes de empezar.</p>
 <p><strong>Por qué importa.</strong> El primer resultado del propio Plex suele estar desincronizado con el archivo.</p>
@@ -1132,7 +1132,7 @@ docker compose up -d</code></pre>
 <p>Haz una copia de seguridad como en el <doc-anchor-trigger to="#step-5-watch-something">paso 5</doc-anchor-trigger>, y luego detén rex en la máquina antigua de forma definitiva, como indica el primer bloque de <doc-anchor-trigger to="#remove-rex">Eliminar rex</doc-anchor-trigger>. En la nueva, sigue el <doc-anchor-trigger to="#step-1-install-rex">paso 1</doc-anchor-trigger>, pero copia los archivos de tu copia de seguridad en la carpeta de rex antes de convertirlo en un servicio. Para tus apps de Plex sigue siendo el mismo servidor, todavía reclamado y compartido. Después:</p>
 <ul>
 <li>Pon en tu app la nueva IP de la LAN, como en el <doc-anchor-trigger to="#step-4-connect-your-app">paso 4</doc-anchor-trigger>.</li>
-<li>Mueve el port forward de tu router a la nueva máquina, o la regla del firewall de IPv6, antes de que rex arranque ahí. El nombre de rex-direct sigue igual y se actualiza solo si cambia la IP pública. Tailscale serve y Caddy se vuelven a configurar en la nueva máquina.</li>
+<li>Mueve la redirección de puertos de tu router a la nueva máquina, o la regla del firewall de IPv6, antes de que rex arranque ahí. El nombre de rex-direct sigue igual y se actualiza solo si cambia la IP pública. Tailscale serve y Caddy se vuelven a configurar en la nueva máquina.</li>
 </ul>
 <h3 id="move-rex-to-another-plex-account">Mueve rex a otra cuenta de Plex</h3>
 <p>Si la cuenta con la que reclamaste rex se pierde o se bloquea, o quieres usar rex en otra cuenta, crea otra cuenta nueva, detén rex, borra <code translate="no" v-pre>claim_state.json</code> en la carpeta de rex, inicia rex y repite el <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">paso 3</doc-anchor-trigger>: reclamar y luego compartir otra vez con todos. Si todavía puedes entrar en la cuenta vieja, quita rex también ahí: en app.plex.tv abre <strong>Settings</strong>, <strong>Authorized Devices</strong>, filtra por <strong>Servers</strong> y elimínalo. Esos dos pasos son todo el proceso para desreclamar. rex no tiene cierre de sesión: la petición de cierre de sesión de Plex (<code translate="no" v-pre>DELETE /myplex/account</code>) responde 200 y deja rex reclamado. La biblioteca, Fix Match, las ediciones y el nombre de rex-direct se mantienen, y el historial de reproducción de cada persona vuelve cuando rex se comparte otra vez con su cuenta.</p>

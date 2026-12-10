@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850220080988">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850221946968">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850220080988" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850221946968" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850220080988" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850221946968" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850220080988" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850220080988" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850221946968" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850221946968" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -547,11 +547,11 @@ ls /mnt/zurg/movies</code></pre>
 <h2 id="when-something-is-wrong">Cuando algo va mal</h2>
 <retype-table copy-text="| Lo que ves | Qué hacer |
 |---|---|
-| Log de zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | El token está mal o incompleto. Cópialo de nuevo desde [real-debrid.com/apitoken](https://real-debrid.com/apitoken) y pégalo en `config.yml`. |
-| Log de zurg: `Config failed to load` | `config.yml` tiene un error de escritura. Uno común es una línea pegada al final de la línea anterior. Cada ajuste necesita su propia línea. |
-| zurg se ejecuta, pero la carpeta o la unidad sigue vacía | Falta `rclone_enabled: true`. Sin ese ajuste, zurg sirve WebDAV y no monta nada. Añádelo y vuelve a iniciar zurg. |
-| En Linux, Plex ve una carpeta vacía | Plex se ejecuta con otro usuario. Añade `user_allow_other` a `/etc/fuse.conf`, como en el paso 1, y después reinicia zurg. |
-| En Docker, el contenedor de Plex pierde la carpeta después de que zurg se reinicie | Dale a ese contenedor la carpeta con `rslave`, como se indicó antes. |">
+| Registro de zurg: `Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds` | El token es incorrecto o está incompleto. Cópialo de nuevo desde [real-debrid.com/apitoken](https://real-debrid.com/apitoken) y pégalo en `config.yml`. |
+| Registro de zurg: `Config failed to load` | `config.yml` tiene una errata. Un caso frecuente es una línea pegada al final de la anterior. Cada ajuste necesita su propia línea. |
+| zurg se ejecuta, pero la carpeta o la unidad sigue vacía | Falta `rclone_enabled: true`. Sin esa línea, zurg sirve WebDAV y no monta nada. Añádela y vuelve a iniciar zurg. |
+| En Linux, Plex ve una carpeta vacía | Plex se ejecuta con otro usuario. Añade `user_allow_other` a `/etc/fuse.conf` como en el paso 1 y reinicia zurg. |
+| En Docker, el contenedor de Plex pierde la carpeta después de reiniciar zurg | Da a ese contenedor acceso a la carpeta con `rslave`, como se indicó antes. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -562,30 +562,38 @@ ls /mnt/zurg/movies</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Log de zurg: <code translate="no" v-pre>Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds</code></td>
-<td>El token está mal o incompleto. Cópialo de nuevo desde <a href="https://real-debrid.com/apitoken">real-debrid.com/apitoken</a> y pégalo en <code translate="no" v-pre>config.yml</code>.</td>
+<td>Registro de zurg: <code translate="no" v-pre>Failed to get user information: api response error: bad_token (status code: 401) (code: 8) trying again in 30 seconds</code></td>
+<td>El token es incorrecto o está incompleto. Cópialo de nuevo desde <a href="https://real-debrid.com/apitoken">real-debrid.com/apitoken</a> y pégalo en <code translate="no" v-pre>config.yml</code>.</td>
 </tr>
 <tr>
-<td>Log de zurg: <code translate="no" v-pre>Config failed to load</code></td>
-<td><code translate="no" v-pre>config.yml</code> tiene un error de escritura. Uno común es una línea pegada al final de la línea anterior. Cada ajuste necesita su propia línea.</td>
+<td>Registro de zurg: <code translate="no" v-pre>Config failed to load</code></td>
+<td><code translate="no" v-pre>config.yml</code> tiene una errata. Un caso frecuente es una línea pegada al final de la anterior. Cada ajuste necesita su propia línea.</td>
 </tr>
 <tr>
 <td>zurg se ejecuta, pero la carpeta o la unidad sigue vacía</td>
-<td>Falta <code translate="no" v-pre>rclone_enabled: true</code>. Sin ese ajuste, zurg sirve WebDAV y no monta nada. Añádelo y vuelve a iniciar zurg.</td>
+<td>Falta <code translate="no" v-pre>rclone_enabled: true</code>. Sin esa línea, zurg sirve WebDAV y no monta nada. Añádela y vuelve a iniciar zurg.</td>
 </tr>
 <tr>
 <td>En Linux, Plex ve una carpeta vacía</td>
-<td>Plex se ejecuta con otro usuario. Añade <code translate="no" v-pre>user_allow_other</code> a <code translate="no" v-pre>/etc/fuse.conf</code>, como en el paso 1, y después reinicia zurg.</td>
+<td>Plex se ejecuta con otro usuario. Añade <code translate="no" v-pre>user_allow_other</code> a <code translate="no" v-pre>/etc/fuse.conf</code> como en el paso 1 y reinicia zurg.</td>
 </tr>
 <tr>
-<td>En Docker, el contenedor de Plex pierde la carpeta después de que zurg se reinicie</td>
-<td>Dale a ese contenedor la carpeta con <code translate="no" v-pre>rslave</code>, como se indicó antes.</td>
+<td>En Docker, el contenedor de Plex pierde la carpeta después de reiniciar zurg</td>
+<td>Da a ese contenedor acceso a la carpeta con <code translate="no" v-pre>rslave</code>, como se indicó antes.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>¿Sigues atascado? Pregunta en el foro <strong>zurg-support</strong> de <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. <a href="../../../guides/remote-help/">Cómo pedir ayuda</a> explica qué incluir.</p>
+<h3 id="the-dashboard-never-opens-and-the-network-test-keeps-retrying">El panel nunca se abre y la prueba de red sigue reintentándose</h3>
+<p>Si <code translate="no" v-pre>logs/zurg.log</code> repite <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>, el binario público de Linux está esperando a su prueba de red de arranque. En una instalación nativa de v1.0.0 o v1.0.1 con la configuración de red predeterminada de esta guía, puedes ejecutar la prueba por separado y dejar que zurg use el resultado. El comando usa la configuración DNS del sistema y la variable de entorno <code translate="no" v-pre>PROXY</code>. Si configuras un proxy o servidores DNS en <code translate="no" v-pre>config.yml</code>, el comando puede probar una ruta distinta.</p>
+<ol>
+<li>Detén zurg. Para el servicio de Linux del paso 5, ejecuta <code translate="no" v-pre>systemctl --user stop zurg</code>. Si lo iniciaste en una terminal, pulsa <code translate="no" v-pre>Ctrl+C</code>.</li>
+<li>Desde el directorio de trabajo habitual de zurg (<code translate="no" v-pre>cd ~/zurg</code> para esta guía), ejecuta <code translate="no" v-pre>./zurg network-test</code> con el mismo usuario. Escribe los resultados en <code translate="no" v-pre>data/</code>. Espera a que aparezca <code translate="no" v-pre>Network test completed!</code>. En la línea <code translate="no" v-pre>Server list tested</code>, revisa los hosts numerados de la versión de IP que usas. El comando independiente se ejecuta sin tu token de cuenta, así que es normal que no haya hosts geográficos accesibles. Si recurre a una comprobación de latencia, busca en su lugar los recuentos de hosts <code translate="no" v-pre>Found</code>.</li>
+<li>Inicia zurg de la forma habitual (<code translate="no" v-pre>systemctl --user start zurg</code> para el servicio, o <code translate="no" v-pre>./zurg</code> en la terminal). Revisa <code translate="no" v-pre>logs/zurg.log</code> en busca de <code translate="no" v-pre>Using cached network test results</code> y abre el panel. Si sigue reintentando, incluye los recuentos de hosts o el mensaje de la comprobación alternativa de <code translate="no" v-pre>logs/network-test.log</code> al pedir ayuda.</li>
+</ol>
+<p>Deja el intervalo de prueba predeterminado de 24 horas para que el servicio en ejecución pueda comprobar los hosts regionales con tu cuenta. Si un reinicio posterior vuelve a quedarse bloqueado, repite los pasos.</p>
+<p>¿Sigues atascado? Pregunta en el foro <strong>zurg-support</strong> de <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. <a href="../../../guides/remote-help/">Obtener ayuda</a> explica qué incluir.</p>
 <h2 id="questions">Preguntas</h2>
 <h3 id="is-zurg-free">¿zurg es gratis?</h3>
 <p>Para Real-Debrid, sí. La versión pública de zurg v1.0.1 es gratuita y solo cubre Real-Debrid. TorBox, los demás servicios de debrid y Usenet están en las compilaciones nightly para <a href="https://gatekeeper.debridmediamanager.com/">patrocinadores</a>.</p>

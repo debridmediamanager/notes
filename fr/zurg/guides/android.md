@@ -1,36 +1,34 @@
 # zurg+rex pour Android et Google TV {#zurgrex-for-android-and-google-tv}
 
-zurg+rex est un serveur Plex sur ton téléphone. zurg relie tes comptes debrid et ton Usenet, et rex les sert à toutes les apps Plex de ta maison, avec les affiches, les saisons et la progression du visionnage. Il tourne sur un téléphone, une tablette, Android TV, Google TV ou Fire TV, sans ordinateur.
+zurg+rex est un serveur Plex sur votre téléphone. zurg relie vos comptes debrid et Usenet, et rex les sert à toutes les applis Plex de votre maison, avec les affiches, les saisons et la progression de lecture. Il fonctionne sur un téléphone, une tablette, Android TV, Google TV ou Fire TV, sans ordinateur.
 
-Il nécessite un sponsoring. Pas de sponsoring ? [rex pour Android](../../rex/android.md) est gratuit et lit ce que ses addons apportent.
+L'appli est gratuite à télécharger et à partager. Pour la faire tourner, il faut un **accès sponsor zurg 2.0**, à obtenir sur [gatekeeper](https://gatekeeper.debridmediamanager.com/). Pas de sponsoring ? [rex pour Android](../../rex/android.md) est gratuit et lit ce que ses addons lui apportent.
 
-| L'app | Dans l'app Plex | Dans n'importe quelle autre app Plex |
+| L'appli | Dans l'appli Plex | Dans n'importe quelle autre appli Plex |
 |---|---|---|
-| ![Status dans zurg+rex, avec la bibliothèque prête et rex connecté à Plex](../../assets/zurg/android-status.webp) | ![Big Buck Bunny sur sa page dans l'app Plex, servi depuis le même téléphone](../../assets/zurg/android-plex.webp) | ![La même bibliothèque de films libres dans l'app Plezy](../../assets/zurg/android-plezy.webp) |
+| ![Statut dans zurg+rex avec la bibliothèque prête et rex connecté à Plex](../../assets/zurg/android-status.webp) | ![Big Buck Bunny sur sa page dans l'appli Plex, servi depuis ce même téléphone](../../assets/zurg/android-plex.webp) | ![La même bibliothèque de films libres dans l'appli Plezy](../../assets/zurg/android-plezy.webp) |
 
 ## Avant de commencer {#before-you-start}
 
-| Vous avez besoin de | Pourquoi |
+| Il vous faut | Pourquoi |
 |---|---|
-| Un appareil avec Android 8.0 ou plus récent | Téléphone, tablette, Android TV, Google TV ou Fire TV. Usenet nécessite un appareil 64 bits |
-| Un sponsoring avec votre compte GitHub lié | L'application et son moteur se téléchargent depuis le dépôt du sponsor. Devenez sponsor et liez GitHub sur [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| Un compte debrid ou un compte Usenet | Ce que zurg récupère. Les NZB hébergés par TorBox (`torbox_nzb`) ne sont pas disponibles sur Android |
+| Un appareil avec Android 8.0 ou plus récent | Téléphone, tablette, Android TV, Google TV ou Fire TV. Usenet demande un appareil 64 bits |
+| Un accès sponsor à zurg 2.0, avec votre compte GitHub lié | L'application est gratuite, mais son moteur (zurg et rex) télécharge depuis les versions réservées aux sponsors. Devenez sponsor et liez GitHub sur [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
+| Un compte debrid ou un compte Usenet | Ce que zurg va chercher. Les NZB hébergés par TorBox (`torbox_nzb`) ne sont pas disponibles sur Android |
 | Un compte Plex | rex apparaît dans les applications Plex connectées à ce compte. Un compte gratuit suffit |
 | Votre clé API DMM, depuis gatekeeper (facultatif) | Avec elle, davantage de titres obtiennent leur nom et leur affiche |
 
 ## Étape 1. Téléchargez-le {#step-1-download-it}
 
-Sur l'appareil, ouvrez la [page de téléchargement](https://zurg.debridmediamanager.com/fr/download.html#android), connecté à GitHub avec votre compte sponsor, puis choisissez le fichier correspondant à son processeur :
+Sur l'appareil, téléchargez le fichier correspondant à son processeur. Aucune connexion n'est nécessaire, et chaque lien pointe toujours vers la dernière version nightly :
 
-| Votre appareil | Fichier |
+| Votre appareil | Téléchargement |
 |---|---|
-| La plupart des téléphones, tablettes et boîtiers TV (64 bits) | `android-arm64-v8a.apk` |
-| Anciens téléphones 32 bits et clés TV | `android-armeabi-v7a.apk` |
-| Chromebooks et émulateurs | `android-x86_64.apk` |
+| La plupart des téléphones, tablettes et boîtiers TV (64 bits) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
+| Les anciens téléphones 32 bits et clés TV | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
+| Les Chromebooks et émulateurs | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
 
-Un seul fichier fonctionne aussi bien sur les téléphones que sur les TV.
-
-**GitHub affiche 404 ?** Le compte avec lequel vous êtes connecté n'a pas encore accès au sponsor. Si vous venez de devenir sponsor, [acceptez l'invitation](https://github.com/debridmediamanager/zurg/invitations) d'abord. Les invitations sont envoyées dans un délai de 15 minutes.
+Un seul fichier fonctionne aussi bien sur les téléphones que sur les TV. Les mêmes fichiers se trouvent sur la [page de téléchargement](https://zurg.debridmediamanager.com/fr/download.html#android).
 
 ## Étape 2. Installez-le {#step-2-install-it}
 
@@ -42,10 +40,12 @@ Ouvrez le fichier téléchargé et autorisez l'installation depuis l'application
 
 Ouvrez l'application. Elle affiche **Welcome to zurg+rex.**
 
-1. Appuyez sur **Sign in with GitHub**. L'application affiche un code : appuyez sur **Open GitHub**, saisissez le code et validez. GitHub demande l'accès `repo` parce que les versions réservées aux sponsors sont privées.
-2. **Installez le moteur.** Le moteur, c'est zurg et rex eux-mêmes, dans un paquet à part pour qu'ils se mettent à jour indépendamment de l'application. Appuyez sur **Install**. Android demande une confirmation avant l'installation : autorisez-la.
+1. Appuyez sur **Sign in with GitHub**. L'application affiche un code : appuyez sur **Open GitHub**, saisissez le code et approuvez. GitHub demande l'accès `repo` parce que les versions réservées aux sponsors sont privées.
+2. **Installez le moteur.** Le moteur, c'est zurg et rex eux-mêmes, dans un paquet à part, pour qu'ils se mettent à jour indépendamment de l'application. Appuyez sur **Install**. Android demande une autorisation avant l'installation : autorisez-la.
 
 **Ce que vous devriez voir.** **Add your providers.**
+
+**Il affiche « This GitHub account has no zurg 2.0 sponsor access yet » ?** Devenez sponsor et liez ce compte GitHub sur [gatekeeper](https://gatekeeper.debridmediamanager.com/). Si vous venez de devenir sponsor, [acceptez d'abord l'invitation](https://github.com/debridmediamanager/zurg/invitations) ; les invitations partent dans les 15 minutes. Appuyez ensuite de nouveau sur **Sign in with GitHub**.
 
 ## Étape 4. Ajoutez vos fournisseurs {#step-4-add-your-providers}
 

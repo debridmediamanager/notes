@@ -152,6 +152,6 @@ Plex Web 完全无法使用 Real-Debrid 的链接：Real-Debrid 把它的文件�
 
 仍然无法解决？请到 [Discord](https://discord.com/invite/7u4YjMThXP) 上的 **rex-support** 论坛提问。[获取帮助](../guides/remote-help.md) 中说明了需要提供哪些信息。
 
-## 返回 {#going-back}
+## 恢复原来的设置 {#going-back}
 
 从 rex 的启动命令中删除 `--part-mode ...`（如果用的是 Docker，就删除 `command:` 那一行），然后重启 rex。只要去掉了 rex 的这个设置，你的源依然可以继续发放链接：rex 会自己去跟随这些链接。对于 zurg，把 `disable_stream_proxy` 改回 `false` 并重启 zurg，它就会重新自己传输文件，rclone 以及其他读取它的程序也一样。

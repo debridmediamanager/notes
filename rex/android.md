@@ -4,7 +4,7 @@ rex is a media server for the Plex apps that owns no files. rex for Android runs
 
 What it plays comes from **addons**. It starts with the Internet Archive's public domain films. More addons, such as your Stremio addons, YouTube and Spotify, install from inside the app once you add their repository.
 
-rex for Android is free. Want your debrid accounts and Usenet in it too? zurg+rex, a Plex server on your phone with zurg built in, comes with a sponsorship: see [zurg+rex for Android](../zurg/guides/android.md).
+rex for Android is free. Want your debrid accounts and Usenet in it too? zurg+rex, a Plex server on your phone with zurg built in, is free to download and runs with zurg 2.0 sponsor access: see [zurg+rex for Android](../zurg/guides/android.md).
 
 ## Before you start
 

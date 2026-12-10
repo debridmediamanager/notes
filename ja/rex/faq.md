@@ -111,7 +111,7 @@ Plex アプリに **Downloads** があります。rex は、ダウンロード�
 
 rex は自分自身をアプリや plex.tv に Plex Media Server として名乗るため、アプリには Plex Media Server のバージョン番号が表示されます。その番号は rex のものではありません。**Check for Updates** は、サーバーが最新だと必ず答えます。rex は自分で更新しないからです。rex を更新するには、[アップデート](any-source.md#updating) の手順に従って新しい nightly をダウンロードしてください。
 
-### ブラウザで port 32400/web を開いてもライブラリが表示されないのはなぜですか? {#why-does-my-browser-at-port-32400web-not-open-a-library}
+### ブラウザで ポート 32400/web を開いてもライブラリが表示されないのはなぜですか? {#why-does-my-browser-at-port-32400web-not-open-a-library}
 
 rex には独自の Web アプリがありません。`http://<rex's LAN IP>:32400/web` を開くと、短いステータスページが表示されます。視聴は Plex アプリ、または [app.plex.tv](https://app.plex.tv) のブラウザで行ってください。
 

@@ -11,7 +11,7 @@ Vier Dinge solltest du wissen, bevor du anfängst:
 - **Deine App entscheidet, was jede Datei ist.** Sie sagt, ob es sich um einen Film oder eine Episode handelt, zu welchem Titel sie gehört (über IMDb- und TMDB-ID) und bei einer Episode, welche Staffel und Nummer sie hat. rex rät nie anhand des Dateinamens.
 - **Plex beschreibt die Inhalte.** Sobald rex mit einem Plex-Konto verbunden ist, zeigt es jeden Titel mit Name, Poster, Zusammenfassung und Episodennamen aus den eigenen Metadaten von Plex zu diesen IDs. Für Dinge, die kein Plex-Agent kennt, benennt deine App sie selbst. Siehe [Eigene rex-Addons bauen](addons.md).
 
-rex ist für die private Nutzung kostenlos (PolyForm Noncommercial). Es gibt keine Sponsor-Stufe und du brauchst kein Konto, um es herunterzuladen. Siehe [rex.debridmediamanager.com](https://rex.debridmediamanager.com/de/). Hast du nur ein Handy oder eine TV-Box? [rex für Android](android.md) betreibt rex und seine Addons direkt darauf. Für Sponsoren verbindet [zurg+rex](../zurg/guides/android.md), ein Plex-Server auf deinem Handy, außerdem deine Debrid- und Usenet-Bibliothek mit rex.
+rex ist für die private Nutzung kostenlos (PolyForm Noncommercial). Du brauchst weder eine Sponsor-Stufe noch ein Konto, um es herunterzuladen. Siehe [rex.debridmediamanager.com](https://rex.debridmediamanager.com/de/). Hast du nur ein Handy oder eine TV-Box? [rex für Android](android.md) betreibt rex und seine Addons direkt darauf. Für Sponsoren verbindet [zurg+rex](../zurg/guides/android.md), ein Plex-Server auf deinem Handy, außerdem deine Debrid- und Usenet-Bibliothek mit rex.
 
 ## Bevor du anfängst {#before-you-start}
 
@@ -425,7 +425,7 @@ Die rex-direct ist DMMs Antwort auf plex.direct und ist standardmäßig aktivier
 
 Sobald rex beansprucht ist, bekommt rex von DMM zwei Namen: `<hash>.rex-direct.debridmediamanager.com`, der auf die öffentliche IP deines Zuhauses zeigt, und `lan.<hash>.rex-direct.debridmediamanager.com`, der auf die LAN-IP von rex zeigt, mit einem Zertifikat für beide. Das erste Zertifikat braucht ein paar Minuten. Im rex-Log steht, dass es ausgestellt wird, und danach wird jeder Name in einer Zeile `rex-direct:` angezeigt. Eine neue Heim-IP und Zertifikatserneuerungen werden automatisch übernommen. Ein Plex-Konto kann bis zu zehn rex-direct-Namen haben. Zu Hause können Plex-Apps, auch app.plex.tv, den `lan.`-Namen verwenden. Der erreicht rex direkt über dein Netzwerk, daher wird die Portweiterleitung nur für unterwegs gebraucht. Erlaube in app.plex.tv den Zugriff auf Geräte im lokalen Netzwerk, wenn Chrome danach fragt. Sonst weicht die Seite auf den öffentlichen Namen aus, und der braucht die Portweiterleitung. [Was du sehen solltest](#what-you-should-see) prüft beide Namen.
 
-Leitet dein Router an rex einen anderen externen Port weiter, füge den Schlüssel `REX_DIRECT_PORT=<that port>` hinzu, wie es [Schritt 1](#step-1-install-rex) für dein System zeigt, und starte rex neu. Die Portweiterleitung öffnet die Feed-API nicht: siehe [Port privat halten](#keep-the-port-private).
+Leitet dein Router an rex einen anderen externen Port weiter, füge den Schlüssel `REX_DIRECT_PORT=<that port>` hinzu, wie es [Schritt 1](#step-1-install-rex) für dein System zeigt, und starte rex neu. Die Portweiterleitung öffnet die Feed-API nicht: siehe [Halte den Port privat](#keep-the-port-private).
 
 ### rex-direct über IPv6 {#rex-direct-over-ipv6}
 
@@ -460,7 +460,7 @@ Du brauchst eine Portweiterleitung von Port 443 auf deinem Router zum rex-Rechne
 - **Eigene Domain:** ein `A`-Eintrag wie `rex.example.com`, der auf deine Heim-IP zeigt.
 - **Keine Domain:** nutze `1-2-3-4.sslip.io` mit den Zahlen deiner öffentlichen IP (`curl -s ifconfig.me` zeigt sie dir). Ändert sich deine IP, aktualisiere den Namen.
 
-Installiere [Caddy](https://caddyserver.com/docs/install) und gib ihm diese Caddyfile (`/etc/caddy/Caddyfile` beim Linux-Paket; unter macOS und Windows eine Datei namens `Caddyfile` in einem eigenen Ordner, den `caddy run` in diesem Ordner liest):
+Installiere [Caddy](https://caddyserver.com/docs/install) und gib ihm diese Caddyfile (`/etc/caddy/Caddyfile` beim Linux-Paket; unter macOS und Windows eine Datei namens `Caddyfile` in einem eigenen Ordner, die `caddy run` in diesem Ordner liest):
 
 ```
 rex.example.com {
@@ -521,7 +521,7 @@ curl -s https://lan.<hash>.rex-direct.debridmediamanager.com:32400/identity
 
 zeigt eine kurze XML-Seite mit rexs `machineIdentifier` auf einem Computer zu Hause. `curl` zeigt nichts an, wenn die Adresse oder ihr Zertifikat falsch ist. Verwende deine eigene Adresse: rex protokolliert sie beim Start als `rex-direct: https://lan.<hash>.rex-direct.debridmediamanager.com:32400 -> 192.168.1.20 (LAN)` (mit `REX_DIRECT_URL=off` gibt es keine). Öffne deine Adresse von außen mit angehängtem `/identity` im Browser eines Handys, bei ausgeschaltetem WLAN. Mit rex-direct ist es die andere `rex-direct:`-Zeile von rex. Bei Tailscale serve ist es `https://myhost.tailnet.ts.net`, und das Handy öffnet sie nur, wenn Tailscale eingeschaltet ist. Sie zeigt eine kurze XML-Seite ohne Zertifikatswarnung.
 
-Wenn das Handy fehlschlägt, ist der Port nicht weitergeleitet (oder, [über IPv6](#rex-direct-over-ipv6), nicht freigegeben). Oder deine Verbindung steckt hinter CGNAT ohne IPv6, rex ist nur über IPv6 erreichbar und das Netz des Handys hat kein IPv6. Oder das Zertifikat von rex-direct wird noch ausgestellt (das Log von rex sagt dir das, solange es so ist).
+Wenn das Handy fehlschlägt, ist der Port nicht weitergeleitet (oder, [über IPv6](#rex-direct-over-ipv6), nicht freigegeben). Oder deine Verbindung steckt hinter CGNAT ohne IPv6. Oder rex ist nur über IPv6 erreichbar und das Netz des Handys hat kein IPv6. Oder das Zertifikat von rex-direct wird noch ausgestellt (das Log von rex sagt dir das, solange es so ist).
 
 Das Log von rex nennt die Adressen, die es ankündigt:
 
@@ -587,7 +587,7 @@ Unter Windows konvertiert rex mit dem Encoder einer NVIDIA-Karte, falls eine vor
 
 **Was du sehen solltest.** Das Log von rex hat eine Zeile `transcoder:`, die das gefundene FFmpeg und die gefundene Hardware nennt (`hardware none` heißt Prozessor). `transcoder off` beim Start heißt, dass keins gefunden wurde. Eine Datei, die vorher fehlschlug, spielt jetzt ab; das Log zeigt, was konvertiert wurde, zum Beispiel `video=copy h264 audio=ac3->aac`.
 
-Untertitel in einer konvertierten Datei: Ein Bilduntertitel wird ins Bild eingebrannt, und ein Untertitel, den du hochgeladen hast, kommt mit. Plex für Android und iOS behält einen Textuntertitel außerdem als eigene Spur; andere Apps zeichnen ihn ins Bild. Konvertierte Offline-Downloads lassen Textuntertitel weiterhin weg.
+Untertitel in einer konvertierten Datei: Ein Bilduntertitel wird ins Bild eingebrannt, und ein Untertitel, den du hochgeladen hast, kommt mit. Plex für Android und iOS behält einen Textuntertitel außerdem als eigene Spur; bei anderen Apps wird er ins Bild gezeichnet. Konvertierte Offline-Downloads lassen Textuntertitel weiterhin weg.
 
 ## Untertitel {#subtitles}
 
@@ -597,7 +597,7 @@ Untertitel in einer konvertierten Datei: Ein Bilduntertitel wird ins Bild eingeb
 
 ![Der Untertitel-Suchdialog in einer Plex-App, der englische Ergebnisse für Sintel auflistet](../assets/rex/51-plex-search-subtitles.webp)
 
-Du musst nichts einrichten. rex prüft einen Untertitel gegen den eigenen Textuntertitel der Datei, wenn es einen gibt. Eine Datei ohne einen wird beim Drücken auf Play anhand ihres Tons geprüft. Das setzt voraus, dass [Converting video](#converting-video-optional) eingerichtet ist, und liest sechs 90-Sekunden-Stücke der Datei.
+Du musst nichts einrichten. rex prüft einen Untertitel gegen den eigenen Textuntertitel der Datei, wenn es einen gibt. Eine Datei ohne einen wird beim Drücken auf Play anhand ihres Tons geprüft. Das setzt voraus, dass [Video konvertieren](#converting-video-optional) eingerichtet ist, und liest sechs 90-Sekunden-Stücke der Datei.
 
 **Was du sehen solltest.** Das rex-Log hat für jeden geprüften Untertitel eine Zeile `SUBTITLE measured`, und `SUBTITLE applied ... corrected by`, wenn rex einen korrigiert hat.
 
@@ -625,7 +625,7 @@ services:
 ```
 
 - Intel- oder AMD-Grafikchip? Füge `devices: ["/dev/dri:/dev/dri"]` hinzu, dann konvertiert rex Videos damit.
-- `network_mode: host` sorgt dafür, dass Plex-Apps in deinem Netzwerk rex selbst finden. Außerdem erreicht rex deine App unter der Adresse, die sie meldet, so als wäre sie direkt auf dem Rechner.
+- `network_mode: host` sorgt dafür, dass Plex-Apps in deinem Netzwerk rex selbst finden. Außerdem erreicht rex deine App unter der Adresse, die sie meldet, so wie vom Rechner selbst aus.
 - `./config` enthält `rex.db` und später `claim_state.json`. Diese Dateien sind nur für root lesbar, weil `rex.db` den Login deiner App enthält.
 - Plex Media Server läuft auf demselben Rechner? Füge `command: --port 32500` hinzu und verwende `32500` überall dort, wo ein Befehl oder eine Einstellung `32400` nennt.
 
@@ -634,7 +634,7 @@ docker compose up -d
 docker compose logs -f rex
 ```
 
-Du solltest dieselben Zeilen sehen wie in [Schritt 1](#step-1-install-rex). Mache danach Schritte 2 bis 5 wie oben. Falls deine App ebenfalls in einem Container läuft, muss sie eine Adresse melden, die rex vom Rechner aus erreichen kann, nicht nur Adressen, die andere Container sehen.
+Du solltest dieselben Zeilen sehen wie in [Schritt 1](#step-1-install-rex). Mache danach Schritte 2 bis 5 wie oben. Falls deine App ebenfalls in einem Container läuft, muss sie eine Adresse melden, die rex vom Rechner aus erreichen kann, nicht eine, die nur andere Container sehen können.
 
 Aktualisieren kannst du mit `docker compose pull && docker compose up -d`. Das Image enthält jellyfin-ffmpeg. Für [Videokonvertierung (optional)](#converting-video-optional) musst du deshalb nur noch den Grafikchip durchreichen. HTTPS funktioniert wie oben: Tailscale, Caddy und frp laufen direkt auf dem Rechner, und `--announce-url ...` gehört in die `command:` der compose-Datei.
 
@@ -691,7 +691,7 @@ Sichere deine Daten wie in [Schritt 5: Etwas ansehen](#step-5-watch-something), 
 
 ### rex auf ein anderes Plex-Konto verschieben {#move-rex-to-another-plex-account}
 
-Wenn das Konto, mit dem rex beansprucht wurde, verloren gegangen oder gesperrt ist, oder du rex auf einem anderen Konto haben möchtest, erstelle ein neues frisches Konto, stoppe rex, lösche `claim_state.json` im Ordner von rex, starte rex und mach [Schritt 3](#step-3-add-it-to-a-plex-account) noch einmal: beanspruchen und dann wieder mit allen teilen. Wenn du dich noch bei dem alten Konto anmelden kannst, entferne rex dort auch: Öffne in app.plex.tv **Settings**, **Authorized Devices**, filtere nach **Servers** und entferne es. Mehr gehört zum Abmelden nicht. rex hat keine Abmeldefunktion: Plex' Abmeldeanfrage (`DELETE /myplex/account`) antwortet mit 200 und lässt rex beansprucht. Die Bibliothek, Fix Match, Änderungen und der rex-direct-Name bleiben erhalten, und der Wiedergabeverlauf jeder Person kommt zurück, sobald rex wieder mit ihrem Konto geteilt wird.
+Wenn das Konto, mit dem rex beansprucht wurde, verloren gegangen oder gesperrt ist, oder du rex auf einem anderen Konto haben möchtest, erstelle ein neues frisches Konto, stoppe rex, lösche `claim_state.json` im Ordner von rex, starte rex und mach [Schritt 3](#step-3-add-it-to-a-plex-account) noch einmal: beanspruchen und dann wieder mit allen teilen. Wenn du dich noch bei dem alten Konto anmelden kannst, entferne rex dort auch: Öffne in app.plex.tv **Settings**, **Authorized Devices**, filtere nach **Servers** und entferne es. Diese beiden Schritte sind schon das ganze Aufheben der Beanspruchung. rex hat keine Abmeldefunktion: Plex' Abmeldeanfrage (`DELETE /myplex/account`) antwortet mit 200 und lässt rex beansprucht. Die Bibliothek, Fix Match, Änderungen und der rex-direct-Name bleiben erhalten, und der Wiedergabeverlauf jeder Person kommt zurück, sobald rex wieder mit ihrem Konto geteilt wird.
 
 ### Welches rex brauche ich? {#which-rex-do-i-run}
 

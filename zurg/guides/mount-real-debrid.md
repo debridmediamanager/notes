@@ -175,6 +175,16 @@ What you add to Real-Debrid from [DMM](../../dmm/index.md) or anywhere else show
 | On Linux, Plex sees an empty folder | Plex runs as another user. Add `user_allow_other` to `/etc/fuse.conf` as in step 1, then restart zurg. |
 | In Docker, Plex's container loses the folder after zurg restarts | Give that container the folder with `rslave`, as above. |
 
+### The dashboard never opens and the network test keeps retrying
+
+If `logs/zurg.log` repeats `No reachable hosts found. Trying again in 5 minutes.`, the public Linux binary is waiting for its startup network test. For a native v1.0.0 or v1.0.1 install using the network defaults in this guide, you can run the test separately and let zurg use the result. The command uses the system DNS settings and the `PROXY` environment variable. If you set a proxy or DNS servers in `config.yml`, the command can test a different route.
+
+1. Stop zurg. For the Linux service in step 5, run `systemctl --user stop zurg`. If you started it in a terminal, press `Ctrl+C`.
+2. From zurg’s usual working directory (`cd ~/zurg` for this guide), run `./zurg network-test` as the same user. It writes the results into `data/`. Wait for `Network test completed!`. In the `Server list tested` line, check the numbered hosts for the IP version you use. The standalone command runs without your account token, so zero reachable geo hosts is expected. If it falls back to a latency check, look for the `Found` host counts instead.
+3. Start zurg the usual way (`systemctl --user start zurg` for the service, or `./zurg` in the terminal). Check `logs/zurg.log` for `Using cached network test results` and open the dashboard. If it still retries, include the host counts or the fallback message from `logs/network-test.log` when asking for help.
+
+Leave the default 24-hour test interval in place so the running service can check regional hosts with your account. If a later restart gets stuck again, repeat the steps.
+
 Still stuck? Ask in the **zurg-support** forum on [Discord](https://discord.com/invite/7u4YjMThXP). [Getting help](../../guides/remote-help.md) says what to include.
 
 ## Questions

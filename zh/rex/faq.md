@@ -62,7 +62,7 @@ Each Plex app's rex 测试进度：
 
 Plex 应用里有 **Downloads**。rex 会在自己所在的机器上准备下载内容，可以是原始文件，也可以用 FFmpeg 转换后的文件。这些文件会保存在 `rex.db` 旁边的文件夹里，直到应用来拉取。注册了 rex 的账号随时都能下载。分享给别人的话，对方需要在分享设置里允许下载（[分享 rex](sharing.md#what-each-person-may-see-and-do)）。应用本身还可能有它自己的规则。转换后的下载会去掉文本字幕。在手机上保存下载并离线观看，目前还没有测试过。
 
-### 多人可以同时用，各自保留观看记录吗？ {#can-several-people-use-it-each-with-their-own-history}
+### 多人可以一起用，各自保留观看记录吗？ {#can-several-people-use-it-each-with-their-own-history}
 
 是的。你和家人、朋友共享 rex 后，每个人都用自己的账号登录，各自拥有独立的观看状态、继续观看、评分和播放列表。每个人还可以从旧的 Plex 服务器导入自己的观看记录（[导入观看记录](import-watched.md)）。[与家人和朋友共享 rex](sharing.md) 里有具体步骤，也包括为孩子设置的受管用户。
 
@@ -111,7 +111,7 @@ rex 需要自己的地址，才能在外面观看或供其他家庭使用。最�
 
 rex 向应用和 plex.tv 的自我介绍是 Plex Media Server，所以应用里显示的 Plex Media Server 版本号并不是 rex 自己的版本。**Check for Updates** 总是会回复服务器已是最新版本，因为 rex 从不自动更新。要更新 rex，请按照 [更新](any-source.md#updating) 中的说明下载更新的 nightly 版本。
 
-### 为什么我在浏览器里打开 port 32400/web 看不到媒体库？ {#why-does-my-browser-at-port-32400web-not-open-a-library}
+### 为什么我在浏览器里打开 端口 32400/web 看不到媒体库？ {#why-does-my-browser-at-port-32400web-not-open-a-library}
 
 rex 本身没有网页应用。打开 `http://<rex's LAN IP>:32400/web` 会显示一个简短的状态页面。请在 Plex 应用中观看，或在浏览器中访问 [app.plex.tv](https://app.plex.tv)。
 

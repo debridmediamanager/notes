@@ -10,18 +10,18 @@ Vorteile hängen am Sponsoring. Endet es, stoppt DMM sie bei der nächsten Anfra
 
 | Was du bekommst | Wo |
 |---|---|
-| Nightly-Builds mit allen Providern und Usenet sowie das Docker-Image | [zurg-Setup](../zurg/setup/index.md), nachdem du die GitHub-Einladung angenommen hast |
-| Die zurg+rex-Android-App, ein Plex-Server auf deinem Handy | [Android-Anleitung](../zurg/guides/android.md), nachdem du die GitHub-Einladung angenommen hast |
-| Der komplette zurg-Quellcode | Das private Repository auf GitHub |
-| Jedes Release, für rex und Plex benannt | `dmm_api_key` in der [zurg-Konfiguration](../zurg/reference/config.md) |
-| DMM-Mediendetails ohne vorheriges Lesen der Datei und Sprachprüfungen, bevor ein Release hinzugefügt wird | Nichts außer `dmm_api_key` |
-| Die `__magic__`-Ordner, wenn aktiviert, für dich sortiert | [\_\_Magie\_\_](../zurg/guides/magic.md) |
+| Nightly-Builds mit allen Providern und Usenet sowie das Docker-Image | [zurg-Einrichtung](../zurg/setup/index.md) nach dem Annehmen der GitHub-Einladung |
+| Das Ausführen der zurg+rex-Android-App, ein Plex-Server auf deinem Handy (zurg-2.0-Sponsorzugang; die App selbst ist ein kostenloser Download) | [Android-Anleitung](../zurg/guides/android.md) nach dem Annehmen der GitHub-Einladung |
+| Der vollständige zurg-Quellcode | Das private Repository auf GitHub |
+| Jede Veröffentlichung mit dem Namen für rex und Plex | `dmm_api_key` in der [zurg-Konfiguration](../zurg/reference/config.md) |
+| DMM-Medieninformationen, ohne die Datei zuerst lesen zu müssen, und Sprachprüfungen, bevor eine Veröffentlichung hinzugefügt wird | Nichts darüber hinaus außer `dmm_api_key` |
+| Die `__magic__`-Ordner, die bei Aktivierung automatisch sortiert werden | [\_\_Magie\_\_](../zurg/guides/magic.md) |
 | Deine DMM-Wunschliste, die von zurg abgerufen wird | [DMM-Wunschliste](../zurg/guides/dmm-wanted.md) |
-| DMMs Usenet- und Torrent-Indexer werden durchsucht, wenn du keine eigenen hast | `dmm_api_key` plus ein Usenet-Provider oder ein Debrid-Konto, das Torrents hinzufügen kann |
-| Releases werden nach der Originalsprache jedes Titels ausgewählt | `original` in [Audio- und Untertitelsprachen](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
-| Ein gewünschter Film, den kein Indexer hat, wird von seinem offiziellen YouTube-Upload gestreamt | [Einen Film von YouTube streamen](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
+| DMM-Usenet- und Torrent-Indexer, die durchsucht werden, wenn du keine eigenen hast | `dmm_api_key` plus ein Usenet-Provider oder ein Debrid-Konto, das Torrents hinzufügen kann |
+| Veröffentlichungen, die nach der Originalsprache jedes Titels ausgewählt werden | `original` in [Audio- und Untertitelsprachen](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
+| Ein Wunschfilm, den kein Indexer führt, wird vom offiziellen YouTube-Upload gestreamt | [Einen Film von YouTube streamen](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 
-Die `dmm_api_key`-Funktionen brauchen einen zurg-Nightly-Build. Die kostenlose öffentliche Version enthält sie nicht.
+Die `dmm_api_key`-Funktionen benötigen einen zurg-Nightly-Build. Der kostenlose öffentliche Build enthält sie nicht.
 
 ## DMM
 

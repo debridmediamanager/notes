@@ -10,18 +10,18 @@ Perk mengikuti sponsorship. Saat sponsorship berakhir, DMM menghentikan perk-nya
 
 | Yang Anda dapatkan | Di mana |
 |---|---|
-| Build nightly dengan semua provider dan Usenet beserta image Docker | [zurg setup](../zurg/setup/index.md) setelah Anda menerima undangan GitHub |
-| Aplikasi Android zurg+rex, server Plex di ponsel Anda | [Panduan Android](../zurg/guides/android.md) setelah Anda menerima undangan GitHub |
-| Seluruh source code zurg | Repositori privat di GitHub |
-| Setiap rilis yang diberi nama sesuai rex dan Plex | `dmm_api_key` di [config zurg](../zurg/reference/config.md) |
-| Detail media DMM tanpa membaca file dulu, dan pengecekan bahasa sebelum rilis ditambahkan | Tidak ada selain `dmm_api_key` |
-| Folder `__magic__` yang diurutkan otomatis saat diaktifkan | [\_\_sihir\_\_](../zurg/guides/magic.md) |
-| Daftar keinginan DMM Anda yang diambil oleh zurg | [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md) |
-| Indexer Usenet dan torrent milik DMM yang dicari saat Anda tidak punya indexer sendiri | `dmm_api_key` plus penyedia Usenet atau akun debrid yang bisa menambahkan torrent |
+| Build nightly dengan semua provider dan Usenet beserta image Docker | [pengaturan zurg](../zurg/setup/index.md) setelah Anda menerima undangan GitHub |
+| Menjalankan aplikasi Android zurg+rex, server Plex di ponsel Anda (akses sponsor zurg 2.0; aplikasinya sendiri gratis diunduh) | [panduan Android](../zurg/guides/android.md) setelah Anda menerima undangan GitHub |
+| Kode sumber lengkap zurg | Repositori privat di GitHub |
+| Setiap rilis dinamai untuk rex dan Plex | `dmm_api_key` di [konfigurasi zurg](../zurg/reference/config.md) |
+| Detail media DMM tanpa membaca file terlebih dahulu, dan pemeriksaan bahasa sebelum rilis ditambahkan | Tidak ada yang lain selain `dmm_api_key` |
+| Folder `__magic__` diurutkan otomatis saat diaktifkan | [\_\_sihir\_\_](../zurg/guides/magic.md) |
+| Daftar keinginan DMM Anda diambil oleh zurg | [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md) |
+| Indexer Usenet dan torrent DMM dicari saat Anda belum punya sendiri | `dmm_api_key` ditambah penyedia Usenet atau akun debrid yang dapat menambahkan torrent |
 | Rilis dipilih berdasarkan bahasa asli setiap judul | `original` di [bahasa audio dan subtitle](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
-| Film yang diinginkan tapi tidak ada di indexer mana pun, di-stream dari unggahan YouTube resminya | [Streaming film dari YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
+| Film yang diinginkan dan tidak ada di indexer mana pun akan di-stream dari unggahan YouTube resminya | [Men-stream film dari YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 
-Fitur `dmm_api_key` membutuhkan build nightly zurg. Build publik gratis tidak menyertakannya.
+Fitur `dmm_api_key` memerlukan build nightly zurg. Build publik gratis tidak menyertakannya.
 
 ## DMM
 

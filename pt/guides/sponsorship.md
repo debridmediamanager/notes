@@ -10,18 +10,18 @@ Os benefícios acompanham o apoio. Quando ele acaba, o DMM deixa de oferecê-los
 
 | O que você recebe | Onde |
 |---|---|
-| Builds noturnos com todos os provedores e Usenet, mais a imagem Docker | [configuração do zurg](../zurg/setup/index.md) depois que você aceitar o convite do GitHub |
-| O app Android do zurg+rex, um servidor Plex no seu celular | [guia do Android](../zurg/guides/android.md) depois que você aceitar o convite do GitHub |
+| Builds noturnos com todos os provedores e Usenet, além da imagem Docker | [configuração do zurg](../zurg/setup/index.md) depois de aceitar o convite do GitHub |
+| Execução do app Android zurg+rex, um servidor Plex no seu celular (acesso de patrocinador do zurg 2.0; o app em si é um download gratuito) | [guia do Android](../zurg/guides/android.md) depois de aceitar o convite do GitHub |
 | O código-fonte completo do zurg | O repositório privado no GitHub |
-| Todo lançamento nomeado para o rex e o Plex | `dmm_api_key` na [configuração do zurg](../zurg/reference/config.md) |
-| Detalhes de mídia do DMM sem ler o arquivo antes, e verificações de idioma antes de um lançamento ser adicionado | Nada além de `dmm_api_key` |
+| Todo lançamento nomeado para rex e Plex | `dmm_api_key` na [configuração do zurg](../zurg/reference/config.md) |
+| Detalhes de mídia do DMM sem precisar ler o arquivo antes e verificações de idioma antes de um lançamento ser adicionado | Nada além de `dmm_api_key` |
 | As pastas `__magic__` organizadas automaticamente quando ativadas | [\_\_magic\_\_](../zurg/guides/magic.md) |
 | Sua lista de desejados do DMM buscada pelo zurg | [lista de desejados do DMM](../zurg/guides/dmm-wanted.md) |
-| Os indexadores Usenet e de torrent do DMM pesquisados quando você não tem nenhum seu | `dmm_api_key` mais um provedor Usenet ou uma conta de debrid que consiga adicionar torrents |
+| Os indexadores Usenet e torrent do DMM pesquisados quando você não tem os seus | `dmm_api_key` mais um provedor Usenet ou uma conta debrid que possa adicionar torrents |
 | Lançamentos escolhidos pelo idioma original de cada título | `original` em [idiomas de áudio e legendas](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |
-| Um filme desejado que nenhum indexador tem é transmitido do upload oficial dele no YouTube | [Transmitindo um filme do YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
+| Um filme desejado que nenhum indexador tem, transmitido do upload oficial no YouTube | [Transmitindo um filme do YouTube](../zurg/guides/acquisition.md#streaming-a-film-from-youtube) |
 
-Os recursos de `dmm_api_key` precisam de um build noturno do zurg. O build público gratuito não inclui esses recursos.
+Os recursos de `dmm_api_key` precisam de um build noturno do zurg. O build público gratuito não os inclui.
 
 ## DMM
 
