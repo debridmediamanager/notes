@@ -6,7 +6,7 @@ Yang kamu dapatkan:
 
 - **Album yang Plex kenali.** Album yang dikirim dengan rilis MusicBrainz-nya tampil seperti di server Plex mana pun, dengan sampul dan nama lagu dari Plex. Album yang tidak dikenali Plex menampilkan nama dan gambar yang dikirim oleh addon.
 - **Kualitas asli.** Lagu diputar dalam format aslinya, misalnya FLAC.
-- **Lirik dan loudness**, jika addon mengirimkannya: lirik ditampilkan bersama lagu, dan rex meneruskan loudness setiap lagu ke aplikasi, seperti yang dilakukan Plex.
+- **Lirik dan tingkat kenyaringan**, jika addon mengirimkannya: lirik ditampilkan bersama lagu, dan rex meneruskan tingkat kenyaringan setiap lagu ke aplikasi, seperti yang dilakukan Plex.
 - **Pemutaran, rating, dan playlist milikmu sendiri.** Pemutaran, rating, dan playlist disimpan per akun Plex. Playlist pintar dari Plexamp juga dibuat di rex.
 
 ## Sebelum kamu mulai {#before-you-start}
@@ -27,7 +27,7 @@ Ikuti [rex dengan aplikasimu sendiri](any-source.md):
 
 ## Langkah 2. Arahkan addon musik Anda ke rex {#step-2-point-your-music-addon-at-rex}
 
-rex-ko perlu pustaka musik untuk lagu-lagunya. Jika addon Anda mendeklarasikannya, rex akan membuatnya saat addon mendaftar. Jika tidak, tambahkan dulu di aplikasi Plex yang sudah login dengan akun baru: **Add Library**, **Music**, pilih folder mana saja. Lagu yang dikirim sebelum ada pustaka musik akan ditolak.
+rex perlu pustaka musik untuk lagu-lagunya. Jika addon Anda mendeklarasikannya, rex akan membuatnya saat addon mendaftar. Jika tidak, tambahkan dulu di aplikasi Plex yang sudah login dengan akun baru: **Add Library**, **Music**, pilih folder mana saja. Lagu yang dikirim sebelum ada pustaka musik akan ditolak.
 
 Lalu berikan alamat rex, `http://192.168.1.20:32400`, ke addon Anda sesuai petunjuknya sendiri. Addon akan mendaftar sendiri ke rex dan mengirimkan album-albumnya.
 

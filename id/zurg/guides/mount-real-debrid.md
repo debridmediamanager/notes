@@ -177,13 +177,30 @@ Apa pun yang kamu tambahkan ke Real-Debrid dari [DMM](../../dmm/index.md) atau t
 
 ### Dasbor tidak pernah terbuka dan tes jaringan terus mencoba ulang {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
 
-Jika `logs/zurg.log` terus-menerus menampilkan `No reachable hosts found. Trying again in 5 minutes.`, binary Linux publik sedang menunggu tes jaringan saat startup. Untuk instalasi native v1.0.0 atau v1.0.1 dengan pengaturan jaringan default dari panduan ini, Anda dapat menjalankan tes tersebut secara terpisah dan membiarkan zurg menggunakan hasilnya. Perintahnya memakai pengaturan DNS sistem dan environment variable `PROXY`. Jika Anda mengatur proxy atau server DNS di `config.yml`, perintah ini bisa menguji jalur yang berbeda.
+Jika log berulang menampilkan `No reachable hosts found. Trying again in 5 minutes.`, build Linux publik sedang menunggu tes jaringan saat startup. Baca `logs/zurg.log` untuk instalasi native atau `docker compose logs zurg` jika memakai Docker. Dengan pengaturan jaringan default dalam panduan ini, Anda bisa menjalankan tes secara terpisah dan membiarkan zurg memakai hasilnya. Perintah ini memakai pengaturan DNS sistem dan environment variable `PROXY`. Jika Anda mengatur proxy atau server DNS di `config.yml`, perintah ini bisa menguji jalur yang berbeda.
 
-1. Hentikan zurg. Untuk service Linux di langkah 5, jalankan `systemctl --user stop zurg`. Jika Anda memulainya di terminal, tekan `Ctrl+C`.
-2. Dari direktori kerja zurg yang biasa dipakai (`cd ~/zurg` untuk panduan ini), jalankan `./zurg network-test` sebagai user yang sama. Hasilnya ditulis ke `data/`. Tunggu sampai muncul `Network test completed!`. Pada baris `Server list tested`, periksa host bernomor untuk versi IP yang Anda gunakan. Perintah mandiri ini berjalan tanpa token akun Anda, jadi jumlah host geo yang terjangkau bernilai nol itu wajar. Jika ia beralih ke pemeriksaan latensi, cari jumlah host `Found` sebagai gantinya.
-3. Mulai zurg seperti biasa (`systemctl --user start zurg` untuk service, atau `./zurg` di terminal). Periksa `logs/zurg.log` untuk `Using cached network test results` dan buka dashboard. Jika masih mencoba ulang, sertakan jumlah host atau pesan fallback dari `logs/network-test.log` saat meminta bantuan.
+Untuk kedua jenis setup, tunggu sampai muncul `Network test completed!`. Pada baris `Server list tested`, periksa host yang diberi nomor untuk versi IP yang Anda pakai. Perintah tes terpisah berjalan tanpa token akun Anda, jadi nol host geo yang bisa dijangkau itu wajar. Jika tes beralih ke pemeriksaan latency, cari jumlah host `Found` sebagai gantinya.
 
-Biarkan interval tes default 24 jam tetap aktif agar service yang berjalan dapat memeriksa host regional dengan akun Anda. Jika restart berikutnya macet lagi, ulangi langkah-langkahnya.
+**Linux native (v1.0.0 atau v1.0.1)**
+
+1. Hentikan zurg. Untuk service Linux di langkah 5, jalankan `systemctl --user stop zurg`. Jika Anda menjalankannya di terminal, tekan `Ctrl+C`.
+2. Dari direktori kerja zurg yang biasa dipakai (`cd ~/zurg` untuk panduan ini), jalankan `./zurg network-test` sebagai pengguna yang sama. Hasilnya ditulis ke `data/`.
+3. Jalankan zurg seperti biasa (`systemctl --user start zurg` untuk service, atau `./zurg` di terminal). Periksa `logs/zurg.log` untuk `Using cached network test results` dan buka dashboard. Jika masih mencoba ulang, sertakan jumlah host atau pesan fallback dari `logs/network-test.log` saat meminta bantuan.
+
+**Docker Compose (v1.0.1 publik)**
+
+Jalankan perintah ini dari direktori yang berisi file Compose yang Anda pakai untuk menjalankan zurg.
+
+```bash
+docker compose stop zurg
+docker compose run --rm --no-deps zurg network-test
+docker compose start zurg
+docker compose logs --since=2m -f zurg
+```
+
+Container sekali jalan itu mencetak jumlah host yang diberi nomor di terminal Anda dan menulis hasilnya ke volume `zurgdata` service di `/app/data`. Di log service, cari `Using cached network test results` pada startup terbaru. Tekan `Ctrl+C` untuk keluar dari tampilan log dan membuka dashboard. Jika startup masih mencoba ulang, sertakan jumlah host atau pesan fallback dari output terminal perintah sekali jalan itu saat meminta bantuan.
+
+Biarkan interval tes default 24 jam tetap aktif agar service yang berjalan bisa memeriksa host regional dengan akun Anda. Jika restart berikutnya macet lagi, ulangi langkah-langkahnya.
 
 Masih macet? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
 

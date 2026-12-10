@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850223198272">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850224844430">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850223198272" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850224844430" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850223198272" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850224844430" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850223198272" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850223198272" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850224844430" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850224844430" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -586,13 +586,24 @@ ls /mnt/zurg/movies</code></pre>
 </div>
 </retype-table>
 <h3 id="the-dashboard-never-opens-and-the-network-test-keeps-retrying">Dasbor tidak pernah terbuka dan tes jaringan terus mencoba ulang</h3>
-<p>Jika <code translate="no" v-pre>logs/zurg.log</code> terus-menerus menampilkan <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>, binary Linux publik sedang menunggu tes jaringan saat startup. Untuk instalasi native v1.0.0 atau v1.0.1 dengan pengaturan jaringan default dari panduan ini, Anda dapat menjalankan tes tersebut secara terpisah dan membiarkan zurg menggunakan hasilnya. Perintahnya memakai pengaturan DNS sistem dan environment variable <code translate="no" v-pre>PROXY</code>. Jika Anda mengatur proxy atau server DNS di <code translate="no" v-pre>config.yml</code>, perintah ini bisa menguji jalur yang berbeda.</p>
+<p>Jika log berulang menampilkan <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>, build Linux publik sedang menunggu tes jaringan saat startup. Baca <code translate="no" v-pre>logs/zurg.log</code> untuk instalasi native atau <code translate="no" v-pre>docker compose logs zurg</code> jika memakai Docker. Dengan pengaturan jaringan default dalam panduan ini, Anda bisa menjalankan tes secara terpisah dan membiarkan zurg memakai hasilnya. Perintah ini memakai pengaturan DNS sistem dan environment variable <code translate="no" v-pre>PROXY</code>. Jika Anda mengatur proxy atau server DNS di <code translate="no" v-pre>config.yml</code>, perintah ini bisa menguji jalur yang berbeda.</p>
+<p>Untuk kedua jenis setup, tunggu sampai muncul <code translate="no" v-pre>Network test completed!</code>. Pada baris <code translate="no" v-pre>Server list tested</code>, periksa host yang diberi nomor untuk versi IP yang Anda pakai. Perintah tes terpisah berjalan tanpa token akun Anda, jadi nol host geo yang bisa dijangkau itu wajar. Jika tes beralih ke pemeriksaan latency, cari jumlah host <code translate="no" v-pre>Found</code> sebagai gantinya.</p>
+<p><strong>Linux native (v1.0.0 atau v1.0.1)</strong></p>
 <ol>
-<li>Hentikan zurg. Untuk service Linux di langkah 5, jalankan <code translate="no" v-pre>systemctl --user stop zurg</code>. Jika Anda memulainya di terminal, tekan <code translate="no" v-pre>Ctrl+C</code>.</li>
-<li>Dari direktori kerja zurg yang biasa dipakai (<code translate="no" v-pre>cd ~/zurg</code> untuk panduan ini), jalankan <code translate="no" v-pre>./zurg network-test</code> sebagai user yang sama. Hasilnya ditulis ke <code translate="no" v-pre>data/</code>. Tunggu sampai muncul <code translate="no" v-pre>Network test completed!</code>. Pada baris <code translate="no" v-pre>Server list tested</code>, periksa host bernomor untuk versi IP yang Anda gunakan. Perintah mandiri ini berjalan tanpa token akun Anda, jadi jumlah host geo yang terjangkau bernilai nol itu wajar. Jika ia beralih ke pemeriksaan latensi, cari jumlah host <code translate="no" v-pre>Found</code> sebagai gantinya.</li>
-<li>Mulai zurg seperti biasa (<code translate="no" v-pre>systemctl --user start zurg</code> untuk service, atau <code translate="no" v-pre>./zurg</code> di terminal). Periksa <code translate="no" v-pre>logs/zurg.log</code> untuk <code translate="no" v-pre>Using cached network test results</code> dan buka dashboard. Jika masih mencoba ulang, sertakan jumlah host atau pesan fallback dari <code translate="no" v-pre>logs/network-test.log</code> saat meminta bantuan.</li>
+<li>Hentikan zurg. Untuk service Linux di langkah 5, jalankan <code translate="no" v-pre>systemctl --user stop zurg</code>. Jika Anda menjalankannya di terminal, tekan <code translate="no" v-pre>Ctrl+C</code>.</li>
+<li>Dari direktori kerja zurg yang biasa dipakai (<code translate="no" v-pre>cd ~/zurg</code> untuk panduan ini), jalankan <code translate="no" v-pre>./zurg network-test</code> sebagai pengguna yang sama. Hasilnya ditulis ke <code translate="no" v-pre>data/</code>.</li>
+<li>Jalankan zurg seperti biasa (<code translate="no" v-pre>systemctl --user start zurg</code> untuk service, atau <code translate="no" v-pre>./zurg</code> di terminal). Periksa <code translate="no" v-pre>logs/zurg.log</code> untuk <code translate="no" v-pre>Using cached network test results</code> dan buka dashboard. Jika masih mencoba ulang, sertakan jumlah host atau pesan fallback dari <code translate="no" v-pre>logs/network-test.log</code> saat meminta bantuan.</li>
 </ol>
-<p>Biarkan interval tes default 24 jam tetap aktif agar service yang berjalan dapat memeriksa host regional dengan akun Anda. Jika restart berikutnya macet lagi, ulangi langkah-langkahnya.</p>
+<p><strong>Docker Compose (v1.0.1 publik)</strong></p>
+<p>Jalankan perintah ini dari direktori yang berisi file Compose yang Anda pakai untuk menjalankan zurg.</p>
+<div id="the-dashboard-never-opens-and-the-network-test-keeps-retrying-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">docker compose stop zurg
+docker compose run --rm --no-deps zurg network-test
+docker compose start zurg
+docker compose logs --since=2m -f zurg</code></pre>
+</doc-codeblock></div>
+<p>Container sekali jalan itu mencetak jumlah host yang diberi nomor di terminal Anda dan menulis hasilnya ke volume <code translate="no" v-pre>zurgdata</code> service di <code translate="no" v-pre>/app/data</code>. Di log service, cari <code translate="no" v-pre>Using cached network test results</code> pada startup terbaru. Tekan <code translate="no" v-pre>Ctrl+C</code> untuk keluar dari tampilan log dan membuka dashboard. Jika startup masih mencoba ulang, sertakan jumlah host atau pesan fallback dari output terminal perintah sekali jalan itu saat meminta bantuan.</p>
+<p>Biarkan interval tes default 24 jam tetap aktif agar service yang berjalan bisa memeriksa host regional dengan akun Anda. Jika restart berikutnya macet lagi, ulangi langkah-langkahnya.</p>
 <p>Masih macet? Tanyakan di forum <strong>zurg-support</strong> di <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. <a href="../../../guides/remote-help/">Mendapatkan bantuan</a> menjelaskan apa saja yang perlu disertakan.</p>
 <h2 id="questions">Pertanyaan</h2>
 <h3 id="is-zurg-free">Apakah zurg gratis?</h3>

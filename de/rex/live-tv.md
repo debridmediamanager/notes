@@ -105,7 +105,7 @@ Die **Live Sports**-Bibliothek ist neu, daher ist sie noch in keiner Freigabe. M
 
 ## Kanäle, Nummern und Programmführer {#channels-numbers-and-guides}
 
-`config.json` legt das Lineup fest: `lineups/us.json` wie kopiert, `lineups/uk.json` oder `lineups/de.json` für die Sender aus Großbritannien oder Deutschland. Ein Lineup-Kanal ist unter seiner Nummer vorhanden, während live-sports eine Kopie davon hat, die abgespielt wird. Ein US-Sender bekommt seine Spiele aus dem Spielplan von ESPN (`Chicago Bears at Seattle Seahawks`, ab Anpfiff für die übliche Spieldauer der Sportart; NFL, College Football, NBA, NHL, MLB, die großen europäischen Ligen, MLS und F1). ESPN nennt nur US-Sender, deshalb bekommen die Sender aus Großbritannien und Deutschland stattdessen die Programmübersicht, die [epgshare01](https://epgshare01.online/) für einen Kanal mit ihrem Namen hat, so wie jeder Kanal rund um seine Spiele. Ein Kanal, den keine Übersicht auflistet, zeigt seinen eigenen Namen in Blöcken von sechs Stunden.
+`config.json` legt das Lineup fest: `lineups/us.json` wie kopiert, `lineups/uk.json` oder `lineups/de.json` für die Sender aus Großbritannien oder Deutschland. Ein Lineup-Kanal ist unter seiner Nummer vorhanden, solange live-sports eine Kopie davon hat, die abgespielt wird. Ein US-Sender bekommt seine Spiele aus dem Spielplan von ESPN (`Chicago Bears at Seattle Seahawks`, ab Anpfiff für die übliche Spieldauer der Sportart; NFL, College Football, NBA, NHL, MLB, die großen europäischen Ligen, MLS und F1). ESPN nennt nur US-Sender, deshalb bekommen die Sender aus Großbritannien und Deutschland stattdessen die Programmübersicht, die [epgshare01](https://epgshare01.online/) für einen Kanal mit ihrem Namen hat, so wie jeder Kanal rund um seine Spiele. Ein Kanal, den keine Übersicht auflistet, zeigt seinen eigenen Namen in Blöcken von sechs Stunden.
 
 Die Slots kommen nach den Sendern: `NFL 1` bis `NFL 10` auf `700.1` bis `700.10`, `NBA 1` bis `NBA 6` ab `701.1`, dann NHL, MLB, Soccer und F1. Jedes Spiel des Tages landet im ersten freien Slot seiner Sportart, damit die Übersicht es schon vor dem Anpfiff zeigt. Von 15 Minuten vor Anpfiff bis zum Spielende spielt der Slot den live-sports-Stream ab, der das Spiel hat. Er wird anhand der Namen beider Teams gefunden. Zwischen den Spielen spielt ein Slot nichts ab. Ein Slot taucht erst auf, wenn er zum ersten Mal ein Spiel abspielt.
 
@@ -124,7 +124,7 @@ Unter macOS stoppst du es mit Ctrl+C, führst `git pull` in `~/rex-live-sports` 
 - **Es wird nichts aufgenommen.** Plex Web und Plex für Android zeigen keine Aufnahme-Taste.
 - **Guides werden über den Namen zugeordnet.** Ein Sender kann den Guide eines anderen Feeds derselben Marke bekommen, und viele Event-Sender haben gar keinen.
 - **Ein Slot findet den Stream eines Spiels über die Teamnamen in seinem Titel.** Ein Stream, der anders heißt (`nfl ravens`), wird nicht gefunden, und ein Spiel, für das kein Stream existiert, steht zwar im Guide, lässt sich aber nicht abspielen.
-- **Plex behandelt eine Sendung ohne Episodennummer als Film**, wie bei jedem TV-Guide, daher erscheinen Treffer auch unter den Filmen von What's On.
+- **Plex behandelt eine Sendung ohne Episodennummer als Film**, wie bei jedem TV-Guide, daher erscheinen Spiele auch unter den Filmen von What's On.
 - **Live-TV wurde in Plex Web und Plex für Android getestet.** Andere Plex-Apps wurden noch nicht ausprobiert.
 - **Wer die Adresse von rex-live-sports erreichen kann, kann darüber abspielen.** Lass `listen` auf `127.0.0.1` stehen.
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850223177098">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850224807881">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850223177098" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850224807881" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850223177098" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850224807881" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850223177098" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850223177098" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850224807881" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850224807881" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -586,14 +586,25 @@ ls /mnt/zurg/movies</code></pre>
 </div>
 </retype-table>
 <h3 id="the-dashboard-never-opens-and-the-network-test-keeps-retrying">El panel nunca se abre y la prueba de red sigue reintentándose</h3>
-<p>Si <code translate="no" v-pre>logs/zurg.log</code> repite <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>, el binario público de Linux está esperando a su prueba de red de arranque. En una instalación nativa de v1.0.0 o v1.0.1 con la configuración de red predeterminada de esta guía, puedes ejecutar la prueba por separado y dejar que zurg use el resultado. El comando usa la configuración DNS del sistema y la variable de entorno <code translate="no" v-pre>PROXY</code>. Si configuras un proxy o servidores DNS en <code translate="no" v-pre>config.yml</code>, el comando puede probar una ruta distinta.</p>
+<p>Si el registro repite <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>, la versión pública para Linux está esperando a que termine su prueba de red al arrancar. Lee <code translate="no" v-pre>logs/zurg.log</code> en una instalación nativa, o <code translate="no" v-pre>docker compose logs zurg</code> si usas Docker. Con los valores de red predeterminados de esta guía, puedes ejecutar la prueba por separado y hacer que zurg use su resultado. El comando usa la configuración DNS del sistema y la variable de entorno <code translate="no" v-pre>PROXY</code>. Si configuras un proxy o servidores DNS en <code translate="no" v-pre>config.yml</code>, el comando puede probar una ruta distinta.</p>
+<p>En cualquiera de las dos configuraciones, espera a que aparezca <code translate="no" v-pre>Network test completed!</code>. En la línea <code translate="no" v-pre>Server list tested</code>, revisa los hosts numerados para la versión de IP que usas. El comando independiente se ejecuta sin tu token de cuenta, así que es normal que aparezcan cero hosts geográficos accesibles. Si recurre a una comprobación de latencia, busca en su lugar los recuentos de hosts <code translate="no" v-pre>Found</code>.</p>
+<p><strong>Linux nativo (v1.0.0 o v1.0.1)</strong></p>
 <ol>
-<li>Detén zurg. Para el servicio de Linux del paso 5, ejecuta <code translate="no" v-pre>systemctl --user stop zurg</code>. Si lo iniciaste en una terminal, pulsa <code translate="no" v-pre>Ctrl+C</code>.</li>
-<li>Desde el directorio de trabajo habitual de zurg (<code translate="no" v-pre>cd ~/zurg</code> para esta guía), ejecuta <code translate="no" v-pre>./zurg network-test</code> con el mismo usuario. Escribe los resultados en <code translate="no" v-pre>data/</code>. Espera a que aparezca <code translate="no" v-pre>Network test completed!</code>. En la línea <code translate="no" v-pre>Server list tested</code>, revisa los hosts numerados de la versión de IP que usas. El comando independiente se ejecuta sin tu token de cuenta, así que es normal que no haya hosts geográficos accesibles. Si recurre a una comprobación de latencia, busca en su lugar los recuentos de hosts <code translate="no" v-pre>Found</code>.</li>
-<li>Inicia zurg de la forma habitual (<code translate="no" v-pre>systemctl --user start zurg</code> para el servicio, o <code translate="no" v-pre>./zurg</code> en la terminal). Revisa <code translate="no" v-pre>logs/zurg.log</code> en busca de <code translate="no" v-pre>Using cached network test results</code> y abre el panel. Si sigue reintentando, incluye los recuentos de hosts o el mensaje de la comprobación alternativa de <code translate="no" v-pre>logs/network-test.log</code> al pedir ayuda.</li>
+<li>Detén zurg. Si usas el servicio de Linux del paso 5, ejecuta <code translate="no" v-pre>systemctl --user stop zurg</code>. Si lo iniciaste en una terminal, pulsa <code translate="no" v-pre>Ctrl+C</code>.</li>
+<li>Desde el directorio de trabajo habitual de zurg (<code translate="no" v-pre>cd ~/zurg</code> en esta guía), ejecuta <code translate="no" v-pre>./zurg network-test</code> con el mismo usuario. Los resultados se guardan en <code translate="no" v-pre>data/</code>.</li>
+<li>Inicia zurg de la forma habitual (<code translate="no" v-pre>systemctl --user start zurg</code> para el servicio, o <code translate="no" v-pre>./zurg</code> en la terminal). Busca <code translate="no" v-pre>Using cached network test results</code> en <code translate="no" v-pre>logs/zurg.log</code> y abre el panel. Si sigue reintentando, incluye los recuentos de hosts o el mensaje de respaldo de <code translate="no" v-pre>logs/network-test.log</code> al pedir ayuda.</li>
 </ol>
-<p>Deja el intervalo de prueba predeterminado de 24 horas para que el servicio en ejecución pueda comprobar los hosts regionales con tu cuenta. Si un reinicio posterior vuelve a quedarse bloqueado, repite los pasos.</p>
-<p>¿Sigues atascado? Pregunta en el foro <strong>zurg-support</strong> de <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. <a href="../../../guides/remote-help/">Obtener ayuda</a> explica qué incluir.</p>
+<p><strong>Docker Compose (v1.0.1 pública)</strong></p>
+<p>Ejecuta estos comandos desde el directorio que contiene el archivo Compose con el que iniciaste zurg.</p>
+<div id="the-dashboard-never-opens-and-the-network-test-keeps-retrying-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">docker compose stop zurg
+docker compose run --rm --no-deps zurg network-test
+docker compose start zurg
+docker compose logs --since=2m -f zurg</code></pre>
+</doc-codeblock></div>
+<p>El contenedor de un solo uso muestra en tu terminal los recuentos numerados de hosts y guarda los resultados en el volumen <code translate="no" v-pre>zurgdata</code> del servicio, en <code translate="no" v-pre>/app/data</code>. En el registro del servicio, busca <code translate="no" v-pre>Using cached network test results</code> en el último arranque. Pulsa <code translate="no" v-pre>Ctrl+C</code> para salir de la vista del registro y abre el panel. Si el arranque sigue reintentando, incluye los recuentos de hosts o el mensaje de respaldo de la salida en terminal del comando de un solo uso al pedir ayuda.</p>
+<p>Deja el intervalo predeterminado de 24 horas para la prueba, así el servicio en ejecución podrá comprobar los hosts regionales con tu cuenta. Si un reinicio posterior vuelve a quedarse atascado, repite los pasos.</p>
+<p>¿Sigues bloqueado? Pregunta en el foro <strong>zurg-support</strong> de <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. <a href="../../../guides/remote-help/">Obtener ayuda</a> explica qué incluir.</p>
 <h2 id="questions">Preguntas</h2>
 <h3 id="is-zurg-free">¿zurg es gratis?</h3>
 <p>Para Real-Debrid, sí. La versión pública de zurg v1.0.1 es gratuita y solo cubre Real-Debrid. TorBox, los demás servicios de debrid y Usenet están en las compilaciones nightly para <a href="https://gatekeeper.debridmediamanager.com/">patrocinadores</a>.</p>

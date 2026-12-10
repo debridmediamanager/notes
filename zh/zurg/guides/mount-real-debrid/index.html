@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850223238216">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850224916399">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850223238216" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850224916399" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850223238216" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850224916399" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850223238216" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850223238216" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850224916399" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850224916399" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -586,14 +586,25 @@ ls /mnt/zurg/movies</code></pre>
 </div>
 </retype-table>
 <h3 id="the-dashboard-never-opens-and-the-network-test-keeps-retrying">仪表盘一直打不开，网络测试也一直在重试</h3>
-<p>如果 <code translate="no" v-pre>logs/zurg.log</code> 不断重复出现 <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>,说明公开的 Linux 二进制文件正在等待启动时的网络测试。对于本指南中使用默认网络设置的原生 v1.0.0 或 v1.0.1 安装,你可以单独运行该测试,并让 zurg 使用其结果。该命令使用系统 DNS 设置和 <code translate="no" v-pre>PROXY</code> 环境变量。如果你在 <code translate="no" v-pre>config.yml</code> 中设置了代理或 DNS 服务器,该命令测试的可能是另一条路由。</p>
+<p>如果日志里一直重复出现 <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>，说明公开的 Linux 版本正在等待启动时的网络测试。原生安装请查看 <code translate="no" v-pre>logs/zurg.log</code>，使用 Docker 则运行 <code translate="no" v-pre>docker compose logs zurg</code>。按照本指南的网络默认设置，你可以单独运行这个测试，让 zurg 直接使用测试结果。该命令会使用系统的 DNS 设置和 <code translate="no" v-pre>PROXY</code> 环境变量。如果你在 <code translate="no" v-pre>config.yml</code> 里设置了代理或 DNS 服务器，这个命令测试的可能是另一条网络路径。</p>
+<p>无论采用哪种安装方式，都请等待 <code translate="no" v-pre>Network test completed!</code> 出现。在 <code translate="no" v-pre>Server list tested</code> 这一行中，检查你所用 IP 版本对应的编号主机。单独运行的命令不使用你的账户 token，所以可达的 geo 主机数量为零是正常的。如果它回退到延迟检测，请改为查看 <code translate="no" v-pre>Found</code> 后面的主机数量。</p>
+<p><strong>原生 Linux（v1.0.0 或 v1.0.1）</strong></p>
 <ol>
-<li>停止 zurg。对于第 5 步中的 Linux 服务,运行 <code translate="no" v-pre>systemctl --user stop zurg</code>。如果你是在终端中启动的,按 <code translate="no" v-pre>Ctrl+C</code>。</li>
-<li>在 zurg 通常的工作目录下(本指南中为 <code translate="no" v-pre>cd ~/zurg</code>),以同一用户身份运行 <code translate="no" v-pre>./zurg network-test</code>。结果会写入 <code translate="no" v-pre>data/</code>。等待出现 <code translate="no" v-pre>Network test completed!</code>。在 <code translate="no" v-pre>Server list tested</code> 行中,检查你所用 IP 版本对应的编号主机。独立运行的命令不使用你的账户令牌,因此地理主机可达数为零是正常的。如果它回退到延迟检测,请改为查看 <code translate="no" v-pre>Found</code> 的主机数量。</li>
-<li>按平常的方式启动 zurg(服务使用 <code translate="no" v-pre>systemctl --user start zurg</code>,终端使用 <code translate="no" v-pre>./zurg</code>)。检查 <code translate="no" v-pre>logs/zurg.log</code> 中是否出现 <code translate="no" v-pre>Using cached network test results</code>,然后打开仪表盘。如果仍然不断重试,请在求助时附上 <code translate="no" v-pre>logs/network-test.log</code> 中的主机数量或回退信息。</li>
+<li>停止 zurg。如果你使用第 5 步的 Linux 服务，运行 <code translate="no" v-pre>systemctl --user stop zurg</code>。如果你是在终端里启动的，按 <code translate="no" v-pre>Ctrl+C</code>。</li>
+<li>在 zurg 通常的工作目录下（本指南中为 <code translate="no" v-pre>cd ~/zurg</code>），以同一用户身份运行 <code translate="no" v-pre>./zurg network-test</code>。结果会写入 <code translate="no" v-pre>data/</code>。</li>
+<li>按平常的方式启动 zurg（服务用 <code translate="no" v-pre>systemctl --user start zurg</code>，终端则用 <code translate="no" v-pre>./zurg</code>）。在 <code translate="no" v-pre>logs/zurg.log</code> 中查找 <code translate="no" v-pre>Using cached network test results</code>，然后打开仪表盘。如果仍然不断重试，求助时请附上 <code translate="no" v-pre>logs/network-test.log</code> 中的主机数量或回退信息。</li>
 </ol>
-<p>保留默认的 24 小时测试间隔,这样正在运行的服务就能用你的账户检查区域主机。如果之后重启又卡住,重复以上步骤即可。</p>
-<p>仍然无法解决?请到 <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 的 <strong>zurg-support</strong> 论坛提问。<a href="../../../guides/remote-help/">获取帮助</a> 中说明了需要提供哪些信息。</p>
+<p><strong>Docker Compose（公开的 v1.0.1）</strong></p>
+<p>请在存放你启动 zurg 时所用 Compose 文件的目录中运行以下命令。</p>
+<div id="the-dashboard-never-opens-and-the-network-test-keeps-retrying-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">docker compose stop zurg
+docker compose run --rm --no-deps zurg network-test
+docker compose start zurg
+docker compose logs --since=2m -f zurg</code></pre>
+</doc-codeblock></div>
+<p>这个一次性容器会在终端中输出编号主机的数量，并把结果写入服务的 <code translate="no" v-pre>zurgdata</code> 卷中的 <code translate="no" v-pre>/app/data</code>。在服务日志里，查找最近一次启动时的 <code translate="no" v-pre>Using cached network test results</code>。按 <code translate="no" v-pre>Ctrl+C</code> 退出日志查看，然后打开仪表盘。如果启动时仍然重试，求助时请附上这条一次性命令在终端中输出的主机数量或回退信息。</p>
+<p>请保留默认的 24 小时测试间隔，这样正在运行的服务就能用你的账户检查区域主机。如果之后重启时又卡住，就重复上述步骤。</p>
+<p>仍然无法解决？请到 <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 的 <strong>zurg-support</strong> 论坛提问。<a href="../../../guides/remote-help/">获取帮助</a> 中说明了需要提供哪些信息。</p>
 <h2 id="questions">常见问题</h2>
 <h3 id="is-zurg-free">zurg 免费吗？</h3>
 <p>对于 Real-Debrid 来说，是的。zurg 的公开版本 v1.0.1 免费，并且只支持 Real-Debrid。TorBox、其他 debrid 服务和 Usenet 则在<a href="https://gatekeeper.debridmediamanager.com/">赞助者</a>可用的每日构建版本中。</p>

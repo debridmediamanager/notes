@@ -2,14 +2,14 @@
 
 [Kometa](https://kometa.wiki) cria coleções, coloca selos nos pôsteres (4K, HDR, notas) e preenche notas e gêneros em um servidor Plex. O rex responde ao Kometa da mesma forma que um servidor Plex, então a mesma configuração funciona nas suas bibliotecas do rex.
 
-Tudo abaixo foi testado em 2026-10-23 com o Kometa 2.5.3 (a imagem Docker `kometateam/kometa`) e um rex com filmes e uma série.
+Tudo abaixo foi testado em 2026-10-23 com o Kometa 2.5.3 (a imagem Docker `kometateam/kometa`) e um rex reivindicado com filmes e uma série.
 
 ## Antes de começar {#before-you-start}
 
 | Você precisa | Por quê |
 |---|---|
-| rex configurado e adicionado a uma conta do Plex, como em [Add it to a Plex account](any-source.md#step-3-add-it-to-a-plex-account) | O Kometa edita a biblioteca, e só a conta em que o rex está registrado pode fazer isso. Um rex sem conta não serve a ninguém |
-| rex nightly **2026.10.24 ou mais recente** | Atualize como em [rex's Updating section](any-source.md#updating) |
+| rex configurado e adicionado a uma conta do Plex, como em [Adicione-o a uma conta do Plex](any-source.md#step-3-add-it-to-a-plex-account) | O Kometa edita a biblioteca, e só a conta em que o rex está registrado pode fazer isso. Um rex sem conta não serve a ninguém |
+| rex nightly **2026.10.24 ou mais recente** | Atualize como em [seção Atualização do rex](any-source.md#updating) |
 | Docker em qualquer máquina que consiga acessar o rex | O Kometa roda como um container. A própria documentação do Kometa traz [outras formas de instalar](https://kometa.wiki/en/latest/kometa/install/overview/) |
 | Uma chave de API gratuita do TMDb | O Kometa precisa de uma para si mesmo, mesmo que o rex não precise. Crie em **Settings → API** no themoviedb.org, como descreve a [página de primeiros passos do TMDb](https://developer.themoviedb.org/docs/getting-started) |
 
@@ -35,7 +35,7 @@ Com o [rex no Docker](any-source.md#run-rex-in-docker), o arquivo só pode ser l
 
 ## 2. Escreva a configuração do Kometa {#2-write-kometas-config}
 
-Crie uma pasta para o Kometa, por exemplo `~/kometa/config` (`$HOME\kometa\config` no Windows), e coloque isto dentro do `config.yml`:
+Crie uma pasta para o Kometa, por exemplo `~/kometa/config` (`$HOME\kometa\config` no Windows), e coloque isto no `config.yml` dentro dela:
 
 ```yaml
 libraries:

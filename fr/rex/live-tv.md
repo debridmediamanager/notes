@@ -29,7 +29,7 @@ Suivez [rex avec votre propre application](any-source.md) :
 
 1. [Étape 1. Installer rex](any-source.md#step-1-install-rex), y compris la recherche de l'adresse IP locale (LAN) de rex. Cette page l'écrit sous la forme `192.168.1.20` : remplacez-la par la vôtre.
 2. [Étape 3. Ajouter rex à un compte Plex](any-source.md#step-3-add-it-to-a-plex-account) : enregistrez rex sur le compte tout neuf et partagez-le avec le vôtre.
-3. [Conversion de la vidéo](any-source.md#converting-video-optional) (facultatif).
+3. [Conversion de la vidéo](any-source.md#converting-video-optional).
 
 Sautez les étapes 2 et 4 de cette page : rex-live-sports est votre application.
 
@@ -105,7 +105,7 @@ Ensuite, ouvre une app Plex avec ton propre compte :
 
 ## Chaînes, numéros et guides {#channels-numbers-and-guides}
 
-`config.json` définit la grille : `lineups/us.json` tel quel, `lineups/uk.json` ou `lineups/de.json` pour les chaînes du Royaume-Uni ou d'Allemagne. Une chaîne de la grille est présente, à son numéro, tandis que live-sports en a une copie qui diffuse. Une chaîne US récupère ses matchs depuis le programme d'ESPN (`Chicago Bears at Seattle Seahawks`, à partir du coup d'envoi pendant la durée habituelle du sport ; NFL, football universitaire, NBA, NHL, MLB, les grands championnats européens, MLS et F1). ESPN ne cite que des diffuseurs américains, donc les chaînes britanniques et allemandes utilisent plutôt le guide qu'[epgshare01](https://epgshare01.online/) a pour une chaîne de même nom, comme le fait chaque chaîne autour de ses matchs. Une chaîne qu'aucun guide ne référence affiche son propre nom par blocs de six heures.
+`config.json` définit la grille : `lineups/us.json` tel quel, `lineups/uk.json` ou `lineups/de.json` pour les chaînes du Royaume-Uni ou d'Allemagne. Une chaîne de la grille est présente, à son numéro, tant que live-sports en a une copie qui diffuse. Une chaîne US récupère ses matchs depuis le programme d'ESPN (`Chicago Bears at Seattle Seahawks`, à partir du coup d'envoi pendant la durée habituelle du sport ; NFL, football universitaire, NBA, NHL, MLB, les grands championnats européens, MLS et F1). ESPN ne cite que des diffuseurs américains, donc les chaînes britanniques et allemandes utilisent plutôt le guide qu'[epgshare01](https://epgshare01.online/) a pour une chaîne de même nom, comme le fait chaque chaîne autour de ses matchs. Une chaîne qu'aucun guide ne référence affiche son propre nom par blocs de six heures.
 
 Les emplacements viennent après les chaînes : `NFL 1` à `NFL 10` sur `700.1` à `700.10`, `NBA 1` à `NBA 6` à partir de `701.1`, puis NHL, MLB, Soccer et F1. Chaque match du jour va dans le premier emplacement libre de son sport, pour que le guide l'affiche avant son début ; de 15 minutes avant le coup d'envoi jusqu'à la fin, l'emplacement diffuse le flux de live-sports qui le contient, retrouvé grâce aux noms des deux équipes. Entre deux matchs, un emplacement ne diffuse rien. Un emplacement apparaît la première fois qu'il diffuse un match.
 
@@ -121,7 +121,7 @@ Sur macOS, arrêtez-le avec Ctrl+C, lancez `git pull` dans `~/rex-live-sports` p
 
 ## Ce qu'il ne peut pas faire {#what-it-cannot-do}
 
-- **Rien n'est enregistré.** Plex Web et Plex pour Android n'affichent aucun bouton d'enregistrement.
+- **Rien n'est enregistré.** Plex Web et Plex pour Android n'affichent aucun bouton Record.
 - **Les guides sont associés par nom.** Une chaîne peut recevoir le guide d'un autre flux de la même marque, et beaucoup de chaînes d'événements n'en ont aucun.
 - **Un créneau trouve le flux d'un match grâce aux équipes indiquées dans son nom.** Un flux nommé autrement (`nfl ravens`) n'est pas trouvé, et un match pour lequel aucun flux n'existe apparaît dans le guide mais ne se lance pas.
 - **Plex classe une émission sans numéro d'épisode comme un film, comme pour n'importe quel guide TV ; les matchs apparaissent donc aussi dans les films de What's On.**

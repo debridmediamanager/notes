@@ -15,7 +15,7 @@ Todo lo que aparece a continuación se probó el 2026-10-23 con Kometa 2.5.3 (la
 
 ## 1. Obtén el token de rex {#1-get-rexs-token}
 
-Kometa inicia sesión en rex con un token de Plex. Usa el token que rex te dio al registrarlo. En la máquina de rex:
+Kometa inicia sesión en rex con un token de Plex. Usa el token que se le dio a rex al registrarlo. En la máquina de rex:
 
 +++ Linux y macOS
 ```bash

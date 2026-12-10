@@ -48,7 +48,7 @@ rex は共有されているものなので、rex の **Get Info** には **View
 
 ## 3. インポートを実行する {#3-run-the-import}
 
-自宅のパソコンで、以下のコマンドを2つの値を入れ替えて実行してください。`192.168.1.20` は rex のLAN IPを表すので、ご自身のLAN IPに置き換えてください。
+自宅のパソコンで、以下のコマンドをご自身の2つの値を貼り付けて実行してください。セットアップガイドと同様に、`192.168.1.20` は rex のLAN IPを表すので、ご自身のLAN IPに置き換えてください。
 
 ```bash
 curl -d "ADDRESS-FROM-STEP-1" "http://192.168.1.20:32400/rex/import-watched?X-Plex-Token=TOKEN-FROM-STEP-2"

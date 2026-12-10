@@ -17,7 +17,7 @@ Das bekommst du:
 | Ein rex-Nightly mit Datum 2026.11.02 oder neuer | Musik kam mit diesem Build dazu |
 | rex eingerichtet wie in [rex mit deiner eigenen App](any-source.md) | Dort erscheint die Musikbibliothek |
 | Ein Musik-Addon | Jedes Programm, das Songs über den Feed-API von rex schickt. Für einen Ordner mit Alben auf deinen eigenen Festplatten ist [Tutorial: ein Musik-Addon](addon-music.md) ein vollständiges Beispiel in einer einzigen Python-Datei |
-| [Video konvertieren](any-source.md#converting-video-optional), optional | rex konvertiert einen Song nur dann, wenn eine App auf eine niedrigere Musikqualität als das Original eingestellt ist |
+| [Video konvertieren](any-source.md#converting-video-optional), optional | rex konvertiert einen Song nur für eine App, die auf eine niedrigere Musikqualität als das Original eingestellt ist |
 
 ## Schritt 1: rex installieren und zu einem Plex-Konto hinzufügen {#step-1-install-rex-and-add-it-to-a-plex-account}
 

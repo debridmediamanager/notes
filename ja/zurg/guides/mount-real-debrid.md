@@ -177,15 +177,32 @@ Mac の場合は、[macOS 版 zurg の手順](../setup/macos.md#step-1-install-m
 
 ### ダッシュボードが開かず、ネットワークテストが再試行を繰り返す {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
 
-zurg の `logs/zurg.log` に `No reachable hosts found. Trying again in 5 minutes.` が繰り返し出ている場合、公開されている Linux バイナリが起動時のネットワークテストを待っている状態です。このガイドのネットワーク設定のデフォルトを使っている v1.0.0 または v1.0.1 のネイティブインストールなら、テストを個別に実行し、その結果を zurg に使わせることができます。このコマンドはシステムの DNS 設定と `PROXY` 環境変数を使います。`config.yml` でプロキシや DNS サーバーを設定している場合、このコマンドは別の経路をテストする可能性があります。
+ログに `No reachable hosts found. Trying again in 5 minutes.` が繰り返し出ている場合、公開されている Linux ビルドは起動時のネットワークテストを待っている状態です。ネイティブインストールでは `logs/zurg.log` を、Docker では `docker compose logs zurg` を確認してください。このガイドのネットワーク既定値では、テストを別に実行して、その結果を zurg に使わせることができます。このコマンドはシステムの DNS 設定と `PROXY` 環境変数を使います。`config.yml` でプロキシや DNS サーバーを設定している場合、コマンドは別の経路をテストする可能性があります。
 
-1. zurg を停止します。後の手順 5 の Linux サービスなら `systemctl --user stop zurg` を実行します。ターミナルで起動した場合は `Ctrl+C` を押します。
-2. zurg の通常の作業ディレクトリ（このガイドでは `cd ~/zurg`）から、同じユーザーで `./zurg network-test` を実行します。結果は `data/` に書き込まれます。`Network test completed!` と表示されるまで待ちます。`Server list tested` の行で、使用している IP バージョンに対応する番号付きのホストを確認します。単独のコマンドはアカウントのトークンなしで実行されるため、到達可能な geo ホストが 0 件なのは想定どおりです。レイテンシーの確認にフォールバックした場合は、代わりに `Found` のホスト数を確認します。
-3. いつもの方法で zurg を起動します（サービスなら `systemctl --user start zurg`、ターミナルなら `./zurg`）。`logs/zurg.log` に `Using cached network test results` があるかを確認し、ダッシュボードを開きます。それでも再試行が続く場合は、サポートに質問する際に `logs/network-test.log` のホスト数やフォールバックのメッセージを含めてください。
+どちらの構成でも、`Network test completed!` が出るまで待ってください。`Server list tested` の行で、使っている IP バージョンに対応する番号付きホストを確認します。単独のコマンドはアカウントのトークンなしで実行されるため、地域ホストの到達可能数がゼロになるのは想定どおりです。遅延チェックにフォールバックした場合は、代わりに `Found` のホスト数を確認してください。
 
-デフォルトの 24 時間のテスト間隔はそのままにしておいてください。そうすると、動作中のサービスがご自身のアカウントを使って地域のホストを確認できます。後で再起動した際にもまた止まる場合は、同じ手順を繰り返してください。
+**ネイティブ Linux (v1.0.0 または v1.0.1)**
 
-それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。[ヘルプの求め方](../../guides/remote-help.md) に、含めるべき情報が書かれています。
+1. zurg を停止します。手順 5 の Linux サービスを使っている場合は `systemctl --user stop zurg` を実行します。ターミナルで起動した場合は `Ctrl+C` を押します。
+2. zurg の通常の作業ディレクトリ(このガイドでは `cd ~/zurg`)から、同じユーザーで `./zurg network-test` を実行します。結果は `data/` に書き出されます。
+3. 通常の方法で zurg を起動します(サービスなら `systemctl --user start zurg`、ターミナルなら `./zurg`)。`logs/zurg.log` に `Using cached network test results` が出ているか確認し、ダッシュボードを開いてください。それでも再試行が続く場合は、質問する際に `logs/network-test.log` のホスト数やフォールバックのメッセージを添えてください。
+
+**Docker Compose (公開版 v1.0.1)**
+
+zurg の起動に使った Compose ファイルがあるディレクトリで、以下のコマンドを実行してください。
+
+```bash
+docker compose stop zurg
+docker compose run --rm --no-deps zurg network-test
+docker compose start zurg
+docker compose logs --since=2m -f zurg
+```
+
+使い捨てのコンテナは、番号付きのホスト数をターミナルに表示し、結果をサービスの `zurgdata` ボリューム内の `/app/data` に書き出します。サービスのログで、直近の起動時に `Using cached network test results` が出ているか確認してください。`Ctrl+C` でログ表示を終了し、ダッシュボードを開きます。それでも起動時に再試行が続く場合は、質問する際に使い捨てコマンドのターミナル出力にあるホスト数やフォールバックのメッセージを添えてください。
+
+実行中のサービスがアカウントを使って地域ホストを確認できるよう、既定の 24 時間のテスト間隔はそのままにしておいてください。後で再起動したときにまた止まる場合は、同じ手順を繰り返してください。
+
+それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。何を含めるべきかは [サポートの受け方](../../guides/remote-help.md) に書かれています。
 
 ## よくある質問 {#questions}
 

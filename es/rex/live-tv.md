@@ -103,7 +103,7 @@ Luego abre una app de Plex con tu cuenta:
 
 ## Canales, números y guías {#channels-numbers-and-guides}
 
-`config.json` indica la parrilla: `lineups/us.json` tal cual, `lineups/uk.json` o `lineups/de.json` para las cadenas del Reino Unido o de Alemania. Un canal de la parrilla está en su número, y live-sports tiene una copia que sí se reproduce. Una cadena de EE. UU. toma sus partidos del calendario de ESPN (`Chicago Bears at Seattle Seahawks`, desde el saque inicial y durante la duración habitual del deporte: NFL, fútbol americano universitario, NBA, NHL, MLB, las grandes ligas europeas, MLS y F1). ESPN solo nombra cadenas de EE. UU., así que las cadenas del Reino Unido y de Alemania usan en su lugar la guía que [epgshare01](https://epgshare01.online/) tiene para un canal con su mismo nombre, como hace cada canal alrededor de sus partidos. Un canal que ninguna guía incluye muestra su propio nombre en bloques de seis horas.
+`config.json` indica la parrilla: `lineups/us.json` tal cual, `lineups/uk.json` o `lineups/de.json` para las cadenas del Reino Unido o de Alemania. Un canal de la parrilla está en su número mientras live-sports tenga una copia que se reproduzca. Una cadena de EE. UU. toma sus partidos del calendario de ESPN (`Chicago Bears at Seattle Seahawks`, desde el saque inicial y durante la duración habitual del deporte: NFL, fútbol americano universitario, NBA, NHL, MLB, las grandes ligas europeas, MLS y F1). ESPN solo nombra cadenas de EE. UU., así que las cadenas del Reino Unido y de Alemania usan en su lugar la guía que [epgshare01](https://epgshare01.online/) tiene para un canal con su mismo nombre, como hace cada canal alrededor de sus partidos. Un canal que ninguna guía incluye muestra su propio nombre en bloques de seis horas.
 
 Las ranuras van después de las cadenas: `NFL 1` a `NFL 10` en `700.1` a `700.10`, `NBA 1` a `NBA 6` desde `701.1` en adelante, luego NHL, MLB, Soccer y F1. Cada partido del día va a la primera ranura libre de su deporte, así que la guía lo muestra antes de que empiece. Desde 15 minutos antes del saque inicial hasta que termina, la ranura reproduce el stream de live-sports que lo contiene, encontrado por los nombres de ambos equipos. Entre partidos, una ranura no reproduce nada. Una ranura aparece por primera vez cuando reproduce un partido.
 
@@ -119,10 +119,10 @@ En macOS, deténlo con Ctrl+C, ejecuta `git pull` en `~/rex-live-sports` y vuél
 
 ## Lo que no puede hacer {#what-it-cannot-do}
 
-- **Nada se graba.** Plex Web y Plex para Android no muestran el botón Grabar.
+- **Nada se graba.** Plex Web y Plex para Android no muestran el botón Record.
 - **Las guías se emparejan por nombre.** Un canal puede obtener la guía de otra señal de la misma marca, y muchos canales de eventos no tienen ninguna.
 - **Una franja busca el stream de un partido por los equipos de su nombre.** Un stream con otro nombre (`nfl ravens`) no se encuentra, y un partido que ningún stream tiene aparece en la guía pero no se reproduce.
-- **Plex clasifica como película un programa sin número de episodio**, como hace con cualquier guía de TV, así que las coincidencias también aparecen en las películas de What's On.
+- **Plex clasifica como película un programa sin número de episodio**, como hace con cualquier guía de TV, así que los partidos también aparecen en las películas de What's On.
 - **La TV en vivo se probó en Plex Web y Plex para Android.** Otras apps de Plex no se han probado.
 - **Cualquiera que pueda llegar a la dirección de rex-live-sports puede reproducir a través de ella.** Mantén `listen` en `127.0.0.1`.
 

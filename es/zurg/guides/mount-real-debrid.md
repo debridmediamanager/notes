@@ -177,15 +177,32 @@ Lo que añadas a Real-Debrid desde [DMM](../../dmm/index.md) o desde cualquier o
 
 ### El panel nunca se abre y la prueba de red sigue reintentándose {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
 
-Si `logs/zurg.log` repite `No reachable hosts found. Trying again in 5 minutes.`, el binario público de Linux está esperando a su prueba de red de arranque. En una instalación nativa de v1.0.0 o v1.0.1 con la configuración de red predeterminada de esta guía, puedes ejecutar la prueba por separado y dejar que zurg use el resultado. El comando usa la configuración DNS del sistema y la variable de entorno `PROXY`. Si configuras un proxy o servidores DNS en `config.yml`, el comando puede probar una ruta distinta.
+Si el registro repite `No reachable hosts found. Trying again in 5 minutes.`, la versión pública para Linux está esperando a que termine su prueba de red al arrancar. Lee `logs/zurg.log` en una instalación nativa, o `docker compose logs zurg` si usas Docker. Con los valores de red predeterminados de esta guía, puedes ejecutar la prueba por separado y hacer que zurg use su resultado. El comando usa la configuración DNS del sistema y la variable de entorno `PROXY`. Si configuras un proxy o servidores DNS en `config.yml`, el comando puede probar una ruta distinta.
 
-1. Detén zurg. Para el servicio de Linux del paso 5, ejecuta `systemctl --user stop zurg`. Si lo iniciaste en una terminal, pulsa `Ctrl+C`.
-2. Desde el directorio de trabajo habitual de zurg (`cd ~/zurg` para esta guía), ejecuta `./zurg network-test` con el mismo usuario. Escribe los resultados en `data/`. Espera a que aparezca `Network test completed!`. En la línea `Server list tested`, revisa los hosts numerados de la versión de IP que usas. El comando independiente se ejecuta sin tu token de cuenta, así que es normal que no haya hosts geográficos accesibles. Si recurre a una comprobación de latencia, busca en su lugar los recuentos de hosts `Found`.
-3. Inicia zurg de la forma habitual (`systemctl --user start zurg` para el servicio, o `./zurg` en la terminal). Revisa `logs/zurg.log` en busca de `Using cached network test results` y abre el panel. Si sigue reintentando, incluye los recuentos de hosts o el mensaje de la comprobación alternativa de `logs/network-test.log` al pedir ayuda.
+En cualquiera de las dos configuraciones, espera a que aparezca `Network test completed!`. En la línea `Server list tested`, revisa los hosts numerados para la versión de IP que usas. El comando independiente se ejecuta sin tu token de cuenta, así que es normal que aparezcan cero hosts geográficos accesibles. Si recurre a una comprobación de latencia, busca en su lugar los recuentos de hosts `Found`.
 
-Deja el intervalo de prueba predeterminado de 24 horas para que el servicio en ejecución pueda comprobar los hosts regionales con tu cuenta. Si un reinicio posterior vuelve a quedarse bloqueado, repite los pasos.
+**Linux nativo (v1.0.0 o v1.0.1)**
 
-¿Sigues atascado? Pregunta en el foro **zurg-support** de [Discord](https://discord.com/invite/7u4YjMThXP). [Obtener ayuda](../../guides/remote-help.md) explica qué incluir.
+1. Detén zurg. Si usas el servicio de Linux del paso 5, ejecuta `systemctl --user stop zurg`. Si lo iniciaste en una terminal, pulsa `Ctrl+C`.
+2. Desde el directorio de trabajo habitual de zurg (`cd ~/zurg` en esta guía), ejecuta `./zurg network-test` con el mismo usuario. Los resultados se guardan en `data/`.
+3. Inicia zurg de la forma habitual (`systemctl --user start zurg` para el servicio, o `./zurg` en la terminal). Busca `Using cached network test results` en `logs/zurg.log` y abre el panel. Si sigue reintentando, incluye los recuentos de hosts o el mensaje de respaldo de `logs/network-test.log` al pedir ayuda.
+
+**Docker Compose (v1.0.1 pública)**
+
+Ejecuta estos comandos desde el directorio que contiene el archivo Compose con el que iniciaste zurg.
+
+```bash
+docker compose stop zurg
+docker compose run --rm --no-deps zurg network-test
+docker compose start zurg
+docker compose logs --since=2m -f zurg
+```
+
+El contenedor de un solo uso muestra en tu terminal los recuentos numerados de hosts y guarda los resultados en el volumen `zurgdata` del servicio, en `/app/data`. En el registro del servicio, busca `Using cached network test results` en el último arranque. Pulsa `Ctrl+C` para salir de la vista del registro y abre el panel. Si el arranque sigue reintentando, incluye los recuentos de hosts o el mensaje de respaldo de la salida en terminal del comando de un solo uso al pedir ayuda.
+
+Deja el intervalo predeterminado de 24 horas para la prueba, así el servicio en ejecución podrá comprobar los hosts regionales con tu cuenta. Si un reinicio posterior vuelve a quedarse atascado, repite los pasos.
+
+¿Sigues bloqueado? Pregunta en el foro **zurg-support** de [Discord](https://discord.com/invite/7u4YjMThXP). [Obtener ayuda](../../guides/remote-help.md) explica qué incluir.
 
 ## Preguntas {#questions}
 

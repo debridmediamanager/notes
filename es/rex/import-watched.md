@@ -9,7 +9,7 @@ Ejecútalo una vez desde cualquier computadora de casa. Cada persona que usa rex
 
 | Necesitas | Por qué |
 |---|---|
-| rex configurado, con tu biblioteca dentro, como en [rex con tu propia app](any-source.md), [rex con tus addons de Stremio](stremio.md) o [rex con zurg](with-zurg.md) | rex solo copia el historial a los títulos que ya tiene. Si tu biblioteca todavía se está llenando, ejecuta la importación más tarde: solo añade lo nuevo |
+| rex configurado, con tu biblioteca dentro, como en [rex con tu propia app](any-source.md), [rex con tus addons de Stremio](stremio.md) o [rex con zurg](with-zurg.md) | rex solo copia el historial a los títulos que ya tiene. Si tu biblioteca todavía se está llenando, vuelve a ejecutar la importación más tarde: solo añade lo nuevo |
 | rex nightly **2026.10.31 o más reciente** | Actualiza como en [la sección Updating de rex](any-source.md#updating) |
 | Tu servidor Plex antiguo, en marcha | rex lee el historial desde él. Vuelve a arrancarlo si lo paraste cuando te pasaste a rex |
 | Un ordenador en tu red doméstica, con `curl` | La importación solo funciona desde tu red doméstica. Windows 10 y 11, macOS y Linux traen todos `curl` |
@@ -32,7 +32,7 @@ https://192-168-1-5.0123456789abcdef.plex.direct:32400/library/metadata/1234?che
 
 Ese código es tu **token de Plex** para ese servidor. Funciona como una contraseña de tu cuenta de Plex: nunca lo pegues en Discord, en una publicación de soporte ni en una captura de pantalla.
 
-**¿No aparece View XML en el paso 4?** Plex Web solo lo muestra en un servidor que tú seas dueño, así que un servidor que alguien compartió contigo no lo tiene. Usa las herramientas de desarrollador del navegador en tu servidor antiguo, como en el [paso 2](#2-get-your-token-on-rex), y elige una petición a tu servidor antiguo (su dirección contiene `plex.direct`). Haz clic derecho sobre ella y copia su dirección: **Copy**, **Copy URL** en Chrome y Edge, **Copy Value** o **Copy URL** en Firefox. Esa es la dirección que necesitas. Tiene `X-Plex-Token=` y el código entre otras partes `X-Plex-`: pega todo.
+**¿No aparece View XML en el paso 4?** Plex Web solo lo muestra en un servidor que tú seas dueño, así que un servidor que alguien compartió contigo no lo tiene. Usa las herramientas de desarrollador del navegador en tu servidor antiguo, como en el [paso 2](#2-get-your-token-on-rex), y elige una petición a tu servidor antiguo (su dirección contiene `plex.direct`). Haz clic derecho sobre ella y copia su dirección: **Copy**, **Copy URL** en Chrome y Edge, **Copy Value**, **Copy URL** en Firefox. Esa es la dirección que necesitas. Tiene `X-Plex-Token=` y el código entre otras partes `X-Plex-`: pega todo.
 
 ## 2. Obtén tu token en rex {#2-get-your-token-on-rex}
 

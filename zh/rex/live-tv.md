@@ -8,8 +8,8 @@ rex 会在 Plex 网页版和 Plex for Android 的 **Live TV** 中显示插件频
 - **What's On。** 显示当前正在播出的内容、稍后开始的节目，以及即将播出的电影。
 - **搜索。** 搜索节目名称，可以在 Live TV 和你的媒体库中找到它。
 - **观看。** 选择一个频道即可直接播放直播。频道不会保存续播位置，也不会被标记为已观看。
-- **类似电视运营商的频道列表。** rex-live-sports 默认提供美国频道列表，包含约 30 个体育频道，频道编号固定不变（ESPN 为 2，CBS 为 7）。它还提供 ESPN 上这些频道的赛程，以及时段频道（`NFL 1`、`NBA 1` 等）。时段频道会在比赛开始前列出当天的赛程，并能直播每一场比赛。同时还提供英国和德国的频道列表。
-- **同样支持媒体库。** 这些频道保留在各自的 **Live Sports** 媒体库中，并按分组归入不同的合集。
+- **类似电视运营商的频道列表。** rex-live-sports 默认提供美国频道列表，包含约 30 个体育频道，频道编号固定不变（ESPN 为 2，CBS 为 7）。它还提供 由 ESPN 提供的这些频道上的比赛赛程，以及时段频道（`NFL 1`、`NBA 1` 等）。时段频道会在比赛开始前列出当天的赛程，并能直播每一场比赛。同时还提供英国和德国的频道列表。
+- **同样支持媒体库。** 这些频道保留在专属的 **Live Sports** 媒体库中，并按分组归入不同的合集。
 
 ## 开始之前 {#before-you-start}
 
@@ -39,7 +39,7 @@ rex 会在 Plex 网页版和 Plex for Android 的 **Live TV** 中显示插件频
 docker run -d --name live-sports --restart unless-stopped -p 8765:8765 ghcr.io/yowmamasita/live-sports:latest
 ```
 
-**你应该看到的。** 在浏览器中打开 `http://192.168.1.20:8765` 可以看到 live-sports 的仪表板。每个频道的首次检查需要几分钟。
+**你应该看到的。** 在浏览器中打开 `http://192.168.1.20:8765` 可以看到 live-sports 的仪表板。首次检查全部频道需要几分钟。
 
 ## 第 3 步：安装 rex-live-sports {#step-3-install-rex-live-sports}
 
@@ -96,14 +96,14 @@ INFO pushed 38 of 30 channels, 38 with their Live TV channel: ...
 
 然后以你自己的身份打开 Plex 应用：
 
-- **Plex Web**：侧边栏里有 **Live TV & DVR**，下面列出了 rex 的库。
+- **Plex Web**：侧边栏里有 **Live TV & DVR**，与 rex 的库列在一起。
 - **Plex for Android**：底部有 **Live TV** 标签页，顶部选择 rex；**Live TV & DVR** 也会和 rex 的库一起列出来。
 
 **你应该看到的内容。** 顶部有 **Guide** 和 **What's On**。节目指南会按频道号列出每个频道及其正在播出的节目。选择一个节目，然后点击 **Watch Now**。
 
 ## 频道、编号和节目指南 {#channels-numbers-and-guides}
 
-`config.json` 列出了频道阵容：`lineups/us.json` 为原样复制，`lineups/uk.json` 或 `lineups/de.json` 分别对应英国或德国的电视台。阵容中的频道位于其编号上，而 live-sports 中有一份可以播放的副本。美国电视台的比赛来自 ESPN 的赛程表（例如 `Chicago Bears at Seattle Seahawks`，从开球时间开始，持续该运动项目通常的时长），涵盖 NFL、大学橄榄球、NBA、NHL、MLB、欧洲主要联赛、MLS 和 F1。ESPN 只提供美国转播商的信息，因此英国和德国电视台会改用 [epgshare01](https://epgshare01.online/) 中同名频道的节目指南，和其他频道在比赛前后的做法一样。没有任何指南收录的频道会以其自身名称显示，每段为六小时。
+`config.json` 列出了频道阵容：`lineups/us.json` 为原样复制，`lineups/uk.json` 或 `lineups/de.json` 分别对应英国或德国的电视台。只要 live-sports 中有一份可以播放的副本，阵容中的频道就会出现在其编号上。美国电视台的比赛来自 ESPN 的赛程表（例如 `Chicago Bears at Seattle Seahawks`，从开球时间开始，持续该运动项目通常的时长），涵盖 NFL、大学橄榄球、NBA、NHL、MLB、欧洲主要联赛、MLS 和 F1。ESPN 只提供美国转播商的信息，因此英国和德国电视台会改用 [epgshare01](https://epgshare01.online/) 中同名频道的节目指南，和其他频道在比赛前后的做法一样。没有任何指南收录的频道会以其自身名称显示，每段为六小时。
 
 插槽排在电视台之后：`NFL 1` 到 `NFL 10` 位于 `700.1` 至 `700.10`，`NBA 1` 到 `NBA 6` 从 `701.1` 开始，之后是 NHL、MLB、Soccer 和 F1。当天的每场比赛会分配到其运动项目的第一个空闲插槽，因此指南会在比赛开始前显示它；从开球前 15 分钟起直到比赛结束，该插槽会播放包含这场比赛的 live-sports 直播流，通过两队的名称匹配找到。比赛之间插槽不播放任何内容。插槽在第一次播放比赛时才会出现。
 

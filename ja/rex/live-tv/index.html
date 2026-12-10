@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850223208779">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850224862420">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850223208779" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850224862420" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850223208779" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850224862420" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850223208779" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850223208779" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850224862420" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850224862420" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -416,7 +416,7 @@
 <p>提供される機能:</p>
 <ul>
 <li><strong>ガイド。</strong> 各チャンネルを番号付きで表示し、今放送中の番組と次の番組を示します。</li>
-<li><strong>What&#x27;s On。</strong> 今放送中の番組、これから始まる番組、今後公開される映画を表示します。</li>
+<li><strong>What&#x27;s On。</strong> 今放送中の番組、これから始まる番組、これから放送される映画を表示します。</li>
 <li><strong>検索。</strong> 番組名で検索すると、ライブラリだけでなく Live TV にも表示されます。</li>
 <li><strong>視聴。</strong> チャンネルを選ぶとライブで再生されます。チャンネルは再開位置を保存せず、視聴済みにもなりません。</li>
 <li><strong>テレビ事業者のような番組表。</strong> rex-live-sports は米国の番組表から始まります。番号が変わらない約 30 のスポーツ局（ESPN は 2、CBS は 7）、ESPN の試合スケジュール、そしてスロットチャンネル（<code translate="no" v-pre>NFL 1</code>、<code translate="no" v-pre>NBA 1</code> など）があります。スロットチャンネルは、その日の試合を開始前に一覧表示し、各試合をライブで再生します。英国とドイツの番組表もあります。</li>
@@ -476,7 +476,7 @@
 <div id="step-2-start-a-live-sports-server-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">docker run -d --name live-sports --restart unless-stopped -p 8765:8765 ghcr.io/yowmamasita/live-sports:latest</code></pre>
 </doc-codeblock></div>
-<p><strong>表示されるはずの画面.</strong> ブラウザで <code translate="no" v-pre>http://192.168.1.20:8765</code> を開くと、live-sports のダッシュボードが表示されます。各チャンネルの最初のチェックには数分かかります。</p>
+<p><strong>表示されるはずの画面.</strong> ブラウザで <code translate="no" v-pre>http://192.168.1.20:8765</code> を開くと、live-sports のダッシュボードが表示されます。全チャンネルを一巡する最初のチェックには数分かかります。</p>
 <h2 id="step-3-install-rex-live-sports">ステップ 3. rex-live-sports をインストールする</h2>
 <p><strong>何をするか。</strong> rex マシン上の <code translate="no" v-pre>~/rex-live-sports</code> に rex-live-sports をダウンロードして、起動します。</p>
 <doc-tabs>
@@ -527,7 +527,7 @@ cd ~/rex-live-sports &amp;&amp; cp config.example.json config.json</code></pre>
 </ul>
 <p><strong>表示されるはずの内容。</strong> 上部に <strong>Guide</strong> と <strong>What&#x27;s On</strong> があります。ガイドには、各チャンネルが番号付きで、放送中の番組とともに並びます。番組を選んで <strong>Watch Now</strong> を押します。</p>
 <h2 id="channels-numbers-and-guides">チャンネル、番号、番組表</h2>
-<p><code translate="no" v-pre>config.json</code> にはラインナップが書かれています。<code translate="no" v-pre>lineups/us.json</code> はそのままコピーしたもので、<code translate="no" v-pre>lineups/uk.json</code> と <code translate="no" v-pre>lineups/de.json</code> はそれぞれ英国とドイツのネットワーク用です。ラインナップのチャンネルはその番号の位置にあり、live-sports にはそれを再生するコピーもあります。米国のネットワークは試合の予定を ESPN から取得します (<code translate="no" v-pre>Chicago Bears at Seattle Seahawks</code> のように、キックオフからそのスポーツの通常の試合時間分)。対象は NFL、大学フットボール、NBA、NHL、MLB、欧州の主要リーグ、MLS、F1 です。ESPN が扱うのは米国の放送局だけなので、英国とドイツのネットワークは、その名前のチャンネル向けに <a href="https://epgshare01.online/">epgshare01</a> が持っているガイドを代わりに使います。どのチャンネルも試合の前後にそうしているように。どのガイドにも載っていないチャンネルは、6 時間ごとのブロックで自身の名前を表示します。</p>
+<p><code translate="no" v-pre>config.json</code> にはラインナップが書かれています。<code translate="no" v-pre>lineups/us.json</code> はそのままコピーしたもので、<code translate="no" v-pre>lineups/uk.json</code> と <code translate="no" v-pre>lineups/de.json</code> はそれぞれ英国とドイツのネットワーク用です。ラインナップのチャンネルは、live-sports に再生できるそのコピーがある間、その番号の位置にあります。米国のネットワークは試合の予定を ESPN から取得します (<code translate="no" v-pre>Chicago Bears at Seattle Seahawks</code> のように、キックオフからそのスポーツの通常の試合時間分)。対象は NFL、大学フットボール、NBA、NHL、MLB、欧州の主要リーグ、MLS、F1 です。ESPN が扱うのは米国の放送局だけなので、英国とドイツのネットワークは、その名前のチャンネル向けに <a href="https://epgshare01.online/">epgshare01</a> が持っているガイドを代わりに使います。どのチャンネルも試合の前後にそうしているように。どのガイドにも載っていないチャンネルは、6 時間ごとのブロックで自身の名前を表示します。</p>
 <p>スロットはネットワークの後に続きます。<code translate="no" v-pre>NFL 1</code> から <code translate="no" v-pre>NFL 10</code> は <code translate="no" v-pre>700.1</code> から <code translate="no" v-pre>700.10</code> に、<code translate="no" v-pre>NBA 1</code> から <code translate="no" v-pre>NBA 6</code> は <code translate="no" v-pre>701.1</code> から始まり、その後に NHL、MLB、Soccer、F1 が続きます。その日の各試合は、そのスポーツで最初に空いているスロットに割り当てられるので、キックオフ前からガイドに表示されます。キックオフの 15 分前から試合が終わるまで、スロットは両チームの名前で見つかった live-sports のストリームを再生します。試合の間はスロットは何も再生しません。スロットは、初めて試合を再生したときに表示されるようになります。</p>
 <p>ラインナップがない場合 (<code translate="no" v-pre>config.json</code> の <code translate="no" v-pre>&quot;lineup&quot;: &quot;&quot;</code>)、live-sports の <code translate="no" v-pre>Live:</code> と <code translate="no" v-pre>Sports</code> グループにあるすべてのチャンネルが代わりに入ります。番号はグループごとに振られ、最初のグループは <code translate="no" v-pre>100.1</code>、<code translate="no" v-pre>100.2</code>、次のグループは <code translate="no" v-pre>101.1</code> になります。これは、チューナーなど他のソースが使う低い番号と重ならないようにするためです。live-sports が少なくとも週に 1 回はリストするチャンネルは、番号を変えません。Pluto TV のチャンネルは Pluto TV 独自の番組表を受け取り、指定しない限り除外されます: <code translate="no" v-pre>&quot;groups&quot;: [&quot;Live:&quot;, &quot;Sports&quot;, &quot;Pluto:&quot;]</code>。すべての設定は rex-live-sports の <a href="https://github.com/debridmediamanager/rex-live-sports#settings">README</a> にあります。</p>
 <h2 id="updating">アップデート</h2>
@@ -539,7 +539,7 @@ cd ~/rex-live-sports &amp;&amp; cp config.example.json config.json</code></pre>
 <p>・<strong>録画はできません。</strong> Plex Web と Plex for Android には録画ボタンが表示されません。
 ・<strong>ガイドは名前で照合されます。</strong> チャンネルが同じブランドの別フィードのガイドを取得してしまうことがあり、多くのイベントチャンネルにはガイドがありません。
 ・<strong>スロットは名前に含まれるチームで試合のストリームを探します。</strong> 別の名前のストリーム(<code translate="no" v-pre>nfl ravens</code> など)は見つからず、どのストリームもない試合はガイドに載っても再生できません。
-・<strong>Plex は、エピソード番号のない番組を、どの TV ガイドでもそうするように映画として扱います。</strong> そのため、一致した番組も What&#x27;s On の映画に表示されます。
+・<strong>Plex は、エピソード番号のない番組を、どの TV ガイドでもそうするように映画として扱います。</strong> そのため、試合も What&#x27;s On の映画に表示されます。
 ・<strong>ライブTVは Plex Web と Plex for Android でテストしました。</strong> 他の Plex アプリはまだ試していません。
 ・<strong>rex-live-sports のアドレスに接続できる人は、誰でもこれを経由して再生できます。</strong> <code translate="no" v-pre>listen</code> は <code translate="no" v-pre>127.0.0.1</code> のままにしてください。</p>
 <p>既に持っているガイドで自分のチャンネルを追加したい場合は、<a href="../addons/#live-tv">rex アドオンの作成</a>を参照してください。</p>

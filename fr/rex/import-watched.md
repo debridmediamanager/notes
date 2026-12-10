@@ -56,7 +56,7 @@ curl -d "ADDRESS-FROM-STEP-1" "http://192.168.1.20:32400/rex/import-watched?X-Pl
 
 Sous Windows, ouvrez **PowerShell** et tapez `curl.exe` au lieu de `curl`. Gardez les deux paires de guillemets doubles : l'adresse de l'étape 1 contient des caractères `&`, qui cassent la commande sans eux.
 
-Cela prend quelques secondes, un peu plus pour une grande bibliothèque : rex lit chaque film et chaque épisode de l'ancien serveur.
+Cela prend quelques secondes, plus longtemps pour une grande bibliothèque : rex lit chaque film et chaque épisode de l'ancien serveur.
 
 **Ce que vous devriez voir.** Une ligne comme celle-ci :
 
@@ -64,7 +64,7 @@ Cela prend quelques secondes, un peu plus pour une grande bibliothèque : rex li
 {"watched":412,"inProgress":7,"rated":38,"alreadyHere":0,"notInRex":55}
 ```
 
-| Numéro | Signifie |
+| Nombre | Signifie |
 |---|---|
 | `watched` | Titres que rex a marqués comme vus, avec le nombre de lectures et la date de l'ancien serveur |
 | `inProgress` | Titres que vous aviez commencés sans les finir : ils reprennent là où vous vous étiez arrêté |

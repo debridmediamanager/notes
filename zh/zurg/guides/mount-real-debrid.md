@@ -177,15 +177,32 @@ ls /mnt/zurg/movies
 
 ### 仪表盘一直打不开，网络测试也一直在重试 {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
 
-如果 `logs/zurg.log` 不断重复出现 `No reachable hosts found. Trying again in 5 minutes.`,说明公开的 Linux 二进制文件正在等待启动时的网络测试。对于本指南中使用默认网络设置的原生 v1.0.0 或 v1.0.1 安装,你可以单独运行该测试,并让 zurg 使用其结果。该命令使用系统 DNS 设置和 `PROXY` 环境变量。如果你在 `config.yml` 中设置了代理或 DNS 服务器,该命令测试的可能是另一条路由。
+如果日志里一直重复出现 `No reachable hosts found. Trying again in 5 minutes.`，说明公开的 Linux 版本正在等待启动时的网络测试。原生安装请查看 `logs/zurg.log`，使用 Docker 则运行 `docker compose logs zurg`。按照本指南的网络默认设置，你可以单独运行这个测试，让 zurg 直接使用测试结果。该命令会使用系统的 DNS 设置和 `PROXY` 环境变量。如果你在 `config.yml` 里设置了代理或 DNS 服务器，这个命令测试的可能是另一条网络路径。
 
-1. 停止 zurg。对于第 5 步中的 Linux 服务,运行 `systemctl --user stop zurg`。如果你是在终端中启动的,按 `Ctrl+C`。
-2. 在 zurg 通常的工作目录下(本指南中为 `cd ~/zurg`),以同一用户身份运行 `./zurg network-test`。结果会写入 `data/`。等待出现 `Network test completed!`。在 `Server list tested` 行中,检查你所用 IP 版本对应的编号主机。独立运行的命令不使用你的账户令牌,因此地理主机可达数为零是正常的。如果它回退到延迟检测,请改为查看 `Found` 的主机数量。
-3. 按平常的方式启动 zurg(服务使用 `systemctl --user start zurg`,终端使用 `./zurg`)。检查 `logs/zurg.log` 中是否出现 `Using cached network test results`,然后打开仪表盘。如果仍然不断重试,请在求助时附上 `logs/network-test.log` 中的主机数量或回退信息。
+无论采用哪种安装方式，都请等待 `Network test completed!` 出现。在 `Server list tested` 这一行中，检查你所用 IP 版本对应的编号主机。单独运行的命令不使用你的账户 token，所以可达的 geo 主机数量为零是正常的。如果它回退到延迟检测，请改为查看 `Found` 后面的主机数量。
 
-保留默认的 24 小时测试间隔,这样正在运行的服务就能用你的账户检查区域主机。如果之后重启又卡住,重复以上步骤即可。
+**原生 Linux（v1.0.0 或 v1.0.1）**
 
-仍然无法解决?请到 [Discord](https://discord.com/invite/7u4YjMThXP) 的 **zurg-support** 论坛提问。[获取帮助](../../guides/remote-help.md) 中说明了需要提供哪些信息。
+1. 停止 zurg。如果你使用第 5 步的 Linux 服务，运行 `systemctl --user stop zurg`。如果你是在终端里启动的，按 `Ctrl+C`。
+2. 在 zurg 通常的工作目录下（本指南中为 `cd ~/zurg`），以同一用户身份运行 `./zurg network-test`。结果会写入 `data/`。
+3. 按平常的方式启动 zurg（服务用 `systemctl --user start zurg`，终端则用 `./zurg`）。在 `logs/zurg.log` 中查找 `Using cached network test results`，然后打开仪表盘。如果仍然不断重试，求助时请附上 `logs/network-test.log` 中的主机数量或回退信息。
+
+**Docker Compose（公开的 v1.0.1）**
+
+请在存放你启动 zurg 时所用 Compose 文件的目录中运行以下命令。
+
+```bash
+docker compose stop zurg
+docker compose run --rm --no-deps zurg network-test
+docker compose start zurg
+docker compose logs --since=2m -f zurg
+```
+
+这个一次性容器会在终端中输出编号主机的数量，并把结果写入服务的 `zurgdata` 卷中的 `/app/data`。在服务日志里，查找最近一次启动时的 `Using cached network test results`。按 `Ctrl+C` 退出日志查看，然后打开仪表盘。如果启动时仍然重试，求助时请附上这条一次性命令在终端中输出的主机数量或回退信息。
+
+请保留默认的 24 小时测试间隔，这样正在运行的服务就能用你的账户检查区域主机。如果之后重启时又卡住，就重复上述步骤。
+
+仍然无法解决？请到 [Discord](https://discord.com/invite/7u4YjMThXP) 的 **zurg-support** 论坛提问。[获取帮助](../../guides/remote-help.md) 中说明了需要提供哪些信息。
 
 ## 常见问题 {#questions}
 

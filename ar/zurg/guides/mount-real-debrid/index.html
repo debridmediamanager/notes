@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850223145452">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850224772341">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850223145452" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850224772341" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850223145452" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850224772341" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850223145452" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850223145452" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850224772341" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850224772341" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -586,14 +586,25 @@ ls /mnt/zurg/movies</code></pre>
 </div>
 </retype-table>
 <h3 id="the-dashboard-never-opens-and-the-network-test-keeps-retrying">لوحة التحكم لا تفتح أبداً واختبار الشبكة يستمر في إعادة المحاولة</h3>
-<p>إذا كان <code translate="no" v-pre>logs/zurg.log</code> يكرر السطر <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>، فهذا يعني أن الملف الثنائي العام لنظام Linux ينتظر اختبار الشبكة الذي يُجرى عند بدء التشغيل. في حالة التثبيت الأصلي للإصدار v1.0.0 أو v1.0.1 باستخدام إعدادات الشبكة الافتراضية في هذا الدليل، يمكنك تشغيل الاختبار بشكل منفصل وترك zurg يستخدم نتيجته. يستخدم الأمر إعدادات DNS الخاصة بالنظام ومتغير البيئة <code translate="no" v-pre>PROXY</code>. وإذا ضبطت وكيلاً (proxy) أو خوادم DNS في <code translate="no" v-pre>config.yml</code>، فقد يختبر الأمر مساراً مختلفاً.</p>
+<p>إذا كان السجل يكرر <code translate="no" v-pre>No reachable hosts found. Trying again in 5 minutes.</code>، فإن الإصدار العام من zurg لنظام Linux ينتظر اختبار الشبكة الذي يجريه عند بدء التشغيل. اقرأ <code translate="no" v-pre>logs/zurg.log</code> في التثبيت الأصلي، أو نفّذ <code translate="no" v-pre>docker compose logs zurg</code> إذا كنت تستخدم Docker. مع إعدادات الشبكة الافتراضية في هذا الدليل، يمكنك تشغيل الاختبار منفصلاً والسماح لـ zurg باستخدام نتيجته. يستخدم الأمر إعدادات DNS الخاصة بالنظام ومتغير البيئة <code translate="no" v-pre>PROXY</code>. إذا ضبطت وكيلاً (proxy) أو خوادم DNS في <code translate="no" v-pre>config.yml</code>، فقد يختبر الأمر مساراً مختلفاً.</p>
+<p>في كلتا الحالتين، انتظر السطر <code translate="no" v-pre>Network test completed!</code>. في سطر <code translate="no" v-pre>Server list tested</code>، تحقق من الخوادم المرقمة لإصدار IP الذي تستخدمه. يعمل الأمر المنفصل من دون رمز حسابك، لذلك يكون عدد الخوادم الجغرافية القابلة للوصول صفراً أمراً متوقعاً. إذا انتقل إلى فحص زمن الاستجابة، فابحث عن أعداد الخوادم في أسطر <code translate="no" v-pre>Found</code> بدلاً من ذلك.</p>
+<p><strong>Linux الأصلي (v1.0.0 أو v1.0.1)</strong></p>
 <ol>
-<li>أوقف zurg. بالنسبة لخدمة Linux في الخطوة 5، شغّل الأمر <code translate="no" v-pre>systemctl --user stop zurg</code>. وإذا كنت قد شغّلته في الطرفية، فاضغط على <code translate="no" v-pre>Ctrl+C</code>.</li>
-<li>من مجلد العمل المعتاد لـ zurg (<code translate="no" v-pre>cd ~/zurg</code> في هذا الدليل)، شغّل الأمر <code translate="no" v-pre>./zurg network-test</code> بنفس المستخدم. سيكتب النتائج في <code translate="no" v-pre>data/</code>. انتظر ظهور <code translate="no" v-pre>Network test completed!</code>. في السطر <code translate="no" v-pre>Server list tested</code>، تحقق من الخوادم المرقمة لإصدار IP الذي تستخدمه. يعمل الأمر المستقل بدون رمز حسابك (account token)، لذلك يُتوقع ألا تُعثر على أي خوادم جغرافية قابلة للوصول. وإذا عاد الأمر إلى فحص زمن الاستجابة (latency)، فابحث عن أعداد الخوادم المعروضة في <code translate="no" v-pre>Found</code>.</li>
-<li>ابدأ تشغيل zurg بالطريقة المعتادة (<code translate="no" v-pre>systemctl --user start zurg</code> للخدمة، أو <code translate="no" v-pre>./zurg</code> في الطرفية). تحقق من <code translate="no" v-pre>logs/zurg.log</code> بحثاً عن <code translate="no" v-pre>Using cached network test results</code>، ثم افتح لوحة المعلومات. وإذا استمر في إعادة المحاولة، فأرفق أعداد الخوادم أو رسالة الرجوع (fallback) من <code translate="no" v-pre>logs/network-test.log</code> عند طلب المساعدة.</li>
+<li>أوقف zurg. بالنسبة لخدمة Linux في الخطوة 5، نفّذ <code translate="no" v-pre>systemctl --user stop zurg</code>. إذا كنت قد شغّلته في نافذة طرفية، فاضغط <code translate="no" v-pre>Ctrl+C</code>.</li>
+<li>من مجلد العمل المعتاد لـ zurg (<code translate="no" v-pre>cd ~/zurg</code> لهذا الدليل)، نفّذ <code translate="no" v-pre>./zurg network-test</code> بالمستخدم نفسه. سيكتب النتائج في <code translate="no" v-pre>data/</code>.</li>
+<li>شغّل zurg بالطريقة المعتادة (<code translate="no" v-pre>systemctl --user start zurg</code> للخدمة، أو <code translate="no" v-pre>./zurg</code> في الطرفية). تحقق من <code translate="no" v-pre>logs/zurg.log</code> بحثاً عن <code translate="no" v-pre>Using cached network test results</code> وافتح لوحة التحكم. إذا استمر في إعادة المحاولة، فأرفق أعداد الخوادم أو رسالة الاحتياط من <code translate="no" v-pre>logs/network-test.log</code> عند طلب المساعدة.</li>
 </ol>
-<p>اترك فترة الاختبار الافتراضية كل 24 ساعة كما هي، حتى تتمكن الخدمة قيد التشغيل من فحص الخوادم الإقليمية باستخدام حسابك. وإذا عَلِق التشغيل مرة أخرى عند إعادة التشغيل لاحقاً، فكرر الخطوات.</p>
-<p>ما زالت المشكلة قائمة؟ اسأل في منتدى <strong>zurg-support</strong> على <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. يوضح <a href="../../../guides/remote-help/">الحصول على المساعدة</a> ما يجب تضمينه.</p>
+<p><strong>Docker Compose (الإصدار العام v1.0.1)</strong></p>
+<p>نفّذ هذه الأوامر من المجلد الذي يحتوي على ملف Compose الذي استخدمته لتشغيل zurg.</p>
+<div id="the-dashboard-never-opens-and-the-network-test-keeps-retrying-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">docker compose stop zurg
+docker compose run --rm --no-deps zurg network-test
+docker compose start zurg
+docker compose logs --since=2m -f zurg</code></pre>
+</doc-codeblock></div>
+<p>يطبع الحاوية المؤقتة أعداد الخوادم المرقمة في الطرفية ويكتب النتائج في وحدة التخزين <code translate="no" v-pre>zurgdata</code> الخاصة بالخدمة عند المسار <code translate="no" v-pre>/app/data</code>. في سجل الخدمة، ابحث عن <code translate="no" v-pre>Using cached network test results</code> في أحدث بدء تشغيل. اضغط <code translate="no" v-pre>Ctrl+C</code> للخروج من عرض السجل وافتح لوحة التحكم. إذا استمر بدء التشغيل في إعادة المحاولة، فأرفق أعداد الخوادم أو رسالة الاحتياط من مخرجات الأمر المؤقت في الطرفية عند طلب المساعدة.</p>
+<p>أبقِ فترة الاختبار الافتراضية البالغة 24 ساعة كما هي، حتى تتمكن الخدمة قيد التشغيل من فحص الخوادم الإقليمية باستخدام حسابك. إذا علقت مرة أخرى عند إعادة تشغيل لاحقة، فكرر الخطوات.</p>
+<p>ما زلت عالقاً؟ اسأل في منتدى <strong>zurg-support</strong> على <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. يوضح <a href="../../../guides/remote-help/">طلب المساعدة</a> ما يجب تضمينه.</p>
 <h2 id="questions">أسئلة</h2>
 <h3 id="is-zurg-free">هل zurg مجاني؟</h3>
 <p>نعم، بالنسبة إلى Real-Debrid. نسخة zurg العامة v1.0.1 مجانية وتدعم Real-Debrid فقط. أما TorBox وخدمات debrid الأخرى وUsenet فهي متوفرة في الإصدارات الليلية لـ<a href="https://gatekeeper.debridmediamanager.com/">الداعمين</a>.</p>

@@ -94,7 +94,7 @@ São os 30 canais da grade que o live-sports tem, mais os slots com um jogo naqu
 
 ## Passo 4. Compartilhe a biblioteca e abra a TV ao vivo {#step-4-share-the-library-and-open-live-tv}
 
-The **Live Sports** biblioteca é nova, então ainda não está no compartilhamento de ninguém. Logado na conta nova, adicione ela ao compartilhamento da sua conta e ao de todo mundo em **Manage Library Access** ([Compartilhar rex](sharing.md)). Um compartilhamento permite que a conta assista Live TV, a menos que você tenha desativado isso para ela.
+A biblioteca **Live Sports** é nova, então ainda não está no compartilhamento de ninguém. Logado na conta nova, adicione ela ao compartilhamento da sua conta e ao de todo mundo em **Manage Library Access** ([Compartilhar rex](sharing.md)). Um compartilhamento permite que a conta assista Live TV, a menos que você tenha desativado isso para ela.
 
 Depois, abra um app do Plex como você mesmo:
 
@@ -124,7 +124,7 @@ No macOS, pare com Ctrl+C, rode `git pull` em `~/rex-live-sports` e inicie de no
 - **Nada grava.** O Plex Web e o Plex para Android não mostram botão de Gravar.
 - **Os guias são associados pelo nome.** Um canal pode receber o guia de outro feed da mesma marca, e muitos canais de eventos não têm guia nenhum.
 - **Um slot encontra o stream de um jogo pelos times no nome dele.** Um stream com outro nome (`nfl ravens`) não é encontrado, e um jogo que nenhum stream tem aparece no guia mas não toca.
-- **O Plex classifica como filme uma programação sem número de episódio, como faz com qualquer guia de TV, então os jogos também aparecem em Filmes em Cartaz (What's On).**
+- **O Plex classifica como filme uma programação sem número de episódio, como faz com qualquer guia de TV, então os jogos também aparecem entre os filmes do What's On.**
 - **A TV ao vivo foi testada no Plex Web e no Plex para Android.** Os outros apps do Plex não foram testados.
 - **Qualquer pessoa que consiga acessar o endereço do rex-live-sports pode reproduzir por ele.** Mantenha `listen` em `127.0.0.1`.
 

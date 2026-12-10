@@ -177,15 +177,32 @@ Was du über [DMM](../../dmm/index.md) oder anderswo zu Real-Debrid hinzufügst,
 
 ### Das Dashboard öffnet sich nie, und der Netzwerktest versucht es immer wieder {#the-dashboard-never-opens-and-the-network-test-keeps-retrying}
 
-Wenn `logs/zurg.log` immer wieder `No reachable hosts found. Trying again in 5 minutes.` ausgibt, wartet das öffentliche Linux-Binary auf seinen Netzwerktest beim Start. Bei einer nativen Installation von v1.0.0 oder v1.0.1 mit den Netzwerk-Standardeinstellungen aus dieser Anleitung kannst du den Test separat ausführen und zurg das Ergebnis übernehmen lassen. Der Befehl verwendet die DNS-Einstellungen des Systems und die Umgebungsvariable `PROXY`. Wenn du in `config.yml` einen Proxy oder DNS-Server festgelegt hast, testet der Befehl möglicherweise einen anderen Weg.
+Wenn das Log `No reachable hosts found. Trying again in 5 minutes.` wiederholt, wartet der öffentliche Linux-Build auf seinen Netzwerktest beim Start. Lies `logs/zurg.log` bei einer nativen Installation oder `docker compose logs zurg` bei Docker. Mit den Netzwerkvorgaben aus dieser Anleitung kannst du den Test separat ausführen und zurg das Ergebnis nutzen lassen. Der Befehl verwendet die DNS-Einstellungen des Systems und die Umgebungsvariable `PROXY`. Wenn du in `config.yml` einen Proxy oder DNS-Server einstellst, kann der Befehl eine andere Route testen.
 
-1. Stoppe zurg. Beim Linux-Dienst aus Schritt 5 führst du `systemctl --user stop zurg` aus. Wenn du zurg in einem Terminal gestartet hast, drücke `Ctrl+C`.
-2. Führe im üblichen Arbeitsverzeichnis von zurg (in dieser Anleitung `cd ~/zurg`) als derselbe Benutzer `./zurg network-test` aus. Die Ergebnisse werden in `data/` geschrieben. Warte auf `Network test completed!`. Prüfe in der Zeile `Server list tested` die nummerierten Hosts für die IP-Version, die du verwendest. Der eigenständige Befehl läuft ohne dein Konto-Token, daher ist null erreichbare geografische Hosts zu erwarten. Falls er auf eine Latenzprüfung zurückfällt, achte stattdessen auf die Anzahl der `Found`-Hosts.
-3. Starte zurg wie gewohnt (`systemctl --user start zurg` für den Dienst oder `./zurg` im Terminal). Prüfe in `logs/zurg.log` auf `Using cached network test results` und öffne das Dashboard. Wenn es weiterhin neu versucht, füge beim Hilfesuchen die Anzahl der Hosts oder die Fallback-Meldung aus `logs/network-test.log` bei.
+Für beide Setups wartest du, bis `Network test completed!` erscheint. Prüfe in der Zeile `Server list tested` die nummerierten Hosts für die IP-Version, die du nutzt. Der eigenständige Befehl läuft ohne dein Account-Token, deshalb ist null erreichbare Geo-Hosts erwartbar. Falls er auf eine Latenzprüfung zurückfällt, achte stattdessen auf die `Found`-Anzahl der Hosts.
 
-Lass das Standard-Testintervall von 24 Stunden unverändert, damit der laufende Dienst die regionalen Hosts mit deinem Konto prüfen kann. Wenn ein späterer Neustart erneut hängen bleibt, wiederhole die Schritte.
+**Native Linux (v1.0.0 oder v1.0.1)**
 
-Immer noch hängen? Frag im Forum **zurg-support** auf [Discord](https://discord.com/invite/7u4YjMThXP). [Hilfe bekommen](../../guides/remote-help.md) beschreibt, was du angeben solltest.
+1. Stoppe zurg. Für den Linux-Dienst aus Schritt 5 führst du `systemctl --user stop zurg` aus. Hast du zurg in einem Terminal gestartet, drückst du `Ctrl+C`.
+2. Wechsle in das übliche Arbeitsverzeichnis von zurg (für diese Anleitung `cd ~/zurg`) und führe als derselbe Benutzer `./zurg network-test` aus. Die Ergebnisse landen in `data/`.
+3. Starte zurg wie gewohnt (`systemctl --user start zurg` für den Dienst oder `./zurg` im Terminal). Prüfe in `logs/zurg.log`, ob `Using cached network test results` erscheint, und öffne das Dashboard. Wenn weiter neu versucht wird, füge beim Hilfesuchen die Host-Anzahlen oder die Fallback-Meldung aus `logs/network-test.log` bei.
+
+**Docker Compose (öffentliche v1.0.1)**
+
+Führe diese Befehle in dem Verzeichnis aus, in dem sich die Compose-Datei befindet, mit der du zurg gestartet hast.
+
+```bash
+docker compose stop zurg
+docker compose run --rm --no-deps zurg network-test
+docker compose start zurg
+docker compose logs --since=2m -f zurg
+```
+
+Der einmalige Container gibt die nummerierten Host-Anzahlen in deinem Terminal aus und schreibt die Ergebnisse in das Volume `zurgdata` des Dienstes unter `/app/data`. Suche im Dienst-Log beim neuesten Start nach `Using cached network test results`. Mit `Ctrl+C` verlässt du die Log-Ansicht und öffnest das Dashboard. Wenn der Start weiter neu versucht, füge beim Hilfesuchen die Host-Anzahlen oder die Fallback-Meldung aus der Terminalausgabe des einmaligen Befehls bei.
+
+Lass das Standard-Testintervall von 24 Stunden unverändert, damit der laufende Dienst regionale Hosts mit deinem Account prüfen kann. Bleibt ein späterer Neustart wieder hängen, wiederhole die Schritte.
+
+Immer noch fest? Frag im Forum **zurg-support** auf [Discord](https://discord.com/invite/7u4YjMThXP). [Hilfe bekommen](../../guides/remote-help.md) beschreibt, was du angeben solltest.
 
 ## Fragen {#questions}
 

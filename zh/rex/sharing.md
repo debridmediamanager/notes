@@ -37,7 +37,7 @@
 - **降低画质。** 如果用户在播放器里选择低于 Original 的画质，就会得到转码后的视频流，文件更小。这需要在运行 rex 的机器上安装 FFmpeg（参见[视频转码](any-source.md#converting-video-optional)）。在移动数据网络下，Plex 手机应用会把画质上限限制在 720p 和 4 Mbps。所以如果没有 FFmpeg，在那里播放 1080p 的影片会被拒绝，直到他们把移动网络画质设为 Original。
   ![Plex 网页播放器的画质菜单，Play Original Quality 位于 Convert to 选项之上](../assets/rex/50-plex-quality-original.webp)
 
-- **让应用从你的服务商下载。** Plezy 和 Android 版 Plex 可以直接从你的数据源提供的链接（例如你的网盘服务的链接）获取文件，因此这部分流量不会经过你的网络：[让应用从服务商下载](direct-download.md)。不过，服务商会看到每个人都从各自的地址下载，所以在这样分享之前，请先查看服务商的规则。
+- **让应用从你的服务商下载。** Plezy 和 Android 版 Plex 可以直接从你的数据源提供的链接（例如你的 debrid 服务的链接）获取文件，因此这部分流量不会经过你的网络：[让应用从服务商下载](direct-download.md)。不过，服务商会看到每个人都从各自的地址下载，所以在这样分享之前，请先查看服务商的规则。
 - **为每人设置限速**（见下文）。
 
 **无需 Plex Pass。** 你的朋友在家以外观看时，不需要 Plex Pass 或 Remote Watch Pass。这一点是在双方都使用免费账户的 Plex 网页版上验证的；其他应用在外出场景下尚未测试。
@@ -87,10 +87,10 @@ rex 自己不限制同时观看的人数。上传速度、你的机器和片源�
 
 要设置限制，请以服务器所有者身份登录，然后打开服务器的设置：
 
-| Setting | Where | Default |
+| 设置 | 位置 | 默认值 |
 |---|---|---|
-| **Remote streams allowed per user** | Network, under the advanced settings | 0, no limit. Counts streams away from home only |
-| **Maximum simultaneous CPU transcodes** | Transcoder | 0, no limit. Counts every video conversion, on the graphics chip too. A copied video is never counted |
+| **Remote streams allowed per user** | Network，在高级设置中 | 0，不限制。只计算在家以外的串流 |
+| **Maximum simultaneous CPU transcodes** | Transcoder | 0，不限制。每次视频转换都计入，包括在显卡上进行的转换。直接复制的视频从不计入 |
 
 超过限制时，rex 会拒绝播放。
 

@@ -13,9 +13,9 @@
 | Docker على أي جهاز يستطيع الوصول إلى rex | Kometa يعمل كحاوية (container). توثيق Kometa نفسه يشرح [طرق التثبيت الأخرى](https://kometa.wiki/en/latest/kometa/install/overview/) |
 | مفتاح API مجاني من TMDb | Kometa يحتاجه لنفسه، حتى وإن كان rex لا يحتاجه. أنشئه من **Settings → API** على themoviedb.org، كما تصف [صفحة البدء في TMDb](https://developer.themoviedb.org/docs/getting-started) |
 
-## 1. احصل على token الخاص بـ rex {#1-get-rexs-token}
+## 1. احصل على رمز الوصول الخاص بـ rex {#1-get-rexs-token}
 
-يسجّل Kometa الدخول إلى rex باستخدام توكن Plex. استخدم التوكن الذي أعطاه لك rex عند تسجيله. على الجهاز الذي يعمل عليه rex:
+يسجّل Kometa الدخول إلى rex باستخدام توكن Plex. استخدم التوكن الذي حصل عليه rex عندما سجّلته. على الجهاز الذي يعمل عليه rex:
 
 +++ Linux و macOS
 ```bash

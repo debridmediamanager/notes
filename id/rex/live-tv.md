@@ -8,7 +8,7 @@ Yang kamu dapatkan:
 - **What's On.** Apa yang sedang tayang sekarang, apa yang mulai nanti, dan film yang akan datang.
 - **Pencarian.** Nama sebuah program akan menemukannya di Live TV maupun di pustakamu.
 - **Menonton.** Pilih saluran dan langsung diputar secara live. Saluran tidak menyimpan titik lanjut dan tidak pernah ditandai sudah ditonton.
-- **Daftar saluran, seperti penyedia TV kabel.** rex-live-sports dimulai dengan daftar saluran AS: sekitar 30 jaringan olahraga dengan nomor yang tidak pernah berubah (ESPN nomor 2, CBS nomor 7), jadwal pertandingan ESPN di saluran-saluran tersebut, dan saluran slot (`NFL 1`, `NBA 1` dan seterusnya) yang mendaftar pertandingan hari itu sebelum dimulai dan memutar setiap pertandingan secara live. Ada juga daftar saluran Inggris dan Jerman.
+- **Daftar saluran, seperti milik penyedia TV.** rex-live-sports dimulai dengan daftar saluran AS: sekitar 30 jaringan olahraga dengan nomor yang tidak pernah berubah (ESPN nomor 2, CBS nomor 7), jadwal pertandingan ESPN di saluran-saluran tersebut, dan saluran slot (`NFL 1`, `NBA 1` dan seterusnya) yang mendaftar pertandingan hari itu sebelum dimulai dan memutar setiap pertandingan secara live. Ada juga daftar saluran Inggris dan Jerman.
 - **Pustakanya juga.** Saluran tetap berada di pustaka **Live Sports** mereka sendiri, diurutkan ke dalam satu koleksi untuk setiap grup.
 
 ## Sebelum kamu mulai {#before-you-start}
@@ -101,9 +101,9 @@ Lalu buka aplikasi Plex sebagai dirimu sendiri:
 
 **Yang seharusnya kamu lihat.** **Guide** dan **What's On** ada di bagian atas. Guide mencantumkan setiap channel dengan nomornya beserta acara yang sedang tayang. Pilih sebuah program lalu tekan **Watch Now**.
 
-## Channel, nomor dan panduan {#channels-numbers-and-guides}
+## Channel, nomor dan panduan acara {#channels-numbers-and-guides}
 
-`config.json` menentukan lineup-nya: `lineups/us.json` sebagai salinan, `lineups/uk.json` atau `lineups/de.json` untuk jaringan Inggris atau Jerman. Channel lineup ada di nomornya, sementara live-sports punya salinan yang bisa diputar. Jaringan AS mengambil pertandingannya dari jadwal ESPN (`Chicago Bears at Seattle Seahawks`, mulai dari kickoff selama durasi normal olahraga tersebut; NFL, college football, NBA, NHL, MLB, liga besar Eropa, MLS, dan F1). ESPN hanya mencantumkan penyiar AS, jadi jaringan Inggris dan Jerman mendapat panduan dari [epgshare01](https://epgshare01.online/) untuk channel dengan nama yang sama, seperti setiap channel di sekitar pertandingannya. Channel yang tidak ada di panduan manapun menampilkan namanya sendiri dalam blok enam jam.
+`config.json` menentukan lineup-nya: `lineups/us.json` sebagai salinan, `lineups/uk.json` atau `lineups/de.json` untuk jaringan Inggris atau Jerman. Channel lineup ada di nomornya, selama live-sports punya salinan yang bisa diputar. Jaringan AS mengambil pertandingannya dari jadwal ESPN (`Chicago Bears at Seattle Seahawks`, mulai dari kickoff selama durasi normal olahraga tersebut; NFL, college football, NBA, NHL, MLB, liga besar Eropa, MLS, dan F1). ESPN hanya mencantumkan penyiar AS, jadi jaringan Inggris dan Jerman mendapat panduan dari [epgshare01](https://epgshare01.online/) untuk channel dengan nama yang sama, seperti setiap channel di sekitar pertandingannya. Channel yang tidak ada di panduan manapun menampilkan namanya sendiri dalam blok enam jam.
 
 Slot datang setelah jaringan: `NFL 1` sampai `NFL 10` di `700.1` sampai `700.10`, `NBA 1` sampai `NBA 6` di `701.1` dan seterusnya, lalu NHL, MLB, Soccer, dan F1. Setiap pertandingan hari itu masuk ke slot kosong pertama untuk olahraganya, jadi panduan menampilkannya sebelum mulai, dan dari 15 menit sebelum kickoff sampai selesai slot memutar stream live-sports yang memuatnya, dicari berdasarkan nama kedua tim. Di antara pertandingan slot tidak memutar apa-apa. Slot muncul pertama kali saat memutar pertandingan.
 

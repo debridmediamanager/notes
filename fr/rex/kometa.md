@@ -15,7 +15,7 @@ Tout ce qui suit a été testé le 2026-10-23 avec Kometa 2.5.3 (l'image Docker 
 
 ## 1. Récupérer le token de rex {#1-get-rexs-token}
 
-Kometa se connecte à rex avec un jeton Plex. Utilisez le jeton que rex vous a donné lors de son enregistrement. Sur la machine rex :
+Kometa se connecte à rex avec un jeton Plex. Utilisez le jeton que rex a reçu lors de son enregistrement. Sur la machine rex :
 
 +++ Linux et macOS
 ```bash
