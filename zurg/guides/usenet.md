@@ -281,7 +281,7 @@ Two different releases that end up with the same name are told apart by a short 
 
 ### Password-protected releases
 
-If the indexer recorded the archive password in the NZB's metadata block, zurg uses it when streaming out of the RAR set:
+zurg can stream and seek through uncompressed files in encrypted RAR5 archives, including archives whose file names and headers are encrypted. The indexer supplies the password in the NZB metadata:
 
 ```xml
 <head>
@@ -289,7 +289,7 @@ If the indexer recorded the archive password in the NZB's metadata block, zurg u
 </head>
 ```
 
-Nothing else is needed. A protected release whose NZB carries no password meta cannot be opened.
+zurg needs the correct password to open the encrypted files. It also supports uncompressed 7z sets with encrypted headers. In 7-Zip, use **Store** and **Encrypt file names**. Encrypted RAR4 archives and 7z sets with only their contents encrypted are unsupported.
 
 ### Obfuscated releases
 
