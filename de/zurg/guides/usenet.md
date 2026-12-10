@@ -260,7 +260,7 @@ Zwei verschiedene Releases, die am Ende denselben Namen haben, werden durch ein 
 
 ### Passwortgeschützte Releases {#password-protected-releases}
 
-Wenn der Indexer das Archivpasswort im Metadatenblock der NZB hinterlegt hat, nutzt zurg es beim Streamen aus dem RAR-Set:
+zurg kann unkomprimierte Dateien in verschlüsselten RAR5-Archiven streamen und darin spulen, auch wenn die Dateinamen und Header verschlüsselt sind. Das Passwort liefert der Indexer in den NZB-Metadaten:
 
 ```xml
 <head>
@@ -268,7 +268,7 @@ Wenn der Indexer das Archivpasswort im Metadatenblock der NZB hinterlegt hat, nu
 </head>
 ```
 
-Mehr ist nicht nötig. Ein geschütztes Release, dessen NZB keine Passwort-Metadaten enthält, kann nicht geöffnet werden.
+zurg braucht das richtige Passwort, um die verschlüsselten Dateien zu öffnen. Außerdem unterstützt es unkomprimierte 7z-Sets mit verschlüsselten Headern. Verwende in 7-Zip **Store** und **Encrypt file names**. Verschlüsselte RAR4-Archive und 7z-Sets, bei denen nur die Inhalte verschlüsselt sind, werden nicht unterstützt.
 
 ### Verschleierte Releases {#obfuscated-releases}
 

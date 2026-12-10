@@ -196,7 +196,7 @@ Schick jede Audiodatei als Track:
 }
 ```
 
-| Field | Bedeutung |
+| Feld | Bedeutung |
 |---|---|
 | `kind` | `track` |
 | `path` | Eine Audiodatei: `.flac`, `.mp3`, `.m4a`, `.aac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.alac`, `.aif`, `.aiff`, `.wma`, `.ape`, `.wv`, `.dsf` oder `.mka` |

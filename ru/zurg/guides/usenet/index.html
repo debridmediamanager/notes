@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850205011050">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850208727225">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850205011050" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850208727225" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850205011050" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850208727225" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850205011050" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850205011050" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850208727225" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850208727225" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -750,13 +750,13 @@ nzbs/indexer_download_48213.nzb</code></pre>
 </doc-codeblock></div>
 <p>Два разных релиза, которые получили одно и то же имя, различаются коротким хеш-тегом (<code translate="no" v-pre>Some.Release {a1b2c3}</code>), как и везде в zurg.</p>
 <h3 id="password-protected-releases">Релизы с паролем</h3>
-<p>Если индексатор записал пароль от архива в блок метаданных NZB, zurg использует его при стриминге из RAR-набора:</p>
+<p>zurg может воспроизводить и перематывать несжатые файлы в зашифрованных архивах RAR5, включая архивы, у которых зашифрованы имена файлов и заголовки. Индексатор передаёт пароль в метаданных NZB:</p>
 <div id="password-protected-releases-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-markup"><code v-pre class="language-markup">&lt;head&gt;
   &lt;meta type=&quot;password&quot;&gt;thepassword&lt;/meta&gt;
 &lt;/head&gt;</code></pre>
 </doc-codeblock></div>
-<p>Больше ничего не нужно. Защищённый релиз, в NZB которого нет метаданных с паролем, открыть нельзя.</p>
+<p>Чтобы открыть зашифрованные файлы, zurg нужен правильный пароль. Также поддерживаются несжатые наборы 7z с зашифрованными заголовками. В 7-Zip выберите <strong>Store</strong> и <strong>Encrypt file names</strong>. Зашифрованные архивы RAR4 и наборы 7z, в которых зашифровано только содержимое, не поддерживаются.</p>
 <h3 id="obfuscated-releases">Обфусцированные релизы</h3>
 <p>Посты со случайными именами файлов тоже обрабатываются, и цена этого платится один раз, во время сканирования. zurg сначала пробует дешёвый источник: имя файла, которое статья всё ещё объявляет в собственном заголовке yEnc (одна статья на файл). Если его нет, используется PAR2-индекс релиза, где записано настоящее имя каждого файла вместе с MD5 его первых 16 KiB. И имя, и точный размер находятся в заголовке статьи, поэтому сканирование может ответить сразу, как только придёт этот заголовок, а тело статьи продолжает загружаться в кэш для последующего чтения. Поэтому обфусцированный релиз получает имя и размер из тех же самых статей. Он записывает в лог то, что восстановил:</p>
 <div id="obfuscated-releases-code-1" class="codeblock-wrapper"><doc-codeblock>

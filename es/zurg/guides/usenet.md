@@ -260,7 +260,7 @@ Dos lanzamientos distintos que acaben con el mismo nombre se diferencian por una
 
 ### Releases protegidas con contraseña {#password-protected-releases}
 
-Si el indexador guardó la contraseña del archivo en el bloque de metadatos del NZB, zurg la usa al transmitir desde el conjunto RAR:
+zurg puede reproducir y avanzar en archivos sin comprimir dentro de archivos RAR5 cifrados, incluidos los archivos cuyos nombres y cabeceras también están cifrados. El indexador proporciona la contraseña en los metadatos del NZB:
 
 ```xml
 <head>
@@ -268,7 +268,7 @@ Si el indexador guardó la contraseña del archivo en el bloque de metadatos del
 </head>
 ```
 
-No hace falta nada más. Una versión protegida cuyo NZB no lleva metadatos de contraseña no se puede abrir.
+zurg necesita la contraseña correcta para abrir los archivos cifrados. También admite conjuntos 7z sin comprimir con cabeceras cifradas. En 7-Zip, usa **Store** y **Encrypt file names**. Los archivos RAR4 cifrados y los conjuntos 7z en los que solo está cifrado el contenido no son compatibles.
 
 ### Releases ofuscadas {#obfuscated-releases}
 

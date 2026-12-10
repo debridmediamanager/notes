@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204865664">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850208631657">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850204865664" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850208631657" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850204865664" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850208631657" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850204865664" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850204865664" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850208631657" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850208631657" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -766,13 +766,13 @@ nzbs/indexer_download_48213.nzb</code></pre>
 </doc-codeblock></div>
 <p>Two different releases that end up with the same name are told apart by a short hash tag (<code translate="no" v-pre>Some.Release {a1b2c3}</code>), the same as anywhere else in zurg.</p>
 <h3 id="password-protected-releases">Password-protected releases</h3>
-<p>If the indexer recorded the archive password in the NZB&#x27;s metadata block, zurg uses it when streaming out of the RAR set:</p>
+<p>zurg can stream and seek through uncompressed files in encrypted RAR5 archives, including archives whose file names and headers are encrypted. The indexer supplies the password in the NZB metadata:</p>
 <div id="password-protected-releases-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-markup"><code v-pre class="language-markup">&lt;head&gt;
   &lt;meta type=&quot;password&quot;&gt;thepassword&lt;/meta&gt;
 &lt;/head&gt;</code></pre>
 </doc-codeblock></div>
-<p>Nothing else is needed. A protected release whose NZB carries no password meta cannot be opened.</p>
+<p>zurg needs the correct password to open the encrypted files. It also supports uncompressed 7z sets with encrypted headers. In 7-Zip, use <strong>Store</strong> and <strong>Encrypt file names</strong>. Encrypted RAR4 archives and 7z sets with only their contents encrypted are unsupported.</p>
 <h3 id="obfuscated-releases">Obfuscated releases</h3>
 <p>Posts whose filenames are random are handled, at a cost paid once at scan time. zurg tries the cheap source first — the filename an article still declares in its own yEnc header, one article per file — and falls back to the release&#x27;s PAR2 index, which records each file&#x27;s true name against the MD5 of its first 16 KiB. The name and exact length are both in the article&#x27;s header, so the scan can answer as soon as that header arrives while the body continues into the cache for a later read. An obfuscated release is therefore named and sized by the same articles. It logs what it recovered:</p>
 <div id="obfuscated-releases-code-1" class="codeblock-wrapper"><doc-codeblock>

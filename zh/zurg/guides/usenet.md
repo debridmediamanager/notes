@@ -257,7 +257,7 @@ nzbs/indexer_download_48213.nzb
 
 ### 有密码保护的发布 {#password-protected-releases}
 
-如果索引器把压缩包密码记录在 NZB 的元数据块中，zurg 在从 RAR 分卷中串流时就会使用它：
+zurg 可以对未压缩的加密 RAR5 压缩包中的文件进行流式播放和拖动进度，包括文件名和文件头也加密的压缩包。索引器会在 NZB 元数据中提供密码：
 
 ```xml
 <head>
@@ -265,7 +265,7 @@ nzbs/indexer_download_48213.nzb
 </head>
 ```
 
-不需要其他设置。如果受密码保护的资源其 NZB 中没有密码元数据，就无法打开。
+zurg 需要正确的密码才能打开加密文件。它也支持文件头加密的未压缩 7z 分卷。在 7-Zip 中，选择 **Store**（存储）并勾选 **Encrypt file names**（加密文件名）。加密的 RAR4 压缩包，以及只加密内容、不加密文件头的 7z 分卷，目前不受支持。
 
 ### 混淆的发布 {#obfuscated-releases}
 

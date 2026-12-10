@@ -11,7 +11,7 @@
 - **تطبيقك يحدد ما هو كل ملف.** يذكر إن كان الملف فيلماً أو حلقة، وإلى أي عمل ينتمي (بمعرف IMDb ومعرف TMDB)، وبالنسبة للحلقة، رقم موسمها ورقمها. لا يخمّن rex أبداً من اسم الملف.
 - **Plex يصف المحتوى.** بمجرد أن يكون rex على حساب Plex، يعرض كل عنوان بالاسم والملصق والملخص وأسماء الحلقات الموجودة في بيانات Plex الوصفية لتلك المعرفات. أما الأشياء التي لا يعرفها أي وكيل في Plex، فإن تطبيقك يسميها بنفسه: انظر [بناء إضافات rex](addons.md).
 
-rex مجاني للاستخدام الشخصي (PolyForm Noncommercial): لا توجد فئة رعاية ولا حاجة إلى حساب لتنزيله. انظر [rex.debridmediamanager.com](https://rex.debridmediamanager.com/ar/). هل لديك هاتف أو صندوق تلفاز فقط؟ يشغّل [rex لأندرويد](android.md) rex وإضافاته عليه. أما للرعاة، فإن [zurg+rex](../zurg/guides/android.md)، وهو خادم Plex على هاتفك، يربط أيضاً مكتبة debrid ومكتبة Usenet الخاصة بك بـ rex.
+rex مجاني للاستخدام الشخصي (PolyForm Noncommercial): لا حاجة إلى فئة رعاية ولا إلى حساب لتنزيله. انظر [rex.debridmediamanager.com](https://rex.debridmediamanager.com/ar/). هل لديك هاتف أو صندوق تلفاز فقط؟ يشغّل [rex لأندرويد](android.md) rex وإضافاته عليه. أما للرعاة، فإن [zurg+rex](../zurg/guides/android.md)، وهو خادم Plex على هاتفك، يربط أيضاً مكتبة debrid ومكتبة Usenet الخاصة بك بـ rex.
 
 ## قبل أن تبدأ {#before-you-start}
 
@@ -299,12 +299,12 @@ Stop-Process -InputObject $server
 ### شاركه مع حسابك الخاص {#share-it-with-your-own-account}
 
 1. ما زلت مسجّلاً بالحساب الجديد، افتح [app.plex.tv](https://app.plex.tv)، ثم **Settings** (المفتاح الإنجليزي)، ثم **Manage Library Access** و**Grant Library Access**.
-2. أدخل اسم المستخدم أو البريد الإلكتروني لحسابك، واختر خادم rex والمكتبتين **Movies** و**TV Shows**، then أرسل الدعوة.
-3. سجّل الخروج، ثم سجّل الدخول باسم **حسابك أنت**، وقبل الدعوة. تصلك الدعوة بالبريد الإلكتروني وأيضاً داخل app.plex.tv.
+2. أدخل اسم المستخدم أو البريد الإلكتروني لحسابك، واختر خادم rex والمكتبتين **Movies** و**TV Shows**، ثم أرسل الدعوة.
+3. سجّل الخروج، ثم سجّل الدخول باسم **حسابك أنت**، واقبل الدعوة. تصلك الدعوة بالبريد الإلكتروني وأيضاً داخل app.plex.tv.
 
-![Manage Library Access in app.plex.tv's settings, with the Grant Library Access button](../assets/rex/20-plex-manage-library-access.webp)
+![صفحة Manage Library Access في إعدادات app.plex.tv، مع زر Grant Library Access](../assets/rex/20-plex-manage-library-access.webp)
 
-![The Grant Library Access dialog with the rex server's Movies and TV Shows ticked](../assets/rex/21-plex-grant-library-access.webp)
+![نافذة Grant Library Access مع تحديد Movies وTV Shows لخادم rex](../assets/rex/21-plex-grant-library-access.webp)
 
 **ما الذي يجب أن تراه.** عند تسجيل الدخول بحسابك، تعرض تطبيقات Plex خادم rex بجانب خوادمك الخاصة، مع المكتبتين. سجلّ المشاهدة على rex خاص بك: يُحفظ منفصلاً عن سجلّ الحساب الجديد. شاركه بالطريقة نفسها مع أي شخص آخر في منزلك.
 
@@ -326,7 +326,7 @@ INFO    FEED identified "Some.Movie.2019.1080p" -> movie tmdb:12345 (placed)
 INFO    FEED myapp upsert: 180 created, 0 updated, 20 held, 0 unchanged, 0 rejected
 ```
 
-يقرأ rex كل ملف من العنوان الموجود في سطر `registered at`، لذا يجب أن يصل إليه تطبيقك هناك. ويعيد rex كتابة هذا السطر فقط عندما يتغير العنوان. الملفات `held` تنتظر مخرجات ffprobe، وتظهر فور أن يرسلها تطبيقك. يمكنك في أي وقت التحقق مما لدى rex من تطبيقك (على Windows، استخدم `curl.exe` بدون `| head -c 600`):
+يقرأ rex كل ملف من العنوان الموجود في سطر `registered at`، لذا يجب أن يصل rex إلى تطبيقك هناك. ويعيد rex كتابة هذا السطر فقط عندما يتغير العنوان. الملفات `held` تنتظر مخرجات ffprobe، وتظهر فور أن يرسلها تطبيقك. يمكنك في أي وقت التحقق مما لدى rex من تطبيقك (على Windows، استخدم `curl.exe` بدون `| head -c 600`):
 
 ```bash
 curl -s http://192.168.1.20:32400/rex/sources                # the apps that registered, and their addresses
@@ -425,7 +425,7 @@ rex-direct هو رد DMM على plex.direct، وهو مفعّل افتراضيً
 
 بعد الربط، يحصل rex على اسمين من DMM: `<hash>.rex-direct.debridmediamanager.com`، ويشير إلى عنوان IP العام لمنزلك، و`lan.<hash>.rex-direct.debridmediamanager.com`، ويشير إلى عنوان IP الخاص بـ rex على شبكتك المحلية، مع شهادة لكليهما. تستغرق الشهادة الأولى بضع دقائق؛ يخبرك سجل rex بأنها قيد الإصدار، ثم يعرض كل اسم في سطر `rex-direct:`. يتم التعامل مع عنوان IP المنزلي الجديد وتجديدات الشهادة تلقائيًا. يمكن لحساب Plex واحد أن يحتوي على ما يصل إلى عشرة أسماء rex-direct. داخل المنزل، يمكن لتطبيقات Plex، بما فيها app.plex.tv، استخدام الاسم `lan.`، الذي يصل إلى rex مباشرة عبر شبكتك، لذلك لا يُحتاج توجيه المنفذ إلا عندما تكون خارج المنزل. في app.plex.tv، اسمح بالوصول إلى الأجهزة على شبكتك المحلية عندما يسألك Chrome ذلك، وإلا فسيعود التطبيق إلى الاسم العام، الذي يتطلب توجيه المنفذ. [ما يجب أن تراه](#what-you-should-see) يتحقق من الاسمين.
 
-إذا كان جهاز التوجيه لديك يوجّه منفذًا خارجيًا مختلفًا إلى rex، فأضف المفتاح `REX_DIRECT_PORT=<that port>` كما يوضح [الخطوة 1](#step-1-install-rex) لنظامك، ثم أعد تشغيل rex. توجيه المنفذ لا يفتح واجهة برمجة التطبيقات (API) الخاصة بالـ feed، راجع [إبقاء المنفذ خاصًا](#keep-the-port-private).
+إذا كان جهاز التوجيه لديك يوجّه منفذًا خارجيًا مختلفًا إلى rex، فأضف المفتاح `REX_DIRECT_PORT=<that port>` كما يوضح [الخطوة 1](#step-1-install-rex) لنظامك، ثم أعد تشغيل rex. توجيه المنفذ لا يفتح واجهة برمجة التطبيقات (API) الخاصة بالخلاصة (feed)، راجع [إبقاء المنفذ خاصًا](#keep-the-port-private).
 
 ### rex-direct عبر IPv6 {#rex-direct-over-ipv6}
 

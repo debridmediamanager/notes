@@ -303,9 +303,9 @@ rex はタグを自分では読みません。Plex に表示されるものは�
 | `<artist> - <album>: not on MusicBrainz with N tracks` | そのタイトルとアーティストで、曲数が N の公式リリースがありません。曲の欠落、ボーナストラック、タグの誤字、または MusicBrainz に載っていないアルバムが考えられます | タグかフォルダを直してから、`.rex/albums.json` (またはファイル全体) からそのアルバムの行を削除して、もう一度確認させてください。Picard でアルバムにタグを付けるのも手です |
 | アルバムの曲名が違う | 見つかったリリースは曲数が同じでも、曲の順番が違います（別エディション） | Picard でアルバムにタグを付けてください。正確なリリースが書き込まれます |
 | `MusicBrainz did not answer for ...: asking again next round` | MusicBrainz が混雑しているか、接続できませんでした | 何もしなくてOKです。次のラウンドでまた確認します |
-| Plex は知っているのに、アルバムがタグの名前で表示される | rex が有効化されていないか、リリース ID が Plex の知らないものを指しています | rex を有効化してください: [step 3 of rex with your own app](any-source.md#step-3-add-it-to-a-plex-account) |
+| Plex は知っているのに、アルバムがタグの名前で表示される | rex が Plex アカウントに登録 (claim) されていないか、リリース ID が Plex の知らないものを指しています | rex を Plex アカウントに登録 (claim) してください: [自分のアプリで rex を使う: ステップ 3](any-source.md#step-3-add-it-to-a-plex-account) |
 | `rejected: ... no music library holds ...` | Plex アプリでライブラリが削除されました | Plex アプリで Add Library → Music を選び、フォルダ一覧に出ている `music` フォルダを指定して追加し直してください |
-| `sync failed, ...: rex answered 409: ...more than half...` | 曲の半分以上がフォルダから消えています | 意図したものなら、`REX_FORCE=1` を付けて一度だけ実行してください。そうでなければ `FOLDER` を直してください |
+| `sync failed, ...: rex answered 409: ...more than half...` | 曲の半分を超える数がフォルダから消えています | 意図したものなら、`REX_FORCE=1` を付けて一度だけ実行してください。そうでなければ `FOLDER` を直してください |
 | 歌詞が表示されない | `.lrc` ファイルの名前が曲と違うか、曲が送信された後にファイルができました | 曲と同じ名前にしてください (`01 - Song.flac`, `01 - Song.lrc`)。次のラウンドで送られます |
 
 それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **rex-support** フォーラムで聞いてみてください。

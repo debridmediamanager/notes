@@ -4,7 +4,7 @@ rex est un serveur média pour les applications Plex qui ne possède aucun fichi
 
 Ce qu'il lit provient d'**addons**. Il commence avec les films du domaine public de l'Internet Archive. D'autres addons, comme vos addons Stremio, YouTube et Spotify, s'installent depuis l'application une fois que vous ajoutez leur dépôt.
 
-rex pour Android est gratuit. Vous voulez aussi y intégrer vos comptes debrid et Usenet ? zurg+rex, un serveur Plex sur votre téléphone avec zurg intégré, est proposé avec un système de parrainage : voir [zurg+rex pour Android](../zurg/guides/android.md).
+rex pour Android est gratuit. Vous voulez aussi y intégrer vos comptes debrid et Usenet ? zurg+rex, un serveur Plex sur votre téléphone avec zurg intégré, est inclus avec un sponsoring : voir [zurg+rex pour Android](../zurg/guides/android.md).
 
 ## Avant de commencer {#before-you-start}
 
@@ -87,7 +87,7 @@ Ouvrez **rex**. Le premier écran affiche **Welcome to rex.**
 
 ## Étape 3. Se connecter à Plex {#step-3-sign-in-to-plex}
 
-Appuyez sur **Sign in to Plex**. rex affiche un code : **On any phone or computer, go to plex.tv/link and enter** it.
+Appuyez sur **Sign in to Plex**. rex affiche un code : **On any phone or computer, go to plex.tv/link and enter** ce code.
 
 - **Sur un téléphone ou une tablette**, votre navigateur ouvre aussi une page Plex indiquant **rex for Android would like to sign in to your Plex account**. Connectez-vous là.
 - **Sur une TV**, allez sur [plex.tv/link](https://plex.tv/link) depuis votre téléphone ou votre ordinateur, connectez-vous et saisissez le code.
@@ -120,11 +120,11 @@ Les addons viennent de **repositories** : des dépôts git qui contiennent des a
 | YouTube | Vos playlists YouTube. Vous vous connectez avec un code |
 | Spotify | Votre bibliothèque Spotify sous forme de musique pour Plex et Plexamp. Nécessite l'addon YouTube, connecté |
 
-**Installer un addon.** Sous **Repositories**, appuyez sur **Addons** à côté d'un repository, puis sur **Install** sous l'addon. rex affiche les sites web auxquels il peut accéder et vous demande une dernière fois confirmation, puis lance la synchronisation.
+**Installer un addon.** Sous **Repositories**, appuyez sur **Addons** à côté d'un dépôt, puis sur **Install** sous l'addon. rex affiche les sites web auxquels il peut accéder et vous demande une dernière fois confirmation, puis lance la synchronisation.
 
 **Se connecter.** Un addon qui a besoin de votre compte affiche **Sign in to start.** Appuyez sur son bouton **Sign in** : rendez-vous sur la page indiquée sur n'importe quel appareil et saisissez le code affiché.
 
-**Ajouter un repository.** Sous **Add a repository**, tapez son lien (`github.com/user/repo` suffit) et appuyez sur **Add**. N'installez que des addons de personnes en qui vous avez confiance. Pour écrire votre propre addon, consultez [rex-addons](https://github.com/debridmediamanager/rex-addons).
+**Ajouter un dépôt.** Sous **Add a repository**, tapez son lien (`github.com/user/repo` suffit) et appuyez sur **Add**. N'installez que des addons de personnes en qui vous avez confiance. Pour écrire votre propre addon, consultez [rex-addons](https://github.com/debridmediamanager/rex-addons).
 
 ## Regardez sur d'autres appareils à la maison {#watch-on-other-devices-at-home}
 
@@ -134,9 +134,9 @@ Pour permettre à votre famille de regarder avec son propre compte Plex, consult
 
 ## Gardez-le en marche {#keep-it-running}
 
-- rex tourne tant que l'appareil est allumé. La notification **Stop** l'arrête ; **Status** propose **Start**, **Stop** et **Restart**.
+- rex tourne tant que l'appareil est allumé. Le bouton **Stop** de la notification l'arrête ; **Status** propose **Start**, **Stop** et **Restart**.
 - Dans **Settings**, activez **Start when this device turns on**. Sinon, ouvrez rex et appuyez sur **Start** après un redémarrage.
-- Certains téléphones arrêtent encore les applis en arrière-plan. [Don't kill my app](https://dontkillmyapp.com/) explique ce dont la vôtre a besoin.
+- Certains téléphones arrêtent encore les applis en arrière-plan. [Don't kill my app](https://dontkillmyapp.com/) explique ce dont le vôtre a besoin.
 - Pour renommer le serveur, ouvrez **Settings**, **General** dans une appli Plex et modifiez **Friendly name**.
 
 ## Limites {#limits}

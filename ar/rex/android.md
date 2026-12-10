@@ -65,7 +65,7 @@ rex for Android مجاني. هل تريد أن تضيف إليه حسابات de
 
 افتح الملف الذي حمّلته. سيقول Android إنه **لا يُسمح بتثبيت تطبيقات غير معروفة من هذا المصدر**. اضغط **Settings**، ثم فعّل **Allow from this source**، ارجع واضغط **Install**.
 
-للتحديث، ثبّت الملف الجديد فوق القديم. سيبدأ rex من جديد تلقائياً وستبقى تسجيلاتك والإضافات كما هي.
+للتحديث، ثبّت الملف الجديد فوق القديم. سيبدأ rex من جديد تلقائياً وسيبقى تسجيل دخولك والإضافات كما هي.
 
 **ما الذي يجب أن تراه.** **rex** في قائمة تطبيقاتك.
 
@@ -83,11 +83,11 @@ rex for Android مجاني. هل تريد أن تضيف إليه حسابات de
 
 | الشاشة الأولى | صفحة الفيلم في تطبيق Plex (الخطوة 4) |
 |---|---|
-| ![The first screen of rex for Android, with the name and port fields and Start rex](../assets/rex/android-setup.webp) | ![A 1916 silent film from the Internet Archive on its page in Plex for Android](../assets/rex/android-plex-film.webp) |
+| ![الشاشة الأولى لـ rex على أندرويد، مع حقلي الاسم والمنفذ وزر Start rex](../assets/rex/android-setup.webp) | ![فيلم صامت من عام 1916 من Internet Archive على صفحته في Plex لأندرويد](../assets/rex/android-plex-film.webp) |
 
 ## الخطوة 3. سجّل الدخول إلى Plex {#step-3-sign-in-to-plex}
 
-اضغط **Sign in to Plex**. يعرض rex رمزًا: **On any phone or computer, go to plex.tv/link and enter** it.
+اضغط **Sign in to Plex**. يعرض rex رمزًا: **On any phone or computer, go to plex.tv/link and enter** الرمز.
 
 - **على الهاتف أو الجهاز اللوحي** سيفتح المتصفح أيضًا صفحة Plex تقول **rex for Android would like to sign in to your Plex account**. سجّل الدخول هناك.
 - **على التلفاز** افتح [plex.tv/link](https://plex.tv/link) على هاتفك أو حاسوبك، وسجّل الدخول وأدخل الرمز.
@@ -136,7 +136,7 @@ rex for Android مجاني. هل تريد أن تضيف إليه حسابات de
 
 - يعمل rex طالما الجهاز مُشغّل. زر **Stop** في الإشعار يوقفه، وتحتوي **Status** على **Start** و**Stop** و**Restart**.
 - في **Settings**، فعّل **Start when this device turns on**. وإلا افتح rex واضغط **Start** بعد إعادة التشغيل.
-- بعض الهواتف ما زالت توقف التطبيقات التي تعمل في الخلفية. يشرح [Don't kill my app](https://dontkillmyapp.com/) ما يحتاجه تطبيقك.
+- بعض الهواتف ما زالت توقف التطبيقات التي تعمل في الخلفية. يشرح [Don't kill my app](https://dontkillmyapp.com/) ما يحتاجه هاتفك.
 - لتغيير اسم الخادم، افتح **Settings** ثم **General** في تطبيق Plex وغيّر **Friendly name**.
 
 ## القيود {#limits}

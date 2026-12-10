@@ -25,7 +25,7 @@
 "subtitles": [{"path": "films/Big Buck/film.en.srt", "language": "en", "size": 82}]
 ```
 
-| Field | Meaning |
+| Поле | Значение |
 |---|---|
 | `path` | Где файл лежит на вашем аддоне, так же как у видео. Его расширение задаёт формат: `srt`, `ass`, `ssa`, `smi`, `txt` или `psb` |
 | `language` | `en` или `eng`, как вам удобнее. rex не берёт язык из имени файла |

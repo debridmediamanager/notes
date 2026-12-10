@@ -283,7 +283,7 @@ Damit es dauerhaft läuft, richte es wie das Home-Videos-Addon ein: [Schritt 4](
 | `sync()`, erste Zeile | Meldet das Addon mit einem Verzeichnis, `music`, als Musikbibliothek an: `"directories": [{"name": "music", "music": "Music"}]`. Ohne Musikbibliothek lehnt rex jeden Track ab |
 | `album_items()` | Ein Item pro Song: `"kind": "track"`, seine `disc`- und `track`-Nummern (aus den Tags, sonst aus seiner Position im Ordner), seine `ffprobe`-Ausgabe und `ids.mbid`, die MusicBrainz-Release-ID des Albums. Plex zeigt bei diesen Nummern seinen eigenen Track dieses Releases, also müssen die Nummern stimmen |
 | `release_id()` | Findet die Release-ID für ein Album, das keine hat: eine MusicBrainz-Suche nach Album und Künstler, wobei das erste offizielle Release mit so vielen Tracks genommen wird, wie der Ordner enthält. Ein Album erscheint in vielen Releases (eines pro Land, Deluxe-Editionen). Jedes Release, das deine Tracks enthält, passt und bestimmt das Album |
-| `display` | Die Namen des Albums aus den Tags und sein Cover, das nur angezeigt wird, wenn Plex das Album nicht kennt |
+| `display` | Die Namen des Albums aus den Tags und sein Cover, beides nur angezeigt, wenn Plex das Album nicht kennt |
 | `lyrics` | Eine `.lrc`- (zeitgesteuert) oder `.txt`-Datei mit dem Namen des Songs daneben, gesendet als `[{"path": ..., "size": ...}]`. rex liest sie nur dann neu ein, wenn sich ihre Größe ändert |
 | `sync()`, der Rest | Ein Snapshot jedes Songs, 200 pro Anfrage: ein Album, das du löschst, verschwindet beim nächsten Durchlauf (alle zehn Minuten) aus der Bibliothek |
 

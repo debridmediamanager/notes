@@ -36,7 +36,7 @@ Esta página explica cada paso que siguen esos tutoriales. [Más de tu addon](ad
 | rex, configurado como en [rex con tu propia app](any-source.md) (pasos 1 a 3) | Ahí es donde aparece la biblioteca de tu addon |
 | Un nightly de rex con fecha 2026.10.25 o posterior, o 2026.11.02 o posterior para [Música](#music) y [TV en directo](#live-tv) | Esta página está escrita para esa versión |
 | FFmpeg donde se ejecuta rex, si tu addon sirve streams | rex reproduce un stream convirtiéndolo (una copia, muy ligera). rex encuentra FFmpeg por sí mismo; mira [Convertir video](any-source.md#converting-video-optional) |
-| Tu addon en la misma máquina que rex, o en tu red doméstica | La API de rex solo responde a esas: mira [Mantén el puerto privado](any-source.md#keep-the-port-private) |
+| Tu addon en la misma máquina que rex, o en tu red doméstica | El feed de rex solo responde a esas: mira [Mantén el puerto privado](any-source.md#keep-the-port-private) |
 
 Esta página escribe la dirección de rex como `192.168.1.20:32400` y la del addon como `127.0.0.1:9981`. Pon las tuyas en su lugar. La referencia completa de la API de rex está en [docs/feed-api.md](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md).
 
@@ -247,7 +247,7 @@ Envía el stream en directo como en el Paso 3 (un `.m3u8` con su probe), más un
 | `call_sign` | Su nombre corto. Por defecto: `title` |
 | `guide` | Lo que se emite: `start` y `end` (segundos epoch, o ISO 8601 con `Z` o un offset), `title` y, opcionalmente, `summary`, `categories`, `thumb` y `previously_shown` (`true` para una repetición). Un episodio añade `"type": "episode"` con `show`, `season` y `episode`, y la guía lo agrupa bajo su serie |
 
-- **Envía la guía desde unas horas atrás hasta donde sepas la programación** (unas dos semanas, como hacen los archivos de guía de TV), y vuelve a enviarla cuando cambie. rex muestra un programa hasta tres horas después de que termine. Cada envío reemplaza la guía del canal; un envío sin `channel` la conserva; `"channel": null` termina el canal.
+- **Envía la guía desde unas horas atrás hasta donde sepas la programación** (aproximadamente una semana, como hacen los archivos de guía de TV), y vuelve a enviarla cuando cambie. rex muestra un programa hasta tres horas después de que termine. Cada envío reemplaza la guía del canal; un envío sin `channel` la conserva; `"channel": null` termina el canal.
 - **Se necesita FFmpeg**, como con cualquier stream: rex convierte el canal mientras alguien lo ve.
 - **Nada se graba.** Plex Web y Plex para Android no ofrecen un botón Record.
 - **Canales que terminan.** Regístralos con `"trash": false` (Paso 2) para que un canal que elimines se borre y no vaya a la papelera de rex.
@@ -272,7 +272,7 @@ Para **reemplazar** un addon (o un script) que ya llenó una biblioteca, conserv
 
 ## Ejemplo: rex-stremio {#example-rex-stremio}
 
-[rex-stremio](https://github.com/debridmediamanager/rex-stremio) convierte los catálogos de tus addons de Stremio en bibliotecas de rex: las películas van a una biblioteca de películas, las series a una biblioteca de series y los canales en vivo a una biblioteca llamada Live TV (no la guía de Live TV). Hace los pasos 1 a 5 y es un solo archivo de Python que solo usa la biblioteca estándar. No borra nada: los títulos de un catálogo no son suyos para borrarlos.
+[rex-stremio](https://github.com/debridmediamanager/rex-stremio) convierte los catálogos de tus addons de Stremio en bibliotecas de rex: las películas van a una biblioteca de películas, las series a una biblioteca de series y los canales en vivo a una biblioteca llamada Live TV (no la guía de Live TV). Hace los pasos 1 a 5 y es un solo archivo de Python que solo usa la biblioteca estándar. No acepta borrados: los títulos de un catálogo no son suyos para borrarlos.
 
 **Registro.** Cada catálogo que marcas indica una biblioteca: Stremio Films, Stremio Shows o Live TV, a menos que le cambies el nombre. rex-stremio se registra como `stremio` con un directorio por biblioteca, con el nombre de esta (`stremio-films`), y declara esa biblioteca como el título `shows` del directorio para los catálogos de series, o como su título `movies` para los catálogos de películas y de canales en vivo.
 
@@ -311,7 +311,7 @@ Pregunta a cada addon que sirve el título (`/stream/<movie or series>/<id>.json
 | Un vídeo nunca aparece | Está retenido (su `media_info` no tiene streams, o se envió un archivo sin él), o un stream enviado sin `media_info` fue rechazado | Analízalo con probe y envíalo de nuevo |
 | `rejected`: `... is already <id>'s file` | Otro id tiene ese `path` | Mantén un solo id por path |
 | Un snapshot responde `409`: `the snapshot would remove more than half of this source's items` | Tu snapshot deja fuera más de la mitad de lo que rex tiene de ti: un disco que falta, un listado fallido o una limpieza real | Arregla lo que falta. Si era intencionado, envía la última parte del snapshot con `"force": true` |
-| Episodios con título "Episode 1" y tiles en blanco | No hay `display` | Envía `display` con cada vídeo |
+| Episodios con título "Episode 1" y miniaturas en blanco | No hay `display` | Envía `display` con cada vídeo |
 | Una película enviada con su id de IMDb mantiene tu título `display`, no el de Plex | rex pide los títulos a Plex solo cuando está reclamado | Reclama rex: [paso 3 de rex con tu propia app](any-source.md#step-3-add-it-to-a-plex-account) |
 | Las imágenes no se muestran | La URL está en tu red local pero no bajo la `url` registrada de tu addon, o no es http(s) | Sírvelas desde la dirección propia de tu addon, o aloja en internet público. |
 | La reproducción falla con 502 en el log de rex | Tu addon no respondió, o el sitio del stream lo rechazó | Revisa primero el log de tu addon |

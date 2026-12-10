@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204993101">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850208716348">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850204993101" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850208716348" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850204993101" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850208716348" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850204993101" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850204993101" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850208716348" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850208716348" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -753,13 +753,13 @@ nzbs/indexer_download_48213.nzb</code></pre>
 </doc-codeblock></div>
 <p>Dois releases diferentes que acabem com o mesmo nome são diferenciados por uma tag de hash curta (<code translate="no" v-pre>Some.Release {a1b2c3}</code>), igual em qualquer outro lugar do zurg.</p>
 <h3 id="password-protected-releases">Releases protegidos por senha</h3>
-<p>Se o indexador gravou a senha do arquivo no bloco de metadados do NZB, o zurg usa essa senha ao fazer o streaming do conjunto RAR:</p>
+<p>zurg consegue transmitir e navegar por arquivos não compactados dentro de arquivos RAR5 criptografados, inclusive em arquivos cujos nomes e cabeçalhos também estão criptografados. O indexador fornece a senha nos metadados do NZB:</p>
 <div id="password-protected-releases-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-markup"><code v-pre class="language-markup">&lt;head&gt;
   &lt;meta type=&quot;password&quot;&gt;thepassword&lt;/meta&gt;
 &lt;/head&gt;</code></pre>
 </doc-codeblock></div>
-<p>Não precisa de mais nada. Uma release protegida cujo NZB não tem metadado de senha não pode ser aberta.</p>
+<p>O zurg precisa da senha correta para abrir os arquivos criptografados. Ele também oferece suporte a conjuntos 7z não compactados com cabeçalhos criptografados. No 7-Zip, use <strong>Store</strong> e <strong>Encrypt file names</strong>. Arquivos RAR4 criptografados e conjuntos 7z com apenas o conteúdo criptografado não são suportados.</p>
 <h3 id="obfuscated-releases">Releases ofuscados</h3>
 <p>Posts com nomes de arquivo aleatórios são tratados, com um custo pago uma única vez na hora do scan. O zurg tenta primeiro a fonte mais barata: o nome que o artigo ainda declara no próprio cabeçalho yEnc, um artigo por arquivo. Se isso não funcionar, ele usa o índice PAR2 da release, que registra o nome verdadeiro de cada arquivo junto com o MD5 dos seus primeiros 16 KiB. O nome e o tamanho exato estão no cabeçalho do artigo, então o scan pode responder assim que esse cabeçalho chegar, enquanto o corpo continua sendo gravado no cache para uma leitura futura. Assim, uma release ofuscada recebe nome e tamanho pelos mesmos artigos. O zurg registra o que recuperou:</p>
 <div id="obfuscated-releases-code-1" class="codeblock-wrapper"><doc-codeblock>

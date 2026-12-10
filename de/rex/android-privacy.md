@@ -26,7 +26,7 @@ Deine Bibliotheken, der Wiedergabeverlauf, die Addon-Einstellungen (einschließl
 
 Ein Addon ist Code von der Person, die es geschrieben hat, installiert aus einem Repository, das du hinzugefügt hast. Es läuft abgeschottet vom Rest deines Geräts und kann nur die Seiten erreichen, die es nennt. rex zeigt dir diese Seiten, bevor du es installierst. Installiere Addons nur von Leuten, denen du vertraust.
 
-Ein Addon, das ein Konto auf seiner Website braucht, meldet sich mit einem Code an: Du gibst ihn auf der eigenen Seite der Website ein, sodass dein Passwort nie durch die App läuft. Das Token, das die Website dem Addon danach gibt, bleibt auf deinem Gerät und geht nur zurück an diese Website. Wenn du das Addon entfernst, wird es gelöscht.
+Ein Addon, das ein Konto auf seiner Website braucht, meldet sich mit einem Code an: Du gibst ihn auf der eigenen Seite der Website ein, sodass dein Passwort nie durch die App läuft. Das Token, das die Website dem Addon danach gibt, bleibt auf deinem Gerät und geht nur zurück an diese Website. Wenn du das Addon entfernst, wird das Token gelöscht.
 
 ## Kinder {#children}
 

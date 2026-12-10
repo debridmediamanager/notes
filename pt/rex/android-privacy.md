@@ -12,7 +12,7 @@ O rex para Android roda um servidor de mídia no seu dispositivo. Ele não tem c
 | **plex.tv** | O nome do servidor, o identificador, a versão e os endereços pelos quais os apps do Plex conseguem acessá-lo | Enquanto o rex estiver rodando e conectado, como qualquer servidor Plex se anuncia |
 | **Serviço de metadados do Plex** | Os ids dos títulos que os seus addons adicionam, para buscar pôsteres e descrições | Enquanto o rex estiver rodando e conectado |
 | **debridmediamanager.com** (rex-direct) | O identificador do servidor, o token de servidor que o Plex deu a ele, seus endereços IP local e público e a porta | Depois de conectar, e então a cada 6 horas, para que os apps do Plex consigam acessar o rex por HTTPS fora de casa |
-| **logs.debridmediamanager.com** (logs de suporte) | As versões do app e do rex, o modelo do aparelho, a versão do Android e o tipo de processador, a porta e o estado do rex, o nome, a versão, o repositório, o estado, a quantidade de títulos, a última sincronização e o último erro de cada addon, o fuso horário, e os logs do app desta execução e da anterior, com tokens, chaves, senhas e os dois últimos blocos dos endereços IP públicos ocultados. Nunca as configurações dos seus addons, sua conta do Plex ou tokens | Somente quando você pressiona Send em Send logs to support, depois de ver tudo isso. Você recebe um código para passar ao suporte; só a equipe de suporte consegue ler, e ele é apagado após 7 dias |
+| **logs.debridmediamanager.com** (logs de suporte) | As versões do app e do rex, o modelo do aparelho, a versão do Android e o tipo de processador, a porta e o estado do rex, o nome, a versão, o repositório, o estado, a quantidade de títulos, a última sincronização e o último erro de cada addon, a diferença de fuso horário (offset), e os logs do app desta execução e da anterior, com tokens, chaves, senhas e os dois últimos blocos dos endereços IP públicos ocultados. Nunca as configurações dos seus addons, sua conta do Plex ou tokens | Somente quando você pressiona Send em Send logs to support, depois de ver tudo isso. Você recebe um código para passar ao suporte; só a equipe de suporte consegue ler, e ele é apagado após 7 dias |
 | **Repositórios de addons que você adiciona** (como github.com) | Um pedido pelo conteúdo do repositório | Quando você adiciona ou atualiza um repositório |
 | **Sites de cada addon** | O que o addon pede, como um pedido de catálogo ao archive.org | Quando um addon sincroniza ou um título é reproduzido |
 
@@ -28,7 +28,7 @@ Suas bibliotecas, histórico de exibição, configurações de addons (incluindo
 
 Um addon é código de quem o escreveu, instalado de um repositório que você adicionou. Ele roda isolado do resto do seu dispositivo e só consegue acessar os sites que ele declara, o que o rex mostra para você antes de instalar. Instale addons apenas de pessoas em quem você confia.
 
-Um addon que precisa de uma conta no site dele faz login com um código: você digita o código na própria página desse site, então sua senha nunca passa pelo app. O token que o site entrega ao addon fica no seu dispositivo e só é enviado de volta para esse site. Remover o addon apaga tudo.
+Um addon que precisa de uma conta no site dele faz login com um código: você digita o código na própria página desse site, então sua senha nunca passa pelo app. O token que o site entrega ao addon fica no seu dispositivo e só é enviado de volta para esse site. Remover o addon apaga o token.
 
 ## Crianças {#children}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204976087">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850208706540">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850204976087" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850208706540" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850204976087" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850208706540" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850204976087" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850204976087" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850208706540" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850208706540" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -753,13 +753,13 @@ nzbs/indexer_download_48213.nzb</code></pre>
 </doc-codeblock></div>
 <p>同じ名前になってしまった別々のリリースは、zurgの他の場所と同じく、短いハッシュタグ（<code translate="no" v-pre>Some.Release {a1b2c3}</code>）で区別されます。</p>
 <h3 id="password-protected-releases">パスワード付きのリリース</h3>
-<p>インデクサーが NZB のメタデータブロックにアーカイブのパスワードを記録している場合、zurg は RAR セットからストリーミングするときにそれを使います:</p>
+<p>zurg は、暗号化された RAR5 アーカイブ内の非圧縮ファイルをストリーミングし、シークできます。ファイル名とヘッダーが暗号化されているものも対象です。パスワードはインデクサーが NZB のメタデータで提供します:</p>
 <div id="password-protected-releases-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-markup"><code v-pre class="language-markup">&lt;head&gt;
   &lt;meta type=&quot;password&quot;&gt;thepassword&lt;/meta&gt;
 &lt;/head&gt;</code></pre>
 </doc-codeblock></div>
-<p>ほかに必要なことはありません。パスワードのメタデータが入っていない NZB のパスワード付きリリースは、開けません。</p>
+<p>zurg は暗号化されたファイルを開くために正しいパスワードが必要です。ヘッダーが暗号化された非圧縮の 7z セットにも対応しています。7-Zip では <strong>Store</strong> と <strong>Encrypt file names</strong> を使用してください。暗号化された RAR4 アーカイブと、中身だけが暗号化された 7z セットは非対応です。</p>
 <h3 id="obfuscated-releases">難読化されたリリース</h3>
 <p>ファイル名がランダムな投稿も処理できます。ただし、コストはスキャン時に一度だけ払います。zurg はまず安い方法を試します。記事ごとの yEnc ヘッダーに残っているファイル名です（1記事につき1ファイル）。それでだめなら、リリースの PAR2 インデックスを使います。これには各ファイルの本当の名前と、先頭 16 KiB の MD5 が記録されています。名前と正確なサイズは記事のヘッダーに入っているので、そのヘッダーが届いた時点でスキャンは結果を返せます。本体はその後もキャッシュに流れ込み、後の読み込みに備えます。そのため、難読化されたリリースも同じ記事から名前とサイズが決まります。回収した内容はログに出力されます:</p>
 <div id="obfuscated-releases-code-1" class="codeblock-wrapper"><doc-codeblock>

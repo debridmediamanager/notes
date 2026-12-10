@@ -257,7 +257,7 @@ Deux releases différentes qui finissent avec le même nom sont distinguées par
 
 ### Releases protégées par mot de passe {#password-protected-releases}
 
-Si l'indexeur a enregistré le mot de passe de l'archive dans le bloc de métadonnées du NZB, zurg l'utilise lorsqu'il diffuse depuis le jeu de RAR :
+zurg peut diffuser et naviguer dans les fichiers non compressés des archives RAR5 chiffrées, y compris celles dont les noms de fichiers et les en-têtes sont chiffrés. L'indexeur fournit le mot de passe dans les métadonnées du NZB :
 
 ```xml
 <head>
@@ -265,7 +265,7 @@ Si l'indexeur a enregistré le mot de passe de l'archive dans le bloc de métado
 </head>
 ```
 
-Rien d'autre n'est nécessaire. Une release protégée dont le NZB ne contient pas de métadonnée de mot de passe ne peut pas être ouverte.
+zurg a besoin du bon mot de passe pour ouvrir les fichiers chiffrés. Il prend aussi en charge les ensembles 7z non compressés avec des en-têtes chiffrés. Dans 7-Zip, utilisez **Store** et **Encrypt file names**. Les archives RAR4 chiffrées et les ensembles 7z dont seul le contenu est chiffré ne sont pas pris en charge.
 
 ### Releases obfusquées {#obfuscated-releases}
 

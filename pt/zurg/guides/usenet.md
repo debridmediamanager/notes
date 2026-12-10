@@ -260,7 +260,7 @@ Dois releases diferentes que acabem com o mesmo nome são diferenciados por uma 
 
 ### Releases protegidos por senha {#password-protected-releases}
 
-Se o indexador gravou a senha do arquivo no bloco de metadados do NZB, o zurg usa essa senha ao fazer o streaming do conjunto RAR:
+zurg consegue transmitir e navegar por arquivos não compactados dentro de arquivos RAR5 criptografados, inclusive em arquivos cujos nomes e cabeçalhos também estão criptografados. O indexador fornece a senha nos metadados do NZB:
 
 ```xml
 <head>
@@ -268,7 +268,7 @@ Se o indexador gravou a senha do arquivo no bloco de metadados do NZB, o zurg us
 </head>
 ```
 
-Não precisa de mais nada. Uma release protegida cujo NZB não tem metadado de senha não pode ser aberta.
+O zurg precisa da senha correta para abrir os arquivos criptografados. Ele também oferece suporte a conjuntos 7z não compactados com cabeçalhos criptografados. No 7-Zip, use **Store** e **Encrypt file names**. Arquivos RAR4 criptografados e conjuntos 7z com apenas o conteúdo criptografado não são suportados.
 
 ### Releases ofuscados {#obfuscated-releases}
 

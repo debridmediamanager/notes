@@ -35,7 +35,7 @@ Esta página explica cada passo que esses tutoriais dão. [Mais do seu addon](ad
 |---|---|
 | rex, configurado como em [rex com seu próprio app](any-source.md) (passos 1 a 3) | É aí que a biblioteca do seu addon aparece |
 | Um nightly do rex com data 2026.10.25 ou mais recente, ou 2026.11.02 ou mais recente para [Música](#music) e [TV ao vivo](#live-tv) | Esta página foi escrita para ele |
-| FFmpeg onde o rex roda, se o seu addon serve streams | O rex toca um stream convertendo-o (uma cópia, barata). O rex encontra o FFmpeg sozinho; veja [Converting video](any-source.md#converting-video-optional) |
+| FFmpeg onde o rex roda, se o seu addon serve streams | O rex toca um stream convertendo-o (uma cópia, barata). O rex encontra o FFmpeg sozinho; veja [Convertendo vídeo](any-source.md#converting-video-optional) |
 | Seu addon na mesma máquina do rex, ou na sua rede doméstica | O feed do rex responde só para eles: veja [Mantenha a porta privada](any-source.md#keep-the-port-private) |
 
 Esta página escreve o endereço do rex como `192.168.1.20:32400` e o do addon como `127.0.0.1:9981`. Coloque o seu no lugar deles. A referência completa da API do rex está em [docs/feed-api.md](https://github.com/debridmediamanager/rex/blob/main/docs/feed-api.md).
@@ -81,7 +81,7 @@ Invoke-RestMethod -Method Put http://192.168.1.20:32400/rex/sources/myaddon -Con
 | Campo | Significado |
 |---|---|
 | `url` | Onde estão os seus bytes. Os bytes de um vídeo são `GET <url>/<path>` |
-| `user` and `password`, or `bearer` | O login do seu addon, se ele tiver um. Nunca dentro de `url` |
+| `user` e `password`, ou `bearer` | O login do seu addon, se ele tiver um. Nunca dentro de `url` |
 | `directories` | As bibliotecas que o seu addon preenche. Cada entrada é um primeiro segmento do caminho (`name`) e o título da biblioteca: `shows` para uma biblioteca de séries, `movies` para uma biblioteca de filmes, `music` para uma biblioteca de música, ou várias. O rex cria cada biblioteca na primeira vez; se você renomear no Plex, o nome fica |
 | `trash` | `false` apaga o que o seu addon remove (um snapshot que deixa de fora um item, ou um `DELETE`) em vez de guardar na lixeira do rex |
 
@@ -272,7 +272,7 @@ Para **substituir** um addon (ou um script) que já preencheu uma biblioteca, ma
 
 ## Exemplo: rex-stremio {#example-rex-stremio}
 
-[rex-stremio](https://github.com/debridmediamanager/rex-stremio) transforma os catálogos dos seus addons do Stremio em bibliotecas do rex: filmes numa biblioteca de filmes, séries numa biblioteca de TV, canais ao vivo numa biblioteca chamada Live TV (não o guia da Live TV). Ele faz os Passos 1 a 5 e é um único arquivo Python, que usa só a biblioteca padrão. Ele não faz exclusões: os títulos de um catálogo não são dele para apagar.
+[rex-stremio](https://github.com/debridmediamanager/rex-stremio) transforma os catálogos dos seus addons do Stremio em bibliotecas do rex: filmes numa biblioteca de filmes, séries numa biblioteca de TV, canais ao vivo numa biblioteca chamada Live TV (não o guia da Live TV). Ele faz os Passos 1 a 5 e é um único arquivo Python, que usa só a biblioteca padrão. Ele não aceita exclusões: os títulos de um catálogo não são dele para apagar.
 
 **Registro.** Cada catálogo que você marca dá nome a uma biblioteca: Stremio Films, Stremio Shows ou Live TV, a menos que você renomeie. O rex-stremio se registra como `stremio`, com um diretório por biblioteca, nomeado como ela (`stremio-films`), e declara essa biblioteca como o título `shows` do diretório para catálogos de séries, ou como o título `movies` para catálogos de filmes e de TV ao vivo.
 
@@ -318,4 +318,4 @@ Ele pergunta a cada addon que serve o título (`/stream/<movie or series>/<id>.j
 | Um título apagado em um app do Plex continua aparecendo | Seu addon respondeu ao `DELETE` com algo diferente de `2xx` ou `404` | Apague do seu lado e depois responda com `2xx` |
 | Um título apagado volta | Seu addon continua enviando o vídeo | Pare de enviar o que foi apagado |
 
-Ainda com problemas? Pergunte no fórum **rex-support** no [Discord](https://discord.com/invite/7u4YjMThXP). [Obtendo ajuda](../guides/remote-help.md) diz o que incluir.
+Ainda com problemas? Pergunte no fórum **rex-support** no [Discord](https://discord.com/invite/7u4YjMThXP). [Como obter ajuda](../guides/remote-help.md) diz o que incluir.

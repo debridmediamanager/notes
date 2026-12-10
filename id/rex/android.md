@@ -53,7 +53,7 @@ Untuk memperbarui, ulangi langkah 2 sampai 4.
 
 ### File dari GitHub {#the-file-from-github}
 
-On perangkat, unduh file untuk prosesornya. Setiap tautan selalu mengarah ke versi terbaru:
+Di perangkat, unduh file untuk prosesornya. Setiap tautan selalu mengarah ke versi terbaru:
 
 | Perangkat Anda | Unduh |
 |---|---|
@@ -89,8 +89,8 @@ Untuk memperbarui, instal file baru di atas file lama. rex akan mulai lagi denga
 
 Tekan **Sign in to Plex**. rex menampilkan kode: **On any phone or computer, go to plex.tv/link and enter** it.
 
-- **On a phone or tablet** browser kamu juga akan membuka halaman Plex yang bertuliskan **rex for Android would like to sign in to your Plex account**. Masuk di sana.
-- **On a TV** buka [plex.tv/link](https://plex.tv/link) di ponsel atau komputer kamu, masuk, lalu masukkan kodenya.
+- **Di ponsel atau tablet** browser kamu juga akan membuka halaman Plex yang bertuliskan **rex for Android would like to sign in to your Plex account**. Masuk di sana.
+- **Di TV** buka [plex.tv/link](https://plex.tv/link) di ponsel atau komputer kamu, masuk, lalu masukkan kodenya.
 
 Gunakan akun yang dipakai untuk masuk di aplikasi Plex kamu. Kamu bisa menekan **Skip for now** dan masuk nanti dari **Status**.
 
@@ -136,7 +136,7 @@ Untuk membiarkan keluarga menonton dengan akun Plex mereka sendiri, lihat [Bagik
 
 - rex berjalan selama perangkat menyala. **Stop** pada notifikasi akan menghentikannya; **Status** memiliki **Start**, **Stop** dan **Restart**.
 - Di **Settings**, aktifkan **Start when this device turns on**. Jika tidak, buka rex dan tekan **Start** setelah perangkat dinyalakan ulang.
-- Beberapa ponsel tetap menghentikan aplikasi latar belakang. [Don't kill my app](https://dontkillmyapp.com/) menjelaskan apa yang dibutuhkan aplikasimu.
+- Beberapa ponsel tetap menghentikan aplikasi latar belakang. [Don't kill my app](https://dontkillmyapp.com/) menjelaskan apa yang dibutuhkan ponselmu.
 - Untuk mengganti nama server, buka **Settings**, **General** di aplikasi Plex dan ubah **Friendly name**.
 
 ## Batasan {#limits}

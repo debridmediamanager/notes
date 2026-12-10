@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204957497">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850208695376">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850204957497" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850208695376" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850204957497" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850208695376" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850204957497" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850204957497" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850208695376" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850208695376" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -751,13 +751,13 @@ nzbs/indexer_download_48213.nzb</code></pre>
 </doc-codeblock></div>
 <p>Dua rilis berbeda yang berakhir dengan nama yang sama dibedakan dengan tag hash pendek (<code translate="no" v-pre>Some.Release {a1b2c3}</code>), sama seperti di tempat lain di zurg.</p>
 <h3 id="password-protected-releases">Rilis yang dilindungi kata sandi</h3>
-<p>Jika indexer mencatat sandi arsip di blok metadata NZB, zurg akan menggunakannya saat streaming dari set RAR:</p>
+<p>zurg dapat melakukan streaming dan seek pada file yang tidak dikompresi di dalam arsip RAR5 terenkripsi, termasuk arsip yang nama file dan header-nya ikut terenkripsi. Indexer menyediakan kata sandi di metadata NZB:</p>
 <div id="password-protected-releases-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-markup"><code v-pre class="language-markup">&lt;head&gt;
   &lt;meta type=&quot;password&quot;&gt;thepassword&lt;/meta&gt;
 &lt;/head&gt;</code></pre>
 </doc-codeblock></div>
-<p>Tidak perlu yang lain. Rilis yang dilindungi sandi yang NZB-nya tidak memuat metadata sandi tidak bisa dibuka.</p>
+<p>zurg memerlukan kata sandi yang benar untuk membuka file terenkripsi. zurg juga mendukung set 7z tanpa kompresi yang header-nya terenkripsi. Di 7-Zip, gunakan <strong>Store</strong> dan <strong>Encrypt file names</strong>. Arsip RAR4 terenkripsi dan set 7z yang hanya isinya yang terenkripsi tidak didukung.</p>
 <h3 id="obfuscated-releases">Rilis yang diobfuskasi</h3>
 <p>Posting yang nama filenya acak tetap bisa ditangani, dengan biaya yang dibayar sekali saat scan. zurg mencoba sumber yang murah dulu, yaitu nama file yang masih dideklarasikan artikel di yEnc header-nya sendiri, satu artikel per file. Kalau gagal, ia jatuh ke indeks PAR2 rilisan, yang mencatat nama asli tiap file terhadap MD5 dari 16 KiB pertamanya. Nama dan ukuran pastinya ada di header artikel, jadi scan bisa memberi jawaban begitu header itu datang, sementara body-nya lanjut masuk ke cache untuk dibaca nanti. Jadi rilisan yang di-obfuscate tetap dapat nama dan ukuran dari artikel yang sama. Ia mencatat apa yang berhasil dipulihkan:</p>
 <div id="obfuscated-releases-code-1" class="codeblock-wrapper"><doc-codeblock>

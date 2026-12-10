@@ -8,7 +8,7 @@ rex para Android ejecuta un servidor multimedia en tu dispositivo. No tiene cuen
 
 | Dónde | Qué | Cuándo |
 |---|---|---|
-| **plex.tv** (Plex, Inc.) | Una solicitud de código de inicio de sesión (en un teléfono o tableta, y otra para la página de inicio de sesión de Plex) con un identificador de app aleatorio y el nombre de este servidor; luego, una vez que apruebas una, una solicitud única para un código de reclamación | Cuando eliges Sign in to Plex |
+| **plex.tv** (Plex, Inc.) | Una solicitud de código de inicio de sesión (en un teléfono o tableta, una segunda para la página de inicio de sesión de Plex) con un identificador de app aleatorio y el nombre de este servidor; luego, una vez que apruebas una, una solicitud única para un código de reclamación | Cuando eliges Sign in to Plex |
 | **plex.tv** | El nombre del servidor, su identificador, la versión y las direcciones a las que pueden llegar las apps de Plex | Mientras rex se ejecuta y tiene sesión iniciada, como cualquier servidor de Plex se informa a sí mismo |
 | **Servicio de metadatos de Plex** | Los ids de los títulos que añaden tus addons, para obtener pósters y descripciones | Mientras rex se ejecuta y tiene sesión iniciada |
 | **debridmediamanager.com** (rex-direct) | El identificador del servidor, el token de servidor que le dio Plex, sus direcciones IP local y pública y su puerto | Una vez iniciada la sesión, y luego cada 6 horas, para que las apps de Plex puedan llegar a rex por HTTPS fuera de casa |
@@ -17,12 +17,12 @@ rex para Android ejecuta un servidor multimedia en tu dispositivo. No tiene cuen
 | **Sitios de cada addon** | Lo que pide el addon, como una solicitud de catálogo a archive.org | Cuando un addon se sincroniza o se reproduce un título |
 
 Tu contraseña de la cuenta de Plex nunca pasa por la app: inicias sesión en la página de Plex.
-El token de cuenta que te da ese inicio de sesión se usa una sola vez para reclamar el servidor y luego se descarta. rex
+El token de cuenta que ese inicio de sesión le da a la app se usa una sola vez para reclamar el servidor y luego se descarta. rex
 solo conserva el token de servidor que Plex le emite.
 
 ## Qué se queda en tu dispositivo {#what-stays-on-your-device}
 
-Tu biblioteca, el historial de reproducción, la configuración de los complementos (incluidas las claves que escribas) y los registros. La app guarda los registros de esta sesión y de la anterior para que un fallo no los pierda. Los registros ocultan tokens, claves, contraseñas y el final de las direcciones IP públicas, y solo salen del dispositivo si eliges Compartir o Enviar registros a soporte en la pantalla Registros. Al desinstalar la app se borra todo.
+Tus bibliotecas, el historial de reproducción, la configuración de los complementos (incluidas las claves que escribas) y los registros. La app guarda los registros de esta sesión y de la anterior para que un fallo no los pierda. Los registros ocultan tokens, claves, contraseñas y el final de las direcciones IP públicas, y solo salen del dispositivo si eliges Share o Send logs to support en la pantalla Logs. Al desinstalar la app se borra todo.
 
 ## Complementos {#addons}
 

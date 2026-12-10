@@ -258,7 +258,7 @@ Dua rilis berbeda yang berakhir dengan nama yang sama dibedakan dengan tag hash 
 
 ### Rilis yang dilindungi kata sandi {#password-protected-releases}
 
-Jika indexer mencatat sandi arsip di blok metadata NZB, zurg akan menggunakannya saat streaming dari set RAR:
+zurg dapat melakukan streaming dan seek pada file yang tidak dikompresi di dalam arsip RAR5 terenkripsi, termasuk arsip yang nama file dan header-nya ikut terenkripsi. Indexer menyediakan kata sandi di metadata NZB:
 
 ```xml
 <head>
@@ -266,7 +266,7 @@ Jika indexer mencatat sandi arsip di blok metadata NZB, zurg akan menggunakannya
 </head>
 ```
 
-Tidak perlu yang lain. Rilis yang dilindungi sandi yang NZB-nya tidak memuat metadata sandi tidak bisa dibuka.
+zurg memerlukan kata sandi yang benar untuk membuka file terenkripsi. zurg juga mendukung set 7z tanpa kompresi yang header-nya terenkripsi. Di 7-Zip, gunakan **Store** dan **Encrypt file names**. Arsip RAR4 terenkripsi dan set 7z yang hanya isinya yang terenkripsi tidak didukung.
 
 ### Rilis yang diobfuskasi {#obfuscated-releases}
 

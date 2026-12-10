@@ -22,7 +22,7 @@ ne garde que le jeton de serveur que Plex lui délivre.
 
 ## Ce qui reste sur votre appareil {#what-stays-on-your-device}
 
-Vos bibliothèques, votre historique de visionnage, les réglages des addons (y compris les clés que vous saisissez) et les journaux. L'application conserve les journaux de cette session et de la précédente, afin qu'un plantage ne fasse pas perdre les données. Les journaux masquent les jetons, les clés, les mots de passe et la fin des adresses IP publiques, et ils ne quittent l'appareil que si vous choisissez Share ou Send logs to support sur l'écran Logs. Désinstaller l'application supprime tout cela.
+Vos bibliothèques, votre historique de visionnage, les réglages des addons (y compris les clés que vous saisissez) et les journaux. L'application conserve les journaux de cette session et de la précédente, afin qu'un plantage ne les fasse pas perdre. Les journaux masquent les jetons, les clés, les mots de passe et la fin des adresses IP publiques, et ils ne quittent l'appareil que si vous choisissez Share ou Send logs to support sur l'écran Logs. Désinstaller l'application supprime tout cela.
 
 ## Modules complémentaires {#addons}
 

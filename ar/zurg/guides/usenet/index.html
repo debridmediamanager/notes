@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204883816">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850208653009">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850204883816" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850208653009" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850204883816" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850208653009" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850204883816" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850204883816" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850208653009" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850208653009" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -754,13 +754,13 @@ nzbs/indexer_download_48213.nzb</code></pre>
 </doc-codeblock></div>
 <p>أما إذا انتهى إصداران مختلفان بالاسم نفسه، فيُميَّز بينهما بوسم هاش قصير (<code translate="no" v-pre>Some.Release {a1b2c3}</code>)، تمامًا كما يحدث في أي مكان آخر في zurg.</p>
 <h3 id="password-protected-releases">الإصدارات المحمية بكلمة مرور</h3>
-<p>إذا سجّل المفهرس كلمة مرور الأرشيف في كتلة البيانات الوصفية (metadata) الخاصة بملف NZB، يستخدمها zurg تلقائياً عند البث من مجموعة ملفات RAR:</p>
+<p>يستطيع zurg أن يبث الملفات غير المضغوطة داخل أرشيفات RAR5 المشفّرة والتنقل فيها، بما في ذلك الأرشيفات التي تكون أسماء ملفاتها وترويساتها مشفّرة أيضاً. يوفّر المفهرس كلمة المرور في بيانات NZB الوصفية:</p>
 <div id="password-protected-releases-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-markup"><code v-pre class="language-markup">&lt;head&gt;
   &lt;meta type=&quot;password&quot;&gt;thepassword&lt;/meta&gt;
 &lt;/head&gt;</code></pre>
 </doc-codeblock></div>
-<p>لا يلزم أي شيء آخر. الإصدار المحمي الذي لا يحتوي ملف NZB الخاص به على بيانات وصفية لكلمة المرور لا يمكن فتحه.</p>
+<p>يحتاج zurg إلى كلمة المرور الصحيحة لفتح الملفات المشفّرة. كما يدعم مجموعات 7z غير المضغوطة ذات الترويسات المشفّرة. في 7-Zip، استخدم <strong>Store</strong> و<strong>Encrypt file names</strong>. أرشيفات RAR4 المشفّرة ومجموعات 7z التي تكون محتوياتها وحدها مشفّرة غير مدعومة.</p>
 <h3 id="obfuscated-releases">الإصدارات المموّهة</h3>
 <p>تُعالَج المنشورات التي تحمل أسماء ملفات عشوائية، وتُدفع تكلفة ذلك مرة واحدة فقط عند الفحص. يجرّب zurg المصدر الأرخص أولاً، وهو اسم الملف الذي ما زالت المقالة تُصرّح به في ترويسة yEnc الخاصة بها، مع مقالة واحدة لكل ملف. وإذا لم يكفِ ذلك، يرجع إلى فهرس PAR2 الخاص بالإصدار، الذي يسجّل الاسم الحقيقي لكل ملف مقابل قيمة MD5 لأول 16 KiB منه. يرد الاسم والطول الدقيق كلاهما في ترويسة المقالة، فيستطيع الفحص أن يجيب بمجرد وصول هذه الترويسة، بينما يستمر محتوى المقالة في التخزين المؤقت لقراءة لاحقة. وهكذا يُسمّى الإصدار المموّه ويُحدَّد حجمه بالمقالات نفسها. يسجّل zurg ما استعاده:</p>
 <div id="obfuscated-releases-code-1" class="codeblock-wrapper"><doc-codeblock>
