@@ -21,7 +21,7 @@ Four views onto the same library:
 
 ## Setup
 
-Get zurg running on your machine.
+[Choose your setup](../guides/choose-your-setup.md) compares playback, providers and acquisition. Once you have a route, install zurg on your host.
 
 - [Linux](setup/linux.md) — FUSE 3 and systemd auto-start
 - [Docker](setup/docker.md) — a Linux host with a host-visible mount
