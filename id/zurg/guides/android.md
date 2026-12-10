@@ -24,11 +24,11 @@ Di perangkat, unduh file sesuai prosesornya. Tidak perlu masuk akun, dan setiap 
 
 | Perangkat Anda | Unduhan |
 |---|---|
-| Sebagian besar ponsel, tablet, dan TV box (64-bit) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
-| Ponsel 32-bit lama dan TV stick | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
-| Chromebook dan emulator | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
+| Sebagian besar ponsel, tablet, dan TV box (64-bit) | [zurg-rex-android-arm64-v8a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-arm64-v8a.apk) |
+| Ponsel 32-bit yang lebih lama dan TV stick | [zurg-rex-android-armeabi-v7a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebook dan emulator | [zurg-rex-android-x86_64.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-x86_64.apk) |
 
-Satu file berfungsi di ponsel maupun TV. File yang sama juga tersedia di [halaman unduhan](https://zurg.debridmediamanager.com/id/download.html#android).
+Satu file bisa dipakai di ponsel maupun TV. File yang sama juga tersedia di [halaman unduh](https://zurg.debridmediamanager.com/id/download.html#android).
 
 ## Langkah 2. Pasang {#step-2-install-it}
 

@@ -20,15 +20,15 @@ O app é gratuito para baixar e compartilhar. Para rodá-lo é necessário **ace
 
 ## Passo 1. Baixe {#step-1-download-it}
 
-No dispositivo, baixe o arquivo referente ao processador dele. Não é preciso fazer login, e cada link sempre aponta para a versão nightly mais recente:
+No dispositivo, baixe o arquivo para o processador dele. Não é preciso fazer login, e cada link sempre aponta para a versão nightly mais recente:
 
 | Seu dispositivo | Download |
 |---|---|
-| A maioria dos celulares, tablets e TV boxes (64 bits) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
-| Celulares de 32 bits mais antigos e TV sticks | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
-| Chromebooks e emuladores | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
+| A maioria dos celulares, tablets e TV boxes (64 bits) | [zurg-rex-android-arm64-v8a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-arm64-v8a.apk) |
+| Celulares de 32 bits mais antigos e TV sticks | [zurg-rex-android-armeabi-v7a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebooks e emuladores | [zurg-rex-android-x86_64.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-x86_64.apk) |
 
-Um único arquivo funciona tanto em celulares quanto em TVs. Os mesmos arquivos estão na [página de downloads](https://zurg.debridmediamanager.com/pt/download.html#android).
+Um único arquivo funciona tanto em celulares quanto em TVs. Os mesmos arquivos estão na [página de download](https://zurg.debridmediamanager.com/pt/download.html#android).
 
 ## Passo 2. Instale {#step-2-install-it}
 

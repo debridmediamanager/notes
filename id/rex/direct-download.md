@@ -11,8 +11,8 @@ Diuji pada 2026-10-25 dengan zurg di Real-Debrid, Plezy dan Plex untuk Android d
 
 **Tetap pakai mode proxy default untuk playback debrid yang dibagi.** Redirect bukan cara yang aman untuk berbagi satu akun debrid:
 
-- **Real-Debrid melacak IP publik setiap downloader.** Pemakaian satu akun dari banyak IP bisa memicu peringatan berbagi akun, meskipun CDN berhasil menyajikan file. Pastikan semua pemakaian akun itu lewat satu IP publik. App remote yang download langsung, sementara rex atau source-nya melakukan probe atau konversi dari IP server, melanggar aturan ini. Playback yang berhasil tidak membuktikan bahwa cara itu aman.
-- **URL download TorBox berisi API key lengkap di `?token=`.** Dengan redirect, setiap client dan akun user yang dibagi akan punya akses penuh, termasuk menghapus, bukan hanya akses ke file itu. Log player dan riwayat browser bisa menyimpan key tersebut. Jangan berikan link ini ke client yang tidak tepercaya.
+- **Real-Debrid melacak IP publik setiap downloader.** Pemakaian satu akun dari banyak IP memicu peringatan berbagi akun, meskipun CDN berhasil menyajikan file. Pastikan semua pemakaian akun itu lewat satu IP publik. App remote yang download langsung, sementara rex atau source-nya melakukan probe atau konversi dari IP server, melanggar aturan ini. Playback yang berhasil tidak membuktikan bahwa cara itu aman.
+- **URL download TorBox berisi API key lengkap di `?token=`.** Dengan redirect, setiap client dan user yang dibagi akan punya akses ke akun, termasuk menghapus, bukan hanya akses ke file itu. Log player dan riwayat browser bisa menyimpan key tersebut. Jangan berikan link ini ke client yang tidak tepercaya.
 
 Lanjutkan hanya jika risiko ini bisa kamu terima. Dengan mempertahankan mode proxy default, rex sendiri mengikuti redirect dari source, alih-alih memberikan link provider ke app.
 
@@ -39,7 +39,7 @@ Apa pun pilihan Anda, setiap aplikasi dan orang yang Anda bagikan rex kepadanya 
 
 **Apa fungsinya.** Sumber Anda menjawab setiap pembacaan dengan tautan ke file di tempat lain (HTTP redirect), bukan file itu sendiri.
 
-**Mengapa ini penting.** rex hanya bisa meneruskan tautan yang diberikan sumbernya. Sumber yang mengirim file langsung akan tetap dikirim melalui rex.
+**Mengapa ini penting.** rex hanya bisa meneruskan tautan yang diberikan sumbernya. Sumber yang mengirim file itu sendiri akan tetap mengirimkannya melalui rex.
 
 | Sumber | Yang harus dilakukan |
 |---|---|
@@ -85,7 +85,7 @@ docker compose restart zurg
 ```
 +++
 
-**Yang harus kamu lihat.** zurg start lagi seperti biasa. Film masih diputar lewat rex di tahap ini: rex sendiri mengikuti tautannya sampai langkah 2.
+**Yang harus kamu lihat.** zurg berjalan lagi seperti biasa. Film masih diputar lewat rex di tahap ini: rex sendiri mengikuti tautannya sampai langkah 2.
 
 ## Langkah 2. Biarkan rex meneruskan tautannya {#step-2-let-rex-pass-the-links-on}
 
@@ -146,7 +146,7 @@ Sudah punya `command: --port 32500`? Ubah jadi `command: --port 32500 --part-mod
 |---|---|
 | rex keluar dengan `invalid choice` untuk `--part-mode` | rex lebih lama dari 2026.10.26. Perbarui sesuai [bagian Pembaruan rex](any-source.md#updating) |
 | Log rex menampilkan `-> 206 len=...` untuk setiap pembacaan | Sumbernya masih mengirim file itu sendiri. Dengan zurg: `disable_stream_proxy: true` tidak ada di konfigurasi zurg, atau zurg belum di-restart setelah langkah 1 |
-| `-> 206 len=...` hanya untuk beberapa judul | Sumbernya mengirim judul-judul itu sendiri: file Usenet dari zurg, atau tautan rex-stremio yang harus diteruskan rex |
+| `-> 206 len=...` hanya untuk beberapa judul | Sumbernya mengirim judul-judul itu sendiri: file Usenet dari zurg, atau tautan rex-stremio yang harus diteruskan rex-stremio sendiri |
 | `-> 403: the source answered with the bytes, not a link` | `redirect-only` menolak file yang dikirim sumbernya sendiri, dengan alasan yang sama seperti di atas |
 | Tidak ada baris `PART` sama sekali saat film diputar | Aplikasinya memutar hasil konversi, bukan file aslinya. Atur kualitasnya ke Original |
 

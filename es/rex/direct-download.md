@@ -43,7 +43,7 @@ Elijas la opción que elijas, cada app y cada persona con la que compartas rex r
 
 | Fuente | Qué hacer |
 |---|---|
-| [rex-stremio](stremio.md) | Nada: responde con el enlace que le dio un addon de streams. Un enlace que necesita sus propios headers, y una playlist en vivo, aún los envía él mismo |
+| [rex-stremio](stremio.md) | Nada: responde con el enlace que le dio un addon de streams. Un enlace que necesita sus propias cabeceras, y una lista de reproducción en vivo, aún los envía él mismo |
 | [zurg](with-zurg.md) | Activa `disable_stream_proxy`, más abajo. zurg no tiene enlace para un archivo de Usenet, así que siempre envía esos él mismo |
 | [Tu propia app](any-source.md) | Responde al `GET` del archivo con un `302` o `307` hacia el enlace |
 

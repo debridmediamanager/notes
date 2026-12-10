@@ -20,15 +20,15 @@ zurg+rex — это Plex-сервер на вашем телефоне. zurg п�
 
 ## Шаг 1. Скачайте его {#step-1-download-it}
 
-На устройстве скачайте файл под его процессор. Вход в аккаунт не нужен, а каждая ссылка всегда ведёт на самую свежую ночную сборку:
+На устройстве скачайте файл для его процессора. Вход в аккаунт не нужен, а каждая ссылка всегда ведёт на самую свежую ночную сборку:
 
 | Ваше устройство | Загрузка |
 |---|---|
-| Большинство телефонов, планшетов и ТВ-приставок (64-бит) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
-| Старые 32-битные телефоны и ТВ-стики | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
-| Chromebook и эмуляторы | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
+| Большинство телефонов, планшетов и ТВ-приставок (64-бит) | [zurg-rex-android-arm64-v8a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-arm64-v8a.apk) |
+| Старые 32-битные телефоны и ТВ-стики | [zurg-rex-android-armeabi-v7a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebook и эмуляторы | [zurg-rex-android-x86_64.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-x86_64.apk) |
 
-Один файл работает и на телефонах, и на ТВ. Те же файлы есть на [странице загрузки](https://zurg.debridmediamanager.com/ru/download.html#android).
+Один файл работает и на телефонах, и на телевизорах. Те же файлы есть на [странице загрузки](https://zurg.debridmediamanager.com/ru/download.html#android).
 
 ## Шаг 2. Установите его {#step-2-install-it}
 

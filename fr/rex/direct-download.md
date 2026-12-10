@@ -8,7 +8,7 @@ Testé le 2026-10-25 avec zurg sur Real-Debrid, Plezy et Plex pour Android sur u
 
 ## Avant de commencer {#before-you-start}
 
-**Gardez le mode proxy par défaut pour la lecture avec un débrideur partagé.** Les redirections ne sont pas un moyen sûr de partager un même compte de débrideur :
+**Gardez le mode proxy par défaut pour la lecture debrid partagée.** Les redirections ne sont pas un moyen sûr de partager un même compte debrid :
 
 - **Real-Debrid suit l'IP publique de chaque téléchargeur.** Utiliser un même compte depuis plusieurs IP vaut un avertissement de partage, même quand le CDN sert correctement le fichier. Gardez toutes les utilisations de ce compte sur une seule IP publique. Une application distante qui télécharge directement pendant que rex ou sa source sonde ou convertit depuis l'IP du serveur enfreint cette règle ; une lecture réussie ne prouve pas que c'est sûr.
 - **Les URL de téléchargement TorBox contiennent la clé API complète dans `?token=`.** Une redirection donne à chaque client et à chaque compte utilisateur partagé un accès complet, y compris la suppression, et pas seulement l'accès à ce fichier. Les journaux du lecteur et l'historique du navigateur peuvent conserver la clé. Ne donnez pas ces liens à des clients non fiables.
@@ -145,7 +145,7 @@ Vous avez déjà `command: --port 32500` ? Remplacez-la par `command: --port 325
 |---|---|
 | rex s'arrête avec `invalid choice` pour `--part-mode` | rex est plus ancien que 2026.10.26. Mets-le à jour comme dans la [section Mise à jour de rex](any-source.md#updating) |
 | Le log de rex affiche `-> 206 len=...` pour chaque lecture | La source envoie encore le fichier elle-même. Avec zurg : `disable_stream_proxy: true` manque dans la config de zurg, ou zurg n'a pas été redémarré après l'étape 1 |
-| `-> 206 len=...` seulement pour certains titres | La source envoie ceux-là elle-même : les fichiers Usenet de zurg, ou les liens rex-stremio que rex doit relayer |
+| `-> 206 len=...` seulement pour certains titres | La source envoie ceux-là elle-même : les fichiers Usenet de zurg, ou les liens que rex-stremio doit relayer |
 | `-> 403: the source answered with the bytes, not a link` | `redirect-only` refuse un fichier que la source a envoyé elle-même, pour les mêmes raisons que ci-dessus |
 | Aucune ligne `PART` pendant la lecture d'un film | L'app lit une conversion, pas le fichier lui-même. Règle sa qualité sur Original |
 

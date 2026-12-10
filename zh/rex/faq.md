@@ -1,6 +1,6 @@
 # rex 常见问题 {#rex-questions}
 
-在安装 rex 之前，以及安装之后不久，大家最常问的问题。每个答案都链接到包含详细信息的指南。
+针对大家在安装 rex 之前以及安装之后不久所问问题的简短回答。每个答案都链接到包含详细信息的指南。
 
 ## 安装前 {#before-you-install}
 
@@ -18,7 +18,7 @@ rex 对个人使用免费，没有付费版本。它的源代码以 PolyForm Non
 
 | | |
 |---|---|
-| [rex-stremio](stremio.md)，你自己的应用或以它为来源的插件 | 免费 |
+| [rex-stremio](stremio.md)、你自己的应用或插件作为来源 | 免费 |
 | zurg nightly，debrid 或 Usenet 库的一个来源 | [DMM 赞助者](https://gatekeeper.debridmediamanager.com)的福利 |
 | DMM API 密钥，用于在 zurg 中获取 DMM 的精确匹配 | 可选，同样需要赞助 DMM 获取 |
 | rex 的 Docker 镜像 | 免费且公开，适用于 Linux：[在 Docker 中运行 rex](any-source.md#run-rex-in-docker) |
@@ -82,7 +82,7 @@ Plex 应用里有 **Downloads**。rex 会在自己所在的机器上准备下载
 
 ### 支持 Usenet 吗？ {#does-it-work-with-usenet}
 
-是的，可以通过能读取 Usenet 的来源来实现，比如 zurg。rex 从不直接与 Usenet 提供商通信：来源读取文件，然后像处理其他文件一样把它们提供给 rex。请按照 [Usenet](../zurg/guides/usenet.md) 为 zurg 完成设置，然后按 [rex 与 zurg](with-zurg.md) 中的说明将 rex 指向 zurg。
+是的，可以通过能读取 Usenet 的来源来实现，比如 zurg。rex 从不直接与 Usenet 提供商通信：来源读取文件，然后像处理其他文件一样把它们提供给 rex。请按照 [Usenet](../zurg/guides/usenet.md) 为 zurg 完成设置，然后按 [rex 与 zurg](with-zurg.md) 中的说明将 zurg 指向 rex。
 
 ### 需要 zurg 吗？ {#do-i-need-zurg}
 
@@ -120,10 +120,10 @@ rex 本身没有网页应用。打开 `http://<rex's LAN IP>:32400/web` 会显�
 ### 哪些数据会离开我的设备？ {#what-leaves-my-machine}
 
 - **plex.tv，启动时以及每天一次，无论是否注册：** 服务器的 id、名称和版本，用于读取 Plex 公开的发布列表，查找最新版本号。
-- **plex.tv，注册到 Plex 账户后一次：** 认领码（claim）、服务器的地址（局域网地址和 HTTPS 地址）以及库名称。
+- **plex.tv，注册到 Plex 账户后：** 认领码（claim）、服务器的地址（局域网地址和 HTTPS 地址）以及库名称。
 - **Plex 的元数据服务，注册后：** 每个影片的 id，用于获取其名称、海报、简介和剧集。通过 **Search Subtitles** 或某人的自动字幕设置进行字幕搜索时，会发送文件名和指纹。
 - **图片托管服务器，应用显示图片时：** 请求你的来源指定的海报和图片。
-- **DMM，用于 rex-direct，注册后每 6 小时一次：** 服务器的 id、它在 Plex 账户上的令牌（token）以及它的局域网 IP。DMM 会向 plex.tv 核实该服务器属于你，查看你的公网 IP，并将你的 rex-direct 名称指向该公网 IP 和局域网 IP。如果机器有全局 IPv6 地址，rex 也会发送它：启动（或认领）后一分钟发送一次，之后每 6 小时一次；每次 DMM 连接它以确认能到达同一台服务器时也会发送。使用 `REX_DIRECT_URL=off` 可关闭此功能。
+- **DMM，用于 rex-direct，注册时一次，之后每 6 小时一次：** 服务器的 id、它在 Plex 账户上的令牌（token）以及它的局域网 IP。DMM 会向 plex.tv 核实该服务器属于你，查看你的公网 IP，并将你的 rex-direct 名称指向该公网 IP 和局域网 IP。如果机器有全局 IPv6 地址，rex 也会发送它：启动（或认领）后一分钟发送一次，之后每 6 小时一次；每次 DMM 都会连接该地址，以确认它能到达同一台服务器。使用 `REX_DIRECT_URL=off` 可关闭此功能。
 - **你的来源，在播放或删除时：** 请求你播放的文件，以及删除操作（见下文）。
 - **你的旧 Plex 服务器，仅当你[导入观看历史](import-watched.md)时：** 请求你的观看历史。
 - **Webhook，仅当你设置了它们时：** 事件，发送到你设置的地址。
@@ -132,7 +132,7 @@ rex 不会询问任何人某个发布是什么。来源自行判断并告知 rex
 
 ### 在 Plex 应用里删除，会删掉文件吗？ {#does-deleting-in-a-plex-app-delete-the-file}
 
-是的。在以 rex 注册的账户登录的 Plex 应用中删除电影或剧集，会像 Plex 服务器从磁盘删除文件一样，删除其源端的文件。如果源位于 zurg 等调试账户上，则会在那里删除。如果源拒绝删除，该标题会保留，应用会提示无法删除。与您共享的用户无法删除。[在 Plex 应用中删除](any-source.md#step-5-watch-something) 说明了如何关闭此功能。
+是的。在以 rex 注册的账户登录的 Plex 应用中删除电影或剧集，会像 Plex 服务器从磁盘删除文件一样，删除其源端的文件。如果源位于 zurg 等debrid 账户上，则会在那里删除。如果源拒绝删除，该标题会保留，应用会提示无法删除。与您共享的用户无法删除。[在 Plex 应用中删除](any-source.md#step-5-watch-something) 说明了如何关闭此功能。
 
 ### 播放不了，或者所有应用都提示性能不足 {#nothing-plays-or-every-app-says-it-is-not-powerful-enough}
 

@@ -24,11 +24,11 @@ Lade auf dem Gerät die Datei für seinen Prozessor herunter. Eine Anmeldung ist
 
 | Dein Gerät | Download |
 |---|---|
-| Die meisten Handys, Tablets und TV-Boxen (64-Bit) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
-| Ältere 32-Bit-Handys und TV-Sticks | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
-| Chromebooks und Emulatoren | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
+| Die meisten Handys, Tablets und TV-Boxen (64-bit) | [zurg-rex-android-arm64-v8a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-arm64-v8a.apk) |
+| Ältere 32-bit-Handys und TV-Sticks | [zurg-rex-android-armeabi-v7a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebooks und Emulatoren | [zurg-rex-android-x86_64.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-x86_64.apk) |
 
-Eine Datei funktioniert sowohl auf Handys als auch auf Fernsehern. Dieselben Dateien findest du auf der [Download-Seite](https://zurg.debridmediamanager.com/de/download.html#android).
+Eine Datei funktioniert auf Handys und Fernsehern gleichermaßen. Dieselben Dateien findest du auch auf der [Download-Seite](https://zurg.debridmediamanager.com/de/download.html#android).
 
 ## Schritt 2. Installieren {#step-2-install-it}
 

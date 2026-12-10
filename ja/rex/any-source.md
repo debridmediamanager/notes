@@ -423,9 +423,9 @@ Docker の場合、ファイルは `~/rex/config` にあり、root だけが読�
 
 rex-direct は、DMM における plex.direct の代わりとなる機能で、デフォルトで有効になっています。ルーターでポート 32400 (TCP) を rex のマシンへ転送してください。それだけで、再起動は不要です。
 
-rex を claim すると、DMM から 2 つの名前が割り当てられます。1 つ目は `<hash>.rex-direct.debridmediamanager.com` で、自宅のグローバル IP を指します。2 つ目は `lan.<hash>.rex-direct.debridmediamanager.com` で、rex の LAN IP を指します。どちらの名前にも証明書が付きます。最初の証明書は発行まで数分かかります。rex のログには発行中と表示され、その後 `rex-direct:` の行に各名前が出てきます。自宅の IP が変わった場合や証明書を更新した場合も、自動で反映されます。1 つの Plex アカウントで持てる rex-direct の名前は最大 10 個です。自宅では、app.plex.tv を含む Plex アプリが `lan.` の名前を使えます。この名前はネットワーク内から直接 rex に届くので、ポート開放は外出先からの接続にだけ必要です。app.plex.tv では、Chrome からローカルネットワーク上のデバイスへのアクセス許可を求められたら許可してください。許可しないと公開側の名前に切り替わり、その場合はポート開放が必要になります。[期待される結果](#what-you-should-see) で両方の名前を確認できます。
+rex を claim すると、DMM から 2 つの名前が割り当てられます。1 つ目は `<hash>.rex-direct.debridmediamanager.com` で、自宅のグローバル IP を指します。2 つ目は `lan.<hash>.rex-direct.debridmediamanager.com` で、rex の LAN IP を指します。どちらの名前にも証明書が付きます。最初の証明書は発行まで数分かかります。rex のログには発行中と表示され、その後 `rex-direct:` の行に各名前が出てきます。自宅の IP が変わった場合や証明書を更新した場合も、自動で反映されます。1 つの Plex アカウントで持てる rex-direct の名前は最大 10 個です。自宅では、app.plex.tv を含む Plex アプリが `lan.` の名前を使えます。この名前はネットワーク内から直接 rex に届くので、ポート開放は外出先からの接続にだけ必要です。app.plex.tv では、Chrome からローカルネットワーク上のデバイスへのアクセス許可を求められたら許可してください。許可しないと公開側の名前に切り替わり、その場合はポート開放が必要になります。[表示されるべき内容](#what-you-should-see) で両方の名前を確認できます。
 
-もしルーターがrexへ別の外部ポートを転送している場合は、[ステップ1](#step-1-install-rex)に示す方法で、お使いのシステムに`REX_DIRECT_PORT=<that port>`キーを追加し、rexを再起動してください。ポート転送だけではフィードAPIは開きません。[ポートを非公開に保つ](#keep-the-port-private)を参照してください。
+もしルーターがrexへ別の外部ポートを転送している場合は、[ステップ1](#step-1-install-rex)に示す方法で、お使いのシステムに`REX_DIRECT_PORT=<that port>`キーを追加し、rexを再起動してください。ポート転送でフィードAPIが開くことはありません。[ポートを非公開に保つ](#keep-the-port-private)を参照してください。
 
 ### rex-direct over IPv6
 

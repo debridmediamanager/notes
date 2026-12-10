@@ -60,7 +60,7 @@ Nein. rex teilt den Plex-Apps mit, dass das Konto, auf dem es angemeldet ist, Pl
 
 ### Kann ich zum Offline-Ansehen herunterladen? {#can-i-download-for-offline-viewing}
 
-Die **Downloads** in den Plex-Apps sind da. rex bereitet den Download auf seinem eigenen Rechner vor, entweder als Originaldatei oder konvertiert mit FFmpeg, und hält sie in einem Ordner neben `rex.db`, bis die App sie abholt. Das Konto, bei dem rex registriert ist, kann immer herunterladen. Wer mit dir geteilt wird, braucht erlaubte Downloads in seiner Freigabe ([rex teilen](sharing.md#what-each-person-may-see-and-do)). Die App kann trotzdem ihre eigenen Regeln anwenden. Eine konvertierte Datei lässt Text-Untertitel weg. Ein Download auf dem Handy zu speichern und offline anzuschauen, wurde noch nicht getestet.
+Die **Downloads** in den Plex-Apps sind da. rex bereitet den Download auf seinem eigenen Rechner vor, entweder als Originaldatei oder konvertiert mit FFmpeg, und hält sie in einem Ordner neben `rex.db`, bis die App sie abholt. Das Konto, bei dem rex registriert ist, kann immer herunterladen. Wer, mit dem du teilst,, braucht erlaubte Downloads in seiner Freigabe ([rex teilen](sharing.md#what-each-person-may-see-and-do)). Die App kann trotzdem ihre eigenen Regeln anwenden. Eine konvertierte Datei lässt Text-Untertitel weg. Ein Download auf dem Handy zu speichern und offline anzuschauen, wurde noch nicht getestet.
 
 ### Können mehrere Leute es nutzen, jeder mit eigenem Verlauf? {#can-several-people-use-it-each-with-their-own-history}
 
@@ -115,7 +115,7 @@ rex stellt sich den Apps und plex.tv als Plex Media Server vor, deshalb zeigen d
 
 rex hat keine eigene Web-App. Wenn du `http://<rex's LAN IP>:32400/web` öffnest, siehst du eine kurze Statusseite. Schau dir deine Inhalte in einer Plex-App an oder im Browser unter [app.plex.tv](https://app.plex.tv).
 
-![Die Seite, die rex unter /web anzeigt, solange sie noch nicht beansprucht ist](../assets/rex/80-rex-web-page.webp)
+![Die Seite, die rex unter /web anzeigt, solange rex noch nicht beansprucht ist](../assets/rex/80-rex-web-page.webp)
 
 ### Was verlässt meinen Rechner? {#what-leaves-my-machine}
 

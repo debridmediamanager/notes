@@ -20,15 +20,15 @@ zurg+rexは、スマートフォンで動くPlexサーバーです。zurgがdebr
 
 ## ステップ 1. ダウンロードする {#step-1-download-it}
 
-デバイスでは、お使いのプロセッサ向けのファイルをダウンロードしてください。サインインは不要で、各リンクは常に最新のナイトリービルドです:
+デバイスで、お使いのプロセッサ向けのファイルをダウンロードしてください。サインインは必要なく、各リンクは常に最新のナイトリービルドを指します。
 
 | お使いのデバイス | ダウンロード |
 |---|---|
-| ほとんどのスマートフォン、タブレット、TVボックス（64ビット） | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
-| 古い32ビットのスマートフォンとTVスティック | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
-| Chromebookとエミュレータ | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
+| ほとんどのスマートフォン、タブレット、TVボックス（64ビット） | [zurg-rex-android-arm64-v8a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-arm64-v8a.apk) |
+| 古い32ビットのスマートフォンとTVスティック | [zurg-rex-android-armeabi-v7a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebookとエミュレータ | [zurg-rex-android-x86_64.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-x86_64.apk) |
 
-1つのファイルでスマートフォンとTVの両方で動作します。同じファイルは[ダウンロードページ](https://zurg.debridmediamanager.com/ja/download.html#android)にもあります。
+1つのファイルでスマートフォンとTVの両方に対応しています。同じファイルは[ダウンロードページ](https://zurg.debridmediamanager.com/ja/download.html#android)にもあります。
 
 ## ステップ 2. インストールする {#step-2-install-it}
 

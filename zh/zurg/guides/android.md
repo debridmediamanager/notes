@@ -24,9 +24,9 @@ zurg+rex 就是一台装在手机上的 Plex 服务器。zurg 接入你的 debri
 
 | 你的设备 | 下载 |
 |---|---|
-| 大多数手机、平板和电视盒子(64 位) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
-| 较旧的 32 位手机和电视棒 | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
-| Chromebook 和模拟器 | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
+| 大多数手机、平板和电视盒子(64 位) | [zurg-rex-android-arm64-v8a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-arm64-v8a.apk) |
+| 较旧的 32 位手机和电视棒 | [zurg-rex-android-armeabi-v7a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebook 和模拟器 | [zurg-rex-android-x86_64.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-x86_64.apk) |
 
 同一个文件在手机和电视上都能用。这些文件也可以在[下载页面](https://zurg.debridmediamanager.com/zh/download.html#android)找到。
 

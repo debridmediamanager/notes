@@ -91,7 +91,7 @@ docker compose restart zurg
 
 **功能说明。** rex 会把你的来源提供的链接直接交给应用，而不是替它下载电影。
 
-在 rex 的启动命令末尾加上 `--part-mode redirect`（或 `--part-mode redirect-only`），然后重启 rex 并打开它的日志。[安装 rex](any-source.md#step-1-install-rex) 页面说明了启动命令在你的系统中的位置，以及如何重启 rex 和查看日志。在 Linux 上，`~/.config/systemd/user/rex.service` 中的 `ExecStart` 这一行应当像这样，除此之外不要再添加其他内容：
+在 rex 的启动命令末尾加上 `--part-mode redirect`（或 `--part-mode redirect-only`），然后重启 rex 并打开它的日志。[安装 rex](any-source.md#step-1-install-rex) 页面说明了启动命令在你的系统中的位置，以及如何重启 rex 和查看日志。在 Linux 上，`~/.config/systemd/user/rex.service` 中的 `ExecStart` 这一行在没有其他参数的情况下会变成这样：
 
 ```ini
 ExecStart=%h/rex/rex --part-mode redirect
@@ -125,7 +125,7 @@ INFO    PART 1000010 range=bytes=0- -> 302 to 129-4.download.real-debrid.com
 |---|---|---|
 | Plezy | 从你的服务商下载 | 从你的服务商下载 |
 | Plex for Android, Original quality | 当 rex 允许按原样播放文件时，从你的服务商下载 | 相同 |
-| Plex for Android, a lower quality, or audio it cannot play | rex 进行转换 | "Playback Error: This item can't be played right now. Please try again." |
+| Plex for Android，较低画质，或它无法播放的音频 | rex 进行转换 | "Playback Error: This item can't be played right now. Please try again." |
 | Plex Web | 通过 rex 播放 | "Playback Error: This server is not powerful enough to convert video." |
 
 Plex Web 完全无法使用 Real-Debrid 的链接：Real-Debrid 把它的文件标记为下载，而不是视频，浏览器会拒绝播放。在 `redirect` 模式下，Plex Web 会在一秒内悄悄回退到通过 rex 转换，所以仍然能正常工作；在 `redirect-only` 模式下则没有可以回退的选项。
@@ -154,4 +154,4 @@ Plex Web 完全无法使用 Real-Debrid 的链接：Real-Debrid 把它的文件�
 
 ## 恢复原来的设置 {#going-back}
 
-从 rex 的启动命令中删除 `--part-mode ...`（如果用的是 Docker，就删除 `command:` 那一行），然后重启 rex。只要去掉了 rex 的这个设置，你的源依然可以继续发放链接：rex 会自己去跟随这些链接。对于 zurg，把 `disable_stream_proxy` 改回 `false` 并重启 zurg，它就会重新自己传输文件，rclone 以及其他读取它的程序也一样。
+从 rex 的启动命令中删除 `--part-mode ...`（如果用的是 Docker，就从 `command:` 那一行中删除它），然后重启 rex。你的源可以继续发放链接：去掉 rex 的这个设置后，rex 会自己去跟随这些链接。对于 zurg，把 `disable_stream_proxy` 改回 `false` 并重启 zurg，它就会重新自己传输文件，rclone 以及其他读取它的程序也一样。

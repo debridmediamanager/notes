@@ -30,9 +30,9 @@ Fahre nur fort, wenn du diese Risiken in Kauf nehmen kannst. Mit dem Standard-Pr
 | Dateien, die deine Quelle selbst schickt und nicht als Link (zum Beispiel zurgs Usenet-Dateien) | Wie bisher über rex abspielen | Abgelehnt |
 | Plex Web | Spielt, über rex | Jede Real-Debrid-Datei wird abgelehnt (siehe unten) |
 
-Wähl `redirect`, wenn alles weiter abspielen soll und du trotzdem Bandbreite sparen willst. Wähl `redirect-only`, wenn die rex-Maschine niemals einen Film transportieren darf, zum Beispiel ein kleiner VPS mit einem Datenlimit.
+Wähl `redirect`, wenn alles weiter abspielen soll und du so viel sparen willst, wie es geht. Wähl `redirect-only`, wenn die rex-Maschine niemals einen Film transportieren darf, zum Beispiel ein kleiner VPS mit einem Datenlimit.
 
-Egal, was du wählst: Jede App und jede Person, mit der du rex teilst, bekommt den Link, den deine Quelle rex für das gibt, was sie abspielen. Der Dienst hinter diesem Link, zum Beispiel dein Debrid-Dienst, sieht dann, wie jede dieser Personen die Datei herunterlädt.
+Egal, was du wählst: Jede App und jede Person, mit der du rex teilst, bekommt den Link, den deine Quelle rex für das gibt, was sie abspielen. Der Dienst hinter diesem Link, zum Beispiel dein Debrid-Dienst, sieht dann, wie jede dieser Apps und Personen die Datei herunterlädt.
 
 ## Schritt 1. Lass deine Quelle Links ausgeben {#step-1-let-your-source-hand-out-links}
 

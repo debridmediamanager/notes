@@ -145,7 +145,7 @@ Já tem `command: --port 32500`? Troque para `command: --port 32500 --part-mode 
 |---|---|
 | rex sai com `invalid choice` para `--part-mode` | O rex é anterior a 2026.10.26. Atualize-o como em [seção Updating do rex](any-source.md#updating) |
 | O log do rex diz `-> 206 len=...` para toda leitura | A fonte ainda envia o próprio arquivo. Com o zurg: `disable_stream_proxy: true` está faltando na configuração do zurg, ou o zurg não foi reiniciado após o passo 1 |
-| `-> 206 len=...` só para alguns títulos | A fonte envia esses você mesmo: arquivos Usenet do zurg, ou links do rex-stremio que ele precisa repassar |
+| `-> 206 len=...` só para alguns títulos | A fonte envia esses diretamente: arquivos Usenet do zurg, ou links do rex-stremio que ele precisa repassar |
 | `-> 403: the source answered with the bytes, not a link` | O `redirect-only` recusando um arquivo que a fonte enviou diretamente, pelos mesmos motivos acima |
 | Nenhuma linha `PART` enquanto um filme toca | O app está tocando uma conversão, não o arquivo original. Defina a qualidade dele como Original |
 

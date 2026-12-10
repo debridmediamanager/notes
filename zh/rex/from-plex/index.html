@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850222051351">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850222910687">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850222051351" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850222910687" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850222051351" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850222910687" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850222051351" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850222910687" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -516,7 +516,7 @@
 <h2 id="step-4-retire-plex-optional">第 4 步：停用 Plex（可选）</h2>
 <p>仅在用 rex 替代 Plex 时才需要这一步。若想同时保留两者，请跳过。</p>
 <p><strong>彻底停用 Plex。</strong> 在 Linux 上，运行 <code translate="no" v-pre>sudo systemctl disable --now plexmediaserver</code>。在 Docker 中，停止它的容器，并把它从 compose 文件里删掉。在 Windows 和 macOS 上，退出 Plex Media Server，并把它从登录时自动启动的应用中移除。</p>
-<p><strong>如果 rex 和 Plex 在同一台机器上使用 <code translate="no" v-pre>32500</code> 端口，请把 rex 改到 32400 端口</strong>：</p>
+<p><strong>如果 rex 之前与 Plex 在同一台机器上并使用 <code translate="no" v-pre>32500</code> 端口，请把 rex 改到 32400 端口</strong>：</p>
 <ol>
 <li>从 rex 的启动命令中删除 <code translate="no" v-pre>--port 32500</code>（Docker 中则是 <code translate="no" v-pre>command:</code> 那一行），然后按照你系统对应的 <a href="../any-source/#step-1-install-rex">安装 rex</a> 说明重启 rex。在 Windows 上，请按该步骤的说明，在防火墙中放行 32400 端口和两个发现端口。</li>
 <li>把 rex 的新地址 <code translate="no" v-pre>http://192.168.1.20:32400</code>（rex 的局域网 IP）填到你的数据源中，然后重启它：即 zurg 的 <code translate="no" v-pre>rex_url</code>，或 rex-stremio 设置页中的 <strong>rex&#x27;s address</strong>。</li>
@@ -527,7 +527,7 @@
 <p><strong>在使用 zurg？请整理它的 Plex 设置。</strong> zurg 的配置中可能仍指向你已停用的 Plex：</p>
 <retype-table copy-text="| 在 zurg 的 `config.yml` 中 | 该怎么做 |
 |---|---|
-| `plex_server_url` 和 `plex_token` | 两个都删掉，或者在 zurg 仪表盘（配置页，**Media Server Integration**）中点击 Plex 旁边的 **Remove**。如果你在使用 zurg 的 [Plex 片单](../zurg/guides/plex-watchlist.md)，只删除 `plex_server_url`：片单是通过 `plex_token` 从 plex.tv 读取的，不需要 Plex 服务器。你也可以把它们指向 rex：在该处点击 **Re-Auth**，用新账号登录，然后选择 rex。zurg 2026.10.27 及更新版本会识别出服务器是 rex，不再向它发送扫描、Plex 匹配、季度修复或 Plex 设置检查。此时使用的令牌是新账号的，因此 Plex 片单也会跟随该账号 |
+| `plex_server_url` 和 `plex_token` | 两个都删掉，或者在 zurg 仪表盘（配置页，**Media Server Integration**）中点击 Plex 旁边的 **Remove**。如果你在使用 zurg 的 [Plex 片单](../zurg/guides/plex-watchlist.md)，只删除 `plex_server_url`：片单是通过 `plex_token` 从 plex.tv 读取的，不需要 Plex 服务器。你也可以把它们指向 rex：在该处点击 **Re-Auth**，用新账号登录，然后选择 rex。zurg 2026.10.27 及更新版本会识别出服务器是 rex，不再向它发送扫描、Plex 匹配、季修复或 Plex 设置检查。此时使用的令牌是新账号的，因此 Plex 片单也会跟随该账号 |
 | 运行 Plex 扫描的 `on_library_update`，例如 `plex_update.sh` | 删除它。rex 会直接从 zurg 收到每一次变动的通知 |
 | `plex_database_path`、`plex_scan_check_url` 和 `plex_scan_check_token` | 删除它们。它们指向的是你已停用的 Plex |
 | 你的 rclone 挂载（`rclone_enabled: true`，或你自己运行的 rclone） | 如果 Sonarr、Radarr、Bazarr 或其他程序需要读取那里的文件，就保留它。如果 Plex 是唯一的读取方，你可以关掉它：rex 会直接从 zurg 读取每个文件 |">
@@ -542,7 +542,7 @@
 <tbody>
 <tr>
 <td><code translate="no" v-pre>plex_server_url</code> 和 <code translate="no" v-pre>plex_token</code></td>
-<td>两个都删掉，或者在 zurg 仪表盘（配置页，<strong>Media Server Integration</strong>）中点击 Plex 旁边的 <strong>Remove</strong>。如果你在使用 zurg 的 <a href="../../zurg/guides/plex-watchlist/">Plex 片单</a>，只删除 <code translate="no" v-pre>plex_server_url</code>：片单是通过 <code translate="no" v-pre>plex_token</code> 从 plex.tv 读取的，不需要 Plex 服务器。你也可以把它们指向 rex：在该处点击 <strong>Re-Auth</strong>，用新账号登录，然后选择 rex。zurg 2026.10.27 及更新版本会识别出服务器是 rex，不再向它发送扫描、Plex 匹配、季度修复或 Plex 设置检查。此时使用的令牌是新账号的，因此 Plex 片单也会跟随该账号</td>
+<td>两个都删掉，或者在 zurg 仪表盘（配置页，<strong>Media Server Integration</strong>）中点击 Plex 旁边的 <strong>Remove</strong>。如果你在使用 zurg 的 <a href="../../zurg/guides/plex-watchlist/">Plex 片单</a>，只删除 <code translate="no" v-pre>plex_server_url</code>：片单是通过 <code translate="no" v-pre>plex_token</code> 从 plex.tv 读取的，不需要 Plex 服务器。你也可以把它们指向 rex：在该处点击 <strong>Re-Auth</strong>，用新账号登录，然后选择 rex。zurg 2026.10.27 及更新版本会识别出服务器是 rex，不再向它发送扫描、Plex 匹配、季修复或 Plex 设置检查。此时使用的令牌是新账号的，因此 Plex 片单也会跟随该账号</td>
 </tr>
 <tr>
 <td>运行 Plex 扫描的 <code translate="no" v-pre>on_library_update</code>，例如 <code translate="no" v-pre>plex_update.sh</code></td>

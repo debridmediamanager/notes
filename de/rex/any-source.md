@@ -533,7 +533,7 @@ rex gibt das bei jedem Start aus. Probleme zeigen sich später als `heartbeat fa
 
 ## Dein Wiedergabeverlauf von einem anderen Plex-Server (optional) {#your-watch-history-from-another-plex-server-optional}
 
-Schon mal auf einem anderen Plex-Server geschaut? Sobald deine Bibliothek in rex liegt, übernimmt [Bring deine Wiedergabeverlauf mit](import-watched.md) von dort, was du geschaut hast, wo du aufgehört hast und deine Sternebewertungen, und zwar für jede Person einzeln.
+Schon mal auf einem anderen Plex-Server geschaut? Sobald deine Bibliothek in rex liegt, übernimmt [Bring deinen Wiedergabeverlauf mit](import-watched.md) von dort, was du geschaut hast, wo du aufgehört hast und deine Sternebewertungen, und zwar für jede Person einzeln.
 
 ## Video konvertieren (optional) {#converting-video-optional}
 

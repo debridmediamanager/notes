@@ -39,7 +39,7 @@ Setelah library Anda ada di rex, [Bawa riwayat tontonan Anda](import-watched.md)
 
 ## Langkah 3. Undang lagi teman-temanmu {#step-3-invite-your-people-again}
 
-Teman dan keluarga kamu diundang ke server Plex kamu, bukan ke rex. rex itu server baru di akun yang baru, jadi undang mereka dari sana dan mereka tinggal menerima seperti share biasa: [Bagikan rex ke keluarga dan teman](sharing.md).
+Teman dan keluarga kamu diundang ke server Plex kamu, bukan ke rex. rex itu server baru di akun yang baru, jadi undang mereka dari sana dan mereka tinggal menerima seperti undangan berbagi biasa: [Bagikan rex ke keluarga dan teman](sharing.md).
 
 ## Langkah 4. Pensiunkan Plex (opsional) {#step-4-retire-plex-optional}
 
@@ -50,7 +50,7 @@ Hanya untuk mengganti Plex. Lewati bagian ini jika ingin tetap memakai keduanya.
 **Pindahkan rex ke port 32400** jika sebelumnya berjalan di `32500` bersama Plex di mesin yang sama:
 
 1. Hapus `--port 32500` dari perintah start rex (atau baris `command:` di Docker), lalu mulai ulang rex seperti yang ditunjukkan di [Install rex](any-source.md#step-1-install-rex) untuk sistem Anda. Di Windows, izinkan port 32400 dan dua port discovery melewati firewall sesuai langkah tersebut.
-2. Beri source Anda alamat rex yang baru, `http://192.168.1.20:32400` (IP LAN rex), lalu mulai ulang: `rex_url` di zurg, atau **rex's address** di halaman pengaturan rex-stremio.
+2. Beri sumber Anda alamat rex yang baru, `http://192.168.1.20:32400` (IP LAN rex), lalu mulai ulang: `rex_url` di zurg, atau **rex's address** di halaman pengaturan rex-stremio.
 3. Ubah `32500` menjadi `32400` di mana pun Anda memasukkan alamat rex, misalnya di Kometa.
 4. Dengan rex-direct, arahkan port forward port 32400 di router Anda ke mesin rex dan hapus aturan forward `32500`. Lewat IPv6, ubah aturan firewall dari `32500` menjadi `32400` dan mulai ulang rex agar menawarkan IPv6-nya di port baru.
 

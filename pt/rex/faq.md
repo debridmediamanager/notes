@@ -111,7 +111,7 @@ There is no tuner or DVR. Música, TV ao vivo e fotos precisam de uma fonte que 
 
 rex se apresenta para os apps e para o plex.tv como um Plex Media Server, então os apps mostram um número de versão de Plex Media Server. Esse número não é o da rex. **Check for Updates** sempre responde que o servidor está atualizado: a rex nunca se atualiza sozinha. Para atualizar a rex, baixe um nightly mais novo, como em [Atualizando](any-source.md#updating).
 
-### Por que meu navegador em port 32400/web não abre uma biblioteca? {#why-does-my-browser-at-port-32400web-not-open-a-library}
+### Por que meu navegador na porta 32400/web não abre uma biblioteca? {#why-does-my-browser-at-port-32400web-not-open-a-library}
 
 rex não tem um app web próprio. Abrir `http://<rex's LAN IP>:32400/web` mostra uma página de status curta. Assista em um app do Plex ou em um navegador em [app.plex.tv](https://app.plex.tv).
 

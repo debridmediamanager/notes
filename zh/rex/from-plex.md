@@ -47,7 +47,7 @@
 
 **彻底停用 Plex。** 在 Linux 上，运行 `sudo systemctl disable --now plexmediaserver`。在 Docker 中，停止它的容器，并把它从 compose 文件里删掉。在 Windows 和 macOS 上，退出 Plex Media Server，并把它从登录时自动启动的应用中移除。
 
-**如果 rex 和 Plex 在同一台机器上使用 `32500` 端口，请把 rex 改到 32400 端口**：
+**如果 rex 之前与 Plex 在同一台机器上并使用 `32500` 端口，请把 rex 改到 32400 端口**：
 
 1. 从 rex 的启动命令中删除 `--port 32500`（Docker 中则是 `command:` 那一行），然后按照你系统对应的 [安装 rex](any-source.md#step-1-install-rex) 说明重启 rex。在 Windows 上，请按该步骤的说明，在防火墙中放行 32400 端口和两个发现端口。
 2. 把 rex 的新地址 `http://192.168.1.20:32400`（rex 的局域网 IP）填到你的数据源中，然后重启它：即 zurg 的 `rex_url`，或 rex-stremio 设置页中的 **rex's address**。
@@ -60,7 +60,7 @@
 
 | 在 zurg 的 `config.yml` 中 | 该怎么做 |
 |---|---|
-| `plex_server_url` 和 `plex_token` | 两个都删掉，或者在 zurg 仪表盘（配置页，**Media Server Integration**）中点击 Plex 旁边的 **Remove**。如果你在使用 zurg 的 [Plex 片单](../zurg/guides/plex-watchlist.md)，只删除 `plex_server_url`：片单是通过 `plex_token` 从 plex.tv 读取的，不需要 Plex 服务器。你也可以把它们指向 rex：在该处点击 **Re-Auth**，用新账号登录，然后选择 rex。zurg 2026.10.27 及更新版本会识别出服务器是 rex，不再向它发送扫描、Plex 匹配、季度修复或 Plex 设置检查。此时使用的令牌是新账号的，因此 Plex 片单也会跟随该账号 |
+| `plex_server_url` 和 `plex_token` | 两个都删掉，或者在 zurg 仪表盘（配置页，**Media Server Integration**）中点击 Plex 旁边的 **Remove**。如果你在使用 zurg 的 [Plex 片单](../zurg/guides/plex-watchlist.md)，只删除 `plex_server_url`：片单是通过 `plex_token` 从 plex.tv 读取的，不需要 Plex 服务器。你也可以把它们指向 rex：在该处点击 **Re-Auth**，用新账号登录，然后选择 rex。zurg 2026.10.27 及更新版本会识别出服务器是 rex，不再向它发送扫描、Plex 匹配、季修复或 Plex 设置检查。此时使用的令牌是新账号的，因此 Plex 片单也会跟随该账号 |
 | 运行 Plex 扫描的 `on_library_update`，例如 `plex_update.sh` | 删除它。rex 会直接从 zurg 收到每一次变动的通知 |
 | `plex_database_path`、`plex_scan_check_url` 和 `plex_scan_check_token` | 删除它们。它们指向的是你已停用的 Plex |
 | 你的 rclone 挂载（`rclone_enabled: true`，或你自己运行的 rclone） | 如果 Sonarr、Radarr、Bazarr 或其他程序需要读取那里的文件，就保留它。如果 Plex 是唯一的读取方，你可以关掉它：rex 会直接从 zurg 读取每个文件 |

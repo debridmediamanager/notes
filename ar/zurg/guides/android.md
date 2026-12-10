@@ -20,15 +20,15 @@ zurg+rex هو خادم Plex يعمل على هاتفك. يُدخل zurg حساب
 
 ## الخطوة 1. نزّله {#step-1-download-it}
 
-على الجهاز، حمّل الملف الذي يناسب معالجه. لا حاجة إلى تسجيل الدخول، وكل رابط يشير دائماً إلى أحدث نسخة ليلية:
+على الجهاز، نزّل الملف المناسب لمعالج جهازك. لا حاجة لتسجيل الدخول، وكل رابط يشير دائماً إلى أحدث إصدار ليلي:
 
 | جهازك | التحميل |
 |---|---|
-| معظم الهواتف والأجهزة اللوحية وصناديق التلفزيون (64 بت) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
-| الهواتف القديمة ذات 32 بت وعصيّ التلفزيون | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
-| أجهزة Chromebook والمحاكيات | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
+| معظم الهواتف والأجهزة اللوحية وصناديق التلفزيون (64 بت) | [zurg-rex-android-arm64-v8a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-arm64-v8a.apk) |
+| الهواتف القديمة 32 بت وعصيّ التلفزيون | [zurg-rex-android-armeabi-v7a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-armeabi-v7a.apk) |
+| أجهزة Chromebook والمحاكيات | [zurg-rex-android-x86_64.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-x86_64.apk) |
 
-ملف واحد يعمل على الهواتف والتلفزيونات على حد سواء. والملفات نفسها متوفرة في [صفحة التحميل](https://zurg.debridmediamanager.com/ar/download.html#android).
+الملف الواحد يعمل على الهواتف والتلفزيونات على حد سواء. الملفات نفسها موجودة في [صفحة التحميل](https://zurg.debridmediamanager.com/ar/download.html#android).
 
 ## الخطوة 2. ثبّته {#step-2-install-it}
 

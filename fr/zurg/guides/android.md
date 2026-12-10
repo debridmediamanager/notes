@@ -24,11 +24,11 @@ Sur l'appareil, téléchargez le fichier correspondant à son processeur. Aucune
 
 | Votre appareil | Téléchargement |
 |---|---|
-| La plupart des téléphones, tablettes et boîtiers TV (64 bits) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
-| Les anciens téléphones 32 bits et clés TV | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
-| Les Chromebooks et émulateurs | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
+| La plupart des téléphones, tablettes et boîtiers TV (64 bits) | [zurg-rex-android-arm64-v8a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-arm64-v8a.apk) |
+| Les anciens téléphones 32 bits et les clés TV | [zurg-rex-android-armeabi-v7a.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-armeabi-v7a.apk) |
+| Les Chromebooks et les émulateurs | [zurg-rex-android-x86_64.apk](https://zurg.debridmediamanager.com/android/zurg-rex-android-x86_64.apk) |
 
-Un seul fichier fonctionne aussi bien sur les téléphones que sur les TV. Les mêmes fichiers se trouvent sur la [page de téléchargement](https://zurg.debridmediamanager.com/fr/download.html#android).
+Un seul fichier fonctionne aussi bien sur les téléphones que sur les TV. Les mêmes fichiers sont disponibles sur la [page de téléchargement](https://zurg.debridmediamanager.com/fr/download.html#android).
 
 ## Étape 2. Installez-le {#step-2-install-it}
 

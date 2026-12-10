@@ -1,12 +1,12 @@
 # Pertanyaan tentang rex {#rex-questions}
 
-Jawaban singkat untuk pertanyaan yang sering muncul sebelum kamu memasang rex, dan juga setelahnya. Setiap jawaban memiliki tautan ke panduan yang berisi detailnya.
+Jawaban singkat untuk pertanyaan yang sering muncul sebelum kamu memasang rex, dan tak lama setelahnya. Setiap jawaban memiliki tautan ke panduan yang berisi detailnya.
 
 ## Sebelum kamu memasang {#before-you-install}
 
 ### Apa itu rex? {#what-is-rex}
 
-A media server untuk aplikasi Plex resmi yang tidak menyimpan file apa pun. Aplikasi Anda akan melihat satu server Plex tambahan dengan poster, musim, riwayat tontonan, dan Continue Watching. Sebuah **source** memberi tahu rex apa saja yang ada di perpustakaan dan melayani setiap file. rex memutarnya langsung saat Anda menekan play. Tidak ada yang diunduh dulu.
+Sebuah server media untuk aplikasi Plex resmi yang tidak menyimpan file apa pun. Aplikasi Anda akan melihat satu server Plex tambahan dengan poster, musim, riwayat tontonan, dan Continue Watching. Sebuah **source** memberi tahu rex apa saja yang ada di perpustakaan dan melayani setiap file. rex memutarnya langsung saat Anda menekan play. Tidak ada yang diunduh dulu.
 
 Ini adalah server tersendiri. Ini bukan plugin Plex Media Server dan tidak memerlukannya. Jalankan di samping Plex jika Anda ingin keduanya. [Install rex](any-source.md#step-1-install-rex) menjelaskan nama-nama yang dipakai, dan [Pindah dari Plex ke rex](from-plex.md) membahas kedua jalurnya.
 
@@ -52,7 +52,7 @@ Dari luar rumah, hanya Plex Web yang sudah diuji.
 
 Ya. File diputar dalam kualitas aslinya: rex memberikan file ke aplikasi apa adanya, lalu aplikasi yang memutuskan apa yang bisa ditampilkan. Jika aplikasi tidak bisa memutar file apa adanya, rex mengonversinya, asalkan FFmpeg sudah diatur ([Converting video](any-source.md#converting-video-optional)). Konversi mengubah HDR dan Dolby Vision menjadi gambar standar (Settings, Transcoder, **Enable HDR tone mapping**, aktif secara default), di chip grafis jika memungkinkan. Dengan runtime OpenCL dari Intel terpasang, mesin Intel kecil (J4105) bisa mengonversi 4K HDR10 dan Dolby Vision profile 5 ke 1080p kira-kira secara real time. Tanpa FFmpeg, file yang tidak bisa diputar aplikasi akan menampilkan "This server is not powerful enough to convert video". Jika setiap judul menampilkan pesan itu di setiap perangkat, FFmpeg bukan solusinya: lihat [Nothing plays](#nothing-plays-or-every-app-says-it-is-not-powerful-enough).
 
-**Plex for iOS dan Dolby Vision.** Plex for iOS 2026.20.0 berhenti di 0:00 saat memutar file Dolby Vision apa adanya. Real Plex Media Server yang melayani file yang sama juga macet dengan cara yang sama, jadi masalahnya ada di aplikasinya. File HDR10 dan SDR 4K bisa diputar.
+**Plex for iOS dan Dolby Vision.** Plex for iOS 2026.20.0 berhenti di 0:00 saat memutar file Dolby Vision apa adanya. Plex Media Server asli yang melayani file yang sama juga macet dengan cara yang sama, jadi masalahnya ada di aplikasinya. File HDR10 dan SDR 4K bisa diputar.
 
 ### Apakah saya butuh Plex Pass? {#do-i-need-plex-pass}
 
@@ -103,7 +103,7 @@ rex memerlukan alamatnya sendiri untuk menonton dari luar rumah atau untuk rumah
 
 ### Apa yang tidak dilakukan rex? {#what-does-it-not-do}
 
-Tidak ada tuner atau DVR. Musik, Live TV, dan foto memerlukan sumber yang mengirimkannya. Lihat [Musik dengan rex](music.md) dan [Live TV dengan rex](live-tv.md). zurg mengirim komik sebagai foto yang ditampilkan Plex Web. Radio dan stasiun mix Plexamp belum tersedia. rex tidak punya relay, jadi penggunaan dari luar rumah memerlukan alamatnya sendiri ([Gunakan dari luar rumah](any-source.md#use-it-outside-your-home-optional)).
+Tidak ada tuner atau DVR. Musik, Live TV, dan foto memerlukan sumber yang mengirimkannya. Lihat [Musik dengan rex](music.md) dan [Live TV dengan rex](live-tv.md). zurg mengirim komik sebagai foto yang ditampilkan Plex Web. Mix radio dan stasiun Plexamp belum tersedia. rex tidak punya relay, jadi penggunaan dari luar rumah memerlukan alamatnya sendiri ([Gunakan dari luar rumah](any-source.md#use-it-outside-your-home-optional)).
 
 ## Setelah kamu memasang {#after-you-install}
 
@@ -113,7 +113,7 @@ rex memperkenalkan diri ke aplikasi dan ke plex.tv sebagai Plex Media Server, ja
 
 ### Kenapa browser saya di port 32400/web tidak membuka pustaka? {#why-does-my-browser-at-port-32400web-not-open-a-library}
 
-rex tidak punya web app sendiri. Membuka `http://<rex's LAN IP>:32400/web` akan menampilkan halaman status singkat. Tontonlah di aplikasi Plex atau di browser lewat [app.plex.tv](https://app.plex.tv).
+rex tidak punya aplikasi web sendiri. Membuka `http://<rex's LAN IP>:32400/web` akan menampilkan halaman status singkat. Tontonlah di aplikasi Plex atau di browser lewat [app.plex.tv](https://app.plex.tv).
 
 ![Halaman yang ditampilkan rex di /web saat belum di-claim](../assets/rex/80-rex-web-page.webp)
 

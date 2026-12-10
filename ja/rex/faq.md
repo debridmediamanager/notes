@@ -25,7 +25,7 @@ rex の周辺のものには費用がかかる場合があります:
 
 ### Plex アカウントは危険になりますか? {#is-my-plex-account-at-risk}
 
-rex は Plex が作ったものではなく、rex を登録したアカウントは Plex に停止される可能性があります。rex 専用に作った**新しい無料の Plex アカウント**を使い、それをご自分のアカウントに共有してください。視聴履歴、フレンド、Plex Pass はご自分のアカウントに残ります。手順は [Plex アカウントに追加する](any-source.md#step-3-add-it-to-a-plex-account) にまとめています。rex の利用はご自身の責任でお願いします。
+rex は Plex が作ったものではなく、rex を登録したアカウントは Plex から何らかの措置を取られる可能性があります。rex 専用に作った**新しい無料の Plex アカウント**を使い、それをご自分のアカウントに共有してください。視聴履歴、フレンド、Plex Pass はご自分のアカウントに残ります。手順は [Plex アカウントに追加する](any-source.md#step-3-add-it-to-a-plex-account) にまとめています。rex の利用はご自身の責任でお願いします。
 
 ### どの Plex アプリで動きますか? {#which-plex-apps-work}
 
@@ -64,11 +64,11 @@ Plex アプリに **Downloads** があります。rex は、ダウンロード�
 
 ### 複数の人がそれぞれの履歴で使えますか? {#can-several-people-use-it-each-with-their-own-history}
 
-はい。rex を共有した相手は、それぞれ自分のアカウントでサインインし、視聴済みの状態、Continue Watching、評価、プレイリストを個別に持てます。古い Plex サーバーから視聴履歴をコピーすることもできます（[視聴履歴を取り込む](import-watched.md)）。子ども向けの managed users を含め、手順は [家族や友人と rex を共有する](sharing.md) にまとめてあります。
+はい。rex を共有した相手は、それぞれ自分のアカウントでサインインし、視聴済みの状態、Continue Watching、評価、プレイリストを個別に持てます。古い Plex サーバーから視聴履歴をコピーすることもできます（[視聴履歴を取り込む](import-watched.md)）。子ども向けの管理ユーザーを含め、手順は [家族や友人と rex を共有する](sharing.md) にまとめてあります。
 
 ### どんなハードウェアが必要ですか? {#what-hardware-does-it-need}
 
-マシンは常時起動しているものを用意してください。Linux（amd64 または arm64、glibc 2.35 以降、つまり Ubuntu 22.04 以降）、macOS（Intel または Apple Silicon）、64 ビット版 Windows に対応しています。Android の携帯電話、タブレット、TV ボックスでは、[Android 版 rex](android.md) で rex とそのアドオンを無料で動かせます。スポンサー向けの zurg+rex アプリ（スマホ上で動く Plex サーバー）を使えば、デブリッドとUsenet のライブラリを rex に接続することもできます（[Android ガイド](../zurg/guides/android.md)を参照）。
+マシンは常時起動しているものを用意してください。Linux（amd64 または arm64、glibc 2.35 以降、つまり Ubuntu 22.04 以降）、macOS（Intel または Apple Silicon）、64 ビット版 Windows に対応しています。Android の携帯電話、タブレット、TV ボックスでは、[Android 版 rex](android.md) で rex とそのアドオンを無料で動かせます。スポンサー向けの zurg+rex アプリ（スマホ上で動く Plex サーバー）を使えば、debrid と Usenet のライブラリを rex に接続することもできます（[Android ガイド](../zurg/guides/android.md)を参照）。
 
 **メモリ:** 1 GB 用意してください。映画 4,062 本とシリーズ 656 本のライブラリでは、起動時の rex の使用量は 500 MB 未満で、ライブラリを閲覧している間は約 730 MB でした。動画の変換にはこれに加えてメモリが必要です。
 
@@ -82,7 +82,7 @@ Plex アプリに **Downloads** があります。rex は、ダウンロード�
 
 ### Usenet にも対応していますか? {#does-it-work-with-usenet}
 
-はい、Usenet を読めるソース（zurg など）を通せば可能です。rex は Usenet プロバイダーとは直接やり取りしません。ソースがファイルを読み取り、通常のファイルとして rex に配信します。zurg は [Usenet](../zurg/guides/usenet.md) の手順で設定し、[zurg と組み合わせた rex](with-zurg.md) の手順どおりに rex の接続先を zurg に向けてください。
+はい、Usenet を読めるソース（zurg など）を通せば可能です。rex は Usenet プロバイダーとは直接やり取りしません。ソースがファイルを読み取り、通常のファイルとして rex に配信します。zurg は [Usenet](../zurg/guides/usenet.md) の手順で設定し、[zurg と組み合わせた rex](with-zurg.md) の手順どおりに zurg の接続先を rex に向けてください。
 
 ### zurg は必要ですか? {#do-i-need-zurg}
 
@@ -90,14 +90,14 @@ Plex アプリに **Downloads** があります。rex は、ダウンロード�
 
 - [独自のアプリで rex](any-source.md): HTTP でファイルを配信するアプリなら何でも
 - [Stremio のアドオンで rex](stremio.md): Stremio アドオンのカタログを使う
-- [zurg で rex](with-zurg.md): デブリッドのアカウントまたは Usenet を使う
+- [zurg で rex](with-zurg.md): debrid のアカウントまたは Usenet を使う
 - [rex アドオンを作る](addons.md): ホームビデオ、録画、チャンネルなど。自作のプログラムを使い、出発点として三つの[チュートリアル](addon-home-videos.md)があります
 
 複数のソースで、同じ Movies と TV のライブラリを埋めることができます。
 
 ### ポート開放は必要ですか? {#do-i-need-to-forward-a-port}
 
-自宅外では使えません。自宅のネットワーク内にいる Plex アプリは、ルーターの設定を変えなくても rex を見つけられます。app.plex.tv も、[rex 直接接続](any-source.md#rex-direct)で得られる HTTPS アドレスを使えば利用できます。
+自宅外では使えません。自宅のネットワーク内にいる Plex アプリは、ルーターの設定を変えなくても rex を見つけられます。app.plex.tv も、[rex 直接接続](any-source.md#rex-direct)が claim 済みの rex に割り当てる HTTPS アドレスを使えば利用できます。
 
 外出先での視聴や別の世帯での利用には、rex に専用のアドレスが必要です。一番簡単な方法は、ポート転送を 1 つ設定することです（[rex 直接接続](any-source.md#rex-direct)）。IPv6 があり、グローバル IPv4 がない場合は、[IPv6 経由の rex 直接接続](any-source.md#rex-direct-over-ipv6)を使ってください。[Tailscale serve](any-source.md#tailscale-serve) は、Tailscale を動かしている端末であればポート転送が不要です。各方法の比較は[自宅外で使う（任意）](any-source.md#use-it-outside-your-home-optional)にまとめています。
 
@@ -115,7 +115,7 @@ rex は自分自身をアプリや plex.tv に Plex Media Server として名乗
 
 rex には独自の Web アプリがありません。`http://<rex's LAN IP>:32400/web` を開くと、短いステータスページが表示されます。視聴は Plex アプリ、または [app.plex.tv](https://app.plex.tv) のブラウザで行ってください。
 
-![まだ claim されていない間に rex が /web で表示するページ](../assets/rex/80-rex-web-page.webp)
+![まだクレームされていない間に rex が /web で表示するページ](../assets/rex/80-rex-web-page.webp)
 
 ### 何が自分のマシンの外へ送信されますか? {#what-leaves-my-machine}
 
@@ -123,7 +123,7 @@ rex には独自の Web アプリがありません。`http://<rex's LAN IP>:324
 - **plex.tv、Plexアカウントに登録後:** claim、サーバーのアドレス（LANアドレスとHTTPSアドレス）、ライブラリ名。
 - **Plexのメタデータサービス、登録後:** 各タイトルのID。名前、ポスター、あらすじ、エピソードを取得するためです。**Search Subtitles** による字幕検索や、人ごとの自動字幕設定では、ファイル名とフィンガープリントを送ります。
 - **アートワークのホスト、アプリが表示するとき:** ソースが指定するポスターや画像へのリクエスト。
-- **DMM、rex-direct用、登録後は6時間ごと:** サーバーのID、Plexアカウント上のトークン、LAN IP。DMMはplex.tvに問い合わせて、そのサーバーがあなたのものか確認し、公開IPを確認して、rex-directの名前をそのサーバーとLAN IPに向けます。マシンにグローバルIPv6アドレスがあれば、rexはそれも送ります。起動後（またはclaim後）1分後に送り、その後は6時間ごとに送ります。DMMが接続して同じサーバーに届くか確認するたびにも送ります。`REX_DIRECT_URL=off` で無効にできます。
+- **DMM、rex-direct用、登録時とその後6時間ごと:** サーバーのID、Plexアカウント上のトークン、LAN IP。DMMはplex.tvに問い合わせて、そのサーバーがあなたのものか確認し、公開IPを確認して、rex-directの名前をその公開IPとLAN IPに向けます。マシンにグローバルIPv6アドレスがあれば、rexはそれも送ります。起動後（またはclaim後）1分後に送り、その後は6時間ごとに送ります。そのたびにDMMはそのアドレスに接続し、同じサーバーに届くか確認します。`REX_DIRECT_URL=off` で無効にできます。
 - **ソース（再生時と削除時）:** 再生するファイルへのリクエストと、削除（下記）。
 - **古いPlexサーバー（[視聴履歴を持ち込む](import-watched.md)場合のみ）:** 視聴履歴へのリクエスト。
 - **Webhook（設定した場合のみ）:** 設定したアドレスへのイベント。
@@ -136,7 +136,7 @@ rexは、リリースが何かを誰にも尋ねません。決めて伝える�
 
 ### 何も再生されない、またはすべてのアプリで「not powerful enough」と表示される {#nothing-plays-or-every-app-says-it-is-not-powerful-enough}
 
-rex のログは、Play を押した直後に見てください。そこに `upstream failed` や `502` が出ている場合、rex は、ソースが伝えてきたアドレスに接続できていません。この場合、FFmpeg を入れても直りません。よくある原因は、Windows や macOS の Docker Desktop で動かしている zurg です。[rex と zurg の併用](with-zurg.md#when-something-is-wrong) または [rex をご自身のアプリで使う](any-source.md#when-something-is-wrong) の `upstream failed` の行に、確認すべきアドレスと変更内容が書かれています。一部のファイルだけが失敗する場合、特にウェブブラウザでだけ再生できないなら、デバイスがそのままでは再生できないファイルです。その場合は [Converting video](any-source.md#converting-video-optional) を設定してください。
+rex のログは、Play を押した直後に見てください。そこに `upstream failed` や `502` が出ている場合、rex は、ソースが伝えてきたアドレスに接続できていません。この場合、FFmpeg を入れても直りません。よくある原因は、Windows や macOS の Docker Desktop で動かしている zurg です。[rex と zurg の併用](with-zurg.md#when-something-is-wrong) または [rex をご自身のアプリで使う](any-source.md#when-something-is-wrong) の `upstream failed` の行に、確認すべきアドレスと変更内容が書かれています。一部のファイルだけが失敗する場合、多くの場合ウェブブラウザでだけ失敗するなら、デバイスがそのままでは再生できないファイルです。その場合は [Converting video](any-source.md#converting-video-optional) を設定してください。
 
 ### タイトルが間違って一致しました。どう直しますか? {#a-title-is-matched-wrong-how-do-i-fix-it}
 

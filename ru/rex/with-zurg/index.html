@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850222034084">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850222895438">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850222034084" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850222895438" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850222034084" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850222895438" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850222034084" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850222034084" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850222895438" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850222895438" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -908,7 +908,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 <p>Если ваш роутер перенаправляет на rex другой внешний порт, добавьте ключ <code translate="no" v-pre>REX_DIRECT_PORT=&lt;that port&gt;</code>, как показано в <doc-anchor-trigger to="#step-2-install-rex">шаге 2</doc-anchor-trigger> для вашей системы, и перезапустите rex. Перенаправление порта не открывает API, на который отправляет данные zurg: см. <doc-anchor-trigger to="#keep-the-port-private">Держите порт закрытым</doc-anchor-trigger>.</p>
 <h3 id="rex-direct-over-ipv6">rex-direct через IPv6</h3>
 <p>Для подключения без публичного IPv4 (CGNAT или DS-Lite), но с IPv6. Когда DMM подключается к rex по его IPv6-адресу и находит там тот же сервер, он привязывает к этому адресу и имя rex-direct. Нужен rex nightly 2026.11.08 или новее, а в Docker нужен host networking.</p>
-<p>Проброс портов для IPv6 не нужен, и маппинг портов тоже не нужен: rex должен использовать один и тот же порт снаружи и внутри, поэтому оставьте <code translate="no" v-pre>REX_DIRECT_PORT</code> не заданным. В файрволе роутера разрешите входящие TCP-подключения на порт 32400 к машине с rex по IPv6. rex публикует свой IPv6 через минуту после запуска (или после привязки) и далее каждые 6 часов, поэтому добавьте правило до запуска rex или перезапустите rex после его добавления. Примерно через минуту в логе появятся обе строки с адресами:</p>
+<p>Проброс портов для IPv6 не нужен, и маппинг портов тоже не нужен: rex должен использовать один и тот же порт снаружи и внутри, поэтому оставьте <code translate="no" v-pre>REX_DIRECT_PORT</code> не заданным. В файрволе роутера разрешите входящие TCP-подключения на порт 32400 к машине с rex по IPv6. rex публикует свой IPv6 через минуту после запуска (или после привязки) и далее каждые 6 часов, поэтому добавьте правило до запуска rex или перезапустите rex после его добавления. Примерно через минуту в логе появятся оба адреса:</p>
 <div id="rex-direct-over-ipv6-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">rex-direct: https://&lt;hash&gt;.rex-direct.debridmediamanager.com:32400 -&gt; &lt;IPv4&gt; and &lt;IPv6&gt;</code></pre>
 </doc-codeblock></div>
@@ -1195,7 +1195,7 @@ Remove-NetFirewallRule -DisplayName rex, &quot;rex discovery&quot;</code></pre>
 </doc-tabs>
 <p>Затем удалите строку <code translate="no" v-pre>rex_url</code> из <code translate="no" v-pre>config.yml</code> у zurg и перезапустите zurg. Зайдите на app.plex.tv под новым аккаунтом, откройте <strong>Settings</strong>, <strong>Authorized Devices</strong>, включите фильтр по <strong>Servers</strong> и удалите rex. Уберите проброс порта на роутере (или правило IPv6 в файрволе) и удалите папку rex.</p>
 <h3 id="getting-help">Где получить помощь</h3>
-<p>Спрашивайте на форуме <strong>rex-support</strong> в <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> у DMM: в <a href="../../guides/remote-help/">Получение помощи</a> написано, что нужно прикладывать, и как спонсоры получают удалённую помощь.</p>
+<p>Спрашивайте на форуме <strong>rex-support</strong> в <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> у DMM: в <a href="../../guides/remote-help/">Как получить помощь</a> написано, что нужно прикладывать, и как спонсоры получают удалённую помощь.</p>
 <h2 id="when-something-is-wrong">Если что-то не работает</h2>
 <p><strong>Просьба о помощи в Discord.</strong> Публикуйте там код поддержки, а не лог rex: темы поддержки открыты для всех, а в логе могут быть токены. <code translate="no" v-pre>rex support</code> отправляет лог rex и то, как zurg виден с машины rex, на сервер поддержки DMM, скрыв токены и пароли, и выводит код. Открыть его могут только сотрудники поддержки DMM, а через 7 дней он удаляется. Команда есть в ночных сборках rex начиная с 2026-12-06 и в первом релизе после 0.6.0. Старый rex ответит, что не знает такой команды: сначала обновите rex.</p>
 <div id="when-something-is-wrong-code-1" class="codeblock-wrapper"><doc-codeblock>
