@@ -79,7 +79,7 @@ Starte zurg nach dem Bearbeiten der Konfiguration neu.
 | Fix Matches, die du in Plex gemacht hast | rex nutzt die Zuordnungen von Plex nicht. Deine Quelle sagt, was jede Datei ist; korrigiere, was falsch ist, mit **Fix Match** in rex |
 | Sammlungen | Werden nicht kopiert. [Kometa mit rex](kometa.md) baut sie anhand deiner Kometa-Konfiguration neu auf |
 | Poster und Artwork, die du ausgewählt hast | Bleiben nur auf dem alten Server erhalten |
-| Playlists und die Liste des Serververlaufs | Bleiben nur auf dem alten Server erhalten |
+| Playlists und die Liste des Wiedergabeverlaufs des Servers | Bleiben nur auf dem alten Server erhalten |
 | Zugriff für deine Freunde | Sie wurden auf den alten Server eingeladen. Lade sie erneut zu rex ein ([Schritt 3](#step-3-invite-your-people-again)) |
 | Musik und Fotos auf einer Festplatte, Live-TV von einem Tuner und Aufnahmen | rex hat keinen Tuner und nimmt nichts auf; Musik, Fotos und Live-Sender kommen nur von einer Quelle, die sie liefert. Behalte Plex dafür neben rex |
 | Dateien auf einer lokalen Festplatte | rex scannt keine Ordner. Eine App muss sie bereitstellen und rex davon erzählen: [rex mit deiner eigenen App](any-source.md) |

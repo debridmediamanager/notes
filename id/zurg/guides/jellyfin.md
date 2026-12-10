@@ -4,15 +4,17 @@
 
 Untuk setiap library yang didukung zurg, buka **Dashboard → Libraries → Manage library**. Pengaturan ini mengontrol seberapa sering Jellyfin membaca media di latar belakang. Ekstraksi gambar dan analisis intro bisa membaca video dari provider Anda meskipun tidak ada yang sedang menonton.
 
-| Pengaturan | Apa yang diatur untuk mount zurg |
-|---|---|
-| **Enable trickplay image extraction** | Matikan untuk menghindari pembuatan pratinjau seek. Jika Anda ingin pratinjau, biarkan ekstraksi aktif, matikan **Extract trickplay images during the library scan**, lalu jalankan **Generate Trickplay Images** saat waktu sepi. |
-| **Enable chapter image extraction** | Matikan untuk menghindari pembuatan thumbnail chapter. Jika Anda ingin thumbnail, matikan **Extract chapter images during the library scan** dan jadwalkan **Extract Chapter Images** secara terpisah. |
-| **Enable real time monitoring** | Matikan untuk mount rclone. zurg yang terhubung bisa memberi tahu Jellyfin path mana yang berubah. |
-| **Intro Skipper**, jika terpasang | Periksa **Detect and Analyze Media Segments** di **Dashboard → Scheduled Tasks**. Berikan analisis intro dan credits waktu sepinya sendiri jika Anda menggunakannya. |
-| **Scan Media Library** di bawah **Dashboard → Scheduled Tasks** | Pertahankan scan berkala sebagai cadangan untuk perubahan yang terlewat oleh Jellyfin. Pilih waktu sepi untuk tugas untuk seluruh server ini. |
+Jalankan [scan report](library-scan-report.md) untuk melihat pengaturan ini dan jadwal task di server Anda.
 
-Ikuti [pengaturan gambar chapter](https://jellyfin.org/docs/general/server/metadata/chapter-images/), [catatan real-time monitoring](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) dan [panduan scheduled task](https://jellyfin.org/docs/general/server/tasks/) Jellyfin untuk opsi lengkapnya. [Panduan instalasi Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) membahas tugas analisis plugin tersebut.
+| Setting | Yang perlu diatur untuk mount zurg |
+|---|---|
+| **Enable trickplay image extraction** | Matikan untuk menghindari pembuatan pratinjau seek. Jika ingin pratinjau, biarkan ekstraksi aktif, matikan **Extract trickplay images during the library scan**, lalu jalankan **Generate Trickplay Images** saat server sedang sepi. |
+| **Enable chapter image extraction** | Matikan untuk menghindari pembuatan thumbnail chapter. Jika ingin thumbnail, matikan **Extract chapter images during the library scan** dan jadwalkan **Extract Chapter Images** secara terpisah. |
+| **Enable real time monitoring** | Matikan untuk mount rclone. zurg yang terhubung bisa memberi tahu Jellyfin path mana yang berubah. |
+| **Intro Skipper**, jika terpasang | Tinjau **Detect and Analyze Media Segments** di **Dashboard → Scheduled Tasks**. Berikan analisis intro dan credits jendela waktu sepi tersendiri jika Anda menggunakannya. |
+| **Scan Media Library** di **Dashboard → Scheduled Tasks** | Pertahankan scan berkala sebagai cadangan untuk perubahan yang terlewat oleh Jellyfin. Pilih waktu sepi untuk task yang berlaku untuk seluruh server ini. |
+
+Ikuti [pengaturan chapter image](https://jellyfin.org/docs/general/server/metadata/chapter-images/), [catatan real-time monitoring](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring), dan [panduan scheduled task](https://jellyfin.org/docs/general/server/tasks/) Jellyfin untuk seluruh opsinya. [Panduan setup Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) membahas task analisis plugin tersebut.
 
 ## Konfigurasi & Penyimpanan {#configuration--storage}
 - Kunci konfigurasi ([`config.md`](../reference/config.md), `config.example.yml`): `jellyfin_server_url` (string, default `""`), `jellyfin_token` (string, default `""`). Keduanya dikomentari di `config.example.yml` dan tidak ada di `config.simple.yml`. `mount_path` harus diisi, kalau tidak pemindaian media (termasuk Jellyfin) akan dinonaktifkan (`pkg/scan/scanner.go`).

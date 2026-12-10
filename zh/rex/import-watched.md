@@ -82,7 +82,7 @@ curl -d "ADDRESS-FROM-STEP-1" "http://192.168.1.20:32400/rex/import-watched?X-Pl
 
 - 旧服务器上其他人的历史记录。每个人都要用自己的两个 token 运行导入。
 - 服务器的播放历史列表、播放列表和收藏集。
-- 整部剧和整季的星级评分。电影和剧集的评分会被复制。
+- 整部剧和整季的星级评分。电影和单集的评分会被复制。
 - 媒体库中，旧服务器上代理不是 **Plex Movie** 或 **Plex TV Series** 的条目（较旧的代理，例如 Plex Movie (Legacy) 和 TheTVDB）。rex 通过 Plex 当前代理赋予的 id 查找条目，而旧代理赋予的是另一个 id，所以这些条目会计入 `notInRex`。
 
 ## 如果无法正常工作 {#if-it-does-not-work}

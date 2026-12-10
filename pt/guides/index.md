@@ -31,9 +31,9 @@ Todos os guias deste site, organizados por projeto.
 
 ## zurg
 
-- [Monte o Real-Debrid como um drive](../zurg/guides/mount-real-debrid.md)
+- [Montar o Real-Debrid como um drive](../zurg/guides/mount-real-debrid.md)
 - [TorBox com Jellyfin](../zurg/guides/torbox-jellyfin.md)
-- [Faça stream de Usenet no Plex](../zurg/guides/usenet-plex.md)
+- [Transmitir Usenet no Plex](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
 - [Sonarr e Radarr para Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr e Radarr para torrents](../zurg/guides/sonarr-radarr-torrents.md)
@@ -46,6 +46,7 @@ Todos os guias deste site, organizados por projeto.
 - [Plex](../zurg/guides/plex.md)
 - [Um arquivo Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server e rex em uma única máquina Linux
 - [Jellyfin](../zurg/guides/jellyfin.md)
+- [Relatório de varredura do Jellyfin e Emby](../zurg/guides/library-scan-report.md)
 - [O addon do Stremio](../zurg/guides/stremio.md)
 - [Lista de observação e Seerr](../zurg/guides/acquisition.md)
 - [Lista de observação do Plex](../zurg/guides/plex-watchlist.md)

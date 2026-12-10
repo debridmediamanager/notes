@@ -1,6 +1,6 @@
 # Mudar do Plex para o rex {#move-from-plex-to-rex}
 
-Você usa o Plex Media Server e quer testar o rex. Os seus apps do Plex continuam os mesmos. Mudam apenas a fonte da biblioteca e o endereço do servidor.
+Você usa o Plex Media Server e quer testar o rex. Os seus apps do Plex continuam os mesmos. Mudam a fonte da biblioteca e o endereço do servidor.
 
 ## O que muda {#what-changes}
 
@@ -8,7 +8,7 @@ Você usa o Plex Media Server e quer testar o rex. Os seus apps do Plex continua
 |---|---|---|
 | De onde vem a biblioteca | O Plex escaneia pastas em um disco ou em um mount | Uma fonte (seu próprio app, rex-stremio ou zurg) diz ao rex o que ela tem. O rex nunca escaneia uma pasta e não precisa de mount |
 | O que cada arquivo é | O Plex identifica pelo nome do arquivo | A fonte descobre e informa ao rex. O rex nunca lê um nome de arquivo |
-| Uma identificação errada | Fix Match no servidor | **Fix Match** em um app do Plex, logado com a conta que é dona do rex. O rex guarda a sua escolha, e uma fonte pode desfazê-la e mantê-la, como faz o zurg ([por que os títulos são colocados como estão](with-zurg.md#why-dmm-places-the-files)) |
+| Uma identificação errada | Fix Match no servidor | **Fix Match** em um app do Plex, logado com a conta que é dona do rex. O rex guarda a sua escolha, e uma fonte pode recebê-la de volta e mantê-la, como faz o zurg ([por que os títulos são colocados como estão](with-zurg.md#why-dmm-places-the-files)) |
 | A conta do servidor | Geralmente a sua | Uma conta nova do Plex criada para o rex, compartilhada com a sua |
 | Música, Live TV e fotos | De pastas e de um sintonizador | Somente de uma fonte que as envie, como um addon ([Criando addons para o rex](addons.md#music)) ou os quadrinhos do zurg. O Plex Web mostra fotos; o Plex para Android não |
 | Gravar TV | Sim | Não |
@@ -50,7 +50,7 @@ Só para substituir o Plex. Ignore isto se quiser manter os dois.
 **Mude o rex para a porta 32400** se ele estava na `32500`, ao lado do Plex, na mesma máquina:
 
 1. Tire `--port 32500` do comando de início do rex (ou da linha `command:` no Docker) e reinicie o rex, como mostra [Instalar o rex](any-source.md#step-1-install-rex) para o seu sistema. No Windows, libere a 32400 e as duas portas de descoberta no firewall, como esse passo indica.
-2. Informe ao seu source o novo endereço do rex, `http://192.168.1.20:32400` (o IP da LAN do rex), e reinicie-o: o `rex_url` do zurg, ou o **rex's address** na página de configurações do rex-stremio.
+2. Informe à sua fonte o novo endereço do rex, `http://192.168.1.20:32400` (o IP da LAN do rex), e reinicie-o: o `rex_url` do zurg, ou o **rex's address** na página de configurações do rex-stremio.
 3. Troque `32500` por `32400` em qualquer outro lugar onde você informou o endereço do rex, como no Kometa.
 4. Com o rex-direct, aponte o redirecionamento de porta 32400 do seu roteador para a máquina do rex e remova o de `32500`. Via IPv6, troque a regra do firewall de `32500` para `32400` e reinicie o rex, para que ele anuncie o IPv6 na nova porta.
 
@@ -60,7 +60,7 @@ O rex passa a responder na porta 32400, e os apps Plex dentro de casa encontram 
 
 | No `config.yml` do zurg | O que fazer |
 |---|---|
-| `plex_server_url` e `plex_token` | Apague os dois, ou clique em **Remove** ao lado do Plex no painel do zurg (página de configuração, **Media Server Integration**). Usa a [watchlist do Plex](../zurg/guides/plex-watchlist.md) do zurg? Apague só o `plex_server_url`: a watchlist é lida do plex.tv com o `plex_token` e não precisa de servidor Plex. Você também pode apontá-los para o rex: clique em **Re-Auth** ali, faça login com a conta nova e escolha o rex. O zurg 2026.10.27 e versões mais novas veem que o servidor é o rex e não enviam scans, correspondência do Plex, correção de temporadas nem verificações de configurações do Plex. Nesse caso o token é o da conta nova, então uma watchlist do Plex seguiria essa conta |
+| `plex_server_url` e `plex_token` | Apague os dois, ou clique em **Remove** ao lado do Plex no painel do zurg (página de configuração, **Media Server Integration**). Usa a [watchlist do Plex](../zurg/guides/plex-watchlist.md) do zurg? Apague só o `plex_server_url`: a watchlist é lida do plex.tv com o `plex_token` e não precisa de servidor Plex. Em vez disso, você pode apontá-los para o rex: clique em **Re-Auth** ali, faça login com a conta nova e escolha o rex. O zurg 2026.10.27 e versões mais novas veem que o servidor é o rex e não enviam scans, correspondência do Plex, correção de temporadas nem verificações de configurações do Plex. Nesse caso o token é o da conta nova, então uma watchlist do Plex seguiria essa conta |
 | `on_library_update` rodando um scan do Plex, como o `plex_update.sh` | Apague. O rex fica sabendo de cada mudança direto pelo zurg |
 | `plex_database_path`, `plex_scan_check_url` e `plex_scan_check_token` | Apague. Eles se referem ao Plex que você parou |
 | Seu mount do rclone (`rclone_enabled: true`, ou um rclone que você roda por conta própria) | Mantenha se o Sonarr, o Radarr, o Bazarr ou outro app lê arquivos ali. Se o Plex era o único leitor, você pode desligar: o rex lê cada arquivo direto do zurg |
@@ -76,7 +76,7 @@ Reinicie o zurg depois de editar o config.
 
 | Não vem junto | Por quê |
 |---|---|
-| Correções que você fez no Plex | O rex não usa as correspondências do Plex. Sua fonte diz o que é cada arquivo; corrija o que ela errar com **Fix Match** no rex |
+| Correções de correspondência (**Fix Match**) que você fez no Plex | O rex não usa as correspondências do Plex. Sua fonte diz o que é cada arquivo; corrija o que ela errar com **Fix Match** no rex |
 | Coleções | Não são copiadas. [Kometa com o rex](kometa.md) as recria a partir da sua configuração do Kometa |
 | Pôsteres e artes que você escolheu | Ficam só no servidor antigo |
 | Playlists e a lista de histórico de reprodução do servidor | Ficam só no servidor antigo |

@@ -87,12 +87,12 @@ Windowsの場合は、**PowerShell** を開き、`curl` ではなく `curl.exe` 
 
 ## うまくいかない場合 {#if-it-does-not-work}
 
-| What you see | What to do |
+| 表示される内容 | 対処法 |
 |---|---|
 | `that address has no X-Plex-Token: copy it whole from the tab View XML opens` | 貼り付けたアドレスは、トークンの手前で切れています。アドレスバーか開発者ツールからもう一度コピーして、全体を貼り付けてください |
 | `send the address View XML opens on your old Plex server, starting http:// or https://` | `-d` の後の引用符に、アドレス以外のものが入っています |
-| `... refused the token: copy the address from View XML again` | 古いサーバーがトークンを受け付けませんでした。手順 1 をもう一度行ってください。サーバーが他の人と共有されている場合は、開発者ツールを使ってください |
-| `could not reach https://...` | rex が古いサーバーに接続できませんでした。古いサーバーが起動している必要があり、**rex のマシン**からも到達できる必要があります。rex はあなたのコンピューターではなく、そのサーバーからデータを読み取るためです |
+| `... refused the token: copy the address from View XML again` | 古いサーバーがトークンを受け付けませんでした。手順 1 をもう一度行ってください。サーバーが他の人からあなたに共有されているものである場合は、開発者ツールを使ってください |
+| `could not reach https://...` | rex が古いサーバーに接続できませんでした。古いサーバーが起動している必要があり、**rex のマシン**からも到達できる必要があります。そのサーバーからデータを読み取るのは、あなたのコンピューターではなく rex だからです |
 | `run the import from your home network` | コマンドを rex の外部アドレスに送っています。手順 3 にあるように、rex の LAN IP を使ってください |
 | `Unauthorized` のページが表示される | rex が手順 2 のトークンを受け付けませんでした。`plex.tv` へのリクエストではなく、rex へのリクエストから、もう一度コピーしてください |
 | `notInRex` が想定よりずっと多い | ライブラリの大部分がまだ rex に入っていないか、古いライブラリが Plex の古いエージェントを使っています。ライブラリが届いてから、もう一度実行してください |

@@ -44,9 +44,10 @@ Chaque guide de ce site, par projet.
 - [\_\_magic\_\_](../zurg/guides/magic.md)
 - [Renommage](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [Un seul fichier Docker Compose](../zurg/guides/docker-compose.md) : zurg, Plex Media Server et rex sur une seule machine Linux
+- [Un seul fichier Docker Compose](../zurg/guides/docker-compose.md) : zurg, Plex Media Server et rex sur une même machine Linux
 - [Jellyfin](../zurg/guides/jellyfin.md)
-- [L'extension Stremio](../zurg/guides/stremio.md)
+- [Rapport de analyse de bibliothèque Jellyfin et Emby](../zurg/guides/library-scan-report.md)
+- [L'addon Stremio](../zurg/guides/stremio.md)
 - [Liste de suivi et Seerr](../zurg/guides/acquisition.md)
 - [Liste de suivi Plex](../zurg/guides/plex-watchlist.md)
 - [Liste de souhaits DMM](../zurg/guides/dmm-wanted.md)

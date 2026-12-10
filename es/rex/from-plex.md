@@ -8,7 +8,7 @@ Ejecutas Plex Media Server y quieres probar rex. Tus apps de Plex siguen igual. 
 |---|---|---|
 | De dónde viene la biblioteca | Plex escanea carpetas de un disco o de un mount | Una fuente (tu propia app, rex-stremio o zurg) le dice a rex qué tiene. rex nunca escanea una carpeta y no necesita ningún mount |
 | Qué es cada archivo | Plex lo identifica por su nombre de archivo | La fuente lo averigua y se lo dice a rex. rex nunca lee un nombre de archivo |
-| Una coincidencia incorrecta | Fix Match en el servidor | **Fix Match** en una app de Plex, con sesión iniciada con la cuenta que es dueña de rex. rex guarda tu elección, y una fuente puede quitarla y conservarla, como hace zurg ([por qué los títulos se colocan como están](with-zurg.md#why-dmm-places-the-files)) |
+| Una coincidencia incorrecta | Fix Match en el servidor | **Fix Match** en una app de Plex, con sesión iniciada con la cuenta que es dueña de rex. rex guarda tu elección, y una fuente puede recogerla y conservarla, como hace zurg ([por qué los títulos se colocan como están](with-zurg.md#why-dmm-places-the-files)) |
 | La cuenta en la que está el servidor | Normalmente la tuya | Una cuenta nueva de Plex creada para rex, compartida con la tuya |
 | Música, TV en vivo y fotos | Desde carpetas y un sintonizador | Solo desde una fuente que las envíe, como un addon ([Creación de complementos para rex](addons.md#music)) o los cómics de zurg. Plex Web muestra fotos; Plex para Android no |
 | Grabar TV | Sí | No |
@@ -29,7 +29,7 @@ Configura rex con la fuente que lo va a alimentar, como en [rex con tu propia ap
 
 - **¿Plex funciona en la misma máquina?** Pon rex en el puerto `32500`, como indica [Install rex](any-source.md#step-1-install-rex) para ese caso, y dale ese mismo puerto a tu fuente. Tus apps entonces mostrarán dos servidores con el nombre de la máquina: rex es el que se comparte contigo, con el nombre de la cuenta nueva al lado. [Install rex](any-source.md#step-1-install-rex) explica cómo cambiarle el nombre.
 - **Registra rex en una cuenta nueva de Plex,** no en la que está tu servidor de Plex, como explica [Add it to a Plex account](any-source.md#step-3-add-it-to-a-plex-account).
-- **¿Estás fuera de casa con rex-direct?** El puerto 32400 de tu router ya apunta a Plex. Redirige también el puerto `32500` a la máquina de rex, o, [over IPv6](any-source.md#rex-direct-over-ipv6), permite el `32500` hacia ella.
+- **¿Estás fuera de casa con rex-direct?** El puerto 32400 de tu router ya apunta a Plex. Redirige también el puerto `32500` a la máquina de rex, o, [por IPv6](any-source.md#rex-direct-over-ipv6), permite el `32500` hacia ella.
 
 ¿Usas zurg? Mientras ambos funcionen, zurg alimenta a los dos. Deja todo lo que zurg tiene para Plex como está (`plex_server_url`, `plex_token`, tu montaje de rclone y cualquier script de escaneo): Plex seguirá funcionando igual, y `rex_url` añade rex.
 
@@ -60,7 +60,7 @@ Así, rex responde en el puerto 32400 y las apps de Plex en casa lo encuentran s
 
 | En el `config.yml` de zurg | Qué hacer |
 |---|---|
-| `plex_server_url` y `plex_token` | Bórralos, o pulsa **Remove** junto a Plex en el dashboard de zurg (página de configuración, **Media Server Integration**). ¿Usas el [watchlist de Plex de zurg](../zurg/guides/plex-watchlist.md)? Borra solo `plex_server_url`: la watchlist se lee de plex.tv con `plex_token` y no necesita un servidor Plex. También puedes apuntarla a rex: pulsa **Re-Auth** ahí, inicia sesión con la cuenta nueva y elige rex. zurg 2026.10.27 y posteriores ve que el servidor es rex y no le envía escaneos, emparejamiento de Plex, arreglo de temporadas ni comprobaciones de ajustes de Plex. El token será entonces el de la cuenta nueva, así que un watchlist de Plex seguirá a esa cuenta |
+| `plex_server_url` y `plex_token` | Bórralos, o pulsa **Remove** junto a Plex en el dashboard de zurg (página de configuración, **Media Server Integration**). ¿Usas el [watchlist de Plex de zurg](../zurg/guides/plex-watchlist.md)? Borra solo `plex_server_url`: la watchlist se lee de plex.tv con `plex_token` y no necesita un servidor Plex. También puedes apuntarlos a rex: pulsa **Re-Auth** ahí, inicia sesión con la cuenta nueva y elige rex. zurg 2026.10.27 y posteriores ve que el servidor es rex y no le envía escaneos, emparejamiento de Plex, arreglo de temporadas ni comprobaciones de ajustes de Plex. El token será entonces el de la cuenta nueva, así que un watchlist de Plex seguirá a esa cuenta |
 | `on_library_update` con un escaneo de Plex, como `plex_update.sh` | Bórralo. rex se entera de cada cambio directamente desde zurg |
 | `plex_database_path`, `plex_scan_check_url` y `plex_scan_check_token` | Bórralos. Hacen referencia al Plex que paraste |
 | Tu montaje de rclone (`rclone_enabled: true`, o rclone que ejecutes tú) | Mantenlo si Sonarr, Radarr, Bazarr u otra app lee archivos ahí. Si Plex era el único que los leía, puedes apagarlo: rex lee cada archivo directamente desde zurg |

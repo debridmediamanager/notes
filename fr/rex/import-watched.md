@@ -30,7 +30,7 @@ Elle ressemble à ceci, tout sur une seule ligne, et elle se termine par `X-Plex
 https://192-168-1-5.0123456789abcdef.plex.direct:32400/library/metadata/1234?checkFiles=1&includeAllConcerts=1&X-Plex-Token=AbCdEfGh1234567890xy
 ```
 
-Ce code est votre **Plex token** pour ce serveur. Il fonctionne comme un mot de passe pour votre compte Plex : ne le collez jamais dans Discord, dans un message d'aide ou dans une capture d'écran.
+Ce code est votre **jeton Plex** pour ce serveur. Il fonctionne comme un mot de passe pour votre compte Plex : ne le collez jamais dans Discord, dans un message d'aide ou dans une capture d'écran.
 
 **Pas de View XML à l'étape 4 ?** Plex Web ne l'affiche que pour un serveur que vous possédez, donc un serveur qu'on a partagé avec vous n'en a pas. Utilisez plutôt les outils de développement du navigateur sur votre ancien serveur, comme à l'[étape 2](#2-get-your-token-on-rex), et choisissez une requête vers votre ancien serveur (son adresse contient `plex.direct`). Faites un clic droit dessus et copiez son adresse : **Copy**, **Copy URL** dans Chrome et Edge, **Copy Value**, **Copy URL** dans Firefox. Cette adresse est celle qu'il vous faut. Elle contient `X-Plex-Token=` et le code, parmi d'autres éléments `X-Plex-` : collez le tout.
 

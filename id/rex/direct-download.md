@@ -3,7 +3,7 @@
 Biasanya rex membaca setiap film dari sumbernya lalu meneruskannya ke Plex. Jika sumber mengembalikan tautan file seperti
 tautan unduhan debrid, rex bisa menyerahkannya langsung ke Plex. Plex kemudian mengunduh file tersebut dan mesin rex tidak membawa media apa pun.
 
-Cara ini hanya berfungsi jika Plex bisa direct play file tersebut. Apa pun yang harus dikonversi oleh rex tetap melewati rex, atau ditolak jika Anda memilihnya.
+Cara ini berfungsi jika Plex bisa direct play file tersebut. Apa pun yang harus dikonversi oleh rex tetap melewati rex, atau ditolak jika Anda memilihnya.
 
 Diuji pada 2026-10-25 dengan zurg di Real-Debrid, Plezy dan Plex untuk Android di Pixel 6, serta Plex Web di Chrome.
 

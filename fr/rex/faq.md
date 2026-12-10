@@ -21,7 +21,7 @@ Certains éléments autour peuvent coûter quelque chose :
 | [rex-stremio](stremio.md), votre propre application ou un addon comme source | Gratuit |
 | zurg nightly, une source pour une bibliothèque debrid ou Usenet | Un avantage pour les [sponsors de DMM](https://gatekeeper.debridmediamanager.com) |
 | Une clé API DMM, pour les correspondances exactes de DMM dans zurg | Facultatif, également accessible en sponsorisant DMM |
-| L'image Docker de rex | Gratuite et publique, pour Linux : [rex in Docker](any-source.md#run-rex-in-docker) |
+| L'image Docker de rex | Gratuite et publique, pour Linux : [rex dans Docker](any-source.md#run-rex-in-docker) |
 
 ### Mon compte Plex est-il en danger ? {#is-my-plex-account-at-risk}
 
@@ -50,7 +50,7 @@ Hors de chez soi, seul Plex Web a été testé.
 
 ### Est-ce que ça lit la 4K, le HDR et le Dolby Vision ? {#does-it-play-4k-hdr-and-dolby-vision}
 
-Oui. Les fichiers se lisent dans leur qualité d'origine : rex transmet le fichier tel quel à l'app, et c'est elle qui décide ce qu'elle peut afficher. Quand une app ne peut pas lire un fichier tel quel, rex le convertit, si FFmpeg est configuré ([Converting video](any-source.md#converting-video-optional)). Une conversion transforme le HDR et le Dolby Vision en image standard (Settings, Transcoder, **Enable HDR tone mapping**, activé par défaut), sur la puce graphique quand c'est possible. Avec le runtime OpenCL d'Intel installé, une petite machine Intel (un J4105) convertit du 4K HDR10 et du Dolby Vision profil 5 en 1080p à peu près en temps réel. Sans FFmpeg, un fichier que l'app ne peut pas lire affiche « This server is not powerful enough to convert video ». Si chaque titre affiche ce message sur chaque appareil, FFmpeg n'est pas la solution : voir [Nothing plays](#nothing-plays-or-every-app-says-it-is-not-powerful-enough).
+Oui. Les fichiers se lisent dans leur qualité d'origine : rex transmet le fichier tel quel à l'app, et c'est elle qui décide ce qu'elle peut afficher. Quand une app ne peut pas lire un fichier tel quel, rex le convertit, si FFmpeg est configuré ([Convertir la vidéo](any-source.md#converting-video-optional)). Une conversion transforme le HDR et le Dolby Vision en image standard (Settings, Transcoder, **Enable HDR tone mapping**, activé par défaut), sur la puce graphique quand c'est possible. Avec le runtime OpenCL d'Intel installé, une petite machine Intel (un J4105) convertit du 4K HDR10 et du Dolby Vision profil 5 en 1080p à peu près en temps réel. Sans FFmpeg, un fichier que l'app ne peut pas lire affiche « This server is not powerful enough to convert video ». Si chaque titre affiche ce message sur chaque appareil, FFmpeg n'est pas la solution : voir [Rien ne se lit](#nothing-plays-or-every-app-says-it-is-not-powerful-enough).
 
 **Plex pour iOS et Dolby Vision.** Plex pour iOS 2026.20.0 reste bloqué à 0:00 quand il lit un fichier Dolby Vision tel quel. Un vrai Plex Media Server qui diffuse le même fichier se bloque de la même façon, donc le problème vient de l'app. Les fichiers HDR10 et SDR en 4K se lisent sans souci.
 
@@ -72,7 +72,7 @@ Une machine qui reste allumée, sous Linux (amd64 ou arm64, glibc 2.35 ou plus r
 
 **Mémoire :** prévois 1 Go. Sur une bibliothèque de 4 062 films et 656 séries, rex a utilisé moins de 500 Mo au démarrage et environ 730 Mo pendant la navigation dans la bibliothèque. La conversion vidéo demande davantage en plus.
 
-**Disque :** aucun pour les films. rex garde sa bibliothèque dans `rex.db`. Les téléchargements et les images produites par l'analyse (aperçus de recherche, images de chapitres) sont aussi stockés à côté, si tu les utilises.
+**Disque :** aucun pour les films. rex garde sa bibliothèque dans `rex.db`. Les téléchargements et les images produites par l'analyse (aperçus lors du déplacement dans la vidéo, images de chapitres) sont aussi stockés à côté, si tu les utilises.
 
 **Conversion :** uniquement avec FFmpeg. Une puce graphique la rend rapide : un film en 1080p converti sur une petite puce Intel démarre en environ 2 secondes. Les puces utilisées par rex sur chaque système sont décrites dans [Par plateforme](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#by-platform) : sur macOS, la conversion se fait toujours sur le processeur.
 
@@ -82,7 +82,7 @@ Non. rex ne scanne jamais un dossier ni un disque, et n'a besoin d'aucun montage
 
 ### Ça marche avec Usenet ? {#does-it-work-with-usenet}
 
-Oui, via une source qui lit Usenet, comme zurg. rex ne parle jamais directement à un fournisseur Usenet : la source lit les fichiers et les sert à rex comme n'importe quel autre fichier. Configure zurg pour cela avec [Usenet](../zurg/guides/usenet.md), puis dirige-le vers rex comme dans [rex avec zurg](with-zurg.md).
+Oui, via une source qui lit Usenet, comme zurg. rex ne parle jamais à un fournisseur Usenet : la source lit les fichiers et les sert à rex comme n'importe quel autre fichier. Configure zurg pour cela avec [Usenet](../zurg/guides/usenet.md), puis dirige-le vers rex comme dans [rex avec zurg](with-zurg.md).
 
 ### Ai-je besoin de zurg ? {#do-i-need-zurg}
 
@@ -99,7 +99,7 @@ Plusieurs sources peuvent alimenter les mêmes bibliothèques Movies et TV.
 
 Pas à la maison ? Les apps Plex sur ton réseau domestique trouvent rex sans modifier le routeur. app.plex.tv fonctionne aussi via l'adresse HTTPS que donne [rex-direct](any-source.md#rex-direct) pour un rex réclamé.
 
-rex a besoin de sa propre adresse pour regarder hors de chez toi ou pour un autre foyer. La solution la plus simple est une seule redirection de port ([rex-direct](any-source.md#rex-direct)). Avec IPv6 et sans IPv4 publique, utilise [rex-direct sur IPv6](any-source.md#rex-direct-over-ipv6). [Tailscale serve](any-source.md#tailscale-serve) ne nécessite aucune redirection de port sur les appareils qui font tourner Tailscale. [Use it outside your home](any-source.md#use-it-outside-your-home-optional) compare les options.
+rex a besoin de sa propre adresse pour regarder hors de chez toi ou pour un autre foyer. La solution la plus simple est une seule redirection de port ([rex-direct](any-source.md#rex-direct)). Avec IPv6 et sans IPv4 publique, utilise [rex-direct via IPv6](any-source.md#rex-direct-over-ipv6). [Tailscale serve](any-source.md#tailscale-serve) ne nécessite aucune redirection de port sur les appareils qui font tourner Tailscale. [L'utiliser hors de chez toi](any-source.md#use-it-outside-your-home-optional) compare les options.
 
 ### Que ne fait-il pas ? {#what-does-it-not-do}
 
@@ -123,7 +123,7 @@ rex n'a pas d'application web à lui. Ouvrir `http://<rex's LAN IP>:32400/web` a
 - **plex.tv, une fois inscrit sur un compte Plex :** le claim, les adresses du serveur (son adresse LAN et ses adresses HTTPS) et les noms de ses bibliothèques.
 - **Le service de métadonnées de Plex, une fois inscrit :** l'id de chaque titre, pour obtenir son nom, son affiche, son résumé et ses épisodes. Une recherche de sous-titres, via **Search Subtitles** ou le réglage automatique de sous-titres d'une personne, envoie le nom du fichier et son empreinte.
 - **Les hôtes d'images, quand une app les affiche :** les requêtes pour les affiches et les images que vos sources indiquent.
-- **DMM, pour rex-direct, une fois inscrit puis toutes les 6 heures :** l'id du serveur, son token sur le compte Plex et son IP LAN. DMM vérifie auprès de plex.tv que le serveur est bien le vôtre, voit votre IP publique et oriente vos noms rex-direct vers celle-ci et vers l'IP LAN. Si la machine a une adresse IPv6 globale, rex l'envoie aussi, une minute après son démarrage (ou après le claim) puis toutes les 6 heures, et à chaque fois que DMM s'y connecte pour vérifier qu'elle atteint le même serveur. Désactivez-le avec `REX_DIRECT_URL=off`.
+- **DMM, pour rex-direct, une fois inscrit puis toutes les 6 heures :** l'id du serveur, son token sur le compte Plex et son IP LAN. DMM vérifie auprès de plex.tv que le serveur est bien le vôtre, voit votre IP publique et oriente vos noms rex-direct vers celle-ci et vers l'IP LAN. Si la machine a une adresse IPv6 globale, rex l'envoie aussi, une minute après son démarrage (ou après le claim) puis toutes les 6 heures, et à chaque fois, DMM s'y connecte pour vérifier qu'elle atteint le même serveur. Désactivez-le avec `REX_DIRECT_URL=off`.
 - **Vos sources, quand vous lisez ou supprimez :** les requêtes pour les fichiers que vous lisez, et les suppressions (voir ci-dessous).
 - **Votre ancien serveur Plex, uniquement si vous [importez votre historique de visionnage](import-watched.md) :** les requêtes pour votre historique de visionnage.
 - **Webhooks, uniquement si vous en configurez :** les événements, vers les adresses que vous avez définies.

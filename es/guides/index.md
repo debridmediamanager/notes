@@ -31,24 +31,25 @@ Cada guía de este sitio, por proyecto.
 
 ## zurg
 
-- [Montar Real-Debrid como unidad](../zurg/guides/mount-real-debrid.md)
+- [Montar Real-Debrid como una unidad](../zurg/guides/mount-real-debrid.md)
 - [TorBox con Jellyfin](../zurg/guides/torbox-jellyfin.md)
 - [Reproducir Usenet en Plex](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
 - [Sonarr y Radarr para Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr y Radarr para torrents](../zurg/guides/sonarr-radarr-torrents.md)
 - [Listas en Sonarr y Radarr](../zurg/guides/import-lists.md)
-- [zurg busca para Sonarr y Radarr](../zurg/guides/sonarr-radarr-fetch.md)
+- [Búsquedas de zurg para Sonarr y Radarr](../zurg/guides/sonarr-radarr-fetch.md)
 - [Subtítulos con Bazarr](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_magic\_\_](../zurg/guides/magic.md)
 - [Renombrado](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [Un solo archivo de Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server y rex en una misma máquina Linux
+- [Un único archivo de Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server y rex en una misma máquina Linux
 - [Jellyfin](../zurg/guides/jellyfin.md)
+- [Informe de escaneo de Jellyfin y Emby](../zurg/guides/library-scan-report.md)
 - [El addon de Stremio](../zurg/guides/stremio.md)
-- [Watchlist y Seerr](../zurg/guides/acquisition.md)
-- [Watchlist de Plex](../zurg/guides/plex-watchlist.md)
+- [Lista de seguimiento y Seerr](../zurg/guides/acquisition.md)
+- [Lista de seguimiento de Plex](../zurg/guides/plex-watchlist.md)
 - [Lista de deseados de DMM](../zurg/guides/dmm-wanted.md)
 - [Bibliotecas locales](../zurg/guides/local-libraries.md)
 - [Android y Google TV](../zurg/guides/android.md)

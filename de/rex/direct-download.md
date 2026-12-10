@@ -1,6 +1,6 @@
 # Apps laden von deinem Anbieter herunter {#apps-download-from-your-provider}
 
-Normalerweise liest rex jeden Film von deiner Quelle und gibt ihn an Plex weiter. Wenn die Quelle stattdessen einen Dateilink liefert, zum Beispiel einen Debrid-Download-Link, kann rex diesen direkt an Plex übergeben. Plex lädt die Datei dann selbst herunter, und auf der rex-Maschine liegen keine Medien.
+Normalerweise liest rex jeden Film von deiner Quelle und gibt ihn an Plex weiter. Wenn die Quelle stattdessen einen Dateilink liefert, zum Beispiel einen Debrid-Download-Link, kann rex diesen direkt an Plex übergeben. Plex lädt die Datei dann selbst herunter, und über die rex-Maschine laufen keine Medien.
 
 Das funktioniert, wenn Plex die Datei direkt abspielen kann (direct play). Alles, was rex erst umwandeln muss, läuft weiterhin über rex oder wird abgelehnt, wenn du das so einstellst.
 

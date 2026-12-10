@@ -10,7 +10,7 @@ Führe es einmal von einem beliebigen Computer zu Hause aus. Jeder, der rex benu
 | Du brauchst | Warum |
 |---|---|
 | rex eingerichtet, mit deiner Bibliothek darin, wie in [rex mit deiner eigenen App](any-source.md), [rex mit deinen Stremio-Addons](stremio.md) oder [rex mit zurg](with-zurg.md) | rex kopiert den Verlauf nur auf Titel, die es schon hat. Wenn deine Bibliothek noch aufgebaut wird, führe den Import später erneut aus: Er fügt nur hinzu, was neu ist |
-| rex Nightly **2026.10.31 oder neuer** | Aktualisieren wie im Abschnitt [rex's Updating section](any-source.md#updating) |
+| rex Nightly **2026.10.31 oder neuer** | Aktualisieren wie im [Abschnitt „Aktualisieren“ von rex](any-source.md#updating) |
 | Dein alter Plex-Server, läuft | rex liest den Verlauf von dort. Starte ihn wieder, falls du ihn beim Wechsel zu rex angehalten hast |
 | Ein Computer in deinem Heimnetzwerk, mit `curl` | Der Import läuft nur aus deinem Heimnetzwerk. Windows 10 und 11, macOS und Linux haben alle `curl` |
 
@@ -64,13 +64,13 @@ Es dauert ein paar Sekunden, bei einer großen Bibliothek länger: rex liest jed
 {"watched":412,"inProgress":7,"rated":38,"alreadyHere":0,"notInRex":55}
 ```
 
-| Number | Means |
+| Zahl | Bedeutung |
 |---|---|
 | `watched` | Titel, die rex als gesehen markiert hat, mit Abspielanzahl und Datum vom alten Server |
 | `inProgress` | Titel, die du angefangen hattest: Sie werden dort fortgesetzt, wo du aufgehört hast |
 | `rated` | Titel, die ihre Sternebewertung bekommen haben |
 | `alreadyHere` | Titel, die du bereits in rex gesehen oder angefangen hattest. rex behält, was es schon hat, und ändert dort nichts |
-| `notInRex` | Titel, zu denen der alte Server einen Verlauf hat, den rex nicht hat, oder nicht als derselbe Titel |
+| `notInRex` | Titel, zu denen der alte Server einen Verlauf hat, die rex aber nicht hat oder nicht als denselben Titel |
 
 Öffne deine Plex-App erneut (oder lade app.plex.tv neu), um es zu sehen.
 
@@ -92,7 +92,7 @@ Ein erneuter Lauf ändert nichts an dem, was du schon hast. Führe ihn also aus,
 | `that address has no X-Plex-Token: copy it whole from the tab View XML opens` | Die eingefügte Adresse endet vor dem Token. Kopiere sie erneut aus der Adressleiste oder den Entwicklertools und füge die ganze Adresse ein |
 | `send the address View XML opens on your old Plex server, starting http:// or https://` | In den Anführungszeichen nach `-d` steht etwas anderes als die Adresse |
 | `... refused the token: copy the address from View XML again` | Der alte Server hat das Token nicht akzeptiert. Mache Schritt 1 noch einmal, mit den Entwicklertools, falls der Server mit dir geteilt ist |
-| `could not reach https://...` | rex konnte keine Verbindung zu deinem alten Server aufbauen. Er muss laufen, und **der rex-Rechner** muss ihn erreichen: rex liest von ihm, nicht von deinem Computer |
+| `could not reach https://...` | rex konnte keine Verbindung zu deinem alten Server aufbauen. Er muss laufen, und **der rex-Rechner** muss ihn erreichen: rex liest von ihm, nicht dein Computer |
 | `run the import from your home network` | Du hast den Befehl an die externe Adresse von rex geschickt. Verwende die LAN-IP von rex, wie in Schritt 3 |
 | Eine `Unauthorized`-Seite | rex hat das Token aus Schritt 2 nicht akzeptiert. Kopiere es erneut aus einer Anfrage an rex, nicht an `plex.tv` |
 | `notInRex` ist viel höher als erwartet | Der Großteil deiner Bibliothek ist noch nicht in rex, oder deine alte Bibliothek nutzt einen älteren Agenten von Plex. Starte es noch einmal, sobald deine Bibliothek angekommen ist |

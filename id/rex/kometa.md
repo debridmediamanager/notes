@@ -33,7 +33,7 @@ Dengan [rex di Docker](any-source.md#run-rex-in-docker), file-nya hanya bisa dia
 
 **Bukan token akun kamu sendiri.** Di [Bagikan ke akun kamu sendiri](any-source.md#share-it-with-your-own-account), akun kamu mendapat rex sebagai share. Share hanya bisa menonton, tidak bisa mengedit, jadi dengan token-nya Kometa berhenti dengan `Plex Token is read only`, atau, jika share mengizinkan download, gagal saat pertama kali melakukan perubahan.
 
-## 2. Tulis config Kometa {#2-write-kometas-config}
+## 2. Tulis konfigurasi Kometa {#2-write-kometas-config}
 
 Buat folder untuk Kometa, misalnya `~/kometa/config` (`$HOME\kometa\config` di Windows), lalu taruh ini di `config.yml` di dalamnya:
 
@@ -61,7 +61,7 @@ tmdb:
 ```
 
 - `url` adalah IP LAN dan port rex, alamat dari [Install rex](any-source.md#step-1-install-rex). Jangan pakai `127.0.0.1` atau `localhost`, karena di dalam container Kometa, alamat itu mengarah ke container itu sendiri.
-- Nama di bawah `libraries:` harus persis sama dengan library di rex: **Movies** dan **TV Shows**, plus library lain yang kamu tambahkan atau ubah namanya. Hapus library yang tidak ingin kamu biarkan disentuh Kometa.
+- Nama di bawah `libraries:` harus persis sama dengan library di rex: **Movies** dan **TV Shows**, plus library lain yang kamu tambahkan atau ubah namanya. Jangan cantumkan library yang tidak ingin kamu biarkan disentuh Kometa.
 
 Ini cuma awal yang sederhana. Dokumentasi Kometa punya [daftar lengkap setiap koleksi dan overlay default](https://kometa.wiki/en/latest/defaults/guide/), dan file koleksi buatanmu sendiri juga bisa dipakai.
 

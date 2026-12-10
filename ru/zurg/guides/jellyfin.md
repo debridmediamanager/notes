@@ -2,17 +2,19 @@
 
 ## Настройки сканирования для точки монтирования zurg {#scan-settings-for-a-zurg-mount}
 
-Для каждой библиотеки, которая работает через zurg, откройте **Dashboard → Libraries → Manage library**. Эти настройки определяют, как часто Jellyfin читает медиафайлы в фоновом режиме. Извлечение изображений и анализ заставок могут читать видео от вашего провайдера, даже когда никто ничего не смотрит.
+Для каждой библиотеки, которая работает через zurg, откройте **Dashboard → Libraries → Manage library**. Эти настройки определяют, как часто Jellyfin читает медиафайлы в фоновом режиме. Извлечение изображений и анализ заставок могут читать видео с вашего провайдера, даже когда никто ничего не смотрит.
+
+Запустите [отчёт о сканировании](library-scan-report.md), чтобы увидеть эти настройки и расписание задач на вашем сервере.
 
 | Настройка | Что установить для монтирования zurg |
 |---|---|
 | **Enable trickplay image extraction** | Выключите, чтобы не создавать превью для перемотки. Если превью нужны, оставьте извлечение включённым, выключите **Extract trickplay images during the library scan** и запускайте **Generate Trickplay Images** в спокойное время. |
 | **Enable chapter image extraction** | Выключите, чтобы не создавать миниатюры глав. Если миниатюры нужны, выключите **Extract chapter images during the library scan** и настройте **Extract Chapter Images** отдельно по расписанию. |
-| **Enable real time monitoring** | Выключите для монтирования через rclone. Подключённый zurg может сообщать Jellyfin, какие пути изменились. |
+| **Enable real time monitoring** | Выключите для монтирования rclone. Подключённый zurg может сообщать Jellyfin, какие пути изменились. |
 | **Intro Skipper**, если установлен | Проверьте **Detect and Analyze Media Segments** в **Dashboard → Scheduled Tasks**. Если вы используете анализ заставок и титров, дайте ему отдельное спокойное окно. |
 | **Scan Media Library** в **Dashboard → Scheduled Tasks** | Оставьте периодическое сканирование как запасной вариант для изменений, которые Jellyfin пропустил. Выберите для этой общесерверной задачи спокойное время. |
 
-Полные параметры смотрите в [настройках изображений глав](https://jellyfin.org/docs/general/server/metadata/chapter-images/), [заметках о мониторинге в реальном времени](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) и [руководстве по запланированным задачам](https://jellyfin.org/docs/general/server/tasks/). [Руководство по установке Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) описывает задачу анализа этого плагина.
+Полные параметры смотрите в [настройках изображений глав](https://jellyfin.org/docs/general/server/metadata/chapter-images/), [заметках о мониторинге в реальном времени](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) и [руководстве по запланированным задачам](https://jellyfin.org/docs/general/server/tasks/). Задачу анализа этого плагина описывает [руководство по установке Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation).
 
 ## Конфигурация и хранилище {#configuration--storage}
 - Ключи конфига ([`config.md`](../reference/config.md), `config.example.yml`): `jellyfin_server_url` (строка, по умолчанию `""`), `jellyfin_token` (строка, по умолчанию `""`). Оба по умолчанию закомментированы в `config.example.yml` и отсутствуют в `config.simple.yml`. `mount_path` обязательно должен быть задан, иначе сканирование медиа (включая Jellyfin) отключено (`pkg/scan/scanner.go`).

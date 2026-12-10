@@ -60,7 +60,7 @@ No. rex le dice a las apps de Plex que la cuenta en la que está registrado tien
 
 ### ¿Puedo descargar para verlo sin conexión? {#can-i-download-for-offline-viewing}
 
-Las **Downloads** de las apps de Plex están disponibles. rex prepara la descarga por su cuenta, ya sea el archivo original o convertido con FFmpeg, y la guarda en una carpeta junto a `rex.db` hasta que la app la descarga. La cuenta en la que está registrado rex siempre puede descargar. Quien comparta contigo necesita que las descargas estén permitidas en su compartido ([Compartir rex](sharing.md#what-each-person-may-see-and-do)). La app también puede aplicar sus propias reglas. Una descarga convertida no incluye los subtítulos de texto. Guardar una descarga en un teléfono y verla sin conexión todavía no se ha probado.
+Las **Downloads** de las apps de Plex están disponibles. rex prepara la descarga en su propia máquina, ya sea el archivo original o convertido con FFmpeg, y la guarda en una carpeta junto a `rex.db` hasta que la app la descarga. La cuenta en la que está registrado rex siempre puede descargar. Cualquier persona con quien compartas necesita que las descargas estén permitidas en su compartido ([Compartir rex](sharing.md#what-each-person-may-see-and-do)). La app también puede aplicar sus propias reglas. Una descarga convertida no incluye los subtítulos de texto. Guardar una descarga en un teléfono y verla sin conexión todavía no se ha probado.
 
 ### ¿Pueden usarlo varias personas, cada una con su propio historial? {#can-several-people-use-it-each-with-their-own-history}
 
@@ -68,11 +68,11 @@ Sí. Cada persona con la que compartes rex inicia sesión con su propia cuenta y
 
 ### ¿Qué hardware necesita? {#what-hardware-does-it-need}
 
-A máquina que se mantiene encendida, con Linux (amd64 o arm64, glibc 2.35 o más reciente, es decir, Ubuntu 22.04 y superiores), macOS (Intel o Apple Silicon) o Windows de 64 bits. En un teléfono, tablet o caja TV con Android, [rex para Android](android.md) ejecuta rex y sus addons gratis. Para los patrocinadores, la app zurg+rex, un servidor Plex en tu teléfono, también conecta tu biblioteca de debrid y Usenet a rex (consulta la [guía de Android](../zurg/guides/android.md)).
+Una máquina que se mantiene encendida, con Linux (amd64 o arm64, glibc 2.35 o más reciente, es decir, Ubuntu 22.04 y superiores), macOS (Intel o Apple Silicon) o Windows de 64 bits. En un teléfono, tablet o caja TV con Android, [rex para Android](android.md) ejecuta rex y sus addons gratis. Para los patrocinadores, la app zurg+rex, un servidor Plex en tu teléfono, también conecta tu biblioteca de debrid y Usenet a rex (consulta la [guía de Android](../zurg/guides/android.md)).
 
 **Memoria:** asigna 1 GB. Con una biblioteca de 4.062 películas y 656 series, rex usó menos de 500 MB al arrancar y unos 730 MB mientras se navegaba la biblioteca. La conversión de vídeo necesita más además de eso.
 
-**Disco:** nada para las películas. rex guarda su biblioteca en `rex.db`. Las descargas y las imágenes que genera el análisis (vistas previas de búsqueda, imágenes de capítulos) también se guardan junto a él, si las usas.
+**Disco:** nada para las películas. rex guarda su biblioteca en `rex.db`. Las descargas y las imágenes que genera el análisis (vistas previas de desplazamiento, imágenes de capítulos) también se guardan junto a él, si las usas.
 
 **Conversión:** solo con FFmpeg. Un chip gráfico la hace rápida: una película en 1080p convertida en un chip Intel pequeño empieza en unos 2 segundos. Qué chips usa rex en cada sistema está en [By platform](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#by-platform): en macOS siempre convierte con el procesador.
 
@@ -97,13 +97,13 @@ Varias fuentes pueden llenar las mismas bibliotecas de Movies y TV.
 
 ### ¿Tengo que abrir un puerto? {#do-i-need-to-forward-a-port}
 
-No estás en casa. Las apps de Plex en tu red doméstica encuentran rex sin cambiar el router. app.plex.tv también funciona con la dirección HTTPS que [rex-direct](any-source.md#rex-direct) da a un rex reclamado.
+En casa, no. Las apps de Plex en tu red doméstica encuentran rex sin cambiar el router. app.plex.tv también funciona con la dirección HTTPS que [rex-direct](any-source.md#rex-direct) da a un rex reclamado.
 
 rex necesita una dirección propia para ver contenido fuera de casa o para otro hogar. La forma más sencilla es un solo reenvío de puerto ([rex-direct](any-source.md#rex-direct)). Con IPv6 y sin IPv4 pública, usa [rex-direct sobre IPv6](any-source.md#rex-direct-over-ipv6). [Tailscale serve](any-source.md#tailscale-serve) no necesita reenvío de puerto en los dispositivos que ejecutan Tailscale. [Usarlo fuera de tu casa (opcional)](any-source.md#use-it-outside-your-home-optional) compara las opciones.
 
 ### ¿Qué no hace? {#what-does-it-not-do}
 
-No hay tuner ni DVR. La música, la TV en vivo y las fotos necesitan una fuente que las envíe. Consulta [Música con rex](music.md) y [TV en vivo con rex](live-tv.md). zurg envía los cómics como fotos, que Plex Web muestra. Las mezclas de radio y las estaciones de Plexamp no están disponibles. rex no tiene relay, así que el uso remoto necesita su propia dirección ([Úsalo fuera de tu casa](any-source.md#use-it-outside-your-home-optional)).
+No hay sintonizador ni DVR. La música, la TV en vivo y las fotos necesitan una fuente que las envíe. Consulta [Música con rex](music.md) y [TV en vivo con rex](live-tv.md). zurg envía los cómics como fotos, que Plex Web muestra. Las mezclas de radio y las estaciones de Plexamp no están disponibles. rex no tiene relay, así que el uso remoto necesita su propia dirección ([Úsalo fuera de tu casa](any-source.md#use-it-outside-your-home-optional)).
 
 ## Después de instalar {#after-you-install}
 
@@ -111,7 +111,7 @@ No hay tuner ni DVR. La música, la TV en vivo y las fotos necesitan una fuente 
 
 rex se presenta a las apps y a plex.tv como un Plex Media Server, así que las apps muestran un número de versión de Plex Media Server. Ese número no es el de rex. **Check for Updates** siempre responde que el servidor está actualizado: rex nunca se actualiza solo. Para actualizar rex, descarga una nightly más reciente como se explica en [Actualizar](any-source.md#updating).
 
-### ¿Por qué mi navegador en port 32400/web no abre una biblioteca? {#why-does-my-browser-at-port-32400web-not-open-a-library}
+### ¿Por qué mi navegador en el puerto 32400/web no abre una biblioteca? {#why-does-my-browser-at-port-32400web-not-open-a-library}
 
 rex no tiene una app web propia. Al abrir `http://<rex's LAN IP>:32400/web` se muestra una página de estado breve. Mira el contenido en una app de Plex o en el navegador en [app.plex.tv](https://app.plex.tv).
 

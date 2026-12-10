@@ -4,6 +4,8 @@
 
 For each library backed by zurg, open **Dashboard → Libraries → Manage library**. These settings control how often Jellyfin reads media in the background. Image extraction and intro analysis can read video from your provider even while nobody is watching.
 
+Run the [scan report](library-scan-report.md) to see these settings and task schedules on your server.
+
 | Setting | What to set for a zurg mount |
 |---|---|
 | **Enable trickplay image extraction** | Turn it off to avoid generating seek previews. If you want previews, leave extraction enabled, turn off **Extract trickplay images during the library scan**, and run **Generate Trickplay Images** during a quiet window. |

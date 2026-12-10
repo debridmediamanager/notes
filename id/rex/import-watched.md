@@ -9,8 +9,8 @@ Jalankan sekali dari komputer mana pun di rumah. Setiap orang yang memakai rex b
 
 | Yang Anda butuhkan | Alasannya |
 |---|---|
-| rex sudah disiapkan, dengan library Anda di dalamnya, seperti di [rex dengan aplikasi Anda sendiri](any-source.md), [rex dengan addon Stremio Anda](stremio.md) atau [rex dengan zurg](with-zurg.md) | rex hanya menyalin riwayat ke judul yang sudah ada di library-nya. Jika library Anda masih terisi, jalankan impor lagi nanti: impor hanya menambahkan yang baru |
-| rex nightly **2026.10.31 atau yang lebih baru** | Perbarui seperti di bagian Updating pada [rex's Updating section](any-source.md#updating) |
+| rex sudah disiapkan, dengan library Anda di dalamnya, seperti di [rex dengan aplikasi Anda sendiri](any-source.md), [rex dengan addon Stremio Anda](stremio.md) atau [rex dengan zurg](with-zurg.md) | rex hanya menyalin riwayat ke judul yang sudah ada di library-nya. Jika library Anda masih dalam proses pengisian, jalankan impor lagi nanti: impor hanya menambahkan yang baru |
+| rex nightly **2026.10.31 atau yang lebih baru** | Perbarui seperti di [bagian Updating dari rex](any-source.md#updating) |
 | Server Plex lama Anda, sedang berjalan | rex membaca riwayat dari server tersebut. Nyalakan lagi jika Anda mematikannya saat pindah ke rex |
 | Komputer di jaringan rumah Anda, dengan `curl` | Impor hanya berjalan dari jaringan rumah Anda. Windows 10 dan 11, macOS, dan Linux semuanya sudah memiliki `curl` |
 

@@ -11,7 +11,7 @@ Testado em 25/10/2026 com zurg no Real-Debrid, Plezy e Plex para Android em um P
 **Mantenha o modo de proxy padrão para reprodução com debrid compartilhado.** Redirecionamentos não são um jeito seguro de compartilhar uma conta de debrid:
 
 - **O Real-Debrid acompanha o IP público de cada downloader.** Usar uma mesma conta a partir de vários IPs gera um aviso de compartilhamento, mesmo quando a CDN entrega o arquivo normalmente. Mantenha todo uso dessa conta em um único IP público. Um app remoto baixando diretamente enquanto o rex, ou a fonte, consulta ou converte a partir do IP do servidor viola essa regra; uma reprodução bem-sucedida não prova que está seguro.
-- **Os links de download do TorBox contêm a chave de API completa em `?token=`.** Redirecionar dá a cada cliente e a cada conta de usuário compartilhada acesso total, incluindo exclusão, e não apenas acesso àquele arquivo. Logs do player e o histórico do navegador podem guardar a chave. Não entregue esses links a clientes não confiáveis.
+- **Os links de download do TorBox contêm a chave de API completa em `?token=`.** Redirecionar dá a cada cliente e usuário compartilhado acesso à conta, incluindo exclusão, e não apenas acesso àquele arquivo. Logs do player e o histórico do navegador podem guardar a chave. Não entregue esses links a clientes não confiáveis.
 
 Continue só se esses riscos forem aceitáveis. Manter o modo de proxy padrão do rex significa que o rex segue os redirecionamentos da fonte por conta própria, em vez de entregar o link do provedor ao app.
 
@@ -26,7 +26,7 @@ Continue só se esses riscos forem aceitáveis. Manter o modo de proxy padrão d
 | | `redirect` | `redirect-only` |
 |---|---|---|
 | Um app reproduz o arquivo como ele é | O app baixa do seu provedor | O app baixa do seu provedor |
-| Um app precisa que o arquivo seja convertido (qualidade menor, áudio que ele não consegue tocar, legendas embutidas) | O rex converte, lendo o arquivo da sua fonte como antes | Recusado: o app mostra um erro |
+| Um app precisa que o arquivo seja convertido (qualidade menor, áudio que ele não consegue tocar, legendas gravadas na imagem) | O rex converte, lendo o arquivo da sua fonte como antes | Recusado: o app mostra um erro |
 | Arquivos que sua fonte envia por conta própria, não como link (os arquivos Usenet do zurg, por exemplo) | Reproduz pelo rex como antes | Recusado |
 | Plex Web | Reproduz, pelo rex | Todo arquivo do Real-Debrid é recusado (veja abaixo) |
 

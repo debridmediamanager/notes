@@ -6,7 +6,7 @@ Respostas curtas para o que as pessoas perguntam antes de instalar o rex, e logo
 
 ### O que é o rex? {#what-is-rex}
 
-Um servidor de mídia para os apps oficiais do Plex que não guarda nenhum arquivo. Seus apps veem mais um servidor Plex, com pôsteres, temporadas, histórico de exibição e Continue Assistindo. Uma **fonte** informa ao rex o que existe na biblioteca e entrega cada arquivo. O rex faz o streaming quando você aperta play. Nada é baixado antes.
+Um servidor de mídia para os apps oficiais do Plex que não guarda nenhum arquivo. Seus apps veem mais um servidor Plex, com pôsteres, temporadas, histórico de exibição e Continue Watching. Uma **fonte** informa ao rex o que existe na biblioteca e entrega cada arquivo. O rex faz o streaming quando você aperta play. Nada é baixado antes.
 
 Ele é um servidor próprio. Não é um plugin do Plex Media Server e não precisa de um. Rode-o junto com o Plex se quiser usar os dois. [Instale o rex](any-source.md#step-1-install-rex) explica os nomes e [Migre do Plex para o rex](from-plex.md) cobre as duas rotas.
 
@@ -74,7 +74,7 @@ Uma máquina que fica ligada, rodando Linux (amd64 ou arm64, glibc 2.35 ou mais 
 
 **Disco:** nada para filmes. O rex guarda a biblioteca em `rex.db`. Os downloads e as imagens que a análise gera (prévias de busca, imagens de capítulos) também ficam ao lado dele, se você usar esses recursos.
 
-**Conversão:** só com FFmpeg. Uma placa de vídeo acelera muito: um filme em 1080p convertido em um chip Intel pequeno começa em cerca de 2 segundos. Quais chips o rex usa em cada sistema está em [Por plataforma](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#by-platform): no macOS, a conversão sempre acontece no processador.
+**Conversão:** só com FFmpeg. Um chip gráfico acelera muito: um filme em 1080p convertido em um chip Intel pequeno começa em cerca de 2 segundos. Quais chips o rex usa em cada sistema está em [Por plataforma](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#by-platform): no macOS, a conversão sempre acontece no processador.
 
 ### Ele lê meus arquivos locais? {#does-it-read-my-local-files}
 
@@ -91,7 +91,7 @@ Não. zurg é só uma fonte entre outras. O rex aceita qualquer coisa que fale a
 - [rex com seu próprio app](any-source.md): qualquer app que sirva arquivos via HTTP
 - [rex com seus addons do Stremio](stremio.md): catálogos de addons do Stremio
 - [rex com zurg](with-zurg.md): sua conta de debrid ou Usenet
-- [Criando addons para o rex](addons.md): vídeos caseiros, gravações ou canais, com uma programação sua, e três [tutoriais](addon-home-videos.md) para começar
+- [Criando addons para o rex](addons.md): vídeos caseiros, gravações ou canais, com um programa seu, e três [tutoriais](addon-home-videos.md) para começar
 
 Várias fontes podem preencher as mesmas bibliotecas de Movies e TV.
 
@@ -99,11 +99,11 @@ Várias fontes podem preencher as mesmas bibliotecas de Movies e TV.
 
 Fora de casa? Os apps do Plex na sua rede doméstica encontram o rex sem precisar mexer no roteador. O app.plex.tv também funciona pelo endereço HTTPS que o [rex-direct](any-source.md#rex-direct) gera para um rex reivindicado.
 
-O rex precisa de um endereço próprio para assistir fora de casa ou para outra residência. O caminho mais simples é um único port forward ([rex-direct](any-source.md#rex-direct)). Com IPv6 e sem IPv4 público, use o [rex-direct sobre IPv6](any-source.md#rex-direct-over-ipv6). O [Tailscale serve](any-source.md#tailscale-serve) não precisa de port forward nos dispositivos que rodam Tailscale. [Use it outside your home](any-source.md#use-it-outside-your-home-optional) compara as opções.
+O rex precisa de um endereço próprio para assistir fora de casa ou para outra residência. O caminho mais simples é um único port forward ([rex-direct](any-source.md#rex-direct)). Com IPv6 e sem IPv4 público, use o [rex-direct via IPv6](any-source.md#rex-direct-over-ipv6). O [Tailscale serve](any-source.md#tailscale-serve) não precisa de port forward nos dispositivos que rodam Tailscale. [Use fora de casa](any-source.md#use-it-outside-your-home-optional) compara as opções.
 
 ### O que ele não faz? {#what-does-it-not-do}
 
-There is no tuner or DVR. Música, TV ao vivo e fotos precisam de uma fonte que as envie. Veja [Música com o rex](music.md) e [TV ao vivo com o rex](live-tv.md). O zurg envia quadrinhos como fotos, que o Plex Web mostra. Mixes e estações de rádio do Plexamp estão ausentes. O rex não tem relay, então o uso remoto precisa do próprio endereço ([Use it outside your home](any-source.md#use-it-outside-your-home-optional)).
+Não há sintonizador nem DVR. Música, TV ao vivo e fotos precisam de uma fonte que as envie. Veja [Música com o rex](music.md) e [TV ao vivo com o rex](live-tv.md). O zurg envia quadrinhos como fotos, que o Plex Web mostra. Mixes e estações de rádio do Plexamp estão ausentes. O rex não tem relay, então o uso remoto precisa do próprio endereço ([Use-o fora de casa](any-source.md#use-it-outside-your-home-optional)).
 
 ## Depois de instalar {#after-you-install}
 

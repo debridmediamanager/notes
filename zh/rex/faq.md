@@ -6,7 +6,7 @@
 
 ### 什么是 rex？ {#what-is-rex}
 
-A 媒体服务器，供官方 Plex 应用使用，本身不存储任何文件。你的应用会把它看作又一个 Plex 服务器，能看到海报、季、观看历史和“继续观看”。**source**（源）负责告诉 rex 库里有什么，并提供每个文件。按下播放时，rex 直接串流播放，无需先下载。
+一个媒体服务器，供官方 Plex 应用使用，本身不存储任何文件。你的应用会把它看作又一个 Plex 服务器，能看到海报、季、观看历史和“继续观看”。**source**（源）负责告诉 rex 库里有什么，并提供每个文件。按下播放时，rex 直接串流播放，无需先下载。
 
 它是一个独立的服务器，不是 Plex Media Server 插件，也不需要 Plex Media Server。如果你想两者并用，可以把它和 Plex 一起运行。[安装 rex](any-source.md#step-1-install-rex) 解释了各个名称，[从 Plex 迁移到 rex](from-plex.md) 则介绍了两种方式。
 
@@ -29,7 +29,7 @@ rex 不是 Plex 开发的，Plex 可能会对注册它的账号采取措施。�
 
 ### 哪些 Plex 应用可以用？ {#which-plex-apps-work}
 
-Each Plex app's rex 测试进度：
+各个 Plex 应用与 rex 配合的测试进度：
 
 | 应用 | 测试情况 |
 |---|---|
@@ -46,7 +46,7 @@ Each Plex app's rex 测试进度：
 | 智能电视应用（Samsung、LG 等） | 尚未测试 |
 | Infuse | 尚未测试 |
 
-离开家的时候，我只测试过 Plex Web。
+在外使用（远程播放）的情况下，只测试过 Plex Web。
 
 ### 能播放 4K、HDR 和杜比视界吗？ {#does-it-play-4k-hdr-and-dolby-vision}
 

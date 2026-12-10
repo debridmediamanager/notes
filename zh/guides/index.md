@@ -31,21 +31,22 @@
 
 ## zurg
 
-- [将 Real-Debrid 挂载为硬盘](../zurg/guides/mount-real-debrid.md)
-- [TorBox 配合 Jellyfin](../zurg/guides/torbox-jellyfin.md)
+- [将 Real-Debrid 挂载为驱动器](../zurg/guides/mount-real-debrid.md)
+- [TorBox 与 Jellyfin](../zurg/guides/torbox-jellyfin.md)
 - [在 Plex 中串流 Usenet](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
 - [Sonarr 与 Radarr 用于 Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr 与 Radarr 用于种子](../zurg/guides/sonarr-radarr-torrents.md)
 - [Sonarr 与 Radarr 中的列表](../zurg/guides/import-lists.md)
 - [zurg 为 Sonarr 与 Radarr 搜索](../zurg/guides/sonarr-radarr-fetch.md)
-- [使用 Bazarr 添加字幕](../zurg/guides/subtitles.md)
+- [使用 Bazarr 获取字幕](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_magic\_\_](../zurg/guides/magic.md)
 - [重命名](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [一个 Docker Compose 文件](../zurg/guides/docker-compose.md)：在同一台 Linux 机器上运行 zurg、Plex Media Server 和 rex
+- [一个 Docker Compose 文件](../zurg/guides/docker-compose.md)：在一台 Linux 机器上运行 zurg、Plex Media Server 和 rex
 - [Jellyfin](../zurg/guides/jellyfin.md)
+- [Jellyfin 与 Emby 扫描报告](../zurg/guides/library-scan-report.md)
 - [Stremio 插件](../zurg/guides/stremio.md)
 - [Watchlist 与 Seerr](../zurg/guides/acquisition.md)
 - [Plex 观看列表](../zurg/guides/plex-watchlist.md)

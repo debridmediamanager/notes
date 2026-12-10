@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850222865871">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850223208779">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Jellyfin の機能と対応範囲 | DMM + zurg + rex</title>
     <meta name="title" content="Jellyfin の機能と対応範囲 | DMM + zurg + rex">
-    <meta name="description" content="対象の zurg ライブラリごとに、Dashboard → Libraries → Manage library を開きます。これらの設定で、Jellyfin">
+    <meta name="description" content="zurg でマウントした各ライブラリについて、Dashboard → Libraries → Manage library を開きます。これらの設定は、Jellyfin">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/ja/zurg/guides/jellyfin/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ja/zurg/guides/jellyfin/">
     <meta property="og:title" content="Jellyfin の機能と対応範囲 | DMM + zurg + rex">
-    <meta property="og:description" content="対象の zurg ライブラリごとに、Dashboard → Libraries → Manage library を開きます。これらの設定で、Jellyfin">
+    <meta property="og:description" content="zurg でマウントした各ライブラリについて、Dashboard → Libraries → Manage library を開きます。これらの設定は、Jellyfin">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="ja_JP">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ja/zurg/guides/jellyfin/">
     <meta name="twitter:title" content="Jellyfin の機能と対応範囲 | DMM + zurg + rex">
-    <meta name="twitter:description" content="対象の zurg ライブラリごとに、Dashboard → Libraries → Manage library を開きます。これらの設定で、Jellyfin">
+    <meta name="twitter:description" content="zurg でマウントした各ライブラリについて、Dashboard → Libraries → Manage library を開きます。これらの設定は、Jellyfin">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/ja/zurg/guides/jellyfin.md">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850222865871" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850223208779" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850222865871" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850223208779" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850222865871" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850223208779" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -412,48 +412,49 @@
                 <!-- Page content  -->
 <h1 id="jellyfin-features--capabilities">Jellyfin の機能と対応範囲</h1>
 <h2 id="scan-settings-for-a-zurg-mount">zurg マウントのスキャン設定</h2>
-<p>対象の zurg ライブラリごとに、<strong>Dashboard → Libraries → Manage library</strong> を開きます。これらの設定で、Jellyfin がバックグラウンドでメディアを読み込む頻度を制御します。画像の抽出やイントロ解析は、誰も視聴していなくても、プロバイダーから動画を読み込むことがあります。</p>
-<retype-table copy-text="| 設定 | zurg マウントでの推奨設定 |
+<p>zurg でマウントした各ライブラリについて、<strong>Dashboard → Libraries → Manage library</strong> を開きます。これらの設定は、Jellyfin がバックグラウンドでメディアを読み込む頻度を制御します。画像の抽出やイントロ解析は、誰も視聴していなくてもプロバイダーから動画を読み込むことがあります。</p>
+<p><a href="../library-scan-report/">スキャンレポート</a> を実行すると、サーバー上のこれらの設定とタスクのスケジュールを確認できます。</p>
+<retype-table copy-text="| 設定 | zurg マウントの場合の設定 |
 |---|---|
-| **Enable trickplay image extraction** | シークプレビューの生成を避けたい場合はオフにします。プレビューが欲しい場合は抽出を有効のままにして、**Extract trickplay images during the library scan** をオフにし、空いている時間帯に **Generate Trickplay Images** を実行します。 |
-| **Enable chapter image extraction** | チャプターのサムネイル生成を避けたい場合はオフにします。サムネイルが欲しい場合は **Extract chapter images during the library scan** をオフにし、**Extract Chapter Images** を別途スケジュールします。 |
-| **Enable real time monitoring** | rclone マウントの場合はオフにします。接続された zurg が、どのパスが変更されたかを Jellyfin に伝えられます。 |
-| **Intro Skipper**（インストールしている場合） | **Dashboard → Scheduled Tasks** の **Detect and Analyze Media Segments** を確認します。使用している場合は、イントロとエンディングの解析に専用の空いている時間帯を設定します。 |
-| **Dashboard → Scheduled Tasks** の **Scan Media Library** | Jellyfin が見逃した変更に備えて、定期的なスキャンを残しておきます。このサーバー全体に影響するジョブなので、空いている時間を選びます。 |">
+| **Enable trickplay image extraction** | シークプレビューの生成を避けるならオフにします。プレビューが欲しい場合は、抽出を有効のままにして **Extract trickplay images during the library scan** をオフにし、空いている時間帯に **Generate Trickplay Images** を実行します。 |
+| **Enable chapter image extraction** | チャプターのサムネイル生成を避けるならオフにします。サムネイルが欲しい場合は **Extract chapter images during the library scan** をオフにし、**Extract Chapter Images** を別途スケジュールします。 |
+| **Enable real time monitoring** | rclone マウントの場合はオフにします。接続された zurg が、変更されたパスを Jellyfin に知らせることができます。 |
+| **Intro Skipper**（インストールしている場合） | **Dashboard → Scheduled Tasks** の **Detect and Analyze Media Segments** を確認します。イントロとエンディングの解析を使っている場合は、専用の空いている時間帯を設けてください。 |
+| **Scan Media Library**（**Dashboard → Scheduled Tasks** 内） | Jellyfin が見逃した変更に備えて、定期スキャンを残しておきます。サーバー全体に関わるこのジョブは、負荷の少ない時間を選んでください。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>設定</th>
-<th>zurg マウントでの推奨設定</th>
+<th>zurg マウントの場合の設定</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Enable trickplay image extraction</strong></td>
-<td>シークプレビューの生成を避けたい場合はオフにします。プレビューが欲しい場合は抽出を有効のままにして、<strong>Extract trickplay images during the library scan</strong> をオフにし、空いている時間帯に <strong>Generate Trickplay Images</strong> を実行します。</td>
+<td>シークプレビューの生成を避けるならオフにします。プレビューが欲しい場合は、抽出を有効のままにして <strong>Extract trickplay images during the library scan</strong> をオフにし、空いている時間帯に <strong>Generate Trickplay Images</strong> を実行します。</td>
 </tr>
 <tr>
 <td><strong>Enable chapter image extraction</strong></td>
-<td>チャプターのサムネイル生成を避けたい場合はオフにします。サムネイルが欲しい場合は <strong>Extract chapter images during the library scan</strong> をオフにし、<strong>Extract Chapter Images</strong> を別途スケジュールします。</td>
+<td>チャプターのサムネイル生成を避けるならオフにします。サムネイルが欲しい場合は <strong>Extract chapter images during the library scan</strong> をオフにし、<strong>Extract Chapter Images</strong> を別途スケジュールします。</td>
 </tr>
 <tr>
 <td><strong>Enable real time monitoring</strong></td>
-<td>rclone マウントの場合はオフにします。接続された zurg が、どのパスが変更されたかを Jellyfin に伝えられます。</td>
+<td>rclone マウントの場合はオフにします。接続された zurg が、変更されたパスを Jellyfin に知らせることができます。</td>
 </tr>
 <tr>
 <td><strong>Intro Skipper</strong>（インストールしている場合）</td>
-<td><strong>Dashboard → Scheduled Tasks</strong> の <strong>Detect and Analyze Media Segments</strong> を確認します。使用している場合は、イントロとエンディングの解析に専用の空いている時間帯を設定します。</td>
+<td><strong>Dashboard → Scheduled Tasks</strong> の <strong>Detect and Analyze Media Segments</strong> を確認します。イントロとエンディングの解析を使っている場合は、専用の空いている時間帯を設けてください。</td>
 </tr>
 <tr>
-<td><strong>Dashboard → Scheduled Tasks</strong> の <strong>Scan Media Library</strong></td>
-<td>Jellyfin が見逃した変更に備えて、定期的なスキャンを残しておきます。このサーバー全体に影響するジョブなので、空いている時間を選びます。</td>
+<td><strong>Scan Media Library</strong>（<strong>Dashboard → Scheduled Tasks</strong> 内）</td>
+<td>Jellyfin が見逃した変更に備えて、定期スキャンを残しておきます。サーバー全体に関わるこのジョブは、負荷の少ない時間を選んでください。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>すべてのオプションについては、Jellyfin の <a href="https://jellyfin.org/docs/general/server/metadata/chapter-images/">チャプター画像の設定</a>、<a href="https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring">リアルタイム監視の注意事項</a>、<a href="https://jellyfin.org/docs/general/server/tasks/">スケジュールタスクのガイド</a> を参照してください。このプラグインの解析タスクについては、<a href="https://github.com/intro-skipper/intro-skipper/wiki/Installation">Intro Skipper セットアップガイド</a> を参照してください。</p>
+<p>すべてのオプションについては、Jellyfin の <a href="https://jellyfin.org/docs/general/server/metadata/chapter-images/">チャプター画像の設定</a>、<a href="https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring">リアルタイム監視に関する注意事項</a>、<a href="https://jellyfin.org/docs/general/server/tasks/">スケジュールタスクのガイド</a> に従ってください。Intro Skipper のタスクについては、<a href="https://github.com/intro-skipper/intro-skipper/wiki/Installation">Intro Skipper のセットアップガイド</a> を参照してください。</p>
 <h2 id="configuration--storage">設定とストレージ</h2>
 <ul>
 <li>設定キー（<a href="../../reference/config/"><code translate="no" v-pre>config.md</code></a>、<code translate="no" v-pre>config.example.yml</code>）：<code translate="no" v-pre>jellyfin_server_url</code>（string、デフォルトは <code translate="no" v-pre>&quot;&quot;</code>）と <code translate="no" v-pre>jellyfin_token</code>（string、デフォルトは <code translate="no" v-pre>&quot;&quot;</code>）。どちらも <code translate="no" v-pre>config.example.yml</code> ではコメントアウトされた状態で同梱されており、<code translate="no" v-pre>config.simple.yml</code> には含まれていません。<code translate="no" v-pre>mount_path</code> を設定しないと、Jellyfin を含むメディアスキャンが無効になります（<code translate="no" v-pre>pkg/scan/scanner.go</code>）。</li>
@@ -532,10 +533,10 @@
                     </div>
             
                     <div class="w-1/2">
-                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../zurg/guides/local-libraries/">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../zurg/guides/library-scan-report/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">次へ</span>
-                                <span class="block mt-1">ローカルライブラリ</span>
+                                <span class="block mt-1">Jellyfin と Emby のスキャンレポート</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>

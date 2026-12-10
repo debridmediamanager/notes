@@ -38,14 +38,15 @@ Jede Anleitung auf dieser Seite, nach Projekt sortiert.
 - [Sonarr & Radarr für Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr & Radarr für Torrents](../zurg/guides/sonarr-radarr-torrents.md)
 - [Listen in Sonarr & Radarr](../zurg/guides/import-lists.md)
-- [zurg sucht für Sonarr & Radarr](../zurg/guides/sonarr-radarr-fetch.md)
+- [zurg-Suche für Sonarr & Radarr](../zurg/guides/sonarr-radarr-fetch.md)
 - [Untertitel mit Bazarr](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_Magie\_\_](../zurg/guides/magic.md)
-- [Umbenennung](../zurg/guides/renaming.md)
+- [Umbenennen](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [Eine Docker-Compose-Datei](../zurg/guides/docker-compose.md): zurg, Plex Media Server und rex auf einem Linux-Rechner
+- [Eine Docker-Compose-Datei](../zurg/guides/docker-compose.md): zurg, Plex Media Server und rex auf einer Linux-Maschine
 - [Jellyfin](../zurg/guides/jellyfin.md)
+- [Bericht zum Bibliotheksscan für Jellyfin und Emby](../zurg/guides/library-scan-report.md)
 - [Das Stremio-Addon](../zurg/guides/stremio.md)
 - [Watchlist und Seerr](../zurg/guides/acquisition.md)
 - [Plex-Watchlist](../zurg/guides/plex-watchlist.md)

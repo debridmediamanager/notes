@@ -2,17 +2,19 @@
 
 ## Configurações de varredura para uma montagem do zurg {#scan-settings-for-a-zurg-mount}
 
-Para cada biblioteca alimentada pelo zurg, abra **Dashboard → Libraries → Manage library**. Essas configurações controlam com que frequência o Jellyfin lê a mídia em segundo plano. A extração de imagens e a análise de introduções podem ler o vídeo do seu provedor mesmo quando ninguém está assistindo.
+Para cada biblioteca ligada ao zurg, abra **Dashboard → Libraries → Manage library**. Essas configurações controlam a frequência com que o Jellyfin lê a mídia em segundo plano. A extração de imagens e a análise de intros podem ler o vídeo do seu provedor mesmo quando ninguém está assistindo.
+
+Execute o [relatório de varredura](library-scan-report.md) para ver essas configurações e os agendamentos de tarefas no seu servidor.
 
 | Configuração | O que definir para um mount do zurg |
 |---|---|
 | **Enable trickplay image extraction** | Desative para evitar a geração de prévias de busca. Se quiser as prévias, mantenha a extração ativada, desative **Extract trickplay images during the library scan** e execute **Generate Trickplay Images** em um horário tranquilo. |
 | **Enable chapter image extraction** | Desative para evitar a geração de miniaturas de capítulos. Se quiser as miniaturas, desative **Extract chapter images during the library scan** e agende **Extract Chapter Images** separadamente. |
 | **Enable real time monitoring** | Desative para um mount do rclone. Um zurg conectado pode informar ao Jellyfin quais caminhos mudaram. |
-| **Intro Skipper**, se estiver instalado | Revise **Detect and Analyze Media Segments** em **Dashboard → Scheduled Tasks**. Dê à análise de introduções e créditos sua própria janela tranquila, se você a usar. |
-| **Scan Media Library** em **Dashboard → Scheduled Tasks** | Mantenha uma varredura periódica como alternativa para mudanças que o Jellyfin tenha perdido. Escolha um horário tranquilo para esta tarefa em todo o servidor. |
+| **Intro Skipper**, se instalado | Revise **Detect and Analyze Media Segments** em **Dashboard → Scheduled Tasks**. Dê à análise de intros e créditos sua própria janela tranquila, se você usá-la. |
+| **Scan Media Library** em **Dashboard → Scheduled Tasks** | Mantenha uma varredura periódica como alternativa para mudanças que o Jellyfin tenha perdido. Escolha um horário tranquilo para esta tarefa de todo o servidor. |
 
-Siga os [ajustes de imagens de capítulos](https://jellyfin.org/docs/general/server/metadata/chapter-images/), as [notas sobre monitoramento em tempo real](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) e o [guia de tarefas agendadas](https://jellyfin.org/docs/general/server/tasks/) do Jellyfin para ver todas as opções. O [guia de instalação do Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) explica a tarefa de análise desse plugin.
+Siga as [configurações de imagens de capítulos](https://jellyfin.org/docs/general/server/metadata/chapter-images/), as [notas sobre monitoramento em tempo real](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) e o [guia de tarefas agendadas](https://jellyfin.org/docs/general/server/tasks/) do Jellyfin para ver todas as opções. O [guia de instalação do Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) cobre a tarefa de análise desse plugin.
 
 ## Configuração e armazenamento {#configuration--storage}
 - Chaves de config ([`config.md`](../reference/config.md), `config.example.yml`): `jellyfin_server_url` (string, padrão `""`), `jellyfin_token` (string, padrão `""`). As duas vêm comentadas no `config.example.yml` e não existem no `config.simple.yml`. `mount_path` precisa estar definido, senão a escaneamento de mídia (incluindo o Jellyfin) fica desativada (`pkg/scan/scanner.go`).

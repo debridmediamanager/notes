@@ -1,4 +1,4 @@
-# 用 rex 配置 Kometa {#kometa-with-rex}
+# Kometa 搭配 rex 使用 {#kometa-with-rex}
 
 [Kometa](https://kometa.wiki) 可以在 Plex 服务器上创建合集、在海报上加标记（4K、HDR、评分），并补全评分和类型信息。rex 会像 Plex 服务器一样响应 Kometa，因此同一份配置也能用于你的 rex 媒体库。
 

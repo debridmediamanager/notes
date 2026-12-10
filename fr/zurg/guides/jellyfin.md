@@ -2,17 +2,19 @@
 
 ## Paramètres d'analyse pour un montage zurg {#scan-settings-for-a-zurg-mount}
 
-Pour chaque bibliothèque alimentée par zurg, ouvrez **Tableau de bord → Bibliothèques → Gérer la bibliothèque**. Ces réglages contrôlent la fréquence à laquelle Jellyfin lit les médias en arrière-plan. L'extraction des images et l'analyse des intros peuvent lire la vidéo depuis votre fournisseur même lorsque personne ne regarde.
+Pour chaque bibliothèque alimentée par zurg, ouvrez **Tableau de bord → Bibliothèques → Gérer la bibliothèque**. Ces paramètres contrôlent la fréquence à laquelle Jellyfin lit les médias en arrière-plan. L'extraction d'images et l'analyse des intros peuvent lire la vidéo depuis votre fournisseur même lorsque personne ne regarde.
 
-| Réglage | Quoi définir pour un point de montage zurg |
+Lancez le [rapport d'analyse](library-scan-report.md) pour voir ces paramètres et les planifications des tâches sur votre serveur.
+
+| Paramètre | Valeur à définir pour un montage zurg |
 |---|---|
 | **Enable trickplay image extraction** | Désactivez-le pour éviter de générer des aperçus de recherche. Si vous voulez des aperçus, laissez l'extraction activée, désactivez **Extract trickplay images during the library scan**, puis lancez **Generate Trickplay Images** pendant une période calme. |
 | **Enable chapter image extraction** | Désactivez-le pour éviter de générer des vignettes de chapitres. Si vous voulez des vignettes, désactivez **Extract chapter images during the library scan** et planifiez **Extract Chapter Images** séparément. |
-| **Enable real time monitoring** | Désactivez-le pour un point de montage rclone. Un zurg connecté peut indiquer à Jellyfin quels chemins ont changé. |
-| **Intro Skipper**, si installé | Vérifiez **Detect and Analyze Media Segments** dans **Tableau de bord → Tâches planifiées**. Accordez à l'analyse des intros et des génériques sa propre plage calme si vous l'utilisez. |
+| **Enable real time monitoring** | Désactivez-le pour un montage rclone. Un zurg connecté peut indiquer à Jellyfin quels chemins ont changé. |
+| **Intro Skipper**, si installé | Vérifiez **Detect and Analyze Media Segments** dans **Tableau de bord → Tâches planifiées**. Donnez à l'analyse des intros et des génériques sa propre période calme si vous l'utilisez. |
 | **Scan Media Library** dans **Tableau de bord → Tâches planifiées** | Gardez une analyse périodique comme solution de secours pour les changements que Jellyfin aurait manqués. Choisissez une heure calme pour cette tâche à l'échelle du serveur. |
 
-Suivez les [réglages des vignettes de chapitres](https://jellyfin.org/docs/general/server/metadata/chapter-images/), les [notes sur la surveillance en temps réel](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) et le [guide des tâches planifiées](https://jellyfin.org/docs/general/server/tasks/) pour voir toutes les options. Le [guide d'installation d'Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) couvre la tâche d'analyse de ce plugin.
+Suivez les [paramètres des images de chapitres](https://jellyfin.org/docs/general/server/metadata/chapter-images/), les [remarques sur la surveillance en temps réel](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) et le [guide des tâches planifiées](https://jellyfin.org/docs/general/server/tasks/) de Jellyfin pour voir toutes les options. Le [guide d'installation d'Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) explique la tâche d'analyse de ce plugin.
 
 ## Configuration et stockage {#configuration--storage}
 - Clés de configuration ([`config.md`](../reference/config.md), `config.example.yml`) : `jellyfin_server_url` (chaîne, valeur par défaut `""`), `jellyfin_token` (chaîne, valeur par défaut `""`). Les deux sont livrées commentées dans `config.example.yml` et absentes de `config.simple.yml`. `mount_path` doit être défini, sinon l'analyse des médias (Jellyfin compris) est désactivée (`pkg/scan/scanner.go`).

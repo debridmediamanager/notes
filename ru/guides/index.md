@@ -38,14 +38,15 @@
 - [Sonarr и Radarr для Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr и Radarr для торрентов](../zurg/guides/sonarr-radarr-torrents.md)
 - [Списки в Sonarr и Radarr](../zurg/guides/import-lists.md)
-- [zurg ищет для Sonarr и Radarr](../zurg/guides/sonarr-radarr-fetch.md)
+- [Поиск zurg для Sonarr и Radarr](../zurg/guides/sonarr-radarr-fetch.md)
 - [Субтитры с Bazarr](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_magic\_\_](../zurg/guides/magic.md)
 - [Переименование](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [Один файл Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server и rex на одной машине с Linux
+- [Один файл Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server и rex на одной Linux-машине
 - [Jellyfin](../zurg/guides/jellyfin.md)
+- [Отчёт о сканировании библиотек Jellyfin и Emby](../zurg/guides/library-scan-report.md)
 - [Аддон Stremio](../zurg/guides/stremio.md)
 - [Список просмотра и Seerr](../zurg/guides/acquisition.md)
 - [Список просмотра Plex](../zurg/guides/plex-watchlist.md)
