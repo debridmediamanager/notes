@@ -8,7 +8,7 @@ order: 40
 
 zurg+rex is a Plex server on your phone. zurg brings in your debrid accounts and Usenet, and rex serves them to every Plex app in your home, with posters, seasons and watch progress. It runs on a phone, tablet, Android TV, Google TV or Fire TV, with no computer.
 
-It comes with a sponsorship. No sponsorship? [rex for Android](../../rex/android.md) is free and plays what its addons bring.
+The app is free to download and share. Running it needs **zurg 2.0 sponsor access**, from [gatekeeper](https://gatekeeper.debridmediamanager.com/). No sponsorship? [rex for Android](../../rex/android.md) is free and plays what its addons bring.
 
 | The app | In the Plex app | In any other Plex app |
 |---|---|---|
@@ -19,24 +19,22 @@ It comes with a sponsorship. No sponsorship? [rex for Android](../../rex/android
 | You need | Why |
 |---|---|
 | A device with Android 8.0 or newer | Phone, tablet, Android TV, Google TV or Fire TV. Usenet needs a 64-bit device |
-| A sponsorship with your GitHub account linked | The app and its engine download from the sponsor repository. Sponsor and link GitHub on [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
+| zurg 2.0 sponsor access, with your GitHub account linked | The app is free, but its engine (zurg and rex) downloads from the sponsor releases. Sponsor and link GitHub on [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
 | A debrid account or a Usenet account | What zurg brings in. TorBox hosted NZBs (`torbox_nzb`) are not available on Android |
 | A Plex account | rex shows up in the Plex apps signed in to it. A free account is enough |
 | Your DMM API key, from gatekeeper (optional) | With it, more titles get their name and poster |
 
 ## Step 1. Download it
 
-On the device, open the [download page](https://zurg.debridmediamanager.com/download.html#android), signed in to GitHub with your sponsor account, and pick the file for its processor:
+On the device, download the file for its processor. No sign-in is needed, and each link is always the newest nightly:
 
-| Your device | File |
+| Your device | Download |
 |---|---|
-| Most phones, tablets and TV boxes (64-bit) | `android-arm64-v8a.apk` |
-| Older 32-bit phones and TV sticks | `android-armeabi-v7a.apk` |
-| Chromebooks and emulators | `android-x86_64.apk` |
+| Most phones, tablets and TV boxes (64-bit) | [zurg-rex-android-arm64-v8a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-arm64-v8a.apk) |
+| Older 32-bit phones and TV sticks | [zurg-rex-android-armeabi-v7a.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-armeabi-v7a.apk) |
+| Chromebooks and emulators | [zurg-rex-android-x86_64.apk](https://github.com/debridmediamanager/zurg-public/releases/download/android/zurg-rex-android-x86_64.apk) |
 
-One file works on phones and TVs alike.
-
-**GitHub says 404?** The account you are signed in with has no sponsor access yet. If you just sponsored, [accept the invite](https://github.com/debridmediamanager/zurg/invitations) first; invites go out within 15 minutes.
+One file works on phones and TVs alike. The same files are on the [download page](https://zurg.debridmediamanager.com/download.html#android).
 
 ## Step 2. Install it
 
@@ -52,6 +50,8 @@ Open the app. It says **Welcome to zurg+rex.**
 2. **Install the engine.** The engine is zurg and rex themselves, kept in a package of their own so they update apart from the app. Press **Install**. Android asks before installing it: allow it.
 
 **What you should see.** **Add your providers.**
+
+**It says "This GitHub account has no zurg 2.0 sponsor access yet"?** Sponsor and link that GitHub account on [gatekeeper](https://gatekeeper.debridmediamanager.com/). If you just sponsored, [accept the invite](https://github.com/debridmediamanager/zurg/invitations) first; invites go out within 15 minutes. Then press **Sign in with GitHub** again.
 
 ## Step 4. Add your providers
 
