@@ -31,25 +31,26 @@
 
 ## zurg
 
+- [Unraid で Real-Debrid をマウントする](../zurg/setup/unraid.md)。公開されている zurg テンプレートと、読み取り専用のメディアコンテナマウントを使います
 - [Real-Debrid をドライブとしてマウントする](../zurg/guides/mount-real-debrid.md)
-- [TorBox と Jellyfin](../zurg/guides/torbox-jellyfin.md)
+- [TorBox を Jellyfin で使う](../zurg/guides/torbox-jellyfin.md)
 - [Plex で Usenet をストリーミングする](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
-- [Usenet 向け Sonarr & Radarr](../zurg/guides/sonarr-radarr.md)
-- [torrent 向け Sonarr & Radarr](../zurg/guides/sonarr-radarr-torrents.md)
+- [Usenet 向けの Sonarr & Radarr](../zurg/guides/sonarr-radarr.md)
+- [torrent 向けの Sonarr & Radarr](../zurg/guides/sonarr-radarr-torrents.md)
 - [Sonarr & Radarr のリスト](../zurg/guides/import-lists.md)
-- [Sonarr & Radarr 向け zurg の検索](../zurg/guides/sonarr-radarr-fetch.md)
+- [Sonarr & Radarr 向けの zurg 検索](../zurg/guides/sonarr-radarr-fetch.md)
 - [Bazarr で字幕を使う](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_magic\_\_](../zurg/guides/magic.md)
 - [リネーム](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [Docker Compose ファイル 1 つで](../zurg/guides/docker-compose.md): 1 台の Linux マシン上で zurg、Plex Media Server、rex を動かす
+- [Docker Compose ファイル 1 つで構成する](../zurg/guides/docker-compose.md): 1 台の Linux マシン上で zurg、Plex Media Server、rex を動かします
 - [Jellyfin](../zurg/guides/jellyfin.md)
 - [Jellyfin と Emby のスキャンレポート](../zurg/guides/library-scan-report.md)
 - [Stremio アドオン](../zurg/guides/stremio.md)
-- [Watchlist と Seerr](../zurg/guides/acquisition.md)
-- [Plexのウォッチリスト](../zurg/guides/plex-watchlist.md)
+- [ウォッチリストと Seerr](../zurg/guides/acquisition.md)
+- [Plex ウォッチリスト](../zurg/guides/plex-watchlist.md)
 - [DMM の Wanted リスト](../zurg/guides/dmm-wanted.md)
 - [ローカルライブラリ](../zurg/guides/local-libraries.md)
 - [Android と Google TV](../zurg/guides/android.md)

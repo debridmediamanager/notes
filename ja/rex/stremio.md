@@ -15,8 +15,8 @@ DMM のスポンサーシップは不要です。rex と rex-stremio は無料�
 | 必要なもの | 理由 |
 |---|---|
 | rex と rex-stremio を一緒に動かす、常時起動のマシン（Linux または macOS） | rex-stremio は rex と並んで動く Python プログラムです。下のサービス設定は Linux 向けですが、[Docker](#in-docker) でも動きます |
-| Python 3.9 以降、`git`、`ffprobe` | rex は再生前にファイルの中身を知る必要があるため、rex-stremio は各タイトルのストリームを ffprobe で一度チェックします。DMM API キーがあれば、DMM がすでにプローブ結果を持っているトレントのデバッドストリームはこのチェックを省略します。それ以外はプローブされます。 |
-| トレントではなく、リンクを返すストリームアドオン | rex はファイルを再生します。アドオンでデバッドサービスを設定して、リンクを返すようにしてください。 |
+| Python 3.9 以降、`git`、`ffprobe` | rex は再生前にファイルの中身を知る必要があるため、rex-stremio は各タイトルのストリームを ffprobe で一度チェックします。DMM API キーがあれば、DMM がすでにプローブ結果を持っているトレントのdebrid ストリームはこのチェックを省略します。それ以外はプローブされます。 |
+| トレントではなく、リンクを返すストリームアドオン | rex はファイルを再生します。アドオンでdebrid サービスを設定して、リンクを返すようにしてください。 |
 | rex 専用に作った新しい Plex アカウント | rex のセットアップと同じく、rex はこのアカウントに登録され、自分の Plex アカウントと共有されます。 |
 
 ## ステップ 1. rex をインストールして Plex アカウントに追加する {#step-1-install-rex-and-add-it-to-a-plex-account}
@@ -32,7 +32,7 @@ DMM のスポンサーシップは不要です。rex と rex-stremio は無料�
 
 ## ステップ2. rex-stremioをインストールする {#step-2-install-rex-stremio}
 
-**What it does.** rex マシン上の `~/rex-stremio` にrex-stremioをダウンロードして、サービスとして起動します。
+**何をするか。** rex マシン上の `~/rex-stremio` にrex-stremioをダウンロードして、サービスとして起動します。
 
 +++ Linux
 ```bash
@@ -53,7 +53,7 @@ cd ~/rex-stremio && python3 rex_stremio.py
 このTerminalウィンドウを開いたままにしているあいだ、動き続けます。
 +++
 
-**What you should see.** 次のような行が表示されます:
+**表示される内容。** 次のような行が表示されます:
 
 ```
 ... INFO relay and settings on http://127.0.0.1:9982/, 0 catalog(s), rex at http://127.0.0.1:32400
@@ -74,7 +74,7 @@ rex のマシンでブラウザを開き、`http://127.0.0.1:9982/` にアクセ
 2. **Catalogs** の下で、使いたいカタログにチェックを入れます。それぞれのカタログを入れるライブラリの名前を付け、**How many** で取り込む映画、エピソード、チャンネルの数を設定します。1 つのライブラリにカタログごとのコレクションを作りたい場合は、カタログすべてに同じライブラリを指定して、**Catalogs as collections** にチェックを入れてください。
 3. **Streams** の下で、再生したい **Highest resolution** と **Largest file** を設定します。特に指定しない場合は any のままで構いません。
 4. **rex** の下で、アドレスを `http://<rex's LAN IP>:32400` に設定します。
-5. DMM のスポンサーになっている場合は、**DMM** の下に DMM の API キーを貼り付けてください（スポンサーになると [gatekeeper](https://gatekeeper.debridmediamanager.com/) に一度だけ表示されます）。DMM がすでにプローブを持っているトレントの debrid ストリームは、チェックをスキップします。それ以外はチェックされます。rex-stremio がトレントのファイルに対して行ったチェックの結果（通常の HTTP ストリームや HLS プレイリストは除く）は、次のスポンサーのために DMM に送り返されます。送りたくない場合は `config.json` で `share_probes: false` を設定してください。最後に **Save and sync** を押します。
+5. DMM のスポンサーになっている場合は、**DMM** の下に DMM の API キーを貼り付けてください（スポンサーになると [gatekeeper](https://gatekeeper.debridmediamanager.com/) に表示されます）。DMM がすでにプローブを持っているトレントの debrid ストリームは、チェックをスキップします。それ以外はチェックされます。rex-stremio がトレントのファイルに対して行ったチェックの結果（通常の HTTP ストリームや HLS プレイリストは除く）は、次のスポンサーのために DMM に送り返されます。送りたくない場合は `config.json` で `share_probes: false` を設定してください。最後に **Save and sync** を押します。
 
 ![Catalogs、Streams、rex、DMM の各セクションと Save and sync ボタンが表示された rex-stremio の画面](../assets/rex/91-stremio-catalogs-rex.webp)
 
@@ -89,7 +89,7 @@ INFO    FEED stremio upsert: ...
 
 ## ステップ4. 新しいライブラリを共有して視聴する {#step-4-share-the-new-libraries-and-watch}
 
-rex-stremio が作るライブラリは新しいので、自分のアカウントからはまだ見えません。[手順 3](any-source.md#share-it-with-your-own-account) のとおりに、新しく作ったアカウントでサインインして共有し、rex を共有したい人全員にも共有してください。
+rex-stremio が作るライブラリは新しいので、自分のアカウントからはまだ見えません。[手順 3](any-source.md#share-it-with-your-own-account) のとおりに、新しく作ったアカウントでサインインして自分のアカウントと共有し、rex を共有したい人全員にも共有してください。
 
 そのあと、自分の Plex アプリを開いて、何か再生ボタンを押します。その瞬間に rex-stremio がストリームアドオンにリンクを問い合わせ、rex がそれを再生します。外出先で見たいときや app.plex.tv で見たいときは、rex 専用のアドレスを用意してください: [家の外で使う (任意)](any-source.md#use-it-outside-your-home-optional)。
 

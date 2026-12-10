@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850224807881">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850233534935">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850224807881" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850233534935" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850224807881" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850233534935" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850224807881" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850224807881" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850233534935" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850233534935" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -414,8 +414,8 @@
 <h1 id="setup">Configuración</h1>
 <p>El instalador binario es la forma más corta en Linux, macOS y Windows. Docker sigue disponible en un host Linux cuando un contenedor encaja mejor. Docker Desktop en macOS y Windows ejecuta los contenedores en una VM, así que el montaje no aparece en Finder ni en el Explorador de archivos, y rex no puede llegar a zurg: en esos sistemas usa el binario.</p>
 <h2 id="one-line-convenience-installers">Instaladores de una línea</h2>
-<p>Los instaladores descargan la build nightly para sponsors. Hazte sponsor primero en <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. Así tu cuenta de GitHub obtiene acceso.</p>
-<p>Para una instalación nueva de sponsor, elige el comando para tu host:</p>
+<p>El instalador descarga una compilación nightly para patrocinadores. Primero hazte patrocinador en <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. Así se le da acceso a tu cuenta de GitHub.</p>
+<p>Para una instalación nueva para patrocinadores, elige el comando según el host:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-y-macos">
 <template #title>Linux y macOS</template>
@@ -437,14 +437,15 @@
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>El bootstrap revisa los requisitos previos de la plataforma, inicia sesión en GitHub para el acceso de sponsor, descarga la build correspondiente y ejecuta el selector de proveedores. Los binarios y las configuraciones existentes se conservan. Cada guía de abajo también incluye la ruta manual completa.</p>
+<p>El bootstrap comprueba los requisitos previos de la plataforma, inicia sesión en GitHub para verificar el acceso de patrocinador, descarga la compilación que corresponde y ejecuta el selector de proveedores. Los binarios y las configuraciones que ya existan se conservan. Cada guía de abajo también incluye la ruta manual completa.</p>
 <ul>
 <li><a href="linux/">Linux</a></li>
 <li><a href="docker/">Docker</a> (hosts Linux)</li>
+<li><a href="unraid/">Unraid</a> (plantilla pública de Real-Debrid)</li>
 <li><a href="macos/">macOS</a></li>
 <li><a href="windows/">Windows</a></li>
 </ul>
-<p>Una vez instalado zurg, <a href="../providers/">Proveedores</a> explica cómo apuntarlo a una cuenta. Hay una página por servicio con la credencial, la entrada de <code translate="no" v-pre>config.yml</code> y lo que ese servicio hace de forma diferente. Esas páginas están escritas para Docker. En una instalación con binario, la entrada de <code translate="no" v-pre>config.yml</code> del proveedor y los pasos del Dashboard son los mismos. <code translate="no" v-pre>./zurg service restart</code> (<code translate="no" v-pre>.\zurg.exe service restart</code> en Windows) ocupa el lugar de <code translate="no" v-pre>docker compose restart zurg</code>, y la línea <code translate="no" v-pre>docker compose run --rm zurg setup</code> pasa a ser <code translate="no" v-pre>./zurg setup</code> (<code translate="no" v-pre>.\zurg.exe setup</code> en Windows) con los mismos flags, excepto <code translate="no" v-pre>--no-service --skip-downloads --mount-path /zurg_mnt/zurg</code> del contenedor. Un flag <code translate="no" v-pre>--…-file</code> entonces nombra un archivo en tu máquina en lugar de uno bajo <code translate="no" v-pre>/config</code>.</p>
+<p>Una vez instalado zurg, <a href="../providers/">Proveedores</a> explica cómo apuntarlo a una cuenta. Hay una página por servicio con la credencial, la entrada de <code translate="no" v-pre>config.yml</code> y lo que hace diferente ese servicio. Esas páginas están escritas para Docker. En una instalación con binario, la entrada de <code translate="no" v-pre>config.yml</code> del proveedor y los pasos del Dashboard son los mismos, y <code translate="no" v-pre>./zurg service restart</code> (<code translate="no" v-pre>.\zurg.exe service restart</code> en Windows) sustituye a <code translate="no" v-pre>docker compose restart zurg</code>. La línea <code translate="no" v-pre>docker compose run --rm zurg setup</code> se convierte en <code translate="no" v-pre>./zurg setup</code> (<code translate="no" v-pre>.\zurg.exe setup</code> en Windows), con las mismas opciones salvo <code translate="no" v-pre>--no-service --skip-downloads --mount-path /zurg_mnt/zurg</code> del contenedor. Una opción <code translate="no" v-pre>--…-file</code> entonces indica un archivo de tu equipo en lugar de uno dentro de <code translate="no" v-pre>/config</code>.</p>
 
                 
                 <!-- Required only on API pages -->

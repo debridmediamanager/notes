@@ -2,7 +2,7 @@
 
 分享 rex 的方式是通过 Plex 的 **Manage Library Access**，从注册 rex 的账号中分享出去。每个人都用自己的 Plex 账号登录，就能在他们的其他服务器旁边看到 rex，并且保留各自的观看记录。
 
-请先在一个全新的 Plex 账号上设置 rex。可以参考 [使用你自己的应用配置 rex](any-source.md)、[在 Stremio 插件中使用 rex](stremio.md) 或 [配合 zurg 使用 rex](with-zurg.md)。下文中的 **所有者** 指的就是这个账号。
+请先在一个全新的 Plex 账号上设置 rex。可以参考 [使用你自己的应用配置 rex](any-source.md)、[将 rex 与你的 Stremio 插件配合使用](stremio.md) 或 [配合 zurg 使用 rex](with-zurg.md)。下文中的 **所有者** 指的就是这个账号。
 
 ## 谁是谁 {#who-is-who}
 

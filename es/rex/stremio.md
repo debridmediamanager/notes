@@ -24,11 +24,11 @@ Lo que obtienes:
 Sigue [rex con tu propia app](any-source.md):
 
 1. [Paso 1. Instala rex](any-source.md#step-1-install-rex), incluido encontrar la IP LAN de rex. Usa ese nombre en todos los comandos.
-2. [Paso 3. Añádelo a una cuenta de Plex](any-source.md#step-3-add-it-to-a-plex-account): registra rex en la cuenta nueva y compártela con la tuya.
+2. [Paso 3. Añádelo a una cuenta de Plex](any-source.md#step-3-add-it-to-a-plex-account): registra rex en la cuenta nueva y compártelo con la tuya.
 
 Salta los pasos 2 y 4 de esa guía: rex-stremio es tu app.
 
-Los canales en vivo y los addons cuyos streams son listas `.m3u8` solo se reproducen con la conversión de vídeo de rex. Para esos, configura también [Converting video](any-source.md#converting-video-optional) en la máquina de rex. Las películas y episodios servidos como archivos (`.mkv`, `.mp4`) no necesitan nada más.
+Los canales en vivo y los addons cuyos streams son listas `.m3u8` solo se reproducen con la conversión de vídeo de rex. Para esos, configura también [Conversión de vídeo](any-source.md#converting-video-optional) en la máquina de rex. Las películas y episodios servidos como archivos (`.mkv`, `.mp4`) no necesitan nada más.
 
 ## Paso 2. Instala rex-stremio {#step-2-install-rex-stremio}
 
@@ -108,7 +108,7 @@ En macOS, deténlo con Ctrl+C, ejecuta `git pull` en `~/rex-stremio` y vuelve a 
 ## Lo que no puede hacer {#what-it-cannot-do}
 
 - **Los episodios se numeran como los numera Cinemeta.** En algunas series eso no coincide con la numeración de TMDB, que es la que sigue rex, así que un episodio puede acabar en el sitio equivocado.
-- **El conteo cuenta episodios** en un catálogo de series, no series.
+- **How many cuenta episodios** en un catálogo de series, no series.
 - **Activar o desactivar Catalogs as collections** envía los títulos a rex de nuevo como si fueran nuevos, así que puede que lo que ya viste en ellos no se conserve. Decídelo antes de empezar a ver.
 - **Solo se listan catálogos de películas, series y canales**, y ninguno que necesite antes una búsqueda o un género.
 - **Los canales en directo** no se pueden pausar mucho hacia atrás, reanudar más tarde ni marcar como vistos, y solo se reproducen en las apps que piden a rex que los convierta (las apps de Plex y Plezy; Plex Web no está probado). Los canales sin stream funcional o con DRM se dejan fuera.

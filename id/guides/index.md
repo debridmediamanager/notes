@@ -31,7 +31,8 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 
 ## zurg
 
-- [Mount Real-Debrid sebagai drive](../zurg/guides/mount-real-debrid.md)
+- [Pasang Real-Debrid di Unraid](../zurg/setup/unraid.md) dengan template zurg publik dan mount container media secara read-only
+- [Pasang Real-Debrid sebagai drive](../zurg/guides/mount-real-debrid.md)
 - [TorBox dengan Jellyfin](../zurg/guides/torbox-jellyfin.md)
 - [Streaming Usenet di Plex](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
@@ -44,14 +45,14 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 - [\_\_sihir\_\_](../zurg/guides/magic.md)
 - [Penamaan ulang](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [Satu file Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server dan rex dalam satu mesin Linux
+- [Satu file Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server, dan rex dalam satu mesin Linux
 - [Jellyfin](../zurg/guides/jellyfin.md)
 - [Laporan pemindaian Jellyfin dan Emby](../zurg/guides/library-scan-report.md)
 - [Addon Stremio](../zurg/guides/stremio.md)
 - [Daftar tontonan dan Seerr](../zurg/guides/acquisition.md)
 - [Daftar tontonan Plex](../zurg/guides/plex-watchlist.md)
 - [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md)
-- [Library lokal](../zurg/guides/local-libraries.md)
+- [Pustaka lokal](../zurg/guides/local-libraries.md)
 - [Android dan Google TV](../zurg/guides/android.md)
 - [Migrasi dari alat lain](../zurg/migrate/index.md)
 

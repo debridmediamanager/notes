@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850224825781">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850233547277">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850224825781" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850233547277" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850224825781" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850233547277" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850224825781" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850224825781" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850233547277" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850233547277" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -414,8 +414,8 @@
 <h1 id="setup">Configuration</h1>
 <p>L&#x27;installeur binaire est le chemin le plus court sous Linux, macOS et Windows. Docker reste disponible sur un hôte Linux lorsqu&#x27;un conteneur convient mieux. Docker Desktop sur macOS et Windows exécute les conteneurs dans une VM, donc le montage ne peut pas apparaître dans le Finder ou l&#x27;Explorateur, et rex ne peut pas atteindre zurg : utilisez le binaire dans ce cas.</p>
 <h2 id="one-line-convenience-installers">Installateurs en une ligne</h2>
-<p>Les installateurs téléchargent une version nightly réservée aux sponsors. Devenez d&#x27;abord sponsor sur <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. Cela donne accès à votre compte GitHub.</p>
-<p>Pour une première installation sponsor, choisissez la commande correspondant à votre système :</p>
+<p>Le programme d&#x27;installation télécharge une version nightly réservée aux sponsors. Devenez d&#x27;abord sponsor sur <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. Votre compte GitHub obtient ainsi l&#x27;accès.</p>
+<p>Pour une nouvelle installation pour sponsor, choisissez la commande correspondant à votre hôte :</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-et-macos">
 <template #title>Linux et macOS</template>
@@ -423,8 +423,8 @@
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/install.sh | bash</code></pre>
 </doc-codeblock></div>
 </doc-tab>
-<doc-tab v-cloak id="docker-sous-linux">
-<template #title>Docker sous Linux</template>
+<doc-tab v-cloak id="docker-sur-linux">
+<template #title>Docker sur Linux</template>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/install-docker.sh | bash</code></pre>
 </doc-codeblock></div>
@@ -437,14 +437,15 @@
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>Le bootstrap vérifie les prérequis de la plateforme, se connecte à GitHub pour l&#x27;accès sponsor, télécharge la version correspondante et lance le sélecteur de fournisseur. Les binaires et configurations existants sont conservés. Chaque guide ci-dessous décrit aussi la méthode manuelle complète.</p>
+<p>Le bootstrap vérifie les prérequis de la plateforme, se connecte à GitHub pour l&#x27;accès sponsor, télécharge le build correspondant et lance le sélecteur de fournisseur. Les binaires et configurations existants sont conservés. Chaque guide ci-dessous couvre aussi la procédure manuelle complète.</p>
 <ul>
 <li><a href="linux/">Linux</a></li>
 <li><a href="docker/">Docker</a> (hôtes Linux)</li>
+<li><a href="unraid/">Unraid</a> (modèle public Real-Debrid)</li>
 <li><a href="macos/">macOS</a></li>
 <li><a href="windows/">Windows</a></li>
 </ul>
-<p>Une fois zurg installé, <a href="../providers/">Fournisseurs</a> explique comment le relier à un compte. Il y a une page par service, avec les identifiants, l&#x27;entrée <code translate="no" v-pre>config.yml</code> et ce que ce service fait différemment. Ces pages sont écrites pour Docker. Avec une installation par binaire, l&#x27;entrée <code translate="no" v-pre>config.yml</code> du fournisseur et les étapes du Dashboard sont les mêmes, mais <code translate="no" v-pre>./zurg service restart</code> (<code translate="no" v-pre>.\zurg.exe service restart</code> sous Windows) remplace <code translate="no" v-pre>docker compose restart zurg</code>. La ligne <code translate="no" v-pre>docker compose run --rm zurg setup</code> devient <code translate="no" v-pre>./zurg setup</code> (<code translate="no" v-pre>.\zurg.exe setup</code> sous Windows), avec les mêmes options, sauf <code translate="no" v-pre>--no-service --skip-downloads --mount-path /zurg_mnt/zurg</code> qui sont propres au conteneur. Un drapeau <code translate="no" v-pre>--…-file</code> désigne alors un fichier sur votre machine au lieu d&#x27;un fichier situé sous <code translate="no" v-pre>/config</code>.</p>
+<p>Une fois zurg installé, <a href="../providers/">Fournisseurs</a> explique comment le connecter à un compte. Il existe une page par service, avec l&#x27;identifiant, l&#x27;entrée <code translate="no" v-pre>config.yml</code> et ce que fait ce service de différent. Ces pages sont rédigées pour Docker. Pour une installation par binaire, l&#x27;entrée <code translate="no" v-pre>config.yml</code> du fournisseur et les étapes du Dashboard sont identiques. <code translate="no" v-pre>./zurg service restart</code> (<code translate="no" v-pre>.\zurg.exe service restart</code> sous Windows) remplace <code translate="no" v-pre>docker compose restart zurg</code>. La ligne <code translate="no" v-pre>docker compose run --rm zurg setup</code> devient <code translate="no" v-pre>./zurg setup</code> (<code translate="no" v-pre>.\zurg.exe setup</code> sous Windows), avec les mêmes options, à l&#x27;exception de <code translate="no" v-pre>--no-service --skip-downloads --mount-path /zurg_mnt/zurg</code> propres au conteneur. Une option <code translate="no" v-pre>--…-file</code> désigne alors un fichier sur votre machine au lieu d&#x27;un fichier situé sous <code translate="no" v-pre>/config</code>.</p>
 
                 
                 <!-- Required only on API pages -->

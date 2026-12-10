@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850224898796">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850233596217">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850224898796" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850233596217" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850224898796" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850233596217" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850224898796" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850224898796" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850233596217" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850233596217" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -414,8 +414,8 @@
 <h1 id="setup">Настройка</h1>
 <p>Бинарный установщик — самый короткий путь на Linux, macOS и Windows. Docker по-прежнему доступен на Linux-хосте, если контейнер подходит лучше. Docker Desktop на macOS и Windows запускает контейнеры в виртуальной машине, поэтому монтирование не появится в Finder или Explorer, а rex не сможет достучаться до zurg: там используйте бинарный файл.</p>
 <h2 id="one-line-convenience-installers">Установщики одной командой</h2>
-<p>Установщики скачивают ночные сборки для спонсоров. Сначала станьте спонсором на <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. Это даёт доступ вашему аккаунту GitHub.</p>
-<p>Для новой установки для спонсоров выберите команду для вашей системы:</p>
+<p>Установщики скачивают ночную сборку для спонсоров. Сначала станьте спонсором на <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. Это даст вашему аккаунту GitHub доступ.</p>
+<p>Для новой установки спонсорской версии выберите команду для своей системы:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-и-macos">
 <template #title>Linux и macOS</template>
@@ -437,14 +437,15 @@
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>Установочный скрипт проверяет требования платформы, входит в GitHub для доступа спонсора, скачивает подходящую сборку и запускает выбор провайдера. Существующие бинарники и конфиги сохраняются. В каждом руководстве ниже также приведён полный ручной путь установки.</p>
+<p>Загрузчик проверяет требования платформы, входит в GitHub для проверки доступа спонсора, скачивает подходящую сборку и запускает выбор провайдера. Уже установленные бинарные файлы и конфигурации сохраняются. В каждом руководстве ниже также описан полный ручной способ установки.</p>
 <ul>
 <li><a href="linux/">Linux</a></li>
 <li><a href="docker/">Docker</a> (хосты Linux)</li>
+<li><a href="unraid/">Unraid</a> (публичный шаблон Real-Debrid)</li>
 <li><a href="macos/">macOS</a></li>
 <li><a href="windows/">Windows</a></li>
 </ul>
-<p>После установки zurg раздел <a href="../providers/">Провайдеры</a> расскажет, как подключить его к аккаунту. Для каждого сервиса есть отдельная страница с учётными данными, записью в <code translate="no" v-pre>config.yml</code> и описанием того, чем этот сервис отличается. Эти страницы написаны для Docker. При установке из бинарников запись <code translate="no" v-pre>config.yml</code> провайдера и шаги в Dashboard те же. Вместо <code translate="no" v-pre>docker compose restart zurg</code> используйте <code translate="no" v-pre>./zurg service restart</code> (<code translate="no" v-pre>.\zurg.exe service restart</code> в Windows). Строка <code translate="no" v-pre>docker compose run --rm zurg setup</code> превращается в <code translate="no" v-pre>./zurg setup</code> (<code translate="no" v-pre>.\zurg.exe setup</code> в Windows) с теми же флагами, кроме флагов контейнера <code translate="no" v-pre>--no-service --skip-downloads --mount-path /zurg_mnt/zurg</code>. Флаг <code translate="no" v-pre>--…-file</code> тогда указывает на файл на вашем компьютере, а не на файл внутри <code translate="no" v-pre>/config</code>.</p>
+<p>Когда zurg установлен, на странице <a href="../providers/">Провайдеры</a> описано, как подключить его к аккаунту. Для каждого сервиса есть отдельная страница с учетными данными, записью в <code translate="no" v-pre>config.yml</code> и описанием того, чем этот сервис отличается. Эти страницы написаны для Docker. При установке из бинарного файла запись провайдера в <code translate="no" v-pre>config.yml</code> и шаги в Dashboard те же, а вместо <code translate="no" v-pre>docker compose restart zurg</code> используйте <code translate="no" v-pre>./zurg service restart</code> (<code translate="no" v-pre>.\zurg.exe service restart</code> в Windows). Строка <code translate="no" v-pre>docker compose run --rm zurg setup</code> превращается в <code translate="no" v-pre>./zurg setup</code> (<code translate="no" v-pre>.\zurg.exe setup</code> в Windows) с теми же флагами, кроме флагов контейнера <code translate="no" v-pre>--no-service --skip-downloads --mount-path /zurg_mnt/zurg</code>. Флаг вида <code translate="no" v-pre>--…-file</code> в этом случае указывает на файл на вашем компьютере, а не на файл в <code translate="no" v-pre>/config</code>.</p>
 
                 
                 <!-- Required only on API pages -->

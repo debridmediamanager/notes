@@ -31,9 +31,10 @@ Cada guía de este sitio, por proyecto.
 
 ## zurg
 
-- [Montar Real-Debrid como una unidad](../zurg/guides/mount-real-debrid.md)
+- [Montar Real-Debrid en Unraid](../zurg/setup/unraid.md) con la plantilla pública de zurg y un montaje de contenedor de medios de solo lectura
+- [Montar Real-Debrid como unidad](../zurg/guides/mount-real-debrid.md)
 - [TorBox con Jellyfin](../zurg/guides/torbox-jellyfin.md)
-- [Reproducir Usenet en Plex](../zurg/guides/usenet-plex.md)
+- [Transmitir Usenet en Plex](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
 - [Sonarr y Radarr para Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr y Radarr para torrents](../zurg/guides/sonarr-radarr-torrents.md)
@@ -44,9 +45,9 @@ Cada guía de este sitio, por proyecto.
 - [\_\_magic\_\_](../zurg/guides/magic.md)
 - [Renombrado](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [Un único archivo de Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server y rex en una misma máquina Linux
+- [Un archivo de Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server y rex en una sola máquina Linux
 - [Jellyfin](../zurg/guides/jellyfin.md)
-- [Informe de escaneo de Jellyfin y Emby](../zurg/guides/library-scan-report.md)
+- [Informe de escaneo de bibliotecas de Jellyfin y Emby](../zurg/guides/library-scan-report.md)
 - [El addon de Stremio](../zurg/guides/stremio.md)
 - [Lista de seguimiento y Seerr](../zurg/guides/acquisition.md)
 - [Lista de seguimiento de Plex](../zurg/guides/plex-watchlist.md)

@@ -293,7 +293,7 @@ INFO    FEED zurg upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 هل تشغّل عدة نسخ من zurg (واحدة لكل خدمة debrid)؟ أعطِ كل نسخة اسمًا خاصًا بها بإضافة سطر إضافي، مثل `rex_source: rd` و`rex_source: tb` وهكذا. تملأ جميع هذه النسخ المكتبات نفسها.
 
-### لماذا يضع DMM الملفات هنا {#why-dmm-places-the-files}
+### لماذا يضع DMM الملفات {#why-dmm-places-the-files}
 
 غالباً ما تُرقّم أسماء الملفات الحلقات بشكل مختلف عن قوائم الحلقات التي تعرضها تطبيقات Plex. يعرف DMM المكان الحقيقي لكل ملف:
 

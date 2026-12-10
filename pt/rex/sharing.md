@@ -50,7 +50,7 @@ Se o dono tiver um **Plex Home** com usuários gerenciados, um usuário gerencia
 
 Você escolhe isso para cada pessoa, na parte de compartilhamento dela em Manage Library Access, como em qualquer servidor Plex. O rex respeita essas configurações em todos os lugares: nas listas de bibliotecas, na busca, nas linhas da tela inicial e nas páginas de títulos.
 
-| Setting | What it does on rex |
+| Configuração | O que faz no rex |
 |---|---|
 | Libraries | Elas veem só as bibliotecas que você compartilhou. As outras não existem para elas |
 | Ratings | Só títulos com as classificações que você permite, como G e PG. Um título sem classificação também fica oculto |
@@ -87,10 +87,10 @@ rex não define um limite próprio para o número de pessoas assistindo ao mesmo
 
 Para definir limites, entre como dono e abra as configurações do servidor:
 
-| Setting | Where | Default |
+| Configuração | Onde | Padrão |
 |---|---|---|
-| **Remote streams allowed per user** | Network, under the advanced settings | 0, no limit. Counts streams away from home only |
-| **Maximum simultaneous CPU transcodes** | Transcoder | 0, no limit. Counts every video conversion, on the graphics chip too. A copied video is never counted |
+| **Remote streams allowed per user** | Network, nas configurações avançadas | 0, sem limite. Conta apenas streams fora de casa |
+| **Maximum simultaneous CPU transcodes** | Transcoder | 0, sem limite. Conta toda conversão de vídeo, inclusive no chip gráfico. Um vídeo copiado nunca é contado |
 
 O rex recusa uma reprodução que passe do limite.
 

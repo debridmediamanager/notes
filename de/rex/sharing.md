@@ -2,7 +2,7 @@
 
 Teile rex von dem Konto aus, mit dem es registriert ist, über **Manage Library Access** in Plex. Jede Person meldet sich bei Plex mit ihrem eigenen Konto an und sieht rex neben ihren anderen Servern, mit ihrem eigenen Wiedergabeverlauf.
 
-Richte rex zuerst auf einem neuen Plex-Konto ein. Nutze dazu [rex mit deiner eigenen App](any-source.md), [rex mit deinen Stremio-Addons](stremio.md) oder [rex mit zurg](with-zurg.md). Unten bezeichnet **the owner** dieses Konto.
+Richte rex zuerst auf einem neuen Plex-Konto ein. Nutze dazu [rex mit deiner eigenen App](any-source.md), [rex mit deinen Stremio-Addons](stremio.md) oder [rex mit zurg](with-zurg.md). Unten bezeichnet **der Eigentümer** dieses Konto.
 
 ## Wer ist wer {#who-is-who}
 
@@ -12,7 +12,7 @@ Richte rex zuerst auf einem neuen Plex-Konto ein. Nutze dazu [rex mit deiner eig
 | Dein eigenes Konto | Hier schaust du. rex wird damit genauso geteilt wie mit jedem anderen |
 | Familie und Freunde | Ihre eigenen Plex-Konten oder verwaltete Benutzer für Kinder (unten) |
 
-Dein eigenes Konto bekommt nicht mehr Rechte als jeder andere, mit dem du teilst. Warum: [Ist mein Plex-Konto gefährdet?](faq.md#is-my-plex-account-at-risk)
+Dein eigenes Konto bekommt nicht mehr Rechte als jeder andere, mit dem du teilst. Warum: [Ist mein Plex-Konto in Gefahr?](faq.md#is-my-plex-account-at-risk)
 
 ## Jemanden einladen {#invite-someone}
 
@@ -79,7 +79,7 @@ Sammlungen und Poster gehören dem Server, daher sehen alle dieselben.
 
 ## Den Verlauf jeder Person übernehmen {#bring-each-persons-history}
 
-Jeder, mit dem du teilst, kann das, was er gesehen und bewertet hat, auf einen anderen Plex-Server kopieren, jeweils mit eigenen Tokens: [Bring deinen Wiedergabeverlauf mit](import-watched.md). Das Ausführen ändert den Verlauf von niemand anderem.
+Jeder, mit dem du teilst, kann das, was er auf einem anderen Plex-Server gesehen und bewertet hat, herüberkopieren, jeweils mit eigenen Tokens: [Bring deinen Wiedergabeverlauf mit](import-watched.md). Das Ausführen ändert den Verlauf von niemand anderem.
 
 ## Wie viele gleichzeitig {#how-many-at-once}
 

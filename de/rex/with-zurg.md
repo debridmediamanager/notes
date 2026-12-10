@@ -20,7 +20,7 @@ rex ist für die private Nutzung kostenlos (PolyForm Noncommercial): Es gibt kei
 | Du brauchst | Warum |
 |---|---|
 | Eine Maschine, die dauerhaft läuft: Linux (Ubuntu 22.04 oder neuer), macOS oder Windows (64 Bit). Ein Proxmox LXC funktioniert, unprivilegiert ist in Ordnung, sobald FUSE dafür aktiviert ist (Options > Features > FUSE). Ohne `/dev/fuse` bricht der Installer von zurg ab | rex und zurg sind Server: Deine Plex-Apps erreichen sie, wenn du auf Play drückst. Wo sich die Befehle unterscheiden, gibt es bei einem Schritt für jedes System einen eigenen Tab. [Docker](#run-rex-in-docker) findest du weiter unten, für Linux |
-| 1 GB RAM | Bei 4,062 Filmen und 656 Serien (34,678 Episoden) brauchte rex beim Start weniger als 500 MB und beim Durchsuchen der Bibliothek etwa 730 MB. Die Umwandlung von Videos braucht mehr. zurg braucht wenig |
+| 1 GB RAM | Bei 4.062 Filmen und 656 Serien (34.678 Episoden) brauchte rex beim Start weniger als 500 MB und beim Durchsuchen der Bibliothek etwa 730 MB. Die Umwandlung von Videos braucht mehr. zurg braucht wenig |
 | Ein Debrid-Konto (Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud) oder Usenet | Dort liegen deine Filme und Serien tatsächlich |
 | Ein GitHub-Konto mit Zugriff auf zurgs Sponsor-Releases | zurgs Nightly ist ein privates GitHub-Release. [gatekeeper](https://gatekeeper.debridmediamanager.com/) gibt deinem Konto Zugriff, wenn du sponserst. Der zurg-Installer meldet dich einmalig an |
 | Dein DMM-API-Schlüssel, von [gatekeeper](https://gatekeeper.debridmediamanager.com/), sobald du sponserst (optional) | zurg fragt DMM, was jede Datei ist. Ohne den Schlüssel ermittelt zurg es aus dem Release-Namen, über die kostenlose Titelsuche von DMM. Dann passen weniger Titel, und eine Anime-Serie, die über die ganze Serie durchnummeriert ist, bleibt in der Dateireihenfolge |
@@ -235,7 +235,7 @@ rex benennt sich nach dem Rechner; deine Plex-Apps zeigen diesen Namen. `no sour
 
 **Was es tut.** Sagt zurg, wo rex zu finden ist. zurg stellt sich bei rex vor, schickt die gesamte Bibliothek, liest für jede Datei die Video- und Audiodetails aus und schickt auch diese. Danach schickt es jede Änderung, sobald sie passiert.
 
-**Warum es wichtig ist.** Das ist die einzige Verbindung zwischen beiden. rex hat keine Einstellung für zurg: Fehlt `rex_url`, bleibt rex leer. `rex_url` ist immer die einfache `http://`-Adresse in deinem Netzwerk, niemals eine HTTPS-Adresse aus [Von außerhalb deines Zuhauses nutzen](#use-it-outside-your-home-optional): rex nimmt die Pushes von zurg nur aus deinen eigenen Netzwerken an ([Port privat halten](#keep-the-port-private)). Dein DMM-Schlüssel erlaubt zurg, bei DMM nachzufragen, welcher Film oder welche Episode jede Datei ist. Ohne ihn errät zurg das anhand des Namens, und es passen weniger Titel.
+**Warum es wichtig ist.** Das ist die einzige Verbindung zwischen beiden. rex hat keine Einstellung für zurg: Fehlt `rex_url`, bleibt rex leer. `rex_url` ist immer die einfache `http://`-Adresse von rex in deinem Netzwerk, niemals eine HTTPS-Adresse aus [Von außerhalb deines Zuhauses nutzen](#use-it-outside-your-home-optional): rex nimmt die Pushes von zurg nur aus deinen eigenen Netzwerken an ([Port privat halten](#keep-the-port-private)). Dein DMM-Schlüssel erlaubt zurg, bei DMM nachzufragen, welcher Film oder welche Episode jede Datei ist. Ohne ihn errät zurg das anhand des Namens, und es passen weniger Titel.
 
 zurg startet nicht zweimal mit demselben Schlüssel. Und das Dashboard von zurg schreibt `dmm_api_key` in die Konfiguration, wenn du deinen Schlüssel dort eingibst. Ohne DMM-Schlüssel lässt du `dmm_api_key` weg.
 
@@ -291,13 +291,13 @@ rex liest jede Datei von der Adresse in der Zeile `registered at`, also muss rex
 - Titel kommen an, aber es gibt keine `identified`-Zeilen: zurg konnte sie nicht über den Namen zuordnen. Ist `dmm_api_key` gesetzt und kein Sponsor-Schlüssel, schreibt zurg `DMM refused the API key for placement`. zurg ordnet dann über den Namen zu und versucht den Schlüssel einen Tag später erneut, oder sofort beim Neustart.
 - Titel erscheinen, aber nichts spielt ab: rex kann zurg unter der Adresse aus `registered at` nicht erreichen. Die Zeile `upstream failed` in [Wenn etwas nicht stimmt](#when-something-is-wrong) prüft das.
 
-Läufen mehrere zurgs (einer pro Debrid-Dienst)? Gib jedem einen eigenen Namen mit einer zusätzlichen Zeile, `rex_source: rd`, `rex_source: tb` und so weiter. Sie füllen dieselben Bibliotheken.
+Laufen mehrere zurgs (einer pro Debrid-Dienst)? Gib jedem einen eigenen Namen mit einer zusätzlichen Zeile, `rex_source: rd`, `rex_source: tb` und so weiter. Sie füllen dieselben Bibliotheken.
 
 ### Warum DMM die Dateien ablegt {#why-dmm-places-the-files}
 
-File names often number episodes differently from the episode lists Plex apps show. DMM knows where each file really belongs:
+Dateinamen nummerieren Folgen oft anders als die Folgenlisten, die Plex-Apps anzeigen. DMM weiß, wo jede Datei wirklich hingehört:
 
-| Release | Named | Where it really is |
+| Release | Benannt als | Wo es wirklich hingehört |
 |---|---|---|
 | `[Erai-raws] Hibike Euphonium 3 - 01` | Staffel 1, Folge 1 | Sound! Euphonium Staffel 3, Folge 1 |
 | `[HorribleSubs] One Piece - 486` | Folge 486 | Staffel 13, Folge 486 |
@@ -309,7 +309,7 @@ Eine Datei, die zurg nicht einordnen kann, bleibt unzugeordnet. Das betrifft ein
 
 ![Der Fix-Match-Dialog mit dem Suchergebnis zum Auswählen](../assets/rex/31-plex-fix-match-results.webp)
 
-Das zurg-Dashboard zeigt dir, was es mit jedem Release gemacht hat. Öffne das Release im **Torrent Manager** und schau dir **Placement** an. Mit **Place again** fragt DMM noch einmal nach. Eine IMDb-ID, die du im Feld **External ID** einträgst, sorgt dafür, dass das Release anhand dieser ID eingeordnet wird.
+Das zurg-Dashboard zeigt dir, was es mit jedem Release gemacht hat. Öffne das Release im **Torrent Manager** und schau dir **Placement** an. Mit **Place again** wird DMM noch einmal gefragt. Eine IMDb-ID, die du im Feld **External ID** einträgst, sorgt dafür, dass das Release anhand dieser ID eingeordnet wird.
 
 ![Eine Release-Seite im Torrent Manager von zurg mit External ID und dem Bereich Placement](../assets/rex/70-zurg-placement-row.webp)
 
@@ -583,7 +583,7 @@ Unter Windows wandelt rex mit dem Encoder einer NVIDIA-Karte um, wenn eine vorha
 
 **Was du sehen solltest.** rex' Log hat eine Zeile `transcoder:`, die das FFmpeg und die gefundene Hardware nennt (`hardware none` heißt Prozessor); `transcoder off` beim Start heißt, dass keins gefunden wurde. Eine Datei, die vorher fehlschlug, spielt jetzt ab; das Log zeigt, was umgewandelt wurde, zum Beispiel `video=copy h264 audio=ac3->aac 6ch`.
 
-Untertitel in einer umgewandelten Datei: Ein Bilduntertitel wird ins Bild eingebrannt, und ein Untertitel, den du hochgeladen hast, kommt mit. Plex für Android und iOS behält einen Textuntertitel außerdem als Spur; andere Apps zeichnen ihn ins Bild. Umgewandelte Offline-Downloads lassen Textuntertitel weiterhin weg.
+Untertitel in einer umgewandelten Datei: Ein Bilduntertitel wird ins Bild eingebrannt, und ein Untertitel, den du hochgeladen hast, kommt mit. Plex für Android und iOS behält einen Textuntertitel außerdem als Spur; bei anderen Apps wird er ins Bild gezeichnet. Umgewandelte Offline-Downloads lassen Textuntertitel weiterhin weg.
 
 ## Untertitel {#subtitles}
 
@@ -686,7 +686,7 @@ docker compose restart zurg
 
 ### D5. Anschauen {#d5-watch}
 
-rex protokolliert jeden Titel so, wie zurg ihn liest, z. B. in [Schritt 4](#step-4-connect-zurg-to-rex). Öffne eine Plex-App in deinem Netzwerk wie in [Schritt 5](#step-5-watch-something).
+rex protokolliert jeden Titel , sobald zurg ihn liest, wie in [Schritt 4](#step-4-connect-zurg-to-rex). Öffne eine Plex-App in deinem Netzwerk wie in [Schritt 5](#step-5-watch-something).
 
 **Was du sehen solltest.** Die Titel erscheinen unter **Movies** und **TV Shows**, und `docker compose restart rex` bringt sie zurück mit `state file /config/rex.db: restored` und `source zurg: registered`.
 
@@ -702,7 +702,7 @@ Das Image enthält jellyfin-ffmpeg, daher muss für [Videos konvertieren](#conve
 
 ## Port privat halten {#keep-the-port-private}
 
-Die Feed-API von rex, an die zurg seine Daten schickt, verlangt kein Passwort. Sie antwortet nur von diesem Rechner, deinem Heimnetzwerk und Tailscale. Wenn du also den rex-Port für [rex-direkt](#rex-direct) weiterleitest oder den Zugriff über IPv6 erlaubst, öffnet das die API nicht. Ein Router, der Besuchern von außen seine eigene Adresse gibt, lässt sie wie lokale Geräte aussehen, und dann ist der Feed aus dem Internet erreichbar. Ein Proxy auf dem rex-Rechner wirkt für rex wie ein lokaler Zugriff. Blockiere `/rex/*` deshalb in jedem Proxy, der zum Internet zeigt, so wie es das Beispiel für [Caddy](#caddy) macht.
+Die Feed-API von rex, an die zurg seine Daten schickt, verlangt kein Passwort. Sie antwortet nur von diesem Rechner, deinem Heimnetzwerk und Tailscale. Wenn du also den rex-Port für [rex-direct](#rex-direct) weiterleitest oder den Zugriff über IPv6 erlaubst, öffnet das die API nicht. Ein Router, der Besuchern von außen seine eigene Adresse gibt, lässt sie wie lokale Geräte aussehen, und dann ist der Feed aus dem Internet erreichbar. Ein Proxy auf dem rex-Rechner wirkt für rex wie ein lokaler Zugriff. Blockiere `/rex/*` deshalb in jedem Proxy, der zum Internet zeigt, so wie es das Beispiel für [Caddy](#caddy) macht.
 
 ## Aktualisieren {#updating}
 
@@ -747,7 +747,7 @@ docker compose up -d
 
 ### rex auf eine andere Maschine verschieben {#move-rex-to-another-machine}
 
-Back up wie in [Schritt 5](#step-5-watch-something), stoppe dann rex auf der alten Maschine endgültig, so wie im ersten Block von [rex entfernen](#remove-rex). Auf der neuen Maschine führst du [Schritt 2](#step-2-install-rex) aus, kopierst aber die Dateien aus deinem Backup in den rex-Ordner, bevor du rex als Dienst einrichtest. Für deine Plex-Apps ist es derselbe Server wie vorher, weiterhin mit deinem Konto verknüpft und geteilt. Danach:
+Erstelle ein Backup wie in [Schritt 5](#step-5-watch-something), stoppe dann rex auf der alten Maschine endgültig, so wie im ersten Block von [rex entfernen](#remove-rex). Auf der neuen Maschine führst du [Schritt 2](#step-2-install-rex) aus, kopierst aber die Dateien aus deinem Backup in den rex-Ordner, bevor du rex als Dienst einrichtest. Für deine Plex-Apps ist es derselbe Server wie vorher, weiterhin mit deinem Konto verknüpft und geteilt. Danach:
 
 - Trage die neue LAN-IP in zurgs `rex_url` ein und starte zurg neu ([Schritt 4](#step-4-connect-zurg-to-rex)).
 - Verschiebe die Portweiterleitung deines Routers auf die neue Maschine bzw. die IPv6-Firewall-Regel, bevor rex dort startet. Der rex-direct-Name bleibt gleich und folgt einer neuen öffentlichen IP automatisch. Tailscale serve und Caddy richtest du auf der neuen Maschine erneut ein.

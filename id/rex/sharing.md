@@ -2,7 +2,7 @@
 
 Bagikan rex dari akun yang terdaftar melalui **Manage Library Access** di Plex. Setiap orang masuk ke Plex dengan akunnya sendiri dan melihat rex di samping server lain mereka, lengkap dengan riwayat tontonan masing-masing.
 
-Siapkan rex di akun Plex baru dulu. Gunakan [rex dengan aplikasi Anda sendiri](any-source.md), [rex dengan addon Stremio Anda](stremio.md), atau [rex dengan zurg](with-zurg.md). Di bawah ini, **the owner** berarti akun tersebut.
+Siapkan rex di akun Plex baru dulu. Gunakan [rex dengan aplikasi Anda sendiri](any-source.md), [rex dengan addon Stremio Anda](stremio.md), atau [rex dengan zurg](with-zurg.md). Di bawah ini, **pemilik** berarti akun tersebut.
 
 ## Siapa siapa {#who-is-who}
 
@@ -22,15 +22,15 @@ Akun kamu sendiri tidak mendapat lebih dari siapa pun yang kamu bagikan. Alasann
 
 ![Dialog Grant Library Access dengan Movies dan TV Shows dari server rex yang sudah dicentang](../assets/rex/21-plex-grant-library-access.webp)
 
-**Library yang kamu tambahkan nanti** (yang dideklarasikan sebuah source, seperti library **Anime** atau katalog rex-stremio, atau yang dibuat dengan **Add Library**) belum ada di share siapa pun. Tambahkan ke setiap share di Manage Library Access.
+**Library yang kamu tambahkan nanti** (yang dideklarasikan sebuah source, seperti library **Anime** atau library milik katalog rex-stremio, atau yang dibuat dengan **Add Library**) belum ada di share siapa pun. Tambahkan ke setiap share di Manage Library Access.
 
 **Apa yang harus mereka lihat.** Saat masuk sebagai diri mereka sendiri, aplikasi Plex mereka menampilkan rex di samping server milik mereka sendiri. Di rumah, itu sudah cukup. Kalau di luar rumah, baca terus.
 
 ## Di rumah dan di luar {#at-home-and-away}
 
-**Di rumah**, aplikasi Plex menemukan rex di jaringan Anda sendiri saat rex memakai port 32400.
+**Di rumah**, aplikasi Plex menemukan sendiri rex di jaringan Anda saat rex memakai port 32400.
 
-**Di luar rumah**, yang selalu terjadi untuk teman yang tinggal di rumah lain, aplikasi mereka butuh alamat HTTPS rex. rex tidak punya relay. Cara paling sederhana adalah rex-direct: teruskan port 32400 di router Anda ke mesin rex. Jika tidak ada IPv4 publik tetapi ada IPv6, [gunakan lewat IPv6](any-source.md#rex-direct-over-ipv6) saja; jaringan teman Anda kemudian juga harus punya IPv6. [Gunakan di luar rumah](any-source.md#use-it-outside-your-home-optional) memuat cara ini dan cara lainnya.
+**Di luar rumah**, yang selalu terjadi untuk teman yang tinggal di rumah lain, aplikasi mereka butuh alamat HTTPS rex. rex tidak punya relay. Cara paling sederhana adalah rex-direct: teruskan port 32400 di router Anda ke mesin rex. Jika tidak ada IPv4 publik tetapi ada IPv6, [izinkan masuk lewat IPv6](any-source.md#rex-direct-over-ipv6) saja; jaringan teman Anda kemudian juga harus punya IPv6. [Gunakan di luar rumah](any-source.md#use-it-outside-your-home-optional) memuat cara ini dan cara lainnya.
 
 **Kecepatan upload Anda adalah batasnya.** Setiap stream yang ditonton di luar rumah keluar lewat upload koneksi rumah Anda, dengan bitrate file aslinya kecuali dikonversi. Jadi jika dua orang menonton bersamaan, upload harus cukup untuk keduanya. Tiga hal ini membantu:
 

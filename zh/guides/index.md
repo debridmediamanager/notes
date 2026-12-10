@@ -31,6 +31,7 @@
 
 ## zurg
 
+- [在 Unraid 上挂载 Real-Debrid](../zurg/setup/unraid.md)，使用公共 zurg 模板和只读媒体容器挂载
 - [将 Real-Debrid 挂载为驱动器](../zurg/guides/mount-real-debrid.md)
 - [TorBox 与 Jellyfin](../zurg/guides/torbox-jellyfin.md)
 - [在 Plex 中串流 Usenet](../zurg/guides/usenet-plex.md)
@@ -39,7 +40,7 @@
 - [Sonarr 与 Radarr 用于种子](../zurg/guides/sonarr-radarr-torrents.md)
 - [Sonarr 与 Radarr 中的列表](../zurg/guides/import-lists.md)
 - [zurg 为 Sonarr 与 Radarr 搜索](../zurg/guides/sonarr-radarr-fetch.md)
-- [使用 Bazarr 获取字幕](../zurg/guides/subtitles.md)
+- [使用 Bazarr 添加字幕](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_magic\_\_](../zurg/guides/magic.md)
 - [重命名](../zurg/guides/renaming.md)

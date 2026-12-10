@@ -31,14 +31,15 @@
 
 ## zurg
 
+- [تركيب Real-Debrid على Unraid](../zurg/setup/unraid.md) باستخدام قالب zurg العام وتركيب حاوية وسائط للقراءة فقط
 - [تركيب Real-Debrid كقرص](../zurg/guides/mount-real-debrid.md)
 - [TorBox مع Jellyfin](../zurg/guides/torbox-jellyfin.md)
 - [بث Usenet في Plex](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
 - [Sonarr و Radarr مع Usenet](../zurg/guides/sonarr-radarr.md)
-- [Sonarr و Radarr مع التورنت](../zurg/guides/sonarr-radarr-torrents.md)
+- [Sonarr و Radarr مع التورنتات](../zurg/guides/sonarr-radarr-torrents.md)
 - [القوائم في Sonarr و Radarr](../zurg/guides/import-lists.md)
-- [عمليات البحث من zurg لـ Sonarr و Radarr](../zurg/guides/sonarr-radarr-fetch.md)
+- [عمليات بحث zurg لـ Sonarr و Radarr](../zurg/guides/sonarr-radarr-fetch.md)
 - [الترجمات مع Bazarr](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_السحر\_\_](../zurg/guides/magic.md)
@@ -46,13 +47,13 @@
 - [Plex](../zurg/guides/plex.md)
 - [ملف Docker Compose واحد](../zurg/guides/docker-compose.md): zurg وPlex Media Server وrex على جهاز Linux واحد
 - [Jellyfin](../zurg/guides/jellyfin.md)
-- [تقرير فحص المكتبة في Jellyfin وEmby](../zurg/guides/library-scan-report.md)
+- [تقرير فحص المكتبات في Jellyfin وEmby](../zurg/guides/library-scan-report.md)
 - [إضافة Stremio](../zurg/guides/stremio.md)
 - [قائمة المشاهدة وSeerr](../zurg/guides/acquisition.md)
-- [قائمة المشاهدة في Plex](../zurg/guides/plex-watchlist.md)
+- [قائمة مشاهدة Plex](../zurg/guides/plex-watchlist.md)
 - [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md)
 - [المكتبات المحلية](../zurg/guides/local-libraries.md)
-- [Android وGoogle TV](../zurg/guides/android.md)
+- [Android و Google TV](../zurg/guides/android.md)
 - [الانتقال من أداة أخرى](../zurg/migrate/index.md)
 
 ## rex

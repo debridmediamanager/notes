@@ -27,6 +27,7 @@ The bootstrap checks platform prerequisites, signs in to GitHub for sponsor acce
 
 - [Linux](linux.md)
 - [Docker](docker.md) (Linux hosts)
+- [Unraid](unraid.md) (public Real-Debrid template)
 - [macOS](macos.md)
 - [Windows](windows.md)
 

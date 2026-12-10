@@ -6,7 +6,7 @@ Dafür brauchst du kein DMM-Sponsoring. rex und rex-stremio sind kostenlos. Du b
 
 Das bekommst du:
 
-- **Libraries.** Filme landen in **Stremio Films**, Serien in **Stremio Shows** und die Kanäle eines Live-TV-Addons in einer Bibliothek namens **Live TV**, außer du benennst die Bibliothek eines Katalogs selbst. Diese Bibliothek ist eine Liste von Kanälen. Sie steht nicht im Live-TV-Guide der Plex-Apps.
+- **Bibliotheken.** Filme landen in **Stremio Films**, Serien in **Stremio Shows** und die Kanäle eines Live-TV-Addons in einer Bibliothek namens **Live TV**, außer du benennst die Bibliothek eines Katalogs selbst. Diese Bibliothek ist eine Liste von Kanälen. Sie steht nicht im Live-TV-Guide der Plex-Apps.
 - **Collections.** Gib mehreren Filmkatalogen dieselbe Bibliothek und setze den Haken bei **Catalogs as collections**. Dann gibt es eine Bibliothek, pro Katalog eine Collection, und ein Film, den mehrere Kataloge auflisten, ist nur einmal vorhanden.
 - **Plex nutzt die Namen, die es kennt.** Filme und Episoden gehen mit ihren IMDb-IDs an rex. Sobald rex in einem Plex-Konto läuft, zeigen die Apps deshalb die üblichen Titel, Poster und Beschreibungen. Titel, die nur ein Addon kennt, und Live-Kanäle behalten die Namen und Bilder des Addons.
 
@@ -15,7 +15,7 @@ Das bekommst du:
 | Du brauchst | Warum |
 |---|---|
 | Einen Rechner, der dauerhaft läuft, Linux oder macOS, für rex und rex-stremio zusammen | rex-stremio ist ein einzelnes Python-Programm und läuft neben rex. Der Dienst weiter unten ist für Linux; [Docker](#in-docker) funktioniert auch |
-| Python 3.9 oder neuer, `git` und `ffprobe` | rex-stremio prüft den Stream jedes Titels einmal mit ffprobe, weil rex wissen muss, was in einer Datei steckt, bevor es sie abspielen kann. Mit einem DMM-API-Schlüssel hat ein Debrid-Stream eines Torrents, den DMM bereits kennt, schon eine Prüfung, die diesen Schritt überspringt; alles andere wird geprüft |
+| Python 3.9 oder neuer, `git` und `ffprobe` | rex-stremio prüft den Stream jedes Titels einmal mit ffprobe, weil rex wissen muss, was in einer Datei steckt, bevor es sie abspielen kann. Mit einem DMM-API-Schlüssel überspringt ein Debrid-Stream eines Torrents, für den DMM bereits eine Prüfung hat, diesen Schritt; alles andere wird geprüft |
 | Stream-Addons, die Links liefern, keine Torrents | rex spielt Dateien ab. Stelle in dem Addon deinen Debrid-Dienst ein, damit es Links liefert |
 | Ein neues Plex-Konto, nur für rex angelegt | Wie im rex-Setup: rex wird auf diesem Konto beansprucht und mit deinem eigenen geteilt |
 
@@ -28,7 +28,7 @@ Folge [rex mit deiner eigenen App](any-source.md):
 
 Überspringe dort die Schritte 2 und 4: rex-stremio ist deine App.
 
-Live-Kanäle und Addons, deren Streams `.m3u8`-Playlists sind, laufen nur über die Videokonvertierung von rex. Richte dafür außerdem [Converting video](any-source.md#converting-video-optional) auf dem rex-Rechner ein. Filme und Episoden, die als Dateien (`.mkv`, `.mp4`) ausgeliefert werden, brauchen nichts weiter.
+Live-Kanäle und Addons, deren Streams `.m3u8`-Playlists sind, laufen nur über die Videokonvertierung von rex. Richte dafür außerdem [Video konvertieren](any-source.md#converting-video-optional) auf dem rex-Rechner ein. Filme und Episoden, die als Dateien (`.mkv`, `.mp4`) ausgeliefert werden, brauchen nichts weiter.
 
 ## Schritt 2. rex-stremio installieren {#step-2-install-rex-stremio}
 
@@ -67,7 +67,7 @@ Die Einstellungsseite von rex-stremio und die Adresse, von der rex Videos liest,
 
 1. Füge unter **Addons** den Manifest-Link eines Addons ein, so wie du es in Stremio tun würdest, und drücke **Add**. Mach das für:
    - **Catalogs**, zum Beispiel Cinemeta: `https://v3-cinemeta.strem.io/manifest.json`.
-   - **Streams**: ein Addon, das Releases findet und sie über deinen Debrid-Dienst abspielt. Öffne seine Konfigurationsseite, wähle deinen Debrid-Dienst, füge seinen API-Schlüssel ein und kopiere den Manifest-Link, den es erzeugt. Wenn es nur gecachte Ergebnisse anbietet, wähle diese Option. Der Link enthält deinen Debrid-Schlüssel, also behalte ihn für dich.
+   - **Streams**: ein Addon, das Releases findet und sie über deinen Debrid-Dienst abspielt. Öffne seine Konfigurationsseite, wähle deinen Debrid-Dienst, füge seinen API-Schlüssel ein und kopiere den Manifest-Link, den es erzeugt. Wenn es eine Option für nur gecachte Ergebnisse anbietet, wähle diese. Der Link enthält deinen Debrid-Schlüssel, also behalte ihn für dich.
 
    ![Der Abschnitt Addons in rex-stremio mit hinzugefügtem Cinemeta und Public Domain Movies](../assets/rex/90-stremio-addons.webp)
 

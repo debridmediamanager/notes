@@ -51,7 +51,7 @@ Si le propriétaire a un **Plex Home** avec des utilisateurs gérés, un utilisa
 
 Vous les choisissez par personne, dans leur partage dans Manage Library Access, comme sur n'importe quel serveur Plex. rex les applique partout : dans les listes de bibliothèques, la recherche, les rangées de l'écran d'accueil et les pages des titres.
 
-| Setting | What it does on rex |
+| Réglage | Ce qu'il fait sur rex |
 |---|---|
 | Libraries | Ils ne voient que les bibliothèques que vous avez partagées. Les autres n'existent pas pour eux |
 | Ratings | Seuls les titres ayant les classifications que vous autorisez, comme G et PG. Un titre sans classification est masqué aussi |

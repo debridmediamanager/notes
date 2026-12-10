@@ -1,4 +1,4 @@
-# 在 Stremio 中使用 rex 插件 {#rex-with-your-stremio-addons}
+# 将 rex 与你的 Stremio 插件搭配使用 {#rex-with-your-stremio-addons}
 
 [rex-stremio](https://github.com/debridmediamanager/rex-stremio) 可以把 Stremio 插件的目录变成 rex 库。电影、剧集和直播频道随后就能在 Plex 应用里播放。不会下载任何内容。有人点击播放时，rex-stremio 会向流插件要一个链接，然后由 rex 播放。
 
@@ -8,7 +8,7 @@
 
 - **库。** 电影会进入 **Stremio Films**，剧集进入 **Stremio Shows**，直播电视插件的频道进入名为 **Live TV** 的库，除非你为某个目录自己指定了库名。该库是一份频道列表，并不会出现在 Plex 应用的 Live TV 指南里。
 - **合集。** 给多个电影目录设置同一个库，并勾选 **Catalogs as collections**：一个库，每个目录对应一个合集，同时被多个目录收录的电影只会出现一次。
-- **Plex 显示它已知的信息。** 电影和剧集会带着 IMDb id 交给 rex，因此 rex 接入 Plex 账户后，应用会显示常规的片名、海报和简介。只有插件才知道的片名，以及直播频道，会保留插件提供的名称和图片。
+- **Plex 显示它已知的信息。** 电影和各集会带着 IMDb id 交给 rex，因此 rex 接入 Plex 账户后，应用会显示常规的片名、海报和简介。只有插件才知道的片名，以及直播频道，会保留插件提供的名称和图片。
 
 ## 开始之前 {#before-you-start}
 
@@ -74,7 +74,7 @@ rex-stremio 的设置页面，以及 rex 读取视频所用的地址，都位于
 2. 在 **Catalogs** 下，勾选你想要的 catalog。为每个 catalog 指定它要放入的库，并设置 **How many**（要获取的电影、剧集或频道数量）。如果想要一个库，每个 catalog 对应一个合集，就让这些 catalog 使用同一个库，并勾选 **Catalogs as collections**。
 3. 在 **Streams** 下，设置你希望播放的 **Highest resolution** 和 **Largest file**，或者保持 any 不变。
 4. 在 **rex** 下，将地址设置为 `http://<rex's LAN IP>:32400`。
-5. 如果你赞助了 DMM，请在 **DMM** 下粘贴你的 DMM API key（赞助后 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 会显示一次它）。对于 DMM 已有探测结果的种子，通过 debrid 播放时会跳过检查。其他情况都会检查。rex-stremio 对种子文件的检查结果（不包括普通 HTTP 流或 HLS 播放列表）会回传给 DMM，供下一位赞助者使用（在 `config.json` 中设置 `share_probes: false` 可以停止回传）。然后点击 **Save and sync**。
+5. 如果你赞助了 DMM，请在 **DMM** 下粘贴你的 DMM API key（赞助后 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 会显示它）。对于 DMM 已有探测结果的种子，通过 debrid 播放时会跳过检查。其他情况都会检查。rex-stremio 对种子文件的检查结果（不包括普通 HTTP 流或 HLS 播放列表）会回传给 DMM，供下一位赞助者使用（在 `config.json` 中设置 `share_probes: false` 可以停止回传）。然后点击 **Save and sync**。
 
 ![rex-stremio 的 Catalogs、Streams、rex 和 DMM 区域，以及 Save and sync 按钮](../assets/rex/91-stremio-catalogs-rex.webp)
 
@@ -108,7 +108,7 @@ cd ~/rex-stremio && git pull && systemctl --user restart rex-stremio
 ## 它做不到的事 {#what-it-cannot-do}
 
 - **剧集按 Cinemeta 的编号方式编号。** 对于少数剧集，这与 rex 遵循的 TMDB 编号不同，因此某一集可能会被放到错误的位置。
-- **对于剧集目录，计数的是集数，而不是剧集条目数。**
+- **How many 对于剧集目录计数的是集数**，而不是剧集条目数。
 - **开启或关闭 Catalogs as collections 会把标题作为新内容重新发送给 rex**，因此这些标题上的观看记录可能无法保留。开始观看前请先决定。
 - **只列出电影、剧集和频道目录**，不包括需要先搜索或先选择类型才能使用的目录。
 - **直播频道不能回退到较早的位置、不能稍后继续播放，也不能标记为已观看**，并且只能在会请求 rex 进行转换的应用中播放（Plex 系列应用和 Plezy；Plex Web 未经测试）。没有可用流或带有 DRM 的频道会被排除在外。

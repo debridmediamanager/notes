@@ -1,6 +1,6 @@
 # rex と zurg {#rex-with-zurg}
 
-[rex](https://rex.debridmediamanager.com/ja/) は、ファイルを一切持たない公式 Plex アプリ向けのメディアサーバーです。公式 Plex アプリからは、普通の Plex サーバーに見えます。どのアプリからでも中身を入れられます（[rex を自分のアプリで使う](any-source.md)）。このページでは zurg と組み合わせて設定します。zurg がデバッグサービスのライブラリを rex に送り、再生するとき rex は zurg からファイルを直接ストリーミングします。先にダウンロードすることはありません。
+[rex](https://rex.debridmediamanager.com/ja/) は、ファイルを一切持たない公式 Plex アプリ向けのメディアサーバーです。公式 Plex アプリからは、普通の Plex サーバーに見えます。どのアプリからでも中身を入れられます（[rex を自分のアプリで使う](any-source.md)）。このページでは zurg と組み合わせて設定します。zurg がdebrid ライブラリを rex に送り、再生するとき rex は zurg からファイルを直接ストリーミングします。先にダウンロードすることはありません。
 
 このページでは、何もない状態から映画を再生するまでを、一歩ずつ説明します。各ステップで、何をするのか、なぜ大切なのか、次に進む前に何が見えるべきかを書いています。画面の表示が一致しない場合は、そこで止めてください。次のステップを進めても直りません。
 
@@ -8,7 +8,7 @@
 
 始める前に知っておいてほしいことが 4 つあります。
 
-- **zurg は、デバッグサービスと通信する部分です。** アカウントにあるものを一覧にして、ファイルを配信します。
+- **zurg は、debrid サービスと通信する部分です。** アカウントにあるものを一覧にして、ファイルを配信します。
 - **rex は、Plex アプリが話しかける部分です。** メディア用のファイルは持たず、ディスクも必要としません。rclone やマウントも不要です。
 - **zurg が rex に自分のことを知らせます。** rex のアドレスを zurg に教えれば、あとは zurg が自動でやります。zurg の情報を rex に入力する必要はありません。
 - **zurg と DMM が、各ファイルが何かを判断し、Plex がそれを説明します。** zurg は、各ファイルがどの映画やエピソードかを DMM に問い合わせます。rex は、rex を Plex アカウントに接続した後、Plex 自身のメタデータが付けるポスターとあらすじを使って、そのタイトルを表示します。rex がファイル名から推測することはありません。
@@ -237,7 +237,7 @@ rex はマシン名で自身を名乗ります。Plex アプリにはこの名�
 
 **なぜ重要か。** これは両者をつなぐ唯一のリンクです。rex には zurg 用の設定がありません。`rex_url` がないと rex は空のままです。`rex_url` は常に、ネットワーク上の rex の素の `http://` アドレスにしてください。[自宅の外から使う](#use-it-outside-your-home-optional) で説明している HTTPS のアドレスは使えません。rex は、自分のネットワークからの zurg の送信だけを受け付けるためです（[ポートを非公開にする](#keep-the-port-private)）。DMM キーがあれば、zurg は DMM に各ファイルがどの映画やエピソードかを問い合わせられます。キーがなくても zurg は名前から推測しますが、一致する作品は少なくなります。
 
-zurg は同じキーで二重に起動しません。また、ダッシュボードにキーを入力すると、zurg は `dmm_api_key` を設定ファイルに書き込みます。DMM キーがない場合は、`dmm_api_key` を書かないでください。
+同じキーが設定に2回あると、zurg は起動しません。また、ダッシュボードにキーを入力すると、zurg は `dmm_api_key` を設定ファイルに書き込みます。DMM キーがない場合は、`dmm_api_key` を書かないでください。
 
 +++ Linux and macOS
 まず、zurg の設定にどちらかの行がすでにあるか確認します:
@@ -283,7 +283,7 @@ rex は `registered at` の行にあるアドレスから各ファイルを読�
 
 **うまくいかない場合。**
 
-- rex のログに何も出ていない場合: zurg がまだライブラリを読み込んでいるか、zurg が古いか（[ステップ1](#step-1-install-zurg) のとおり更新してください）、`rex_url` にタイプミスがあります。`grep 'rex feed' ~/zurg/logs/zurg.log | tail -n 5` で zurg 側の状況を確認できます（Windows では `Select-String 'rex feed' $HOME\zurg\logs\zurg.log | Select-Object -Last 5`）。`rex feed: pushing the library to ...` の行がなければ、zurg は `rex_url` を読めていません。`rex feed: snapshot failed, retrying in ...` と出ている場合は、そのアドレスに rex が届いていません。
+- rex のログに何も出ていない場合: zurg がまだライブラリを読み込んでいるか、zurg が古いか（[ステップ1](#step-1-install-zurg) のとおり更新してください）、`rex_url` にタイプミスがあります。`grep 'rex feed' ~/zurg/logs/zurg.log | tail -n 5` で zurg 側の状況を確認できます（Windows では `Select-String 'rex feed' $HOME\zurg\logs\zurg.log | Select-Object -Last 5`）。`rex feed: pushing the library to ...` の行がなければ、zurg は `rex_url` を読めていません。`rex feed: snapshot failed, retrying in ...` と出ている場合は、zurg がそのアドレスで rex に到達できていません。
 - タイトルが `held` のままで、zurg が `Cannot probe file ...` と記録する場合: debrid サービスからの最初の読み取りに失敗しています。zurg は自動で再試行します。すぐに試したい場合は、zurg のダッシュボードの **Utilities** にある **Analyze & Tag Library**（下の画面）を使ってください。
 
   ![Utilities ページにある Analyze & Tag Library 付きの zurg の Library Management カード](../assets/rex/72-zurg-analyze-tag.webp)

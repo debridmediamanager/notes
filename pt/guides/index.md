@@ -31,15 +31,16 @@ Todos os guias deste site, organizados por projeto.
 
 ## zurg
 
+- [Montar o Real-Debrid no Unraid](../zurg/setup/unraid.md) com o template público do zurg e um container de mídia com montagem somente leitura
 - [Montar o Real-Debrid como um drive](../zurg/guides/mount-real-debrid.md)
 - [TorBox com Jellyfin](../zurg/guides/torbox-jellyfin.md)
-- [Transmitir Usenet no Plex](../zurg/guides/usenet-plex.md)
+- [Fazer streaming de Usenet no Plex](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
 - [Sonarr e Radarr para Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr e Radarr para torrents](../zurg/guides/sonarr-radarr-torrents.md)
 - [Listas no Sonarr e Radarr](../zurg/guides/import-lists.md)
 - [Buscas do zurg para Sonarr e Radarr](../zurg/guides/sonarr-radarr-fetch.md)
-- [Legendas com Bazarr](../zurg/guides/subtitles.md)
+- [Legendas com o Bazarr](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_magic\_\_](../zurg/guides/magic.md)
 - [Renomeação](../zurg/guides/renaming.md)
@@ -48,8 +49,8 @@ Todos os guias deste site, organizados por projeto.
 - [Jellyfin](../zurg/guides/jellyfin.md)
 - [Relatório de varredura do Jellyfin e Emby](../zurg/guides/library-scan-report.md)
 - [O addon do Stremio](../zurg/guides/stremio.md)
-- [Lista de observação e Seerr](../zurg/guides/acquisition.md)
-- [Lista de observação do Plex](../zurg/guides/plex-watchlist.md)
+- [Watchlist e Seerr](../zurg/guides/acquisition.md)
+- [Watchlist do Plex](../zurg/guides/plex-watchlist.md)
 - [Lista de desejados do DMM](../zurg/guides/dmm-wanted.md)
 - [Bibliotecas locais](../zurg/guides/local-libraries.md)
 - [Android e Google TV](../zurg/guides/android.md)

@@ -4,9 +4,9 @@
 
 ## 单行便捷安装脚本 {#one-line-convenience-installers}
 
-安装程序会下载赞助者每日构建版。请先在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上成为赞助者,它会为你的 GitHub 账号开通访问权限。
+安装程序会下载赞助者每晚构建版本。请先在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上成为赞助者,这样你的 GitHub 账号才能获得访问权限。
 
-全新安装赞助者版本时,请根据你的主机选择对应命令:
+对于全新的赞助者安装,请根据你的主机选择对应命令:
 
 +++ Linux 和 macOS
 ```bash
@@ -17,17 +17,18 @@ curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/p
 curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/install-docker.sh | bash
 ```
 +++ Windows
-在 PowerShell 中运行:
+在 PowerShell 中:
 ```powershell
 irm https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/install.ps1 | iex
 ```
 +++
 
-引导脚本会检查平台的前置条件,登录 GitHub 以验证赞助者权限,下载对应的构建版本,然后运行提供商选择器。已有的二进制文件和配置文件会保留。下面每个指南也都保留了完整的手动安装步骤。
+引导脚本会检查平台的前置条件,登录 GitHub 以验证赞助者权限,下载匹配的构建版本,然后运行提供商选择器。已有的二进制文件和配置会被保留。下面每个指南也都包含完整的手动安装步骤。
 
 - [Linux](linux.md)
 - [Docker](docker.md)(Linux 主机)
+- [Unraid](unraid.md)(公开的 Real-Debrid 模板)
 - [macOS](macos.md)
 - [Windows](windows.md)
 
-安装好 zurg 之后,[提供商](../providers/index.md)页面会介绍如何将它指向某个账号。每项服务都有单独的页面,包含所需凭据、`config.yml` 配置项,以及该服务的特殊之处。这些页面是按 Docker 编写的。如果是二进制安装,提供商的 `config.yml` 配置项和 Dashboard 步骤完全相同,只需把 `docker compose restart zurg` 换成 `./zurg service restart`(Windows 上为 `.\zurg.exe service restart`)。页面中的 `docker compose run --rm zurg setup` 命令则要换成 `./zurg setup`(Windows 上为 `.\zurg.exe setup`),参数相同,但需去掉容器专用的 `--no-service --skip-downloads --mount-path /zurg_mnt/zurg`。之后,`--…-file` 参数指向的是你本机上的文件,而不是 `/config` 下的文件。
+zurg 安装完成后,[提供商](../providers/index.md)页面会介绍如何将它指向某个账号。每个服务都有单独的页面,包括凭据、`config.yml` 配置项,以及该服务的不同之处。这些页面是按 Docker 编写的。在二进制安装中,提供商的 `config.yml` 配置项和仪表板步骤相同,只是 `docker compose restart zurg` 要换成 `./zurg service restart`(Windows 上为 `.\zurg.exe service restart`)。这些页面中的 `docker compose run --rm zurg setup` 这行则变为 `./zurg setup`(Windows 上为 `.\zurg.exe setup`),参数与容器版本相同,只是去掉 `--no-service --skip-downloads --mount-path /zurg_mnt/zurg`。此时 `--…-file` 参数指向的是你机器上的文件,而不是 `/config` 下的文件。

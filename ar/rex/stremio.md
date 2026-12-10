@@ -15,7 +15,7 @@
 | تحتاج إلى | السبب |
 |---|---|
 | جهاز يعمل باستمرار، بنظام Linux أو macOS، لتشغيل rex وrex-stremio معاً | rex-stremio برنامج Python واحد، ويعمل بجانب rex. الخدمة أدناه مخصصة لـ Linux، و[Docker](#in-docker) يعمل أيضاً |
-| Python 3.9 أو أحدث، و`git` و`ffprobe` | rex-stremio يفحص مسار كل عنوان مرة واحدة باستخدام ffprobe، لأن rex يحتاج إلى معرفة محتوى الملف قبل أن يتمكن من تشغيله. مع مفتاح API خاص بـ DMM، فإن تدفق debrid لتورنت يحتفظ به DMM أصلاً يحمل فحص probe، فيتخطى هذا الفحص. أما غير ذلك فيُفحص |
+| Python 3.9 أو أحدث، و`git` و`ffprobe` | rex-stremio يفحص تدفق كل عنوان مرة واحدة باستخدام ffprobe، لأن rex يحتاج إلى معرفة محتوى الملف قبل أن يتمكن من تشغيله. مع مفتاح API خاص بـ DMM، فإن تدفق debrid لتورنت يحتفظ DMM أصلاً بنتيجة فحص له يتخطى هذا الفحص. أما غير ذلك فيُفحص |
 | إضافات Stremio التي تعطي روابط، لا تورنتات | rex يشغّل الملفات. اضبط خدمة debrid الخاصة بك في الإضافة لكي تعطيك روابط |
 | حساب Plex جديد، مخصص لـ rex فقط | كما في إعداد rex: يُربط rex بهذا الحساب، ويُشارَك مع حسابك الخاص |
 
@@ -26,7 +26,7 @@
 1. [الخطوة 1. ثبّت rex](any-source.md#step-1-install-rex)، بما في ذلك معرفة عنوان IP الخاص بـ rex على الشبكة المحلية (LAN). استخدم هذا العنوان في كل أمر.
 2. [الخطوة 3. أضفه إلى حساب Plex](any-source.md#step-3-add-it-to-a-plex-account): سجّل rex على الحساب الجديد وشاركه مع حسابك.
 
-تجاوز الخطوتين 2 و4 هنا، لأن rex-stremio هو تطبيقك.
+تجاوز الخطوتين 2 و4 هناك، لأن rex-stremio هو تطبيقك.
 
 القنوات المباشرة، والإضافات التي تكون بثوثها عبارة عن قوائم تشغيل `.m3u8`، لا تعمل إلا عبر تحويل الفيديو في rex. لذلك، أعدّ أيضًا [تحويل الفيديو](any-source.md#converting-video-optional) على الجهاز الذي يعمل عليه rex. أما الأفلام والحلقات المقدمة كملفات (`.mkv`، `.mp4`) فلا تحتاج إلى أي شيء إضافي.
 
@@ -63,7 +63,7 @@ cd ~/rex-stremio && python3 rex_stremio.py
 
 ## الخطوة 3. أضف إضافاتك {#step-3-add-your-addons}
 
-افتح `http://127.0.0.1:9982/` في متصفح على جهاز rex. لا توجد شاشة؟ من حاسوبك شغّل `ssh -L 9982:127.0.0.1:9982 you@<rex's LAN IP>` ثم افتح العنوان نفسه while SSH يبقى مفتوحًا.
+افتح `http://127.0.0.1:9982/` في متصفح على جهاز rex. لا توجد شاشة؟ من حاسوبك شغّل `ssh -L 9982:127.0.0.1:9982 you@<rex's LAN IP>` ثم افتح العنوان نفسه ما دام SSH مفتوحًا.
 
 1. ضمن **Addons**، الصق رابط manifest الخاص بالإضافة كما تفعل في Stremio، ثم اضغط **Add**. كرر ذلك لـ:
    - **Catalogs**، مثل Cinemeta: `https://v3-cinemeta.strem.io/manifest.json`.
@@ -74,7 +74,7 @@ cd ~/rex-stremio && python3 rex_stremio.py
 2. ضمن **Catalogs**، فعّل الكتالوجات التي تريدها. سمِّ المكتبة التي سيذهب إليها كل كتالوج، واضبط **How many** للأفلام أو الحلقات أو القنوات التي تريد جلبها. إذا أردت مكتبة واحدة بمجموعة لكل كتالوج، فاجعل الكتالوجات في المكتبة نفسها وفعّل **Catalogs as collections**.
 3. ضمن **Streams**، اضبط **Highest resolution** و **Largest file** اللذين تريد تشغيلهما، أو اتركهما على any.
 4. ضمن **rex**، اضبط العنوان على `http://<rex's LAN IP>:32400`.
-5. إذا كنت تدعم DMM، فالصق مفتاح DMM API الخاص بك ضمن **DMM** ([gatekeeper](https://gatekeeper.debridmediamanager.com/) يعرضه مرة واحدة بعد أن تصبح داعمًا). أي بث debrid لتورنت يحمل DMM فحصًا مسبقًا له يتخطى فحصه. أما غيره فيُفحص، وما يفحصه rex-stremio من ملفات التورنت (وليس بث HTTP عاديًا أو قائمة HLS أبدًا) يُعاد إلى DMM ليستفيد منه الداعم التالي (`share_probes: false` في `config.json` يوقف ذلك). اضغط **Save and sync**.
+5. إذا كنت تدعم DMM، فالصق مفتاح DMM API الخاص بك ضمن **DMM** ([gatekeeper](https://gatekeeper.debridmediamanager.com/) يعرضه بعد أن تصبح داعمًا). أي بث debrid لتورنت يحمل DMM فحصًا مسبقًا له يتخطى فحصه. أما غيره فيُفحص، وما يفحصه rex-stremio من ملفات التورنت (وليس بث HTTP عاديًا أو قائمة HLS أبدًا) يُعاد إلى DMM ليستفيد منه الداعم التالي (`share_probes: false` في `config.json` يوقف ذلك). اضغط **Save and sync**.
 
 ![أقسام Catalogs و Streams و rex و DMM في rex-stremio، مع زر Save and sync](../assets/rex/91-stremio-catalogs-rex.webp)
 
@@ -89,13 +89,13 @@ INFO    FEED stremio upsert: ...
 
 ## الخطوة 4. شارك المكتبات الجديدة وشاهد {#step-4-share-the-new-libraries-and-watch}
 
-لأن المكتبات التي ينشئها rex-stremio جديدة، فحسابك لا يراها بعد. شاركها مع حسابك كما في [الخطوة 3](any-source.md#share-it-with-your-own-account)، وسجّل الدخول بالحساب الجديد، وشاركها أيضًا مع أي شخص آخر تشارك معه rex.
+لأن المكتبات التي ينشئها rex-stremio جديدة، فحسابك لا يراها بعد. شاركها مع حسابك كما في [الخطوة 3](any-source.md#share-it-with-your-own-account)، وأنت مسجّل الدخول بالحساب الجديد، وشاركها أيضًا مع أي شخص آخر تشارك معه rex.
 
 بعد ذلك، افتح تطبيق Plex بحسابك واضغط تشغيل على أي شيء. يطلب rex-stremio من إضافات البث الخاصة بك رابطًا في تلك اللحظة، ويشغّل rex الرابط. لمشاهدة المحتوى خارج المنزل أو في app.plex.tv، امنح rex عنوانًا خاصًا به: [استخدمه خارج منزلك](any-source.md#use-it-outside-your-home-optional).
 
 ## في Docker {#in-docker}
 
-rex-stremio's [README](https://github.com/debridmediamanager/rex-stremio#set-up) يحتوي على أوامر Docker. داخل الحاوية، يقرأ rex الفيديوهات من عنوان الحاوية على شبكتك بدلاً من `127.0.0.1`، والـ README يوضح كيفية ضبط ذلك.
+ملف [README](https://github.com/debridmediamanager/rex-stremio#set-up) الخاص بـ rex-stremio يحتوي على أوامر Docker. داخل الحاوية، يقرأ rex الفيديوهات من عنوان الحاوية على شبكتك بدلاً من `127.0.0.1`، والـ README يوضح كيفية ضبط ذلك.
 
 ## التحديث {#updating}
 

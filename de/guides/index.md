@@ -31,22 +31,23 @@ Jede Anleitung auf dieser Seite, nach Projekt sortiert.
 
 ## zurg
 
-- [Real-Debrid als Laufwerk einbinden](../zurg/guides/mount-real-debrid.md)
+- [Real-Debrid auf Unraid mounten](../zurg/setup/unraid.md) mit dem öffentlichen zurg-Template und einem schreibgeschützten Medien-Container-Mount
+- [Real-Debrid als Laufwerk mounten](../zurg/guides/mount-real-debrid.md)
 - [TorBox mit Jellyfin](../zurg/guides/torbox-jellyfin.md)
 - [Usenet in Plex streamen](../zurg/guides/usenet-plex.md)
 - [Usenet](../zurg/guides/usenet.md)
 - [Sonarr & Radarr für Usenet](../zurg/guides/sonarr-radarr.md)
 - [Sonarr & Radarr für Torrents](../zurg/guides/sonarr-radarr-torrents.md)
 - [Listen in Sonarr & Radarr](../zurg/guides/import-lists.md)
-- [zurg-Suche für Sonarr & Radarr](../zurg/guides/sonarr-radarr-fetch.md)
+- [zurg-Suchen für Sonarr & Radarr](../zurg/guides/sonarr-radarr-fetch.md)
 - [Untertitel mit Bazarr](../zurg/guides/subtitles.md)
 - [Whisparr](../zurg/guides/whisparr.md)
 - [\_\_Magie\_\_](../zurg/guides/magic.md)
 - [Umbenennen](../zurg/guides/renaming.md)
 - [Plex](../zurg/guides/plex.md)
-- [Eine Docker-Compose-Datei](../zurg/guides/docker-compose.md): zurg, Plex Media Server und rex auf einer Linux-Maschine
+- [Eine Docker-Compose-Datei](../zurg/guides/docker-compose.md): zurg, Plex Media Server und rex auf einem Linux-Rechner
 - [Jellyfin](../zurg/guides/jellyfin.md)
-- [Bericht zum Bibliotheksscan für Jellyfin und Emby](../zurg/guides/library-scan-report.md)
+- [Bericht zum Bibliotheks-Scan für Jellyfin und Emby](../zurg/guides/library-scan-report.md)
 - [Das Stremio-Addon](../zurg/guides/stremio.md)
 - [Watchlist und Seerr](../zurg/guides/acquisition.md)
 - [Plex-Watchlist](../zurg/guides/plex-watchlist.md)

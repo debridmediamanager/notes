@@ -31,6 +31,7 @@ Chaque guide de ce site, par projet.
 
 ## zurg
 
+- [Monter Real-Debrid sur Unraid](../zurg/setup/unraid.md) avec le modèle public de zurg et un montage de conteneur média en lecture seule
 - [Monter Real-Debrid comme un lecteur](../zurg/guides/mount-real-debrid.md)
 - [TorBox avec Jellyfin](../zurg/guides/torbox-jellyfin.md)
 - [Diffuser Usenet dans Plex](../zurg/guides/usenet-plex.md)
@@ -50,7 +51,7 @@ Chaque guide de ce site, par projet.
 - [L'addon Stremio](../zurg/guides/stremio.md)
 - [Liste de suivi et Seerr](../zurg/guides/acquisition.md)
 - [Liste de suivi Plex](../zurg/guides/plex-watchlist.md)
-- [Liste de souhaits DMM](../zurg/guides/dmm-wanted.md)
+- [Liste de souhaits de DMM](../zurg/guides/dmm-wanted.md)
 - [Bibliothèques locales](../zurg/guides/local-libraries.md)
 - [Android et Google TV](../zurg/guides/android.md)
 - [Migrer depuis un autre outil](../zurg/migrate/index.md)

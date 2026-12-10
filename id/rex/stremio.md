@@ -28,7 +28,7 @@ Ikuti [rex dengan aplikasi Anda sendiri](any-source.md):
 
 Lewati langkah 2 dan 4 di sana: rex-stremio adalah aplikasi Anda.
 
-Live channel, dan addon yang streamnya berupa playlist `.m3u8`, hanya bisa diputar lewat konversi video rex. Untuk itu, atur juga [Converting video](any-source.md#converting-video-optional) di mesin rex. Film dan episode yang disajikan sebagai file (`.mkv`, `.mp4`) tidak perlu langkah tambahan.
+Live channel, dan addon yang streamnya berupa playlist `.m3u8`, hanya bisa diputar lewat konversi video rex. Untuk itu, atur juga [Mengonversi video](any-source.md#converting-video-optional) di mesin rex. Film dan episode yang disajikan sebagai file (`.mkv`, `.mp4`) tidak perlu langkah tambahan.
 
 ## Langkah 2. Pasang rex-stremio {#step-2-install-rex-stremio}
 
@@ -67,7 +67,7 @@ Buka `http://127.0.0.1:9982/` di browser pada mesin rex. Tidak ada layar? Dari k
 
 1. Di bawah **Addons**, tempel tautan manifest addon, seperti di Stremio, lalu tekan **Add**. Lakukan untuk:
    - **Catalogs**, misalnya Cinemeta: `https://v3-cinemeta.strem.io/manifest.json`.
-   - **Streams**: addon yang mencari rilis dan memutarnya lewat layanan debrid Anda. Buka halaman configure-nya, pilih layanan debrid Anda, tempel API key-nya, lalu salin tautan manifest yang dibuatnya. Jika addon hanya menawarkan hasil yang sudah ter-cache, pilih opsi itu. Tautan ini berisi kunci debrid Anda, jadi jaga kerahasiaannya.
+   - **Streams**: addon yang mencari rilis dan memutarnya lewat layanan debrid Anda. Buka halaman configure-nya, pilih layanan debrid Anda, tempel API key-nya, lalu salin tautan manifest yang dibuatnya. Jika addon menawarkan opsi hanya hasil yang sudah ter-cache, pilih opsi itu. Tautan ini berisi kunci debrid Anda, jadi jaga kerahasiaannya.
 
    ![Bagian Addons rex-stremio dengan Cinemeta dan Public Domain Movies sudah ditambahkan](../assets/rex/90-stremio-addons.webp)
 
@@ -95,7 +95,7 @@ Lalu buka aplikasi Plex sebagai diri Anda sendiri dan tekan putar pada sesuatu. 
 
 ## Di Docker {#in-docker}
 
-rex-stremio's [README](https://github.com/debridmediamanager/rex-stremio#set-up) berisi perintah Docker. Di dalam container, rex membaca video dari alamat container di jaringan Anda, bukan dari `127.0.0.1`, dan README menunjukkan cara mengaturnya.
+[README](https://github.com/debridmediamanager/rex-stremio#set-up) rex-stremio berisi perintah Docker. Di dalam container, rex membaca video dari alamat container di jaringan Anda, bukan dari `127.0.0.1`, dan README menunjukkan cara mengaturnya.
 
 ## Memperbarui {#updating}
 
@@ -108,7 +108,7 @@ Di macOS, hentikan dengan Ctrl+C, jalankan `git pull` di `~/rex-stremio` lalu mu
 ## Yang tidak bisa dilakukan {#what-it-cannot-do}
 
 - **Episode diberi nomor seperti Cinemeta memberinya nomor.** Untuk beberapa acara, nomornya berbeda dengan nomor dari TMDB, yang diikuti rex, sehingga sebuah episode bisa masuk ke tempat yang salah.
-- **Untuk katalog series, yang dihitung adalah jumlah episode, bukan jumlah series.**
+- **How many menghitung episode** untuk katalog series, bukan series.
 - **Mengaktifkan atau menonaktifkan Catalogs as collections** akan mengirim ulang judul-judul ke rex sebagai judul baru, sehingga apa yang sudah ditonton di sana mungkin tidak ikut terbawa. Putuskan dulu sebelum mulai menonton.
 - **Hanya katalog film, series, dan channel** yang ditampilkan, dan tidak termasuk katalog yang perlu pencarian atau genre dulu.
 - **Live channel** tidak bisa di-pause jauh ke belakang, dilanjutkan nanti, atau ditandai sudah ditonton, dan hanya bisa diputar di aplikasi yang meminta rex untuk mengonversinya (aplikasi Plex dan Plezy; Plex Web belum diuji). Channel tanpa stream yang berfungsi, atau yang memakai DRM, dilewati.

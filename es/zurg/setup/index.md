@@ -4,9 +4,9 @@ El instalador binario es la forma más corta en Linux, macOS y Windows. Docker s
 
 ## Instaladores de una línea {#one-line-convenience-installers}
 
-Los instaladores descargan la build nightly para sponsors. Hazte sponsor primero en [gatekeeper](https://gatekeeper.debridmediamanager.com/). Así tu cuenta de GitHub obtiene acceso.
+El instalador descarga una compilación nightly para patrocinadores. Primero hazte patrocinador en [gatekeeper](https://gatekeeper.debridmediamanager.com/). Así se le da acceso a tu cuenta de GitHub.
 
-Para una instalación nueva de sponsor, elige el comando para tu host:
+Para una instalación nueva para patrocinadores, elige el comando según el host:
 
 +++ Linux y macOS
 ```bash
@@ -23,11 +23,12 @@ irm https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/i
 ```
 +++
 
-El bootstrap revisa los requisitos previos de la plataforma, inicia sesión en GitHub para el acceso de sponsor, descarga la build correspondiente y ejecuta el selector de proveedores. Los binarios y las configuraciones existentes se conservan. Cada guía de abajo también incluye la ruta manual completa.
+El bootstrap comprueba los requisitos previos de la plataforma, inicia sesión en GitHub para verificar el acceso de patrocinador, descarga la compilación que corresponde y ejecuta el selector de proveedores. Los binarios y las configuraciones que ya existan se conservan. Cada guía de abajo también incluye la ruta manual completa.
 
 - [Linux](linux.md)
 - [Docker](docker.md) (hosts Linux)
+- [Unraid](unraid.md) (plantilla pública de Real-Debrid)
 - [macOS](macos.md)
 - [Windows](windows.md)
 
-Una vez instalado zurg, [Proveedores](../providers/index.md) explica cómo apuntarlo a una cuenta. Hay una página por servicio con la credencial, la entrada de `config.yml` y lo que ese servicio hace de forma diferente. Esas páginas están escritas para Docker. En una instalación con binario, la entrada de `config.yml` del proveedor y los pasos del Dashboard son los mismos. `./zurg service restart` (`.\zurg.exe service restart` en Windows) ocupa el lugar de `docker compose restart zurg`, y la línea `docker compose run --rm zurg setup` pasa a ser `./zurg setup` (`.\zurg.exe setup` en Windows) con los mismos flags, excepto `--no-service --skip-downloads --mount-path /zurg_mnt/zurg` del contenedor. Un flag `--…-file` entonces nombra un archivo en tu máquina en lugar de uno bajo `/config`.
+Una vez instalado zurg, [Proveedores](../providers/index.md) explica cómo apuntarlo a una cuenta. Hay una página por servicio con la credencial, la entrada de `config.yml` y lo que hace diferente ese servicio. Esas páginas están escritas para Docker. En una instalación con binario, la entrada de `config.yml` del proveedor y los pasos del Dashboard son los mismos, y `./zurg service restart` (`.\zurg.exe service restart` en Windows) sustituye a `docker compose restart zurg`. La línea `docker compose run --rm zurg setup` se convierte en `./zurg setup` (`.\zurg.exe setup` en Windows), con las mismas opciones salvo `--no-service --skip-downloads --mount-path /zurg_mnt/zurg` del contenedor. Una opción `--…-file` entonces indica un archivo de tu equipo en lugar de uno dentro de `/config`.

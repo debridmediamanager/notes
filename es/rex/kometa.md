@@ -67,7 +67,7 @@ Es un comienzo sencillo. La documentación de Kometa lista [todas las coleccione
 
 ## 3. Ejecútalo una vez {#3-run-it-once}
 
-+++ Linux and macOS
++++ Linux y macOS
 ```bash
 docker run --rm -v ~/kometa/config:/config kometateam/kometa:latest --run
 ```
@@ -87,7 +87,7 @@ Movies Library Connection Successful
 Overlays Applied: Overlay File (0) 1080P, Overlay File (1) Rating1Fresh
 ```
 
-En una app de Plex, la biblioteca de películas tiene una pestaña **Collections** con las colecciones por género, y los pósteres llevan sus insignias. Tu propia cuenta y todos los demás con los que compartiste rex ven las mismas colecciones e insignias. La primera ejecución en una biblioteca grande tarda un poco: Kometa lee cada título y vuelve a dibujar cada póster al que le pone insignia.
+En una app de Plex, la biblioteca de películas tiene una pestaña **Collections** con las colecciones por género, y los pósteres llevan sus insignias. Tu propia cuenta y todos los demás con los que compartiste rex ven las mismas colecciones e insignias. La primera ejecución en una biblioteca grande tarda bastante: Kometa lee cada título y vuelve a dibujar cada póster al que le pone insignia.
 
 ## Si no funciona {#if-it-does-not-work}
 
@@ -96,7 +96,7 @@ En una app de Plex, la biblioteca de películas tiene una pestaña **Collections
 | `Plex Token is read only. Please get a new token` | rex todavía no está añadido a una cuenta de Plex, o el token es el de tu propia cuenta y no el del paso 1 |
 | Kometa se conecta, pero luego todos los cambios fallan | El token es el de tu propia cuenta. Usa el del paso 1 |
 | `url_poster failed to update poster` | La máquina de rex no puede acceder al sitio donde está la imagen |
-| `Plex URL is probably invalid` o un timeout | `url` no llega a rex desde donde se ejecuta Kometa. Abre `http://192.168.1.20:32400/identity` desde esa máquina: debería mostrar el `machineIdentifier` de rex |
+| `Plex URL is probably invalid` o se agota el tiempo de espera | `url` no llega a rex desde donde se ejecuta Kometa. Abre `http://192.168.1.20:32400/identity` desde esa máquina: debería mostrar el `machineIdentifier` de rex |
 | `Plex Error: Plex Library '...' not found. Options: [...]` | Un nombre bajo `libraries:` no coincide. Copia uno de la lista que muestra |
 
 ¿Sigues atascado? Pregunta en el foro **rex-support** de [Discord](https://discord.com/invite/7u4YjMThXP). [Pedir ayuda](../guides/remote-help.md) explica qué incluir.

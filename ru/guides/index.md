@@ -31,6 +31,7 @@
 
 ## zurg
 
+- [Монтирование Real-Debrid на Unraid](../zurg/setup/unraid.md) с публичным шаблоном zurg и примонтированным в контейнер медиа только для чтения
 - [Монтирование Real-Debrid как диска](../zurg/guides/mount-real-debrid.md)
 - [TorBox с Jellyfin](../zurg/guides/torbox-jellyfin.md)
 - [Стриминг Usenet в Plex](../zurg/guides/usenet-plex.md)
@@ -46,14 +47,14 @@
 - [Plex](../zurg/guides/plex.md)
 - [Один файл Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server и rex на одной Linux-машине
 - [Jellyfin](../zurg/guides/jellyfin.md)
-- [Отчёт о сканировании библиотек Jellyfin и Emby](../zurg/guides/library-scan-report.md)
+- [Отчёт о сканировании библиотеки Jellyfin и Emby](../zurg/guides/library-scan-report.md)
 - [Аддон Stremio](../zurg/guides/stremio.md)
 - [Список просмотра и Seerr](../zurg/guides/acquisition.md)
 - [Список просмотра Plex](../zurg/guides/plex-watchlist.md)
 - [Список желаемого DMM](../zurg/guides/dmm-wanted.md)
 - [Локальные библиотеки](../zurg/guides/local-libraries.md)
 - [Android и Google TV](../zurg/guides/android.md)
-- [Перенос с другого инструмента](../zurg/migrate/index.md)
+- [Миграция с другого инструмента](../zurg/migrate/index.md)
 
 ## rex
 

@@ -2,7 +2,7 @@
 
 Plex の **Manage Library Access** から、登録済みアカウントの rex を共有します。各ユーザーは自分の Plex にサインインし、他のサーバーと並んで rex を見られます。視聴履歴もそれぞれ別々に残ります。
 
-まず新しい Plex アカウントで rex をセットアップします。方法は [rex をご自身のアプリで使う](any-source.md)、[rex を Stremio のアドオンと一緒に使う](stremio.md)、[rex と zurg の併用](with-zurg.md) から選んでください。以下で **the owner** と書いたときは、そのアカウントを指します。
+まず新しい Plex アカウントで rex をセットアップします。方法は [rex をご自身のアプリで使う](any-source.md)、[rex を Stremio のアドオンと一緒に使う](stremio.md)、[rex と zurg の併用](with-zurg.md) から選んでください。以下で **オーナー** と書いたときは、そのアカウントを指します。
 
 ## 登場人物と役割 {#who-is-who}
 
@@ -37,7 +37,7 @@ Plex の **Manage Library Access** から、登録済みアカウントの rex �
 - **画質を下げる。** プレイヤーで Original より低い画質を選ぶと、小さく変換されたストリームになります。これには rex のマシンに FFmpeg が必要です([動画の変換](any-source.md#converting-video-optional))。モバイルデータ通信中の Plex スマホアプリは画質を 720p・4 Mbps に制限します。そのため FFmpeg がないと、モバイルの画質を Original に設定するまで 1080p のタイトルは拒否されます。
   ![Plex Web プレイヤーの画質メニュー。Convert to の選択肢の上に Play Original Quality があります](../assets/rex/50-plex-quality-original.webp)
 
-- **アプリはプロバイダーから直接ダウンロードする。** Plezy と Android 版 Plex は、ソースが提供するリンク(デブリッドサービスのものなど)からファイルを取得できます。そのため、回線はそのデータを一切通しません([プロバイダーから直接ダウンロード](direct-download.md))。ただし、その場合、プロバイダーからは各人が自分のアドレスからダウンロードしているように見えます。その方法で共有する前に、プロバイダーのルールを確認してください。
+- **アプリはプロバイダーから直接ダウンロードする。** Plezy と Android 版 Plex は、ソースが提供するリンク(debrid サービスのものなど)からファイルを取得できます。そのため、回線はそのデータを一切通しません([プロバイダーから直接ダウンロード](direct-download.md))。ただし、その場合、プロバイダーからは各人が自分のアドレスからダウンロードしているように見えます。その方法で共有する前に、プロバイダーのルールを確認してください。
 - **1人ごとの上限**(下記)。
 
 **Plex Pass は不要です。** 外出先から見るために、友達は Plex Pass や Remote Watch Pass は必要ありません。これは、両側とも無料アカウントの Plex Web で確認しました。他のアプリでは外出先からの動作はテストしていません。
@@ -79,7 +79,7 @@ rex では、Plex の制限とは別に、共有ごとに独自の制限を設�
 
 ## 各ユーザーの履歴を引き継ぐ {#bring-each-persons-history}
 
-Plexサーバーで視聴した内容と評価を、共有している全員が別のPlexサーバーへコピーできます。各自のトークンを使います: [視聴履歴を持ってくる](import-watched.md)。実行しても、他の人の視聴履歴は変わりません。
+別のPlexサーバーで視聴した内容と評価を、共有している全員がコピーできます。各自のトークンを使います: [視聴履歴を持ってくる](import-watched.md)。実行しても、他の人の視聴履歴は変わりません。
 
 ## 同時に何人まで {#how-many-at-once}
 
@@ -87,11 +87,11 @@ rexには、同時に視聴できる人数の上限は設定されていませ�
 
 上限を設定するには、オーナーとしてサインインし、サーバーの設定を開きます。
 
-| Setting | Where | Default |
+| 設定 | 場所 | 既定値 |
 |---|---|---|
-| **Remote streams allowed per user** | Network, under the advanced settings | 0, no limit. Counts streams away from home only |
-| **Maximum simultaneous CPU transcodes** | Transcoder | 0, no limit. Counts every video conversion, on the graphics chip too. A copied video is never counted |
+| **Remote streams allowed per user** | Network（詳細設定内） | 0（無制限）。自宅外からのストリームのみを数えます |
+| **Maximum simultaneous CPU transcodes** | Transcoder | 0（無制限）。グラフィックチップ上での変換も含め、すべての映像変換を数えます。コピーされた映像は数えません |
 
 上限を超える再生は、rexが拒否します。
 
-![The rex server's Network and Transcoder settings with Remote streams allowed per user and the conversion limits outlined](../assets/rex/33-plex-server-limits.webp)
+![rexサーバーのNetworkとTranscoderの設定画面。Remote streams allowed per userと変換の上限を枠で囲んでいます](../assets/rex/33-plex-server-limits.webp)
