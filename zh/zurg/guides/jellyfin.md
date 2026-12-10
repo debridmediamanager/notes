@@ -1,5 +1,19 @@
 # Jellyfin 功能与能力 {#jellyfin-features--capabilities}
 
+## zurg 挂载的扫描设置 {#scan-settings-for-a-zurg-mount}
+
+为每个由 zurg 支持的媒体库，打开 **Dashboard → Libraries → Manage library**。这些设置控制 Jellyfin 在后台读取媒体的频率。即使没有人在观看，图片提取和片头分析也可能从你的服务商读取视频。
+
+| 设置 | 为 zurg 挂载应如何设置 |
+|---|---|
+| **Enable trickplay image extraction** | 关闭它，避免生成拖动预览。如果想要预览图，保持提取开启，关闭 **Extract trickplay images during the library scan**，并在空闲时段运行 **Generate Trickplay Images**。 |
+| **Enable chapter image extraction** | 关闭它，避免生成章节缩略图。如果想要缩略图，关闭 **Extract chapter images during the library scan**，并单独计划 **Extract Chapter Images**。 |
+| **Enable real time monitoring** | 如果使用 rclone 挂载，请关闭。已连接的 zurg 可以告诉 Jellyfin 哪些路径发生了变化。 |
+| **Intro Skipper**（如已安装） | 在 **Dashboard → Scheduled Tasks** 中检查 **Detect and Analyze Media Segments**。如果你使用片头和片尾分析，请为它单独设置一个空闲时段。 |
+| **Scan Media Library**，位于 **Dashboard → Scheduled Tasks** | 保留定期扫描，作为 Jellyfin 漏掉的变化的备用方案。请为这个服务器级任务选择一个空闲时间。 |
+
+完整选项请参阅 Jellyfin 的[章节图片设置](https://jellyfin.org/docs/general/server/metadata/chapter-images/)、[实时监控说明](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring)和[计划任务指南](https://jellyfin.org/docs/general/server/tasks/)。[Intro Skipper 设置指南](https://github.com/intro-skipper/intro-skipper/wiki/Installation)介绍了该插件的分析任务。
+
 ## 配置与存储 {#configuration--storage}
 - 配置项（见 [`config.md`](../reference/config.md)、`config.example.yml`）：`jellyfin_server_url`（字符串，默认值 `""`）和 `jellyfin_token`（字符串，默认值 `""`）。这两项在 `config.example.yml` 里默认是注释掉的，`config.simple.yml` 里则完全没有。必须设置 `mount_path`，否则媒体扫描（包括 Jellyfin）会被禁用（`pkg/scan/scanner.go`）。
 - 这些值通过仪表盘保存在 `config.yml` 里（`updateConfigFileAtomic`）。没有单独的 Jellyfin 数据文件。这些字段以及它们的 `Get`/`Set` 辅助函数定义在 `internal/config/config.go` 的 `zurgConfig` 上；`ZurgConfigV1`（`internal/config/filters.go`）内联嵌入了这个结构体。

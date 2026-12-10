@@ -10,31 +10,32 @@
 
 ## 按你已经在用的东西来选 {#pick-by-what-you-already-use}
 
-在手机上，把表格左右滑动，就能看到所有列。
+在手机上,把表格左右滑动就能看到所有列。
 
-| 我有 / 想要… | 选择这条路线 | 为什么选它？ | 你需要承担的 |
+| 我的需求/想要… | 选择这条路线 | 为什么选它? | 你需要承担什么 |
 |---|---|---|---|
-| Stremio 或 Nuvio，以及一个 debrid 或 Easynews 账户；不想维护服务器 | **[DMM Cast](../dmm/stremio.md) → Stremio 或 Nuvio**，或你现有的流媒体 addon | 不用运行 zurg、rex 或媒体服务器，通过你的账户直接观看 | addon 和服务商必须提供可播放的流；播放由设备完成 |
-| Kodi，以及一个 debrid、Easynews 或 TorBox Pro 账户 | **DMM 的 Kodi addon → 你的账户** | 在 Kodi 里浏览、搜索和播放；用手机配对。addon 的 TorBox 库包含托管的 NZB 下载 | 播放由 Kodi 完成。赞助者的 Wanted 列表仍需要 zurg 来完成请求 |
-| 想用我习惯的播放器看一部电影 | **DMM Watch → 外部播放器** | 不需要媒体库服务器 | 安装受支持的播放器，并选择它能播放的文件 |
-| Infuse、Kodi 或其他 WebDAV 播放器 | **服务商 WebDAV（无需主机）**；**zurg → WebDAV 播放器**（需要一台能一直开着的主机） | 不用 Plex、Jellyfin、Emby 或 rex，也能浏览云端库 | Real-Debrid、AllDebrid、Premiumize、TorBox 和 Debrid-Link 都提供自己的 WebDAV，文件夹结构各不相同。Offcloud 没有 WebDAV，所以需要 zurg。zurg 需要一台在你观看时保持开机的主机 |
-| 已经在用 Plex Media Server | **zurg → 挂载的文件夹 → Plex Media Server → Plex 应用** | 保留你的服务器、媒体库和现有的工作流 | 需要和服务器一起运行 zurg 和文件系统挂载；扫描时会读取远程文件 |
-| 想用 Plex 应用，但不想维护挂载的媒体库 | **zurg → rex → Plex 应用** | zurg 为 rex 提供媒体库，无需挂载，也不需要 Plex Media Server | 两个服务都要保持运行；请查看 rex 的应用兼容性和账户说明 |
-| 想用 Stremio 的 addon，但更喜欢 Plex 应用 | **Addon → rex-stremio → rex → Plex 应用** | 把 addon 的目录变成 Plex 媒体库；zurg 可选 | 需要运行 rex 和 rex-stremio；流媒体 addon 必须返回可播放的 URL，而不是原始种子 |
-| 我的播放器通过 Jellyfin 访问媒体库 | **Jellyfin 内的服务商插件 → 兼容的客户端** | 不需要单独的 zurg 服务或挂载 | Jellyfin 12 和对应的插件；插件有各自的归档限制 |
-| 我的播放器通过 Emby 访问媒体库 | **Emby 内的服务商插件 → 兼容的客户端** | 所有内容都保留在现有的 Emby 服务器里 | 使用受支持的 Emby 版本；这六个插件只支持 debrid，不支持直接的 Usenet |
-| Jellyfin/Emby，外加需要自己访问文件系统/WebDAV 的其他客户端 | **zurg → 挂载 → Jellyfin/Emby** | 一个媒体库可以服务多个客户端 | 需要维护挂载和服务器路径；其他客户端可以直接使用 zurg |
-| NZB 文件、我自己的 Usenet 账户和 Jellyfin | **Jellyfin 内的 NZB 插件 → 兼容的客户端** | 无需单独的 zurg 服务即可播放 NZB | 需要 NNTP 访问权限和受支持的 Jellyfin 版本；插件会排除压缩或加密的归档成员，也不支持用 PAR2 修复 |
-| 一个能读取 SMB 共享的硬件播放器 | **zurg → 挂载 → 主机的 SMB 共享 → 播放器** | 保留播放器原生的文件浏览器和播放功能 | SMB 由主机提供；zurg 本身提供的是 WebDAV，不是 SMB 服务器 |
-| 我自己的 Usenet 账户和 Stremio | **Newznab 索引器 → zurg 的 Stremio addon → Stremio** | 在播放时搜索，并通过你的新闻服务器账户串流 | 需要 zurg 正在运行、能访问索引器，以及 NNTP 凭据；其他设备需要能访问的 HTTPS addon 地址 |
-| Android/Google TV 设备，没有其他电脑 | **zurg+rex Android → 该设备上的播放器，或设备上以及家里的 Plex 应用** | 在 Android 设备上运行 zurg 和 rex，在手机或电视盒子上运行你自己的 Plex 服务器，用于这块屏幕以及家里的 Plex 应用 | 需要赞助者权限、侧载和后台运行；Usenet 需要 64 位 Android；TorBox 的托管 NZB 在 Android 上不可用 |
-| Android/Google TV 设备，以及 Stremio 的 addon、YouTube、Spotify 或 NAS 上的文件 | **rex for Android → 设备上以及家里的 Plex 应用** | rex 及其 addon 都在设备上运行，免费，无需电脑 | 需要侧载和后台运行；流媒体 addon 必须返回可播放的 URL，而不是原始种子；NAS 上的文件需要你自己编写的 addon。若要使用你的 debrid 和 Usenet 库，赞助者请使用 zurg+rex（见上一行） |
-| 文件已经在磁盘或 NAS 上 | **现有的媒体服务器或网络播放器**；如果想用 rex，则使用 **HTTP 源 → rex** | 继续使用你拥有的文件；不需要 debrid 或 Usenet 账户 | rex 需要通过其 feed API 提交元数据，并能通过 HTTP 访问文件；feed 提供方和文件服务器可以是两台不同的机器。rex 不会扫描磁盘 |
-| 可流式传输的 HTTP 媒体或我自己的 HTTP 服务器 | **HTTP 源 + rex feed → rex → Plex 应用**，或直接使用兼容的播放器 | 无需 debrid 或 zurg，就能使用现有的源 | rex 需要 feed 提供方来提交身份和媒体详情；只有一个裸 URL 无法提供这些元数据 |
+| Stremio 或 Nuvio,以及一个 debrid 或 Easynews 账号;不想维护服务器 | **[DMM Cast](../dmm/stremio.md) → Stremio 或 Nuvio**,或你现有的流媒体插件 | 无需运行 zurg、rex 或媒体服务器,直接通过你的账号观看 | 插件和服务商必须提供可播放的流;播放由设备完成 |
+| Kodi,以及一个 debrid、Easynews 或 TorBox Pro 账号 | **DMM 的 Kodi 插件 → 你的账号** | 直接在 Kodi 中浏览、搜索和播放;可用手机配对。插件中的 TorBox 库包含托管的 NZB 下载 | 播放由 Kodi 完成。赞助者的 Wanted 列表仍需要 zurg 来完成请求 |
+| 想用我常用的播放器看一部电影 | **DMM Watch → 外部播放器** | 无需媒体库服务器 | 安装受支持的播放器,并选择它能播放的文件 |
+| Infuse、Kodi 或其他 WebDAV 播放器 | **服务商 WebDAV**(无需主机);若主机可以保持在线,则用 **zurg → WebDAV 播放器** | 无需 Plex、Jellyfin、Emby 或 rex 即可浏览云端媒体库 | Real-Debrid、AllDebrid、Premiumize、TorBox 和 Debrid-Link 提供各自的 WebDAV,文件夹结构由各服务商决定。Offcloud 没有 WebDAV,因此需要 zurg。zurg 需要一台在你观看时保持运行的主机 |
+| Kodi 或其他可导入 `.strm` 文件的播放器 | **[zurg → STRM 导出](../zurg/reference/config.md#streaming-mode) → 兼容的播放器** | 无需挂载文件系统,通过流地址导入云端媒体库 | 让 zurg 在可访问的 `base_url` 上保持运行,并把导出的 `strm/` 目录共享给播放器。debrid 播放会重定向到服务商。请查阅链接设置中的 IP 和令牌规则 |
+| 已经正常运行的 Plex Media Server | **zurg → 挂载的文件夹 → Plex Media Server → Plex 应用** | 保留你的服务器、媒体库和现有工作流 | 在服务器旁运行 zurg 和文件系统挂载;扫描时读取远程文件 |
+| 想用 Plex 应用,但不想维护挂载的媒体库 | **zurg → rex → Plex 应用** | zurg 无需挂载或 Plex Media Server 即可把媒体库提供给 rex | 两个服务都需保持运行;请查看 rex 的应用兼容性和账号说明 |
+| 想用 Stremio 插件,但我更喜欢 Plex 应用 | **插件 → rex-stremio → rex → Plex 应用** | 把插件目录变成 Plex 媒体库;zurg 为可选 | 运行 rex 和 rex-stremio;流媒体插件必须返回可播放的 URL,而不是原始种子 |
+| 我的播放器通过 Jellyfin 访问媒体库 | **Jellyfin 内的服务商插件 → 兼容的客户端** | 无需单独的 zurg 服务或挂载 | Jellyfin 12 和对应的插件;插件有各自的压缩包限制 |
+| 我的播放器通过 Emby 访问媒体库 | **Emby 内的服务商插件 → 兼容的客户端** | 所有内容都保留在现有的 Emby 服务器内 | 使用受支持的 Emby 版本;这六个插件仅支持 debrid,不支持直接的 Usenet |
+| Jellyfin/Emby,同时还有需要自己的文件系统/WebDAV 访问的其他客户端 | **zurg → 挂载 → Jellyfin/Emby** | 一个媒体库可以服务多个客户端 | 维护挂载和服务器路径;其他客户端可以直接使用 zurg |
+| NZB 文件、我自己的 Usenet 账号和 Jellyfin | **Jellyfin 内的 NZB 插件 → 兼容的客户端** | 无需单独的 zurg 服务即可播放 NZB | 需要 NNTP 访问和受支持的 Jellyfin 版本;插件会排除压缩/加密的压缩包成员,且不使用 PAR2 修复 |
+| 能读取 SMB 共享的硬件播放器 | **zurg → 挂载 → 主机的 SMB 共享 → 播放器** | 保留播放器原生的文件浏览器和播放功能 | SMB 由主机提供;zurg 本身提供的是 WebDAV,而不是 SMB 服务器 |
+| 我自己的 Usenet 账号和 Stremio | **Newznab 索引器 → zurg 的 Stremio 插件 → Stremio** | 在播放时搜索,并通过你的新闻账号串流 | 需要正在运行的 zurg、索引器访问权限和 NNTP 凭据;其他设备需要可访问的 HTTPS 插件地址 |
+| 一台 Android/Google TV 设备,没有其他电脑 | **zurg+rex Android → 该设备上的播放器,或该设备上及你家中各处的 Plex 应用** | 在 Android 设备上运行 zurg 和 rex;让手机或电视盒子成为你自己的 Plex 服务器,用于该屏幕以及你家中的 Plex 应用 | 需要赞助者权限、侧载和后台运行;Usenet 需要 64 位 Android;TorBox 托管的 NZB 在 Android 上不可用 |
+| 一台 Android/Google TV 设备,并使用 Stremio 插件、YouTube、Spotify 或 NAS 上的文件 | **Android 版 rex → 该设备上的 Plex 应用和你家中的 Plex 应用** | rex 及其插件运行在设备上,免费且无需电脑 | 需要侧载和后台运行;流媒体插件必须返回可播放的 URL,而不是原始种子;NAS 上的文件需要你自己编写插件。若要使用你的 debrid 和 Usenet 媒体库,赞助者应使用 zurg+rex(见上一行) |
+| 文件已存在于磁盘或 NAS 上 | **现有的媒体服务器或网络播放器**;如果想用 rex,则为 **HTTP 源 → rex** | 继续使用你拥有的文件;无需 debrid 或 Usenet 账号 | rex 需要通过其 feed API 提交元数据,并需要对文件的 HTTP 访问;feed 生成器和文件服务器可以是分开的。rex 不会扫描磁盘 |
+| 可流式传输的 HTTP 媒体或我自己的 HTTP 服务器 | **HTTP 源 + rex feed → rex → Plex 应用**,或直接使用兼容的播放器 | 无需 debrid 或 zurg 即可使用现有源 | rex 需要 feed 生成器来提交身份和媒体详情;单独的 URL 无法提供这些元数据 |
 
-从这里开始：[DMM Cast](https://debridmediamanager.com/stremio/) · [Kodi](https://debridmediamanager.com/kodi) · [DMM Settings](https://debridmediamanager.com/settings) · [zurg 设置](../zurg/setup/index.md) · [rex 与 zurg](../rex/with-zurg.md) · [rex 与 Stremio addon](../rex/stremio.md) · [Jellyfin 插件](https://debridmediamanager.com/jellyfin) · [Emby 插件](https://debridmediamanager.com/emby) · [zurg 的 Stremio addon](../zurg/guides/stremio.md) · [zurg+rex 在 Android 上](../zurg/guides/android.md) · [rex 安卓版](../rex/android.md) · [rex 与任意源](../rex/any-source.md)。
+从这里开始:[DMM Cast](https://debridmediamanager.com/stremio/) · [Kodi](https://debridmediamanager.com/kodi) · [DMM 设置](https://debridmediamanager.com/settings) · [zurg 设置](../zurg/setup/index.md) · [rex 与 zurg](../rex/with-zurg.md) · [rex 与 Stremio 插件](../rex/stremio.md) · [Jellyfin 插件](https://debridmediamanager.com/jellyfin) · [Emby 插件](https://debridmediamanager.com/emby) · [zurg 的 Stremio 插件](../zurg/guides/stremio.md) · [Android 上的 zurg+rex](../zurg/guides/android.md) · [Android 版 rex](../rex/android.md) · [rex 与任意源](../rex/any-source.md)。
 
-Cast 链接默认从 Real-Debrid 开始。如果你使用 [TorBox](https://debridmediamanager.com/stremio-torbox/)、[AllDebrid](https://debridmediamanager.com/stremio-alldebrid/)、[Premiumize](https://debridmediamanager.com/stremio-premiumize/)、[Offcloud](https://debridmediamanager.com/stremio-offcloud/)、[Debrid-Link](https://debridmediamanager.com/stremio-debridlink/) 或 [Easynews](https://debridmediamanager.com/stremio-easynews/) 的账户，请使用对应的设置页面。这里的 Cast 指的是 **DMM addon**，不是 Chromecast，也不是投屏镜像。Nuvio 使用同一个 addon：把 Cast 页面上的 addon 链接粘贴到 Nuvio 中即可。
+Cast 链接以 Real-Debrid 为例。使用 [TorBox](https://debridmediamanager.com/stremio-torbox/)、[AllDebrid](https://debridmediamanager.com/stremio-alldebrid/)、[Premiumize](https://debridmediamanager.com/stremio-premiumize/)、[Offcloud](https://debridmediamanager.com/stremio-offcloud/)、[Debrid-Link](https://debridmediamanager.com/stremio-debridlink/) 或 [Easynews](https://debridmediamanager.com/stremio-easynews/) 账号时,请查看对应的设置页面。这里的 Cast 指的是 **DMM 插件**,不是 Chromecast 或屏幕镜像。Nuvio 使用同一个插件:把 Cast 页面中的插件链接粘贴到 Nuvio 即可。
 
 ## 播放示意图 {#the-playback-map}
 
@@ -150,20 +151,20 @@ DMM 的 TorBox **Add** 对话框可以把直接的 HTTP(S) 链接当作网页下
 
 ## 决定标题如何添加 {#decide-how-titles-get-added}
 
-获取内容和播放是两件独立的事。你可以改变请求影片的方式，而无需更换你观看所用的应用。
+获取和播放是两个独立的选择。你可以改变请求影片的方式,而无需更换用来观看的应用。
 
-| 你如何选择影片 | 路径 | 为什么用它？ |
+| 你如何选择影片 | 路径 | 为什么使用它? |
 |---|---|---|
-| 精确选择某个发布版本 | DMM 搜索/库 → 提供商；或一个 NZB → 你所选的 NZB 后端 | 由你自己掌控版本、大小和发布版本 |
-| 点击 Want，或订阅 Trakt/MDBList 列表 | [DMM Wanted](../zurg/guides/dmm-wanted.md) → zurg 获取 | 无需运行 Sonarr/Radarr 即可自动获取电影和新剧集；需要赞助。 |
-| 家人通过 Seerr/Overseerr/Jellyseerr 提出请求 | [通过 DMM 使用 Seerr](../dmm/seerr.md) → Wanted → zurg | 无需 arr 服务器即可使用熟悉的请求界面；需要赞助。Seerr 需要连接到 Plex、Jellyfin 或 Emby 服务器才能设置。 |
-| 已经有 Plex 观看列表或请求系统 | [zurg 获取](../zurg/guides/acquisition.md) | 保留现有的请求来源；配置其搜索和提供商目标。 |
-| 想在 Sonarr/Radarr 中进行详细监控和质量配置 | DMM 或你的索引器 → arr → zurg 下载客户端接口 → 库 | 保留 arr 的决策和导入流程；需要更多服务和路径设置。 |
-| 只想在按下播放时再选择 | DMM Cast/Kodi、其他流媒体插件，或 zurg 的 Stremio 搜索 | 无需预先建立所有影片的受管库。 |
+| 精确选择某个版本 | DMM 搜索/库 → 提供方;或一个 NZB → 你选择的 NZB 后端 | 自己控制版本、大小和发布 |
+| 点击 Want,或订阅 Trakt/MDBList 列表 | [DMM Wanted](../zurg/guides/dmm-wanted.md) → zurg 获取 | 无需运行 Sonarr/Radarr 即可自动获取电影和新剧集;需要赞助 |
+| 家人在 Seerr/Overseerr/Jellyseerr 中提交请求 | [通过 DMM 使用 Seerr](../dmm/seerr.md) → Wanted → zurg,或 [zurg 的 Seerr 适配器](../zurg/guides/acquisition.md) → zurg 获取 | 熟悉的请求界面,无需 arr 服务器;需要赞助。Seerr 需要配置一个 Plex、Jellyfin 或 Emby 服务器 |
+| 已有 Plex 观看列表 | [Plex 观看列表](../zurg/guides/plex-watchlist.md) → zurg 获取 | 继续在 Plex 中添加影片,由 zurg 通过你配置的索引器搜索 |
+| 想在 Sonarr/Radarr 中进行详细监控和质量配置 | DMM 或你的索引器 → arr → zurg 下载客户端接口 → 库 | 保留 arr 的决策和导入流程;需要更多服务和路径设置 |
+| 只在按下播放时再选择 | DMM Cast/Kodi、其他流媒体插件,或 zurg 的 Stremio 搜索 | 无需预先建立包含所有影片的托管库 |
 
-对于推荐的 DMM + zurg arr 路径，**DMM 是索引器，zurg 是下载客户端**。DMM 提供 [Torznab](https://debridmediamanager.com/torznab) 和 [Newznab](https://debridmediamanager.com/newznab)。两者都需要有效的赞助。Prowlarr 是可选的。zurg 提供 [qBittorrent](../zurg/guides/sonarr-radarr-torrents.md) 和 [SABnzbd](../zurg/guides/sonarr-radarr.md) 接口。你不需要在 zurg 旁边再安装那些下载应用。[zurg 也可以为 arr 搜索](../zurg/guides/sonarr-radarr-fetch.md)。
+对于推荐的 DMM + zurg arr 路径,**DMM 充当索引器,zurg 充当下载客户端**。DMM 提供 [Torznab](https://debridmediamanager.com/torznab) 和 [Newznab](https://debridmediamanager.com/newznab)。两者都需要有效的赞助。Prowlarr 是可选的。zurg 提供 [qBittorrent](../zurg/guides/sonarr-radarr-torrents.md) 和 [SABnzbd](../zurg/guides/sonarr-radarr.md) 接口。你不需要在 zurg 旁边再运行这些下载器应用。[zurg 也可以为 arr 进行搜索](../zurg/guides/sonarr-radarr-fetch.md)。
 
-如果你想要**完整的本地副本**，请从提供商或 zurg 下载文件。你也可以使用播放器的离线下载功能，或普通下载器加磁盘库。请检查配额，然后在无网络时播放已保存的文件。zurg 虚拟文件、`.strm` 链接和[本地 debrid 目录](../zurg/guides/local-libraries.md)都不是离线副本。本地目录只保存记录。播放仍然依赖提供商。
+如果你想要**完整的本地副本**,可以从提供方或 zurg 下载文件。你也可以使用播放器的离线下载功能,或普通的下载工具和磁盘库。请检查配额,并在无网络时播放已保存的文件。zurg 虚拟文件、`.strm` 链接以及[本地 debrid 目录](../zurg/guides/local-libraries.md)都不是离线副本。本地目录只存储记录,播放仍然依赖提供方。
 
 ## 安装前需要权衡的关键点 {#the-tradeoffs-that-matter-before-installing}
 

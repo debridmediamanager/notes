@@ -13,12 +13,12 @@ Empat tampilan untuk library yang sama:
 
 ## Pengaturan {#setup}
 
-Jalankan zurg di mesin kamu.
+[Pilih setup Anda](../guides/choose-your-setup.md) membandingkan pemutaran, penyedia, dan akuisisi. Setelah Anda menentukan rutenya, instal zurg di host Anda.
 
-- [Linux](setup/linux.md) — FUSE 3 dan auto-start systemd
+- [Linux](setup/linux.md) — FUSE 3 dan auto-start dengan systemd
 - [Docker](setup/docker.md) — host Linux dengan mount yang terlihat dari host
-- [macOS](setup/macos.md) — macFUSE dan auto-start launchd
-- [Windows](setup/windows.md) — WinFsp dan task huruf drive
+- [macOS](setup/macos.md) — macFUSE dan auto-start dengan launchd
+- [Windows](setup/windows.md) — WinFsp dan tugas dengan huruf drive
 
 ## Penyedia {#providers}
 

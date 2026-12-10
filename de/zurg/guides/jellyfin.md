@@ -1,5 +1,19 @@
 # Jellyfin-Funktionen & Möglichkeiten {#jellyfin-features--capabilities}
 
+## Scan-Einstellungen für ein zurg-Mount {#scan-settings-for-a-zurg-mount}
+
+Für jede Bibliothek, die von zurg gespeist wird, öffne **Dashboard → Libraries → Manage library**. Diese Einstellungen bestimmen, wie oft Jellyfin Medien im Hintergrund einliest. Die Extraktion von Bildern und die Intro-Analyse können Videos von deinem Anbieter lesen, auch wenn gerade niemand etwas schaut.
+
+| Einstellung | Was du für einen zurg-Mount einstellen solltest |
+|---|---|
+| **Enable trickplay image extraction** | Schalte sie aus, um die Erzeugung von Spulvorschauen zu vermeiden. Wenn du Vorschauen willst, lass die Extraktion aktiviert, schalte **Extract trickplay images during the library scan** aus und führe **Generate Trickplay Images** in einem ruhigen Zeitfenster aus. |
+| **Enable chapter image extraction** | Schalte sie aus, um die Erzeugung von Kapitelminiaturen zu vermeiden. Wenn du Miniaturen willst, schalte **Extract chapter images during the library scan** aus und plane **Extract Chapter Images** separat. |
+| **Enable real time monitoring** | Schalte sie für einen rclone-Mount aus. Ein verbundenes zurg kann Jellyfin mitteilen, welche Pfade sich geändert haben. |
+| **Intro Skipper**, falls installiert | Prüfe **Detect and Analyze Media Segments** unter **Dashboard → Scheduled Tasks**. Wenn du die Intro- und Abspann-Analyse nutzt, gib ihr ein eigenes ruhiges Zeitfenster. |
+| **Scan Media Library** unter **Dashboard → Scheduled Tasks** | Behalte einen periodischen Scan als Absicherung für Änderungen, die Jellyfin verpasst hat. Wähle für diesen serverweiten Job eine ruhige Uhrzeit. |
+
+Die vollständigen Optionen findest du in Jellyfins [Einstellungen für Kapitelbilder](https://jellyfin.org/docs/general/server/metadata/chapter-images/), [Hinweisen zur Echtzeitüberwachung](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) und im [Leitfaden zu geplanten Aufgaben](https://jellyfin.org/docs/general/server/tasks/). Der [Intro-Skipper-Installationsleitfaden](https://github.com/intro-skipper/intro-skipper/wiki/Installation) beschreibt die Analyseaufgabe dieses Plugins.
+
 ## Konfiguration & Speicher {#configuration--storage}
 - Konfigurationsschlüssel ([`config.md`](../reference/config.md), `config.example.yml`): `jellyfin_server_url` (string, Standard `""`), `jellyfin_token` (string, Standard `""`). Beide sind in `config.example.yml` auskommentiert und fehlen in `config.simple.yml`. `mount_path` muss gesetzt sein, sonst ist das Scannen der Medien (inklusive Jellyfin) deaktiviert (`pkg/scan/scanner.go`).
 - Die Werte werden über das Dashboard in `config.yml` gespeichert (`updateConfigFileAtomic`). Es gibt keine separate Jellyfin-Datei. Die Felder und ihre `Get`/`Set`-Hilfsfunktionen liegen in `zurgConfig` in `internal/config/config.go`. `ZurgConfigV1` (`internal/config/filters.go`) bettet diese Struktur inline ein.

@@ -137,7 +137,7 @@ curl -s -X DELETE http://192.168.1.20:32400/rex/sources/myaddon/confirm/eae4...
 # {"deleted": true, "removed": 4}
 ```
 
-Der Watch-History-Verlauf wird mit den Zeilen gelöscht. Wenn du das Addon später wieder registrierst und neu sendest, fängt alles bei null an, mit neuen Zeilen. Wenn du ein Addon stattdessen durch eine neue Version **ersetzen** willst, behalte den Namen, die IDs und die ersten Segmente seiner Pfade bei. Die neue Version aktualisiert dann dieselben Zeilen. Bibliotheken löscht rex nie. Wenn du sie loswerden willst, lösche sie in einer Plex-App.
+Der Wiedergabeverlauf wird mit den Zeilen gelöscht. Wenn du das Addon später wieder registrierst und neu sendest, fängt alles bei null an, mit neuen Zeilen. Wenn du ein Addon stattdessen durch eine neue Version **ersetzen** willst, behalte den Namen, die IDs und die ersten Segmente seiner Pfade bei. Die neue Version aktualisiert dann dieselben Zeilen. Bibliotheken löscht rex nie. Wenn du sie loswerden willst, lösche sie in einer Plex-App.
 
 ## Wer an rex senden darf {#who-may-send-to-rex}
 

@@ -13,12 +13,12 @@ zurgは、デバッドのアカウントとUsenetのライブラリを1つの仮
 
 ## セットアップ {#setup}
 
-zurg を自分のマシンで動かしてみましょう。
+[セットアップを選ぶ](../guides/choose-your-setup.md) では、再生方法、プロバイダー、取得方法を比較しています。ルートが決まったら、ホストに zurg をインストールしてください。
 
 - [Linux](setup/linux.md) — FUSE 3 と systemd による自動起動
 - [Docker](setup/docker.md) — ホストから見えるマウントを持つ Linux ホスト
 - [macOS](setup/macos.md) — macFUSE と launchd による自動起動
-- [Windows](setup/windows.md) — WinFsp とドライブレターのタスク
+- [Windows](setup/windows.md) — WinFsp とドライブレター用のタスク
 
 ## プロバイダー {#providers}
 

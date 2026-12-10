@@ -9,7 +9,7 @@ Todos os exemplos foram enviados para o rex nightly 2026.11.02. A referência co
 
 ## Filmes e séries que o Plex conhece {#films-and-shows-plex-knows}
 
-**What it does.** Faz o Plex mostrar o nome de um filme ou episódio, com o pôster, o elenco, a sinopse e as notas, em vez do seu `display`.
+**O que faz.** Faz o Plex mostrar o nome de um filme ou episódio, com o pôster, o elenco, a sinopse e as notas, em vez do seu `display`.
 
 Envie `kind` e os ids do título: um id do IMDb (`tt...`) ou do TMDB do filme, ou da **série** no caso de um episódio, com `season` e `episode` na numeração do TMDB:
 
@@ -71,7 +71,7 @@ ffprobe -v error -print_format json -show_format -show_streams -show_chapters fi
 "playlists": {"Road trip": 1}
 ```
 
-| Field | Meaning |
+| Campo | Significado |
 |---|---|
 | `collections` | As coleções em que o título está, pelo nome. Cada uma é criada na primeira vez que um título a menciona |
 | `playlists` | As playlists em que o arquivo está, pelo título, com a posição dele em cada uma a partir de 1. Cada uma é uma playlist do dono do servidor, de áudio quando a primeira música é uma faixa e de vídeo caso contrário |
@@ -141,4 +141,4 @@ O histórico de exibição vai junto com as linhas. Registrar e enviar de novo d
 
 ## Quem pode enviar para o rex {#who-may-send-to-rex}
 
-rex's feed (`/rex/sources` e `/rex/feed`) não exige token. Ele só responde a programas na própria máquina do rex, na sua rede doméstica (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x` e endereços IPv6 privados) e no Tailscale (`100.64-127.x.x`). Para qualquer outra pessoa, ele simplesmente não existe, mesmo depois de você encaminhar a porta do rex para o rex-direct ou liberar o acesso por IPv6. Um reverse proxy na máquina do rex acessa o feed como um programa local, então bloqueie `/rex/` ali se você colocar um proxy na frente do rex.
+O feed do rex (`/rex/sources` e `/rex/feed`) não exige token. Ele só responde a programas na própria máquina do rex, na sua rede doméstica (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x` e endereços IPv6 privados) e no Tailscale (`100.64-127.x.x`). Para qualquer outra pessoa, ele simplesmente não existe, mesmo depois de você encaminhar a porta do rex para o rex-direct ou liberar o acesso por IPv6. Um reverse proxy na máquina do rex acessa o feed como um programa local, então bloqueie `/rex/` ali se você colocar um proxy na frente do rex.

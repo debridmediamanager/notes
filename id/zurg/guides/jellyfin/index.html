@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170728207">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204957497">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Fitur &amp; Kemampuan Jellyfin | DMM + zurg + rex</title>
     <meta name="title" content="Fitur & Kemampuan Jellyfin | DMM + zurg + rex">
-    <meta name="description" content="Kunci konfigurasi (config.md, config.example.yml): jellyfin_server_url (string, default ), jellyfin_token (string, default ). Keduanya dikomentari di config.example.yml dan tidak ada di config.simple.yml.">
+    <meta name="description" content="Untuk setiap library yang didukung zurg, buka Dashboard → Libraries → Manage library. Pengaturan ini mengontrol seberapa sering Jellyfin membaca media di latar belakang.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/id/zurg/guides/jellyfin/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/id/zurg/guides/jellyfin/">
     <meta property="og:title" content="Fitur & Kemampuan Jellyfin | DMM + zurg + rex">
-    <meta property="og:description" content="Kunci konfigurasi (config.md, config.example.yml): jellyfin_server_url (string, default ), jellyfin_token (string, default ). Keduanya dikomentari di config.example.yml dan tidak ada di config.simple.yml.">
+    <meta property="og:description" content="Untuk setiap library yang didukung zurg, buka Dashboard → Libraries → Manage library. Pengaturan ini mengontrol seberapa sering Jellyfin membaca media di latar belakang.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="en_US">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/id/zurg/guides/jellyfin/">
     <meta name="twitter:title" content="Fitur & Kemampuan Jellyfin | DMM + zurg + rex">
-    <meta name="twitter:description" content="Kunci konfigurasi (config.md, config.example.yml): jellyfin_server_url (string, default ), jellyfin_token (string, default ). Keduanya dikomentari di config.example.yml dan tidak ada di config.simple.yml.">
+    <meta name="twitter:description" content="Untuk setiap library yang didukung zurg, buka Dashboard → Libraries → Manage library. Pengaturan ini mengontrol seberapa sering Jellyfin membaca media di latar belakang.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/id/zurg/guides/jellyfin.md">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850170728207" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850204957497" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850170728207" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850204957497" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850170728207" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850204957497" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -411,6 +411,49 @@
 
                 <!-- Page content  -->
 <h1 id="jellyfin-features--capabilities">Fitur &amp; Kemampuan Jellyfin</h1>
+<h2 id="scan-settings-for-a-zurg-mount">Pengaturan pemindaian untuk mount zurg</h2>
+<p>Untuk setiap library yang didukung zurg, buka <strong>Dashboard → Libraries → Manage library</strong>. Pengaturan ini mengontrol seberapa sering Jellyfin membaca media di latar belakang. Ekstraksi gambar dan analisis intro bisa membaca video dari provider Anda meskipun tidak ada yang sedang menonton.</p>
+<retype-table copy-text="| Pengaturan | Apa yang diatur untuk mount zurg |
+|---|---|
+| **Enable trickplay image extraction** | Matikan untuk menghindari pembuatan pratinjau seek. Jika Anda ingin pratinjau, biarkan ekstraksi aktif, matikan **Extract trickplay images during the library scan**, lalu jalankan **Generate Trickplay Images** saat waktu sepi. |
+| **Enable chapter image extraction** | Matikan untuk menghindari pembuatan thumbnail chapter. Jika Anda ingin thumbnail, matikan **Extract chapter images during the library scan** dan jadwalkan **Extract Chapter Images** secara terpisah. |
+| **Enable real time monitoring** | Matikan untuk mount rclone. zurg yang terhubung bisa memberi tahu Jellyfin path mana yang berubah. |
+| **Intro Skipper**, jika terpasang | Periksa **Detect and Analyze Media Segments** di **Dashboard → Scheduled Tasks**. Berikan analisis intro dan credits waktu sepinya sendiri jika Anda menggunakannya. |
+| **Scan Media Library** di bawah **Dashboard → Scheduled Tasks** | Pertahankan scan berkala sebagai cadangan untuk perubahan yang terlewat oleh Jellyfin. Pilih waktu sepi untuk tugas untuk seluruh server ini. |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Pengaturan</th>
+<th>Apa yang diatur untuk mount zurg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable trickplay image extraction</strong></td>
+<td>Matikan untuk menghindari pembuatan pratinjau seek. Jika Anda ingin pratinjau, biarkan ekstraksi aktif, matikan <strong>Extract trickplay images during the library scan</strong>, lalu jalankan <strong>Generate Trickplay Images</strong> saat waktu sepi.</td>
+</tr>
+<tr>
+<td><strong>Enable chapter image extraction</strong></td>
+<td>Matikan untuk menghindari pembuatan thumbnail chapter. Jika Anda ingin thumbnail, matikan <strong>Extract chapter images during the library scan</strong> dan jadwalkan <strong>Extract Chapter Images</strong> secara terpisah.</td>
+</tr>
+<tr>
+<td><strong>Enable real time monitoring</strong></td>
+<td>Matikan untuk mount rclone. zurg yang terhubung bisa memberi tahu Jellyfin path mana yang berubah.</td>
+</tr>
+<tr>
+<td><strong>Intro Skipper</strong>, jika terpasang</td>
+<td>Periksa <strong>Detect and Analyze Media Segments</strong> di <strong>Dashboard → Scheduled Tasks</strong>. Berikan analisis intro dan credits waktu sepinya sendiri jika Anda menggunakannya.</td>
+</tr>
+<tr>
+<td><strong>Scan Media Library</strong> di bawah <strong>Dashboard → Scheduled Tasks</strong></td>
+<td>Pertahankan scan berkala sebagai cadangan untuk perubahan yang terlewat oleh Jellyfin. Pilih waktu sepi untuk tugas untuk seluruh server ini.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Ikuti <a href="https://jellyfin.org/docs/general/server/metadata/chapter-images/">pengaturan gambar chapter</a>, <a href="https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring">catatan real-time monitoring</a> dan <a href="https://jellyfin.org/docs/general/server/tasks/">panduan scheduled task</a> Jellyfin untuk opsi lengkapnya. <a href="https://github.com/intro-skipper/intro-skipper/wiki/Installation">Panduan instalasi Intro Skipper</a> membahas tugas analisis plugin tersebut.</p>
 <h2 id="configuration--storage">Konfigurasi &amp; Penyimpanan</h2>
 <ul>
 <li>Kunci konfigurasi (<a href="../../reference/config/"><code translate="no" v-pre>config.md</code></a>, <code translate="no" v-pre>config.example.yml</code>): <code translate="no" v-pre>jellyfin_server_url</code> (string, default <code translate="no" v-pre>&quot;&quot;</code>), <code translate="no" v-pre>jellyfin_token</code> (string, default <code translate="no" v-pre>&quot;&quot;</code>). Keduanya dikomentari di <code translate="no" v-pre>config.example.yml</code> dan tidak ada di <code translate="no" v-pre>config.simple.yml</code>. <code translate="no" v-pre>mount_path</code> harus diisi, kalau tidak pemindaian media (termasuk Jellyfin) akan dinonaktifkan (<code translate="no" v-pre>pkg/scan/scanner.go</code>).</li>

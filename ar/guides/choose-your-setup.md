@@ -10,31 +10,32 @@
 
 ## اختر حسب ما تستخدمه بالفعل {#pick-by-what-you-already-use}
 
-على الهاتف، اسحب الجدول جانبًا لرؤية كل أعمدته.
+على الهاتف، اسحب الجدول جانبيًا لرؤية كل أعمدته.
 
-| عندي / أريد… | اختر هذا المسار | لماذا تختاره؟ | ما الذي ستتحمّله |
+| لديّ / أريد… | اختر هذا المسار | لماذا تختاره؟ | ما الذي تتحمله |
 |---|---|---|---|
-| Stremio أو Nuvio وحساب debrid أو Easynews؛ بلا خادم تحتاج لصيانته | **[DMM Cast](../dmm/stremio.md) ← Stremio أو Nuvio**، أو إضافة البث الحالية لديك | شاهد عبر حسابك دون تشغيل zurg أو rex أو خادم وسائط | يجب أن توفّر الإضافة والمزوّد رابط بث قابلًا للتشغيل؛ والجهاز يتولى التشغيل |
-| Kodi وحساب debrid أو Easynews أو TorBox Pro | **إضافة DMM لـ Kodi ← حسابك** | تصفّح وابحث وشغّل داخل Kodi؛ واقترن من هاتفك. مكتبة TorBox في الإضافة تتضمن تنزيلات NZB المستضافة | Kodi يتولى التشغيل. قائمة المطلوبات لدى الراعي ما زالت تحتاج zurg لتلبية الطلبات |
-| فيلم واحد أريد مشاهدته في مشغلي المعتاد | **DMM Watch ← مشغل خارجي** | لا حاجة إلى خادم مكتبة | ثبّت مشغلًا مدعومًا واختر ملفًا يستطيع تشغيله |
-| Infuse أو Kodi أو مشغل WebDAV آخر | **WebDAV الخاص بالمزوّد** بلا مضيف؛ **zurg ← مشغل WebDAV** عندما يبقى مضيف قيد التشغيل | تصفّح مكتبة سحابية دون Plex أو Jellyfin أو Emby أو rex | تقدّم Real-Debrid و AllDebrid و Premiumize و TorBox و Debrid-Link خدمة WebDAV خاصة بها، بتخطيط مجلدات خاص بكل منها. لا يملك Offcloud ذلك، لذا يحتاج zurg. ويحتاج zurg إلى مضيف يبقى قيد التشغيل أثناء المشاهدة |
-| خادم Plex Media Server يعمل بالفعل | **zurg ← مجلد مُركّب ← Plex Media Server ← تطبيق Plex** | أبقِ خادمك ومكتباته وسير عملك الحالي | شغّل zurg وتركيب نظام ملفات إلى جانب الخادم؛ وعمليات المسح تقرأ الملفات البعيدة |
-| تطبيقات Plex، دون رغبة في صيانة مكتبة مُركّبة | **zurg ← rex ← تطبيق Plex** | يزوّد zurg مكتبة rex دون تركيب أو Plex Media Server | تبقى الخدمتان قيد التشغيل؛ تحقّق من توافق rex مع التطبيقات وإرشادات الحساب |
-| إضافات Stremio، لكني أفضّل تطبيقات Plex | **الإضافات ← rex-stremio ← rex ← تطبيق Plex** | حوّل كتالوجات الإضافات إلى مكتبات Plex؛ zurg اختياري | شغّل rex و rex-stremio؛ يجب أن تعيد إضافات البث روابط URL قابلة للتشغيل، لا تورنت خامًا |
-| Jellyfin هي طريقة وصول مشغلاتي إلى المكتبة | **إضافة المزوّد داخل Jellyfin ← عميل متوافق** | لا خدمة zurg منفصلة ولا تركيب | Jellyfin 12 والإضافة (أو الإضافات) المطابقة؛ وللإضافات حدودها الخاصة للأرشيف |
-| Emby هي طريقة وصول مشغلاتي إلى المكتبة | **إضافة المزوّد داخل Emby ← عميل متوافق** | أبقِ كل شيء داخل خادم Emby الحالي | استخدم إصدار Emby المدعوم؛ وهذه الإضافات الست تغطي debrid فقط، لا Usenet المباشر |
-| Jellyfin/Emby إضافةً إلى مستهلكين يحتاجون وصول نظام الملفات/WebDAV الخاص بهم | **zurg ← تركيب ← Jellyfin/Emby** | مكتبة واحدة تخدم أكثر من مستهلك | احتفظ بالتركيب ومسارات الخادم؛ ويمكن للمستهلكين الآخرين استخدام zurg مباشرة |
-| ملفات NZB وحساب Usenet الخاص بي وJellyfin | **إضافة NZB داخل Jellyfin ← عميل متوافق** | بث ملفات NZB دون خدمة zurg منفصلة | وصول NNTP وإصدار Jellyfin المدعوم؛ تستبعد الإضافة أعضاء الأرشيف المضغوطة/المشفّرة ولا تُصلح بـ PAR2 |
-| مشغل عتادي يقرأ مشاركات SMB | **zurg ← تركيب ← مشاركة SMB للمضيف ← المشغل** | احتفظ بمتصفح الملفات الأصلي للمشغل وبتشغيله | يوفّر المضيف SMB؛ أما zurg نفسه فيوفّر WebDAV، لا خادم SMB |
-| حساب Usenet الخاص بي وStremio | **مفهرس Newznab ← إضافة zurg لـ Stremio ← Stremio** | ابحث وقت التشغيل وابثّ عبر حساب الأخبار الخاص بك | zurg قيد التشغيل، ووصول إلى المفهرس، وبيانات اعتماد NNTP؛ ويحتاج الجهاز الآخر إلى عنوان HTTPS قابل للوصول للإضافة |
-| جهاز Android/Google TV دون حاسوب آخر | **zurg+rex على Android ← مشغل على هذا الجهاز، أو تطبيقات Plex عليه وفي منزلك** | شغّل zurg وrex على جهاز Android، وخادم Plex الخاص بك على هاتفك أو صندوق TV، لتلك الشاشة ولتطبيقات Plex المحيطة بمنزلك | وصول الداعم والتثبيت اليدوي والتشغيل في الخلفية؛ يتطلب Usenet نظام Android بمعمارية 64 بت؛ ولا تتوفر ملفات NZB المستضافة من TorBox على Android |
-| جهاز Android/Google TV وإضافات Stremio أو YouTube أو Spotify أو ملفات على NAS | **rex لـ Android ← تطبيقات Plex عليه وفي منزلك** | rex وإضافاته على الجهاز، مجانًا ودون حاسوب | التثبيت اليدوي والتشغيل في الخلفية؛ يجب أن تعيد إضافات البث روابط URL قابلة للتشغيل، لا تورنت خامًا؛ والملفات على NAS تحتاج إضافة تكتبها بنفسك. أما لمكتبة debrid وUsenet الخاصة بك، فيستخدم الداعمون zurg+rex (الصف أعلاه) |
-| ملفات موجودة على قرص/NAS | **خادم وسائط موجود أو مشغل شبكة**؛ **مصدر HTTP ← rex** إذا أردت rex | استمر في استخدام الملفات التي تملكها؛ ولا حاجة لحساب debrid أو Usenet | يحتاج rex إلى بيانات وصفية تُقدَّم عبر واجهة feed API ووصول HTTP إلى الملفات؛ ويمكن أن يكون منتج الـ feed وخادم الملفات منفصلين. rex لا يفحص الأقراص |
-| وسائط HTTP قابلة للبث أو خادم HTTP الخاص بي | **مصدر HTTP + feed من rex ← rex ← تطبيقات Plex**، أو مشغل متوافق مباشرة | استخدم مصدرًا موجودًا دون debrid أو zurg | يحتاج rex إلى منتج feed يقدّم هوية المحتوى وتفاصيل الوسائط؛ ورابط URL مجرد لا يوفّر تلك البيانات الوصفية |
+| Stremio أو Nuvio وحساب debrid أو Easynews؛ دون خادم تحتاج إلى صيانته | **[DMM Cast](../dmm/stremio.md) → Stremio أو Nuvio**، أو إضافة البث الحالية لديك | شاهد عبر حسابك دون تشغيل zurg أو rex أو خادم وسائط | يجب أن تقدم الإضافة والمزوّد بثًا قابلاً للتشغيل؛ والجهاز يتولى التشغيل |
+| Kodi وحساب debrid أو Easynews أو TorBox Pro | **إضافة DMM لـ Kodi → حسابك** | تصفح وابحث وشغّل داخل Kodi؛ اقترن من هاتفك. تتضمن مكتبة TorBox في الإضافة تنزيلات NZB المستضافة | يتولى Kodi التشغيل. ما زالت قائمة المطلوبات لدى الراعي تحتاج إلى zurg لتلبية الطلبات |
+| فيلم واحد أشاهده في مشغّلي المعتاد | **DMM Watch → مشغّل خارجي** | لا حاجة إلى خادم مكتبة | ثبّت مشغّلاً مدعومًا واختر ملفًا يستطيع تشغيله |
+| Infuse أو Kodi أو مشغّل آخر يعتمد WebDAV | **WebDAV من المزوّد** دون مضيف؛ **zurg → مشغّل WebDAV** عندما يمكن إبقاء مضيف يعمل | تصفح مكتبة سحابية دون Plex أو Jellyfin أو Emby أو rex | تقدم Real-Debrid وAllDebrid وPremiumize وTorBox وDebrid-Link خدمة WebDAV خاصة بها، بتخطيط مجلدات خاص بكل منها. لا يملك Offcloud هذه الخدمة، لذا يحتاج إلى zurg. يحتاج zurg إلى مضيف يبقى قيد التشغيل أثناء المشاهدة |
+| Kodi أو مشغّل آخر يستورد ملفات `.strm` | **[zurg → تصدير STRM](../zurg/reference/config.md#streaming-mode) → مشغّل متوافق** | استيراد مكتبة سحابية عبر روابط بث دون تركيب نظام ملفات | أبقِ zurg قيد التشغيل على `base_url` القابل للوصول، وشارك مجلد `strm/` المصدَّر مع المشغّل. يُعاد توجيه تشغيل debrid إلى المزوّد. راجع قواعد IP والرمز المميز في الإعدادات المرتبطة |
+| خادم Plex Media Server يعمل بالفعل | **zurg → مجلد مركّب → Plex Media Server → تطبيق Plex** | تحتفظ بخادمك ومكتباتك وطرق عملك الحالية | شغّل zurg وتركيب نظام الملفات إلى جانب الخادم؛ تقرأ عمليات الفحص الملفات البعيدة |
+| تطبيقات Plex، دون رغبة في صيانة مكتبة مركّبة | **zurg → rex → تطبيق Plex** | يزوّد zurg rex بالمكتبة دون تركيب أو Plex Media Server | تبقى الخدمتان قيد التشغيل؛ تحقق من توافق rex مع التطبيقات وإرشادات الحساب |
+| إضافات Stremio، لكني أفضّل تطبيقات Plex | **الإضافات → rex-stremio → rex → تطبيق Plex** | حوّل كتالوجات الإضافات إلى مكتبات Plex؛ zurg اختياري | شغّل rex وrex-stremio؛ يجب أن تعيد إضافات البث روابط قابلة للتشغيل، لا تورنتات خام |
+| Jellyfin هو الوسيلة التي يصل بها مشغّلي إلى المكتبة | **إضافة المزوّد داخل Jellyfin → عميل متوافق** | لا خدمة zurg منفصلة ولا تركيب | Jellyfin 12 والإضافة (الإضافات) المطابقة؛ لكل إضافة حدودها الخاصة للأرشيفات |
+| Emby هو الوسيلة التي يصل بها مشغّلي إلى المكتبة | **إضافة المزوّد داخل Emby → عميل متوافق** | احتفظ بكل شيء داخل خادم Emby الحالي | استخدم إصدار Emby المدعوم؛ تغطي هذه الإضافات الست خدمة debrid، لا Usenet المباشر |
+| Jellyfin/Emby مع مستهلكين يحتاجون إلى وصول خاص بهم إلى نظام الملفات/WebDAV | **zurg → تركيب → Jellyfin/Emby** | يمكن لمكتبة واحدة أن تخدم أكثر من مستهلك | حافظ على مسارات التركيب والخادم؛ يستطيع المستهلكون الآخرون استخدام zurg مباشرة |
+| ملفات NZB وحساب Usenet الخاص بك وJellyfin | **إضافة NZB داخل Jellyfin → عميل متوافق** | بثّ ملفات NZB دون خدمة zurg منفصلة | وصول NNTP وإصدار Jellyfin المدعوم؛ تستثني الإضافة أعضاء الأرشيف المضغوطة/المشفرة ولا تُصلح باستخدام PAR2 |
+| جهاز مشغّل عتادي يقرأ مشاركات SMB | **zurg → تركيب → مشاركة SMB للمضيف → المشغّل** | احتفظ بمتصفح الملفات الأصلي للمشغّل وبتشغيله | يوفّر المضيف SMB؛ أما zurg نفسه فيوفّر WebDAV، لا خادم SMB |
+| حساب Usenet الخاص بي وStremio | **فهرس Newznab → إضافة zurg لـ Stremio → Stremio** | ابحث وقت التشغيل وابثّ عبر حساب الأخبار الخاص بك | zurg قيد التشغيل، وإمكانية الوصول إلى الفهرس، وبيانات اعتماد NNTP؛ يحتاج جهاز آخر إلى عنوان إضافة HTTPS قابل للوصول |
+| جهاز Android/Google TV دون حاسوب آخر | **zurg+rex على Android → مشغّل على ذلك الجهاز، أو تطبيقات Plex عليه وفي منزلك** | شغّل zurg وrex على جهاز Android، وخادم Plex الخاص بك على هاتفك أو صندوق TV، لتلك الشاشة ولتطبيقات Plex المحيطة بمنزلك | وصول الراعي، والتثبيت الجانبي (sideloading)، والتشغيل في الخلفية؛ يتطلب Usenet نظام Android بمعمارية 64 بت؛ ملفات NZB المستضافة في TorBox غير متاحة على Android |
+| جهاز Android/Google TV وإضافات Stremio وYouTube وSpotify أو ملفات على NAS | **rex لـ Android → تطبيقات Plex عليه وفي منزلك** | rex وإضافاته على الجهاز، مجانًا ودون حاسوب | التثبيت الجانبي والتشغيل في الخلفية؛ يجب أن تعيد إضافات البث روابط قابلة للتشغيل، لا تورنتات خام؛ تحتاج الملفات الموجودة على NAS إلى إضافة تكتبها بنفسك. أما مكتبة debrid وUsenet الخاصة بك فيستخدم لها الرعاة zurg+rex (الصف أعلاه) |
+| ملفات موجودة بالفعل على قرص/NAS | **خادم الوسائط الحالي أو مشغّل الشبكة**؛ **مصدر HTTP → rex** إن أردت rex | استمر في استخدام الملفات التي تملكها؛ لا حاجة إلى حساب debrid أو Usenet | يحتاج rex إلى بيانات وصفية تُرسل عبر واجهة برمجة تغذية الخلاصة (feed API) ووصول HTTP إلى الملفات؛ ويمكن أن يكون منتج الخلاصة وخادم الملفات منفصلين. لا يفحص rex الأقراص |
+| وسائط HTTP قابلة للبث أو خادم HTTP خاص بي | **مصدر HTTP + خلاصة rex → rex → تطبيقات Plex**، أو مشغّل متوافق مباشرة | استخدم مصدرًا موجودًا دون debrid أو zurg | يحتاج rex إلى منتج خلاصة يرسل تعريف الهوية وتفاصيل الوسائط؛ ولا يوفّر الرابط المجرد هذه البيانات الوصفية |
 
-ابدأ هنا: [DMM Cast](https://debridmediamanager.com/stremio/) · [Kodi](https://debridmediamanager.com/kodi) · [DMM Settings](https://debridmediamanager.com/settings) · [إعداد zurg](../zurg/setup/index.md) · [rex مع zurg](../rex/with-zurg.md) · [rex مع إضافات Stremio](../rex/stremio.md) · [إضافات Jellyfin](https://debridmediamanager.com/jellyfin) · [إضافات Emby](https://debridmediamanager.com/emby) · [إضافة zurg لـ Stremio](../zurg/guides/stremio.md) · [zurg+rex على Android](../zurg/guides/android.md) · [rex لـ Android](../rex/android.md) · [rex مع أي مصدر](../rex/any-source.md).
+ابدأ هنا: [DMM Cast](https://debridmediamanager.com/stremio/) · [Kodi](https://debridmediamanager.com/kodi) · [إعدادات DMM](https://debridmediamanager.com/settings) · [إعداد zurg](../zurg/setup/index.md) · [rex مع zurg](../rex/with-zurg.md) · [rex مع إضافات Stremio](../rex/stremio.md) · [إضافات Jellyfin](https://debridmediamanager.com/jellyfin) · [إضافات Emby](https://debridmediamanager.com/emby) · [إضافة zurg لـ Stremio](../zurg/guides/stremio.md) · [zurg+rex على Android](../zurg/guides/android.md) · [rex لـ Android](../rex/android.md) · [rex مع أي مصدر](../rex/any-source.md).
 
-يبدأ رابط Cast بـ Real-Debrid. استخدم صفحة الإعداد لـ [TorBox](https://debridmediamanager.com/stremio-torbox/) أو [AllDebrid](https://debridmediamanager.com/stremio-alldebrid/) أو [Premiumize](https://debridmediamanager.com/stremio-premiumize/) أو [Offcloud](https://debridmediamanager.com/stremio-offcloud/) أو [Debrid-Link](https://debridmediamanager.com/stremio-debridlink/) أو [Easynews](https://debridmediamanager.com/stremio-easynews/) عندما تستخدم ذلك الحساب. وCast هنا تعني **إضافة DMM**، ولا تعني Chromecast أو عكس الشاشة. ويستخدم Nuvio الإضافة نفسها: الصق رابط الإضافة من صفحة Cast في Nuvio.
+يبدأ رابط Cast بـ Real-Debrid. استخدم صفحة الإعداد الخاصة بـ [TorBox](https://debridmediamanager.com/stremio-torbox/) أو [AllDebrid](https://debridmediamanager.com/stremio-alldebrid/) أو [Premiumize](https://debridmediamanager.com/stremio-premiumize/) أو [Offcloud](https://debridmediamanager.com/stremio-offcloud/) أو [Debrid-Link](https://debridmediamanager.com/stremio-debridlink/) أو [Easynews](https://debridmediamanager.com/stremio-easynews/) عندما تستخدم ذلك الحساب. لا تعني كلمة Cast هنا Chromecast أو عكس الشاشة، بل تعني **إضافة DMM**. يستخدم Nuvio الإضافة نفسها: الصق رابط الإضافة من صفحة Cast في Nuvio.
 
 ## خريطة التشغيل {#the-playback-map}
 
@@ -150,20 +151,20 @@ flowchart TD
 
 ## قرر كيف تُضاف العناوين {#decide-how-titles-get-added}
 
-الحصول على المحتوى والتشغيل خياران منفصلان. يمكنك تغيير طريقة طلب العنوان دون استبدال التطبيق الذي تشاهد منه.
+أنّ اختيار طريقة الحصول على المحتوى وطريقة تشغيله أمران منفصلان. يمكنك تغيير طريقة طلب العنوان دون استبدال التطبيق الذي تشاهد من خلاله.
 
 | كيف تختار العناوين | المسار | لماذا تستخدمه؟ |
 |---|---|---|
-| اختر الإصدار المحدد بالضبط | بحث/مكتبة DMM → المزوّد؛ أو NZB → خلفية NZB التي اخترتها | تتحكم بالنسخة والحجم والإصدار بنفسك |
-| اضغط Want، أو تابع قائمة Trakt/MDBList | [DMM Wanted](../zurg/guides/dmm-wanted.md) → الحصول على المحتوى في zurg | أفلام وحلقات جديدة تُجلب تلقائياً دون تشغيل Sonarr/Radarr؛ يتطلب اشتراك رعاية |
-| طلبات العائلة عبر Seerr/Overseerr/Jellyseerr | [Seerr عبر DMM](../dmm/seerr.md) → Wanted → zurg | واجهة طلبات مألوفة دون خادم arr؛ يتطلب اشتراك رعاية. يحتاج Seerr إلى خادم Plex أو Jellyfin أو Emby ليُضبط معه |
-| لديك بالفعل قوائم مشاهدة Plex أو نظام طلبات | [الحصول على المحتوى في zurg](../zurg/guides/acquisition.md) | أبقِ مصدر الطلبات الحالي؛ واضبط أهداف البحث والمزوّد فيه |
-| تريد مراقبة مفصلة وملفات جودة في Sonarr/Radarr | DMM أو المفهرسات لديك → arr → واجهة عميل التنزيل في zurg → المكتبة | أبقِ قرارات arr وسير عمل الاستيراد؛ خدمات أكثر وإعداد مسارات أكثر |
-| تريد الاختيار فقط عند الضغط على Play | DMM Cast/Kodi، أو إضافة بث أخرى، أو بحث Stremio في zurg | لا حاجة لبناء مكتبة مُدارة مسبقاً لكل العناوين |
+| اختر الإصدار المحدد بنفسك | بحث DMM/المكتبة ← المزوّد؛ أو ملف NZB ← خلفية NZB التي اخترتها | تتحكم أنت في الإصدار والحجم والنسخة |
+| اضغط Want أو تابع قائمة Trakt/MDBList | [DMM Wanted](../zurg/guides/dmm-wanted.md) ← الحصول عبر zurg | أفلام وحلقات جديدة تلقائياً دون تشغيل Sonarr/Radarr؛ يتطلب الاشتراك في الرعاية |
+| طلبات العائلة في Seerr/Overseerr/Jellyseerr | [Seerr عبر DMM](../dmm/seerr.md) ← Wanted ← zurg، أو [محوّل Seerr في zurg](../zurg/guides/acquisition.md) ← الحصول عبر zurg | واجهة طلبات مألوفة دون خادم arr؛ يتطلب الاشتراك في الرعاية. يحتاج Seerr إلى خادم Plex أو Jellyfin أو Emby ليُربط به |
+| لديك قائمة مشاهدة في Plex بالفعل | [قائمة مشاهدة Plex](../zurg/guides/plex-watchlist.md) ← الحصول عبر zurg | تستمر في إضافة العناوين في Plex ويبحث zurg عنها عبر المفهرسات التي ضبطتها |
+| تريد مراقبة تفصيلية وملفات جودة في Sonarr/Radarr | DMM أو المفهرسات لديك ← arr ← واجهة عميل التنزيل في zurg ← المكتبة | تحتفظ بقرارات arr وسير عمل الاستيراد؛ لكنها تتطلب خدمات أكثر وإعداد مسارات إضافي |
+| تريد الاختيار فقط عند الضغط على Play | DMM Cast/Kodi أو إضافة بث أخرى أو بحث zurg في Stremio | لا حاجة لبناء مكتبة مُدارة مسبقاً تضم كل عنوان |
 
-في مسار arr الموصى به لـ DMM + zurg، **DMM هو المفهرس وzurg هو عميل التنزيل**. يقدم DMM [Torznab](https://debridmediamanager.com/torznab) و[Newznab](https://debridmediamanager.com/newznab). كلاهما يتطلب رعاية نشطة. Prowlarr اختياري. يوفر zurg واجهتي [qBittorrent](../zurg/guides/sonarr-radarr-torrents.md) و[SABnzbd](../zurg/guides/sonarr-radarr.md). لست بحاجة إلى تطبيقات التنزيل هذه إلى جانب zurg. [يمكن لـ zurg أيضاً البحث لصالح arr](../zurg/guides/sonarr-radarr-fetch.md).
+في مسار DMM + zurg الموصى به مع arr، **يكون DMM هو المفهرس وzurg هو عميل التنزيل**. يقدّم DMM واجهتي [Torznab](https://debridmediamanager.com/torznab) و[Newznab](https://debridmediamanager.com/newznab)، وكلتاهما تتطلب اشتراكاً نشطاً في الرعاية. Prowlarr اختياري. يوفّر zurg واجهتي [qBittorrent](../zurg/guides/sonarr-radarr-torrents.md) و[SABnzbd](../zurg/guides/sonarr-radarr.md)، ولا حاجة إلى تشغيل تطبيقات التنزيل هذه إلى جانب zurg. [يستطيع zurg أيضاً البحث لصالح arr](../zurg/guides/sonarr-radarr-fetch.md).
 
-إذا أردت **نسخاً محلية كاملة**، فنزّل الملفات من مزودك أو من zurg. يمكنك أيضاً استخدام ميزة التنزيل دون اتصال في المشغّل، أو مدير تنزيل عادي ومكتبة على القرص. تحقق من الحصص، وشغّل الملفات المحفوظة دون الحاجة إلى الشبكة. ملفات zurg الافتراضية وروابط `.strm` و[كتالوجات debrid المحلية](../zurg/guides/local-libraries.md) ليست نسخاً دون اتصال. الكتالوجات المحلية تخزن سجلات فقط، والتشغيل ما زال يعتمد على المزوّد.
+إذا أردت **نسخاً محلية كاملة**، فنزّل الملفات من المزوّد أو من zurg. ويمكنك أيضاً استخدام ميزة التنزيل دون اتصال في المشغّل، أو برنامج تنزيل عادي ومكتبة على القرص. تحقق من الحصص، ثم شغّل الملفات المحفوظة دون اتصال بالشبكة. أما الملفات الافتراضية في zurg وروابط `.strm` و[كتالوجات debrid المحلية](../zurg/guides/local-libraries.md) فليست نسخاً دون اتصال، لأن الكتالوجات المحلية تخزّن السجلات فقط، ويبقى التشغيل معتمداً على المزوّد.
 
 ## المقايضات المهمة قبل التثبيت {#the-tradeoffs-that-matter-before-installing}
 

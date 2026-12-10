@@ -9,7 +9,7 @@ Il suit [Créer des addons pour rex](addons.md) et sa section [Musique](addons.m
 
 | Il vous faut | Pourquoi |
 |---|---|
-| rex 2026.11.02 ou plus récent, configuré comme dans [rex avec votre propre application](any-source.md) (étapes 1 à 3) et claimed | rex ne demande à Plex les noms des albums qu'une fois qu'il est claimed |
+| rex 2026.11.02 ou plus récent, configuré comme dans [rex avec votre propre application](any-source.md) (étapes 1 à 3) et associé à votre compte Plex (claimed) | rex ne demande à Plex les noms des albums qu'une fois qu'il est associé à votre compte Plex |
 | Python 3.8 ou plus récent | L'addon, bibliothèque standard uniquement |
 | `ffprobe` | Décrit chaque fichier pour rex et lit ses tags. Il est fourni avec FFmpeg |
 | Vos albums, un dossier par album | `Artist/Album/01 Song.flac`, ou n'importe quelle profondeur : chaque dossier contenant des fichiers audio est un album |
@@ -236,7 +236,7 @@ if __name__ == "__main__":
 
 ## Étape 2. Remplir les paramètres {#step-2-fill-in-the-settings}
 
-| Setting | Mettez |
+| Paramètre | Mettez |
 |---|---|
 | `FOLDER` | Votre dossier de musique, par exemple `"/srv/music"` ou `os.path.expanduser("~/Music")` |
 | `REX` | L'adresse de rex |

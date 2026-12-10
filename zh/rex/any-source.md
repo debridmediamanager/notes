@@ -650,7 +650,7 @@ rex 从不自动更新。请重新运行[第 1 步](#step-1-install-rex)中的�
 
 ### 恢复备份 {#restore-a-backup}
 
-停止 rex，删除 `rex.db` 以及它旁边的 `rex.db-wal` 和 `rex.db-shm`，把备份中的文件放进 rex 的文件夹，然后启动 rex。如果保留旧的 `rex.db-wal`，恢复就会被撤销。
+停止 rex，删除它旁边的 `rex.db`、`rex.db-wal` 和 `rex.db-shm`，然后把备份文件放进 rex 的文件夹，再启动 rex。如果保留旧的 `rex.db-wal`，恢复就会被撤销。
 
 +++ Linux
 ```bash

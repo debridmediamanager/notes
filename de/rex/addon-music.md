@@ -234,7 +234,7 @@ if __name__ == "__main__":
 
 ## Schritt 2. Die Einstellungen ausfüllen {#step-2-fill-in-the-settings}
 
-| Setting | Put |
+| Einstellung | Eintrag |
 |---|---|
 | `FOLDER` | Dein Musikordner, zum Beispiel `"/srv/music"` oder `os.path.expanduser("~/Music")` |
 | `REX` | rex' Adresse |

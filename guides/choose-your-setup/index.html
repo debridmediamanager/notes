@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170641156">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204865664">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850170641156" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850204865664" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170641156" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850204865664" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170641156" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850204865664" data-turbo-eval="false" defer></script>
     <script id="mermaid-js" data-cfasync="false" src="../../resources/js/mermaid.js?v=4.6.0" defer></script>
 
     <style>
@@ -423,6 +423,7 @@
 | Kodi and a debrid, Easynews or TorBox Pro account | **DMM's Kodi addon → your account** | Browse, search and play inside Kodi; pair from your phone. The addon's TorBox library includes hosted NZB downloads | Kodi does the playback. A sponsor's Wanted list still needs zurg to fulfil requests |
 | One movie to watch in my usual player | **DMM Watch → external player** | No library server needed | Install a supported player and choose a file it can play |
 | Infuse, Kodi or another WebDAV player | **Provider WebDAV** with no host; **zurg → WebDAV player** when a host can stay on | Browse a cloud library without Plex, Jellyfin, Emby or rex | Real-Debrid, AllDebrid, Premiumize, TorBox and Debrid-Link serve their own WebDAV, with their own folder layout. Offcloud has none, so it needs zurg. zurg needs a host that stays on while you watch |
+| Kodi or another player that imports `.strm` files | **[zurg → STRM export](../zurg/reference/config.md#streaming-mode) → compatible player** | Import a cloud library through stream URLs without mounting a filesystem | Keep zurg running at the reachable `base_url` and share the exported `strm/` directory with the player. Debrid playback redirects to the provider. Check the IP and token rules in the linked settings |
 | Plex Media Server already working | **zurg → mounted folder → Plex Media Server → Plex app** | Keep your server, its libraries and existing workflows | Run zurg and a filesystem mount alongside the server; scans read remote files |
 | Plex apps, but no wish to maintain a mounted library | **zurg → rex → Plex app** | zurg supplies the library to rex without a mount or Plex Media Server | Both services stay running; check rex's app compatibility and account guidance |
 | Stremio addons, but I prefer Plex apps | **Addons → rex-stremio → rex → Plex app** | Turn addon catalogs into Plex libraries; zurg is optional | Run rex and rex-stremio; stream addons must return playable URLs, not raw torrents |
@@ -470,6 +471,12 @@
 <td><strong>Provider WebDAV</strong> with no host; <strong>zurg → WebDAV player</strong> when a host can stay on</td>
 <td>Browse a cloud library without Plex, Jellyfin, Emby or rex</td>
 <td>Real-Debrid, AllDebrid, Premiumize, TorBox and Debrid-Link serve their own WebDAV, with their own folder layout. Offcloud has none, so it needs zurg. zurg needs a host that stays on while you watch</td>
+</tr>
+<tr>
+<td>Kodi or another player that imports <code translate="no" v-pre>.strm</code> files</td>
+<td><strong><a href="../../zurg/reference/config/#streaming-mode">zurg → STRM export</a> → compatible player</strong></td>
+<td>Import a cloud library through stream URLs without mounting a filesystem</td>
+<td>Keep zurg running at the reachable <code translate="no" v-pre>base_url</code> and share the exported <code translate="no" v-pre>strm/</code> directory with the player. Debrid playback redirects to the provider. Check the IP and token rules in the linked settings</td>
 </tr>
 <tr>
 <td>Plex Media Server already working</td>
@@ -706,8 +713,8 @@
 |---|---|---|
 | Pick the exact release | DMM search/library → provider; or an NZB → your selected NZB backend | Control the edition, size and release yourself |
 | Press Want, or follow a Trakt/MDBList list | [DMM Wanted](../zurg/guides/dmm-wanted.md) → zurg acquisition | Automatic films and new episodes without running Sonarr/Radarr; sponsorship required |
-| Family requests in Seerr/Overseerr/Jellyseerr | [Seerr through DMM](../dmm/seerr.md) → Wanted → zurg | Familiar request UI without an arr server; sponsorship required. Seerr needs a Plex, Jellyfin or Emby server to be set up against |
-| Already have Plex watchlists or a request stack | [zurg acquisition](../zurg/guides/acquisition.md) | Keep the existing request source; configure its search and provider targets |
+| Family requests in Seerr/Overseerr/Jellyseerr | [Seerr through DMM](../dmm/seerr.md) → Wanted → zurg, or [zurg’s Seerr adapter](../zurg/guides/acquisition.md) → zurg acquisition | Familiar request UI without an arr server; sponsorship required. Seerr needs a Plex, Jellyfin or Emby server to be set up against |
+| Already have a Plex watchlist | [Plex watchlist](../zurg/guides/plex-watchlist.md) → zurg acquisition | Keep adding titles in Plex and have zurg search through your configured indexers |
 | Want detailed monitoring and quality profiles in Sonarr/Radarr | DMM or your indexers → arr → zurg download-client interface → library | Keep arr's decisions and import workflow; more services and path setup |
 | Want to choose only when pressing Play | DMM Cast/Kodi, another stream addon, or zurg's Stremio search | No need to pre-build a managed library of every title |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -732,13 +739,13 @@
 </tr>
 <tr>
 <td>Family requests in Seerr/Overseerr/Jellyseerr</td>
-<td><a href="../../dmm/seerr/">Seerr through DMM</a> → Wanted → zurg</td>
+<td><a href="../../dmm/seerr/">Seerr through DMM</a> → Wanted → zurg, or <a href="../../zurg/guides/acquisition/">zurg’s Seerr adapter</a> → zurg acquisition</td>
 <td>Familiar request UI without an arr server; sponsorship required. Seerr needs a Plex, Jellyfin or Emby server to be set up against</td>
 </tr>
 <tr>
-<td>Already have Plex watchlists or a request stack</td>
-<td><a href="../../zurg/guides/acquisition/">zurg acquisition</a></td>
-<td>Keep the existing request source; configure its search and provider targets</td>
+<td>Already have a Plex watchlist</td>
+<td><a href="../../zurg/guides/plex-watchlist/">Plex watchlist</a> → zurg acquisition</td>
+<td>Keep adding titles in Plex and have zurg search through your configured indexers</td>
 </tr>
 <tr>
 <td>Want detailed monitoring and quality profiles in Sonarr/Radarr</td>

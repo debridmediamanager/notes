@@ -1,5 +1,19 @@
 # Jellyfin の機能と対応範囲 {#jellyfin-features--capabilities}
 
+## zurg マウントのスキャン設定 {#scan-settings-for-a-zurg-mount}
+
+対象の zurg ライブラリごとに、**Dashboard → Libraries → Manage library** を開きます。これらの設定で、Jellyfin がバックグラウンドでメディアを読み込む頻度を制御します。画像の抽出やイントロ解析は、誰も視聴していなくても、プロバイダーから動画を読み込むことがあります。
+
+| 設定 | zurg マウントでの推奨設定 |
+|---|---|
+| **Enable trickplay image extraction** | シークプレビューの生成を避けたい場合はオフにします。プレビューが欲しい場合は抽出を有効のままにして、**Extract trickplay images during the library scan** をオフにし、空いている時間帯に **Generate Trickplay Images** を実行します。 |
+| **Enable chapter image extraction** | チャプターのサムネイル生成を避けたい場合はオフにします。サムネイルが欲しい場合は **Extract chapter images during the library scan** をオフにし、**Extract Chapter Images** を別途スケジュールします。 |
+| **Enable real time monitoring** | rclone マウントの場合はオフにします。接続された zurg が、どのパスが変更されたかを Jellyfin に伝えられます。 |
+| **Intro Skipper**（インストールしている場合） | **Dashboard → Scheduled Tasks** の **Detect and Analyze Media Segments** を確認します。使用している場合は、イントロとエンディングの解析に専用の空いている時間帯を設定します。 |
+| **Dashboard → Scheduled Tasks** の **Scan Media Library** | Jellyfin が見逃した変更に備えて、定期的なスキャンを残しておきます。このサーバー全体に影響するジョブなので、空いている時間を選びます。 |
+
+すべてのオプションについては、Jellyfin の [チャプター画像の設定](https://jellyfin.org/docs/general/server/metadata/chapter-images/)、[リアルタイム監視の注意事項](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring)、[スケジュールタスクのガイド](https://jellyfin.org/docs/general/server/tasks/) を参照してください。このプラグインの解析タスクについては、[Intro Skipper セットアップガイド](https://github.com/intro-skipper/intro-skipper/wiki/Installation) を参照してください。
+
 ## 設定とストレージ {#configuration--storage}
 - 設定キー（[`config.md`](../reference/config.md)、`config.example.yml`）：`jellyfin_server_url`（string、デフォルトは `""`）と `jellyfin_token`（string、デフォルトは `""`）。どちらも `config.example.yml` ではコメントアウトされた状態で同梱されており、`config.simple.yml` には含まれていません。`mount_path` を設定しないと、Jellyfin を含むメディアスキャンが無効になります（`pkg/scan/scanner.go`）。
 - 値はダッシュボードから設定されると、`updateConfigFileAtomic` によって `config.yml` に保存されます。Jellyfin 用の別データファイルはありません。これらのフィールドと、その `Get`/`Set` ヘルパーは `internal/config/config.go` の `zurgConfig` にあります。`ZurgConfigV1`（`internal/config/filters.go`）は、この struct をインラインで埋め込んでいます。

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170641156">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204865664">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -12,7 +12,7 @@
     <!-- Primary Meta Tags -->
     <title>Jellyfin Features &amp; Capabilities | DMM + zurg + rex</title>
     <meta name="title" content="Jellyfin Features & Capabilities | DMM + zurg + rex">
-    <meta name="description" content="Config keys (config.md, config.example.yml): jellyfin_server_url (string, default ), jellyfin_token (string, default ). Both ship commented out in config.example.yml and are absent from config.simple.yml.">
+    <meta name="description" content="For each library backed by zurg, open Dashboard → Libraries → Manage library. These settings control how often Jellyfin reads media in the background. Image extraction and intro analysis can read video from your provider even while nobody is watching.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/zurg/guides/jellyfin/">
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/zurg/guides/jellyfin/">
     <meta property="og:title" content="Jellyfin Features & Capabilities | DMM + zurg + rex">
-    <meta property="og:description" content="Config keys (config.md, config.example.yml): jellyfin_server_url (string, default ), jellyfin_token (string, default ). Both ship commented out in config.example.yml and are absent from config.simple.yml.">
+    <meta property="og:description" content="For each library backed by zurg, open Dashboard → Libraries → Manage library. These settings control how often Jellyfin reads media in the background. Image extraction and intro analysis can read video from your provider even while nobody is watching.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="en_US">
 
@@ -30,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/zurg/guides/jellyfin/">
     <meta name="twitter:title" content="Jellyfin Features & Capabilities | DMM + zurg + rex">
-    <meta name="twitter:description" content="Config keys (config.md, config.example.yml): jellyfin_server_url (string, default ), jellyfin_token (string, default ). Both ship commented out in config.example.yml and are absent from config.simple.yml.">
+    <meta name="twitter:description" content="For each library backed by zurg, open Dashboard → Libraries → Manage library. These settings control how often Jellyfin reads media in the background. Image extraction and intro analysis can read video from your provider even while nobody is watching.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/zurg/guides/jellyfin.md">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850170641156" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850204865664" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850170641156" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850204865664" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850170641156" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850204865664" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -410,6 +410,49 @@
 
                 <!-- Page content  -->
 <h1 id="jellyfin-features--capabilities">Jellyfin Features &amp; Capabilities</h1>
+<h2 id="scan-settings-for-a-zurg-mount">Scan settings for a zurg mount</h2>
+<p>For each library backed by zurg, open <strong>Dashboard → Libraries → Manage library</strong>. These settings control how often Jellyfin reads media in the background. Image extraction and intro analysis can read video from your provider even while nobody is watching.</p>
+<retype-table copy-text="| Setting | What to set for a zurg mount |
+|---|---|
+| **Enable trickplay image extraction** | Turn it off to avoid generating seek previews. If you want previews, leave extraction enabled, turn off **Extract trickplay images during the library scan**, and run **Generate Trickplay Images** during a quiet window. |
+| **Enable chapter image extraction** | Turn it off to avoid generating chapter thumbnails. If you want thumbnails, turn off **Extract chapter images during the library scan** and schedule **Extract Chapter Images** separately. |
+| **Enable real time monitoring** | Turn it off for an rclone mount. A connected zurg can tell Jellyfin which paths changed. |
+| **Intro Skipper**, if installed | Review **Detect and Analyze Media Segments** in **Dashboard → Scheduled Tasks**. Give intro and credits analysis its own quiet window if you use it. |
+| **Scan Media Library** under **Dashboard → Scheduled Tasks** | Keep a periodic scan as a fallback for changes Jellyfin missed. Choose a quiet time for this server-wide job. |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Setting</th>
+<th>What to set for a zurg mount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable trickplay image extraction</strong></td>
+<td>Turn it off to avoid generating seek previews. If you want previews, leave extraction enabled, turn off <strong>Extract trickplay images during the library scan</strong>, and run <strong>Generate Trickplay Images</strong> during a quiet window.</td>
+</tr>
+<tr>
+<td><strong>Enable chapter image extraction</strong></td>
+<td>Turn it off to avoid generating chapter thumbnails. If you want thumbnails, turn off <strong>Extract chapter images during the library scan</strong> and schedule <strong>Extract Chapter Images</strong> separately.</td>
+</tr>
+<tr>
+<td><strong>Enable real time monitoring</strong></td>
+<td>Turn it off for an rclone mount. A connected zurg can tell Jellyfin which paths changed.</td>
+</tr>
+<tr>
+<td><strong>Intro Skipper</strong>, if installed</td>
+<td>Review <strong>Detect and Analyze Media Segments</strong> in <strong>Dashboard → Scheduled Tasks</strong>. Give intro and credits analysis its own quiet window if you use it.</td>
+</tr>
+<tr>
+<td><strong>Scan Media Library</strong> under <strong>Dashboard → Scheduled Tasks</strong></td>
+<td>Keep a periodic scan as a fallback for changes Jellyfin missed. Choose a quiet time for this server-wide job.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Follow Jellyfin&#x27;s <a href="https://jellyfin.org/docs/general/server/metadata/chapter-images/">chapter image settings</a>, <a href="https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring">real-time monitoring notes</a> and <a href="https://jellyfin.org/docs/general/server/tasks/">scheduled task guide</a> for the full options. The <a href="https://github.com/intro-skipper/intro-skipper/wiki/Installation">Intro Skipper setup guide</a> covers that plugin&#x27;s analysis task.</p>
 <h2 id="configuration--storage">Configuration &amp; Storage</h2>
 <ul>
 <li>Config keys (<a href="../../reference/config/"><code translate="no" v-pre>config.md</code></a>, <code translate="no" v-pre>config.example.yml</code>): <code translate="no" v-pre>jellyfin_server_url</code> (string, default <code translate="no" v-pre>&quot;&quot;</code>), <code translate="no" v-pre>jellyfin_token</code> (string, default <code translate="no" v-pre>&quot;&quot;</code>). Both ship commented out in <code translate="no" v-pre>config.example.yml</code> and are absent from <code translate="no" v-pre>config.simple.yml</code>. <code translate="no" v-pre>mount_path</code> must be set or media scanning (including Jellyfin) is disabled (<code translate="no" v-pre>pkg/scan/scanner.go</code>).</li>

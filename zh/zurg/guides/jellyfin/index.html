@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170795753">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850205029163">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Jellyfin 功能与能力 | DMM + zurg + rex</title>
     <meta name="title" content="Jellyfin 功能与能力 | DMM + zurg + rex">
-    <meta name="description" content="配置项（见 config.md、config.example.yml）：jellyfin_server_url（字符串，默认值 ）和 jellyfin_token（字符串，默认值 ）。这两项在 config.example.yml 里默认是注释掉的，config.simple.yml 里则完全没有。必须设置">
+    <meta name="description" content="为每个由 zurg 支持的媒体库，打开 Dashboard → Libraries → Manage library。这些设置控制 Jellyfin 在后台读取媒体的频率。即使没有人在观看，图片提取和片头分析也可能从你的服务商读取视频。">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/zh/zurg/guides/jellyfin/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/zh/zurg/guides/jellyfin/">
     <meta property="og:title" content="Jellyfin 功能与能力 | DMM + zurg + rex">
-    <meta property="og:description" content="配置项（见 config.md、config.example.yml）：jellyfin_server_url（字符串，默认值 ）和 jellyfin_token（字符串，默认值 ）。这两项在 config.example.yml 里默认是注释掉的，config.simple.yml 里则完全没有。必须设置">
+    <meta property="og:description" content="为每个由 zurg 支持的媒体库，打开 Dashboard → Libraries → Manage library。这些设置控制 Jellyfin 在后台读取媒体的频率。即使没有人在观看，图片提取和片头分析也可能从你的服务商读取视频。">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="zh_CN">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/zh/zurg/guides/jellyfin/">
     <meta name="twitter:title" content="Jellyfin 功能与能力 | DMM + zurg + rex">
-    <meta name="twitter:description" content="配置项（见 config.md、config.example.yml）：jellyfin_server_url（字符串，默认值 ）和 jellyfin_token（字符串，默认值 ）。这两项在 config.example.yml 里默认是注释掉的，config.simple.yml 里则完全没有。必须设置">
+    <meta name="twitter:description" content="为每个由 zurg 支持的媒体库，打开 Dashboard → Libraries → Manage library。这些设置控制 Jellyfin 在后台读取媒体的频率。即使没有人在观看，图片提取和片头分析也可能从你的服务商读取视频。">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/zh/zurg/guides/jellyfin.md">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850170795753" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850205029163" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850205029163" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850205029163" data-turbo-eval="false" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -411,6 +411,49 @@
 
                 <!-- Page content  -->
 <h1 id="jellyfin-features--capabilities">Jellyfin 功能与能力</h1>
+<h2 id="scan-settings-for-a-zurg-mount">zurg 挂载的扫描设置</h2>
+<p>为每个由 zurg 支持的媒体库，打开 <strong>Dashboard → Libraries → Manage library</strong>。这些设置控制 Jellyfin 在后台读取媒体的频率。即使没有人在观看，图片提取和片头分析也可能从你的服务商读取视频。</p>
+<retype-table copy-text="| 设置 | 为 zurg 挂载应如何设置 |
+|---|---|
+| **Enable trickplay image extraction** | 关闭它，避免生成拖动预览。如果想要预览图，保持提取开启，关闭 **Extract trickplay images during the library scan**，并在空闲时段运行 **Generate Trickplay Images**。 |
+| **Enable chapter image extraction** | 关闭它，避免生成章节缩略图。如果想要缩略图，关闭 **Extract chapter images during the library scan**，并单独计划 **Extract Chapter Images**。 |
+| **Enable real time monitoring** | 如果使用 rclone 挂载，请关闭。已连接的 zurg 可以告诉 Jellyfin 哪些路径发生了变化。 |
+| **Intro Skipper**（如已安装） | 在 **Dashboard → Scheduled Tasks** 中检查 **Detect and Analyze Media Segments**。如果你使用片头和片尾分析，请为它单独设置一个空闲时段。 |
+| **Scan Media Library**，位于 **Dashboard → Scheduled Tasks** | 保留定期扫描，作为 Jellyfin 漏掉的变化的备用方案。请为这个服务器级任务选择一个空闲时间。 |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>设置</th>
+<th>为 zurg 挂载应如何设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable trickplay image extraction</strong></td>
+<td>关闭它，避免生成拖动预览。如果想要预览图，保持提取开启，关闭 <strong>Extract trickplay images during the library scan</strong>，并在空闲时段运行 <strong>Generate Trickplay Images</strong>。</td>
+</tr>
+<tr>
+<td><strong>Enable chapter image extraction</strong></td>
+<td>关闭它，避免生成章节缩略图。如果想要缩略图，关闭 <strong>Extract chapter images during the library scan</strong>，并单独计划 <strong>Extract Chapter Images</strong>。</td>
+</tr>
+<tr>
+<td><strong>Enable real time monitoring</strong></td>
+<td>如果使用 rclone 挂载，请关闭。已连接的 zurg 可以告诉 Jellyfin 哪些路径发生了变化。</td>
+</tr>
+<tr>
+<td><strong>Intro Skipper</strong>（如已安装）</td>
+<td>在 <strong>Dashboard → Scheduled Tasks</strong> 中检查 <strong>Detect and Analyze Media Segments</strong>。如果你使用片头和片尾分析，请为它单独设置一个空闲时段。</td>
+</tr>
+<tr>
+<td><strong>Scan Media Library</strong>，位于 <strong>Dashboard → Scheduled Tasks</strong></td>
+<td>保留定期扫描，作为 Jellyfin 漏掉的变化的备用方案。请为这个服务器级任务选择一个空闲时间。</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>完整选项请参阅 Jellyfin 的<a href="https://jellyfin.org/docs/general/server/metadata/chapter-images/">章节图片设置</a>、<a href="https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring">实时监控说明</a>和<a href="https://jellyfin.org/docs/general/server/tasks/">计划任务指南</a>。<a href="https://github.com/intro-skipper/intro-skipper/wiki/Installation">Intro Skipper 设置指南</a>介绍了该插件的分析任务。</p>
 <h2 id="configuration--storage">配置与存储</h2>
 <ul>
 <li>配置项（见 <a href="../../reference/config/"><code translate="no" v-pre>config.md</code></a>、<code translate="no" v-pre>config.example.yml</code>）：<code translate="no" v-pre>jellyfin_server_url</code>（字符串，默认值 <code translate="no" v-pre>&quot;&quot;</code>）和 <code translate="no" v-pre>jellyfin_token</code>（字符串，默认值 <code translate="no" v-pre>&quot;&quot;</code>）。这两项在 <code translate="no" v-pre>config.example.yml</code> 里默认是注释掉的，<code translate="no" v-pre>config.simple.yml</code> 里则完全没有。必须设置 <code translate="no" v-pre>mount_path</code>，否则媒体扫描（包括 Jellyfin）会被禁用（<code translate="no" v-pre>pkg/scan/scanner.go</code>）。</li>

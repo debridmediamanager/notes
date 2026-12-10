@@ -291,7 +291,7 @@ FEED iptv upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 | `sync failed, ...: <urlopen error [Errno 111] Connection refused>` (`WinError 10061` в Windows) | rex не запущен или `REX` указывает не на его адрес | Запустите rex или исправьте `REX` |
 | `sync failed, ...: rex answered 409: ...more than half...` | Больше половины каналов сразу пропали из плейлиста или не прошли проверку | Если это было задумано, запустите один раз с `REX_FORCE=1`; иначе дождитесь, пока провайдер вернётся |
 | У канала нет программы в гиде | Его `tvg-id` не совпадает ни с одним `<channel id>` в гиде, или в гиде нет данных на эту неделю | Сопоставьте `tvg-id` из плейлиста с id в гиде |
-| В приложении Plex нет Live TV | Каналы ещё не были отправлены, или приложение не Plex Web и не Plex for Android, а единственные протестированные | Запустите аддон и используйте Plex Web или Plex for Android |
+| В приложении Plex нет Live TV | Каналы ещё не были отправлены, или приложение не Plex Web и не Plex for Android, а протестированы только они | Запустите аддон и используйте Plex Web или Plex for Android |
 | Watch Now не работает | В rex нет FFmpeg, либо поток остановился | В логе rex написано, в чём причина. Про FFmpeg см. [Converting video](any-source.md#converting-video-optional) |
 
 Всё ещё не получается? Задайте вопрос на форуме **rex-support** в [Discord](https://discord.com/invite/7u4YjMThXP).

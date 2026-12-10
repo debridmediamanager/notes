@@ -713,7 +713,7 @@ Die Feed-API von rex, an die zurg seine Daten schickt, verlangt kein Passwort. S
 
 ### Ein Backup wiederherstellen {#restore-a-backup}
 
-Stoppe rex, lösche `rex.db` und die daneben liegenden `rex.db-wal` und `rex.db-shm`, lege die Dateien deines Backups in den Ordner von rex und starte rex. Wenn du die alte `rex.db-wal` stehen lässt, wird die Wiederherstellung rückgängig gemacht.
+Beende rex, lösche `rex.db` und die daneben liegenden `rex.db-wal` und `rex.db-shm`, lege die Dateien deines Backups in den Ordner von rex und starte rex. Wenn du die alte `rex.db-wal` stehen lässt, macht sie die Wiederherstellung wieder rückgängig.
 
 +++ Linux
 ```bash

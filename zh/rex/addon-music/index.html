@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170795753">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850205029163">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850170795753" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850205029163" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850205029163" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170795753" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850205029163" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850205029163" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -740,12 +740,12 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 <retype-table copy-text="| 部分 | 作用 |
 |---|---|
 | `Handler` | 处理 `/music/` 下的所有内容：歌曲（支持 `Range`，所以拖动进度条即时响应）、它们的 `.lrc` 歌词以及专辑封面 |
-| `sync()`, first line | 将插件注册为一个名为 `music` 的目录，类型为音乐库：`&quot;directories&quot;: [{&quot;name&quot;: &quot;music&quot;, &quot;music&quot;: &quot;Music&quot;}]`。没有音乐库，rex 会拒绝所有曲目 |
+| `sync()` 第一行 | 注册插件，并带有一个名为 `music` 的目录，作为音乐库：`&quot;directories&quot;: [{&quot;name&quot;: &quot;music&quot;, &quot;music&quot;: &quot;Music&quot;}]`。没有音乐库，rex 会拒绝所有曲目 |
 | `album_items()` | 每首歌一个条目：`&quot;kind&quot;: &quot;track&quot;`，它的 `disc` 和 `track` 编号（来自标签，没有则按其在文件夹中的顺序）、它的 `ffprobe` 输出，以及 `ids.mbid`（专辑的 MusicBrainz release id）。Plex 会在该 release 上按这些编号显示对应的曲目，所以编号必须正确 |
 | `release_id()` | 为没有 release id 的专辑查找一个：按专辑名和艺人在 MusicBrainz 搜索，保留第一个官方发行版本，且曲目数与文件夹中的一致。同一张专辑会有很多发行版本（每个国家一个，豪华版等）；只要其中某个版本的曲目与你的相同，就能确定该专辑 |
-| `display` | 专辑的名称（来自标签）以及封面；只有当 Plex 不认识该专辑时才显示封面 |
+| `display` | 专辑的名称（来自标签）以及封面，只有当 Plex 不认识该专辑时才会显示 |
 | `lyrics` | 与歌曲同名的 `.lrc`（带时间轴）或 `.txt` 文件，以 `[{&quot;path&quot;: ..., &quot;size&quot;: ...}]` 的形式发送。只有当文件大小变化时，rex 才会重新读取 |
-| `sync()`, the rest | 每个请求 200 首歌，对所有歌曲做一次快照。你删除的专辑会在下一轮（每十分钟）从库中移除 |">
+| `sync()` 其余部分 | 每个请求 200 首歌，对所有歌曲做一次快照。你删除的专辑会在下一轮（每十分钟）从库中移除 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -760,8 +760,8 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 <td>处理 <code translate="no" v-pre>/music/</code> 下的所有内容：歌曲（支持 <code translate="no" v-pre>Range</code>，所以拖动进度条即时响应）、它们的 <code translate="no" v-pre>.lrc</code> 歌词以及专辑封面</td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>sync()</code>, first line</td>
-<td>将插件注册为一个名为 <code translate="no" v-pre>music</code> 的目录，类型为音乐库：<code translate="no" v-pre>&quot;directories&quot;: [{&quot;name&quot;: &quot;music&quot;, &quot;music&quot;: &quot;Music&quot;}]</code>。没有音乐库，rex 会拒绝所有曲目</td>
+<td><code translate="no" v-pre>sync()</code> 第一行</td>
+<td>注册插件，并带有一个名为 <code translate="no" v-pre>music</code> 的目录，作为音乐库：<code translate="no" v-pre>&quot;directories&quot;: [{&quot;name&quot;: &quot;music&quot;, &quot;music&quot;: &quot;Music&quot;}]</code>。没有音乐库，rex 会拒绝所有曲目</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>album_items()</code></td>
@@ -773,14 +773,14 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 </tr>
 <tr>
 <td><code translate="no" v-pre>display</code></td>
-<td>专辑的名称（来自标签）以及封面；只有当 Plex 不认识该专辑时才显示封面</td>
+<td>专辑的名称（来自标签）以及封面，只有当 Plex 不认识该专辑时才会显示</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>lyrics</code></td>
 <td>与歌曲同名的 <code translate="no" v-pre>.lrc</code>（带时间轴）或 <code translate="no" v-pre>.txt</code> 文件，以 <code translate="no" v-pre>[{&quot;path&quot;: ..., &quot;size&quot;: ...}]</code> 的形式发送。只有当文件大小变化时，rex 才会重新读取</td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>sync()</code>, the rest</td>
+<td><code translate="no" v-pre>sync()</code> 其余部分</td>
 <td>每个请求 200 首歌，对所有歌曲做一次快照。你删除的专辑会在下一轮（每十分钟）从库中移除</td>
 </tr>
 </tbody>

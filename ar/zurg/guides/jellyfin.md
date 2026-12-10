@@ -1,5 +1,19 @@
 # ميزات Jellyfin وإمكاناته {#jellyfin-features--capabilities}
 
+## إعدادات الفحص لتركيب zurg {#scan-settings-for-a-zurg-mount}
+
+لكل مكتبة مدعومة بـ zurg، افتح **Dashboard → Libraries → Manage library**. هذه الإعدادات تتحكم في عدد المرات التي يقرأ فيها Jellyfin الوسائط في الخلفية. قد يقرأ استخراجُ الصور وتحليلُ المقدمة الفيديو من المزوّد الخاص بك حتى عندما لا يشاهد أحد شيئًا.
+
+| الإعداد | ما الذي تضبطه لتركيب zurg |
+|---|---|
+| **Enable trickplay image extraction** | أوقفه لتجنب توليد معاينات التنقل. إذا أردت المعاينات، أبقِ الاستخراج مفعّلًا، وأوقف **Extract trickplay images during the library scan**، ثم شغّل **Generate Trickplay Images** في وقت هادئ. |
+| **Enable chapter image extraction** | أوقفه لتجنب توليد صور مصغّرة للفصول. إذا أردت الصور المصغّرة، أوقف **Extract chapter images during the library scan** وجدوِل **Extract Chapter Images** بشكل منفصل. |
+| **Enable real time monitoring** | أوقفه مع تركيب rclone. يستطيع zurg المتصل أن يخبر Jellyfin بالمسارات التي تغيّرت. |
+| **Intro Skipper**، إذا كان مثبتًا | راجِع **Detect and Analyze Media Segments** في **Dashboard → Scheduled Tasks**. امنح تحليل المقدمة وشارة النهاية نافذة هادئة خاصة به إذا كنت تستخدمه. |
+| **Scan Media Library** ضمن **Dashboard → Scheduled Tasks** | أبقِ فحصًا دوريًا كخطة احتياطية للتغييرات التي فاتت Jellyfin. اختر وقتًا هادئًا لهذه المهمة الخاصة بالخادم كله. |
+
+اتبع [إعدادات صور الفصول](https://jellyfin.org/docs/general/server/metadata/chapter-images/) و[ملاحظات المراقبة الفورية](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) و[دليل المهام المجدولة](https://jellyfin.org/docs/general/server/tasks/) للاطلاع على جميع الخيارات الكاملة. يغطي [دليل إعداد Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) مهمة التحليل الخاصة بهذه الإضافة.
+
 ## الإعدادات والتخزين {#configuration--storage}
 - مفاتيح الإعدادات ([`config.md`](../reference/config.md), `config.example.yml`): `jellyfin_server_url` (النوع string، والقيمة الافتراضية `""`)، و`jellyfin_token` (النوع string، والقيمة الافتراضية `""`). كلاهما مكتوب كتعليق في `config.example.yml` وغير موجود في `config.simple.yml`. يجب تعيين `mount_path` وإلا يتم تعطيل فحص الوسائط (بما في ذلك Jellyfin) (`pkg/scan/scanner.go`).
 - تُحفَظ القيم في `config.yml` عبر لوحة التحكم (`updateConfigFileAtomic`)؛ لا يوجد ملف بيانات منفصل لـ Jellyfin. الحقول ووظائف المساعدة `Get`/`Set` الخاصة بها موجودة في `zurgConfig` داخل `internal/config/config.go`، و`ZurgConfigV1` (`internal/config/filters.go`) يدمج هذه البنية بشكل مباشر.

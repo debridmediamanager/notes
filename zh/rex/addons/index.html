@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170795753">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850205029163">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850170795753" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850205029163" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850205029163" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170795753" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170795753" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850205029163" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850205029163" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -499,7 +499,7 @@
 <retype-table copy-text="| 你提供的内容 | 方式 | rex 的处理 |
 |---|---|---|
 | **文件**(`.mkv`、`.mp4` 等) | 对 `GET` 返回文件本身。支持 `Range` 请求(`206`),这样拖动进度条才快;没有它,rex 每次跳转都要从头读取 | Plex 应用能直接播放时就直接播放,否则 rex 会进行转换 |
-| **流**(HLS,`.m3u8`) | 对 `GET` 返回播放列表,或者重定向到播放列表。会跟随重定向,并且你的登录信息永远不会发送到其他主机 | rex 始终会转换它:把画面和声音转码成应用可以播放的格式。如果应用直接读取文件,也会被引导到这个转换流程 |">
+| **流**(HLS,`.m3u8`) | 对 `GET` 返回播放列表,或者重定向到播放列表。会跟随重定向,并且你的登录信息永远不会发送到其他主机 | rex 始终会转换它:把画面和声音原样复制成应用可以播放的格式。如果应用直接读取文件,也会被引导到这个转换流程 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -518,7 +518,7 @@
 <tr>
 <td><strong>流</strong>(HLS,<code translate="no" v-pre>.m3u8</code>)</td>
 <td>对 <code translate="no" v-pre>GET</code> 返回播放列表,或者重定向到播放列表。会跟随重定向,并且你的登录信息永远不会发送到其他主机</td>
-<td>rex 始终会转换它:把画面和声音转码成应用可以播放的格式。如果应用直接读取文件,也会被引导到这个转换流程</td>
+<td>rex 始终会转换它:把画面和声音原样复制成应用可以播放的格式。如果应用直接读取文件,也会被引导到这个转换流程</td>
 </tr>
 </tbody>
 </table>
@@ -612,7 +612,7 @@
 | `id` | 是 | 你给这个视频起的键，**要一直保持不变**。rex 的观看历史就靠它记录 |
 | `path` | 是 | 视频文件在你的 `url` 下的位置。它的第一段决定使用哪个媒体库 |
 | `media_info` | 实际上必填 | 视频的 ffprobe `-show_format -show_streams` JSON（如果是流，就对它的 URL 做 probe）。没有它，文件会被**挂起**：存得下，但不会显示，因为 Plex 应用不会播放它不认识的视频。`.m3u8` 流如果没有它会被拒绝，报 `not a video file`，所以只有 probe 过之后再提交流 |
-| `kind` | 剧集时需要 | `episode` 或 `movie`。没有它，就没人知道该把视频放在哪：在剧集库里，它会被当作以 `name` 命名的剧集，按文件顺序编号；在电影库里，它会按文件名当作一部电影 |
+| `kind` | 剧集时需要 | `episode` 或 `movie`。没有它，就没人知道该把视频放在哪：在剧集库里，它会被当作以 `name` 命名的剧集中的一集，按文件顺序编号；在电影库里，它会按文件名当作一部电影 |
 | `season`、`episode` | 剧集时需要 | 决定它放在哪。给剧集编号时要保证新增的剧集不会挤掉其他剧集的编号 |
 | `name` | 否 | 剧集的名字，也是把同一部剧的分集归到一起的依据。默认是它所在文件夹的名字（如果 path 没有文件夹，则用文件名） |
 | `release` | 否 | 把应该归在一起的视频分组。默认是视频所在的文件夹 |
@@ -645,7 +645,7 @@
 <tr>
 <td><code translate="no" v-pre>kind</code></td>
 <td>剧集时需要</td>
-<td><code translate="no" v-pre>episode</code> 或 <code translate="no" v-pre>movie</code>。没有它，就没人知道该把视频放在哪：在剧集库里，它会被当作以 <code translate="no" v-pre>name</code> 命名的剧集，按文件顺序编号；在电影库里，它会按文件名当作一部电影</td>
+<td><code translate="no" v-pre>episode</code> 或 <code translate="no" v-pre>movie</code>。没有它，就没人知道该把视频放在哪：在剧集库里，它会被当作以 <code translate="no" v-pre>name</code> 命名的剧集中的一集，按文件顺序编号；在电影库里，它会按文件名当作一部电影</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>season</code>、<code translate="no" v-pre>episode</code></td>
@@ -729,7 +729,7 @@
 <li><strong>会做检查。</strong> 如果图片不是 http(s) 网址，或者日期格式不对，视频会被拒绝，并且会指出是哪个字段出了问题。</li>
 </ul>
 <h2 id="step-5-send-it">第 5 步：发送</h2>
-<p><strong>它的作用。</strong> 把你的视频发送给 rex：一次性发送全部，之后有变化时再发送变化的部分。</p>
+<p><strong>它的作用。</strong> 把你的视频发送给 rex：时不时发送全部，有变化时随即发送变化的部分。</p>
 <p><strong>为什么重要。</strong> rex 会准确显示你上次发送的内容。</p>
 <retype-table copy-text="| 操作 | 发送内容 | rex 的回复 |
 |---|---|---|
@@ -915,15 +915,15 @@ curl.exe -s http://192.168.1.20:32400/rex/feed/myaddon/held    # what waits for 
 </retype-table>
 <ul>
 <li><strong>发送从几小时前到你所知的最远未来的节目单</strong>（大约一周，和电视节目指南文件的常见范围一致），节目单有变化时要重新发送。rex 会一直列出节目，直到它结束后三小时。每次发送都会替换频道的节目单；不带 <code translate="no" v-pre>channel</code> 的发送会保留原有节目单；<code translate="no" v-pre>&quot;channel&quot;: null</code> 会结束该频道。</li>
-<li><strong>需要 FFmpeg</strong>，和所有直播流一样：rex 会在有人观看时实时转换频道。</li>
+<li><strong>需要 FFmpeg</strong>，和所有流一样：rex 会在有人观看时实时转换频道。</li>
 <li><strong>不会录制。</strong> Plex Web 和 Plex for Android 都没有 Record 按钮。</li>
-<li><strong>频道可以结束。</strong> 注册时使用 <code translate="no" v-pre>&quot;trash&quot;: false</code>（见第 2 步），这样你删除的频道会被直接删掉，而不会进入 rex 的回收站。</li>
+<li><strong>会结束的频道。</strong> 注册时使用 <code translate="no" v-pre>&quot;trash&quot;: false</code>（见第 2 步），这样你删除的频道会被直接删掉，而不会进入 rex 的回收站。</li>
 <li><strong>分类的作用。</strong> <code translate="no" v-pre>Sports</code> 或 <code translate="no" v-pre>News</code> 分类的剧集会出现在 What&#x27;s On 的 Sports 和 News 栏目中。没有 <code translate="no" v-pre>type</code> 的节目会按电影显示，这和 Plex 处理任何电视节目指南的方式一样。</li>
 </ul>
 <p><strong>你应该看到的效果。</strong> 在 Plex Web 或 Plex for Android 中，应用菜单里有 <strong>Live TV</strong>，节目指南中该频道显示在对应编号下，打开它时直播流会开始播放。如果 rex 拒绝了某个频道，日志会指出是哪个频道以及原因，例如 <code translate="no" v-pre>channel.guide[3]: end must be after start</code>。</p>
 <p><a href="https://github.com/debridmediamanager/rex-live-sports">rex-live-sports</a> 为直播体育服务器的频道完成了以上全部工作：它按分组从 <code translate="no" v-pre>100.1</code> 开始编号，保留每个频道的编号，并从 Pluto TV 和 epgshare01 的免费 XMLTV 文件获取节目单。</p>
 <h2 id="the-rules-that-trip-people-up">容易踩坑的规则</h2>
-<retype-table copy-text="| Rule | What happens if you break it |
+<retype-table copy-text="| 规则 | 违反后会发生什么 |
 |---|---|
 | **ID 一经确定永不更改。** 修改它，视频就会变成一个新标题 | 观看记录和编辑内容会留在旧行上，下一次快照会将其删除 |
 | **一个视频，一个路径。** 两个 ID 不能共用同一个 `path` | 第二个会被拒绝：`... is already &lt;id&gt;'s file` |
@@ -935,8 +935,8 @@ curl.exe -s http://192.168.1.20:32400/rex/feed/myaddon/held    # what waits for 
 <table class="comfortable">
 <thead>
 <tr>
-<th>Rule</th>
-<th>What happens if you break it</th>
+<th>规则</th>
+<th>违反后会发生什么</th>
 </tr>
 </thead>
 <tbody>
@@ -970,8 +970,8 @@ curl.exe -s http://192.168.1.20:32400/rex/feed/myaddon/held    # what waits for 
 </retype-table>
 <p>要<strong>替换</strong>已经填充过媒体库的插件（或脚本），请保持它的来源名称、ID 和第一段路径不变。这样你的第一次发送会原地更新其数据行，包括观看记录，而不是新建数据行。</p>
 <h2 id="example-rex-stremio">示例：rex-stremio</h2>
-<p><a href="https://github.com/debridmediamanager/rex-stremio">rex-stremio</a> 可以把你的 Stremio 插件目录变成 rex 库：电影进入电影库，剧集进入剧集库，直播频道进入名为 Live TV 的库（不是 Live TV 节目指南）。它负责第 1 到第 5 步，只有一个 Python 文件，仅使用标准库。它不会删除任何内容，目录里的标题不归它管，所以它不会去删。</p>
-<p><strong>注册。</strong> 你勾选的每个目录都对应一个库，除非你改了名字，否则就是 Stremio Films、Stremio Shows 或 Live TV。rex-stremio 以 <code translate="no" v-pre>stremio</code> 注册，每个库对应一个目录，目录名与库名相关（<code translate="no" v-pre>stremio-films</code>）。剧集目录的库会声明为目录的 <code translate="no" v-pre>shows</code> 标题，电影和直播目录则声明为 <code translate="no" v-pre>movies</code> 标题。</p>
+<p><a href="https://github.com/debridmediamanager/rex-stremio">rex-stremio</a> 可以把你的 Stremio 插件目录变成 rex 库：电影进入电影库，剧集进入剧集库，直播频道进入名为 Live TV 的库（不是 Live TV 节目指南）。它负责第 1 到第 5 步，只有一个 Python 文件，仅使用标准库。它不接受删除请求：目录里的标题不归它删。</p>
+<p><strong>注册。</strong> 你勾选的每个目录都对应一个库，除非你改了名字，否则就是 Stremio Films、Stremio Shows 或 Live TV。rex-stremio 以 <code translate="no" v-pre>stremio</code> 注册，每个库对应一个目录，目录以库名命名（<code translate="no" v-pre>stremio-films</code>）。剧集目录的库会声明为目录的 <code translate="no" v-pre>shows</code> 标题，电影和直播目录则声明为 <code translate="no" v-pre>movies</code> 标题。</p>
 <p><strong>提供播放。</strong> 流媒体插件的链接会过期，所以 rex-stremio 不保存任何链接。它为每个标题提供一个地址 <code translate="no" v-pre>/&lt;directory&gt;/&lt;catalog&gt;/&lt;id&gt;.&lt;ext&gt;</code>，并重定向到此刻现取的链接：</p>
 <div id="example-rex-stremio-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-python"><code v-pre class="language-python">url = app.sync.resolve(vid)   # ask every stream addon, rank, take the first link that opens
@@ -984,7 +984,7 @@ self.send_header(&quot;Location&quot;, url)</code></pre>
 <p><strong>命名。</strong> 每部电影和每集都会带着 <code translate="no" v-pre>kind</code> 和它的 IMDb id（放在 <code translate="no" v-pre>ids</code> 中）交给 rex，因此 Plex 会按 <a href="../any-source/">用你自己的应用接入 rex</a> 中的方式命名。目录自带的标题、简介、日期和海报放在 <code translate="no" v-pre>display</code> 中，它只在 Plex 完成命名之前显示。直播频道，或者只有插件自己知道的标题，没有 IMDb id，因此仅靠 <code translate="no" v-pre>display</code> 来命名。</p>
 <p><strong>编号。</strong> 电影就是电影。剧集的季和集来自 Cinemeta，它的 id 与 IMDb 一致，并保留其原有编号，所以新增一集不会挤乱其他集。rex 会按 TMDB 的编号放置它们，因此当 Cinemeta 的编号与之不同时，某一集就会被放到错误的位置。</p>
 <p><strong>Id。</strong> id 由目录加上 IMDb id（以及季和集）组成，例如 <code translate="no" v-pre>st-&lt;catalog&gt;-tt0111161</code>。它永远不变，所以同一部电影出现在两个目录里就是两个条目。开启 <strong>Catalogs as collections</strong> 后，同一库中多个目录都列出的电影或剧集，在库里只算一个标题，并分别出现在各自目录的合集中。</p>
-<p><strong>发送。</strong> 每六小时以及每次保存后执行一轮：先注册，然后每个标题在检查完成后立即发送（<code translate="no" v-pre>POST .../items</code>，每次最多 20 个标题，或每 5 秒发送一次已就绪的标题），最后为每个目录发送一次快照，每份快照分成每部分 200 项。保存后的第一份快照带有 <code translate="no" v-pre>&quot;force&quot;: true</code>，因为取消勾选目录可能一次移除超过一半的内容。如果某个目录返回空结果或只返回部分结果，这一轮就不发送快照：它只添加和更新，不删除任何内容；之后一轮完整的更新会移除真正已经消失的内容。</p>
+<p><strong>发送。</strong> 每六小时以及每次保存后执行一轮：先注册，然后每个标题在检查完成后立即发送（<code translate="no" v-pre>POST .../items</code>，每次最多 20 个标题，或每 5 秒发送一次已就绪的标题），最后发送一份涵盖所有目录的快照，分成每部分 200 项。保存后的第一份快照带有 <code translate="no" v-pre>&quot;force&quot;: true</code>，因为取消勾选目录可能一次移除超过一半的内容。如果某个目录返回空结果或只返回部分结果，这一轮就不发送快照：它只添加和更新，不删除任何内容；之后一轮完整的更新会移除真正已经消失的内容。</p>
 <h2 id="troubleshooting">故障排除</h2>
 <retype-table copy-text="| 你看到的 | 原因 | 解决办法 |
 |---|---|---|
@@ -994,7 +994,7 @@ self.send_header(&quot;Location&quot;, url)</code></pre>
 | 专辑显示的曲目不对 | `ids.mbid` 指向了该专辑的另一个版本，比如曲目更多的豪华版 | 选一个曲目数与你的一致的 release |
 | 频道不在 Live TV 节目指南中 | 没有 `channel`；它被拒绝了，rex 的日志会说明原因（`channel.guide[...]`）；或者另一个频道已经占用了这个编号，这种情况不会记录在日志中 | 修正日志中指出的字段，或者选一个空闲的编号 |
 | Plex 应用中看不到 Live TV | 还没有发送带 `channel` 的项目，或者应用没有经过测试 | 发送一个 `channel`，并使用 Plex Web 或 Plex for Android，这两个是经过测试的应用 |
-| 视频一直不出现 | 它被扣住了（其 `media_info` 没有流，或者发送时没带流信息），或者发送时没有 `media_info` 的流被拒绝了 | 对它做 probe 然后重新发送 |
+| 视频一直不出现 | 它被扣住了（其 `media_info` 没有流，或者发送文件时没带 `media_info`），或者发送时没有 `media_info` 的流被拒绝了 | 对它做 probe 然后重新发送 |
 | `rejected`：`... is already &lt;id&gt;'s file` | 另一个 id 已经使用了这个 `path` | 每个路径只保留一个 id |
 | 快照返回 `409`：`the snapshot would remove more than half of this source's items` | 你的快照遗漏了 rex 从你那里拿到的一半以上内容：可能是磁盘缺失、列表获取失败，或者真的做了清理 | 修复丢失的部分。如果确实是有意的，就发送快照的最后一部分并带上 `&quot;force&quot;: true` |
 | 剧集标题显示为 &quot;Episode 1&quot;，并且海报是空白的 | 没有 `display` | 发送每个视频时附带 `display` |
@@ -1045,7 +1045,7 @@ self.send_header(&quot;Location&quot;, url)</code></pre>
 </tr>
 <tr>
 <td>视频一直不出现</td>
-<td>它被扣住了（其 <code translate="no" v-pre>media_info</code> 没有流，或者发送时没带流信息），或者发送时没有 <code translate="no" v-pre>media_info</code> 的流被拒绝了</td>
+<td>它被扣住了（其 <code translate="no" v-pre>media_info</code> 没有流，或者发送文件时没带 <code translate="no" v-pre>media_info</code>），或者发送时没有 <code translate="no" v-pre>media_info</code> 的流被拒绝了</td>
 <td>对它做 probe 然后重新发送</td>
 </tr>
 <tr>

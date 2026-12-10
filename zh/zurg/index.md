@@ -13,12 +13,12 @@ zurg 把你的 debrid 账号和 Usenet 库合并到一个虚拟文件夹里。�
 
 ## 设置 {#setup}
 
-让 zurg 在你的机器上跑起来。
+[选择你的配置](../guides/choose-your-setup.md)对比了播放、服务商和获取方式。确定路线之后，就可以在主机上安装 zurg 了。
 
-- [Linux](setup/linux.md) — 需要 FUSE 3，并使用 systemd 自动启动
-- [Docker](setup/docker.md) — 需要一台 Linux 主机，并带有主机可见的挂载点
-- [macOS](setup/macos.md) — 需要 macFUSE，并使用 launchd 自动启动
-- [Windows](setup/windows.md) — 需要 WinFsp，并使用盘符任务
+- [Linux](setup/linux.md) — FUSE 3 与 systemd 开机自启
+- [Docker](setup/docker.md) — 带主机可见挂载点的 Linux 主机
+- [macOS](setup/macos.md) — macFUSE 与 launchd 开机自启
+- [Windows](setup/windows.md) — WinFsp 与盘符挂载任务
 
 ## 服务商 {#providers}
 

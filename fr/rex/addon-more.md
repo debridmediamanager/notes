@@ -35,7 +35,7 @@ Envoie `kind` et les ids du titre : un id IMDb (`tt...`) ou TMDB du film, ou de 
 | `forced`, `hearing_impaired` | `true` pour le marquer ainsi |
 | `size` | Sa taille en octets. rex ne relit le fichier que si son chemin est nouveau ou si sa taille a changé |
 
-**Ce que tu devrais voir.** La vidéo affiche un sous-titre **English (SRT External)**. Si tu ne mets pas `subtitles`, ce que tu as envoyé avant est conservé ; `[]` supprime le tien (un sous-titre envoyé ou téléchargé reste). Un fichier que rex ne peut pas lire est laissé de côté et consigné dans les logs, et la vidéo est tout de même prise en compte.
+**Ce que tu devrais voir.** La vidéo affiche un sous-titre **English (SRT External)**. Si tu ne mets pas `subtitles`, ce que tu as envoyé avant est conservé ; `[]` supprime les tiens (un sous-titre envoyé ou téléchargé reste). Un fichier que rex ne peut pas lire est laissé de côté et consigné dans les logs, et la vidéo est tout de même prise en compte.
 
 ## Bandes-annonces et autres extras {#trailers-and-other-extras}
 
@@ -141,4 +141,4 @@ L'historique de visionnage disparaît avec les lignes. Si tu t'enregistres et re
 
 ## Qui peut envoyer vers rex {#who-may-send-to-rex}
 
-rex (le flux `/rex/sources` et `/rex/feed`) ne demande aucun jeton. Il ne répond qu'aux programmes qui tournent sur la machine de rex, sur votre réseau domestique (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x` et les adresses IPv6 privées) et sur Tailscale (`100.64-127.x.x`). Pour toute autre adresse, il n'existe pas, même après avoir ouvert le port de rex pour rex-direct ou l'avoir laissé passer en IPv6. Un reverse proxy sur la machine de rex accède à rex comme à un programme local, donc bloquez `/rex/` à ce niveau si vous en placez un devant rex.
+Le flux de rex (`/rex/sources` et `/rex/feed`) ne demande aucun jeton. Il ne répond qu'aux programmes qui tournent sur la machine de rex, sur votre réseau domestique (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x` et les adresses IPv6 privées) et sur Tailscale (`100.64-127.x.x`). Pour toute autre adresse, il n'existe pas, même après avoir ouvert le port de rex pour rex-direct ou l'avoir laissé passer en IPv6. Un reverse proxy sur la machine de rex accède à rex comme à un programme local, donc bloquez `/rex/` à ce niveau si vous en placez un devant rex.

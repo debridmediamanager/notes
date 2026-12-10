@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170658673">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204883816">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850170658673" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850204883816" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170658673" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850204883816" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170658673" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170658673" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850204883816" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850204883816" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -417,7 +417,7 @@
 <p>يتبع هذا الدرس <a href="../addons/">بناء إضافات rex</a> وقسم <a href="../addons/#music">الموسيقى</a> فيه. اقرأ <a href="../addon-home-videos/">الدرس الخاص بمقاطع الفيديو المنزلية</a> أولًا إذا كانت هذه أول إضافة تبنيها.</p>
 <retype-table copy-text="| ما تحتاجه | السبب |
 |---|---|
-| rex 2026.11.02 أو أحدث، مُعدّ كما في [rex مع تطبيقك الخاص](any-source.md) (الخطوات من 1 إلى 3) ومربوط بحسابك | rex يطلب من Plex أسماء الألبومات فقط بعد أن يُربط بحسابك |
+| rex 2026.11.02 أو أحدث، مُعدّ كما في [rex مع تطبيقك الخاص](any-source.md) (الخطوات من 1 إلى 3) ومربوط بحسابك | لا يطلب rex من Plex أسماء الألبومات إلا بعد أن يُربط بحسابك |
 | Python 3.8 أو أحدث | الإضافة، وتعتمد على المكتبة القياسية فقط |
 | `ffprobe` | يصف كل ملف لـ rex ويقرأ وسومه. يأتي مع FFmpeg |
 | ألبوماتك، مجلد لكل ألبوم | `Artist/Album/01 Song.flac`، أو بأي عمق: كل مجلد يحتوي ملفات صوتية يُعدّ ألبومًا |
@@ -433,7 +433,7 @@
 <tbody>
 <tr>
 <td>rex 2026.11.02 أو أحدث، مُعدّ كما في <a href="../any-source/">rex مع تطبيقك الخاص</a> (الخطوات من 1 إلى 3) ومربوط بحسابك</td>
-<td>rex يطلب من Plex أسماء الألبومات فقط بعد أن يُربط بحسابك</td>
+<td>لا يطلب rex من Plex أسماء الألبومات إلا بعد أن يُربط بحسابك</td>
 </tr>
 <tr>
 <td>Python 3.8 أو أحدث</td>
@@ -742,8 +742,8 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 | `Handler` | يقدّم كل شيء تحت `/music/`: الأغاني (مع `Range`، فيصبح التنقّل داخل المقطع فورياً)، وملفات الكلمات `.lrc` الخاصة بها، وأغلفة الألبومات |
 | `sync()`، السطر الأول | يسجّل الإضافة بمجلد واحد، `music`، كمكتبة موسيقى: `&quot;directories&quot;: [{&quot;name&quot;: &quot;music&quot;, &quot;music&quot;: &quot;Music&quot;}]`. من دون مكتبة موسيقى يرفض rex كل مقطع |
 | `album_items()` | عنصر واحد لكل أغنية: `&quot;kind&quot;: &quot;track&quot;`، ورقما `disc` و`track` الخاصان بها (من وسومها، وإلا فمن موضعها في المجلد)، ومخرجات `ffprobe` الخاصة بها، و`ids.mbid`، وهو معرّف إصدار الألبوم في MusicBrainz. يعرض Plex مقطعه الخاص عند هذين الرقمين في ذلك الإصدار، لذا يجب أن تكون الأرقام صحيحة |
-| `release_id()` | يجد معرّف الإصدار لألبوم لا يملك واحداً، عبر بحث في MusicBrainz باسم الألبوم والفنان، مع الإبقاء على أول إصدار رسمي يحتوي على عدد المقاطع نفسه الموجود في المجلد. يصدر الألبوم في إصدارات كثيرة (واحد لكل دولة، وطبعات deluxe)، وأي إصدار يحتوي على مقاطعك يحدد اسم الألبوم |
-| `display` | أسماء الألبوم من الوسوم، وغلافه، ويُعرض الغلاف فقط عندما لا يعرف Plex الألبوم |
+| `release_id()` | يجد معرّف الإصدار لألبوم لا يملك واحداً، عبر بحث في MusicBrainz باسم الألبوم والفنان، مع الإبقاء على أول إصدار رسمي يحتوي على عدد المقاطع نفسه الموجود في المجلد. يصدر الألبوم في إصدارات كثيرة (واحد لكل دولة، وطبعات فاخرة)، وأي إصدار يحتوي على مقاطعك يحدد اسم الألبوم |
+| `display` | أسماء الألبوم من الوسوم، وغلافه، ويُعرضان فقط عندما لا يعرف Plex الألبوم |
 | `lyrics` | ملف `.lrc` (مزامَن بالتوقيت) أو `.txt` يحمل اسم الأغنية بجانبه، ويُرسل بالشكل `[{&quot;path&quot;: ..., &quot;size&quot;: ...}]`. يعيد rex قراءته فقط عندما يتغيّر حجمه |
 | `sync()`، البقية | لقطة لكل أغنية، 200 في كل طلب: الألبوم الذي تحذفه يخرج من المكتبة في الجولة التالية (كل عشر دقائق) |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -769,11 +769,11 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 </tr>
 <tr>
 <td><code translate="no" v-pre>release_id()</code></td>
-<td>يجد معرّف الإصدار لألبوم لا يملك واحداً، عبر بحث في MusicBrainz باسم الألبوم والفنان، مع الإبقاء على أول إصدار رسمي يحتوي على عدد المقاطع نفسه الموجود في المجلد. يصدر الألبوم في إصدارات كثيرة (واحد لكل دولة، وطبعات deluxe)، وأي إصدار يحتوي على مقاطعك يحدد اسم الألبوم</td>
+<td>يجد معرّف الإصدار لألبوم لا يملك واحداً، عبر بحث في MusicBrainz باسم الألبوم والفنان، مع الإبقاء على أول إصدار رسمي يحتوي على عدد المقاطع نفسه الموجود في المجلد. يصدر الألبوم في إصدارات كثيرة (واحد لكل دولة، وطبعات فاخرة)، وأي إصدار يحتوي على مقاطعك يحدد اسم الألبوم</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>display</code></td>
-<td>أسماء الألبوم من الوسوم، وغلافه، ويُعرض الغلاف فقط عندما لا يعرف Plex الألبوم</td>
+<td>أسماء الألبوم من الوسوم، وغلافه، ويُعرضان فقط عندما لا يعرف Plex الألبوم</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>lyrics</code></td>
@@ -801,7 +801,7 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 | `&lt;artist&gt; - &lt;album&gt;: not on MusicBrainz with N tracks` | لا يوجد إصدار رسمي بهذا العنوان والفنان بعدد مقاطعك: أغنية ناقصة، أو مقطع إضافي، أو خطأ مطبعي في الوسوم، أو ألبوم لا يدرجه MusicBrainz | صحّح الوسوم أو المجلد، ثم احذف سطر ذلك الألبوم من `.rex/albums.json` (أو الملف كله) ليُسأل من جديد. أو ضع وسوم الألبوم باستخدام Picard |
 | تظهر أسماء أغانٍ خاطئة في ألبوم | الإصدار الذي وُجد يحتوي على عدد مقاطعك لكن بترتيب مختلف (نسخة مختلفة) | ضع وسوم الألبوم باستخدام Picard، فهو يكتب الإصدار الدقيق |
 | `MusicBrainz did not answer for ...: asking again next round` | كان MusicBrainz مشغولاً أو غير متاح | لا شيء: الجولة التالية ستسأل من جديد |
-| تظهر الألبومات بأسماء وسومها رغم أن Plex يعرفها | rex غير مُفعّل، أو أن معرّف الإصدار لا يشير إلى شيء يعرفه Plex | فعّل rex: [الخطوة 3 من rex مع تطبيقك الخاص](any-source.md#step-3-add-it-to-a-plex-account) |
+| تظهر الألبومات بأسماء وسومها رغم أن Plex يعرفها | rex غير مُطالَب به (غير مربوط بحساب Plex)، أو أن معرّف الإصدار لا يشير إلى شيء يعرفه Plex | اربط rex بحسابك (claim): [الخطوة 3 من rex مع تطبيقك الخاص](any-source.md#step-3-add-it-to-a-plex-account) |
 | `rejected: ... no music library holds ...` | تم حذف المكتبة من أحد تطبيقات Plex | أعدها من تطبيق Plex: Add Library، ثم Music، واختر مجلد `music` الذي تعرضه قائمة المجلدات |
 | `sync failed, ...: rex answered 409: ...more than half...` | أكثر من نصف الأغاني لم تعد موجودة في المجلد | إن كنت تقصد ذلك، شغّل مرة واحدة مع `REX_FORCE=1`، وإلا فأصلح `FOLDER` |
 | لا توجد كلمات أغانٍ | اسم ملف `.lrc` يختلف عن اسم الأغنية، أو أن الأغنية أُرسلت قبل وصول الملف | سمّه مثل اسم الأغنية (`01 - Song.flac`، `01 - Song.lrc`)، والجولة التالية سترسله |">
@@ -832,8 +832,8 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 </tr>
 <tr>
 <td>تظهر الألبومات بأسماء وسومها رغم أن Plex يعرفها</td>
-<td>rex غير مُفعّل، أو أن معرّف الإصدار لا يشير إلى شيء يعرفه Plex</td>
-<td>فعّل rex: <a href="../any-source/#step-3-add-it-to-a-plex-account">الخطوة 3 من rex مع تطبيقك الخاص</a></td>
+<td>rex غير مُطالَب به (غير مربوط بحساب Plex)، أو أن معرّف الإصدار لا يشير إلى شيء يعرفه Plex</td>
+<td>اربط rex بحسابك (claim): <a href="../any-source/#step-3-add-it-to-a-plex-account">الخطوة 3 من rex مع تطبيقك الخاص</a></td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>rejected: ... no music library holds ...</code></td>

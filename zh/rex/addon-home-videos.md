@@ -235,7 +235,7 @@ FEED homevideos upsert: 3 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 插件需要在有人观看时一直运行，因为 rex 会从它那里读取每个视频。
 
 +++ Linux
-在你保存插件的文件夹中，创建 `~/.config/systemd/user/homevideos.service`：
+创建 `~/.config/systemd/user/homevideos.service`，并在其中填入你保存插件的文件夹：
 
 ```ini
 [Unit]

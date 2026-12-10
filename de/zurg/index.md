@@ -14,12 +14,12 @@ Vier Zugänge zur selben Bibliothek:
 
 ## Einrichtung {#setup}
 
-Bring zurg zum Laufen auf deinem Rechner.
+[Wählen Sie Ihr Setup](../guides/choose-your-setup.md) vergleicht Wiedergabe, Anbieter und Beschaffung. Sobald Sie einen Weg gewählt haben, installieren Sie zurg auf Ihrem Host.
 
-- [Linux](setup/linux.md) — FUSE 3 und automatischer Start mit systemd
+- [Linux](setup/linux.md) — FUSE 3 und Autostart über systemd
 - [Docker](setup/docker.md) — ein Linux-Host mit einem vom Host sichtbaren Mount
-- [macOS](setup/macos.md) — macFUSE und automatischer Start mit launchd
-- [Windows](setup/windows.md) — WinFsp und eine Aufgabe für den Laufwerksbuchstaben
+- [macOS](setup/macos.md) — macFUSE und Autostart über launchd
+- [Windows](setup/windows.md) — WinFsp und eine Aufgabe mit Laufwerksbuchstabe
 
 ## Anbieter {#providers}
 

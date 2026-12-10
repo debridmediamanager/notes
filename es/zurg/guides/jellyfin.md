@@ -1,5 +1,19 @@
 # Funciones y capacidades de Jellyfin {#jellyfin-features--capabilities}
 
+## Ajustes de escaneo para un montaje de zurg {#scan-settings-for-a-zurg-mount}
+
+Para cada biblioteca respaldada por zurg, abre **Dashboard → Libraries → Manage library**. Estos ajustes controlan con qué frecuencia Jellyfin lee los medios en segundo plano. La extracción de imágenes y el análisis de intros pueden leer vídeo de tu proveedor aunque nadie esté viendo nada.
+
+| Ajuste | Qué poner para un montaje de zurg |
+|---|---|
+| **Enable trickplay image extraction** | Desactívalo para evitar generar vistas previas de búsqueda. Si quieres las vistas previas, deja la extracción activada, desactiva **Extract trickplay images during the library scan** y ejecuta **Generate Trickplay Images** en un momento tranquilo. |
+| **Enable chapter image extraction** | Desactívalo para evitar generar miniaturas de capítulos. Si quieres las miniaturas, desactiva **Extract chapter images during the library scan** y programa **Extract Chapter Images** por separado. |
+| **Enable real time monitoring** | Desactívalo para un montaje de rclone. Un zurg conectado puede indicarle a Jellyfin qué rutas han cambiado. |
+| **Intro Skipper**, si está instalado | Revisa **Detect and Analyze Media Segments** en **Dashboard → Scheduled Tasks**. Dale al análisis de intros y créditos su propio periodo tranquilo si lo usas. |
+| **Scan Media Library** en **Dashboard → Scheduled Tasks** | Mantén un escaneo periódico como respaldo para los cambios que Jellyfin no haya detectado. Elige una hora tranquila para esta tarea de todo el servidor. |
+
+Sigue la [configuración de imágenes de capítulos](https://jellyfin.org/docs/general/server/metadata/chapter-images/), las [notas sobre la monitorización en tiempo real](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) y la [guía de tareas programadas](https://jellyfin.org/docs/general/server/tasks/) de Jellyfin para ver todas las opciones. La [guía de instalación de Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) explica la tarea de análisis de ese plugin.
+
 ## Configuración y almacenamiento {#configuration--storage}
 - Claves de configuración ([`config.md`](../reference/config.md), `config.example.yml`): `jellyfin_server_url` (string, valor por defecto `""`), `jellyfin_token` (string, valor por defecto `""`). Ambas vienen comentadas en `config.example.yml` y no aparecen en `config.simple.yml`. `mount_path` debe estar definido; si no, el escaneo de medios (incluido Jellyfin) queda desactivado (`pkg/scan/scanner.go`).
 - Los valores se guardan en `config.yml` desde el panel (`updateConfigFileAtomic`); no existe un archivo de datos aparte para Jellyfin. Los campos y sus helpers `Get`/`Set` están en `zurgConfig`, en `internal/config/config.go`; `ZurgConfigV1` (`internal/config/filters.go`) incluye esa estructura de forma embebida.

@@ -80,11 +80,11 @@ Invoke-RestMethod -Method Put http://192.168.1.20:32400/rex/sources/myaddon -Con
 | `url` | Lokasi file-file Anda. Byte video diambil dengan `GET <url>/<path>` |
 | `user` dan `password`, atau `bearer` | Login addon Anda, jika punya. Jangan pernah menaruhnya di dalam `url` |
 | `directories` | Library yang diisi addon Anda. Setiap entri berisi segmen path pertama (`name`) dan judul library: `shows` untuk library TV, `movies` untuk library film, `music` untuk library musik, atau beberapa sekaligus. rex membuat setiap library saat pertama kali dipakai; kalau Anda mengganti namanya di Plex, nama itu akan tetap dipakai |
-| `trash` | `false` menghapus apa yang dihapus addon Anda (snapshot yang meninggalkannya, atau `DELETE`), alih-alih menyimpannya di trash rex |
+| `trash` | `false` menghapus apa yang dihapus addon Anda (snapshot yang tidak menyertakannya, atau `DELETE`), alih-alih menyimpannya di trash rex |
 
 Segmen pertama dari sebuah path menentukan library-nya: dengan contoh di atas, setiap path yang diawali `kids/` akan masuk ke **Kids**. Gunakan segmen pertama yang berbeda untuk setiap library.
 
-**Yang akan Anda lihat.** rex membalas dengan sumbernya. Log rex menampilkan `SOURCES myaddon registered at http://127.0.0.1:9981` dan, untuk pertama kalinya, `SECTION create Kids (show) for myaddon's kids`. Library akan muncul di aplikasi Plex di bawah More dalam hitungan detik.
+**Yang akan Anda lihat.** rex membalas dengan sumbernya. Log rex menampilkan `SOURCES myaddon registered at http://127.0.0.1:9981` dan, untuk pertama kalinya, `SECTION create Kids (show) for myaddon's kids`. Library akan muncul di aplikasi Plex di bawah More dalam satu detik.
 
 ## Langkah 3. Deskripsikan setiap video {#step-3-describe-each-video}
 
@@ -149,7 +149,7 @@ Cara rex menanganinya:
 
 ## Langkah 5. Kirimkan {#step-5-send-it}
 
-**Apa fungsinya.** Mengirim video kamu ke rex: semua video sekarang, lalu perubahannya saat terjadi.
+**Apa fungsinya.** Mengirim video kamu ke rex: sesekali semua video, dan perubahannya saat terjadi.
 
 **Kenapa penting.** rex menunjukkan persis apa yang terakhir kamu kirim.
 
@@ -202,7 +202,7 @@ Kirim setiap file audio sebagai track:
 | `path` | Sebuah file audio: `.flac`, `.mp3`, `.m4a`, `.aac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.alac`, `.aif`, `.aiff`, `.wma`, `.ape`, `.wv`, `.dsf`, atau `.mka` |
 | `ids.mbid` | Id **rilis** MusicBrainz dari album track tersebut: id yang ada di link `musicbrainz.org/release/<id>`, bukan milik release group atau recording. Atau `ids.plex`, guid album Plex sendiri (`plex://album/<id>`) |
 | `disc`, `track` | Posisi track di rilis itu. Track Plex pada nomor tersebut yang akan ditampilkan |
-| `release` | Salinan album mana yang menjadi milik track ini. Default: foldernya. Setiap salinan menjadi album tersendiri, karena Plex mencantumkan dua salinan, jadi kirim satu `release` untuk file-file dari satu salinan yang berada di folder disc (`CD1/`, `CD2/`) |
+| `release` | Salinan album mana yang menjadi milik track ini. Default: foldernya. Setiap salinan menjadi album tersendiri, sebagaimana Plex mencantumkan dua salinan, jadi kirim satu `release` untuk file-file dari satu salinan yang berada di folder disc (`CD1/`, `CD2/`) |
 | `display` | Untuk musik yang tidak dikenal Plex: `title` track, `artist` (`title`, `summary`, `poster`, `art`), dan `album` (`title`, `summary`, `poster`, `date`) |
 | `lyrics` | File lirik di sebelah file audio di addon kamu: `[{"path": "music/.../01 - 15 Step.lrc", "size": 147}]`. Berupa `.lrc` (lirik dengan waktu) atau `.txt`, yang ditampilkan sebagai lirik lagu |
 | `loudness` | Hanya jika addon kamu mengukur loudness, memakai nama Plex: `gain`, `albumGain`, `peak`, `albumPeak`, `albumRange`, `loudness`, dan `lra`, fade `startRamp` dan `endRamp`, serta `levels`, yaitu loudness setiap 100 ms. rex sendiri tidak mengukur apa pun |
@@ -248,7 +248,7 @@ Kirim live stream seperti di Langkah 3 (`.m3u8` dengan probe-nya), ditambah `cha
 - **FFmpeg dibutuhkan**, seperti untuk semua stream: rex mengonversi channel saat ada yang menonton.
 - **Tidak ada yang direkam.** Plex Web dan Plex for Android tidak punya tombol Record.
 - **Channel yang berakhir.** Daftarkan dengan `"trash": false` (Langkah 2) agar channel yang kamu hapus benar-benar dihapus, bukan disimpan di trash rex.
-- **Fungsi kategori.** Episode di `Sports` atau `News` tampil di shelf Sports dan News pada What's On. Program tanpa `type` ditampilkan sebagai film, seperti yang dilakukan Plex untuk TV guide apa pun.
+- **Fungsi kategori.** Episode di `Sports` atau `News` tampil di shelf Sports dan News pada What's On. Program tanpa `type` ditampilkan sebagai film, seperti yang dilakukan Plex untuk panduan TV apa pun.
 
 **Yang akan kamu lihat.** Di Plex Web atau Plex for Android, **Live TV** ada di menu aplikasi, channel ada di panduan pada nomornya, dan stream diputar saat kamu membukanya. Log rex menyebutkan channel yang ditolak beserta alasannya, misalnya `channel.guide[3]: end must be after start`.
 
@@ -300,7 +300,7 @@ Ia meminta tiap add-on yang menyajikan judul itu (`/stream/<movie or series>/<id
 | Yang kamu lihat | Penyebab | Solusi |
 |---|---|---|
 | `rejected`: `not a video file` | Nama file tidak punya ekstensi video, atau sebuah `.m3u8` yang probe-nya bukan `hls` | Beri nama stream dengan `.m3u8` dan kirim probe-nya. Lagu butuh `"kind": "track"` |
-| `rejected`: `no music library holds <file>` | Tidak ada music library yang menerima track ini | Deklarasikan satu dengan `music` di Langkah 2 |
+| `rejected`: `no music library holds <file>` | Tidak ada library musik yang menerima track ini | Deklarasikan satu dengan `music` di Langkah 2 |
 | Album menampilkan nama file kamu di bawah `[Unknown Artist]` | Tidak ada `ids.mbid`, atau id rilis yang tidak dikenal Plex, dan tidak ada `display` | Kirim id rilis MusicBrainz album, atau `display` |
 | Sebuah album menampilkan track yang salah | `ids.mbid` menunjuk ke edisi lain dari album itu, misalnya edisi deluxe dengan lebih banyak track | Pilih rilis dengan jumlah track yang sesuai |
 | Sebuah channel tidak ada di panduan Live TV | Tidak ada `channel`; channel ditolak dan log rex menjelaskan alasannya (`channel.guide[...]`); atau channel lain sudah memakai nomornya, yang tidak dicatat di log | Perbaiki field yang disebut log, atau pilih nomor yang masih kosong |

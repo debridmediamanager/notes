@@ -13,7 +13,7 @@ Cuatro vistas de la misma biblioteca:
 
 ## Configuración {#setup}
 
-Pon zurg en marcha en tu equipo.
+[Elige tu configuración](../guides/choose-your-setup.md) compara la reproducción, los proveedores y la adquisición. Una vez que tengas una ruta, instala zurg en tu host.
 
 - [Linux](setup/linux.md) — FUSE 3 y arranque automático con systemd
 - [Docker](setup/docker.md) — un host Linux con un montaje visible desde el host

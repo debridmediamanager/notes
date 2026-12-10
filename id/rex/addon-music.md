@@ -239,7 +239,7 @@ if __name__ == "__main__":
 | `FOLDER` | Folder musik kamu, misalnya `"/srv/music"` atau `os.path.expanduser("~/Music")` |
 | `REX` | Alamat rex |
 | `LISTEN` | Biarkan `127.0.0.1` untuk addon di mesin yang sama dengan rex; kalau tidak, isi IP LAN mesin tersebut |
-| `NAME`, `LIBRARY` | Nama addon di rex dan judul library musik. Simpan `NAME` setelah kamu menjalankannya |
+| `NAME`, `LIBRARY` | Nama addon di rex dan judul library musik. Jangan ubah `NAME` setelah kamu menjalankannya |
 
 ## Langkah 3. Jalankan {#step-3-run-it}
 

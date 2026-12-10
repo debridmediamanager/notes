@@ -61,7 +61,7 @@ ffprobe -v error -print_format json -show_format -show_streams -show_chapters fi
 
 ## Colecciones y listas de reproducción {#collections-and-playlists}
 
-**Qué hace.** Agrupa los títulos en colecciones de tu biblioteca, y las canciones o los vídeos en listas de reproducción, creadas y mantenidas al día por tu addon.
+**Qué hace.** Agrupa los títulos en colecciones de su biblioteca, y las canciones o los vídeos en listas de reproducción, creadas y mantenidas al día por tu addon.
 
 ```json
 "collections": ["Summer 2026"],

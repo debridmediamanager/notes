@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170761516">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204993101">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850170761516" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850204993101" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170761516" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850204993101" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170761516" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170761516" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850204993101" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850204993101" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -672,7 +672,7 @@ if __name__ == &quot;__main__&quot;:
         time.sleep(600)</code></pre>
 </doc-codeblock></div>
 <h2 id="step-2-fill-in-the-settings">Passo 2. Preencha as configurações</h2>
-<retype-table copy-text="| Setting | Put |
+<retype-table copy-text="| Configuração | O que colocar |
 |---|---|
 | `FOLDER` | Sua pasta de música, como `&quot;/srv/music&quot;` ou `os.path.expanduser(&quot;~/Music&quot;)` |
 | `REX` | O endereço do rex |
@@ -682,8 +682,8 @@ if __name__ == &quot;__main__&quot;:
 <table class="comfortable">
 <thead>
 <tr>
-<th>Setting</th>
-<th>Put</th>
+<th>Configuração</th>
+<th>O que colocar</th>
 </tr>
 </thead>
 <tbody>
@@ -736,7 +736,7 @@ sent 13 tracks: 13 created, 0 updated, 0 unchanged</code></pre>
 FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</code></pre>
 </doc-codeblock></div>
 <p>Abra o Plexamp e escolha a biblioteca <strong>Music</strong> do rex como biblioteca dele (o Plex Web e o Plex para Android a listam em More). In Rainbows mostra a capa do Plex, os nomes das faixas e a foto e a biografia do Radiohead, não importa como os seus arquivos se chamem. Garage Demos mostra os nomes das tags e o <code translate="no" v-pre>cover.jpg</code> da pasta. Uma música com um arquivo <code translate="no" v-pre>.lrc</code> de mesmo nome mostra a letra, linha por linha, conforme toca.</p>
-<p>Para mantê-lo rodando, configure-o como o addon de vídeos caseiros: <a href="../addon-home-videos/#step-4-keep-it-running">Step 4</a>, trocando <code translate="no" v-pre>homevideos.py</code> por <code translate="no" v-pre>music.py</code>.</p>
+<p>Para mantê-lo rodando, configure-o como o addon de vídeos caseiros: <a href="../addon-home-videos/#step-4-keep-it-running">Passo 4</a>, trocando <code translate="no" v-pre>homevideos.py</code> por <code translate="no" v-pre>music.py</code>.</p>
 <h2 id="how-it-works">Como funciona</h2>
 <retype-table copy-text="| Parte | O que faz |
 |---|---|
@@ -744,7 +744,7 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 | `sync()`, primeira linha | Registra o addon com um diretório, `music`, como biblioteca de música: `&quot;directories&quot;: [{&quot;name&quot;: &quot;music&quot;, &quot;music&quot;: &quot;Music&quot;}]`. Sem uma biblioteca de música, o rex recusa todas as faixas |
 | `album_items()` | Um item por música: `&quot;kind&quot;: &quot;track&quot;`, os números `disc` e `track` dela (das tags, senão pela posição na pasta), a saída do `ffprobe` e `ids.mbid`, o id da release do álbum no MusicBrainz. O Plex mostra a própria faixa nesses números dessa release, então os números precisam estar certos |
 | `release_id()` | Encontra o id da release de um álbum que não tem um: faz uma busca no MusicBrainz por álbum e artista, mantendo a primeira release oficial com tantas faixas quanto a pasta tiver. Um álbum aparece em várias releases (uma por país, edições deluxe); qualquer uma com as suas faixas dá nome ao álbum |
-| `display` | Os nomes do álbum vindos das tags, e a capa dele, mostrada somente quando o Plex não conhece o álbum |
+| `display` | Os nomes do álbum vindos das tags, e a capa dele, mostrados somente quando o Plex não conhece o álbum |
 | `lyrics` | Um arquivo `.lrc` (com tempo) ou `.txt` com o nome da música ao lado, enviado como `[{&quot;path&quot;: ..., &quot;size&quot;: ...}]`. O rex lê de novo só quando o tamanho muda |
 | `sync()`, o resto | Um snapshot de cada música, 200 por requisição: um álbum que você apaga sai da biblioteca na próxima rodada (a cada dez minutos) |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -774,7 +774,7 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 </tr>
 <tr>
 <td><code translate="no" v-pre>display</code></td>
-<td>Os nomes do álbum vindos das tags, e a capa dele, mostrada somente quando o Plex não conhece o álbum</td>
+<td>Os nomes do álbum vindos das tags, e a capa dele, mostrados somente quando o Plex não conhece o álbum</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>lyrics</code></td>

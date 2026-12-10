@@ -13,12 +13,12 @@ Quatro visões sobre a mesma biblioteca:
 
 ## Configuração {#setup}
 
-Coloque o zurg para rodar na sua máquina.
+[Escolha sua configuração](../guides/choose-your-setup.md) compara reprodução, provedores e aquisição. Depois de escolher um caminho, instale o zurg no seu host.
 
 - [Linux](setup/linux.md) — FUSE 3 e início automático com systemd
-- [Docker](setup/docker.md) — um host Linux com um mount visível no host
+- [Docker](setup/docker.md) — um host Linux com montagem visível ao host
 - [macOS](setup/macos.md) — macFUSE e início automático com launchd
-- [Windows](setup/windows.md) — WinFsp e uma tarefa de letra de unidade
+- [Windows](setup/windows.md) — WinFsp e uma tarefa com letra de unidade
 
 ## Provedores {#providers}
 

@@ -235,7 +235,7 @@ if __name__ == "__main__":
 
 ## Passo 2. Preencha as configurações {#step-2-fill-in-the-settings}
 
-| Setting | Put |
+| Configuração | O que colocar |
 |---|---|
 | `FOLDER` | Sua pasta de música, como `"/srv/music"` ou `os.path.expanduser("~/Music")` |
 | `REX` | O endereço do rex |
@@ -274,7 +274,7 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 Abra o Plexamp e escolha a biblioteca **Music** do rex como biblioteca dele (o Plex Web e o Plex para Android a listam em More). In Rainbows mostra a capa do Plex, os nomes das faixas e a foto e a biografia do Radiohead, não importa como os seus arquivos se chamem. Garage Demos mostra os nomes das tags e o `cover.jpg` da pasta. Uma música com um arquivo `.lrc` de mesmo nome mostra a letra, linha por linha, conforme toca.
 
-Para mantê-lo rodando, configure-o como o addon de vídeos caseiros: [Step 4](addon-home-videos.md#step-4-keep-it-running), trocando `homevideos.py` por `music.py`.
+Para mantê-lo rodando, configure-o como o addon de vídeos caseiros: [Passo 4](addon-home-videos.md#step-4-keep-it-running), trocando `homevideos.py` por `music.py`.
 
 ## Como funciona {#how-it-works}
 
@@ -284,7 +284,7 @@ Para mantê-lo rodando, configure-o como o addon de vídeos caseiros: [Step 4](a
 | `sync()`, primeira linha | Registra o addon com um diretório, `music`, como biblioteca de música: `"directories": [{"name": "music", "music": "Music"}]`. Sem uma biblioteca de música, o rex recusa todas as faixas |
 | `album_items()` | Um item por música: `"kind": "track"`, os números `disc` e `track` dela (das tags, senão pela posição na pasta), a saída do `ffprobe` e `ids.mbid`, o id da release do álbum no MusicBrainz. O Plex mostra a própria faixa nesses números dessa release, então os números precisam estar certos |
 | `release_id()` | Encontra o id da release de um álbum que não tem um: faz uma busca no MusicBrainz por álbum e artista, mantendo a primeira release oficial com tantas faixas quanto a pasta tiver. Um álbum aparece em várias releases (uma por país, edições deluxe); qualquer uma com as suas faixas dá nome ao álbum |
-| `display` | Os nomes do álbum vindos das tags, e a capa dele, mostrada somente quando o Plex não conhece o álbum |
+| `display` | Os nomes do álbum vindos das tags, e a capa dele, mostrados somente quando o Plex não conhece o álbum |
 | `lyrics` | Um arquivo `.lrc` (com tempo) ou `.txt` com o nome da música ao lado, enviado como `[{"path": ..., "size": ...}]`. O rex lê de novo só quando o tamanho muda |
 | `sync()`, o resto | Um snapshot de cada música, 200 por requisição: um álbum que você apaga sai da biblioteca na próxima rodada (a cada dez minutos) |
 

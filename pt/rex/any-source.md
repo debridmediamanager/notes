@@ -650,7 +650,7 @@ rex nunca se atualiza sozinho. Execute o bloco de download do [passo 1](#step-1-
 
 ### Restaure um backup {#restore-a-backup}
 
-Pare o rex, apague o `rex.db` e os arquivos `rex.db-wal` e `rex.db-shm` que estão ao lado dele, coloque os arquivos do seu backup na pasta do rex e inicie o rex. Deixar o `rex.db-wal` antigo no lugar desfaz a restauração.
+Pare o rex, apague o `rex.db` e os arquivos `rex.db-wal` e `rex.db-shm` que estão ao lado dele, coloque os arquivos do seu backup na pasta do rex e inicie o rex de novo. Deixar o `rex.db-wal` antigo no lugar desfaz a restauração.
 
 +++ Linux
 ```bash

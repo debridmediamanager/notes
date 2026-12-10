@@ -1,5 +1,19 @@
 # Fitur & Kemampuan Jellyfin {#jellyfin-features--capabilities}
 
+## Pengaturan pemindaian untuk mount zurg {#scan-settings-for-a-zurg-mount}
+
+Untuk setiap library yang didukung zurg, buka **Dashboard → Libraries → Manage library**. Pengaturan ini mengontrol seberapa sering Jellyfin membaca media di latar belakang. Ekstraksi gambar dan analisis intro bisa membaca video dari provider Anda meskipun tidak ada yang sedang menonton.
+
+| Pengaturan | Apa yang diatur untuk mount zurg |
+|---|---|
+| **Enable trickplay image extraction** | Matikan untuk menghindari pembuatan pratinjau seek. Jika Anda ingin pratinjau, biarkan ekstraksi aktif, matikan **Extract trickplay images during the library scan**, lalu jalankan **Generate Trickplay Images** saat waktu sepi. |
+| **Enable chapter image extraction** | Matikan untuk menghindari pembuatan thumbnail chapter. Jika Anda ingin thumbnail, matikan **Extract chapter images during the library scan** dan jadwalkan **Extract Chapter Images** secara terpisah. |
+| **Enable real time monitoring** | Matikan untuk mount rclone. zurg yang terhubung bisa memberi tahu Jellyfin path mana yang berubah. |
+| **Intro Skipper**, jika terpasang | Periksa **Detect and Analyze Media Segments** di **Dashboard → Scheduled Tasks**. Berikan analisis intro dan credits waktu sepinya sendiri jika Anda menggunakannya. |
+| **Scan Media Library** di bawah **Dashboard → Scheduled Tasks** | Pertahankan scan berkala sebagai cadangan untuk perubahan yang terlewat oleh Jellyfin. Pilih waktu sepi untuk tugas untuk seluruh server ini. |
+
+Ikuti [pengaturan gambar chapter](https://jellyfin.org/docs/general/server/metadata/chapter-images/), [catatan real-time monitoring](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) dan [panduan scheduled task](https://jellyfin.org/docs/general/server/tasks/) Jellyfin untuk opsi lengkapnya. [Panduan instalasi Intro Skipper](https://github.com/intro-skipper/intro-skipper/wiki/Installation) membahas tugas analisis plugin tersebut.
+
 ## Konfigurasi & Penyimpanan {#configuration--storage}
 - Kunci konfigurasi ([`config.md`](../reference/config.md), `config.example.yml`): `jellyfin_server_url` (string, default `""`), `jellyfin_token` (string, default `""`). Keduanya dikomentari di `config.example.yml` dan tidak ada di `config.simple.yml`. `mount_path` harus diisi, kalau tidak pemindaian media (termasuk Jellyfin) akan dinonaktifkan (`pkg/scan/scanner.go`).
 - Nilainya disimpan di `config.yml` lewat dashboard (`updateConfigFileAtomic`); tidak ada file data Jellyfin terpisah. Field-field dan helper `Get`/`Set`-nya ada di `zurgConfig` di `internal/config/config.go`; `ZurgConfigV1` (`internal/config/filters.go`) menyematkan struct itu secara inline.

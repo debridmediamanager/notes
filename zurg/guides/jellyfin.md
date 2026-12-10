@@ -1,5 +1,19 @@
 # Jellyfin Features & Capabilities
 
+## Scan settings for a zurg mount
+
+For each library backed by zurg, open **Dashboard → Libraries → Manage library**. These settings control how often Jellyfin reads media in the background. Image extraction and intro analysis can read video from your provider even while nobody is watching.
+
+| Setting | What to set for a zurg mount |
+|---|---|
+| **Enable trickplay image extraction** | Turn it off to avoid generating seek previews. If you want previews, leave extraction enabled, turn off **Extract trickplay images during the library scan**, and run **Generate Trickplay Images** during a quiet window. |
+| **Enable chapter image extraction** | Turn it off to avoid generating chapter thumbnails. If you want thumbnails, turn off **Extract chapter images during the library scan** and schedule **Extract Chapter Images** separately. |
+| **Enable real time monitoring** | Turn it off for an rclone mount. A connected zurg can tell Jellyfin which paths changed. |
+| **Intro Skipper**, if installed | Review **Detect and Analyze Media Segments** in **Dashboard → Scheduled Tasks**. Give intro and credits analysis its own quiet window if you use it. |
+| **Scan Media Library** under **Dashboard → Scheduled Tasks** | Keep a periodic scan as a fallback for changes Jellyfin missed. Choose a quiet time for this server-wide job. |
+
+Follow Jellyfin's [chapter image settings](https://jellyfin.org/docs/general/server/metadata/chapter-images/), [real-time monitoring notes](https://jellyfin.org/docs/general/administration/troubleshooting/#real-time-monitoring) and [scheduled task guide](https://jellyfin.org/docs/general/server/tasks/) for the full options. The [Intro Skipper setup guide](https://github.com/intro-skipper/intro-skipper/wiki/Installation) covers that plugin's analysis task.
+
 ## Configuration & Storage
 - Config keys ([`config.md`](../reference/config.md), `config.example.yml`): `jellyfin_server_url` (string, default `""`), `jellyfin_token` (string, default `""`). Both ship commented out in `config.example.yml` and are absent from `config.simple.yml`. `mount_path` must be set or media scanning (including Jellyfin) is disabled (`pkg/scan/scanner.go`).
 - Values are persisted in `config.yml` via the dashboard (`updateConfigFileAtomic`); there is no separate Jellyfin data file. The fields and their `Get`/`Set` helpers live on `zurgConfig` in `internal/config/config.go`; `ZurgConfigV1` (`internal/config/filters.go`) embeds that struct inline.

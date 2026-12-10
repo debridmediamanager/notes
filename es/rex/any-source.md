@@ -650,7 +650,7 @@ rex nunca se actualiza sola. Vuelve a ejecutar el bloque de descarga del [paso 1
 
 ### Restaurar una copia de seguridad {#restore-a-backup}
 
-Detén rex, borra `rex.db` y los archivos `rex.db-wal` y `rex.db-shm` que están junto a él, copia los archivos de tu copia de seguridad a la carpeta de rex e inicia rex. Si dejas el `rex.db-wal` antiguo, la restauración se deshace.
+Detén rex, borra `rex.db` y los archivos `rex.db-wal` y `rex.db-shm` que están junto a él, pon los archivos de tu copia de seguridad en la carpeta de rex y arranca rex de nuevo. Si dejas el `rex.db-wal` antiguo en su sitio, deshaces la restauración.
 
 +++ Linux
 ```bash

@@ -288,10 +288,10 @@ Plex Web または Plex for Android で **Live TV** を開きます。rex の名
 | 表示されるもの | 原因 | 対処法 |
 |---|---|---|
 | `skipped <channel>: not a live HLS stream (...)` | チャンネルが MPEG-TS などの別形式か、ストリームがエラーを返しています（理由は末尾にあります） | チャンネルの HLS リンクを使ってください。停止中のストリームは次のラウンドで再度確認されます |
-| `skipped <channel>: <urlopen error ...>`（`Connection refused`、Windows では `actively refused it`、または `HTTP Error 403`） | ストリームが応答しなかったか、このマシンからのアクセスを拒否されました | 同じマシンのプレーヤーでリンクを確認してください。IPTV のリンクは、ログインしたアドレスからのみ動く場合があります |
+| `skipped <channel>: <urlopen error ...>`（`Connection refused`、Windows では `actively refused it`、または `HTTP Error 403`） | ストリームが応答しなかったか、このマシンからのアクセスを拒否されました | 同じマシンのプレーヤーでリンクを確認してください。IPTV のリンクは、ログインしたアドレスからのみ動くことがよくあります |
 | `no channel could be probed: not sending a snapshot` | どのチャンネルも応答しませんでした。プロバイダーがダウンしているか、プレイリストが空です | 何も削除されていません。`PLAYLIST` を確認してください |
 | `sync failed, ...: <urlopen error [Errno 111] Connection refused>`（Windows では `WinError 10061`） | rex が起動していないか、`REX` のアドレスが正しくありません | rex を起動するか、`REX` を修正してください |
-| `sync failed, ...: rex answered 409: ...more than half...` | チャンネルの半分以上が一度にプレイリストから外れたか、チェックに失敗しました | 意図した操作なら、`REX_FORCE=1` を付けて一度だけ実行してください。そうでなければ、プロバイダーの復旧を待ってください |
+| `sync failed, ...: rex answered 409: ...more than half...` | チャンネルの半分を超える数が一度にプレイリストから外れたか、チェックに失敗しました | 意図した操作なら、`REX_FORCE=1` を付けて一度だけ実行してください。そうでなければ、プロバイダーの復旧を待ってください |
 | チャンネルのガイドに何も表示されない | プレイリストの `tvg-id` がガイドの `<channel id>` と一致していないか、今週分のガイドがありません | プレイリストの `tvg-id` をガイドの id に合わせてください |
 | Plex アプリでライブ TV が見つからない | まだチャンネルが送信されていないか、テスト済みのアプリ（Plex Web と Plex for Android）以外を使っています | アドオンを実行し、Plex Web か Plex for Android を使ってください |
 | Watch Now が失敗する | rex に FFmpeg がないか、ストリームが停止しました | rex のログに理由が出ています。FFmpeg については [Converting video](any-source.md#converting-video-optional) を参照してください |

@@ -280,12 +280,12 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 | 部分 | 作用 |
 |---|---|
 | `Handler` | 处理 `/music/` 下的所有内容：歌曲（支持 `Range`，所以拖动进度条即时响应）、它们的 `.lrc` 歌词以及专辑封面 |
-| `sync()`, first line | 将插件注册为一个名为 `music` 的目录，类型为音乐库：`"directories": [{"name": "music", "music": "Music"}]`。没有音乐库，rex 会拒绝所有曲目 |
+| `sync()` 第一行 | 注册插件，并带有一个名为 `music` 的目录，作为音乐库：`"directories": [{"name": "music", "music": "Music"}]`。没有音乐库，rex 会拒绝所有曲目 |
 | `album_items()` | 每首歌一个条目：`"kind": "track"`，它的 `disc` 和 `track` 编号（来自标签，没有则按其在文件夹中的顺序）、它的 `ffprobe` 输出，以及 `ids.mbid`（专辑的 MusicBrainz release id）。Plex 会在该 release 上按这些编号显示对应的曲目，所以编号必须正确 |
 | `release_id()` | 为没有 release id 的专辑查找一个：按专辑名和艺人在 MusicBrainz 搜索，保留第一个官方发行版本，且曲目数与文件夹中的一致。同一张专辑会有很多发行版本（每个国家一个，豪华版等）；只要其中某个版本的曲目与你的相同，就能确定该专辑 |
-| `display` | 专辑的名称（来自标签）以及封面；只有当 Plex 不认识该专辑时才显示封面 |
+| `display` | 专辑的名称（来自标签）以及封面，只有当 Plex 不认识该专辑时才会显示 |
 | `lyrics` | 与歌曲同名的 `.lrc`（带时间轴）或 `.txt` 文件，以 `[{"path": ..., "size": ...}]` 的形式发送。只有当文件大小变化时，rex 才会重新读取 |
-| `sync()`, the rest | 每个请求 200 首歌，对所有歌曲做一次快照。你删除的专辑会在下一轮（每十分钟）从库中移除 |
+| `sync()` 其余部分 | 每个请求 200 首歌，对所有歌曲做一次快照。你删除的专辑会在下一轮（每十分钟）从库中移除 |
 
 rex 自己不读取任何标签。Plex 显示的所有内容都来自 release id；如果 Plex 没有相关信息，则来自你的 `display`。
 

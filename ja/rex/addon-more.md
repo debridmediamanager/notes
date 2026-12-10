@@ -28,7 +28,7 @@
 "subtitles": [{"path": "films/Big Buck/film.en.srt", "language": "en", "size": 82}]
 ```
 
-| Field | Meaning |
+| フィールド | 意味 |
 |---|---|
 | `path` | アドオン上のファイルの場所です。動画の場合と同じです。拡張子がそのまま形式になります: `srt`、`ass`、`ssa`、`smi`、`txt`、`psb` のいずれか |
 | `language` | `en` や `eng` のように、わかっている言語を書きます。rex はファイル名から言語を読み取りません |

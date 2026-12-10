@@ -306,6 +306,6 @@ rex no lee las etiquetas por sí mismo. Todo lo que muestra Plex sale del id de 
 | Los álbumes muestran los nombres de sus etiquetas aunque Plex los conozca | rex no está reclamado, o el id del lanzamiento no corresponde a nada que Plex conozca | Reclama rex: [paso 3 de rex con tu propia app](any-source.md#step-3-add-it-to-a-plex-account) |
 | `rejected: ... no music library holds ...` | Se borró la biblioteca desde una app de Plex | Vuelve a añadirla en una app de Plex: Add Library, Music, y elige la carpeta `music` que ofrece su lista de carpetas |
 | `sync failed, ...: rex answered 409: ...more than half...` | Más de la mitad de las canciones ya no están en la carpeta | Si era lo que querías, ejecútalo una vez con `REX_FORCE=1`; si no, corrige `FOLDER` |
-| No hay letras | El nombre del archivo `.lrc` no coincide con el de la canción, o la canción se envió antes de que el archivo existiera | Ponle el mismo nombre que a la canción (`01 - Song.flac`, `01 - Song.lrc`); la siguiente ronda la envía |
+| No hay letras | El nombre del archivo `.lrc` no coincide con el de la canción, o la canción se envió antes de que el archivo existiera | Ponle el mismo nombre que a la canción (`01 - Song.flac`, `01 - Song.lrc`); la siguiente ronda lo envía |
 
 ¿Sigues atascado? Pregunta en el foro **rex-support** de [Discord](https://discord.com/invite/7u4YjMThXP).

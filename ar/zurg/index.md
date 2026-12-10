@@ -13,12 +13,12 @@ zurg يجمع حساباتك في خدمات الدبريد ومكتبة Usenet 
 
 ## الإعداد {#setup}
 
-ابدأ تشغيل zurg على جهازك.
+[اختر إعداد التشغيل الخاص بك](../guides/choose-your-setup.md) يقارن بين التشغيل والمزودين وطريقة الحصول على المحتوى. بمجرد أن تختار المسار المناسب، ثبّت zurg على جهازك المضيف.
 
-- [لينكس](setup/linux.md) — ‏FUSE 3 وبدء تشغيل تلقائي عبر systemd
-- [Docker](setup/docker.md) — ‏مضيف Linux مع تركيب مرئي للمضيف
-- [macOS](setup/macos.md) — ‏macFUSE وبدء تشغيل تلقائي عبر launchd
-- [ويندوز](setup/windows.md) — ‏WinFsp ومهمة بحرف محرك أقراص
+- [لينكس](setup/linux.md) — FUSE 3 وبدء التشغيل التلقائي عبر systemd
+- [Docker](setup/docker.md) — مضيف Linux مع تركيب مرئي للمضيف
+- [macOS](setup/macos.md) — macFUSE وبدء التشغيل التلقائي عبر launchd
+- [ويندوز](setup/windows.md) — WinFsp ومهمة بحرف محرك الأقراص
 
 ## المزوّدون {#providers}
 

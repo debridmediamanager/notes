@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850170745763">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850204976087">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850170745763" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850204976087" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850170745763" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850204976087" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850170745763" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850170745763" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850204976087" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850204976087" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -737,21 +737,21 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 <p>Plexamp を開き、ライブラリとして rex の <strong>Music</strong> ライブラリを選びます(Plex Web と Plex for Android では More の中に表示されます)。ファイル名が何であっても、In Rainbows には Plex のカバー、トラック名、Radiohead の写真と経歴が表示されます。Garage Demos には、タグに書かれた名前とフォルダ内の <code translate="no" v-pre>cover.jpg</code> が表示されます。同じ名前の <code translate="no" v-pre>.lrc</code> ファイルがある曲は、再生に合わせて歌詞が1行ずつ表示されます。</p>
 <p>動かし続けるには、home videos アドオンと同じように設定します: <a href="../addon-home-videos/#step-4-keep-it-running">ステップ4</a>。<code translate="no" v-pre>homevideos.py</code> の代わりに <code translate="no" v-pre>music.py</code> を使います。</p>
 <h2 id="how-it-works">仕組み</h2>
-<retype-table copy-text="| Part | What it does |
+<retype-table copy-text="| 部分 | 役割 |
 |---|---|
 | `Handler` | `/music/` 以下のすべてを提供します: 曲 (`Range` に対応しているので、シークは即座に効きます)、その `.lrc` 歌詞、そしてアルバムカバー |
-| `sync()`, first line | 1つのディレクトリ `music` を音楽ライブラリとしてアドオンに登録します: `&quot;directories&quot;: [{&quot;name&quot;: &quot;music&quot;, &quot;music&quot;: &quot;Music&quot;}]`。音楽ライブラリがないと rex はすべてのトラックを拒否します |
+| `sync()`、最初の行 | 1つのディレクトリ `music` を音楽ライブラリとしてアドオンに登録します: `&quot;directories&quot;: [{&quot;name&quot;: &quot;music&quot;, &quot;music&quot;: &quot;Music&quot;}]`。音楽ライブラリがないと rex はすべてのトラックを拒否します |
 | `album_items()` | 曲ごとに1つのアイテム: `&quot;kind&quot;: &quot;track&quot;`、その `disc` と `track` の番号 (タグから、なければフォルダ内の位置から)、`ffprobe` の出力、そして `ids.mbid` (アルバムの MusicBrainz リリース ID)。Plex はそのリリースの同じ番号に自分のトラックを表示するので、番号は正しくなければなりません |
-| `release_id()` | リリース ID がないアルバムのリリース ID を探します。アルバス名とアーティストで MusicBrainz を検索し、フォルダの曲数と同じ数のトラックを持つ最初の公式リリースを採用します。アルバムは国ごとやデラックス版など、多くのリリースに分かれています。あなたのトラックを含むどれか1つがアルバムを特定します |
-| `display` | タグから取ったアルバム名と、Plex がアルバムを知らないときだけ表示されるカバー |
+| `release_id()` | リリース ID がないアルバムのリリース ID を探します。アルバム名とアーティストで MusicBrainz を検索し、フォルダの曲数と同じ数のトラックを持つ最初の公式リリースを採用します。アルバムは国ごとやデラックス版など、多くのリリースに分かれています。あなたのトラックを含むどれか1つがアルバムを特定します |
+| `display` | タグから取ったアルバム名とカバー。どちらも Plex がアルバムを知らないときだけ表示されます |
 | `lyrics` | 曲名と同じ名前で隣にある `.lrc` (タイミング付き) または `.txt` ファイルを、`[{&quot;path&quot;: ..., &quot;size&quot;: ...}]` として送ります。rex はサイズが変わったときだけ読み直します |
-| `sync()`, the rest | すべての曲のスナップショットを、1リクエストあたり200件ずつ取得します。削除したアルバムは次のラウンド (10分ごと) でライブラリから消えます |">
+| `sync()`、残りの部分 | すべての曲のスナップショットを、1リクエストあたり200件ずつ送ります。削除したアルバムは次のラウンド (10分ごと) でライブラリから消えます |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>Part</th>
-<th>What it does</th>
+<th>部分</th>
+<th>役割</th>
 </tr>
 </thead>
 <tbody>
@@ -760,7 +760,7 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 <td><code translate="no" v-pre>/music/</code> 以下のすべてを提供します: 曲 (<code translate="no" v-pre>Range</code> に対応しているので、シークは即座に効きます)、その <code translate="no" v-pre>.lrc</code> 歌詞、そしてアルバムカバー</td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>sync()</code>, first line</td>
+<td><code translate="no" v-pre>sync()</code>、最初の行</td>
 <td>1つのディレクトリ <code translate="no" v-pre>music</code> を音楽ライブラリとしてアドオンに登録します: <code translate="no" v-pre>&quot;directories&quot;: [{&quot;name&quot;: &quot;music&quot;, &quot;music&quot;: &quot;Music&quot;}]</code>。音楽ライブラリがないと rex はすべてのトラックを拒否します</td>
 </tr>
 <tr>
@@ -769,19 +769,19 @@ FEED mymusic upsert: 13 created, 0 updated, 0 held, 0 unchanged, 0 rejected</cod
 </tr>
 <tr>
 <td><code translate="no" v-pre>release_id()</code></td>
-<td>リリース ID がないアルバムのリリース ID を探します。アルバス名とアーティストで MusicBrainz を検索し、フォルダの曲数と同じ数のトラックを持つ最初の公式リリースを採用します。アルバムは国ごとやデラックス版など、多くのリリースに分かれています。あなたのトラックを含むどれか1つがアルバムを特定します</td>
+<td>リリース ID がないアルバムのリリース ID を探します。アルバム名とアーティストで MusicBrainz を検索し、フォルダの曲数と同じ数のトラックを持つ最初の公式リリースを採用します。アルバムは国ごとやデラックス版など、多くのリリースに分かれています。あなたのトラックを含むどれか1つがアルバムを特定します</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>display</code></td>
-<td>タグから取ったアルバム名と、Plex がアルバムを知らないときだけ表示されるカバー</td>
+<td>タグから取ったアルバム名とカバー。どちらも Plex がアルバムを知らないときだけ表示されます</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>lyrics</code></td>
 <td>曲名と同じ名前で隣にある <code translate="no" v-pre>.lrc</code> (タイミング付き) または <code translate="no" v-pre>.txt</code> ファイルを、<code translate="no" v-pre>[{&quot;path&quot;: ..., &quot;size&quot;: ...}]</code> として送ります。rex はサイズが変わったときだけ読み直します</td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>sync()</code>, the rest</td>
-<td>すべての曲のスナップショットを、1リクエストあたり200件ずつ取得します。削除したアルバムは次のラウンド (10分ごと) でライブラリから消えます</td>
+<td><code translate="no" v-pre>sync()</code>、残りの部分</td>
+<td>すべての曲のスナップショットを、1リクエストあたり200件ずつ送ります。削除したアルバムは次のラウンド (10分ごと) でライブラリから消えます</td>
 </tr>
 </tbody>
 </table>
