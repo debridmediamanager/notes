@@ -2,14 +2,16 @@
 label: Real-Debrid in Plex
 icon: play
 order: 48
-description: "How to get your Real-Debrid library into Plex with zurg: what you need, the install for Windows, Linux, macOS or Docker, adding the 'movies' and 'shows' folders in Plex, and fixes for the usual problems."
+description: "Use Real-Debrid with Plex Media Server and a mounted drive, or keep the Plex apps without rclone by running rex with a library source."
 ---
 
-# A Real-Debrid library in Plex with zurg
+# Real-Debrid in Plex, with or without rclone
 
-zurg shows everything in your Real-Debrid account as folders on your computer, already sorted into `movies` and `shows`. Add those two folders to Plex Media Server and your whole Real-Debrid library plays in every Plex app, streamed from Real-Debrid with nothing downloaded first. You install zurg once; it brings its own rclone, so there's nothing else to set up.
+**Keeping Plex Media Server?** Use zurg and rclone. Your Real-Debrid library appears as two folders, `movies` and `shows`. Add them alongside your local folders in Plex. The files stream from Real-Debrid when you play them. The [free public build](../zurg/guides/mount-real-debrid.md) supports this setup. The steps below use the sponsor nightly, which includes rclone.
 
-Rather not run Plex Media Server or a mounted drive? [rex with zurg](../rex/with-zurg.md) shows the same library to the Plex apps without either.
+**Want the Plex apps without rclone?** [Run rex with zurg](../rex/with-zurg.md). The Plex app connects to rex for this library. You can keep Plex Media Server for your local files. rex is free for personal use and takes a library from [any compatible source](../rex/any-source.md). Using zurg as the source requires sponsor access.
+
+**No separate computer?** [zurg+rex for Android](../zurg/guides/android.md) can run on a compatible Android device. It needs to stay running while you watch. Check the [TV setup and player requirements](../rex/debrid-plex-tv.md) before choosing hardware.
 
 ## What you need
 

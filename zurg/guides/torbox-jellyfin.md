@@ -13,6 +13,8 @@ Only use Jellyfin? The **TB zurg** plugin puts your TorBox library straight into
 
 Both come with a [DMM sponsorship](../../guides/sponsorship.md). TorBox is in zurg's nightly builds and not in the free public build. The plugin installs from DMM. Both need a paid TorBox plan because TorBox's free plan has no API access.
 
+**Looking for a title you haven't added yet?** The plugin shows your TorBox library. To find a new release, search in [DMM](../../dmm/torbox.md), choose **Instant TB** on a cached release and check that it appears in TorBox. Then run **Sync TorBox library** in Jellyfin or wait for the next sync. With a mounted folder, zurg can tell Jellyfin when the folder changes.
+
 | | zurg's folder | TB zurg plugin |
 |---|---|---|
 | What runs | zurg beside Jellyfin | Only Jellyfin |
@@ -104,6 +106,8 @@ The plugin streams every file through your Jellyfin server, because a TorBox dow
 | zurg log: `Jellyfin server is busy` | Jellyfin is in the middle of a scan. Nothing to do. zurg tries again when it's done. |
 | Jellyfin says `Unknown Quick Connect code` | The code was mistyped or has expired. Press **Start QuickConnect** in zurg again and use the new code. |
 | A new TorBox download doesn't show up in **TorBox Movies** | The plugin syncs every six hours. Run **Sync TorBox library** under **Scheduled Tasks** to sync now. |
+
+If a scan coincides with a `429`, check which service returned it. For TorBox, review [the provider limits](../providers/torbox-limits.md) and [Jellyfin’s background scan settings](jellyfin.md) before starting another scan.
 
 Is TorBox itself down? Check [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me) Still stuck? Ask in the **zurg-support** forum on [Discord](https://discord.com/invite/7u4YjMThXP). [Getting help](../../guides/remote-help.md) says what to include.
 
