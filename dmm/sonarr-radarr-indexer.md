@@ -2,7 +2,7 @@
 label: Indexer for Sonarr and Radarr
 icon: search
 order: 60
-description: "Which indexer to use in Sonarr, Radarr and Prowlarr with a debrid service: DMM's Torznab feeds list only what Real-Debrid, AllDebrid, TorBox and the others already have cached, and zurg is the download client. DMM's Newznab does the same for Usenet. For DMM sponsors."
+description: "DMM’s full Torznab feed includes uncached releases. Add /cached to filter by provider cache records. Set up Sonarr, Radarr or Prowlarr with zurg as the download client."
 ---
 
 # What indexer should I use in Sonarr and Radarr for debrid?
