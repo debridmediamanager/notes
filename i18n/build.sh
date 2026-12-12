@@ -10,6 +10,14 @@ python3 i18n/translate.py md --src . --out build/i18n
 status=$?
 [ "$status" -eq 0 ] || [ "$status" -ge 3 ] || exit "$status"  # 3 and 4 still build from the cache
 
+# The Brazilian Portuguese guide has a separately narrated walkthrough.
+# Switch only its player so both direct YouTube links remain available.
+pt=build/i18n/pt/dmm/index.md
+if [ -f "$pt" ]; then
+  sed 's@youtube-nocookie.com/embed/B_F9QplC8LI@youtube-nocookie.com/embed/p4YGfweur5s@g' "$pt" > "$pt.tmp" &&
+    mv "$pt.tmp" "$pt" || exit 1
+fi
+
 # Retype now and then crashes in its parallel file writer ("capacity ('-2') must be a non-negative value",
 # "a concurrent update was performed on this collection"); the same build passes when run again.
 build() {  # build <dir> <absolute output>
