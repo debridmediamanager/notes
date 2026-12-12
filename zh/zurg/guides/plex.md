@@ -5,7 +5,7 @@
 ## 配置与存储 {#configuration--storage}
 - 在 [`config.md`](../reference/config.md)/`config.example.yml` 中记录的配置项：`plex_server_url`、`plex_token`、`plex_match_every_mins`（默认 1440）、`plex_watchlist_enabled`、`plex_watchlist_check_every_secs`（`watchlist.check_every_secs` 的旧写法，默认 60 秒）、`mount_path`（匹配和扫描路径构建时必需）。仪表板中设置的选项会通过配置写入器（`updateConfigFileAtomic`）直接保存到 `config.yml`。
 - 对于 0 或更小的值，watchlist 间隔会回退到默认值（`GetWatchlistCheckEverySecs`）；`plex_match_every_mins` 只有在正好为 `0` 时才会回退（`intOr`，`internal/config/config.go`）。两者都无法被禁用。仪表板会拒绝小于 1 的值（`internal/handlers/dashboard/dashboard.go`）。如果 `config.yml` 中的 `plex_match_every_mins` 是负数，zurg 启动时会报 `is negative; use 0 for the default` 并停止运行；它不会关闭匹配功能。
-- watchlist 的获取由 `watchlist:` 配置块控制，包括 `enabled`、`check_every_secs`、`indexers`、`max_size_gb`、`max_season_size_gb` 和 `quality`（默认 `best`）。如果 `indexers` 为空，则借用 `stremio.indexers`。扁平的 `plex_watchlist_enabled`、`plex_watchlist_check_every_secs` 和 `watchlist_quality` 仍然是前三者（enabled、check_every_secs、quality）的旧写法。参见 [config.md](../reference/config.md#watchlist)。
+- watchlist 的获取由 `watchlist:` 配置块控制，包括 `enabled`、`check_every_secs`、`indexers`、`max_size_gb`、`max_season_size_gb` 和 `quality`（默认 `best`）。如果 `indexers` 为空，则借用 `stremio.indexers`。扁平的 `plex_watchlist_enabled`、`plex_watchlist_check_every_secs` 和 `watchlist_quality` 仍然分别是其中第一项、第二项和最后一项（enabled、check_every_secs、quality）的旧写法。参见 [config.md](../reference/config.md#watchlist)。
 - `mount_path` 也是发送给 Plex 的扫描路径以及受管 rclone 挂载的前缀（[`config.md`](../reference/config.md)，`pkg/scan/scanner.go`）。
 - 库更新钩子（`on_library_update`）会把每个变更路径作为参数传入，经过 500 毫秒防抖和去重，且同一时间只运行一次，用于支持 Plex 自动扫描脚本（`internal/torrent/hooks.go`）。
 
@@ -16,7 +16,7 @@
 - 选择服务器后会写入 `plex_server_url`/`plex_token` 到配置中,重新初始化 Plex 客户端,(重新)启动匹配调度器,触发一次匹配,并刷新缓存的仪表盘状态(`HandlePlexServerSelect`,`internal/handlers/dashboard/dashboard.go`)。`/plex/logout` 会清空已保存的值以及状态缓存。
 
 ## Plex 客户端能力（`pkg/plex/client.go`） {#plex-client-capabilities-pkgplexclientgo}
-- 连接生命周期：延迟启动选项（`WithDeferredStart`）、用 `ValidateConnection` 防范 `/identity` 相关的问题，以及优雅关闭 `Close`。没有重启 API。仪表盘里的 `RestartAllowed`/`RestartReason` 是根据服务器地址（本地/局域网还是远程）推断出来的，只用于显示（`internal/handlers/dashboard/plex_status.go:getPlexConnectionDetails`）。
+- 连接生命周期：延迟启动选项（`WithDeferredStart`）、通过请求 `/identity` 做校验的 `ValidateConnection` 检查，以及优雅关闭 `Close`。没有重启 API。仪表盘里的 `RestartAllowed`/`RestartReason` 是根据服务器地址（本地/局域网还是远程）推断出来的，只用于显示（`internal/handlers/dashboard/plex_status.go:getPlexConnectionDetails`）。
 - 扫描队列：动态作业队列/工作者（`common.DynamicJobQueue`）。`ProcessJob` 会发出 `GET /library/sections/{key}/refresh` 请求，带上 Plex 请求头，每个作业**最多只能带一个** `path` 查询参数，多于一个会被直接拒绝（`client.go`）。没有路径的作业就是整个分区的刷新。503 会变成服务器繁忙错误，404 会报告该媒体库已从 Plex 中删除。`GetJobQueueSize` 可以查看积压的作业数。
 - 负载与卡住检测：`CheckServerLoad` 会检查 `/activities`，按 UUID 跟踪每个 `library.update.section` 的进度（进度或副标题有变化都算有进展）。`IsJobStuck` 通过 `librarySectionID` 标记卡住的作业，找不到时回退到按标题匹配。`GetServerActivitiesDetails` 也会创建和回收同样的跟踪器。原因是 `CheckServerLoad` 只在工作者有作业排队时才运行。以前 Plex 自己启动的扫描没有任何跟踪器，所以永远不会被报告为卡住，每次刷新时它的耗时都显示为零。两条路径都只为 `library.update.section` 保留历史记录；如果在这里跟踪其他类型，会和工作者的清理逻辑互相冲突，导致状态来回跳动。
 - **活动副标题并不是暂停扫描正在等待的那个文件。** 2026-09-15 在 plex503 测试环境上测得：`library.update.section` 的副标题是扫描器的枚举指针，它比实际读取走得更快。挂载拒绝了三个文件的情况下，它指向的是第四个从未被请求过的文件；被阻塞的那个文件只在 56 秒的周期中出现了 290 毫秒。仪表盘将其显示为“Plex reports”，且不会把它关联到具体的发布版本。扫描真正在等什么，要看 zurg 自己的拒绝记录（`internal/universal/refused_reads.go`），只有它掌握这些信息。测试数据位于 `internal/handlers/dashboard/testdata/plex503-*`。
@@ -43,7 +43,7 @@
   - 把人工设置的哈希+IMDB 配对发送给 DMM，从不发送 Plex 猜测出的 ID。DMM 接收时不带 key；如果设置了 `dmm_api_key`，则一并发送（`sendHashImdbPairs` → `TorrentManager.SendHashImdbPairs`，`internal/torrent/mediainfo.go`）。
 - `MatchSingleTorrent` 对单个种子执行相同的路径查找，用于定向扫描之后立即调用。如果种子已经有 rating key，则不执行任何操作。
 - 报告：写入 `logs/match_report.txt`，汇总数量、未匹配的种子、被跳过的种子、没有种子的 Plex 条目，以及缺少 IMDB 的匹配项。
-- 调度（`internal/plex/schedule.go`）：每次运行完成后都会写入 `data/plex_match_timestamp`。启动时，只有当该时间戳不存在或早于 `plex_match_every_mins` 时，`StartMatchingJob` 才会立即运行；否则会先等待剩余的时间。它会监听 `TorrentManager.PlexMatchTrigger` 上的手动触发、`ResetPlexMatchTicker` 上的实时间隔修改，并且在任务发生 panic 时最多重试运行三次。
+- 调度（`internal/plex/schedule.go`）：每次运行完成后都会写入 `data/plex_match_timestamp`。启动时，只有当该时间戳不存在或早于 `plex_match_every_mins` 时，`StartMatchingJob` 才会立即运行；否则会先等待剩余的时间。它会监听 `TorrentManager.PlexMatchTrigger` 上的手动触发、`ResetPlexMatchTicker` 上的实时间隔修改，并且在任务发生 panic 时最多运行三次。
 - 手动触发端点 `/plex/match-torrents` 会向触发通道发送信号，并在任务运行中时拒绝执行；`/plex/match-torrents/status` 用于报告当前是否有任务在运行（`internal/handlers/utilities.go`）。
 
 ## 手动匹配与管理界面（`internal/handlers/manage`） {#manual-matching--manage-ui-internalhandlersmanage}
@@ -62,7 +62,7 @@
 - 只有所有计划目标都获取完成后，才会从列表中移除。请求失败的条目会留在观看列表里，并按持久化退避规则重试。仅重试移除操作时，不会再次获取。限制说明请参阅 [Plex 观看列表获取](plex-watchlist.md)，共享配置请参阅 [获取源](acquisition.md)。
 
 ## 仪表盘与 API 端点（`internal/handlers/router.go`、`internal/handlers/dashboard`） {#dashboard--api-endpoints-internalhandlersroutergo-internalhandlersdashboard}
-- Routes: `/plex/auth`, `/plex/callback`, `/plex/auth/status`, `/plex/servers`, `/plex/server`, `/plex/logout`, `/plex/match-torrents`, `/plex/match-torrents/status`, `/plex/scan/{sectionKey}`, `/plex/scan-all`, `/plex-stats`, `/plex-stats/data`, `/plex-stats/image`, `/manage/{hash}/plex-match`.
+- 路由: `/plex/auth`, `/plex/callback`, `/plex/auth/status`, `/plex/servers`, `/plex/server`, `/plex/logout`, `/plex/match-torrents`, `/plex/match-torrents/status`, `/plex/scan/{sectionKey}`, `/plex/scan-all`, `/plex-stats`, `/plex-stats/data`, `/plex-stats/image`, `/manage/{hash}/plex-match`.
 - Dashboard 显示 Plex 服务器信息和状态,数据来自 `PlexStatusFetcher`,它跑两个定时器:每 30 秒刷新一次串流会话、转码会话、带宽和服务器活动(`GetStreamingSessions`/`GetTranscodeSessions`/`GetServerActivitiesDetails`);每 5 分钟做一次完整抓取,这次还会重新读取服务器身份(`GetServerIdentityOnly`)、媒体库分区和每个分区的条目数。扫描活动会按文件名和种子列表做交叉比对,这样仪表盘就能把某个活动关联到对应的种子哈希。
 - 分区/全部扫描接口会为一个或所有分区排队一次**完整**的分区刷新(`RefreshSection(key, nil)`,不带路径);它们不会处理 STRM 文件,也不会触发媒体库的其他副作用(`HandlePlexScan`/`HandlePlexScanAll`)。
 
@@ -76,7 +76,7 @@
 
 ## 基础设施与脚本 {#infrastructure--scripts}
 - 用于代理 Plex 流量的 Nginx 虚拟主机示例（`nginx/plex.conf`）。
-- `plex_update.sh` 是 `on_library_update: sh plex_update.sh "$@"` 对应的参考分段扫描脚本。把它放在 `docker-compose.yml` 旁边，这个文件夹会挂载到 `/config`，所以脚本已经在容器里了。在 Windows 上，hook 通过 PowerShell 运行，而不是 `/bin/sh`（`pkg/script/script.go`），所以这个脚本在那里不会运行。[Usenet → 在 Plex 中指定它](usenet.md#6-point-plex-at-it) 展示了 PowerShell 的写法。
+- `plex_update.sh` 是 `on_library_update: sh plex_update.sh "$@"` 对应的参考部分扫描脚本。把它放在 `docker-compose.yml` 旁边，这个文件夹会挂载到 `/config`，所以脚本已经在容器里了。在 Windows 上，hook 通过 PowerShell 运行，而不是 `/bin/sh`（`pkg/script/script.go`），所以这个脚本在那里不会运行。[Usenet → 在 Plex 中指定它](usenet.md#6-point-plex-at-it) 展示了 PowerShell 的写法。
 - `integration/plex_integration.sh` 在 `make integration-test` 和 `make integration-test-media` 下运行。如果主机上没有 Plex 服务器，它会明显地跳过，所以要看输出，而不是看退出码。`scripts/plex-e2e-test.sh` 是一个独立的播放检查，它从 `config.yml` 中读取 `plex_server_url`/`plex_token`。
 
 ## 推荐的 Plex 设置 {#recommended-plex-settings}
@@ -190,7 +190,7 @@ plex_database_path: 'C:\Users\YOU\AppData\Local\Plex Media Server\Plug-in Suppor
 
 ### 维护时间窗口 {#the-maintenance-window}
 
-zurg 不会改动 `ButlerStartHour`/`ButlerEndHour`,因为没有哪个时段对所有人都合适。值得手动设置一下:Plex 默认是 02:00–05:00,如果这个时段和大家观看的时间重叠,每次维护任务都会卡住。带宽层级里保留下来的内容都会在这个时段内运行。
+zurg 不会改动 `ButlerStartHour`/`ButlerEndHour`,因为没有哪个时段对所有人都合适。值得手动设置一下:Plex 默认是 02:00–05:00,如果这个时段和任何人观看的时间重叠,每个维护任务都会造成播放卡顿。带宽层级里保留下来的内容都会在这个时段内运行。
 
 ### 停止正在进行的任务 {#stopping-a-pass-already-in-flight}
 

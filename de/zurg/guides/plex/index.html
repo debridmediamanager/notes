@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850428653228">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429750139">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850428653228" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850429750139" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850428653228" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429750139" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850428653228" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850428653228" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429750139" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429750139" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -550,11 +550,11 @@ plex_settings_ignore:
   - autoEmptyTrash</code></pre>
 </doc-codeblock></div>
 <p>Diesen Eintrag schreibt das Dashboard für dich. Auf der Konfigurationsseite gibt es über den Library-Trash-Sweep-Einstellungen einen Schalter <strong>Let Plex Empty Its Own Trash</strong>. Er fügt <code translate="no" v-pre>autoEmptyTrash</code> hier hinzu oder entfernt es wieder und lässt den Rest der Liste unverändert. Wenn du ihn einschaltest, wirkt das beim nächsten Neustart.</p>
-<p>Eine ignorierte Einstellung wird weiterhin gelesen und weiterhin im Dashboard und in <code translate="no" v-pre>zurg plex-settings</code> angezeigt (mit <code translate="no" v-pre>skip</code> markiert). Es wird also nichts versteckt. Sie wird nur nie geschrieben, nie als Problem gezählt und nie hinter dem Trash-Banner des Dashboards gezeigt. IDs werden ohne Berücksichtigung von Groß- und Kleinschreibung abgeglichen. Eine ID, die keine Einstellung in den Tabellen unten benennt, wird beim Start gemeldet, und die Einstellung bleibt überwacht, denn ein Tippfehler darf nicht wie ein Opt-out wirken.</p>
+<p>Eine ignorierte Einstellung wird weiterhin gelesen und weiterhin im Dashboard und in <code translate="no" v-pre>zurg plex-settings</code> angezeigt (mit <code translate="no" v-pre>skip</code> markiert). Es wird also nichts versteckt. Sie wird nur nie geschrieben, nie als Problem gezählt und nie Auslöser für das Trash-Banner des Dashboards. IDs werden ohne Berücksichtigung von Groß- und Kleinschreibung abgeglichen. Eine ID, die keine Einstellung in den Tabellen unten benennt, wird beim Start gemeldet, und die Einstellung bleibt überwacht, denn ein Tippfehler darf nicht wie ein Opt-out wirken.</p>
 <p>Eine Sicherheitseinstellung zu ignorieren geschieht auf eigene Gefahr. zurg weist beim Start einmal darauf hin, nicht bei jeder Aktualisierung. <code translate="no" v-pre>autoEmptyTrash</code> ist besonders heikel, denn damit wird eine Bibliothek geleert, wenn ein Scan auf einen Mount trifft, der kurz ausgefallen war. Wenn du es ignorierst, gibst du außerdem die Aufräumaufgabe an Plex zurück. Details dazu unten.</p>
 <h3 id="who-empties-the-trash">Wer leert den Papierkorb</h3>
 <p>Wenn du <code translate="no" v-pre>autoEmptyTrash</code> ausschaltest, bleibt eine Aufgabe liegen. Plex wurde angewiesen, Einträge nicht zu entfernen, deren Dateien weg sind, und zurg hat das eigene Entfernen lange nur auf Wunsch gemacht. Ohne Einstellungen hat sich deshalb eine Bibliothek mit toten Einträgen gefüllt, und niemand hat sie aufgeräumt. Keine Seite lag falsch, aber die Lücke war echt: Sie zeigt sich, wenn eine Datei in einen anderen Bibliotheksordner wandert und der alte Eintrag für immer bleibt.</p>
-<p>zurg übernimmt jetzt die Aufgabe, die es abgegeben hat. Wenn <code translate="no" v-pre>plex_trash_sweep_every_mins</code> nicht gesetzt ist, entfernt der <a href="../../internals/plex-trash-sweep/">Papierkorb-Sweep</a> Einträge alle 60 Minuten, aber nur, wenn sonst niemand das tut. Wenn Plex seinen eigenen Papierkorb noch leert, etwa weil <code translate="no" v-pre>plex_settings_policy</code> auf <code translate="no" v-pre>off</code> oder <code translate="no" v-pre>warn</code> steht oder weil <code translate="no" v-pre>autoEmptyTrash</code> in <code translate="no" v-pre>plex_settings_ignore</code> steht, hält sich zurg zurück und überlässt es Plex. Zwei Aufräumer an einer Bibliothek sind der Weg, auf dem ein Streit zwischen ihnen zur Löschung wird.</p>
+<p>zurg übernimmt jetzt die Aufgabe, die es Plex weggenommen hat. Wenn <code translate="no" v-pre>plex_trash_sweep_every_mins</code> nicht gesetzt ist, entfernt der <a href="../../internals/plex-trash-sweep/">Papierkorb-Sweep</a> Einträge alle 60 Minuten, aber nur, wenn sonst niemand das tut. Wenn Plex seinen eigenen Papierkorb noch leert, etwa weil <code translate="no" v-pre>plex_settings_policy</code> auf <code translate="no" v-pre>off</code> oder <code translate="no" v-pre>warn</code> steht oder weil <code translate="no" v-pre>autoEmptyTrash</code> in <code translate="no" v-pre>plex_settings_ignore</code> steht, hält sich zurg zurück und überlässt es Plex. Zwei Aufräumer an einer Bibliothek sind der Weg, auf dem ein Streit zwischen ihnen zur Löschung wird.</p>
 <p>Der Sweep ist viel enger als Plex&#x27; eigenes Leeren, und genau deshalb bevorzugen wir ihn: Er entfernt jeweils einen Eintrag, nie einen, der noch eine Datei hat, nur von einem Mount, der in diesem Moment lesbar ist, höchstens 50 Entfernungen und 10 % des Papierkorbs pro Durchlauf. Einträge, zu denen er kein Urteil hat, bleiben zuerst 14 Tage lang als defekt sichtbar. Er braucht außerdem <code translate="no" v-pre>plex_database_path</code>, läuft also nur dort, wo Plex auf diesem Host läuft, und wo zurg das Mount selbst betreibt (<code translate="no" v-pre>rclone_enabled</code> mit gesetztem <code translate="no" v-pre>mount_path</code>). zurg liest diese Datenbank mit dem Programm <code translate="no" v-pre>Plex SQLite</code>, das Plex installiert, und findet es dort, wo Plex&#x27; Installer es auf Linux, macOS und Windows ablegt. Du musst also nur <code translate="no" v-pre>plex_database_path</code> setzen:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux">
@@ -682,7 +682,7 @@ plex_settings_ignore:
 <p>Jede Plattform lieferte A. Ein gleichzeitiger Kontrolllauf auf einem nativen Dateisystem (APFS, NTFS) erzeugte dieselben Ereignisse, also funktionierten die Watcher. Keine Plattform lieferte B, obwohl die Datei nach Ablauf des Verzeichnis-Caches durch den Mount sichtbar war.</p>
 <p>Der Fehlermodus ist also das Gegenteil dessen, was behauptet wurde. Ein ereignisgesteuertes Update wird bei Schreibvorgängen <em>durch</em> den Mount ausgelöst, etwa wenn ein *arr-Import in einem noch zusammengebauten Verzeichnis landet. Und es wird nie für die Änderungen auf der Gegenseite ausgelöst, die der eigentliche Grund für einen Scan sind. Ereignisse sind nicht unzuverlässig. Sie melden nur die falsche Hälfte dessen, was auf einem Debrid-Mount passiert.</p>
 <h3 id="bandwidth--corrected-under-enforce-only">Bandbreite — nur unter <code translate="no" v-pre>enforce</code> korrigiert</h3>
-<p>Auf lokalem Speicher ist das harmlos. Über einen Debrid-Mount dagegen ist jedes Byte eine Anfrage an den Anbieter, und das passiert für die ganze Bibliothek. Analysen, deren Ergebnis <em>sichtbar</em> ist, also Scrubbing-Vorschauen, Kapitelbilder, Lautstärkeangleichung und Sonic-Analyse, landen stattdessen in der Stufe darunter für Geschmackssachen. Dort greift <code translate="no" v-pre>enforce</code> nicht ein.</p>
+<p>Jede dieser Einstellungen lässt Plex ganze Dateien dekodieren, für ein Ergebnis, das sich niemand ansieht. Auf lokalem Speicher ist das harmlos. Über einen Debrid-Mount dagegen ist jedes Byte eine Anfrage an den Anbieter, und das passiert für die ganze Bibliothek. Analysen, deren Ergebnis <em>sichtbar</em> ist, also Scrubbing-Vorschauen, Kapitelbilder, Lautstärkeangleichung und Sonic-Analyse, landen stattdessen in der Stufe darunter für Geschmackssachen. Dort greift <code translate="no" v-pre>enforce</code> nicht ein.</p>
 <retype-table copy-text="| Einstellung | Plex-Standard | zurg will |
 |---|---|---|
 | `ButlerTaskDeepMediaAnalysis` | `1` | `0` |
@@ -743,7 +743,7 @@ plex_settings_ignore:
 | `GenerateCreditsMarkerBehavior` | `asap` | `scheduled` oder `never` | Dasselbe, für Skip Credits. |
 | `GenerateBIFBehavior` | `never` | `never` | Dekodiert das ganze Video, um die Bildleiste zu erstellen, die beim Spulen angezeigt wird. Für die Wiedergabe wird sie nicht gebraucht. |
 | `GenerateChapterThumbBehavior` | `scheduled` | `never` | Dekodiert die Datei, um pro Kapitel ein Bild zu holen, das neben jedem Eintrag in der Kapitelliste steht. |
-| `LoudnessAnalysisBehavior` | `scheduled` | `never` | Dekodiert den Ton jeder Datei komplett, um ihn zu messen, damit die Lautstärke zwischen Titeln und Folgen angeglichen werden kann. |
+| `LoudnessAnalysisBehavior` | `scheduled` | `never` | Dekodiert den Ton jeder Datei komplett, um ihn zu messen, damit die Lautstärke zwischen Tracks und Titeln angeglichen werden kann. |
 | `MusicAnalysisBehavior` | `scheduled` | `never` | Dekodiert jeden Titel. Das sind viele kleine Dateien, deshalb ist das die Anzahl an Anfragen, die einem Konto das Rate-Limit einbringt. Dafür gibt es die Klanganalyse: Mischungen aus ähnlichen Titeln und den Visualisierer. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -784,7 +784,7 @@ plex_settings_ignore:
 <td><code translate="no" v-pre>LoudnessAnalysisBehavior</code></td>
 <td><code translate="no" v-pre>scheduled</code></td>
 <td><code translate="no" v-pre>never</code></td>
-<td>Dekodiert den Ton jeder Datei komplett, um ihn zu messen, damit die Lautstärke zwischen Titeln und Folgen angeglichen werden kann.</td>
+<td>Dekodiert den Ton jeder Datei komplett, um ihn zu messen, damit die Lautstärke zwischen Tracks und Titeln angeglichen werden kann.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>MusicAnalysisBehavior</code></td>

@@ -100,7 +100,7 @@ Rename hanya sebuah tampilan, tetapi beberapa hal dibangun dari tampilan itu, da
 
 ## Mematikannya {#turning-it-off}
 
-| Key | Default | Effect |
+| Key | Default | Efek |
 |---|---|---|
 | `dav_allow_rename` | `true` | `false` menolak `MOVE` pada mount dengan `403`, dan menyebut key ini di body |
 | `ignore_renames` | `false` | `true` mengabaikan semua rename yang tersimpan, menyajikan nama yang dihitung, dan menolak rename baru lewat mount dengan `403` |

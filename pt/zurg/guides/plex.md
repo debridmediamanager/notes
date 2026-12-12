@@ -43,7 +43,7 @@ Rodando o rex junto com o Plex Media Server, ou no lugar dele? [Migrar do Plex p
   - Envia para o DMM os pares hash+IMDB que a pessoa definiu manualmente, nunca IDs que o Plex adivinhou. O DMM aceita esses pares sem chave, e o `dmm_api_key` vai junto quando estiver definido (`sendHashImdbPairs` → `TorrentManager.SendHashImdbPairs`, `internal/torrent/mediainfo.go`).
 - `MatchSingleTorrent` roda a mesma busca por caminho para um único torrent, usada logo depois de uma varredura direcionada. Ela não faz nada se o torrent já tiver uma rating key.
 - Relatório: grava `logs/match_report.txt` com a contagem, os torrents sem correspondência, os torrents pulados, os itens do Plex sem torrents e as correspondências sem IMDB.
-- Agendamento (`internal/plex/schedule.go`): cada execução concluída grava o carimbo em `data/plex_match_timestamp`. Ao iniciar, `StartMatchingJob` roda na hora só se o carimbo estiver ausente ou for mais antigo que `plex_match_every_mins`. Caso contrário, espera o tempo que falta antes de rodar. Ele escuta gatilhos manuais em `TorrentManager.PlexMatchTrigger`, mudanças de intervalo em tempo real em `ResetPlexMatchTicker`, e roda o job de novo até três vezes se ele der panic.
+- Agendamento (`internal/plex/schedule.go`): cada execução concluída grava o carimbo em `data/plex_match_timestamp`. Ao iniciar, `StartMatchingJob` roda na hora só se o carimbo estiver ausente ou for mais antigo que `plex_match_every_mins`. Caso contrário, espera o tempo que falta antes de rodar. Ele escuta gatilhos manuais em `TorrentManager.PlexMatchTrigger`, mudanças de intervalo em tempo real em `ResetPlexMatchTicker`, e roda o job até três vezes se ele der panic.
 - O endpoint de gatilho manual `/plex/match-torrents` envia um sinal para o canal de gatilho e recusa a execução se já houver uma rodando. `/plex/match-torrents/status` informa se uma execução está em andamento (`internal/handlers/utilities.go`).
 
 ## Correspondência manual e interface de gerenciamento (`internal/handlers/manage`) {#manual-matching--manage-ui-internalhandlersmanage}
@@ -59,7 +59,7 @@ Rodando o rex junto com o Plex Media Server, ou no lugar dele? [Migrar do Plex p
 - O cliente usa `discover.provider.plex.tv` e busca 100 itens por vez. O token do Plex é lido de novo a cada requisição, então a reautenticação vale sem precisar reiniciar o adaptador.
 - O executor compartilhado adquire filmes ou cada temporada planejada nos indexadores Newznab e Torznab, dando preferência aos season packs. Nas buscas de séries, ele tenta o TVDB antes do IMDb, porque os mapeamentos dos indexadores são diferentes.
 - O progresso, os prazos de nova tentativa e os comprovantes por episódio sobrevivem a reinicializações em `data/acquisition.json`. O antigo ledger do Plex é importado automaticamente.
-- A remoção acontece depois que todos os alvos planejados forem adquiridos. Requisições que falharam continuam na lista de desejos e são tentadas de novo com backoff persistente. Uma nova tentativa só de remoção não adquire de novo. Veja [aquisição do watchlist do Plex](plex-watchlist.md) para os limites e [fontes de aquisição](acquisition.md) para a configuração compartilhada.
+- A remoção acontece depois que todos os alvos planejados forem adquiridos. Requisições que falharam continuam no watchlist e são tentadas de novo com backoff persistente. Uma nova tentativa só de remoção não adquire de novo. Veja [aquisição do watchlist do Plex](plex-watchlist.md) para os limites e [fontes de aquisição](acquisition.md) para a configuração compartilhada.
 
 ## Painel e endpoints da API (`internal/handlers/router.go`, `internal/handlers/dashboard`) {#dashboard--api-endpoints-internalhandlersroutergo-internalhandlersdashboard}
 - Rotas: `/plex/auth`, `/plex/callback`, `/plex/auth/status`, `/plex/servers`, `/plex/server`, `/plex/logout`, `/plex/match-torrents`, `/plex/match-torrents/status`, `/plex/scan/{sectionKey}`, `/plex/scan-all`, `/plex-stats`, `/plex-stats/data`, `/plex-stats/image`, `/manage/{hash}/plex-match`.
@@ -76,8 +76,8 @@ Rodando o rex junto com o Plex Media Server, ou no lugar dele? [Migrar do Plex p
 
 ## Infraestrutura e scripts {#infrastructure--scripts}
 - Exemplo de vhost do Nginx para fazer proxy do tráfego do Plex (`nginx/plex.conf`).
-- `plex_update.sh` é o script de referência para scan parcial, usado em `on_library_update: sh plex_update.sh "$@"`. Coloque-o ao lado do `docker-compose.yml`, cuja pasta é montada em `/config`, então o script já fica dentro do container. No Windows, o hook roda pelo PowerShell em vez de `/bin/sh` (`pkg/script/script.go`), então este script não roda lá. [Usenet → Point Plex at it](usenet.md#6-point-plex-at-it) mostra a forma em PowerShell.
-- `integration/plex_integration.sh` roda com `make integration-test` e `make integration-test-media`. Ele pula com um aviso bem visível em um host sem servidor Plex, então leia a saída em vez de confiar apenas no código de saída. `scripts/plex-e2e-test.sh` é uma verificação de reprodução independente que lê `plex_server_url`/`plex_token` do `config.yml`.
+- `plex_update.sh` é o script de referência para scan parcial, usado em `on_library_update: sh plex_update.sh "$@"`. Coloque-o ao lado do `docker-compose.yml`, cuja pasta é montada em `/config`, então o script já fica dentro do container. No Windows, o hook roda pelo PowerShell em vez de `/bin/sh` (`pkg/script/script.go`), então este script não roda lá. [Usenet → Aponte o Plex para ele](usenet.md#6-point-plex-at-it) mostra a forma em PowerShell.
+- `integration/plex_integration.sh` roda com `make integration-test` e `make integration-test-media`. Ele pula com um aviso bem visível em um host sem servidor Plex, então leia a saída em vez do código de saída. `scripts/plex-e2e-test.sh` é uma verificação de reprodução independente que lê `plex_server_url`/`plex_token` do `config.yml`.
 
 ## Configurações recomendadas do Plex {#recommended-plex-settings}
 
@@ -111,7 +111,7 @@ Ignorar uma configuração de segurança é por sua conta e risco, e o zurg avis
 
 Desligar `autoEmptyTrash` deixa um trabalho sem fazer. O Plex foi instruído a não apagar entradas cujos arquivos sumiram, e, por muito tempo, a remoção do próprio zurg era opcional. Por isso, por padrão, a biblioteca acumulava entradas mortas e nada as recolhia. Nenhum dos lados estava errado, mas a lacuna era real: é o que alguém encontra quando um arquivo muda de pasta na biblioteca e a entrada antiga fica para sempre.
 
-O zurg agora assume a tarefa que tirou dele. Com `plex_trash_sweep_every_mins` sem valor, a [varredura da lixeira](../internals/plex-trash-sweep.md) remove as entradas a cada 60 minutos, mas só quando mais ninguém está fazendo isso. Se o Plex ainda esvazia a própria lixeira, porque `plex_settings_policy` está `off` ou `warn`, ou porque `autoEmptyTrash` está em `plex_settings_ignore`, o zurg se retira e deixa a tarefa com o Plex. Dois coletores na mesma biblioteca fazem com que uma divergência entre eles vire uma exclusão.
+O zurg agora assume a tarefa que tirou do Plex. Com `plex_trash_sweep_every_mins` sem valor, a [varredura da lixeira](../internals/plex-trash-sweep.md) remove as entradas a cada 60 minutos, mas só quando mais ninguém está fazendo isso. Se o Plex ainda esvazia a própria lixeira, porque `plex_settings_policy` está `off` ou `warn`, ou porque `autoEmptyTrash` está em `plex_settings_ignore`, o zurg se retira e deixa a tarefa com o Plex. Dois coletores na mesma biblioteca fazem com que uma divergência entre eles vire uma exclusão.
 
 A varredura é bem mais restrita que o esvaziamento do próprio Plex, e isso é justamente o motivo de preferi-la. Ela remove uma entrada por vez, nunca uma que ainda tenha arquivo, e só de um mount que esteja respondendo naquele momento. Tem limite de 50 remoções e 10% da lixeira por passagem. Entradas sobre as quais ela não tem veredito ficam visíveis como quebradas por 14 dias antes. Ela também precisa de `plex_database_path` definido, então só roda onde o Plex está neste host, e com o próprio zurg rodando o mount (`rclone_enabled` com `mount_path` definido). O zurg lê esse banco com o programa `Plex SQLite` que o Plex instala, e o encontra onde o instalador do Plex o coloca no Linux, macOS e Windows. Por isso, `plex_database_path` é a única chave que você precisa definir:
 
@@ -134,7 +134,7 @@ Substitua `YOU` pelo seu nome de usuário: o zurg não expande `~` nem `%LOCALAP
 
 Para manter a remoção desligada e esvaziar a lixeira você mesmo, escreva `plex_trash_sweep_every_mins: 0`. Isso é o não explícito, e é diferente de deixar a chave de fora.
 
-Essa chave só desliga a remoção do próprio zurg. Ela não devolve a configuração ao Plex. Com `guard`, o zurg ainda grava `autoEmptyTrash` como desligado, então o Plex continua sem esvaziar a lixeira depois de uma varredura, e as entradas se acumulam sem nada para recolhê-las. Use o interruptor do painel ou `plex_settings_ignore` para devolver a tarefa ao Plex.
+Essa chave só desliga a remoção do próprio zurg. Ela não devolve a configuração ao Plex. Com `guard`, o zurg ainda grava `autoEmptyTrash` como desligado, então o Plex continua sem esvaziar a lixeira depois de um scan da biblioteca, e as entradas se acumulam sem nada para recolhê-las. Use o interruptor do painel ou `plex_settings_ignore` para devolver a tarefa ao Plex.
 
 ### Segurança — corrigida em `guard` e `enforce` {#safety--corrected-under-guard-and-enforce}
 
@@ -175,7 +175,7 @@ Cada uma dessas opções faz o Plex decodificar arquivos inteiros para um result
 | `GenerateIndexFilesDuringAnalysis` | `0` | `0` |
 | `ButlerTaskGenerateMediaIndexFiles` | `0` | `0` |
 
-### Hábitos — sempre reportados, nunca corrigidos {#taste--always-reported-never-corrected}
+### Gosto — sempre reportado, nunca corrigido {#taste--always-reported-never-corrected}
 
 Tem uma funcionalidade por trás de cada um desses, então o zurg mostra quanto cada valor custa e deixa a escolha com você. Desligar uma delas sem pedir tiraria algo que o operador consegue ver, e isso não cabe ao zurg, por mais banda que fosse economizada. Nas duas primeiras, a opção mais barata mantém a funcionalidade e move o trabalho para a janela de manutenção; nas demais, a escolha é entre a funcionalidade e a banda.
 

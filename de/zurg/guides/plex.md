@@ -103,7 +103,7 @@ plex_settings_ignore:
 
 Diesen Eintrag schreibt das Dashboard für dich. Auf der Konfigurationsseite gibt es über den Library-Trash-Sweep-Einstellungen einen Schalter **Let Plex Empty Its Own Trash**. Er fügt `autoEmptyTrash` hier hinzu oder entfernt es wieder und lässt den Rest der Liste unverändert. Wenn du ihn einschaltest, wirkt das beim nächsten Neustart.
 
-Eine ignorierte Einstellung wird weiterhin gelesen und weiterhin im Dashboard und in `zurg plex-settings` angezeigt (mit `skip` markiert). Es wird also nichts versteckt. Sie wird nur nie geschrieben, nie als Problem gezählt und nie hinter dem Trash-Banner des Dashboards gezeigt. IDs werden ohne Berücksichtigung von Groß- und Kleinschreibung abgeglichen. Eine ID, die keine Einstellung in den Tabellen unten benennt, wird beim Start gemeldet, und die Einstellung bleibt überwacht, denn ein Tippfehler darf nicht wie ein Opt-out wirken.
+Eine ignorierte Einstellung wird weiterhin gelesen und weiterhin im Dashboard und in `zurg plex-settings` angezeigt (mit `skip` markiert). Es wird also nichts versteckt. Sie wird nur nie geschrieben, nie als Problem gezählt und nie Auslöser für das Trash-Banner des Dashboards. IDs werden ohne Berücksichtigung von Groß- und Kleinschreibung abgeglichen. Eine ID, die keine Einstellung in den Tabellen unten benennt, wird beim Start gemeldet, und die Einstellung bleibt überwacht, denn ein Tippfehler darf nicht wie ein Opt-out wirken.
 
 Eine Sicherheitseinstellung zu ignorieren geschieht auf eigene Gefahr. zurg weist beim Start einmal darauf hin, nicht bei jeder Aktualisierung. `autoEmptyTrash` ist besonders heikel, denn damit wird eine Bibliothek geleert, wenn ein Scan auf einen Mount trifft, der kurz ausgefallen war. Wenn du es ignorierst, gibst du außerdem die Aufräumaufgabe an Plex zurück. Details dazu unten.
 
@@ -111,7 +111,7 @@ Eine Sicherheitseinstellung zu ignorieren geschieht auf eigene Gefahr. zurg weis
 
 Wenn du `autoEmptyTrash` ausschaltest, bleibt eine Aufgabe liegen. Plex wurde angewiesen, Einträge nicht zu entfernen, deren Dateien weg sind, und zurg hat das eigene Entfernen lange nur auf Wunsch gemacht. Ohne Einstellungen hat sich deshalb eine Bibliothek mit toten Einträgen gefüllt, und niemand hat sie aufgeräumt. Keine Seite lag falsch, aber die Lücke war echt: Sie zeigt sich, wenn eine Datei in einen anderen Bibliotheksordner wandert und der alte Eintrag für immer bleibt.
 
-zurg übernimmt jetzt die Aufgabe, die es abgegeben hat. Wenn `plex_trash_sweep_every_mins` nicht gesetzt ist, entfernt der [Papierkorb-Sweep](../internals/plex-trash-sweep.md) Einträge alle 60 Minuten, aber nur, wenn sonst niemand das tut. Wenn Plex seinen eigenen Papierkorb noch leert, etwa weil `plex_settings_policy` auf `off` oder `warn` steht oder weil `autoEmptyTrash` in `plex_settings_ignore` steht, hält sich zurg zurück und überlässt es Plex. Zwei Aufräumer an einer Bibliothek sind der Weg, auf dem ein Streit zwischen ihnen zur Löschung wird.
+zurg übernimmt jetzt die Aufgabe, die es Plex weggenommen hat. Wenn `plex_trash_sweep_every_mins` nicht gesetzt ist, entfernt der [Papierkorb-Sweep](../internals/plex-trash-sweep.md) Einträge alle 60 Minuten, aber nur, wenn sonst niemand das tut. Wenn Plex seinen eigenen Papierkorb noch leert, etwa weil `plex_settings_policy` auf `off` oder `warn` steht oder weil `autoEmptyTrash` in `plex_settings_ignore` steht, hält sich zurg zurück und überlässt es Plex. Zwei Aufräumer an einer Bibliothek sind der Weg, auf dem ein Streit zwischen ihnen zur Löschung wird.
 
 Der Sweep ist viel enger als Plex' eigenes Leeren, und genau deshalb bevorzugen wir ihn: Er entfernt jeweils einen Eintrag, nie einen, der noch eine Datei hat, nur von einem Mount, der in diesem Moment lesbar ist, höchstens 50 Entfernungen und 10 % des Papierkorbs pro Durchlauf. Einträge, zu denen er kein Urteil hat, bleiben zuerst 14 Tage lang als defekt sichtbar. Er braucht außerdem `plex_database_path`, läuft also nur dort, wo Plex auf diesem Host läuft, und wo zurg das Mount selbst betreibt (`rclone_enabled` mit gesetztem `mount_path`). zurg liest diese Datenbank mit dem Programm `Plex SQLite`, das Plex installiert, und findet es dort, wo Plex' Installer es auf Linux, macOS und Windows ablegt. Du musst also nur `plex_database_path` setzen:
 
@@ -164,7 +164,7 @@ Der Fehlermodus ist also das Gegenteil dessen, was behauptet wurde. Ein ereignis
 
 ### Bandbreite — nur unter `enforce` korrigiert {#bandwidth--corrected-under-enforce-only}
 
-Auf lokalem Speicher ist das harmlos. Über einen Debrid-Mount dagegen ist jedes Byte eine Anfrage an den Anbieter, und das passiert für die ganze Bibliothek. Analysen, deren Ergebnis *sichtbar* ist, also Scrubbing-Vorschauen, Kapitelbilder, Lautstärkeangleichung und Sonic-Analyse, landen stattdessen in der Stufe darunter für Geschmackssachen. Dort greift `enforce` nicht ein.
+Jede dieser Einstellungen lässt Plex ganze Dateien dekodieren, für ein Ergebnis, das sich niemand ansieht. Auf lokalem Speicher ist das harmlos. Über einen Debrid-Mount dagegen ist jedes Byte eine Anfrage an den Anbieter, und das passiert für die ganze Bibliothek. Analysen, deren Ergebnis *sichtbar* ist, also Scrubbing-Vorschauen, Kapitelbilder, Lautstärkeangleichung und Sonic-Analyse, landen stattdessen in der Stufe darunter für Geschmackssachen. Dort greift `enforce` nicht ein.
 
 | Einstellung | Plex-Standard | zurg will |
 |---|---|---|
@@ -185,7 +185,7 @@ Es steckt hinter jedem dieser Werte eine Funktion. zurg zeigt also, was der Wert
 | `GenerateCreditsMarkerBehavior` | `asap` | `scheduled` oder `never` | Dasselbe, für Skip Credits. |
 | `GenerateBIFBehavior` | `never` | `never` | Dekodiert das ganze Video, um die Bildleiste zu erstellen, die beim Spulen angezeigt wird. Für die Wiedergabe wird sie nicht gebraucht. |
 | `GenerateChapterThumbBehavior` | `scheduled` | `never` | Dekodiert die Datei, um pro Kapitel ein Bild zu holen, das neben jedem Eintrag in der Kapitelliste steht. |
-| `LoudnessAnalysisBehavior` | `scheduled` | `never` | Dekodiert den Ton jeder Datei komplett, um ihn zu messen, damit die Lautstärke zwischen Titeln und Folgen angeglichen werden kann. |
+| `LoudnessAnalysisBehavior` | `scheduled` | `never` | Dekodiert den Ton jeder Datei komplett, um ihn zu messen, damit die Lautstärke zwischen Tracks und Titeln angeglichen werden kann. |
 | `MusicAnalysisBehavior` | `scheduled` | `never` | Dekodiert jeden Titel. Das sind viele kleine Dateien, deshalb ist das die Anzahl an Anfragen, die einem Konto das Rate-Limit einbringt. Dafür gibt es die Klanganalyse: Mischungen aus ähnlichen Titeln und den Visualisierer. |
 
 ### Das Wartungsfenster {#the-maintenance-window}

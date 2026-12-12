@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850428763613">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429814930">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850428763613" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850429814930" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850428763613" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429814930" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850428763613" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850428763613" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429814930" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429814930" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -554,7 +554,7 @@ plex_settings_ignore:
 <p>Игнорирование настройки безопасности делает тебя ответственным за последствия. zurg предупреждает об этом один раз при запуске, а не при каждом обновлении. <code translate="no" v-pre>autoEmptyTrash</code> особенно важна: именно она опустошает библиотеку, когда сканирование натыкается на монтирование, которое на время пропало. Если её игнорировать, задача очистки также переходит обратно к Plex. Подробнее ниже.</p>
 <h3 id="who-empties-the-trash">Кто очищает корзину</h3>
 <p>Отключение <code translate="no" v-pre>autoEmptyTrash</code> оставляет задачу незавершённой. Plex получил указание не очищать записи, файлы которых исчезли, а собственное удаление zurg долгое время было необязательным. Поэтому по умолчанию библиотека копила мёртвые записи, и их никто не убирал. Ни одна сторона не ошиблась, но пробел был реальным. С ним сталкиваются, когда файл переезжает в другую папку библиотеки и старая запись остаётся навсегда.</p>
-<p>Теперь zurg снова берёт на себя эту задачу. Если <code translate="no" v-pre>plex_trash_sweep_every_mins</code> не задан, <a href="../../internals/plex-trash-sweep/">очистка корзины</a> удаляет записи каждые 60 минут, но только тогда, когда этим никто другой не занимается. Если Plex сам очищает свою корзину, потому что <code translate="no" v-pre>plex_settings_policy</code> равен <code translate="no" v-pre>off</code> или <code translate="no" v-pre>warn</code> или потому что <code translate="no" v-pre>autoEmptyTrash</code> есть в <code translate="no" v-pre>plex_settings_ignore</code>, zurg не вмешивается и оставляет это Plex. Два сборщика на одной библиотеке означают, что расхождение между ними может обернуться удалением.</p>
+<p>Теперь zurg сам берёт на себя задачу, которую отнял у Plex. Если <code translate="no" v-pre>plex_trash_sweep_every_mins</code> не задан, <a href="../../internals/plex-trash-sweep/">очистка корзины</a> удаляет записи каждые 60 минут, но только тогда, когда этим никто другой не занимается. Если Plex сам очищает свою корзину, потому что <code translate="no" v-pre>plex_settings_policy</code> равен <code translate="no" v-pre>off</code> или <code translate="no" v-pre>warn</code> или потому что <code translate="no" v-pre>autoEmptyTrash</code> есть в <code translate="no" v-pre>plex_settings_ignore</code>, zurg не вмешивается и оставляет это Plex. Два сборщика на одной библиотеке означают, что расхождение между ними может обернуться удалением.</p>
 <p>Очистка работает намного уже, чем очистка Plex, и именно поэтому её стоит предпочесть. Она удаляет по одной записи за раз, никогда не трогает запись, у которой ещё есть файл, работает только с точкой монтирования, которая доступна в данный момент, и ограничена 50 удалениями и 10% корзины за проход. Записи, по которым у неё нет решения, сначала 14 дней остаются видимыми как сломанные. Для работы также нужен <code translate="no" v-pre>plex_database_path</code>, поэтому очистка запускается только там, где Plex работает на этом же хосте, и где zurg сам запускает монтирование (<code translate="no" v-pre>rclone_enabled</code> с заданным <code translate="no" v-pre>mount_path</code>). zurg читает базу данных программой <code translate="no" v-pre>Plex SQLite</code>, которую устанавливает Plex, и находит её там, куда её кладёт установщик Plex на Linux, macOS и Windows. Поэтому достаточно задать ключ <code translate="no" v-pre>plex_database_path</code>:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux">
@@ -743,7 +743,7 @@ plex_settings_ignore:
 | `GenerateCreditsMarkerBehavior` | `asap` | `scheduled` или `never` | То же самое, но для Skip Credits. |
 | `GenerateBIFBehavior` | `never` | `never` | Декодирует всё видео, чтобы собрать полосу изображений для перемотки. Воспроизведению она не нужна. |
 | `GenerateChapterThumbBehavior` | `scheduled` | `never` | Декодирует файл, чтобы вытащить по одному кадру на каждую главу — картинку рядом с каждым пунктом списка глав. |
-| `LoudnessAnalysisBehavior` | `scheduled` | `never` | Полностью декодирует аудио каждого файла, чтобы измерить громкость и выровнять её между треками и фильмами. |
+| `LoudnessAnalysisBehavior` | `scheduled` | `never` | Полностью декодирует аудио каждого файла, чтобы измерить громкость и выровнять её между треками и тайтлами. |
 | `MusicAnalysisBehavior` | `scheduled` | `never` | Декодирует каждый трек. Это много мелких файлов, поэтому именно из-за такого количества запросов аккаунт и попадает под ограничение частоты. Зато получаем анализ звучания: миксы похожих треков и визуализатор. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -784,7 +784,7 @@ plex_settings_ignore:
 <td><code translate="no" v-pre>LoudnessAnalysisBehavior</code></td>
 <td><code translate="no" v-pre>scheduled</code></td>
 <td><code translate="no" v-pre>never</code></td>
-<td>Полностью декодирует аудио каждого файла, чтобы измерить громкость и выровнять её между треками и фильмами.</td>
+<td>Полностью декодирует аудио каждого файла, чтобы измерить громкость и выровнять её между треками и тайтлами.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>MusicAnalysisBehavior</code></td>
@@ -797,7 +797,7 @@ plex_settings_ignore:
 </div>
 </retype-table>
 <h3 id="the-maintenance-window">Окно обслуживания</h3>
-<p>zurg не трогает <code translate="no" v-pre>ButlerStartHour</code>/<code translate="no" v-pre>ButlerEndHour</code>, потому что не существует часа, который подходил бы всем. Стоит задать его вручную: Plex по умолчанию использует 02:00–05:00, а окно, которое пересекается с часами, когда кто-то смотрит, превращает каждую задачу обслуживания в затор. Всё, что остаётся в bandwidth tier, выполняется внутри этого окна.</p>
+<p>zurg не трогает <code translate="no" v-pre>ButlerStartHour</code>/<code translate="no" v-pre>ButlerEndHour</code>, потому что не существует часа, который подходил бы всем. Стоит задать его вручную: Plex по умолчанию использует 02:00–05:00, а окно, которое пересекается с часами, когда кто-то смотрит, превращает каждую задачу обслуживания в затор. Всё, что остаётся на уровне пропускной способности (bandwidth tier), выполняется внутри этого окна.</p>
 <h3 id="stopping-a-pass-already-in-flight">Остановка уже запущенного прохода</h3>
 <p>Изменение настройки останавливает <em>будущие</em> запуски, но не тот, что уже идёт. Plex Media Server перезапускает свои дочерние процессы сканера, так что их завершение ничего не даст:</p>
 <doc-tabs>

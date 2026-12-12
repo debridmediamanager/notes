@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850428763613">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429814930">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850428763613" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850429814930" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850428763613" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429814930" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850428763613" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850428763613" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429814930" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429814930" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -543,7 +543,7 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 </doc-codeblock></div>
 <p>Через точку монтирования аналога <code translate="no" v-pre>clear-rename</code> нет. Если переименовать релиз обратно в исходное имя, это имя сохранится. Переопределение при этом не удаляется.</p>
 <h3 id="the-season-fix">Исправление сезонов</h3>
-<p><code translate="no" v-pre>GET /torrents/season-fix/plan</code> и <code translate="no" v-pre>POST /torrents/season-fix/apply</code> — это массовое переименование файлов, которое опирается на собственное сопоставление эпизодов Plex. Оно нужно для релизов, у которых файлы пронумерованы так, что ничего не может их разобрать. План только для чтения и выдаёт причину пропуска для каждого файла. Apply принимает явный список хешей, а не флаг «применить ко всему», поэтому вы сами подтверждаете, что посмотрели.</p>
+<p><code translate="no" v-pre>GET /torrents/season-fix/plan</code> и <code translate="no" v-pre>POST /torrents/season-fix/apply</code> — это массовое переименование файлов, которое опирается на собственное сопоставление эпизодов Plex. Оно нужно для релизов, у которых файлы пронумерованы так, что ничего не может их разобрать. План только для чтения и выдаёт причину пропуска для каждого файла. Apply принимает явный список хешей, а не флаг «применить ко всему», поэтому вы подтверждаете именно то, что просмотрели.</p>
 <h2 id="what-a-rename-survives">Что переживает переименование</h2>
 <p>Сохранённое имя хранится в самом релизе и записывается в его <code translate="no" v-pre>.zurgtorrent</code>, поэтому оно сохраняется:</p>
 <ul>
@@ -561,14 +561,14 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 <li><strong>Файлы <code translate="no" v-pre>.strm</code></strong>, если включён <code translate="no" v-pre>save_strm_files</code>. Старые файлы удаляются и записываются заново под новым именем.</li>
 <li><strong>Plex и Jellyfin</strong> получают просьбу заново проверить релиз.</li>
 <li><strong>Запись кеша на диске.</strong> Файл <code translate="no" v-pre>.zurgtorrent</code> записывается под новым именем, а старый файл удаляется. Это важно: если его оставить, при перезапуске загрузятся оба, коллизия хешей вернёт старую копию, и переименование молча откатится. Это был реальный баг, замеченный 2026-08-17.</li>
-<li><strong>Эндпоинты SABnzbd и qBittorrent</strong>, которые при каждом опросе заново вычисляют папку, о которой сообщают Sonarr и Radarr. Поэтому если переименование происходит во время импорта, путь, откуда им нужно импортировать, меняется вместе с ним, и они не остаются в подвешенном состоянии.</li>
+<li><strong>Эндпоинты SABnzbd и qBittorrent</strong>, которые при каждом опросе заново вычисляют папку, которую они сообщают Sonarr и Radarr. Поэтому если переименование происходит во время импорта, путь, откуда им нужно импортировать, меняется вместе с ним, и они не остаются в подвешенном состоянии.</li>
 </ul>
 <h2 id="three-traps">Три ловушки</h2>
 <p><strong>Переименование может переместить релиз в другую директорию при следующем обновлении.</strong> Принадлежность к директории определяется тем, что <code translate="no" v-pre>directories:</code>-фильтры находят в имени релиза, и фильтры видят <em>новое</em> имя. Само переименование намеренно не пересчитывает фильтры: оно оставляет релиз в тех директориях, где он уже был. Но следующее обновление пересчитывает. Поэтому, если фильтр срабатывает на что-то в имени, а новое имя этого уже не содержит, релиз позже переедет в другую директорию, и в момент переименования ничто на это не укажет. Переименовывайте осторожно, если фильтры завязаны на имена.</p>
 <p><strong>Смена расширения меняет то, что представляет собой файл.</strong> Ничто не мешает превратить <code translate="no" v-pre>episode.mkv</code> в <code translate="no" v-pre>episode.txt</code>: запрещены только разделители. Но видимость файла определяется по имени, которое видит клиент, поэтому переименованный файл может выпасть из <code translate="no" v-pre>only_show_the_biggest_file</code>, из логики поиска воспроизводимых файлов и из сканирования медиасервера.</p>
 <p><strong>Ссылка <code translate="no" v-pre>.strm</code>, уже отданная другому приложению, перестаёт работать.</strong> Подписанный токен кодирует ключ доступа и имя файла, поэтому ссылка, полученная до переименования, после него не ведёт ни к чему и отвечает <code translate="no" v-pre>404</code>. Дерево <code translate="no" v-pre>.strm</code> в zurg переписывается само, а вот всё, что скопировало ссылку оттуда, — нет.</p>
 <h2 id="turning-it-off">Как это отключить</h2>
-<retype-table copy-text="| Key | Default | Effect |
+<retype-table copy-text="| Ключ | По умолчанию | Действие |
 |---|---|---|
 | `dav_allow_rename` | `true` | `false` отклоняет `MOVE` через монтирование с кодом `403` и называет ключ в теле ответа |
 | `ignore_renames` | `false` | `true` игнорирует все сохранённые переименования, отдаёт вычисленные имена и отклоняет новые переименования через монтирование с кодом `403` |
@@ -577,9 +577,9 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 <table class="comfortable">
 <thead>
 <tr>
-<th>Key</th>
-<th>Default</th>
-<th>Effect</th>
+<th>Ключ</th>
+<th>По умолчанию</th>
+<th>Действие</th>
 </tr>
 </thead>
 <tbody>
@@ -606,8 +606,8 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 и не управляет записью в <code translate="no" v-pre>__magic__</code>, которая не попадает ни на один аккаунт debrid.
 Исключение — зеркало, и дело тут не в этом ключе: <code translate="no" v-pre>__magic__/__all__</code>
 и папки релизов прямо внутри неё — это собственная структура библиотеки, поэтому запись в любую из них
-отклоняется independently от значения этого параметра. Внутри папки релиза всё снова обычно.
-<code translate="no" v-pre>mount_read_only</code> действует на всё, на уровне ядра, и это единственный способ остановить <code translate="no" v-pre>DELETE</code> через монтирование — подробнее о том, почему это важнее переименования, см. <a href="../../reference/config/">config.md</a>.</p>
+отклоняется независимо от значения этого параметра. Внутри папки релиза всё снова обычно.
+<code translate="no" v-pre>mount_read_only</code> имеет приоритет над всем, на уровне ядра, и это единственный способ остановить <code translate="no" v-pre>DELETE</code> через монтирование — подробнее о том, почему это важнее переименования, см. <a href="../../reference/config/">config.md</a>.</p>
 <h2 id="why-a-move-is-refused-when-a-rename-is-not">Почему перемещение отклоняется, а переименование нет</h2>
 <p>Ни один из этих запросов не проходит:</p>
 <retype-table copy-text="| Попытка | Статус |
@@ -674,7 +674,7 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 <a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> описывает, что
 отказ <code translate="no" v-pre>MOVE</code> делает с клиентом, который такого не ждёт: в rclone 1.72.0 запись
 VFS остаётся указывать на попытанный пункт назначения, а клиент, который
-откатывается на copy-then-delete, получает EOF, сообщает об успехе и создаёт
+откатывается на копирование с последующим удалением, получает EOF, сообщает об успехе и создаёт
 файл нулевого размера, который считает записанным. Каждый отказ выше — это
 отказ, который что-то должно пережить.</p>
 

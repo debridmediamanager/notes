@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850428745476">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429804263">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850428745476" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850429804263" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850428745476" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429804263" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850428745476" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850428745476" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429804263" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429804263" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -492,7 +492,7 @@
 </li>
 <li><code translate="no" v-pre>MatchSingleTorrent</code> roda a mesma busca por caminho para um único torrent, usada logo depois de uma varredura direcionada. Ela não faz nada se o torrent já tiver uma rating key.</li>
 <li>Relatório: grava <code translate="no" v-pre>logs/match_report.txt</code> com a contagem, os torrents sem correspondência, os torrents pulados, os itens do Plex sem torrents e as correspondências sem IMDB.</li>
-<li>Agendamento (<code translate="no" v-pre>internal/plex/schedule.go</code>): cada execução concluída grava o carimbo em <code translate="no" v-pre>data/plex_match_timestamp</code>. Ao iniciar, <code translate="no" v-pre>StartMatchingJob</code> roda na hora só se o carimbo estiver ausente ou for mais antigo que <code translate="no" v-pre>plex_match_every_mins</code>. Caso contrário, espera o tempo que falta antes de rodar. Ele escuta gatilhos manuais em <code translate="no" v-pre>TorrentManager.PlexMatchTrigger</code>, mudanças de intervalo em tempo real em <code translate="no" v-pre>ResetPlexMatchTicker</code>, e roda o job de novo até três vezes se ele der panic.</li>
+<li>Agendamento (<code translate="no" v-pre>internal/plex/schedule.go</code>): cada execução concluída grava o carimbo em <code translate="no" v-pre>data/plex_match_timestamp</code>. Ao iniciar, <code translate="no" v-pre>StartMatchingJob</code> roda na hora só se o carimbo estiver ausente ou for mais antigo que <code translate="no" v-pre>plex_match_every_mins</code>. Caso contrário, espera o tempo que falta antes de rodar. Ele escuta gatilhos manuais em <code translate="no" v-pre>TorrentManager.PlexMatchTrigger</code>, mudanças de intervalo em tempo real em <code translate="no" v-pre>ResetPlexMatchTicker</code>, e roda o job até três vezes se ele der panic.</li>
 <li>O endpoint de gatilho manual <code translate="no" v-pre>/plex/match-torrents</code> envia um sinal para o canal de gatilho e recusa a execução se já houver uma rodando. <code translate="no" v-pre>/plex/match-torrents/status</code> informa se uma execução está em andamento (<code translate="no" v-pre>internal/handlers/utilities.go</code>).</li>
 </ul>
 <h2 id="manual-matching--manage-ui-internalhandlersmanage">Correspondência manual e interface de gerenciamento (<code translate="no" v-pre>internal/handlers/manage</code>)</h2>
@@ -512,7 +512,7 @@
 <li>O cliente usa <code translate="no" v-pre>discover.provider.plex.tv</code> e busca 100 itens por vez. O token do Plex é lido de novo a cada requisição, então a reautenticação vale sem precisar reiniciar o adaptador.</li>
 <li>O executor compartilhado adquire filmes ou cada temporada planejada nos indexadores Newznab e Torznab, dando preferência aos season packs. Nas buscas de séries, ele tenta o TVDB antes do IMDb, porque os mapeamentos dos indexadores são diferentes.</li>
 <li>O progresso, os prazos de nova tentativa e os comprovantes por episódio sobrevivem a reinicializações em <code translate="no" v-pre>data/acquisition.json</code>. O antigo ledger do Plex é importado automaticamente.</li>
-<li>A remoção acontece depois que todos os alvos planejados forem adquiridos. Requisições que falharam continuam na lista de desejos e são tentadas de novo com backoff persistente. Uma nova tentativa só de remoção não adquire de novo. Veja <a href="../plex-watchlist/">aquisição do watchlist do Plex</a> para os limites e <a href="../acquisition/">fontes de aquisição</a> para a configuração compartilhada.</li>
+<li>A remoção acontece depois que todos os alvos planejados forem adquiridos. Requisições que falharam continuam no watchlist e são tentadas de novo com backoff persistente. Uma nova tentativa só de remoção não adquire de novo. Veja <a href="../plex-watchlist/">aquisição do watchlist do Plex</a> para os limites e <a href="../acquisition/">fontes de aquisição</a> para a configuração compartilhada.</li>
 </ul>
 <h2 id="dashboard--api-endpoints-internalhandlersroutergo-internalhandlersdashboard">Painel e endpoints da API (<code translate="no" v-pre>internal/handlers/router.go</code>, <code translate="no" v-pre>internal/handlers/dashboard</code>)</h2>
 <ul>
@@ -533,8 +533,8 @@
 <h2 id="infrastructure--scripts">Infraestrutura e scripts</h2>
 <ul>
 <li>Exemplo de vhost do Nginx para fazer proxy do tráfego do Plex (<code translate="no" v-pre>nginx/plex.conf</code>).</li>
-<li><code translate="no" v-pre>plex_update.sh</code> é o script de referência para scan parcial, usado em <code translate="no" v-pre>on_library_update: sh plex_update.sh &quot;$@&quot;</code>. Coloque-o ao lado do <code translate="no" v-pre>docker-compose.yml</code>, cuja pasta é montada em <code translate="no" v-pre>/config</code>, então o script já fica dentro do container. No Windows, o hook roda pelo PowerShell em vez de <code translate="no" v-pre>/bin/sh</code> (<code translate="no" v-pre>pkg/script/script.go</code>), então este script não roda lá. <a href="../usenet/#6-point-plex-at-it">Usenet → Point Plex at it</a> mostra a forma em PowerShell.</li>
-<li><code translate="no" v-pre>integration/plex_integration.sh</code> roda com <code translate="no" v-pre>make integration-test</code> e <code translate="no" v-pre>make integration-test-media</code>. Ele pula com um aviso bem visível em um host sem servidor Plex, então leia a saída em vez de confiar apenas no código de saída. <code translate="no" v-pre>scripts/plex-e2e-test.sh</code> é uma verificação de reprodução independente que lê <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> do <code translate="no" v-pre>config.yml</code>.</li>
+<li><code translate="no" v-pre>plex_update.sh</code> é o script de referência para scan parcial, usado em <code translate="no" v-pre>on_library_update: sh plex_update.sh &quot;$@&quot;</code>. Coloque-o ao lado do <code translate="no" v-pre>docker-compose.yml</code>, cuja pasta é montada em <code translate="no" v-pre>/config</code>, então o script já fica dentro do container. No Windows, o hook roda pelo PowerShell em vez de <code translate="no" v-pre>/bin/sh</code> (<code translate="no" v-pre>pkg/script/script.go</code>), então este script não roda lá. <a href="../usenet/#6-point-plex-at-it">Usenet → Aponte o Plex para ele</a> mostra a forma em PowerShell.</li>
+<li><code translate="no" v-pre>integration/plex_integration.sh</code> roda com <code translate="no" v-pre>make integration-test</code> e <code translate="no" v-pre>make integration-test-media</code>. Ele pula com um aviso bem visível em um host sem servidor Plex, então leia a saída em vez do código de saída. <code translate="no" v-pre>scripts/plex-e2e-test.sh</code> é uma verificação de reprodução independente que lê <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> do <code translate="no" v-pre>config.yml</code>.</li>
 </ul>
 <h2 id="recommended-plex-settings">Configurações recomendadas do Plex</h2>
 <p>Os padrões do Plex partem do pressuposto de discos locais que estão sempre presentes e livres para leitura. Um mount do zurg não é nenhum dos dois: os bytes dele vêm de um provedor via HTTP, e ele pode ficar brevemente ilegível enquanto o rclone reconecta. Vários padrões do Plex são claramente prejudiciais nessas condições.</p>
@@ -554,7 +554,7 @@ plex_settings_ignore:
 <p>Ignorar uma configuração de segurança é por sua conta e risco, e o zurg avisa isso uma vez ao iniciar, não a cada atualização. <code translate="no" v-pre>autoEmptyTrash</code>, em especial, é a configuração que esvazia uma biblioteca quando uma varredura encontra um mount que falhou por um instante. Ignorá-la também devolve ao Plex a tarefa de limpeza, veja abaixo.</p>
 <h3 id="who-empties-the-trash">Quem esvazia a lixeira</h3>
 <p>Desligar <code translate="no" v-pre>autoEmptyTrash</code> deixa um trabalho sem fazer. O Plex foi instruído a não apagar entradas cujos arquivos sumiram, e, por muito tempo, a remoção do próprio zurg era opcional. Por isso, por padrão, a biblioteca acumulava entradas mortas e nada as recolhia. Nenhum dos lados estava errado, mas a lacuna era real: é o que alguém encontra quando um arquivo muda de pasta na biblioteca e a entrada antiga fica para sempre.</p>
-<p>O zurg agora assume a tarefa que tirou dele. Com <code translate="no" v-pre>plex_trash_sweep_every_mins</code> sem valor, a <a href="../../internals/plex-trash-sweep/">varredura da lixeira</a> remove as entradas a cada 60 minutos, mas só quando mais ninguém está fazendo isso. Se o Plex ainda esvazia a própria lixeira, porque <code translate="no" v-pre>plex_settings_policy</code> está <code translate="no" v-pre>off</code> ou <code translate="no" v-pre>warn</code>, ou porque <code translate="no" v-pre>autoEmptyTrash</code> está em <code translate="no" v-pre>plex_settings_ignore</code>, o zurg se retira e deixa a tarefa com o Plex. Dois coletores na mesma biblioteca fazem com que uma divergência entre eles vire uma exclusão.</p>
+<p>O zurg agora assume a tarefa que tirou do Plex. Com <code translate="no" v-pre>plex_trash_sweep_every_mins</code> sem valor, a <a href="../../internals/plex-trash-sweep/">varredura da lixeira</a> remove as entradas a cada 60 minutos, mas só quando mais ninguém está fazendo isso. Se o Plex ainda esvazia a própria lixeira, porque <code translate="no" v-pre>plex_settings_policy</code> está <code translate="no" v-pre>off</code> ou <code translate="no" v-pre>warn</code>, ou porque <code translate="no" v-pre>autoEmptyTrash</code> está em <code translate="no" v-pre>plex_settings_ignore</code>, o zurg se retira e deixa a tarefa com o Plex. Dois coletores na mesma biblioteca fazem com que uma divergência entre eles vire uma exclusão.</p>
 <p>A varredura é bem mais restrita que o esvaziamento do próprio Plex, e isso é justamente o motivo de preferi-la. Ela remove uma entrada por vez, nunca uma que ainda tenha arquivo, e só de um mount que esteja respondendo naquele momento. Tem limite de 50 remoções e 10% da lixeira por passagem. Entradas sobre as quais ela não tem veredito ficam visíveis como quebradas por 14 dias antes. Ela também precisa de <code translate="no" v-pre>plex_database_path</code> definido, então só roda onde o Plex está neste host, e com o próprio zurg rodando o mount (<code translate="no" v-pre>rclone_enabled</code> com <code translate="no" v-pre>mount_path</code> definido). O zurg lê esse banco com o programa <code translate="no" v-pre>Plex SQLite</code> que o Plex instala, e o encontra onde o instalador do Plex o coloca no Linux, macOS e Windows. Por isso, <code translate="no" v-pre>plex_database_path</code> é a única chave que você precisa definir:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux">
@@ -579,7 +579,7 @@ plex_settings_ignore:
 </doc-tabs>
 <p>Substitua <code translate="no" v-pre>YOU</code> pelo seu nome de usuário: o zurg não expande <code translate="no" v-pre>~</code> nem <code translate="no" v-pre>%LOCALAPPDATA%</code>. A varredura compara os caminhos que o Plex guarda com <code translate="no" v-pre>mount_path</code>, o que trata uma letra de unidade como <code translate="no" v-pre>Z:</code> (<code translate="no" v-pre>pkg/utils/path_within.go</code>).</p>
 <p>Para manter a remoção desligada e esvaziar a lixeira você mesmo, escreva <code translate="no" v-pre>plex_trash_sweep_every_mins: 0</code>. Isso é o não explícito, e é diferente de deixar a chave de fora.</p>
-<p>Essa chave só desliga a remoção do próprio zurg. Ela não devolve a configuração ao Plex. Com <code translate="no" v-pre>guard</code>, o zurg ainda grava <code translate="no" v-pre>autoEmptyTrash</code> como desligado, então o Plex continua sem esvaziar a lixeira depois de uma varredura, e as entradas se acumulam sem nada para recolhê-las. Use o interruptor do painel ou <code translate="no" v-pre>plex_settings_ignore</code> para devolver a tarefa ao Plex.</p>
+<p>Essa chave só desliga a remoção do próprio zurg. Ela não devolve a configuração ao Plex. Com <code translate="no" v-pre>guard</code>, o zurg ainda grava <code translate="no" v-pre>autoEmptyTrash</code> como desligado, então o Plex continua sem esvaziar a lixeira depois de um scan da biblioteca, e as entradas se acumulam sem nada para recolhê-las. Use o interruptor do painel ou <code translate="no" v-pre>plex_settings_ignore</code> para devolver a tarefa ao Plex.</p>
 <h3 id="safety--corrected-under-guard-and-enforce">Segurança — corrigida em <code translate="no" v-pre>guard</code> e <code translate="no" v-pre>enforce</code></h3>
 <p>Esses itens fazem você perder dados, e não tempo. Por isso a política padrão os grava em vez de apenas avisar. Só o <code translate="no" v-pre>autoEmptyTrash</code> vem com o valor destrutivo. Os outros três já vêm com o padrão que o zurg quer e estão aqui para pegar um operador que tenha ativado algum deles.</p>
 <retype-table copy-text="| Preferência | Padrão do Plex | zurg quer | Motivo |
@@ -735,7 +735,7 @@ plex_settings_ignore:
 </table>
 </div>
 </retype-table>
-<h3 id="taste--always-reported-never-corrected">Hábitos — sempre reportados, nunca corrigidos</h3>
+<h3 id="taste--always-reported-never-corrected">Gosto — sempre reportado, nunca corrigido</h3>
 <p>Tem uma funcionalidade por trás de cada um desses, então o zurg mostra quanto cada valor custa e deixa a escolha com você. Desligar uma delas sem pedir tiraria algo que o operador consegue ver, e isso não cabe ao zurg, por mais banda que fosse economizada. Nas duas primeiras, a opção mais barata mantém a funcionalidade e move o trabalho para a janela de manutenção; nas demais, a escolha é entre a funcionalidade e a banda.</p>
 <retype-table copy-text="| Preferência | Padrão do Plex | Sugestão do zurg | Motivo |
 |---|---|---|---|

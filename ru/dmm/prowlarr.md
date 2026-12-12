@@ -4,7 +4,7 @@
 
 Prowlarr управляет индексатором в Sonarr и Radarr. Если вы используете только одно приложение, можно [добавить DMM напрямую](sonarr-radarr-indexer.md). В любом случае для загрузок используйте отдельный клиент, например [zurg](../zurg/guides/sonarr-radarr-torrents.md).
 
-## Посмотрите настройку {#watch-the-setup}
+## Смотрите настройку {#watch-the-setup}
 
 <iframe src="https://www.youtube-nocookie.com/embed/Kol1vlQkDk4" title="DMM · Prowlarr · Sonarr + Radarr" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 

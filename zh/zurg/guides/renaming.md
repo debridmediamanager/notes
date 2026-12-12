@@ -63,7 +63,7 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename
 
 通过挂载点没有与 `clear-rename` 对应的操作。把名称改回原始名称会保存这个名称，而不会删除覆盖设置。
 
-### 季度修复 {#the-season-fix}
+### 季数修复 {#the-season-fix}
 
 `GET /torrents/season-fix/plan` 和 `POST /torrents/season-fix/apply` 是一个批量重命名文件的功能，它依赖 Plex 自己的剧集匹配，适用于文件编号方式无法被任何程序解析的资源。plan 是只读的，会给出每个文件的跳过原因。apply 需要传入一个明确的 hash 列表，而不是一个“全部应用”的开关，这样你能确认自己看过的内容。
 

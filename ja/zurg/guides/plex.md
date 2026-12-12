@@ -80,8 +80,8 @@ rex を Plex Media Server と並べて使いますか、それとも Plex の代
 
 ## インフラとスクリプト {#infrastructure--scripts}
 - サンプルの Nginx vhost（Plex のトラフィックをプロキシする設定、`nginx/plex.conf`）。
-- `plex_update.sh` は `on_library_update: sh plex_update.sh "$@"` 用の参照版 partial-scan スクリプトです。`docker-compose.yml` と同じフォルダに置いてください。そのフォルダは `/config` にマウントされるので、スクリプトはすでにコンテナの中にあります。Windows では、フックは `/bin/sh` ではなく PowerShell 経由で実行されます（`pkg/script/script.go`）。そのため、このスクリプトは Windows では動きません。PowerShell 版の書き方は [Usenet → Point Plex at it](usenet.md#6-point-plex-at-it) を見てください。
-- `integration/plex_integration.sh` は `make integration-test` と `make integration-test-media` で実行されます。Plex サーバーがないホストでは、大きめの警告を出してスキップします。そのため、終了コードだけでなく出力をよく読んでください。`scripts/plex-e2e-test.sh` は単独で動く再生チェックで、`config.yml` から `plex_server_url`/`plex_token` を読み取ります。
+- `plex_update.sh` は `on_library_update: sh plex_update.sh "$@"` 用の参照版の部分スキャンスクリプトです。`docker-compose.yml` と同じフォルダに置いてください。そのフォルダは `/config` にマウントされるので、スクリプトはすでにコンテナの中にあります。Windows では、フックは `/bin/sh` ではなく PowerShell 経由で実行されます（`pkg/script/script.go`）。そのため、このスクリプトは Windows では動きません。PowerShell 版の書き方は [Usenet → Point Plex at it](usenet.md#6-point-plex-at-it) を見てください。
+- `integration/plex_integration.sh` は `make integration-test` と `make integration-test-media` で実行されます。Plex サーバーがないホストでは、大きめの警告を出してスキップします。そのため、終了コードではなく出力を読んでください。`scripts/plex-e2e-test.sh` は単独で動く再生チェックで、`config.yml` から `plex_server_url`/`plex_token` を読み取ります。
 
 ## 推奨されるPlexの設定 {#recommended-plex-settings}
 
@@ -115,7 +115,7 @@ plex_settings_ignore:
 
 `autoEmptyTrash` を off にすると、ひとつの作業が途中で止まってしまいます。Plex は、ファイルがなくなったエントリを消さないよう指示されています。zurg の削除機能も長い間オプトインだったため、初期状態ではライブラリに古いエントリがたまり続け、それを片付ける仕組みがありませんでした。どちらも間違っていたわけではなく、このすき間は実際にありました。ファイルをライブラリのフォルダ間で移動すると、古いエントリが永久に残ってしまう、というのがその典型例です。
 
-zurg は、以前手放した仕事を再び引き受けるようになりました。`plex_trash_sweep_every_mins` を未設定のままにすると、[trash sweep](../internals/plex-trash-sweep.md) が60分ごとにエントリを削除します。ただし、ほかに削除を行うものがない場合に限ります。`plex_settings_policy` が `off` か `warn` になっている場合、または `autoEmptyTrash` が `plex_settings_ignore` に入っている場合は、Plex がごみ箱を自分で空にしているので、zurg は手を引いて Plex に任せます。同じライブラリに収集役が二つあると、その食い違いがそのまま削除につながってしまうからです。
+zurg は、Plex から取り上げた仕事を自ら引き受けるようになりました。`plex_trash_sweep_every_mins` を未設定のままにすると、[trash sweep](../internals/plex-trash-sweep.md) が60分ごとにエントリを削除します。ただし、ほかに削除を行うものがない場合に限ります。`plex_settings_policy` が `off` か `warn` になっている場合、または `autoEmptyTrash` が `plex_settings_ignore` に入っている場合は、Plex がごみ箱を自分で空にしているので、zurg は手を引いて Plex に任せます。同じライブラリに収集役が二つあると、その食い違いがそのまま削除につながってしまうからです。
 
 sweep は Plex 自身の削除よりずっと控えめです。そこが、こちらを優先して使う理由です。一度に一件だけ削除し、ファイルがまだ存在するエントリは削除しません。また、その時点で読み込めているマウントからのみ動作します。1回の実行で最大50件、かつごみ箱の10%までに制限されます。判定が付かないエントリは、削除前に14日間は壊れたものとして表示され続けます。さらに、`plex_database_path` の設定が必要なので、Plex がこのホスト上にある場合にのみ動きます。zurg 自身がマウントを動かしている必要もあります（`rclone_enabled` と `mount_path` を設定）。zurg は、Plex が入れる `Plex SQLite` プログラムを使ってそのデータベースを読みます。Linux、macOS、Windows の各 Plex インストーラーが配置する場所を自動で見つけるので、設定すべきキーは `plex_database_path` だけです:
 
@@ -168,7 +168,7 @@ plex_database_path: 'C:\Users\YOU\AppData\Local\Plex Media Server\Plug-in Suppor
 
 ### 帯域幅 — `enforce` の下でのみ修正 {#bandwidth--corrected-under-enforce-only}
 
-以下のそれぞれは、結果を誰も見ないのに、Plex にファイル全体をデコードさせます。ローカルストレージなら無害ですが、debrid マウント越しだと、1バイトごとがプロバイダーへのリクエストになり、ライブラリ全体で実行されてしまいます。出力が実際に見える解析（シーク時のプレビュー、チャプター画像、音量レベル調整、ソニック分析）は、代わりに下の taste tier に置かれ、`enforce` の対象にはなりません。
+以下のそれぞれは、結果を誰も見ないのに、Plex にファイル全体をデコードさせます。ローカルストレージなら無害ですが、debrid マウント越しだと、1バイトごとがプロバイダーへのリクエストになり、ライブラリ全体で実行されてしまいます。出力が実際に見える解析（シーク時のプレビュー、チャプター画像、音量レベル調整、ソニック分析）は、代わりに下の好みに関わる設定の階層（taste tier）に置かれ、`enforce` の対象にはなりません。
 
 | Preference | Plexのデフォルト | zurgの推奨値 |
 |---|---|---|
@@ -194,7 +194,7 @@ plex_database_path: 'C:\Users\YOU\AppData\Local\Plex Media Server\Plug-in Suppor
 
 ### メンテナンスウィンドウ {#the-maintenance-window}
 
-zurgは`ButlerStartHour`と`ButlerEndHour`には手を加えません。全員にとって正しい時間帯は存在しないからです。自分で設定する価値はあります。Plexのデフォルトは02:00〜05:00ですが、視聴する時間帯と重なると、メンテナンス作業がすべて止まってしまいます。帯域幅のティアで残ったものは、この時間帯の中で実行されます。
+zurgは`ButlerStartHour`と`ButlerEndHour`には手を加えません。全員にとって正しい時間帯は存在しないからです。自分で設定する価値はあります。Plexのデフォルトは02:00〜05:00ですが、視聴する時間帯と重なると、メンテナンス作業のたびに再生が止まってしまいます。帯域幅のティアで残ったものは、この時間帯の中で実行されます。
 
 ### 処理中のパスを停止する {#stopping-a-pass-already-in-flight}
 

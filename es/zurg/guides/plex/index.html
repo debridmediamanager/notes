@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850428672164">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429761122">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850428672164" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850429761122" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850428672164" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429761122" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850428672164" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850428672164" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429761122" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429761122" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -456,7 +456,7 @@
 <li>Flujo del panel web: <code translate="no" v-pre>/plex/auth</code> crea una sesión PIN (<code translate="no" v-pre>pkg/plex/auth.go</code>, <code translate="no" v-pre>CreatePlexAuthURL</code>), la guarda en <code translate="no" v-pre>pkg/plex/auth_session.go</code> (limpieza automática a los 10 min, revisión cada 5), y consulta si ya se completó en <code translate="no" v-pre>/plex/auth/status</code> (<code translate="no" v-pre>PollForAuthToken</code>, 60 intentos cada 5 s antes de agotar el tiempo).</li>
 <li><code translate="no" v-pre>/plex/callback</code> muestra una página de progreso que, una vez autorizada, llama a <code translate="no" v-pre>/plex/servers</code> para listar los servidores y a <code translate="no" v-pre>/plex/server</code> para elegir uno (<code translate="no" v-pre>internal/handlers/dashboard/dashboard.go</code>).</li>
 <li>Descubrimiento de servidores (<code translate="no" v-pre>pkg/plex/auth.go</code>): obtiene los recursos de Plex con los endpoints HTTP y HTTPS, filtra el relay si existe una conexión directa, gestiona direcciones IPv6 y prueba <code translate="no" v-pre>/identity</code> de cada entrada (con la verificación TLS desactivada). Solo se consideran los servidores <strong>propiedad</strong> de la cuenta (<code translate="no" v-pre>device.Owned</code>, <code translate="no" v-pre>auth.go</code>); los compartidos nunca aparecen. Las entradas que fallan la prueba se eliminan de la respuesta en lugar de devolverse con <code translate="no" v-pre>last_error</code> definido (<code translate="no" v-pre>enrichServersWithIdentity</code>, <code translate="no" v-pre>auth.go</code>).</li>
-<li>Al elegir un servidor se escriben <code translate="no" v-pre>plex_server_url</code> y <code translate="no" v-pre>plex_token</code> en la configuración, se reinicia el cliente de Plex, se (re)inicia el programador del matcher, se dispara un match trigger y se actualiza la caché del estado del panel (<code translate="no" v-pre>HandlePlexServerSelect</code>, <code translate="no" v-pre>internal/handlers/dashboard/dashboard.go</code>). <code translate="no" v-pre>/plex/logout</code> borra los valores guardados y la caché de estado.</li>
+<li>Al elegir un servidor se escriben <code translate="no" v-pre>plex_server_url</code> y <code translate="no" v-pre>plex_token</code> en la configuración, se reinicia el cliente de Plex, se (re)inicia el programador del matcher, se dispara una ejecución del emparejamiento y se actualiza la caché del estado del panel (<code translate="no" v-pre>HandlePlexServerSelect</code>, <code translate="no" v-pre>internal/handlers/dashboard/dashboard.go</code>). <code translate="no" v-pre>/plex/logout</code> borra los valores guardados y la caché de estado.</li>
 </ul>
 <h2 id="plex-client-capabilities-pkgplexclientgo">Capacidades del cliente de Plex (<code translate="no" v-pre>pkg/plex/client.go</code>)</h2>
 <ul>
@@ -516,7 +516,7 @@
 </ul>
 <h2 id="dashboard--api-endpoints-internalhandlersroutergo-internalhandlersdashboard">Panel y endpoints de la API (<code translate="no" v-pre>internal/handlers/router.go</code>, <code translate="no" v-pre>internal/handlers/dashboard</code>)</h2>
 <ul>
-<li>Routes: <code translate="no" v-pre>/plex/auth</code>, <code translate="no" v-pre>/plex/callback</code>, <code translate="no" v-pre>/plex/auth/status</code>, <code translate="no" v-pre>/plex/servers</code>, <code translate="no" v-pre>/plex/server</code>, <code translate="no" v-pre>/plex/logout</code>, <code translate="no" v-pre>/plex/match-torrents</code>, <code translate="no" v-pre>/plex/match-torrents/status</code>, <code translate="no" v-pre>/plex/scan/{sectionKey}</code>, <code translate="no" v-pre>/plex/scan-all</code>, <code translate="no" v-pre>/plex-stats</code>, <code translate="no" v-pre>/plex-stats/data</code>, <code translate="no" v-pre>/plex-stats/image</code>, <code translate="no" v-pre>/manage/{hash}/plex-match</code>.</li>
+<li>Rutas: <code translate="no" v-pre>/plex/auth</code>, <code translate="no" v-pre>/plex/callback</code>, <code translate="no" v-pre>/plex/auth/status</code>, <code translate="no" v-pre>/plex/servers</code>, <code translate="no" v-pre>/plex/server</code>, <code translate="no" v-pre>/plex/logout</code>, <code translate="no" v-pre>/plex/match-torrents</code>, <code translate="no" v-pre>/plex/match-torrents/status</code>, <code translate="no" v-pre>/plex/scan/{sectionKey}</code>, <code translate="no" v-pre>/plex/scan-all</code>, <code translate="no" v-pre>/plex-stats</code>, <code translate="no" v-pre>/plex-stats/data</code>, <code translate="no" v-pre>/plex-stats/image</code>, <code translate="no" v-pre>/manage/{hash}/plex-match</code>.</li>
 <li>El panel muestra la información y el estado del servidor de Plex mediante <code translate="no" v-pre>PlexStatusFetcher</code>, con dos temporizadores: cada 30 s actualiza las sesiones de streaming, las transcodificaciones, el ancho de banda y las actividades del servidor (<code translate="no" v-pre>GetStreamingSessions</code>/<code translate="no" v-pre>GetTranscodeSessions</code>/<code translate="no" v-pre>GetServerActivitiesDetails</code>); cada 5 minutos hace una actualización completa que también vuelve a leer la identidad (<code translate="no" v-pre>GetServerIdentityOnly</code>), las secciones de la biblioteca y el número de elementos de cada sección. Las actividades de escaneo se cruzan con la lista de torrents por nombre de archivo, para que el panel pueda enlazar una actividad con el hash de un torrent.</li>
 <li>Los endpoints de escaneo de una sección o de todas las secciones encolan una actualización <strong>completa</strong> de la sección (<code translate="no" v-pre>RefreshSection(key, nil)</code>, sin ruta) para una o todas las secciones; no tocan los archivos STRM ni disparan efectos secundarios en la biblioteca (<code translate="no" v-pre>HandlePlexScan</code>/<code translate="no" v-pre>HandlePlexScanAll</code>).</li>
 </ul>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850428728040">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429794241">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850428728040" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850429794241" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850428728040" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429794241" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850428728040" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850428728040" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429794241" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429794241" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -537,8 +537,8 @@
 <h2 id="infrastructure--scripts">インフラとスクリプト</h2>
 <ul>
 <li>サンプルの Nginx vhost（Plex のトラフィックをプロキシする設定、<code translate="no" v-pre>nginx/plex.conf</code>）。</li>
-<li><code translate="no" v-pre>plex_update.sh</code> は <code translate="no" v-pre>on_library_update: sh plex_update.sh &quot;$@&quot;</code> 用の参照版 partial-scan スクリプトです。<code translate="no" v-pre>docker-compose.yml</code> と同じフォルダに置いてください。そのフォルダは <code translate="no" v-pre>/config</code> にマウントされるので、スクリプトはすでにコンテナの中にあります。Windows では、フックは <code translate="no" v-pre>/bin/sh</code> ではなく PowerShell 経由で実行されます（<code translate="no" v-pre>pkg/script/script.go</code>）。そのため、このスクリプトは Windows では動きません。PowerShell 版の書き方は <a href="../usenet/#6-point-plex-at-it">Usenet → Point Plex at it</a> を見てください。</li>
-<li><code translate="no" v-pre>integration/plex_integration.sh</code> は <code translate="no" v-pre>make integration-test</code> と <code translate="no" v-pre>make integration-test-media</code> で実行されます。Plex サーバーがないホストでは、大きめの警告を出してスキップします。そのため、終了コードだけでなく出力をよく読んでください。<code translate="no" v-pre>scripts/plex-e2e-test.sh</code> は単独で動く再生チェックで、<code translate="no" v-pre>config.yml</code> から <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> を読み取ります。</li>
+<li><code translate="no" v-pre>plex_update.sh</code> は <code translate="no" v-pre>on_library_update: sh plex_update.sh &quot;$@&quot;</code> 用の参照版の部分スキャンスクリプトです。<code translate="no" v-pre>docker-compose.yml</code> と同じフォルダに置いてください。そのフォルダは <code translate="no" v-pre>/config</code> にマウントされるので、スクリプトはすでにコンテナの中にあります。Windows では、フックは <code translate="no" v-pre>/bin/sh</code> ではなく PowerShell 経由で実行されます（<code translate="no" v-pre>pkg/script/script.go</code>）。そのため、このスクリプトは Windows では動きません。PowerShell 版の書き方は <a href="../usenet/#6-point-plex-at-it">Usenet → Point Plex at it</a> を見てください。</li>
+<li><code translate="no" v-pre>integration/plex_integration.sh</code> は <code translate="no" v-pre>make integration-test</code> と <code translate="no" v-pre>make integration-test-media</code> で実行されます。Plex サーバーがないホストでは、大きめの警告を出してスキップします。そのため、終了コードではなく出力を読んでください。<code translate="no" v-pre>scripts/plex-e2e-test.sh</code> は単独で動く再生チェックで、<code translate="no" v-pre>config.yml</code> から <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> を読み取ります。</li>
 </ul>
 <h2 id="recommended-plex-settings">推奨されるPlexの設定</h2>
 <p>Plex のデフォルトは、ローカルディスクが常にあって、いつでも読めることを前提にしています。zurg のマウントはどちらにも当てはまりません。中身はプロバイダから HTTP 経由で届き、rclone が再接続する間は一時的に読めなくなることがあります。そのため、Plex のデフォルトのいくつかはこの状況では逆効果になります。</p>
@@ -558,7 +558,7 @@ plex_settings_ignore:
 <p>安全に関わる設定を無視する場合は、自己責任になります。zurg はそのことを毎回の更新ではなく、起動時に一度だけ知らせます。特に <code translate="no" v-pre>autoEmptyTrash</code> は、スキャン中にマウントが一時的に不安定になったときにライブラリを空にしてしまう設定です。これを無視すると、クリーンアップの作業も Plex 側に任されることになります。詳しくは下記を参照してください。</p>
 <h3 id="who-empties-the-trash">ゴミ箱を空にするのは誰か</h3>
 <p><code translate="no" v-pre>autoEmptyTrash</code> を off にすると、ひとつの作業が途中で止まってしまいます。Plex は、ファイルがなくなったエントリを消さないよう指示されています。zurg の削除機能も長い間オプトインだったため、初期状態ではライブラリに古いエントリがたまり続け、それを片付ける仕組みがありませんでした。どちらも間違っていたわけではなく、このすき間は実際にありました。ファイルをライブラリのフォルダ間で移動すると、古いエントリが永久に残ってしまう、というのがその典型例です。</p>
-<p>zurg は、以前手放した仕事を再び引き受けるようになりました。<code translate="no" v-pre>plex_trash_sweep_every_mins</code> を未設定のままにすると、<a href="../../internals/plex-trash-sweep/">trash sweep</a> が60分ごとにエントリを削除します。ただし、ほかに削除を行うものがない場合に限ります。<code translate="no" v-pre>plex_settings_policy</code> が <code translate="no" v-pre>off</code> か <code translate="no" v-pre>warn</code> になっている場合、または <code translate="no" v-pre>autoEmptyTrash</code> が <code translate="no" v-pre>plex_settings_ignore</code> に入っている場合は、Plex がごみ箱を自分で空にしているので、zurg は手を引いて Plex に任せます。同じライブラリに収集役が二つあると、その食い違いがそのまま削除につながってしまうからです。</p>
+<p>zurg は、Plex から取り上げた仕事を自ら引き受けるようになりました。<code translate="no" v-pre>plex_trash_sweep_every_mins</code> を未設定のままにすると、<a href="../../internals/plex-trash-sweep/">trash sweep</a> が60分ごとにエントリを削除します。ただし、ほかに削除を行うものがない場合に限ります。<code translate="no" v-pre>plex_settings_policy</code> が <code translate="no" v-pre>off</code> か <code translate="no" v-pre>warn</code> になっている場合、または <code translate="no" v-pre>autoEmptyTrash</code> が <code translate="no" v-pre>plex_settings_ignore</code> に入っている場合は、Plex がごみ箱を自分で空にしているので、zurg は手を引いて Plex に任せます。同じライブラリに収集役が二つあると、その食い違いがそのまま削除につながってしまうからです。</p>
 <p>sweep は Plex 自身の削除よりずっと控えめです。そこが、こちらを優先して使う理由です。一度に一件だけ削除し、ファイルがまだ存在するエントリは削除しません。また、その時点で読み込めているマウントからのみ動作します。1回の実行で最大50件、かつごみ箱の10%までに制限されます。判定が付かないエントリは、削除前に14日間は壊れたものとして表示され続けます。さらに、<code translate="no" v-pre>plex_database_path</code> の設定が必要なので、Plex がこのホスト上にある場合にのみ動きます。zurg 自身がマウントを動かしている必要もあります（<code translate="no" v-pre>rclone_enabled</code> と <code translate="no" v-pre>mount_path</code> を設定）。zurg は、Plex が入れる <code translate="no" v-pre>Plex SQLite</code> プログラムを使ってそのデータベースを読みます。Linux、macOS、Windows の各 Plex インストーラーが配置する場所を自動で見つけるので、設定すべきキーは <code translate="no" v-pre>plex_database_path</code> だけです:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux">
@@ -686,7 +686,7 @@ plex_settings_ignore:
 <p>すべてのプラットフォームで A のイベントは届きました。同じ実行内で、ネイティブのファイルシステム（APFS、NTFS）を使った対照実験でも同じイベントが出たため、監視の仕組みは正しく動いていました。どのプラットフォームも B のイベントは届きませんでしたが、ディレクトリのキャッシュが切れたあとには、マウント越しにファイルが見えていました。</p>
 <p>つまり、問題の起きかたは説明していたものと逆でした。イベント駆動の更新が発火するのは、マウント<em>経由</em>の書き込みのとき、たとえば *arr のインポートがまだ組み立て中のディレクトリに届いたときです。一方で、そもそもスキャンが必要な理由であるサーバー側の変更では、まったく発火しません。イベントが信頼できないわけではありません。debrid マウントで起きていることのうち、間違った半分を報告しているのです。</p>
 <h3 id="bandwidth--corrected-under-enforce-only">帯域幅 — <code translate="no" v-pre>enforce</code> の下でのみ修正</h3>
-<p>以下のそれぞれは、結果を誰も見ないのに、Plex にファイル全体をデコードさせます。ローカルストレージなら無害ですが、debrid マウント越しだと、1バイトごとがプロバイダーへのリクエストになり、ライブラリ全体で実行されてしまいます。出力が実際に見える解析（シーク時のプレビュー、チャプター画像、音量レベル調整、ソニック分析）は、代わりに下の taste tier に置かれ、<code translate="no" v-pre>enforce</code> の対象にはなりません。</p>
+<p>以下のそれぞれは、結果を誰も見ないのに、Plex にファイル全体をデコードさせます。ローカルストレージなら無害ですが、debrid マウント越しだと、1バイトごとがプロバイダーへのリクエストになり、ライブラリ全体で実行されてしまいます。出力が実際に見える解析（シーク時のプレビュー、チャプター画像、音量レベル調整、ソニック分析）は、代わりに下の好みに関わる設定の階層（taste tier）に置かれ、<code translate="no" v-pre>enforce</code> の対象にはなりません。</p>
 <retype-table copy-text="| Preference | Plexのデフォルト | zurgの推奨値 |
 |---|---|---|
 | `ButlerTaskDeepMediaAnalysis` | `1` | `0` |
@@ -801,7 +801,7 @@ plex_settings_ignore:
 </div>
 </retype-table>
 <h3 id="the-maintenance-window">メンテナンスウィンドウ</h3>
-<p>zurgは<code translate="no" v-pre>ButlerStartHour</code>と<code translate="no" v-pre>ButlerEndHour</code>には手を加えません。全員にとって正しい時間帯は存在しないからです。自分で設定する価値はあります。Plexのデフォルトは02:00〜05:00ですが、視聴する時間帯と重なると、メンテナンス作業がすべて止まってしまいます。帯域幅のティアで残ったものは、この時間帯の中で実行されます。</p>
+<p>zurgは<code translate="no" v-pre>ButlerStartHour</code>と<code translate="no" v-pre>ButlerEndHour</code>には手を加えません。全員にとって正しい時間帯は存在しないからです。自分で設定する価値はあります。Plexのデフォルトは02:00〜05:00ですが、視聴する時間帯と重なると、メンテナンス作業のたびに再生が止まってしまいます。帯域幅のティアで残ったものは、この時間帯の中で実行されます。</p>
 <h3 id="stopping-a-pass-already-in-flight">処理中のパスを停止する</h3>
 <p>設定を変えても、反映されるのは<em>これから</em>始まる実行だけで、すでに動いている実行には影響しません。Plex Media Server はスキャナーの子プロセスを何度でも起動し直すので、それらを終了させても意味がありません:</p>
 <doc-tabs>
