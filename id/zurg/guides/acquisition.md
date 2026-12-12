@@ -1,6 +1,6 @@
 # Sumber akuisisi {#acquisition-sources}
 
-Watchlist Plex kamu, [daftar wanted DMM](#dmm-wanted-list), [Seerr](https://github.com/seerr-team/seerr)
+Watchlist Plex kamu, [daftar keinginan DMM](#dmm-wanted-list), [Seerr](https://github.com/seerr-team/seerr)
 [Radarr](https://radarr.video) dan [Sonarr](https://sonarr.tv) memakai satu mesin akuisisi. Mesin ini melacak progres,
 percobaan ulang, dan konfirmasi. Hasil Newznab menjadi NZB untuk backend Usenet zurg. Hasil Torznab
 menjadi info hash untuk akun debrid. Lihat [Newznab dan Torznab](#newznab-and-torznab).
@@ -74,7 +74,7 @@ acquisition:
       check_every_secs: 60
 ```
 
-Jalankan ini di instance zurg dengan provider `nzb` atau akun `torbox_nzb` (TorBox Pro), akun debrid yang menerima torrent, atau keduanya. NZB dari indexer Newznab masuk ke direktori `nzbs/`. Akun `torbox_nzb` tidak punya news server untuk dicek; unduhan di sana dicek dari apakah TorBox sudah mengambilnya. Torrent dari indexer Torznab dikirim ke akun debrid. Torrent hanya ditambahkan kalau akun itu sudah punya cache-nya. Tanpa salah satu dari kedua jenis akun, sumbernya tidak akan jalan. Halaman acquisition menjelaskan alasannya. Plex perlu `plex_token` yang sudah ada. Seerr perlu base URL dan API key-nya sendiri, terpisah dari pengaturan Plex di zurg. Subpath URL dan URL yang berakhir dengan `/api/v1` didukung. Radarr perlu base URL-nya (URL base seperti `/radarr` dan `/api/v3` di akhir boleh saja), API key-nya dari **Settings > General**, dan `library_path` kalau zurg ter-mount di path yang berbeda: lihat [Perilaku Radarr](#radarr-behavior). Sonarr memakai tiga pengaturan yang sama: lihat [Perilaku Sonarr](#sonarr-behavior).
+Jalankan ini di instance zurg dengan provider `nzb` atau akun `torbox_nzb` (TorBox Pro), akun debrid yang menerima torrent, atau keduanya. NZB dari indexer Newznab masuk ke direktori `nzbs/`. Akun `torbox_nzb` tidak punya news server untuk dicek; unduhan di sana dicek dari apakah TorBox sudah mengambilnya. Torrent dari indexer Torznab dikirim ke akun debrid. Torrent hanya ditambahkan kalau akun itu sudah punya cache-nya. Kalau tidak ada satu pun dari kedua jenis akun, sumbernya tidak akan jalan. Halaman acquisition menjelaskan alasannya. Plex perlu `plex_token` yang sudah ada. Seerr perlu base URL dan API key-nya sendiri, terpisah dari pengaturan Plex di zurg. Subpath URL dan URL yang berakhir dengan `/api/v1` didukung. Radarr perlu base URL-nya (URL base seperti `/radarr` dan `/api/v3` di akhir boleh saja), API key-nya dari **Settings > General**, dan `library_path` kalau Radarr melihat mount zurg di path yang berbeda: lihat [Perilaku Radarr](#radarr-behavior). Sonarr memakai tiga pengaturan yang sama: lihat [Perilaku Sonarr](#sonarr-behavior).
 
 Keduanya dibaca saat zurg start, sama seperti bagian block lainnya. `indexer_concurrency` mencakup pencarian dan unduhan NZB sekaligus, karena indexer membatasi key-nya, bukan endpoint-nya. API key indexer sering dipakai bersama, dan tiga panggilan per key adalah angka yang terbukti aman untuk key yang juga melayani aplikasi lain.
 
@@ -108,7 +108,7 @@ Release yang diprioritaskan tidak pernah mendahului resolusi. Dengan `quality: b
 
 Ini berlaku untuk semua source, dan untuk hasil Usenet maupun torrent. Dengan source `radarr` atau `sonarr`, profil tetap harus menerima release yang diprioritaskan. Kalau Radarr atau Sonarr memakai zurg sebagai download client, mereka yang memilih release sendiri, dan `prefer_words` tidak berlaku di sana. Kalau tidak ingin memprioritaskan apa pun, cukup hapus opsi ini.
 
-Release film juga tidak pernah diambil kalau tahun di namanya selisih lebih dari satu dari tahun film tersebut, apa pun source-nya. Beberapa indexer kadang salah menaruh posting film di bawah IMDb id film lain. Misalnya, DrunkenSlug menaruh The Aswang Chronicles (2012) di bawah sekuelnya tahun 2014. Nama tanpa tahun tidak ditolak karena alasan ini. Untuk wanted list DMM, yang mengirim semua judul yang dikenal untuk sebuah film (judul asli, judul alternatif, dan terjemahan), release yang namanya tidak memuat salah satu judul itu secara utuh juga ditolak. Contohnya, DrunkenSlug menaruh Przesluchanie (1982) di bawah An Affair (1982), dan `Rocky.2015` bukan *Rocky Horror Show Live*. Nama boleh berhenti di tempat subjudul dimulai, yaitu setelah titik dua atau tanda hubung dengan spasi, jadi `Diana.2021` cocok dengan *Diana: The Musical*. Huruf beraksen dan umlaut cocok dalam kedua bentuk, jadi `Les.Miserables` dan `Verwuenscht.nochmal` juga dihitung.
+Release film juga tidak pernah diambil kalau tahun di namanya selisih lebih dari satu dari tahun film tersebut, apa pun source-nya. Beberapa indexer kadang salah menaruh posting film di bawah IMDb id film lain. Misalnya, DrunkenSlug menaruh The Aswang Chronicles (2012) di bawah sekuelnya tahun 2014. Nama tanpa tahun tidak ditolak karena alasan ini. Untuk daftar keinginan DMM, yang mengirim semua judul yang dikenal untuk sebuah film (judul asli, judul alternatif, dan terjemahan), release yang namanya tidak memuat salah satu judul itu secara utuh juga ditolak. Contohnya, DrunkenSlug menaruh Przesluchanie (1982) di bawah An Affair (1982), dan `Rocky.2015` bukan *Rocky Horror Show Live*. Nama boleh berhenti di tempat subjudul dimulai, yaitu setelah titik dua atau tanda hubung dengan spasi, jadi `Diana.2021` cocok dengan *Diana: The Musical*. Huruf beraksen dan umlaut cocok dalam kedua bentuk, jadi `Les.Miserables` dan `Verwuenscht.nochmal` juga dihitung.
 
 Cara nama dicocokkan:
 
@@ -183,7 +183,7 @@ acquisition:
 
 Track komentar dan track audio deskripsi tidak dihitung sebagai audio film, dan subtitle komentar tidak dihitung sebagai subtitle film. Ini termasuk komentar yang hanya disebut di judulnya, seperti "Commentary by Bong Joon Ho" pada Parasite. Track subtitle yang berjudul forced (forzados, forcés), tanda atau lagu tidak dihitung sebagai subtitle. Flag forced saja tidak membuat track dikeluarkan: remux film asing biasanya menandai subtitle Inggris penuhnya sebagai forced supaya pemutar tetap menampilkannya.
 
-Hanya file video utama dari rilis yang dinilai, yaitu yang durasinya minimal seperlima dari yang terpanjang. Extras sering punya lebih sedikit dub dibanding film. Dalam season pack, setiap episode harus punya bahasa tersebut.
+Hanya file video utama dari rilis yang dinilai, yaitu yang durasinya minimal seperlima dari yang terpanjang. Materi ekstra sering punya lebih sedikit dub dibanding film. Dalam season pack, setiap episode harus punya bahasa tersebut.
 
 Rilis yang disingkirkan karena bahasa tetap disingkirkan selama 30 hari, sama seperti dead post, bahkan jika kamu mengubah bahasanya.
 
@@ -197,11 +197,11 @@ Sponsor DMM menambahkan film dan serial ke daftar keinginan dengan tombol **Want
 - **Ke mana diarahkan.** Sama seperti sumber lain: NZB dari indexer Newznab ke backend Usenet instance ini, atau torrent dari indexer Torznab ke akun debrid yang sudah punya file itu di cache, tergantung mana yang diprioritaskan `prefer` lebih dulu. `quality`, `max_size_gb` (per episode untuk pack musim), `exclude_words`, dan [bahasa](#choosing-by-audio-and-subtitle-language) berlaku, begitu juga `max_season_size_gb` jika kamu menulisnya.
 - **Indexer.** Jika tidak ada indexer yang ditulis di bawah `acquisition:`, `watchlist:`, atau `stremio:`, kunci ini juga mencari di indexer milik DMM: indexer Usenet-nya dan torrent yang diketahuinya ada di Real-Debrid atau AllDebrid (`/api/torznab/cached`). Menulis indexer apa pun akan menggantikan keduanya.
 - **Konfirmasi.** Setelah pengambilan film diperiksa, zurg memberi tahu DMM, dan film itu keluar dari daftar yang dibaca zurg, kecuali jika menunggu peningkatan atau salinan lain darinya (lihat di bawah); `/wanted` menunjukkan kapan itu terjadi. Serial tetap ada di daftar dan terus diikuti sampai kamu menghapusnya di sana. Menghapus judul akan menghentikan pekerjaan untuknya.
-- **Peningkatan kualitas.** Film yang nama rilisnya menyebut resolusi di bawah yang dituju `quality` (2160p untuk `best` dan `4k`, 1080p untuk `1080p`, 720p untuk `720p`) tetap ada di daftar. zurg mengambil rilis yang menyebut resolusi lebih tinggi daripada salinan yang dimilikinya saat rilis itu keluar, sampai zurg memegang yang lebih baik. Setelah salinan yang lebih baik lolos pemeriksaan, salinan lama dihapus jika zurg yang mengambilnya, mulai dari nightly 2026-10-30: torrent dari akun tempat zurg menambahkannya, atau NZB dari folder pantau. Salinan yang sudah milikmu sejak awal tetap disimpan, begitu juga salinan yang sudah punya bagian di bawah `__magic__`, misalnya karena impor Radarr. Rilis yang namanya tidak menyebut resolusi tidak pernah ditingkatkan, dan `quality: smallest` tidak meningkatkan apa pun. Sampai rilis yang lebih baik muncul, film dicari sekitar seminggu sekali, dan tidak pernah di-[parkir](#persistence-and-recovery). Fitur ini aktif secara default; `upgrades: false` di blok `acquisition:` mematikannya.
+- **Peningkatan kualitas.** Film yang nama rilisnya menyebut resolusi di bawah yang dituju `quality` (2160p untuk `best` dan `4k`, 1080p untuk `1080p`, 720p untuk `720p`) tetap ada di daftar. zurg mengambil rilis yang menyebut resolusi lebih tinggi daripada salinan yang dimilikinya saat rilis itu keluar, sampai zurg memegang salinan di resolusi yang dituju itu. Setelah salinan yang lebih baik lolos pemeriksaan, salinan lama dihapus jika zurg yang mengambilnya, mulai dari nightly 2026-10-30: torrent dari akun tempat zurg menambahkannya, atau NZB dari folder pantau. Salinan yang sudah milikmu sejak awal tetap disimpan, begitu juga salinan yang sudah punya bagian di bawah `__magic__`, misalnya karena impor Radarr. Rilis yang namanya tidak menyebut resolusi tidak pernah ditingkatkan, dan `quality: smallest` tidak meningkatkan apa pun. Sampai rilis yang lebih baik muncul, film dicari sekitar seminggu sekali, dan tidak pernah di-[parkir](#persistence-and-recovery). Fitur ini aktif secara default; `upgrades: false` di blok `acquisition:` mematikannya.
 - **Satu salinan di tiap beberapa resolusi.** Dengan `quality` ditulis sebagai daftar, misalnya `[1080p, 4k]`, setiap film disimpan satu salinan untuk tiap resolusi di dalamnya. Lihat [satu salinan di tiap beberapa resolusi](#a-copy-at-each-of-several-resolutions).
 - **Tanpa akun pengambilan.** Instance tanpa provider `nzb`, tanpa akun `torbox_nzb` (TorBox Pro), dan tanpa akun debrid yang menerima torrent tidak membaca daftar ini.
 
-**Dua zurg dengan kunci yang sama akan mengambil setiap judul.** Keduanya membaca daftar yang sama, jadi jalankan daftar keinginan di salah satunya dan matikan di yang lain dengan menuliskannya sebagai disabled:
+**Dua zurg dengan kunci yang sama keduanya mengambil setiap judul.** Keduanya membaca daftar yang sama, jadi jalankan daftar keinginan di salah satunya dan matikan di yang lain dengan menuliskannya sebagai disabled:
 
 ```yaml
 acquisition:
@@ -211,11 +211,11 @@ acquisition:
       enabled: false
 ```
 
-Sponsorship yang sudah berakhir atau kunci yang direset akan menghentikan daftar ini. zurg mencatat peringatan bahwa DMM menolak `dmm_api_key` dan mencoba lagi satu jam kemudian, atau langsung saat kamu mengisi kunci baru. Yang sudah diambil tetap ada di perpustakaanmu.
+Status sponsor yang sudah berakhir atau kunci yang direset akan menghentikan daftar ini. zurg mencatat peringatan bahwa DMM menolak `dmm_api_key` dan mencoba lagi satu jam kemudian, atau langsung saat kamu mengisi kunci baru. Yang sudah diambil tetap ada di perpustakaanmu.
 
 ### Satu salinan untuk tiap beberapa resolusi {#a-copy-at-each-of-several-resolutions}
 
-Tulis `quality` sebagai list supaya ada satu salinan setiap film di wanted list untuk tiap resolusi, misalnya supaya TV 1080p bisa memutar salinan 1080p tanpa file 4K perlu ditranskode:
+Tulis `quality` sebagai list supaya ada satu salinan setiap film di daftar keinginan untuk tiap resolusi, misalnya supaya TV 1080p bisa memutar salinan 1080p tanpa file 4K perlu ditranskode:
 
 ```yaml
 acquisition:
@@ -234,7 +234,7 @@ Film yang hanya rilis dalam 2160p langsung mendapat salinan 4K-nya, dan salinan 
 
 - **Isi list.** Dua atau lebih dari `4k` (atau `2160p`), `1080p`, dan `720p`, masing-masing sekali, dalam urutan dan huruf besar/kecil apa pun. zurg menolak start jika isinya lain dan menampilkan `acquisition.quality lists resolutions, each once: 4k, 1080p or 720p`. List berisi satu nilai dibaca sebagai nilai itu, jadi `[1080p]` sama dengan `quality: 1080p` dan hanya punya satu salinan; tulis `4k` di sana, karena `[2160p]` ditolak.
 - **Hanya di blok `acquisition:`.** `quality` di bawah `watchlist:` berupa satu nilai; list di sana membuat zurg tidak bisa start. Pengaturan quality di halaman config hanya mengedit `watchlist.quality`, dan tidak berpengaruh apa-apa selama `acquisition.quality` ditulis.
-- **Hanya film di wanted list DMM.** Serial di list itu, dan semua sumber lain, tetap mendapat satu salinan, dipilih seolah `quality` hanya menyebut resolusi tertinggi di list: `[1080p, 4k]` berlaku seperti `quality: 4k` untuk mereka, dan `[720p, 1080p]` seperti `quality: 1080p`, yang tetap mengambil release 2160p jika tidak ada release 1080p.
+- **Hanya film di daftar keinginan DMM.** Serial di list itu, dan semua sumber lain, tetap mendapat satu salinan, dipilih seolah `quality` hanya menyebut resolusi tertinggi di list: `[1080p, 4k]` berlaku seperti `quality: 4k` untuk mereka, dan `[720p, 1080p]` seperti `quality: 1080p`, yang tetap mengambil release 2160p jika tidak ada release 1080p.
 - **Dengan `upgrades: false`** setiap salinan menyimpan release pertama yang diambilnya. Selama baru ada 720p, kedua salinan adalah 720p itu selamanya.
 - **Film yang sudah diambil sebelum kamu menulis list** akan diambil ulang, satu salinan per resolusi. Salinan yang release terbaiknya sudah ada di library dipakai apa adanya. zurg tidak pernah menghapus salinan lama yang diambil sebelumnya: hapus sendiri jika salinan baru menggantikannya.
 - **Kembali ke satu nilai** membiarkan salinan tetap di tempatnya.
@@ -275,7 +275,7 @@ dan [API contract](https://github.com/seerr-team/seerr/blob/c604bccc003d4d2f74a6
 
 - Mengecek semua halaman request yang sudah disetujui memakai `X-Api-Key`. Jika satu halaman gagal, daftar antrean sebelumnya tetap dipakai dan pekerjaan untuk sumber itu dijeda.
 - Mengecek ulang persetujuan sebelum acquisition. Request yang pending, declined, failed, completed, removed, atau sudah available tidak akan memulai grab.
-- Mengonversi ID lewat Seerr. Acquisition untuk TV dibatasi hanya ke season yang diminta dan sudah disetujui, beserta episode yang sudah tayang. Season yang belum lengkap tetap pending.
+- Mengonversi ID lewat Seerr. Acquisition untuk TV dibatasi hanya ke season yang diminta dan sudah disetujui, beserta episode yang diketahui sudah tayang. Season yang belum lengkap tetap pending.
 - Memisahkan 4K dan non-4K. Rilis 1080p tidak bisa memenuhi request 4K.
 - Mengecek ulang request yang masih terbuka setiap 30 menit setelah acquisition berhasil, untuk menemukan episode baru yang sudah tayang di season yang diminta. Episode yang belum diumumkan baru menjadi pekerjaan setelah muncul di metadata Seerr.
 - Mengutamakan pack setelah semua episode yang diketahui sudah tayang. Season yang masih tayang memakai episode lepasan. Specials (season 0) tidak didukung. Request dengan season 0 yang disetujui tidak akan di-acquire sama sekali, dan akan gagal sampai dipark.
@@ -361,7 +361,7 @@ zurg yang melakukan pencarian dan pengunduhan. Sonarr tidak pernah mencari dan t
    di indexer-nya untuk series yang diurus zurg.
 4. **`library_path` adalah tempat Sonarr melihat `__magic__`.** Cara kerjanya
    persis sama seperti untuk Radarr, termasuk pengecekan bahwa Sonarr bisa
-   mengakses download folder dan root folder milik zurg lewat satu volume.
+   mengakses download folder milik zurg dan root folder milik Sonarr sendiri lewat satu volume.
    Kosongkan saja kalau Sonarr melihat mount di lokasi yang sama dengan tempat
    zurg memasangnya.
 
@@ -393,7 +393,7 @@ Judul yang menyebut resolusi tanpa quality yang diizinkan di profile akan ditola
 
 Setelah rilis diperiksa, video tiap episode masuk ke folder season. Itu folder tempat file season yang sudah ada berada. Untuk season yang belum punya file, folder yang dipakai adalah folder yang ditentukan **Season Folder Format** di Sonarr, misalnya `Season 1`. Seri yang diatur tidak memakai folder season akan menyimpan filenya di folder seri.
 
-- **Setiap episode punya video sendiri.** Video dicari lewat nomor episode dalam namanya, termasuk di dalam arsip rilis. Sebuah pack menempatkan setiap episode yang diambil darinya. Sampel dan file `.nfo` tetap berada di `__magic__/__all__`, dan sampel tidak pernah ditempatkan sebagai episode.
+- **Setiap episode punya video sendiri.** Video dicari lewat nomor episode dalam namanya, termasuk di dalam arsip rilis. Sebuah pack menempatkan setiap episode yang menjadi alasan pack itu diambil. Sampel dan file `.nfo` tetap berada di `__magic__/__all__`, dan sampel tidak pernah ditempatkan sebagai episode.
 - **Pack yang kurang satu episode ditolak sebelum apa pun dipindahkan.** Pack itu disisihkan seperti posting mati, lalu pack berikutnya atau episode lepasan dicoba.
 - **Episode lepasan yang namanya tidak menyebut nomornya mendapat video terbesar dari rilis.** Posting yang diobfuskasi sering seperti ini.
 - **Video anime atau acara harian ditempatkan di bawah seri dan episodenya.** Rescan membaca file hanya dari namanya dan tidak tahu penomoran scene. `[Erai-raws] Jujutsu Kaisen 2nd Season - 08.mkv` di folder seri diimpor sebagai S01E08, padahal parser Sonarr membaca judul yang sama sebagai S02E08. Jadi video ditempatkan sebagai `JUJUTSU KAISEN - S02E08 - [Erai-raws] Jujutsu Kaisen 2nd Season - 08.mkv`, yang akan terimpor dengan benar. Nama aslinya tetap dipertahankan setelah episode supaya Sonarr masih bisa membaca kualitas dan grup-nya. Video dari seri standar dan special tetap memakai namanya sendiri, karena nama itu sudah menunjukkan episodenya.

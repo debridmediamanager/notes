@@ -99,7 +99,7 @@ magic:
   enabled: true
 ```
 
-## 一个 key 运行两个 zurg {#two-zurgs-on-one-key}
+## 一个密钥运行两个 zurg {#two-zurgs-on-one-key}
 
 每个 zurg 都读取同一份列表，所以如果有两个 zurg，就会把每个标题抓取两次。只在其中一个上保留这份列表，在其他的上把它关掉：
 

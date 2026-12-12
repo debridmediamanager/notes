@@ -59,7 +59,7 @@ zurg をアカウントに接続します。
 - [Stremio アドオン](guides/stremio.md) — Stremio が自分のインデクサーを検索し、Usenet バックエンドから直接再生します
 - [Watchlist と Seerr](guides/acquisition.md) は、自分のインデクサー経由で頼んだものを取得します
 - [Plexのウォッチリスト](guides/plex-watchlist.md) は、その Plex 側の機能です
-- [DMM のウォントリスト](guides/dmm-wanted.md) は、DMM で Want を押したものを取得します。ほかに設定するものはありません
+- [DMM のWanted リスト](guides/dmm-wanted.md) は、DMM で Want を押したものを取得します。ほかに設定するものはありません
 - [ローカルライブラリ](guides/local-libraries.md) は、共有されたリリースのリストを自分のアカウント経由で再生します
 - [Android と Google TV](guides/android.md) は、ライブラリ全体をスマートフォンやテレビボックスで動かします
 

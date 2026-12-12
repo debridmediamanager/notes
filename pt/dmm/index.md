@@ -6,6 +6,14 @@ O DMM é de código aberto e não faz parte do Real-Debrid nem de nenhum outro s
 
 [Experimente o DMM Mobile no Android](android.md) para navegar e assistir à sua biblioteca em um celular, tablet ou TV.
 
+## Assista ao tutorial de um minuto {#watch-the-one-minute-walkthrough}
+
+Siga *Sintel* desde a busca até a sua biblioteca, depois veja como reproduzi-lo no Stremio. Este exemplo usa o Premiumize, então o botão aparece como **Instant PM**.
+
+<iframe src="https://www.youtube-nocookie.com/embed/p4YGfweur5s" title="Debrid Media Manager · 60 s" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Assista no YouTube em [inglês](https://youtu.be/B_F9QplC8LI) ou [português brasileiro](https://youtu.be/p4YGfweur5s).
+
 ## Entrar {#sign-in}
 
 1. Abra [debridmediamanager.com](https://debridmediamanager.com) e clique no seu serviço: **Login with Real Debrid**, **Login with AllDebrid**, **Login with Torbox**, **Login with Premiumize**, **Login with Offcloud** ou **Login with Debrid-Link**.

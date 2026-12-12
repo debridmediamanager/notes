@@ -46,7 +46,7 @@ Plex に zurg の `movies` フォルダを **Movies** ライブラリとして�
 
 - **zurg は SABnzbd のように動作します。** Sonarr と Radarr が NZB を送ると、何もダウンロードせずにリリースをインポートします。詳しくは [Sonarr と Radarr で Usenet を使う](sonarr-radarr.md) をご覧ください。
 - **DMM はインデクサーです。** DMM の Newznab フィードが、DMM の API キーを使って Sonarr、Radarr、Prowlarr 向けに Usenet を検索します。詳しくは [What indexer should I use in Sonarr and Radarr](../../dmm/sonarr-radarr-indexer.md) をご覧ください。
-- **または zurg が自分で検索します。** zurg の設定に DMM の API キーを入れておくと、DMM で **Want** を押した作品を zurg が取得します。詳しくは [DMM のウォントリスト](dmm-wanted.md) をご覧ください。
+- **または zurg が自分で検索します。** zurg の設定に DMM の API キーを入れておくと、DMM で **Want** を押した作品を zurg が取得します。詳しくは [DMM のWanted リスト](dmm-wanted.md) をご覧ください。
 
 ## 問題が起きたとき {#when-something-is-wrong}
 

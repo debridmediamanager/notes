@@ -6,6 +6,14 @@ DMM 是开源项目，不隶属于 Real-Debrid 或任何其他服务。文件始
 
 [在 Android 上试用 DMM Mobile](android.md)，可以在手机、平板或电视上浏览和播放你的库。
 
+## 观看一分钟的演示 {#watch-the-one-minute-walkthrough}
+
+跟着 *Sintel* 从搜索走到你的库,然后看看如何在 Stremio 里播放它。本例使用 Premiumize,所以按钮显示为 **Instant PM**。
+
+<iframe src="https://www.youtube-nocookie.com/embed/B_F9QplC8LI" title="Debrid Media Manager · 60 s" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+在 YouTube 上观看,语言可选 [英语](https://youtu.be/B_F9QplC8LI) 或 [巴西葡萄牙语](https://youtu.be/p4YGfweur5s)。
+
 ## 登录 {#sign-in}
 
 1. 打开 [debridmediamanager.com](https://debridmediamanager.com) 并按下你使用的服务：**Login with Real Debrid**、**Login with AllDebrid**、**Login with Torbox**、**Login with Premiumize**、**Login with Offcloud** 或 **Login with Debrid-Link**。

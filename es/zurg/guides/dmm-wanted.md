@@ -46,7 +46,7 @@ En las páginas de Trakt de DMM, tu lista de seguimiento y cada una de tus lista
 
 Simkl solo responde a alguien que haya iniciado sesión, así que DMM lee una lista de Simkl con tu inicio de sesión de Simkl en DMM, y Simkl solo muestra los elementos de la lista a los miembros PRO y VIP. Si cierras la sesión de Simkl en DMM, la lista deja de actualizarse: vuelve a iniciar sesión y vuelve a seguirla.
 
-Una lista de IMDb, Letterboxd, Rotten Tomatoes o una lista de seguimiento de Plex: en mdblist.com, crea una [lista externa](https://docs.mdblist.com/docs/external_lists) a partir de su URL y sigue esa. MDBList la mantiene sincronizada con el origen.
+Una lista de seguimiento de IMDb, Letterboxd, Rotten Tomatoes o Plex: en mdblist.com, crea una [lista externa](https://docs.mdblist.com/docs/external_lists) a partir de su URL y sigue esa. MDBList la mantiene sincronizada con el origen.
 
 Qué hace seguir una lista:
 
@@ -98,7 +98,7 @@ Las versiones llegan desde Usenet como NZB y desde torrents que tu cuenta de deb
 
 ## Verlo en Kodi o Plex {#watching-it-in-kodi-or-plex}
 
-Con `__magic__` activado, zurg guarda lo que descarga por título, en `__magic__/__movies__` y `__magic__/__shows__`, con nombres que Kodi y Plex reconocen. Apunta una biblioteca de Películas y una de Series a esas dos carpetas, o con `magic.anime` también una biblioteca de Anime en `__magic__/__anime__`: consulta [`__movies__` and `__shows__`](magic.md#__movies__-and-__shows__-sorted-by-title).
+Con `__magic__` activado, zurg guarda lo que descarga por título, en `__magic__/__movies__` y `__magic__/__shows__`, con nombres que Kodi y Plex reconocen. Apunta una biblioteca de Películas y una de Series a esas dos carpetas, o con `magic.anime` también una biblioteca de Anime en `__magic__/__anime__`: consulta [`__movies__` y `__shows__`](magic.md#__movies__-and-__shows__-sorted-by-title).
 
 ```yaml
 magic:
@@ -121,4 +121,4 @@ acquisition:
 
 Si tu patrocinio caduca o restableces tu clave, zurg registra que DMM rechazó la clave y vuelve a preguntar cada hora. Lo que ya se descargó sigue en tu biblioteca.
 
-Más detalles: [Lista de deseados de DMM](acquisition.md#dmm-wanted-list) en la referencia de adquisición.
+Más detalles: [lista de deseados de DMM](acquisition.md#dmm-wanted-list) en la referencia de adquisición.

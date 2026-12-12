@@ -6,6 +6,14 @@ DMM はオープンソースで、Real-Debrid やその他のサービスの一�
 
 [Android 向け DMM Mobile](android.md) を使えば、スマートフォン、タブレット、テレビでライブラリを閲覧して再生できます。
 
+## 1分間のチュートリアル動画を見る {#watch-the-one-minute-walkthrough}
+
+*Sintel* を検索してから、ライブラリに入って Stremio で再生するまでの流れを紹介します。この例では Premiumize を使うので、ボタンは **Instant PM** と表示されます。
+
+<iframe src="https://www.youtube-nocookie.com/embed/B_F9QplC8LI" title="Debrid Media Manager · 60 s" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+YouTube で見る場合は [英語版](https://youtu.be/B_F9QplC8LI) または [ブラジルポルトガル語版](https://youtu.be/p4YGfweur5s) をどうぞ。
+
 ## サインイン {#sign-in}
 
 1. [debridmediamanager.com](https://debridmediamanager.com) を開き、使っているサービスのボタンを押します: **Login with Real Debrid**、**Login with AllDebrid**、**Login with Torbox**、**Login with Premiumize**、**Login with Offcloud**、**Login with Debrid-Link** のいずれか。

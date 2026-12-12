@@ -6,6 +6,14 @@ DMM adalah perangkat lunak open source dan tidak bagian dari Real-Debrid maupun 
 
 [Coba DMM Mobile di Android](android.md) untuk menjelajahi dan memutar pustaka Anda di ponsel, tablet, atau TV.
 
+## Tonton panduan satu menit {#watch-the-one-minute-walkthrough}
+
+Ikuti *Sintel* dari pencarian sampai ke pustaka Anda, lalu lihat cara memutarnya di Stremio. Contoh ini memakai Premiumize, jadi tombolnya bertuliskan **Instant PM**.
+
+<iframe src="https://www.youtube-nocookie.com/embed/B_F9QplC8LI" title="Debrid Media Manager · 60 s" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Tonton di YouTube dalam [bahasa Inggris](https://youtu.be/B_F9QplC8LI) atau [bahasa Portugis Brasil](https://youtu.be/p4YGfweur5s).
+
 ## Masuk {#sign-in}
 
 1. Buka [debridmediamanager.com](https://debridmediamanager.com) lalu tekan layanan Anda: **Login with Real Debrid**, **Login with AllDebrid**, **Login with Torbox**, **Login with Premiumize**, **Login with Offcloud** atau **Login with Debrid-Link**.

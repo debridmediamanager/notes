@@ -69,7 +69,7 @@ Simkl отдаёт данные только авторизованным пол
 
 Два момента не переносятся:
 
-- **Профили качества.** zurg выбирает релизы по своим [настройкам отбора](acquisition.md#configuration). Radarr обычно отказывается от camera и telesync копий; чтобы исключить их, добавьте их в [`exclude_words`](acquisition.md#excluding-releases-by-name):
+- **Профили качества.** zurg выбирает релизы по своим [настройкам отбора](acquisition.md#configuration). Radarr обычно отказывается от копий, снятых с экрана камерой, и telesync-копий; чтобы исключить их, добавьте их в [`exclude_words`](acquisition.md#excluding-releases-by-name):
 
   ```yaml
   acquisition:

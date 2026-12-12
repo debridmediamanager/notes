@@ -6,6 +6,14 @@ DMM — проект с открытым исходным кодом, и он н
 
 [Попробуйте DMM Mobile на Android](android.md), чтобы просматривать библиотеку и смотреть контент на телефоне, планшете или телевизоре.
 
+## Посмотрите минутный обзор {#watch-the-one-minute-walkthrough}
+
+Следуйте за *Sintel* от поиска до вашей библиотеки, а затем посмотрите, как воспроизвести его в Stremio. В этом примере используется Premiumize, поэтому кнопка называется **Instant PM**.
+
+<iframe src="https://www.youtube-nocookie.com/embed/B_F9QplC8LI" title="Debrid Media Manager · 60 s" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Смотрите на YouTube на [английском](https://youtu.be/B_F9QplC8LI) или [бразильском португальском](https://youtu.be/p4YGfweur5s).
+
 ## Вход {#sign-in}
 
 1. Откройте [debridmediamanager.com](https://debridmediamanager.com) и нажмите на свой сервис: **Login with Real Debrid**, **Login with AllDebrid**, **Login with Torbox**, **Login with Premiumize**, **Login with Offcloud** или **Login with Debrid-Link**.

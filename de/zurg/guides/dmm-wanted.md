@@ -13,7 +13,7 @@ Das ist für Sponsoren gedacht: zurg liest deine Liste mit deinem DMM-API-Schlü
   dmm_api_key: YOUR_DMM_API_KEY
   ```
 
-- Etwas, worauf zurg zugreifen kann: ein Debrid-Konto, das Torrents annimmt, ein `nzb`- oder `torbox_nzb`-Provider für Usenet oder beides.
+- Etwas, wohin zurg Titel holen kann: ein Debrid-Konto, das Torrents annimmt, ein `nzb`- oder `torbox_nzb`-Provider für Usenet oder beides.
 
 Das war's schon. zurg liest deine Liste ab dem Start einmal pro Minute ein.
 
@@ -51,7 +51,7 @@ Was Folgen bewirkt:
 
 ## Von Radarr oder Sonarr umsteigen {#moving-from-radarr-or-sonarr}
 
-Hol alles zurück, was noch fehlt:
+Übernimm alles, wonach sie noch suchen:
 
 1. Öffne in Radarr oder Sonarr **System → Backup**, drücke **Backup Now** und lade die
    ZIP-Datei herunter. Die geplanten Backups im Ordner `Backups` funktionieren auch.
