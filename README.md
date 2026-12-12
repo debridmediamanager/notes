@@ -9,6 +9,14 @@ A page that moves keeps its old URL as a 301 line in `_redirects`.
 
 `bash i18n/build.sh` builds English and every translation into `.retype/`, the way the workflow does.
 
+## Video guides
+
+The multilingual build runs `i18n/videos.py` after Retype. It adds VideoObject metadata to each guide with a player and creates one watch page per recording. English and Brazilian Portuguese watch pages include a transcript, a playlist and a link back to the full guide. The video sitemap at `/video-sitemap.xml` lists those pages and is linked from robots.txt.
+
+To add a pair, include the English player and both YouTube links in the guide, add its `pt_player` line to `i18n/build.sh`, then record both videos in `i18n/videos.json`. Use the publication timestamp with its time zone and the duration in seconds from the public YouTube page. Verify the cover image and copy the transcript from the matching captions. Keep the slug stable.
+
+Run `python3 checks/videos.py .retype` after a full build and `python3 checks/videos.py --live` after publication.
+
 ## Translations
 
 Write English only. Every push to `main` translates what changed into Chinese, Spanish, Arabic, Indonesian,
