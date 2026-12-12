@@ -1,10 +1,12 @@
 # Real-Debrid di Plex, dengan atau tanpa rclone {#real-debrid-in-plex-with-or-without-rclone}
 
-**Masih pakai Plex Media Server?** Gunakan zurg dan rclone. Perpustakaan Real-Debrid Anda akan muncul sebagai dua folder, `movies` dan `shows`. Tambahkan keduanya di samping folder lokal Anda di Plex. File akan di-stream dari Real-Debrid saat Anda memutarnya. [Build publik gratis](../zurg/guides/mount-real-debrid.md) mendukung pengaturan ini. Langkah-langkah di bawah menggunakan nightly sponsor, yang sudah menyertakan rclone.
+**Pakai Plex Media Server?** Gunakan zurg dan rclone. Library Real-Debrid Anda akan muncul sebagai dua folder, `movies` dan `shows`. Tambahkan keduanya di samping folder lokal Anda di Plex. File distreaming dari Real-Debrid saat Anda memutarnya. [Build publik gratis](../zurg/guides/mount-real-debrid.md) mendukung pengaturan ini. Langkah di bawah menggunakan nightly sponsor, yang sudah menyertakan rclone.
 
-**Ingin aplikasi Plex tanpa rclone?** [Jalankan rex dengan zurg](../rex/with-zurg.md). Aplikasi Plex terhubung ke rex untuk perpustakaan ini. Anda tetap bisa memakai Plex Media Server untuk file lokal. rex gratis untuk penggunaan pribadi dan dapat mengambil perpustakaan dari [sumber yang kompatibel](../rex/any-source.md) mana pun. Menggunakan zurg sebagai sumber memerlukan akses sponsor.
+**Ingin pakai aplikasi Plex tanpa rclone?** [Jalankan rex dengan zurg](../rex/with-zurg.md). Aplikasi Plex terhubung ke rex untuk library ini. Anda tetap bisa memakai Plex Media Server untuk file lokal. rex gratis untuk penggunaan pribadi dan mengambil library dari [sumber apa pun yang kompatibel](../rex/any-source.md). Menggunakan zurg sebagai sumber memerlukan akses sponsor.
 
-**Tidak punya komputer terpisah?** [zurg+rex untuk Android](../zurg/guides/android.md) dapat berjalan di perangkat Android yang kompatibel. Aplikasi ini harus tetap berjalan selama Anda menonton. Periksa [pengaturan TV dan persyaratan player](../rex/debrid-plex-tv.md) sebelum memilih perangkat keras.
+**Tidak punya komputer terpisah?** [zurg+rex untuk Android](../zurg/guides/android.md) bisa berjalan di perangkat Android yang kompatibel. zurg+rex harus tetap berjalan selama Anda menonton. Periksa [pengaturan TV dan persyaratan player](../rex/debrid-plex-tv.md) sebelum memilih perangkat keras.
+
+Ingin memindahkan library yang sudah ada? [Uji bersama plex_debrid](plex-debrid-migration.md). Untuk Pi dan Shield, [cek perangkat mana yang menjalankan Plex](raspberry-pi-shield.md).
 
 ## Yang kamu butuhkan {#what-you-need}
 

@@ -6,6 +6,8 @@ You need two things besides zurg. A **Usenet provider** account, which holds the
 
 No Usenet account? DMM's **Usenet** tab can also **Send** a release to your Real-Debrid account. It then plays like the rest of your Real-Debrid library, with [zurg's free build](mount-real-debrid.md) or [in Plex](../../guides/real-debrid-plex.md).
 
+[Compare NZBDav and other Usenet readers](../../guides/nzbdav-alternatives.md) for first reads, seeks and sustained speeds.
+
 ## What you need
 
 - **A sponsorship.** Sponsor on [gatekeeper](https://gatekeeper.debridmediamanager.com/). It gives your GitHub account access to zurg's nightly.

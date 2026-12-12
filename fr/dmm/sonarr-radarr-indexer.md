@@ -31,16 +31,16 @@ Chaque release en cache affiche **100 seeders**. Retirez `/cached` de l'URL pour
 
 1. Dans Sonarr ou Radarr, ouvrez **Settings**, puis **Indexers**, et appuyez sur **+**.
 2. Choisissez **Torznab**.
-3. Remplissez :
+3. Renseignez :
    - **Name** : `DMM`
-   - **URL** : le flux de votre service depuis le tableau ci-dessus
+   - **URL** : le flux de votre service présent dans le tableau ci-dessus
    - **API Path** : `/api`
    - **API Key** : votre clé API DMM
 4. Appuyez sur **Test**. Une coche verte signifie que DMM a répondu. Appuyez sur **Save**.
 
 Pour Usenet, choisissez **Newznab** à l'étape 2 et utilisez `https://debridmediamanager.com/api/newznab` comme URL. Le reste est identique.
 
-**Vous utilisez Prowlarr à la place ?** Ouvrez **Indexers**, appuyez sur **Add Indexer** et choisissez **Generic Torznab**. Remplissez **Url**, **API Path** et **API Key** de la même façon, appuyez sur **Test** puis enregistrez. Prowlarr transmet ensuite le flux à Sonarr et Radarr lui-même.
+**Vous utilisez Prowlarr ?** [Ajoutez le flux et connectez chaque application](prowlarr.md). Une fois la synchronisation terminée, testez l'entrée dans Sonarr et Radarr. [Comparez les flux complet et en cache](torznab-comparison.md) si certains résultats semblent manquer.
 
 ## Ajouter zurg comme client de téléchargement {#add-zurg-as-the-download-client}
 
@@ -53,10 +53,10 @@ Une fois les deux configurés, une release récupérée depuis le flux Real-Debr
 
 ## Où la demande s'est-elle arrêtée ? {#where-did-the-request-stop}
 
-1. **Recherche.** Vérifiez l'historique des indexeurs dans l'application qui a envoyé la requête. Un `429` de DMM Torznab signifie qu'une limite de requêtes a été atteinte. Les [limites Torznab](https://debridmediamanager.com/torznab) autorisent normalement 20 recherches par minute et par parrainage. Une clé partagée entre Sonarr et Radarr a un seul budget. Mettez les recherches répétées en pause et laissez la fenêtre se libérer avant de relancer un titre.
-2. **Cache.** Si la recherche a réussi mais n'a rien renvoyé, comparez le même titre avec et sans `/cached`. Un résultat présent uniquement dans le flux général signifie que le filtre cached l'a exclu. Vérifiez le titre, le fournisseur et les autres filtres si les deux recherches sont vides.
-3. **Envoi.** Si la release est apparue mais que le client l'a refusée, comparez l'historique du client de téléchargement et le journal de zurg au moment de la requête. Vérifiez quel service a signalé l'erreur avant de modifier les paramètres de l'indexeur.
-4. **Import.** Si le client a terminé le téléchargement, regardez le chemin indiqué dans la file d'attente de Sonarr ou Radarr. Le processus d'import doit pouvoir voir ce chemin et le lire. Avec Docker, vérifiez le chemin à l'intérieur du conteneur qui fait l'import. Voir [le guide d'import des torrents](../zurg/guides/sonarr-radarr-torrents.md).
+1. **Recherche.** Vérifiez l'historique des indexeurs dans l'application qui a envoyé la requête. Un `429` de Torznab DMM signifie qu'une limite de requêtes a été atteinte. Les [limites Torznab](https://debridmediamanager.com/torznab) autorisent normalement 20 recherches par minute et par parrainage. Une clé partagée entre Sonarr et Radarr a un seul budget. Mettez en pause les recherches répétées et laissez la fenêtre se libérer avant de relancer un seul titre.
+2. **Cache.** Si la recherche a réussi mais n'a rien renvoyé, comparez le même titre avec et sans `/cached`. Un résultat présent uniquement dans le flux général signifie que le filtre cached l'a exclu. Vérifiez le titre, le provider et les autres filtres si les deux recherches sont vides.
+3. **Envoi.** Si la release est apparue mais que le client l'a refusée, comparez l'historique du client de téléchargement et le journal de zurg au moment de la requête. Vérifiez quel service a signalé l'erreur avant de modifier les réglages de l'indexeur.
+4. **Import.** Si le client a terminé, regardez le chemin indiqué dans la file d'attente de Sonarr ou Radarr. Le processus d'import doit pouvoir voir et lire ce chemin. Avec Docker, vérifiez le chemin à l'intérieur du conteneur qui fait l'import. Si Sonarr affiche [Downloaded - Waiting to Import](../guides/sonarr-stuck-importing.md), comparez les deux chemins. Voir [le guide pas à pas pour l'import de torrents](../zurg/guides/sonarr-radarr-torrents.md).
 
 ## Quand quelque chose ne va pas {#when-something-is-wrong}
 

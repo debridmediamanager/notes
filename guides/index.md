@@ -4,6 +4,10 @@ Every guide on this site, by project.
 
 ## General
 
+- [Move from plex_debrid](plex-debrid-migration.md) and check a second library before switching
+- [Raspberry Pi and NVIDIA Shield](raspberry-pi-shield.md) for a Pi host and a Shield player
+- [NZBDav alternatives for Plex](nzbdav-alternatives.md) with measured first reads and seeks
+- [Sonarr waiting to import](sonarr-stuck-importing.md) with Docker paths and the Sample warning
 - [Choose your setup](choose-your-setup.md): route maps and when to use DMM, zurg, rex, Kodi, Stremio, Nuvio or the Jellyfin/Emby plugins
 - [What each piece does](glossary.md): one line for every DMM, zurg and rex piece and the words in the guides
 - ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): what that green screen in Stremio means and what to do
@@ -21,6 +25,8 @@ Every guide on this site, by project.
 
 ## DMM
 
+- [Cached results in Prowlarr](../dmm/prowlarr.md) with Sonarr and Radarr
+- [Compare Torznab feeds](../dmm/torznab-comparison.md) using four open films
 - [What DMM is and how to use it](../dmm/index.md): sign in, search, the buttons on a release and your library
 - [DMM Mobile for Android](../dmm/android.md) for phones, tablets, Android TV and Fire TV
 - [DMM in Stremio](../dmm/stremio.md): watch in Stremio with the DMM Cast addon, and what to do when it goes wrong

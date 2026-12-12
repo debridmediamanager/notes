@@ -4,33 +4,39 @@ Jede Anleitung auf dieser Seite, nach Projekt sortiert.
 
 ## Allgemein {#general}
 
-- [Wähle dein Setup](choose-your-setup.md): Routenübersichten und wann du DMM, zurg, rex, Kodi, Stremio, Nuvio oder die Jellyfin/Emby-Plugins verwendest
+- [Umzug von plex_debrid](plex-debrid-migration.md) und eine zweite Bibliothek prüfen, bevor du umstellst
+- [Raspberry Pi und NVIDIA Shield](raspberry-pi-shield.md) für einen Pi als Host und eine Shield als Player
+- [NZBDav-Alternativen für Plex](nzbdav-alternatives.md) mit gemessenen ersten Lesevorgängen und Suchzugriffen
+- [Sonarr wartet auf den Import](sonarr-stuck-importing.md) mit Docker-Pfaden und der Sample-Warnung
+- [Wähle dein Setup](choose-your-setup.md): Routenübersichten und wann du DMM, zurg, rex, Kodi, Stremio, Nuvio oder die Jellyfin/Emby-Plugins nutzt
 - [Was jedes Teil macht](glossary.md): eine Zeile für jedes DMM-, zurg- und rex-Teil und die Begriffe aus den Anleitungen
-- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): was dieser grüne Bildschirm in Stremio bedeutet und was du tun solltest
-- [Dein Real-Debrid-API-Token](real-debrid-api-token.md): wo du ihn bekommst, wo DMM und zurg ihn entgegennehmen und was `bad_token` und die anderen Fehler bedeuten
+- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): was dieser grüne Bildschirm in Stremio bedeutet und was du dagegen tun kannst
+- [Dein Real-Debrid-API-Token](real-debrid-api-token.md): wo du ihn bekommst, wo DMM und zurg ihn eintragen und was `bad_token` und die anderen Fehler bedeuten
 - [Usenet für Einsteiger](usenet-for-beginners.md): Provider, Indexer und NZB, was du kaufen musst und wie zurg und DMM zusammenpassen
-- [Eine Real-Debrid-Bibliothek in Plex](real-debrid-plex.md): zurgs Ordner `movies` und `shows` im Plex Media Server, pro System, und die üblichen Probleme
-- [Real-Debrid als Laufwerk einbinden](../zurg/guides/mount-real-debrid.md): kostenlos mit zurgs öffentlichem Build, unter Linux, Windows und Docker
-- [TorBox mit Jellyfin](../zurg/guides/torbox-jellyfin.md): zurgs Ordner oder das TB-zurg-Plugin
+- [Eine Real-Debrid-Bibliothek in Plex](real-debrid-plex.md): die Ordner `movies` und `shows` von zurg im Plex Media Server, pro System, und die üblichen Probleme
+- [Real-Debrid als Laufwerk einbinden](../zurg/guides/mount-real-debrid.md): kostenlos mit dem öffentlichen Build von zurg, unter Linux, Windows und Docker
+- [TorBox mit Jellyfin](../zurg/guides/torbox-jellyfin.md): der Ordner von zurg oder das TB-zurg-Plugin
 - [Usenet in Plex streamen](../zurg/guides/usenet-plex.md): zurg liest jede Veröffentlichung bei deinem Provider, während Plex sie abspielt
 - [Usenet in Jellyfin streamen](../zurg/guides/usenet-jellyfin.md) mit dem NZB-Plugin oder einem geteilten Mount
-- [Debrid-Bibliothek in Plex auf deinem Fernseher](../rex/debrid-plex-tv.md): rex, ohne dass ein Plex-Server die Dateien vorhält
-- [Indexer für Sonarr und Radarr](../dmm/sonarr-radarr-indexer.md): DMMs Torznab- und Newznab-Feeds mit zurg als Download-Client
-- [Hilfe bekommen](remote-help.md) bei zurg und rex: wo du fragst, was du angeben solltest, und Fernhilfe für Sponsoren
-- [Was dir eine Sponsorschaft bringt](sponsorship.md): alle Vorteile und wo du sie einrichtest, oder wie du die DMM-Vorteile über das Anfrage-Board verdienst
+- [Debrid-Bibliothek in Plex auf dem Fernseher](../rex/debrid-plex-tv.md): rex, ohne dass ein Plex-Server die Dateien speichert
+- [Indexer für Sonarr und Radarr](../dmm/sonarr-radarr-indexer.md): die Torznab- und Newznab-Feeds von DMM mit zurg als Download-Client
+- [Hilfe bekommen](remote-help.md) bei zurg und rex: wo du fragst, was du mitschickst, und Fernhilfe für Sponsoren
+- [Was dir eine Sponsorschaft bringt](sponsorship.md): alle Vorteile und wo du sie einrichtest, oder wie du die DMM-Vorteile über das Anfragebrett verdienst
 
 ## DMM
 
-- [Was DMM ist und wie man es benutzt](../dmm/index.md): anmelden, suchen, die Schaltflächen bei einem Release und deine Bibliothek
+- [Zwischengespeicherte Ergebnisse in Prowlarr](../dmm/prowlarr.md) mit Sonarr und Radarr
+- [Torznab-Feeds vergleichen](../dmm/torznab-comparison.md) anhand von vier freien Filmen
+- [Was DMM ist und wie du es benutzt](../dmm/index.md): anmelden, suchen, die Buttons bei einem Release und deine Bibliothek
 - [DMM Mobile für Android](../dmm/android.md) für Handys, Tablets, Android TV und Fire TV
 - [DMM in Stremio](../dmm/stremio.md): in Stremio mit dem DMM Cast Addon schauen und was zu tun ist, wenn etwas schiefgeht
-- [DMM Cast zusammen mit Debridio ausprobieren](debridio-to-dmm-cast.md), um in Stremio ein bestimmtes Release auszuwählen und dabei dein Discovery-Addon zu behalten.
-- [Hash-Listen](../dmm/hashlists.md): geteilte Listen finden, zu deiner Debrid-Bibliothek hinzufügen und eigene teilen
+- [DMM Cast zusammen mit Debridio testen](debridio-to-dmm-cast.md), um in Stremio ein bestimmtes Release auszuwählen und dein Discovery-Addon zu behalten.
+- [Hash-Listen](../dmm/hashlists.md): geteilte Listen finden, zu deiner debrid-Bibliothek hinzufügen, eigene teilen
 - [TorBox in DMM](../dmm/torbox.md): anmelden, welcher Tarif was kann, Instant TB, Cast und das Senden von Usenet-Releases an TorBox Pro
-- [DMM-Schaltflächen in Safari](../dmm/safari.md): die Browser-Erweiterung als Userscript auf Mac, iPhone und iPad
+- [DMM-Buttons in Safari](../dmm/safari.md): die Browser-Erweiterung als Userscript auf Mac, iPhone und iPad
 - [Seerr über DMM](../dmm/seerr.md)
-- [Indexer für Sonarr und Radarr](../dmm/sonarr-radarr-indexer.md): DMMs Torznab- und Newznab-Feeds
-- [DMM-Wunschliste](../zurg/guides/dmm-wanted.md): zurg holt, was du auf **Want** drückst
+- [Indexer für Sonarr und Radarr](../dmm/sonarr-radarr-indexer.md): die Torznab- und Newznab-Feeds von DMM
+- [DMM-Wunschliste](../zurg/guides/dmm-wanted.md): zurg holt, was du bei **Want** drückst
 
 ## zurg
 

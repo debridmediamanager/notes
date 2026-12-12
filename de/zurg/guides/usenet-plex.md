@@ -1,10 +1,12 @@
 # Wie kann ich Usenet in Plex streamen, ohne etwas herunterzuladen? {#how-can-i-stream-usenet-in-plex-without-downloading}
 
-Verwende **zurg**. Lege eine NZB-Datei in zurgs Ordner `nzbs`. Innerhalb von ein oder zwei Sekunden erscheint das Release im Ordner `movies` oder `shows` von zurg. Plex liest es von dort wie eine Datei auf der Festplatte. Wenn du auf Play drückst, holt zurg nur die Teile für diesen Abschnitt des Films von deinem Usenet-Provider. Nichts wartet auf einen Download. Du brauchst keinen Downloader wie SABnzbd oder NZBGet, und ein 60-GB-Release braucht keine 60 GB Speicherplatz. Usenet ist in zurgs nächtlichen Builds für [DMM-Sponsoren](../../guides/sponsorship.md) enthalten.
+Verwende **zurg**. Lege eine NZB-Datei in zurgs Ordner `nzbs`. Innerhalb von ein oder zwei Sekunden taucht das Release im Ordner `movies` oder `shows` von zurg auf. Plex liest es von dort wie eine Datei auf der Festplatte. Wenn du auf Wiedergabe drückst, lädt zurg nur die Teile für diesen Abschnitt des Films von deinem Usenet-Anbieter. Nichts wartet auf einen Download. Du brauchst keinen Downloader wie SABnzbd oder NZBGet, und ein 60-GB-Release braucht keine 60 GB Speicherplatz auf der Festplatte. Usenet ist in den Nightly-Builds von zurg für [DMM-Sponsoren](../../guides/sponsorship.md) enthalten.
 
-Du brauchst zwei Dinge zusätzlich zu zurg. Ein **Usenet-Provider**-Konto, auf dem die Dateien liegen. Und **NZBs**, die angeben, wo sich jedes Release befindet. Der Tab **Usenet** in DMM findet NZBs für jeden Film und jede Serie, daher ist ein Indexer optional. Neu bei alldem? [Usenet für Einsteiger](../../guides/usenet-for-beginners.md) erklärt die einzelnen Teile.
+Außer zurg brauchst du zwei Dinge. Ein **Usenet-Anbieter**-Konto, bei dem die Dateien liegen. Und **NZBs**, die angeben, wo sich jedes Release befindet. Der Tab **Usenet** in DMM findet NZBs für jeden Film und jede Serie, daher ist ein Indexer optional. Neu bei dem Thema? [Usenet für Einsteiger](../../guides/usenet-for-beginners.md) erklärt die einzelnen Teile.
 
-Kein Usenet-Konto? Der Tab **Usenet** in DMM kann ein Release auch an dein Real-Debrid-Konto **Send**en. Es lässt sich dann wie der Rest deiner Real-Debrid-Bibliothek abspielen, mit [zurgs kostenloser Build](mount-real-debrid.md) oder [in Plex](../../guides/real-debrid-plex.md).
+Kein Usenet-Konto? Über den Tab **Usenet** in DMM kannst du ein Release auch mit **Send** an dein Real-Debrid-Konto senden. Es wird dann wie der Rest deiner Real-Debrid-Bibliothek abgespielt, entweder mit [zurgs kostenloser Version](mount-real-debrid.md) oder [in Plex](../../guides/real-debrid-plex.md).
+
+[Vergleiche NZBDav und andere Usenet-Reader](../../guides/nzbdav-alternatives.md) hinsichtlich erster Lesezugriffe, Sprünge im Video (Seeks) und anhaltender Geschwindigkeiten.
 
 ## Was du brauchst {#what-you-need}
 

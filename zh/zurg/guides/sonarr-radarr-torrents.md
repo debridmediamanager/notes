@@ -1,22 +1,24 @@
 # Sonarr 和 Radarr 配合种子使用，手把手教程 {#sonarr-and-radarr-with-torrents-step-by-step}
 
-要找索引器吗?请参阅[在 Sonarr、Radarr 或 Prowlarr 中设置 DMM](../../dmm/sonarr-radarr-indexer.md)。DMM 负责搜索资源,本指南则设置 zurg 来接收抓取结果,并让文件可供导入。
+要找索引器吗?[在 Sonarr、Radarr 或 Prowlarr 中设置 DMM](../../dmm/sonarr-radarr-indexer.md)。DMM 负责搜索资源。本指南则用于设置 zurg,让它接收抓取的内容,并使文件可供导入。
 
-在 Sonarr 和 Radarr 中配合 zurg 使用有三种方式。真正的选择在于由谁来搜索:是 zurg 还是 \*arr。[选哪一种](sonarr-radarr-fetch.md#which-one-to-pick)对比了这两者。
+将 Sonarr 和 Radarr 与 zurg 配合使用有三种方式。真正的选择在于由谁来搜索:是 zurg 还是 \*arr。[选哪一种](sonarr-radarr-fetch.md#which-one-to-pick)对它们做了比较。
 
-| 指南 | 由谁搜索 | zurg 扮演的角色 | 你需要 |
+| 指南 | 谁搜索 | zurg 扮演的角色 | 你需要 |
 |---|---|---|---|
-| [Usenet](sonarr-radarr.md) | Sonarr 和 Radarr | SABnzbd | 一个 Usenet 账户(若使用 `torbox_nzb` 后端,则需要 TorBox Pro),以及 Prowlarr 或 \*arr 中的 Usenet 索引器 |
-| [种子](sonarr-radarr-torrents.md) | Sonarr 和 Radarr | qBittorrent | 一个 debrid 账户,以及 Prowlarr 或 \*arr 中的种子索引器 |
+| [Usenet](sonarr-radarr.md) | Sonarr 和 Radarr | SABnzbd | 一个 Usenet 账户(或使用 `torbox_nzb` 后端时需要 TorBox Pro),以及 Prowlarr 或 \*arr 中的 Usenet 索引器 |
+| [种子](sonarr-radarr-torrents.md) | Sonarr 和 Radarr | qBittorrent | 一个 debrid 账户,以及 Prowlarr 或 \*arr 中的 torrent 索引器 |
 | [zurg 搜索](sonarr-radarr-fetch.md) | zurg | 完全不需要下载客户端 | 一个 Usenet、TorBox Pro 或 debrid 账户,以及 zurg 自身配置中的 Newznab 或 Torznab 索引器 |
 
 前两种可以同时运行,它们共用同一个 `__magic__` 文件夹。
 
-[上一篇教程](sonarr-radarr.md)让 \*arr 通过 Usenet 连接 zurg,此时 zurg 扮演 SABnzbd。本篇是另一半:zurg 扮演 **qBittorrent**,\*arr 发送的是磁力链接或 `.torrent` 而不是 NZB,资源被放进 debrid 账户而不是新闻服务器。导入的方法相同,都是在 `__magic__` 内重命名,无需下载即可导入,也无需复制。
+[上一篇教程](sonarr-radarr.md)把 \*arr 指向 zurg 以使用 Usenet,此时 zurg 扮演 SABnzbd。本文是另一半:zurg 扮演 **qBittorrent**,\*arr 发送的是磁力链接或 `.torrent` 而不是 NZB,资源会被放到 debrid 账户中,而不是新闻服务器上。导入的方法是同一个技巧:在 `__magic__` 内重命名,无需下载即可导入,也无需复制。
 
-**\*arr 发送的是哪一种并不只是形式问题。** `.torrent` 通常会把文件本身上传到账户;只有磁力链接才会仅凭 info hash 添加。在默认的仅缓存模式下,TorBox 和 Debrid-Link 拿到的是 info hash,因为这是它们拒绝未缓存资源而又不真正添加的方式。磁力链接会让账户根据哈希自行推断种子内容,而私有种子追踪器的哈希在公共 swarm 中找不到对应的信息用于推断:Real-Debrid 会以 `magnet_error` 失败且没有任何文件,TorBox 则会接受它,然后停在 `checking` 状态,没有文件列表、没有大小,并给出一百天的预估时间,所以抓取既不会失败也不会完成。`.torrent` 文件则直接用哈希查询账户缓存,账户已经持有的内容会立即添加,完全不需要解析磁力链接。这就是私有索引器在这里可行的原因:只要账户已经持有相应内容,它们的资源就能添加,而对于社区共享的内容来说,这通常就是常见情况。请让 \*arr 指向那些提供 `.torrent` 文件而非磁力链接的索引器,私有索引器就是这样。
+**\*arr 发送的是哪一种,这一点并不只是表面问题。** `.torrent` 通常会把文件本身上传到账户;只有磁力链接才会仅凭信息哈希添加。在默认的仅缓存模式下,TorBox 和 Debrid-Link 拿到的是信息哈希,因为它们就是这样在不添加未缓存资源的前提下拒绝它的。磁力链接会让账户根据哈希去推断种子里有什么,而私有 tracker 的哈希没有公开的 swarm 可供推断。Real-Debrid 会因 `magnet_error` 失败且没有文件;TorBox 则会接受它,然后停在 `checking` 状态,没有文件列表、没有大小,还显示一个百天的估计时间,于是抓取既不失败也不完成。`.torrent` 文件会直接用哈希去查询账户的缓存,因此账户已经持有的内容会立即添加,完全不需要解析磁力链接。这正是私有索引器能在这里工作的原因:只要账户已经持有该内容,它们的资源就能添加,而对于社区共享的内容来说,这通常是常见情况。请将 \*arr 指向提供 `.torrent` 文件而非磁力链接的索引器,私有索引器就是如此。
 
-以下所有内容均基于 zurg `2026.08.30.0459-nightly-73-g5b4c9790`、Sonarr `4.0.19.2979`、Radarr `6.3.0.10514` 和 Prowlarr `2.5.2.5491` 实际捕获,运行环境为一个实际运行的安装,并使用真实的 AllDebrid 账户。主机名和用户名已改为 `you@zurg-server`。索引器名称写作 `my-indexer`。API 密钥和库数量均为示例。捕获输出中的其他内容均未改动。
+以下所有内容均在 zurg `2026.08.30.0459-nightly-73-g5b4c9790`、Sonarr `4.0.19.2979`、Radarr `6.3.0.10514` 和 Prowlarr `2.5.2.5491` 上捕获,运行环境为真实的 AllDebrid 账户。主机名和用户名已改为 `you@zurg-server`。索引器名称写作 `my-indexer`。API 密钥和库数量仅为示例。捕获的输出中其余内容均未改动。
+
+[等待导入的 Sonarr](../../guides/sonarr-stuck-importing.md) 介绍了队列警告、路径映射和样片文件。
 
 ## 开始之前 {#before-you-start}
 

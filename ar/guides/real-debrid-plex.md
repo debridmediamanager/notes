@@ -1,10 +1,12 @@
 # Real-Debrid في Plex، مع rclone أو بدونه {#real-debrid-in-plex-with-or-without-rclone}
 
-**هل ستُبقي على Plex Media Server؟** استخدم zurg وrclone. تظهر مكتبة Real-Debrid لديك كمجلدين، `movies` و`shows`. أضفهما إلى جانب مجلداتك المحلية في Plex. تُبَثّ الملفات من Real-Debrid عند تشغيلها. يدعم هذا الإعداد [البناء العام المجاني](../zurg/guides/mount-real-debrid.md). تستخدم الخطوات أدناه البناء الليلي للراعي، والذي يتضمن rclone.
+**هل تحتفظ بـ Plex Media Server؟** استخدم zurg وrclone. تظهر مكتبة Real-Debrid لديك كمجلدين، `movies` و`shows`. أضفهما إلى جانب مجلداتك المحلية في Plex. تُبث الملفات من Real-Debrid عند تشغيلها. يدعم [الإصدار العام المجاني](../zurg/guides/mount-real-debrid.md) هذا الإعداد. تستخدم الخطوات أدناه الإصدار الليلي للراعي، الذي يتضمن rclone.
 
-**تريد تطبيقات Plex دون rclone؟** [شغّل rex مع zurg](../rex/with-zurg.md). يتصل تطبيق Plex بـ rex لهذه المكتبة. يمكنك الإبقاء على Plex Media Server للملفات المحلية لديك. rex مجاني للاستخدام الشخصي، ويأخذ المكتبة من [أي مصدر متوافق](../rex/any-source.md). يتطلب استخدام zurg كمصدر وصولاً للراعي.
+**تريد تطبيقات Plex دون rclone؟** [شغّل rex مع zurg](../rex/with-zurg.md). يتصل تطبيق Plex بـ rex لهذه المكتبة. يمكنك الاحتفاظ بـ Plex Media Server لملفاتك المحلية. rex مجاني للاستخدام الشخصي، ويأخذ المكتبة من [أي مصدر متوافق](../rex/any-source.md). يتطلب استخدام zurg كمصدر وصولاً للراعي.
 
-**لا تملك جهاز كمبيوتر منفصلاً؟** يمكن تشغيل [zurg+rex لنظام Android](../zurg/guides/android.md) على جهاز Android متوافق. يجب أن يبقى قيد التشغيل أثناء المشاهدة. تحقّق من [إعداد التلفاز ومتطلبات المشغّل](../rex/debrid-plex-tv.md) قبل اختيار الأجهزة.
+**لا يوجد كمبيوتر منفصل؟** يمكن تشغيل [zurg+rex لنظام Android](../zurg/guides/android.md) على جهاز Android متوافق. يجب أن يبقى قيد التشغيل أثناء المشاهدة. راجع [متطلبات إعداد التلفاز والمشغل](../rex/debrid-plex-tv.md) قبل اختيار الأجهزة.
+
+هل تنقل مكتبة موجودة؟ [اختبرها بجانب plex_debrid](plex-debrid-migration.md). إن كنت تستخدم Pi وShield، [تحقق من الجهاز الذي يستضيف Plex](raspberry-pi-shield.md).
 
 ## ما تحتاجه {#what-you-need}
 

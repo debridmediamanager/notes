@@ -1,10 +1,12 @@
 # 如何在 Plex 中不下载直接串流 Usenet？ {#how-can-i-stream-usenet-in-plex-without-downloading}
 
-使用 **zurg**。把 NZB 文件放进 zurg 的 `nzbs` 文件夹。一两秒内，这个版本就会出现在 zurg 的 `movies` 或 `shows` 文件夹里。Plex 像读取本地磁盘上的文件一样读取它。按下播放时，zurg 只从你的 Usenet 提供商那里获取影片该部分的数据块。无需等待整个下载完成。你不需要 SABnzbd 或 NZBGet 这类下载器，一个 60 GB 的版本也不需要 60 GB 的磁盘空间。Usenet 功能在 zurg 的每夜构建版中提供，面向 [DMM 赞助者](../../guides/sponsorship.md)。
+使用 **zurg**。把 NZB 文件放进 zurg 的 `nzbs` 文件夹。一两秒内,该资源就会出现在 zurg 的 `movies` 或 `shows` 文件夹里。Plex 像读取本地磁盘文件一样读取它。按下播放时,zurg 只从你的 Usenet 提供商那里获取该段影片所需的数据块。无需等待整个文件下载完成。你不需要 SABnzbd 或 NZBGet 之类的下载器,一个 60 GB 的资源也不需要占用 60 GB 的磁盘空间。Usenet 功能已加入 zurg 的每日构建版本,面向 [DMM 赞助者](../../guides/sponsorship.md)开放。
 
-除了 zurg，你还需要两样东西。一个是 **Usenet 提供商** 账户，用来存放文件。另一个是 **NZB**，它记录了每个版本的位置。DMM 的 **Usenet** 标签页可以为任意电影或剧集找到 NZB，所以索引器不是必需的。如果你对这些还不熟悉，可以看 [Usenet 新手指南](../../guides/usenet-for-beginners.md)，里面解释了各个组成部分。
+除了 zurg,你还需要两样东西。一个 **Usenet 提供商**账户,用来存放文件。还有 **NZB**,用来告诉程序每个资源在哪里。DMM 的 **Usenet** 标签页可以为任何电影或剧集查找 NZB,所以索引站不是必需的。刚接触这些内容?[Usenet 新手指南](../../guides/usenet-for-beginners.md)会解释各个组成部分。
 
-没有 Usenet 账户？DMM 的 **Usenet** 标签页还可以 **Send** 一个版本到你的 Real-Debrid 账户。之后它的播放方式和你 Real-Debrid 库里的其他内容一样，可以使用 [zurg 免费版](mount-real-debrid.md)，或者[在 Plex 中使用](../../guides/real-debrid-plex.md)。
+没有 Usenet 账户?DMM 的 **Usenet** 标签页还可以把某个资源 **Send** 到你的 Real-Debrid 账户。之后它的播放方式与 Real-Debrid 库中的其他内容一样,可以通过 [zurg 的免费版本](mount-real-debrid.md)或[在 Plex 中](../../guides/real-debrid-plex.md)播放。
+
+如需了解首次读取、跳转和持续速度的表现,可以查看[对比 NZBDav 及其他 Usenet 读取工具](../../guides/nzbdav-alternatives.md)。
 
 ## 你需要准备 {#what-you-need}
 

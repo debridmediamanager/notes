@@ -29,18 +29,18 @@ Real-Debrid、AllDebrid 和 Debrid-Link 的数据源来自 DMM 自己的记录�
 
 ## 把 feed 添加到 Sonarr 或 Radarr {#add-the-feed-to-sonarr-or-radarr}
 
-1. 在 Sonarr 或 Radarr 中打开 **Settings**，然后点 **Indexers**，再按 **+**。
+1. 在 Sonarr 或 Radarr 中打开 **Settings**，然后点击 **Indexers**，再按 **+**。
 2. 选择 **Torznab**。
 3. 填写：
    - **Name**：`DMM`
    - **URL**：上表中对应你服务的订阅地址
    - **API Path**：`/api`
    - **API Key**：你的 DMM API key
-4. 按 **Test**。出现绿色对勾表示 DMM 已响应。然后按 **Save**。
+4. 按 **Test**。出现绿色对勾表示 DMM 已正常响应。然后按 **Save**。
 
-如果使用 Usenet，第 2 步选择 **Newznab**，URL 填 `https://debridmediamanager.com/api/newznab`。其余步骤相同。
+如果使用 Usenet，第 2 步改选 **Newznab**，URL 填写 `https://debridmediamanager.com/api/newznab`。其余步骤相同。
 
-**改用 Prowlarr？** 打开 **Indexers**，按 **Add Indexer**，选择 **Generic Torznab**。按同样的方式填写 **Url**、**API Path** 和 **API Key**，按 **Test** 后保存。之后 Prowlarr 会自行把订阅源提供给 Sonarr 和 Radarr。
+**在使用 Prowlarr？** [添加订阅源并连接各个应用](prowlarr.md)。同步完成后，在 Sonarr 和 Radarr 中测试该条目。如果某些结果似乎缺失，请[比较完整订阅与缓存订阅](torznab-comparison.md)。
 
 ## 把 zurg 添加为下载客户端 {#add-zurg-as-the-download-client}
 
@@ -53,10 +53,10 @@ Real-Debrid、AllDebrid 和 Debrid-Link 的数据源来自 DMM 自己的记录�
 
 ## 请求停在哪里了？ {#where-did-the-request-stop}
 
-1. **搜索。** 在发送请求的应用中检查索引器历史记录。DMM 的 Torznab `429` 表示已达到请求上限。[Torznab 限制](https://debridmediamanager.com/torznab)通常为每个赞助方每分钟 20 次搜索。Sonarr 和 Radarr 共用的密钥只有一份额度。请暂停重复搜索,等待时间窗口恢复后,再重试单个标题。
-2. **缓存。** 如果搜索成功但结果为空,请对比同一标题在带和不带 `/cached` 时的结果。如果只有更宽泛的源中有结果,说明缓存过滤器排除了它。如果两者都为空,请检查标题、提供商和其他过滤条件。
-3. **抓取。** 如果资源出现了但客户端拒绝了它,请对比请求发出时的下载客户端历史记录和 zurg 日志。在修改索引器设置之前,先确认是哪个服务报的错。
-4. **导入。** 如果客户端已完成下载,请查看 Sonarr 或 Radarr 队列中报告的路径。负责导入的进程需要能看到并读取该路径。在 Docker 中,请检查导入容器内的路径。参见[种子导入教程](../zurg/guides/sonarr-radarr-torrents.md)。
+1. **搜索。** 在发出请求的应用中检查索引器历史记录。DMM 的 Torznab `429` 表示已达到请求上限。[Torznab 限制](https://debridmediamanager.com/torznab)通常为每个赞助每分钟 20 次搜索。Sonarr 和 Radarr 共用一个密钥时，两者共享同一个配额。暂停重复搜索，等待时间窗口过去后再重试单个标题。
+2. **缓存。** 如果搜索成功但结果为空，对比同一标题带和不带 `/cached` 的结果。如果结果只出现在更宽泛的源中，说明缓存过滤器排除了它。如果两者都为空，请检查标题、提供商和其他过滤条件。
+3. **抓取。** 如果资源已出现但客户端拒绝接收，请对比请求发出时的下载客户端历史记录和 zurg 日志。在修改索引器设置之前，先确认是哪个服务报告了错误。
+4. **导入。** 如果客户端已完成下载，请查看 Sonarr 或 Radarr 队列中报告的路径。负责导入的进程需要能够看到并读取该路径。在 Docker 中，请检查导入容器内的路径。如果 Sonarr 显示 [Downloaded - Waiting to Import](../guides/sonarr-stuck-importing.md)，请对比两个路径。参见[种子导入教程](../zurg/guides/sonarr-radarr-torrents.md)。
 
 ## 出现问题时 {#when-something-is-wrong}
 

@@ -1,10 +1,12 @@
 # Real-Debrid in Plex, mit oder ohne rclone {#real-debrid-in-plex-with-or-without-rclone}
 
-**Plex Media Server behalten?** Verwende zurg und rclone. Deine Real-Debrid-Bibliothek erscheint als zwei Ordner, `movies` und `shows`. Füge sie in Plex neben deinen lokalen Ordnern hinzu. Die Dateien werden beim Abspielen von Real-Debrid gestreamt. Das [kostenlose öffentliche Build](../zurg/guides/mount-real-debrid.md) unterstützt dieses Setup. Die folgenden Schritte verwenden den Sponsor-Nightly, der rclone enthält.
+**Plex Media Server behalten?** Verwende zurg und rclone. Deine Real-Debrid-Bibliothek erscheint als zwei Ordner, `movies` und `shows`. Füge sie in Plex neben deinen lokalen Ordnern hinzu. Die Dateien werden beim Abspielen von Real-Debrid gestreamt. Das [kostenlose öffentliche Build](../zurg/guides/mount-real-debrid.md) unterstützt diese Einrichtung. Die folgenden Schritte verwenden das Sponsor-Nightly, das rclone enthält.
 
-**Die Plex-Apps ohne rclone nutzen?** [rex mit zurg betreiben](../rex/with-zurg.md). Die Plex-App verbindet sich für diese Bibliothek mit rex. Du kannst Plex Media Server weiterhin für deine lokalen Dateien nutzen. rex ist für den persönlichen Gebrauch kostenlos und übernimmt eine Bibliothek von [jeder kompatiblen Quelle](../rex/any-source.md). Für zurg als Quelle ist Sponsor-Zugang erforderlich.
+**Die Plex-Apps ohne rclone nutzen?** [Betreibe rex mit zurg](../rex/with-zurg.md). Die Plex-App verbindet sich für diese Bibliothek mit rex. Du kannst Plex Media Server für deine lokalen Dateien behalten. rex ist für den persönlichen Gebrauch kostenlos und übernimmt eine Bibliothek von [jeder kompatiblen Quelle](../rex/any-source.md). Zurg als Quelle zu verwenden erfordert Sponsor-Zugang.
 
-**Kein separater Computer?** [zurg+rex für Android](../zurg/guides/android.md) kann auf einem kompatiblen Android-Gerät laufen. Es muss während des Schauens weiterlaufen. Prüfe die [Anforderungen an TV-Setup und Player](../rex/debrid-plex-tv.md), bevor du Hardware auswählst.
+**Kein separater Computer?** [zurg+rex für Android](../zurg/guides/android.md) läuft auf einem kompatiblen Android-Gerät. Es muss während des Schauens weiterlaufen. Prüfe die [Anforderungen für TV-Einrichtung und Player](../rex/debrid-plex-tv.md), bevor du Hardware auswählst.
+
+Eine bestehende Bibliothek umziehen? [Teste parallel zu plex_debrid](plex-debrid-migration.md). Für einen Pi und eine Shield [prüfe, welches Gerät Plex hostet](raspberry-pi-shield.md).
 
 ## Was du brauchst {#what-you-need}
 

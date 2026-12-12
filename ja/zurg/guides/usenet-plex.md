@@ -1,10 +1,12 @@
 # Usenetをダウンロードせずにplexでストリーミングするには？ {#how-can-i-stream-usenet-in-plex-without-downloading}
 
-**zurg** を使います。NZB ファイルを zurg の `nzbs` フォルダに入れてください。1〜2 秒ほどで、そのリリースが zurg の `movies` または `shows` フォルダに現れます。Plex はそこからディスク上のファイルと同じように読み込みます。再生を押すと、zurg はその映画の該当部分のデータだけを Usenet プロバイダーから取得します。ダウンロードの完了を待つ必要はありません。SABnzbd や NZBGet のようなダウンローダーは不要で、60 GB のリリースでも 60 GB のディスク容量は要りません。Usenet は [DMM のスポンサー](../../guides/sponsorship.md)向けに、zurg のナイトリービルドに含まれています。
+**zurg** を使います。zurg の `nzbs` フォルダに NZB ファイルを入れてください。1〜2 秒ほどで、そのリリースが zurg の `movies` または `shows` フォルダに現れます。Plex はそこからファイルとしてディスク上にあるかのように読み込みます。再生を押すと、zurg はその部分の映像に必要なピースだけを Usenet プロバイダーから取得します。ダウンロードの完了を待つ必要はありません。SABnzbd や NZBGet のようなダウンローダーも不要で、60 GB のリリースでも 60 GB のディスク容量は要りません。Usenet は [DMM のスポンサー](../../guides/sponsorship.md)向けに zurg のナイトリービルドに含まれています。
 
-zurg 以外に必要なものは 2 つです。ファイルを保管する **Usenet プロバイダー** のアカウントと、各リリースの場所を示す **NZB** です。DMM の **Usenet** タブでは、どの映画や番組の NZB も検索できるので、インデクサーは必須ではありません。これらが初めてなら、[Usenet 入門](../../guides/usenet-for-beginners.md)で各要素を説明しています。
+zurg 以外に必要なものは 2 つです。ファイルを保管している **Usenet プロバイダー**のアカウントと、各リリースの場所を示す **NZB** です。DMM の **Usenet** タブでは、どの映画や番組の NZB も探せるので、インデクサーは必須ではありません。これらが初めての方は、[初心者のための Usenet](../../guides/usenet-for-beginners.md) で各要素を説明しています。
 
-Usenet のアカウントがない場合は、DMM の **Usenet** タブから、リリースを **Real-Debrid** アカウントへ **Send** することもできます。そうすると、Real-Debrid ライブラリの他のコンテンツと同じように再生できます。再生方法は [zurg の無料ビルド](mount-real-debrid.md)か、[Plex 経由](../../guides/real-debrid-plex.md)です。
+Usenet のアカウントがない場合でも、DMM の **Usenet** タブから **Send** を使ってリリースを Real-Debrid アカウントに送れます。そうすれば、[zurg の無料ビルド](mount-real-debrid.md)や [Plex 内](../../guides/real-debrid-plex.md)で、Real-Debrid ライブラリの他のコンテンツと同じように再生できます。
+
+初回の読み込みやシーク、持続的な速度については、[NZBDav など他の Usenet リーダーとの比較](../../guides/nzbdav-alternatives.md)をご覧ください。
 
 ## 必要なもの {#what-you-need}
 

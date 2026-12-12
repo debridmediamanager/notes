@@ -1,10 +1,12 @@
 # Comment streamer du Usenet dans Plex sans rien télécharger ? {#how-can-i-stream-usenet-in-plex-without-downloading}
 
-Utilisez **zurg**. Déposez un fichier NZB dans le dossier `nzbs` de zurg. En une seconde ou deux, la release apparaît dans le dossier `movies` ou `shows` de zurg. Plex la lit comme un fichier sur le disque. Quand vous appuyez sur lecture, zurg ne récupère que les morceaux de cette partie du film auprès de votre fournisseur Usenet. Rien n'attend un téléchargement. Vous n'avez besoin d'aucun logiciel de téléchargement comme SABnzbd ou NZBGet, et une release de 60 GB ne demande pas 60 GB d'espace disque. Usenet est présent dans les builds nightly de zurg pour [les sponsors de DMM](../../guides/sponsorship.md).
+Utilisez **zurg**. Placez un fichier NZB dans le dossier `nzbs` de zurg. En une seconde ou deux, la release apparaît dans le dossier `movies` ou `shows` de zurg. Plex la lit depuis là comme un fichier sur le disque. Quand vous appuyez sur lecture, zurg ne récupère auprès de votre fournisseur Usenet que les morceaux correspondant à la partie du film en cours. Rien n'attend un téléchargement complet. Vous n'avez besoin d'aucun gestionnaire de téléchargement comme SABnzbd ou NZBGet, et une release de 60 Go n'occupe pas 60 Go sur le disque. Usenet est présent dans les builds nightly de zurg pour les [sponsors de DMM](../../guides/sponsorship.md).
 
-Il vous faut deux choses en plus de zurg. Un compte chez un **fournisseur Usenet**, qui héberge les fichiers. Et des **NZB**, qui indiquent où se trouve chaque version. L'onglet **Usenet** de DMM trouve les NZB pour n'importe quel film ou série, donc un indexeur est facultatif. Vous débutez avec tout ça ? [Usenet pour les débutants](../../guides/usenet-for-beginners.md) explique les différentes pièces.
+Il vous faut deux choses en plus de zurg. Un compte **fournisseur Usenet**, qui héberge les fichiers. Et des **NZB**, qui indiquent où se trouve chaque release. L'onglet **Usenet** de DMM trouve des NZB pour n'importe quel film ou série, donc un indexeur est facultatif. Vous découvrez tout cela ? [Usenet pour les débutants](../../guides/usenet-for-beginners.md) explique les différents éléments.
 
-Pas de compte Usenet ? L'onglet **Usenet** de DMM peut aussi **Send** une release vers votre compte Real-Debrid. Elle se lit ensuite comme le reste de votre bibliothèque Real-Debrid, avec [la version gratuite de zurg](mount-real-debrid.md) ou [dans Plex](../../guides/real-debrid-plex.md).
+Pas de compte Usenet ? L'onglet **Usenet** de DMM peut aussi **Send** une release vers votre compte Real-Debrid. Elle se lit alors comme le reste de votre bibliothèque Real-Debrid, avec [la version gratuite de zurg](mount-real-debrid.md) ou [dans Plex](../../guides/real-debrid-plex.md).
+
+[Comparez NZBDav et les autres lecteurs Usenet](../../guides/nzbdav-alternatives.md) pour les premières lectures, les recherches de position et les débits soutenus.
 
 ## Ce dont vous avez besoin {#what-you-need}
 

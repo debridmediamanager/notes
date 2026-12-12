@@ -65,23 +65,25 @@ DMM 是开源项目，不隶属于 Real-Debrid 或任何其他服务。文件始
 
 ## 接下来去哪里 {#where-to-go-next}
 
-- [DMM 在 Stremio 中使用](stremio.md):用 DMM Cast 插件在 Stremio 中观看你找到的内容。
-- [将 DMM Cast 与 Debridio 搭配使用](../guides/debridio-to-dmm-cast.md):在保留发现类插件的同时,在 Stremio 中挑选特定的资源版本。
-- [Hash 列表](hashlists.md):把整个共享库添加到你自己的库中,或分享你自己的库。
-- [DMM 中的 TorBox](torbox.md):各个 TorBox 套餐在 DMM 中的作用,以及把 Usenet 资源发送到 TorBox Pro。
-- [用于 Sonarr 和 Radarr 的索引器](sonarr-radarr-indexer.md):DMM 的 Torznab 和 Newznab 订阅源,以 zurg 作为下载客户端。
-- ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md):Stremio 中那个界面的含义,以及 DMM 如何显示哪些内容已被缓存。
+- [DMM 在 Stremio 中](stremio.md):使用 DMM Cast 插件在 Stremio 中观看你找到的内容。
+- [将 DMM Cast 与 Debridio 搭配使用](../guides/debridio-to-dmm-cast.md),在保留发现插件的同时,在 Stremio 中挑选特定的资源版本。
+- [Hash 列表](hashlists.md):把整个共享库加到你的库里,或者分享你自己的库。
+- [DMM 中的 TorBox](torbox.md):TorBox 各个套餐在 DMM 中能做什么,以及如何把 Usenet 资源发送到 TorBox Pro。
+- [Prowlarr 中的缓存结果](prowlarr.md),配合 Sonarr 和 Radarr 使用
+- [比较 Torznab 订阅源](torznab-comparison.md),以四部公开电影为例
+- [适用于 Sonarr 和 Radarr 的索引器](sonarr-radarr-indexer.md):DMM 的 Torznab 和 Newznab 订阅源,以 zurg 作为下载客户端。
+- [“Torrent is being downloaded to debrid”](../guides/torrent-being-downloaded-to-debrid.md):Stremio 中那个画面是什么意思,以及 DMM 如何显示哪些内容已缓存。
 - [Safari 中的 DMM 按钮](safari.md):浏览器扩展会在 IMDb、Trakt 以及其他电影和剧集网站上添加一个 DMM 按钮。
 
 DMM 也为其他项目提供服务:
 
-- **zurg** 会向 DMM 询问每个文件对应的是哪部电影或哪一集。赞助者可以从 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 获取 DMM API 密钥。没有它,zurg 只能依赖文件名,匹配到的标题会更少。[rex 与 zurg](../rex/with-zurg.md#why-dmm-places-the-files) 解释了两者的区别。
-- **Sonarr、Radarr 和 Prowlarr** 可以把 DMM 当作 Torznab 种子索引器或 Newznab Usenet 索引器来搜索。两者都需要有效的赞助和 DMM API 密钥。请在 [Torznab](https://debridmediamanager.com/torznab) 和 [Newznab](https://debridmediamanager.com/newznab) 页面上进行设置。[用于 Sonarr 和 Radarr 的索引器](sonarr-radarr-indexer.md)有详细的操作步骤。
-- **你的 Wanted 列表**:点击 **Want**,或关注 Trakt、MDBList、TMDB 或 Simkl 列表。zurg 会抓取其中的内容,以及新播出的剧集。需要赞助。参见 [DMM Wanted 列表](../zurg/guides/dmm-wanted.md)。
-- **Seerr、Overseerr 和 Jellyseerr** 可以把 DMM 当作 Radarr 和 Sonarr 使用。请求随后会进入你的 Wanted 列表,由 zurg 抓取。需要赞助。参见 [通过 DMM 使用 Seerr](seerr.md)。
-- **rex-direct** 会为已认领的 rex 提供独立的地址和证书。参见 [rex-direct](../rex/any-source.md#rex-direct)。
+- **zurg** 会向 DMM 询问每个文件对应的是哪部电影或哪一集。赞助者可以从 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 获取 DMM API 密钥。没有它,zurg 只能依赖文件名,匹配成功的标题会减少。[rex 与 zurg](../rex/with-zurg.md#why-dmm-places-the-files) 解释了两者的区别。
+- **Sonarr、Radarr 和 Prowlarr** 可以把 DMM 当作 Torznab 种子索引器或 Newznab Usenet 索引器来搜索。两者都需要有效的赞助资格和 DMM API 密钥。请在 [Torznab](https://debridmediamanager.com/torznab) 和 [Newznab](https://debridmediamanager.com/newznab) 页面上进行设置。[适用于 Sonarr 和 Radarr 的索引器](sonarr-radarr-indexer.md)一文有完整步骤。
+- **你的 Wanted 列表**:点击 **Want**,或者关注 Trakt、MDBList、TMDB 或 Simkl 列表。zurg 会把其中的内容抓取下来,新播出的剧集也会自动抓取。需要赞助资格。详见 [DMM Wanted 列表](../zurg/guides/dmm-wanted.md)。
+- **Seerr、Overseerr 和 Jellyseerr** 可以把 DMM 当作 Radarr 和 Sonarr 使用。这样,请求会进入你的 Wanted 列表,由 zurg 去抓取。需要赞助资格。详见 [通过 DMM 使用 Seerr](seerr.md)。
+- **rex-direct** 会为已认领的 rex 提供自己的地址和证书。详见 [rex-direct](../rex/any-source.md#rex-direct)。
 
-赞助能开通哪些功能,以及每项设置在哪里完成,都列在 [赞助者可获得的内容](../guides/sponsorship.md) 中。
+赞助资格能开通哪些功能,以及每项功能在哪里设置,都记录在 [赞助资格包含什么](../guides/sponsorship.md) 中。
 
 ## 出现问题时 {#when-something-is-wrong}
 

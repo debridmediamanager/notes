@@ -1,10 +1,12 @@
 # Bagaimana cara streaming Usenet di Plex tanpa mengunduh? {#how-can-i-stream-usenet-in-plex-without-downloading}
 
-Gunakan **zurg**. Letakkan file NZB di folder `nzbs` milik zurg. Dalam satu atau dua detik, rilis tersebut muncul di folder `movies` atau `shows` milik zurg. Plex membacanya dari sana seperti file di disk. Saat Anda menekan play, zurg hanya mengambil bagian-bagian untuk bagian film tersebut dari penyedia Usenet Anda. Tidak ada yang perlu menunggu unduhan. Anda tidak perlu downloader seperti SABnzbd atau NZBGet, dan rilis 60 GB tidak memerlukan disk 60 GB. Usenet ada di build nightly zurg untuk [sponsor DMM](../../guides/sponsorship.md).
+Gunakan **zurg**. Taruh file NZB di folder `nzbs` milik zurg. Dalam satu atau dua detik, rilisnya muncul di folder `movies` atau `shows` milik zurg. Plex membacanya dari sana seperti file di disk. Saat kamu menekan play, zurg hanya mengambil potongan untuk bagian film tersebut dari penyedia Usenet kamu. Tidak ada yang perlu menunggu unduhan selesai. Kamu tidak memerlukan downloader seperti SABnzbd atau NZBGet, dan rilis 60 GB tidak memerlukan ruang disk 60 GB. Usenet tersedia di build nightly zurg untuk [sponsor DMM](../../guides/sponsorship.md).
 
-Selain zurg, Anda membutuhkan dua hal. Akun **penyedia Usenet**, yang menyimpan file-filenya. Dan **NZB**, yang menunjukkan lokasi setiap rilis. Tab **Usenet** di DMM mencari NZB untuk film atau serial apa pun, jadi indexer bersifat opsional. Baru mengenal semua ini? [Usenet untuk pemula](../../guides/usenet-for-beginners.md) menjelaskan bagian-bagiannya.
+Selain zurg, kamu memerlukan dua hal. Pertama, akun **penyedia Usenet**, tempat file-filenya disimpan. Kedua, **NZB**, yang menunjukkan lokasi setiap rilis. Tab **Usenet** di DMM bisa mencari NZB untuk film atau serial apa pun, jadi indexer bersifat opsional. Baru pertama kali mendengar soal ini? [Usenet untuk pemula](../../guides/usenet-for-beginners.md) menjelaskan bagian-bagiannya.
 
-Tidak punya akun Usenet? Tab **Usenet** di DMM juga bisa **Send** sebuah rilis ke akun Real-Debrid Anda. Rilis itu kemudian diputar seperti library Real-Debrid Anda yang lain, dengan [build gratis zurg](mount-real-debrid.md) atau [di Plex](../../guides/real-debrid-plex.md).
+Tidak punya akun Usenet? Tab **Usenet** di DMM juga bisa **Send** rilis ke akun Real-Debrid kamu. Rilis itu kemudian diputar seperti library Real-Debrid lainnya, dengan [build gratis zurg](mount-real-debrid.md) atau [di Plex](../../guides/real-debrid-plex.md).
+
+[Bandingkan NZBDav dan pembaca Usenet lainnya](../../guides/nzbdav-alternatives.md) untuk pembacaan pertama, seek, dan kecepatan berkelanjutan.
 
 ## Yang kamu butuhkan {#what-you-need}
 

@@ -1,10 +1,12 @@
 # ¿Cómo puedo reproducir contenido de Usenet en Plex sin descargarlo? {#how-can-i-stream-usenet-in-plex-without-downloading}
 
-Usa **zurg**. Pon un archivo NZB en la carpeta `nzbs` de zurg. En uno o dos segundos la versión aparece en la carpeta `movies` o `shows` de zurg. Plex la lee desde ahí como si fuera un archivo en el disco. Cuando le das a reproducir, zurg descarga solo las partes de esa parte de la película de tu proveedor de Usenet. Nadie espera a una descarga. No necesitas un gestor de descargas como SABnzbd o NZBGet, y una versión de 60 GB no ocupa 60 GB de disco. Usenet está en las compilaciones nocturnas de zurg para los [patrocinadores de DMM](../../guides/sponsorship.md).
+Usa **zurg**. Pon un archivo NZB en la carpeta `nzbs` de zurg. En uno o dos segundos el lanzamiento aparece en la carpeta `movies` o `shows` de zurg. Plex lo lee desde ahí como si fuera un archivo en disco. Al pulsar play, zurg descarga solo las partes de esa parte de la película desde tu proveedor de Usenet. Nada espera a que termine una descarga. No necesitas un gestor de descargas como SABnzbd o NZBGet, y un lanzamiento de 60 GB no necesita 60 GB de disco. Usenet está en las compilaciones nocturnas de zurg para los [patrocinadores de DMM](../../guides/sponsorship.md).
 
-Necesitas dos cosas más aparte de zurg. Una cuenta de **proveedor de Usenet**, que es donde están los archivos. Y **NZBs**, que indican dónde está cada versión. La pestaña **Usenet** de DMM encuentra NZBs para cualquier película o serie, así que un indexador es opcional. ¿Eres nuevo en todo esto? [Usenet para principiantes](../../guides/usenet-for-beginners.md) explica las piezas.
+Aparte de zurg necesitas dos cosas. Una cuenta de **proveedor de Usenet**, que aloja los archivos. Y **NZBs**, que indican dónde está cada lanzamiento. La pestaña **Usenet** de DMM encuentra NZBs para cualquier película o serie, así que un indexador es opcional. ¿Es tu primera vez con todo esto? [Usenet para principiantes](../../guides/usenet-for-beginners.md) explica las piezas.
 
-¿No tienes cuenta de Usenet? La pestaña **Usenet** de DMM también puede **Send** una versión a tu cuenta de Real-Debrid. Luego se reproduce igual que el resto de tu biblioteca de Real-Debrid, con [la compilación gratuita de zurg](mount-real-debrid.md) o [en Plex](../../guides/real-debrid-plex.md).
+¿No tienes cuenta de Usenet? La pestaña **Usenet** de DMM también puede **Send** un lanzamiento a tu cuenta de Real-Debrid. Entonces se reproduce como el resto de tu biblioteca de Real-Debrid, con [la versión gratuita de zurg](mount-real-debrid.md) o [en Plex](../../guides/real-debrid-plex.md).
+
+[Compara NZBDav y otros lectores de Usenet](../../guides/nzbdav-alternatives.md) en cuanto a primeras lecturas, saltos y velocidades sostenidas.
 
 ## Lo que necesitas {#what-you-need}
 

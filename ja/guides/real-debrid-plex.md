@@ -1,10 +1,12 @@
 # Plex で Real-Debrid を使う（rclone の有無を問わず） {#real-debrid-in-plex-with-or-without-rclone}
 
-**Plex Media Server を使い続けたい場合?** zurg と rclone を使ってください。Real-Debrid のライブラリが `movies` と `shows` の 2 つのフォルダとして表示されます。Plex でこれらをローカルのフォルダと並べて追加してください。ファイルは再生時に Real-Debrid からストリーミングされます。[無料の公開ビルド](../zurg/guides/mount-real-debrid.md)でこの構成に対応しています。以下の手順では rclone を含むスポンサー向けのナイトリービルドを使います。
+**Plex Media Server を使い続けたい場合?** zurg と rclone を使ってください。Real-Debrid のライブラリが `movies` と `shows` の 2 つのフォルダとして表示されます。Plex でこれらをローカルのフォルダと並べて追加します。ファイルは再生時に Real-Debrid からストリーミングされます。[無料の公開ビルド](../zurg/guides/mount-real-debrid.md)でこの構成に対応しています。以下の手順では rclone を含むスポンサー向けの nightly を使います。
 
-**rclone なしで Plex アプリを使いたい場合?** [zurg と併用して rex を実行する](../rex/with-zurg.md)。Plex アプリがこのライブラリに接続するために rex に接続します。ローカルのファイルには引き続き Plex Media Server を使えます。rex は個人利用であれば無料で、[対応するあらゆるソース](../rex/any-source.md)からライブラリを取り込めます。ソースとして zurg を使うにはスポンサーアクセスが必要です。
+**rclone なしで Plex アプリを使いたい場合?** [rex を zurg と一緒に動かす](../rex/with-zurg.md)方法があります。このライブラリには Plex アプリが rex に接続します。ローカルのファイルは引き続き Plex Media Server で管理できます。rex は個人利用であれば無料で、[対応する任意のソース](../rex/any-source.md)からライブラリを取り込めます。ソースとして zurg を使うにはスポンサーアクセスが必要です。
 
-**別のコンピュータがない場合?** [Android 向け zurg+rex](../zurg/guides/android.md) は、対応する Android デバイス上で動かせます。視聴中は起動したままにしておく必要があります。ハードウェアを選ぶ前に、[テレビのセットアップとプレイヤーの要件](../rex/debrid-plex-tv.md)を確認してください。
+**別のコンピュータがない場合?** [Android 向けの zurg+rex](../zurg/guides/android.md)は、対応する Android デバイス上で動かせます。視聴中は起動したままにしておく必要があります。ハードウェアを選ぶ前に、[TV のセットアップとプレイヤーの要件](../rex/debrid-plex-tv.md)を確認してください。
+
+既存のライブラリを移行する場合は、[plex_debrid と並行してテストする](plex-debrid-migration.md)ことができます。Pi と Shield を使う場合は、[どのデバイスで Plex をホストするか](raspberry-pi-shield.md)を確認してください。
 
 ## 必要なもの {#what-you-need}
 

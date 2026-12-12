@@ -6,6 +6,8 @@
 
 **No separate computer?** [zurg+rex for Android](../zurg/guides/android.md) can run on a compatible Android device. It needs to stay running while you watch. Check the [TV setup and player requirements](../rex/debrid-plex-tv.md) before choosing hardware.
 
+Moving an existing library? [Test alongside plex_debrid](plex-debrid-migration.md). For a Pi and a Shield, [check which device hosts Plex](raspberry-pi-shield.md).
+
 ## What you need
 
 - **A sponsorship.** zurg's nightly is for sponsors. Sponsor on [gatekeeper](https://gatekeeper.debridmediamanager.com/) and it gives your GitHub account access to the download. [What a sponsorship gives you](sponsorship.md) has the rest.

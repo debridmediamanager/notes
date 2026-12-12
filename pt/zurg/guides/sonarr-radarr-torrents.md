@@ -1,22 +1,24 @@
 # Sonarr e Radarr com torrents, passo a passo {#sonarr-and-radarr-with-torrents-step-by-step}
 
-Procurando um indexador? [Configure o DMM no Sonarr, Radarr ou Prowlarr](../../dmm/sonarr-radarr-indexer.md). O DMM pesquisa os lançamentos. Este guia configura o zurg para receber os envios e disponibilizar os arquivos para importação.
+Procura um indexador? [Configure o DMM no Sonarr, Radarr ou Prowlarr](../../dmm/sonarr-radarr-indexer.md). O DMM procura os lançamentos. Este guia configura o zurg para receber os envios e disponibilizar os arquivos para importação.
 
-Há três formas de usar o Sonarr e o Radarr com o zurg. A escolha real é quem pesquisa, o zurg ou os \*arrs: [qual escolher](sonarr-radarr-fetch.md#which-one-to-pick) compara as opções.
+Há três formas de usar o Sonarr e o Radarr com o zurg. A escolha que importa é quem faz a busca: o zurg ou os \*arrs. [Qual escolher](sonarr-radarr-fetch.md#which-one-to-pick) compara as opções.
 
-| Guia | Quem pesquisa | O zurg atua como | Você precisa de |
+| Guia | Quem busca | O zurg atua como | Você precisa de |
 |---|---|---|---|
 | [Usenet](sonarr-radarr.md) | Sonarr e Radarr | um SABnzbd | uma conta Usenet (ou TorBox Pro para o backend `torbox_nzb`) e indexadores Usenet no Prowlarr ou nos \*arrs |
 | [Torrents](sonarr-radarr-torrents.md) | Sonarr e Radarr | um qBittorrent | uma conta debrid e indexadores de torrent no Prowlarr ou nos \*arrs |
-| [Pesquisas pelo zurg](sonarr-radarr-fetch.md) | zurg | nenhum cliente de download | uma conta Usenet, TorBox Pro ou debrid, e indexadores Newznab ou Torznab na própria configuração do zurg |
+| [Busca pelo zurg](sonarr-radarr-fetch.md) | zurg | nenhum cliente de download | uma conta Usenet, TorBox Pro ou debrid, e indexadores Newznab ou Torznab na própria configuração do zurg |
 
 As duas primeiras podem rodar lado a lado. Elas compartilham a mesma pasta `__magic__`.
 
-O [guia anterior](sonarr-radarr.md) apontava os \*arrs para o zurg no caso do Usenet, com o zurg respondendo como um SABnzbd. Esta é a outra metade: o zurg responde como um **qBittorrent**, os \*arrs enviam um magnet ou um `.torrent` em vez de um NZB, e o lançamento vai para uma conta debrid em vez de um servidor de notícias. A importação é o mesmo truque: uma renomeação dentro de `__magic__`, nada baixado para importar, nada copiado.
+O [guia anterior](sonarr-radarr.md) apontou os \*arrs para o zurg no modo Usenet, com o zurg respondendo como um SABnzbd. Esta é a outra metade: o zurg responde como um **qBittorrent**, os \*arrs enviam um magnet ou um `.torrent` em vez de um NZB, e o lançamento vai para uma conta debrid em vez de um servidor de notícias. A importação é o mesmo truque: uma renomeação dentro de `__magic__`, nada baixado para importar, nada copiado.
 
-**Qual dos dois o \*arr envia não é um detalhe.** Um `.torrent` normalmente é enviado para a conta como o próprio arquivo; só um magnet é adicionado apenas pelo info hash. No modo somente em cache, o padrão, TorBox e Debrid-Link recebem o info hash, porque é assim que recusam um lançamento sem cache sem adicioná-lo. Um magnet faz a conta descobrir o que o torrent contém a partir do hash, e o hash de um tracker privado não tem um swarm público para isso — o Real-Debrid falha com `magnet_error` e sem arquivos, e o TorBox aceita e depois fica em `checking` sem lista de arquivos, sem tamanho e com uma estimativa de cem dias, então a captura nem falha nem termina. O arquivo `.torrent` faz a busca de cache da conta pelo hash diretamente, então o conteúdo que a conta já tem é adicionado imediatamente, sem nenhuma resolução de magnet. É isso que torna os indexadores privados viáveis aqui: os lançamentos deles podem ser adicionados exatamente quando a conta já tem o conteúdo, o que, para qualquer coisa que uma comunidade compartilha, é o caso comum. Aponte o \*arr para um indexador que entregue arquivos `.torrent` em vez de magnets — os privados entregam.
+**Qual dos dois o \*arr envia não é um detalhe.** Um `.torrent` normalmente é enviado à conta como o próprio arquivo; só um magnet é adicionado apenas pelo info hash. No modo somente em cache, o padrão, TorBox e Debrid-Link recebem o info hash, porque é assim que recusam um lançamento sem cache sem adicioná-lo. Um magnet faz a conta descobrir o que o torrent contém a partir do hash, e o hash de um tracker privado não tem um enxame público para essa descoberta — o Real-Debrid falha com `magnet_error` sem arquivos, e o TorBox aceita e fica preso em `checking` sem lista de arquivos, sem tamanho e com uma estimativa de cem dias, então o envio nem falha nem termina. O arquivo `.torrent` faz a consulta de cache da conta pelo hash diretamente, então o conteúdo que a conta já possui é adicionado de imediato, sem nenhuma resolução de magnet. É isso que torna os indexadores privados viáveis aqui: os lançamentos deles podem ser adicionados exatamente quando a conta já possui o conteúdo, o que, para qualquer coisa que uma comunidade compartilha, é o caso comum. Aponte o \*arr para um indexador que entregue arquivos `.torrent` em vez de magnets — os privados fazem isso.
 
-Tudo abaixo foi capturado com o zurg `2026.08.30.0459-nightly-73-g5b4c9790`, Sonarr `4.0.19.2979`, Radarr `6.3.0.10514` e Prowlarr `2.5.2.5491`, numa instalação real com uma conta AllDebrid de verdade. Nomes de host e de usuário foram alterados para `you@zurg-server`. Os nomes dos indexadores são `my-indexer`. As chaves de API e as contagens da biblioteca são ilustrativas. Nenhuma outra parte da saída capturada foi alterada.
+Tudo abaixo foi capturado com o zurg `2026.08.30.0459-nightly-73-g5b4c9790`, Sonarr `4.0.19.2979`, Radarr `6.3.0.10514` e Prowlarr `2.5.2.5491`, em uma instalação real com uma conta AllDebrid verdadeira. Nomes de host e de usuário foram alterados para `you@zurg-server`. Os nomes dos indexadores são `my-indexer`. As chaves de API e as contagens da biblioteca são ilustrativas. Nada mais na saída capturada foi alterado.
+
+[Sonarr aguardando importação](../../guides/sonarr-stuck-importing.md) cobre o aviso da fila, os mapeamentos de caminho e os arquivos de amostra (samples).
 
 ## Antes de começar {#before-you-start}
 

@@ -35,12 +35,12 @@ Cada release en caché muestra **100 seeders**. Si quitas `/cached` de la URL, o
    - **Name**: `DMM`
    - **URL**: el feed de tu servicio de la tabla de arriba
    - **API Path**: `/api`
-   - **API Key**: tu clave API de DMM
-4. Pulsa **Test**. Una marca verde significa que DMM respondió. Pulsa **Save**.
+   - **API Key**: tu clave de API de DMM
+4. Pulsa **Test**. Una marca verde significa que DMM ha respondido. Pulsa **Save**.
 
 Para Usenet elige **Newznab** en el paso 2 y usa `https://debridmediamanager.com/api/newznab` como URL. Lo demás es igual.
 
-**¿Prefieres Prowlarr?** Abre **Indexers**, pulsa **Add Indexer** y elige **Generic Torznab**. Rellena **Url**, **API Path** y **API Key** de la misma manera, pulsa **Test** y guarda. Prowlarr luego pasa el feed a Sonarr y Radarr por sí mismo.
+**¿Usas Prowlarr?** [Añade el feed y conecta cada app](prowlarr.md). Una vez sincronizado, prueba la entrada en Sonarr y Radarr. [Compara los feeds completo y en caché](torznab-comparison.md) si algunos resultados parecen faltar.
 
 ## Añade zurg como cliente de descarga {#add-zurg-as-the-download-client}
 
@@ -53,10 +53,10 @@ Con las dos cosas configuradas, una descarga del feed de Real-Debrid estaba en l
 
 ## ¿Dónde se detuvo la solicitud? {#where-did-the-request-stop}
 
-1. **Búsqueda.** Revisa el historial del indexador en la aplicación que envió la solicitud. Un `429` de Torznab de DMM significa que se alcanzó un límite de solicitudes. Los [límites de Torznab](https://debridmediamanager.com/torznab) normalmente permiten 20 búsquedas por minuto por patrocinio. Una clave compartida por Sonarr y Radarr tiene un único presupuesto. Pausa las búsquedas repetidas y deja que pase la ventana antes de volver a intentar un título.
-2. **Caché.** Si la búsqueda funcionó pero devolvió resultados vacíos, compara el mismo título con y sin `/cached`. Si aparece un resultado solo en el feed más amplio, es que el filtro de caché lo excluyó. Si ambos están vacíos, revisa el título, el proveedor y los demás filtros.
-3. **Envío.** Si la versión apareció pero el cliente la rechazó, compara el historial del cliente de descargas y el registro de zurg en el momento de la solicitud. Comprueba qué servicio informó del error antes de cambiar la configuración del indexador.
-4. **Importación.** Si el cliente terminó la descarga, revisa la ruta indicada cola de Sonarr o Radarr. El proceso de importación debe poder ver y leer esa ruta. En Docker, comprueba la ruta dentro del contenedor que realiza la importación. Consulta [la guía de importación de torrents](../zurg/guides/sonarr-radarr-torrents.md).
+1. **Búsqueda.** Revisa el historial de indexadores en la aplicación que envió la solicitud. Un `429` de Torznab de DMM significa que se alcanzó un límite de solicitudes. Los [límites de Torznab](https://debridmediamanager.com/torznab) suelen permitir 20 búsquedas por minuto por patrocinio. Una clave compartida por Sonarr y Radarr tiene un solo presupuesto. Pausa las búsquedas repetidas y deja que pase la ventana antes de volver a intentar un título.
+2. **Caché.** Si la búsqueda funcionó pero no devolvió nada, compara el mismo título con y sin `/cached`. Si aparece solo en el feed más amplio, es que el filtro de caché lo excluyó. Si ambos resultados están vacíos, revisa el título, el proveedor y los demás filtros.
+3. **Captura.** Si la versión apareció pero el cliente la rechazó, compara el historial del cliente de descargas y el log de zurg en el momento de la solicitud. Revisa qué servicio reportó el error antes de cambiar la configuración del indexador.
+4. **Importación.** Si el cliente terminó la descarga, mira la ruta que aparece cola de Sonarr o Radarr. El proceso de importación necesita ver y leer esa ruta. En Docker, comprueba la ruta dentro del contenedor que importa. Si Sonarr muestra [Downloaded - Waiting to Import](../guides/sonarr-stuck-importing.md), compara ambas rutas. Consulta [la guía de importación de torrents](../zurg/guides/sonarr-radarr-torrents.md).
 
 ## Cuando algo va mal {#when-something-is-wrong}
 

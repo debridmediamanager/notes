@@ -1,22 +1,24 @@
 # Sonarr dan Radarr dengan torrent, langkah demi langkah {#sonarr-and-radarr-with-torrents-step-by-step}
 
-Ingin mencari indexer? [Atur DMM di Sonarr, Radarr atau Prowlarr](../../dmm/sonarr-radarr-indexer.md). DMM mencari rilis. Panduan ini mengatur zurg agar menerima grab dan membuat file tersedia untuk diimpor.
+Mencari indexer? [Atur DMM di Sonarr, Radarr atau Prowlarr](../../dmm/sonarr-radarr-indexer.md). DMM mencari rilis. Panduan ini mengatur zurg agar menerima grab tersebut dan membuat file-filenya tersedia untuk diimpor.
 
-Ada tiga cara untuk menggunakan Sonarr dan Radarr dengan zurg. Pilihan yang sebenarnya adalah siapa yang melakukan pencarian: zurg atau \*arr: [mana yang dipilih](sonarr-radarr-fetch.md#which-one-to-pick) membandingkan keduanya.
+Ada tiga cara menggunakan Sonarr dan Radarr dengan zurg. Pilihan utamanya adalah siapa yang mencari, zurg atau \*arr: [mana yang dipilih](sonarr-radarr-fetch.md#which-one-to-pick) membandingkan keduanya.
 
-| Panduan | Siapa yang mencari | zurg berperan sebagai | Yang Anda butuhkan |
+| Panduan | Siapa yang mencari | zurg berperan sebagai | Yang Anda perlukan |
 |---|---|---|---|
 | [Usenet](sonarr-radarr.md) | Sonarr dan Radarr | SABnzbd | akun Usenet (atau TorBox Pro untuk backend `torbox_nzb`) dan indexer Usenet di Prowlarr atau \*arr |
 | [Torrent](sonarr-radarr-torrents.md) | Sonarr dan Radarr | qBittorrent | akun debrid dan indexer torrent di Prowlarr atau \*arr |
-| [pencarian zurg](sonarr-radarr-fetch.md) | zurg | tidak ada download client sama sekali | akun Usenet, TorBox Pro atau debrid, dan indexer Newznab atau Torznab di konfigurasi zurg sendiri |
+| [pencarian zurg](sonarr-radarr-fetch.md) | zurg | tanpa download client sama sekali | akun Usenet, TorBox Pro atau debrid, serta indexer Newznab atau Torznab di konfigurasi zurg sendiri |
 
-Dua yang pertama bisa berjalan bersamaan. Keduanya memakai folder `__magic__` yang sama.
+Dua yang pertama bisa berjalan berdampingan. Keduanya memakai folder `__magic__` yang sama.
 
-[Panduan sebelumnya](sonarr-radarr.md) mengarahkan \*arr ke zurg untuk Usenet, dengan zurg menjawab sebagai SABnzbd. Ini adalah bagian lainnya: zurg menjawab sebagai **qBittorrent**, \*arr memberikan magnet atau `.torrent` alih-alih NZB, dan rilis masuk ke akun debrid alih-alih server berita. Proses impornya sama — sebuah rename di dalam `__magic__`, tidak ada yang diunduh untuk diimpor, tidak ada yang disalin.
+[Panduan sebelumnya](sonarr-radarr.md) mengarahkan \*arr ke zurg untuk Usenet, dengan zurg menjawab sebagai SABnzbd. Ini adalah bagian lainnya: zurg menjawab sebagai **qBittorrent**, \*arr memberikan magnet atau `.torrent` alih-alih NZB, dan rilisnya masuk ke akun debrid, bukan ke news server. Impornya memakai trik yang sama — rename di dalam `__magic__`, tidak ada yang diunduh untuk diimpor, dan tidak ada yang disalin.
 
-**Mana dari keduanya yang dikirim \*arr itu bukan hal kosmetik.** `.torrent` biasanya diunggah ke akun sebagai file itu sendiri; hanya magnet yang ditambahkan hanya dengan info hash. Dalam mode cached-only, yang menjadi default, TorBox dan Debrid-Link menerima info hash, karena begitulah mereka menolak rilis yang belum ter-cache tanpa menambahkannya. Magnet membuat akun menebak isi torrent dari hash-nya, dan hash dari private tracker tidak punya swarm publik untuk dijadikan dasar tebakan — Real-Debrid mati dengan `magnet_error` tanpa file, dan TorBox menerimanya lalu diam di `checking` tanpa daftar file, tanpa ukuran dan dengan estimasi seratus hari, sehingga grab tidak gagal dan juga tidak selesai. File `.torrent` membuat akun mencari cache langsung berdasarkan hash, sehingga konten yang sudah dimiliki akun langsung ditambahkan tanpa proses resolusi magnet sama sekali. Itulah yang membuat private indexer bisa bekerja di sini: rilis mereka bisa ditambahkan tepat ketika akun sudah memiliki kontennya, yang untuk apa pun yang dibagikan komunitas adalah kasus umum. Arahkan \*arr ke indexer yang memberikan file `.torrent` alih-alih magnet — indexer private memberikannya.
+**Mana dari keduanya yang dikirim \*arr itu bukan soal tampilan.** `.torrent` biasanya diunggah ke akun sebagai file itu sendiri; hanya magnet yang ditambahkan berdasarkan info hash saja. Dalam mode cached-only, yang menjadi default, TorBox dan Debrid-Link menerima info hash, karena begitulah cara mereka menolak rilis yang belum ter-cache tanpa menambahkannya. Magnet membuat akun menebak isi torrent dari hash-nya, dan hash dari tracker private tidak punya swarm publik untuk dipakai menebak — Real-Debrid gagal dengan `magnet_error` tanpa file, sementara TorBox menerima lalu macet di `checking` tanpa daftar file, tanpa ukuran, dengan estimasi seratus hari, sehingga grab tidak gagal dan juga tidak pernah selesai. File `.torrent` mencocokkan cache akun langsung berdasarkan hash, jadi konten yang sudah dimiliki akun langsung ditambahkan tanpa proses resolusi magnet sama sekali. Inilah yang membuat indexer private bisa dipakai di sini: rilis mereka bisa ditambahkan tepat ketika akun sudah memiliki kontennya, dan untuk apa pun yang dibagikan komunitas, itu kasus yang umum. Arahkan \*arr ke indexer yang memberikan file `.torrent`, bukan magnet — indexer private memberikannya.
 
-Semua yang ada di bawah ini ditangkap pada zurg `2026.08.30.0459-nightly-73-g5b4c9790`, Sonarr `4.0.19.2979`, Radarr `6.3.0.10514` dan Prowlarr `2.5.2.5491`, pada instalasi langsung dengan akun AllDebrid sungguhan. Nama host dan user telah diganti menjadi `you@zurg-server`. Nama indexer tertulis `my-indexer`. API key dan jumlah library hanya ilustrasi. Tidak ada hal lain dalam keluaran yang ditangkap yang diubah.
+Semua yang ada di bawah ini diambil dari zurg `2026.08.30.0459-nightly-73-g5b4c9790`, Sonarr `4.0.19.2979`, Radarr `6.3.0.10514` dan Prowlarr `2.5.2.5491`, pada instalasi langsung dengan akun AllDebrid sungguhan. Nama host dan user telah diganti menjadi `you@zurg-server`. Nama indexer tertulis `my-indexer`. API key dan jumlah library bersifat ilustratif. Tidak ada bagian lain dari output yang diubah.
+
+[Sonarr menunggu impor](../../guides/sonarr-stuck-importing.md) membahas peringatan antrean, path mapping, dan sample file.
 
 ## Sebelum kamu mulai {#before-you-start}
 

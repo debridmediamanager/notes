@@ -1,10 +1,12 @@
 # Plex 中使用 Real-Debrid，可选是否配合 rclone {#real-debrid-in-plex-with-or-without-rclone}
 
-**仍在使用 Plex Media Server？** 请使用 zurg 和 rclone。你的 Real-Debrid 库会显示为两个文件夹：`movies` 和 `shows`。在 Plex 中将它们与本地文件夹一起添加即可。播放时，文件会从 Real-Debrid 串流播放。[免费公开版](../zurg/guides/mount-real-debrid.md)支持此设置。下面的步骤使用赞助者每日构建版，其中包含 rclone。
+**还在用 Plex Media Server？** 用 zurg 和 rclone。你的 Real-Debrid 库会以两个文件夹出现，分别是 `movies` 和 `shows`。在 Plex 里把它们和本地文件夹一起添加。播放时文件从 Real-Debrid 流式读取。[免费公开版](../zurg/guides/mount-real-debrid.md)支持这种设置。下面的步骤使用赞助者 nightly 版本，其中包含 rclone。
 
-**想在不使用 rclone 的情况下使用 Plex 应用？** [将 rex 与 zurg 一起运行](../rex/with-zurg.md)。Plex 应用会连接到 rex 来访问这个库。你仍然可以用 Plex Media Server 管理本地文件。rex 个人使用免费，可以从[任何兼容的来源](../rex/any-source.md)获取库。使用 zurg 作为来源需要赞助者权限。
+**想用 Plex 应用但不想装 rclone？** [搭配 zurg 运行 rex](../rex/with-zurg.md)。Plex 应用会连接 rex 来读取这个库。本地文件仍然可以继续用 Plex Media Server。rex 个人使用免费，可以从[任何兼容的源](../rex/any-source.md)读取库。把 zurg 作为源需要赞助者权限。
 
-**没有单独的电脑？** [zurg+rex for Android](../zurg/guides/android.md) 可以在兼容的 Android 设备上运行。观看时它需要保持运行。选择硬件之前，请先查看 [TV 设置和播放器要求](../rex/debrid-plex-tv.md)。
+**没有单独的电脑？** [适用于 Android 的 zurg+rex](../zurg/guides/android.md)可以在兼容的 Android 设备上运行。观看时它需要保持运行。选择硬件前，请先查看 [TV 设置和播放器要求](../rex/debrid-plex-tv.md)。
+
+要迁移现有的库？请先[与 plex_debrid 并行测试](plex-debrid-migration.md)。如果用的是树莓派和 Shield，请[确认由哪台设备托管 Plex](raspberry-pi-shield.md)。
 
 ## 你需要准备 {#what-you-need}
 

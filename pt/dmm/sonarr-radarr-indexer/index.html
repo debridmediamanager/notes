@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850419352185">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850421855073">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850419352185" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850421855073" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850419352185" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850421855073" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850419352185" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850421855073" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -505,20 +505,20 @@
 </ul>
 <h2 id="add-the-feed-to-sonarr-or-radarr">Adicione o feed ao Sonarr ou ao Radarr</h2>
 <ol>
-<li>No Sonarr ou Radarr, abra <strong>Settings</strong>, depois <strong>Indexers</strong>, e pressione <strong>+</strong>.</li>
+<li>No Sonarr ou no Radarr, abra <strong>Settings</strong>, depois <strong>Indexers</strong>, e clique em <strong>+</strong>.</li>
 <li>Escolha <strong>Torznab</strong>.</li>
 <li>Preencha:
 <ul>
 <li><strong>Name</strong>: <code translate="no" v-pre>DMM</code></li>
-<li><strong>URL</strong>: o feed do seu serviço da tabela acima</li>
+<li><strong>URL</strong>: o feed do seu serviço na tabela acima</li>
 <li><strong>API Path</strong>: <code translate="no" v-pre>/api</code></li>
 <li><strong>API Key</strong>: sua chave de API do DMM</li>
 </ul>
 </li>
-<li>Pressione <strong>Test</strong>. Uma marca de verificação verde significa que o DMM respondeu. Pressione <strong>Save</strong>.</li>
+<li>Clique em <strong>Test</strong>. Um check verde significa que o DMM respondeu. Clique em <strong>Save</strong>.</li>
 </ol>
 <p>Para Usenet, escolha <strong>Newznab</strong> no passo 2 e use <code translate="no" v-pre>https://debridmediamanager.com/api/newznab</code> como URL. O resto é igual.</p>
-<p><strong>Prefere usar o Prowlarr?</strong> Abra <strong>Indexers</strong>, pressione <strong>Add Indexer</strong> e escolha <strong>Generic Torznab</strong>. Preencha <strong>Url</strong>, <strong>API Path</strong> e <strong>API Key</strong> do mesmo jeito, pressione <strong>Test</strong> e salve. Depois o Prowlarr passa o feed para o Sonarr e o Radarr por conta própria.</p>
+<p><strong>Usando o Prowlarr?</strong> <a href="../prowlarr/">Adicione o feed e conecte cada app</a>. Depois que sincronizar, teste a entrada no Sonarr e no Radarr. <a href="../torznab-comparison/">Compare os feeds completo e em cache</a> se alguns resultados parecerem faltar.</p>
 <h2 id="add-zurg-as-the-download-client">Adicione o zurg como cliente de download</h2>
 <p>O indexador encontra os lançamentos. O zurg é quem os coloca na sua conta debrid e permite que o Sonarr e o Radarr os importem sem copiar nada.</p>
 <ul>
@@ -528,10 +528,10 @@
 <p>Com os dois configurados, um envio do feed do Real-Debrid já estava na biblioteca do Radarr 10 segundos depois de enviado.</p>
 <h2 id="where-did-the-request-stop">Onde o pedido parou?</h2>
 <ol>
-<li><strong>Busca.</strong> Verifique o histórico de indexadores no app que enviou o pedido. Um <code translate="no" v-pre>429</code> do Torznab do DMM significa que o limite de requisições foi atingido. Os <a href="https://debridmediamanager.com/torznab">limites do Torznab</a> normalmente permitem 20 buscas por minuto por patrocínio. Uma chave compartilhada pelo Sonarr e pelo Radarr tem um único orçamento. Pause as buscas repetidas e deixe a janela passar antes de tentar um título novamente.</li>
-<li><strong>Cache.</strong> Se a busca teve sucesso, mas voltou vazia, compare o mesmo título com e sem <code translate="no" v-pre>/cached</code>. Um resultado que aparece só no feed mais amplo significa que o filtro de cache excluiu o título. Se ambos estiverem vazios, verifique o título, o provedor e os outros filtros.</li>
-<li><strong>Captura.</strong> Se o lançamento apareceu, mas o cliente o recusou, compare o histórico do cliente de download e o log do zurg no momento do pedido. Verifique qual serviço reportou o erro antes de alterar as configurações do indexador.</li>
-<li><strong>Importação.</strong> Se o cliente terminou, veja o caminho informado na fila do Sonarr ou do Radarr. O processo de importação precisa conseguir ver e ler esse caminho. No Docker, verifique o caminho dentro do contêiner que faz a importação. Veja <a href="../../zurg/guides/sonarr-radarr-torrents/">o passo a passo de importação de torrents</a>.</li>
+<li><strong>Busca.</strong> Verifique o histórico de indexadores no app que enviou o pedido. Um <code translate="no" v-pre>429</code> do Torznab do DMM significa que o limite de requisições foi atingido. Os <a href="https://debridmediamanager.com/torznab">limites do Torznab</a> normalmente permitem 20 buscas por minuto por patrocínio. Uma chave compartilhada entre Sonarr e Radarr tem um único orçamento. Pause as buscas repetidas e deixe a janela passar antes de tentar novamente um título.</li>
+<li><strong>Cache.</strong> Se a busca teve sucesso mas voltou vazia, compare o mesmo título com e sem <code translate="no" v-pre>/cached</code>. Um resultado que aparece apenas no feed mais amplo significa que o filtro de cache excluiu esse resultado. Se ambos estiverem vazios, verifique o título, o provedor e os outros filtros.</li>
+<li><strong>Captura.</strong> Se o lançamento apareceu mas o cliente o recusou, compare o histórico do cliente de download com o log do zurg no momento do pedido. Verifique qual serviço reportou o erro antes de alterar as configurações do indexador.</li>
+<li><strong>Importação.</strong> Se o cliente terminou o download, veja o caminho informado na fila do Sonarr ou do Radarr. O processo de importação precisa conseguir ver e ler esse caminho. No Docker, verifique o caminho dentro do contêiner que faz a importação. Se o Sonarr mostrar <a href="../../guides/sonarr-stuck-importing/">Downloaded - Waiting to Import</a>, compare os dois caminhos. Veja <a href="../../zurg/guides/sonarr-radarr-torrents/">o passo a passo da importação de torrents</a>.</li>
 </ol>
 <h2 id="when-something-is-wrong">Quando algo está errado</h2>
 <retype-table copy-text="| O que você vê | O que fazer |
@@ -593,10 +593,10 @@
                     </div>
             
                     <div class="w-1/2">
-                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../dmm/seerr/">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../dmm/prowlarr/">
                             <span>
                                 <span class="block text-xs font-normal text-right text-base-text-muted">Próximo</span>
-                                <span class="block mt-1">Seerr atrav&#233;s do DMM</span>
+                                <span class="block mt-1">Resultados em cache no Prowlarr</span>
                             </span>
                             <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                         </a>

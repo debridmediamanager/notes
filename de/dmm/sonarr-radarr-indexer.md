@@ -29,18 +29,18 @@ Jede gecachte Veröffentlichung zeigt **100 seeders**. Lass `/cached` aus der UR
 
 ## Feed zu Sonarr oder Radarr hinzufügen {#add-the-feed-to-sonarr-or-radarr}
 
-1. In Sonarr oder Radarr öffnest du **Settings**, dann **Indexers**, und klickst auf **+**.
-2. Wähl **Torznab**.
-3. Trag ein:
+1. In Sonarr oder Radarr öffne **Settings**, dann **Indexers**, und drück auf **+**.
+2. Wähle **Torznab**.
+3. Trag Folgendes ein:
    - **Name**: `DMM`
-   - **URL**: den Feed für deinen Dienst aus der Tabelle oben
+   - **URL**: der Feed für deinen Dienst aus der Tabelle oben
    - **API Path**: `/api`
    - **API Key**: dein DMM-API-Key
-4. Klick auf **Test**. Ein grünes Häkchen heißt, dass DMM geantwortet hat. Dann klick auf **Save**.
+4. Drück auf **Test**. Ein grüner Haken heißt, DMM hat geantwortet. Drück dann auf **Save**.
 
-Für Usenet wählst du in Schritt 2 **Newznab** und nutzt `https://debridmediamanager.com/api/newznab` als URL. Der Rest ist gleich.
+Für Usenet wähl in Schritt 2 **Newznab** und nimm `https://debridmediamanager.com/api/newznab` als URL. Der Rest bleibt gleich.
 
-**Lieber Prowlarr?** Öffne **Indexers**, klick auf **Add Indexer** und wähl **Generic Torznab**. Trag **Url**, **API Path** und **API Key** genauso ein, klick auf **Test** und speichere. Prowlarr gibt den Feed dann selbst an Sonarr und Radarr weiter.
+**Prowlarr im Einsatz?** [Füg den Feed hinzu und verbinde jede App](prowlarr.md). Sobald er synchronisiert ist, test den Eintrag in Sonarr und Radarr. [Vergleich den vollständigen und den gecachten Feed](torznab-comparison.md), falls manche Ergebnisse zu fehlen scheinen.
 
 ## zurg als Download-Client hinzufügen {#add-zurg-as-the-download-client}
 
@@ -53,10 +53,10 @@ Wenn beides eingerichtet ist, war ein Grab aus dem Real-Debrid-Feed 10 Sekunden 
 
 ## Wo ist die Anfrage stehen geblieben? {#where-did-the-request-stop}
 
-1. **Suche.** Prüfe den Indexer-Verlauf in der App, die die Anfrage gesendet hat. Ein `429` von DMM Torznab bedeutet, dass ein Anfragelimit erreicht wurde. Die [Torznab-Limits](https://debridmediamanager.com/torznab) erlauben normalerweise 20 Suchen pro Minute und Sponsoring. Ein Schlüssel, den Sonarr und Radarr gemeinsam nutzen, hat ein gemeinsames Kontingent. Pausiere wiederholte Suchen und warte, bis das Zeitfenster abgelaufen ist, bevor du einen Titel erneut versuchst.
-2. **Cache.** Wenn die Suche erfolgreich war, aber leer zurückkam, vergleiche denselben Titel mit und ohne `/cached`. Ein Ergebnis nur im breiteren Feed bedeutet, dass der Cache-Filter es ausgeschlossen hat. Wenn beide leer sind, prüfe Titel, Anbieter und die übrigen Filter.
-3. **Grab.** Wenn das Release angezeigt wurde, der Client es aber abgelehnt hat, vergleiche den Verlauf des Download-Clients mit dem zurg-Log zum Zeitpunkt der Anfrage. Prüfe, welcher Dienst den Fehler gemeldet hat, bevor du die Indexer-Einstellungen änderst.
-4. **Import.** Wenn der Client den Download abgeschlossen hat, schau dir den Pfad an, der in der Warteschlange von Sonarr oder Radarr angegeben ist. Der importierende Prozess muss diesen Pfad sehen und lesen können. Bei Docker prüfe den Pfad im importierenden Container. Siehe [die Anleitung zum Torrent-Import](../zurg/guides/sonarr-radarr-torrents.md).
+1. **Suche.** Prüfe den Indexer-Verlauf in der App, die die Anfrage gesendet hat. Ein `429` von DMM Torznab bedeutet, dass das Anfragelimit erreicht wurde. Die [Torznab-Limits](https://debridmediamanager.com/torznab) erlauben normalerweise 20 Suchen pro Minute und Sponsoring. Ein Schlüssel, den Sonarr und Radarr gemeinsam nutzen, hat ein gemeinsames Kontingent. Pausiere wiederholte Suchen und lass das Zeitfenster ablaufen, bevor du einen Titel erneut versuchst.
+2. **Cache.** Wenn die Suche erfolgreich war, aber leer zurückkam, vergleiche denselben Titel mit und ohne `/cached`. Ein Ergebnis nur im breiteren Feed bedeutet, dass der Cache-Filter es ausgeschlossen hat. Wenn beide leer sind, prüfe Titel, Provider und die anderen Filter.
+3. **Grab.** Wenn die Veröffentlichung erschien, der Client sie aber abgelehnt hat, vergleiche den Verlauf des Download-Clients und das zurg-Log zum Zeitpunkt der Anfrage. Prüfe, welcher Dienst den Fehler gemeldet hat, bevor du die Indexer-Einstellungen änderst.
+4. **Import.** Wenn der Client fertig ist, schau dir den Pfad an, den die Warteschlange in Sonarr oder Radarr meldet. Der importierende Prozess muss diesen Pfad sehen und lesen können. Bei Docker prüfe den Pfad im importierenden Container. Wenn Sonarr [Downloaded - Waiting to Import](../guides/sonarr-stuck-importing.md) meldet, vergleiche beide Pfade. Siehe [die Anleitung zum Torrent-Import](../zurg/guides/sonarr-radarr-torrents.md).
 
 ## Wenn etwas nicht stimmt {#when-something-is-wrong}
 
