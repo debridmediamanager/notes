@@ -1,8 +1,10 @@
 # ما هو DMM وكيف أستخدمه؟ {#what-is-dmm-and-how-do-i-use-it}
 
-[Debrid Media Manager](https://debridmediamanager.com) (DMM) هو موقع مجاني للبحث عن الأفلام والمسلسلات وإضافتها إلى حسابك في خدمة debrid: Real-Debrid أو AllDebrid أو TorBox أو Premiumize أو Offcloud أو Debrid-Link. تسجّل الدخول بهذا الحساب، وتبحث عن العنوان، ثم تضغط على **Instant RD** (أو زر خدمتك) في أحد الإصدارات. يصبح الملف في مكتبتك فورًا، وجاهزًا للمشاهدة من DMM، أو في Stremio أو Kodi، أو في Plex عبر [zurg](../zurg/index.md).
+[Debrid Media Manager](https://debridmediamanager.com) (DMM) هو موقع مجاني للبحث عن الأفلام والمسلسلات وإضافتها إلى حسابك في خدمة debrid: Real-Debrid أو AllDebrid أو TorBox أو Premiumize أو Offcloud أو Debrid-Link. تسجّل الدخول بحسابك في تلك الخدمة، وتبحث عن العنوان، ثم تضغط على **Instant RD** (أو زر خدمتك) عند أي إصدار. يصبح العنوان في مكتبتك فورًا، وجاهزًا للمشاهدة من DMM، أو في Stremio أو Kodi، أو في Plex عبر [zurg](../zurg/index.md).
 
-DMM مشروع مفتوح المصدر، وليس جزءًا من Real-Debrid أو أي خدمة أخرى. الملفات تبقى في خدمة debrid الخاصة بك.
+DMM مشروع مفتوح المصدر، وليس جزءًا من Real-Debrid أو أي خدمة أخرى. تبقى الملفات في حسابك لدى خدمة debrid.
+
+[جرّب DMM Mobile على Android](android.md) لتصفح مكتبتك وتشغيلها على الهاتف أو الجهاز اللوحي أو التلفاز.
 
 ## تسجيل الدخول {#sign-in}
 

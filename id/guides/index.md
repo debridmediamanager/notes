@@ -4,31 +4,33 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 
 ## Umum {#general}
 
-- [Pilih setup Anda](choose-your-setup.md): peta rute dan kapan memakai DMM, zurg, rex, Kodi, Stremio, Nuvio, atau plugin Jellyfin/Emby
-- [Fungsi setiap bagian](glossary.md): satu baris untuk setiap bagian DMM, zurg, dan rex serta istilah yang dipakai di panduan
-- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): arti layar hijau di Stremio dan apa yang perlu dilakukan
-- [Token API Real-Debrid Anda](real-debrid-api-token.md): cara mendapatkannya, tempat DMM dan zurg memasukkannya, dan arti `bad_token` serta error lainnya
-- [Usenet untuk pemula](usenet-for-beginners.md): provider, indexer, dan NZB, apa yang perlu dibeli, dan bagaimana zurg serta DMM saling terhubung
-- [Pustaka Real-Debrid di Plex](real-debrid-plex.md): folder `movies` dan `shows` dari zurg di Plex Media Server, per sistem, dan masalah yang sering muncul
+- [Pilih pengaturan Anda](choose-your-setup.md): peta rute dan kapan memakai DMM, zurg, rex, Kodi, Stremio, Nuvio, atau plugin Jellyfin/Emby
+- [Fungsi setiap bagian](glossary.md): satu baris untuk setiap bagian DMM, zurg, dan rex serta istilah yang dipakai dalam panduan
+- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): arti layar hijau di Stremio tersebut dan apa yang harus dilakukan
+- [Token API Real-Debrid Anda](real-debrid-api-token.md): tempat mendapatkannya, tempat DMM dan zurg memasukkannya, dan arti `bad_token` serta error lainnya
+- [Usenet untuk pemula](usenet-for-beginners.md): provider, indexer, dan NZB, apa yang perlu Anda beli, dan bagaimana zurg dan DMM berperan di dalamnya
+- [Pustaka Real-Debrid di Plex](real-debrid-plex.md): folder `movies` dan `shows` dari zurg di Plex Media Server, per sistem, dan masalah yang umum terjadi
 - [Pasang Real-Debrid sebagai drive](../zurg/guides/mount-real-debrid.md): gratis dengan build publik zurg, di Linux, Windows, dan Docker
 - [TorBox dengan Jellyfin](../zurg/guides/torbox-jellyfin.md): folder zurg atau plugin TB zurg
 - [Streaming Usenet di Plex](../zurg/guides/usenet-plex.md): zurg membaca setiap rilis dari provider Anda sementara Plex memutarnya
+- [Streaming Usenet di Jellyfin](../zurg/guides/usenet-jellyfin.md) dengan plugin NZB atau mount bersama
 - [Pustaka debrid di Plex di TV Anda](../rex/debrid-plex-tv.md): rex, tanpa server Plex yang menyimpan file
 - [Indexer untuk Sonarr dan Radarr](../dmm/sonarr-radarr-indexer.md): feed Torznab dan Newznab dari DMM dengan zurg sebagai download client
-- [Mendapatkan bantuan](remote-help.md) untuk zurg dan rex: di mana bertanya, apa yang harus disertakan, dan bantuan jarak jauh untuk sponsor
-- [Manfaat sponsorship](sponsorship.md): setiap keuntungan dan tempat mengaturnya, atau cara mendapatkan fitur DMM lewat papan permintaan
+- [Mendapatkan bantuan](remote-help.md) untuk zurg dan rex: tempat bertanya, apa yang harus disertakan, dan bantuan jarak jauh untuk sponsor
+- [Manfaat sponsorship](sponsorship.md): setiap keuntungan dan tempat mengaturnya, atau cara mendapatkan keuntungan DMM di papan permintaan
 
 ## DMM
 
 - [Apa itu DMM dan cara menggunakannya](../dmm/index.md): masuk, mencari, tombol-tombol pada sebuah rilis, dan pustaka Anda
-- [DMM di Stremio](../dmm/stremio.md): menonton di Stremio dengan addon DMM Cast, dan apa yang harus dilakukan jika terjadi masalah
+- [DMM Mobile untuk Android](../dmm/android.md) untuk ponsel, tablet, Android TV, dan Fire TV
+- [DMM di Stremio](../dmm/stremio.md): menonton di Stremio dengan addon DMM Cast, dan apa yang harus dilakukan saat ada masalah
 - [Coba DMM Cast bersama Debridio](debridio-to-dmm-cast.md) untuk memilih rilis tertentu di Stremio sambil tetap menggunakan addon penemuan Anda.
 - [Daftar hash](../dmm/hashlists.md): menemukan daftar yang dibagikan, menambahkannya ke pustaka debrid Anda, dan membagikan daftar Anda sendiri
 - [TorBox di DMM](../dmm/torbox.md): masuk, paket mana yang melakukan apa, Instant TB, Cast, dan mengirim rilis Usenet ke TorBox Pro
 - [Tombol DMM di Safari](../dmm/safari.md): ekstensi browser sebagai userscript di Mac, iPhone, dan iPad
 - [Seerr melalui DMM](../dmm/seerr.md)
 - [Indexer untuk Sonarr dan Radarr](../dmm/sonarr-radarr-indexer.md): feed Torznab dan Newznab dari DMM
-- [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md): zurg mengambil apa yang Anda tekan **Want**
+- [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md): zurg mengambil apa pun yang Anda tekan **Want**
 
 ## zurg
 

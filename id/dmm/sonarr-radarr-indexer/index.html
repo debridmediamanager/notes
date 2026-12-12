@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394375949">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416445272">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850394375949" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850416445272" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850394375949" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850416445272" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850394375949" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850416445272" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -412,7 +442,8 @@
                 <!-- Page content  -->
 <h1 id="what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid">Indexer apa yang harus saya pakai di Sonarr dan Radarr untuk debrid?</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">Indexer mana yang dipakai di Sonarr, Radarr dan Prowlarr dengan layanan debrid: feed Torznab DMM hanya mencantumkan apa yang sudah di-cache oleh Real-Debrid, AllDebrid, TorBox dan lainnya, dan zurg menjadi download client. Newznab DMM melakukan hal yang sama untuk Usenet. Untuk sponsor DMM.</div>
-<p>Gunakan <strong>feed Torznab DMM</strong> dengan <strong>zurg</strong> sebagai download client. Feed ini menampilkan rilis yang sudah ada di cache layanan debrid Anda. Sonarr atau Radarr mengambil salah satunya, lalu zurg memasukkannya ke akun debrid Anda. Episode atau film akan diimpor beberapa detik kemudian. Tidak ada yang diunduh, dan proses grab tidak pernah menunggu torrent yang tidak punya seeder. Untuk Usenet, feed <strong>Newznab</strong> dari DMM melakukan tugas yang sama. Kedua feed ini diperuntukkan bagi <a href="../../guides/sponsorship/">sponsor DMM</a> dan memerlukan API key DMM Anda.</p>
+<p><strong>Gunakan DMM sebagai indexer</strong> dan <strong>zurg sebagai download client</strong>. DMM mencari rilis. zurg menerima grab, menambahkannya ke provider kamu dan membuat file-filenya tersedia untuk diimpor. Kedua fitur ini membutuhkan <a href="../../guides/sponsorship/">sponsorship</a>.</p>
+<p>Misalnya, pencarian Radarr dengan <code translate="no" v-pre>/rd/cached</code> akan mengembalikan rilis yang oleh DMM dicatat sebagai cached di Real-Debrid. Dengan <code translate="no" v-pre>/rd</code> kamu juga akan melihat rilis yang belum cached. Cache hit menggambarkan apa yang DMM ketahui pada saat pencarian. Provider tetap harus menerima grab-nya.</p>
 <h2 id="which-feed">Feed yang mana?</h2>
 <p>Setiap feed berupa URL. Pasang yang sesuai dengan layanan Anda di Sonarr, Radarr, atau Prowlarr:</p>
 <retype-table copy-text="| Layanan Anda | URL |
@@ -495,14 +526,19 @@
 <li>Usenet: <a href="../../zurg/guides/sonarr-radarr/">Sonarr dan Radarr untuk Usenet</a>. zurg menjawab sebagai SABnzbd.</li>
 </ul>
 <p>Dengan keduanya sudah diatur, sebuah grab dari feed Real-Debrid sudah ada di pustaka Radarr 10 detik setelah dikirim.</p>
+<h2 id="where-did-the-request-stop">Di mana permintaannya berhenti?</h2>
+<ol>
+<li><strong>Pencarian.</strong> Periksa riwayat indexer di aplikasi yang mengirim permintaan. Kode <code translate="no" v-pre>429</code> dari Torznab DMM berarti batas permintaan sudah tercapai. <a href="https://debridmediamanager.com/torznab">Batas Torznab</a> biasanya mengizinkan 20 pencarian per menit untuk setiap sponsorship. Kunci yang dipakai bersama oleh Sonarr dan Radarr berbagi satu jatah. Jeda pencarian berulang dan tunggu hingga jendela waktunya habis sebelum mencoba lagi satu judul.</li>
+<li><strong>Cache.</strong> Jika pencarian berhasil tetapi hasilnya kosong, bandingkan judul yang sama dengan dan tanpa <code translate="no" v-pre>/cached</code>. Jika hasil hanya muncul di feed yang lebih luas, berarti filter cached mengecualikannya. Jika keduanya kosong, periksa judul, provider, dan filter lainnya.</li>
+<li><strong>Grab.</strong> Jika rilis muncul tetapi ditolak oleh klien, bandingkan riwayat download client dan log zurg pada saat permintaan dikirim. Periksa layanan mana yang melaporkan error sebelum mengubah pengaturan indexer.</li>
+<li><strong>Import.</strong> Jika klien sudah selesai, lihat path yang dilaporkan di antrean Sonarr atau Radarr. Proses import harus bisa melihat dan membaca path tersebut. Di Docker, periksa path di dalam container yang melakukan import. Lihat <a href="../../zurg/guides/sonarr-radarr-torrents/">panduan import torrent</a>.</li>
+</ol>
 <h2 id="when-something-is-wrong">Ketika ada yang salah</h2>
 <retype-table copy-text="| Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| **Test** menampilkan `Invalid API Key` | API key DMM salah atau terpotong. Salin lagi dari halaman [Torznab](https://debridmediamanager.com/torznab) DMM atau [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM juga menolak key yang masa sponsorship-nya sudah habis. Perpanjang di gatekeeper. |
-| `Invalid API Key` pada feed TorBox, Premiumize atau Offcloud, padahal key-nya berfungsi di layanan lain | Key untuk layanan tersebut belum ditautkan. DMM menjawab `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Tautkan di bagian **Link a provider key** pada [halaman Torznab](https://debridmediamanager.com/torznab). |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | URL-nya diakhiri `/api`. Sonarr dan Radarr menambahkan **API Path** sendiri. Hapus `/api` dari URL. |
-| Pencarian tidak menemukan apa pun | DMM belum punya rilis cached untuk judul itu di layanan Anda. Coba URL tanpa `/cached`, atau cari judulnya di [DMM](https://debridmediamanager.com). |
-| Grab gagal atau tidak pernah diimpor | Itu masalah di download client. Lihat panduan pemecahan masalah di [Sonarr dan Radarr dengan torrent](../zurg/guides/sonarr-radarr-torrents.md). |">
+| **Test** menampilkan `Invalid API Key` | Kunci API DMM salah atau terpotong. Salin ulang dari halaman [Torznab](https://debridmediamanager.com/torznab) DMM atau [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM juga menolak kunci jika sponsorshipnya sudah habis. Perpanjang di gatekeeper. |
+| `Invalid API Key` pada feed TorBox, Premiumize atau Offcloud, padahal kuncinya berfungsi di layanan lain | Kunci untuk layanan tersebut belum ditautkan. DMM menjawab `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Tautkan di bawah **Link a provider key** pada halaman [Torznab](https://debridmediamanager.com/torznab). |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | URL diakhiri dengan `/api`. Sonarr dan Radarr sudah menambahkan **API Path** sendiri. Hapus `/api` dari URL. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -514,29 +550,21 @@
 <tbody>
 <tr>
 <td><strong>Test</strong> menampilkan <code translate="no" v-pre>Invalid API Key</code></td>
-<td>API key DMM salah atau terpotong. Salin lagi dari halaman <a href="https://debridmediamanager.com/torznab">Torznab</a> DMM atau <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. DMM juga menolak key yang masa sponsorship-nya sudah habis. Perpanjang di gatekeeper.</td>
+<td>Kunci API DMM salah atau terpotong. Salin ulang dari halaman <a href="https://debridmediamanager.com/torznab">Torznab</a> DMM atau <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. DMM juga menolak kunci jika sponsorshipnya sudah habis. Perpanjang di gatekeeper.</td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>Invalid API Key</code> pada feed TorBox, Premiumize atau Offcloud, padahal key-nya berfungsi di layanan lain</td>
-<td>Key untuk layanan tersebut belum ditautkan. DMM menjawab <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code> Tautkan di bagian <strong>Link a provider key</strong> pada <a href="https://debridmediamanager.com/torznab">halaman Torznab</a>.</td>
+<td><code translate="no" v-pre>Invalid API Key</code> pada feed TorBox, Premiumize atau Offcloud, padahal kuncinya berfungsi di layanan lain</td>
+<td>Kunci untuk layanan tersebut belum ditautkan. DMM menjawab <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code> Tautkan di bawah <strong>Link a provider key</strong> pada halaman <a href="https://debridmediamanager.com/torznab">Torznab</a>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Unable to connect to indexer: Torznab error detected: No such function.</code></td>
-<td>URL-nya diakhiri <code translate="no" v-pre>/api</code>. Sonarr dan Radarr menambahkan <strong>API Path</strong> sendiri. Hapus <code translate="no" v-pre>/api</code> dari URL.</td>
-</tr>
-<tr>
-<td>Pencarian tidak menemukan apa pun</td>
-<td>DMM belum punya rilis cached untuk judul itu di layanan Anda. Coba URL tanpa <code translate="no" v-pre>/cached</code>, atau cari judulnya di <a href="https://debridmediamanager.com">DMM</a>.</td>
-</tr>
-<tr>
-<td>Grab gagal atau tidak pernah diimpor</td>
-<td>Itu masalah di download client. Lihat panduan pemecahan masalah di <a href="../../zurg/guides/sonarr-radarr-torrents/">Sonarr dan Radarr dengan torrent</a>.</td>
+<td>URL diakhiri dengan <code translate="no" v-pre>/api</code>. Sonarr dan Radarr sudah menambahkan <strong>API Path</strong> sendiri. Hapus <code translate="no" v-pre>/api</code> dari URL.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Masih mentok? Tanyakan di forum <strong>dmm-support</strong> di <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. <a href="../../guides/remote-help/">Mendapatkan bantuan</a> menjelaskan apa saja yang perlu disertakan.</p>
+<p>Masih buntu? Tanyakan di forum <strong>dmm-support</strong> di <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. <a href="../../guides/remote-help/">Mendapatkan bantuan</a> menjelaskan apa saja yang perlu disertakan.</p>
 <h2 id="questions">Pertanyaan</h2>
 <h3 id="do-i-need-prowlarr">Apakah saya perlu Prowlarr?</h3>
 <p>Tidak. Tambahkan feed langsung ke Sonarr dan Radarr. Prowlarr hanya menghemat mengetik dua kali.</p>

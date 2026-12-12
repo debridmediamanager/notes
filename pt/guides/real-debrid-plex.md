@@ -1,8 +1,10 @@
-# Uma biblioteca do Real-Debrid no Plex com o zurg {#a-real-debrid-library-in-plex-with-zurg}
+# Real-Debrid no Plex, com ou sem rclone {#real-debrid-in-plex-with-or-without-rclone}
 
-zurg mostra tudo o que existe na sua conta do Real-Debrid como pastas no seu computador, já organizadas em `movies` e `shows`. Adicione essas duas pastas ao Plex Media Server e toda a sua biblioteca do Real-Debrid é reproduzida em todos os apps do Plex, transmitida direto do Real-Debrid, sem baixar nada antes. Você instala o zurg uma vez só; ele já traz o próprio rclone, então não há mais nada para configurar.
+**Usando o Plex Media Server?** Use o zurg e o rclone. Sua biblioteca do Real-Debrid aparece como duas pastas, `movies` e `shows`. Adicione-as junto com suas pastas locais no Plex. Os arquivos são transmitidos do Real-Debrid quando você os reproduz. O [build público gratuito](../zurg/guides/mount-real-debrid.md) oferece suporte a essa configuração. Os passos abaixo usam o nightly de patrocinador, que inclui o rclone.
 
-Não quer rodar o Plex Media Server nem um drive montado? [rex com zurg](../rex/with-zurg.md) mostra a mesma biblioteca para os apps do Plex sem precisar de nenhum dos dois.
+**Quer os apps do Plex sem o rclone?** [Execute o rex com o zurg](../rex/with-zurg.md). O app do Plex se conecta ao rex para esta biblioteca. Você pode continuar usando o Plex Media Server para seus arquivos locais. O rex é gratuito para uso pessoal e pega uma biblioteca de [qualquer fonte compatível](../rex/any-source.md). Usar o zurg como fonte requer acesso de patrocinador.
+
+**Não tem um computador separado?** O [zurg+rex para Android](../zurg/guides/android.md) pode rodar em um dispositivo Android compatível. Ele precisa continuar em execução enquanto você assiste. Confira os [requisitos de configuração de TV e de players](../rex/debrid-plex-tv.md) antes de escolher o hardware.
 
 ## O que você precisa {#what-you-need}
 

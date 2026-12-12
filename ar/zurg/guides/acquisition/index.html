@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394331176">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416373837">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,13 +39,43 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394331176" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416373837" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394331176" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416373837" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394331176" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850394331176" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416373837" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850416373837" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -631,7 +661,7 @@
 <p>لا تُحسب مسارات التعليق ووصف الصوت من صوت الفيلم، ولا تُحسب ترجمات التعليق من ترجماته. يشمل ذلك التعليق المسمّى في عنوانه فقط، مثل &quot;Commentary by Bong Joon Ho&quot; في فيلم Parasite. ولا تُحسب مسارات الترجمة الموسومة forced (forzados, forcés) أو signs أو songs ترجمةً للفيلم. علامة forced وحدها لا تستبعد المسار: فالنسخ المعاد تغليفها (remux) للأفلام الأجنبية تضع علامة forced على ترجماتها الإنجليزية الكاملة كي تظهرها المشغلات.</p>
 <p>لا يُحكم إلا على ملفات الفيديو الرئيسية في الإصدار، أي التي لا يقل طولها عن خُمس أطول ملف. فالمواد الإضافية غالبًا ما يكون فيها من الأصوات المدبلجة أقل مما في الفيلم. وفي حزمة الموسم يجب أن تحتوي كل حلقة على اللغة.</p>
 <p>يبقى الإصدار الذي استُبعد بسبب لغته مستبعدًا لمدة 30 يومًا، كما يحدث مع المنشور المعطّل، حتى لو غيّرتَ اللغات المطلوبة بعد ذلك.</p>
-<h2 id="dmm-wanted-list">قائمة DMM المطلوبة</h2>
+<h2 id="dmm-wanted-list">قائمة المطلوبات في DMM</h2>
 <p>DMM يُضيف داعم DMM الأفلام والمسلسلات إلى قائمة رغبات باستخدام زر <strong>Want</strong> في صفحاته على debridmediamanager.com، ويعرضها في <code translate="no" v-pre>/wanted</code>. يقرأ zurg هذه القائمة كلما كان <code translate="no" v-pre>dmm_api_key</code> مضبوطاً، ولا يلزمك كتابة أي شيء آخر. لا يُركَّب أي شيء، ولا يُستخدم Sonarr أو Radarr. اسم المصدر <code translate="no" v-pre>dmm-wanted</code>، ويُستعلَم كل 60 ثانية.</p>
 <ul>
 <li>
@@ -980,7 +1010,7 @@ for missing episodes</strong> معطّلاً، لأن zurg هو من يتولى 
 <h2 id="choosing-a-movies-release">اختيار إصدار الفيلم</h2>
 <p>تُجرَّب مرشحات Usenet لفيلم ما بحسب تكلفة التحقق منها، لا بحسب جودتها وحدها. منشور يحتوي على فيديو واحد مُسمّى يكلّف zurg قراءتين للمقالات وغالبًا ما يكون كاملًا، أما أرشيف من أربعين جزءًا فيكلّف مرحلة تحجيم وقراءة في طرفي كل جزء، وقد اختفى نحو ثلثي مجموعات الـremux متعددة الأجزاء على المفهرسات. يتنبأ عدد الملفات <code translate="no" v-pre>files</code> الذي تعرضه المفهرسة بشكل المنشور، لذلك تُرتَّب المرشحات بحسبه: عشرة ملفات أو أقل، ثم حتى ثلاثين، ثم أكثر، ثم غير معروف، وبحسب العدد داخل كل فئة. وبين المنشورات ذات التكلفة المتساوية، عندما يحكم مصدر مثل Radarr على الإصدارات بملف تعريف خاص به، يأتي أولًا العنوان الذي يذكر WEB-DL أو WEBRip، ثم Blu-ray، ثم البقية، ويأتي المنشور الأكبر أولًا داخل كل فئة. لا يُستخدم ترتيب المصدر نفسه هنا، لأنه لا يُعرف إلا بسؤال المصدر، وzurg لا يسأل عن الإصدار إلا عندما يوشك على فحصه. ومن دون مصدر، يحسم ترتيب الجودة ثم الحجم. وحيث لا يحكم أي مصدر على المرشحات، تسبق الدقة التي يطلبها الإعداد <code translate="no" v-pre>quality</code> التكلفة، فقائمة المراقبة المضبوطة على <code translate="no" v-pre>best</code> تحصل مع ذلك على أفضل دقة متاحة، مع أرخص منشور أولًا ضمنها. أما النتائج التي يحمل عنوانها جزءًا من منشور مقسّم (<code translate="no" v-pre>[1/9] &quot;Movie.part1.rar&quot;</code>) فلا تُعد مرشحات أبدًا، ومن منشورين بالاسم نفسه يُحتفظ بالمنشور ذي الملفات الأقل فقط، لأن المكتبة لا تستطيع أن تحتوي إلا على واحد منهما.</p>
 <p>يُفحص بعد ذلك ما يصل إلى 24 مرشحًا: يُجلب كل ملف NZB ويُقرأ بمحلّل zurg نفسه. المنشور الذي يحوي ملفات محتوى لا تزيد على اثنين، أحدها فيديو مُسمّى بامتداد <code translate="no" v-pre>.mkv</code> أو <code translate="no" v-pre>.mp4</code> أو <code translate="no" v-pre>.m4v</code> أو <code translate="no" v-pre>.avi</code> أو <code translate="no" v-pre>.mov</code> أو <code translate="no" v-pre>.ts</code> وحجمه 500 MB على الأقل، هو منشور مباشر، ولا تُحسب ملفات PAR2 والملفات المرافقة مثل <code translate="no" v-pre>.nfo</code> و<code translate="no" v-pre>.sfv</code> و<code translate="no" v-pre>.srr</code> و<code translate="no" v-pre>.nzb</code> والصور و<code translate="no" v-pre>.txt</code> و<code translate="no" v-pre>.url</code> و<code translate="no" v-pre>.exe</code> ضمن المحتوى. يُحفظ أول منشور مباشر فورًا. تُؤجَّل منشورات الأرشيف حتى تنفد المنشورات المباشرة المعروضة، ثم تُجرَّب بحسب أقل عدد من الأجزاء أولًا، عبر بوابة لا تسمح بأن ينتظر على خوادم الأخبار أكثر من ستة إصدارات أرشيف في وقت واحد. ولا يُحفظ أبدًا منشور لا يحوي سوى بيانات الإصلاح والملفات المرافقة. تُحفظ ملفات NZB التي فُحصت في الذاكرة، فإذا وُجد أن إصدارًا محفوظًا ميتًا وأُعيدت تجربة العنوان، يُوصَل إلى المرشح التالي دون جلب الملفات السابقة مرة ثانية. تتشارك عمليات البحث وتنزيلات NZB حدًّا واحدًا للطلبات الجارية لكل مفهرسة، وإذا ردّت المفهرسة بالرمز <code translate="no" v-pre>429</code> أو <code translate="no" v-pre>503</code> يُعاد طلبها بعد فترة انتظار، مع احترام قيمة <code translate="no" v-pre>Retry-After</code>. تعرض لوحة التحكم كل خطوة: البحث، والمرشح الذي يُفحص، وما حُفظ. تستخدم المسلسلات المسار الأسبق: أفضل ثلاثة إصدارات مرتبة ليست مُستبعدة. وحين يحكم المصدر على الإصدارات، كما يفعل Sonarr، تُعرض كل منها عليه أولًا، والإصدار الذي يرفضه لا يُحتسب ضمن الثلاثة. يغيّر <code translate="no" v-pre>best_first</code> ترتيب المسارين معًا كما يشرح القسم التالي.</p>
-<h2 id="taking-the-profiles-best-first">تفضيل الأفضل في الملف الشخصي أولاً</h2>
+<h2 id="taking-the-profiles-best-first">تفضيل الأفضل في ملف التعريف أولاً</h2>
 <div id="taking-the-profiles-best-first-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">acquisition:
   best_first: true</code></pre>

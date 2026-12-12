@@ -78,7 +78,7 @@ Plex に zurg の `movies` フォルダを **Movies** ライブラリとして�
 
 ### Jellyfin、Emby、Infuse でも動きますか？ {#does-it-work-in-jellyfin-emby-or-infuse}
 
-はい。どちらも同じ `movies` と `shows` フォルダを読みます。Jellyfin は、DMM の [Jellyfin ページ](https://debridmediamanager.com/jellyfin) からインストールできる **NZB zurg** プラグインも使えます。マウントは不要です。
+はい。どちらも同じ `movies` と `shows` のフォルダを読みます。Jellyfin だけで使う場合は、マウントなしで [NZB zurg プラグインをセットアップ](usenet-jellyfin.md) してください。
 
 ### Plex サーバーがなくても視聴できますか？ {#can-i-watch-it-without-a-plex-server}
 

@@ -1,6 +1,8 @@
 # 我在 Sonarr 和 Radarr 里该为 debrid 用哪个 indexer？ {#what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid}
 
-**DMM 的 Torznab 源**配合 **zurg** 作为下载客户端来使用。源里列出的是你的 debrid 服务已经缓存好的资源。Sonarr 或 Radarr 抓取其中一个,zurg 再把它放进你的 debrid 账户。几秒钟后,剧集或电影就会被导入。没有任何下载过程,抓取也不会因为某个种子没有做种者而等待。至于 Usenet,DMM 的 **Newznab 源**做的是同样的事。这两个源都面向 [DMM 赞助者](../guides/sponsorship.md)开放,并且需要你的 DMM API key。
+**DMM 作为索引器**,**zurg 作为下载客户端**。DMM 负责搜索资源,zurg 接收抓取请求,将其添加到你的服务商,并让文件可供导入。这两项功能都需要[赞助](../guides/sponsorship.md)。
+
+例如,Radarr 使用 `/rd/cached` 搜索时,会返回 DMM 记录为已在 Real-Debrid 上缓存的资源。使用 `/rd` 时,你还能看到未缓存的资源。缓存命中只反映搜索时 DMM 所掌握的情况,服务商仍然需要接受这次抓取请求。
 
 ## 用哪个 feed {#which-feed}
 
@@ -49,17 +51,22 @@ Real-Debrid、AllDebrid 和 Debrid-Link 的数据源来自 DMM 自己的记录�
 
 两者都设置好之后,从 Real-Debrid feed 抓取的资源在发送 10 秒后就已经出现在 Radarr 的库中了。
 
+## 请求停在哪里了？ {#where-did-the-request-stop}
+
+1. **搜索。** 在发送请求的应用中检查索引器历史记录。DMM 的 Torznab `429` 表示已达到请求上限。[Torznab 限制](https://debridmediamanager.com/torznab)通常为每个赞助方每分钟 20 次搜索。Sonarr 和 Radarr 共用的密钥只有一份额度。请暂停重复搜索,等待时间窗口恢复后,再重试单个标题。
+2. **缓存。** 如果搜索成功但结果为空,请对比同一标题在带和不带 `/cached` 时的结果。如果只有更宽泛的源中有结果,说明缓存过滤器排除了它。如果两者都为空,请检查标题、提供商和其他过滤条件。
+3. **抓取。** 如果资源出现了但客户端拒绝了它,请对比请求发出时的下载客户端历史记录和 zurg 日志。在修改索引器设置之前,先确认是哪个服务报的错。
+4. **导入。** 如果客户端已完成下载,请查看 Sonarr 或 Radarr 队列中报告的路径。负责导入的进程需要能看到并读取该路径。在 Docker 中,请检查导入容器内的路径。参见[种子导入教程](../zurg/guides/sonarr-radarr-torrents.md)。
+
 ## 出现问题时 {#when-something-is-wrong}
 
-| 你看到的情况 | 解决办法 |
+| 你看到的 | 该怎么做 |
 |---|---|
-| **Test** says `Invalid API Key` | DMM API key 有误或被截断。请从 DMM 的 [Torznab 页面](https://debridmediamanager.com/torznab) 或 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 重新复制一次。如果赞助已过期，DMM 也会拒绝该密钥，请在 gatekeeper 上续费。 |
-| TorBox、Premiumize 或 Offcloud 的 feed 显示 `Invalid API Key`，但其他 feed 的密钥可以正常使用 | 该服务的密钥尚未绑定。DMM 会返回 `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.`。请在 [Torznab 页面](https://debridmediamanager.com/torznab) 的 **Link a provider key** 下完成绑定。 |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | URL 以 `/api` 结尾。Sonarr 和 Radarr 会自己添加 **API Path**。请从 URL 中删除 `/api`。 |
-| 搜索没有结果 | DMM 在你的服务上还没有该标题的缓存资源。可以尝试去掉 URL 中的 `/cached` 再试，或者直接在 [DMM](https://debridmediamanager.com) 上搜索该标题。 |
-| 抓取失败或始终无法导入 | 问题出在下载客户端。请参阅 [Sonarr 和 Radarr 的 torrent 设置](../zurg/guides/sonarr-radarr-torrents.md) 中的故障排除内容。 |
+| **Test** 显示 `Invalid API Key` | DMM 的 API key 不对，或者被截断了。请从 DMM 的 [Torznab 页面](https://debridmediamanager.com/torznab) 或 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 重新复制一次。DMM 也会拒绝赞助已过期的 key，请到 gatekeeper 续费。 |
+| TorBox、Premiumize 或 Offcloud 源报 `Invalid API Key`，但其他源的 key 正常 | 该服务的 key 没有关联。DMM 会返回 `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.`。请到 [Torznab 页面](https://debridmediamanager.com/torznab) 的 **Link a provider key** 下面关联它。 |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | URL 末尾是 `/api`。Sonarr 和 Radarr 会自己添加 **API Path**。请从 URL 中删除 `/api`。 |
 
-还是解决不了？请到 [Discord](https://discord.com/invite/7u4YjMThXP) 的 **dmm-support** 论坛提问。[获取帮助](../guides/remote-help.md) 中写明了需要提供哪些信息。
+还是解决不了？请到 [Discord](https://discord.com/invite/7u4YjMThXP) 的 **dmm-support** 论坛提问。[获取帮助](../guides/remote-help.md) 里写了需要提供哪些信息。
 
 ## 常见问题 {#questions}
 

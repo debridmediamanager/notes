@@ -1,17 +1,19 @@
 # TorBoxでJellyfinを使う一番良い方法は? {#whats-the-best-way-to-use-torbox-with-jellyfin}
 
-**zurg** を使いましょう。TorBox のライブラリを、`movies` と `shows` が入ったフォルダーとして表示します。この2つのフォルダーを Jellyfin にライブラリとして追加してください。これで TorBox アカウント内のすべてが、どの Jellyfin アプリでも再生できるようになります。再生を押すと TorBox からストリーミングされ、事前にダウンロードされることはありません。zurg は新しいものが届いたときも Jellyfin に知らせるので、手動でスキャンする必要はありません。
+**zurg** を使いましょう。TorBox のライブラリを、`movies` と `shows` の二つのフォルダがあるフォルダとして表示してくれます。この二つのフォルダを Jellyfin のライブラリとして追加してください。すると、TorBox アカウント内のすべてが、どの Jellyfin アプリでも再生できるようになります。再生ボタンを押すと TorBox からストリーミングされ、事前にダウンロードされることはありません。zurg は新しいものが届くと Jellyfin にも知らせてくれるので、手動でスキャンする必要もありません。
 
-Jellyfin だけを使いたいですか？ **TB zurg** プラグインなら、フォルダーも、横で動かす zurg も使わずに、TorBox のライブラリを直接 Jellyfin に入れられます。
+Jellyfin だけを使いたい場合は、**TB zurg** プラグインを使えば、フォルダや zurg を別途動かすことなく、TorBox のライブラリを直接 Jellyfin に取り込めます。
 
-どちらも [DMM スポンサーシップ](../../guides/sponsorship.md) に含まれています。TorBox は zurg のナイトリービルドには入っていますが、無料の公開ビルドには入っていません。プラグインは DMM からインストールします。どちらも有料の TorBox プランが必要です。TorBox の無料プランには API アクセスがないためです。
+どちらも [DMM のスポンサー特典](../../guides/sponsorship.md)に含まれています。TorBox は zurg のナイトリービルドに入っていて、無料の公開ビルドには含まれていません。プラグインは DMM からインストールします。どちらも有料の TorBox プランが必要です。TorBox の無料プランには API アクセスがないためです。
 
-| | zurg のフォルダー | TB zurg プラグイン |
+**まだ追加していない作品を探したい場合**：ライブラリはプラグインで表示されます。新しいリリースを探すには [DMM](../../dmm/torbox.md) で検索し、キャッシュ済みのリリースで **Instant TB** を選んで、TorBox に表示されることを確認してください。その後 Jellyfin で **Sync TorBox library** を実行するか、次回の同期を待ちます。マウントしたフォルダを使っている場合は、フォルダが変わると zurg が Jellyfin に知らせてくれます。
+
+| | zurg のフォルダ | TB zurg プラグイン |
 |---|---|---|
-| 実行されるもの | Jellyfin の横で動く zurg | Jellyfin のみ |
-| 他のアプリもライブラリを読めます（Plex、Infuse、Sonarr、Radarr） | はい | いいえ |
-| 新しい TorBox のダウンロードが Jellyfin に届く | zurg がすぐ Jellyfin に知らせる | 次の同期時（6時間ごと） |
-| 必要なもの | zurg と同じマシンにある Jellyfin | Jellyfin 12 |
+| 動作するもの | Jellyfin と並んで動く zurg | Jellyfin のみ |
+| 他のアプリからライブラリを読めるか (Plex、Infuse、Sonarr、Radarr) | はい | いいえ |
+| TorBox の新しいダウンロードが Jellyfin に届くタイミング | zurg がすぐに知らせる | 次の同期時 (6 時間ごと) |
+| 必要なもの | zurg と同じマシン上の Jellyfin | Jellyfin 12 |
 
 ## 方法1: zurgのフォルダ {#way-1-zurgs-folder}
 
@@ -91,14 +93,16 @@ Plugins ページで **Available** を押し、**TB zurg** を開いてインス
 
 | 表示される内容 | 対処 |
 |---|---|
-| zurg のログ: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` と `Account torbox refused zurg (the account's plan does not include API access)` | そのキーは TorBox の無料プランか、有料プランの期限が切れています。TorBox で更新してください。zurg は自動的に再度確認します。 |
-| Jellyfin のライブラリが空です | zurg がまだ TorBox ライブラリを読み込んでいます。`http://localhost:9999/ready` が `ready` と表示されるまで待ち、**Dashboard**、**Libraries** の順に進んで **Scan All Libraries** を押してください。 |
-| zurg のログ: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin は zurg のフォルダーを zurg とは別のパスで見ています。Jellyfin を Docker で動かしているときに起きます。手順 2 のように、同じパスでフォルダーを Jellyfin のコンテナに渡してください。 |
-| zurg のログ: `Jellyfin server is busy` | Jellyfin がスキャン中です。何もしなくて大丈夫です。終わると zurg が再試行します。 |
-| Jellyfin に `Unknown Quick Connect code` と表示される | コードの入力ミスか、期限切れです。zurg で **Start QuickConnect** をもう一度押し、新しいコードを使ってください。 |
-| 新しい TorBox のダウンロードが **TorBox Movies** に表示されません | プラグインは6時間ごとに同期します。今すぐ同期するには、**Scheduled Tasks** の **Sync TorBox library** を実行してください。 |
+| zurgのログ: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` および `Account torbox refused zurg (the account's plan does not include API access)` | そのキーは TorBox の無料プランか、有料プランの期限が切れています。TorBox で更新してください。zurg は自動的に再度確認します。 |
+| Jellyfin のライブラリが空 | zurg がまだ TorBox ライブラリを読み込んでいます。`http://localhost:9999/ready` に `ready` と表示されるまで待ってから、**Dashboard**、**Libraries** の順に進み、**Scan All Libraries** を押してください。 |
+| zurgのログ: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin が zurg のフォルダを、zurg とは別のパスで見ています。Docker で Jellyfin を動かしている場合によく起きます。手順 2 のように、Jellyfin のコンテナに同じパスでフォルダを渡してください。 |
+| zurgのログ: `Jellyfin server is busy` | Jellyfin がスキャン中です。何もする必要はありません。終わるとzurgが再度試行します。 |
+| Jellyfin に `Unknown Quick Connect code` と表示される | コードの入力を間違えたか、期限が切れています。zurg で **Start QuickConnect** を押し直し、新しいコードを使ってください。 |
+| 新しい TorBox のダウンロードが **TorBox Movies** に表示されない | プラグインは 6 時間ごとに同期します。今すぐ同期するには、**Scheduled Tasks** の **Sync TorBox library** を実行してください。 |
 
-TorBox 自体がダウンしていませんか？[TorBox がダウンしているのか、自分だけなのか？](https://debridmediamanager.com/is-torbox-down-or-just-me) で確認できます。まだ解決しませんか？[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。[サポートの受け方](../../guides/remote-help.md) に、何を書けばよいかが載っています。
+スキャンと `429` が重なった場合は、どのサービスがそれを返したのか確認してください。TorBox の場合は、別のスキャンを始める前に [プロバイダーの制限](../providers/torbox-limits.md) と [Jellyfin のバックグラウンドスキャン設定](jellyfin.md) を見直してください。
+
+TorBox 自体がダウンしていないか確認するには、[Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me) を参照してください。それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。何を含めればよいかは [ヘルプの入手方法](../../guides/remote-help.md) に書かれています。
 
 ## よくある質問 {#questions}
 

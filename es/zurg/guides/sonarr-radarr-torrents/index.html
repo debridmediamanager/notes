@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394352941">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416409506">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Sonarr y Radarr con torrents, paso a paso | DMM + zurg + rex</title>
     <meta name="title" content="Sonarr y Radarr con torrents, paso a paso | DMM + zurg + rex">
-    <meta name="description" content="Hay tres formas de usar Sonarr y Radarr con zurg. La verdadera elección es quién busca, zurg o los *arrs: cuál elegir las compara.">
+    <meta name="description" content="¿Buscas un indexador? Configura DMM en Sonarr, Radarr o Prowlarr. DMM busca las publicaciones. Esta guía configura zurg para recibir las descargas y dejar los archivos disponibles para importar.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/es/zurg/guides/sonarr-radarr-torrents/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/es/zurg/guides/sonarr-radarr-torrents/">
     <meta property="og:title" content="Sonarr y Radarr con torrents, paso a paso | DMM + zurg + rex">
-    <meta property="og:description" content="Hay tres formas de usar Sonarr y Radarr con zurg. La verdadera elección es quién busca, zurg o los *arrs: cuál elegir las compara.">
+    <meta property="og:description" content="¿Buscas un indexador? Configura DMM en Sonarr, Radarr o Prowlarr. DMM busca las publicaciones. Esta guía configura zurg para recibir las descargas y dejar los archivos disponibles para importar.">
     <meta property="og:image" content="https://notes.debridmediamanager.com/es/assets/sonarr-radarr-torrents/44-zurg-dashboard-home.webp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/es/zurg/guides/sonarr-radarr-torrents/">
     <meta name="twitter:title" content="Sonarr y Radarr con torrents, paso a paso | DMM + zurg + rex">
-    <meta name="twitter:description" content="Hay tres formas de usar Sonarr y Radarr con zurg. La verdadera elección es quién busca, zurg o los *arrs: cuál elegir las compara.">
+    <meta name="twitter:description" content="¿Buscas un indexador? Configura DMM en Sonarr, Radarr o Prowlarr. DMM busca las publicaciones. Esta guía configura zurg para recibir las descargas y dejar los archivos disponibles para importar.">
     <meta name="twitter:image" content="https://notes.debridmediamanager.com/es/assets/sonarr-radarr-torrents/44-zurg-dashboard-home.webp">
     <meta name="twitter:image:alt" content="Sonarr y Radarr con torrents, paso a paso | DMM + zurg + rex">
 
@@ -45,13 +45,43 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394352941" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416409506" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394352941" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416409506" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394352941" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850394352941" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416409506" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850416409506" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -418,12 +448,13 @@
 
                 <!-- Page content  -->
 <h1 id="sonarr-and-radarr-with-torrents-step-by-step">Sonarr y Radarr con torrents, paso a paso</h1>
-<p>Hay tres formas de usar Sonarr y Radarr con zurg. La verdadera elección es quién busca, zurg o los *arrs: <a href="../sonarr-radarr-fetch/#which-one-to-pick">cuál elegir</a> las compara.</p>
+<p>¿Buscas un indexador? <a href="../../../dmm/sonarr-radarr-indexer/">Configura DMM en Sonarr, Radarr o Prowlarr</a>. DMM busca las publicaciones. Esta guía configura zurg para recibir las descargas y dejar los archivos disponibles para importar.</p>
+<p>Hay tres formas de usar Sonarr y Radarr con zurg. La verdadera elección es quién busca: zurg o los *arrs. <a href="../sonarr-radarr-fetch/#which-one-to-pick">Cuál elegir</a> compara las opciones.</p>
 <retype-table copy-text="| Guía | Quién busca | zurg actúa como | Necesitas |
 |---|---|---|---|
 | [Usenet](sonarr-radarr.md) | Sonarr y Radarr | un SABnzbd | una cuenta de Usenet (o TorBox Pro para el backend `torbox_nzb`) e indexadores de Usenet en Prowlarr o en los \*arrs |
 | [Torrents](sonarr-radarr-torrents.md) | Sonarr y Radarr | un qBittorrent | una cuenta de debrid e indexadores de torrents en Prowlarr o en los \*arrs |
-| [Búsquedas de zurg](sonarr-radarr-fetch.md) | zurg | ningún cliente de descargas | una cuenta de Usenet, TorBox Pro o debrid, e indexadores Newznab o Torznab en la configuración propia de zurg |">
+| [Búsquedas de zurg](sonarr-radarr-fetch.md) | zurg | ningún cliente de descarga | una cuenta de Usenet, TorBox Pro o debrid, e indexadores Newznab o Torznab en la configuración propia de zurg |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -450,7 +481,7 @@
 <tr>
 <td><a href="../sonarr-radarr-fetch/">Búsquedas de zurg</a></td>
 <td>zurg</td>
-<td>ningún cliente de descargas</td>
+<td>ningún cliente de descarga</td>
 <td>una cuenta de Usenet, TorBox Pro o debrid, e indexadores Newznab o Torznab en la configuración propia de zurg</td>
 </tr>
 </tbody>
@@ -458,9 +489,9 @@
 </div>
 </retype-table>
 <p>Las dos primeras pueden funcionar a la vez. Comparten la misma carpeta <code translate="no" v-pre>__magic__</code>.</p>
-<p>La <a href="../sonarr-radarr/">guía anterior</a> apuntaba los *arrs a zurg para Usenet, con zurg respondiendo como un SABnzbd. Esta es la otra mitad: zurg responde como un <strong>qBittorrent</strong>, los *arrs le pasan un magnet o un <code translate="no" v-pre>.torrent</code> en lugar de un NZB, y la publicación se añade a una cuenta de debrid en lugar de a un servidor de noticias. La importación es el mismo truco: un renombrado dentro de <code translate="no" v-pre>__magic__</code>, nada que descargar para importar, nada copiado.</p>
-<p><strong>Cuál de los dos envía el *arr no es un detalle menor.</strong> Un <code translate="no" v-pre>.torrent</code> normalmente se sube a la cuenta como archivo; solo un magnet se añade únicamente por su info hash. En el modo solo-caché, el predeterminado, TorBox y Debrid-Link reciben el info hash en su lugar, porque así rechazan una publicación no cacheada sin añadirla. Un magnet hace que la cuenta deduzca qué contiene el torrent a partir del hash, y el hash de un tracker privado no tiene un swarm público del que deducirlo: Real-Debrid falla en <code translate="no" v-pre>magnet_error</code> sin archivos, y TorBox lo acepta y luego se queda en <code translate="no" v-pre>checking</code> sin lista de archivos, sin tamaño y con una estimación de cien días, así que la descarga ni falla ni termina. El archivo <code translate="no" v-pre>.torrent</code> usa el hash para buscar directamente en la caché de la cuenta, así que el contenido que la cuenta ya tiene se añade de inmediato, sin ninguna resolución de magnet. Por eso funcionan aquí los indexadores privados: sus publicaciones se pueden añadir exactamente cuando la cuenta ya tiene el contenido, que para cualquier cosa que comparte una comunidad es lo habitual. Apunta el *arr a un indexador que entregue archivos <code translate="no" v-pre>.torrent</code> en lugar de magnets; los privados lo hacen.</p>
-<p>Todo lo que aparece a continuación se capturó con zurg <code translate="no" v-pre>2026.08.30.0459-nightly-73-g5b4c9790</code>, Sonarr <code translate="no" v-pre>4.0.19.2979</code>, Radarr <code translate="no" v-pre>6.3.0.10514</code> y Prowlarr <code translate="no" v-pre>2.5.2.5491</code>, en una instalación en vivo con una cuenta real de AllDebrid. Los nombres de host y de usuario se han cambiado por <code translate="no" v-pre>you@zurg-server</code>. Los nombres de los indexadores son <code translate="no" v-pre>my-indexer</code>. Las claves de API y los recuentos de biblioteca son ilustrativos. No se alteró nada más de la salida capturada.</p>
+<p>La <a href="../sonarr-radarr/">guía anterior</a> apuntaba los *arrs a zurg para Usenet, con zurg respondiendo como un SABnzbd. Esta es la otra mitad: zurg responde como un <strong>qBittorrent</strong>, los *arrs le envían un magnet o un <code translate="no" v-pre>.torrent</code> en lugar de un NZB, y la publicación se guarda en una cuenta de debrid en lugar de en un servidor de noticias. La importación es el mismo truco: un cambio de nombre dentro de <code translate="no" v-pre>__magic__</code>, sin nada que descargar para importar y sin copiar nada.</p>
+<p><strong>Que el *arr envíe uno u otro no es un detalle menor.</strong> Un <code translate="no" v-pre>.torrent</code> normalmente se sube a la cuenta como el propio archivo; solo un magnet se añade únicamente con el info hash. En el modo solo en caché, el predeterminado, TorBox y Debrid-Link reciben el info hash, porque así rechazan una publicación no almacenada en caché sin añadirla. Un magnet hace que la cuenta deduzca el contenido del torrent a partir del hash, y el hash de un tracker privado no tiene un enjambre público del que deducirlo: Real-Debrid falla con <code translate="no" v-pre>magnet_error</code> sin archivos, y TorBox lo acepta y luego se queda en <code translate="no" v-pre>checking</code> sin lista de archivos, sin tamaño y con una estimación de cien días, así que la descarga ni falla ni termina. El archivo <code translate="no" v-pre>.torrent</code> identifica la búsqueda en caché de la cuenta directamente por el hash, así que el contenido que la cuenta ya tiene se añade al instante, sin ninguna resolución de magnet. Por eso funcionan aquí los indexadores privados: sus publicaciones se pueden añadir exactamente cuando la cuenta ya tiene el contenido, que para cualquier cosa que comparta una comunidad es lo habitual. Apunta el *arr a un indexador que entregue archivos <code translate="no" v-pre>.torrent</code> en lugar de magnets; los privados lo hacen.</p>
+<p>Todo lo que sigue se capturó con zurg <code translate="no" v-pre>2026.08.30.0459-nightly-73-g5b4c9790</code>, Sonarr <code translate="no" v-pre>4.0.19.2979</code>, Radarr <code translate="no" v-pre>6.3.0.10514</code> y Prowlarr <code translate="no" v-pre>2.5.2.5491</code>, en una instalación real con una cuenta real de AllDebrid. Los nombres de host y de usuario se han cambiado a <code translate="no" v-pre>you@zurg-server</code>. Los nombres de indexador son <code translate="no" v-pre>my-indexer</code>. Las claves API y los recuentos de biblioteca son ilustrativos. No se modificó nada más de la salida capturada.</p>
 <h2 id="before-you-start">Antes de empezar</h2>
 <p>Tienen que cumplirse tres cosas. Compruébalas ahora: si alguna falla, más adelante se verá como un problema que no tiene nada que ver.</p>
 <ol>

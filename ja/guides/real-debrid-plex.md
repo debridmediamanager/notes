@@ -1,8 +1,10 @@
-# Real-Debridのライブラリを、zurgでPlexに入れる {#a-real-debrid-library-in-plex-with-zurg}
+# Plex で Real-Debrid を使う（rclone の有無を問わず） {#real-debrid-in-plex-with-or-without-rclone}
 
-zurg は、Real-Debrid アカウント内のすべてを、コンピューター上のフォルダーとして表示します。それらは `movies` と `shows` にすでに振り分けられています。この 2 つのフォルダーを Plex Media Server に追加すれば、Real-Debrid のライブラリ全体が、どの Plex アプリでも再生できるようになります。何もダウンロードせずに、Real-Debrid からストリーミングされます。zurg はインストールするのが 1 回だけで済みます。rclone も一緒に入っているので、ほかに設定することはありません。
+**Plex Media Server を使い続けたい場合?** zurg と rclone を使ってください。Real-Debrid のライブラリが `movies` と `shows` の 2 つのフォルダとして表示されます。Plex でこれらをローカルのフォルダと並べて追加してください。ファイルは再生時に Real-Debrid からストリーミングされます。[無料の公開ビルド](../zurg/guides/mount-real-debrid.md)でこの構成に対応しています。以下の手順では rclone を含むスポンサー向けのナイトリービルドを使います。
 
-Plex Media Server やマウントしたドライブを動かしたくない場合は、[rex と zurg の併用](../rex/with-zurg.md) を見てください。どちらも使わずに、同じライブラリを Plex アプリに表示する方法が書かれています。
+**rclone なしで Plex アプリを使いたい場合?** [zurg と併用して rex を実行する](../rex/with-zurg.md)。Plex アプリがこのライブラリに接続するために rex に接続します。ローカルのファイルには引き続き Plex Media Server を使えます。rex は個人利用であれば無料で、[対応するあらゆるソース](../rex/any-source.md)からライブラリを取り込めます。ソースとして zurg を使うにはスポンサーアクセスが必要です。
+
+**別のコンピュータがない場合?** [Android 向け zurg+rex](../zurg/guides/android.md) は、対応する Android デバイス上で動かせます。視聴中は起動したままにしておく必要があります。ハードウェアを選ぶ前に、[テレビのセットアップとプレイヤーの要件](../rex/debrid-plex-tv.md)を確認してください。
 
 ## 必要なもの {#what-you-need}
 

@@ -1,17 +1,19 @@
 # 使用 TorBox 配合 Jellyfin 的最佳方法是什么？ {#whats-the-best-way-to-use-torbox-with-jellyfin}
 
-使用 **zurg**。它会把你的 TorBox 库显示为一个文件夹，里面有 `movies` 和 `shows`。把这两个文件夹作为库添加到 Jellyfin 中。之后，你 TorBox 账户里的所有内容都能在每个 Jellyfin 应用中播放。按下播放时它直接从 TorBox 串流，不需要先下载。zurg 还会在有新内容到达时通知 Jellyfin，所以你不用手动扫描。
+使用 **zurg**。它会把你的 TorBox 库显示为一个文件夹，里面有 `movies` 和 `shows` 两个子文件夹。把这两个文件夹在 Jellyfin 中添加为媒体库。这样你 TorBox 账户中的所有内容都能在每个 Jellyfin 应用中播放。按下播放时直接从 TorBox 串流，无需先下载。zurg 还会在有新内容到达时通知 Jellyfin，因此你无需手动扫描。
 
-只用 Jellyfin？**TB zurg** 插件会直接把你的 TorBox 库放进 Jellyfin，不需要文件夹，也不需要在旁边运行 zurg。
+只使用 Jellyfin？**TB zurg** 插件则直接把你的 TorBox 库接入 Jellyfin，无需文件夹，也无需在旁边运行 zurg。
 
-两者都附带 [DMM 赞助](../../guides/sponsorship.md)。TorBox 在 zurg 的每日构建版中，不在免费的公开版本里。插件从 DMM 安装。两者都需要付费的 TorBox 套餐，因为 TorBox 的免费套餐没有 API 访问权限。
+[DMM 赞助](../../guides/sponsorship.md) 包含这两者。TorBox 包含在 zurg 的每夜构建版中，不在免费的公开版本里。插件从 DMM 安装。两者都需要付费的 TorBox 套餐，因为 TorBox 的免费套餐没有 API 访问权限。
+
+**想找一个还没添加的标题？** 插件显示的是你的 TorBox 库。要查找新资源，请在 [DMM](../../dmm/torbox.md) 中搜索，在已缓存的资源上选择 **Instant TB**，并确认它出现在 TorBox 中。然后在 Jellyfin 中运行 **Sync TorBox library**，或等待下一次同步。如果使用挂载的文件夹，zurg 可以在文件夹变化时通知 Jellyfin。
 
 | | zurg 的文件夹 | TB zurg 插件 |
 |---|---|---|
-| 运行的内容 | 与 Jellyfin 并行运行的 zurg | 只有 Jellyfin |
-| 其他应用可以读取库（Plex、Infuse、Sonarr 和 Radarr） | 是 | 否 |
-| 新的 TorBox 下载内容到达 Jellyfin | zurg 立即通知 Jellyfin | 下次同步时，每六小时一次 |
-| 需要 | 与 zurg 在同一台机器上的 Jellyfin | Jellyfin 12 |
+| 运行内容 | 与 Jellyfin 并行运行的 zurg | 仅 Jellyfin |
+| 其他应用能否读取该库（Plex、Infuse、Sonarr 和 Radarr） | 能 | 不能 |
+| 新的 TorBox 下载何时进入 Jellyfin | zurg 立即通知 Jellyfin | 在下一次同步时，每六小时一次 |
+| 需要 | Jellyfin 与 zurg 在同一台机器上 | Jellyfin 12 |
 
 ## 方法一：zurg 的文件夹 {#way-1-zurgs-folder}
 
@@ -89,16 +91,18 @@
 
 ## 出现问题时 {#when-something-is-wrong}
 
-| 你看到的 | 该怎么做 |
+| 你看到的内容 | 该怎么做 |
 |---|---|
-| zurg 日志:`YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` 和 `Account torbox refused zurg (the account's plan does not include API access)` | 这个 key 用的是 TorBox 免费套餐,或者你的付费套餐已经到期。去 TorBox 续费就行。zurg 会自己重新请求。 |
+| zurg 日志:`YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` 以及 `Account torbox refused zurg (the account's plan does not include API access)` | 这个密钥用的是 TorBox 的免费套餐,或者你的付费套餐已经到期。请到 TorBox 上续费。zurg 会自己重新尝试。 |
 | Jellyfin 的媒体库是空的 | zurg 还在读取你的 TorBox 库。等到 `http://localhost:9999/ready` 显示 `ready`,然后在 **Dashboard**、**Libraries** 下按 **Scan All Libraries**。 |
-| zurg 日志:`No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin 看到 zurg 文件夹的路径和 zurg 自己看到的不一样。这在 Docker 里运行的 Jellyfin 上很常见。像第 2 步那样,把同一路径的文件夹挂载进 Jellyfin 的容器。 |
-| zurg 日志:`Jellyfin server is busy` | Jellyfin 正在扫描。不用管它。扫描结束后 zurg 会再试一次。 |
-| Jellyfin 提示 `Unknown Quick Connect code` | 验证码输错了,或者已经过期。在 zurg 里重新按 **Start QuickConnect**,用新的验证码。 |
-| 新的 TorBox 下载没有出现在 **TorBox Movies** 里 | 插件每六小时同步一次。在 **Scheduled Tasks** 下运行 **Sync TorBox library**,立即同步。 |
+| zurg 日志:`No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin 看到的 zurg 文件夹路径和 zurg 自己的不一样。使用 Docker 运行 Jellyfin 时常会出现这种情况。请按第 2 步的做法,让 Jellyfin 的容器把这个文件夹挂载到相同的路径。 |
+| zurg 日志:`Jellyfin server is busy` | Jellyfin 正在扫描中。无需处理。扫描结束后 zurg 会再次尝试。 |
+| Jellyfin 提示 `Unknown Quick Connect code` | 验证码输错了,或者已经过期。请在 zurg 中重新按 **Start QuickConnect**,然后使用新的验证码。 |
+| 新的 TorBox 下载没有出现在 **TorBox Movies** 中 | 插件每六小时同步一次。若想立即同步,请在 **Scheduled Tasks** 下运行 **Sync TorBox library**。 |
 
-TorBox 本身是不是挂了?去看 [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me) 还是解决不了?到 [Discord](https://discord.com/invite/7u4YjMThXP) 的 **zurg-support** 论坛里问。[获取帮助](../../guides/remote-help.md) 里写了该提供哪些信息。
+如果扫描恰好与 `429` 同时出现,请检查是哪个服务返回的。如果是 TorBox,在开始下一次扫描之前,请先查看 [服务商限制](../providers/torbox-limits.md) 和 [Jellyfin 的后台扫描设置](jellyfin.md)。
+
+TorBox 本身是不是宕机了?可以查看 [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me)。仍然无法解决?请到 [Discord](https://discord.com/invite/7u4YjMThXP) 的 **zurg-support** 论坛提问。[获取帮助](../../guides/remote-help.md) 中说明了需要提供哪些信息。
 
 ## 常见问题 {#questions}
 

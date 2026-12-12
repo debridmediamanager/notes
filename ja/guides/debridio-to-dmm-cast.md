@@ -34,4 +34,4 @@
 
 ## Resumo em português
 
-Mantenha o Debridio ou outro addon de busca enquanto testa o DMM Cast no Stremio. Se você usa Premiumize, escolha esse provedor no DMM e instale o DMM Cast. Mantenha o endereço do addon em segredo. No DMM, escolha uma versão disponível e clique em **Cast (PM)**. Abra o título no player e teste a opção **(Yours)** com um filme e um episódio. Para desfazer o teste, remova apenas o addon do player. Os arquivos continuam na conta do provedor.
+ずっと Debridio か他の検索アドオンを残したまま、Stremio で DMM Cast をテストしてください。Premiumize を使っている場合は、DMM でそのプロバイダを選び、DMM Cast をインストールします。アドオンの URL は他人に知らせないでください。DMM で利用可能なバージョンを選び、**Cast (PM)** をクリックします。プレーヤーでタイトルを開き、映画 1 本とエピソード 1 本で **(Yours)** のオプションを試してください。テストを取り消すには、プレーヤーからアドオンだけを削除します。ファイルはプロバイダのアカウントに残ったままです。

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394341598">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416391247">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../assets/favicon.png" />
-    <link href="../resources/css/retype.css?v=4.6.0.850394341598" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.850416391247" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850394341598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850416391247" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850394341598" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850416391247" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -415,27 +445,29 @@
 <p>Jede Anleitung auf dieser Seite, nach Projekt sortiert.</p>
 <h2 id="general">Allgemein</h2>
 <ul>
-<li><a href="choose-your-setup/">Wähle dein Setup</a>: Übersichten, wann du DMM, zurg, rex, Kodi, Stremio, Nuvio oder die Jellyfin/Emby-Plugins einsetzt</li>
-<li><a href="glossary/">Was jedes Teil macht</a>: eine Zeile für jedes DMM-, zurg- und rex-Teil und die Begriffe in den Anleitungen</li>
-<li><a href="torrent-being-downloaded-to-debrid/">&quot;Torrent is being downloaded to debrid&quot;</a>: was dieser grüne Bildschirm in Stremio bedeutet und was du dagegen tun kannst</li>
-<li><a href="real-debrid-api-token/">Dein Real-Debrid-API-Token</a>: wo du ihn bekommst, wo DMM und zurg ihn eintragen und was <code translate="no" v-pre>bad_token</code> und die anderen Fehler bedeuten</li>
+<li><a href="choose-your-setup/">Wähle dein Setup</a>: Routenübersichten und wann du DMM, zurg, rex, Kodi, Stremio, Nuvio oder die Jellyfin/Emby-Plugins verwendest</li>
+<li><a href="glossary/">Was jedes Teil macht</a>: eine Zeile für jedes DMM-, zurg- und rex-Teil und die Begriffe aus den Anleitungen</li>
+<li><a href="torrent-being-downloaded-to-debrid/">&quot;Torrent is being downloaded to debrid&quot;</a>: was dieser grüne Bildschirm in Stremio bedeutet und was du tun solltest</li>
+<li><a href="real-debrid-api-token/">Dein Real-Debrid-API-Token</a>: wo du ihn bekommst, wo DMM und zurg ihn entgegennehmen und was <code translate="no" v-pre>bad_token</code> und die anderen Fehler bedeuten</li>
 <li><a href="usenet-for-beginners/">Usenet für Einsteiger</a>: Provider, Indexer und NZB, was du kaufen musst und wie zurg und DMM zusammenpassen</li>
-<li><a href="real-debrid-plex/">Eine Real-Debrid-Bibliothek in Plex</a>: zurgs <code translate="no" v-pre>movies</code>- und <code translate="no" v-pre>shows</code>-Ordner im Plex Media Server, je nach System, und die üblichen Probleme</li>
+<li><a href="real-debrid-plex/">Eine Real-Debrid-Bibliothek in Plex</a>: zurgs Ordner <code translate="no" v-pre>movies</code> und <code translate="no" v-pre>shows</code> im Plex Media Server, pro System, und die üblichen Probleme</li>
 <li><a href="../zurg/guides/mount-real-debrid/">Real-Debrid als Laufwerk einbinden</a>: kostenlos mit zurgs öffentlichem Build, unter Linux, Windows und Docker</li>
 <li><a href="../zurg/guides/torbox-jellyfin/">TorBox mit Jellyfin</a>: zurgs Ordner oder das TB-zurg-Plugin</li>
-<li><a href="../zurg/guides/usenet-plex/">Usenet in Plex streamen</a>: zurg liest jedes Release von deinem Provider, während Plex es abspielt</li>
-<li><a href="../rex/debrid-plex-tv/">Debrid-Bibliothek in Plex auf deinem Fernseher</a>: rex, ohne Plex-Server, der die Dateien speichert</li>
+<li><a href="../zurg/guides/usenet-plex/">Usenet in Plex streamen</a>: zurg liest jede Veröffentlichung bei deinem Provider, während Plex sie abspielt</li>
+<li><a href="../zurg/guides/usenet-jellyfin/">Usenet in Jellyfin streamen</a> mit dem NZB-Plugin oder einem geteilten Mount</li>
+<li><a href="../rex/debrid-plex-tv/">Debrid-Bibliothek in Plex auf deinem Fernseher</a>: rex, ohne dass ein Plex-Server die Dateien vorhält</li>
 <li><a href="../dmm/sonarr-radarr-indexer/">Indexer für Sonarr und Radarr</a>: DMMs Torznab- und Newznab-Feeds mit zurg als Download-Client</li>
-<li><a href="remote-help/">Hilfe bekommen</a> bei zurg und rex: wo du fragst, was du mitschickst, und Fernhilfe für Sponsoren</li>
-<li><a href="sponsorship/">Was dir eine Sponsorschaft bringt</a>: jeder Vorteil und wo du ihn einrichtest, oder wie du die DMM-Vorteile über das Anfragen-Board verdienst</li>
+<li><a href="remote-help/">Hilfe bekommen</a> bei zurg und rex: wo du fragst, was du angeben solltest, und Fernhilfe für Sponsoren</li>
+<li><a href="sponsorship/">Was dir eine Sponsorschaft bringt</a>: alle Vorteile und wo du sie einrichtest, oder wie du die DMM-Vorteile über das Anfrage-Board verdienst</li>
 </ul>
 <h2 id="dmm">DMM</h2>
 <ul>
 <li><a href="../dmm/">Was DMM ist und wie man es benutzt</a>: anmelden, suchen, die Schaltflächen bei einem Release und deine Bibliothek</li>
-<li><a href="../dmm/stremio/">DMM in Stremio</a>: in Stremio mit dem DMM-Cast-Addon schauen und was zu tun ist, wenn es nicht funktioniert</li>
+<li><a href="../dmm/android/">DMM Mobile für Android</a> für Handys, Tablets, Android TV und Fire TV</li>
+<li><a href="../dmm/stremio/">DMM in Stremio</a>: in Stremio mit dem DMM Cast Addon schauen und was zu tun ist, wenn etwas schiefgeht</li>
 <li><a href="debridio-to-dmm-cast/">DMM Cast zusammen mit Debridio ausprobieren</a>, um in Stremio ein bestimmtes Release auszuwählen und dabei dein Discovery-Addon zu behalten.</li>
-<li><a href="../dmm/hashlists/">Hash-Listen</a>: geteilte Listen finden, zu deiner Debrid-Bibliothek hinzufügen, eigene teilen</li>
-<li><a href="../dmm/torbox/">TorBox in DMM</a>: anmelden, welcher Tarif was kann, Instant TB, Cast und Usenet-Releases an TorBox Pro senden</li>
+<li><a href="../dmm/hashlists/">Hash-Listen</a>: geteilte Listen finden, zu deiner Debrid-Bibliothek hinzufügen und eigene teilen</li>
+<li><a href="../dmm/torbox/">TorBox in DMM</a>: anmelden, welcher Tarif was kann, Instant TB, Cast und das Senden von Usenet-Releases an TorBox Pro</li>
 <li><a href="../dmm/safari/">DMM-Schaltflächen in Safari</a>: die Browser-Erweiterung als Userscript auf Mac, iPhone und iPad</li>
 <li><a href="../dmm/seerr/">Seerr über DMM</a></li>
 <li><a href="../dmm/sonarr-radarr-indexer/">Indexer für Sonarr und Radarr</a>: DMMs Torznab- und Newznab-Feeds</li>

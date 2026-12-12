@@ -78,7 +78,7 @@
 
 ### هل يعمل مع Jellyfin أو Emby أو Infuse؟ {#does-it-work-in-jellyfin-emby-or-infuse}
 
-نعم. كلاهما يقرأ مجلدي `movies` و `shows` نفسيهما. ويمكن لـ Jellyfin أيضًا استخدام إضافة **NZB zurg** من صفحة [Jellyfin](https://debridmediamanager.com/jellyfin) الخاصة بـ DMM، وهي لا تحتاج إلى أي عملية تركيب.
+نعم. الاثنان يقرآن نفس مجلدي `movies` و`shows`. أما إذا كنت تستخدم Jellyfin وحده، فقم بـ[إعداد إضافة zurg للـ NZB](usenet-jellyfin.md) دون استخدام نقطة تركيب.
 
 ### هل أستطيع المشاهدة من دون خادم Plex؟ {#can-i-watch-it-without-a-plex-server}
 

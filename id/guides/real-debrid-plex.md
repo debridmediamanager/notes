@@ -1,8 +1,10 @@
-# Perpustakaan Real-Debrid di Plex dengan zurg {#a-real-debrid-library-in-plex-with-zurg}
+# Real-Debrid di Plex, dengan atau tanpa rclone {#real-debrid-in-plex-with-or-without-rclone}
 
-zurg menampilkan semua isi akun Real-Debrid Anda sebagai folder di komputer, yang sudah diurutkan ke dalam `movies` dan `shows`. Tambahkan dua folder itu ke Plex Media Server, dan seluruh perpustakaan Real-Debrid Anda bisa diputar di setiap aplikasi Plex, di-stream langsung dari Real-Debrid tanpa perlu mengunduh apa pun terlebih dahulu. Anda cukup memasang zurg sekali; zurg sudah membawa rclone sendiri, jadi tidak ada lagi yang perlu diatur.
+**Masih pakai Plex Media Server?** Gunakan zurg dan rclone. Perpustakaan Real-Debrid Anda akan muncul sebagai dua folder, `movies` dan `shows`. Tambahkan keduanya di samping folder lokal Anda di Plex. File akan di-stream dari Real-Debrid saat Anda memutarnya. [Build publik gratis](../zurg/guides/mount-real-debrid.md) mendukung pengaturan ini. Langkah-langkah di bawah menggunakan nightly sponsor, yang sudah menyertakan rclone.
 
-Tidak ingin menjalankan Plex Media Server atau drive yang di-mount? [rex dengan zurg](../rex/with-zurg.md) menunjukkan perpustakaan yang sama ke aplikasi Plex tanpa keduanya.
+**Ingin aplikasi Plex tanpa rclone?** [Jalankan rex dengan zurg](../rex/with-zurg.md). Aplikasi Plex terhubung ke rex untuk perpustakaan ini. Anda tetap bisa memakai Plex Media Server untuk file lokal. rex gratis untuk penggunaan pribadi dan dapat mengambil perpustakaan dari [sumber yang kompatibel](../rex/any-source.md) mana pun. Menggunakan zurg sebagai sumber memerlukan akses sponsor.
+
+**Tidak punya komputer terpisah?** [zurg+rex untuk Android](../zurg/guides/android.md) dapat berjalan di perangkat Android yang kompatibel. Aplikasi ini harus tetap berjalan selama Anda menonton. Periksa [pengaturan TV dan persyaratan player](../rex/debrid-plex-tv.md) sebelum memilih perangkat keras.
 
 ## Yang kamu butuhkan {#what-you-need}
 

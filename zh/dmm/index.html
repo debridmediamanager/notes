@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394419022">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416515684">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../assets/favicon.png" />
-    <link href="../resources/css/retype.css?v=4.6.0.850394419022" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.850416515684" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.850416515684" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.850416515684" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -418,8 +448,9 @@
                 <!-- Page content  -->
 <h1 id="what-is-dmm-and-how-do-i-use-it">DMM 是什么，我该怎么用？</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">Debrid Media Manager（DMM）是什么，以及怎么用：用你的debrid 服务登录，搜索电影或剧集，把资源添加到你的库里，然后播放。</div>
-<p><a href="https://debridmediamanager.com">Debrid Media Manager</a>（DMM）是一个免费网站，用来查找电影和剧集，并把它们添加到你的 debrid 账户中：Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud 或 Debrid-Link。你用该账户登录，搜索片名，然后在某个资源上点击 <strong>Instant RD</strong>（或你所用服务对应的按钮）。它会立即出现在你的库中，可以直接在 DMM 里观看，也可以在 Stremio 或 Kodi 中观看，或者通过 <a href="../zurg/">zurg</a> 在 Plex 中观看。</p>
-<p>DMM 是开源项目，不隶属于 Real-Debrid 或其他任何服务。文件仍然保存在你的 debrid 服务中。</p>
+<p><a href="https://debridmediamanager.com">Debrid Media Manager</a>（DMM）是一个免费网站，用来查找电影和剧集，并把它们添加到你的 debrid 账户中：Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud 或 Debrid-Link。你用该账户登录，搜索标题，然后在某个资源上按下 <strong>Instant RD</strong>（或你所用服务对应的按钮）。它会立即出现在你的库中，可以直接在 DMM、Stremio 或 Kodi 中观看，也可以通过 <a href="../zurg/">zurg</a> 在 Plex 中观看。</p>
+<p>DMM 是开源项目，不隶属于 Real-Debrid 或任何其他服务。文件始终保存在你的 debrid 服务中。</p>
+<p><a href="android/">在 Android 上试用 DMM Mobile</a>，可以在手机、平板或电视上浏览和播放你的库。</p>
 <h2 id="sign-in">登录</h2>
 <ol>
 <li>打开 <a href="https://debridmediamanager.com">debridmediamanager.com</a> 并按下你使用的服务：<strong>Login with Real Debrid</strong>、<strong>Login with AllDebrid</strong>、<strong>Login with Torbox</strong>、<strong>Login with Premiumize</strong>、<strong>Login with Offcloud</strong> 或 <strong>Login with Debrid-Link</strong>。</li>

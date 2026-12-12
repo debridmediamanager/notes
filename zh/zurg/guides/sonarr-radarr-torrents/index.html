@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394419022">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416515684">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Sonarr 和 Radarr 配合种子使用，手把手教程 | DMM + zurg + rex</title>
     <meta name="title" content="Sonarr 和 Radarr 配合种子使用，手把手教程 | DMM + zurg + rex">
-    <meta name="description" content="三种方式可以把 Sonarr 和 Radarr 接到 zurg 上。真正的选择在于由谁来搜索：zurg 还是 *arr。选哪一种一节对比了两者。">
+    <meta name="description" content="要找索引器吗?请参阅在 Sonarr、Radarr 或 Prowlarr 中设置 DMM。DMM 负责搜索资源,本指南则设置 zurg 来接收抓取结果,并让文件可供导入。">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/zh/zurg/guides/sonarr-radarr-torrents/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/zh/zurg/guides/sonarr-radarr-torrents/">
     <meta property="og:title" content="Sonarr 和 Radarr 配合种子使用，手把手教程 | DMM + zurg + rex">
-    <meta property="og:description" content="三种方式可以把 Sonarr 和 Radarr 接到 zurg 上。真正的选择在于由谁来搜索：zurg 还是 *arr。选哪一种一节对比了两者。">
+    <meta property="og:description" content="要找索引器吗?请参阅在 Sonarr、Radarr 或 Prowlarr 中设置 DMM。DMM 负责搜索资源,本指南则设置 zurg 来接收抓取结果,并让文件可供导入。">
     <meta property="og:image" content="https://notes.debridmediamanager.com/zh/assets/sonarr-radarr-torrents/44-zurg-dashboard-home.webp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/zh/zurg/guides/sonarr-radarr-torrents/">
     <meta name="twitter:title" content="Sonarr 和 Radarr 配合种子使用，手把手教程 | DMM + zurg + rex">
-    <meta name="twitter:description" content="三种方式可以把 Sonarr 和 Radarr 接到 zurg 上。真正的选择在于由谁来搜索：zurg 还是 *arr。选哪一种一节对比了两者。">
+    <meta name="twitter:description" content="要找索引器吗?请参阅在 Sonarr、Radarr 或 Prowlarr 中设置 DMM。DMM 负责搜索资源,本指南则设置 zurg 来接收抓取结果,并让文件可供导入。">
     <meta name="twitter:image" content="https://notes.debridmediamanager.com/zh/assets/sonarr-radarr-torrents/44-zurg-dashboard-home.webp">
     <meta name="twitter:image:alt" content="Sonarr 和 Radarr 配合种子使用，手把手教程 | DMM + zurg + rex">
 
@@ -45,13 +45,43 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394419022" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416515684" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416515684" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850394419022" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416515684" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850416515684" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -418,19 +448,20 @@
 
                 <!-- Page content  -->
 <h1 id="sonarr-and-radarr-with-torrents-step-by-step">Sonarr 和 Radarr 配合种子使用，手把手教程</h1>
-<p>三种方式可以把 Sonarr 和 Radarr 接到 zurg 上。真正的选择在于由谁来搜索：zurg 还是 *arr。<a href="../sonarr-radarr-fetch/#which-one-to-pick">选哪一种</a>一节对比了两者。</p>
-<retype-table copy-text="| 指南 | 谁来搜索 | zurg 扮演 | 你需要 |
+<p>要找索引器吗?请参阅<a href="../../../dmm/sonarr-radarr-indexer/">在 Sonarr、Radarr 或 Prowlarr 中设置 DMM</a>。DMM 负责搜索资源,本指南则设置 zurg 来接收抓取结果,并让文件可供导入。</p>
+<p>在 Sonarr 和 Radarr 中配合 zurg 使用有三种方式。真正的选择在于由谁来搜索:是 zurg 还是 *arr。<a href="../sonarr-radarr-fetch/#which-one-to-pick">选哪一种</a>对比了这两者。</p>
+<retype-table copy-text="| 指南 | 由谁搜索 | zurg 扮演的角色 | 你需要 |
 |---|---|---|---|
-| [Usenet](sonarr-radarr.md) | Sonarr 和 Radarr | 一个 SABnzbd | 一个 Usenet 账号（或用于 `torbox_nzb` 后端的 TorBox Pro），以及 Prowlarr 或 \*arr 里的 Usenet 索引器 |
-| [种子](sonarr-radarr-torrents.md) | Sonarr 和 Radarr | 一个 qBittorrent | 一个网盘账号，以及 Prowlarr 或 \*arr 里的种子索引器 |
-| [zurg 搜索](sonarr-radarr-fetch.md) | zurg | 完全不需要下载客户端 | 一个 Usenet、TorBox Pro 或网盘账号，以及 zurg 自身配置里的 Newznab 或 Torznab 索引器 |">
+| [Usenet](sonarr-radarr.md) | Sonarr 和 Radarr | SABnzbd | 一个 Usenet 账户(若使用 `torbox_nzb` 后端,则需要 TorBox Pro),以及 Prowlarr 或 \*arr 中的 Usenet 索引器 |
+| [种子](sonarr-radarr-torrents.md) | Sonarr 和 Radarr | qBittorrent | 一个 debrid 账户,以及 Prowlarr 或 \*arr 中的种子索引器 |
+| [zurg 搜索](sonarr-radarr-fetch.md) | zurg | 完全不需要下载客户端 | 一个 Usenet、TorBox Pro 或 debrid 账户,以及 zurg 自身配置中的 Newznab 或 Torznab 索引器 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>指南</th>
-<th>谁来搜索</th>
-<th>zurg 扮演</th>
+<th>由谁搜索</th>
+<th>zurg 扮演的角色</th>
 <th>你需要</th>
 </tr>
 </thead>
@@ -438,29 +469,29 @@
 <tr>
 <td><a href="../sonarr-radarr/">Usenet</a></td>
 <td>Sonarr 和 Radarr</td>
-<td>一个 SABnzbd</td>
-<td>一个 Usenet 账号（或用于 <code translate="no" v-pre>torbox_nzb</code> 后端的 TorBox Pro），以及 Prowlarr 或 *arr 里的 Usenet 索引器</td>
+<td>SABnzbd</td>
+<td>一个 Usenet 账户(若使用 <code translate="no" v-pre>torbox_nzb</code> 后端,则需要 TorBox Pro),以及 Prowlarr 或 *arr 中的 Usenet 索引器</td>
 </tr>
 <tr>
 <td><a href="">种子</a></td>
 <td>Sonarr 和 Radarr</td>
-<td>一个 qBittorrent</td>
-<td>一个网盘账号，以及 Prowlarr 或 *arr 里的种子索引器</td>
+<td>qBittorrent</td>
+<td>一个 debrid 账户,以及 Prowlarr 或 *arr 中的种子索引器</td>
 </tr>
 <tr>
 <td><a href="../sonarr-radarr-fetch/">zurg 搜索</a></td>
 <td>zurg</td>
 <td>完全不需要下载客户端</td>
-<td>一个 Usenet、TorBox Pro 或网盘账号，以及 zurg 自身配置里的 Newznab 或 Torznab 索引器</td>
+<td>一个 Usenet、TorBox Pro 或 debrid 账户,以及 zurg 自身配置中的 Newznab 或 Torznab 索引器</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>前两种可以同时使用，它们共用同一个 <code translate="no" v-pre>__magic__</code> 文件夹。</p>
-<p><a href="../sonarr-radarr/">上一篇教程</a>讲的是让 *arr 通过 Usenet 连接 zurg，此时 zurg 扮演 SABnzbd。这篇讲的是另一半：zurg 扮演 <strong>qBittorrent</strong>，*arr 交给它的是磁力链接或 <code translate="no" v-pre>.torrent</code> 文件，而不是 NZB，资源会被放到网盘账号里，而不是新闻服务器上。导入的方式是一样的，都是在 <code translate="no" v-pre>__magic__</code> 里改个名字，不需要下载任何东西来导入，也不需要复制。</p>
-<p><strong>*arr 发送的是哪一种，并不只是外观上的差别。</strong> <code translate="no" v-pre>.torrent</code> 通常会把文件本身上传到账号；只有磁力链接才是仅凭信息哈希添加的。在仅缓存模式（默认设置）下，TorBox 和 Debrid-Link 拿到的是信息哈希，因为这是它们在不添加未缓存资源的情况下拒绝该资源的方式。磁力链接会让账号根据哈希去推算种子里有什么内容，而私有种子的哈希在公共 swarm 里找不到可用于推算的信息。Real-Debrid 会因 <code translate="no" v-pre>magnet_error</code> 报错，且没有任何文件；TorBox 则会接受它，然后卡在 <code translate="no" v-pre>checking</code> 状态，没有文件列表、没有大小，还给出一个百天的预估时间，所以这次抓取既不会失败，也不会完成。<code translate="no" v-pre>.torrent</code> 文件会直接用哈希去查询账号的缓存，因此账号里已经有的内容会立即添加，完全不需要解析磁力链接。这也正是私有索引器在这里能用的原因：只要账号里已经有相应内容，它们的资源就能添加，而对于社区共享的内容来说，这通常就是常见情况。请把 *arr 指向那些提供 <code translate="no" v-pre>.torrent</code> 文件而不是磁力链接的索引器，私有索引器一般都是这样。</p>
-<p>下面的所有内容，都是在一台实际运行的服务器上、使用真实的 AllDebrid 账号捕获的，对应的版本为 zurg <code translate="no" v-pre>2026.08.30.0459-nightly-73-g5b4c9790</code>、Sonarr <code translate="no" v-pre>4.0.19.2979</code>、Radarr <code translate="no" v-pre>6.3.0.10514</code> 和 Prowlarr <code translate="no" v-pre>2.5.2.5491</code>。主机名和用户名已改为 <code translate="no" v-pre>you@zurg-server</code>。索引器名称写作 <code translate="no" v-pre>my-indexer</code>。API 密钥和库数量均为示例。捕获的输出中，除此之外没有改动任何内容。</p>
+<p>前两种可以同时运行,它们共用同一个 <code translate="no" v-pre>__magic__</code> 文件夹。</p>
+<p><a href="../sonarr-radarr/">上一篇教程</a>让 *arr 通过 Usenet 连接 zurg,此时 zurg 扮演 SABnzbd。本篇是另一半:zurg 扮演 <strong>qBittorrent</strong>,*arr 发送的是磁力链接或 <code translate="no" v-pre>.torrent</code> 而不是 NZB,资源被放进 debrid 账户而不是新闻服务器。导入的方法相同,都是在 <code translate="no" v-pre>__magic__</code> 内重命名,无需下载即可导入,也无需复制。</p>
+<p><strong>*arr 发送的是哪一种并不只是形式问题。</strong> <code translate="no" v-pre>.torrent</code> 通常会把文件本身上传到账户;只有磁力链接才会仅凭 info hash 添加。在默认的仅缓存模式下,TorBox 和 Debrid-Link 拿到的是 info hash,因为这是它们拒绝未缓存资源而又不真正添加的方式。磁力链接会让账户根据哈希自行推断种子内容,而私有种子追踪器的哈希在公共 swarm 中找不到对应的信息用于推断:Real-Debrid 会以 <code translate="no" v-pre>magnet_error</code> 失败且没有任何文件,TorBox 则会接受它,然后停在 <code translate="no" v-pre>checking</code> 状态,没有文件列表、没有大小,并给出一百天的预估时间,所以抓取既不会失败也不会完成。<code translate="no" v-pre>.torrent</code> 文件则直接用哈希查询账户缓存,账户已经持有的内容会立即添加,完全不需要解析磁力链接。这就是私有索引器在这里可行的原因:只要账户已经持有相应内容,它们的资源就能添加,而对于社区共享的内容来说,这通常就是常见情况。请让 *arr 指向那些提供 <code translate="no" v-pre>.torrent</code> 文件而非磁力链接的索引器,私有索引器就是这样。</p>
+<p>以下所有内容均基于 zurg <code translate="no" v-pre>2026.08.30.0459-nightly-73-g5b4c9790</code>、Sonarr <code translate="no" v-pre>4.0.19.2979</code>、Radarr <code translate="no" v-pre>6.3.0.10514</code> 和 Prowlarr <code translate="no" v-pre>2.5.2.5491</code> 实际捕获,运行环境为一个实际运行的安装,并使用真实的 AllDebrid 账户。主机名和用户名已改为 <code translate="no" v-pre>you@zurg-server</code>。索引器名称写作 <code translate="no" v-pre>my-indexer</code>。API 密钥和库数量均为示例。捕获输出中的其他内容均未改动。</p>
 <h2 id="before-you-start">开始之前</h2>
 <p>三件事都必须成立。现在就把它们逐一检查，因为每一条出错后，都会表现为看起来毫不相关的其他问题。</p>
 <ol>

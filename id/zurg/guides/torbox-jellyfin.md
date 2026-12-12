@@ -1,15 +1,17 @@
 # Apa cara terbaik menggunakan TorBox dengan Jellyfin? {#whats-the-best-way-to-use-torbox-with-jellyfin}
 
-Gunakan **zurg**. Aplikasi ini menampilkan library TorBox Anda sebagai folder dengan `movies` dan `shows` di dalamnya. Tambahkan kedua folder itu ke Jellyfin sebagai library. Semua yang ada di akun TorBox Anda kemudian bisa diputar di setiap aplikasi Jellyfin. Konten distreaming dari TorBox saat Anda menekan play, dan tidak ada yang diunduh terlebih dahulu. zurg juga memberi tahu Jellyfin saat ada konten baru, jadi Anda tidak perlu memindai secara manual.
+Gunakan **zurg**. Alat ini menampilkan perpustakaan TorBox Anda sebagai folder dengan `movies` dan `shows` di dalamnya. Tambahkan kedua folder itu ke Jellyfin sebagai pustaka. Semua yang ada di akun TorBox Anda kemudian bisa diputar di setiap aplikasi Jellyfin. Konten langsung di-stream dari TorBox saat Anda menekan putar, dan tidak ada yang diunduh dulu. zurg juga memberi tahu Jellyfin ketika ada yang baru masuk, jadi Anda tidak perlu memindai secara manual.
 
-Hanya pakai Jellyfin? Plugin **TB zurg** memasukkan library TorBox Anda langsung ke Jellyfin, tanpa folder dan tanpa zurg yang berjalan di sampingnya.
+Hanya memakai Jellyfin? Plugin **TB zurg** memasukkan perpustakaan TorBox Anda langsung ke Jellyfin, tanpa folder dan tanpa zurg yang berjalan di sampingnya.
 
-Keduanya datang dengan [sponsorship DMM](../../guides/sponsorship.md). TorBox ada di build nightly zurg dan tidak ada di build publik gratis. Plugin dipasang dari DMM. Keduanya membutuhkan paket TorBox berbayar karena paket gratis TorBox tidak memiliki akses API.
+Keduanya datang dengan [sponsor DMM](../../guides/sponsorship.md). TorBox ada di build nightly zurg dan tidak ada di build publik gratis. Plugin dipasang dari DMM. Keduanya memerlukan paket TorBox berbayar karena paket gratis TorBox tidak memiliki akses API.
+
+**Mencari judul yang belum Anda tambahkan?** Plugin menampilkan perpustakaan TorBox Anda. Untuk menemukan rilis baru, cari di [DMM](../../dmm/torbox.md), pilih **Instant TB** pada rilis yang sudah ter-cache, dan pastikan rilis itu muncul di TorBox. Lalu jalankan **Sync TorBox library** di Jellyfin atau tunggu sinkronisasi berikutnya. Dengan folder yang di-mount, zurg dapat memberi tahu Jellyfin ketika folder itu berubah.
 
 | | Folder zurg | Plugin TB zurg |
 |---|---|---|
 | Yang berjalan | zurg di samping Jellyfin | Hanya Jellyfin |
-| Aplikasi lain bisa membaca library (Plex, Infuse, Sonarr dan Radarr) | Ya | Tidak |
+| Aplikasi lain dapat membaca perpustakaan (Plex, Infuse, Sonarr dan Radarr) | Ya | Tidak |
 | Unduhan TorBox baru sampai ke Jellyfin | zurg langsung memberi tahu Jellyfin | Pada sinkronisasi berikutnya, setiap enam jam |
 | Membutuhkan | Jellyfin di mesin yang sama dengan zurg | Jellyfin 12 |
 
@@ -92,13 +94,15 @@ Plugin ini mengalirkan setiap file lewat server Jellyfin Anda, karena tautan und
 | Yang Anda lihat | Yang harus dilakukan |
 |---|---|
 | Log zurg: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` dan `Account torbox refused zurg (the account's plan does not include API access)` | Kunci itu ada di paket gratis TorBox, atau paket berbayar Anda sudah habis. Perpanjang di TorBox. zurg akan mencoba lagi dengan sendirinya. |
-| Library Jellyfin kosong | zurg masih membaca library TorBox Anda. Tunggu sampai `http://localhost:9999/ready` menampilkan `ready`, lalu tekan **Scan All Libraries** di **Dashboard**, **Libraries**. |
-| Log zurg: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin melihat folder zurg di path lain dibanding zurg. Ini terjadi kalau Jellyfin dijalankan di Docker. Berikan container-nya folder itu di path yang sama, seperti di langkah 2. |
-| Log zurg: `Jellyfin server is busy` | Jellyfin sedang melakukan scan. Tidak perlu melakukan apa-apa. zurg akan mencoba lagi setelah scan selesai. |
-| Jellyfin menampilkan `Unknown Quick Connect code` | Kodenya salah ketik atau sudah kedaluwarsa. Tekan **Start QuickConnect** di zurg lagi dan gunakan kode yang baru. |
-| Unduhan TorBox yang baru tidak muncul di **TorBox Movies** | Plugin melakukan sinkronisasi setiap enam jam. Jalankan **Sync TorBox library** di **Scheduled Tasks** untuk sinkronisasi sekarang. |
+| Pustaka Jellyfin kosong | zurg masih membaca pustaka TorBox Anda. Tunggu sampai `http://localhost:9999/ready` menampilkan `ready`, lalu tekan **Scan All Libraries** di **Dashboard**, **Libraries**. |
+| Log zurg: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin melihat folder zurg di path yang berbeda dari yang dilihat zurg. Itu terjadi jika Jellyfin berjalan di Docker. Berikan folder itu ke container Jellyfin pada path yang sama, seperti di langkah 2. |
+| Log zurg: `Jellyfin server is busy` | Jellyfin sedang melakukan pemindaian. Tidak ada yang perlu dilakukan. zurg akan mencoba lagi setelah selesai. |
+| Jellyfin menampilkan `Unknown Quick Connect code` | Kode salah ketik atau sudah kedaluwarsa. Tekan **Start QuickConnect** di zurg lagi dan gunakan kode yang baru. |
+| Unduhan TorBox yang baru tidak muncul di **TorBox Movies** | Plugin menyinkronkan setiap enam jam. Jalankan **Sync TorBox library** di **Scheduled Tasks** untuk menyinkronkan sekarang. |
 
-TorBox sendiri sedang down? Cek [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me). Masih macet? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
+Jika pemindaian bertepatan dengan `429`, periksa layanan mana yang mengembalikannya. Untuk TorBox, tinjau [batas penyedia](../providers/torbox-limits.md) dan [pengaturan pemindaian latar belakang Jellyfin](jellyfin.md) sebelum memulai pemindaian lain.
+
+Apakah TorBox sendiri sedang down? Cek [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me) Masih bermasalah? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
 
 ## Pertanyaan {#questions}
 

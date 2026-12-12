@@ -1,5 +1,7 @@
 # Fonctionnalités et capacités de Jellyfin {#jellyfin-features--capabilities}
 
+Pour une bibliothèque Usenet, [choisissez entre le plugin NZB et un dossier monté](usenet-jellyfin.md).
+
 ## Paramètres d'analyse pour un montage zurg {#scan-settings-for-a-zurg-mount}
 
 Pour chaque bibliothèque alimentée par zurg, ouvrez **Tableau de bord → Bibliothèques → Gérer la bibliothèque**. Ces paramètres contrôlent la fréquence à laquelle Jellyfin lit les médias en arrière-plan. L'extraction d'images et l'analyse des intros peuvent lire la vidéo depuis votre fournisseur même lorsque personne ne regarde.

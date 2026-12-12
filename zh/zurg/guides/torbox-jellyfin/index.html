@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394419022">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416515684">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394419022" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416515684" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416515684" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416515684" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -412,15 +442,16 @@
                 <!-- Page content  -->
 <h1 id="whats-the-best-way-to-use-torbox-with-jellyfin">使用 TorBox 配合 Jellyfin 的最佳方法是什么？</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">在 Jellyfin 中使用 TorBox 的最佳方式：挂载给 Jellyfin 使用的 zurg 文件夹，或者使用 TB zurg 插件，把你的 TorBox 库直接放进 Jellyfin。两种方式都无需先下载即可串流。适用于拥有付费 TorBox 套餐的 DMM 赞助者。</div>
-<p>使用 <strong>zurg</strong>。它会把你的 TorBox 库显示为一个文件夹，里面有 <code translate="no" v-pre>movies</code> 和 <code translate="no" v-pre>shows</code>。把这两个文件夹作为库添加到 Jellyfin 中。之后，你 TorBox 账户里的所有内容都能在每个 Jellyfin 应用中播放。按下播放时它直接从 TorBox 串流，不需要先下载。zurg 还会在有新内容到达时通知 Jellyfin，所以你不用手动扫描。</p>
-<p>只用 Jellyfin？<strong>TB zurg</strong> 插件会直接把你的 TorBox 库放进 Jellyfin，不需要文件夹，也不需要在旁边运行 zurg。</p>
-<p>两者都附带 <a href="../../../guides/sponsorship/">DMM 赞助</a>。TorBox 在 zurg 的每日构建版中，不在免费的公开版本里。插件从 DMM 安装。两者都需要付费的 TorBox 套餐，因为 TorBox 的免费套餐没有 API 访问权限。</p>
+<p>使用 <strong>zurg</strong>。它会把你的 TorBox 库显示为一个文件夹，里面有 <code translate="no" v-pre>movies</code> 和 <code translate="no" v-pre>shows</code> 两个子文件夹。把这两个文件夹在 Jellyfin 中添加为媒体库。这样你 TorBox 账户中的所有内容都能在每个 Jellyfin 应用中播放。按下播放时直接从 TorBox 串流，无需先下载。zurg 还会在有新内容到达时通知 Jellyfin，因此你无需手动扫描。</p>
+<p>只使用 Jellyfin？<strong>TB zurg</strong> 插件则直接把你的 TorBox 库接入 Jellyfin，无需文件夹，也无需在旁边运行 zurg。</p>
+<p><a href="../../../guides/sponsorship/">DMM 赞助</a> 包含这两者。TorBox 包含在 zurg 的每夜构建版中，不在免费的公开版本里。插件从 DMM 安装。两者都需要付费的 TorBox 套餐，因为 TorBox 的免费套餐没有 API 访问权限。</p>
+<p><strong>想找一个还没添加的标题？</strong> 插件显示的是你的 TorBox 库。要查找新资源，请在 <a href="../../../dmm/torbox/">DMM</a> 中搜索，在已缓存的资源上选择 <strong>Instant TB</strong>，并确认它出现在 TorBox 中。然后在 Jellyfin 中运行 <strong>Sync TorBox library</strong>，或等待下一次同步。如果使用挂载的文件夹，zurg 可以在文件夹变化时通知 Jellyfin。</p>
 <retype-table copy-text="| | zurg 的文件夹 | TB zurg 插件 |
 |---|---|---|
-| 运行的内容 | 与 Jellyfin 并行运行的 zurg | 只有 Jellyfin |
-| 其他应用可以读取库（Plex、Infuse、Sonarr 和 Radarr） | 是 | 否 |
-| 新的 TorBox 下载内容到达 Jellyfin | zurg 立即通知 Jellyfin | 下次同步时，每六小时一次 |
-| 需要 | 与 zurg 在同一台机器上的 Jellyfin | Jellyfin 12 |">
+| 运行内容 | 与 Jellyfin 并行运行的 zurg | 仅 Jellyfin |
+| 其他应用能否读取该库（Plex、Infuse、Sonarr 和 Radarr） | 能 | 不能 |
+| 新的 TorBox 下载何时进入 Jellyfin | zurg 立即通知 Jellyfin | 在下一次同步时，每六小时一次 |
+| 需要 | Jellyfin 与 zurg 在同一台机器上 | Jellyfin 12 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -432,23 +463,23 @@
 </thead>
 <tbody>
 <tr>
-<td>运行的内容</td>
+<td>运行内容</td>
 <td>与 Jellyfin 并行运行的 zurg</td>
-<td>只有 Jellyfin</td>
+<td>仅 Jellyfin</td>
 </tr>
 <tr>
-<td>其他应用可以读取库（Plex、Infuse、Sonarr 和 Radarr）</td>
-<td>是</td>
-<td>否</td>
+<td>其他应用能否读取该库（Plex、Infuse、Sonarr 和 Radarr）</td>
+<td>能</td>
+<td>不能</td>
 </tr>
 <tr>
-<td>新的 TorBox 下载内容到达 Jellyfin</td>
+<td>新的 TorBox 下载何时进入 Jellyfin</td>
 <td>zurg 立即通知 Jellyfin</td>
-<td>下次同步时，每六小时一次</td>
+<td>在下一次同步时，每六小时一次</td>
 </tr>
 <tr>
 <td>需要</td>
-<td>与 zurg 在同一台机器上的 Jellyfin</td>
+<td>Jellyfin 与 zurg 在同一台机器上</td>
 <td>Jellyfin 12</td>
 </tr>
 </tbody>
@@ -549,26 +580,26 @@
 <p>打开 <strong>Dashboard</strong>，然后进入 <strong>Scheduled Tasks</strong>，运行 <strong>Sync TorBox library</strong>。它会创建 <strong>TorBox Movies</strong> 和 <strong>TorBox Shows</strong> 两个媒体库，并把内容填进去。一个大约 550 个种子的库只用了不到两分钟。之后，这个同步任务会每六小时自动运行一次。</p>
 <p>这个插件会通过你的 Jellyfin 服务器传输每个文件，因为 TorBox 的下载链接里带着你的 API key。你的 key 永远不会传到播放器那边。</p>
 <h2 id="when-something-is-wrong">出现问题时</h2>
-<retype-table copy-text="| 你看到的 | 该怎么做 |
+<retype-table copy-text="| 你看到的内容 | 该怎么做 |
 |---|---|
-| zurg 日志:`YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` 和 `Account torbox refused zurg (the account's plan does not include API access)` | 这个 key 用的是 TorBox 免费套餐,或者你的付费套餐已经到期。去 TorBox 续费就行。zurg 会自己重新请求。 |
+| zurg 日志:`YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` 以及 `Account torbox refused zurg (the account's plan does not include API access)` | 这个密钥用的是 TorBox 的免费套餐,或者你的付费套餐已经到期。请到 TorBox 上续费。zurg 会自己重新尝试。 |
 | Jellyfin 的媒体库是空的 | zurg 还在读取你的 TorBox 库。等到 `http://localhost:9999/ready` 显示 `ready`,然后在 **Dashboard**、**Libraries** 下按 **Scan All Libraries**。 |
-| zurg 日志:`No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin 看到 zurg 文件夹的路径和 zurg 自己看到的不一样。这在 Docker 里运行的 Jellyfin 上很常见。像第 2 步那样,把同一路径的文件夹挂载进 Jellyfin 的容器。 |
-| zurg 日志:`Jellyfin server is busy` | Jellyfin 正在扫描。不用管它。扫描结束后 zurg 会再试一次。 |
-| Jellyfin 提示 `Unknown Quick Connect code` | 验证码输错了,或者已经过期。在 zurg 里重新按 **Start QuickConnect**,用新的验证码。 |
-| 新的 TorBox 下载没有出现在 **TorBox Movies** 里 | 插件每六小时同步一次。在 **Scheduled Tasks** 下运行 **Sync TorBox library**,立即同步。 |">
+| zurg 日志:`No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin 看到的 zurg 文件夹路径和 zurg 自己的不一样。使用 Docker 运行 Jellyfin 时常会出现这种情况。请按第 2 步的做法,让 Jellyfin 的容器把这个文件夹挂载到相同的路径。 |
+| zurg 日志:`Jellyfin server is busy` | Jellyfin 正在扫描中。无需处理。扫描结束后 zurg 会再次尝试。 |
+| Jellyfin 提示 `Unknown Quick Connect code` | 验证码输错了,或者已经过期。请在 zurg 中重新按 **Start QuickConnect**,然后使用新的验证码。 |
+| 新的 TorBox 下载没有出现在 **TorBox Movies** 中 | 插件每六小时同步一次。若想立即同步,请在 **Scheduled Tasks** 下运行 **Sync TorBox library**。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>你看到的</th>
+<th>你看到的内容</th>
 <th>该怎么做</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>zurg 日志:<code translate="no" v-pre>YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.</code> 和 <code translate="no" v-pre>Account torbox refused zurg (the account's plan does not include API access)</code></td>
-<td>这个 key 用的是 TorBox 免费套餐,或者你的付费套餐已经到期。去 TorBox 续费就行。zurg 会自己重新请求。</td>
+<td>zurg 日志:<code translate="no" v-pre>YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.</code> 以及 <code translate="no" v-pre>Account torbox refused zurg (the account's plan does not include API access)</code></td>
+<td>这个密钥用的是 TorBox 的免费套餐,或者你的付费套餐已经到期。请到 TorBox 上续费。zurg 会自己重新尝试。</td>
 </tr>
 <tr>
 <td>Jellyfin 的媒体库是空的</td>
@@ -576,25 +607,26 @@
 </tr>
 <tr>
 <td>zurg 日志:<code translate="no" v-pre>No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)</code></td>
-<td>Jellyfin 看到 zurg 文件夹的路径和 zurg 自己看到的不一样。这在 Docker 里运行的 Jellyfin 上很常见。像第 2 步那样,把同一路径的文件夹挂载进 Jellyfin 的容器。</td>
+<td>Jellyfin 看到的 zurg 文件夹路径和 zurg 自己的不一样。使用 Docker 运行 Jellyfin 时常会出现这种情况。请按第 2 步的做法,让 Jellyfin 的容器把这个文件夹挂载到相同的路径。</td>
 </tr>
 <tr>
 <td>zurg 日志:<code translate="no" v-pre>Jellyfin server is busy</code></td>
-<td>Jellyfin 正在扫描。不用管它。扫描结束后 zurg 会再试一次。</td>
+<td>Jellyfin 正在扫描中。无需处理。扫描结束后 zurg 会再次尝试。</td>
 </tr>
 <tr>
 <td>Jellyfin 提示 <code translate="no" v-pre>Unknown Quick Connect code</code></td>
-<td>验证码输错了,或者已经过期。在 zurg 里重新按 <strong>Start QuickConnect</strong>,用新的验证码。</td>
+<td>验证码输错了,或者已经过期。请在 zurg 中重新按 <strong>Start QuickConnect</strong>,然后使用新的验证码。</td>
 </tr>
 <tr>
-<td>新的 TorBox 下载没有出现在 <strong>TorBox Movies</strong> 里</td>
-<td>插件每六小时同步一次。在 <strong>Scheduled Tasks</strong> 下运行 <strong>Sync TorBox library</strong>,立即同步。</td>
+<td>新的 TorBox 下载没有出现在 <strong>TorBox Movies</strong> 中</td>
+<td>插件每六小时同步一次。若想立即同步,请在 <strong>Scheduled Tasks</strong> 下运行 <strong>Sync TorBox library</strong>。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>TorBox 本身是不是挂了?去看 <a href="https://debridmediamanager.com/is-torbox-down-or-just-me">Is TorBox Down Or Just Me?</a> 还是解决不了?到 <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 的 <strong>zurg-support</strong> 论坛里问。<a href="../../../guides/remote-help/">获取帮助</a> 里写了该提供哪些信息。</p>
+<p>如果扫描恰好与 <code translate="no" v-pre>429</code> 同时出现,请检查是哪个服务返回的。如果是 TorBox,在开始下一次扫描之前,请先查看 <a href="../../providers/torbox-limits/">服务商限制</a> 和 <a href="../jellyfin/">Jellyfin 的后台扫描设置</a>。</p>
+<p>TorBox 本身是不是宕机了?可以查看 <a href="https://debridmediamanager.com/is-torbox-down-or-just-me">Is TorBox Down Or Just Me?</a>。仍然无法解决?请到 <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 的 <strong>zurg-support</strong> 论坛提问。<a href="../../../guides/remote-help/">获取帮助</a> 中说明了需要提供哪些信息。</p>
 <h2 id="questions">常见问题</h2>
 <h3 id="is-torbox-in-the-free-zurg">免费的 zurg 支持 TorBox 吗？</h3>
 <p>不对。免费公开版的 zurg 只支持 Real-Debrid。TorBox 目前在赞助者的 nightly 构建版中提供，TB zurg 插件也是。<a href="../../../guides/sponsorship/">赞助的权益</a>一文列出了其他内容。</p>

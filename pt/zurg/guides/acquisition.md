@@ -326,7 +326,7 @@ Radarr mantém a lista e é dono da biblioteca. O zurg faz a busca e o download.
 
 ### O que o zurg pede ao Radarr {#what-zurg-asks-radarr-for}
 
-Toda enquete lê a lista de filmes do Radarr e age em cada filme que está monitorado, **disponível** pela disponibilidade mínima do filme, e que ou não tem arquivo ou tem um arquivo abaixo do cutoff do perfil de qualidade, desde que o perfil permita upgrades. Abaixo do cutoff significa abaixo do cutoff de qualidade ou abaixo do cutoff de pontuação de formato personalizado, conforme o Radarr calcula. Um filme que ainda não foi lançado, como um filme com data de estreia de meses à frente, espera até o Radarr dizer que ele está disponível.
+Toda verificação periódica lê a lista de filmes do Radarr e age em cada filme que está monitorado, **disponível** pela disponibilidade mínima do filme, e que ou não tem arquivo ou tem um arquivo abaixo do cutoff do perfil de qualidade, desde que o perfil permita upgrades. Abaixo do cutoff significa abaixo do cutoff de qualidade ou abaixo do cutoff de pontuação de formato personalizado, conforme o Radarr calcula. Um filme que ainda não foi lançado, como um filme com data de estreia de meses à frente, espera até o Radarr dizer que ele está disponível.
 
 Cada release candidato que o zurg está prestes a inspecionar é enviado para o próprio parser do Radarr (`/api/v3/parse`) e avaliado pelo perfil de qualidade do filme, então o que o zurg aceita é o que o Radarr também aceitaria:
 
@@ -342,7 +342,7 @@ Quando uma busca pelo ID do IMDb ou do TMDB não retorna nada, o zurg busca de n
 
 O Radarr só é consultado sobre um release quando o zurg está prestes a inspecioná-lo, um release por vez, então um filme com um release de arquivo único custa de uma a três perguntas. Nada mais é perguntado depois que um post direto é salvo. Um título que informa uma resolução para a qual o perfil não tem nenhuma qualidade permitida, como um release 2160p para um perfil HD-1080p, é recusado sem perguntar nada ao Radarr. Um título que não informa resolução, ou que informa mais de uma, sempre vai para o Radarr, e o mesmo vale para todo título quando o perfil permite uma qualidade cujo nome não indica resolução (SDTV, DVD, Unknown, Raw-HD, BR-DISK). O zurg faz no máximo oito chamadas simultâneas para um mesmo Radarr.
 
-Se o Radarr não puder ser alcançado, nada é decidido: o filme espera a próxima enquete, e nenhum release é descartado porque o Radarr não respondeu.
+Se o Radarr não puder ser alcançado, nada é decidido: o filme espera a próxima verificação, e nenhum release é descartado porque o Radarr não respondeu.
 
 ### Colocando o arquivo no lugar {#placing-the-file}
 
@@ -595,7 +595,7 @@ Desligado por padrão. Quando ligado, faz com que a primeira captura de uma font
 - **O cutoff conta como o topo.** Enquanto o perfil permite upgrades, toda qualidade igual ou acima do cutoff conta igual ao cutoff. A passagem de upgrade nunca substituiria nenhuma delas. Um perfil que faz upgrade até WEB 1080p não ganha nada com best first, mesmo que também permita 2160p. Um perfil que não permite upgrades mantém a ordem inteira. Seu primeiro arquivo é o que ele mantém.
 - **Ele desce no perfil quando falha.** Um release cujo NZB não pode ser baixado ou lido é pulado. Um que os servidores de notícias recusam é descartado como antes. O próximo release na ordem do perfil é tentado. Uma tentativa ainda lê no máximo 24 NZBs no total, seja qual for a posição deles.
 - **Ele vem antes da preferência por Usenet ou torrent.** Um torrent que uma conta já tem é capturado antes de um NZB que o perfil posiciona mais abaixo. `prefer` ainda decide entre um NZB e um torrent da mesma posição.
-- **Um pacote de temporada precisa ser tão bom quanto os episódios avulsos.** Um pacote classificado abaixo de um episódio avulso da mesma busca é pulado. Os episódios são então capturados um a um. O Sonarr faz a mesma escolha. Só essa busca é comparada. Um episódio não é buscado de novo sozinho, caso exista um release melhor dele.
+- **Um pacote de temporada precisa ser tão bom quanto os episódios avulsos.** Um pacote classificado abaixo de um episódio avulso da mesma busca é pulado. Os episódios são então capturados um a um. O Sonarr faz a mesma escolha. Só essa busca é comparada. Um episódio não é buscado de novo sozinho para ver se existe um release melhor dele.
 
 Isso tem um custo. O topo de um perfil de 2160p é composto principalmente por remux e conjuntos de Blu-ray com quarenta volumes ou mais, e não por arquivos de vídeo únicos. Esses conjuntos demoram mais para verificar. Com mais frequência já saíram dos servidores de notícias. Também esperam uma vaga no portão de arquivo. Por isso o primeiro arquivo geralmente chega mais tarde. Um título cujos melhores releases já saíram tem cada um deles capturado, verificado e descartado antes de o zurg descer no perfil. Uma temporada capturada como episódios avulsos são várias capturas onde um pacote seria uma só. O que ela economiza é a segunda captura. Um primeiro arquivo no cutoff nunca recebe upgrade.
 
@@ -603,13 +603,13 @@ Isso tem um custo. O topo de um perfil de 2160p é composto principalmente por r
 
 Uma watchlist do Plex é uma lista que alguém montou, e é o único registro de que essa pessoa quis um título. O Plex não guarda histórico de itens removidos. Duas configurações decidem o que o zurg pode fazer com ela. Ambas valem para fontes `plex_watchlist`. As fontes Seerr e Radarr não têm nenhuma lista na qual o zurg escreva, então as duas não fazem nada nelas.
 
-`remove_after_grab` (padrão `true`) tira da watchlist um título já adquirido, assim que a release correspondente foi verificada. Foi sempre assim que a funcionalidade funcionou: a watchlist é lida como uma fila de coisas a buscar, e um título que o zurg já conseguiu está concluído. Se você definir como `false`, a watchlist continua sendo só uma watchlist, uma lista para navegar que o zurg atende em segundo plano sem editá-la. Deixar um título na lista não custa nada para verificá-lo de novo, porque o registro já cobre esse título, então nenhum indexador é consultado outra vez.
+`remove_after_grab` (padrão `true`) tira da watchlist um título já adquirido, assim que a release correspondente foi verificada. Foi sempre assim que a funcionalidade funcionou: a watchlist é lida como uma fila de coisas a buscar, e um título que o zurg já conseguiu está concluído. Se você definir como `false`, a watchlist continua sendo só uma watchlist, uma lista duradoura para navegar que o zurg atende em segundo plano sem editá-la. Deixar um título na lista não custa nada para verificá-lo de novo, porque o registro já cobre esse título, então nenhum indexador é consultado outra vez.
 
 Um título para o qual o zurg não conseguiu nada continua na watchlist, independentemente desta configuração. Quando todas as releases que resolvem o título já estavam na biblioteca, seja a sua cópia ou uma trazida por outro pedido, nada foi baixado nem adicionado, e removê-lo só mexeria na sua lista. Essas releases continuam sendo verificadas, e o título conta como concluído, então ele não é buscado de novo enquanto estiver na lista. Se for removido e adicionado de novo, volta a ficar. Um título do qual o zurg baixou qualquer temporada ou episódio é um título que ele conseguiu, e sai da lista como antes.
 
 `only_new_items` (padrão `true`) adota tudo o que a lista já tem na primeira vez que uma fonte roda, e age apenas sobre o que for adicionado depois. Ativar a funcionalidade deve começar a acompanhar uma lista, não gastar uma noite inteira processando tudo que ela já tem. Defina como `false` para tratar a lista existente como uma fila de pendências.
 
-Essa configuração vale **uma única vez, na primeira execução de cada fonte**. Uma fonte que já tem uma fila está rodando, e essa fila, não esta chave, é quem registra o que já foi e o que não foi feito. Ligar a opção depois nunca descarta uma fila de pendências que já está em andamento. Um título adotado continua adotado enquanto estiver na lista. Removê-lo e adicioná-lo de novo é um pedido novo comum.
+Essa configuração vale **uma única vez, na primeira execução de cada fonte**. Uma fonte que já tem uma fila já vem rodando, e essa fila, não esta chave, é quem registra o que já foi e o que não foi feito. Ligar a opção depois nunca descarta uma fila de pendências que já está em andamento. Um título adotado continua adotado enquanto estiver na lista. Removê-lo e adicioná-lo de novo é um pedido novo comum.
 
 ## Verificando uma captura {#verifying-a-grab}
 
@@ -649,8 +649,8 @@ Implemente `acquisition.Source` no próprio pacote:
 1. `ID()` identifica a instância entre reinicializações.
 2. `List(ctx)` retorna um snapshot completo de referências `Item`. Faça o snapshot falhar em caso de erros de paginação. Persista apenas metadados, nunca credenciais nem objetos completos de usuário da API.
 3. `Resolve(ctx, item)` revalida o item e retorna alvos normalizados de filme, temporada ou episódio. `Gone` cancela trabalho indesejado. `Follow` mantém um pedido aberto sendo monitorado depois que os alvos atuais forem adquiridos.
-4. `Complete(ctx, item)` confirma uma aquisição de uma única vez. Ele precisa tolerar chamadas repetidas depois de uma queda. Uma lista somente leitura pode usar um no-op. O engine só o chama quando todos os grabs por trás do item tiverem respondido, então um adapter nunca precisa verificar um release por conta própria, e não deve tratar o fato de ter sido chamado como evidência de nada além disso.
+4. `Complete(ctx, item)` confirma uma aquisição de uma única vez. Ele precisa tolerar chamadas repetidas depois de uma queda. Uma lista somente leitura pode usar um no-op. O motor só o chama quando todos os grabs por trás do item tiverem respondido, então um adaptador nunca precisa verificar um release por conta própria, e não deve tratar o fato de ter sido chamado como evidência de nada além disso.
 
-Um source com perfil de qualidade próprio também pode implementar `acquisition.Assessor`, avaliando cada release candidato pelas suas próprias regras. Os adapters do Radarr e do Sonarr fazem isso, usando os próprios parsers.
+Uma fonte com perfil de qualidade próprio também pode implementar `acquisition.Assessor`, avaliando cada release candidato pelas suas próprias regras. Os adaptadores do Radarr e do Sonarr fazem isso, usando os próprios parsers.
 
-Registre o tipo de configuração e a factory no serviço de acquisition. A fila, a persistência, os retries e o executor não precisam de nenhum branch específico para source. Trakt, MDBList e Simkl podem se encaixar nesse contrato, mas ainda não estão implementados.
+Registre o tipo de configuração e a factory no serviço de aquisição. A fila, a persistência, as novas tentativas e o executor não precisam de nenhum branch específico para fonte. Trakt, MDBList e Simkl podem se encaixar nesse contrato, mas ainda não estão implementados.

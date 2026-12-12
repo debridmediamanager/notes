@@ -1,17 +1,19 @@
 # ما أفضل طريقة لاستخدام TorBox مع Jellyfin؟ {#whats-the-best-way-to-use-torbox-with-jellyfin}
 
-**zurg** استخدم. يعرض مكتبتك على TorBox كمجلد يحتوي على `movies` و `shows`. أضف هذين المجلدين إلى Jellyfin كمكتبتين. عندها يصبح كل ما في حسابك على TorBox قابلاً للتشغيل في كل تطبيقات Jellyfin. يُبَثّ المحتوى من TorBox عند الضغط على تشغيل، ولا يُنزَّل شيء مسبقاً. كما يُخبر zurg برنامج Jellyfin عند وصول شيء جديد، فلا تحتاج إلى إجراء مسح يدوي أبداً.
+استخدم **zurg**. يعرض لك مكتبة TorBox الخاصة بك كمجلد يحتوي على `movies` و`shows`. أضف هذين المجلدين إلى Jellyfin كمكتبتين. عندها يصبح كل ما في حساب TorBox متاحًا للتشغيل في كل تطبيقات Jellyfin. يتم البث من TorBox عند الضغط على تشغيل، ولا يُنزَّل أي شيء مسبقًا. كما يُخبر zurg برنامج Jellyfin بوصول أي محتوى جديد، فلا تحتاج إلى إجراء مسح يدوي أبدًا.
 
-تستخدم Jellyfin وحدها فقط؟ الإضافة **TB zurg** تضع مكتبة TorBox الخاصة بك مباشرة داخل Jellyfin، دون مجلد ودون تشغيل zurg بجانبها.
+هل تستخدم Jellyfin فقط؟ إضافة **TB zurg** تضع مكتبة TorBox الخاصة بك مباشرة داخل Jellyfin، دون الحاجة إلى مجلد أو تشغيل zurg بجانبه.
 
-يأتي كلاهما مع [رعاية DMM](../../guides/sponsorship.md). TorBox موجودة في البنيات الليلية لـ zurg وليست في البنية العامة المجانية. تُثبَّت الإضافة من DMM. يحتاج كلاهما إلى خطة TorBox مدفوعة لأن الخطة المجانية لدى TorBox لا تتيح الوصول إلى API.
+يأتي الاثنان مع [رعاية DMM](../../guides/sponsorship.md). TorBox موجود في البنيات الليلية لـ zurg وليس في البنية العامة المجانية. تُثبَّت الإضافة من DMM. ويحتاج الاثنان إلى خطة TorBox مدفوعة، لأن الخطة المجانية لـ TorBox لا تتيح الوصول إلى الواجهة البرمجية (API).
+
+**تبحث عن عنوان لم تضفه بعد؟** تعرض الإضافة مكتبة TorBox الخاصة بك. للعثور على إصدار جديد، ابحث في [DMM](../../dmm/torbox.md)، واختر **Instant TB** على إصدار مخزّن مؤقتًا، ثم تأكد من ظهوره في TorBox. بعد ذلك، شغّل **Sync TorBox library** في Jellyfin أو انتظر المزامنة التالية. ومع مجلد مركّب، يستطيع zurg إخبار Jellyfin بتغيّر المجلد.
 
 | | مجلد zurg | إضافة TB zurg |
 |---|---|---|
-| ما الذي يعمل | zurg بجانب Jellyfin | Jellyfin وحدها فقط |
-| يمكن للتطبيقات الأخرى قراءة المكتبة (Plex وInfuse وSonarr وRadarr) | نعم | لا |
-| تصل التنزيلات الجديدة من TorBox إلى Jellyfin | يُخبر zurg Jellyfin فوراً | في المزامنة التالية، كل ست ساعات |
-| المتطلبات | Jellyfin على الجهاز نفسه الذي يعمل عليه zurg | Jellyfin 12 |
+| ما يعمل | zurg بجانب Jellyfin | Jellyfin فقط |
+| تستطيع التطبيقات الأخرى قراءة المكتبة (Plex وInfuse وSonarr وRadarr) | نعم | لا |
+| تصل تنزيلات TorBox الجديدة إلى Jellyfin | يُخبر zurg Jellyfin فورًا | في المزامنة التالية، كل ست ساعات |
+| يحتاج إلى | Jellyfin على الجهاز نفسه الذي يعمل عليه zurg | Jellyfin 12 |
 
 ## الطريقة 1: مجلد zurg {#way-1-zurgs-folder}
 
@@ -89,16 +91,18 @@
 
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 
-| ما تراه | ما تفعله |
+| ما تراه | ما الذي تفعله |
 |---|---|
-| سجل zurg: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` و `Account torbox refused zurg (the account's plan does not include API access)` | مفتاح الحساب هذا على خطة TorBox المجانية، أو أن خطتك المدفوعة انتهت. جدّده على TorBox. سيعيد zurg الطلب بنفسه. |
-| مكتبات Jellyfin فارغة | ما زال zurg يقرأ مكتبة TorBox الخاصة بك. انتظر حتى يعرض `http://localhost:9999/ready` كلمة `ready`، ثم اضغط **Scan All Libraries** تحت **Dashboard** ثم **Libraries**. |
-| سجل zurg: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | يرى Jellyfin مجلد zurg في مسار مختلف عن المسار الذي يراه zurg. يحدث هذا مع Jellyfin داخل Docker. أعطِ حاوية Jellyfin المجلد على المسار نفسه، كما في الخطوة 2. |
-| سجل zurg: `Jellyfin server is busy` | Jellyfin في منتصف عملية فحص. لا يلزمك فعل شيء. سيحاول zurg مرة أخرى عند انتهائها. |
-| يقول Jellyfin `Unknown Quick Connect code` | الرمز أُدخل بشكل خاطئ أو انتهت صلاحيته. اضغط **Start QuickConnect** في zurg مرة أخرى واستخدم الرمز الجديد. |
-| تنزيل TorBox جديد لا يظهر في **TorBox Movies** | تتم مزامنة الإضافة كل ست ساعات. شغّل **Sync TorBox library** تحت **Scheduled Tasks** لتتم المزامنة الآن. |
+| سجل zurg: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` و `Account torbox refused zurg (the account's plan does not include API access)` | هذا المفتاح على الخطة المجانية لـ TorBox، أو أن اشتراكك المدفوع انتهى. جدّد الاشتراك على TorBox. سيعيد zurg المحاولة بنفسه. |
+| مكتبات Jellyfin فارغة | ما زال zurg يقرأ مكتبة TorBox الخاصة بك. انتظر حتى يعرض `http://localhost:9999/ready` الحالة `ready`، ثم اضغط **Scan All Libraries** من **Dashboard**، ثم **Libraries**. |
+| سجل zurg: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | يرى Jellyfin مجلد zurg في مسار مختلف عن المسار الذي يراه zurg. يحدث ذلك عندما يعمل Jellyfin في Docker. امنح حاوية Jellyfin المجلد على المسار نفسه، كما في الخطوة 2. |
+| سجل zurg: `Jellyfin server is busy` | يقوم Jellyfin بعملية فحص في الوقت الحالي. لا شيء تفعله. سيعيد zurg المحاولة عند انتهائه. |
+| يقول Jellyfin: `Unknown Quick Connect code` | الرمز مكتوب بشكل خاطئ أو انتهت صلاحيته. اضغط **Start QuickConnect** في zurg مرة أخرى واستخدم الرمز الجديد. |
+| تنزيل جديد من TorBox لا يظهر في **TorBox Movies** | يزامن الإضافة كل ست ساعات. شغّل **Sync TorBox library** من **Scheduled Tasks** لتتم المزامنة الآن. |
 
-هل TorBox نفسه متوقف؟ تحقق من [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me). ما زلت عالقاً؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [الحصول على المساعدة](../../guides/remote-help.md) ما يجب تضمينه.
+إذا تزامن فحص مع خطأ `429`، فتحقق من الخدمة التي أرجعته. بالنسبة إلى TorBox، راجع [حدود المزوّد](../providers/torbox-limits.md) و[إعدادات الفحص في الخلفية في Jellyfin](jellyfin.md) قبل بدء فحص آخر.
+
+هل TorBox نفسها متوقفة؟ تحقق من [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me). ما زلت عالقًا؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [الحصول على المساعدة](../../guides/remote-help.md) ما يجب تضمينه.
 
 ## أسئلة {#questions}
 

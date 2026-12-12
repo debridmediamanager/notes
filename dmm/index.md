@@ -4,6 +4,8 @@
 
 DMM is open source and not part of Real-Debrid or any other service. The files stay with your debrid service.
 
+[Try DMM Mobile on Android](android.md) to browse and play your library on a phone, tablet or TV.
+
 ## Sign in
 
 1. Open [debridmediamanager.com](https://debridmediamanager.com) and press your service: **Login with Real Debrid**, **Login with AllDebrid**, **Login with Torbox**, **Login with Premiumize**, **Login with Offcloud** or **Login with Debrid-Link**.

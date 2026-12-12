@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394331176">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416373837">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850394331176" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850416373837" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850394331176" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850416373837" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850394331176" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850416373837" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -412,7 +442,8 @@
                 <!-- Page content  -->
 <h1 id="what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid">ما المفهرس الذي يجب أن أستخدمه في Sonarr وRadarr مع debrid؟</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">أيّ مُفهرِس تستخدم في Sonarr وRadarr وProwlarr مع خدمة debrid: خلاصات Torznab من DMM تعرض فقط ما هو مخزّن مؤقتاً بالفعل لدى Real-Debrid وAllDebrid وTorBox وغيرها، وzurg هو عميل التنزيل. أما Newznab من DMM فيفعل الشيء نفسه مع Usenet. مخصّصة لداعمي DMM.</div>
-<p>استخدم <strong>خلاصة Torznab من DMM</strong> مع <strong>zurg</strong> كعميل تحميل. تعرض الخلاصة الإصدارات التي تحتفظ بها خدمة debrid لديك في الذاكرة المؤقتة (cached). يختار Sonarr أو Radarr أحدها، فيضعه zurg في حسابك على debrid. يُستورد الحلقة أو الفيلم بعد بضع ثوانٍ. لا يتم تنزيل أي شيء، ولا ينتظر أي طلب تورنت ليس له أي ناشرين (seeders). أما بالنسبة إلى Usenet، فإن خلاصة <strong>Newznab</strong> من DMM تؤدي المهمة نفسها. الخلاصتان متاحتان لـ<a href="../../guides/sponsorship/">رعاة DMM</a> وتحتاجان إلى مفتاح API الخاص بـ DMM.</p>
+<p>استخدم <strong>DMM كمُفهرِس</strong> و<strong>zurg كعميل تنزيل</strong>. يبحث DMM عن الإصدارات، ويستقبل zurg طلب الجلب فيضيفه إلى مزودك ويجعل الملفات متاحة للاستيراد. تحتاج الميزتان إلى <a href="../../guides/sponsorship/">رعاية</a>.</p>
+<p>على سبيل المثال، يعيد البحث في Radarr باستخدام <code translate="no" v-pre>/rd/cached</code> الإصدارات التي سجّل DMM أنها مخزّنة مؤقتاً على Real-Debrid. أما <code translate="no" v-pre>/rd</code> فيعرض أيضاً الإصدارات غير المخزّنة مؤقتاً. تصف نتيجة التخزين المؤقت ما يعرفه DMM وقت البحث. ويبقى على المزود أن يقبل طلب الجلب.</p>
 <h2 id="which-feed">أي خلاصة (feed)؟</h2>
 <retype-table copy-text="| خدمتك | URL |
 |---|---|
@@ -495,48 +526,45 @@
 <li>Usenet: <a href="../../zurg/guides/sonarr-radarr/">Sonarr وRadarr لـ Usenet</a>. يرد zurg كـ SABnzbd.</li>
 </ul>
 <p>بعد إعداد الاثنين، كان الإصدار المُلتقط من مصدر Real-Debrid موجوداً في مكتبة Radarr بعد 10 ثوانٍ من إرساله.</p>
+<h2 id="where-did-the-request-stop">أين توقف الطلب؟</h2>
+<ol>
+<li><strong>البحث.</strong> راجع سجلّ المُفهرِس في التطبيق الذي أرسل الطلب. يعني الرمز <code translate="no" v-pre>429</code> من DMM Torznab أنه بلغ حدّ الطلبات. تسمح <a href="https://debridmediamanager.com/torznab">حدود Torznab</a> عادةً بـ 20 بحثًا في الدقيقة لكل رعاية. والمفتاح المشترك بين Sonarr وRadarr له ميزانية واحدة. أوقِف عمليات البحث المتكررة وانتظر حتى تنتهي النافذة قبل إعادة المحاولة لعنوان واحد.</li>
+<li><strong>التخزين المؤقت.</strong> إذا نجح البحث لكنه أعاد نتائج فارغة، فقارن العنوان نفسه مع <code translate="no" v-pre>/cached</code> ومن دونها. إذا ظهرت النتيجة فقط في الخلاصة الأوسع، فهذا يعني أن المرشّح المخزّن مؤقتًا استبعدها. وإذا كانت النتيجتان فارغتين، فتحقق من العنوان والمزوّد وبقية المرشّحات.</li>
+<li><strong>الالتقاط.</strong> إذا ظهر الإصدار لكن العميل رفضه، فقارن سجلّ عميل التنزيل وسجلّ zurg في وقت الطلب. وتحقق من الخدمة التي أبلغت عن الخطأ قبل تغيير إعدادات المُفهرِس.</li>
+<li><strong>الاستيراد.</strong> إذا اكتمل العميل، فانظر إلى المسار الذي تُظهره قائمة Sonarr أو Radarr. يجب أن تتمكن عملية الاستيراد من رؤية ذلك المسار وقراءته. وفي Docker، تحقق من المسار داخل الحاوية التي تقوم بالاستيراد. راجع <a href="../../zurg/guides/sonarr-radarr-torrents/">دليل استيراد التورنت</a>.</li>
+</ol>
 <h2 id="when-something-is-wrong">عندما تحدث مشكلة</h2>
-<retype-table copy-text="| ما تراه | ما تفعله |
+<retype-table copy-text="| ما تراه | ما يجب فعله |
 |---|---|
-| **Test** يعرض `Invalid API Key` | مفتاح DMM API خاطئ أو مقطوع. انسخه من جديد من [صفحة Torznab في DMM](https://debridmediamanager.com/torznab) أو من [gatekeeper](https://gatekeeper.debridmediamanager.com/). كذلك يرفض DMM المفتاح إذا انتهت صلاحية الرعاية، فجدّدها من gatekeeper. |
-| `Invalid API Key` على خلاصة TorBox أو Premiumize أو Offcloud، مع أن المفتاح يعمل على الخدمات الأخرى | مفتاحك لتلك الخدمة غير مربوط. يرد DMM بالرسالة `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` اربطه تحت **Link a provider key** في [صفحة Torznab](https://debridmediamanager.com/torznab). |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | العنوان ينتهي بـ `/api`. يضيف Sonarr وRadarr **API Path** بأنفسهما. احذف `/api` من العنوان. |
-| البحث لا يجد شيئاً | لا يملك DMM بعد نسخة مخزنة من هذا العنوان على خدمتك. جرّب العنوان بدون `/cached`، أو ابحث عن العنوان في [DMM](https://debridmediamanager.com). |
-| عمليات الجلب تفشل أو لا تُستورد أبداً | المشكلة في عميل التنزيل. راجع استكشاف الأخطاء في [Sonarr وRadarr مع التورنتات](../zurg/guides/sonarr-radarr-torrents.md). |">
+| **Test** يعرض `Invalid API Key` | مفتاح DMM API خاطئ أو مقطوع. انسخه من جديد من صفحة [Torznab](https://debridmediamanager.com/torznab) الخاصة بـ DMM أو من [gatekeeper](https://gatekeeper.debridmediamanager.com/). كما ترفض DMM المفتاح إذا انتهت رعايته. جدّدها من خلال gatekeeper. |
+| `Invalid API Key` على خلاصة TorBox أو Premiumize أو Offcloud، رغم أن المفتاح يعمل مع الخدمات الأخرى | مفتاح تلك الخدمة غير مربوط. ترد DMM بالرسالة `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` اربطه من خلال **Link a provider key** في صفحة [Torznab](https://debridmediamanager.com/torznab). |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | الرابط ينتهي بـ `/api`. يضيف Sonarr وRadarr **API Path** بأنفسهما. احذف `/api` من الرابط. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>ما تراه</th>
-<th>ما تفعله</th>
+<th>ما يجب فعله</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Test</strong> يعرض <code translate="no" v-pre>Invalid API Key</code></td>
-<td>مفتاح DMM API خاطئ أو مقطوع. انسخه من جديد من <a href="https://debridmediamanager.com/torznab">صفحة Torznab في DMM</a> أو من <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. كذلك يرفض DMM المفتاح إذا انتهت صلاحية الرعاية، فجدّدها من gatekeeper.</td>
+<td>مفتاح DMM API خاطئ أو مقطوع. انسخه من جديد من صفحة <a href="https://debridmediamanager.com/torznab">Torznab</a> الخاصة بـ DMM أو من <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. كما ترفض DMM المفتاح إذا انتهت رعايته. جدّدها من خلال gatekeeper.</td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>Invalid API Key</code> على خلاصة TorBox أو Premiumize أو Offcloud، مع أن المفتاح يعمل على الخدمات الأخرى</td>
-<td>مفتاحك لتلك الخدمة غير مربوط. يرد DMM بالرسالة <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code> اربطه تحت <strong>Link a provider key</strong> في <a href="https://debridmediamanager.com/torznab">صفحة Torznab</a>.</td>
+<td><code translate="no" v-pre>Invalid API Key</code> على خلاصة TorBox أو Premiumize أو Offcloud، رغم أن المفتاح يعمل مع الخدمات الأخرى</td>
+<td>مفتاح تلك الخدمة غير مربوط. ترد DMM بالرسالة <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code> اربطه من خلال <strong>Link a provider key</strong> في صفحة <a href="https://debridmediamanager.com/torznab">Torznab</a>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Unable to connect to indexer: Torznab error detected: No such function.</code></td>
-<td>العنوان ينتهي بـ <code translate="no" v-pre>/api</code>. يضيف Sonarr وRadarr <strong>API Path</strong> بأنفسهما. احذف <code translate="no" v-pre>/api</code> من العنوان.</td>
-</tr>
-<tr>
-<td>البحث لا يجد شيئاً</td>
-<td>لا يملك DMM بعد نسخة مخزنة من هذا العنوان على خدمتك. جرّب العنوان بدون <code translate="no" v-pre>/cached</code>، أو ابحث عن العنوان في <a href="https://debridmediamanager.com">DMM</a>.</td>
-</tr>
-<tr>
-<td>عمليات الجلب تفشل أو لا تُستورد أبداً</td>
-<td>المشكلة في عميل التنزيل. راجع استكشاف الأخطاء في <a href="../../zurg/guides/sonarr-radarr-torrents/">Sonarr وRadarr مع التورنتات</a>.</td>
+<td>الرابط ينتهي بـ <code translate="no" v-pre>/api</code>. يضيف Sonarr وRadarr <strong>API Path</strong> بأنفسهما. احذف <code translate="no" v-pre>/api</code> من الرابط.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>ما زلت عالقاً؟ اسأل في منتدى <strong>dmm-support</strong> على <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. يوضح <a href="../../guides/remote-help/">طلب المساعدة</a> ما يجب أن تذكره.</p>
+<p>ما زلت عالقاً؟ اسأل في منتدى <strong>dmm-support</strong> على <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. توضح صفحة <a href="../../guides/remote-help/">الحصول على المساعدة</a> ما يجب تضمينه.</p>
 <h2 id="questions">أسئلة</h2>
 <h3 id="do-i-need-prowlarr">هل أحتاج إلى Prowlarr؟</h3>
 <p>لا. أضف الموجز مباشرةً إلى Sonarr وRadarr. Prowlarr يوفّر عليك كتابته مرتين فقط.</p>

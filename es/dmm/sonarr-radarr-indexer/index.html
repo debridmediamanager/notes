@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394352941">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416409506">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850394352941" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850416409506" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850394352941" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850416409506" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850394352941" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850416409506" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -412,7 +442,8 @@
                 <!-- Page content  -->
 <h1 id="what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid">¿Qué indexador debo usar en Sonarr y Radarr para debrid?</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">Qué indexador usar en Sonarr, Radarr y Prowlarr con un servicio debrid: los feeds Torznab de DMM solo muestran lo que Real-Debrid, AllDebrid, TorBox y los demás ya tienen en caché, y zurg es el cliente de descarga. El Newznab de DMM hace lo mismo para Usenet. Para patrocinadores de DMM.</div>
-<p>Usa el <strong>feed Torznab de DMM</strong> con <strong>zurg</strong> como cliente de descarga. El feed muestra las versiones que tu servicio debrid ya tiene en caché. Sonarr o Radarr capturan una y zurg la pone en tu cuenta debrid. El episodio o la película se importa unos segundos después. No se descarga nada y una captura nunca espera a un torrent sin seeders. Para Usenet, el feed <strong>Newznab</strong> de DMM hace el mismo trabajo. Ambos feeds son para <a href="../../guides/sponsorship/">patrocinadores de DMM</a> y requieren tu clave de API de DMM.</p>
+<p>Usa <strong>DMM como indexador</strong> y <strong>zurg como cliente de descargas</strong>. DMM busca lanzamientos. zurg recibe una solicitud de descarga, la añade a tu proveedor y pone los archivos disponibles para importarlos. Ambas funciones requieren un <a href="../../guides/sponsorship/">patrocinio</a>.</p>
+<p>Por ejemplo, una búsqueda en Radarr con <code translate="no" v-pre>/rd/cached</code> devuelve los lanzamientos que DMM tiene registrados como en caché en Real-Debrid. Con <code translate="no" v-pre>/rd</code> también ves los lanzamientos que no están en caché. Un acierto de caché describe lo que DMM sabe en el momento de la búsqueda. El proveedor, aun así, tiene que aceptar la descarga.</p>
 <h2 id="which-feed">¿Qué feed?</h2>
 <p>Cada feed es una URL. Pon la de tu servicio en Sonarr, Radarr o Prowlarr:</p>
 <retype-table copy-text="| Tu servicio | URL |
@@ -495,14 +526,19 @@
 <li>Usenet: <a href="../../zurg/guides/sonarr-radarr/">Sonarr y Radarr para Usenet</a>. zurg responde como un SABnzbd.</li>
 </ul>
 <p>Con las dos cosas configuradas, una descarga del feed de Real-Debrid estaba en la biblioteca de Radarr 10 segundos después de enviarla.</p>
+<h2 id="where-did-the-request-stop">¿Dónde se detuvo la solicitud?</h2>
+<ol>
+<li><strong>Búsqueda.</strong> Revisa el historial del indexador en la aplicación que envió la solicitud. Un <code translate="no" v-pre>429</code> de Torznab de DMM significa que se alcanzó un límite de solicitudes. Los <a href="https://debridmediamanager.com/torznab">límites de Torznab</a> normalmente permiten 20 búsquedas por minuto por patrocinio. Una clave compartida por Sonarr y Radarr tiene un único presupuesto. Pausa las búsquedas repetidas y deja que pase la ventana antes de volver a intentar un título.</li>
+<li><strong>Caché.</strong> Si la búsqueda funcionó pero devolvió resultados vacíos, compara el mismo título con y sin <code translate="no" v-pre>/cached</code>. Si aparece un resultado solo en el feed más amplio, es que el filtro de caché lo excluyó. Si ambos están vacíos, revisa el título, el proveedor y los demás filtros.</li>
+<li><strong>Envío.</strong> Si la versión apareció pero el cliente la rechazó, compara el historial del cliente de descargas y el registro de zurg en el momento de la solicitud. Comprueba qué servicio informó del error antes de cambiar la configuración del indexador.</li>
+<li><strong>Importación.</strong> Si el cliente terminó la descarga, revisa la ruta indicada cola de Sonarr o Radarr. El proceso de importación debe poder ver y leer esa ruta. En Docker, comprueba la ruta dentro del contenedor que realiza la importación. Consulta <a href="../../zurg/guides/sonarr-radarr-torrents/">la guía de importación de torrents</a>.</li>
+</ol>
 <h2 id="when-something-is-wrong">Cuando algo va mal</h2>
 <retype-table copy-text="| Lo que ves | Qué hacer |
 |---|---|
-| **Test** dice `Invalid API Key` | La API key de DMM está mal o cortada. Cópiala de nuevo desde la [página Torznab](https://debridmediamanager.com/torznab) de DMM o desde [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM también rechaza una key cuyo patrocinio haya caducado. Renuévalo en gatekeeper. |
-| `Invalid API Key` en el feed de TorBox, Premiumize u Offcloud, aunque la key funcione en los demás | Tu key de ese servicio no está vinculada. DMM responde `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Vincúlala en **Link a provider key** de la [página Torznab](https://debridmediamanager.com/torznab). |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | La URL termina en `/api`. Sonarr y Radarr añaden el **API Path** por su cuenta. Quita `/api` de la URL. |
-| Una búsqueda no encuentra nada | DMM todavía no tiene ningún release en caché de ese título en tu servicio. Prueba la URL sin `/cached`, o busca el título en [DMM](https://debridmediamanager.com). |
-| Las descargas fallan o nunca se importan | Eso es el cliente de descarga. Mira la solución de problemas en [Sonarr y Radarr con torrents](../zurg/guides/sonarr-radarr-torrents.md). |">
+| **Test** dice `Invalid API Key` | La clave API de DMM está mal o incompleta. Cópiala de nuevo desde la página [Torznab](https://debridmediamanager.com/torznab) de DMM o desde [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM también rechaza una clave cuyo patrocinio ha caducado. Renuévalo en gatekeeper. |
+| `Invalid API Key` en el feed de TorBox, Premiumize u Offcloud, aunque la clave funcione en los demás | Tu clave de ese servicio no está vinculada. DMM responde `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Vincúlala en **Link a provider key** de la [página Torznab](https://debridmediamanager.com/torznab). |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | La URL termina en `/api`. Sonarr y Radarr añaden la **API Path** por su cuenta. Quita `/api` de la URL. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -514,23 +550,15 @@
 <tbody>
 <tr>
 <td><strong>Test</strong> dice <code translate="no" v-pre>Invalid API Key</code></td>
-<td>La API key de DMM está mal o cortada. Cópiala de nuevo desde la <a href="https://debridmediamanager.com/torznab">página Torznab</a> de DMM o desde <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. DMM también rechaza una key cuyo patrocinio haya caducado. Renuévalo en gatekeeper.</td>
+<td>La clave API de DMM está mal o incompleta. Cópiala de nuevo desde la página <a href="https://debridmediamanager.com/torznab">Torznab</a> de DMM o desde <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a>. DMM también rechaza una clave cuyo patrocinio ha caducado. Renuévalo en gatekeeper.</td>
 </tr>
 <tr>
-<td><code translate="no" v-pre>Invalid API Key</code> en el feed de TorBox, Premiumize u Offcloud, aunque la key funcione en los demás</td>
-<td>Tu key de ese servicio no está vinculada. DMM responde <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code> Vincúlala en <strong>Link a provider key</strong> de la <a href="https://debridmediamanager.com/torznab">página Torznab</a>.</td>
+<td><code translate="no" v-pre>Invalid API Key</code> en el feed de TorBox, Premiumize u Offcloud, aunque la clave funcione en los demás</td>
+<td>Tu clave de ese servicio no está vinculada. DMM responde <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code> Vincúlala en <strong>Link a provider key</strong> de la <a href="https://debridmediamanager.com/torznab">página Torznab</a>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Unable to connect to indexer: Torznab error detected: No such function.</code></td>
-<td>La URL termina en <code translate="no" v-pre>/api</code>. Sonarr y Radarr añaden el <strong>API Path</strong> por su cuenta. Quita <code translate="no" v-pre>/api</code> de la URL.</td>
-</tr>
-<tr>
-<td>Una búsqueda no encuentra nada</td>
-<td>DMM todavía no tiene ningún release en caché de ese título en tu servicio. Prueba la URL sin <code translate="no" v-pre>/cached</code>, o busca el título en <a href="https://debridmediamanager.com">DMM</a>.</td>
-</tr>
-<tr>
-<td>Las descargas fallan o nunca se importan</td>
-<td>Eso es el cliente de descarga. Mira la solución de problemas en <a href="../../zurg/guides/sonarr-radarr-torrents/">Sonarr y Radarr con torrents</a>.</td>
+<td>La URL termina en <code translate="no" v-pre>/api</code>. Sonarr y Radarr añaden la <strong>API Path</strong> por su cuenta. Quita <code translate="no" v-pre>/api</code> de la URL.</td>
 </tr>
 </tbody>
 </table>

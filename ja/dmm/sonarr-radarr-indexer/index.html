@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394386935">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416463374">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850394386935" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850416463374" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850394386935" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850416463374" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850394386935" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850416463374" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -412,7 +442,8 @@
                 <!-- Page content  -->
 <h1 id="what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid">Sonarr と Radarr で debrid に使うインデクサーはどれがいい？</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">debrid サービスと組み合わせて Sonarr、Radarr、Prowlarr でどのインデクサーを使うか。DMM の Torznab フィードは、Real-Debrid、AllDebrid、TorBox などのサービスにすでにキャッシュされているものだけを一覧にします。ダウンロードクライアントは zurg です。DMM の Newznab も同じことを Usenet で行います。DMM のスポンサー向けです。</div>
-<p><strong>DMM の Torznab フィード</strong>を、ダウンロードクライアントの <strong>zurg</strong> と組み合わせて使います。このフィードには、お使いの debrid サービスにすでにキャッシュされているリリースが並びます。Sonarr または Radarr がリリースを取得すると、zurg がそれを debrid アカウントに保存します。数秒後にエピソードや映画がインポートされます。何もダウンロードされず、シーダーがいないトレントを待つこともありません。Usenet の場合は、DMM の <strong>Newznab</strong> フィードが同じ役割を果たします。どちらのフィードも <a href="../../guides/sponsorship/">DMM スポンサー</a>向けで、DMM API キーが必要です。</p>
+<p><strong>DMM をインデクサーとして、zurg をダウンロードクライアントとして使います。</strong> DMM がリリースを検索します。zurg は grab を受け取り、プロバイダーに追加して、インポート用にファイルを利用できるようにします。どちらの機能も <a href="../../guides/sponsorship/">スポンサーシップ</a> が必要です。</p>
+<p>たとえば、Radarr の検索で <code translate="no" v-pre>/rd/cached</code> を使うと、DMM が Real-Debrid 上でキャッシュ済みと記録しているリリースが返されます。<code translate="no" v-pre>/rd</code> を使うと、キャッシュされていないリリースも表示されます。キャッシュヒットは、検索時点で DMM が把握している状態を示すものです。それでも、grab はプロバイダーに受け付けられる必要があります。</p>
 <h2 id="which-feed">どのフィード？</h2>
 <p>各フィードは URL です。お使いのサービス用の URL を Sonarr、Radarr、Prowlarr に設定してください:</p>
 <retype-table copy-text="| お使いのサービス | URL |
@@ -495,48 +526,45 @@
 <li>Usenet: <a href="../../zurg/guides/sonarr-radarr/">Usenet 向けの Sonarr と Radarr</a>。zurg は SABnzbd として応答します。</li>
 </ul>
 <p>両方を設定すると、Real-Debrid フィードから取得したものが、送信から 10 秒後には Radarr のライブラリに入っていました。</p>
+<h2 id="where-did-the-request-stop">リクエストはどこで止まったの？</h2>
+<ol>
+<li><strong>検索。</strong> リクエストを送ったアプリのインデクサー履歴を確認してください。DMM の Torznab で <code translate="no" v-pre>429</code> が出ている場合、リクエストの上限に達しています。<a href="https://debridmediamanager.com/torznab">Torznab の制限</a>では、通常、スポンサーシップごとに 1 分あたり 20 回の検索が許可されています。Sonarr と Radarr で同じキーを共有している場合、両方で 1 つの枠を使います。同じ検索を繰り返すのはやめて、時間枠があくまで待ってから、1 つのタイトルで再試行してください。</li>
+<li><strong>キャッシュ。</strong> 検索は成功したものの結果が空だった場合は、同じタイトルを <code translate="no" v-pre>/cached</code> あり・なしで比べてください。広い方のフィードにだけ結果があるなら、キャッシュのフィルターで除外されていたことになります。両方とも空なら、タイトル、プロバイダー、その他のフィルターを確認してください。</li>
+<li><strong>取得。</strong> リリースは見つかったのにクライアントが受け付けなかった場合は、リクエストした時点のダウンロードクライアントの履歴と zurg のログを比べてください。インデクサーの設定を変える前に、どのサービスがエラーを報告したのかを確認しましょう。</li>
+<li><strong>インポート。</strong> クライアントでの取得が終わっているなら、Sonarr または Radarr のキューに表示されているパスを確認してください。インポートを行うプロセスからそのパスが見えて、読める必要があります。Docker を使っている場合は、インポートを行うコンテナの内側のパスを確認してください。詳しくは <a href="../../zurg/guides/sonarr-radarr-torrents/">torrent インポートの手順</a> を参照してください。</li>
+</ol>
 <h2 id="when-something-is-wrong">問題が起きたとき</h2>
-<retype-table copy-text="| 表示される内容 | 対処法 |
+<retype-table copy-text="| 表示内容 | 対処法 |
 |---|---|
-| **Test** で `Invalid API Key` と出る | DMM の API キーが間違っているか、途中で切れています。[DMM の Torznab ページ](https://debridmediamanager.com/torznab)か [gatekeeper](https://gatekeeper.debridmediamanager.com/) からキーをコピーし直してください。スポンサーシップの期限が切れたキーも DMM は受け付けません。その場合は gatekeeper で更新してください。 |
-| 他のフィードでは動くのに、TorBox・Premiumize・Offcloud のフィードで `Invalid API Key` と出る | そのサービスのキーが連携されていません。DMM は `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` と返します。[Torznab ページ](https://debridmediamanager.com/torznab)の **Link a provider key** からリンクしてください。 |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | URL が `/api` で終わっています。Sonarr と Radarr は **API Path** を自分で追加します。URL から `/api` を削除してください。 |
-| 検索しても何も見つからない | そのサービスには、そのタイトルのキャッシュ済みリリースがまだ DMM にありません。`/cached` を付けない URL で試すか、[DMM](https://debridmediamanager.com) でタイトルを検索してください。 |
-| Grab に失敗する、またはインポートされない | ダウンロードクライアント側の問題です。[Sonarr と Radarr で torrent を使う](../zurg/guides/sonarr-radarr-torrents.md)のトラブルシューティングを確認してください。 |">
+| **Test** で `Invalid API Key` と出る | DMM の API キーが間違っているか、途中で切れています。DMM の [Torznab ページ](https://debridmediamanager.com/torznab) または [gatekeeper](https://gatekeeper.debridmediamanager.com/) からキーをコピーし直してください。スポンサーシップが切れているキーも DMM は拒否します。gatekeeper で更新してください。 |
+| 他のフィードでは動くのに、TorBox、Premiumize、Offcloud のフィードで `Invalid API Key` と出る | そのサービスのキーが紐付けられていません。DMM は `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` と応答します。[Torznab ページ](https://debridmediamanager.com/torznab) の **Link a provider key** から紐付けてください。 |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | URL が `/api` で終わっています。Sonarr と Radarr は **API Path** を自動で追加します。URL から `/api` を削除してください。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>表示される内容</th>
+<th>表示内容</th>
 <th>対処法</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Test</strong> で <code translate="no" v-pre>Invalid API Key</code> と出る</td>
-<td>DMM の API キーが間違っているか、途中で切れています。<a href="https://debridmediamanager.com/torznab">DMM の Torznab ページ</a>か <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a> からキーをコピーし直してください。スポンサーシップの期限が切れたキーも DMM は受け付けません。その場合は gatekeeper で更新してください。</td>
+<td>DMM の API キーが間違っているか、途中で切れています。DMM の <a href="https://debridmediamanager.com/torznab">Torznab ページ</a> または <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a> からキーをコピーし直してください。スポンサーシップが切れているキーも DMM は拒否します。gatekeeper で更新してください。</td>
 </tr>
 <tr>
-<td>他のフィードでは動くのに、TorBox・Premiumize・Offcloud のフィードで <code translate="no" v-pre>Invalid API Key</code> と出る</td>
-<td>そのサービスのキーが連携されていません。DMM は <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code> と返します。<a href="https://debridmediamanager.com/torznab">Torznab ページ</a>の <strong>Link a provider key</strong> からリンクしてください。</td>
+<td>他のフィードでは動くのに、TorBox、Premiumize、Offcloud のフィードで <code translate="no" v-pre>Invalid API Key</code> と出る</td>
+<td>そのサービスのキーが紐付けられていません。DMM は <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code> と応答します。<a href="https://debridmediamanager.com/torznab">Torznab ページ</a> の <strong>Link a provider key</strong> から紐付けてください。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Unable to connect to indexer: Torznab error detected: No such function.</code></td>
-<td>URL が <code translate="no" v-pre>/api</code> で終わっています。Sonarr と Radarr は <strong>API Path</strong> を自分で追加します。URL から <code translate="no" v-pre>/api</code> を削除してください。</td>
-</tr>
-<tr>
-<td>検索しても何も見つからない</td>
-<td>そのサービスには、そのタイトルのキャッシュ済みリリースがまだ DMM にありません。<code translate="no" v-pre>/cached</code> を付けない URL で試すか、<a href="https://debridmediamanager.com">DMM</a> でタイトルを検索してください。</td>
-</tr>
-<tr>
-<td>Grab に失敗する、またはインポートされない</td>
-<td>ダウンロードクライアント側の問題です。<a href="../../zurg/guides/sonarr-radarr-torrents/">Sonarr と Radarr で torrent を使う</a>のトラブルシューティングを確認してください。</td>
+<td>URL が <code translate="no" v-pre>/api</code> で終わっています。Sonarr と Radarr は <strong>API Path</strong> を自動で追加します。URL から <code translate="no" v-pre>/api</code> を削除してください。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>それでも解決しない場合は、<a href="https://discord.com/invite/7u4YjMThXP">Discord</a> の <strong>dmm-support</strong> フォーラムで聞いてください。<a href="../../guides/remote-help/">ヘルプの頼み方</a>に、何を含めればよいかが書かれています。</p>
+<p>それでも解決しない場合は、<a href="https://discord.com/invite/7u4YjMThXP">Discord</a> の <strong>dmm-support</strong> フォーラムで質問してください。何を伝えればよいかは <a href="../../guides/remote-help/">ヘルプの入手方法</a> に書かれています。</p>
 <h2 id="questions">よくある質問</h2>
 <h3 id="do-i-need-prowlarr">Prowlarr は必要？</h3>
 <p>いいえ。フィードは Sonarr と Radarr に直接追加してください。Prowlarr は同じものを 2 回入力する手間を省いてくれるだけです。</p>

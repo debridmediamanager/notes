@@ -1,6 +1,8 @@
 # What indexer should I use in Sonarr and Radarr for debrid?
 
-Use **DMM's Torznab feed** with **zurg** as the download client. The feed lists the releases your debrid service already has cached. Sonarr or Radarr grabs one and zurg puts it in your debrid account. The episode or film is imported a few seconds later. Nothing downloads and a grab never waits on a torrent with no seeders. For Usenet DMM's **Newznab** feed does the same job. Both feeds are for [DMM sponsors](../guides/sponsorship.md) and take your DMM API key.
+Use **DMM as the indexer** and **zurg as the download client**. DMM searches for releases. zurg receives a grab, adds it to your provider and makes the files available for import. Both features need a [sponsorship](../guides/sponsorship.md).
+
+For example, a Radarr search with `/rd/cached` returns releases DMM has recorded as cached on Real-Debrid. With `/rd` you also see uncached releases. A cache hit describes what DMM knows at search time. The provider still has to accept the grab.
 
 ## Which feed
 
@@ -49,6 +51,13 @@ The indexer finds releases. zurg is what puts them in your debrid account and le
 
 With both set up, a grab from the Real-Debrid feed was in Radarr's library 10 seconds after it was sent.
 
+## Where did the request stop?
+
+1. **Search.** Check the indexer history in the app that sent the request. A DMM Torznab `429` means a request limit was reached. The [Torznab limits](https://debridmediamanager.com/torznab) normally allow 20 searches per minute per sponsorship. A key shared by Sonarr and Radarr has one budget. Pause repeated searches and let the window clear before retrying one title.
+2. **Cache.** If the search succeeded but came back empty, compare the same title with and without `/cached`. A result only on the broader feed means the cached filter excluded it. Check the title, provider and other filters if both are empty.
+3. **Grab.** If the release appeared but the client refused it, compare the download client history and zurg log at the time of the request. Check which service reported the error before changing indexer settings.
+4. **Import.** If the client finished, look at the path reported in the Sonarr or Radarr queue. The importing process needs to see and read that path. In Docker, check the path inside the importing container. See [the torrent import walkthrough](../zurg/guides/sonarr-radarr-torrents.md).
+
 ## When something is wrong
 
 | What you see | What to do |
@@ -56,8 +65,6 @@ With both set up, a grab from the Real-Debrid feed was in Radarr's library 10 se
 | **Test** says `Invalid API Key` | The DMM API key is wrong or cut short. Copy it again from DMM's [Torznab page](https://debridmediamanager.com/torznab) or [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM also refuses a key whose sponsorship has lapsed. Renew it on gatekeeper. |
 | `Invalid API Key` on the TorBox, Premiumize or Offcloud feed, though the key works on the others | Your key for that service isn't linked. DMM answers `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Link it under **Link a provider key** on the [Torznab page](https://debridmediamanager.com/torznab). |
 | `Unable to connect to indexer: Torznab error detected: No such function.` | The URL ends in `/api`. Sonarr and Radarr add the **API Path** themselves. Remove `/api` from the URL. |
-| A search finds nothing | DMM has no cached release of that title on your service yet. Try the URL without `/cached`, or search the title on [DMM](https://debridmediamanager.com). |
-| Grabs fail or never import | That is the download client. See the troubleshooting on [Sonarr and Radarr with torrents](../zurg/guides/sonarr-radarr-torrents.md). |
 
 Still stuck? Ask in the **dmm-support** forum on [Discord](https://discord.com/invite/7u4YjMThXP). [Getting help](../guides/remote-help.md) says what to include.
 

@@ -1,6 +1,8 @@
 # Indexer apa yang harus saya pakai di Sonarr dan Radarr untuk debrid? {#what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid}
 
-Gunakan **feed Torznab DMM** dengan **zurg** sebagai download client. Feed ini menampilkan rilis yang sudah ada di cache layanan debrid Anda. Sonarr atau Radarr mengambil salah satunya, lalu zurg memasukkannya ke akun debrid Anda. Episode atau film akan diimpor beberapa detik kemudian. Tidak ada yang diunduh, dan proses grab tidak pernah menunggu torrent yang tidak punya seeder. Untuk Usenet, feed **Newznab** dari DMM melakukan tugas yang sama. Kedua feed ini diperuntukkan bagi [sponsor DMM](../guides/sponsorship.md) dan memerlukan API key DMM Anda.
+**Gunakan DMM sebagai indexer** dan **zurg sebagai download client**. DMM mencari rilis. zurg menerima grab, menambahkannya ke provider kamu dan membuat file-filenya tersedia untuk diimpor. Kedua fitur ini membutuhkan [sponsorship](../guides/sponsorship.md).
+
+Misalnya, pencarian Radarr dengan `/rd/cached` akan mengembalikan rilis yang oleh DMM dicatat sebagai cached di Real-Debrid. Dengan `/rd` kamu juga akan melihat rilis yang belum cached. Cache hit menggambarkan apa yang DMM ketahui pada saat pencarian. Provider tetap harus menerima grab-nya.
 
 ## Feed yang mana? {#which-feed}
 
@@ -49,17 +51,22 @@ Indexer menemukan rilis. zurg adalah yang memasukkannya ke akun debrid kamu dan 
 
 Dengan keduanya sudah diatur, sebuah grab dari feed Real-Debrid sudah ada di pustaka Radarr 10 detik setelah dikirim.
 
+## Di mana permintaannya berhenti? {#where-did-the-request-stop}
+
+1. **Pencarian.** Periksa riwayat indexer di aplikasi yang mengirim permintaan. Kode `429` dari Torznab DMM berarti batas permintaan sudah tercapai. [Batas Torznab](https://debridmediamanager.com/torznab) biasanya mengizinkan 20 pencarian per menit untuk setiap sponsorship. Kunci yang dipakai bersama oleh Sonarr dan Radarr berbagi satu jatah. Jeda pencarian berulang dan tunggu hingga jendela waktunya habis sebelum mencoba lagi satu judul.
+2. **Cache.** Jika pencarian berhasil tetapi hasilnya kosong, bandingkan judul yang sama dengan dan tanpa `/cached`. Jika hasil hanya muncul di feed yang lebih luas, berarti filter cached mengecualikannya. Jika keduanya kosong, periksa judul, provider, dan filter lainnya.
+3. **Grab.** Jika rilis muncul tetapi ditolak oleh klien, bandingkan riwayat download client dan log zurg pada saat permintaan dikirim. Periksa layanan mana yang melaporkan error sebelum mengubah pengaturan indexer.
+4. **Import.** Jika klien sudah selesai, lihat path yang dilaporkan di antrean Sonarr atau Radarr. Proses import harus bisa melihat dan membaca path tersebut. Di Docker, periksa path di dalam container yang melakukan import. Lihat [panduan import torrent](../zurg/guides/sonarr-radarr-torrents.md).
+
 ## Ketika ada yang salah {#when-something-is-wrong}
 
 | Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| **Test** menampilkan `Invalid API Key` | API key DMM salah atau terpotong. Salin lagi dari halaman [Torznab](https://debridmediamanager.com/torznab) DMM atau [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM juga menolak key yang masa sponsorship-nya sudah habis. Perpanjang di gatekeeper. |
-| `Invalid API Key` pada feed TorBox, Premiumize atau Offcloud, padahal key-nya berfungsi di layanan lain | Key untuk layanan tersebut belum ditautkan. DMM menjawab `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Tautkan di bagian **Link a provider key** pada [halaman Torznab](https://debridmediamanager.com/torznab). |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | URL-nya diakhiri `/api`. Sonarr dan Radarr menambahkan **API Path** sendiri. Hapus `/api` dari URL. |
-| Pencarian tidak menemukan apa pun | DMM belum punya rilis cached untuk judul itu di layanan Anda. Coba URL tanpa `/cached`, atau cari judulnya di [DMM](https://debridmediamanager.com). |
-| Grab gagal atau tidak pernah diimpor | Itu masalah di download client. Lihat panduan pemecahan masalah di [Sonarr dan Radarr dengan torrent](../zurg/guides/sonarr-radarr-torrents.md). |
+| **Test** menampilkan `Invalid API Key` | Kunci API DMM salah atau terpotong. Salin ulang dari halaman [Torznab](https://debridmediamanager.com/torznab) DMM atau [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM juga menolak kunci jika sponsorshipnya sudah habis. Perpanjang di gatekeeper. |
+| `Invalid API Key` pada feed TorBox, Premiumize atau Offcloud, padahal kuncinya berfungsi di layanan lain | Kunci untuk layanan tersebut belum ditautkan. DMM menjawab `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Tautkan di bawah **Link a provider key** pada halaman [Torznab](https://debridmediamanager.com/torznab). |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | URL diakhiri dengan `/api`. Sonarr dan Radarr sudah menambahkan **API Path** sendiri. Hapus `/api` dari URL. |
 
-Masih mentok? Tanyakan di forum **dmm-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
+Masih buntu? Tanyakan di forum **dmm-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
 
 ## Pertanyaan {#questions}
 

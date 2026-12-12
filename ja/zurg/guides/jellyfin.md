@@ -1,5 +1,7 @@
 # Jellyfin の機能と対応範囲 {#jellyfin-features--capabilities}
 
+Usenetライブラリの場合は、[NZBプラグインとマウントされたフォルダのどちらかを選んでください](usenet-jellyfin.md)。
+
 ## zurg マウントのスキャン設定 {#scan-settings-for-a-zurg-mount}
 
 zurg でマウントした各ライブラリについて、**Dashboard → Libraries → Manage library** を開きます。これらの設定は、Jellyfin がバックグラウンドでメディアを読み込む頻度を制御します。画像の抽出やイントロ解析は、誰も視聴していなくてもプロバイダーから動画を読み込むことがあります。

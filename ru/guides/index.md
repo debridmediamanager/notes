@@ -4,31 +4,33 @@
 
 ## Общее {#general}
 
-- [Выберите свою схему](choose-your-setup.md): схемы маршрутов и когда использовать DMM, zurg, rex, Kodi, Stremio, Nuvio или плагины Jellyfin/Emby
-- [Что делает каждая часть](glossary.md): по одной строке для каждой части DMM, zurg и rex и для слов из руководств
-- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): что означает зелёный экран в Stremio и что делать
-- [Ваш API-токен Real-Debrid](real-debrid-api-token.md): где его взять, куда его вводят DMM и zurg, и что значат `bad_token` и другие ошибки
-- [Usenet для начинающих](usenet-for-beginners.md): провайдер, индексатор и NZB, что нужно купить и как в этом участвуют zurg и DMM
-- [Библиотека Real-Debrid в Plex](real-debrid-plex.md): папки `movies` и `shows` от zurg в Plex Media Server, для каждой системы, и типичные проблемы
-- [Подключите Real-Debrid как диск](../zurg/guides/mount-real-debrid.md): бесплатно со публичной сборкой zurg, на Linux, Windows и Docker
+- [Выберите настройку](choose-your-setup.md): схемы и когда использовать DMM, zurg, rex, Kodi, Stremio, Nuvio или плагины Jellyfin/Emby
+- [Что делает каждый компонент](glossary.md): по одной строке на каждый компонент DMM, zurg и rex и на термины из гайдов
+- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): что означает зелёный экран в Stremio и что с ним делать
+- [Ваш API-токен Real-Debrid](real-debrid-api-token.md): где его взять, куда его вписывают DMM и zurg, и что означают `bad_token` и другие ошибки
+- [Usenet для новичков](usenet-for-beginners.md): провайдер, индексатор и NZB, что нужно купить и как в этом участвуют zurg и DMM
+- [Библиотека Real-Debrid в Plex](real-debrid-plex.md): папки `movies` и `shows` от zurg в Plex Media Server для каждой системы и типичные проблемы
+- [Подключите Real-Debrid как диск](../zurg/guides/mount-real-debrid.md): бесплатно с публичной сборкой zurg, на Linux, Windows и в Docker
 - [TorBox с Jellyfin](../zurg/guides/torbox-jellyfin.md): папка от zurg или плагин TB zurg
 - [Стриминг Usenet в Plex](../zurg/guides/usenet-plex.md): zurg читает каждый релиз у вашего провайдера, пока Plex его воспроизводит
-- [Библиотека debrid в Plex на телевизоре](../rex/debrid-plex-tv.md): rex, без сервера Plex, который хранит файлы
-- [Индексатор для Sonarr и Radarr](../dmm/sonarr-radarr-indexer.md): ленты Torznab и Newznab от DMM с zurg в качестве клиента загрузки
-- [Получить помощь](remote-help.md) по zurg и rex: где спросить, что указать и удалённая помощь для спонсоров
-- [Что даёт спонсорство](sponsorship.md): все привилегии и где их настроить, или как получить привилегии DMM через доску запросов
+- [Стриминг Usenet в Jellyfin](../zurg/guides/usenet-jellyfin.md) с плагином NZB или общим монтированием
+- [Библиотека debrid в Plex на телевизоре](../rex/debrid-plex-tv.md): rex, без Plex-сервера, который хранит файлы
+- [Индексатор для Sonarr и Radarr](../dmm/sonarr-radarr-indexer.md): ленты Torznab и Newznab от DMM с zurg в роли клиента загрузки
+- [Получение помощи](remote-help.md) по zurg и rex: где спрашивать, что указывать и удалённая помощь для спонсоров
+- [Что даёт спонсорство](sponsorship.md): все преимущества и где их настроить, или как заработать преимущества DMM на доске запросов
 
 ## DMM
 
 - [Что такое DMM и как им пользоваться](../dmm/index.md): вход, поиск, кнопки у релиза и ваша библиотека
-- [DMM в Stremio](../dmm/stremio.md): смотрите в Stremio через аддон DMM Cast и что делать, если что-то пошло не так
-- [Попробуйте DMM Cast вместе с Debridio](debridio-to-dmm-cast.md), чтобы выбрать конкретный релиз в Stremio и при этом оставить свой аддон для поиска контента.
-- [Списки хешей](../dmm/hashlists.md): как найти общие списки, добавить их в свою debrid-библиотеку и поделиться своими
-- [TorBox в DMM](../dmm/torbox.md): вход, что умеет каждый тариф, Instant TB, Cast и отправка релизов Usenet в TorBox Pro
-- [Кнопки DMM в Safari](../dmm/safari.md): расширение для браузера как пользовательский скрипт на Mac, iPhone и iPad
+- [DMM Mobile для Android](../dmm/android.md) для телефонов, планшетов, Android TV и Fire TV
+- [DMM в Stremio](../dmm/stremio.md): просмотр в Stremio через аддон DMM Cast и что делать, если что-то пошло не так
+- [DMM Cast вместе с Debridio](debridio-to-dmm-cast.md): как выбрать конкретный релиз в Stremio и при этом оставить свой аддон для поиска
+- [Хеш-списки](../dmm/hashlists.md): как найти общие списки, добавить их в свою debrid-библиотеку и поделиться своими
+- [TorBox в DMM](../dmm/torbox.md): вход, что даёт каждый тариф, Instant TB, Cast и отправка Usenet-релизов в TorBox Pro
+- [Кнопки DMM в Safari](../dmm/safari.md): расширение для браузера как userscript на Mac, iPhone и iPad
 - [Seerr через DMM](../dmm/seerr.md)
 - [Индексатор для Sonarr и Radarr](../dmm/sonarr-radarr-indexer.md): ленты Torznab и Newznab от DMM
-- [Список желаемого в DMM](../zurg/guides/dmm-wanted.md): zurg забирает то, что вы отметили кнопкой **Want**
+- [Список желаемого DMM](../zurg/guides/dmm-wanted.md): zurg загружает то, что вы нажали **Want**
 
 ## zurg
 

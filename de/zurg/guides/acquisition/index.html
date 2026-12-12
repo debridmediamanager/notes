@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394341598">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416391247">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,13 +39,43 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394341598" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416391247" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394341598" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416391247" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394341598" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850394341598" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416391247" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850416391247" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -632,7 +662,7 @@ zurg analysiert hat. Mit gesetztem <code translate="no" v-pre>dmm_api_key</code>
 <ul>
 <li>
 <p><strong>Was abgerufen wird.</strong> Ein Film einmal, dann jedes Upgrade davon (siehe unten), oder eine Kopie in jeder von mehreren Auflösungen, wenn <code translate="no" v-pre>quality</code> eine Liste ist (siehe unten). Von einer Serie die bereits ausgestrahlten Folgen in den gewünschten Staffeln, oder in jeder Staffel, wenn die ganze Serie gewünscht ist, und ihre neuen Folgen, sobald sie ausgestrahlt werden.
-DMM sendet die IMDb-, TMDB- und TVDB-IDs jedes Titels, sein Jahr und bei einer Serie die bisher ausgestrahlten Folgen, nummeriert so, wie TMDB sie nummeriert. Specials werden nie abgerufen. Eine Staffel, die noch läuft, wird als einzelne Folgen abgerufen, da noch kein Pack sie abdeckt.</p>
+DMM sendet die IMDb-, TMDB- und TVDB-IDs jedes Titels, sein Jahr und bei einer Serie die bisher ausgestrahlten Folgen, nummeriert so, wie TMDB sie nummeriert. Specials werden nie aufgeführt. Eine Staffel, die noch läuft, wird als einzelne Folgen abgerufen, da noch kein Pack sie abdeckt.</p>
 </li>
 <li>
 <p><strong>Wann gesucht wird.</strong> Ein Film wird gesucht, sobald er zu Hause herauskommt: DMM sendet den Tag seiner frühesten digitalen, physischen oder TV-Veröffentlichung, sofern TMDB einen kennt. zurg wartet nicht länger als bis zu diesem Tag und sucht dann alle zwei Minuten sechs Stunden lang und danach alle zehn Minuten bis zwei Tage später, so wie bei einer <doc-anchor-trigger to="#sonarr-behavior">neuen Folge</doc-anchor-trigger>. Nie ein Kinostart: Ein WEB-DL wird mit der digitalen Veröffentlichung hochgeladen. Die neueste Folge einer Serie wird auf dieselbe Weise datiert, ab der Stunde, zu der sie ausgestrahlt wurde, wenn DMM sie kennt. Ein Titel ohne Datum behält die üblichen Wiederholungen, höchstens eine Woche auseinander, und nichts auf der Liste wird jemals <doc-anchor-trigger to="#persistence-and-recovery">geparkt</doc-anchor-trigger>. Ein Film, der auf seinen nächsten Versuch wartet, wird beim nächsten Abruf gesucht, sobald DMM einen neuen Usenet-Beitrag sieht, der ihn nennt.</p>
@@ -647,7 +677,7 @@ DMM sendet die IMDb-, TMDB- und TVDB-IDs jedes Titels, sein Jahr und bei einer S
 <p><strong>Bestätigung.</strong> Sobald der Download eines Films geprüft ist, meldet zurg das an DMM, und der Film verschwindet von der Liste, die zurg liest, es sei denn, er wartet auf ein Upgrade oder auf eine weitere seiner Kopien (siehe unten). <code translate="no" v-pre>/wanted</code> zeigt, wann das passiert. Eine Serie bleibt auf der Liste und wird weiter verfolgt, bis du sie dort entfernst. Wenn du einen Titel entfernst, hört zurg auf, daran zu arbeiten.</p>
 </li>
 <li>
-<p><strong>Upgrades.</strong> Ein Film, dessen Release-Name eine Auflösung unter der angibt, die <code translate="no" v-pre>quality</code> anstrebt (2160p für <code translate="no" v-pre>best</code> und <code translate="no" v-pre>4k</code>, 1080p für <code translate="no" v-pre>1080p</code>, 720p für <code translate="no" v-pre>720p</code>), bleibt auf der Liste. zurg holt ein Release mit einer höheren Auflösung als die Kopie, die es hat, sobald eines erscheint, bis es diese besitzt. Sobald die bessere Kopie ihre Prüfung besteht, wird die alte entfernt, sofern zurg sie geholt hat, ab dem nächtlichen Lauf vom 2026-10-30: ein Torrent vom Konto, dem zurg ihn hinzugefügt hat, oder eine NZB aus dem Watch-Verzeichnis. Eine Kopie, die schon dir gehörte, bleibt erhalten, ebenso eine, bei der etwas davon unter <code translate="no" v-pre>__magic__</code> abgelegt wurde, etwa durch einen Radarr-Import. Ein Release, dessen Name keine Auflösung angibt, wird nie aktualisiert, und <code translate="no" v-pre>quality: smallest</code> aktualisiert gar nichts. Bis ein besseres Release auftaucht, wird der Film etwa einmal pro Woche gesucht, und er wird nie <doc-anchor-trigger to="#persistence-and-recovery">geparkt</doc-anchor-trigger>. Standardmäßig aktiv; <code translate="no" v-pre>upgrades: false</code> im <code translate="no" v-pre>acquisition:</code>-Block schaltet es ab.</p>
+<p><strong>Upgrades.</strong> Ein Film, dessen Release-Name eine Auflösung unter der angibt, die <code translate="no" v-pre>quality</code> anstrebt (2160p für <code translate="no" v-pre>best</code> und <code translate="no" v-pre>4k</code>, 1080p für <code translate="no" v-pre>1080p</code>, 720p für <code translate="no" v-pre>720p</code>), bleibt auf der Liste. zurg holt ein Release mit einer höheren Auflösung als die Kopie, die es hat, sobald eines erscheint, bis es diese besitzt. Sobald die bessere Kopie ihre Prüfung besteht, wird die alte entfernt, sofern zurg sie geholt hat, ab dem Nightly-Build vom 2026-10-30: ein Torrent vom Konto, dem zurg ihn hinzugefügt hat, oder eine NZB aus dem Watch-Verzeichnis. Eine Kopie, die schon dir gehörte, bleibt erhalten, ebenso eine, bei der etwas davon unter <code translate="no" v-pre>__magic__</code> abgelegt wurde, etwa durch einen Radarr-Import. Ein Release, dessen Name keine Auflösung angibt, wird nie aktualisiert, und <code translate="no" v-pre>quality: smallest</code> aktualisiert gar nichts. Bis ein besseres Release auftaucht, wird der Film etwa einmal pro Woche gesucht, und er wird nie <doc-anchor-trigger to="#persistence-and-recovery">geparkt</doc-anchor-trigger>. Standardmäßig aktiv; <code translate="no" v-pre>upgrades: false</code> im <code translate="no" v-pre>acquisition:</code>-Block schaltet es ab.</p>
 </li>
 <li>
 <p><strong>Eine Kopie in jeder von mehreren Auflösungen.</strong> Wenn <code translate="no" v-pre>quality</code> als Liste geschrieben ist, etwa <code translate="no" v-pre>[1080p, 4k]</code>, wird von jedem Film eine Kopie in jeder Auflösung darin behalten. Siehe <doc-anchor-trigger to="#a-copy-at-each-of-several-resolutions">eine Kopie in jeder von mehreren Auflösungen</doc-anchor-trigger>.</p>
@@ -844,7 +874,7 @@ for missing episodes</strong> aus, weil zurg die Suche übernimmt.</p>
 <p><strong>Keine Indexer und kein Download-Client nötig.</strong> Wenn Sonarr welche hat, kann es parallel zu zurg etwas herunterladen. Schalte deshalb die automatische Suche bei den Indexern für die Serien aus, um die sich zurg kümmert.</p>
 </li>
 <li>
-<p><strong><code translate="no" v-pre>library_path</code> ist der Ort, an dem Sonarr <code translate="no" v-pre>__magic__</code> sieht.</strong> Es funktioniert genauso wie bei Radarr, einschließlich der Prüfung, dass Sonarr den Download-Ordner von zurg und dessen Stammordner über ein gemeinsames Volume erreicht. Lass ihn weg, wenn Sonarr das Laufwerk an demselben Ort sieht, an dem zurg es einhängt.</p>
+<p><strong><code translate="no" v-pre>library_path</code> ist der Ort, an dem Sonarr <code translate="no" v-pre>__magic__</code> sieht.</strong> Es funktioniert genauso wie bei Radarr, einschließlich der Prüfung, dass Sonarr den Download-Ordner von zurg und seine Stammordner über ein gemeinsames Volume erreicht. Lass ihn weg, wenn Sonarr das Laufwerk an demselben Ort sieht, an dem zurg es einhängt.</p>
 </li>
 </ol>
 <h3 id="what-zurg-asks-sonarr-for">Was zurg bei Sonarr anfragt</h3>
@@ -892,7 +922,7 @@ for missing episodes</strong> aus, weil zurg die Suche übernimmt.</p>
 </ul>
 <h2 id="watching-it-work">Dabei zusehen, wie es arbeitet</h2>
 <p>Der <strong>Acquisition</strong>-Link im Dashboard öffnet <code translate="no" v-pre>/acquisition/</code> auf zurgs eigenem Port.
-Jede Quelle bekommt eine Zeile mit der Anzahl ihrer Titel, die fertig, laufend, wartend, zurückgestellt und in der Warteschlange sind, dazu die Anzahl der Titel, an denen zurg gleichzeitig arbeitet, die Anfragen, die sie gleichzeitig an einen Indexer stellt, und die News-Verbindungen, die deine <code translate="no" v-pre>nzb</code>-Konten erlauben. Darunter hat jede Quelle eine Tabelle mit einer Zeile pro Titel. Eine Zeile zeigt den Status und was ein laufender Titel gerade macht (die Suche, wie viele Ergebnisse bisher bewertet und zugelassen wurden, den gerade geprüften Kandidaten, die Prüfung auf den News-Servern, die Ablage), seine Versuche, das gewählte Release mit der Qualität und dem Score, die die Quelle ihm gegeben hat, wohin es abgelegt wurde, und wann ein wartender Titel das nächste Mal versucht wird. Ein Titel, dessen Releases alle durch sind, nennt den Grund, und die Ablehnungen der Quelle werden nach Regel gezählt: <code translate="no" v-pre>14 refused by the source's own rules (title mismatch 7, quality 5, size 2)</code>. Releases, die wegen ihrer Auflösung abgelehnt werden, ohne die Quelle zu fragen, zählen unter quality. Die Seite aktualisiert sich alle fünf Sekunden selbst. Denselben Stand gibt es unter <code translate="no" v-pre>/acquisition/status.json</code>, dort steht dieser Grund im <code translate="no" v-pre>detail</code> des Titels. Ist keine Quelle aktiviert oder ist Acquisition konfiguriert, aber pausiert, sagt die Seite das und den Grund.</p>
+Jede Quelle bekommt eine Zeile mit der Anzahl ihrer Titel, die fertig, laufend, wartend, zurückgestellt und in der Warteschlange sind, dazu die Anzahl der Titel, an denen zurg gleichzeitig arbeitet, die Anfragen, die zurg gleichzeitig an einen Indexer stellt, und die News-Verbindungen, die deine <code translate="no" v-pre>nzb</code>-Konten erlauben. Darunter hat jede Quelle eine Tabelle mit einer Zeile pro Titel. Eine Zeile zeigt den Status und was ein laufender Titel gerade macht (die Suche, wie viele Ergebnisse bisher bewertet und zugelassen wurden, den gerade geprüften Kandidaten, die Prüfung auf den News-Servern, die Ablage), seine Versuche, das gewählte Release mit der Qualität und dem Score, die die Quelle ihm gegeben hat, wohin es abgelegt wurde, und wann ein wartender Titel das nächste Mal versucht wird. Ein Titel, dessen Releases alle durch sind, nennt den Grund, und die Ablehnungen der Quelle werden nach Regel gezählt: <code translate="no" v-pre>14 refused by the source's own rules (title mismatch 7, quality 5, size 2)</code>. Releases, die wegen ihrer Auflösung abgelehnt werden, ohne die Quelle zu fragen, zählen unter quality. Die Seite aktualisiert sich alle fünf Sekunden selbst. Denselben Stand gibt es unter <code translate="no" v-pre>/acquisition/status.json</code>, dort steht dieser Grund im <code translate="no" v-pre>detail</code> des Titels. Ist keine Quelle aktiviert oder ist Acquisition konfiguriert, aber pausiert, sagt die Seite das und den Grund.</p>
 <p>Für jeden Film, für den ein Release gewählt wird, gibt es eine Zeile im Log, mit der sich messen lässt, wo die Zeit hingeht:</p>
 <div id="watching-it-work-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">Acquisition: chose &lt;release&gt; for &lt;title&gt;: results=143 local_refusals=97 radarr_refusals=1 inspected=2 radarr_calls=3 in 4.2s</code></pre>

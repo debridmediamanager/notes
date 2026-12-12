@@ -5,30 +5,32 @@
 ## 一般 {#general}
 
 - [セットアップを選ぶ](choose-your-setup.md): ルートマップと、DMM、zurg、rex、Kodi、Stremio、Nuvio、Jellyfin/Emby プラグインをいつ使うか
-- [各パーツの役割](glossary.md): DMM、zurg、rex の各パーツと、ガイドに出てくる用語を1行ずつ
-- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): Stremio で表示される緑の画面が何を意味するか、どうすればよいか
-- [Your Real-Debrid API token](real-debrid-api-token.md): 取得方法、DMM と zurg での設定場所、`bad_token` などのエラーの意味
-- [Usenet入門](usenet-for-beginners.md): プロバイダー、インデクサー、NZB、購入が必要なもの、zurg と DMM の関係
-- [A Real-Debrid library in Plex](real-debrid-plex.md): Plex Media Server での zurg の `movies` と `shows` フォルダー、システムごとの設定、よくある問題
-- [Real-Debridをドライブとしてマウントする](../zurg/guides/mount-real-debrid.md): zurg の公開ビルドなら無料、Linux、Windows、Docker に対応
-- [TorBox と Jellyfin](../zurg/guides/torbox-jellyfin.md): zurg のフォルダーか TB zurg プラグイン
-- [Stream Usenet in Plex](../zurg/guides/usenet-plex.md): Plex が再生する間、zurg が各リリースをプロバイダーから読み込みます
-- [debridライブラリをテレビのPlexアプリで見る](../rex/debrid-plex-tv.md): rex を使い、ファイルを保持する Plex サーバーなしで再生します
-- [Sonarr・Radarr 用のインデクサー](../dmm/sonarr-radarr-indexer.md): ダウンロードクライアントとして zurg を使い、DMM の Torznab および Newznab フィードを利用します
-- [ヘルプの入手方法](remote-help.md): zurg と rex のサポート窓口、聞く前に伝える内容、スポンサー向けのリモートサポート
-- [スポンサーシップで得られるもの](sponsorship.md): 特典の一覧と設定場所、または DMM の特典をリクエストボードで獲得する方法
+- [各パーツの役割](glossary.md): DMM、zurg、rex の各パーツと、ガイドに出てくる用語を一行ずつ説明
+- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): Stremio に出る緑の画面が何を意味し、どうすればよいか
+- [Your Real-Debrid API token](real-debrid-api-token.md): 取得場所、DMM と zurg での設定場所、`bad_token` などのエラーの意味
+- [Usenet入門](usenet-for-beginners.md): プロバイダー、インデクサー、NZB、購入が必要なもの、zurg と DMM の役割
+- [A Real-Debrid library in Plex](real-debrid-plex.md): Plex Media Server で zurg の `movies` と `shows` フォルダーを扱う方法（システム別）と、よくある問題
+- [Real-Debridをドライブとしてマウントする](../zurg/guides/mount-real-debrid.md): zurg の公開ビルドなら無料。Linux、Windows、Docker で利用可能
+- [TorBox と Jellyfin](../zurg/guides/torbox-jellyfin.md): zurg のフォルダーを使うか、TB zurg プラグインを使う
+- [Stream Usenet in Plex](../zurg/guides/usenet-plex.md): Plex が再生している間、zurg が各リリースをプロバイダーから読み込む
+- [Stream Usenet in Jellyfin](../zurg/guides/usenet-jellyfin.md): NZB プラグインを使うか、共有マウントを利用する
+- [debridライブラリをテレビのPlexアプリで見る](../rex/debrid-plex-tv.md): rex を使い、ファイルを保持する Plex サーバーなしで視聴する
+- [Sonarr・Radarr 用のインデクサー](../dmm/sonarr-radarr-indexer.md): zurg をダウンロードクライアントにして、DMM の Torznab および Newznab フィードを使う
+- [ヘルプの入手方法](remote-help.md): zurg と rex のサポートの受けかた。質問先、伝えるべき情報、スポンサー向けのリモートサポート
+- [スポンサーシップで得られるもの](sponsorship.md): スポンサー特典の一覧と設定場所。DMM 向けの特典をリクエストボードで獲得する方法
 
 ## DMM
 
-- [DMMとは何か、その使い方](../dmm/index.md): サインイン、検索、リリースのボタン、ライブラリについて
-- [StremioでのDMM](../dmm/stremio.md): DMM Cast アドオンを使ってStremioで視聴する方法と、うまくいかないときの対処法
-- [Debridioと並行してDMM Castを使う](debridio-to-dmm-cast.md): ディスカバリー用アドオンを残したまま、Stremioで特定のリリースを選ぶ方法
-- [ハッシュリスト](../dmm/hashlists.md): 共有リストを見つけ、debridライブラリに追加する方法と、自分のリストを共有する方法
+- [DMMの概要と使い方](../dmm/index.md): サインイン、検索、リリースのボタン、ライブラリについて
+- [Android向けDMM Mobile](../dmm/android.md)（スマートフォン、タブレット、Android TV、Fire TV向け）
+- [StremioでのDMM](../dmm/stremio.md): DMM Cast addonを使ってStremioで視聴する方法と、うまくいかないときの対処法
+- [Debridioと並べてDMM Castを使う](debridio-to-dmm-cast.md): 発見用のアドオンを残したまま、Stremioで特定のリリースを選ぶ方法
+- [ハッシュリスト](../dmm/hashlists.md): 共有リストを見つけ、debridライブラリに追加し、自分のリストを共有する方法
 - [DMMでのTorBox](../dmm/torbox.md): サインイン、各プランでできること、Instant TB、Cast、TorBox ProへのUsenetリリース送信
-- [SafariでのDMMボタン](../dmm/safari.md): MacやiPhone、iPadでユーザースクリプトとして使うブラウザ拡張機能
+- [SafariでのDMMボタン](../dmm/safari.md): Mac、iPhone、iPadでブラウザ拡張機能をユーザースクリプトとして使う方法
 - [DMM経由のSeerr](../dmm/seerr.md)
-- [Sonarr・Radarr用インデクサー](../dmm/sonarr-radarr-indexer.md): DMMのTorznabおよびNewznabフィード
-- [DMMのWanted リスト](../zurg/guides/dmm-wanted.md): DMMで**Want**を押したものをzurgが取得します
+- [Sonarr・Radarr向けインデクサー](../dmm/sonarr-radarr-indexer.md): DMMのTorznabおよびNewznabフィード
+- [DMMのWantedリスト](../zurg/guides/dmm-wanted.md): **Want**を押したものをzurgが取得します
 
 ## zurg
 

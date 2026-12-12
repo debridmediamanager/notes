@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394386935">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416463374">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Jellyfin の機能と対応範囲 | DMM + zurg + rex</title>
     <meta name="title" content="Jellyfin の機能と対応範囲 | DMM + zurg + rex">
-    <meta name="description" content="zurg でマウントした各ライブラリについて、Dashboard → Libraries → Manage library を開きます。これらの設定は、Jellyfin">
+    <meta name="description" content="Usenetライブラリの場合は、NZBプラグインとマウントされたフォルダのどちらかを選んでください。">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/ja/zurg/guides/jellyfin/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ja/zurg/guides/jellyfin/">
     <meta property="og:title" content="Jellyfin の機能と対応範囲 | DMM + zurg + rex">
-    <meta property="og:description" content="zurg でマウントした各ライブラリについて、Dashboard → Libraries → Manage library を開きます。これらの設定は、Jellyfin">
+    <meta property="og:description" content="Usenetライブラリの場合は、NZBプラグインとマウントされたフォルダのどちらかを選んでください。">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="ja_JP">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ja/zurg/guides/jellyfin/">
     <meta name="twitter:title" content="Jellyfin の機能と対応範囲 | DMM + zurg + rex">
-    <meta name="twitter:description" content="zurg でマウントした各ライブラリについて、Dashboard → Libraries → Manage library を開きます。これらの設定は、Jellyfin">
+    <meta name="twitter:description" content="Usenetライブラリの場合は、NZBプラグインとマウントされたフォルダのどちらかを選んでください。">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/ja/zurg/guides/jellyfin.md">
@@ -39,12 +39,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394386935" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416463374" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394386935" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416463374" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394386935" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416463374" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -411,6 +441,7 @@
 
                 <!-- Page content  -->
 <h1 id="jellyfin-features--capabilities">Jellyfin の機能と対応範囲</h1>
+<p>Usenetライブラリの場合は、<a href="../usenet-jellyfin/">NZBプラグインとマウントされたフォルダのどちらかを選んでください</a>。</p>
 <h2 id="scan-settings-for-a-zurg-mount">zurg マウントのスキャン設定</h2>
 <p>zurg でマウントした各ライブラリについて、<strong>Dashboard → Libraries → Manage library</strong> を開きます。これらの設定は、Jellyfin がバックグラウンドでメディアを読み込む頻度を制御します。画像の抽出やイントロ解析は、誰も視聴していなくてもプロバイダーから動画を読み込むことがあります。</p>
 <p><a href="../library-scan-report/">スキャンレポート</a> を実行すると、サーバー上のこれらの設定とタスクのスケジュールを確認できます。</p>

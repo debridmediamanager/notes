@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394319687">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416355748">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,12 +38,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850394319687" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850416355748" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850394319687" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850416355748" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850394319687" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850416355748" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -411,7 +441,8 @@
                 <!-- Page content  -->
 <h1 id="what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid">What indexer should I use in Sonarr and Radarr for debrid?</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">Which indexer to use in Sonarr, Radarr and Prowlarr with a debrid service: DMM's Torznab feeds list only what Real-Debrid, AllDebrid, TorBox and the others already have cached, and zurg is the download client. DMM's Newznab does the same for Usenet. For DMM sponsors.</div>
-<p>Use <strong>DMM&#x27;s Torznab feed</strong> with <strong>zurg</strong> as the download client. The feed lists the releases your debrid service already has cached. Sonarr or Radarr grabs one and zurg puts it in your debrid account. The episode or film is imported a few seconds later. Nothing downloads and a grab never waits on a torrent with no seeders. For Usenet DMM&#x27;s <strong>Newznab</strong> feed does the same job. Both feeds are for <a href="../../guides/sponsorship/">DMM sponsors</a> and take your DMM API key.</p>
+<p>Use <strong>DMM as the indexer</strong> and <strong>zurg as the download client</strong>. DMM searches for releases. zurg receives a grab, adds it to your provider and makes the files available for import. Both features need a <a href="../../guides/sponsorship/">sponsorship</a>.</p>
+<p>For example, a Radarr search with <code translate="no" v-pre>/rd/cached</code> returns releases DMM has recorded as cached on Real-Debrid. With <code translate="no" v-pre>/rd</code> you also see uncached releases. A cache hit describes what DMM knows at search time. The provider still has to accept the grab.</p>
 <h2 id="which-feed">Which feed</h2>
 <p>Each feed is a URL. Put the one for your service in Sonarr, Radarr or Prowlarr:</p>
 <retype-table copy-text="| Your service | URL |
@@ -494,14 +525,19 @@
 <li>Usenet: <a href="../../zurg/guides/sonarr-radarr/">Sonarr and Radarr for Usenet</a>. zurg answers as a SABnzbd.</li>
 </ul>
 <p>With both set up, a grab from the Real-Debrid feed was in Radarr&#x27;s library 10 seconds after it was sent.</p>
+<h2 id="where-did-the-request-stop">Where did the request stop?</h2>
+<ol>
+<li><strong>Search.</strong> Check the indexer history in the app that sent the request. A DMM Torznab <code translate="no" v-pre>429</code> means a request limit was reached. The <a href="https://debridmediamanager.com/torznab">Torznab limits</a> normally allow 20 searches per minute per sponsorship. A key shared by Sonarr and Radarr has one budget. Pause repeated searches and let the window clear before retrying one title.</li>
+<li><strong>Cache.</strong> If the search succeeded but came back empty, compare the same title with and without <code translate="no" v-pre>/cached</code>. A result only on the broader feed means the cached filter excluded it. Check the title, provider and other filters if both are empty.</li>
+<li><strong>Grab.</strong> If the release appeared but the client refused it, compare the download client history and zurg log at the time of the request. Check which service reported the error before changing indexer settings.</li>
+<li><strong>Import.</strong> If the client finished, look at the path reported in the Sonarr or Radarr queue. The importing process needs to see and read that path. In Docker, check the path inside the importing container. See <a href="../../zurg/guides/sonarr-radarr-torrents/">the torrent import walkthrough</a>.</li>
+</ol>
 <h2 id="when-something-is-wrong">When something is wrong</h2>
 <retype-table copy-text="| What you see | What to do |
 |---|---|
 | **Test** says `Invalid API Key` | The DMM API key is wrong or cut short. Copy it again from DMM's [Torznab page](https://debridmediamanager.com/torznab) or [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM also refuses a key whose sponsorship has lapsed. Renew it on gatekeeper. |
 | `Invalid API Key` on the TorBox, Premiumize or Offcloud feed, though the key works on the others | Your key for that service isn't linked. DMM answers `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Link it under **Link a provider key** on the [Torznab page](https://debridmediamanager.com/torznab). |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | The URL ends in `/api`. Sonarr and Radarr add the **API Path** themselves. Remove `/api` from the URL. |
-| A search finds nothing | DMM has no cached release of that title on your service yet. Try the URL without `/cached`, or search the title on [DMM](https://debridmediamanager.com). |
-| Grabs fail or never import | That is the download client. See the troubleshooting on [Sonarr and Radarr with torrents](../zurg/guides/sonarr-radarr-torrents.md). |">
+| `Unable to connect to indexer: Torznab error detected: No such function.` | The URL ends in `/api`. Sonarr and Radarr add the **API Path** themselves. Remove `/api` from the URL. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -522,14 +558,6 @@
 <tr>
 <td><code translate="no" v-pre>Unable to connect to indexer: Torznab error detected: No such function.</code></td>
 <td>The URL ends in <code translate="no" v-pre>/api</code>. Sonarr and Radarr add the <strong>API Path</strong> themselves. Remove <code translate="no" v-pre>/api</code> from the URL.</td>
-</tr>
-<tr>
-<td>A search finds nothing</td>
-<td>DMM has no cached release of that title on your service yet. Try the URL without <code translate="no" v-pre>/cached</code>, or search the title on <a href="https://debridmediamanager.com">DMM</a>.</td>
-</tr>
-<tr>
-<td>Grabs fail or never import</td>
-<td>That is the download client. See the troubleshooting on <a href="../../zurg/guides/sonarr-radarr-torrents/">Sonarr and Radarr with torrents</a>.</td>
 </tr>
 </tbody>
 </table>

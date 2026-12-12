@@ -78,7 +78,7 @@ zurg 的日志会显示 `Loaded NZB <name>: <n> files`，该发布版本会出�
 
 ### 能在 Jellyfin、Emby 或 Infuse 中使用吗？ {#does-it-work-in-jellyfin-emby-or-infuse}
 
-是的。两者读取的是同一个 `movies` 和 `shows` 文件夹。Jellyfin 也可以使用 DMM 的 [Jellyfin 页面](https://debridmediamanager.com/jellyfin) 中提供的 **NZB zurg** 插件，它不需要挂载。
+是的。它们读取的是同一个 `movies` 和 `shows` 文件夹。如果只用 Jellyfin,可以[设置 NZB zurg 插件](usenet-jellyfin.md),无需挂载。
 
 ### 没有 Plex 服务器也能观看吗？ {#can-i-watch-it-without-a-plex-server}
 

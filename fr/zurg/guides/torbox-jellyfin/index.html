@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394364545">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416427580">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394364545" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416427580" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394364545" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416427580" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394364545" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416427580" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -412,21 +442,22 @@
                 <!-- Page content  -->
 <h1 id="whats-the-best-way-to-use-torbox-with-jellyfin">Quelle est la meilleure façon d&#x27;utiliser TorBox avec Jellyfin ?</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">La meilleure façon d'utiliser TorBox avec Jellyfin : le dossier de zurg, monté pour Jellyfin, ou le plugin TB zurg qui place directement votre bibliothèque TorBox dans Jellyfin. Les deux diffusent sans rien télécharger au préalable. Pour les sponsors de DMM disposant d'une offre TorBox payante.</div>
-<p>Utilisez <strong>zurg</strong>. Il affiche votre bibliothèque TorBox comme un dossier contenant <code translate="no" v-pre>movies</code> et <code translate="no" v-pre>shows</code>. Ajoutez ces deux dossiers à Jellyfin comme bibliothèques. Tout ce qui se trouve dans votre compte TorBox peut alors être lu dans toutes les applications Jellyfin. La lecture se fait en streaming depuis TorBox dès que vous appuyez sur lecture, et rien n&#x27;est téléchargé au préalable. zurg prévient aussi Jellyfin quand un nouveau fichier arrive, donc vous n&#x27;avez jamais besoin de lancer un scan à la main.</p>
-<p>Vous n&#x27;utilisez que Jellyfin ? Le plugin <strong>TB zurg</strong> place plutôt votre bibliothèque TorBox directement dans Jellyfin, sans dossier et sans zurg qui tourne à côté.</p>
-<p>Les deux sont accompagnés d&#x27;un <a href="../../../guides/sponsorship/">parrainage DMM</a>. TorBox est présent dans les versions nightly de zurg et absent de la version publique gratuite. Le plugin s&#x27;installe depuis DMM. Les deux nécessitent une offre TorBox payante, car le forfait gratuit de TorBox n&#x27;a pas d&#x27;accès API.</p>
-<retype-table copy-text="| | Dossier zurg | Plugin TB zurg |
+<p>Utilisez <strong>zurg</strong>. Il affiche votre bibliothèque TorBox sous forme de dossier contenant <code translate="no" v-pre>movies</code> et <code translate="no" v-pre>shows</code>. Ajoutez ces deux dossiers à Jellyfin comme bibliothèques. Tout ce qui se trouve dans votre compte TorBox est alors lisible dans toutes les applications Jellyfin. La lecture se fait en streaming depuis TorBox dès que vous appuyez sur lecture, sans rien télécharger au préalable. zurg prévient aussi Jellyfin dès qu&#x27;un nouveau fichier arrive, vous n&#x27;avez donc jamais à lancer de scan à la main.</p>
+<p>Vous n&#x27;utilisez que Jellyfin ? Le plugin <strong>TB zurg</strong> place à la place votre bibliothèque TorBox directement dans Jellyfin, sans dossier ni zurg qui tourne à côté.</p>
+<p>Les deux sont proposés avec un <a href="../../../guides/sponsorship/">parrainage DMM</a>. TorBox est présent dans les versions nightly de zurg et absent de la version publique gratuite. Le plugin s&#x27;installe depuis DMM. Les deux nécessitent un abonnement TorBox payant, car l&#x27;offre gratuite de TorBox n&#x27;a pas d&#x27;accès API.</p>
+<p><strong>Vous cherchez un titre que vous n&#x27;avez pas encore ajouté ?</strong> Le plugin affiche votre bibliothèque TorBox. Pour trouver une nouvelle sortie, faites une recherche dans <a href="../../../dmm/torbox/">DMM</a>, choisissez <strong>Instant TB</strong> sur une sortie en cache et vérifiez qu&#x27;elle apparaît dans TorBox. Lancez ensuite <strong>Sync TorBox library</strong> dans Jellyfin, ou attendez la prochaine synchronisation. Avec un dossier monté, zurg peut prévenir Jellyfin dès que le dossier change.</p>
+<retype-table copy-text="| | Dossier de zurg | Plugin TB zurg |
 |---|---|---|
 | Ce qui tourne | zurg à côté de Jellyfin | Uniquement Jellyfin |
 | Les autres applications peuvent lire la bibliothèque (Plex, Infuse, Sonarr et Radarr) | Oui | Non |
-| Les nouveaux téléchargements TorBox arrivent dans Jellyfin | zurg prévient Jellyfin immédiatement | À la synchronisation suivante, toutes les six heures |
-| Nécessite | Jellyfin sur la même machine que zurg | Jellyfin 12 |">
+| Les nouveaux téléchargements TorBox arrivent dans Jellyfin | zurg prévient Jellyfin immédiatement | À la prochaine synchronisation, toutes les six heures |
+| Prérequis | Jellyfin sur la même machine que zurg | Jellyfin 12 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th> </th>
-<th>Dossier zurg</th>
+<th>Dossier de zurg</th>
 <th>Plugin TB zurg</th>
 </tr>
 </thead>
@@ -444,10 +475,10 @@
 <tr>
 <td>Les nouveaux téléchargements TorBox arrivent dans Jellyfin</td>
 <td>zurg prévient Jellyfin immédiatement</td>
-<td>À la synchronisation suivante, toutes les six heures</td>
+<td>À la prochaine synchronisation, toutes les six heures</td>
 </tr>
 <tr>
-<td>Nécessite</td>
+<td>Prérequis</td>
 <td>Jellyfin sur la même machine que zurg</td>
 <td>Jellyfin 12</td>
 </tr>
@@ -551,12 +582,12 @@
 <h2 id="when-something-is-wrong">Quand quelque chose ne va pas</h2>
 <retype-table copy-text="| Ce que vous voyez | Quoi faire |
 |---|---|
-| Log zurg : `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` et `Account torbox refused zurg (the account's plan does not include API access)` | Cette clé est sur le forfait gratuit de TorBox, ou votre forfait payant est arrivé à échéance. Renouvelez-le sur TorBox. zurg réessaie tout seul. |
-| Les bibliothèques de Jellyfin sont vides | zurg est encore en train de lire votre bibliothèque TorBox. Attendez que `http://localhost:9999/ready` affiche `ready`, puis appuyez sur **Scan All Libraries** sous **Dashboard**, **Libraries**. |
-| Log zurg : `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin voit le dossier de zurg à un autre chemin que zurg. Cela arrive avec Jellyfin sous Docker. Donnez à son conteneur le dossier au même chemin, comme à l'étape 2. |
-| Log zurg : `Jellyfin server is busy` | Jellyfin est en plein milieu d'une analyse. Rien à faire. zurg réessaie quand elle est terminée. |
-| Jellyfin affiche `Unknown Quick Connect code` | Le code a été mal tapé ou il a expiré. Appuyez à nouveau sur **Start QuickConnect** dans zurg et utilisez le nouveau code. |
-| Un nouveau téléchargement TorBox n'apparaît pas dans **TorBox Movies** | Le plugin synchronise toutes les six heures. Lancez **Sync TorBox library** sous **Scheduled Tasks** pour synchroniser tout de suite. |">
+| Log zurg : `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` et `Account torbox refused zurg (the account's plan does not include API access)` | Cette clé est sur le forfait gratuit de TorBox, ou votre forfait payant est expiré. Renouvelez-le sur TorBox. zurg refait la demande tout seul. |
+| Les bibliothèques de Jellyfin sont vides | zurg lit encore votre bibliothèque TorBox. Attendez que `http://localhost:9999/ready` affiche `ready`, puis appuyez sur **Scan All Libraries** sous **Dashboard**, **Libraries**. |
+| Log zurg : `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin voit le dossier de zurg à un autre chemin que zurg. Cela arrive avec Jellyfin dans Docker. Donnez à son conteneur le dossier au même chemin, comme à l'étape 2. |
+| Log zurg : `Jellyfin server is busy` | Jellyfin est en train de faire un scan. Rien à faire. zurg réessaie quand il a fini. |
+| Jellyfin affiche `Unknown Quick Connect code` | Le code a été mal saisi ou a expiré. Appuyez à nouveau sur **Start QuickConnect** dans zurg et utilisez le nouveau code. |
+| Un nouveau téléchargement TorBox n'apparaît pas dans **TorBox Movies** | Le plugin se synchronise toutes les six heures. Lancez **Sync TorBox library** sous **Scheduled Tasks** pour synchroniser maintenant. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -568,33 +599,34 @@
 <tbody>
 <tr>
 <td>Log zurg : <code translate="no" v-pre>YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.</code> et <code translate="no" v-pre>Account torbox refused zurg (the account's plan does not include API access)</code></td>
-<td>Cette clé est sur le forfait gratuit de TorBox, ou votre forfait payant est arrivé à échéance. Renouvelez-le sur TorBox. zurg réessaie tout seul.</td>
+<td>Cette clé est sur le forfait gratuit de TorBox, ou votre forfait payant est expiré. Renouvelez-le sur TorBox. zurg refait la demande tout seul.</td>
 </tr>
 <tr>
 <td>Les bibliothèques de Jellyfin sont vides</td>
-<td>zurg est encore en train de lire votre bibliothèque TorBox. Attendez que <code translate="no" v-pre>http://localhost:9999/ready</code> affiche <code translate="no" v-pre>ready</code>, puis appuyez sur <strong>Scan All Libraries</strong> sous <strong>Dashboard</strong>, <strong>Libraries</strong>.</td>
+<td>zurg lit encore votre bibliothèque TorBox. Attendez que <code translate="no" v-pre>http://localhost:9999/ready</code> affiche <code translate="no" v-pre>ready</code>, puis appuyez sur <strong>Scan All Libraries</strong> sous <strong>Dashboard</strong>, <strong>Libraries</strong>.</td>
 </tr>
 <tr>
 <td>Log zurg : <code translate="no" v-pre>No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)</code></td>
-<td>Jellyfin voit le dossier de zurg à un autre chemin que zurg. Cela arrive avec Jellyfin sous Docker. Donnez à son conteneur le dossier au même chemin, comme à l&#x27;étape 2.</td>
+<td>Jellyfin voit le dossier de zurg à un autre chemin que zurg. Cela arrive avec Jellyfin dans Docker. Donnez à son conteneur le dossier au même chemin, comme à l&#x27;étape 2.</td>
 </tr>
 <tr>
 <td>Log zurg : <code translate="no" v-pre>Jellyfin server is busy</code></td>
-<td>Jellyfin est en plein milieu d&#x27;une analyse. Rien à faire. zurg réessaie quand elle est terminée.</td>
+<td>Jellyfin est en train de faire un scan. Rien à faire. zurg réessaie quand il a fini.</td>
 </tr>
 <tr>
 <td>Jellyfin affiche <code translate="no" v-pre>Unknown Quick Connect code</code></td>
-<td>Le code a été mal tapé ou il a expiré. Appuyez à nouveau sur <strong>Start QuickConnect</strong> dans zurg et utilisez le nouveau code.</td>
+<td>Le code a été mal saisi ou a expiré. Appuyez à nouveau sur <strong>Start QuickConnect</strong> dans zurg et utilisez le nouveau code.</td>
 </tr>
 <tr>
 <td>Un nouveau téléchargement TorBox n&#x27;apparaît pas dans <strong>TorBox Movies</strong></td>
-<td>Le plugin synchronise toutes les six heures. Lancez <strong>Sync TorBox library</strong> sous <strong>Scheduled Tasks</strong> pour synchroniser tout de suite.</td>
+<td>Le plugin se synchronise toutes les six heures. Lancez <strong>Sync TorBox library</strong> sous <strong>Scheduled Tasks</strong> pour synchroniser maintenant.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>TorBox est-il en panne ? Consultez <a href="https://debridmediamanager.com/is-torbox-down-or-just-me">Is TorBox Down Or Just Me?</a> Toujours bloqué ? Posez la question dans le forum <strong>zurg-support</strong> sur <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. <a href="../../../guides/remote-help/">Obtenir de l&#x27;aide</a> indique quoi inclure.</p>
+<p>Si un scan coïncide avec un <code translate="no" v-pre>429</code>, vérifiez quel service l&#x27;a renvoyé. Pour TorBox, consultez <a href="../../providers/torbox-limits/">les limites du fournisseur</a> et <a href="../jellyfin/">les paramètres de scan en arrière-plan de Jellyfin</a> avant de lancer un autre scan.</p>
+<p>TorBox est-il lui-même en panne ? Consultez <a href="https://debridmediamanager.com/is-torbox-down-or-just-me">Is TorBox Down Or Just Me?</a>. Toujours bloqué ? Posez la question dans le forum <strong>zurg-support</strong> sur <a href="https://discord.com/invite/7u4YjMThXP">Discord</a>. <a href="../../../guides/remote-help/">Obtenir de l&#x27;aide</a> indique ce qu&#x27;il faut inclure.</p>
 <h2 id="questions">Questions</h2>
 <h3 id="is-torbox-in-the-free-zurg">TorBox fait-il partie de zurg gratuit ?</h3>
 <p>Non. Le zurg public gratuit ne fonctionne qu&#x27;avec Real-Debrid. TorBox est présent dans les versions nightly réservées aux sponsors, de même que le plugin zurg TB. <a href="../../../guides/sponsorship/">Ce qu&#x27;un sponsoring vous apporte</a> détaille le reste.</p>

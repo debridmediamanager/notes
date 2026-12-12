@@ -1,5 +1,7 @@
 # Jellyfin-Funktionen & Möglichkeiten {#jellyfin-features--capabilities}
 
+Für eine Usenet-Bibliothek: [Wähle zwischen dem NZB-Plugin und einem eingebundenen Ordner](usenet-jellyfin.md).
+
 ## Scan-Einstellungen für ein zurg-Mount {#scan-settings-for-a-zurg-mount}
 
 Öffne für jede Bibliothek, die von zurg gespeist wird, **Dashboard → Libraries → Manage library**. Diese Einstellungen steuern, wie oft Jellyfin Medien im Hintergrund einliest. Die Extraktion von Bildern und die Intro-Analyse können Videos von deinem Anbieter lesen, auch wenn gerade niemand zuschaut.

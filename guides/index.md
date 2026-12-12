@@ -13,6 +13,7 @@ Every guide on this site, by project.
 - [Mount Real-Debrid as a drive](../zurg/guides/mount-real-debrid.md): free with zurg's public build, on Linux, Windows and Docker
 - [TorBox with Jellyfin](../zurg/guides/torbox-jellyfin.md): zurg's folder or the TB zurg plugin
 - [Stream Usenet in Plex](../zurg/guides/usenet-plex.md): zurg reads each release from your provider while Plex plays it
+- [Stream Usenet in Jellyfin](../zurg/guides/usenet-jellyfin.md) with the NZB plugin or a shared mount
 - [Debrid library in Plex on your TV](../rex/debrid-plex-tv.md): rex, with no Plex server holding the files
 - [Indexer for Sonarr and Radarr](../dmm/sonarr-radarr-indexer.md): DMM's Torznab and Newznab feeds with zurg as the download client
 - [Getting help](remote-help.md) with zurg and rex: where to ask, what to include, and remote help for sponsors
@@ -21,6 +22,7 @@ Every guide on this site, by project.
 ## DMM
 
 - [What DMM is and how to use it](../dmm/index.md): sign in, search, the buttons on a release and your library
+- [DMM Mobile for Android](../dmm/android.md) for phones, tablets, Android TV and Fire TV
 - [DMM in Stremio](../dmm/stremio.md): watch in Stremio with the DMM Cast addon, and what to do when it goes wrong
 - [Try DMM Cast alongside Debridio](debridio-to-dmm-cast.md) to pick a specific release in Stremio while keeping your discovery addon.
 - [Hash lists](../dmm/hashlists.md): find shared lists, add them to your debrid library, share your own

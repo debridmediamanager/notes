@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394419022">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416515684">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850394419022" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850416515684" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850416515684" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850416515684" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -412,7 +442,8 @@
                 <!-- Page content  -->
 <h1 id="what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid">我在 Sonarr 和 Radarr 里该为 debrid 用哪个 indexer？</h1>
 <div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">在 Sonarr、Radarr 和 Prowlarr 中配合 debrid 服务使用哪个索引器:DMM 的 Torznab 源只列出 Real-Debrid、AllDebrid、TorBox 等服务已经缓存好的内容,而 zurg 是下载客户端。DMM 的 Newznab 对 Usenet 做的也是同样的事。仅供 DMM 赞助者使用。</div>
-<p><strong>DMM 的 Torznab 源</strong>配合 <strong>zurg</strong> 作为下载客户端来使用。源里列出的是你的 debrid 服务已经缓存好的资源。Sonarr 或 Radarr 抓取其中一个,zurg 再把它放进你的 debrid 账户。几秒钟后,剧集或电影就会被导入。没有任何下载过程,抓取也不会因为某个种子没有做种者而等待。至于 Usenet,DMM 的 <strong>Newznab 源</strong>做的是同样的事。这两个源都面向 <a href="../../guides/sponsorship/">DMM 赞助者</a>开放,并且需要你的 DMM API key。</p>
+<p><strong>DMM 作为索引器</strong>,<strong>zurg 作为下载客户端</strong>。DMM 负责搜索资源,zurg 接收抓取请求,将其添加到你的服务商,并让文件可供导入。这两项功能都需要<a href="../../guides/sponsorship/">赞助</a>。</p>
+<p>例如,Radarr 使用 <code translate="no" v-pre>/rd/cached</code> 搜索时,会返回 DMM 记录为已在 Real-Debrid 上缓存的资源。使用 <code translate="no" v-pre>/rd</code> 时,你还能看到未缓存的资源。缓存命中只反映搜索时 DMM 所掌握的情况,服务商仍然需要接受这次抓取请求。</p>
 <h2 id="which-feed">用哪个 feed</h2>
 <p>每个订阅源都是一个 URL。把对应你服务的那个填到 Sonarr、Radarr 或 Prowlarr 里：</p>
 <retype-table copy-text="| 你的服务 | URL |
@@ -495,48 +526,45 @@
 <li>Usenet:<a href="../../zurg/guides/sonarr-radarr/">Sonarr 和 Radarr 使用 Usenet</a>。zurg 会模拟成 SABnzbd。</li>
 </ul>
 <p>两者都设置好之后,从 Real-Debrid feed 抓取的资源在发送 10 秒后就已经出现在 Radarr 的库中了。</p>
+<h2 id="where-did-the-request-stop">请求停在哪里了？</h2>
+<ol>
+<li><strong>搜索。</strong> 在发送请求的应用中检查索引器历史记录。DMM 的 Torznab <code translate="no" v-pre>429</code> 表示已达到请求上限。<a href="https://debridmediamanager.com/torznab">Torznab 限制</a>通常为每个赞助方每分钟 20 次搜索。Sonarr 和 Radarr 共用的密钥只有一份额度。请暂停重复搜索,等待时间窗口恢复后,再重试单个标题。</li>
+<li><strong>缓存。</strong> 如果搜索成功但结果为空,请对比同一标题在带和不带 <code translate="no" v-pre>/cached</code> 时的结果。如果只有更宽泛的源中有结果,说明缓存过滤器排除了它。如果两者都为空,请检查标题、提供商和其他过滤条件。</li>
+<li><strong>抓取。</strong> 如果资源出现了但客户端拒绝了它,请对比请求发出时的下载客户端历史记录和 zurg 日志。在修改索引器设置之前,先确认是哪个服务报的错。</li>
+<li><strong>导入。</strong> 如果客户端已完成下载,请查看 Sonarr 或 Radarr 队列中报告的路径。负责导入的进程需要能看到并读取该路径。在 Docker 中,请检查导入容器内的路径。参见<a href="../../zurg/guides/sonarr-radarr-torrents/">种子导入教程</a>。</li>
+</ol>
 <h2 id="when-something-is-wrong">出现问题时</h2>
-<retype-table copy-text="| 你看到的情况 | 解决办法 |
+<retype-table copy-text="| 你看到的 | 该怎么做 |
 |---|---|
-| **Test** says `Invalid API Key` | DMM API key 有误或被截断。请从 DMM 的 [Torznab 页面](https://debridmediamanager.com/torznab) 或 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 重新复制一次。如果赞助已过期，DMM 也会拒绝该密钥，请在 gatekeeper 上续费。 |
-| TorBox、Premiumize 或 Offcloud 的 feed 显示 `Invalid API Key`，但其他 feed 的密钥可以正常使用 | 该服务的密钥尚未绑定。DMM 会返回 `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.`。请在 [Torznab 页面](https://debridmediamanager.com/torznab) 的 **Link a provider key** 下完成绑定。 |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | URL 以 `/api` 结尾。Sonarr 和 Radarr 会自己添加 **API Path**。请从 URL 中删除 `/api`。 |
-| 搜索没有结果 | DMM 在你的服务上还没有该标题的缓存资源。可以尝试去掉 URL 中的 `/cached` 再试，或者直接在 [DMM](https://debridmediamanager.com) 上搜索该标题。 |
-| 抓取失败或始终无法导入 | 问题出在下载客户端。请参阅 [Sonarr 和 Radarr 的 torrent 设置](../zurg/guides/sonarr-radarr-torrents.md) 中的故障排除内容。 |">
+| **Test** 显示 `Invalid API Key` | DMM 的 API key 不对，或者被截断了。请从 DMM 的 [Torznab 页面](https://debridmediamanager.com/torznab) 或 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 重新复制一次。DMM 也会拒绝赞助已过期的 key，请到 gatekeeper 续费。 |
+| TorBox、Premiumize 或 Offcloud 源报 `Invalid API Key`，但其他源的 key 正常 | 该服务的 key 没有关联。DMM 会返回 `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.`。请到 [Torznab 页面](https://debridmediamanager.com/torznab) 的 **Link a provider key** 下面关联它。 |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | URL 末尾是 `/api`。Sonarr 和 Radarr 会自己添加 **API Path**。请从 URL 中删除 `/api`。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>你看到的情况</th>
-<th>解决办法</th>
+<th>你看到的</th>
+<th>该怎么做</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Test</strong> says <code translate="no" v-pre>Invalid API Key</code></td>
-<td>DMM API key 有误或被截断。请从 DMM 的 <a href="https://debridmediamanager.com/torznab">Torznab 页面</a> 或 <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a> 重新复制一次。如果赞助已过期，DMM 也会拒绝该密钥，请在 gatekeeper 上续费。</td>
+<td><strong>Test</strong> 显示 <code translate="no" v-pre>Invalid API Key</code></td>
+<td>DMM 的 API key 不对，或者被截断了。请从 DMM 的 <a href="https://debridmediamanager.com/torznab">Torznab 页面</a> 或 <a href="https://gatekeeper.debridmediamanager.com/">gatekeeper</a> 重新复制一次。DMM 也会拒绝赞助已过期的 key，请到 gatekeeper 续费。</td>
 </tr>
 <tr>
-<td>TorBox、Premiumize 或 Offcloud 的 feed 显示 <code translate="no" v-pre>Invalid API Key</code>，但其他 feed 的密钥可以正常使用</td>
-<td>该服务的密钥尚未绑定。DMM 会返回 <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code>。请在 <a href="https://debridmediamanager.com/torznab">Torznab 页面</a> 的 <strong>Link a provider key</strong> 下完成绑定。</td>
+<td>TorBox、Premiumize 或 Offcloud 源报 <code translate="no" v-pre>Invalid API Key</code>，但其他源的 key 正常</td>
+<td>该服务的 key 没有关联。DMM 会返回 <code translate="no" v-pre>No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.</code>。请到 <a href="https://debridmediamanager.com/torznab">Torznab 页面</a> 的 <strong>Link a provider key</strong> 下面关联它。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Unable to connect to indexer: Torznab error detected: No such function.</code></td>
-<td>URL 以 <code translate="no" v-pre>/api</code> 结尾。Sonarr 和 Radarr 会自己添加 <strong>API Path</strong>。请从 URL 中删除 <code translate="no" v-pre>/api</code>。</td>
-</tr>
-<tr>
-<td>搜索没有结果</td>
-<td>DMM 在你的服务上还没有该标题的缓存资源。可以尝试去掉 URL 中的 <code translate="no" v-pre>/cached</code> 再试，或者直接在 <a href="https://debridmediamanager.com">DMM</a> 上搜索该标题。</td>
-</tr>
-<tr>
-<td>抓取失败或始终无法导入</td>
-<td>问题出在下载客户端。请参阅 <a href="../../zurg/guides/sonarr-radarr-torrents/">Sonarr 和 Radarr 的 torrent 设置</a> 中的故障排除内容。</td>
+<td>URL 末尾是 <code translate="no" v-pre>/api</code>。Sonarr 和 Radarr 会自己添加 <strong>API Path</strong>。请从 URL 中删除 <code translate="no" v-pre>/api</code>。</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>还是解决不了？请到 <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 的 <strong>dmm-support</strong> 论坛提问。<a href="../../guides/remote-help/">获取帮助</a> 中写明了需要提供哪些信息。</p>
+<p>还是解决不了？请到 <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> 的 <strong>dmm-support</strong> 论坛提问。<a href="../../guides/remote-help/">获取帮助</a> 里写了需要提供哪些信息。</p>
 <h2 id="questions">常见问题</h2>
 <h3 id="do-i-need-prowlarr">我需要 Prowlarr 吗？</h3>
 <p>不。直接把订阅源加到 Sonarr 和 Radarr 里。Prowlarr 只是省得你输两遍而已。</p>

@@ -1,6 +1,8 @@
 # Sonarr と Radarr で debrid に使うインデクサーはどれがいい？ {#what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid}
 
-**DMM の Torznab フィード**を、ダウンロードクライアントの **zurg** と組み合わせて使います。このフィードには、お使いの debrid サービスにすでにキャッシュされているリリースが並びます。Sonarr または Radarr がリリースを取得すると、zurg がそれを debrid アカウントに保存します。数秒後にエピソードや映画がインポートされます。何もダウンロードされず、シーダーがいないトレントを待つこともありません。Usenet の場合は、DMM の **Newznab** フィードが同じ役割を果たします。どちらのフィードも [DMM スポンサー](../guides/sponsorship.md)向けで、DMM API キーが必要です。
+**DMM をインデクサーとして、zurg をダウンロードクライアントとして使います。** DMM がリリースを検索します。zurg は grab を受け取り、プロバイダーに追加して、インポート用にファイルを利用できるようにします。どちらの機能も [スポンサーシップ](../guides/sponsorship.md) が必要です。
+
+たとえば、Radarr の検索で `/rd/cached` を使うと、DMM が Real-Debrid 上でキャッシュ済みと記録しているリリースが返されます。`/rd` を使うと、キャッシュされていないリリースも表示されます。キャッシュヒットは、検索時点で DMM が把握している状態を示すものです。それでも、grab はプロバイダーに受け付けられる必要があります。
 
 ## どのフィード？ {#which-feed}
 
@@ -49,17 +51,22 @@ Usenet の場合は、手順 2 で **Newznab** を選び、URL に `https://debr
 
 両方を設定すると、Real-Debrid フィードから取得したものが、送信から 10 秒後には Radarr のライブラリに入っていました。
 
+## リクエストはどこで止まったの？ {#where-did-the-request-stop}
+
+1. **検索。** リクエストを送ったアプリのインデクサー履歴を確認してください。DMM の Torznab で `429` が出ている場合、リクエストの上限に達しています。[Torznab の制限](https://debridmediamanager.com/torznab)では、通常、スポンサーシップごとに 1 分あたり 20 回の検索が許可されています。Sonarr と Radarr で同じキーを共有している場合、両方で 1 つの枠を使います。同じ検索を繰り返すのはやめて、時間枠があくまで待ってから、1 つのタイトルで再試行してください。
+2. **キャッシュ。** 検索は成功したものの結果が空だった場合は、同じタイトルを `/cached` あり・なしで比べてください。広い方のフィードにだけ結果があるなら、キャッシュのフィルターで除外されていたことになります。両方とも空なら、タイトル、プロバイダー、その他のフィルターを確認してください。
+3. **取得。** リリースは見つかったのにクライアントが受け付けなかった場合は、リクエストした時点のダウンロードクライアントの履歴と zurg のログを比べてください。インデクサーの設定を変える前に、どのサービスがエラーを報告したのかを確認しましょう。
+4. **インポート。** クライアントでの取得が終わっているなら、Sonarr または Radarr のキューに表示されているパスを確認してください。インポートを行うプロセスからそのパスが見えて、読める必要があります。Docker を使っている場合は、インポートを行うコンテナの内側のパスを確認してください。詳しくは [torrent インポートの手順](../zurg/guides/sonarr-radarr-torrents.md) を参照してください。
+
 ## 問題が起きたとき {#when-something-is-wrong}
 
-| 表示される内容 | 対処法 |
+| 表示内容 | 対処法 |
 |---|---|
-| **Test** で `Invalid API Key` と出る | DMM の API キーが間違っているか、途中で切れています。[DMM の Torznab ページ](https://debridmediamanager.com/torznab)か [gatekeeper](https://gatekeeper.debridmediamanager.com/) からキーをコピーし直してください。スポンサーシップの期限が切れたキーも DMM は受け付けません。その場合は gatekeeper で更新してください。 |
-| 他のフィードでは動くのに、TorBox・Premiumize・Offcloud のフィードで `Invalid API Key` と出る | そのサービスのキーが連携されていません。DMM は `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` と返します。[Torznab ページ](https://debridmediamanager.com/torznab)の **Link a provider key** からリンクしてください。 |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | URL が `/api` で終わっています。Sonarr と Radarr は **API Path** を自分で追加します。URL から `/api` を削除してください。 |
-| 検索しても何も見つからない | そのサービスには、そのタイトルのキャッシュ済みリリースがまだ DMM にありません。`/cached` を付けない URL で試すか、[DMM](https://debridmediamanager.com) でタイトルを検索してください。 |
-| Grab に失敗する、またはインポートされない | ダウンロードクライアント側の問題です。[Sonarr と Radarr で torrent を使う](../zurg/guides/sonarr-radarr-torrents.md)のトラブルシューティングを確認してください。 |
+| **Test** で `Invalid API Key` と出る | DMM の API キーが間違っているか、途中で切れています。DMM の [Torznab ページ](https://debridmediamanager.com/torznab) または [gatekeeper](https://gatekeeper.debridmediamanager.com/) からキーをコピーし直してください。スポンサーシップが切れているキーも DMM は拒否します。gatekeeper で更新してください。 |
+| 他のフィードでは動くのに、TorBox、Premiumize、Offcloud のフィードで `Invalid API Key` と出る | そのサービスのキーが紐付けられていません。DMM は `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` と応答します。[Torznab ページ](https://debridmediamanager.com/torznab) の **Link a provider key** から紐付けてください。 |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | URL が `/api` で終わっています。Sonarr と Radarr は **API Path** を自動で追加します。URL から `/api` を削除してください。 |
 
-それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **dmm-support** フォーラムで聞いてください。[ヘルプの頼み方](../guides/remote-help.md)に、何を含めればよいかが書かれています。
+それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **dmm-support** フォーラムで質問してください。何を伝えればよいかは [ヘルプの入手方法](../guides/remote-help.md) に書かれています。
 
 ## よくある質問 {#questions}
 

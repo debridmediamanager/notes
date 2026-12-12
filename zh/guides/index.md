@@ -4,31 +4,33 @@
 
 ## 概述 {#general}
 
-- [选择你的设置](choose-your-setup.md)：路线图，以及什么时候用 DMM、zurg、rex、Kodi、Stremio、Nuvio 或 Jellyfin/Emby 插件
-- [每个组件的作用](glossary.md)：DMM、zurg 和 rex 的每个组件，以及指南里用到的词，每个都一行说明
-- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md)：Stremio 里那个绿色画面是什么意思，该怎么办
-- [你的 Real-Debrid API token](real-debrid-api-token.md)：在哪里获取、DMM 和 zurg 在哪里填入，以及 `bad_token` 等错误是什么意思
-- [Usenet 新手入门](usenet-for-beginners.md)：provider、indexer 和 NZB，需要买什么，以及 zurg 和 DMM 怎么配合
-- [在 Plex 中使用 Real-Debrid 库](real-debrid-plex.md)：各系统下 Plex Media Server 中 zurg 的 `movies` 和 `shows` 文件夹，以及常见问题
-- [把 Real-Debrid 挂载为硬盘](../zurg/guides/mount-real-debrid.md)：使用 zurg 的公开版本免费，适用于 Linux、Windows 和 Docker
-- [在 Jellyfin 中使用 TorBox](../zurg/guides/torbox-jellyfin.md)：使用 zurg 的文件夹，或使用 TB zurg 插件
-- [在 Plex 中串流 Usenet](../zurg/guides/usenet-plex.md)：Plex 播放时，zurg 从你的 provider 逐个读取每个发布内容
-- [在电视上用 Plex 播放 debrid 库](../rex/debrid-plex-tv.md)：使用 rex，不需要 Plex 服务器保存文件
-- [给 Sonarr 和 Radarr 用的 Indexer](../dmm/sonarr-radarr-indexer.md)：DMM 的 Torznab 和 Newznab 订阅源，以 zurg 作为下载客户端
-- [获取 zurg 和 rex 的帮助](remote-help.md)：在哪里提问、需要提供什么信息，以及赞助者的远程帮助
-- [赞助能得到什么](sponsorship.md)：每项福利以及在哪里设置，或在请求板上如何获得 DMM 的相关福利
+- [选择你的设置](choose-your-setup.md)：路线图，以及何时使用 DMM、zurg、rex、Kodi、Stremio、Nuvio 或 Jellyfin/Emby 插件
+- [每个组件的作用](glossary.md)：DMM、zurg 和 rex 的每个组件及指南中词汇的一句话说明
+- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md)：Stremio 里那个绿色提示是什么意思，以及该怎么办
+- [你的 Real-Debrid API token](real-debrid-api-token.md)：在哪里获取、DMM 和 zurg 在哪里填写，以及 `bad_token` 等错误是什么意思
+- [Usenet 新手入门](usenet-for-beginners.md)：提供商、索引站和 NZB，你需要购买什么，以及 zurg 和 DMM 如何配合
+- [在 Plex 中使用 Real-Debrid 库](real-debrid-plex.md)：Plex Media Server 中 zurg 的 `movies` 和 `shows` 文件夹（按系统划分），以及常见问题
+- [将 Real-Debrid 挂载为磁盘](../zurg/guides/mount-real-debrid.md)：使用 zurg 的公开版本免费实现，适用于 Linux、Windows 和 Docker
+- [在 Jellyfin 中使用 TorBox](../zurg/guides/torbox-jellyfin.md)：zurg 的文件夹或 TB zurg 插件
+- [在 Plex 中串流 Usenet](../zurg/guides/usenet-plex.md)：Plex 播放时，zurg 从你的提供商读取每个发布内容
+- [在 Jellyfin 中串流 Usenet](../zurg/guides/usenet-jellyfin.md)：使用 NZB 插件或共享挂载
+- [在电视上通过 Plex 观看 debrid 库](../rex/debrid-plex-tv.md)：使用 rex，文件不存放在 Plex 服务器上
+- [用于 Sonarr 和 Radarr 的索引站](../dmm/sonarr-radarr-indexer.md)：DMM 的 Torznab 和 Newznab 订阅源，以 zurg 作为下载客户端
+- [获取帮助](remote-help.md)：zurg 和 rex 的求助渠道、提问时需要提供的信息，以及赞助者的远程帮助
+- [赞助能获得什么](sponsorship.md)：每项福利及其设置位置，或如何在请求板上获得 DMM 相关福利
 
 ## DMM
 
-- [DMM 是什么，以及如何使用](../dmm/index.md)：登录、搜索、资源上的按钮以及你的库
-- [在 Stremio 中使用 DMM](../dmm/stremio.md)：通过 DMM Cast 插件在 Stremio 中观看，以及出问题时该怎么办
-- [将 DMM Cast 与 Debridio 一起使用](debridio-to-dmm-cast.md)：在保留发现类插件的同时，在 Stremio 中选择特定资源
-- [哈希列表](../dmm/hashlists.md)：查找共享列表，将其添加到你的 debrid 库，以及分享你自己的列表
-- [DMM 中的 TorBox](../dmm/torbox.md)：登录，各套餐的功能，Instant TB，Cast，以及将 Usenet 资源发送到 TorBox Pro
-- [Safari 中的 DMM 按钮](../dmm/safari.md)：在 Mac、iPhone 和 iPad 上以用户脚本方式使用浏览器扩展
+- [DMM 的功能与使用方法](../dmm/index.md):登录、搜索、版本上的按钮以及你的库
+- [Android 版 DMM Mobile](../dmm/android.md),适用于手机、平板、Android TV 和 Fire TV
+- [在 Stremio 中使用 DMM](../dmm/stremio.md):通过 DMM Cast 插件在 Stremio 中观看,以及出问题时怎么办
+- [同时使用 DMM Cast 和 Debridio](debridio-to-dmm-cast.md),在 Stremio 中选择特定版本,同时保留你的发现插件。
+- [Hash 列表](../dmm/hashlists.md):查找共享列表、将其添加到你的 debrid 库,以及分享你自己的列表
+- [DMM 中的 TorBox](../dmm/torbox.md):登录、各套餐的功能区别、Instant TB、Cast,以及将 Usenet 版本发送到 TorBox Pro
+- [Safari 中的 DMM 按钮](../dmm/safari.md):在 Mac、iPhone 和 iPad 上以用户脚本形式使用浏览器扩展
 - [通过 DMM 使用 Seerr](../dmm/seerr.md)
-- [用于 Sonarr 和 Radarr 的索引器](../dmm/sonarr-radarr-indexer.md)：DMM 的 Torznab 和 Newznab 订阅源
-- [DMM Wanted 列表](../zurg/guides/dmm-wanted.md)：zurg 会获取你点击 **Want** 的内容
+- [用于 Sonarr 和 Radarr 的索引器](../dmm/sonarr-radarr-indexer.md):DMM 的 Torznab 和 Newznab 订阅源
+- [DMM Wanted 列表](../zurg/guides/dmm-wanted.md):zurg 会获取你点击 **Want** 的内容
 
 ## zurg
 

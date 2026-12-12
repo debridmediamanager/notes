@@ -1,5 +1,7 @@
 # Funciones y capacidades de Jellyfin {#jellyfin-features--capabilities}
 
+Para una biblioteca de Usenet, [elige entre el plugin de NZB y una carpeta montada](usenet-jellyfin.md).
+
 ## Ajustes de escaneo para un montaje de zurg {#scan-settings-for-a-zurg-mount}
 
 Para cada biblioteca respaldada por zurg, abre **Dashboard → Libraries → Manage library**. Estos ajustes controlan con qué frecuencia Jellyfin lee los medios en segundo plano. La extracción de imágenes y el análisis de intros pueden leer vídeo de tu proveedor aunque nadie esté viendo nada.

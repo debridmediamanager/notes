@@ -78,7 +78,7 @@
 
 ### Работает ли это в Jellyfin, Emby или Infuse? {#does-it-work-in-jellyfin-emby-or-infuse}
 
-Да. Они читают одни и те же папки `movies` и `shows`. Jellyfin также может использовать плагин **NZB zurg** со [страницы DMM для Jellyfin](https://debridmediamanager.com/jellyfin), для него не нужен монтированный диск.
+Да. Они читают одни и те же папки `movies` и `shows`. Если нужен только Jellyfin, [настройте плагин NZB zurg](usenet-jellyfin.md) без монтирования.
 
 ### Можно ли смотреть без сервера Plex? {#can-i-watch-it-without-a-plex-server}
 

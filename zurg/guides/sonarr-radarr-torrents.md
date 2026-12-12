@@ -1,5 +1,7 @@
 # Sonarr and Radarr with torrents, step by step
 
+Looking for an indexer? [Set up DMM in Sonarr, Radarr or Prowlarr](../../dmm/sonarr-radarr-indexer.md). DMM searches for releases. This guide sets up zurg to receive the grabs and make the files available for import.
+
 There are three ways to use Sonarr and Radarr with zurg. The real choice is who searches, zurg or the \*arrs: [which one to pick](sonarr-radarr-fetch.md#which-one-to-pick) compares them.
 
 | Guide | Who searches | zurg acts as | You need |

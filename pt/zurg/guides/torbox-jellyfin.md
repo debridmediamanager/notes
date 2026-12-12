@@ -1,10 +1,12 @@
 # Qual é a melhor forma de usar o TorBox com o Jellyfin? {#whats-the-best-way-to-use-torbox-with-jellyfin}
 
-**Use zurg**. Ele mostra sua biblioteca do TorBox como uma pasta com `movies` e `shows` dentro. Adicione essas duas pastas ao Jellyfin como bibliotecas. Tudo que está na sua conta do TorBox passa a tocar em todos os apps do Jellyfin. Ele transmite do TorBox quando você aperta play e nada é baixado antes. O zurg também avisa o Jellyfin quando algo novo chega, então você nunca precisa escanear manualmente.
+Use **zurg**. Ele mostra sua biblioteca do TorBox como uma pasta com `movies` e `shows` dentro. Adicione essas duas pastas ao Jellyfin como bibliotecas. Tudo na sua conta do TorBox fica disponível em todos os apps do Jellyfin. Ele transmite do TorBox quando você aperta play e nada é baixado antes. O zurg também avisa o Jellyfin quando algo novo chega, então você nunca precisa escanear manualmente.
 
-Só usa Jellyfin? O plugin **TB zurg** coloca sua biblioteca do TorBox direto no Jellyfin, sem pasta e sem zurg rodando ao lado.
+Só usa Jellyfin? O plugin **TB zurg** coloca sua biblioteca do TorBox direto no Jellyfin, sem pasta e sem o zurg rodando ao lado.
 
-Os dois vêm com um [patrocínio do DMM](../../guides/sponsorship.md). O TorBox está nas builds noturnas do zurg e não na build pública gratuita. O plugin é instalado pelo DMM. Os dois exigem um plano pago do TorBox, porque o plano gratuito do TorBox não tem acesso à API.
+Ambos vêm com um [patrocínio do DMM](../../guides/sponsorship.md). O TorBox está nas builds noturnas do zurg e não na build pública gratuita. O plugin é instalado pelo DMM. Os dois precisam de um plano pago do TorBox, porque o plano gratuito do TorBox não tem acesso à API.
+
+**Procurando um título que você ainda não adicionou?** O plugin mostra sua biblioteca do TorBox. Para encontrar um lançamento novo, pesquise no [DMM](../../dmm/torbox.md), escolha **Instant TB** em um lançamento em cache e confira se ele aparece no TorBox. Depois, execute **Sync TorBox library** no Jellyfin ou espere a próxima sincronização. Com uma pasta montada, o zurg pode avisar o Jellyfin quando a pasta mudar.
 
 | | Pasta do zurg | Plugin TB zurg |
 |---|---|---|
@@ -91,14 +93,16 @@ O plugin transmite cada arquivo pelo seu servidor Jellyfin, porque um link de do
 
 | O que você vê | O que fazer |
 |---|---|
-| Log do zurg: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` e `Account torbox refused zurg (the account's plan does not include API access)` | Essa chave está no plano gratuito do TorBox, ou seu plano pago venceu. Renove no TorBox. O zurg tenta de novo sozinho. |
-| As bibliotecas do Jellyfin estão vazias | O zurg ainda está lendo sua biblioteca do TorBox. Espere até que `http://localhost:9999/ready` diga `ready`, depois clique em **Scan All Libraries** em **Dashboard**, **Libraries**. |
-| Log do zurg: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | O Jellyfin enxerga a pasta do zurg em outro caminho do que o zurg. Isso acontece com o Jellyfin no Docker. Dê ao contêiner dele a pasta no mesmo caminho, como no passo 2. |
-| Log do zurg: `Jellyfin server is busy` | O Jellyfin está no meio de uma varredura. Não precisa fazer nada. O zurg tenta de novo quando ela terminar. |
-| O Jellyfin diz `Unknown Quick Connect code` | O código foi digitado errado ou expirou. Clique em **Start QuickConnect** no zurg de novo e use o código novo. |
-| Um novo download do TorBox não aparece em **TorBox Movies** | O plugin sincroniza a cada seis horas. Rode **Sync TorBox library** em **Scheduled Tasks** para sincronizar agora. |
+| Log do zurg: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` e `Account torbox refused zurg (the account's plan does not include API access)` | Essa chave está no plano gratuito da TorBox, ou seu plano pago expirou. Renove a assinatura na TorBox. O zurg tenta de novo sozinho. |
+| As bibliotecas do Jellyfin estão vazias | O zurg ainda está lendo sua biblioteca da TorBox. Espere até que `http://localhost:9999/ready` diga `ready`, depois clique em **Scan All Libraries** em **Dashboard**, **Libraries**. |
+| Log do zurg: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | O Jellyfin vê a pasta do zurg em outro caminho do que o zurg. Isso acontece quando o Jellyfin roda no Docker. Dê ao contêiner dele a pasta no mesmo caminho, como no passo 2. |
+| Log do zurg: `Jellyfin server is busy` | O Jellyfin está no meio de uma varredura. Não há nada a fazer. O zurg tenta de novo quando ela terminar. |
+| O Jellyfin diz `Unknown Quick Connect code` | O código foi digitado errado ou expirou. Clique em **Start QuickConnect** no zurg de novo e use o novo código. |
+| Um novo download da TorBox não aparece em **TorBox Movies** | O plugin sincroniza a cada seis horas. Execute **Sync TorBox library** em **Scheduled Tasks** para sincronizar agora. |
 
-O próprio TorBox está fora do ar? Confira [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me). Ainda travado? Pergunte no fórum **zurg-support** do [Discord](https://discord.com/invite/7u4YjMThXP). [Obtendo ajuda](../../guides/remote-help.md) diz o que incluir.
+Se uma varredura coincidir com um `429`, verifique qual serviço o retornou. Para a TorBox, revise [os limites do provedor](../providers/torbox-limits.md) e as [configurações de varredura em segundo plano do Jellyfin](jellyfin.md) antes de iniciar outra varredura.
+
+A própria TorBox está fora do ar? Confira [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me). Ainda travado? Pergunte no fórum **zurg-support** do [Discord](https://discord.com/invite/7u4YjMThXP). [Obtendo ajuda](../../guides/remote-help.md) explica o que incluir.
 
 ## Perguntas {#questions}
 

@@ -1,5 +1,7 @@
 # ميزات Jellyfin وإمكاناته {#jellyfin-features--capabilities}
 
+لمكتبة Usenet، [اختر بين إضافة NZB ومجلد مُركَّب](usenet-jellyfin.md).
+
 ## إعدادات الفحص لتركيب zurg {#scan-settings-for-a-zurg-mount}
 
 لكل مكتبة مدعومة بـ zurg، افتح **Dashboard → Libraries → Manage library**. تتحكم هذه الإعدادات في عدد مرات قراءة Jellyfin للوسائط في الخلفية. قد تقرأ عملية استخراج الصور وتحليل المقدمات الفيديو من مزوّدك حتى عندما لا يشاهد أحد شيئًا.

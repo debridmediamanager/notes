@@ -78,7 +78,7 @@ Para empezar, no. La pestaña **Usenet** de DMM busca NZB para cualquier pelícu
 
 ### ¿Funciona en Jellyfin, Emby o Infuse? {#does-it-work-in-jellyfin-emby-or-infuse}
 
-Sí. Ambos leen las mismas carpetas `movies` y `shows`. Jellyfin también puede usar el plugin **NZB zurg** de la [página de Jellyfin](https://debridmediamanager.com/jellyfin) de DMM, que no necesita montaje.
+Sí. Ambos leen las mismas carpetas `movies` y `shows`. Si solo usas Jellyfin, [configura el plugin de zurg para NZB](usenet-jellyfin.md) sin montaje.
 
 ### ¿Puedo verlo sin un servidor de Plex? {#can-i-watch-it-without-a-plex-server}
 

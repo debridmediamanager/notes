@@ -1,5 +1,7 @@
 # Fitur & Kemampuan Jellyfin {#jellyfin-features--capabilities}
 
+Untuk perpustakaan Usenet, [pilih antara plugin NZB dan folder yang di-mount](usenet-jellyfin.md).
+
 ## Pengaturan pemindaian untuk mount zurg {#scan-settings-for-a-zurg-mount}
 
 Untuk setiap library yang didukung zurg, buka **Dashboard → Libraries → Manage library**. Pengaturan ini mengontrol seberapa sering Jellyfin membaca media di latar belakang. Ekstraksi gambar dan analisis intro bisa membaca video dari provider Anda meskipun tidak ada yang sedang menonton.

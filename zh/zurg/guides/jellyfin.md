@@ -1,5 +1,7 @@
 # Jellyfin 功能与能力 {#jellyfin-features--capabilities}
 
+对于 Usenet 库,请在 [NZB 插件和挂载文件夹](usenet-jellyfin.md) 之间选择。
+
 ## zurg 挂载的扫描设置 {#scan-settings-for-a-zurg-mount}
 
 为每个由 zurg 支持的媒体库，打开 **Dashboard → Libraries → Manage library**。这些设置控制 Jellyfin 多久在后台读取一次媒体。即使没人在看，图像提取和片头分析也可能从你的服务商读取视频。

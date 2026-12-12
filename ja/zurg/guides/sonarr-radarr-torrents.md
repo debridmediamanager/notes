@@ -1,20 +1,22 @@
 # Sonarr と Radarr をトレントで使う、ステップバイステップ {#sonarr-and-radarr-with-torrents-step-by-step}
 
-zurg と Sonarr・Radarr の組み合わせ方は3通りあります。実際に大事なのは、検索を誰がやるか、つまり zurg か \*arrs かという点です。[どちらを選ぶか](sonarr-radarr-fetch.md#which-one-to-pick)で両者を比べています。
+インデクサーをお探しですか？ [DMMをSonarr、Radarr、Prowlarrに設定する](../../dmm/sonarr-radarr-indexer.md)を参照してください。DMMはリリースを検索します。このガイドでは、zurgがそのgrabを受け取り、インポートできるようファイルを用意するための設定を説明します。
 
-| ガイド | 検索するのは | zurg の役割 | 必要なもの |
+zurgでSonarrとRadarrを使う方法は3つあります。実際の選択は、検索を行うのがzurgか*arrsか、ということです。[どちらを選ぶか](sonarr-radarr-fetch.md#which-one-to-pick)で両者を比較しています。
+
+| ガイド | 検索を行うのは | zurgの役割 | 必要なもの |
 |---|---|---|---|
-| [Usenet](sonarr-radarr.md) | Sonarr と Radarr | SABnzbd | Usenet アカウント（`torbox_nzb` バックエンドを使う場合は TorBox Pro）と、Prowlarr または \*arrs の Usenet インデクサー |
-| [トレント](sonarr-radarr-torrents.md) | Sonarr と Radarr | qBittorrent | デブリッドアカウントと、Prowlarr または \*arrs のトレントインデクサー |
-| [zurg で検索](sonarr-radarr-fetch.md) | zurg | ダウンロードクライアントは一切不要 | Usenet、TorBox Pro、またはデブリッドのアカウントと、zurg 自身の設定にある Newznab または Torznab インデクサー |
+| [Usenet](sonarr-radarr.md) | SonarrとRadarr | SABnzbd | Usenetアカウント（`torbox_nzb`バックエンドを使う場合はTorBox Pro）と、Prowlarrまたは*arrsに設定したUsenetインデクサー |
+| [トレント](sonarr-radarr-torrents.md) | SonarrとRadarr | qBittorrent | debridアカウントと、Prowlarrまたは*arrsに設定したtorrentインデクサー |
+| [zurgによる検索](sonarr-radarr-fetch.md) | zurg | ダウンロードクライアントは不要 | Usenet、TorBox Pro、またはdebridアカウントと、zurg自身の設定に書くNewznabまたはTorznabインデクサー |
 
-最初の2つは並行して使えます。どちらも同じ `__magic__` フォルダーを共有します。
+最初の2つは同時に使えます。どちらも同じ`__magic__`フォルダーを共有します。
 
-[前のチュートリアル](sonarr-radarr.md)では、Usenet 向けに \*arrs が zurg を指すようにしました。zurg は SABnzbd として応答します。今回はその続きで、zurg が **qBittorrent** として応答します。\*arrs は NZB の代わりにマグネットリンクか `.torrent` を渡し、リリースはニュースサーバーではなくデブリッドアカウントに入ります。インポートの仕組みは同じで、`__magic__` 内でのリネームだけです。インポートするものをダウンロードする必要も、コピーする必要もありません。
+[前のガイド](sonarr-radarr.md)では、Usenet用にSonarrとRadarrをzurgに向け、zurgをSABnzbdとして応答させました。今回はその対になる方法です。zurgは**qBittorrent**として応答し、*arrsはNZBの代わりにマグネットリンクまたは`.torrent`を渡します。リリースはニュースサーバーではなくdebridアカウントに載ります。インポートの仕組みは同じで、`__magic__`内での名前変更によって行います。インポートするためにダウンロードはせず、コピーもしません。
 
-**\*arr が送ってくる方式がどちらかは、見た目の問題ではありません。** `.torrent` は通常、ファイルそのものをアカウントにアップロードします。一方、マグネットは info hash だけで追加されます。cached-only モード（既定）では、TorBox と Debrid-Link はキャッシュのないリリースを追加せずに弾くため、info hash だけを受け取ります。マグネットの場合、アカウントは hash から中身を割り出そうとします。プライベートトラッカーの hash には、それを割り出すための公開されたスウォームがありません。Real-Debrid は `magnet_error` になりファイルは何も得られません。TorBox は受け付けたあと `checking` のまま止まり、ファイル一覧もサイズもなく、推定時間が100日と表示されます。つまりグラブは失敗もせず、完了もしません。`.torrent` ファイルは、アカウントのキャッシュ検索を hash で直接行います。そのため、アカウントがすでに持っている内容は、マグネットの解決を経ずに即座に追加されます。プライベートインデクサーがここで機能するのはこの仕組みのおかげです。そのリリースは、アカウントがすでにその内容を持っているときに限って追加できます。コミュニティで共有されているものなら、これは普通のケースです。\*arr は、マグネットではなく `.torrent` ファイルを配布しているインデクサーに向けてください。プライベートインデクサーの多くがこれにあたります。
+***arrが送るのがどちらかは、見た目だけの問題ではありません。** `.torrent`は通常、ファイルそのものをアカウントにアップロードします。マグネットリンクだけがinfo hashだけで追加されます。キャッシュのみモード（既定）では、TorBoxとDebrid-Linkは未キャッシュのリリースを追加せずに拒否するため、代わりにinfo hashを受け取ります。マグネットリンクを渡すと、アカウントはハッシュから中身を割り出そうとします。プライベートトラッカーのハッシュには割り出し元となる公開のスウォームがありません。Real-Debridは`magnet_error`で、ファイルなしのまま失敗します。TorBoxは受け付けたあと`checking`のまま止まり、ファイル一覧もサイズもなく、推定は百日となります。そのためgrabは失敗も完了もしません。`.torrent`ファイルであれば、アカウントのキャッシュ検索がハッシュで直接行われるため、アカウントが既に持っているコンテンツはマグネットの解決なしですぐに追加されます。これによって、ここではプライベートインデクサーが使えるようになります。そのリリースは、アカウントが既にコンテンツを持っている場合にのみ追加できます。コミュニティで共有されるものであれば、これは一般的なケースです。*arrには、マグネットではなく`.torrent`ファイルを配布するインデクサーを指定してください。プライベートなものがこれに当たります。
 
-以下の内容はすべて、zurg `2026.08.30.0459-nightly-73-g5b4c9790`、Sonarr `4.0.19.2979`、Radarr `6.3.0.10514`、Prowlarr `2.5.2.5491` を使い、実際の AllDebrid アカウントを使ったライブ環境で取得したものです。ホスト名とユーザー名は `you@zurg-server` に変更しています。インデクサー名は `my-indexer` としています。API キーとライブラリの件数は例示用です。取得した出力のそれ以外の部分は一切変更していません。
+以下の内容はすべて、zurg `2026.08.30.0459-nightly-73-g5b4c9790`、Sonarr `4.0.19.2979`、Radarr `6.3.0.10514`、Prowlarr `2.5.2.5491`を使い、実際のAllDebridアカウントで動いている環境から取得したものです。ホスト名とユーザー名は`you@zurg-server`に変更しています。インデクサー名は`my-indexer`としています。APIキーとライブラリの件数は例示用の値です。それ以外の取得した出力は変更していません。
 
 ## 始める前に {#before-you-start}
 

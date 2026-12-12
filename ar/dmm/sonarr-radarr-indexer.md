@@ -1,6 +1,8 @@
 # ما المفهرس الذي يجب أن أستخدمه في Sonarr وRadarr مع debrid؟ {#what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid}
 
-استخدم **خلاصة Torznab من DMM** مع **zurg** كعميل تحميل. تعرض الخلاصة الإصدارات التي تحتفظ بها خدمة debrid لديك في الذاكرة المؤقتة (cached). يختار Sonarr أو Radarr أحدها، فيضعه zurg في حسابك على debrid. يُستورد الحلقة أو الفيلم بعد بضع ثوانٍ. لا يتم تنزيل أي شيء، ولا ينتظر أي طلب تورنت ليس له أي ناشرين (seeders). أما بالنسبة إلى Usenet، فإن خلاصة **Newznab** من DMM تؤدي المهمة نفسها. الخلاصتان متاحتان لـ[رعاة DMM](../guides/sponsorship.md) وتحتاجان إلى مفتاح API الخاص بـ DMM.
+استخدم **DMM كمُفهرِس** و**zurg كعميل تنزيل**. يبحث DMM عن الإصدارات، ويستقبل zurg طلب الجلب فيضيفه إلى مزودك ويجعل الملفات متاحة للاستيراد. تحتاج الميزتان إلى [رعاية](../guides/sponsorship.md).
+
+على سبيل المثال، يعيد البحث في Radarr باستخدام `/rd/cached` الإصدارات التي سجّل DMM أنها مخزّنة مؤقتاً على Real-Debrid. أما `/rd` فيعرض أيضاً الإصدارات غير المخزّنة مؤقتاً. تصف نتيجة التخزين المؤقت ما يعرفه DMM وقت البحث. ويبقى على المزود أن يقبل طلب الجلب.
 
 ## أي خلاصة (feed)؟ {#which-feed}
 
@@ -49,17 +51,22 @@
 
 بعد إعداد الاثنين، كان الإصدار المُلتقط من مصدر Real-Debrid موجوداً في مكتبة Radarr بعد 10 ثوانٍ من إرساله.
 
+## أين توقف الطلب؟ {#where-did-the-request-stop}
+
+1. **البحث.** راجع سجلّ المُفهرِس في التطبيق الذي أرسل الطلب. يعني الرمز `429` من DMM Torznab أنه بلغ حدّ الطلبات. تسمح [حدود Torznab](https://debridmediamanager.com/torznab) عادةً بـ 20 بحثًا في الدقيقة لكل رعاية. والمفتاح المشترك بين Sonarr وRadarr له ميزانية واحدة. أوقِف عمليات البحث المتكررة وانتظر حتى تنتهي النافذة قبل إعادة المحاولة لعنوان واحد.
+2. **التخزين المؤقت.** إذا نجح البحث لكنه أعاد نتائج فارغة، فقارن العنوان نفسه مع `/cached` ومن دونها. إذا ظهرت النتيجة فقط في الخلاصة الأوسع، فهذا يعني أن المرشّح المخزّن مؤقتًا استبعدها. وإذا كانت النتيجتان فارغتين، فتحقق من العنوان والمزوّد وبقية المرشّحات.
+3. **الالتقاط.** إذا ظهر الإصدار لكن العميل رفضه، فقارن سجلّ عميل التنزيل وسجلّ zurg في وقت الطلب. وتحقق من الخدمة التي أبلغت عن الخطأ قبل تغيير إعدادات المُفهرِس.
+4. **الاستيراد.** إذا اكتمل العميل، فانظر إلى المسار الذي تُظهره قائمة Sonarr أو Radarr. يجب أن تتمكن عملية الاستيراد من رؤية ذلك المسار وقراءته. وفي Docker، تحقق من المسار داخل الحاوية التي تقوم بالاستيراد. راجع [دليل استيراد التورنت](../zurg/guides/sonarr-radarr-torrents.md).
+
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 
-| ما تراه | ما تفعله |
+| ما تراه | ما يجب فعله |
 |---|---|
-| **Test** يعرض `Invalid API Key` | مفتاح DMM API خاطئ أو مقطوع. انسخه من جديد من [صفحة Torznab في DMM](https://debridmediamanager.com/torznab) أو من [gatekeeper](https://gatekeeper.debridmediamanager.com/). كذلك يرفض DMM المفتاح إذا انتهت صلاحية الرعاية، فجدّدها من gatekeeper. |
-| `Invalid API Key` على خلاصة TorBox أو Premiumize أو Offcloud، مع أن المفتاح يعمل على الخدمات الأخرى | مفتاحك لتلك الخدمة غير مربوط. يرد DMM بالرسالة `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` اربطه تحت **Link a provider key** في [صفحة Torznab](https://debridmediamanager.com/torznab). |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | العنوان ينتهي بـ `/api`. يضيف Sonarr وRadarr **API Path** بأنفسهما. احذف `/api` من العنوان. |
-| البحث لا يجد شيئاً | لا يملك DMM بعد نسخة مخزنة من هذا العنوان على خدمتك. جرّب العنوان بدون `/cached`، أو ابحث عن العنوان في [DMM](https://debridmediamanager.com). |
-| عمليات الجلب تفشل أو لا تُستورد أبداً | المشكلة في عميل التنزيل. راجع استكشاف الأخطاء في [Sonarr وRadarr مع التورنتات](../zurg/guides/sonarr-radarr-torrents.md). |
+| **Test** يعرض `Invalid API Key` | مفتاح DMM API خاطئ أو مقطوع. انسخه من جديد من صفحة [Torznab](https://debridmediamanager.com/torznab) الخاصة بـ DMM أو من [gatekeeper](https://gatekeeper.debridmediamanager.com/). كما ترفض DMM المفتاح إذا انتهت رعايته. جدّدها من خلال gatekeeper. |
+| `Invalid API Key` على خلاصة TorBox أو Premiumize أو Offcloud، رغم أن المفتاح يعمل مع الخدمات الأخرى | مفتاح تلك الخدمة غير مربوط. ترد DMM بالرسالة `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` اربطه من خلال **Link a provider key** في صفحة [Torznab](https://debridmediamanager.com/torznab). |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | الرابط ينتهي بـ `/api`. يضيف Sonarr وRadarr **API Path** بأنفسهما. احذف `/api` من الرابط. |
 
-ما زلت عالقاً؟ اسأل في منتدى **dmm-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [طلب المساعدة](../guides/remote-help.md) ما يجب أن تذكره.
+ما زلت عالقاً؟ اسأل في منتدى **dmm-support** على [Discord](https://discord.com/invite/7u4YjMThXP). توضح صفحة [الحصول على المساعدة](../guides/remote-help.md) ما يجب تضمينه.
 
 ## أسئلة {#questions}
 

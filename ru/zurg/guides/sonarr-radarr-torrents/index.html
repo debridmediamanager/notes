@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394408036">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416498287">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Sonarr и Radarr с торрентами, пошагово | DMM + zurg + rex</title>
     <meta name="title" content="Sonarr и Radarr с торрентами, пошагово | DMM + zurg + rex">
-    <meta name="description" content="Есть три способа использовать Sonarr и Radarr с zurg. Главный выбор: кто ищет, zurg или *arrs. Какой выбрать, там они сравниваются.">
+    <meta name="description" content="Ищете индексатор? Настройте DMM в Sonarr, Radarr или Prowlarr. DMM ищет релизы. Это руководство настраивает zurg так, чтобы он принимал захваченные релизы и делал файлы доступными для импорта.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/ru/zurg/guides/sonarr-radarr-torrents/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ru/zurg/guides/sonarr-radarr-torrents/">
     <meta property="og:title" content="Sonarr и Radarr с торрентами, пошагово | DMM + zurg + rex">
-    <meta property="og:description" content="Есть три способа использовать Sonarr и Radarr с zurg. Главный выбор: кто ищет, zurg или *arrs. Какой выбрать, там они сравниваются.">
+    <meta property="og:description" content="Ищете индексатор? Настройте DMM в Sonarr, Radarr или Prowlarr. DMM ищет релизы. Это руководство настраивает zurg так, чтобы он принимал захваченные релизы и делал файлы доступными для импорта.">
     <meta property="og:image" content="https://notes.debridmediamanager.com/ru/assets/sonarr-radarr-torrents/44-zurg-dashboard-home.webp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ru/zurg/guides/sonarr-radarr-torrents/">
     <meta name="twitter:title" content="Sonarr и Radarr с торрентами, пошагово | DMM + zurg + rex">
-    <meta name="twitter:description" content="Есть три способа использовать Sonarr и Radarr с zurg. Главный выбор: кто ищет, zurg или *arrs. Какой выбрать, там они сравниваются.">
+    <meta name="twitter:description" content="Ищете индексатор? Настройте DMM в Sonarr, Radarr или Prowlarr. DMM ищет релизы. Это руководство настраивает zurg так, чтобы он принимал захваченные релизы и делал файлы доступными для импорта.">
     <meta name="twitter:image" content="https://notes.debridmediamanager.com/ru/assets/sonarr-radarr-torrents/44-zurg-dashboard-home.webp">
     <meta name="twitter:image:alt" content="Sonarr и Radarr с торрентами, пошагово | DMM + zurg + rex">
 
@@ -45,13 +45,43 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394408036" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416498287" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394408036" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416498287" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394408036" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850394408036" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416498287" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850416498287" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -418,19 +448,20 @@
 
                 <!-- Page content  -->
 <h1 id="sonarr-and-radarr-with-torrents-step-by-step">Sonarr и Radarr с торрентами, пошагово</h1>
-<p>Есть три способа использовать Sonarr и Radarr с zurg. Главный выбор: кто ищет, zurg или *arrs. <a href="../sonarr-radarr-fetch/#which-one-to-pick">Какой выбрать</a>, там они сравниваются.</p>
-<retype-table copy-text="| Руководство | Кто ищет | zurg работает как | Что нужно |
+<p>Ищете индексатор? <a href="../../../dmm/sonarr-radarr-indexer/">Настройте DMM в Sonarr, Radarr или Prowlarr</a>. DMM ищет релизы. Это руководство настраивает zurg так, чтобы он принимал захваченные релизы и делал файлы доступными для импорта.</p>
+<p>Есть три способа использовать Sonarr и Radarr вместе с zurg. Главный выбор в том, кто ищет: zurg или *arr-приложения. <a href="../sonarr-radarr-fetch/#which-one-to-pick">Какой вариант выбрать</a> — в сравнении.</p>
+<retype-table copy-text="| Руководство | Кто ищет | Роль zurg | Что нужно |
 |---|---|---|---|
-| [Usenet](sonarr-radarr.md) | Sonarr и Radarr | SABnzbd | аккаунт Usenet (или TorBox Pro для бэкенда `torbox_nzb`) и Usenet-индексаторы в Prowlarr или \*arrs |
-| [Торренты](sonarr-radarr-torrents.md) | Sonarr и Radarr | qBittorrent | аккаунт debrid и торрент-индексаторы в Prowlarr или \*arrs |
-| [zurg searches](sonarr-radarr-fetch.md) | zurg | вообще никакого клиента загрузки | аккаунт Usenet, TorBox Pro или debrid, и индексаторы Newznab или Torznab в собственном конфиге zurg |">
+| [Usenet](sonarr-radarr.md) | Sonarr и Radarr | SABnzbd | аккаунт Usenet (или TorBox Pro для бэкенда `torbox_nzb`) и Usenet-индексаторы в Prowlarr или *arr-приложениях |
+| [Торренты](sonarr-radarr-torrents.md) | Sonarr и Radarr | qBittorrent | аккаунт debrid и торрент-индексаторы в Prowlarr или *arr-приложениях |
+| [Поиск через zurg](sonarr-radarr-fetch.md) | zurg | клиент загрузки не нужен | аккаунт Usenet, TorBox Pro или debrid, а также индексаторы Newznab или Torznab в собственном конфиге zurg |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
 <th>Руководство</th>
 <th>Кто ищет</th>
-<th>zurg работает как</th>
+<th>Роль zurg</th>
 <th>Что нужно</th>
 </tr>
 </thead>
@@ -439,28 +470,28 @@
 <td><a href="../sonarr-radarr/">Usenet</a></td>
 <td>Sonarr и Radarr</td>
 <td>SABnzbd</td>
-<td>аккаунт Usenet (или TorBox Pro для бэкенда <code translate="no" v-pre>torbox_nzb</code>) и Usenet-индексаторы в Prowlarr или *arrs</td>
+<td>аккаунт Usenet (или TorBox Pro для бэкенда <code translate="no" v-pre>torbox_nzb</code>) и Usenet-индексаторы в Prowlarr или *arr-приложениях</td>
 </tr>
 <tr>
 <td><a href="">Торренты</a></td>
 <td>Sonarr и Radarr</td>
 <td>qBittorrent</td>
-<td>аккаунт debrid и торрент-индексаторы в Prowlarr или *arrs</td>
+<td>аккаунт debrid и торрент-индексаторы в Prowlarr или *arr-приложениях</td>
 </tr>
 <tr>
-<td><a href="../sonarr-radarr-fetch/">zurg searches</a></td>
+<td><a href="../sonarr-radarr-fetch/">Поиск через zurg</a></td>
 <td>zurg</td>
-<td>вообще никакого клиента загрузки</td>
-<td>аккаунт Usenet, TorBox Pro или debrid, и индексаторы Newznab или Torznab в собственном конфиге zurg</td>
+<td>клиент загрузки не нужен</td>
+<td>аккаунт Usenet, TorBox Pro или debrid, а также индексаторы Newznab или Torznab в собственном конфиге zurg</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Первые два могут работать одновременно. Они используют одну и ту же папку <code translate="no" v-pre>__magic__</code>.</p>
-<p><a href="../sonarr-radarr/">Предыдущая инструкция</a> настраивала *arrs на zurg для Usenet, где zurg отвечал как SABnzbd. Это вторая половина: zurg отвечает как <strong>qBittorrent</strong>, *arrs отдают ему magnet или <code translate="no" v-pre>.torrent</code> вместо NZB, а релиз уходит на аккаунт debrid, а не на новостной сервер. Импорт тот же трюк: переименование внутри <code translate="no" v-pre>__magic__</code>, ничего не скачивается для импорта, ничего не копируется.</p>
-<p><strong>Что именно отправляет *arr, имеет значение.</strong> <code translate="no" v-pre>.torrent</code> обычно загружается в аккаунт как сам файл, а magnet добавляется только по info hash. В режиме только кэша (по умолчанию) TorBox и Debrid-Link получают info hash, потому что так они отказывают в релизе, которого нет в кэше, не добавляя его. Magnet заставляет аккаунт самому определить, что лежит в торренте, по хешу. У хеша приватного трекера нет публичного роя, по которому это можно выяснить. Real-Debrid падает с <code translate="no" v-pre>magnet_error</code> без файлов, а TorBox принимает такой magnet и застревает в <code translate="no" v-pre>checking</code> без списка файлов, без размера и с оценкой в сто дней, так что загрузка ни падает, ни завершается. Файл <code translate="no" v-pre>.torrent</code> передает хеш напрямую в поиск по кэшу аккаунта, поэтому контент, который уже есть в аккаунте, добавляется сразу, без всякого разрешения magnet. Именно поэтому приватные индексаторы здесь работают: их релизы добавляются ровно тогда, когда контент уже есть в аккаунте, а для всего, чем делится сообщество, это обычный случай. Указывайте *arr на индексатор, который отдает файлы <code translate="no" v-pre>.torrent</code>, а не magnet. Приватные как раз так и делают.</p>
-<p>Всё, что ниже, снято с zurg <code translate="no" v-pre>2026.08.30.0459-nightly-73-g5b4c9790</code>, Sonarr <code translate="no" v-pre>4.0.19.2979</code>, Radarr <code translate="no" v-pre>6.3.0.10514</code> и Prowlarr <code translate="no" v-pre>2.5.2.5491</code>, на рабочей установке с настоящим аккаунтом AllDebrid. Имена хоста и пользователя заменены на <code translate="no" v-pre>you@zurg-server</code>. Имена индексаторов: <code translate="no" v-pre>my-indexer</code>. API-ключи и количество элементов в библиотеке условные. Больше в захваченном выводе ничего не менялось.</p>
+<p>Первые два варианта могут работать параллельно. Они используют одну и ту же папку <code translate="no" v-pre>__magic__</code>.</p>
+<p><a href="../sonarr-radarr/">Предыдущее руководство</a> подключало *arr-приложения к zurg для Usenet: zurg отвечал как SABnzbd. Это вторая половина: zurg отвечает как <strong>qBittorrent</strong>, *arr-приложения передают ему magnet или <code translate="no" v-pre>.torrent</code> вместо NZB, а релиз попадает на аккаунт debrid, а не на сервер новостей. Импорт выполняется тем же приёмом: переименование внутри <code translate="no" v-pre>__magic__</code>, ничего не скачивается для импорта и ничего не копируется.</p>
+<p>*<em>То, что <em>arr отправляет, — <code translate="no" v-pre>.torrent</code> или magnet, — имеет значение.</em></em> <code translate="no" v-pre>.torrent</code> обычно загружается в аккаунт как сам файл; только magnet добавляется по одному info hash. В режиме только для кэша (по умолчанию) TorBox и Debrid-Link получают info hash, потому что так они отказывают в некэшированном релизе, не добавляя его. Magnet заставляет аккаунт самому определить содержимое торрента по хешу, а у хеша приватного трекера нет публичного роя, по которому это можно сделать. Real-Debrid падает с <code translate="no" v-pre>magnet_error</code> и без файлов, а TorBox принимает magnet и зависает в статусе <code translate="no" v-pre>checking</code> без списка файлов, без размера и с оценкой в сто дней, так что загрузка ни падает, ни завершается. Файл <code translate="no" v-pre>.torrent</code> передаёт хеш в поиск кэша аккаунта напрямую, поэтому контент, который аккаунт уже хранит, добавляется сразу, без разрешения magnet. Именно поэтому здесь работают приватные индексаторы: их релизы добавляются тогда и только тогда, когда контент уже есть в аккаунте, а для того, чем делится сообщество, это обычный случай. Укажите *arr на индексатор, который отдаёт файлы <code translate="no" v-pre>.torrent</code>, а не magnet, — приватные как раз так и работают.</p>
+<p>Всё ниже снято на zurg <code translate="no" v-pre>2026.08.30.0459-nightly-73-g5b4c9790</code>, Sonarr <code translate="no" v-pre>4.0.19.2979</code>, Radarr <code translate="no" v-pre>6.3.0.10514</code> и Prowlarr <code translate="no" v-pre>2.5.2.5491</code> на работающей установке с реальным аккаунтом AllDebrid. Имена хоста и пользователя изменены на <code translate="no" v-pre>you@zurg-server</code>. Индексаторы называются <code translate="no" v-pre>my-indexer</code>. API-ключи и количество элементов в библиотеке условные. Остальной захваченный вывод не менялся.</p>
 <h2 id="before-you-start">Перед началом</h2>
 <p>Нужно, чтобы выполнялись три условия. Проверь все три прямо сейчас: каждое из них потом ломается так, что похоже на совсем другую проблему.</p>
 <ol>

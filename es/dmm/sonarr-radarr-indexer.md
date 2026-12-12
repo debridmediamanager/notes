@@ -1,6 +1,8 @@
 # ¿Qué indexador debo usar en Sonarr y Radarr para debrid? {#what-indexer-should-i-use-in-sonarr-and-radarr-for-debrid}
 
-Usa el **feed Torznab de DMM** con **zurg** como cliente de descarga. El feed muestra las versiones que tu servicio debrid ya tiene en caché. Sonarr o Radarr capturan una y zurg la pone en tu cuenta debrid. El episodio o la película se importa unos segundos después. No se descarga nada y una captura nunca espera a un torrent sin seeders. Para Usenet, el feed **Newznab** de DMM hace el mismo trabajo. Ambos feeds son para [patrocinadores de DMM](../guides/sponsorship.md) y requieren tu clave de API de DMM.
+Usa **DMM como indexador** y **zurg como cliente de descargas**. DMM busca lanzamientos. zurg recibe una solicitud de descarga, la añade a tu proveedor y pone los archivos disponibles para importarlos. Ambas funciones requieren un [patrocinio](../guides/sponsorship.md).
+
+Por ejemplo, una búsqueda en Radarr con `/rd/cached` devuelve los lanzamientos que DMM tiene registrados como en caché en Real-Debrid. Con `/rd` también ves los lanzamientos que no están en caché. Un acierto de caché describe lo que DMM sabe en el momento de la búsqueda. El proveedor, aun así, tiene que aceptar la descarga.
 
 ## ¿Qué feed? {#which-feed}
 
@@ -49,15 +51,20 @@ El indexador encuentra los releases. zurg es lo que los pone en tu cuenta de deb
 
 Con las dos cosas configuradas, una descarga del feed de Real-Debrid estaba en la biblioteca de Radarr 10 segundos después de enviarla.
 
+## ¿Dónde se detuvo la solicitud? {#where-did-the-request-stop}
+
+1. **Búsqueda.** Revisa el historial del indexador en la aplicación que envió la solicitud. Un `429` de Torznab de DMM significa que se alcanzó un límite de solicitudes. Los [límites de Torznab](https://debridmediamanager.com/torznab) normalmente permiten 20 búsquedas por minuto por patrocinio. Una clave compartida por Sonarr y Radarr tiene un único presupuesto. Pausa las búsquedas repetidas y deja que pase la ventana antes de volver a intentar un título.
+2. **Caché.** Si la búsqueda funcionó pero devolvió resultados vacíos, compara el mismo título con y sin `/cached`. Si aparece un resultado solo en el feed más amplio, es que el filtro de caché lo excluyó. Si ambos están vacíos, revisa el título, el proveedor y los demás filtros.
+3. **Envío.** Si la versión apareció pero el cliente la rechazó, compara el historial del cliente de descargas y el registro de zurg en el momento de la solicitud. Comprueba qué servicio informó del error antes de cambiar la configuración del indexador.
+4. **Importación.** Si el cliente terminó la descarga, revisa la ruta indicada cola de Sonarr o Radarr. El proceso de importación debe poder ver y leer esa ruta. En Docker, comprueba la ruta dentro del contenedor que realiza la importación. Consulta [la guía de importación de torrents](../zurg/guides/sonarr-radarr-torrents.md).
+
 ## Cuando algo va mal {#when-something-is-wrong}
 
 | Lo que ves | Qué hacer |
 |---|---|
-| **Test** dice `Invalid API Key` | La API key de DMM está mal o cortada. Cópiala de nuevo desde la [página Torznab](https://debridmediamanager.com/torznab) de DMM o desde [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM también rechaza una key cuyo patrocinio haya caducado. Renuévalo en gatekeeper. |
-| `Invalid API Key` en el feed de TorBox, Premiumize u Offcloud, aunque la key funcione en los demás | Tu key de ese servicio no está vinculada. DMM responde `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Vincúlala en **Link a provider key** de la [página Torznab](https://debridmediamanager.com/torznab). |
-| `Unable to connect to indexer: Torznab error detected: No such function.` | La URL termina en `/api`. Sonarr y Radarr añaden el **API Path** por su cuenta. Quita `/api` de la URL. |
-| Una búsqueda no encuentra nada | DMM todavía no tiene ningún release en caché de ese título en tu servicio. Prueba la URL sin `/cached`, o busca el título en [DMM](https://debridmediamanager.com). |
-| Las descargas fallan o nunca se importan | Eso es el cliente de descarga. Mira la solución de problemas en [Sonarr y Radarr con torrents](../zurg/guides/sonarr-radarr-torrents.md). |
+| **Test** dice `Invalid API Key` | La clave API de DMM está mal o incompleta. Cópiala de nuevo desde la página [Torznab](https://debridmediamanager.com/torznab) de DMM o desde [gatekeeper](https://gatekeeper.debridmediamanager.com/). DMM también rechaza una clave cuyo patrocinio ha caducado. Renuévalo en gatekeeper. |
+| `Invalid API Key` en el feed de TorBox, Premiumize u Offcloud, aunque la clave funcione en los demás | Tu clave de ese servicio no está vinculada. DMM responde `No TorBox key linked. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.` Vincúlala en **Link a provider key** de la [página Torznab](https://debridmediamanager.com/torznab). |
+| `Unable to connect to indexer: Torznab error detected: No such function.` | La URL termina en `/api`. Sonarr y Radarr añaden la **API Path** por su cuenta. Quita `/api` de la URL. |
 
 ¿Sigues atascado? Pregunta en el foro **dmm-support** de [Discord](https://discord.com/invite/7u4YjMThXP). [Pedir ayuda](../guides/remote-help.md) explica qué incluir.
 

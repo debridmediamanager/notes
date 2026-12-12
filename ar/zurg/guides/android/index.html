@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394331176">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416373837">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,42 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394331176" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416373837" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394331176" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416373837" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394331176" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416373837" data-turbo-eval="false" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -532,7 +562,7 @@
 <li>لحساب debrid، الصق التوكن الخاص به في <strong>Provider token</strong>. أما لـ Usenet، فاملأ <strong>NNTP server</strong> و<strong>Port</strong> و<strong>Username</strong> و<strong>Password</strong> و<strong>Connections</strong>.</li>
 <li>اضغط <strong>Test account</strong>، ثم <strong>Add provider</strong>.</li>
 </ol>
-<p>أضف أي عدد من الحسابات تريده؛ حقل <strong>Account name</strong> يساعدك على التمييز بين حسابين لدى المزوّد نفسه. وحد الاتصالات لحساب Usenet يُحسب لكل تطبيق وجهاز آخر يستخدمه.</p>
+<p>أضف أي عدد من الحسابات تريده؛ حقل <strong>Account name</strong> يساعدك على التمييز بين حسابين لدى المزوّد نفسه. وحد الاتصالات لحساب Usenet يشمل اتصالات كل تطبيق وجهاز آخر يستخدمه.</p>
 <h2 id="step-5-start-your-library">الخطوة 5. ابدأ مكتبتك</h2>
 <ol>
 <li>اختر <strong>Phone</strong> أو <strong>Tablet</strong> أو <strong>TV box</strong> أو <strong>TV stick</strong>. الخيارات الأصغر تستهلك ذاكرة أقل وذاكرة تخزين مؤقت أصغر.</li>
@@ -554,9 +584,9 @@
 <h2 id="get-more-titles-named">اجعل المزيد من العناوين تحصل على أسمائها</h2>
 <p>افتح <strong>Settings</strong> ثم <strong>Library</strong>، والصق مفتاح DMM API الخاص بك في حقل <strong>Dmm api key</strong>، ثم احفظ. بعد ذلك يسأل zurg موقع DMM عن ماهية كل ملف. إذا لم يكن لديك المفتاح، يستنتج zurg ذلك من اسم الإصدار، وعندها تحصل عدد أقل من العناوين على اسمها الصحيح وملصقها.</p>
 <p>إذا بقي عنوان يبدو خاطئًا، يمكنك تصحيحه من تطبيق Plex. افتح قائمة <strong>⋯</strong> الخاصة به واختر <strong>Fix Match</strong>.</p>
-<p>هذا الحقل متوفر في الإصدارات الليلية منذ 14 نوفمبر 2026. في إصدار أقدم، أضف <code translate="no" v-pre>dmm_api_key: YOUR_DMM_API_KEY</code> في <strong>Settings</strong> ثم <strong>Advanced</strong>. يقرأ المفتاح نفسه <a href="../dmm-wanted/">قائمة DMM المطلوبة</a> الخاصة بك أيضًا.</p>
+<p>هذا الحقل متوفر في الإصدارات الليلية منذ 14 نوفمبر 2026. في إصدار أقدم، أضف <code translate="no" v-pre>dmm_api_key: YOUR_DMM_API_KEY</code> في <strong>Settings</strong> ثم <strong>Advanced</strong>. يقرأ المفتاح نفسه <a href="../dmm-wanted/">قائمة المطلوبات في DMM</a> الخاصة بك أيضًا.</p>
 <h2 id="addons">الإضافات</h2>
-<p>Add-ons تضيف لـ rex المزيد لتشاهده، إلى جانب مكتبتك. افتح <strong>Addons</strong>: إضافة Internet Archive مثبّتة مسبقاً وتضيف أفلاماً من الملك العام، ومستودع <a href="https://github.com/debridmediamanager/rex-addons">rex-addons</a> مدرج بالفعل. أضف مستودعاً آخر عبر رابطه، وافتحه، ثم ثبّت ما يقدمه.</p>
+<p>الإضافات تضيف لـ rex المزيد لتشاهده، إلى جانب مكتبتك. افتح <strong>Addons</strong>: إضافة Internet Archive مثبّتة مسبقاً وتضيف أفلاماً من الملك العام، ومستودع <a href="https://github.com/debridmediamanager/rex-addons">rex-addons</a> مدرج بالفعل. أضف مستودعاً آخر عبر رابطه، وافتحه، ثم ثبّت ما يقدمه.</p>
 <p>كل إضافة تذكر المواقع الإلكترونية التي تستطيع الوصول إليها، والتحديث الذي يصل إلى مواقع جديدة يسألك أولاً. ثبّت الإضافات من أشخاص تثق بهم فقط. الإضافة التي تحتاج إلى حسابك تعرض رمزاً لتدخله على موقعها، وتسجيل الدخول الذي تحصل عليه يبقى على هذا الجهاز. <strong>Log</strong> يعرض ما فعلته الإضافة مؤخراً. إزالة الإضافة تحذف عناوينها فقط.</p>
 <h2 id="other-players-on-this-device">مشغّلات أخرى على هذا الجهاز</h2>
 <p>ما تحتاج إلى تطبيق Plex للمشاهدة.</p>
@@ -572,7 +602,7 @@
 <h2 id="keep-it-running">أبقه يعمل</h2>
 <ul>
 <li>يعرض الإشعار حالة الخادم ويحتوي على زر <strong>Stop</strong>. وهناك أيضًا بلاطة في Quick Settings تبدأ الخادم وتوقفه.</li>
-<li>بعض الهواتف توقف التطبيقات التي تعمل في الخلفية رغم ذلك. يشرح <a href="https://dontkillmyapp.com/">Don&#x27;t kill my app</a> ما يحتاجه تطبيقك.</li>
+<li>بعض الهواتف توقف التطبيقات التي تعمل في الخلفية رغم ذلك. يشرح <a href="https://dontkillmyapp.com/">Don&#x27;t kill my app</a> ما يحتاجه هاتفك.</li>
 <li><strong>Updates</strong> يتحقق من وجود تطبيق جديد ومحرك جديد، وكل منهما يُحدَّث بشكل منفصل. إذا تصرّف إصدار nightly جديد بشكل غريب على جهازك، اضغط <strong>Show engine versions</strong> وثبّت الإصدار الذي كان يعمل. وأوقف مكتبتك من <strong>Status</strong> أولًا.</li>
 <li>تحتوي <strong>Settings</strong> على <strong>Create backup</strong> و<strong>Restore backup</strong>. النسخة الاحتياطية تحفظ كلمات المرور والرموز، فاحتفظ بها في مكان خاص. وأوقف مكتبتك قبل الاستعادة.</li>
 <li>أوقف rex من <strong>Settings</strong> ثم <strong>Connection</strong> ثم <strong>rex for the Plex apps</strong>. عندها يتوقف zurg عن تغذيته.</li>

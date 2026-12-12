@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394397245">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416480130">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,13 +39,43 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394397245" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416480130" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394397245" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416480130" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394397245" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850394397245" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416480130" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850416480130" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -807,7 +837,7 @@ no log e no <code translate="no" v-pre>zurg doctor</code> quando não puderem co
 </li>
 </ol>
 <h3 id="what-zurg-asks-radarr-for">O que o zurg pede ao Radarr</h3>
-<p>Toda enquete lê a lista de filmes do Radarr e age em cada filme que está monitorado, <strong>disponível</strong> pela disponibilidade mínima do filme, e que ou não tem arquivo ou tem um arquivo abaixo do cutoff do perfil de qualidade, desde que o perfil permita upgrades. Abaixo do cutoff significa abaixo do cutoff de qualidade ou abaixo do cutoff de pontuação de formato personalizado, conforme o Radarr calcula. Um filme que ainda não foi lançado, como um filme com data de estreia de meses à frente, espera até o Radarr dizer que ele está disponível.</p>
+<p>Toda verificação periódica lê a lista de filmes do Radarr e age em cada filme que está monitorado, <strong>disponível</strong> pela disponibilidade mínima do filme, e que ou não tem arquivo ou tem um arquivo abaixo do cutoff do perfil de qualidade, desde que o perfil permita upgrades. Abaixo do cutoff significa abaixo do cutoff de qualidade ou abaixo do cutoff de pontuação de formato personalizado, conforme o Radarr calcula. Um filme que ainda não foi lançado, como um filme com data de estreia de meses à frente, espera até o Radarr dizer que ele está disponível.</p>
 <p>Cada release candidato que o zurg está prestes a inspecionar é enviado para o próprio parser do Radarr (<code translate="no" v-pre>/api/v3/parse</code>) e avaliado pelo perfil de qualidade do filme, então o que o zurg aceita é o que o Radarr também aceitaria:</p>
 <ul>
 <li><strong>Precisa ser este filme.</strong> O Radarr tem que associar o título ao mesmo filme. Uma busca por ID em um indexador retorna outros filmes (uma busca por <em>Psycho</em> retornou <em>Ed Gein: The Real Psycho</em>), e um título que o Radarr não associa a nenhum filme é recusado. Um ano no título com mais de um ano de diferença em relação ao do filme também é recusado.</li>
@@ -819,7 +849,7 @@ no log e no <code translate="no" v-pre>zurg doctor</code> quando não puderem co
 Veja <doc-anchor-trigger to="#taking-the-profiles-best-first">Pegando o melhor do perfil primeiro</doc-anchor-trigger>.</p>
 <p>Quando uma busca pelo ID do IMDb ou do TMDB não retorna nada, o zurg busca de novo por título e ano, como o Radarr faz. Muitas postagens, principalmente documentários pequenos, são indexadas sem nenhum ID. O parser do Radarr decide se cada resultado é o filme, então um filme de mesmo nome é recusado como qualquer outra correspondência errada.</p>
 <p>O Radarr só é consultado sobre um release quando o zurg está prestes a inspecioná-lo, um release por vez, então um filme com um release de arquivo único custa de uma a três perguntas. Nada mais é perguntado depois que um post direto é salvo. Um título que informa uma resolução para a qual o perfil não tem nenhuma qualidade permitida, como um release 2160p para um perfil HD-1080p, é recusado sem perguntar nada ao Radarr. Um título que não informa resolução, ou que informa mais de uma, sempre vai para o Radarr, e o mesmo vale para todo título quando o perfil permite uma qualidade cujo nome não indica resolução (SDTV, DVD, Unknown, Raw-HD, BR-DISK). O zurg faz no máximo oito chamadas simultâneas para um mesmo Radarr.</p>
-<p>Se o Radarr não puder ser alcançado, nada é decidido: o filme espera a próxima enquete, e nenhum release é descartado porque o Radarr não respondeu.</p>
+<p>Se o Radarr não puder ser alcançado, nada é decidido: o filme espera a próxima verificação, e nenhum release é descartado porque o Radarr não respondeu.</p>
 <h3 id="placing-the-file">Colocando o arquivo no lugar</h3>
 <p>Depois que um release é verificado, o zurg coloca o vídeo dele na pasta do filme do mesmo jeito que o Radarr teria importado, movendo o arquivo para dentro de <code translate="no" v-pre>__magic__</code>. Nada é copiado nem baixado.</p>
 <ul>
@@ -1058,15 +1088,15 @@ As versões recusadas sem perguntar são registradas uma a uma, apenas no nível
 <li><strong>O cutoff conta como o topo.</strong> Enquanto o perfil permite upgrades, toda qualidade igual ou acima do cutoff conta igual ao cutoff. A passagem de upgrade nunca substituiria nenhuma delas. Um perfil que faz upgrade até WEB 1080p não ganha nada com best first, mesmo que também permita 2160p. Um perfil que não permite upgrades mantém a ordem inteira. Seu primeiro arquivo é o que ele mantém.</li>
 <li><strong>Ele desce no perfil quando falha.</strong> Um release cujo NZB não pode ser baixado ou lido é pulado. Um que os servidores de notícias recusam é descartado como antes. O próximo release na ordem do perfil é tentado. Uma tentativa ainda lê no máximo 24 NZBs no total, seja qual for a posição deles.</li>
 <li><strong>Ele vem antes da preferência por Usenet ou torrent.</strong> Um torrent que uma conta já tem é capturado antes de um NZB que o perfil posiciona mais abaixo. <code translate="no" v-pre>prefer</code> ainda decide entre um NZB e um torrent da mesma posição.</li>
-<li><strong>Um pacote de temporada precisa ser tão bom quanto os episódios avulsos.</strong> Um pacote classificado abaixo de um episódio avulso da mesma busca é pulado. Os episódios são então capturados um a um. O Sonarr faz a mesma escolha. Só essa busca é comparada. Um episódio não é buscado de novo sozinho, caso exista um release melhor dele.</li>
+<li><strong>Um pacote de temporada precisa ser tão bom quanto os episódios avulsos.</strong> Um pacote classificado abaixo de um episódio avulso da mesma busca é pulado. Os episódios são então capturados um a um. O Sonarr faz a mesma escolha. Só essa busca é comparada. Um episódio não é buscado de novo sozinho para ver se existe um release melhor dele.</li>
 </ul>
 <p>Isso tem um custo. O topo de um perfil de 2160p é composto principalmente por remux e conjuntos de Blu-ray com quarenta volumes ou mais, e não por arquivos de vídeo únicos. Esses conjuntos demoram mais para verificar. Com mais frequência já saíram dos servidores de notícias. Também esperam uma vaga no portão de arquivo. Por isso o primeiro arquivo geralmente chega mais tarde. Um título cujos melhores releases já saíram tem cada um deles capturado, verificado e descartado antes de o zurg descer no perfil. Uma temporada capturada como episódios avulsos são várias capturas onde um pacote seria uma só. O que ela economiza é a segunda captura. Um primeiro arquivo no cutoff nunca recebe upgrade.</p>
 <h2 id="what-acquiring-does-to-the-sources-own-list">O que a aquisição faz com a lista da própria fonte</h2>
 <p>Uma watchlist do Plex é uma lista que alguém montou, e é o único registro de que essa pessoa quis um título. O Plex não guarda histórico de itens removidos. Duas configurações decidem o que o zurg pode fazer com ela. Ambas valem para fontes <code translate="no" v-pre>plex_watchlist</code>. As fontes Seerr e Radarr não têm nenhuma lista na qual o zurg escreva, então as duas não fazem nada nelas.</p>
-<p><code translate="no" v-pre>remove_after_grab</code> (padrão <code translate="no" v-pre>true</code>) tira da watchlist um título já adquirido, assim que a release correspondente foi verificada. Foi sempre assim que a funcionalidade funcionou: a watchlist é lida como uma fila de coisas a buscar, e um título que o zurg já conseguiu está concluído. Se você definir como <code translate="no" v-pre>false</code>, a watchlist continua sendo só uma watchlist, uma lista para navegar que o zurg atende em segundo plano sem editá-la. Deixar um título na lista não custa nada para verificá-lo de novo, porque o registro já cobre esse título, então nenhum indexador é consultado outra vez.</p>
+<p><code translate="no" v-pre>remove_after_grab</code> (padrão <code translate="no" v-pre>true</code>) tira da watchlist um título já adquirido, assim que a release correspondente foi verificada. Foi sempre assim que a funcionalidade funcionou: a watchlist é lida como uma fila de coisas a buscar, e um título que o zurg já conseguiu está concluído. Se você definir como <code translate="no" v-pre>false</code>, a watchlist continua sendo só uma watchlist, uma lista duradoura para navegar que o zurg atende em segundo plano sem editá-la. Deixar um título na lista não custa nada para verificá-lo de novo, porque o registro já cobre esse título, então nenhum indexador é consultado outra vez.</p>
 <p>Um título para o qual o zurg não conseguiu nada continua na watchlist, independentemente desta configuração. Quando todas as releases que resolvem o título já estavam na biblioteca, seja a sua cópia ou uma trazida por outro pedido, nada foi baixado nem adicionado, e removê-lo só mexeria na sua lista. Essas releases continuam sendo verificadas, e o título conta como concluído, então ele não é buscado de novo enquanto estiver na lista. Se for removido e adicionado de novo, volta a ficar. Um título do qual o zurg baixou qualquer temporada ou episódio é um título que ele conseguiu, e sai da lista como antes.</p>
 <p><code translate="no" v-pre>only_new_items</code> (padrão <code translate="no" v-pre>true</code>) adota tudo o que a lista já tem na primeira vez que uma fonte roda, e age apenas sobre o que for adicionado depois. Ativar a funcionalidade deve começar a acompanhar uma lista, não gastar uma noite inteira processando tudo que ela já tem. Defina como <code translate="no" v-pre>false</code> para tratar a lista existente como uma fila de pendências.</p>
-<p>Essa configuração vale <strong>uma única vez, na primeira execução de cada fonte</strong>. Uma fonte que já tem uma fila está rodando, e essa fila, não esta chave, é quem registra o que já foi e o que não foi feito. Ligar a opção depois nunca descarta uma fila de pendências que já está em andamento. Um título adotado continua adotado enquanto estiver na lista. Removê-lo e adicioná-lo de novo é um pedido novo comum.</p>
+<p>Essa configuração vale <strong>uma única vez, na primeira execução de cada fonte</strong>. Uma fonte que já tem uma fila já vem rodando, e essa fila, não esta chave, é quem registra o que já foi e o que não foi feito. Ligar a opção depois nunca descarta uma fila de pendências que já está em andamento. Um título adotado continua adotado enquanto estiver na lista. Removê-lo e adicioná-lo de novo é um pedido novo comum.</p>
 <h2 id="verifying-a-grab">Verificando uma captura</h2>
 <p>Um NZB salvo não é um release. Que o indexador respondeu, que a resposta foi interpretada como NZB e que o arquivo chegou em <code translate="no" v-pre>nzbs/</code> são fatos sobre o indexador, não sobre o post. Por isso, cada NZB adquirido é testado nas contas de news configuradas antes de o engine confirmar o pedido. Os primeiros dezesseis artigos e o último de cada arquivo de conteúdo são consultados com <code translate="no" v-pre>STAT</code>. O primeiro artigo de cada arquivo, mais alguns outros em um release com poucos arquivos, é baixado inteiro (no máximo sessenta e quatro). Isso porque um servidor de news pode responder <code translate="no" v-pre>STAT</code> para um artigo cujo conteúdo ele já retirou. Um artigo que o <code translate="no" v-pre>STAT</code> recusa também é baixado inteiro antes de ser dado como perdido, porque um servidor de news pode recusar o <code translate="no" v-pre>STAT</code> de um artigo que ainda serve (a NewsDemon fez isso em 21/10/2026). São no máximo dezesseis desses artigos por release. É o mesmo percurso que <code translate="no" v-pre>/api?mode=addfile</code> faz para o Sonarr e o Radarr. São três respostas, e o importante é mantê-las separadas:</p>
 <ul>
@@ -1093,10 +1123,10 @@ As gravações escrevem primeiro um arquivo temporário, substituem o registro e
 <li><code translate="no" v-pre>ID()</code> identifica a instância entre reinicializações.</li>
 <li><code translate="no" v-pre>List(ctx)</code> retorna um snapshot completo de referências <code translate="no" v-pre>Item</code>. Faça o snapshot falhar em caso de erros de paginação. Persista apenas metadados, nunca credenciais nem objetos completos de usuário da API.</li>
 <li><code translate="no" v-pre>Resolve(ctx, item)</code> revalida o item e retorna alvos normalizados de filme, temporada ou episódio. <code translate="no" v-pre>Gone</code> cancela trabalho indesejado. <code translate="no" v-pre>Follow</code> mantém um pedido aberto sendo monitorado depois que os alvos atuais forem adquiridos.</li>
-<li><code translate="no" v-pre>Complete(ctx, item)</code> confirma uma aquisição de uma única vez. Ele precisa tolerar chamadas repetidas depois de uma queda. Uma lista somente leitura pode usar um no-op. O engine só o chama quando todos os grabs por trás do item tiverem respondido, então um adapter nunca precisa verificar um release por conta própria, e não deve tratar o fato de ter sido chamado como evidência de nada além disso.</li>
+<li><code translate="no" v-pre>Complete(ctx, item)</code> confirma uma aquisição de uma única vez. Ele precisa tolerar chamadas repetidas depois de uma queda. Uma lista somente leitura pode usar um no-op. O motor só o chama quando todos os grabs por trás do item tiverem respondido, então um adaptador nunca precisa verificar um release por conta própria, e não deve tratar o fato de ter sido chamado como evidência de nada além disso.</li>
 </ol>
-<p>Um source com perfil de qualidade próprio também pode implementar <code translate="no" v-pre>acquisition.Assessor</code>, avaliando cada release candidato pelas suas próprias regras. Os adapters do Radarr e do Sonarr fazem isso, usando os próprios parsers.</p>
-<p>Registre o tipo de configuração e a factory no serviço de acquisition. A fila, a persistência, os retries e o executor não precisam de nenhum branch específico para source. Trakt, MDBList e Simkl podem se encaixar nesse contrato, mas ainda não estão implementados.</p>
+<p>Uma fonte com perfil de qualidade próprio também pode implementar <code translate="no" v-pre>acquisition.Assessor</code>, avaliando cada release candidato pelas suas próprias regras. Os adaptadores do Radarr e do Sonarr fazem isso, usando os próprios parsers.</p>
+<p>Registre o tipo de configuração e a factory no serviço de aquisição. A fila, a persistência, as novas tentativas e o executor não precisam de nenhum branch específico para fonte. Trakt, MDBList e Simkl podem se encaixar nesse contrato, mas ainda não estão implementados.</p>
 
                 
                 <!-- Required only on API pages -->

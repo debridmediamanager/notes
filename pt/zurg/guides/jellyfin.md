@@ -1,5 +1,7 @@
 # Recursos e capacidades do Jellyfin {#jellyfin-features--capabilities}
 
+Para uma biblioteca Usenet, [escolha entre o plugin NZB e uma pasta montada](usenet-jellyfin.md).
+
 ## Configurações de varredura para uma montagem do zurg {#scan-settings-for-a-zurg-mount}
 
 Para cada biblioteca ligada ao zurg, abra **Dashboard → Libraries → Manage library**. Essas configurações controlam a frequência com que o Jellyfin lê a mídia em segundo plano. A extração de imagens e a análise de intros podem ler o vídeo do seu provedor mesmo quando ninguém está assistindo.

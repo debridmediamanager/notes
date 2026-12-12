@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394364545">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850416427580">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,13 +39,43 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850394364545" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850416427580" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394364545" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850416427580" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394364545" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850394364545" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850416427580" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850416427580" defer></script>
 
+    <script id="normalize-path">
+      // Retype computes the depth of every relative link from the current URL.
+      // Correct old bookmarks before it builds navigation, including on Pages previews.
+      if (location.pathname.includes("//")) {
+        const clean = new URL(location.href);
+        clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+        location.replace(clean.href);
+      }
+    </script>
+    <script id="normalize-links">
+      // Retype also renders saved History entries from before the redirect.
+      // Leave the stored history and links to other sites alone.
+      (function () {
+        const selector = 'a[href*="//"]';
+        function clean(link) {
+          if (link.origin === location.origin && link.pathname.includes("//")) {
+            link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+          }
+        }
+        new MutationObserver(records => {
+          for (const record of records) {
+            for (const node of record.addedNodes) {
+              if (node.nodeType !== 1) continue;
+              if (node.matches(selector)) clean(node);
+              node.querySelectorAll(selector).forEach(clean);
+            }
+          }
+        }).observe(document.documentElement, {subtree: true, childList: true});
+      })();
+    </script>
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
       :root {
@@ -491,7 +521,7 @@ version qu&#x27;il exclut n&#x27;est jamais téléchargée, sauvegardée, ajout�
   prefer_words: [FraMeSToR, CiNEPHiLES]</code></pre>
 </doc-codeblock></div>
 <p><code translate="no" v-pre>prefer_words</code> liste des mots, comme des groupes de release, qui font passer une release en premier parmi les releases de sa résolution. La correspondance fonctionne comme pour <code translate="no" v-pre>exclude_words</code> : mots entiers, sans tenir compte de la casse. La liste est ordonnée : une release avec le premier mot passe avant une release avec le deuxième, et ainsi de suite. C&#x27;est une préférence, pas un filtre. Quand aucune release ne contient un de ces mots, zurg prend ce qu&#x27;il aurait pris sans eux.</p>
-<p>Une release préférée ne passe jamais devant une résolution supérieure. Avec <code translate="no" v-pre>quality: best</code>, une release 2160p de n&#x27;importe quel groupe passe toujours avant une release 1080p préférée, et avec <code translate="no" v-pre>quality: 1080p</code>, une release 2160p préférée ne passe pas devant les releases 1080p. Une montée vers une résolution supérieure a quand même lieu si le groupe préféré n&#x27;a pas de release à cette résolution.</p>
+<p>Une release préférée ne passe jamais devant une résolution. Avec <code translate="no" v-pre>quality: best</code>, une release 2160p de n&#x27;importe quel groupe passe toujours avant une release 1080p préférée, et avec <code translate="no" v-pre>quality: 1080p</code>, une release 2160p préférée ne passe pas devant les releases 1080p. Une montée vers une résolution supérieure a quand même lieu si le groupe préféré n&#x27;a pas de release à cette résolution.</p>
 <p>Ça s&#x27;applique à toutes les sources, et aux résultats Usenet comme torrent. Avec une source <code translate="no" v-pre>radarr</code> ou <code translate="no" v-pre>sonarr</code>, le profil doit quand même accepter la release préférée. Quand Radarr ou Sonarr utilisent zurg comme client de téléchargement, ils choisissent eux-mêmes la release, et <code translate="no" v-pre>prefer_words</code> ne s&#x27;applique pas dans ce cas. Si tu ne le mets pas, zurg ne préfère rien.</p>
 <p>La release d&#x27;un film n&#x27;est jamais prise non plus quand son nom indique une année qui s&#x27;écarte de plus d&#x27;un an de celle du film, quelle que soit la source. Certains indexeurs rangent des posts sous l&#x27;identifiant IMDb d&#x27;un autre film : DrunkenSlug classe The Aswang Chronicles (2012) sous sa suite de 2014. Un nom sans année n&#x27;est pas refusé pour ça. Pour la liste de souhaits DMM, qui envoie chaque titre sous lequel un film est connu (original, titres alternatifs et traductions), une release dont le nom ne contient pas l&#x27;un de ces titres en entier est refusée aussi : DrunkenSlug classe Przesluchanie (1982) sous An Affair (1982), et <code translate="no" v-pre>Rocky.2015</code> n&#x27;est pas <em>Rocky Horror Show Live</em>. Un nom peut s&#x27;arrêter là où commence le sous-titre d&#x27;un titre, après un deux-points ou un tiret entouré d&#x27;espaces, donc <code translate="no" v-pre>Diana.2021</code> correspond à <em>Diana: The Musical</em>. Les accents et les tréma correspondent dans les deux sens, donc <code translate="no" v-pre>Les.Miserables</code> et <code translate="no" v-pre>Verwuenscht.nochmal</code> comptent.</p>
 <p>Comment un nom est comparé :</p>
@@ -857,7 +887,7 @@ Voir <doc-anchor-trigger to="#taking-the-profiles-best-first">Prendre d&#x27;abo
 <ul>
 <li><strong>La plus grosse vidéo est celle qui est placée.</strong> C&#x27;est le plus gros fichier <code translate="no" v-pre>.mkv</code>, <code translate="no" v-pre>.mp4</code>, <code translate="no" v-pre>.m4v</code>, <code translate="no" v-pre>.avi</code>, <code translate="no" v-pre>.mov</code> ou <code translate="no" v-pre>.ts</code> de la release, en comptant ce qui se trouve à l&#x27;intérieur de ses archives. Une release servie depuis une seule archive correspond au contenu de cette archive. Un jeu de RAR accompagné de fichiers isolés, comme une publication scene avec son échantillon et son <code translate="no" v-pre>.nfo</code>, est parcouru comme un dossier de la release, et la vidéo qui s&#x27;y trouve est placée depuis là. Les échantillons, les bonus, les sous-titres et les fichiers <code translate="no" v-pre>.nfo</code> restent dans <code translate="no" v-pre>__magic__/__all__</code>. Le fichier garde le nom qu&#x27;il a dans la release, sauf si ce nom ne dit rien du film (ni année ni mot de son titre). Dans ce cas, il prend le nom de la release, pour que Radarr puisse lire sa qualité.</li>
 <li><strong>Un échantillon n&#x27;est jamais placé.</strong> Une vidéo nommée comme un échantillon (<code translate="no" v-pre>sample-…</code>, <code translate="no" v-pre>….sample.mkv</code>, un dossier <code translate="no" v-pre>Sample/</code>) est écartée, quelle que soit sa taille, sauf si le nom de la release lui-même contient aussi sample. Un film qui n&#x27;a ce mot que dans son titre (<code translate="no" v-pre>Sample.Size.2019</code>, <code translate="no" v-pre>Death.Proof.2007</code>) le porte aussi dans le nom de la release. Dans ce cas, la vidéo n&#x27;est écartée que si elle pèse moins d&#x27;un cinquième de la release. Une release dont la seule vidéo est son échantillon, y compris une publication qui ne contient que son échantillon, est mise de côté et on essaie le candidat suivant. Ainsi, une mise à niveau ne remplace jamais ton fichier par un extrait d&#x27;une minute.</li>
-<li><strong>Elle est refusée avant d&#x27;être déplacée si elle ne peut pas être lue.</strong> C&#x27;est la vérification que subit un import Sonarr ou Radarr passant par le montage. Une release dont les articles ne sont plus disponibles sur les serveurs de news, ou dont l&#x27;archive ne s&#x27;ouvrira jamais, est mise de côté comme une publication morte, et on essaie le candidat suivant. Une release qui ne peut pas être lue pour le moment, par exemple parce que son compte est en cooldown, est réessayée plus tard.</li>
+<li><strong>Elle est refusée avant d&#x27;être déplacée si elle ne peut pas être lue.</strong> C&#x27;est la vérification que subit un import Sonarr ou Radarr passant par le montage. Une release dont les articles ne sont plus disponibles sur les serveurs de news, ou dont l&#x27;archive ne s&#x27;ouvrira jamais, est mise de côté comme une publication morte, et on essaie le candidat suivant. Une release qui ne peut pas être lue pour le moment, par exemple parce que son compte est en période de récupération, est réessayée plus tard.</li>
 <li><strong>Radarr ne garde qu&#x27;un fichier par film, donc une mise à niveau remplace l&#x27;ancien fichier.</strong> Quand la nouvelle vidéo est dans le dossier, toutes les autres vidéos placées là par la bibliothèque de zurg sont masquées. Masqué veut dire marqué comme supprimé (tombstone), comme lors d&#x27;une suppression via le montage : l&#x27;ancienne release reste dans <code translate="no" v-pre>__all__</code> et sur son compte. Un vrai fichier que tu as mis toi-même dans le dossier n&#x27;est pas touché. L&#x27;ancien fichier n&#x27;est retiré qu&#x27;après le placement du nouveau, donc si le placement échoue, le film garde le fichier qu&#x27;il avait.</li>
 <li><strong>Radarr relance un scan ensuite.</strong> zurg indique au montage quels dossiers ont changé, pour que le scan ne lise pas un dossier que le montage considère encore comme vide. Puis il demande à Radarr de scanner ce seul film.</li>
 </ul>
