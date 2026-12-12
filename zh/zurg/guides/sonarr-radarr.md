@@ -533,7 +533,7 @@ curl.exe -s -G "http://$ZURG/api" `
 
 感谢 Discord 上的 **.telmen** 询问如何用 Usenet 做到这一点。
 
-## 从 zurg 端观看 {#watching-from-zurgs-side}
+## 从 zurg 端观察 {#watching-from-zurgs-side}
 
 zurg 的 `/magic/` 页面会列出端点曾经收到过的每一个 NZB。Sonarr 和 Radarr 会删除它们抓取过的任务，而记录会在之后保留一周，这样轮询和删除恰好同时发生时，两次返回的结果也一致。如果某个 **Failed** 或 **Stuck**（排队超过一小时）的任务已经没有客户端会再删除它，比如你停止把 zurg 当作它们的下载客户端之后，可以按住它的 **Clear** 按钮清除。清除时会删除它的 NZB，除非某次导入仍在使用它。
 

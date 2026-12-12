@@ -108,7 +108,7 @@ Eine Umbenennung ist eine Ansicht, aber mehrere Dinge werden aus dieser Ansicht 
 
 `dav_allow_rename` betrifft den Mount. Es steuert nicht die Dashboard-Endpunkte,
 und es steuert auch keine Schreibvorgänge unter `__magic__`, die kein Debrid-Konto erreichen.
-Eine Ausnahme ist das Mirror, und zwar nicht wegen dieses Schlüssels: `__magic__/__all__`
+Die einzige Ausnahme ist das Mirror, und zwar nicht wegen dieses Schlüssels: `__magic__/__all__`
 und die Release-Ordner direkt darin sind das eigene Layout der Bibliothek. Ein Schreibvorgang
 auf einen davon wird deshalb abgelehnt, egal wie dieser Wert gesetzt ist. Innerhalb eines Release-Ordners ist es wieder normal.
 `mount_read_only` hat im Kernel immer Vorrang vor allem anderen und ist außerdem der einzige Weg, ein Mount-`DELETE` zu stoppen. Warum das wichtiger ist als das Umbenennen, steht in [config.md](../reference/config.md).

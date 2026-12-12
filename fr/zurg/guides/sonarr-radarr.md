@@ -1,6 +1,6 @@
 # Sonarr et Radarr, étape par étape {#sonarr-and-radarr-step-by-step}
 
-Il existe trois façons d'utiliser Sonarr et Radarr avec zurg. Choisis qui cherche sur zurg ou les \*arrs. Voir
+Il existe trois façons d'utiliser Sonarr et Radarr avec zurg. Choisis qui cherche : zurg ou les \*arrs. Voir
 [lequel choisir](sonarr-radarr-fetch.md#which-one-to-pick).
 
 | Guide | Qui cherche | zurg joue le rôle de | Il te faut |
@@ -320,7 +320,7 @@ Ensuite, va dans **Settings → Media Management → Root Folders → Add Root F
 
 ## 8. Si votre \*arr tourne dans Docker {#8-if-your-arr-is-in-docker}
 
-Cette étape concerne Docker sur un hôte Linux. Docker Desktop sur macOS et Windows exécute les conteneurs dans une machine virtuelle. Le montage `rslave` ci-dessous repose sur la propagation de montage de Linux (voir [Configuration Docker](../setup/docker.md)), et le fait de transmettre le montage de zurg à un conteneur sur ces systèmes n'a pas été testé. Sur macOS et Windows, installez plutôt Sonarr et Radarr comme applications classiques, comme le décrit [Avant de commencer](#before-you-start).
+Cette étape concerne Docker sur un hôte Linux. Docker Desktop sur macOS et Windows exécute les conteneurs dans une machine virtuelle. Le montage `rslave` ci-dessous repose sur la propagation de montage de Linux (voir [Configuration de Docker](../setup/docker.md)), et le fait de transmettre le montage de zurg à un conteneur sur ces systèmes n'a pas été testé. Sur macOS et Windows, installez plutôt Sonarr et Radarr comme applications classiques, comme le décrit [Avant de commencer](#before-you-start).
 
 Trois problèmes distincts. Le deuxième coûte un téléchargement à chaque import. Le troisième ne se manifeste qu'à la première fois que zurg redémarre.
 
@@ -366,7 +366,7 @@ C'est celui qui coûte un après-midi. C'est aussi le seul volume que la section
 FreeSpaceSpecification: Socket not connected
 ```
 
-Rien dans aucun des deux clients n'indique que le montage est périmé. Le dossier apparaît toujours dans le conteneur, et un grab interactif envoyé directement au client fonctionne encore. Ce que ça donne, c'est un \*arr qui a discrètement cessé de chercher.
+Rien dans aucun des deux clients n'indique que le montage est périmé. Le dossier apparaît toujours dans le conteneur, et un téléchargement interactif envoyé directement au client fonctionne encore. Ce que ça donne, c'est un \*arr qui a discrètement cessé de chercher.
 
 Monte le **parent** avec `rslave`, et le remontage arrive comme un événement de sous-montage que le conteneur suit :
 
@@ -391,7 +391,7 @@ Le pétaoctet, c'est zurg qui signale un système de fichiers virtuel, pas un di
 
 ## 9. Suivre un envoi du début à la fin {#9-watch-one-grab-go-through}
 
-Ajoute une seule chose, lance-la à la main et suis-la jusqu'au bout. Tout ce qui suit est un vrai grab fait avec la configuration décrite plus haut.
+Ajoute une seule chose, lance-la à la main et suis-la jusqu'au bout. Tout ce qui suit est une vraie récupération faite avec la configuration décrite plus haut.
 
 ### Lancer le téléchargement {#grab-it}
 
@@ -405,13 +405,13 @@ Cliquez sur le bouton avec la flèche circulaire à la fin de la ligne pour lanc
 
 ![Radarr's Override and Grab dialog](../../assets/sonarr-radarr/60b-radarr-override-and-grab.webp)
 
-**Override and Grab** apparaît quand le client veut que vous confirmiez ce qu'est la release. Vérifiez le mapping puis cliquez sur **Grab Release**. Un grab automatique normal n'affiche jamais cette fenêtre.
+**Override and Grab** apparaît quand le client veut que vous confirmiez ce qu'est la release. Vérifiez le mapping puis cliquez sur **Grab Release**. Une récupération automatique normale n'affiche jamais cette fenêtre.
 
 ### Il arrive dans la file d'attente {#it-lands-in-the-queue}
 
 ![La file d'attente de Radarr juste après la prise](../../assets/sonarr-radarr/61-radarr-queue-01.webp)
 
-**Activité → File d'attente** juste après la prise. Remarquez la barre de progression : elle est pleine, et **Time Left** affiche un tiret. Il n'y a aucun téléchargement à mesurer, donc une tâche est soit en file d'attente, soit terminée, et il n'y a rien entre les deux. *Les autres lignes ici appartiennent à un second Radarr pointé vers le même zurg, sur la même catégorie* — voir la note à l'étape 7.
+**Activity → Queue** juste après la prise. Remarquez la barre de progression : elle est pleine, et **Time Left** affiche un tiret. Il n'y a aucun téléchargement à mesurer, donc une tâche est soit en file d'attente, soit terminée, et il n'y a rien entre les deux. *Les autres lignes ici appartiennent à un second Radarr pointé vers le même zurg, sur la même catégorie* — voir la note à l'étape 7.
 
 ### zurg écrit le NZB puis le lit {#zurg-writes-the-nzb-and-reads-it}
 

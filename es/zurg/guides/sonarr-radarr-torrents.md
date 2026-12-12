@@ -267,13 +267,13 @@ El diálogo se abre con los valores por defecto de qBittorrent: `localhost`, pue
 |---|---|---|
 | Name | `zurg (torrents)` | Lo que quieras. Es solo una etiqueta. |
 | Enable | on | Déjalo marcado. |
-| Host | `192.168.88.244` | El host donde corre zurg, tal como lo ve *the \*arr*. `localhost` si el \*arr es una app normal en la misma máquina. En Docker, mira la advertencia de abajo. |
+| Host | `192.168.88.244` | El host donde corre zurg, tal como lo ve *el \*arr*. `localhost` si el \*arr es una app normal en la misma máquina. En Docker, mira la advertencia de abajo. |
 | Port | `9995` | El puerto normal de zurg — `9999` en una instalación por defecto. |
 | Use SSL | off | Solo si tú mismo pones zurg detrás de TLS. |
 | URL Base | vacío | `/qbittorrent` también funciona — mira el paso 3. |
 | API Key | del paso 2 | Es lo que protege todo. Se envía como bearer token. |
 | Username / Password | vacío | Déjalos vacíos los dos — la clave los reemplaza. |
-| Category | `tv-sonarr` | El valor por defecto de *the \*arr*. zurg ya la lista, y **Test** crea cualquier categoría que no exista. |
+| Category | `tv-sonarr` | El valor por defecto del \*arr. zurg ya la lista, y **Test** crea cualquier categoría que no exista. |
 | Initial State / Sequential / First-Last | por defecto | Aquí no hay enjambre; ninguna de estas opciones hace nada. |
 | **Remove Completed** | **on** | **La que importa** — mira [Si la importación copia en lugar de mover](#if-the-import-copies-instead-of-moving). |
 

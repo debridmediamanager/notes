@@ -4,7 +4,7 @@ El montaje de zurg solo admite escritura de una forma: puedes **renombrar** una 
 
 Lo que no puedes hacer es **mover** nada. Renombrar y reubicar parecen el mismo gesto en un explorador de archivos, pero zurg los trata como opuestos, por una razón que explica [la última sección](#why-a-move-is-refused-when-a-rename-is-not).
 
-Para un *layout* guardado en lugar de un *nombre* guardado (carpetas que organizas, o un \*arr que importa moviendo archivos), consulta [`__magic__`](magic.md). Esta página trata solo del nombre.
+Para una *estructura* guardada en lugar de un *nombre* guardado (carpetas que organizas, o un \*arr que importa moviendo archivos), consulta [`__magic__`](magic.md). Esta página trata solo del nombre.
 
 ## Renombrar a través del montaje {#renaming-through-the-mount}
 
@@ -61,7 +61,7 @@ POST /manage/{torrentHash}/files/{fileid}/rename
 POST /manage/{torrentHash}/files/{fileid}/clear-rename
 ```
 
-No hay un equivalente de `clear-rename` a través del montaje. Renombrar de nuevo al nombre original guarda ese nombre; no elimina el override.
+No hay un equivalente de `clear-rename` a través del montaje. Renombrar de nuevo al nombre original guarda ese nombre; no elimina la sustitución.
 
 ### La corrección de temporadas {#the-season-fix}
 

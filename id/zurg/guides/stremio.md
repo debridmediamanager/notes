@@ -116,7 +116,7 @@ ingress:
 
 Ada dua hal yang perlu kamu tahu dulu. Cloudflare menyerah pada sebuah request setelah 100 detik. Pemutaran pertama dari sebuah release bisa butuh waktu lebih lama dari itu. Tekan play lagi dan pemutarannya akan jalan. Dan ketentuan Cloudflare membolehkan mereka membatasi akun yang mengirim banyak video lewat jaringannya tanpa paket berbayar. Setiap pemutaran lewat tunnel.
 
-## Apa yang dilakukan sebuah play {#what-a-play-does}
+## Apa yang dilakukan sebuah pemutaran {#what-a-play-does}
 
 Memilih stream berarti melakukan grab: zurg mengunduh NZB dari indexer, menaruhnya di `nzbs/` (dengan aturan penamaan yang sama seperti endpoint SABnzbd, jadi rilis yang di-grab dua kali, atau sudah di-grab oleh *arr, akan ditemukan dan tidak diduplikasi), menunggu library menampilkannya, lalu mengarahkan player ke endpoint `/strm/e/` yang ditandatangani. Endpoint itu juga yang dipakai setiap file `.strm` untuk diputar: baca rentang (ranged reads), failover akun, dan isi arsip RAR/7z.
 

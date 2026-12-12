@@ -1,6 +1,6 @@
 # Sonarr dan Radarr, langkah demi langkah {#sonarr-and-radarr-step-by-step}
 
-Ada tiga cara memakai Sonarr dan Radarr dengan zurg. Pilih siapa yang mencari di zurg atau di \*arrs. Lihat [mana yang harus dipilih](sonarr-radarr-fetch.md#which-one-to-pick).
+Ada tiga cara memakai Sonarr dan Radarr dengan zurg. Pilih siapa yang mencari: zurg atau \*arrs. Lihat [mana yang harus dipilih](sonarr-radarr-fetch.md#which-one-to-pick).
 
 | Panduan | Siapa yang mencari | zurg berperan sebagai | Yang kamu butuhkan |
 |---|---|---|---|
@@ -157,7 +157,7 @@ $ curl -s "http://$ZURG/api?mode=queue&output=json"
 
 Kedua bentuk URL ini bisa dipakai, jadi keduanya boleh diisi di field **URL Base** pada client:
 
-| Path | URL Base in Sonarr / Radarr | Merespons |
+| Path | URL Base di Sonarr / Radarr | Merespons |
 |---|---|---|
 | `/api` | *(kosongkan)* | ya |
 | `/sabnzbd/api` | `/sabnzbd` | ya |
@@ -188,9 +188,9 @@ Atau buat kedua folder itu di Explorer.
 
 +++
 
-Ganti `mount_path` dengan path Anda sendiri, bukan `/mnt/zurg_usenet`. Jika tidak diatur, nilainya `/mnt/zurg` di Linux, `/Volumes/Zurg` di macOS, dan `Z:` di Windows. Nama folder bebas Anda pilih; `tv` dan `movies` hanya menyesuaikan kategorinya.
+Ganti `/mnt/zurg_usenet` dengan `mount_path` Anda sendiri. Jika tidak diatur, nilainya `/mnt/zurg` di Linux, `/Volumes/Zurg` di macOS, dan `Z:` di Windows. Nama folder bebas Anda pilih; `tv` dan `movies` hanya menyesuaikan kategorinya.
 
-**Root folder harus berada di samping direktori completed, bukan di dalamnya dan bukan di atasnya.** zurg memberikan klien `__magic__/__all__`, yaitu pustaka Anda seperti yang tercantum di `__all__`. Root folder Anda berada di samping folder itu, yaitu di `__magic__/tv` dan `__magic__/movies`. **Bukan** `__magic__/__all__`, **bukan** `__magic__` itu sendiri, dan **bukan** `/mnt/zurg_usenet`. Kedua klien akan memunculkan health check jika root folder *adalah* folder output download client, dan Radarr juga memunculkannya jika root folder *berisi* folder output tersebut. Folder yang bersaudara tidak memicu keduanya, dan impor manual yang diarahkan ke direktori completed hanya akan memiliki satu rilis untuk dilihat, bukan seluruh pustaka Anda.
+**Root folder harus berada di samping direktori completed, bukan tepat di direktori itu dan bukan di atasnya.** zurg memberikan klien `__magic__/__all__`, yaitu pustaka Anda seperti yang tercantum di `__all__`. Root folder Anda berada di samping folder itu, yaitu di `__magic__/tv` dan `__magic__/movies`. **Bukan** `__magic__/__all__`, **bukan** `__magic__` itu sendiri, dan **bukan** `/mnt/zurg_usenet`. Kedua klien akan memunculkan health check jika root folder *adalah* folder output download client, dan Radarr juga memunculkannya jika root folder *berisi* folder output tersebut. Folder yang bersaudara tidak memicu keduanya, dan impor manual yang diarahkan ke direktori completed hanya akan memiliki satu rilis untuk dilihat, bukan seluruh pustaka Anda.
 
 Begini tampilannya jika salah. Keduanya nyata, diambil dari dua klien tersebut. Keduanya diambil sebelum direktori completed dipindahkan ke `__magic__/__all__`, jadi path di dalam gambar satu tingkat lebih tinggi dari milik Anda. Kedua aturan yang ditampilkan sama dengan aturan di atas:
 
@@ -204,9 +204,9 @@ Radarr dengan `/mnt/zurg_usenet` ditambahkan. Radarr juga memberi peringatan unt
 
 ## 5. Tambahkan client di Sonarr {#5-add-the-client-in-sonarr}
 
-Sonarr yang baru dipasang langsung menampilkan layar first-run yang menghalangi semua hal. Pilih **Forms (Login Page)**, isi username dan password, lalu klik **Save**.
+Sonarr yang baru dipasang langsung menampilkan layar penggunaan pertama yang menghalangi semua hal. Pilih **Forms (Login Page)**, isi username dan password, lalu klik **Save**.
 
-![Layar autentikasi first-run Sonarr](../../assets/sonarr-radarr/01-sonarr-firstrun-auth.webp)
+![Layar autentikasi penggunaan pertama Sonarr](../../assets/sonarr-radarr/01-sonarr-firstrun-auth.webp)
 
 Kamu tidak bisa lanjut sampai **Authentication Method** diisi dengan selain None.
 
@@ -357,7 +357,7 @@ Impor manual yang diset ke **Hardlink/Copy Files** juga tetap menyalin. Pilih **
 
 ### Bind parent dari mount, bukan mountpoint-nya {#bind-the-mounts-parent-not-the-mountpoint}
 
-Ini yang bakal makan waktu seharian. Ini juga volume yang disebut di bagian atas. Me-restart zurg akan unmount `/mnt/zurg_usenet` lalu me-mount ulang. Container yang mengikat **mountpoint itu sendiri** tetap memegang koneksi fuse yang dipakai saat container pertama kali jalan, dan koneksi itu sekarang sudah mati. Setiap read lalu menjawab `Socket not connected`, dan karena kedua client mengecek ruang kosong di folder root sebelum mengambil release, *setiap release diam-diam ditolak*:
+Ini yang bakal makan waktu satu sore. Ini juga satu-satunya volume yang diminta di bagian atas. Me-restart zurg akan unmount `/mnt/zurg_usenet` lalu me-mount ulang. Container yang mengikat **mountpoint itu sendiri** tetap memegang koneksi fuse yang dipakai saat container pertama kali jalan, dan koneksi itu sekarang sudah mati. Setiap read lalu menjawab `Socket not connected`, dan karena kedua client mengecek ruang kosong di folder root sebelum mengambil release, *setiap release diam-diam ditolak*:
 
 ```
 FreeSpaceSpecification: Socket not connected
@@ -419,7 +419,7 @@ Aug 25 14:50:28 zurg-server zurg[3034965]: INFO  nzb  Loaded NZB
   Untold.The.Testimony.of.Vince.Young.2026.1080p.NF.WEB-DL.DD+5.1.Atmos.H.264-playWEB.nzb: 9 files
 ```
 
-`Loaded NZB … : N files` adalah baris yang menandakan NZB berhasil di-parse. Jika sebuah job dilaporkan Failed setelah 30 menit, saat zurg menyerah menunggunya muncul di library, baris inilah yang tidak ada.
+`Loaded NZB … : N files` adalah baris yang menandakan NZB berhasil di-parse. Jika sebuah job dilaporkan Failed setelah 30 menit, saat zurg menyerah menunggunya muncul di pustaka, baris inilah yang tidak ada.
 
 ### Proses import terjadi {#the-import-happens}
 
@@ -531,7 +531,7 @@ Diukur pada 2026-10-10 dengan Radarr 6.3, memakai `addfile` dan `addurl`, termas
 
 Terima kasih kepada **.telmen** di Discord yang bertanya cara melakukan ini dengan Usenet.
 
-## Menonton dari sisi zurg {#watching-from-zurgs-side}
+## Memantau dari sisi zurg {#watching-from-zurgs-side}
 
 Halaman `/magic/` di zurg mencantumkan setiap NZB yang pernah diberikan ke endpoint ini. Sonarr dan Radarr menghapus job yang mereka ambil, dan catatannya disimpan selama seminggu setelah itu, supaya poll yang bersamaan dengan penghapusan tetap memberi jawaban yang sama dua kali. Job **Failed** atau **Stuck** (antre lebih dari satu jam) yang tidak akan pernah dihapus oleh client mana pun, misalnya setelah kamu berhenti memakai zurg sebagai download client mereka, bisa dibersihkan di sini dengan menahan tombol **Clear**-nya. Membersihkan satu job akan menghapus NZB-nya, kecuali masih dipakai oleh impor.
 

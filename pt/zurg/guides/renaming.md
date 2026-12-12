@@ -1,6 +1,6 @@
 # Renomeando releases e arquivos {#renaming-releases-and-files}
 
-zurg's mount is writable in exactly one way: você pode **renomear** a pasta de um release ou um arquivo dentro dela, em qualquer lugar da biblioteca. Essa opção já vem ativada por padrão. Nada é copiado, nada é baixado, e a conta de debrid não é tocada — o novo nome é guardado ao lado do release e tem prioridade sobre o nome que o zurg calcularia de outra forma.
+O mount do zurg aceita escrita de uma única forma: você pode **renomear** a pasta de um release ou um arquivo dentro dela, em qualquer lugar da biblioteca. Essa opção já vem ativada por padrão. Nada é copiado, nada é baixado, e a conta de debrid não é tocada — o novo nome é guardado ao lado do release e tem prioridade sobre o nome que o zurg calcularia de outra forma.
 
 O que você não pode fazer é **mover** nada. Renomear e mudar de lugar parecem a mesma ação em um gerenciador de arquivos, mas o zurg as trata como opostas, por um motivo que [a última seção](#why-a-move-is-refused-when-a-rename-is-not) explica.
 
@@ -76,9 +76,9 @@ O nome salvo fica no release e é serializado dentro do `.zurgtorrent`, então e
 - **Um reparo**, que adiciona o release de novo pelo hash, com um id novo.
 - **O provedor renomear o torrent por baixo dos panos**, o que o Real-Debrid faz.
 
-Ele também viaja: um `.zurgtorrent` exportado leva os renames junto, então uma [biblioteca local](local-libraries.md) chega com o nome que você deu.
+Ele também viaja: um `.zurgtorrent` exportado leva as renomeações junto, então uma [biblioteca local](local-libraries.md) chega com o nome que você deu.
 
-Uma coisa que ele não sobrevive é `ignore_renames: true`, que é justamente a função dessa chave. O zurg ignora todos os nomes salvos, mostra o nome calculado e recusa novos renames pelo mount. Os renames não são apagados, só ignorados, então desligar a opção de novo faz eles voltarem.
+Uma coisa que ele não sobrevive é `ignore_renames: true`, que é justamente a função dessa chave. O zurg ignora todos os nomes salvos, mostra o nome calculado e recusa novas renomeações pelo mount. As renomeações não são apagadas, só ignorados, então desligar a opção de novo faz eles voltarem.
 
 ## O que um rename muda ao redor {#what-a-rename-changes-around-it}
 
@@ -100,7 +100,7 @@ Um rename é uma visualização, mas várias coisas são construídas a partir d
 
 ## Desligando {#turning-it-off}
 
-| Key | Default | Effect |
+| Chave | Padrão | Efeito |
 |---|---|---|
 | `dav_allow_rename` | `true` | `false` recusa um `MOVE` no mount com `403`, citando a chave no corpo |
 | `ignore_renames` | `false` | `true` ignora todos os renames salvos, serve os nomes calculados e recusa novos renames pelo mount com `403` |
@@ -125,7 +125,7 @@ de uma pasta de release, tudo volta ao normal.
 | Qualquer coisa saindo de `__magic__` | `403` |
 | Uma escrita em `__magic__/__all__`, ou em um nome diretamente dentro dele | `403` |
 
-Todas estas são recusadas:
+Todas as tentativas acima são recusadas.
 
 A regra por trás é a mesma em todos os casos: **um renomear tem onde ser armazenado, e um mover não tem.**
 

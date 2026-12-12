@@ -25,7 +25,7 @@ Keduanya memeriksa rilis sebelum \*arr mengimpornya. Post Usenet yang sudah mati
 
 Kalau kamu baru pasang, mulai saja dengan zurg yang mencari. Pengaturannya lebih sedikit dan tidak ada layout volume yang harus dibenar-benarkan. Pakai jalur download-client kalau kamu ingin memilih rilis secara manual. Kalau kamu lebih suka menunggu rilis terbaik profile kamu daripada file pertama yang cepat, nyalakan [`best_first`](acquisition.md#taking-the-profiles-best-first).
 
-Radarr dan Sonarr menyimpan daftar dan library. zurg yang mengambil file. Tambahkan film atau serial seperti biasa, dan zurg akan mencari rilis di indexer kamu. Ia memeriksa apakah NZB masih ada di news server (untuk akun `torbox_nzb`, berarti TorBox yang sudah mengambilnya), atau apakah akun debrid kamu sudah punya torrent-nya. Lalu ia menaruh file di folder miliknya di dalam `__magic__` dan meminta Radarr atau Sonarr memindai ulang. Tidak ada yang diunduh untuk diimpor dan tidak ada yang disalin.
+Radarr dan Sonarr menyimpan daftar dan library. zurg yang mengambil file. Tambahkan film atau serial seperti biasa, dan zurg akan mencari rilis di indexer kamu. Ia memeriksa apakah NZB masih ada di news server (untuk akun `torbox_nzb`, apakah TorBox sudah mengambilnya), atau apakah akun debrid kamu sudah punya torrent-nya. Lalu ia menaruh file di folder miliknya di dalam `__magic__` dan meminta Radarr atau Sonarr memindai ulang. Tidak ada yang diunduh untuk diimpor dan tidak ada yang disalin.
 
 Untuk ini Radarr dan Sonarr tidak butuh indexer maupun download client. Mereka tidak pernah mencari dan tidak pernah mengambil. Quality profile kamu tetap menentukan apa yang boleh diambil zurg.
 
@@ -84,7 +84,7 @@ Sonarr punya halaman yang sama. Tambahkan root folder-nya di bawah **Root Folder
 
 ![Root folder Sonarr di dalam __magic__](../../assets/sonarr-radarr-fetch/12-sonarr-root-folder.webp)
 
-**Season Folder Format** di halaman Sonarr adalah nama yang diberikan zurg untuk folder season baru. Season yang sudah punya file akan tetap memakai folder tempat file-file itu berada. Ruang kosong yang dilaporkan kedua aplikasi adalah ruang yang dilaporkan mount. Tidak ada aplikasi yang pernah menulis ke sana.
+**Season Folder Format** di halaman Sonarr adalah nama yang diberikan zurg untuk folder season baru. Season yang sudah punya file akan tetap memakai folder tempat file-file itu berada. Ruang kosong yang dilaporkan kedua aplikasi adalah ruang yang dilaporkan mount. Kedua aplikasi itu tidak pernah menulis ke sana.
 
 ## 3. Tambahkan judul dengan search dimatikan {#3-add-titles-with-search-off}
 

@@ -16,7 +16,7 @@ zurg 支持三种使用 Sonarr 和 Radarr 的方式。真正需要做的选择�
 |---|---|---|
 | 索引器设置在 | zurg 的 `config.yml` 里，改动后需要重启 | Prowlarr 或 \*arr 里，和平常一样 |
 | \*arr 需要 | `__magic__` 里面的根文件夹，别的都不需要 | zurg 作为下载客户端，下载文件夹和根文件夹要在同一个卷上 |
-| 第一个文件是 | 你的配置文件允许的最快那个，之后再升级到 cutoff | \*arr 按你的配置文件排名最靠前的那个 |
+| 第一个文件是 | 你的配置文件允许的、能最快确认的那个，之后再升级到 cutoff | \*arr 按你的配置文件排名最靠前的那个 |
 | 动画、每日节目和特别篇 | 从 2026 年 11 月 5 日的 nightly 开始支持 | 支持 |
 | 手动搜索、队列、历史记录、黑名单 | 没有。文件出现后 \*arr 重新扫描即可 | 和平常一样工作 |
 | zurg 的 [`exclude_words`](acquisition.md#excluding-releases-by-name) | 生效 | 不生效。请在 \*arr 里屏蔽同样的词 |
@@ -106,7 +106,7 @@ Sonarr 页面上的 **Season Folder Format** 是 zurg 为新季度文件夹命�
 
 当你手动添加剧集时，请保持 **Start search for missing episodes** 和 **Start search for cutoff unmet episodes** 未勾选。**Monitor** 决定 zurg 会去抓取哪些内容。这部剧集被设置为第一季。
 
-![Adding a series with both searches unchecked](../../assets/sonarr-radarr-fetch/13-sonarr-add-series.webp)
+![添加剧集时两项搜索均未勾选](../../assets/sonarr-radarr-fetch/13-sonarr-add-series.webp)
 
 Sonarr 中的导入列表（import list）设置里也有同样的开关。把它的搜索也关掉。
 

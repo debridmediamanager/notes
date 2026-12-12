@@ -194,7 +194,7 @@ plex_database_path: 'C:\Users\YOU\AppData\Local\Plex Media Server\Plug-in Suppor
 
 ### إيقاف عملية قيد التنفيذ {#stopping-a-pass-already-in-flight}
 
-تغيير التفضيل يوقف *التشغيلات القادمة* فقط، وليس التشغيل الجاري حالياً. يعيد Plex Media Server إنشاء العمليات الفرعية للماسح الضوئي، لذلك فإن إنهاءها لا يفيد بشيء:
+تغيير التفضيل يوقف *التشغيلات القادمة* فقط، وليس التشغيل الجاري حالياً. يعيد Plex Media Server إنشاء العمليات الفرعية للماسح، لذلك فإن إنهاءها لا يفيد بشيء:
 
 +++ Linux و macOS
 ```bash

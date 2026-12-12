@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850430197321">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850431339335">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850430197321" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850431339335" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850430197321" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850431339335" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850430197321" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850430197321" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850431339335" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850431339335" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -570,7 +570,7 @@ fedcba9876543210fedcba9876543210
 </doc-codeblock></div>
 <p>Пример ключа — у вас будет свой. Файл сохраняется после перезапусков, поэтому ключ остаётся постоянным после генерации.</p>
 <p><strong>Если вы задали <code translate="no" v-pre>api_key</code> сами</strong>, он находится в <code translate="no" v-pre>config.yml</code>, и файл никакой не создаётся.</p>
-<p><strong>Эта конечная точка находится вне базовой аутентификации zurg.</strong> Программы *arr проходят аутентификацию в клиенте загрузки собственным способом, а их HTTP-слой превращает ошибку 401 из базовой аутентификации в «unable to connect» без какой-либо полезной информации, поэтому zurg намеренно исключает <code translate="no" v-pre>/api/v2</code>. Ключ API — это единственная преграда. Относитесь к порту так же, как ко всему остальному в zurg: используйте его только в доверенной сети или за чем-то, что её защищает.</p>
+<p><strong>Эта конечная точка находится вне базовой аутентификации zurg.</strong> Программы *arr проходят аутентификацию в клиенте загрузки тем способом, который принят у самого клиента загрузки, а их HTTP-слой превращает ошибку 401 из базовой аутентификации в «unable to connect» без какой-либо полезной информации, поэтому zurg намеренно исключает <code translate="no" v-pre>/api/v2</code>. Ключ API — это единственная преграда. Относитесь к порту так же, как ко всему остальному в zurg: используйте его только в доверенной сети или за чем-то, что само находится в доверенной сети.</p>
 <p>Есть три способа передать ключ, и все они поддерживаются:</p>
 <ul>
 <li><strong><code translate="no" v-pre>Authorization: Bearer &lt;key&gt;</code></strong> — то, что отправляет клиент, когда заполнено поле <strong>API Key</strong>. Это рекомендуемый вариант: он пропускает вход целиком.</li>
@@ -737,7 +737,7 @@ $ ls -d /mnt/zurg_qbt/__magic__/tv /mnt/zurg_qbt/__magic__/movies
 | Port | `9995` | Обычный порт zurg — `9999` в установке по умолчанию. |
 | Use SSL | off | Включайте, только если вы сами поставили zurg за TLS. |
 | URL Base | empty | `/qbittorrent` тоже работает — см. шаг 3. |
-| API Key | из шага 2 | Это главный ключ доступа. Отправляется как bearer-токен. |
+| API Key | из шага 2 | Это вся защита доступа. Отправляется как bearer-токен. |
 | Username / Password | empty | Оставьте оба пустыми — ключ их заменяет. |
 | Category | `tv-sonarr` | Стандартная категория *the \*arr*. zurg её уже знает, а **Test** создаст любую категорию, которой нет. |
 | Initial State / Sequential / First-Last | defaults | Здесь нет роя (swarm), так что ни одна из этих настроек ничего не делает. |
@@ -785,7 +785,7 @@ $ ls -d /mnt/zurg_qbt/__magic__/tv /mnt/zurg_qbt/__magic__/movies
 <tr>
 <td>API Key</td>
 <td>из шага 2</td>
-<td>Это главный ключ доступа. Отправляется как bearer-токен.</td>
+<td>Это вся защита доступа. Отправляется как bearer-токен.</td>
 </tr>
 <tr>
 <td>Username / Password</td>

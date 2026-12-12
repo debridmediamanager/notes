@@ -16,7 +16,7 @@ Las dos primeras pueden funcionar al mismo tiempo. Comparten la misma carpeta `_
 |---|---|---|
 | Los indexadores van en | el `config.yml` de zurg, y un cambio necesita un reinicio | Prowlarr o los \*arr, como siempre |
 | Los \*arr necesitan | carpetas raíz dentro de `__magic__`, nada más | zurg como cliente de descarga, con la carpeta de descargas y las carpetas raíz en un mismo volumen |
-| El primer archivo es | el más rápido que confirmas que tu perfil permite, y luego se mejora hasta el cutoff | el que el \*arr clasifica mejor en tu perfil |
+| El primer archivo es | el que tu perfil permite y que más rápido se puede confirmar, y luego se mejora hasta el cutoff | el que el \*arr clasifica mejor en tu perfil |
 | Anime, programas diarios y especiales | gestionados a partir de la nightly del 5 de noviembre de 2026 | gestionados |
 | Búsqueda manual, cola, historial, lista de bloqueo | ninguno. El archivo aparece y el \*arr vuelve a escanear | funcionan como siempre |
 | [`exclude_words`](acquisition.md#excluding-releases-by-name) de zurg | se aplica | no se aplica. Bloquea las mismas palabras en el \*arr |
@@ -25,7 +25,7 @@ Ambos comprueban una versión antes de que el \*arr la importe. Una publicación
 
 En una instalación nueva, empieza con la búsqueda de zurg. Hay menos que configurar y no hay que acertar con ningún diseño de volúmenes. Usa la ruta del cliente de descarga si quieres elegir las versiones a mano. Si prefieres esperar a la mejor versión de tu perfil en lugar de conformarte con un primer archivo rápido, activa [`best_first`](acquisition.md#taking-the-profiles-best-first).
 
-Radarr y Sonarr mantienen la lista y la biblioteca. zurg se encarga de la descarga. Añade una película o una serie como lo haces siempre y zurg encuentra una versión en tus indexadores. Comprueba que un NZB siga en los servidores de noticias (en una cuenta `torbox_nzb`, que TorBox lo haya obtenido), o que tu cuenta de debrid ya tenga el torrent. Después coloca el archivo en su carpeta dentro de `__magic__` y pide a Radarr o Sonarr que escaneen de nuevo. No se descarga nada para importar y no se copia nada.
+Radarr y Sonarr mantienen la lista y la biblioteca. zurg se encarga de obtenerlas. Añade una película o una serie como lo haces siempre y zurg encuentra una versión en tus indexadores. Comprueba que un NZB siga en los servidores de noticias (en una cuenta `torbox_nzb`, que TorBox lo haya obtenido), o que tu cuenta de debrid ya tenga el torrent. Después coloca el archivo en su carpeta dentro de `__magic__` y pide a Radarr o Sonarr que escaneen de nuevo. No se descarga nada para importar y no se copia nada.
 
 Radarr y Sonarr no necesitan indexadores ni cliente de descarga para esto. Nunca buscan ni capturan. Tu perfil de calidad sigue decidiendo lo que zurg puede tomar.
 
@@ -35,7 +35,7 @@ Las capturas de pantalla provienen de la build de zurg que se distribuye como ni
 
 1. **zurg tiene una cuenta de Usenet o de debrid y al menos un indexador Newznab o Torznab.** Los indexadores van en la configuración de zurg bajo `acquisition.indexers`. La página [Watchlist y Seerr](acquisition.md) explica ese bloque.
 2. **`magic.enabled` está en `true`.** Las fuentes de Radarr y Sonarr no arrancan sin él y así lo indican en el log. Consulta [`__magic__`](magic.md).
-3. **Radarr y Sonarr pueden ver el montaje de zurg.** Instaladas como aplicaciones normales, cada una tiene un inconveniente, indicado en [la guía de Usenet](sonarr-radarr.md#before-you-start). En Docker sobre un host Linux, hay que montar el volumen dentro de sus contenedores. Monta el directorio padre del montaje una sola vez y accede a todo a través de él. Si además toman las descargas de zurg como cliente de descarga, usar dos volúmenes para la carpeta de descargas y las carpetas raíz hace que cada importación se copie. Consulta [un solo volumen](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
+3. **Radarr y Sonarr pueden ver el montaje de zurg.** Instaladas como aplicaciones normales, cada sistema tiene un inconveniente, indicado en [la guía de Usenet](sonarr-radarr.md#before-you-start). En Docker sobre un host Linux, hay que montar el volumen dentro de sus contenedores. Monta el directorio padre del montaje una sola vez y accede a todo a través de él. Si además toman las descargas de zurg como cliente de descarga, usar dos volúmenes para la carpeta de descargas y las carpetas raíz hace que cada importación se copie. Consulta [un solo volumen](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
 4. **Usas una nightly de 26 de septiembre de 2026 o posterior.** Las versiones anteriores no conocen las fuentes `radarr` ni `sonarr`.
 
 ## 1. Indica a zurg dónde están Radarr y Sonarr {#1-tell-zurg-about-radarr-and-sonarr}
@@ -94,11 +94,11 @@ Añade películas y series como ya lo haces. A mano, desde una lista o desde una
 
 Este tutorial usa una lista de importación. Abre **Settings > Import Lists** y añade o edita la tuya.
 
-![The import lists page with one list](../../assets/sonarr-radarr-fetch/03-radarr-import-lists.webp)
+![La página de listas de importación con una lista](../../assets/sonarr-radarr-fetch/03-radarr-import-lists.webp)
 
 En la configuración de la lista, deja **Enable Automatic Add** activado y desactiva **Search on Add**. Elige el perfil de calidad y la carpeta raíz del paso 2. Pon **Minimum Availability** en lo que quieras. zurg espera a que Radarr marque una película como disponible antes de buscarla.
 
-![Search on Add unchecked in the list's settings](../../assets/sonarr-radarr-fetch/04-radarr-import-list-edit.webp)
+![Search on Add desmarcado en la configuración de la lista](../../assets/sonarr-radarr-fetch/04-radarr-import-list-edit.webp)
 
 Cuando añadas una sola película a mano, el interruptor se llama **Start search for missing movie**. Déjalo desactivado también.
 
@@ -112,7 +112,7 @@ Una lista de importación en Sonarr tiene el mismo interruptor en sus ajustes. D
 
 ## 4. Deja los indexadores y los clientes de descarga vacíos {#4-leave-indexers-and-download-clients-empty}
 
-Con eso ya está todo el setup del lado de los arr. La página de indexers puede quedarse vacía.
+Con eso ya está toda la configuración del lado de los arr. La página de indexers puede quedarse vacía.
 
 ![Página de indexers de Radarr sin nada](../../assets/sonarr-radarr-fetch/05-radarr-indexers-empty.webp)
 
@@ -120,7 +120,7 @@ Lo mismo con la página de download clients.
 
 ![Página de download clients de Radarr sin nada](../../assets/sonarr-radarr-fetch/06-radarr-download-clients-empty.webp)
 
-Sonarr es igual. Si cualquiera de las dos apps ya tiene indexers y un download client de un setup anterior, seguirán funcionando. Pero en ese caso la app buscaría y descargaría junto con zurg para los mismos títulos. Desactiva Automatic Search en esos indexers o elimínalos para los títulos que zurg gestiona.
+Sonarr es igual. Si cualquiera de las dos apps ya tiene indexers y un download client de una configuración anterior, seguirán funcionando. Pero en ese caso la app buscaría y descargaría junto con zurg para los mismos títulos. Desactiva Automatic Search en esos indexers o elimínalos para los títulos que zurg gestiona.
 
 ## 5. Mira cómo funciona {#5-watch-it-work}
 
@@ -144,7 +144,7 @@ Un minuto después, todo está terminado.
 
 ### Series
 
-Las temporadas de Sonarr aparecen en la misma página. Cada fila es una temporada o un archivo de episodio que zurg está actualizando. Aquí hay dos series con su primera temporada monitorizada media hora después de añadirlas. Ambas temporadas ya habían terminado de emitirse y no tenían archivos, así que zurg intentó un pack de temporada para cada una. El pack de Severance está en su carpeta de temporada y Sonarr está siendo informado. El pack de Only Murders se está comprobando con los servidores de noticias.
+Las temporadas de Sonarr aparecen en la misma página. Cada fila es una temporada o un archivo de episodio que zurg está actualizando. Aquí hay dos series con su primera temporada monitorizada medio minuto después de añadirlas. Ambas temporadas ya habían terminado de emitirse y no tenían archivos, así que zurg intentó un pack de temporada para cada una. El pack de Severance está en su carpeta de temporada y Sonarr está siendo informado. El pack de Only Murders se está comprobando con los servidores de noticias.
 
 ![La página de adquisición con dos temporadas en proceso](../../assets/sonarr-radarr-fetch/14-zurg-acquisition-sonarr-working.webp)
 
@@ -166,7 +166,7 @@ En Sonarr, los diez episodios tienen su archivo en la carpeta de la temporada, c
 
 ![Una temporada en Sonarr con el archivo de cada episodio](../../assets/sonarr-radarr-fetch/16-sonarr-season.webp)
 
-**Activity** queda vacío en ambos. No hay ninguna entrada en la cola ni eventos de grab o import, porque no se descargó nada. El archivo simplemente apareció en la carpeta y el escaneo que zurg pidió lo recogió.
+**Activity** queda vacío en ambos. No hay ninguna entrada en la cola ni eventos de grab o import, porque no se capturó nada. El archivo simplemente apareció en la carpeta y el escaneo que zurg pidió lo recogió.
 
 ![La cola de Radarr está vacía](../../assets/sonarr-radarr-fetch/11-radarr-queue-empty.webp)
 

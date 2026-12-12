@@ -62,7 +62,7 @@ POST /manage/{torrentHash}/files/{fileid}/rename
 POST /manage/{torrentHash}/files/{fileid}/clear-rename
 ```
 
-لا يوجد ما يعادل `clear-rename` عبر الـ mount. فإعادة التسمية إلى الاسم الأصلي تحفظ ذلك الاسم، ولا تزيل التجاوز (override).
+لا يوجد ما يعادل `clear-rename` عبر نقطة التركيب. فإعادة التسمية إلى الاسم الأصلي تحفظ ذلك الاسم، ولا تزيل التجاوز (override).
 
 ### إصلاح المواسم {#the-season-fix}
 

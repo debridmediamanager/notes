@@ -94,11 +94,11 @@ Adicione filmes e séries do jeito que você já faz. À mão, a partir de uma l
 
 Este passo a passo usa uma lista de importação. Abra **Settings > Import Lists** e adicione ou edite a sua.
 
-![The import lists page with one list](../../assets/sonarr-radarr-fetch/03-radarr-import-lists.webp)
+![A página de listas de importação com uma lista](../../assets/sonarr-radarr-fetch/03-radarr-import-lists.webp)
 
 Nas configurações da lista, deixe **Enable Automatic Add** ligado e desligue **Search on Add**. Escolha o perfil de qualidade e a pasta raiz do passo 2. Defina **Minimum Availability** para o que você quiser. O zurg espera o Radarr marcar um filme como disponível antes de procurá-lo.
 
-![Search on Add unchecked in the list's settings](../../assets/sonarr-radarr-fetch/04-radarr-import-list-edit.webp)
+![Search on Add desmarcado nas configurações da lista](../../assets/sonarr-radarr-fetch/04-radarr-import-list-edit.webp)
 
 Quando você adiciona um único filme manualmente, a opção se chama **Start search for missing movie**. Deixe essa desligada também.
 
@@ -106,7 +106,7 @@ Quando você adiciona um único filme manualmente, a opção se chama **Start se
 
 Ao adicionar uma série manualmente, deixe **Start search for missing episodes** e **Start search for cutoff unmet episodes** desmarcados. **Monitor** decide o que o zurg vai buscar. Esta série está configurada para a primeira temporada.
 
-![Adding a series with both searches unchecked](../../assets/sonarr-radarr-fetch/13-sonarr-add-series.webp)
+![Adicionando uma série com as duas buscas desmarcadas](../../assets/sonarr-radarr-fetch/13-sonarr-add-series.webp)
 
 Uma lista de importação no Sonarr tem a mesma opção nas configurações. Desative a busca nela também.
 
@@ -144,7 +144,7 @@ Um minuto depois, tudo está concluído.
 
 ### Séries {#series}
 
-Os seasons do Sonarr aparecem na mesma página. Cada linha é uma temporada ou um arquivo de episódio que o zurg está atualizando. Aqui estão duas séries com a primeira temporada monitorada meio minuto depois de terem sido adicionadas. As duas temporadas já tinham terminado de ser exibidas e não tinham arquivos, então o zurg tentou um season pack para cada uma. O pack de Severance está na pasta da temporada e o Sonarr está sendo avisado. O pack de Only Murders está sendo verificado nos servidores de notícias.
+As temporadas do Sonarr aparecem na mesma página. Cada linha é uma temporada ou um arquivo de episódio que o zurg está atualizando. Aqui estão duas séries com a primeira temporada monitorada meio minuto depois de terem sido adicionadas. As duas temporadas já tinham terminado de ser exibidas e não tinham arquivos, então o zurg tentou um season pack para cada uma. O pack de Severance está na pasta da temporada e o Sonarr está sendo avisado. O pack de Only Murders está sendo verificado nos servidores de notícias.
 
 ![A página de aquisição com duas temporadas em andamento](../../assets/sonarr-radarr-fetch/14-zurg-acquisition-sonarr-working.webp)
 
@@ -180,7 +180,7 @@ Seu perfil de qualidade é o portão. Cada release que o zurg está prestes a pe
 
 Entre as versões que o perfil permite, o zurg pega primeiro a que for mais rápida de confirmar. Posts com um único arquivo de vídeo vêm primeiro, porque são os que mais costumam estar completos nos servidores de notícias. Releases web vêm antes das Blu-ray pelo mesmo motivo. Conjuntos de arquivos compactados em múltiplos volumes ficam como última opção.
 
-A ordem de preferência do perfil é aplicada com upgrades. Quando o perfil permite upgrades e o arquivo colocado está abaixo do cutoff, o zurg procura uma release melhor depois que o filme ganha uma. Só uma release estritamente melhor substitui o arquivo. Qualidade menor nunca é pega.
+A ordem de preferência do perfil é aplicada, em vez disso, pelos upgrades. Quando o perfil permite upgrades e o arquivo colocado está abaixo do cutoff, o zurg procura uma release melhor depois que o filme ganha uma. Só uma release estritamente melhor substitui o arquivo. Qualidade menor nunca é pega.
 
 Um filme com data futura espera até o Radarr marcá-lo como disponível. Uma busca que retorna o filme errado é recusada, porque o Radarr não associa o título a nenhum filme da sua biblioteca.
 
@@ -190,7 +190,7 @@ A temporada é uma unidade de trabalho só. Quando todos os episódios de uma te
 
 Um release precisa ser desta série e desta temporada. Um pacote precisa ser a temporada inteira. Um release de episódio precisa ser só aquele episódio. O limite de tamanho vale para a duração dos episódios que o release contém.
 
-Quando um episódio de uma temporada não tem nada que o zurg possa pegar ainda, mas o resto continua sendo colocado, o Sonarr é avisado na mesma hora. O episódio faltante é procurado de novo depois, no cronograma normal de tentativas.
+Quando um episódio de uma temporada não tem nada que o zurg possa pegar ainda, o resto continua sendo colocado mesmo assim e o Sonarr é avisado sobre eles na mesma hora. O episódio faltante é procurado de novo depois, no cronograma normal de tentativas.
 
 Um arquivo de episódio abaixo do corte é um upgrade quando o perfil permite upgrades. Abaixo do corte significa abaixo da qualidade de corte ou abaixo da pontuação de formato personalizado de corte. O zurg conta os dois do mesmo jeito que a regra de upgrade do Sonarr. A lista **Cutoff Unmet** do próprio Sonarr só mostra o primeiro. Um upgrade substitui só o seu próprio episódio, e o resto da pasta da temporada continua onde está.
 

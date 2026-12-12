@@ -16,7 +16,7 @@ Les deux premiers peuvent tourner côte à côte. Ils partagent le même dossier
 |---|---|---|
 | Les indexeurs se mettent | dans le `config.yml` de zurg, et un changement demande un redémarrage | dans Prowlarr ou dans les \*arrs, comme d'habitude |
 | Les \*arrs ont besoin de | de root folders dans `__magic__`, rien d'autre | de zurg comme client de téléchargement, avec le dossier de téléchargement et les root folders sur un même volume |
-| Le premier fichier est | le plus rapide à valider avec votre profil, mis à niveau vers le cutoff plus tard | celui que l'\*arr classe en tête dans votre profil |
+| Le premier fichier est | le plus rapide à confirmer parmi ceux que votre profil autorise, mis à niveau vers le cutoff plus tard | celui que l'\*arr classe en tête dans votre profil |
 | Anime, émissions quotidiennes et spéciaux | gérés à partir du nightly du 5 novembre 2026 | gérés |
 | Manual search, queue, history, blocklist | aucun. Le fichier apparaît et l'\*arr relit le dossier | fonctionnent comme d'habitude |
 | [`exclude_words`](acquisition.md#excluding-releases-by-name) de zurg | s'applique | ne s'applique pas. Bloquez les mêmes mots dans l'\*arr |
@@ -106,7 +106,7 @@ Quand vous ajoutez un seul film à la main, le même interrupteur s'appelle **St
 
 Lorsque vous ajoutez une série manuellement, laissez **Start search for missing episodes** et **Start search for cutoff unmet episodes** décochés. **Monitor** détermine ce que zurg va chercher. Cette série est réglée sur sa première saison.
 
-![Adding a series with both searches unchecked](../../assets/sonarr-radarr-fetch/13-sonarr-add-series.webp)
+![Ajout d'une série avec les deux recherches décochées](../../assets/sonarr-radarr-fetch/13-sonarr-add-series.webp)
 
 Une liste d'importation dans Sonarr possède le même interrupteur dans ses paramètres. Désactivez aussi sa recherche.
 
@@ -120,7 +120,7 @@ Pareil pour la page Download clients.
 
 ![Page des download clients de Radarr, sans rien dedans](../../assets/sonarr-radarr-fetch/06-radarr-download-clients-empty.webp)
 
-Sonarr, c'est pareil. Si l'une des deux applis a déjà des indexers et un download client d'une ancienne installation, elles continuent de fonctionner. Mais l'appli chercherait alors en parallèle de zurg pour les mêmes titres. Désactive Automatic Search sur ces indexers, ou supprime-les pour les titres que zurg gère.
+Sonarr, c'est pareil. Si l'une des deux applis a déjà des indexers et un download client d'une ancienne installation, ceux-ci continuent de fonctionner. Mais l'appli récupérerait alors des releases en parallèle de zurg pour les mêmes titres. Désactive Automatic Search sur ces indexers, ou supprime-les pour les titres que zurg gère.
 
 ## 5. Regardez-le fonctionner {#5-watch-it-work}
 
@@ -132,7 +132,7 @@ La page affiche chaque titre sur lequel zurg travaille et ce qu'il est en train 
 
 ### Films {#movies}
 
-Voici une liste de dix films, environ une demi-minute après que Radarr les a ajoutés. Cinq ont déjà leur fichier et Radarr en est informé. Les autres sont terminés.
+Voici une liste de dix films, environ une demi-minute après que Radarr les a ajoutés. Cinq ont leur fichier et Radarr est en train d'en être informé. Les autres sont terminés.
 
 ![La page d'acquisition pendant que zurg travaille](../../assets/sonarr-radarr-fetch/07-zurg-acquisition-working.webp)
 
@@ -174,7 +174,7 @@ Deux conséquences en découlent. La blocklist des arrs n'est jamais remplie. zu
 
 ## Comment zurg choisit une version {#how-zurg-picks-a-release}
 
-Votre profil de qualité est le gatekeeper. Chaque release que zurg est sur le point de prendre passe d'abord par le parseur de l'application. Il faut que ce soit le bon titre. Sa qualité doit être autorisée par le profil. Son score de format personnalisé doit atteindre le minimum du profil. Sa taille doit respecter les limites sous **Settings > Quality**. Une release qui ne remplit pas l'un de ces critères n'est pas prise.
+Votre profil de qualité est le point de contrôle. Chaque release que zurg est sur le point de prendre passe d'abord par le parseur de l'application. Il faut que ce soit le bon titre. Sa qualité doit être autorisée par le profil. Son score de format personnalisé doit atteindre le minimum du profil. Sa taille doit respecter les limites sous **Settings > Quality**. Une release qui ne remplit pas l'un de ces critères n'est pas prise.
 
 ### Films {#movies-1}
 
