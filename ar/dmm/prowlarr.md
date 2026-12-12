@@ -4,6 +4,12 @@
 
 يدير Prowlarr المفهرِس في Sonarr وRadarr. إذا كنت تشغّل تطبيقاً واحداً فقط، يمكنك [إضافة DMM مباشرةً](sonarr-radarr-indexer.md). وفي الحالتين، استخدم عميل تنزيل منفصلاً مثل [zurg](../zurg/guides/sonarr-radarr-torrents.md) لعمليات الجلب.
 
+## شاهد الإعداد {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/Kol1vlQkDk4" title="DMM · Prowlarr · Sonarr + Radarr" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+شاهد على YouTube باللغة [الإنجليزية](https://youtu.be/Kol1vlQkDk4) أو [البرتغالية البرازيلية](https://youtu.be/chyWrwBz2yg).
+
 ## 1. أضِف الخلاصة {#1-add-the-feed}
 
 1. احصل على مفتاح DMM API من [صفحة Torznab](https://debridmediamanager.com/torznab). ستحتاج إلى [رعاية](../guides/sponsorship.md) نشطة.

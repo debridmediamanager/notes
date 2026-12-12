@@ -8,6 +8,12 @@ Tidak punya akun Usenet? Tab **Usenet** di DMM juga bisa **Send** rilis ke akun 
 
 [Bandingkan NZBDav dan pembaca Usenet lainnya](../../guides/nzbdav-alternatives.md) untuk pembacaan pertama, seek, dan kecepatan berkelanjutan.
 
+## Tonton proses pengaturannya {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/VMk6CyNWWF0" title="Usenet · zurg + Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Tonton di YouTube dalam [bahasa Inggris](https://youtu.be/VMk6CyNWWF0) atau [bahasa Portugis Brasil](https://youtu.be/Xk5gSjRNwxk).
+
 ## Yang kamu butuhkan {#what-you-need}
 
 - **Status sponsor.** Jadilah sponsor di [gatekeeper](https://gatekeeper.debridmediamanager.com/). Ini memberi akun GitHub kamu akses ke nightly zurg.

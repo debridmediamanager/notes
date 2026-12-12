@@ -15,6 +15,12 @@
 
 rex مجاني للاستخدام الشخصي (PolyForm Noncommercial): لا توجد فئة رعاية ولا يلزم حساب لتنزيله. إصدار zurg الليلي، الذي يستخدمه هذا الدليل، يبقى إصداراً للرعاة؛ أما [rex مع تطبيقك الخاص](any-source.md) فيشغّل rex بدونه. هل لديك هاتف أو جهاز تلفاز فقط؟ zurg+rex، خادم Plex على هاتفك، يشغّل zurg وrex معاً عليه: انظر [دليل Android](../zurg/guides/android.md).
 
+## شاهد الإعداد {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/5bYEiKL6KCM" title="Real-Debrid · zurg + rex · Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+شاهد على YouTube بال[الإنجليزية](https://youtu.be/5bYEiKL6KCM) أو [البرتغالية البرازيلية](https://youtu.be/b58Udk-lKkY).
+
 ## قبل أن تبدأ {#before-you-start}
 
 | ما تحتاجه | السبب |

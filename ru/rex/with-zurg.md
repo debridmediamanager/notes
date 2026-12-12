@@ -15,6 +15,12 @@
 
 rex бесплатен для личного использования (PolyForm Noncommercial): нет спонсорского уровня и не нужен аккаунт, чтобы его скачать. Ночная сборка zurg, которую использует это руководство, остаётся спонсорским релизом; [rex с вашим приложением](any-source.md) запускает rex без неё. Есть только телефон или ТВ-приставка? zurg+rex, сервер Plex на вашем телефоне, запускает zurg и rex вместе прямо на нём: см. [руководство для Android](../zurg/guides/android.md).
 
+## Смотрите настройку {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/5bYEiKL6KCM" title="Real-Debrid · zurg + rex · Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Смотрите на YouTube на [английском](https://youtu.be/5bYEiKL6KCM) или [бразильском португальском](https://youtu.be/b58Udk-lKkY).
+
 ## Перед началом {#before-you-start}
 
 | Что нужно | Зачем |

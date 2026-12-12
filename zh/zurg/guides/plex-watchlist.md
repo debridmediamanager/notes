@@ -4,7 +4,7 @@ Plex 观察列表是[共享的获取引擎](acquisition.md)上的一个适配器
 
 进度保存在 `data/acquisition.json` 中。旧的 `data/plex-watchlist.json` 只会导入一次，且不会被删除。历史记录、重试截止时间、尝试次数，以及只等待 Plex 移除的获取项，在重启后都会保留。这两个状态文件都包含在常规备份中。重新创建容器时，请保留 `data/` 和 `nzbs/`。
 
-发布资源来自 Newznab 索引器（以 NZB 形式）和 Torznab 索引器（以 info hash 形式，交给已经持有它们的 debrid 账户）。NZB 需要 `nzb` 提供方。种子需要 debrid 账户。`prefer` 决定同一分辨率的多个发布资源中先尝试哪一个。参见 [Newznab 与 Torznab](acquisition.md#newznab-and-torznab)。
+发布资源来自 Newznab 索引器（以 NZB 形式）和 Torznab 索引器（以 info hash 形式，交给已经持有它们的 debrid 账户）。NZB 需要 `nzb` 提供方。种子需要 debrid 账户。`prefer` 决定在同一分辨率的发布资源之间先尝试 NZB 还是种子。参见 [Newznab 与 Torznab](acquisition.md#newznab-and-torznab)。
 
 获取成功后，项目会从观察列表中移除，除非 `remove_after_grab: false` 另有设置；关闭它时，标题会保留，zurg 会在后台满足它。如果你原本就已经拥有某个标题，它无论如何都会保留：当能够解决该标题的所有发布资源都已经在资料库中时，zurg 没有为它抓取任何内容，因此会保留你的列表不动。`only_new_items`（默认开启）表示开启该功能后，会开始监视列表，而不是把列表上已有的内容全部处理一遍。两者都记录在[获取内容对来源自身列表的影响](acquisition.md#what-acquiring-does-to-the-sources-own-list)下。现在，在移除一部剧集之前，它计划获取的每一季都必须已经获取；成功获取的季会被记住，缺失的季则继续重试。季包会被优先选择。散集回退机制会获取在索引器结果中找到的单集，因为观察列表不提供预期的单集清单。这并不是在项目离开观察列表后持续监控未来的单集。
 

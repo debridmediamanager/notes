@@ -4,6 +4,12 @@
 
 Prowlarr 负责在 Sonarr 和 Radarr 中管理索引器。如果你只使用一个应用,可以[直接添加 DMM](sonarr-radarr-indexer.md)。无论哪种方式,抓取资源时都要使用单独的下载客户端,例如 [zurg](../zurg/guides/sonarr-radarr-torrents.md)。
 
+## 观看设置教程 {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/Kol1vlQkDk4" title="DMM · Prowlarr · Sonarr + Radarr" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+在 YouTube 上观看,可选 [英语](https://youtu.be/Kol1vlQkDk4) 或 [巴西葡萄牙语](https://youtu.be/chyWrwBz2yg)。
+
 ## 1. 添加订阅源 {#1-add-the-feed}
 
 1. 从 [Torznab 页面](https://debridmediamanager.com/torznab) 获取你的 DMM API 密钥。你需要有效的 [赞助](../guides/sponsorship.md)。

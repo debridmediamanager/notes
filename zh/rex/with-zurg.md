@@ -15,6 +15,12 @@
 
 rex 可免费用于个人用途，遵循 PolyForm Noncommercial 协议：无需赞助者等级，下载也无需账户。本指南所用的 zurg nightly 版本仍属于赞助版发布；[rex 搭配你自己的应用](any-source.md) 则可以在不使用它的情况下运行 rex。如果你只有手机或电视盒子，zurg+rex（在手机上运行的 Plex 服务器）可以把 zurg 和 rex 一起运行在设备上：参见 [Android 指南](../zurg/guides/android.md)。
 
+## 观看设置教程 {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/5bYEiKL6KCM" title="Real-Debrid · zurg + rex · Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+在 YouTube 上观看，可选择 [英语](https://youtu.be/5bYEiKL6KCM) 或 [巴西葡萄牙语](https://youtu.be/b58Udk-lKkY)。
+
 ## 开始之前 {#before-you-start}
 
 | 你需要 | 原因 |

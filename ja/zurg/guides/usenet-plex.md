@@ -8,6 +8,12 @@ Usenet のアカウントがない場合でも、DMM の **Usenet** タブから
 
 初回の読み込みやシーク、持続的な速度については、[NZBDav など他の Usenet リーダーとの比較](../../guides/nzbdav-alternatives.md)をご覧ください。
 
+## セットアップの動画を見る {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/VMk6CyNWWF0" title="Usenet · zurg + Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+YouTubeで視聴できます。[英語版](https://youtu.be/VMk6CyNWWF0)または[ブラジルポルトガル語版](https://youtu.be/Xk5gSjRNwxk)があります。
+
 ## 必要なもの {#what-you-need}
 
 - **スポンサー登録。** [gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになってください。これにより、GitHub アカウントで zurg のナイトリービルドを使えるようになります。

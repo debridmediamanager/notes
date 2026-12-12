@@ -4,6 +4,12 @@
 
 Prowlarr управляет индексатором в Sonarr и Radarr. Если вы используете только одно приложение, можно [добавить DMM напрямую](sonarr-radarr-indexer.md). В любом случае для загрузок используйте отдельный клиент, например [zurg](../zurg/guides/sonarr-radarr-torrents.md).
 
+## Посмотрите настройку {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/Kol1vlQkDk4" title="DMM · Prowlarr · Sonarr + Radarr" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Смотрите на YouTube на [английском](https://youtu.be/Kol1vlQkDk4) или [бразильском португальском](https://youtu.be/chyWrwBz2yg).
+
 ## 1. Добавьте фид {#1-add-the-feed}
 
 1. Получите свой API-ключ DMM на [странице Torznab](https://debridmediamanager.com/torznab). Для этого нужна активная [спонсорская подписка](../guides/sponsorship.md).

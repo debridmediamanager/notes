@@ -8,6 +8,12 @@ Pas de compte Usenet ? L'onglet **Usenet** de DMM peut aussi **Send** une releas
 
 [Comparez NZBDav et les autres lecteurs Usenet](../../guides/nzbdav-alternatives.md) pour les premières lectures, les recherches de position et les débits soutenus.
 
+## Regarder la configuration {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/VMk6CyNWWF0" title="Usenet · zurg + Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Regardez sur YouTube en [anglais](https://youtu.be/VMk6CyNWWF0) ou en [portugais brésilien](https://youtu.be/Xk5gSjRNwxk).
+
 ## Ce dont vous avez besoin {#what-you-need}
 
 - **Un parrainage.** Devenez sponsor sur [gatekeeper](https://gatekeeper.debridmediamanager.com/). Cela donne à votre compte GitHub l'accès à la version nightly de zurg.

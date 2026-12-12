@@ -133,7 +133,7 @@ ERROR : __magic__/tv/Saul: Dir.Rename error: RenameDir rmdir: object not found
 
 Las filas acaban exactamente donde las pediste: zurg sirve la nueva ruta y responde 404 a la antigua. Pero `mv` termina con código 1, y el montaje sigue mostrando el directorio de origen vacío y no el de destino hasta que se vuelva a leer su listado. Esa eliminación nunca llega a zurg, así que nada de lo que haga zurg puede impedirla. Mover archivos y mover una carpeta de lanzamiento completa funciona con cualquiera de los dos órdenes. Si reorganizas directorios a través del montaje, configura [`union_writable: server`](../reference/config.md#rclone-settings), donde el directorio solo existe en el espacio de nombres y el renombrado es una única operación en el servidor. Medido con rclone 1.71.2.
 
-`rm` oculta cosas: consulta [Borrar oculta, no destruye](#deleting-hides-it-does-not-destroy).
+`rm` oculta cosas: consulta [Eliminar oculta, no destruye](#deleting-hides-it-does-not-destroy).
 
 ## `__movies__` y `__shows__`, ordenados por título {#__movies__-and-__shows__-sorted-by-title}
 
@@ -247,7 +247,7 @@ magic:
 
 Entonces, el borrado de un **archivo** también elimina el contenido de la cuenta. Una carpeta de release o un directorio nunca lo hacen, sea cual sea este ajuste: la primera es lo que Sonarr borra después de cada importación.
 
-Una entrada dentro de un archivo es el episodio o la película de la mayoría de los releases de Usenet. No tiene archivo propio. El archivo contiene también todo lo demás del release. Así que borrar una entrada elimina el release entero solo cuando nada bajo `__magic__` usa ninguna parte de él. Ninguno de sus archivos puede seguir colocado en algún sitio. Su carpeta propia debe estar borrada o no tener nada que importar. Ese es el estado en que una mejora deja un episodio de Usenet reemplazado. Hasta que esto se resolvió, el release reemplazado seguía en la biblioteca, y su NZB en `nzbs/`, para siempre.
+Una entrada dentro de un archivo comprimido es el episodio o la película de la mayoría de los releases de Usenet. No tiene archivo propio. El archivo comprimido contiene también todo lo demás del release. Así que borrar una entrada elimina el release entero solo cuando nada bajo `__magic__` usa ninguna parte de él. Ninguno de sus archivos puede seguir colocado en algún sitio. Su carpeta propia debe estar borrada o no tener nada que importar. Ese es el estado en que una mejora deja un episodio de Usenet reemplazado. Hasta que esto se resolvió, el release reemplazado seguía en la biblioteca, y su NZB en `nzbs/`, para siempre.
 
 Un video normal se borra por sí solo. Su release también se va cuando nada bajo `__magic__` usa ninguna parte de él. Las mismas dos reglas deciden esto. Los releases publican más que su video. Un `.nfo`, subtítulos o un póster van junto a él, y nadie los importa. Hasta que esto se resolvió, mantenían el release en la biblioteca después de borrar su único video. Su NZB seguía en `nzbs/` y un release de debrid seguía en la cuenta. Otro episodio del mismo pack mantiene el release mientras esté colocado o siga en la carpeta del release. También lo mantiene una carpeta de release que se movió a otro lugar. Y también un episodio que dejó de leerse pero que quizá aún se pueda reparar. Borrar un sidecar donde fue publicado nunca elimina el release. Borrar el último subtítulo que Sonarr o Radarr importaron junto al video sí lo elimina.
 
@@ -339,6 +339,6 @@ Un `MOVE` **desde un archivo** también se comprueba contra el propio archivo an
 ## Ver también {#see-also}
 
 - [sabnzbd.md](sonarr-radarr.md) — conectar Sonarr y Radarr a zurg, que es para lo que se creó `__magic__`
-- [Lista de deseados de DMM](dmm-wanted.md) — pulsa Want en DMM y zurg lo trae a `__movies__`, `__shows__` o `__anime__`
+- [lista de deseados de DMM](dmm-wanted.md) — pulsa Want en DMM y zurg lo trae a `__movies__`, `__shows__` o `__anime__`
 - [usenet.md](usenet.md) — el backend de NZB donde aterrizan esas descargas
 - [config.md](../reference/config.md#__magic__-a-directory-you-can-organise) — cada clave del bloque `magic:`

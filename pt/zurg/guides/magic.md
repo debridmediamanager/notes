@@ -245,9 +245,9 @@ magic:
   allow_delete: true
 ```
 
-Assim, apagar um **arquivo** também remove o conteúdo da conta. Uma pasta de release e um diretório nunca são removidos, seja qual for essa configuração. A primeira é o que o Sonarr apaga depois de cada importação.
+Assim, apagar um **arquivo** também remove o conteúdo da conta. Apagar uma pasta de release ou um diretório nunca remove o conteúdo da conta, seja qual for essa configuração. A primeira é o que o Sonarr apaga depois de cada importação.
 
-Uma entrada dentro de um arquivo é o episódio ou filme da maioria das releases de Usenet. Ela não tem arquivo próprio, e o arquivo guarda todo o resto da release também. Então apagar uma entrada só remove a release inteira quando nada em `__magic__` usa nenhuma parte dela. Nenhum arquivo dela pode ainda estar posicionado em algum lugar. A pasta dela precisa ser apagada ou não ter mais nada para importar. É esse o estado em que um upgrade deixa um episódio Usenet substituído. Até isso ser tratado, a release substituída ficava na biblioteca para sempre, e o NZB dela continuava em `nzbs/`.
+Uma entrada dentro de um arquivo compactado é o episódio ou filme da maioria das releases de Usenet. Ela não tem arquivo próprio, e o arquivo compactado guarda todo o resto da release também. Então apagar uma entrada só remove a release inteira quando nada em `__magic__` usa nenhuma parte dela. Nenhum arquivo dela pode ainda estar posicionado em algum lugar. A pasta dela precisa ser apagada ou não ter mais nada para importar. É esse o estado em que um upgrade deixa um episódio Usenet substituído. Até isso ser tratado, a release substituída ficava na biblioteca para sempre, e o NZB dela continuava em `nzbs/`.
 
 Um vídeo comum é apagado sozinho. A release dele também sai assim que nada em `__magic__` usa nenhuma parte dela. As mesmas duas regras decidem isso. Releases postam mais do que o vídeo: um `.nfo`, legendas ou um pôster ficam ao lado dele, e ninguém importa esses arquivos. Até isso ser tratado, eles mantinham a release na biblioteca depois que o único vídeo era apagado. O NZB continuava em `nzbs/` e uma release de debrid continuava na conta. Outro episódio do mesmo pack mantém a release enquanto estiver posicionado ou ainda na pasta da release. O mesmo vale para uma pasta de release que foi movida para outro lugar, e para um episódio que parou de ler mas ainda pode ser reparado. Apagar um sidecar onde ele foi postado nunca remove a release. Apagar a última legenda que o Sonarr ou o Radarr importou ao lado do vídeo, sim.
 
@@ -339,6 +339,6 @@ Um `MOVE` **de dentro de um arquivo** também é verificado contra o próprio ar
 ## Veja também {#see-also}
 
 - [sabnzbd.md](sonarr-radarr.md) — apontando o Sonarr e o Radarr para o zurg, que é o que o `__magic__` foi criado para tornar possível
-- [Lista de desejados do DMM](dmm-wanted.md) — clique em Want no DMM e o zurg busca a lista em `__movies__`, `__shows__` ou `__anime__`
+- [lista de desejados do DMM](dmm-wanted.md) — clique em Want no DMM e o zurg baixa o título para `__movies__`, `__shows__` ou `__anime__`
 - [usenet.md](usenet.md) — o backend de NZB para onde essas buscas vão parar
 - [config.md](../reference/config.md#__magic__-a-directory-you-can-organise) — todas as chaves do bloco `magic:`

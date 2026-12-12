@@ -15,6 +15,12 @@
 
 rex は個人利用であれば無料です（PolyForm Noncommercial）。スポンサー階層はなく、ダウンロードにアカウントも要りません。このガイドで使う zurg のナイトリー版は、引き続きスポンサー向けリリースです。[rex を自分のアプリで使う](any-source.md) では、zurg なしで rex を動かせます。スマホやテレビボックスしかない場合は、zurg+rex（スマホ上で Plex サーバーを動かす構成）があり、zurg と rex を 1 台で一緒に動かせます。詳しくは [Android ガイド](../zurg/guides/android.md) をご覧ください。
 
+## セットアップの動画を見る {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/5bYEiKL6KCM" title="Real-Debrid · zurg + rex · Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+YouTubeで[英語版](https://youtu.be/5bYEiKL6KCM)または[ブラジルポルトガル語版](https://youtu.be/b58Udk-lKkY)をご覧いただけます。
+
 ## 始める前に {#before-you-start}
 
 | 必要なもの | 理由 |

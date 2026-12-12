@@ -83,6 +83,10 @@ From then on zurg asks Jellyfin to scan each folder that changes. A film you add
 
 ## Way 2: the TB zurg plugin
 
+<iframe src="https://www.youtube-nocookie.com/embed/TUP29DolBig" title="TorBox · TB zurg · Jellyfin 12" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Watch on YouTube in [English](https://youtu.be/TUP29DolBig) or [Brazilian Portuguese](https://youtu.be/Xzyi15sDje4).
+
 ### What you need
 
 - **A sponsorship** and your DMM API key. Sponsor on [gatekeeper](https://gatekeeper.debridmediamanager.com/), then paste the key in DMM's **Settings**.

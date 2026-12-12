@@ -39,7 +39,7 @@ Avec `__magic__`, l'import est un renommage au sein d'un seul espace de noms : u
 
 Cela ne fonctionne que si le **dossier racine** du \*arr se trouve aussi dans `__magic__`, par exemple `/mnt/zurg/__magic__/tv`, et non dans un répertoire ailleurs sur la machine. Un déplacement dont la destination est hors de l'espace de noms est un déplacement entre deux systèmes de fichiers, donc une copie à nouveau. zurg le refuse donc purement et simplement avec un `403`, plutôt que de le laisser se faire discrètement. Le seul endroit à l'intérieur de l'espace de noms qui est aussi refusé est le sommet de `__magic__/__all__`, qui correspond à la disposition propre de la bibliothèque et non à un endroit où placer des fichiers. [sabnzbd.md](sonarr-radarr.md) contient les paramètres exacts.
 
-Un fichier placé hors de `__all__` reste listé là-bas, et une suppression dans `__all__` supprime le fichier du compte. zurg refuse donc de supprimer un fichier via `__all__` ou tout autre dossier de la bibliothèque tant qu'un placement ici le diffuse depuis ce fichier. Supprimez-le plutôt sous `__magic__`. C'est ce qui empêche un \*arr qui importe depuis `__all__` puis nettoie son dossier de téléchargement là-bas, comme le fait un \*arr alimenté par le proxy SABnzbd de DMM, de supprimer la release qu'il vient d'importer.
+Un fichier placé à partir de `__all__` reste listé là-bas, et une suppression dans `__all__` supprime le fichier du compte. zurg refuse donc de supprimer un fichier via `__all__` ou tout autre dossier de la bibliothèque tant qu'un placement ici le diffuse depuis ce fichier. Supprimez-le plutôt sous `__magic__`. C'est ce qui empêche un \*arr qui importe depuis `__all__` puis nettoie son dossier de téléchargement là-bas, comme le fait un \*arr alimenté par le proxy SABnzbd de DMM, de supprimer la release qu'il vient d'importer.
 
 Le \*arr doit aussi atteindre le dossier de téléchargement et le dossier racine **à travers un seul montage**. Un conteneur auquel on donne `__magic__/__all__` et `__magic__/tv` comme deux volumes distincts voit deux systèmes de fichiers, même si les deux appartiennent à zurg. Le noyau refuse alors le renommage à l'intérieur du conteneur avant que zurg n'en soit informé, et le \*arr copie le fichier entier à la place. zurg transforme une telle copie en placement une fois qu'elle est terminée et journalise `A client copied …`, mais le téléchargement a déjà eu lieu. Montez un seul répertoire contenant tout le montage de zurg dans le conteneur ; voir [Un seul volume pour le dossier de téléchargement et les dossiers racines](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
 
@@ -78,7 +78,7 @@ Deux détails sur la forme :
 
 Le reste d'un dossier de release reste inchangé, y compris pour une archive : un jeu RAR reste explorable comme un répertoire, en se trouvant désormais là où se trouvent ses volumes dans l'arborescence, et une release servie depuis une archive unique aplatie continue d'afficher le contenu de cette archive.
 
-`__all__` et les filtres `directories:` restent aplatis. Ce sont eux que tu dois pointer vers ton serveur multimédia, et rien ne change pour eux.
+`__all__` et les filtres `directories:` restent aplatis. Ce sont eux vers lesquels ton serveur multimédia doit pointer, et rien ne change pour eux.
 
 ## Organiser {#organising-it}
 
@@ -186,7 +186,7 @@ Redémarre zurg, puis ajoute une bibliothèque **TV** pointée sur `/mnt/zurg/__
 
 Activer l'option déplace en quelques minutes toutes les séries d'anime hors de `__shows__`, ce que tes lecteurs voient comme des séries qui quittent une bibliothèque pour apparaître dans une autre :
 
-- **Plex** les retire de la bibliothèque TV (en *missing*, ou supprimées complètement si tu vides la corbeille après chaque scan) et les récupère dans la bibliothèque Anime au scan suivant. L'état de visionnage suit : Plex le rattache à la série, pas à la bibliothèque, donc un épisode vu dans la bibliothèque TV apparaît comme vu dans la bibliothèque Anime (mesuré le 2026-11-09).
+- **Plex** les retire de la bibliothèque TV (en *missing*, ou supprimées complètement si Plex vide la corbeille après les scans) et les récupère dans la bibliothèque Anime au scan suivant. L'état de visionnage suit : Plex le rattache à la série, pas à la bibliothèque, donc un épisode vu dans la bibliothèque TV apparaît comme vu dans la bibliothèque Anime (mesuré le 2026-11-09).
 - **Kodi** rattache l'état de visionnage au chemin du fichier, donc exporte ta bibliothèque vidéo (Settings → Media → Library → Export) avant d'activer l'option, puis réimporte-la une fois la source Anime scannée.
 
 Désactiver l'option les ramène de la même façon.
@@ -197,7 +197,7 @@ Appuyez sur **Want** dans DMM et zurg récupère le titre ([liste de souhaits DM
 
 ### Avec Sonarr et Radarr {#with-sonarr-and-radarr}
 
-Ils gardent leurs propres bibliothèques. Une release que Sonarr ou Radarr a récupérée via zurg reste dans `__all__` pour qu'ils l'importent, dès le moment où ils la récupèrent, et zurg ne touche jamais aux fichiers qu'ils ont placés. Si l'un d'eux importe un titre que zurg a déjà rangé, en le déplaçant dans son propre dossier racine, il lui appartient à partir de là et zurg le laisse en place.
+Ils gardent leurs propres bibliothèques. Une release que Sonarr ou Radarr a récupérée via zurg reste dans `__all__` pour qu'ils l'importent, dès le moment où ils la récupèrent, et zurg ne range jamais rien de ce qu'ils ont placé. Si l'un d'eux importe un titre que zurg a déjà rangé, en le déplaçant dans son propre dossier racine, il lui appartient à partir de là et zurg le laisse en place.
 
 Pour que Kodi et Plex associent leurs bibliothèques de la même façon :
 
@@ -211,13 +211,13 @@ Pour que Kodi et Plex associent leurs bibliothèques de la même façon :
 
 ### Bon à savoir {#good-to-know}
 
-- **Supprimer dans un lecteur masque le fichier**, comme toute suppression dans `__magic__`. Il reste sur votre compte débrid, et zurg ne le reclasse pas.
+- **Supprimer dans un lecteur masque le fichier**, comme toute suppression dans `__magic__`. Il reste sur votre compte debrid, et zurg ne le reclasse pas.
 - **Rien ne peut être déplacé dans `__movies__`, `__shows__` ou `__anime__` :** ces dossiers sont réservés à zurg. Vous pouvez en sortir un élément, comme le fait un import \*arr, et cela fonctionne.
 - **Quand l'identification d'une release change dans DMM**, zurg déplace ses fichiers vers le nouveau nom.
 - **Un fichier défectueux garde sa place** pendant que zurg le répare, pour que votre serveur multimédia ne le perde pas.
 - **Sans clé de sponsor DMM, rien n'est classé.** Retirer la clé, ou désactiver `__magic__`, laisse ce qui a été classé à son emplacement actuel.
 
-## Un déplacement survit à la réparation, au renommage et à la nouvelle liste {#a-move-survives-repair-rename-and-re-listing}
+## Un déplacement survit à la réparation, au renommage et au nouveau listage {#a-move-survives-repair-rename-and-re-listing}
 
 C'est la partie la plus importante, car une erreur ici viderait discrètement une bibliothèque organisée.
 
@@ -263,7 +263,7 @@ Un release que tu as déplacé reste dans `movies`, dans `recent` et dans `__all
 
 Ça surprend pas mal de monde, donc autant le dire clairement : **déplacer quelque chose dans `__magic__` ne change que `__magic__`.** Les dossiers de filtres sont calculés à partir du release, et le release, lui, n'a pas changé.
 
-Pour un media server, n'en pointe qu'**un** des deux. Une bibliothèque Plex qui scanne à la fois `shows/` et `__magic__/tv` trouvera chaque épisode en double. Idem pour `__movies__`, `__shows__` et `__anime__` : pointe une bibliothèque sur l'un d'eux, jamais sur `__magic__` lui-même.
+Pour un serveur multimédia, n'en pointe qu'**un** des deux. Une bibliothèque Plex qui scanne à la fois `shows/` et `__magic__/tv` trouvera chaque épisode en double. Idem pour `__movies__`, `__shows__` et `__anime__` : pointe une bibliothèque sur l'un d'eux, jamais sur `__magic__` lui-même.
 
 ## Sidecars : `.nfo`, affiches, sous-titres {#sidecars-nfo-posters-subtitles}
 
@@ -326,19 +326,19 @@ Utile si tu pilotes l'espace de noms directement via WebDAV ; le mount gère tou
 
 `MOVE` refuse toute destination en dehors de `__magic__` : les dossiers de filtres restent en lecture seule.
 
-Un `MOVE` **depuis une archive** est aussi vérifié sur l'archive elle-même avant que quoi que ce soit ne soit écrit. Un import est un `MOVE`, et un `MOVE` qui réussit est une promesse que plus rien ne revérifie après coup. Le listing que le client a parcouru ne prouve rien : le contenu des archives déjà analysées est mis en mémoire (memoised), donc une release dont les octets ont disparu continue d'afficher ses épisodes. Il faut donc d'abord consulter la santé du volume, les dégâts sur les articles de la release et, quand ceux-ci ne disent rien, l'archive elle-même. C'est exactement ce que fait un `HEAD` sur le même chemin, et une release saine répond à partir de la même mémoire que celle qu'a déjà construite son listing. Une source qui ne sera jamais lisible donne un `409`, une source qui ne peut pas être lue pour l'instant donne un `503` avec un `Retry-After`, et un nom que l'archive ne contient pas reste un `404`. Rien n'est enregistré en cas de refus.
+Un `MOVE` **depuis une archive** est aussi vérifié sur l'archive elle-même avant que quoi que ce soit ne soit écrit. Un import est un `MOVE`, et un `MOVE` qui réussit est une promesse que plus rien ne revérifie après coup. Le listing que le client a parcouru ne prouve rien : le contenu des archives déjà analysées est mis en mémoire (memoised), donc une release dont les octets ont disparu continue d'afficher ses épisodes. La santé du volume est donc consultée d'abord, tout comme, les dégâts sur les articles de la release et, quand ceux-ci ne disent rien, l'archive elle-même, exactement comme pour un `HEAD` sur le même chemin, et une release saine répond à partir de la même mémoire que celle qu'a déjà construite son listing. Une source qui ne sera jamais lisible donne un `409`, une source qui ne peut pas être lue pour l'instant donne un `503` avec un `Retry-After`, et un nom que l'archive ne contient pas reste un `404`. Rien n'est enregistré en cas de refus.
 
 ## Limites à connaître {#limits-worth-knowing}
 
 - **`magic.enabled` demande un redémarrage.** Les routes sont enregistrées au démarrage.
 - **Un seul placement par fichier.** Déplacer à nouveau un fichier le replace ; le même fichier ne peut pas apparaître à deux chemins.
 - **Un fichier à l'intérieur d'un jeu rar peut être placé** comme n'importe quel autre. La ligne retient le volume et le chemin à l'intérieur de ce volume, donc elle survit à un nouvel empaquetage comme un fichier simple. En revanche, rien ne peut être créé *sous* un fichier placé : un chemin qui passe par lui est refusé.
-- **`serve_strm_files` est ignoré dans les listings de `__magic__`.** Cet espace de noms sert à ce qu'un \*arr déplace le vrai fichier hors de celui-ci, et un `.strm` n'est pas un fichier qu'un \*arr peut importer. Un client qui en demande un par son nom reçoit tout de même une réponse.
+- **`serve_strm_files` est ignoré dans les listings de `__magic__`.** Cet espace de noms sert à ce qu'un \*arr déplace le vrai fichier hors de celui-ci, et un `.strm` n'est pas un fichier que quoi que ce soit puisse importer. Un client qui en demande un par son nom reçoit tout de même une réponse.
 - **Les chemins sont comparés exactement tels qu'ils arrivent.** Il n'y a ni normalisation Unicode ni passage en minuscules. Un client qui écrit un nom d'une façon et le demande d'une autre ne le trouvera donc pas.
 
 ## Voir aussi {#see-also}
 
 - [sabnzbd.md](sonarr-radarr.md) — faire pointer Sonarr et Radarr vers zurg, ce pour quoi `__magic__` a été conçu
-- [Liste de souhaits DMM](dmm-wanted.md) — cliquez sur Want dans DMM et zurg la récupère dans `__movies__`, `__shows__` ou `__anime__`
+- [Liste de souhaits DMM](dmm-wanted.md) — cliquez sur Want dans DMM et zurg récupère le titre dans `__movies__`, `__shows__` ou `__anime__`
 - [usenet.md](usenet.md) — le backend NZB dans lequel atterrissent ces téléchargements
 - [config.md](../reference/config.md#__magic__-a-directory-you-can-organise) — chaque clé du bloc `magic:`

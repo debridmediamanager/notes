@@ -83,6 +83,10 @@ Ab dann bittet zurg Jellyfin, jeden Ordner neu zu scannen, der sich ändert. Ein
 
 ## Weg 2: das TB-zurg-Plugin {#way-2-the-tb-zurg-plugin}
 
+<iframe src="https://www.youtube-nocookie.com/embed/TUP29DolBig" title="TorBox · TB zurg · Jellyfin 12" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Auf YouTube ansehen, auf [Englisch](https://youtu.be/TUP29DolBig) oder [brasilianischem Portugiesisch](https://youtu.be/Xzyi15sDje4).
+
 ### Was du brauchst {#what-you-need-1}
 
 - **Eine Sponsorschaft** und dein DMM-API-Schlüssel. Werde Sponsor auf [gatekeeper](https://gatekeeper.debridmediamanager.com/) und füge den Schlüssel dann in DMMs **Settings** ein.

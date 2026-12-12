@@ -8,6 +8,12 @@
 
 [قارن بين NZBDav وقارئات Usenet الأخرى](../../guides/nzbdav-alternatives.md) من حيث أول قراءة، والتنقل داخل الملف، وسرعات النقل المستمرة.
 
+## شاهد الإعداد {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/VMk6CyNWWF0" title="Usenet · zurg + Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+شاهد على YouTube بال[الإنجليزية](https://youtu.be/VMk6CyNWWF0) أو [البرتغالية البرازيلية](https://youtu.be/Xk5gSjRNwxk).
+
 ## ما تحتاجه {#what-you-need}
 
 - **رعاية.** ارعَ المشروع عبر [gatekeeper](https://gatekeeper.debridmediamanager.com/). تمنح هذه الرعاية حساب GitHub الخاص بك حق الوصول إلى النسخة الليلية من zurg.

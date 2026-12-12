@@ -15,6 +15,12 @@ Ada empat hal yang perlu kamu tahu sebelum mulai:
 
 rex gratis untuk penggunaan pribadi (PolyForm Noncommercial): tidak ada tingkat sponsor dan kamu tidak perlu akun untuk mengunduhnya. Rilis nightly zurg yang dipakai panduan ini tetap berupa rilis sponsor. [rex dengan aplikasi sendiri](any-source.md) menjalankan rex tanpa itu. Hanya punya ponsel atau TV box? zurg+rex, sebuah server Plex di ponsel kamu, menjalankan zurg dan rex bersamaan di perangkat itu: lihat [panduan Android](../zurg/guides/android.md).
 
+## Tonton proses pengaturannya {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/5bYEiKL6KCM" title="Real-Debrid · zurg + rex · Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Tonton di YouTube dalam [bahasa Inggris](https://youtu.be/5bYEiKL6KCM) atau [bahasa Portugis Brasil](https://youtu.be/b58Udk-lKkY).
+
 ## Sebelum kamu mulai {#before-you-start}
 
 | Yang kamu butuhkan | Alasan |

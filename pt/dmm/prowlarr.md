@@ -4,6 +4,12 @@ Adicione **Generic Torznab** no Prowlarr. Para o Real-Debrid, cole `https://debr
 
 O Prowlarr gerencia o indexador no Sonarr e no Radarr. Se você usa apenas um desses apps, pode [adicionar o DMM diretamente](sonarr-radarr-indexer.md). De qualquer forma, use um cliente de download separado, como o [zurg](../zurg/guides/sonarr-radarr-torrents.md), para as capturas.
 
+## Assista à configuração {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/chyWrwBz2yg" title="DMM · Prowlarr · Sonarr + Radarr" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Assista no YouTube em [inglês](https://youtu.be/Kol1vlQkDk4) ou [português brasileiro](https://youtu.be/chyWrwBz2yg).
+
 ## 1. Adicione o feed {#1-add-the-feed}
 
 1. Pegue sua chave de API do DMM na [página Torznab](https://debridmediamanager.com/torznab). Você precisa de um [patrocínio](../guides/sponsorship.md) ativo.

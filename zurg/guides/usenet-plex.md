@@ -8,6 +8,12 @@ No Usenet account? DMM's **Usenet** tab can also **Send** a release to your Real
 
 [Compare NZBDav and other Usenet readers](../../guides/nzbdav-alternatives.md) for first reads, seeks and sustained speeds.
 
+## Watch the setup
+
+<iframe src="https://www.youtube-nocookie.com/embed/VMk6CyNWWF0" title="Usenet · zurg + Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Watch on YouTube in [English](https://youtu.be/VMk6CyNWWF0) or [Brazilian Portuguese](https://youtu.be/Xk5gSjRNwxk).
+
 ## What you need
 
 - **A sponsorship.** Sponsor on [gatekeeper](https://gatekeeper.debridmediamanager.com/). It gives your GitHub account access to zurg's nightly.

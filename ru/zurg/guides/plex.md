@@ -6,7 +6,7 @@
 - Ключи конфигурации, описанные в [`config.md`](../reference/config.md)/`config.example.yml`: `plex_server_url`, `plex_token`, `plex_match_every_mins` (по умолчанию 1440), `plex_watchlist_enabled`, `plex_watchlist_check_every_secs` (устаревшее написание `watchlist.check_every_secs`, по умолчанию 60 с), `mount_path` (обязателен для сопоставления и построения путей сканирования). Настройки, заданные через панель управления, сохраняются прямо в `config.yml` через писатель конфига (`updateConfigFileAtomic`).
 - Интервал watchlist откатывается к значению по умолчанию при любом значении 0 или ниже (`GetWatchlistCheckEverySecs`); `plex_match_every_mins` откатывается только тогда, когда он точно равен `0` (`intOr`, `internal/config/config.go`). Ни то, ни другое нельзя отключить. Панель управления не принимает значения ниже 1 (`internal/handlers/dashboard/dashboard.go`), а отрицательное `plex_match_every_mins` в `config.yml` останавливает zurg при запуске с сообщением `is negative; use 0 for the default`; оно никогда не выключает сопоставление.
 - Получение из watchlist настраивается блоком `watchlist:` — `enabled`, `check_every_secs`, `indexers`, `max_size_gb`, `max_season_size_gb` и `quality` (по умолчанию `best`). Пустой `indexers` берёт значение из `stremio.indexers`. Плоские ключи `plex_watchlist_enabled`, `plex_watchlist_check_every_secs` и `watchlist_quality` по-прежнему считаются устаревшими написаниями первого, второго и последнего из этих параметров. См. [config.md](../reference/config.md#watchlist).
-- `mount_path` также является префиксом для путей сканирования, которые отправляются в Plex и в управляемое монтирование rclone ([`config.md`](../reference/config.md), `pkg/scan/scanner.go`).
+- `mount_path` также является префиксом для путей сканирования, которые отправляются в Plex, и для управляемого монтирования rclone ([`config.md`](../reference/config.md), `pkg/scan/scanner.go`).
 - Хук `on_library_update` получает каждый изменённый путь как аргументы; вызовы сгруппированы с задержкой 500 мс, дубликаты удаляются, и одновременно выполняется только один вызов. Это позволяет использовать скрипты автоскана Plex (`internal/torrent/hooks.go`).
 
 ## Аутентификация и поиск сервера {#authentication--server-discovery}
@@ -49,7 +49,7 @@
 ## Ручное сопоставление и интерфейс управления (`internal/handlers/manage`) {#manual-matching--manage-ui-internalhandlersmanage}
 - Фильтры списка торрентов показывают состояния Plex (`plex_matched`, `plex_in_library_not_matched`, `plex_no_imdb`, `plex_missing_metadata`) для быстрых видов (`torrent_list_state.go`).
 - Страница ручного сопоставления торрента `/manage/{hash}/plex-match`:
-  - Требует, чтобы у торрента уже был `PlexRatingKey` (его ставит matcher), иначе страница пишет "torrent is not linked to Plex". `resolvePlexRatingKey` проверяет этот ключ через `GetMetadataSummary`, подставляет недостающий IMDB ID из него и, если ключ устарел, заново находит его через `LookupRatingKeyByGUID`, используя сохранённый у торрента ID `tt…`/`tvdb://`/`tmdb://` (`internal/handlers/manage/handler.go`).
+  - Требует, чтобы у торрента уже был `PlexRatingKey` (его ставит модуль сопоставления), иначе страница пишет "torrent is not linked to Plex". `resolvePlexRatingKey` проверяет этот ключ через `GetMetadataSummary`, подставляет недостающий IMDB ID из него и, если ключ устарел, заново находит его через `LookupRatingKeyByGUID`, используя сохранённый у торрента ID `tt…`/`tvdb://`/`tmdb://` (`internal/handlers/manage/handler.go`).
   - Запрашивает у Plex варианты ручного сопоставления с необязательными переопределениями названия/года/языка (44 варианта языка, по умолчанию `en-US`); показывает совпадения с выделением текущего выбора (`torrent_matches.go`).
   - Применение совпадения (`HandleApplyPlexMatch`) вызывает `ApplyManualMatch`, затем заново ищет rating key по выбранному GUID, потому что Plex может его переназначить, обновляет rating key и IMDB торрента (включая необязательный IMDB, который ввёл пользователь), сохраняет изменения и делает редирект с состояниями успеха/ошибки.
 
@@ -57,9 +57,9 @@
 
 - Список просмотра Plex работает как адаптер в `internal/acquisition/plex`. Он запускается на общем сервисе получения вместе с Seerr. Текущие настройки списка просмотра работают как раньше. Адаптеры также можно настроить в `acquisition.sources`.
 - Клиент обращается к `discover.provider.plex.tv` и забирает по 100 элементов за раз. Токен Plex читается заново для каждого запроса, поэтому повторная авторизация применяется без перезапуска адаптера.
-- Общий исполнитель получает фильмы или каждый запланированный сезон из индексаторов Newznab и Torznab и отдаёт предпочтение season packs. При поиске сериалов сначала пробуется TVDB, а потом IMDb, потому что соответствия у индексаторов разные.
+- Общий исполнитель получает фильмы или каждый запланированный сезон из индексаторов Newznab и Torznab и отдаёт предпочтение раздачам целых сезонов. При поиске сериалов сначала пробуется TVDB, а потом IMDb, потому что соответствия у индексаторов разные.
 - Прогресс, сроки повторных попыток и подтверждения по каждой серии сохраняются в `data/acquisition.json` и переживают перезапуски. Старый журнал Plex импортируется автоматически.
-- Удаление из списка происходит после получения всех запланированных целей. Неудачные запросы остаются в списке просмотра и повторяются с постоянной задержкой (backoff). Повтор только для удаления не запускает получение заново. Ограничения читай в [Получение из списка желаемого Plex](plex-watchlist.md), а общую конфигурацию источников — в [acquisition sources](acquisition.md).
+- Удаление из списка происходит после получения всех запланированных целей. Неудачные запросы остаются в списке просмотра и повторяются с задержкой (backoff), которая сохраняется между перезапусками. Повтор только для удаления не запускает получение заново. Ограничения читай в [Получение из списка просмотра Plex](plex-watchlist.md), а общую конфигурацию источников — в [acquisition sources](acquisition.md).
 
 ## Панель и API-эндпоинты (`internal/handlers/router.go`, `internal/handlers/dashboard`) {#dashboard--api-endpoints-internalhandlersroutergo-internalhandlersdashboard}
 - Маршруты: `/plex/auth`, `/plex/callback`, `/plex/auth/status`, `/plex/servers`, `/plex/server`, `/plex/logout`, `/plex/match-torrents`, `/plex/match-torrents/status`, `/plex/scan/{sectionKey}`, `/plex/scan-all`, `/plex-stats`, `/plex-stats/data`, `/plex-stats/image`, `/manage/{hash}/plex-match`.
@@ -76,14 +76,14 @@
 
 ## Инфраструктура и скрипты {#infrastructure--scripts}
 - Пример конфига Nginx для проксирования трафика Plex (`nginx/plex.conf`).
-- `plex_update.sh` — эталонный скрипт частичного сканирования для `on_library_update: sh plex_update.sh "$@"`. Положите его рядом с `docker-compose.yml`, папка которого монтируется в `/config`, тогда скрипт уже будет внутри контейнера. В Windows хук запускается через PowerShell, а не через `/bin/sh` (`pkg/script/script.go`), поэтому этот скрипт там не работает. Вариант для PowerShell показан в разделе [Usenet → Укажите Plex на скрипт](usenet.md#6-point-plex-at-it).
+- `plex_update.sh` — эталонный скрипт частичного сканирования для `on_library_update: sh plex_update.sh "$@"`. Положите его рядом с `docker-compose.yml`, папка которого монтируется в `/config`, тогда скрипт уже будет внутри контейнера. В Windows хук запускается через PowerShell, а не через `/bin/sh` (`pkg/script/script.go`), поэтому этот скрипт там не работает. Вариант для PowerShell показан в разделе [Usenet → Направьте на него Plex](usenet.md#6-point-plex-at-it).
 - `integration/plex_integration.sh` запускается через `make integration-test` и `make integration-test-media`. Если на хосте нет сервера Plex, он громко пропускается, поэтому смотрите на вывод, а не на код выхода. `scripts/plex-e2e-test.sh` — отдельная проверка воспроизведения, которая читает `plex_server_url` и `plex_token` из `config.yml`.
 
 ## Рекомендуемые настройки Plex {#recommended-plex-settings}
 
 Настройки Plex по умолчанию рассчитаны на локальные диски, которые всегда на месте и которые можно читать без ограничений. Монтирование zurg устроено иначе: его данные приходят от провайдера по HTTP, и на время переподключения rclone оно может быть ненадолго недоступно. В таких условиях некоторые значения по умолчанию в Plex прямо вредят.
 
-zurg применяет эти настройки при каждом обновлении статуса Plex. До какого предела он доходит, решает `plex_settings_policy`: `off`, `warn`, `guard` (по умолчанию) или `enforce`. Список находится в `pkg/plex/settings.go` (`RecommendedSettings`), а сама политика в `pkg/plex/reconcile.go`.
+zurg сверяет эти настройки при каждом обновлении статуса Plex. До какого предела он доходит, решает `plex_settings_policy`: `off`, `warn`, `guard` (по умолчанию) или `enforce`. Список находится в `pkg/plex/settings.go` (`RecommendedSettings`), а сама политика в `pkg/plex/reconcile.go`.
 
 Если сервер не сообщает какую-то настройку, она пропускается, поэтому версия Plex, в которой её нет, не будет помечена как неправильно настроенная.
 

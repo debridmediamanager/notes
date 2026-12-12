@@ -83,6 +83,10 @@ Sejak itu zurg meminta Jellyfin memindai setiap folder yang berubah. Film yang A
 
 ## Cara 2: plugin TB zurg {#way-2-the-tb-zurg-plugin}
 
+<iframe src="https://www.youtube-nocookie.com/embed/TUP29DolBig" title="TorBox · TB zurg · Jellyfin 12" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Tonton di YouTube dalam [bahasa Inggris](https://youtu.be/TUP29DolBig) atau [bahasa Portugis Brasil](https://youtu.be/Xzyi15sDje4).
+
 ### Yang kamu butuhkan {#what-you-need-1}
 
 - **Status sponsor** dan API key DMM Anda. Jadilah sponsor di [gatekeeper](https://gatekeeper.debridmediamanager.com/), lalu tempelkan key-nya di **Settings** DMM.

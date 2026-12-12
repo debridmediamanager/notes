@@ -8,6 +8,12 @@
 
 如需了解首次读取、跳转和持续速度的表现,可以查看[对比 NZBDav 及其他 Usenet 读取工具](../../guides/nzbdav-alternatives.md)。
 
+## 观看设置教程 {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/VMk6CyNWWF0" title="Usenet · zurg + Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+在 YouTube 上观看,可选择[英文](https://youtu.be/VMk6CyNWWF0)或[巴西葡萄牙语](https://youtu.be/Xk5gSjRNwxk)版本。
+
 ## 你需要准备 {#what-you-need}
 
 - **赞助**：在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上赞助。这样你的 GitHub 账号就能访问 zurg 的 nightly 版本。

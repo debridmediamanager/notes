@@ -83,6 +83,10 @@ docker compose exec jellyfin ls /zurg_mnt/zurg/shows
 
 ## 方法2: TB zurgプラグイン {#way-2-the-tb-zurg-plugin}
 
+<iframe src="https://www.youtube-nocookie.com/embed/TUP29DolBig" title="TorBox · TB zurg · Jellyfin 12" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+YouTube で [英語版](https://youtu.be/TUP29DolBig) または [ブラジルポルトガル語版](https://youtu.be/Xzyi15sDje4) をご覧いただけます。
+
 ### 必要なもの {#what-you-need-1}
 
 - **スポンサー登録**と DMM の API キー。[gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになり、キーを DMM の **Settings** に貼り付けます。

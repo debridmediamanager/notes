@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850427931742">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850428781446">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850427931742" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850428781446" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850427931742" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850428781446" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850427931742" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850427931742" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850428781446" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850428781446" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -468,7 +468,7 @@
 <p>*arr 导入文件时会把文件从下载文件夹<strong>移动</strong>到媒体库中。zurg 没有地方接收这次移动，所以 *arr 退而改为复制。而从 debrid 挂载点复制，意味着要通过网络把整个发布内容下载下来，这正是挂载要避免的事。</p>
 <p>使用 <code translate="no" v-pre>__magic__</code> 时，导入只是同一个命名空间内的一次重命名：写入一条记录，文件出现在 *arr 指定的位置，什么都不会下载。正是这一点让 <a href="../sonarr-radarr/">SABnzbd 端点</a>值得一用。它只是构建在这之上的一层薄封装，没有它，每次导入都得完整下载。</p>
 <p>这要求 *arr 的<strong>根文件夹也必须位于 <code translate="no" v-pre>__magic__</code> 内</strong>，比如 <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code>，而不是机器上别的什么目录。移动的目标如果在命名空间之外，那就是两个文件系统之间的移动，实质上又变回了复制。zurg 会直接以 <code translate="no" v-pre>403</code> 拒绝，而不是悄悄放行。命名空间内唯一被拒绝的位置是 <code translate="no" v-pre>__magic__/__all__</code> 的顶层，那是媒体库自身的目录结构，不是用来放文件的地方。具体设置见 <a href="../sonarr-radarr/">sabnzbd.md</a>。</p>
-<p>从 <code translate="no" v-pre>__all__</code> 中放置出去的文件仍会在那里列出，而在 <code translate="no" v-pre>__all__</code> 中删除会直接从账户里删掉文件。因此，只要这里的放置内容仍在从中串流，zurg 就会拒绝通过 <code translate="no" v-pre>__all__</code> 或其他任何媒体库文件夹删除该文件。请改在 <code translate="no" v-pre>__magic__</code> 下删除。这样可以防止这样一种情况：像 DMM 的 SABnzbd 代理那样，*arr 从 <code translate="no" v-pre>__all__</code> 中导入文件后又清理了那里的下载文件夹，结果把刚导入的发布内容删掉了。</p>
+<p>从 <code translate="no" v-pre>__all__</code> 中放置出去的文件仍会在那里列出，而在 <code translate="no" v-pre>__all__</code> 中删除会直接从账户里删掉文件。因此，只要这里的放置内容仍在从中串流，zurg 就会拒绝通过 <code translate="no" v-pre>__all__</code> 或其他任何媒体库文件夹删除该文件。请改在 <code translate="no" v-pre>__magic__</code> 下删除。这样可以防止这样一种情况：像由 DMM 的 SABnzbd 代理提供下载的 *arr 那样，*arr 从 <code translate="no" v-pre>__all__</code> 中导入文件后又清理了那里的下载文件夹，结果把刚导入的发布内容删掉了。</p>
 <p>而且 *arr 必须通过<strong>同一个挂载点</strong>访问下载文件夹和根文件夹。如果容器分别挂载 <code translate="no" v-pre>__magic__/__all__</code> 和 <code translate="no" v-pre>__magic__/tv</code> 两个卷，那么它看到的就是两个文件系统，即使两者都属于 zurg。内核会在请求到达 zurg 之前就在容器内拒绝这次重命名，于是 *arr 只好复制整个文件。zurg 会在复制完成后把这样的复制转回放置操作，并记录 <code translate="no" v-pre>A client copied …</code>，但下载已经发生了。请把 zurg 整个挂载目录绑定为容器中的一个目录。参见 <a href="../sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">下载文件夹与根文件夹共用一个卷</a>。</p>
 <p>zurg 自身的获取流程也会在这里放置文件。Radarr 来源会把它确认的每个发布内容，用与导入相同的移动操作放入电影文件夹，然后通知 Radarr 重新扫描。参见 <a href="../acquisition/#placing-the-file">acquisition.md</a>。</p>
 <p>zurg 还会自行把文件放入 <code translate="no" v-pre>__movies__</code> 和 <code translate="no" v-pre>__shows__</code>。参见<doc-anchor-trigger to="#__movies__-and-__shows__-sorted-by-title">下文</doc-anchor-trigger>。</p>
@@ -524,7 +524,7 @@ Move-Item -LiteralPath &quot;Z:\__magic__\__all__\Some.Release.S01E01.1080p\ep1.
 </doc-tab>
 </doc-tabs>
 <p>文件现在位于新路径，旧路径下已经没有它了。它仍然从原来的同一个账户串流播放。</p>
-<p>整个发布文件夹也可以一次移动，只需一行命令：</p>
+<p>整个发布文件夹也可以移动，作为单独一个条目：</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-1">
 <template #title>Linux</template>
@@ -553,7 +553,7 @@ Move-Item -LiteralPath &quot;Z:\__magic__\__all__\Some.Release.S01E01.1080p\ep1.
 <p>最终条目都会出现在你要求的位置：zurg 提供新路径，旧路径返回 404。但 <code translate="no" v-pre>mv</code> 会以退出码 1 结束，并且在目录列表重新读取之前，挂载仍会显示已被清空的源目录，而不是目标目录。这个删除请求从来没有到达 zurg，所以 zurg 无论做什么都无法阻止它。移动文件和移动整个发布文件夹在任一顺序下都能正常工作。如果你要通过挂载重新组织目录，请设置 <a href="../../reference/config/#rclone-settings"><code translate="no" v-pre>union_writable: server</code></a>。这样目录只存在于命名空间中，重命名就是一次服务端操作。以上结果基于 rclone 1.71.2 测得。</p>
 <p><code translate="no" v-pre>rm</code> 只是隐藏内容，参见 <doc-anchor-trigger to="#deleting-hides-it-does-not-destroy">删除只是隐藏，并不会真正销毁</doc-anchor-trigger>。</p>
 <h2 id="__movies__-and-__shows__-sorted-by-title">按标题排序的 <code translate="no" v-pre>__movies__</code> 和 <code translate="no" v-pre>__shows__</code></h2>
-<p>Kodi 和 Plex 通过文件夹名和文件名来判断文件是什么，而 <code translate="no" v-pre>Succession.S01.MULTi.1080p.BluRay.REMUX.AVC-DEMS</code> 这样的发布名称往往超出它们的识别能力。在我们的测试中，直接用发布名称时，Kodi 只识别出 56 部剧中的 8 部。使用 DMM 赞助者密钥后，zurg 会把 DMM 已识别的每个发布文件放进两个文件夹，文件夹名称是播放器能直接匹配的格式：</p>
+<p>Kodi 和 Plex 通过文件夹名和文件名来判断文件是什么，而 <code translate="no" v-pre>Succession.S01.MULTi.1080p.BluRay.REMUX.AVC-DEMS</code> 这样的发布名称往往超出它们的识别能力。在我们的测试中，直接用发布名称时，Kodi 只识别出 56 部剧中的 8 部。使用 DMM 赞助者密钥后，zurg 会把 DMM 已识别的每个发布文件放进两个文件夹，并使用播放器能直接匹配的名称：</p>
 <div id="__movies__-and-__shows__-sorted-by-title-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">__magic__/__movies__/Casper (1995) {tmdb-8839}/Casper (1995) {tmdb-8839}.mkv
 __magic__/__movies__/Casper (1995) {tmdb-8839}/Casper (1995) {tmdb-8839}.nfo
@@ -587,15 +587,15 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
   anime: true
 dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 </doc-codeblock></div>
-<p>重启 zurg，然后添加一个 <strong>TV</strong> 库，指向 <code translate="no" v-pre>/mnt/zurg/__magic__/__anime__</code> 并扫描。DMM 根据 TMDB 判断什么是动漫，满足以下任一条件即可：TMDB 把该剧列为动画，并且语言是日语、产地是日本，三个条件都满足；或者 TMDB 给它打了 <em>anime</em> 关键词。《名侦探柯南》、《钻石王牌》和《赛博朋克：边缘行者》会进入 <code translate="no" v-pre>__anime__</code>。《地狱少女》（美国动画）、《爱丽丝梦游仙境：边境》（日语真人剧）和《LINK CLICK》（中国动画）则留在 <code translate="no" v-pre>__shows__</code>。电影都留在 <code translate="no" v-pre>__movies__</code>，包括动画电影。Movies 库只能是一种类型，这个文件夹也是一样。</p>
+<p>重启 zurg，然后添加一个 <strong>TV</strong> 库，指向 <code translate="no" v-pre>/mnt/zurg/__magic__/__anime__</code> 并扫描。DMM 根据 TMDB 判断什么是动漫，满足以下任一条件即可：TMDB 把该剧列为动画，并且语言是日语、产地是日本，三个条件都满足；或者 TMDB 给它打了 <em>anime</em> 关键词。《名侦探柯南》、《钻石王牌》和《赛博朋克：边缘行者》会进入 <code translate="no" v-pre>__anime__</code>。《地狱客栈》（美国动画）、《弥留之国的爱丽丝》（日语真人剧）和《LINK CLICK》（中国动画）则留在 <code translate="no" v-pre>__shows__</code>。电影都留在 <code translate="no" v-pre>__movies__</code>，包括动画电影。Movies 库只能是一种类型，这个文件夹也是一样。</p>
 <p>开启这个功能后，所有动漫剧集会在几分钟内从 <code translate="no" v-pre>__shows__</code> 移出。对播放端来说，看起来就是剧集从一个库消失，又出现在另一个库里：</p>
 <ul>
 <li><strong>Plex</strong> 会把它们从 TV 库中移除（显示为缺失，如果你开启了扫描后清空回收站，则直接删除），并在下一次扫描时把它们加入 Anime 库。观看状态会保留：Plex 把观看记录绑定在剧集上，而不是库上，所以在 TV 库里看过的集数，在 Anime 库里也会显示为已看过（2026-11-09 实测）。</li>
 <li><strong>Kodi</strong> 把观看状态绑定在文件路径上，所以在开启之前，先导出你的视频库（Settings → Media → Library → Export）。等 Anime 源扫描完成后，再导入。</li>
 </ul>
 <p>关闭这个功能时，它们会以同样的方式移回去。</p>
-<h3 id="with-the-dmm-wanted-list">配合 DMM 的想看列表</h3>
-<p>按下 DMM 上的 <strong>Want</strong> 后，zurg 会去获取该影视作品（<a href="../dmm-wanted/">DMM 想看列表</a>）。获取到的内容会和其他内容一样归档到这里，因此电影或剧集会以其自身名称出现在 Kodi 和 Plex 中，无需 Sonarr 或 Radarr 参与。种子被抓取后，最长可能需要一小时才会完成归档；NZB 则在 DMM 识别后立即归档。</p>
+<h3 id="with-the-dmm-wanted-list">配合 DMM 的Wanted 列表</h3>
+<p>按下 DMM 上的 <strong>Want</strong> 后，zurg 会去获取该影视作品（<a href="../dmm-wanted/">DMM Wanted 列表</a>）。获取到的内容会和其他内容一样归档到这里，因此电影或剧集会以其自身名称出现在 Kodi 和 Plex 中，无需 Sonarr 或 Radarr 参与。种子被抓取后，最长可能需要一小时才会完成归档；NZB 则在 DMM 识别后立即归档。</p>
 <h3 id="with-sonarr-and-radarr">配合 Sonarr 和 Radarr</h3>
 <p>他们各自保留自己的媒体库。Sonarr 或 Radarr 通过 zurg 抓取的版本，从抓取那一刻起就会留在 <code translate="no" v-pre>__all__</code> 里等他们导入，zurg 从不会整理他们自己放置的内容。如果他们把 zurg 已经整理好的影片移动到自己的根文件夹里导入，那这个影片就归他们所有，之后 zurg 会一直把它留在那里。</p>
 <p>要让 Kodi 和 Plex 也用同样的方式匹配他们的媒体库：</p>
@@ -650,7 +650,7 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 </ul>
 <p>有一种后端需要的不只是精确的路径匹配。Usenet 帖子的文件名是<em>解析</em>出来的，而不是直接给定的：每次加载时都会重新推导，且从不存储。因此，如果某个帖子第一次读取时新闻服务器无法连接，它的文件名就会保持混淆的状态，直到之后某次加载恢复出真实文件名为止。对于这类帖子，记录会退而使用文件在 NZB 中的索引来匹配；如果仍然不行，就用基本文件名加文件大小来匹配，前提是只有一个文件符合。</p>
 <h2 id="deleting-hides-it-does-not-destroy">删除只是隐藏，并不会真的销毁</h2>
-<p>在 <code translate="no" v-pre>__magic__</code> 下执行 <code translate="no" v-pre>rm</code> 会写入一个 <strong>墓碑标记</strong>（tombstone）：条目从 <code translate="no" v-pre>__magic__</code> 中消失，但在 <code translate="no" v-pre>__all__</code>、每个过滤目录以及调试网盘账户中仍保持原样。什么都没有被删除。</p>
+<p>在 <code translate="no" v-pre>__magic__</code> 下执行 <code translate="no" v-pre>rm</code> 会写入一个 <strong>墓碑标记</strong>（tombstone）：条目从 <code translate="no" v-pre>__magic__</code> 中消失，但在 <code translate="no" v-pre>__all__</code>、每个过滤目录以及debrid 账户中仍保持原样。什么都没有被删除。</p>
 <p>这并不是畏首畏尾，而是让 *arr 能够安全对接的关键。*arr 在质量升级时会删除旧文件，在导入时会删除整个任务文件夹。如果这些删除操作真的会移除内容，升级就会毁掉原有版本；而如果删除只是移除了<em>记录</em>，文件就会重新出现在默认位置，也就是 *arr 导入时所用的文件夹里。</p>
 <p>如果你希望删除操作真正删除内容：</p>
 <div id="deleting-hides-it-does-not-destroy-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -659,8 +659,8 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 </doc-codeblock></div>
 <p>这样一来，<strong>文件</strong>删除也会同时从账户中移除内容。发布文件夹和目录则永远不会，无论此项如何设置：前者正是 Sonarr 每次导入后都会删除的东西。</p>
 <p>压缩包内的条目，在大多数 Usenet 发布中就是那一集剧集或那部电影。它本身没有独立的文件，压缩包里还装着该发布的其他所有内容。因此，只有当 <code translate="no" v-pre>__magic__</code> 下已没有任何内容使用其中的任何部分时，删除它才会连同整个发布一起移除。它的任何文件都不能再被放置在任何位置。它自己的文件夹必须被删除，或者里面已经没有可供导入的内容。这正是升级后被替换的 Usenet 剧集所处的状态。在这个问题被处理之前，被替换的版本会一直留在媒体库中，它的 NZB 也会永远留在 <code translate="no" v-pre>nzbs/</code> 里。</p>
-<p>普通视频文件会被单独删除。只有当 <code translate="no" v-pre>__magic__</code> 下已没有任何内容使用该发布的任何部分时，发布才会一并删除。同样的两条规则决定这一点。发布通常不止包含视频：<code translate="no" v-pre>.nfo</code>、字幕或海报会与视频放在一起，但没有人会导入这些文件。在这个问题被处理之前，视频被删除后，这些附属文件仍会让发布留在媒体库中，它的 NZB 会留在 <code translate="no" v-pre>nzbs/</code> 里，调试网盘上的发布也会留在账户中。同一季合集中的其他剧集，只要仍被放置或仍位于发布文件夹中，就会保留该发布；被移动到其他位置的发布文件夹也会保留该发布；无法读取但仍可能被修复的剧集同样会保留它。在发布原来的位置删除附属文件，永远不会删除发布本身。只有删除 Sonarr 或 Radarr 导入到视频旁边的最后一个字幕，才会删除发布。</p>
-<p><code translate="no" v-pre>dav_allow_rename</code> 以及挂载点自身不经过权限控制的删除路径，都与上述内容无关。它们针对的是会重命名或销毁调试网盘所持有内容的操作路径；而 <code translate="no" v-pre>__magic__</code> 下的写入操作不会触及任何账户。<code translate="no" v-pre>mount_read_only: true</code> 仍会在内核层面覆盖一切。</p>
+<p>普通视频文件会被单独删除。只有当 <code translate="no" v-pre>__magic__</code> 下已没有任何内容使用该发布的任何部分时，发布才会一并删除。同样的两条规则决定这一点。发布通常不止包含视频：<code translate="no" v-pre>.nfo</code>、字幕或海报会与视频放在一起，但没有人会导入这些文件。在这个问题被处理之前，视频被删除后，这些附属文件仍会让发布留在媒体库中，它的 NZB 会留在 <code translate="no" v-pre>nzbs/</code> 里，debrid 上的发布也会留在账户中。同一季合集中的其他剧集，只要仍被放置或仍位于发布文件夹中，就会保留该发布；被移动到其他位置的发布文件夹也会保留该发布；无法读取但仍可能被修复的剧集同样会保留它。在发布原来的位置删除附属文件，永远不会删除发布本身。而删除 Sonarr 或 Radarr 导入到视频旁边的最后一个字幕，则会删除发布。</p>
+<p><code translate="no" v-pre>dav_allow_rename</code> 以及挂载点自身不经过权限控制的删除路径，都与上述内容无关。它们针对的是会重命名或销毁debrid 账户所持有内容的操作路径；而 <code translate="no" v-pre>__magic__</code> 下的写入操作不会触及任何账户。<code translate="no" v-pre>mount_read_only: true</code> 仍会在内核层面覆盖一切。</p>
 <p>撤销墓碑标记只需在仪表板上点击一下。</p>
 <p>所以升级后，被替换的版本仍会留在你的媒体库中。<strong>Manage &gt; Duplicates</strong> 会把这些残留版本与 *arr 当前使用的版本并列列出，你可以选择删除其中的任意版本：参见 <a href="../acquisition/#finding-duplicate-releases">查找重复版本</a>。</p>
 <h2 id="filters-and-__all__-are-untouched">过滤器和 <code translate="no" v-pre>__all__</code> 不受影响</h2>
@@ -681,8 +681,8 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <p>边车文件也可以放在发布文件夹内部，*arr 为它导入的文件写入 <code translate="no" v-pre>.nfo</code> 时就是这样。对于发布文件夹中尚未占用的任何名称，zurg 都可以写入和重命名；如果名称会与该发布自身的文件冲突，zurg 则会拒绝。对边车文件执行 <code translate="no" v-pre>DELETE</code> 会真正删除它，这是 <code translate="no" v-pre>__magic__</code> 中唯一一个删除不是删除标记（tombstone）的地方。删除标记只会隐藏库中其他位置仍然存在的条目，而边车文件的内容只存在于 <code translate="no" v-pre>data/local</code> 中，别处没有。</p>
 <h2 id="the-dashboard">仪表板</h2>
 <p>库加载完成后，zurg 会输出一行日志，说明表里共有多少行、其中有多少行是悬空的。这样，库里的内容丢失之后，就不会留下一堆没人引用的行，越积越多。普通端口上的 <code translate="no" v-pre>/magic/</code> 会显示表里存的内容：所有行按发布分组，列出每一行是什么、来自哪里，悬空的行单独放在一个区域，并显示 sidecar 目录树及其大小和预算。它还会显示日志（journal）和快照（snapshot）的大小，以及整个 <code translate="no" v-pre>data/local</code> 的大小。这个数字能说明某个东西是不是通过复制来导入的。在默认的 <code translate="no" v-pre>union_writable: local</code> 下，如果客户端是复制而不是移动，字节就会写到这里，别的地方都不会显示它们。</p>
-<p>在 <code translate="no" v-pre>union_writable: server</code> 下，这个数字始终为零，改由日志来告诉你情况。复制型客户端的 <code translate="no" v-pre>PUT</code> 会被拒绝，因此它本来要填充的目录树根本不会被写入。被拒绝并不代表数据丢失：rclone 的缓存会保留这些字节并重试，但它们不再以 zurg 能统计的名字存放在这块磁盘上。<a href="../sonarr-radarr-torrents/">qBittorrent 指南</a>说明了原因：这总是客户端的设置问题。只有当 *arr 可以放心地在之后删除下载内容时，它才会移动导入的文件。</p>
-<p>在这个页面上，你可以重置某个放置位置（文件会回到默认位置）、清除墓碑（条目会恢复）、删除一个悬空行、一次性清理所有这些内容，或者删除某个 sidecar。每项操作在执行前都会先让你确认。</p>
+<p>在 <code translate="no" v-pre>union_writable: server</code> 下，这个数字始终为零，改由日志来告诉你情况。复制型客户端的 <code translate="no" v-pre>PUT</code> 会被拒绝，因此它本来要填充的目录树根本不会被写入。拒绝写入并不能省下这些字节：rclone 的缓存会保留这些字节并重试，但它们不再以 zurg 能统计的名字存放在这块磁盘上。<a href="../sonarr-radarr-torrents/">qBittorrent 指南</a>说明了原因：这总是客户端的设置问题。只有当 *arr 可以放心地在之后删除下载内容时，它才会移动导入的文件。</p>
+<p>在这个页面上，你可以重置某个放置位置（文件会回到默认位置）、清除墓碑（条目会恢复）、删除一个悬空行、一次性清理所有悬空行，或者删除某个 sidecar。每项操作在执行前都会先让你确认。</p>
 <p>存储行列表只显示前一千行。如果库是由 *arr 组织的，那么这一千行只占表的很小一部分，因为每次导入都会留下一个墓碑。要查看某个发布，直接搜索即可：搜索发布名称、挂载路径或哈希，就能列出与该发布相关的所有已存行及其按钮，无论表有多大。悬空列表也支持同样的搜索。库里已经不存在的发布，在表中没有名称，只有它的哈希，以及它的行所指向的路径。</p>
 <p><strong>已经无人引用</strong>的 sidecar 会单独列出并计数，例如某个发布已离开库的 <code translate="no" v-pre>.nfo</code> 文件，或某个已被遗忘的放置位置内的文件。它们仍然会被提供访问，因为真实文件是路径最终解析到的对象，而它们上层已经没有东西声明这个名字。但失去的是它们存在的理由。zurg 从不自动清理这些文件。你通过挂载（而不是通过 zurg）自己为 sidecar 创建的目录，也会以同样的方式显示，因为它不会留下任何行。</p>
 <p>如果 SABnzbd 端点已开启，页面还会列出它的任务，包括 id、名称、分类、状态，以及交给 *arr 的文件夹。当你想知道“为什么 Sonarr 还显示这个在下载中”时，这是最快的查看方式。</p>

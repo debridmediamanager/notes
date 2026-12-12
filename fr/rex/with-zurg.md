@@ -15,6 +15,12 @@ Quatre choses à savoir avant de commencer :
 
 rex est gratuit pour un usage personnel (PolyForm Noncommercial) : pas de niveau sponsor et pas de compte nécessaire pour le télécharger. La version nightly de zurg, utilisée dans ce guide, reste une version réservée aux sponsors. [rex avec ta propre application](any-source.md) fait fonctionner rex sans elle. Tu n'as qu'un téléphone ou une box TV ? zurg+rex, un serveur Plex sur ton téléphone, fait tourner zurg et rex ensemble sur celui-ci : voir le [guide Android](../zurg/guides/android.md).
 
+## Regarder la configuration {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/5bYEiKL6KCM" title="Real-Debrid · zurg + rex · Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Regardez sur YouTube en [anglais](https://youtu.be/5bYEiKL6KCM) ou en [portugais brésilien](https://youtu.be/b58Udk-lKkY).
+
 ## Avant de commencer {#before-you-start}
 
 | Il vous faut | Pourquoi |

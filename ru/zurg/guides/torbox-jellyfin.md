@@ -83,6 +83,10 @@ docker compose exec jellyfin ls /zurg_mnt/zurg/shows
 
 ## Способ 2: плагин TB zurg {#way-2-the-tb-zurg-plugin}
 
+<iframe src="https://www.youtube-nocookie.com/embed/TUP29DolBig" title="TorBox · TB zurg · Jellyfin 12" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Смотрите на YouTube на [английском](https://youtu.be/TUP29DolBig) или на [бразильском португальском](https://youtu.be/Xzyi15sDje4).
+
 ### Что понадобится {#what-you-need-1}
 
 - **Спонсорство** и ваш API-ключ DMM. Оформите спонсорство на [gatekeeper](https://gatekeeper.debridmediamanager.com/), затем вставьте ключ в **Settings** DMM.

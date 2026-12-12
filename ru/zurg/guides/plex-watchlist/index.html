@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850427913383">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850428763613">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
 
     <!-- Primary Meta Tags -->
-    <title>Получение из списка желаемого Plex | DMM + zurg + rex</title>
-    <meta name="title" content="Получение из списка желаемого Plex | DMM + zurg + rex">
+    <title>Получение из списка просмотра Plex | DMM + zurg + rex</title>
+    <meta name="title" content="Получение из списка просмотра Plex | DMM + zurg + rex">
     <meta name="description" content="Список желаемого Plex — это адаптер на базе общего движка загрузки, наряду с Seerr. Существующие настройки watchlist.enabled и старые настройки списка Plex продолжают работать.">
 
     <!-- Canonical -->
@@ -22,7 +22,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ru/zurg/guides/plex-watchlist/">
-    <meta property="og:title" content="Получение из списка желаемого Plex | DMM + zurg + rex">
+    <meta property="og:title" content="Получение из списка просмотра Plex | DMM + zurg + rex">
     <meta property="og:description" content="Список желаемого Plex — это адаптер на базе общего движка загрузки, наряду с Seerr. Существующие настройки watchlist.enabled и старые настройки списка Plex продолжают работать.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="ru_RU">
@@ -30,7 +30,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ru/zurg/guides/plex-watchlist/">
-    <meta name="twitter:title" content="Получение из списка желаемого Plex | DMM + zurg + rex">
+    <meta name="twitter:title" content="Получение из списка просмотра Plex | DMM + zurg + rex">
     <meta name="twitter:description" content="Список желаемого Plex — это адаптер на базе общего движка загрузки, наряду с Seerr. Существующие настройки watchlist.enabled и старые настройки списка Plex продолжают работать.">
 
     <!-- Alternate Markdown -->
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850427913383" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850428763613" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850427913383" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850428763613" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850427913383" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850428763613" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -440,7 +440,7 @@
                 <doc-page-actions></doc-page-actions>
 
                 <!-- Page content  -->
-<h1 id="plex-watchlist-acquisition">Получение из списка желаемого Plex</h1>
+<h1 id="plex-watchlist-acquisition">Получение из списка просмотра Plex</h1>
 <p>Список желаемого Plex — это адаптер на базе <a href="../acquisition/">общего движка загрузки</a>, наряду с Seerr. Существующие настройки <code translate="no" v-pre>watchlist.enabled</code> и старые настройки списка Plex продолжают работать. Адаптер определяет названия из облачного списка и передаёт их общему исполнителю. Он запускается после загрузки библиотеки. Ему нужен провайдер <code translate="no" v-pre>nzb</code> на том же экземпляре zurg, аккаунт дебрид, который принимает торренты, или оба варианта.</p>
 <p>Прогресс хранится в <code translate="no" v-pre>data/acquisition.json</code>. Предыдущий <code translate="no" v-pre>data/plex-watchlist.json</code> импортируется один раз и не удаляется. История, сроки повторных попыток, счётчики попыток и загрузки, которые ждут только удаления из Plex, сохраняются после перезагрузки. Оба файла состояния входят в обычные бэкапы. При пересоздании контейнеров сохраняй <code translate="no" v-pre>data/</code> и <code translate="no" v-pre>nzbs/</code>.</p>
 <p>Релизы приходят с индексаторов Newznab в виде NZB и с индексаторов Torznab в виде info hash, которые передаются аккаунту дебрид, уже содержащему их. Для NZB нужен провайдер <code translate="no" v-pre>nzb</code>. Для торрента нужен аккаунт дебрид. <code translate="no" v-pre>prefer</code> определяет, какой релиз пробовать первым среди релизов одного разрешения. См. <a href="../acquisition/#newznab-and-torznab">Newznab и Torznab</a>.</p>
@@ -514,6 +514,6 @@
 
     <div id="retype-overlay-target"></div>
 
-        <script data-cfasync="false">window.__DOCS__ = { "title": "Список желаемого в Plex", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/zurg/guides/plex-watchlist.md" }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Список к просмотру в Plex", level: 3, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/zurg/guides/plex-watchlist.md" }</script>
 </body>
 </html>

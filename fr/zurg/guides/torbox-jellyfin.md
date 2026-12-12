@@ -83,6 +83,10 @@ Utilisez ces deux mêmes chemins pour les bibliothèques. Si l'hôte voit les fi
 
 ## Méthode 2 : le plugin TB zurg {#way-2-the-tb-zurg-plugin}
 
+<iframe src="https://www.youtube-nocookie.com/embed/TUP29DolBig" title="TorBox · TB zurg · Jellyfin 12" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Regardez sur YouTube en [anglais](https://youtu.be/TUP29DolBig) ou en [portugais brésilien](https://youtu.be/Xzyi15sDje4).
+
 ### Ce dont vous avez besoin {#what-you-need-1}
 
 - **Un parrainage** et votre clé API DMM. Parrainez sur [gatekeeper](https://gatekeeper.debridmediamanager.com/), puis collez la clé dans **Settings** de DMM.

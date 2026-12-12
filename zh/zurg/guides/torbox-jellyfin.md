@@ -83,6 +83,10 @@ docker compose exec jellyfin ls /zurg_mnt/zurg/shows
 
 ## 方法二：TB zurg 插件 {#way-2-the-tb-zurg-plugin}
 
+<iframe src="https://www.youtube-nocookie.com/embed/TUP29DolBig" title="TorBox · TB zurg · Jellyfin 12" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+在 YouTube 上观看,可选[英语](https://youtu.be/TUP29DolBig)或[巴西葡萄牙语](https://youtu.be/Xzyi15sDje4)。
+
 ### 你需要准备 {#what-you-need-1}
 
 - **赞助**，以及你的 DMM API 密钥。在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 赞助后，把密钥粘贴到 DMM 的 **Settings** 中。

@@ -15,7 +15,7 @@ Perk mengikuti sponsorship. Saat sponsorship berakhir, DMM menghentikan perk-nya
 | Kode sumber lengkap zurg | Repositori privat di GitHub |
 | Setiap rilis dinamai untuk rex dan Plex | `dmm_api_key` di [konfigurasi zurg](../zurg/reference/config.md) |
 | Detail media DMM tanpa membaca file terlebih dahulu, dan pemeriksaan bahasa sebelum rilis ditambahkan | Tidak ada yang lain selain `dmm_api_key` |
-| Folder `__magic__` diurutkan otomatis saat diaktifkan | [\_\_sihir\_\_](../zurg/guides/magic.md) |
+| Folder `__magic__` diurutkan otomatis saat diaktifkan | [\_\_magic\_\_](../zurg/guides/magic.md) |
 | Daftar keinginan DMM Anda diambil oleh zurg | [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md) |
 | Indexer Usenet dan torrent DMM dicari saat Anda belum punya sendiri | `dmm_api_key` ditambah penyedia Usenet atau akun debrid yang dapat menambahkan torrent |
 | Rilis dipilih berdasarkan bahasa asli setiap judul | `original` di [bahasa audio dan subtitle](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |

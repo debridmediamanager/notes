@@ -8,6 +8,12 @@ Aparte de zurg necesitas dos cosas. Una cuenta de **proveedor de Usenet**, que a
 
 [Compara NZBDav y otros lectores de Usenet](../../guides/nzbdav-alternatives.md) en cuanto a primeras lecturas, saltos y velocidades sostenidas.
 
+## Mira la configuración {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/VMk6CyNWWF0" title="Usenet · zurg + Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Míralo en YouTube en [inglés](https://youtu.be/VMk6CyNWWF0) o en [portugués de Brasil](https://youtu.be/Xk5gSjRNwxk).
+
 ## Lo que necesitas {#what-you-need}
 
 - **Un patrocinio.** Patrocina en [gatekeeper](https://gatekeeper.debridmediamanager.com/). Así tu cuenta de GitHub obtiene acceso a la versión nocturna de zurg.

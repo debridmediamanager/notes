@@ -8,6 +8,12 @@
 
 [Сравните NZBDav и другие Usenet-читалки](../../guides/nzbdav-alternatives.md) по времени первого чтения, перемоткам и устойчивой скорости.
 
+## Смотрите настройку {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/VMk6CyNWWF0" title="Usenet · zurg + Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Смотрите на YouTube на [английском](https://youtu.be/VMk6CyNWWF0) или [бразильском португальском](https://youtu.be/Xk5gSjRNwxk).
+
 ## Что понадобится {#what-you-need}
 
 - **Спонсорство.** Станьте спонсором на [gatekeeper](https://gatekeeper.debridmediamanager.com/). Это даёт вашему аккаунту GitHub доступ к ночным сборкам zurg.

@@ -8,6 +8,12 @@ Kein Usenet-Konto? Über den Tab **Usenet** in DMM kannst du ein Release auch mi
 
 [Vergleiche NZBDav und andere Usenet-Reader](../../guides/nzbdav-alternatives.md) hinsichtlich erster Lesezugriffe, Sprünge im Video (Seeks) und anhaltender Geschwindigkeiten.
 
+## Die Einrichtung ansehen {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/VMk6CyNWWF0" title="Usenet · zurg + Plex" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Auf YouTube ansehen, auf [Englisch](https://youtu.be/VMk6CyNWWF0) oder [brasilianischem Portugiesisch](https://youtu.be/Xk5gSjRNwxk).
+
 ## Was du brauchst {#what-you-need}
 
 - **Eine Sponsoring-Mitgliedschaft.** Werde auf [gatekeeper](https://gatekeeper.debridmediamanager.com/) Sponsor. Dann hat dein GitHub-Konto Zugriff auf zurgs Nightly-Version.

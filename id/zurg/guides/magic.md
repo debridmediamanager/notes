@@ -39,7 +39,7 @@ Dengan `__magic__`, impor menjadi rename di dalam satu namespace: sebuah baris d
 
 Ini hanya berfungsi jika **root folder** \*arr juga berada di dalam `__magic__`, misalnya `/mnt/zurg/__magic__/tv`, bukan direktori lain di mesin. Perpindahan ke tujuan di luar namespace adalah perpindahan antar dua filesystem, yang berarti salinan lagi. zurg menolaknya langsung dengan `403` daripada membiarkannya terjadi diam-diam. Satu-satunya tempat di dalam namespace yang juga ditolak adalah bagian paling atas dari `__magic__/__all__`, karena itu tata letak library itu sendiri, bukan tempat untuk menaruh file. [sabnzbd.md](sonarr-radarr.md) berisi pengaturan persisnya.
 
-File yang ditempatkan di luar `__all__` tetap tercantum di sana, dan penghapusan di `__all__` menghapus dari akun. Karena itu zurg menolak menghapus file lewat `__all__` atau folder library lain selama ada penempatan di sini yang sedang di-stream dari file tersebut. Hapus lewat `__magic__` saja. Ini yang mencegah \*arr yang mengimpor dari `__all__` lalu membersihkan folder download-nya di sana, seperti yang dilakukan \*arr yang memakai proxy SABnzbd milik DMM, dari menghapus release yang baru saja diimpornya.
+File yang ditempatkan dari `__all__` tetap tercantum di sana, dan penghapusan di `__all__` menghapus dari akun. Karena itu zurg menolak menghapus file lewat `__all__` atau folder library lain selama ada penempatan di sini yang sedang di-stream dari file tersebut. Hapus lewat `__magic__` saja. Ini yang mencegah \*arr yang mengimpor dari `__all__` lalu membersihkan folder download-nya di sana, seperti yang dilakukan \*arr yang memakai proxy SABnzbd milik DMM, dari menghapus release yang baru saja diimpornya.
 
 Dan \*arr harus bisa mengakses folder download dan root folder **lewat satu mount**. Container yang diberi `__magic__/__all__` dan `__magic__/tv` sebagai dua volume terpisah akan melihat dua filesystem, padahal keduanya milik zurg. Akibatnya kernel menolak rename di dalam container sebelum zurg sempat tahu, dan \*arr menyalin seluruh file. zurg mengubah salinan seperti itu menjadi penempatan setelah file selesai masuk dan mencatat `A client copied …`, tetapi unduhannya sudah terjadi. Pasang satu direktori yang berisi seluruh mount zurg ke dalam container. Lihat [Satu volume untuk folder download dan root folder](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
 
@@ -107,7 +107,7 @@ Move-Item -LiteralPath "Z:\__magic__\__all__\Some.Release.S01E01.1080p\ep1.mkv" 
 
 Sekarang file berada di path baru dan sudah tidak ada di path lama. File tetap di-stream dari akun yang sama seperti sebelumnya.
 
-Folder rilis secara utuh juga bisa dipindah, cukup dalam satu baris:
+Folder rilis secara utuh juga bisa dipindah, sebagai satu baris:
 
 +++ Linux
 ```bash
@@ -168,7 +168,7 @@ Arahkan setiap library ke folder-nya masing-masing, jangan ke `__magic__` itu se
 - **Setiap rilis dari sebuah serial masuk ke satu folder**, dengan musim dan episode dinomori seperti cara TMDB menomorinya, yaitu urutan yang dipakai Plex secara default. Anime yang dinomori berdasarkan urutan tayangnya ditempatkan di musimnya: `Detective Conan - 1194` menjadi S01E1194.
 - **ID TMDB ada di folder, di setiap nama file, dan di `.nfo`**, supaya setiap pemutar menemukannya di tempat yang dicarinya: Plex di folder, Kodi di `.nfo`, dan pemutar yang hanya membaca nama file di nama file.
 - **Satu salinan per judul.** Jika dua rilis adalah episode atau film yang sama, yang lebih baik yang diarsipkan, berdasarkan resolusi lalu ukuran; yang satunya tetap di `__all__`.
-- **Extras dan sample dibiarkan di `__all__`**, begitu juga apa pun yang belum diidentifikasi DMM. Sebuah rilis diarsipkan setelah DMM mengidentifikasinya.
+- **Ekstra dan sampel dibiarkan di `__all__`**, begitu juga apa pun yang belum diidentifikasi DMM. Sebuah rilis diarsipkan setelah DMM mengidentifikasinya.
 
 ### Anime di folder tersendiri {#anime-in-a-folder-of-its-own}
 
@@ -193,7 +193,7 @@ Mematikannya akan memindahkan mereka kembali dengan cara yang sama.
 
 ### Dengan daftar keinginan DMM {#with-the-dmm-wanted-list}
 
-Tekan **Want** di DMM dan zurg akan mengambil judulnya ([Daftar keinginan DMM](dmm-wanted.md)). Hasil ambilannya langsung disimpan di sini seperti biasa, jadi film atau serial akan muncul di Kodi dan Plex dengan namanya sendiri, tanpa melibatkan Sonarr atau Radarr. Torrent yang sudah diambil bisa butuh waktu hingga satu jam untuk disimpan; NZB disimpan begitu DMM mengenalinya.
+Tekan **Want** di DMM dan zurg akan mengambil judulnya ([daftar keinginan DMM](dmm-wanted.md)). Hasil ambilannya disimpan di sini seperti biasa, jadi film atau serial akan muncul di Kodi dan Plex dengan namanya sendiri, tanpa melibatkan Sonarr atau Radarr. Torrent yang sudah diambil bisa butuh waktu hingga satu jam untuk disimpan; NZB disimpan begitu DMM mengenalinya.
 
 ### Dengan Sonarr dan Radarr {#with-sonarr-and-radarr}
 
@@ -236,7 +236,7 @@ Satu backend butuh lebih dari sekadar pencocokan path yang persis. Nama file pos
 
 `rm` di bawah `__magic__` membuat **tombstone**: entri hilang dari `__magic__`, tapi tetap ada persis di tempat semula di `__all__`, di setiap direktori filter, dan di akun debrid. Tidak ada yang benar-benar dihapus.
 
-Itu bukan karena penakut. Justru itulah yang membuat \*arr aman dijadikan sumber. Saat upgrade kualitas, \*arr menghapus file lama, dan saat impor ia menghapus seluruh folder job. Kalau penghapusan itu menghapus konten, upgrade akan merusak release-nya. Kalau penghapusan hanya menghapus *baris*-nya, file akan muncul lagi di lokasi default, tepat di folder tempat \*arr mengimpor.
+Itu bukan karena penakut. Justru itulah yang membuat aman untuk mengarahkan \*arr ke sini. Saat upgrade kualitas, \*arr menghapus file lama, dan saat impor ia menghapus seluruh folder job. Kalau penghapusan itu menghapus konten, upgrade akan merusak release-nya. Kalau penghapusan hanya menghapus *baris*-nya, file akan muncul lagi di lokasi default, tepat di folder tempat \*arr mengimpor.
 
 Kalau kamu ingin penghapusan benar-benar menghapus:
 
@@ -289,7 +289,7 @@ Sidecar juga bisa ditaruh di dalam folder rilis, yaitu tempat *arr menulis `.nfo
 
 Setelah library selesai dimuat, zurg mencatat satu baris log yang menyebutkan berapa baris yang ada di tabel dan berapa di antaranya yang dangling. Dengan begitu, library yang sudah kehilangan konten tidak akan terus menyimpan baris yang tidak dirujuk apa pun. `/magic/` pada port normal zurg menampilkan isi tabel: setiap baris yang tersimpan dikelompokkan per release, apa isinya dan dari mana asalnya, baris dangling di bagian tersendiri, serta pohon sidecar beserta ukurannya dibandingkan dengan anggarannya. Halaman ini juga menampilkan ukuran journal dan snapshot, serta ukuran seluruh `data/local`. Angka terakhir ini menunjukkan apakah sesuatu sedang diimpor dengan cara disalin. Di bawah `union_writable: local` (default), klien yang menyalin alih-alih memindahkan akan menaruh byte-nya di sana, dan tidak ada hal lain yang akan menampilkannya.
 
-Di bawah `union_writable: server`, angka itu tetap nol dan log yang menyampaikannya. `PUT` dari klien yang menyalin akan ditolak, jadi pohon yang seharusnya diisinya tidak pernah ditulis. Byte-nya tidak hilang karena penolakan itu. Cache rclone yang menyimpannya dan mencoba lagi. Tetapi byte itu tidak lagi berada di disk ini dengan nama yang bisa dihitung zurg. [Panduan qBittorrent](sonarr-radarr-torrents.md) menjelaskan penyebabnya, yang dalam setiap kasus adalah pengaturan di sisi klien: sebuah \*arr hanya memindahkan impor jika ia bebas menghapus unduhan setelahnya.
+Di bawah `union_writable: server`, angka itu tetap nol dan log yang menyampaikannya. `PUT` dari klien yang menyalin akan ditolak, jadi pohon yang seharusnya diisinya tidak pernah ditulis. Penolakan itu tidak menghemat byte-nya. Cache rclone yang menyimpannya dan mencoba lagi. Tetapi byte itu tidak lagi berada di disk ini dengan nama yang bisa dihitung zurg. [Panduan qBittorrent](sonarr-radarr-torrents.md) menjelaskan penyebabnya, yang dalam setiap kasus adalah pengaturan di sisi klien: sebuah \*arr hanya memindahkan impor jika ia bebas menghapus unduhan setelahnya.
 
 Dari sana, Anda bisa reset sebuah placement (file kembali ke lokasi default), clear sebuah tombstone (entrinya kembali), drop sebuah baris dangling, prune semuanya sekaligus, atau delete sebuah sidecar. Setiap aksi dikonfirmasi sebelum dijalankan.
 
@@ -339,6 +339,6 @@ Sebuah `MOVE` **keluar dari arsip** juga dicek terhadap arsipnya sendiri sebelum
 ## Lihat juga {#see-also}
 
 - [sabnzbd.md](sonarr-radarr.md) — mengarahkan Sonarr dan Radarr ke zurg, yang memang tujuan dibuatnya `__magic__`
-- [Daftar wanted DMM](dmm-wanted.md) — tekan Want di DMM dan zurg akan mengambilnya ke `__movies__`, `__shows__` atau `__anime__`
+- [Daftar keinginan DMM](dmm-wanted.md) — tekan Want di DMM dan zurg akan mengambilnya ke `__movies__`, `__shows__` atau `__anime__`
 - [usenet.md](usenet.md) — backend NZB tempat hasil unduhan tersebut masuk
 - [config.md](../reference/config.md#__magic__-a-directory-you-can-organise) — setiap kunci di blok `magic:`

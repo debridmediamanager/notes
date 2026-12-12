@@ -4,6 +4,12 @@ Prowlarrで **Generic Torznab** を追加します。Real-Debridの場合は、`
 
 Prowlarrは、Sonarr と Radarr のインデクサーを管理します。アプリを1つだけ使っている場合は、[DMMを直接追加](sonarr-radarr-indexer.md)することもできます。どちらの方法でも、取得には [zurg](../zurg/guides/sonarr-radarr-torrents.md) などの別のダウンロードクライアントを使ってください。
 
+## セットアップの動画を見る {#watch-the-setup}
+
+<iframe src="https://www.youtube-nocookie.com/embed/Kol1vlQkDk4" title="DMM · Prowlarr · Sonarr + Radarr" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+YouTubeで[英語版](https://youtu.be/Kol1vlQkDk4)または[ブラジルポルトガル語版](https://youtu.be/chyWrwBz2yg)をご覧いただけます。
+
 ## 1. フィードを追加する {#1-add-the-feed}
 
 1. DMM の API キーは [Torznab ページ](https://debridmediamanager.com/torznab) で取得します。有効な [スポンサーシップ](../guides/sponsorship.md) が必要です。

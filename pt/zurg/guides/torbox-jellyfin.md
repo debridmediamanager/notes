@@ -83,6 +83,10 @@ A partir daí, o zurg pede ao Jellyfin para escanear cada pasta que muda. Um fil
 
 ## Forma 2: o plugin TB zurg {#way-2-the-tb-zurg-plugin}
 
+<iframe src="https://www.youtube-nocookie.com/embed/Xzyi15sDje4" title="TorBox · TB zurg · Jellyfin 12" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+Assista no YouTube em [inglês](https://youtu.be/TUP29DolBig) ou [português brasileiro](https://youtu.be/Xzyi15sDje4).
+
 ### O que você precisa {#what-you-need-1}
 
 - **Um patrocínio** e sua chave de API do DMM. Patrocine no [gatekeeper](https://gatekeeper.debridmediamanager.com/) e depois cole a chave nas **Settings** do DMM.
