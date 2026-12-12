@@ -128,7 +128,7 @@ zurg+rex tidak punya iklan dan tidak punya analitik. Berikut semua yang keluar d
 | Penyedia Anda | Token akun atau login Usenet Anda, dan permintaan untuk pustaka dan file Anda | Selama pustaka Anda berjalan |
 | debridmediamanager.com | Nama rilis Anda, untuk mengetahui jenis masing-masing rilis, beserta kunci API DMM Anda jika Anda memasukkannya | Selama pustaka Anda berjalan dengan rex aktif |
 | plex.tv dan layanan metadata Plex | Permintaan kode sign-in (di ponsel atau tablet, satu lagi untuk halaman sign-in Plex); lalu nama server, alamat, dan ID judul Anda, untuk mengambil poster dan deskripsi | Saat Anda sign in ke Plex, dan selama rex berjalan dalam keadaan sudah sign in |
-| debridmediamanager.com (rex-direct) | Identifier rex, token server yang diberikan Plex kepadanya, alamat IP dan port-nya, agar aplikasi Plex bisa menjangkaunya melalui HTTPS | Setelah sign in ke Plex, lalu setiap 6 jam |
+| debridmediamanager.com (rex-direct) | Pengenal rex, token server yang diberikan Plex kepadanya, alamat IP dan port-nya, agar aplikasi Plex bisa menjangkaunya melalui HTTPS | Setelah sign in ke Plex, lalu setiap 6 jam |
 | Situs web setiap addon dan repositori yang Anda tambahkan | Apa pun yang diminta addon | Saat addon melakukan sinkronisasi atau saat judul diputar |
 | logs.debridmediamanager.com | Versi, model perangkat, log aplikasi dan engine, serta konfigurasi Anda, dengan kunci, sandi, dan token diganti dengan `[redacted]` | Hanya saat Anda menekan **Send** di bawah **Send logs to support**, setelah melihat semuanya. Dihapus setelah 7 hari |
 

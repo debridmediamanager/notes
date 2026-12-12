@@ -50,7 +50,7 @@ zurg+rexは、スマートフォンで動くPlexサーバーです。zurgがdebr
 ## ステップ4. プロバイダーを追加 {#step-4-add-your-providers}
 
 1. **Add an account** を押して、プロバイダーを選びます。
-2. デブリッドのアカウントの場合は、そのトークンを **Provider token** に貼り付けます。Usenet の場合は、**NNTP server**、**Port**、**Username**、**Password**、**Connections** を入力します。
+2. debrid のアカウントの場合は、そのトークンを **Provider token** に貼り付けます。Usenet の場合は、**NNTP server**、**Port**、**Username**、**Password**、**Connections** を入力します。
 3. **Test account** を押してから、**Add provider** を押します。
 
 アカウントは持っている分だけ追加できます。同じプロバイダーのアカウントが複数ある場合は、**Account name** で区別できます。Usenet アカウントの接続数の上限は、そのアカウントを使っている他のアプリやデバイスも合わせてカウントされます。
@@ -72,7 +72,7 @@ zurg+rexは、スマートフォンで動くPlexサーバーです。zurgがdebr
 
 Plex アプリにサインインしているのと同じアカウントを使ってください。
 
-**正しく設定できているときの表示。** この端末に Plex がある場合、**Ready for the Plex app** と **Open Plex** ボタンが表示されます。
+**正しく設定できているときの表示。** **Ready for the Plex app** と表示されます。この端末に Plex がある場合は **Open Plex** ボタンも表示されます。
 
 ## ステップ7. Plexアプリで視聴 {#step-7-watch-in-a-plex-app}
 
@@ -80,13 +80,13 @@ Plex アプリにサインインしているのと同じアカウントを使っ
 
 rex は、プレイヤーで再生できないものを、端末自身のビデオエンコーダーを使って変換します。
 
-## 名前で他のタイトルを探す {#get-more-titles-named}
+## より多くのタイトルに名前が付くようにする {#get-more-titles-named}
 
 **Settings**、**Library** を開き、DMM の API キーを **Dmm api key** 欄に貼り付けて保存します。その後 zurg が DMM に各ファイルの内容を問い合わせます。キーがないと、zurg はリリース名から推測するため、名前やポスターが付くタイトルが少なくなります。
 
-タイトルが間違って見える場合は、Plex アプリでそのタイトルの **⋯** メニューを開き、**Fix Match** を選んで修正できます。
+それでもタイトルが間違って見える場合は、Plex アプリでそのタイトルの **⋯** メニューを開き、**Fix Match** を選んで修正できます。
 
-この欄は 2026年11月14日以降の nightly ビルドにあります。それより古いバージョンでは、**Settings** の **Advanced** に `dmm_api_key: YOUR_DMM_API_KEY` を追加してください。同じキーで [DMM のウィッシュリスト](dmm-wanted.md)も読み込めます。
+この欄は 2026年11月14日以降の nightly ビルドにあります。それより古いバージョンでは、**Settings** の **Advanced** に `dmm_api_key: YOUR_DMM_API_KEY` を追加してください。同じキーで [DMM の Wanted リスト](dmm-wanted.md)も読み込めます。
 
 ## アドオン {#addons}
 
@@ -106,16 +106,16 @@ TV では D-pad と Select で移動し、Back で戻ります。Menu か **More
 
 ## 自宅の他のプレイヤーと共有 {#share-with-other-players-at-home}
 
-Plex アプリが自宅にあるなら、それ以上の設定は要りません。rex は自動で見つけてくれます。別のデバイスにある WebDAV プレーヤーで使うには、**Settings**、**Connection** を開き、**Expose on local network** をオンにしてください。zurg がユーザー名とパスワードを作成し、そのプレーヤーに入力するアドレスを表示します。
+Plex アプリが自宅にあるなら、それ以上の設定は要りません。アプリが rex を自動で見つけてくれます。別のデバイスにある WebDAV プレーヤーで使うには、**Settings**、**Connection** を開き、**Expose on local network** をオンにしてください。zurg がユーザー名とパスワードを作成し、そのプレーヤーに入力するアドレスを表示します。
 
 信頼できるネットワークでだけ使ってください。パスワードは暗号化されずに送られます。この機能は初期状態ではオフで、自分でオンにしたときだけ有効になります。
 
 ## 実行し続ける {#keep-it-running}
 
 - 通知にはサーバーの状態が表示され、**Stop** があります。クイック設定タイルからも開始と停止ができます。
-- 一部のスマートフォンは、それでもバックグラウンドのアプリを停止させることがあります。[Don't kill my app](https://dontkillmyapp.com/) では、アプリに必要な設定が説明されています。
+- 一部のスマートフォンは、それでもバックグラウンドのアプリを停止させることがあります。[Don't kill my app](https://dontkillmyapp.com/) では、お使いの端末に必要な設定が説明されています。
 - **Updates** では新しいアプリと新しいエンジンを確認できます。両者は別々に更新されます。新しいナイトリービルドが端末で不具合を起こす場合は、**Show engine versions** を押して、正常に動いていたものをインストールしてください。その前に **Status** でライブラリを停止しておきます。
-- **Settings** には **Create backup** と **Restore backup** があります。バックアップにはパスワードやトークンが含まれるため、取り扱いに注意してください。復元する前にライブラリを停止しておきます。
+- **Settings** には **Create backup** と **Restore backup** があります。バックアップにはパスワードやトークンが含まれるため、他人に見せないでください。復元する前にライブラリを停止しておきます。
 - **Settings** の **Connection** にある **rex for the Plex apps** をオフにしてください。そうすると zurg は rex へのデータ送信を止めます。
 
 ## アプリが送信する内容と送信先 {#what-the-app-sends-and-where}
@@ -128,9 +128,9 @@ Plex アプリが自宅にあるなら、それ以上の設定は要りません
 | お使いのプロバイダー | アカウントトークンまたは Usenet のログイン情報と、ライブラリやファイルの取得リクエスト | ライブラリの稼働中 |
 | debridmediamanager.com | リリース名（それが何かを調べるため）。DMM の API キーを入力している場合はそれも含む | rex を有効にしてライブラリを稼働させている間 |
 | plex.tv と Plex のメタデータサービス | サインイン用のコード取得リクエスト（スマートフォンやタブレットの場合は、Plex のサインインページ用にもう一度）。その後、サーバー名、アドレス、タイトルの ID を送信し、ポスターや説明文を取得 | Plex にサインインしたとき、および rex が Plex にサインインした状態で動いている間 |
-| debridmediamanager.com (rex-direct) | rex の識別子、Plex から受け取ったサーバートークン、rex の IP アドレスとポート。Plex アプリが HTTPS 経由で接続できるようにするため | Plex にサインインした後は 6 時間ごと |
+| debridmediamanager.com (rex-direct) | rex の識別子、Plex から受け取ったサーバートークン、rex の IP アドレスとポート。Plex アプリが HTTPS 経由で接続できるようにするため | Plex にサインインした時点で一度、その後は 6 時間ごと |
 | 各アドオンのウェブサイトと、追加したリポジトリ | アドオンが要求する内容 | アドオンが同期したとき、またはタイトルを再生したとき |
-| logs.debridmediamanager.com | アプリのバージョン、デバイスの機種、アプリとエンジンのログ、設定内容。ただしキー、パスワード、トークンは `[redacted]` に置き換えられます | **Send logs to support** の下にある **Send** を押したときだけ。内容をすべて確認した後に限ります。7 日後に削除されます |
+| logs.debridmediamanager.com | 各バージョン情報、デバイスの機種、アプリとエンジンのログ、設定内容。ただしキー、パスワード、トークンは `[redacted]` に置き換えられます | **Send logs to support** の下にある **Send** を押したときだけ。内容をすべて確認した後に限ります。7 日後に削除されます |
 
 GitHub トークンはデバイス上で暗号化して保存されます。アプリをアンインストールすると、アプリが保存していたデータはすべて削除されます。
 
@@ -138,7 +138,7 @@ GitHub トークンはデバイス上で暗号化して保存されます。ア�
 
 - **デバイスがサーバーになります。** 電源を入れたまま、ネットワークに接続し、電源につないでおいてください。安いボックスでは動画の変換に時間がかかります。
 - **自宅内で再生します。** 外出先からPlexアプリを使うには、デバイスに届くHTTPSアドレスが必要です。そのためにはルーターでポート転送の設定が必要です。詳しくは [Use it outside your home](../../rex/with-zurg.md#use-it-outside-your-home-optional) を参照してください。
-- **Usenetには64ビットのAndroidが必要です。** 32ビットのデバイスではデブリッドライブラリのみ実行できます。
+- **Usenetには64ビットのAndroidが必要です。** 32ビットのデバイスではdebridライブラリのみ実行できます。
 - **Google Playでは配布していません。** アップデートはアプリ内の **Updates** から行います。
 
 ## トラブルシューティング {#troubleshooting}
@@ -151,7 +151,7 @@ GitHub トークンはデバイス上で暗号化して保存されます。ア�
 | **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | debrid アカウントを追加するか、Usenet を使うには 64 ビットの端末を使ってください |
 | **The Plex code expired. Ask for a new one.** | **Sign in to Plex** をもう一度押し、10 分以内に新しいコードを入力してください |
 | Plex アプリにサーバーが表示されない | Plex アプリにステップ 6 で使ったアカウントでサインインし、両方の端末を同じホームネットワークに接続したままにしてください |
-| タイトルにファイル名だけが表示され、ポスターがない | DMM の API キーを入力するか([名前で他のタイトルを探す](#get-more-titles-named) を参照)、Plex アプリで **Fix Match** を使ってください |
+| タイトルにファイル名だけが表示され、ポスターがない | DMM の API キーを入力するか([より多くのタイトルに名前が付くようにする](#get-more-titles-named) を参照)、Plex アプリで **Fix Match** を使ってください |
 | アドオンの下に **Needs an update** と表示される | このバージョンのアプリでは、そのバージョンのアドオンを実行できなくなっています。リポジトリを更新して **Update** を押してください。その間もタイトルは残ります |
 | 画面がオフのときに停止する | バックグラウンドでの使用を再び許可し、[Don't kill my app](https://dontkillmyapp.com/) を確認してください |
 | 更新後にアプリにエンジンがなくなる | **Updates** からエンジンを一度インストールしてください。プロバイダーと設定はそのまま残ります |

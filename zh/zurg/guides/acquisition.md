@@ -1,11 +1,11 @@
 # 获取来源 {#acquisition-sources}
 
-Plex 观看列表、你的 [DMM 想看列表](#dmm-wanted-list)、[Seerr](https://github.com/seerr-team/seerr)、
+Plex 观看列表、你的 [DMM Wanted 列表](#dmm-wanted-list)、[Seerr](https://github.com/seerr-team/seerr)、
 [Radarr](https://radarr.video) 和 [Sonarr](https://sonarr.tv) 共用同一个获取引擎。它负责跟踪进度、
 重试和确认。Newznab 的结果会变成 NZB，供 zurg 的 Usenet 后端使用。Torznab 的结果会变成
 info hash，供 debrid 账户使用。参见 [Newznab 和 Torznab](#newznab-and-torznab)。
 
-引擎只有在检查过之后才会确认一次抓取。NZB 必须能够到达新闻服务器。在 `torbox_nzb` 账户上，则改由 TorBox 去获取。种子必须在库中以文件的形式出现。参见 [验证抓取](#verifying-a-grab)。
+引擎只有在检查过之后才会确认一次抓取。NZB 必须能够到达新闻服务器。在 `torbox_nzb` 账户上，则改由 TorBox 去获取。种子必须出现在库中并且带有文件。参见 [验证抓取](#verifying-a-grab)。
 
 zurg 抓取到的发布会保留它所对应标题的 ID，也就是 Plex 用来匹配标题的每一个 ID：IMDb、TMDB，以及剧集的 TVDB。之后不会再根据名称重新识别它。这些 ID 会替换 DMM 或发布名称给它的任何 ID，但绝不会替换你手动设置的 ID。如果某个发布在 zurg 选中它之前就已经在你的库中，它可能是为别的内容添加的，因此只有在它没有 ID，或者已有的 ID 与之相同时，才会采用这些 ID。设置 [`rex_url`](../reference/config.md#rex) 后，抓取的电影会按这些 ID 作为该电影发送给 rex，即使 DMM 无法为它定位也一样。剧集的集数仍然按 DMM 的定位来编号，但会带上该剧的 ID。zurg 启动时，还会对已保存任务抓取过的每个发布做同样的处理，从而修复那些在此改动之前丢失了 ID 的发布。
 
@@ -69,7 +69,7 @@ acquisition:
 
 这两项都会在 zurg 启动时读取，与该配置块中的其他设置一样。`indexer_concurrency` 同时涵盖搜索和 NZB 下载，因为索引器是按 key 而不是按接口计量的。索引器 key 通常是共享的，经过测试，对于同时服务其他应用的 key，每个 key 三次调用是安全的。
 
-请保持名称和 Seerr URL 不变：它们用于标识已保存的队列。更换 Seerr key 不会丢失其队列。添加源或修改其 URL 或凭据后，需要重启。现有的 `watchlist:` 和 `plex_watchlist_enabled` 设置会通过自动的 `plex-watchlist` 适配器继续生效。显式的 `plex_watchlist` 源，即使被禁用，也会覆盖旧的启用开关。同一时间只有一个 Plex 源可以使用已配置的 Plex 账户。共享的搜索设置会回退到 `watchlist:` 及其现有默认值；未指定的索引器会回退到 watchlist/Stremio 索引器。
+请保持名称和 Seerr URL 不变：它们用于标识已保存的队列。更换 Seerr key 不会丢失其队列。添加源或修改其 URL 或凭据后，需要重启。现有的 `watchlist:` 和 `plex_watchlist_enabled` 设置会通过自动的 `plex-watchlist` 适配器继续生效。显式的 `plex_watchlist` 源，即使被禁用，也会覆盖旧的启用开关。只有一个 Plex 源可以使用已配置的 Plex 账户。共享的搜索设置会回退到 `watchlist:` 及其现有默认值；未指定的索引器会回退到 watchlist/Stremio 索引器。
 
 ## 按名称排除版本 {#excluding-releases-by-name}
 
@@ -94,7 +94,7 @@ acquisition:
 
 它适用于所有来源，对 Usenet 和种子结果同样生效。使用 `radarr` 或 `sonarr` 来源时，配置文件仍然必须接受被偏好的发布。当 Radarr 或 Sonarr 把 zurg 当作下载客户端时，由它们自己选择发布，此时 `prefer_words` 不起作用。不设置它就等于不偏好任何内容。
 
-电影的发布如果名称中的年份与该电影年份相差超过一年，无论来自哪个来源，都不会被选用。有些索引器会把某些帖子归到别的电影的 IMDb id 下：例如 DrunkenSlug 把 The Aswang Chronicles (2012) 归到了它 2014 年的续集下。名称中没有年份的发布不会因此被拒绝。对于 DMM 的想看列表（它会发送一部电影的所有已知标题，包括原始标题、别名和译名），名称中如果没有完整包含其中任何一个标题，该发布同样会被拒绝：例如 DrunkenSlug 把 Przesluchanie (1982) 归到了 An Affair (1982) 下，而 `Rocky.2015` 不是 *Rocky Horror Show Live*。名称可以在标题的副标题开始处之前停止，即冒号之后或带空格的破折号之后，所以 `Diana.2021` 就是 *Diana: The Musical*。重音符号和变音符号两种写法都可以匹配，所以 `Les.Miserables` 和 `Verwuenscht.nochmal` 都算数。
+电影的发布如果名称中的年份与该电影年份相差超过一年，无论来自哪个来源，都不会被选用。有些索引器会把某些帖子归到别的电影的 IMDb id 下：例如 DrunkenSlug 把 The Aswang Chronicles (2012) 归到了它 2014 年的续集下。名称中没有年份的发布不会因此被拒绝。对于 DMM 的 Wanted 列表（它会发送一部电影的所有已知标题，包括原始标题、别名和译名），名称中如果没有完整包含其中任何一个标题，该发布同样会被拒绝：例如 DrunkenSlug 把 Przesluchanie (1982) 归到了 An Affair (1982) 下，而 `Rocky.2015` 不是 *Rocky Horror Show Live*。名称可以在标题的副标题开始处之前停止，即冒号之后或带空格的破折号之后，所以 `Diana.2021` 就是 *Diana: The Musical*。重音符号和变音符号两种写法都可以匹配，所以 `Les.Miserables` 和 `Verwuenscht.nochmal` 都算数。
 
 名称的匹配方式如下：
 
@@ -175,18 +175,18 @@ acquisition:
 
 ## DMM Wanted 列表 {#dmm-wanted-list}
 
-DMM 赞助者在 debridmediamanager.com 页面上点击 **Want** 按钮，把电影和剧集加入想看列表，列表显示在 `/wanted` 页面。只要设置了 `dmm_api_key`，zurg 就会读取这个列表，不需要再写别的配置。不用挂载任何东西，也不涉及 Sonarr 或 Radarr。这个来源叫 `dmm-wanted`，每 60 秒轮询一次。
+DMM 赞助者在 debridmediamanager.com 页面上点击 **Want** 按钮，把电影和剧集加入 Wanted 列表，列表显示在 `/wanted` 页面。只要设置了 `dmm_api_key`，zurg 就会读取这个列表，不需要再写别的配置。不用挂载任何东西，也不涉及 Sonarr 或 Radarr。这个来源叫 `dmm-wanted`，每 60 秒轮询一次。
 
 - **会抓取什么。** 电影会抓取一次，之后如有升级（见下文）也会抓取升级版本；如果 `quality` 是一个列表（见下文），则会按其中每个分辨率各抓一份。剧集会抓取所想季中已播出的集数；如果整部剧都想看，则抓取每一季已播出的集数；新集播出后也会继续抓取。DMM 会为每个标题发送 IMDb、TMDB 和 TVDB 的 ID、年份，剧集还会发送已播出的集数，编号与 TMDB 的一致。特别篇从不列出。正在播出的那一季会按零散单集抓取，因为还没有合集能覆盖它。
-- **何时搜索。** 电影会在它首次上线家庭观看时开始搜索：如果 TMDB 知道它最早的数字版、实体版或电视播出日期，DMM 会发送那一天的日期，zurg 等到那一天才开始搜索，之后每两分钟搜索一次，持续六小时，然后每十分钟搜索一次，直到该日期后两天，这与[新集](#sonarr-behavior)的做法相同。绝不使用影院上映日期：WEB-DL 是随数字版一起发布的。剧集的最新一集也按同样方式定日期，如果 DMM 知道它的播出时间，就精确到播出的那个小时。没有日期的标题保持普通重试，间隔最长一周，列表上的内容永远不会被[暂停](#persistence-and-recovery)。等待下一次尝试的电影，会在下一次轮询时，如果 DMM 看到有新的 Usenet 帖子提到它，就立即搜索。
+- **何时搜索。** 电影会在它首次上线家庭观看时开始搜索：如果 TMDB 知道它最早的数字版、实体版或电视播出日期，DMM 会发送那一天的日期，zurg 最迟在那一天开始搜索，之后每两分钟搜索一次，持续六小时，然后每十分钟搜索一次，直到该日期后两天，这与[新集](#sonarr-behavior)的做法相同。绝不使用影院上映日期：WEB-DL 是随数字版一起发布的。剧集的最新一集也按同样方式定日期，如果 DMM 知道它的播出时间，就精确到播出的那个小时。没有日期的标题保持普通重试，间隔最长一周，列表上的内容永远不会被[暂停](#persistence-and-recovery)。等待下一次尝试的电影，会在下一次轮询时，如果 DMM 看到有新的 Usenet 帖子提到它，就立即搜索。
 - **下载到哪里。** 与其他来源相同：来自 Newznab 索引器的 NZB 会进入本实例的 Usenet 后端，来自 Torznab 索引器的种子则会进入已经缓存了该资源的debrid账户，具体取决于 `prefer` 优先选哪一个。`quality`、`max_size_gb`（整季合集则按每集计算）、`exclude_words` 和[语言](#choosing-by-audio-and-subtitle-language)都会生效；如果你写了 `max_season_size_gb`，它也会生效。
 - **索引器。** 如果没有在 `acquisition:`、`watchlist:` 或 `stremio:` 下写任何索引器，这个密钥还会搜索 DMM 自己的索引器：它的 Usenet 索引器，以及它知道 Real-Debrid 或 AllDebrid 已经有缓存的种子（`/api/torznab/cached`）。只要写了任何索引器，这两者都会被替换。
 - **确认。** 电影的下载检查通过后，zurg 会告知 DMM，电影就会从 zurg 读取的列表中移除，除非它在等待升级或等待它的另一份副本（见下文）。`/wanted` 页面会显示这些状态。剧集会留在列表上，持续被跟踪，直到你在那里把它删除。删除标题后，zurg 就会停止处理它。
-- **升级。** 如果电影的发布名称标明的分辨率低于 `quality` 所指向的分辨率（`best` 和 `4k` 为 2160p，`1080p` 为 1080p，`720p` 为 720p），它会留在列表上。一旦出现标明分辨率更高的发布版本，zurg 就会抓取它，直到持有该版本为止。当更好的副本通过检查后，如果旧副本是 zurg 抓取的，就会被删除，从 2026-10-30 的夜间任务起生效：对于种子，是 zurg 添加它的那个账户中的种子；对于 NZB，是监视目录中的 NZB。如果旧副本本来就是你的，则会保留；如果其中任何内容已被放到 `__magic__` 下（例如被 Radarr 导入），也会保留。发布名称中没有标明分辨率的版本永远不会升级，`quality: smallest` 也不会升级任何内容。在出现更好的发布版本之前，电影大约每周搜索一次，并且永远不会被[暂停](#persistence-and-recovery)。此功能默认开启；在 `acquisition:` 块中设置 `upgrades: false` 即可关闭。
+- **升级。** 如果电影的发布名称标明的分辨率低于 `quality` 所指向的分辨率（`best` 和 `4k` 为 2160p，`1080p` 为 1080p，`720p` 为 720p），它会留在列表上。一旦出现标明分辨率更高的发布版本，zurg 就会抓取它，直到持有该版本为止。当更好的副本通过检查后，如果旧副本是 zurg 抓取的，就会被删除，从 2026-10-30 的夜间构建版起生效：对于种子，是 zurg 添加它的那个账户中的种子；对于 NZB，是监视目录中的 NZB。如果旧副本本来就是你的，则会保留；如果其中任何内容已被放到 `__magic__` 下（例如被 Radarr 导入），也会保留。发布名称中没有标明分辨率的版本永远不会升级，`quality: smallest` 也不会升级任何内容。在出现更好的发布版本之前，电影大约每周搜索一次，并且永远不会被[暂停](#persistence-and-recovery)。此功能默认开启；在 `acquisition:` 块中设置 `upgrades: false` 即可关闭。
 - **多个分辨率各一份副本。** 当 `quality` 写成列表，例如 `[1080p, 4k]` 时，每部电影会保留其中每个分辨率各一份副本。参见[多个分辨率各一份副本](#a-copy-at-each-of-several-resolutions)。
 - **没有抓取账户。** 如果实例没有 `nzb` 提供方、没有 `torbox_nzb` 账户（TorBox Pro），也没有支持种子的 debrid 账户，它就不会读取这个列表。
 
-**同一个密钥下运行两个 zurg 时，两者都会抓取每个标题。** 两者读取的是同一个列表，所以请只在其中一个上运行想看列表，并在其他实例上将其设为禁用：
+**同一个密钥下运行两个 zurg 时，两者都会抓取每个标题。** 两者读取的是同一个列表，所以请只在其中一个上运行 Wanted 列表，并在其他实例上将其设为禁用：
 
 ```yaml
 acquisition:
@@ -227,7 +227,7 @@ acquisition:
 
 ### 从 YouTube 串流一部电影 {#streaming-a-film-from-youtube}
 
-many 想看的电影，索引器里都找不到，但它们在 YouTube 上，由制作它的电影公司整部上传。设置 `acquisition.youtube` 后，zurg 会直接从这个上传版本串流这部电影，而不是留着不去获取。什么都不会下载。
+许多想看的电影，索引器里都找不到，但它们在 YouTube 上，由制作它的电影公司整部上传。设置 `acquisition.youtube` 后，zurg 会直接从这个上传版本串流这部电影，而不是留着不去获取。什么都不会下载。
 
 ```yaml
 acquisition:
@@ -239,18 +239,18 @@ acquisition:
     # searches_per_hour: 20                       # default; films looked for on YouTube in an hour
 ```
 
-- **When.** 只针对 DMM 愿望清单上的电影，并且只有在索引器返回的内容都无法使用时才会启用：没有任何资源能通过 `quality`、`max_size_gb`、`exclude_words` 以及标题和年份检查，或者所有资源都被确认已失效（且每个索引器都有回应）。剧集和升级永远不走这条路，设置了 `audio_languages` 或 `subtitle_languages` 时也不走，因为无法读取上传视频的语言。只有愿望清单会使用串流：如果 Plex 观看列表也想要这部电影，那么即使有串流，也不算解决，因为 Plex 无法播放它，观看列表会继续寻找资源。
-- **How often.** 每小时最多查找 `searches_per_hour` 部电影（默认 20 部：1,820 部电影需要四天），一次一部。YouTube 没有的电影，会在一天后再次查询，重启后也一样。
-- **Which upload.** zurg 会用标题和年份在 YouTube 上搜索，如果 DMM 提供了原片名，也会搜原片名。只有同时满足以下条件的上传才会被采用：来自 `channels` 中的某个频道；时长至少为电影片长的 90%，如果 DMM 不知道片长则至少为一小时；标题以电影标题开头（例如 `'Separada' FULL MOVIE | ...`），没有写其他年份，并且不是预告片、先导片、片段或 `Part N`。在符合条件的上传中，zurg 选择最长的，其次是观看次数最多的，然后检查 YouTube 能否同时串流出画面和声音。
-- **Channels.** 默认列表是菲律宾电影公司自己的频道：ABS-CBN Star Cinema、Regal Entertainment、VIVA Films、SOLAR WATCH NOW、OctoArts Films、CineMo 和 Cinema One。在 2026-10-31 的一份愿望清单中随机抽取的 100 部未获取电影里，65 部有完整长度的上传，其中 33 部来自这些频道；其余的是转载（每一部迪士尼电影都是），而对于新片，则是标题写着 "full movie" 的骗局。写入 `channels` 会替换整个列表。频道 ID 是其地址中的 `UC...` 部分，或者运行 `yt-dlp --print channel_id <a video's page>` 输出的结果。
-- **What you get.** 电影会被命名为 `Title.Year.1080p.YouTube.WEB-DL`，DMM 会被告知已获取（`youtube:<video id>`）。rex 会将它作为 HLS 项目放入你的电影库，通过 zurg 读取。Jellyfin 和 Kodi 得到的是 `__magic__/__movies__/Title (Year) {tmdb-N}/Title (Year) {tmdb-N}.strm`，同时开启 `__magic__`。`.strm` 中的地址是 zurg 自己的地址，来自 [`base_url`](../reference/config.md)，不需要登录。两种地址都指向 zurg 提供的播放列表，其中每个分段的地址也都在 zurg 上，由 zurg 自己从 YouTube 获取。zurg 使用 yt-dlp 解析串流，并保留到其过期前一小时。分段地址有效期为一天；稍后回来的播放器会重新读取播放列表。
-- **Upgrades.** 只要 `upgrades` 开启，已串流的电影就会留在愿望清单上。此后出现的任何该电影的资源，无论分辨率如何，都会替换串流：一旦新资源通过检查，串流、它的 `.strm` 和 rex 项目都会被删除。
+- **何时。** 只针对 DMM Wanted 列表上的电影，并且只有在索引器返回的内容都无法使用时才会启用：没有任何资源能通过 `quality`、`max_size_gb`、`exclude_words` 以及标题和年份检查，或者所有资源都被确认已失效（且每个索引器都有回应）。剧集和升级永远不走这条路，设置了 `audio_languages` 或 `subtitle_languages` 时也不走，因为无法读取上传视频的语言。只有 Wanted 列表会使用串流：如果 Plex 观看列表也想要这部电影，那么即使有串流，也不算解决，因为 Plex 无法播放它，观看列表会继续寻找资源。
+- **频率。** 每小时最多查找 `searches_per_hour` 部电影（默认 20 部：1,820 部电影需要四天），一次一部。YouTube 没有的电影，会在一天后再次查询，重启后也一样。
+- **选用哪个上传。** zurg 会用标题和年份在 YouTube 上搜索，如果 DMM 提供了原片名，也会搜原片名。只有同时满足以下条件的上传才会被采用：来自 `channels` 中的某个频道；时长至少为电影片长的 90%，如果 DMM 不知道片长则至少为一小时；标题以电影标题开头（例如 `'Separada' FULL MOVIE | ...`），没有写其他年份，并且不是预告片、先导片、片段或 `Part N`。在符合条件的上传中，zurg 选择最长的，其次是观看次数最多的，然后检查 YouTube 能否同时串流出画面和声音。
+- **频道。** 默认列表是菲律宾电影公司自己的频道：ABS-CBN Star Cinema、Regal Entertainment、VIVA Films、SOLAR WATCH NOW、OctoArts Films、CineMo 和 Cinema One。在 2026-10-31 的一份 Wanted 列表中随机抽取的 100 部未获取电影里，65 部有完整长度的上传，其中 33 部来自这些频道；其余的是转载（每一部迪士尼电影都是），而对于新片，则是标题写着 "full movie" 的骗局。写入 `channels` 会替换整个列表。频道 ID 是其地址中的 `UC...` 部分，或者运行 `yt-dlp --print channel_id <a video's page>` 输出的结果。
+- **你会得到什么。** 电影会被命名为 `Title.Year.1080p.YouTube.WEB-DL`，DMM 会被告知已获取（`youtube:<video id>`）。rex 会将它作为 HLS 项目放入你的电影库，通过 zurg 读取。Jellyfin 和 Kodi 得到的是 `__magic__/__movies__/Title (Year) {tmdb-N}/Title (Year) {tmdb-N}.strm`（需开启 `__magic__`）。`.strm` 中的地址是 zurg 自己的地址，来自 [`base_url`](../reference/config.md)，不需要登录。两种地址都指向 zurg 提供的播放列表，其中每个分段的地址也都在 zurg 上，由 zurg 自己从 YouTube 获取。zurg 使用 yt-dlp 解析串流，并保留到其过期前一小时。分段地址有效期为一天；稍后回来的播放器会重新读取播放列表。
+- **升级。** 只要 `upgrades` 开启，已串流的电影就会留在 Wanted 列表上。此后出现的任何该电影的资源，无论分辨率如何，都会替换串流：一旦新资源通过检查，串流、它的 `.strm` 和 rex 项目都会被删除。
 
-Limits:
+限制：
 
-- **Plex cannot play it.** 它不是挂载点上的文件。请使用 rex、Jellyfin 或 Kodi。
-- **Cookies are required.** 没有已登录账号的 cookies，YouTube 提供的地址大多只有分开的视频和音频，或者根本没有，所以 zurg 会关闭备用方案启动，并说明原因。请从已登录 YouTube 的浏览器导出 cookies，最好与 zurg 在同一网络中。在该浏览器中退出登录会使 cookies 失效。
-- **Every byte passes through zurg.** 不会重定向到 YouTube：rex 会在其转码器发出的每个请求中附带其来源的登录信息（包括被重定向的请求），而 YouTube 会将串流与解析它的地址绑定。因此，任何能连接到 zurg 的播放器都能播放它，流量也全部由 zurg 承载。
+- **Plex 无法播放。** 它不是挂载点上的文件。请使用 rex、Jellyfin 或 Kodi。
+- **必须提供 cookies。** 没有已登录账号的 cookies，YouTube 提供的地址大多只有分开的视频和音频，或者根本没有，所以 zurg 会关闭备用方案启动，并说明原因。请从已登录 YouTube 的浏览器导出 cookies，最好与 zurg 在同一网络中。在该浏览器中退出登录会使 cookies 失效。
+- **每个字节都经过 zurg。** 不会重定向到 YouTube：rex 会在其转码器发出的每个请求中附带其来源的登录信息（包括被重定向的请求），而 YouTube 会将串流与解析它的地址绑定。因此，任何能连接到 zurg 的播放器都能播放它，流量也全部由 zurg 承载。
 
 ## Seerr 的行为 {#seerr-behavior}
 
@@ -305,7 +305,7 @@ zurg 即将检查的每个候选资源，都会交给 Radarr 自己的解析器�
 
 - **必须是同一部电影。** Radarr 必须把标题匹配到同一部电影。索引器的 ID 搜索会返回其他影片（搜索 *Psycho* 时返回了 *Ed Gein: The Real Psycho*），而无法匹配到任何电影的标题会被拒绝。标题中的年份与电影年份相差超过一年的，同样会被拒绝。
 - **先应用配置文件的允许列表和最低分数。** 解析出的质量必须被该配置文件允许，自定义格式分数必须达到配置文件的最低要求，并且大小必须符合 **Settings > Quality** 中该质量对于这部电影片长的限制。
-- **资源语言必须符合配置文件的设定。** 默认选项 **Original** 下，Radarr 必须把标题识别为影片本身的语言，因此某部英文电影的纯法语资源会被拒绝。标题中没有写明语言的，视为原始语言。标题写明了某种语言的，要求该语言；选择 **Any** 则接受所有语言。首次获取文件和升级时都适用这一规则。
+- **资源语言必须符合配置文件的设定。** 默认选项 **Original** 下，Radarr 必须把标题识别为影片本身的语言，因此某部英文电影的纯法语资源会被拒绝。标题中没有写明语言的，视为原始语言。配置文件指定了某种语言时，要求该语言；选择 **Any** 则接受所有语言。首次获取文件和升级时都适用这一规则。
 - **升级会逐步朝截止线推进。** 没有文件的电影，会接受任何通过上述检查的资源。一旦它有了低于截止线的文件，就只接受更好的资源：文件质量低于截止质量时，接受配置文件排序中更高的质量；文件分数低于截止分数时，接受自定义格式分数更高（且至少高出配置文件的升级步长）的资源。更低的质量永远不会被接受。同一质量的 PROPER 和 REPACK 资源不算升级。
 
 配置文件会作为允许列表应用于 zurg 即将获取的资源：正确的电影、允许的质量、最低分数、语言和大小限制。默认情况下，zurg 不会用配置文件的优先顺序在允许的资源中挑选。它会取第一个允许且检查成本最低的资源，并优先尝试网络资源（WEB-DL、WEBRip），然后是蓝光资源，最后才是其他资源，因为网络资源最常以单个视频文件的形式发布。如果配置文件偏好比到手的资源更好的质量，并且允许升级，那么 Radarr 会把电影的文件视为低于截止线，zurg 的升级流程会在电影有了文件之后寻找更好的资源。首个文件会很快到手，配置文件的优先顺序则通过升级来实现。如果希望首次获取也遵循配置文件的顺序，请设置 `best_first: true`。参见[让首次获取遵循配置文件的最优先顺序](#taking-the-profiles-best-first)。

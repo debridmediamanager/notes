@@ -15,7 +15,7 @@ Ce que tu obtiens :
 | Vous avez besoin de | Pourquoi |
 |---|---|
 | Une machine qui reste allumée, sous Linux ou macOS, pour rex et rex-stremio ensemble | rex-stremio est un seul programme Python qui tourne à côté de rex. Le service ci-dessous est pour Linux ; [Docker](#in-docker) fonctionne aussi |
-| Python 3.9 ou plus récent, `git` et `ffprobe` | rex-stremio vérifie le flux de chaque titre une fois avec ffprobe, parce que rex doit savoir ce qu'il y a dans un fichier avant de pouvoir le lire. Avec une clé API DMM, un flux debrid d'un torrent que DMM possède déjà a une sonde qui évite cette vérification ; tout le reste est sondé |
+| Python 3.9 ou plus récent, `git` et `ffprobe` | rex-stremio vérifie le flux de chaque titre une fois avec ffprobe, parce que rex doit savoir ce qu'il y a dans un fichier avant de pouvoir le lire. Avec une clé API DMM, un flux debrid d'un torrent dont DMM possède déjà une sonde évite cette vérification ; tout le reste est sondé |
 | Des addons de flux qui donnent des liens, pas des torrents | rex lit des fichiers. Réglez votre service debrid dans l'addon pour qu'il donne des liens |
 | Un compte Plex tout neuf, créé uniquement pour rex | Comme dans la configuration de rex : rex est revendiqué sur ce compte et partagé avec le vôtre |
 

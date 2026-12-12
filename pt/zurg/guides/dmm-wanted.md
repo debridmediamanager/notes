@@ -120,4 +120,4 @@ acquisition:
 
 Se sua assinatura expirar ou você redefinir sua chave, o zurg registra que o DMM recusou a chave e pede de novo a cada hora. O que ele já baixou continua na sua biblioteca.
 
-Mais detalhes: [Lista de desejos do DMM](acquisition.md#dmm-wanted-list) na referência de aquisição.
+Mais detalhes: [Lista de desejados do DMM](acquisition.md#dmm-wanted-list) na referência de aquisição.

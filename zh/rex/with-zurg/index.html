@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850382569193">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850385634778">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850382569193" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850385634778" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850382569193" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850385634778" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850382569193" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850382569193" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850385634778" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850385634778" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -937,7 +937,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 <p><code translate="no" v-pre>respond /rex/* 403</code> 会让 zurg 推送的 API 无法从互联网访问。zurg 仍然可以通过 <code translate="no" v-pre>http://192.168.1.20:32400</code> 访问它。然后重新加载 Caddy（Linux 软件包使用 <code translate="no" v-pre>sudo systemctl reload caddy</code>）。在 macOS 和 Windows 上，改为在该文件夹中启动 <code translate="no" v-pre>caddy run</code>，并像 <doc-anchor-trigger to="#step-2-install-rex">第 2 步</doc-anchor-trigger> 保持 rex 运行那样让它一直运行；在 Windows 上，还要像第 2 步为 32400 端口所做的那样，在防火墙中放行 TCP 443 端口。</p>
 <p>Caddy 加载这个文件时会自动获取证书，并且会自己续期。把 rex 的启动命令末尾加上 <code translate="no" v-pre>--announce-url https://rex.example.com:443</code>，然后重启 rex。</p>
 <h3 id="a-small-vps">小型 VPS</h3>
-<p>对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，就需要用 VPS 来承载所有流量，这样就不能用 <doc-anchor-trigger to="#rex-direct-over-ipv6">通过 IPv6 使用 rex-direct</doc-anchor-trigger> 了。rex 没有中继功能，也不会加入这个功能。所以你可以租一台服务器代替你的路由器：它有公网 IP，再通过一条隧道把 rex 机器上的所有流量转发给 rex。任何带公网 IPv4 的 VPS 都可以用，每月几欧元就够。<strong>选一个月流量足够你在外观看的套餐：</strong> 所有数据都会经过它，流量上限太小的套餐很快就会用完。</p>
+<p>对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，就需要用 VPS 来承载所有流量，这样就不能用 <doc-anchor-trigger to="#rex-direct-over-ipv6">通过 IPv6 使用 rex-direct</doc-anchor-trigger> 了。rex 没有中继功能，也不会加入这个功能。所以你可以租一台服务器代替你的路由器：它有公网 IP，再通过一条从 rex 机器建立的隧道把所有流量转发给 rex。任何带公网 IPv4 的 VPS 都可以用，每月几欧元就够。<strong>选一个月流量足够你在外观看的套餐：</strong> 所有数据都会经过它，流量上限太小的套餐很快就会用完。</p>
 <p>你需要 VPS 的 IP（下面用 <code translate="no" v-pre>1.2.3.4</code> 表示），并且要在它上面开放 443、80 和 7000 端口。另外还要为隧道生成一个很长的随机字符串（用 <code translate="no" v-pre>openssl rand -hex 32</code> 即可）。</p>
 <p><strong>在 VPS 上</strong>，安装 <a href="https://github.com/fatedier/frp/releases">frp</a>（即 <code translate="no" v-pre>frps</code> 程序）和 <a href="https://caddyserver.com/docs/install">Caddy</a>。创建 <code translate="no" v-pre>frps.toml</code>：</p>
 <div id="a-small-vps-code-1" class="codeblock-wrapper"><doc-codeblock>

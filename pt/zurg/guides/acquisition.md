@@ -179,7 +179,7 @@ acquisition:
 ### Como um release é avaliado {#how-a-release-is-judged}
 
 - **Antes de um torrent ser adicionado.** O DMM guarda os dados do ffprobe de cada release que um zurg analisou. Com `dmm_api_key` definida, o zurg lê esses dados para todo resultado de torrent em uma única chamada. Um torrent cujos streams não têm o idioma nunca é adicionado. Um que tem fica à frente dos torrents sobre os quais nada se sabe. Em uma medição de cinco filmes em 2026-10-25, o DMM tinha esses dados para cerca de um terço dos torrents que o Real-Debrid tinha em cache.
-- **Depois do download.** Todo download, torrent ou Usenet, é analisado uma vez assim que entra na biblioteca: com os dados do DMM, quando ele os tem, ou com o ffprobe. Um download cujos streams não têm o idioma é posto de lado como um post morto. Ele é removido da conta do debrid ou do diretório de monitoramento, e o próximo candidato é testado na hora. O painel mostra o motivo, por exemplo "it has no English audio, only French".
+- **Depois do download.** Todo download, torrent ou Usenet, é analisado assim que entra na biblioteca: com os dados do DMM, quando ele os tem, ou com o ffprobe. Um download cujos streams não têm o idioma é posto de lado como um post morto. Ele é removido da conta do debrid ou do diretório de monitoramento, e o próximo candidato é testado na hora. O painel mostra o motivo, por exemplo "it has no English audio, only French".
 - **Uma atualização mantém os seus idiomas.** Quando a lista de desejados do DMM troca um filme por uma resolução melhor, a nova release precisa ter idiomas pelo menos tão cedo nas suas listas quanto a cópia que ela substitui. Uma cópia 1080p em espanhol latino não é trocada por uma 2160p em espanhol de Castela.
 - **Desconhecido é aceito.** Uma release nunca é recusada pelo que não pode ser lido. Isso inclui faixas sem tag, uma faixa marcada como `und` ou `mul`, uma release só alcançada pelos seus arquivos compactados, ou nenhuma análise em um minuto. O zurg registra que a aceitou como está.
 
@@ -189,7 +189,7 @@ Só os arquivos de vídeo principais de uma release são avaliados, os que têm 
 
 Uma release posta de lado por causa do idioma continua de lado por 30 dias, como um post morto, mesmo que você mude os idiomas.
 
-## Lista de desejos do DMM {#dmm-wanted-list}
+## Lista de desejados do DMM {#dmm-wanted-list}
 
 Um apoiador do DMM adiciona filmes e séries a uma lista de desejados com o botão **Want** nas páginas dele em debridmediamanager.com, e eles aparecem em `/wanted`. O zurg lê essa lista sempre que `dmm_api_key` estiver definida: não há mais nada para escrever. Nada é montado e nenhum Sonarr ou Radarr está envolvido. A origem se chama `dmm-wanted` e é consultada a cada 60 segundos.
 
@@ -271,7 +271,7 @@ Limitações:
 
 ## Comportamento do Seerr {#seerr-behavior}
 
-The adaptador segue as [rotas de requisição](https://github.com/seerr-team/seerr/blob/c604bccc003d4d2f74a66d8cb74d9e14d5ffda89/server/routes/request.ts),
+O adaptador segue as [rotas de requisição](https://github.com/seerr-team/seerr/blob/c604bccc003d4d2f74a66d8cb74d9e14d5ffda89/server/routes/request.ts),
 as [definições de status](https://github.com/seerr-team/seerr/blob/c604bccc003d4d2f74a66d8cb74d9e14d5ffda89/server/constants/media.ts)
 e o [contrato da API](https://github.com/seerr-team/seerr/blob/c604bccc003d4d2f74a66d8cb74d9e14d5ffda89/seerr-api.yml) do seerr-team/seerr.
 
@@ -280,14 +280,14 @@ e o [contrato da API](https://github.com/seerr-team/seerr/blob/c604bccc003d4d2f7
 - Resolve os IDs pelo Seerr. A aquisição de séries fica restrita às temporadas aprovadas e aos episódios já exibidos que se conhecem. Uma temporada parcial continua pendente.
 - Trata 4K e não-4K separadamente. Uma release 1080p não atende a uma requisição 4K.
 - Verifica as requisições abertas a cada 30 minutos após uma aquisição bem-sucedida, para encontrar episódios novos nas temporadas pedidas. Episódios sem data anunciada só viram trabalho quando aparecem nos metadados do Seerr.
-- Prefere packs depois que todos os episódios conhecidos já foram exibidos. Temporadas em exibição usam episódios avulsos. Especiais (temporada 0) não são suportados. Uma requisição com a temporada 0 aprovada não é adquirida de jeito nenhum e falha até ser pausada.
+- Prefere packs depois que todos os episódios conhecidos já foram exibidos. Temporadas em exibição usam episódios avulsos. Especiais (temporada 0) não são suportados. Uma requisição com a temporada 0 aprovada não é adquirida de jeito nenhum e falha até ser estacionada.
 - Não faz gravações de status de requisição nem de disponibilidade. A varredura do servidor de mídia feita pelo Seerr informa a disponibilidade real e avisa quem pediu. Salvar um NZB não prova que ele está indexado ou reproduzível, por isso o engine faz essa checagem antes de considerar a temporada adquirida.
 
 Configure a varredura da biblioteca do Seerr para incluir a biblioteca servida por esta instância. Se o Sonarr/Radarr já adquirem as mesmas requisições, desative esse fluxo sobreposto antes de ativar este adaptador. O adaptador não emula um servidor *arr nem altera a configuração de serviços do Seerr. A consulta periódica garante a recuperação após reinicialização; nenhum webhook é necessário.
 
 ## Comportamento do Radarr {#radarr-behavior}
 
-Radarr mantém a lista e é dono da biblioteca. O zurg faz a busca e o download. O Radarr nunca busca e nunca baixa nada: o zurg lê o que o Radarr quer, escolhe um release nos seus próprios indexadores, verifica com os servidores de notícias (o fetch da TorBox numa conta `torbox_nzb`) ou com a conta debrid que tem o arquivo, coloca o vídeo na pasta do filme dentro de `__magic__` e pede para o Radarr fazer um rescan só daquele filme. Nada é copiado: o vídeo é um arquivo na biblioteca do zurg que o Radarr agora enxerga na pasta dele.
+Radarr mantém a lista e é dono da biblioteca. O zurg faz a busca e o download. O Radarr nunca busca e nunca baixa nada: o zurg lê o que o Radarr quer, escolhe um release nos seus próprios indexadores, verifica com os servidores de news da Usenet (o fetch da TorBox numa conta `torbox_nzb`) ou com a conta debrid que tem o arquivo, coloca o vídeo na pasta do filme dentro de `__magic__` e pede para o Radarr fazer um rescan só daquele filme. Nada é copiado: o vídeo é um arquivo na biblioteca do zurg que o Radarr agora enxerga na pasta dele.
 
 ### Configurando o Radarr {#setting-up-radarr}
 

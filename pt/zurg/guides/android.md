@@ -80,7 +80,7 @@ Abra qualquer app do Plex logado na mesma conta: neste dispositivo, na sua TV, e
 
 rex converte o que o player não consegue reproduzir, usando o codificador de vídeo do próprio dispositivo.
 
-## Obtenha mais títulos chamados {#get-more-titles-named}
+## Faça mais títulos serem nomeados {#get-more-titles-named}
 
 Abra **Settings**, **Library** e cole sua chave de API do DMM no campo **Dmm api key**, depois salve. O zurg então pergunta ao DMM o que é cada arquivo. Sem a chave, o zurg descobre pelo nome do lançamento, e menos títulos recebem nome e pôster.
 
@@ -137,7 +137,7 @@ Seu token do GitHub fica armazenado criptografado no dispositivo. Desinstalar o 
 ## Limites {#limits}
 
 - **O aparelho é o servidor.** Mantenha ele ligado, conectado e na tomada. Converter vídeo é lento em uma caixinha barata.
-- **Ele funciona em casa.** Fora de casa, os apps do Plex precisam de um endereço HTTPS que chegue até o aparelho, o que exige um port forward no seu roteador. Veja [Use it outside your home](../../rex/with-zurg.md#use-it-outside-your-home-optional).
+- **Ele funciona em casa.** Fora de casa, os apps do Plex precisam de um endereço HTTPS que chegue até o aparelho, o que exige um port forward no seu roteador. Veja [Use fora de casa](../../rex/with-zurg.md#use-it-outside-your-home-optional).
 - **Usenet exige Android de 64 bits.** Um aparelho de 32 bits roda apenas bibliotecas de debrid.
 - **Não está no Google Play.** Ele se atualiza por dentro do app, em **Updates**.
 

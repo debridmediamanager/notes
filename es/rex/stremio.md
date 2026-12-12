@@ -67,7 +67,7 @@ Abre `http://127.0.0.1:9982/` en un navegador en la máquina de rex. ¿No tienes
 
 1. En **Addons**, pega el enlace del manifest de un addon, como harías en Stremio, y pulsa **Add**. Hazlo para:
    - **Catalogs**, por ejemplo Cinemeta: `https://v3-cinemeta.strem.io/manifest.json`.
-   - **Streams**: un addon que busca releases y los reproduce a través de tu servicio debrid. Abre su página de configuración, elige tu servicio debrid, pega su API key y copia el enlace del manifest que genera. Si solo ofrece resultados en caché, elígelo. El enlace contiene tu clave de debrid: no la compartas.
+   - **Streams**: un addon que busca releases y los reproduce a través de tu servicio debrid. Abre su página de configuración, elige tu servicio debrid, pega su API key y copia el enlace del manifest que genera. Si ofrece la opción de solo resultados en caché, elígela. El enlace contiene tu clave de debrid: no la compartas.
 
    ![Sección Addons de rex-stremio con Cinemeta y Public Domain Movies añadidos](../assets/rex/90-stremio-addons.webp)
 

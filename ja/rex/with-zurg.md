@@ -201,9 +201,9 @@ rex はマシン名で自身を名乗ります。Plex アプリにはこの名�
 
 ## ステップ 3. Plex アカウントに追加 {#step-3-add-it-to-a-plex-account}
 
-**What it does.** rex を Plex アカウントに登録し、本物の Plex Media Server と同じように扱えるようにします。そのうえで、自分のアカウントと共有します。
+**何をするか** rex を Plex アカウントに登録し、本物の Plex Media Server と同じように扱えるようにします。そのうえで、自分のアカウントと共有します。
 
-**Why it matters.** rex は各タイトルの名前、ポスター、あらすじ、エピソード名を Plex 自身のメタデータから取得します。そして、アカウントに登録されてからでないと Plex に問い合わせられません。登録前に zurg が送ってきたタイトルは、登録された時点で名前が付きます。また、Fix Match が使えるようになり、"unclaimed" の通知も消えます。[自宅の外で rex を使う](#use-it-outside-your-home-optional)にも、この登録が必要です。
+**なぜ必要か** rex は各タイトルの名前、ポスター、あらすじ、エピソード名を Plex 自身のメタデータから取得します。そして、アカウントに登録されてからでないと Plex に問い合わせられません。登録前に zurg が送ってきたタイトルは、登録された時点で名前が付きます。また、Fix Match が使えるようになり、"unclaimed" の通知も消えます。[自宅の外で rex を使う](#use-it-outside-your-home-optional)にも、この登録が必要です。
 
 **この作業には自分のアカウントではなく、新しい Plex アカウントを使ってください。** rex は Plex が作ったものではなく、Plex は rex を登録したアカウントに対して措置を取る可能性があります。視聴履歴、友達、Plex Pass のある本来のアカウントを守るために、まず [plex.tv](https://www.plex.tv) で新しい無料アカウントを作ってください。メールアドレスは他で使っていないものを選びます。そのアカウントに rex を登録し、rex を自分のアカウントと共有します。その後は、友達のサーバーを見るのと同じように、自分の名前でサインインして視聴します。この手順が終わるまで、rex は何も再生しません。
 
@@ -385,9 +385,9 @@ Docker では、ファイルは `~/rex/config` にあり、root だけが読め�
 
 ## 家の外から使う (任意) {#use-it-outside-your-home-optional}
 
-**What it does.** rex に、自宅の外にいる Plex アプリから届く HTTPS アドレスを用意し、そのアドレスを plex.tv に伝えます。
+**機能** rex に、自宅の外にいる Plex アプリから届く HTTPS アドレスを用意し、そのアドレスを plex.tv に伝えます。
 
-**Why it matters.** 自宅の外では、app.plex.tv は HTTPS アドレスにしか接続せず、他の Plex アプリも HTTPS を優先します。本物の Plex サーバーは Plex のリレーに切り替えられますが、rex はそれができないため、接続方法は自分で選ぶ必要があります。rex は先に [claimed](#step-3-add-it-to-a-plex-account) しておく必要があり、インターネットに面したプロキシでは `/rex/` をブロックする必要があります（[ポートを非公開にする](#keep-the-port-private)）。
+**重要な理由** 自宅の外では、app.plex.tv は HTTPS アドレスにしか接続せず、他の Plex アプリも HTTPS を優先します。本物の Plex サーバーは Plex のリレーに切り替えられますが、rex はそれができないため、接続方法は自分で選ぶ必要があります。rex は先に [登録（claim）](#step-3-add-it-to-a-plex-account) しておく必要があり、インターネットに面したプロキシでは `/rex/` をブロックする必要があります（[ポートを非公開にする](#keep-the-port-private)）。
 
 **Plex Pass.** Plex Web は、どちらのアカウントにも Plex Pass や Remote Watch Pass がなくても、自宅の外で再生できます。他の Plex アプリについては、自宅の外での動作は確認していません。
 
@@ -477,7 +477,7 @@ auth.token = "your-long-random-string"
 proxyBindAddr = "127.0.0.1"
 ```
 
-`proxyBindAddr`により、トンネルの終端はVPSのloopbackに留まります。そのため、インターネットからrexに届くのはCaddy経由だけになります。`/etc/caddy/Caddyfile`を作成し、VPSのIPを`1-2-3-4.sslip.io`(常にそのIPを指す無料のドメイン名)か、そこに向けた自分のドメインで指定します:
+`proxyBindAddr`により、トンネルの終端はVPSのループバックに留まります。そのため、インターネットからrexに届くのはCaddy経由だけになります。`/etc/caddy/Caddyfile`を作成し、VPSのIPを`1-2-3-4.sslip.io`(常にそのIPを指す無料のドメイン名)か、そこに向けた自分のドメインで指定します:
 
 ```
 1-2-3-4.sslip.io {
@@ -503,7 +503,7 @@ localPort = 32400
 remotePort = 32400
 ```
 
-サービスとして実行します。Linuxなら、たとえば`~/.config/systemd/user/frpc.service`に`ExecStart=%h/frp/frpc -c %h/frp/frpc.toml`と`Restart=always`を書きます。macOSやWindowsでは、[ステップ2](#step-2-install-rex)でrexを起動するときと同じ要領で`frpc -c frpc.toml`を起動してください。そのあと、rexの起動コマンドの末尾に`--announce-url https://1-2-3-4.sslip.io:443`を付け、キー`REX_DIRECT_URL=off`を追加して、rexを再起動します。CGNAT環境では、rex-directの名前のIPv4がrexに届かないため、plex.tvにそれを載せないようにする必要があります。これで、自宅にあるapp.plex.tvも VPSを経由するようになります。自宅のほかのPlexアプリは、引き続きrexに直接接続します。
+サービスとして実行します。Linuxなら、たとえば`~/.config/systemd/user/frpc.service`に`ExecStart=%h/frp/frpc -c %h/frp/frpc.toml`と`Restart=always`を書きます。macOSやWindowsでは、[ステップ2](#step-2-install-rex)でrexを起動するときと同じ要領で`frpc -c frpc.toml`を起動してください。そのあと、rexの起動コマンドの末尾に`--announce-url https://1-2-3-4.sslip.io:443`を付け、キー`REX_DIRECT_URL=off`を追加して、rexを再起動します。CGNAT環境では、rex-directの名前のIPv4がrexに届かないため、plex.tvにそれを載せないようにする必要があります。これで、自宅でのapp.plex.tvもVPSを経由するようになります。自宅のほかのPlexアプリは、引き続きrexに直接接続します。
 
 ### 期待される結果 {#what-you-should-see}
 
@@ -601,7 +601,7 @@ Windows では、NVIDIA カードがあればそのエンコーダーで変換�
 
 ダウンロード、イントロやクレジットのスキップ、シークサムネイル、その他のサーバー設定は、[rexのセットアップガイド](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#movie-and-tv-capabilities)にあります。音楽とライブTVは、それらを送ってくるソースから提供されます([rexの制限事項](https://github.com/debridmediamanager/rex#limits)を参照)。たとえばライブチャンネルなら[rex-live-sports](https://github.com/debridmediamanager/rex-live-sports)が使えます。DVRはないので、録画はできません。写真は、写真を送ってくるソースからのみ提供されます。zurgでは、[`rex_photos`](../zurg/reference/config.md#directory-options)を指定したフォルダからコミックブックを送れます。Plex Webでは表示されますが、Plex for Androidでは写真ライブラリは表示されません。
 
-共有のdebridプレイバックには、デフォルトのプロキシモードのままにしてください。Real-Debridは、ダウンロードを行う各IPアドレスを追跡しています。1つのアカウントを複数のIPから使うと、ダウンロードが成功していても共有に関する警告が出ることがあります。TorBoxのダウンロードURLにはAPIキー全体が含まれているため、リダイレクトすると、すべてのクライアントと共有ユーザーアカウントがアクセスでき、削除もできてしまいます。アプリにプロバイダーからのダウンロードを任せる前に、[リダイレクトのリスクと設定](direct-download.md#before-you-start)を必ず確認してください。
+共有のdebridプレイバックには、デフォルトのプロキシモードのままにしてください。Real-Debridは、ダウンロードを行う各ユーザーのパブリックIPアドレスを追跡しています。1つのアカウントを複数のIPから使うと、ダウンロードが成功していても共有に関する警告が出ます。TorBoxのダウンロードURLにはAPIキー全体が含まれているため、リダイレクトすると、すべてのクライアントと共有ユーザーアカウントがアクセスでき、削除もできてしまいます。アプリにプロバイダーからのダウンロードを任せる前に、[リダイレクトのリスクと設定](direct-download.md#before-you-start)を必ず確認してください。
 
 ## Docker で rex を実行 {#run-rex-in-docker}
 
@@ -666,7 +666,7 @@ docker compose logs -f rex
 
 ### D4. zurg を rex に接続する {#d4-connect-zurg-to-rex}
 
-**What it does.** [step 4](#step-4-connect-zurg-to-rex) と同じです。zurg の設定は zurg の compose フォルダにあり、所有者は root です。step 4 と同じように、まず確認してください:
+**内容。** [ステップ 4](#step-4-connect-zurg-to-rex) と同じです。zurg の設定は zurg の compose フォルダにあり、所有者は root です。ステップ 4 と同じように、まず確認してください:
 
 ```bash
 cd ~/zurg
@@ -680,15 +680,15 @@ printf '\nrex_url: http://192.168.1.20:32400\ndmm_api_key: your_dmm_key\n' | sud
 docker compose restart zurg
 ```
 
-**What you should see.** rex のログに `SOURCES PUT /rex/sources/zurg -> 200` と表示されます。また `curl -s http://192.168.1.20:32400/rex/sources` を実行すると、zurg が **container** のアドレス(たとえば `http://172.18.0.2:9999/dav`)で表示されます。Linux ではこれで正常です。rex と zurg は同じマシン上で動いていて、rex はそのコンテナにそのまま届くからです。
+**表示されるはずの結果。** rex のログに `SOURCES PUT /rex/sources/zurg -> 200` と表示されます。また `curl -s http://192.168.1.20:32400/rex/sources` を実行すると、zurg が **コンテナ** のアドレス(たとえば `http://172.18.0.2:9999/dav`)で表示されます。Linux ではこれで正常です。rex と zurg は同じマシン上で動いていて、rex はそのコンテナにそのまま届くからです。
 
-**zurg and rex on different machines?** rex はそのコンテナアドレスには届きません。zurg のコンテナに `network_mode: host` を設定し(`ports:` の行は削除してください)、マシンの LAN IP で登録されるようにしてください。
+**zurg と rex が別々のマシンにある場合は?** rex はそのコンテナアドレスには届きません。zurg のコンテナに `network_mode: host` を設定し(`ports:` の行は削除してください)、マシンの LAN IP で登録されるようにしてください。
 
 ### D5. 視聴する {#d5-watch}
 
 rexのログには、zurgが読み取った各タイトルの名前が表示されます。たとえば[step 4](#step-4-connect-zurg-to-rex)のように。ネットワーク上のPlexアプリを開くには、[step 5](#step-5-watch-something)を見てください。
 
-**正しく動いていれば見える画面。** タイトルが**Movies**と**TV Shows**に表示されます。`docker compose restart rex`を実行しても、`state file /config/rex.db: restored`と`source zurg: registered`が出ていればOKです。
+**正しく動いていれば見える画面。** タイトルが**Movies**と**TV Shows**に表示されます。`docker compose restart rex`を実行すると、`state file /config/rex.db: restored`と`source zurg: registered`が出て、タイトルが元どおり戻ります。
 
 ### D6. アップデートする {#d6-update}
 
@@ -696,7 +696,7 @@ rexのログには、zurgが読み取った各タイトルの名前が表示さ�
 cd ~/rex && docker compose pull && docker compose up -d
 ```
 
-rex は同じライブラリを返します。zurg については [zurg の管理と更新](../zurg/setup/docker.md#managing-and-updating-zurg) を参照してください。
+rex は同じライブラリのまま再び起動します。zurg については [zurg の管理と更新](../zurg/setup/docker.md#managing-and-updating-zurg) を参照してください。
 
 このイメージには jellyfin-ffmpeg が含まれているので、[動画の変換](#converting-video-optional) にはグラフィックチップを渡すだけで済みます。HTTPS は上で説明したとおりに動きます。Tailscale、Caddy、frp はマシン上で動作し、`--announce-url ...` は compose ファイルの `command:` に記述します。
 
@@ -750,7 +750,7 @@ docker compose up -d
 バックアップは[ステップ5](#step-5-watch-something)の手順で取ってください。そのあと、[rexを削除](#remove-rex)の最初のブロックにあるとおり、古いマシンのrexを完全に停止します。新しいマシンでは[ステップ2](#step-2-install-rex)を実行しますが、サービスとして登録する前に、バックアップのファイルをrexのフォルダーにコピーしてください。Plexアプリから見ると同じサーバーのままで、クレームと共有もそのまま引き継がれています。その後:
 
 - zurgの`rex_url`に新しいマシンのLAN IPを設定して、zurgを再起動します([ステップ4](#step-4-connect-zurg-to-rex))。
-- ルーターのポート転送を新しいマシンに移すか、rexが起動する前にIPv6のファイアウォールルールを更新してください。rex-directの名前は変わらず、新しいパブリックIPにも自動で追従します。Tailscale serveとCaddyは、新しいマシンで設定し直してください。
+- rexが起動する前に、ルーターのポート転送(またはIPv6のファイアウォールルール)を新しいマシンに移してください。rex-directの名前は変わらず、新しいパブリックIPにも自動で追従します。Tailscale serveとCaddyは、新しいマシンで設定し直してください。
 
 ### rex を別の Plex アカウントに移動 {#move-rex-to-another-plex-account}
 
@@ -762,7 +762,7 @@ rex にはバージョンを表示するコマンドがありません。nightly
 
 ### 最初からやり直す {#start-over}
 
-zurg を既存のソースとして再度ライブラリに入れ直すには、claim と共有はそのままにして、まず zurg をソースから外します。`curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg` を実行し、返ってきた `confirm` パスに対して 5 分以内に `DELETE` を送ってください。その後 zurg を再起動します。この方法では、zurg が送ったものの視聴履歴は消えます。最初からやり直すなら、rex を停止し、`rex.db`、`rex.db-wal`、`rex.db-shm`、`claim_state.json`、`rex-direct.json` を削除してから rex を起動します。新しいアカウントから古いサーバーを下記のとおり削除し、[手順3](#step-3-add-it-to-a-plex-account) を行ったあと、zurg を再起動してください。
+zurg からライブラリを再度埋め直すには、claim と共有はそのままにして、まず zurg をソースから外します。`curl -s -X DELETE http://192.168.1.20:32400/rex/sources/zurg` を実行し、返ってきた `confirm` パスに対して 5 分以内に `DELETE` を送ってください。その後 zurg を再起動します。この方法では、zurg が送ったものの視聴履歴は消えます。最初からやり直すなら、rex を停止し、`rex.db`、`rex.db-wal`、`rex.db-shm`、`claim_state.json`、`rex-direct.json` を削除してから rex を起動します。新しいアカウントから古いサーバーを下記のとおり削除し、[手順3](#step-3-add-it-to-a-plex-account) を行ったあと、zurg を再起動してください。
 
 ### rex を削除 {#remove-rex}
 

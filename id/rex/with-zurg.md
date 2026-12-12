@@ -406,7 +406,7 @@ Apa pun pilihanmu, setiap byte yang kamu tonton di luar rumah keluar lewat kecep
 Tidak direkomendasikan:
 
 - **Tunnel Cloudflare.** Setiap byte lewat Cloudflare, yang juga membuang `Range` dari pembacaan pertama sebuah file, sehingga setiap kali play dimulai seluruh file ditarik dari layanan debrid kamu.
-- **Tailscale Funnel, ngrok, dan tunnel hosted lainnya.** Mereka membatasi bandwidth atau data bulanan, yang cepat habis oleh satu film. Tailscale Funnel juga mempublikasikan seluruh rex, termasuk API yang didorong oleh zurg: siapa pun di internet bisa menambah atau menghapus isi library itu.
+- **Tailscale Funnel, ngrok, dan tunnel hosted lainnya.** Mereka membatasi bandwidth atau data bulanan, yang cepat habis oleh satu film. Tailscale Funnel juga mempublikasikan seluruh rex, termasuk API tempat zurg mengirim data: siapa pun di internet bisa menambah atau menghapus isi library itu.
 - **Meneruskan port 32400 tanpa rex-direct atau sertifikat sendiri.** Aplikasi Plex akan mendapat alamat HTTP biasa, dan app.plex.tv menolaknya.
 
 ### rex-direct
@@ -583,7 +583,7 @@ Di Windows, rex mengonversi memakai encoder kartu NVIDIA kalau ada, dan di proce
 
 **Yang harus kamu lihat.** Log rex punya baris `transcoder:` yang menyebutkan FFmpeg dan hardware yang ditemukan (`hardware none` berarti processor). `transcoder off` saat start berarti tidak ada yang ditemukan. File yang tadinya gagal sekarang bisa diputar, dan log menunjukkan apa yang dikonversi, misalnya `video=copy h264 audio=ac3->aac 6ch`.
 
-Subtitle di file yang dikonversi: subtitle gambar dibakar ke dalam gambar, dan subtitle yang kamu unggah ikut terbawa. Plex untuk Android dan iOS juga menyimpan subtitle teks sebagai track; aplikasi lain menggambarnya ke dalam gambar. Unduhan offline yang dikonversi tetap tidak menyertakan subtitle teks.
+Subtitle di file yang dikonversi: subtitle gambar dibakar ke dalam gambar, dan subtitle yang kamu unggah ikut terbawa. Plex untuk Android dan iOS juga menyimpan subtitle teks sebagai track; untuk aplikasi lain, subtitle itu digambar ke dalam gambar. Unduhan offline yang dikonversi tetap tidak menyertakan subtitle teks.
 
 ## Subtitle {#subtitles}
 
@@ -698,11 +698,11 @@ cd ~/rex && docker compose pull && docker compose up -d
 
 rex kembali dengan library yang sama. Untuk zurg, lihat [Mengelola dan memperbarui zurg](../zurg/setup/docker.md#managing-and-updating-zurg).
 
-Image ini sudah membawa jellyfin-ffmpeg, jadi [mengonversi video](#converting-video-optional) hanya perlu graphics chip yang diteruskan ke dalamnya. HTTPS bekerja seperti di atas: Tailscale, Caddy, dan frp berjalan di mesin itu sendiri, dan `--announce-url ...` ditaruh di `command:` pada compose file.
+Image ini sudah membawa jellyfin-ffmpeg, jadi [mengonversi video](#converting-video-optional) hanya perlu chip grafis yang diteruskan ke dalamnya. HTTPS bekerja seperti di atas: Tailscale, Caddy, dan frp berjalan di mesin itu sendiri, dan `--announce-url ...` ditaruh di `command:` pada compose file.
 
 ## Jaga port tetap privat {#keep-the-port-private}
 
-rex-nya feed API, yang didorong oleh zurg, tidak memerlukan password. API ini hanya menjawab dari mesin ini, jaringan rumah kamu, dan Tailscale. Jadi, meneruskan port rex untuk [rex-direct](#rex-direct), atau membiarkannya masuk lewat IPv6, tidak membuka API ini. Router yang memberi pengunjung luar alamatnya sendiri akan membuat mereka terlihat seperti perangkat lokal, dan itu membuat feed terbuka ke internet. Proxy di mesin rex terlihat lokal bagi rex, jadi blokir `/rex/*` di proxy mana pun yang menghadap internet, seperti yang ditunjukkan contoh [Caddy](#caddy).
+rex-nya feed API, yang menjadi tujuan kiriman zurg, tidak memerlukan password. API ini hanya menjawab dari mesin ini, jaringan rumah kamu, dan Tailscale. Jadi, meneruskan port rex untuk [rex-direct](#rex-direct), atau membiarkannya masuk lewat IPv6, tidak membuka API ini. Router yang memberi pengunjung luar alamatnya sendiri akan membuat mereka terlihat seperti perangkat lokal, dan itu membuat feed terbuka ke internet. Proxy di mesin rex terlihat lokal bagi rex, jadi blokir `/rex/*` di proxy mana pun yang menghadap internet, seperti yang ditunjukkan contoh [Caddy](#caddy).
 
 ## Memperbarui {#updating}
 

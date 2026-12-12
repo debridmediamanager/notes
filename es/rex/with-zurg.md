@@ -279,7 +279,7 @@ INFO    FEED zurg upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 rex lee cada archivo desde la dirección de la línea `registered at`, así que debe poder llegar a zurg en esa dirección. rex vuelve a registrar esa línea solo cuando cambia la dirección.
 
-`held` significa que zurg todavía no ha leído los detalles de ese archivo. zurg empieza a leerlos en cuanto su biblioteca se ha cargado, una publicación a la vez, y los episodios de un pack de temporada llegan juntos. Con una clave de DMM, hasta unas 20 publicaciones por minuto llegan desde los detalles almacenados de DMM. Una biblioteca grande tarda varias horas en llenarse. Cada título aparece en rex en cuanto llegan sus detalles. Lo que añadas más tarde a tu cuenta de debrid aparecerá solo cuando zurg lo haya leído.
+`held` significa que zurg todavía no ha leído los detalles de ese archivo. zurg empieza a leerlos en cuanto su biblioteca se ha cargado, una publicación a la vez, y los episodios de un pack de temporada llegan juntos. Con una clave de DMM, hasta unas 20 publicaciones por minuto llegan desde los detalles almacenados de DMM. Una biblioteca grande tarda varias horas en llenarse. Cada título aparece en rex en cuanto llegan sus detalles. Lo que añadas más tarde a tu cuenta de debrid aparecerá por sí solo en cuanto zurg lo haya leído.
 
 **Si no aparece eso.**
 
@@ -295,9 +295,9 @@ rex lee cada archivo desde la dirección de la línea `registered at`, así que 
 
 ### Por qué DMM coloca los archivos {#why-dmm-places-the-files}
 
-File names often number episodes differently from the episode lists Plex apps show. DMM knows where each file really belongs:
+Los nombres de archivo suelen numerar los episodios de forma distinta a las listas de episodios que muestran las apps de Plex. DMM sabe dónde va realmente cada archivo:
 
-| Release | Named | Where it really is |
+| Release | Nombre | Dónde está realmente |
 |---|---|---|
 | `[Erai-raws] Hibike Euphonium 3 - 01` | temporada 1, episodio 1 | Sound! Euphonium temporada 3, episodio 1 |
 | `[HorribleSubs] One Piece - 486` | episodio 486 | temporada 13, episodio 486 |
@@ -400,8 +400,8 @@ Elijas la opción que elijas, cada byte que veas fuera de casa sale por la veloc
 | Tu router tiene IP pública y puedes redirigir un puerto | **[rex-direct](#rex-direct)** (lo más sencillo) | Activado por defecto: un solo reenvío de puerto. DMM le da a rex un nombre y un certificado, y mantiene el nombre apuntando a tu IP de casa |
 | Puedes instalar Tailscale en los dispositivos desde los que ves contenido | **[Tailscale serve](#tailscale-serve)** (lo mejor) | No tienes que abrir nada en tu router, y funciona detrás de cualquier conexión a internet. El certificado se renueva solo, y nadie fuera de tu tailnet puede acceder a rex |
 | Dispositivos sin Tailscale (la tele de un amigo, un hotel), y tu router tiene IP pública | **[Caddy](#caddy)** con tu propio dominio, o con un nombre gratuito de `sslip.io` | Una conexión directa sin nadie en medio, y un certificado gratuito que se renueva solo. Redirigues el puerto 443 |
-| Tu conexión no tiene IPv4 pública (CGNAT o DS-Lite, habitual en cable, móvil y algunas compañías de fibra) pero sí tiene IPv6 | **[rex-direct sobre IPv6](#rex-direct-over-ipv6)** | Sin reenvío de puertos y sin nada que alquilar: dejas entrar el puerto 32400 por IPv6. Los dispositivos desde los que ves contenido también necesitan IPv6, que tienen la mayoría de las redes móviles |
-| Tu conexión no tiene IP pública, o ves contenido en redes sin IPv6, y tienes dispositivos sin Tailscale | **[Un VPS pequeño](#a-small-vps)** | rex no tiene relay ni lo tendrá. Un VPS que alquilas tiene la IP pública y un túnel lleva todo el tráfico hasta rex, con todo el ancho de banda del VPS |
+| Tu conexión no tiene IPv4 pública (CGNAT o DS-Lite, habitual en cable, móvil y algunas compañías de fibra) pero sí tiene IPv6 | **[rex-direct por IPv6](#rex-direct-over-ipv6)** | Sin reenvío de puertos y sin nada que alquilar: dejas entrar el puerto 32400 por IPv6. Los dispositivos desde los que ves contenido también necesitan IPv6, que tienen la mayoría de las redes móviles |
+| Tu conexión no tiene IP pública, o ves contenido en redes sin IPv6, y tienes dispositivos sin Tailscale | **[Un VPS pequeño](#a-small-vps)** | rex no tiene servidor de retransmisión ni lo tendrá. Un VPS que alquilas tiene la IP pública y un túnel lleva todo el tráfico hasta rex, con todo el ancho de banda del VPS |
 
 No recomendado:
 
@@ -583,7 +583,7 @@ En Windows, rex convierte con el codificador de una tarjeta NVIDIA cuando hay un
 
 **Qué deberías ver.** El log de rex tiene una línea `transcoder:` que indica el FFmpeg y el hardware que encontró (`hardware none` significa el procesador); `transcoder off` al arrancar significa que no encontró ninguno. Un archivo que antes fallaba ahora se reproduce; el log muestra lo que se convirtió, por ejemplo `video=copy h264 audio=ac3->aac 6ch`.
 
-Subtítulos en un archivo convertido: un subtítulo de imagen se quema en la imagen y un subtítulo que subiste se mantiene. Plex para Android e iOS también conserva un subtítulo de texto como pista; otras apps lo dibujan en la imagen. Las descargas sin conexión convertidas siguen sin incluir subtítulos de texto.
+Subtítulos en un archivo convertido: un subtítulo de imagen se quema en la imagen y un subtítulo que subiste se mantiene. Plex para Android e iOS también conserva un subtítulo de texto como pista; otras apps lo reciben dibujado en la imagen. Las descargas sin conexión convertidas siguen sin incluir subtítulos de texto.
 
 ## Subtítulos {#subtitles}
 
@@ -702,7 +702,7 @@ La imagen incluye jellyfin-ffmpeg, así que [convertir vídeo](#converting-video
 
 ## Mantén el puerto privado {#keep-the-port-private}
 
-rex, la API de feed a la que envía datos zurg, no pide contraseña. Solo responde desde esta máquina, tu red doméstica y Tailscale, así que reenviar el puerto de rex para [rex-direct](#rex-direct), o dejarlo entrar por IPv6, no lo abre. Un router que da a los visitantes externos su propia dirección hace que parezcan locales, y eso abre el feed a internet. Un proxy en la máquina de rex parece local para rex, así que mantén `/rex/*` bloqueado en cualquier proxy que dé a internet, como hace el ejemplo de [Caddy](#caddy).
+La API de feed de rex, a la que envía datos zurg, no pide contraseña. Solo responde desde esta máquina, tu red doméstica y Tailscale, así que reenviar el puerto de rex para [rex-direct](#rex-direct), o dejarlo entrar por IPv6, no lo abre. Un router que da a los visitantes externos su propia dirección hace que parezcan locales, y eso abre el feed a internet. Un proxy en la máquina de rex parece local para rex, así que mantén `/rex/*` bloqueado en cualquier proxy que dé a internet, como hace el ejemplo de [Caddy](#caddy).
 
 ## Actualizar {#updating}
 
@@ -789,7 +789,7 @@ cd ~/rex && docker compose down
 ```
 +++
 
-Luego borra la línea `rex_url` del `config.yml` de zurg y reinicia zurg. En app.plex.tv, con la cuenta nueva, abre **Settings**, **Authorized Devices**, filtra por **Servers** y elimina rex. Quita el port forward de tu router (o la regla del firewall de IPv6) y borra la carpeta de rex.
+Luego borra la línea `rex_url` del `config.yml` de zurg y reinicia zurg. En app.plex.tv, con la cuenta nueva, abre **Settings**, **Authorized Devices**, filtra por **Servers** y elimina rex. Quita la redirección de puertos de tu router (o la regla del firewall de IPv6) y borra la carpeta de rex.
 
 ### Obtener ayuda {#getting-help}
 
