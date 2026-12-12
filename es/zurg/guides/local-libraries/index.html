@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850421802868">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850422153202">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850421802868" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850422153202" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850421802868" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850422153202" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850421802868" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850421802868" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850422153202" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850422153202" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -496,7 +496,7 @@ Todas las credenciales permanecen en la configuración y se excluyen de las expo
 <p>La pertenencia al catálogo local sobrevive a la eliminación de la biblioteca en línea del provider. Los renombrados, etiquetas, IDs de IMDb y eliminaciones de archivos se guardan de nuevo en los manifiestos. Eliminar un release local borra sus documentos de origen; no elimina los torrents del provider. Eliminar un release con copias en línea también borra esas copias en línea, como hace la eliminación normal de release completo.</p>
 <p>Las cuentas locales no son destinos para watchlists, subidas de magnet ni subidas de archivos torrent. Añade entradas importando manifiestos. <code translate="no" v-pre>add_torrents: false</code> sigue permitiendo que RD/AD canjeen una referencia compartida existente, pero impide que la reproducción cree un adjunto en el lado del provider cuando haga falta.</p>
 <h2 id="offload-an-online-account-into-a-local-library">Descargar una cuenta en línea a una biblioteca local</h2>
-<p>Quitar un torrent de la cuenta online no borra los archivos de un release terminado. Real-Debrid y AllDebrid mantienen sus enlaces aunque el torrent se elimine. Un enlace <code translate="no" v-pre>/d/</code> de Real-Debrid sigue funcionando después de borrar el torrent, y un enlace bloqueado <code translate="no" v-pre>/f/</code> de AllDebrid también sigue funcionando después de borrar el magnet. El offload depende de eso. zurg escribe un release terminado en una biblioteca local del mismo servicio y, después, borra el torrent de la cuenta online, lo que libera su plaza. El release conserva su carpeta en el montaje y se reproduce con los enlaces guardados.</p>
+<p>AllDebrid admite como máximo 1000 magnets por cuenta, y las cuentas de Real-Debrid también se llenan. Un release terminado no necesita tener su torrent en la cuenta para seguir reproduciéndose. Un enlace <code translate="no" v-pre>/d/</code> de Real-Debrid sigue funcionando después de borrar el torrent, y un enlace bloqueado <code translate="no" v-pre>/f/</code> de AllDebrid también sigue funcionando después de borrar el magnet. El offload depende de eso. zurg escribe un release terminado en una biblioteca local del mismo servicio y, después, borra el torrent de la cuenta online, lo que libera su plaza. El release conserva su carpeta en el montaje y se reproduce con los enlaces guardados.</p>
 <p>Configura dos entradas para la misma cuenta, una online y otra local:</p>
 <div id="offload-an-online-account-into-a-local-library-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">providers:
@@ -530,7 +530,7 @@ Todas las credenciales permanecen en la configuración y se excluyen de las expo
 <h2 id="what-travels-in-the-file">Qué viaja en el archivo</h2>
 <p>El formato JSON versionado tiene <code translate="no" v-pre>format: &quot;zurgtorrent&quot;</code> y <code translate="no" v-pre>version: 1</code> numérico.
 Incluye el infohash, los nombres de release, la marca de tiempo de cuando se añadió, el renombrado, las etiquetas, el ID de IMDb y las rutas, tamaños y renombrados opcionales de los archivos seleccionados. Las referencias son opcionales:</p>
-<retype-table copy-text="| Provider | Referencia portátil | Reproducción |
+<retype-table copy-text="| Proveedor | Referencia portátil | Reproducción |
 |---|---|---|
 | Real-Debrid | `https://real-debrid.com/d/...` canónica de 13 caracteres | Resuelve con las credenciales y la IP de descarga del destinatario. |
 | AllDebrid | `https://alldebrid.com/f/...` bloqueada | Desbloquea con las credenciales del destinatario. |
@@ -540,7 +540,7 @@ Incluye el infohash, los nombres de release, la marca de tiempo de cuando se añ
 <table class="comfortable">
 <thead>
 <tr>
-<th>Provider</th>
+<th>Proveedor</th>
 <th>Referencia portátil</th>
 <th>Reproducción</th>
 </tr>
@@ -570,7 +570,7 @@ Incluye el infohash, los nombres de release, la marca de tiempo de cuando se añ
 </table>
 </div>
 </retype-table>
-<p>No se exportan nombres de cuenta, credenciales, IDs de torrent/archivo del provider, URLs de CDN, URLs de entrada de MediaInfo, IDs de Plex, estado de reparación ni colas de borrado. El importador rechaza los campos desconocidos y las URLs de referencia que contengan credenciales o que sean inesperadas.
+<p>No se exportan nombres de cuenta, credenciales, IDs de torrent/archivo del proveedor, URLs de CDN, URLs de entrada de MediaInfo, IDs de Plex, estado de reparación ni colas de borrado. El importador rechaza los campos desconocidos y las URLs de referencia que contengan credenciales o que sean inesperadas.
 No descarga las URLs al validar un manifest. Usenet mantiene su formato de origen <code translate="no" v-pre>.nzb</code>; las cachés de runtime de NZB no se pueden exportar como torrents portátiles.</p>
 <h2 id="playback-and-limits">Reproducción y límites</h2>
 <p>Local tracking cambia quién es dueño del catálogo. No garantiza que un proveedor siga teniendo los archivos o que pueda servirlos. El acceso a la cuenta, las ubicaciones de red permitidas, los slots activos, las cuotas y los límites de frecuencia siguen aplicando.</p>
@@ -578,7 +578,7 @@ No descarga las URLs al validar un manifest. Usenet mantiene su formato de orige
 <p>Los IDs de los destinatarios y los file handles nativos resueltos se guardan de forma privada en <code translate="no" v-pre>data/local-torrents/</code>. Ese registro sobrevive a un reinicio y se incluye en las copias de seguridad normales. zurg nunca borra esos adjuntos automáticamente: una adición idempotente puede haber devuelto un torrent que el destinatario ya tenía. La descarga (offloading) tampoco los toca. Los fallos del proveedor dejan la entrada local visible y aplican un retroceso en lugar de iniciar una reparación en segundo plano o repetir una adición en cada escaneo.</p>
 <p>Las releases de archivos comprimidos locales muestran sus volúmenes de origen sin extracción automática ni inspección en segundo plano. Una ruta explícita dentro de un archivo todavía puede invocar al lector de archivos. La detección automática de MediaInfo y la precarga del siguiente archivo se suprimen en las entradas que tienen copias locales.</p>
 <h2 id="migrate-an-old-dump">Migrar un volcado antiguo</h2>
-<p>Exporta <code translate="no" v-pre>dump/</code> con el comando de arriba, deja los resultados en el directorio <code translate="no" v-pre>torrents/&lt;name&gt;/</code> de la cuenta receptora y activa <code translate="no" v-pre>library.source: local</code>. Desactiva <code translate="no" v-pre>load_dumped_torrents</code> después de la migración. El lector <code translate="no" v-pre>__dump__</code> opt-in antiguo sigue disponible por compatibilidad; las bibliotecas locales nuevas no lo usan. Las cachés de runtime sin tipo de cuenta hay que volver a exportarlas desde una instancia que conozca su proveedor antes de poder compartirlas.</p>
+<p>Exporta <code translate="no" v-pre>dump/</code> con el comando de arriba, deja los resultados en el directorio <code translate="no" v-pre>torrents/&lt;name&gt;/</code> de la cuenta receptora y activa <code translate="no" v-pre>library.source: local</code>. Desactiva <code translate="no" v-pre>load_dumped_torrents</code> después de la migración. El antiguo lector <code translate="no" v-pre>__dump__</code> de activación opcional sigue disponible por compatibilidad; las bibliotecas locales nuevas no lo usan. Las cachés de ejecución sin tipo de cuenta hay que volver a exportarlas desde una instancia que conozca su proveedor antes de poder compartirlas.</p>
 <p>Las copias de seguridad que genera esta versión usan el formato 2 para incluir las nuevas raíces duraderas. El comando de restauración sigue leyendo copias de formato 1. Las versiones anteriores rechazan el formato 2 en lugar de descartar en silencio una biblioteca local.</p>
 
                 

@@ -27,7 +27,7 @@ zurg でマウントした各ライブラリについて、**Dashboard → Libra
   - `/jellyfin/check-server` は `System/Info/Public` で到達性を確認し、バージョンと名前、QuickConnect が使えるかどうかを返します（`HandleJellyfinCheckServer`、`pkg/jellyfin/auth.go:CheckServerReachable/CheckQuickConnectEnabled`）。
   - `/jellyfin/auth` は QuickConnect を開始（`InitiateQuickConnect`）し、Cookie スコープの認証セッションを作成（`pkg/jellyfin/auth_session.go`）して、バックグラウンドでのポーリングを始めます。
   - `/jellyfin/auth/status` は、`/QuickConnect/Connect` と `/Users/AuthenticateWithQuickConnect` をポーリングしながら、完了状態またはエラー状態を返します（`PollForQuickConnectAuth`、5 秒間隔で最大 60 回試行し、その後タイムアウト）。
-  - `/jellyfin/server` はサーバー URL とトークンを設定に保存し、Jellyfin クライアントを再初期化します。再初期化に失敗した場合は、成功または警告のレスポンスを返します（`HandleJellyfinServerSelect`）。
+  - `/jellyfin/server` はサーバー URL とトークンを設定に保存し、Jellyfin クライアントを再初期化します。成功のレスポンスを返します。再初期化に失敗した場合は警告のレスポンスを返します（`HandleJellyfinServerSelect`）。
   - `/jellyfin/logout` は設定をクリアし、Jellyfin を使わずにスキャナーを再初期化して、キャッシュ済みのダッシュボードのステータスを破棄します（`JellyfinStatusFetcher.ClearCache`）。
 - 認証セッションマネージャーは QuickConnect のセッションを管理し、secret、code、token、ユーザー情報を保存します。10 分経過したセッションは削除されます（5 分ごとにスイープ）。また、スレッドセーフなゲッターを提供します（`pkg/jellyfin/auth_session.go`。グローバルインスタンスは `auth_global.go` にあります）。
 - `pkg/jellyfin/auth.go` の QuickConnect 関連のヘルパーは、標準の `Authorization: MediaBrowser …` ヘッダーを送信します。また、自己署名証明書に対応するため、TLS 検証を無効にして動作します（`newHTTPClient`）。一方、スキャン用のクライアントは TLS 検証を無効にしていません。`mediabrowser.NewCore` はタイムアウト 30 秒の通常の `http.Client` を作成します（`pkg/mediabrowser/core.go`）。そのため、自己署名証明書の背後にあるサーバーはペアリングも検証も問題なく通りますが、セクションやリフレッシュの呼び出しは TLS で失敗します。

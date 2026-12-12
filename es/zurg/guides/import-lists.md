@@ -47,7 +47,7 @@ Pulsa **Test** y luego **Save**.
 
 **Settings → Import Lists → + → Custom List**
 
-| Field | Value |
+| Campo | Valor |
 |---|---|
 | Name | lo que quieras, por ejemplo `Horror Shows` |
 | Enable Automatic Add | on |

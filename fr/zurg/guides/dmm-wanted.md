@@ -51,7 +51,7 @@ Simkl ne répond qu'à une personne connectée, donc DMM lit une liste Simkl ave
 et Simkl n'affiche les éléments de liste qu'aux membres PRO et VIP. Si vous vous déconnectez de Simkl sur DMM,
 la liste cesse de se mettre à jour : reconnectez-vous puis suivez-la à nouveau.
 
-Une liste IMDb, Letterboxd, Rotten Tomatoes ou Plex : sur mdblist.com, créez une
+Une liste de suivi (watchlist) IMDb, Letterboxd, Rotten Tomatoes ou Plex : sur mdblist.com, créez une
 [liste externe](https://docs.mdblist.com/docs/external_lists) à partir de son URL, puis suivez-la.
 MDBList la garde synchronisée avec la source.
 
@@ -109,7 +109,7 @@ Deux éléments ne sont pas importés :
   ```
 
   zurg conserve alors une copie du film à chacune de ces résolutions. Chaque copie prend la meilleure version disponible à sa résolution ou en dessous, et se met à jour de son côté : la copie 1080p ne devient jamais une copie 2160p. Tant qu'aucune version meilleure que 1080p n'est sortie, les deux prennent généralement la même version et vous n'avez qu'un seul fichier. `720p` peut aussi être ajouté à la liste. Les séries n'ont toujours qu'une seule copie, choisie comme si vous n'aviez écrit que la résolution la plus élevée. Les films que zurg a récupérés avant que vous ajoutiez la liste sont récupérés à nouveau pour chaque résolution ; zurg ne supprime jamais la copie d'avant, donc supprimez-la vous-même si vous n'en voulez plus. Les règles complètes sont dans [une copie à chacune de plusieurs résolutions](acquisition.md#a-copy-at-each-of-several-resolutions).
-- **Une série** : tous les épisodes diffusés des saisons que vous avez choisies, sous forme de pack de saison lorsqu'un seul fichier couvre la saison, et sous forme d'épisodes isolés lorsqu'elle est encore en cours de diffusion. zurg continue de vérifier la présence de nouveaux épisodes jusqu'à ce que vous retiriez la série. Les épisodes spéciaux ne sont pas récupérés.
+- **Une série** : tous les épisodes diffusés des saisons que vous avez choisies, sous forme de pack de saison lorsqu'un pack couvre la saison, et sous forme d'épisodes isolés lorsqu'elle est encore en cours de diffusion. zurg continue de vérifier la présence de nouveaux épisodes jusqu'à ce que vous retiriez la série. Les épisodes spéciaux ne sont pas récupérés.
 
 Les versions viennent de Usenet sous forme de NZB et des torrents que votre compte debrid a déjà en cache ; les torrents non mis en cache ne sont jamais ajoutés. Si vous n'avez configuré aucun indexeur, zurg effectue la recherche sur ceux de DMM. La qualité, les limites de taille, les mots à éviter et les langues audio et de sous-titres qu'une version doit avoir sont définis dans les [paramètres d'acquisition](acquisition.md#configuration) de zurg, les mêmes pour toutes les sources.
 

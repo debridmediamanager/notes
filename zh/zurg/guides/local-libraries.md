@@ -1,6 +1,6 @@
 # 本地 debrid 库与便携 zurg 种子 {#local-debrid-libraries-and-portable-zurgtorrents}
 
-本地库的成员关系来自可移植的 `.zurgtorrent` 文件。它会出现在常规的 WebDAV、HTTP 和 provider 目录中。导入文件、列出文件以及刷新目录都不会添加种子，也不会解析下载链接。播放时，会通过你配置的账户解析请求的文件。
+本地库的成员关系来自可移植的 `.zurgtorrent` 文件。它会出现在常规的 WebDAV、HTTP 和 提供商目录中。导入文件、列出文件以及刷新目录都不会添加种子，也不会解析下载链接。播放时，会通过你配置的账户解析请求的文件。
 
 ## 导出库 {#export-a-library}
 

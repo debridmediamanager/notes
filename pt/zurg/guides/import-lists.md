@@ -17,10 +17,10 @@ O [MDBList](https://mdblist.com) é a saída para os dois casos. Ele publica qua
 
 Listas públicas não precisam de conta. Pesquise no MDBList pelo gênero que você quer e abra uma lista. Duas listas de terror que funcionam em outubro de 2026:
 
-| List | Holds | Feed URL |
+| Lista | Contém | URL do feed |
 |---|---|---|
-| Horror | movies | `https://mdblist.com/lists/garycrawfordgc/horror/json` |
-| Horror Shows | shows | `https://mdblist.com/lists/garycrawfordgc/horror-shows/json` |
+| Horror | filmes | `https://mdblist.com/lists/garycrawfordgc/horror/json` |
+| Horror Shows | séries | `https://mdblist.com/lists/garycrawfordgc/horror-shows/json` |
 
 A URL do feed é a URL da página da lista com `/json` no final. Abra-a primeiro em um navegador. Você deve ver uma página de texto que começa com `[{"id":`.
 
@@ -47,7 +47,7 @@ Clique em **Test** e depois em **Save**.
 
 **Settings → Import Lists → + → Custom List**
 
-| Field | Value |
+| Campo | Valor |
 |---|---|
 | Name | qualquer nome, por exemplo `Horror Shows` |
 | Enable Automatic Add | ativado |
@@ -57,7 +57,7 @@ Clique em **Test** e depois em **Save**.
 | Series Type | Standard |
 | Season Folder | ativado |
 | Search for Missing Episodes | leia o aviso abaixo antes |
-| List URL | a URL do feed da série |
+| List URL | a URL do feed de séries |
 
 Clique em **Test** e depois em **Save**.
 

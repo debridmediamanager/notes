@@ -1,4 +1,4 @@
-# ローカルのデバリッドライブラリとポータブルな zurgtorrent {#local-debrid-libraries-and-portable-zurgtorrents}
+# ローカルのdebrid ライブラリとポータブルな zurgtorrent {#local-debrid-libraries-and-portable-zurgtorrents}
 
 ローカルライブラリは、ポータブルな `.zurgtorrent` ファイルからメンバーシップ情報を取得します。通常の WebDAV、HTTP、プロバイダーのディレクトリに表示されます。ファイルのインポート、一覧表示、カタログの更新を行っても、トレントが追加されたりダウンロードリンクが解決されたりすることはありません。再生時に、設定済みのアカウントを通じて要求されたファイルを解決します。
 

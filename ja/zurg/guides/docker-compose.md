@@ -19,7 +19,7 @@ Windows や Mac の Docker Desktop ではこの構成は動きません。zurg �
 curl -fsSL https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/install-docker.sh | bash
 ```
 
-Dockerがない場合は、インストールするか最初に確認してきます。その後、zurgのフォルダ用に`/zurg_mnt`を準備します。これは今回だけでなく、再起動のたびにも行われます。zurgのDockerイメージを取得するためにGitHubへのサインインも求められます。さらに`~/zurg/docker-compose.yml`を書き出し、使用するサービスとトークンを入力させ、zurgを起動して`zurg doctor`を実行します。[zurgのDockerセットアップ](../setup/docker.md)でも同じことを手作業で行えます。
+Dockerがない場合は、まず確認したうえでインストールします。その後、zurgのフォルダ用に`/zurg_mnt`を準備します。これは今回だけでなく、再起動のたびにも行われます。zurgのDockerイメージを取得するためにGitHubへのサインインも求められます。さらに`~/zurg/docker-compose.yml`を書き出し、使用するサービスとトークンを入力させ、zurgを起動して`zurg doctor`を実行します。[zurgのDockerセットアップ](../setup/docker.md)でも同じことを手作業で行えます。
 
 **期待される結果**
 
@@ -116,7 +116,7 @@ docker compose pull
 docker compose up -d
 ```
 
-それで zurg、Plex、rex がまとめて更新されます。rex と zurg を一緒に動かしている場合で `docker compose` を `~/rex` で実行しているなら、代わりに `~/zurg` で末尾に `rex` を付けて実行してください。そうすると rex だけに作用します。`docker compose down` の代わりに `docker compose stop rex`、`docker compose up -d` の代わりに `docker compose up -d rex` を使います。
+それで zurg、Plex、rex がまとめて更新されます。rex with zurg の手順で `docker compose` を `~/rex` で実行している箇所では、代わりに `~/zurg` で末尾に `rex` を付けて実行してください。そうすると rex だけに作用します。`docker compose down` の代わりに `docker compose stop rex`、`docker compose up -d` の代わりに `docker compose up -d rex` を使います。
 
 ## 問題が起きたとき {#when-something-is-wrong}
 
@@ -145,7 +145,7 @@ docker compose up -d
 
 ### rclone 用のコンテナーを別に用意する必要がありますか？ {#do-i-need-a-separate-rclone-container}
 
-zurg は自分のコンテナ内で rclone を動かし、ライブラリを `/zurg_mnt/zurg` に自分でマウントします。
+いいえ。zurg は自分のコンテナ内で rclone を動かし、ライブラリを `/zurg_mnt/zurg` に自分でマウントします。
 
 ### Plex Media Server と rex を一緒に使えますか？ {#can-i-use-plex-media-server-and-rex-together}
 

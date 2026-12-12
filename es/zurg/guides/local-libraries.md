@@ -67,7 +67,7 @@ Las cuentas locales no son destinos para watchlists, subidas de magnet ni subida
 
 ## Descargar una cuenta en línea a una biblioteca local {#offload-an-online-account-into-a-local-library}
 
-Quitar un torrent de la cuenta online no borra los archivos de un release terminado. Real-Debrid y AllDebrid mantienen sus enlaces aunque el torrent se elimine. Un enlace `/d/` de Real-Debrid sigue funcionando después de borrar el torrent, y un enlace bloqueado `/f/` de AllDebrid también sigue funcionando después de borrar el magnet. El offload depende de eso. zurg escribe un release terminado en una biblioteca local del mismo servicio y, después, borra el torrent de la cuenta online, lo que libera su plaza. El release conserva su carpeta en el montaje y se reproduce con los enlaces guardados.
+AllDebrid admite como máximo 1000 magnets por cuenta, y las cuentas de Real-Debrid también se llenan. Un release terminado no necesita tener su torrent en la cuenta para seguir reproduciéndose. Un enlace `/d/` de Real-Debrid sigue funcionando después de borrar el torrent, y un enlace bloqueado `/f/` de AllDebrid también sigue funcionando después de borrar el magnet. El offload depende de eso. zurg escribe un release terminado en una biblioteca local del mismo servicio y, después, borra el torrent de la cuenta online, lo que libera su plaza. El release conserva su carpeta en el montaje y se reproduce con los enlaces guardados.
 
 Configura dos entradas para la misma cuenta, una online y otra local:
 
@@ -111,14 +111,14 @@ El dashboard también puede mover un solo release. En la página de un release, 
 El formato JSON versionado tiene `format: "zurgtorrent"` y `version: 1` numérico.
 Incluye el infohash, los nombres de release, la marca de tiempo de cuando se añadió, el renombrado, las etiquetas, el ID de IMDb y las rutas, tamaños y renombrados opcionales de los archivos seleccionados. Las referencias son opcionales:
 
-| Provider | Referencia portátil | Reproducción |
+| Proveedor | Referencia portátil | Reproducción |
 |---|---|---|
 | Real-Debrid | `https://real-debrid.com/d/...` canónica de 13 caracteres | Resuelve con las credenciales y la IP de descarga del destinatario. |
 | AllDebrid | `https://alldebrid.com/f/...` bloqueada | Desbloquea con las credenciales del destinatario. |
 | TorBox | Hash y rutas/tamaños de archivos | En la primera reproducción, obtiene un torrent del lado del destinatario y empareja sus archivos por ruta y tamaño. |
 | Premiumize, Offcloud, Debrid-Link | Hash y rutas/tamaños de archivos | En la primera reproducción, añade el hash en la cuenta del destinatario y empareja sus archivos por ruta y tamaño. |
 
-No se exportan nombres de cuenta, credenciales, IDs de torrent/archivo del provider, URLs de CDN, URLs de entrada de MediaInfo, IDs de Plex, estado de reparación ni colas de borrado. El importador rechaza los campos desconocidos y las URLs de referencia que contengan credenciales o que sean inesperadas.
+No se exportan nombres de cuenta, credenciales, IDs de torrent/archivo del proveedor, URLs de CDN, URLs de entrada de MediaInfo, IDs de Plex, estado de reparación ni colas de borrado. El importador rechaza los campos desconocidos y las URLs de referencia que contengan credenciales o que sean inesperadas.
 No descarga las URLs al validar un manifest. Usenet mantiene su formato de origen `.nzb`; las cachés de runtime de NZB no se pueden exportar como torrents portátiles.
 
 ## Reproducción y límites {#playback-and-limits}
@@ -133,6 +133,6 @@ Las releases de archivos comprimidos locales muestran sus volúmenes de origen s
 
 ## Migrar un volcado antiguo {#migrate-an-old-dump}
 
-Exporta `dump/` con el comando de arriba, deja los resultados en el directorio `torrents/<name>/` de la cuenta receptora y activa `library.source: local`. Desactiva `load_dumped_torrents` después de la migración. El lector `__dump__` opt-in antiguo sigue disponible por compatibilidad; las bibliotecas locales nuevas no lo usan. Las cachés de runtime sin tipo de cuenta hay que volver a exportarlas desde una instancia que conozca su proveedor antes de poder compartirlas.
+Exporta `dump/` con el comando de arriba, deja los resultados en el directorio `torrents/<name>/` de la cuenta receptora y activa `library.source: local`. Desactiva `load_dumped_torrents` después de la migración. El antiguo lector `__dump__` de activación opcional sigue disponible por compatibilidad; las bibliotecas locales nuevas no lo usan. Las cachés de ejecución sin tipo de cuenta hay que volver a exportarlas desde una instancia que conozca su proveedor antes de poder compartirlas.
 
 Las copias de seguridad que genera esta versión usan el formato 2 para incluir las nuevas raíces duraderas. El comando de restauración sigue leyendo copias de formato 1. Las versiones anteriores rechazan el formato 2 en lugar de descartar en silencio una biblioteca local.

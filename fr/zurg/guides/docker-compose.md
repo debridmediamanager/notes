@@ -9,7 +9,7 @@ Docker Desktop sur Windows ou sur un Mac ne peut pas faire tourner cela : les do
 ## Avant de commencer {#before-you-start}
 
 - **Une machine Linux** qui reste allumée. L'installateur ajoute Docker s'il n'est pas déjà présent.
-- **Un sponsoring zurg.** L'image zurg est privée. Sponsorisez sur [gatekeeper](https://gatekeeper.debridmediamanager.com/) et cela donne accès à votre compte GitHub.
+- **Un sponsoring zurg.** L'image zurg est privée. Sponsorisez sur [gatekeeper](https://gatekeeper.debridmediamanager.com/) et votre compte GitHub obtient l'accès à l'image.
 - **Votre jeton d'API Real-Debrid**, ou les identifiants d'un autre service pris en charge par zurg : [Votre jeton d'API Real-Debrid](../../guides/real-debrid-api-token.md).
 - **Pour Plex Media Server**, votre compte Plex. **Pour rex**, un compte Plex tout neuf, créé juste pour lui : [rex avec zurg](../../rex/with-zurg.md#before-you-start) explique pourquoi.
 
@@ -141,7 +141,7 @@ Toujours bloqué ? Posez la question sur le forum **zurg-support** de [Discord](
 
 ### Pouvez-vous vérifier mon fichier docker compose ? {#can-you-check-my-docker-compose-file}
 
-Je ne vois aucun texte à traduire ni de version précédente dans cette conversation. Pouvez-vous coller le passage en anglais ? Je garderai les points importants : `zurg` monte `/zurg_mnt` avec `rshared`, Plex monte le même `/zurg_mnt` avec `rslave`, et `rex` utilise l'image `ghcr.io/debridmediamanager/rex` avec `network_mode: host`. Un service nommé `rex` qui lance `plexinc/pms-docker` serait un second Plex Media Server, pas `rex`.
+Comparez-le avec celui ci-dessus. Le plus important : `zurg` monte `/zurg_mnt` avec `rshared`, Plex monte le même `/zurg_mnt` avec `rslave`, et `rex` utilise l'image `ghcr.io/debridmediamanager/rex` avec `network_mode: host`. Un service nommé `rex` qui lance `plexinc/pms-docker` n'est qu'un second Plex Media Server, pas `rex`.
 
 ### Me faut-il un conteneur rclone séparé ? {#do-i-need-a-separate-rclone-container}
 

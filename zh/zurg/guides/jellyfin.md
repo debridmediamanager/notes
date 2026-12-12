@@ -27,7 +27,7 @@
   - `/jellyfin/check-server` 通过 `System/Info/Public` 检查服务器是否可达,并返回版本、名称以及快速连接是否可用(`HandleJellyfinCheckServer`,`pkg/jellyfin/auth.go:CheckServerReachable/CheckQuickConnectEnabled`)。
   - `/jellyfin/auth` 发起快速连接(`InitiateQuickConnect`),创建一个与 cookie 绑定的认证会话(`pkg/jellyfin/auth_session.go`),并启动后台轮询。
   - `/jellyfin/auth/status` 在轮询 `/QuickConnect/Connect` 和 `/Users/AuthenticateWithQuickConnect` 的同时,返回完成或错误状态(`PollForQuickConnectAuth`,每 5 秒尝试一次,共 60 次,超时后结束)。
-  - `/jellyfin/server` 将服务器 URL 和令牌保存到配置中,重新初始化 Jellyfin 客户端,如果重新初始化失败,则返回成功或警告信息(`HandleJellyfinServerSelect`)。
+  - `/jellyfin/server` 将服务器 URL 和令牌保存到配置中,重新初始化 Jellyfin 客户端,并返回成功信息,如果重新初始化失败则返回警告信息(`HandleJellyfinServerSelect`)。
   - `/jellyfin/logout` 清除配置,在不使用 Jellyfin 的情况下重新初始化扫描器,并丢弃缓存的仪表板状态(`JellyfinStatusFetcher.ClearCache`)。
 - 认证会话管理器负责跟踪快速连接会话,存储 secret、code、令牌和用户信息,10 分钟后清理(每 5 分钟扫描一次),并提供线程安全的 getter(`pkg/jellyfin/auth_session.go`;全局实例位于 `auth_global.go`)。
 - `pkg/jellyfin/auth.go` 中的快速连接辅助函数会发送标准的 `Authorization: MediaBrowser …` 请求头,并关闭 TLS 验证以兼容自签名证书(`newHTTPClient`)。扫描客户端则不这样做:`mediabrowser.NewCore` 构建的是一个普通的、超时时间为 30 秒的 `http.Client`(`pkg/mediabrowser/core.go`)。因此,位于自签名证书后面的服务器可以正常配对和验证,但其分区和刷新调用会因 TLS 失败。

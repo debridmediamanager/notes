@@ -58,7 +58,7 @@ Ikuti [pengaturan chapter image](https://jellyfin.org/docs/general/server/metada
 - Endpoint scan library (`HandleJellyfinScan`, `HandleJellyfinScanAll`) memasukkan antrean refresh seluruh library tanpa path, untuk satu section library atau semua section, seperti yang dilakukan padanan Plex-nya. Endpoint ini mengembalikan 503 jika tidak ada klien Jellyfin yang dikonfigurasi (`internal/handlers/dashboard/dashboard.go`).
 - `jellyfin_server_url` dan `jellyfin_token` juga bisa ditulis lewat handler update konfigurasi generik, jadi keduanya bisa diatur tanpa modal QuickConnect (`handlers["jellyfin_server_url"]`/`["jellyfin_token"]` di `dashboard.go`; `updateJellyfinServerURL` di `scripts.tmpl`).
 
-## Efek Samping Library & Penyegaran {#library-side-effects--refresh}
+## Efek Samping Pustaka & Penyegaran {#library-side-effects--refresh}
 - Setiap efek samping pada library (perubahan penugasan direktori, sinkronisasi STRM, perbaikan) memanggil `MediaScanner.TriggerScan`, yang mencakup refresh Jellyfin saat klien terhubung (`internal/torrent/hooks.go:TriggerLibrarySideEffects` → `pkg/scan/scanner.go`).
 - Pemanggilan yang sama juga lebih dulu menghapus entri dircache VFS rclone yang terdampak, sehingga scan Jellyfin melihat perubahannya, bukan daftar file yang tersimpan di cache selama berjam-jam.
 - Sinkronisasi STRM dan hook `on_library_update` berjalan bersama pemicu scan (hook-nya di-debounce 500ms dan dideduplikasi); Jellyfin menerima path library yang diberi awalan mount_path di dalam job refresh.

@@ -19,8 +19,8 @@ Daftar publik tidak perlu akun. Cari genre yang kamu mau di MDBList lalu buka se
 
 | Daftar | Berisi | URL feed |
 |---|---|---|
-| Horor | film | `https://mdblist.com/lists/garycrawfordgc/horror/json` |
-| Horor Serial | serial | `https://mdblist.com/lists/garycrawfordgc/horror-shows/json` |
+| Horror | film | `https://mdblist.com/lists/garycrawfordgc/horror/json` |
+| Horror Shows | serial | `https://mdblist.com/lists/garycrawfordgc/horror-shows/json` |
 
 URL feed adalah URL halaman daftar tersebut dengan `/json` di belakangnya. Buka dulu di browser. Kamu akan melihat halaman teks yang diawali dengan `[{"id":`.
 

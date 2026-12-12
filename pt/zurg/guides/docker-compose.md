@@ -135,7 +135,7 @@ Isso atualiza o zurg, o Plex e o rex juntos. Se o rex com o zurg roda `docker co
 | Os títulos aparecem no rex, mas nada toca | A linha `upstream failed` de [rex com o zurg, Quando algo está errado](../../rex/with-zurg.md#when-something-is-wrong) verifica se o rex consegue alcançar o zurg. |
 | O disco enche | O zurg guarda uma cópia do que foi reproduzido em `~/zurg/data/rclone-cache`, até 256G por padrão. [O que fica onde](../setup/docker.md#what-lives-where) mostra como limitar isso. |
 
-Ainda travado? Pergunte no fórum **zurg-support** no [Discord](https://discord.com/invite/7u4YjMThXP). [Obtendo ajuda](../../guides/remote-help.md) diz o que incluir.
+Ainda travado? Pergunte no fórum **zurg-support** no [Discord](https://discord.com/invite/7u4YjMThXP). [Como pedir ajuda](../../guides/remote-help.md) diz o que incluir.
 
 ## Perguntas {#questions}
 

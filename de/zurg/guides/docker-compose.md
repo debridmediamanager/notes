@@ -116,7 +116,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Das aktualisiert zurg, Plex und rex gemeinsam. Wenn rex zusammen mit zurg `docker compose` in `~/rex` ausführt, führe es hier in `~/zurg` aus und hänge `rex` am Ende an, damit nur rex betroffen ist: `docker compose stop rex` statt `docker compose down`, `docker compose up -d rex` statt `docker compose up -d`.
+Das aktualisiert zurg, Plex und rex gemeinsam. Wo die Anleitung rex mit zurg `docker compose` in `~/rex` ausführt, führe es hier in `~/zurg` aus und hänge `rex` am Ende an, damit nur rex betroffen ist: `docker compose stop rex` statt `docker compose down`, `docker compose up -d rex` statt `docker compose up -d`.
 
 ## Wenn etwas nicht stimmt {#when-something-is-wrong}
 

@@ -30,7 +30,7 @@ Pour créer votre propre liste, connectez-vous à MDBList et créez-en une. Elle
 
 **Settings → Import Lists → + → Custom Lists**
 
-| Field | Value |
+| Champ | Valeur |
 |---|---|
 | Name | ce que vous voulez, par exemple `Horror` |
 | Enable | activé |
@@ -57,13 +57,13 @@ Appuyez sur **Test**, puis sur **Save**.
 | Series Type | Standard |
 | Season Folder | activé |
 | Search for Missing Episodes | lis d'abord l'avertissement ci-dessous |
-| List URL | l'URL du flux de la série |
+| List URL | l'URL du flux de séries |
 
 Appuie sur **Test** puis sur **Save**.
 
 ## Les grosses listes récupèrent tout d'un coup {#big-lists-grab-everything-at-once}
 
-Une liste avec search on add activé récupère chaque titre dès qu'elle se synchronise. La liste de films ci-dessus contient 400 titres, et la liste de séries 148 séries avec tous leurs épisodes. Ça fait beaucoup de grabs d'un coup. Ton compte debrid et tes indexeurs vont le sentir, et un indexeur avec une limite de débit va commencer à refuser les recherches.
+Une liste avec search on add activé récupère chaque titre dès qu'elle se synchronise. La liste de films ci-dessus contient 400 titres, et la liste de séries 148 séries avec tous leurs épisodes. Ça fait beaucoup de récupérations d'un coup. Ton compte debrid et tes indexeurs vont le sentir, et un indexeur avec une limite de débit va commencer à refuser les recherches.
 
 Il y a deux façons plus douces de procéder.
 
