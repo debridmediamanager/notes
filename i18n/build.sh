@@ -10,13 +10,22 @@ python3 i18n/translate.py md --src . --out build/i18n
 status=$?
 [ "$status" -eq 0 ] || [ "$status" -ge 3 ] || exit "$status"  # 3 and 4 still build from the cache
 
-# The Brazilian Portuguese guide has a separately narrated walkthrough.
-# Switch only its player so both direct YouTube links remain available.
-pt=build/i18n/pt/dmm/index.md
-if [ -f "$pt" ]; then
-  sed 's@youtube-nocookie.com/embed/B_F9QplC8LI@youtube-nocookie.com/embed/p4YGfweur5s@g' "$pt" > "$pt.tmp" &&
-    mv "$pt.tmp" "$pt" || exit 1
-fi
+# Use the Brazilian narration on Portuguese pages. Keep both direct links.
+pt_player() {
+  local page="build/i18n/pt/$1.md"
+  local prefix="youtube-nocookie.com/embed/"
+  grep -Fq "$prefix$2" "$page" && grep -Fq "youtu.be/$3" "$page" &&
+    sed "s@${prefix}$2@${prefix}$3@g" "$page" > "$page.tmp" &&
+    mv "$page.tmp" "$page" && grep -Fq "$prefix$3" "$page" || {
+      echo "Missing walkthrough on $page" >&2
+      exit 1
+    }
+}
+pt_player dmm/index B_F9QplC8LI p4YGfweur5s
+pt_player rex/with-zurg 5bYEiKL6KCM b58Udk-lKkY
+pt_player dmm/prowlarr Kol1vlQkDk4 chyWrwBz2yg
+pt_player zurg/guides/torbox-jellyfin TUP29DolBig Xzyi15sDje4
+pt_player zurg/guides/usenet-plex VMk6CyNWWF0 Xk5gSjRNwxk
 
 # Retype now and then crashes in its parallel file writer ("capacity ('-2') must be a non-negative value",
 # "a concurrent update was performed on this collection"); the same build passes when run again.
