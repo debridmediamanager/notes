@@ -1,14 +1,18 @@
 # ノート {#notes}
 
-Debrid Media Manager、zurg、rex のガイドとリファレンスです。
+**[セットアップの選び方](guides/choose-your-setup.md)**は、まっさらな状態から始める人向けです。まずは普段視聴に使うアプリと、すでに持っているアカウントを確認しましょう。
 
-**どの構成が必要か迷ったら [構成の選び方](guides/choose-your-setup.md)** で各ルートを比較し、適切なガイドへのリンクを確認できます。
-[各パーツの役割](guides/glossary.md) では、用語ごとに一行で説明しています。
+## タスク別に閲覧 {#browse-by-task}
 
-| プロジェクト | 内容 | ここから始める |
-|---|---|---|
-| [zurg](zurg/index.md) | すべての debrid アカウントと Usenet ライブラリを 1 つのフォルダにまとめます。Plex、Jellyfin、Emby は通常のドライブとして読み込みます | [セットアップ](zurg/setup/index.md) |
-| [rex](rex/index.md) | ファイルを一切持たないメディアサーバーです。Stremio のアドオン、zurg、または自作のアプリでコンテンツを追加できます | [構成を選ぶ](rex/index.md) |
-| [DMM](dmm/index.md) | リリースを探し、debrid アカウント上のライブラリを管理します | [debridmediamanager.com](https://debridmediamanager.com) |
+- [リリースを探す](dmm/index.md) または [Stremio で視聴する](dmm/stremio.md)
+- [Plex Media Server を使う](guides/real-debrid-plex.md) または [rex で Plex アプリから視聴する](rex/debrid-plex-tv.md)
+- [TorBox で Jellyfin を設定する](zurg/guides/torbox-jellyfin.md) または [Jellyfin で Usenet をストリーミングする](zurg/guides/usenet-jellyfin.md)
+- [Sonarr と Radarr を接続する](guides/index.md#automation) または [既存のライブラリを移行する](guides/index.md#migration)
 
-[ガイド](guides/index.md) には、zurg と rex に関する [サポートの受け方](guides/remote-help.md) を含むすべてのガイドが一覧されています。
+[タスク別のすべてのガイド](guides/index.md) · [用語集](guides/glossary.md) · [ヘルプを得る](guides/remote-help.md)
+
+## プロジェクト別に閲覧 {#browse-by-project}
+
+- **[DMM](dmm/index.md)** は、ブラウザや[Android](dmm/android.md)でリリースを探し、debrid ライブラリを管理します。
+- **[zurg](zurg/index.md)** は、debrid と Usenet のライブラリをフォルダとして利用できるようにします。[zurg をインストール](zurg/setup/index.md)するか、[設定項目を調べる](zurg/reference/config.md)ことができます。
+- **[rex](rex/index.md)** は、あなたのライブラリを Plex アプリに提供します。[ソースを選ぶ](rex/index.md#sources)か、[アドオンを作成する](rex/addons.md)ことができます。

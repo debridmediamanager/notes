@@ -1,10 +1,10 @@
 # DMM 是什么，我该怎么用？ {#what-is-dmm-and-how-do-i-use-it}
 
-[Debrid Media Manager](https://debridmediamanager.com)（DMM）是一个免费网站，用来查找电影和剧集，并把它们添加到你的 debrid 账户中：Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud 或 Debrid-Link。你用该账户登录，搜索标题，然后在某个资源上按下 **Instant RD**（或你所用服务对应的按钮）。它会立即出现在你的库中，可以直接在 DMM、Stremio 或 Kodi 中观看，也可以通过 [zurg](../zurg/index.md) 在 Plex 中观看。
+[Debrid Media Manager](https://debridmediamanager.com)（DMM）是一个免费网站，用来查找电影和剧集，并把它们添加到你的 debrid 账户中：Real-Debrid、AllDebrid、TorBox、Premiumize、Offcloud 或 Debrid-Link。你用该账户登录，搜索某个标题，然后在某个资源上点击 **Instant RD**（或你所用服务对应的按钮）。它会立即进入你的库中，可以直接在 DMM 里观看，也可以通过 Stremio 或 Kodi 播放，或者借助 [zurg](../zurg/index.md) 在 Plex 中播放。
 
-DMM 是开源项目，不隶属于 Real-Debrid 或任何其他服务。文件始终保存在你的 debrid 服务中。
+DMM 是开源软件，不隶属于 Real-Debrid 或其他任何服务。文件始终保存在你的 debrid 服务中。
 
-[在 Android 上试用 DMM Mobile](android.md)，可以在手机、平板或电视上浏览和播放你的库。
+[在 Android 上试用 DMM Mobile](android.md)，用手机、平板或电视浏览和播放你的库。已经登录了？[直接跳到播放器、列表和自动化的指南](#where-to-go-next)。
 
 ## 观看一分钟的演示 {#watch-the-one-minute-walkthrough}
 
@@ -65,25 +65,31 @@ DMM 是开源项目，不隶属于 Real-Debrid 或任何其他服务。文件始
 
 ## 接下来去哪里 {#where-to-go-next}
 
-- [DMM 在 Stremio 中](stremio.md):使用 DMM Cast 插件在 Stremio 中观看你找到的内容。
-- [将 DMM Cast 与 Debridio 搭配使用](../guides/debridio-to-dmm-cast.md),在保留发现插件的同时,在 Stremio 中挑选特定的资源版本。
-- [Hash 列表](hashlists.md):把整个共享库加到你的库里,或者分享你自己的库。
-- [DMM 中的 TorBox](torbox.md):TorBox 各个套餐在 DMM 中能做什么,以及如何把 Usenet 资源发送到 TorBox Pro。
-- [Prowlarr 中的缓存结果](prowlarr.md),配合 Sonarr 和 Radarr 使用
-- [比较 Torznab 订阅源](torznab-comparison.md),以四部公开电影为例
-- [适用于 Sonarr 和 Radarr 的索引器](sonarr-radarr-indexer.md):DMM 的 Torznab 和 Newznab 订阅源,以 zurg 作为下载客户端。
-- [“Torrent is being downloaded to debrid”](../guides/torrent-being-downloaded-to-debrid.md):Stremio 中那个画面是什么意思,以及 DMM 如何显示哪些内容已缓存。
-- [Safari 中的 DMM 按钮](safari.md):浏览器扩展会在 IMDb、Trakt 以及其他电影和剧集网站上添加一个 DMM 按钮。
+### 管理你的媒体库 {#manage-your-library}
 
-DMM 也为其他项目提供服务:
+- [DMM 中的 TorBox](torbox.md)涵盖套餐、Instant TB 以及 TorBox Pro 上的 Usenet。
+- [分享或导入哈希列表](hashlists.md)，一次添加一整批版本。
+- [在 Safari 中添加 DMM 按钮](safari.md)，适用于 IMDb、Trakt 等网站。
 
-- **zurg** 会向 DMM 询问每个文件对应的是哪部电影或哪一集。赞助者可以从 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 获取 DMM API 密钥。没有它,zurg 只能依赖文件名,匹配成功的标题会减少。[rex 与 zurg](../rex/with-zurg.md#why-dmm-places-the-files) 解释了两者的区别。
-- **Sonarr、Radarr 和 Prowlarr** 可以把 DMM 当作 Torznab 种子索引器或 Newznab Usenet 索引器来搜索。两者都需要有效的赞助资格和 DMM API 密钥。请在 [Torznab](https://debridmediamanager.com/torznab) 和 [Newznab](https://debridmediamanager.com/newznab) 页面上进行设置。[适用于 Sonarr 和 Radarr 的索引器](sonarr-radarr-indexer.md)一文有完整步骤。
-- **你的 Wanted 列表**:点击 **Want**,或者关注 Trakt、MDBList、TMDB 或 Simkl 列表。zurg 会把其中的内容抓取下来,新播出的剧集也会自动抓取。需要赞助资格。详见 [DMM Wanted 列表](../zurg/guides/dmm-wanted.md)。
-- **Seerr、Overseerr 和 Jellyseerr** 可以把 DMM 当作 Radarr 和 Sonarr 使用。这样,请求会进入你的 Wanted 列表,由 zurg 去抓取。需要赞助资格。详见 [通过 DMM 使用 Seerr](seerr.md)。
-- **rex-direct** 会为已认领的 rex 提供自己的地址和证书。详见 [rex-direct](../rex/any-source.md#rex-direct)。
+### 在 Stremio 中观看 {#watch-in-stremio}
 
-赞助资格能开通哪些功能,以及每项功能在哪里设置,都记录在 [赞助资格包含什么](../guides/sponsorship.md) 中。
+- [安装 DMM Cast](stremio.md),用来播放你在 DMM 中选定的资源。
+- [与 Debridio 一起试用 DMM Cast](../guides/debridio-to-dmm-cast.md),保留你的发现插件。
+- [“Torrent is being downloaded to debrid”](../guides/torrent-being-downloaded-to-debrid.md) 解释了绿屏的含义,以及如何找到已缓存的资源。
+
+### 自动搜索和请求 {#automate-searches-and-requests}
+
+- [将 DMM 添加为 Sonarr 或 Radarr 索引器](sonarr-radarr-indexer.md)，并以 zurg 作为下载客户端。
+- [在 Prowlarr 中查找已缓存的结果](prowlarr.md)，或[比较 Torznab 源](torznab-comparison.md)。
+- [使用 DMM Wanted 列表](../zurg/guides/dmm-wanted.md)，让 zurg 获取你用 **Want** 标记的或在 Trakt、MDBList、TMDB 或 Simkl 上关注的标题。
+- [连接 Seerr、Overseerr 或 Jellyseerr](seerr.md)，将请求发送到你的 Wanted 列表。
+
+索引器、Wanted 列表和 Seerr 集成需要有效的赞助。[Torznab](https://debridmediamanager.com/torznab) 和 [Newznab](https://debridmediamanager.com/newznab) 源请使用你的 DMM API key。[赞助的权益](../guides/sponsorship.md)列出了各项功能以及在哪里设置。
+
+### DMM 如何与 zurg 和 rex 协同工作 {#how-dmm-works-with-zurg-and-rex}
+
+- **zurg** 会向 DMM 询问每个文件对应的是哪部电影或哪一集。赞助者可以从 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 获取 DMM API key。没有它的话，zurg 只能依靠文件名来判断，匹配上的标题会更少。[rex 与 zurg](../rex/with-zurg.md#why-dmm-places-the-files) 解释了两者的区别。
+- **rex-direct** 会为已认领的 rex 分配它自己的地址和证书。参见 [rex-direct](../rex/any-source.md#rex-direct)。
 
 ## 出现问题时 {#when-something-is-wrong}
 

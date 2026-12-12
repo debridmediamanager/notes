@@ -1,29 +1,36 @@
-# Panduan {#guides}
+# panduan zurg {#guides}
 
-Bekerja dengan library: Usenet, arr, `__magic__`, dan media server. rex memiliki [bagiannya sendiri](../../rex/index.md).
+Baru mengenal zurg? [Pasang di host Anda](../setup/index.md) dan [tambahkan provider](../providers/index.md) dulu.
 
-- [Mount Real-Debrid sebagai drive](mount-real-debrid.md): gratis dengan build publik zurg
-- [TorBox dengan Jellyfin](torbox-jellyfin.md): folder zurg atau plugin TB zurg
-- [Stream Usenet di Plex](usenet-plex.md): tanpa downloader, tidak ada yang diunduh terlebih dahulu
-- [Stream Usenet di Jellyfin](usenet-jellyfin.md)
-- [Usenet](usenet.md)
-- [Sonarr & Radarr untuk Usenet](sonarr-radarr.md)
-- [Sonarr & Radarr untuk torrent](sonarr-radarr-torrents.md)
-- [Daftar di Sonarr & Radarr](import-lists.md)
-- [Pencarian zurg untuk Sonarr & Radarr](sonarr-radarr-fetch.md)
-- [Subtitle dengan Bazarr](subtitles.md)
-- [Whisparr](whisparr.md)
-- [\_\_sihir\_\_](magic.md)
-- [Penggantian nama](renaming.md)
-- [Plex](plex.md)
-- [Satu file Docker Compose untuk zurg, Plex dan rex](docker-compose.md)
-- [Jellyfin](jellyfin.md)
-- [Laporan pemindaian Jellyfin dan Emby](library-scan-report.md)
-- [Addon Stremio](stremio.md)
-- [Watchlist dan Seerr](acquisition.md)
-- [Watchlist Plex](plex-watchlist.md)
-- [Daftar keinginan DMM](dmm-wanted.md)
-- [Library lokal](local-libraries.md)
-- [Android dan Google TV](android.md)
+## Menyiapkan pustaka {#set-up-the-library}
 
-Menghubungkan zurg ke sebuah akun ada di bagian [Penyedia](../providers/index.md), dengan satu halaman untuk setiap layanan. Menjalankan zurg itu sendiri ada di bagian [Pengaturan](../setup/index.md), dengan halaman masing-masing untuk [Linux](../setup/linux.md), [macOS](../setup/macos.md), [Windows](../setup/windows.md) dan [Docker](../setup/docker.md) di Linux. Halaman Windows adalah panduan dari awal untuk instalasi binary, RealDebrid dengan endpoint qBittorrent terlebih dahulu, lalu Usenet dengan SABnzbd.
+- [Pasang Real-Debrid sebagai drive](mount-real-debrid.md)
+- [Hubungkan akun Usenet Anda dan tambahkan NZB](usenet.md)
+- [Jalankan zurg, Plex, dan rex dengan Docker Compose](docker-compose.md)
+- [Jalankan zurg+rex di Android dan Google TV](android.md)
+
+## Menghubungkan pemutar {#connect-a-player}
+
+- **Plex** — [Real-Debrid di Plex](../../guides/real-debrid-plex.md), [Usenet di Plex](usenet-plex.md), [Pengaturan dan pemindaian Plex](plex.md) atau [rex dengan zurg](../../rex/with-zurg.md)
+- **Jellyfin dan Emby** — [TorBox di Jellyfin](torbox-jellyfin.md), [Usenet di Jellyfin](usenet-jellyfin.md), [Pengaturan Jellyfin](jellyfin.md) atau [Laporan pemindaian Jellyfin dan Emby](library-scan-report.md)
+- **Stremio** — [Cari Usenet dengan addon zurg](stremio.md)
+
+## Mengotomatisasi pencarian dan impor {#automation}
+
+- **Pencarian Sonarr dan Radarr.** Atur zurg sebagai download client untuk [torrent](sonarr-radarr-torrents.md) atau [Usenet](sonarr-radarr.md). [Tambahkan DMM sebagai indexer](../../dmm/sonarr-radarr-indexer.md) atau [ikuti sebuah daftar](import-lists.md).
+- **Pencarian zurg.** [Biarkan zurg mencari rilis](sonarr-radarr-fetch.md) untuk judul-judul yang Anda pantau di Sonarr dan Radarr.
+- [Atur Whisparr](whisparr.md)
+- [Atasi impor Sonarr yang macet](../../guides/sonarr-stuck-importing.md)
+
+## Mengikuti daftar tonton dan permintaan {#follow-watchlists-and-requests}
+
+- [Ambil daftar keinginan DMM Anda](dmm-wanted.md)
+- [Hubungkan watchlist Plex Anda](plex-watchlist.md)
+- [Gunakan indexer Anda sendiri untuk watchlist dan Seerr](acquisition.md) atau [kirim permintaan Seerr ke DMM](../../dmm/seerr.md)
+
+## Mengatur file dan subtitle {#organize-files-and-subtitles}
+
+- [Atur file di `__magic__`](magic.md)
+- [Ganti nama rilis atau file](renaming.md)
+- [Ekspor dan impor pustaka lokal](local-libraries.md)
+- [Tambahkan subtitle dengan Bazarr](subtitles.md)

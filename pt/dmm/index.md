@@ -1,10 +1,10 @@
 # O que é o DMM e como eu uso? {#what-is-dmm-and-how-do-i-use-it}
 
-[Debrid Media Manager](https://debridmediamanager.com) (DMM) é um site gratuito para encontrar filmes e séries e adicioná-los à sua conta debrid: Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud ou Debrid-Link. Você entra com essa conta, pesquisa um título e pressiona **Instant RD** (ou o botão do seu serviço) em uma versão. Ele já fica na sua biblioteca, pronto para assistir pelo DMM, no Stremio ou no Kodi, ou no Plex pelo [zurg](../zurg/index.md).
+[Debrid Media Manager](https://debridmediamanager.com) (DMM) é um site gratuito para encontrar filmes e séries e adicioná-los à sua conta debrid: Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud ou Debrid-Link. Você entra com essa conta, pesquisa um título e pressiona **Instant RD** (ou o botão do seu serviço) em uma versão. Ela entra na sua biblioteca na hora, pronta para assistir pelo DMM, no Stremio ou no Kodi, ou no Plex através do [zurg](../zurg/index.md).
 
-O DMM é de código aberto e não faz parte do Real-Debrid nem de nenhum outro serviço. Os arquivos continuam no seu serviço debrid.
+O DMM é open source e não faz parte do Real-Debrid nem de qualquer outro serviço. Os arquivos ficam no seu serviço debrid.
 
-[Experimente o DMM Mobile no Android](android.md) para navegar e assistir à sua biblioteca em um celular, tablet ou TV.
+[Experimente o DMM Mobile no Android](android.md) para navegar e assistir à sua biblioteca em celular, tablet ou TV. Já está com a conta conectada? [Pule para os guias de players, listas e automação](#where-to-go-next).
 
 ## Assista ao tutorial de um minuto {#watch-the-one-minute-walkthrough}
 
@@ -65,25 +65,31 @@ Pressione **Library** na página inicial. Ela lista tudo o que existe nas contas
 
 ## Para onde ir depois {#where-to-go-next}
 
-- [DMM no Stremio](stremio.md): assista ao que você encontrar no Stremio com o addon DMM Cast.
-- [Teste o DMM Cast junto com o Debridio](../guides/debridio-to-dmm-cast.md) para escolher um lançamento específico no Stremio mantendo seu addon de descoberta.
-- [Listas de hashes](hashlists.md): adicione uma biblioteca compartilhada inteira à sua, ou compartilhe a sua.
-- [TorBox no DMM](torbox.md): o que cada plano do TorBox faz no DMM, e como enviar lançamentos Usenet para o TorBox Pro.
-- [Resultados em cache no Prowlarr](prowlarr.md) com Sonarr e Radarr
-- [Compare feeds Torznab](torznab-comparison.md) usando quatro filmes abertos
-- [Indexador para Sonarr e Radarr](sonarr-radarr-indexer.md): os feeds Torznab e Newznab do DMM, com o zurg como cliente de download.
-- ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md): o que aquela tela no Stremio significa e como o DMM mostra o que está em cache.
-- [Botões do DMM no Safari](safari.md): a extensão do navegador adiciona um botão do DMM no IMDb, Trakt e outros sites de filmes e séries.
+### Gerencie sua biblioteca {#manage-your-library}
 
-O DMM também atende os outros projetos:
+- [TorBox no DMM](torbox.md) cobre planos, Instant TB e Usenet no TorBox Pro.
+- [Compartilhe ou importe listas de hashes](hashlists.md) para adicionar uma coleção de lançamentos de uma vez.
+- [Adicione os botões do DMM ao Safari](safari.md) no IMDb, Trakt e outros sites.
 
-- **zurg** pergunta ao DMM qual filme ou episódio é cada arquivo. Um patrocinador obtém a chave de API do DMM em [gatekeeper](https://gatekeeper.debridmediamanager.com/). Sem ela, o zurg depende dos nomes dos arquivos e menos títulos são identificados. [rex com zurg](../rex/with-zurg.md#why-dmm-places-the-files) explica a diferença.
-- **Sonarr, Radarr e Prowlarr** podem pesquisar no DMM como indexador de torrents Torznab ou indexador Usenet Newznab. Ambos exigem um patrocínio ativo e a chave de API do DMM. Configure-os nas páginas [Torznab](https://debridmediamanager.com/torznab) e [Newznab](https://debridmediamanager.com/newznab). [Indexador para Sonarr e Radarr](sonarr-radarr-indexer.md) mostra o passo a passo.
-- **Sua lista de desejados**: pressione **Want** ou siga uma lista do Trakt, MDBList, TMDB ou Simkl. O zurg busca a lista e os novos episódios conforme forem ao ar. Requer patrocínio. Veja [Lista de desejados do DMM](../zurg/guides/dmm-wanted.md).
-- **Seerr, Overseerr e Jellyseerr** podem usar o DMM como Radarr e Sonarr. Os pedidos então caem na sua lista de desejados para o zurg buscar. Requer patrocínio. Veja [Seerr pelo DMM](seerr.md).
+### Assistir no Stremio {#watch-in-stremio}
+
+- [Instale o DMM Cast](stremio.md) para reproduzir uma versão que você escolheu no DMM.
+- [Experimente o DMM Cast junto com o Debridio](../guides/debridio-to-dmm-cast.md) para manter seu addon de descoberta.
+- [“Torrent is being downloaded to debrid”](../guides/torrent-being-downloaded-to-debrid.md) explica a tela verde e como encontrar uma versão em cache.
+
+### Automatize buscas e pedidos {#automate-searches-and-requests}
+
+- [Adicione o DMM como indexador no Sonarr ou Radarr](sonarr-radarr-indexer.md) com o zurg como cliente de download.
+- [Encontre resultados em cache no Prowlarr](prowlarr.md) ou [compare os feeds Torznab](torznab-comparison.md).
+- [Use a lista de desejados do DMM](../zurg/guides/dmm-wanted.md) para que o zurg busque os títulos que você marcar com **Want** ou seguir no Trakt, MDBList, TMDB ou Simkl.
+- [Conecte o Seerr, Overseerr ou Jellyseerr](seerr.md) para enviar pedidos para a sua lista de desejados.
+
+Os indexadores, a lista de desejados e a integração com o Seerr exigem um patrocínio ativo. Use a sua chave de API do DMM nos feeds [Torznab](https://debridmediamanager.com/torznab) e [Newznab](https://debridmediamanager.com/newznab). [O que um patrocínio oferece](../guides/sponsorship.md) lista os recursos e onde configurá-los.
+
+### Como o DMM funciona com zurg e rex {#how-dmm-works-with-zurg-and-rex}
+
+- **zurg** pergunta ao DMM qual filme ou episódio é cada arquivo. Um patrocinador obtém a chave de API do DMM em [gatekeeper](https://gatekeeper.debridmediamanager.com/). Sem ela, o zurg depende dos nomes dos arquivos e menos títulos são encontrados. [rex com zurg](../rex/with-zurg.md#why-dmm-places-the-files) explica a diferença.
 - **rex-direct** dá a um rex reivindicado seu próprio endereço e certificado. Veja [rex-direct](../rex/any-source.md#rex-direct).
-
-Tudo o que um patrocínio libera e onde cada coisa é configurada está em [O que um patrocínio oferece](../guides/sponsorship.md).
 
 ## Quando algo está errado {#when-something-is-wrong}
 

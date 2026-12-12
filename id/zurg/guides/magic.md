@@ -217,7 +217,7 @@ Supaya Kodi dan Plex juga mencocokkan library mereka dengan cara yang sama:
 - **File yang rusak tetap berada di tempatnya** selama zurg memperbaikinya, jadi media server kamu tidak kehilangan file tersebut.
 - **Tanpa kunci sponsor DMM, tidak ada yang dimasukkan.** Menghapus kunci, atau mematikan `__magic__`, membiarkan file yang sudah dimasukkan tetap di tempatnya.
 
-## Pemindahan tetap bertahan saat repair, rename, dan re-listing {#a-move-survives-repair-rename-and-re-listing}
+## Pemindahan tetap bertahan saat perbaikan, penggantian nama, dan pendaftaran ulang {#a-move-survives-repair-rename-and-re-listing}
 
 Ini bagian yang paling penting, karena kalau salah, susunan library yang sudah rapi bisa diam-diam hilang.
 

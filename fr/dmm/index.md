@@ -1,10 +1,10 @@
 # Qu'est-ce que DMM et comment l'utiliser ? {#what-is-dmm-and-how-do-i-use-it}
 
-[Debrid Media Manager](https://debridmediamanager.com) (DMM) est un site gratuit pour trouver des films et des séries et les ajouter à votre compte debrid : Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud ou Debrid-Link. Vous vous connectez avec ce compte, recherchez un titre et appuyez sur **Instant RD** (ou le bouton de votre service) sur une version. Elle est tout de suite dans votre bibliothèque, prête à être regardée depuis DMM, dans Stremio ou Kodi, ou dans Plex grâce à [zurg](../zurg/index.md).
+[Debrid Media Manager](https://debridmediamanager.com) (DMM) est un site gratuit qui permet de chercher des films et des séries et de les ajouter à votre compte debrid : Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud ou Debrid-Link. Vous vous connectez avec ce compte, vous cherchez un titre et vous appuyez sur **Instant RD** (ou sur le bouton de votre service) pour une version. Elle arrive tout de suite dans votre bibliothèque, prête à être regardée depuis DMM, dans Stremio ou Kodi, ou dans Plex grâce à [zurg](../zurg/index.md).
 
-DMM est open source et ne fait pas partie de Real-Debrid ni d'aucun autre service. Les fichiers restent chez votre service debrid.
+DMM est open source et ne fait pas partie de Real-Debrid ni d'aucun autre service. Les fichiers restent chez votre fournisseur debrid.
 
-[Essayez DMM Mobile sur Android](android.md) pour parcourir et lire votre bibliothèque sur téléphone, tablette ou TV.
+[Essayez DMM Mobile sur Android](android.md) pour parcourir et lire votre bibliothèque sur un téléphone, une tablette ou une télévision. Déjà connecté ? [Passez directement aux guides pour les lecteurs, les listes et l'automatisation](#where-to-go-next).
 
 ## Regardez la visite guidée d'une minute {#watch-the-one-minute-walkthrough}
 
@@ -65,25 +65,31 @@ Appuyez sur **Library** sur la page d'accueil. Elle liste tout ce qui se trouve 
 
 ## Où aller ensuite {#where-to-go-next}
 
-- [DMM dans Stremio](stremio.md) : regardez ce que vous trouvez dans Stremio avec l'addon DMM Cast.
-- [Essayez DMM Cast en complément de Debridio](../guides/debridio-to-dmm-cast.md) pour choisir une version précise dans Stremio tout en gardant votre addon de découverte.
-- [Listes de hash](hashlists.md) : ajoutez une bibliothèque partagée entière à la vôtre, ou partagez la vôtre.
-- [TorBox dans DMM](torbox.md) : ce que fait chaque offre TorBox dans DMM, et l'envoi de releases Usenet vers TorBox Pro.
-- [Résultats en cache dans Prowlarr](prowlarr.md) avec Sonarr et Radarr
-- [Comparer les flux Torznab](torznab-comparison.md) avec quatre films libres de droits
-- [Indexeur pour Sonarr et Radarr](sonarr-radarr-indexer.md) : les flux Torznab et Newznab de DMM, avec zurg comme client de téléchargement.
-- ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md) : ce que signifie cet écran dans Stremio et comment DMM affiche ce qui est en cache.
-- [Boutons DMM dans Safari](safari.md) : l'extension de navigateur ajoute un bouton DMM sur IMDb, Trakt et d'autres sites de films et de séries.
+### Gérer votre bibliothèque {#manage-your-library}
 
-DMM sert aussi les autres projets :
+- [TorBox dans DMM](torbox.md) couvre les formules, Instant TB et Usenet sur TorBox Pro.
+- [Partager ou importer des listes de hash](hashlists.md) pour ajouter une collection de releases d'un coup.
+- [Ajouter les boutons DMM à Safari](safari.md) sur IMDb, Trakt et d'autres sites.
 
-- **zurg** demande à DMM quel film ou quel épisode correspond à chaque fichier. Un sponsor obtient la clé API DMM auprès de [gatekeeper](https://gatekeeper.debridmediamanager.com/). Sans elle, zurg se base sur les noms de fichiers et moins de titres correspondent. [rex avec zurg](../rex/with-zurg.md#why-dmm-places-the-files) explique la différence.
-- **Sonarr, Radarr et Prowlarr** peuvent chercher dans DMM comme indexeur de torrents Torznab ou comme indexeur Usenet Newznab. Les deux nécessitent un sponsoring actif et la clé API DMM. Configurez-les sur les pages [Torznab](https://debridmediamanager.com/torznab) et [Newznab](https://debridmediamanager.com/newznab). [Indexeur pour Sonarr et Radarr](sonarr-radarr-indexer.md) détaille la procédure.
-- **Votre liste de souhaits** : appuyez sur **Want** ou suivez une liste Trakt, MDBList, TMDB ou Simkl. zurg la récupère, ainsi que les nouveaux épisodes à mesure qu'ils sortent. Sponsoring requis. Voir [Liste de souhaits DMM](../zurg/guides/dmm-wanted.md).
-- **Seerr, Overseerr et Jellyseerr** peuvent utiliser DMM comme Radarr et Sonarr. Les demandes arrivent alors sur votre liste de souhaits, que zurg récupère. Sponsoring requis. Voir [Seerr via DMM](seerr.md).
+### Regarder dans Stremio {#watch-in-stremio}
+
+- [Installer DMM Cast](stremio.md) pour lire une version que vous avez choisie dans DMM.
+- [Essayer DMM Cast avec Debridio](../guides/debridio-to-dmm-cast.md) pour garder votre addon de découverte.
+- [« Torrent is being downloaded to debrid »](../guides/torrent-being-downloaded-to-debrid.md) explique l'écran vert et comment trouver une version en cache.
+
+### Automatiser les recherches et les demandes {#automate-searches-and-requests}
+
+- [Ajouter DMM comme indexeur Sonarr ou Radarr](sonarr-radarr-indexer.md) avec zurg comme client de téléchargement.
+- [Trouver des résultats en cache dans Prowlarr](prowlarr.md) ou [comparer les flux Torznab](torznab-comparison.md).
+- [Utiliser la liste de souhaits DMM](../zurg/guides/dmm-wanted.md) pour que zurg récupère les titres que vous marquez avec **Want** ou que vous suivez sur Trakt, MDBList, TMDB ou Simkl.
+- [Connecter Seerr, Overseerr ou Jellyseerr](seerr.md) pour envoyer vos demandes à votre liste de souhaits.
+
+Les indexeurs, la liste de souhaits et l'intégration Seerr nécessitent un parrainage actif. Utilisez votre clé API DMM pour les flux [Torznab](https://debridmediamanager.com/torznab) et [Newznab](https://debridmediamanager.com/newznab). [Ce qu'offre un parrainage](../guides/sponsorship.md) liste les fonctionnalités et indique où les configurer.
+
+### Comment DMM fonctionne avec zurg et rex {#how-dmm-works-with-zurg-and-rex}
+
+- **zurg** demande à DMM quel film ou quel épisode correspond à chaque fichier. Un sponsor obtient la clé API de DMM auprès de [gatekeeper](https://gatekeeper.debridmediamanager.com/). Sans elle, zurg se base sur les noms de fichiers et moins de titres correspondent. [rex avec zurg](../rex/with-zurg.md#why-dmm-places-the-files) explique la différence.
 - **rex-direct** donne à un rex réclamé sa propre adresse et son propre certificat. Voir [rex-direct](../rex/any-source.md#rex-direct).
-
-Tout ce que débloque un sponsoring, et où chaque élément se configure, est détaillé sur [Ce que vous offre un sponsoring](../guides/sponsorship.md).
 
 ## Quand quelque chose ne va pas {#when-something-is-wrong}
 

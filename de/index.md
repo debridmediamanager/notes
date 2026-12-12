@@ -1,14 +1,18 @@
 # Hinweise {#notes}
 
-Anleitungen und Referenz für DMM, zurg und rex.
+**[Wähle dein Setup](guides/choose-your-setup.md)**, wenn du von vorne anfängst. Fang mit der App an, in der du schaust, und den Konten, die du schon hast.
 
-**Du bist dir nicht sicher, welche Teile du brauchst? [Wähle dein Setup](guides/choose-your-setup.md)** vergleicht die Wege und verlinkt auf die passende Anleitung.
-[Was jedes Teil macht](guides/glossary.md) erklärt jeden Begriff in einem Satz.
+## Nach Aufgabe durchsuchen {#browse-by-task}
 
-| Projekt | Was es ist | Hier anfangen |
-|---|---|---|
-| [zurg](zurg/index.md) | Ein einziger Ordner für alle Debrid-Konten und Usenet-Bibliotheken. Plex, Jellyfin und Emby lesen ihn wie ein normales Laufwerk | [Einrichtung](zurg/setup/index.md) |
-| [rex](rex/index.md) | Ein Medienserver, der keine Dateien besitzt. Stremio-Addons, zurg oder deine eigene App können ihn füllen | [Setup wählen](rex/index.md) |
-| [DMM](dmm/index.md) | Releases finden und eine Bibliothek auf deinem Debrid-Konto behalten | [debridmediamanager.com](https://debridmediamanager.com) |
+- [Einen Release finden](dmm/index.md) oder [in Stremio ansehen](dmm/stremio.md)
+- [Plex Media Server verwenden](guides/real-debrid-plex.md) oder [in den Plex-Apps mit rex ansehen](rex/debrid-plex-tv.md)
+- [Jellyfin mit TorBox einrichten](zurg/guides/torbox-jellyfin.md) oder [Usenet in Jellyfin streamen](zurg/guides/usenet-jellyfin.md)
+- [Sonarr und Radarr verbinden](guides/index.md#automation) oder [eine bestehende Bibliothek umziehen](guides/index.md#migration)
 
-[Anleitungen](guides/index.md) listet alle Anleitungen auf, inklusive [Hilfe holen](guides/remote-help.md) bei zurg und rex.
+[Alle Anleitungen nach Aufgabe](guides/index.md) · [Glossar](guides/glossary.md) · [Hilfe bekommen](guides/remote-help.md)
+
+## Nach Projekt durchsuchen {#browse-by-project}
+
+- **[DMM](dmm/index.md)** findet Releases und verwaltet deine Debrid-Bibliothek im Browser oder [auf Android](dmm/android.md).
+- **[zurg](zurg/index.md)** macht Debrid- und Usenet-Bibliotheken als Ordner verfügbar. [zurg installieren](zurg/setup/index.md) oder [eine Einstellung nachschlagen](zurg/reference/config.md).
+- **[rex](rex/index.md)** liefert deine Bibliothek an Plex-Apps aus. [Quelle wählen](rex/index.md#sources) oder [ein Addon bauen](rex/addons.md).

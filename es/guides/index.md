@@ -1,87 +1,92 @@
-# Guías {#guides}
+# Guías por tarea {#guides}
 
-Cada guía de este sitio, por proyecto.
+[Reproductores](#players) · [Automatización](#automation) · [Migración](#migration) · [Ayuda](#help)
 
-## General
+## Empieza aquí {#general}
 
-- [Migrar desde plex_debrid](plex-debrid-migration.md) y revisar una segunda biblioteca antes de cambiar
-- [Raspberry Pi y NVIDIA Shield](raspberry-pi-shield.md) para un host Pi y un reproductor Shield
-- [Alternativas a NZBDav para Plex](nzbdav-alternatives.md) con primeras lecturas y saltos medidos
-- [Sonarr esperando para importar](sonarr-stuck-importing.md) con rutas de Docker y la advertencia de Sample
-- [Elige tu configuración](choose-your-setup.md): mapas de rutas y cuándo usar DMM, zurg, rex, Kodi, Stremio, Nuvio o los plugins de Jellyfin/Emby
-- [Qué hace cada parte](glossary.md): una línea para cada pieza de DMM, zurg y rex, y las palabras de las guías
-- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): qué significa esa pantalla verde en Stremio y qué hacer
-- [Tu token de API de Real-Debrid](real-debrid-api-token.md): dónde conseguirlo, dónde lo piden DMM y zurg, y qué significan `bad_token` y los demás errores
-- [Usenet para principiantes](usenet-for-beginners.md): proveedor, indexador y NZB, qué tienes que comprar y cómo encajan zurg y DMM
-- [Una biblioteca de Real-Debrid en Plex](real-debrid-plex.md): las carpetas `movies` y `shows` de zurg en Plex Media Server, por sistema, y los problemas habituales
-- [Montar Real-Debrid como unidad](../zurg/guides/mount-real-debrid.md): gratis con la compilación pública de zurg, en Linux, Windows y Docker
-- [TorBox con Jellyfin](../zurg/guides/torbox-jellyfin.md): la carpeta de zurg o el plugin TB zurg
-- [Reproducir Usenet en Plex](../zurg/guides/usenet-plex.md): zurg lee cada lanzamiento de tu proveedor mientras Plex lo reproduce
-- [Reproducir Usenet en Jellyfin](../zurg/guides/usenet-jellyfin.md) con el plugin NZB o un montaje compartido
-- [Biblioteca debrid en Plex en tu TV](../rex/debrid-plex-tv.md): rex, sin ningún servidor Plex que guarde los archivos
-- [Indexador para Sonarr y Radarr](../dmm/sonarr-radarr-indexer.md): los feeds Torznab y Newznab de DMM con zurg como cliente de descarga
-- [Obtener ayuda](remote-help.md) con zurg y rex: dónde preguntar, qué incluir y ayuda remota para patrocinadores
-- [Qué te da un patrocinio](sponsorship.md): cada ventaja y dónde configurarla, o cómo ganar las de DMM en el tablero de solicitudes
+- [Elige tu configuración](choose-your-setup.md) según tu reproductor y tus cuentas
+- [Qué hace cada pieza](glossary.md) explicado en lenguaje sencillo
+- [Usenet para principiantes](usenet-for-beginners.md) explica los proveedores, los indexadores y los NZB
+- [Encuentra tu token de API de Real-Debrid](real-debrid-api-token.md) y resuelve los errores de inicio de sesión
+- [Revisa qué incluye el patrocinio](sponsorship.md)
 
-## DMM
+## Encuentra y comparte lanzamientos con DMM {#dmm}
 
-- [Resultados en caché en Prowlarr](../dmm/prowlarr.md) con Sonarr y Radarr
-- [Compara los feeds Torznab](../dmm/torznab-comparison.md) usando cuatro películas abiertas
-- [Qué es DMM y cómo usarlo](../dmm/index.md): iniciar sesión, buscar, los botones de un release y tu biblioteca
-- [DMM Mobile para Android](../dmm/android.md) para teléfonos, tabletas, Android TV y Fire TV
-- [DMM en Stremio](../dmm/stremio.md): reproduce en Stremio con el addon DMM Cast, y qué hacer cuando algo falla
-- [Prueba DMM Cast junto con Debridio](debridio-to-dmm-cast.md) para elegir un release concreto en Stremio y seguir usando tu addon de descubrimiento.
-- [Listas de hashes](../dmm/hashlists.md): encuentra listas compartidas, añádelas a tu biblioteca de debrid y comparte las tuyas
-- [TorBox en DMM](../dmm/torbox.md): iniciar sesión, qué hace cada plan, Instant TB, Cast y cómo enviar releases de Usenet a TorBox Pro
-- [Botones de DMM en Safari](../dmm/safari.md): la extensión del navegador como userscript en Mac, iPhone y iPad
-- [Seerr a través de DMM](../dmm/seerr.md)
-- [Indexador para Sonarr y Radarr](../dmm/sonarr-radarr-indexer.md): los feeds Torznab y Newznab de DMM
-- [Lista de deseados de DMM](../zurg/guides/dmm-wanted.md): zurg obtiene lo que pulsas en **Want**
+- [Iniciar sesión, buscar y añadir una versión](../dmm/index.md)
+- [Usar TorBox en DMM](../dmm/torbox.md)
+- [Compartir o importar listas de hashes](../dmm/hashlists.md)
+- [Usar DMM Mobile en Android y Fire TV](../dmm/android.md)
+- [Añadir botones de DMM a Safari](../dmm/safari.md)
 
-## zurg
+## Configura una biblioteca con zurg {#zurg}
 
-- [Montar Real-Debrid en Unraid](../zurg/setup/unraid.md) con la plantilla pública de zurg y un montaje de contenedor de medios de solo lectura
-- [Montar Real-Debrid como unidad](../zurg/guides/mount-real-debrid.md)
-- [TorBox con Jellyfin](../zurg/guides/torbox-jellyfin.md)
-- [Transmitir Usenet en Plex](../zurg/guides/usenet-plex.md)
-- [Usenet](../zurg/guides/usenet.md)
-- [Sonarr y Radarr para Usenet](../zurg/guides/sonarr-radarr.md)
-- [Sonarr y Radarr para torrents](../zurg/guides/sonarr-radarr-torrents.md)
-- [Listas en Sonarr y Radarr](../zurg/guides/import-lists.md)
-- [Búsquedas de zurg para Sonarr y Radarr](../zurg/guides/sonarr-radarr-fetch.md)
-- [Subtítulos con Bazarr](../zurg/guides/subtitles.md)
-- [Whisparr](../zurg/guides/whisparr.md)
-- [\_\_magic\_\_](../zurg/guides/magic.md)
-- [Renombrado](../zurg/guides/renaming.md)
-- [Plex](../zurg/guides/plex.md)
-- [Un archivo de Docker Compose](../zurg/guides/docker-compose.md): zurg, Plex Media Server y rex en una sola máquina Linux
-- [Jellyfin](../zurg/guides/jellyfin.md)
-- [Informe de escaneo de bibliotecas de Jellyfin y Emby](../zurg/guides/library-scan-report.md)
-- [El addon de Stremio](../zurg/guides/stremio.md)
-- [Lista de seguimiento y Seerr](../zurg/guides/acquisition.md)
-- [Lista de seguimiento de Plex](../zurg/guides/plex-watchlist.md)
-- [Lista de deseados de DMM](../zurg/guides/dmm-wanted.md)
-- [Bibliotecas locales](../zurg/guides/local-libraries.md)
-- [Android y Google TV](../zurg/guides/android.md)
-- [Migrar desde otra herramienta](../zurg/migrate/index.md)
+- [Instala zurg](../zurg/setup/index.md) en [Linux](../zurg/setup/linux.md), [Docker](../zurg/setup/docker.md), [Unraid](../zurg/setup/unraid.md), [macOS](../zurg/setup/macos.md) o [Windows](../zurg/setup/windows.md)
+- [Añade un proveedor](../zurg/providers/index.md) o [configura Usenet](../zurg/guides/usenet.md)
+- [Monta Real-Debrid como una unidad](../zurg/guides/mount-real-debrid.md)
+- [Ejecuta zurg, Plex Media Server y rex con Docker Compose](../zurg/guides/docker-compose.md)
+- [Usa una Raspberry Pi como host y una NVIDIA Shield como reproductor](raspberry-pi-shield.md)
 
-## rex
+## Mira en tu reproductor {#players}
 
-- [Preguntas sobre rex](../rex/faq.md): antes de instalar
-- [rex con tu propia app](../rex/any-source.md)
-- [rex con tus addons de Stremio](../rex/stremio.md)
-- [rex con zurg](../rex/with-zurg.md)
-- [Biblioteca de debrid en Plex en tu TV](../rex/debrid-plex-tv.md): rex sin un servidor de Plex que tenga los archivos
-- [rex para Android](../rex/android.md): gratis. Para patrocinadores, [zurg+rex](../zurg/guides/android.md), un servidor de Plex en tu móvil, también conecta tu biblioteca de debrid y de Usenet a rex
-- [TV en vivo con rex](../rex/live-tv.md)
-- [Música con rex](../rex/music.md)
-- [Pasar de Plex a rex](../rex/from-plex.md)
-- [Comparte rex con familia y amigos](../rex/sharing.md)
-- [Crear addons para rex](../rex/addons.md)
-  - [Tutorial: addon de videos caseros](../rex/addon-home-videos.md)
-  - [Tutorial: addon de música](../rex/addon-music.md)
-  - [Tutorial: addon de IPTV](../rex/addon-iptv.md)
-  - [Más sobre tu addon](../rex/addon-more.md)
-- [Trae tu historial de vistos](../rex/import-watched.md)
-- [Kometa con rex](../rex/kometa.md)
-- [Las apps descargan desde tu proveedor](../rex/direct-download.md)
+### Plex
+
+- **Con Plex Media Server** — [Real-Debrid](real-debrid-plex.md), [Usenet](../zurg/guides/usenet-plex.md) o [ajustes y escaneos de Plex](../zurg/guides/plex.md)
+- **Con rex** — [Mira tu biblioteca debrid en la app de Plex de tu TV](../rex/debrid-plex-tv.md)
+
+### Jellyfin y Emby {#jellyfin-and-emby}
+
+- [TorBox en Jellyfin](../zurg/guides/torbox-jellyfin.md) o [Usenet en Jellyfin](../zurg/guides/usenet-jellyfin.md)
+- [Ajustes de Jellyfin](../zurg/guides/jellyfin.md) y [Informes de escaneo de Jellyfin y Emby](../zurg/guides/library-scan-report.md)
+
+### Stremio
+
+- [Envía un release desde DMM](../dmm/stremio.md) o [usa DMM Cast junto con Debridio](debridio-to-dmm-cast.md)
+- [Busca en Usenet con el addon de Stremio de zurg](../zurg/guides/stremio.md)
+
+## Ejecuta rex para apps de Plex {#rex}
+
+- [Lee las preguntas frecuentes de rex](../rex/faq.md) antes de instalar
+- Conecta [tu propia aplicación](../rex/any-source.md), [los addons de Stremio](../rex/stremio.md) o [zurg](../rex/with-zurg.md)
+- Ejecuta [rex para Android](../rex/android.md) o [zurg+rex para Android y Google TV](../zurg/guides/android.md)
+- Añade [TV en directo](../rex/live-tv.md) o [música](../rex/music.md)
+- [Comparte rex](../rex/sharing.md) o [deja que las aplicaciones descarguen directamente desde tu proveedor](../rex/direct-download.md)
+
+## Automatiza búsquedas y solicitudes {#automation}
+
+### Indexadores y clientes de descarga {#indexers-and-download-clients}
+
+- [Añade DMM como indexador](../dmm/sonarr-radarr-indexer.md), [filtra los resultados en caché en Prowlarr](../dmm/prowlarr.md) o [compara los feeds de Torznab](../dmm/torznab-comparison.md)
+- Usa zurg como cliente de descargas para [torrents](../zurg/guides/sonarr-radarr-torrents.md) o [Usenet](../zurg/guides/sonarr-radarr.md)
+- [Deja que zurg busque para Sonarr y Radarr](../zurg/guides/sonarr-radarr-fetch.md)
+- [Sigue listas en Sonarr y Radarr](../zurg/guides/import-lists.md)
+- [Configura Whisparr](../zurg/guides/whisparr.md)
+
+### Listas de seguimiento y solicitudes {#watchlists-and-requests}
+
+- [Usa la lista de deseados de DMM](../zurg/guides/dmm-wanted.md) o [envía las solicitudes de Seerr a DMM](../dmm/seerr.md)
+- [Conecta tu lista de seguimiento de Plex](../zurg/guides/plex-watchlist.md) o [usa tus propios indexadores con Seerr y zurg](../zurg/guides/acquisition.md)
+
+## Organiza tu biblioteca {#organize-your-library}
+
+- [Organizar archivos en `__magic__`](../zurg/guides/magic.md) o [renombrar archivos y releases](../zurg/guides/renaming.md)
+- [Exportar e importar bibliotecas debrid locales](../zurg/guides/local-libraries.md)
+- [Añadir subtítulos con Bazarr](../zurg/guides/subtitles.md) o [crear colecciones con Kometa y rex](../rex/kometa.md)
+
+## Compara herramientas y mueve una biblioteca {#migration}
+
+- [Compara zurg con otros servidores](../zurg/compare.md) o [compara las alternativas de NZBDav para Plex](nzbdav-alternatives.md)
+- [Pásate desde plex_debrid](plex-debrid-migration.md)
+- [Planifica tu migración a zurg](../zurg/migrate/index.md) antes de cambiar desde [AltMount](../zurg/migrate/altmount.md), [decypharr](../zurg/migrate/decypharr.md), [InfiniDysk](../zurg/migrate/infinidysk.md), [nzbdav](../zurg/migrate/nzbdav.md) o [streamnzb](../zurg/migrate/streamnzb.md)
+- [Pásate de Plex a rex](../rex/from-plex.md) y [trae tu historial de visualización](../rex/import-watched.md)
+
+## Crea un addon de rex {#build-a-rex-addon}
+
+- [Aprende cómo funcionan los addons](../rex/addons.md)
+- Sigue un tutorial para [videos caseros](../rex/addon-home-videos.md), [música](../rex/addon-music.md) o [IPTV](../rex/addon-iptv.md)
+- [Añade subtítulos, capítulos y listas de reproducción](../rex/addon-more.md)
+
+## Solución de problemas y ayuda {#help}
+
+- [Stremio dice «Torrent is being downloaded to debrid»](torrent-being-downloaded-to-debrid.md)
+- [Sonarr dice «Downloaded - Waiting to Import»](sonarr-stuck-importing.md)
+- [Pide ayuda con DMM, zurg o rex](remote-help.md)

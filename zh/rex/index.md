@@ -1,20 +1,42 @@
 # rex
 
-[rex](https://rex.debridmediamanager.com/zh/) 是一个面向官方 Plex 应用的媒体服务器，它本身不保存任何文件。数据源告诉它你的库里有什么，并提供每个文件的访问方式。你按下播放时，rex 才会把该文件串流出来。rex 对个人使用免费。它的[源代码](https://github.com/debridmediamanager/rex)以 PolyForm Noncommercial 许可证公开。它可以在 Linux、macOS 和 Windows 上运行，也可以作为 Linux Docker 镜像 `ghcr.io/debridmediamanager/rex:nightly` 运行（[配合你自己的应用](any-source.md#run-rex-in-docker)，[配合 zurg](with-zurg.md#run-rex-in-docker)）。
+[rex](https://rex.debridmediamanager.com/zh/) 是一个面向官方 Plex 应用的媒体服务器。源（source）告诉 rex 你的库里有什么，你点播放时它再把文件提供出来。rex 供个人免费使用。它的[源代码](https://github.com/debridmediamanager/rex)以 PolyForm Noncommercial 许可证公开。
 
-- [rex 安卓版](android.md) 让 rex 及其插件直接在手机、平板或电视盒子上运行，无需电脑。它是免费的。对于赞助者，[zurg+rex](../zurg/guides/android.md) 可以在你的手机上运行 Plex 服务器，同时还能把你的 debrid 和 Usenet 库接入 rex
-- [rex 常见问题](faq.md) 介绍安装前需要了解的事项
-- [使用你自己的应用搭配 rex](any-source.md) 设置一个通过 HTTP 提供文件并支持 rex feed API 的数据源
-- [在 Stremio 插件中使用 rex](stremio.md) 通过 rex-stremio 为 rex 填充内容。它免费，无需赞助
-- [rex 与 zurg](with-zurg.md) 通过 zurg 从 debrid 账户或 Usenet 为 rex 填充内容
-- [电视上的 Plex 中的 debrid 库](debrid-plex-tv.md) 介绍 rex 如何在每个 Plex 应用中显示 debrid 库，而无需 Plex 服务器保存文件
-- [用 rex 观看直播电视](live-tv.md) 通过 rex-live-sports 添加直播频道和节目指南
-- [用 rex 播放音乐](music.md) 为 Plexamp 和受支持的 Plex 应用添加音乐库
-- [从 Plex 迁移到 rex](from-plex.md) 介绍如何与 Plex 并行运行 rex，或用 rex 取代 Plex
-- [与家人和朋友分享 rex](sharing.md) 邀请与你一起观看的人
-- [构建 rex 插件](addons.md) 将家庭视频、录像或 Stremio 目录引入 rex
-- [Addon tutorials](addon-home-videos.md) 用一个 Python 文件构建完整的家庭视频、音乐或 IPTV 插件
-- [更多来自你的插件](addon-more.md) 添加字幕、附加内容、章节、合集、播放列表等功能
-- [带上你的观看历史](import-watched.md) 从 Plex 复制观看状态、评分和续播位置
-- [用 rex 配合 Kometa](kometa.md) 在 rex 库上构建合集和海报徽章
-- [应用从你的提供商下载](direct-download.md) 让 Plex 应用直接从数据源链接下载，因此 rex 所在的机器不承载任何电影文件
+安装前请先[阅读常见问题](faq.md)，或者看看[在电视上的 Plex 应用里 debrid 库是什么样子](debrid-plex-tv.md)。
+
+## 选择来源 {#sources}
+
+rex 可在 Linux、macOS 和 Windows 上运行。请根据你的媒体库来源选择对应的指南。
+
+- [你自己的应用](any-source.md)通过 feed API 发送媒体库信息,并通过 HTTP 提供文件。
+- [Stremio 插件](stremio.md)通过 rex-stremio 提供目录和流媒体源。
+- [zurg](with-zurg.md)提供 debrid 或 Usenet 媒体库。
+
+在 Linux 上运行 Docker?[你自己的应用](any-source.md#run-rex-in-docker)和 [zurg](with-zurg.md#run-rex-in-docker)指南都包含 Compose 示例。
+
+## 在 Android 上运行 rex {#run-rex-on-android}
+
+- [rex 安卓版](android.md) 可以在手机、平板或电视盒子上运行 rex 及其插件。
+- [zurg+rex 用于 Android 和 Google TV](../zurg/guides/android.md) 为赞助者连接 debrid 和 Usenet 媒体库。
+
+## 移动或扩展你的媒体库 {#move-or-expand-your-library}
+
+- [从 Plex 迁移到 rex](from-plex.md)，并[导入观看历史](import-watched.md)
+- [添加直播电视和频道指南](live-tv.md)
+- [为 Plexamp 和 Plex 应用添加音乐](music.md)
+- [使用 Kometa 创建合集和海报徽章](kometa.md)
+
+## 分享和播放 {#share-and-play}
+
+- [与家人和朋友分享 rex](sharing.md)
+- [让应用直接从你的服务商下载](direct-download.md)
+
+## 构建插件 {#build-an-addon}
+
+[了解 rex 插件的工作原理](addons.md),然后用 Python 编写一个插件。
+
+- [家庭视频教程](addon-home-videos.md)
+- [音乐教程](addon-music.md)
+- [IPTV 教程](addon-iptv.md)
+
+[为你的插件添加字幕、附加内容、章节、合集和播放列表](addon-more.md)。

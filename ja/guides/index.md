@@ -1,87 +1,92 @@
-# ガイド {#guides}
+# タスク別ガイド {#guides}
 
-すべてのガイドを、プロジェクトごとにまとめています。
+[プレーヤー](#players) · [自動化](#automation) · [移行](#migration) · [ヘルプ](#help)
 
-## 一般 {#general}
+## はじめに {#general}
 
-- [plex_debrid からの移行](plex-debrid-migration.md)。切り替える前に、2つ目のライブラリを確認してください
-- [Raspberry Pi ホストと NVIDIA Shield プレーヤー](raspberry-pi-shield.md)
-- [Plex 向け NZBDav の代替手段](nzbdav-alternatives.md)。実測した初回読み込みとシーク時間を掲載
-- [Sonarr がインポート待ちになる](sonarr-stuck-importing.md)。Docker のパスと Sample 警告について
-- [セットアップを選ぶ](choose-your-setup.md): 経路マップと、DMM、zurg、rex、Kodi、Stremio、Nuvio、Jellyfin/Emby プラグインをいつ使うか
-- [各パーツの役割](glossary.md): DMM、zurg、rex の各パーツと、ガイドに出てくる用語を一行ずつ説明
-- ["Torrent is being downloaded to debrid"](torrent-being-downloaded-to-debrid.md): Stremio に表示される緑色の画面の意味と、その対処法
-- [Real-Debrid の API トークン](real-debrid-api-token.md): 取得方法、DMM と zurg への設定方法、`bad_token` などのエラーの意味
-- [Usenet 入門](usenet-for-beginners.md): プロバイダー、インデクサー、NZB、購入が必要なもの、zurg と DMM の関係
-- [Plex での Real-Debrid ライブラリ](real-debrid-plex.md): Plex Media Server 上の zurg の `movies` と `shows` フォルダー、システムごとの設定、よくある問題
-- [Real-Debrid をドライブとしてマウント](../zurg/guides/mount-real-debrid.md): zurg の公開ビルドなら無料。Linux、Windows、Docker に対応
-- [Jellyfin で TorBox を使う](../zurg/guides/torbox-jellyfin.md): zurg のフォルダー、または TB zurg プラグイン
-- [Plex で Usenet をストリーミング](../zurg/guides/usenet-plex.md): Plex が再生している間、zurg が各リリースをプロバイダーから読み込みます
-- [Jellyfin で Usenet をストリーミング](../zurg/guides/usenet-jellyfin.md)。NZB プラグインまたは共有マウントを使用
-- [テレビで Plex の debrid ライブラリを見る](../rex/debrid-plex-tv.md): rex を使うため、ファイルを保持する Plex サーバーは不要
-- [Sonarr と Radarr 用のインデクサー](../dmm/sonarr-radarr-indexer.md): DMM の Torznab と Newznab フィードを、ダウンロードクライアントとしての zurg と組み合わせて使用
-- [ヘルプを得る](remote-help.md): zurg と rex の質問先、伝えるべき情報、スポンサー向けのリモートサポート
-- [スポンサーシップの特典](sponsorship.md): 各特典と設定場所。DMM 向け特典はリクエストボードで獲得する方法もあります
+- [プレーヤーとアカウントに合わせてセットアップを選ぶ](choose-your-setup.md)
+- [各パーツの役割をわかりやすく解説](glossary.md)
+- [Usenet 入門](usenet-for-beginners.md)では、プロバイダー、インデクサー、NZB について説明しています
+- [Real-Debrid の API トークンを確認する](real-debrid-api-token.md)とサインインエラーの解決方法
+- [スポンサーシップに含まれる内容を確認する](sponsorship.md)
 
-## DMM
+## DMM でリリースを見つけて共有する {#dmm}
 
-- [Prowlarr でキャッシュ済みの結果を表示](../dmm/prowlarr.md) (Sonarr と Radarr を使用)
-- [Torznab フィードを比較](../dmm/torznab-comparison.md) (オープンな映画 4 本を使用)
-- [DMM とは何か、その使い方](../dmm/index.md): サインイン、検索、リリースのボタン、ライブラリ
-- [Android 向け DMM Mobile](../dmm/android.md): スマートフォン、タブレット、Android TV、Fire TV に対応
-- [Stremio で DMM を使う](../dmm/stremio.md): DMM Cast アドオンで Stremio 視聴、うまくいかないときの対処法
-- [Debridio と並べて DMM Cast を試す](debridio-to-dmm-cast.md): ディスカバリー用のアドオンを残したまま、Stremio で特定のリリースを選ぶ
-- [ハッシュリスト](../dmm/hashlists.md): 共有リストを探して debrid ライブラリに追加する、自分のリストを共有する
-- [DMM での TorBox](../dmm/torbox.md): サインイン、各プランでできること、Instant TB、Cast、Usenet リリースを TorBox Pro に送る方法
-- [Safari で DMM のボタンを使う](../dmm/safari.md): Mac、iPhone、iPad 向けにブラウザ拡張をユーザースクリプトとして使う
-- [DMM 経由の Seerr](../dmm/seerr.md)
-- [Sonarr と Radarr 用インデクサー](../dmm/sonarr-radarr-indexer.md): DMM の Torznab フィードと Newznab フィード
-- [DMM の Wanted リスト](../zurg/guides/dmm-wanted.md): **Want** を押したものを zurg が取得します
+- [サインインして、リリースを検索して追加する](../dmm/index.md)
+- [DMM で TorBox を使う](../dmm/torbox.md)
+- [ハッシュリストを共有またはインポートする](../dmm/hashlists.md)
+- [Android と Fire TV で DMM Mobile を使う](../dmm/android.md)
+- [Safari に DMM のボタンを追加する](../dmm/safari.md)
 
-## zurg
+## zurg でライブラリをセットアップする {#zurg}
 
-- [Unraid で Real-Debrid をマウントする](../zurg/setup/unraid.md)。公開されている zurg テンプレートと、読み取り専用のメディアコンテナマウントを使います
-- [Real-Debrid をドライブとしてマウントする](../zurg/guides/mount-real-debrid.md)
-- [TorBox を Jellyfin で使う](../zurg/guides/torbox-jellyfin.md)
-- [Plex で Usenet をストリーミングする](../zurg/guides/usenet-plex.md)
-- [Usenet](../zurg/guides/usenet.md)
-- [Usenet 向けの Sonarr & Radarr](../zurg/guides/sonarr-radarr.md)
-- [torrent 向けの Sonarr & Radarr](../zurg/guides/sonarr-radarr-torrents.md)
-- [Sonarr & Radarr のリスト](../zurg/guides/import-lists.md)
-- [Sonarr & Radarr 向けの zurg 検索](../zurg/guides/sonarr-radarr-fetch.md)
-- [Bazarr で字幕を使う](../zurg/guides/subtitles.md)
-- [Whisparr](../zurg/guides/whisparr.md)
-- [\_\_magic\_\_](../zurg/guides/magic.md)
-- [リネーム](../zurg/guides/renaming.md)
-- [Plex](../zurg/guides/plex.md)
-- [Docker Compose ファイル 1 つで構成する](../zurg/guides/docker-compose.md): 1 台の Linux マシン上で zurg、Plex Media Server、rex を動かします
-- [Jellyfin](../zurg/guides/jellyfin.md)
-- [Jellyfin と Emby のスキャンレポート](../zurg/guides/library-scan-report.md)
-- [Stremio アドオン](../zurg/guides/stremio.md)
-- [ウォッチリストと Seerr](../zurg/guides/acquisition.md)
-- [Plex ウォッチリスト](../zurg/guides/plex-watchlist.md)
-- [DMM の Wanted リスト](../zurg/guides/dmm-wanted.md)
-- [ローカルライブラリ](../zurg/guides/local-libraries.md)
-- [Android と Google TV](../zurg/guides/android.md)
-- [他のツールからの移行](../zurg/migrate/index.md)
+- [zurg をインストール](../zurg/setup/index.md)：[Linux](../zurg/setup/linux.md)、[Docker](../zurg/setup/docker.md)、[Unraid](../zurg/setup/unraid.md)、[macOS](../zurg/setup/macos.md)、または [Windows](../zurg/setup/windows.md) を選べます
+- [プロバイダーを追加](../zurg/providers/index.md)するか、[Usenet をセットアップ](../zurg/guides/usenet.md)します
+- [Real-Debrid をドライブとしてマウント](../zurg/guides/mount-real-debrid.md)します
+- [Docker Compose で zurg、Plex Media Server、rex を動かす](../zurg/guides/docker-compose.md)
+- [Raspberry Pi をホストに、NVIDIA Shield をプレーヤーに使う](raspberry-pi-shield.md)
 
-## rex
+## プレーヤーで視聴する {#players}
 
-- [rex よくある質問](../rex/faq.md): インストール前に
-- [rex を自分のアプリで使う](../rex/any-source.md)
-- [rex を Stremio のアドオンと使う](../rex/stremio.md)
-- [rex を zurg と使う](../rex/with-zurg.md)
-- [テレビの Plex で Debrid ライブラリを見る](../rex/debrid-plex-tv.md): ファイルを保存している Plex サーバーがなくても rex を使えます
-- [Android 版 rex](../rex/android.md): 無料です。スポンサーの方は、スマホ上で動く Plex サーバーである [zurg+rex](../zurg/guides/android.md) でも debrid と Usenet のライブラリを rex に接続できます
-- [rex で Live TV を見る](../rex/live-tv.md)
-- [rex で音楽を聴く](../rex/music.md)
-- [Plex から rex へ移行する](../rex/from-plex.md)
-- [rex を家族や友人と共有する](../rex/sharing.md)
-- [rex アドオンを作る](../rex/addons.md)
-  - [チュートリアル: ホームビデオのアドオン](../rex/addon-home-videos.md)
-  - [チュートリアル: 音楽のアドオン](../rex/addon-music.md)
-  - [チュートリアル: IPTV のアドオン](../rex/addon-iptv.md)
-  - [アドオンでさらにできること](../rex/addon-more.md)
-- [視聴履歴を取り込む](../rex/import-watched.md)
-- [rex で Kometa を使う](../rex/kometa.md)
-- [アプリがプロバイダーからダウンロードする](../rex/direct-download.md)
+### Plex
+
+- **Plex Media Server** を使う場合 — [Real-Debrid](real-debrid-plex.md)、[Usenet](../zurg/guides/usenet-plex.md)、または [Plex の設定とスキャン](../zurg/guides/plex.md)
+- **rex** を使う場合 — [Plex アプリでテレビから debrid ライブラリを見る](../rex/debrid-plex-tv.md)
+
+### Jellyfin と Emby {#jellyfin-and-emby}
+
+- [JellyfinでのTorBox](../zurg/guides/torbox-jellyfin.md) または [JellyfinでのUsenet](../zurg/guides/usenet-jellyfin.md)
+- [Jellyfinの設定](../zurg/guides/jellyfin.md) および [JellyfinとEmbyのスキャンレポート](../zurg/guides/library-scan-report.md)
+
+### Stremio
+
+- [DMM でリリースをキャストする](../dmm/stremio.md) または [Debridio と一緒に DMM Cast を使う](debridio-to-dmm-cast.md)
+- [zurg の Stremio アドオンで Usenet を検索する](../zurg/guides/stremio.md)
+
+## Plex アプリ向けに rex を動かす {#rex}
+
+- [rex のFAQ](../rex/faq.md)を読んでから、インストールしてください
+- [お使いのアプリ](../rex/any-source.md)、[Stremioアドオン](../rex/stremio.md)、または[zurg](../rex/with-zurg.md)に接続します
+- [Android 版 rex](../rex/android.md)、または[zurg+rex の Android と Google TV 向け](../zurg/guides/android.md)を起動します
+- [ライブTV](../rex/live-tv.md)や[音楽](../rex/music.md)を追加します
+- [rex を共有](../rex/sharing.md)するか、[アプリにプロバイダーから直接ダウンロード](../rex/direct-download.md)させます
+
+## 検索とリクエストを自動化する {#automation}
+
+### インデクサーとダウンロードクライアント {#indexers-and-download-clients}
+
+- [DMM をインデクサーとして追加する](../dmm/sonarr-radarr-indexer.md)、[Prowlarr でキャッシュ済みの結果を絞り込む](../dmm/prowlarr.md)、または[Torznab フィードを比較する](../dmm/torznab-comparison.md)
+- [torrent](../zurg/guides/sonarr-radarr-torrents.md) または [Usenet](../zurg/guides/sonarr-radarr.md) のダウンロードクライアントとして zurg を使う
+- [Sonarr と Radarr の検索を zurg に任せる](../zurg/guides/sonarr-radarr-fetch.md)
+- [Sonarr と Radarr でリストをフォローする](../zurg/guides/import-lists.md)
+- [Whisparr をセットアップする](../zurg/guides/whisparr.md)
+
+### ウォッチリストとリクエスト {#watchlists-and-requests}
+
+- [DMMのWantedリストを使う](../zurg/guides/dmm-wanted.md)、または[SeerrのリクエストをDMMに送る](../dmm/seerr.md)
+- [Plexのウォッチリストを接続する](../zurg/guides/plex-watchlist.md)、または[自分のインデクサーをSeerrとzurgで使う](../zurg/guides/acquisition.md)
+
+## ライブラリを整理する {#organize-your-library}
+
+- [`__magic__`でファイルを整理する](../zurg/guides/magic.md)、または[ファイルとリリースの名前を変更する](../zurg/guides/renaming.md)
+- [ローカルのdebridライブラリを書き出し・読み込みする](../zurg/guides/local-libraries.md)
+- [Bazarrで字幕を追加する](../zurg/guides/subtitles.md)、または[Kometaとrexでコレクションを作成する](../rex/kometa.md)
+
+## ツールを比較してライブラリを移行する {#migration}
+
+- [zurgと他のサーバーを比較する](../zurg/compare.md)、または[PlexでのNZBDavの代替案を比較する](nzbdav-alternatives.md)
+- [plex_debridから移行する](plex-debrid-migration.md)
+- [zurgへの移行を計画する](../zurg/migrate/index.md)。[AltMount](../zurg/migrate/altmount.md)、[decypharr](../zurg/migrate/decypharr.md)、[InfiniDysk](../zurg/migrate/infinidysk.md)、[nzbdav](../zurg/migrate/nzbdav.md)、[streamnzb](../zurg/migrate/streamnzb.md)から切り替える前に確認しておきましょう。
+- [Plexからrexに移行する](../rex/from-plex.md)、[視聴履歴を引き継ぐ](../rex/import-watched.md)
+
+## rex アドオンを作る {#build-a-rex-addon}
+
+- [アドオンの仕組みを学ぶ](../rex/addons.md)
+- チュートリアルに従って、[ホームビデオ](../rex/addon-home-videos.md)、[音楽](../rex/addon-music.md)、[IPTV](../rex/addon-iptv.md)を設定する
+- [字幕、チャプター、プレイリストを追加する](../rex/addon-more.md)
+
+## トラブルシューティングとヘルプ {#help}
+
+- [Stremioで「Torrent is being downloaded to debrid」と表示される](torrent-being-downloaded-to-debrid.md)
+- [Sonarrで「Downloaded - Waiting to Import」と表示される](sonarr-stuck-importing.md)
+- [DMM、zurg、rexのヘルプを受ける](remote-help.md)

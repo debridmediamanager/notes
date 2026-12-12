@@ -15,7 +15,7 @@ Vorteile hängen am Sponsoring. Endet es, stoppt DMM sie bei der nächsten Anfra
 | Der vollständige zurg-Quellcode | Das private Repository auf GitHub |
 | Jede Veröffentlichung mit dem Namen für rex und Plex | `dmm_api_key` in der [zurg-Konfiguration](../zurg/reference/config.md) |
 | DMM-Medieninformationen, ohne die Datei zuerst lesen zu müssen, und Sprachprüfungen, bevor eine Veröffentlichung hinzugefügt wird | Nichts darüber hinaus außer `dmm_api_key` |
-| Die `__magic__`-Ordner, die bei Aktivierung automatisch sortiert werden | [\_\_Magie\_\_](../zurg/guides/magic.md) |
+| Die `__magic__`-Ordner, die bei Aktivierung automatisch sortiert werden | [\_\_magic\_\_](../zurg/guides/magic.md) |
 | Deine DMM-Wunschliste, die von zurg abgerufen wird | [DMM-Wunschliste](../zurg/guides/dmm-wanted.md) |
 | DMM-Usenet- und Torrent-Indexer, die durchsucht werden, wenn du keine eigenen hast | `dmm_api_key` plus ein Usenet-Provider oder ein Debrid-Konto, das Torrents hinzufügen kann |
 | Veröffentlichungen, die nach der Originalsprache jedes Titels ausgewählt werden | `original` in [Audio- und Untertitelsprachen](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |

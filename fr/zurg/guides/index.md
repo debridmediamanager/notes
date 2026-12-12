@@ -1,29 +1,36 @@
-# Guides
+# guides zurg {#guides}
 
-Travailler avec la bibliothèque : Usenet, les arrs, `__magic__` et les serveurs multimédias. rex a [sa propre section](../../rex/index.md).
+Nouveau sur zurg ? [Installez-le sur votre hôte](../setup/index.md) et [ajoutez un fournisseur](../providers/index.md) d'abord.
 
-- [Monter Real-Debrid comme un lecteur](mount-real-debrid.md) : gratuit avec la version publique de zurg
-- [TorBox avec Jellyfin](torbox-jellyfin.md) : le dossier de zurg ou le plugin TB zurg
-- [Diffuser Usenet dans Plex](usenet-plex.md) : sans client de téléchargement, rien n'est téléchargé au préalable
-- [Diffuser Usenet dans Jellyfin](usenet-jellyfin.md)
-- [Usenet](usenet.md)
-- [Sonarr et Radarr pour Usenet](sonarr-radarr.md)
-- [Sonarr et Radarr pour les torrents](sonarr-radarr-torrents.md)
-- [Listes dans Sonarr et Radarr](import-lists.md)
-- [Recherches zurg pour Sonarr et Radarr](sonarr-radarr-fetch.md)
-- [Sous-titres avec Bazarr](subtitles.md)
-- [Whisparr](whisparr.md)
-- [\_\_magic\_\_](magic.md)
-- [Renommage](renaming.md)
-- [Plex](plex.md)
-- [Un seul fichier Docker Compose pour zurg, Plex et rex](docker-compose.md)
-- [Jellyfin](jellyfin.md)
-- [Rapport d'analyse de bibliothèque Jellyfin et Emby](library-scan-report.md)
-- [L'addon Stremio](stremio.md)
-- [Liste de surveillance et Seerr](acquisition.md)
-- [Liste de surveillance Plex](plex-watchlist.md)
-- [Liste de souhaits DMM](dmm-wanted.md)
-- [Bibliothèques locales](local-libraries.md)
-- [Android et Google TV](android.md)
+## Configurer la bibliothèque {#set-up-the-library}
 
-Connecter zurg à un compte se fait dans la section [Fournisseurs](../providers/index.md), avec une page par service. Mettre zurg lui-même en route se fait dans la section [Configuration](../setup/index.md), avec une page pour [Linux](../setup/linux.md), [macOS](../setup/macos.md), [Windows](../setup/windows.md) et [Docker](../setup/docker.md) sous Linux. La page Windows est un guide pas à pas, depuis zéro, de l'installation du binaire : RealDebrid avec le point de terminaison qBittorrent en premier, puis Usenet avec SABnzbd.
+- [Monter Real-Debrid comme un lecteur](mount-real-debrid.md)
+- [Connecter votre compte Usenet et ajouter des NZB](usenet.md)
+- [Lancer zurg, Plex et rex avec Docker Compose](docker-compose.md)
+- [Lancer zurg+rex sur Android et Google TV](android.md)
+
+## Connecter un lecteur {#connect-a-player}
+
+- **Plex** — [Real-Debrid dans Plex](../../guides/real-debrid-plex.md), [Usenet dans Plex](usenet-plex.md), [Paramètres de Plex et analyses](plex.md) ou [rex avec zurg](../../rex/with-zurg.md)
+- **Jellyfin et Emby** — [TorBox dans Jellyfin](torbox-jellyfin.md), [Usenet dans Jellyfin](usenet-jellyfin.md), [Paramètres de Jellyfin](jellyfin.md) ou [Rapports d'analyse de bibliothèque Jellyfin et Emby](library-scan-report.md)
+- **Stremio** — [Rechercher sur Usenet avec l'addon zurg](stremio.md)
+
+## Automatiser les recherches et les imports {#automation}
+
+- **Recherche Sonarr et Radarr.** Configurez zurg comme client de téléchargement pour les [torrents](sonarr-radarr-torrents.md) ou [Usenet](sonarr-radarr.md). [Ajoutez DMM comme indexeur](../../dmm/sonarr-radarr-indexer.md) ou [suivez une liste](import-lists.md).
+- **Recherches zurg.** [Laissez zurg trouver les releases](sonarr-radarr-fetch.md) pour les titres que vous suivez dans Sonarr et Radarr.
+- [Configurer Whisparr](whisparr.md)
+- [Dépanner un import Sonarr bloqué](../../guides/sonarr-stuck-importing.md)
+
+## Suivre les listes de suivi et les demandes {#follow-watchlists-and-requests}
+
+- [Récupérer votre liste de souhaits DMM](dmm-wanted.md)
+- [Connecter votre liste de suivi Plex](plex-watchlist.md)
+- [Utiliser vos propres indexeurs pour les listes de suivi et Seerr](acquisition.md) ou [envoyer les demandes Seerr vers DMM](../../dmm/seerr.md)
+
+## Organiser les fichiers et les sous-titres {#organize-files-and-subtitles}
+
+- [Organiser les fichiers dans `__magic__`](magic.md)
+- [Renommer une version ou un fichier](renaming.md)
+- [Exporter et importer les bibliothèques locales](local-libraries.md)
+- [Ajouter des sous-titres avec Bazarr](subtitles.md)

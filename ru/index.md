@@ -1,14 +1,18 @@
 # Заметки {#notes}
 
-Руководства и справочник по DMM, zurg и rex.
+**[Выберите свою схему](guides/choose-your-setup.md)**, если вы начинаете с нуля. Начните с приложения, в котором вы смотрите, и с аккаунтов, которые у вас уже есть.
 
-**Не знаете, какие компоненты вам нужны? [Выберите свою схему](guides/choose-your-setup.md)**: там сравниваются варианты и есть ссылки на нужное руководство.
-[Что делает каждый компонент](guides/glossary.md) объясняет каждое название в одной строке.
+## Навигация по задачам {#browse-by-task}
 
-| Проект | Что это | С чего начать |
-|---|---|---|
-| [zurg](zurg/index.md) | Одна папка для всех аккаунтов debrid и библиотек Usenet. Plex, Jellyfin и Emby читают её как обычный диск | [Настройка](zurg/setup/index.md) |
-| [rex](rex/index.md) | Медиасервер, который не хранит никаких файлов. Его могут наполнять аддоны Stremio, zurg или ваше собственное приложение | [Выберите настройку](rex/index.md) |
-| [DMM](dmm/index.md) | Поиск релизов и ведение библиотеки на вашем аккаунте debrid | [debridmediamanager.com](https://debridmediamanager.com) |
+- [Найдите релиз](dmm/index.md) или [смотрите его в Stremio](dmm/stremio.md)
+- [Используйте Plex Media Server](guides/real-debrid-plex.md) или [смотрите в приложениях Plex с rex](rex/debrid-plex-tv.md)
+- [Настройте Jellyfin с TorBox](zurg/guides/torbox-jellyfin.md) или [стримьте Usenet в Jellyfin](zurg/guides/usenet-jellyfin.md)
+- [Подключите Sonarr и Radarr](guides/index.md#automation) или [перенесите существующую медиатеку](guides/index.md#migration)
 
-[Руководства](guides/index.md) содержат все гайды, включая [помощь по zurg и rex](guides/remote-help.md).
+[Все руководства по задачам](guides/index.md) · [Глоссарий](guides/glossary.md) · [Получить помощь](guides/remote-help.md)
+
+## Навигация по проектам {#browse-by-project}
+
+- **[DMM](dmm/index.md)** находит релизы и управляет вашей debrid-библиотекой в браузере или [на Android](dmm/android.md).
+- **[zurg](zurg/index.md)** делает debrid- и Usenet-библиотеки доступными как папку. [Установите zurg](zurg/setup/index.md) или [посмотрите настройку](zurg/reference/config.md).
+- **[rex](rex/index.md)** отдаёт вашу библиотеку приложениям Plex. [Выберите источник](rex/index.md#sources) или [создайте аддон](rex/addons.md).

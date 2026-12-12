@@ -1,29 +1,36 @@
-# Guias {#guides}
+# guias do zurg {#guides}
 
-Trabalhando com a biblioteca: Usenet, os arrs, `__magic__` e servidores de mídia. O rex tem [sua própria seção](../../rex/index.md).
+Novo no zurg? [Instale-o no seu host](../setup/index.md) e [adicione um provedor](../providers/index.md) primeiro.
 
-- [Monte o Real-Debrid como um drive](mount-real-debrid.md): grátis com a build pública do zurg
-- [TorBox com Jellyfin](torbox-jellyfin.md): a pasta do zurg ou o plugin TB zurg
-- [Transmita Usenet no Plex](usenet-plex.md): sem downloader, nada é baixado antes
-- [Transmita Usenet no Jellyfin](usenet-jellyfin.md)
-- [Usenet](usenet.md)
-- [Sonarr e Radarr para Usenet](sonarr-radarr.md)
-- [Sonarr e Radarr para torrents](sonarr-radarr-torrents.md)
-- [Listas no Sonarr e Radarr](import-lists.md)
-- [Buscas do zurg para Sonarr e Radarr](sonarr-radarr-fetch.md)
-- [Legendas com o Bazarr](subtitles.md)
-- [Whisparr](whisparr.md)
-- [\_\_magic\_\_](magic.md)
-- [Renomeação](renaming.md)
-- [Plex](plex.md)
-- [Um arquivo Docker Compose para zurg, Plex e rex](docker-compose.md)
-- [Jellyfin](jellyfin.md)
-- [Relatório de varredura do Jellyfin e Emby](library-scan-report.md)
-- [O addon do Stremio](stremio.md)
-- [Lista de observação e Seerr](acquisition.md)
-- [Lista de observação do Plex](plex-watchlist.md)
-- [Lista de desejados do DMM](dmm-wanted.md)
-- [Bibliotecas locais](local-libraries.md)
-- [Android e Google TV](android.md)
+## Configurar a biblioteca {#set-up-the-library}
 
-Para apontar o zurg para uma conta, veja a seção [Provedores](../providers/index.md), com uma página para cada serviço. Para colocar o próprio zurg para rodar, veja a seção [Configuração](../setup/index.md), com uma página para cada um: [Linux](../setup/linux.md), [macOS](../setup/macos.md), [Windows](../setup/windows.md) e [Docker](../setup/docker.md) no Linux. A página do Windows é um passo a passo do zero da instalação pelo binário: primeiro o RealDebrid com o endpoint do qBittorrent, depois o Usenet com o SABnzbd.
+- [Monte o Real-Debrid como um drive](mount-real-debrid.md)
+- [Conecte sua conta Usenet e adicione NZBs](usenet.md)
+- [Rode zurg, Plex e rex com Docker Compose](docker-compose.md)
+- [Rode zurg+rex no Android e no Google TV](android.md)
+
+## Conectar um player {#connect-a-player}
+
+- **Plex** — [Real-Debrid no Plex](../../guides/real-debrid-plex.md), [Usenet no Plex](usenet-plex.md), [Configurações e varreduras do Plex](plex.md) ou [rex com zurg](../../rex/with-zurg.md)
+- **Jellyfin e Emby** — [TorBox no Jellyfin](torbox-jellyfin.md), [Usenet no Jellyfin](usenet-jellyfin.md), [Configurações do Jellyfin](jellyfin.md) ou [Relatórios de varredura da biblioteca no Jellyfin e Emby](library-scan-report.md)
+- **Stremio** — [Pesquisar Usenet com o addon zurg](stremio.md)
+
+## Automatizar buscas e importações {#automation}
+
+- **Busca no Sonarr e Radarr.** Configure o zurg como cliente de download para [torrents](sonarr-radarr-torrents.md) ou [Usenet](sonarr-radarr.md). [Adicione o DMM como indexador](../../dmm/sonarr-radarr-indexer.md) ou [siga uma lista](import-lists.md).
+- **Buscas do zurg.** [Deixe o zurg encontrar os lançamentos](sonarr-radarr-fetch.md) para os títulos que você acompanha no Sonarr e no Radarr.
+- [Configure o Whisparr](whisparr.md)
+- [Resolva uma importação travada no Sonarr](../../guides/sonarr-stuck-importing.md)
+
+## Acompanhar listas de observação e pedidos {#follow-watchlists-and-requests}
+
+- [Buscar sua lista de desejados do DMM](dmm-wanted.md)
+- [Conectar sua watchlist do Plex](plex-watchlist.md)
+- [Usar seus próprios indexadores para watchlists e Seerr](acquisition.md) ou [enviar pedidos do Seerr para o DMM](../../dmm/seerr.md)
+
+## Organizar arquivos e legendas {#organize-files-and-subtitles}
+
+- [Organize os arquivos em `__magic__`](magic.md)
+- [Renomear um lançamento ou arquivo](renaming.md)
+- [Exportar e importar bibliotecas locais](local-libraries.md)
+- [Adicionar legendas com o Bazarr](subtitles.md)

@@ -17,7 +17,7 @@ Depuis le répertoire de travail de l'instance d'export :
 +++
 
 `--provider` est le **nom** du compte configuré, y compris un nom personnalisé. Omets-le
-pour exporter toutes les copies débrid prises en charge. L'entrée peut aussi être un
+pour exporter toutes les copies debrid prises en charge. L'entrée peut aussi être un
 seul fichier de cache d'exécution, un ancien répertoire `dump/`, ou un catalogue
 portable existant. Pour une bibliothèque locale, exporte son répertoire source (`torrents/<account>`),
 ce qui conserve ses références facultatives vers d'autres fournisseurs.
@@ -69,7 +69,7 @@ Le même manifeste peut être copié dans le dossier local d'un compte AllDebrid
 
 L'appartenance au catalogue local survit à la suppression de la bibliothèque en ligne du fournisseur. Les renommages, tags, IDs IMDb et suppressions de fichiers sont sauvegardés dans les manifestes. Supprimer une release locale supprime ses documents source ; cela ne supprime pas les torrents du fournisseur. Supprimer une release ayant des copies en ligne supprime aussi ces copies en ligne, comme le fait la suppression complète normale d'une release.
 
-Les comptes locaux ne sont pas des cibles pour les watchlists, les envois de magnets ou les envois de fichiers torrent. Ajoute des entrées en important des manifestes. `add_torrents: false` permet quand même à RD/AD d'échanger une référence partagée existante, mais empêche la lecture de créer un rattachement côté fournisseur quand il en faut un.
+Les comptes locaux ne sont pas des cibles pour les listes de suivi, les envois de magnets ou les envois de fichiers torrent. Ajoute des entrées en important des manifestes. `add_torrents: false` permet quand même à RD/AD d'échanger une référence partagée existante, mais empêche la lecture de créer un rattachement côté fournisseur quand il en faut un.
 
 ## Transférer un compte en ligne vers une bibliothèque locale {#offload-an-online-account-into-a-local-library}
 
@@ -104,7 +104,7 @@ Les nouvelles releases continuent d'arriver sur `ad`. Après chaque listing comp
 
 L'ordre est fixe. Le manifeste `<hash>.zurgtorrent` est d'abord écrit dans la bibliothèque locale, la release rejoint ensuite la bibliothèque locale, et seulement après le torrent est supprimé du compte en ligne. Si le manifeste ne peut pas être écrit, rien n'est supprimé. Si la suppression échoue, la copie en ligne reste à côté de la copie locale, et le prochain rafraîchissement indique si le torrent est toujours présent. Un manifeste que la bibliothèque locale possède déjà pour la release est mis à jour sur place plutôt que réécrit deux fois. Les liens du compte en ligne qu'il contient sont rafraîchis, ses noms et modifications suivent la release telle que le montage la présente, et les liens de l'autre service sont conservés.
 
-La release quitte `__ad__` et apparaît sous `__ad-local__`. Tous les autres répertoires, y compris `__all__` et le vôtre, continuent de la lister sous le même nom. Aucun scan de serveur multimédia n'est lancé, car rien de ce qu'un serveur multimédia indexe n'a changé. Pointez Plex et les autres serveurs multimédias vers ces répertoires plutôt que vers un répertoire par compte.
+La release quitte `__ad__` et apparaît sous `__ad-local__`. Tous les autres répertoires, y compris `__all__` et les vôtres, continuent de la lister sous le même nom. Aucun scan de serveur multimédia n'est lancé, car rien de ce qu'un serveur multimédia indexe n'a changé. Pointez Plex et les autres serveurs multimédias vers ces répertoires plutôt que vers un répertoire par compte.
 
 Avec les deux entrées sur un même token, la lecture locale peut rattacher de nouveau une release au même compte (voir ci-dessous), et ce torrent apparaît alors dans le listing en ligne. zurg ne décharge jamais une release dont le torrent en ligne est un tel rattachement, ni pendant qu'une lecture locale en ajoute un, car supprimer ce torrent casserait la lecture qui vient de l'obtenir.
 

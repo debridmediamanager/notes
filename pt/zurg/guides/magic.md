@@ -20,7 +20,7 @@ Ele guarda três tipos de coisa. `__magic__/__all__` contém todas as releases q
 
 Os caminhos desta página usam o mount do Linux, `/mnt/zurg`. No macOS ele é `/Volumes/Zurg` e no Windows `Z:\`, então `/mnt/zurg/__magic__/tv` vira `/Volumes/Zurg/__magic__/tv` ou `Z:\__magic__\tv`.
 
-É isso que faz a separação funcionar. A pasta de onde o cliente importa e as pastas para onde ele importa são irmãs, então nenhuma contém a outra: uma importação manual apontada para a pasta de download não percorre a árvore da sua biblioteca, e nem o Sonarr nem o Radarr avisam sobre essa organização.
+Essa separação é justamente o objetivo. A pasta de onde o cliente importa e as pastas para onde ele importa são irmãs, então nenhuma contém a outra: uma importação manual apontada para a pasta de download não percorre a árvore da sua biblioteca, e nem o Sonarr nem o Radarr avisam sobre essa organização.
 
 Essa função vem desativada por padrão. Ative com:
 
@@ -39,7 +39,7 @@ Com `__magic__`, a importação é uma renomeação dentro de um mesmo namespace
 
 Isso só funciona se a **pasta raiz do \*arr também estiver dentro de `__magic__`**, como `/mnt/zurg/__magic__/tv`, e não em um diretório qualquer da máquina. Um movimento cujo destino está fora do namespace é um movimento entre dois sistemas de arquivos, ou seja, uma cópia de novo. O zurg recusa isso logo de cara com um `403`, em vez de deixar acontecer em silêncio. O único lugar dentro do namespace que também é recusado é o topo de `__magic__/__all__`, que é a estrutura da própria biblioteca e não um lugar para colocar arquivos. [sabnzbd.md](sonarr-radarr.md) tem as configurações exatas.
 
-Um arquivo colocado fora de `__all__` continua listado lá, e apagar algo em `__all__` apaga da conta. Por isso o zurg recusa apagar um arquivo por `__all__` ou por qualquer outra pasta da biblioteca enquanto uma colocação aqui estiver fazendo streaming dele. Apague em `__magic__`. Isso impede que um \*arr que importa a partir de `__all__` e depois limpa a pasta de download ali, como acontece com um que usa o proxy SABnzbd do DMM, apague a release que acabou de importar.
+Um arquivo colocado a partir de `__all__` continua listado lá, e apagar algo em `__all__` apaga da conta. Por isso o zurg recusa apagar um arquivo por `__all__` ou por qualquer outra pasta da biblioteca enquanto uma colocação aqui estiver fazendo streaming dele. Apague em `__magic__`. Isso impede que um \*arr que importa a partir de `__all__` e depois limpa a pasta de download ali, como acontece com um que usa o proxy SABnzbd do DMM, apague a release que acabou de importar.
 
 E o \*arr precisa acessar a pasta de download e a pasta raiz **por um único mount**. Um contêiner que recebe `__magic__/__all__` e `__magic__/tv` como dois volumes separados enxerga dois sistemas de arquivos, mesmo que ambos sejam do zurg. Assim, o kernel recusa a renomeação dentro do contêiner antes que o zurg fique sabendo, e o \*arr copia o arquivo inteiro. O zurg transforma uma cópia desse tipo em uma colocação assim que ela termina e registra `A client copied …` no log, mas o download já aconteceu. Monte um único diretório com todo o mount do zurg dentro do contêiner; veja [Um volume para a pasta de download e as pastas raiz](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
 
@@ -76,7 +76,7 @@ Dois detalhes da forma:
 - **Uma pasta envolvente única é removida.** Quase todo release é uma pasta só com tudo dentro, e essa pasta é o nome que o release já *tem*: os backends de debrid derivam o nome dele a partir dela. Então `/Show.S01/Season 01/ep1.mkv` aparece como `Show.S01/Season 01/ep1.mkv`, e não como `Show.S01/Show.S01/Season 01/ep1.mkv`. Só um nível, e só quando não há nada ao lado dela: um release com um arquivo no topo e uma pasta ao lado mantém os dois.
 - **Sem sufixos para nomes duplicados.** Eles existem para manter uma listagem achatada sem ambiguidade, e uma árvore tem diretórios para isso.
 
-Todo o resto de uma pasta de release continua igual, inclusive um arquivo: um conjunto RAR ainda pode ser navegado como diretório, agora ficando onde quer que os volumes dele estejam na árvore, e um release servido a partir de um arquivo achatado ainda lista o conteúdo desse arquivo.
+Todo o resto de uma pasta de release continua igual, inclusive um arquivo compactado: um conjunto RAR ainda pode ser navegado como diretório, agora ficando onde quer que os volumes dele estejam na árvore, e um release servido a partir de um arquivo compactado achatado ainda lista o conteúdo desse arquivo compactado.
 
 `__all__` e os filtros `directories:` continuam planos. É para eles que um servidor de mídia deve apontar, e nada neles muda.
 
@@ -131,9 +131,9 @@ Um formato falha pelo mount embutido, e somente com o padrão `union_writable: l
 ERROR : __magic__/tv/Saul: Dir.Rename error: RenameDir rmdir: object not found
 ```
 
-As linhas acabam exatamente onde você pediu: o zurg serve o novo caminho e responde 404 para o antigo. Mas o `mv` termina com código 1, e o mount continua mostrando o diretório de origem vazio, e não o destino, até que a listagem seja lida de novo. Nenhuma requisição dessa remoção chega ao zurg, então nada que o zurg faça consegue evitá-la. Mover arquivos e mover uma pasta inteira de release funciona nas duas ordens. Se você reorganiza diretórios pelo mount, defina [`union_writable: server`](../reference/config.md#rclone-settings), em que o diretório existe apenas no namespace e o rename é uma única operação no servidor. Medido com rclone 1.71.2.
+As linhas acabam exatamente onde você pediu: o zurg serve o novo caminho e responde 404 para o antigo. Mas o `mv` termina com código 1, e o mount continua mostrando o diretório de origem vazio, e não o destino, até que a listagem seja lida de novo. Nenhuma requisição dessa remoção chega ao zurg, então nada que o zurg faça consegue evitá-la. Mover arquivos e mover uma pasta inteira de release funciona nas duas ordens. Se você reorganiza diretórios pelo mount, defina [`union_writable: server`](../reference/config.md#rclone-settings), em que o diretório existe apenas no namespace e a renomeação é uma única operação no servidor. Medido com rclone 1.71.2.
 
-`rm` oculta coisas; veja [Excluir oculta, não destrói](#deleting-hides-it-does-not-destroy).
+`rm` oculta coisas; veja [Apagar oculta, não destrói](#deleting-hides-it-does-not-destroy).
 
 ## `__movies__` e `__shows__`, ordenados por título {#__movies__-and-__shows__-sorted-by-title}
 
@@ -165,7 +165,7 @@ Aponte cada biblioteca para a sua própria pasta, nunca para o próprio `__magic
 ### O que faz {#what-it-does}
 
 - **O filme ou a série é o que o DMM diz que é**, nunca uma regra de pasta. Um filme que veio dentro de um pacote de série é arquivado como esse filme.
-- **Cada lançamento de uma série vai para uma pasta**, com temporadas e episódios numerados do jeito que o TMDB numera, a ordem que o Plex usa por padrão. Anime numerado pela sequência de exibição vai para a sua temporada: `Detective Conan - 1194` é S01E1194.
+- **Cada lançamento de uma série vai para uma mesma pasta**, com temporadas e episódios numerados do jeito que o TMDB numera, a ordem que o Plex usa por padrão. Anime numerado pela sequência de exibição vai para a sua temporada: `Detective Conan - 1194` é S01E1194.
 - **O id do TMDB fica na pasta, em todos os nomes de arquivo e no `.nfo`**, para que cada player o encontre onde procura: o Plex na pasta, o Kodi no `.nfo` e os players que leem apenas nomes de arquivo, no nome do arquivo.
 - **Uma cópia por título.** Quando dois lançamentos são o mesmo episódio ou filme, o melhor é arquivado, pela resolução e depois pelo tamanho; o outro fica em `__all__`.
 - **Extras e amostras ficam em `__all__`**, assim como qualquer coisa que o DMM não tenha identificado. Um lançamento só é arquivado depois que o DMM o identifica.
@@ -311,13 +311,13 @@ Uma última linha incompleta, por causa de uma queda de energia, é descartada e
 
 Útil se você mexer no namespace via WebDAV diretamente; o mount cuida de tudo isso para você.
 
-| Code | Meaning |
+| Código | Significado |
 |---|---|
 | `201` | MOVE, MKCOL ou PUT criou algo |
 | `204` | DELETE, ou um PUT que substituiu um sidecar |
 | `400` | um caminho que este namespace não consegue armazenar, ou um header `Destination` ausente ou ilegível |
 | `403` | um destino fora de `__magic__` ou dentro de `__movies__`, `__shows__` ou `__anime__`, um caminho para o qual a biblioteca responde, um caminho que passa por um arquivo, o próprio `__magic__`, ou uma tabela somente leitura |
-| `404` | não há nada ali (um DELETE de algo inexistente ainda responde `204`), ou um MOVE de dentro de um arquivo morto que não tem mais a entrada |
+| `404` | não há nada ali (um DELETE de algo inexistente ainda responde `204`), ou um MOVE de dentro de um arquivo compactado que não tem mais a entrada |
 | `405` | MKCOL onde algo já existe, ou PUT sobre um diretório |
 | `409` | pai ausente, diretório não vazio, um destino ocupado com `Overwrite: T`, ou um MOVE de dentro de um arquivo que não abre |
 | `412` | destino ocupado com `Overwrite: F` |

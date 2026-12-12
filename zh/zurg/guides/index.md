@@ -1,29 +1,36 @@
-# 指南 {#guides}
+# zurg 指南 {#guides}
 
-处理资料库：Usenet、Arr 系列工具、`__magic__` 以及媒体服务器。rex 有[自己的章节](../../rex/index.md)。
+第一次接触 zurg?请先[在你的主机上安装它](../setup/index.md),再[添加一个提供商](../providers/index.md)。
 
-- [将 Real-Debrid 挂载为驱动器](mount-real-debrid.md)：使用 zurg 的公开版本，免费
-- [TorBox 配合 Jellyfin](torbox-jellyfin.md)：zurg 的文件夹或 TB zurg 插件
-- [在 Plex 中串流 Usenet](usenet-plex.md)：无需下载器，也无需先下载任何内容
-- [在 Jellyfin 中串流 Usenet](usenet-jellyfin.md)
-- [Usenet](usenet.md)
-- [用于 Usenet 的 Sonarr 与 Radarr](sonarr-radarr.md)
-- [用于种子的 Sonarr 与 Radarr](sonarr-radarr-torrents.md)
-- [Sonarr 与 Radarr 中的列表](import-lists.md)
-- [用于 Sonarr 与 Radarr 的 zurg 搜索](sonarr-radarr-fetch.md)
+## 设置媒体库 {#set-up-the-library}
+
+- [将 Real-Debrid 挂载为驱动器](mount-real-debrid.md)
+- [连接你的 Usenet 账户并添加 NZB](usenet.md)
+- [使用 Docker Compose 运行 zurg、Plex 和 rex](docker-compose.md)
+- [在 Android 和 Google TV 上运行 zurg+rex](android.md)
+
+## 连接播放器 {#connect-a-player}
+
+- **Plex** — [Real-Debrid 在 Plex 中使用](../../guides/real-debrid-plex.md)、[Usenet 在 Plex 中使用](usenet-plex.md)、[Plex 设置与扫描](plex.md)，或 [rex 配合 zurg](../../rex/with-zurg.md)
+- **Jellyfin 和 Emby** — [TorBox 在 Jellyfin 中使用](torbox-jellyfin.md)、[Usenet 在 Jellyfin 中使用](usenet-jellyfin.md)、[Jellyfin 设置](jellyfin.md)，或 [Jellyfin 和 Emby 扫描报告](library-scan-report.md)
+- **Stremio** — [使用 zurg 插件搜索 Usenet](stremio.md)
+
+## 自动搜索和导入 {#automation}
+
+- **Sonarr 和 Radarr 搜索。** 将 zurg 设置为 [torrents](sonarr-radarr-torrents.md) 或 [Usenet](sonarr-radarr.md) 的下载客户端。[将 DMM 添加为索引器](../../dmm/sonarr-radarr-indexer.md)或[关注列表](import-lists.md)。
+- **zurg 搜索。** [让 zurg 为你在 Sonarr 和 Radarr 中追踪的剧集和电影查找资源](sonarr-radarr-fetch.md)。
+- [设置 Whisparr](whisparr.md)
+- [排查 Sonarr 导入卡住的问题](../../guides/sonarr-stuck-importing.md)
+
+## 关注观看列表和请求 {#follow-watchlists-and-requests}
+
+- [获取你的 DMM Wanted 列表](dmm-wanted.md)
+- [连接你的 Plex 观看列表](plex-watchlist.md)
+- [为观看列表和 Seerr 使用你自己的 索引器](acquisition.md)，或者[把 Seerr 请求发送到 DMM](../../dmm/seerr.md)
+
+## 整理文件和字幕 {#organize-files-and-subtitles}
+
+- [在 `__magic__` 中整理文件](magic.md)
+- [重命名发布或文件](renaming.md)
+- [导出和导入本地库](local-libraries.md)
 - [使用 Bazarr 添加字幕](subtitles.md)
-- [Whisparr](whisparr.md)
-- [\_\_magic\_\_](magic.md)
-- [重命名](renaming.md)
-- [Plex](plex.md)
-- [用于 zurg、Plex 和 rex 的单个 Docker Compose 文件](docker-compose.md)
-- [Jellyfin](jellyfin.md)
-- [Jellyfin 与 Emby 扫描报告](library-scan-report.md)
-- [Stremio 插件](stremio.md)
-- [Watchlist 与 Seerr](acquisition.md)
-- [Plex 观看列表](plex-watchlist.md)
-- [DMM Wanted 列表](dmm-wanted.md)
-- [本地资料库](local-libraries.md)
-- [Android 与 Google TV](android.md)
-
-将 zurg 连接到账户请参阅[服务商](../providers/index.md)章节，其中每个服务都有单独的页面。要让 zurg 本身运行起来，请参阅[安装](../setup/index.md)章节，其中包括[Linux](../setup/linux.md)、[macOS](../setup/macos.md)、[Windows](../setup/windows.md)以及 Linux 上的 [Docker](../setup/docker.md) 各自的页面。Windows 页面是一份从零开始的二进制安装指南，先配置 RealDebrid 与 qBittorrent 端点，然后配置 Usenet 与 SABnzbd。

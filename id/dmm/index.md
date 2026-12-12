@@ -1,10 +1,10 @@
 # Apa itu DMM dan bagaimana cara memakainya? {#what-is-dmm-and-how-do-i-use-it}
 
-[Debrid Media Manager](https://debridmediamanager.com) (DMM) adalah situs web gratis untuk mencari film dan serial lalu menambahkannya ke akun debrid Anda: Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud, atau Debrid-Link. Anda masuk dengan akun tersebut, mencari judul, lalu menekan **Instant RD** (atau tombol layanan Anda) pada sebuah rilis. Judul itu langsung masuk ke pustaka Anda dan siap ditonton dari DMM, di Stremio atau Kodi, atau di Plex melalui [zurg](../zurg/index.md).
+[Debrid Media Manager](https://debridmediamanager.com) (DMM) adalah situs gratis untuk mencari film dan serial lalu menambahkannya ke akun debrid kamu: Real-Debrid, AllDebrid, TorBox, Premiumize, Offcloud, atau Debrid-Link. Kamu masuk dengan akun tersebut, cari judulnya, lalu tekan **Instant RD** (atau tombol layanan kamu) pada sebuah rilis. Judulnya langsung masuk ke library kamu dan siap ditonton dari DMM, di Stremio atau Kodi, atau di Plex melalui [zurg](../zurg/index.md).
 
-DMM adalah perangkat lunak open source dan tidak bagian dari Real-Debrid maupun layanan lain. File tetap berada di layanan debrid Anda.
+DMM bersifat open source dan tidak berafiliasi dengan Real-Debrid maupun layanan lain. File tetap tersimpan di layanan debrid kamu.
 
-[Coba DMM Mobile di Android](android.md) untuk menjelajahi dan memutar pustaka Anda di ponsel, tablet, atau TV.
+[Coba DMM Mobile di Android](android.md) untuk menjelajahi dan memutar library kamu di ponsel, tablet, atau TV. Sudah masuk? [Langsung ke panduan untuk pemutar, daftar, dan otomatisasi](#where-to-go-next).
 
 ## Tonton panduan satu menit {#watch-the-one-minute-walkthrough}
 
@@ -65,25 +65,31 @@ Tekan **Library** di halaman utama. Di sana tercantum semua yang ada di akun yan
 
 ## Langkah selanjutnya {#where-to-go-next}
 
-- [DMM di Stremio](stremio.md): tonton apa pun yang kamu temukan di Stremio dengan addon DMM Cast.
-- [Coba DMM Cast bersama Debridio](../guides/debridio-to-dmm-cast.md) untuk memilih rilis tertentu di Stremio sambil tetap memakai addon penemuan kamu.
-- [Daftar hash](hashlists.md): tambahkan seluruh library bersama ke milikmu, atau bagikan milikmu sendiri.
-- [TorBox di DMM](torbox.md): paket TorBox mana yang melakukan apa di DMM, dan cara mengirim rilis Usenet ke TorBox Pro.
-- [Hasil cached di Prowlarr](prowlarr.md) bersama Sonarr dan Radarr
-- [Bandingkan feed Torznab](torznab-comparison.md) dengan memakai empat film terbuka
-- [Indexer untuk Sonarr dan Radarr](sonarr-radarr-indexer.md): feed Torznab dan Newznab milik DMM, dengan zurg sebagai download client.
-- ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md): arti layar itu di Stremio dan cara DMM menunjukkan apa yang sudah cached.
-- [Tombol DMM di Safari](safari.md): ekstensi browser menambahkan tombol DMM ke IMDb, Trakt dan situs film serta serial lainnya.
+### Kelola pustaka Anda {#manage-your-library}
 
-DMM juga melayani proyek-proyek lain:
+- [TorBox di DMM](torbox.md) membahas paket, Instant TB, dan Usenet di TorBox Pro.
+- [Bagikan atau impor daftar hash](hashlists.md) untuk menambahkan kumpulan rilis sekaligus.
+- [Tambahkan tombol DMM ke Safari](safari.md) di IMDb, Trakt, dan situs lainnya.
 
-- **zurg** menanyakan ke DMM film atau episode apa setiap file itu. Sponsor mendapatkan API key DMM dari [gatekeeper](https://gatekeeper.debridmediamanager.com/). Tanpa itu zurg mengandalkan nama file dan lebih sedikit judul yang cocok. [rex dengan zurg](../rex/with-zurg.md#why-dmm-places-the-files) menjelaskan perbedaannya.
-- **Sonarr Radarr dan Prowlarr** dapat mencari di DMM sebagai indexer torrent Torznab atau indexer Usenet Newznab. Keduanya memerlukan sponsorship yang aktif dan API key DMM. Atur di halaman [Torznab](https://debridmediamanager.com/torznab) dan [Newznab](https://debridmediamanager.com/newznab). [Indexer untuk Sonarr dan Radarr](sonarr-radarr-indexer.md) memandu langkah-langkahnya.
-- **Daftar keinginan kamu**: tekan **Want** atau ikuti daftar Trakt, MDBList, TMDB atau Simkl. zurg akan mengambilnya beserta episode baru saat tayang. Memerlukan sponsorship. Lihat [daftar keinginan DMM](../zurg/guides/dmm-wanted.md).
-- **Seerr Overseerr dan Jellyseerr** dapat memakai DMM sebagai Radarr dan Sonarr. Permintaan kemudian masuk ke daftar keinginan kamu agar diambil oleh zurg. Memerlukan sponsorship. Lihat [Seerr melalui DMM](seerr.md).
+### Tonton di Stremio {#watch-in-stremio}
+
+- [Pasang DMM Cast](stremio.md) untuk memutar rilis yang Anda pilih di DMM.
+- [Coba DMM Cast bersama Debridio](../guides/debridio-to-dmm-cast.md) untuk tetap menggunakan addon penemuan Anda.
+- [“Torrent is being downloaded to debrid”](../guides/torrent-being-downloaded-to-debrid.md) menjelaskan layar hijau dan cara menemukan rilis yang sudah di-cache.
+
+### Otomatiskan pencarian dan permintaan {#automate-searches-and-requests}
+
+- [Tambahkan DMM sebagai indexer Sonarr atau Radarr](sonarr-radarr-indexer.md) dengan zurg sebagai download client.
+- [Cari hasil yang sudah ter-cache di Prowlarr](prowlarr.md) atau [bandingkan feed Torznab](torznab-comparison.md).
+- [Gunakan daftar keinginan DMM](../zurg/guides/dmm-wanted.md) agar zurg mengambil judul yang kamu tandai dengan **Want** atau yang kamu ikuti di Trakt, MDBList, TMDB atau Simkl.
+- [Hubungkan Seerr, Overseerr atau Jellyseerr](seerr.md) untuk mengirim permintaan ke daftar keinginan kamu.
+
+Indexer, daftar keinginan, dan integrasi Seerr memerlukan sponsorship yang aktif. Gunakan API key DMM kamu untuk feed [Torznab](https://debridmediamanager.com/torznab) dan [Newznab](https://debridmediamanager.com/newznab). [Apa yang didapat dari sponsorship](../guides/sponsorship.md) berisi daftar fitur dan tempat mengaturnya.
+
+### Cara DMM bekerja dengan zurg dan rex {#how-dmm-works-with-zurg-and-rex}
+
+- **zurg** meminta DMM untuk memberi tahu film atau episode mana setiap file. Sponsor mendapatkan kunci API DMM dari [gatekeeper](https://gatekeeper.debridmediamanager.com/). Tanpa kunci ini, zurg hanya mengandalkan nama file sehingga lebih sedikit judul yang cocok. [rex dengan zurg](../rex/with-zurg.md#why-dmm-places-the-files) menjelaskan perbedaannya.
 - **rex-direct** memberi rex yang sudah diklaim alamat dan sertifikatnya sendiri. Lihat [rex-direct](../rex/any-source.md#rex-direct).
-
-Semua yang dibuka oleh sponsorship dan tempat setiap hal diatur ada di [Apa yang didapat dari sponsorship](../guides/sponsorship.md).
 
 ## Ketika ada yang salah {#when-something-is-wrong}
 
