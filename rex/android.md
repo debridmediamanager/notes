@@ -1,7 +1,7 @@
 ---
 label: rex for Android
 icon: device-mobile
-order: 93
+order: 89
 ---
 
 # rex for Android

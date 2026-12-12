@@ -1,7 +1,7 @@
 ---
 label: Sponsorship
 icon: heart
-order: 40
+order: 75
 ---
 
 # What a sponsorship gives you

@@ -1,5 +1,5 @@
 ---
-label: Being downloaded to debrid
+label: Stremio download message
 icon: download
 order: 50
 description: "What the green 'Torrent is being downloaded to debrid...' screen in Stremio means, how long it takes and what to do about it."

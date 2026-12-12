@@ -1,7 +1,7 @@
 ---
 label: Watchlist and Seerr
 icon: inbox
-order: 58
+order: 71
 ---
 
 # Acquisition sources

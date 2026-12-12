@@ -1,7 +1,7 @@
 ---
-label: Jellyfin
+label: Jellyfin settings and scans
 icon: device-camera-video
-order: 50
+order: 83
 ---
 
 # Jellyfin Features & Capabilities

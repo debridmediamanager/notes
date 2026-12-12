@@ -1,7 +1,7 @@
 ---
 label: Usenet in Plex
 icon: broadcast
-order: 89
+order: 87
 description: "How to stream Usenet in Plex without downloading: zurg reads each release straight from your Usenet provider while Plex plays it. Drop NZBs into zurg's nzbs folder, or get them from DMM's Usenet tab and Newznab feed. For DMM sponsors."
 ---
 

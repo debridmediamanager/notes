@@ -1,7 +1,7 @@
 ---
 label: Real-Debrid API token
 icon: key
-order: 45
+order: 80
 description: "Where to get your Real-Debrid API token (real-debrid.com/apitoken), where DMM and zurg take it, and what 'bad_token', 'permission_denied' and the other Real-Debrid errors mean."
 ---
 

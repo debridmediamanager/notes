@@ -1,7 +1,7 @@
 ---
 label: Music with rex
 icon: unmute
-order: 88
+order: 85
 ---
 
 # Music with rex

@@ -1,7 +1,7 @@
 ---
 label: Move from plex_debrid
 icon: arrow-switch
-order: 47
+order: 54
 description: "Move from plex_debrid without losing your existing Plex library. Test zurg in a second library and decide separately how to handle watchlist requests."
 ---
 

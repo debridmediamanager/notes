@@ -1,7 +1,7 @@
 ---
 label: TorBox with Jellyfin
 icon: device-camera-video
-order: 52
+order: 85
 description: "Connect TorBox to Jellyfin 12 without a mount, or share zurg’s folder through Docker. Check Fire TV playback, local disk use and 429 errors during scans."
 ---
 

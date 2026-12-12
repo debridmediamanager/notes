@@ -1,7 +1,7 @@
 ---
 label: Real-Debrid in Plex
 icon: play
-order: 48
+order: 65
 description: "Use Real-Debrid with Plex Media Server and a mounted drive, or keep the Plex apps without rclone by running rex with a library source."
 ---
 

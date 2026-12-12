@@ -1,7 +1,7 @@
 ---
 label: Hash lists
 icon: rocket
-order: 80
+order: 93
 description: "What a DMM hash list is, where to find shared ones, how to add a list's releases to your own debrid library, and how to share your own library as a hash list."
 ---
 

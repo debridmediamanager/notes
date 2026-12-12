@@ -1,7 +1,7 @@
 ---
 label: Plex watchlist
 icon: eye
-order: 57
+order: 72
 ---
 
 # Plex watchlist acquisition

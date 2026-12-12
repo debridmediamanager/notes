@@ -1,7 +1,7 @@
 ---
 label: Live TV with rex
 icon: broadcast
-order: 89
+order: 86
 ---
 
 # Live TV with rex

@@ -1,7 +1,7 @@
 ---
 label: NZBDav alternatives for Plex
 icon: graph
-order: 45
+order: 55
 description: "Compare NZBDav, AltMount, InfiniDysk and zurg for Usenet in Plex. See measured first reads, seeks and sustained speeds, and how to test the bottleneck in your own setup."
 ---
 

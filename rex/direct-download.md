@@ -1,7 +1,7 @@
 ---
 label: Apps download from your provider
 icon: download
-order: 55
+order: 82
 ---
 
 # Apps download from your provider

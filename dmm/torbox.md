@@ -1,7 +1,7 @@
 ---
 label: TorBox in DMM
 icon: package
-order: 85
+order: 95
 description: "How to use TorBox in Debrid Media Manager: signing in with your API key, what the free plan can't do, Instant TB results, the library, Cast, sending Usenet releases to TorBox Pro and the errors you may see."
 ---
 

@@ -1,7 +1,7 @@
 ---
 label: Usenet for beginners
 icon: broadcast
-order: 48
+order: 85
 description: "Usenet with zurg for beginners: what a provider, an indexer and an NZB are, what you actually need to buy, how zurg plays a release without downloading it and where DMM's Usenet tab fits."
 ---
 

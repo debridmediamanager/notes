@@ -1,7 +1,7 @@
 ---
 label: Docker Compose
 icon: container
-order: 62
+order: 89
 description: "One tested docker-compose.yml that runs zurg, Plex Media Server and rex on one Linux machine, from install to playing in Plex, with fixes for the errors people hit."
 ---
 

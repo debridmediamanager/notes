@@ -1,7 +1,7 @@
 ---
 label: Move from Plex to rex
 icon: arrow-switch
-order: 87
+order: 88
 ---
 
 # Move from Plex to rex

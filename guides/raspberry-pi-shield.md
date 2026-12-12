@@ -1,7 +1,7 @@
 ---
 label: Raspberry Pi and NVIDIA Shield
 icon: device-desktop
-order: 46
+order: 70
 description: "Check the ARM64 zurg download on a 64-bit Raspberry Pi and choose where Plex should run when you watch on an NVIDIA Shield."
 ---
 

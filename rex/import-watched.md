@@ -1,7 +1,7 @@
 ---
 label: Bring your watch history
 icon: history
-order: 85
+order: 87
 ---
 
 # Bring your watch history to rex

@@ -1,7 +1,7 @@
 ---
 label: Kometa with rex
 icon: image
-order: 60
+order: 84
 ---
 
 # Kometa with rex

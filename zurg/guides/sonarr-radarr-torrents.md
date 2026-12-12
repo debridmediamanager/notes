@@ -1,7 +1,7 @@
 ---
 label: Sonarr & Radarr for torrents
 icon: download
-order: 78
+order: 80
 ---
 
 # Sonarr and Radarr with torrents, step by step

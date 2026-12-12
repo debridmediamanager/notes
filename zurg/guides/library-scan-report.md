@@ -1,7 +1,7 @@
 ---
 label: Jellyfin and Emby scan report
 icon: checklist
-order: 49
+order: 82
 ---
 
 # Jellyfin and Emby scan report

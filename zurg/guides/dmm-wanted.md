@@ -1,7 +1,7 @@
 ---
 label: DMM wanted list
 icon: bookmark
-order: 56
+order: 73
 ---
 
 # Fetch what you want from DMM

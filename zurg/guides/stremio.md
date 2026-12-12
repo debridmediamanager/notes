@@ -1,7 +1,7 @@
 ---
-label: Stremio addon
+label: Stremio addon for Usenet
 icon: device-desktop
-order: 55
+order: 81
 ---
 
 # The Stremio addon

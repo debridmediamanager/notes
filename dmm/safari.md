@@ -1,7 +1,7 @@
 ---
 label: DMM buttons in Safari
 icon: browser
-order: 20
+order: 82
 ---
 
 # DMM buttons in Safari

@@ -1,7 +1,7 @@
 ---
 label: Usenet in Jellyfin
 icon: broadcast
-order: 88
+order: 84
 description: "Stream Usenet in Jellyfin without downloading a whole release. Choose the NZB zurg plugin for Jellyfin 12 or mount a folder for several apps."
 ---
 

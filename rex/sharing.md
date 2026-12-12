@@ -1,7 +1,7 @@
 ---
 label: Share rex
 icon: people
-order: 86
+order: 83
 ---
 
 # Share rex with family and friends

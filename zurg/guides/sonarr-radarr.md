@@ -1,7 +1,7 @@
 ---
 label: Sonarr & Radarr for Usenet
 icon: arrow-switch
-order: 80
+order: 79
 ---
 
 # Sonarr and Radarr, step by step

@@ -1,7 +1,7 @@
 ---
-label: Plex
+label: Plex settings and scans
 icon: play
-order: 60
+order: 86
 ---
 
 # Plex Features & Capabilities

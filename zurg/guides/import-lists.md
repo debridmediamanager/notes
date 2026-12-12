@@ -1,7 +1,7 @@
 ---
 label: Lists in Sonarr & Radarr
 icon: list-unordered
-order: 76
+order: 78
 ---
 
 # Following a list in Sonarr and Radarr

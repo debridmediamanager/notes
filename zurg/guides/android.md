@@ -1,7 +1,7 @@
 ---
-label: Android and Google TV
+label: zurg+rex for Android and TV
 icon: device-mobile
-order: 40
+order: 88
 ---
 
 # zurg+rex for Android and Google TV

@@ -1,7 +1,7 @@
 ---
 label: Mount Real-Debrid as a drive
 icon: database
-order: 66
+order: 95
 description: "How to mount Real-Debrid as a drive with zurg, free for Real-Debrid: your library as a folder on Linux, a Z: drive on Windows, or a Docker mount. Plex, Jellyfin and Infuse read it like any disk and nothing is downloaded first."
 ---
 

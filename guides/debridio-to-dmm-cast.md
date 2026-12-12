@@ -1,6 +1,7 @@
 ---
 label: Try DMM Cast alongside Debridio
 icon: play
+order: 60
 description: Choose a release on DMM and find it in Stremio alongside your usual search results.
 ---
 

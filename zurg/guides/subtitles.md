@@ -1,7 +1,7 @@
 ---
 label: Subtitles with Bazarr
 icon: comment
-order: 75
+order: 40
 ---
 
 # Subtitles with Bazarr

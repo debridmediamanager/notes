@@ -1,7 +1,7 @@
 ---
 label: DMM
 icon: search
-order: 70
+order: 90
 description: "What Debrid Media Manager (DMM) is and how to use it: sign in with your debrid service, search a movie or show, add a release to your library and play it."
 ---
 
@@ -11,7 +11,7 @@ description: "What Debrid Media Manager (DMM) is and how to use it: sign in with
 
 DMM is open source and not part of Real-Debrid or any other service. The files stay with your debrid service.
 
-[Try DMM Mobile on Android](android.md) to browse and play your library on a phone, tablet or TV.
+[Try DMM Mobile on Android](android.md) to browse and play your library on a phone, tablet or TV. Already signed in? [Skip to the guides for players, lists and automation](#where-to-go-next).
 
 ## Watch the one-minute walkthrough
 
@@ -72,25 +72,31 @@ Press **Library** on the home page. It lists everything in the accounts you sign
 
 ## Where to go next
 
-- [DMM in Stremio](stremio.md): watch what you find in Stremio with the DMM Cast addon.
-- [Try DMM Cast alongside Debridio](../guides/debridio-to-dmm-cast.md) to pick a specific release in Stremio while keeping your discovery addon.
-- [Hash lists](hashlists.md): add a whole shared library to yours, or share your own.
-- [TorBox in DMM](torbox.md): which TorBox plan does what in DMM, and sending Usenet releases to TorBox Pro.
-- [Cached results in Prowlarr](prowlarr.md) with Sonarr and Radarr
-- [Compare Torznab feeds](torznab-comparison.md) using four open films
-- [Indexer for Sonarr and Radarr](sonarr-radarr-indexer.md): DMM's Torznab and Newznab feeds, with zurg as the download client.
-- ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md): what that screen in Stremio means and how DMM shows what's cached.
-- [DMM buttons in Safari](safari.md): the browser extension adds a DMM button to IMDb, Trakt and other movie and TV sites.
+### Manage your library
 
-DMM also serves the other projects:
+- [TorBox in DMM](torbox.md) covers plans, Instant TB and Usenet on TorBox Pro.
+- [Share or import hash lists](hashlists.md) to add a collection of releases at once.
+- [Add DMM buttons to Safari](safari.md) on IMDb, Trakt and other sites.
+
+### Watch in Stremio
+
+- [Install DMM Cast](stremio.md) to play a release you chose in DMM.
+- [Try DMM Cast alongside Debridio](../guides/debridio-to-dmm-cast.md) to keep your discovery addon.
+- [“Torrent is being downloaded to debrid”](../guides/torrent-being-downloaded-to-debrid.md) explains the green screen and how to find a cached release.
+
+### Automate searches and requests
+
+- [Add DMM as a Sonarr or Radarr indexer](sonarr-radarr-indexer.md) with zurg as the download client.
+- [Find cached results in Prowlarr](prowlarr.md) or [compare Torznab feeds](torznab-comparison.md).
+- [Use the DMM wanted list](../zurg/guides/dmm-wanted.md) to have zurg fetch titles you mark with **Want** or follow on Trakt, MDBList, TMDB or Simkl.
+- [Connect Seerr, Overseerr or Jellyseerr](seerr.md) to send requests to your wanted list.
+
+The indexers, wanted list and Seerr integration require an active sponsorship. Use your DMM API key for the [Torznab](https://debridmediamanager.com/torznab) and [Newznab](https://debridmediamanager.com/newznab) feeds. [What a sponsorship gives you](../guides/sponsorship.md) lists the features and where to set them up.
+
+### How DMM works with zurg and rex
 
 - **zurg** asks DMM which movie or episode each file is. A sponsor gets the DMM API key from [gatekeeper](https://gatekeeper.debridmediamanager.com/). Without it zurg relies on file names and fewer titles match. [rex with zurg](../rex/with-zurg.md#why-dmm-places-the-files) explains the difference.
-- **Sonarr Radarr and Prowlarr** can search DMM as a Torznab torrent indexer or Newznab Usenet indexer. Both need an active sponsorship and the DMM API key. Set them up on the [Torznab](https://debridmediamanager.com/torznab) and [Newznab](https://debridmediamanager.com/newznab) pages. [Indexer for Sonarr and Radarr](sonarr-radarr-indexer.md) walks through it.
-- **Your wanted list**: press **Want** or follow a Trakt, MDBList, TMDB or Simkl list. zurg fetches it and new episodes as they air. Sponsorship required. See [DMM wanted list](../zurg/guides/dmm-wanted.md).
-- **Seerr Overseerr and Jellyseerr** can use DMM as Radarr and Sonarr. Requests then land on your wanted list for zurg to fetch. Sponsorship required. See [Seerr through DMM](seerr.md).
 - **rex-direct** gives a claimed rex its own address and certificate. See [rex-direct](../rex/any-source.md#rex-direct).
-
-Everything a sponsorship opens and where each thing is set up is on [What a sponsorship gives you](../guides/sponsorship.md).
 
 ## When something is wrong
 
