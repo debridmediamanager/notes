@@ -29,6 +29,9 @@ jobs:
       - name: The Android guide keeps the APK download free of sign-in
         run: python3 checks/public_apk.py
 
+      - name: Translations survive a push that lands during the build
+        run: bash checks/test_keep_translations.sh
+
       - name: Translator self-test
         run: python3 i18n/test_translate.py
 
@@ -47,13 +50,7 @@ jobs:
           [ "$code" -eq 0 ] || [ "$code" -ge 3 ]
 
       - name: Keep the translations
-        run: |
-          git add i18n/cache
-          git diff --cached --quiet && exit 0
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "chore: translations for ${GITHUB_SHA::8}"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
-          exit 1
+        run: bash i18n/keep_translations.sh
 
       # Cloudflare Pages serves the retype branch.
       - name: Publish to the retype branch
