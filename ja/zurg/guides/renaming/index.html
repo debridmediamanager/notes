@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429794241">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850430170907">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850429794241" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850430170907" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429794241" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850430170907" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429794241" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429794241" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850430170907" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850430170907" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -464,7 +464,7 @@
 </doc-tab>
 </doc-tabs>
 <p>どちらのレベルでもリネームできます。</p>
-<retype-table copy-text="| リネーム | 保存名 |
+<retype-table copy-text="| リネーム | 保存形式 |
 |---|---|
 | リリースのフォルダ | `Torrent.Rename` |
 | リリース内のファイル | `File.Rename` |">
@@ -473,7 +473,7 @@
 <thead>
 <tr>
 <th>リネーム</th>
-<th>保存名</th>
+<th>保存形式</th>
 </tr>
 </thead>
 <tbody>
@@ -544,7 +544,7 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 <p>マウント経由で <code translate="no" v-pre>clear-rename</code> に相当するものはありません。元の名前に戻す名前変更は、その名前を保存するだけで、上書きを削除するわけではありません。</p>
 <h3 id="the-season-fix">シーズンの修正</h3>
 <p><code translate="no" v-pre>GET /torrents/season-fix/plan</code> と <code translate="no" v-pre>POST /torrents/season-fix/apply</code> は、Plex 自身のエピソードマッチングを使ってファイル名を一括で変更する機能です。ファイルの番号の付け方が解析できないリリース向けに用意されています。plan は読み取り専用で、ファイルごとにスキップされた理由を表示します。apply では「すべて適用」フラグではなく、ハッシュの明示的なリストを渡します。確認したものだけを適用できるようにするためです。</p>
-<h2 id="what-a-rename-survives">名前変更で残るもの</h2>
+<h2 id="what-a-rename-survives">名前変更が失われずに残る場面</h2>
 <p>保存された名前はリリース自体に紐づいていて、その <code translate="no" v-pre>.zurgtorrent</code> にシリアライズされるため、次の場合も保持されます:</p>
 <ul>
 <li><strong>ライブラリの更新</strong>。プロバイダーのリストからリリースのファイルエントリを作り直す更新も含みます。</li>
@@ -553,7 +553,7 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 <li><strong>プロバイダーが裏側でトレント名を変更した場合</strong>。Real-Debrid はこれを行います。</li>
 </ul>
 <p>名前は持ち運びもできます。エクスポートした <code translate="no" v-pre>.zurgtorrent</code> にはリネームも含まれるため、<a href="../local-libraries/">ローカルライブラリ</a> は付けた名前のまま届きます。</p>
-<p>保存された名前が残らないのは <code translate="no" v-pre>ignore_renames: true</code> を設定したときだけです。これはこのキーの目的そのものです。zurg は保存済みの名前をすべて無視して計算された名前を表示し、マウント経由での新しいリネームも受け付けなくなります。リネームは削除されるのではなく無視されるだけなので、この設定を元に戻すとリネームも戻ります。</p>
+<p>ただし、保存された名前は <code translate="no" v-pre>ignore_renames: true</code> を設定すると残りません。これはこのキーの目的そのものです。zurg は保存済みの名前をすべて無視して計算された名前を表示し、マウント経由での新しいリネームも受け付けなくなります。リネームは削除されるのではなく無視されるだけなので、この設定を元に戻すとリネームも戻ります。</p>
 <h2 id="what-a-rename-changes-around-it">名前変更の前後で変わるもの</h2>
 <p>リネームは「ビュー」の変更にすぎませんが、その上にいくつかのものが作られていて、それらもリネームに合わせて更新されます。</p>
 <ul>
@@ -564,8 +564,8 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 <li><strong>SABnzbd と qBittorrent のエンドポイント。</strong> ポーリングのたびに Sonarr と Radarr に報告するフォルダを計算し直すので、インポートの途中でリネームしても、インポート元のパスが新しい場所に移され、取り残されることがありません。</li>
 </ul>
 <h2 id="three-traps">3 つの落とし穴</h2>
-<p><strong>リネームすると、次のリフレッシュでリリースが別のディレクトリに移ることがあります。</strong> ディレクトリへの振り分けは、<code translate="no" v-pre>directories:</code> のフィルターをリリース名に対して実行して決まります。そしてフィルターが見るのは<em>リネーム後</em>の名前です。リネーム自体はフィルターを再評価しないので、リリースは元のディレクトリに残ります。ただ、次のリフレッシュでは再評価されます。名前の一部でマッチしていたフィルターに、新しい名前が合わなくなっていると、リネームした時点では何も気づけないまま、あとでリリースが別のディレクトリに移ります。名前で振り分けているフィルターがある場合は、慎重にリネームしてください。</p>
-<p><strong>拡張子を変えると、ファイルの扱いも変わります。</strong> <code translate="no" v-pre>episode.mkv</code> を <code translate="no" v-pre>episode.txt</code> に変えることは止められません。拒否されるのは区切り文字だけです。ただ、ファイルが見えるかどうかはクライアントが見る名前で判定されるため、リネーム後のファイルは <code translate="no" v-pre>only_show_the_biggest_file</code> の対象から外れたり、再生可能ファイルの判定から外れたり、メディアサーバーのスキャンに引っかからなくなったりします。</p>
+<p><strong>リネームすると、次のリフレッシュでリリースが別のディレクトリに移ることがあります。</strong> ディレクトリへの振り分けは、<code translate="no" v-pre>directories:</code> のフィルターをリリース名に対して実行して決まります。そしてフィルターが見るのは<em>リネーム後</em>の名前です。リネーム自体は意図的にフィルターを再評価しないので、リリースは元のディレクトリに残ります。ただ、次のリフレッシュでは再評価されます。名前の一部でマッチしていたフィルターに、新しい名前が合わなくなっていると、リネームした時点では何も気づけないまま、あとでリリースが別のディレクトリに移ります。名前で振り分けているフィルターがある場合は、慎重にリネームしてください。</p>
+<p><strong>拡張子を変えると、ファイルの扱いも変わります。</strong> <code translate="no" v-pre>episode.mkv</code> を <code translate="no" v-pre>episode.txt</code> に変えることは止められません。拒否されるのは区切り文字だけです。ただ、ファイルが見えるかどうかはクライアントが見る名前で判定されるため、リネーム後のファイルは <code translate="no" v-pre>only_show_the_biggest_file</code> の対象から外れたり、再生可能ファイルの判定から外れたり、メディアサーバーのスキャンに引っかからなくなったりすることがあります。</p>
 <p><strong>すでに別の場所に渡した <code translate="no" v-pre>.strm</code> の URL は壊れます。</strong> 署名付きトークンにはアクセスキーとファイル名が含まれているため、リネーム前に取得した URL はリネーム後には解決できず、<code translate="no" v-pre>404</code> が返ります。zurg が作る <code translate="no" v-pre>.strm</code> のツリーは書き換えられますが、そこから URL をコピーして別の場所で使っているものは書き換えられません。</p>
 <h2 id="turning-it-off">無効にする方法</h2>
 <retype-table copy-text="| キー | 既定値 | 効果 |
@@ -655,8 +655,8 @@ POST /manage/{torrentHash}/files/{fileid}/clear-rename</code></pre>
 </table>
 </div>
 </retype-table>
-<p>以下はすべて拒否されます。</p>
-<p><strong>名前の変更には保存先があるが、移動には保存先がない。</strong></p>
+<p>上記はすべて拒否されます。</p>
+<p>根底にある規則は毎回同じです。<strong>名前の変更には保存先があるが、移動には保存先がない。</strong></p>
 <p>リリースの名前は、リリース上の一つの文字列です。そのため新しい名前を書くのは、フィールドへの代入になります。以降の検索はそれを読み返します。ところが最上位のディレクトリはフォルダではなく、保存されたフィルターです。そのメンバーシップは、<code translate="no" v-pre>directories:</code> の設定から、更新のたびに再計算されます。リリースを <code translate="no" v-pre>movies</code> に「移動」しても何も書き込まれません。その問いに対する保存済みの答えを読む箇所がないからです。次の更新でフィルターから再計算され、移動は取り消されてしまいます。拒否するのが正直な答えです。リリース内のサブフォルダも同じで、その構造はアカウント自身のファイル一覧から来るものです。</p>
 <p><code translate="no" v-pre>__magic__</code> は、保存されたレイアウトが本当に役立つために存在し、保存の問題を無視するのではなく解決しています。その中での移動は、コンテンツのハッシュをキーとする小さなテーブルに行を書き込みます。そのため、修復でリリースが新しい ID で再追加されても残ります。そのテーブルは意図的に一つの名前空間に限定されています。</p>
 <p>拒否の範囲を気軽に広げないもう一つの理由があります。<a href="../../internals/rclone-move-refusal/">rclone-move-refusal.md</a> では、予期していないクライアントに対して拒否された <code translate="no" v-pre>MOVE</code> が何をするかが文書化されています。rclone 1.72.0 では、VFS のエントリは試みられた移動先を指したままになります。そして、コピーしてから削除する方式にフォールバックする呼び出し元は、EOF を読んで成功と報告し、書き込んだつもりの 0 バイトのファイルを作ってしまいます。上記のすべての拒否は、何かが耐えなければならない拒否なのです。</p>

@@ -43,7 +43,7 @@ rex を Plex Media Server と並べて使いますか、それとも Plex の代
   - ユーザーが手動で設定したハッシュと IMDB のペアだけを DMM に送ります。Plex が推測した ID は送りません。DMM はそれをキーなしで受け取ります。`dmm_api_key` が設定されていれば、それも一緒に送ります（`sendHashImdbPairs` → `TorrentManager.SendHashImdbPairs`、`internal/torrent/mediainfo.go`）。
 - `MatchSingleTorrent` は、1 つの torrent に対して同じパスでの検索を行います。ターゲットを絞ったスキャンの直後に使われます。torrent にすでにレーティングキーがある場合は、何もせずに終了します。
 - レポート: `logs/match_report.txt` を書き出します。件数、マッチしなかった torrent、スキップされた torrent、torrent が紐づいていない Plex のアイテム、IMDB が欠けているマッチの概要が含まれます。
-- スケジュール（`internal/plex/schedule.go`）: 実行が完了するたびに `data/plex_match_timestamp` が更新されます。起動時、そのタイムスタンプがないか、`plex_match_every_mins` より古い場合にだけ、`StartMatchingJob` がすぐにジョブを実行します。それ以外の場合は、残りの時間を待ってから実行します。手動のトリガーは `TorrentManager.PlexMatchTrigger` で受け取ります。実行間隔の変更は `ResetPlexMatchTicker` でライブに反映されます。ジョブがパニックした場合は、最大 3 回まで再実行します。
+- スケジュール（`internal/plex/schedule.go`）: 実行が完了するたびに `data/plex_match_timestamp` が更新されます。起動時、そのタイムスタンプがないか、`plex_match_every_mins` より古い場合にだけ、`StartMatchingJob` がすぐにジョブを実行します。それ以外の場合は、残りの時間を待ってから実行します。手動のトリガーは `TorrentManager.PlexMatchTrigger` で受け取ります。実行間隔の変更は `ResetPlexMatchTicker` でライブに反映されます。ジョブがパニックした場合は、最大 3 回まで実行します。
 - 手動トリガーのエンドポイント `/plex/match-torrents` は、トリガーのチャネルに送信します。ただし、実行中は受け付けません。`/plex/match-torrents/status` は、実行中かどうかを返します（`internal/handlers/utilities.go`）。
 
 ## 手動マッチングと管理UI (`internal/handlers/manage`) {#manual-matching--manage-ui-internalhandlersmanage}
@@ -151,7 +151,7 @@ plex_database_path: 'C:\Users\YOU\AppData\Local\Plex Media Server\Plug-in Suppor
 | `FSEventLibraryPartialScanEnabled` | `0` | `0` | 部分スキャンも同じイベントを使って動きます。そのため、マウント経由の書き込みに反応します。つまり、ディレクトリが半分しか書かれていないタイミングで実行されてしまい、本当にスキャンが必要なサーバー側の変更には反応しません。 |
 | `ButlerTaskBackupDatabase` | `1` | `1` | 毎晩のデータベースバックアップは、Plex がすでに削除したライブラリを復元できる唯一の手段です。 |
 
-2つの `FSEvent` の理由は、zurg がマウントするすべてのプラットフォームで測定したあとに書き直しました。以前の文章では、FUSE マウントは「確実にイベントを出さないため、誰も求めていないタイミングでスキャンが発生する」と書いていました。しかし、その両方の内容が間違っていました。
+2つの `FSEvent` の理由は、zurg がマウントするすべてのプラットフォームで測定したあとに書き直しました。以前の文章では、FUSE マウントは「イベントを確実には出さないため、誰も求めていないタイミングでスキャンが発生する」と書いていました。しかし、その両方の内容が間違っていました。
 
 2026-09-05 に測定しました。各プラットフォームでは、メディアサーバーが実際に使っている API で監視しました。対象は、バックエンドのディレクトリを直接変更できる rclone マウントです。**A** はマウント経由で行った書き込みです。**B** は、zurg 自身のツリーが変わったときと同じように、反対側に同じファイルが現れるケースです。
 
@@ -181,7 +181,7 @@ plex_database_path: 'C:\Users\YOU\AppData\Local\Plex Media Server\Plug-in Suppor
 
 ### 好み — 常に報告され、修正されない {#taste--always-reported-never-corrected}
 
-ご自身で好きな設定を選べるよう、zurg は各値の代償を説明するだけにして、判断は任せています。理由は単純で、機能を勝手に切ると、運用者が見られるものがなくなってしまうからです。帯域を節約できるとしても、それを決めるのは zurg の役目ではありません。最初の 2 つについては、安い方の選択肢なら機能は残したまま、作業を maintenance window に回せます。残りの項目は、機能か帯域かのどちらかを選ぶことになります。
+どの設定の裏にも何らかの機能があるため、zurg は各値の代償を説明するだけにして、判断は任せています。理由は単純で、機能を勝手に切ると、運用者が見られるものがなくなってしまうからです。帯域を節約できるとしても、それを決めるのは zurg の役目ではありません。最初の 2 つについては、安い方の選択肢なら機能は残したまま、作業を maintenance window に回せます。残りの項目は、機能か帯域かのどちらかを選ぶことになります。
 
 | 設定 | Plex の初期値 | zurg の提案 | 理由 |
 |---|---|---|---|

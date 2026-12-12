@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429825727">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850430210375">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850429825727" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850430210375" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429825727" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850430210375" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429825727" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429825727" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850430210375" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850430210375" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -554,7 +554,7 @@ plex_settings_ignore:
 <p>忽略安全相关的设置风险自负，zurg 会在启动时提示一次，而不是每次刷新都提示。尤其是 <code translate="no" v-pre>autoEmptyTrash</code>，它会在扫描遇到一次短暂中断的挂载点时清空媒体库。忽略它也意味着把清理工作交还给 Plex，详见下文。</p>
 <h3 id="who-empties-the-trash">谁来清空回收站</h3>
 <p>关闭 <code translate="no" v-pre>autoEmptyTrash</code> 会留下一件事没做完。Plex 被告知不要清除文件已不存在的条目，而 zurg 自己的删除以前一直是可选的，所以开箱即用时，资料库会积累失效条目，却没有任何东西去清理。两边都没错，这个缺口是真实存在的：当文件在资料库文件夹之间移动、旧条目却永远留着时，就会遇到这个问题。</p>
-<p>zurg 现在接过了它之前交出去的这项工作。未设置 <code translate="no" v-pre>plex_trash_sweep_every_mins</code> 时，<a href="../../internals/plex-trash-sweep/">回收站清扫</a>每 60 分钟删除一次条目，但只有在没有其他东西在做这件事时才会运行。如果 Plex 仍在自行清空回收站（比如 <code translate="no" v-pre>plex_settings_policy</code> 为 <code translate="no" v-pre>off</code> 或 <code translate="no" v-pre>warn</code>，或者 <code translate="no" v-pre>autoEmptyTrash</code> 位于 <code translate="no" v-pre>plex_settings_ignore</code> 中），zurg 就会退让，把工作留给 Plex。同一个资料库有两个清理者，两者之间的分歧就会变成删除。</p>
+<p>zurg 现在接过了它从 Plex 那里拿走的这项工作。未设置 <code translate="no" v-pre>plex_trash_sweep_every_mins</code> 时，<a href="../../internals/plex-trash-sweep/">回收站清扫</a>每 60 分钟删除一次条目，但只有在没有其他东西在做这件事时才会运行。如果 Plex 仍在自行清空回收站（比如 <code translate="no" v-pre>plex_settings_policy</code> 为 <code translate="no" v-pre>off</code> 或 <code translate="no" v-pre>warn</code>，或者 <code translate="no" v-pre>autoEmptyTrash</code> 位于 <code translate="no" v-pre>plex_settings_ignore</code> 中），zurg 就会退让，把工作留给 Plex。同一个资料库有两个清理者，两者之间的分歧就会变成删除。</p>
 <p>清扫的范围比 Plex 自己的清空窄得多，这正是优先使用它的原因：它每次只删除一个条目，从不删除仍有文件的条目，只在挂载点当下可读时才删除，每轮最多删除 50 个条目，且不超过回收站的 10%；对于无法判定的条目，会先在 14 天内以损坏状态保持可见。它还需要设置 <code translate="no" v-pre>plex_database_path</code>，因此只在 Plex 运行于本机时才会工作，并且要求 zurg 自己运行挂载（<code translate="no" v-pre>rclone_enabled</code> 且设置了 <code translate="no" v-pre>mount_path</code>）。zurg 使用 Plex 安装时附带的 <code translate="no" v-pre>Plex SQLite</code> 程序读取该数据库，并会在 Linux、macOS 和 Windows 上 Plex 安装程序放置它的位置找到它，因此只需设置 <code translate="no" v-pre>plex_database_path</code> 这一个键：</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux">

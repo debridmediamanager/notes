@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429783528">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850430156469">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850429783528" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850430156469" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429783528" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850430156469" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429783528" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429783528" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850430156469" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850430156469" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -516,7 +516,7 @@
 </ul>
 <h2 id="dashboard--api-endpoints-internalhandlersroutergo-internalhandlersdashboard">Dashboard &amp; Endpoint API (<code translate="no" v-pre>internal/handlers/router.go</code>, <code translate="no" v-pre>internal/handlers/dashboard</code>)</h2>
 <ul>
-<li>Routes: <code translate="no" v-pre>/plex/auth</code>, <code translate="no" v-pre>/plex/callback</code>, <code translate="no" v-pre>/plex/auth/status</code>, <code translate="no" v-pre>/plex/servers</code>, <code translate="no" v-pre>/plex/server</code>, <code translate="no" v-pre>/plex/logout</code>, <code translate="no" v-pre>/plex/match-torrents</code>, <code translate="no" v-pre>/plex/match-torrents/status</code>, <code translate="no" v-pre>/plex/scan/{sectionKey}</code>, <code translate="no" v-pre>/plex/scan-all</code>, <code translate="no" v-pre>/plex-stats</code>, <code translate="no" v-pre>/plex-stats/data</code>, <code translate="no" v-pre>/plex-stats/image</code>, <code translate="no" v-pre>/manage/{hash}/plex-match</code>.</li>
+<li>Rute: <code translate="no" v-pre>/plex/auth</code>, <code translate="no" v-pre>/plex/callback</code>, <code translate="no" v-pre>/plex/auth/status</code>, <code translate="no" v-pre>/plex/servers</code>, <code translate="no" v-pre>/plex/server</code>, <code translate="no" v-pre>/plex/logout</code>, <code translate="no" v-pre>/plex/match-torrents</code>, <code translate="no" v-pre>/plex/match-torrents/status</code>, <code translate="no" v-pre>/plex/scan/{sectionKey}</code>, <code translate="no" v-pre>/plex/scan-all</code>, <code translate="no" v-pre>/plex-stats</code>, <code translate="no" v-pre>/plex-stats/data</code>, <code translate="no" v-pre>/plex-stats/image</code>, <code translate="no" v-pre>/manage/{hash}/plex-match</code>.</li>
 <li>Dashboard menampilkan info dan status server Plex lewat <code translate="no" v-pre>PlexStatusFetcher</code> dengan dua ticker: setiap 30 detik ia me-refresh streaming sessions, transcodes, bandwidth, dan server activities (<code translate="no" v-pre>GetStreamingSessions</code>/<code translate="no" v-pre>GetTranscodeSessions</code>/<code translate="no" v-pre>GetServerActivitiesDetails</code>); setiap 5 menit ia melakukan fetch penuh yang juga membaca ulang identitas (<code translate="no" v-pre>GetServerIdentityOnly</code>), library sections, dan jumlah item per section. Scan activities dicocokkan dengan daftar torrent berdasarkan nama file, supaya dashboard bisa menautkan activity ke torrent hash.</li>
 <li>Endpoint scan per section/semua section memasukkan antrean refresh <strong>penuh</strong> section (<code translate="no" v-pre>RefreshSection(key, nil)</code>, tanpa path) untuk satu atau semua section; endpoint ini tidak menyentuh file STRM dan tidak memicu efek samping library (<code translate="no" v-pre>HandlePlexScan</code>/<code translate="no" v-pre>HandlePlexScanAll</code>).</li>
 </ul>
@@ -538,7 +538,7 @@
 </ul>
 <h2 id="recommended-plex-settings">Pengaturan Plex yang Direkomendasikan</h2>
 <p>Pengaturan default Plex mengasumsikan disk lokal yang selalu tersedia dan bisa dibaca kapan saja. Mount zurg tidak begitu. Datanya datang dari provider lewat HTTP, dan mount itu kadang tidak bisa dibaca sebentar saat rclone sedang menyambung ulang. Beberapa default Plex justru jadi masalah dalam kondisi seperti ini.</p>
-<p>zurg memeriksa pengaturan ini setiap kali Plex melakukan refresh status. <code translate="no" v-pre>plex_settings_policy</code> menentukan seberapa jauh zurg akan bertindak: <code translate="no" v-pre>off</code>, <code translate="no" v-pre>warn</code>, <code translate="no" v-pre>guard</code> (default) atau <code translate="no" v-pre>enforce</code>. Daftarnya ada di <code translate="no" v-pre>pkg/plex/settings.go</code> (<code translate="no" v-pre>RecommendedSettings</code>), dan kebijakannya ada di <code translate="no" v-pre>pkg/plex/reconcile.go</code>.</p>
+<p>zurg menyelaraskan pengaturan ini setiap kali Plex melakukan refresh status. <code translate="no" v-pre>plex_settings_policy</code> menentukan seberapa jauh zurg akan bertindak: <code translate="no" v-pre>off</code>, <code translate="no" v-pre>warn</code>, <code translate="no" v-pre>guard</code> (default) atau <code translate="no" v-pre>enforce</code>. Daftarnya ada di <code translate="no" v-pre>pkg/plex/settings.go</code> (<code translate="no" v-pre>RecommendedSettings</code>), dan kebijakannya ada di <code translate="no" v-pre>pkg/plex/reconcile.go</code>.</p>
 <p>Pengaturan yang tidak dilaporkan server akan dilewati, jadi versi Plex yang tidak punya pengaturan tertentu tidak akan dianggap salah konfigurasi.</p>
 <p>Sembilan dari enam belas nilai di bawah ini memang berbeda dari default Plex, dan sisanya tujuh sama dengan default. Tujuh pengaturan itu berfungsi sebagai penjaga, bukan koreksi, dan hanya akan aktif kalau kamu sudah mengubahnya sendiri. Baris-baris itu menampilkan nilai yang sama di kedua kolom, dan itu bukan kesalahan. Plex mengirim <code translate="no" v-pre>GenerateBIFBehavior</code> dengan nilai <code translate="no" v-pre>never</code>, sedangkan server yang dipakai untuk pengukuran ini ternyata sudah di <code translate="no" v-pre>scheduled</code>. Kolom &quot;Plex ships&quot; di bawah dibaca langsung dari server lewat <code translate="no" v-pre>/:/prefs</code>, bukan diasumsikan. Pengukuran dilakukan pada 2026-09-05 dengan Plex 1.42.2.</p>
 <h3 id="opting-out-of-one-setting">Menonaktifkan satu pengaturan</h3>
@@ -797,9 +797,9 @@ plex_settings_ignore:
 </div>
 </retype-table>
 <h3 id="the-maintenance-window">Jendela pemeliharaan</h3>
-<p>zurg tidak menyentuh <code translate="no" v-pre>ButlerStartHour</code>/<code translate="no" v-pre>ButlerEndHour</code>, karena tidak ada jam yang cocok untuk semua orang. Bagian ini layak diatur secara manual: Plex secara default menggunakan 02:00–05:00, dan jika jendela waktunya bertabrakan dengan jam saat orang menonton, setiap tugas perawatan jadi terhambat. Apa pun yang lolos di tingkat bandwidth akan berjalan di dalam jendela ini.</p>
+<p>zurg tidak menyentuh <code translate="no" v-pre>ButlerStartHour</code>/<code translate="no" v-pre>ButlerEndHour</code>, karena tidak ada jam yang cocok untuk semua orang. Bagian ini layak diatur secara manual: Plex secara default menggunakan 02:00–05:00, dan jika jendela waktunya bertabrakan dengan jam saat orang menonton, setiap tugas perawatan membuat pemutaran tersendat. Apa pun yang lolos di tingkat bandwidth akan berjalan di dalam jendela ini.</p>
 <h3 id="stopping-a-pass-already-in-flight">Menghentikan pass yang sedang berjalan</h3>
-<p>Mengubah preferensi hanya menghentikan run <em>berikutnya</em>, bukan yang sedang berjalan. Plex Media Server akan memunculkan ulang child scanner-nya, jadi mematikannya tidak ada gunanya:</p>
+<p>Mengubah preferensi hanya menghentikan proses <em>berikutnya</em>, bukan yang sedang berjalan. Plex Media Server akan memunculkan ulang proses anak scanner-nya, jadi mematikannya tidak ada gunanya:</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-dan-macos">
 <template #title>Linux dan macOS</template>

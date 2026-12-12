@@ -166,7 +166,7 @@ Então o modo de falha é o oposto do que foi dito: uma atualização orientada 
 
 Cada uma dessas opções faz o Plex decodificar arquivos inteiros para um resultado que ninguém vê. Não tem problema no armazenamento local; numa montagem de debrid, cada byte é uma requisição ao provedor, e isso roda na biblioteca inteira. A análise cuja saída *é* visível — prévias ao arrastar a barra, imagens de capítulos, nivelamento de volume, análise sonora — fica na camada de preferências abaixo, onde o `enforce` não mexe.
 
-| Preference | Plex default | zurg wants |
+| Preferência | Padrão do Plex | O zurg quer |
 |---|---|---|
 | `ButlerTaskDeepMediaAnalysis` | `1` | `0` |
 | `ButlerTaskUpgradeMediaAnalysis` | `1` | `0` |

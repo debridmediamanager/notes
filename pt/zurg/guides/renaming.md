@@ -67,7 +67,7 @@ Não existe um equivalente a `clear-rename` pelo mount. Renomear de volta para o
 
 `GET /torrents/season-fix/plan` e `POST /torrents/season-fix/apply` são uma renomeação de arquivos em massa baseada na própria correspondência de episódios do Plex, para lançamentos cujos arquivos estão numerados de um jeito que nada consegue interpretar. O plano é somente leitura e mostra, para cada arquivo, o motivo do pulo. O apply recebe uma lista explícita de hashes em vez de uma flag de aplicar tudo, então você confirma exatamente o que revisou.
 
-## O que sobrevive a um rename {#what-a-rename-survives}
+## A que um rename sobrevive {#what-a-rename-survives}
 
 O nome salvo fica no release e é serializado dentro do `.zurgtorrent`, então ele sobrevive a:
 

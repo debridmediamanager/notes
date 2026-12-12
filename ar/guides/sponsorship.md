@@ -15,7 +15,7 @@ DMM مجاني. رعاية الداعمين تغطي تكلفة استضافته
 | الشيفرة المصدرية الكاملة لـ zurg | المستودع الخاص على GitHub |
 | كل الإصدارات مسمّاة بالشكل الذي يناسب rex وPlex | `dmm_api_key` في [إعدادات zurg](../zurg/reference/config.md) |
 | تفاصيل الوسائط من DMM دون قراءة الملف أولاً، وفحوص اللغة قبل إضافة أي إصدار | لا شيء غير `dmm_api_key` |
-| مجلدات `__magic__` مرتّبة تلقائياً عند تفعيلها | [\_\_السحر\_\_](../zurg/guides/magic.md) |
+| مجلدات `__magic__` مرتّبة تلقائياً عند تفعيلها | [\_\_magic\_\_](../zurg/guides/magic.md) |
 | قائمة المطلوبات في DMM يجلبها zurg لك | [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md) |
 | البحث في فهارس DMM للـ Usenet والتورنت عندما لا تملك فهارس خاصة بك | `dmm_api_key` مع مزود Usenet أو حساب debrid يستطيع إضافة التورنت |
 | اختيار الإصدارات حسب اللغة الأصلية لكل عنوان | `original` في [لغات الصوت والترجمة](../zurg/guides/acquisition.md#choosing-by-audio-and-subtitle-language) |

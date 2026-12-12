@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429794241">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850430170907">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850429794241" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850430170907" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429794241" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850430170907" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429794241" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429794241" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850430170907" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850430170907" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -492,7 +492,7 @@
 </li>
 <li><code translate="no" v-pre>MatchSingleTorrent</code> は、1 つの torrent に対して同じパスでの検索を行います。ターゲットを絞ったスキャンの直後に使われます。torrent にすでにレーティングキーがある場合は、何もせずに終了します。</li>
 <li>レポート: <code translate="no" v-pre>logs/match_report.txt</code> を書き出します。件数、マッチしなかった torrent、スキップされた torrent、torrent が紐づいていない Plex のアイテム、IMDB が欠けているマッチの概要が含まれます。</li>
-<li>スケジュール（<code translate="no" v-pre>internal/plex/schedule.go</code>）: 実行が完了するたびに <code translate="no" v-pre>data/plex_match_timestamp</code> が更新されます。起動時、そのタイムスタンプがないか、<code translate="no" v-pre>plex_match_every_mins</code> より古い場合にだけ、<code translate="no" v-pre>StartMatchingJob</code> がすぐにジョブを実行します。それ以外の場合は、残りの時間を待ってから実行します。手動のトリガーは <code translate="no" v-pre>TorrentManager.PlexMatchTrigger</code> で受け取ります。実行間隔の変更は <code translate="no" v-pre>ResetPlexMatchTicker</code> でライブに反映されます。ジョブがパニックした場合は、最大 3 回まで再実行します。</li>
+<li>スケジュール（<code translate="no" v-pre>internal/plex/schedule.go</code>）: 実行が完了するたびに <code translate="no" v-pre>data/plex_match_timestamp</code> が更新されます。起動時、そのタイムスタンプがないか、<code translate="no" v-pre>plex_match_every_mins</code> より古い場合にだけ、<code translate="no" v-pre>StartMatchingJob</code> がすぐにジョブを実行します。それ以外の場合は、残りの時間を待ってから実行します。手動のトリガーは <code translate="no" v-pre>TorrentManager.PlexMatchTrigger</code> で受け取ります。実行間隔の変更は <code translate="no" v-pre>ResetPlexMatchTicker</code> でライブに反映されます。ジョブがパニックした場合は、最大 3 回まで実行します。</li>
 <li>手動トリガーのエンドポイント <code translate="no" v-pre>/plex/match-torrents</code> は、トリガーのチャネルに送信します。ただし、実行中は受け付けません。<code translate="no" v-pre>/plex/match-torrents/status</code> は、実行中かどうかを返します（<code translate="no" v-pre>internal/handlers/utilities.go</code>）。</li>
 </ul>
 <h2 id="manual-matching--manage-ui-internalhandlersmanage">手動マッチングと管理UI (<code translate="no" v-pre>internal/handlers/manage</code>)</h2>
@@ -631,7 +631,7 @@ plex_settings_ignore:
 </table>
 </div>
 </retype-table>
-<p>2つの <code translate="no" v-pre>FSEvent</code> の理由は、zurg がマウントするすべてのプラットフォームで測定したあとに書き直しました。以前の文章では、FUSE マウントは「確実にイベントを出さないため、誰も求めていないタイミングでスキャンが発生する」と書いていました。しかし、その両方の内容が間違っていました。</p>
+<p>2つの <code translate="no" v-pre>FSEvent</code> の理由は、zurg がマウントするすべてのプラットフォームで測定したあとに書き直しました。以前の文章では、FUSE マウントは「イベントを確実には出さないため、誰も求めていないタイミングでスキャンが発生する」と書いていました。しかし、その両方の内容が間違っていました。</p>
 <p>2026-09-05 に測定しました。各プラットフォームでは、メディアサーバーが実際に使っている API で監視しました。対象は、バックエンドのディレクトリを直接変更できる rclone マウントです。<strong>A</strong> はマウント経由で行った書き込みです。<strong>B</strong> は、zurg 自身のツリーが変わったときと同じように、反対側に同じファイルが現れるケースです。</p>
 <retype-table copy-text="| プラットフォーム | マウント | 監視に使ったAPI | A: マウント経由 | B: 反対側で変更 |
 |---|---|---|---|---|
@@ -740,7 +740,7 @@ plex_settings_ignore:
 </div>
 </retype-table>
 <h3 id="taste--always-reported-never-corrected">好み — 常に報告され、修正されない</h3>
-<p>ご自身で好きな設定を選べるよう、zurg は各値の代償を説明するだけにして、判断は任せています。理由は単純で、機能を勝手に切ると、運用者が見られるものがなくなってしまうからです。帯域を節約できるとしても、それを決めるのは zurg の役目ではありません。最初の 2 つについては、安い方の選択肢なら機能は残したまま、作業を maintenance window に回せます。残りの項目は、機能か帯域かのどちらかを選ぶことになります。</p>
+<p>どの設定の裏にも何らかの機能があるため、zurg は各値の代償を説明するだけにして、判断は任せています。理由は単純で、機能を勝手に切ると、運用者が見られるものがなくなってしまうからです。帯域を節約できるとしても、それを決めるのは zurg の役目ではありません。最初の 2 つについては、安い方の選択肢なら機能は残したまま、作業を maintenance window に回せます。残りの項目は、機能か帯域かのどちらかを選ぶことになります。</p>
 <retype-table copy-text="| 設定 | Plex の初期値 | zurg の提案 | 理由 |
 |---|---|---|---|
 | `GenerateIntroMarkerBehavior` | `asap` | `scheduled` または `never` | `asap` は、ファイルが届いた瞬間に、maintenance window の外でも各ファイルをデコードします。`scheduled` なら Skip Intro ボタンは残り、作業は window に回ります。 |

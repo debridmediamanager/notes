@@ -31,8 +31,8 @@ Dua level ini sama-sama bisa dipakai:
 
 | Rename | Disimpan sebagai |
 |---|---|
-| A release folder | `Torrent.Rename` |
-| A file inside a release | `File.Rename` |
+| Folder rilis | `Torrent.Rename` |
+| File di dalam rilis | `File.Rename` |
 
 Endpoint `/dav/` dan `/infuse/` menerima `MOVE`. `/http/` tidak. Itu cuma browser read-only dan membalas `405` di luar `__magic__`.
 
@@ -65,7 +65,7 @@ Tidak ada padanan `clear-rename` lewat mount. Rename kembali ke nama asli akan m
 
 ### Perbaikan season {#the-season-fix}
 
-`GET /torrents/season-fix/plan` dan `POST /torrents/season-fix/apply` adalah bulk file rename yang digerakkan oleh pencocokan episode milik Plex sendiri, untuk rilis yang file-nya dinomori dengan cara yang tidak bisa diurai oleh apa pun. Plan bersifat read-only dan memberi alasan skip per file. Apply menerima daftar hash yang eksplisit, bukan flag apply-everything, jadi kamu memastikan sendiri apa yang sudah kamu lihat.
+`GET /torrents/season-fix/plan` dan `POST /torrents/season-fix/apply` adalah penggantian nama file secara massal yang digerakkan oleh pencocokan episode milik Plex sendiri, untuk rilis yang file-nya dinomori dengan cara yang tidak bisa diurai oleh apa pun. Plan bersifat read-only dan memberi alasan skip per file. Apply menerima daftar hash yang eksplisit, bukan flag apply-everything, jadi kamu memastikan sendiri apa yang sudah kamu lihat.
 
 ## Apa yang tetap bertahan setelah ganti nama {#what-a-rename-survives}
 

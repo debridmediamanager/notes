@@ -236,7 +236,7 @@ Un backend demande plus qu'une simple correspondance exacte de chemin. Les noms 
 
 `rm` sous `__magic__` écrit une **pierre tombale** : l'entrée disparaît de `__magic__`, mais reste exactement à sa place dans `__all__`, dans chaque dossier de filtre et sur le compte debrid. Rien n'est supprimé.
 
-Ce n'est pas de la frilosité, c'est ce qui rend un \*arr sûr à brancher. Lors d'une amélioration de qualité, un \*arr supprime l'ancien fichier, et à l'import il supprime tout le dossier de la tâche. Si ces suppressions retiraient du contenu, une amélioration détruirait la release. Et si une suppression ne retirait que la *ligne*, le fichier réapparaîtrait à son emplacement par défaut, juste dans le dossier où le \*arr importe.
+Ce n'est pas de la frilosité, c'est ce qui rend un \*arr sûr à brancher. Lors d'une amélioration de qualité, un \*arr supprime l'ancien fichier, et à l'import il supprime tout le dossier de la tâche. Si ces suppressions retiraient du contenu, une amélioration détruirait la release. Et si une suppression ne retirait que la *ligne*, le fichier réapparaîtrait à son emplacement par défaut, juste dans le dossier d'où le \*arr importe.
 
 Si tu veux qu'une suppression supprime vraiment :
 
@@ -245,7 +245,7 @@ magic:
   allow_delete: true
 ```
 
-Alors une suppression de **fichier** retire aussi le contenu du compte. Un dossier de release ou un répertoire ne sont jamais supprimés, quel que soit ce réglage : le premier est ce que Sonarr supprime après chaque import.
+Alors une suppression de **fichier** retire aussi le contenu du compte. La suppression d'un dossier de release ou d'un répertoire ne retire jamais le contenu du compte, quel que soit ce réglage : le premier est ce que Sonarr supprime après chaque import.
 
 Une entrée dans une archive correspond à l'épisode ou au film de la plupart des releases Usenet. Elle n'a pas de fichier à elle. L'archive contient aussi tout le reste de la release. Supprimer une entrée ne retire donc la release entière que lorsque plus rien sous `__magic__` n'en utilise une partie. Aucun fichier de celle-ci ne doit encore être placé quelque part. Son dossier doit être supprimé ou ne plus rien avoir à importer. C'est l'état dans lequel une amélioration laisse un épisode Usenet remplacé. Tant que ce n'était pas géré, la release remplacée restait dans la bibliothèque, et son NZB dans `nzbs/`, pour toujours.
 

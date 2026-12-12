@@ -62,7 +62,7 @@ Menjalankan rex bersama Plex Media Server, atau menggantikannya? [Pindah dari Pl
 - Penghapusan dilakukan setelah semua target yang direncanakan berhasil di-acquire. Request yang gagal tetap ada di watchlist dan akan dicoba lagi dengan backoff yang tersimpan. Retry yang hanya untuk penghapusan tidak akan melakukan acquire lagi. Lihat [Akuisisi watchlist Plex](plex-watchlist.md) untuk batasannya dan [acquisition sources](acquisition.md) untuk konfigurasi bersamanya.
 
 ## Dashboard & Endpoint API (`internal/handlers/router.go`, `internal/handlers/dashboard`) {#dashboard--api-endpoints-internalhandlersroutergo-internalhandlersdashboard}
-- Routes: `/plex/auth`, `/plex/callback`, `/plex/auth/status`, `/plex/servers`, `/plex/server`, `/plex/logout`, `/plex/match-torrents`, `/plex/match-torrents/status`, `/plex/scan/{sectionKey}`, `/plex/scan-all`, `/plex-stats`, `/plex-stats/data`, `/plex-stats/image`, `/manage/{hash}/plex-match`.
+- Rute: `/plex/auth`, `/plex/callback`, `/plex/auth/status`, `/plex/servers`, `/plex/server`, `/plex/logout`, `/plex/match-torrents`, `/plex/match-torrents/status`, `/plex/scan/{sectionKey}`, `/plex/scan-all`, `/plex-stats`, `/plex-stats/data`, `/plex-stats/image`, `/manage/{hash}/plex-match`.
 - Dashboard menampilkan info dan status server Plex lewat `PlexStatusFetcher` dengan dua ticker: setiap 30 detik ia me-refresh streaming sessions, transcodes, bandwidth, dan server activities (`GetStreamingSessions`/`GetTranscodeSessions`/`GetServerActivitiesDetails`); setiap 5 menit ia melakukan fetch penuh yang juga membaca ulang identitas (`GetServerIdentityOnly`), library sections, dan jumlah item per section. Scan activities dicocokkan dengan daftar torrent berdasarkan nama file, supaya dashboard bisa menautkan activity ke torrent hash.
 - Endpoint scan per section/semua section memasukkan antrean refresh **penuh** section (`RefreshSection(key, nil)`, tanpa path) untuk satu atau semua section; endpoint ini tidak menyentuh file STRM dan tidak memicu efek samping library (`HandlePlexScan`/`HandlePlexScanAll`).
 
@@ -83,7 +83,7 @@ Menjalankan rex bersama Plex Media Server, atau menggantikannya? [Pindah dari Pl
 
 Pengaturan default Plex mengasumsikan disk lokal yang selalu tersedia dan bisa dibaca kapan saja. Mount zurg tidak begitu. Datanya datang dari provider lewat HTTP, dan mount itu kadang tidak bisa dibaca sebentar saat rclone sedang menyambung ulang. Beberapa default Plex justru jadi masalah dalam kondisi seperti ini.
 
-zurg memeriksa pengaturan ini setiap kali Plex melakukan refresh status. `plex_settings_policy` menentukan seberapa jauh zurg akan bertindak: `off`, `warn`, `guard` (default) atau `enforce`. Daftarnya ada di `pkg/plex/settings.go` (`RecommendedSettings`), dan kebijakannya ada di `pkg/plex/reconcile.go`.
+zurg menyelaraskan pengaturan ini setiap kali Plex melakukan refresh status. `plex_settings_policy` menentukan seberapa jauh zurg akan bertindak: `off`, `warn`, `guard` (default) atau `enforce`. Daftarnya ada di `pkg/plex/settings.go` (`RecommendedSettings`), dan kebijakannya ada di `pkg/plex/reconcile.go`.
 
 Pengaturan yang tidak dilaporkan server akan dilewati, jadi versi Plex yang tidak punya pengaturan tertentu tidak akan dianggap salah konfigurasi.
 
@@ -190,11 +190,11 @@ Setiap opsi ini punya fitur di baliknya, jadi zurg hanya memberi tahu berapa har
 
 ### Jendela pemeliharaan {#the-maintenance-window}
 
-zurg tidak menyentuh `ButlerStartHour`/`ButlerEndHour`, karena tidak ada jam yang cocok untuk semua orang. Bagian ini layak diatur secara manual: Plex secara default menggunakan 02:00–05:00, dan jika jendela waktunya bertabrakan dengan jam saat orang menonton, setiap tugas perawatan jadi terhambat. Apa pun yang lolos di tingkat bandwidth akan berjalan di dalam jendela ini.
+zurg tidak menyentuh `ButlerStartHour`/`ButlerEndHour`, karena tidak ada jam yang cocok untuk semua orang. Bagian ini layak diatur secara manual: Plex secara default menggunakan 02:00–05:00, dan jika jendela waktunya bertabrakan dengan jam saat orang menonton, setiap tugas perawatan membuat pemutaran tersendat. Apa pun yang lolos di tingkat bandwidth akan berjalan di dalam jendela ini.
 
 ### Menghentikan pass yang sedang berjalan {#stopping-a-pass-already-in-flight}
 
-Mengubah preferensi hanya menghentikan run *berikutnya*, bukan yang sedang berjalan. Plex Media Server akan memunculkan ulang child scanner-nya, jadi mematikannya tidak ada gunanya:
+Mengubah preferensi hanya menghentikan proses *berikutnya*, bukan yang sedang berjalan. Plex Media Server akan memunculkan ulang proses anak scanner-nya, jadi mematikannya tidak ada gunanya:
 
 +++ Linux dan macOS
 ```bash

@@ -16,7 +16,7 @@ Die ersten beiden können parallel laufen. Sie teilen sich denselben `__magic__`
 |---|---|---|
 | Indexer kommen rein | in zurgs `config.yml`, und eine Änderung braucht einen Neustart | Prowlarr oder die \*arrs, wie gewohnt |
 | Die \*arrs brauchen | Root-Ordner innerhalb von `__magic__`, sonst nichts | zurg als Download-Client, mit Download-Ordner und Root-Ordnern auf einem Volume |
-| Die erste Datei ist | die schnellste, die dein Profil erlaubt, später bis zum Cutoff verbessert | die, die der \*arr in deinem Profil am besten bewertet |
+| Die erste Datei ist | die, die sich am schnellsten bestätigen lässt und die dein Profil erlaubt, später bis zum Cutoff verbessert | die, die der \*arr in deinem Profil am besten bewertet |
 | Anime, Daily-Serien und Specials | ab dem Nightly vom 5. November 2026 unterstützt | unterstützt |
 | Manuelle Suche, Warteschlange, Verlauf, Blockliste | keine. Die Datei erscheint und der \*arr scannt neu | funktionieren wie gewohnt |
 | zurgs [`exclude_words`](acquisition.md#excluding-releases-by-name) | greift | greift nicht. Blockiere dieselben Wörter im \*arr |
@@ -106,7 +106,7 @@ Wenn du einen einzelnen Film von Hand hinzufügst, heißt der gleiche Schalter *
 
 Wenn du eine Serie manuell hinzufügst, lass **Start search for missing episodes** und **Start search for cutoff unmet episodes** deaktiviert. **Monitor** legt fest, wonach zurg sucht. Diese Serie ist auf ihre erste Staffel eingestellt.
 
-![Adding a series with both searches unchecked](../../assets/sonarr-radarr-fetch/13-sonarr-add-series.webp)
+![Eine Serie hinzufügen, beide Suchen deaktiviert](../../assets/sonarr-radarr-fetch/13-sonarr-add-series.webp)
 
 Eine Importliste in Sonarr hat dieselbe Option in ihren Einstellungen. Schalte auch dort die Suche aus.
 
@@ -146,7 +146,7 @@ Eine Minute später ist alles fertig.
 
 ![Die Acquisition-Seite, während sie an zwei Staffeln arbeitet](../../assets/sonarr-radarr-fetch/14-zurg-acquisition-sonarr-working.webp)
 
-Die Staffeln von Sonarr erscheinen auf derselben Seite. Eine Zeile steht für eine Staffel oder eine Episodendatei, die zurg gerade upgradet. Hier sind zwei Serien, bei denen die erste Staffel eine halbe Minute nach dem Hinzufügen überwacht wurde. Beide Staffeln waren schon fertig ausgestrahlt und hatten keine Dateien, deshalb hat zurg für jede ein Season-Pack versucht. Das Severance-Pack liegt schon in seinem Staffelordner, und Sonarr wird gerade Bescheid gesagt. Das Only Murders-Pack wird gerade bei den News-Servern auf Vollständigkeit geprüft.
+Die Staffeln von Sonarr erscheinen auf derselben Seite. Eine Zeile steht für eine Staffel oder eine Episodendatei, die zurg gerade upgradet. Hier sind zwei Serien, bei denen jeweils die erste Staffel überwacht wird, eine halbe Minute nach dem Hinzufügen. Beide Staffeln waren schon fertig ausgestrahlt und hatten keine Dateien, deshalb hat zurg für jede ein Season-Pack versucht. Das Severance-Pack liegt schon in seinem Staffelordner, und Sonarr wird gerade Bescheid gesagt. Das Only Murders-Pack wird gerade bei den News-Servern geprüft.
 
 Etwa zwei Minuten nach dem Hinzufügen sind beide Staffeln fertig. Dem Only Murders-Pack fehlten Teile auf den News-Servern. zurg hat es beiseitegelegt und stattdessen die zehn Episoden einzeln geholt. Die Zeile zeigt die zuletzt einsortierte Episode.
 

@@ -111,7 +111,7 @@ plex_settings_ignore:
 
 关闭 `autoEmptyTrash` 会留下一件事没做完。Plex 被告知不要清除文件已不存在的条目，而 zurg 自己的删除以前一直是可选的，所以开箱即用时，资料库会积累失效条目，却没有任何东西去清理。两边都没错，这个缺口是真实存在的：当文件在资料库文件夹之间移动、旧条目却永远留着时，就会遇到这个问题。
 
-zurg 现在接过了它之前交出去的这项工作。未设置 `plex_trash_sweep_every_mins` 时，[回收站清扫](../internals/plex-trash-sweep.md)每 60 分钟删除一次条目，但只有在没有其他东西在做这件事时才会运行。如果 Plex 仍在自行清空回收站（比如 `plex_settings_policy` 为 `off` 或 `warn`，或者 `autoEmptyTrash` 位于 `plex_settings_ignore` 中），zurg 就会退让，把工作留给 Plex。同一个资料库有两个清理者，两者之间的分歧就会变成删除。
+zurg 现在接过了它从 Plex 那里拿走的这项工作。未设置 `plex_trash_sweep_every_mins` 时，[回收站清扫](../internals/plex-trash-sweep.md)每 60 分钟删除一次条目，但只有在没有其他东西在做这件事时才会运行。如果 Plex 仍在自行清空回收站（比如 `plex_settings_policy` 为 `off` 或 `warn`，或者 `autoEmptyTrash` 位于 `plex_settings_ignore` 中），zurg 就会退让，把工作留给 Plex。同一个资料库有两个清理者，两者之间的分歧就会变成删除。
 
 清扫的范围比 Plex 自己的清空窄得多，这正是优先使用它的原因：它每次只删除一个条目，从不删除仍有文件的条目，只在挂载点当下可读时才删除，每轮最多删除 50 个条目，且不超过回收站的 10%；对于无法判定的条目，会先在 14 天内以损坏状态保持可见。它还需要设置 `plex_database_path`，因此只在 Plex 运行于本机时才会工作，并且要求 zurg 自己运行挂载（`rclone_enabled` 且设置了 `mount_path`）。zurg 使用 Plex 安装时附带的 `Plex SQLite` 程序读取该数据库，并会在 Linux、macOS 和 Windows 上 Plex 安装程序放置它的位置找到它，因此只需设置 `plex_database_path` 这一个键：
 

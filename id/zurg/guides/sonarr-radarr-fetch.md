@@ -88,7 +88,7 @@ Sonarr punya halaman yang sama. Tambahkan root folder-nya di bawah **Root Folder
 
 ## 3. Tambahkan judul dengan search dimatikan {#3-add-titles-with-search-off}
 
-Tambahkan film dan serial seperti biasa. Secara manual, dari daftar, atau dari aplikasi request. Satu-satunya yang perlu diubah adalah pencarian. zurg yang melakukan pencarian, jadi arr tidak boleh melakukannya.
+Tambahkan film dan serial seperti biasa. Secara manual, dari daftar, atau dari aplikasi permintaan. Satu-satunya yang perlu diubah adalah pencarian. zurg yang melakukan pencarian, jadi arr tidak boleh melakukannya.
 
 ### Radarr
 
@@ -120,7 +120,7 @@ Halaman download clients juga boleh dibiarkan kosong.
 
 ![Halaman download clients Radarr yang kosong](../../assets/sonarr-radarr-fetch/06-radarr-download-clients-empty.webp)
 
-Sonarr sama saja. Kalau salah satu app sudah punya indexers dan download client dari setup sebelumnya, app itu tetap jalan seperti biasa. Tapi app itu lalu akan mengambil file bersamaan dengan zurg untuk judul yang sama. Matikan automatic search di indexers tersebut, atau hapus indexers itu untuk judul-judul yang diurus zurg.
+Sonarr sama saja. Kalau salah satu app sudah punya indexers dan download client dari setup sebelumnya, indexers dan download client itu tetap berfungsi. Tapi app itu lalu akan mengambil file bersamaan dengan zurg untuk judul yang sama. Matikan automatic search di indexers tersebut, atau hapus indexers itu untuk judul-judul yang diurus zurg.
 
 ## 5. Lihat cara kerjanya {#5-watch-it-work}
 
@@ -130,7 +130,7 @@ Buka dashboard zurg. **Acquisition** adalah entri baru di quick links.
 
 Halaman ini menampilkan setiap judul yang sedang diproses zurg dan apa yang sedang dilakukannya saat ini. Data yang sama tersedia di `/acquisition/status.json` jika kamu ingin membacanya dari script.
 
-### Movies
+### Film {#movies}
 
 Ini adalah daftar sepuluh film sekitar setengah menit setelah Radarr menambahkannya. Lima sudah punya file-nya dan Radarr sedang diberi tahu tentang file itu. Sisanya sudah selesai.
 
@@ -142,9 +142,9 @@ Semenit kemudian semuanya sudah selesai.
 
 ![Halaman acquisition dengan semua judul sudah selesai](../../assets/sonarr-radarr-fetch/08-zurg-acquisition-done.webp)
 
-### Series
+### Serial {#series}
 
-Halaman Sonarr menampilkan season di satu tempat yang sama. Satu baris adalah satu season atau satu file episode yang sedang di-upgrade oleh zurg. Berikut contoh dua serial dengan season pertama yang dimonitor setengah menit setelah ditambahkan. Kedua season sudah selesai tayang dan belum punya file, jadi zurg mencoba season pack untuk masing-masing. Pack Severance sedang berada di folder season-nya dan Sonarr sedang diberi tahu. Pack Only Murders sedang diperiksa dengan news server.
+Season dari Sonarr muncul di halaman yang sama. Satu baris adalah satu season atau satu file episode yang sedang di-upgrade oleh zurg. Berikut contoh dua serial dengan season pertama yang dimonitor setengah menit setelah ditambahkan. Kedua season sudah selesai tayang dan belum punya file, jadi zurg mencoba season pack untuk masing-masing. Pack Severance sedang berada di folder season-nya dan Sonarr sedang diberi tahu. Pack Only Murders sedang diperiksa dengan news server.
 
 ![The acquisition page working on two seasons](../../assets/sonarr-radarr-fetch/14-zurg-acquisition-sonarr-working.webp)
 
@@ -176,7 +176,7 @@ Ada dua hal yang mengikuti dari sini. Blocklist milik arr tidak pernah ditulis. 
 
 Profil kualitas Anda adalah gerbangnya. Setiap rilis yang akan diambil zurg harus melewati parser bawaan aplikasi terlebih dahulu. Judulnya harus tepat. Kualitasnya harus diizinkan oleh profil. Skor custom format-nya harus mencapai nilai minimum profil. Ukurannya harus sesuai dengan batas di bawah **Settings > Quality**. Rilis yang gagal memenuhi salah satu syarat tersebut tidak akan diambil.
 
-### Movies
+### Film {#movies-1}
 
 Di antara rilis yang diizinkan profil, zurg mengambil yang paling cepat dikonfirmasi. Post yang hanya berisi satu file video didahulukan, karena post seperti itu paling sering masih lengkap di news server. Rilis Web didahulukan dibanding Blu-ray dengan alasan yang sama. Set arsip multi-volume dijadikan cadangan.
 
@@ -184,7 +184,7 @@ Urutan preferensi profil justru dijalankan lewat upgrade. Kalau profil mengizink
 
 Film yang tanggal rilisnya di masa depan akan menunggu sampai Radarr menandainya sebagai tersedia. Pencarian yang menghasilkan film yang salah akan ditolak, karena Radarr tidak mencocokkan judulnya dengan film apa pun di koleksi kamu.
 
-### Series
+### Serial {#series-1}
 
 Satu season dianggap sebagai satu unit kerja. Kalau semua episode dalam satu season belum ada dan season itu sudah selesai tayang, zurg akan mencoba season pack dulu. Kalau tidak, zurg mengambil episode yang hilang satu per satu. Season yang sudah punya sebagian file tidak akan pernah mengambil pack. Kalau diambil, episode yang sudah ada akan jadi duplikat di folder.
 
@@ -200,6 +200,6 @@ File episode di bawah cutoff dianggap upgrade kalau profil mengizinkan upgrade. 
 - **Rescan adalah langkah terakhir dan ia antre di belakang pekerjaan app itu sendiri.** Tepat setelah sebuah list menambahkan banyak film, Radarr menyegarkan setiap film dulu. File-filenya sudah ada di tempatnya selama proses itu berjalan.
 - **Analyse video files membaca bagian awal setiap file lewat mount.** Fitur ini berfungsi. Ini juga bagian paling lambat dari list yang besar. Biarkan menyala kecuali kamu tahu tidak mau info media.
 - **Judul yang tidak dimonitor dibiarkan saja.** Ini berlaku untuk film, serial, season, dan episode. Begitu juga judul yang foldernya berada di luar `__magic__`.
-- **Anime, acara harian, dan special butuh nightly dari 5 November 2026 atau lebih baru.** Episode acara harian dicari berdasarkan tanggal tayangnya, episode anime berdasarkan nomor yang dipakai show itu untuk menghitungnya (`Jujutsu Kaisen - 30` adalah episode keenam season kedua), dan special dicari sebagai season 00. File yang ditaruh untuk anime atau acara harian diberi nama `JUJUTSU KAISEN - S02E06 - <the release's own name>`, karena rescan Sonarr membaca file hanya dari namanya dan akan memasukkan `2nd Season - 06` ke season 1. Special yang hanya punya judul tanpa `S00Exx` tidak bisa dicocokkan, termasuk oleh Sonarr. Pada build yang lebih lama, setiap seri seperti itu dilewati dengan satu baris di log.
+- **Anime, acara harian, dan special butuh nightly dari 5 November 2026 atau lebih baru.** Episode acara harian dicari berdasarkan tanggal tayangnya, episode anime berdasarkan nomor yang dipakai acara itu untuk menghitungnya (`Jujutsu Kaisen - 30` adalah episode keenam season kedua), dan special dicari sebagai season 00. File yang ditaruh untuk anime atau acara harian diberi nama `JUJUTSU KAISEN - S02E06 - <the release's own name>`, karena rescan Sonarr membaca file hanya dari namanya dan akan memasukkan `2nd Season - 06` ke season 1. Special yang hanya punya judul tanpa `S00Exx` tidak bisa dicocokkan, termasuk oleh Sonarr. Pada build yang lebih lama, setiap seri seperti itu dilewati dengan satu baris di log.
 
 Dokumentasi lengkap kedua sumber ada di [Watchlist dan Seerr](acquisition.md).

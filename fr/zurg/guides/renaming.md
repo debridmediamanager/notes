@@ -74,7 +74,7 @@ Il n'existe pas d'équivalent de `clear-rename` via le montage. Un renommage ver
 
 `GET /torrents/season-fix/plan` et `POST /torrents/season-fix/apply` font un renommage de fichiers en masse, piloté par la correspondance des épisodes de Plex elle-même, pour les versions dont les fichiers sont numérotés d'une façon que rien ne peut analyser. Le plan est en lecture seule et indique pour chaque fichier la raison du saut. L'application prend une liste explicite de hashs plutôt qu'un indicateur « tout appliquer », comme ça vous confirmez ce que vous avez examiné.
 
-## Ce qu'un renommage conserve {#what-a-rename-survives}
+## Ce à quoi un renommage survit {#what-a-rename-survives}
 
 Le nom enregistré est stocké sur la release et sérialisé dans son `.zurgtorrent`, il survit donc :
 
@@ -103,7 +103,7 @@ Un renommage est une simple vue, mais plusieurs éléments sont construits à pa
 
 **Changer l'extension change ce qu'est le fichier.** Rien n'empêche de passer `episode.mkv` à `episode.txt` ; seuls les séparateurs sont refusés. Mais la visibilité se juge sur le nom que voit le client, donc le fichier renommé peut sortir de `only_show_the_biggest_file`, de la logique des fichiers lisibles, et de l'analyse par un serveur média.
 
-**Une URL `.strm` déjà donnée à quelqu'un d'autre ne fonctionne plus.** Le jeton signé encode la clé d'accès et le nom du fichier. Une URL copiée avant le renommage ne mène donc plus à rien après, et répond `404`. L'arborescence `.strm` de zurg est bien réécrite, mais tout ce qui a copié une URL depuis celle-ci, non.
+**Une URL `.strm` déjà transmise à autre chose ne fonctionne plus.** Le jeton signé encode la clé d'accès et le nom du fichier. Une URL copiée avant le renommage ne mène donc plus à rien après, et répond `404`. L'arborescence `.strm` de zurg est bien réécrite, mais tout ce qui a copié une URL depuis celle-ci, non.
 
 ## Le désactiver {#turning-it-off}
 
@@ -115,13 +115,13 @@ Un renommage est une simple vue, mais plusieurs éléments sont construits à pa
 
 `dav_allow_rename` s'applique au montage. Il ne contrôle pas les points de terminaison du tableau de bord,
 et il ne contrôle pas non plus les écritures sous `__magic__`, qui n'atteignent aucun compte debrid.
-Le miroir fait exception, et ce n'est pas à cause de cette clé : `__magic__/__all__`
+Le miroir est la seule exception, et ce n'est pas à cause de cette clé : `__magic__/__all__`
 et les dossiers de releases directement à l'intérieur sont la structure propre de la bibliothèque, donc une écriture visant l'un d'eux est refusée, quelle que soit la valeur de ce réglage. À l'intérieur d'un dossier de release, c'est à nouveau normal.
 `mount_read_only` l'emporte sur tout, au niveau du noyau, et c'est aussi le seul moyen d'empêcher un `DELETE` sur le montage — voir [config.md](../reference/config.md) pour savoir pourquoi c'est plus important que le renommage.
 
 ## Pourquoi un déplacement est refusé alors qu'un renommage ne l'est pas {#why-a-move-is-refused-when-a-rename-is-not}
 
-Je n'ai reçu aucun texte à traduire. Pourriez-vous coller le passage en anglais que vous voulez voir traduit en français ?
+Chacune de ces tentatives est refusée :
 
 | Tentative | Statut |
 |---|---|
@@ -136,7 +136,7 @@ La règle de fond est la même à chaque fois : **un renommage a besoin d'un end
 
 Le nom d'une release est une simple chaîne de caractères sur la release, donc en écrire un nouveau revient à assigner un champ que chaque recherche ultérieure relit. Mais un répertoire de premier niveau n'est pas un dossier : c'est un filtre enregistré, et ses membres sont recalculés à partir de la configuration `directories:` à chaque rafraîchissement. Déplacer une release « dans » `movies` n'écrirait rien, car rien ne relit une réponse stockée à cette question ; le rafraîchissement suivant recalculerait l'appartenance à partir des filtres et annulerait le déplacement. Refuser est la réponse honnête. Il en va de même pour un sous-dossier à l'intérieur d'une release, dont la forme vient de la propre liste de fichiers du compte.
 
-`__magic__` existe parce que la disposition stockée est vraiment utile, et qu'elle règle le problème de stockage au lieu de faire comme s'il n'existait pas : un déplacement à l'intérieur écrit une ligne dans une petite table indexée par hash de contenu, ce qui explique qu'il survive à une réparation qui rajoute la release sous un nouvel id. Cette table est volontairement limitée à cet unique namespace.
+`__magic__` existe parce que la disposition stockée est vraiment utile, et il règle le problème de stockage au lieu de faire comme s'il n'existait pas : un déplacement à l'intérieur écrit une ligne dans une petite table indexée par hash de contenu, ce qui explique qu'il survive à une réparation qui rajoute la release sous un nouvel id. Cette table est volontairement limitée à cet unique namespace.
 
 Il y a une deuxième raison de ne pas élargir la surface de refus à la légère.
 [rclone-move-refusal.md](../internals/rclone-move-refusal.md) décrit ce qui se passe, pour un client qui ne s'y attendait pas, quand un `MOVE` est refusé : avec rclone 1.72.0, l'entrée VFS reste pointée vers la destination qui a été tentée, et un client qui se rabat sur copie puis suppression lit EOF et annonce un succès, ce qui produit un fichier de zéro octet qu'il croit avoir écrit. Chaque refus évoqué plus haut est un refus que quelque chose doit pouvoir encaisser.

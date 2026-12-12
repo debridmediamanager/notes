@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850429772346">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850430141989">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850429772346" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850430141989" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850429772346" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850430141989" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850429772346" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850429772346" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850430141989" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850430141989" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -651,13 +651,13 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <p>Un backend demande plus qu&#x27;une simple correspondance exacte de chemin. Les noms de fichiers d&#x27;un post Usenet sont <em>résolus</em> plutôt que fournis : ils sont recalculés à chaque chargement et jamais stockés. Un post lu pour la première fois alors que le serveur de news était injoignable garde donc ses noms obfusqués jusqu&#x27;à ce qu&#x27;un chargement ultérieur récupère les vrais noms. Pour ces cas, une ligne se rabat sur l&#x27;index du fichier dans le NZB, puis sur le nom de base plus la taille, lorsqu&#x27;un seul fichier correspond.</p>
 <h2 id="deleting-hides-it-does-not-destroy">Supprimer masque, ça ne détruit pas</h2>
 <p><code translate="no" v-pre>rm</code> sous <code translate="no" v-pre>__magic__</code> écrit une <strong>pierre tombale</strong> : l&#x27;entrée disparaît de <code translate="no" v-pre>__magic__</code>, mais reste exactement à sa place dans <code translate="no" v-pre>__all__</code>, dans chaque dossier de filtre et sur le compte debrid. Rien n&#x27;est supprimé.</p>
-<p>Ce n&#x27;est pas de la frilosité, c&#x27;est ce qui rend un *arr sûr à brancher. Lors d&#x27;une amélioration de qualité, un *arr supprime l&#x27;ancien fichier, et à l&#x27;import il supprime tout le dossier de la tâche. Si ces suppressions retiraient du contenu, une amélioration détruirait la release. Et si une suppression ne retirait que la <em>ligne</em>, le fichier réapparaîtrait à son emplacement par défaut, juste dans le dossier où le *arr importe.</p>
+<p>Ce n&#x27;est pas de la frilosité, c&#x27;est ce qui rend un *arr sûr à brancher. Lors d&#x27;une amélioration de qualité, un *arr supprime l&#x27;ancien fichier, et à l&#x27;import il supprime tout le dossier de la tâche. Si ces suppressions retiraient du contenu, une amélioration détruirait la release. Et si une suppression ne retirait que la <em>ligne</em>, le fichier réapparaîtrait à son emplacement par défaut, juste dans le dossier d&#x27;où le *arr importe.</p>
 <p>Si tu veux qu&#x27;une suppression supprime vraiment :</p>
 <div id="deleting-hides-it-does-not-destroy-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">magic:
   allow_delete: true</code></pre>
 </doc-codeblock></div>
-<p>Alors une suppression de <strong>fichier</strong> retire aussi le contenu du compte. Un dossier de release ou un répertoire ne sont jamais supprimés, quel que soit ce réglage : le premier est ce que Sonarr supprime après chaque import.</p>
+<p>Alors une suppression de <strong>fichier</strong> retire aussi le contenu du compte. La suppression d&#x27;un dossier de release ou d&#x27;un répertoire ne retire jamais le contenu du compte, quel que soit ce réglage : le premier est ce que Sonarr supprime après chaque import.</p>
 <p>Une entrée dans une archive correspond à l&#x27;épisode ou au film de la plupart des releases Usenet. Elle n&#x27;a pas de fichier à elle. L&#x27;archive contient aussi tout le reste de la release. Supprimer une entrée ne retire donc la release entière que lorsque plus rien sous <code translate="no" v-pre>__magic__</code> n&#x27;en utilise une partie. Aucun fichier de celle-ci ne doit encore être placé quelque part. Son dossier doit être supprimé ou ne plus rien avoir à importer. C&#x27;est l&#x27;état dans lequel une amélioration laisse un épisode Usenet remplacé. Tant que ce n&#x27;était pas géré, la release remplacée restait dans la bibliothèque, et son NZB dans <code translate="no" v-pre>nzbs/</code>, pour toujours.</p>
 <p>Une vidéo simple est supprimée seule. Sa release disparaît aussi dès que plus rien sous <code translate="no" v-pre>__magic__</code> n&#x27;en utilise une partie. Les mêmes deux règles décident. Les releases publient plus que leur vidéo. Un <code translate="no" v-pre>.nfo</code>, des sous-titres ou une affiche se trouvent à côté, et personne ne les importe. Tant que ce n&#x27;était pas géré, ils maintenaient la release dans la bibliothèque après la suppression de sa seule vidéo. Son NZB restait dans <code translate="no" v-pre>nzbs/</code> et une release debrid restait sur le compte. Un autre épisode du même pack garde la release tant qu&#x27;il est placé ou encore dans le dossier de release. Il en va de même pour un dossier de release déplacé ailleurs, ou pour un épisode qui ne se lit plus mais peut encore être réparé. Supprimer un fichier annexe à l&#x27;endroit où il a été publié ne supprime jamais la release. Supprimer le dernier sous-titre importé par Sonarr ou Radarr à côté de la vidéo, si.</p>
 <p><code translate="no" v-pre>dav_allow_rename</code> et le chemin de suppression direct du montage, sans contrôle, n&#x27;ont rien à voir avec tout cela. Ces options couvrent les chemins qui renomment et détruisent ce que le compte debrid contient. Une écriture sous <code translate="no" v-pre>__magic__</code> n&#x27;atteint aucun compte. <code translate="no" v-pre>mount_read_only: true</code> prime toujours sur tout, au niveau du noyau.</p>

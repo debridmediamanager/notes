@@ -82,7 +82,7 @@ Hay una cosa que no sobrevive: `ignore_renames: true`, que es justo el propósit
 
 ## Lo que cambia alrededor de un renombrado {#what-a-rename-changes-around-it}
 
-A rename es una vista, pero varias cosas se construyen a partir de esa vista, y se actualizan con ella:
+Un rename es una vista, pero varias cosas se construyen a partir de esa vista, y se actualizan con ella:
 
 - **El montaje.** Se invalida la caché de directorios de rclone para la ruta vieja y la nueva, así que el cambio aparece sin esperar a que caduque la caché.
 - **Archivos `.strm`**, si `save_strm_files` está activado. Los viejos se borran y se vuelven a escribir con el nombre nuevo.
@@ -124,7 +124,7 @@ Todos estos se rechazan:
 | Un archivo a otro release | `403` |
 | Un archivo a una subcarpeta de su propio release | `400` |
 | Un directorio de primer nivel renombrado o movido | `405` |
-| Cualquier cosa fuera de `__magic__` | `403` |
+| Cualquier cosa sacada de `__magic__` | `403` |
 | Una escritura en `__magic__/__all__`, o en un nombre directamente dentro de él | `403` |
 
 La regla de fondo es la misma en todos los casos: **un renombrado tiene dónde guardarse, y un movimiento no.**
