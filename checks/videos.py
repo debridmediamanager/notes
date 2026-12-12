@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import sys
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +16,9 @@ NS = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9',
 
 def get(path):
     if sys.argv[1] == '--live':
-        with urlopen(BASE + path, timeout=30) as r:
+        # The edge returns HTTP 403 for Python's generic urllib user agent.
+        request = Request(BASE + path, headers={'User-Agent': f'DMM Notes site verification/1.0 (+{BASE}/)'})
+        with urlopen(request, timeout=30) as r:
             assert r.status == 200 and r.url == BASE + path, path
             return r.read().decode()
     return (Path(sys.argv[1]) / (path.lstrip('/') + ('index.html' if path.endswith('/') else ''))).read_text()
