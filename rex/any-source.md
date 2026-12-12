@@ -12,7 +12,7 @@ This page takes you from nothing to playing a movie, one step at a time. It does
 
 Four things to know before you start:
 
-- **Your app serves the files.** rex fetches every byte from your app over HTTP or HTTPS, the way a browser downloads a file. rex keeps no files and needs no disk or mount for media.
+- **Your app serves the files.** By default rex fetches the video from your app over HTTP or HTTPS, the way a browser downloads a file. rex keeps no files and needs no disk or mount for media.
 - **Your app tells rex what it has.** It sends rex a list of files over rex's feed API, and every change after that. rex never lists a folder or scans anything.
 - **Your app decides what each file is.** It says whether a file is a movie or an episode, which title it belongs to (by IMDb and TMDB id) and, for an episode, its season and number. rex never guesses from a file name.
 - **Plex describes it.** Once rex is on a Plex account, it shows each title with the name, poster, summary and episode names Plex's own metadata has for those ids. For things no Plex agent knows, your app names them itself: see [Building rex addons](addons.md).
@@ -409,7 +409,7 @@ You are done. The sections below are optional.
 
 **Plex Pass.** Plex Web plays away from home without a Plex Pass or Remote Watch Pass on either account. Other Plex apps have not been tested away from home.
 
-Whichever you pick, every byte you watch away from home leaves through your home connection's **upload** speed. As a rough guide, a 20 Mbit/s upload carries one 1080p WEB-DL, not a remux.
+In the default proxy mode, your home connection’s **upload** speed limits playback away from home. As a rough guide, a 20 Mbit/s upload carries one 1080p WEB-DL, not a remux.
 
 | Your situation | Use | Why |
 |---|---|---|
@@ -421,7 +421,7 @@ Whichever you pick, every byte you watch away from home leaves through your home
 
 Not recommended:
 
-- **Cloudflare tunnel.** Every byte goes through Cloudflare, which also drops the `Range` of a file's first read, so every play start pulls the whole file from your app.
+- **Cloudflare Tunnel.** In a proxy test the tunnel dropped the first `Range` header and rex sent the whole file. With [direct downloads](direct-download.md), a player can follow a provider link and bypass the tunnel for video. Conversions and files served without a redirect still pass through rex and the tunnel. In `redirect-only` mode those plays fail instead. The player still gets posters and library details from rex through the tunnel in every mode.
 - **Tailscale Funnel, ngrok and other hosted tunnels.** They cap bandwidth or monthly data, which a film runs through quickly. Tailscale Funnel also publishes all of rex, including the feed API: anyone on the internet could add to or delete from your library.
 - **Forwarding port 32400 without rex-direct or a certificate of your own.** Plex apps would get a plain HTTP address, which app.plex.tv refuses.
 
@@ -479,7 +479,7 @@ rex.example.com {
 
 ### A small VPS
 
-For a connection with no public IP at all, or when you watch on networks without IPv6: the VPS then carries every stream, in place of [rex-direct over IPv6](#rex-direct-over-ipv6). rex has no relay and will not get one, so a server you rent stands in for your router: it has the public IP, and a tunnel from the rex machine carries everything to rex. Any VPS with a public IPv4 works, a few euros a month. **Pick one whose monthly traffic covers what you watch away from home:** every byte passes through it, and a plan with a small data cap will run out.
+For a connection with no public IP at all, or when you watch on networks without IPv6: the VPS then carries every stream that passes through rex, in place of [rex-direct over IPv6](#rex-direct-over-ipv6). rex has no relay and will not get one, so a server you rent stands in for your router: it has the public IP, and a tunnel from the rex machine carries everything to rex. Any VPS with a public IPv4 works, a few euros a month. **Pick one whose monthly traffic covers what you watch away from home:** every byte passes through it, and a plan with a small data cap will run out.
 
 You need the VPS's IP (`1.2.3.4` below), ports 443, 80 and 7000 open on it, and a long random string for the tunnel (`openssl rand -hex 32`).
 
