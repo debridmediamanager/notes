@@ -29,7 +29,7 @@ Every guide on this site, by project.
 
 - [What DMM is and how to use it](../dmm/index.md): sign in, search, the buttons on a release and your library
 - [DMM in Stremio](../dmm/stremio.md): watch in Stremio with the DMM Cast addon, and what to do when it goes wrong
-- [Try DMM Cast alongside Debridio](debridio-to-dmm-cast.md) in Stremio or Nuvio
+- [Try DMM Cast alongside Debridio](debridio-to-dmm-cast.md) to pick a specific release in Stremio while keeping your discovery addon.
 - [Hash lists](../dmm/hashlists.md): find shared lists, add them to your debrid library, share your own
 - [TorBox in DMM](../dmm/torbox.md): sign in, which plan does what, Instant TB, Cast and sending Usenet releases to TorBox Pro
 - [DMM buttons in Safari](../dmm/safari.md): the browser extension as a userscript on Mac, iPhone and iPad

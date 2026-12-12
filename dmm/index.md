@@ -63,7 +63,7 @@ Press **Library** on the home page. It lists everything in the accounts you sign
 ## Where to go next
 
 - [DMM in Stremio](stremio.md): watch what you find in Stremio with the DMM Cast addon.
-- [Try DMM Cast alongside Debridio](../guides/debridio-to-dmm-cast.md) in Stremio or Nuvio
+- [Try DMM Cast alongside Debridio](../guides/debridio-to-dmm-cast.md) to pick a specific release in Stremio while keeping your discovery addon.
 - [Hash lists](hashlists.md): add a whole shared library to yours, or share your own.
 - [TorBox in DMM](torbox.md): which TorBox plan does what in DMM, and sending Usenet releases to TorBox Pro.
 - [Indexer for Sonarr and Radarr](sonarr-radarr-indexer.md): DMM's Torznab and Newznab feeds, with zurg as the download client.
