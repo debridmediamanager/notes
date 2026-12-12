@@ -20,13 +20,14 @@ Jede Anleitung auf dieser Seite, nach Projekt sortiert.
 
 ## DMM
 
-- [Was DMM ist und wie du es benutzt](../dmm/index.md): anmelden, suchen, die Buttons bei einem Release und deine Bibliothek
-- [DMM in Stremio](../dmm/stremio.md): in Stremio mit dem DMM Cast addon schauen und was zu tun ist, wenn etwas schiefgeht
-- [Hash-Listen](../dmm/hashlists.md): gemeinsame Listen finden, zu deiner debrid-Bibliothek hinzufügen, eigene teilen
-- [TorBox in DMM](../dmm/torbox.md): anmelden, welcher Tarif was kann, Instant TB, Cast und Usenet-Releases an TorBox Pro schicken
-- [DMM-Buttons in Safari](../dmm/safari.md): die Browser-Erweiterung als Userscript auf Mac, iPhone und iPad
+- [Was DMM ist und wie man es benutzt](../dmm/index.md): anmelden, suchen, die Schaltflächen bei einem Release und deine Bibliothek
+- [DMM in Stremio](../dmm/stremio.md): in Stremio mit dem DMM-Cast-Addon schauen und was zu tun ist, wenn es nicht funktioniert
+- [DMM Cast zusammen mit Debridio ausprobieren](debridio-to-dmm-cast.md), um in Stremio ein bestimmtes Release auszuwählen und dabei dein Discovery-Addon zu behalten.
+- [Hash-Listen](../dmm/hashlists.md): geteilte Listen finden, zu deiner Debrid-Bibliothek hinzufügen, eigene teilen
+- [TorBox in DMM](../dmm/torbox.md): anmelden, welcher Tarif was kann, Instant TB, Cast und Usenet-Releases an TorBox Pro senden
+- [DMM-Schaltflächen in Safari](../dmm/safari.md): die Browser-Erweiterung als Userscript auf Mac, iPhone und iPad
 - [Seerr über DMM](../dmm/seerr.md)
-- [Indexer für Sonarr und Radarr](../dmm/sonarr-radarr-indexer.md): die Torznab- und Newznab-Feeds von DMM
+- [Indexer für Sonarr und Radarr](../dmm/sonarr-radarr-indexer.md): DMMs Torznab- und Newznab-Feeds
 - [DMM-Wunschliste](../zurg/guides/dmm-wanted.md): zurg holt, was du auf **Want** drückst
 
 ## zurg

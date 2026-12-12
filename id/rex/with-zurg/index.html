@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850385586573">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394375949">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850385586573" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850394375949" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850385586573" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850394375949" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850385586573" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850385586573" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850394375949" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850394375949" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -905,7 +905,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 <h3 id="rex-direct">rex-direct</h3>
 <p>rex-direct adalah jawaban DMM untuk plex.direct, dan fitur ini aktif secara default. Di router Anda, teruskan port 32400 (TCP) ke mesin rex. Hanya itu, dan tidak perlu restart apa pun.</p>
 <p>Setelah diklaim, rex mendapat dua nama dari DMM: <code translate="no" v-pre>&lt;hash&gt;.rex-direct.debridmediamanager.com</code>, yang mengarah ke IP publik rumah Anda, dan <code translate="no" v-pre>lan.&lt;hash&gt;.rex-direct.debridmediamanager.com</code>, yang mengarah ke IP LAN rex, lengkap dengan sertifikat untuk keduanya. Sertifikat pertama membutuhkan beberapa menit; log rex akan memberi tahu bahwa sertifikat sedang diterbitkan lalu menampilkan setiap nama dalam baris <code translate="no" v-pre>rex-direct:</code>. IP rumah baru dan perpanjangan sertifikat akan dideteksi dan diterapkan otomatis. Satu akun Plex dapat memegang hingga sepuluh nama rex-direct. Di rumah, aplikasi Plex, termasuk app.plex.tv, dapat memakai nama <code translate="no" v-pre>lan.</code>, yang menjangkau rex langsung lewat jaringan Anda, jadi port forward hanya diperlukan saat Anda di luar rumah. Di app.plex.tv, izinkan akses ke perangkat di jaringan lokal saat Chrome memintanya; jika tidak, aplikasi akan kembali memakai nama publik, yang membutuhkan port forward. <doc-anchor-trigger to="#what-you-should-see">Yang seharusnya Anda lihat</doc-anchor-trigger> memeriksa kedua nama tersebut.</p>
-<p>Jika router Anda meneruskan port luar yang berbeda ke rex, tambahkan kunci <code translate="no" v-pre>REX_DIRECT_PORT=&lt;that port&gt;</code> seperti yang ditunjukkan <doc-anchor-trigger to="#step-2-install-rex">step 2</doc-anchor-trigger> untuk sistem Anda, lalu restart rex. Port forward tidak membuka API yang didorong zurg: lihat <doc-anchor-trigger to="#keep-the-port-private">Jaga port tetap privat</doc-anchor-trigger>.</p>
+<p>Jika router Anda meneruskan port luar yang berbeda ke rex, tambahkan kunci <code translate="no" v-pre>REX_DIRECT_PORT=&lt;that port&gt;</code> seperti yang ditunjukkan <doc-anchor-trigger to="#step-2-install-rex">step 2</doc-anchor-trigger> untuk sistem Anda, lalu restart rex. Port forward tidak membuka API tujuan zurg mengirim data: lihat <doc-anchor-trigger to="#keep-the-port-private">Jaga port tetap privat</doc-anchor-trigger>.</p>
 <h3 id="rex-direct-over-ipv6">rex-direct melalui IPv6</h3>
 <p>Untuk koneksi tanpa IPv4 publik (CGNAT atau DS-Lite) yang punya IPv6. Setelah DMM berhasil tersambung ke rex lewat alamat IPv6-nya dan menemukan server yang sama di sana, DMM juga mengarahkan nama rex-direct milik rex ke alamat itu. Kamu butuh rex nightly 2026.11.08 atau yang lebih baru, dan di Docker, pakai host networking.</p>
 <p>IPv6 tidak butuh port forward, dan juga tidak butuh port mapping. rex harus memakai port yang sama di dalam dan di luar, jadi biarkan <code translate="no" v-pre>REX_DIRECT_PORT</code> tidak diisi. Di firewall router kamu, izinkan koneksi TCP masuk ke port 32400 menuju mesin rex lewat IPv6. rex menawarkan IPv6-nya satu menit setelah mulai (atau setelah diklaim), lalu setiap 6 jam, jadi tambahkan aturan itu sebelum menjalankan rex, atau restart rex setelah menambahkannya. Sekitar satu menit kemudian, log-nya akan menampilkan kedua alamat:</p>

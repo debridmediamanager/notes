@@ -53,7 +53,7 @@ zurg+rex 就是一台装在手机上的 Plex 服务器。zurg 接入你的 debri
 2. 如果是 debrid 账户，把它的 token 粘贴到 **Provider token** 里。如果是 Usenet 账户，请填写 **NNTP server**、**Port**、**Username**、**Password** 和 **Connections**。
 3. 点击 **Test account**，然后点击 **Add provider**。
 
-想加多少账户就加多少。同一个服务商下有两个账户时，用 **Account name** 来区分。Usenet 账户的连接数上限，会被所有其他正在使用它的应用和设备共享占用。
+你有多少个账户，就添加多少个。同一个服务商下有两个账户时，用 **Account name** 来区分。Usenet 账户的连接数上限，会被所有其他正在使用它的应用和设备共享占用。
 
 ## 第 5 步：启动你的媒体库 {#step-5-start-your-library}
 
@@ -86,7 +86,7 @@ rex 会使用设备自带的视频编码器,把播放器无法直接播放的内
 
 如果某个标题看起来仍然不对，可以在 Plex 应用里修正：打开它的 **⋯** 菜单，选择 **Fix Match**。
 
-这个字段在 2026 年 11 月 14 日起的 nightly 版本中提供。如果你用的是更早的版本，请在 **Settings**、**Advanced** 中添加 `dmm_api_key: YOUR_DMM_API_KEY`。同一个 key 也可以读取你的 [DMM 想看列表](dmm-wanted.md)。
+这个字段在 2026 年 11 月 14 日起的 nightly 版本中提供。如果你用的是更早的版本，请在 **Settings**、**Advanced** 中添加 `dmm_api_key: YOUR_DMM_API_KEY`。同一个 key 也可以读取你的 [DMM Wanted 列表](dmm-wanted.md)。
 
 ## 附加组件 {#addons}
 

@@ -20,11 +20,12 @@ Chaque guide de ce site, par projet.
 
 ## DMM
 
-- [Ce qu'est DMM et comment l'utiliser](../dmm/index.md) : se connecter, rechercher, les boutons sur une release et votre bibliothèque
+- [Ce qu'est DMM et comment l'utiliser](../dmm/index.md) : se connecter, rechercher, les boutons sur une version et votre bibliothèque
 - [DMM dans Stremio](../dmm/stremio.md) : regarder dans Stremio avec l'addon DMM Cast, et que faire quand ça ne marche pas
-- [Listes de hachages](../dmm/hashlists.md) : trouver des listes partagées, les ajouter à votre bibliothèque debrid, partager les vôtres
-- [TorBox dans DMM](../dmm/torbox.md) : se connecter, ce que fait chaque forfait, Instant TB, Cast et envoi des releases Usenet vers TorBox Pro
-- [Boutons DMM dans Safari](../dmm/safari.md) : l'extension navigateur en userscript sur Mac, iPhone et iPad
+- [Essayer DMM Cast en parallèle de Debridio](debridio-to-dmm-cast.md) pour choisir une version précise dans Stremio tout en gardant votre addon de découverte.
+- [Listes de hashs](../dmm/hashlists.md) : trouver des listes partagées, les ajouter à votre bibliothèque debrid, partager les vôtres
+- [TorBox dans DMM](../dmm/torbox.md) : se connecter, ce que fait chaque offre, Instant TB, Cast et l'envoi de versions Usenet vers TorBox Pro
+- [Boutons DMM dans Safari](../dmm/safari.md) : l'extension de navigateur en userscript sur Mac, iPhone et iPad
 - [Seerr via DMM](../dmm/seerr.md)
 - [Indexeur pour Sonarr et Radarr](../dmm/sonarr-radarr-indexer.md) : les flux Torznab et Newznab de DMM
 - [Liste de souhaits DMM](../zurg/guides/dmm-wanted.md) : zurg récupère ce sur quoi vous appuyez **Want**

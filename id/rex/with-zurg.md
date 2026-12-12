@@ -415,7 +415,7 @@ rex-direct adalah jawaban DMM untuk plex.direct, dan fitur ini aktif secara defa
 
 Setelah diklaim, rex mendapat dua nama dari DMM: `<hash>.rex-direct.debridmediamanager.com`, yang mengarah ke IP publik rumah Anda, dan `lan.<hash>.rex-direct.debridmediamanager.com`, yang mengarah ke IP LAN rex, lengkap dengan sertifikat untuk keduanya. Sertifikat pertama membutuhkan beberapa menit; log rex akan memberi tahu bahwa sertifikat sedang diterbitkan lalu menampilkan setiap nama dalam baris `rex-direct:`. IP rumah baru dan perpanjangan sertifikat akan dideteksi dan diterapkan otomatis. Satu akun Plex dapat memegang hingga sepuluh nama rex-direct. Di rumah, aplikasi Plex, termasuk app.plex.tv, dapat memakai nama `lan.`, yang menjangkau rex langsung lewat jaringan Anda, jadi port forward hanya diperlukan saat Anda di luar rumah. Di app.plex.tv, izinkan akses ke perangkat di jaringan lokal saat Chrome memintanya; jika tidak, aplikasi akan kembali memakai nama publik, yang membutuhkan port forward. [Yang seharusnya Anda lihat](#what-you-should-see) memeriksa kedua nama tersebut.
 
-Jika router Anda meneruskan port luar yang berbeda ke rex, tambahkan kunci `REX_DIRECT_PORT=<that port>` seperti yang ditunjukkan [step 2](#step-2-install-rex) untuk sistem Anda, lalu restart rex. Port forward tidak membuka API yang didorong zurg: lihat [Jaga port tetap privat](#keep-the-port-private).
+Jika router Anda meneruskan port luar yang berbeda ke rex, tambahkan kunci `REX_DIRECT_PORT=<that port>` seperti yang ditunjukkan [step 2](#step-2-install-rex) untuk sistem Anda, lalu restart rex. Port forward tidak membuka API tujuan zurg mengirim data: lihat [Jaga port tetap privat](#keep-the-port-private).
 
 ### rex-direct melalui IPv6 {#rex-direct-over-ipv6}
 

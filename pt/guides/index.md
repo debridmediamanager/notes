@@ -20,14 +20,15 @@ Todos os guias deste site, organizados por projeto.
 
 ## DMM
 
-- [O que é o DMM e como usar](../dmm/index.md): fazer login, pesquisar, os botões de uma release e sua biblioteca
+- [O que é o DMM e como usar](../dmm/index.md): entrar, pesquisar, os botões de uma versão e a sua biblioteca
 - [DMM no Stremio](../dmm/stremio.md): assistir no Stremio com o addon DMM Cast e o que fazer quando algo dá errado
+- [Use o DMM Cast junto com o Debridio](debridio-to-dmm-cast.md) para escolher uma versão específica no Stremio mantendo o seu addon de descoberta.
 - [Listas de hashes](../dmm/hashlists.md): encontrar listas compartilhadas, adicioná-las à sua biblioteca debrid e compartilhar as suas
-- [TorBox no DMM](../dmm/torbox.md): fazer login, o que cada plano faz, Instant TB, Cast e enviar releases Usenet para o TorBox Pro
+- [TorBox no DMM](../dmm/torbox.md): entrar, o que cada plano faz, Instant TB, Cast e enviar versões Usenet para o TorBox Pro
 - [Botões do DMM no Safari](../dmm/safari.md): a extensão do navegador como userscript no Mac, iPhone e iPad
 - [Seerr pelo DMM](../dmm/seerr.md)
 - [Indexador para Sonarr e Radarr](../dmm/sonarr-radarr-indexer.md): os feeds Torznab e Newznab do DMM
-- [Lista de desejados do DMM](../zurg/guides/dmm-wanted.md): o zurg busca o que você marca em **Want**
+- [Lista de desejados do DMM](../zurg/guides/dmm-wanted.md): o zurg busca o que você marca com **Want**
 
 ## zurg
 

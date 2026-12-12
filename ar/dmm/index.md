@@ -56,21 +56,22 @@ DMM مشروع مفتوح المصدر، وليس جزءًا من Real-Debrid أ
 ## إلى أين تذهب بعد ذلك {#where-to-go-next}
 
 - [DMM في Stremio](stremio.md): شاهد ما تجده في Stremio عبر إضافة DMM Cast.
-- [قوائم الهاشات](hashlists.md): أضف مكتبة مشتركة كاملة إلى مكتبتك، أو شارك مكتبتك الخاصة.
-- [TorBox في DMM](torbox.md): ما الذي تفعله كل خطة من خطط TorBox في DMM، وإرسال إصدارات Usenet إلى TorBox Pro.
-- [المفهرس لـ Sonarr وRadarr](sonarr-radarr-indexer.md): خلاصات Torznab وNewznab من DMM، مع zurg كعميل تنزيل.
-- ["الtorrent يُنزَّل إلى debrid"](../guides/torrent-being-downloaded-to-debrid.md): ماذا تعني تلك الشاشة في Stremio، وكيف يعرض DMM ما هو مخزَّن مسبقًا.
-- [أزرار DMM في Safari](safari.md): تضيف إضافة المتصفح زر DMM إلى IMDb وTrakt ومواقع الأفلام والمسلسلات الأخرى.
+- [جرّب DMM Cast مع Debridio](../guides/debridio-to-dmm-cast.md) لاختيار إصدار محدد في Stremio مع الاحتفاظ بإضافة الاكتشاف الخاصة بك.
+- [قوائم الـ Hash](hashlists.md): أضف مكتبة مشتركة كاملة إلى مكتبتك، أو شارك مكتبتك أنت.
+- [TorBox في DMM](torbox.md): ما الذي تفعله كل خطة من خطط TorBox داخل DMM، وإرسال إصدارات Usenet إلى TorBox Pro.
+- [المفهرس لـ Sonarr و Radarr](sonarr-radarr-indexer.md): خلاصات Torznab و Newznab الخاصة بـ DMM، مع zurg كعميل تنزيل.
+- ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md): ما تعنيه تلك الشاشة في Stremio وكيف يعرض DMM ما هو مخزَّن مؤقتاً.
+- [أزرار DMM في Safari](safari.md): تضيف إضافة المتصفح زر DMM إلى IMDb و Trakt وغيرهما من مواقع الأفلام والمسلسلات.
 
-يخدم DMM أيضًا المشاريع الأخرى:
+يخدم DMM أيضاً المشاريع الأخرى:
 
-- **zurg** يسأل DMM عن الفيلم أو الحلقة التي يمثلها كل ملف. يحصل الراعي على مفتاح DMM API من [gatekeeper](https://gatekeeper.debridmediamanager.com/). بدونه يعتمد zurg على أسماء الملفات، فتتطابق عناوين أقل. يشرح [rex مع zurg](../rex/with-zurg.md#why-dmm-places-the-files) الفرق.
-- **Sonarr Radarr وProwlarr** يمكنها البحث في DMM كمفهرس torrent من نوع Torznab أو مفهرس Usenet من نوع Newznab. يحتاج الاثنان إلى رعاية نشطة ومفتاح DMM API. اضبطهما في صفحتي [Torznab](https://debridmediamanager.com/torznab) و[Newznab](https://debridmediamanager.com/newznab). يشرح [المفهرس لـ Sonarr وRadarr](sonarr-radarr-indexer.md) الخطوات.
-- **قائمة مطلوباتك**: اضغط **Want** أو تابع قائمة من Trakt أو MDBList أو TMDB أو Simkl. يجلب zurg القائمة والحلقات الجديدة عند عرضها. الرعاية مطلوبة. راجع [قائمة مطلوبات DMM](../zurg/guides/dmm-wanted.md).
-- **Seerr وOverseerr وJellyseerr** يمكنها استخدام DMM كـ Radarr وSonarr. عندها تصل الطلبات إلى قائمة مطلوباتك ليجلبها zurg. الرعاية مطلوبة. راجع [Seerr عبر DMM](seerr.md).
-- **rex-direct** يمنح rex المُطالَب به عنوانه وشهادته الخاصة. راجع [rex-direct](../rex/any-source.md#rex-direct).
+- **zurg** يسأل DMM عن الفيلم أو الحلقة التي يمثلها كل ملف. يحصل الراعي على مفتاح API الخاص بـ DMM من [gatekeeper](https://gatekeeper.debridmediamanager.com/). بدونه يعتمد zurg على أسماء الملفات فتتطابق عناوين أقل. يشرح [rex مع zurg](../rex/with-zurg.md#why-dmm-places-the-files) الفرق.
+- **Sonarr و Radarr و Prowlarr** يمكنها البحث في DMM كمفهرس تورنت من نوع Torznab أو مفهرس Usenet من نوع Newznab. يتطلب كلاهما رعاية نشطة ومفتاح API الخاص بـ DMM. قم بإعدادهما من صفحتي [Torznab](https://debridmediamanager.com/torznab) و [Newznab](https://debridmediamanager.com/newznab). يشرح [المفهرس لـ Sonarr و Radarr](sonarr-radarr-indexer.md) الخطوات.
+- **قائمة المطلوبات الخاصة بك**: اضغط **Want** أو تابع قائمة من Trakt أو MDBList أو TMDB أو Simkl. يجلب zurg القائمة والحلقات الجديدة فور بثها. يتطلب رعاية. راجع [قائمة مطلوبات DMM](../zurg/guides/dmm-wanted.md).
+- **Seerr و Overseerr و Jellyseerr** يمكنها استخدام DMM كبديل لـ Radarr و Sonarr. عندها تصل الطلبات إلى قائمة المطلوبات الخاصة بك ليجلبها zurg. يتطلب رعاية. راجع [Seerr عبر DMM](seerr.md).
+- **rex-direct** يمنح rex المطالَب به عنواناً وشهادة خاصة به. راجع [rex-direct](../rex/any-source.md#rex-direct).
 
-كل ما تفتحه الرعاية وأين يُضبط كل شيء موجود في [ما تمنحك الرعاية](../guides/sponsorship.md).
+كل ما تفتحه الرعاية، وأين يُعدّ كل شيء، موجود في صفحة [ما تمنحه الرعاية لك](../guides/sponsorship.md).
 
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 

@@ -20,11 +20,12 @@
 
 ## DMM
 
-- [DMM 是什么以及如何使用](../dmm/index.md)：登录、搜索、资源上的按钮以及你的库
-- [在 Stremio 中使用 DMM](../dmm/stremio.md)：使用 DMM Cast 插件在 Stremio 中观看，以及出问题时怎么办
-- [哈希列表](../dmm/hashlists.md)：查找共享列表、将其添加到你的 debrid 库，以及分享你自己的列表
-- [DMM 中的 TorBox](../dmm/torbox.md)：登录、各套餐的功能、Instant TB、Cast，以及将 Usenet 资源发送到 TorBox Pro
-- [Safari 中的 DMM 按钮](../dmm/safari.md)：在 Mac、iPhone 和 iPad 上以用户脚本形式使用的浏览器扩展
+- [DMM 是什么，以及如何使用](../dmm/index.md)：登录、搜索、资源上的按钮以及你的库
+- [在 Stremio 中使用 DMM](../dmm/stremio.md)：通过 DMM Cast 插件在 Stremio 中观看，以及出问题时该怎么办
+- [将 DMM Cast 与 Debridio 一起使用](debridio-to-dmm-cast.md)：在保留发现类插件的同时，在 Stremio 中选择特定资源
+- [哈希列表](../dmm/hashlists.md)：查找共享列表，将其添加到你的 debrid 库，以及分享你自己的列表
+- [DMM 中的 TorBox](../dmm/torbox.md)：登录，各套餐的功能，Instant TB，Cast，以及将 Usenet 资源发送到 TorBox Pro
+- [Safari 中的 DMM 按钮](../dmm/safari.md)：在 Mac、iPhone 和 iPad 上以用户脚本方式使用浏览器扩展
 - [通过 DMM 使用 Seerr](../dmm/seerr.md)
 - [用于 Sonarr 和 Radarr 的索引器](../dmm/sonarr-radarr-indexer.md)：DMM 的 Torznab 和 Newznab 订阅源
 - [DMM Wanted 列表](../zurg/guides/dmm-wanted.md)：zurg 会获取你点击 **Want** 的内容

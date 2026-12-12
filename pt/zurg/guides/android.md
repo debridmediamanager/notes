@@ -65,7 +65,7 @@ Adicione quantas contas você tiver; o **Account name** diferencia duas contas d
 
 ## Passo 6. Entre no Plex {#step-6-sign-in-to-plex}
 
-On **Status**, em **rex for the Plex apps**, pressione **Sign in to Plex**.
+Em **Status**, em **rex for the Plex apps**, pressione **Sign in to Plex**.
 
 - **Em um celular ou tablet**, seu navegador abre a página de login do Plex. Faça o login lá.
 - **Em uma TV**, o app mostra **On any device, go to plex.tv/link and enter** seguido de um código. Digite o código no seu celular ou computador.
@@ -86,7 +86,7 @@ Abra **Settings**, **Library** e cole sua chave de API do DMM no campo **Dmm api
 
 Um título que ainda pareça errado pode ser corrigido em um app do Plex: abra o menu **⋯** dele e escolha **Fix Match**.
 
-O campo está nas nightlies a partir de 14 de novembro de 2026. Em uma versão mais antiga, adicione `dmm_api_key: YOUR_DMM_API_KEY` em **Settings**, **Advanced**. A mesma chave lê sua [lista de desejos do DMM](dmm-wanted.md).
+O campo está nas nightlies a partir de 14 de novembro de 2026. Em uma versão mais antiga, adicione `dmm_api_key: YOUR_DMM_API_KEY` em **Settings**, **Advanced**. A mesma chave lê sua [lista de desejados do DMM](dmm-wanted.md).
 
 ## Complementos {#addons}
 

@@ -79,7 +79,7 @@ Zwei Dinge werden nicht übernommen:
 
 ## Was zurg abruft {#what-zurg-fetches}
 
-- **Ein Film** einmal. Danach verschwindet er aus der Liste, die zurg liest. Ein Film, der unter der `quality`, auf die gezielt wird (2160p bei `best`), geholt wurde, bleibt dagegen auf der Liste: zurg holt eine bessere Kopie, sobald eine erscheint, und entfernt die vorher geholte. Eine Kopie, die du selbst hinzugefügt hast, bleibt erhalten. `upgrades: false` unter `acquisition:` in zurgs Config schaltet das aus. `/wanted` zeigt, was zurg geholt hat und welche Auflösung es noch erwartet, außer bei der unten stehenden Liste von Auflösungen.
+- **Ein Film** einmal. Danach verschwindet er aus der Liste, die zurg liest. Ein Film, der unter der Auflösung, die `quality` anstrebt (2160p bei `best`), geholt wurde, bleibt dagegen auf der Liste: zurg holt eine bessere Kopie, sobald eine erscheint, und entfernt die vorher geholte. Eine Kopie, die du selbst hinzugefügt hast, bleibt erhalten. `upgrades: false` unter `acquisition:` in zurgs Config schaltet das aus. `/wanted` zeigt, was zurg geholt hat und welche Auflösung es noch erwartet, außer bei der unten stehenden Liste von Auflösungen.
 - **Ein Film in 1080p und in 4K**, falls du beides willst, zum Beispiel damit ein 1080p-Fernseher eine Datei abspielt, ohne dass die 4K-Datei transkodiert werden muss. Benötigt den Nightly von 2026-10-31 oder neuer. Trag die Auflösungen in zurgs Config ein:
 
   ```yaml
@@ -94,7 +94,7 @@ Veröffentlichungen kommen aus Usenet als NZBs und aus Torrents, die dein Debrid
 
 ## Schauen in Kodi oder Plex {#watching-it-in-kodi-or-plex}
 
-Mit `__magic__` aktiviert legt zurg die Dateien, die es abruft, nach Titel sortiert ab, und zwar in `__magic__/__movies__` und `__magic__/__shows__`. Die Namen sind so gewählt, dass Kodi und Plex sie richtig zuordnen. Richte eine Filmbibliothek und eine Serienbibliothek auf diese beiden Ordner aus. Wenn du `magic.anime` nutzt, kannst du zusätzlich eine Anime-Bibliothek auf `__magic__/__anime__` einrichten: siehe [`__movies__` and `__shows__`](magic.md#__movies__-and-__shows__-sorted-by-title).
+Mit `__magic__` aktiviert legt zurg die Dateien, die es abruft, nach Titel sortiert ab, und zwar in `__magic__/__movies__` und `__magic__/__shows__`. Die Namen sind so gewählt, dass Kodi und Plex sie richtig zuordnen. Richte eine Filmbibliothek und eine Serienbibliothek auf diese beiden Ordner aus. Wenn du `magic.anime` nutzt, kannst du zusätzlich eine Anime-Bibliothek auf `__magic__/__anime__` einrichten: siehe [`__movies__` und `__shows__`](magic.md#__movies__-and-__shows__-sorted-by-title).
 
 ```yaml
 magic:

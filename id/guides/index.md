@@ -20,14 +20,15 @@ Setiap panduan di situs ini, dikelompokkan per proyek.
 
 ## DMM
 
-- [Apa itu DMM dan cara memakainya](../dmm/index.md): masuk, mencari, tombol-tombol pada rilis, dan pustaka Anda
-- [DMM di Stremio](../dmm/stremio.md): menonton di Stremio dengan addon DMM Cast, dan apa yang harus dilakukan saat ada masalah
+- [Apa itu DMM dan cara menggunakannya](../dmm/index.md): masuk, mencari, tombol-tombol pada sebuah rilis, dan pustaka Anda
+- [DMM di Stremio](../dmm/stremio.md): menonton di Stremio dengan addon DMM Cast, dan apa yang harus dilakukan jika terjadi masalah
+- [Coba DMM Cast bersama Debridio](debridio-to-dmm-cast.md) untuk memilih rilis tertentu di Stremio sambil tetap menggunakan addon penemuan Anda.
 - [Daftar hash](../dmm/hashlists.md): menemukan daftar yang dibagikan, menambahkannya ke pustaka debrid Anda, dan membagikan daftar Anda sendiri
 - [TorBox di DMM](../dmm/torbox.md): masuk, paket mana yang melakukan apa, Instant TB, Cast, dan mengirim rilis Usenet ke TorBox Pro
 - [Tombol DMM di Safari](../dmm/safari.md): ekstensi browser sebagai userscript di Mac, iPhone, dan iPad
 - [Seerr melalui DMM](../dmm/seerr.md)
-- [Indexer untuk Sonarr dan Radarr](../dmm/sonarr-radarr-indexer.md): feed Torznab dan Newznab milik DMM
-- [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md): zurg mengambil apa pun yang Anda tekan **Want**
+- [Indexer untuk Sonarr dan Radarr](../dmm/sonarr-radarr-indexer.md): feed Torznab dan Newznab dari DMM
+- [Daftar keinginan DMM](../zurg/guides/dmm-wanted.md): zurg mengambil apa yang Anda tekan **Want**
 
 ## zurg
 

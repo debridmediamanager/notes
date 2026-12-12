@@ -389,7 +389,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 
 **为什么重要。** 离家在外时，app.plex.tv 只会连接 HTTPS 地址，而其他 Plex 应用也更倾向于使用它。真正的 Plex 服务器在无法直连时可以回退到 Plex 的中继；rex 没有这个功能，所以需要你自己选择访问方式。rex 必须先[绑定](#step-3-add-it-to-a-plex-account)到 Plex 账户，面向互联网的代理还必须屏蔽 `/rex/`（[保持端口私有](#keep-the-port-private)）。
 
-**Plex Pass。** 离家在外时，只要两个账户都没有 Plex Pass 或 Remote Watch Pass，Plex Web 也能播放。其他 Plex 应用在离家环境下的表现尚未测试。
+**Plex Pass。** 离家在外时，即使两个账户都没有 Plex Pass 或 Remote Watch Pass，Plex Web 也能播放。其他 Plex 应用在离家环境下的表现尚未测试。
 
 无论选哪种方式，你在外观看的每个字节都会通过家庭宽带的**上传**速度传出。20 Mbit/s 的上传速度可以轻松承载一个 1080p WEB-DL，但承载不了原盘（remux）。
 

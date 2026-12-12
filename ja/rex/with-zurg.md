@@ -556,7 +556,7 @@ B=$( [ "$(uname -m)" = aarch64 ] && echo linuxarm64 || echo linux64 )
 mkdir -p ~/rex/ffmpeg && curl -fL "https://github.com/jellyfin/jellyfin-ffmpeg/releases/download/v8.1.3-1/jellyfin-ffmpeg_8.1.3-1_portable_${B}-gpl.tar.xz" | tar xJ -C ~/rex/ffmpeg
 ```
 
-Intel か AMD のグラフィックチップがある場合は、`sudo usermod -aG render "$USER"` も実行し、サービスがグループを取得できるように再起動してください。LXC では GPU をパススルーしてください。チップがあると変換が速くなります。ない場合、rex はプロセッサーを使います。Intel でも AMD でもないチップの場合、rex は NVIDIA カードのエンコーダーも試します。Intel では、`sudo apt install intel-opencl-icd` を実行すると、HDR と Dolby Vision もチップで変換できます。小型の Intel では 4K でほぼリアルタイムになります。これがないと、それらはプロセッサーで変換されます。省電力型の Intel では、4K をプロセッサーでリアルタイム変換できません。
+Intel か AMD のグラフィックチップがある場合は、`sudo usermod -aG render "$USER"` も実行し、サービスがグループを取得できるように再起動してください。LXC では GPU をパススルーしてください。チップがあると変換が速くなります。ない場合、rex はプロセッサーを使います。Intel や AMD のチップがない場合、rex は NVIDIA カードのエンコーダーも試します。Intel では、`sudo apt install intel-opencl-icd` を実行すると、HDR と Dolby Vision もチップで変換できます。小型の Intel では 4K でほぼリアルタイムになります。これがないと、それらはプロセッサーで変換されます。省電力型の Intel では、4K をプロセッサーでリアルタイム変換できません。
 +++ macOS
 ポータブル版を、rex が探す `~/rex/ffmpeg` に入れてください:
 

@@ -443,7 +443,7 @@ Um título que cita uma resolução para a qual o perfil não tem nenhuma qualid
 
 Depois que um release foi verificado, o vídeo de cada episódio vai para a pasta da temporada. É a pasta onde ficam os arquivos já existentes da temporada. Para uma temporada que ainda não tem arquivos, é a pasta que o **Season Folder Format** do Sonarr define, como `Season 1`. Uma série configurada para não usar pastas de temporada tem seus arquivos na pasta da série.
 
-- **Cada episódio ganha seu próprio vídeo.** O vídeo é encontrado pelo número do episódio no nome, inclusive dentro dos arquivos compactados do release. Um pacote coloca todos os episódios para os quais foi feito. Amostras e arquivos `.nfo` ficam em `__magic__/__all__`, e uma amostra nunca é colocada como o episódio.
+- **Cada episódio ganha seu próprio vídeo.** O vídeo é encontrado pelo número do episódio no nome, inclusive dentro dos arquivos compactados do release. Um pacote coloca todos os episódios para os quais foi pego. Amostras e arquivos `.nfo` ficam em `__magic__/__all__`, e uma amostra nunca é colocada como o episódio.
 - **Um pacote que não tem algum episódio é recusado antes de qualquer coisa ser movida.** Ele é posto de lado como um post morto, e o próximo pacote ou os episódios avulsos são tentados.
 - **Um episódio avulso cujo nome de arquivo não indica nada recebe o maior vídeo do release.** Posts ofuscados costumam ser assim.
 - **O vídeo de um anime ou de um programa diário é colocado dentro da série e do episódio.** Um rescan lê um arquivo só pelo nome e não sabe nada da numeração scene: `[Erai-raws] Jujutsu Kaisen 2nd Season - 08.mkv` na pasta da série foi importado como S01E08, enquanto o parser do Sonarr lê o mesmo título como S02E08. Por isso o vídeo é colocado como `JUJUTSU KAISEN - S02E08 - [Erai-raws] Jujutsu Kaisen 2nd Season - 08.mkv`, que importa certo, com o nome original mantido depois do episódio para o Sonarr continuar lendo qualidade e grupo. Os vídeos de uma série normal e de um especial mantêm seus nomes, que já dizem o episódio.
@@ -534,7 +534,7 @@ Cada release mostra quais desses critérios o colocaram no grupo. Uma temporada 
 
 **Cada release está em In use, No reference found ou Unknown.**
 
-| State | Meaning |
+| Estado | Significado |
 |---|---|
 | In use | Um arquivo que o Radarr ou o Sonarr mantêm agora está neste release. Ele não pode ser selecionado. |
 | No reference found | Todos os Radarr e Sonarr configurados foram lidos por completo, e nenhum dos arquivos deles está neste release. Plex, Jellyfin e outros clientes que leem o mount não aparecem aqui, então isso não prova que ninguém reproduz esse release. |

@@ -20,10 +20,11 @@ Cada guía de este sitio, por proyecto.
 
 ## DMM
 
-- [Qué es DMM y cómo usarlo](../dmm/index.md): inicia sesión, busca, los botones de una versión y tu biblioteca
-- [DMM en Stremio](../dmm/stremio.md): mira en Stremio con el addon DMM Cast y qué hacer cuando algo falla
-- [Listas de hashes](../dmm/hashlists.md): encuentra listas compartidas, añádelas a tu biblioteca debrid y comparte las tuyas
-- [TorBox en DMM](../dmm/torbox.md): inicia sesión, qué hace cada plan, Instant TB, Cast y cómo enviar versiones de Usenet a TorBox Pro
+- [Qué es DMM y cómo usarlo](../dmm/index.md): iniciar sesión, buscar, los botones de una versión y tu biblioteca
+- [DMM en Stremio](../dmm/stremio.md): ver en Stremio con el addon DMM Cast, y qué hacer cuando algo falla
+- [Prueba DMM Cast junto a Debridio](debridio-to-dmm-cast.md) para elegir una versión concreta en Stremio manteniendo tu addon de descubrimiento.
+- [Listas de hashes](../dmm/hashlists.md): encontrar listas compartidas, añadirlas a tu biblioteca de debrid y compartir las tuyas
+- [TorBox en DMM](../dmm/torbox.md): iniciar sesión, qué hace cada plan, Instant TB, Cast y enviar versiones de Usenet a TorBox Pro
 - [Botones de DMM en Safari](../dmm/safari.md): la extensión del navegador como userscript en Mac, iPhone y iPad
 - [Seerr a través de DMM](../dmm/seerr.md)
 - [Indexador para Sonarr y Radarr](../dmm/sonarr-radarr-indexer.md): los feeds Torznab y Newznab de DMM

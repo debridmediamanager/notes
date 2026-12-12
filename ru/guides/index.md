@@ -22,12 +22,13 @@
 
 - [Что такое DMM и как им пользоваться](../dmm/index.md): вход, поиск, кнопки у релиза и ваша библиотека
 - [DMM в Stremio](../dmm/stremio.md): смотрите в Stremio через аддон DMM Cast и что делать, если что-то пошло не так
-- [Списки хешей](../dmm/hashlists.md): находите общие списки, добавляйте их в свою debrid-библиотеку и делитесь своими
-- [TorBox в DMM](../dmm/torbox.md): вход, что делает каждый тариф, Instant TB, Cast и отправка Usenet-релизов в TorBox Pro
-- [Кнопки DMM в Safari](../dmm/safari.md): расширение браузера как пользовательский скрипт на Mac, iPhone и iPad
+- [Попробуйте DMM Cast вместе с Debridio](debridio-to-dmm-cast.md), чтобы выбрать конкретный релиз в Stremio и при этом оставить свой аддон для поиска контента.
+- [Списки хешей](../dmm/hashlists.md): как найти общие списки, добавить их в свою debrid-библиотеку и поделиться своими
+- [TorBox в DMM](../dmm/torbox.md): вход, что умеет каждый тариф, Instant TB, Cast и отправка релизов Usenet в TorBox Pro
+- [Кнопки DMM в Safari](../dmm/safari.md): расширение для браузера как пользовательский скрипт на Mac, iPhone и iPad
 - [Seerr через DMM](../dmm/seerr.md)
 - [Индексатор для Sonarr и Radarr](../dmm/sonarr-radarr-indexer.md): ленты Torznab и Newznab от DMM
-- [Список желаемого DMM](../zurg/guides/dmm-wanted.md): zurg загружает то, на что вы нажали **Want**
+- [Список желаемого в DMM](../zurg/guides/dmm-wanted.md): zurg забирает то, что вы отметили кнопкой **Want**
 
 ## zurg
 

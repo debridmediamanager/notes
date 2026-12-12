@@ -55,22 +55,23 @@ Easynews しか持っていない場合は **Login with Easynews** を押して�
 
 ## 次に読むページ {#where-to-go-next}
 
-- [Stremio で DMM を使う](stremio.md): DMM Cast addon を使えば、見つけた作品を Stremio で見られます。
-- [ハッシュリスト](hashlists.md): 共有ライブラリ全体を自分のライブラリに追加したり、自分のライブラリを共有したりできます。
-- [DMMでのTorBox](torbox.md): DMM で TorBox の各プランができること、そして Usenet リリースを TorBox Pro に送る方法です。
-- [Sonarr・Radarr 用のインデクサー](sonarr-radarr-indexer.md): DMM の Torznab と Newznab フィードです。ダウンロードクライアントは zurg を使います。
-- ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md): Stremio に出るその画面が何を意味するのか、DMM でキャッシュ済みのものがどう表示されるのかを説明します。
-- [Safari での DMM のボタン](safari.md): ブラウザ拡張機能が、IMDb、Trakt などの映画・TV サイトに DMM ボタンを追加します。
+- [Stremio で DMM を使う](stremio.md): Stremio で見つけたものを DMM Cast アドオンで再生します。
+- [Debridio と合わせて DMM Cast を試す](../guides/debridio-to-dmm-cast.md): 発見用のアドオンはそのままに、Stremio で特定のリリースを選べます。
+- [ハッシュリスト](hashlists.md): 共有ライブラリ全体を自分のライブラリに追加したり、自分のものを共有したりできます。
+- [DMM での TorBox](torbox.md): TorBox のどのプランで DMM に何ができるか、そして Usenet リリースを TorBox Pro に送る方法。
+- [Sonarr と Radarr 用インデクサー](sonarr-radarr-indexer.md): DMM の Torznab と Newznab フィード。ダウンロードクライアントとして zurg を使います。
+- ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md): Stremio に出るこの画面の意味と、DMM でキャッシュ済みかどうかを確認する方法。
+- [Safari での DMM ボタン](safari.md): ブラウザ拡張機能を入れると、IMDb や Trakt など映画・TV のサイトに DMM ボタンが追加されます。
 
-DMM は他のプロジェクトにも使われています:
+DMM は他のプロジェクトにも機能を提供しています:
 
-- **zurg** は、各ファイルがどの映画やエピソードかを DMM に問い合わせます。スポンサーは [gatekeeper](https://gatekeeper.debridmediamanager.com/) から DMM API key を取得できます。これがないと zurg はファイル名に頼るため、一致する作品が減ります。違いについては [rex と zurg の併用](../rex/with-zurg.md#why-dmm-places-the-files) を参照してください。
-- **Sonarr Radarr and Prowlarr** は、DMM を Torznab のトレント indexer や Newznab の Usenet indexer として検索できます。どちらもアクティブなスポンサーシップと DMM API key が必要です。設定は [Torznab](https://debridmediamanager.com/torznab) と [Newznab](https://debridmediamanager.com/newznab) のページで行えます。手順は [Sonarr・Radarr 用のインデクサー](sonarr-radarr-indexer.md) にあります。
-- **あなたの Wanted リスト**: **Want** を押すか、Trakt、MDBList、TMDB、Simkl のリストをフォローします。zurg がそれを取得し、新しいエピソードも放送されると取得します。スポンサーシップが必要です。詳しくは [DMM のウォントリスト](../zurg/guides/dmm-wanted.md) を参照してください。
-- **Seerr Overseerr and Jellyseerr** は、DMM を Radarr と Sonarr の代わりに使えます。リクエストは Wanted リストに入り、zurg が取得します。スポンサーシップが必要です。詳しくは [Seerr を DMM 経由で使う](seerr.md) を参照してください。
-- **rex-direct** は、クレーム済みの rex に独自のアドレスと証明書を割り当てます。[rex-direct](../rex/any-source.md#rex-direct) を参照してください。
+- **zurg** は DMM に、各ファイルがどの映画や話数かを問い合わせます。スポンサーは [gatekeeper](https://gatekeeper.debridmediamanager.com/) から DMM API キーを取得できます。キーがないと zurg はファイル名だけを頼りにするため、一致するタイトルが減ります。違いについては [zurg と使う rex](../rex/with-zurg.md#why-dmm-places-the-files) を参照してください。
+- **Sonarr、Radarr、Prowlarr** は DMM を Torznab のトレントインデクサー、または Newznab の Usenet インデクサーとして検索できます。どちらもスポンサーシップが有効であることと DMM API キーが必要です。設定は [Torznab](https://debridmediamanager.com/torznab) と [Newznab](https://debridmediamanager.com/newznab) のページで行います。手順は [Sonarr と Radarr 用インデクサー](sonarr-radarr-indexer.md) にあります。
+- **Wanted リスト**: **Want** を押すか、Trakt、MDBList、TMDB、Simkl のリストをフォローします。zurg がそのリストと、放送される新しいエピソードを取得します。スポンサーシップが必要です。[DMM の Wanted リスト](../zurg/guides/dmm-wanted.md) を参照してください。
+- **Seerr、Overseerr、Jellyseerr** は DMM を Radarr や Sonarr の代わりに使えます。リクエストは Wanted リストに入り、zurg が取得します。スポンサーシップが必要です。[DMM 経由の Seerr](seerr.md) を参照してください。
+- **rex-direct** は、登録（claim）済みの rex に専用のアドレスと証明書を与えます。[rex-direct](../rex/any-source.md#rex-direct) を参照してください。
 
-スポンサーシップで利用できる内容と、各機能の設定場所は [スポンサーシップで得られるもの](../guides/sponsorship.md) にまとめてあります。
+スポンサーシップで開放される機能の一覧と、それぞれの設定場所は [スポンサーシップで得られるもの](../guides/sponsorship.md) にまとめています。
 
 ## 問題が起きたとき {#when-something-is-wrong}
 

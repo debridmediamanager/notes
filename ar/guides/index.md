@@ -21,10 +21,11 @@
 ## DMM
 
 - [ما هو DMM وكيفية استخدامه](../dmm/index.md): تسجيل الدخول، والبحث، والأزرار الموجودة على الإصدار، ومكتبتك
-- [DMM في Stremio](../dmm/stremio.md): المشاهدة في Stremio عبر الإضافة DMM Cast، وما يجب فعله عند حدوث مشكلة
-- [قوائم الهاش](../dmm/hashlists.md): البحث عن القوائم المشتركة، وإضافتها إلى مكتبة debrid الخاصة بك، ومشاركة قائمتك
+- [DMM في Stremio](../dmm/stremio.md): المشاهدة في Stremio باستخدام الإضافة DMM Cast، وما يجب فعله عند حدوث مشكلة
+- [جرّب DMM Cast جنبًا إلى جنب مع Debridio](debridio-to-dmm-cast.md) لاختيار إصدار معيّن في Stremio مع الاحتفاظ بإضافة الاكتشاف الخاصة بك.
+- [قوائم الهاشات](../dmm/hashlists.md): العثور على القوائم المشتركة، وإضافتها إلى مكتبة debrid الخاصة بك، ومشاركة قائمتك
 - [TorBox في DMM](../dmm/torbox.md): تسجيل الدخول، وما الذي تقدمه كل خطة، وInstant TB، وCast، وإرسال إصدارات Usenet إلى TorBox Pro
-- [أزرار DMM في Safari](../dmm/safari.md): إضافة المتصفح كسكريبت مستخدم على Mac وiPhone وiPad
+- [أزرار DMM في Safari](../dmm/safari.md): إضافة المتصفح كنص برمجي للمستخدم على Mac وiPhone وiPad
 - [Seerr عبر DMM](../dmm/seerr.md)
 - [الفهرس لـ Sonarr وRadarr](../dmm/sonarr-radarr-indexer.md): خلاصات Torznab وNewznab الخاصة بـ DMM
 - [قائمة المطلوبات في DMM](../zurg/guides/dmm-wanted.md): يجلب zurg ما تضغط عليه **Want**

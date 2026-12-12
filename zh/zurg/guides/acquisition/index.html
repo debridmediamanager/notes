@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850385634778">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850394419022">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850385634778" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850394419022" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850385634778" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850385634778" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850385634778" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850394419022" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850394419022" defer></script>
 
     <style>
       /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
@@ -538,11 +538,11 @@ info hash，供 debrid 账户使用。参见 <doc-anchor-trigger to="#newznab-an
   audio_languages: [original]   # or [de], [de, en], ...
   subtitle_languages: [en]</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>audio_languages</code> 只会保留至少有一条列出语言音轨的资源，<code translate="no" v-pre>subtitle_languages</code> 只保留至少有一条列出语言字幕的资源。两个都不写就不做任何筛选。两个设置对所有来源都生效。</p>
+<p><code translate="no" v-pre>audio_languages</code> 只会保留至少有一条列出语言音轨的资源，<code translate="no" v-pre>subtitle_languages</code> 只保留至少有一条列出语言字幕的资源。哪个不写，哪个就不做任何筛选。两个设置对所有来源都生效。</p>
 <p>每个列表同时也是一个优先顺序：语言排在前面的种子会排在只有后面语言的种子前面。<code translate="no" v-pre>[de, original]</code> 有德语配音就选德语配音，没有就选原声。</p>
 <p>zurg 是从资源的流里读语言的，不看资源名。大多数资源名里并不写语言，《寄生虫》的资源几乎没有一个写了 KOREAN。语言代码写 ISO 639 的两位或三位字母就行：<code translate="no" v-pre>en</code>、<code translate="no" v-pre>eng</code>、<code translate="no" v-pre>de</code>、<code translate="no" v-pre>deu</code> 和 <code translate="no" v-pre>ger</code> 都能用。<code translate="no" v-pre>german</code> 这种名字会在启动时被拒绝。</p>
 <p>有些语言的配音或字幕会有区别，这时可以用代码指定具体版本：</p>
-<retype-table copy-text="| Write | For |
+<retype-table copy-text="| 写法 | 含义 |
 |---|---|
 | `es-419`, `es-ES` | 拉丁美洲西班牙语（Latino）或卡斯蒂利亚西班牙语 |
 | `pt-BR`, `pt-PT` | 巴西葡萄牙语或欧洲葡萄牙语 |
@@ -555,8 +555,8 @@ info hash，供 debrid 账户使用。参见 <doc-anchor-trigger to="#newznab-an
 <table class="comfortable">
 <thead>
 <tr>
-<th>Write</th>
-<th>For</th>
+<th>写法</th>
+<th>含义</th>
 </tr>
 </thead>
 <tbody>
@@ -633,7 +633,7 @@ info hash，供 debrid 账户使用。参见 <doc-anchor-trigger to="#newznab-an
 </doc-codeblock></div>
 <p>赞助过期或密钥被重置都会导致列表停止。zurg 会记录一条警告，说明 DMM 拒绝了 <code translate="no" v-pre>dmm_api_key</code>，然后每小时重试一次；如果你设置了新密钥，则会立即重试。此前已经抓取的内容会保留在你的媒体库中。</p>
 <h3 id="a-copy-at-each-of-several-resolutions">每种分辨率各保留一份副本</h3>
-<p>将 <code translate="no" v-pre>quality</code> 写成列表，可以让愿望清单中的每部电影在其中的每种分辨率下都保留一份副本。例如，这样 1080p 电视播放时就不会因为 4K 文件需要转码而受影响：</p>
+<p>将 <code translate="no" v-pre>quality</code> 写成列表，可以让Wanted 列表中的每部电影在其中的每种分辨率下都保留一份副本。例如，这样 1080p 电视播放时就不会因为 4K 文件需要转码而受影响：</p>
 <div id="a-copy-at-each-of-several-resolutions-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">acquisition:
   quality: [1080p, 4k]</code></pre>
@@ -681,7 +681,7 @@ info hash，供 debrid 账户使用。参见 <doc-anchor-trigger to="#newznab-an
 <ul>
 <li><strong>列表可以写什么。</strong> 两个或更多的 <code translate="no" v-pre>4k</code>（或 <code translate="no" v-pre>2160p</code>）、<code translate="no" v-pre>1080p</code> 和 <code translate="no" v-pre>720p</code>，每个只能出现一次，顺序和大小写不限。写其他内容时 zurg 会拒绝启动，并提示 <code translate="no" v-pre>acquisition.quality lists resolutions, each once: 4k, 1080p or 720p</code>。只有一个值的列表会被当作该单个值处理，所以 <code translate="no" v-pre>[1080p]</code> 等同于 <code translate="no" v-pre>quality: 1080p</code>，只保留一份副本；如果想要 4K，就在这里写 <code translate="no" v-pre>4k</code>，因为 <code translate="no" v-pre>[2160p]</code> 会被拒绝。</li>
 <li><strong>只能写在 <code translate="no" v-pre>acquisition:</code> 块中。</strong> <code translate="no" v-pre>watchlist:</code> 下的 <code translate="no" v-pre>quality</code> 只能是一个值；在那里写列表会导致 zurg 无法启动。配置页面上的画质设置只会修改 <code translate="no" v-pre>watchlist.quality</code>，当 <code translate="no" v-pre>acquisition.quality</code> 已写入时，它不会产生任何影响。</li>
-<li><strong>只适用于 DMM 愿望清单上的电影。</strong> 清单上的剧集以及所有其他来源仍然只获得一份副本，选择方式就像 <code translate="no" v-pre>quality</code> 只列出了最高的那个分辨率：对它们来说，<code translate="no" v-pre>[1080p, 4k]</code> 等同于 <code translate="no" v-pre>quality: 4k</code>，<code translate="no" v-pre>[720p, 1080p]</code> 等同于 <code translate="no" v-pre>quality: 1080p</code>，后者在没有 1080p 版本发布时仍然会取 2160p 版本。</li>
+<li><strong>只适用于 DMM Wanted 列表上的电影。</strong> 清单上的剧集以及所有其他来源仍然只获得一份副本，选择方式就像 <code translate="no" v-pre>quality</code> 只列出了最高的那个分辨率：对它们来说，<code translate="no" v-pre>[1080p, 4k]</code> 等同于 <code translate="no" v-pre>quality: 4k</code>，<code translate="no" v-pre>[720p, 1080p]</code> 等同于 <code translate="no" v-pre>quality: 1080p</code>，后者在没有 1080p 版本发布时仍然会取 2160p 版本。</li>
 <li><strong>设置 <code translate="no" v-pre>upgrades: false</code> 时</strong>，每份副本都保留它取到的第一个版本。只发布了 720p 时，两份副本都会永久是这个 720p。</li>
 <li><strong>在你写入该列表之前已获取的电影</strong>会重新获取，每种分辨率各一份副本。如果某份副本的最佳版本已经在你的库中，它就直接使用该版本。zurg 绝不会删除之前获取的副本：如果新副本替代了它，请自行删除。</li>
 <li><strong>改回单个值</strong>时，现有副本保持不变。</li>
@@ -851,7 +851,7 @@ zurg 负责搜索和下载。Sonarr 从不搜索，也从不抓取。zurg 会读
 <li><strong>只放入该季。</strong> 为第 4 季获取的合集，只会把第 4 季的集放进季文件夹。其他季的文件保留在媒体库列出的位置。如果合集的文件并未包含该季的每一集，无论标题怎么写，都会在移动任何文件之前被拒绝。</li>
 <li><strong>大小按每集计算。</strong> 合集的大小先除以它所包含的季数，再除以该季的集数，然后和 <code translate="no" v-pre>max_size_gb</code> 比较，就像同一个版本逐集发布时那样。一个 346 GB、包含八个 10 集季的合集，每集 4.3 GB。I Love Lucy 第 2 季 31 集的 remux 为 106 GiB，每集 3.4 GiB，在你设定的 40 之内。如果来源没有列出该季的集数，则这类合集不设每集上限。你写的 <code translate="no" v-pre>max_season_size_gb</code> 会额外限制合集中包含的每一季，默认没有此限制。</li>
 <li><strong>画质仍然优先。</strong> 合集和其他发布版本的排序方式一样：先看分辨率，再看每集的内容量，与 DMM 季页面的排序一致。一个 2160p 的单季合集会优先于 1080p 的八季合集。在同一分辨率下，某一季自己的 remux 会排在总体更大、但每集更小的八季合集之前。</li>
-<li><strong>同一部剧的其他季使用同一个合集。</strong> 一旦某一季拿到了多季合集，这部剧的其他季会先尝试这个合集，排在它们自己搜索到的同分辨率其他合集之前。它已经在账户里，所以不花费任何额外成本。当某部剧的季在多季合集之间做选择时，它们会一次选一个，因此一起请求的季（例如一个 Sonarr 剧集的所有季在同一次轮询中被请求）不会各自选中不同的副本。一旦其中某一季在没有这类合集的情况下做出了选择（因为账户里没有，或配置不允许），其余的季就会同时选择。一小时后请求的季会重新搜索。</li>
+<li><strong>同一部剧的其他季使用同一个合集。</strong> 一旦某一季拿到了多季合集，这部剧的其他季会先尝试这个合集，排在它们自己搜索到的同分辨率其他合集之前。它已经在账户里，所以不花费任何额外成本。当某部剧的季在多季合集之间做选择时，它们会逐个依次选择，因此一起请求的季（例如一个 Sonarr 剧集的所有季在同一次轮询中被请求）不会各自选中不同的副本。一旦其中某一季在没有这类合集的情况下做出了选择（因为账户里没有，或配置不允许），其余的季就会同时选择。一小时后请求的季会重新搜索。</li>
 </ul>
 <h2 id="watching-it-work">观看运行效果</h2>
 <p>仪表盘上的 <strong>Acquisition</strong> 链接会在 zurg 自己的端口上打开 <code translate="no" v-pre>/acquisition/</code>。

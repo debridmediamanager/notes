@@ -20,14 +20,15 @@
 
 ## DMM
 
-- [DMMの概要と使い方](../dmm/index.md): サインイン、検索、リリースのボタン、ライブラリについて
-- [Stremio での DMM](../dmm/stremio.md): DMM Cast アドオンで Stremio で視聴する方法と、うまくいかないときの対処法
-- [ハッシュリスト](../dmm/hashlists.md): 共有リストを探す、debrid ライブラリに追加する、自分のリストを共有する
-- [DMM での TorBox](../dmm/torbox.md): サインイン、各プランでできること、Instant TB、Cast、Usenet リリースを TorBox Pro に送る方法
-- [Safari での DMM ボタン](../dmm/safari.md): Mac、iPhone、iPad で使えるユーザースクリプト版のブラウザ拡張機能
-- [DMM 経由の Seerr](../dmm/seerr.md)
-- [Sonarr と Radarr 用のインデクサー](../dmm/sonarr-radarr-indexer.md): DMM の Torznab および Newznab フィード
-- [DMM の Wanted リスト](../zurg/guides/dmm-wanted.md): **Want** を押したものを zurg が取得します
+- [DMMとは何か、その使い方](../dmm/index.md): サインイン、検索、リリースのボタン、ライブラリについて
+- [StremioでのDMM](../dmm/stremio.md): DMM Cast アドオンを使ってStremioで視聴する方法と、うまくいかないときの対処法
+- [Debridioと並行してDMM Castを使う](debridio-to-dmm-cast.md): ディスカバリー用アドオンを残したまま、Stremioで特定のリリースを選ぶ方法
+- [ハッシュリスト](../dmm/hashlists.md): 共有リストを見つけ、debridライブラリに追加する方法と、自分のリストを共有する方法
+- [DMMでのTorBox](../dmm/torbox.md): サインイン、各プランでできること、Instant TB、Cast、TorBox ProへのUsenetリリース送信
+- [SafariでのDMMボタン](../dmm/safari.md): MacやiPhone、iPadでユーザースクリプトとして使うブラウザ拡張機能
+- [DMM経由のSeerr](../dmm/seerr.md)
+- [Sonarr・Radarr用インデクサー](../dmm/sonarr-radarr-indexer.md): DMMのTorznabおよびNewznabフィード
+- [DMMのWanted リスト](../zurg/guides/dmm-wanted.md): DMMで**Want**を押したものをzurgが取得します
 
 ## zurg
 
