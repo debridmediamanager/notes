@@ -6,6 +6,8 @@ order: 50
 
 # Jellyfin Features & Capabilities
 
+For a Usenet library, [choose between the NZB plugin and a mounted folder](usenet-jellyfin.md).
+
 ## Scan settings for a zurg mount
 
 For each library backed by zurg, open **Dashboard → Libraries → Manage library**. These settings control how often Jellyfin reads media in the background. Image extraction and intro analysis can read video from your provider even while nobody is watching.

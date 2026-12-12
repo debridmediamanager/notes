@@ -20,6 +20,7 @@ Every guide on this site, by project.
 - [Mount Real-Debrid as a drive](../zurg/guides/mount-real-debrid.md): free with zurg's public build, on Linux, Windows and Docker
 - [TorBox with Jellyfin](../zurg/guides/torbox-jellyfin.md): zurg's folder or the TB zurg plugin
 - [Stream Usenet in Plex](../zurg/guides/usenet-plex.md): zurg reads each release from your provider while Plex plays it
+- [Stream Usenet in Jellyfin](../zurg/guides/usenet-jellyfin.md) with the NZB plugin or a shared mount
 - [Debrid library in Plex on your TV](../rex/debrid-plex-tv.md): rex, with no Plex server holding the files
 - [Indexer for Sonarr and Radarr](../dmm/sonarr-radarr-indexer.md): DMM's Torznab and Newznab feeds with zurg as the download client
 - [Getting help](remote-help.md) with zurg and rex: where to ask, what to include, and remote help for sponsors
