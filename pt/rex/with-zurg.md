@@ -13,7 +13,7 @@ Quatro coisas para saber antes de começar:
 - **O zurg avisa o rex sobre si mesmo.** Você informa ao zurg o endereço do rex, e o zurg faz o resto. Você nunca digita os dados do zurg no rex.
 - **O zurg e o DMM decidem o que cada arquivo é; o Plex descreve.** O zurg pergunta ao DMM qual filme ou episódio é cada arquivo, e o rex mostra esse título com os pôsteres e resumos que os metadados próprios do Plex lhe dão, assim que o rex estiver em uma conta Plex. O rex nunca adivinha pelo nome do arquivo.
 
-O rex é gratuito para uso pessoal (PolyForm Noncommercial): não há plano de patrocinador nem precisa de conta para baixá-lo. A versão noturna do zurg, que este guia usa, continua sendo uma versão para patrocinadores; o [rex com seu próprio aplicativo](any-source.md) executa o rex sem ela. Só tem um celular ou uma TV box? O zurg+rex, um servidor Plex no seu celular, executa o zurg e o rex juntos nele: veja o [guia para Android](../zurg/guides/android.md).
+O rex é gratuito para uso pessoal (PolyForm Noncommercial): não precisa de plano de patrocinador nem de conta para baixá-lo. A versão noturna do zurg, que este guia usa, continua sendo uma versão para patrocinadores; o [rex com seu próprio aplicativo](any-source.md) executa o rex sem ela. Só tem um celular ou uma TV box? O zurg+rex, um servidor Plex no seu celular, executa o zurg e o rex juntos nele: veja o [guia para Android](../zurg/guides/android.md).
 
 ## Antes de começar {#before-you-start}
 
@@ -24,7 +24,7 @@ O rex é gratuito para uso pessoal (PolyForm Noncommercial): não há plano de p
 | Uma conta de debrid (Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud) ou Usenet | É ali que seus filmes e séries realmente ficam |
 | Uma conta do GitHub com acesso às releases de patrocinador do zurg | A nightly do zurg é uma release privada no GitHub. O [gatekeeper](https://gatekeeper.debridmediamanager.com/) dá acesso à sua conta quando você patrocina. O instalador do zurg faz login uma vez |
 | Sua chave de API do DMM, obtida no [gatekeeper](https://gatekeeper.debridmediamanager.com/) depois que você patrocina (opcional) | O zurg pergunta ao DMM o que é cada arquivo. Sem ela, o zurg descobre pelo nome da release, usando a busca gratuita de títulos do DMM: menos títulos são encontrados, e um anime numerado ao longo da série inteira continua na ordem dos arquivos |
-| Uma conta nova do Plex, criada só para o rex | O rex pega de the Plex todo título, pôster, sinopse e nome de episódio assim que ela for [adicionada a uma conta do Plex](#step-3-add-it-to-a-plex-account). Até lá, os títulos mantêm os nomes dos arquivos e não têm pôsteres |
+| Uma conta nova do Plex, criada só para o rex | O rex pega do Plex todo título, pôster, sinopse e nome de episódio assim que ele for [adicionada a uma conta do Plex](#step-3-add-it-to-a-plex-account). Até lá, os títulos mantêm os nomes dos arquivos e não têm pôsteres |
 
 Esta página precisa do rex nightly **2026.10.25 ou mais novo** e do zurg nightly **2026.10.27 ou mais novo**.
 
@@ -303,7 +303,7 @@ DMM sabe onde cada arquivo realmente pertence. Os nomes dos arquivos muitas veze
 | `[HorribleSubs] One Piece - 486` | episódio 486 | temporada 13, episódio 486 |
 | `Firefly.S01E02.The.Train.Job` (ordem de DVD) | episódio 2 | episódio 1, "The Train Job" |
 
-Um arquivo que o zurg não consegue posicionar fica sem correspondência: um filme com o título do próprio arquivo, ou um episódio de uma série com o nome do release, numerado na ordem dos arquivos. Com uma chave do DMM, o zurg pergunta ao DMM de novo um dia depois. Você também pode corrigir na mão com **Fix Match** em um app do Plex, logado com a conta nova que é dona do rex (o rex recusa esse arquivo para as contas com as quais ele é compartilhado). Um título que você corrigiu com Fix Match continua do jeito que você definiu.
+Um arquivo que o zurg não consegue posicionar fica sem correspondência: um filme com o título do próprio arquivo, ou um episódio de uma série com o nome do release, numerado na ordem dos arquivos. Com uma chave do DMM, o zurg pergunta ao DMM de novo um dia depois. Você também pode corrigir na mão com **Fix Match** em um app do Plex, logado com a conta nova que é dona do rex (o rex recusa o Fix Match para as contas com as quais ele é compartilhado). Um título que você corrigiu com Fix Match continua do jeito que você definiu.
 
 ![Menu ⋯ de um filme em um app do Plex, com Fix Match nele](../assets/rex/30-plex-fix-match-menu.webp)
 
@@ -387,7 +387,7 @@ Pronto. As seções abaixo são opcionais.
 
 **O que faz.** Dá ao rex um endereço HTTPS que os apps do Plex fora de casa conseguem acessar, e informa o plex.tv sobre ele.
 
-**Por que importa.** Fora de casa, o app.plex.tv só se conecta a um endereço HTTPS, e os outros apps do Plex dão preferência a esse tipo. Um servidor Plex de verdade pode recorrer ao relay do Plex; o rex não consegue, então você escolhe como ele será acessado. O rex precisa ser [claimed](#step-3-add-it-to-a-plex-account) primeiro, e um proxy voltado para a internet precisa bloquear `/rex/` ([Mantenha a porta privada](#keep-the-port-private)).
+**Por que importa.** Fora de casa, o app.plex.tv só se conecta a um endereço HTTPS, e os outros apps do Plex dão preferência a esse tipo. Um servidor Plex de verdade pode recorrer ao relay do Plex; o rex não consegue, então você escolhe como ele será acessado. O rex precisa ser [reivindicado](#step-3-add-it-to-a-plex-account) primeiro, e um proxy voltado para a internet precisa bloquear `/rex/` ([Mantenha a porta privada](#keep-the-port-private)).
 
 **Plex Pass.** O Plex Web reproduz fora de casa sem um Plex Pass ou Remote Watch Pass em nenhuma das contas. Os outros apps do Plex não foram testados fora de casa.
 
@@ -407,7 +407,7 @@ Não recomendado:
 
 - **Túnel da Cloudflare.** Cada byte passa pela Cloudflare, que também descarta o `Range` da primeira leitura de um arquivo, então cada início de reprodução baixa o arquivo inteiro do seu serviço de debrid.
 - **Tailscale Funnel, ngrok e outros túneis hospedados.** Eles limitam a largura de banda ou o volume mensal de dados, que um filme consome rapidamente. O Tailscale Funnel também publica todo o rex, inclusive a API para a qual o zurg envia dados: qualquer pessoa na internet poderia adicionar ou apagar itens dessa biblioteca.
-- **Liberar a porta 32400 sem rex-direct ou sem um certificado próprio.** Os apps do Plex receberiam um endereço HTTP simples, que o app.plex.tv recusa.
+- **Fazer port forward da porta 32400 sem rex-direct ou sem um certificado próprio.** Os apps do Plex receberiam um endereço HTTP simples, que o app.plex.tv recusa.
 
 ### rex-direct
 
@@ -415,7 +415,7 @@ rex-direct é a resposta do DMM para o plex.direct, e vem ativado por padrão. N
 
 Depois de reivindicado, o rex recebe dois nomes do DMM: `<hash>.rex-direct.debridmediamanager.com`, apontando para o IP público da sua casa, e `lan.<hash>.rex-direct.debridmediamanager.com`, apontando para o IP da LAN do rex, com um certificado para os dois. O primeiro certificado leva alguns minutos; o log do rex avisa que ele está sendo emitido e depois mostra cada nome em uma linha `rex-direct:`. Um novo IP de casa e as renovações de certificado são detectados automaticamente. Uma conta do Plex pode ter até dez nomes rex-direct. Em casa, os apps do Plex, inclusive o app.plex.tv, podem usar o nome `lan.`, que chega ao rex direto pela sua rede, então o encaminhamento de porta só é necessário para quando você estiver fora de casa. No app.plex.tv, permita o acesso a dispositivos na sua rede local quando o Chrome perguntar; caso contrário, ele usa o nome público, que precisa do encaminhamento de porta. [O que você deve ver](#what-you-should-see) verifica os dois nomes.
 
-Se o seu roteador encaminhar uma porta externa diferente para o rex, adicione a chave `REX_DIRECT_PORT=<that port>` como mostra o [passo 2](#step-2-install-rex) para o seu sistema e reinicie o rex. O encaminhamento de porta não abre a API que o zurg envia: veja [Mantenha a porta privada](#keep-the-port-private).
+Se o seu roteador encaminhar uma porta externa diferente para o rex, adicione a chave `REX_DIRECT_PORT=<that port>` como mostra o [passo 2](#step-2-install-rex) para o seu sistema e reinicie o rex. O encaminhamento de porta não abre a API para a qual o zurg envia dados: veja [Mantenha a porta privada](#keep-the-port-private).
 
 ### rex-direct sobre IPv6 {#rex-direct-over-ipv6}
 
@@ -599,7 +599,7 @@ Não há nada para configurar. O rex verifica uma legenda contra o texto de lege
 
 ## Recursos de filmes e séries {#movie-and-tv-capabilities}
 
-Downloads, skip de intro e dos créditos, miniaturas da barra de progresso e as outras configurações do servidor estão no [guia de configuração do rex](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#movie-and-tv-capabilities). Música e TV ao vivo vêm de fontes que as enviam ([limites do rex](https://github.com/debridmediamanager/rex#limits)), como o [rex-live-sports](https://github.com/debridmediamanager/rex-live-sports) para canais ao vivo. Não há DVR, então nada é gravado. Fotos vêm só de uma fonte que envie imagens: o zurg envia quadrinhos de uma pasta com [`rex_photos`](../zurg/reference/config.md#directory-options). O Plex Web mostra essas fotos; o Plex para Android não mostra biblioteca de fotos.
+Downloads, pular a intro e os créditos, miniaturas da barra de progresso e as outras configurações do servidor estão no [guia de configuração do rex](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#movie-and-tv-capabilities). Música e TV ao vivo vêm de fontes que as enviam ([limites do rex](https://github.com/debridmediamanager/rex#limits)), como o [rex-live-sports](https://github.com/debridmediamanager/rex-live-sports) para canais ao vivo. Não há DVR, então nada é gravado. Fotos vêm só de uma fonte que envie imagens: o zurg envia quadrinhos de uma pasta com [`rex_photos`](../zurg/reference/config.md#directory-options). O Plex Web mostra essas fotos; o Plex para Android não mostra biblioteca de fotos.
 
 Mantenha o modo proxy padrão para reprodução compartilhada do debrid. O Real-Debrid registra o IP público de cada downloader; usar vários IPs com uma mesma conta gera um aviso de compartilhamento, mesmo quando os downloads funcionam. As URLs de download do TorBox contêm a chave de API completa, então redirecionar dá acesso a todos os clientes e contas de usuário compartilhadas, inclusive para excluir arquivos. Leia os [riscos do redirecionamento e a configuração](direct-download.md#before-you-start) antes de deixar os apps baixarem direto do provedor.
 
@@ -702,7 +702,7 @@ A imagem traz o jellyfin-ffmpeg, então [convertendo vídeo](#converting-video-o
 
 ## Mantenha a porta privada {#keep-the-port-private}
 
-rex-direct, a API de feed do rex, que o zurg envia dados, não pede senha. Ela só responde a partir desta máquina, da sua rede doméstica e do Tailscale, então encaminhar a porta do rex para o [rex-direct](#rex-direct), ou deixar entrar por IPv6, não a deixa aberta. Um roteador que dá aos visitantes de fora o próprio endereço faz eles parecerem locais, e isso abre o feed para a internet. Um proxy na máquina do rex parece local para o rex, então mantenha `/rex/*` bloqueado em qualquer proxy voltado para a internet, como faz o exemplo do [Caddy](#caddy).
+A API de feed do rex, que o zurg envia dados, não pede senha. Ela só responde a partir desta máquina, da sua rede doméstica e do Tailscale, então encaminhar a porta do rex para o [rex-direct](#rex-direct), ou deixar entrar por IPv6, não a deixa aberta. Um roteador que dá aos visitantes de fora o próprio endereço faz eles parecerem locais, e isso abre o feed para a internet. Um proxy na máquina do rex parece local para o rex, então mantenha `/rex/*` bloqueado em qualquer proxy voltado para a internet, como faz o exemplo do [Caddy](#caddy).
 
 ## Atualizando {#updating}
 

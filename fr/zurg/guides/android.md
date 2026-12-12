@@ -143,19 +143,19 @@ Votre jeton GitHub est stocké chiffré sur l'appareil. Désinstaller l'applicat
 
 ## Dépannage {#troubleshooting}
 
-| Ce que vous voyez | Quoi faire |
+| Ce que vous voyez | Que faire |
 |---|---|
-| GitHub répond 404 sur la page de téléchargement | Connectez-vous à GitHub avec votre compte sponsor et [acceptez l'invitation](https://github.com/debridmediamanager/zurg/invitations). Pas encore sponsor : [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| **No engine is installed. zurg needs one before it can serve your library.** | Appuie sur **Install an engine** et autorise Android à l'installer |
-| **No engine is available in the sponsor releases for this device yet.** | La dernière nightly n'a pas de moteur pour ton processeur. Demande sur le support |
-| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | Ajoute un compte debrid, ou utilise un appareil 64 bits pour Usenet |
-| **The Plex code expired. Ask for a new one.** | Appuie à nouveau sur **Sign in to Plex** et saisis le nouveau code dans les 10 minutes |
-| Le serveur n'apparaît pas dans l'app Plex | Connecte l'app Plex au compte utilisé à l'étape 6, et garde les deux appareils sur le même réseau domestique |
-| Les titres affichent un nom de fichier et pas d'affiche | Saisis ta clé API DMM (voir [Obtenir d'autres titres nommés](#get-more-titles-named)), ou utilise **Fix Match** dans une app Plex |
-| **Needs an update** sous un addon | Cette version de l'app ne peut plus faire tourner cette copie de l'addon. Actualise son dépôt et appuie sur **Update**. Ses titres restent en attendant |
-| Ça s'arrête quand l'écran est éteint | Autorise à nouveau l'utilisation en arrière-plan et consulte [Don't kill my app](https://dontkillmyapp.com/) |
-| Une mise à jour laisse l'app sans moteur | Installe un moteur depuis **Updates** une seule fois. Tes fournisseurs et tes réglages restent |
+| Un lien de téléchargement échoue ou répond 404 | Les fichiers ne demandent aucune connexion. Prenez le même fichier depuis la [page de téléchargement](https://zurg.debridmediamanager.com/fr/download.html#android) ; si cela échoue aussi, demandez de l'aide sur le support |
+| **No engine is installed. zurg needs one before it can serve your library.** | Appuyez sur **Install an engine** et autorisez Android à l'installer |
+| **No engine is available in the sponsor releases for this device yet.** | La dernière version nightly n'a pas encore de moteur pour votre processeur. Demandez de l'aide sur le support |
+| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | Ajoutez un compte debrid, ou utilisez un appareil 64 bits pour Usenet |
+| **The Plex code expired. Ask for a new one.** | Appuyez à nouveau sur **Sign in to Plex** et saisissez le nouveau code dans les 10 minutes |
+| Le serveur n'apparaît pas dans l'application Plex | Connectez l'application Plex au compte utilisé à l'étape 6, et gardez les deux appareils sur le même réseau domestique |
+| Les titres affichent un nom de fichier et aucune affiche | Saisissez votre clé API DMM (voir [Obtenir plus de titres nommés](#get-more-titles-named)), ou utilisez **Fix Match** dans une application Plex |
+| **Needs an update** sous un addon | Cette version de l'application ne peut plus faire tourner cette copie de l'addon. Actualisez son dépôt et appuyez sur **Update**. Ses titres restent disponibles en attendant |
+| Elle s'arrête quand l'écran est éteint | Autorisez à nouveau l'utilisation en arrière-plan, et consultez [Don't kill my app](https://dontkillmyapp.com/) |
+| Une mise à jour laisse l'application sans moteur | Installez un moteur depuis **Updates** une seule fois. Vos fournisseurs et vos réglages sont conservés |
 
-Si le support demande des logs, ouvre **Logs** et appuie sur **Send logs to support**. Tu vois tout avant l'envoi, puis appuie sur **Send** et publie le code que tu reçois.
+Si le support demande des journaux, ouvrez **Logs** et appuyez sur **Send logs to support**. Vous voyez tout avant l'envoi, puis appuyez sur **Send** et publiez le code obtenu.
 
-Bloqué ? Demande sur le forum **zurg-support** sur [Discord](https://discord.com/invite/7u4YjMThXP).
+Bloqué ? Demandez sur le forum **zurg-support** du [Discord](https://discord.com/invite/7u4YjMThXP).

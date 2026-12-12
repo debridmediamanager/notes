@@ -178,7 +178,7 @@ acquisition:
 
 言語が理由で脇に置かれたリリースは、dead post と同じく 30 日間そのままになります。その間に言語設定を変更しても、この扱いは変わりません。
 
-## DMM の希望リスト {#dmm-wanted-list}
+## DMM のWanted リスト {#dmm-wanted-list}
 
 DMM のスポンサーは、debridmediamanager.com のページにある **Want** ボタンで映画や番組を wanted リストに追加できます。リストは `/wanted` に表示されます。`dmm_api_key` を設定すると、zurg は毎回このリストを読み込みます。ほかに書くことはありません。マウントも不要で、Sonarr や Radarr も関係しません。ソースの名前は `dmm-wanted` で、60 秒ごとに確認されます。
 

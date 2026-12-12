@@ -67,14 +67,14 @@ Ouvrez `http://127.0.0.1:9982/` dans un navigateur sur la machine rex. Pas d'éc
 
 1. Sous **Addons**, collez le lien manifest d'un addon, comme vous le feriez dans Stremio, puis appuyez sur **Add**. Faites-le pour :
    - **Catalogs** (catalogues), par exemple Cinemeta : `https://v3-cinemeta.strem.io/manifest.json`.
-   - **Streams** : un addon qui trouve des releases et les lit via votre service debrid. Ouvrez sa page de configuration, choisissez votre service debrid, collez sa clé API et copiez le lien manifest qu'il génère. S'il propose uniquement les résultats en cache, choisissez cette option. Ce lien contient votre clé debrid : gardez-le pour vous.
+   - **Streams** : un addon qui trouve des releases et les lit via votre service debrid. Ouvrez sa page de configuration, choisissez votre service debrid, collez sa clé API et copiez le lien manifest qu'il génère. S'il propose une option résultats en cache uniquement, choisissez-la. Ce lien contient votre clé debrid : gardez-le pour vous.
 
    ![Section Addons de rex-stremio avec Cinemeta et Public Domain Movies ajoutés](../assets/rex/90-stremio-addons.webp)
 
 2. Sous **Catalogs**, cochez les catalogues voulus. Indiquez la bibliothèque dans laquelle chacun ira et réglez **How many** pour choisir le nombre de films, d'épisodes ou de chaînes à récupérer. Pour une seule bibliothèque avec une collection par catalogue, donnez aux catalogues la même bibliothèque et cochez **Catalogs as collections**.
 3. Sous **Streams**, réglez la **Highest resolution** et la **Largest file** que vous voulez lire, ou laissez-les sur any.
 4. Sous **rex**, indiquez l'adresse `http://<rex's LAN IP>:32400`.
-5. Si vous soutenez DMM, collez votre clé API DMM sous **DMM** ([gatekeeper](https://gatekeeper.debridmediamanager.com/) l'affiche une fois que vous êtes sponsor). Un flux debrid d'un torrent dont DMM possède déjà un probe passe sans vérification. Tout le reste est vérifié, et ce que rex-stremio vérifie des fichiers d'un torrent (jamais un flux HTTP simple ni une playlist HLS) est renvoyé à DMM pour le prochain sponsor (`share_probes: false` dans `config.json` désactive cela). Appuyez sur **Save and sync**.
+5. Si vous soutenez DMM, collez votre clé API DMM sous **DMM** ([gatekeeper](https://gatekeeper.debridmediamanager.com/) l'affiche une fois que vous êtes sponsor). Un flux debrid d'un torrent dont DMM possède déjà une analyse passe sans vérification. Tout le reste est vérifié, et ce que rex-stremio vérifie des fichiers d'un torrent (jamais un flux HTTP simple ni une playlist HLS) est renvoyé à DMM pour le prochain sponsor (`share_probes: false` dans `config.json` désactive cela). Appuyez sur **Save and sync**.
 
 ![Sections Catalogs, Streams, rex et DMM de rex-stremio, avec le bouton Save and sync](../assets/rex/91-stremio-catalogs-rex.webp)
 
@@ -95,7 +95,7 @@ Ensuite, ouvrez une application Plex en tant que vous-même et lancez la lecture
 
 ## Avec Docker {#in-docker}
 
-rex-stremio du [README](https://github.com/debridmediamanager/rex-stremio#set-up) contient les commandes Docker. Dans un conteneur, rex lit les vidéos à l'adresse du conteneur sur votre réseau plutôt que `127.0.0.1`, ce que le README montre comment configurer.
+Le [README](https://github.com/debridmediamanager/rex-stremio#set-up) de rex-stremio contient les commandes Docker. Dans un conteneur, rex lit les vidéos à l'adresse du conteneur sur votre réseau plutôt que `127.0.0.1`, ce que le README montre comment configurer.
 
 ## Mise à jour {#updating}
 

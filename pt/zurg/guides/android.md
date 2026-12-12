@@ -145,17 +145,17 @@ Seu token do GitHub fica armazenado criptografado no dispositivo. Desinstalar o 
 
 | O que você vê | O que fazer |
 |---|---|
-| O GitHub responde 404 na página de download | Entre no GitHub com sua conta de patrocinador e [aceite o convite](https://github.com/debridmediamanager/zurg/invitations). Ainda não é patrocinador: [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| **No engine is installed. zurg needs one before it can serve your library.** | Toque em **Install an engine** e permita que o Android a instale |
-| **No engine is available in the sponsor releases for this device yet.** | A nightly mais recente não tem um engine para o seu processador. Pergunte no suporte |
-| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | Adicione uma conta debrid, ou use um dispositivo 64-bit para Usenet |
-| **The Plex code expired. Ask for a new one.** | Toque em **Sign in to Plex** de novo e digite o novo código em até 10 minutos |
+| Um link de download falha ou responde 404 | Os arquivos não precisam de login. Pegue o mesmo arquivo na [página de download](https://zurg.debridmediamanager.com/pt/download.html#android); se também falhar, peça ajuda no suporte |
+| **No engine is installed. zurg needs one before it can serve your library.** | Pressione **Install an engine** e permita que o Android a instale |
+| **No engine is available in the sponsor releases for this device yet.** | A versão nightly mais recente não tem um engine para o seu processador. Peça ajuda no suporte |
+| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | Adicione uma conta debrid, ou use um dispositivo de 64 bits para Usenet |
+| **The Plex code expired. Ask for a new one.** | Pressione **Sign in to Plex** de novo e digite o novo código em até 10 minutos |
 | O servidor não aparece no app do Plex | Entre no app do Plex com a conta que você usou no Passo 6, e mantenha os dois dispositivos na mesma rede doméstica |
-| Os títulos mostram um nome de arquivo e sem pôster | Digite sua chave de API do DMM (veja [Obtenha mais títulos chamados](#get-more-titles-named)), ou use **Fix Match** em um app do Plex |
-| **Needs an update** em um addon | Esta versão do app não consegue mais rodar essa cópia do addon. Atualize o repositório dele e toque em **Update**. Os títulos continuam disponíveis enquanto isso |
+| Os títulos mostram um nome de arquivo e sem pôster | Digite sua chave de API do DMM (veja [Dar nome a mais títulos](#get-more-titles-named)), ou use **Fix Match** em um app do Plex |
+| **Needs an update** em um addon | Esta versão do app não consegue mais rodar essa cópia do addon. Atualize o repositório dele e pressione **Update**. Os títulos continuam disponíveis enquanto isso |
 | Ele para quando a tela é desligada | Permita o uso em segundo plano de novo e veja [Don't kill my app](https://dontkillmyapp.com/) |
 | Uma atualização deixa o app sem engine | Instale um engine em **Updates** uma vez. Seus provedores e configurações são mantidos |
 
-Se o suporte pedir logs, abra **Logs** e toque em **Send logs to support**. Você vê tudo antes de qualquer coisa ser enviada, depois toque em **Send** e poste o código que você receber.
+Se o suporte pedir logs, abra **Logs** e pressione **Send logs to support**. Você vê tudo antes que qualquer coisa seja enviada; depois pressione **Send** e poste o código que você receber.
 
-Travado? Pergunte no fórum **zurg-support** no [Discord](https://discord.com/invite/7u4YjMThXP).
+Travou? Pergunte no fórum **zurg-support** no [Discord](https://discord.com/invite/7u4YjMThXP).

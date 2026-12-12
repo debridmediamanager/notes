@@ -145,17 +145,17 @@ Token GitHub Anda disimpan terenkripsi di perangkat. Saat Anda menghapus instala
 
 | Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| GitHub menjawab 404 di halaman unduh | Masuk ke GitHub dengan akun sponsor Anda dan [terima undangannya](https://github.com/debridmediamanager/zurg/invitations). Belum jadi sponsor: [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| **No engine is installed. zurg needs one before it can serve your library.** | Tekan **Install an engine** lalu izinkan Android untuk memasangnya |
+| Tautan unduhan gagal atau menjawab 404 | Berkas-berkasnya tidak memerlukan masuk. Ambil berkas yang sama dari [halaman unduh](https://zurg.debridmediamanager.com/id/download.html#android); jika itu juga gagal, tanyakan di support |
+| **No engine is installed. zurg needs one before it can serve your library.** | Tekan **Install an engine** dan izinkan Android untuk menginstal-nya |
 | **No engine is available in the sponsor releases for this device yet.** | Nightly terbaru belum punya engine untuk prosesor Anda. Tanyakan di support |
 | **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | Tambahkan akun debrid, atau gunakan perangkat 64-bit untuk Usenet |
-| **The Plex code expired. Ask for a new one.** | Tekan **Sign in to Plex** lagi lalu masukkan kode baru dalam 10 menit |
-| Server tidak muncul di aplikasi Plex | Masuk ke aplikasi Plex dengan akun yang Anda pakai di Langkah 6, dan pastikan kedua perangkat berada di jaringan rumah yang sama |
-| Judul hanya menampilkan nama file dan tanpa poster | Masukkan API key DMM Anda (lihat [Dapatkan lebih banyak judul bernama](#get-more-titles-named)), atau gunakan **Fix Match** di aplikasi Plex |
-| **Needs an update** di bawah addon | Versi aplikasi ini tidak bisa lagi menjalankan salinan addon tersebut. Segarkan repository-nya lalu tekan **Update**. Judulnya tetap tersimpan sementara itu |
-| Aplikasi berhenti saat layar mati | Izinkan penggunaan di latar belakang lagi dan lihat [Don't kill my app](https://dontkillmyapp.com/) |
-| Pembaruan membuat aplikasi tidak punya engine | Pasang engine dari **Updates** sekali saja. Penyedia dan pengaturan Anda tetap ada |
+| **The Plex code expired. Ask for a new one.** | Tekan **Sign in to Plex** lagi dan masukkan kode baru dalam 10 menit |
+| Server tidak muncul di aplikasi Plex | Masuk ke aplikasi Plex dengan akun yang Anda gunakan di Langkah 6, dan pastikan kedua perangkat berada di jaringan rumah yang sama |
+| Judul menampilkan nama berkas dan tanpa poster | Masukkan kunci API DMM Anda (lihat [Dapatkan lebih banyak judul bernama](#get-more-titles-named)), atau gunakan **Fix Match** di aplikasi Plex |
+| **Needs an update** di bawah sebuah addon | Versi aplikasi ini tidak bisa lagi menjalankan salinan addon tersebut. Segarkan repositorinya dan tekan **Update**. Judulnya tetap ada sementara itu |
+| Berhenti saat layar mati | Izinkan penggunaan latar belakang lagi dan lihat [Don't kill my app](https://dontkillmyapp.com/) |
+| Setelah pembaruan, aplikasi tidak punya engine | Instal engine dari **Updates** sekali. Penyedia dan pengaturan Anda tetap ada |
 
-Jika support meminta log, buka **Logs** lalu tekan **Send logs to support**. Anda bisa melihat semuanya sebelum apa pun dikirim, lalu tekan **Send** dan kirimkan kode yang Anda dapat.
+Jika support meminta log, buka **Logs** dan tekan **Send logs to support**. Anda bisa melihat semuanya sebelum ada yang dikirim, lalu tekan **Send** dan posting kode yang Anda dapat.
 
-Masih buntu? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP).
+Masih bingung? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP).

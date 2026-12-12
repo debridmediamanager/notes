@@ -6,7 +6,7 @@ Esto es lo que obtienes:
 
 - **Álbumes que Plex conoce.** Un álbum enviado con su release de MusicBrainz se ve igual que en cualquier servidor de Plex, con la portada y los nombres de las pistas de Plex. Uno que Plex no conoce muestra los nombres y las imágenes que envía el addon.
 - **Calidad original.** Las canciones se reproducen en su formato original, como FLAC.
-- **Letras y loudness**, cuando el addon las envía: las letras se muestran junto con la canción, y rex pasa la loudness de cada canción a las apps, igual que hace Plex.
+- **Letras y sonoridad**, cuando el addon las envía: las letras se muestran junto con la canción, y rex pasa la sonoridad de cada canción a las apps, igual que hace Plex.
 - **Tus reproducciones y listas.** Las reproducciones, valoraciones y listas se guardan por cuenta de Plex. Plexamp también crea sus listas inteligentes en rex.
 
 ## Antes de empezar {#before-you-start}

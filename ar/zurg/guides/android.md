@@ -143,19 +143,19 @@ Add-ons تضيف لـ rex المزيد لتشاهده، إلى جانب مكتب
 
 ## استكشاف الأخطاء وإصلاحها {#troubleshooting}
 
-| ما تراه | ما الذي تفعله |
+| ما تراه | ما يجب فعله |
 |---|---|
-| GitHub يرد برمز 404 على صفحة التنزيل | سجّل الدخول إلى GitHub بحساب الراعي الخاص بك و[اقبل الدعوة](https://github.com/debridmediamanager/zurg/invitations). إن لم تكن راعيًا بعد: [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
+| فشل رابط التنزيل أو أعاد الرد 404 | الملفات لا تحتاج إلى تسجيل دخول. خذ الملف نفسه من [صفحة التنزيل](https://zurg.debridmediamanager.com/ar/download.html#android)؛ وإن فشل ذلك أيضًا، فاسأل في الدعم |
 | **No engine is installed. zurg needs one before it can serve your library.** | اضغط **Install an engine** واسمح لأندرويد بتثبيته |
-| **No engine is available in the sponsor releases for this device yet.** | أحدث إصدار ليلي لا يحتوي على محرك لمعالجك. اسأل في الدعم |
-| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | أضف حساب debrid، أو استخدم جهازًا 64-bit لـ Usenet |
+| **No engine is available in the sponsor releases for this device yet.** | أحدث إصدار ليلي لا يحتوي على محرك لمعالج جهازك. اسأل في الدعم |
+| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | أضف حساب debrid، أو استخدم جهازًا بمعالج 64 بت لـ Usenet |
 | **The Plex code expired. Ask for a new one.** | اضغط **Sign in to Plex** مرة أخرى وأدخل الرمز الجديد خلال 10 دقائق |
-| الخادم غير موجود في تطبيق Plex | سجّل الدخول في تطبيق Plex بالحساب الذي استخدمته في الخطوة 6، وأبقِ الجهازين على نفس شبكة المنزل |
-| العناوين تظهر باسم ملف بدون ملصق | أدخل مفتاح DMM API الخاص بك (انظر [احصل على المزيد من العناوين المسماة](#get-more-titles-named))، أو استخدم **Fix Match** في تطبيق Plex |
-| **Needs an update** تحت إضافة | هذا الإصدار من التطبيق لم يعد قادرًا على تشغيل هذه النسخة من الإضافة. حدّث المستودع الخاص بها واضغط **Update**. عناوينها تبقى كما هي في هذه الأثناء |
-| يتوقف عندما تُطفأ الشاشة | اسمح بالتشغيل في الخلفية من جديد وانظر [Don't kill my app](https://dontkillmyapp.com/) |
-| التحديث يترك التطبيق بدون محرك | ثبّت محركًا من **Updates** مرة واحدة. مزوّديك وإعداداتك تبقى كما هي |
+| الخادم غير ظاهر في تطبيق Plex | سجّل الدخول في تطبيق Plex بالحساب الذي استخدمته في الخطوة 6، وأبقِ الجهازين على شبكة المنزل نفسها |
+| تظهر العناوين باسم الملف دون ملصق | أدخل مفتاح DMM API الخاص بك (انظر [الحصول على عناوين مسماة أكثر](#get-more-titles-named))، أو استخدم **Fix Match** في تطبيق Plex |
+| **Needs an update** بجوار إضافة | لم يعد هذا الإصدار من التطبيق قادرًا على تشغيل هذه النسخة من الإضافة. حدّث مستودعها واضغط **Update**. وتبقى عناوينها متاحة في الأثناء |
+| يتوقف التطبيق عند إطفاء الشاشة | اسمح بالتشغيل في الخلفية من جديد، وراجع [Don't kill my app](https://dontkillmyapp.com/) |
+| يترك تحديث التطبيق دون محرك | ثبّت محركًا من **Updates** مرة واحدة. ستبقى مزوّداتك وإعداداتك كما هي |
 
-إن طلب الدعم ملفات السجل، افتح **Logs** واضغط **Send logs to support**. ترى كل شيء قبل أن يُرسل أي شيء، ثم اضغط **Send** وانشر الرمز الذي تحصل عليه.
+إذا طلب الدعم السجلات، فافتح **Logs** واضغط **Send logs to support**. سترى كل شيء قبل إرساله، ثم اضغط **Send** وانشر الرمز الذي تحصل عليه.
 
-عالق؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP).
+هل ما زلت عالقًا؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP).

@@ -59,7 +59,7 @@ irm https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/i
 zurg は `$HOME\zurg`（`C:\Users\you\zurg`）にインストールされます。インストーラーは WinFsp もインストールします。その際に管理者の承認を求められます。また、Windows にログインするたびに zurg が起動します: [Windows での zurg](../zurg/setup/windows.md)。
 +++
 
-インストーラーはどのサービスを使っているか尋ねます（Real-Debrid の場合は `1` と入力）。その後 API token を尋ねます。貼り付けている間、token は表示されません。
+インストーラーはどのサービスを使っているか尋ねます（Real-Debrid の場合は `1` と入力）。その後 API トークンを尋ねます。貼り付けている間、トークンは表示されません。
 
 **表示されるもの。** インストーラーは `PASS` の行が並び、最後に `==> zurg is installed in` と zurg のフォルダーが表示されて終わります。その後 zurg がライブラリを読み込みます。小さいアカウントなら数秒、Real-Debrid に 1,000 件のリリースがあるアカウントならおよそ 10 分です。`http://<this machine>:9999` で zurg のダッシュボードを開いてください。読み込みが終わると、**Library Size** にアイテム数が表示されます。
 
@@ -295,13 +295,13 @@ rex は `registered at` の行にあるアドレスから各ファイルを読�
 
 ### DMM がファイルを配置する理由 {#why-dmm-places-the-files}
 
-File names often number episodes differently from the episode lists Plex apps show. DMM knows where each file really belongs:
+ファイル名のエピソード番号は、Plexアプリに表示されるエピソード一覧と異なることがよくあります。DMMは各ファイルが実際にどこに属するかを把握しています：
 
-| Release | Named | Where it really is |
+| リリース | ファイル名上の番号 | 実際の位置 |
 |---|---|---|
 | `[Erai-raws] Hibike Euphonium 3 - 01` | シーズン1・エピソード1 | Sound! Euphonium シーズン3・エピソード1 |
 | `[HorribleSubs] One Piece - 486` | エピソード486 | シーズン13・エピソード486 |
-| `Firefly.S01E02.The.Train.Job` (DVD order) | エピソード2 | エピソード1、"The Train Job" |
+| `Firefly.S01E02.The.Train.Job` （DVD順） | エピソード2 | エピソード1、"The Train Job" |
 
 zurgが配置できないファイルは、未一致のまま残ります。映画の場合はファイルと同じタイトルで表示され、リリース名のままの番組に入ったエピソードは、ファイルの順番どおりに番号が振られます。DMMのキーがあれば、zurgは1日後にDMMへ再度問い合わせます。また、Plexアプリで**Fix Match**を使えば、自分で直すこともできます。その際は、rexを所有している新しいアカウントでサインインしてください（rexは共有先のアカウントでは受け付けません）。Fix Matchで直したタイトルは、設定したとおりのまま残ります。
 
@@ -405,7 +405,7 @@ Docker では、ファイルは `~/rex/config` にあり、root だけが読め�
 
 おすすめしないもの:
 
-- **Cloudflare tunnel。** すべての通信が Cloudflare を通ります。さらに、ファイルの最初の読み込みで使われる `Range` が捨てられるため、再生を始めるたびにファイル全体がデブリッドサービスから取得されてしまいます。
+- **Cloudflare tunnel。** すべての通信が Cloudflare を通ります。さらに、ファイルの最初の読み込みで使われる `Range` が捨てられるため、再生を始めるたびにファイル全体がdebrid サービスから取得されてしまいます。
 - **Tailscale Funnel、ngrok などのホスト型トンネル。** 帯域や月間データ量に上限があり、映画はすぐにその上限に達します。さらに Tailscale Funnel は、zurg が送信先とする API を含め rex 全体を公開してしまいます。インターネット上の誰でもライブラリに追加したり削除したりできてしまいます。
 - **rex-direct も自分の証明書もなしにポート32400を転送すること。** Plex のアプリは平文の HTTP アドレスを受け取ることになりますが、app.plex.tv はそれを拒否します。
 
@@ -415,7 +415,7 @@ rex-direct は、DMM における plex.direct の代わりとなる機能で、�
 
 rex を claim すると、DMM から 2 つの名前が割り当てられます。1 つ目は `<hash>.rex-direct.debridmediamanager.com` で、自宅のグローバル IP を指します。2 つ目は `lan.<hash>.rex-direct.debridmediamanager.com` で、rex の LAN IP を指します。どちらの名前にも証明書が付きます。最初の証明書は発行まで数分かかります。rex のログには発行中と表示され、その後 `rex-direct:` の行に各名前が出てきます。自宅の IP が変わった場合や証明書を更新した場合も、自動で反映されます。1 つの Plex アカウントで持てる rex-direct の名前は最大 10 個です。自宅では、app.plex.tv を含む Plex アプリが `lan.` の名前を使えます。この名前はネットワーク内から直接 rex に届くので、ポート開放は外出先からの接続にだけ必要です。app.plex.tv では、Chrome からローカルネットワーク上のデバイスへのアクセス許可を求められたら許可してください。許可しないと公開側の名前に切り替わり、その場合はポート開放が必要になります。[期待される結果](#what-you-should-see) で両方の名前を確認できます。
 
-もしルーターが rex に別の外部ポートを転送している場合は、[step 2](#step-2-install-rex) に書かれた手順に沿って、お使いのシステム用に `REX_DIRECT_PORT=<that port>` というキーを追加し、rex を再起動してください。ただし、このポート転送では zurg が送ってくる API は開放されません。詳しくは [ポートを非公開にする](#keep-the-port-private) を見てください。
+もしルーターが rex に別の外部ポートを転送している場合は、[step 2](#step-2-install-rex) に書かれた手順に沿って、お使いのシステム用に `REX_DIRECT_PORT=<that port>` というキーを追加し、rex を再起動してください。ただし、このポート転送では zurg がデータを送信する先の API は開放されません。詳しくは [ポートを非公開にする](#keep-the-port-private) を見てください。
 
 ### rex-direct over IPv6
 

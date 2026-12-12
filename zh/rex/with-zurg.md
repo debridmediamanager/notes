@@ -13,7 +13,7 @@
 - **zurg 会告诉 rex 它自己的信息。** 你只需把 rex 的地址告诉 zurg，剩下的由 zurg 完成。你永远不需要把 zurg 的详细信息输入到 rex 中。
 - **zurg 和 DMM 决定每个文件是什么；Plex 负责描述它。** zurg 会向 DMM 询问每个文件对应哪部电影或哪一集，而 rex 在接入 Plex 账户后，会用 Plex 自身元数据提供的海报和简介来显示该标题。rex 从不根据文件名进行猜测。
 
-rex 可用于个人用途，遵循 PolyForm Noncommercial 协议：无需赞助者等级，下载也无需账户。本指南所用的 zurg nightly 版本仍属于赞助版发布；[rex 搭配你自己的应用](any-source.md) 则可以在不使用它的情况下运行 rex。如果你只有手机或电视盒子，zurg+rex（在手机上运行的 Plex 服务器）可以把 zurg 和 rex 一起运行在设备上：参见 [Android 指南](../zurg/guides/android.md)。
+rex 可免费用于个人用途，遵循 PolyForm Noncommercial 协议：无需赞助者等级，下载也无需账户。本指南所用的 zurg nightly 版本仍属于赞助版发布；[rex 搭配你自己的应用](any-source.md) 则可以在不使用它的情况下运行 rex。如果你只有手机或电视盒子，zurg+rex（在手机上运行的 Plex 服务器）可以把 zurg 和 rex 一起运行在设备上：参见 [Android 指南](../zurg/guides/android.md)。
 
 ## 开始之前 {#before-you-start}
 
@@ -30,7 +30,7 @@ rex 可用于个人用途，遵循 PolyForm Noncommercial 协议：无需赞助�
 
 ## 第 1 步：安装 zurg {#step-1-install-zurg}
 
-**作用。** 下载 zurg，让你填写网盘账号，并把 zurg 设置为服务。服务会在重启电脑后自动恢复。
+**作用。** 下载 zurg，让你填写 debrid 账号，并把 zurg 设置为服务。服务会在重启电脑后自动恢复。
 
 **为什么重要。** rex 显示的所有内容都来自 zurg。如果 zurg 看不到你的资源库，rex 也永远看不到。
 
@@ -279,29 +279,29 @@ INFO    FEED zurg upsert: 2 created, 0 updated, 0 held, 0 unchanged, 0 rejected
 
 rex 会从 `registered at` 那一行的地址读取每个文件，所以 rex 必须能在那个地址访问到 zurg。只有当地址发生变化时，rex 才会再次记录这一行。
 
-`held` 表示 zurg 还没有读取该文件的信息。zurg 在库加载完成后就会开始逐个读取，一个版本一个版本地处理，整季合集的各集会一起到达。如果使用了 DMM 密钥，每分钟最多能从 DMM 存储的信息中获取大约 20 个版本。一个大库需要好几个小时才能完全填充。每个标题的信息读取完成后，就会立即在 rex 中出现。之后你在网盘账户里新增的内容，zurg 读取后会自动显示出来。
+`held` 表示 zurg 还没有读取该文件的信息。zurg 在库加载完成后就会开始逐个读取，一个版本一个版本地处理，整季合集的各集会一起到达。如果使用了 DMM 密钥，每分钟最多能从 DMM 存储的信息中获取大约 20 个版本。一个大库需要好几个小时才能完全填充。每个标题的信息读取完成后，就会立即在 rex 中出现。之后你在 debrid 账户里新增的内容，zurg 读取后会自动显示出来。
 
 **如果没有出现。**
 
 - rex 日志里完全没有内容：可能是 zurg 还在加载库，可能是 zurg 版本过旧（按 [step 1](#step-1-install-zurg) 中的方法更新），也可能是 `rex_url` 拼写有误。`grep 'rex feed' ~/zurg/logs/zurg.log | tail -n 5` 会显示 zurg 这一侧的情况（Windows 上使用 `Select-String 'rex feed' $HOME\zurg\logs\zurg.log | Select-Object -Last 5`）：如果没有 `rex feed: pushing the library to ...` 这一行，说明 zurg 没有读取到 `rex_url`；如果出现 `rex feed: snapshot failed, retrying in ...`，则说明 zurg 无法访问该地址上的 rex。
-- 某个标题一直显示 `held`，并且 zurg 记录了 `Cannot probe file ...`：说明第一次从网盘服务读取失败了。zurg 会自动重试；如果想立即重试，可以在 zurg 仪表板的 **Utilities** 下点击 **Analyze & Tag Library**。
+- 某个标题一直显示 `held`，并且 zurg 记录了 `Cannot probe file ...`：说明第一次从 debrid 服务读取失败了。zurg 会自动重试；如果想立即重试，可以在 zurg 仪表板的 **Utilities** 下点击 **Analyze & Tag Library**。
 
   ![zurg 仪表板 Utilities 页面上的 Library Management 卡片，其中有 Analyze & Tag Library](../assets/rex/72-zurg-analyze-tag.webp)
 
 - 标题出现了，但没有 `identified` 相关的行：说明 zurg 无法通过名称匹配这些标题。如果设置了 `dmm_api_key`，而该密钥不是赞助者密钥，zurg 会记录 `DMM refused the API key for placement`。此时 zurg 会改用名称匹配，并在一天后重新尝试该密钥；重启 zurg 时则会立即重试。
 - 标题出现了，但无法播放：说明 rex 无法访问 zurg 的 `registered at` 地址。[出现问题时](#when-something-is-wrong) 中的 `upstream failed` 一行可以帮你检查这个问题。
 
-同时运行多个 zurg（每个对应一个网盘服务）？可以多加一行给每个 zurg 起个名字，比如 `rex_source: rd`、`rex_source: tb` 等。它们会填充到同一个库中。
+同时运行多个 zurg（每个对应一个 debrid 服务）？可以多加一行给每个 zurg 起个名字，比如 `rex_source: rd`、`rex_source: tb` 等。它们会填充到同一个库中。
 
 ### 为什么 DMM 会放置这些文件 {#why-dmm-places-the-files}
 
 DMM 知道每个文件真正属于哪里。文件名里的集数编号常常和 Plex 应用显示的剧集列表对不上:
 
-| Release | Named | Where it really is |
+| Release | 文件名中的编号 | 实际位置 |
 |---|---|---|
-| `[Erai-raws] Hibike Euphonium 3 - 01` | season 1, episode 1 | 《吹响吧！上低音号》第 3 季第 1 集 |
-| `[HorribleSubs] One Piece - 486` | episode 486 | 第 13 季第 486 集 |
-| `Firefly.S01E02.The.Train.Job` (DVD order) | episode 2 | 第 1 集,"The Train Job" |
+| `[Erai-raws] Hibike Euphonium 3 - 01` | 第 1 季第 1 集 | 《吹响吧！上低音号》第 3 季第 1 集 |
+| `[HorribleSubs] One Piece - 486` | 第 486 集 | 第 13 季第 486 集 |
+| `Firefly.S01E02.The.Train.Job` (DVD 顺序) | 第 2 集 | 第 1 集,"The Train Job" |
 
 zurg 放不进去的文件会保持未匹配状态。比如电影标题和文件名一样,或者剧集所在的剧名和发布名一样、只是按文件顺序编号。如果有 DMM key,zurg 会在一天后再向 DMM 询问一次。你也可以自己动手:在 Plex 应用里,用拥有 rex 的那个新账号登录,然后点 **Fix Match** 修正(rex 会拒绝共享给其他账号的人这样做)。你用 Fix Match 修正过的标题会保持你设定的样子。
 
@@ -686,7 +686,7 @@ docker compose restart zurg
 
 ### D5. 开始观看 {#d5-watch}
 
-rex 的日志会按 zurg 读取到的样子列出每个标题，例如 [第 4 步](#step-4-connect-zurg-to-rex)。在你网络中的一台 Plex 客户端上打开它，见 [第 5 步](#step-5-watch-something)。
+rex 的日志会在 zurg 读取每个标题时列出该标题，例如 [第 4 步](#step-4-connect-zurg-to-rex)。在你网络中的设备上打开一个 Plex 应用，见 [第 5 步](#step-5-watch-something)。
 
 **你应该看到的效果。** 标题会出现在 **Movies** 和 **TV Shows** 中。执行 `docker compose restart rex` 后，它们会重新出现，日志里会有 `state file /config/rex.db: restored` 和 `source zurg: registered`。
 
@@ -696,9 +696,9 @@ rex 的日志会按 zurg 读取到的样子列出每个标题，例如 [第 4 �
 cd ~/rex && docker compose pull && docker compose up -d
 ```
 
-rex 会带着同一个库重新回来。关于 zurg，请参阅 [管理与更新 zurg](../zurg/setup/docker.md#managing-and-updating-zurg)。
+rex 会带着同一个库重新回来。关于 zurg，请参阅 [管理和更新 zurg](../zurg/setup/docker.md#managing-and-updating-zurg)。
 
-该镜像内置了 jellyfin-ffmpeg，所以 [converting video](#converting-video-optional) 只需要把显卡设备传进去即可。HTTPS 的配置与上面相同：Tailscale、Caddy 和 frp 都直接运行在这台机器上，`--announce-url ...` 则写在 compose 文件的 `command:` 中。
+该镜像内置了 jellyfin-ffmpeg，所以 [视频转码](#converting-video-optional) 只需要把显卡设备传进去即可。HTTPS 的配置与上面相同：Tailscale、Caddy 和 frp 都直接运行在这台机器上，`--announce-url ...` 则写在 compose 文件的 `command:` 中。
 
 ## 保持端口私有 {#keep-the-port-private}
 
@@ -766,7 +766,7 @@ rex 没有 version 命令。nightly 的日期写在下载的文件名里（`2026
 
 ### 移除 rex {#remove-rex}
 
-停止 rex 的运行：
+永久停止 rex：
 
 +++ Linux
 ```bash

@@ -80,7 +80,7 @@ zurg+rex 就是一台装在手机上的 Plex 服务器。zurg 接入你的 debri
 
 rex 会使用设备自带的视频编码器,把播放器无法直接播放的内容转换成可播放的格式。
 
-## 获取更多名称相同的片名 {#get-more-titles-named}
+## 让更多片名得到命名 {#get-more-titles-named}
 
 打开 **Settings**、**Library**，把你的 DMM API key 粘贴到 **Dmm api key** 里，然后保存。zurg 随后会向 DMM 询问每个文件是什么。如果没有这个 key，zurg 只能根据发布名称推断，这样能拿到名称和海报的标题就会变少。
 
@@ -143,19 +143,19 @@ zurg+rex 没有广告，也没有分析统计。以下是离开你设备的全�
 
 ## 故障排除 {#troubleshooting}
 
-| 你看到的 | 该怎么做 |
+| 你看到的情况 | 该怎么做 |
 |---|---|
-| GitHub 在下载页面返回 404 | 用你的赞助者账号登录 GitHub，然后[接受邀请](https://github.com/debridmediamanager/zurg/invitations)。还没成为赞助者的话，请去 [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| **No engine is installed. zurg needs one before it can serve your library.** | 点击 **Install an engine**，然后允许 Android 安装它 |
-| **No engine is available in the sponsor releases for this device yet.** | 最新的 nightly 版本没有适配你处理器的引擎。请在支持频道提问 |
-| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | 添加一个 debrid 账号，或者使用 64 位设备来使用 Usenet |
-| **The Plex code expired. Ask for a new one.** | 再次点击 **Sign in to Plex**，并在 10 分钟内输入新的验证码 |
-| Plex 应用里找不到这个服务器 | 把 Plex 应用登录到你在第 6 步中使用的账号，并确保两台设备处于同一个家庭网络中 |
-| 标题只显示文件名，没有海报 | 输入你的 DMM API key（参见[获取更多标题名称](#get-more-titles-named)），或者在 Plex 应用中使用 **Fix Match** |
-| 某个插件下方显示 **Needs an update** | 这个版本的应用已无法运行该插件的这个副本。请刷新它的仓库，然后点击 **Update**。在此期间它的标题会保留 |
-| 屏幕关闭后应用就停止了 | 重新允许后台运行，并参阅 [Don't kill my app](https://dontkillmyapp.com/) |
-| 更新后应用没有引擎了 | 从 **Updates** 安装一次引擎。你的提供商和设置都会保留 |
+| 下载链接失败或返回 404 | 这些文件不需要登录。请从[下载页面](https://zurg.debridmediamanager.com/zh/download.html#android)获取同一个文件;如果仍然失败,请到支持频道询问 |
+| **No engine is installed. zurg needs one before it can serve your library.** | 按 **Install an engine**,并允许 Android 安装它 |
+| **No engine is available in the sponsor releases for this device yet.** | 最新的 nightly 版本中还没有适配你设备处理器的 engine。请到支持频道询问 |
+| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | 添加一个 debrid 账户,或者换用 64 位设备来使用 Usenet |
+| **The Plex code expired. Ask for a new one.** | 再次按 **Sign in to Plex**,并在 10 分钟内输入新的代码 |
+| Plex 应用中找不到服务器 | 请用第 6 步中使用的账户登录 Plex 应用,并确保两台设备连接在同一个家庭网络中 |
+| 影片只显示文件名,没有海报 | 输入你的 DMM API key(见[获取更多影片名称](#get-more-titles-named)),或在 Plex 应用中使用 **Fix Match** |
+| 某个 addon 下方显示 **Needs an update** | 此版本的应用已无法运行该 addon 的这个副本。请刷新其 repository 并按 **Update**。在此期间,它的影片仍会保留 |
+| 屏幕关闭后应用就停止了 | 重新允许后台运行,并参阅 [Don't kill my app](https://dontkillmyapp.com/) |
+| 更新后应用没有 engine | 到 **Updates** 中安装一次 engine。你的 providers 和设置不会丢失 |
 
-如果支持人员需要日志，请打开 **Logs** 并点击 **Send logs to support**。发送前你可以看到所有内容，然后点击 **Send**，并发布得到的代码。
+如果支持人员要求提供日志,请打开 **Logs** 并按 **Send logs to support**。在发送任何内容之前你都能看到具体内容,然后按 **Send**,并把得到的代码发到支持频道。
 
-还有问题？请到 [Discord](https://discord.com/invite/7u4YjMThXP) 上的 **zurg-support** 论坛提问。
+还是解决不了?请到 [Discord](https://discord.com/invite/7u4YjMThXP) 上的 **zurg-support** 论坛提问。

@@ -10,7 +10,7 @@ Quatre choses à savoir avant de commencer :
 
 - **zurg est la partie qui communique avec ton service debrid.** Il liste ce qui se trouve dans ton compte et sert les fichiers.
 - **rex est la partie avec laquelle tes applications Plex communiquent.** Il ne conserve aucun fichier et n'a pas besoin de disque pour les médias. Il n'a pas besoin de rclone ni de montage.
-- **zurg indique à rex son adresse.** Tu donnes à zurg l'adresse de rex, et zurg s'occupe du reste. Tu ne saisis jamais les détails de zurg dans rex.
+- **zurg se fait connaître de rex.** Tu donnes à zurg l'adresse de rex, et zurg s'occupe du reste. Tu ne saisis jamais les détails de zurg dans rex.
 - **zurg et DMM décident de ce qu'est chaque fichier ; Plex le décrit.** zurg demande à DMM quel film ou quel épisode correspond à chaque fichier. rex affiche ensuite ce titre avec les affiches et les résumés que les métadonnées de Plex lui donnent, une fois que rex est connecté à un compte Plex. rex ne devine jamais à partir d'un nom de fichier.
 
 rex est gratuit pour un usage personnel (PolyForm Noncommercial) : pas de niveau sponsor et pas de compte nécessaire pour le télécharger. La version nightly de zurg, utilisée dans ce guide, reste une version réservée aux sponsors. [rex avec ta propre application](any-source.md) fait fonctionner rex sans elle. Tu n'as qu'un téléphone ou une box TV ? zurg+rex, un serveur Plex sur ton téléphone, fait tourner zurg et rex ensemble sur celui-ci : voir le [guide Android](../zurg/guides/android.md).
@@ -20,9 +20,9 @@ rex est gratuit pour un usage personnel (PolyForm Noncommercial) : pas de niveau
 | Il vous faut | Pourquoi |
 |---|---|
 | Une machine qui reste allumée : Linux (Ubuntu 22.04 ou plus récent), macOS, ou Windows (64 bits). Un LXC Proxmox convient, non privilégié c'est très bien, à condition d'avoir activé FUSE pour lui (Options > Features > FUSE) : l'installateur de zurg s'arrête sans `/dev/fuse` | rex et zurg sont des serveurs : vos applis Plex les contactent dès que vous appuyez sur lecture. Quand les commandes changent d'un système à l'autre, chaque étape a un onglet par système. [Docker](#run-rex-in-docker) est plus bas sur la page, pour Linux |
-| 1 GB de RAM | Avec 4,062 films et 656 séries (34,678 épisodes), rex a utilisé moins de 500 MB au démarrage et environ 730 MB pendant la navigation dans la bibliothèque ; la conversion vidéo en demande davantage. zurg en demande peu |
+| 1 GB de RAM | Avec 4 062 films et 656 séries (34 678 épisodes), rex a utilisé moins de 500 MB au démarrage et environ 730 MB pendant la navigation dans la bibliothèque ; la conversion vidéo en demande davantage. zurg en demande peu |
 | Un compte debrid (Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud) ou Usenet | C'est là que vivent vraiment vos films et séries |
-| Un compte GitHub avec accès aux releases sponsor de zurg | La nightly de zurg est une release GitHub privée. [gatekeeper](https://gatekeeper.debridmediamanager.com/) vous donne accès à votre compte quand vous sponsorisez. L'installateur de zurg vous connecte une seule fois |
+| Un compte GitHub avec accès aux releases sponsor de zurg | La nightly de zurg est une release GitHub privée. [gatekeeper](https://gatekeeper.debridmediamanager.com/) donne à votre compte l'accès quand vous sponsorisez. L'installateur de zurg vous connecte une seule fois |
 | Votre clé API DMM, à récupérer sur [gatekeeper](https://gatekeeper.debridmediamanager.com/) une fois que vous sponsorisez (facultatif) | zurg demande à DMM ce qu'est chaque fichier. Sans elle, zurg le déduit du nom de la release, via la recherche de titres gratuite de DMM : moins de titres correspondent, et un animé numéroté sur toute la série reste dans l'ordre des fichiers |
 | Un compte Plex tout neuf, créé juste pour rex | rex récupère chaque titre, affiche, résumé et nom d'épisode depuis Plex une fois qu'il est [ajouté à un compte Plex](#step-3-add-it-to-a-plex-account). Jusque-là, les titres gardent leurs noms de fichiers et n'ont pas d'affiches |
 
@@ -237,7 +237,7 @@ rex se nomme d'après la machine ; vos applications Plex affichent ce nom. `no s
 
 **Pourquoi c'est important.** C'est le seul lien entre les deux. rex n'a aucun réglage pour zurg : si `rex_url` manque, rex reste vide. `rex_url` est toujours l'adresse `http://` simple de rex sur ton réseau, jamais une adresse HTTPS de [Utiliser hors de chez toi](#use-it-outside-your-home-optional) : rex n'accepte les envois de zurg que depuis tes propres réseaux ([Garder le port privé](#keep-the-port-private)). Ta clé DMM permet à zurg de demander à DMM quel film ou quel épisode correspond à chaque fichier ; sans clé, zurg le devine à partir du nom, et moins de titres correspondent.
 
-zurg ne démarre pas deux fois avec la même clé, et le tableau de bord de zurg écrit `dmm_api_key` dans sa configuration quand tu y saisis ta clé. Sans clé DMM, ne mets pas `dmm_api_key`.
+zurg ne démarre pas si la même clé figure deux fois dans sa configuration, et le tableau de bord de zurg écrit `dmm_api_key` dans sa configuration quand tu y saisis ta clé. Sans clé DMM, ne mets pas `dmm_api_key`.
 
 +++ Linux et macOS
 Commence par vérifier si la configuration de zurg contient déjà l'une de ces lignes :
@@ -387,7 +387,7 @@ Vous avez terminé. Les sections ci-dessous sont facultatives.
 
 **Ce que ça fait.** Donne à rex une adresse HTTPS que les applis Plex utilisées hors de chez vous peuvent atteindre, et la déclare à plex.tv.
 
-**Pourquoi c'est important.** Hors de chez vous, app.plex.tv ne se connecte qu'à une adresse HTTPS, et les autres applis Plex préfèrent ce type d'adresse. Un vrai serveur Plex peut se rabattre sur le relais de Plex ; rex ne le peut pas, donc c'est à vous de choisir comment il est accessible. rex doit d'abord être [claimed](#step-3-add-it-to-a-plex-account), et un proxy exposé à Internet doit bloquer `/rex/` ([Garder le port privé](#keep-the-port-private)).
+**Pourquoi c'est important.** Hors de chez vous, app.plex.tv ne se connecte qu'à une adresse HTTPS, et les autres applis Plex préfèrent ce type d'adresse. Un vrai serveur Plex peut se rabattre sur le relais de Plex ; rex ne le peut pas, donc c'est à vous de choisir comment il est accessible. rex doit d'abord être [associé à un compte Plex](#step-3-add-it-to-a-plex-account), et un proxy exposé à Internet doit bloquer `/rex/` ([Garder le port privé](#keep-the-port-private)).
 
 **Plex Pass.** Plex Web lit hors de chez vous sans Plex Pass ni Remote Watch Pass sur aucun des deux comptes. Les autres applis Plex n'ont pas été testées hors de chez vous.
 
@@ -415,7 +415,7 @@ rex-direct est la réponse de DMM à plex.direct, et il est activé par défaut.
 
 Une fois réclamé, rex reçoit deux noms de DMM : `<hash>.rex-direct.debridmediamanager.com`, pointant vers l'IP publique de votre domicile, et `lan.<hash>.rex-direct.debridmediamanager.com`, pointant vers l'IP LAN de rex, avec un certificat pour les deux. Le premier certificat prend quelques minutes ; le journal de rex indique qu'il est en cours d'émission, puis affiche chaque nom dans une ligne `rex-direct:`. Une nouvelle IP domestique et les renouvellements de certificat sont pris en compte automatiquement. Un seul compte Plex peut contenir jusqu'à dix noms rex-direct. À la maison, les applications Plex, y compris app.plex.tv, peuvent utiliser le nom `lan.`, qui atteint rex directement via votre réseau ; la redirection de port ne sert donc qu'en dehors de la maison. Dans app.plex.tv, autorisez l'accès aux appareils du réseau local quand Chrome le demande, sinon l'application revient au nom public, qui nécessite la redirection de port. [Ce que vous devriez voir](#what-you-should-see) vérifie les deux noms.
 
-Si votre routeur redirige vers rex un port externe différent, ajoutez la clé `REX_DIRECT_PORT=<that port>` comme le montre [l'étape 2](#step-2-install-rex) pour votre système, puis redémarrez rex. La redirection de port n'ouvre pas l'API que zurg envoie : voir [Garder le port privé](#keep-the-port-private).
+Si votre routeur redirige vers rex un port externe différent, ajoutez la clé `REX_DIRECT_PORT=<that port>` comme le montre [l'étape 2](#step-2-install-rex) pour votre système, puis redémarrez rex. La redirection de port n'ouvre pas l'API vers laquelle zurg envoie ses données : voir [Garder le port privé](#keep-the-port-private).
 
 ### rex-direct sur IPv6 {#rex-direct-over-ipv6}
 
@@ -583,7 +583,7 @@ Sous Windows, rex convertit avec l'encodeur d'une carte NVIDIA quand il y en a u
 
 **Ce que vous devriez voir.** Le journal de rex affiche une ligne `transcoder:` qui indique le FFmpeg et le matériel trouvés (`hardware none` signifie le processeur) ; `transcoder off` au démarrage signifie qu'aucun n'a été trouvé. Un fichier qui échouait auparavant se lit maintenant ; le journal montre ce qui a été converti, par exemple `video=copy h264 audio=ac3->aac 6ch`.
 
-Sous-titres dans un fichier converti : un sous-titre image est incrusté dans l'image, et un sous-titre que vous avez envoyé est conservé. Plex pour Android et iOS garde aussi un sous-titre texte comme piste ; les autres applications le dessinent dans l'image. Les téléchargements hors ligne convertis n'incluent toujours pas les sous-titres texte.
+Sous-titres dans un fichier converti : un sous-titre image est incrusté dans l'image, et un sous-titre que vous avez envoyé est conservé. Plex pour Android et iOS garde aussi un sous-titre texte comme piste ; pour les autres applications, il est dessiné dans l'image. Les téléchargements hors ligne convertis n'incluent toujours pas les sous-titres texte.
 
 ## Sous-titres {#subtitles}
 
@@ -599,7 +599,7 @@ Il n'y a rien à configurer. rex vérifie un sous-titre par rapport au sous-titr
 
 ## Capacités films et séries {#movie-and-tv-capabilities}
 
-Les téléchargements, le saut de l'intro et des génériques, les miniatures de recherche et les autres paramètres du serveur sont décrits dans le [guide d'installation de rex](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#movie-and-tv-capabilities). La musique et la TV en direct proviennent de sources qui les envoient ([limites de rex](https://github.com/debridmediamanager/rex#limits)), comme [rex-live-sports](https://github.com/debridmediamanager/rex-live-sports) pour les chaînes en direct. Il n'y a pas de DVR, donc rien n'est enregistré. Les photos viennent uniquement d'une source qui envoie des images : zurg envoie les bandes dessinées depuis un dossier avec [`rex_photos`](../zurg/reference/config.md#directory-options). Plex Web les affiche ; Plex pour Android n'affiche aucune bibliothèque de photos.
+Les téléchargements, le saut de l'intro et des génériques, les miniatures de navigation et les autres paramètres du serveur sont décrits dans le [guide d'installation de rex](https://github.com/debridmediamanager/rex/blob/main/docs/setup.md#movie-and-tv-capabilities). La musique et la TV en direct proviennent de sources qui les envoient ([limites de rex](https://github.com/debridmediamanager/rex#limits)), comme [rex-live-sports](https://github.com/debridmediamanager/rex-live-sports) pour les chaînes en direct. Il n'y a pas de DVR, donc rien n'est enregistré. Les photos viennent uniquement d'une source qui envoie des images : zurg envoie les bandes dessinées depuis un dossier avec [`rex_photos`](../zurg/reference/config.md#directory-options). Plex Web les affiche ; Plex pour Android n'affiche aucune bibliothèque de photos.
 
 Garde le mode proxy par défaut pour la lecture partagée via le debrid. Real-Debrid suit l'adresse IP publique de chaque téléchargeur ; utiliser plusieurs IP avec un même compte déclenche un avertissement de partage, même quand les téléchargements réussissent. Les URL de téléchargement de TorBox contiennent la clé API complète : rediriger donne donc accès à chaque client et à chaque compte utilisateur partagé, y compris la suppression. Lis les [risques de la redirection et sa configuration](direct-download.md#before-you-start) avant de laisser les applications télécharger depuis le fournisseur.
 
@@ -698,11 +698,11 @@ cd ~/rex && docker compose pull && docker compose up -d
 
 rex revient avec la même bibliothèque. Pour zurg, voir [Gérer et mettre à jour zurg](../zurg/setup/docker.md#managing-and-updating-zurg).
 
-L'image embarque jellyfin-ffmpeg, donc [converting video](#converting-video-optional) demande seulement de transmettre la puce graphique. HTTPS fonctionne comme ci-dessus : Tailscale, Caddy et frp tournent sur la machine elle-même, et `--announce-url ...` va dans le `command:` du fichier compose.
+L'image embarque jellyfin-ffmpeg, donc [la conversion vidéo](#converting-video-optional) demande seulement de transmettre la puce graphique. HTTPS fonctionne comme ci-dessus : Tailscale, Caddy et frp tournent sur la machine elle-même, et `--announce-url ...` va dans le `command:` du fichier compose.
 
 ## Garder le port privé {#keep-the-port-private}
 
-Le feed API de rex, celui vers lequel zurg pousse, ne demande aucun mot de passe. Il ne répond qu'aux connexions venant de cette machine, de ton réseau domestique et de Tailscale. Donc, transférer le port de rex pour [rex-direct](#rex-direct), ou le laisser entrer via IPv6, ne l'ouvre pas. Un routeur qui donne aux visiteurs extérieurs sa propre adresse les fait paraître locaux, et cela ouvre le feed à Internet. Un proxy sur la machine rex paraît local pour rex, donc garde `/rex/*` bloqué dans tout proxy exposé à Internet, comme le fait l'exemple [Caddy](#caddy).
+L'API de flux de rex, celui vers lequel zurg pousse, ne demande aucun mot de passe. Il ne répond qu'aux connexions venant de cette machine, de ton réseau domestique et de Tailscale. Donc, transférer le port de rex pour [rex-direct](#rex-direct), ou le laisser entrer via IPv6, ne l'ouvre pas. Un routeur qui donne aux visiteurs extérieurs sa propre adresse les fait paraître locaux, et cela ouvre le flux à Internet. Un proxy sur la machine rex paraît local pour rex, donc garde `/rex/*` bloqué dans tout proxy exposé à Internet, comme le fait l'exemple [Caddy](#caddy).
 
 ## Mise à jour {#updating}
 

@@ -113,7 +113,7 @@ acquisition:
 
 排除某个单词绝不会影响分辨率。即使排除了 `DV`，带普通 HDR 或 HDR10 的 2160p 发布仍然会被选用，`quality: 4k` 仍然会把 2160p 排在最前。被排除的发布视为未找到。电影或剧集搜索会持续翻阅每个索引器的结果，直到凑够十个可以选用的发布、索引器没有更多结果，或者读满十页为止。季搜索只读取一页，并会为该页中没有可用发布的每一集单独搜索。所有发布都被排除的标题会以 "no eligible releases" 失败，与所有发布都超过 `max_size_gb` 的情况一样，之后会再次尝试。Seerr 的 4K 请求只接受 2160p 发布，所以当所有 2160p 发布都被排除时，它会等待。
 
-### 排除规则与 Radarr 或 Sonarr 配置 {#exclusions-and-radarr-or-sonarr-profiles}
+### 排除规则与 Radarr 或 Sonarr 配置文件 {#exclusions-and-radarr-or-sonarr-profiles}
 
 使用 `radarr` 或 `sonarr` 源时，先执行排除规则。被排除的发布版本永远不会交给 Radarr 或 Sonarr 的解析器。任何自定义格式分数都无法把它救回来，它也不算是配置文件的拒绝。其他所有发布版本都会按照 [Radarr 行为](#radarr-behavior) 和 [Sonarr 行为](#sonarr-behavior) 中的描述，由配置文件来判断。一个发布版本必须同时通过这两关。如果某个自定义格式给 Dolby Vision 的分数低于配置文件的最低分，它在 *arr 内部起的作用相同，保留它也没有坏处。
 
@@ -173,7 +173,7 @@ acquisition:
 
 因语言而被搁置的资源会被搁置 30 天，与失效帖子一样，即使你之后更改了语言设置也是如此。
 
-## DMM 愿望清单 {#dmm-wanted-list}
+## DMM Wanted 列表 {#dmm-wanted-list}
 
 DMM 赞助者在 debridmediamanager.com 页面上点击 **Want** 按钮，把电影和剧集加入想看列表，列表显示在 `/wanted` 页面。只要设置了 `dmm_api_key`，zurg 就会读取这个列表，不需要再写别的配置。不用挂载任何东西，也不涉及 Sonarr 或 Radarr。这个来源叫 `dmm-wanted`，每 60 秒轮询一次。
 

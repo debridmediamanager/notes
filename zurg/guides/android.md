@@ -145,7 +145,7 @@ Your GitHub token is stored encrypted on the device. Uninstalling the app delete
 
 | What you see | What to do |
 |---|---|
-| GitHub answers 404 on the download page | Sign in to GitHub with your sponsor account and [accept the invite](https://github.com/debridmediamanager/zurg/invitations). Not a sponsor yet: [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
+| A download link fails or answers 404 | The files need no sign-in. Take the same file from the [download page](https://zurg.debridmediamanager.com/download.html#android); if that fails too, ask in support |
 | **No engine is installed. zurg needs one before it can serve your library.** | Press **Install an engine** and allow Android to install it |
 | **No engine is available in the sponsor releases for this device yet.** | The newest nightly has no engine for your processor. Ask in support |
 | **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | Add a debrid account, or use a 64-bit device for Usenet |

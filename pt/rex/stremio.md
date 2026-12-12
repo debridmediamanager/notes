@@ -26,9 +26,9 @@ Siga [rex com seu próprio app](any-source.md):
 1. [Passo 1. Instale o rex](any-source.md#step-1-install-rex), incluindo a descoberta do IP da LAN do rex. Use esse nome em todos os comandos.
 2. [Passo 3. Adicione ao uma conta do Plex](any-source.md#step-3-add-it-to-a-plex-account): registre o rex na conta nova e compartilhe com a sua.
 
-Pule os passos 2 e 4 aqui: o rex-stremio é o seu app.
+Pule os passos 2 e 4 de lá: o rex-stremio é o seu app.
 
-Canais ao vivo e addons cujos streams são playlists `.m3u8` só tocam pela conversão de vídeo do rex. Para esses, configure também [Converting video](any-source.md#converting-video-optional) na máquina do rex. Filmes e episódios servidos como arquivos (`.mkv`, `.mp4`) não precisam de mais nada.
+Canais ao vivo e addons cujos streams são playlists `.m3u8` só tocam pela conversão de vídeo do rex. Para esses, configure também [Convertendo vídeo](any-source.md#converting-video-optional) na máquina do rex. Filmes e episódios servidos como arquivos (`.mkv`, `.mp4`) não precisam de mais nada.
 
 ## Passo 2. Instale o rex-stremio {#step-2-install-rex-stremio}
 
@@ -85,13 +85,13 @@ INFO    SOURCES PUT /rex/sources/stremio -> 200
 INFO    FEED stremio upsert: ...
 ```
 
-Os títulos aparecem no rex conforme cada um é verificado, e não quando o catálogo inteiro termina. O rex-stremio verifica vários de uma vez. Ele sincroniza de novo a cada seis horas e depois de cada save.
+Os títulos aparecem no rex conforme cada um é verificado, e não quando o catálogo inteiro termina. O rex-stremio verifica vários de uma vez. Ele sincroniza de novo a cada seis horas e depois de cada vez que você salva.
 
 ## Passo 4. Compartilhe as novas bibliotecas e assista {#step-4-share-the-new-libraries-and-watch}
 
 As bibliotecas que o rex-stremio cria são novas, então sua própria conta ainda não consegue vê-las. Compartilhe-as com a sua conta, como no [passo 3](any-source.md#share-it-with-your-own-account), entrando com a conta nova, e com qualquer outra pessoa com quem você compartilhar o rex.
 
-Depois, abra um app do Plex como você mesmo e dê play em algo. Nesse momento, o rex-stremio pede um link aos seus addons de stream, e o rex reproduz esse link. Para assistir fora de casa ou no app.plex.tv, dê ao rex um endereço próprio: [Use it outside your home](any-source.md#use-it-outside-your-home-optional).
+Depois, abra um app do Plex como você mesmo e dê play em algo. Nesse momento, o rex-stremio pede um link aos seus addons de stream, e o rex reproduz esse link. Para assistir fora de casa ou no app.plex.tv, dê ao rex um endereço próprio: [Use-o fora de casa](any-source.md#use-it-outside-your-home-optional).
 
 ## No Docker {#in-docker}
 

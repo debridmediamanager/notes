@@ -20,7 +20,7 @@ rex gratis untuk penggunaan pribadi (PolyForm Noncommercial): tidak ada tingkat 
 | Yang kamu butuhkan | Alasan |
 |---|---|
 | Mesin yang selalu menyala: Linux (Ubuntu 22.04 atau lebih baru), macOS, atau Windows (64 bit). LXC Proxmox juga bisa, unprivileged tidak masalah, asalkan FUSE sudah dinyalakan untuk LXC itu (Options > Features > FUSE): installer zurg berhenti kalau `/dev/fuse` tidak ada | rex dan zurg adalah server: aplikasi Plex kamu mengaksesnya setiap kali kamu menekan play. Kalau perintahnya berbeda, setiap langkah punya tab untuk tiap sistem. [Docker](#run-rex-in-docker) ada di bawah, untuk Linux |
-| RAM 1 GB | Dengan 4,062 film dan 656 serial (34,678 episode), rex memakai di bawah 500 MB saat start dan sekitar 730 MB saat library dijelajahi; mengonversi video memakan lebih banyak. zurg butuh sedikit |
+| RAM 1 GB | Dengan 4.062 film dan 656 serial (34.678 episode), rex memakai di bawah 500 MB saat start dan sekitar 730 MB saat library dijelajahi; mengonversi video memakan lebih banyak. zurg butuh sedikit |
 | Akun debrid (Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud) atau Usenet | Di sanalah film dan serial kamu benar-benar tersimpan |
 | Akun GitHub yang punya akses ke rilis sponsor zurg | Rilis nightly zurg adalah rilis GitHub privat. [gatekeeper](https://gatekeeper.debridmediamanager.com/) memberi akunmu akses saat kamu menjadi sponsor. Installer zurg akan memintamu masuk sekali |
 | Kunci API DMM kamu, dari [gatekeeper](https://gatekeeper.debridmediamanager.com/) setelah kamu menjadi sponsor (opsional) | zurg menanyakan ke DMM apa isi setiap file. Tanpa ini, zurg menebaknya dari nama rilis lewat pencarian judul gratis DMM: lebih sedikit judul yang cocok, dan anime yang penomorannya berlanjut sepanjang seri akan tetap mengikuti urutan file |
@@ -235,9 +235,9 @@ rex menamai dirinya sesuai mesin; aplikasi Plex Anda menampilkan nama itu. `no s
 
 **Apa fungsinya.** Memberi tahu zurg di mana rex berada. zurg memperkenalkan diri ke rex, mengirim seluruh library-nya, membaca detail video dan audio tiap file lalu mengirimkannya juga, kemudian mengirim setiap perubahan saat terjadi.
 
-**Kenapa ini penting.** Ini satu-satunya penghubung antara keduanya. rex tidak punya pengaturan untuk zurg: jika `rex_url` tidak ada, rex akan tetap kosong. `rex_url` selalu berupa alamat `http://` biasa di jaringan kamu, bukan alamat HTTPS dari [Gunakan dari luar rumah (opsional)](#use-it-outside-your-home-optional): rex hanya menerima kiriman dari zurg dari jaringan kamu sendiri ([Jaga port tetap privat](#keep-the-port-private)). Kunci DMM kamu memungkinkan zurg bertanya ke DMM film atau episode apa yang ada di tiap file. Tanpa kunci, zurg menebaknya dari nama file, dan lebih sedikit judul yang cocok.
+**Kenapa ini penting.** Ini satu-satunya penghubung antara keduanya. rex tidak punya pengaturan untuk zurg: jika `rex_url` tidak ada, rex akan tetap kosong. `rex_url` selalu berupa alamat `http://` biasa milik rex di jaringan kamu, bukan alamat HTTPS dari [Gunakan dari luar rumah (opsional)](#use-it-outside-your-home-optional): rex hanya menerima kiriman dari zurg dari jaringan kamu sendiri ([Jaga port tetap privat](#keep-the-port-private)). Kunci DMM kamu memungkinkan zurg bertanya ke DMM film atau episode apa yang ada di tiap file. Tanpa kunci, zurg menebaknya dari nama file, dan lebih sedikit judul yang cocok.
 
-zurg tidak akan berjalan dua kali dengan kunci yang sama, dan dashboard zurg menulis `dmm_api_key` ke config-nya saat kamu memasukkan kunci di sana. Tanpa kunci DMM, jangan tulis `dmm_api_key`.
+zurg tidak akan mau berjalan jika kunci yang sama ada dua kali di config, dan dashboard zurg menulis `dmm_api_key` ke config-nya saat kamu memasukkan kunci di sana. Tanpa kunci DMM, jangan tulis `dmm_api_key`.
 
 +++ Linux dan macOS
 Pertama, cek apakah config zurg sudah punya salah satu baris ini:
@@ -295,7 +295,7 @@ Menjalankan beberapa zurg (satu per layanan debrid)? Beri tiap zurg nama sendiri
 
 ### Mengapa DMM menempatkan file {#why-dmm-places-the-files}
 
-File name sering memberi nomor episode yang berbeda dengan daftar episode yang ditampilkan aplikasi Plex. DMM tahu di mana setiap file sebenarnya berada:
+Nama file sering memberi nomor episode yang berbeda dengan daftar episode yang ditampilkan aplikasi Plex. DMM tahu di mana setiap file sebenarnya berada:
 
 | Rilis | Dinamai | Sebenarnya di |
 |---|---|---|
@@ -303,7 +303,7 @@ File name sering memberi nomor episode yang berbeda dengan daftar episode yang d
 | `[HorribleSubs] One Piece - 486` | episode 486 | musim 13, episode 486 |
 | `Firefly.S01E02.The.Train.Job` (urutan DVD) | episode 2 | episode 1, "The Train Job" |
 
-File yang tidak bisa ditempatkan oleh zurg akan tetap tidak cocok: film yang judulnya sama dengan nama file, atau episode di show yang dinamai sesuai rilisnya, bernomor berdasarkan urutan file. Jika kamu punya kunci DMM, zurg akan menanyakan DMM lagi sehari kemudian. Kamu juga bisa memperbaikinya sendiri dengan **Fix Match** di aplikasi Plex, dengan login memakai akun baru yang memiliki rex (rex menolak file ini untuk akun yang dibagikan kepadanya). Judul yang sudah kamu koreksi dengan Fix Match akan tetap sesuai pengaturanmu.
+File yang tidak bisa ditempatkan oleh zurg akan tetap tidak cocok: film yang judulnya sama dengan nama file, atau episode di show yang dinamai sesuai rilisnya, bernomor berdasarkan urutan file. Jika kamu punya kunci DMM, zurg akan menanyakan DMM lagi sehari kemudian. Kamu juga bisa memperbaikinya sendiri dengan **Fix Match** di aplikasi Plex, dengan login memakai akun baru yang memiliki rex (rex menolak Fix Match untuk akun-akun yang diberi akses bersama ke rex). Judul yang sudah kamu koreksi dengan Fix Match akan tetap sesuai pengaturanmu.
 
 ![Menu ⋯ film di aplikasi Plex dengan Fix Match di dalamnya](../assets/rex/30-plex-fix-match-menu.webp)
 
@@ -486,7 +486,7 @@ proxyBindAddr = "127.0.0.1"
 }
 ```
 
-`respond /rex/* 403` menjaga API yang didorong zurg tetap tertutup dari internet. Jalankan `frps -c frps.toml` sebagai service, lalu jalankan `sudo systemctl reload caddy`.
+`respond /rex/* 403` menjaga API tujuan push dari zurg tetap tertutup dari internet. Jalankan `frps -c frps.toml` sebagai service, lalu jalankan `sudo systemctl reload caddy`.
 
 **Di mesin rex**, pasang frp juga (program `frpc`) dan buat `frpc.toml`:
 

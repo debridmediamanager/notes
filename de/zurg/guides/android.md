@@ -80,7 +80,7 @@ Nimm das Konto, mit dem deine Plex-Apps angemeldet sind.
 
 rex wandelt um, was ein Player nicht abspielen kann, und nutzt dafür den eigenen Video-Encoder des Geräts.
 
-## Weitere Titel suchen namens {#get-more-titles-named}
+## Mehr Titel benannt bekommen {#get-more-titles-named}
 
 Öffne **Settings**, **Library** und füge deinen DMM-API-Key in **Dmm api key** ein, dann speichere. zurg fragt dann bei DMM nach, was jede Datei ist. Ohne den Key ermittelt zurg das anhand des Release-Namens, und dann bekommen weniger Titel ihren Namen und ihr Poster.
 
@@ -143,19 +143,19 @@ Dein GitHub-Token wird verschlüsselt auf dem Gerät gespeichert. Wenn du die Ap
 
 ## Fehlerbehebung {#troubleshooting}
 
-| Was du siehst | Was du tun kannst |
+| Was du siehst | Was zu tun ist |
 |---|---|
-| GitHub zeigt auf der Download-Seite 404 an | Melde dich mit deinem Sponsor-Account bei GitHub an und [nimm die Einladung an](https://github.com/debridmediamanager/zurg/invitations). Noch kein Sponsor: [gatekeeper](https://gatekeeper.debridmediamanager.com/) |
-| **No engine is installed. zurg needs one before it can serve your library.** | Drücke **Install an engine** und erlaube Android, ihn zu installieren |
-| **No engine is available in the sponsor releases for this device yet.** | Die neueste Nightly hat keine Engine für deinen Prozessor. Frag im Support nach |
-| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | Füge ein Debrid-Konto hinzu oder nutze ein 64-Bit-Gerät für Usenet |
-| **The Plex code expired. Ask for a new one.** | Drücke erneut **Sign in to Plex** und gib den neuen Code innerhalb von 10 Minuten ein |
-| Der Server erscheint nicht in der Plex-App | Melde die Plex-App mit dem Account an, den du in Schritt 6 benutzt hast, und halte beide Geräte im selben Heimnetzwerk |
-| Titel zeigen einen Dateinamen und kein Poster | Gib deinen DMM-API-Schlüssel ein (siehe [Weitere Titel suchen namens](#get-more-titles-named)) oder nutze **Fix Match** in einer Plex-App |
-| **Needs an update** bei einem Addon | Diese Version der App kann diese Kopie des Addons nicht mehr ausführen. Aktualisiere das Repository und drücke **Update**. Die Titel bleiben solange erhalten |
-| Es stoppt, wenn der Bildschirm aus ist | Erlaube die Hintergrundnutzung wieder und schau dir [Don't kill my app](https://dontkillmyapp.com/) an |
-| Ein Update lässt die App ohne Engine zurück | Installiere einmal eine Engine über **Updates**. Deine Anbieter und Einstellungen bleiben erhalten |
+| Ein Download-Link schlägt fehl oder antwortet mit 404 | Die Dateien brauchen keine Anmeldung. Hol dir dieselbe Datei von der [Download-Seite](https://zurg.debridmediamanager.com/de/download.html#android); wenn das auch fehlschlägt, frag im Support nach |
+| **No engine is installed. zurg needs one before it can serve your library.** | Drück **Install an engine** und erlaube Android, ihn zu installieren |
+| **No engine is available in the sponsor releases for this device yet.** | Der neueste Nightly-Build hat noch keine Engine für deinen Prozessor. Frag im Support nach |
+| **This is a 32-bit device. Debrid libraries are supported; Usenet needs 64-bit Android.** | Füg ein Debrid-Konto hinzu oder nutze ein 64-Bit-Gerät für Usenet |
+| **The Plex code expired. Ask for a new one.** | Drück erneut **Sign in to Plex** und gib den neuen Code innerhalb von 10 Minuten ein |
+| Der Server ist nicht in der Plex-App zu sehen | Melde die Plex-App mit dem Konto an, das du in Schritt 6 benutzt hast, und halte beide Geräte im selben Heimnetzwerk |
+| Titel zeigen einen Dateinamen und kein Poster | Gib deinen DMM-API-Schlüssel ein (siehe [Mehr Titel benennen lassen](#get-more-titles-named)) oder nutze **Fix Match** in einer Plex-App |
+| **Needs an update** unter einem Addon | Diese Version der App kann diese Kopie des Addons nicht mehr ausführen. Aktualisiere sein Repository und drück **Update**. Die Titel bleiben in der Zwischenzeit erhalten |
+| Es hält an, wenn der Bildschirm aus ist | Erlaube die Hintergrundnutzung erneut und sieh dir [Don't kill my app](https://dontkillmyapp.com/) an |
+| Nach einem Update hat die App keine Engine mehr | Installiere einmal eine Engine über **Updates**. Deine Anbieter und Einstellungen bleiben erhalten |
 
-Wenn der Support nach Logs fragt, öffne **Logs** und drücke **Send logs to support**. Du siehst alles, bevor etwas gesendet wird. Drücke dann **Send** und poste den Code, den du bekommst.
+Wenn der Support Logs anfordert, öffne **Logs** und drück **Send logs to support**. Du siehst alles, bevor etwas gesendet wird; drück dann **Send** und poste den Code, den du bekommst.
 
 Hängst du fest? Frag im Forum **zurg-support** auf [Discord](https://discord.com/invite/7u4YjMThXP).
