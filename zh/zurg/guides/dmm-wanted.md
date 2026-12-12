@@ -27,7 +27,7 @@
 
 ## 订阅列表 {#following-a-list}
 
-在你的[待看列表](https://debridmediamanager.com/wanted)上粘贴 Trakt、MDBList、TMDB 或 Simkl 列表的页面，然后点击 **Follow**。列表里的每部电影和每个剧集都会被加入待看，DMM 每六小时重新读取一次列表，所以之后添加到列表里的内容也会被加入待看。支持以下页面：
+在你的[Wanted 列表](https://debridmediamanager.com/wanted)上粘贴 Trakt、MDBList、TMDB 或 Simkl 列表的页面，然后点击 **Follow**。列表里的每部电影和每个剧集都会被加入 Wanted 列表，DMM 每六小时重新读取一次列表，所以之后添加到列表里的内容也会被加入 Wanted 列表。支持以下页面：
 
 - `https://trakt.tv/users/<user>/lists/<list>` 和 `https://trakt.tv/lists/<id>`
 - `https://trakt.tv/users/<user>/watchlist`，前提是该 Trakt 个人主页是公开的
@@ -43,17 +43,17 @@ IMDb、Letterboxd、Rotten Tomatoes 或 Plex 的观看列表：请在 mdblist.co
 
 关注列表的作用如下：
 
-- 剧集会整部加入待看，包括之后新增的季。
-- 只有自上次读取以来新出现在列表中的内容才会被添加。你从待看列表中移除的标题会保持移除状态；从列表中消失的标题仍会保留在待看中。**Unfollow** 会保留列表已添加的内容。
+- 剧集会整部加入 Wanted 列表，包括之后新增的季。
+- 只有自上次读取以来新出现在列表中的内容才会被添加。你从 Wanted 列表中移除的标题会保持移除状态；从列表中消失的标题仍会保留在 Wanted 列表中。**Unfollow** 会保留列表已添加的内容。
 - 页面会显示每个列表的标题数量、已添加的数量以及上次读取的时间。**Read again** 会立即重新读取。没有 IMDb 编号的标题会被略过，计数中会注明略过的数量。
-- 你的待取列表最多容纳 10,000 个标题：包括所有剧集，以及 zurg 尚未获取或正在等待升级的每部电影。zurg 已获取的电影不计入。放不下的标题会在之后的读取中添加，等有空位时再加入。
+- 你的 Wanted 列表最多容纳 10,000 个标题：包括所有剧集，以及 zurg 尚未获取或正在等待升级的每部电影。zurg 已获取的电影不计入。放不下的标题会在之后的读取中添加，等有空位时再加入。
 
 ## 从 Radarr 或 Sonarr 迁移 {#moving-from-radarr-or-sonarr}
 
 在 Radarr 或 Sonarr 中，打开 **System → Backup**，点击 **Backup Now**，然后下载
    zip 文件。其 `Backups` 文件夹中的定时备份也可以用。
 
-在你的 [想看列表](https://debridmediamanager.com/wanted) 上，点击 **Import a Radarr or
+在你的 [Wanted 列表](https://debridmediamanager.com/wanted) 上，点击 **Import a Radarr or
    Sonarr backup**，选择 zip 文件。然后对另一个应用的备份做同样的操作。
 
 会导入的内容：

@@ -1,19 +1,27 @@
 # Apa cara terbaik menggunakan TorBox dengan Jellyfin? {#whats-the-best-way-to-use-torbox-with-jellyfin}
 
-Gunakan **zurg**. Alat ini menampilkan perpustakaan TorBox Anda sebagai folder dengan `movies` dan `shows` di dalamnya. Tambahkan kedua folder itu ke Jellyfin sebagai pustaka. Semua yang ada di akun TorBox Anda kemudian bisa diputar di setiap aplikasi Jellyfin. Konten langsung di-stream dari TorBox saat Anda menekan putar, dan tidak ada yang diunduh dulu. zurg juga memberi tahu Jellyfin ketika ada yang baru masuk, jadi Anda tidak perlu memindai secara manual.
+Jika Anda hanya menonton di Jellyfin 12, gunakan [plugin TB zurg](#way-2-the-tb-zurg-plugin). Plugin ini berjalan di dalam Jellyfin dan tidak membutuhkan rclone, folder yang di-mount, atau layanan zurg terpisah. Jika Plex, Infuse, atau aplikasi arr membutuhkan file yang sama, pilih [folder yang di-mount oleh zurg](#way-1-zurgs-folder).
 
-Hanya memakai Jellyfin? Plugin **TB zurg** memasukkan perpustakaan TorBox Anda langsung ke Jellyfin, tanpa folder dan tanpa zurg yang berjalan di sampingnya.
-
-Keduanya datang dengan [sponsor DMM](../../guides/sponsorship.md). TorBox ada di build nightly zurg dan tidak ada di build publik gratis. Plugin dipasang dari DMM. Keduanya memerlukan paket TorBox berbayar karena paket gratis TorBox tidak memiliki akses API.
-
-**Mencari judul yang belum Anda tambahkan?** Plugin menampilkan perpustakaan TorBox Anda. Untuk menemukan rilis baru, cari di [DMM](../../dmm/torbox.md), pilih **Instant TB** pada rilis yang sudah ter-cache, dan pastikan rilis itu muncul di TorBox. Lalu jalankan **Sync TorBox library** di Jellyfin atau tunggu sinkronisasi berikutnya. Dengan folder yang di-mount, zurg dapat memberi tahu Jellyfin ketika folder itu berubah.
+Kedua cara memerlukan [sponsorship DMM](../../guides/sponsorship.md) dan paket TorBox berbayar. **TorBox Essential sudah cukup.** Untuk cara mount, gunakan build nightly khusus sponsor dari zurg. Build publik gratis hanya mendukung Real-Debrid.
 
 | | Folder zurg | Plugin TB zurg |
 |---|---|---|
 | Yang berjalan | zurg di samping Jellyfin | Hanya Jellyfin |
-| Aplikasi lain dapat membaca perpustakaan (Plex, Infuse, Sonarr dan Radarr) | Ya | Tidak |
-| Unduhan TorBox baru sampai ke Jellyfin | zurg langsung memberi tahu Jellyfin | Pada sinkronisasi berikutnya, setiap enam jam |
-| Membutuhkan | Jellyfin di mesin yang sama dengan zurg | Jellyfin 12 |
+| Aplikasi lain bisa membaca pustaka (Plex, Infuse, Sonarr dan Radarr) | Ya | Tidak |
+| Unduhan TorBox baru sampai ke Jellyfin | Setelah zurg mendeteksi perubahan dan memberi tahu Jellyfin | Pada sinkronisasi berikutnya, setiap enam jam |
+| Kebutuhan | Jellyfin di mesin yang sama dengan zurg | Jellyfin 12 |
+
+## Apakah plugin bisa menemukan film di luar pustaka TorBox saya? {#can-the-plugin-find-a-movie-outside-my-torbox-library}
+
+Plugin ini menyinkronkan pustaka Anda. Untuk menambahkan film, cari di [DMM](../../dmm/torbox.md), pilih **Instant TB** pada rilis yang sudah ter-cache, lalu pastikan film itu muncul di TorBox. Setelah itu, jalankan **Sync TorBox library** di Jellyfin atau tunggu sinkronisasi berikutnya. Jika Anda memakai folder yang di-mount, zurg dapat memberi tahu Jellyfin ketika folder tersebut berubah.
+
+## Bisakah saya memakai TorBox di Fire TV Stick tanpa unduhan lokal? {#can-i-use-torbox-on-a-fire-tv-stick-with-no-local-downloads}
+
+Untuk keluarga yang memakai aplikasi Jellyfin di Fire TV Stick, biarkan server tetap berjalan di komputer atau NAS Anda. Misalnya, jika Anda menjalankan Jellyfin 12 di Docker pada ZimaOS, pasang TB zurg di dalam Jellyfin. Atur **Server URL** ke alamat yang digunakan TV untuk mengakses Jellyfin. TV hanya perlu aplikasi Jellyfin.
+
+Film lengkapnya tetap berada di TorBox. Plugin mengirim video melalui server Anda ke TV, jadi server harus tetap menyala. Sisakan ruang disk untuk database Jellyfin, artwork, cache, dan file transcoding sementara jika ada.
+
+Coba satu film dengan audio dan subtitle yang biasa Anda pakai. Selama film diputar, lihat [mode pemutaran di dashboard Jellyfin](https://jellyfin.org/docs/general/post-install/transcoding/). **Direct Play** berarti Jellyfin bisa mengirim file itu tanpa diubah. Jika file ditranscode, coba adegan yang sama tanpa subtitle. Stick yang lebih lama mungkin memerlukan [format video, audio, atau subtitle](https://jellyfin.org/docs/general/clients/codec-support/) yang berbeda. Release yang sudah ter-cache saja tidak menjamin pemutaran 4K HDR.
 
 ## Cara 1: folder zurg {#way-1-zurgs-folder}
 
@@ -41,12 +49,27 @@ Buka `http://localhost:9999/ready` di browser. Halaman itu akan menampilkan `rea
 Di Jellyfin, buka **Dashboard**, lalu **Libraries**, dan tekan **Add Media Library**:
 
 1. Atur **Content type** ke **Movies**.
-2. Di sebelah **Folders**, tekan **+** dan pilih folder `movies` milik zurg dari tabel di atas.
+2. Di samping **Folders**, tekan **+** dan pilih folder `movies` dari zurg pada tabel di atas.
 3. Tekan **OK**.
 
 Lakukan hal yang sama dengan **Shows** dan folder `shows`. Jellyfin akan memindai keduanya dan mengisi poster serta judulnya.
 
-**Jellyfin di Docker?** Berikan container-nya folder zurg di path yang sama dengan yang dipakai zurg, dengan `rslave`. Misalnya `/mnt/zurg:/mnt/zurg:ro,rslave`. Dengan begitu, zurg bisa menemukan library Jellyfin yang cocok saat ia meminta pemindaian.
+### Path mana yang harus digunakan Jellyfin di Docker? {#which-path-should-jellyfin-use-in-docker}
+
+Di Linux dengan kedua layanan berjalan di Docker, [pengaturan Docker zurg](../setup/docker.md) di-mount ke `/zurg_mnt/zurg`. Tambahkan **induk** (parent) ke volume Compose yang sudah ada di Jellyfin agar mount tersebut muncul di dalam container.
+
+```yaml
+- /zurg_mnt:/zurg_mnt:ro,rslave
+```
+
+Dengan layanan Compose bernama `jellyfin`, periksa apa yang dilihat Jellyfin setelah perubahan diterapkan.
+
+```bash
+docker compose exec jellyfin ls /zurg_mnt/zurg/movies
+docker compose exec jellyfin ls /zurg_mnt/zurg/shows
+```
+
+Gunakan dua path yang sama ini untuk pustaka. Jika host melihat file tetapi container tidak, periksa [mount propagation](https://docs.docker.com/engine/storage/bind-mounts/#configure-bind-propagation) dari induk sebelum memindai ulang. Container zurg membagikan mount melalui `rshared`, dan Jellyfin menerimanya melalui `rslave`. Jika Anda memasang zurg langsung di host, gunakan path host yang sesuai dari tabel sebagai gantinya.
 
 ### 3. Biarkan zurg memberi tahu Jellyfin tentang konten baru {#3-let-zurg-tell-jellyfin-about-new-things}
 
@@ -93,16 +116,20 @@ Plugin ini mengalirkan setiap file lewat server Jellyfin Anda, karena tautan und
 
 | Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| Log zurg: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` dan `Account torbox refused zurg (the account's plan does not include API access)` | Kunci itu ada di paket gratis TorBox, atau paket berbayar Anda sudah habis. Perpanjang di TorBox. zurg akan mencoba lagi dengan sendirinya. |
+| Log zurg: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` dan `Account torbox refused zurg (the account's plan does not include API access)` | Kunci itu ada di paket gratis TorBox, atau paket berbayar Anda sudah habis masa berlakunya. Perpanjang di TorBox. zurg akan mencoba lagi dengan sendirinya. |
 | Pustaka Jellyfin kosong | zurg masih membaca pustaka TorBox Anda. Tunggu sampai `http://localhost:9999/ready` menampilkan `ready`, lalu tekan **Scan All Libraries** di **Dashboard**, **Libraries**. |
-| Log zurg: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin melihat folder zurg di path yang berbeda dari yang dilihat zurg. Itu terjadi jika Jellyfin berjalan di Docker. Berikan folder itu ke container Jellyfin pada path yang sama, seperti di langkah 2. |
-| Log zurg: `Jellyfin server is busy` | Jellyfin sedang melakukan pemindaian. Tidak ada yang perlu dilakukan. zurg akan mencoba lagi setelah selesai. |
-| Jellyfin menampilkan `Unknown Quick Connect code` | Kode salah ketik atau sudah kedaluwarsa. Tekan **Start QuickConnect** di zurg lagi dan gunakan kode yang baru. |
-| Unduhan TorBox yang baru tidak muncul di **TorBox Movies** | Plugin menyinkronkan setiap enam jam. Jalankan **Sync TorBox library** di **Scheduled Tasks** untuk menyinkronkan sekarang. |
+| Log zurg: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin melihat folder zurg di path yang berbeda dari yang dilihat zurg. Ini terjadi jika Jellyfin berjalan di Docker. Berikan folder tersebut ke container Jellyfin pada path yang sama, seperti di langkah 2. |
+| Log zurg: `Jellyfin server is busy` | Jellyfin sedang memindai. Tidak perlu melakukan apa-apa. zurg akan mencoba lagi setelah pemindaian selesai. |
+| Jellyfin menampilkan `Unknown Quick Connect code` | Kodenya salah ketik atau sudah kedaluwarsa. Tekan **Start QuickConnect** di zurg lagi dan gunakan kode yang baru. |
+| Unduhan TorBox yang baru tidak muncul di **TorBox Movies** | Plugin melakukan sinkronisasi setiap enam jam. Jalankan **Sync TorBox library** di **Scheduled Tasks** untuk sinkronisasi sekarang. |
 
-Jika pemindaian bertepatan dengan `429`, periksa layanan mana yang mengembalikannya. Untuk TorBox, tinjau [batas penyedia](../providers/torbox-limits.md) dan [pengaturan pemindaian latar belakang Jellyfin](jellyfin.md) sebelum memulai pemindaian lain.
+### Mengapa saya melihat 429 saat pemindaian Jellyfin? {#why-do-i-see-a-429-during-a-jellyfin-scan}
 
-Apakah TorBox sendiri sedang down? Cek [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me) Masih bermasalah? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
+Periksa host yang mengembalikan error. Permintaan API TorBox, stream file, dan permintaan ke server Anda sendiri bisa gagal di titik yang berbeda. Jangan sertakan API key atau link download lengkap di postingan support.
+
+Untuk rate limit TorBox, tunggu sampai interval retry berlalu. Klien lain yang memakai API key yang sama ikut berbagi kuota. Mengulang scan penuh selama limit masih aktif hanya menambah permintaan. Lihat [Batas TorBox](../providers/torbox-limits.md) dan [pengaturan scan Jellyfin](jellyfin.md). Ekstraksi chapter dan gambar trickplay bisa membaca video meskipun tidak ada yang sedang menontonnya.
+
+Apakah TorBox sendiri sedang down? Cek [Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me). Masih bermasalah? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
 
 ## Pertanyaan {#questions}
 
@@ -116,7 +143,7 @@ Paket berbayar apa pun. zurg dan plugin hanya membaca pustaka Anda, jadi jumlah 
 
 ### Apakah ada yang diunduh ke disk saya? {#does-anything-download-to-my-disk}
 
-Tidak. Jellyfin membaca setiap file dari TorBox melalui zurg atau plugin saat file itu diputar.
+Kedua pengaturan ini tidak membutuhkan salinan lengkap setiap film di perangkat lokal. Jellyfin tetap memakai ruang untuk metadata dan dapat menulis file sementara saat pemutaran.
 
 ### Bisakah saya memakai TorBox dan Real-Debrid bersamaan? {#can-i-use-torbox-and-real-debrid-together}
 

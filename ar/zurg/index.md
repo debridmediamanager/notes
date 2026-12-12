@@ -56,7 +56,7 @@ zurg تضع حساباتك على debrid ومكتبة Usenet في مجلد اف�
 - [إضافة Stremio](guides/stremio.md) — Stremio يبحث في الـ indexers الخاصة بك، ويشغّل مباشرة من الـ backend الخاص بـ Usenet
 - [قائمة المشاهدة وSeerr](guides/acquisition.md) يجلب ما تطلبه عبر الـ indexers الخاصة بك
 - [قائمة مشاهدة Plex](guides/plex-watchlist.md) هو الجانب الخاص بـ Plex من ذلك
-- [قائمة DMM المطلوبة](guides/dmm-wanted.md) يجلب ما تضغط عليه Want في DMM، دون أي إعداد إضافي
+- [قائمة المطلوبات في DMM](guides/dmm-wanted.md) يجلب ما تضغط عليه Want في DMM، دون أي إعداد إضافي
 - [المكتبات المحلية](guides/local-libraries.md) يشغّل قائمة مشتركة من الإصدارات عبر حسابك الخاص
 - [Android و Google TV](guides/android.md) يشغّل المكتبة كاملة على هاتف أو جهاز TV box
 

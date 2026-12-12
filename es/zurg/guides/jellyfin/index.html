@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850418918723">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850419279864">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850418918723" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850419279864" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850418918723" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850419279864" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850418918723" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850419279864" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -508,7 +508,7 @@
 </ul>
 <h2 id="jellyfin-client-capabilities-pkgjellyfinclientgo">Capacidades del cliente de Jellyfin (<code translate="no" v-pre>pkg/jellyfin/client.go</code>)</h2>
 <ul>
-<li><code translate="no" v-pre>Client</code> es una capa fina sobre <code translate="no" v-pre>mediabrowser.Core</code> (<code translate="no" v-pre>pkg/mediabrowser/core.go</code>), que comparte con <code translate="no" v-pre>pkg/emby</code> porque ambos servidores vienen del mismo código base. Su único método propio es <code translate="no" v-pre>GetSections</code>. El escaneo (<code translate="no" v-pre>ProcessJob</code>), las actividades, el estado del servidor, el ciclo de vida, la cola, la cabecera de autenticación y el seguimiento de tareas atascadas vienen todos del core.</li>
+<li><code translate="no" v-pre>Client</code> es una capa fina sobre el <code translate="no" v-pre>mediabrowser.Core</code> embebido (<code translate="no" v-pre>pkg/mediabrowser/core.go</code>), que comparte con <code translate="no" v-pre>pkg/emby</code> porque ambos servidores vienen del mismo código base. Su único método propio es <code translate="no" v-pre>GetSections</code>. El escaneo (<code translate="no" v-pre>ProcessJob</code>), las actividades, el estado del servidor, el ciclo de vida, la cola, la cabecera de autenticación y el seguimiento de tareas atascadas vienen todos del core.</li>
 <li>Autenticación: las llamadas a Jellyfin envían la cabecera estándar <code translate="no" v-pre>Authorization: MediaBrowser … Token=&quot;&lt;token&gt;&quot;</code>. El cliente de Emby envía <code translate="no" v-pre>X-Emby-Token</code> en su lugar.</li>
 <li>Ciclo de vida: <code translate="no" v-pre>NewClientWithLogger</code> crea el core (quita las barras finales, avisa y devuelve nil si la URL <em>o</em> el token están vacíos). Después, <code translate="no" v-pre>StartWorker</code> inicia el worker de escaneo dinámico, salvo que <code translate="no" v-pre>GO_TEST_MODE=1</code>. <code translate="no" v-pre>Close</code> cierra el worker y la cola.</li>
 <li>Cola de escaneo: cola de trabajos dinámica + <code translate="no" v-pre>common.DefaultWorkerConfig</code>. <code translate="no" v-pre>GetJobQueueSize</code> es lo que lee el panel (a través de <code translate="no" v-pre>MediaScanner.GetQueueSizes</code>). <code translate="no" v-pre>GetJobQueue</code> es un stub de compatibilidad que devuelve un slice de trabajos vacíos del tamaño de la cola.</li>
@@ -516,7 +516,7 @@
 <li>Seguimiento de actividad: <code translate="no" v-pre>GetRunningTasks</code> devuelve estructuras <code translate="no" v-pre>TaskActivity</code> detalladas con ID, Name, State, Progress (tomado de <code translate="no" v-pre>CurrentProgressPercentage</code>), Description y el estado de bloqueo, para mostrarlas en el panel.</li>
 <li>Estado del servidor: <code translate="no" v-pre>GetServerStatus</code> consulta <code translate="no" v-pre>/Sessions</code> para contar las sesiones de streaming activas, las transcodificaciones (vídeo/audio no directos) y el uso de ancho de banda, para mostrarlos en el panel.</li>
 <li>Descubrimiento de bibliotecas: <code translate="no" v-pre>GetSections</code> llama a <code translate="no" v-pre>/Library/VirtualFolders</code> y devuelve las secciones con ID, Title, Paths (todas las carpetas de la biblioteca), Type, y a cada una le añade un recuento de elementos con <code translate="no" v-pre>Items?ParentId=&lt;id&gt;&amp;Recursive=true&amp;Limit=0</code>.</li>
-<li>Actualización: <code translate="no" v-pre>ProcessJob</code> informa de todas las rutas cambiadas de un trabajo en un único <code translate="no" v-pre>POST /Library/Media/Updated</code>, con cada ruta en el cuerpo tal como la ve el servidor en su propio sistema de archivos. Un trabajo sin ruta actualiza toda la biblioteca con <code translate="no" v-pre>POST /Items/{id}/Refresh</code>. Devuelve <code translate="no" v-pre>ServerBusyError</code> en caso de 503, un error de &quot;la biblioteca puede haber sido eliminada&quot; en caso de 404, y el cuerpo de la respuesta en cualquier otro 4xx/5xx. <code translate="no" v-pre>RefreshSection</code> encola trabajos.</li>
+<li>Actualización: <code translate="no" v-pre>ProcessJob</code> informa de todas las rutas cambiadas de un trabajo en un único <code translate="no" v-pre>POST /Library/Media/Updated</code>, con cada ruta en el cuerpo tal como la ve el servidor en su propio sistema de archivos. Un trabajo sin ruta actualiza toda la biblioteca con <code translate="no" v-pre>POST /Items/{id}/Refresh</code>. Devuelve <code translate="no" v-pre>ServerBusyError</code> en caso de 503, un error &quot;library may have been deleted&quot; en caso de 404, y el cuerpo de la respuesta en cualquier otro 4xx/5xx. <code translate="no" v-pre>RefreshSection</code> encola trabajos.</li>
 <li>Funciones auxiliares: <code translate="no" v-pre>FindSectionNormalized</code> busca por prefijo de ruta (gana la primera coincidencia) y devuelve la ruta con el prefijo reescrito con las mayúsculas y minúsculas de la ubicación de la biblioteca. La comparación del prefijo no distingue mayúsculas en macOS y Windows, y es exacta en el resto (<code translate="no" v-pre>pkg/common/pathutil.go</code>).</li>
 </ul>
 <h2 id="media-scanner-integration-pkgscanscannergo">Integración con el escáner de medios (<code translate="no" v-pre>pkg/scan/scanner.go</code>)</h2>

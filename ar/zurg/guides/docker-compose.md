@@ -4,7 +4,7 @@
 
 تريد Plex Media Server أو rex فقط، وليس الاثنين؟ احذف الخدمة الأخرى من الملف. وإذا لم تستخدم Plex، فاحذف أيضًا سطر `command:` الخاص بـ rex.
 
-لا يمكن تشغيل هذا على Docker Desktop في Windows أو Mac، لأن مجلدات zurg لن تظهر في Explorer أو Finder، ولن يتمكن rex من الوصول إلى zurg الموجود داخل الجهاز. استخدم بدلًا من ذلك [zurg على Windows](../setup/windows.md) أو [zurg على macOS](../setup/macos.md).
+لا يمكن تشغيل هذا على Docker Desktop في Windows أو Mac، لأن مجلدات zurg لن تظهر في Explorer أو Finder، ولن يتمكن rex من الوصول إلى zurg الموجود داخل Docker Desktop. استخدم بدلًا من ذلك [zurg على Windows](../setup/windows.md) أو [zurg على macOS](../setup/macos.md).
 
 ## قبل أن تبدأ {#before-you-start}
 
@@ -116,7 +116,7 @@ docker compose pull
 docker compose up -d
 ```
 
-يقوم ذلك بتحديث zurg وPlex وrex معًا. وفي الحالة التي يشغّل فيها rex مع zurg الأمر `docker compose` داخل `~/rex`، شغّله هنا داخل `~/zurg` مع إضافة `rex` في نهايته، بحيث يؤثر على rex وحده: `docker compose stop rex` بدلًا من `docker compose down`، و`docker compose up -d rex` بدلًا من `docker compose up -d`.
+يقوم ذلك بتحديث zurg وPlex وrex معًا. وحيث يشغّل دليل rex with zurg الأمر `docker compose` داخل `~/rex`، شغّله هنا داخل `~/zurg` مع إضافة `rex` في نهايته، بحيث يؤثر على rex وحده: `docker compose stop rex` بدلًا من `docker compose down`، و`docker compose up -d rex` بدلًا من `docker compose up -d`.
 
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 

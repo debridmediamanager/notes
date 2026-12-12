@@ -30,7 +30,7 @@ Para criar a sua própria lista, faça login no MDBList e crie uma. Ela pode seg
 
 **Settings → Import Lists → + → Custom Lists**
 
-| Field | Value |
+| Campo | Valor |
 |---|---|
 | Name | qualquer nome, por exemplo `Horror` |
 | Enable | ativado |

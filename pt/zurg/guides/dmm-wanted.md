@@ -25,11 +25,11 @@ Isso é para patrocinadores: o zurg lê a sua lista usando a sua chave de API do
 2. Abra um filme e clique em **Want**. Na página de uma temporada de uma série, **Want S2** adiciona essa temporada e **Want all seasons** adiciona a série inteira, incluindo as novas temporadas.
 3. Sua lista fica em [debridmediamanager.com/wanted](https://debridmediamanager.com/wanted). Ela mostra quando seu zurg leu a lista pela última vez e quando buscou cada filme. Listas longas são exibidas com 120 títulos por página.
 
-Pedidos feitos no Seerr, Overseerr ou Jellyseerr também podem cair nessa mesma lista: veja [Seerr através do DMM](../../dmm/seerr.md).
+Pedidos feitos no Seerr, Overseerr ou Jellyseerr também podem cair nessa mesma lista: veja [Seerr pelo DMM](../../dmm/seerr.md).
 
 ## Seguindo uma lista {#following-a-list}
 
-Cole a página de uma lista do Trakt, MDBList, TMDB ou Simkl na sua [lista de desejos](https://debridmediamanager.com/wanted)
+Cole a página de uma lista do Trakt, MDBList, TMDB ou Simkl na sua [lista de desejados](https://debridmediamanager.com/wanted)
 e clique em **Follow**. Todo filme e série dela entra como desejado, e o DMM relê a lista a cada seis horas, então o que for adicionado depois também entra como desejado. Páginas aceitas:
 
 - `https://trakt.tv/users/<user>/lists/<list>` e `https://trakt.tv/lists/<id>`
@@ -47,14 +47,14 @@ Um watchlist do IMDb, Letterboxd, Rotten Tomatoes ou Plex: no mdblist.com, crie 
 O que seguir uma lista faz:
 
 - Uma série entra como desejada inteira, incluindo as temporadas novas.
-- Só entram títulos novos na lista desde a última leitura. Um título que você remove da sua lista de desejos continua removido, e um título que sai da lista continua desejado.
+- Só entram títulos novos na lista desde a última leitura. Um título que você remove da sua lista de desejados continua removido, e um título que sai da lista continua desejado.
 **Unfollow** mantém o que a lista adicionou.
 - A página mostra cada lista com quantos títulos ela tem, quantos já foram adicionados e quando foi lida pela última vez. **Read again** lê agora. Títulos sem id do IMDb ficam de fora, e a contagem mostra quantos são.
 - Sua lista comporta 10.000 títulos ainda a buscar: todas as séries, e cada filme que o zurg ainda não buscou ou que está esperando para ser atualizado. Filmes que o zurg já buscou não contam. Um título que não cabe é adicionado numa leitura posterior, quando houver espaço.
 
 ## Migrando do Radarr ou Sonarr {#moving-from-radarr-or-sonarr}
 
-Traga tudo o que ainda está procurando:
+Traga tudo o que ainda estão procurando:
 
 1. No Radarr ou Sonarr, abra **System → Backup**, clique em **Backup Now** e baixe o
    zip. Os backups agendados na pasta `Backups` também funcionam.
@@ -97,7 +97,7 @@ Os releases vêm da Usenet como NZBs e de torrents que sua conta debrid já tem 
 
 ## Assistindo no Kodi ou Plex {#watching-it-in-kodi-or-plex}
 
-Com `__magic__` ativado, o zurg organiza o que ele busca pelo título, em `__magic__/__movies__` e `__magic__/__shows__`, com nomes no formato que o Kodi e o Plex reconhecem. Aponte uma biblioteca de Filmes e uma de Séries para essas duas pastas, ou, com `magic.anime`, uma biblioteca de Anime em `__magic__/__anime__` também: veja [`__movies__` and `__shows__`](magic.md#__movies__-and-__shows__-sorted-by-title).
+Com `__magic__` ativado, o zurg organiza o que ele busca pelo título, em `__magic__/__movies__` e `__magic__/__shows__`, com nomes no formato que o Kodi e o Plex reconhecem. Aponte uma biblioteca de Filmes e uma de Séries para essas duas pastas, ou, com `magic.anime`, uma biblioteca de Anime em `__magic__/__anime__` também: veja [`__movies__` e `__shows__`](magic.md#__movies__-and-__shows__-sorted-by-title).
 
 ```yaml
 magic:
@@ -120,4 +120,4 @@ acquisition:
 
 Se sua assinatura expirar ou você redefinir sua chave, o zurg registra que o DMM recusou a chave e pede de novo a cada hora. O que ele já baixou continua na sua biblioteca.
 
-Mais detalhes: [Lista de desejados do DMM](acquisition.md#dmm-wanted-list) na referência de aquisição.
+Mais detalhes: [lista de desejados do DMM](acquisition.md#dmm-wanted-list) na referência de aquisição.

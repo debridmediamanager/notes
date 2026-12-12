@@ -32,7 +32,7 @@ Permintaan dari Seerr, Overseerr, atau Jellyseerr juga bisa masuk ke daftar yang
 
 ## Mengikuti daftar {#following-a-list}
 
-Tempel halaman dari daftar Trakt, MDBList, TMDB, atau Simkl ke [daftar wanted](https://debridmediamanager.com/wanted) Anda, lalu tekan **Follow**. Setiap film dan serial di daftar itu akan ditandai wanted, dan DMM membaca ulang daftar tersebut setiap enam jam, jadi apa pun yang ditambahkan ke daftar nanti juga ikut wanted. Halaman yang bisa diambil:
+Tempel halaman dari daftar Trakt, MDBList, TMDB, atau Simkl ke [daftar keinginan](https://debridmediamanager.com/wanted) Anda, lalu tekan **Follow**. Setiap film dan serial di daftar itu akan ditandai diinginkan, dan DMM membaca ulang daftar tersebut setiap enam jam, jadi apa pun yang ditambahkan ke daftar nanti juga ikut diinginkan. Halaman yang bisa diambil:
 
 - `https://trakt.tv/users/<user>/lists/<list>` dan `https://trakt.tv/lists/<id>`
 - `https://trakt.tv/users/<user>/watchlist`, jika profil Trakt tersebut publik
@@ -48,8 +48,8 @@ Untuk watchlist IMDb, Letterboxd, Rotten Tomatoes, atau Plex: di mdblist.com, bu
 
 Yang dilakukan follow:
 
-- Serial dibuat wanted secara utuh, termasuk season baru.
-- Hanya judul yang baru masuk ke daftar sejak terakhir dibaca yang ditambahkan. Judul yang Anda hapus dari daftar wanted tetap terhapus, dan judul yang keluar dari daftar tetap wanted. **Unfollow** menyimpan apa yang sudah ditambahkan daftar tersebut.
+- Serial diinginkan secara utuh, termasuk season baru.
+- Hanya judul yang baru masuk ke daftar sejak terakhir dibaca yang ditambahkan. Judul yang Anda hapus dari daftar keinginan tetap terhapus, dan judul yang keluar dari daftar tetap diinginkan. **Unfollow** menyimpan apa yang sudah ditambahkan daftar tersebut.
 - Halaman ini menampilkan setiap daftar beserta jumlah judulnya, berapa banyak yang sudah ditambahkan sejauh ini, dan kapan terakhir dibaca. **Read again** membacanya sekarang. Judul tanpa id IMDb dilewati, dan jumlahnya ditampilkan.
 - Daftar Anda menampung 10.000 judul yang masih menunggu diambil: setiap serial, dan setiap film yang belum diambil oleh zurg atau sedang menunggu untuk di-upgrade. Film yang sudah diambil zurg tidak dihitung. Judul yang tidak muat akan ditambahkan pada pembacaan berikutnya, begitu ada ruang.
 
@@ -59,7 +59,7 @@ Pindahkan semua yang masih dicari:
 
 1. Di Radarr atau Sonarr, buka **System → Backup**, tekan **Backup Now** lalu unduh
    zip-nya. Backup terjadwal di folder `Backups` juga bisa dipakai.
-2. Di [daftar wanted](https://debridmediamanager.com/wanted) kamu, tekan **Import a Radarr or
+2. Di [daftar keinginan](https://debridmediamanager.com/wanted) kamu, tekan **Import a Radarr or
    Sonarr backup** lalu pilih zip-nya. Setelah itu, lakukan hal yang sama dengan backup aplikasi satunya.
 
 Yang ikut terbawa:
@@ -74,7 +74,7 @@ Hanya database di dalam zip yang diunggah. Sisa backup, termasuk API key aplikas
 
 Dua hal tidak ikut terbawa:
 
-- **Quality profiles.** zurg memilih rilis berdasarkan [pengaturan acquisition](acquisition.md#configuration) sendiri. Radarr biasanya menolak salinan camera dan telesync. Untuk menyingkirkannya, tambahkan ke [`exclude_words`](acquisition.md#excluding-releases-by-name):
+- **Quality profiles.** zurg memilih rilis berdasarkan [pengaturan akuisisi](acquisition.md#configuration) sendiri. Radarr biasanya menolak salinan camera dan telesync. Untuk menyingkirkannya, tambahkan ke [`exclude_words`](acquisition.md#excluding-releases-by-name):
 
   ```yaml
   acquisition:
@@ -109,7 +109,7 @@ magic:
 
 ## Dua zurg dengan satu kunci {#two-zurgs-on-one-key}
 
-Setiap zurg membaca daftar yang sama, jadi kalau ada dua zurg, setiap judul akan diambil dua kali. Simpan daftar di salah satu saja dan matikan di yang lain:
+Setiap zurg membaca daftar yang sama, jadi kalau ada dua zurg, setiap judul akan diambil dua kali. Biarkan daftar tetap aktif di salah satu saja dan matikan di yang lain:
 
 ```yaml
 acquisition:
@@ -123,4 +123,4 @@ acquisition:
 
 Jika sponsor Anda berakhir atau Anda mereset kunci Anda, zurg mencatat bahwa DMM menolak kunci tersebut dan meminta lagi setiap jam. Apa yang sudah diambil tetap ada di perpustakaan Anda.
 
-Detail lebih lanjut: [Daftar keinginan DMM](acquisition.md#dmm-wanted-list) di referensi acquisition.
+Detail lebih lanjut: [daftar keinginan DMM](acquisition.md#dmm-wanted-list) di referensi akuisisi.

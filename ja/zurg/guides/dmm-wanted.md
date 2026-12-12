@@ -117,4 +117,4 @@ acquisition:
 
 もしスポンサーシップが切れたり、キーをリセットしたりすると、zurg は DMM がキーを拒否したことをログに記録し、1時間ごとに再度確認します。それまでに取得済みのものはライブラリに残ります。
 
-詳しくは、acquisition リファレンスの [DMM のWanted リスト](acquisition.md#dmm-wanted-list) をご覧ください。
+詳しくは、取得（acquisition）リファレンスの [DMM Wanted リスト](acquisition.md#dmm-wanted-list) をご覧ください。

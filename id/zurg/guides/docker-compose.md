@@ -132,8 +132,8 @@ Itu memperbarui zurg, Plex, dan rex sekaligus. Jika rex bersama zurg menjalankan
 | Library Plex kosong setelah zurg restart, dan `docker exec plex ls /zurg_mnt/zurg` menampilkan `cannot access '/zurg_mnt/zurg': Transport endpoint is not connected` | Baris volume Plex tidak punya `rslave`. Harus berbunyi `/zurg_mnt:/zurg_mnt:rslave`. Perbaiki lalu jalankan `docker compose up -d`. |
 | rex berhenti dengan `rex: cannot bind 0.0.0.0:32400: Address already in use (os error 98) (another rex or Plex on this port? --port picks another)` | Plex Media Server sudah memakai port 32400. Biarkan `command: --port 32500` pada rex. |
 | `/zurg_mnt/zurg/movies` kosong, atau menampilkan `Input/output error`, tepat setelah start | zurg masih membaca akun Anda. `curl http://localhost:9999/ready` akan menampilkan `ready` saat selesai. Jangan restart zurg selama itu: proses membaca akan mulai ulang dari awal. |
-| Judul muncul di rex tapi tidak ada yang bisa diputar | Baris `upstream failed` pada [rex dengan zurg, bagian When something is wrong](../../rex/with-zurg.md#when-something-is-wrong) mengecek apakah rex bisa menjangkau zurg. |
-| Disk penuh | zurg menyimpan salinan dari yang sudah diputar di `~/zurg/data/rclone-cache`, hingga 256G secara default. [Apa yang ada di mana](../setup/docker.md#what-lives-where) menunjukkan cara membatasinya. |
+| Judul muncul di rex tapi tidak ada yang bisa diputar | Baris `upstream failed` pada [rex dengan zurg, bagian Jika ada yang salah](../../rex/with-zurg.md#when-something-is-wrong) mengecek apakah rex bisa menjangkau zurg. |
+| Disk penuh | zurg menyimpan salinan dari yang sudah diputar di `~/zurg/data/rclone-cache`, hingga 256G secara default. [Apa disimpan di mana](../setup/docker.md#what-lives-where) menunjukkan cara membatasinya. |
 
 Masih buntu? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
 

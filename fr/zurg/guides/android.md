@@ -120,7 +120,7 @@ Utilisez cette option sur un réseau de confiance : le mot de passe circule sans
 
 ## Ce que l'application envoie et où {#what-the-app-sends-and-where}
 
-zurg+rex n'a ni publicité ni analytics. Voici tout ce qui quitte votre appareil :
+zurg+rex n'a ni publicité ni outils d'analyse. Voici tout ce qui quitte votre appareil :
 
 | Où | Quoi | Quand |
 |---|---|---|

@@ -60,7 +60,7 @@ Qué hace seguir una lista:
 Traiga todo lo que todavía están buscando:
 
 1. En Radarr o Sonarr, abra **System → Backup**, pulse **Backup Now** y descargue el zip. Las copias programadas de su carpeta `Backups` también sirven.
-2. En su [lista de pendientes](https://debridmediamanager.com/wanted), pulse **Import a Radarr or Sonarr backup** y elija el zip. Luego haga lo mismo con la copia de la otra aplicación.
+2. En su [lista de deseados](https://debridmediamanager.com/wanted), pulse **Import a Radarr or Sonarr backup** y elija el zip. Luego haga lo mismo con la copia de la otra aplicación.
 
 Esto es lo que se trae:
 

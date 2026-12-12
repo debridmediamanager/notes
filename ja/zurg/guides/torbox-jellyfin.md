@@ -1,19 +1,27 @@
 # TorBoxでJellyfinを使う一番良い方法は? {#whats-the-best-way-to-use-torbox-with-jellyfin}
 
-**zurg** を使いましょう。TorBox のライブラリを、`movies` と `shows` の二つのフォルダがあるフォルダとして表示してくれます。この二つのフォルダを Jellyfin のライブラリとして追加してください。すると、TorBox アカウント内のすべてが、どの Jellyfin アプリでも再生できるようになります。再生ボタンを押すと TorBox からストリーミングされ、事前にダウンロードされることはありません。zurg は新しいものが届くと Jellyfin にも知らせてくれるので、手動でスキャンする必要もありません。
+もしJellyfin 12だけで視聴するなら、[TB zurg プラグイン](#way-2-the-tb-zurg-plugin)を使ってください。これはJellyfinの中で動作し、rclone、マウントしたフォルダ、別のzurgサービスは不要です。Plex、Infuse、arrアプリでも同じファイルが必要な場合は、[zurgのマウントフォルダ](#way-1-zurgs-folder)を選んでください。
 
-Jellyfin だけを使いたい場合は、**TB zurg** プラグインを使えば、フォルダや zurg を別途動かすことなく、TorBox のライブラリを直接 Jellyfin に取り込めます。
+どちらの方法も[DMMのスポンサー](../../guides/sponsorship.md)と有料のTorBoxプランが必要です。**TorBox Essentialで十分です。** マウントする方法では、zurgのsponsor nightlyを使ってください。無料の公開ビルドはReal-Debridのみに対応しています。
 
-どちらも [DMM のスポンサー特典](../../guides/sponsorship.md)に含まれています。TorBox は zurg のナイトリービルドに入っていて、無料の公開ビルドには含まれていません。プラグインは DMM からインストールします。どちらも有料の TorBox プランが必要です。TorBox の無料プランには API アクセスがないためです。
-
-**まだ追加していない作品を探したい場合**：ライブラリはプラグインで表示されます。新しいリリースを探すには [DMM](../../dmm/torbox.md) で検索し、キャッシュ済みのリリースで **Instant TB** を選んで、TorBox に表示されることを確認してください。その後 Jellyfin で **Sync TorBox library** を実行するか、次回の同期を待ちます。マウントしたフォルダを使っている場合は、フォルダが変わると zurg が Jellyfin に知らせてくれます。
-
-| | zurg のフォルダ | TB zurg プラグイン |
+| | zurgのフォルダ | TB zurgプラグイン |
 |---|---|---|
-| 動作するもの | Jellyfin と並んで動く zurg | Jellyfin のみ |
-| 他のアプリからライブラリを読めるか (Plex、Infuse、Sonarr、Radarr) | はい | いいえ |
-| TorBox の新しいダウンロードが Jellyfin に届くタイミング | zurg がすぐに知らせる | 次の同期時 (6 時間ごと) |
-| 必要なもの | zurg と同じマシン上の Jellyfin | Jellyfin 12 |
+| 動作するもの | Jellyfinと並んで動くzurg | Jellyfinのみ |
+| 他のアプリからライブラリを読めるか(Plex、Infuse、SonarrやRadarr) | はい | いいえ |
+| TorBoxで新しくダウンロードしたものがJellyfinに届くタイミング | zurgが変更を検出してJellyfinに通知した後 | 次の同期時(6時間ごと) |
+| 必要なもの | zurgと同じマシン上のJellyfin | Jellyfin 12 |
+
+## プラグインは TorBox ライブラリの外にある映画を見つけられますか？ {#can-the-plugin-find-a-movie-outside-my-torbox-library}
+
+プラグインがライブラリを同期します。映画を追加するには、[DMM](../../dmm/torbox.md)で検索し、キャッシュ済みのリリースで**Instant TB**を選び、TorBoxに表示されることを確認してください。その後、Jellyfinで**Sync TorBox library**を実行するか、次の同期を待ちます。マウントしたフォルダーがあれば、zurgがフォルダーの変更をJellyfinに通知できます。
+
+## ローカルにダウンロードせずに、Fire TV Stick で TorBox を使えますか？ {#can-i-use-torbox-on-a-fire-tv-stick-with-no-local-downloads}
+
+家族でFire TV StickのJellyfinアプリを使う場合は、サーバーをパソコンかNASに置いたままにしてください。たとえばZimaOS上のDockerでJellyfin 12を動かしている場合は、Jellyfinの中にTB zurgをインストールします。**Server URL**には、テレビがJellyfinに接続するアドレスを設定してください。テレビに必要なのはJellyfinアプリだけです。
+
+映画の本体はTorBoxに残ります。プラグインは動画をサーバー経由でテレビに送るため、サーバーは起動したままにしておく必要があります。Jellyfinのデータベース、アートワーク、キャッシュ、一時的なトランスコード用ファイルのために、ディスクに空き容量を残しておいてください。
+
+まず普段使っている音声と字幕で、映画を1本試してみてください。再生中に、[Jellyfinのダッシュボードにある再生モード](https://jellyfin.org/docs/general/post-install/transcoding/)を確認します。**Direct Play**は、Jellyfinがそのファイルを変換せずに送っていることを意味します。トランスコードされている場合は、字幕をオフにして同じシーンを試してみてください。古いスティックでは、対応していない[映像、音声、字幕の形式](https://jellyfin.org/docs/general/clients/codec-support/)があるかもしれません。キャッシュ済みのリリースがあるからといって、4K HDRでの再生が保証されるわけではありません。
 
 ## 方法1: zurgのフォルダ {#way-1-zurgs-folder}
 
@@ -38,15 +46,30 @@ Jellyfin だけを使いたい場合は、**TB zurg** プラグインを使え�
 
 ### 2. Jellyfinにフォルダを追加 {#2-add-the-folders-in-jellyfin}
 
-Jellyfin で **Dashboard** を開き、**Libraries** を選んで **Add Media Library** を押します:
+Jellyfinで**Dashboard**を開き、**Libraries**を選んで**Add Media Library**を押します:
 
-1. **Content type** を **Movies** に設定します。
-2. **Folders** の横にある **+** を押し、上の表にある zurg の `movies` フォルダを選びます。
-3. **OK** を押します。
+1. **Content type**を**Movies**に設定します。
+2. **Folders**の横にある**+**を押し、上の表にあるzurgの`movies`フォルダを選びます。
+3. **OK**を押します。
 
-**Shows** と `shows` フォルダでも同じ手順を繰り返します。Jellyfin が両方をスキャンして、ポスターとタイトルを取得します。
+同じ手順を**Shows**と`shows`フォルダで行います。Jellyfinが両方をスキャンし、ポスターとタイトルを取得します。
 
-**Jellyfin を Docker で動かしている場合は?** そのコンテナに、zurg が使うのと同じパスで zurg のフォルダを `rslave` 付きで渡します。たとえば `/mnt/zurg:/mnt/zurg:ro,rslave` のようにします。こうしておくと、zurg はスキャンを依頼するときに、対応する Jellyfin ライブラリを見つけてくれます。
+### Docker で Jellyfin はどのパスを使うべきですか？ {#which-path-should-jellyfin-use-in-docker}
+
+Linuxで両方のサービスをDockerで動かしている場合、[zurgのDocker設定](../setup/docker.md)は`/zurg_mnt/zurg`にマウントされます。マウントがJellyfinコンテナ内に現れるように、Jellyfinの既存のCompose volumesに**親**ディレクトリを追加してください。
+
+```yaml
+- /zurg_mnt:/zurg_mnt:ro,rslave
+```
+
+Composeのサービス名が`jellyfin`の場合、変更を適用した後にJellyfinから何が見えるかを確認してください。
+
+```bash
+docker compose exec jellyfin ls /zurg_mnt/zurg/movies
+docker compose exec jellyfin ls /zurg_mnt/zurg/shows
+```
+
+ライブラリには同じ2つのパスを使ってください。ホストからはファイルが見えるのにコンテナからは見えない場合は、再スキャンの前に親ディレクトリの[マウント伝播（mount propagation）](https://docs.docker.com/engine/storage/bind-mounts/#configure-bind-propagation)を確認してください。zurgコンテナは`rshared`でマウントを共有し、Jellyfinは`rslave`でそれを受け取ります。zurgをホストに直接インストールしている場合は、表にある対応するホスト側のパスを使ってください。
 
 ### 3. zurgに新しいものをJellyfinへ知らせてもらう {#3-let-zurg-tell-jellyfin-about-new-things}
 
@@ -93,16 +116,20 @@ Plugins ページで **Available** を押し、**TB zurg** を開いてインス
 
 | 表示される内容 | 対処 |
 |---|---|
-| zurgのログ: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` および `Account torbox refused zurg (the account's plan does not include API access)` | そのキーは TorBox の無料プランか、有料プランの期限が切れています。TorBox で更新してください。zurg は自動的に再度確認します。 |
-| Jellyfin のライブラリが空 | zurg がまだ TorBox ライブラリを読み込んでいます。`http://localhost:9999/ready` に `ready` と表示されるまで待ってから、**Dashboard**、**Libraries** の順に進み、**Scan All Libraries** を押してください。 |
-| zurgのログ: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin が zurg のフォルダを、zurg とは別のパスで見ています。Docker で Jellyfin を動かしている場合によく起きます。手順 2 のように、Jellyfin のコンテナに同じパスでフォルダを渡してください。 |
-| zurgのログ: `Jellyfin server is busy` | Jellyfin がスキャン中です。何もする必要はありません。終わるとzurgが再度試行します。 |
-| Jellyfin に `Unknown Quick Connect code` と表示される | コードの入力を間違えたか、期限が切れています。zurg で **Start QuickConnect** を押し直し、新しいコードを使ってください。 |
+| zurg のログ: `YOUR torbox ACCOUNT IS NO LONGER PREMIUM. PLEASE RENEW YOUR SUBSCRIPTION.` と `Account torbox refused zurg (the account's plan does not include API access)` | そのキーは TorBox の無料プランになっているか、有料プランの期限が切れています。TorBox で更新してください。zurg は自動的に再度確認します。 |
+| Jellyfin のライブラリが空です | zurg がまだ TorBox のライブラリを読み込んでいます。`http://localhost:9999/ready` に `ready` と表示されるまで待ってから、**Dashboard**、**Libraries** の順に進み、**Scan All Libraries** を押してください。 |
+| zurg のログ: `No Jellyfin library section found for path(s): ... (check that mount_path matches your Jellyfin library location; ...)` | Jellyfin が zurg のフォルダを、zurg とは別のパスで見ています。Docker で Jellyfin を動かしているときによく起きます。手順 2 のように、Jellyfin のコンテナに同じパスでフォルダを渡してください。 |
+| zurg のログ: `Jellyfin server is busy` | Jellyfin がスキャン中です。何もする必要はありません。終わると zurg が再度試します。 |
+| Jellyfin に `Unknown Quick Connect code` と表示される | コードの入力を間違えたか、有効期限が切れています。zurg で **Start QuickConnect** をもう一度押し、新しいコードを使ってください。 |
 | 新しい TorBox のダウンロードが **TorBox Movies** に表示されない | プラグインは 6 時間ごとに同期します。今すぐ同期するには、**Scheduled Tasks** の **Sync TorBox library** を実行してください。 |
 
-スキャンと `429` が重なった場合は、どのサービスがそれを返したのか確認してください。TorBox の場合は、別のスキャンを始める前に [プロバイダーの制限](../providers/torbox-limits.md) と [Jellyfin のバックグラウンドスキャン設定](jellyfin.md) を見直してください。
+### Jellyfin のスキャン中に 429 が出るのはなぜですか？ {#why-do-i-see-a-429-during-a-jellyfin-scan}
 
-TorBox 自体がダウンしていないか確認するには、[Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me) を参照してください。それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。何を含めればよいかは [ヘルプの入手方法](../../guides/remote-help.md) に書かれています。
+どのホストがエラーを返したかを確認してください。TorBox API へのリクエスト、ファイルのストリーミング、自分のサーバーへのリクエストは、それぞれ別の段階で失敗することがあります。API キーと完全なダウンロードリンクはサポート投稿に含めないでください。
+
+TorBox のレート制限に当たった場合は、リトライ間隔が過ぎるまで待ってください。同じ API キーを使う他のクライアントも同じ上限を共有しています。制限中にフルスキャンを繰り返すと、リクエストがさらに増えてしまいます。[TorBox の制限](../providers/torbox-limits.md)と[Jellyfin のスキャン設定](jellyfin.md)を確認してください。チャプターやトリックプレイ画像の抽出は、誰も視聴していなくても動画を読み込むことがあります。
+
+TorBox 自体がダウンしていないか知りたい場合は、[Is TorBox Down Or Just Me?](https://debridmediamanager.com/is-torbox-down-or-just-me) を確認してください。それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。何を含めればよいかは [ヘルプの依頼について](../../guides/remote-help.md) に書かれています。
 
 ## よくある質問 {#questions}
 
@@ -116,7 +143,7 @@ TorBox 自体がダウンしていないか確認するには、[Is TorBox Down 
 
 ### ディスクに何かダウンロードされますか? {#does-anything-download-to-my-disk}
 
-いいえ。Jellyfin は再生中に、zurg またはプラグイン経由で TorBox から各ファイルを読み込みます。
+どちらのセットアップでも、映画の完全なローカルコピーは必要ありません。Jellyfin はメタデータ用に容量を使うほか、再生中に一時ファイルを書き込むことがあります。
 
 ### TorBox と Real-Debrid は一緒に使えますか? {#can-i-use-torbox-and-real-debrid-together}
 

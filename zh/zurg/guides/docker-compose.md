@@ -116,7 +116,7 @@ docker compose pull
 docker compose up -d
 ```
 
-这会同时更新 zurg、Plex 和 rex。如果 rex 与 zurg 一起运行在 `~/rex` 中执行 `docker compose`，那么在这里 `~/zurg` 中执行时要在末尾加上 `rex`，这样只会影响 rex：用 `docker compose stop rex` 代替 `docker compose down`，用 `docker compose up -d rex` 代替 `docker compose up -d`。
+这会同时更新 zurg、Plex 和 rex。rex with zurg 中在 `~/rex` 里执行 `docker compose` 的地方，在这里 `~/zurg` 中执行时要在末尾加上 `rex`，这样只会影响 rex：用 `docker compose stop rex` 代替 `docker compose down`，用 `docker compose up -d rex` 代替 `docker compose up -d`。
 
 ## 出现问题时 {#when-something-is-wrong}
 
@@ -157,4 +157,4 @@ docker compose up -d
 
 ### 这个方案是用哪些版本测试的？ {#which-versions-was-this-tested-with}
 
-zurg `2026.11.14.1134-nightly`、rex `2026.11.14.1123-nightly` 和 Plex Media Server `1.43.5.11079`，发布于 2026 年 11 月 14 日。
+zurg `2026.11.14.1134-nightly`、rex `2026.11.14.1123-nightly` 和 Plex Media Server `1.43.5.11079`，时间为 2026 年 11 月 14 日。

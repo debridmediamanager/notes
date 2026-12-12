@@ -9,7 +9,7 @@ Docker Desktop на Windows или Mac этого не потянет: папк�
 ## Перед началом {#before-you-start}
 
 - **Linux-машина**, которая работает постоянно. Установщик добавит Docker, если его нет.
-- **Спонсорство zurg.** Образ zurg закрытый. Оформите спонсорство на [gatekeeper](https://gatekeeper.debridmediamanager.com/), и он даст доступ к вашему аккаунту GitHub.
+- **Спонсорство zurg.** Образ zurg закрытый. Оформите спонсорство на [gatekeeper](https://gatekeeper.debridmediamanager.com/), и он откроет вашему аккаунту GitHub доступ к образу.
 - **Ваш API-токен Real-Debrid** или логин от другого сервиса, который поддерживает zurg: [Your Real-Debrid API token](../../guides/real-debrid-api-token.md).
 - **Для Plex Media Server** нужен ваш аккаунт Plex. **Для rex** нужен новый аккаунт Plex, созданный специально для него: в [rex с zurg](../../rex/with-zurg.md#before-you-start) объясняется почему.
 
@@ -141,7 +141,7 @@ docker compose up -d
 
 ### Можете проверить мой файл docker compose? {#can-you-check-my-docker-compose-file}
 
-В этом разговоре нет текста выше, с которым можно было бы сравнить. Пришлите документ, который нужно перевести или проверить, и я сделаю это. Заметки о монтировании я учту: zurg монтирует `/zurg_mnt` с `rshared`, Plex монтирует тот же `/zurg_mnt` с `rslave`, rex работает из образа `ghcr.io/debridmediamanager/rex` с `network_mode: host`, а сервис `rex` с образом `plexinc/pms-docker` — это второй Plex Media Server, а не rex.
+Сравните его с приведённым выше. Самое важное: zurg монтирует `/zurg_mnt` с `rshared`, Plex монтирует тот же `/zurg_mnt` с `rslave`, rex работает из образа `ghcr.io/debridmediamanager/rex` с `network_mode: host`. Сервис с именем `rex`, который запускает `plexinc/pms-docker`, — это просто второй Plex Media Server, а не rex.
 
 ### Нужен ли отдельный контейнер rclone? {#do-i-need-a-separate-rclone-container}
 
