@@ -1,3 +1,33 @@
+<script id="normalize-path">
+  // Retype computes the depth of every relative link from the current URL.
+  // Correct old bookmarks before it builds navigation, including on Pages previews.
+  if (location.pathname.includes("//")) {
+    const clean = new URL(location.href);
+    clean.pathname = clean.pathname.replace(/\/{2,}/g, "/");
+    location.replace(clean.href);
+  }
+</script>
+<script id="normalize-links">
+  // Retype also renders saved History entries from before the redirect.
+  // Leave the stored history and links to other sites alone.
+  (function () {
+    const selector = 'a[href*="//"]';
+    function clean(link) {
+      if (link.origin === location.origin && link.pathname.includes("//")) {
+        link.pathname = link.pathname.replace(/\/{2,}/g, "/");
+      }
+    }
+    new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches(selector)) clean(node);
+          node.querySelectorAll(selector).forEach(clean);
+        }
+      }
+    }).observe(document.documentElement, {subtree: true, childList: true});
+  })();
+</script>
 <style>
   /* debridmediamanager.com's font, shared by every DMM site. Code stays monospace. */
   :root {
