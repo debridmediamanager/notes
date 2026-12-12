@@ -55,5 +55,6 @@ printf '/*.md\n  X-Robots-Tag: noindex\n' > .retype/_headers
 python3 i18n/translate.py seo --site .retype --host notes.debridmediamanager.com || exit 1
 python3 i18n/videos.py .retype || exit 1
 python3 checks/videos.py .retype || exit 1
+python3 checks/indexing.py .retype || exit 1
 git checkout -q -- retype.manifest 2>/dev/null || true  # retype rewrites the tracked manifest on every build
 exit "$status"

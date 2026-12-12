@@ -5,7 +5,9 @@ Source for **[notes.debridmediamanager.com](https://notes.debridmediamanager.com
 [rex](https://rex.debridmediamanager.com/).
 
 It is a [Retype](https://retype.com/) site. `npx retype build` must finish with 0 errors. Pushing `main` publishes it.
-A page that moves keeps its old URL as a 301 line in `_redirects`.
+A page that moves keeps its old URL as a 301 line in `_redirects`. Include its old Markdown alternate and point it directly at the new Markdown file. Section landing pages use `index.md`. The build repeats each rule for every language.
+
+Run `python3 checks/indexing.py .retype` after a multilingual build. It checks canonical URLs, language links, the [Cloudflare Pages rule limit](https://developers.cloudflare.com/pages/configuration/redirects/) and the old Markdown URLs recorded in `checks/fixtures/legacy-markdown.txt`.
 
 `bash i18n/build.sh` builds English and every translation into `.retype/`, the way the workflow does.
 
