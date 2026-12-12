@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850422210623">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850424464084">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850422210623" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850424464084" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850422210623" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850424464084" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850422210623" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850422210623" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850424464084" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850424464084" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -681,10 +681,10 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <p>Сайдкар может лежать и внутри папки релиза. Там *arr пишет <code translate="no" v-pre>.nfo</code> для файла, который импортировал. zurg создаёт и переименовывает такой файл под любым именем, которого в релизе ещё нет, и отказывает, если имя совпадёт с именем собственного файла релиза. <code translate="no" v-pre>DELETE</code> сайдкара удаляет его по-настоящему. Это единственное место в <code translate="no" v-pre>__magic__</code>, где удаление не превращается в tombstone-метку: tombstone скрывает запись, которая в библиотеке есть ещё где-то, а байты сайдкара живут только в <code translate="no" v-pre>data/local</code>.</p>
 <h2 id="the-dashboard">Панель управления</h2>
 <p>Когда библиотека загрузилась, zurg пишет одну строку в лог: сколько строк в таблице и сколько из них висячие. Так библиотека, которая потеряла контент, не будет копить строки, на которые никто не ссылается. По адресу <code translate="no" v-pre>/magic/</code> на обычном порту zurg видно, что хранится в таблице: каждая строка, сгруппированная по релизу, что это за строка и откуда она взялась. Висячие строки выведены в отдельный раздел. Также показано дерево сопутствующих файлов с его размером и бюджетом. Страница показывает размеры журнала и снимка, а также размер всего <code translate="no" v-pre>data/local</code>. Это число говорит, импортирует ли что-то копированием. При стандартном <code translate="no" v-pre>union_writable: local</code> клиент, который копирует, а не перемещает, кладёт байты именно туда, и больше нигде это бы не отобразилось.</p>
-<p>При <code translate="no" v-pre>union_writable: server</code> это число остаётся нулём, и о копировании сообщает лог. <code translate="no" v-pre>PUT</code> копирующего клиента отклоняется, поэтому дерево, которое он бы заполнил, не записывается. Байты при этом не сохраняются: кеш rclone держит их и повторяет попытку. Но на этом диске под именем, которое zurg может учесть, их уже нет. <a href="../sonarr-radarr-torrents/">Руководство по qBittorrent</a> объясняет причину. Во всех случаях она в настройке на стороне клиента: *arr перемещает импорт только тогда, когда может свободно удалить загрузку после этого.</p>
+<p>При <code translate="no" v-pre>union_writable: server</code> это число остаётся нулём, и о копировании сообщает лог. <code translate="no" v-pre>PUT</code> копирующего клиента отклоняется, поэтому дерево, которое он бы заполнил, не записывается. Отказ при этом не экономит байты: кеш rclone держит их и повторяет попытку. Но на этом диске под именем, которое zurg может учесть, их уже нет. <a href="../sonarr-radarr-torrents/">Руководство по qBittorrent</a> объясняет причину. Во всех случаях она в настройке на стороне клиента: *arr перемещает импорт только тогда, когда может свободно удалить загрузку после этого.</p>
 <p>Дальше можно сбросить размещение (файл возвращается в место по умолчанию), снять надгробие (запись возвращается), удалить висячую строку, сразу удалить все висячие строки или удалить сопутствующий файл. Каждое действие подтверждается перед выполнением.</p>
 <p>Список сохранённых строк показывает первую тысячу. На библиотеке, которую организует *arr, это лишь небольшая часть таблицы, потому что каждый импорт оставляет надгробие. Чтобы найти один релиз, воспользуйтесь поиском: по имени релиза, пути на маунте или хешу. Поиск покажет все строки, сохранённые для этого релиза, с их кнопками, какой бы большой ни была таблица. Список висячих строк работает с тем же поиском. Релиз, которого больше нет в библиотеке, в таблице не имеет имени. Там есть только его хеш и пути, по которым указывают его строки.</p>
-<p>Сопутствующие файлы, которые <strong>больше ничем не учитываются</strong>, выводятся отдельно и подсчитываются. Это, например, <code translate="no" v-pre>.nfo</code> рядом с релизом, которого уже нет в библиотеке, или внутри размещения, которое забыли. Такие файлы всё ещё отдаются: настоящий файл — последнее, к чему разрешается путь, и никто выше не претендует на это имя. Поэтому пропала причина, по которой они были созданы. zurg никогда сам не удаляет такие файлы. Каталог, который вы создали для сопутствующих файлов сами, через маунт, а не через zurg, отображается так же, потому что для него тоже нет строки.</p>
+<p>Сопутствующие файлы, которые <strong>больше ничем не учитываются</strong>, выводятся отдельно и подсчитываются. Это, например, <code translate="no" v-pre>.nfo</code> рядом с релизом, которого уже нет в библиотеке, или внутри размещения, которое забыли. Такие файлы всё ещё отдаются: настоящий файл — последнее, к чему разрешается путь, и никто выше не претендует на это имя. Так что пропала лишь причина, по которой они были созданы. zurg никогда сам не удаляет такие файлы. Каталог, который вы создали для сопутствующих файлов сами, через маунт, а не через zurg, отображается так же, потому что для него тоже нет строки.</p>
 <p>Если эндпоинт SABnzbd включён, на странице также перечислены его задачи: id, имя, категория, состояние и папка, переданная *arr. Это самый быстрый способ понять, почему Sonarr всё ещё показывает загрузку как «downloading».</p>
 <h2 id="durability">Надёжность</h2>
 <p>Каждое изменение дописывается в <code translate="no" v-pre>data/magic.journal</code> и сбрасывается на диск <strong>до</strong> того, как запрос получит ответ. Поэтому перенос, который *arr считает выполненным, переживёт сбой. Журнал сворачивается в снимок <code translate="no" v-pre>data/magic.json</code> при запуске, когда он становится больше порога, и при выключении.</p>
@@ -692,7 +692,7 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <p>Оборванная последняя строка после отключения питания отбрасывается, а всё до неё сохраняется. Снимок, записанный другой версией схемы, отбрасывается, а не угадывается. Строка журнала из другой версии останавливает воспроизведение на этом месте. Снимок или журнал, которые не удаётся прочитать, дают предупреждение и пустую таблицу, а не ошибку запуска. Если файлы таблицы не удаётся <em>открыть</em>, <code translate="no" v-pre>__magic__</code> работает только на чтение, как зеркало <code translate="no" v-pre>__all__</code>, с которого он начинается, и все записи отклоняются. Запись, пришедшая во время выключения, отклоняется с <code translate="no" v-pre>503</code>, а не подтверждается и потом теряется.</p>
 <h2 id="status-codes">Коды статусов</h2>
 <p>Полезно, если вы работаете с пространством имён напрямую через WebDAV; маунт делает всё это за вас.</p>
-<retype-table copy-text="| Code | Meaning |
+<retype-table copy-text="| Код | Значение |
 |---|---|
 | `201` | MOVE, MKCOL или PUT что-то создали |
 | `204` | DELETE или PUT, который заменил sidecar |
@@ -708,8 +708,8 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <table class="comfortable">
 <thead>
 <tr>
-<th>Code</th>
-<th>Meaning</th>
+<th>Код</th>
+<th>Значение</th>
 </tr>
 </thead>
 <tbody>
@@ -770,7 +770,7 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <h2 id="see-also">См. также</h2>
 <ul>
 <li><a href="../sonarr-radarr/">sabnzbd.md</a> — подключение Sonarr и Radarr к zurg, ради чего и был создан <code translate="no" v-pre>__magic__</code></li>
-<li><a href="../dmm-wanted/">Список желаемого в DMM</a> — нажмите Want в DMM, и zurg загрузит его в <code translate="no" v-pre>__movies__</code>, <code translate="no" v-pre>__shows__</code> или <code translate="no" v-pre>__anime__</code></li>
+<li><a href="../dmm-wanted/">Список желаемого DMM</a> — нажмите Want в DMM, и zurg загрузит его в <code translate="no" v-pre>__movies__</code>, <code translate="no" v-pre>__shows__</code> или <code translate="no" v-pre>__anime__</code></li>
 <li><a href="../usenet/">usenet.md</a> — бэкенд NZB, куда попадают эти загрузки</li>
 <li><a href="../../reference/config/#__magic__-a-directory-you-can-organise">config.md</a> — каждый ключ в блоке <code translate="no" v-pre>magic:</code></li>
 </ul>

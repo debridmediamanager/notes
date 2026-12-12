@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850422222130">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850424481886">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850422222130" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850424481886" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850422222130" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850424481886" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850422222130" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850422222130" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850424481886" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850424481886" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -460,7 +460,7 @@
 </doc-tabs>
 <p>在导出实例的工作目录中执行。</p>
 <p><code translate="no" v-pre>--provider</code> 是已配置账户的<strong>名称</strong>，包括自定义名称。如果省略它，就会导出所有受支持的 debrid 副本。输入也可以是一个运行时缓存文件、旧版 <code translate="no" v-pre>dump/</code> 目录，或者现有的便携式目录。对于本地库，请导出其源目录（<code translate="no" v-pre>torrents/&lt;account&gt;</code>），这样它指向其他提供商的可选引用才会被保留。</p>
-<p>导出是离线进行的。它会在写入前验证所有输入和目标文件冲突，报告并跳过没有选定文件元数据的运行时条目，按哈希合并 release，并写入 <code translate="no" v-pre>&lt;hash&gt;.zurgtorrent</code>。已存在且完全相同的导出可以安全地重复执行。对于包含损坏旧版缓存条目的批量迁移，<code translate="no" v-pre>--skip-invalid</code> 会导出有效条目，并报告被省略的数量。如果不加这个参数，遇到第一个无效条目时就会中止，并且不会写入任何内容。<code translate="no" v-pre>--replace</code> 允许替换同一哈希的便携式导出；它绝不会授权覆盖运行时缓存。</p>
+<p>导出是离线进行的。它会在写入前验证所有输入和目标文件冲突，报告并跳过没有选定文件元数据的运行时条目，按哈希合并发布版本，并写入 <code translate="no" v-pre>&lt;hash&gt;.zurgtorrent</code>。已存在且完全相同的导出可以安全地重复执行。对于包含损坏旧版缓存条目的批量迁移，<code translate="no" v-pre>--skip-invalid</code> 会导出有效条目，并报告被省略的数量。如果不加这个参数，遇到第一个无效条目时就会中止，并且不会写入任何内容。<code translate="no" v-pre>--replace</code> 允许替换同一哈希的便携式导出；它绝不会授权覆盖运行时缓存。</p>
 <p>只有导出的文件适合分享。<code translate="no" v-pre>data/*.zurgtorrent</code> 仍然是私有的运行时状态。<code translate="no" v-pre>.zurgbackup</code> 还包含账户凭据，它是实例备份，而不是可以分享的库。</p>
 <h2 id="receive-a-library">接收库</h2>
 <p>将导出的文件放入 <code translate="no" v-pre>torrents/rd-local/</code>，然后配置接收端账户：</p>
@@ -482,13 +482,13 @@
     # Omitted library block means the provider owns this account's catalog.</code></pre>
 </doc-codeblock></div>
 <p>在 Real-Debrid 和 AllDebrid 中，<code translate="no" v-pre>download_tokens</code> 与其 provider 条目使用同一个本地目录。上面的第二个 RD 账户不需要目录，它的种子库也不会被导入。
-这些是备用凭据，在当前下载 token 的带宽额度用完时使用；它们不会强制所有下载都走第二个账户。反过来，在 <code translate="no" v-pre>providers</code> 下新增第二个 RD 条目，则会创建一个独立的目录，并拥有自己的本地目录。所有凭据都保留在配置中，并且不会包含在可移植导出内容中。</p>
+这些是备用凭据，在当前下载 token 的带宽额度用完时使用；它们不会强制所有下载都走第二个账户。反过来，在 <code translate="no" v-pre>providers</code> 下新增第二个 RD 条目，则会创建一个独立的本地目录，并使用自己的文件夹。所有凭据都保留在配置中，并且不会包含在可移植导出内容中。</p>
 <p>TorBox 也接受 <code translate="no" v-pre>download_tokens</code>，但它的 token 轮换无法把已存储的 torrent/文件 ID 映射到另一个账户上的 ID。请为不同账户分别添加 TorBox provider 条目，每个条目使用各自的本地目录。</p>
 <p>Premiumize、Offcloud 和 Debrid-Link 账户也可以保存本地库。它们都没有可移植的文件引用。因此，和 TorBox 一样，每个账户会在首次播放时将 hash 添加到自己的账户中，并按路径和大小匹配文件。每个账户请使用一个 provider 条目。</p>
 <p>修改账户配置后请重启。文件的新增、替换和删除会由常规刷新循环自动识别。每个目录只扫描一层。路径必须是 <code translate="no" v-pre>torrents/</code> 下互不相同的目录，这样常规备份才会包含它们。无法读取的目录或无效的替换文件会保留最后一次有效的内存条目，并记录问题。重启后，无效文件必须先修复，才能加入本地目录。</p>
 <p>同一个 manifest 可以复制到 AllDebrid 或 TorBox 账户的本地目录中。它包含的是内容标识，而不是 provider 账户名称。同一个 hash 在多个账户中只会出现一次，但会有多个来源，并沿用现有的账户优先级和故障转移顺序。同一目录中某个 hash 的重复文件，使用排序后的第一个文件名；每个 hash 只保留一个 manifest。</p>
 <p>即使从 provider 的在线库中移除，本地目录中的成员关系依然保留。重命名、标签、IMDb ID 和文件删除会写回 manifest。删除本地发布项会移除其源文档，但不会删除 provider 中的种子。删除带有在线副本的发布项时，也会删除这些在线副本，与常规的整体删除相同。</p>
-<p>本地账户不能作为 watchlist、磁力链接上传或种子文件上传的目标。请通过导入 manifest 来添加条目。<code translate="no" v-pre>add_torrents: false</code> 仍允许 RD/AD 兑换已有的共享引用，但会阻止播放时在需要时于 provider 端创建附加内容。</p>
+<p>本地账户不能作为观看列表、磁力链接上传或种子文件上传的目标。请通过导入 manifest 来添加条目。<code translate="no" v-pre>add_torrents: false</code> 仍允许 RD/AD 兑换已有的共享引用，但会阻止播放时在需要时于 provider 端创建附加内容。</p>
 <h2 id="offload-an-online-account-into-a-local-library">将在线账户卸载到本地库</h2>
 <p>AllDebrid 每个账户最多接受 1000 个 magnet，Real-Debrid 账户也会被占满。已完成的发布内容不需要让种子留在账户里也能继续播放。Real-Debrid 的 <code translate="no" v-pre>/d/</code> 链接在种子被删除后仍然有效，AllDebrid 的锁定 <code translate="no" v-pre>/f/</code> 链接在 magnet 被删除后也仍然有效。卸载功能正是依赖这一点。zurg 会把已完成的发布写入同一服务上的本地库，然后从在线账户中删除种子，从而释放名额。该发布在挂载中仍保留其文件夹，并通过已保存的链接播放。</p>
 <p>为同一账户配置两个条目，一个在线，一个本地：</p>

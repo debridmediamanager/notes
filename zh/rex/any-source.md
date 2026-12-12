@@ -1,17 +1,17 @@
 # rex 与你自己的应用 {#rex-with-your-own-app}
 
-[rex](https://rex.debridmediamanager.com/zh/) 是一个给官方 Plex 应用用的媒体服务器，它自己不存放任何文件。官方 Plex 应用会把它当作一台普通的 Plex 服务器。另一个程序（本页称之为 **你的应用**）负责告诉 rex 库里有哪些内容，并提供文件。当你按下播放时，rex 直接从你的应用串流文件，不需要先下载。
+[rex](https://rex.debridmediamanager.com/zh/) 是一个面向官方 Plex 应用的媒体服务器，本身不保存任何文件。官方 Plex 应用会把它当作普通的 Plex 服务器来识别。另一个程序（本页称之为 **你的应用**）负责告诉 rex 你的库里有哪些文件，并提供这些文件。按下播放时，rex 直接从你的应用串流文件，不会先下载。
 
-本页会带你从零开始，一步一步播放一部电影。这里不假设你用的是某个特定应用。页面会明确说明 rex 对应用有哪些要求，方便你检查自己的应用是否符合，或者自己动手做一个。每一步都会说明它做什么、为什么重要，以及在进入下一步之前你应该看到什么。
+本页从零开始，一步一步教你播放第一部电影。本页不假设你用的是哪个应用，只说明 rex 对应用的具体要求，方便你检查自己的应用是否符合，或者自己开发一个。每一步都会说明它是做什么的、为什么重要，以及在进入下一步之前你应该看到什么。
 
-开始之前有四点需要了解：
+开始之前，有四点需要了解：
 
-- **你的应用负责提供文件。** rex 通过 HTTP 或 HTTPS 从你的应用获取每个字节，就像浏览器下载文件一样。rex 不保存任何文件，也不需要为媒体准备磁盘或挂载点。
-- **你的应用告诉 rex 它有什么。** 它通过 rex 的 feed API 把文件列表发给 rex，之后每次有变化也都会发送。rex 从不列出文件夹，也不扫描任何东西。
-- **你的应用决定每个文件是什么。** 它需要说明文件是电影还是剧集，属于哪个作品（通过 IMDb 和 TMDB id），如果是剧集，还要说明季和集数。rex 从不根据文件名去猜。
-- **Plex 负责描述内容。** rex 添加到 Plex 账号后，会按照 Plex 自己的元数据中对应这些 id 的信息，显示每个作品的名称、海报、简介和剧集名称。对于 Plex 任何一个 agent 都不认识的内容，由你的应用自己提供名称，详见 [编写 rex 插件](addons.md)。
+- **你的应用负责提供文件。** 默认情况下，rex 通过 HTTP 或 HTTPS 从你的应用获取视频，方式和浏览器下载文件一样。rex 不保存任何文件，也不需要为媒体文件准备磁盘或挂载点。
+- **你的应用告诉 rex 它有什么。** 它通过 rex 的 feed API 把文件列表发给 rex，之后的每一次变化也都会发送。rex 从不自己列目录，也不扫描任何内容。
+- **你的应用决定每个文件是什么。** 它需要说明文件是电影还是剧集，属于哪个作品（通过 IMDb 和 TMDB 编号），如果是剧集，还要给出季和集的编号。rex 从不根据文件名进行猜测。
+- **Plex 负责提供描述信息。** rex 加入 Plex 账户之后，会根据这些编号，显示 Plex 自身元数据中对应的名称、海报、简介和剧集名称。对于 Plex 的任何刮削器都不认识的内容，由你的应用自己提供名称，详见 [编写 rex 插件](addons.md)。
 
-rex 对个人使用免费（PolyForm Noncommercial 许可）：没有赞助者版本，下载也不需要账号。详见 [rex.debridmediamanager.com](https://rex.debridmediamanager.com/zh/)。如果你只有手机或电视盒子，[rex 安卓版](android.md) 可以在上面运行 rex 及其插件。对于赞助者，[zurg+rex](../zurg/guides/android.md)（运行在手机上的 Plex 服务器）还可以把你的 debrid 和 Usenet 库连接到 rex。
+rex 个人使用免费（PolyForm Noncommercial 许可），无需赞助等级，也无需账户即可下载。详见 [rex.debridmediamanager.com](https://rex.debridmediamanager.com/zh/)。如果你只有手机或电视盒子，可以参考 [rex 安卓版](android.md)，在上面运行 rex 及其插件。对于赞助用户，[zurg+rex](../zurg/guides/android.md)（手机上的 Plex 服务器）还能把你的 debrid 和 Usenet 库接入 rex。
 
 ## 开始之前 {#before-you-start}
 
@@ -397,27 +397,27 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 
 ## 在家庭网络之外使用（可选） {#use-it-outside-your-home-optional}
 
-**功能说明。** 为 rex 提供一个外出时 Plex 应用也能访问的 HTTPS 地址，并把这个地址告诉 plex.tv。
+**作用。** 为 rex 提供一个 HTTPS 地址，让外出时的 Plex 应用可以连接，并将该地址告知 plex.tv。
 
-**为什么重要。** 外出时，app.plex.tv 只能连接 HTTPS 地址，其他 Plex 应用也优先使用 HTTPS。真正的 Plex 服务器可以退回到 Plex 的中继，但 rex 不能，所以你需要自己选择访问方式。rex 必须先[添加到 Plex 账户](#step-3-add-it-to-a-plex-account)。面向互联网的代理必须屏蔽 `/rex/`：参见[保持端口私密](#keep-the-port-private)。
+**为何重要。** 外出时，app.plex.tv 只能连接 HTTPS 地址，其他 Plex 应用也优先使用 HTTPS。真正的 Plex 服务器可以回退到 Plex 的中继，但 rex 不能，因此需要你自行选择它的访问方式。rex 必须先[绑定](#step-3-add-it-to-a-plex-account)到 Plex 账户。如果代理面向互联网，必须屏蔽 `/rex/`，参见[保持端口私有](#keep-the-port-private)。
 
-**Plex Pass。** 在外面使用 Plex Web 播放时，两个账户都不需要 Plex Pass 或 Remote Watch Pass。其他 Plex 应用在外出时尚未测试。
+**Plex Pass。** 外出时，Plex Web 无需任何一方账户拥有 Plex Pass 或 Remote Watch Pass 即可播放。其他 Plex 应用的外出播放尚未经过测试。
 
-无论你选哪种方式，外出观看的每个字节都会经过家里网络的**上传**速度。粗略估计，20 Mbit/s 的上传速度只够传一个 1080p WEB-DL，传不了 remux。
+在默认的代理模式下，家庭宽带的**上传**速度会限制外出时的播放速度。粗略估计，20 Mbit/s 的上传带宽可以支撑一路 1080p WEB-DL，但无法支撑 remux 版本。
 
-| 你的情况 | 使用 | 原因 |
+| 你的情况 | 推荐方式 | 原因 |
 |---|---|---|
-| 你的路由器有公网 IP，并且可以转发端口 | **[rex-direct](#rex-direct)**（最简单） | 默认开启：只需转发一个端口。DMM 会为 rex 分配一个域名和证书，并让域名始终指向你的家庭 IP |
-| 你能在要观看的设备上安装 Tailscale | **[Tailscale serve](#tailscale-serve)**（最佳） | 路由器上无需开放任何端口，在任何互联网连接下都能用。证书会自动续期，tailnet 之外的人无法访问 rex |
-| 没有 Tailscale 的设备（朋友家的电视、酒店），并且你的路由器有公网 IP | **[Caddy](#caddy)**，使用你自己的域名，或免费的 `sslip.io` 域名 | 直连，中间没有第三方，证书免费且自动续期。需要转发 443 端口 |
-| 你的宽带没有公网 IPv4（CGNAT 或 DS-Lite，常见于有线宽带、移动网络和部分光纤运营商），但有 IPv6 | **[通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6)** | 无需端口转发，也无需租用任何服务：只需在 IPv6 上放行 32400 端口。你观看的设备也需要 IPv6，大多数移动网络都支持 |
-| 你的宽带完全没有公网 IP，或者你观看的网络没有 IPv6，并且设备上没有 Tailscale | **[小型 VPS](#a-small-vps)** | rex 没有中继，也不会有。你租用的 VPS 拥有公网 IP，隧道把所有流量转发给 rex，带宽为 VPS 的全部带宽 |
+| 路由器有公网 IP，并且可以做端口转发 | **[rex-direct](#rex-direct)**（最简单） | 默认开启：只需一条端口转发。DMM 会为 rex 分配一个域名和证书，并让域名始终指向你家的公网 IP |
+| 你可以在观看设备上安装 Tailscale | **[Tailscale serve](#tailscale-serve)**（最佳） | 路由器上无需开放任何端口，任何网络环境下都能用。证书会自动续期，tailnet 之外的人无法访问 rex |
+| 设备上没有 Tailscale（比如朋友家的电视、酒店），而路由器有公网 IP | **[Caddy](#caddy)**，使用你自己的域名，或免费的 `sslip.io` 域名 | 直连，中间没有任何第三方，证书免费且自动续期。需要转发 443 端口 |
+| 宽带没有公网 IPv4（CGNAT 或 DS-Lite，有线电视、移动网络和部分光纤运营商较常见），但有 IPv6 | **[通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6)** | 无需端口转发，也无需租用服务器：只需在 IPv6 上放行 32400 端口。观看设备也需要 IPv6，大多数移动网络都支持 |
+| 宽带完全没有公网 IP，或者你观看的网络没有 IPv6，并且设备上没有 Tailscale | **[小型 VPS](#a-small-vps)** | rex 没有中继，也不会提供中继。你租用的 VPS 拥有公网 IP，隧道把所有流量转发到 rex，带宽为 VPS 的全部带宽 |
 
 不推荐：
 
-- **Cloudflare tunnel。** 每个字节都要经过 Cloudflare，而且它会丢弃文件首次读取时的 `Range`，因此每次开始播放，都要从你的应用拉取整个文件。
-- **Tailscale Funnel、ngrok 和其他托管隧道。** 它们会限制带宽或每月流量，一部电影很快就会用完。Tailscale Funnel 还会公开 rex 的全部内容，包括订阅源 API：互联网上的任何人都能向你的库中添加或删除内容。
-- **在不使用 rex-direct 或自有证书的情况下转发 32400 端口。** Plex 应用只能拿到明文 HTTP 地址，而 app.plex.tv 会拒绝这种地址。
+- **Cloudflare Tunnel。** 在一次代理测试中，隧道丢弃了第一个 `Range` 请求头，导致 rex 发送了整个文件。启用[直接下载](direct-download.md)后，播放器可以跟随提供商链接绕过隧道播放视频。转码以及没有重定向的文件仍会经过 rex 和隧道。在 `redirect-only` 模式下，这些播放会失败。在所有模式下，播放器获取海报和媒体库详情时仍会经过隧道访问 rex。
+- **Tailscale Funnel、ngrok 及其他托管隧道。** 它们会限制带宽或每月流量，一部电影很快就会用完。Tailscale Funnel 还会公开 rex 的全部内容，包括 feed API，这意味着互联网上的任何人都可以向你的媒体库添加或删除内容。
+- **在没有 rex-direct 或自有证书的情况下转发 32400 端口。** Plex 应用只会拿到明文 HTTP 地址，而 app.plex.tv 会拒绝连接。
 
 ### rex-direct
 
@@ -473,9 +473,9 @@ rex.example.com {
 
 ### 小型 VPS {#a-small-vps}
 
-对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，VPS 会承载所有流量，替代 [通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6) 的做法。rex 没有中继，也不会提供中继，所以你租用的服务器要代替路由器：它拥有公网 IP，并由一条从 rex 所在机器发起的隧道把所有流量转发给 rex。任何带公网 IPv4 的 VPS 都可以，每月几欧元就够。**请选择月流量能覆盖你在外观看用量的套餐：** 每个字节都会经过它，流量上限小的套餐很快就会用完。
+对于完全没有公网 IP 的情况，或者在没有 IPv6 的网络里观看：这时 VPS 要承载所有经过 rex 的流量，替代 [通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6)。rex 没有中继功能，也不会增加中继功能，所以你租用的服务器要替代你的路由器：它拥有公网 IP，由 rex 所在机器通过隧道把全部流量转发给 rex。任何带公网 IPv4 的 VPS 都可以用，每月几欧元即可。**请选择月流量足够覆盖你在外观看用量的套餐：** 每个字节都要经过它，流量上限小的套餐会很快用完。
 
-你需要 VPS 的 IP（下文用 `1.2.3.4` 表示），它上面要开放端口 443、80 和 7000，还需要一个用于隧道的长随机字符串（`openssl rand -hex 32`）。
+你需要 VPS 的 IP（下文以 `1.2.3.4` 表示）、该机器上开放的 443、80 和 7000 端口，以及一个用于隧道的长随机字符串（`openssl rand -hex 32`）。
 
 **在 VPS 上**，安装 [frp](https://github.com/fatedier/frp/releases)（`frps` 程序）和 [Caddy](https://caddyserver.com/docs/install)。创建 `frps.toml`：
 
@@ -485,7 +485,7 @@ auth.token = "your-long-random-string"
 proxyBindAddr = "127.0.0.1"
 ```
 
-`proxyBindAddr` 会让隧道的服务端只监听 VPS 的环回地址，因此互联网只能通过 Caddy 访问 rex。创建 `/etc/caddy/Caddyfile`，把 VPS 的 IP 写成 `1-2-3-4.sslip.io`（这是一个免费域名，始终指向该 IP），或者使用你自己指向该 IP 的域名：
+`proxyBindAddr` 会把隧道的一端绑定在 VPS 的回环地址上，因此互联网只能通过 Caddy 访问 rex。创建 `/etc/caddy/Caddyfile`，把 VPS 的 IP 对应到 `1-2-3-4.sslip.io`（这是一个免费域名，始终指向该 IP），或者使用你自己指向该 IP 的域名：
 
 ```
 1-2-3-4.sslip.io {
@@ -494,9 +494,9 @@ proxyBindAddr = "127.0.0.1"
 }
 ```
 
-`respond /rex/* 403` 会阻止互联网访问 feed API。将 `frps -c frps.toml` 设置为服务后启动，然后执行 `sudo systemctl reload caddy`。
+`respond /rex/* 403` 可以让 feed API 不暴露在互联网上。把 `frps -c frps.toml` 设置为服务并启动，然后运行 `sudo systemctl reload caddy`。
 
-**在 rex 所在的机器上**，同样安装 frp（`frpc` 程序），并创建 `frpc.toml`：
+**在 rex 所在机器上**，同样安装 frp（`frpc` 程序），并创建 `frpc.toml`：
 
 ```toml
 serverAddr = "1.2.3.4"
@@ -511,7 +511,7 @@ localPort = 32400
 remotePort = 32400
 ```
 
-把它设置为服务运行：在 Linux 上，例如创建 `~/.config/systemd/user/frpc.service`，其中写入 `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml` 和 `Restart=always`；在 macOS 和 Windows 上，则按照 [第 1 步](#step-1-install-rex) 启动 rex 的方式，运行 `frpc -c frpc.toml`。然后在 rex 的启动命令末尾加上 `--announce-url https://1-2-3-4.sslip.io:443`，添加配置键 `REX_DIRECT_URL=off`（在 CGNAT 后面，rex-direct 域名的 IPv4 无法连到 rex，所以 plex.tv 不应该列出它），最后重启 rex。这样，家里的 app.plex.tv 也会改走 VPS；家里其他 Plex 应用仍然直接连接 rex。
+把它设置为服务运行：在 Linux 上，例如创建 `~/.config/systemd/user/frpc.service`，其中 `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml`，并设置 `Restart=always`；在 macOS 和 Windows 上，则按照[第 1 步](#step-1-install-rex)启动 rex 的方式，运行 `frpc -c frpc.toml`。然后，在 rex 的启动命令末尾加上 `--announce-url https://1-2-3-4.sslip.io:443`，添加配置项 `REX_DIRECT_URL=off`（在 CGNAT 后面，rex-direct 域名的 IPv4 无法连到 rex，所以 plex.tv 不应该列出它），然后重启 rex。这样，家里的 app.plex.tv 也会经过 VPS；家里其他 Plex 应用仍然直接连接 rex。
 
 ### 你应该看到什么 {#what-you-should-see}
 

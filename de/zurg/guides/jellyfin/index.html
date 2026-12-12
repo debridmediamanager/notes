@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850422141660">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850424356326">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850422141660" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850424356326" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850422141660" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850424356326" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850422141660" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850424356326" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -511,7 +511,7 @@
 <li><code translate="no" v-pre>Client</code> ist eine dünne Hülle um den eingebetteten <code translate="no" v-pre>mediabrowser.Core</code> (<code translate="no" v-pre>pkg/mediabrowser/core.go</code>), den sich <code translate="no" v-pre>pkg/emby</code> teilt, weil beide Server auf derselben Codebasis aufbauen. Die einzige eigene Methode ist <code translate="no" v-pre>GetSections</code>. Scannen (<code translate="no" v-pre>ProcessJob</code>), Aktivitäten, Serverstatus, Lebenszyklus, Warteschlange, Auth-Header und die Erkennung hängender Tasks kommen alle aus dem Core.</li>
 <li>Auth: Jellyfin-Aufrufe schicken den üblichen <code translate="no" v-pre>Authorization: MediaBrowser … Token=&quot;&lt;token&gt;&quot;</code>-Header. Embys Client schickt stattdessen <code translate="no" v-pre>X-Emby-Token</code>.</li>
 <li>Lebenszyklus: <code translate="no" v-pre>NewClientWithLogger</code> baut den Core. Dabei werden abschließende Schrägstriche entfernt, und es wird gewarnt und nil zurückgegeben, wenn die URL <em>oder</em> das Token leer ist. Danach startet <code translate="no" v-pre>StartWorker</code> den dynamischen Scan-Worker, außer <code translate="no" v-pre>GO_TEST_MODE=1</code> ist gesetzt. <code translate="no" v-pre>Close</code> fährt Worker und Warteschlange herunter.</li>
-<li>Scan-Warteschlange: dynamische Job-Warteschlange + <code translate="no" v-pre>common.DefaultWorkerConfig</code>. <code translate="no" v-pre>GetJobQueueSize</code> liest das Dashboard aus (über <code translate="no" v-pre>MediaScanner.GetQueueSizes</code>). <code translate="no" v-pre>GetJobQueue</code> ist ein Kompatibilitäts-Stub. Er gibt ein Slice leerer Jobs zurück, das so groß ist wie die Warteschlange.</li>
+<li>Scan-Warteschlange: dynamische Job-Warteschlange + <code translate="no" v-pre>common.DefaultWorkerConfig</code>. <code translate="no" v-pre>GetJobQueueSize</code> ist das, was das Dashboard ausliest (über <code translate="no" v-pre>MediaScanner.GetQueueSizes</code>). <code translate="no" v-pre>GetJobQueue</code> ist ein Kompatibilitäts-Stub. Er gibt ein Slice leerer Jobs zurück, das so groß ist wie die Warteschlange.</li>
 <li>Last- und Hänger-Erkennung: <code translate="no" v-pre>CheckServerLoad</code> fragt <code translate="no" v-pre>/ScheduledTasks</code> ab und beobachtet laufende Tasks, deren Name &quot;scan&quot; enthält. Es zählt die Hänger pro Task und meldet busy, wenn Scans aktiv sind. <code translate="no" v-pre>IsJobStuck</code> markiert Tasks, die die Hänger-Schwelle überschreiten.</li>
 <li>Aktivitätsverfolgung: <code translate="no" v-pre>GetRunningTasks</code> gibt detaillierte <code translate="no" v-pre>TaskActivity</code>-Structs zurück. Sie enthalten ID, Name, State, Progress (aus <code translate="no" v-pre>CurrentProgressPercentage</code>), Description und den Hänger-Status für die Dashboard-Anzeige.</li>
 <li>Serverstatus: <code translate="no" v-pre>GetServerStatus</code> fragt <code translate="no" v-pre>/Sessions</code> ab. So zählt es aktive Streaming-Sitzungen, Transkodierungen (nicht-direkte Video-/Audio-Streams) und die Bandbreitennutzung für die Dashboard-Anzeige.</li>

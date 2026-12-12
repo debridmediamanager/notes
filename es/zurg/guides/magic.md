@@ -39,7 +39,7 @@ Con `__magic__`, la importación es un renombrado dentro de un mismo espacio de 
 
 Solo funciona si la **carpeta raíz** del \*arr también está dentro de `__magic__`, por ejemplo `/mnt/zurg/__magic__/tv`, y no en otro directorio de la máquina. Un movimiento cuyo destino está fuera del espacio de nombres es un movimiento entre dos sistemas de archivos, o sea, otra vez una copia. zurg lo rechaza directamente con un `403` en lugar de dejar que ocurra en silencio. El único lugar dentro del espacio de nombres que también se rechaza es la raíz de `__magic__/__all__`, que es la estructura propia de la biblioteca y no un sitio donde poner cosas. [sabnzbd.md](sonarr-radarr.md) tiene los ajustes exactos.
 
-Un archivo colocado fuera de `__all__` sigue apareciendo listado allí, y borrar en `__all__` elimina el archivo de la cuenta. Por eso zurg no deja borrar un archivo a través de `__all__` ni de ninguna otra carpeta de la biblioteca mientras una colocación aquí lo esté usando en streaming. Bórralo en `__magic__`. Así se evita que un \*arr que importa desde `__all__` y luego limpia su carpeta de descargas allí, como uno alimentado por el proxy de SABnzbd de DMM, borre la release que acaba de importar.
+Un archivo colocado a partir de `__all__` sigue apareciendo listado allí, y borrar en `__all__` elimina el archivo de la cuenta. Por eso zurg no deja borrar un archivo a través de `__all__` ni de ninguna otra carpeta de la biblioteca mientras una colocación aquí lo esté usando en streaming. Bórralo en `__magic__`. Así se evita que un \*arr que importa desde `__all__` y luego limpia su carpeta de descargas allí, como uno alimentado por el proxy de SABnzbd de DMM, borre la release que acaba de importar.
 
 Y el \*arr tiene que acceder a la carpeta de descargas y a la carpeta raíz **a través de un mismo montaje**. Si un contenedor recibe `__magic__/__all__` y `__magic__/tv` como dos volúmenes separados, ve dos sistemas de archivos aunque ambos sean de zurg. El kernel rechaza el renombrado dentro del contenedor antes de que zurg se entere, y el \*arr copia el archivo completo. zurg convierte esa copia en una colocación cuando termina de llegar y registra `A client copied …`, pero la descarga ya se ha hecho. Monta un solo directorio con todo el montaje de zurg dentro del contenedor; consulta [Un volumen para la carpeta de descargas y las carpetas raíz](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
 
@@ -76,7 +76,7 @@ Dos detalles de la forma:
 - **Se elimina una carpeta envolvente única.** Casi todos los releases son una sola carpeta que contiene todo, y esa carpeta es como el release ya se *llama*: los backends de debrid derivan el nombre de ella. Así, `/Show.S01/Season 01/ep1.mkv` se muestra como `Show.S01/Season 01/ep1.mkv`, y no como `Show.S01/Show.S01/Season 01/ep1.mkv`. Solo se quita un nivel, y solo cuando no hay nada al lado: un release con un archivo en la raíz y una carpeta junto a él conserva ambos.
 - **Sin sufijos de nombre duplicado.** Existen para que un listado aplanado no sea ambiguo, y un árbol ya tiene directorios para lograrlo.
 
-Todo lo demás de una carpeta de release sigue igual, incluido un archivo: un conjunto RAR se puede seguir explorando como directorio, ahora situado donde estén sus volúmenes en el árbol, y un release servido desde un único archivo aplanado sigue listando el contenido de ese archivo.
+Todo lo demás de una carpeta de release sigue igual, incluido un archivo comprimido: un conjunto RAR se puede seguir explorando como directorio, ahora situado donde estén sus volúmenes en el árbol, y un release servido desde un único archivo aplanado sigue listando el contenido de ese archivo.
 
 `__all__` y los filtros `directories:` siguen siendo planos. Son a lo que debe apuntar un servidor multimedia, y nada de ellos cambia.
 
@@ -164,7 +164,7 @@ Apunta cada biblioteca a su carpeta, nunca a `__magic__` en sí: eso escanearía
 
 ### Qué hace {#what-it-does}
 
-- **El título es lo que dice DMM**, nunca una regla de carpeta. Una película que vino dentro del pack de una serie se archiva como esa película.
+- **Si es película o serie lo decide DMM**, nunca una regla de carpeta. Una película que vino dentro del pack de una serie se archiva como esa película.
 - **Cada versión de una serie va a una sola carpeta**, con temporadas y episodios numerados como los numera TMDB, el orden que Plex usa por defecto. El anime numerado por su emisión se coloca en su temporada: `Detective Conan - 1194` es S01E1194.
 - **El id de TMDB está en la carpeta, en cada nombre de archivo y en el `.nfo`**, para que cada reproductor lo encuentre donde lo busca: Plex en la carpeta, Kodi en el `.nfo`, y los reproductores que solo leen nombres de archivo, en el nombre del archivo.
 - **Una copia por título.** Cuando dos versiones son el mismo episodio o la misma película, se archiva la mejor, primero por resolución y luego por tamaño; la otra se queda en `__all__`.
@@ -184,7 +184,7 @@ dmm_api_key: YOUR_DMM_API_KEY
 
 Reinicia zurg y luego añade una biblioteca **TV** apuntando a `/mnt/zurg/__magic__/__anime__` y escanéala. Lo que cuenta como anime lo decide DMM, usando TMDB: un programa que TMDB marca como animación, en japonés y de Japón, las tres cosas a la vez, o uno al que TMDB le pone la palabra clave *anime*. Detective Conan, Ace of the Diamond y Cyberpunk: Edgerunners van a `__anime__`; Hazbin Hotel (animación de EE. UU.), Alice in Borderland (japonés, acción real) y LINK CLICK (animación china) se quedan en `__shows__`. Las películas se quedan en `__movies__`, incluidas las películas de anime: una biblioteca Movies es de un solo tipo, y esta carpeta también.
 
-Al activarlo, cada programa de anime sale de `__shows__` en unos pocos minutos, y tus usuarios lo verán como programas que salen de una biblioteca y aparecen en otra:
+Al activarlo, cada programa de anime sale de `__shows__` en unos pocos minutos, y tus reproductores lo verán como programas que salen de una biblioteca y aparecen en otra:
 
 - **Plex** los quita de la biblioteca TV (como ausentes, o los elimina directamente si vacía la papelera tras los escaneos) y los recoge en la biblioteca Anime en su siguiente escaneo. El estado de visto se mantiene: Plex lo asocia al programa, no a la biblioteca, así que un episodio visto en la biblioteca TV aparece como visto en la biblioteca Anime (medido el 2026-11-09).
 - **Kodi** asocia el estado de visto a la ruta del archivo, así que exporta tu biblioteca de vídeo (Settings → Media → Library → Export) antes de activarlo e impórtala después de escanear el origen Anime.
@@ -217,7 +217,7 @@ Para que Kodi y Plex coincidan con sus bibliotecas de la misma forma:
 - **Un archivo que se rompe conserva su sitio** mientras zurg lo repara, para que tu servidor de medios no lo pierda.
 - **Sin una clave de patrocinador de DMM no se archiva nada.** Quitar la clave, o desactivar `__magic__`, deja lo que ya se archivó donde está.
 
-## Un movimiento sobrevive a repair, rename y re-listing {#a-move-survives-repair-rename-and-re-listing}
+## Un movimiento sobrevive a la reparación, al renombrado y al relistado {#a-move-survives-repair-rename-and-re-listing}
 
 Esta es la parte más importante, porque si se hace mal, vaciaría en silencio una biblioteca organizada.
 

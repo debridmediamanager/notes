@@ -385,29 +385,29 @@ Docker では、ファイルは `~/rex/config` にあり、root だけが読め�
 
 ## 家の外から使う (任意) {#use-it-outside-your-home-optional}
 
-**機能** rex に、自宅の外にいる Plex アプリから届く HTTPS アドレスを用意し、そのアドレスを plex.tv に伝えます。
+**機能。** rexにHTTPSのアドレスを与え、外出先のPlexアプリからアクセスできるようにして、そのアドレスをplex.tvに登録します。
 
-**重要な理由** 自宅の外では、app.plex.tv は HTTPS アドレスにしか接続せず、他の Plex アプリも HTTPS を優先します。本物の Plex サーバーは Plex のリレーに切り替えられますが、rex はそれができないため、接続方法は自分で選ぶ必要があります。rex は先に [登録（claim）](#step-3-add-it-to-a-plex-account) しておく必要があり、インターネットに面したプロキシでは `/rex/` をブロックする必要があります（[ポートを非公開にする](#keep-the-port-private)）。
+**重要な理由。** 外出先では、app.plex.tvはHTTPSのアドレスにしか接続できず、他のPlexアプリもHTTPSを優先します。本物のPlexサーバーはPlexの中継サーバーにフォールバックできますが、rexにはそれができないため、どのように接続させるかを自分で選ぶ必要があります。rexは先に[claim](#step-3-add-it-to-a-plex-account)しておく必要があり、インターネットに面したプロキシを使う場合は`/rex/`をブロックしてください（[ポートを非公開にする](#keep-the-port-private)）。
 
-**Plex Pass.** Plex Web は、どちらのアカウントにも Plex Pass や Remote Watch Pass がなくても、自宅の外で再生できます。他の Plex アプリについては、自宅の外での動作は確認していません。
+**Plex Pass.** Plex Webは、どちらのアカウントにもPlex PassやRemote Watch Passがなくても、外出先で再生できます。他のPlexアプリについては、外出先での動作は検証していません。
 
-どの方法を選んでも、自宅の外で見る映像のデータはすべて、自宅回線の**アップロード**速度を通って送られます。20 Mbit/s のアップロードなら 1080p の WEB-DL は余裕で流せますが、リマックスは無理です。
+デフォルトのプロキシモードでは、外出先での再生速度は自宅回線の**アップロード**速度に制限されます。20 Mbit/sのアップロードなら、1080p WEB-DLを1本快適に流せますが、リミュックは無理です。
 
 ### どちらを使うか {#which-one-to-use}
 
-| 今の状況 | 使うもの | 理由 |
+| 状況 | 使うもの | 理由 |
 |---|---|---|
-| ルーターにグローバルIPがあり、ポート転送できる | **[rex-direct](#rex-direct)**（一番簡単） | デフォルトで有効です。ポート転送を1つ設定するだけです。DMM が rex に名前と証明書を割り当て、その名前が自宅のIPを指し続けるように管理します |
-| 視聴する機器に Tailscale を入れられる | **[Tailscale serve](#tailscale-serve)**（一番おすすめ） | ルーターで開けるポートはありません。どんなインターネット回線の後ろでも動きます。証明書は自動で更新され、tailnet の外からは rex に接続できません |
-| Tailscale を入れられない機器（友人のテレビ、ホテルの機器など）があり、ルーターにグローバルIPがある | **[Caddy](#caddy)**（自分のドメイン、または無料の `sslip.io` 名を使用） | 間に誰も挟まず直接つながります。無料の証明書は自動で更新されます。ポート443を転送します |
-| 回線にグローバルIPv4がない（CGNAT や DS-Lite。ケーブル、モバイル、一部の光回線で多い）が、IPv6はある | **[rex-direct over IPv6](#rex-direct-over-ipv6)** | ポート転送も、何かを借りる必要もありません。IPv6 でポート32400を通すだけです。視聴する機器も IPv6 が必要ですが、ほとんどのモバイル回線では使えます |
-| 回線にグローバルIPがまったくない、または視聴先のネットワークが IPv6 に対応していない。さらに Tailscale を入れられない機器もある | **[小さな VPS](#a-small-vps)** | rex は中継サーバーを持っておらず、今後も用意しません。借りた VPS がグローバルIPを持ち、トンネルで rex まで通信を運びます。帯域は VPS の最大速度まで使えます |
+| ルーターにパブリック IP があり、ポート転送ができる | **[rex-direct](#rex-direct)**(一番簡単) | デフォルトで有効です。ポート転送を1つ設定するだけです。DMM が rex に名前と証明書を割り当て、その名前を自宅の IP に向け続けます |
+| 視聴するデバイスに Tailscale を入れられる | **[Tailscale serve](#tailscale-serve)**(一番おすすめ) | ルーターで開けるポートはありません。どのインターネット接続の裏でも動きます。証明書は自動で更新され、tailnet の外からは rex に届きません |
+| Tailscale を入れられないデバイス(友人のテレビ、ホテルのデバイスなど)で、ルーターにパブリック IP がある | 自分のドメイン、または無料の `sslip.io` 名を使う **[Caddy](#caddy)** | 間に誰も挟まない直接接続で、無料の証明書は自動で更新されます。ポート 443 を転送します |
+| 接続にパブリック IPv4 がない(CGNAT や DS-Lite。ケーブル、モバイル、一部の光回線で多いです)が、IPv6 はある | **[IPv6 経由の rex-direct](#rex-direct-over-ipv6)** | ポート転送も借りるものも不要です。ポート 32400 への通信を IPv6 経由で許可します。視聴するデバイスも IPv6 が必要ですが、ほとんどのモバイル回線では使えます |
+| 接続にパブリック IP がまったくない、または視聴先のネットワークが IPv6 に対応していない。さらに Tailscale を入れられないデバイスもある | **[小さな VPS](#a-small-vps)** | rex にはリレーがなく、今後も追加される予定はありません。レンタルした VPS がパブリック IP を持ち、トンネルが通信をすべて rex へ運びます。帯域は VPS の全速です |
 
 おすすめしないもの:
 
-- **Cloudflare tunnel。** すべての通信が Cloudflare を通ります。さらに、ファイルの最初の読み込みで使われる `Range` が捨てられるため、再生を始めるたびにファイル全体がdebrid サービスから取得されてしまいます。
-- **Tailscale Funnel、ngrok などのホスト型トンネル。** 帯域や月間データ量に上限があり、映画はすぐにその上限に達します。さらに Tailscale Funnel は、zurg が送信先とする API を含め rex 全体を公開してしまいます。インターネット上の誰でもライブラリに追加したり削除したりできてしまいます。
-- **rex-direct も自分の証明書もなしにポート32400を転送すること。** Plex のアプリは平文の HTTP アドレスを受け取ることになりますが、app.plex.tv はそれを拒否します。
+- **Cloudflare Tunnel。** プロキシのテストでは、トンネルが最初の `Range` ヘッダーを落とし、rex はファイル全体を送ってしまいました。[直接ダウンロード](direct-download.md)を使うと、プレーヤーはプロバイダーのリンクをたどり、動画についてはトンネルを迂回できます。変換処理や、リダイレクトなしで配信されるファイルは、引き続き rex とトンネルを通ります。`redirect-only` モードでは、その再生は失敗します。プレーヤーはどのモードでもトンネル経由で rex からポスターやライブラリの詳細を取得します。
+- **Tailscale Funnel、ngrok などのホスト型トンネル。** 帯域や月間のデータ量に上限があり、映画1本でもすぐに使い切ってしまいます。Tailscale Funnel は rex 全体、つまり zurg が通知を送る API も公開してしまいます。インターネット上の誰もが、そのライブラリに追加したり削除したりできてしまいます。
+- **rex-direct も自前の証明書もなしにポート 32400 を転送すること。** Plex アプリは平文の HTTP アドレスを受け取ることになり、app.plex.tv がそれを拒否します。
 
 ### rex-direct
 
@@ -465,11 +465,11 @@ Caddy は、ファイルを読み込むときに証明書を取得し、自動�
 
 ### 小さな VPS {#a-small-vps}
 
-公開IPがまったくない接続や、IPv6のないネットワークで見る場合は、[IPv6経由のrex-direct](#rex-direct-over-ipv6)の代わりに、VPSがすべてのストリームを中継します。rexには中継機能がなく、今後も追加されません。そのため、レンタルしたサーバーがルーターの代わりになります。公開IPを持ち、rexのマシンからそこへトンネルをつなぐことで、すべての通信をrexに届けます。公開IPv4のあるVPSなら何でも使えて、月に数ユーロほどです。**月間トラフィックが、外出先で見る量をまかなえるプランを選んでください。** すべてのデータがこのVPSを通るため、データ量の上限が小さいプランだとすぐに使い切ってしまいます。
+公開IPがまったくない場合や、IPv6のないネットワークで視聴する場合は、[IPv6経由のrex-direct](#rex-direct-over-ipv6)の代わりに、rexを通るすべてのストリームをVPSが運ぶことになります。rexにはリレーがなく、今後も追加される予定はありません。そのため、レンタルしたサーバーがルーターの代わりを務めます。公開IPを持ち、rexのマシンからそこへトンネルを張ることで、すべての通信をrexへ届けます。公開IPv4があるVPSであれば、どれでも使えます。月額数ユーロほどです。**外出先で視聴する分の月間トラフィックが含まれるプランを選んでください。** すべてのバイトがこのVPSを通るため、データ上限の小さいプランではすぐに使い切ってしまいます。
 
-必要なものは、VPSのIP(以下では`1.2.3.4`)、VPSで開放するポート443、80、7000、そしてトンネル用の長いランダム文字列(`openssl rand -hex 32`で作れます)です。
+必要なものは、VPSのIP（以下では`1.2.3.4`）、VPSで開放されたポート443、80、7000、そしてトンネル用の長いランダム文字列です（`openssl rand -hex 32`で生成できます）。
 
-**VPSで**、[frp](https://github.com/fatedier/frp/releases)(`frps`プログラム)と[Caddy](https://caddyserver.com/docs/install)をインストールします。`frps.toml`を作成してください:
+**VPSでの作業:** [frp](https://github.com/fatedier/frp/releases)（`frps`プログラム）と[Caddy](https://caddyserver.com/docs/install)をインストールします。`frps.toml`を作成します。
 
 ```toml
 bindPort = 7000
@@ -477,7 +477,7 @@ auth.token = "your-long-random-string"
 proxyBindAddr = "127.0.0.1"
 ```
 
-`proxyBindAddr`により、トンネルの終端はVPSのループバックに留まります。そのため、インターネットからrexに届くのはCaddy経由だけになります。`/etc/caddy/Caddyfile`を作成し、VPSのIPを`1-2-3-4.sslip.io`(常にそのIPを指す無料のドメイン名)か、そこに向けた自分のドメインで指定します:
+`proxyBindAddr`により、トンネルの終端はVPSのループバックに置かれるため、インターネットからrexに届くのはCaddy経由のみになります。`/etc/caddy/Caddyfile`を作成します。VPSのIPを指す無料の名前`1-2-3-4.sslip.io`（常にそのIPを指す）か、そこに向けた独自ドメインを使ってください。
 
 ```
 1-2-3-4.sslip.io {
@@ -486,9 +486,9 @@ proxyBindAddr = "127.0.0.1"
 }
 ```
 
-`respond /rex/* 403`により、zurgが送信先にしているAPIはインターネットからアクセスできなくなります。`frps -c frps.toml`をサービスとして起動し、`sudo systemctl reload caddy`を実行してください。
+`respond /rex/* 403`により、zurgが送信先とするAPIがインターネットからアクセスできないようになります。`frps -c frps.toml`をサービスとして起動し、`sudo systemctl reload caddy`を実行してください。
 
-**rexのマシンで**も、frp(`frpc`プログラム)をインストールし、`frpc.toml`を作成します:
+**rexのマシンでの作業:** こちらにもfrp（`frpc`プログラム）をインストールし、`frpc.toml`を作成します。
 
 ```toml
 serverAddr = "1.2.3.4"
@@ -503,7 +503,7 @@ localPort = 32400
 remotePort = 32400
 ```
 
-サービスとして実行します。Linuxなら、たとえば`~/.config/systemd/user/frpc.service`に`ExecStart=%h/frp/frpc -c %h/frp/frpc.toml`と`Restart=always`を書きます。macOSやWindowsでは、[ステップ2](#step-2-install-rex)でrexを起動するときと同じ要領で`frpc -c frpc.toml`を起動してください。そのあと、rexの起動コマンドの末尾に`--announce-url https://1-2-3-4.sslip.io:443`を付け、キー`REX_DIRECT_URL=off`を追加して、rexを再起動します。CGNAT環境では、rex-directの名前のIPv4がrexに届かないため、plex.tvにそれを載せないようにする必要があります。これで、自宅でのapp.plex.tvもVPSを経由するようになります。自宅のほかのPlexアプリは、引き続きrexに直接接続します。
+サービスとして実行します。Linuxでは、たとえば`~/.config/systemd/user/frpc.service`に`ExecStart=%h/frp/frpc -c %h/frp/frpc.toml`と`Restart=always`を記述します。macOSとWindowsでは、[手順2](#step-2-install-rex)でrexを起動するのと同じ方法で`frpc -c frpc.toml`を起動してください。次に、rexの起動コマンドの末尾に`--announce-url https://1-2-3-4.sslip.io:443`を付け、キー`REX_DIRECT_URL=off`を追加して、rexを再起動します（CGNATの背後では、rex-direct名のIPv4でrexに到達できないため、plex.tvに一覧表示しないようにします）。これで、自宅のapp.plex.tvも VPS経由で接続されます。自宅の他のPlexアプリは、引き続きrexに直接接続します。
 
 ### 期待される結果 {#what-you-should-see}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850422176579">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850424411259">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850422176579" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850424411259" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850422176579" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850424411259" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850422176579" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850424411259" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -516,13 +516,13 @@
 <li>Pelacakan aktivitas: <code translate="no" v-pre>GetRunningTasks</code> mengembalikan struct <code translate="no" v-pre>TaskActivity</code> yang detail, berisi ID, Name, State, Progress (dari <code translate="no" v-pre>CurrentProgressPercentage</code>), Description, dan status stuck untuk ditampilkan di dashboard.</li>
 <li>Status server: <code translate="no" v-pre>GetServerStatus</code> melakukan polling ke <code translate="no" v-pre>/Sessions</code> untuk menghitung sesi streaming yang aktif, transcode (video/audio yang tidak direct), dan penggunaan bandwidth untuk ditampilkan di dashboard.</li>
 <li>Penemuan library: <code translate="no" v-pre>GetSections</code> memanggil <code translate="no" v-pre>/Library/VirtualFolders</code> dan mengembalikan section dengan ID/Title/Paths (setiap folder dari library)/Type. Setiap section kemudian ditambahkan jumlah item-nya lewat <code translate="no" v-pre>Items?ParentId=&lt;id&gt;&amp;Recursive=true&amp;Limit=0</code>.</li>
-<li>Refresh: <code translate="no" v-pre>ProcessJob</code> melaporkan setiap path yang berubah dalam satu job sekaligus lewat satu <code translate="no" v-pre>POST /Library/Media/Updated</code>. Setiap path di body harus persis seperti yang dilihat server di filesystem-nya sendiri. Job tanpa path akan me-refresh seluruh library dengan <code translate="no" v-pre>POST /Items/{id}/Refresh</code>. Method ini mengembalikan <code translate="no" v-pre>ServerBusyError</code> saat 503, error &quot;library may have been deleted&quot; saat 404, dan isi response body untuk 4xx/5xx lainnya. <code translate="no" v-pre>RefreshSection</code> memasukkan job ke antrean.</li>
+<li>Refresh: <code translate="no" v-pre>ProcessJob</code> melaporkan setiap path yang berubah dalam satu job sekaligus lewat satu <code translate="no" v-pre>POST /Library/Media/Updated</code>. Setiap path di body ditulis persis seperti yang dilihat server di filesystem-nya sendiri. Job tanpa path akan me-refresh seluruh library dengan <code translate="no" v-pre>POST /Items/{id}/Refresh</code>. Method ini mengembalikan <code translate="no" v-pre>ServerBusyError</code> saat 503, error &quot;library may have been deleted&quot; saat 404, dan isi response body untuk 4xx/5xx lainnya. <code translate="no" v-pre>RefreshSection</code> memasukkan job ke antrean.</li>
 <li>Helper: <code translate="no" v-pre>FindSectionNormalized</code> mencocokkan berdasarkan prefix path (yang cocok pertama menang) dan mengembalikan path dengan prefix-nya ditulis ulang sesuai huruf besar/kecil di lokasi library. Pengecekan prefix tidak case-sensitive di macOS dan Windows, dan case-sensitive persis di sistem lain (<code translate="no" v-pre>pkg/common/pathutil.go</code>).</li>
 </ul>
 <h2 id="media-scanner-integration-pkgscanscannergo">Integrasi Pemindai Media (<code translate="no" v-pre>pkg/scan/scanner.go</code>)</h2>
 <ul>
 <li>Menginisialisasi client Jellyfin saat <code translate="no" v-pre>mount_path</code>, URL server, dan token sudah ada; mencatat log keberhasilan dan membiarkan client tetap nil jika gagal. Tidak ada loop retry (berbeda dengan Plex), tetapi reinit manual tetap didukung.</li>
-<li><code translate="no" v-pre>TriggerScan</code> mengirim ke Jellyfin bersama server lain; <code translate="no" v-pre>triggerJellyfinScan</code> mencari section lewat <code translate="no" v-pre>FindSectionNormalized</code> dengan path yang diawali <code translate="no" v-pre>mount_path</code>, lalu mengirim path yang berubah dari setiap section dalam satu request (Plex mengirim satu path per request).</li>
+<li><code translate="no" v-pre>TriggerScan</code> mengirim ke Jellyfin bersama server lain; <code translate="no" v-pre>triggerJellyfinScan</code> mencari section lewat <code translate="no" v-pre>FindSectionNormalized</code> dengan path yang diawali <code translate="no" v-pre>mount_path</code>, lalu mengirim path yang berubah dari setiap section dalam satu request (Plex menerima satu path per request).</li>
 <li><code translate="no" v-pre>GetQueueSizes</code> mengembalikan panjang antrean Plex/Jellyfin/Emby sekaligus, dan memakai -1 untuk server yang tidak terhubung.</li>
 <li><code translate="no" v-pre>ReinitializeJellyfinClient</code> menutup client yang ada lalu membangunnya ulang dengan konfigurasi terbaru (dipakai setelah autentikasi dashboard dan saat logout).</li>
 </ul>

@@ -197,7 +197,7 @@ zurg を再起動してから、`/mnt/zurg/__magic__/__anime__` を指す **TV**
 
 オフにすると、同じ仕組みで番組は元の場所に戻ります。
 
-### DMMのウィッシュリストを使う {#with-the-dmm-wanted-list}
+### DMMのWanted リストを使う {#with-the-dmm-wanted-list}
 
 DMMで**Want**を押すと、zurgがそのタイトルを取得します（[DMMのwanted list](dmm-wanted.md)）。取得したものはほかのものと同じようにここに整理されるので、映画やドラマは Kodi や Plex に自分の名前で表示されます。Sonarr や Radarr は使いません。トレントで取得したものが整理されるまでには最大1時間かかることがあります。NZBの場合は、DMMがそれを識別するとすぐに整理されます。
 

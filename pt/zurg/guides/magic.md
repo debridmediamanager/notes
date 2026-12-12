@@ -191,7 +191,7 @@ Ligar isso move todas as séries de anime para fora de `__shows__` em poucos min
 
 Desligar isso move elas de volta do mesmo jeito.
 
-### Com a lista de desejos do DMM {#with-the-dmm-wanted-list}
+### Com a lista de desejados do DMM {#with-the-dmm-wanted-list}
 
 Clique em **Want** no DMM e o zurg busca o título ([lista de desejados do DMM](dmm-wanted.md)). O que ele busca é organizado aqui como todo o resto, então o filme ou a série aparece no Kodi e no Plex com o próprio nome, sem nenhum Sonarr ou Radarr envolvido. Um torrent que ele pegou pode levar até uma hora para ser organizado; um NZB é organizado assim que o DMM o identifica.
 

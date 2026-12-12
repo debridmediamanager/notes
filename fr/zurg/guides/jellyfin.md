@@ -20,7 +20,7 @@ Suivez les [paramètres des images de chapitres](https://jellyfin.org/docs/gener
 
 ## Configuration et stockage {#configuration--storage}
 - Clés de configuration ([`config.md`](../reference/config.md), `config.example.yml`) : `jellyfin_server_url` (chaîne, valeur par défaut `""`), `jellyfin_token` (chaîne, valeur par défaut `""`). Les deux sont livrées commentées dans `config.example.yml` et absentes de `config.simple.yml`. `mount_path` doit être défini, sinon l'analyse des médias (Jellyfin compris) est désactivée (`pkg/scan/scanner.go`).
-- Les valeurs sont enregistrées dans `config.yml` via le tableau de bord (`updateConfigFileAtomic`) ; il n'existe pas de fichier de données Jellyfin séparé. Les champs et leurs helpers `Get`/`Set` se trouvent sur `zurgConfig` dans `internal/config/config.go` ; `ZurgConfigV1` (`internal/config/filters.go`) intègre directement cette structure.
+- Les valeurs sont enregistrées dans `config.yml` via le tableau de bord (`updateConfigFileAtomic`) ; il n'existe pas de fichier de données Jellyfin séparé. Les champs et leurs fonctions utilitaires `Get`/`Set` se trouvent sur `zurgConfig` dans `internal/config/config.go` ; `ZurgConfigV1` (`internal/config/filters.go`) intègre directement cette structure.
 
 ## Authentification et validation du serveur (QuickConnect) {#authentication--server-validation-quickconnect}
 - Flux du tableau de bord QuickConnect :

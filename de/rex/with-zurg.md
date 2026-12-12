@@ -385,29 +385,29 @@ Du bist fertig. Die folgenden Abschnitte sind optional.
 
 ## Außerhalb deines Zuhauses nutzen (optional) {#use-it-outside-your-home-optional}
 
-**Was es macht.** Gibt rex eine HTTPS-Adresse, die Plex-Apps unterwegs erreichen können, und meldet sie bei plex.tv.
+**Was es macht.** Gibt rex eine HTTPS-Adresse, die Plex-Apps von unterwegs erreichen können, und teilt sie plex.tv mit.
 
-**Warum es wichtig ist.** Unterwegs verbindet sich app.plex.tv nur mit einer HTTPS-Adresse, und die anderen Plex-Apps bevorzugen eine solche Adresse. Ein echter Plex-Server kann auf das Relay von Plex zurückgreifen; rex kann das nicht, deshalb legst du selbst fest, wie er erreicht wird. rex muss zuerst [beansprucht](#step-3-add-it-to-a-plex-account) werden, und ein Proxy, der dem Internet zugewandt ist, muss `/rex/` blockieren ([Port privat halten](#keep-the-port-private)).
+**Warum es wichtig ist.** Unterwegs verbindet sich app.plex.tv nur mit einer HTTPS-Adresse, und die anderen Plex-Apps bevorzugen eine solche. Ein echter Plex-Server kann auf Plex' Relay ausweichen; rex kann das nicht, daher wählst du selbst, wie er erreicht wird. rex muss zuerst [beansprucht](#step-3-add-it-to-a-plex-account) werden, und ein Proxy, der dem Internet zugewandt ist, muss `/rex/` blockieren ([Port privat halten](#keep-the-port-private)).
 
 **Plex Pass.** Plex Web spielt unterwegs ab, ohne Plex Pass oder Remote Watch Pass auf einem der beiden Konten. Andere Plex-Apps wurden unterwegs noch nicht getestet.
 
-Egal, für welche Variante du dich entscheidest: Jedes Byte, das du unterwegs ansiehst, läuft über die **Upload**-Geschwindigkeit deines Heimanschlusses. Ein 20-Mbit/s-Upload reicht locker für ein 1080p-WEB-DL, aber nicht für ein Remux.
+Im Standard-Proxy-Modus begrenzt die **Upload**-Geschwindigkeit deines Heimanschlusses die Wiedergabe unterwegs. Ein Upload mit 20 Mbit/s reicht problemlos für ein 1080p-WEB-DL, aber nicht für ein Remux.
 
 ### Welche man nehmen sollte {#which-one-to-use}
 
-| Deine Situation | Verwenden | Warum |
+| Ihre Situation | Verwenden | Warum |
 |---|---|---|
-| Dein Router hat eine öffentliche IP und du kannst einen Port weiterleiten | **[rex-direct](#rex-direct)** (am einfachsten) | Standardmäßig aktiv: eine Portweiterleitung. DMM gibt rex einen Namen und ein Zertifikat und hält den Namen auf deine Heim-IP ausgerichtet |
-| Du kannst Tailscale auf den Geräten installieren, auf denen du schaust | **[Tailscale serve](#tailscale-serve)** (am besten) | Am Router ist nichts zu öffnen, und es funktioniert hinter jeder Internetverbindung. Das Zertifikat erneuert sich selbst, und niemand außerhalb deines Tailnets kann rex erreichen |
-| Geräte ohne Tailscale (der Fernseher eines Freundes, ein Hotel), und dein Router hat eine öffentliche IP | **[Caddy](#caddy)** mit deiner eigenen Domain oder mit einem kostenlosen `sslip.io`-Namen | Eine direkte Verbindung ohne Zwischenstation und ein kostenloses Zertifikat, das sich selbst erneuert. Du leitest Port 443 weiter |
-| Deine Verbindung hat keine öffentliche IPv4 (CGNAT oder DS-Lite, häufig bei Kabel-, Mobilfunk- und manchen Glasfaseranbietern), aber IPv6 | **[rex-direct über IPv6](#rex-direct-over-ipv6)** | Keine Portweiterleitung und nichts zu mieten: Du lässt Port 32400 über IPv6 durch. Die Geräte, auf denen du schaust, brauchen dafür ebenfalls IPv6, was die meisten Mobilfunknetze haben |
-| Deine Verbindung hat gar keine öffentliche IP, oder du schaust in Netzen ohne IPv6, und Geräte ohne Tailscale | **[Ein kleiner VPS](#a-small-vps)** | rex hat kein Relay und wird auch keines bekommen. Ein gemieteter VPS hat die öffentliche IP, und ein Tunnel leitet alles zu rex weiter, mit der vollen Bandbreite des VPS |
+| Ihr Router hat eine öffentliche IP, und Sie können einen Port weiterleiten | **[rex-direct](#rex-direct)** (am einfachsten) | Standardmäßig aktiv: eine Portweiterleitung genügt. DMM gibt rex einen Namen und ein Zertifikat und hält den Namen auf Ihre Heim-IP ausgerichtet |
+| Sie können Tailscale auf den Geräten installieren, auf denen Sie schauen | **[Tailscale serve](#tailscale-serve)** (am besten) | Auf Ihrem Router muss nichts geöffnet werden, und es funktioniert hinter jeder Internetverbindung. Das Zertifikat erneuert sich selbst, und niemand außerhalb Ihres Tailnets kann rex erreichen |
+| Geräte ohne Tailscale (der Fernseher eines Freundes, ein Hotel), und Ihr Router hat eine öffentliche IP | **[Caddy](#caddy)** mit Ihrer eigenen Domain oder mit einem kostenlosen `sslip.io`-Namen | Eine direkte Verbindung ohne Zwischenstation und ein kostenloses Zertifikat, das sich selbst erneuert. Sie leiten Port 443 weiter |
+| Ihre Verbindung hat keine öffentliche IPv4-Adresse (CGNAT oder DS-Lite, häufig bei Kabel-, Mobilfunk- und manchen Glasfaseranbietern), hat aber IPv6 | **[rex-direct über IPv6](#rex-direct-over-ipv6)** | Keine Portweiterleitung und nichts zu mieten: Sie lassen Port 32400 über IPv6 durch. Die Geräte, auf denen Sie schauen, brauchen ebenfalls IPv6, was die meisten Mobilfunknetze bieten |
+| Ihre Verbindung hat gar keine öffentliche IP, oder Sie schauen in Netzen ohne IPv6, und Geräte ohne Tailscale | **[Ein kleiner VPS](#a-small-vps)** | rex hat kein Relais und wird auch keins bekommen. Ein gemieteter VPS hat die öffentliche IP, und ein Tunnel leitet alles zu rex weiter, mit der vollen Bandbreite des VPS |
 
 Nicht empfohlen:
 
-- **Cloudflare-Tunnel.** Jedes Byte läuft über Cloudflare, und Cloudflare verwirft außerdem den `Range` beim ersten Lesen einer Datei. Deshalb lädt jeder Wiedergabestart die ganze Datei von deinem Debrid-Dienst.
-- **Tailscale Funnel, ngrok und andere gehostete Tunnel.** Sie begrenzen die Bandbreite oder das monatliche Datenvolumen, und ein Film verbraucht das schnell. Tailscale Funnel veröffentlicht außerdem ganz rex, einschließlich der API, an die zurg Daten schickt: Jeder im Internet könnte dieser Bibliothek Inhalte hinzufügen oder daraus löschen.
-- **Port 32400 weiterleiten ohne rex-direct oder ein eigenes Zertifikat.** Die Plex-Apps würden dann eine einfache HTTP-Adresse bekommen, die app.plex.tv ablehnt.
+- **Cloudflare Tunnel.** In einem Proxy-Test verwarf der Tunnel den ersten `Range`-Header, und rex schickte die ganze Datei. Mit [direkten Downloads](direct-download.md) kann ein Player einem Provider-Link folgen und den Tunnel für das Video umgehen. Konvertierungen und Dateien, die ohne Weiterleitung ausgeliefert werden, laufen weiterhin über rex und den Tunnel. Im Modus `redirect-only` schlagen diese Wiedergaben dagegen fehl. Der Player bekommt in allen Modi Poster und Bibliotheksdetails von rex über den Tunnel.
+- **Tailscale Funnel, ngrok und andere gehostete Tunnel.** Sie begrenzen Bandbreite oder monatliches Datenvolumen, das ein Film schnell aufbraucht. Tailscale Funnel veröffentlicht zudem ganz rex, einschließlich der API, an die zurg Daten schickt: Jeder im Internet könnte dieser Bibliothek Inhalte hinzufügen oder daraus löschen.
+- **Port 32400 weiterleiten, ohne rex-direct oder ein eigenes Zertifikat.** Plex-Apps würden dann eine einfache HTTP-Adresse erhalten, die app.plex.tv ablehnt.
 
 ### rex-direct
 
@@ -465,11 +465,11 @@ Caddy holt beim Laden der Datei ein Zertifikat und erneuert es selbst. Hänge an
 
 ### Ein kleiner VPS {#a-small-vps}
 
-Für eine Verbindung ohne öffentliche IP-Adresse oder wenn du in Netzen ohne IPv6 schaust: Der VPS trägt dann jeden Stream, statt [rex-direct über IPv6](#rex-direct-over-ipv6). rex hat kein Relay und wird auch keins bekommen. Deshalb steht ein gemieteter Server an Stelle deines Routers: Er hat die öffentliche IP, und ein Tunnel von der rex-Maschine transportiert alles zu rex. Jeder VPS mit öffentlicher IPv4 funktioniert, ein paar Euro im Monat. **Wähle einen, dessen monatliches Datenvolumen reicht für das, was du unterwegs schaust:** Jedes Byte läuft darüber, und ein Tarif mit kleinem Datenlimit ist schnell aufgebraucht.
+Für eine Verbindung ohne jede öffentliche IP oder wenn du in Netzwerken ohne IPv6 schaust: Der VPS trägt dann jeden Stream, der über rex läuft, anstelle von [rex-direct über IPv6](#rex-direct-over-ipv6). rex hat kein Relay und wird auch keins bekommen. Deshalb übernimmt ein gemieteter Server die Rolle deines Routers: Er hat die öffentliche IP, und ein Tunnel von der rex-Maschine leitet alles zu rex weiter. Jeder VPS mit öffentlicher IPv4 funktioniert, für ein paar Euro im Monat. **Wähle einen, dessen monatliches Datenvolumen reicht für das, was du unterwegs schaust:** Jedes Byte läuft darüber, und ein Tarif mit kleinem Datenlimit ist schnell aufgebraucht.
 
-Du brauchst die IP des VPS (`1.2.3.4` unten), offene Ports 443, 80 und 7000 darauf und einen langen zufälligen String für den Tunnel (`openssl rand -hex 32`).
+Du brauchst die IP des VPS (`1.2.3.4` unten), auf dem die Ports 443, 80 und 7000 offen sind, sowie einen langen zufälligen String für den Tunnel (`openssl rand -hex 32`).
 
-**Auf dem VPS** installiere [frp](https://github.com/fatedier/frp/releases) (das Programm `frps`) und [Caddy](https://caddyserver.com/docs/install). Erstelle `frps.toml`:
+**Auf dem VPS** installierst du [frp](https://github.com/fatedier/frp/releases) (das Programm `frps`) und [Caddy](https://caddyserver.com/docs/install). Erstelle `frps.toml`:
 
 ```toml
 bindPort = 7000
@@ -477,7 +477,7 @@ auth.token = "your-long-random-string"
 proxyBindAddr = "127.0.0.1"
 ```
 
-`proxyBindAddr` hält das Tunnelende auf dem Loopback des VPS, sodass das Internet nur über Caddy an rex kommt. Erstelle `/etc/caddy/Caddyfile` mit der IP des VPS als `1-2-3-4.sslip.io` (ein kostenloser Name, der immer auf diese IP zeigt) oder deiner eigenen Domain, die darauf zeigt:
+`proxyBindAddr` hält das Ende des Tunnels auf dem Loopback des VPS, sodass das Internet rex nur über Caddy erreicht. Erstelle `/etc/caddy/Caddyfile` mit der IP des VPS als `1-2-3-4.sslip.io` (ein kostenloser Name, der immer auf diese IP zeigt) oder mit deiner eigenen Domain, die darauf verweist:
 
 ```
 1-2-3-4.sslip.io {
@@ -486,9 +486,9 @@ proxyBindAddr = "127.0.0.1"
 }
 ```
 
-`respond /rex/* 403` hält die API, an die zurg pusht, vom Internet fern. Starte `frps -c frps.toml` als Dienst und führe `sudo systemctl reload caddy` aus.
+`respond /rex/* 403` sorgt dafür, dass die API, an die zurg sendet, nicht aus dem Internet erreichbar ist. Starte `frps -c frps.toml` als Dienst und führe `sudo systemctl reload caddy` aus.
 
-**Auf der rex-Maschine** installiere frp ebenfalls (das Programm `frpc`) und erstelle `frpc.toml`:
+**Auf der rex-Maschine** installierst du ebenfalls frp (das Programm `frpc`) und erstellst `frpc.toml`:
 
 ```toml
 serverAddr = "1.2.3.4"
@@ -503,7 +503,7 @@ localPort = 32400
 remotePort = 32400
 ```
 
-Starte es als Dienst: unter Linux zum Beispiel `~/.config/systemd/user/frpc.service` mit `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml` und `Restart=always`. Unter macOS und Windows startest du `frpc -c frpc.toml` so, wie [Schritt 2](#step-2-install-rex) rex startet. Hänge dann an den Startbefehl von rex `--announce-url https://1-2-3-4.sslip.io:443` an, füge den Schlüssel `REX_DIRECT_URL=off` hinzu (hinter CGNAT erreicht die IPv4 des rex-direct-Namens rex nicht, deshalb sollte plex.tv ihn nicht auflisten) und starte rex neu. app.plex.tv zu Hause läuft dann ebenfalls über den VPS. Andere Plex-Apps zu Hause verbinden sich weiterhin direkt mit rex.
+Lass es als Dienst laufen: unter Linux zum Beispiel `~/.config/systemd/user/frpc.service` mit `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml` und `Restart=always`; unter macOS und Windows startest du `frpc -c frpc.toml` so, wie [Schritt 2](#step-2-install-rex) rex startet. Dann hängst du an den Startbefehl von rex `--announce-url https://1-2-3-4.sslip.io:443` an, setzt den Schlüssel `REX_DIRECT_URL=off` (hinter CGNAT erreicht die IPv4 des rex-direct-Namens rex nicht, deshalb sollte plex.tv ihn nicht auflisten), und startest rex neu. app.plex.tv zu Hause läuft dann ebenfalls über den VPS; andere Plex-Apps zu Hause verbinden sich weiterhin direkt mit rex.
 
 ### Was du sehen solltest {#what-you-should-see}
 

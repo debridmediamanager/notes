@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850422199178">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850424446445">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850422199178" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850424446445" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850422199178" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850424446445" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850422199178" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850424446445" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -514,7 +514,7 @@
 <li>Fila de varredura: fila dinâmica de jobs + <code translate="no" v-pre>common.DefaultWorkerConfig</code>. O <code translate="no" v-pre>GetJobQueueSize</code> é o que o dashboard lê (via <code translate="no" v-pre>MediaScanner.GetQueueSizes</code>). O <code translate="no" v-pre>GetJobQueue</code> é um stub de compatibilidade que retorna uma lista de jobs vazios com o tamanho da fila.</li>
 <li>Detecção de carga e travamento: <code translate="no" v-pre>CheckServerLoad</code> consulta <code translate="no" v-pre>/ScheduledTasks</code>, acompanha as tarefas em execução cujo nome contém &quot;scan&quot;, mantém a contagem de travamentos por tarefa e informa ocupado quando há varreduras ativas. <code translate="no" v-pre>IsJobStuck</code> marca as tarefas que passam do limite de travamento.</li>
 <li>Rastreamento de atividades: <code translate="no" v-pre>GetRunningTasks</code> retorna structs <code translate="no" v-pre>TaskActivity</code> detalhadas com ID, Name, State, Progress (vindo de <code translate="no" v-pre>CurrentProgressPercentage</code>), Description e o status de travamento, para exibir no dashboard.</li>
-<li>Status do servidor: <code translate="no" v-pre>GetServerStatus</code> consulta <code translate="no" v-pre>/Sessions</code> para contar as sessões de streaming ativas, as transcodificações (vídeo/áudio que não são direct) e o uso de banda, para exibir no dashboard.</li>
+<li>Status do servidor: <code translate="no" v-pre>GetServerStatus</code> consulta <code translate="no" v-pre>/Sessions</code> para contar as sessões de streaming ativas, as transcodificações (vídeo/áudio que não são diretos) e o uso de banda, para exibir no dashboard.</li>
 <li>Descoberta de bibliotecas: <code translate="no" v-pre>GetSections</code> chama <code translate="no" v-pre>/Library/VirtualFolders</code> e retorna as seções com ID/Title/Paths (todas as pastas da biblioteca)/Type, e acrescenta a cada uma a contagem de itens via <code translate="no" v-pre>Items?ParentId=&lt;id&gt;&amp;Recursive=true&amp;Limit=0</code>.</li>
 <li>Atualização: <code translate="no" v-pre>ProcessJob</code> informa todos os caminhos alterados de um job em um único <code translate="no" v-pre>POST /Library/Media/Updated</code>, com cada caminho no corpo exatamente como o servidor o vê no próprio sistema de arquivos. Um job sem caminho atualiza a biblioteca inteira com <code translate="no" v-pre>POST /Items/{id}/Refresh</code>. Ele retorna <code translate="no" v-pre>ServerBusyError</code> em caso de 503, um erro de &quot;library may have been deleted&quot; em caso de 404, e o corpo da resposta em qualquer outro 4xx/5xx. <code translate="no" v-pre>RefreshSection</code> enfileira os jobs.</li>
 <li>Auxiliares: <code translate="no" v-pre>FindSectionNormalized</code> faz a correspondência pelo prefixo do caminho (vence a primeira correspondência) e retorna o caminho com o prefixo reescrito para a capitalização da localização da biblioteca. O teste de prefixo não diferencia maiúsculas de minúsculas no macOS e no Windows, e é exato nos demais sistemas (<code translate="no" v-pre>pkg/common/pathutil.go</code>).</li>

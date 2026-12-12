@@ -1,17 +1,17 @@
 # rex com seu próprio app {#rex-with-your-own-app}
 
-[rex](https://rex.debridmediamanager.com/pt/) é um servidor de mídia para os aplicativos oficiais do Plex que não guarda arquivo nenhum. Os aplicativos oficiais do Plex o enxergam como um servidor Plex normal. Outro programa, que nesta página chamamos de **seu app**, informa ao rex o que existe na sua biblioteca e entrega os arquivos. Quando você aperta play, o rex transmite o arquivo direto do seu app. Nada é baixado antes.
+[rex](https://rex.debridmediamanager.com/pt/) é um servidor de mídia para os aplicativos oficiais do Plex que não armazena nenhum arquivo. Os aplicativos oficiais do Plex o veem como um servidor Plex comum. Outro programa, que nesta página é chamado **seu app**, informa ao rex o que existe na sua biblioteca e entrega os arquivos. Quando você aperta play, o rex transmite o arquivo diretamente do seu app. Nada é baixado antes.
 
-Esta página leva você do zero até assistir um filme, passo a passo. Ela não pressupõe nenhum app específico. Ela diz exatamente o que o rex espera de um app, para que você possa conferir se o seu faz isso, ou criar um. Cada passo explica o que faz, por que importa e o que você deve ver antes de seguir em frente.
+Esta página leva você do zero até assistir a um filme, passo a passo. Ela não pressupõe nenhum app específico. Ela explica exatamente o que o rex espera de um app, para que você possa verificar se o seu atende a isso ou criar um. Cada passo diz o que ele faz, por que importa e o que você deve ver antes de seguir adiante.
 
 Quatro coisas para saber antes de começar:
 
-- **Seu app entrega os arquivos.** O rex busca cada byte do seu app por HTTP ou HTTPS, do mesmo jeito que um navegador baixa um arquivo. O rex não guarda arquivos e não precisa de disco nem de montagem para a mídia.
-- **Seu app informa ao rex o que ele tem.** Ele envia ao rex uma lista de arquivos pela API de feed do rex, e todas as mudanças depois disso. O rex nunca lista uma pasta nem escaneia nada.
-- **Seu app decide o que cada arquivo é.** Ele diz se um arquivo é um filme ou um episódio, a qual título ele pertence (pelo id do IMDb e do TMDB) e, no caso de um episódio, a temporada e o número. O rex nunca adivinha pelo nome do arquivo.
-- **O Plex descreve o conteúdo.** Quando o rex está em uma conta Plex, ele mostra cada título com o nome, o pôster, a sinopse e os nomes dos episódios que os metadados próprios do Plex têm para esses ids. Para coisas que nenhum agente do Plex conhece, seu app dá o nome por conta própria: veja [Criando addons para o rex](addons.md).
+- **Seu app entrega os arquivos.** Por padrão, o rex busca o vídeo no seu app por HTTP ou HTTPS, do mesmo jeito que um navegador baixa um arquivo. O rex não guarda arquivos e não precisa de disco nem de montagem para a mídia.
+- **Seu app informa ao rex o que ele tem.** Ele envia ao rex uma lista de arquivos pela API de feed do rex, e todas as mudanças depois disso. O rex nunca lista uma pasta nem faz qualquer varredura.
+- **Seu app decide o que cada arquivo é.** Ele informa se um arquivo é um filme ou um episódio, a qual título pertence (pelos ids do IMDb e do TMDB) e, no caso de um episódio, a temporada e o número. O rex nunca adivinha a partir do nome do arquivo.
+- **O Plex descreve tudo.** Quando o rex estiver em uma conta do Plex, ele mostra cada título com o nome, o pôster, a sinopse e os nomes dos episódios que os metadados do próprio Plex têm para esses ids. Para coisas que nenhum agente do Plex conhece, o seu app as nomeia por conta própria: veja [Criando addons para o rex](addons.md).
 
-O rex é gratuito para uso pessoal (PolyForm Noncommercial): você não precisa de plano de patrocinador nem de conta para baixá-lo. Veja [rex.debridmediamanager.com](https://rex.debridmediamanager.com/pt/). Só tem celular ou TV box? [rex para Android](android.md) roda o rex e os addons nele. Para patrocinadores, o [zurg+rex](../zurg/guides/android.md), um servidor Plex no seu celular, também conecta sua biblioteca debrid e Usenet ao rex.
+O rex é gratuito para uso pessoal (PolyForm Noncommercial): você não precisa de plano de apoiador nem de conta para baixá-lo. Veja [rex.debridmediamanager.com](https://rex.debridmediamanager.com/pt/). Só tem um celular ou uma TV box? [rex para Android](android.md) executa o rex e seus addons nele. Para apoiadores, [zurg+rex](../zurg/guides/android.md), um servidor Plex no seu celular, também conecta sua biblioteca debrid e Usenet ao rex.
 
 ## Antes de começar {#before-you-start}
 
@@ -399,25 +399,25 @@ Pronto. As seções abaixo são opcionais.
 
 **O que faz.** Dá ao rex um endereço HTTPS que os apps do Plex fora de casa conseguem acessar, e informa o plex.tv sobre ele.
 
-**Por que importa.** Fora de casa, o app.plex.tv só se conecta a um endereço HTTPS, e os outros apps do Plex preferem um também. Um servidor Plex de verdade pode recorrer ao relay do Plex; o rex não pode, então você escolhe como ele será acessado. O rex precisa ser [reivindicado](#step-3-add-it-to-a-plex-account) primeiro. Um proxy que fica exposto à internet precisa bloquear `/rex/`: veja [Mantenha a porta privada](#keep-the-port-private).
+**Por que importa.** Fora de casa, o app.plex.tv só se conecta a um endereço HTTPS, e os outros apps do Plex preferem um também. Um servidor Plex de verdade pode recorrer ao relay do Plex; o rex não pode, então você escolhe como ele será acessado. O rex precisa estar [vinculado](#step-3-add-it-to-a-plex-account) antes. Um proxy voltado para a internet precisa bloquear `/rex/`: veja [Mantenha a porta privada](#keep-the-port-private).
 
 **Plex Pass.** O Plex Web reproduz fora de casa sem Plex Pass ou Remote Watch Pass em nenhuma das contas. Os outros apps do Plex não foram testados fora de casa.
 
-Seja qual for a opção escolhida, tudo o que você assistir fora de casa sai pela velocidade de **upload** da sua conexão de casa. Como referência rápida, um upload de 20 Mbit/s aguenta um WEB-DL 1080p, não um remux.
+No modo proxy padrão, a velocidade de **upload** da sua conexão de casa limita a reprodução fora de casa. Como referência aproximada, um upload de 20 Mbit/s comporta um WEB-DL 1080p, mas não um remux.
 
 | Sua situação | Use | Por quê |
 |---|---|---|
-| Seu roteador tem IP público e você consegue fazer port forward | **[rex-direct](#rex-direct)** (mais simples) | Ativado por padrão: um único port forward. O DMM dá ao rex um nome e um certificado, e mantém o nome apontando para o seu IP de casa |
-| Você consegue instalar o Tailscale nos dispositivos em que assiste | **[Tailscale serve](#tailscale-serve)** (melhor) | Nada para abrir no roteador, e funciona atrás de qualquer conexão com a internet. O certificado se renova sozinho, e ninguém fora da sua tailnet consegue acessar o rex |
-| Dispositivos sem Tailscale (a TV de um amigo, um hotel), e seu roteador tem IP público | **[Caddy](#caddy)** com seu próprio domínio, ou com um nome `sslip.io` gratuito | Uma conexão direta, sem ninguém no meio, e um certificado gratuito que se renova sozinho. Você faz port forward da porta 443 |
-| Sua conexão não tem IPv4 público (CGNAT ou DS-Lite, comum em cabo, celular e alguns provedores de fibra), mas tem IPv6 | **[rex-direct sobre IPv6](#rex-direct-over-ipv6)** | Sem port forward e sem nada para alugar: você libera a porta 32400 no IPv6. Os dispositivos em que você assiste também precisam de IPv6, o que a maioria das redes móveis tem |
-| Sua conexão não tem IP público de jeito nenhum, ou você assiste em redes sem IPv6, e dispositivos sem Tailscale | **[Um VPS pequeno](#a-small-vps)** | O rex não tem relay e não vai ganhar um. Um VPS alugado tem o IP público e um túnel leva tudo até o rex, com a largura de banda total do VPS |
+| Seu roteador tem IP público e você consegue redirecionar uma porta | **[rex-direct](#rex-direct)** (o mais simples) | Ativado por padrão: um único redirecionamento de porta. O DMM dá ao rex um nome e um certificado, e mantém o nome apontado para o seu IP de casa |
+| Você consegue instalar o Tailscale nos dispositivos em que assiste | **[Tailscale serve](#tailscale-serve)** (o melhor) | Nada para abrir no roteador, e funciona atrás de qualquer conexão de internet. O certificado se renova sozinho, e ninguém fora da sua tailnet consegue acessar o rex |
+| Dispositivos sem Tailscale (a TV de um amigo, um hotel), e seu roteador tem IP público | **[Caddy](#caddy)** com seu próprio domínio, ou com um nome gratuito `sslip.io` | Conexão direta, sem intermediários, e um certificado gratuito que se renova sozinho. Você redireciona a porta 443 |
+| Sua conexão não tem IPv4 público (CGNAT ou DS-Lite, comum em provedores de cabo, celular e algumas fibras), mas tem IPv6 | **[rex-direct sobre IPv6](#rex-direct-over-ipv6)** | Sem redirecionamento de porta e sem nada para alugar: você libera a porta 32400 no IPv6. Os dispositivos em que você assiste também precisam de IPv6, o que a maioria das redes móveis oferece |
+| Sua conexão não tem IP público algum, ou você assiste em redes sem IPv6, e os dispositivos não têm Tailscale | **[Um VPS pequeno](#a-small-vps)** | O rex não tem relay e não vai ganhar um. Um VPS alugado tem o IP público, e um túnel leva tudo até o rex, com a largura de banda total do VPS |
 
 Não recomendado:
 
-- **Cloudflare tunnel.** Cada byte passa pela Cloudflare, que também descarta o `Range` da primeira leitura de um arquivo, então cada início de reprodução puxa o arquivo inteiro do seu app.
-- **Tailscale Funnel, ngrok e outros túneis hospedados.** Eles limitam a largura de banda ou o volume mensal de dados, que um filme consome rapidamente. O Tailscale Funnel também publica todo o rex, incluindo a API de feed: qualquer pessoa na internet poderia adicionar ou apagar itens da sua biblioteca.
-- **Fazer port forward da porta 32400 sem rex-direct ou um certificado próprio.** Os apps do Plex receberiam um endereço HTTP simples, que o app.plex.tv recusa.
+- **Cloudflare Tunnel.** Em um teste com proxy, o túnel descartou o primeiro cabeçalho `Range` e o rex enviou o arquivo inteiro. Com [downloads diretos](direct-download.md), um player pode seguir um link do provedor e contornar o túnel para o vídeo. Conversões e arquivos servidos sem redirecionamento ainda passam pelo rex e pelo túnel. No modo `redirect-only`, essas reproduções falham. O player ainda recebe pôsteres e detalhes da biblioteca do rex pelo túnel em todos os modos.
+- **Tailscale Funnel, ngrok e outros túneis hospedados.** Eles limitam a largura de banda ou o volume mensal de dados, que um filme consome rapidamente. O Tailscale Funnel também publica o rex inteiro, incluindo a API de feed: qualquer pessoa na internet poderia adicionar ou apagar itens da sua biblioteca.
+- **Redirecionar a porta 32400 sem o rex-direct ou um certificado próprio.** Os apps do Plex receberiam um endereço HTTP simples, que o app.plex.tv recusa.
 
 ### rex-direct
 
@@ -473,11 +473,11 @@ rex.example.com {
 
 ### Um VPS pequeno {#a-small-vps}
 
-Para uma conexão sem nenhum IP público, ou quando você assiste em redes sem IPv6: nesse caso, a VPS carrega todo o streaming, no lugar do [rex-direct sobre IPv6](#rex-direct-over-ipv6). O rex não tem relay e não vai ter um, então um servidor que você aluga faz o papel do seu roteador: ele tem o IP público, e um túnel a partir da máquina do rex leva tudo até o rex. Qualquer VPS com IPv4 público serve, uns poucos euros por mês. **Escolha uma cujo tráfego mensal cubra o que você assiste fora de casa:** cada byte passa por ela, e um plano com limite de dados pequeno vai acabar.
+Para uma conexão sem nenhum IP público, ou quando você assiste em redes sem IPv6: o VPS passa a carregar todo stream que passa pelo rex, no lugar do [rex-direct sobre IPv6](#rex-direct-over-ipv6). O rex não tem relay e não vai ter um, então um servidor alugado faz o papel do seu roteador: ele tem o IP público, e um túnel a partir da máquina do rex leva tudo até o rex. Qualquer VPS com IPv4 público funciona, por alguns euros por mês. **Escolha um cujo tráfego mensal cubra o que você assiste fora de casa:** cada byte passa por ele, e um plano com franquia pequena vai acabar.
 
-Você precisa do IP da VPS (`1.2.3.4` abaixo), das portas 443, 80 e 7000 abertas nela, e de uma string aleatória longa para o túnel (`openssl rand -hex 32`).
+Você precisa do IP do VPS (`1.2.3.4` abaixo), das portas 443, 80 e 7000 abertas nele, e de uma string longa e aleatória para o túnel (`openssl rand -hex 32`).
 
-**Na VPS**, instale o [frp](https://github.com/fatedier/frp/releases) (o programa `frps`) e o [Caddy](https://caddyserver.com/docs/install). Crie o `frps.toml`:
+**No VPS**, instale o [frp](https://github.com/fatedier/frp/releases) (o programa `frps`) e o [Caddy](https://caddyserver.com/docs/install). Crie o `frps.toml`:
 
 ```toml
 bindPort = 7000
@@ -485,7 +485,7 @@ auth.token = "your-long-random-string"
 proxyBindAddr = "127.0.0.1"
 ```
 
-O `proxyBindAddr` mantém a ponta do túnel no loopback da VPS, então a internet só chega ao rex pelo Caddy. Crie o `/etc/caddy/Caddyfile`, com o IP da VPS como `1-2-3-4.sslip.io` (um nome gratuito que sempre aponta para esse IP) ou com o seu próprio domínio apontado para ele:
+`proxyBindAddr` mantém a ponta do túnel no loopback do VPS, então a internet só chega ao rex pelo Caddy. Crie o `/etc/caddy/Caddyfile`, com o IP do VPS como `1-2-3-4.sslip.io` (um nome gratuito que sempre aponta para esse IP) ou com o seu próprio domínio apontando para ele:
 
 ```
 1-2-3-4.sslip.io {
@@ -494,9 +494,9 @@ O `proxyBindAddr` mantém a ponta do túnel no loopback da VPS, então a interne
 }
 ```
 
-`respond /rex/* 403` tira a API do feed da internet. Inicie o `frps -c frps.toml` como serviço e rode `sudo systemctl reload caddy`.
+`respond /rex/* 403` mantém a API do feed fora da internet. Inicie `frps -c frps.toml` como serviço e execute `sudo systemctl reload caddy`.
 
-**Na máquina do rex**, instale o frp também (o programa `frpc`) e crie o `frpc.toml`:
+**Na máquina do rex**, instale também o frp (o programa `frpc`) e crie o `frpc.toml`:
 
 ```toml
 serverAddr = "1.2.3.4"
@@ -511,7 +511,7 @@ localPort = 32400
 remotePort = 32400
 ```
 
-Rode como serviço: no Linux, por exemplo, `~/.config/systemd/user/frpc.service` com `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml` e `Restart=always`; no macOS e no Windows, inicie o `frpc -c frpc.toml` do mesmo jeito que o [passo 1](#step-1-install-rex) inicia o rex. Depois, termine o comando de início do rex com `--announce-url https://1-2-3-4.sslip.io:443`, adicione a chave `REX_DIRECT_URL=off` (atrás do CGNAT, o IPv4 do nome rex-direct não alcança o rex, então o plex.tv não deve listá-lo) e reinicie o rex. O app.plex.tv em casa passa a usar a VPS também; os outros apps do Plex em casa continuam se conectando ao rex diretamente.
+Execute como serviço: no Linux, por exemplo `~/.config/systemd/user/frpc.service` com `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml` e `Restart=always`; no macOS e no Windows, inicie `frpc -c frpc.toml` do jeito que o [passo 1](#step-1-install-rex) inicia o rex. Depois, termine o comando de início do rex com `--announce-url https://1-2-3-4.sslip.io:443`, adicione a chave `REX_DIRECT_URL=off` (atrás de CGNAT, o IPv4 do nome rex-direct não alcança o rex, então o plex.tv não deve listá-lo) e reinicie o rex. O app.plex.tv em casa passa a usar o VPS também; os outros apps do Plex em casa continuam se conectando ao rex diretamente.
 
 ### O que você deve ver {#what-you-should-see}
 

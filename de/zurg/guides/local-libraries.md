@@ -125,8 +125,8 @@ Das Dashboard kann auch eine einzelne Veröffentlichung verschieben. Auf der Sei
 ## Was in der Datei steckt {#what-travels-in-the-file}
 
 Das versionierte JSON-Format hat `format: "zurgtorrent"` und die numerische `version: 1`.
-Es enthält den Infohash, die Release-Namen, den Zeitstempel des Hinzufügens, den Rename, die Tags, die IMDb-ID
-und die ausgewählten Dateipfade, Größen und optionalen Renames. Referenzen sind optional:
+Es enthält den Infohash, die Release-Namen, den Zeitstempel des Hinzufügens, die Umbenennung, die Tags, die IMDb-ID
+und die ausgewählten Dateipfade, Größen und optionalen Umbenennungen. Referenzen sind optional:
 
 | Anbieter | Übertragbare Referenz | Wiedergabe |
 |---|---|---|

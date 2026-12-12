@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850422120076">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850424320645">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -44,12 +44,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850422120076" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850424320645" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850422120076" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850424320645" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850422120076" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850422120076" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850424320645" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850424320645" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -877,7 +877,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 <p><strong>What it does.</strong> Gives rex an HTTPS address that Plex apps away from home can reach, and tells plex.tv about it.</p>
 <p><strong>Why it matters.</strong> Away from home, app.plex.tv only connects to an HTTPS address and the other Plex apps prefer one. A real Plex server can fall back to Plex&#x27;s relay; rex cannot, so you choose how it is reached. rex must be <doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">claimed</doc-anchor-trigger> first, and a proxy that faces the internet must block <code translate="no" v-pre>/rex/</code> (<doc-anchor-trigger to="#keep-the-port-private">Keep the port private</doc-anchor-trigger>).</p>
 <p><strong>Plex Pass.</strong> Plex Web plays away from home without a Plex Pass or Remote Watch Pass on either account. Other Plex apps have not been tested away from home.</p>
-<p>Whichever you pick, every byte you watch away from home leaves through your home connection&#x27;s <strong>upload</strong> speed. A 20 Mbit/s upload carries one 1080p WEB-DL comfortably, not a remux.</p>
+<p>In the default proxy mode, your home connection’s <strong>upload</strong> speed limits playback away from home. A 20 Mbit/s upload carries one 1080p WEB-DL comfortably, not a remux.</p>
 <h3 id="which-one-to-use">Which one to use</h3>
 <retype-table copy-text="| Your situation | Use | Why |
 |---|---|---|
@@ -927,7 +927,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 </retype-table>
 <p>Not recommended:</p>
 <ul>
-<li><strong>Cloudflare tunnel.</strong> Every byte goes through Cloudflare, which also drops the <code translate="no" v-pre>Range</code> of a file&#x27;s first read, so every play start pulls the whole file from your debrid service.</li>
+<li><strong>Cloudflare Tunnel.</strong> In a proxy test the tunnel dropped the first <code translate="no" v-pre>Range</code> header and rex sent the whole file. With <a href="../direct-download/">direct downloads</a>, a player can follow a provider link and bypass the tunnel for video. Conversions and files served without a redirect still pass through rex and the tunnel. In <code translate="no" v-pre>redirect-only</code> mode those plays fail instead. The player still gets posters and library details from rex through the tunnel in every mode.</li>
 <li><strong>Tailscale Funnel, ngrok and other hosted tunnels.</strong> They cap bandwidth or monthly data, which a film runs through quickly. Tailscale Funnel also publishes all of rex, including the API zurg pushes to: anyone on the internet could add to or delete from that library.</li>
 <li><strong>Forwarding port 32400 without rex-direct or a certificate of your own.</strong> Plex apps would get a plain HTTP address, which app.plex.tv refuses.</li>
 </ul>
@@ -966,7 +966,7 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex</code></pre>
 <p><code translate="no" v-pre>respond /rex/* 403</code> keeps the API zurg pushes to off the internet. zurg still reaches it at <code translate="no" v-pre>http://192.168.1.20:32400</code>. Then reload Caddy (<code translate="no" v-pre>sudo systemctl reload caddy</code> with the Linux package). On macOS and Windows, start <code translate="no" v-pre>caddy run</code> in its folder instead and keep it running the way <doc-anchor-trigger to="#step-2-install-rex">step 2</doc-anchor-trigger> keeps rex; on Windows, also let TCP port 443 through the firewall as step 2 does for 32400.</p>
 <p>Caddy fetches a certificate when it loads the file and renews it by itself. End rex&#x27;s start command with <code translate="no" v-pre>--announce-url https://rex.example.com:443</code>, and restart rex.</p>
 <h3 id="a-small-vps">A small VPS</h3>
-<p>For a connection with no public IP at all, or when you watch on networks without IPv6: the VPS then carries every stream, in place of <doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct over IPv6</doc-anchor-trigger>. rex has no relay and will not get one, so a server you rent stands in for your router: it has the public IP, and a tunnel from the rex machine carries everything to rex. Any VPS with a public IPv4 works, a few euros a month. <strong>Pick one whose monthly traffic covers what you watch away from home:</strong> every byte passes through it, and a plan with a small data cap will run out.</p>
+<p>For a connection with no public IP at all, or when you watch on networks without IPv6: the VPS then carries every stream that passes through rex, in place of <doc-anchor-trigger to="#rex-direct-over-ipv6">rex-direct over IPv6</doc-anchor-trigger>. rex has no relay and will not get one, so a server you rent stands in for your router: it has the public IP, and a tunnel from the rex machine carries everything to rex. Any VPS with a public IPv4 works, a few euros a month. <strong>Pick one whose monthly traffic covers what you watch away from home:</strong> every byte passes through it, and a plan with a small data cap will run out.</p>
 <p>You need the VPS&#x27;s IP (<code translate="no" v-pre>1.2.3.4</code> below), ports 443, 80 and 7000 open on it, and a long random string for the tunnel (<code translate="no" v-pre>openssl rand -hex 32</code>).</p>
 <p><strong>On the VPS</strong>, install <a href="https://github.com/fatedier/frp/releases">frp</a> (the <code translate="no" v-pre>frps</code> program) and <a href="https://caddyserver.com/docs/install">Caddy</a>. Make <code translate="no" v-pre>frps.toml</code>:</p>
 <div id="a-small-vps-code-1" class="codeblock-wrapper"><doc-codeblock>

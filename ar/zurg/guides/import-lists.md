@@ -15,12 +15,12 @@
 
 ## 1. اختر قائمة {#1-pick-a-list}
 
-لا تحتاج القوائم العامة إلى حساب. ابحث في MDBList عن النوع الذي تريده وافتح قائمة. قائمتان للرعب تعملان حتى أكتوبر 2026
+لا تحتاج القوائم العامة إلى حساب. ابحث في MDBList عن النوع الذي تريده وافتح قائمة. قائمتان للرعب تعملان اعتباراً من أكتوبر 2026
 
 | القائمة | تحتوي على | رابط التغذية |
 |---|---|---|
-| Horror | movies | `https://mdblist.com/lists/garycrawfordgc/horror/json` |
-| Horror Shows | shows | `https://mdblist.com/lists/garycrawfordgc/horror-shows/json` |
+| Horror | أفلام | `https://mdblist.com/lists/garycrawfordgc/horror/json` |
+| Horror Shows | مسلسلات | `https://mdblist.com/lists/garycrawfordgc/horror-shows/json` |
 
 رابط التغذية هو رابط صفحة القائمة مع `/json` في نهايته. افتحه في المتصفح أولاً. يفترض أن ترى صفحة نصية تبدأ بـ `[{"id":`.
 
@@ -39,7 +39,7 @@
 | Monitor | Movie Only |
 | Root Folder | مجلد الأفلام الخاص بك داخل `__magic__`، مثلاً `/mnt/zurg/__magic__/movies` (`/Volumes/Zurg/__magic__/movies` على macOS، و`Z:\__magic__\movies` على Windows) |
 | Quality Profile | الملف الشخصي الذي تستخدمه |
-| List URL | رابط قائمة الأفلام |
+| List URL | رابط خلاصة الأفلام (feed) |
 
 اضغط على **Test** ثم **Save**.
 

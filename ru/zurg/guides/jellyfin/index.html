@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850422210623">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850424464084">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850422210623" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850424464084" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850422210623" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850424464084" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850422210623" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850424464084" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -521,7 +521,7 @@
 </ul>
 <h2 id="media-scanner-integration-pkgscanscannergo">Интеграция сканера медиа (<code translate="no" v-pre>pkg/scan/scanner.go</code>)</h2>
 <ul>
-<li>Инициализирует клиент Jellyfin, когда есть <code translate="no" v-pre>mount_path</code>, URL сервера и токен; при ошибках пишет в лог и оставляет клиент nil. Цикла повторных попыток нет (в отличие от Plex), но ручная переинициализация поддерживается.</li>
+<li>Инициализирует клиент Jellyfin, когда есть <code translate="no" v-pre>mount_path</code>, URL сервера и токен; пишет в лог об успешной инициализации, а при ошибках оставляет клиент nil. Цикла повторных попыток нет (в отличие от Plex), но ручная переинициализация поддерживается.</li>
 <li><code translate="no" v-pre>TriggerScan</code> отправляет запрос в Jellyfin вместе с другими серверами; <code translate="no" v-pre>triggerJellyfinScan</code> находит разделы через <code translate="no" v-pre>FindSectionNormalized</code>, используя пути с префиксом <code translate="no" v-pre>mount_path</code>, и отправляет изменённые пути каждого раздела одним запросом (Plex получает по одному пути в запросе).</li>
 <li><code translate="no" v-pre>GetQueueSizes</code> возвращает длины очередей Plex/Jellyfin/Emby вместе, используя -1 для сервера, который не подключён.</li>
 <li><code translate="no" v-pre>ReinitializeJellyfinClient</code> закрывает существующий клиент и создаёт новый с текущими настройками (используется после авторизации в панели и при выходе из системы).</li>
@@ -542,7 +542,7 @@
 </ul>
 <h2 id="miscellaneous">Разное</h2>
 <ul>
-<li>Emby — это интеграция-соседка со своими ключами конфига (<code translate="no" v-pre>emby_server_url</code>, <code translate="no" v-pre>emby_token</code>) и тем же общим ядром, но без QuickConnect. Войти можно по API key или выбрать пользователя и ввести пароль (<code translate="no" v-pre>/emby/users</code>, <code translate="no" v-pre>/emby/auth</code>). Карточка на дашборде показывает библиотеки с кнопками сканирования (<code translate="no" v-pre>/emby/scan/{sectionID}</code>, <code translate="no" v-pre>/emby/scan-all</code>), а также activities и sessions, как у Jellyfin (<code translate="no" v-pre>EmbyStatusFetcher</code>).</li>
+<li>Emby — это интеграция-соседка со своими ключами конфига (<code translate="no" v-pre>emby_server_url</code>, <code translate="no" v-pre>emby_token</code>) и тем же общим ядром, но без QuickConnect. Войти можно по API key или выбрать пользователя и ввести пароль (<code translate="no" v-pre>/emby/users</code>, <code translate="no" v-pre>/emby/auth</code>). Карточка на дашборде показывает библиотеки с кнопками сканирования (<code translate="no" v-pre>/emby/scan/{sectionID}</code>, <code translate="no" v-pre>/emby/scan-all</code>), а также активности и сеансы, как у Jellyfin (<code translate="no" v-pre>EmbyStatusFetcher</code>).</li>
 <li><code translate="no" v-pre>pkg/jellyfin/windows_path_test.go</code> проверяет, что путь Windows не попадает в URL запроса и доходит до тела без изменений. <code translate="no" v-pre>find_section_test.go</code> покрывает сопоставление по префиксу.</li>
 </ul>
 

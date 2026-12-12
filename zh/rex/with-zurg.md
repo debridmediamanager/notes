@@ -385,29 +385,29 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 
 ## 在家庭网络之外使用（可选） {#use-it-outside-your-home-optional}
 
-**作用。** 为 rex 提供一个 HTTPS 地址，让离家在外的 Plex 应用也能访问它，并把这个地址告知 plex.tv。
+**作用。** 为 rex 提供一个 Plex 应用在外网也能访问的 HTTPS 地址,并把这个地址告知 plex.tv。
 
-**为什么重要。** 离家在外时，app.plex.tv 只会连接 HTTPS 地址，而其他 Plex 应用也更倾向于使用它。真正的 Plex 服务器在无法直连时可以回退到 Plex 的中继；rex 没有这个功能，所以需要你自己选择访问方式。rex 必须先[绑定](#step-3-add-it-to-a-plex-account)到 Plex 账户，面向互联网的代理还必须屏蔽 `/rex/`（[保持端口私有](#keep-the-port-private)）。
+**为什么重要。** 在外网时,app.plex.tv 只能连接 HTTPS 地址,其他 Plex 应用也更倾向于使用 HTTPS 地址。真正的 Plex 服务器可以回退到 Plex 的中继服务,rex 却不行,因此需要你自己选择访问方式。rex 必须先[认领](#step-3-add-it-to-a-plex-account),而面向互联网的代理必须屏蔽 `/rex/`([保持端口私密](#keep-the-port-private))。
 
-**Plex Pass。** 离家在外时，即使两个账户都没有 Plex Pass 或 Remote Watch Pass，Plex Web 也能播放。其他 Plex 应用在离家环境下的表现尚未测试。
+**Plex Pass。** 在外网时,Plex Web 无需任何一方账户拥有 Plex Pass 或 Remote Watch Pass 即可播放。其他 Plex 应用的外网播放尚未测试。
 
-无论选哪种方式，你在外观看的每个字节都会通过家庭宽带的**上传**速度传出。20 Mbit/s 的上传速度可以轻松承载一个 1080p WEB-DL，但承载不了原盘（remux）。
+在默认的代理模式下,家庭网络的**上传**速度会限制外网播放的速度。20 Mbit/s 的上传带宽可以流畅播放一路 1080p WEB-DL,但无法播放 remux 文件。
 
 ### 该选哪一个 {#which-one-to-use}
 
-| 你的情况 | 使用 | 原因 |
+| 你的情况 | 推荐方案 | 原因 |
 |---|---|---|
-| 你的路由器有公网 IP，并且可以做端口转发 | **[rex-direct](#rex-direct)**（最简单） | 默认开启：只需转发一个端口。DMM 会为 rex 分配一个域名和证书，并让该域名始终指向你家的 IP |
-| 你可以在要看片的设备上安装 Tailscale | **[Tailscale serve](#tailscale-serve)**（最佳） | 路由器上不需要开任何端口，在任何网络环境下都能用。证书会自动续期，tailnet 之外的人无法访问 rex |
-| 有些设备上没有 Tailscale（比如朋友家的电视、酒店），并且你的路由器有公网 IP | **[Caddy](#caddy)**，使用你自己的域名，或使用免费的 `sslip.io` 域名 | 直接连接，中间没有第三方，证书免费且会自动续期。需要转发 443 端口 |
-| 你的宽带没有公网 IPv4（CGNAT 或 DS-Lite，常见于有线宽带、移动网络和部分光纤运营商），但有 IPv6 | **[通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6)** | 不需要端口转发，也不需要租用任何服务：只需允许 IPv6 访问 32400 端口。你要看片的设备也需要 IPv6，大多数移动网络都支持 |
-| 你的宽带完全没有公网 IP，或者你要在不支持 IPv6 的网络上观看，并且有设备没有 Tailscale | **[小型 VPS](#a-small-vps)** | rex 没有中继，也不会提供中继。你租用的 VPS 有公网 IP，隧道会把所有流量转发到 rex，速度取决于 VPS 的全部带宽 |
+| 你的路由器有公网 IP,并且可以做端口转发 | **[rex-direct](#rex-direct)**(最简单) | 默认开启:只需做一次端口转发。DMM 会为 rex 分配一个域名和证书,并让域名始终指向你家的公网 IP |
+| 你可以在要观看的设备上安装 Tailscale | **[Tailscale serve](#tailscale-serve)**(最佳) | 路由器上无需开放任何端口,任何网络环境下都能用。证书会自动续期,tailnet 之外的人无法访问 rex |
+| 观看设备没有 Tailscale(比如朋友家的电视、酒店的网络),而你的路由器有公网 IP | **[Caddy](#caddy)**,使用你自己的域名,或免费的 `sslip.io` 域名 | 直接连接,中间没有任何第三方;免费证书会自动续期。需要转发 443 端口 |
+| 你的宽带没有公网 IPv4(CGNAT 或 DS-Lite,在有线宽带、移动网络和部分光纤运营商中很常见),但有 IPv6 | **[通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6)** | 无需端口转发,也无需租用服务器:只需在 IPv6 上放行 32400 端口。观看设备也需要支持 IPv6,大多数移动网络都支持 |
+| 你的宽带没有公网 IP,或者你观看的网络不支持 IPv6,并且观看设备没有 Tailscale | **[小型 VPS](#a-small-vps)** | rex 不提供中继,也不会增加中继功能。你租用的 VPS 拥有公网 IP,通过隧道把流量转发到 rex,带宽可达 VPS 的全部速率 |
 
-不推荐：
+不推荐:
 
-- **Cloudflare tunnel。** 所有流量都会经过 Cloudflare，而且它会丢弃文件首次读取时的 `Range` 请求，因此每次开始播放都会从你的 debrid 服务拉取整个文件。
-- **Tailscale Funnel、ngrok 和其他托管隧道。** 它们会限制带宽或每月流量，一部电影很快就会用完。Tailscale Funnel 还会公开 rex 的全部内容，包括 zurg 推送内容所用的 API：互联网上的任何人都可能向这个库添加或删除内容。
-- **在没有 rex-direct 或自有证书的情况下转发 32400 端口。** Plex 应用会得到一个纯 HTTP 地址，而 app.plex.tv 会拒绝它。
+- **Cloudflare Tunnel。** 在代理测试中,隧道丢掉了第一个 `Range` 请求头,导致 rex 返回整个文件。使用[直连下载](direct-download.md)时,播放器可以跟随服务商链接,绕过隧道播放视频。转码以及未经重定向直接提供的文件仍会经过 rex 和隧道。在 `redirect-only` 模式下,这些播放会直接失败。无论哪种模式,播放器获取海报和媒体库详情都要经过隧道访问 rex。
+- **Tailscale Funnel、ngrok 及其他托管隧道。** 它们有带宽或月流量上限,看一部电影很快就会用完。Tailscale Funnel 还会把整个 rex 公开出去,包括 zurg 推送内容所用的 API:互联网上的任何人都可以向这个媒体库添加或删除内容。
+- **不使用 rex-direct 或自有证书,直接转发 32400 端口。** Plex 应用会拿到一个明文 HTTP 地址,而 app.plex.tv 会拒绝这种地址。
 
 ### rex-direct
 
@@ -465,11 +465,11 @@ Caddy 加载这个文件时会自动获取证书，并且会自己续期。把 r
 
 ### 小型 VPS {#a-small-vps}
 
-对于完全没有公网 IP 的连接，或者在不支持 IPv6 的网络上观看时，就需要用 VPS 来承载所有流量，这样就不能用 [通过 IPv6 使用 rex-direct](#rex-direct-over-ipv6) 了。rex 没有中继功能，也不会加入这个功能。所以你可以租一台服务器代替你的路由器：它有公网 IP，再通过一条从 rex 机器建立的隧道把所有流量转发给 rex。任何带公网 IPv4 的 VPS 都可以用，每月几欧元就够。**选一个月流量足够你在外观看的套餐：** 所有数据都会经过它，流量上限太小的套餐很快就会用完。
+对于完全没有公网 IP、或者在没有 IPv6 的网络上观看的情况:这时所有经过 rex 的流量都要走 VPS,而不是 [通过 IPv6 的 rex-direct](#rex-direct-over-ipv6)。rex 没有中继功能,也不会增加。所以你租的服务器要代替你的路由器:它拥有公网 IP,由一条隧道把 rex 所在的机器与之相连,所有流量经此转发给 rex。任何带公网 IPv4 的 VPS 都可以用,每月几欧元即可。**请选择月流量足够你在外观看所需的套餐:** 每个字节都会经过它,流量上限很小的套餐会很快用完。
 
-你需要 VPS 的 IP（下面用 `1.2.3.4` 表示），并且要在它上面开放 443、80 和 7000 端口。另外还要为隧道生成一个很长的随机字符串（用 `openssl rand -hex 32` 即可）。
+你需要 VPS 的 IP(下面用 `1.2.3.4` 表示)、该机器上开放的 443、80 和 7000 端口,以及一个用于隧道的长随机字符串(`openssl rand -hex 32`)。
 
-**在 VPS 上**，安装 [frp](https://github.com/fatedier/frp/releases)（即 `frps` 程序）和 [Caddy](https://caddyserver.com/docs/install)。创建 `frps.toml`：
+**在 VPS 上**,安装 [frp](https://github.com/fatedier/frp/releases)(即 `frps` 程序)和 [Caddy](https://caddyserver.com/docs/install)。创建 `frps.toml`:
 
 ```toml
 bindPort = 7000
@@ -477,7 +477,7 @@ auth.token = "your-long-random-string"
 proxyBindAddr = "127.0.0.1"
 ```
 
-`proxyBindAddr` 会让隧道的服务端只监听 VPS 的 loopback，这样互联网上的访问只能通过 Caddy 访问 rex。创建 `/etc/caddy/Caddyfile`，把 VPS 的 IP 写成 `1-2-3-4.sslip.io`（这是一个免费域名，始终指向该 IP），或者使用你自己指向该 IP 的域名：
+`proxyBindAddr` 会把隧道的一端绑定在 VPS 的回环地址上,这样互联网只能通过 Caddy 访问 rex。创建 `/etc/caddy/Caddyfile`,其中 VPS 的 IP 用 `1-2-3-4.sslip.io`(一个免费域名,始终指向该 IP)或者指向该 IP 的你自己的域名:
 
 ```
 1-2-3-4.sslip.io {
@@ -486,9 +486,9 @@ proxyBindAddr = "127.0.0.1"
 }
 ```
 
-`respond /rex/* 403` 会阻止互联网访问 zurg 推送到的 API。把 `frps -c frps.toml` 设置为服务并启动，然后运行 `sudo systemctl reload caddy`。
+`respond /rex/* 403` 会把 zurg 推送的 API 挡在公网之外。将 `frps -c frps.toml` 配置为服务并运行,然后执行 `sudo systemctl reload caddy`。
 
-**在 rex 机器上**，同样安装 frp（即 `frpc` 程序），并创建 `frpc.toml`：
+**在 rex 所在的机器上**,同样安装 frp(即 `frpc` 程序),并创建 `frpc.toml`:
 
 ```toml
 serverAddr = "1.2.3.4"
@@ -503,7 +503,7 @@ localPort = 32400
 remotePort = 32400
 ```
 
-把它设置为服务运行：在 Linux 上，可以创建 `~/.config/systemd/user/frpc.service`，其中写入 `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml` 和 `Restart=always`；在 macOS 和 Windows 上，则按照[第 2 步](#step-2-install-rex)启动 rex 的方式，运行 `frpc -c frpc.toml` 即可。然后在 rex 的启动命令末尾加上 `--announce-url https://1-2-3-4.sslip.io:443`，再添加环境变量 `REX_DIRECT_URL=off`（在 CGNAT 后面，rex-direct 域名的 IPv4 无法连到 rex，所以 plex.tv 不应该列出它），最后重启 rex。这样，家里的 app.plex.tv 也会走 VPS 连接；家里其他 Plex 应用仍然直接连接 rex。
+将它配置为服务运行:在 Linux 上,例如 `~/.config/systemd/user/frpc.service`,其中 `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml`、`Restart=always`;在 macOS 和 Windows 上,则按照[第 2 步](#step-2-install-rex)启动 rex 的方式,运行 `frpc -c frpc.toml`。然后在 rex 的启动命令末尾加上 `--announce-url https://1-2-3-4.sslip.io:443`,添加配置项 `REX_DIRECT_URL=off`(在 CGNAT 后面,rex-direct 域名的 IPv4 无法到达 rex,所以 plex.tv 不应该列出它),并重启 rex。这样,家里的 app.plex.tv 也会经过 VPS;家里其他 Plex 应用仍然直接连接 rex。
 
 ### 你应该看到什么 {#what-you-should-see}
 

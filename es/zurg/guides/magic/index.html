@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850422153202">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850424374771">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850422153202" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.850424374771" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850422153202" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850424374771" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850422153202" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850422153202" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850424374771" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850424374771" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -468,7 +468,7 @@ Una carpeta de release contiene lo que reporta la cuenta. El diseño se reconstr
 <p>Un *arr importa <strong>moviendo</strong> el archivo de la carpeta de descargas a la biblioteca. zurg no tenía dónde recibir ese movimiento, así que el *arr recurrió a copiar. Y copiar desde un montaje de debrid significa bajar la release entera por la red, que es justo lo que el montaje existe para evitar.</p>
 <p>Con <code translate="no" v-pre>__magic__</code>, la importación es un renombrado dentro de un mismo espacio de nombres: se escribe una fila, el archivo aparece donde lo puso el *arr y no se descarga nada. Por eso <a href="../sonarr-radarr/">el endpoint de SABnzbd</a> merece la pena: es una capa fina encima de esto, y sin ella cada importación sería una descarga completa.</p>
 <p>Solo funciona si la <strong>carpeta raíz</strong> del *arr también está dentro de <code translate="no" v-pre>__magic__</code>, por ejemplo <code translate="no" v-pre>/mnt/zurg/__magic__/tv</code>, y no en otro directorio de la máquina. Un movimiento cuyo destino está fuera del espacio de nombres es un movimiento entre dos sistemas de archivos, o sea, otra vez una copia. zurg lo rechaza directamente con un <code translate="no" v-pre>403</code> en lugar de dejar que ocurra en silencio. El único lugar dentro del espacio de nombres que también se rechaza es la raíz de <code translate="no" v-pre>__magic__/__all__</code>, que es la estructura propia de la biblioteca y no un sitio donde poner cosas. <a href="../sonarr-radarr/">sabnzbd.md</a> tiene los ajustes exactos.</p>
-<p>Un archivo colocado fuera de <code translate="no" v-pre>__all__</code> sigue apareciendo listado allí, y borrar en <code translate="no" v-pre>__all__</code> elimina el archivo de la cuenta. Por eso zurg no deja borrar un archivo a través de <code translate="no" v-pre>__all__</code> ni de ninguna otra carpeta de la biblioteca mientras una colocación aquí lo esté usando en streaming. Bórralo en <code translate="no" v-pre>__magic__</code>. Así se evita que un *arr que importa desde <code translate="no" v-pre>__all__</code> y luego limpia su carpeta de descargas allí, como uno alimentado por el proxy de SABnzbd de DMM, borre la release que acaba de importar.</p>
+<p>Un archivo colocado a partir de <code translate="no" v-pre>__all__</code> sigue apareciendo listado allí, y borrar en <code translate="no" v-pre>__all__</code> elimina el archivo de la cuenta. Por eso zurg no deja borrar un archivo a través de <code translate="no" v-pre>__all__</code> ni de ninguna otra carpeta de la biblioteca mientras una colocación aquí lo esté usando en streaming. Bórralo en <code translate="no" v-pre>__magic__</code>. Así se evita que un *arr que importa desde <code translate="no" v-pre>__all__</code> y luego limpia su carpeta de descargas allí, como uno alimentado por el proxy de SABnzbd de DMM, borre la release que acaba de importar.</p>
 <p>Y el *arr tiene que acceder a la carpeta de descargas y a la carpeta raíz <strong>a través de un mismo montaje</strong>. Si un contenedor recibe <code translate="no" v-pre>__magic__/__all__</code> y <code translate="no" v-pre>__magic__/tv</code> como dos volúmenes separados, ve dos sistemas de archivos aunque ambos sean de zurg. El kernel rechaza el renombrado dentro del contenedor antes de que zurg se entere, y el *arr copia el archivo completo. zurg convierte esa copia en una colocación cuando termina de llegar y registra <code translate="no" v-pre>A client copied …</code>, pero la descarga ya se ha hecho. Monta un solo directorio con todo el montaje de zurg dentro del contenedor; consulta <a href="../sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">Un volumen para la carpeta de descargas y las carpetas raíz</a>.</p>
 <p>Las adquisiciones propias de zurg también colocan archivos aquí. Una fuente de Radarr pone cada release que confirma en la carpeta de la película con el mismo movimiento que hace una importación, y luego pide a Radarr que reescanee: consulta <a href="../acquisition/#placing-the-file">acquisition.md</a>.</p>
 <p>zurg también coloca archivos por su cuenta, en <code translate="no" v-pre>__movies__</code> y <code translate="no" v-pre>__shows__</code>: consulta <doc-anchor-trigger to="#__movies__-and-__shows__-sorted-by-title">más abajo</doc-anchor-trigger>.</p>
@@ -492,7 +492,7 @@ __magic__/__all__/Show.S01/Extras/Gag Reel.mkv</code></pre>
 <li><strong>Se elimina una carpeta envolvente única.</strong> Casi todos los releases son una sola carpeta que contiene todo, y esa carpeta es como el release ya se <em>llama</em>: los backends de debrid derivan el nombre de ella. Así, <code translate="no" v-pre>/Show.S01/Season 01/ep1.mkv</code> se muestra como <code translate="no" v-pre>Show.S01/Season 01/ep1.mkv</code>, y no como <code translate="no" v-pre>Show.S01/Show.S01/Season 01/ep1.mkv</code>. Solo se quita un nivel, y solo cuando no hay nada al lado: un release con un archivo en la raíz y una carpeta junto a él conserva ambos.</li>
 <li><strong>Sin sufijos de nombre duplicado.</strong> Existen para que un listado aplanado no sea ambiguo, y un árbol ya tiene directorios para lograrlo.</li>
 </ul>
-<p>Todo lo demás de una carpeta de release sigue igual, incluido un archivo: un conjunto RAR se puede seguir explorando como directorio, ahora situado donde estén sus volúmenes en el árbol, y un release servido desde un único archivo aplanado sigue listando el contenido de ese archivo.</p>
+<p>Todo lo demás de una carpeta de release sigue igual, incluido un archivo comprimido: un conjunto RAR se puede seguir explorando como directorio, ahora situado donde estén sus volúmenes en el árbol, y un release servido desde un único archivo aplanado sigue listando el contenido de ese archivo.</p>
 <p><code translate="no" v-pre>__all__</code> y los filtros <code translate="no" v-pre>directories:</code> siguen siendo planos. Son a lo que debe apuntar un servidor multimedia, y nada de ellos cambia.</p>
 <h2 id="organising-it">Organizarlo</h2>
 <p>A través del montaje, con comandos normales:</p>
@@ -572,7 +572,7 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <p>Apunta cada biblioteca a su carpeta, nunca a <code translate="no" v-pre>__magic__</code> en sí: eso escanearía también <code translate="no" v-pre>__all__</code> y tus otras carpetas, y encontraría todo dos veces.</p>
 <h3 id="what-it-does">Qué hace</h3>
 <ul>
-<li><strong>El título es lo que dice DMM</strong>, nunca una regla de carpeta. Una película que vino dentro del pack de una serie se archiva como esa película.</li>
+<li><strong>Si es película o serie lo decide DMM</strong>, nunca una regla de carpeta. Una película que vino dentro del pack de una serie se archiva como esa película.</li>
 <li><strong>Cada versión de una serie va a una sola carpeta</strong>, con temporadas y episodios numerados como los numera TMDB, el orden que Plex usa por defecto. El anime numerado por su emisión se coloca en su temporada: <code translate="no" v-pre>Detective Conan - 1194</code> es S01E1194.</li>
 <li><strong>El id de TMDB está en la carpeta, en cada nombre de archivo y en el <code translate="no" v-pre>.nfo</code></strong>, para que cada reproductor lo encuentre donde lo busca: Plex en la carpeta, Kodi en el <code translate="no" v-pre>.nfo</code>, y los reproductores que solo leen nombres de archivo, en el nombre del archivo.</li>
 <li><strong>Una copia por título.</strong> Cuando dos versiones son el mismo episodio o la misma película, se archiva la mejor, primero por resolución y luego por tamaño; la otra se queda en <code translate="no" v-pre>__all__</code>.</li>
@@ -588,7 +588,7 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 </doc-codeblock></div>
 <p>Reinicia zurg y luego añade una biblioteca <strong>TV</strong> apuntando a <code translate="no" v-pre>/mnt/zurg/__magic__/__anime__</code> y escanéala. Lo que cuenta como anime lo decide DMM, usando TMDB: un programa que TMDB marca como animación, en japonés y de Japón, las tres cosas a la vez, o uno al que TMDB le pone la palabra clave <em>anime</em>. Detective Conan, Ace of the Diamond y Cyberpunk: Edgerunners van a <code translate="no" v-pre>__anime__</code>; Hazbin Hotel (animación de EE. UU.), Alice in Borderland (japonés, acción real) y LINK CLICK (animación china) se quedan en <code translate="no" v-pre>__shows__</code>. Las películas se quedan en <code translate="no" v-pre>__movies__</code>, incluidas las películas de anime: una biblioteca Movies es de un solo tipo, y esta carpeta también.</p>
-<p>Al activarlo, cada programa de anime sale de <code translate="no" v-pre>__shows__</code> en unos pocos minutos, y tus usuarios lo verán como programas que salen de una biblioteca y aparecen en otra:</p>
+<p>Al activarlo, cada programa de anime sale de <code translate="no" v-pre>__shows__</code> en unos pocos minutos, y tus reproductores lo verán como programas que salen de una biblioteca y aparecen en otra:</p>
 <ul>
 <li><strong>Plex</strong> los quita de la biblioteca TV (como ausentes, o los elimina directamente si vacía la papelera tras los escaneos) y los recoge en la biblioteca Anime en su siguiente escaneo. El estado de visto se mantiene: Plex lo asocia al programa, no a la biblioteca, así que un episodio visto en la biblioteca TV aparece como visto en la biblioteca Anime (medido el 2026-11-09).</li>
 <li><strong>Kodi</strong> asocia el estado de visto a la ruta del archivo, así que exporta tu biblioteca de vídeo (Settings → Media → Library → Export) antes de activarlo e impórtala después de escanear el origen Anime.</li>
@@ -638,7 +638,7 @@ dmm_api_key: YOUR_DMM_API_KEY</code></pre>
 <li><strong>Un archivo que se rompe conserva su sitio</strong> mientras zurg lo repara, para que tu servidor de medios no lo pierda.</li>
 <li><strong>Sin una clave de patrocinador de DMM no se archiva nada.</strong> Quitar la clave, o desactivar <code translate="no" v-pre>__magic__</code>, deja lo que ya se archivó donde está.</li>
 </ul>
-<h2 id="a-move-survives-repair-rename-and-re-listing">Un movimiento sobrevive a repair, rename y re-listing</h2>
+<h2 id="a-move-survives-repair-rename-and-re-listing">Un movimiento sobrevive a la reparación, al renombrado y al relistado</h2>
 <p>Esta es la parte más importante, porque si se hace mal, vaciaría en silencio una biblioteca organizada.</p>
 <p>zurg repara un release roto volviéndolo a añadir a la cuenta. El id del torrent cambia, la clave de acceso cambia y los ids de los archivos cambian. Así que una tabla indexada por cualquiera de ellos perdería todas las ubicaciones la primera vez que un enlace caducara. En su lugar, las filas se indexan por el <strong>hash de contenido</strong> del release y por la <strong>ruta del archivo dentro del release</strong>, y ninguno de los dos cambia con una reparación.</p>
 <p>Las consecuencias, todas intencionadas:</p>

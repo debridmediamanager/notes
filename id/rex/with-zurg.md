@@ -385,29 +385,29 @@ Kamu sudah selesai. Bagian di bawah ini bersifat opsional.
 
 ## Gunakan di luar rumah (opsional) {#use-it-outside-your-home-optional}
 
-**Apa fungsinya.** Memberi rex alamat HTTPS yang bisa diakses aplikasi Plex dari luar rumah, dan memberi tahu plex.tv tentang alamat itu.
+**Apa yang dilakukannya.** Memberi rex alamat HTTPS yang bisa dijangkau aplikasi Plex dari luar rumah, lalu memberi tahu plex.tv tentang alamat itu.
 
-**Kenapa ini penting.** Saat di luar rumah, app.plex.tv hanya bisa terhubung ke alamat HTTPS, dan aplikasi Plex lain lebih suka alamat seperti itu. Server Plex sungguhan bisa kembali ke relay Plex, tapi rex tidak bisa, jadi kamu yang memilih cara rex diakses. rex harus sudah [di-claim](#step-3-add-it-to-a-plex-account) terlebih dahulu, dan proxy yang menghadap internet harus memblokir `/rex/` ([Jaga agar port tetap privat](#keep-the-port-private)).
+**Mengapa ini penting.** Di luar rumah, app.plex.tv hanya terhubung ke alamat HTTPS, dan aplikasi Plex lainnya lebih memilih alamat HTTPS juga. Server Plex sungguhan bisa kembali menggunakan relay Plex, sedangkan rex tidak bisa, jadi Anda sendiri yang memilih cara rex dijangkau. rex harus [di-claim](#step-3-add-it-to-a-plex-account) terlebih dahulu, dan proxy yang menghadap internet harus memblokir `/rex/` ([Jaga port tetap privat](#keep-the-port-private)).
 
-**Plex Pass.** Plex Web bisa diputar di luar rumah tanpa Plex Pass atau Remote Watch Pass di kedua akun. Aplikasi Plex lain belum diuji di luar rumah.
+**Plex Pass.** Plex Web bisa memutar di luar rumah tanpa Plex Pass atau Remote Watch Pass di kedua akun. Aplikasi Plex lainnya belum diuji di luar rumah.
 
-Apa pun pilihanmu, setiap byte yang kamu tonton di luar rumah keluar lewat kecepatan **upload** koneksi rumahmu. Upload 20 Mbit/s cukup untuk satu 1080p WEB-DL dengan nyaman, tapi tidak untuk remux.
+Dalam mode proxy default, kecepatan **upload** koneksi rumah Anda membatasi pemutaran di luar rumah. Upload 20 Mbit/s cukup untuk satu WEB-DL 1080p dengan lancar, tetapi tidak untuk remux.
 
 ### Mana yang harus dipakai {#which-one-to-use}
 
-| Situasi kamu | Pakai | Alasannya |
+| Situasi Anda | Gunakan | Alasannya |
 |---|---|---|
-| Router kamu punya IP publik dan kamu bisa meneruskan port | **[rex-direct](#rex-direct)** (paling sederhana) | Aktif secara default: cukup satu port forward. DMM memberi rex nama dan sertifikat, dan menjaga nama itu tetap mengarah ke IP rumahmu |
-| Kamu bisa memasang Tailscale di perangkat yang dipakai untuk menonton | **[Tailscale serve](#tailscale-serve)** (terbaik) | Tidak ada yang perlu dibuka di router, dan tetap jalan di balik koneksi internet apa pun. Sertifikatnya diperpanjang otomatis, dan tidak ada orang di luar tailnet-mu yang bisa mengakses rex |
-| Perangkat tanpa Tailscale (TV teman, hotel), dan router kamu punya IP publik | **[Caddy](#caddy)** dengan domain sendiri, atau dengan nama `sslip.io` gratis | Koneksi langsung tanpa perantara, dan sertifikat gratis yang diperpanjang otomatis. Kamu meneruskan port 443 |
-| Koneksimu tidak punya IPv4 publik (CGNAT atau DS-Lite, umum di kabel, seluler, dan beberapa penyedia fiber) tapi punya IPv6 | **[rex-direct melalui IPv6](#rex-direct-over-ipv6)** | Tidak perlu port forward dan tidak ada yang perlu disewa: kamu cukup mengizinkan port 32400 lewat IPv6. Perangkat yang dipakai menonton juga butuh IPv6, yang sudah dimiliki sebagian besar jaringan seluler |
-| Koneksimu sama sekali tidak punya IP publik, atau kamu menonton di jaringan tanpa IPv6, dan perangkatnya tanpa Tailscale | **[VPS kecil](#a-small-vps)** | rex tidak punya relay dan tidak akan punya. VPS yang kamu sewa punya IP publik, dan tunnel membawa semua lalu lintas ke rex, dengan bandwidth penuh dari VPS |
+| Router Anda punya IP publik dan Anda bisa meneruskan port | **[rex-direct](#rex-direct)** (paling sederhana) | Aktif secara default: cukup satu port forward. DMM memberi rex sebuah nama dan sertifikat, dan menjaga agar nama itu tetap mengarah ke IP rumah Anda |
+| Anda bisa memasang Tailscale di perangkat tempat Anda menonton | **[Tailscale serve](#tailscale-serve)** (terbaik) | Tidak ada yang perlu dibuka di router, dan berfungsi di balik koneksi internet apa pun. Sertifikat diperbarui sendiri, dan tidak ada orang di luar tailnet Anda yang bisa mengakses rex |
+| Perangkat tanpa Tailscale (TV teman, hotel), dan router Anda punya IP publik | **[Caddy](#caddy)** dengan domain Anda sendiri, atau dengan nama `sslip.io` gratis | Koneksi langsung tanpa perantara, dan sertifikat gratis yang diperbarui sendiri. Anda meneruskan port 443 |
+| Koneksi Anda tidak punya IPv4 publik (CGNAT atau DS-Lite, umum di kabel, seluler, dan beberapa penyedia fiber) tetapi punya IPv6 | **[rex-direct melalui IPv6](#rex-direct-over-ipv6)** | Tidak perlu port forward dan tidak ada yang perlu disewa: Anda cukup mengizinkan port 32400 lewat IPv6. Perangkat tempat Anda menonton juga perlu IPv6, yang sebagian besar jaringan seluler sudah punya |
+| Koneksi Anda sama sekali tidak punya IP publik, atau Anda menonton di jaringan tanpa IPv6, dan perangkatnya tanpa Tailscale | **[VPS kecil](#a-small-vps)** | rex tidak punya relay dan tidak akan memilikinya. VPS yang Anda sewa memiliki IP publik, dan sebuah tunnel membawa semua lalu lintas ke rex, dengan bandwidth penuh milik VPS |
 
-Tidak direkomendasikan:
+Tidak disarankan:
 
-- **Tunnel Cloudflare.** Setiap byte lewat Cloudflare, yang juga membuang `Range` dari pembacaan pertama sebuah file, sehingga setiap kali play dimulai seluruh file ditarik dari layanan debrid kamu.
-- **Tailscale Funnel, ngrok, dan tunnel hosted lainnya.** Mereka membatasi bandwidth atau data bulanan, yang cepat habis oleh satu film. Tailscale Funnel juga mempublikasikan seluruh rex, termasuk API tempat zurg mengirim data: siapa pun di internet bisa menambah atau menghapus isi library itu.
-- **Meneruskan port 32400 tanpa rex-direct atau sertifikat sendiri.** Aplikasi Plex akan mendapat alamat HTTP biasa, dan app.plex.tv menolaknya.
+- **Cloudflare Tunnel.** Dalam uji proxy, tunnel menjatuhkan header `Range` pertama dan rex mengirim seluruh file. Dengan [unduhan langsung](direct-download.md), pemutar bisa mengikuti tautan penyedia dan melewati tunnel untuk video. Konversi dan file yang disajikan tanpa redirect tetap melewati rex dan tunnel. Dalam mode `redirect-only`, pemutaran tersebut gagal. Pemutar tetap mendapatkan poster dan detail pustaka dari rex lewat tunnel di semua mode.
+- **Tailscale Funnel, ngrok, dan tunnel hosted lainnya.** Mereka membatasi bandwidth atau data bulanan, yang cepat habis oleh sebuah film. Tailscale Funnel juga mempublikasikan seluruh rex, termasuk API yang dituju zurg: siapa pun di internet bisa menambah atau menghapus dari pustaka itu.
+- **Meneruskan port 32400 tanpa rex-direct atau sertifikat sendiri.** Aplikasi Plex akan mendapat alamat HTTP biasa, yang ditolak app.plex.tv.
 
 ### rex-direct
 
@@ -465,9 +465,9 @@ Caddy mengambil sertifikat saat memuat file ini dan memperpanjangnya sendiri. Ak
 
 ### VPS kecil {#a-small-vps}
 
-Untuk koneksi yang sama sekali tidak punya IP publik, atau saat kamu menonton di jaringan tanpa IPv6: VPS kemudian membawa semua streaming, menggantikan [rex-direct melalui IPv6](#rex-direct-over-ipv6). rex tidak punya relay dan tidak akan punya, jadi server yang kamu sewa berperan sebagai router kamu: server itu punya IP publik, dan sebuah tunnel dari mesin rex membawa semuanya ke rex. VPS apa pun dengan IPv4 publik bisa dipakai, biayanya beberapa euro sebulan. **Pilih yang kuota trafik bulanannya cukup untuk apa yang kamu tonton di luar rumah:** setiap byte lewat sana, dan paket dengan batas data kecil akan cepat habis.
+Untuk koneksi yang tidak punya IP publik sama sekali, atau saat menonton di jaringan tanpa IPv6: VPS kemudian membawa setiap stream yang melewati rex, sebagai pengganti [rex-direct lewat IPv6](#rex-direct-over-ipv6). rex tidak punya relay dan tidak akan mendapatkannya, jadi server yang Anda sewa berfungsi sebagai pengganti router Anda: ia memiliki IP publik, dan sebuah tunnel dari mesin rex membawa semuanya ke rex. VPS apa pun dengan IPv4 publik bisa dipakai, biayanya beberapa euro per bulan. **Pilih paket yang kuota trafik bulanannya cukup untuk apa yang Anda tonton saat di luar rumah:** setiap byte melewatinya, dan paket dengan kuota kecil akan cepat habis.
 
-Kamu butuh IP VPS (`1.2.3.4` di bawah), port 443, 80 dan 7000 terbuka di sana, serta string acak panjang untuk tunnel (`openssl rand -hex 32`).
+Anda memerlukan IP VPS (`1.2.3.4` di bawah), port 443, 80 dan 7000 yang terbuka di dalamnya, serta string acak panjang untuk tunnel (`openssl rand -hex 32`).
 
 **Di VPS**, pasang [frp](https://github.com/fatedier/frp/releases) (program `frps`) dan [Caddy](https://caddyserver.com/docs/install). Buat `frps.toml`:
 
@@ -477,7 +477,7 @@ auth.token = "your-long-random-string"
 proxyBindAddr = "127.0.0.1"
 ```
 
-`proxyBindAddr` menjaga ujung tunnel tetap di loopback VPS, jadi internet hanya bisa mengakses rex lewat Caddy. Buat `/etc/caddy/Caddyfile`, dengan IP VPS sebagai `1-2-3-4.sslip.io` (nama gratis yang selalu mengarah ke IP itu) atau domainmu sendiri yang diarahkan ke sana:
+`proxyBindAddr` menjaga ujung tunnel tetap di loopback VPS, sehingga internet hanya bisa mencapai rex melalui Caddy. Buat `/etc/caddy/Caddyfile`, dengan IP VPS sebagai `1-2-3-4.sslip.io` (nama gratis yang selalu mengarah ke IP itu) atau domain Anda sendiri yang diarahkan ke sana:
 
 ```
 1-2-3-4.sslip.io {
@@ -486,7 +486,7 @@ proxyBindAddr = "127.0.0.1"
 }
 ```
 
-`respond /rex/* 403` menjaga API tujuan push dari zurg tetap tertutup dari internet. Jalankan `frps -c frps.toml` sebagai service, lalu jalankan `sudo systemctl reload caddy`.
+`respond /rex/* 403` menjaga API yang didorong zurg tetap tidak bisa diakses dari internet. Jalankan `frps -c frps.toml` sebagai service dan jalankan `sudo systemctl reload caddy`.
 
 **Di mesin rex**, pasang frp juga (program `frpc`) dan buat `frpc.toml`:
 
@@ -503,7 +503,7 @@ localPort = 32400
 remotePort = 32400
 ```
 
-Jalankan sebagai service: di Linux, misalnya `~/.config/systemd/user/frpc.service` dengan `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml` dan `Restart=always`; di macOS dan Windows, jalankan `frpc -c frpc.toml` seperti cara [langkah 2](#step-2-install-rex) menjalankan rex. Lalu akhiri perintah start rex dengan `--announce-url https://1-2-3-4.sslip.io:443`, tambahkan kunci `REX_DIRECT_URL=off` (di balik CGNAT, IPv4 dari nama rex-direct tidak bisa mencapai rex, jadi plex.tv tidak boleh mencantumkannya), dan restart rex. app.plex.tv di rumah kemudian juga lewat VPS; aplikasi Plex lain di rumah tetap terhubung langsung ke rex.
+Jalankan sebagai service: di Linux, misalnya `~/.config/systemd/user/frpc.service` dengan `ExecStart=%h/frp/frpc -c %h/frp/frpc.toml` dan `Restart=always`; di macOS dan Windows, jalankan `frpc -c frpc.toml` seperti cara rex dijalankan di [langkah 2](#step-2-install-rex). Lalu akhiri perintah start rex dengan `--announce-url https://1-2-3-4.sslip.io:443`, tambahkan kunci `REX_DIRECT_URL=off` (di balik CGNAT, IPv4 dari nama rex-direct tidak mencapai rex, sehingga plex.tv tidak seharusnya mencantumkannya), dan restart rex. app.plex.tv di rumah kemudian juga lewat VPS; aplikasi Plex lain di rumah tetap terhubung langsung ke rex.
 
 ### Yang seharusnya Anda lihat {#what-you-should-see}
 
