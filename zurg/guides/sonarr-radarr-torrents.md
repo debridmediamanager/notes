@@ -24,6 +24,8 @@ The [previous walkthrough](sonarr-radarr.md) pointed the \*arrs at zurg for Usen
 
 Everything below was captured against zurg `2026.08.30.0459-nightly-73-g5b4c9790`, Sonarr `4.0.19.2979`, Radarr `6.3.0.10514` and Prowlarr `2.5.2.5491`, on a live install with a real AllDebrid account. Host and user names have been changed to `you@zurg-server`. Indexer names read `my-indexer`. API keys and library counts are illustrative. Nothing else in the captured output was altered.
 
+[Sonarr waiting to import](../../guides/sonarr-stuck-importing.md) covers the queue warning, path mappings and sample files.
+
 ## Before you start
 
 Three things have to be true. Check all three now — every one of them fails later as something that looks unrelated.

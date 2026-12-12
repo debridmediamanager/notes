@@ -76,6 +76,8 @@ Press **Library** on the home page. It lists everything in the accounts you sign
 - [Try DMM Cast alongside Debridio](../guides/debridio-to-dmm-cast.md) to pick a specific release in Stremio while keeping your discovery addon.
 - [Hash lists](hashlists.md): add a whole shared library to yours, or share your own.
 - [TorBox in DMM](torbox.md): which TorBox plan does what in DMM, and sending Usenet releases to TorBox Pro.
+- [Cached results in Prowlarr](prowlarr.md) with Sonarr and Radarr
+- [Compare Torznab feeds](torznab-comparison.md) using four open films
 - [Indexer for Sonarr and Radarr](sonarr-radarr-indexer.md): DMM's Torznab and Newznab feeds, with zurg as the download client.
 - ["Torrent is being downloaded to debrid"](../guides/torrent-being-downloaded-to-debrid.md): what that screen in Stremio means and how DMM shows what's cached.
 - [DMM buttons in Safari](safari.md): the browser extension adds a DMM button to IMDb, Trakt and other movie and TV sites.

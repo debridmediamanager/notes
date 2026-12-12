@@ -47,7 +47,7 @@ Every cached release shows **100 seeders**. Leave `/cached` off the URL to get e
 
 For Usenet pick **Newznab** in step 2 and use `https://debridmediamanager.com/api/newznab` as the URL. The rest is the same.
 
-**Prowlarr instead?** Open **Indexers**, press **Add Indexer** and pick **Generic Torznab**. Fill in **Url**, **API Path** and **API Key** the same way, press **Test** and save. Prowlarr then hands the feed to Sonarr and Radarr itself.
+**Using Prowlarr?** [Add the feed and connect each app](prowlarr.md). Once it syncs, test the entry in Sonarr and Radarr. [Compare the full and cached feeds](torznab-comparison.md) if some results look missing.
 
 ## Add zurg as the download client
 
@@ -63,7 +63,7 @@ With both set up, a grab from the Real-Debrid feed was in Radarr's library 10 se
 1. **Search.** Check the indexer history in the app that sent the request. A DMM Torznab `429` means a request limit was reached. The [Torznab limits](https://debridmediamanager.com/torznab) normally allow 20 searches per minute per sponsorship. A key shared by Sonarr and Radarr has one budget. Pause repeated searches and let the window clear before retrying one title.
 2. **Cache.** If the search succeeded but came back empty, compare the same title with and without `/cached`. A result only on the broader feed means the cached filter excluded it. Check the title, provider and other filters if both are empty.
 3. **Grab.** If the release appeared but the client refused it, compare the download client history and zurg log at the time of the request. Check which service reported the error before changing indexer settings.
-4. **Import.** If the client finished, look at the path reported in the Sonarr or Radarr queue. The importing process needs to see and read that path. In Docker, check the path inside the importing container. See [the torrent import walkthrough](../zurg/guides/sonarr-radarr-torrents.md).
+4. **Import.** If the client finished, look at the path reported in the Sonarr or Radarr queue. The importing process needs to see and read that path. In Docker, check the path inside the importing container. If Sonarr says [Downloaded - Waiting to Import](../guides/sonarr-stuck-importing.md), compare both paths. See [the torrent import walkthrough](../zurg/guides/sonarr-radarr-torrents.md).
 
 ## When something is wrong
 
