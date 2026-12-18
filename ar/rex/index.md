@@ -8,6 +8,7 @@
 
 rex يعمل على Linux وmacOS وWindows. اختر الدليل الذي يناسب المصدر الذي يوفّر مكتبتك.
 
+- [إضافات المجتمع](community-addons.md) تجلب قنوات IPTV والملفات المحلية وفيديوهات الويب.
 - [تطبيقك الخاص](any-source.md) يرسل تفاصيل المكتبة عبر واجهة feed API ويقدّم الملفات عبر HTTP.
 - [إضافات Stremio](stremio.md) توفّر الكتالوجات والبثوث عبر rex-stremio.
 - [zurg](with-zurg.md) يوفّر مكتبة debrid أو Usenet.

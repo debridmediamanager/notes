@@ -1,18 +1,20 @@
 # 教程：IPTV 插件 {#tutorial-an-iptv-addon}
 
-本教程会把 IPTV 播放列表（M3U）和电视节目指南（XMLTV）转换成 Plex Web 和 Plex for Android 里的 **Live TV** 频道。每个频道都会保留原来的频道号和节目指南。它适用于使用 HLS（`.m3u8`）的 M3U 频道，以及能对应这些频道的任意 XMLTV 指南。
+这篇教程会把 IPTV 播放列表（M3U）和电视节目指南（XMLTV）转换为 Plex Web 和 Plex for Android 中的 **Live TV** 频道。每个频道都会保留其编号和节目指南。它支持使用 HLS（`.m3u8`）的 M3U 频道，以及能对应这些频道的任何 XMLTV 指南。
 
-本教程基于 [构建 rex 插件](addons.md) 及其中的 [直播电视](addons.md#live-tv) 部分。如果这是你第一次做插件，请先阅读 [家庭视频教程](addon-home-videos.md)。如果想看体育直播，请使用 [用 rex 看直播电视](live-tv.md)。
+有 Xtream Codes 账号？[IPTV Smarters by jmez11](community-addons.md#rex-iptv-smarters) 基于本教程构建，并支持使用你的服务商账号登录。
+
+本教程遵循[构建 rex 插件](addons.md)及其中的 [直播电视](addons.md#live-tv) 部分。如果这是你第一次制作插件，请先阅读[家庭视频教程](addon-home-videos.md)。如果需要直播体育，请使用[在 rex 中使用 Live TV](live-tv.md)。
 
 | 你需要 | 原因 |
 |---|---|
-| rex 2026.11.02 或更新版本，按照 [用你自己的应用使用 rex](any-source.md) 设置（第 1 到 3 步），并已认领 | Plex 应用中的 Live TV 功能需要它 |
-| rex 运行所在的机器上装有 FFmpeg | rex 会在有人观看时实时转换频道。参见 [视频转换](any-source.md#converting-video-optional) |
-| 插件运行所在的机器上装有 Python 3.8 或更新版本，以及 `ffprobe` | 插件只使用标准库。`ffprobe` 每天检查一次每个频道 |
-| 一个 M3U 播放列表 | 可以是 URL 或文件，包含 `#EXTINF` 行。`tvg-id` 把频道和节目指南关联起来，`tvg-chno` 给出频道号，`tvg-logo` 给出台标，`group-title` 给出分组 |
-| 一个 XMLTV 指南（可选） | 可以是 URL 或文件，可以是压缩的也可以不是。没有它的话，频道会显示，但节目指南是空的 |
+| rex 2026.11.02 或更新版本，按照[在 rex 中使用你自己的应用](any-source.md)设置（第 1 到 3 步），并已认领 | Live TV 位于其 Plex 应用中 |
+| rex 运行的机器上安装 FFmpeg | rex 会在有人观看频道时转换视频。参见[转换视频](any-source.md#converting-video-optional) |
+| 插件运行的机器上安装 Python 3.8 或更新版本，以及 `ffprobe` | 插件仅使用标准库。`ffprobe` 每天检查一次每个频道 |
+| 一个 M3U 播放列表 | 一个 URL 或文件，包含 `#EXTINF` 行。`tvg-id` 将频道与其指南关联，`tvg-chno` 给出其编号，`tvg-logo` 给出其台标，`group-title` 给出其分组 |
+| 一个 XMLTV 指南（可选） | 一个 URL 或文件，可以是 gzip 压缩的，也可以不压缩。没有指南时，频道会列出但没有节目信息 |
 
-本页把 rex 的地址写作 `192.168.1.20:32400`，插件也运行在 rex 所在的机器上。
+本页将 rex 的地址写作 `192.168.1.20:32400`，并假定插件运行在 rex 所在的机器上。
 
 ## 第 1 步：保存插件 {#step-1-save-the-addon}
 

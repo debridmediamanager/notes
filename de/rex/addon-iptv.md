@@ -1,22 +1,20 @@
 # Anleitung: ein IPTV-Addon {#tutorial-an-iptv-addon}
 
-Dieses Tutorial macht aus einer IPTV-Playlist (M3U) und einem TV-Programm (XMLTV) **Live-TV**-Kanäle in Plex Web und
-Plex für Android. Jeder Kanal behält seine Nummer und sein Programm. Es funktioniert mit M3U-Kanälen, die HLS (`.m3u8`) nutzen,
-und mit jedem XMLTV-Programm, das sie benennt.
+Dieses Tutorial macht aus einer IPTV-Playlist (M3U) und einem TV-Programm (XMLTV) **Live TV**-Kanäle in Plex Web und Plex für Android. Jeder Kanal behält seine Nummer und sein Programm. Es funktioniert mit M3U-Kanälen, die HLS (`.m3u8`) verwenden, und mit jeder XMLTV-Programmübersicht, die sie benennt.
 
-Es folgt [Eigene rex-Addons bauen](addons.md) und dessen Abschnitt [Live-TV](addons.md#live-tv). Lies zuerst die
-[Anleitung zu Heimvideos](addon-home-videos.md), wenn dies dein erstes Addon ist. Für Live-Sport nutze
-[Live-TV mit rex](live-tv.md).
+Hast du einen Xtream-Codes-Login? [IPTV Smarters von jmez11](community-addons.md#rex-iptv-smarters) baut auf diesem Tutorial auf und akzeptiert deinen Anbieter-Login.
+
+Es folgt auf [Eigene rex-Addons bauen](addons.md) und dessen Abschnitt [Live-TV](addons.md#live-tv). Lies zuerst das [Tutorial zu Heimvideos](addon-home-videos.md), wenn dies dein erster Addon ist. Für Live-Sport verwende [Live TV mit rex](live-tv.md).
 
 | Du brauchst | Warum |
 |---|---|
-| rex 2026.11.02 oder neuer, eingerichtet wie in [rex mit deiner eigenen App](any-source.md) (Schritte 1 bis 3) und beansprucht | Live-TV gibt es in den Plex-Apps |
-| FFmpeg dort, wo rex läuft | rex wandelt einen Kanal um, während ihn jemand anschaut. Siehe [Video umwandeln](any-source.md#converting-video-optional) |
-| Python 3.8 oder neuer und `ffprobe` dort, wo das Addon läuft | Das Addon nutzt nur die Standardbibliothek. `ffprobe` prüft jeden Kanal einmal am Tag |
-| Eine M3U-Playlist | Eine URL oder eine Datei mit `#EXTINF`-Zeilen. `tvg-id` verknüpft einen Kanal mit seinem Programm, `tvg-chno` gibt seine Nummer an, `tvg-logo` sein Logo, `group-title` seine Gruppe |
-| Ein XMLTV-Programm (optional) | Eine URL oder eine Datei, gzip-komprimiert oder nicht. Ohne eines werden die Kanäle ohne Programm in der Übersicht angezeigt |
+| rex 2026.11.02 oder neuer, eingerichtet wie in [rex mit deiner eigenen App](any-source.md) (Schritte 1 bis 3) und beansprucht | Live TV ist in den Plex-Apps enthalten |
+| FFmpeg dort, wo rex läuft | rex konvertiert einen Kanal, während jemand ihn anschaut. Siehe [Video konvertieren](any-source.md#converting-video-optional) |
+| Python 3.8 oder neuer und `ffprobe` dort, wo das Addon läuft | Das Addon, nur mit der Standardbibliothek. `ffprobe` prüft jeden Kanal einmal täglich |
+| Eine M3U-Playlist | Eine URL oder eine Datei mit `#EXTINF`-Zeilen. `tvg-id` verknüpft einen Kanal mit seinem Programm, `tvg-chno` gibt seine Nummer, `tvg-logo` sein Logo, `group-title` seine Gruppe |
+| Eine XMLTV-Programmübersicht (optional) | Eine URL oder eine Datei, gzip-komprimiert oder nicht. Ohne sie werden Kanäle ohne Programminformationen aufgelistet |
 
-Diese Seite schreibt die Adresse von rex als `192.168.1.20:32400` und startet das Addon auf dem Rechner von rex.
+Diese Seite schreibt die Adresse von rex als `192.168.1.20:32400` und führt das Addon auf dem Rechner von rex aus.
 
 ## Schritt 1. Das Addon speichern {#step-1-save-the-addon}
 

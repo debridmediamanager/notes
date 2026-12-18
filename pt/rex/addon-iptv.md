@@ -1,18 +1,20 @@
 # Tutorial: um addon de IPTV {#tutorial-an-iptv-addon}
 
-Este tutorial transforma uma playlist de IPTV (M3U) e um guia de programação (XMLTV) em canais de **Live TV** no Plex Web e no Plex para Android. Cada canal mantém o número e o guia. Funciona com canais M3U que usam HLS (`.m3u8`) e com qualquer guia XMLTV que os identifique.
+Este tutorial transforma uma playlist IPTV (M3U) e um guia de programação (XMLTV) em canais **Live TV** no Plex Web e no Plex para Android. Cada canal mantém seu número e seu guia. Funciona com canais M3U que usam HLS (`.m3u8`) e com qualquer guia XMLTV que os identifique.
 
-Ele segue [Criando addons para o rex](addons.md) e a seção dele sobre [TV ao vivo](addons.md#live-tv). Leia primeiro o [tutorial de vídeos caseiros](addon-home-videos.md) se esta for sua primeira vez com um addon. Para esportes ao vivo, use [Live TV com o rex](live-tv.md).
+Tem um login do Xtream Codes? O [IPTV Smarters de jmez11](community-addons.md#rex-iptv-smarters) é baseado neste tutorial e aceita o login do seu provedor.
 
-| Você precisa | Por quê |
+Ele segue [Criando addons para o rex](addons.md) e sua seção [TV ao vivo](addons.md#live-tv). Se esta é sua primeira vez com um addon, leia antes o [tutorial de vídeos caseiros](addon-home-videos.md). Para esportes ao vivo, use [Live TV com o rex](live-tv.md).
+
+| Você precisa de | Por quê |
 |---|---|
-| rex 2026.11.02 ou mais novo, configurado como em [rex com seu próprio app](any-source.md) (passos 1 a 3) e vinculado | Live TV fica nos apps do Plex |
+| rex 2026.11.02 ou mais novo, configurado como em [rex com seu próprio app](any-source.md) (passos 1 a 3) e reivindicado | Live TV está nos apps Plex |
 | FFmpeg onde o rex roda | O rex converte um canal enquanto alguém assiste. Veja [Convertendo vídeo](any-source.md#converting-video-optional) |
-| Python 3.8 ou mais novo e `ffprobe` onde o addon roda | O addon usa só a biblioteca padrão. O `ffprobe` verifica cada canal uma vez por dia |
-| Uma playlist M3U | Uma URL ou um arquivo, com linhas `#EXTINF`. `tvg-id` liga um canal ao guia, `tvg-chno` dá o número, `tvg-logo` o logo e `group-title` o grupo |
-| Um guia XMLTV (opcional) | Uma URL ou um arquivo, compactado em gzip ou não. Sem um, os canais aparecem sem nada no guia |
+| Python 3.8 ou mais novo e `ffprobe` onde o addon roda | O addon usa apenas a biblioteca padrão. O `ffprobe` verifica cada canal uma vez por dia |
+| Uma playlist M3U | Uma URL ou um arquivo, com linhas `#EXTINF`. `tvg-id` liga um canal ao seu guia, `tvg-chno` dá seu número, `tvg-logo` seu logo e `group-title` seu grupo |
+| Um guia XMLTV (opcional) | Uma URL ou um arquivo, compactado ou não. Sem ele, os canais aparecem sem nada no guia |
 
-Esta página escreve o endereço do rex como `192.168.1.20:32400` e roda o addon na máquina do rex.
+Esta página escreve o endereço do rex como `192.168.1.20:32400` e roda o addon na mesma máquina do rex.
 
 ## Passo 1. Salve o addon {#step-1-save-the-addon}
 

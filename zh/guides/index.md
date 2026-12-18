@@ -46,8 +46,9 @@
 ## 为 Plex 应用运行 rex {#rex}
 
 - [安装前阅读 rex 常见问题](../rex/faq.md)
+- [探索 IPTV、本地媒体和网络视频的社区插件](../rex/community-addons.md)
 - 连接[你自己的应用](../rex/any-source.md)、[Stremio 插件](../rex/stremio.md)或 [zurg](../rex/with-zurg.md)
-- 在 [Android 上运行 rex](../rex/android.md)，或在 [Android 和 Google TV 上运行 zurg+rex](../zurg/guides/android.md)
+- 在 Android 上运行 [rex 安卓版](../rex/android.md)，或在 Android 和 Google TV 上运行 [zurg+rex](../zurg/guides/android.md)
 - 添加[直播电视](../rex/live-tv.md)或[音乐](../rex/music.md)
 - [分享 rex](../rex/sharing.md)，或[让应用直接从你的服务商下载](../rex/direct-download.md)
 

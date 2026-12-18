@@ -1,30 +1,32 @@
 # Membangun addon rex {#building-rex-addons}
 
-[rex](https://rex.debridmediamanager.com/id/) menampilkan apa yang dikatakan sumbernya tentang dirinya. Sebuah sumber memberi tahu rex apa saja yang dimilikinya lewat feed API dan menyajikan file-file tersebut saat rex memintanya. rex memperlakukan semua sumber dengan cara yang sama. **Addon** adalah sumber yang kamu tulis sendiri untuk video rumahan, rekaman, katalog Stremio, [musik](#music), atau [saluran live](#live-tv).
+Lihat apa yang dibangun pengembang lain di [Addon komunitas](community-addons.md), dari layanan Xtream Codes sampai pemindai media lokal.
 
-Halaman ini menjelaskan apa yang dibutuhkan rex dari sebuah addon, cara memberi nama item-itemnya, dan aturan-aturan penting. Di akhir, ada [rex-stremio](https://github.com/debridmediamanager/rex-stremio) sebagai contoh satu file.
+[rex](https://rex.debridmediamanager.com/id/) menampilkan apa yang dikatakan sumbernya. Sumber memberi tahu rex apa yang mereka punya lewat API feed, dan menyajikan file saat rex memintanya. rex memperlakukan setiap sumber sama. **Addon** adalah sumber yang Anda tulis sendiri untuk video rumahan, rekaman, katalog Stremio, [musik](#music), atau [saluran langsung](#live-tv).
+
+Halaman ini membahas apa yang dibutuhkan rex dari sebuah addon, cara memberi nama item-itemnya, dan aturan-aturan yang penting. Halaman ini diakhiri dengan [rex-stremio](https://github.com/debridmediamanager/rex-stremio) sebagai contoh satu file.
 
 Sebuah addon melakukan tiga hal:
 
-- **Menyajikan byte-nya.** rex mengambil setiap byte dari addon-mu lewat HTTP saat seseorang menekan play: sebuah file, atau stream tempat rex dialihkan.
-- **Memberi tahu rex apa yang dimilikinya.** Addon mengirim daftar ke rex lewat feed API rex, dan setiap perubahan sesudahnya. rex tidak pernah memindai apa pun.
-- **Memberi nama pada apa yang dibawanya.** Untuk hal-hal yang tidak dikenal agent mana pun, addon-mu mengirim judul, ringkasan, tanggal, dan artwork-nya sendiri. Aplikasi Plex menampilkannya seperti library lainnya.
+- **Menyajikan datanya.** rex mengambil setiap byte dari addon Anda lewat HTTP saat seseorang menekan putar: sebuah file, atau stream tempat rex dialihkan.
+- **Memberi tahu rex apa yang dimilikinya.** Addon mengirim daftar ke rex lewat API feed rex, dan setiap perubahan sesudahnya. rex tidak pernah memindai apa pun.
+- **Memberi nama pada apa yang dibawanya.** Untuk hal-hal yang tidak dikenal agen mana pun, addon Anda mengirim sendiri judul, ringkasan, tanggal, dan artwork. Aplikasi Plex menampilkannya seperti pustaka lainnya.
 
-Jika yang kamu bawa adalah film dan serial yang sudah dikenal Plex (Plex punya id IMDb atau TMDB-nya), kamu sebaiknya memakai [rex dengan aplikasimu sendiri](any-source.md). Dengan cara itu, Plex yang memberi nama dan deskripsi untuk semuanya.
+Jika yang Anda bawa adalah film dan serial yang sudah dikenal Plex (Plex memiliki id IMDb atau TMDB-nya), Anda sebaiknya memakai [rex dengan aplikasi Anda sendiri](any-source.md). Dengan begitu Plex yang memberi nama dan deskripsi untuk semuanya.
 
-Untuk membawa katalog addon Stremio-mu ke rex, kamu tidak perlu menulis apa pun: rex-stremio sudah siap pakai. Kamu tinggal menempelkan tautan addon-mu di halaman pengaturannya dan mencentang katalog yang kamu mau.
+Untuk membawa katalog addon Stremio Anda ke rex, Anda tidak perlu menulis apa pun: rex-stremio sudah siap pakai. Anda cukup menempelkan tautan addon Anda di halaman pengaturannya dan mencentang katalog yang Anda inginkan.
 
-Kalau kamu tidak ingin menulis dan menjalankan server, kamu sebaiknya memakai addon JavaScript untuk [rex-addons](https://github.com/debridmediamanager/rex-addons): sebuah `manifest.json` dan sebuah `main.js`, dibagikan lewat repositori git, dan juga berjalan di [aplikasi Android zurg+rex](../zurg/guides/android.md). Addon ini berjalan di sandbox yang hanya bisa mengakses situs web yang tercantum di dalamnya dan tidak bisa membaca file-mu, jadi cocok untuk hal-hal yang ada di internet, bukan folder di disk-mu. [Menulis addon](https://github.com/debridmediamanager/rex-addons/blob/main/docs/writing-addons.md) menjelaskan caranya. Addon di halaman ini bisa ditulis dengan bahasa apa pun, menyajikan file-mu sendiri, dan melakukan apa pun yang kamu butuhkan.
+Jika Anda tidak ingin menulis dan menjalankan server, Anda bisa memakai addon JavaScript untuk [rex-addons](https://github.com/debridmediamanager/rex-addons) sebagai gantinya: sebuah `manifest.json` dan `main.js`, dibagikan lewat repositori git, dan juga berjalan di [aplikasi Android zurg+rex](../zurg/guides/android.md). Addon ini berjalan dalam sandbox yang hanya bisa menjangkau situs web yang dicantumkannya dan tidak bisa membaca file Anda, sehingga cocok untuk hal-hal di internet, bukan folder di disk Anda. [Menulis addon](https://github.com/debridmediamanager/rex-addons/blob/main/docs/writing-addons.md) menjelaskan caranya. Addon di halaman ini bisa ditulis dalam bahasa apa pun, menyajikan file Anda sendiri, dan melakukan apa pun yang Anda butuhkan.
 
-**Mau mulai dari kode yang sudah jalan?** Tiga tutorial masing-masing membangun addon lengkap dalam satu file Python, hanya memakai standard library, dan menjelaskan fungsi tiap bagiannya:
+**Lebih suka mulai dari kode yang sudah berjalan?** Tiga tutorial masing-masing membangun addon lengkap dalam satu file Python, hanya memakai pustaka standar, dan menjelaskan fungsi setiap bagiannya:
 
 | Tutorial | Membawa ke rex |
 |---|---|
-| [Video rumahan](addon-home-videos.md) | Sebuah folder berisi video-mu sendiri, sebagai library dengan judul, tanggal, dan poster yang diambil dari video |
+| [Video rumahan](addon-home-videos.md) | Sebuah folder berisi video Anda sendiri, sebagai pustaka dengan judul, tanggal, dan poster yang dipotong dari video |
 | [Musik](addon-music.md) | Sebuah folder berisi album, dinamai oleh Plex lewat MusicBrainz, dengan lirik |
 | [IPTV](addon-iptv.md) | Sebuah playlist M3U dan panduan XMLTV-nya, sebagai saluran Live TV dengan panduan |
 
-Halaman ini menjelaskan setiap langkah yang diambil tutorial-tutorial tersebut. [Lebih banyak dari addon-mu](addon-more.md) menambahkan subtitle, trailer, chapter, koleksi, playlist, dan lainnya.
+Halaman ini menjelaskan setiap langkah yang diambil tutorial-tutorial tersebut. [Lebih banyak dari addon Anda](addon-more.md) menambahkan subtitle, trailer, bab, koleksi, playlist, dan lainnya.
 
 ## Sebelum kamu mulai {#before-you-start}
 

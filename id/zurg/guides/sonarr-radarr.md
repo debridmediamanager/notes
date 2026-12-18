@@ -62,7 +62,7 @@ Buka dashboard zurg, klik **Config**, lalu scroll ke **\_\_magic\_\_ & Download 
 
 ![Blok __magic__ dan download clients di halaman config](../../assets/sonarr-radarr/40-zurg-config-magic-sabnzbd.webp)
 
-Kosongkan **SABnzbd Completed Directory** kecuali *arr kamu me-mount zurg di lokasi yang berbeda dari tempat zurg berjalan. Lihat [langkah 8](#8-if-your-arr-is-in-docker). Chip oranye **Restart Required** itu benar. Tidak ada yang di sini berlaku sampai zurg di-restart.
+Kosongkan **SABnzbd Completed Directory** kecuali *arr kamu me-mount zurg di lokasi yang berbeda dari lokasi zurg me-mount-nya. Lihat [langkah 8](#8-if-your-arr-is-in-docker). Chip oranye **Restart Required** itu benar. Tidak ada yang di sini berlaku sampai zurg di-restart.
 
 ### Opsi B — `config.yml` {#option-b--configyml}
 
@@ -597,7 +597,7 @@ Masih buntu? Tanyakan di forum **zurg-support** di [Discord](https://discord.com
 
 | Path | Apa isinya |
 |---|---|
-| `nzbs/<name>.nzb` | NZB-nya sendiri, dinamai sekali dan tidak pernah diganti namanya. Backend Usenet mengambil identitas rilis dari nama file ini, jadi kalau diganti namanya, rilisnya jadi yatim dan semua placement yang dibuat darinya ikut bermasalah. |
+| `nzbs/<name>.nzb` | NZB-nya sendiri, dinamai sekali dan tidak pernah diganti namanya. Backend Usenet mengambil identitas rilis dari nama file ini, jadi kalau diganti namanya, rilisnya jadi yatim dan semua placement yang dibuat darinya ikut jadi yatim. |
 | `data/sabnzbd-jobs.json` | NZB mana saja yang sudah di-grab, di kategori apa, dan kapan. |
 | `data/sabnzbd-apikey` | API key yang dibuat otomatis. Tidak ditulis kalau `sabnzbd.api_key` sudah diisi. |
 | `data/magic.json` | Tabel `__magic__` berisi setiap placement dan tombstone yang dibuat oleh impor. |

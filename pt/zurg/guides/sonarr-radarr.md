@@ -390,7 +390,7 @@ O petabyte é o zurg reportando um sistema de arquivos virtual, não um disco. I
 
 Não recebi nenhum texto para traduzir. Envie o trecho em inglês que você quer que eu traduza.
 
-### Grab it
+### Faça o grab {#grab-it}
 
 Abra um filme (ou um episódio), clique em **Interactive Search** e escolha um lançamento.
 
@@ -531,7 +531,7 @@ Medido em 2026-10-10 com o Radarr 6.3, usando `addfile` e `addurl`, inclusive co
 
 Obrigado ao **.telmen** no Discord por perguntar como fazer isso com Usenet.
 
-## Assistindo pelo lado do zurg {#watching-from-zurgs-side}
+## Acompanhando pelo lado do zurg {#watching-from-zurgs-side}
 
 O page `/magic/` do zurg lista cada NZB que o endpoint já recebeu. O Sonarr e o Radarr removem os jobs que pegaram, e o registro é mantido por uma semana depois disso, para que uma consulta que coincida com uma exclusão responda igual duas vezes. Um job **Failed** ou **Stuck** (na fila há mais de uma hora) que nenhum cliente vai remover, por exemplo depois que você para de usar o zurg como cliente de download, pode ser limpo aqui segurando o botão **Clear**. Limpar um deles apaga o NZB dele, a menos que uma importação ainda o use.
 

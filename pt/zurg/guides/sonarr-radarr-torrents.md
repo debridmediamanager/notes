@@ -366,7 +366,7 @@ zurg{8amax}:    1.0P     0  1.0P   0% /mnt/zurg_qbt
 
 Adicione um item, faça o grab dele manualmente e acompanhe tudo até o fim. Tudo abaixo é um grab real feito com a configuração acima: *Ghost in the Shell (1995)*, pego manualmente de um indexador.
 
-### Grab it
+### Faça o grab {#grab-it}
 
 Abra o filme, clique em **Interactive Search** e escolha um lançamento.
 

@@ -466,7 +466,7 @@ Ese es una descarga de Sonarr: un episodio bajado de la misma forma e importado 
 
 ![Historial de Sonarr con el detalle del episodio importado expandido](../../assets/sonarr-radarr-torrents/52-sonarr-history.webp)
 
-Los mismos dos eventos del historial, la misma importación por renombrado, y una cola que se vacía en cuanto se completa la importación: un lanzamiento en caché pasa de grab a importado en unos pocos segundos, por eso aquí no hay ninguna captura a mitad de la descarga.
+Los mismos dos eventos del historial, la misma importación por renombrado, y una cola que se vacía en cuanto se completa la importación: un lanzamiento en caché pasa de capturado a importado en unos pocos segundos, por eso aquí no hay ninguna captura a mitad de la descarga.
 
 ## 10. Prowlarr, descargas manuales {#10-prowlarr-manual-grabs}
 

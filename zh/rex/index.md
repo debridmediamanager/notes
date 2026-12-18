@@ -6,13 +6,14 @@
 
 ## 选择来源 {#sources}
 
-rex 可在 Linux、macOS 和 Windows 上运行。请根据你的媒体库来源选择对应的指南。
+rex 可在 Linux、macOS 和 Windows 上运行。请根据为你的媒体库提供内容的来源,选择对应的指南。
 
-- [你自己的应用](any-source.md)通过 feed API 发送媒体库信息,并通过 HTTP 提供文件。
-- [Stremio 插件](stremio.md)通过 rex-stremio 提供目录和流媒体源。
-- [zurg](with-zurg.md)提供 debrid 或 Usenet 媒体库。
+- [社区插件](community-addons.md) 可接入 IPTV 频道、本地文件和网络视频。
+- [你自己的应用](any-source.md) 通过 feed API 发送媒体库信息,并通过 HTTP 提供文件。
+- [Stremio 插件](stremio.md) 通过 rex-stremio 提供目录和流媒体源。
+- [zurg](with-zurg.md) 提供 debrid 或 Usenet 媒体库。
 
-在 Linux 上运行 Docker?[你自己的应用](any-source.md#run-rex-in-docker)和 [zurg](with-zurg.md#run-rex-in-docker)指南都包含 Compose 示例。
+在 Linux 上运行 Docker?[你自己的应用](any-source.md#run-rex-in-docker) 和 [zurg](with-zurg.md#run-rex-in-docker) 指南都附有 Compose 示例。
 
 ## 在 Android 上运行 rex {#run-rex-on-android}
 

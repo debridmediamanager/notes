@@ -1,30 +1,32 @@
 # 构建 rex 插件 {#building-rex-addons}
 
-[rex](https://rex.debridmediamanager.com/zh/) 会根据来源告诉它的信息来展示内容。来源通过 feed API 告诉 rex 它有哪些内容，并在 rex 请求时提供文件。rex 对所有来源一视同仁。**addon** 是你为家庭视频、录像、Stremio 目录、[音乐](#music)或[直播频道](#live-tv)自己写的来源。
+请参阅 [社区插件](community-addons.md) 了解其他开发者构建的内容，从 Xtream Codes 服务到本地媒体扫描器，应有尽有。
 
-本页介绍 rex 对 addon 的要求、如何为条目命名，以及几条关键规则。最后以 [rex-stremio](https://github.com/debridmediamanager/rex-stremio) 作为单文件示例结束。
+[rex](https://rex.debridmediamanager.com/zh/) 会展示其来源告诉它的内容。来源通过 feed API 告诉 rex 它拥有什么，并在 rex 请求时提供文件。rex 对所有来源一视同仁。**插件（addon）** 则是你为家庭视频、录像、Stremio 目录、[音乐](#music) 或 [直播频道](#live-tv) 自行编写的来源。
 
-addon 做三件事：
+本页介绍 rex 对插件的要求、如何为条目命名，以及几条关键规则。最后会以 [rex-stremio](https://github.com/debridmediamanager/rex-stremio) 作为单文件示例收尾。
 
-- **提供文件内容。** 有人点击播放时，rex 会通过 HTTP 从你的 addon 获取每个字节：可能是一个文件，也可能是 rex 被重定向到的一个流。
-- **告诉 rex 它有哪些内容。** 它通过 rex 的 feed API 发送一份列表，之后的每次变动也都会发送。rex 从不扫描任何东西。
-- **为它提供的内容命名。** 对于没有任何 agent 认识的内容，你的 addon 会自己提供标题、简介、日期和封面图。Plex 应用会像显示其他媒体库一样显示这些内容。
+插件做三件事：
 
-如果你要提供的是 Plex 已经认识的电影和剧集（它有这些内容的 IMDb 或 TMDB id），那么你更适合使用 [rex 搭配你自己的应用](any-source.md)。这样 Plex 会为你完成所有命名和描述。
+- **提供文件内容。** 有人点击播放时，rex 会通过 HTTP 从你的插件获取每一个字节：文件本身，或 rex 被重定向到的流。
+- **告诉 rex 它有什么。** 插件通过 rex 的 feed API 向 rex 发送列表，之后每次变化也都发送。rex 从不自行扫描任何东西。
+- **为它带来的内容命名。** 对于没有任何元数据代理认识的内容，插件自己发送标题、简介、日期和封面图。Plex 应用会像显示其他媒体库一样展示它们。
 
-如果你想把 Stremio addon 的目录接入 rex，那么无需编写任何代码，rex-stremio 已经现成可用。你只需在它的设置页面粘贴 addon 的链接，然后勾选你想要的目录即可。
+如果你带来的是 Plex 已经认识的电影和剧集（它有这些内容的 IMDb 或 TMDB ID），那你更适合使用 [rex 配合你自己的应用](any-source.md)：这样 Plex 会为你完成所有命名和描述。
 
-如果你不想编写和运行服务器，可以改用 [rex-addons](https://github.com/debridmediamanager/rex-addons) 的 JavaScript addon：由一个 `manifest.json` 和一个 `main.js` 组成，通过 git 仓库分享，并且也能在 [zurg+rex Android 应用](../zurg/guides/android.md)中运行。它运行在沙箱中，只能访问其清单中列出的网站，无法读取你的文件，因此适合互联网上的内容，而不适合你磁盘上的文件夹。[编写 addon](https://github.com/debridmediamanager/rex-addons/blob/main/docs/writing-addons.md) 一文介绍了具体做法。本页中的 addon 可以使用任何语言编写，可以提供你自己的文件，也能做你需要的任何事情。
+如果你想把 Stremio 插件的目录接入 rex，无需编写任何代码：rex-stremio 已经现成可用。你只需在其设置页面粘贴插件链接，并勾选你想要的目录即可。
 
-**想直接从可运行的代码开始？** 以下三个教程各自用一个 Python 文件构建一个完整的 addon，只使用标准库，并说明每个部分的作用：
+如果你不想编写和运行服务器，可以考虑使用 [rex-addons](https://github.com/debridmediamanager/rex-addons) 的 JavaScript 插件：只需一个 `manifest.json` 和一个 `main.js`，通过 git 仓库分享，并且也能在 [zurg+rex 安卓应用](../zurg/guides/android.md) 中运行。它运行在沙盒中，只能访问其清单中列出的网站，无法读取你的文件，因此适合互联网上的内容，而不适合磁盘上的文件夹。[编写插件](https://github.com/debridmediamanager/rex-addons/blob/main/docs/writing-addons.md) 一文介绍了具体做法。本页中的插件可以使用任何语言编写，提供你自己的文件，并执行你需要的任何操作。
 
-| 教程 | 接入 rex 的内容 |
+**想直接从可用的代码开始？** 以下三个教程各自用一个 Python 文件（仅使用标准库）构建一个完整的插件，并说明每个部分的作用：
+
+| 教程 | 带入 rex 的内容 |
 |---|---|
-| [家庭视频](addon-home-videos.md) | 你自己的一个视频文件夹，作为媒体库提供标题、日期，以及从视频中截取的海报 |
+| [家庭视频](addon-home-videos.md) | 你自己的视频文件夹，作为一个媒体库，包含标题、日期，以及从视频中截取的海报 |
 | [音乐](addon-music.md) | 一个专辑文件夹，由 Plex 通过 MusicBrainz 命名，并附带歌词 |
-| [IPTV](addon-iptv.md) | 一个 M3U 播放列表及其 XMLTV 节目指南，作为带节目指南的 Live TV 频道 |
+| [IPTV](addon-iptv.md) | 一个 M3U 播放列表及其 XMLTV 节目指南，作为带有节目指南的 Live TV 频道 |
 
-本页会解释这些教程中的每一步。[你的 addon 的更多功能](addon-more.md)补充了字幕、预告片、章节、合集、播放列表等其他内容。
+本页解释了这些教程所涉及的每一步。[插件的更多功能](addon-more.md) 则介绍字幕、预告片、章节、合集、播放列表等其他功能。
 
 ## 开始之前 {#before-you-start}
 

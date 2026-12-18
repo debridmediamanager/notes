@@ -6,10 +6,11 @@ Lisez la [FAQ](faq.md) avant d'installer, ou découvrez [à quoi ressemble une b
 
 ## Choisir une source {#sources}
 
-rex fonctionne sous Linux, macOS et Windows. Choisissez le guide correspondant à la source qui fournit votre bibliothèque.
+rex fonctionne sous Linux, macOS et Windows. Choisissez le guide correspondant à la source qui alimente votre bibliothèque.
 
-- [Votre propre application](any-source.md) envoie les détails de la bibliothèque via l'API de flux et sert les fichiers en HTTP.
-- [Addons Stremio](stremio.md) fournissent les catalogues et les flux via rex-stremio.
+- [Addons communautaires](community-addons.md) apportent des chaînes IPTV, des fichiers locaux et des vidéos web.
+- [Votre propre application](any-source.md) envoie les informations de la bibliothèque via l'API de flux et diffuse les fichiers en HTTP.
+- [Addons Stremio](stremio.md) fournissent des catalogues et des flux via rex-stremio.
 - [zurg](with-zurg.md) fournit une bibliothèque debrid ou Usenet.
 
 Vous utilisez Docker sous Linux ? Les guides [votre propre application](any-source.md#run-rex-in-docker) et [zurg](with-zurg.md#run-rex-in-docker) incluent des exemples Compose.

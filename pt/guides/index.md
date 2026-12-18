@@ -46,6 +46,7 @@
 ## Rodar o rex para apps do Plex {#rex}
 
 - [Leia o FAQ do rex](../rex/faq.md) antes de instalar
+- [Explore addons da comunidade para IPTV, mídia local e vídeo na web](../rex/community-addons.md)
 - Conecte [seu próprio app](../rex/any-source.md), [addons do Stremio](../rex/stremio.md) ou [zurg](../rex/with-zurg.md)
 - Execute o [rex para Android](../rex/android.md) ou o [zurg+rex para Android e Google TV](../zurg/guides/android.md)
 - Adicione [TV ao vivo](../rex/live-tv.md) ou [música](../rex/music.md)

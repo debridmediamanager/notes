@@ -6,13 +6,14 @@ Antes de instalar, [leia o FAQ](faq.md) ou veja [como fica uma biblioteca debrid
 
 ## Escolha uma fonte {#sources}
 
-rex roda em Linux, macOS e Windows. Escolha o guia da fonte que fornece a sua biblioteca.
+rex roda em Linux, macOS e Windows. Escolha o guia da fonte que fornece sua biblioteca.
 
-- [Seu próprio app](any-source.md) envia os detalhes da biblioteca pela API de feed e entrega os arquivos via HTTP.
-- [Addons do Stremio](stremio.md) fornecem catálogos e streams através do rex-stremio.
+- [Addons da comunidade](community-addons.md) trazem canais de IPTV, arquivos locais e vídeos da web.
+- [Seu próprio app](any-source.md) envia os detalhes da biblioteca pela API de feed e serve os arquivos via HTTP.
+- [Addons do Stremio](stremio.md) fornecem catálogos e streams pelo rex-stremio.
 - [zurg](with-zurg.md) fornece uma biblioteca debrid ou Usenet.
 
-Rodando Docker no Linux? Os guias de [seu próprio app](any-source.md#run-rex-in-docker) e de [zurg](with-zurg.md#run-rex-in-docker) incluem exemplos de Compose.
+Usando Docker no Linux? Os guias [seu próprio app](any-source.md#run-rex-in-docker) e [zurg](with-zurg.md#run-rex-in-docker) incluem exemplos de Compose.
 
 ## Execute o rex no Android {#run-rex-on-android}
 

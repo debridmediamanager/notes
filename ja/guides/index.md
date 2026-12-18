@@ -45,11 +45,12 @@
 
 ## Plex アプリ向けに rex を動かす {#rex}
 
-- [rex のFAQ](../rex/faq.md)を読んでから、インストールしてください
-- [お使いのアプリ](../rex/any-source.md)、[Stremioアドオン](../rex/stremio.md)、または[zurg](../rex/with-zurg.md)に接続します
-- [Android 版 rex](../rex/android.md)、または[zurg+rex の Android と Google TV 向け](../zurg/guides/android.md)を起動します
-- [ライブTV](../rex/live-tv.md)や[音楽](../rex/music.md)を追加します
-- [rex を共有](../rex/sharing.md)するか、[アプリにプロバイダーから直接ダウンロード](../rex/direct-download.md)させます
+- [インストール前に rex FAQ](../rex/faq.md) をお読みください
+- [IPTV、ローカルメディア、Web 動画向けのコミュニティアドオン](../rex/community-addons.md) を探す
+- [お使いのアプリ](../rex/any-source.md)、[Stremio アドオン](../rex/stremio.md)、または [zurg](../rex/with-zurg.md) に接続する
+- [Android 版 rex](../rex/android.md) または [zurg+rex の Android と Google TV 向け](../zurg/guides/android.md) を実行する
+- [ライブ TV](../rex/live-tv.md) や [音楽](../rex/music.md) を追加する
+- [rex を共有する](../rex/sharing.md) か、アプリに[プロバイダーから直接ダウンロード](../rex/direct-download.md) させる
 
 ## 検索とリクエストを自動化する {#automation}
 

@@ -8,7 +8,8 @@ Sebelum memasang, [baca FAQ](faq.md) dulu, atau lihat [tampilan library debrid d
 
 rex berjalan di Linux, macOS, dan Windows. Pilih panduan sesuai sumber yang menyediakan pustaka Anda.
 
-- [Aplikasi Anda sendiri](any-source.md) mengirim detail pustaka melalui feed API dan menyajikan file melalui HTTP.
+- [Addon komunitas](community-addons.md) membawa saluran IPTV, file lokal, dan video web.
+- [Aplikasi Anda sendiri](any-source.md) mengirim detail pustaka lewat feed API dan menyajikan file melalui HTTP.
 - [Addon Stremio](stremio.md) menyediakan katalog dan stream melalui rex-stremio.
 - [zurg](with-zurg.md) menyediakan pustaka debrid atau Usenet.
 

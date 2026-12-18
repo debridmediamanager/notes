@@ -535,7 +535,7 @@ rex 每次启动都会打印这些。如果之后出现 `heartbeat failed` 或 `
 
 ## Sonarr、Radarr 和 Bazarr（可选） {#sonarr-radarr-and-bazarr-optional}
 
-rex 不需要挂载，但 Sonarr 和 Radarr 需要：它们会导入到 zurg 的挂载点下的 `__magic__` 中。按照 [Sonarr 和 Radarr 用于 torrents](../zurg/guides/sonarr-radarr-torrents.md) 或 [for Usenet](../zurg/guides/sonarr-radarr.md) 的说明，将它们与 zurg 配置在一起即可；它们获取的内容会像其他内容一样经由 zurg 到达 rex。Bazarr 保存在这些导入文件旁边的字幕，约一分钟内就会出现在 rex 中：[用 Bazarr 获取字幕](../zurg/guides/subtitles.md)。一个 zurg 可以把你的debrid账户和 Usenet 放在同一个库里（[Usenet](../zurg/guides/usenet.md)），同一部电影的两个副本在 rex 中会被视为一个标题，每个副本对应一个版本。
+rex 不需要挂载，但 Sonarr 和 Radarr 需要：它们会导入到 zurg 的挂载点下的 `__magic__` 中。按照 [Sonarr 和 Radarr 用于种子](../zurg/guides/sonarr-radarr-torrents.md) 或 [for Usenet](../zurg/guides/sonarr-radarr.md) 的说明，将它们与 zurg 配置在一起即可；它们获取的内容会像其他内容一样经由 zurg 到达 rex。Bazarr 保存在这些导入文件旁边的字幕，约一分钟内就会出现在 rex 中：[用 Bazarr 获取字幕](../zurg/guides/subtitles.md)。一个 zurg 可以把你的debrid账户和 Usenet 放在同一个库里（[Usenet](../zurg/guides/usenet.md)），同一部电影的两个副本在 rex 中会被视为一个标题，每个副本对应一个版本。
 
 ## 视频转码（可选） {#converting-video-optional}
 

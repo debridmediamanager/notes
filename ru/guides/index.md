@@ -46,10 +46,11 @@
 ## Запуск rex для приложений Plex {#rex}
 
 - [Прочитайте FAQ по rex](../rex/faq.md) перед установкой
-- Подключите [своё приложение](../rex/any-source.md), [дополнения Stremio](../rex/stremio.md) или [zurg](../rex/with-zurg.md)
+- [Изучите аддоны сообщества для IPTV, локальных медиа и веб-видео](../rex/community-addons.md)
+- Подключите [своё приложение](../rex/any-source.md), [аддоны Stremio](../rex/stremio.md) или [zurg](../rex/with-zurg.md)
 - Запустите [rex для Android](../rex/android.md) или [zurg+rex для Android и Google TV](../zurg/guides/android.md)
 - Добавьте [ТВ в прямом эфире](../rex/live-tv.md) или [музыку](../rex/music.md)
-- [Поделитесь rex](../rex/sharing.md) или [позвольте приложениям загружать напрямую у вашего провайдера](../rex/direct-download.md)
+- [Поделитесь rex](../rex/sharing.md) или [разрешите приложениям загружать напрямую у вашего провайдера](../rex/direct-download.md)
 
 ## Автоматизация поиска и запросов {#automation}
 

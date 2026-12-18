@@ -1,20 +1,20 @@
 # チュートリアル：IPTV アドオン {#tutorial-an-iptv-addon}
 
-このチュートリアルでは、IPTV のプレイリスト（M3U）と番組表（XMLTV）を、Plex Web と
-Plex for Android の **Live TV** チャンネルに変換します。各チャンネルは、番号と番組表をそのまま保ちます。
-HLS（`.m3u8`）を使う M3U チャンネルと、それを名前で指定している XMLTV 番組表であれば動作します。
+このチュートリアルでは、IPTVのプレイリスト（M3U）と番組表（XMLTV）を、Plex WebとPlex for Androidの**ライブTV**チャンネルに変換します。各チャンネルはチャンネル番号と番組表を保持します。`.m3u8`のHLSを使うM3Uチャンネルと、それらを指定するXMLTV番組表のどちらにも対応しています。
 
-このページは [rex アドオンの作り方](addons.md) と、その [ライブ TV](addons.md#live-tv) のセクションに沿って進みます。アドオンを初めて作るなら、先に [ホームビデオのチュートリアル](addon-home-videos.md) を読んでください。ライブスポーツの場合は [rex での Live TV](live-tv.md) を使ってください。
+Xtream Codesのログイン情報をお持ちですか？ [IPTV Smarters by jmez11](community-addons.md#rex-iptv-smarters)はこのチュートリアルをもとに作られており、プロバイダーのログイン情報に対応しています。
+
+このチュートリアルは[rexアドオンの作り方](addons.md)とその[ライブTV](addons.md#live-tv)のセクションに沿っています。アドオンを初めて作る場合は、先に[ホームビデオのチュートリアル](addon-home-videos.md)を読んでください。ライブスポーツを扱う場合は[rexでライブTV](live-tv.md)を使ってください。
 
 | 必要なもの | 理由 |
 |---|---|
-| rex 2026.11.02 以降。[独自アプリでの rex](any-source.md) の手順 1〜3 のとおりにセットアップし、claim 済みであること | Live TV は Plex アプリで使えるため |
-| rex が動いているマシンの FFmpeg | 誰かがチャンネルを視聴しているときに、rex がそのチャンネルを変換します。[動画の変換](any-source.md#converting-video-optional) を参照してください |
-| アドオンを動かすマシンの Python 3.8 以降と `ffprobe` | アドオンは標準ライブラリだけを使います。`ffprobe` は各チャンネルを 1 日 1 回チェックします |
-| M3U プレイリスト | URL またはファイル。`#EXTINF` 行を含むこと。`tvg-id` でチャンネルを番組表に紐付け、`tvg-chno` で番号、`tvg-logo` でロゴ、`group-title` でグループを指定します |
-| XMLTV 番組表（任意） | URL またはファイル。gzip 圧縮されていてもいなくても使えます。ない場合、チャンネルは番組表なしで並びます |
+| rex 2026.11.02以降。[rexを自分のアプリで使う](any-source.md)の手順1から3までに従って設定し、claim済みであること | ライブTVはPlexのアプリに含まれています |
+| rexを実行する場所にFFmpeg | 誰かがチャンネルを見ているあいだ、rexがチャンネルを変換します。[動画の変換](any-source.md#converting-video-optional)を参照してください |
+| アドオンを実行する場所にPython 3.8以降と`ffprobe` | アドオンは標準ライブラリだけで動きます。`ffprobe`は各チャンネルを1日1回確認します |
+| M3Uプレイリスト | URLまたはファイルで、`#EXTINF`行を含むこと。`tvg-id`はチャンネルと番組表を結び付け、`tvg-chno`はチャンネル番号、`tvg-logo`はロゴ、`group-title`はグループを指定します |
+| XMLTV番組表（任意） | URLまたはファイルで、gzip圧縮されていてもいなくても構いません。番組表がない場合、チャンネルは番組表なしで表示されます |
 
-このページでは rex のアドレスを `192.168.1.20:32400` と書き、アドオンは rex のマシン上で実行するものとします。
+このページでは、rexのアドレスを`192.168.1.20:32400`と書き、アドオンはrexのマシン上で実行するものとします。
 
 ## ステップ 1. アドオンを保存する {#step-1-save-the-addon}
 

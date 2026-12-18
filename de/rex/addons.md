@@ -1,26 +1,28 @@
 # Eigene rex-Addons bauen {#building-rex-addons}
 
-[rex](https://rex.debridmediamanager.com/de/) zeigt das, was seine Quellen ihm über deren Inhalte erzählen. Eine Quelle teilt rex über die Feed-API mit, was sie hat, und liefert die Dateien, wenn rex sie anfordert. rex behandelt jede Quelle gleich. Ein **Addon** ist eine Quelle, die du selbst schreibst, etwa für Heimvideos, Aufnahmen, Stremio-Kataloge, [Musik](#music) oder [Live-Kanäle](#live-tv).
+Schau dir an, was andere Entwickler in [Community-Addons](community-addons.md) gebaut haben, von einem Xtream-Codes-Dienst bis zu einem lokalen Medienscanner.
+
+[rex](https://rex.debridmediamanager.com/de/) zeigt an, was seine Quellen ihm über ihren Inhalt sagen. Eine Quelle teilt rex über die Feed-API mit, was sie hat, und liefert die Dateien, sobald rex sie anfordert. rex behandelt jede Quelle gleich. Ein **Addon** ist eine Quelle, die du selbst schreibst, etwa für Heimvideos, Aufnahmen, Stremio-Kataloge, [Musik](#music) oder [Live-Kanäle](#live-tv).
 
 Diese Seite zeigt, was rex von einem Addon braucht, wie du seine Einträge benennst und welche Regeln wichtig sind. Am Ende steht [rex-stremio](https://github.com/debridmediamanager/rex-stremio) als Beispiel in einer einzigen Datei.
 
-Ein Addon macht drei Dinge:
+Ein Addon erledigt drei Dinge:
 
-- **Liefert die Daten.** rex holt jedes Byte über HTTP von deinem Addon, sobald jemand auf Play drückt: eine Datei oder einen Stream, auf den rex weitergeleitet wird.
-- **Sagt rex, was es hat.** Es schickt rex eine Liste über die Feed-API von rex und danach jede Änderung. rex scannt nie selbst etwas.
-- **Benennt, was es mitbringt.** Bei Inhalten, die kein Agent kennt, schickt dein Addon Titel, Beschreibung, Datum und Artwork selbst mit. Plex-Apps zeigen sie wie jede andere Bibliothek.
+- **Liefert die Bytes.** rex holt jedes Byte über HTTP von deinem Addon, sobald jemand auf Abspielen drückt: eine Datei oder einen Stream, zu dem rex weitergeleitet wird.
+- **Sagt rex, was es hat.** Es schickt rex eine Liste über die Feed-API von rex und danach jede Änderung. rex scannt nie selbst.
+- **Benennt, was es mitbringt.** Für Dinge, die kein Agent kennt, schickt dein Addon Titel, Beschreibung, Datum und Artwork selbst. Plex-Apps zeigen sie wie jede andere Bibliothek.
 
-Wenn du Filme und Serien mitbringst, die Plex schon kennt (es hat deren IMDb- oder TMDB-IDs), brauchst du stattdessen [rex mit deiner eigenen App](any-source.md). Plex benennt und beschreibt dann alles für dich.
+Wenn du Filme und Serien mitbringst, die Plex bereits kennt (es hat deren IMDb- oder TMDB-IDs), brauchst du stattdessen [rex mit deiner eigenen App](any-source.md). Plex benennt und beschreibt dann alles für dich.
 
-Um die Kataloge deiner Stremio-Addons in rex zu holen, musst du nichts schreiben: rex-stremio ist fertig. Du fügst die Links deiner Addons auf der Einstellungsseite ein und setzt Haken bei den Katalogen, die du willst.
+Um die Kataloge deiner Stremio-Addons in rex zu bringen, musst du nichts schreiben: rex-stremio ist fertig. Du fügst die Links deiner Addons auf der Einstellungsseite ein und markierst die Kataloge, die du willst.
 
-Wenn du keinen Server schreiben und betreiben möchtest, nimm stattdessen ein JavaScript-Addon für [rex-addons](https://github.com/debridmediamanager/rex-addons): eine `manifest.json` und eine `main.js`, geteilt über ein Git-Repository. Es läuft auch in der [zurg+rex Android-App](../zurg/guides/android.md). Es läuft in einer Sandbox, die nur die Websites erreicht, die es auflistet, und deine Dateien nicht lesen kann. Es eignet sich also für Inhalte aus dem Internet, nicht für einen Ordner auf deiner Festplatte. [Ein Addon schreiben](https://github.com/debridmediamanager/rex-addons/blob/main/docs/writing-addons.md) zeigt, wie. Die Addons auf dieser Seite können in jeder Sprache geschrieben sein, deine eigenen Dateien ausliefern und alles tun, was du brauchst.
+Wenn du keinen Server schreiben und betreiben möchtest, brauchst du stattdessen ein JavaScript-Addon für [rex-addons](https://github.com/debridmediamanager/rex-addons): eine `manifest.json` und eine `main.js`, geteilt über ein Git-Repository. Es läuft auch in der [zurg+rex-Android-App](../zurg/guides/android.md). Es läuft in einer Sandbox, die nur die Websites erreicht, die es auflistet, und deine Dateien nicht lesen kann. Es eignet sich daher für Inhalte aus dem Internet, nicht für einen Ordner auf deiner Festplatte. [Ein Addon schreiben](https://github.com/debridmediamanager/rex-addons/blob/main/docs/writing-addons.md) zeigt, wie. Die Addons auf dieser Seite können in beliebiger Sprache geschrieben sein, eigene Dateien ausliefern und alles tun, was du brauchst.
 
 **Lieber mit funktionierendem Code anfangen?** Drei Tutorials bauen jeweils ein vollständiges Addon in einer einzigen Python-Datei, nur mit der Standardbibliothek, und erklären, was jeder Teil macht:
 
-| Tutorial | Bringt in rex |
+| Tutorial | Bringt nach rex |
 |---|---|
-| [Heimvideos](addon-home-videos.md) | Einen Ordner mit deinen eigenen Videos, als Bibliothek mit Titeln, Daten und Postern aus den Videos |
+| [Heimvideos](addon-home-videos.md) | Einen Ordner mit eigenen Videos, als Bibliothek mit Titeln, Daten und aus den Videos geschnittenen Postern |
 | [Musik](addon-music.md) | Einen Ordner mit Alben, die Plex über MusicBrainz benennt, mit Liedtexten |
 | [IPTV](addon-iptv.md) | Eine M3U-Playlist und ihren XMLTV-Guide, als Live-TV-Kanäle mit Programmübersicht |
 

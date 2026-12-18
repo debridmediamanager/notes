@@ -4,6 +4,8 @@ This tutorial turns an IPTV playlist (M3U) and TV guide (XMLTV) into **Live TV**
 Plex for Android. Each channel keeps its number and guide. It works with M3U channels that use HLS (`.m3u8`)
 and any XMLTV guide that names them.
 
+Have an Xtream Codes login? [IPTV Smarters by jmez11](community-addons.md#rex-iptv-smarters) builds on this tutorial and accepts your provider login.
+
 It follows [Building rex addons](addons.md) and its [Live TV](addons.md#live-tv) section. Read the
 [home videos tutorial](addon-home-videos.md) first if this is your first addon. For live sports use
 [Live TV with rex](live-tv.md).

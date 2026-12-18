@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850431254274">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850947361201">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Tutorial: un complemento de IPTV | DMM + zurg + rex</title>
     <meta name="title" content="Tutorial: un complemento de IPTV | DMM + zurg + rex">
-    <meta name="description" content="Este tutorial convierte una lista de IPTV (M3U) y una guía de TV (XMLTV) en canales de Live TV en Plex Web y Plex para Android. Cada canal conserva su número y su guía.">
+    <meta name="description" content="Este tutorial convierte una lista de reproducción IPTV (M3U) y una guía de programación (XMLTV) en canales de TV en directo en Plex Web y Plex para Android. Cada canal mantiene su número y su guía.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/es/rex/addon-iptv/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://notes.debridmediamanager.com/es/rex/addon-iptv/">
     <meta property="og:title" content="Tutorial: un complemento de IPTV | DMM + zurg + rex">
-    <meta property="og:description" content="Este tutorial convierte una lista de IPTV (M3U) y una guía de TV (XMLTV) en canales de Live TV en Plex Web y Plex para Android. Cada canal conserva su número y su guía.">
+    <meta property="og:description" content="Este tutorial convierte una lista de reproducción IPTV (M3U) y una guía de programación (XMLTV) en canales de TV en directo en Plex Web y Plex para Android. Cada canal mantiene su número y su guía.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="es_ES">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/es/rex/addon-iptv/">
     <meta name="twitter:title" content="Tutorial: un complemento de IPTV | DMM + zurg + rex">
-    <meta name="twitter:description" content="Este tutorial convierte una lista de IPTV (M3U) y una guía de TV (XMLTV) en canales de Live TV en Plex Web y Plex para Android. Cada canal conserva su número y su guía.">
+    <meta name="twitter:description" content="Este tutorial convierte una lista de reproducción IPTV (M3U) y una guía de programación (XMLTV) en canales de TV en directo en Plex Web y Plex para Android. Cada canal mantiene su número y su guía.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/es/rex/addon-iptv.md">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850431254274" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.850947361201" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850431254274" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850947361201" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850431254274" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850431254274" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850947361201" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850947361201" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -442,14 +442,15 @@
 
                 <!-- Page content  -->
 <h1 id="tutorial-an-iptv-addon">Tutorial: un complemento de IPTV</h1>
-<p>Este tutorial convierte una lista de IPTV (M3U) y una guía de TV (XMLTV) en canales de <strong>Live TV</strong> en Plex Web y Plex para Android. Cada canal conserva su número y su guía. Funciona con canales M3U que usan HLS (<code translate="no" v-pre>.m3u8</code>) y con cualquier guía XMLTV que los nombre.</p>
-<p>Sigue <a href="../addons/">Crear addons de rex</a> y su sección <a href="../addons/#live-tv">TV en vivo</a>. Lee primero el <a href="../addon-home-videos/">tutorial de vídeos personales</a> si es tu primer addon. Para deportes en directo usa <a href="../live-tv/">Live TV con rex</a>.</p>
+<p>Este tutorial convierte una lista de reproducción IPTV (M3U) y una guía de programación (XMLTV) en canales de <strong>TV en directo</strong> en Plex Web y Plex para Android. Cada canal mantiene su número y su guía. Funciona con canales M3U que usan HLS (<code translate="no" v-pre>.m3u8</code>) y con cualquier guía XMLTV que los nombre.</p>
+<p>¿Tienes un inicio de sesión de Xtream Codes? <a href="../community-addons/#rex-iptv-smarters">IPTV Smarters de jmez11</a> se basa en este tutorial y acepta el inicio de sesión de tu proveedor.</p>
+<p>Sigue <a href="../addons/">Creación de addons para rex</a> y su sección <a href="../addons/#live-tv">TV en directo</a>. Si es tu primer addon, lee antes el <a href="../addon-home-videos/">tutorial de vídeos caseros</a>. Para deportes en directo usa <a href="../live-tv/">TV en directo con rex</a>.</p>
 <retype-table copy-text="| Necesitas | Por qué |
 |---|---|
-| rex 2026.11.02 o más reciente, configurado como en [rex con tu propia app](any-source.md) (pasos 1 a 3) y reclamado | Live TV está en sus apps de Plex |
-| FFmpeg donde se ejecuta rex | rex convierte un canal mientras alguien lo ve. Consulta [Convertir vídeo](any-source.md#converting-video-optional) |
+| rex 2026.11.02 o más reciente, configurado como en [rex con tu propia app](any-source.md) (pasos 1 a 3) y vinculado | La TV en directo está en sus apps de Plex |
+| FFmpeg donde se ejecuta rex | rex convierte un canal mientras alguien lo ve. Consulta [Conversión de vídeo](any-source.md#converting-video-optional) |
 | Python 3.8 o más reciente y `ffprobe` donde se ejecuta el addon | El addon usa solo la biblioteca estándar. `ffprobe` comprueba cada canal una vez al día |
-| Una lista M3U | Una URL o un archivo, con líneas `#EXTINF`. `tvg-id` vincula un canal con su guía, `tvg-chno` da su número, `tvg-logo` su logo y `group-title` su grupo |
+| Una lista M3U | Una URL o un archivo, con líneas `#EXTINF`. `tvg-id` vincula un canal con su guía, `tvg-chno` indica su número, `tvg-logo` su logotipo y `group-title` su grupo |
 | Una guía XMLTV (opcional) | Una URL o un archivo, comprimido con gzip o no. Sin ella, los canales aparecen sin nada en la guía |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -461,12 +462,12 @@
 </thead>
 <tbody>
 <tr>
-<td>rex 2026.11.02 o más reciente, configurado como en <a href="../any-source/">rex con tu propia app</a> (pasos 1 a 3) y reclamado</td>
-<td>Live TV está en sus apps de Plex</td>
+<td>rex 2026.11.02 o más reciente, configurado como en <a href="../any-source/">rex con tu propia app</a> (pasos 1 a 3) y vinculado</td>
+<td>La TV en directo está en sus apps de Plex</td>
 </tr>
 <tr>
 <td>FFmpeg donde se ejecuta rex</td>
-<td>rex convierte un canal mientras alguien lo ve. Consulta <a href="../any-source/#converting-video-optional">Convertir vídeo</a></td>
+<td>rex convierte un canal mientras alguien lo ve. Consulta <a href="../any-source/#converting-video-optional">Conversión de vídeo</a></td>
 </tr>
 <tr>
 <td>Python 3.8 o más reciente y <code translate="no" v-pre>ffprobe</code> donde se ejecuta el addon</td>
@@ -474,7 +475,7 @@
 </tr>
 <tr>
 <td>Una lista M3U</td>
-<td>Una URL o un archivo, con líneas <code translate="no" v-pre>#EXTINF</code>. <code translate="no" v-pre>tvg-id</code> vincula un canal con su guía, <code translate="no" v-pre>tvg-chno</code> da su número, <code translate="no" v-pre>tvg-logo</code> su logo y <code translate="no" v-pre>group-title</code> su grupo</td>
+<td>Una URL o un archivo, con líneas <code translate="no" v-pre>#EXTINF</code>. <code translate="no" v-pre>tvg-id</code> vincula un canal con su guía, <code translate="no" v-pre>tvg-chno</code> indica su número, <code translate="no" v-pre>tvg-logo</code> su logotipo y <code translate="no" v-pre>group-title</code> su grupo</td>
 </tr>
 <tr>
 <td>Una guía XMLTV (opcional)</td>

@@ -6,13 +6,14 @@
 
 ## ソースを選ぶ {#sources}
 
-rex は Linux、macOS、Windows で動きます。ライブラリの供給元に合わせて、ガイドを選んでください。
+rex は Linux、macOS、Windows で動きます。ライブラリの供給元に合ったガイドを選んでください。
 
-- [自前のアプリ](any-source.md) では、feed API を通じてライブラリの詳細を送り、HTTP でファイルを配信します。
-- [Stremio アドオン](stremio.md) では、rex-stremio を通じてカタログとストリームを供給します。
-- [zurg](with-zurg.md) では、debrid または Usenet のライブラリを供給します。
+- [コミュニティアドオン](community-addons.md) は IPTV チャンネル、ローカルファイル、Web 動画を取り込みます。
+- [自作のアプリ](any-source.md) は、フィード API を通じてライブラリの情報を送り、HTTP でファイルを配信します。
+- [Stremio アドオン](stremio.md) は rex-stremio を通じてカタログとストリームを提供します。
+- [zurg](with-zurg.md) は debrid または Usenet のライブラリを提供します。
 
-Linux で Docker を使っていますか？ [自前のアプリ](any-source.md#run-rex-in-docker) と [zurg](with-zurg.md#run-rex-in-docker) のガイドに Compose の例があります。
+Linux で Docker を使っていますか？ [自作のアプリ](any-source.md#run-rex-in-docker) と [zurg](with-zurg.md#run-rex-in-docker) のガイドには Compose の例が含まれています。
 
 ## Android で rex を実行する {#run-rex-on-android}
 

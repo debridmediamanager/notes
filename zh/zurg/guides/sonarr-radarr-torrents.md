@@ -225,7 +225,7 @@ PS> New-Item -ItemType Directory -Force Z:\__magic__\tv, Z:\__magic__\movies
 
 **根文件夹应该放在保存路径旁边，既不能是保存路径本身，也不能在它上层。** 这和 Usenet 教程的规则一样，原因也相同：zurg 把 `__magic__/__all__` 报告为保存路径。如果根文件夹就是下载客户端的输出文件夹，两个客户端都会触发健康检查；如果根文件夹包含了输出文件夹，Radarr 也会触发。而并列放置则不会触发任何一个。[那份指南](sonarr-radarr.md#4-make-the-root-folders)里有做错时的截图。
 
-种子还有另一个专门的原因：如果移动的目标位置在 `__magic__` 之外，这就是两个文件系统之间的移动，实际上是复制。而从网盘挂载点复制，会通过网络把整个发布内容重新读取一遍。保持 `Remove Completed` 开启（[见下文](#if-the-import-copies-instead-of-moving)），导入就只是重命名。根文件夹放在命名空间之外，会让这个优势失效。
+种子还有另一个专门的原因：如果移动的目标位置在 `__magic__` 之外，这就是两个文件系统之间的移动，实际上是复制。而从 debrid 挂载点复制，会通过网络把整个发布内容重新读取一遍。保持 `Remove Completed` 开启（[见下文](#if-the-import-copies-instead-of-moving)），导入就只是重命名。根文件夹放在命名空间之外，会让这个优势失效。
 
 两个卷之间的移动同样是复制。这在 Docker 中尤其要注意，第 8 步会讲到。
 
@@ -249,7 +249,7 @@ PS> New-Item -ItemType Directory -Force Z:\__magic__\tv, Z:\__magic__\movies
 
 ![Sonarr 的空下载客户端页面](../../assets/sonarr-radarr-torrents/05-sonarr-downloadclients-empty.webp)
 
-点击 "Download Clients" 下面的 **+**，不要点further 下面 "Remote Path Mappings" 里的那个。
+点击 "Download Clients" 下面的 **+**，不要点更下方 "Remote Path Mappings" 里的那个。
 
 在 **Torrents** 列中选择 **qBittorrent**。
 
@@ -274,7 +274,7 @@ zurg 专门模仿 qBittorrent，所以列表里其他选项都不管用。这两
 | API Key | 来自第 2 步 | 整个认证的关键。它会以 bearer token 的形式发送。 |
 | Username / Password | 留空 | 两项都留空，API 密钥会替代它们。 |
 | Category | `tv-sonarr` | \*arr 的默认值。zurg 已经列出了它，如果没有这个分类，**Test** 会自动创建。 |
-| Initial State / Sequential / First-Last | 保持默认 | 这里没有 swarm，这些选项都不会起作用。 |
+| Initial State / Sequential / First-Last | 保持默认 | 这里没有 P2P 节点群，这些选项都不会起作用。 |
 | **Remove Completed** | **on** | **最重要的一项**，见 [如果导入是复制而不是移动](#if-the-import-copies-instead-of-moving)。 |
 
 ![填写完成的 qBittorrent 对话框](../../assets/sonarr-radarr-torrents/08-sonarr-qbittorrent-dialog-filled.webp)
@@ -376,7 +376,7 @@ zurg{8amax}:    1.0P     0  1.0P   0% /mnt/zurg_qbt
 
 ![Radarr 的 Override and Grab 对话框](../../assets/sonarr-radarr-torrents/60b-radarr-override-and-grab.webp)
 
-当版本与库不能完全匹配时,会出现 **Override and Grab**。检查映射关系,然后点击 **Grab Release**。正常抓取时永远不会出现这个对话框。
+当版本不能完全匹配时,会出现 **Override and Grab**。检查映射关系,然后点击 **Grab Release**。正常抓取时永远不会出现这个对话框。
 
 ### 账户接管下载 {#the-account-takes-it}
 
@@ -393,11 +393,11 @@ hash 是客户端发来的 info hash。`added … as 720824192` 是账户给它�
 |---|---|
 | 解析 magnet 指向的内容 | *Loading metadata*，还没有任何测量数据 |
 | 在账户自己的队列中等待 | *Queued* |
-| 下载中。速率、swarm 和剩余时间都是账户自己给出的数据 | *Downloading*，并显示真实的进度条 |
+| 下载中。速率、节点群和剩余时间都是账户自己给出的数据 | *Downloading*，并显示真实的进度条 |
 | 所有账户都拒绝或超时 | **警告**，并附上原因，详见 [故障排除](#troubleshooting) |
 | 已入库，文件夹可以导入 | *Completed* |
 
-如果 swarm 卡住了，会显示 **Downloading**，速率和做种数都是零，而不是卡住的警告。`stalledDL` 是 \*arrs 用来处理下载失败的状态，而一个没有做种者的 swarm 并不能说明这个资源有问题。
+如果节点群卡住了，会显示 **Downloading**，速率和做种数都是零，而不是卡住的警告。`stalledDL` 是 \*arrs 用来处理下载失败的状态，而一个没有做种者的节点群 并不能说明这个资源有问题。
 
 完整的 magnet 都会传给账户。zurg 会转发客户端抓取时使用的显示名称，以及它指定的所有 tracker。对于只发布 magnet 的索引器来说，显示名称是唯一能找到发布名称的地方。如果没有它，只要元数据一直没有解析，TorBox 就会把未解析的抓取项显示成四十字符的哈希。`.torrent` 自带名称和 tracker，所以不会额外添加任何内容。例外是 TorBox 和 Debrid-Link 上的仅缓存模式（默认设置）。这两个服务只按哈希查询，因为缓存命中时会返回真实名称。
 

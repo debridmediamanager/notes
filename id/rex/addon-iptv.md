@@ -1,16 +1,18 @@
 # Tutorial: addon IPTV {#tutorial-an-iptv-addon}
 
-Tutorial ini mengubah playlist IPTV (M3U) dan panduan TV (XMLTV) menjadi channel **Live TV** di Plex Web dan Plex untuk Android. Tiap channel tetap mempertahankan nomor dan guide-nya. Cara ini bekerja dengan channel M3U yang memakai HLS (`.m3u8`) dan guide XMLTV apa pun yang menyebut channel tersebut.
+Tutorial ini mengubah playlist IPTV (M3U) dan panduan TV (XMLTV) menjadi saluran **Live TV** di Plex Web dan Plex untuk Android. Setiap saluran mempertahankan nomor dan panduannya. Tutorial ini bekerja dengan saluran M3U yang menggunakan HLS (`.m3u8`) dan panduan XMLTV apa pun yang menyebut saluran tersebut.
 
-Tutorial ini mengikuti [Membangun addon rex](addons.md) dan bagian [TV Langsung](addons.md#live-tv)-nya. Baca [tutorial home videos](addon-home-videos.md) dulu kalau ini pertama kalinya kamu membuat addon. Untuk olahraga live, pakai [Live TV dengan rex](live-tv.md).
+Punya login Xtream Codes? [IPTV Smarters oleh jmez11](community-addons.md#rex-iptv-smarters) dibangun di atas tutorial ini dan menerima login penyedia Anda.
 
-| Yang kamu butuhkan | Alasannya |
+Tutorial ini mengikuti [Membangun addon rex](addons.md) dan bagian [TV Langsung](addons.md#live-tv)-nya. Baca [tutorial video rumahan](addon-home-videos.md) terlebih dahulu jika ini pertama kali Anda membuat addon. Untuk olahraga langsung, gunakan [Live TV dengan rex](live-tv.md).
+
+| Yang Anda perlukan | Alasannya |
 |---|---|
-| rex 2026.11.02 atau yang lebih baru, sudah disiapkan seperti di [rex dengan aplikasi sendiri](any-source.md) (langkah 1 sampai 3) dan sudah diklaim | Live TV ada di aplikasi Plex-nya |
-| FFmpeg di tempat rex berjalan | rex mengonversi channel saat ada yang menontonnya. Lihat [Mengonversi video](any-source.md#converting-video-optional) |
-| Python 3.8 atau yang lebih baru dan `ffprobe` di tempat addon berjalan | Addon-nya hanya memakai standard library. `ffprobe` mengecek tiap channel sekali sehari |
-| Playlist M3U | Berupa URL atau file, dengan baris `#EXTINF`. `tvg-id` menghubungkan channel ke guide-nya, `tvg-chno` memberi nomornya, `tvg-logo` memberi logonya, `group-title` memberi grupnya |
-| Guide XMLTV (opsional) | Berupa URL atau file, boleh di-gzip atau tidak. Tanpa guide, channel tetap muncul tapi tidak ada info di guide-nya |
+| rex 2026.11.02 atau yang lebih baru, disiapkan seperti di [rex dengan aplikasi Anda sendiri](any-source.md) (langkah 1 sampai 3) dan sudah diklaim | Live TV ada di aplikasi Plex |
+| FFmpeg di tempat rex berjalan | rex mengonversi saluran saat seseorang menontonnya. Lihat [Mengonversi video](any-source.md#converting-video-optional) |
+| Python 3.8 atau yang lebih baru dan `ffprobe` di tempat addon berjalan | Addon hanya memakai pustaka standar. `ffprobe` memeriksa setiap saluran sekali sehari |
+| Playlist M3U | Sebuah URL atau file, dengan baris `#EXTINF`. `tvg-id` menghubungkan saluran ke panduannya, `tvg-chno` memberi nomornya, `tvg-logo` logonya, dan `group-title` grupnya |
+| Panduan XMLTV (opsional) | Sebuah URL atau file, gzip atau tidak. Tanpa panduan, saluran tetap ditampilkan tetapi tanpa informasi di panduan |
 
 Halaman ini menulis alamat rex sebagai `192.168.1.20:32400` dan menjalankan addon di mesin rex.
 

@@ -46,10 +46,11 @@
 ## Ejecuta rex para apps de Plex {#rex}
 
 - [Lee las preguntas frecuentes de rex](../rex/faq.md) antes de instalar
-- Conecta [tu propia aplicación](../rex/any-source.md), [los addons de Stremio](../rex/stremio.md) o [zurg](../rex/with-zurg.md)
+- [Explora los addons de la comunidad para IPTV, medios locales y video web](../rex/community-addons.md)
+- Conecta [tu propia app](../rex/any-source.md), [addons de Stremio](../rex/stremio.md) o [zurg](../rex/with-zurg.md)
 - Ejecuta [rex para Android](../rex/android.md) o [zurg+rex para Android y Google TV](../zurg/guides/android.md)
-- Añade [TV en directo](../rex/live-tv.md) o [música](../rex/music.md)
-- [Comparte rex](../rex/sharing.md) o [deja que las aplicaciones descarguen directamente desde tu proveedor](../rex/direct-download.md)
+- Añade [TV en vivo](../rex/live-tv.md) o [música](../rex/music.md)
+- [Comparte rex](../rex/sharing.md) o [deja que las apps descarguen directamente desde tu proveedor](../rex/direct-download.md)
 
 ## Automatiza búsquedas y solicitudes {#automation}
 

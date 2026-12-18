@@ -8,6 +8,7 @@ Lies vor der Installation die [FAQ](faq.md), oder schau dir an, [wie eine Debrid
 
 rex läuft unter Linux, macOS und Windows. Wähle die Anleitung für die Quelle, die deine Bibliothek liefert.
 
+- [Community-Addons](community-addons.md) bringen IPTV-Kanäle, lokale Dateien und Web-Videos ein.
 - [Deine eigene App](any-source.md) sendet Bibliotheksdetails über die Feed-API und stellt Dateien per HTTP bereit.
 - [Stremio-Addons](stremio.md) liefern Kataloge und Streams über rex-stremio.
 - [zurg](with-zurg.md) stellt eine Debrid- oder Usenet-Bibliothek bereit.

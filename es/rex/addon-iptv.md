@@ -1,15 +1,17 @@
 # Tutorial: un complemento de IPTV {#tutorial-an-iptv-addon}
 
-Este tutorial convierte una lista de IPTV (M3U) y una guía de TV (XMLTV) en canales de **Live TV** en Plex Web y Plex para Android. Cada canal conserva su número y su guía. Funciona con canales M3U que usan HLS (`.m3u8`) y con cualquier guía XMLTV que los nombre.
+Este tutorial convierte una lista de reproducción IPTV (M3U) y una guía de programación (XMLTV) en canales de **TV en directo** en Plex Web y Plex para Android. Cada canal mantiene su número y su guía. Funciona con canales M3U que usan HLS (`.m3u8`) y con cualquier guía XMLTV que los nombre.
 
-Sigue [Crear addons de rex](addons.md) y su sección [TV en vivo](addons.md#live-tv). Lee primero el [tutorial de vídeos personales](addon-home-videos.md) si es tu primer addon. Para deportes en directo usa [Live TV con rex](live-tv.md).
+¿Tienes un inicio de sesión de Xtream Codes? [IPTV Smarters de jmez11](community-addons.md#rex-iptv-smarters) se basa en este tutorial y acepta el inicio de sesión de tu proveedor.
+
+Sigue [Creación de addons para rex](addons.md) y su sección [TV en directo](addons.md#live-tv). Si es tu primer addon, lee antes el [tutorial de vídeos caseros](addon-home-videos.md). Para deportes en directo usa [TV en directo con rex](live-tv.md).
 
 | Necesitas | Por qué |
 |---|---|
-| rex 2026.11.02 o más reciente, configurado como en [rex con tu propia app](any-source.md) (pasos 1 a 3) y reclamado | Live TV está en sus apps de Plex |
-| FFmpeg donde se ejecuta rex | rex convierte un canal mientras alguien lo ve. Consulta [Convertir vídeo](any-source.md#converting-video-optional) |
+| rex 2026.11.02 o más reciente, configurado como en [rex con tu propia app](any-source.md) (pasos 1 a 3) y vinculado | La TV en directo está en sus apps de Plex |
+| FFmpeg donde se ejecuta rex | rex convierte un canal mientras alguien lo ve. Consulta [Conversión de vídeo](any-source.md#converting-video-optional) |
 | Python 3.8 o más reciente y `ffprobe` donde se ejecuta el addon | El addon usa solo la biblioteca estándar. `ffprobe` comprueba cada canal una vez al día |
-| Una lista M3U | Una URL o un archivo, con líneas `#EXTINF`. `tvg-id` vincula un canal con su guía, `tvg-chno` da su número, `tvg-logo` su logo y `group-title` su grupo |
+| Una lista M3U | Una URL o un archivo, con líneas `#EXTINF`. `tvg-id` vincula un canal con su guía, `tvg-chno` indica su número, `tvg-logo` su logotipo y `group-title` su grupo |
 | Una guía XMLTV (opcional) | Una URL o un archivo, comprimido con gzip o no. Sin ella, los canales aparecen sin nada en la guía |
 
 Esta página escribe la dirección de rex como `192.168.1.20:32400` y ejecuta el addon en la misma máquina que rex.

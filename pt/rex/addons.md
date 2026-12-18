@@ -1,33 +1,32 @@
 # Como criar addons para o rex {#building-rex-addons}
 
-[rex](https://rex.debridmediamanager.com/pt/) mostra o que as suas fontes lhe dizem sobre. Uma fonte conta ao rex o que tem
-pela API de feed e entrega os arquivos quando o rex pede. O rex trata todas as fontes do mesmo jeito. Um **addon** é uma
-fonte que você escreve por conta própria para vídeos caseiros, gravações, catálogos do Stremio, [música](#music) ou [canais ao vivo](#live-tv).
+Veja o que outros desenvolvedores criaram em [Complementos da comunidade](community-addons.md), de um serviço Xtream Codes a um scanner de mídia local.
 
-Esta página explica o que o rex precisa de um addon, como dar nome aos itens e as regras que mais importam. Ela termina
-com o [rex-stremio](https://github.com/debridmediamanager/rex-stremio) como exemplo de um arquivo só.
+[rex](https://rex.debridmediamanager.com/pt/) mostra o que as suas fontes dizem sobre o que elas têm. Uma fonte informa ao rex o que tem pela API de feed e entrega os arquivos quando o rex pede. O rex trata todas as fontes da mesma forma. Um **addon** é uma fonte que você mesmo escreve para vídeos caseiros, gravações, catálogos do Stremio, [música](#music) ou [canais ao vivo](#live-tv).
+
+Esta página explica o que o rex precisa de um addon, como nomear os itens e as regras que mais importam. Ela termina com o [rex-stremio](https://github.com/debridmediamanager/rex-stremio) como exemplo de um único arquivo.
 
 Um addon faz três coisas:
 
-- **Entrega os bytes.** O rex busca cada byte do seu addon por HTTP quando alguém aperta play: um arquivo, ou um stream para o qual o rex é redirecionado.
-- **Conta ao rex o que tem.** Ele envia ao rex uma lista pela API de feed e todas as mudanças depois disso. O rex nunca escaneia nada.
-- **Dá nome ao que traz.** Para coisas que nenhum agente conhece, o seu addon envia ele mesmo o título, a sinopse, a data e as artes. Os apps do Plex mostram tudo como qualquer outra biblioteca.
+- **Entrega os bytes.** O rex busca todos os bytes do seu addon por HTTP quando alguém aperta play: um arquivo ou um stream para o qual o rex é redirecionado.
+- **Informa ao rex o que ele tem.** Ele envia ao rex uma lista pela API de feed, e todas as mudanças depois disso. O rex nunca escaneia nada.
+- **Nomeia o que traz.** Para coisas que nenhum agente conhece, o seu addon envia ele mesmo o título, a sinopse, a data e as imagens. Os apps do Plex mostram tudo como qualquer outra biblioteca.
 
-Se o que você traz são filmes e séries que o Plex já conhece (ele tem os ids do IMDb ou do TMDB), é melhor usar o [rex com o seu próprio app](any-source.md): aí o Plex dá nome e descreve tudo para você.
+Se o que você traz são filmes e séries que o Plex já conhece (ele tem os ids do IMDb ou do TMDB), o melhor é usar [rex com o seu próprio app](any-source.md): aí o Plex nomeia e descreve tudo por você.
 
-Para trazer os catálogos dos seus addons do Stremio para o rex, não há nada para escrever: o rex-stremio já está pronto. Você cola os links dos seus addons na página de configurações dele e marca os catálogos que quer.
+Para trazer os catálogos dos seus addons do Stremio para o rex, não há nada para escrever: o rex-stremio já está pronto. Você cola os links dos seus addons na página de configurações e marca os catálogos que quer.
 
-Se você preferir não escrever nem rodar um servidor, o que você quer é um addon em JavaScript para o [rex-addons](https://github.com/debridmediamanager/rex-addons): um `manifest.json` e um `main.js`, compartilhados por um repositório git, e ele também roda no [app zurg+rex para Android](../zurg/guides/android.md). Ele roda num sandbox que só acessa os sites que lista e não consegue ler os seus arquivos, então serve para coisas da internet, e não para uma pasta no seu disco. [Escrevendo um addon](https://github.com/debridmediamanager/rex-addons/blob/main/docs/writing-addons.md) mostra como fazer. Os addons desta página podem estar em qualquer linguagem, servir os seus próprios arquivos e fazer o que você precisar.
+Se você preferir não escrever nem manter um servidor, o ideal é um addon em JavaScript para o [rex-addons](https://github.com/debridmediamanager/rex-addons): um `manifest.json` e um `main.js`, compartilhados por um repositório git, que também roda no [app zurg+rex para Android](../zurg/guides/android.md). Ele roda num sandbox que só alcança os sites listados e não consegue ler os seus arquivos, então serve para coisas da internet, não para uma pasta no seu disco. [Escrevendo um addon](https://github.com/debridmediamanager/rex-addons/blob/main/docs/writing-addons.md) mostra como. Os addons desta página podem estar em qualquer linguagem, servir os seus próprios arquivos e fazer o que você precisar.
 
-**Prefere começar com código que já funciona?** Três tutoriais montam, cada um, um addon completo em um único arquivo Python, usando só a biblioteca padrão, e explicam o que cada parte faz:
+**Prefere começar com código que já funciona?** Três tutoriais montam, cada um, um addon completo em um único arquivo Python, usando apenas a biblioteca padrão, e explicam o que cada parte faz:
 
 | Tutorial | Traz para o rex |
 |---|---|
-| [Vídeos caseiros](addon-home-videos.md) | Uma pasta com os seus vídeos, como uma biblioteca com títulos, datas e pôsteres tirados dos próprios vídeos |
-| [Música](addon-music.md) | Uma pasta de álbuns, com nomes dados pelo Plex via MusicBrainz, com letras |
-| [IPTV](addon-iptv.md) | Uma playlist M3U e o guia XMLTV dela, como canais de TV ao vivo com guia |
+| [Vídeos caseiros](addon-home-videos.md) | Uma pasta com os seus próprios vídeos, como uma biblioteca com títulos, datas e pôsteres extraídos dos vídeos |
+| [Música](addon-music.md) | Uma pasta de álbuns, nomeados pelo Plex via MusicBrainz, com letras |
+| [IPTV](addon-iptv.md) | Uma playlist M3U e o seu guia XMLTV, como canais da Live TV com guia |
 
-Esta página explica cada passo que esses tutoriais dão. [Mais do seu addon](addon-more.md) adiciona legendas, trailers, capítulos, coleções, playlists e o resto.
+Esta página explica cada passo que esses tutoriais seguem. [Mais do seu addon](addon-more.md) acrescenta legendas, trailers, capítulos, coleções, playlists e o resto.
 
 ## Antes de começar {#before-you-start}
 

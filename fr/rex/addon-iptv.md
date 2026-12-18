@@ -1,22 +1,24 @@
 # Tutoriel : un addon IPTV {#tutorial-an-iptv-addon}
 
-Ce tutoriel transforme une playlist IPTV (M3U) et un guide TV (XMLTV) en chaînes **Live TV** dans Plex Web et
-Plex pour Android. Chaque chaîne garde son numéro et son guide. Ça marche avec les chaînes M3U qui utilisent HLS (`.m3u8`)
-et avec n'importe quel guide XMLTV qui les nomme.
+Ce tutoriel transforme une playlist IPTV (M3U) et un guide des programmes (XMLTV) en chaînes **Live TV** dans Plex Web et
+Plex pour Android. Chaque chaîne garde son numéro et son guide. Cela fonctionne avec les chaînes M3U qui utilisent HLS (`.m3u8`)
+et avec tout guide XMLTV qui les nomme.
 
-Il suit [Créer des addons rex](addons.md) et sa section [TV en direct](addons.md#live-tv). Lis le
-[tutoriel vidéos personnelles](addon-home-videos.md) d'abord si c'est ton premier addon. Pour le sport en direct, utilise
+Vous avez un identifiant Xtream Codes ? [IPTV Smarters by jmez11](community-addons.md#rex-iptv-smarters) s'appuie sur ce tutoriel et accepte les identifiants de votre fournisseur.
+
+Il suit [Créer des addons pour rex](addons.md) et sa section [TV en direct](addons.md#live-tv). Lisez d'abord le
+[tutoriel sur les vidéos personnelles](addon-home-videos.md) si c'est votre premier addon. Pour le sport en direct, utilisez
 [Live TV avec rex](live-tv.md).
 
-| Il te faut | Pourquoi |
+| Vous avez besoin de | Pourquoi |
 |---|---|
-| rex 2026.11.02 ou plus récent, installé comme dans [rex avec ta propre app](any-source.md) (étapes 1 à 3) et réclamé | Live TV est dans ses apps Plex |
-| FFmpeg là où rex tourne | rex convertit une chaîne pendant que quelqu'un la regarde. Voir [Conversion vidéo](any-source.md#converting-video-optional) |
-| Python 3.8 ou plus récent et `ffprobe` là où l'addon tourne | L'addon, bibliothèque standard seulement. `ffprobe` vérifie chaque chaîne une fois par jour |
+| rex 2026.11.02 ou plus récent, installé comme dans [rex avec votre propre application](any-source.md) (étapes 1 à 3) et revendiqué | Live TV est présent dans ses applications Plex |
+| FFmpeg là où rex s'exécute | rex convertit une chaîne pendant qu'on la regarde. Voir [Converting video](any-source.md#converting-video-optional) |
+| Python 3.8 ou plus récent et `ffprobe` là où l'addon s'exécute | L'addon, bibliothèque standard uniquement. `ffprobe` vérifie chaque chaîne une fois par jour |
 | Une playlist M3U | Une URL ou un fichier, avec des lignes `#EXTINF`. `tvg-id` relie une chaîne à son guide, `tvg-chno` donne son numéro, `tvg-logo` son logo, `group-title` son groupe |
-| Un guide XMLTV (facultatif) | Une URL ou un fichier, gzippé ou non. Sans guide, les chaînes sont listées sans rien dans le guide |
+| Un guide XMLTV (facultatif) | Une URL ou un fichier, compressé en gzip ou non. Sans guide, les chaînes sont listées sans programmes |
 
-Cette page écrit l'adresse de rex `192.168.1.20:32400` et fait tourner l'addon sur la machine de rex.
+Cette page écrit l'adresse de rex `192.168.1.20:32400` et exécute l'addon sur la machine de rex.
 
 ## Étape 1. Enregistrer l'addon {#step-1-save-the-addon}
 

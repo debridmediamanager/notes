@@ -46,10 +46,11 @@
 ## شغّل rex لتطبيقات Plex {#rex}
 
 - [اقرأ الأسئلة الشائعة حول rex](../rex/faq.md) قبل التثبيت
-- اربط [تطبيقك الخاص](../rex/any-source.md)، أو [إضافات Stremio](../rex/stremio.md)، أو [zurg](../rex/with-zurg.md)
-- شغّل [rex على Android](../rex/android.md) أو [zurg+rex على Android وGoogle TV](../zurg/guides/android.md)
-- أضف [التلفزيون المباشر](../rex/live-tv.md) أو [الموسيقى](../rex/music.md)
-- [شارك rex](../rex/sharing.md) أو [اسمح للتطبيقات بالتنزيل مباشرة من مزوّد الخدمة](../rex/direct-download.md)
+- [استكشف الإضافات المجتمعية لبث IPTV والوسائط المحلية والفيديو عبر الويب](../rex/community-addons.md)
+- اربط [تطبيقك الخاص](../rex/any-source.md) أو [إضافات Stremio](../rex/stremio.md) أو [zurg](../rex/with-zurg.md)
+- شغّل [rex لنظام Android](../rex/android.md) أو [zurg+rex لنظامي Android وGoogle TV](../zurg/guides/android.md)
+- أضف [البث المباشر للتلفزيون](../rex/live-tv.md) أو [الموسيقى](../rex/music.md)
+- [شارك rex](../rex/sharing.md) أو [اسمح للتطبيقات بالتنزيل مباشرةً من مزوّدك](../rex/direct-download.md)
 
 ## أتمتة عمليات البحث والطلبات {#automation}
 

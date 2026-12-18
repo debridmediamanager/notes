@@ -8,6 +8,7 @@
 
 rex runs on Linux, macOS and Windows. Pick the guide for the source that supplies your library.
 
+- [Community addons](community-addons.md) bring in IPTV channels, local files and web videos.
 - [Your own app](any-source.md) sends library details through the feed API and serves files over HTTP.
 - [Stremio addons](stremio.md) supply catalogs and streams through rex-stremio.
 - [zurg](with-zurg.md) supplies a debrid or Usenet library.

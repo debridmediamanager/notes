@@ -8,11 +8,12 @@
 
 rex работает на Linux, macOS и Windows. Выберите руководство для источника, который поставляет вашу медиатеку.
 
-- [Своё приложение](any-source.md) отправляет данные о медиатеке через feed API и отдаёт файлы по HTTP.
-- [Дополнения Stremio](stremio.md) поставляют каталоги и потоки через rex-stremio.
+- [Аддоны сообщества](community-addons.md) подключают IPTV-каналы, локальные файлы и веб-видео.
+- [Ваше приложение](any-source.md) передаёт данные о медиатеке через feed API и отдаёт файлы по HTTP.
+- [Аддоны Stremio](stremio.md) поставляют каталоги и потоки через rex-stremio.
 - [zurg](with-zurg.md) поставляет медиатеку debrid или Usenet.
 
-Используете Docker на Linux? В руководствах [своего приложения](any-source.md#run-rex-in-docker) и [zurg](with-zurg.md#run-rex-in-docker) есть примеры Compose.
+Используете Docker на Linux? В руководствах [Ваше приложение](any-source.md#run-rex-in-docker) и [zurg](with-zurg.md#run-rex-in-docker) есть примеры Compose.
 
 ## Запуск rex на Android {#run-rex-on-android}
 

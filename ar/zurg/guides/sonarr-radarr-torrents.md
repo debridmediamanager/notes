@@ -271,10 +271,10 @@ zurg يتقمص شخصية qBittorrent تحديدًا، لذلك لن يعمل �
 | Port | `9995` | المنفذ المعتاد لـ zurg، وهو `9999` في التثبيت الافتراضي. |
 | Use SSL | off | فعّله فقط إذا وضعت zurg خلف TLS بنفسك. |
 | URL Base | فارغ | `/qbittorrent` يعمل أيضاً، انظر الخطوة 3. |
-| API Key | من الخطوة 2 | هذا هو المفتاح الأساسي. يُرسل كرمز Bearer. |
+| API Key | من الخطوة 2 | هو وحده ما يحمي الوصول. يُرسل كرمز Bearer. |
 | Username / Password | فارغان | اتركهما فارغين، فالمفتاح يحل محلهما. |
 | Category | `tv-sonarr` | الإعداد الافتراضي لتطبيقات \*arr. zurg يسرده بالفعل، و**Test** ينشئ أي فئة غير موجودة. |
-| Initial State / Sequential / First-Last | الافتراضيات | لا يوجد swarm هنا، ولا تفعل أي من هذه الإعدادات شيئاً. |
+| Initial State / Sequential / First-Last | الافتراضيات | لا يوجد سرب من الأقران هنا، ولا تفعل أي من هذه الإعدادات شيئاً. |
 | **Remove Completed** | **on** | **الإعداد الأهم**، انظر [إذا كان الاستيراد ينسخ بدل النقل](#if-the-import-copies-instead-of-moving). |
 
 ![نافذة qBittorrent بعد ملء البيانات](../../assets/sonarr-radarr-torrents/08-sonarr-qbittorrent-dialog-filled.webp)

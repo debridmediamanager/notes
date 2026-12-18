@@ -230,7 +230,7 @@ Elige **SABnzbd** de la columna **Usenet**.
 
 zurg imita a SABnzbd en concreto, así que nada más de esta lista funcionará.
 
-El diálogo se abre con los valores por defecto de SABnzbd: `localhost`, puerto `8080`, sin key.
+El diálogo se abre con los valores por defecto de SABnzbd: `localhost`, puerto `8080`, sin clave.
 
 ![El diálogo de SABnzbd download client sin tocar](../../assets/sonarr-radarr/07-sonarr-sab-dialog-empty.webp)
 

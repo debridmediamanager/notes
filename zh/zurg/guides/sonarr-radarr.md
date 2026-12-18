@@ -192,7 +192,7 @@ PS> New-Item -ItemType Directory -Force Z:\__magic__\tv, Z:\__magic__\movies
 
 将 `/mnt/zurg_usenet` 替换为你自己的 `mount_path`。如果不设置，默认值在 Linux 上是 `/mnt/zurg`，在 macOS 上是 `/Volumes/Zurg`，在 Windows 上是 `Z:`。文件夹名称由你自行决定；`tv` 和 `movies` 只是与分类对应。
 
-**根文件夹应放在已完成目录旁边，而不是放在它上面，也不是它的上级目录。** zurg 会把 `__magic__/__all__` 提供给客户端，它就是 `__all__` 列出的你的整个媒体库。你的根文件夹应紧挨着它，位于 `__magic__/tv` 和 `__magic__/movies`。**不要**设为 `__magic__/__all__`，**也不要**设为 `__magic__` 本身，**更不要**设为 `/mnt/zurg_usenet`。两个客户端在根文件夹*就是*下载客户端的输出文件夹时都会发出健康检查警告；Radarr 在根文件夹*包含*输出文件夹时也会发出警告。同级文件夹两者都不会触发警告；这样，手动导入指向已完成目录时，只需查看一个发布版本，而不是整个媒体库。
+**根文件夹应放在已完成目录旁边，而不是就设为它本身，也不是它的上级目录。** zurg 会把 `__magic__/__all__` 提供给客户端，它就是 `__all__` 列出的你的整个媒体库。你的根文件夹应紧挨着它，位于 `__magic__/tv` 和 `__magic__/movies`。**不要**设为 `__magic__/__all__`，**也不要**设为 `__magic__` 本身，**更不要**设为 `/mnt/zurg_usenet`。两个客户端在根文件夹*就是*下载客户端的输出文件夹时都会发出健康检查警告；Radarr 在根文件夹*包含*输出文件夹时也会发出警告。同级文件夹两者都不会触发警告；这样，手动导入指向已完成目录时，只需查看一个发布版本，而不是整个媒体库。
 
 下面是配置错误时的样子。两张都是真实截图，来自这两个客户端。它们是在已完成目录迁移到 `__magic__/__all__` 之前拍摄的，所以截图中的路径比你的路径高一级，但它们展示的是同样的两条规则：
 
@@ -319,7 +319,7 @@ Radarr 首次运行的方式相同：先设置 Forms auth，然后登录。
 
 ## 8. 如果你的 \*arr 运行在 Docker 中 {#8-if-your-arr-is-in-docker}
 
-この步骤适用于 Linux 主机上的 Docker。Docker Desktop 在 macOS 和 Windows 上会把容器运行在虚拟机里。下面的 `rslave` 绑定依赖 Linux 的挂载传播（参见 [Docker 设置](../setup/docker.md)），而在这些系统上把 zurg 的挂载交给容器使用，目前还没有经过测试。在 macOS 和 Windows 上，请按照 [开始之前](#before-you-start) 中的说明，把 Sonarr 和 Radarr 作为普通应用安装。
+此步骤适用于 Linux 主机上的 Docker。Docker Desktop 在 macOS 和 Windows 上会把容器运行在虚拟机里。下面的 `rslave` 绑定依赖 Linux 的挂载传播（参见 [Docker 设置](../setup/docker.md)），而在这些系统上把 zurg 的挂载交给容器使用，目前还没有经过测试。在 macOS 和 Windows 上，请按照 [开始之前](#before-you-start) 中的说明，把 Sonarr 和 Radarr 作为普通应用安装。
 
 三个独立的问题。第二个问题每次导入都会多消耗一次下载。第三个问题要等到 zurg 第一次重启时才会显现。
 
@@ -400,7 +400,7 @@ zurg{PGSq4}:    1.0P     0  1.0P   0% /mnt/zurg_usenet
 
 **Source** 列显示 `nzb`，这就是 zurg 能够处理的协议。
 
-点击该行末尾的循环箭头按钮即可抓取。如果版本没有完全匹配，客户端会先要求你确认映射关系：
+点击该行末尾的带圆圈的箭头按钮即可抓取。如果版本没有完全匹配，客户端会先要求你确认映射关系：
 
 ![Radarr's Override and Grab dialog](../../assets/sonarr-radarr/60b-radarr-override-and-grab.webp)
 
@@ -421,7 +421,7 @@ Aug 25 14:50:28 zurg-server zurg[3034965]: INFO  nzb  Loaded NZB
   Untold.The.Testimony.of.Vince.Young.2026.1080p.NF.WEB-DL.DD+5.1.Atmos.H.264-playWEB.nzb: 9 files
 ```
 
-`Loaded NZB … : N files` 是表示 NZB 解析成功的那一行日志。如果某个任务在 30 分钟后被标记为 Failed（zurg 等待它出现在库中而放弃时），通常就是缺了这一行。
+`Loaded NZB … : N files` 是表示 NZB 解析成功的那一行日志。如果某个任务在 30 分钟后被标记为 Failed（zurg 等待它出现在库中而放弃时），缺的就是这一行。
 
 ### 导入过程 {#the-import-happens}
 
@@ -539,11 +539,11 @@ zurg 的 `/magic/` 页面会列出端点曾经收到过的每一个 NZB。Sonarr
 
 ![__magic__ 页面顶部，显示 placements 和 tombstones](../../assets/sonarr-radarr/41-zurg-magic-header.webp)
 
-**Placements** 是客户端移动过的文件；**tombstones** 是它们之后删除的任务文件夹。如果某个客户端是复制而不是移动，页面会显示一个红色的 **Imports that were copies** 表格。zurg 会把这些复制件转回 placements 并删除它们，但每一个都还是完整下载过一次，所以请检查一下卷的设置。
+**Placements** 是客户端移动过的文件；**tombstones** 是它们之后删除的任务文件夹。如果某个客户端是复制而不是移动，页面会显示一个红色的 **Imports that were copies** 表格。zurg 会把这些复制件转回 placements 并删除它们，但每一个都还是完整下载过一次，所以请修正卷的设置。
 
 ![__magic__ 页面中的 SABnzbd 任务表格](../../assets/sonarr-radarr/42-zurg-magic-sabnzbd-jobs.webp)
 
-**State** 决定了一切。**Queued** 表示 zurg 还没有处理完这个版本，可能是因为库还没列出它、文件大小还没稳定，或者文章还没检查完；**Completed** 表示可以导入了；**Release** 则是客户端导入时所用的文件夹名。
+**State** 说明了一切。**Queued** 表示 zurg 还没有处理完这个版本，可能是因为库还没列出它、文件大小还没稳定，或者文章还没检查完；**Completed** 表示可以导入了；**Release** 则是客户端导入时所用的文件夹名。
 
 **Release** 这一列是每次轮询时从库里实时读取的，并不存储。在 zurg 的仪表盘里重命名版本、让修复重建它，或者因为两个版本重名而让 zurg 加上后缀，任务都会跟着它走。
 

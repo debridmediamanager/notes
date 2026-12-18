@@ -8,8 +8,9 @@ Antes de instalarlo, [lee las preguntas frecuentes](faq.md), o mira [cómo se ve
 
 rex funciona en Linux, macOS y Windows. Elige la guía según la fuente que suministra tu biblioteca.
 
+- [Addons de la comunidad](community-addons.md) traen canales de IPTV, archivos locales y vídeos web.
 - [Tu propia app](any-source.md) envía los detalles de la biblioteca a través de la API de feed y sirve los archivos por HTTP.
-- [Complementos de Stremio](stremio.md) suministra catálogos y streams mediante rex-stremio.
+- [Addons de Stremio](stremio.md) suministran catálogos y streams mediante rex-stremio.
 - [zurg](with-zurg.md) suministra una biblioteca de debrid o de Usenet.
 
 ¿Usas Docker en Linux? Las guías de [tu propia app](any-source.md#run-rex-in-docker) y de [zurg](with-zurg.md#run-rex-in-docker) incluyen ejemplos de Compose.

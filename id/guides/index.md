@@ -46,9 +46,10 @@
 ## Jalankan rex untuk aplikasi Plex {#rex}
 
 - [Baca FAQ rex](../rex/faq.md) sebelum menginstal
+- [Jelajahi addon komunitas untuk IPTV, media lokal, dan video web](../rex/community-addons.md)
 - Hubungkan [aplikasi Anda sendiri](../rex/any-source.md), [addon Stremio](../rex/stremio.md), atau [zurg](../rex/with-zurg.md)
 - Jalankan [rex untuk Android](../rex/android.md) atau [zurg+rex untuk Android dan Google TV](../zurg/guides/android.md)
-- Tambahkan [live TV](../rex/live-tv.md) atau [musik](../rex/music.md)
+- Tambahkan [TV langsung](../rex/live-tv.md) atau [musik](../rex/music.md)
 - [Bagikan rex](../rex/sharing.md) atau [biarkan aplikasi mengunduh langsung dari penyedia Anda](../rex/direct-download.md)
 
 ## Otomatiskan pencarian dan permintaan {#automation}

@@ -63,7 +63,7 @@ Ouvre le tableau de bord de zurg, clique sur **Config**, puis fais défiler jusq
 
 ![Le bloc __magic__ & Download Clients de la page de configuration](../../assets/sonarr-radarr-torrents/40-zurg-config-magic-qbittorrent.webp)
 
-Laisse **qBittorrent Save Path** vide, sauf si ton \*arr monte zurg à un autre endroit que celui où zurg se trouve lui-même — voir [étape 8](#8-if-your-arr-is-in-docker). Le petit badge orange **Restart Required** dit vrai : rien de ce qui se trouve ici ne prend effet tant que zurg n'a pas redémarré.
+Laisse **qBittorrent Save Path** vide, sauf si ton \*arr monte zurg à un autre endroit que celui où zurg le monte lui-même — voir [étape 8](#8-if-your-arr-is-in-docker). Le petit badge orange **Restart Required** dit vrai : rien de ce qui se trouve ici ne prend effet tant que zurg n'a pas redémarré.
 
 ### Option B — `config.yml`
 
@@ -223,7 +223,7 @@ Ou créez les deux dossiers dans Explorer.
 
 Remplacez `/mnt/zurg_qbt` par votre propre `mount_path`. Si rien n'est défini, il vaut `/mnt/zurg` sous Linux, `/Volumes/Zurg` sous macOS et `Z:` sous Windows.
 
-**Le dossier racine doit se trouver à côté du chemin de sauvegarde, ni dedans ni au-dessus.** C'est la même règle que dans le guide Usenet, pour la même raison : zurg indique `__magic__/__all__` comme chemin de sauvegarde. Les deux clients lèvent une vérification de santé si un dossier racine *est* le dossier de sortie du client de téléchargement. Radarr en lève aussi une si un dossier racine *contient* ce dossier. Les dossiers frères ne déclenchent aucune des deux. [Ce guide](sonarr-radarr.md#4-make-the-root-folders) montre des captures d'écran de l'erreur.
+**Le dossier racine doit se trouver à côté du chemin de sauvegarde, ni à son emplacement même ni au-dessus.** C'est la même règle que dans le guide Usenet, pour la même raison : zurg indique `__magic__/__all__` comme chemin de sauvegarde. Les deux clients lèvent une vérification de santé si un dossier racine *est* le dossier de sortie du client de téléchargement. Radarr en lève aussi une si un dossier racine *contient* ce dossier. Les dossiers frères ne déclenchent aucune des deux. [Ce guide](sonarr-radarr.md#4-make-the-root-folders) montre des captures d'écran de l'erreur.
 
 Il y a une deuxième raison, propre aux torrents : un déplacement vers une destination située hors de `__magic__` est un déplacement entre deux systèmes de fichiers, donc une copie. Or une copie depuis un montage debrid relit toute la version sur le réseau. Garder `Remove Completed` activé ([voir ci-dessous](#if-the-import-copies-instead-of-moving)) fait de l'import un simple renommage. Un dossier racine situé hors de l'espace de noms annulerait cet effet de toute façon.
 
@@ -271,7 +271,7 @@ La fenêtre s'ouvre avec les valeurs par défaut de qBittorrent : `localhost`, p
 | Port | `9995` | Le port normal de zurg — `9999` sur une installation par défaut. |
 | Use SSL | off | Seulement si vous placez zurg derrière TLS vous-même. |
 | URL Base | vide | `/qbittorrent` fonctionne aussi — voir l'étape 3. |
-| API Key | de l'étape 2 | C'est le point clé de tout. Envoyée comme jeton bearer. |
+| API Key | de l'étape 2 | C'est la seule barrière d'accès. Envoyée comme jeton bearer. |
 | Username / Password | vides | Laissez les deux vides — la clé les remplace. |
 | Category | `tv-sonarr` | La valeur par défaut de *\*arr*. zurg la liste déjà, et **Test** crée toute catégorie qui n'existe pas. |
 | Initial State / Sequential / First-Last | valeurs par défaut | Il n'y a pas d'essaim ici ; aucun de ces réglages ne fait quoi que ce soit. |
@@ -354,7 +354,7 @@ qbittorrent:
 
 **Un seul volume pour le chemin de sauvegarde et les dossiers racines.** Ne donnez pas au conteneur `__magic__/__all__` et `__magic__/tv` comme deux volumes. Le renommage entre les deux échoue à l'intérieur du conteneur. Le client copie alors chaque import depuis votre compte et l'écrit sur le disque de zurg, sans le signaler. Donnez-lui un seul volume qui contient tout le montage de zurg, et accédez aux deux dossiers par ce volume. Le bind ci-dessous est ce volume.
 
-**Montez le parent du montage, pas le point de montage.** Redémarrer zurg démonte puis remonte le montage. Un conteneur qui a monté le point de montage lui-même garde la connexion fuse morte, et toutes les lectures suivantes répondent `Socket not connected`. Comme les deux clients vérifient l'espace libre avant d'envoyer une requête, *chaque release est silencieusement rejetée*. Montez le parent avec `rslave` : le remontage arrive alors comme un événement de sous-montage, que le conteneur suit. Les conteneurs de ce rig ont été lancés avant que zurg ne monte quoi que ce soit, et le montage est tout de même apparu à l'intérieur :
+**Montez le parent du montage, pas le point de montage.** Redémarrer zurg démonte puis remonte le montage. Un conteneur qui a monté le point de montage lui-même garde la connexion fuse morte, et toutes les lectures suivantes répondent `Socket not connected`. Comme les deux clients vérifient l'espace libre avant de récupérer une release, *chaque release est silencieusement rejetée*. Montez le parent avec `rslave` : le remontage arrive alors comme un événement de sous-montage, que le conteneur suit. Les conteneurs de cette installation de test ont été lancés avant que zurg ne monte quoi que ce soit, et le montage est tout de même apparu à l'intérieur :
 
 ```bash
 $ docker exec sonarr df -h /mnt/zurg_qbt
@@ -589,7 +589,7 @@ Dans chaque application, ouvre **Settings → Import Lists → + → Plex Watchl
 
 zurg a [sa propre liste de suivi](plex-watchlist.md) qui télécharge depuis les indexeurs que tu lui donnes directement. Utilise l'une ou l'autre. Avec les deux, le même titre est téléchargé deux fois.
 
-Pour suivre d'autres listes, comme une liste par genre, voir [Listes dans Sonarr et Radarr](import-lists.md).
+Pour suivre d'autres listes, comme une liste par genre, voir [Listes dans Sonarr & Radarr](import-lists.md).
 
 ## Si l'import copie au lieu de déplacer {#if-the-import-copies-instead-of-moving}
 
