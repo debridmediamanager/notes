@@ -53,6 +53,7 @@ order: 95
 ## Run rex for Plex apps {#rex}
 
 - [Read the rex FAQ](../rex/faq.md) before installing
+- [Explore community addons for IPTV, local media and web video](../rex/community-addons.md)
 - Connect [your own app](../rex/any-source.md), [Stremio addons](../rex/stremio.md) or [zurg](../rex/with-zurg.md)
 - Run [rex for Android](../rex/android.md) or [zurg+rex for Android and Google TV](../zurg/guides/android.md)
 - Add [live TV](../rex/live-tv.md) or [music](../rex/music.md)

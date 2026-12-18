@@ -6,6 +6,8 @@ order: 70
 
 # Building rex addons
 
+See what other developers built in [Community addons](community-addons.md), from an Xtream Codes service to a local media scanner.
+
 [rex](https://rex.debridmediamanager.com) shows what its sources tell it about. A source tells rex what it has
 through the feed API and serves the files when rex asks. rex treats every source the same. An **addon** is a
 source you write yourself for home videos recordings Stremio catalogs [music](#music) or [live channels](#live-tv).
