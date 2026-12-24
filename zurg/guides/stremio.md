@@ -250,7 +250,7 @@ fallback above is the first fix from that round; the bucket has since grown from
   rendered, so changing the ceiling takes effect on cached titles too.
 - Results are cached on disk (`data/stremio-cache/`, one file per title), so
   reopening a title costs no indexer calls — they are often day-quota'd, and
-  Treasure Maps refuses after roughly six rapid ones. How long an answer
+  some refuse after roughly six rapid ones. How long an answer
   lives scales with how much the search found, because a thin list is
   evidence the uploads are still arriving or an indexer was down: one result
   lives one hour, two live two, up to four; five or more is a settled answer

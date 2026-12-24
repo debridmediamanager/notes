@@ -156,11 +156,11 @@ prefer nothing.
 
 A film's release is also never taken when its name gives a year more than one
 off the film's, whatever the source. Indexers file some posts under another
-film's IMDb id: DrunkenSlug files The Aswang Chronicles (2012) under its 2014
+film's IMDb id: one files The Aswang Chronicles (2012) under its 2014
 sequel. A name without a year is not refused for it. For the DMM wanted list,
 which sends every title a film is known by (original, alternatives and
 translations), a release whose name does not give one of them whole is refused
-too: DrunkenSlug files Przesluchanie (1982) under An Affair (1982), and
+too: one indexer files Przesluchanie (1982) under An Affair (1982), and
 `Rocky.2015` is not *Rocky Horror Show Live*. A name may stop where a title's
 subtitle starts, after a colon or a spaced dash, so `Diana.2021` is *Diana: The
 Musical*. Accents and umlauts match either way, so `Les.Miserables` and
