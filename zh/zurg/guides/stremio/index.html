@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443834256">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851454935205">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851443834256" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851454935205" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443834256" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851454935205" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443834256" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443834256" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851454935205" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851454935205" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -534,15 +534,15 @@ Caddy 会保留 <code translate="no" v-pre>Host</code> 请求头，并自动发�
 <p>与另外三个基于 Usenet 的 Stremio 插件在 2026 年 9 月 7 日的对比测试：stremio-addon-findings-2026-09-07.md。简而言之，每分辨率上限解决了上一轮发现的问题，但覆盖率仍然减半，因为当桶里第一个可播放的条目是一个已从缓存池清除的版本时，只有五项的桶无路可走。上面的回退机制是那一轮的第一个修复；此后，桶已从五项扩大到十项。</p>
 <h2 id="search-behaviour">搜索行为</h2>
 <ul>
-<li>电影搜索使用 <code translate="no" v-pre>t=movie</code>，剧集使用 <code translate="no" v-pre>t=tvsearch</code> 加上 <code translate="no" v-pre>season</code>/<code translate="no" v-pre>ep</code>，两者都按 <code translate="no" v-pre>imdbid</code> 搜索。请使用纯数字，因为有几个索引器对 <code translate="no" v-pre>tt</code> 格式会返回零结果。</li>
-<li>每个索引器会被请求 <code translate="no" v-pre>search_limit</code> 个发布版本（默认 100）。下面的每个限制都是在这些请求结果中做选择，所以它是答案的上限。</li>
-<li>索引器并行搜索。如果某个索引器拒绝请求（例如触发了突发限制或密钥失效），只会损失它自己的结果，不会影响整个列表。拒绝记录会按索引器分别写入日志。</li>
-<li>结果按发布名称去重，先按分辨率排序，再按大小排序，并且<em>每个分辨率</em>最多保留 <code translate="no" v-pre>max_results</code> 个（默认 10）。之所以按分辨率计数，是因为排序首先按 2160p 排列。热门影片在大小上限之下的 UHD 发布版本比任何上限都多，如果在整个列表上计数，每个热门影片都只会得到 remux，搜索到的其他内容全被挤掉。</li>
-<li>每个分辨率保留的是大小的分布，而不是最大的几个。从最大的发布版本到最小的发布版本，均匀间隔地挑选，并且最大和最小的两个始终包括在内。如果只保留最大的几个，一个包含五个的 1080p 档位就全是 19 到 30 GB 之间的 remux，而手机或笔记本可以直接播放的 4 GB 压制版会被上限去掉。2026 年 9 月 7 日的测量显示，zurg 为《肖申克的救赎》列出的十五个条目中有三个小于 6 GB，而同一批索引器上同样大小的发布版本有四十个。列表在同一分辨率内仍按大小降序排列。索引器没有给出大小的发布版本在这个维度上没有位置，只会填补有大小的发布版本留下的空位。</li>
-<li>每个流的描述包含发布名称、大小、找到它的索引器，以及发布距今多久（如果索引器提供了这个信息），例如 <code translate="no" v-pre>3d</code>、<code translate="no" v-pre>126d</code>、<code translate="no" v-pre>2y</code>。2026 年 9 月的那一轮中，新闻服务器上的内容过期是播放失败最常见的原因，而发布日期是观众可以用来避开它的唯一信号。</li>
-<li>超过 <code translate="no" v-pre>max_size_gb</code> 的发布版本会在排序前被丢弃，适用于无法播放 remux 的播放器。默认没有此限制，因为上面的分布已经把每个分辨率最小的发布版本与其 remux 一起列出。索引器没有给出大小的发布版本会保留。这个限制在渲染列表时才生效，因此修改上限对已缓存的影片同样适用。</li>
-<li>结果缓存在磁盘上（<code translate="no" v-pre>data/stremio-cache/</code>，每个影片一个文件），所以重新打开一部影片不会调用索引器。索引器通常有每日配额，而且 Treasure Maps 在短时间内连续请求大约六次后就会拒绝。缓存的有效时间取决于搜索到的结果数量，因为结果少说明上传还在进行中，或者某个索引器当时宕机：一个结果缓存一小时，两个缓存两小时，最多四小时；五个或以上说明答案已经确定，缓存 <code translate="no" v-pre>cache_hours</code>（默认 24，这是唯一可配置的档位）。空结果从不缓存。已缓存的流列表底部会有一个 <strong>refresh</strong> 项，说明列表已经有多久。打开该项（它在浏览器中打开，而不是播放器中）会清除该影片的缓存，重新打开影片时会重新搜索。缓存在重启后仍然保留，过期条目会自动清理。</li>
-<li>第 0 季（特别篇）会被直接拒绝，而不是错误地去搜索。按 ID 搜索的覆盖范围取决于索引器本身：只能通过文本搜索找到的发布版本不会出现在结果中。</li>
+<li>电影搜索使用 <code translate="no" v-pre>t=movie</code>，剧集搜索使用 <code translate="no" v-pre>t=tvsearch</code> 并带上 <code translate="no" v-pre>season</code>/<code translate="no" v-pre>ep</code>，两者都按 <code translate="no" v-pre>imdbid</code> 查询，并且写成纯数字——因为有些索引器对 <code translate="no" v-pre>tt</code> 格式的请求返回零结果。</li>
+<li>每个索引器会被要求返回 <code translate="no" v-pre>search_limit</code> 个发布（默认 100）。下文中的所有上限都是在这批请求结果中做选择，因此它也是最终结果的天花板。</li>
+<li>索引器并行搜索；某个索引器拒绝请求（触发突发限流、密钥失效等）只会损失它自己的结果，不会影响整个列表。每个索引器的拒绝情况都会记录日志。</li>
+<li>结果按发布名称去重，先按分辨率排序（高分辨率优先），再按大小排序，并且<strong>按分辨率分别</strong>限制为 <code translate="no" v-pre>max_results</code>（默认 10）个。之所以按分辨率计数，是因为排序会优先 2160p：热门影片在大小上限之内的 UHD 发布数量远超上限，如果在整个列表上统一计数，热门影片的结果就只剩 remux 版本，而搜索到的其他内容会被挤掉。</li>
+<li>每个分辨率保留的不是最大的几个，而是按大小均匀分布的一组：从最大的发布到最小的发布之间均匀取点，且最大和最小的必定包含在内。如果只从顶部取，一个 5 个的 1080p 档位就会全是 19 到 30 GB 的 remux，而手机或笔记本可以直接播放的 4 GB 压制版恰恰会被这个上限删掉——2026 年 9 月 7 日的实测中，《肖申克的救赎》在 zurg 的 15 条结果里有 3 条不到 6 GB，而同一批索引器上这样的发布有 40 个。同一分辨率内的列表仍然按大小降序排列。索引器没有给出大小的发布在这个维度上没有位置，只会填补有大小的发布留下的空位。</li>
+<li>每个流的描述会包含发布名称、大小、找到它的索引器，以及发布距今多久（如 <code translate="no" v-pre>3d</code>、<code translate="no" v-pre>126d</code>、<code translate="no" v-pre>2y</code>），前提是索引器提供了发布时间。9 月 7 日的那轮测试中，播放失败最常见的原因是新闻服务器上的内容已过期，而发布时间是观众用来规避这个问题的唯一依据。</li>
+<li>对于无法播放 remux 的播放器，大于 <code translate="no" v-pre>max_size_gb</code> 的发布会在排序前被丢弃。默认不设上限：上面的均匀分布已经会把每个分辨率中最小的发布和 remux 并列列出。索引器未给出大小的发布会被保留。这个过滤在列表渲染时才应用，因此修改上限对已缓存的影片同样生效。</li>
+<li>结果缓存在磁盘上（<code translate="no" v-pre>data/stremio-cache/</code>，每部影片一个文件），重新打开同一部影片不会再次调用索引器——索引器通常有每日配额，而且有些索引器在连续快速请求约六次后就会拒绝服务。缓存的有效期取决于搜索到的结果数量，因为结果少说明上传仍在进行中，或者某个索引器当时宕机：1 条结果缓存 1 小时，2 条缓存 2 小时，最多缓存 4 小时；5 条或以上视为已稳定的结果，缓存时长为 <code translate="no" v-pre>cache_hours</code>（默认 24，这是唯一可配置的档位）。空结果从不缓存。已缓存的流列表底部有一个 <strong>refresh</strong> 项，会说明该列表已缓存了多久；打开这个项（它在浏览器中打开，而不是播放器中）会清除该影片的缓存，再次打开影片时就会重新搜索。缓存在重启后依然保留，过期的条目会自动清理。</li>
+<li>第 0 季（特别篇）会被拒绝搜索，而不是错误地搜索；按 ID 搜索的覆盖范围取决于索引器本身——仅能通过文本搜索找到的发布不会出现在结果中。</li>
 </ul>
 
                 

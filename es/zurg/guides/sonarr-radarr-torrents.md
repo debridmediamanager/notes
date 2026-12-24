@@ -113,7 +113,7 @@ Clave de ejemplo: la tuya será distinta. El archivo sobrevive a los reinicios, 
 
 **Si tú mismo definiste `api_key`**, está en `config.yml` y no se escribe ningún archivo.
 
-**Este endpoint queda fuera de la autenticación básica de zurg.** Los \*arrs se autentican ante un cliente de descarga a su manera, y su capa HTTP convierte un 401 de autenticación básica en "unable to connect" sin nada útil en el mensaje, así que zurg exime `/api/v2` a propósito. La clave de API es la única barrera. Trata el puerto como el resto de zurg: en una red de confianza, o detrás de algo que lo sea.
+**Este endpoint queda fuera de la autenticación básica de zurg.** Los \*arrs se autentican ante un cliente de descarga a la manera propia de ese cliente de descarga, y su capa HTTP convierte un 401 de autenticación básica en "unable to connect" sin nada útil en el mensaje, así que zurg exime `/api/v2` a propósito. La clave de API es la única barrera. Trata el puerto como el resto de zurg: en una red de confianza, o detrás de algo que lo sea.
 
 Hay tres formas de presentar la clave, todas aceptadas:
 
@@ -656,7 +656,7 @@ Funciona:
 No funciona:
 
 - **La interfaz web de qBittorrent.** Esto es solo la API; no hay ninguna página que abrir.
-- **Seeding, cola y prioridades.** No hay swarm. Pausar, forzar el inicio, cambiar prioridades, verificar, mover y los límites de compartición se aceptan, pero no hacen nada.
+- **Seeding, cola y prioridades.** No hay enjambre. Pausar, forzar el inicio, cambiar prioridades, verificar, mover y los límites de compartición se aceptan, pero no hacen nada.
 - **Fallo como estado de primera clase.** La API de qBittorrent no permite indicar que una descarga ha fallado, así que un release que ninguna cuenta acepta llega al \*arr como *warning*, nunca como entrada en la lista de bloqueo. Se ve en la cola con el motivo adjunto, a un clic de *Remove → Blocklist and Search*, pero no se limpia solo y nada vuelve a capturarlo sin intervención. Esta es la diferencia real con el endpoint de SABnzbd, que sí puede informar de un trabajo fallido y hacer que el cliente reaccione.
 - **Añadir por URL HTTP directa.** `torrents/add` acepta magnets y archivos `.torrent` subidos. Ambos \*arr envían uno de esos; una `http://…/x.torrent` sin más se rechaza.
 - **El desafío de inicio de sesión del dashboard de zurg en el endpoint.** No se aplica; el endpoint acepta la clave de API (como token bearer, la contraseña de inicio de sesión o una cabecera Basic) o el usuario y la contraseña del dashboard de zurg.

@@ -691,7 +691,7 @@ Masih buntu? Tanyakan di forum **zurg-support** di [Discord](https://discord.com
 | `data/qbittorrent-jobs.json` | Job yang sudah dikirim klien ke endpoint, yaitu akun mana yang memegang tiap job, di bawah kategori apa, dan setiap akun yang sudah dicoba. |
 | `data/magic.json` | Tabel `__magic__`, yaitu semua penempatan dan tombstone yang dibuat oleh impor. |
 
-Halaman `__magic__` di dashboard zurg menampilkan hasil impor. Penempatan adalah file yang dipindahkan klien, tombstone adalah folder job yang dihapus klien setelahnya, dan rilis yang diambil endpoint dicantumkan sebagai baris di samping folder tempat rilis itu diimpor.
+Halaman `__magic__` di dashboard zurg menampilkan hasil impor. Penempatan adalah file yang dipindahkan klien, tombstone adalah folder job yang dihapus klien setelahnya, dan rilis yang diambil endpoint dicantumkan sebagai baris di samping folder asal tempat rilis itu diimpor.
 
 ![Header halaman __magic__ dengan jumlah penempatan dan tombstone](../../assets/sonarr-radarr-torrents/41-zurg-magic-header.webp)
 

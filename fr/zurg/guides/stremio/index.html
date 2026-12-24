@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443760651">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851454843716">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851443760651" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851454843716" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443760651" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851454843716" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443760651" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443760651" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851454843716" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851454843716" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -546,34 +546,15 @@ Cela ne publie que les deux chemins Stremio, et rien d&#x27;autre.</p>
 En bref, le plafond par résolution a corrigé ce que le cycle précédent avait trouvé, mais la couverture a quand même été divisée par deux. Un compartiment de cinq entrées n&#x27;a nulle part où aller quand sa première entrée lisible est une release sortie du spool. Le repli décrit plus haut est le premier correctif issu de ce cycle. Le compartiment est depuis passé de cinq à dix entrées.</p>
 <h2 id="search-behaviour">Comportement de la recherche</h2>
 <ul>
-<li>
-<p>Films : recherche <code translate="no" v-pre>t=movie</code>, épisodes <code translate="no" v-pre>t=tvsearch</code> avec <code translate="no" v-pre>season</code>/<code translate="no" v-pre>ep</code>, tous deux par
-<code translate="no" v-pre>imdbid</code>, en chiffres seuls, car plusieurs indexeurs renvoient zéro résultat avec la forme <code translate="no" v-pre>tt</code>.</p>
-</li>
-<li>
-<p>Chaque indexeur est interrogé pour <code translate="no" v-pre>search_limit</code> releases (100 par défaut). Chaque limite ci-dessous choisit parmi ce qui a été demandé, donc elle constitue le plafond de la réponse.</p>
-</li>
-<li>
-<p>Les indexeurs sont interrogés en parallèle. Si l&#x27;un refuse (limite de rafale, clé morte), il coûte ses résultats, pas la liste entière. Les refus sont journalisés par indexeur.</p>
-</li>
-<li>
-<p>Les résultats sont dédoublonnés par nom de release, classés par résolution d&#x27;abord puis par taille, et limités à <code translate="no" v-pre>max_results</code> (10 par défaut) <em>par résolution</em>. Le plafond se compte par résolution parce que le tri commence par 2160p : un titre populaire a plus de releases UHD sous le plafond de taille que n&#x27;importe quel plafond. Si on comptait sur toute la liste, chaque titre populaire n&#x27;aurait que des remux, quoi que la recherche ait trouvé d&#x27;autre.</p>
-</li>
-<li>
-<p>Ce que chaque résolution garde, c&#x27;est un éventail de ses tailles, et non ses plus grosses : des choix régulièrement espacés, de la release la plus lourde à la plus légère, les deux extrémités étant toujours incluses. Si on ne gardait que le haut, un palier 1080p de cinq serait cinq remux entre 19 et 30 Go, et l&#x27;encodage de 4 Go qu&#x27;un téléphone ou un ordinateur portable lit directement serait justement ce que le plafond supprime. Mesuré le 7 septembre 2026, trois des quinze entrées de zurg pour The Shawshank Redemption faisaient moins de 6 Go, contre quarante releases de ce type sur les mêmes indexeurs. La liste reste triée par taille décroissante au sein d&#x27;une résolution. Une release dont l&#x27;indexeur n&#x27;a pas indiqué la taille n&#x27;a pas de place sur cet axe ; elle ne remplit que la place que laissent les releases dimensionnées.</p>
-</li>
-<li>
-<p>La description de chaque stream indique le nom de la release, sa taille, l&#x27;indexeur qui l&#x27;a trouvée, et depuis combien de temps elle a été publiée (<code translate="no" v-pre>3d</code>, <code translate="no" v-pre>126d</code>, <code translate="no" v-pre>2y</code>) quand l&#x27;indexeur le donne. Le vieillissement sur le serveur de news était la cause la plus fréquente d&#x27;échec de lecture lors du test du 7 septembre, et la date de publication est le seul signal qui permet au spectateur de l&#x27;éviter.</p>
-</li>
-<li>
-<p>Les releases plus lourdes que <code translate="no" v-pre>max_size_gb</code> sont écartées avant le classement, pour un lecteur qui ne peut pas lire un remux. Il n&#x27;y a pas de limite par défaut : l&#x27;éventail ci-dessus affiche déjà la plus petite release de chaque résolution à côté de ses remux. Les tailles non indiquées par l&#x27;indexeur sont conservées. Le filtre s&#x27;applique à l&#x27;affichage de la liste, donc changer le plafond prend effet aussi sur les titres en cache.</p>
-</li>
-<li>
-<p>Les résultats sont mis en cache sur le disque (<code translate="no" v-pre>data/stremio-cache/</code>, un fichier par titre), donc rouvrir un titre ne coûte aucun appel aux indexeurs. Ils ont souvent un quota journalier, et Treasure Maps refuse après environ six requêtes rapprochées. La durée de vie d&#x27;une réponse dépend de ce que la recherche a trouvé : une liste maigre indique que les envois arrivent encore ou qu&#x27;un indexeur était en panne. Un résultat vit une heure, deux vivent deux heures, jusqu&#x27;à quatre ; cinq ou plus est une réponse définitive et vit <code translate="no" v-pre>cache_hours</code> (24 par défaut, le seul palier configurable). Une réponse vide n&#x27;est jamais mise en cache. Une liste de streams en cache porte en bas un élément <strong>refresh</strong> qui indique son âge. L&#x27;ouvrir (il s&#x27;ouvre dans un navigateur, pas dans le lecteur) vide le cache de ce titre, et rouvrir le titre relance une recherche. Le cache survit aux redémarrages, et les entrées expirées se nettoient toutes seules.</p>
-</li>
-<li>
-<p>La saison 0 (spéciaux) est refusée plutôt que mal recherchée, et la couverture de la recherche par identifiant dépend de l&#x27;indexeur : une release que l&#x27;indexeur ne trouve que par recherche textuelle n&#x27;apparaîtra pas.</p>
-</li>
+<li>Les films se cherchent avec <code translate="no" v-pre>t=movie</code>, les épisodes avec <code translate="no" v-pre>t=tvsearch</code> avec <code translate="no" v-pre>season</code>/<code translate="no" v-pre>ep</code>, les deux par <code translate="no" v-pre>imdbid</code> — sous forme de chiffres seuls, car plusieurs indexeurs ne renvoient aucun résultat avec la forme <code translate="no" v-pre>tt</code>.</li>
+<li>Chaque indexeur est interrogé pour <code translate="no" v-pre>search_limit</code> releases (100 par défaut). Toutes les limites ci-dessous choisissent parmi ce qui a été demandé, elles constituent donc le plafond de la réponse.</li>
+<li>Les indexeurs sont interrogés en parallèle ; si l&#x27;un refuse (limite de rafale, clé morte), il ne coûte que ses résultats, pas toute la liste. Les refus sont journalisés par indexeur.</li>
+<li>Les résultats sont dédupliqués par nom de release, classés par résolution d&#x27;abord puis par taille, et plafonnés à <code translate="no" v-pre>max_results</code> (10 par défaut) <em>par résolution</em>. Le plafond se compte par résolution parce que le tri commence par le 2160p : un titre populaire a plus de releases UHD sous le plafond de taille que n&#x27;en autorise n&#x27;importe quelle limite. Si on comptait sur toute la liste, chaque titre populaire ne renverrait que des remuxes, quoi que la recherche ait trouvé d&#x27;autre.</li>
+<li>Ce que chaque résolution conserve, c&#x27;est un échantillon de ses tailles, et non ses plus grosses : des choix répartis régulièrement du plus gros release au plus petit, les deux extrémités étant toujours incluses. Gardés depuis le haut, un palier 1080p de cinq releases donnerait cinq remuxes de 19 à 30 Go, et l&#x27;encodage de 4 Go qu&#x27;un téléphone ou un ordinateur portable lit directement serait justement éliminé par le plafond. Mesuré le 7 septembre 2026 : trois des quinze entrées de zurg pour <em>Les Évadés</em> faisaient moins de 6 Go, contre quarante releases de ce type sur les mêmes indexeurs. La liste reste triée par taille décroissante au sein d&#x27;une résolution. Une release dont l&#x27;indexeur n&#x27;a pas indiqué la taille n&#x27;a pas de place sur cet axe : elle ne remplit que la place que laissent les releases dimensionnées.</li>
+<li>La description de chaque flux indique le nom de la release, sa taille, l&#x27;indexeur qui l&#x27;a trouvée, et depuis combien de temps elle a été publiée (<code translate="no" v-pre>3d</code>, <code translate="no" v-pre>126d</code>, <code translate="no" v-pre>2y</code>) lorsque l&#x27;indexeur l&#x27;a précisé. Le vieillissement sur le serveur de news a été la cause la plus fréquente d&#x27;échec de lecture lors du cycle du 7 septembre, et la date de publication est le seul indice qui permette au spectateur de l&#x27;éviter.</li>
+<li>Les releases plus grosses que <code translate="no" v-pre>max_size_gb</code> sont écartées avant le classement, pour un lecteur qui ne peut pas lire un remux. Il n&#x27;y a pas de limite par défaut : l&#x27;échantillonnage ci-dessus liste déjà, pour chaque résolution, la plus petite release à côté de ses remuxes. Les tailles non indiquées par l&#x27;indexeur sont conservées. Le filtre est appliqué au moment de l&#x27;affichage de la liste, donc modifier le plafond prend effet aussi pour les titres déjà en cache.</li>
+<li>Les résultats sont mis en cache sur disque (<code translate="no" v-pre>data/stremio-cache/</code>, un fichier par titre), afin que rouvrir un titre ne coûte aucun appel aux indexeurs. Ceux-ci ont souvent un quota journalier, et certains refusent après environ six requêtes rapprochées. La durée de vie d&#x27;une réponse dépend de ce que la recherche a trouvé : une liste maigre indique que les envois arrivent encore ou qu&#x27;un indexeur était en panne. Un résultat vit une heure, deux vivent deux heures, jusqu&#x27;à quatre heures au maximum ; cinq résultats ou plus constituent une réponse stable et vivent <code translate="no" v-pre>cache_hours</code> (24 par défaut, seul palier configurable). Une réponse vide n&#x27;est jamais mise en cache. Une liste de flux en cache se termine par un élément <strong>refresh</strong> qui indique son ancienneté ; l&#x27;ouvrir (il s&#x27;ouvre dans un navigateur, pas dans le lecteur) vide le cache de ce titre, et rouvrir le titre relance une recherche fraîche. Le cache survit aux redémarrages, et les entrées expirées se nettoient d&#x27;elles-mêmes.</li>
+<li>La saison 0 (les spéciaux) est refusée plutôt que cherchée à tort, et la couverture de la recherche par identifiant dépend de l&#x27;indexeur : une release qu&#x27;un indexeur ne trouve que par recherche textuelle n&#x27;apparaîtra pas.</li>
 </ul>
 
                 

@@ -47,7 +47,7 @@ magic:
 
 **ترتيب قائمة `providers:` مهم هنا.** يُعرض الطلب على كل حساب يقبل التورنتات، بهذا الترتيب. فإذا رفض حساب الطلب أو تعثّر فيه، يُتخلّى عنه وينتقل zurg إلى الحساب التالي. إذا كان لديك حسابان، فضع في الأعلى الحساب الذي تفضّل أن يُستنفد أولاً.
 
-يوجد مفتاحان يغيّران موضع الحساب في هذا الترتيب. `watchlist: true` يضع الحساب أولاً أينما كان في الملف. أما `add_torrents: false` فيُخرجه من الترتيب تماماً، فيستمر الحساب في خدمة مكتبته وقراءتها دون أن تُضاف إليه أي تورنتات جديدة، وهذا مناسب لحساب أرشيفي أو لحساب استُنفدت حصته. ولا يُعرض حساب Usenet عليه أي تورنت في الحالتين. الشرح الكامل موجود في [مرجع الإعدادات](../reference/config.md#accounts).
+يوجد مفتاحان يغيّران موضع الحساب في هذا الترتيب. `watchlist: true` يضع الحساب أولاً أينما كان في الملف. أما `add_torrents: false` فيُخرجه من الترتيب تماماً، فيستمر الحساب في خدمة مكتبته وقراءتها دون أن تُضاف إليه أي تورنتات جديدة، وهذا مناسب لحساب أرشيفي أو لحساب حصته محجوزة لاستخدام آخر. ولا يُعرض حساب Usenet عليه أي تورنت في الحالتين. الشرح الكامل موجود في [مرجع الإعدادات](../reference/config.md#accounts).
 
 ## 1. فعّل نقطة الوصول {#1-turn-the-endpoint-on}
 
@@ -423,7 +423,7 @@ INFO  router.qbittorrent  qBittorrent: [Polarwindz] Ghost in the Shell (1995) (B
 
 +++ Linux and macOS
 
-إذا لم يجد الـshell الأمر `ffprobe`، استخدم `~/zurg/bin/ffprobe`: فالإعداد يضع نسخته الخاصة هناك إذا لم يكن أي برنامج مثبت.
+إذا لم يجد الـshell الأمر `ffprobe`، استخدم `~/zurg/bin/ffprobe`: فالإعداد يضع نسخته الخاصة هناك إذا لم تكن أي نسخة منه مثبتة.
 
 ```bash
 $ F="/mnt/zurg_qbt/__magic__/tv/One Piece/Season 23/[AnoZu] One Piece S23E21 1080p CR WEB-DL AAC 2.0 H.264.mkv"
@@ -485,7 +485,7 @@ Prowlarr يتصل بنفس نقطة النهاية، ويشارك كود عمي�
 | الحقل | القيمة | السبب |
 |---|---|---|
 | Default Category | `prowlarr` | هذه القيمة الافتراضية الخاصة بـ Prowlarr، ويستحق نص المساعدة أن تقرأه: *adding a category specific to Prowlarr avoids conflicts with unrelated non-Prowlarr downloads*. زر **Test** ينشئ الفئة في zurg، لذا لا حاجة لإضافتها إلى `qbittorrent.categories`. |
-| Priority | `Last` | لا يوجد شيء آخر لتطبيق هذا الإعداد عليه. |
+| Priority | `Last` | لا يوجد شيء لتطبيق هذا الإعداد عليه. |
 
 ![نافذة qBittorrent في Prowlarr بعد ملء الحقول](../../assets/sonarr-radarr-torrents/73-prowlarr-qbittorrent-dialog-filled.webp)
 
@@ -499,7 +499,7 @@ Prowlarr يتصل بنفس نقطة النهاية، ويشارك كود عمي�
 
 ![البحث اليدوي في Prowlarr مع زر الإرسال](../../assets/sonarr-radarr-torrents/76-prowlarr-manual-search.webp)
 
-يُضاف الإصدار إلى الحساب تمامًا كما يفعل طلب تطبيقات \*arr، بنفس مسار الإضافة والفئات ومجلد `__magic__`. وقد وصل هذا الإصدار مخزنًا مؤقتًا، وصارت حالته `finished` خلال أقل من ثانية. لكن لا يقوم أحد باستيراده. يبقى في الحساب ويُقدَّم من الـ mount، وهذا هو المقصود: الإرسال من Prowlarr يعني *ضع هذا في حساب debrid الخاص بي الآن*، وليس خط عمل grab-import-clean الآلي. لذلك، أبقِ Sonarr وRadarr موجَّهين إلى نقطة النهاية، ودع Prowlarr يدير المفهرسات.
+يُضاف الإصدار إلى الحساب تمامًا كما يفعل طلب تطبيقات \*arr، بنفس مسار الإضافة والفئات ومجلد `__magic__`. وقد وصل هذا الإصدار مخزنًا مؤقتًا، وصارت حالته `finished` خلال أقل من ثانية. لكن لا يقوم أحد باستيراده. يبقى في الحساب ويُقدَّم من نقطة الربط، وهذا هو المقصود: الإرسال من Prowlarr يعني *ضع هذا في حساب debrid الخاص بي الآن*، وليس لخط العمل الآلي الذي يلتقط الإصدار ثم يستورده ثم ينظّفه. لذلك، أبقِ Sonarr وRadarr موجَّهين إلى نقطة النهاية، ودع Prowlarr يدير المفهرسات.
 
 ## 11. إضافة إصدار يدويًا {#11-adding-a-release-by-hand}
 
@@ -562,9 +562,9 @@ curl -H "Authorization: Bearer $KEY" http://localhost:9999/api/v2/torrents/setCa
 
 ## 13. المفهرسات، وDMM للداعمين {#13-indexers-and-dmm-for-sponsors}
 
-يبحث Sonarr وRadarr عبر Prowlarr. يعمل هنا أي مفهرس torrent عام، لأن zurg يضيف الرابط المغناطيسي إلى حسابك في خدمة التحميل. بعض المواقع العامة تعمل خلف Cloudflare، ويرفض Prowlarr إضافتها دون FlareSolverr. تجاهل هذه المواقع.
+يبحث Sonarr وRadarr عبر Prowlarr. يعمل هنا أي مفهرس torrent عام، لأن zurg يضيف الرابط المغناطيسي إلى حسابك في debrid. بعض المواقع العامة تعمل خلف Cloudflare، ويرفض Prowlarr إضافتها دون FlareSolverr. تجاهل هذه المواقع.
 
-إذا كنت تدعم zurg، فإن DMM يُعد مفهرسًا أيضًا. يبحث في مكتبة DMM كاملة، ويضع في المقدمة ما يملكه حسابك في خدمة التحميل بالفعل. وعمليات الجلب هذه فورية.
+إذا كنت تدعم zurg، فإن DMM يُعد مفهرسًا أيضًا. يبحث في مكتبة DMM كاملة، ويضع في المقدمة ما يملكه حسابك في debrid بالفعل. وعمليات الجلب هذه فورية.
 
 1. احصل على مفتاح API الخاص بـ DMM من [gatekeeper](https://gatekeeper.debridmediamanager.com): اضغط **Connect GitHub**، وإذا كنت تدعم على Patreon فاربط Patreon بعد ذلك. انسخ **DMM API key** الذي يظهر. هذا ليس مفتاح zurg من [الخطوة 2](#2-find-the-api-key)، وهو المفتاح نفسه المستخدم لمفهرس Usenet الخاص بـ DMM، ويُضبط على [debridmediamanager.com/newznab](https://debridmediamanager.com/newznab).
 2. في Prowlarr افتح **Indexers → Add Indexer** واختر **Generic Torznab**.

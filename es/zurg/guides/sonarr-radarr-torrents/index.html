@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443745580">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851454824939">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851443745580" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851454824939" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443745580" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851454824939" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443745580" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443745580" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851454824939" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851454824939" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -570,7 +570,7 @@ fedcba9876543210fedcba9876543210
 </doc-codeblock></div>
 <p>Clave de ejemplo: la tuya será distinta. El archivo sobrevive a los reinicios, así que la clave se mantiene estable una vez generada.</p>
 <p><strong>Si tú mismo definiste <code translate="no" v-pre>api_key</code></strong>, está en <code translate="no" v-pre>config.yml</code> y no se escribe ningún archivo.</p>
-<p><strong>Este endpoint queda fuera de la autenticación básica de zurg.</strong> Los *arrs se autentican ante un cliente de descarga a su manera, y su capa HTTP convierte un 401 de autenticación básica en &quot;unable to connect&quot; sin nada útil en el mensaje, así que zurg exime <code translate="no" v-pre>/api/v2</code> a propósito. La clave de API es la única barrera. Trata el puerto como el resto de zurg: en una red de confianza, o detrás de algo que lo sea.</p>
+<p><strong>Este endpoint queda fuera de la autenticación básica de zurg.</strong> Los *arrs se autentican ante un cliente de descarga a la manera propia de ese cliente de descarga, y su capa HTTP convierte un 401 de autenticación básica en &quot;unable to connect&quot; sin nada útil en el mensaje, así que zurg exime <code translate="no" v-pre>/api/v2</code> a propósito. La clave de API es la única barrera. Trata el puerto como el resto de zurg: en una red de confianza, o detrás de algo que lo sea.</p>
 <p>Hay tres formas de presentar la clave, todas aceptadas:</p>
 <ul>
 <li><strong><code translate="no" v-pre>Authorization: Bearer &lt;key&gt;</code></strong>: lo que envía el cliente cuando su campo <strong>API Key</strong> está rellenado. Es la recomendada, porque se salta el inicio de sesión por completo.</li>
@@ -1295,7 +1295,7 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 <p>No funciona:</p>
 <ul>
 <li><strong>La interfaz web de qBittorrent.</strong> Esto es solo la API; no hay ninguna página que abrir.</li>
-<li><strong>Seeding, cola y prioridades.</strong> No hay swarm. Pausar, forzar el inicio, cambiar prioridades, verificar, mover y los límites de compartición se aceptan, pero no hacen nada.</li>
+<li><strong>Seeding, cola y prioridades.</strong> No hay enjambre. Pausar, forzar el inicio, cambiar prioridades, verificar, mover y los límites de compartición se aceptan, pero no hacen nada.</li>
 <li><strong>Fallo como estado de primera clase.</strong> La API de qBittorrent no permite indicar que una descarga ha fallado, así que un release que ninguna cuenta acepta llega al *arr como <em>warning</em>, nunca como entrada en la lista de bloqueo. Se ve en la cola con el motivo adjunto, a un clic de <em>Remove → Blocklist and Search</em>, pero no se limpia solo y nada vuelve a capturarlo sin intervención. Esta es la diferencia real con el endpoint de SABnzbd, que sí puede informar de un trabajo fallido y hacer que el cliente reaccione.</li>
 <li><strong>Añadir por URL HTTP directa.</strong> <code translate="no" v-pre>torrents/add</code> acepta magnets y archivos <code translate="no" v-pre>.torrent</code> subidos. Ambos *arr envían uno de esos; una <code translate="no" v-pre>http://…/x.torrent</code> sin más se rechaza.</li>
 <li><strong>El desafío de inicio de sesión del dashboard de zurg en el endpoint.</strong> No se aplica; el endpoint acepta la clave de API (como token bearer, la contraseña de inicio de sesión o una cabecera Basic) o el usuario y la contraseña del dashboard de zurg.</li>

@@ -61,7 +61,7 @@ Ouvre le tableau de bord de zurg, clique sur **Config**, puis fais défiler jusq
 
 ![Les Quick Links du tableau de bord de zurg](../../assets/sonarr-radarr/44-zurg-dashboard-home.webp)
 
-**Config** est l'endroit où se trouve le réglage ; **Magic** est l'endroit où tu verras arriver les grabs plus tard.
+**Config** est l'endroit où se trouve le réglage ; **Magic** est l'endroit où tu verras arriver plus tard les releases récupérées.
 
 ![Le bloc __magic__ et download clients sur la page de config](../../assets/sonarr-radarr/40-zurg-config-magic-sabnzbd.webp)
 
@@ -193,7 +193,7 @@ Ou crée les deux dossiers dans l'Explorateur.
 
 Remplace `/mnt/zurg_usenet` par ton propre `mount_path`. Si rien n'est défini, il vaut `/mnt/zurg` sur Linux, `/Volumes/Zurg` sur macOS et `Z:` sous Windows. Les noms des dossiers sont à toi de choisir ; `tv` et `movies` correspondent simplement aux catégories.
 
-**Le dossier racine doit être à côté du dossier completed, ni dedans ni au-dessus.** zurg donne aux clients `__magic__/__all__`, c'est-à-dire ta bibliothèque telle que `__all__` la liste. Tes dossiers racine se trouvent juste à côté, dans `__magic__/tv` et `__magic__/movies`. **Pas** `__magic__/__all__`, **pas** `__magic__` lui-même et **pas** `/mnt/zurg_usenet`. Les deux clients affichent une vérification de santé quand un dossier racine *est* le dossier de sortie du client de téléchargement, et Radarr en affiche aussi une quand un dossier racine *contient* ce dossier. Les dossiers frères ne déclenchent aucun des deux, et un import manuel pointé vers le dossier completed n'a alors qu'une seule release à examiner au lieu de toute ta bibliothèque.
+**Le dossier racine doit être à côté du dossier completed, ni à sa place ni au-dessus.** zurg donne aux clients `__magic__/__all__`, c'est-à-dire ta bibliothèque telle que `__all__` la liste. Tes dossiers racine se trouvent juste à côté, dans `__magic__/tv` et `__magic__/movies`. **Pas** `__magic__/__all__`, **pas** `__magic__` lui-même et **pas** `/mnt/zurg_usenet`. Les deux clients affichent une vérification de santé quand un dossier racine *est* le dossier de sortie du client de téléchargement, et Radarr en affiche aussi une quand un dossier racine *contient* ce dossier. Les dossiers frères ne déclenchent aucun des deux, et un import manuel pointé vers le dossier completed n'a alors qu'une seule release à examiner au lieu de toute ta bibliothèque.
 
 Voici à quoi ressemble une erreur. Les deux captures sont réelles, prises sur les deux clients. Elles datent d'avant que le dossier completed ne descende vers `__magic__/__all__`, donc les chemins affichés sont d'un niveau plus haut que les tiens ; les deux règles qu'elles montrent sont les mêmes :
 

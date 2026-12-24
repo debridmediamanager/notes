@@ -691,7 +691,7 @@ zurg 不会询问 TorBox 的 `checkcached` 或其他缓存查询接口。它们�
 | `data/qbittorrent-jobs.json` | 客户端交给端点的任务，记录每个任务由哪个账户持有、使用哪个分类，以及已经尝试过的所有账户。 |
 | `data/magic.json` | `__magic__` 表，记录导入过程创建的每一条 placement 和 tombstone。 |
 
-zurg 仪表盘上的 `__magic__` 页面显示导入的结果。placements 是客户端移动过的文件，tombstones 是它们之后删除的任务文件夹。端点接收的发布会以行的形式列在它们所导入的文件夹下面。
+zurg 仪表盘上的 `__magic__` 页面显示导入的结果。placements 是客户端移动过的文件，tombstones 是它们之后删除的任务文件夹。端点接收的发布会以行的形式列在它们被导入时所来自的文件夹下面。
 
 ![__magic__ 页面标题，显示 placements 和 tombstones 的计数](../../assets/sonarr-radarr-torrents/41-zurg-magic-header.webp)
 

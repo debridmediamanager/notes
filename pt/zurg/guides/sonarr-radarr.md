@@ -1,6 +1,6 @@
 # Sonarr e Radarr, passo a passo {#sonarr-and-radarr-step-by-step}
 
-Há três formas de usar o Sonarr e o Radarr com o zurg. Escolha quem pesquisa no zurg ou nos \*arrs. Veja [qual escolher](sonarr-radarr-fetch.md#which-one-to-pick).
+Há três formas de usar o Sonarr e o Radarr com o zurg. Escolha quem pesquisa: o zurg ou os \*arrs. Veja [qual escolher](sonarr-radarr-fetch.md#which-one-to-pick).
 
 | Guia | Quem pesquisa | O zurg funciona como | Você precisa de |
 |---|---|---|---|
@@ -188,7 +188,7 @@ Ou crie as duas pastas no Explorer.
 
 +++
 
-Substitua o seu `mount_path` por `/mnt/zurg_usenet`. Se não estiver definido, ele é `/mnt/zurg` no Linux, `/Volumes/Zurg` no macOS e `Z:` no Windows. Os nomes das pastas são você que escolhe; `tv` e `movies` só combinam com as categorias.
+Use o seu `mount_path` no lugar de `/mnt/zurg_usenet`. Se não estiver definido, ele é `/mnt/zurg` no Linux, `/Volumes/Zurg` no macOS e `Z:` no Windows. Os nomes das pastas são você que escolhe; `tv` e `movies` só combinam com as categorias.
 
 **A pasta raiz fica ao lado do diretório de conclusão, nem nele nem acima dele.** O zurg entrega aos clientes `__magic__/__all__`, que é a sua biblioteca como `__all__` a lista. As suas pastas raiz ficam ao lado dela, em `__magic__/tv` e `__magic__/movies`. **Não** `__magic__/__all__`, **não** `__magic__` em si e **não** `/mnt/zurg_usenet`. Os dois clientes mostram um health check quando a pasta raiz *é* a pasta de saída do cliente de download, e o Radarr também mostra quando a pasta raiz *contém* essa pasta. Pastas irmãs não disparam nenhum dos dois, e uma importação manual apontada para o diretório de conclusão passa a ter uma release para olhar, e não a sua biblioteca inteira.
 
@@ -240,7 +240,7 @@ A janela abre com os padrões do próprio SABnzbd: `localhost`, porta `8080`, se
 |---|---|---|
 | Name | `zurg (Usenet)` | Qualquer nome. É só um rótulo. |
 | Enable | on | Deixe marcado. |
-| Host | `192.168.88.245` | O host onde o zurg roda, como o *the \*arr* consegue acessá-lo. `localhost` quando o \*arr é um app comum na mesma máquina. No Docker, veja o aviso abaixo. |
+| Host | `192.168.88.245` | O host onde o zurg roda, como o *\*arr* consegue acessá-lo. `localhost` quando o \*arr é um app comum na mesma máquina. No Docker, veja o aviso abaixo. |
 | Port | `9996` | A porta normal do zurg — `9999` em uma instalação padrão. |
 | Use SSL | off | Só se você colocou o zurg atrás de TLS por conta própria. |
 | API Key | do passo 2 | É a chave que libera o acesso. |
@@ -357,7 +357,7 @@ Um import manual com **Hardlink/Copy Files** também copia. Escolha **Move Files
 
 ### Monte o pai do ponto de montagem, não o próprio ponto de montagem {#bind-the-mounts-parent-not-the-mountpoint}
 
-Reiniciar o zurg desmonta `/mnt/zurg_usenet` e monta de novo. Um container que montou **o próprio ponto de montagem** continua com a conexão fuse com que foi iniciado, e essa conexão agora está morta. Toda leitura então responde `Socket not connected`. Como os dois clientes verificam o espaço livre na pasta raiz antes de pegar um release, **todo release é rejeitado em silêncio**:
+Este é o problema que custa uma tarde. É também o único volume que a seção acima pede. Reiniciar o zurg desmonta `/mnt/zurg_usenet` e monta de novo. Um container que montou **o próprio ponto de montagem** continua com a conexão fuse com que foi iniciado, e essa conexão agora está morta. Toda leitura então responde `Socket not connected`. Como os dois clientes verificam o espaço livre na pasta raiz antes de pegar um release, **todo release é rejeitado em silêncio**:
 
 ```
 FreeSpaceSpecification: Socket not connected
@@ -388,7 +388,7 @@ O petabyte é o zurg reportando um sistema de arquivos virtual, não um disco. I
 
 ## 9. Acompanhe um grab passando pelo sistema {#9-watch-one-grab-go-through}
 
-Não recebi nenhum texto para traduzir. Envie o trecho em inglês que você quer que eu traduza.
+Adicione um item, faça a captura manualmente e acompanhe-o do início ao fim. Tudo o que está abaixo é uma captura real feita com a configuração acima.
 
 ### Faça o grab {#grab-it}
 
@@ -402,7 +402,7 @@ Clique no botão com a seta circular no fim da linha para pegar o lançamento. S
 
 ![Radarr's Override and Grab dialog](../../assets/sonarr-radarr/60b-radarr-override-and-grab.webp)
 
-**Override and Grab** aparece quando o cliente quer que você confirme o que é o lançamento. Confira o mapeamento e clique em **Grab Release**. Um grab automático normal nunca mostra essa janela.
+**Override and Grab** aparece quando o cliente quer que você confirme o que é o lançamento. Confira o mapeamento e clique em **Grab Release**. Uma captura automática normal nunca mostra essa janela.
 
 ### Ele aparece na fila {#it-lands-in-the-queue}
 
@@ -527,13 +527,13 @@ Cinco coisas decidem o que acontece depois.
 4. **O perfil de qualidade não bloqueia. O arquivo que você já tem pode bloquear.** O Radarr não verifica nem as qualidades permitidas nem a pontuação mínima de formato personalizado na importação. Ele importou um BluRay 720p com pontuação 0 para um perfil que só permite 2160p e exige pontuação 100. Também importou um WEBRip 1080p para um filme cujo perfil só permite 720p. Depois, pegou um BluRay 1080p por cima como upgrade e apagou o WEBRip. Um WEB-DL adicionado depois parou na Activity com o status *Not an upgrade for existing movie file*. **Activity → Queue → Manual Import** traz o arquivo mesmo assim e substitui o atual.
 5. **Falha é coisa sua para resolver.** O app nunca coloca na blocklist nem remove um download que não foi ele quem baixou. Um lançamento cujos artigos já tinham saído dos servidores de notícias voltou como Failed do zurg e ficou na fila do Radarr com a mensagem *Download has failed wasn't grabbed by Radarr, skipping automatic download handling*. Remova da fila e escolha outro lançamento.
 
-Medido em 2026-10-10 com o Radarr 6.3, usando `addfile` e `addurl`, inclusive com um perfil que exige um formato personalizado criado a partir de um nome de lançamento. Toda importação foi um rename para `__magic__/movies` e nada foi copiado. O Sonarr não foi testado.
+Medido em 2026-10-10 com o Radarr 6.3, usando `addfile` e `addurl`, inclusive com um perfil que exige um formato personalizado criado a partir de um nome de lançamento. Toda importação foi uma renomeação para `__magic__/movies` e nada foi copiado. O Sonarr não foi testado.
 
 Obrigado ao **.telmen** no Discord por perguntar como fazer isso com Usenet.
 
 ## Acompanhando pelo lado do zurg {#watching-from-zurgs-side}
 
-O page `/magic/` do zurg lista cada NZB que o endpoint já recebeu. O Sonarr e o Radarr removem os jobs que pegaram, e o registro é mantido por uma semana depois disso, para que uma consulta que coincida com uma exclusão responda igual duas vezes. Um job **Failed** ou **Stuck** (na fila há mais de uma hora) que nenhum cliente vai remover, por exemplo depois que você para de usar o zurg como cliente de download, pode ser limpo aqui segurando o botão **Clear**. Limpar um deles apaga o NZB dele, a menos que uma importação ainda o use.
+A página `/magic/` do zurg lista cada NZB que o endpoint já recebeu. O Sonarr e o Radarr removem os jobs que pegaram, e o registro é mantido por uma semana depois disso, para que uma consulta que coincida com uma exclusão responda igual duas vezes. Um job **Failed** ou **Stuck** (na fila há mais de uma hora) que nenhum cliente vai remover, por exemplo depois que você para de usar o zurg como cliente de download, pode ser limpo aqui segurando o botão **Clear**. Limpar um deles apaga o NZB dele, a menos que uma importação ainda o use.
 
 ![Cabeçalho da página __magic__ mostrando placements e tombstones](../../assets/sonarr-radarr/41-zurg-magic-header.webp)
 
@@ -583,7 +583,7 @@ Não faz:
 | As importações dão certo, mas demoram tanto quanto um download, e a página `/magic/` do zurg as lista em **Imports that were copies** | O cliente está copiando de `__magic__/__all__` em vez de renomear. O contêiner dele tem a pasta de download e as pastas raiz em dois volumes. Ou então uma importação manual foi configurada para copiar. Veja [um volume para a pasta de download e as pastas raiz](#one-volume-for-the-download-folder-and-the-root-folders). |
 | O navegador de pastas raiz mostra o mount do zurg vazio, ou nenhuma unidade `Z:` | O \*arr não consegue ver o mount. No Linux, ele roda com outro usuário sem `user_allow_other`; no Windows, roda como serviço. Veja [Antes de começar](#before-you-start). |
 | Todas as releases rejeitadas, e nada no log | Um bind mount desatualizado. Rode `docker exec <client> df -h <mount>`; se aparecer `Socket not connected`, faça o bind do pai com `rslave` e recrie o contêiner. |
-| Um job fica na fila por uma ou duas consultas depois que a release aparece | Esperado, e se resolve uma vez por release. Um NZB não informa quanto dura cada arquivo; a estimativa está sendo substituída pelo tamanho exato do índice PAR2 ou pelo cabeçalho de um artigo. Marcar como Completed cedo demais é o que faz o cliente lançar *File move incomplete, data loss may have occurred*. Um job `torbox_nzb` não lê artigos nem consulta servidores de notícias; ele fica na fila até o TorBox terminar de buscar a release, por no máximo 30 minutos (veja a próxima linha). |
+| Um job fica na fila por uma ou duas consultas depois que a release aparece | Esperado, e se resolve uma vez por release. Um NZB não informa qual é o tamanho de cada arquivo; a estimativa está sendo substituída pelo tamanho exato do índice PAR2 ou pelo cabeçalho de um artigo. Marcar como Completed cedo demais é o que faz o cliente lançar *File move incomplete, data loss may have occurred*. Um job `torbox_nzb` não lê artigos nem consulta servidores de notícias; ele fica na fila até o TorBox terminar de buscar a release, por no máximo 30 minutos (veja a próxima linha). |
 | "zurg accepted the NZB but it never appeared in the library" | A release não apareceu na biblioteca 30 minutos depois do grab ou depois que o zurg iniciou, o que for mais tarde. Então o zurg desistiu de esperar e marcou o job como **Failed**. Verifique se um provedor `nzb` ou `torbox_nzb` está configurado e depois procure o NZB no log. Uma conta `nzb` escreve `Loaded NZB <name>: N files` quando faz o parse. Uma release `torbox_nzb` só aparece quando o TorBox termina de processá-la, então o job falha desse jeito sempre que o TorBox levar mais de 30 minutos: um download lento, uma espera por vaga livre ou um acúmulo atrás do único post por minuto do zurg. Uma conta `torbox_nzb` escreve `TorBox Usenet: posting <name>` e depois a resposta do TorBox. `TorBox answered <name> with download <id>` significa que o TorBox está buscando a release ou já a tem. `TorBox queued <name> as <id> for want of a free slot` significa que a conta não tem vaga livre; o post espera até uma vaga liberar. |
 | "The Usenet account could not fetch the NZB" aparece e o job falha de imediato | A conta para a qual o NZB foi postado desistiu dele, então o zurg não espera os 30 minutos. Com `torbox_nzb`, `TorBox refused <name>, …` no log termina com o motivo dado pelo TorBox, e esse NZB não é postado de novo até o zurg reiniciar ou o arquivo mudar. |
 | "The release holds no files that can be imported" | A biblioteca tem a release, mas não há nada nela que um cliente consiga importar. Um NZB só com volumes de recuperação é exatamente isso, e também um post ofuscado cujo conjunto RAR se chama `.z001`…`.z133`. Amplie `addl_playable_extensions` se a release realmente trouxer conteúdo com uma extensão que o zurg não conhece. |

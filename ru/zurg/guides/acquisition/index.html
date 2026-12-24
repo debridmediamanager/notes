@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443819519">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851454916770">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851443819519" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851454916770" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443819519" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851454916770" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443819519" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443819519" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851454916770" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851454916770" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -519,18 +519,18 @@
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">acquisition:
   prefer_words: [FraMeSToR, CiNEPHiLES]</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>prefer_words</code> — это список слов, например названий релиз-групп, которые ставят релиз первым среди релизов того же разрешения. Он работает так же, как <code translate="no" v-pre>exclude_words</code>: совпадение по целым словам, без учёта регистра. Список задаёт порядок: релиз с первым словом идёт раньше релиза со вторым и так далее. Это предпочтение, а не фильтр. Если ни у одного релиза нет ни одного из слов, zurg берёт то, что взял бы без них.</p>
-<p>Предпочитаемый релиз никогда не выходит за пределы своего разрешения. При <code translate="no" v-pre>quality: best</code> релиз 2160p от любой группы всё равно идёт раньше предпочитаемого 1080p, а при <code translate="no" v-pre>quality: 1080p</code> предпочитаемый 2160p не выходит вперёд релизов 1080p. Апгрейд на более высокое разрешение всё равно происходит, если у предпочитаемой группы нет релиза в этом разрешении.</p>
-<p>Параметр работает для всех источников и для результатов Usenet и торрентов. Для источника <code translate="no" v-pre>radarr</code> или <code translate="no" v-pre>sonarr</code> профиль всё равно должен принимать предпочитаемый релиз. Когда Radarr или Sonarr используют zurg как клиент загрузки, они сами выбирают релиз, и <code translate="no" v-pre>prefer_words</code> там не применяется. Если параметр не указан, ничего не предпочитается.</p>
-<p>Релиз фильма также никогда не берётся, если в его названии указан год, который отличается от года фильма больше чем на один, независимо от источника. Индексаторы иногда относят раздачи к чужому фильму по IMDb id: DrunkenSlug записывает The Aswang Chronicles (2012) под его сиквел 2014 года. Название без года из-за этого не отклоняется. Для списка желаемого в DMM, который отправляет все известные названия фильма (оригинальное, альтернативные и переводы), тоже отклоняется релиз, в названии которого ни одно из них не встречается целиком: DrunkenSlug записывает Przesluchanie (1982) под An Affair (1982), а <code translate="no" v-pre>Rocky.2015</code> — это не <em>Rocky Horror Show Live</em>. Название может обрываться там, где начинается подзаголовок, после двоеточия или пробельного тире, поэтому <code translate="no" v-pre>Diana.2021</code> — это <em>Diana: The Musical</em>. Акценты и умлауты совпадают в любом написании, так что <code translate="no" v-pre>Les.Miserables</code> и <code translate="no" v-pre>Verwuenscht.nochmal</code> подходят.</p>
-<p>Как сравнивается название:</p>
+<p><code translate="no" v-pre>prefer_words</code> перечисляет слова, например названия релиз-групп, которые ставят релиз выше среди релизов того же разрешения. Совпадение работает так же, как у <code translate="no" v-pre>exclude_words</code>: целые слова, без учёта регистра. Список задаёт порядок: релиз с первым словом идёт раньше релиза со вторым, и так далее. Это предпочтение, а не фильтр. Если ни у одного релиза нет ни одного из слов, zurg берёт то, что взял бы без них.</p>
+<p>Предпочитаемый релиз никогда не ставится выше разрешения. При <code translate="no" v-pre>quality: best</code> релиз 2160p из любой группы всё равно идёт раньше предпочитаемого 1080p, а при <code translate="no" v-pre>quality: 1080p</code> предпочитаемый 2160p не выходит вперёд релизов 1080p. Апгрейд до более высокого разрешения всё равно происходит, если у предпочитаемой группы нет релиза в нужном разрешении.</p>
+<p>Это работает для всех источников и для результатов Usenet и торрентов. Для источника <code translate="no" v-pre>radarr</code> или <code translate="no" v-pre>sonarr</code> профиль всё равно должен принимать предпочитаемый релиз. Когда Radarr или Sonarr используют zurg как клиент загрузки, релиз выбирают они сами, и <code translate="no" v-pre>prefer_words</code> там не действует. Если параметр не указан, zurg ничего не предпочитает.</p>
+<p>Релиз фильма также никогда не берётся, если год в его названии отличается от года фильма больше чем на один, независимо от источника. Некоторые индексаторы присваивают публикации IMDb id другого фильма: один из них относит The Aswang Chronicles (2012) к его продолжению 2014 года. Название без года за это не отклоняется. Для списка желаемого DMM, который передаёт все известные названия фильма (оригинальное, альтернативные и переводы), релиз, в названии которого нет одного из них целиком, тоже отклоняется: один индексатор относит Przesluchanie (1982) к An Affair (1982), а <code translate="no" v-pre>Rocky.2015</code> не является <em>Rocky Horror Show Live</em>. Название может обрываться там, где начинается подзаголовок названия, после двоеточия или пробельного тире, поэтому <code translate="no" v-pre>Diana.2021</code> соответствует <em>Diana: The Musical</em>. Диакритика и умлауты совпадают в обоих вариантах, так что <code translate="no" v-pre>Les.Miserables</code> и <code translate="no" v-pre>Verwuenscht.nochmal</code> засчитываются.</p>
+<p>Как сопоставляется название:</p>
 <ul>
-<li><strong>Только целые слова.</strong> Название разбивается на слова из букв и цифр. Точки, пробелы, дефисы, подчёркивания, квадратные и круглые скобки — всё это разделители слов. Регистр не важен. <code translate="no" v-pre>DV</code> исключает <code translate="no" v-pre>Avengers.Infinity.War.2018.DV.2160p.WEB.H265-RVKD</code> и <code translate="no" v-pre>Mortal_Kombat_II_2026_COMPLETE_BLURAY_2160p_DV_HDR_TrueHD</code>. Он не исключает <code translate="no" v-pre>DVDRip</code>, <code translate="no" v-pre>DVD9</code>, <code translate="no" v-pre>Come and See DvD 1</code> или название вроде <em>Adventures</em>, потому что ни в одном из них нет слова DV.</li>
+<li><strong>Только целые слова.</strong> Название делится на слова из букв и цифр. Точки, пробелы, тире, подчёркивания, квадратные и круглые скобки разделяют слова. Регистр не важен. <code translate="no" v-pre>DV</code> исключает <code translate="no" v-pre>Avengers.Infinity.War.2018.DV.2160p.WEB.H265-RVKD</code> и <code translate="no" v-pre>Mortal_Kombat_II_2026_COMPLETE_BLURAY_2160p_DV_HDR_TrueHD</code>. Он не исключает <code translate="no" v-pre>DVDRip</code>, <code translate="no" v-pre>DVD9</code>, <code translate="no" v-pre>Come and See DvD 1</code> или название вроде <em>Adventures</em>, потому что ни в одном из них нет слова DV.</li>
 <li><strong>Фразы совпадают по порядку.</strong> <code translate="no" v-pre>Dolby Vision</code> или <code translate="no" v-pre>DV HDR</code> совпадают, когда эти слова стоят рядом в таком порядке, чем бы они ни были разделены.</li>
-<li><strong>Знак <code translate="no" v-pre>+</code> в конце входит в слово.</strong> <code translate="no" v-pre>HDR10+</code> — отдельное слово. Исключение <code translate="no" v-pre>HDR10</code> не трогает релизы HDR10+, а исключение <code translate="no" v-pre>HDR10+</code> не трогает обычный HDR10. Чтобы исключить оба, перечислите оба. <code translate="no" v-pre>+</code> между двумя словами их разделяет, как в <code translate="no" v-pre>DD+7.1</code> или <code translate="no" v-pre>DV+HDR10</code>.</li>
+<li><strong>Завершающий <code translate="no" v-pre>+</code> входит в слово.</strong> <code translate="no" v-pre>HDR10+</code> — отдельное слово. Если исключить <code translate="no" v-pre>HDR10</code>, релизы HDR10+ останутся, а если исключить <code translate="no" v-pre>HDR10+</code>, обычный HDR10 останется. Чтобы исключить оба, укажите оба. <code translate="no" v-pre>+</code> между двумя словами их разделяет, как в <code translate="no" v-pre>DD+7.1</code> или <code translate="no" v-pre>DV+HDR10</code>.</li>
 <li>
 <p><strong>Два семейства написаний считаются одним словом.</strong> Любое написание из списка исключает все написания своего семейства.</p>
-<retype-table copy-text="| Напишите любое из | Исключает названия с любым из |
+<retype-table copy-text="| Указанное написание | Исключает названия с любым из |
   |---|---|
   | `DV`, `DoVi`, `Dolby Vision`, `DolbyVision` | `DV`, `DoVi`, `Dolby.Vision`, `Dolby-Vision`, `Dolby Vision`, `DolbyVision` |
   | `HDR10+`, `HDR10Plus` | `HDR10+`, `HDR10Plus` |">
@@ -538,7 +538,7 @@
 <table class="comfortable">
 <thead>
 <tr>
-<th>Напишите любое из</th>
+<th>Указанное написание</th>
 <th>Исключает названия с любым из</th>
 </tr>
 </thead>
@@ -555,11 +555,11 @@
 </table>
 </div>
 </retype-table>
-<p>Больше ничего не приравнивается. <code translate="no" v-pre>HDR</code> исключает названия со словом HDR и не исключает <code translate="no" v-pre>HDR10</code>, <code translate="no" v-pre>HDR10+</code> или <code translate="no" v-pre>HDRip</code>. <code translate="no" v-pre>WEB-DL</code> совпадает с <code translate="no" v-pre>WEB-DL</code>, <code translate="no" v-pre>WEB.DL</code> и <code translate="no" v-pre>WEB DL</code>, но не с <code translate="no" v-pre>WEBDL</code>.</p>
+<p>Другие слова не сводятся к синонимам. <code translate="no" v-pre>HDR</code> исключает названия со словом HDR, но не <code translate="no" v-pre>HDR10</code>, <code translate="no" v-pre>HDR10+</code> или <code translate="no" v-pre>HDRip</code>. <code translate="no" v-pre>WEB-DL</code> совпадает с <code translate="no" v-pre>WEB-DL</code>, <code translate="no" v-pre>WEB.DL</code> и <code translate="no" v-pre>WEB DL</code>, но не с <code translate="no" v-pre>WEBDL</code>.</p>
 </li>
-<li><strong>Читается только название релиза.</strong> Это название, которое индексатор отдаёт до того, как что-либо скачано. Файлы внутри не читаются. Релиз Dolby Vision, в названии которого об этом не сказано, не исключается.</li>
+<li><strong>Читается только название релиза.</strong> Это заголовок, который отдаёт индексатор до загрузки. Файлы внутри не читаются. Релиз Dolby Vision, в названии которого это не указано, не исключается.</li>
 </ul>
-<p>Исключение слова никак не влияет на разрешение. При исключённом <code translate="no" v-pre>DV</code> релиз 2160p с обычным HDR или HDR10 всё равно берётся, а <code translate="no" v-pre>quality: 4k</code> по-прежнему ставит 2160p первым. Исключённый релиз считается ненайденным. Поиск фильма или серии продолжает листать страницы каждого индексатора, пока не наберётся десять релизов, которые можно взять, пока у индексатора не закончатся страницы или не будут прочитаны десять страниц. Поиск сезона читает одну страницу и отдельно ищет каждую серию, которой на ней не нашлось. Название, у которого все релизы исключены, завершается с ошибкой &quot;no eligible releases&quot; точно так же, как название, у которого все релизы больше <code translate="no" v-pre>max_size_gb</code>, и пробуется снова позже. Запрос 4K из Seerr берёт только релизы 2160p, поэтому, если все релизы 2160p исключены, он ждёт.</p>
+<p>Исключение слова никак не влияет на разрешение. При исключённом <code translate="no" v-pre>DV</code> релиз 2160p с обычным HDR или HDR10 всё равно берётся, а <code translate="no" v-pre>quality: 4k</code> по-прежнему ставит 2160p первым. Исключённый релиз считается ненайденным. Поиск фильма или эпизода продолжает листать страницы каждого индексатора, пока не наберётся десять подходящих релизов, индексатор не закончится или не будут прочитаны десять страниц. Поиск сезона читает одну страницу и отдельно ищет каждый эпизод, для которого на этой странице не нашлось релиза. Название, у которого все релизы исключены, завершается ошибкой «no eligible releases», как и название, у которого все релизы больше <code translate="no" v-pre>max_size_gb</code>, и повторно пробуется позже. Запрос 4K из Seerr берёт только релизы 2160p, поэтому он ждёт, если все релизы 2160p исключены.</p>
 <h3 id="exclusions-and-radarr-or-sonarr-profiles">Исключения и профили Radarr или Sonarr</h3>
 <p>Для источника <code translate="no" v-pre>radarr</code> или <code translate="no" v-pre>sonarr</code> исключение проверяется первым. Исключённый релиз никогда не передаётся парсеру Radarr или Sonarr. Никакой балл пользовательского формата его не вернёт, и отказом профиля он не считается. Все остальные релизы оцениваются профилем, как описано в разделах <doc-anchor-trigger to="#radarr-behavior">Поведение Radarr</doc-anchor-trigger> и <doc-anchor-trigger to="#sonarr-behavior">Поведение Sonarr</doc-anchor-trigger>. Релиз должен пройти обе проверки. Пользовательский формат, который ставит Dolby Vision ниже минимума профиля, делает то же самое внутри *arr, и если его оставить, ничего плохого не будет.</p>
 <p>Обновления работают по тому же правилу. Если единственные релизы, которые могли бы поднять файл до cutoff профиля, исключены, файл остаётся ниже cutoff, и проход обновлений zurg продолжает искать, ничего не забирая. Так бывает, когда пользовательский формат даёт Dolby Vision высокий балл, а cutoff без него не достигается. Тогда снизьте балл cutoff или уберите этот балл из пользовательского формата.</p>

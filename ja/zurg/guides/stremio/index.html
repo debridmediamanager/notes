@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443790834">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851454881005">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851443790834" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851454881005" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443790834" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851454881005" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443790834" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443790834" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851454881005" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851454881005" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -542,15 +542,15 @@ stremio-addon-findings-2026-09-07.md。
 要約すると、解像度ごとの上限は前回の調査で見つかった問題を修正しましたが、カバー率はそれでも半減していました。上限 5 件のバケットは、最初に再生可能なエントリがスプールから期限切れになったリリースである場合に行き場がないためです。上記のフォールバックは、その調査結果に対する最初の修正です。バケットは 5 件から 10 件に増えました。</p>
 <h2 id="search-behaviour">検索の動作</h2>
 <ul>
-<li>映画は <code translate="no" v-pre>t=movie</code>、エピソードは <code translate="no" v-pre>season</code>/<code translate="no" v-pre>ep</code> を付けた <code translate="no" v-pre>t=tvsearch</code> で検索します。どちらも <code translate="no" v-pre>imdbid</code> で、数字だけの形式で送ります。<code translate="no" v-pre>tt</code> 形式だと結果がゼロになるインデクサーがいくつかあるためです。</li>
-<li>各インデクサーには <code translate="no" v-pre>search_limit</code> 件のリリースを求めます（デフォルトは100）。以下のすべての上限は、この要求された件数の中から選ぶので、回答の上限になります。</li>
-<li>インデクサーには並列で問い合わせます。1つが拒否しても（バーストリミットや無効なキーなど）、失われるのはそのインデクサーの結果だけで、リスト全体は失われません。拒否はインデクサーごとにログに記録されます。</li>
-<li>結果はリリース名で重複を除き、解像度を優先し、次にサイズ順に並べ、解像度ごとに <code translate="no" v-pre>max_results</code>（デフォルトは10）件で打ち切ります。上限を解像度ごとに数えるのは、並び順が2160pを先頭にするためです。人気のタイトルはどんな上限よりも多くのUHDリリースがサイズ上限内に入るので、リスト全体で数えると、他に何が見つかっていても、結果がremuxばかりになってしまいます。</li>
-<li>各解像度が残すのは、最大サイズの上位数件ではなく、サイズの幅です。最大のリリースから最小のリリースまで等間隔に選び、両端は必ず含めます。上位から残すと、5件の1080pは19〜30GBのremuxが5件になり、スマホやノートPCがそのまま再生できる4GBのエンコードは、上限によって必ず消えてしまいます。2026年9月7日時点で計測したところ、The Shawshank Redemption の zurg の15件中3件が6GB未満でした。同じインデクサーでは、そのような作品が40件ありました。解像度内のリストは、サイズの降順のままです。インデクサーがサイズを示さなかったリリースは、この軸に置く場所がないので、サイズのわかるリリースが残した余地を埋めるためだけに使われます。</li>
-<li>各ストリームの説明には、リリース名、サイズ、見つけたインデクサー、そして投稿されてからの経過時間（インデクサーが示した場合のみ、<code translate="no" v-pre>3d</code>、<code translate="no" v-pre>126d</code>、<code translate="no" v-pre>2y</code> のように表示）が含まれます。ニュースサーバーでの保存期間切れは、2026年9月7日の試行で再生が失敗する最も多い原因でした。投稿日は、視聴者がそれを避けるための唯一の目安になります。</li>
-<li><code translate="no" v-pre>max_size_gb</code> より大きいリリースは、ランク付けの前に除外されます。リミックスを再生できないプレーヤー向けです。デフォルトでは除外はありません。上記の幅によって、各解像度の最小のリリースがリミックスと並んで既に表示されているからです。インデクサーがサイズを示さなかったものは残します。この上限はリストを表示する時に適用されるので、上限を変えるとキャッシュ済みのタイトルにも反映されます。</li>
-<li>結果は <code translate="no" v-pre>data/stremio-cache/</code> にタイトルごとに1ファイルずつ、ディスクにキャッシュされます。そのため、タイトルを開き直してもインデクサーへの問い合わせはゼロです。インデクサーは1日のクォータ制限があることが多く、Treasure Maps は短時間に約6回連続で呼ぶと拒否するためです。回答の有効期間は、検索で見つかった数に応じて変わります。見つかった数が少ないのは、アップロードがまだ届いている途中か、インデクサーが停止していた証拠だからです。1件なら1時間、2件なら2時間、最大4件までは同様です。5件以上は確定した回答とみなし、<code translate="no" v-pre>cache_hours</code>（デフォルトは24。設定可能なのはこの値だけ）の間有効です。空の回答はキャッシュしません。キャッシュされたストリームリストの最下部には、どれくらい古いかを示す <strong>refresh</strong> 項目があります。その項目を開くと（プレーヤーではなくブラウザで開きます）、そのタイトルのキャッシュが消去され、タイトルを開き直すと新しく検索されます。キャッシュは再起動後も残り、期限切れのエントリーは自動的に削除されます。</li>
-<li>シーズン0（スペシャル）は、誤った方法で検索するのではなく、拒否されます。また、ID検索の対象範囲はインデクサー次第です。インデクサーがテキスト検索でしか見つけられないリリースは、表示されません。</li>
+<li>映画は <code translate="no" v-pre>t=movie</code>、エピソードは <code translate="no" v-pre>season</code>/<code translate="no" v-pre>ep</code> 付きの <code translate="no" v-pre>t=tvsearch</code> で検索し、どちらも <code translate="no" v-pre>imdbid</code> で探します。<code translate="no" v-pre>tt</code> 形式だと結果が 0 件になるインデクサーが複数あるため、数字だけの形で渡します。</li>
+<li>各インデクサーには <code translate="no" v-pre>search_limit</code> 件（デフォルト 100）のリリースを要求します。以下のすべての上限は、この要求された結果の中から選ぶので、回答の上限になります。</li>
+<li>インデクサーには並列で問い合わせます。1 つが拒否しても（バーストリミットや無効なキーなど）、失われるのはそのインデクサーの結果だけで、リスト全体は失敗しません。拒否はインデクサーごとにログに記録されます。</li>
+<li>結果はリリース名で重複を除き、解像度を優先し、次にサイズ順に並べ、解像度ごとに最大 <code translate="no" v-pre>max_results</code>（デフォルト 10）件に絞ります。上限を解像度ごとに数えるのは、並び順が 2160p から始まるためです。人気のある作品はサイズ上限内の UHD リリースが上限より多くあるので、全体で数えると、ほかに何が見つかっていても、すべてリマックスだけの結果になってしまいます。</li>
+<li>各解像度で残すのは、最大の数件ではなく、サイズの分布です。最大のリリースから最小のリリースまで均等に間隔を空けて選び、両端は必ず含めます。上から取ると、1080p の 5 件は 19〜30 GB のリマックスが 5 件並ぶことになり、スマートフォンやノートパソコンで直接再生できる 4 GB のエンコードは、まさに上限によって取り除かれてしまいます。2026 年 9 月 7 日に計測したところ、The Shawshank Redemption の zurg の 15 件のうち 3 件は 6 GB 未満でしたが、同じインデクサーには同様のリリースが 40 件ありました。リストは解像度内でサイズの降順を保ちます。インデクサーがサイズを示さなかったリリースは、そのサイズの軸に位置を持たないので、サイズの分かったリリースが残した余白を埋めるだけに使われます。</li>
+<li>各ストリームの説明には、リリース名、サイズ、見つけたインデクサー、そして投稿からの経過時間（<code translate="no" v-pre>3d</code>、<code translate="no" v-pre>126d</code>、<code translate="no" v-pre>2y</code> など、インデクサーが提供した場合）が含まれます。2026 年 9 月 7 日のテストラウンドで再生が失敗した最も多い原因は、ニュースサーバーからの古い投稿の削除でした。投稿日は、視聴者がそれを避けるために使える唯一の手がかりです。</li>
+<li><code translate="no" v-pre>max_size_gb</code> を超えるリリースは、ランキングの前に除外されます。リマックスを再生できないプレーヤー向けの設定です。デフォルトでは上限はありません。上記の分布によって、各解像度の最小のリリースがリマックスと並んで既に表示されるからです。インデクサーがサイズを示さなかったリリースは残します。この上限は、リストを表示するときに適用されるので、上限を変更するとキャッシュされた作品にも反映されます。</li>
+<li>結果はディスク上にキャッシュされます（<code translate="no" v-pre>data/stremio-cache/</code>、作品ごとに 1 ファイル）。そのため、同じ作品を開き直してもインデクサーへの問い合わせは発生しません。インデクサーは 1 日のクォータ制限があることが多く、短時間に約 6 回問い合わせると拒否されることもあるためです。回答の保持期間は、検索で見つかった数に応じて決まります。見つかった数が少ないのは、アップロードがまだ続いているか、インデクサーが停止していたことを示すからです。1 件なら 1 時間、2 件なら 2 時間、最大 4 時間まで保持します。5 件以上は確定した回答とみなし、<code translate="no" v-pre>cache_hours</code>（デフォルト 24。設定可能なのはこの値だけ）の間保持します。空の回答はキャッシュしません。キャッシュされたストリームリストの一番下には、どれくらい古いかを示す <strong>refresh</strong> 項目が付きます。その項目を開くと（プレーヤーではなくブラウザで開きます）、その作品のキャッシュが消去され、作品を開き直すと新たに検索されます。キャッシュは再起動後も残り、期限切れのエントリーは自動的に消えます。</li>
+<li>シーズン 0（スペシャル）は、誤った方法で検索するのではなく、対象外とします。また、ID 検索の対象範囲はインデクサー次第です。テキスト検索でしか見つからないリリースは表示されません。</li>
 </ul>
 
                 

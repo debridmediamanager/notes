@@ -1,6 +1,6 @@
 # Sonarr y Radarr, paso a paso {#sonarr-and-radarr-step-by-step}
 
-Hay tres formas de usar Sonarr y Radarr con zurg. Elige quién busca en zurg o en los \*arr. Mira [cuál elegir](sonarr-radarr-fetch.md#which-one-to-pick).
+Hay tres formas de usar Sonarr y Radarr con zurg. Elige quién busca: zurg o los \*arr. Mira [cuál elegir](sonarr-radarr-fetch.md#which-one-to-pick).
 
 | Guía | Quién busca | zurg actúa como | Lo que necesitas |
 |---|---|---|---|
@@ -83,7 +83,7 @@ sabnzbd:
 
 Reinicia zurg y luego confirma que el proveedor se ha cargado:
 
-![The providers block on the zurg config page](../../assets/sonarr-radarr/43-zurg-config-providers.webp)
+![El bloque providers en la página de configuración de zurg](../../assets/sonarr-radarr/43-zurg-config-providers.webp)
 
 Con una sola fila `nzb` o `torbox_nzb` basta para el endpoint.
 
@@ -236,16 +236,16 @@ El diálogo se abre con los valores por defecto de SABnzbd: `localhost`, puerto 
 
 ### Qué poner en cada campo {#what-to-put-in-each-field}
 
-| Field | Value | Why |
+| Campo | Valor | Por qué |
 |---|---|---|
 | Name | `zurg (Usenet)` | Lo que quieras. Es solo una etiqueta. |
 | Enable | on | Déjalo marcado. |
 | Host | `192.168.88.245` | El host donde corre zurg, tal como lo ve *el \*arr*. `localhost` si el \*arr es una app normal en la misma máquina. En Docker, mira la advertencia de abajo. |
 | Port | `9996` | El puerto normal de zurg: `9999` en una instalación por defecto. |
 | Use SSL | off | Solo si pones zurg detrás de TLS por tu cuenta. |
-| API Key | from step 2 | Es lo que controla el acceso. |
-| Username | empty | Excluyente con la clave. Solo se acepta la clave. |
-| Password | empty | Igual. |
+| API Key | del paso 2 | Es lo que controla el acceso. |
+| Username | vacío | Excluyente con la clave. Solo se acepta la clave. |
+| Password | vacío | Igual. |
 | Category | `tv` | Debe aparecer en `sabnzbd.categories`. |
 | Recent / Older Priority | Default | zurg no tiene nada a lo que aplicar una prioridad. |
 | Remove Completed | on | Deja que el cliente limpie sus propios registros de trabajos. Déjalo activado. |
@@ -537,7 +537,7 @@ La página `/magic/` de zurg muestra todos los NZB que el endpoint ha recibido a
 
 ![Encabezado de la página __magic__ con placements y tombstones](../../assets/sonarr-radarr/41-zurg-magic-header.webp)
 
-**Placements** son los archivos que los clientes han movido; **tombstones** son las carpetas de trabajo que borraron después. Si un cliente copia en lugar de mover, la página muestra una tabla roja **Imports that were copies**. zurg convierte esas copias de nuevo en placements y las borra, pero cada una de ellas fue una descarga completa, así que revisa los volúmenes.
+**Placements** son los archivos que los clientes han movido; **tombstones** son las carpetas de trabajo que borraron después. Si un cliente copia en lugar de mover, la página muestra una tabla roja **Imports that were copies**. zurg convierte esas copias de nuevo en placements y las borra, pero cada una de ellas fue una descarga completa, así que corrige los volúmenes.
 
 ![La tabla de trabajos de SABnzbd en la página __magic__](../../assets/sonarr-radarr/42-zurg-magic-sabnzbd-jobs.webp)
 
@@ -559,16 +559,16 @@ No hace:
 
 - **No hay progreso.** Un job está en cola o completado; no hay un porcentaje intermedio, porque no hay descarga que medir. La cola muestra el tamaño declarado del NZB para que la fila no quede en blanco.
 - **No hay pausa, reanudación, límite de velocidad, prioridad ni script posterior al procesado.** SABnzbd tiene todo esto; zurg no tiene nada a lo que aplicarlo.
-- **`del_files` en el borrado del historial de un job terminado se ignora.** (Para un job Failed borra el NZB cuando no se importó nada de él.) El cliente quiere decir "la carpeta del job vuelve a ser tuya", pero el archivo que acaba de importar sigue sirviéndose desde ese NZB. La carpeta que quería eliminar ya está eliminada: la borró ella misma, a través del mount.
+- **`del_files` en el borrado del historial de un job terminado se ignora.** (Para un job Failed borra el NZB cuando no se importó nada de él.) El cliente quiere decir "la carpeta del job vuelve a ser tuya", pero el archivo que acaba de importar sigue sirviéndose desde ese NZB. La carpeta que quería eliminar ya está eliminada: la borró el propio cliente, a través del mount.
 - **La autenticación básica no puede proteger este endpoint.** La clave de API es la única barrera.
 
 **La señal de fallo.** Un release sin nada importable se muestra como **Failed**, y ambos clientes lo añaden a la lista negra y envían una alternativa. Eso incluye un release cuyos archivos están todos rotos, borrados o filtrados; uno que solo contiene `.par2`, `.sfv` y archivos auxiliares; uno cuyos archivos son todos de un formato que nada reproduce, que es lo que parece una publicación ofuscada que nombra su conjunto RAR como `.z001`…`.z133`; y un archivo que ya se abrió y resultó no contener medios. Un conjunto RAR es contenido, no andamiaje: zurg transmite el vídeo directamente desde él. Si un release contiene algo para lo que zurg no tiene extensión, amplía `addl_playable_extensions` en lugar de añadirlo a la lista negra.
 
 **Los artículos se comprueban antes de que un job se dé por terminado.** zurg espera a que la biblioteca liste el release y a que sus tamaños de archivo se estabilicen. Después pregunta a los servidores de noticias por el inicio y el final de cada archivo de contenido: los primeros dieciséis artículos y el último. También descarga el primer artículo de cada archivo. Son hasta sesenta y cuatro, más unos pocos en un release con solo unos cuantos archivos. Algunos servidores de noticias siguen diciendo que un artículo existe después de que su contenido fue retirado, y solo una descarga lo demuestra. Un artículo descargado también indica si pertenece a esta publicación y no a otra subida. El job se mantiene en **Queued** hasta que eso dé una respuesta. El daño que la muestra no alcanza no se detecta aquí; aparece en la lectura que sí lo alcanza. Un release cuyos artículos faltan recibe primero una reparación con PAR2 y se vuelve a comprobar cuando la reparación termina. Si queda completo, sigue adelante. Si todavía le faltan artículos, o si nada puede repararlo, se muestra como **Failed** con un recuento de lo que falta. Es un fallo de *descarga*, que es el que los clientes atienden: lo añaden a la lista negra y buscan una alternativa sin intervención, en lugar de importar algo que no va a reproducirse. Con `torbox_nzb` no hay servidores de noticias ni comprobaciones de artículos: un envío se verifica según si TorBox lo ha descargado.
 
-**Una comprobación que no puede terminar no espera para siempre.** A veces la comprobación no puede completarse: el pool de conexiones puede estar caído, la cuenta limitada o el recorrido fuera de tiempo. Eso no es una respuesta. El job se mantiene en **Queued** y se vuelve a preguntar un minuto después. zurg cuenta los intentos del job para que un reinicio no los olvide. Tras treinta intentos fallidos seguidos que abarquen al menos tres horas, el job pasa al historial como **Failed**. El mensaje incluye el recuento, el periodo y el último error. Una caída con rechazos continuos llega a treinta en menos de una hora y no bloquea la cola por eso.
+**Una comprobación que no puede terminar no espera para siempre.** A veces la comprobación no puede completarse: el pool de conexiones puede estar caído, la cuenta limitada o el recorrido fuera de tiempo. Eso no es una respuesta. El job se mantiene en **Queued** y se vuelve a preguntar un minuto después. zurg cuenta los intentos del job para que un reinicio no los olvide. Tras treinta intentos fallidos seguidos que abarquen al menos tres horas, el job pasa al historial como **Failed**. El mensaje incluye el recuento, el periodo y el último error. Una caída con rechazos continuos llega a treinta en menos de una hora y no hace fallar la cola por eso.
 
-**Un release que sale de la biblioteca hace fallar su job.** Un release puede borrarse desde el dashboard, puede eliminarse su NZB del directorio vigilado o puede ser descartado por todas las cuentas. Su job se mantiene en **Queued** durante quince minutos y después pasa al historial como **Failed**. El cliente lo añade a la lista negra y envía otro. La espera existe por los reinicios: la biblioteca desvincula todos los releases mientras se carga, y eso no debe interpretarse como un borrado. Nada falla por este motivo en los primeros quince minutos tras arrancar zurg. Un job cuyo release la biblioteca nunca listó no se ve afectado, porque todavía está llegando.
+**Un release que sale de la biblioteca hace fallar su job.** Un release puede borrarse desde el dashboard, puede eliminarse su NZB del directorio vigilado o puede ser descartado por todas las cuentas. Su job se mantiene en **Queued** durante quince minutos y después pasa al historial como **Failed**. El cliente lo añade a la lista negra y envía otro. La espera existe por los reinicios: la biblioteca deja de listar todos los releases mientras se carga, y eso no debe interpretarse como un borrado. Nada falla por este motivo en los primeros quince minutos tras arrancar zurg. Un job cuyo release la biblioteca nunca listó no se ve afectado, porque todavía está llegando.
 
 ## Solución de problemas {#troubleshooting}
 

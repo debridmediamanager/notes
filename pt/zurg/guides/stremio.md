@@ -140,53 +140,12 @@ Medido contra outros três addons do Stremio com backend em usenet em 7 de setem
 
 ## Comportamento da busca {#search-behaviour}
 
-- Filmes pesquisam `t=movie`, episódios `t=tvsearch` com `season`/`ep`, ambos por
-  `imdbid` — só com dígitos, porque vários indexadores devolvem zero resultados
-  para a forma `tt`.
-- Cada indexador é consultado por `search_limit` releases (padrão 100). Todos os
-  limites abaixo escolhem entre o que essa busca pediu, então ele é o teto da
-  resposta.
-- Os indexadores são consultados em paralelo; se um recusar (um limite de rajada,
-  uma chave morta), perde os resultados dele, não a lista inteira. As recusas são
-  registradas por indexador.
-- Os resultados são deduplicados pelo nome do release, ordenados primeiro pela
-  resolução e depois pelo tamanho, e limitados a `max_results` (padrão 10) *por
-  resolução*. O limite conta por resolução porque a ordenação começa pelo 2160p:
-  um título popular tem mais releases UHD abaixo do teto de tamanho do que
-  qualquer limite, então contar na lista inteira deixa todo título popular só com
-  remuxes, independente do que a busca achou no resto.
-- O que cada resolução mantém é uma distribuição de tamanhos, não os maiores:
-  escolhas igualmente espaçadas, do maior release até o menor, sendo que os dois
-  extremos sempre entram. Se mantivesse só do topo, uma faixa de 1080p com cinco
-  itens seriam cinco remuxes entre 19 e 30 GB, e o encode de 4 GB que um celular
-  ou um notebook reproduz direto seria justamente o que o limite remove. Medido em
-  7 de setembro de 2026: três das quinze entradas do zurg para The Shawshank
-  Redemption tinham menos de 6 GB, contra quarenta releases desse tipo nos mesmos
-  indexadores. A lista continua em ordem decrescente de tamanho dentro de cada
-  resolução. Um release cujo tamanho o indexador não informou não tem lugar nesse
-  eixo, então só ocupa o espaço que sobra para os releases com tamanho.
-- A descrição de cada stream traz o nome do release, o tamanho, o indexador que o
-  encontrou e há quanto tempo ele foi postado — `3d`, `126d`, `2y` — quando o
-  indexador informou. O envelhecimento no servidor de notícias foi o motivo mais
-  comum de falha de reprodução na rodada de 7 de setembro, e a data de postagem é
-  o único sinal que o espectador tem para escolher um release que evite isso.
-- Releases maiores que `max_size_gb` são descartados antes da ordenação, para um
-  player que não aguenta remux. Por padrão não há limite: a distribuição acima já
-  lista o menor release de cada resolução ao lado dos seus remuxes. Tamanhos que o
-  indexador não informou são mantidos. O filtro é aplicado quando a lista é
-  renderizada, então mudar o teto vale também para títulos em cache.
-- Os resultados ficam em cache no disco (`data/stremio-cache/`, um arquivo por
-  título), então reabrir um título não gera nenhuma chamada aos indexadores — eles
-  costumam ter cota diária, e o Treasure Maps recusa depois de umas seis
-  consultas seguidas. Quanto tempo uma resposta fica válida depende de quanto a
-  busca encontrou, porque uma lista pequena indica que os uploads ainda estão
-  chegando ou que algum indexador estava fora do ar: um resultado vale uma hora,
-  dois valem duas horas, até quatro; cinco ou mais é uma resposta fechada e vale
-  `cache_hours` (padrão 24 — a única faixa configurável). Resposta vazia nunca é
-  guardada em cache. Uma lista de streams em cache traz um item **refresh** no
-  final, informando a idade dela; abrir esse item (ele abre no navegador, não no
-  player) limpa o cache daquele título, e reabrir o título faz uma busca nova. O
-  cache sobrevive a reinícios e as entradas expiradas se apagam sozinhas.
-- A temporada 0 (especiais) é recusada em vez de ser pesquisada de forma errada, e
-  a cobertura da busca por id depende do indexador: um release que o indexador só
-  encontra por busca de texto não vai aparecer.
+- Filmes pesquisam com `t=movie`, episódios com `t=tvsearch` usando `season`/`ep`, ambos por `imdbid` — apenas dígitos, porque vários indexadores respondem com zero resultados para a forma `tt`.
+- Cada indexador é consultado por `search_limit` releases (padrão 100). Todos os limites abaixo escolhem entre o que foi pedido, então ele é o teto da resposta.
+- Os indexadores são pesquisados em paralelo; se um recusar (um limite de rajada, uma chave inválida), perde seus resultados, não a lista. As recusas são registradas por indexador.
+- Os resultados são desduplicados pelo nome do release, ordenados primeiro por resolução e depois por tamanho, e limitados a `max_results` (padrão 10) *por resolução*. O limite conta por resolução porque a ordenação começa pelo 2160p: um título popular tem mais releases UHD abaixo do teto de tamanho do que qualquer limite, então contar na lista inteira responderia a todo título popular apenas com remuxes, independentemente do que mais a busca encontrou.
+- O que cada resolução mantém é uma distribuição de tamanhos, não os maiores: escolhas igualmente espaçadas do maior release até o menor, sempre incluindo os dois extremos. Se mantivéssemos apenas do topo, uma faixa de 1080p com cinco itens seria cinco remuxes entre 19 e 30 GB, e o encode de 4 GB que um celular ou notebook reproduz diretamente seria exatamente o que o limite removeria — medido em 7 de setembro de 2026, três das quinze entradas do zurg para The Shawshank Redemption tinham menos de 6 GB, contra quarenta releases assim nos mesmos indexadores. A lista permanece ordenada por tamanho decrescente dentro de cada resolução. Um release cujo tamanho o indexador não informou não tem lugar nesse eixo, então só preenche o espaço que os releases com tamanho deixam livre.
+- A descrição de cada stream traz o nome do release, o tamanho, o indexador que o encontrou e há quanto tempo foi publicado — `3d`, `126d`, `2y` — quando o indexador informou. A expiração por idade no servidor de notícias foi o motivo mais comum de falha na reprodução na rodada de 7 de setembro, e a data de publicação é o único sinal que o espectador pode usar para evitá-lo.
+- Releases maiores que `max_size_gb` são descartados antes da ordenação, para um player que não aguenta um remux. Por padrão não há limite: a distribuição acima já lista, ao lado dos remuxes, o menor release de cada resolução. Tamanhos não informados pelo indexador são mantidos. O filtro é aplicado na hora de montar a lista, então mudar o teto vale também para títulos em cache.
+- Os resultados são guardados em cache no disco (`data/stremio-cache/`, um arquivo por título), então reabrir um título não gera nenhuma chamada aos indexadores — eles costumam ter cota diária e alguns recusam depois de cerca de seis chamadas rápidas. Quanto tempo uma resposta fica válida depende de quanto a busca encontrou, porque uma lista magra é sinal de que os uploads ainda estão chegando ou de que um indexador estava fora do ar: um resultado vale uma hora, dois valem duas, até quatro; cinco ou mais é uma resposta consolidada e vale `cache_hours` (padrão 24 — a única faixa configurável). Uma resposta vazia nunca é guardada em cache. Uma lista de streams em cache traz, no fim, um item **refresh** informando quão antiga ela é; abrir esse item (ele abre no navegador, não no player) limpa o cache daquele título, e reabrir o título faz uma nova busca. O cache sobrevive a reinícios, e as entradas expiradas se limpam sozinhas.
+- A temporada 0 (especiais) é recusada em vez de pesquisada de forma incorreta, e a cobertura da busca por id depende do indexador: um release que o indexador só encontra por busca de texto não aparecerá.

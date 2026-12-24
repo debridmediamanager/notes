@@ -59,7 +59,7 @@ Abra o painel do zurg, clique em **Config** e role até **\_\_magic\_\_ & Downlo
 
 ![Os Quick Links do painel do zurg](../../assets/sonarr-radarr-torrents/44-zurg-dashboard-home.webp)
 
-**Config** é onde a configuração fica; **Magic** é onde você vai acompanhar os grabs que chegarem depois.
+**Config** é onde a configuração fica; **Magic** é onde você vai acompanhar as capturas que chegarem depois.
 
 ![O bloco __magic__ e download clients na página de configuração](../../assets/sonarr-radarr-torrents/40-zurg-config-magic-qbittorrent.webp)
 
@@ -370,11 +370,11 @@ Adicione um item, faça o grab dele manualmente e acompanhe tudo até o fim. Tud
 
 Abra o filme, clique em **Interactive Search** e escolha um lançamento.
 
-![Radarr's interactive search results](../../assets/sonarr-radarr-torrents/60-radarr-interactive-search.webp)
+![Resultados da busca interativa do Radarr](../../assets/sonarr-radarr-torrents/60-radarr-interactive-search.webp)
 
 A coluna **Source** mostra `torrent` — esse é o protocolo que este endpoint aceita. Clique no botão de seta circular no fim da linha para baixar o lançamento. Se o cliente pedir para você confirmar o mapeamento antes:
 
-![Radarr's Override and Grab dialog](../../assets/sonarr-radarr-torrents/60b-radarr-override-and-grab.webp)
+![Diálogo Override and Grab do Radarr](../../assets/sonarr-radarr-torrents/60b-radarr-override-and-grab.webp)
 
 **Override and Grab** aparece quando o lançamento não corresponde direitinho. Confira o mapeamento e clique em **Grab Release**. Um download normal nunca mostra isso.
 
@@ -407,7 +407,7 @@ O magnet inteiro chega à conta. O zurg repassa o display name que o cliente peg
 
 ![Histórico do Radarr: o arquivo importado, sua origem e destino, ambos em __magic__](../../assets/sonarr-radarr-torrents/62-radarr-history.webp)
 
-Expanda a linha importada e leia os caminhos. **Source** é `/mnt/zurg_qbt/__magic__/__all__/[Polarwindz] …/[Polarwindz] ….mkv` e **Imported To** é `/mnt/zurg_qbt/__magic__/movies/Ghost in the Shell (1995)/…` — o arquivo nunca sai de `__magic__`, e é isso que faz a importação ser apenas um rename. A captura de tela foi feita antes de a biblioteca ser movida para dentro de `__all__`, então o caminho de origem dela fica um nível acima do que você vai ver.
+Expanda a linha importada e leia os caminhos. **Source** é `/mnt/zurg_qbt/__magic__/__all__/[Polarwindz] …/[Polarwindz] ….mkv` e **Imported To** é `/mnt/zurg_qbt/__magic__/movies/Ghost in the Shell (1995)/…` — o arquivo nunca sai de `__magic__`, e é isso que faz a importação ser uma renomeação. A captura de tela foi feita antes de a biblioteca ser movida para dentro de `__all__`, então o caminho de origem dela fica um nível acima do que você vai ver.
 
 Um grab que o cliente decide não importar fica na fila como um aviso. O que aparece na linha da fila nesta captura de tela é um upgrade que o perfil de qualidade recusou — visível, a um clique de *Remove*, e sem liberar nada por conta própria:
 
@@ -579,7 +579,7 @@ Se você apoia o zurg, o DMM também é um indexador. Ele pesquisa em toda a bib
 
 TorBox e Premiumize precisam que a chave desse serviço esteja vinculada antes no DMM. A página do DMM mostra onde fazer isso. Adicione `/cached` no fim da URL para deixar de fora o que a sua conta ainda não tem.
 
-O Prowlarr testa o indexador quando você salva. Se a chave for recusada, a sponsorship expirou ou a chave está errada, e o erro diz qual dos dois. Depois disso, o Prowlarr entrega o DMM para o Sonarr e o Radarr sozinho. Uma chave permite 20 pesquisas por minuto somando todos os seus apps.
+O Prowlarr testa o indexador quando você salva. Se a chave for recusada, o apoio expirou ou a chave está errada, e o erro diz qual dos dois. Depois disso, o Prowlarr entrega o DMM para o Sonarr e o Radarr sozinho. Uma chave permite 20 pesquisas por minuto somando todos os seus apps.
 
 ## 14. Sua watchlist do Plex {#14-your-plex-watchlist}
 
@@ -656,7 +656,7 @@ O zurg não consulta o `checkcached` da TorBox nem as outras buscas de cache. El
 **Não funciona:**
 
 - **A interface Web do qBittorrent.** Isto é só a API; não há página para abrir.
-- **Seeding, fila e prioridades.** Não existe swarm. Pausar, forçar início, reprioritizar, recheck, relocate e limites de compartilhamento são aceitos, mas não fazem nada.
+- **Seeding, fila e prioridades.** Não existe swarm. Pausar, forçar início, reprioritizar, reverificar, realocar e limites de compartilhamento são aceitos, mas não fazem nada.
 - **Falha como estado de primeira classe.** A API do qBittorrent não tem como dizer que um download falhou, então um release que nenhuma conta aceita chega ao \*arr como um *warning*, nunca como entrada na lista de bloqueio. Ele aparece na fila com o motivo anexado, a um clique de *Remove → Blocklist and Search*, mas não se limpa sozinho e ninguém recaptura sem supervisão. Essa é a diferença real em relação ao endpoint do SABnzbd, que consegue informar que um job falhou e fazer o cliente reagir.
 - **Adição por URL HTTP simples.** `torrents/add` aceita magnets e arquivos `.torrent` enviados. Os dois \*arrs enviam um desses; um `http://…/x.torrent` puro é recusado.
 - **O desafio de login do painel do zurg no endpoint.** Ele não é aplicado; o endpoint aceita a chave de API (como token bearer, a senha de login ou um cabeçalho Basic) ou o usuário e a senha do painel do zurg.
@@ -681,7 +681,7 @@ O zurg não consulta o `checkcached` da TorBox nem as outras buscas de cache. El
 | Todos os lançamentos rejeitados, nada no log | Um bind mount obsoleto. Execute `docker exec <client> df -h <mount>`; se disser `Socket not connected`, faça o bind do diretório pai com `rslave` e recrie o container. |
 | As importações funcionam, mas cada uma baixa o lançamento inteiro | O \*arr está copiando em vez de renomear. O zurg registra `A client copied …` e mostra um aviso no dashboard. Ou **Remove Completed** está desligado no cliente de download, ou o container tem o save path e as root folders em dois volumes. Veja [Se a importação copiar em vez de mover](#if-the-import-copies-instead-of-moving) e [passo 8](#8-if-your-arr-is-in-docker). |
 
-Ainda com problemas? Pergunte no fórum **zurg-support** no [Discord](https://discord.com/invite/7u4YjMThXP). [Obtendo ajuda](../../guides/remote-help.md) explica o que incluir.
+Ainda com problemas? Pergunte no fórum **zurg-support** no [Discord](https://discord.com/invite/7u4YjMThXP). [Como obter ajuda](../../guides/remote-help.md) explica o que incluir.
 
 ## Onde o estado fica guardado {#where-the-state-lives}
 

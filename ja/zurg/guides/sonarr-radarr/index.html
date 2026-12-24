@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443790834">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851454881005">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851443790834" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851454881005" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443790834" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851454881005" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443790834" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443790834" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851454881005" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851454881005" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -453,8 +453,8 @@
 <retype-table copy-text="| ガイド | 検索するのは | zurg の役割 | 必要なもの |
 |---|---|---|---|
 | [Usenet](sonarr-radarr.md) | Sonarr と Radarr | SABnzbd として動作 | Usenet アカウント（`torbox_nzb` バックエンドを使う場合は TorBox Pro）と、Prowlarr または \*arrs の Usenet インデクサー |
-| [トレント](sonarr-radarr-torrents.md) | Sonarr と Radarr | qBittorrent として動作 | デブリッドのアカウントと、Prowlarr または \*arrs のトレントインデクサー |
-| [zurg が検索](sonarr-radarr-fetch.md) | zurg | ダウンロードクライアントは不要 | Usenet、TorBox Pro、またはデブリッドのアカウントと、zurg 自身の設定にある Newznab または Torznab インデクサー |">
+| [トレント](sonarr-radarr-torrents.md) | Sonarr と Radarr | qBittorrent として動作 | debrid のアカウントと、Prowlarr または \*arrs のトレントインデクサー |
+| [zurg が検索](sonarr-radarr-fetch.md) | zurg | ダウンロードクライアントは不要 | Usenet、TorBox Pro、または debrid のアカウントと、zurg 自身の設定にある Newznab または Torznab インデクサー |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -476,13 +476,13 @@
 <td><a href="../sonarr-radarr-torrents/">トレント</a></td>
 <td>Sonarr と Radarr</td>
 <td>qBittorrent として動作</td>
-<td>デブリッドのアカウントと、Prowlarr または *arrs のトレントインデクサー</td>
+<td>debrid のアカウントと、Prowlarr または *arrs のトレントインデクサー</td>
 </tr>
 <tr>
 <td><a href="../sonarr-radarr-fetch/">zurg が検索</a></td>
 <td>zurg</td>
 <td>ダウンロードクライアントは不要</td>
-<td>Usenet、TorBox Pro、またはデブリッドのアカウントと、zurg 自身の設定にある Newznab または Torznab インデクサー</td>
+<td>Usenet、TorBox Pro、または debrid のアカウントと、zurg 自身の設定にある Newznab または Torznab インデクサー</td>
 </tr>
 </tbody>
 </table>
@@ -664,7 +664,7 @@ $ ls -d /mnt/zurg_usenet/__magic__/tv /mnt/zurg_usenet/__magic__/movies
 </doc-tab>
 </doc-tabs>
 <p><code translate="no" v-pre>/mnt/zurg_usenet</code> の部分は、ご自身の <code translate="no" v-pre>mount_path</code> に置き換えてください。未設定の場合は、Linux では <code translate="no" v-pre>/mnt/zurg</code>、macOS では <code translate="no" v-pre>/Volumes/Zurg</code>、Windows では <code translate="no" v-pre>Z:</code> になります。フォルダ名は自由に決めてOKです。<code translate="no" v-pre>tv</code> と <code translate="no" v-pre>movies</code> はカテゴリに合わせただけです。</p>
-<p><strong>ルートフォルダは完了ディレクトリの隣に置いてください。中でも上でもありません。</strong> zurg はクライアントに <code translate="no" v-pre>__magic__/__all__</code> を渡します。これは <code translate="no" v-pre>__all__</code> が一覧にするライブラリです。ルートフォルダはその隣、<code translate="no" v-pre>__magic__/tv</code> と <code translate="no" v-pre>__magic__/movies</code> に置きます。<strong><code translate="no" v-pre>__magic__/__all__</code> ではなく、<code translate="no" v-pre>__magic__</code> 自体でもなく、<code translate="no" v-pre>/mnt/zurg_usenet</code> でもありません。</strong> 両方のクライアントは、ルートフォルダがダウンロードクライアントの出力フォルダ<em>そのもの</em>だと、ヘルスチェックの警告を出します。Radarr はさらに、ルートフォルダが出力フォルダを<em>含んでいる</em>場合も警告します。兄弟フォルダならどちらにも引っかからず、完了ディレクトリを指定して手動インポートしたときも、見るのは1つのリリースだけで済みます（ライブラリ全体ではなく）。</p>
+<p><strong>ルートフォルダは完了ディレクトリの隣に置いてください。完了ディレクトリそのものでも、その上でもありません。</strong> zurg はクライアントに <code translate="no" v-pre>__magic__/__all__</code> を渡します。これは <code translate="no" v-pre>__all__</code> が一覧にするライブラリです。ルートフォルダはその隣、<code translate="no" v-pre>__magic__/tv</code> と <code translate="no" v-pre>__magic__/movies</code> に置きます。<strong><code translate="no" v-pre>__magic__/__all__</code> ではなく、<code translate="no" v-pre>__magic__</code> 自体でもなく、<code translate="no" v-pre>/mnt/zurg_usenet</code> でもありません。</strong> 両方のクライアントは、ルートフォルダがダウンロードクライアントの出力フォルダ<em>そのもの</em>だと、ヘルスチェックの警告を出します。Radarr はさらに、ルートフォルダが出力フォルダを<em>含んでいる</em>場合も警告します。兄弟フォルダならどちらにも引っかからず、完了ディレクトリを指定して手動インポートしたときも、見るのは1つのリリースだけで済みます（ライブラリ全体ではなく）。</p>
 <p>これが間違えたときの見え方です。どちらも実際の2つのクライアントからのものです。完了ディレクトリが <code translate="no" v-pre>__magic__/__all__</code> に移される前に撮ったので、画面のパスはあなたのものより1階層上になっています。示している2つのルールは同じものです。</p>
 <figure class="content-center">
     <img src="../../../assets/sonarr-radarr/30-sonarr-health-rootfolder-warning.webp" alt="Sonarr のヘルスチェック警告：完了ディレクトリにあるルートフォルダについて" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
@@ -900,7 +900,7 @@ $ ls -d /mnt/zurg_usenet/__magic__/tv /mnt/zurg_usenet/__magic__/movies
 <p>zurg のマウント全体を含む1つのボリュームをコンテナに渡してください。ダウンロードフォルダとルートフォルダには、そのボリューム経由でアクセスします。次のセクションのバインドがまさにそれを行います。リモートパスマッピングまたは <code translate="no" v-pre>complete_dir</code> で、クライアントを同じボリューム内の <code translate="no" v-pre>__all__</code> に向けてください。</p>
 <p>手動インポートで <strong>Hardlink/Copy Files</strong> を選ぶと、やはりコピーされます。<strong>Move Files</strong> を選んでください。</p>
 <h3 id="bind-the-mounts-parent-not-the-mountpoint">マウントポイントではなく、その親をバインドする</h3>
-<p>これが一番午後がつぶれるやつです。上のセクションでも、ここが特に重要だと書いてあります。zurg を再起動すると <code translate="no" v-pre>/mnt/zurg_usenet</code> がアンマウントされてから、またマウントされ直します。<strong>マウントポイントそのもの</strong>をバインドしていたコンテナは、起動時に使っていた FUSE 接続を保持し続けます。その接続はもう死んでいます。すると読み込みのたびに <code translate="no" v-pre>Socket not connected</code> が返ってきます。そして両方のクライアントは、grab する前にルートフォルダの空き容量をチェックするので、<strong>どのリリースもこっそり拒否されてしまいます</strong>:</p>
+<p>これが一番午後がつぶれるやつです。上のセクションで求めている唯一のボリュームも、これです。zurg を再起動すると <code translate="no" v-pre>/mnt/zurg_usenet</code> がアンマウントされてから、またマウントされ直します。<strong>マウントポイントそのもの</strong>をバインドしていたコンテナは、起動時に使っていた FUSE 接続を保持し続けます。その接続はもう死んでいます。すると読み込みのたびに <code translate="no" v-pre>Socket not connected</code> が返ってきます。そして両方のクライアントは、grab する前にルートフォルダの空き容量をチェックするので、<strong>どのリリースもこっそり拒否されてしまいます</strong>:</p>
 <div id="bind-the-mounts-parent-not-the-mountpoint-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">FreeSpaceSpecification: Socket not connected</code></pre>
 </doc-codeblock></div>
@@ -1049,7 +1049,7 @@ curl.exe -s -G &quot;http://$ZURG/api&quot; `
 </ol>
 <p>2026-10-10 に、Radarr 6.3 で <code translate="no" v-pre>addfile</code> と <code translate="no" v-pre>addurl</code> の両方を使って測定しました。対象には、リリース名から作ったカスタムフォーマットを必須とするプロファイルも含みます。すべてのインポートは <code translate="no" v-pre>__magic__/movies</code> への名前変更で、何もコピーされませんでした。Sonarr では試していません。</p>
 <p>Discord で Usenet での方法を尋ねてくれた <strong>.telmen</strong> に感謝します。</p>
-<h2 id="watching-from-zurgs-side">zurg 側から視聴する</h2>
+<h2 id="watching-from-zurgs-side">zurg 側から様子を見る</h2>
 <p><code translate="no" v-pre>/magic/</code> ページには、エンドポイントに渡されたすべての NZB が一覧表示されます。Sonarr と Radarr は取得したジョブを削除しますが、その記録は削除後 1 週間残ります。そのため、ポーリングと削除が競合しても同じ応答になります。<strong>Failed</strong> や <strong>Stuck</strong>（1 時間以上キューに残っているジョブ）で、どのクライアントも削除しないものは、たとえば zurg をダウンロードクライアントとして使うのをやめた後などに、ここで <strong>Clear</strong> ボタンを長押しすればクリアできます。クリアすると、インポートがまだ使っていない限り、その NZB も削除されます。</p>
 <figure class="content-center">
     <img src="../../../assets/sonarr-radarr/41-zurg-magic-header.webp" alt="placements と tombstones を示す magic ページのヘッダー" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />

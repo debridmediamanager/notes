@@ -503,7 +503,7 @@ Das Release landet auf dem Konto genau so wie ein Grab eines \*arr. Derselbe Hin
 
 ## 11. Einen Release von Hand hinzufügen {#11-adding-a-release-by-hand}
 
-Das Dashboard von zurg hat keinen Hinzufügen-Button. Du kannst zurg trotzdem selbst ein Release übergeben und es an die richtige Sonarr- oder Radarr-Instanz schicken. Füg es über diesen Endpoint mit der Kategorie dieser App hinzu. Jede App schaut nur in ihre eigene Kategorie. Bei vier Apps mit je vier Kategorien sieht jede App nur die eigenen Hinzufügungen.
+Das Dashboard von zurg hat keinen Hinzufügen-Button. Du kannst zurg trotzdem selbst ein Release übergeben und es an die richtige Sonarr- oder Radarr-Instanz schicken. Füg es über diesen Endpoint mit der Kategorie dieser App hinzu. Jede App schaut nur in ihre eigene Kategorie. Bei vier Apps mit vier Kategorien sieht jede App nur die eigenen Hinzufügungen.
 
 +++ Linux und macOS
 
@@ -633,7 +633,7 @@ qbittorrent:
 
 **Das gesamte Hinzufügen hat ein Budget von 75 Sekunden.** Die \*arrs brechen ein `torrents/add` nach 100 Sekunden ab und melden den Ablauf als Verbindungsfehler. Das lässt sich nicht erhöhen. Alle Accounts teilen sich die eine Frist. Drei Accounts passen also locker hinein, und ein vierter bekommt, was die ersten drei nicht verbraucht haben.
 
-**Der Nur-gecacht-Modus** lehnt schon während des Hinzufügens ab. Diese Ablehnung ist das einzige Signal, auf das die \*arrs reagieren: Sie markieren den Grab als fehlgeschlagen und wechseln zum nächsten Release in der Liste. Alles nach dem Hinzufügen erreicht sie als Warnung über einen laufenden Download, auf den sie wartet. So wird jeder Account gefragt:
+**Der Nur-gecacht-Modus** lehnt schon während des Hinzufügens ab. Diese Ablehnung ist das einzige Signal, auf das die \*arrs reagieren: Sie markieren den Grab als fehlgeschlagen und wechseln zum nächsten Release in der Liste. Alles nach dem Hinzufügen erreicht sie als Warnung über einen laufenden Download, auf den sie warten. So wird jeder Account gefragt:
 
 | Account | Wie zurg fragt |
 |---|---|
@@ -658,7 +658,7 @@ zurg fragt die `checkcached`-Abfrage von TorBox und die anderen Cache-Abfragen n
 
 - **Die qBittorrent-Web-UI.** Das ist nur die API. Es gibt keine Seite zum Öffnen.
 - **Seeding, Warteschlange und Prioritäten.** Es gibt keinen Schwarm. Pause, Force-Start, Priorität ändern, Recheck, Verschieben und Share-Limits werden angenommen, bewirken aber nichts.
-- **Fehler als eigenständiger Status.** Die qBittorrent-API hat keine Möglichkeit, einen fehlgeschlagenen Download zu melden. Deshalb kommt ein Release, das kein Account annimmt, beim \*arr als *Warnung* an, nie als Eintrag auf der Blocklist. Es ist in der Warteschlange mit dem Grund sichtbar und mit einem Klick über *Remove → Blocklist and Search* erreichbar. Es löst sich aber nicht von selbst, und nichts holt es unbeaufsichtigt erneut. Das ist der eigentliche Unterschied zum SABnzbd-Endpunkt, der einen fehlgeschlagenen Job melden kann, sodass der Client darauf reagiert.
+- **Fehler als eigenständiger Status.** Die qBittorrent-API hat keine Möglichkeit, einen fehlgeschlagenen Download zu melden. Deshalb kommt ein Release, das kein Account annimmt, beim \*arr als *Warnung* an, nie als Eintrag auf der Blocklist. Es ist in der Warteschlange mit dem Grund sichtbar und nur einen Klick von *Remove → Blocklist and Search* entfernt. Es löst sich aber nicht von selbst, und nichts holt es unbeaufsichtigt erneut. Das ist der eigentliche Unterschied zum SABnzbd-Endpunkt, der einen fehlgeschlagenen Job melden kann, sodass der Client darauf reagiert.
 - **Hinzufügen per einfacher HTTP-URL.** `torrents/add` nimmt Magnets und hochgeladene `.torrent`-Dateien an. Beide \*arrs schicken eines davon. Eine nackte `http://…/x.torrent` wird abgelehnt.
 - **Die Anmelde-Challenge des zurg-Dashboards am Endpunkt.** Sie wird nicht angewendet. Der Endpunkt nimmt den API-Schlüssel (als Bearer-Token, als Login-Passwort oder als Basic-Header) oder Benutzername und Passwort des zurg-Dashboards an.
 
@@ -676,7 +676,7 @@ zurg fragt die `checkcached`-Abfrage von TorBox und die anderen Cache-Abfragen n
 | "Category … does not exist" | Der Client hat sie noch nicht angelegt. Klick im Download-Client auf **Test**. Dann wird sie in zurg erstellt. |
 | Ein Grab bleibt lange *Downloading* | Der Account lädt es tatsächlich herunter. Die Queue zeigt die Rate und verbleibende Zeit des Accounts an, wo er sie liefert. Ein Release ohne Seeds zeigt bei beiden null. Das ist kein Fehler. |
 | Ein fertiges Release steht als Warnung in der Queue | Entweder hat der Client entschieden, es nicht zu importieren (ein Upgrade, das das Profil ablehnt), oder jeder Account hat es abgelehnt. Die Queue-Zeile nennt den Grund. Sie verschwindet nicht von allein. Entfern sie von Hand, und nutze *Blocklist and Search*, wenn das Release schlecht ist. |
-| "Download client zurg places downloads in …/__magic__/__all__ but Radarr cannot see this directory" | zurg hat die Bibliothek noch nicht fertig geladen. Die Spitze des Mounts listet, aber `__all__` und `__magic__/__all__` nicht, und Plex sieht ebenfalls nichts. Suche im zurg-Log nach `rejected the API key`. Meist liegt es an einem Account, dessen Schlüssel oder Plan nicht mehr funktioniert. Siehe [TorBox](../providers/torbox.md#when-it-goes-wrong) für den kostenlosen Plan. Die Warnung verschwindet, sobald die Bibliothek geladen ist. |
+| "Download client zurg places downloads in …/__magic__/__all__ but Radarr cannot see this directory" | zurg hat die Bibliothek noch nicht fertig geladen. Die oberste Ebene des Mounts wird gelistet, aber `__all__` und `__magic__/__all__` nicht, und Plex sieht ebenfalls nichts. Suche im zurg-Log nach `rejected the API key`. Meist liegt es an einem Account, dessen Schlüssel oder Plan nicht mehr funktioniert. Siehe [TorBox](../providers/torbox.md#when-it-goes-wrong) für den kostenlosen Plan. Die Warnung verschwindet, sobald die Bibliothek geladen ist. |
 | "Downloads in root folder" / "Remote path mapping" | Dieselben Root-Ordner- und Pfadregeln wie beim Usenet-Endpoint. Siehe [Schritt 4](#4-make-the-root-folders) und [8](#8-if-your-arr-is-in-docker). |
 | Der Root-Ordner-Browser zeigt zurgs Mount leer oder gar kein `Z:`-Laufwerk | Der \*arr kann den Mount nicht sehen. Unter Linux läuft er als anderer Benutzer ohne `user_allow_other`. Unter Windows läuft er als Dienst. Siehe [Bevor du anfängst](#before-you-start). |
 | Jedes Release abgelehnt, nichts im Log | Ein veralteter Bind-Mount. Führ `docker exec <client> df -h <mount>` aus. Wenn dort `Socket not connected` steht, bind das übergeordnete Verzeichnis mit `rslave` und erstell den Container neu. |

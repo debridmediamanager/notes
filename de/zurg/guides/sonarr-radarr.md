@@ -193,7 +193,7 @@ Oder erstelle die beiden Ordner im Explorer.
 
 Ersetze `/mnt/zurg_usenet` durch deinen eigenen `mount_path`. Ist er nicht gesetzt, lautet er `/mnt/zurg` unter Linux, `/Volumes/Zurg` unter macOS und `Z:` unter Windows. Die Ordnernamen kannst du frei wählen; `tv` und `movies` passen nur zu den Kategorien.
 
-**Der Root-Ordner liegt neben dem completed-Verzeichnis, nicht darin und nicht darüber.** zurg liefert den Clients `__magic__/__all__`, also deine Bibliothek so, wie `__all__` sie auflistet. Deine Root-Ordner liegen daneben, unter `__magic__/tv` und `__magic__/movies`. **Nicht** `__magic__/__all__`, **nicht** `__magic__` selbst und **nicht** `/mnt/zurg_usenet`. Beide Clients zeigen einen health check, wenn ein Root-Ordner *das* Ausgabeverzeichnis des Download-Clients ist, und Radarr zeigt außerdem einen, wenn ein Root-Ordner es *enthält*. Geschwister-Ordner lösen beides nicht aus, und ein manueller Import, der auf das completed-Verzeichnis zeigt, hat dann eine Release zum Ansehen statt deiner ganzen Bibliothek.
+**Der Root-Ordner liegt neben dem completed-Verzeichnis, nicht dieses selbst und nicht darüber.** zurg liefert den Clients `__magic__/__all__`, also deine Bibliothek so, wie `__all__` sie auflistet. Deine Root-Ordner liegen daneben, unter `__magic__/tv` und `__magic__/movies`. **Nicht** `__magic__/__all__`, **nicht** `__magic__` selbst und **nicht** `/mnt/zurg_usenet`. Beide Clients zeigen einen health check, wenn ein Root-Ordner *das* Ausgabeverzeichnis des Download-Clients ist, und Radarr zeigt außerdem einen, wenn ein Root-Ordner es *enthält*. Geschwister-Ordner lösen beides nicht aus, und ein manueller Import, der auf das completed-Verzeichnis zeigt, hat dann eine Release zum Ansehen statt deiner ganzen Bibliothek.
 
 So sieht es aus, wenn man es falsch macht. Beide Beispiele sind echt, von den beiden Clients. Sie wurden aufgenommen, bevor das completed-Verzeichnis nach `__magic__/__all__` verschoben wurde. Die Pfade darin liegen daher eine Ebene höher als deine, aber die beiden Regeln sind dieselben.
 
@@ -231,7 +231,7 @@ Wähle **SABnzbd** in der Spalte **Usenet** aus.
 
 ![Die Auswahl für Download Clients mit sichtbarem SABnzbd](../../assets/sonarr-radarr/06-sonarr-add-client-picker.webp)
 
-zurg tut sich speziell als SABnzbd aus, deshalb funktioniert nichts anderes in dieser Liste.
+zurg gibt sich speziell als SABnzbd aus, deshalb funktioniert nichts anderes in dieser Liste.
 
 Der Dialog öffnet sich mit den eigenen Standardwerten von SABnzbd – `localhost`, Port `8080`, kein Key.
 
@@ -244,7 +244,7 @@ Der Dialog öffnet sich mit den eigenen Standardwerten von SABnzbd – `localhos
 | Name | `zurg (Usenet)` | Beliebig. Es ist nur eine Bezeichnung. |
 | Enable | an | Lass es angehakt. |
 | Host | `192.168.88.245` | Der Host, auf dem zurg läuft, so wie *der \*arr* ihn erreichen kann. `localhost`, wenn der \*arr eine normale App auf derselben Maschine ist. In Docker siehe die Warnung unten. |
-| Port | `9996` | zurgs Standardport — `9999` bei einer Standardinstallation. |
+| Port | `9996` | zurgs üblicher Port — `9999` bei einer Standardinstallation. |
 | Use SSL | aus | Nur, wenn du zurg selbst hinter TLS betreibst. |
 | API Key | aus Schritt 2 | Die ganze Zugangskontrolle. |
 | Username | leer | Schließt sich mit dem Schlüssel gegenseitig aus. Nur der Schlüssel wird akzeptiert. |
@@ -320,7 +320,7 @@ Dann **Settings → Media Management → Root Folders → Add Root Folder** und 
 
 ## 8. Wenn dein \*arr in Docker läuft {#8-if-your-arr-is-in-docker}
 
-Dieser Schritt gilt für Docker auf einem Linux-Host. Docker Desktop unter macOS und Windows führt Container in einer virtuellen Maschine aus. Der `rslave`-Bind unten setzt Linux-Mount-Propagation voraus (siehe [Docker-Einrichtung](../setup/docker.md)). Ob zurgs Mount auf diesen Systemen an einen Container übergeben werden kann, wurde nicht getestet. Installiere Sonarr und Radarr unter macOS und Windows stattdessen als normale Apps, wie unter [Bevor du anfängst](#before-you-start) beschrieben.
+Dieser Schritt gilt für Docker auf einem Linux-Host. Docker Desktop unter macOS und Windows führt Container in einer virtuellen Maschine aus. Der `rslave`-Bind unten setzt Linux-Mount-Propagation voraus (siehe [Docker-Einrichtung](../setup/docker.md)). Ob zurgs Mount auf diesen Systemen an einen Container übergeben werden kann, wurde nicht getestet. Installiere Sonarr und Radarr unter macOS und Windows stattdessen als normale Apps, wie unter [Bevor du beginnst](#before-you-start) beschrieben.
 
 Drei getrennte Probleme. Das zweite kostet bei jedem Import einen Download. Das dritte macht sich erst bemerkbar, wenn zurg zum ersten Mal neu startet.
 
@@ -360,7 +360,7 @@ Ein manueller Import mit **Hardlink/Copy Files** kopiert ebenfalls. Wähle **Mov
 
 ### Den übergeordneten Ordner des Mounts binden, nicht den Mountpoint {#bind-the-mounts-parent-not-the-mountpoint}
 
-Das ist der Punkt, der dich einen ganzen Nachmittag kostet. Außerdem ist es das einzige Volume, das der Abschnitt oben verlangt. Ein Neustart von zurg hängt `/mnt/zurg_usenet` aus und mountet es wieder. Ein Container, der **den Mountpoint selbst** eingebunden hat, behält die FUSE-Verbindung, mit der er gestartet wurde, und die ist jetzt tot. Jeder Lesezugriff liefert dann `Socket not connected`. Und weil beide Clients vor einem Grab den freien Speicher im Root-Ordner prüfen, werden *alle Releases stillschweigend abgelehnt*:
+Das ist der Punkt, der dich einen ganzen Nachmittag kostet. Außerdem ist es genau das Volume, das der Abschnitt oben verlangt. Ein Neustart von zurg hängt `/mnt/zurg_usenet` aus und mountet es wieder. Ein Container, der **den Mountpoint selbst** eingebunden hat, behält die FUSE-Verbindung, mit der er gestartet wurde, und die ist jetzt tot. Jeder Lesezugriff liefert dann `Socket not connected`. Und weil beide Clients vor einem Grab den freien Speicher im Root-Ordner prüfen, werden *alle Releases stillschweigend abgelehnt*:
 
 ```
 FreeSpaceSpecification: Socket not connected
@@ -422,7 +422,7 @@ Aug 25 14:50:28 zurg-server zurg[3034965]: INFO  nzb  Loaded NZB
   Untold.The.Testimony.of.Vince.Young.2026.1080p.NF.WEB-DL.DD+5.1.Atmos.H.264-playWEB.nzb: 9 files
 ```
 
-`Loaded NZB … : N files` ist die Zeile, die sagt, dass die NZB geparst wurde. Wenn ein Job nach 30 Minuten als Failed gemeldet wird, weil zurg aufgibt, bis er in der Bibliothek erscheint, fehlt genau diese Zeile.
+`Loaded NZB … : N files` ist die Zeile, die sagt, dass die NZB geparst wurde. Wenn ein Job nach 30 Minuten als Failed gemeldet wird, wenn zurg es aufgibt, darauf zu warten, dass er in der Bibliothek erscheint, fehlt genau diese Zeile.
 
 ### Der Import passiert {#the-import-happens}
 
@@ -528,7 +528,7 @@ Fünf Dinge entscheiden, was danach passiert.
 2. **Der Name muss sagen, was es ist.** Der Job nimmt den Dateinamen der NZB oder `nzbname`, wenn du es angibst. Ohne `nzbname` nutzt `addurl` den Dateinamen, den der Indexer ausliefert. Gib dem Namen ein Jahr.
 3. **Die Kategorie bestimmt die App.** `cat=movies` erreicht den Radarr, dessen Download-Client `movies` nutzt. Jede App schaut nur in ihre eigene Kategorie.
 4. **Das Qualitätsprofil blockiert es nicht. Die Datei, die du schon hast, kann es.** Radarr prüft beim Import weder die erlaubten Qualitäten noch einen Mindestwert im Custom Format. Es hat eine 720p BluRay mit 0 Punkten in ein Profil importiert, das nur 2160p erlaubt und einen Wert von 100 verlangt. Außerdem hat es eine 1080p WEBRip in einen Film importiert, dessen Profil nur 720p erlaubt. Danach hat es eine 1080p BluRay als Upgrade darübergelegt und die WEBRip gelöscht. Eine danach hinzugefügte WEB-DL blieb in Activity mit *Not an upgrade for existing movie file* stehen. **Activity → Queue → Manual Import** bringt sie trotzdem rein und ersetzt die Datei.
-5. **Einen Fehler musst du selbst beheben.** Die App blockiert oder entfernt nie einen Download, den sie nicht selbst geholt hat. Eine Veröffentlichung, deren Artikel auf den News-Servern schon abgelaufen waren, kam von zurg als Failed zurück und blieb in Radarrs Queue mit *Download has failed wasn't grabbed by Radarr, skipping automatic download handling* stehen. Entferne sie aus der Queue und wähle eine andere Veröffentlichung.
+5. **Einen Fehler musst du selbst beheben.** Die App setzt nie einen Download auf die Blocklist oder entfernt ihn, den sie nicht selbst geholt hat. Eine Veröffentlichung, deren Artikel auf den News-Servern schon abgelaufen waren, kam von zurg als Failed zurück und blieb in Radarrs Queue mit *Download has failed wasn't grabbed by Radarr, skipping automatic download handling* stehen. Entferne sie aus der Queue und wähle eine andere Veröffentlichung.
 
 Gemessen am 2026-10-10 mit Radarr 6.3, mit `addfile` und `addurl`, inklusive eines Profils, das ein Custom Format aus einem Release-Namen verlangt. Jeder Import war ein Umbenennen nach `__magic__/movies`, es wurde nichts kopiert. Sonarr wurde nicht getestet.
 
@@ -536,7 +536,7 @@ Danke an **.telmen** auf Discord, der gefragt hat, wie man das mit Usenet macht.
 
 ## Vom zurg-Standpunkt aus schauen {#watching-from-zurgs-side}
 
-zurgs `/magic/`-Seite listet jede NZB auf, die der Endpunkt jemals erhalten hat. Sonarr und Radarr entfernen die Jobs, die sie übernommen haben, und der Eintrag bleibt danach eine Woche lang erhalten. So liefert eine Abfrage, die zeitgleich mit einem Löschvorgang läuft, immer dieselbe Antwort. Einen **Failed**- oder **Stuck**-Job (länger als eine Stunde in der Warteschlange), den kein Client jemals entfernen wird, zum Beispiel nachdem du zurg nicht mehr als Download-Client nutzt, kannst du hier löschen, indem du seine Schaltfläche **Clear** gedrückt hältst. Beim Löschen wird auch die zugehörige NZB entfernt, sofern ein Import sie noch verwendet.
+zurgs `/magic/`-Seite listet jede NZB auf, die der Endpunkt jemals erhalten hat. Sonarr und Radarr entfernen die Jobs, die sie übernommen haben, und der Eintrag bleibt danach eine Woche lang erhalten. So liefert eine Abfrage, die zeitgleich mit einem Löschvorgang läuft, immer dieselbe Antwort. Einen **Failed**- oder **Stuck**-Job (länger als eine Stunde in der Warteschlange), den kein Client jemals entfernen wird, zum Beispiel nachdem du zurg nicht mehr als Download-Client nutzt, kannst du hier löschen, indem du seine Schaltfläche **Clear** gedrückt hältst. Beim Löschen wird auch die zugehörige NZB entfernt, es sei denn, ein Import verwendet sie noch.
 
 ![Die Kopfzeile der __magic__-Seite mit Placements und Tombstones](../../assets/sonarr-radarr/41-zurg-magic-header.webp)
 
@@ -562,16 +562,16 @@ Die Spalte **Release** wird bei jeder Abfrage direkt aus der Bibliothek gelesen 
 
 - **Kein Fortschritt.** Ein Job ist entweder in der Warteschlange oder abgeschlossen; dazwischen gibt es keinen Prozentwert, weil kein Download stattfindet, den man messen könnte. Die Warteschlange zeigt die im NZB angegebene Größe an, damit die Zeile nicht leer bleibt.
 - **Keine Pause, kein Fortsetzen, kein Geschwindigkeitslimit, keine Priorität und kein Skript nach der Verarbeitung.** SABnzbd hat all das, zurg hat aber nichts, worauf es das anwenden könnte.
-- **`del_files` beim Löschen eines abgeschlossenen Jobs aus dem Verlauf wird ignoriert.** (Bei einem Failed-Job löscht es die NZB, wenn daraus nichts importiert wurde.) Der Client meint damit „der Job-Ordner gehört wieder dir“, aber die gerade importierte Datei wird weiterhin aus dieser NZB ausgeliefert. Der Ordner, den der Client entfernen wollte, ist weg – das hat zurg selbst über das Mount erledigt.
+- **`del_files` beim Löschen eines abgeschlossenen Jobs aus dem Verlauf wird ignoriert.** (Bei einem Failed-Job löscht es die NZB, wenn daraus nichts importiert wurde.) Der Client meint damit „der Job-Ordner gehört wieder dir“, aber die gerade importierte Datei wird weiterhin aus dieser NZB ausgeliefert. Der Ordner, den der Client entfernen wollte, ist weg – das hat der Client selbst über das Mount erledigt.
 - **Basic Auth kann diesen Endpunkt nicht schützen.** Der API-Schlüssel ist die einzige Sperre.
 
 **Das Fehlersignal.** Ein Release, in dem sich nichts importieren lässt, wird als **Failed** gemeldet, und beide Clients setzen es auf die Blockliste und holen eine Alternative. Dazu gehört ein Release, dessen Dateien alle kaputt, gelöscht oder herausgefiltert sind; eines, das nur `.par2`-, `.sfv`- und Begleitdateien enthält; eines, dessen Dateien alle in einem Format vorliegen, das nichts abspielt – so sieht ein verschleierter Post aus, der seinen RAR-Satz `.z001`…`.z133` nennt; und ein Archiv, das bereits geöffnet wurde und keine Mediendatei enthält. Ein RAR-Satz ist Inhalt, kein Beiwerk: zurg streamt das Video direkt daraus. Wenn ein Release wirklich etwas enthält, für das zurg keine Endung kennt, erweitere `addl_playable_extensions`, statt es auf die Blockliste zu setzen.
 
 **Die Artikel werden geprüft, bevor ein Job als fertig gemeldet wird.** zurg wartet, bis die Bibliothek das Release auflistet und sich die Dateigrößen eingependelt haben. Dann fragt es die Newsserver nach Anfang und Ende jeder Inhaltsdatei. Das sind die ersten sechzehn Artikel und der letzte. Außerdem lädt es den ersten Artikel jeder Datei herunter. Das sind bis zu vierundsechzig davon plus ein paar weitere bei einem Release mit nur wenigen Dateien. Manche Newsserver melden weiterhin, dass ein Artikel existiert, obwohl sein Inhalt entfernt wurde, und das zeigt sich erst beim Herunterladen. Ein heruntergeladener Artikel zeigt außerdem, dass er zu diesem Post gehört und nicht zu einem anderen Upload. Der Job bleibt **Queued**, bis das geklärt ist. Schäden, die die Stichprobe nicht erreicht, werden hier nicht erkannt. Sie fallen beim Lesen auf, das sie erreicht. Ein Release, dessen Artikel fehlen, bekommt zuerst eine PAR2-Reparatur und wird nach der Reparatur erneut geprüft. Ist es wieder vollständig, läuft es weiter. Fehlen weiterhin Artikel oder kann nichts repariert werden, wird es als **Failed** gemeldet, mit einer Anzahl der fehlenden Teile. Das ist ein *Download*-Fehler, und genau darauf reagieren die Clients: Sie setzen das Release auf die Blockliste und holen unbeaufsichtigt eine Alternative, statt etwas zu importieren, das nicht abspielbar ist. Bei `torbox_nzb` gibt es keine Newsserver und keine Artikelprüfung; ein Grab gilt dort als geprüft, wenn TorBox ihn abgerufen hat.
 
-**Eine Prüfung, die nicht abgeschlossen werden kann, wartet nicht ewig.** Manchmal lässt sich die Prüfung gar nicht vollständig durchführen. Der Verbindungspool ist eventuell down, das Konto gedrosselt oder der Durchlauf läuft in ein Zeitlimit. Das ist keine Antwort. Der Job bleibt **Queued** und wird eine Minute später erneut abgefragt. zurg zählt die Versuche pro Job mit, damit ein Neustart sie nicht vergisst. Nach dreißig fehlgeschlagenen Versuchen in Folge, die sich über mindestens drei Stunden erstrecken, wechselt der Job als **Failed** in den Verlauf. Die Meldung nennt die Anzahl, die Zeitspanne und den letzten Fehler. Ein Ausfall durch reine Ablehnungen erreicht die dreißig innerhalb einer Stunde und bringt die Warteschlange deshalb nicht zum Stillstand.
+**Eine Prüfung, die nicht abgeschlossen werden kann, wartet nicht ewig.** Manchmal lässt sich die Prüfung gar nicht vollständig durchführen. Der Verbindungspool ist eventuell down, das Konto gedrosselt oder der Durchlauf läuft in ein Zeitlimit. Das ist keine Antwort. Der Job bleibt **Queued** und wird eine Minute später erneut abgefragt. zurg zählt die Versuche pro Job mit, damit ein Neustart sie nicht vergisst. Nach dreißig fehlgeschlagenen Versuchen in Folge, die sich über mindestens drei Stunden erstrecken, wechselt der Job als **Failed** in den Verlauf. Die Meldung nennt die Anzahl, die Zeitspanne und den letzten Fehler. Ein Ausfall durch reine Ablehnungen erreicht die dreißig innerhalb einer Stunde und lässt die Warteschlange deshalb nicht fehlschlagen.
 
-**Ein Release, das die Bibliothek verlässt, lässt seinen Job fehlschlagen.** Ein Release kann im Dashboard gelöscht werden, seine NZB kann aus dem Überwachungsordner entfernt werden oder von allen Konten fallen gelassen werden. Sein Job bleibt fünfzehn Minuten lang **Queued** und wechselt dann als **Failed** in den Verlauf. Der Client setzt es auf die Blockliste und holt ein anderes. Die Wartezeit ist wegen Neustarts da. Die Bibliothek listet während des Ladens jedes Release aus, und das darf nicht als Löschung gewertet werden. In den ersten fünfzehn Minuten nach dem Start von zurg schlägt deshalb aus diesem Grund nichts fehl. Ein Job, dessen Release die Bibliothek nie aufgelistet hat, ist davon nicht betroffen, weil es noch eintrifft.
+**Ein Release, das die Bibliothek verlässt, lässt seinen Job fehlschlagen.** Ein Release kann im Dashboard gelöscht werden, seine NZB kann aus dem Überwachungsordner entfernt werden oder es kann von allen Konten fallen gelassen werden. Sein Job bleibt fünfzehn Minuten lang **Queued** und wechselt dann als **Failed** in den Verlauf. Der Client setzt es auf die Blockliste und holt ein anderes. Die Wartezeit ist wegen Neustarts da. Die Bibliothek listet während des Ladens jedes Release aus, und das darf nicht als Löschung gewertet werden. In den ersten fünfzehn Minuten nach dem Start von zurg schlägt deshalb aus diesem Grund nichts fehl. Ein Job, dessen Release die Bibliothek nie aufgelistet hat, ist davon nicht betroffen, weil es noch eintrifft.
 
 ## Fehlerbehebung {#troubleshooting}
 
