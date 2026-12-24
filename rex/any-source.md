@@ -152,7 +152,7 @@ New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
@@ -163,7 +163,16 @@ rex's **start command** is the `rex.exe` line of `run.cmd`, and keys go above it
 
 Started rex by hand in PowerShell instead? Then its log is only in that window, with no `rex.log`, and no task starts it after a reboot. rex keeps its database and its claim in the folder it starts in, so a rex started from another folder is a new, unclaimed server. Stop it with Ctrl+C, then start it again from rex's folder with the same flags, or better, set up the task above.
 
-rex runs with no window, so there is nothing to close by mistake: Windows starts it a minute after it boots, whether or not anyone logs in, and the second trigger starts it again within 5 minutes if it ever stops. Set rex up with the older task that started it at logon in a window? Remove that one first, in PowerShell as administrator, with `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, then run the block above. In PowerShell, type `curl.exe` wherever this page says `curl`: Windows PowerShell's own `curl` is a different command.
+rex runs with no window, so there is nothing to close by mistake: Windows starts it a minute after it boots, whether or not anyone logs in, and the second trigger starts it again within 5 minutes if it ever stops. Set rex up with the older task that started it at logon in a window? Remove that one first, in PowerShell as administrator, with `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, then run the block above.
+
+`-Priority 4` runs rex as a normal program. Without it Windows gives a task low priority and takes its memory away first, and Plex can then stall while the PC still has memory free. A task made from an older version of this page lacks it. Set it once, in PowerShell as administrator. The second line restarts rex:
+
+```powershell
+$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex
+```
+
+In PowerShell, type `curl.exe` wherever this page says `curl`: Windows PowerShell's own `curl` is a different command.
 +++
 
 **What you should see.** Among the first lines:

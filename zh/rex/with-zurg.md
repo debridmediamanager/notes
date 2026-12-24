@@ -73,11 +73,11 @@ zurg 会被安装到 `$HOME\zurg`（即 `C:\Users\you\zurg`）。安装程序还
 
 ## 第 2 步：安装 rex {#step-2-install-rex}
 
-**做什么。** 把 rex 下载到 `~/rex`（Windows 上为 `$HOME\rex`），并将其作为服务启动，后面各步骤所需的内容都会一并准备好。后面的步骤不需要重启；只有下文可选的部分才需要。
+**作用。** 把 rex 下载到 `~/rex`(Windows 上为 `$HOME\rex`),并将其作为服务启动,后面几步需要的内容都会一并准备好。接下来的步骤无需重启;只有下文的可选部分才需要。
 
-**为什么重要。** rex 是你的 Plex 应用与之通信的服务。首次启动会创建 `rex.db`，其中保存你的媒体库、zurg 发来的所有内容以及观看历史。
+**为什么重要。** rex 是你的 Plex 应用所连接的对象。首次启动会创建 `rex.db`,其中保存你的媒体库、zurg 发送过来的所有内容,以及观看历史。
 
-在 Linux 上，你也可以改用 Docker 运行 zurg 和 rex：参见[在 Docker 中运行 rex](#run-rex-in-docker)。
+在 Linux 上,你也可以用 Docker 运行 zurg 和 rex:参见 [在 Docker 中运行 rex](#run-rex-in-docker)。
 
 +++ Linux 和 macOS
 ```bash
@@ -87,7 +87,7 @@ P=$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 curl -fL "https://github.com/debridmediamanager/rex/releases/download/$TAG/rex-$TAG-$P.tar.gz" | tar xz --strip-components=1
 ```
 +++ Windows
-在 PowerShell 中执行：
+在 PowerShell 中:
 
 ```powershell
 New-Item -ItemType Directory -Force $HOME\rex | Out-Null; cd $HOME\rex
@@ -97,16 +97,16 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-这会下载适用于你这台机器的 rex 最新版本，通常是 nightly 版。
+这会为你的机器下载 rex 的最新构建,通常是 nightly 版本。
 
-查找 rex 的局域网 IP，也就是它在家庭网络中的地址。在 Linux 上，`hostname -I` 会输出多个地址：请选择家庭网络上的那个，而不是以 `172.17.`（Docker）或 `100.`（Tailscale）开头的地址。在 macOS 上，`ipconfig getifaddr en0` 会输出该地址（如果没有输出，则用 `en1`）。在 Windows 上，`ipconfig` 会在你的 Wi-Fi 或以太网适配器下以 **IPv4 Address** 列出它。**本页在所有地方都写作 `192.168.1.20`：请把它替换成你自己的地址。** Plex 应用、zurg 以及你自己的命令都通过这个地址访问 rex。
+找到 rex 的局域网 IP,也就是它在你家庭网络中的地址。在 Linux 上,`hostname -I` 会输出好几个地址:选择位于你家庭网络的那个,不要选以 `172.17.`(Docker)或 `100.`(Tailscale)开头的。在 macOS 上,`ipconfig getifaddr en0` 会输出它(如果没有输出,则用 `en1`)。在 Windows 上,`ipconfig` 会在你的 Wi-Fi 或以太网适配器下以 **IPv4 Address** 列出它。**本页在所有地方都写作 `192.168.1.20`:请把你自己的地址填进去。** Plex 应用、zurg 以及你自己的命令都通过这个地址访问 rex。
 
-**Plex Media Server 与 rex 运行在同一台机器上？** 请在下面的启动命令末尾加上 `--port 32500`，并把所有命令或设置中出现 `32400` 的地方（包括 Windows 防火墙规则）都改成 `32500`。原因是 Plex 已占用端口 32400 以及应用用来查找服务器的端口，若 rex 使用其他端口，就不会与 Plex 冲突。这样，你的应用中会列出两个以本机名称命名的服务器：rex 是与你共享的那个，旁边是新账户的名称。在 rex 登录 Plex 账户之后（[第 3 步](#step-3-add-it-to-a-plex-account)），你可以为它改名：以该账户登录 Plex，打开 rex 的 **Settings**、**General**，修改 **Friendly name** 并保存，然后按下文重启 rex。重启后，Plex 应用会显示新名称。
+**Plex Media Server 也运行在同一台机器上?** 请在下面的启动命令末尾加上 `--port 32500`,并把命令或设置中所有写 `32400` 的地方都改成 `32500`,包括 Windows 防火墙规则。Plex 已经占用了 32400 端口以及应用用来查找服务器的端口;如果 rex 使用其他端口,就不会与 Plex 冲突。这样,你的应用中会列出两个同名的服务器:rex 是共享给你的那个,旁边会带有新账户的名称。等 rex 绑定到其 Plex 账户之后([第 3 步](#step-3-add-it-to-a-plex-account)),你可以给它改名:以该账户登录 Plex,打开 rex 的 **Settings**、**General**,修改 **Friendly name** 并保存,然后按下文方式重启 rex。重启后,Plex 应用会显示新名称。
 
-现在把它设置为服务：
+现在把它设置为服务:
 
 +++ Linux
-创建 `~/.config/systemd/user/rex.service`：
+创建 `~/.config/systemd/user/rex.service`:
 
 ```bash
 mkdir -p ~/.config/systemd/user
@@ -135,9 +135,9 @@ systemctl --user enable --now rex
 journalctl --user -u rex -f
 ```
 
-rex 的**启动命令**就是 `ExecStart` 那一行，密钥写在 `~/rex/rex.env` 中，每行一个 `NAME=value`。修改后执行 `systemctl --user daemon-reload && systemctl --user restart rex` 即可重启 rex。`journalctl --user -u rex -f` 可查看其日志。
+rex 的 **启动命令** 就是 `ExecStart` 那一行,密钥则写在 `~/rex/rex.env` 中,每行一个 `NAME=value`。修改后,运行 `systemctl --user daemon-reload && systemctl --user restart rex` 重启 rex。`journalctl --user -u rex -f` 可以查看它的日志。
 +++ macOS
-`run.sh` 会在其所在目录中启动 rex，而 LaunchAgent 会在你登录时启动 `run.sh`：
+`run.sh` 会在其所在文件夹中启动 rex,而一个 LaunchAgent 会在你登录时启动 `run.sh`:
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -157,11 +157,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-rex 的**启动命令**是 `~/rex/run.sh` 的最后一行，密钥写在 `~/rex/rex.env` 中，每行一个 `NAME=value`。修改后执行 `launchctl kickstart -k gui/$(id -u)/com.rex` 即可重启 rex。`tail -f ~/rex/rex.log` 可查看其日志。
+rex 的 **启动命令** 是 `~/rex/run.sh` 的最后一行,密钥则写在 `~/rex/rex.env` 中,每行一个 `NAME=value`。修改后,运行 `launchctl kickstart -k gui/$(id -u)/com.rex` 重启 rex。`tail -f ~/rex/rex.log` 可以查看它的日志。
 
-rex 只在你登录该 Mac 期间运行。如果你希望 Mac 在重启后自动运行，请开启自动登录（**系统设置**、**用户与群组**）。如果开启了 macOS 防火墙，请在系统询问时允许 rex，或在防火墙的 **Options** 中添加 `~/rex/rex`。
+只要你登录了这台 Mac,rex 就会运行。如果希望 Mac 重启后自动恢复运行,请开启自动登录(**System Settings**、**Users & Groups**)。如果开启了 macOS 防火墙,请在 macOS 询问时允许 rex,或者在防火墙的 **Options** 中添加 `~/rex/rex`。
 +++ Windows
-以**管理员身份**打开 PowerShell，并用 `cd $HOME\rex` 进入 rex 的文件夹。先创建 `run.cmd`，它会在 rex 所在目录中启动 rex，并把日志写入 `rex.log`。记事本会提示你创建该文件：
+以**管理员身份**打开 PowerShell,并用 `cd $HOME\rex` 进入 rex 的文件夹。先创建 `run.cmd`,它会在 rex 所在文件夹中启动 rex,并把日志写入 `rex.log`。记事本会提示你创建该文件:
 
 ```powershell
 notepad run.cmd
@@ -173,28 +173,37 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-保存文件。然后在 Windows 防火墙中放行 rex 的端口以及两个发现端口，并让 Windows 在开机时后台运行 rex，无论是否登录：
+保存文件。然后在 Windows 防火墙中放行 rex 的端口以及两个发现端口,并让 Windows 在开机时后台运行 rex,无论是否登录:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-rex 的**启动命令**是 `run.cmd` 中的 `rex.exe` 那一行，密钥写在其上方，每行一个 `set NAME=value`。修改后，在以管理员身份运行的 PowerShell 中执行 `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` 即可重启 rex。`Get-Content $HOME\rex\rex.log -Wait` 可查看其日志。
+rex 的 **启动命令** 是 `run.cmd` 中的 `rex.exe` 那一行,密钥则放在它上面,每行一个 `set NAME=value`。修改后,以管理员身份在 PowerShell 中运行 `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` 重启 rex。`Get-Content $HOME\rex\rex.log -Wait` 可以查看它的日志。
 
-如果你是在 PowerShell 中手动启动 rex 的，那么它的日志只会出现在那个窗口中，不会生成 `rex.log`，而且重启后也没有任务会再次启动它。rex 把数据库和认领信息保存在它启动时所在的文件夹中，因此从其他文件夹启动的 rex 会是一个新的、未被认领的服务器。请按 Ctrl+C 停止它，然后在 rex 的文件夹中以相同参数重新启动；更好的做法是设置上面的任务。
+如果你是在 PowerShell 中手动启动的 rex,那么它的日志只会出现在那个窗口里,不会生成 `rex.log`,而且重启后也没有任务会把它拉起来。rex 会把数据库和认领信息保存在它启动时所在的文件夹中,因此从其他文件夹启动的 rex 会是一个新的、未被认领的服务器。请按 Ctrl+C 将其停止,然后在 rex 的文件夹中用相同的参数重新启动,或者更好的做法是设置上面的任务。
 
-rex 无窗口运行，因此不会出现误关窗口的情况：Windows 会在开机一分钟后启动它，无论是否有人登录；如果它停止了，第二个触发器会在 5 分钟内再次启动它。如果你之前设置的是在登录时以窗口方式启动的旧任务，请先删除它：在以管理员身份运行的 PowerShell 中执行 `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`，然后再运行上面的代码块。在 PowerShell 中，本页所有写 `curl` 的地方请输入 `curl.exe`：Windows PowerShell 自带的 `curl` 是另一个命令。
+rex 以无窗口方式运行,因此不会误关闭:Windows 会在开机一分钟后启动它,无论是否有人登录;如果它意外停止,第二个触发器会在 5 分钟内再次启动它。如果你之前是用旧任务在登录时以窗口形式启动 rex 的,请先删除那个任务:以管理员身份在 PowerShell 中运行 `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`,然后再运行上面的代码块。
+
+`-Priority 4` 会让 rex 以普通程序的优先级运行。如果没有它,Windows 会给任务设置较低优先级,并优先回收它的内存,这时即使电脑仍有空闲内存,Plex 也可能卡住。由旧版本页面创建的任务没有这个设置。请以管理员身份在 PowerShell 中设置一次。第二行会重启 rex:
+
+```powershell
+$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex
+```
+
+在 PowerShell 中,本页所有写 `curl` 的地方都请输入 `curl.exe`:Windows PowerShell 自带的 `curl` 是另一个命令。
 +++
 
-**你应该看到什么。** 在最初的几行中：
+**你应该看到什么。** 前面几行日志中会有:
 
 ```
 INFO    seeded rex.db: an empty library named yourhost, machine=...
@@ -203,7 +212,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-rex 会以机器名称为自己命名，你的 Plex 应用会显示这个名称。`no source yet` 是正常的，表示尚未告诉 zurg 有关 rex 的信息。保持日志窗口打开。
+rex 会以机器名称为自己命名,你的 Plex 应用会显示这个名称。`no source yet` 是正常的,说明还没有告诉 zurg 有关 rex 的信息。保持日志窗口打开。
 
 ## 第 3 步：添加到 Plex 账号 {#step-3-add-it-to-a-plex-account}
 

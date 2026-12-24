@@ -379,17 +379,17 @@ PS> Invoke-RestMethod "http://localhost:9999/api?mode=queue&apikey=wrong&output=
 
 ## 実行を維持する: セッションのルール {#keeping-it-running-the-session-rules}
 
-ドライブレターは、それをマウントしたログオンセッションに紐づきます。このページを取得したマシンでの実際の動作は次のとおりです。
+ドライブレターは、それをマウントしたログオンセッションに属します。実際には、このページを取得したマシンでは次のようになります。
 
 | zurg の起動方法 | マウント |
 |---|---|
 | 自分で開いた PowerShell ウィンドウ | デスクトップに `Z:` が表示される |
-| SSH (`ssh you@machine … zurg.exe`) | 動作してサービスは提供されるが、**デスクトップには表示されない** — SSH のログオンセッションはあなたのものではないため |
-| SSH から `Invoke-CimMethod Win32_Process Create` | 同じ — 新しいプロセスは呼び出し元のログオンセッションを引き継ぐため |
-| PsExec `-i 1` | 対話セッション上のプロセスだが、独自のログオンセッションで動作する — マウントはデスクトップからは依然として見えない |
+| SSH (`ssh you@machine … zurg.exe`) | 動作し、配信もされるが、**デスクトップからは見えない**。SSH のログオンセッションはあなたのものではないため |
+| SSH からの `Invoke-CimMethod Win32_Process Create` | 同じ。新しいプロセスは呼び出し元のログオンセッションを引き継ぐため |
+| PsExec `-i 1` | 対話セッション上のプロセスになるが、**別のログオンセッション**に入る。そのためマウントはデスクトップからは見えない |
 | **対話型のスケジュールタスク** | **デスクトップに `Z:` が表示される** |
 
-`zurg setup` は、動作する対話型タスクを自動で作成します。タスクは zurg のディレクトリから次のコマンドで管理できます:
+`zurg setup` が、動作する対話型タスクを自動で作成します。zurg のディレクトリから次のコマンドで管理します:
 
 ```powershell
 .\zurg.exe service status
@@ -399,9 +399,9 @@ PS> Invoke-RestMethod "http://localhost:9999/api?mode=queue&apikey=wrong&output=
 .\zurg.exe service uninstall
 ```
 
-stop と restart は、まず zurg に正常終了を依頼し、rclone の子プロセスがドライブを解放できるようにします。`uninstall` はタスクを削除しますが、バイナリ、設定、データ、ログ、キャッシュは残します。
+停止と再起動では、まず zurg に正常終了を依頼します。これにより、そのrcloneの子プロセスがドライブを解放できます。`uninstall` はタスクを削除しますが、バイナリ、設定、データ、ログ、キャッシュは残します。
 
-手動で同等のことをするには、ログオン中のみ実行され、あなたのアカウントで動作するスケジュールタスクを作成します:
+手動で同じことをする場合は、ユーザーがログオンしている間だけ、そのユーザーとして実行されるスケジュールタスクを作成します:
 
 ```powershell
 $wdir = "C:\Users\you\zurg"
@@ -410,20 +410,30 @@ Set-Content "$wdir\start-zurg.cmd" "@echo off`ncd /d $wdir`nzurg.exe --config co
 $action    = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $wdir\start-zurg.cmd"
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName "zurg"
 ```
 
-`-Once` の代わりに **ログオントリガー** (`New-ScheduledTaskTrigger -AtLogOn`) を使うと、再起動後も自動で戻ります。`ExecutionTimeLimit ([TimeSpan]::Zero)` は重要です。これがないと、タスクスケジューラが 72 時間後にタスクを強制終了してしまいます。
+`-Once` の代わりに **ログオントリガー** (`New-ScheduledTaskTrigger -AtLogOn`) を使うと、再起動後も自動で戻ります。`ExecutionTimeLimit ([TimeSpan]::Zero)` が重要です。これがないと、タスクスケジューラが72時間後にタスクを強制終了します。
 
-このマシンで確認した落とし穴が 2 つあります:
+このマシンで確認した落とし穴が2つあります:
 
-- **`-NoExit` 付きのコンソールはタスクスロットを詰まらせます。** ランチャーが zurg の終了後もウィンドウを開いたままにすると、スケジューラはタスクがまだ実行中だと判断し、以降の `Start-ScheduledTask` はすべて `0x800710E0` で拒否されます。再度開始する前に `Stop-ScheduledTask zurg` を実行するか、上記のようにバイナリを直接実行してください。そうすれば zurg の終了と同時にタスクも終了します。
-- **1 つのウィンドウで `Get-PSDrive` を実行しても、マウントが消えたとは判断できません。** ドライブが見えるのは *同じログオンセッション* 内のプロセス、つまりデスクトップのアプリです。開いているすべての PowerShell から見えるわけではありません。あるウィンドウで `Z:` が見えない場合は、マウントが失敗したと結論づける前に、そのウィンドウのセッションがどこから来たかを確認してください。
+- **`-NoExit` 付きのコンソールがタスクの枠を塞ぎます。** zurg が停止した後もランチャーがウィンドウを開いたままにすると、スケジューラはタスクがまだ実行中だと判断します。その後の `Start-ScheduledTask` はすべて `0x800710E0` で拒否されます。再度起動する前に `Stop-ScheduledTask zurg` を実行するか、上記のようにバイナリを直接実行してください。そうすれば zurg の終了と同時にタスクも終わります。
+- **あるウィンドウで `Get-PSDrive` を実行して `Z:` が見えなくても、マウントが失敗したとは限りません。** ドライブが見えるのは、*同じログオンセッション* にいるプロセス、つまりあなたのデスクトップアプリに対してです。開いているすべての PowerShell から見えるわけではありません。あるウィンドウで `Z:` がなければ、マウントが切れたと結論づける前に、そのウィンドウのセッションがどこから来たのかを確認してください。
 
-Explorer をまったく使わない場合（ヘッドレスのマシンや HTTP で接続するクライアントなど）は、これらは関係ありません。zurg は好きな方法で実行し、`http://localhost:9999/dav/` またはエンドポイントを指定してください。セッションのルールはドライブレターにのみ適用されます。
+エクスプローラーをまったく使わない場合、たとえばヘッドレスのマシンや HTTP で通信するクライアントだけを使う場合は、このことはまったく関係ありません。zurg は好きな方法で実行し、`http://localhost:9999/dav/` またはエンドポイントを指定してください。セッションのルールが適用されるのはドライブレターだけです。
+
+### 古いタスクの優先度を上げる {#raise-the-priority-of-an-older-task}
+
+`-Priority 4` は zurg とその rclone を通常のプログラムとして実行させます。これがないと Windows はタスクを低い優先度で扱い、メモリを真っ先に取り上げます。そのため、PC に空きメモリがあるのに再生が止まることがあります。このページの古いバージョンから作ったタスク、または nightly 2026.12.25 より古い zurg で `zurg setup` が作ったタスクには、この設定がありません。zurg を更新してもタスクは変わりません。管理者として PowerShell で一度だけ設定してください:
+
+```powershell
+Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }
+```
+
+次に zurg を起動したときに反映されます。何も再生していないときに zurg を再起動してください。
 
 ## 別のマシンから zurg にアクセスする {#reaching-zurg-from-another-machine}
 

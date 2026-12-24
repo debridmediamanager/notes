@@ -381,17 +381,17 @@ Untuk sisi klien (Sonarr, Radarr, kategori, root folder di bawah `Z:\__magic__`)
 
 ## Menjaga agar tetap berjalan: aturan sesi {#keeping-it-running-the-session-rules}
 
-Huruf drive ikut sesi logon yang me-mount-nya. Dalam praktiknya, di mesin tempat halaman ini diambil:
+Sebuah huruf drive menjadi milik sesi logon yang me-mount-nya. Dalam praktiknya, pada mesin tempat halaman ini diambil:
 
 | Cara zurg dijalankan | Mount-nya |
 |---|---|
-| Jendela PowerShell yang kamu buka sendiri | `Z:` di desktop kamu |
-| SSH (`ssh you@machine … zurg.exe`) | Jalan dan melayani, tapi **tidak terlihat di desktop**, karena sesi logon SSH bukan milik kamu |
-| `Invoke-CimMethod Win32_Process Create` dari SSH | Sama. Proses baru mewarisi sesi logon pemanggilnya |
-| PsExec `-i 1` | Proses ada di sesi interaktif, tapi di sesi logon sendiri. Mount tetap tidak terlihat oleh desktop |
-| **Scheduled task interaktif** | **`Z:` di desktop kamu** |
+| Jendela PowerShell yang Anda buka | `Z:` di desktop Anda |
+| SSH (`ssh you@machine … zurg.exe`) | Berfungsi, melayani, **tidak terlihat di desktop**: sesi logon SSH bukan milik Anda |
+| `Invoke-CimMethod Win32_Process Create` dari SSH | Sama: proses baru mewarisi sesi logon pemanggilnya |
+| PsExec `-i 1` | Proses berjalan di sesi interaktif, tetapi di sesi logon **tersendiri**; mount tetap tidak terlihat oleh desktop |
+| **Scheduled task interaktif** | **`Z:` di desktop Anda** |
 
-`zurg setup` membuat scheduled task interaktif yang bekerja secara otomatis. Kelola dari direktori zurg:
+`zurg setup` membuat scheduled task interaktif yang berfungsi secara otomatis. Kelola dari direktori zurg:
 
 ```powershell
 .\zurg.exe service status
@@ -401,9 +401,9 @@ Huruf drive ikut sesi logon yang me-mount-nya. Dalam praktiknya, di mesin tempat
 .\zurg.exe service uninstall
 ```
 
-Stop dan restart meminta zurg mematikan diri dengan baik dulu, supaya proses rclone anaknya melepas drive. `uninstall` menghapus task-nya saja, sementara binary, config, data, log, dan cache tetap ada.
+Stop dan restart meminta zurg untuk mematikan diri dengan baik terlebih dahulu, agar proses rclone anaknya melepaskan drive. `uninstall` menghapus task, tetapi membiarkan binary, config, data, log, dan cache tetap ada.
 
-Cara manualnya adalah scheduled task yang jalan atas nama kamu hanya saat kamu sedang logon:
+Padanan manualnya adalah scheduled task yang berjalan sebagai Anda hanya saat Anda sedang logon:
 
 ```powershell
 $wdir = "C:\Users\you\zurg"
@@ -412,20 +412,30 @@ Set-Content "$wdir\start-zurg.cmd" "@echo off`ncd /d $wdir`nzurg.exe --config co
 $action    = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $wdir\start-zurg.cmd"
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName "zurg"
 ```
 
-Pakai **logon trigger** (`New-ScheduledTaskTrigger -AtLogOn`) sebagai pengganti `-Once` supaya task otomatis jalan lagi setelah reboot. `ExecutionTimeLimit ([TimeSpan]::Zero)` itu penting. Tanpa itu, Task Scheduler akan mematikan task setelah 72 jam.
+Sebuah **logon trigger** (`New-ScheduledTaskTrigger -AtLogOn`) menggantikan `-Once` agar task kembali berjalan setelah reboot. `ExecutionTimeLimit ([TimeSpan]::Zero)` penting: tanpanya Task Scheduler akan mematikan task setelah 72 jam.
 
-Ada dua jebakan yang sudah kami ukur di mesin ini:
+Dua jebakan yang saya ukur di mesin ini:
 
-- **Konsol dengan `-NoExit` membuat slot task macet.** Kalau launcher membiarkan jendela terbuka setelah zurg berhenti, scheduler menganggap task masih berjalan, dan setiap `Start-ScheduledTask` berikutnya ditolak dengan `0x800710E0`. Jalankan `Stop-ScheduledTask zurg` dulu sebelum memulainya lagi, atau jalankan binary langsung seperti di atas supaya task selesai bersamaan dengan zurg.
-- **`Get-PSDrive` di satu jendela tidak berarti mount-nya mati.** Drive hanya terlihat oleh proses di *sesi logon yang sama*, yaitu aplikasi desktop kamu, bukan oleh setiap PowerShell yang kebetulan kamu buka. Kalau `Z:` tidak ada di sebuah jendela, cek dulu dari sesi mana jendela itu berasal sebelum menyimpulkan bahwa mount-nya sudah mati.
+- **Konsol dengan `-NoExit` membuat slot task macet.** Jika launcher membiarkan jendela terbuka setelah zurg berhenti, scheduler menganggap task masih berjalan dan setiap `Start-ScheduledTask` berikutnya ditolak dengan `0x800710E0`. Jalankan `Stop-ScheduledTask zurg` sebelum memulainya lagi, atau jalankan binary secara langsung seperti di atas agar task berakhir bersamaan dengan berakhirnya zurg.
+- **`Get-PSDrive` di satu jendela tidak membuktikan mount-nya mati.** Drive hanya terlihat oleh proses di *sesi logon yang sama*, yaitu aplikasi desktop Anda, bukan oleh setiap PowerShell yang kebetulan Anda buka. Jika `Z:` tidak ada di sebuah jendela, periksa dulu dari mana sesi jendela itu berasal sebelum menyimpulkan bahwa mount-nya gagal.
 
-Kalau kamu sama sekali tidak butuh Explorer, misalnya di mesin headless atau klien yang berbicara HTTP, semua ini tidak penting. Jalankan zurg dengan cara apa pun, lalu arahkan aplikasi ke `http://localhost:9999/dav/` atau endpoint-nya. Aturan sesi ini hanya berlaku untuk huruf drive.
+Jika Anda sama sekali tidak memerlukan Explorer (misalnya mesin headless, atau klien yang berbicara HTTP), semua ini tidak relevan: jalankan zurg sesuai keinginan Anda dan arahkan klien ke `http://localhost:9999/dav/` atau endpoint-nya. Aturan sesi hanya berlaku untuk huruf drive.
+
+### Naikkan prioritas tugas yang lebih lama {#raise-the-priority-of-an-older-task}
+
+`-Priority 4` menjalankan zurg dan rclone-nya sebagai program biasa. Tanpa itu, Windows memberi tugas prioritas rendah dan mengambil memorinya lebih dulu, sehingga pemutaran bisa tersendat padahal PC masih punya memori kosong. Tugas yang dibuat dari versi lama halaman ini, atau yang dibuat `zurg setup` dengan zurg yang lebih lama dari nightly 2026.12.25, tidak memilikinya. Memperbarui zurg tidak mengubah tugas tersebut. Atur sekali, di PowerShell sebagai administrator:
+
+```powershell
+Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }
+```
+
+Pengaturan ini berlaku saat zurg dijalankan berikutnya, jadi mulai ulang zurg saat tidak ada yang sedang diputar.
 
 ## Mengakses zurg dari mesin lain {#reaching-zurg-from-another-machine}
 

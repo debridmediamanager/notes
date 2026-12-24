@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850947432613">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443834256">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850947432613" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851443834256" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850947432613" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443834256" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850947432613" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850947432613" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443834256" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443834256" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -1203,9 +1203,9 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 <p>如果要跟随其他列表，例如类型列表，请参阅 <a href="../import-lists/">Sonarr 和 Radarr 中的列表</a>。</p>
 <h2 id="if-the-import-copies-instead-of-moving">如果导入是复制而不是移动</h2>
 <p>上面所有内容都依赖导入是一次<strong>重命名</strong>（rename）。有两件事决定这一点。一是容器如何访问挂载点，这只有你能改。把保存路径和根文件夹放在两个卷上，那么无论其他设置如何，每次导入都会变成复制。<doc-anchor-trigger to="#8-if-your-arr-is-in-docker">第 8 步</doc-anchor-trigger>讲了这个。另一件是 *arr 里的一个设置。</p>
-<p>只有当客户端认为下载完成后可以安全删除它时，才会移动已导入的文件。这需要三个条件同时满足：<strong>Remove Completed</strong> 已开启，种子已完成且处于暂停状态，并且客户端能看到做种限制已达到。zurg 会如实报告后两项：每个已完成的种子都会以暂停状态返回，分享率为 0，而分享率限制也是 0。<strong>Remove Completed</strong> 则需要你自己来设置。</p>
-<p>如果它是关闭的，客户端就会改为复制。而在 debrid 挂载上，复制意味着要通过网络把整个发行版的每个字节读回来，再写入本地磁盘。第 9 步中的那个发行版原本是一次几乎没有移动任何数据的重命名，现在却会变成一次 17 GiB 的下载，只为导入一个本来就已经存在的文件。</p>
-<p><strong>当 zurg 拿到 *arr 的 API 密钥时，它会自动重新开启 Remove Completed。</strong> 拿到密钥的途径有两种：通过 <a href="../acquisition/">Radarr 或 Sonarr 源</a>（设置 <code translate="no" v-pre>enabled: false</code> 即可），或者通过仪表盘上要求填写密钥的横幅。zurg 会在启动时检查一次，之后每十分钟检查一次，并且在 *arr 第一次调用 zurg 时也会检查。它会通过 *arr 自身的 API 把 <strong>Remove Completed</strong> 打开。如果客户端没有通过自己的 <strong>Test</strong>，就无法被修改，此时 zurg 会保留一条警告并注明原因。</p>
+<p>只有当客户端认为下载完成后可以安全删除它时，才会移动已导入的文件。这需要三个条件同时满足：<strong>Remove Completed</strong> 已开启，种子已完成且处于暂停状态，并且客户端能看到做种限制已达到。zurg 会完全按所需的状态报告后两项：每个已完成的种子都会以暂停状态返回，分享率为 0，而分享率限制也是 0。<strong>Remove Completed</strong> 则需要你自己来设置。</p>
+<p>如果它是关闭的，客户端就会改为复制。而在 debrid 挂载上，复制意味着要通过网络把整个发行版的每个字节读回来，再写入本地磁盘。第 9 步中的那个发行版原本是一次没有移动任何数据的重命名，现在却会变成一次 17 GiB 的下载，只为导入一个本来就已经存在的文件。</p>
+<p><strong>当 zurg 拿到 *arr 的 API 密钥时，它会自动重新开启 Remove Completed。</strong> 拿到密钥的途径有两种：通过 <a href="../acquisition/">Radarr 或 Sonarr 源</a>（即使是设置了 <code translate="no" v-pre>enabled: false</code> 的源也可以），或者通过仪表盘上要求填写密钥的横幅。zurg 会在启动时检查一次，之后每十分钟检查一次，并且在 *arr 第一次调用 zurg 时也会检查。它会通过 *arr 自身的 API 把 <strong>Remove Completed</strong> 打开。如果客户端没有通过自己的 <strong>Test</strong>，就无法被修改，此时 zurg 会保留一条警告并注明原因。</p>
 <p><strong>*arr 不会告诉你它进行了复制。</strong> 无论哪种方式，导入都会显示为成功。移动操作在 zurg 的日志中只会留下一行 <code translate="no" v-pre>MOVE __magic__</code>。通过 zurg 自带挂载进行的复制会落在 <code translate="no" v-pre>data/local</code> 中。zurg 大约两分钟内就会发现它，把它转换回一次放置（placement），删除这个副本，并记录 <code translate="no" v-pre>A client copied …</code>，同时在仪表盘上显示一条横幅。通过你自己挂载进行的复制则是一次 <code translate="no" v-pre>PUT</code>，并且携带该发行版的完整字节数，zurg 会拒绝它。那次复制所耗费的下载流量无法找回。</p>
 <p><strong>使用 Use Hardlinks instead of Copy 并不能替代它。</strong> 客户端只有在已经决定复制之后才会查看这个选项，因此它无法把复制改回移动。</p>
 <h2 id="timeouts-and-cached-only-mode">超时与仅缓存模式</h2>
@@ -1242,7 +1242,7 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 </retype-table>
 <p><strong>旧版配置。</strong> 在 <code translate="no" v-pre>cached_only</code> 出现之前,只缓存模式写作 <code translate="no" v-pre>download_timeout_mins: 0</code>。只写了 <code translate="no" v-pre>download_timeout_mins</code> 而没写 <code translate="no" v-pre>cached_only</code> 的配置,保持原来的含义:<code translate="no" v-pre>0</code> 表示只缓存,其他任何值都表示下载。两者都写且互相矛盾时,以 <code translate="no" v-pre>cached_only</code> 为准,zurg 会在启动时记录一条警告。</p>
 <p>**什么算&quot;在动&quot;**是阶段发生变化,或进度上升。判断依据是账户报告的原始小数比例,而不是整数百分比。100 GB 资源的 1% 就是 1 GB。账户正在解压的资源不受计时限制:该阶段会一直保持同一个数字,直到解压完成。</p>
-<p><strong>十五分钟是实测出来的,不是随便选的。</strong> AllDebrid 会把健康的任务放进它自己的队列,此时所有计数器都是零。两次测试中,任务分别在那里停了 580 秒和 622 秒,之后才开始下载,几秒内就完成了。如果默认值是十分钟,这两个任务都会被放弃。相关抓取记录,以及把每个账户自己的说法映射到 *arrs 能理解的五种状态的表格,都在 <a href="../../internals/torrent-lifecycle/">种子生命周期</a> 中。</p>
+<p><strong>十五分钟是实测出来的,不是随便选的。</strong> AllDebrid 会把健康的任务放进它自己的队列,此时所有计数器都是零。两次测试中,任务分别在那里停了 580 秒和 622 秒,之后才开始下载,几秒内就完成了。如果默认值是十分钟,这两个任务都会被放弃。相关捕获记录,以及把每个账户自己的说法映射到 *arrs 能理解的五种状态的表格,都在 <a href="../../internals/torrent-lifecycle/">种子生命周期</a> 中。</p>
 <p><strong>超时会删除什么。</strong> 只删除该账户上的那个实例,仅此而已。删除操作只会作用于 zurg 为这次抓取自行添加、且始终未完成的实例,不会动其他任何东西。当没有账户可用时,该抓取会被报告为错误,错误原因会列出每个账户及其所做的操作。</p>
 <p><strong>如果你在账户上手动删除了某个种子,</strong> 抓取会立即转到下一个账户。六个服务都会明确说明种子何时已经不存在。</p>
 <p><strong>整个添加过程的预算为 75 秒。</strong> *arrs 会在 100 秒时取消 <code translate="no" v-pre>torrents/add</code>,并把超时报告为连接失败,而且无法提高这个时限。所有账户共享同一个截止时间,因此三个账户完全够用,第四个账户只能用到前三个没用完的时间。</p>
@@ -1295,7 +1295,7 @@ curl.exe -H &quot;Authorization: Bearer $KEY&quot; http://localhost:9999/api/v2/
 <p><strong>不支持：</strong></p>
 <ul>
 <li><strong>qBittorrent Web UI。</strong> 这里只提供 API，没有可以打开的页面。</li>
-<li><strong>做种、排队和优先级。</strong> 这里没有 swarm。暂停、强制开始、调整优先级、重新校验、移动位置和分享率限制都会被接受，但不会产生任何效果。</li>
+<li><strong>做种、排队和优先级。</strong> 这里没有种子群（swarm）。暂停、强制开始、调整优先级、重新校验、移动位置和分享率限制都会被接受，但不会产生任何效果。</li>
 <li><strong>把失败作为一种正式状态。</strong> qBittorrent 的 API 无法表示下载失败，所以没有任何账户能接收的资源会以<em>警告</em>的形式返回给 *arr，而不会加入黑名单。它会在队列中显示，并附上原因，只需点一下 <em>Remove → Blocklist and Search</em> 即可处理，但它不会自动清除，也不会在无人值守时重新抓取。这正是它与 SABnzbd 端点的真正区别：后者可以报告任务失败，并让客户端做出响应。</li>
 <li><strong>通过普通 HTTP URL 添加。</strong> <code translate="no" v-pre>torrents/add</code> 只接受磁力链接和上传的 <code translate="no" v-pre>.torrent</code> 文件。两个 *arr 发送的都是其中之一，直接的 <code translate="no" v-pre>http://…/x.torrent</code> 会被拒绝。</li>
 <li><strong>在端点上启用 zurg 仪表盘的登录验证。</strong> 此功能没有生效。端点接受 API 密钥（作为 bearer token、登录密码或 Basic 请求头），或者 zurg 仪表盘的用户名和密码。</li>

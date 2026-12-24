@@ -73,11 +73,11 @@ Já tem o zurg rodando? Atualize e reinicie com `cd ~/zurg && ./zurg update && .
 
 ## Passo 2. Instale o rex {#step-2-install-rex}
 
-**O que faz.** Baixa o rex para `~/rex` (`$HOME\rex` no Windows) e o inicia como serviço, com tudo o que os passos seguintes precisam. Os passos seguintes não exigem reinício; só as seções opcionais mais adiante exigem.
+**O que faz.** Baixa o rex para `~/rex` (`$HOME\rex` no Windows) e o inicia como serviço, com tudo o que os próximos passos precisam. Os passos seguintes não exigem reinício; só as seções opcionais mais abaixo exigem.
 
-**Por que importa.** O rex é o que os seus apps do Plex conversam. A primeira inicialização cria o `rex.db`, que guarda suas bibliotecas, tudo o que o zurg envia e seu histórico de exibição.
+**Por que importa.** O rex é com quem seus apps do Plex conversam. A primeira inicialização cria o `rex.db`, que guarda suas bibliotecas, tudo o que o zurg envia e seu histórico de exibição.
 
-No Linux você pode, em vez disso, rodar zurg e rex no Docker: veja [Rodar o rex no Docker](#run-rex-in-docker).
+No Linux você pode rodar o zurg e o rex no Docker: veja [Rodar o rex no Docker](#run-rex-in-docker).
 
 +++ Linux e macOS
 ```bash
@@ -99,11 +99,11 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 
 Isso baixa a build mais recente do rex, geralmente uma nightly, para a sua máquina.
 
-Descubra o IP LAN do rex, o endereço dele na sua rede doméstica. No Linux, `hostname -I` mostra vários: pegue o da sua rede doméstica, não um que começa com `172.17.` (Docker) ou `100.` (Tailscale). No macOS, `ipconfig getifaddr en0` mostra (`en1` se esse não imprimir nada). No Windows, `ipconfig` lista como **IPv4 Address** no adaptador Wi-Fi ou Ethernet. **Esta página escreve `192.168.1.20` em todos os lugares: coloque o seu no lugar.** Os apps do Plex, o zurg e os seus próprios comandos chegam ao rex por ali.
+Descubra o IP LAN do rex, o endereço dele na sua rede doméstica. No Linux, `hostname -I` mostra vários: use o que está na sua rede doméstica, não um que começa com `172.17.` (Docker) ou `100.` (Tailscale). No macOS, `ipconfig getifaddr en0` mostra (`en1` se não aparecer nada). No Windows, `ipconfig` lista como **IPv4 Address** no adaptador Wi-Fi ou Ethernet. **Esta página escreve `192.168.1.20` em todos os lugares: coloque o seu no lugar.** Os apps do Plex, o zurg e seus próprios comandos acessam o rex por esse endereço.
 
-**O Plex Media Server roda na mesma máquina?** Termine o comando de início do rex abaixo com `--port 32500` e use `32500` onde um comando ou configuração disser `32400`, incluindo a regra do firewall do Windows. O Plex já ocupa a porta 32400 e as portas que os apps usam para encontrar servidores, e em qualquer outra porta o rex deixa essas para o Plex. Os seus apps então listam dois servidores com o nome da máquina: o rex é o que é compartilhado com você, com o nome da conta nova ao lado. Quando o rex estiver na conta do Plex ([passo 3](#step-3-add-it-to-a-plex-account)), você pode renomeá-lo: entrado no Plex com essa conta, abra **Settings** do rex, **General**, altere **Friendly name** e salve, depois reinicie o rex como abaixo. Os apps do Plex mostram o novo nome depois do reinício.
+**O Plex Media Server roda na mesma máquina?** Termine o comando de início do rex abaixo com `--port 32500` e use `32500` onde um comando ou configuração disser `32400`, incluindo a regra do firewall do Windows. O Plex já usa a porta 32400 e as portas que os apps usam para encontrar servidores, e em qualquer outra porta o rex deixa essas com o Plex. Assim, seus apps vão listar dois servidores com o nome da máquina: o rex é o que é compartilhado com você, com o nome da conta nova ao lado. Quando o rex estiver na conta do Plex dele ([passo 3](#step-3-add-it-to-a-plex-account)), você pode renomeá-lo: entrando no Plex com essa conta, abra **Settings** do rex, **General**, altere **Friendly name** e salve, depois reinicie o rex como abaixo. Os apps do Plex mostram o novo nome depois do reinício.
 
-Agora torne-o um serviço:
+Agora transforme-o em serviço:
 
 +++ Linux
 Crie `~/.config/systemd/user/rex.service`:
@@ -137,7 +137,7 @@ journalctl --user -u rex -f
 
 O **comando de início** do rex é a linha `ExecStart`, e as chaves vão em `~/rex/rex.env`, uma `NAME=value` por linha. Depois de uma mudança, `systemctl --user daemon-reload && systemctl --user restart rex` reinicia o rex. `journalctl --user -u rex -f` mostra o log dele.
 +++ macOS
-`run.sh` inicia o rex na pasta dele, e um LaunchAgent inicia o `run.sh` quando você entra:
+`run.sh` inicia o rex na sua pasta, e um LaunchAgent inicia o `run.sh` quando você entra:
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -159,9 +159,9 @@ tail -F ~/rex/rex.log
 
 O **comando de início** do rex é a última linha de `~/rex/run.sh`, e as chaves vão em `~/rex/rex.env`, uma `NAME=value` por linha. Depois de uma mudança, `launchctl kickstart -k gui/$(id -u)/com.rex` reinicia o rex. `tail -f ~/rex/rex.log` mostra o log dele.
 
-O rex roda enquanto você estiver logado no Mac. Para um Mac que reinicia sozinho, ative o login automático (**System Settings**, **Users & Groups**). Se o firewall do macOS estiver ligado, permita o rex quando o macOS perguntar, ou adicione `~/rex/rex` em **Options** do firewall.
+O rex roda enquanto você estiver logado no Mac. Para um Mac que reinicie sozinho, ative o login automático (**System Settings**, **Users & Groups**). Se o firewall do macOS estiver ativo, permita o rex quando o macOS perguntar, ou adicione `~/rex/rex` em **Options** do firewall.
 +++ Windows
-Abra o PowerShell **como administrador** e vá para a pasta do rex com `cd $HOME\rex`. Primeiro crie o `run.cmd`, que inicia o rex na pasta dele e grava o log em `rex.log`. O Bloco de Notas oferece para criar o arquivo:
+Abra o PowerShell **como administrador** e vá para a pasta do rex com `cd $HOME\rex`. Primeiro crie o `run.cmd`, que inicia o rex na sua pasta e grava o log em `rex.log`. O Bloco de Notas oferece criar o arquivo:
 
 ```powershell
 notepad run.cmd
@@ -173,14 +173,14 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-Salve. Depois libere no Firewall do Windows a porta do rex e as duas portas de descoberta, e faça o Windows rodar o rex em segundo plano desde a inicialização, logado ou não:
+Salve. Depois libere a porta do rex e as duas portas de descoberta no Firewall do Windows, e faça o Windows rodar o rex em segundo plano desde a inicialização, logado ou não:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
@@ -189,9 +189,18 @@ Get-Content rex.log -Wait
 
 O **comando de início** do rex é a linha `rex.exe` do `run.cmd`, e as chaves vão acima dela, uma `set NAME=value` por linha. Depois de uma mudança, `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` no PowerShell como administrador reinicia o rex. `Get-Content $HOME\rex\rex.log -Wait` mostra o log dele.
 
-Iniciou o rex manualmente no PowerShell? Então o log existe só naquela janela, sem `rex.log`, e nenhuma tarefa o inicia depois de reiniciar. O rex guarda o banco de dados e a reivindicação na pasta em que é iniciado, então um rex iniciado de outra pasta é um servidor novo e não reivindicado. Pare-o com Ctrl+C e inicie-o de novo a partir da pasta do rex com as mesmas flags, ou, melhor, configure a tarefa acima.
+Iniciou o rex manualmente no PowerShell? Então o log fica só naquela janela, sem `rex.log`, e nenhuma tarefa o inicia depois de reiniciar. O rex guarda o banco de dados e a reivindicação na pasta de onde é iniciado, então um rex iniciado de outra pasta é um servidor novo e sem reivindicação. Pare-o com Ctrl+C e inicie-o de novo na pasta do rex com as mesmas flags, ou melhor, configure a tarefa acima.
 
-O rex roda sem janela, então não há nada que você possa fechar por engano: o Windows o inicia um minuto depois de ligar, logado ou não, e o segundo gatilho o inicia de novo em até 5 minutos se ele parar. Configurou o rex com a tarefa antiga que o iniciava no logon, numa janela? Remova-a antes, no PowerShell como administrador, com `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, e depois rode o bloco acima. No PowerShell, digite `curl.exe` onde esta página disser `curl`: o `curl` do próprio Windows PowerShell é outro comando.
+O rex roda sem janela, então não há nada para fechar por engano: o Windows o inicia um minuto depois do boot, esteja alguém logado ou não, e o segundo gatilho o inicia de novo em até 5 minutos se ele parar. Configurou o rex com a tarefa antiga, que o iniciava no logon em uma janela? Remova essa antes, no PowerShell como administrador, com `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, e depois execute o bloco acima.
+
+`-Priority 4` roda o rex como um programa normal. Sem ele, o Windows dá prioridade baixa a uma tarefa e tira a memória dela primeiro, e o Plex pode travar enquanto o PC ainda tem memória livre. Uma tarefa criada a partir de uma versão antiga desta página não tem essa opção. Configure-a uma vez, no PowerShell como administrador. A segunda linha reinicia o rex:
+
+```powershell
+$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex
+```
+
+No PowerShell, digite `curl.exe` onde esta página diz `curl`: o `curl` próprio do Windows PowerShell é outro comando.
 +++
 
 **O que você deve ver.** Entre as primeiras linhas:
@@ -203,7 +212,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-O rex se nomeia com base na máquina; os seus apps do Plex mostram esse nome. `no source yet` está certo: o zurg ainda não foi informado sobre o rex. Deixe o log aberto.
+O rex se nomeia com o nome da máquina; os seus apps do Plex mostram esse nome. `no source yet` está certo: o zurg ainda não foi informado sobre o rex. Deixe o log aberto.
 
 ## Passo 3. Adicione a uma conta Plex {#step-3-add-it-to-a-plex-account}
 

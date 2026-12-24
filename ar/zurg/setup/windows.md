@@ -379,17 +379,17 @@ PS> Invoke-RestMethod "http://localhost:9999/api?mode=queue&apikey=wrong&output=
 
 ## إبقاؤه شغالاً: قواعد الجلسة {#keeping-it-running-the-session-rules}
 
-يرتبط حرف محرك الأقراص بجلسة تسجيل الدخول التي قامت بتركيبه. عمليًا، على الجهاز الذي التُقطت عليه هذه الصفحة:
+ينتمي حرف القرص إلى جلسة تسجيل الدخول التي قامت بتركيبه. وفي الواقع، على الجهاز الذي التُقطت عليه هذه الصفحة:
 
-| كيف تم تشغيل zurg | نقطة التركيب |
+| كيفية تشغيل zurg | التركيب |
 |---|---|
-| نافذة PowerShell فتحتها | `Z:` على سطح المكتب |
-| SSH (`ssh you@machine … zurg.exe`) | يعمل ويقدم الملفات، لكنه **غير مرئي على سطح المكتب** — جلسة تسجيل الدخول عبر SSH ليست جلستك |
-| `Invoke-CimMethod Win32_Process Create` من SSH | نفسه — العملية الجديدة ترث جلسة تسجيل الدخول الخاصة بالمستدعي |
-| PsExec `-i 1` | عملية في الجلسة التفاعلية، لكنها في جلسة تسجيل دخول **خاصة بها** — التركيب ما زال غير مرئي على سطح المكتب |
+| نافذة PowerShell فتحتها أنت | `Z:` على سطح المكتب |
+| SSH (`ssh you@machine … zurg.exe`) | يعمل ويخدم الطلبات، لكنه **غير مرئي على سطح المكتب** — جلسة تسجيل دخول SSH ليست جلستك |
+| `Invoke-CimMethod Win32_Process Create` من SSH | الحال نفسه — تورث العملية الجديدة جلسة تسجيل دخول المستدعي |
+| PsExec `-i 1` | عملية في الجلسة التفاعلية، لكن في **جلسة تسجيل دخول خاصة بها** — ويبقى التركيب غير مرئي لسطح المكتب |
 | **مهمة مجدولة تفاعلية** | **`Z:` على سطح المكتب** |
 
-ينشئ `zurg setup` المهمة التفاعلية العاملة تلقائيًا. أدِرها من مجلد zurg:
+ينشئ `zurg setup` المهمة التفاعلية العاملة تلقائياً. أدرها من داخل مجلد zurg:
 
 ```powershell
 .\zurg.exe service status
@@ -399,9 +399,9 @@ PS> Invoke-RestMethod "http://localhost:9999/api?mode=queue&apikey=wrong&output=
 .\zurg.exe service uninstall
 ```
 
-أمرا الإيقاف وإعادة التشغيل يطلبان من zurg أولًا إنهاء العمل بشكل سليم، حتى تحرر العملية الفرعية rclone الخاصة به محرك الأقراص. يزيل الأمر `uninstall` المهمة، لكنه يترك الملف التنفيذي والإعدادات والبيانات والسجلات والذاكرة المؤقتة كما هي.
+يطلب الإيقاف وإعادة التشغيل من zurg أن يُغلق بشكل منظّم أولاً، حتى يحرر العملية الفرعية rclone التابعة له القرص. ويزيل الأمر `uninstall` المهمة، لكنه يُبقي الملف التنفيذي والإعدادات والبيانات والسجلات والذاكرة المؤقتة كما هي.
 
-المكافئ اليدوي هو مهمة مجدولة تعمل باسمك فقط عندما تكون مسجل الدخول:
+والمكافئ اليدوي هو مهمة مجدولة تعمل باسمك فقط عندما تكون مسجَّل الدخول:
 
 ```powershell
 $wdir = "C:\Users\you\zurg"
@@ -410,20 +410,30 @@ Set-Content "$wdir\start-zurg.cmd" "@echo off`ncd /d $wdir`nzurg.exe --config co
 $action    = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $wdir\start-zurg.cmd"
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName "zurg"
 ```
 
-**المشغّل عند تسجيل الدخول** (`New-ScheduledTaskTrigger -AtLogOn`) بدلًا من `-Once` يجعلها تعود بعد إعادة التشغيل. إعداد `ExecutionTimeLimit ([TimeSpan]::Zero)` مهم — فمن دونه يُنهي Task Scheduler المهمة بعد 72 ساعة.
+يجعل **مشغِّل تسجيل الدخول** (`New-ScheduledTaskTrigger -AtLogOn`) بدلاً من `-Once` المهمة تعود للعمل بعد إعادة التشغيل. ومعامل `ExecutionTimeLimit ([TimeSpan]::Zero)` مهمٌّ، فمن دونه يُنهي جدولُ المهام المهمةَ بعد 72 ساعة.
 
-فخّان تم اختبارهما على هذا الجهاز:
+فخّان جرى رصدهما على هذا الجهاز:
 
-- **نافذة الطرفية مع `-NoExit` تعلّق خانة المهمة.** إذا تركت أداة التشغيل نافذة مفتوحة بعد توقف zurg، يعتبر المجدول المهمة ما زالت تعمل، فيُرفض كل `Start-ScheduledTask` لاحق بالخطأ `0x800710E0`. شغّل `Stop-ScheduledTask zurg` قبل بدئها من جديد، أو شغّل الملف التنفيذي مباشرة كما هو موضح أعلاه حتى تنتهي المهمة مع انتهاء zurg.
-- **`Get-PSDrive` في نافذة واحدة لا يُكذّب التركيب.** يكون محرك الأقراص مرئيًا للعمليات في *جلسة تسجيل الدخول نفسها* — تطبيقات سطح المكتب لديك — وليس لكل نافذة PowerShell تفتحها بالصدفة. إذا كان `Z:` غير موجود في نافذة ما، تحقّق من مصدر جلسة تلك النافذة قبل أن تستنتج أن التركيب قد تعطل.
+- **النافذة ذات `-NoExit` تُعطّل خانة المهمة.** إذا ترك المشغِّل نافذة مفتوحة بعد توقف zurg، يعتبر الجدولُ المهمةَ لا تزال قيد التشغيل، فيُرفض كل طلب `Start-ScheduledTask` لاحق برمز الخطأ `0x800710E0`. شغّل `Stop-ScheduledTask zurg` قبل بدئها من جديد، أو شغّل الملف التنفيذي مباشرةً كما هو موضّح أعلاه، فتنتهي المهمة بانتهاء zurg.
+- **الأمر `Get-PSDrive` في نافذة واحدة لا ينفي التركيب.** القرص مرئي للعمليات في *جلسة تسجيل الدخول نفسها* — أي تطبيقات سطح المكتب لديك — وليس لكل نافذة PowerShell تفتحها. إذا كان `Z:` غير موجود في نافذة ما، فتحقّق من مصدر جلسة تلك النافذة قبل أن تستنتج أن التركيب قد تعطل.
 
-إذا كنت لا تحتاج إلى Explorer أصلًا — جهاز بدون واجهة رسومية، أو عملاء يتحدثون HTTP — فلا يهم أيٌّ من هذا: شغّل zurg بالطريقة التي تفضلها ووجّه الاتصالات إلى `http://localhost:9999/dav/` أو نقاط النهاية. قاعدة الجلسة تحكم حرف محرك الأقراص فقط.
+إذا لم تكن بحاجة إلى Explorer إطلاقاً — كجهاز بلا شاشة، أو عملاء يتحدثون HTTP — فلا تهمّك هذه التفاصيل جميعها: شغّل zurg بالطريقة التي تناسبك ووجّه الطلبات إلى `http://localhost:9999/dav/` أو إلى نقاط النهاية. أما قاعدة الجلسة فتنطبق على حرف القرص وحده.
+
+### رفع أولوية مهمة قديمة {#raise-the-priority-of-an-older-task}
+
+`-Priority 4` تشغّل zurg وrclone الخاص به كبرامج عادية. من دونه تعطي Windows المهمة أولوية منخفضة وتسحب منها الذاكرة أولاً، وقد يتوقف التشغيل عندها بينما تبقى ذاكرة حرة في الجهاز. المهمة التي أنشأتها من نسخة أقدم من هذه الصفحة، أو التي أنشأها `zurg setup` بإصدار من zurg أقدم من nightly 2026.12.25، لا تملك هذا الإعداد. تحديث zurg لا يغيّر المهمة. اضبطه مرة واحدة في PowerShell بصلاحيات المسؤول:
+
+```powershell
+Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }
+```
+
+يسري التغيير في المرة التالية التي يبدأ فيها zurg، لذا أعد تشغيل zurg عندما لا يكون هناك أي شيء قيد التشغيل.
 
 ## الوصول إلى zurg من جهاز آخر {#reaching-zurg-from-another-machine}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850947385478">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443775961">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850947385478" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851443775961" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850947385478" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443775961" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850947385478" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850947385478" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443775961" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443775961" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -783,14 +783,14 @@ Z:/__magic__/__all__</code></pre>
 </doc-codeblock></div>
 <p>Untuk sisi klien (Sonarr, Radarr, kategori, root folder di bawah <code translate="no" v-pre>Z:\__magic__</code>), <a href="../../guides/sonarr-radarr/">walkthrough Usenet</a> adalah panduan langkah demi langkah. Setiap path di sana dipetakan dengan mengganti <code translate="no" v-pre>/mnt/zurg/__magic__</code> menjadi <code translate="no" v-pre>Z:\__magic__</code>. <a href="../../guides/usenet/">Panduan Usenet</a> membahas akun block, retention, dan repair.</p>
 <h2 id="keeping-it-running-the-session-rules">Menjaga agar tetap berjalan: aturan sesi</h2>
-<p>Huruf drive ikut sesi logon yang me-mount-nya. Dalam praktiknya, di mesin tempat halaman ini diambil:</p>
+<p>Sebuah huruf drive menjadi milik sesi logon yang me-mount-nya. Dalam praktiknya, pada mesin tempat halaman ini diambil:</p>
 <retype-table copy-text="| Cara zurg dijalankan | Mount-nya |
 |---|---|
-| Jendela PowerShell yang kamu buka sendiri | `Z:` di desktop kamu |
-| SSH (`ssh you@machine … zurg.exe`) | Jalan dan melayani, tapi **tidak terlihat di desktop**, karena sesi logon SSH bukan milik kamu |
-| `Invoke-CimMethod Win32_Process Create` dari SSH | Sama. Proses baru mewarisi sesi logon pemanggilnya |
-| PsExec `-i 1` | Proses ada di sesi interaktif, tapi di sesi logon sendiri. Mount tetap tidak terlihat oleh desktop |
-| **Scheduled task interaktif** | **`Z:` di desktop kamu** |">
+| Jendela PowerShell yang Anda buka | `Z:` di desktop Anda |
+| SSH (`ssh you@machine … zurg.exe`) | Berfungsi, melayani, **tidak terlihat di desktop**: sesi logon SSH bukan milik Anda |
+| `Invoke-CimMethod Win32_Process Create` dari SSH | Sama: proses baru mewarisi sesi logon pemanggilnya |
+| PsExec `-i 1` | Proses berjalan di sesi interaktif, tetapi di sesi logon **tersendiri**; mount tetap tidak terlihat oleh desktop |
+| **Scheduled task interaktif** | **`Z:` di desktop Anda** |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -801,30 +801,30 @@ Z:/__magic__/__all__</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>Jendela PowerShell yang kamu buka sendiri</td>
-<td><code translate="no" v-pre>Z:</code> di desktop kamu</td>
+<td>Jendela PowerShell yang Anda buka</td>
+<td><code translate="no" v-pre>Z:</code> di desktop Anda</td>
 </tr>
 <tr>
 <td>SSH (<code translate="no" v-pre>ssh you@machine … zurg.exe</code>)</td>
-<td>Jalan dan melayani, tapi <strong>tidak terlihat di desktop</strong>, karena sesi logon SSH bukan milik kamu</td>
+<td>Berfungsi, melayani, <strong>tidak terlihat di desktop</strong>: sesi logon SSH bukan milik Anda</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>Invoke-CimMethod Win32_Process Create</code> dari SSH</td>
-<td>Sama. Proses baru mewarisi sesi logon pemanggilnya</td>
+<td>Sama: proses baru mewarisi sesi logon pemanggilnya</td>
 </tr>
 <tr>
 <td>PsExec <code translate="no" v-pre>-i 1</code></td>
-<td>Proses ada di sesi interaktif, tapi di sesi logon sendiri. Mount tetap tidak terlihat oleh desktop</td>
+<td>Proses berjalan di sesi interaktif, tetapi di sesi logon <strong>tersendiri</strong>; mount tetap tidak terlihat oleh desktop</td>
 </tr>
 <tr>
 <td><strong>Scheduled task interaktif</strong></td>
-<td><strong><code translate="no" v-pre>Z:</code> di desktop kamu</strong></td>
+<td><strong><code translate="no" v-pre>Z:</code> di desktop Anda</strong></td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>zurg setup</code> membuat scheduled task interaktif yang bekerja secara otomatis. Kelola dari direktori zurg:</p>
+<p><code translate="no" v-pre>zurg setup</code> membuat scheduled task interaktif yang berfungsi secara otomatis. Kelola dari direktori zurg:</p>
 <div id="keeping-it-running-the-session-rules-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">.\zurg.exe service status
 .\zurg.exe service restart
@@ -832,8 +832,8 @@ Z:/__magic__/__all__</code></pre>
 .\zurg.exe service start
 .\zurg.exe service uninstall</code></pre>
 </doc-codeblock></div>
-<p>Stop dan restart meminta zurg mematikan diri dengan baik dulu, supaya proses rclone anaknya melepas drive. <code translate="no" v-pre>uninstall</code> menghapus task-nya saja, sementara binary, config, data, log, dan cache tetap ada.</p>
-<p>Cara manualnya adalah scheduled task yang jalan atas nama kamu hanya saat kamu sedang logon:</p>
+<p>Stop dan restart meminta zurg untuk mematikan diri dengan baik terlebih dahulu, agar proses rclone anaknya melepaskan drive. <code translate="no" v-pre>uninstall</code> menghapus task, tetapi membiarkan binary, config, data, log, dan cache tetap ada.</p>
+<p>Padanan manualnya adalah scheduled task yang berjalan sebagai Anda hanya saat Anda sedang logon:</p>
 <div id="keeping-it-running-the-session-rules-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">$wdir = &quot;C:\Users\you\zurg&quot;
 Set-Content &quot;$wdir\start-zurg.cmd&quot; &quot;@echo off`ncd /d $wdir`nzurg.exe --config config.yml&quot;
@@ -841,18 +841,24 @@ Set-Content &quot;$wdir\start-zurg.cmd&quot; &quot;@echo off`ncd /d $wdir`nzurg.
 $action    = New-ScheduledTaskAction -Execute &quot;cmd.exe&quot; -Argument &quot;/c $wdir\start-zurg.cmd&quot;
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName &quot;zurg&quot; -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName &quot;zurg&quot;</code></pre>
 </doc-codeblock></div>
-<p>Pakai <strong>logon trigger</strong> (<code translate="no" v-pre>New-ScheduledTaskTrigger -AtLogOn</code>) sebagai pengganti <code translate="no" v-pre>-Once</code> supaya task otomatis jalan lagi setelah reboot. <code translate="no" v-pre>ExecutionTimeLimit ([TimeSpan]::Zero)</code> itu penting. Tanpa itu, Task Scheduler akan mematikan task setelah 72 jam.</p>
-<p>Ada dua jebakan yang sudah kami ukur di mesin ini:</p>
+<p>Sebuah <strong>logon trigger</strong> (<code translate="no" v-pre>New-ScheduledTaskTrigger -AtLogOn</code>) menggantikan <code translate="no" v-pre>-Once</code> agar task kembali berjalan setelah reboot. <code translate="no" v-pre>ExecutionTimeLimit ([TimeSpan]::Zero)</code> penting: tanpanya Task Scheduler akan mematikan task setelah 72 jam.</p>
+<p>Dua jebakan yang saya ukur di mesin ini:</p>
 <ul>
-<li><strong>Konsol dengan <code translate="no" v-pre>-NoExit</code> membuat slot task macet.</strong> Kalau launcher membiarkan jendela terbuka setelah zurg berhenti, scheduler menganggap task masih berjalan, dan setiap <code translate="no" v-pre>Start-ScheduledTask</code> berikutnya ditolak dengan <code translate="no" v-pre>0x800710E0</code>. Jalankan <code translate="no" v-pre>Stop-ScheduledTask zurg</code> dulu sebelum memulainya lagi, atau jalankan binary langsung seperti di atas supaya task selesai bersamaan dengan zurg.</li>
-<li><strong><code translate="no" v-pre>Get-PSDrive</code> di satu jendela tidak berarti mount-nya mati.</strong> Drive hanya terlihat oleh proses di <em>sesi logon yang sama</em>, yaitu aplikasi desktop kamu, bukan oleh setiap PowerShell yang kebetulan kamu buka. Kalau <code translate="no" v-pre>Z:</code> tidak ada di sebuah jendela, cek dulu dari sesi mana jendela itu berasal sebelum menyimpulkan bahwa mount-nya sudah mati.</li>
+<li><strong>Konsol dengan <code translate="no" v-pre>-NoExit</code> membuat slot task macet.</strong> Jika launcher membiarkan jendela terbuka setelah zurg berhenti, scheduler menganggap task masih berjalan dan setiap <code translate="no" v-pre>Start-ScheduledTask</code> berikutnya ditolak dengan <code translate="no" v-pre>0x800710E0</code>. Jalankan <code translate="no" v-pre>Stop-ScheduledTask zurg</code> sebelum memulainya lagi, atau jalankan binary secara langsung seperti di atas agar task berakhir bersamaan dengan berakhirnya zurg.</li>
+<li><strong><code translate="no" v-pre>Get-PSDrive</code> di satu jendela tidak membuktikan mount-nya mati.</strong> Drive hanya terlihat oleh proses di <em>sesi logon yang sama</em>, yaitu aplikasi desktop Anda, bukan oleh setiap PowerShell yang kebetulan Anda buka. Jika <code translate="no" v-pre>Z:</code> tidak ada di sebuah jendela, periksa dulu dari mana sesi jendela itu berasal sebelum menyimpulkan bahwa mount-nya gagal.</li>
 </ul>
-<p>Kalau kamu sama sekali tidak butuh Explorer, misalnya di mesin headless atau klien yang berbicara HTTP, semua ini tidak penting. Jalankan zurg dengan cara apa pun, lalu arahkan aplikasi ke <code translate="no" v-pre>http://localhost:9999/dav/</code> atau endpoint-nya. Aturan sesi ini hanya berlaku untuk huruf drive.</p>
+<p>Jika Anda sama sekali tidak memerlukan Explorer (misalnya mesin headless, atau klien yang berbicara HTTP), semua ini tidak relevan: jalankan zurg sesuai keinginan Anda dan arahkan klien ke <code translate="no" v-pre>http://localhost:9999/dav/</code> atau endpoint-nya. Aturan sesi hanya berlaku untuk huruf drive.</p>
+<h3 id="raise-the-priority-of-an-older-task">Naikkan prioritas tugas yang lebih lama</h3>
+<p><code translate="no" v-pre>-Priority 4</code> menjalankan zurg dan rclone-nya sebagai program biasa. Tanpa itu, Windows memberi tugas prioritas rendah dan mengambil memorinya lebih dulu, sehingga pemutaran bisa tersendat padahal PC masih punya memori kosong. Tugas yang dibuat dari versi lama halaman ini, atau yang dibuat <code translate="no" v-pre>zurg setup</code> dengan zurg yang lebih lama dari nightly 2026.12.25, tidak memilikinya. Memperbarui zurg tidak mengubah tugas tersebut. Atur sekali, di PowerShell sebagai administrator:</p>
+<div id="raise-the-priority-of-an-older-task-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }</code></pre>
+</doc-codeblock></div>
+<p>Pengaturan ini berlaku saat zurg dijalankan berikutnya, jadi mulai ulang zurg saat tidak ada yang sedang diputar.</p>
 <h2 id="reaching-zurg-from-another-machine">Mengakses zurg dari mesin lain</h2>
 <p>Program di PC ini mengakses zurg lewat <code translate="no" v-pre>localhost</code>. Windows Firewall menahan semua yang lain di jaringan Anda sampai Anda mengizinkannya. Untuk Sonarr, Radarr, media server, atau browser di mesin lain, jalankan perintah ini sekali di PowerShell sebagai administrator (jika <code translate="no" v-pre>port:</code> di <code translate="no" v-pre>config.yml</code> Anda diubah, gunakan nomor tersebut):</p>
 <div id="reaching-zurg-from-another-machine-code-1" class="codeblock-wrapper"><doc-codeblock>

@@ -73,11 +73,11 @@ zurg окажется в `$HOME\zurg` (`C:\Users\you\zurg`). Установщи�
 
 ## Шаг 2. Установите rex {#step-2-install-rex}
 
-**Что это делает.** Загружает rex в `~/rex` (`$HOME\rex` в Windows) и запускает его как службу со всем, что нужно следующим шагам. Шагам после этого перезапуск не нужен; перезапуск нужен только для необязательных разделов ниже.
+**Что делает этот шаг.** Скачивает rex в `~/rex` (`$HOME\rex` в Windows) и запускает его как службу со всем, что нужно следующим шагам. Шаги после этого не требуют перезапуска; перезапуск нужен только в необязательных разделах ниже.
 
-**Почему это важно.** rex — то, с чем говорят ваши приложения Plex. При первом запуске создаётся `rex.db`, в котором хранятся ваши библиотеки, всё, что присылает zurg, и история просмотров.
+**Почему это важно.** rex — это то, с чем разговаривают ваши приложения Plex. При первом запуске создаётся `rex.db`, в котором хранятся ваши библиотеки, всё, что присылает zurg, и история просмотров.
 
-В Linux можно вместо этого запустить zurg и rex в Docker: см. [Запуск rex в Docker](#run-rex-in-docker).
+В Linux вместо этого можно запустить zurg и rex в Docker: см. [Запуск rex в Docker](#run-rex-in-docker).
 
 +++ Linux и macOS
 ```bash
@@ -97,13 +97,13 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-Это загружает самую новую сборку rex для вашей машины, обычно nightly.
+Это скачает самую новую сборку rex для вашей машины, обычно ночную (nightly).
 
-Узнайте LAN IP rex, его адрес в домашней сети. В Linux `hostname -I` выводит несколько адресов: возьмите тот, что в вашей домашней сети, а не начинающийся на `172.17.` (Docker) или `100.` (Tailscale). В macOS `ipconfig getifaddr en0` выводит его (`en1`, если первая команда ничего не вывела). В Windows `ipconfig` показывает его как **IPv4 Address** в разделе вашего Wi-Fi или Ethernet адаптера. **На этой странице он везде записан как `192.168.1.20`: подставьте свой.** По этому адресу к rex обращаются приложения Plex, zurg и ваши собственные команды.
+Узнайте LAN IP rex, его адрес в домашней сети. В Linux `hostname -I` выводит несколько адресов: возьмите тот, что относится к домашней сети, а не начинающийся с `172.17.` (Docker) или `100.` (Tailscale). В macOS `ipconfig getifaddr en0` покажет его (`en1`, если первая команда ничего не выводит). В Windows `ipconfig` покажет его как **IPv4 Address** в разделе вашего Wi-Fi или Ethernet-адаптера. **На этой странице везде указан адрес `192.168.1.20`: подставьте свой.** По нему приложения Plex, zurg и ваши команды обращаются к rex.
 
-**Plex Media Server работает на той же машине?** Завершите команду запуска rex ниже параметром `--port 32500` и используйте `32500` вместо `32400` везде, где команда или настройка содержит `32400`, включая правило брандмауэра Windows. Plex уже занимает порт 32400 и порты, через которые приложения находят серверы, а на другом порту rex не трогает эти порты. Тогда ваши приложения покажут два сервера с именем машины: rex — тот, что вам передали, а рядом имя нового аккаунта. Когда rex будет привязан к аккаунту Plex ([шаг 3](#step-3-add-it-to-a-plex-account)), его можно переименовать: войдите в Plex под этим аккаунтом, откройте в rex **Settings**, **General**, измените **Friendly name** и сохраните, затем перезапустите rex, как описано ниже. После перезапуска приложения Plex покажут его под новым именем.
+**Plex Media Server работает на той же машине?** Завершите команду запуска rex ниже параметром `--port 32500` и используйте `32500` вместо `32400` везде, где команда или настройка содержит `32400`, включая правило брандмауэра Windows. Plex уже занимает порт 32400 и порты, по которым приложения находят серверы, а на любом другом порту rex оставляет их Plex. Тогда в ваших приложениях будет два сервера с именем машины: rex — тот, что вам открыт, с именем нового аккаунта рядом. Когда rex будет привязан к аккаунту Plex ([шаг 3](#step-3-add-it-to-a-plex-account)), его можно переименовать: войдите в Plex под этим аккаунтом, откройте **Settings** в rex, раздел **General**, измените **Friendly name** и сохраните, затем перезапустите rex, как показано ниже. После перезапуска приложения Plex покажут его под новым именем.
 
-Теперь сделайте из него службу:
+Теперь сделаем из rex службу:
 
 +++ Linux
 Создайте `~/.config/systemd/user/rex.service`:
@@ -135,7 +135,7 @@ systemctl --user enable --now rex
 journalctl --user -u rex -f
 ```
 
-**Команда запуска** rex — строка `ExecStart`, а ключи идут в `~/rex/rex.env`, по одной паре `NAME=value` на строку. После изменений перезапустите rex командой `systemctl --user daemon-reload && systemctl --user restart rex`. Лог rex показывает `journalctl --user -u rex -f`.
+**Команда запуска** rex — строка `ExecStart`, а ключи задаются в `~/rex/rex.env`, по одному `NAME=value` на строку. После изменений перезапустите rex командой `systemctl --user daemon-reload && systemctl --user restart rex`. `journalctl --user -u rex -f` показывает его лог.
 +++ macOS
 `run.sh` запускает rex в его папке, а LaunchAgent запускает `run.sh` при входе в систему:
 
@@ -157,9 +157,9 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-**Команда запуска** rex — последняя строка `~/rex/run.sh`, а ключи идут в `~/rex/rex.env`, по одной паре `NAME=value` на строку. После изменений перезапустите rex командой `launchctl kickstart -k gui/$(id -u)/com.rex`. Лог rex показывает `tail -f ~/rex/rex.log`.
+**Команда запуска** rex — последняя строка `~/rex/run.sh`, а ключи задаются в `~/rex/rex.env`, по одному `NAME=value` на строку. После изменений перезапустите rex командой `launchctl kickstart -k gui/$(id -u)/com.rex`. `tail -f ~/rex/rex.log` показывает его лог.
 
-rex работает, пока вы вошли в систему на Mac. Если Mac должен перезапускаться сам, включите автоматический вход (**System Settings**, **Users & Groups**). Если брандмауэр macOS включён, разрешите rex, когда macOS об этом спросит, или добавьте `~/rex/rex` в **Options** брандмауэра.
+rex работает, пока вы вошли в систему на Mac. Если Mac перезагружается сам, включите автоматический вход (**System Settings**, **Users & Groups**). Если брандмауэр macOS включён, разрешите rex, когда macOS об этом спросит, или добавьте `~/rex/rex` в **Options** брандмауэра.
 +++ Windows
 Откройте PowerShell **от имени администратора** и перейдите в папку rex командой `cd $HOME\rex`. Сначала создайте `run.cmd`, который запускает rex в его папке и пишет лог в `rex.log`. Блокнот предложит создать файл:
 
@@ -173,25 +173,34 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-Сохраните. Затем разрешите вашей сети проходить через брандмауэр Windows к порту rex и двум портам обнаружения, и настройте Windows так, чтобы rex работал в фоне при запуске системы, независимо от того, вошли вы в систему или нет:
+Сохраните файл. Затем разрешите сети доступ к порту rex и к двум портам обнаружения через брандмауэр Windows и настройте запуск rex в фоне при старте системы, независимо от того, вошли вы в систему или нет:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-**Команда запуска** rex — строка `rex.exe` в `run.cmd`, а ключи записываются над ней, по одной строке `set NAME=value`. После изменений перезапустите rex командой `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` в PowerShell от имени администратора. Лог rex показывает `Get-Content $HOME\rex\rex.log -Wait`.
+**Команда запуска** rex — строка `rex.exe` в `run.cmd`, а ключи задаются над ней, по одному `set NAME=value` на строку. После изменений перезапустите rex командой `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` в PowerShell от имени администратора. `Get-Content $HOME\rex\rex.log -Wait` показывает его лог.
 
-Запустили rex вручную в PowerShell? Тогда его лог есть только в этом окне, файла `rex.log` не будет, и после перезагрузки ничто его не запустит. rex хранит базу данных и привязку к аккаунту в папке, из которой запущен, поэтому rex, запущенный из другой папки, — это новый, непривязанный сервер. Остановите его через Ctrl+C и запустите снова из папки rex с теми же флагами или, что лучше, настройте задачу выше.
+Запустили rex вручную в PowerShell? Тогда его лог есть только в этом окне, файла `rex.log` нет, и после перезагрузки ничего его не запустит. rex хранит базу данных и свою привязку в папке, из которой запущен, поэтому rex, запущенный из другой папки, будет новым, непривязанным сервером. Остановите его через Ctrl+C и запустите снова из папки rex с теми же флагами или, лучше, настройте задачу, описанную выше.
 
-rex работает без окна, поэтому закрыть его по ошибке нельзя: Windows запускает его через минуту после загрузки, независимо от того, вошёл ли кто-то в систему, а второй триггер запустит его снова в течение 5 минут, если он остановится. Вы настроили rex по старой задаче, которая запускала его при входе в окне? Сначала удалите её в PowerShell от имени администратора командой `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, затем выполните блок выше. В PowerShell вводите `curl.exe` там, где на этой странице написано `curl`: собственная команда `curl` в Windows PowerShell — это другая команда.
+rex работает без окна, поэтому закрыть его по ошибке нечем: Windows запускает его через минуту после загрузки, вошли вы в систему или нет, а второй триггер запустит его снова в течение 5 минут, если он когда-либо остановится. Настраивали rex по старой задаче, которая запускала его при входе в окне? Сначала удалите её в PowerShell от имени администратора командой `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, затем выполните блок выше.
+
+`-Priority 4` запускает rex как обычную программу. Без него Windows даёт задаче низкий приоритет и первой забирает у неё память, и тогда Plex может зависать, хотя на ПК память ещё свободна. В задаче, созданной по старой версии этой страницы, этого параметра нет. Задайте его один раз в PowerShell от имени администратора. Вторая строка перезапускает rex:
+
+```powershell
+$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex
+```
+
+В PowerShell вместо `curl` на этой странице пишите `curl.exe`: встроенная в Windows PowerShell команда `curl` — это другая команда.
 +++
 
 **Что вы должны увидеть.** Среди первых строк:
@@ -203,7 +212,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-rex называет себя по имени машины; под этим именем его видят приложения Plex. `no source yet` — это нормально: zurg ещё не подключён к rex. Оставьте лог открытым.
+rex называет себя по имени машины; это имя увидят ваши приложения Plex. `no source yet` — это нормально: zurg ещё не настроен на rex. Оставьте лог открытым.
 
 ## Шаг 3. Добавьте в аккаунт Plex {#step-3-add-it-to-a-plex-account}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850947432613">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443834256">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850947432613" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851443834256" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850947432613" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443834256" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850947432613" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850947432613" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443834256" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443834256" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -783,14 +783,14 @@ Z:/__magic__/__all__</code></pre>
 </doc-codeblock></div>
 <p>客户端这边（Sonarr、Radarr、分类、<code translate="no" v-pre>Z:\__magic__</code> 下的根文件夹等）可以参考<a href="../../guides/sonarr-radarr/">Usenet 图文教程</a>，里面有分步说明。其中的每个路径都只需把 <code translate="no" v-pre>/mnt/zurg/__magic__</code> 替换成 <code translate="no" v-pre>Z:\__magic__</code> 即可。<a href="../../guides/usenet/">Usenet 指南</a>则介绍了账号分组、保留时长和修复相关内容。</p>
 <h2 id="keeping-it-running-the-session-rules">保持运行：会话规则</h2>
-<p>盘符属于挂载它的那个登录会话。在捕获此页面的机器上,实际情况如下:</p>
+<p>一个盘符归属于挂载它的登录会话。实际情况下，以本页面所截取的那台机器为例：</p>
 <retype-table copy-text="| zurg 的启动方式 | 挂载结果 |
 |---|---|
-| 你打开的 PowerShell 窗口 | 桌面上可以看到 `Z:` |
-| SSH(`ssh you@machine … zurg.exe`) | 可以运行并提供服务,但**桌面上看不到**,因为 SSH 的登录会话不是你的桌面会话 |
-| 在 SSH 中执行 `Invoke-CimMethod Win32_Process Create` | 结果相同,新进程会继承调用者的登录会话 |
-| PsExec `-i 1` | 进程位于交互式会话中,但它有**自己的**登录会话,挂载对桌面仍然不可见 |
-| **交互式计划任务** | **桌面上可以看到 `Z:`** |">
+| 你手动打开的 PowerShell 窗口 | 桌面上出现 `Z:` |
+| SSH（`ssh you@machine … zurg.exe`） | 可以正常提供服务，但**桌面上看不到**——SSH 登录会话不是你的桌面会话 |
+| 通过 SSH 执行 `Invoke-CimMethod Win32_Process Create` | 同上，新进程会继承调用者的登录会话 |
+| PsExec `-i 1` | 进程运行在交互式会话中，但处于自己的**独立登录会话**，挂载结果对桌面依然不可见 |
+| **交互式计划任务** | **桌面上出现 `Z:`** |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -801,30 +801,30 @@ Z:/__magic__/__all__</code></pre>
 </thead>
 <tbody>
 <tr>
-<td>你打开的 PowerShell 窗口</td>
-<td>桌面上可以看到 <code translate="no" v-pre>Z:</code></td>
+<td>你手动打开的 PowerShell 窗口</td>
+<td>桌面上出现 <code translate="no" v-pre>Z:</code></td>
 </tr>
 <tr>
-<td>SSH(<code translate="no" v-pre>ssh you@machine … zurg.exe</code>)</td>
-<td>可以运行并提供服务,但<strong>桌面上看不到</strong>,因为 SSH 的登录会话不是你的桌面会话</td>
+<td>SSH（<code translate="no" v-pre>ssh you@machine … zurg.exe</code>）</td>
+<td>可以正常提供服务，但<strong>桌面上看不到</strong>——SSH 登录会话不是你的桌面会话</td>
 </tr>
 <tr>
-<td>在 SSH 中执行 <code translate="no" v-pre>Invoke-CimMethod Win32_Process Create</code></td>
-<td>结果相同,新进程会继承调用者的登录会话</td>
+<td>通过 SSH 执行 <code translate="no" v-pre>Invoke-CimMethod Win32_Process Create</code></td>
+<td>同上，新进程会继承调用者的登录会话</td>
 </tr>
 <tr>
 <td>PsExec <code translate="no" v-pre>-i 1</code></td>
-<td>进程位于交互式会话中,但它有<strong>自己的</strong>登录会话,挂载对桌面仍然不可见</td>
+<td>进程运行在交互式会话中，但处于自己的<strong>独立登录会话</strong>，挂载结果对桌面依然不可见</td>
 </tr>
 <tr>
 <td><strong>交互式计划任务</strong></td>
-<td><strong>桌面上可以看到 <code translate="no" v-pre>Z:</code></strong></td>
+<td><strong>桌面上出现 <code translate="no" v-pre>Z:</code></strong></td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>zurg setup</code> 会自动创建可用的交互式任务。在 zurg 目录中用下面的命令管理它:</p>
+<p><code translate="no" v-pre>zurg setup</code> 会自动创建可用的交互式任务。请在 zurg 目录下执行以下命令进行管理：</p>
 <div id="keeping-it-running-the-session-rules-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">.\zurg.exe service status
 .\zurg.exe service restart
@@ -832,8 +832,8 @@ Z:/__magic__/__all__</code></pre>
 .\zurg.exe service start
 .\zurg.exe service uninstall</code></pre>
 </doc-codeblock></div>
-<p>Stop 和 restart 会先让 zurg 正常关闭,这样它的 rclone 子进程才会释放盘符。<code translate="no" v-pre>uninstall</code> 会删除任务,但保留二进制文件、配置、数据、日志和缓存。</p>
-<p>手动等效的做法是创建一个计划任务,只在你登录时以你的身份运行:</p>
+<p>停止和重启操作会先通知 zurg 优雅关闭，让它的 rclone 子进程释放盘符。<code translate="no" v-pre>uninstall</code> 会删除该任务，但保留二进制文件、配置、数据、日志和缓存。</p>
+<p>如果想手动实现，可以创建一个以你的身份运行、且仅在你登录时才运行的计划任务：</p>
 <div id="keeping-it-running-the-session-rules-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">$wdir = &quot;C:\Users\you\zurg&quot;
 Set-Content &quot;$wdir\start-zurg.cmd&quot; &quot;@echo off`ncd /d $wdir`nzurg.exe --config config.yml&quot;
@@ -841,18 +841,24 @@ Set-Content &quot;$wdir\start-zurg.cmd&quot; &quot;@echo off`ncd /d $wdir`nzurg.
 $action    = New-ScheduledTaskAction -Execute &quot;cmd.exe&quot; -Argument &quot;/c $wdir\start-zurg.cmd&quot;
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName &quot;zurg&quot; -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName &quot;zurg&quot;</code></pre>
 </doc-codeblock></div>
-<p>用<strong>登录触发器</strong>(<code translate="no" v-pre>New-ScheduledTaskTrigger -AtLogOn</code>)代替 <code translate="no" v-pre>-Once</code>,重启后它会自动回来。<code translate="no" v-pre>ExecutionTimeLimit ([TimeSpan]::Zero)</code> 很关键,没有它,Task Scheduler 会在 72 小时后把任务杀掉。</p>
-<p>在这台机器上实测的两个坑:</p>
+<p>把触发器换成<strong>登录触发器</strong>（<code translate="no" v-pre>New-ScheduledTaskTrigger -AtLogOn</code>），而不是 <code translate="no" v-pre>-Once</code>，这样重启后任务会自动恢复。<code translate="no" v-pre>ExecutionTimeLimit ([TimeSpan]::Zero)</code> 很重要，否则任务计划程序会在 72 小时后强制结束该任务。</p>
+<p>在这台机器上实测发现的两个坑：</p>
 <ul>
-<li><strong>带 <code translate="no" v-pre>-NoExit</code> 的控制台会卡住任务槽。</strong> 如果启动器在 zurg 停止后还留着窗口,计划程序会认为任务仍在运行,之后每次 <code translate="no" v-pre>Start-ScheduledTask</code> 都会被拒绝,报错 <code translate="no" v-pre>0x800710E0</code>。再次启动前先执行 <code translate="no" v-pre>Stop-ScheduledTask zurg</code>,或者像上面那样直接运行二进制文件,这样 zurg 结束时任务也会结束。</li>
-<li><strong>在某个窗口里执行 <code translate="no" v-pre>Get-PSDrive</code> 看不到盘符,并不代表挂载失效。</strong> 盘符只对<em>同一登录会话</em>中的进程可见,也就是你桌面上的应用,而不是你碰巧打开的每一个 PowerShell。如果某个窗口里没有 <code translate="no" v-pre>Z:</code>,先确认该窗口的会话来源,再判断挂载是否已经失败。</li>
+<li><strong>使用 <code translate="no" v-pre>-NoExit</code> 的控制台会卡住任务槽。</strong> 如果启动器在 zurg 停止后仍保留窗口，计划任务程序会认为该任务仍在运行，之后每次 <code translate="no" v-pre>Start-ScheduledTask</code> 都会被拒绝，并返回 <code translate="no" v-pre>0x800710E0</code>。再次启动前请先执行 <code translate="no" v-pre>Stop-ScheduledTask zurg</code>，或者像上面那样直接运行二进制文件，这样 zurg 结束时任务也随之结束。</li>
+<li><strong>在某个窗口里执行 <code translate="no" v-pre>Get-PSDrive</code> 看不到盘符，并不代表挂载失效。</strong> 该盘符只对<em>同一登录会话</em>中的进程可见，也就是你桌面上的应用，而不是你碰巧打开的每一个 PowerShell 窗口。如果某个窗口里没有 <code translate="no" v-pre>Z:</code>，先确认该窗口所属的会话来源，再判断挂载是否已失效。</li>
 </ul>
-<p>如果你根本不需要 Explorer,比如无头机器,或者客户端只使用 HTTP,这些都不重要:想怎么运行 zurg 就怎么运行,然后把客户端指向 <code translate="no" v-pre>http://localhost:9999/dav/</code> 或其他端点即可。会话规则只影响盘符。</p>
+<p>如果根本不需要资源管理器，比如在无显示器的服务器上，或者客户端只通过 HTTP 访问，那么这些都无关紧要：你想怎么运行 zurg 都行，直接把客户端指向 <code translate="no" v-pre>http://localhost:9999/dav/</code> 或相应端点即可。会话规则只约束盘符本身。</p>
+<h3 id="raise-the-priority-of-an-older-task">提高较早任务的优先级</h3>
+<p><code translate="no" v-pre>-Priority 4</code> 会让 zurg 和它的 rclone 以普通程序的优先级运行。没有它的话，Windows 会给任务低优先级，并优先回收它的内存，这时 PC 上明明还有空闲内存，播放却可能卡住。从旧版本页面创建的任务，或者由早于 nightly 2026.12.25 的 zurg 通过 <code translate="no" v-pre>zurg setup</code> 创建的任务，都没有这个设置。更新 zurg 不会改变已有的任务。请在管理员身份运行的 PowerShell 中设置一次：</p>
+<div id="raise-the-priority-of-an-older-task-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }</code></pre>
+</doc-codeblock></div>
+<p>下次 zurg 启动时生效，所以请在没有播放时重启 zurg。</p>
 <h2 id="reaching-zurg-from-another-machine">从其他机器访问 zurg</h2>
 <p>这台电脑上的程序通过 <code translate="no" v-pre>localhost</code> 访问 zurg。Windows 防火墙会挡住网络上其他设备的访问，除非你放行。如果 Sonarr、Radarr、媒体服务器或其他电脑上的浏览器要访问 zurg，请以管理员身份在 PowerShell 中运行下面这条命令一次（如果你在 <code translate="no" v-pre>config.yml</code> 里改过 <code translate="no" v-pre>port:</code>，就用你改的那个端口号）：</p>
 <div id="reaching-zurg-from-another-machine-code-1" class="codeblock-wrapper"><doc-codeblock>

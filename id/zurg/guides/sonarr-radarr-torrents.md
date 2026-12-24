@@ -231,9 +231,9 @@ Perpindahan antar dua volume juga merupakan copy. Ini penting di Docker. Langkah
 
 ## 5. Tambahkan client di Sonarr {#5-add-the-client-in-sonarr}
 
-Sonarr yang baru dipasang langsung menampilkan layar first-run yang memblokir semua akses. Pilih **Forms (Login Page)**, isi username dan password, lalu klik **Save**.
+Sonarr yang baru dipasang langsung menampilkan layar pertama kali dijalankan yang memblokir semua akses. Pilih **Forms (Login Page)**, isi username dan password, lalu klik **Save**.
 
-![Layar autentikasi first-run Sonarr](../../assets/sonarr-radarr-torrents/01-sonarr-firstrun-auth.webp)
+![Layar autentikasi saat pertama kali dijalankan Sonarr](../../assets/sonarr-radarr-torrents/01-sonarr-firstrun-auth.webp)
 
 Kamu tidak bisa lanjut sampai **Authentication Method** diisi dengan selain None.
 
@@ -267,7 +267,7 @@ Dialog akan terbuka dengan pengaturan default qBittorrent — `localhost`, port 
 |---|---|---|
 | Name | `zurg (torrents)` | Terserah kamu. Ini hanya label. |
 | Enable | on | Biarkan tercentang. |
-| Host | `192.168.88.244` | Host tempat zurg berjalan, yang bisa dijangkau oleh *the \*arr*. Pakai `localhost` jika \*arr adalah aplikasi biasa di mesin yang sama. Di Docker, lihat peringatan di bawah. |
+| Host | `192.168.88.244` | Host tempat zurg berjalan, sebagaimana dijangkau oleh *\*arr itu*. Pakai `localhost` jika \*arr adalah aplikasi biasa di mesin yang sama. Di Docker, lihat peringatan di bawah. |
 | Port | `9995` | Port normal zurg, yaitu `9999` pada instalasi default. |
 | Use SSL | off | Hanya jika kamu memasang zurg di belakang TLS sendiri. |
 | URL Base | kosong | `/qbittorrent` juga bisa dipakai, lihat langkah 3. |
@@ -499,7 +499,7 @@ Lalu klik **Search**, ketik apa yang kamu mau, dan dorong sebuah baris ke client
 
 ![Pencarian manual di Prowlarr dengan tombol push](../../assets/sonarr-radarr-torrents/76-prowlarr-manual-search.webp)
 
-Release itu masuk ke akun persis seperti grab dari \*arr: jalur add yang sama, kategori yang sama, dan folder `__magic__` yang sama. Yang ini langsung tersedia sebagai cached, `finished` dalam hitungan detik. Tapi tidak ada yang mengimpornya. Release itu tetap di akun dan disajikan dari mount, dan itu memang tujuannya. Push dari Prowlarr untuk *taruh ini di akun debrid saya sekarang*, bukan untuk pipeline otomatis grab-import-clean. Untuk itu, arahkan Sonarr dan Radarr ke endpoint tersebut dan biarkan Prowlarr mengelola indexer.
+Release itu masuk ke akun persis seperti grab dari \*arr: jalur add yang sama, kategori yang sama, dan folder `__magic__` yang sama. Yang ini langsung tersedia sebagai cached, `finished` dalam waktu kurang dari satu detik. Tapi tidak ada yang mengimpornya. Release itu tetap di akun dan disajikan dari mount, dan itu memang tujuannya. Push dari Prowlarr untuk *taruh ini di akun debrid saya sekarang*, bukan untuk pipeline otomatis grab-import-clean. Untuk itu, arahkan Sonarr dan Radarr ke endpoint tersebut dan biarkan Prowlarr mengelola indexer.
 
 ## 11. Menambahkan release secara manual {#11-adding-a-release-by-hand}
 
@@ -577,7 +577,7 @@ Kalau kamu menyponsori zurg, DMM juga jadi indexer. DMM mencari di seluruh libra
 | TorBox | `https://debridmediamanager.com/api/torznab/tb` |
 | Premiumize | `https://debridmediamanager.com/api/torznab/pm` |
 
-TorBox dan Premiumize perlu key untuk layanan tersebut dihubungkan dulu di DMM. Halaman DMM menunjukkan caranya. Tambahkan `/cached` di akhir URL untuk tidak menyertakan apa pun yang belum ada di akun kamu.
+TorBox dan Premiumize perlu key untuk layanan tersebut dihubungkan dulu di DMM. Halaman DMM menunjukkan tempatnya. Tambahkan `/cached` di akhir URL untuk tidak menyertakan apa pun yang belum ada di akun kamu.
 
 Prowlarr menguji indexer saat kamu menyimpannya. Key yang ditolak berarti sponsorship-nya sudah berakhir atau key-nya salah, dan pesan errornya akan menyebutkan yang mana. Setelah itu Prowlarr otomatis meneruskan DMM ke Sonarr dan Radarr. Satu key mengizinkan 20 pencarian per menit untuk semua aplikasi kamu.
 

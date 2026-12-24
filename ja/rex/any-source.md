@@ -44,11 +44,11 @@ rex は個人利用であれば無料です(PolyForm Noncommercial)。スポン�
 
 ## ステップ 1. rex をインストール {#step-1-install-rex}
 
-**内容。** `~/rex`(Windows では `$HOME\rex`)に rex をダウンロードし、後の手順に必要なものをすべて揃えてサービスとして起動します。この後の手順では再起動は不要です。再起動が必要なのは、このページ後半にあるオプションのセクションだけです。
+**何をするか。** rex を `~/rex`(Windows では `$HOME\rex`)にダウンロードし、後続の手順に必要なものをすべて揃えてサービスとして起動します。この後の手順で再起動は不要です。再起動が必要になるのは、後にあるオプションのセクションだけです。
 
-**重要な理由。** rex は Plex アプリが通信する相手です。最初の起動時に `rex.db` が作られ、ここにライブラリ、アプリから送られたすべてのデータ、視聴履歴が保存されます。
+**なぜ重要か。** rex は Plex のアプリが通信する相手です。最初の起動で `rex.db` が作られ、そこにライブラリ、アプリから送られたすべてのもの、視聴履歴が保存されます。
 
-Linux では、rex の Docker イメージを代わりに使うこともできます。[Docker で rex を実行](#run-rex-in-docker) を参照してください。
+Linux では、rex の Docker イメージを代わりに使うこともできます。[Docker で rex を実行する](#run-rex-in-docker)を参照してください。
 
 +++ Linux and macOS
 ```bash
@@ -58,7 +58,7 @@ P=$(uname -s | tr A-Z a-z)-$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 curl -fL "https://github.com/debridmediamanager/rex/releases/download/$TAG/rex-$TAG-$P.tar.gz" | tar xz --strip-components=1
 ```
 +++ Windows
-PowerShell で実行します:
+PowerShell で次を実行します。
 
 ```powershell
 New-Item -ItemType Directory -Force $HOME\rex | Out-Null; cd $HOME\rex
@@ -68,16 +68,16 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-これで、お使いのマシン向けの rex の最新ビルド(通常は nightly)が取得されます。
+これで、お使いのマシン向けの rex の最新ビルド(通常はナイトリービルド)を取得します。
 
-rex の LAN IP(ホームネットワーク上のアドレス)を確認します。Linux では `hostname -I` が複数の値を表示するので、ホームネットワーク側のものを選んでください。`172.17.` で始まるもの(Docker)や `100.` で始まるもの(Tailscale)は除外します。macOS では `ipconfig getifaddr en0` で表示されます(何も表示されなければ `en1` を試してください)。Windows では `ipconfig` を実行し、Wi-Fi または Ethernet アダプターの **IPv4 Address** を確認します。**このページでは、ここで確認した IP を一律 `192.168.1.20` と書いています。ご自身の IP に読み替えてください。** Plex アプリ、お使いのアプリ、そしてご自身のコマンドは、この IP で rex にアクセスします。
+rex の LAN IP、つまりホームネットワーク上のアドレスを確認します。Linux では `hostname -I` が複数の値を表示するので、ホームネットワーク側のものを選んでください。`172.17.` で始まるもの(Docker)や `100.` で始まるもの(Tailscale)は選ばないでください。macOS では `ipconfig getifaddr en0` で表示できます(何も表示されなければ `en1`)。Windows では `ipconfig` の Wi-Fi または Ethernet アダプターの下に **IPv4 Address** として表示されます。**このページでは、どこでも `192.168.1.20` と書いています。ご自身のアドレスに置き換えてください。** Plex のアプリ、お使いのアプリ、そしてご自身のコマンドは、いずれもこのアドレスで rex に接続します。
 
-**同じマシンで Plex Media Server も動かしていますか?** 下の起動コマンドの末尾に `--port 32500` を付け、コマンドや設定で `32400` と書かれている箇所(Windows ファイアウォールのルールを含む)はすべて `32500` に置き換えてください。Plex はすでにポート 32400 と、アプリがサーバーを探すためのポートを使用しています。32400 以外のポートで動かすと、rex はそれらのポートを Plex に任せます。この設定にすると、アプリには同じマシン名のサーバーが 2 つ表示されます。共有されているほうが rex で、その横に新しいアカウント名が付きます。rex を Plex アカウントに紐付けたら([手順 3](#step-3-add-it-to-a-plex-account))、名前を変更できます。その Plex アカウントでサインインした状態で rex の **Settings**、**General** を開き、**Friendly name** を変更して保存してください。その後、下記の方法で rex を再起動すると、Plex アプリに新しい名前が表示されます。
+**Plex Media Server も同じマシンで動いていますか?** 下のコマンドの最後に `--port 32500` を付け、コマンドや設定で `32400` と書かれている箇所(Windows のファイアウォールルールを含む)はすべて `32500` に置き換えてください。Plex はポート 32400 と、アプリがサーバーを見つけるために使うポートをすでに使っているためです。ほかのポートを指定すると、rex がそれらを奪わないようにできます。その結果、アプリには、マシン名のサーバーが 2 つ表示されます。共有されている方が rex で、その横に新しいアカウントの名前が付きます。rex を Plex アカウントに登録したら([手順 3](#step-3-add-it-to-a-plex-account))、名前を変更できます。そのアカウントで Plex にサインインした状態で、rex の **Settings**、**General** を開き、**Friendly name** を変更して保存します。その後、下の方法で rex を再起動してください。再起動後、Plex のアプリには新しい名前で表示されます。
 
-ここからサービスとして登録します:
+では、サービスとして登録します。
 
 +++ Linux
-`~/.config/systemd/user/rex.service` を作成します:
+`~/.config/systemd/user/rex.service` を作成します。
 
 ```bash
 mkdir -p ~/.config/systemd/user
@@ -107,9 +107,9 @@ sudo loginctl enable-linger "$USER"
 journalctl --user -u rex -f
 ```
 
-rex の **起動コマンド** は `ExecStart` の行です。キーは `~/rex/rex.env` に、1 行に 1 つずつ `NAME=value` の形式で書きます。変更後は `systemctl --user daemon-reload && systemctl --user restart rex` で rex を再起動します。`journalctl --user -u rex -f` でログを確認できます。ログアウト後も rex を動かし続けるには `loginctl enable-linger` を実行します。
+rex の**起動コマンド**は `ExecStart` の行です。キーは `~/rex/rex.env` に、1 行に 1 つ `NAME=value` の形式で書きます。変更後は `systemctl --user daemon-reload && systemctl --user restart rex` で rex を再起動します。`journalctl --user -u rex -f` でログを表示できます。ログアウトしても rex を動かし続けるには `loginctl enable-linger` を実行します。
 +++ macOS
-`run.sh` は、そのフォルダ内で rex を起動します。LaunchAgent はログイン時に `run.sh` を起動します:
+`run.sh` は rex をそのフォルダーで起動し、LaunchAgent はログイン時に `run.sh` を起動します。
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -129,11 +129,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-rex の **起動コマンド** は `~/rex/run.sh` の最終行です。キーは `~/rex/rex.env` に、1 行に 1 つずつ `NAME=value` の形式で書きます。変更後は `launchctl kickstart -k gui/$(id -u)/com.rex` で rex を再起動します。`tail -f ~/rex/rex.log` でログを確認できます。
+rex の**起動コマンド**は `~/rex/run.sh` の最後の行です。キーは `~/rex/rex.env` に、1 行に 1 つ `NAME=value` の形式で書きます。変更後は `launchctl kickstart -k gui/$(id -u)/com.rex` で rex を再起動します。`tail -f ~/rex/rex.log` でログを表示できます。
 
-rex は、Mac にログインしている間だけ動作します。Mac が自動で再起動する環境では、自動ログインを有効にしてください(**System Settings**、**Users & Groups**)。macOS のファイアウォールが有効な場合は、macOS から許可を求められたときに rex を許可するか、ファイアウォールの **Options** で `~/rex/rex` を追加してください。
+rex は、Mac にログインしている間だけ動作します。Mac が自動的に再起動する場合は、自動ログインを有効にしてください(**システム設定**、**ユーザとグループ**)。macOS のファイアウォールが有効なら、macOS が確認してきたときに rex を許可するか、ファイアウォールの **オプション** に `~/rex/rex` を追加してください。
 +++ Windows
-**管理者として** PowerShell を開き、`cd $HOME\rex` で rex のフォルダに移動します。まず `run.cmd` を作成します。このファイルは、rex をそのフォルダ内で起動し、ログを `rex.log` に書き出します。メモ帳がファイルの作成を提案してきます:
+PowerShell を**管理者として**開き、`cd $HOME\rex` で rex のフォルダーに移動します。まず `run.cmd` を作成します。これは rex をそのフォルダーで起動し、ログを `rex.log` に書き出すファイルです。メモ帳でファイルを作成するかどうか聞かれるので、作成してください。
 
 ```powershell
 notepad run.cmd
@@ -145,28 +145,37 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-保存します。次に、Windows ファイアウォールで rex のポートと 2 つの検出用ポートへの通信を許可し、ログインの有無に関係なく起動時から rex をバックグラウンドで実行するように設定します:
+保存します。次に、Windows ファイアウォールで rex のポートと 2 つの検出用ポートを許可し、ログインしているかどうかに関係なく、スタートアップ時にバックグラウンドで rex が動くように設定します。
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-rex の **起動コマンド** は `run.cmd` の `rex.exe` の行です。キーはその上に、1 行に 1 つずつ `set NAME=value` の形式で書きます。変更後は、管理者として PowerShell で `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` を実行して rex を再起動します。`Get-Content $HOME\rex\rex.log -Wait` でログを確認できます。
+rex の**起動コマンド**は `run.cmd` の `rex.exe` の行です。キーはその上に、1 行に 1 つ `set NAME=value` の形式で書きます。変更後は、管理者としての PowerShell で `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` を実行して rex を再起動します。`Get-Content $HOME\rex\rex.log -Wait` でログを表示できます。
 
-PowerShell で rex を手動で起動した場合は、ログがその PowerShell ウィンドウにしか出ず、`rex.log` は作られません。また、再起動後に rex を起動するタスクもありません。rex はデータベースと所有者の情報を、起動したフォルダに保存します。別のフォルダから起動すると、所有者のない別のサーバーとして扱われます。Ctrl+C で停止し、rex のフォルダから同じフラグで起動し直してください。できればタスクを設定するほうが確実です。
+PowerShell で rex を手動で起動しましたか? その場合、ログはそのウィンドウにしか出ず、`rex.log` はできません。また、再起動後に起動するタスクもありません。rex はデータベースと所有権の情報を、起動したフォルダーに保存します。そのため、別のフォルダーから起動した rex は、所有者のいない新しいサーバーになります。Ctrl+C で停止し、rex のフォルダーから同じフラグを付けて起動し直すか、できれば上のタスクを設定してください。
 
-rex はウィンドウを表示せずに動作するので、誤って閉じてしまう心配はありません。Windows はマシンの起動から 1 分後に、ログインの有無にかかわらず rex を起動します。停止した場合も、2 つ目のトリガーが 5 分以内に再度起動します。以前の設定でウィンドウ付きのログオン時起動タスクを使っていた場合は、まず管理者として PowerShell で `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex` を実行して古いタスクを削除してから、上のブロックを実行してください。PowerShell では、このページで `curl` と書いている箇所に `curl.exe` と入力してください。Windows PowerShell の `curl` は別のコマンドです。
+rex はウィンドウなしで動作するので、誤って閉じてしまうことはありません。Windows は起動の 1 分後に、誰もログインしていなくても rex を起動します。停止しても、2 つ目のトリガーにより 5 分以内に再び起動します。以前の、ログオン時にウィンドウで起動するタスクで rex を設定していましたか? その場合は、先に管理者としての PowerShell で `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex` を実行して、そのタスクを削除してから、上のブロックを実行してください。
+
+`-Priority 4` は、rex を通常のプログラムとして実行します。これを指定しないと、Windows はタスクに低い優先度を与え、メモリを真っ先に取り上げます。その結果、PC にまだ空きメモリがあるのに Plex が止まることがあります。このページの古いバージョンで作成したタスクには、この設定がありません。管理者としての PowerShell で一度だけ設定してください。2 行目は rex を再起動します。
+
+```powershell
+$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex
+```
+
+PowerShell では、このページで `curl` と書かれている箇所に `curl.exe` と入力してください。Windows PowerShell の `curl` は別のコマンドです。
 +++
 
-**期待される表示。** ログの最初の数行に次のような表示が出ます:
+**表示されるもの。** 最初の数行に次のような出力があります。
 
 ```
 INFO    seeded rex.db: an empty library named yourhost, machine=...
@@ -175,7 +184,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-rex はマシン名を自分の名前として使い、Plex アプリにはその名前が表示されます。`no source yet` は正常です。まだどのアプリも登録していないためです。ログは開いたままにしておいてください。
+rex はマシン名を自分の名前として使い、Plex のアプリにもその名前が表示されます。`no source yet` は正常です。まだどのアプリも登録していないためです。ログはそのまま開いておいてください。
 
 ## ステップ 2. 手動で動作を確認 {#step-2-see-it-work-by-hand}
 

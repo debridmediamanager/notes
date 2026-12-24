@@ -271,7 +271,7 @@ Der Dialog öffnet sich mit den Standardwerten von qBittorrent – `localhost`, 
 | Port | `9995` | zurgs normaler Port — `9999` bei einer Standardinstallation. |
 | Use SSL | aus | Nur, wenn du zurg selbst hinter TLS betreibst. |
 | URL Base | leer | `/qbittorrent` funktioniert auch — siehe Schritt 3. |
-| API Key | aus Schritt 2 | Das ist der ganze Schlüssel. Wird als Bearer-Token gesendet. |
+| API Key | aus Schritt 2 | Das ist der einzige Zugangsschutz. Wird als Bearer-Token gesendet. |
 | Username / Password | leer | Beide leer lassen — der Key ersetzt sie. |
 | Category | `tv-sonarr` | Der Standard für den \*arr. zurg kennt ihn schon, und **Test** legt jede Kategorie an, die noch fehlt. |
 | Initial State / Sequential / First-Last | Standardwerte | Hier gibt es keinen Schwarm; keine dieser Optionen tut etwas. |
@@ -366,7 +366,7 @@ zurg{8amax}:    1.0P     0  1.0P   0% /mnt/zurg_qbt
 
 Füg eine Sache hinzu, lös einen Grab von Hand aus und verfolg ihn bis zum Ende. Alles unten ist ein echter Grab über das Setup von oben: *Ghost in the Shell (1995)*, von Hand von einem Indexer geholt.
 
-### Grab it
+### Grabben {#grab-it}
 
 Öffne den Film, klicke auf **Interactive Search** und wähle ein Release aus.
 
@@ -380,7 +380,7 @@ Die Spalte **Source** zeigt `torrent` an — das ist das Protokoll, das dieser E
 
 ### Der Account übernimmt es {#the-account-takes-it}
 
-Drei Zeilen im Log von zurg ergeben den ganzen Add: der Account, der den Auftrag annimmt, der Auftrag selbst und `finished`. Der Mitschnitt unten stammt aus einem älteren Build, der nur die letzten beiden Zeilen geloggt hat:
+Drei Zeilen im Log von zurg ergeben das ganze Hinzufügen: der Account, der den Auftrag annimmt, das Anlegen des Auftrags und `finished`. Der Mitschnitt unten stammt aus einem älteren Build, der nur die letzten beiden Zeilen geloggt hat:
 
 ```
 INFO  router.qbittorrent  qBittorrent: [Polarwindz] Ghost in the Shell (1995) (BD 1080p HEVC FLAC) (0c5e4077…) added to alldebrid as 720824192
@@ -548,7 +548,7 @@ Ein Release, das schon in deinem Account liegt, funktioniert genauso. Dazu gehö
 
 Gemessen am 2026-10-04 mit einem AllDebrid-Account und Radarr 6.3. Jeder Film wurde per Rename nach `__magic__/movies` importiert, nichts wurde kopiert. Ein Radarr mit einer anderen Kategorie hat ihn nie gesehen. Sonarr wurde nicht getestet.
 
-## 12. Plex liest nur einen Satz Ordner {#12-plex-reads-one-set-of-folders}
+## 12. Plex liest einen Satz Ordner {#12-plex-reads-one-set-of-folders}
 
 Ein Import holt ein Release nicht aus zurgs eigenen Ordnern heraus. Ein Film, den Radarr in `__magic__/movies` abgelegt hat, liegt weiterhin in `movies` und in `__all__`. Plex muss also einen Satz Ordner lesen und niemals beide.
 
@@ -563,7 +563,7 @@ Füge auch niemals wurzel von `__magic__` hinzu. Sie enthält `__magic__/__all__
 
 ## 13. Indexer und DMM für Sponsoren {#13-indexers-and-dmm-for-sponsors}
 
-Jeder öffentliche Torrent-Indexer funktioniert hier, weil zurg den Magnet-Link zu deinem Debrid-Konto hinzufügt. Manche öffentlichen Seiten liegen hinter Cloudflare, und Prowlarr nimmt sie ohne FlareSolverr nicht an. Lass diese weg.
+Sonarr und Radarr suchen über Prowlarr. Jeder öffentliche Torrent-Indexer funktioniert hier, weil zurg den Magnet-Link zu deinem Debrid-Konto hinzufügt. Manche öffentlichen Seiten liegen hinter Cloudflare, und Prowlarr nimmt sie ohne FlareSolverr nicht an. Lass diese weg.
 
 Wenn du zurg sponserst, ist DMM ebenfalls ein Indexer. Er durchsucht die gesamte DMM-Bibliothek und setzt das, was dein Debrid-Konto bereits hat, ganz nach oben. Diese Downloads sind sofort fertig.
 

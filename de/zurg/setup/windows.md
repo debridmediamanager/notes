@@ -380,14 +380,14 @@ Für die Client-Seite (Sonarr, Radarr, Kategorien, Root-Ordner unter `Z:\__magic
 
 ## Dauerbetrieb halten: die Session-Regeln {#keeping-it-running-the-session-rules}
 
-Eine Laufwerksbuchstabe gehört zu der Anmeldesitzung, die ihn eingebunden hat. Auf dem Rechner, auf dem diese Seite erstellt wurde, sieht das in der Praxis so aus:
+Ein Laufwerksbuchstabe gehört zu der Anmeldesitzung, die ihn eingebunden hat. In der Praxis sieht es auf dem Rechner, auf dem diese Seite erfasst wurde, so aus:
 
-| So wurde zurg gestartet | Das Laufwerk |
+| Wie zurg gestartet wurde | Das Laufwerk |
 |---|---|
-| Ein PowerShell-Fenster, das du geöffnet hast | `Z:` auf deinem Desktop |
-| SSH (`ssh you@machine … zurg.exe`) | Funktioniert, liefert aus, **auf dem Desktop unsichtbar** — die SSH-Anmeldesitzung gehört nicht dir |
+| Ein PowerShell-Fenster, das du selbst geöffnet hast | `Z:` auf deinem Desktop |
+| SSH (`ssh you@machine … zurg.exe`) | Funktioniert und liefert Daten aus, ist aber **auf dem Desktop unsichtbar** — die SSH-Anmeldesitzung gehört nicht dir |
 | `Invoke-CimMethod Win32_Process Create` über SSH | Dasselbe — der neue Prozess erbt die Anmeldesitzung des Aufrufers |
-| PsExec `-i 1` | Prozess in der interaktiven Sitzung, aber in seiner **eigenen** Anmeldesitzung — das Laufwerk bleibt für den Desktop unsichtbar |
+| PsExec `-i 1` | Prozess in der interaktiven Sitzung, aber in einer **eigenen** Anmeldesitzung — das Laufwerk bleibt für den Desktop unsichtbar |
 | **Eine interaktive geplante Aufgabe** | **`Z:` auf deinem Desktop** |
 
 `zurg setup` erstellt die funktionierende interaktive Aufgabe automatisch. Verwalte sie aus dem zurg-Verzeichnis:
@@ -400,7 +400,7 @@ Eine Laufwerksbuchstabe gehört zu der Anmeldesitzung, die ihn eingebunden hat. 
 .\zurg.exe service uninstall
 ```
 
-Stop und Restart bitten zurg zuerst, sauber herunterzufahren, damit sein rclone-Kindprozess das Laufwerk freigibt. `uninstall` entfernt die Aufgabe, lässt aber die Binärdatei, die Konfiguration, die Daten, die Logs und den Cache stehen.
+Stop und restart bitten zurg zuerst, sauber herunterzufahren, damit sein rclone-Kindprozess das Laufwerk freigibt. `uninstall` entfernt die Aufgabe, lässt aber das Programm, die Konfiguration, die Daten, die Logs und den Cache bestehen.
 
 Das manuelle Gegenstück ist eine geplante Aufgabe, die als du läuft, aber nur, wenn du angemeldet bist:
 
@@ -411,20 +411,30 @@ Set-Content "$wdir\start-zurg.cmd" "@echo off`ncd /d $wdir`nzurg.exe --config co
 $action    = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $wdir\start-zurg.cmd"
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName "zurg"
 ```
 
-Ein **Anmelde-Trigger** (`New-ScheduledTaskTrigger -AtLogOn`) statt `-Once` sorgt dafür, dass sie nach einem Neustart wieder startet. `ExecutionTimeLimit ([TimeSpan]::Zero)` ist wichtig — ohne diese Einstellung beendet der Task Scheduler die Aufgabe nach 72 Stunden.
+Ein **Anmeldeauslöser** (`New-ScheduledTaskTrigger -AtLogOn`) statt `-Once` sorgt dafür, dass die Aufgabe nach einem Neustart wieder startet. `ExecutionTimeLimit ([TimeSpan]::Zero)` ist wichtig — ohne diese Einstellung beendet der Aufgabenplaner die Aufgabe nach 72 Stunden.
 
-Zwei Fallen, die ich auf diesem Rechner nachgemessen habe:
+Zwei Fallstricke, die auf diesem Rechner gemessen wurden:
 
-- **Eine Konsole mit `-NoExit` blockiert den Aufgabenplatz.** Wenn der Launcher ein Fenster offen lässt, nachdem zurg gestoppt wurde, hält der Scheduler die Aufgabe für noch laufend, und jedes spätere `Start-ScheduledTask` wird mit `0x800710E0` abgelehnt. Führe `Stop-ScheduledTask zurg` aus, bevor du sie erneut startest, oder starte die Binärdatei direkt wie oben, dann endet die Aufgabe, sobald zurg endet.
-- **`Get-PSDrive` in einem Fenster widerlegt das Laufwerk nicht.** Das Laufwerk ist nur für Prozesse in *derselben Anmeldesitzung* sichtbar — deine Desktop-Apps — nicht für jedes PowerShell-Fenster, das du zufällig öffnest. Wenn `Z:` in einem Fenster fehlt, prüfe zuerst, aus welcher Sitzung dieses Fenster stammt, bevor du annimmst, dass das Laufwerk weg ist.
+- **Ein Konsolenfenster mit `-NoExit` blockiert den Aufgabenplatz.** Lässt der Starter ein Fenster offen, nachdem zurg beendet wurde, hält der Planer die Aufgabe weiterhin für laufend, und jedes spätere `Start-ScheduledTask` wird mit `0x800710E0` abgelehnt. Führe vor einem erneuten Start `Stop-ScheduledTask zurg` aus, oder starte das Programm wie oben direkt, dann endet die Aufgabe zusammen mit zurg.
+- **`Get-PSDrive` in einem Fenster widerlegt die Einbindung nicht.** Das Laufwerk ist für Prozesse in *derselben Anmeldesitzung* sichtbar — also für deine Desktop-Apps — nicht für jede PowerShell, die du zufällig öffnest. Fehlt `Z:` in einem Fenster, prüfe zuerst, aus welcher Sitzung dieses Fenster stammt, bevor du annimmst, dass die Einbindung weg ist.
 
-Wenn du Explorer gar nicht brauchst — etwa auf einem Headless-Rechner oder bei Clients, die HTTP sprechen — spielt das alles keine Rolle: Starte zurg wie du willst und richte alles auf `http://localhost:9999/dav/` oder die Endpunkte. Die Sitzungsregel betrifft nur den Laufwerksbuchstaben.
+Wenn du den Explorer gar nicht brauchst — etwa auf einem Headless-Rechner oder bei Clients, die HTTP sprechen —, spielt all das keine Rolle: Starte zurg wie du willst und verweise auf `http://localhost:9999/dav/` oder die Endpunkte. Die Sitzungsregel betrifft nur den Laufwerksbuchstaben.
+
+### Die Priorität einer älteren Aufgabe erhöhen {#raise-the-priority-of-an-older-task}
+
+`-Priority 4` lässt zurg und seinen rclone als normale Programme laufen. Ohne diesen Parameter stuft Windows eine Aufgabe als niedrige Priorität ein und nimmt ihr zuerst den Arbeitsspeicher weg. Die Wiedergabe kann dann hängen bleiben, obwohl der PC noch freien Speicher hat. Eine Aufgabe, die du mit einer älteren Version dieser Seite angelegt hast, oder die `zurg setup` mit einem zurg vor nightly 2026.12.25 erstellt hat, hat diesen Parameter nicht. Ein Update von zurg ändert die Aufgabe nicht. Setze ihn einmal, in PowerShell als Administrator:
+
+```powershell
+Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }
+```
+
+Er wird beim nächsten Start von zurg wirksam, also starte zurg neu, wenn gerade nichts abgespielt wird.
 
 ## zurg von einem anderen Rechner aus erreichen {#reaching-zurg-from-another-machine}
 

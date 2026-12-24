@@ -73,13 +73,13 @@ irm https://raw.githubusercontent.com/debridmediamanager/zurg-site/main/public/i
 
 ## الخطوة 2. تثبيت rex {#step-2-install-rex}
 
-**ما الذي يفعله.** يُنزّل rex إلى `~/rex` (أو `$HOME\rex` على Windows) ويشغّله كخدمة، مع كل ما تحتاجه الخطوات اللاحقة. لا تحتاج الخطوات التالية إلى إعادة تشغيل، ولا تحتاج إليها إلا الأقسام الاختيارية الواردة لاحقاً في هذه الصفحة.
+**ما الذي تفعله.** تنزّل rex إلى `~/rex` (أو `$HOME\rex` على Windows) وتشغّله كخدمة، مع كل ما تحتاجه الخطوات اللاحقة. لا تحتاج الخطوات التالية إلى إعادة تشغيل، والأقسام الاختيارية أدناه فقط هي التي تتطلب ذلك.
 
-**لماذا هو مهم.** rex هو ما تتصل به تطبيقات Plex لديك. يُنشئ التشغيل الأول الملف `rex.db`، وهو يحتفظ بمكتباتك وبكل ما يرسله zurg وبسجل مشاهدتك.
+**لماذا يهمّ هذا؟** rex هو ما تتحدث معه تطبيقات Plex الخاصة بك. عند أول تشغيل، ينشئ ملف `rex.db`، والذي يحتفظ بمكتباتك وكل ما يرسله zurg وسجل مشاهدتك.
 
-على Linux يمكنك تشغيل zurg وrex داخل Docker بدلاً من ذلك: انظر [تشغيل rex في Docker](#run-rex-in-docker).
+على Linux يمكنك تشغيل zurg وrex داخل Docker بدلاً من ذلك: انظر [تشغيل rex داخل Docker](#run-rex-in-docker).
 
-+++ Linux وmacOS
++++ Linux و macOS
 ```bash
 mkdir -p ~/rex && cd ~/rex
 TAG=$(curl -fsSL 'https://api.github.com/repos/debridmediamanager/rex/releases?per_page=1' | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)
@@ -97,13 +97,13 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-يأخذ هذا أحدث إصدار من rex لجهازك، وهو عادةً إصدار nightly.
+يأخذ هذا نسخة rex الأحدث، وعادةً ما تكون نسخة ليلية (nightly)، المناسبة لجهازك.
 
-اعثر على عنوان rex على الشبكة المحلية (LAN IP)، أي عنوانه على شبكتك المنزلية. على Linux يطبع الأمر `hostname -I` عدة عناوين: اختر العنوان الموجود على شبكتك المنزلية، لا العنوان الذي يبدأ بـ `172.17.` (Docker) أو بـ `100.` (Tailscale). على macOS يطبعه الأمر `ipconfig getifaddr en0` (أو `en1` إذا لم يطبع الأول شيئاً). على Windows يعرضه الأمر `ipconfig` تحت **IPv4 Address** ضمن محوّل Wi-Fi أو Ethernet لديك. **تكتب هذه الصفحة العنوان `192.168.1.20` في كل مكان: ضع عنوانك أنت مكانه.** تصل تطبيقات Plex وzurg وأوامرك الخاصة إلى rex عبر هذا العنوان.
+ابحث عن عنوان LAN الخاص بـ rex، أي عنوانه على شبكتك المنزلية. على Linux، يطبع الأمر `hostname -I` عدة عناوين، فاختر العنوان الذي يقع على شبكتك المنزلية، وليس العنوان الذي يبدأ بـ `172.17.` (Docker) أو `100.` (Tailscale). على macOS، يطبع الأمر `ipconfig getifaddr en0` العنوان، وإذا لم يطبع شيئًا فجرّب `en1`. على Windows، يعرض الأمر `ipconfig` العنوان تحت **IPv4 Address** ضمن محوّل Wi-Fi أو Ethernet الخاص بك. **تكتب هذه الصفحة العنوان بالصيغة `192.168.1.20` في كل مكان: ضع عنوانك مكانه.** تصل تطبيقات Plex وzurg وأوامرك الخاصة إلى rex عبر هذا العنوان.
 
-**هل يعمل Plex Media Server على الجهاز نفسه؟** أنهِ أمر التشغيل أدناه بـ `--port 32500` واستخدم `32500` حيثما يذكر أمر أو إعداد `32400`، بما في ذلك قاعدة جدار حماية Windows. فالمنفذ 32400 وغيره من المنافذ التي تستخدمها التطبيقات للعثور على الخوادم محجوزة لـ Plex بالفعل، وعلى أي منفذ آخر يترك rex هذه المنافذ لـ Plex. ستعرض تطبيقاتك حينها خادمين باسم الجهاز: rex هو الخادم المُشارَك معك، ويظهر بجانبه اسم الحساب الجديد. وبعد أن يُربط rex بحساب Plex ([الخطوة 3](#step-3-add-it-to-a-plex-account))، يمكنك تغيير اسمه: سجّل الدخول إلى Plex بهذا الحساب، وافتح **Settings** في rex ثم **General**، وغيّر **Friendly name** واحفظ، ثم أعد تشغيل rex كما يلي. تعرض تطبيقات Plex الاسم الجديد بعد إعادة التشغيل.
+**هل يعمل Plex Media Server على الجهاز نفسه؟** أضف `--port 32500` في نهاية أمر تشغيل rex أدناه، واستخدم `32500` في كل مكان يذكر فيه أمر أو إعداد الرقم `32400`، بما في ذلك قاعدة جدار حماية Windows. السبب أن Plex يستخدم المنفذ 32400 والمنافذ التي تستخدمها التطبيقات للعثور على الخوادم، وعلى أي منفذ آخر يترك rex تلك المنافذ لـ Plex. ستظهر لك تطبيقاتك حينها خادمين باسم الجهاز نفسه: rex هو الخادم الذي تمت مشاركته معك، ويظهر بجانبه اسم الحساب الجديد. بعد أن يصبح rex على حساب Plex الخاص به ([الخطوة 3](#step-3-add-it-to-a-plex-account))، يمكنك تغيير اسمه: سجّل الدخول إلى Plex بذلك الحساب، ثم افتح **Settings** في rex، ثم **General**، وغيّر **Friendly name** واحفظ، ثم أعد تشغيل rex كما هو موضح أدناه. ستعرض تطبيقات Plex الاسم الجديد بعد إعادة التشغيل.
 
-الآن اجعله خدمة:
+Now make it a service:
 
 +++ Linux
 أنشئ الملف `~/.config/systemd/user/rex.service`:
@@ -135,9 +135,9 @@ systemctl --user enable --now rex
 journalctl --user -u rex -f
 ```
 
-**أمر تشغيل** rex هو السطر `ExecStart`، وتوضع المفاتيح في `~/rex/rex.env`، بمعدل `NAME=value` في كل سطر. بعد أي تغيير، يُعيد الأمر `systemctl --user daemon-reload && systemctl --user restart rex` تشغيل rex. ويعرض `journalctl --user -u rex -f` سجلّه.
+**أمر البدء** في rex هو سطر `ExecStart`، والمفاتيح توضع في `~/rex/rex.env`، بمعدل `NAME=value` في كل سطر. بعد أي تغيير، يُعيد الأمر `systemctl --user daemon-reload && systemctl --user restart rex` تشغيل rex. ويعرض `journalctl --user -u rex -f` سجلّ عمله.
 +++ macOS
-يشغّل الملف `run.sh` rex من داخل مجلده، ويشغّل LaunchAgent الملف `run.sh` عند تسجيل دخولك:
+يُشغّل الملف `run.sh` برنامج rex داخل مجلده، ويقوم LaunchAgent بتشغيل `run.sh` عند تسجيل الدخول.
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -157,11 +157,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-**أمر تشغيل** rex هو السطر الأخير في `~/rex/run.sh`، وتوضع المفاتيح في `~/rex/rex.env`، بمعدل `NAME=value` في كل سطر. بعد أي تغيير، يُعيد الأمر `launchctl kickstart -k gui/$(id -u)/com.rex` تشغيل rex. ويعرض `tail -f ~/rex/rex.log` سجلّه.
+يُكتب **أمر التشغيل** لـ rex في السطر الأخير من ملف `~/rex/run.sh`، وتُوضع المفاتيح في ملف `~/rex/rex.env`، بمعدّل `NAME=value` في كل سطر. بعد أي تغيير، أعِد تشغيل rex بالأمر `launchctl kickstart -k gui/$(id -u)/com.rex`. ويعرض الأمر `tail -f ~/rex/rex.log` سجلّ rex.
 
-يعمل rex طالما أنت مسجّل الدخول إلى الماك. إذا كان جهازك يُعاد تشغيله تلقائياً، فعّل تسجيل الدخول التلقائي من **System Settings** ثم **Users & Groups**. وإذا كان جدار حماية macOS مفعّلاً، فاسمح لـ rex حين يسألك macOS، أو أضف `~/rex/rex` ضمن **Options** في الجدار الناري.
+rex تعمل طالما أنت مسجّل الدخول إلى الماك. إذا كان الماك يُعاد تشغيله تلقائياً، فعّل تسجيل الدخول التلقائي (**System Settings**، ثم **Users & Groups**). وإذا كانت جدار حماية macOS مفعّلاً، فاسمح لـ rex عندما يسألك macOS، أو أضف `~/rex/rex` من **Options** الخاصة بجدار الحماية.
 +++ Windows
-افتح PowerShell **بصفة مسؤول** وانتقل إلى مجلد rex بالأمر `cd $HOME\rex`. أولاً أنشئ الملف `run.cmd`، الذي يشغّل rex من داخل مجلده ويكتب سجلّه في `rex.log`. سيعرض عليك Notepad إنشاء الملف:
+افتح PowerShell **كمسؤول** وانتقل إلى مجلد rex باستخدام `cd $HOME\rex`. أولاً، أنشئ الملف `run.cmd` الذي يشغّل rex داخل مجلدها ويكتب سجلّها في `rex.log`. ستعرض عليك Notepad إنشاء الملف:
 
 ```powershell
 notepad run.cmd
@@ -173,28 +173,37 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-احفظه. ثم اسمح بمرور شبكتك عبر جدار حماية Windows إلى منفذ rex والمنفذين الخاصين بالاكتشاف، واجعل Windows يشغّل rex في الخلفية منذ بدء التشغيل، سواء سجّلت الدخول أم لا:
+Save it. Then let your network through Windows Firewall to rex's port and the two discovery ports, and have Windows run rex in the background from startup, logged in or not:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-**أمر تشغيل** rex هو السطر `rex.exe` في `run.cmd`، وتوضع المفاتيح فوقه، بمعدل `set NAME=value` في كل سطر. بعد أي تغيير، يُعيد الأمر `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` في PowerShell بصفة مسؤول تشغيل rex. ويعرض `Get-Content $HOME\rex\rex.log -Wait` سجلّه.
+أمر بدء تشغيل rex هو سطر `rex.exe` في ملف `run.cmd`، وتوضع المفاتيح فوقه، بمعدّل `set NAME=value` واحد في كل سطر. بعد أي تغيير، أعِد تشغيل rex باستخدام `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` في PowerShell بصلاحيات المسؤول. ويعرض الأمر `Get-Content $HOME\rex\rex.log -Wait` سجلّ rex.
 
-هل شغّلت rex يدوياً في PowerShell؟ عندها يكون سجلّه في تلك النافذة وحدها، دون ملف `rex.log`، ولا توجد مهمة تشغّله بعد إعادة التشغيل. يحتفظ rex بقاعدة بياناته وبربطه في المجلد الذي يبدأ منه، لذلك فإن rex الذي يُشغَّل من مجلد آخر يكون خادماً جديداً غير مربوط. أوقفه بالضغط على Ctrl+C، ثم شغّله من جديد من مجلد rex بالخيارات نفسها، أو الأفضل أن تُعدّ المهمة الموضحة أعلاه.
+هل بدأت rex يدويًا في PowerShell بدلًا من ذلك؟ عندها يبقى سجلها في تلك النافذة فقط، دون وجود `rex.log`، ولن تبدأ أي مهمة مجدولة rex بعد إعادة التشغيل. تحتفظ rex بقاعدة بياناتها وادعائها في المجلد الذي تبدأ منه، لذلك فإن rex التي تُبدأ من مجلد آخر تكون خادمًا جديدًا غير مُطالَب به. أوقفها بـ Ctrl+C، ثم أعد تشغيلها من مجلد rex نفسه بالخيارات نفسها، أو الأفضل من ذلك، أنشئ المهمة المذكورة أعلاه.
 
-يعمل rex دون نافذة، فلا يوجد شيء تغلقه بالخطأ: يبدأ Windows تشغيله بعد دقيقة من الإقلاع، سواء سجّلت الدخول أم لا، ويعيد المشغّل الثاني تشغيله خلال 5 دقائق إذا توقف لأي سبب. هل أعددت rex باستخدام المهمة القديمة التي كانت تشغّله عند تسجيل الدخول في نافذة؟ احذفها أولاً، في PowerShell بصفة مسؤول، بالأمر `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`، ثم نفّذ الكتلة أعلاه. وفي PowerShell اكتب `curl.exe` حيثما تذكر هذه الصفحة `curl`، لأن الأمر `curl` في Windows PowerShell أمر مختلف.
+rex يعمل بدون نافذة، لذا لا يوجد شيء يمكن إغلاقه بالخطأ: يبدأ Windows تشغيله بعد دقيقة من الإقلاع، سواء سجّل أحد الدخول أم لا، وإذا توقف في أي وقت فإن المشغّل الثاني يعيد تشغيله خلال 5 دقائق. هل أُعدّ rex باستخدام المهمة القديمة التي كانت تشغّله عند تسجيل الدخول في نافذة؟ احذف تلك المهمة أولاً، في PowerShell بصلاحيات المسؤول، باستخدام الأمر `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`، ثم شغّل الكتلة أعلاه.
+
+`-Priority 4` يشغّل rex كبرنامج عادي. من دونه يعطي Windows المهمة أولوية منخفضة ويأخذ منها الذاكرة أولاً، وقد يتوقف Plex عندها مع أن الجهاز ما زال فيه ذاكرة فارغة. المهمة المنشأة من نسخة أقدم من هذه الصفحة لا تحتوي عليه. اضبطه مرة واحدة في PowerShell كمسؤول. السطر الثاني يعيد تشغيل rex:
+
+```powershell
+$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex
+```
+
+في PowerShell، اكتب `curl.exe` في كل مكان تذكر فيه هذه الصفحة `curl`، لأن الأمر `curl` المدمج في Windows PowerShell هو أمر مختلف.
 +++
 
-**ما الذي يجب أن تراه.** من بين الأسطر الأولى:
+**ما يجب أن تراه.** من بين السطور الأولى:
 
 ```
 INFO    seeded rex.db: an empty library named yourhost, machine=...
@@ -203,7 +212,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-يسمّي rex نفسه باسم الجهاز، وتعرض تطبيقات Plex لديك هذا الاسم. الرسالة `no source yet` طبيعية، لأن zurg لم يُخبر بعد عن rex. أبقِ السجل مفتوحاً.
+rex تُسمّي نفسها على اسم الآلة، وتظهر هذه التسمية في تطبيقات Plex لديك. `no source yet` صحيح: لم يُبلَّغ zurg بعد بوجود rex. اترك السجل مفتوحًا.
 
 ## الخطوة 3. أضفه إلى حساب Plex {#step-3-add-it-to-a-plex-account}
 

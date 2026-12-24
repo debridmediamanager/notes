@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850947373181">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443760651">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850947373181" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851443760651" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850947373181" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851443760651" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850947373181" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850947373181" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851443760651" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851443760651" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -587,8 +587,8 @@
 </div>
 </retype-table>
 <h2 id="step-1-install-rex">Étape 1. Installer rex</h2>
-<p><strong>Ce qu&#x27;il fait.</strong> Télécharge rex dans <code translate="no" v-pre>~/rex</code> (<code translate="no" v-pre>$HOME\rex</code> sous Windows) et le lance en tant que service, avec tout ce dont les étapes suivantes ont besoin. Les étapes suivantes ne nécessitent aucun redémarrage ; seules les sections facultatives plus bas en nécessitent un.</p>
-<p><strong>Pourquoi c&#x27;est important.</strong> rex est ce à quoi vos applications Plex se connectent. Le premier démarrage crée <code translate="no" v-pre>rex.db</code>, qui contient vos bibliothèques, tout ce que votre application envoie et votre historique de visionnage.</p>
+<p><strong>Ce que ça fait.</strong> Télécharge rex dans <code translate="no" v-pre>~/rex</code> (<code translate="no" v-pre>$HOME\rex</code> sous Windows) et le lance comme service, avec tout ce dont les étapes suivantes ont besoin. Les étapes suivantes n&#x27;exigent aucun redémarrage ; seules les sections facultatives plus bas en demandent un.</p>
+<p><strong>Pourquoi c&#x27;est important.</strong> rex est ce à quoi vos applis Plex parlent. Le premier démarrage crée <code translate="no" v-pre>rex.db</code>, qui contient vos bibliothèques, tout ce que votre appli envoie et votre historique de visionnage.</p>
 <p>Sous Linux, vous pouvez aussi lancer l&#x27;image Docker de rex : voir <doc-anchor-trigger to="#run-rex-in-docker">Lancer rex dans Docker</doc-anchor-trigger>.</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-et-macos">
@@ -612,9 +612,9 @@ tar -xf &quot;rex-$tag-windows-amd64.zip&quot; --strip-components=1; Remove-Item
 </doc-tab>
 </doc-tabs>
 <p>Cela récupère la version la plus récente de rex pour votre machine, généralement une version nightly.</p>
-<p>Repérez l&#x27;adresse LAN de rex, son adresse sur votre réseau domestique. Sous Linux, <code translate="no" v-pre>hostname -I</code> en affiche plusieurs : prenez celle de votre réseau domestique, pas celle qui commence par <code translate="no" v-pre>172.17.</code> (Docker) ou <code translate="no" v-pre>100.</code> (Tailscale). Sous macOS, <code translate="no" v-pre>ipconfig getifaddr en0</code> l&#x27;affiche (<code translate="no" v-pre>en1</code> si cela ne renvoie rien). Sous Windows, <code translate="no" v-pre>ipconfig</code> l&#x27;indique comme <strong>IPv4 Address</strong> sous votre adaptateur Wi-Fi ou Ethernet. <strong>Cette page écrit partout <code translate="no" v-pre>192.168.1.20</code> : mettez la vôtre à la place.</strong> Les applications Plex, votre application et vos propres commandes atteignent rex à cette adresse.</p>
-<p><strong>Plex Media Server tourne sur la même machine ?</strong> Terminez la commande de démarrage de rex ci-dessous par <code translate="no" v-pre>--port 32500</code> et utilisez <code translate="no" v-pre>32500</code> partout où une commande ou un réglage indique <code translate="no" v-pre>32400</code>, y compris dans la règle du pare-feu Windows. Plex occupe déjà le port 32400 et les ports que les applications utilisent pour trouver les serveurs ; sur un autre port, rex laisse ces derniers à Plex. Vos applications affichent alors deux serveurs portant le nom de la machine : rex est celui partagé avec vous, avec le nom du compte tout neuf à côté. Une fois rex rattaché à son compte Plex (<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">étape 3</doc-anchor-trigger>), vous pouvez le renommer : connecté à Plex avec ce compte, ouvrez les <strong>Settings</strong> de rex, <strong>General</strong>, modifiez <strong>Friendly name</strong> et enregistrez, puis redémarrez rex comme indiqué ci-dessous. Les applications Plex l&#x27;affichent sous le nouveau nom après le redémarrage.</p>
-<p>Faisons maintenant de rex un service :</p>
+<p>Repérez l&#x27;adresse LAN de rex, son adresse sur votre réseau domestique. Sous Linux, <code translate="no" v-pre>hostname -I</code> en affiche plusieurs : prenez celle de votre réseau domestique, pas celle qui commence par <code translate="no" v-pre>172.17.</code> (Docker) ou <code translate="no" v-pre>100.</code> (Tailscale). Sous macOS, <code translate="no" v-pre>ipconfig getifaddr en0</code> l&#x27;affiche (<code translate="no" v-pre>en1</code> si cela ne renvoie rien). Sous Windows, <code translate="no" v-pre>ipconfig</code> la liste comme <strong>IPv4 Address</strong> sous votre adaptateur Wi-Fi ou Ethernet. <strong>Cette page écrit partout <code translate="no" v-pre>192.168.1.20</code> : mettez la vôtre à la place.</strong> Les applis Plex, votre appli et vos propres commandes atteignent rex à cette adresse.</p>
+<p><strong>Plex Media Server tourne sur la même machine ?</strong> Terminez la commande de démarrage de rex ci-dessous par <code translate="no" v-pre>--port 32500</code> et utilisez <code translate="no" v-pre>32500</code> partout où une commande ou un réglage indique <code translate="no" v-pre>32400</code>, y compris dans la règle du pare-feu Windows : Plex occupe déjà le port 32400 et les ports que les applis utilisent pour trouver les serveurs, et sur un autre port rex ne touche pas à ceux-là. Vos applis listent alors deux serveurs avec le nom de la machine : rex est celui qui vous est partagé, avec le nom du compte tout neuf à côté. Une fois rex rattaché à son compte Plex (<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">étape 3</doc-anchor-trigger>), vous pouvez le renommer : connecté à Plex avec ce compte, ouvrez les <strong>Settings</strong> de rex, <strong>General</strong>, changez <strong>Friendly name</strong> et enregistrez, puis redémarrez rex comme indiqué plus bas. Les applis Plex l&#x27;affichent sous le nouveau nom après le redémarrage.</p>
+<p>Faites maintenant de rex un service :</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux">
 <template #title>Linux</template>
@@ -644,7 +644,7 @@ systemctl --user enable --now rex
 sudo loginctl enable-linger &quot;$USER&quot;
 journalctl --user -u rex -f</code></pre>
 </doc-codeblock></div>
-<p>La <strong>commande de démarrage</strong> de rex est la ligne <code translate="no" v-pre>ExecStart</code>, et les clés vont dans <code translate="no" v-pre>~/rex/rex.env</code>, une ligne <code translate="no" v-pre>NAME=value</code> par clé. Après une modification, <code translate="no" v-pre>systemctl --user daemon-reload &amp;&amp; systemctl --user restart rex</code> redémarre rex. <code translate="no" v-pre>journalctl --user -u rex -f</code> affiche son journal. <code translate="no" v-pre>loginctl enable-linger</code> permet à rex de continuer à tourner après votre déconnexion.</p>
+<p>La <strong>commande de démarrage</strong> de rex est la ligne <code translate="no" v-pre>ExecStart</code>, et les clés vont dans <code translate="no" v-pre>~/rex/rex.env</code>, un <code translate="no" v-pre>NAME=value</code> par ligne. Après une modification, <code translate="no" v-pre>systemctl --user daemon-reload &amp;&amp; systemctl --user restart rex</code> redémarre rex. <code translate="no" v-pre>journalctl --user -u rex -f</code> affiche son journal. <code translate="no" v-pre>loginctl enable-linger</code> garde rex en marche quand vous vous déconnectez.</p>
 </doc-tab>
 <doc-tab v-cloak id="macos">
 <template #title>macOS</template>
@@ -666,12 +666,12 @@ PLIST
 launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log</code></pre>
 </doc-codeblock></div>
-<p>La <strong>commande de démarrage</strong> de rex est la dernière ligne de <code translate="no" v-pre>~/rex/run.sh</code>, et les clés vont dans <code translate="no" v-pre>~/rex/rex.env</code>, une ligne <code translate="no" v-pre>NAME=value</code> par clé. Après une modification, <code translate="no" v-pre>launchctl kickstart -k gui/$(id -u)/com.rex</code> redémarre rex. <code translate="no" v-pre>tail -f ~/rex/rex.log</code> affiche son journal.</p>
+<p>La <strong>commande de démarrage</strong> de rex est la dernière ligne de <code translate="no" v-pre>~/rex/run.sh</code>, et les clés vont dans <code translate="no" v-pre>~/rex/rex.env</code>, un <code translate="no" v-pre>NAME=value</code> par ligne. Après une modification, <code translate="no" v-pre>launchctl kickstart -k gui/$(id -u)/com.rex</code> redémarre rex. <code translate="no" v-pre>tail -f ~/rex/rex.log</code> affiche son journal.</p>
 <p>rex tourne tant que vous êtes connecté au Mac. Pour un Mac qui redémarre tout seul, activez la connexion automatique (<strong>Réglages Système</strong>, <strong>Utilisateurs et groupes</strong>). Si le pare-feu macOS est activé, autorisez rex quand macOS le demande, ou ajoutez <code translate="no" v-pre>~/rex/rex</code> dans les <strong>Options</strong> du pare-feu.</p>
 </doc-tab>
 <doc-tab v-cloak id="windows-1">
 <template #title>Windows</template>
-<p>Ouvrez PowerShell <strong>en tant qu&#x27;administrateur</strong> et allez dans le dossier de rex avec <code translate="no" v-pre>cd $HOME\rex</code>. Commencez par créer <code translate="no" v-pre>run.cmd</code>, qui lance rex dans son dossier et écrit son journal dans <code translate="no" v-pre>rex.log</code>. Le Bloc-notes propose de créer le fichier :</p>
+<p>Ouvrez PowerShell <strong>en tant qu&#x27;administrateur</strong> et allez dans le dossier de rex avec <code translate="no" v-pre>cd $HOME\rex</code>. Créez d&#x27;abord <code translate="no" v-pre>run.cmd</code>, qui lance rex dans son dossier et écrit son journal dans <code translate="no" v-pre>rex.log</code>. Le Bloc-notes propose de créer le fichier :</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">notepad run.cmd</code></pre>
 </doc-codeblock></div>
@@ -680,31 +680,37 @@ tail -F ~/rex/rex.log</code></pre>
 cd /d &quot;%~dp0&quot;
 rex.exe 2&gt;&gt; rex.log</code></pre>
 </doc-codeblock></div>
-<p>Enregistrez-le. Autorisez ensuite votre réseau à passer par le pare-feu Windows vers le port de rex et les deux ports de découverte, et faites lancer rex en arrière-plan au démarrage de Windows, que vous soyez connecté ou non :</p>
+<p>Enregistrez. Autorisez ensuite votre réseau à passer par le pare-feu Windows vers le port de rex et les deux ports de découverte, et faites lancer rex en arrière-plan au démarrage, connecté ou non :</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName &quot;rex discovery&quot; -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute &quot;$HOME\rex\run.cmd&quot;) -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait</code></pre>
 </doc-codeblock></div>
 <p>La <strong>commande de démarrage</strong> de rex est la ligne <code translate="no" v-pre>rex.exe</code> de <code translate="no" v-pre>run.cmd</code>, et les clés vont au-dessus, une ligne <code translate="no" v-pre>set NAME=value</code> par clé. Après une modification, <code translate="no" v-pre>Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code> dans PowerShell en tant qu&#x27;administrateur redémarre rex. <code translate="no" v-pre>Get-Content $HOME\rex\rex.log -Wait</code> affiche son journal.</p>
-<p>Vous avez lancé rex à la main dans PowerShell ? Alors son journal n&#x27;existe que dans cette fenêtre, sans <code translate="no" v-pre>rex.log</code>, et aucune tâche ne le relance après un redémarrage. rex conserve sa base de données et son rattachement dans le dossier où il démarre, donc un rex lancé depuis un autre dossier est un nouveau serveur, non rattaché. Arrêtez-le avec Ctrl+C, puis relancez-le depuis le dossier de rex avec les mêmes options, ou mieux, mettez en place la tâche ci-dessus.</p>
-<p>rex tourne sans fenêtre, donc il n&#x27;y a rien à fermer par erreur : Windows le démarre une minute après le démarrage, qu&#x27;un utilisateur soit connecté ou non, et le second déclencheur le relance dans les 5 minutes s&#x27;il s&#x27;arrête. Vous aviez configuré rex avec l&#x27;ancienne tâche qui le lançait à la connexion dans une fenêtre ? Supprimez-la d&#x27;abord, dans PowerShell en tant qu&#x27;administrateur, avec <code translate="no" v-pre>Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex</code>, puis exécutez le bloc ci-dessus. Dans PowerShell, tapez <code translate="no" v-pre>curl.exe</code> partout où cette page écrit <code translate="no" v-pre>curl</code> : la commande <code translate="no" v-pre>curl</code> de Windows PowerShell est une autre commande.</p>
+<p>Vous avez lancé rex à la main dans PowerShell ? Alors son journal n&#x27;existe que dans cette fenêtre, sans <code translate="no" v-pre>rex.log</code>, et aucune tâche ne le relance après un redémarrage. rex garde sa base de données et son rattachement dans le dossier où il démarre : un rex lancé depuis un autre dossier est un nouveau serveur, non rattaché. Arrêtez-le avec Ctrl+C, puis relancez-le depuis le dossier de rex avec les mêmes options, ou mieux, mettez en place la tâche ci-dessus.</p>
+<p>rex tourne sans fenêtre, donc rien à fermer par erreur : Windows le démarre une minute après le démarrage de la machine, que quelqu&#x27;un se connecte ou non, et le second déclencheur le relance dans les 5 minutes s&#x27;il s&#x27;arrête. Vous aviez mis rex en place avec l&#x27;ancienne tâche qui le lançait à la connexion dans une fenêtre ? Supprimez-la d&#x27;abord, dans PowerShell en tant qu&#x27;administrateur, avec <code translate="no" v-pre>Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex</code>, puis exécutez le bloc ci-dessus.</p>
+<p><code translate="no" v-pre>-Priority 4</code> fait tourner rex comme un programme normal. Sans cela, Windows donne une priorité basse à une tâche et lui retire la mémoire en premier, et Plex peut alors se bloquer alors que le PC a encore de la mémoire libre. Une tâche créée à partir d&#x27;une ancienne version de cette page n&#x27;a pas ce réglage. Définissez-le une fois, dans PowerShell en tant qu&#x27;administrateur. La seconde ligne redémarre rex :</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code></pre>
+</doc-codeblock></div>
+<p>Dans PowerShell, tapez <code translate="no" v-pre>curl.exe</code> partout où cette page indique <code translate="no" v-pre>curl</code> : la commande <code translate="no" v-pre>curl</code> de Windows PowerShell est une autre commande.</p>
 </doc-tab>
 </doc-tabs>
-<p><strong>Ce que vous devriez voir.</strong> Parmi les premières lignes :</p>
+<p><strong>Ce que vous devez voir.</strong> Parmi les premières lignes :</p>
 <div id="step-1-install-rex-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">INFO    seeded rex.db: an empty library named yourhost, machine=...
 INFO    no source yet: a source registers itself once pointed at this server (PUT /rex/sources/{name}, docs/feed-api.md)
 INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy</code></pre>
 </doc-codeblock></div>
-<p>rex se nomme d&#x27;après la machine ; vos applications Plex affichent ce nom. <code translate="no" v-pre>no source yet</code> est normal : aucune application ne s&#x27;est encore enregistrée. Laissez le journal ouvert.</p>
+<p>rex se nomme d&#x27;après la machine ; vos applis Plex affichent ce nom. <code translate="no" v-pre>no source yet</code> est normal : aucune appli ne s&#x27;est encore enregistrée. Gardez le journal ouvert.</p>
 <h2 id="step-2-see-it-work-by-hand">Étape 2. Le voir fonctionner à la main</h2>
 <p><strong>Ce que ça fait.</strong> Joue le rôle de ton app pour un seul film, avec un petit serveur de fichiers jetable et deux commandes <code translate="no" v-pre>curl</code>.</p>
 <p><strong>Pourquoi c&#x27;est important.</strong> Ça prouve que rex fonctionne sur cette machine avant que ton app n&#x27;intervienne. Si cette étape marche et que ton app non, le problème est dans ton app. Passe cette étape si ton app est déjà configurée.</p>

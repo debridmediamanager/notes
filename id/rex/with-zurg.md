@@ -73,9 +73,9 @@ Sudah pernah menjalankan zurg? Perbarui dan restart dengan `cd ~/zurg && ./zurg 
 
 ## Langkah 2. Pasang rex {#step-2-install-rex}
 
-**Apa yang dilakukannya.** Mengunduh rex ke `~/rex` (`$HOME\rex` di Windows) dan menjalankannya sebagai layanan, dengan semua yang dibutuhkan langkah-langkah berikutnya. Langkah setelah ini tidak memerlukan restart; hanya bagian opsional di bawah yang memerlukannya.
+**Apa yang dilakukannya.** Mengunduh rex ke `~/rex` (`$HOME\rex` di Windows) dan menjalankannya sebagai service, lengkap dengan semua yang dibutuhkan langkah-langkah berikutnya. Langkah-langkah setelah ini tidak perlu restart; hanya bagian opsional di bawah yang memerlukannya.
 
-**Mengapa ini penting.** rex adalah yang diajak bicara aplikasi Plex Anda. Start pertama membuat `rex.db`, yang menyimpan pustaka Anda, semua yang dikirim zurg, dan riwayat tontonan Anda.
+**Mengapa ini penting.** rex adalah yang diajak bicara aplikasi Plex Anda. Start pertama akan membuat `rex.db`, yang menyimpan pustaka Anda, semua yang dikirim zurg, dan riwayat tontonan Anda.
 
 Di Linux Anda bisa menjalankan zurg dan rex di Docker sebagai gantinya: lihat [Jalankan rex di Docker](#run-rex-in-docker).
 
@@ -97,13 +97,13 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-Ini mengambil build rex terbaru, biasanya nightly, untuk mesin Anda.
+Ini mengambil build terbaru rex untuk mesin Anda, biasanya nightly.
 
-Cari IP LAN rex, alamatnya di jaringan rumah Anda. Di Linux `hostname -I` mencetak beberapa alamat: pilih yang ada di jaringan rumah Anda, bukan yang diawali `172.17.` (Docker) atau `100.` (Tailscale). Di macOS `ipconfig getifaddr en0` mencetaknya (`en1` jika itu kosong). Di Windows `ipconfig` menampilkannya sebagai **IPv4 Address** di bawah adapter Wi-Fi atau Ethernet Anda. **Halaman ini menulisnya sebagai `192.168.1.20` di mana-mana: ganti dengan milik Anda.** Aplikasi Plex, zurg, dan perintah Anda sendiri menjangkau rex di alamat itu.
+Cari LAN IP rex, yaitu alamatnya di jaringan rumah Anda. Di Linux, `hostname -I` menampilkan beberapa alamat: pilih yang ada di jaringan rumah Anda, bukan yang diawali `172.17.` (Docker) atau `100.` (Tailscale). Di macOS, `ipconfig getifaddr en0` menampilkannya (`en1` jika itu kosong). Di Windows, `ipconfig` mencantumkannya sebagai **IPv4 Address** di bawah adapter Wi-Fi atau Ethernet Anda. **Halaman ini menulisnya sebagai `192.168.1.20` di mana pun: ganti dengan alamat Anda.** Aplikasi Plex, zurg, dan perintah Anda sendiri akan menghubungi rex di alamat itu.
 
-**Plex Media Server berjalan di mesin yang sama?** Akhiri perintah start rex di bawah dengan `--port 32500` dan gunakan `32500` di mana pun perintah atau pengaturan menyebut `32400`, termasuk aturan firewall Windows: Plex sudah memakai port 32400 dan port yang digunakan aplikasi untuk menemukan server, dan di port lain rex tidak mengganggu itu. Aplikasi Plex Anda kemudian akan mencantumkan dua server dengan nama mesin: rex adalah yang dibagikan kepada Anda, dengan nama akun baru di sebelahnya. Setelah rex masuk ke akun Plex-nya ([langkah 3](#step-3-add-it-to-a-plex-account)), Anda bisa menggantinya namanya: masuk ke Plex sebagai akun itu, buka **Settings** rex, **General**, ubah **Friendly name** dan simpan, lalu restart rex seperti di bawah. Aplikasi Plex akan menampilkannya dengan nama baru setelah restart.
+**Plex Media Server berjalan di mesin yang sama?** Akhiri perintah start rex di bawah dengan `--port 32500` dan gunakan `32500` di mana pun perintah atau pengaturan menulis `32400`, termasuk aturan firewall Windows. Plex sudah memakai port 32400 dan port yang digunakan aplikasi untuk menemukan server; di port lain, rex tidak akan mengganggunya. Aplikasi Plex Anda kemudian akan menampilkan dua server dengan nama mesin: rex adalah yang dibagikan kepada Anda, dengan nama akun baru di sebelahnya. Setelah rex masuk ke akun Plex-nya ([langkah 3](#step-3-add-it-to-a-plex-account)), Anda bisa mengganti namanya: masuk ke Plex sebagai akun tersebut, buka **Settings** rex, **General**, ubah **Friendly name** dan simpan, lalu restart rex seperti di bawah. Aplikasi Plex akan menampilkannya dengan nama baru setelah restart.
 
-Sekarang jadikan rex sebagai layanan:
+Sekarang jadikan rex sebagai service:
 
 +++ Linux
 Buat `~/.config/systemd/user/rex.service`:
@@ -135,9 +135,9 @@ systemctl --user enable --now rex
 journalctl --user -u rex -f
 ```
 
-**Perintah start** rex adalah baris `ExecStart`, dan kunci ditulis di `~/rex/rex.env`, satu `NAME=value` per baris. Setelah perubahan, `systemctl --user daemon-reload && systemctl --user restart rex` me-restart rex. `journalctl --user -u rex -f` menampilkan lognya.
+**Perintah start** rex adalah baris `ExecStart`, dan kunci diletakkan di `~/rex/rex.env`, satu `NAME=value` per baris. Setelah perubahan, `systemctl --user daemon-reload && systemctl --user restart rex` akan me-restart rex. `journalctl --user -u rex -f` menampilkan log-nya.
 +++ macOS
-`run.sh` menjalankan rex di foldernya, dan LaunchAgent menjalankan `run.sh` saat Anda log in:
+`run.sh` menjalankan rex di foldernya, dan LaunchAgent menjalankan `run.sh` saat Anda login:
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -157,11 +157,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-**Perintah start** rex adalah baris terakhir `~/rex/run.sh`, dan kunci ditulis di `~/rex/rex.env`, satu `NAME=value` per baris. Setelah perubahan, `launchctl kickstart -k gui/$(id -u)/com.rex` me-restart rex. `tail -f ~/rex/rex.log` menampilkan lognya.
+**Perintah start** rex adalah baris terakhir di `~/rex/run.sh`, dan kunci diletakkan di `~/rex/rex.env`, satu `NAME=value` per baris. Setelah perubahan, `launchctl kickstart -k gui/$(id -u)/com.rex` akan me-restart rex. `tail -f ~/rex/rex.log` menampilkan log-nya.
 
-rex berjalan selama Anda log in ke Mac. Untuk Mac yang restart sendiri, aktifkan automatic login (**System Settings**, **Users & Groups**). Jika firewall macOS aktif, izinkan rex saat macOS memintanya, atau tambahkan `~/rex/rex` di **Options** firewall.
+rex berjalan selama Anda login di Mac. Untuk Mac yang restart sendiri, aktifkan automatic login (**System Settings**, **Users & Groups**). Jika firewall macOS aktif, izinkan rex saat macOS menanyakannya, atau tambahkan `~/rex/rex` di **Options** firewall.
 +++ Windows
-Buka PowerShell **sebagai administrator** dan pindah ke folder rex dengan `cd $HOME\rex`. Pertama buat `run.cmd`, yang menjalankan rex di foldernya dan menulis lognya ke `rex.log`. Notepad akan menawarkan untuk membuat file tersebut:
+Buka PowerShell **sebagai administrator** dan pindah ke folder rex dengan `cd $HOME\rex`. Pertama, buat `run.cmd`, yang menjalankan rex di foldernya dan menulis log-nya ke `rex.log`. Notepad akan menawarkan untuk membuat file ini:
 
 ```powershell
 notepad run.cmd
@@ -173,28 +173,37 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-Simpan. Lalu izinkan jaringan Anda melalui Windows Firewall ke port rex dan dua port penemuan, dan minta Windows menjalankan rex di latar belakang sejak startup, baik Anda log in maupun tidak:
+Simpan. Lalu izinkan jaringan Anda melalui Windows Firewall ke port rex dan dua port discovery, dan minta Windows menjalankan rex di latar belakang sejak startup, baik Anda login maupun tidak:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait
 ```
 
-**Perintah start** rex adalah baris `rex.exe` di `run.cmd`, dan kunci ditulis di atasnya, satu `set NAME=value` per baris. Setelah perubahan, `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` di PowerShell sebagai administrator me-restart rex. `Get-Content $HOME\rex\rex.log -Wait` menampilkan lognya.
+**Perintah start** rex adalah baris `rex.exe` di `run.cmd`, dan kunci diletakkan di atasnya, satu `set NAME=value` per baris. Setelah perubahan, `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` di PowerShell sebagai administrator akan me-restart rex. `Get-Content $HOME\rex\rex.log -Wait` menampilkan log-nya.
 
-Sudah menjalankan rex secara manual di PowerShell? Maka lognya hanya ada di jendela itu, tanpa `rex.log`, dan tidak ada task yang menjalankannya setelah reboot. rex menyimpan database dan klaimnya di folder tempat ia dijalankan, sehingga rex yang dijalankan dari folder lain adalah server baru yang belum diklaim. Hentikan dengan Ctrl+C, lalu jalankan lagi dari folder rex dengan flag yang sama, atau lebih baik, siapkan task di atas.
+Sudah menjalankan rex secara manual di PowerShell? Maka log-nya hanya ada di jendela itu, tanpa `rex.log`, dan tidak ada task yang menjalankannya setelah reboot. rex menyimpan database dan klaimnya di folder tempat ia dijalankan, sehingga rex yang dijalankan dari folder lain adalah server baru yang belum diklaim. Hentikan dengan Ctrl+C, lalu jalankan lagi dari folder rex dengan flag yang sama, atau lebih baik, atur task di atas.
 
-rex berjalan tanpa jendela, jadi tidak ada yang bisa tertutup tidak sengaja: Windows menjalankannya satu menit setelah boot, baik Anda log in maupun tidak, dan pemicu kedua menjalankannya lagi dalam 5 menit jika ia berhenti. Sudah menyiapkan rex dengan task lama yang menjalankannya saat logon di jendela? Hapus task itu dulu, di PowerShell sebagai administrator, dengan `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, lalu jalankan blok di atas. Di PowerShell, ketik `curl.exe` di mana pun halaman ini menulis `curl`: `curl` bawaan Windows PowerShell adalah perintah yang berbeda.
+rex berjalan tanpa jendela, jadi tidak ada yang bisa tertutup tidak sengaja: Windows memulainya satu menit setelah boot, baik ada yang login maupun tidak, dan pemicu kedua akan menjalankannya lagi dalam 5 menit jika ia berhenti. Sudah mengatur rex dengan task lama yang memulainya saat logon di jendela? Hapus dulu task itu, di PowerShell sebagai administrator, dengan `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, lalu jalankan blok di atas.
+
+`-Priority 4` menjalankan rex sebagai program biasa. Tanpanya, Windows memberi task prioritas rendah dan mengambil memorinya lebih dulu, sehingga Plex bisa tersendat padahal PC masih memiliki memori bebas. Task yang dibuat dari versi lama halaman ini tidak memilikinya. Atur sekali, di PowerShell sebagai administrator. Baris kedua me-restart rex:
+
+```powershell
+$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex
+```
+
+Di PowerShell, ketik `curl.exe` di mana pun halaman ini menulis `curl`: `curl` bawaan Windows PowerShell adalah perintah yang berbeda.
 +++
 
-**Apa yang harus Anda lihat.** Di antara baris-baris pertama:
+**Yang seharusnya Anda lihat.** Di antara baris-baris pertama:
 
 ```
 INFO    seeded rex.db: an empty library named yourhost, machine=...
@@ -203,7 +212,7 @@ INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy
 ```
 
-rex menamai dirinya sesuai mesin; aplikasi Plex Anda menampilkan nama itu. `no source yet` itu wajar: zurg belum diberi tahu tentang rex. Biarkan log tetap terbuka.
+rex memberi nama dirinya sesuai mesin; aplikasi Plex Anda menampilkan nama itu. `no source yet` itu wajar: zurg belum diberi tahu tentang rex. Biarkan log tetap terbuka.
 
 ## Langkah 3. Tambahkan ke akun Plex {#step-3-add-it-to-a-plex-account}
 

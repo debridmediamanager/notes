@@ -35,7 +35,7 @@ Radarr 和 Sonarr 负责管理列表和资料库，zurg 负责获取文件。像
 
 1. **zurg 需要有一个 Usenet 或 debrid 账号，以及至少一个 Newznab 或 Torznab 索引器。** 索引器写在 zurg 配置的 `acquisition.indexers` 下。[Watchlist 和 Seerr](acquisition.md) 页面介绍了这个配置块。
 2. **`magic.enabled` 设为 `true`。** 如果没有它，Radarr 和 Sonarr 来源无法启动，日志里也会说明这一点。参见 [`__magic__`](magic.md)。
-3. **Radarr 和 Sonarr 能访问 zurg 的挂载点。** 把它们作为普通应用安装时，每个系统都有一个需要注意的地方，列在 [Usenet 指南](sonarr-radarr.md#before-you-start) 中。如果你在 Linux 主机上用 Docker，就需要把挂载点绑定到它们的容器里。只绑定挂载点的上一级目录即可，然后通过它访问所有内容。如果它们还把 zurg 当作下载客户端来接收抓取任务，那么下载文件夹和根文件夹各用两个卷，会导致每次导入都复制一份。参见 [下载文件夹和根文件夹共用一个卷](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders)。
+3. **Radarr 和 Sonarr 能访问 zurg 的挂载点。** 把它们作为普通应用安装时，每个系统都有一个需要注意的地方，列在 [Usenet 指南](sonarr-radarr.md#before-you-start) 中。如果你在 Linux 主机上用 Docker，就需要把挂载点绑定到它们的容器里。只绑定挂载点的上一级目录即可，然后通过它访问所有内容。如果它们还把 zurg 当作下载客户端来接收抓取任务，那么下载文件夹和根文件夹分别使用两个不同的卷，会导致每次导入都复制一份。参见 [下载文件夹和根文件夹共用一个卷](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders)。
 4. **你运行的 nightly 版本需要是 2026 年 9 月 26 日或之后发布的。** 更早的版本不认识 `radarr` 和 `sonarr` 来源。
 
 ## 1. 告诉 zurg Radarr 和 Sonarr 的信息 {#1-tell-zurg-about-radarr-and-sonarr}
@@ -68,7 +68,7 @@ acquisition:
 
 `url` 和 `api_key` 是应用自己的。两边的 API 密钥都在 **Settings > General** 里。`check_every_secs` 表示 zurg 多久问一次它们想要什么。每次轮询只发一个请求来获取列表。两个源共用同一批索引器。
 
-`library_path` 是应用看到 zurg 的 `__magic__` 目录的位置。zurg 需要它把 Radarr 的文件夹转换成 `__magic__` 里的一个位置。按上面的配置，Radarr 保存在 `/mnt/zurg/__magic__/movies/Heat (1995)` 的电影，会被放到 zurg 的 `__magic__` 里的 `movies/Heat (1995)`。`Z:\__magic__` 这样的 Windows 路径也是同样的道理。只有当应用和 zurg 运行在同一台主机上，并且能看到 zurg 挂载的位置时，才可以不写 `library_path`。
+`library_path` 是应用看到 zurg 的 `__magic__` 目录的位置。zurg 需要它把 Radarr 的文件夹转换成 `__magic__` 里的一个位置。按上面的配置，Radarr 保存在 `/mnt/zurg/__magic__/movies/Heat (1995)` 的电影，会被放到 zurg 的 `__magic__` 里的 `movies/Heat (1995)`。`Z:\__magic__` 这样的 Windows 路径也是同样的道理。只有当应用和 zurg 运行在同一台主机上，并且在 zurg 挂载的同一路径下看到该挂载时，才可以不写 `library_path`。
 
 `concurrency` 表示 zurg 同时处理多少个标题，默认是 8。列表很大也没关系，用默认值就行，只是会慢一些。
 

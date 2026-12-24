@@ -44,7 +44,7 @@ Gib diese Liste an alle weiter, die deine App bauen. Die eigene API-Referenz von
 
 ## Schritt 1. rex installieren {#step-1-install-rex}
 
-**Was es macht.** Lädt rex nach `~/rex` (`$HOME\rex` unter Windows) herunter und startet es als Dienst, mit allem, was die späteren Schritte brauchen. Die Schritte danach brauchen keinen Neustart; nur die optionalen Abschnitte weiter unten.
+**Was es macht.** Lädt rex nach `~/rex` (`$HOME\rex` unter Windows) herunter und startet es als Dienst, mit allem, was die späteren Schritte brauchen. Die folgenden Schritte brauchen keinen Neustart; nur die optionalen Abschnitte weiter unten tun das.
 
 **Warum es wichtig ist.** rex ist das, womit deine Plex-Apps sprechen. Der erste Start legt `rex.db` an, darin stehen deine Bibliotheken, alles, was deine App sendet, und dein Wiedergabeverlauf.
 
@@ -68,16 +68,16 @@ tar -xf "rex-$tag-windows-amd64.zip" --strip-components=1; Remove-Item "rex-$tag
 ```
 +++
 
-Dies holt die neueste Version von rex für deinen Rechner, meist einen Nightly-Build.
+Das holt die neueste Version von rex für deinen Rechner, meist eine Nightly.
 
-Ermittle die LAN-IP von rex, also seine Adresse in deinem Heimnetz. Unter Linux gibt `hostname -I` mehrere aus: nimm die aus deinem Heimnetz, nicht eine, die mit `172.17.` (Docker) oder `100.` (Tailscale) beginnt. Unter macOS liefert `ipconfig getifaddr en0` sie (`en1`, falls das nichts ausgibt). Unter Windows steht sie in der Ausgabe von `ipconfig` als **IPv4-Adresse** unter deinem WLAN- oder Ethernet-Adapter. **Diese Seite schreibt überall `192.168.1.20`: setze deine eigene Adresse an diese Stelle.** Plex-Apps, deine App und deine eigenen Befehle erreichen rex dort.
+Ermittle die LAN-IP von rex, also seine Adresse in deinem Heimnetz. Unter Linux gibt `hostname -I` mehrere aus: nimm die aus deinem Heimnetz, nicht eine, die mit `172.17.` (Docker) oder `100.` (Tailscale) beginnt. Unter macOS liefert `ipconfig getifaddr en0` sie (`en1`, falls das nichts ausgibt). Unter Windows steht sie in `ipconfig` als **IPv4-Adresse** unter deinem WLAN- oder Ethernet-Adapter. **Diese Seite schreibt überall `192.168.1.20`: setze deine eigene Adresse an diese Stelle.** Dort erreichen Plex-Apps, deine App und deine eigenen Befehle rex.
 
-**Läuft Plex Media Server auf demselben Rechner?** Beende den Startbefehl von rex unten mit `--port 32500` und verwende `32500` überall dort, wo ein Befehl oder eine Einstellung `32400` nennt, auch in der Windows-Firewall-Regel. Plex belegt bereits Port 32400 und die Ports, über die Apps Server finden. Auf einem anderen Port überlässt rex diese Aufgaben Plex. Deine Apps listen dann zwei Server mit dem Namen des Rechners auf: rex ist der, der mit dir geteilt wird, daneben steht der Name des neuen Kontos. Sobald rex mit seinem Plex-Konto verbunden ist ([Schritt 3](#step-3-add-it-to-a-plex-account)), kannst du es umbenennen: Melde dich bei Plex mit diesem Konto an, öffne in rex die **Settings**, dann **General**, ändere **Friendly name** und speichere, danach starte rex wie unten neu. Die Plex-Apps zeigen es nach dem Neustart unter dem neuen Namen an.
+**Läuft Plex Media Server auf demselben Rechner?** Hänge an den Startbefehl von rex unten `--port 32500` an und verwende `32500` überall, wo ein Befehl oder eine Einstellung `32400` nennt, auch in der Windows-Firewall-Regel. Plex belegt schon Port 32400 und die Ports, über die Apps Server finden. Auf einem anderen Port überlässt rex diese Ports Plex. Deine Apps listen dann zwei Server mit dem Namen des Rechners: rex ist der, der mit dir geteilt wird, daneben der Name des neuen Kontos. Sobald rex auf seinem Plex-Konto ist ([Schritt 3](#step-3-add-it-to-a-plex-account)), kannst du es umbenennen: Melde dich bei Plex als dieses Konto an, öffne in rex **Settings**, **General**, ändere **Friendly name** und speichere, dann starte rex wie unten neu. Die Plex-Apps zeigen es nach dem Neustart unter dem neuen Namen.
 
-Nun machen wir daraus einen Dienst:
+Jetzt machen wir daraus einen Dienst:
 
 +++ Linux
-Erstelle `~/.config/systemd/user/rex.service`:
+Lege `~/.config/systemd/user/rex.service` an:
 
 ```bash
 mkdir -p ~/.config/systemd/user
@@ -107,9 +107,9 @@ sudo loginctl enable-linger "$USER"
 journalctl --user -u rex -f
 ```
 
-Der **Startbefehl** von rex ist die Zeile `ExecStart`, Schlüssel gehören in `~/rex/rex.env`, eine Zeile `NAME=value` pro Eintrag. Nach einer Änderung startet `systemctl --user daemon-reload && systemctl --user restart rex` rex neu. `journalctl --user -u rex -f` zeigt sein Protokoll. `loginctl enable-linger` sorgt dafür, dass rex auch nach dem Abmelden weiterläuft.
+Der **Startbefehl** von rex ist die Zeile `ExecStart`, Schlüssel gehören in `~/rex/rex.env`, eine Zeile `NAME=value` pro Eintrag. Nach einer Änderung startet `systemctl --user daemon-reload && systemctl --user restart rex` rex neu. `journalctl --user -u rex -f` zeigt sein Protokoll. `loginctl enable-linger` sorgt dafür, dass rex weiterläuft, wenn du dich abmeldest.
 +++ macOS
-`run.sh` startet rex in seinem Ordner, und ein LaunchAgent startet `run.sh` beim Anmelden:
+`run.sh` startet rex in seinem Ordner, und ein LaunchAgent startet `run.sh`, wenn du dich anmeldest:
 
 ```bash
 cp ~/rex/examples/run.sh.example ~/rex/run.sh
@@ -129,11 +129,11 @@ launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log
 ```
 
-Der **Startbefehl** von rex steht in der letzten Zeile von `~/rex/run.sh`, Schlüssel gehören in `~/rex/rex.env`, eine Zeile `NAME=value` pro Eintrag. Nach einer Änderung startet `launchctl kickstart -k gui/$(id -u)/com.rex` rex neu. `tail -f ~/rex/rex.log` zeigt sein Protokoll.
+Der **Startbefehl** von rex ist die letzte Zeile von `~/rex/run.sh`, Schlüssel gehören in `~/rex/rex.env`, eine Zeile `NAME=value` pro Eintrag. Nach einer Änderung startet `launchctl kickstart -k gui/$(id -u)/com.rex` rex neu. `tail -f ~/rex/rex.log` zeigt sein Protokoll.
 
-rex läuft, solange du am Mac angemeldet bist. Für einen Mac, der sich selbst neu startet, aktiviere die automatische Anmeldung (**Systemeinstellungen**, **Benutzer und Gruppen**). Ist die macOS-Firewall aktiv, erlaube rex, wenn macOS danach fragt, oder füge `~/rex/rex` unter **Optionen** der Firewall hinzu.
+rex läuft, solange du am Mac angemeldet bist. Startet sich der Mac von selbst neu, aktiviere die automatische Anmeldung (**Systemeinstellungen**, **Benutzer:innen & Gruppen**). Ist die macOS-Firewall aktiv, erlaube rex, wenn macOS danach fragt, oder füge `~/rex/rex` unter **Optionen** der Firewall hinzu.
 +++ Windows
-Öffne PowerShell **als Administrator** und wechsle mit `cd $HOME\rex` in den Ordner von rex. Erstelle zuerst `run.cmd`, das rex in seinem Ordner startet und sein Protokoll nach `rex.log` schreibt. Der Editor bietet an, die Datei anzulegen:
+Öffne PowerShell **als Administrator** und wechsle mit `cd $HOME\rex` in den Ordner von rex. Lege zuerst `run.cmd` an, die rex in seinem Ordner startet und sein Protokoll in `rex.log` schreibt. Der Editor bietet an, die Datei anzulegen:
 
 ```powershell
 notepad run.cmd
@@ -145,14 +145,14 @@ cd /d "%~dp0"
 rex.exe 2>> rex.log
 ```
 
-Speichere sie. Danach lässt du dein Netzwerk durch die Windows-Firewall zum Port von rex und zu den beiden Erkennungsports zu, und Windows startet rex ab dem Systemstart im Hintergrund, ob du angemeldet bist oder nicht:
+Speichere sie. Dann lässt du dein Netzwerk durch die Windows-Firewall zum Port von rex und zu den beiden Erkennungsports zu und lässt Windows rex ab dem Start im Hintergrund ausführen, ob du angemeldet bist oder nicht:
 
 ```powershell
 New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName "rex discovery" -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute "$HOME\rex\run.cmd") -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
@@ -161,9 +161,18 @@ Get-Content rex.log -Wait
 
 Der **Startbefehl** von rex ist die Zeile `rex.exe` in `run.cmd`, Schlüssel gehören darüber, eine Zeile `set NAME=value` pro Eintrag. Nach einer Änderung startet `Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex` in PowerShell als Administrator rex neu. `Get-Content $HOME\rex\rex.log -Wait` zeigt sein Protokoll.
 
-Hast du rex von Hand in PowerShell gestartet? Dann liegt sein Protokoll nur in diesem Fenster, es gibt keine `rex.log`, und nach einem Neustart startet nichts rex. rex hält seine Datenbank und seine Zuordnung im Ordner, aus dem es gestartet wird. Ein rex, das aus einem anderen Ordner startet, ist daher ein neuer, nicht zugeordneter Server. Beende es mit Strg+C und starte es dann aus dem Ordner von rex mit denselben Optionen neu oder, besser, richte die oben beschriebene Aufgabe ein.
+Hast du rex von Hand in PowerShell gestartet? Dann steht sein Protokoll nur in diesem Fenster, es gibt keine `rex.log`, und nach einem Neustart startet es keine Aufgabe. rex hält Datenbank und Zuordnung in dem Ordner, aus dem es gestartet wird. Ein rex aus einem anderen Ordner ist deshalb ein neuer, nicht zugeordneter Server. Beende es mit Strg+C und starte es dann aus dem Ordner von rex mit denselben Flags neu, besser ist aber die Aufgabe oben.
 
-rex läuft ohne Fenster, es gibt also nichts, was man versehentlich schließen könnte: Windows startet es eine Minute nach dem Hochfahren, ob jemand angemeldet ist oder nicht, und der zweite Auslöser startet es innerhalb von 5 Minuten erneut, falls es doch einmal stoppt. Hast du rex mit der älteren Aufgabe eingerichtet, die es beim Anmelden in einem Fenster startet? Entferne sie zuerst, in PowerShell als Administrator mit `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, und führe dann den Block oben aus. Gib in PowerShell überall, wo diese Seite `curl` schreibt, `curl.exe` ein: Das `curl` von Windows PowerShell ist ein anderer Befehl.
+rex läuft ohne Fenster, dadurch gibt es nichts, was man aus Versehen schließen könnte: Windows startet es eine Minute nach dem Hochfahren, ob jemand angemeldet ist oder nicht, und der zweite Auslöser startet es innerhalb von 5 Minuten erneut, falls es jemals stoppt. Hast du rex mit der älteren Aufgabe eingerichtet, die es beim Anmelden in einem Fenster startete? Entferne diese zuerst, in PowerShell als Administrator, mit `Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex`, und führe dann den Block oben aus.
+
+`-Priority 4` lässt rex als normales Programm laufen. Ohne diese Einstellung gibt Windows einer Aufgabe niedrige Priorität und nimmt ihr zuerst den Speicher weg. Dann kann Plex ins Stocken geraten, obwohl der PC noch freien Speicher hat. Eine Aufgabe, die aus einer älteren Version dieser Seite stammt, hat diese Einstellung nicht. Setze sie einmal, in PowerShell als Administrator. Die zweite Zeile startet rex neu:
+
+```powershell
+$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex
+```
+
+Gibt diese Seite `curl` an, schreibe in PowerShell `curl.exe`: Das eigene `curl` von Windows PowerShell ist ein anderer Befehl.
 +++
 
 **Was du sehen solltest.** Unter den ersten Zeilen:

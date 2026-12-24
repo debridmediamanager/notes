@@ -412,7 +412,7 @@ Set-Content "$wdir\start-zurg.cmd" "@echo off`ncd /d $wdir`nzurg.exe --config co
 $action    = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $wdir\start-zurg.cmd"
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName "zurg"
@@ -426,6 +426,16 @@ Two traps measured on this box:
 - **`Get-PSDrive` in one window does not falsify the mount.** The drive is visible to processes in the *same logon session* — your desktop apps — not to every PowerShell you happen to open. If `Z:` is missing in a window, check where that window's session came from before concluding the mount died.
 
 If you do not need Explorer at all — a headless box, or clients that speak HTTP — none of this matters: run zurg however you like and point things at `http://localhost:9999/dav/` or the endpoints. The session rule only governs the drive letter.
+
+### Raise the priority of an older task
+
+`-Priority 4` runs zurg and its rclone as normal programs. Without it Windows gives a task low priority and takes its memory away first, and playback can then stall while the PC still has memory free. A task you made from an older version of this page, or that `zurg setup` made with a zurg older than nightly 2026.12.25, lacks it. Updating zurg does not change the task. Set it once, in PowerShell as administrator:
+
+```powershell
+Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }
+```
+
+It takes effect the next time zurg starts, so restart zurg when nothing is playing.
 
 ## Reaching zurg from another machine
 

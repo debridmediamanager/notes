@@ -358,7 +358,7 @@ Gib dem Container ein einziges Volume, das zurgs gesamten Mount enthält. Greife
 
 Ein manueller Import mit **Hardlink/Copy Files** kopiert ebenfalls. Wähle **Move Files**.
 
-### Den Parent des Mounts binden, nicht den Mountpoint {#bind-the-mounts-parent-not-the-mountpoint}
+### Den übergeordneten Ordner des Mounts binden, nicht den Mountpoint {#bind-the-mounts-parent-not-the-mountpoint}
 
 Das ist der Punkt, der dich einen ganzen Nachmittag kostet. Außerdem ist es das einzige Volume, das der Abschnitt oben verlangt. Ein Neustart von zurg hängt `/mnt/zurg_usenet` aus und mountet es wieder. Ein Container, der **den Mountpoint selbst** eingebunden hat, behält die FUSE-Verbindung, mit der er gestartet wurde, und die ist jetzt tot. Jeder Lesezugriff liefert dann `Socket not connected`. Und weil beide Clients vor einem Grab den freien Speicher im Root-Ordner prüfen, werden *alle Releases stillschweigend abgelehnt*:
 
@@ -393,7 +393,7 @@ Das Petabyte kommt daher, dass zurg ein virtuelles Dateisystem meldet und keine 
 
 Füg eine Sache hinzu, hol sie manuell und verfolge sie bis zum Schluss. Alles unten ist ein echter Abruf mit dem oben beschriebenen Setup.
 
-### Grab it
+### Grabben {#grab-it}
 
 Öffne einen Film (oder eine Folge), klicke auf **Interactive Search** und wähle ein Release aus.
 

@@ -113,7 +113,7 @@ Clé d'exemple : la vôtre sera différente. Le fichier survit aux redémarrages
 
 **Si vous avez défini `api_key` vous-même**, elle se trouve dans `config.yml` et aucun fichier n'est écrit.
 
-**Ce point d'accès est en dehors de l'authentification de base de zurg.** Les \*arrs s'authentifient auprès d'un client de téléchargement à leur façon, et leur couche HTTP transforme un 401 de l'authentification de base en « unable to connect », sans aucune information exploitable. C'est pourquoi zurg exempte volontairement `/api/v2`. La clé API est à elle seule le verrou. Traitez ce port comme le reste de zurg : sur un réseau de confiance, ou derrière quelque chose qui l'est.
+**Ce point d'accès est en dehors de l'authentification de base de zurg.** Les \*arrs s'authentifient auprès d'un client de téléchargement à la façon propre à ce client, et leur couche HTTP transforme un 401 de l'authentification de base en « unable to connect », sans aucune information exploitable. C'est pourquoi zurg exempte volontairement `/api/v2`. La clé API est à elle seule le verrou. Traitez ce port comme le reste de zurg : sur un réseau de confiance, ou derrière quelque chose qui l'est.
 
 Trois façons de présenter la clé, toutes acceptées :
 
@@ -123,7 +123,7 @@ Trois façons de présenter la clé, toutes acceptées :
 
 ## 3. Vérifier qu'elle répond {#3-prove-it-answers}
 
-Commence par ça, avant de toucher à Sonarr. Dix secondes suffisent, et ça te permet de savoir tout de suite si le problème vient de zurg ou du \*arr.
+Commence par ça, avant de toucher à Sonarr. Dix secondes suffisent, et ça te permet, pour toute la suite de la configuration, de savoir si le problème vient de zurg ou du \*arr.
 
 +++ Linux et macOS
 
@@ -671,7 +671,7 @@ zurg n'interroge pas le `checkcached` de TorBox ni les autres recherches de cach
 |---|---|
 | "Unable to connect to qBittorrent" | zurg n'est pas joignable à cet hôte et ce port, ou quelque chose devant lui a répondu avec un code autre que 200. Vérifiez `qbittorrent.enabled` : tant que c'est désactivé, `/api/v2` renvoie simplement une 404. Sous Docker, vérifiez que vous n'avez pas utilisé `localhost` ni le nom d'hôte seul. |
 | Le test passe, mais les grabs échouent avec *Download client failed to add torrent* | Le client a bien joint zurg, et zurg a refusé l'ajout. zurg journalise chaque refus : cherchez `qBittorrent: refusing` dans le log. La ligne indique la raison et chaque compte sur lequel l'ajout a été tenté. |
-| `every account that takes torrents refused or timed out` dans le log de zurg | Aucun compte n'a accepté la release. Si le message mentionne une limite de débit alors que vous vous attendiez à un compte en bonne santé, comptez les *autres* instances de zurg utilisant le même token : sur ce rig, le premier grab a échoué exactement de cette façon, pendant qu'une seconde instance de zurg sur le même compte Real-Debrid parcourait une grosse bibliothèque, les deux partageant le même quota d'API. |
+| `every account that takes torrents refused or timed out` dans le log de zurg | Aucun compte n'a accepté la release. Si le message mentionne une limite de débit alors que vous vous attendiez à un compte en bonne santé, comptez les *autres* instances de zurg utilisant le même token : sur cette installation, le premier grab a échoué exactement de cette façon, pendant qu'une seconde instance de zurg sur le même compte Real-Debrid parcourait une grosse bibliothèque, les deux partageant le même quota d'API. |
 | "Category … does not exist" | Le client ne l'a pas encore créée. Cliquez sur **Test** dans le download client : cela crée la catégorie dans zurg. |
 | Un grab reste *Downloading* très longtemps | Le compte est vraiment en train de le télécharger. La file affiche le débit et le temps restant du compte lorsqu'il les fournit ; une release sans seeds affiche zéro pour les deux, ce qui n'est pas une erreur. |
 | Une release terminée reste dans la file avec un avertissement | Soit le client a décidé de ne pas l'importer (une mise à niveau que le profil refuse), soit tous les comptes l'ont refusée. La ligne de la file indique la raison. Elle ne disparaît pas toute seule : supprimez-la à la main, et utilisez *Blocklist and Search* si la release est mauvaise. |

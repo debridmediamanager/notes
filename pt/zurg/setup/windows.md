@@ -384,13 +384,13 @@ Uma letra de unidade pertence à sessão de logon que a montou. Na prática, na 
 
 | Como o zurg foi iniciado | A montagem |
 |---|---|
-| Uma janela do PowerShell que você abriu | `Z:` no seu desktop |
-| SSH (`ssh you@machine … zurg.exe`) | Funciona, serve, **invisível no desktop**: a sessão de logon do SSH não é a sua |
-| `Invoke-CimMethod Win32_Process Create` a partir do SSH | Igual: o novo processo herda a sessão de logon de quem chamou |
-| PsExec `-i 1` | Processo na sessão interativa, mas em uma **sessão de logon própria**: a montagem continua invisível para o desktop |
-| **Uma tarefa agendada interativa** | **`Z:` no seu desktop** |
+| Uma janela do PowerShell que você abriu | `Z:` na sua área de trabalho |
+| SSH (`ssh you@machine … zurg.exe`) | Funciona, serve arquivos, **invisível na área de trabalho** — a sessão de logon do SSH não é a sua |
+| `Invoke-CimMethod Win32_Process Create` a partir do SSH | Igual — o novo processo herda a sessão de logon de quem o chamou |
+| PsExec `-i 1` | Processo na sessão interativa, mas em uma **sessão de logon própria** — a montagem continua invisível para a área de trabalho |
+| **Uma tarefa agendada interativa** | **`Z:` na sua área de trabalho** |
 
-O `zurg setup` cria automaticamente a tarefa interativa que funciona. Gerencie-a a partir do diretório do zurg:
+`zurg setup` cria automaticamente a tarefa interativa que funciona. Gerencie-a a partir do diretório do zurg:
 
 ```powershell
 .\zurg.exe service status
@@ -400,9 +400,9 @@ O `zurg setup` cria automaticamente a tarefa interativa que funciona. Gerencie-a
 .\zurg.exe service uninstall
 ```
 
-Parar e reiniciar pedem ao zurg que encerre com calma primeiro, para que o processo filho rclone libere a unidade. O `uninstall` remove a tarefa, mas mantém o binário, a configuração, os dados, os logs e o cache.
+Parar e reiniciar pedem ao zurg que encerre com calma primeiro, para que o processo filho do rclone libere a unidade. `uninstall` remove a tarefa, mas mantém o binário, a configuração, os dados, os logs e o cache.
 
-O equivalente manual é uma tarefa agendada que roda como você, somente quando você estiver logado:
+O equivalente manual é uma tarefa agendada que roda como você, somente quando você estiver conectado:
 
 ```powershell
 $wdir = "C:\Users\you\zurg"
@@ -411,20 +411,30 @@ Set-Content "$wdir\start-zurg.cmd" "@echo off`ncd /d $wdir`nzurg.exe --config co
 $action    = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $wdir\start-zurg.cmd"
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName "zurg"
 ```
 
-Um **gatilho de logon** (`New-ScheduledTaskTrigger -AtLogOn`) em vez de `-Once` faz ela voltar após reiniciar. `ExecutionTimeLimit ([TimeSpan]::Zero)` é importante: sem ele o Task Scheduler mata a tarefa depois de 72 horas.
+Um **gatilho de logon** (`New-ScheduledTaskTrigger -AtLogOn`), em vez de `-Once`, faz a tarefa voltar após a reinicialização. `ExecutionTimeLimit ([TimeSpan]::Zero)` é importante — sem ele, o Agendador de Tarefas encerra a tarefa depois de 72 horas.
 
-Duas armadilhas que medi nesta máquina:
+Duas armadilhas medidas nesta máquina:
 
-- **Um console com `-NoExit` trava o slot da tarefa.** Se o launcher deixar uma janela aberta depois que o zurg para, o agendador considera a tarefa ainda em execução, e todo `Start-ScheduledTask` seguinte é recusado com `0x800710E0`. Rode `Stop-ScheduledTask zurg` antes de iniciar de novo, ou execute o binário diretamente como acima, para que a tarefa termine quando o zurg terminar.
-- **Um `Get-PSDrive` em uma janela não invalida a montagem.** A unidade fica visível para processos na *mesma sessão de logon*, ou seja, seus apps do desktop, e não para todo PowerShell que você abrir. Se o `Z:` sumir em uma janela, veja de onde veio a sessão dessa janela antes de concluir que a montagem caiu.
+- **Um console com `-NoExit` trava o slot da tarefa.** Se o inicializador deixar uma janela aberta depois que o zurg parar, o agendador considera a tarefa ainda em execução e todo `Start-ScheduledTask` seguinte é recusado com `0x800710E0`. Execute `Stop-ScheduledTask zurg` antes de iniciá-la de novo, ou rode o binário diretamente, como acima, para que a tarefa termine quando o zurg terminar.
+- **`Get-PSDrive` em uma janela não prova que a montagem caiu.** A unidade fica visível para os processos da *mesma sessão de logon* — seus aplicativos de área de trabalho — e não para todo PowerShell que você abrir. Se `Z:` não aparecer em uma janela, verifique de onde veio a sessão dessa janela antes de concluir que a montagem morreu.
 
-Se você não precisa do Explorer de jeito nenhum (uma máquina sem tela, ou clientes que falam HTTP), nada disso importa: rode o zurg do jeito que preferir e aponte as coisas para `http://localhost:9999/dav/` ou para os endpoints. A regra de sessão só vale para a letra da unidade.
+Se você não precisa do Explorer de jeito nenhum — uma máquina sem interface gráfica, ou clientes que falam HTTP —, nada disso importa: execute o zurg como preferir e aponte as coisas para `http://localhost:9999/dav/` ou para os endpoints. A regra de sessão só governa a letra da unidade.
+
+### Aumentar a prioridade de uma tarefa mais antiga {#raise-the-priority-of-an-older-task}
+
+`-Priority 4` faz o zurg e o seu rclone rodarem como programas normais. Sem ele, o Windows dá prioridade baixa a uma tarefa e tira a memória dela primeiro, e a reprodução pode travar mesmo com memória livre no PC. Uma tarefa criada a partir de uma versão antiga desta página, ou que o `zurg setup` criou com um zurg anterior ao nightly 2026.12.25, não tem esse parâmetro. Atualizar o zurg não muda a tarefa. Defina-o uma vez, no PowerShell como administrador:
+
+```powershell
+Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }
+```
+
+Ele passa a valer na próxima vez que o zurg iniciar, então reinicie o zurg quando nada estiver em reprodução.
 
 ## Acessando o zurg de outra máquina {#reaching-zurg-from-another-machine}
 

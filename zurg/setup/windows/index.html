@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850947325696">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443699589">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -44,12 +44,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850947325696" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851443699589" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850947325696" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443699589" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850947325696" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850947325696" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443699589" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443699589" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -840,7 +840,7 @@ Set-Content &quot;$wdir\start-zurg.cmd&quot; &quot;@echo off`ncd /d $wdir`nzurg.
 $action    = New-ScheduledTaskAction -Execute &quot;cmd.exe&quot; -Argument &quot;/c $wdir\start-zurg.cmd&quot;
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName &quot;zurg&quot; -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName &quot;zurg&quot;</code></pre>
@@ -852,6 +852,12 @@ Start-ScheduledTask -TaskName &quot;zurg&quot;</code></pre>
 <li><strong><code translate="no" v-pre>Get-PSDrive</code> in one window does not falsify the mount.</strong> The drive is visible to processes in the <em>same logon session</em> — your desktop apps — not to every PowerShell you happen to open. If <code translate="no" v-pre>Z:</code> is missing in a window, check where that window&#x27;s session came from before concluding the mount died.</li>
 </ul>
 <p>If you do not need Explorer at all — a headless box, or clients that speak HTTP — none of this matters: run zurg however you like and point things at <code translate="no" v-pre>http://localhost:9999/dav/</code> or the endpoints. The session rule only governs the drive letter.</p>
+<h3 id="raise-the-priority-of-an-older-task">Raise the priority of an older task</h3>
+<p><code translate="no" v-pre>-Priority 4</code> runs zurg and its rclone as normal programs. Without it Windows gives a task low priority and takes its memory away first, and playback can then stall while the PC still has memory free. A task you made from an older version of this page, or that <code translate="no" v-pre>zurg setup</code> made with a zurg older than nightly 2026.12.25, lacks it. Updating zurg does not change the task. Set it once, in PowerShell as administrator:</p>
+<div id="raise-the-priority-of-an-older-task-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }</code></pre>
+</doc-codeblock></div>
+<p>It takes effect the next time zurg starts, so restart zurg when nothing is playing.</p>
 <h2 id="reaching-zurg-from-another-machine">Reaching zurg from another machine</h2>
 <p>Programs on this PC reach zurg at <code translate="no" v-pre>localhost</code>. Windows Firewall keeps everything else on your network out until you let it in. For Sonarr, Radarr, a media server or a browser on another machine, run this once in PowerShell as administrator (with another <code translate="no" v-pre>port:</code> in <code translate="no" v-pre>config.yml</code>, use that number):</p>
 <div id="reaching-zurg-from-another-machine-code-1" class="codeblock-wrapper"><doc-codeblock>

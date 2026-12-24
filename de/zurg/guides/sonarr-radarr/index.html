@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850947348968">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443729582">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.850947348968" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851443729582" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.850947348968" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851443729582" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.850947348968" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.850947348968" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851443729582" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851443729582" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -900,7 +900,7 @@ $ ls -d /mnt/zurg_usenet/__magic__/tv /mnt/zurg_usenet/__magic__/movies
 <p>Der Kernel verweigert das Umbenennen im Container. Sonarr und Radarr kopieren dann die Datei und löschen das Original, ohne Bescheid zu sagen. Jeder Import lädt dann das komplette Release aus deinem Account und schreibt es auf zurgs Speicher. Der Import klappt trotzdem. Er ist nur langsam. Eine 1.46 GB große Episode hat so 50 Sekunden und 2.9 GB Traffic gebraucht. Mit einem Volume waren es eine Sekunde und gar nichts gelesen.</p>
 <p>Gib dem Container ein einziges Volume, das zurgs gesamten Mount enthält. Greife über dieses Volume auf den Download-Ordner und die Root-Ordner zu. Der Bind im nächsten Abschnitt macht genau das. Ein remote path mapping oder <code translate="no" v-pre>complete_dir</code> zeigt den Client dann auf <code translate="no" v-pre>__all__</code> innerhalb desselben Volumes.</p>
 <p>Ein manueller Import mit <strong>Hardlink/Copy Files</strong> kopiert ebenfalls. Wähle <strong>Move Files</strong>.</p>
-<h3 id="bind-the-mounts-parent-not-the-mountpoint">Den Parent des Mounts binden, nicht den Mountpoint</h3>
+<h3 id="bind-the-mounts-parent-not-the-mountpoint">Den übergeordneten Ordner des Mounts binden, nicht den Mountpoint</h3>
 <p>Das ist der Punkt, der dich einen ganzen Nachmittag kostet. Außerdem ist es das einzige Volume, das der Abschnitt oben verlangt. Ein Neustart von zurg hängt <code translate="no" v-pre>/mnt/zurg_usenet</code> aus und mountet es wieder. Ein Container, der <strong>den Mountpoint selbst</strong> eingebunden hat, behält die FUSE-Verbindung, mit der er gestartet wurde, und die ist jetzt tot. Jeder Lesezugriff liefert dann <code translate="no" v-pre>Socket not connected</code>. Und weil beide Clients vor einem Grab den freien Speicher im Root-Ordner prüfen, werden <em>alle Releases stillschweigend abgelehnt</em>:</p>
 <div id="bind-the-mounts-parent-not-the-mountpoint-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">FreeSpaceSpecification: Socket not connected</code></pre>
@@ -924,7 +924,7 @@ zurg{PGSq4}:    1.0P     0  1.0P   0% /mnt/zurg_usenet</code></pre>
 <p>Das Petabyte kommt daher, dass zurg ein virtuelles Dateisystem meldet und keine Festplatte. Das ist so gewollt, denn genau das erfüllt die Prüfung des freien Speichers beim *arr.</p>
 <h2 id="9-watch-one-grab-go-through">9. Einen Grab einmal durchlaufen sehen</h2>
 <p>Füg eine Sache hinzu, hol sie manuell und verfolge sie bis zum Schluss. Alles unten ist ein echter Abruf mit dem oben beschriebenen Setup.</p>
-<h3 id="grab-it">Grab it</h3>
+<h3 id="grab-it">Grabben</h3>
 <p>Öffne einen Film (oder eine Folge), klicke auf <strong>Interactive Search</strong> und wähle ein Release aus.</p>
 <figure class="content-center">
     <img src="../../../assets/sonarr-radarr/60-radarr-interactive-search.webp" alt="Radarr's interactive search results" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />

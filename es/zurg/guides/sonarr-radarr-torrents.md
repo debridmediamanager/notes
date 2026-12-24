@@ -192,7 +192,7 @@ PS> curl.exe -s -o NUL -w "%{http_code}\n" -H "Authorization: Bearer wrongkey" "
 
 Ambas formas de URL funcionan, así que cualquiera sirve en el campo **URL Base** del cliente:
 
-| Ruta | URL Base in Sonarr / Radarr | Responde |
+| Ruta | URL Base en Sonarr / Radarr | Responde |
 |---|---|---|
 | `/api/v2/…` | *(déjalo vacío)* | sí |
 | `/qbittorrent/api/v2/…` | `/qbittorrent` | sí |

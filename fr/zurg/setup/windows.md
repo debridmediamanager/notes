@@ -381,17 +381,17 @@ Pour la partie client (Sonarr, Radarr, catégories, dossiers racines sous `Z:\__
 
 ## Le faire tourner en continu : les règles de session {#keeping-it-running-the-session-rules}
 
-Une lettre de lecteur appartient à la session de connexion qui l'a montée. En pratique, sur la machine où cette page a été capturée :
+Une lettre de lecteur appartient à la session d'ouverture de session qui l'a montée. Concrètement, sur la machine où cette page a été capturée :
 
 | Comment zurg a été lancé | Le montage |
 |---|---|
-| Une fenêtre PowerShell que tu as ouverte | `Z:` sur ton bureau |
-| SSH (`ssh you@machine … zurg.exe`) | Fonctionne, sert les fichiers, **invisible sur le bureau** : la session de connexion SSH n'est pas la tienne |
-| `Invoke-CimMethod Win32_Process Create` depuis SSH | Idem : le nouveau processus hérite de la session de connexion de l'appelant |
-| PsExec `-i 1` | Processus sur la session interactive, mais dans sa **propre session de connexion** : le montage reste invisible pour le bureau |
-| **Une tâche planifiée interactive** | **`Z:` sur ton bureau** |
+| Une fenêtre PowerShell que vous avez ouverte | `Z:` sur votre bureau |
+| SSH (`ssh you@machine … zurg.exe`) | Fonctionne, sert les fichiers, **invisible sur le bureau** : la session d'ouverture de session SSH n'est pas la vôtre |
+| `Invoke-CimMethod Win32_Process Create` depuis SSH | Idem : le nouveau processus hérite de la session d'ouverture de session de l'appelant |
+| PsExec `-i 1` | Processus sur la session interactive, mais dans sa **propre** session d'ouverture de session : le montage reste invisible pour le bureau |
+| **Une tâche planifiée interactive** | **`Z:` sur votre bureau** |
 
-`zurg setup` crée automatiquement la tâche interactive qui fonctionne. Gère-la depuis le répertoire de zurg :
+`zurg setup` crée automatiquement la tâche interactive qui fonctionne. Gérez-la depuis le répertoire de zurg :
 
 ```powershell
 .\zurg.exe service status
@@ -401,9 +401,9 @@ Une lettre de lecteur appartient à la session de connexion qui l'a montée. En 
 .\zurg.exe service uninstall
 ```
 
-Stop et restart demandent d'abord à zurg de s'arrêter proprement, pour que son enfant rclone libère le lecteur. `uninstall` supprime la tâche mais laisse le binaire, la configuration, les données, les journaux et le cache.
+Les commandes stop et restart demandent d'abord à zurg de s'arrêter proprement, afin que son processus enfant rclone libère le lecteur. `uninstall` supprime la tâche mais conserve le binaire, la configuration, les données, les journaux et le cache.
 
-L'équivalent manuel est une tâche planifiée qui tourne sous ton nom uniquement quand tu es connecté :
+L'équivalent manuel est une tâche planifiée qui s'exécute sous votre compte, uniquement lorsque vous êtes connecté :
 
 ```powershell
 $wdir = "C:\Users\you\zurg"
@@ -412,20 +412,30 @@ Set-Content "$wdir\start-zurg.cmd" "@echo off`ncd /d $wdir`nzurg.exe --config co
 $action    = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $wdir\start-zurg.cmd"
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName "zurg"
 ```
 
-Un **déclencheur à la connexion** (`New-ScheduledTaskTrigger -AtLogOn`) à la place de `-Once` fait redémarrer la tâche après un redémarrage. `ExecutionTimeLimit ([TimeSpan]::Zero)` est important : sans lui, le Planificateur de tâches tue la tâche au bout de 72 heures.
+Un **déclencheur à l'ouverture de session** (`New-ScheduledTaskTrigger -AtLogOn`) à la place de `-Once` fait redémarrer la tâche après un redémarrage. `ExecutionTimeLimit ([TimeSpan]::Zero)` est important : sans lui, le Planificateur de tâches arrête la tâche au bout de 72 heures.
 
-Deux pièges mesurés sur cette machine :
+Deux pièges constatés sur cette machine :
 
-- **Une console avec `-NoExit` bloque l'emplacement de la tâche.** Si le lanceur laisse une fenêtre ouverte après l'arrêt de zurg, le planificateur considère que la tâche tourne encore, et chaque `Start-ScheduledTask` suivant est refusé avec `0x800710E0`. Lance `Stop-ScheduledTask zurg` avant de la redémarrer, ou exécute le binaire directement comme ci-dessus, pour que la tâche se termine avec zurg.
-- **`Get-PSDrive` dans une fenêtre ne prouve pas que le montage a disparu.** Le lecteur n'est visible que pour les processus de la *même session de connexion* (tes applications de bureau), pas pour chaque PowerShell que tu ouvres. Si `Z:` manque dans une fenêtre, vérifie d'abord d'où vient la session de cette fenêtre avant de conclure que le montage a échoué.
+- **Une console avec `-NoExit` bloque l'emplacement de la tâche.** Si le lanceur laisse une fenêtre ouverte après l'arrêt de zurg, le planificateur considère la tâche comme encore en cours, et tous les `Start-ScheduledTask` suivants sont refusés avec `0x800710E0`. Exécutez `Stop-ScheduledTask zurg` avant de la relancer, ou lancez directement le binaire comme ci-dessus afin que la tâche se termine avec zurg.
+- **`Get-PSDrive` dans une fenêtre ne prouve pas que le montage a disparu.** Le lecteur n'est visible que pour les processus de la *même session d'ouverture de session*, c'est-à-dire vos applications de bureau, et non pour tous les PowerShell que vous ouvrez. Si `Z:` manque dans une fenêtre, vérifiez d'abord d'où vient la session de cette fenêtre avant de conclure que le montage a échoué.
 
-Si tu n'as pas besoin d'Explorer du tout (une machine sans écran, ou des clients qui parlent HTTP), rien de tout cela ne compte : lance zurg comme tu veux et pointe vers `http://localhost:9999/dav/` ou les points de terminaison. La règle de session ne concerne que la lettre de lecteur.
+Si vous n'avez pas du tout besoin de l'Explorateur (machine sans écran, ou clients qui parlent HTTP), rien de tout cela ne compte : lancez zurg comme vous voulez et pointez vos outils vers `http://localhost:9999/dav/` ou vers les points de terminaison. La règle de session ne concerne que la lettre de lecteur.
+
+### Augmenter la priorité d'une tâche plus ancienne {#raise-the-priority-of-an-older-task}
+
+`-Priority 4` fait tourner zurg et son rclone comme des programmes normaux. Sans lui, Windows donne à une tâche une priorité basse et lui retire la mémoire en premier, et la lecture peut alors se bloquer alors que le PC a encore de la mémoire libre. Une tâche créée à partir d'une ancienne version de cette page, ou par `zurg setup` avec un zurg plus ancien que nightly 2026.12.25, n'a pas ce réglage. Mettre zurg à jour ne modifie pas la tâche. Définissez-le une seule fois, dans PowerShell en tant qu'administrateur :
+
+```powershell
+Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }
+```
+
+Le réglage prend effet la prochaine fois que zurg démarre, donc redémarrez zurg quand rien n'est en cours de lecture.
 
 ## Atteindre zurg depuis une autre machine {#reaching-zurg-from-another-machine}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850947397504">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851443790834">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -45,12 +45,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../assets/favicon.png" />
-    <link href="../../resources/css/retype.css?v=4.6.0.850947397504" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851443790834" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.850947397504" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851443790834" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.850947397504" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.850947397504" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851443790834" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../resources/js/prism.js?v=4.6.0.851443790834" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -587,9 +587,9 @@
 </div>
 </retype-table>
 <h2 id="step-1-install-rex">ステップ 1. rex をインストール</h2>
-<p><strong>内容。</strong> <code translate="no" v-pre>~/rex</code>(Windows では <code translate="no" v-pre>$HOME\rex</code>)に rex をダウンロードし、後の手順に必要なものをすべて揃えてサービスとして起動します。この後の手順では再起動は不要です。再起動が必要なのは、このページ後半にあるオプションのセクションだけです。</p>
-<p><strong>重要な理由。</strong> rex は Plex アプリが通信する相手です。最初の起動時に <code translate="no" v-pre>rex.db</code> が作られ、ここにライブラリ、アプリから送られたすべてのデータ、視聴履歴が保存されます。</p>
-<p>Linux では、rex の Docker イメージを代わりに使うこともできます。<doc-anchor-trigger to="#run-rex-in-docker">Docker で rex を実行</doc-anchor-trigger> を参照してください。</p>
+<p><strong>何をするか。</strong> rex を <code translate="no" v-pre>~/rex</code>(Windows では <code translate="no" v-pre>$HOME\rex</code>)にダウンロードし、後続の手順に必要なものをすべて揃えてサービスとして起動します。この後の手順で再起動は不要です。再起動が必要になるのは、後にあるオプションのセクションだけです。</p>
+<p><strong>なぜ重要か。</strong> rex は Plex のアプリが通信する相手です。最初の起動で <code translate="no" v-pre>rex.db</code> が作られ、そこにライブラリ、アプリから送られたすべてのもの、視聴履歴が保存されます。</p>
+<p>Linux では、rex の Docker イメージを代わりに使うこともできます。<doc-anchor-trigger to="#run-rex-in-docker">Docker で rex を実行する</doc-anchor-trigger>を参照してください。</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux-and-macos">
 <template #title>Linux and macOS</template>
@@ -602,7 +602,7 @@ curl -fL &quot;https://github.com/debridmediamanager/rex/releases/download/$TAG/
 </doc-tab>
 <doc-tab v-cloak id="windows">
 <template #title>Windows</template>
-<p>PowerShell で実行します:</p>
+<p>PowerShell で次を実行します。</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">New-Item -ItemType Directory -Force $HOME\rex | Out-Null; cd $HOME\rex
 $tag = (Invoke-RestMethod 'https://api.github.com/repos/debridmediamanager/rex/releases?per_page=1')[0].tag_name
@@ -611,14 +611,14 @@ tar -xf &quot;rex-$tag-windows-amd64.zip&quot; --strip-components=1; Remove-Item
 </doc-codeblock></div>
 </doc-tab>
 </doc-tabs>
-<p>これで、お使いのマシン向けの rex の最新ビルド(通常は nightly)が取得されます。</p>
-<p>rex の LAN IP(ホームネットワーク上のアドレス)を確認します。Linux では <code translate="no" v-pre>hostname -I</code> が複数の値を表示するので、ホームネットワーク側のものを選んでください。<code translate="no" v-pre>172.17.</code> で始まるもの(Docker)や <code translate="no" v-pre>100.</code> で始まるもの(Tailscale)は除外します。macOS では <code translate="no" v-pre>ipconfig getifaddr en0</code> で表示されます(何も表示されなければ <code translate="no" v-pre>en1</code> を試してください)。Windows では <code translate="no" v-pre>ipconfig</code> を実行し、Wi-Fi または Ethernet アダプターの <strong>IPv4 Address</strong> を確認します。<strong>このページでは、ここで確認した IP を一律 <code translate="no" v-pre>192.168.1.20</code> と書いています。ご自身の IP に読み替えてください。</strong> Plex アプリ、お使いのアプリ、そしてご自身のコマンドは、この IP で rex にアクセスします。</p>
-<p><strong>同じマシンで Plex Media Server も動かしていますか?</strong> 下の起動コマンドの末尾に <code translate="no" v-pre>--port 32500</code> を付け、コマンドや設定で <code translate="no" v-pre>32400</code> と書かれている箇所(Windows ファイアウォールのルールを含む)はすべて <code translate="no" v-pre>32500</code> に置き換えてください。Plex はすでにポート 32400 と、アプリがサーバーを探すためのポートを使用しています。32400 以外のポートで動かすと、rex はそれらのポートを Plex に任せます。この設定にすると、アプリには同じマシン名のサーバーが 2 つ表示されます。共有されているほうが rex で、その横に新しいアカウント名が付きます。rex を Plex アカウントに紐付けたら(<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">手順 3</doc-anchor-trigger>)、名前を変更できます。その Plex アカウントでサインインした状態で rex の <strong>Settings</strong>、<strong>General</strong> を開き、<strong>Friendly name</strong> を変更して保存してください。その後、下記の方法で rex を再起動すると、Plex アプリに新しい名前が表示されます。</p>
-<p>ここからサービスとして登録します:</p>
+<p>これで、お使いのマシン向けの rex の最新ビルド(通常はナイトリービルド)を取得します。</p>
+<p>rex の LAN IP、つまりホームネットワーク上のアドレスを確認します。Linux では <code translate="no" v-pre>hostname -I</code> が複数の値を表示するので、ホームネットワーク側のものを選んでください。<code translate="no" v-pre>172.17.</code> で始まるもの(Docker)や <code translate="no" v-pre>100.</code> で始まるもの(Tailscale)は選ばないでください。macOS では <code translate="no" v-pre>ipconfig getifaddr en0</code> で表示できます(何も表示されなければ <code translate="no" v-pre>en1</code>)。Windows では <code translate="no" v-pre>ipconfig</code> の Wi-Fi または Ethernet アダプターの下に <strong>IPv4 Address</strong> として表示されます。<strong>このページでは、どこでも <code translate="no" v-pre>192.168.1.20</code> と書いています。ご自身のアドレスに置き換えてください。</strong> Plex のアプリ、お使いのアプリ、そしてご自身のコマンドは、いずれもこのアドレスで rex に接続します。</p>
+<p><strong>Plex Media Server も同じマシンで動いていますか?</strong> 下のコマンドの最後に <code translate="no" v-pre>--port 32500</code> を付け、コマンドや設定で <code translate="no" v-pre>32400</code> と書かれている箇所(Windows のファイアウォールルールを含む)はすべて <code translate="no" v-pre>32500</code> に置き換えてください。Plex はポート 32400 と、アプリがサーバーを見つけるために使うポートをすでに使っているためです。ほかのポートを指定すると、rex がそれらを奪わないようにできます。その結果、アプリには、マシン名のサーバーが 2 つ表示されます。共有されている方が rex で、その横に新しいアカウントの名前が付きます。rex を Plex アカウントに登録したら(<doc-anchor-trigger to="#step-3-add-it-to-a-plex-account">手順 3</doc-anchor-trigger>)、名前を変更できます。そのアカウントで Plex にサインインした状態で、rex の <strong>Settings</strong>、<strong>General</strong> を開き、<strong>Friendly name</strong> を変更して保存します。その後、下の方法で rex を再起動してください。再起動後、Plex のアプリには新しい名前で表示されます。</p>
+<p>では、サービスとして登録します。</p>
 <doc-tabs>
 <doc-tab v-cloak id="linux">
 <template #title>Linux</template>
-<p><code translate="no" v-pre>~/.config/systemd/user/rex.service</code> を作成します:</p>
+<p><code translate="no" v-pre>~/.config/systemd/user/rex.service</code> を作成します。</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">mkdir -p ~/.config/systemd/user
 nano ~/.config/systemd/user/rex.service</code></pre>
@@ -644,11 +644,11 @@ systemctl --user enable --now rex
 sudo loginctl enable-linger &quot;$USER&quot;
 journalctl --user -u rex -f</code></pre>
 </doc-codeblock></div>
-<p>rex の <strong>起動コマンド</strong> は <code translate="no" v-pre>ExecStart</code> の行です。キーは <code translate="no" v-pre>~/rex/rex.env</code> に、1 行に 1 つずつ <code translate="no" v-pre>NAME=value</code> の形式で書きます。変更後は <code translate="no" v-pre>systemctl --user daemon-reload &amp;&amp; systemctl --user restart rex</code> で rex を再起動します。<code translate="no" v-pre>journalctl --user -u rex -f</code> でログを確認できます。ログアウト後も rex を動かし続けるには <code translate="no" v-pre>loginctl enable-linger</code> を実行します。</p>
+<p>rex の<strong>起動コマンド</strong>は <code translate="no" v-pre>ExecStart</code> の行です。キーは <code translate="no" v-pre>~/rex/rex.env</code> に、1 行に 1 つ <code translate="no" v-pre>NAME=value</code> の形式で書きます。変更後は <code translate="no" v-pre>systemctl --user daemon-reload &amp;&amp; systemctl --user restart rex</code> で rex を再起動します。<code translate="no" v-pre>journalctl --user -u rex -f</code> でログを表示できます。ログアウトしても rex を動かし続けるには <code translate="no" v-pre>loginctl enable-linger</code> を実行します。</p>
 </doc-tab>
 <doc-tab v-cloak id="macos">
 <template #title>macOS</template>
-<p><code translate="no" v-pre>run.sh</code> は、そのフォルダ内で rex を起動します。LaunchAgent はログイン時に <code translate="no" v-pre>run.sh</code> を起動します:</p>
+<p><code translate="no" v-pre>run.sh</code> は rex をそのフォルダーで起動し、LaunchAgent はログイン時に <code translate="no" v-pre>run.sh</code> を起動します。</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cp ~/rex/examples/run.sh.example ~/rex/run.sh
 mkdir -p ~/Library/LaunchAgents
@@ -666,12 +666,12 @@ PLIST
 launchctl load ~/Library/LaunchAgents/com.rex.plist
 tail -F ~/rex/rex.log</code></pre>
 </doc-codeblock></div>
-<p>rex の <strong>起動コマンド</strong> は <code translate="no" v-pre>~/rex/run.sh</code> の最終行です。キーは <code translate="no" v-pre>~/rex/rex.env</code> に、1 行に 1 つずつ <code translate="no" v-pre>NAME=value</code> の形式で書きます。変更後は <code translate="no" v-pre>launchctl kickstart -k gui/$(id -u)/com.rex</code> で rex を再起動します。<code translate="no" v-pre>tail -f ~/rex/rex.log</code> でログを確認できます。</p>
-<p>rex は、Mac にログインしている間だけ動作します。Mac が自動で再起動する環境では、自動ログインを有効にしてください(<strong>System Settings</strong>、<strong>Users &amp; Groups</strong>)。macOS のファイアウォールが有効な場合は、macOS から許可を求められたときに rex を許可するか、ファイアウォールの <strong>Options</strong> で <code translate="no" v-pre>~/rex/rex</code> を追加してください。</p>
+<p>rex の<strong>起動コマンド</strong>は <code translate="no" v-pre>~/rex/run.sh</code> の最後の行です。キーは <code translate="no" v-pre>~/rex/rex.env</code> に、1 行に 1 つ <code translate="no" v-pre>NAME=value</code> の形式で書きます。変更後は <code translate="no" v-pre>launchctl kickstart -k gui/$(id -u)/com.rex</code> で rex を再起動します。<code translate="no" v-pre>tail -f ~/rex/rex.log</code> でログを表示できます。</p>
+<p>rex は、Mac にログインしている間だけ動作します。Mac が自動的に再起動する場合は、自動ログインを有効にしてください(<strong>システム設定</strong>、<strong>ユーザとグループ</strong>)。macOS のファイアウォールが有効なら、macOS が確認してきたときに rex を許可するか、ファイアウォールの <strong>オプション</strong> に <code translate="no" v-pre>~/rex/rex</code> を追加してください。</p>
 </doc-tab>
 <doc-tab v-cloak id="windows-1">
 <template #title>Windows</template>
-<p><strong>管理者として</strong> PowerShell を開き、<code translate="no" v-pre>cd $HOME\rex</code> で rex のフォルダに移動します。まず <code translate="no" v-pre>run.cmd</code> を作成します。このファイルは、rex をそのフォルダ内で起動し、ログを <code translate="no" v-pre>rex.log</code> に書き出します。メモ帳がファイルの作成を提案してきます:</p>
+<p>PowerShell を<strong>管理者として</strong>開き、<code translate="no" v-pre>cd $HOME\rex</code> で rex のフォルダーに移動します。まず <code translate="no" v-pre>run.cmd</code> を作成します。これは rex をそのフォルダーで起動し、ログを <code translate="no" v-pre>rex.log</code> に書き出すファイルです。メモ帳でファイルを作成するかどうか聞かれるので、作成してください。</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">notepad run.cmd</code></pre>
 </doc-codeblock></div>
@@ -680,31 +680,37 @@ tail -F ~/rex/rex.log</code></pre>
 cd /d &quot;%~dp0&quot;
 rex.exe 2&gt;&gt; rex.log</code></pre>
 </doc-codeblock></div>
-<p>保存します。次に、Windows ファイアウォールで rex のポートと 2 つの検出用ポートへの通信を許可し、ログインの有無に関係なく起動時から rex をバックグラウンドで実行するように設定します:</p>
+<p>保存します。次に、Windows ファイアウォールで rex のポートと 2 つの検出用ポートを許可し、ログインしているかどうかに関係なく、スタートアップ時にバックグラウンドで rex が動くように設定します。</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">New-NetFirewallRule -DisplayName rex -Protocol TCP -LocalPort 32400
 New-NetFirewallRule -DisplayName &quot;rex discovery&quot; -Protocol UDP -LocalPort 32410,32414
 $boot = New-ScheduledTaskTrigger -AtStartup; $boot.Delay = 'PT1M'
 $watch = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
-$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
+$settings = New-ScheduledTaskSettingsSet -Priority 4 -ExecutionTimeLimit 0 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType S4U
 Register-ScheduledTask rex -Action (New-ScheduledTaskAction -Execute &quot;$HOME\rex\run.cmd&quot;) -Trigger $boot, $watch -Principal $principal -Settings $settings
 Start-ScheduledTask rex; Start-Sleep 3
 Get-Content rex.log -Wait</code></pre>
 </doc-codeblock></div>
-<p>rex の <strong>起動コマンド</strong> は <code translate="no" v-pre>run.cmd</code> の <code translate="no" v-pre>rex.exe</code> の行です。キーはその上に、1 行に 1 つずつ <code translate="no" v-pre>set NAME=value</code> の形式で書きます。変更後は、管理者として PowerShell で <code translate="no" v-pre>Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code> を実行して rex を再起動します。<code translate="no" v-pre>Get-Content $HOME\rex\rex.log -Wait</code> でログを確認できます。</p>
-<p>PowerShell で rex を手動で起動した場合は、ログがその PowerShell ウィンドウにしか出ず、<code translate="no" v-pre>rex.log</code> は作られません。また、再起動後に rex を起動するタスクもありません。rex はデータベースと所有者の情報を、起動したフォルダに保存します。別のフォルダから起動すると、所有者のない別のサーバーとして扱われます。Ctrl+C で停止し、rex のフォルダから同じフラグで起動し直してください。できればタスクを設定するほうが確実です。</p>
-<p>rex はウィンドウを表示せずに動作するので、誤って閉じてしまう心配はありません。Windows はマシンの起動から 1 分後に、ログインの有無にかかわらず rex を起動します。停止した場合も、2 つ目のトリガーが 5 分以内に再度起動します。以前の設定でウィンドウ付きのログオン時起動タスクを使っていた場合は、まず管理者として PowerShell で <code translate="no" v-pre>Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex</code> を実行して古いタスクを削除してから、上のブロックを実行してください。PowerShell では、このページで <code translate="no" v-pre>curl</code> と書いている箇所に <code translate="no" v-pre>curl.exe</code> と入力してください。Windows PowerShell の <code translate="no" v-pre>curl</code> は別のコマンドです。</p>
+<p>rex の<strong>起動コマンド</strong>は <code translate="no" v-pre>run.cmd</code> の <code translate="no" v-pre>rex.exe</code> の行です。キーはその上に、1 行に 1 つ <code translate="no" v-pre>set NAME=value</code> の形式で書きます。変更後は、管理者としての PowerShell で <code translate="no" v-pre>Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code> を実行して rex を再起動します。<code translate="no" v-pre>Get-Content $HOME\rex\rex.log -Wait</code> でログを表示できます。</p>
+<p>PowerShell で rex を手動で起動しましたか? その場合、ログはそのウィンドウにしか出ず、<code translate="no" v-pre>rex.log</code> はできません。また、再起動後に起動するタスクもありません。rex はデータベースと所有権の情報を、起動したフォルダーに保存します。そのため、別のフォルダーから起動した rex は、所有者のいない新しいサーバーになります。Ctrl+C で停止し、rex のフォルダーから同じフラグを付けて起動し直すか、できれば上のタスクを設定してください。</p>
+<p>rex はウィンドウなしで動作するので、誤って閉じてしまうことはありません。Windows は起動の 1 分後に、誰もログインしていなくても rex を起動します。停止しても、2 つ目のトリガーにより 5 分以内に再び起動します。以前の、ログオン時にウィンドウで起動するタスクで rex を設定していましたか? その場合は、先に管理者としての PowerShell で <code translate="no" v-pre>Unregister-ScheduledTask rex -Confirm:$false; Stop-Process -Name rex</code> を実行して、そのタスクを削除してから、上のブロックを実行してください。</p>
+<p><code translate="no" v-pre>-Priority 4</code> は、rex を通常のプログラムとして実行します。これを指定しないと、Windows はタスクに低い優先度を与え、メモリを真っ先に取り上げます。その結果、PC にまだ空きメモリがあるのに Plex が止まることがあります。このページの古いバージョンで作成したタスクには、この設定がありません。管理者としての PowerShell で一度だけ設定してください。2 行目は rex を再起動します。</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-powershell"><code v-pre class="language-powershell">$t = Get-ScheduledTask rex; $t.Settings.Priority = 4; Set-ScheduledTask -InputObject $t
+Stop-Process -Name rex; Start-Sleep 1; Start-ScheduledTask rex</code></pre>
+</doc-codeblock></div>
+<p>PowerShell では、このページで <code translate="no" v-pre>curl</code> と書かれている箇所に <code translate="no" v-pre>curl.exe</code> と入力してください。Windows PowerShell の <code translate="no" v-pre>curl</code> は別のコマンドです。</p>
 </doc-tab>
 </doc-tabs>
-<p><strong>期待される表示。</strong> ログの最初の数行に次のような表示が出ます:</p>
+<p><strong>表示されるもの。</strong> 最初の数行に次のような出力があります。</p>
 <div id="step-1-install-rex-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">INFO    seeded rex.db: an empty library named yourhost, machine=...
 INFO    no source yet: a source registers itself once pointed at this server (PUT /rex/sources/{name}, docs/feed-api.md)
 INFO    claim state: unclaimed
 INFO    rex on http://192.168.1.20:32400  machine=...  items=0  parts=proxy</code></pre>
 </doc-codeblock></div>
-<p>rex はマシン名を自分の名前として使い、Plex アプリにはその名前が表示されます。<code translate="no" v-pre>no source yet</code> は正常です。まだどのアプリも登録していないためです。ログは開いたままにしておいてください。</p>
+<p>rex はマシン名を自分の名前として使い、Plex のアプリにもその名前が表示されます。<code translate="no" v-pre>no source yet</code> は正常です。まだどのアプリも登録していないためです。ログはそのまま開いておいてください。</p>
 <h2 id="step-2-see-it-work-by-hand">ステップ 2. 手動で動作を確認</h2>
 <p><strong>何をするか。</strong> 使い捨てのファイルサーバーと2つの <code translate="no" v-pre>curl</code> コマンドを使い、1本の映画に対してあなたのアプリの役割を果たします。</p>
 <p><strong>なぜ重要か。</strong> アプリを関わらせる前に、このマシンでrexが動いているかを確かめられます。この手順がうまくいってアプリがうまくいかない場合、問題はアプリ側にあります。アプリがすでに設定済みなら、この手順は飛ばして構いません。</p>

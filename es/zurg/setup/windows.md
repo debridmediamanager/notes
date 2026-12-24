@@ -379,14 +379,14 @@ Para el lado del cliente (Sonarr, Radarr, categorías, carpetas raíz bajo `Z:\_
 
 ## Mantenerlo en marcha: las reglas de la sesión {#keeping-it-running-the-session-rules}
 
-Una letra de unidad pertenece a la sesión de inicio de sesión que la montó. En la práctica, en la máquina donde se capturó esta página:
+Una letra de unidad pertenece a la sesión de inicio de sesión que la montó. En la práctica, en el equipo donde se capturó esta página:
 
 | Cómo se inició zurg | El montaje |
 |---|---|
-| Una ventana de PowerShell que abriste tú | `Z:` en tu escritorio |
-| SSH (`ssh you@machine … zurg.exe`) | Funciona, sirve, **invisible en el escritorio**: la sesión de inicio de sesión de SSH no es la tuya |
-| `Invoke-CimMethod Win32_Process Create` desde SSH | Igual: el nuevo proceso hereda la sesión de inicio de sesión de quien lo llama |
-| PsExec `-i 1` | Proceso en la sesión interactiva, pero en su **propia** sesión de inicio de sesión; el montaje sigue siendo invisible para el escritorio |
+| Una ventana de PowerShell que abriste | `Z:` en tu escritorio |
+| SSH (`ssh you@machine … zurg.exe`) | Funciona y sirve contenido, pero **invisible en el escritorio**: la sesión de inicio de SSH no es tuya |
+| `Invoke-CimMethod Win32_Process Create` desde SSH | Igual: el nuevo proceso hereda la sesión de inicio de quien lo llama |
+| PsExec `-i 1` | Proceso en la sesión interactiva, pero en su **propia sesión de inicio**; el montaje sigue siendo invisible para el escritorio |
 | **Una tarea programada interactiva** | **`Z:` en tu escritorio** |
 
 `zurg setup` crea automáticamente la tarea interactiva que funciona. Gestiónala desde el directorio de zurg:
@@ -399,7 +399,7 @@ Una letra de unidad pertenece a la sesión de inicio de sesión que la montó. E
 .\zurg.exe service uninstall
 ```
 
-Detener y reiniciar piden primero a zurg que se cierre con calma, para que su proceso hijo de rclone libere la unidad. `uninstall` elimina la tarea, pero deja el binario, la configuración, los datos, los registros y la caché.
+Detener y reiniciar piden a zurg que se cierre de forma ordenada primero, para que su proceso hijo de rclone libere la unidad. `uninstall` elimina la tarea, pero deja el binario, la configuración, los datos, los registros y la caché.
 
 El equivalente manual es una tarea programada que se ejecute como tú solo cuando hayas iniciado sesión:
 
@@ -410,20 +410,30 @@ Set-Content "$wdir\start-zurg.cmd" "@echo off`ncd /d $wdir`nzurg.exe --config co
 $action    = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $wdir\start-zurg.cmd"
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName "zurg"
 ```
 
-Un **disparador de inicio de sesión** (`New-ScheduledTaskTrigger -AtLogOn`) en lugar de `-Once` hace que vuelva a arrancar al reiniciar el equipo. `ExecutionTimeLimit ([TimeSpan]::Zero)` es importante: sin él, el Programador de tareas mata la tarea después de 72 horas.
+Un **desencadenador de inicio de sesión** (`New-ScheduledTaskTrigger -AtLogOn`) en lugar de `-Once` hace que la tarea vuelva a arrancar tras reiniciar el equipo. `ExecutionTimeLimit ([TimeSpan]::Zero)` es importante: sin él, el Programador de tareas mata la tarea después de 72 horas.
 
-Dos trampas que medimos en esta máquina:
+Dos trampas medidas en este equipo:
 
 - **Una consola con `-NoExit` bloquea la ranura de la tarea.** Si el lanzador deja una ventana abierta después de que zurg se detenga, el programador considera que la tarea sigue en ejecución y todos los `Start-ScheduledTask` posteriores se rechazan con `0x800710E0`. Ejecuta `Stop-ScheduledTask zurg` antes de volver a iniciarla, o ejecuta el binario directamente como se indicó arriba para que la tarea termine cuando termine zurg.
-- **`Get-PSDrive` en una ventana no demuestra que el montaje haya fallado.** La unidad es visible para los procesos de la *misma sesión de inicio de sesión*, es decir, tus aplicaciones de escritorio, no para cada PowerShell que abras. Si `Z:` no aparece en una ventana, comprueba de dónde viene la sesión de esa ventana antes de dar por muerto el montaje.
+- **`Get-PSDrive` en una ventana no demuestra que el montaje haya fallado.** La unidad es visible para los procesos de la *misma sesión de inicio*, es decir, tus aplicaciones de escritorio, y no para todas las ventanas de PowerShell que abras. Si `Z:` no aparece en una ventana, comprueba de dónde procede la sesión de esa ventana antes de concluir que el montaje se cayó.
 
-Si no necesitas el Explorador en absoluto (un equipo sin pantalla o clientes que hablan HTTP), nada de esto importa: ejecuta zurg como quieras y apunta a `http://localhost:9999/dav/` o a los endpoints. La regla de la sesión solo afecta a la letra de la unidad.
+Si no necesitas el Explorador de archivos en absoluto (un equipo sin pantalla o clientes que hablan HTTP), nada de esto importa: ejecuta zurg como quieras y apunta a `http://localhost:9999/dav/` o a los endpoints. La regla de sesiones solo afecta a la letra de unidad.
+
+### Aumentar la prioridad de una tarea anterior {#raise-the-priority-of-an-older-task}
+
+`-Priority 4` hace que zurg y su rclone se ejecuten como programas normales. Sin él, Windows da a una tarea prioridad baja y le quita memoria primero, y la reproducción puede entonces quedarse trabada aunque el PC tenga memoria libre. Una tarea que creaste con una versión anterior de esta página, o que `zurg setup` creó con una versión de zurg anterior a nightly 2026.12.25, no lo tiene. Actualizar zurg no cambia la tarea. Configúralo una vez, en PowerShell como administrador:
+
+```powershell
+Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }
+```
+
+Se aplica la próxima vez que zurg arranque, así que reinicia zurg cuando no haya nada reproduciéndose.
 
 ## Acceder a zurg desde otra máquina {#reaching-zurg-from-another-machine}
 

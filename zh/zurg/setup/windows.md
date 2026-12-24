@@ -381,17 +381,17 @@ PS> Invoke-RestMethod "http://localhost:9999/api?mode=queue&apikey=wrong&output=
 
 ## 保持运行：会话规则 {#keeping-it-running-the-session-rules}
 
-盘符属于挂载它的那个登录会话。在捕获此页面的机器上,实际情况如下:
+一个盘符归属于挂载它的登录会话。实际情况下，以本页面所截取的那台机器为例：
 
 | zurg 的启动方式 | 挂载结果 |
 |---|---|
-| 你打开的 PowerShell 窗口 | 桌面上可以看到 `Z:` |
-| SSH(`ssh you@machine … zurg.exe`) | 可以运行并提供服务,但**桌面上看不到**,因为 SSH 的登录会话不是你的桌面会话 |
-| 在 SSH 中执行 `Invoke-CimMethod Win32_Process Create` | 结果相同,新进程会继承调用者的登录会话 |
-| PsExec `-i 1` | 进程位于交互式会话中,但它有**自己的**登录会话,挂载对桌面仍然不可见 |
-| **交互式计划任务** | **桌面上可以看到 `Z:`** |
+| 你手动打开的 PowerShell 窗口 | 桌面上出现 `Z:` |
+| SSH（`ssh you@machine … zurg.exe`） | 可以正常提供服务，但**桌面上看不到**——SSH 登录会话不是你的桌面会话 |
+| 通过 SSH 执行 `Invoke-CimMethod Win32_Process Create` | 同上，新进程会继承调用者的登录会话 |
+| PsExec `-i 1` | 进程运行在交互式会话中，但处于自己的**独立登录会话**，挂载结果对桌面依然不可见 |
+| **交互式计划任务** | **桌面上出现 `Z:`** |
 
-`zurg setup` 会自动创建可用的交互式任务。在 zurg 目录中用下面的命令管理它:
+`zurg setup` 会自动创建可用的交互式任务。请在 zurg 目录下执行以下命令进行管理：
 
 ```powershell
 .\zurg.exe service status
@@ -401,9 +401,9 @@ PS> Invoke-RestMethod "http://localhost:9999/api?mode=queue&apikey=wrong&output=
 .\zurg.exe service uninstall
 ```
 
-Stop 和 restart 会先让 zurg 正常关闭,这样它的 rclone 子进程才会释放盘符。`uninstall` 会删除任务,但保留二进制文件、配置、数据、日志和缓存。
+停止和重启操作会先通知 zurg 优雅关闭，让它的 rclone 子进程释放盘符。`uninstall` 会删除该任务，但保留二进制文件、配置、数据、日志和缓存。
 
-手动等效的做法是创建一个计划任务,只在你登录时以你的身份运行:
+如果想手动实现，可以创建一个以你的身份运行、且仅在你登录时才运行的计划任务：
 
 ```powershell
 $wdir = "C:\Users\you\zurg"
@@ -412,20 +412,30 @@ Set-Content "$wdir\start-zurg.cmd" "@echo off`ncd /d $wdir`nzurg.exe --config co
 $action    = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $wdir\start-zurg.cmd"
 $trigger   = New-ScheduledTaskTrigger -Once -At (Get-Date).AddSeconds(5)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -Priority 4 -AllowStartIfOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName "zurg" -Action $action -Trigger $trigger `
   -Principal $principal -Settings $settings -Force
 Start-ScheduledTask -TaskName "zurg"
 ```
 
-用**登录触发器**(`New-ScheduledTaskTrigger -AtLogOn`)代替 `-Once`,重启后它会自动回来。`ExecutionTimeLimit ([TimeSpan]::Zero)` 很关键,没有它,Task Scheduler 会在 72 小时后把任务杀掉。
+把触发器换成**登录触发器**（`New-ScheduledTaskTrigger -AtLogOn`），而不是 `-Once`，这样重启后任务会自动恢复。`ExecutionTimeLimit ([TimeSpan]::Zero)` 很重要，否则任务计划程序会在 72 小时后强制结束该任务。
 
-在这台机器上实测的两个坑:
+在这台机器上实测发现的两个坑：
 
-- **带 `-NoExit` 的控制台会卡住任务槽。** 如果启动器在 zurg 停止后还留着窗口,计划程序会认为任务仍在运行,之后每次 `Start-ScheduledTask` 都会被拒绝,报错 `0x800710E0`。再次启动前先执行 `Stop-ScheduledTask zurg`,或者像上面那样直接运行二进制文件,这样 zurg 结束时任务也会结束。
-- **在某个窗口里执行 `Get-PSDrive` 看不到盘符,并不代表挂载失效。** 盘符只对*同一登录会话*中的进程可见,也就是你桌面上的应用,而不是你碰巧打开的每一个 PowerShell。如果某个窗口里没有 `Z:`,先确认该窗口的会话来源,再判断挂载是否已经失败。
+- **使用 `-NoExit` 的控制台会卡住任务槽。** 如果启动器在 zurg 停止后仍保留窗口，计划任务程序会认为该任务仍在运行，之后每次 `Start-ScheduledTask` 都会被拒绝，并返回 `0x800710E0`。再次启动前请先执行 `Stop-ScheduledTask zurg`，或者像上面那样直接运行二进制文件，这样 zurg 结束时任务也随之结束。
+- **在某个窗口里执行 `Get-PSDrive` 看不到盘符，并不代表挂载失效。** 该盘符只对*同一登录会话*中的进程可见，也就是你桌面上的应用，而不是你碰巧打开的每一个 PowerShell 窗口。如果某个窗口里没有 `Z:`，先确认该窗口所属的会话来源，再判断挂载是否已失效。
 
-如果你根本不需要 Explorer,比如无头机器,或者客户端只使用 HTTP,这些都不重要:想怎么运行 zurg 就怎么运行,然后把客户端指向 `http://localhost:9999/dav/` 或其他端点即可。会话规则只影响盘符。
+如果根本不需要资源管理器，比如在无显示器的服务器上，或者客户端只通过 HTTP 访问，那么这些都无关紧要：你想怎么运行 zurg 都行，直接把客户端指向 `http://localhost:9999/dav/` 或相应端点即可。会话规则只约束盘符本身。
+
+### 提高较早任务的优先级 {#raise-the-priority-of-an-older-task}
+
+`-Priority 4` 会让 zurg 和它的 rclone 以普通程序的优先级运行。没有它的话，Windows 会给任务低优先级，并优先回收它的内存，这时 PC 上明明还有空闲内存，播放却可能卡住。从旧版本页面创建的任务，或者由早于 nightly 2026.12.25 的 zurg 通过 `zurg setup` 创建的任务，都没有这个设置。更新 zurg 不会改变已有的任务。请在管理员身份运行的 PowerShell 中设置一次：
+
+```powershell
+Get-ScheduledTask zurg | ForEach-Object { $_.Settings.Priority = 4; Set-ScheduledTask -InputObject $_ }
+```
+
+下次 zurg 启动时生效，所以请在没有播放时重启 zurg。
 
 ## 从其他机器访问 zurg {#reaching-zurg-from-another-machine}
 
