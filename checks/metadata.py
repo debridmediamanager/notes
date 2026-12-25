@@ -1,6 +1,6 @@
 """Check what each built page tells search engines, AI crawlers and link previews about itself."""
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 import json
@@ -81,7 +81,7 @@ def check(site):
         last = node.findtext(SITEMAP + 'lastmod')
         if last:
             dated += 1
-            if article['dateModified'] != last or date.fromisoformat(article['datePublished']) > date.fromisoformat(last) or date.fromisoformat(last) > date.today():
+            if article['dateModified'] != last or date.fromisoformat(article['datePublished']) > date.fromisoformat(last) or date.fromisoformat(last) > datetime.now(timezone.utc).date():
                 errors.append(f'{path}: dates disagree')
     if not shallow and dated < len(nodes) - len(LOCALES) - 1:
         errors.append(f'only {dated} of {len(nodes)} pages are dated')
