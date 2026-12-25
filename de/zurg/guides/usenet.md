@@ -76,7 +76,7 @@ providers:
 
 Zwei Regeln, die der Config-Validator durchsetzt:
 
-- **Nur ein aktivierter `nzb`-Provider-Eintrag.** Zwei würden denselben `nzbs/`-Ordner jeweils scannen und jede Veröffentlichung doppelt anlegen. Das begrenzt nicht die Anzahl der *Usenet-Anbieter*, die du nutzen kannst: Zusätzliche News-Konten gehören unter `nntp.servers` dieses einen Eintrags. Dort dienen sie dieselbe Bibliothek, statt eine zweite Kopie davon anzulegen.
+- **Nur ein aktivierter `nzb`-Provider-Eintrag.** Zwei würden denselben `nzbs/`-Ordner jeweils scannen und jede Veröffentlichung doppelt anlegen. Das begrenzt nicht die Anzahl der *Usenet-Anbieter*, die du nutzen kannst: Zusätzliche News-Konten gehören unter `nntp.servers` dieses einen Eintrags. Dort bedienen sie dieselbe Bibliothek, statt eine zweite Kopie davon anzulegen.
 - **`watchlist: true` kann nicht darauf zeigen.** Das Usenet-Backend kann keine Inhalte hinzufügen, deshalb kann es nie das Konto sein, in dem eine Hinzufügung aus der Plex-Watchlist landet.
 
 ### Mehr als ein Usenet-Anbieter {#more-than-one-usenet-provider}

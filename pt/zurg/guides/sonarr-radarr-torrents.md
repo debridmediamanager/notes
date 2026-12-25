@@ -263,7 +263,7 @@ O diálogo abre com os padrões do próprio qBittorrent: `localhost`, porta `808
 
 ### O que colocar em cada campo {#what-to-put-in-each-field}
 
-| Field | Value | Why |
+| Campo | Valor | Por quê |
 |---|---|---|
 | Name | `zurg (torrents)` | Qualquer nome. É só um rótulo. |
 | Enable | on | Deixe marcado. |
@@ -271,7 +271,7 @@ O diálogo abre com os padrões do próprio qBittorrent: `localhost`, porta `808
 | Port | `9995` | A porta normal do zurg — `9999` em uma instalação padrão. |
 | Use SSL | off | Só se você colocou o zurg atrás de TLS por conta própria. |
 | URL Base | vazio | `/qbittorrent` também funciona — veja o passo 3. |
-| API Key | do passo 2 | A chave que faz toda a diferença. É enviada como bearer token. |
+| API Key | do passo 2 | É toda a proteção de acesso. É enviada como bearer token. |
 | Username / Password | vazio | Deixe os dois vazios — a chave substitui os dois. |
 | Category | `tv-sonarr` | O padrão do \*arr. O zurg já lista essa categoria, e o **Test** cria qualquer categoria que ele não tenha. |
 | Initial State / Sequential / First-Last | padrões | Não existe swarm aqui; nenhuma dessas opções faz nada. |
@@ -503,7 +503,7 @@ O release vai para a conta exatamente como um grab de \*arr: o mesmo caminho de 
 
 ## 11. Adicionando um release na mão {#11-adding-a-release-by-hand}
 
-zurg não tem botão de adicionar no painel. Mesmo assim, você pode entregar um release para o zurg e enviá-lo para o Sonarr ou o Radarr certo. Adicione por este endpoint usando a categoria desse app. Cada app só olha para a sua própria categoria. Quatro apps com quatro categorias veem apenas os seus próprios adds.
+zurg não tem botão de adicionar no painel. Mesmo assim, você pode entregar um release para o zurg e enviá-lo para o Sonarr ou o Radarr certo. Adicione por este endpoint usando a categoria desse app. Cada app só olha para a sua própria categoria. Quatro apps com quatro categorias veem apenas o que eles próprios adicionaram.
 
 +++ Linux e macOS
 

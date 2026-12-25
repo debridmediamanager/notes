@@ -155,4 +155,4 @@ Ja. zurg legt jeden Account in denselben Ordnern `movies` und `shows` ab. Mit de
 
 ### Und Plex? {#what-about-plex}
 
-Dieselben zurg-Ordner funktionieren im Plex Media Server: siehe [A Real-Debrid library in Plex](../../guides/real-debrid-plex.md), und gib im Installer `2` für TorBox ein. Ohne Plex-Server zeigt rex die Bibliothek in jeder Plex-App an: siehe [Watch your debrid library in Plex on your TV](../../rex/debrid-plex-tv.md).
+Dieselben zurg-Ordner funktionieren im Plex Media Server: siehe [A Real-Debrid library in Plex](../../guides/real-debrid-plex.md), und gib im Installer `2` für TorBox ein. Ohne Plex-Server zeigt rex die Bibliothek in jeder Plex-App an: siehe [Deine debrid-Bibliothek auf dem Fernseher in Plex ansehen](../../rex/debrid-plex-tv.md).

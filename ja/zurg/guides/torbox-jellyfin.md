@@ -155,4 +155,4 @@ TorBox 自体がダウンしていないか知りたい場合は、[Is TorBox Do
 
 ### Plexについてはどうですか? {#what-about-plex}
 
-Plex Media Server でも同じ zurg のフォルダを使えます。詳しくは [A Real-Debrid library in Plex](../../guides/real-debrid-plex.md) を見てください。インストーラーでは、TorBox の場合は `2` と入力します。Plex サーバーがなくても、rex を使えばすべての Plex アプリでライブラリを表示できます。詳しくは [Watch your debrid library in Plex on your TV](../../rex/debrid-plex-tv.md) を見てください。
+Plex Media Server でも同じ zurg のフォルダを使えます。詳しくは [A Real-Debrid library in Plex](../../guides/real-debrid-plex.md) を見てください。インストーラーでは、TorBox の場合は `2` と入力します。Plex サーバーがなくても、rex を使えばすべての Plex アプリでライブラリを表示できます。詳しくは [テレビの Plex で debrid ライブラリを視聴](../../rex/debrid-plex-tv.md) を見てください。

@@ -80,7 +80,7 @@ tailscale funnel --bg --set-path /strm/e http://127.0.0.1:9999/strm/e
 
 A página de configuração não fica nesse endereço. Copie a URL do addon da página como você costuma abri-la e troque o início por `https://<machine>.<tailnet>.ts.net`. O Tailscale limita a largura de banda que um Funnel recebe. Um remux 4K pode travar.
 
-### Seu próprio reverse proxy {#your-own-reverse-proxy}
+### Seu próprio proxy reverso {#your-own-reverse-proxy}
 
 Já tem um reverse proxy rodando com domínio e certificado? Adicione o zurg nele.
 O Caddy mantém o header `Host` e envia `X-Forwarded-Proto` por conta própria.

@@ -155,4 +155,4 @@ TorBox 本身是不是宕机了?请查看 [Is TorBox Down Or Just Me?](https://d
 
 ### Plex 呢？ {#what-about-plex}
 
-同样的 zurg 文件夹也能在 Plex Media Server 中使用：参见 [A Real-Debrid library in Plex](../../guides/real-debrid-plex.md)，并在安装程序中输入 `2` 选择 TorBox。如果没有 Plex 服务器，rex 也能把库显示在每个 Plex 应用中：参见 [Watch your debrid library in Plex on your TV](../../rex/debrid-plex-tv.md)。
+同样的 zurg 文件夹也能在 Plex Media Server 中使用：参见 [A Real-Debrid library in Plex](../../guides/real-debrid-plex.md)，并在安装程序中输入 `2` 选择 TorBox。如果没有 Plex 服务器，rex 也能把库显示在每个 Plex 应用中：参见 [在电视上的 Plex 中观看你的 debrid 库](../../rex/debrid-plex-tv.md)。

@@ -155,4 +155,4 @@ Ya. zurg memasukkan semua akun ke folder `movies` dan `shows` yang sama. Dengan 
 
 ### Bagaimana dengan Plex? {#what-about-plex}
 
-Folder zurg yang sama juga berfungsi di Plex Media Server: lihat [A Real-Debrid library in Plex](../../guides/real-debrid-plex.md), dan ketik `2` untuk TorBox di installer. Tanpa server Plex, rex menampilkan pustaka di semua aplikasi Plex: lihat [Watch your debrid library in Plex on your TV](../../rex/debrid-plex-tv.md).
+Folder zurg yang sama juga berfungsi di Plex Media Server: lihat [A Real-Debrid library in Plex](../../guides/real-debrid-plex.md), dan ketik `2` untuk TorBox di installer. Tanpa server Plex, rex menampilkan pustaka di semua aplikasi Plex: lihat [Tonton perpustakaan debrid Anda di Plex di TV Anda](../../rex/debrid-plex-tv.md).

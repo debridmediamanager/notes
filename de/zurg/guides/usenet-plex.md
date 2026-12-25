@@ -90,4 +90,4 @@ Ja. Beide lesen dieselben `movies`- und `shows`-Ordner. Für Jellyfin allein [ri
 
 ### Kann ich es ohne Plex-Server ansehen? {#can-i-watch-it-without-a-plex-server}
 
-Ja, mit rex. Jede Plex-App sieht es als Plex-Server, und zurg schickt ihm deine Usenet-Bibliothek. Siehe [Watch your debrid library in Plex on your TV](../../rex/debrid-plex-tv.md).
+Ja, mit rex. Jede Plex-App sieht es als Plex-Server, und zurg schickt ihm deine Usenet-Bibliothek. Siehe [Deine debrid-Bibliothek auf dem Fernseher in Plex ansehen](../../rex/debrid-plex-tv.md).
