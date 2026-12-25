@@ -16,7 +16,7 @@ Everything below was tested on 2026-10-23 with Kometa 2.5.3 (the `kometateam/kom
 |---|---|
 | rex set up and added to a Plex account, as in [Add it to a Plex account](any-source.md#step-3-add-it-to-a-plex-account) | Kometa edits the library, and only the account rex is registered on may do that. An unclaimed rex serves nobody |
 | rex nightly **2026.10.24 or newer** | Update as in [rex's Updating section](any-source.md#updating) |
-| Docker on any machine that can reach rex | Kometa runs as a container. Kometa's own docs cover [other ways to install it](https://kometa.wiki/en/latest/kometa/install/overview/) |
+| Docker on any machine that can reach rex | Kometa runs as a container. Kometa's own docs cover [other ways to install it](https://kometa.wiki/en/latest/kometa/install/) |
 | A free TMDb API key | Kometa needs one for itself, even though rex does not. Make one under **Settings → API** on themoviedb.org, as [TMDb's getting started page](https://developer.themoviedb.org/docs/getting-started) describes |
 
 ## 1. Get rex's token
