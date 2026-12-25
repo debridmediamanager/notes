@@ -12,7 +12,7 @@ Bazarr يبحث عن الترجمات للملفات التي يستوردها S
 
 ## 1. تشغيل Bazarr {#1-run-bazarr}
 
-على مضيف Linux، أعطِ Bazarr نفس الـ volume الذي يستخدمه Radarr، حتى يرى الاثنان الفيلم على المسار نفسه ولا تحتاج إلى path mapping:
+على مضيف Linux، أعطِ Bazarr نفس وحدة التخزين (volume) التي يستخدمه Radarr، حتى يرى الاثنان الفيلم على المسار نفسه ولا تحتاج إلى path mapping:
 
 ```yaml
 services:
@@ -58,7 +58,7 @@ services:
 
 ## 6. فحص عنصر واحد {#6-check-one}
 
-صفحة **Movies** في Bazarr تُظهر ما ينقص كل فيلم. ابحث عن فيلم من هناك، وستظهر الترجمة بجانب الفيديو (على Windows، ابحث في المجلد نفسه `Z:\__magic__\movies` داخل Explorer):
+صفحة **Movies** في Bazarr تُظهر ما ينقص كل فيلم. ابحث عن فيلم من هناك، وستظهر الترجمة بجانب الفيديو (على Windows، ابحث في المجلد نفسه ضمن `Z:\__magic__\movies` داخل Explorer):
 
 ```bash
 $ ls "/mnt/zurg/__magic__/movies/Night of the Living Dead (1968)/"

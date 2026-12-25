@@ -574,7 +574,7 @@ zurg 的 `/magic/` 页面会列出端点曾经收到过的每一个 NZB。Sonarr
 
 ## 故障排除 {#troubleshooting}
 
-| What the \*arr says | What it means |
+| \*arr 显示的内容 | 含义 |
 |---|---|
 | "Unable to connect to SABnzbd" | zurg 无法通过该主机和端口访问，或者前面的某个组件返回了非 200 的结果。请检查 `sabnzbd.enabled`。它关闭时，`/api` 只会返回普通的 404。在 Docker 中，请确认你没有使用 `localhost` 或裸主机名。 |
 | "API Key Incorrect" / "API Key Required" | 密钥不匹配。如果你自己设置过，它在 `config.yml` 里；如果是 zurg 自动生成的，它在 `data/sabnzbd-apikey` 里。 |

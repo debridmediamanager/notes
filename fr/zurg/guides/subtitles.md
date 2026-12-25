@@ -58,7 +58,7 @@ Beaucoup de releases contiennent déjà une piste anglaise dans le fichier vidé
 
 ## 6. Vérifier un fichier {#6-check-one}
 
-Sur la page **Movies** de Bazarr, vous voyez ce qui manque à chaque film. Lancez une recherche depuis cette page, et le sous-titre apparaît à côté de la vidéo (sous Windows, regardez dans le même dossier `Z:\__magic__\movies` dans l'Explorateur) :
+Sur la page **Movies** de Bazarr, vous voyez ce qui manque à chaque film. Lancez une recherche depuis cette page, et le sous-titre apparaît à côté de la vidéo (sous Windows, regardez dans le même dossier sous `Z:\__magic__\movies` dans l'Explorateur) :
 
 ```bash
 $ ls "/mnt/zurg/__magic__/movies/Night of the Living Dead (1968)/"

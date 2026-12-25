@@ -98,9 +98,9 @@ tailscale funnel --bg --set-path /strm/e http://127.0.0.1:9999/strm/e
 La página de configuración no está en esa dirección. Copia la URL del addon desde la página como la abres normalmente y cambia el inicio por `https://<machine>.<tailnet>.ts.net`.
 Tailscale limita el ancho de banda que recibe un Funnel. Un remux en 4K puede ir a trompicones.
 
-### Tu propio reverse proxy {#your-own-reverse-proxy}
+### Tu propio proxy inverso {#your-own-reverse-proxy}
 
-¿Ya tienes un reverse proxy con un dominio y un certificado? Añade zurg ahí.
+¿Ya tienes un proxy inverso con un dominio y un certificado? Añade zurg ahí.
 Caddy mantiene la cabecera `Host` y envía `X-Forwarded-Proto` por su cuenta.
 Esto publica las dos rutas de Stremio y nada más.
 
@@ -133,7 +133,7 @@ Pon eso dentro del bloque `server` que ya escucha en 443 con tu certificado. `pr
 
 ### Cloudflare Tunnel
 
-A tunnel con nombre le da a zurg una dirección `https` en un dominio que tengas en Cloudflare, sin abrir ningún puerto. Cloudflare conserva el encabezado `Host` y envía `X-Forwarded-Proto` por su cuenta. Enruta solo las rutas de Stremio en el `config.yml` del tunnel.
+Un túnel con nombre le da a zurg una dirección `https` en un dominio que tengas en Cloudflare, sin abrir ningún puerto. Cloudflare conserva el encabezado `Host` y envía `X-Forwarded-Proto` por su cuenta. Enruta solo las rutas de Stremio en el `config.yml` del túnel.
 
 ```yaml
 ingress:
@@ -143,7 +143,7 @@ ingress:
   - service: http_status:404
 ```
 
-Antes, dos cosas que conviene saber. Cloudflare se rinde con una petición después de 100 segundos. La primera reproducción de un release puede tardar más que eso. Dale a play otra vez y arranca. Además, las condiciones de Cloudflare le permiten limitar cuentas que envían mucho video por su red sin un plan de pago. Cada reproducción pasa por el tunnel.
+Antes, dos cosas que conviene saber. Cloudflare se rinde con una petición después de 100 segundos. La primera reproducción de un release puede tardar más que eso. Dale a play otra vez y arranca. Además, las condiciones de Cloudflare le permiten limitar cuentas que envían mucho video por su red sin un plan de pago. Cada reproducción pasa por el túnel.
 
 ## Qué hace una reproducción {#what-a-play-does}
 
@@ -151,7 +151,7 @@ Elegir un stream es un grab: zurg descarga el NZB desde el indexador, lo deja en
 
 La primera reproducción de un release tarda más que un stream de debrid: hay que descargar y analizar el NZB, y leer el interior de un archivo comprimido. Normalmente son unos segundos, y hasta uno o dos minutos si se trata de un post ofuscado que necesita pasar por el paso de renombrado. Si una reproducción supera el tiempo de espera, responde 503 con un Retry-After; al pulsar play otra vez se llega al camino rápido. Las siguientes reproducciones son inmediatas.
 
-Un release que aparece en la lista pero resulta no tener nada reproducible —normalmente porque ya ha salido del spool, o porque la comprobación del servidor de noticias ha marcado todos los archivos como rotos— no es el final del clic. La URL de reproducción lleva la petición con la que se generó, así que zurg vuelve a ordenar los releases del título e intenta las filas posteriores a la elegida, cada una por el mismo camino de grab y listado; el primero que se reproduce es al que redirige el reproductor. Recorre toda la respuesta y no solo las filas que mostró la lista: `max_results` es cuánto quiere desplazarse una persona, y si también limitaba la recuperación, un título mostrado diez filas abajo solo podría probar nueve, aunque la búsqueda ya hubiera encontrado más. Las filas *posteriores* a la elegida son a propósito: tienen la misma resolución y un tamaño menor, o la resolución inferior, nunca un release más grande que el usuario haya dejado pasar. Un fallback que todavía se está ingiriendo responde el mismo 503, y al pulsar play otra vez se resuelve: el release rechazado se descarta al instante y el fallback se encuentra por el camino rápido. Solo ese rechazo final pasa al siguiente; un 503 nunca lo hace. Cada intento gasta un grab del indexador y deja su release en la biblioteca como cualquier otro grab, así que la cadena está limitada por un presupuesto de veinticinco segundos y un tope de seis intentos. El presupuesto es el que manda porque los intentos no cuestan lo mismo: un release que ha salido del spool se rechaza en menos de un segundo, mientras que uno que se ingiere y abre un archivo antes de resultar vacío puede consumir casi todo el presupuesto por sí solo. Cuando todas las filas probadas son rechazadas, la respuesta es el 404 de siempre. Cada fallback se registra en el log a nivel info, con el release rechazado y el siguiente que se prueba.
+Un release que aparece en la lista pero resulta no tener nada reproducible —normalmente porque ya ha salido del spool, con todos sus archivos marcados como rotos por la comprobación del servidor de noticias todos los archivos como rotos— no es el final del clic. La URL de reproducción lleva la petición con la que se generó, así que zurg vuelve a ordenar los releases del título e intenta las filas posteriores a la elegida, cada una por el mismo camino de grab y listado; el primero que se reproduce es al que redirige el reproductor. Recorre toda la respuesta y no solo las filas que mostró la lista: `max_results` es cuánto quiere desplazarse una persona, y si también limitaba la recuperación, un título mostrado diez filas abajo solo podría probar nueve, aunque la búsqueda ya hubiera encontrado más. Las filas *posteriores* a la elegida son a propósito: tienen la misma resolución y un tamaño menor, o la resolución inferior, nunca un release más grande que el usuario haya dejado pasar. Un fallback que todavía se está ingiriendo responde el mismo 503, y al pulsar play otra vez se resuelve: el release rechazado se descarta al instante y el fallback se encuentra por el camino rápido. Solo ese rechazo final pasa al siguiente; un 503 nunca lo hace. Cada intento gasta un grab del indexador y deja su release en la biblioteca como cualquier otro grab, así que la cadena está limitada por un presupuesto de veinticinco segundos y un tope de seis intentos. El presupuesto es el que manda porque los intentos no cuestan lo mismo: un release que ha salido del spool se rechaza en menos de un segundo, mientras que uno que se ingiere y abre un archivo antes de resultar vacío puede consumir casi todo el presupuesto por sí solo. Cuando todas las filas probadas son rechazadas, la respuesta es el 404 de siempre. Cada fallback se registra en el log a nivel info, con el release rechazado y el siguiente que se prueba.
 
 Medido frente a otros tres addons de Stremio con backend en usenet el 7 de septiembre de 2026: stremio-addon-findings-2026-09-07.md. En resumen, el límite por resolución arregló lo que encontró la ronda anterior, pero la cobertura seguía reduciéndose a la mitad, porque un bucket de cinco filas no tiene a dónde ir cuando su primera entrada reproducible es un release que ya salió del spool. El fallback de arriba es la primera corrección de esa ronda; el bucket ha pasado de cinco a diez filas.
 

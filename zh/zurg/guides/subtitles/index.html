@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851484965427">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851487143089">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851484965427" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851487143089" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851484965427" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851487143089" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851484965427" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851484965427" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851487143089" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851487143089" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -473,19 +473,19 @@
 <p>在 macOS 和 Windows 上，这个 compose 文件不适用，原因见 <a href="../sonarr-radarr/#8-if-your-arr-is-in-docker">Usenet 指南的第 8 步</a>。请在与 Radarr 和 zurg 相同的机器上，以与 zurg 相同的用户身份，从源码运行 Bazarr（<code translate="no" v-pre>python bazarr.py</code>），并参照 Bazarr 官方的 <a href="https://wiki.bazarr.media/Getting-Started/Installation/MacOS/macos/">macOS</a> 和 <a href="https://wiki.bazarr.media/Getting-Started/Installation/Windows/source/">Windows</a> 页面操作。在 Windows 上，请跳过 Bazarr 的安装程序：它会把 Bazarr 设置为 Windows 服务，而服务看不到 zurg 的 <code translate="no" v-pre>Z:</code> 盘（<a href="../sonarr-radarr/#before-you-start">原因</a>）。请改为在你自己已登录的会话中启动 <code translate="no" v-pre>bazarr.py</code>。这样它看到的每部电影路径都与 Radarr 报告的一致，无需路径映射。只有上面的 Docker 镜像方案经过了测试。</p>
 <p>打开 <code translate="no" v-pre>http://&lt;your server&gt;:6767</code>。</p>
 <h2 id="2-connect-it-to-radarr-and-sonarr">2. 将其连接到 Radarr 和 Sonarr</h2>
-<p><strong>设置 → Radarr</strong>：打开开关，填入 Radarr 的地址、端口和 API 密钥（在 Radarr 的 <strong>Settings → General</strong> 里能找到）。如果是在容器里运行，请使用宿主机的局域网 IP，不要用 <code translate="no" v-pre>localhost</code>。点 <strong>Test</strong> 测试，然后点 <strong>Save</strong> 保存。Sonarr 的设置方法相同，在 <strong>Settings → Sonarr</strong> 下操作。</p>
+<p><strong>Settings → Radarr</strong>：打开开关，填入 Radarr 的地址、端口和 API 密钥（在 Radarr 的 <strong>Settings → General</strong> 里能找到）。如果是在容器里运行，请使用宿主机的局域网 IP，不要用 <code translate="no" v-pre>localhost</code>。点 <strong>Test</strong> 测试，然后点 <strong>Save</strong> 保存。Sonarr 的设置方法相同，在 <strong>Settings → Sonarr</strong> 下操作。</p>
 <h2 id="3-languages">3. 语言</h2>
 <p><strong>Settings → Languages</strong>：把你想要的语言都加上，做一个语言配置文件（language profile），然后把它设为电影和剧集的默认配置文件。这样 Bazarr 就会为 Radarr 和 Sonarr 已经有的所有内容去请求字幕。</p>
 <h2 id="4-providers">4. 字幕源（Providers）</h2>
 <p><strong>Settings → Providers</strong>：添加 Bazarr 会搜索的字幕网站。有些需要账号，有些不需要。测试时我们遇到了两件事：</p>
 <ul>
 <li><strong>subf2m</strong> 需要在其 provider 设置中填写 User-Agent。如果不填，Bazarr 会在第一次搜索时将它暂停 12 小时。</li>
-<li>Bazarr 会暂停一段时间内失败的 provider。如果所有 provider 都被暂停，搜索就找不到任何结果。<strong>System → Providers</strong> 会列出这些 provider，并可以将它们重置。</li>
+<li>Bazarr 会将失败的 provider 暂停一段时间。如果所有 provider 都被暂停，搜索就找不到任何结果。<strong>System → Providers</strong> 会列出这些 provider，并可以将它们重置。</li>
 </ul>
 <h2 id="5-embedded-subtitles">5. 内嵌字幕</h2>
 <p>许多发布版本的视频文件里已经自带英文字幕轨。Bazarr 会认为英文字幕已经存在，因此不会下载任何字幕。如果你还是想要一个字幕文件，请到 <strong>Settings → Subtitles</strong> 下关闭 <strong>Use Embedded Subtitles</strong>。</p>
 <h2 id="6-check-one">6. 检查一个</h2>
-<p>Bazarr 的 <strong>Movies</strong> 页面会显示每部电影缺少什么。在那里搜索一部电影，字幕就会出现在视频旁边（在 Windows 上，用资源管理器打开同一个文件夹 <code translate="no" v-pre>Z:\__magic__\movies</code> 即可看到）：</p>
+<p>Bazarr 的 <strong>Movies</strong> 页面会显示每部电影缺少什么。在那里搜索一部电影，字幕就会出现在视频旁边（在 Windows 上，在资源管理器中查看 <code translate="no" v-pre>Z:\__magic__\movies</code> 下的同一个文件夹）：</p>
 <div id="6-check-one-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">$ ls &quot;/mnt/zurg/__magic__/movies/Night of the Living Dead (1968)/&quot;
 Night Of The Living Dead 1968 Upscaled BluRay 2160p HDR10 HEVC.en.hi.srt

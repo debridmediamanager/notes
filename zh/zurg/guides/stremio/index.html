@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851484965427">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851487143089">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851484965427" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851487143089" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851484965427" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851487143089" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851484965427" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851484965427" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851487143089" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851487143089" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -520,7 +520,7 @@ Caddy 会保留 <code translate="no" v-pre>Host</code> 请求头，并自动发�
     proxy_buffering off;
 }</code></pre>
 </doc-codeblock></div>
-<p>把下面这段放进已经在 443 端口监听并配有证书的 <code translate="no" v-pre>server</code> 块里。<code translate="no" v-pre>proxy_buffering off</code> 能让视频流直接传输，而不是先经过 nginx 的缓冲区。</p>
+<p>把上面这段放进已经在 443 端口监听并配有证书的 <code translate="no" v-pre>server</code> 块里。<code translate="no" v-pre>proxy_buffering off</code> 能让视频流直接传输，而不是先经过 nginx 的缓冲区。</p>
 <h3 id="cloudflare-tunnel">Cloudflare Tunnel</h3>
 <p>具名隧道可以让 zurg 通过你在 Cloudflare 上的域名获得一个 <code translate="no" v-pre>https</code> 地址，而且不需要开放端口。Cloudflare 会保留 <code translate="no" v-pre>Host</code> 请求头，并自己发送 <code translate="no" v-pre>X-Forwarded-Proto</code>。只在隧道的 <code translate="no" v-pre>config.yml</code> 里为 Stremio 的路径配置路由。</p>
 <div id="cloudflare-tunnel-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -534,7 +534,7 @@ Caddy 会保留 <code translate="no" v-pre>Host</code> 请求头，并自动发�
 <h2 id="what-a-play-does">播放时会发生什么</h2>
 <p>选择一个流就是一次 grab（抓取）：zurg 从索引器下载 NZB，放进 <code translate="no" v-pre>nzbs/</code>（使用与 SABnzbd 端点相同的命名规则，因此同一个版本抓取两次，或已被 *arr 抓取过，会被找到而不是重复添加），等待库列出它，然后把播放器重定向到已签名的 <code translate="no" v-pre>/strm/e/</code> 端点。每个 <code translate="no" v-pre>.strm</code> 文件都是通过这个端点播放的，支持范围读取、账户故障转移、RAR/7z 内部文件。</p>
 <p>因此，一个版本的首次播放会比 debrid 流慢。需要获取并解析 NZB，还要读取压缩包内部，通常需要几秒；如果是混淆过的帖子，需要运行命名检测，可能要一两分钟。超过等待时间的播放会返回 503 并带 Retry-After，再次点击播放即可走快速路径。之后的每次播放都是即时的。</p>
-<p>列出了但结果里没有任何可播放内容的版本，并不意味着这次点击就此结束。这类版本通常是已从缓存池中清除的，或是被新闻服务器检查标记为损坏的所有文件。播放 URL 带有生成它时的请求，因此 zurg 会重新对该标题的版本排序，依次尝试所选条目之后的各行，每一行都走同样的抓取并列出流程。第一个能播放的版本就是播放器被重定向到的目标。它会遍历整个结果，而不只是列表中显示的那些行：<code translate="no" v-pre>max_results</code> 是用户想滚动浏览的数量，如果让它也限制恢复过程，那么显示在第十行的标题只能尝试九个，无论搜索实际找到了多少。选择之后的各行是有意为之的：它们分辨率相同且更小，或分辨率更低，绝不会是用户跳过的更大版本。备用版本如果仍在摄入中，同样返回 503，再次点击播放即可解决：被拒的版本会立即被拒绝，备用版本则走快速路径。只有最后一次拒绝会继续往下，503 永远不会。每次尝试都会消耗一次索引器抓取，并像其他抓取一样把版本留在库中，因此整个链条受限于 25 秒的预算和 6 次尝试的上限。之所以以预算为准，是因为各次尝试的代价并不相同：已从缓存池清除的版本会在不到一秒内被拒绝，而一个需要摄入并打开压缩包后才发现没有内容的版本，可能单独就占满大部分预算。当所有尝试过的行都被拒绝时，结果仍是原来的 404。每次回退都会以 info 级别记录日志，写明被拒的版本和接下来尝试的版本。</p>
+<p>列出了但结果里没有任何可播放内容的版本，并不意味着这次点击就此结束。这类版本通常是已从缓存池中清除、所有文件都被新闻服务器检查标记为损坏的版本。播放 URL 带有生成它时的请求，因此 zurg 会重新对该标题的版本排序，依次尝试所选条目之后的各行，每一行都走同样的抓取并列出流程。第一个能播放的版本就是播放器被重定向到的目标。它会遍历整个结果，而不只是列表中显示的那些行：<code translate="no" v-pre>max_results</code> 是用户想滚动浏览的数量，如果让它也限制恢复过程，那么显示在第十行的标题只能尝试九个，无论搜索实际找到了多少。选择之后的各行是有意为之的：它们分辨率相同且更小，或分辨率更低，绝不会是用户跳过的更大版本。备用版本如果仍在摄入中，同样返回 503，再次点击播放即可解决：被拒的版本会立即被拒绝，备用版本则走快速路径。只有最后一次拒绝会继续往下，503 永远不会。每次尝试都会消耗一次索引器抓取，并像其他抓取一样把版本留在库中，因此整个链条受限于 25 秒的预算和 6 次尝试的上限。之所以以预算为准，是因为各次尝试的代价并不相同：已从缓存池清除的版本会在不到一秒内被拒绝，而一个需要摄入并打开压缩包后才发现没有内容的版本，可能单独就占满大部分预算。当所有尝试过的行都被拒绝时，结果仍是原来的 404。每次回退都会以 info 级别记录日志，写明被拒的版本和接下来尝试的版本。</p>
 <p>与另外三个基于 Usenet 的 Stremio 插件在 2026 年 9 月 7 日的对比测试：stremio-addon-findings-2026-09-07.md。简而言之，每分辨率上限解决了上一轮发现的问题，但覆盖率仍然减半，因为当桶里第一个可播放的条目是一个已从缓存池清除的版本时，只有五项的桶无路可走。上面的回退机制是那一轮的第一个修复；此后，桶已从五项扩大到十项。</p>
 <h2 id="search-behaviour">搜索行为</h2>
 <ul>

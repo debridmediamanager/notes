@@ -29,7 +29,7 @@ Saat startup, zurg mencatat URL addon di log:
 <zurg>/stremio/<token>/manifest.json
 ```
 
-Tempel URL itu di Stremio (Addons → kotak pencarian menerima URL). Token di path itu adalah otorisasi utamanya. Klien Stremio tidak mengirim autentikasi sendiri, jadi rute ini ada di luar basic auth, sama seperti endpoint SABnzbd. Perlakukan URL ini seperti password: link putar yang dihasilkan membawa api key indexer kamu, dan siapa pun yang punya URL ini bisa memakai jatah grab indexer dan koneksi news server kamu.
+Tempel URL itu di Stremio (Addons → kotak pencarian menerima URL). Token di path itu adalah satu-satunya otorisasi. Klien Stremio tidak mengirim autentikasi sendiri, jadi rute ini ada di luar basic auth, sama seperti endpoint SABnzbd. Perlakukan URL ini seperti password: link putar yang dihasilkan membawa api key indexer kamu, dan siapa pun yang punya URL ini bisa memakai jatah grab indexer dan koneksi news server kamu.
 
 ## Memasang di perangkat lain {#installing-it-on-another-device}
 

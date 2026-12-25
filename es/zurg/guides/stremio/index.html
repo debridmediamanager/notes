@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851484897090">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851487052535">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851484897090" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851487052535" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851484897090" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851487052535" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851484897090" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851484897090" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851487052535" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851487052535" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -525,8 +525,8 @@ tailscale funnel --bg --set-path /strm/e http://127.0.0.1:9999/strm/e</code></pr
 </doc-codeblock></div>
 <p>La página de configuración no está en esa dirección. Copia la URL del addon desde la página como la abres normalmente y cambia el inicio por <code translate="no" v-pre>https://&lt;machine&gt;.&lt;tailnet&gt;.ts.net</code>.
 Tailscale limita el ancho de banda que recibe un Funnel. Un remux en 4K puede ir a trompicones.</p>
-<h3 id="your-own-reverse-proxy">Tu propio reverse proxy</h3>
-<p>¿Ya tienes un reverse proxy con un dominio y un certificado? Añade zurg ahí.
+<h3 id="your-own-reverse-proxy">Tu propio proxy inverso</h3>
+<p>¿Ya tienes un proxy inverso con un dominio y un certificado? Añade zurg ahí.
 Caddy mantiene la cabecera <code translate="no" v-pre>Host</code> y envía <code translate="no" v-pre>X-Forwarded-Proto</code> por su cuenta.
 Esto publica las dos rutas de Stremio y nada más.</p>
 <div id="your-own-reverse-proxy-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -553,7 +553,7 @@ Esto publica las dos rutas de Stremio y nada más.</p>
 </doc-codeblock></div>
 <p>Pon eso dentro del bloque <code translate="no" v-pre>server</code> que ya escucha en 443 con tu certificado. <code translate="no" v-pre>proxy_buffering off</code> deja que el stream de vídeo pase directamente, en lugar de pasar por los buffers de nginx.</p>
 <h3 id="cloudflare-tunnel">Cloudflare Tunnel</h3>
-<p>A tunnel con nombre le da a zurg una dirección <code translate="no" v-pre>https</code> en un dominio que tengas en Cloudflare, sin abrir ningún puerto. Cloudflare conserva el encabezado <code translate="no" v-pre>Host</code> y envía <code translate="no" v-pre>X-Forwarded-Proto</code> por su cuenta. Enruta solo las rutas de Stremio en el <code translate="no" v-pre>config.yml</code> del tunnel.</p>
+<p>Un túnel con nombre le da a zurg una dirección <code translate="no" v-pre>https</code> en un dominio que tengas en Cloudflare, sin abrir ningún puerto. Cloudflare conserva el encabezado <code translate="no" v-pre>Host</code> y envía <code translate="no" v-pre>X-Forwarded-Proto</code> por su cuenta. Enruta solo las rutas de Stremio en el <code translate="no" v-pre>config.yml</code> del túnel.</p>
 <div id="cloudflare-tunnel-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">ingress:
   - hostname: zurg.example.com
@@ -561,11 +561,11 @@ Esto publica las dos rutas de Stremio y nada más.</p>
     service: http://127.0.0.1:9999
   - service: http_status:404</code></pre>
 </doc-codeblock></div>
-<p>Antes, dos cosas que conviene saber. Cloudflare se rinde con una petición después de 100 segundos. La primera reproducción de un release puede tardar más que eso. Dale a play otra vez y arranca. Además, las condiciones de Cloudflare le permiten limitar cuentas que envían mucho video por su red sin un plan de pago. Cada reproducción pasa por el tunnel.</p>
+<p>Antes, dos cosas que conviene saber. Cloudflare se rinde con una petición después de 100 segundos. La primera reproducción de un release puede tardar más que eso. Dale a play otra vez y arranca. Además, las condiciones de Cloudflare le permiten limitar cuentas que envían mucho video por su red sin un plan de pago. Cada reproducción pasa por el túnel.</p>
 <h2 id="what-a-play-does">Qué hace una reproducción</h2>
 <p>Elegir un stream es un grab: zurg descarga el NZB desde el indexador, lo deja en <code translate="no" v-pre>nzbs/</code> (usando las mismas reglas de nombres que el endpoint de SABnzbd, así que un release que se ha grabado dos veces —o que ya ha grabado un *arr— se encuentra, no se duplica), espera a que la biblioteca lo liste y redirige el reproductor al endpoint firmado <code translate="no" v-pre>/strm/e/</code>, por el que ya reproduce todo archivo <code translate="no" v-pre>.strm</code>: lecturas por rangos, failover de cuentas, interiores de RAR/7z.</p>
 <p>La primera reproducción de un release tarda más que un stream de debrid: hay que descargar y analizar el NZB, y leer el interior de un archivo comprimido. Normalmente son unos segundos, y hasta uno o dos minutos si se trata de un post ofuscado que necesita pasar por el paso de renombrado. Si una reproducción supera el tiempo de espera, responde 503 con un Retry-After; al pulsar play otra vez se llega al camino rápido. Las siguientes reproducciones son inmediatas.</p>
-<p>Un release que aparece en la lista pero resulta no tener nada reproducible —normalmente porque ya ha salido del spool, o porque la comprobación del servidor de noticias ha marcado todos los archivos como rotos— no es el final del clic. La URL de reproducción lleva la petición con la que se generó, así que zurg vuelve a ordenar los releases del título e intenta las filas posteriores a la elegida, cada una por el mismo camino de grab y listado; el primero que se reproduce es al que redirige el reproductor. Recorre toda la respuesta y no solo las filas que mostró la lista: <code translate="no" v-pre>max_results</code> es cuánto quiere desplazarse una persona, y si también limitaba la recuperación, un título mostrado diez filas abajo solo podría probar nueve, aunque la búsqueda ya hubiera encontrado más. Las filas <em>posteriores</em> a la elegida son a propósito: tienen la misma resolución y un tamaño menor, o la resolución inferior, nunca un release más grande que el usuario haya dejado pasar. Un fallback que todavía se está ingiriendo responde el mismo 503, y al pulsar play otra vez se resuelve: el release rechazado se descarta al instante y el fallback se encuentra por el camino rápido. Solo ese rechazo final pasa al siguiente; un 503 nunca lo hace. Cada intento gasta un grab del indexador y deja su release en la biblioteca como cualquier otro grab, así que la cadena está limitada por un presupuesto de veinticinco segundos y un tope de seis intentos. El presupuesto es el que manda porque los intentos no cuestan lo mismo: un release que ha salido del spool se rechaza en menos de un segundo, mientras que uno que se ingiere y abre un archivo antes de resultar vacío puede consumir casi todo el presupuesto por sí solo. Cuando todas las filas probadas son rechazadas, la respuesta es el 404 de siempre. Cada fallback se registra en el log a nivel info, con el release rechazado y el siguiente que se prueba.</p>
+<p>Un release que aparece en la lista pero resulta no tener nada reproducible —normalmente porque ya ha salido del spool, con todos sus archivos marcados como rotos por la comprobación del servidor de noticias todos los archivos como rotos— no es el final del clic. La URL de reproducción lleva la petición con la que se generó, así que zurg vuelve a ordenar los releases del título e intenta las filas posteriores a la elegida, cada una por el mismo camino de grab y listado; el primero que se reproduce es al que redirige el reproductor. Recorre toda la respuesta y no solo las filas que mostró la lista: <code translate="no" v-pre>max_results</code> es cuánto quiere desplazarse una persona, y si también limitaba la recuperación, un título mostrado diez filas abajo solo podría probar nueve, aunque la búsqueda ya hubiera encontrado más. Las filas <em>posteriores</em> a la elegida son a propósito: tienen la misma resolución y un tamaño menor, o la resolución inferior, nunca un release más grande que el usuario haya dejado pasar. Un fallback que todavía se está ingiriendo responde el mismo 503, y al pulsar play otra vez se resuelve: el release rechazado se descarta al instante y el fallback se encuentra por el camino rápido. Solo ese rechazo final pasa al siguiente; un 503 nunca lo hace. Cada intento gasta un grab del indexador y deja su release en la biblioteca como cualquier otro grab, así que la cadena está limitada por un presupuesto de veinticinco segundos y un tope de seis intentos. El presupuesto es el que manda porque los intentos no cuestan lo mismo: un release que ha salido del spool se rechaza en menos de un segundo, mientras que uno que se ingiere y abre un archivo antes de resultar vacío puede consumir casi todo el presupuesto por sí solo. Cuando todas las filas probadas son rechazadas, la respuesta es el 404 de siempre. Cada fallback se registra en el log a nivel info, con el release rechazado y el siguiente que se prueba.</p>
 <p>Medido frente a otros tres addons de Stremio con backend en usenet el 7 de septiembre de 2026: stremio-addon-findings-2026-09-07.md. En resumen, el límite por resolución arregló lo que encontró la ronda anterior, pero la cobertura seguía reduciéndose a la mitad, porque un bucket de cinco filas no tiene a dónde ir cuando su primera entrada reproducible es un release que ya salió del spool. El fallback de arriba es la primera corrección de esa ronda; el bucket ha pasado de cinco a diez filas.</p>
 <h2 id="search-behaviour">Comportamiento de la búsqueda</h2>
 <ul>

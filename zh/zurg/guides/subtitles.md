@@ -39,7 +39,7 @@ services:
 
 ## 2. 将其连接到 Radarr 和 Sonarr {#2-connect-it-to-radarr-and-sonarr}
 
-**设置 → Radarr**：打开开关，填入 Radarr 的地址、端口和 API 密钥（在 Radarr 的 **Settings → General** 里能找到）。如果是在容器里运行，请使用宿主机的局域网 IP，不要用 `localhost`。点 **Test** 测试，然后点 **Save** 保存。Sonarr 的设置方法相同，在 **Settings → Sonarr** 下操作。
+**Settings → Radarr**：打开开关，填入 Radarr 的地址、端口和 API 密钥（在 Radarr 的 **Settings → General** 里能找到）。如果是在容器里运行，请使用宿主机的局域网 IP，不要用 `localhost`。点 **Test** 测试，然后点 **Save** 保存。Sonarr 的设置方法相同，在 **Settings → Sonarr** 下操作。
 
 ## 3. 语言 {#3-languages}
 
@@ -50,7 +50,7 @@ services:
 **Settings → Providers**：添加 Bazarr 会搜索的字幕网站。有些需要账号，有些不需要。测试时我们遇到了两件事：
 
 - **subf2m** 需要在其 provider 设置中填写 User-Agent。如果不填，Bazarr 会在第一次搜索时将它暂停 12 小时。
-- Bazarr 会暂停一段时间内失败的 provider。如果所有 provider 都被暂停，搜索就找不到任何结果。**System → Providers** 会列出这些 provider，并可以将它们重置。
+- Bazarr 会将失败的 provider 暂停一段时间。如果所有 provider 都被暂停，搜索就找不到任何结果。**System → Providers** 会列出这些 provider，并可以将它们重置。
 
 ## 5. 内嵌字幕 {#5-embedded-subtitles}
 
@@ -58,7 +58,7 @@ services:
 
 ## 6. 检查一个 {#6-check-one}
 
-Bazarr 的 **Movies** 页面会显示每部电影缺少什么。在那里搜索一部电影，字幕就会出现在视频旁边（在 Windows 上，用资源管理器打开同一个文件夹 `Z:\__magic__\movies` 即可看到）：
+Bazarr 的 **Movies** 页面会显示每部电影缺少什么。在那里搜索一部电影，字幕就会出现在视频旁边（在 Windows 上，在资源管理器中查看 `Z:\__magic__\movies` 下的同一个文件夹）：
 
 ```bash
 $ ls "/mnt/zurg/__magic__/movies/Night of the Living Dead (1968)/"
