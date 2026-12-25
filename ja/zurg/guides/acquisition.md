@@ -20,11 +20,13 @@ acquisition:
   max_size_gb: 0          # a cap on a film or episode, and each episode of a season pack; 0, the default, is none
   max_season_size_gb: 0   # a cap on each season a pack holds; 0, the default, is none
   exclude_words: [DV, HDR10+]  # never take a release whose name says these
+  require_words: [REMUX]       # take only releases whose name says one of these
   prefer_words: [FraMeSToR]    # take a release whose name says these first, within its resolution
   audio_languages: [original]  # take only releases with this audio (any one), read from the streams
   subtitle_languages: [en]     # and with these subtitles
   concurrency: 8          # titles worked on at once (default 8, at most 200)
   indexer_concurrency: 3  # calls to one indexer at once (default 3, at most 16)
+  pause_while_streaming: false  # true holds new downloads while zurg is streaming
   indexers:
     - name: my-indexer
       url: https://indexer.example
@@ -66,15 +68,11 @@ acquisition:
       check_every_secs: 60
 ```
 
-zurgのインスタンスで、`nzb`プロバイダーまたは`torbox_nzb`アカウント（TorBox Pro）、あるいはトレントに対応するdebridアカウント、またはその両方を使っている場合に、これを実行してください。
-Newznabインデクサーからの NZB は、`nzbs/` ディレクトリに保存されます。
-`torbox_nzb`アカウントには照合するニュースサーバーがありません。そのアカウントでの取得は、TorBoxが取得できたかどうかで確認されます。
-Torznabインデクサーからのトレントはdebridアカウントに送られます。そのアカウントにキャッシュ済みのものだけが追加されます。どちらのアカウントもない場合、ソースは開始されません。その理由は取得ページに表示されます。
-Plexには既存の`plex_token`が必要です。Seerrには、zurg の Plex 設定とは独立して、ベース URL と API キーが必要です。URL のサブパスと、`/api/v1`で終わる URL に対応しています。Radarrには、ベース URL（`/radarr`のような URL ベースや、末尾の`/api/v3`も使えます）、**Settings > General**にある API キー、そしてzurgのマウントが別のパスに見える場合は`library_path`が必要です。詳しくは[Radarr の動作](#radarr-behavior)を参照してください。Sonarrも同じ3つの設定を使います。詳しくは[Sonarr の動作](#sonarr-behavior)を参照してください。
+zurg をNZBプロバイダー `nzb` または `torbox_nzb` アカウント（TorBox Pro）、torrent に対応した debrid アカウント、またはその両方と一緒に動かしてください。Newznab インデクサーから届いた NZB は `nzbs/` ディレクトリに入ります。`torbox_nzb` アカウントにはチェック対象のニュースサーバーがないため、そこでの取得は TorBox が取得できたかどうかで確認されます。Torznab インデクサーからの torrent は debrid アカウントに送られます。そのアカウントにすでにキャッシュがある場合だけ追加されます。どちらのアカウントもなければソースは起動しません。取得ページに理由が表示されます。Plex には既存の `plex_token` が必要です。Seerr には、zurg の Plex 設定とは別に、ベース URL と API キーが必要です。URL のサブパスや `/api/v1` で終わる URL に対応しています。Radarr にはベース URL（`/radarr` のような URL base や末尾の `/api/v3` も使えます）、**Settings > General** にある API キーが必要です。zurg のマウント位置が別のパスに見える場合は `library_path` も指定してください。詳しくは [Radarr の動作](#radarr-behavior) を参照してください。Sonarr も同じ 3 つの設定を使います。詳しくは [Sonarr の動作](#sonarr-behavior) を参照してください。
 
-この2つは、ブロック内の他の設定と同様に、zurgの起動時に読み込まれます。`indexer_concurrency`は検索とNZBダウンロードの両方に適用されます。インデクサーはエンドポイントではなくキーごとに利用量を制限するためです。インデクサーのキーは他のアプリケーションと共有されることが多く、キーごとに3件の同時リクエストであれば、他のアプリも使っているキーでも安全だと実測で確認されています。
+どちらも、ブロック内のほかの設定と同様に zurg の起動時に読み込まれます。`indexer_concurrency` は検索と NZB のダウンロードの両方に適用されます。インデクサーはエンドポイントではなくキーごとに利用回数を制限しているためです。インデクサーのキーはほかのアプリケーションと共有されることがよくあり、キーが別のアプリも動かしている場合に安全だと確認できたのは、1 キーあたり 3 件の同時呼び出しでした。
 
-名前とSeerrのURLは変更しないでください。これらは保存済みのキューを識別するためです。Seerrのキーを更新しても、キューは保持されます。ソースを追加したり、そのURLや認証情報を変更したりした後は、再起動してください。既存の`watchlist:`と`plex_watchlist_enabled`の設定は、自動的に作られる`plex-watchlist`アダプターを通じて引き続き動作します。明示的な`plex_watchlist`ソースは、無効になっていても従来の有効化スイッチより優先されます。設定された Plex アカウントを使えるPlexソースは1つだけです。共通の検索設定は`watchlist:`とその既存のデフォルト値にフォールバックします。省略されたインデクサーはwatchlist/Stremioのインデクサーにフォールバックします。
+名前と Seerr の URL は変えずに固定しておいてください。これらは保存されたキューを識別するためのものです。Seerr のキーを変更してもキューは保持されます。ソースを追加したり、その URL や認証情報を変更したりしたら、再起動してください。既存の `watchlist:` と `plex_watchlist_enabled` の設定は、自動的に作られる `plex-watchlist` アダプターを通じて引き続き動作します。明示的な `plex_watchlist` ソースは、無効になっていても従来の有効化スイッチより優先されます。設定済みの Plex アカウントを使えるのは 1 つの Plex ソースだけです。共通の検索設定は、`watchlist:` と既存のデフォルト値を使います。インデクサーを省略した場合は、watchlist/Stremio 用のインデクサーを使います。
 
 ## 名前で除外するリリース {#excluding-releases-by-name}
 
@@ -85,6 +83,30 @@ acquisition:
 
 `exclude_words` は、取得するどのリリース名にも含まれてはいけない単語のリストです。
 Dolby Vision や HDR10+ を表示できないプレイヤーに入れないようにしつつ、4K は取得したいときに使ってください。すべてのソースに同じように適用されます。Plex のウォッチリスト、Seerr、Radarr、Sonarr が対象です。Usenet と torrent の結果も同じように扱われます。除外されたリリースは、取得されることも、保存されることも、debrid アカウントに追加されることも、Radarr や Sonarr に渡されることもありません。何も除外したくないなら、このキーは省略してください。zurg は起動時に、`config.yml` の他の設定と同じようにこれを読み込みます。
+
+## リリース名に含める必須ワード {#requiring-words-in-release-names}
+
+```yaml
+acquisition:
+  require_words: [REMUX]
+```
+
+`require_words` を設定すると、zurg は名前にこれらの単語またはフレーズのいずれかを含むリリースだけを取得します。リスト内のエントリは1つでも構いません。たとえば `REMUX` と書くと、リマックスだけを取得します。単語の照合方法は `exclude_words` と同じで、単語単位で大文字と小文字は区別しません。何も要求しない場合は、この項目を省略してください。
+
+この条件は、すべてのソースからの自動的なトレントおよび Usenet 検索でリリース名を確認します。他のフィルターもそのまま適用されます。一致するリリースがなければ、タイトルは引き続き Wanted のままで、zurg は後で再度検索します。また、映画のストリームのフォールバックも無効になります。DMM で手動で選んだリリースは、単語を含んでいなくても取り込まれます。
+
+ダッシュボードの設定ページで **Require Words** を設定すると、次回の検索から反映されます。`config.yml` を手動で変更した場合は、zurg を再起動してください。
+
+## 視聴中のダウンロード一時停止 {#pausing-downloads-while-you-watch}
+
+```yaml
+acquisition:
+  pause_while_streaming: true
+```
+
+新しいダウンロードが再生の妨げになる場合は、この設定を有効にしてください。有効にすると、zurg は映画やエピソードを配信している間、または最後の読み取りから 10 秒の間、新しい取得ジョブを開始しません。[取得ページ](#watching-it-work) では、キューに入っているタイトルの横に **waiting for streaming to stop** と表示されます。待機は失敗した試行としては数えられません。
+
+この設定はデフォルトではオフで、Usenet とトレントの両方に適用されます。変更後は zurg を再起動してください。実行中のジョブはそのまま完了します。また、zurg に自分で追加した NZB やトレントは、この設定に関係なく処理されます。DMM で **Send to zurg** を使って選んだリリースも、他のジョブと同じように待機します。ファイルを読み取るライブラリスキャンもキューを止めることがあります。リダイレクトを経由して debrid プロバイダーに直接届く再生は zurg からは見えないため、その再生では何も止まりません。
 
 ## 名前で優先するリリース {#preferring-releases-by-name}
 

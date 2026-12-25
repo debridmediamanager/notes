@@ -8,7 +8,7 @@ Semua yang ada di bawah ini diuji pada 2026-10-23 dengan Radarr `6.3.0.10514`, i
 
 ## Sebelum kamu mulai {#before-you-start}
 
-Radarr (atau Sonarr) sudah mengimpor lewat zurg, dengan root folder di dalam `__magic__`, misalnya `/mnt/zurg/__magic__/movies` (`/Volumes/Zurg/__magic__/movies` di macOS, `Z:\__magic__\movies` di Windows). Jika belum, ikuti [Sonarr & Radarr untuk torrent](sonarr-radarr-torrents.md) atau [for Usenet](sonarr-radarr.md) dulu.
+Radarr (atau Sonarr) sudah mengimpor lewat zurg, dengan root folder di dalam `__magic__`, misalnya `/mnt/zurg/__magic__/movies` (`/Volumes/Zurg/__magic__/movies` di macOS, `Z:\__magic__\movies` di Windows). Jika belum, ikuti [Sonarr & Radarr untuk torrent](sonarr-radarr-torrents.md) atau [untuk Usenet](sonarr-radarr.md) dulu.
 
 ## 1. Jalankan Bazarr {#1-run-bazarr}
 
@@ -43,7 +43,7 @@ Buka `http://<your server>:6767`.
 
 ## 3. Bahasa {#3-languages}
 
-**Settings → Languages**: tambahkan bahasa yang kamu mau, buat language profile dengan bahasa-bahasa itu, lalu jadikan sebagai default profile untuk movies dan series. Bazarr kemudian akan meminta subtitle untuk semua yang sudah ada di Radarr dan Sonarr.
+**Settings → Languages**: tambahkan bahasa yang kamu mau, buat language profile dengan bahasa-bahasa itu, lalu jadikan sebagai profil default untuk film dan serial. Bazarr kemudian akan meminta subtitle untuk semua yang sudah ada di Radarr dan Sonarr.
 
 ## 4. Provider {#4-providers}
 

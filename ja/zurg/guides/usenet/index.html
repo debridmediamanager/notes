@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490049249">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490933189">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851490049249" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490933189" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490049249" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490933189" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490049249" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851490049249" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490933189" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851490933189" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -606,10 +606,10 @@ providers:
 <p>設定のバリデーターが適用する 2 つのルールがあります:</p>
 <ul>
 <li><strong>有効な <code translate="no" v-pre>nzb</code> プロバイダーのエントリは 1 つだけにしてください。</strong> 2 つあると、それぞれが同じ <code translate="no" v-pre>nzbs/</code> ディレクトリをスキャンし、すべてのリリースが重複してしまいます。これは <em>Usenet プロバイダー</em> の数に制限があるという意味ではありません。追加のニュースアカウントは、その 1 つのエントリの <code translate="no" v-pre>nntp.servers</code> の下に入れてください。そうすれば 2 つ目のコピーではなく、同じライブラリを提供します。</li>
-<li><strong><code translate="no" v-pre>watchlist: true</code> は指定できません。</strong> Usenet バックエンドはコンテンツを追加できないため、Plex のウォッチリストへの追加先にはなりえません。</li>
+<li><strong><code translate="no" v-pre>watchlist: true</code> は指定できません。</strong> Usenet バックエンドはコンテンツを追加できないため、Plex のウォッチリストに追加されたタイトルが入るアカウントには決してなりえません。</li>
 </ul>
 <h3 id="more-than-one-usenet-provider">Usenet プロバイダーを複数使う</h3>
-<p>retention はプロバイダーごとに決まります。1 回の余分な取得で済むか、リリース全体の PAR2 再構築が必要になるかは、別のアカウントがその記事をまだ持っているかどうかで決まります。そのため、ここでは 2 つ目のアカウントが、一般的な冗長化よりも大きな価値を持ちます。</p>
+<p>保持期間はプロバイダーごとに決まります。1 回の余分な取得で済むか、リリース全体の PAR2 再構築が必要になるかは、別のアカウントがその記事をまだ持っているかどうかで決まります。そのため、ここでは 2 つ目のアカウントが、一般的な冗長化よりも大きな価値を持ちます。</p>
 <p><code translate="no" v-pre>nntp</code> ブロックにあるキーは 1 つ目のアカウントを表します。<code translate="no" v-pre>servers</code> の下にあるものは、別のアカウントです。同じ <code translate="no" v-pre>priority</code> のアカウントは負荷を分け合います。数値が大きいほど、小さい数値のアカウントの後にだけ問い合わせられます。<code translate="no" v-pre>backup</code> のアカウントは、すべてのプライマリーが記事を届けられなかった後にだけ使われます。既存の単一アカウントの設定は、そのまま動き続けます:</p>
 <div id="more-than-one-usenet-provider-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-yaml"><code v-pre class="language-yaml">providers:
@@ -641,7 +641,7 @@ providers:
 |---|---|---|
 | `name` | `host` の値 | ログ上でアカウントに名前を付けます。 |
 | `priority` | `0` | 最初に問い合わせる先を決めます。小さい値から順に問い合わせます。同じ priority のアカウントは、書かれた順に問い合わせられます。ただし、空き接続があるアカウントは、上限を使い切ったアカウントより優先されます。つまり、同じ条件の 2 つのアカウントは、1 つに待たされるのではなく、負荷を分け合います。 |
-| `backup` | `false` | 従量課金のブロックアカウントであることを示します。すべてのプライマリーが、記事がないと答えた、壊れたコピーを送ってきた、途中で失敗した、または接続できなかった場合にだけ参照されます。プライマリーが**busy** なだけでは不十分です。無制限のアカウントで済むものに従量課金のバイトを使わないよう、zurg は待機します。 |
+| `backup` | `false` | 従量課金のブロックアカウントであることを示します。すべてのプライマリーが、記事がないと答えた、壊れたコピーを送ってきた、途中で失敗した、または接続できなかった場合にだけ参照されます。プライマリーが**ビジー**なだけでは不十分です。無制限のアカウントで済むものに従量課金のバイトを使わないよう、zurg は待機します。 |
 | `backbone` | `&quot;&quot;` | アカウントが解決先とする記事スプールの名前を指定します。同じ backbone の 2 つのアカウントは同じ記事を持っています。そのため、1 つが記事がないと答えた後は、同じスプール上の他のアカウントは飛ばされます。同じ答えのために往復の時間を無駄にしないためです。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -666,7 +666,7 @@ providers:
 <tr>
 <td><code translate="no" v-pre>backup</code></td>
 <td><code translate="no" v-pre>false</code></td>
-<td>従量課金のブロックアカウントであることを示します。すべてのプライマリーが、記事がないと答えた、壊れたコピーを送ってきた、途中で失敗した、または接続できなかった場合にだけ参照されます。プライマリーが<strong>busy</strong> なだけでは不十分です。無制限のアカウントで済むものに従量課金のバイトを使わないよう、zurg は待機します。</td>
+<td>従量課金のブロックアカウントであることを示します。すべてのプライマリーが、記事がないと答えた、壊れたコピーを送ってきた、途中で失敗した、または接続できなかった場合にだけ参照されます。プライマリーが<strong>ビジー</strong>なだけでは不十分です。無制限のアカウントで済むものに従量課金のバイトを使わないよう、zurg は待機します。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>backbone</code></td>
@@ -677,7 +677,7 @@ providers:
 </table>
 </div>
 </retype-table>
-<p>各アカウントは、自分の上限の中から、独自のウォーム枠も確保します。保持期間の隙間があると、読み込みはプライマリーを飛ばして直接先へ進みます。そのため、初めて使われるアカウントは、まだ誰も接続コストを払っていないアカウントになります。従量課金のブロックアカウントで、ウォーム接続を一切持たせたくない場合は、<code translate="no" v-pre>warm_connections: -1</code> と指定できます。</p>
+<p>各アカウントは、自分の上限の中から、独自のウォーム枠も確保します。保持期間の隙間があると、読み込みはプライマリーを飛ばして直接先へ進みます。そのため、初めて使われるアカウントは、まだ誰も接続コストを払っていないアカウントになります。2 接続のブロックアカウントには、ウォーム接続を一切持たせないよう、<code translate="no" v-pre>warm_connections: -1</code> と指定できます。</p>
 <p>再販は横行しているので、<code translate="no" v-pre>backbone</code> を埋めておく価値があります。別々の会社から購入した 2 つのアカウントが、同じスプールに載っていることがあります。それを指定しないと、どの欠落も 2 回問い合わせることになります。グループ名は好きな文字列で構いません。その文字列は、他のエントリーとの比較にだけ使われます。</p>
 <p>起動時に、zurg は使用するすべてのアカウントに名前を付けて表示します:</p>
 <div id="more-than-one-usenet-provider-code-2" class="codeblock-wrapper"><doc-codeblock>
@@ -697,7 +697,7 @@ providers:
 <li><strong>Add provider</strong> をクリックします。</li>
 <li><strong>Type</strong> を <code translate="no" v-pre>nzb</code> に設定します。トークン用の欄が消えて、その場所に NNTP の欄が表示されます。</li>
 <li><strong>Name</strong> は、<code translate="no" v-pre>nzb</code> 以外にしたい場合だけ入力します。これはアカウントごとのディレクトリ名になります。たとえば <code translate="no" v-pre>usenet</code> と入力すると、マウント内では <code translate="no" v-pre>__usenet__</code> になります。空欄のままでも構いません。</li>
-<li><strong>NNTP host</strong>、<strong>Port</strong>、<strong>TLS</strong>、<strong>Username</strong>、<strong>Password</strong>、<strong>Connections</strong>、<strong>Cache size MB</strong> を入力します。<strong>TLS</strong> はデフォルトでオンになっているので、そのままにしてください。<strong>Connections</strong> の placeholder は <code translate="no" v-pre>8</code> です。契約プランで使える接続数を入力してください。<strong>Cache size MB</strong> の placeholder は <code translate="no" v-pre>512</code> です。</li>
+<li><strong>NNTP host</strong>、<strong>Port</strong>、<strong>TLS</strong>、<strong>Username</strong>、<strong>Password</strong>、<strong>Connections</strong>、<strong>Cache size MB</strong> を入力します。<strong>TLS</strong> はデフォルトでオンになっているので、そのままにしてください。<strong>Connections</strong> のプレースホルダー は <code translate="no" v-pre>8</code> です。契約プランで使える接続数を入力してください。<strong>Cache size MB</strong> のプレースホルダー は <code translate="no" v-pre>512</code> です。</li>
 <li><strong>Watchlist target</strong> はオフのままにします。バックエンドはコンテンツを追加できないため、オンにして保存するとエラーになります。<strong>Disabled</strong> をオンにすると、そのエントリは <code translate="no" v-pre>config.yml</code> に残りますが、読み込まれません。</li>
 <li><strong>Save</strong> をクリックします。</li>
 </ol>
@@ -1194,7 +1194,7 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 | タグでフィルタしたディレクトリにリリースが表示されない | まだ解析されていないため、`zurg_*` タグが付いていない | 解析が終わるのを待つか、Dashboard から Analyze &amp; Tag Library を実行してください |
 | マウントに `.par2` ファイルが表示されない | 意図的な仕様で、修復用の補助ファイルとして非表示になっている | 対処は不要です。zurg は引き続きこれらを読み込みます |
 | Dashboard でプロバイダーを変更したが何も起きない | プロバイダーの変更は `config.yml` に書き込まれるが、ホットリロードはされない | zurg を再起動してください。プロバイダー表の下のバナーにもその旨が書かれています |
-| zurg の再起動後に Plex のライブラリが空になった | マウントが切れている間にスキャンが進行中で、auto-empty-trash が有効だった | auto-empty-trash を無効にし、再起動の前には必ずセッションを確認して、状態を更新してください |
+| zurg の再起動後に Plex のライブラリが空になった | マウントが切れている間にスキャンが進行中で、auto-empty-trash が有効だった | auto-empty-trash を無効にし、再起動の前には、セッション*と*リフレッシュ中の状態の両方を事前に確認してください |
 | リリースが表示された直後、ファイルサイズがわずかに変わった | 最初の一覧は記事数からの推定しかできず、正確なサイズは後から PAR2 インデックスまたはファイル自身の yEnc ヘッダーから届く | 想定どおりの動作で、一度で落ち着きます。サイズは `data/nzb-sizes/` に保存され、NZB が変わるまで保持されます |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -1294,7 +1294,7 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 <tr>
 <td>zurg の再起動後に Plex のライブラリが空になった</td>
 <td>マウントが切れている間にスキャンが進行中で、auto-empty-trash が有効だった</td>
-<td>auto-empty-trash を無効にし、再起動の前には必ずセッションを確認して、状態を更新してください</td>
+<td>auto-empty-trash を無効にし、再起動の前には、セッション<em>と</em>リフレッシュ中の状態の両方を事前に確認してください</td>
 </tr>
 <tr>
 <td>リリースが表示された直後、ファイルサイズがわずかに変わった</td>
@@ -1321,7 +1321,7 @@ curl -u user:pass 'http://localhost:9999/debug/nzb/probe?release=&lt;nzb id&gt;&
 # bytes is identified: `short: true` with `decoded_bytes` below `span_bytes`.
 curl -u user:pass 'http://localhost:9999/debug/nzb/probe?release=&lt;nzb id&gt;&amp;article=3&amp;body=1'</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>{&quot;probes&quot;: [...]}</code> で応答します。<code translate="no" v-pre>nzb</code> プロバイダーごとに1つのオブジェクトがあり、<code translate="no" v-pre>found</code>、<code translate="no" v-pre>missing</code>、かかった時間が含まれます。ニュースアカウントには優先順位の順に、どれかが記事を持っているまで問い合わせます（バックアップのアカウントは、メインのアカウントが見つけられなかったときだけ使われます）。どのニュースアカウントが記事を持っていたかは教えてくれません。読み取り専用で、取得したものは記事キャッシュに入りません。見つからなかった記事も dead として記録されないので、プローブが再生できるファイルを再生できなくしてしまうことはありません。</p>
+<p><code translate="no" v-pre>{&quot;probes&quot;: [...]}</code> で応答します。<code translate="no" v-pre>nzb</code> プロバイダーについて1つのオブジェクトがあり、<code translate="no" v-pre>found</code>、<code translate="no" v-pre>missing</code>、かかった時間が含まれます。ニュースアカウントには優先順位の順に、どれかが記事を持っているまで問い合わせます（バックアップのアカウントは、メインのアカウントが見つけられなかったときだけ使われます）。どのニュースアカウントが記事を持っていたかは教えてくれません。読み取り専用で、取得したものは記事キャッシュに入りません。見つからなかった記事も 失われた記事として記録されないので、プローブが再生できるファイルを再生できなくしてしまうことはありません。</p>
 <hr>
 <p>まだ困っていますか？ <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> の <strong>zurg-support</strong> フォーラムで質問してください。<a href="../../../guides/remote-help/">ヘルプの求め方</a> に、何を含めればよいかが書かれています。</p>
 <h2 id="see-also">関連項目</h2>

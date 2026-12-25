@@ -24,7 +24,7 @@ Panduan ini mencakup akun berita, NZB, mount, dan Plex.
 
 ## Yang kamu butuhkan {#what-you-need}
 
-- **Setidaknya satu akun penyedia Usenet.** Retensi adalah yang paling penting. Penyedia dengan retensi 4000+ hari masih menyimpan postingan yang sudah hilang dari penyedia 1000 hari. **Batas koneksi** paketmu adalah angka kedua yang perlu kamu tahu. Angka inilah yang dibaca zurg.
+- **Setidaknya satu akun penyedia Usenet.** Retensi adalah yang paling penting. Penyedia dengan retensi 4000+ hari masih menyimpan postingan yang sudah hilang dari penyedia 1000 hari. **Batas koneksi** paketmu adalah angka kedua yang perlu kamu tahu. Dengan batas koneksi inilah zurg membaca data.
 - **Akun tambahan, jika kamu punya.** Penyedia unlimited kedua di *backbone* yang berbeda, atau akun blok murah untuk menutup celah, adalah hal dengan nilai tertinggi yang bisa kamu tambahkan ke pengaturan Usenet. Lihat [Lebih dari satu penyedia Usenet](#more-than-one-usenet-provider).
 - **File NZB atau sesuatu yang mengambilnya.** Unduh dari indexer kamu lalu taruh di `nzbs/`. Atau aktifkan [SABnzbd-compatible endpoint](sonarr-radarr.md) dan biarkan Sonarr dan Radarr yang menyerahkannya. Endpoint ini menulis ke direktori yang sama. zurg juga bisa mencari sendiri di indexer Newznab kamu. Ini terjadi saat kamu menekan play di [Stremio](stremio.md). Ini juga terjadi untuk permintaan dari daftar tonton kamu dan dari Seerr serta \*arrs melalui [acquisition](acquisition.md). Torrent untuk akun debrid punya endpoint sendiri yang kompatibel dengan [qBittorrent](sonarr-radarr-torrents.md).
 - **zurg**, ditambah `rclone` jika kamu ingin mount filesystem alih-alih WebDAV langsung. zurg akan mengunduh rclone untukmu saat pertama kali dijalankan.
@@ -67,7 +67,7 @@ providers:
 | `port` | `563` dengan TLS, `119` tanpa TLS | |
 | `tls` | `false` | Aktifkan. NNTP tanpa enkripsi mengirim password kamu dalam teks biasa, dan bacaanmu bisa dilihat siapa pun di jalurnya. |
 | `username` / `password` | `""` | |
-| `connections` | `8` | **Atur ini sesuai kuota paket kamu.** Ini bukan batas laju yang bisa dinegosiasikan: satu koneksi hanya membawa sebagian kecil throughput penyedia, dan zurg membaca sesuai angka ini. Terlalu rendah membuat streaming lambat; melebihi batas paket, dan server mulai menolak koneksi. |
+| `connections` | `8` | **Atur ini sesuai kuota paket kamu.** Ini bukan batas laju yang perlu disetel rendah demi sopan santun: satu koneksi hanya membawa sebagian kecil throughput penyedia, dan zurg membaca sesuai angka ini. Terlalu rendah membuat streaming lambat; melebihi batas paket, dan server mulai menolak koneksi. |
 | `warm_connections` | `4` | Koneksi terautentikasi yang menganggur tetap terbuka supaya pembacaan tidak perlu menunggu dial. Satu dial memakan sekitar 0.8s untuk TCP, TLS, greeting, dan `AUTHINFO`. Tanpa batas bawah, biaya ini dibayar saat permintaan setelah setiap start dan setiap jeda sepi. Koneksi ini diambil dari `connections`, bukan tambahan. Paket menghitungnya sebagai koneksi terbuka, dan zurg menjaganya tetap hidup dengan `DATE` berkala, jadi batas bawahnya dibatasi oleh kuota. `-1` tidak menyimpan koneksi sama sekali, yang diinginkan paket yang ditagih berdasarkan waktu koneksi. `warm_connections` di level atas menetapkan default untuk akun yang tidak menyatakan nilainya sendiri. Lihat [koneksi hangat](../reference/config.md#warm-connections). |
 | `cache_size_mb` | `512` | Data artikel yang sudah didekode dan disimpan di memori, dipakai bersama oleh semua file yang sedang dibaca, bukan per file. |
 | `servers` | `[]` | Akun berita tambahan. Lihat [Lebih dari satu penyedia Usenet](#more-than-one-usenet-provider). |
@@ -116,10 +116,10 @@ Ada tiga kunci yang menentukan akun mana yang ditanya:
 |---|---|---|
 | `name` | nilai dari `host` | Memberi label pada akun di log. |
 | `priority` | `0` | Akun mana yang ditanya lebih dulu, dari yang terendah. Akun dengan priority yang sama ditanya sesuai urutan penulisan, kecuali akun yang masih punya koneksi bebas didahulukan daripada akun yang jatahnya sudah habis. Jadi dua akun yang setara berbagi beban dan tidak antre di satu akun. |
-| `backup` | `false` | Menandai akun block berbayar yang hanya ditanya setelah semua primer menyatakan artikelnya tidak ada, mengirim salinan yang rusak, gagal di tengah jalan, atau tidak bisa dihubungi. Primer yang hanya **sibuk** tidak cukup. zurg akan menunggu daripada menghabiskan byte berbayar untuk sesuatu yang bisa dilayani akun unlimited. |
+| `backup` | `false` | Menandai akun block berbayar yang hanya ditanya setelah semua primer menyatakan artikelnya tidak ada, mengirim salinan yang rusak, gagal di tengah jalan, atau tidak bisa dihubungi. Primer yang hanya **sibuk** tidak cukup. zurg akan menunggu daripada menghabiskan byte berbayar untuk sesuatu yang bisa dilayani akun tanpa batas. |
 | `backbone` | `""` | Menyebutkan spool artikel tempat akun tersebut terhubung. Dua akun di backbone yang sama menyimpan artikel yang sama. Jadi begitu salah satunya menyatakan artikel tidak ada, akun lain di spool yang sama dilewati, tidak perlu membayar round trip untuk jawaban yang sama. |
 
-Setiap akun juga punya batas hangat sendiri, diambil dari jatah koneksinya sendiri. Celah retensi membuat pembacaan langsung melewati primer, jadi akun yang pertama kali dipakai adalah akun yang koneksinya belum pernah dipanaskan. Akun block dengan dua koneksi bisa diatur agar tidak memakai batas hangat sama sekali dengan `warm_connections: -1`.
+Setiap akun juga punya jumlah minimum koneksi hangat sendiri, diambil dari jatah koneksinya sendiri. Celah retensi membuat pembacaan langsung melewati primer, jadi akun yang pertama kali dipakai adalah akun yang koneksinya belum pernah dipanaskan. Akun block dengan dua koneksi bisa diatur agar tidak memakai batas hangat sama sekali dengan `warm_connections: -1`.
 
 Banyak yang menjual ulang akses Usenet, jadi isi `backbone` dengan benar. Dua akun yang kamu beli dari perusahaan berbeda bisa saja berada di spool yang sama. Kalau tidak diisi, setiap miss akan ditanyakan dua kali. Kamu bebas memberi nama grup apa pun. String itu hanya dibandingkan dengan entri lain.
 
@@ -392,7 +392,7 @@ sudo mkdir -p /mnt/zurg && sudo chown "$USER" /mnt/zurg
 rclone mount zurg: /mnt/zurg --config rclone.conf --dir-cache-time 10s --vfs-handle-caching 0
 ```
 +++ macOS
-Memerlukan [macFUSE](../setup/macos.md#step-1-install-macfuse) dan rclone dari [rclone.org](https://rclone.org/downloads/): rclone dari Homebrew tidak bisa di-mount. rclone tidak membuat mount point, dan `/Volumes` dimiliki oleh root:
+Memerlukan [macFUSE](../setup/macos.md#step-1-install-macfuse) dan rclone dari [rclone.org](https://rclone.org/downloads/): rclone dari Homebrew tidak bisa melakukan mount. rclone tidak membuat mount point, dan `/Volumes` dimiliki oleh root:
 
 ```bash
 sudo mkdir -p /Volumes/Zurg && sudo chown "$USER" /Volumes/Zurg
@@ -473,7 +473,7 @@ Tidak ada yang khusus Usenet di sini kecuali subbagian terakhir, tapi urutannya 
    @((Invoke-RestMethod "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN").MediaContainer.Directory | Where-Object refreshing -eq 1).Count
    ```
 
-   Jika sessions di `size="0"` (`0` di Windows) dan hitungan yang terus diperbarui `0`, berarti aman. Jika baris sessions tidak mencetak apa pun sama sekali, Plex menolak token atau tidak merespons, dan `0` di bawahnya tidak berarti apa-apa: cek `plex_token` sebelum restart. (PowerShell menampilkan penolakan itu sebagai error `401`.) (Gunakan `grep -o … | wc -l`, bukan `grep -c`: grep keluar dengan status non-zero saat tidak menemukan apa-apa, yang justru kondisi *baik*, dan akan menggagalkan rantai `&&` tepat sebelum restart yang seharusnya dijaga.)
+   Jika sessions di `size="0"` (`0` di Windows) dan jumlah library yang sedang di-refresh `0`, berarti aman. Jika baris sessions tidak mencetak apa pun sama sekali, Plex menolak token atau tidak merespons, dan `0` di bawahnya tidak berarti apa-apa: cek `plex_token` sebelum restart. (PowerShell menampilkan penolakan itu sebagai error `401`.) (Gunakan `grep -o … | wc -l`, bukan `grep -c`: grep keluar dengan status non-zero saat tidak menemukan apa-apa, yang justru kondisi *baik*, dan akan menggagalkan rantai `&&` tepat sebelum restart yang seharusnya dijaga.)
 
 5. **Pemindaian parsial.** `on_library_update` menerima setiap path yang berubah; `plex_update.sh` di root repo adalah skrip acuannya:
 
@@ -489,7 +489,7 @@ Tidak ada yang khusus Usenet di sini kecuali subbagian terakhir, tapi urutannya 
 
    zurg sudah meminta Plex memindai path yang berubah setelah langkah 1 selesai dan `mount_path` diatur, jadi hook hanya perlu untuk hal lain.
 
-**Yang tidak akan didapat Plex dari konten Usenet:** belum ada apa-apa sampai zurg menganalisisnya (lihat bagian 4), jadi Plex mungkin melakukan analisis sendiri saat pertama diputar, seperti untuk file lokal lainnya. Ukuran file menjadi stabil tak lama setelah rilis dipindai: listing pertama mungkin menampilkan perkiraan murah dari jumlah artikel, dan panjang yang tepat menyusul — dari recovery index jika ada, dan jika tidak, dari satu artikel per file. Untuk arsip multi-volume besar yang recovery index-nya sudah mencantumkan setiap panjang yang tepat, satu volume yang terverifikasi bisa menetapkan stride artikel bersama; setiap sibling memeriksa inferensi itu terhadap header-nya sendiri sebelum menyajikan byte pertamanya. Begitu sebuah panjang tercatat, library diberi tahu bahwa rilis berubah, sehingga mount dan Plex sama-sama melihat panjang yang sebenarnya. zurg memproses hingga delapan rilis sekaligus (tidak pernah lebih dari jumlah koneksi akun) pada akun dengan dua belas koneksi atau kurang, dan lebih banyak pada akun yang lebih besar (dua belas pada 16 koneksi, enam belas mulai dari 20), dan ketika akuisisi memeriksa rilis dengan news server, pemeriksaan itu mengantre di samping sizing dan read-ahead ini serta tidak pernah mengambil koneksi yang disimpan untuk pembacaan yang sedang ditunggu player.
+**Yang tidak akan didapat Plex dari konten Usenet:** belum ada apa-apa sampai zurg menganalisisnya (lihat bagian 4), jadi Plex mungkin melakukan analisis sendiri saat pertama diputar, seperti untuk file lokal lainnya. Ukuran file menjadi stabil tak lama setelah rilis dipindai: listing pertama mungkin menampilkan perkiraan murah dari jumlah artikel, dan panjang yang tepat menyusul — dari recovery index jika ada, dan jika tidak, dari satu artikel per file. Untuk arsip multi-volume besar yang recovery index-nya sudah mencantumkan setiap panjang yang tepat, satu volume yang terverifikasi bisa menetapkan stride artikel bersama; setiap sibling memeriksa inferensi itu terhadap header-nya sendiri sebelum menyajikan byte pertamanya. Begitu sebuah panjang tercatat, library diberi tahu bahwa rilis berubah, sehingga mount dan Plex sama-sama melihat panjang yang sebenarnya. zurg menentukan ukuran hingga delapan rilis sekaligus (tidak pernah lebih dari jumlah koneksi akun) pada akun dengan dua belas koneksi atau kurang, dan lebih banyak pada akun yang lebih besar (dua belas pada 16 koneksi, enam belas mulai dari 20), dan ketika akuisisi memeriksa rilis dengan news server, pemeriksaan itu mengantre di samping sizing dan read-ahead ini serta tidak pernah mengambil koneksi yang disimpan untuk pembacaan yang sedang ditunggu player.
 
 ### Jellyfin / Emby / Infuse
 
@@ -620,18 +620,18 @@ Indeks ditulis ulang setiap kali NZB berubah. Kalau suatu saat tidak bisa dibaca
 | File di dalam rilis punya nama acak | Post yang di-obfuscate dan pemulihannya gagal | Cek `Recovered N filename(s)`. Tanpa file PAR2 di dalam NZB, tidak ada sumber untuk nama aslinya |
 | Video masih punya nama acak, meski folder sudah benar | Post yang sepenuhnya di-obfuscate, dan arsipnya berisi beberapa file dengan ukuran mirip | Hanya payload tunggal yang jelas yang diganti namanya sesuai rilis. Season pack dalam satu arsip tetap memakai nama dari arsipnya |
 | Streaming lambat | `connections` masih default 8 | Atur sesuai jatah paket |
-| Pemutaran pertama setelah lama tidak dipakai butuh beberapa detik untuk mulai, lalu berjalan normal | Warm floor mati, atau dibatasi jadi nol oleh akun satu koneksi | Biarkan `warm_connections` tidak diatur (defaultnya 4), dan pastikan baik itu maupun `warm_connections` tingkat atas tidak diset negatif |
+| Pemutaran pertama setelah lama tidak dipakai butuh sesaat untuk mulai, lalu berjalan normal | Warm floor mati, atau dibatasi jadi nol oleh akun satu koneksi | Biarkan `warm_connections` tidak diatur (defaultnya 4), dan pastikan baik itu maupun `warm_connections` tingkat atas tidak diset negatif |
 | Koneksi ditolak oleh provider | `connections` melebihi yang diizinkan paket | Turunkan ke angka yang sebenarnya |
 | Pemutaran tersendat atau ada bagian yang diam | Artikel hilang | Cari `PAR2 repair of …` di log; pastikan `enable_repair: true`; tambahkan [penyedia Usenet lain](#more-than-one-usenet-provider) |
 | Ada bagian yang diam dan tidak pernah muncul baris repair | `enable_repair` mati, atau NZB tidak memuat file `.par2` | Atur `enable_repair: true`. Jika post tidak punya file pemulihan, hanya akun berita lain yang bisa membantu |
 | Provider kedua tampaknya tidak pernah ditanya | Kedua akun memakai `backbone` yang sama, jadi yang kedua dilewati setelah yang pertama bilang artikelnya tidak ada | Perbaiki nilai `backbone`. Hanya akun yang memang berada di spool yang sama boleh berbagi nama |
 | Salah satu dari beberapa akun mati, tapi startup terlihat normal | Startup hanya gagal jika *semua* akun tidak bisa dijangkau | Grep log untuk `is not reachable`. Setiap akun bermasalah memberi peringatan dengan namanya |
-| Akun block ditagih untuk artikel yang juga ada di akun unlimited | `backup: true` belum dipasang | Pasang. Jika primary hanya sibuk, pembacaan tidak akan lagi dialihkan ke akun berbayar |
+| Akun block ditagih untuk artikel yang juga ada di akun unlimited | `backup: true` belum dipasang | Pasang. Jika primary hanya sibuk, pembacaan tidak akan lagi dialihkan ke akun yang ditagih per pemakaian |
 | Rilis hilang dari direktori yang difilter tag | Belum dianalisis, jadi belum punya tag `zurg_*` | Tunggu analisisnya, atau jalankan Analyze & Tag Library dari dashboard |
 | File `.par2` tidak terlihat di mount | Disengaja, karena disembunyikan sebagai perancah perbaikan | Tidak perlu diperbaiki. zurg tetap membacanya |
 | Mengubah provider di Dashboard tapi tidak terjadi apa-apa | Perubahan provider ditulis ke `config.yml` tapi tidak di-hot-reload | Restart zurg. Banner di bawah tabel provider menyebutkannya |
-| Plex mengosongkan library setelah zurg direstart | Scan sedang berjalan saat mount tidak ada, dan auto-empty-trash aktif | Matikan auto-empty, dan hentikan sesi *dan* refresh state sebelum melakukan restart apa pun |
-| Ukuran file berubah sedikit sesaat setelah rilis muncul | Daftar pertama hanya bisa memperkirakan dari jumlah artikel. Panjang pastinya datang belakangan, dari indeks PAR2 atau header yEnc milik file itu | Ini wajar dan akan stabil sekali. Panjangnya ditulis ke `data/nzb-sizes/` dan disimpan sampai NZB berubah |
+| Plex mengosongkan library setelah zurg direstart | Scan sedang berjalan saat mount tidak ada, dan auto-empty-trash aktif | Matikan auto-empty, dan periksa dulu sesi *dan* status refresh sebelum melakukan restart apa pun |
+| Ukuran file berubah sedikit sesaat setelah rilis muncul | Daftar pertama hanya bisa memperkirakan dari jumlah artikel. Panjang pastinya datang belakangan, dari indeks PAR2 atau header yEnc milik file itu | Ini wajar dan hanya berubah sekali lalu stabil. Panjangnya ditulis ke `data/nzb-sizes/` dan disimpan sampai NZB berubah |
 
 ### Menanyakan tentang satu artikel {#asking-about-one-article}
 

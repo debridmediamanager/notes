@@ -395,23 +395,27 @@ watchlist:
 
 ### 取得元 {#acquisition-sources}
 
-`acquisition.sources` は、zurg が取得を行うサービスの一覧です。各サービスは、[取得ソース](../guides/acquisition.md)で説明されている共通キューを使います。検索設定（`indexers`、`quality`、`prefer`、`max_size_gb`、`max_season_size_gb`）は `acquisition:` ブロック内で `sources` の隣に置かれ、設定がない場合は上の `watchlist:` ブロックの値を使います。`acquisition.quality` だけは `[1080p, 4k]` のような解像度のリストも指定できます。その場合、zurg は DMM のウォントリストにある映画それぞれについて、各解像度のコピーを保持します。そのリストにあるシリーズや、他のすべてのソースでは、リストの中で最も高い解像度が単一の `quality` として使われます。詳しくは [複数の解像度でそれぞれコピーを保持](../guides/acquisition.md#a-copy-at-each-of-several-resolutions) を参照してください。
+`acquisition.sources` は、zurg が取得を行うサービスの一覧で、それぞれが [acquisition sources](../guides/acquisition.md) で説明されている共通のキューを使います。検索の設定（`indexers`、`quality`、`prefer`、`max_size_gb`、`max_season_size_gb`）は `acquisition:` ブロック内で `sources` と並んでおり、上の `watchlist:` ブロックの値を引き継ぎます。`acquisition.quality` だけは `[1080p, 4k]` のように解像度のリストも指定できます。その場合、zurg は DMM の Wanted リストにある映画それぞれについて、各解像度のコピーを残します。このリストにある番組と、ほかのすべてのソースでは、リストの中で最も高い解像度が唯一の `quality` として使われます。詳しくは [a copy at each of several resolutions](../guides/acquisition.md#a-copy-at-each-of-several-resolutions) を参照してください。
 
-`best_first` は `acquisition:` ブロックだけにあり、デフォルトではオフです。オンにすると、`radarr` または `sonarr` ソースの最初の取得が、品質プロファイルの優先順位に従います。許可された中で最も高い解像度が最初に来ます。カットオフ以上のものはすべてカットオフと同じ扱いになります。リリースが失敗すると、zurg はプロファイルの順番を下に辿ります。オフのときは、映画は許可されたリリースのうち確認コストが最も低いものを取ります。シリーズは、`quality` で一番上に来るものを取ります。その後、アップグレードの処理がカットオフを目指します。最良のリリースは大きなアーカイブセットであることが多いため、最初のファイルは遅れて届く傾向があります。詳しくは [プロファイルの最良を最初に取る](../guides/acquisition.md#taking-the-profiles-best-first) を参照してください。
+`best_first` は `acquisition:` ブロックにだけ置けるオプションで、初期値はオフです。オンにすると、`radarr` または `sonarr` ソースの最初の取得が、品質プロファイルの優先順位に従うようになります。許可されている中で最も良い解像度が最初に選ばれ、カットオフ以上のものはすべてカットオフと同等に扱われます。リリースが失敗した場合は、プロファイルの中で一段下がって試します。オフのときは、映画は許可されたリリースのうち確認コストが最も低いものを取ります。番組は `quality` で最上位にランクされたものを取ります。その後、アップグレードの処理がカットオフを目指します。最も良いリリースは大きなアーカイブセットであることが多いため、最初のファイルの到着は遅くなりがちです。詳しくは [taking the profile's best first](../guides/acquisition.md#taking-the-profiles-best-first) を参照してください。
 
-`exclude_words`（リスト、デフォルトは空）もここにあり、watchlist からのフォールバックはありません。名前にこれらの単語のいずれかを含むリリースは、どのソースからでも決して取得されません。一致は単語単位で、大文字小文字は区別しません。そのため `DV` は `DVDRip` にはマッチしません。`DV`、`DoVi`、`Dolby Vision` は1つの単語として扱われ、`HDR10+` と `HDR10Plus` も同様です。`HDR10` と `HDR10+` は別の単語です。文字や数字を含まない項目は起動時に拒否されます。完全なルールと、Radarr・Sonarr のプロファイルとの組み合わせ方は [名前によるリリースの除外](../guides/acquisition.md#excluding-releases-by-name) にあります。
+`exclude_words`（リスト、初期値は空）もここにあり、`watchlist:` からの引き継ぎはありません。リリース名にこれらの単語のいずれかが含まれるものは、どのソースからでも取得されません。照合は単語単位で、大文字と小文字は区別しません。そのため `DV` は `DVDRip` にはマッチしません。`DV`、`DoVi`、`Dolby Vision` は1つの単語として扱われ、`HDR10+` と `HDR10Plus` も同様です。`HDR10` と `HDR10+` は別の単語です。英字も数字も含まない項目は、起動時に拒否されます。詳しいルールと、Radarr や Sonarr のプロファイルとの組み合わせ方は [excluding releases by name](../guides/acquisition.md#excluding-releases-by-name) にあります。
 
-| 設定 | 型 | デフォルト | 説明 |
+`require_words`（リスト、初期値は空）はその逆で、自動取得では、リリース名にこれらの単語のうち少なくとも1つを含むリリースだけを取ります。照合方法は同じです。リマックスだけを取りたい場合は `require_words: [REMUX]` と設定します。これを設定すると、映画のストリームのフォールバックも無効になります。ダッシュボードの **Require Words** で変更すると、再起動なしで次回の検索から反映されます。詳しくは [requiring words in release names](../guides/acquisition.md#requiring-words-in-release-names) を参照してください。
+
+`pause_while_streaming`（bool、初期値は `false`）を有効にすると、zurg が映画やエピソードを配信している間、または最後の読み取りから10秒間は、新しい取得ジョブを開始しません。すでに実行中のジョブは完了します。**再起動が必要です。** 詳しくは [pausing downloads while you watch](../guides/acquisition.md#pausing-downloads-while-you-watch) を参照してください。
+
+| Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `name` | string | 必須 | 英数字、`_`、`-` のみ使え、一意である必要があります。ソースの保存済みキューを識別するため、変更しないでください。 |
-| `type` | string | 必須 | `plex_watchlist`、`seerr`、`radarr`、`sonarr` のいずれか。 |
-| `enabled` | bool | `false` | 無効なソースはファイルに残りますが、ポーリングはされません。無効な `radarr` または `sonarr` ソースも、管理ページの[重複表示](../guides/acquisition.md#finding-duplicate-releases)により読み取り専用で引き続き読まれます。 |
-| `check_every_secs` | int | `60` | ソースをポーリングする頻度。 |
-| `url` | string | | `seerr`、`radarr`、`sonarr`：サービスの HTTP(S) ベース URL。認証情報、クエリ、フラグメントは含めないでください。URL のベースに加えて、末尾の `/api/v1`（Seerr）または `/api/v3`（Radarr、Sonarr）も受け付けます。 |
-| `api_key` | string | | `seerr`、`radarr`、`sonarr`：サービスの API キー。ヘッダーで送信され、URL に含まれることは決してなく、共有されるログや設定からは伏せられます。 |
-| `library_path` | string | `mount_path` + `/__magic__` | `radarr` と `sonarr` のみ。\*arr から見た zurg の `__magic__` ディレクトリの場所です。例えば、コンテナが zurg を `/data/zurg` にマウントしている場合は `/data/zurg/__magic__` になります。その下にある映画やシリーズのフォルダは、`__magic__` 内の同じ相対パスに配置されます。それ以外の場所にあるフォルダはスキップされます。絶対パスである必要があります。`Z:\__magic__` のような Windows パスも使えます。zurg は、この値と、\*arr から見た zurg ダウンロードクライアントのダウンロードフォルダの位置も比較し、インポートがコピーになってしまうレイアウトを検出すると報告します。詳しくは [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders) を参照してください。 |
-| `remove_after_grab` | bool | `true` | `plex_watchlist` のみ。`seerr`、`radarr`、`sonarr` では効果はありません。 |
-| `only_new_items` | bool | `true` | `plex_watchlist` のみ。`seerr`、`radarr`、`sonarr` では効果はありません。これらのソースで求められているアイテムは、常に作業対象です。 |
+| `name` | string | required | 英数字、`_`、`-` が使えます。一意である必要があります。ソースの保存済みキューを識別するため、変更しないでください。 |
+| `type` | string | required | `plex_watchlist`、`seerr`、`radarr`、`sonarr` のいずれかです。 |
+| `enabled` | bool | `false` | 無効のソースはファイルに残りますが、ポーリングされません。無効の `radarr` や `sonarr` ソースも、管理ページの [duplicate view](../guides/acquisition.md#finding-duplicate-releases) では読み取り専用で参照されます。 |
+| `check_every_secs` | int | `60` | ソースをポーリングする間隔です。 |
+| `url` | string | | `seerr`、`radarr`、`sonarr` 用です。サービスの HTTP(S) ベース URL を指定します。認証情報、クエリ、フラグメントは含めないでください。URL のベースに加えて、末尾の `/api/v1`（Seerr）や `/api/v3`（Radarr、Sonarr）も受け付けます。 |
+| `api_key` | string | | `seerr`、`radarr`、`sonarr` 用です。サービスの API キーを指定します。ヘッダーとして送信され、URL には含まれません。共有ログや設定の共有時には伏せ字になります。 |
+| `library_path` | string | `mount_path` + `/__magic__` | `radarr` と `sonarr` のみです。\*arr から見た zurg の `__magic__` ディレクトリの場所を指定します。例えば、コンテナで zurg を `/data/zurg` にマウントしている場合は `/data/zurg/__magic__` です。その下にある映画や番組のフォルダは、`__magic__` 内で同じ相対パスに配置されます。それ以外の場所にあるフォルダはスキップされます。絶対パスである必要があります。`Z:\__magic__` のような Windows パスも使えます。zurg は、\*arr から見た zurg ダウンロードクライアントのダウンロードフォルダの場所とも比較し、インポートがコピーになってしまうレイアウトを検出して報告します。詳しくは [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders) を参照してください。 |
+| `remove_after_grab` | bool | `true` | `plex_watchlist` のみです。`seerr`、`radarr`、`sonarr` では効果がありません。 |
+| `only_new_items` | bool | `true` | `plex_watchlist` のみです。`seerr`、`radarr`、`sonarr` では効果がありません。これらのソースで求められている（wanted）アイテムは、常に処理対象です。 |
 
 ```yaml
 acquisition:

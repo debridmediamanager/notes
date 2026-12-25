@@ -18,11 +18,13 @@ acquisition:
   max_size_gb: 0          # a cap on a film or episode, and each episode of a season pack; 0, the default, is none
   max_season_size_gb: 0   # a cap on each season a pack holds; 0, the default, is none
   exclude_words: [DV, HDR10+]  # never take a release whose name says these
+  require_words: [REMUX]       # take only releases whose name says one of these
   prefer_words: [FraMeSToR]    # take a release whose name says these first, within its resolution
   audio_languages: [original]  # take only releases with this audio (any one), read from the streams
   subtitle_languages: [en]     # and with these subtitles
   concurrency: 8          # titles worked on at once (default 8, at most 200)
   indexer_concurrency: 3  # calls to one indexer at once (default 3, at most 16)
+  pause_while_streaming: false  # true holds new downloads while zurg is streaming
   indexers:
     - name: my-indexer
       url: https://indexer.example
@@ -64,11 +66,11 @@ acquisition:
       check_every_secs: 60
 ```
 
-Exécutez ceci sur une instance zurg avec un fournisseur `nzb` ou un compte `torbox_nzb` (TorBox Pro), un compte debrid qui accepte les torrents, ou les deux. Les NZB provenant des indexeurs Newznab arrivent dans son répertoire `nzbs/`. Un compte `torbox_nzb` n'a pas de serveurs de news à vérifier ; un téléchargement là-bas est contrôlé selon que TorBox l'a bien récupéré. Les torrents provenant des indexeurs Torznab sont envoyés vers un compte debrid. Ils ne sont ajoutés que si ce compte les a déjà en cache. Sans aucun de ces deux types de compte, les sources ne démarrent pas. La page d'acquisition indique pourquoi. Plex a besoin du `plex_token` existant. Seerr a besoin de son URL de base et de sa clé API, indépendamment des réglages Plex de zurg. Les sous-chemins d'URL et les URL se terminant par `/api/v1` sont pris en charge. Radarr a besoin de son URL de base (une URL base comme `/radarr` et un `/api/v3` final sont acceptés), de sa clé API depuis **Settings > General**, et de `library_path` lorsqu'il voit le montage de zurg à un autre chemin : voir [Comportement de Radarr](#radarr-behavior). Sonarr accepte les mêmes trois réglages : voir [Comportement de Sonarr](#sonarr-behavior).
+Lancez ceci sur une instance de zurg avec un fournisseur `nzb` ou un compte `torbox_nzb` (TorBox Pro), un compte debrid qui accepte les torrents, ou les deux. Les NZB provenant des indexeurs Newznab atterrissent dans son répertoire `nzbs/`. Un compte `torbox_nzb` n'a pas de serveurs de news à interroger ; un téléchargement sur ce compte est vérifié selon que TorBox a bien récupéré le fichier. Les torrents provenant des indexeurs Torznab sont envoyés vers un compte debrid. Ils ne sont ajoutés que si ce compte les a déjà en cache. Sans aucun de ces deux types de comptes, les sources ne démarrent pas. La page d'acquisition indique la raison. Plex a besoin du `plex_token` existant. Seerr a besoin de son URL de base et de sa clé API, indépendamment des réglages Plex de zurg. Les sous-chemins d'URL et les URL se terminant par `/api/v1` sont pris en charge. Radarr a besoin de son URL de base (une URL de base comme `/radarr` et un `/api/v3` final sont acceptés), de sa clé API issue de **Settings > General**, et de `library_path` lorsqu'il voit le montage de zurg à un autre chemin : voir [Comportement de Radarr](#radarr-behavior). Sonarr accepte les mêmes trois réglages : voir [Comportement de Sonarr](#sonarr-behavior).
 
-Les deux sont lus au démarrage de zurg, comme le reste du bloc. `indexer_concurrency` couvre les recherches et les téléchargements NZB ensemble, car un indexeur limite le quota par clé et non par point d'accès. Les clés d'indexeur sont souvent partagées, et trois appels par clé est la valeur mesurée sûre pour les clés qui servent aussi à une autre application.
+Les deux valeurs sont lues au démarrage de zurg, comme le reste du bloc. `indexer_concurrency` couvre à la fois les recherches et les téléchargements de NZB, car un indexeur limite le nombre de requêtes par clé et non par point de terminaison. Les clés d'indexeurs sont souvent partagées, et trois appels par clé est la valeur mesurée comme sûre sur des clés qui servent aussi à une autre application.
 
-Gardez les noms et les URL Seerr stables : ils identifient les files d'attente sauvegardées. Changer de clé Seerr conserve sa file. Redémarrez après avoir ajouté des sources ou modifié leur URL ou leurs identifiants. Les réglages existants `watchlist:` et `plex_watchlist_enabled` continuent de fonctionner via un adaptateur `plex-watchlist` automatique. Une source `plex_watchlist` explicite, même désactivée, remplace l'ancien interrupteur d'activation. Une seule source Plex peut utiliser le compte Plex configuré. Les réglages de recherche partagés se rabattent sur `watchlist:` et ses valeurs par défaut ; les indexeurs omis se rabattent sur les indexeurs watchlist/Stremio.
+Gardez les noms et les URL Seerr stables : ils identifient les files d'attente sauvegardées. Changer la clé Seerr conserve sa file d'attente. Redémarrez après avoir ajouté des sources ou modifié leur URL ou leurs identifiants. Les réglages existants `watchlist:` et `plex_watchlist_enabled` continuent de fonctionner grâce à un adaptateur `plex-watchlist` automatique. Une source `plex_watchlist` explicite, même désactivée, remplace l'ancien interrupteur d'activation. Une seule source Plex peut utiliser le compte Plex configuré. Les réglages de recherche partagés reprennent ceux de `watchlist:` et ses valeurs par défaut ; les indexeurs non renseignés reprennent les indexeurs watchlist/Stremio.
 
 ## Exclure des releases par nom {#excluding-releases-by-name}
 
@@ -83,6 +85,30 @@ tout en gardant la 4K. Il s'applique à toutes les sources de la même façon : 
 Seerr, Radarr et Sonarr. Il s'applique de la même façon aux résultats Usenet et torrent. Une
 version qu'il exclut n'est jamais téléchargée, sauvegardée, ajoutée à un compte debrid ni transmise
 à Radarr ou Sonarr. Ne le mettez pas pour ne rien exclure. zurg le lit au démarrage, comme le reste de `config.yml`.
+
+## Exiger des mots dans les noms de versions {#requiring-words-in-release-names}
+
+```yaml
+acquisition:
+  require_words: [REMUX]
+```
+
+Avec `require_words` défini, zurg ne retient que les releases dont le nom contient au moins un de ces mots ou expressions. Utilisez une seule entrée, comme `REMUX`, pour ne prendre que les remuxes. Les mots sont comparés comme pour `exclude_words` : mots entiers, sans tenir compte de la casse. Laissez l'option de côté si vous ne voulez rien exiger.
+
+Ce filtre s'applique aux noms lors des recherches automatiques de torrents et de Usenet, quelle que soit la source, et tous les autres filtres restent actifs. Si aucune release ne correspond, le titre reste dans la liste de souhaits et zurg relance la recherche plus tard. Il désactive aussi le repli de flux pour les films. Une release que vous choisissez à la main dans DMM est acceptée même sans les mots.
+
+Réglez-le avec **Require Words** sur la page de configuration du tableau de bord, et il sera pris en compte dès la recherche suivante. Si vous modifiez `config.yml` à la main, redémarrez zurg.
+
+## Mettre les téléchargements en pause pendant que vous regardez {#pausing-downloads-while-you-watch}
+
+```yaml
+acquisition:
+  pause_while_streaming: true
+```
+
+Activez cette option si les nouveaux téléchargements gênent la lecture. zurg ne lance alors plus aucune nouvelle tâche d'acquisition pendant qu'il diffuse un film ou un épisode, ni pendant les dix secondes qui suivent la dernière lecture. La [page d'acquisition](#watching-it-work) affiche **waiting for streaming to stop** à côté des titres en file d'attente. Cette attente ne compte pas comme une tentative échouée.
+
+Elle est désactivée par défaut et s'applique aussi bien à Usenet qu'aux torrents. Redémarrez zurg après l'avoir modifiée. Les tâches déjà en cours se terminent, et les NZB et torrents que vous ajoutez vous-même à zurg passent toujours. Une version choisie avec **Send to zurg** dans DMM attend comme n'importe quelle autre tâche. Un scan de bibliothèque qui lit des fichiers peut aussi bloquer la file. zurg ne voit pas la lecture qui va directement vers votre fournisseur debrid après une redirection, donc celle-ci ne met rien en pause.
 
 ## Privilégier des releases par nom {#preferring-releases-by-name}
 

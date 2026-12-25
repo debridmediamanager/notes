@@ -19,11 +19,13 @@ acquisition:
   max_size_gb: 0          # a cap on a film or episode, and each episode of a season pack; 0, the default, is none
   max_season_size_gb: 0   # a cap on each season a pack holds; 0, the default, is none
   exclude_words: [DV, HDR10+]  # never take a release whose name says these
+  require_words: [REMUX]       # take only releases whose name says one of these
   prefer_words: [FraMeSToR]    # take a release whose name says these first, within its resolution
   audio_languages: [original]  # take only releases with this audio (any one), read from the streams
   subtitle_languages: [en]     # and with these subtitles
   concurrency: 8          # titles worked on at once (default 8, at most 200)
   indexer_concurrency: 3  # calls to one indexer at once (default 3, at most 16)
+  pause_while_streaming: false  # true holds new downloads while zurg is streaming
   indexers:
     - name: my-indexer
       url: https://indexer.example
@@ -65,11 +67,11 @@ acquisition:
       check_every_secs: 60
 ```
 
-在 zurg 实例上运行此功能，需要配置 `nzb` 提供方或 `torbox_nzb` 账户（TorBox Pro），或者一个支持种子的 debrid 账户，也可以两者都配置。来自 Newznab 索引器的 NZB 会进入其 `nzbs/` 目录。`torbox_nzb` 账户没有可供比对的新闻服务器；在该账户上抓取的内容，会通过 TorBox 是否已成功获取来判断。来自 Torznab 索引器的种子会交给 debrid 账户处理。只有当该账户已缓存这些种子时，才会添加。两种账户都没有时，这些源不会启动。原因请见获取页面。Plex 需要已有的 `plex_token`。Seerr 需要其 base URL 和 API key，与 zurg 中的任何 Plex 设置无关。支持 URL 子路径，以及以 `/api/v1` 结尾的 URL。Radarr 需要其 base URL（像 `/radarr` 这样的 URL base 以及末尾的 `/api/v3` 都可以）、来自 **Settings > General** 的 API key，以及当其看到的 zurg 挂载路径不同时所用的 `library_path`：参见 [Radarr 行为](#radarr-behavior)。Sonarr 使用相同的三项设置：参见 [Sonarr 行为](#sonarr-behavior)。
+在运行 zurg 的实例上使用此功能时，需要配置一个 `nzb` 提供方或 `torbox_nzb` 账户（TorBox Pro），或者一个支持种子的 debrid 账户，也可以两者都配置。来自 Newznab 索引器的 NZB 会保存到 `nzbs/` 目录。`torbox_nzb` 账户没有可对照的新闻服务器，因此只要 TorBox 成功获取了该 NZB，就视为抓取成功。来自 Torznab 索引器的种子会发送到 debrid 账户，并且只有当该账户已经缓存了这些种子时才会添加。如果两种账户都没有配置，这些来源将无法启动，相关原因会显示在 acquisition 页面中。Plex 需要已有的 `plex_token`。Seerr 需要单独设置其基础 URL 和 API key，与 zurg 中的任何 Plex 设置互不影响。支持 URL 子路径以及以 `/api/v1` 结尾的 URL。Radarr 需要填写其基础 URL（像 `/radarr` 这样的 URL base 和末尾的 `/api/v3` 都可以）、在 **Settings > General** 中找到的 API key；如果 Radarr 看到的 zurg 挂载路径与实际不同，还需要设置 `library_path`，详见 [Radarr 的行为](#radarr-behavior)。Sonarr 使用同样的三项设置，详见 [Sonarr 的行为](#sonarr-behavior)。
 
-这两项都会在 zurg 启动时读取，与该配置块中的其他设置一样。`indexer_concurrency` 同时涵盖搜索和 NZB 下载，因为索引器是按 key 而不是按接口计量的。索引器 key 通常是共享的，经过测试，对于同时服务其他应用的 key，每个 key 三次调用是安全的。
+这些设置都在 zurg 启动时读取，与配置块中的其他内容一样。`indexer_concurrency` 同时限制搜索和 NZB 下载，因为索引器是按 key 而不是按端点计费的。索引器 key 通常是共用的，经过实测，在同时服务其他应用的 key 上，每个 key 同时 3 个请求是安全的。
 
-请保持名称和 Seerr URL 不变：它们用于标识已保存的队列。更换 Seerr key 不会丢失其队列。添加源或修改其 URL 或凭据后，需要重启。现有的 `watchlist:` 和 `plex_watchlist_enabled` 设置会通过自动的 `plex-watchlist` 适配器继续生效。显式的 `plex_watchlist` 源，即使被禁用，也会覆盖旧的启用开关。只有一个 Plex 源可以使用已配置的 Plex 账户。共享的搜索设置会回退到 `watchlist:` 及其现有默认值；未指定的索引器会回退到 watchlist/Stremio 索引器。
+请保持名称和 Seerr URL 稳定，因为它们用来标识已保存的队列。轮换 Seerr key 不会影响其队列。添加来源或修改其 URL 或凭据后需要重启。现有的 `watchlist:` 和 `plex_watchlist_enabled` 设置会通过自动生成的 `plex-watchlist` 适配器继续生效。显式声明的 `plex_watchlist` 来源（即使是禁用状态）会取代旧的启用开关。配置的 Plex 账户只能被一个 Plex 来源使用。共享的搜索设置会回退到 `watchlist:` 及其现有默认值；未配置的索引器会回退到 watchlist/Stremio 的索引器。
 
 ## 按名称排除版本 {#excluding-releases-by-name}
 
@@ -80,6 +82,30 @@ acquisition:
 
 `exclude_words` 列出的是任何获取到的版本名称里都不能出现的词。
 用它来让不支持杜比视界或 HDR10+ 的播放器不接收这些版本，同时仍然可以获取 4K。它对所有来源一视同仁：Plex 观看列表、Seerr、Radarr 和 Sonarr 都适用。它对 Usenet 和 torrent 的搜索结果同样适用。被它排除的版本永远不会被获取、保存、添加到 debrid 账户，也不会交给 Radarr 或 Sonarr。不设置它就不会排除任何内容。zurg 和 `config.yml` 中的其他配置一样，在启动时读取它。
+
+## 要求发布名称中包含特定词语 {#requiring-words-in-release-names}
+
+```yaml
+acquisition:
+  require_words: [REMUX]
+```
+
+当设置了 `require_words` 后,zurg 只会获取名称中至少包含以下一个词或短语的版本。只写一个条目(例如 `REMUX`)即可只获取 remux 版本。词语的匹配方式与 `exclude_words` 相同:全词匹配,不区分大小写。不设置该项则不做任何要求。
+
+它会检查来自所有来源的自动种子和 Usenet 搜索结果的名称,其他过滤条件仍然生效。如果没有版本匹配,该标题会保留在 Wanted 列表中,zurg 之后会再次搜索。它还会关闭电影的流媒体回退功能。你在 DMM 中手动选择的版本即使不含这些词也会被获取。
+
+在仪表盘的配置页面将其设为 **Require Words** 即可,从下一次搜索开始生效。如果手动修改了 `config.yml`,请重启 zurg。
+
+## 观看时暂停下载 {#pausing-downloads-while-you-watch}
+
+```yaml
+acquisition:
+  pause_while_streaming: true
+```
+
+如果新下载影响播放，请开启此选项。开启后，zurg 在播放电影或剧集期间，以及最后一次读取后的十秒内，都不会启动新的获取任务。[获取页面](#watching-it-work)中，排队的标题旁会显示 **waiting for streaming to stop**。等待不计为失败的尝试。
+
+此选项默认关闭，同时适用于 Usenet 和 torrent。更改后需重启 zurg。已在运行的任务会继续完成。你自己添加到 zurg 的 NZB 和 torrent 仍会正常处理。在 DMM 中通过 **Send to zurg** 选中的版本，也会像其他任务一样等待。读取文件的库扫描同样可能让队列暂停等待。若重定向后的播放直接连接到你的 debrid 服务商，zurg 无法检测到这类播放，因此不会暂停任何任务。
 
 ## 按名称优先版本 {#preferring-releases-by-name}
 

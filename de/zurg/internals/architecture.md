@@ -98,7 +98,7 @@ Daneben ist `Capabilities` die Selbstbeschreibung des Providers. Sie sagt nicht,
 
 Zwei Flags steuern bereits das echte Verhalten:
 
-- **`ListIncludesFiles`** – Die Torrent-Liste enthält bereits die Details zu den einzelnen Dateien. Dadurch wird aus einem Kaltstart-Scan der Bibliothek, der bisher einen API-Aufruf pro Torrent brauchte, insgesamt nur ein einziger Aufruf. Das ist der mit Abstand größte Unterschied zwischen den Backends.
+- **`ListIncludesFiles`** – Die Torrent-Liste enthält bereits die Details zu den einzelnen Dateien. Dadurch wird aus einem Kaltstart-Scan der Bibliothek, der bisher einen API-Aufruf pro Torrent brauchte, insgesamt nur ein einziger Aufruf. Das ist der teuerste Unterschied zwischen den Backends.
 - **`StoredLinksCanRot`** – Ein gespeicherter Link kann absterben, während der Torrent noch gesund aussieht. Deshalb müssen Links geprüft werden. Das ist eine Eigenschaft von Real-Debrid und dazu eine teure. Bei einem Backend, das URLs erst auf Anfrage erzeugt, gibt es nichts zu prüfen. Dort entscheidet das Überspringen dieses Durchlaufs darüber, ob ein Scan kostenlos ist oder eine kontoweite Sperre auslöst.
 
 Der Rest – `ServesLinksLocally`, `MaxActiveSlots`, `MaxConcurrentRequests`, `AddsPerHour`, `ContentExpires`, `SupportsFileSelection` – wird von jedem Backend angegeben und vom generischen Code gelesen. Der Nullwert ist bewusst die vorsichtigste Lesart. Ein Provider, der ein Feld vergisst, bekommt also vorsichtiges Verhalten statt einer Flut von Anfragen. Und wenn zurg einen Provider gar nicht auflösen kann, greift es auf `unknownProviderCaps` in `internal/torrent/providers.go` zurück. Dort ist diese vorsichtige Antwort einmal festgelegt, statt an jeder Aufrufstelle wiederholt zu werden.
@@ -279,7 +279,7 @@ Zwei verschiedene Dinge tragen das Wort „Plex“:
 
 ## Ebene 7 — Support {#layer-7--support}
 
-| Package | Purpose |
+| Paket | Zweck |
 |---|---|
 | `pkg/fsm` | Zwei Varianten einer kleinen State Machine: `FSMWithExternalMutex` für den Fall, dass die FSM in etwas eingebettet ist, das schon gesperrt ist, und `FSMWithTime` für den Fall, dass sie ein eigenes Lock und einen Zeitstempel für den Übergang braucht (damit `SinceWhen` beantworten kann, "wie lange ist das schon kaputt"). |
 | `pkg/logutil` | Zap mit doppelter Ausgabe: farbige Konsole und eine rotierende Datei (10 MB × 20 über lumberjack). Die Verbosität kommt aus `log_level` in config.yml. Fehlt das, wird die Umgebungsvariable `LOG_LEVEL` verwendet und danach DEBUG. Das Level liegt in einem gemeinsamen `zap.AtomicLevel`, damit das Dashboard alle Logger auf einmal neu setzen kann, ohne Neustart. Enthält außerdem das Auslesen der Logs für den Dashboard-Viewer und für Export Logs. |
@@ -320,7 +320,7 @@ Zwei verschiedene Dinge tragen das Wort „Plex“:
   Bibliotheks-Scan wartet. Führ sie auf einem Host aus, auf dem Go, rclone, FUSE
   und Plex zusammen laufen. Auf anderen Systemen werden die Mount- und Plex-Tests
   zwar laut übersprungen, das Programm endet aber trotzdem mit Exit-Code 0. Lies
-  deshalb die Ausgabe und nicht nur den Exit-Code. Siehe [e2e-test.md](e2e-test.md).
+  deshalb die Ausgabe und nicht den Exit-Code. Siehe [e2e-test.md](e2e-test.md).
 - **Docker**: zweistufiger Alpine-Build; das Runtime-Image bringt zusätzlich ffmpeg,
   rclone, fuse3 und einen Healthcheck mit.
 - **Deploy**: `make deploy USER=… HOST=… DIR=…`. Dabei werden Plex und die

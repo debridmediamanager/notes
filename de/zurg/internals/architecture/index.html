@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490000555">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490880466">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851490000555" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490880466" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490000555" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490880466" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490000555" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490880466" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -592,7 +592,7 @@
 <p>Daneben ist <code translate="no" v-pre>Capabilities</code> die Selbstbeschreibung des Providers. Sie sagt nicht, was er kann, sondern innerhalb welcher Grenzen er betrieben werden muss. Das gibt es, weil sich das Bibliotheksverhalten von zurg rund um die Struktur von Real-Debrid entwickelt hat. Würde man diese Struktur fest einbauen, wäre jedes andere Backend entweder kaputt oder unnötig verschwenderisch.</p>
 <p>Zwei Flags steuern bereits das echte Verhalten:</p>
 <ul>
-<li><strong><code translate="no" v-pre>ListIncludesFiles</code></strong> – Die Torrent-Liste enthält bereits die Details zu den einzelnen Dateien. Dadurch wird aus einem Kaltstart-Scan der Bibliothek, der bisher einen API-Aufruf pro Torrent brauchte, insgesamt nur ein einziger Aufruf. Das ist der mit Abstand größte Unterschied zwischen den Backends.</li>
+<li><strong><code translate="no" v-pre>ListIncludesFiles</code></strong> – Die Torrent-Liste enthält bereits die Details zu den einzelnen Dateien. Dadurch wird aus einem Kaltstart-Scan der Bibliothek, der bisher einen API-Aufruf pro Torrent brauchte, insgesamt nur ein einziger Aufruf. Das ist der teuerste Unterschied zwischen den Backends.</li>
 <li><strong><code translate="no" v-pre>StoredLinksCanRot</code></strong> – Ein gespeicherter Link kann absterben, während der Torrent noch gesund aussieht. Deshalb müssen Links geprüft werden. Das ist eine Eigenschaft von Real-Debrid und dazu eine teure. Bei einem Backend, das URLs erst auf Anfrage erzeugt, gibt es nichts zu prüfen. Dort entscheidet das Überspringen dieses Durchlaufs darüber, ob ein Scan kostenlos ist oder eine kontoweite Sperre auslöst.</li>
 </ul>
 <p>Der Rest – <code translate="no" v-pre>ServesLinksLocally</code>, <code translate="no" v-pre>MaxActiveSlots</code>, <code translate="no" v-pre>MaxConcurrentRequests</code>, <code translate="no" v-pre>AddsPerHour</code>, <code translate="no" v-pre>ContentExpires</code>, <code translate="no" v-pre>SupportsFileSelection</code> – wird von jedem Backend angegeben und vom generischen Code gelesen. Der Nullwert ist bewusst die vorsichtigste Lesart. Ein Provider, der ein Feld vergisst, bekommt also vorsichtiges Verhalten statt einer Flut von Anfragen. Und wenn zurg einen Provider gar nicht auflösen kann, greift es auf <code translate="no" v-pre>unknownProviderCaps</code> in <code translate="no" v-pre>internal/torrent/providers.go</code> zurück. Dort ist diese vorsichtige Antwort einmal festgelegt, statt an jeder Aufrufstelle wiederholt zu werden.</p>
@@ -800,7 +800,7 @@ Ob ein Release in Benutzung ist, wird allein anhand der verfolgten Pfade entschi
 </ul>
 <p><code translate="no" v-pre>pkg/mediabrowser</code> enthält die Typen, die Emby und Jellyfin gemeinsam nutzen.</p>
 <h2 id="layer-7--support">Ebene 7 — Support</h2>
-<retype-table copy-text="| Package | Purpose |
+<retype-table copy-text="| Paket | Zweck |
 |---|---|
 | `pkg/fsm` | Zwei Varianten einer kleinen State Machine: `FSMWithExternalMutex` für den Fall, dass die FSM in etwas eingebettet ist, das schon gesperrt ist, und `FSMWithTime` für den Fall, dass sie ein eigenes Lock und einen Zeitstempel für den Übergang braucht (damit `SinceWhen` beantworten kann, &quot;wie lange ist das schon kaputt&quot;). |
 | `pkg/logutil` | Zap mit doppelter Ausgabe: farbige Konsole und eine rotierende Datei (10 MB × 20 über lumberjack). Die Verbosität kommt aus `log_level` in config.yml. Fehlt das, wird die Umgebungsvariable `LOG_LEVEL` verwendet und danach DEBUG. Das Level liegt in einem gemeinsamen `zap.AtomicLevel`, damit das Dashboard alle Logger auf einmal neu setzen kann, ohne Neustart. Enthält außerdem das Auslesen der Logs für den Dashboard-Viewer und für Export Logs. |
@@ -815,8 +815,8 @@ Ob ein Release in Benutzung ist, wird allein anhand der verfolgten Pfade entschi
 <table class="comfortable">
 <thead>
 <tr>
-<th>Package</th>
-<th>Purpose</th>
+<th>Paket</th>
+<th>Zweck</th>
 </tr>
 </thead>
 <tbody>
@@ -885,7 +885,7 @@ ldflags in <code translate="no" v-pre>internal/version</code> eingetragen.</p>
 Bibliotheks-Scan wartet. Führ sie auf einem Host aus, auf dem Go, rclone, FUSE
 und Plex zusammen laufen. Auf anderen Systemen werden die Mount- und Plex-Tests
 zwar laut übersprungen, das Programm endet aber trotzdem mit Exit-Code 0. Lies
-deshalb die Ausgabe und nicht nur den Exit-Code. Siehe <a href="../e2e-test/">e2e-test.md</a>.</p>
+deshalb die Ausgabe und nicht den Exit-Code. Siehe <a href="../e2e-test/">e2e-test.md</a>.</p>
 </li>
 <li>
 <p><strong>Docker</strong>: zweistufiger Alpine-Build; das Runtime-Image bringt zusätzlich ffmpeg,

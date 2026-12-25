@@ -28,11 +28,13 @@ acquisition:
   max_size_gb: 0          # a cap on a film or episode, and each episode of a season pack; 0, the default, is none
   max_season_size_gb: 0   # a cap on each season a pack holds; 0, the default, is none
   exclude_words: [DV, HDR10+]  # never take a release whose name says these
+  require_words: [REMUX]       # take only releases whose name says one of these
   prefer_words: [FraMeSToR]    # take a release whose name says these first, within its resolution
   audio_languages: [original]  # take only releases with this audio (any one), read from the streams
   subtitle_languages: [en]     # and with these subtitles
   concurrency: 8          # titles worked on at once (default 8, at most 200)
   indexer_concurrency: 3  # calls to one indexer at once (default 3, at most 16)
+  pause_while_streaming: false  # true holds new downloads while zurg is streaming
   indexers:
     - name: my-indexer
       url: https://indexer.example
@@ -74,11 +76,11 @@ acquisition:
       check_every_secs: 60
 ```
 
-Jalankan ini di instance zurg dengan provider `nzb` atau akun `torbox_nzb` (TorBox Pro), akun debrid yang menerima torrent, atau keduanya. NZB dari indexer Newznab masuk ke direktori `nzbs/`. Akun `torbox_nzb` tidak punya news server untuk dicek; unduhan di sana dicek dari apakah TorBox sudah mengambilnya. Torrent dari indexer Torznab dikirim ke akun debrid. Torrent hanya ditambahkan kalau akun itu sudah punya cache-nya. Kalau tidak ada satu pun dari kedua jenis akun, sumbernya tidak akan jalan. Halaman acquisition menjelaskan alasannya. Plex perlu `plex_token` yang sudah ada. Seerr perlu base URL dan API key-nya sendiri, terpisah dari pengaturan Plex di zurg. Subpath URL dan URL yang berakhir dengan `/api/v1` didukung. Radarr perlu base URL-nya (URL base seperti `/radarr` dan `/api/v3` di akhir boleh saja), API key-nya dari **Settings > General**, dan `library_path` kalau Radarr melihat mount zurg di path yang berbeda: lihat [Perilaku Radarr](#radarr-behavior). Sonarr memakai tiga pengaturan yang sama: lihat [Perilaku Sonarr](#sonarr-behavior).
+Jalankan ini di instance zurg dengan provider `nzb` atau akun `torbox_nzb` (TorBox Pro), akun debrid yang menerima torrent, atau keduanya. NZB dari indexer Newznab akan masuk ke direktori `nzbs/`. Akun `torbox_nzb` tidak punya news server untuk dicek, jadi unduhan di sana diperiksa dari apakah TorBox sudah berhasil mengambilnya. Torrent dari indexer Torznab dikirim ke akun debrid. Torrent hanya ditambahkan kalau akun debrid itu sudah punya file tersebut di cache. Tanpa salah satu dari kedua jenis akun ini, sumber tidak akan jalan. Halaman acquisition menjelaskan alasannya. Plex memerlukan `plex_token` yang sudah ada. Seerr memerlukan base URL dan API key-nya sendiri, terpisah dari pengaturan Plex di zurg. URL dengan subpath dan URL yang diakhiri `/api/v1` didukung. Radarr memerlukan base URL (URL base seperti `/radarr` dan akhiran `/api/v3` sama-sama boleh), API key dari **Settings > General**, dan `library_path` kalau Radarr melihat mount zurg di path yang berbeda: lihat [Perilaku Radarr](#radarr-behavior). Sonarr memakai tiga pengaturan yang sama: lihat [Perilaku Sonarr](#sonarr-behavior).
 
-Keduanya dibaca saat zurg start, sama seperti bagian block lainnya. `indexer_concurrency` mencakup pencarian dan unduhan NZB sekaligus, karena indexer membatasi key-nya, bukan endpoint-nya. API key indexer sering dipakai bersama, dan tiga panggilan per key adalah angka yang terbukti aman untuk key yang juga melayani aplikasi lain.
+Keduanya dibaca saat zurg dijalankan, sama seperti bagian konfigurasi lainnya. `indexer_concurrency` berlaku untuk pencarian dan unduhan NZB sekaligus, karena indexer membatasi pemakaian per key, bukan per endpoint. API key indexer sering dipakai bersama, dan tiga panggilan per key adalah angka yang terbukti aman pada key yang juga melayani aplikasi lain.
 
-Jaga nama dan URL Seerr tetap sama: keduanya mengidentifikasi antrean yang tersimpan. Memutar (rotate) key Seerr tidak menghapus antreannya. Restart setelah menambah sumber atau mengubah URL atau kredensialnya. Pengaturan `watchlist:` dan `plex_watchlist_enabled` yang sudah ada tetap jalan lewat adapter `plex-watchlist` otomatis. Source `plex_watchlist` yang eksplisit, bahkan kalau dinonaktifkan, menggantikan saklar enable lama. Hanya satu source Plex yang bisa memakai akun Plex yang dikonfigurasi. Pengaturan pencarian bersama kembali ke `watchlist:` dan default-nya; indexer yang tidak disebutkan kembali ke indexer watchlist/Stremio.
+Jangan ubah nama dan URL Seerr, karena keduanya dipakai untuk mengenali antrean yang sudah tersimpan. Mengganti API key Seerr tidak menghapus antreannya. Restart zurg setelah menambahkan sumber atau mengubah URL atau kredensialnya. Pengaturan `watchlist:` dan `plex_watchlist_enabled` yang sudah ada tetap berfungsi lewat adapter `plex-watchlist` otomatis. Sumber `plex_watchlist` yang eksplisit, bahkan kalau dinonaktifkan, menggantikan saklar enable lama. Hanya satu sumber Plex yang bisa memakai akun Plex yang dikonfigurasi. Pengaturan pencarian bersama akan memakai `watchlist:` dan nilai default yang sudah ada; indexer yang tidak disebutkan akan memakai indexer watchlist/Stremio.
 
 ## Mengecualikan rilis berdasarkan nama {#excluding-releases-by-name}
 
@@ -94,6 +96,41 @@ watchlist Plex, Seerr, Radarr, dan Sonarr. Ini berlaku untuk hasil Usenet maupun
 yang dikecualikan tidak akan pernah diunduh, disimpan, ditambahkan ke akun debrid, atau
 dikirim ke Radarr atau Sonarr. Kosongkan saja jika Anda tidak ingin mengecualikan apa pun. zurg membacanya
 saat startup, sama seperti pengaturan lain di `config.yml`.
+
+## Mewajibkan kata dalam nama rilis {#requiring-words-in-release-names}
+
+```yaml
+acquisition:
+  require_words: [REMUX]
+```
+
+Dengan `require_words` diatur, zurg hanya mengambil rilis yang namanya memuat setidaknya satu dari kata atau frasa ini. Pakai satu entri seperti `REMUX` jika hanya ingin remux.
+Pencocokan kata sama seperti pada `exclude_words`: kata utuh, tanpa membedakan huruf besar dan kecil. Biarkan kosong jika tidak ingin mensyaratkan apa pun.
+
+Filter ini berlaku untuk nama rilis dalam pencarian torrent dan Usenet otomatis dari semua sumber, dan filter lainnya tetap berlaku. Jika tidak ada rilis yang cocok, judul tetap berada di daftar keinginan dan zurg akan mencari lagi nanti. Filter ini juga mematikan cadangan stream film. Rilis yang kamu pilih sendiri di DMM tetap diambil meskipun tidak memuat kata-kata tersebut.
+
+Untuk mengaturnya, isi **Require Words** di halaman konfigurasi dasbor, dan filter ini akan berlaku mulai pencarian berikutnya. Jika kamu mengubah `config.yml` secara manual, restart zurg.
+
+## Menjeda unduhan saat Anda menonton {#pausing-downloads-while-you-watch}
+
+```yaml
+acquisition:
+  pause_while_streaming: true
+```
+
+Nyalakan ini jika unduhan baru mengganggu pemutaran. zurg kemudian tidak memulai
+pekerjaan akuisisi baru selama sedang melayani film atau episode, atau selama
+sepuluh detik setelah pembacaan terakhir. [Halaman akuisisi](#watching-it-work)
+menampilkan **waiting for streaming to stop** di samping judul yang antre.
+Menunggu tidak dihitung sebagai percobaan yang gagal.
+
+Fitur ini nonaktif secara default dan berlaku untuk Usenet maupun torrent. Mulai
+ulang zurg setelah mengubahnya. Pekerjaan yang sudah berjalan akan selesai, dan
+NZB serta torrent yang Anda tambahkan sendiri ke zurg tetap diproses. Rilis yang
+Anda pilih dengan **Send to zurg** di DMM ikut menunggu seperti pekerjaan lainnya.
+Pemindaian pustaka yang membaca file juga bisa menahan antrean. zurg tidak dapat
+melihat pemutaran yang langsung menuju penyedia debrid Anda setelah redirect,
+sehingga pemutaran jenis itu tidak menjeda apa pun.
 
 ## Mengutamakan rilis berdasarkan nama {#preferring-releases-by-name}
 

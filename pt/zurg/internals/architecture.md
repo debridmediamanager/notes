@@ -222,7 +222,7 @@ As duas aplicam as mesmas regras de visibilidade (só o maior arquivo, limites d
 - Pausas curtas durante uma janela de rate limit, em vez de dar erro. Dar erro nas leituras durante o cooldown curto transforma uma conta limitada numa tempestade de erros pelo VFS do rclone — waiters travados, leitores em D-state, um servidor de mídia travado — então segurar a leitura é a resposta mais barata. Classes de cooldown mais longas ainda falham rápido.
 - Contabilidade de banda por token, com os contadores zerados à meia-noite CET para bater com o reset diário de tráfego do Real-Debrid.
 
-### Arquivos {#archives}
+### Arquivos compactados {#archives}
 
 `internal/rarstream` analisa cabeçalhos RAR4, RAR5 e ZIP por meio de requisições de intervalo de bytes (HTTP 206), monta um mapa de chunks entre os volumes e reconstrói o conteúdo de um único arquivo na hora. **Sem descompressão**: só há suporte para dados armazenados (stored), que é o que os releases de scene usam. `VolumeKey` e `IsVolume` padronizam as muitas convenções de nomes de arquivos multipartes (`.part001.rar`, `.r00`, `.rar`) que `dav` e `htmlindex` usam para juntar os volumes em uma única entrada. As listagens ficam em cache no torrent e são marcadas com o `ListingVersion` do parser, então uma listagem produzida por um parser diferente é descartada em vez de ser servida.
 

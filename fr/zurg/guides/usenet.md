@@ -128,7 +128,7 @@ Au démarrage, zurg nomme chaque compte qu'il va utiliser :
 Usenet account nzb connected: nntps://unlimited.example.com:563 (30 connections) + nntps://second-unlimited.example.com:563 (20 connections) [usenetexpress] + nntps://block.example.com:563 (10 connections) [backup] [omicron]
 ```
 
-Le recensement qui détermine si une release doit être réparée interroge chaque compte avant de déclarer un article manquant, et chacun n'est interrogé que sur ce que ses prédécesseurs n'avaient pas. Une erreur de transport n'est jamais confondue avec un article expiré. Si un compte a expiré ou a coupé la transmission de l'article en cours de route, c'est cette erreur qui est signalée. Un délai dépassé ne fait donc jamais passer un silence pour une absence, et ne déclenche jamais une réparation pour quelque chose qui n'avait pas disparu. Un compte totalement injoignable ne compte pas : si un autre compte affirme que l'article a disparu, il est considéré comme disparu.
+Le recensement qui détermine si une release doit être réparée interroge chaque compte avant de déclarer un article manquant, et chacun n'est interrogé que sur ce que ses prédécesseurs n'avaient pas. Une erreur de transport n'est jamais confondue avec un article expiré. Si un compte a dépassé le délai d'attente ou a coupé la transmission de l'article en cours de route, c'est cette erreur qui est signalée. Un délai dépassé ne fait donc jamais servir du silence à la place des données, et ne déclenche jamais une réparation pour quelque chose qui n'avait pas disparu. Un compte totalement injoignable ne compte pas : si un autre compte affirme que l'article a disparu, il est considéré comme disparu.
 
 ### Configurer les fournisseurs dans le tableau de bord {#configuring-providers-in-the-dashboard}
 
@@ -453,7 +453,7 @@ Rien ici n'est spécifique à Usenet, sauf la dernière sous-section, mais l'ord
 
 3. **Règle deux options de bibliothèque** dans Edit → Advanced de chaque bibliothèque :
 
-   - **Décoche "Empty trash automatically after every scan".** C'est celle qui compte vraiment. Si le montage flanche pendant que Plex scanne (un redémarrage de zurg, un remontage rclone), Plex conclut que tous les fichiers ont été supprimés. Avec la vidange automatique activée, ils sont supprimés définitivement et tout de suite ; désactivée, ils restent dans la corbeille et reviennent quand le montage revient. Ça m'a déjà coûté une bibliothèque de 30 000 éléments.
+   - **Décoche "Empty trash automatically after every scan".** C'est celle qui compte vraiment. Si le montage flanche pendant que Plex scanne (un redémarrage de zurg, un remontage rclone), Plex conclut que tous les fichiers ont été supprimés. Avec la vidange automatique activée, ils sont supprimés définitivement et tout de suite ; désactivée, ils restent dans la corbeille et reviennent quand le montage revient. Ça a déjà coûté une bibliothèque de 30 000 éléments.
    - **Décoche "Generate video preview thumbnails".** Chaque vignette est une recherche dans tout le fichier ; sur Usenet, cela revient à lire toute la release à travers ton quota de connexion.
 
 4. **Ne redémarre jamais zurg pendant un scan Plex.** Vérifie avant de le faire :
@@ -472,7 +472,7 @@ Rien ici n'est spécifique à Usenet, sauf la dernière sous-section, mais l'ord
    @((Invoke-RestMethod "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN").MediaContainer.Directory | Where-Object refreshing -eq 1).Count
    ```
 
-   Des sessions à `size="0"` (`0` sous Windows) et un compteur qui reste à `0` en se rafraîchissant signifient que c'est sans danger. Si la ligne des sessions n'affiche rien du tout, Plex a refusé le jeton ou n'a pas répondu, et le `0` en dessous ne veut rien dire : vérifie `plex_token` avant de redémarrer. (PowerShell affiche le refus sous forme d'erreur `401` à la place.) (Utilise `grep -o … | wc -l`, pas `grep -c` : grep renvoie un code non nul quand il ne trouve rien, ce qui est le *bon* cas, et il ferait échouer une chaîne `&&` juste avant le redémarrage qu'elle devait protéger.)
+   Des sessions à `size="0"` (`0` sous Windows) et un nombre de bibliothèques en cours de rafraîchissement à `0` signifient que c'est sans danger. Si la ligne des sessions n'affiche rien du tout, Plex a refusé le jeton ou n'a pas répondu, et le `0` en dessous ne veut rien dire : vérifie `plex_token` avant de redémarrer. (PowerShell affiche le refus sous forme d'erreur `401` à la place.) (Utilise `grep -o … | wc -l`, pas `grep -c` : grep renvoie un code non nul quand il ne trouve rien, ce qui est le *bon* cas, et il ferait échouer une chaîne `&&` juste avant le redémarrage qu'elle devait protéger.)
 
 5. **Scans partiels.** `on_library_update` reçoit chaque chemin modifié ; `plex_update.sh`, à la racine du dépôt, sert de script de référence :
 
@@ -564,7 +564,7 @@ Les réparations sont lentes par nature, car elles lisent toute la release, mais
 
 ### Mémoire : ce que coûte un dossier surveillé {#memory-what-a-watch-directory-costs}
 
-An NZB est une liste d'articles, et une grosse bibliothèque représente beaucoup d'articles. L'analyse d'un NZB garde en mémoire les identifiants de messages et leurs décalages pour qu'une lecture puisse les retrouver, et les versions précédentes gardaient tous ces identifiants pendant toute la durée du processus. Mesuré sur un dossier surveillé de 2,636 NZB, soit 27.6 millions d'éléments `<segment>`, cela représente **1.52 GB de tas actif**, soit environ 58 octets par article, en plus du cache d'articles. Presque rien n'est utilisé : une liste n'a besoin que des noms, des tailles et des nombres, et seul un fichier en cours de lecture ou de réparation a besoin de savoir comment s'appellent ses articles.
+Un NZB est une liste d'articles, et une grosse bibliothèque représente beaucoup d'articles. L'analyse d'un NZB garde en mémoire les identifiants de messages et leurs décalages pour qu'une lecture puisse les retrouver, et les versions précédentes gardaient tous ces identifiants pendant toute la durée du processus. Mesuré sur un dossier surveillé de 2,636 NZB, soit 27.6 millions d'éléments `<segment>`, cela représente **1.52 GB de tas actif**, soit environ 58 octets par article, en plus du cache d'articles. Presque rien n'est utilisé : une liste n'a besoin que des noms, des tailles et des nombres, et seul un fichier en cours de lecture ou de réparation a besoin de savoir comment s'appellent ses articles.
 
 `nzb_segments` détermine si zurg les garde en mémoire :
 
@@ -624,7 +624,7 @@ L'index se réécrit chaque fois que le NZB change, et il se répare tout seul s
 | Une release manque dans un dossier filtré par tag | Elle n'a pas encore été analysée, donc elle n'a aucun tag `zurg_*` | Attends l'analyse, ou lance Analyze & Tag Library depuis le Dashboard |
 | Fichiers `.par2` invisibles dans le montage | Voulu, ils sont masqués comme échafaudage de réparation | Rien à corriger, zurg les lit quand même |
 | Tu as modifié un fournisseur dans le Dashboard et rien ne s'est passé | Les changements de fournisseur sont écrits dans `config.yml` mais non rechargés à chaud | Redémarre zurg. La bannière sous le tableau des fournisseurs le précise |
-| Plex a vidé la bibliothèque après un redémarrage de zurg | Un scan était en cours pendant que le montage était absent, avec auto-empty-trash activé | Désactive l'auto-vidage, et avant tout redémarrage, arrête les sessions *et* mets l'état à jour |
+| Plex a vidé la bibliothèque après un redémarrage de zurg | Un scan était en cours pendant que le montage était absent, avec auto-empty-trash activé | Désactive l'auto-vidage, et avant tout redémarrage, vérifie les sessions *et* l'état de rafraîchissement |
 | La taille d'un fichier a légèrement changé peu après l'apparition de la release | Le premier listing ne peut estimer qu'à partir du nombre d'articles. La longueur exacte arrive ensuite, depuis l'index PAR2 ou l'en-tête yEnc du fichier | Normal, et ça se stabilise une fois. La longueur est écrite dans `data/nzb-sizes/` et conservée jusqu'à ce que le NZB change |
 
 ### Demander à propos d'un seul article {#asking-about-one-article}

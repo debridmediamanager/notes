@@ -62,7 +62,7 @@ El esquema viene de `X-Forwarded-Proto: https`.
 Sin esa cabecera el addon carga, pero los enlaces de reproducción salen como `http://` y la reproducción falla.
 Cada opción de abajo envía las dos.
 
-Stremio usa dos rutas. `/stremio/` es el addon. `/strm/e/` es a donde manda el reproductor el vídeo cuando pulsas play.
+Stremio usa dos rutas. `/stremio/` es el addon. `/strm/e/` es a donde se envía al reproductor a buscar el vídeo cuando pulsas play.
 Ambas funcionan sin la contraseña de zurg porque Stremio no puede enviarla.
 El token de la URL del addon es lo que las protege.
 Cuando pongas zurg en internet, publica solo esas dos rutas. Todo lo demás es tu panel y tu biblioteca.

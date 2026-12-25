@@ -52,7 +52,7 @@ services:
 
 ## 4. إضافة مجلد الجذر {#4-add-the-root-folder}
 
-أنشئ المجلد على الـ mount، ثم أضفه من **Settings → Media Management → Root Folders**:
+أنشئ المجلد على نقطة التحميل (mount)، ثم أضفه من **Settings → Media Management → Root Folders**:
 
 +++ Linux
 

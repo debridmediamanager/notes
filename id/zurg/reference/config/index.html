@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490037389">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490920216">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851490037389" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490920216" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490037389" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490920216" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490037389" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851490037389" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490920216" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851490920216" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -1332,48 +1332,50 @@ watchlist:
       api_key: your-api-key</code></pre>
 </doc-codeblock></div>
 <h3 id="acquisition-sources">Sumber akuisisi</h3>
-<p><code translate="no" v-pre>acquisition.sources</code> berisi daftar layanan yang diambil zurg, masing-masing di antrean bersama yang dijelaskan di <a href="../../guides/acquisition/">sumber akuisisi</a>. Pengaturan pencarian (<code translate="no" v-pre>indexers</code>, <code translate="no" v-pre>quality</code>, <code translate="no" v-pre>prefer</code>, <code translate="no" v-pre>max_size_gb</code>, <code translate="no" v-pre>max_season_size_gb</code>) ada di samping <code translate="no" v-pre>sources</code> dalam blok <code translate="no" v-pre>acquisition:</code> dan kembali ke nilai di blok <code translate="no" v-pre>watchlist:</code> di atasnya. Hanya <code translate="no" v-pre>acquisition.quality</code> yang juga menerima daftar resolusi, misalnya <code translate="no" v-pre>[1080p, 4k]</code>. zurg lalu menyimpan satu salinan tiap film di daftar DMM wanted untuk masing-masing resolusi. Serial di daftar itu dan sumber lainnya memakai resolusi tertinggi dalam daftar sebagai satu <code translate="no" v-pre>quality</code>-nya. Lihat <a href="../../guides/acquisition/#a-copy-at-each-of-several-resolutions">satu salinan di tiap beberapa resolusi</a>.</p>
-<p><code translate="no" v-pre>best_first</code> hanya ada di blok <code translate="no" v-pre>acquisition:</code> dan defaultnya mati. Jika dinyalakan, pengambilan pertama dari sumber <code translate="no" v-pre>radarr</code> atau <code translate="no" v-pre>sonarr</code> akan mengikuti urutan preferensi quality profile. Resolusi terbaik yang diizinkan datang lebih dulu. Apa pun yang sama dengan atau di atas cutoff dihitung sebagai cutoff. Saat sebuah rilis gagal, zurg turun ke bawah profil. Jika dimatikan, film mengambil rilis yang diizinkan dan paling murah untuk dicek. Serial mengambil rilis yang diberi peringkat pertama oleh <code translate="no" v-pre>quality</code>. Upgrade pass kemudian menuju cutoff. Rilis terbaik sering kali berupa set arsip besar, jadi file pertama biasanya tiba lebih lambat. Lihat <a href="../../guides/acquisition/#taking-the-profiles-best-first">mengambil yang terbaik dari profil lebih dulu</a>.</p>
-<p><code translate="no" v-pre>exclude_words</code> (list, default kosong) juga ada di sana dan tidak punya fallback ke watchlist. Rilis yang namanya memuat salah satu kata ini tidak akan pernah diambil, dari sumber mana pun. Pencocokan berdasarkan kata utuh dan tidak peka huruf besar-kecil, jadi <code translate="no" v-pre>DV</code> tidak menangkap <code translate="no" v-pre>DVDRip</code>. <code translate="no" v-pre>DV</code>, <code translate="no" v-pre>DoVi</code> dan <code translate="no" v-pre>Dolby Vision</code> dihitung sebagai satu kata, begitu juga <code translate="no" v-pre>HDR10+</code> dan <code translate="no" v-pre>HDR10Plus</code>. <code translate="no" v-pre>HDR10</code> dan <code translate="no" v-pre>HDR10+</code> adalah kata yang berbeda. Entri tanpa huruf atau angka akan ditolak saat startup. Aturan lengkapnya dan cara kombinasinya dengan profil Radarr dan Sonarr ada di <a href="../../guides/acquisition/#excluding-releases-by-name">mengecualikan rilis berdasarkan nama</a>.</p>
-<retype-table copy-text="| Opsi | Tipe | Default | Deskripsi |
+<p><code translate="no" v-pre>acquisition.sources</code> mendaftar layanan yang untuknya zurg melakukan pengambilan, masing-masing pada antrean bersama yang dijelaskan di <a href="../../guides/acquisition/">acquisition sources</a>. Pengaturan pencarian (<code translate="no" v-pre>indexers</code>, <code translate="no" v-pre>quality</code>, <code translate="no" v-pre>prefer</code>, <code translate="no" v-pre>max_size_gb</code>, <code translate="no" v-pre>max_season_size_gb</code>) berada di samping <code translate="no" v-pre>sources</code> dalam blok <code translate="no" v-pre>acquisition:</code> dan kembali ke blok <code translate="no" v-pre>watchlist:</code> di atasnya. Hanya <code translate="no" v-pre>acquisition.quality</code> yang juga menerima daftar resolusi, seperti <code translate="no" v-pre>[1080p, 4k]</code>: zurg kemudian menyimpan salinan setiap film dari daftar keinginan DMM pada masing-masing resolusi tersebut, sedangkan acara TV pada daftar itu, dan semua sumber lain, mengambil resolusi tertinggi dalam daftar sebagai satu <code translate="no" v-pre>quality</code> mereka. Lihat <a href="../../guides/acquisition/#a-copy-at-each-of-several-resolutions">a copy at each of several resolutions</a>.</p>
+<p><code translate="no" v-pre>best_first</code> hanya ada di blok <code translate="no" v-pre>acquisition:</code> dan nonaktif secara default. Jika diaktifkan, pengambilan pertama dari sumber <code translate="no" v-pre>radarr</code> atau <code translate="no" v-pre>sonarr</code> akan mengikuti urutan preferensi dari quality profile. Resolusi terbaik yang diizinkan diambil lebih dulu. Apa pun yang berada pada atau di atas cutoff dihitung sebagai cutoff. Jika sebuah rilis gagal, zurg turun ke urutan berikutnya dalam profile. Jika nonaktif, film mengambil rilis yang diizinkan dan paling murah untuk diperiksa. Serial mengambil yang peringkatnya paling tinggi di <code translate="no" v-pre>quality</code>. Setelahnya, upgrade pass menuju ke cutoff. Rilis terbaik lebih sering berupa kumpulan arsip besar, sehingga file pertama biasanya tiba lebih lambat. Lihat <a href="../../guides/acquisition/#taking-the-profiles-best-first">taking the profile&#x27;s best first</a>.</p>
+<p><code translate="no" v-pre>exclude_words</code> (daftar, default kosong) juga ada di sini dan tidak memiliki fallback dari <code translate="no" v-pre>watchlist:</code>. Rilis yang namanya memuat salah satu kata ini tidak akan pernah diambil, dari sumber mana pun. Pencocokan dilakukan per kata utuh dan tidak peka huruf besar-kecil, sehingga <code translate="no" v-pre>DV</code> tidak mencocokkan <code translate="no" v-pre>DVDRip</code>. <code translate="no" v-pre>DV</code>, <code translate="no" v-pre>DoVi</code> dan <code translate="no" v-pre>Dolby Vision</code> dihitung sebagai satu kata, begitu juga <code translate="no" v-pre>HDR10+</code> dan <code translate="no" v-pre>HDR10Plus</code>. <code translate="no" v-pre>HDR10</code> dan <code translate="no" v-pre>HDR10+</code> adalah kata yang berbeda. Entri tanpa huruf atau angka akan ditolak saat startup. Aturan lengkap dan cara kerjanya bersama profile Radarr dan Sonarr dijelaskan di <a href="../../guides/acquisition/#excluding-releases-by-name">excluding releases by name</a>.</p>
+<p><code translate="no" v-pre>require_words</code> (daftar, default kosong) adalah kebalikannya: pengambilan otomatis hanya mengambil rilis yang namanya memuat setidaknya satu kata ini, dengan pencocokan yang sama. Untuk remux saja, atur <code translate="no" v-pre>require_words: [REMUX]</code>. Pengaturan ini juga mematikan fallback stream film. <strong>Require Words</strong> di Dashboard mengubahnya mulai dari pencarian berikutnya, tanpa perlu restart. Lihat <a href="../../guides/acquisition/#requiring-words-in-release-names">requiring words in release names</a>.</p>
+<p><code translate="no" v-pre>pause_while_streaming</code> (bool, default <code translate="no" v-pre>false</code>) tidak memulai job pengambilan baru selama zurg melayani film atau episode, atau selama sepuluh detik setelah pembacaan terakhir. Job yang sedang berjalan tetap selesai. <strong>Perlu restart.</strong> Lihat <a href="../../guides/acquisition/#pausing-downloads-while-you-watch">pausing downloads while you watch</a>.</p>
+<retype-table copy-text="| Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `name` | string | wajib | Huruf, angka, `_` dan `-`, harus unik. Dipakai sebagai nama antrean tersimpan milik sumber ini, jadi jaga agar tetap sama. |
-| `type` | string | wajib | `plex_watchlist`, `seerr`, `radarr` atau `sonarr`. |
-| `enabled` | bool | `false` | Sumber yang nonaktif tetap disimpan di file dan tidak di-poll. Sumber `radarr` atau `sonarr` yang nonaktif masih dibaca, hanya-baca, oleh [tampilan duplikat](../guides/acquisition.md#finding-duplicate-releases) di halaman manage. |
+| `name` | string | required | Huruf, angka, `_` dan `-`, harus unik. Mengidentifikasi antrean tersimpan dari sumber, jadi jaga agar tetap stabil. |
+| `type` | string | required | `plex_watchlist`, `seerr`, `radarr` atau `sonarr`. |
+| `enabled` | bool | `false` | Sumber yang dinonaktifkan tetap ada di file dan tidak di-poll. Sumber `radarr` atau `sonarr` yang dinonaktifkan tetap dibaca, hanya-baca, oleh [duplicate view](../guides/acquisition.md#finding-duplicate-releases) di halaman manage. |
 | `check_every_secs` | int | `60` | Seberapa sering sumber di-poll. |
-| `url` | string | | `seerr`, `radarr` dan `sonarr`: URL dasar HTTP(S) layanan, tanpa kredensial, query, atau fragment. URL dasar serta `/api/v1` di akhir (Seerr) atau `/api/v3` (Radarr, Sonarr) juga diterima. |
+| `url` | string | | `seerr`, `radarr` dan `sonarr`: URL dasar HTTP(S) layanan, tanpa kredensial, query atau fragment. Basis URL dan `/api/v1` (Seerr) atau `/api/v3` (Radarr, Sonarr) di bagian akhir juga diterima. |
 | `api_key` | string | | `seerr`, `radarr` dan `sonarr`: API key layanan. Dikirim sebagai header, tidak pernah di URL, dan disembunyikan dari log serta config yang dibagikan. |
-| `library_path` | string | `mount_path` + `/__magic__` | Khusus `radarr` dan `sonarr`: tempat \*arr melihat direktori `__magic__` milik zurg, misalnya `/data/zurg/__magic__` untuk container yang me-mount zurg di `/data/zurg`. Folder film atau serial di bawahnya ditempatkan di path relatif yang sama di dalam `__magic__`; folder di tempat lain dilewati. Harus absolut; path Windows seperti `Z:\__magic__` juga diterima. zurg juga membandingkannya dengan tempat \*arr melihat folder download dari download client zurg, dan melaporkan tata letak yang membuat impor menjadi salinan; lihat [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders). |
-| `remove_after_grab` | bool | `true` | Khusus `plex_watchlist`; tidak berpengaruh untuk `seerr`, `radarr` dan `sonarr`. |
-| `only_new_items` | bool | `true` | Khusus `plex_watchlist`; tidak berpengaruh untuk `seerr`, `radarr` dan `sonarr`, yang item wanted-nya selalu dikerjakan. |">
+| `library_path` | string | `mount_path` + `/__magic__` | Hanya `radarr` dan `sonarr`: tempat \*arr melihat direktori `__magic__` milik zurg, misalnya `/data/zurg/__magic__` untuk container yang me-mount zurg di `/data/zurg`. Folder film atau serial di bawahnya ditempatkan pada path relatif yang sama di dalam `__magic__`; folder di luar lokasi itu dilewati. Harus absolut; path Windows seperti `Z:\__magic__` diterima. zurg juga membandingkannya dengan lokasi folder download dari download client zurg yang dilihat \*arr, dan melaporkan tata letak yang membuat impor menjadi salinan; lihat [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders). |
+| `remove_after_grab` | bool | `true` | Hanya `plex_watchlist`; tidak berpengaruh untuk `seerr`, `radarr` dan `sonarr`. |
+| `only_new_items` | bool | `true` | Hanya `plex_watchlist`; tidak berpengaruh untuk `seerr`, `radarr` dan `sonarr`, yang item yang diinginkannya selalu dianggap pekerjaan. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>Opsi</th>
-<th>Tipe</th>
+<th>Option</th>
+<th>Type</th>
 <th>Default</th>
-<th>Deskripsi</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>name</code></td>
 <td>string</td>
-<td>wajib</td>
-<td>Huruf, angka, <code translate="no" v-pre>_</code> dan <code translate="no" v-pre>-</code>, harus unik. Dipakai sebagai nama antrean tersimpan milik sumber ini, jadi jaga agar tetap sama.</td>
+<td>required</td>
+<td>Huruf, angka, <code translate="no" v-pre>_</code> dan <code translate="no" v-pre>-</code>, harus unik. Mengidentifikasi antrean tersimpan dari sumber, jadi jaga agar tetap stabil.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>type</code></td>
 <td>string</td>
-<td>wajib</td>
+<td>required</td>
 <td><code translate="no" v-pre>plex_watchlist</code>, <code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> atau <code translate="no" v-pre>sonarr</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>enabled</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>false</code></td>
-<td>Sumber yang nonaktif tetap disimpan di file dan tidak di-poll. Sumber <code translate="no" v-pre>radarr</code> atau <code translate="no" v-pre>sonarr</code> yang nonaktif masih dibaca, hanya-baca, oleh <a href="../../guides/acquisition/#finding-duplicate-releases">tampilan duplikat</a> di halaman manage.</td>
+<td>Sumber yang dinonaktifkan tetap ada di file dan tidak di-poll. Sumber <code translate="no" v-pre>radarr</code> atau <code translate="no" v-pre>sonarr</code> yang dinonaktifkan tetap dibaca, hanya-baca, oleh <a href="../../guides/acquisition/#finding-duplicate-releases">duplicate view</a> di halaman manage.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>check_every_secs</code></td>
@@ -1385,7 +1387,7 @@ watchlist:
 <td><code translate="no" v-pre>url</code></td>
 <td>string</td>
 <td> </td>
-<td><code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> dan <code translate="no" v-pre>sonarr</code>: URL dasar HTTP(S) layanan, tanpa kredensial, query, atau fragment. URL dasar serta <code translate="no" v-pre>/api/v1</code> di akhir (Seerr) atau <code translate="no" v-pre>/api/v3</code> (Radarr, Sonarr) juga diterima.</td>
+<td><code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> dan <code translate="no" v-pre>sonarr</code>: URL dasar HTTP(S) layanan, tanpa kredensial, query atau fragment. Basis URL dan <code translate="no" v-pre>/api/v1</code> (Seerr) atau <code translate="no" v-pre>/api/v3</code> (Radarr, Sonarr) di bagian akhir juga diterima.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>api_key</code></td>
@@ -1397,19 +1399,19 @@ watchlist:
 <td><code translate="no" v-pre>library_path</code></td>
 <td>string</td>
 <td><code translate="no" v-pre>mount_path</code> + <code translate="no" v-pre>/__magic__</code></td>
-<td>Khusus <code translate="no" v-pre>radarr</code> dan <code translate="no" v-pre>sonarr</code>: tempat *arr melihat direktori <code translate="no" v-pre>__magic__</code> milik zurg, misalnya <code translate="no" v-pre>/data/zurg/__magic__</code> untuk container yang me-mount zurg di <code translate="no" v-pre>/data/zurg</code>. Folder film atau serial di bawahnya ditempatkan di path relatif yang sama di dalam <code translate="no" v-pre>__magic__</code>; folder di tempat lain dilewati. Harus absolut; path Windows seperti <code translate="no" v-pre>Z:\__magic__</code> juga diterima. zurg juga membandingkannya dengan tempat *arr melihat folder download dari download client zurg, dan melaporkan tata letak yang membuat impor menjadi salinan; lihat <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">sabnzbd.md</a>.</td>
+<td>Hanya <code translate="no" v-pre>radarr</code> dan <code translate="no" v-pre>sonarr</code>: tempat *arr melihat direktori <code translate="no" v-pre>__magic__</code> milik zurg, misalnya <code translate="no" v-pre>/data/zurg/__magic__</code> untuk container yang me-mount zurg di <code translate="no" v-pre>/data/zurg</code>. Folder film atau serial di bawahnya ditempatkan pada path relatif yang sama di dalam <code translate="no" v-pre>__magic__</code>; folder di luar lokasi itu dilewati. Harus absolut; path Windows seperti <code translate="no" v-pre>Z:\__magic__</code> diterima. zurg juga membandingkannya dengan lokasi folder download dari download client zurg yang dilihat *arr, dan melaporkan tata letak yang membuat impor menjadi salinan; lihat <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">sabnzbd.md</a>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>remove_after_grab</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>true</code></td>
-<td>Khusus <code translate="no" v-pre>plex_watchlist</code>; tidak berpengaruh untuk <code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> dan <code translate="no" v-pre>sonarr</code>.</td>
+<td>Hanya <code translate="no" v-pre>plex_watchlist</code>; tidak berpengaruh untuk <code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> dan <code translate="no" v-pre>sonarr</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>only_new_items</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>true</code></td>
-<td>Khusus <code translate="no" v-pre>plex_watchlist</code>; tidak berpengaruh untuk <code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> dan <code translate="no" v-pre>sonarr</code>, yang item wanted-nya selalu dikerjakan.</td>
+<td>Hanya <code translate="no" v-pre>plex_watchlist</code>; tidak berpengaruh untuk <code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> dan <code translate="no" v-pre>sonarr</code>, yang item yang diinginkannya selalu dianggap pekerjaan.</td>
 </tr>
 </tbody>
 </table>

@@ -40,7 +40,7 @@ Der Aufbau war der knifflige Teil und lohnt sich festzuhalten. Der TorBox-Cache 
 
 ## API-Kosten messen {#measuring-api-cost}
 
-zurg führt keinen Zähler für ausgehende Anfragen. `log_requests` überspringt bewusst zwei Real-Debrid-Endpunkte, `torrents/activeCount` und `torrents?limit=1&…`, die zusammen die gesamte Change-Detection-Abfrage ausmachen. Würde man die Zahl aus dem Log ermitteln, würden die Leerlaufkosten von Real-Debrid also als null erscheinen.
+zurg führt keinen Zähler für ausgehende Anfragen. `log_requests` überspringt bewusst zwei Real-Debrid-Endpunkte, `torrents/activeCount` und `torrents?limit=1&…`, die zusammen die gesamte Abfrage zur Änderungserkennung ausmachen. Würde man die Zahl aus dem Log ermitteln, würden die Leerlaufkosten von Real-Debrid also als null erscheinen.
 
 Deshalb zählen wir außerhalb des Prozesses. mitmproxy beendet die TLS-Verbindung, ein Addon schreibt pro Anfrage eine JSONL-Zeile, und die Instanz wird mit `HTTPS_PROXY` und `SSL_CERT_FILE` gestartet, die auf die abfangende CA zeigen. Go's x509-Loader berücksichtigt `SSL_CERT_FILE`. Das Vertrauen gilt also nur für diesen einen Prozess, und auf dem Host wird nichts verändert. Anfragen werden als `api`, `nettest`, `content` oder `other` klassifiziert.
 
@@ -136,7 +136,7 @@ Nirgends ein Engpass, egal wie groß die Bibliothek ist.
 
 ### Auf Play drücken {#press-play}
 
-Ein 7.31 GB großes File, jeweils gelesen auf einer frisch gestarteten Instanz.
+Ein 7.31 GB große Datei, jeweils gelesen auf einer frisch gestarteten Instanz.
 
 | | Real-Debrid | AllDebrid | TorBox |
 |---|---|---|---|
@@ -199,7 +199,7 @@ TorBox und AllDebrid zu einer Real-Debrid-Instanz hinzuzufügen kostet fast nich
 
 Wie lange es vom Änderungsereignis beim Anbieter bis zur Übereinstimmung des Mounts dauert.
 
-| | Delete erkannt | Add erkannt |
+| | Löschen erkannt | Hinzufügen erkannt |
 |---|---|---|
 | Real-Debrid | 18.7 s | 12.7 s |
 | AllDebrid | 16.5 s | 14.4 s |
@@ -309,7 +309,7 @@ sondern an der gleichzeitigen **Link-Auflösung**. Verschiedene Dateien bedeuten
 
 ### Mehrere Leser über verschiedene Anbieter {#multiple-readers-across-different-providers}
 
-Das ist der Mixed-Provider-Fall, und dafür braucht es einen Korpus, den der gemischte Fall nicht liefern kann. Da die zusammengeführte Instanz ein Release mit mehreren Accounts aus `Sources[0]` bedient, landet jeder Lesezugriff auf dem gespeicherten Korpus bei Real-Debrid. Der Pool hier ist deshalb provider-*exklusiv*: 8 Dateien, die nur Real-Debrid hat, 7 nur AllDebrid, 8 nur TorBox.
+Das ist der Mixed-Provider-Fall, und dafür braucht es einen Korpus, den der abgeglichene Korpus nicht liefern kann. Da die zusammengeführte Instanz ein Release mit mehreren Accounts aus `Sources[0]` bedient, landet jeder Lesezugriff auf dem abgeglichenen Korpus bei Real-Debrid. Der Pool hier ist deshalb provider-*exklusiv*: 8 Dateien, die nur Real-Debrid hat, 7 nur AllDebrid, 8 nur TorBox.
 
 | Streams (pro Provider) | Gesamt-MB/s | abgeschlossen | RD | AD | TB |
 |---|---|---|---|---|---|
@@ -325,7 +325,7 @@ Der eine, immer wiederkehrende Fehler ist eine einzelne AllDebrid-Datei, deren C
 
 ### Failover: nur aus einer Richtung {#failover-only-from-one-direction}
 
-Da die zusammengeführte Instanz keine Last verteilen kann, besteht ihr eigentlicher Nutzen darin, dass ein Konto mit Problemen trotzdem weiterläuft. `ca/cdnfail.py` sperrt das CDN eines einzelnen Kontos und lässt alle APIs und die anderen Konten unberührt. Die Bibliothek lädt also weiterhin, nur die Dateiinhalte sind betroffen. Die gelesenen Releases stammen aus dem Vergleichskorpus, und alle drei Konten haben jedes davon.
+Da die zusammengeführte Instanz keine Last verteilen kann, besteht ihr eigentlicher Nutzen darin, dass sie den Ausfall eines einzelnen Kontos übersteht. `ca/cdnfail.py` sperrt das CDN eines einzelnen Kontos und lässt alle APIs und die anderen Konten unberührt. Die Bibliothek lädt also weiterhin, nur die Dateiinhalte sind betroffen. Die gelesenen Releases stammen aus dem Vergleichskorpus, und alle drei Konten haben jedes davon.
 
 | CDN taken down | reads served | what the read did |
 |---|---|---|
@@ -357,7 +357,7 @@ $ getent hosts l4m5n6.debrid.it
 
 AllDebrid hat einen Link ausgegeben, der auf `0.0.0.0` zeigt. Dieser Teil liegt beim Anbieter, nicht bei zurg. Der Teil von zurg ist, was es dagegen unternimmt: drei Versuche in etwa 4 s, dann ein 500. Die Datei liegt auf keinem anderen Konto, es gab also nichts, worauf man hätte ausweichen können. Aber das Failover-Ergebnis oben zeigt, dass es ohnehin nicht ausgewichen wäre.
 
-> **2026-08-23: nicht nur ein Host, nicht nur eine Datei.** Drei AllDebrid-CDN-Hostnamen waren gleichzeitig auf eine Null-Route gesetzt, `l4m5n6.debrid.it`, `o7p8q9.debrid.it`, `c1uw74.debrid.it`. Das machte **5 von 32 Links in der einen Stichprobe und 4 von 32 in einer anderen aus, bei nicht zusammenhängenden Inhalten**. AllDebrid gibt dieselben toten Hosts für verschiedene Dateien aus und tat das auch noch Tage nach diesem Lauf. Das ist ein dauerhaftes Loch in seiner Flotte, und genau das hat die zurückgezogene Erkenntnis zur Concurrency oben verursacht.
+> **2026-08-23: nicht nur ein Host, nicht nur eine Datei.** Drei AllDebrid-CDN-Hostnamen waren gleichzeitig auf eine Null-Route gesetzt, `l4m5n6.debrid.it`, `o7p8q9.debrid.it`, `c1uw74.debrid.it`. Das machte **5 von 32 Links in der einen Stichprobe und 4 von 32 in einer anderen aus, bei nicht zusammenhängenden Inhalten**. AllDebrid gibt dieselben toten Hosts für verschiedene Dateien aus und tat das auch noch Tage nach diesem Lauf. Das ist ein dauerhaftes Loch in seiner Flotte, und genau das hat die zurückgezogene Erkenntnis zur Nebenläufigkeit oben verursacht.
 >
 > Drei Versuche und ein 500 sind die falsche Reaktion. **Stattdessen neu entsperren**: `/link/unlock` liefert einen anderen Host zurück. Und vorab einen DNS-Lookup machen, der `0.0.0.0` ablehnt. Das fängt jeden beobachteten Fall ohne Kosten ab.
 
@@ -404,7 +404,7 @@ Nach Kosten sortiert.
 
 ## Keine Fehler, aber gut zu wissen {#not-defects-but-worth-knowing}
 
-- **Real-Debrid dedupliziert nicht nach Infohash.** Wenn du einen Magnet-Link hinzufügst, der schon im Konto liegt, entsteht ein *zweiter* Eintrag. Deshalb ergeben die 3.416 Torrents nur 3.318 eindeutige Releases, und dadurch war die erste Delete-Detection-Prüfung ungültig: Sie hat das Duplikat gelöscht, das sie gerade erst angelegt hatte, und daraus den Schluss gezogen, dass nie etwas erkannt wurde.
+- **Real-Debrid dedupliziert nicht nach Infohash.** Wenn du einen Magnet-Link hinzufügst, der schon im Konto liegt, entsteht ein *zweiter* Eintrag. Deshalb ergeben die 3.416 Torrents nur 3.318 eindeutige Releases, und dadurch war die erste Prüfung der Löscherkennung ungültig: Sie hat das Duplikat gelöscht, das sie gerade erst angelegt hatte, und daraus den Schluss gezogen, dass nie etwas erkannt wurde.
 - **`torrents_rate_limit_per_minute` ist standardmäßig auf 75 gesetzt.** Dieser Wert begrenzt den Kaltaufbau bei Real-Debrid. Das ist ein bewusst gewählter Standard und kein Fehler, aber genau dieser Wert bestimmt die 29 Minuten.
 
 ## Erneut ausführen {#rerunning}

@@ -31,11 +31,13 @@ acquisition:
   max_size_gb: 0          # a cap on a film or episode, and each episode of a season pack; 0, the default, is none
   max_season_size_gb: 0   # a cap on each season a pack holds; 0, the default, is none
   exclude_words: [DV, HDR10+]  # never take a release whose name says these
+  require_words: [REMUX]       # take only releases whose name says one of these
   prefer_words: [FraMeSToR]    # take a release whose name says these first, within its resolution
   audio_languages: [original]  # take only releases with this audio (any one), read from the streams
   subtitle_languages: [en]     # and with these subtitles
   concurrency: 8          # titles worked on at once (default 8, at most 200)
   indexer_concurrency: 3  # calls to one indexer at once (default 3, at most 16)
+  pause_while_streaming: false  # true holds new downloads while zurg is streaming
   indexers:
     - name: my-indexer
       url: https://indexer.example
@@ -121,6 +123,46 @@ Seerr, Radarr and Sonarr. It applies to Usenet and torrent results alike. A
 release it excludes is never fetched, saved, added to a debrid account or put
 to Radarr or Sonarr. Leave it out to exclude nothing. zurg reads it at
 startup like the rest of `config.yml`.
+
+## Requiring words in release names
+
+```yaml
+acquisition:
+  require_words: [REMUX]
+```
+
+With `require_words` set, zurg takes only releases whose name has at least one
+of these words or phrases. Use a single entry such as `REMUX` for remuxes only.
+Words match the way they do for `exclude_words`: whole words, any case. Leave
+it out to require nothing.
+
+It checks the names in automatic torrent and Usenet searches from every source,
+and every other filter still applies. If no release matches, the title stays
+wanted and zurg looks again later. It also turns off the movie stream fallback.
+A release you pick by hand in DMM is taken even without the words.
+
+Set it as **Require Words** on the dashboard's config page and it counts from
+the next search. After changing `config.yml` by hand, restart zurg.
+
+## Pausing downloads while you watch
+
+```yaml
+acquisition:
+  pause_while_streaming: true
+```
+
+Turn this on if new downloads get in the way of playback. zurg then starts no
+new acquisition jobs while it is serving a film or episode, or for ten seconds
+after the last read. The [acquisition page](#watching-it-work) shows
+**waiting for streaming to stop** beside the queued titles. Waiting does not
+count as a failed attempt.
+
+It is off by default and covers Usenet and torrents alike. Restart zurg after
+changing it. Jobs already running finish, and NZBs and torrents you add to zurg
+yourself still go through. A release you pick with **Send to zurg** in DMM waits
+like any other job. A library scan that reads files can hold the queue too. zurg
+can't see playback that goes straight to your debrid provider after a redirect,
+so that does not pause anything.
 
 ## Preferring releases by name
 

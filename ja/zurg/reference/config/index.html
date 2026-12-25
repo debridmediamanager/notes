@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490049249">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490933189">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851490049249" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490933189" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490049249" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490933189" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490049249" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851490049249" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490933189" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851490933189" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -1328,84 +1328,86 @@ watchlist:
       api_key: your-api-key</code></pre>
 </doc-codeblock></div>
 <h3 id="acquisition-sources">取得元</h3>
-<p><code translate="no" v-pre>acquisition.sources</code> は、zurg が取得を行うサービスの一覧です。各サービスは、<a href="../../guides/acquisition/">取得ソース</a>で説明されている共通キューを使います。検索設定（<code translate="no" v-pre>indexers</code>、<code translate="no" v-pre>quality</code>、<code translate="no" v-pre>prefer</code>、<code translate="no" v-pre>max_size_gb</code>、<code translate="no" v-pre>max_season_size_gb</code>）は <code translate="no" v-pre>acquisition:</code> ブロック内で <code translate="no" v-pre>sources</code> の隣に置かれ、設定がない場合は上の <code translate="no" v-pre>watchlist:</code> ブロックの値を使います。<code translate="no" v-pre>acquisition.quality</code> だけは <code translate="no" v-pre>[1080p, 4k]</code> のような解像度のリストも指定できます。その場合、zurg は DMM のウォントリストにある映画それぞれについて、各解像度のコピーを保持します。そのリストにあるシリーズや、他のすべてのソースでは、リストの中で最も高い解像度が単一の <code translate="no" v-pre>quality</code> として使われます。詳しくは <a href="../../guides/acquisition/#a-copy-at-each-of-several-resolutions">複数の解像度でそれぞれコピーを保持</a> を参照してください。</p>
-<p><code translate="no" v-pre>best_first</code> は <code translate="no" v-pre>acquisition:</code> ブロックだけにあり、デフォルトではオフです。オンにすると、<code translate="no" v-pre>radarr</code> または <code translate="no" v-pre>sonarr</code> ソースの最初の取得が、品質プロファイルの優先順位に従います。許可された中で最も高い解像度が最初に来ます。カットオフ以上のものはすべてカットオフと同じ扱いになります。リリースが失敗すると、zurg はプロファイルの順番を下に辿ります。オフのときは、映画は許可されたリリースのうち確認コストが最も低いものを取ります。シリーズは、<code translate="no" v-pre>quality</code> で一番上に来るものを取ります。その後、アップグレードの処理がカットオフを目指します。最良のリリースは大きなアーカイブセットであることが多いため、最初のファイルは遅れて届く傾向があります。詳しくは <a href="../../guides/acquisition/#taking-the-profiles-best-first">プロファイルの最良を最初に取る</a> を参照してください。</p>
-<p><code translate="no" v-pre>exclude_words</code>（リスト、デフォルトは空）もここにあり、watchlist からのフォールバックはありません。名前にこれらの単語のいずれかを含むリリースは、どのソースからでも決して取得されません。一致は単語単位で、大文字小文字は区別しません。そのため <code translate="no" v-pre>DV</code> は <code translate="no" v-pre>DVDRip</code> にはマッチしません。<code translate="no" v-pre>DV</code>、<code translate="no" v-pre>DoVi</code>、<code translate="no" v-pre>Dolby Vision</code> は1つの単語として扱われ、<code translate="no" v-pre>HDR10+</code> と <code translate="no" v-pre>HDR10Plus</code> も同様です。<code translate="no" v-pre>HDR10</code> と <code translate="no" v-pre>HDR10+</code> は別の単語です。文字や数字を含まない項目は起動時に拒否されます。完全なルールと、Radarr・Sonarr のプロファイルとの組み合わせ方は <a href="../../guides/acquisition/#excluding-releases-by-name">名前によるリリースの除外</a> にあります。</p>
-<retype-table copy-text="| 設定 | 型 | デフォルト | 説明 |
+<p><code translate="no" v-pre>acquisition.sources</code> は、zurg が取得を行うサービスの一覧で、それぞれが <a href="../../guides/acquisition/">acquisition sources</a> で説明されている共通のキューを使います。検索の設定（<code translate="no" v-pre>indexers</code>、<code translate="no" v-pre>quality</code>、<code translate="no" v-pre>prefer</code>、<code translate="no" v-pre>max_size_gb</code>、<code translate="no" v-pre>max_season_size_gb</code>）は <code translate="no" v-pre>acquisition:</code> ブロック内で <code translate="no" v-pre>sources</code> と並んでおり、上の <code translate="no" v-pre>watchlist:</code> ブロックの値を引き継ぎます。<code translate="no" v-pre>acquisition.quality</code> だけは <code translate="no" v-pre>[1080p, 4k]</code> のように解像度のリストも指定できます。その場合、zurg は DMM の Wanted リストにある映画それぞれについて、各解像度のコピーを残します。このリストにある番組と、ほかのすべてのソースでは、リストの中で最も高い解像度が唯一の <code translate="no" v-pre>quality</code> として使われます。詳しくは <a href="../../guides/acquisition/#a-copy-at-each-of-several-resolutions">a copy at each of several resolutions</a> を参照してください。</p>
+<p><code translate="no" v-pre>best_first</code> は <code translate="no" v-pre>acquisition:</code> ブロックにだけ置けるオプションで、初期値はオフです。オンにすると、<code translate="no" v-pre>radarr</code> または <code translate="no" v-pre>sonarr</code> ソースの最初の取得が、品質プロファイルの優先順位に従うようになります。許可されている中で最も良い解像度が最初に選ばれ、カットオフ以上のものはすべてカットオフと同等に扱われます。リリースが失敗した場合は、プロファイルの中で一段下がって試します。オフのときは、映画は許可されたリリースのうち確認コストが最も低いものを取ります。番組は <code translate="no" v-pre>quality</code> で最上位にランクされたものを取ります。その後、アップグレードの処理がカットオフを目指します。最も良いリリースは大きなアーカイブセットであることが多いため、最初のファイルの到着は遅くなりがちです。詳しくは <a href="../../guides/acquisition/#taking-the-profiles-best-first">taking the profile&#x27;s best first</a> を参照してください。</p>
+<p><code translate="no" v-pre>exclude_words</code>（リスト、初期値は空）もここにあり、<code translate="no" v-pre>watchlist:</code> からの引き継ぎはありません。リリース名にこれらの単語のいずれかが含まれるものは、どのソースからでも取得されません。照合は単語単位で、大文字と小文字は区別しません。そのため <code translate="no" v-pre>DV</code> は <code translate="no" v-pre>DVDRip</code> にはマッチしません。<code translate="no" v-pre>DV</code>、<code translate="no" v-pre>DoVi</code>、<code translate="no" v-pre>Dolby Vision</code> は1つの単語として扱われ、<code translate="no" v-pre>HDR10+</code> と <code translate="no" v-pre>HDR10Plus</code> も同様です。<code translate="no" v-pre>HDR10</code> と <code translate="no" v-pre>HDR10+</code> は別の単語です。英字も数字も含まない項目は、起動時に拒否されます。詳しいルールと、Radarr や Sonarr のプロファイルとの組み合わせ方は <a href="../../guides/acquisition/#excluding-releases-by-name">excluding releases by name</a> にあります。</p>
+<p><code translate="no" v-pre>require_words</code>（リスト、初期値は空）はその逆で、自動取得では、リリース名にこれらの単語のうち少なくとも1つを含むリリースだけを取ります。照合方法は同じです。リマックスだけを取りたい場合は <code translate="no" v-pre>require_words: [REMUX]</code> と設定します。これを設定すると、映画のストリームのフォールバックも無効になります。ダッシュボードの <strong>Require Words</strong> で変更すると、再起動なしで次回の検索から反映されます。詳しくは <a href="../../guides/acquisition/#requiring-words-in-release-names">requiring words in release names</a> を参照してください。</p>
+<p><code translate="no" v-pre>pause_while_streaming</code>（bool、初期値は <code translate="no" v-pre>false</code>）を有効にすると、zurg が映画やエピソードを配信している間、または最後の読み取りから10秒間は、新しい取得ジョブを開始しません。すでに実行中のジョブは完了します。<strong>再起動が必要です。</strong> 詳しくは <a href="../../guides/acquisition/#pausing-downloads-while-you-watch">pausing downloads while you watch</a> を参照してください。</p>
+<retype-table copy-text="| Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `name` | string | 必須 | 英数字、`_`、`-` のみ使え、一意である必要があります。ソースの保存済みキューを識別するため、変更しないでください。 |
-| `type` | string | 必須 | `plex_watchlist`、`seerr`、`radarr`、`sonarr` のいずれか。 |
-| `enabled` | bool | `false` | 無効なソースはファイルに残りますが、ポーリングはされません。無効な `radarr` または `sonarr` ソースも、管理ページの[重複表示](../guides/acquisition.md#finding-duplicate-releases)により読み取り専用で引き続き読まれます。 |
-| `check_every_secs` | int | `60` | ソースをポーリングする頻度。 |
-| `url` | string | | `seerr`、`radarr`、`sonarr`：サービスの HTTP(S) ベース URL。認証情報、クエリ、フラグメントは含めないでください。URL のベースに加えて、末尾の `/api/v1`（Seerr）または `/api/v3`（Radarr、Sonarr）も受け付けます。 |
-| `api_key` | string | | `seerr`、`radarr`、`sonarr`：サービスの API キー。ヘッダーで送信され、URL に含まれることは決してなく、共有されるログや設定からは伏せられます。 |
-| `library_path` | string | `mount_path` + `/__magic__` | `radarr` と `sonarr` のみ。\*arr から見た zurg の `__magic__` ディレクトリの場所です。例えば、コンテナが zurg を `/data/zurg` にマウントしている場合は `/data/zurg/__magic__` になります。その下にある映画やシリーズのフォルダは、`__magic__` 内の同じ相対パスに配置されます。それ以外の場所にあるフォルダはスキップされます。絶対パスである必要があります。`Z:\__magic__` のような Windows パスも使えます。zurg は、この値と、\*arr から見た zurg ダウンロードクライアントのダウンロードフォルダの位置も比較し、インポートがコピーになってしまうレイアウトを検出すると報告します。詳しくは [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders) を参照してください。 |
-| `remove_after_grab` | bool | `true` | `plex_watchlist` のみ。`seerr`、`radarr`、`sonarr` では効果はありません。 |
-| `only_new_items` | bool | `true` | `plex_watchlist` のみ。`seerr`、`radarr`、`sonarr` では効果はありません。これらのソースで求められているアイテムは、常に作業対象です。 |">
+| `name` | string | required | 英数字、`_`、`-` が使えます。一意である必要があります。ソースの保存済みキューを識別するため、変更しないでください。 |
+| `type` | string | required | `plex_watchlist`、`seerr`、`radarr`、`sonarr` のいずれかです。 |
+| `enabled` | bool | `false` | 無効のソースはファイルに残りますが、ポーリングされません。無効の `radarr` や `sonarr` ソースも、管理ページの [duplicate view](../guides/acquisition.md#finding-duplicate-releases) では読み取り専用で参照されます。 |
+| `check_every_secs` | int | `60` | ソースをポーリングする間隔です。 |
+| `url` | string | | `seerr`、`radarr`、`sonarr` 用です。サービスの HTTP(S) ベース URL を指定します。認証情報、クエリ、フラグメントは含めないでください。URL のベースに加えて、末尾の `/api/v1`（Seerr）や `/api/v3`（Radarr、Sonarr）も受け付けます。 |
+| `api_key` | string | | `seerr`、`radarr`、`sonarr` 用です。サービスの API キーを指定します。ヘッダーとして送信され、URL には含まれません。共有ログや設定の共有時には伏せ字になります。 |
+| `library_path` | string | `mount_path` + `/__magic__` | `radarr` と `sonarr` のみです。\*arr から見た zurg の `__magic__` ディレクトリの場所を指定します。例えば、コンテナで zurg を `/data/zurg` にマウントしている場合は `/data/zurg/__magic__` です。その下にある映画や番組のフォルダは、`__magic__` 内で同じ相対パスに配置されます。それ以外の場所にあるフォルダはスキップされます。絶対パスである必要があります。`Z:\__magic__` のような Windows パスも使えます。zurg は、\*arr から見た zurg ダウンロードクライアントのダウンロードフォルダの場所とも比較し、インポートがコピーになってしまうレイアウトを検出して報告します。詳しくは [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders) を参照してください。 |
+| `remove_after_grab` | bool | `true` | `plex_watchlist` のみです。`seerr`、`radarr`、`sonarr` では効果がありません。 |
+| `only_new_items` | bool | `true` | `plex_watchlist` のみです。`seerr`、`radarr`、`sonarr` では効果がありません。これらのソースで求められている（wanted）アイテムは、常に処理対象です。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>設定</th>
-<th>型</th>
-<th>デフォルト</th>
-<th>説明</th>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code translate="no" v-pre>name</code></td>
 <td>string</td>
-<td>必須</td>
-<td>英数字、<code translate="no" v-pre>_</code>、<code translate="no" v-pre>-</code> のみ使え、一意である必要があります。ソースの保存済みキューを識別するため、変更しないでください。</td>
+<td>required</td>
+<td>英数字、<code translate="no" v-pre>_</code>、<code translate="no" v-pre>-</code> が使えます。一意である必要があります。ソースの保存済みキューを識別するため、変更しないでください。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>type</code></td>
 <td>string</td>
-<td>必須</td>
-<td><code translate="no" v-pre>plex_watchlist</code>、<code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code> のいずれか。</td>
+<td>required</td>
+<td><code translate="no" v-pre>plex_watchlist</code>、<code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code> のいずれかです。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>enabled</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>false</code></td>
-<td>無効なソースはファイルに残りますが、ポーリングはされません。無効な <code translate="no" v-pre>radarr</code> または <code translate="no" v-pre>sonarr</code> ソースも、管理ページの<a href="../../guides/acquisition/#finding-duplicate-releases">重複表示</a>により読み取り専用で引き続き読まれます。</td>
+<td>無効のソースはファイルに残りますが、ポーリングされません。無効の <code translate="no" v-pre>radarr</code> や <code translate="no" v-pre>sonarr</code> ソースも、管理ページの <a href="../../guides/acquisition/#finding-duplicate-releases">duplicate view</a> では読み取り専用で参照されます。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>check_every_secs</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>60</code></td>
-<td>ソースをポーリングする頻度。</td>
+<td>ソースをポーリングする間隔です。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>url</code></td>
 <td>string</td>
 <td> </td>
-<td><code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code>：サービスの HTTP(S) ベース URL。認証情報、クエリ、フラグメントは含めないでください。URL のベースに加えて、末尾の <code translate="no" v-pre>/api/v1</code>（Seerr）または <code translate="no" v-pre>/api/v3</code>（Radarr、Sonarr）も受け付けます。</td>
+<td><code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code> 用です。サービスの HTTP(S) ベース URL を指定します。認証情報、クエリ、フラグメントは含めないでください。URL のベースに加えて、末尾の <code translate="no" v-pre>/api/v1</code>（Seerr）や <code translate="no" v-pre>/api/v3</code>（Radarr、Sonarr）も受け付けます。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>api_key</code></td>
 <td>string</td>
 <td> </td>
-<td><code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code>：サービスの API キー。ヘッダーで送信され、URL に含まれることは決してなく、共有されるログや設定からは伏せられます。</td>
+<td><code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code> 用です。サービスの API キーを指定します。ヘッダーとして送信され、URL には含まれません。共有ログや設定の共有時には伏せ字になります。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>library_path</code></td>
 <td>string</td>
 <td><code translate="no" v-pre>mount_path</code> + <code translate="no" v-pre>/__magic__</code></td>
-<td><code translate="no" v-pre>radarr</code> と <code translate="no" v-pre>sonarr</code> のみ。*arr から見た zurg の <code translate="no" v-pre>__magic__</code> ディレクトリの場所です。例えば、コンテナが zurg を <code translate="no" v-pre>/data/zurg</code> にマウントしている場合は <code translate="no" v-pre>/data/zurg/__magic__</code> になります。その下にある映画やシリーズのフォルダは、<code translate="no" v-pre>__magic__</code> 内の同じ相対パスに配置されます。それ以外の場所にあるフォルダはスキップされます。絶対パスである必要があります。<code translate="no" v-pre>Z:\__magic__</code> のような Windows パスも使えます。zurg は、この値と、*arr から見た zurg ダウンロードクライアントのダウンロードフォルダの位置も比較し、インポートがコピーになってしまうレイアウトを検出すると報告します。詳しくは <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">sabnzbd.md</a> を参照してください。</td>
+<td><code translate="no" v-pre>radarr</code> と <code translate="no" v-pre>sonarr</code> のみです。*arr から見た zurg の <code translate="no" v-pre>__magic__</code> ディレクトリの場所を指定します。例えば、コンテナで zurg を <code translate="no" v-pre>/data/zurg</code> にマウントしている場合は <code translate="no" v-pre>/data/zurg/__magic__</code> です。その下にある映画や番組のフォルダは、<code translate="no" v-pre>__magic__</code> 内で同じ相対パスに配置されます。それ以外の場所にあるフォルダはスキップされます。絶対パスである必要があります。<code translate="no" v-pre>Z:\__magic__</code> のような Windows パスも使えます。zurg は、*arr から見た zurg ダウンロードクライアントのダウンロードフォルダの場所とも比較し、インポートがコピーになってしまうレイアウトを検出して報告します。詳しくは <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">sabnzbd.md</a> を参照してください。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>remove_after_grab</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>true</code></td>
-<td><code translate="no" v-pre>plex_watchlist</code> のみ。<code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code> では効果はありません。</td>
+<td><code translate="no" v-pre>plex_watchlist</code> のみです。<code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code> では効果がありません。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>only_new_items</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>true</code></td>
-<td><code translate="no" v-pre>plex_watchlist</code> のみ。<code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code> では効果はありません。これらのソースで求められているアイテムは、常に作業対象です。</td>
+<td><code translate="no" v-pre>plex_watchlist</code> のみです。<code translate="no" v-pre>seerr</code>、<code translate="no" v-pre>radarr</code>、<code translate="no" v-pre>sonarr</code> では効果がありません。これらのソースで求められている（wanted）アイテムは、常に処理対象です。</td>
 </tr>
 </tbody>
 </table>

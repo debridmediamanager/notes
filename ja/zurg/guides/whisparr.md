@@ -80,7 +80,7 @@ New-Item -ItemType Directory -Force Z:\__magic__\whisparr
 
 DMMのインデクサーにはアダルトカテゴリがないため、Whisparrでは別のインデクサーが必要です。Prowlarrでは、パブリックインデクサーの**Knaben**と**The Pirate Bay**はどちらも動作しました。**XXXClub**はCloudflareの背後にあり、CloudflareソルバーなしではProwlarrに追加できません。
 
-次に、Prowlarrの**Settings → Apps → + → Whisparr**でProwlarrとWhisparrを接続します。Whisparrのアドレスと APIキーは、Whisparrの**Settings → General**で確認できます。Prowlarrは、インデクサーをWhisparr自体に追加します。
+次に、Prowlarrの**Settings → Apps → + → Whisparr**でProwlarrとWhisparrを接続します。Whisparrのアドレスと APIキーは、Whisparrの**Settings → General**で確認できます。Prowlarrが自らインデクサーをWhisparrに追加します。
 
 zurgは、アカウントにすでにあるリリースだけを受け付けます（`cached_only`、デフォルトでオン）。zurgが拒否した場合、Whisparrは次の検索結果を取得します。
 

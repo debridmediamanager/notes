@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490059953">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490945363">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851490059953" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490945363" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490059953" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490945363" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490059953" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490945363" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -759,7 +759,7 @@ configuração pelo dashboard tem efeito sem precisar reiniciar. Os timestamps d
 <li>Pausas curtas durante uma janela de rate limit, em vez de dar erro. Dar erro nas leituras durante o cooldown curto transforma uma conta limitada numa tempestade de erros pelo VFS do rclone — waiters travados, leitores em D-state, um servidor de mídia travado — então segurar a leitura é a resposta mais barata. Classes de cooldown mais longas ainda falham rápido.</li>
 <li>Contabilidade de banda por token, com os contadores zerados à meia-noite CET para bater com o reset diário de tráfego do Real-Debrid.</li>
 </ul>
-<h3 id="archives">Arquivos</h3>
+<h3 id="archives">Arquivos compactados</h3>
 <p><code translate="no" v-pre>internal/rarstream</code> analisa cabeçalhos RAR4, RAR5 e ZIP por meio de requisições de intervalo de bytes (HTTP 206), monta um mapa de chunks entre os volumes e reconstrói o conteúdo de um único arquivo na hora. <strong>Sem descompressão</strong>: só há suporte para dados armazenados (stored), que é o que os releases de scene usam. <code translate="no" v-pre>VolumeKey</code> e <code translate="no" v-pre>IsVolume</code> padronizam as muitas convenções de nomes de arquivos multipartes (<code translate="no" v-pre>.part001.rar</code>, <code translate="no" v-pre>.r00</code>, <code translate="no" v-pre>.rar</code>) que <code translate="no" v-pre>dav</code> e <code translate="no" v-pre>htmlindex</code> usam para juntar os volumes em uma única entrada. As listagens ficam em cache no torrent e são marcadas com o <code translate="no" v-pre>ListingVersion</code> do parser, então uma listagem produzida por um parser diferente é descartada em vez de ser servida.</p>
 <h3 id="strm">STRM</h3>
 <p><code translate="no" v-pre>internal/strmlink</code> codifica e assina a URL que um <code translate="no" v-pre>.strm</code> contém. O esquema só para Real-Debrid que ele substitui era seguro por acaso: a URL trazia o código de download de 13 caracteres do RD, então quem tinha a URL <em>era</em> a prova de autorização. Outros backends endereçam arquivos por ids trivialmente enumeráveis (<code translate="no" v-pre>torbox://17/3</code>), então o mesmo formato permitiria que qualquer um que alcançasse a porta gerasse URLs de CDN na conta ou gastasse as conexões do servidor de news. Um HMAC sobre um segredo em <code translate="no" v-pre>data/strm_secret</code> resolve isso: um token que o zurg não escreveu não é resolvido. O segredo precisa sobreviver ao processo: todo <code translate="no" v-pre>.strm</code> já escrito continua válido só enquanto a sua chave de assinatura existir.</p>

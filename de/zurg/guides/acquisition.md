@@ -21,11 +21,13 @@ acquisition:
   max_size_gb: 0          # a cap on a film or episode, and each episode of a season pack; 0, the default, is none
   max_season_size_gb: 0   # a cap on each season a pack holds; 0, the default, is none
   exclude_words: [DV, HDR10+]  # never take a release whose name says these
+  require_words: [REMUX]       # take only releases whose name says one of these
   prefer_words: [FraMeSToR]    # take a release whose name says these first, within its resolution
   audio_languages: [original]  # take only releases with this audio (any one), read from the streams
   subtitle_languages: [en]     # and with these subtitles
   concurrency: 8          # titles worked on at once (default 8, at most 200)
   indexer_concurrency: 3  # calls to one indexer at once (default 3, at most 16)
+  pause_while_streaming: false  # true holds new downloads while zurg is streaming
   indexers:
     - name: my-indexer
       url: https://indexer.example
@@ -67,11 +69,11 @@ acquisition:
       check_every_secs: 60
 ```
 
-Führe das auf einer zurg-Instanz mit einem `nzb`-Provider oder einem `torbox_nzb`-Account (TorBox Pro) aus, einem Debrid-Account, der Torrents annimmt, oder beides. NZBs von Newznab-Indexern landen in seinem `nzbs/`-Verzeichnis. Ein `torbox_nzb`-Account hat keine Newsserver, gegen die geprüft wird. Ein Abruf dort wird stattdessen danach geprüft, ob TorBox ihn geholt hat. Torrents von Torznab-Indexern gehen an einen Debrid-Account. Sie werden nur hinzugefügt, wenn dieser Account sie bereits gecacht hat. Ohne einen der beiden Account-Typen starten die Quellen nicht. Die Acquisition-Seite erklärt warum. Plex braucht den vorhandenen `plex_token`. Seerr braucht seine Base URL und seinen API-Key, unabhängig von allen Plex-Einstellungen in zurg. URL-Subpfade und URLs, die auf `/api/v1` enden, werden unterstützt. Radarr braucht seine Base URL (eine URL-Basis wie `/radarr` und ein abschließendes `/api/v3` sind in Ordnung), seinen API-Key aus **Settings > General** und `library_path`, wenn es zurgs Mount unter einem anderen Pfad sieht: siehe [Radarr-Verhalten](#radarr-behavior). Sonarr nimmt dieselben drei Einstellungen: siehe [Sonarr-Verhalten](#sonarr-behavior).
+Führe das auf einer zurg-Instanz aus, die einen `nzb`-Provider oder einen `torbox_nzb`-Account (TorBox Pro) hat, einen Debrid-Account, der Torrents annimmt, oder beides. NZBs von Newznab-Indexern landen in dessen `nzbs/`-Verzeichnis. Ein `torbox_nzb`-Account hat keine News-Server, gegen die geprüft werden könnte; ein Download dort wird daran geprüft, ob TorBox ihn abgerufen hat. Torrents von Torznab-Indexern gehen an einen Debrid-Account. Sie werden nur hinzugefügt, wenn dieser Account sie bereits gecacht hat. Ohne einen dieser beiden Account-Typen starten die Quellen nicht. Die Seite zur Akquise erklärt, warum. Plex braucht den vorhandenen `plex_token`. Seerr braucht seine Basis-URL und seinen API-Key, unabhängig von allen Plex-Einstellungen in zurg. URL-Unterpfade und URLs, die auf `/api/v1` enden, werden unterstützt. Radarr braucht seine Basis-URL (eine URL-Basis wie `/radarr` und ein abschließendes `/api/v3` sind in Ordnung), seinen API-Key aus **Settings > General** und `library_path`, wenn es den Mount von zurg unter einem anderen Pfad sieht: siehe [Radarr-Verhalten](#radarr-behavior). Sonarr nimmt dieselben drei Einstellungen entgegen: siehe [Sonarr-Verhalten](#sonarr-behavior).
 
-Beide werden beim Start von zurg gelesen, wie der Rest des Blocks. `indexer_concurrency` gilt für Suchen und NZB-Downloads zusammen, weil ein Indexer den Key drosselt und nicht den Endpunkt. Indexer-Keys werden oft geteilt. Drei Aufrufe pro Key haben sich bei Keys, die auch eine andere Anwendung bedienen, als sicher erwiesen.
+Beide werden beim Start von zurg gelesen, wie der Rest des Blocks. `indexer_concurrency` gilt für Suchen und NZB-Downloads gemeinsam, weil ein Indexer den Key drosselt und nicht den Endpunkt. Indexer-Keys werden oft geteilt, und drei Aufrufe pro Key haben sich bei Keys, die auch eine andere Anwendung bedienen, als sicher erwiesen.
 
-Namen und Seerr-URLs bitte stabil halten, denn sie identifizieren gespeicherte Warteschlangen. Das Rotieren eines Seerr-Keys behält seine Warteschlange. Nach dem Hinzufügen von Quellen oder dem Ändern ihrer URL oder Zugangsdaten zurg neu starten. Bestehende `watchlist:`- und `plex_watchlist_enabled`-Einstellungen funktionieren weiter über einen automatischen `plex-watchlist`-Adapter. Eine explizite `plex_watchlist`-Quelle hat Vorrang vor dem alten Enable-Schalter, auch wenn sie deaktiviert ist. Nur eine Plex-Quelle kann den konfigurierten Plex-Account nutzen. Gemeinsame Sucheinstellungen fallen auf `watchlist:` und dessen bestehende Standardwerte zurück. Nicht angegebene Indexer fallen auf die Watchlist-/Stremio-Indexer zurück.
+Halte Namen und Seerr-URLs stabil, da sie gespeicherte Warteschlangen identifizieren. Das Rotieren eines Seerr-Keys behält seine Warteschlange. Starte neu, nachdem du Quellen hinzugefügt oder deren URL oder Zugangsdaten geändert hast. Bestehende `watchlist:`- und `plex_watchlist_enabled`-Einstellungen funktionieren weiter über einen automatischen `plex-watchlist`-Adapter. Eine explizite `plex_watchlist`-Quelle hat Vorrang vor dem alten Aktivierungsschalter, auch wenn sie deaktiviert ist. Nur eine Plex-Quelle kann den konfigurierten Plex-Account verwenden. Gemeinsame Sucheinstellungen greifen auf `watchlist:` und dessen bestehende Standardwerte zurück; nicht angegebene Indexer greifen auf die Indexer von Watchlist/Stremio zurück.
 
 ## Releases nach Namen ausschließen {#excluding-releases-by-name}
 
@@ -87,6 +89,30 @@ Seerr, Radarr und Sonarr. Es gilt für Usenet- und Torrent-Ergebnisse gleicherma
 Release, das ausgeschlossen wird, wird nie geholt, gespeichert, einem Debrid-Konto hinzugefügt oder
 an Radarr oder Sonarr übergeben. Lass es weg, wenn du nichts ausschließen willst. zurg liest es beim
 Start, genau wie den Rest von `config.yml`.
+
+## Wörter im Release-Namen verlangen {#requiring-words-in-release-names}
+
+```yaml
+acquisition:
+  require_words: [REMUX]
+```
+
+Mit gesetztem `require_words` nimmt zurg nur Releases, deren Name mindestens eines dieser Wörter oder Ausdrücke enthält. Mit einem einzelnen Eintrag wie `REMUX` nimmt es nur Remuxes. Die Wörter werden wie bei `exclude_words` abgeglichen: ganze Wörter, unabhängig von Groß- und Kleinschreibung. Lässt du es weg, wird nichts vorausgesetzt.
+
+Es prüft die Namen bei automatischen Torrent- und Usenet-Suchen aus allen Quellen, und alle anderen Filter gelten weiterhin. Passt kein Release, bleibt der Titel auf der Wunschliste, und zurg sucht später erneut. Außerdem wird der Stream-Fallback für Filme deaktiviert. Ein Release, das du in DMM von Hand auswählst, wird auch ohne die Wörter übernommen.
+
+Setzt du es auf der Konfigurationsseite des Dashboards unter **Require Words**, gilt es ab der nächsten Suche. Nach einer manuellen Änderung von `config.yml` musst du zurg neu starten.
+
+## Downloads pausieren, während du schaust {#pausing-downloads-while-you-watch}
+
+```yaml
+acquisition:
+  pause_while_streaming: true
+```
+
+Schalte das ein, wenn neue Downloads die Wiedergabe stören. zurg startet dann keine neuen Beschaffungsaufträge, solange es gerade einen Film oder eine Episode ausliefert, und auch zehn Sekunden nach dem letzten Lesevorgang nicht. Die [Beschaffungsseite](#watching-it-work) zeigt **waiting for streaming to stop** neben den wartenden Titeln an. Warten zählt nicht als fehlgeschlagener Versuch.
+
+Die Option ist standardmäßig ausgeschaltet und betrifft Usenet und Torrents gleichermaßen. Starte zurg nach einer Änderung neu. Bereits laufende Aufträge werden fertiggestellt, und NZBs und Torrents, die du selbst zu zurg hinzufügst, werden weiterhin verarbeitet. Eine Veröffentlichung, die du in DMM mit **Send to zurg** auswählst, wartet wie jeder andere Auftrag. Auch ein Bibliotheksscan, der Dateien liest, kann die Warteschlange aufhalten. zurg kann Wiedergaben nicht erkennen, die nach einer Weiterleitung direkt an deinen Debrid-Anbieter gehen, daher wird dadurch nichts pausiert.
 
 ## Releases nach Namen bevorzugen {#preferring-releases-by-name}
 

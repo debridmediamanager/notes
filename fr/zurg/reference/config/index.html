@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490025197">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490906919">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851490025197" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490906919" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490025197" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490906919" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490025197" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851490025197" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490906919" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851490906919" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -1328,18 +1328,20 @@ watchlist:
       api_key: your-api-key</code></pre>
 </doc-codeblock></div>
 <h3 id="acquisition-sources">Sources d&#x27;acquisition</h3>
-<p><code translate="no" v-pre>acquisition.sources</code> liste les services pour lesquels zurg acquiert des fichiers, chacun sur la file partagée décrite dans <a href="../../guides/acquisition/">sources d&#x27;acquisition</a>. Les réglages de recherche (<code translate="no" v-pre>indexers</code>, <code translate="no" v-pre>quality</code>, <code translate="no" v-pre>prefer</code>, <code translate="no" v-pre>max_size_gb</code>, <code translate="no" v-pre>max_season_size_gb</code>) se trouvent à côté de <code translate="no" v-pre>sources</code> dans le bloc <code translate="no" v-pre>acquisition:</code> et reprennent les valeurs du bloc <code translate="no" v-pre>watchlist:</code> au-dessus lorsqu&#x27;ils ne sont pas définis. Seule l&#x27;option <code translate="no" v-pre>acquisition.quality</code> accepte aussi une liste de résolutions, comme <code translate="no" v-pre>[1080p, 4k]</code> : zurg garde alors une copie de chaque film de la wanted list de DMM à chacune de ces résolutions, tandis que les séries de cette liste et toutes les autres sources prennent la résolution la plus élevée de la liste comme unique <code translate="no" v-pre>quality</code>. Voir <a href="../../guides/acquisition/#a-copy-at-each-of-several-resolutions">une copie à chaque résolution</a>.</p>
-<p><code translate="no" v-pre>best_first</code> ne concerne que le bloc <code translate="no" v-pre>acquisition:</code> et est désactivé par défaut. Activé, il fait suivre à la première récupération d&#x27;une source <code translate="no" v-pre>radarr</code> ou <code translate="no" v-pre>sonarr</code> l&#x27;ordre de préférence du profil de qualité. La meilleure résolution autorisée passe en premier. Tout ce qui est égal ou supérieur au cutoff compte comme le cutoff. Si une release échoue, zurg descend dans le profil. Désactivé, un film prend la release autorisée la moins coûteuse à vérifier. Une série prend celle que <code translate="no" v-pre>quality</code> classe en premier. Le passage de mise à niveau vise ensuite le cutoff. La meilleure release est souvent un ensemble d&#x27;archives volumineux, si bien que le premier fichier arrive généralement plus tard. Voir <a href="../../guides/acquisition/#taking-the-profiles-best-first">prendre d&#x27;abord le meilleur du profil</a>.</p>
-<p><code translate="no" v-pre>exclude_words</code> (liste, vide par défaut) existe aussi et n&#x27;a pas de valeur de repli dans <code translate="no" v-pre>watchlist:</code>. Une release dont le nom contient l&#x27;un de ces mots n&#x27;est jamais prise, quelle que soit la source. La correspondance se fait sur le mot entier et ignore la casse, donc <code translate="no" v-pre>DV</code> ne capture pas <code translate="no" v-pre>DVDRip</code>. <code translate="no" v-pre>DV</code>, <code translate="no" v-pre>DoVi</code> et <code translate="no" v-pre>Dolby Vision</code> comptent pour un seul mot, de même que <code translate="no" v-pre>HDR10+</code> et <code translate="no" v-pre>HDR10Plus</code>. <code translate="no" v-pre>HDR10</code> et <code translate="no" v-pre>HDR10+</code> sont deux mots différents. Une entrée sans lettre ni chiffre est refusée au démarrage. Les règles complètes et leur combinaison avec les profils Radarr et Sonarr sont décrites dans <a href="../../guides/acquisition/#excluding-releases-by-name">exclure des releases par nom</a>.</p>
-<retype-table copy-text="| Option | Type | Default | Description |
+<p><code translate="no" v-pre>acquisition.sources</code> liste les services pour lesquels zurg acquiert du contenu, chacun sur la file partagée décrite dans <a href="../../guides/acquisition/">sources d&#x27;acquisition</a>. Les réglages de recherche (<code translate="no" v-pre>indexers</code>, <code translate="no" v-pre>quality</code>, <code translate="no" v-pre>prefer</code>, <code translate="no" v-pre>max_size_gb</code>, <code translate="no" v-pre>max_season_size_gb</code>) se trouvent à côté de <code translate="no" v-pre>sources</code> dans le bloc <code translate="no" v-pre>acquisition:</code> et reprennent les valeurs du bloc <code translate="no" v-pre>watchlist:</code> ci-dessus s&#x27;ils ne sont pas définis. Seul <code translate="no" v-pre>acquisition.quality</code> accepte aussi une liste de résolutions, comme <code translate="no" v-pre>[1080p, 4k]</code> : zurg garde alors une copie de chaque film de la liste de souhaits DMM à chacune de ces résolutions, tandis que les séries de cette liste, et toutes les autres sources, prennent la résolution la plus élevée de la liste comme unique <code translate="no" v-pre>quality</code>. Voir <a href="../../guides/acquisition/#a-copy-at-each-of-several-resolutions">une copie à chacune de plusieurs résolutions</a>.</p>
+<p><code translate="no" v-pre>best_first</code> appartient uniquement au bloc <code translate="no" v-pre>acquisition:</code> et est désactivé par défaut. Activé, il fait suivre à la première prise d&#x27;une source <code translate="no" v-pre>radarr</code> ou <code translate="no" v-pre>sonarr</code> l&#x27;ordre de préférence du profil de qualité. La meilleure résolution autorisée passe en premier. Tout ce qui est au niveau du cutoff ou au-dessus compte comme le cutoff. Quand une release échoue, zurg descend dans le profil. Désactivé, un film prend la release autorisée la moins coûteuse à vérifier, et une série prend celle que <code translate="no" v-pre>quality</code> classe en premier. La passe de mise à niveau vise ensuite le cutoff. La meilleure release est plus souvent un gros ensemble d&#x27;archives, donc le premier fichier arrive généralement plus tard. Voir <a href="../../guides/acquisition/#taking-the-profiles-best-first">prendre d&#x27;abord le meilleur du profil</a>.</p>
+<p><code translate="no" v-pre>exclude_words</code> (liste, vide par défaut) se trouve aussi là et n&#x27;a aucune valeur de repli dans le bloc <code translate="no" v-pre>watchlist:</code>. Une release dont le nom contient l&#x27;un de ces mots n&#x27;est jamais prise, quelle que soit la source. La correspondance se fait par mot entier et ignore la casse, donc <code translate="no" v-pre>DV</code> ne capture pas <code translate="no" v-pre>DVDRip</code>. <code translate="no" v-pre>DV</code>, <code translate="no" v-pre>DoVi</code> et <code translate="no" v-pre>Dolby Vision</code> comptent pour un seul mot, de même que <code translate="no" v-pre>HDR10+</code> et <code translate="no" v-pre>HDR10Plus</code>. <code translate="no" v-pre>HDR10</code> et <code translate="no" v-pre>HDR10+</code> sont des mots différents. Une entrée sans lettre ni chiffre est refusée au démarrage. Les règles complètes et leur combinaison avec les profils Radarr et Sonarr sont décrites dans <a href="../../guides/acquisition/#excluding-releases-by-name">exclure des releases par nom</a>.</p>
+<p><code translate="no" v-pre>require_words</code> (liste, vide par défaut) fait l&#x27;inverse : une prise automatique ne retient qu&#x27;une release dont le nom contient au moins un de ces mots, avec la même correspondance. Pour les remux uniquement, définissez <code translate="no" v-pre>require_words: [REMUX]</code>. Cela désactive aussi le repli sur le flux pour les films. <strong>Require Words</strong> sur le tableau de bord le modifie dès la recherche suivante, sans redémarrage. Voir <a href="../../guides/acquisition/#requiring-words-in-release-names">exiger des mots dans les noms de release</a>.</p>
+<p><code translate="no" v-pre>pause_while_streaming</code> (booléen, <code translate="no" v-pre>false</code> par défaut) ne démarre aucune nouvelle tâche d&#x27;acquisition pendant que zurg diffuse un film ou un épisode, ni pendant dix secondes après la dernière lecture. Les tâches déjà en cours se terminent. <strong>Nécessite un redémarrage.</strong> Voir <a href="../../guides/acquisition/#pausing-downloads-while-you-watch">suspendre les téléchargements pendant que vous regardez</a>.</p>
+<retype-table copy-text="| Option | Type | Défaut | Description |
 |--------|------|---------|-------------|
-| `name` | string | obligatoire | Lettres, chiffres, `_` et `-`, unique. Identifie la file sauvegardée de la source, gardez-le stable. |
-| `type` | string | obligatoire | `plex_watchlist`, `seerr`, `radarr` ou `sonarr`. |
-| `enabled` | bool | `false` | Une source désactivée reste dans le fichier mais n'est pas interrogée. Une source `radarr` ou `sonarr` désactivée est toujours lue, en lecture seule, par la [vue des doublons](../guides/acquisition.md#finding-duplicate-releases) de la page de gestion. |
+| `name` | string | requis | Lettres, chiffres, `_` et `-`, unique. Identifie la file sauvegardée de la source, donc gardez-le stable. |
+| `type` | string | requis | `plex_watchlist`, `seerr`, `radarr` ou `sonarr`. |
+| `enabled` | bool | `false` | Une source désactivée reste dans le fichier et n'est pas interrogée. Une source `radarr` ou `sonarr` désactivée est toujours lue, en lecture seule, par la [vue des doublons](../guides/acquisition.md#finding-duplicate-releases) de la page de gestion. |
 | `check_every_secs` | int | `60` | Fréquence d'interrogation de la source. |
-| `url` | string | | `seerr`, `radarr` et `sonarr` : l'URL de base HTTP(S) du service, sans identifiants, requête ni fragment. Une URL de base et un `/api/v1` (Seerr) ou `/api/v3` (Radarr, Sonarr) en fin d'URL sont acceptés. |
+| `url` | string | | `seerr`, `radarr` et `sonarr` : l'URL de base HTTP(S) du service, sans identifiants, requête ni fragment. Une base d'URL et un `/api/v1` final (Seerr) ou `/api/v3` (Radarr, Sonarr) sont acceptés. |
 | `api_key` | string | | `seerr`, `radarr` et `sonarr` : la clé API du service. Elle est envoyée dans un en-tête, jamais dans une URL, et masquée dans les journaux et configurations partagés. |
-| `library_path` | string | `mount_path` + `/__magic__` | `radarr` et `sonarr` uniquement : l'emplacement où le \*arr voit le dossier `__magic__` de zurg, par exemple `/data/zurg/__magic__` pour un conteneur qui monte zurg sur `/data/zurg`. Un dossier de film ou de série placé dessous est rangé au même chemin relatif dans `__magic__` ; un dossier ailleurs est ignoré. Doit être absolu ; les chemins Windows comme `Z:\__magic__` sont acceptés. zurg compare aussi cette valeur à l'emplacement où le \*arr voit le dossier de téléchargement d'un client de téléchargement zurg, et signale toute disposition qui transforme les imports en copies ; voir [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders). |
+| `library_path` | string | `mount_path` + `/__magic__` | `radarr` et `sonarr` uniquement : là où l'\*arr voit le dossier `__magic__` de zurg, par exemple `/data/zurg/__magic__` pour un conteneur qui monte zurg sur `/data/zurg`. Un dossier de film ou de série placé dessous est mis au même chemin relatif dans `__magic__` ; un dossier ailleurs est ignoré. Doit être absolu ; les chemins Windows comme `Z:\__magic__` sont acceptés. zurg compare aussi ce chemin à l'endroit où l'\*arr voit le dossier de téléchargement d'un client de téléchargement zurg, et signale une disposition qui transforme les imports en copies ; voir [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders). |
 | `remove_after_grab` | bool | `true` | `plex_watchlist` uniquement ; sans effet pour `seerr`, `radarr` et `sonarr`. |
 | `only_new_items` | bool | `true` | `plex_watchlist` uniquement ; sans effet pour `seerr`, `radarr` et `sonarr`, dont les éléments demandés sont toujours traités. |">
 <div class="table-wrapper scrollbar overflow-hidden">
@@ -1348,7 +1350,7 @@ watchlist:
 <tr>
 <th>Option</th>
 <th>Type</th>
-<th>Default</th>
+<th>Défaut</th>
 <th>Description</th>
 </tr>
 </thead>
@@ -1356,20 +1358,20 @@ watchlist:
 <tr>
 <td><code translate="no" v-pre>name</code></td>
 <td>string</td>
-<td>obligatoire</td>
-<td>Lettres, chiffres, <code translate="no" v-pre>_</code> et <code translate="no" v-pre>-</code>, unique. Identifie la file sauvegardée de la source, gardez-le stable.</td>
+<td>requis</td>
+<td>Lettres, chiffres, <code translate="no" v-pre>_</code> et <code translate="no" v-pre>-</code>, unique. Identifie la file sauvegardée de la source, donc gardez-le stable.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>type</code></td>
 <td>string</td>
-<td>obligatoire</td>
+<td>requis</td>
 <td><code translate="no" v-pre>plex_watchlist</code>, <code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> ou <code translate="no" v-pre>sonarr</code>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>enabled</code></td>
 <td>bool</td>
 <td><code translate="no" v-pre>false</code></td>
-<td>Une source désactivée reste dans le fichier mais n&#x27;est pas interrogée. Une source <code translate="no" v-pre>radarr</code> ou <code translate="no" v-pre>sonarr</code> désactivée est toujours lue, en lecture seule, par la <a href="../../guides/acquisition/#finding-duplicate-releases">vue des doublons</a> de la page de gestion.</td>
+<td>Une source désactivée reste dans le fichier et n&#x27;est pas interrogée. Une source <code translate="no" v-pre>radarr</code> ou <code translate="no" v-pre>sonarr</code> désactivée est toujours lue, en lecture seule, par la <a href="../../guides/acquisition/#finding-duplicate-releases">vue des doublons</a> de la page de gestion.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>check_every_secs</code></td>
@@ -1381,7 +1383,7 @@ watchlist:
 <td><code translate="no" v-pre>url</code></td>
 <td>string</td>
 <td> </td>
-<td><code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> et <code translate="no" v-pre>sonarr</code> : l&#x27;URL de base HTTP(S) du service, sans identifiants, requête ni fragment. Une URL de base et un <code translate="no" v-pre>/api/v1</code> (Seerr) ou <code translate="no" v-pre>/api/v3</code> (Radarr, Sonarr) en fin d&#x27;URL sont acceptés.</td>
+<td><code translate="no" v-pre>seerr</code>, <code translate="no" v-pre>radarr</code> et <code translate="no" v-pre>sonarr</code> : l&#x27;URL de base HTTP(S) du service, sans identifiants, requête ni fragment. Une base d&#x27;URL et un <code translate="no" v-pre>/api/v1</code> final (Seerr) ou <code translate="no" v-pre>/api/v3</code> (Radarr, Sonarr) sont acceptés.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>api_key</code></td>
@@ -1393,7 +1395,7 @@ watchlist:
 <td><code translate="no" v-pre>library_path</code></td>
 <td>string</td>
 <td><code translate="no" v-pre>mount_path</code> + <code translate="no" v-pre>/__magic__</code></td>
-<td><code translate="no" v-pre>radarr</code> et <code translate="no" v-pre>sonarr</code> uniquement : l&#x27;emplacement où le *arr voit le dossier <code translate="no" v-pre>__magic__</code> de zurg, par exemple <code translate="no" v-pre>/data/zurg/__magic__</code> pour un conteneur qui monte zurg sur <code translate="no" v-pre>/data/zurg</code>. Un dossier de film ou de série placé dessous est rangé au même chemin relatif dans <code translate="no" v-pre>__magic__</code> ; un dossier ailleurs est ignoré. Doit être absolu ; les chemins Windows comme <code translate="no" v-pre>Z:\__magic__</code> sont acceptés. zurg compare aussi cette valeur à l&#x27;emplacement où le *arr voit le dossier de téléchargement d&#x27;un client de téléchargement zurg, et signale toute disposition qui transforme les imports en copies ; voir <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">sabnzbd.md</a>.</td>
+<td><code translate="no" v-pre>radarr</code> et <code translate="no" v-pre>sonarr</code> uniquement : là où l&#x27;*arr voit le dossier <code translate="no" v-pre>__magic__</code> de zurg, par exemple <code translate="no" v-pre>/data/zurg/__magic__</code> pour un conteneur qui monte zurg sur <code translate="no" v-pre>/data/zurg</code>. Un dossier de film ou de série placé dessous est mis au même chemin relatif dans <code translate="no" v-pre>__magic__</code> ; un dossier ailleurs est ignoré. Doit être absolu ; les chemins Windows comme <code translate="no" v-pre>Z:\__magic__</code> sont acceptés. zurg compare aussi ce chemin à l&#x27;endroit où l&#x27;*arr voit le dossier de téléchargement d&#x27;un client de téléchargement zurg, et signale une disposition qui transforme les imports en copies ; voir <a href="../../guides/sonarr-radarr/#one-volume-for-the-download-folder-and-the-root-folders">sabnzbd.md</a>.</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>remove_after_grab</code></td>

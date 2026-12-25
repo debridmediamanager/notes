@@ -395,23 +395,27 @@ watchlist:
 
 ### 获取来源 {#acquisition-sources}
 
-`acquisition.sources` 列出了 zurg 为之获取内容的服务，每个服务都使用 [acquisition sources](../guides/acquisition.md) 中描述的共享队列。搜索设置（`indexers`、`quality`、`prefer`、`max_size_gb`、`max_season_size_gb`）和 `sources` 一起放在 `acquisition:` 块中，缺省时回退到上面的 `watchlist:` 块。只有 `acquisition.quality` 还接受分辨率列表，例如 `[1080p, 4k]`：这时 zurg 会为 DMM 想看列表中的每部电影在每个分辨率下各保留一份副本，而列表中的剧集以及其他所有来源，都会取列表中最高的分辨率作为它们唯一的 `quality`。参见 [同一部电影保留多个分辨率的副本](../guides/acquisition.md#a-copy-at-each-of-several-resolutions)。
+`acquisition.sources` 列出 zurg 为之获取内容的服务,每个服务都使用[获取来源](../guides/acquisition.md)中所述的共享队列。搜索设置(`indexers`、`quality`、`prefer`、`max_size_gb`、`max_season_size_gb`)与 `acquisition:` 块中的 `sources` 并列,未设置时回退到上面的 `watchlist:` 块。只有 `acquisition.quality` 还可以接受分辨率列表,例如 `[1080p, 4k]`:此时 zurg 会为 DMM Wanted 列表上的每部电影在每个分辨率下各保留一份副本,而该列表上的剧集以及其他所有来源,则取列表中最高的分辨率作为唯一的 `quality`。参见[每个分辨率保留一份副本](../guides/acquisition.md#a-copy-at-each-of-several-resolutions)。
 
-`best_first` 只属于 `acquisition:` 块，默认关闭。开启后，`radarr` 或 `sonarr` 来源的首次抓取会按照质量配置文件的偏好顺序进行。允许的最佳分辨率优先。达到或超过截止线的都算作截止线。当某个发布失败时，zurg 会沿着配置文件往下移。关闭时，电影会选取允许的、检查成本最低的发布。剧集则选取 `quality` 排名最靠前的那个。之后升级流程会朝截止线推进。最佳发布通常是体积很大的压缩包集，所以第一个文件往往会来得更晚。参见 [优先抓取配置文件中的最佳版本](../guides/acquisition.md#taking-the-profiles-best-first)。
+`best_first` 只属于 `acquisition:` 块,默认关闭。开启后,`radarr` 或 `sonarr` 来源的首次抓取会按照质量配置文件的偏好顺序进行。允许的最佳分辨率优先。达到或超过截止线的版本都视为截止线。某个版本失败时,zurg 会沿着配置文件向下尝试。关闭时,电影会取允许的版本中检查成本最低的那个;剧集则取 `quality` 排名最靠前的那个。之后的升级过程会朝截止线推进。最佳版本更常是较大的压缩包集合,因此第一个文件可能到得更晚。参见[优先获取配置文件的最佳版本](../guides/acquisition.md#taking-the-profiles-best-first)。
 
-`exclude_words`（列表，默认为空）也在这里，并且没有 watchlist 回退。名称中包含其中任一词的发布永远不会被抓取，无论来自哪个来源。匹配按整词进行且不区分大小写，所以 `DV` 不会匹配 `DVDRip`。`DV`、`DoVi` 和 `Dolby Vision` 算作同一个词，`HDR10+` 和 `HDR10Plus` 也是。`HDR10` 与 `HDR10+` 是不同的词。不含任何字母或数字的条目会在启动时被拒绝。完整规则以及它们与 Radarr 和 Sonarr 配置文件的组合方式，参见 [按名称排除发布](../guides/acquisition.md#excluding-releases-by-name)。
+`exclude_words`(列表,默认为空)同样位于这里,没有 watchlist 回退。名称中含有这些词的版本,从任何来源都不会被获取。匹配以完整单词为单位且不区分大小写,因此 `DV` 不会匹配 `DVDRip`。`DV`、`DoVi` 和 `Dolby Vision` 视为同一个词,`HDR10+` 和 `HDR10Plus` 也视为同一个词。`HDR10` 与 `HDR10+` 是不同的词。不含任何字母或数字的条目会在启动时被拒绝。完整规则以及它们与 Radarr 和 Sonarr 配置文件的组合方式,参见[按名称排除版本](../guides/acquisition.md#excluding-releases-by-name)。
+
+`require_words`(列表,默认为空)则相反:自动抓取只会接受名称中至少含有其中一个词的版本,匹配方式相同。若只想要 remux,可设置 `require_words: [REMUX]`。它还会关闭电影的流媒体回退。仪表盘上的 **Require Words** 会从下一次搜索起生效,无需重启。参见[在版本名称中要求特定词](../guides/acquisition.md#requiring-words-in-release-names)。
+
+`pause_while_streaming`(布尔值,默认 `false`)会在 zurg 正在播放某部电影或某集,或最后一次读取后的十秒内,不启动任何新的获取任务。已在运行的任务会继续完成。**需要重启。**参见[观看时暂停下载](../guides/acquisition.md#pausing-downloads-while-you-watch)。
 
 | 选项 | 类型 | 默认值 | 说明 |
 |--------|------|---------|-------------|
-| `name` | string | 必填 | 字母、数字、`_` 和 `-`，且唯一。用于标识该来源保存的队列，因此请保持稳定。 |
-| `type` | string | 必填 | `plex_watchlist`、`seerr`、`radarr` 或 `sonarr`。 |
-| `enabled` | bool | `false` | 禁用的来源会保留在文件中，但不会被轮询。禁用的 `radarr` 或 `sonarr` 来源仍会被只读地读取，供管理页面的[重复项视图](../guides/acquisition.md#finding-duplicate-releases)使用。 |
-| `check_every_secs` | int | `60` | 轮询该来源的频率。 |
-| `url` | string | | `seerr`、`radarr` 和 `sonarr`：服务的 HTTP(S) 基础 URL，不含凭据、查询参数或片段。可以接受 URL 基础加尾部的 `/api/v1`（Seerr）或 `/api/v3`（Radarr、Sonarr）。 |
-| `api_key` | string | | `seerr`、`radarr` 和 `sonarr`：服务的 API 密钥。以请求头发送，绝不放在 URL 中，并会在共享的日志和配置中隐去。 |
-| `library_path` | string | `mount_path` + `/__magic__` | 仅适用于 `radarr` 和 `sonarr`：\*arr 看到 zurg 的 `__magic__` 目录的位置，例如容器将 zurg 挂载在 `/data/zurg` 时，对应路径为 `/data/zurg/__magic__`。位于其下的电影或剧集文件夹会被放到 `__magic__` 中相同的相对路径下；位于其他位置的文件夹会被跳过。必须是绝对路径；诸如 `Z:\__magic__` 之类的 Windows 路径也可接受。zurg 还会将其与 \*arr 看到的 zurg 下载客户端下载文件夹的位置进行比较，并报告会导致导入变成复制的布局；参见 [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders)。 |
-| `remove_after_grab` | bool | `true` | 仅适用于 `plex_watchlist`；对 `seerr`、`radarr` 和 `sonarr` 无效。 |
-| `only_new_items` | bool | `true` | 仅适用于 `plex_watchlist`；对 `seerr`、`radarr` 和 `sonarr` 无效，它们的想看项目始终都是需要处理的。 |
+| `name` | 字符串 | 必填 | 由字母、数字、`_` 和 `-` 组成,且唯一。用于标识该来源已保存的队列,因此请保持稳定。 |
+| `type` | 字符串 | 必填 | `plex_watchlist`、`seerr`、`radarr` 或 `sonarr`。 |
+| `enabled` | 布尔值 | `false` | 禁用的来源会保留在文件中,但不会被轮询。禁用的 `radarr` 或 `sonarr` 来源仍会被只读地读取,用于管理页面的[重复版本视图](../guides/acquisition.md#finding-duplicate-releases)。 |
+| `check_every_secs` | 整数 | `60` | 轮询该来源的频率。 |
+| `url` | 字符串 | | `seerr`、`radarr` 和 `sonarr`:服务的 HTTP(S) 基础 URL,不含凭据、查询参数或片段。可以接受 URL base(路径前缀)以及结尾的 `/api/v1`(Seerr)或 `/api/v3`(Radarr、Sonarr)。 |
+| `api_key` | 字符串 | | `seerr`、`radarr` 和 `sonarr`:服务的 API 密钥。以请求头发送,绝不放在 URL 中,并会从共享的日志和配置中隐去。 |
+| `library_path` | 字符串 | `mount_path` + `/__magic__` | 仅适用于 `radarr` 和 `sonarr`:指明 \*arr 看到的 zurg `__magic__` 目录的位置,例如容器将 zurg 挂载在 `/data/zurg` 时为 `/data/zurg/__magic__`。该目录下的电影或剧集文件夹会以相同的相对路径放置在 `__magic__` 内;位于其他位置的文件夹会被跳过。必须是绝对路径;Windows 路径如 `Z:\__magic__` 也可接受。zurg 还会将其与 \*arr 看到的 zurg 下载客户端下载文件夹的位置进行比对,并报告会导致导入变成复制的目录布局;参见 [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders)。 |
+| `remove_after_grab` | 布尔值 | `true` | 仅适用于 `plex_watchlist`;对 `seerr`、`radarr` 和 `sonarr` 无效。 |
+| `only_new_items` | 布尔值 | `true` | 仅适用于 `plex_watchlist`;对 `seerr`、`radarr` 和 `sonarr` 无效,因为它们的待获取条目始终需要处理。 |
 
 ```yaml
 acquisition:
