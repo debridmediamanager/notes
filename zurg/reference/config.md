@@ -451,6 +451,10 @@ watchlist:
 
 `exclude_words` (list, default empty) sits there too and has no watchlist fallback. A release whose name has one of these words is never taken, from any source. Matching is by whole word and ignores case, so `DV` does not catch `DVDRip`. `DV`, `DoVi` and `Dolby Vision` count as one word, and so do `HDR10+` and `HDR10Plus`. `HDR10` and `HDR10+` are different words. An entry with no letter or digit is refused at startup. The full rules and how they combine with Radarr and Sonarr profiles are in [excluding releases by name](../guides/acquisition.md#excluding-releases-by-name).
 
+`require_words` (list, default empty) is the opposite: an automatic grab takes only a release whose name has at least one of these words, matched the same way. For remuxes only, set `require_words: [REMUX]`. It also turns off the movie stream fallback. **Require Words** on the Dashboard changes it from the next search on, without a restart. See [requiring words in release names](../guides/acquisition.md#requiring-words-in-release-names).
+
+`pause_while_streaming` (bool, default `false`) starts no new acquisition jobs while zurg is serving a film or episode, or for ten seconds after the last read. Jobs already running finish. **Needs a restart.** See [pausing downloads while you watch](../guides/acquisition.md#pausing-downloads-while-you-watch).
+
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `name` | string | required | Letters, digits, `_` and `-`, unique. Identifies the source's saved queue, so keep it stable. |
