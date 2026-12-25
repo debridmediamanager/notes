@@ -2,9 +2,22 @@
 label: TorBox limits
 icon: meter
 order: 35
+title: "TorBox limits: active slots, torrent size and API rate"
+description: "TorBox limits by plan: 1, 3, 5 or 10 active slots, 10 GB to 1 TB per torrent, 300 API calls a minute and the monthly fair use floors. Plus how zurg stays inside them."
 ---
 
 # TorBox limits and how zurg adapts to them
+
+| Plan | Active slots | Largest torrent | Fair use, at least |
+|---|---|---|---|
+| Free | 1 | 10 GB | 5 TB a month |
+| Essential | 3 | 200 GB | 10 TB a month |
+| Standard | 5 | 200 GB | 20 TB a month |
+| Pro | 10 | 1 TB | 30 TB a month |
+
+A slot is taken while a torrent downloads or seeds. [TorBox says](https://support.torbox.app/en/articles/9836418-account-restrictions) releases it already has cached don't use one, and downloads past your limit wait in a queue. 10 slots is the most any plan has. Slots limit downloads, not how many videos you can play. Apps also share 300 API calls a minute.
+
+The rest of this page is the detail: every limit, where the figure comes from and what zurg does about it.
 
 zurg's library behaviour grew around Real-Debrid's constraints. TorBox's are
 different in kind, not just in magnitude, and driving it like Real-Debrid gets
@@ -200,8 +213,8 @@ does, via `TORBOX_CDN_EDGE`), so the ceiling below is what applies here.
 |---|---|---|---|---|
 | Free | 1 | none | 10 GB | 1 add/24h, 10 adds/month, no private torrents |
 | Essential | 3 | — | 200 GB | no cooldown, unlimited cached adds |
-| Standard | 5 | 2 weeks | — | |
-| Pro | 10 | 30 days | — | 30 day expiry |
+| Standard | 5 | 2 weeks | 200 GB | |
+| Pro | 10 | 30 days | 1 TB | 30 day expiry |
 
 Source: [Account Restrictions](https://support.torbox.app/en/articles/9836418-account-restrictions).
 

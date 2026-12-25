@@ -2,7 +2,8 @@
 label: Sonarr & Radarr for torrents
 icon: download
 order: 80
-description: "Use zurg as the qBittorrent download client in Sonarr and Radarr, so torrent grabs land on your debrid account and import from the mount."
+title: "Sonarr and Radarr with Real-Debrid or TorBox torrents"
+description: "Connect Sonarr and Radarr to Real-Debrid, TorBox or another debrid service. zurg acts as qBittorrent, so grabs go to your account and import without a download."
 ---
 
 # Sonarr and Radarr with torrents, step by step

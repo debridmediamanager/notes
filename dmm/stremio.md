@@ -2,7 +2,8 @@
 label: DMM in Stremio
 icon: play
 order: 90
-description: "How to watch what you find on Debrid Media Manager in Stremio with the DMM Cast addon, and what to do when it goes wrong."
+title: "DMM Cast: the Debrid Media Manager addon for Stremio"
+description: "Set up the DMM Cast addon to play what you find on Debrid Media Manager in Stremio, with Real-Debrid, TorBox and more. Plus what to do when it goes wrong."
 ---
 
 # Use DMM in Stremio with DMM Cast

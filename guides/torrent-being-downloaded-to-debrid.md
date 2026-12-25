@@ -2,7 +2,8 @@
 label: Stremio download message
 icon: download
 order: 50
-description: "What the green 'Torrent is being downloaded to debrid...' screen in Stremio means, how long it takes and what to do about it."
+title: "Torrent is being downloaded to debrid: meaning and fix"
+description: "The release you picked in Stremio isn't cached yet, so your debrid service is downloading it. How long that takes, and how to pick a cached result instead."
 ---
 
 # What "Torrent is being downloaded to debrid" means
