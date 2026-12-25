@@ -45,7 +45,9 @@ jobs:
         run: bash checks/test_keep_translations.sh
 
       - name: Translator self-test
-        run: python3 i18n/test_translate.py
+        run: |
+          python3 i18n/test_translate.py
+          python3 i18n/test_indexnow.py
 
       # Translates the English sections that changed and builds English plus every language into .retype.
       # Text that cannot be translated stays English for now (exit 3, a warning); if the Claude API itself fails
@@ -70,6 +72,7 @@ jobs:
         run: |
           git fetch -q origin retype
           git worktree add -q /tmp/site origin/retype
+          python3 i18n/indexnow.py changed --site .retype --old /tmp/site --host notes.debridmediamanager.com > "$RUNNER_TEMP/changed.txt"
           rsync -a --delete --exclude .git .retype/ /tmp/site/
           touch /tmp/site/.nojekyll
           cd /tmp/site
@@ -105,6 +108,10 @@ jobs:
           [ "$state" = deploy:success ] || { echo "::error::Cloudflare Pages did not deploy $SHA in 20 minutes"; exit 1; }
           curl -fsS -X POST "$api/zones/$ZONE/purge_cache" -H "$auth" -H "Content-Type: application/json" \
             --data '{"hosts":["notes.debridmediamanager.com"]}' | jq -e .success
+
+      - name: Tell Bing and other IndexNow search engines what changed
+        if: steps.publish.outputs.sha != ''
+        run: python3 i18n/indexnow.py send --host notes.debridmediamanager.com < "$RUNNER_TEMP/changed.txt"
 
       - name: Report text left in English
         if: steps.build.outputs.code == '3' || steps.build.outputs.code == '4'

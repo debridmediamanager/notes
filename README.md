@@ -30,6 +30,10 @@ A page says what it is about in its front matter: `label` is the sidebar name, `
 previews show (add one when the heading alone means nothing elsewhere, like "TorBox") and `description` one or two
 sentences of 60 to 170 characters. Without a description Retype takes the first paragraph.
 
+After each publish `i18n/indexnow.py` tells Bing and the other IndexNow search engines which pages changed. It compares
+titles, descriptions and text with the site that is live, so a new menu entry does not report every page. The key file
+`48332078b64b13f9fcae6073dd384e45.txt` is public on purpose. A failed report is a warning and never stops a publish.
+
 ## Translations
 
 Write English only. Every push to `main` translates what changed into Chinese, Spanish, Arabic, Indonesian,
