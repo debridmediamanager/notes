@@ -8,10 +8,10 @@
 
 | 必要なもの | 理由 |
 |---|---|
-| rex をセットアップして Plex アカウントに追加済みであること([Plex アカウントに追加する](any-source.md#step-3-add-it-to-a-plex-account)を参照) | Kometa はライブラリを編集しますが、それができるのは rex が登録されているアカウントだけです。どのアカウントにも登録されていない rex は誰にも使われません |
-| rex nightly **2026.10.24 以降** | [rex の Updating セクション](any-source.md#updating)の手順で更新してください |
-| rex にアクセスできる任意のマシンの Docker | Kometa はコンテナとして動きます。Kometa の公式ドキュメントには[その他のインストール方法](https://kometa.wiki/en/latest/kometa/install/overview/)も載っています |
-| 無料の TMDb API キー | rex には不要ですが、Kometa 自身が必要とします。themoviedb.org の **Settings → API** から作成できます。手順は [TMDb の getting started ページ](https://developer.themoviedb.org/docs/getting-started)に書かれています |
+| rex をセットアップして Plex アカウントに追加済み（[Plex アカウントに追加する](any-source.md#step-3-add-it-to-a-plex-account) の通り） | Kometa はライブラリを編集するため、rex が登録されているアカウントだけがそれを行えます。アカウントに紐付いていない rex は誰にも使われません |
+| rex nightly **2026.10.24 以降** | [rex の Updating セクション](any-source.md#updating) の通りに更新してください |
+| rex にアクセスできる任意のマシンの Docker | Kometa はコンテナとして動きます。その他のインストール方法は [Kometa 公式ドキュメント](https://kometa.wiki/en/latest/kometa/install/) を参照してください |
+| 無料の TMDb API キー | rex には不要ですが、Kometa 自身が必要とします。themoviedb.org の **Settings → API** で作成できます。手順は [TMDb の getting started ページ](https://developer.themoviedb.org/docs/getting-started) に書かれています |
 
 ## 1. rex のトークンを取得 {#1-get-rexs-token}
 

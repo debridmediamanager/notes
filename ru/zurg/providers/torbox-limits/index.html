@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851487127720">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490071817">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
 
     <!-- Primary Meta Tags -->
-    <title>Лимиты TorBox и как zurg к ним адаптируется | DMM + zurg + rex</title>
-    <meta name="title" content="Лимиты TorBox и как zurg к ним адаптируется | DMM + zurg + rex">
-    <meta name="description" content="zurg-ын библиотечное поведение выросло вокруг ограничений Real-Debrid. У TorBox ограничения другие по своей природе, а не только по масштабу, и если работать с ним так же, как с Real-Debrid, аккаунт получает rate limit уже через несколько секунд после первого сканирования библиотеки.">
+    <title>Ограничения TorBox: активные слоты, размер торрента и частота запросов к API | DMM + zurg + rex</title>
+    <meta name="title" content="Ограничения TorBox: активные слоты, размер торрента и частота запросов к API | DMM + zurg + rex">
+    <meta name="description" content="Ограничения TorBox по тарифам: 1, 3, 5 или 10 активных слотов, от 10 ГБ до 1 ТБ на торрент, 300 запросов к API в минуту и ежемесячные пороги честного использования.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/">
@@ -22,16 +22,16 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/">
-    <meta property="og:title" content="Лимиты TorBox и как zurg к ним адаптируется">
-    <meta property="og:description" content="zurg-ын библиотечное поведение выросло вокруг ограничений Real-Debrid. У TorBox ограничения другие по своей природе, а не только по масштабу, и если работать с ним так же, как с Real-Debrid, аккаунт получает rate limit уже через несколько секунд после первого сканирования библиотеки.">
+    <meta property="og:title" content="Ограничения TorBox: активные слоты, размер торрента и частота запросов к API">
+    <meta property="og:description" content="Ограничения TorBox по тарифам: 1, 3, 5 или 10 активных слотов, от 10 ГБ до 1 ТБ на торрент, 300 запросов к API в минуту и ежемесячные пороги честного использования.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="ru_RU">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/">
-    <meta name="twitter:title" content="Лимиты TorBox и как zurg к ним адаптируется">
-    <meta name="twitter:description" content="zurg-ын библиотечное поведение выросло вокруг ограничений Real-Debrid. У TorBox ограничения другие по своей природе, а не только по масштабу, и если работать с ним так же, как с Real-Debrid, аккаунт получает rate limit уже через несколько секунд после первого сканирования библиотеки.">
+    <meta name="twitter:title" content="Ограничения TorBox: активные слоты, размер торрента и частота запросов к API">
+    <meta name="twitter:description" content="Ограничения TorBox по тарифам: 1, 3, 5 или 10 активных слотов, от 10 ГБ до 1 ТБ на торрент, 300 запросов к API в минуту и ежемесячные пороги честного использования.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits.md">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851487127720" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490071817" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851487127720" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490071817" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851487127720" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490071817" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -147,8 +147,8 @@
 <meta name="twitter:image" content="https://notes.debridmediamanager.com/assets/social-card-zurg.png">
 <meta name="twitter:image:alt" content="zurg docs. Every debrid account and Usenet. In one folder.">
 <meta property="article:published_time" content="2026-08-22">
-<meta property="article:modified_time" content="2026-10-31">
-<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/#article", "headline": "Лимиты TorBox и как zurg к ним адаптируется", "description": "zurg-ын библиотечное поведение выросло вокруг ограничений Real-Debrid. У TorBox ограничения другие по своей природе, а не только по масштабу, и если работать с ним так же, как с Real-Debrid, аккаунт получает rate limit уже через несколько секунд после первого сканирования библиотеки.", "url": "https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/", "mainEntityOfPage": "https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/", "inLanguage": "ru", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-10-31"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Руководства по DMM, zurg и rex", "item": "https://notes.debridmediamanager.com/ru/"}, {"@type": "ListItem", "position": 2, "name": "Документация zurg: debrid и Usenet в одной папке", "item": "https://notes.debridmediamanager.com/ru/zurg/"}, {"@type": "ListItem", "position": 3, "name": "Поставщики debrid и Usenet, которые поддерживает zurg", "item": "https://notes.debridmediamanager.com/ru/zurg/providers/"}, {"@type": "ListItem", "position": 4, "name": "Лимиты TorBox и как zurg к ним адаптируется", "item": "https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-25">
+<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/#article", "headline": "Ограничения TorBox: активные слоты, размер торрента и частота запросов к API", "description": "Ограничения TorBox по тарифам: 1, 3, 5 или 10 активных слотов, от 10 ГБ до 1 ТБ на торрент, 300 запросов к API в минуту и ежемесячные пороги честного использования.", "url": "https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/", "mainEntityOfPage": "https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/", "inLanguage": "ru", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-12-25"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Руководства по DMM, zurg и rex", "item": "https://notes.debridmediamanager.com/ru/"}, {"@type": "ListItem", "position": 2, "name": "Документация zurg: debrid и Usenet в одной папке", "item": "https://notes.debridmediamanager.com/ru/zurg/"}, {"@type": "ListItem", "position": 3, "name": "Поставщики debrid и Usenet, которые поддерживает zurg", "item": "https://notes.debridmediamanager.com/ru/zurg/providers/"}, {"@type": "ListItem", "position": 4, "name": "Ограничения TorBox: активные слоты, размер торрента и частота запросов к API", "item": "https://notes.debridmediamanager.com/ru/zurg/providers/torbox-limits/"}]}]}</script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -259,7 +259,7 @@
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ru/" target="_blank">zurg</a>
                         </li>
                         <li class="mr-6">
-                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ru/download.html" target="_blank">Скачать zurg</a>
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ru/download" target="_blank">Скачать zurg</a>
                         </li>
                         <li class="mr-6">
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://rex.debridmediamanager.com/ru/" target="_blank">rex</a>
@@ -406,7 +406,7 @@
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ru/" target="_blank">zurg</a>
                                 </li>
                                 <li class="mr-6">
-                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ru/download.html" target="_blank">Скачать zurg</a>
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ru/download" target="_blank">Скачать zurg</a>
                                 </li>
                                 <li class="mr-6">
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://rex.debridmediamanager.com/ru/" target="_blank">rex</a>
@@ -445,8 +445,56 @@
 
                 <!-- Page content  -->
 <h1 id="torbox-limits-and-how-zurg-adapts-to-them">Лимиты TorBox и как zurg к ним адаптируется</h1>
-<p>zurg-ын библиотечное поведение выросло вокруг ограничений Real-Debrid. У TorBox ограничения другие по своей природе, а не только по масштабу, и если работать с ним так же, как с Real-Debrid, аккаунт получает rate limit уже через несколько секунд после первого сканирования библиотеки. Ниже описано, какие это ограничения, откуда взяты цифры и что zurg делает с каждым из них.</p>
-<p>Ограничения провайдеров объявлены в коде как <code translate="no" v-pre>debrid.Capabilities</code>, поэтому общий код библиотеки читает их и не предполагает значения по умолчанию. Чтобы добавить новый бэкенд, нужно заполнить эту структуру, а не редактировать torrent manager.</p>
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">Ограничения TorBox по тарифам: 1, 3, 5 или 10 активных слотов, от 10 ГБ до 1 ТБ на торрент, 300 запросов к API в минуту и ежемесячные пороги честного использования. Плюс о том, как zurg укладывается в эти рамки.</div>
+<retype-table copy-text="| План | Активные слоты | Самый большой торрент | Честное использование, не меньше |
+|---|---|---|---|
+| Free | 1 | 10 ГБ | 5 ТБ в месяц |
+| Essential | 3 | 200 ГБ | 10 ТБ в месяц |
+| Standard | 5 | 200 ГБ | 20 ТБ в месяц |
+| Pro | 10 | 1 ТБ | 30 ТБ в месяц |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>План</th>
+<th>Активные слоты</th>
+<th>Самый большой торрент</th>
+<th>Честное использование, не меньше</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>1</td>
+<td>10 ГБ</td>
+<td>5 ТБ в месяц</td>
+</tr>
+<tr>
+<td>Essential</td>
+<td>3</td>
+<td>200 ГБ</td>
+<td>10 ТБ в месяц</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>5</td>
+<td>200 ГБ</td>
+<td>20 ТБ в месяц</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>10</td>
+<td>1 ТБ</td>
+<td>30 ТБ в месяц</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Слот занят, пока торрент скачивается или раздаётся. <a href="https://support.torbox.app/en/articles/9836418-account-restrictions">TorBox пишет</a>, что релизы, которые у них уже есть в кэше, слот не занимают, а загрузки сверх лимита ждут в очереди. 10 слотов — это максимум: больше нет ни на одном плане. Слоты ограничивают загрузки, а не количество видео, которые можно смотреть. Кроме того, приложения вместе делят 300 API-вызовов в минуту.</p>
+<p>Остальная часть страницы содержит подробности: все лимиты, откуда взяты цифры и что с каждым из них делает zurg.</p>
+<p>Работа zurg с библиотекой выстраивалась вокруг ограничений Real-Debrid. Ограничения TorBox отличаются по самой сути, а не только по величине, и если вести себя с ним так же, как с Real-Debrid, аккаунт получит ограничение частоты запросов уже через несколько секунд после первого сканирования библиотеки. Ниже описано, какие это ограничения, откуда взяты цифры и что zurg делает с каждым из них.</p>
+<p>Ограничения провайдеров объявлены в коде как <code translate="no" v-pre>debrid.Capabilities</code>, и общий код библиотеки читает их оттуда, а не полагается на допущения. Чтобы добавить новый бэкенд, нужно заполнить эту структуру, а не править менеджер торрентов.</p>
 <h2 id="rate-limits">Ограничения по частоте запросов</h2>
 <retype-table copy-text="| Лимит | Значение | Источник |
 |---|---|---|
@@ -615,17 +663,17 @@
 </li>
 </ul>
 <h2 id="account-limits">Лимиты аккаунта</h2>
-<retype-table copy-text="| План | Активные слоты | Раздача | Макс. размер торрента | Примечания |
+<retype-table copy-text="| Тариф | Активные слоты | Раздача | Макс. размер торрента | Примечания |
 |---|---|---|---|---|
-| Free | 1 | нет | 10 GB | 1 добавление/24ч, 10 добавлений/месяц, без приватных торрентов |
-| Essential | 3 | — | 200 GB | без кулдауна, безлимитное добавление кэшированных |
-| Standard | 5 | 2 недели | — | |
-| Pro | 10 | 30 дней | — | срок действия 30 дней |">
+| Free | 1 | нет | 10 ГБ | 1 добавление за 24 ч, 10 добавлений в месяц, без приватных торрентов |
+| Essential | 3 | — | 200 ГБ | без ожидания, неограниченные добавления из кэша |
+| Standard | 5 | 2 недели | 200 ГБ | |
+| Pro | 10 | 30 дней | 1 ТБ | срок действия 30 дней |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>План</th>
+<th>Тариф</th>
 <th>Активные слоты</th>
 <th>Раздача</th>
 <th>Макс. размер торрента</th>
@@ -637,37 +685,37 @@
 <td>Free</td>
 <td>1</td>
 <td>нет</td>
-<td>10 GB</td>
-<td>1 добавление/24ч, 10 добавлений/месяц, без приватных торрентов</td>
+<td>10 ГБ</td>
+<td>1 добавление за 24 ч, 10 добавлений в месяц, без приватных торрентов</td>
 </tr>
 <tr>
 <td>Essential</td>
 <td>3</td>
 <td>—</td>
-<td>200 GB</td>
-<td>без кулдауна, безлимитное добавление кэшированных</td>
+<td>200 ГБ</td>
+<td>без ожидания, неограниченные добавления из кэша</td>
 </tr>
 <tr>
 <td>Standard</td>
 <td>5</td>
 <td>2 недели</td>
-<td>—</td>
+<td>200 ГБ</td>
 <td> </td>
 </tr>
 <tr>
 <td>Pro</td>
 <td>10</td>
 <td>30 дней</td>
-<td>—</td>
+<td>1 ТБ</td>
 <td>срок действия 30 дней</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Источник: <a href="https://support.torbox.app/en/articles/9836418-account-restrictions">Ограничения аккаунта</a>.</p>
-<p><code translate="no" v-pre>/user/me</code> сообщает план числом, и эти числа не идут по порядку цен: <strong>0 Free, 1 Essential, 2 Pro, 3 Standard</strong>. Standard добавили после Pro. До 2026-10-03 zurg читал план 2 как Standard, из-за чего у аккаунтов Pro было пять слотов и минимальный лимит использования Standard.</p>
-<p><strong>Активные слоты — главное ограничение TorBox</strong>, тогда как у Real-Debrid таким ограничением является пропускная способность. Торрент занимает слот, пока скачивается <em>или раздаётся</em>, поэтому на платном плане завершённый торрент может держать слот до 30 дней.</p>
+<p>Источник: <a href="https://support.torbox.app/en/articles/9836418-account-restrictions">Account Restrictions</a>.</p>
+<p><code translate="no" v-pre>/user/me</code> сообщает тариф числом, и эти числа не идут в порядке цен: <strong>0 Free, 1 Essential, 2 Pro, 3 Standard</strong>. Standard был добавлен после Pro. До 2026-10-03 zurg считал тариф 2 как Standard, из-за чего аккаунты Pro получали пять слотов и минимальный порог использования Standard.</p>
+<p><strong>Активные слоты — главное ограничение TorBox</strong>, тогда как у Real-Debrid таким ограничением является пропускная способность. Торрент занимает слот, пока он скачивается <em>или раздаётся</em>, поэтому на платном тарифе завершённый торрент может занимать слот до 30 дней.</p>
 <h3 id="what-zurg-does-1">Что делает zurg</h3>
 <ul>
 <li><strong><code translate="no" v-pre>GetActiveTorrentCount</code> сообщает реальный лимит тарифа</strong>: он берёт значение из <code translate="no" v-pre>plan</code> в записи пользователя, поэтому repair блокируется и ждёт, а не ставит в очередь добавления, которые аккаунт всё равно отклонит. Если провайдер не сообщает лимит, он считается неограниченным, а не блокирует всё навсегда.</li>

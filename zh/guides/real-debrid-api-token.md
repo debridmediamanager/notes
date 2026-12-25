@@ -1,6 +1,6 @@
 # Real-Debrid API 令牌：去哪里获取以及报错是什么意思 {#your-real-debrid-api-token-where-to-get-it-and-what-the-errors-mean}
 
-您的 Real-Debrid API 令牌在 [real-debrid.com/apitoken](https://real-debrid.com/apitoken) 页面上。登录 Real-Debrid，打开该页面，复制 **API Private Token** 下方的代码。把它粘贴到 DMM 或 zurg 中。如果某个应用显示 `bad_token`，说明它拿到的令牌有误或不完整：请重新从该页面复制一次。
+你的 Real-Debrid API 密钥在 [real-debrid.com/apitoken](https://real-debrid.com/apitoken)。登录 Real-Debrid，打开该页面，复制 **API Private Token** 下面的代码。API key 和 API token 指的是同一个代码。把它粘贴到 DMM 或 zurg 中。如果某个应用显示 `bad_token`，说明它里面的 token 不对或不完整：请回到该页面重新复制。
 
 ## 获取你的令牌 {#get-your-token}
 
@@ -80,6 +80,10 @@ Real-Debrid 的错误都带有名称和编号。zurg 会同时显示两者，例
 ### 我的 Real-Debrid API 令牌在哪里找？ {#where-do-i-find-my-real-debrid-api-token}
 
 在你登录的状态下打开 [real-debrid.com/apitoken](https://real-debrid.com/apitoken)。复制 **API Private Token** 下面的代码。
+
+### API key 和 API token 是同一个东西吗？ {#is-the-api-key-the-same-as-the-api-token}
+
+是的。Real-Debrid 把它叫做 **API Private Token**。DMM 和许多其他应用会要求填写 **API Key**,指的就是这个密钥。
 
 ### 我的令牌在其他应用里能用，但 zurg 说无效，为什么？ {#my-token-works-in-another-app-but-zurg-says-its-invalid-why}
 

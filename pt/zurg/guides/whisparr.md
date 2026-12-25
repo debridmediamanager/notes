@@ -80,7 +80,7 @@ Ela fica ao lado de `__magic__/movies`, não dentro dela. O Whisparr organiza ca
 
 DMM não tem uma categoria adulta no indexador, então o Whisparr precisa de outros indexadores. No Prowlarr, os indexadores públicos **Knaben** e **The Pirate Bay** funcionaram bem. O **XXXClub** fica atrás do Cloudflare, e o Prowlarr não consegue adicioná-lo sem um solver do Cloudflare.
 
-Depois, conecte o Prowlarr ao Whisparr em **Settings → Apps → + → Whisparr** no Prowlarr, com o endereço do Whisparr e a API key (em **Settings → General** do Whisparr). O Prowlarr adiciona os indexadores no próprio Whisparr.
+Depois, conecte o Prowlarr ao Whisparr em **Settings → Apps → + → Whisparr** no Prowlarr, com o endereço do Whisparr e a API key (em **Settings → General** do Whisparr). O próprio Prowlarr adiciona os indexadores dele ao Whisparr.
 
 O zurg só aceita releases que a sua conta já tem em cache (`cached_only`, ativado por padrão). Quando ele recusa um, o Whisparr pega o próximo resultado.
 

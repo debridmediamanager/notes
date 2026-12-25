@@ -1,8 +1,23 @@
 # Batas TorBox dan cara zurg menyesuaikan diri {#torbox-limits-and-how-zurg-adapts-to-them}
 
-zurg-nya perilaku library tumbuh dari batasan Real-Debrid. Batasan TorBox berbeda secara jenis, bukan hanya besarnya, dan kalau diperlakukan seperti Real-Debrid, akun akan kena rate-limit hanya dalam hitungan detik setelah scan library pertama. Berikut batasan-batasannya, dari mana angkanya berasal, dan apa yang dilakukan zurg untuk masing-masing.
+| Paket | Slot aktif | Torrent terbesar | Fair use, minimal |
+|---|---|---|---|
+| Free | 1 | 10 GB | 5 TB per bulan |
+| Essential | 3 | 200 GB | 10 TB per bulan |
+| Standard | 5 | 200 GB | 20 TB per bulan |
+| Pro | 10 | 1 TB | 30 TB per bulan |
 
-Batasan provider dideklarasikan di kode sebagai `debrid.Capabilities`, jadi kode library generik membacanya dan tidak mengasumsikan sendiri. Untuk menambah backend, cukup isi struct tersebut, tanpa perlu mengedit torrent manager.
+Satu slot terpakai selama torrent sedang diunduh atau di-seed. [TorBox menyatakan](https://support.torbox.app/en/articles/9836418-account-restrictions) bahwa rilis yang sudah ada di cache mereka tidak memakai slot, dan unduhan yang melebihi batas akan menunggu dalam antrean. 10 slot adalah jumlah terbanyak yang dimiliki paket mana pun. Slot membatasi unduhan, bukan berapa banyak video yang bisa diputar. Aplikasi juga berbagi 300 panggilan API per menit.
+
+Sisa halaman ini berisi detailnya: setiap batas, dari mana angkanya berasal, dan apa yang dilakukan zurg terhadapnya.
+
+Perilaku library zurg berkembang seiring batasan Real-Debrid. Batasan TorBox
+berbeda dalam jenisnya, bukan sekadar besarnya, dan menanganinya seperti
+Real-Debrid membuat akun terkena rate limit dalam hitungan detik setelah
+pemindaian library pertama. Berikut batasan-batasannya, dari mana angkanya
+berasal, dan apa yang dilakukan zurg untuk masing-masing.
+
+Batasan provider dideklarasikan dalam kode sebagai `debrid.Capabilities`, sehingga kode library generik membacanya alih-alih berasumsi. Untuk menambahkan backend, cukup isi struct tersebut, tanpa mengubah torrent manager.
 
 ## Batas permintaan {#rate-limits}
 
@@ -82,20 +97,18 @@ Sebagai pembanding dengan provider lain yang diukur dengan cara yang sama: Real-
 
 ## Batas akun {#account-limits}
 
-| Plan | Slot aktif | Seeding | Ukuran torrent maks | Catatan |
+| Paket | Slot aktif | Seeding | Ukuran torrent maks | Catatan |
 |---|---|---|---|---|
-| Free | 1 | none | 10 GB | 1 tambah/24 jam, 10 tambah/bulan, tanpa torrent privat |
-| Essential | 3 | — | 200 GB | tanpa jeda, tambah cached tanpa batas |
-| Standard | 5 | 2 weeks | — | |
-| Pro | 10 | 30 days | — | masa berlaku 30 hari |
+| Free | 1 | tidak ada | 10 GB | 1 tambahan/24 jam, 10 tambahan/bulan, tidak ada torrent privat |
+| Essential | 3 | — | 200 GB | tanpa cooldown, tambahan cached tanpa batas |
+| Standard | 5 | 2 minggu | 200 GB | |
+| Pro | 10 | 30 hari | 1 TB | kedaluwarsa 30 hari |
 
-Sumber: [Pembatasan Akun](https://support.torbox.app/en/articles/9836418-account-restrictions).
+Sumber: [Account Restrictions](https://support.torbox.app/en/articles/9836418-account-restrictions).
 
-`/user/me` melaporkan plan sebagai angka, dan angkanya tidak urut sesuai harga:
-**0 Free, 1 Essential, 2 Pro, 3 Standard**. Standard ditambahkan setelah Pro.
-zurg membaca plan 2 sebagai Standard sampai 2026-10-03, sehingga akun Pro mendapat lima slot dan batas penggunaan minimum Standard.
+`/user/me` melaporkan paket sebagai angka, dan angkanya tidak berurutan sesuai harga: **0 Free, 1 Essential, 2 Pro, 3 Standard**. Standard ditambahkan setelah Pro. zurg membaca paket 2 sebagai Standard sampai 2026-10-03, sehingga akun Pro mendapat lima slot dan batas penggunaan minimum milik Standard.
 
-**Slot aktif adalah pembatasan utama TorBox**, sedangkan pembatasan Real-Debrid adalah bandwidth. Sebuah torrent memakai satu slot selama diunduh *atau di-seeding*, jadi di paket berbayar, torrent yang sudah selesai bisa menahan satu slot sampai 30 hari.
+**Slot aktif adalah batasan utama TorBox**, sedangkan batasan utama Real-Debrid adalah bandwidth. Sebuah torrent menempati slot selama sedang diunduh *atau di-seed*, jadi pada paket berbayar, torrent yang sudah selesai bisa menempati slot selama hingga 30 hari.
 
 ### Apa yang dilakukan zurg {#what-zurg-does-1}
 

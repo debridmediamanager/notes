@@ -568,7 +568,7 @@ zurg sekarang menghangatkan volume berikutnya sepanjang satu jendela read-ahead 
 
 Perbaikan memang lambat secara alami karena harus membaca seluruh rilis. Namun perbaikan berjalan dengan prioritas latar belakang dan dibatasi oleh server Usenet, bukan oleh perhitungan zurg sendiri.
 
-### Memori: berapa biaya watch directory {#memory-what-a-watch-directory-costs}
+### Memori: berapa biaya direktori pantau (watch directory) {#memory-what-a-watch-directory-costs}
 
 Sebuah NZB adalah daftar artikel, dan library besar berarti sangat banyak artikel. Saat di-parse, setiap message id beserta offset-nya disimpan di memori supaya sebuah read bisa menemukannya. Build sebelum ini menyimpan semuanya selama proses berjalan. Diukur pada direktori pantau berisi 2,636 NZB (27.6 juta elemen `<segment>`), ini memakan **1.52 GB heap aktif**, sekitar 58 byte per artikel, di luar cache artikel. Hampir semuanya tidak terpakai. Sebuah listing hanya butuh nama, ukuran, dan jumlah. Hanya file yang sedang dibaca atau diperbaiki yang perlu tahu nama artikelnya.
 

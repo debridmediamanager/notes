@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851487068110">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490025197">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
 
     <!-- Primary Meta Tags -->
-    <title>Limites de TorBox et comment zurg s&#39;y adapte | DMM + zurg + rex</title>
-    <meta name="title" content="Limites de TorBox et comment zurg s'y adapte | DMM + zurg + rex">
-    <meta name="description" content="zurg : le comportement de la bibliothèque a été façonné par les contraintes de Real-Debrid. Celles de TorBox sont différentes par nature, pas seulement en ampleur, et si on pilote TorBox comme Real-Debrid, le compte est limité en débit en quelques secondes dès le premier scan de la bibliothèque.">
+    <title>Limites de TorBox : emplacements actifs, taille des torrents et d&#233;bit de l&#39;API | DMM + zurg + rex</title>
+    <meta name="title" content="Limites de TorBox : emplacements actifs, taille des torrents et débit de l'API | DMM + zurg + rex">
+    <meta name="description" content="Limites de TorBox selon l'offre : 1, 3, 5 ou 10 emplacements actifs, de 10 Go à 1 To par torrent, 300 appels API par minute et les seuils mensuels d'utilisation équitable.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/">
@@ -22,16 +22,16 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/">
-    <meta property="og:title" content="Limites de TorBox et comment zurg s&#x27;y adapte">
-    <meta property="og:description" content="zurg : le comportement de la bibliothèque a été façonné par les contraintes de Real-Debrid. Celles de TorBox sont différentes par nature, pas seulement en ampleur, et si on pilote TorBox comme Real-Debrid, le compte est limité en débit en quelques secondes dès le premier scan de la bibliothèque.">
+    <meta property="og:title" content="Limites de TorBox : emplacements actifs, taille des torrents et débit de l&#x27;API">
+    <meta property="og:description" content="Limites de TorBox selon l'offre : 1, 3, 5 ou 10 emplacements actifs, de 10 Go à 1 To par torrent, 300 appels API par minute et les seuils mensuels d'utilisation équitable.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="fr_FR">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/">
-    <meta name="twitter:title" content="Limites de TorBox et comment zurg s&#x27;y adapte">
-    <meta name="twitter:description" content="zurg : le comportement de la bibliothèque a été façonné par les contraintes de Real-Debrid. Celles de TorBox sont différentes par nature, pas seulement en ampleur, et si on pilote TorBox comme Real-Debrid, le compte est limité en débit en quelques secondes dès le premier scan de la bibliothèque.">
+    <meta name="twitter:title" content="Limites de TorBox : emplacements actifs, taille des torrents et débit de l&#x27;API">
+    <meta name="twitter:description" content="Limites de TorBox selon l'offre : 1, 3, 5 ou 10 emplacements actifs, de 10 Go à 1 To par torrent, 300 appels API par minute et les seuils mensuels d'utilisation équitable.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits.md">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851487068110" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490025197" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851487068110" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490025197" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851487068110" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490025197" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -147,8 +147,8 @@
 <meta name="twitter:image" content="https://notes.debridmediamanager.com/assets/social-card-zurg.png">
 <meta name="twitter:image:alt" content="zurg docs. Every debrid account and Usenet. In one folder.">
 <meta property="article:published_time" content="2026-08-22">
-<meta property="article:modified_time" content="2026-10-31">
-<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/#article", "headline": "Limites de TorBox et comment zurg s'y adapte", "description": "zurg : le comportement de la bibliothèque a été façonné par les contraintes de Real-Debrid. Celles de TorBox sont différentes par nature, pas seulement en ampleur, et si on pilote TorBox comme Real-Debrid, le compte est limité en débit en quelques secondes dès le premier scan de la bibliothèque.", "url": "https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/", "mainEntityOfPage": "https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/", "inLanguage": "fr", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-10-31"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides pour DMM, zurg et rex", "item": "https://notes.debridmediamanager.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Docs de zurg : debrid et Usenet dans un même dossier", "item": "https://notes.debridmediamanager.com/fr/zurg/"}, {"@type": "ListItem", "position": 3, "name": "Fournisseurs debrid et Usenet pris en charge par zurg", "item": "https://notes.debridmediamanager.com/fr/zurg/providers/"}, {"@type": "ListItem", "position": 4, "name": "Limites de TorBox et comment zurg s'y adapte", "item": "https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-25">
+<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/#article", "headline": "Limites de TorBox : emplacements actifs, taille des torrents et débit de l'API", "description": "Limites de TorBox selon l'offre : 1, 3, 5 ou 10 emplacements actifs, de 10 Go à 1 To par torrent, 300 appels API par minute et les seuils mensuels d'utilisation équitable.", "url": "https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/", "mainEntityOfPage": "https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/", "inLanguage": "fr", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-12-25"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides pour DMM, zurg et rex", "item": "https://notes.debridmediamanager.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Docs de zurg : debrid et Usenet dans un même dossier", "item": "https://notes.debridmediamanager.com/fr/zurg/"}, {"@type": "ListItem", "position": 3, "name": "Fournisseurs debrid et Usenet pris en charge par zurg", "item": "https://notes.debridmediamanager.com/fr/zurg/providers/"}, {"@type": "ListItem", "position": 4, "name": "Limites de TorBox : emplacements actifs, taille des torrents et débit de l'API", "item": "https://notes.debridmediamanager.com/fr/zurg/providers/torbox-limits/"}]}]}</script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -259,7 +259,7 @@
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/fr/" target="_blank">zurg</a>
                         </li>
                         <li class="mr-6">
-                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/fr/download.html" target="_blank">Télécharger zurg</a>
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/fr/download" target="_blank">Télécharger zurg</a>
                         </li>
                         <li class="mr-6">
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://rex.debridmediamanager.com/fr/" target="_blank">rex</a>
@@ -406,7 +406,7 @@
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/fr/" target="_blank">zurg</a>
                                 </li>
                                 <li class="mr-6">
-                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/fr/download.html" target="_blank">Télécharger zurg</a>
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/fr/download" target="_blank">Télécharger zurg</a>
                                 </li>
                                 <li class="mr-6">
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://rex.debridmediamanager.com/fr/" target="_blank">rex</a>
@@ -445,8 +445,56 @@
 
                 <!-- Page content  -->
 <h1 id="torbox-limits-and-how-zurg-adapts-to-them">Limites de TorBox et comment zurg s&#x27;y adapte</h1>
-<p>zurg : le comportement de la bibliothèque a été façonné par les contraintes de Real-Debrid. Celles de TorBox sont différentes par nature, pas seulement en ampleur, et si on pilote TorBox comme Real-Debrid, le compte est limité en débit en quelques secondes dès le premier scan de la bibliothèque. Voici quelles sont ces limites, d&#x27;où viennent les chiffres, et ce que zurg fait pour chacune.</p>
-<p>Les limites des fournisseurs sont déclarées dans le code sous forme de <code translate="no" v-pre>debrid.Capabilities</code>, donc le code générique de la bibliothèque les lit au lieu de les supposer. Ajouter un backend consiste à remplir cette structure, sans modifier le gestionnaire de torrents.</p>
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">Limites de TorBox selon l'offre : 1, 3, 5 ou 10 emplacements actifs, de 10 Go à 1 To par torrent, 300 appels API par minute et les seuils mensuels d'utilisation équitable. Et comment zurg reste dans ces limites.</div>
+<retype-table copy-text="| Forfait | Emplacements actifs | Plus gros torrent | Usage équitable, au minimum |
+|---|---|---|---|
+| Gratuit | 1 | 10 Go | 5 To par mois |
+| Essentiel | 3 | 200 Go | 10 To par mois |
+| Standard | 5 | 200 Go | 20 To par mois |
+| Pro | 10 | 1 To | 30 To par mois |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Forfait</th>
+<th>Emplacements actifs</th>
+<th>Plus gros torrent</th>
+<th>Usage équitable, au minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gratuit</td>
+<td>1</td>
+<td>10 Go</td>
+<td>5 To par mois</td>
+</tr>
+<tr>
+<td>Essentiel</td>
+<td>3</td>
+<td>200 Go</td>
+<td>10 To par mois</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>5</td>
+<td>200 Go</td>
+<td>20 To par mois</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>10</td>
+<td>1 To</td>
+<td>30 To par mois</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Un emplacement est occupé pendant qu&#x27;un torrent télécharge ou seed. <a href="https://support.torbox.app/en/articles/9836418-account-restrictions">TorBox indique</a> que les versions déjà en cache n&#x27;en utilisent pas, et que les téléchargements au-delà de votre limite attendent dans une file. 10 emplacements, c&#x27;est le maximum pour n&#x27;importe quel forfait. Les emplacements limitent les téléchargements, pas le nombre de vidéos que vous pouvez lire. Les applications partagent aussi 300 appels API par minute.</p>
+<p>La suite de cette page donne le détail : chaque limite, d&#x27;où viennent les chiffres et ce que fait zurg à ce sujet.</p>
+<p>Le comportement de zurg avec la bibliothèque s&#x27;est construit autour des contraintes de Real-Debrid. Celles de TorBox sont différentes par nature, pas seulement par leur ampleur, et le traiter comme Real-Debrid fait passer le compte en limitation de débit en quelques secondes après un premier scan de la bibliothèque. Voici les limites, d&#x27;où viennent les chiffres et ce que zurg fait pour chacune.</p>
+<p>Les limites des fournisseurs sont déclarées dans le code sous forme de <code translate="no" v-pre>debrid.Capabilities</code>, pour que le code générique de la bibliothèque les lise au lieu de les supposer. Ajouter un backend revient à remplir cette structure, pas à modifier le gestionnaire de torrents.</p>
 <h2 id="rate-limits">Limites de débit</h2>
 <retype-table copy-text="| Limite | Valeur | Source |
 |---|---|---|
@@ -615,12 +663,12 @@
 </li>
 </ul>
 <h2 id="account-limits">Limites du compte</h2>
-<retype-table copy-text="| Forfait | Emplacements actifs | Partage | Taille max. de torrent | Remarques |
+<retype-table copy-text="| Forfait | Emplacements actifs | Partage | Taille max. des torrents | Remarques |
 |---|---|---|---|---|
-| Free | 1 | aucun | 10 GB | 1 ajout/24 h, 10 ajouts/mois, pas de torrents privés |
-| Essential | 3 | — | 200 GB | pas de délai d'attente, ajouts en cache illimités |
-| Standard | 5 | 2 semaines | — | |
-| Pro | 10 | 30 jours | — | expiration après 30 jours |">
+| Free | 1 | aucun | 10 Go | 1 ajout/24 h, 10 ajouts/mois, pas de torrents privés |
+| Essential | 3 | — | 200 Go | pas de délai d'attente, ajouts en cache illimités |
+| Standard | 5 | 2 semaines | 200 Go | |
+| Pro | 10 | 30 jours | 1 To | expiration après 30 jours |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -628,7 +676,7 @@
 <th>Forfait</th>
 <th>Emplacements actifs</th>
 <th>Partage</th>
-<th>Taille max. de torrent</th>
+<th>Taille max. des torrents</th>
 <th>Remarques</th>
 </tr>
 </thead>
@@ -637,37 +685,37 @@
 <td>Free</td>
 <td>1</td>
 <td>aucun</td>
-<td>10 GB</td>
+<td>10 Go</td>
 <td>1 ajout/24 h, 10 ajouts/mois, pas de torrents privés</td>
 </tr>
 <tr>
 <td>Essential</td>
 <td>3</td>
 <td>—</td>
-<td>200 GB</td>
+<td>200 Go</td>
 <td>pas de délai d&#x27;attente, ajouts en cache illimités</td>
 </tr>
 <tr>
 <td>Standard</td>
 <td>5</td>
 <td>2 semaines</td>
-<td>—</td>
+<td>200 Go</td>
 <td> </td>
 </tr>
 <tr>
 <td>Pro</td>
 <td>10</td>
 <td>30 jours</td>
-<td>—</td>
+<td>1 To</td>
 <td>expiration après 30 jours</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>Source : <a href="https://support.torbox.app/en/articles/9836418-account-restrictions">Restrictions de compte</a>.</p>
-<p><code translate="no" v-pre>/user/me</code> indique le forfait sous forme de numéro, et ces numéros ne suivent pas l&#x27;ordre des prix : <strong>0 Free, 1 Essential, 2 Pro, 3 Standard</strong>. Standard a été ajouté après Pro. Jusqu&#x27;au 2026-10-03, zurg lisait le forfait 2 comme Standard, ce qui donnait aux comptes Pro cinq emplacements et le plancher d&#x27;utilisation de Standard.</p>
-<p><strong>Les emplacements actifs sont la limite caractéristique de TorBox</strong>, alors que celle de Real-Debrid concerne la bande passante. Un torrent occupe un emplacement pendant son téléchargement <em>ou son partage</em>, donc avec un forfait payant, un torrent terminé peut en occuper un pendant jusqu&#x27;à 30 jours.</p>
+<p>Source : <a href="https://support.torbox.app/en/articles/9836418-account-restrictions">Account Restrictions</a>.</p>
+<p><code translate="no" v-pre>/user/me</code> indique le forfait sous forme de nombre, et ces nombres ne suivent pas l&#x27;ordre des prix : <strong>0 Free, 1 Essential, 2 Pro, 3 Standard</strong>. Standard a été ajouté après Pro. zurg lisait le forfait 2 comme Standard jusqu&#x27;au 2026-10-03, ce qui donnait aux comptes Pro cinq emplacements et le plancher d&#x27;utilisation de Standard.</p>
+<p><strong>Les emplacements actifs sont la restriction principale de TorBox</strong>, alors que pour Real-Debrid c&#x27;est la bande passante. Un torrent occupe un emplacement pendant son téléchargement <em>ou son partage</em>, donc sur un forfait payant, un torrent terminé peut en occuper un pendant jusqu&#x27;à 30 jours.</p>
 <h3 id="what-zurg-does-1">Ce que fait zurg</h3>
 <ul>
 <li><strong><code translate="no" v-pre>GetActiveTorrentCount</code> renvoie le vrai plafond du forfait</strong>, lu dans <code translate="no" v-pre>plan</code> sur le compte utilisateur. Ainsi, la réparation se bloque et attend au lieu de mettre en file des ajouts que le compte va refuser. Si un fournisseur ne renvoie pas de plafond, il est considéré comme illimité au lieu de bloquer indéfiniment.</li>

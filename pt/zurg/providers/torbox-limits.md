@@ -1,8 +1,22 @@
 # Limites do TorBox e como o zurg se adapta a eles {#torbox-limits-and-how-zurg-adapts-to-them}
 
-zurg, o comportamento da biblioteca cresceu em torno das limitações da Real-Debrid. As da TorBox são diferentes em natureza, não só em magnitude, e tratá-la como a Real-Debrid faz a conta receber rate-limit em poucos segundos após a primeira varredura da biblioteca. Veja aqui quais são os limites, de onde vêm os números e o que o zurg faz em cada caso.
+| Plano | Slots ativos | Maior torrent | Uso justo, no mínimo |
+|---|---|---|---|
+| Free | 1 | 10 GB | 5 TB por mês |
+| Essential | 3 | 200 GB | 10 TB por mês |
+| Standard | 5 | 200 GB | 20 TB por mês |
+| Pro | 10 | 1 TB | 30 TB por mês |
 
-Os limites dos provedores são declarados no código como `debrid.Capabilities`, para que o código genérico da biblioteca os leia em vez de presumi-los. Para adicionar um backend, basta preencher essa struct, sem editar o gerenciador de torrents.
+Um slot fica ocupado enquanto um torrent está baixando ou fazendo seed. [A TorBox diz](https://support.torbox.app/en/articles/9836418-account-restrictions) que os lançamentos que ela já tem em cache não usam slot, e os downloads além do seu limite ficam esperando em uma fila. 10 slots é o máximo que qualquer plano oferece. Os slots limitam downloads, não quantos vídeos você pode reproduzir. Os apps também compartilham 300 chamadas de API por minuto.
+
+O restante desta página traz o detalhe: cada limite, de onde vem o número e o que o zurg faz a respeito.
+
+O comportamento do zurg com a biblioteca foi se moldando às restrições do Real-Debrid. As da TorBox são
+diferentes em natureza, não só em magnitude, e tratá-la como se trata o Real-Debrid
+leva a conta a ser limitada em segundos após a primeira varredura da biblioteca. Veja a seguir quais são
+os limites, de onde vêm os números e o que o zurg faz em cada caso.
+
+Os limites de cada provedor são declarados no código como `debrid.Capabilities`, e o código genérico da biblioteca lê esses valores em vez de presumi-los. Para adicionar um backend, basta preencher essa struct, sem editar o gerenciador de torrents.
 
 ## Limites de requisições {#rate-limits}
 
@@ -141,19 +155,18 @@ Para comparar com os outros provedores medidos do mesmo jeito: o Real-Debrid lim
 
 ## Limites da conta {#account-limits}
 
-| Plano | Slots ativos | Seeding | Tamanho máx. do torrent | Observações |
+| Plano | Slots ativos | Seeding | Tamanho máximo do torrent | Observações |
 |---|---|---|---|---|
 | Free | 1 | nenhum | 10 GB | 1 adição/24h, 10 adições/mês, sem torrents privados |
 | Essential | 3 | — | 200 GB | sem cooldown, adições em cache ilimitadas |
-| Standard | 5 | 2 semanas | — | |
-| Pro | 10 | 30 dias | — | expiração em 30 dias |
+| Standard | 5 | 2 semanas | 200 GB | |
+| Pro | 10 | 30 dias | 1 TB | expiração em 30 dias |
 
-Fonte: [Restrições de conta](https://support.torbox.app/en/articles/9836418-account-restrictions).
+Fonte: [Account Restrictions](https://support.torbox.app/en/articles/9836418-account-restrictions).
 
-`/user/me` informa o plano como um número, e os números não estão em ordem de preço:
-**0 Free, 1 Essential, 2 Pro, 3 Standard**. O Standard foi adicionado depois do Pro. O zurg lia o plano 2 como Standard até 2026-10-03, o que dava às contas Pro cinco slots e o piso de uso do Standard.
+`/user/me` informa o plano como um número, e os números não estão em ordem de preço: **0 Free, 1 Essential, 2 Pro, 3 Standard**. O Standard foi adicionado depois do Pro. O zurg lia o plano 2 como Standard até 2026-10-03, o que dava às contas Pro cinco slots e o piso de uso do Standard.
 
-**Slots ativos são a principal restrição da TorBox**, enquanto a do Real-Debrid é a largura de banda. Um torrent ocupa um slot enquanto está baixando *ou fazendo seeding*, então em um plano pago um torrent concluído pode ocupar um slot por até 30 dias.
+**Os slots ativos são a restrição que define o TorBox**, enquanto a do Real-Debrid é a largura de banda. Um torrent ocupa um slot enquanto baixa *ou faz seeding*, então em um plano pago um torrent concluído pode ocupar um slot por até 30 dias.
 
 ### O que o zurg faz {#what-zurg-does-1}
 

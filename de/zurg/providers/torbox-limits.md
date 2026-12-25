@@ -1,8 +1,19 @@
 # TorBox-Limits und wie zurg sich daran anpasst {#torbox-limits-and-how-zurg-adapts-to-them}
 
-zurgs Verhalten bei der Bibliothek ist um die Beschränkungen von Real-Debrid herum gewachsen. Die von TorBox sind anderer Art, nicht nur in der Größenordnung, und wer zurg mit Real-Debrid-Logik betreibt, wird schon beim ersten Bibliotheksscan innerhalb von Sekunden rate-limited. Hier steht, welche Limits es gibt, woher die Werte stammen und was zurg bei jedem davon macht.
+| Plan | Aktive Slots | Größter Torrent | Fair Use, mindestens |
+|---|---|---|---|
+| Free | 1 | 10 GB | 5 TB pro Monat |
+| Essential | 3 | 200 GB | 10 TB pro Monat |
+| Standard | 5 | 200 GB | 20 TB pro Monat |
+| Pro | 10 | 1 TB | 30 TB pro Monat |
 
-Die Limits eines Anbieters sind im Code als `debrid.Capabilities` hinterlegt, daher liest der generische Bibliothekscode sie aus, anstatt sie vorauszusetzen. Ein neues Backend hinzuzufügen heißt, diese Struktur auszufüllen, nicht den Torrent-Manager zu bearbeiten.
+Ein Slot ist belegt, solange ein Torrent herunterlädt oder seedet. [TorBox schreibt](https://support.torbox.app/en/articles/9836418-account-restrictions), dass Releases, die bereits im Cache liegen, keinen Slot belegen, und Downloads über dem Limit warten in einer Warteschlange. 10 Slots sind das Maximum, das irgendein Plan bietet. Slots begrenzen Downloads, nicht wie viele Videos du abspielen kannst. Apps teilen sich außerdem 300 API-Aufrufe pro Minute.
+
+Der Rest dieser Seite enthält die Details: jedes Limit, woher die Angaben stammen und was zurg dagegen unternimmt.
+
+Das Bibliotheksverhalten von zurg hat sich um die Einschränkungen von Real-Debrid herum entwickelt. Die von TorBox sind grundsätzlich anders, nicht nur in der Größenordnung, und wer es wie Real-Debrid betreibt, wird innerhalb von Sekunden nach dem ersten Bibliotheksscan rate-limitiert. Hier steht, welche Limits es gibt, woher die Werte stammen und was zurg bei jedem davon unternimmt.
+
+Die Limits der Anbieter sind im Code als `debrid.Capabilities` festgelegt, sodass der generische Bibliothekscode sie ausliest, statt sie vorauszusetzen. Ein neues Backend anzubinden bedeutet, diese Struktur auszufüllen, nicht den Torrent-Manager zu bearbeiten.
 
 ## Rate-Limits {#rate-limits}
 
@@ -77,19 +88,18 @@ Zum Vergleich mit den anderen Anbietern, die auf die gleiche Weise gemessen wurd
 
 ## Konto-Limits {#account-limits}
 
-| Plan | Aktive Slots | Seeding | Max. Torrent-Größe | Hinweise |
+| Plan | Active slots | Seeding | Max. Torrentgröße | Hinweise |
 |---|---|---|---|---|
-| Free | 1 | keins | 10 GB | 1 Hinzufügen/24h, 10 Hinzufügen/Monat, keine privaten Torrents |
-| Essential | 3 | — | 200 GB | keine Abklingzeit, unbegrenzt viele Hinzufügen aus dem Cache |
-| Standard | 5 | 2 Wochen | — | |
-| Pro | 10 | 30 Tage | — | Ablauf nach 30 Tagen |
+| Free | 1 | keins | 10 GB | 1 Hinzufügung/24 h, 10 Hinzufügungen/Monat, keine privaten Torrents |
+| Essential | 3 | — | 200 GB | keine Wartezeit, unbegrenzt gecachte Hinzufügungen |
+| Standard | 5 | 2 Wochen | 200 GB | |
+| Pro | 10 | 30 Tage | 1 TB | Ablauf nach 30 Tagen |
 
-Quelle: [Kontobeschränkungen](https://support.torbox.app/en/articles/9836418-account-restrictions).
+Quelle: [Account Restrictions](https://support.torbox.app/en/articles/9836418-account-restrictions).
 
-`/user/me` meldet den Plan als Zahl, und die Zahlen sind nicht nach Preis sortiert:
-**0 Free, 1 Essential, 2 Pro, 3 Standard**. Standard wurde nach Pro hinzugefügt. zurg hat Plan 2 bis zum 03.10.2026 als Standard gelesen. Dadurch bekamen Pro-Konten fünf Slots und das Nutzungslimit von Standard.
+`/user/me` meldet den Plan als Zahl, und die Zahlen stehen nicht in Preisreihenfolge: **0 Free, 1 Essential, 2 Pro, 3 Standard**. Standard wurde nach Pro hinzugefügt. zurg hat Plan 2 bis zum 2026-10-03 als Standard gelesen, wodurch Pro-Konten fünf Slots und die Nutzungsuntergrenze von Standard bekamen.
 
-**Aktive Slots sind die prägendste Einschränkung von TorBox**, bei Real-Debrid ist es die Bandbreite. Ein Torrent belegt einen Slot, solange er herunterlädt *oder seedet*. Bei einem kostenpflichtigen Plan kann ein fertiger Torrent so einen Slot bis zu 30 Tage blockieren.
+**Active slots sind TorBoxs wichtigste Einschränkung**, während bei Real-Debrid die Bandbreite die wichtigste ist. Ein Torrent belegt einen Slot, solange er herunterlädt *oder seedet*. Auf einem bezahlten Plan kann ein abgeschlossener Torrent einen Slot deshalb bis zu 30 Tage lang belegen.
 
 ### Was zurg macht {#what-zurg-does-1}
 

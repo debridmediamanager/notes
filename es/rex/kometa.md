@@ -6,12 +6,12 @@ Todo lo que aparece a continuación se probó el 2026-10-23 con Kometa 2.5.3 (la
 
 ## Antes de empezar {#before-you-start}
 
-| Necesitas | Por qué |
+| Lo que necesitas | Por qué |
 |---|---|
-| rex configurado y añadido a una cuenta de Plex, como en [Añadirlo a una cuenta de Plex](any-source.md#step-3-add-it-to-a-plex-account) | Kometa edita la biblioteca, y solo la cuenta en la que está registrado rex puede hacerlo. Un rex sin reclamar no le sirve a nadie |
-| rex nightly **2026.10.24 o más reciente** | Actualiza como se explica en [la sección Updating de rex](any-source.md#updating) |
-| Docker en cualquier máquina que pueda acceder a rex | Kometa se ejecuta como un contenedor. Los propios documentos de Kometa explican [otras formas de instalarlo](https://kometa.wiki/en/latest/kometa/install/overview/) |
-| Una clave de API de TMDb gratuita | Kometa la necesita para sí mismo, aunque rex no. Créala en **Settings → API** en themoviedb.org, como describe [la página de primeros pasos de TMDb](https://developer.themoviedb.org/docs/getting-started) |
+| rex configurado y añadido a una cuenta de Plex, como en [Añádelo a una cuenta de Plex](any-source.md#step-3-add-it-to-a-plex-account) | Kometa edita la biblioteca, y solo puede hacerlo la cuenta en la que está registrado rex. Un rex sin reclamar no le sirve a nadie |
+| rex nightly **2026.10.24 o posterior** | Actualízalo como en la sección [Actualizar](any-source.md#updating) de rex |
+| Docker en cualquier máquina que pueda acceder a rex | Kometa se ejecuta como contenedor. La documentación de Kometa explica [otras formas de instalarlo](https://kometa.wiki/en/latest/kometa/install/) |
+| Una clave de API gratuita de TMDb | Kometa la necesita para sí mismo, aunque rex no la necesite. Créala en **Settings → API** en themoviedb.org, como describe [la página de primeros pasos de TMDb](https://developer.themoviedb.org/docs/getting-started) |
 
 ## 1. Obtén el token de rex {#1-get-rexs-token}
 

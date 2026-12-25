@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851487143089">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490083424">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
 
     <!-- Primary Meta Tags -->
-    <title>TorBox 的限制，以及 zurg 如何适应这些限制 | DMM + zurg + rex</title>
-    <meta name="title" content="TorBox 的限制，以及 zurg 如何适应这些限制 | DMM + zurg + rex">
-    <meta name="description" content="zurg 的库行为是围绕 Real-Debrid 的限制逐步形成的。TorBox 的限制在性质上就不同,而不只是数量上的差别。如果像对待 Real-Debrid 那样驱动它,首次扫描库时账号几秒钟内就会被限流。下面说明这些限制是什么、数字从哪里来,以及 zurg 针对每一项做了什么。">
+    <title>TorBox 限制:活动槽位、种子大小与 API 速率 | DMM + zurg + rex</title>
+    <meta name="title" content="TorBox 限制:活动槽位、种子大小与 API 速率 | DMM + zurg + rex">
+    <meta name="description" content="各套餐的 TorBox 限制:1、3、5 或 10 个活动槽位,每个种子 10 GB 到 1 TB,每分钟 300 次 API 调用,以及每月的公平使用下限。另外说明 zurg 如何保持在这些限制之内。">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/">
@@ -22,16 +22,16 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/">
-    <meta property="og:title" content="TorBox 的限制，以及 zurg 如何适应这些限制">
-    <meta property="og:description" content="zurg 的库行为是围绕 Real-Debrid 的限制逐步形成的。TorBox 的限制在性质上就不同,而不只是数量上的差别。如果像对待 Real-Debrid 那样驱动它,首次扫描库时账号几秒钟内就会被限流。下面说明这些限制是什么、数字从哪里来,以及 zurg 针对每一项做了什么。">
+    <meta property="og:title" content="TorBox 限制:活动槽位、种子大小与 API 速率">
+    <meta property="og:description" content="各套餐的 TorBox 限制:1、3、5 或 10 个活动槽位,每个种子 10 GB 到 1 TB,每分钟 300 次 API 调用,以及每月的公平使用下限。另外说明 zurg 如何保持在这些限制之内。">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="zh_CN">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/">
-    <meta name="twitter:title" content="TorBox 的限制，以及 zurg 如何适应这些限制">
-    <meta name="twitter:description" content="zurg 的库行为是围绕 Real-Debrid 的限制逐步形成的。TorBox 的限制在性质上就不同,而不只是数量上的差别。如果像对待 Real-Debrid 那样驱动它,首次扫描库时账号几秒钟内就会被限流。下面说明这些限制是什么、数字从哪里来,以及 zurg 针对每一项做了什么。">
+    <meta name="twitter:title" content="TorBox 限制:活动槽位、种子大小与 API 速率">
+    <meta name="twitter:description" content="各套餐的 TorBox 限制:1、3、5 或 10 个活动槽位,每个种子 10 GB 到 1 TB,每分钟 300 次 API 调用,以及每月的公平使用下限。另外说明 zurg 如何保持在这些限制之内。">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits.md">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851487143089" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490083424" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851487143089" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490083424" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851487143089" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490083424" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -147,8 +147,8 @@
 <meta name="twitter:image" content="https://notes.debridmediamanager.com/assets/social-card-zurg.png">
 <meta name="twitter:image:alt" content="zurg docs. Every debrid account and Usenet. In one folder.">
 <meta property="article:published_time" content="2026-08-22">
-<meta property="article:modified_time" content="2026-10-31">
-<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/#article", "headline": "TorBox 的限制，以及 zurg 如何适应这些限制", "description": "zurg 的库行为是围绕 Real-Debrid 的限制逐步形成的。TorBox 的限制在性质上就不同,而不只是数量上的差别。如果像对待 Real-Debrid 那样驱动它,首次扫描库时账号几秒钟内就会被限流。下面说明这些限制是什么、数字从哪里来,以及 zurg 针对每一项做了什么。", "url": "https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/", "mainEntityOfPage": "https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/", "inLanguage": "zh", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-10-31"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DMM、zurg 和 rex 指南", "item": "https://notes.debridmediamanager.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "zurg 文档：在同一个文件夹中整合 debrid 与 Usenet", "item": "https://notes.debridmediamanager.com/zh/zurg/"}, {"@type": "ListItem", "position": 3, "name": "zurg 支持的 Debrid 和 Usenet 服务商", "item": "https://notes.debridmediamanager.com/zh/zurg/providers/"}, {"@type": "ListItem", "position": 4, "name": "TorBox 的限制，以及 zurg 如何适应这些限制", "item": "https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-25">
+<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/#article", "headline": "TorBox 限制:活动槽位、种子大小与 API 速率", "description": "各套餐的 TorBox 限制:1、3、5 或 10 个活动槽位,每个种子 10 GB 到 1 TB,每分钟 300 次 API 调用,以及每月的公平使用下限。另外说明 zurg 如何保持在这些限制之内。", "url": "https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/", "mainEntityOfPage": "https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/", "inLanguage": "zh", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-12-25"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DMM、zurg 和 rex 指南", "item": "https://notes.debridmediamanager.com/zh/"}, {"@type": "ListItem", "position": 2, "name": "zurg 文档：在同一个文件夹中整合 debrid 与 Usenet", "item": "https://notes.debridmediamanager.com/zh/zurg/"}, {"@type": "ListItem", "position": 3, "name": "zurg 支持的 Debrid 和 Usenet 服务商", "item": "https://notes.debridmediamanager.com/zh/zurg/providers/"}, {"@type": "ListItem", "position": 4, "name": "TorBox 限制:活动槽位、种子大小与 API 速率", "item": "https://notes.debridmediamanager.com/zh/zurg/providers/torbox-limits/"}]}]}</script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -259,7 +259,7 @@
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/zh/" target="_blank">zurg</a>
                         </li>
                         <li class="mr-6">
-                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/zh/download.html" target="_blank">下载 zurg</a>
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/zh/download" target="_blank">下载 zurg</a>
                         </li>
                         <li class="mr-6">
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://rex.debridmediamanager.com/zh/" target="_blank">rex</a>
@@ -406,7 +406,7 @@
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/zh/" target="_blank">zurg</a>
                                 </li>
                                 <li class="mr-6">
-                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/zh/download.html" target="_blank">下载 zurg</a>
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/zh/download" target="_blank">下载 zurg</a>
                                 </li>
                                 <li class="mr-6">
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://rex.debridmediamanager.com/zh/" target="_blank">rex</a>
@@ -445,8 +445,56 @@
 
                 <!-- Page content  -->
 <h1 id="torbox-limits-and-how-zurg-adapts-to-them">TorBox 的限制，以及 zurg 如何适应这些限制</h1>
-<p>zurg 的库行为是围绕 Real-Debrid 的限制逐步形成的。TorBox 的限制在性质上就不同,而不只是数量上的差别。如果像对待 Real-Debrid 那样驱动它,首次扫描库时账号几秒钟内就会被限流。下面说明这些限制是什么、数字从哪里来,以及 zurg 针对每一项做了什么。</p>
-<p>提供商的限制在代码中以 <code translate="no" v-pre>debrid.Capabilities</code> 的形式声明,通用的库代码会读取这些值,而不是假设它们固定不变。添加一个后端,只需要填写这个结构体,不必修改 torrent manager。</p>
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">各套餐的 TorBox 限制:1、3、5 或 10 个活动槽位,每个种子 10 GB 到 1 TB,每分钟 300 次 API 调用,以及每月的公平使用下限。另外说明 zurg 如何保持在这些限制之内。</div>
+<retype-table copy-text="| 套餐 | 活动名额 | 最大种子 | 公平使用额度，至少 |
+|---|---|---|---|
+| Free | 1 | 10 GB | 每月 5 TB |
+| Essential | 3 | 200 GB | 每月 10 TB |
+| Standard | 5 | 200 GB | 每月 20 TB |
+| Pro | 10 | 1 TB | 每月 30 TB |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>套餐</th>
+<th>活动名额</th>
+<th>最大种子</th>
+<th>公平使用额度，至少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>1</td>
+<td>10 GB</td>
+<td>每月 5 TB</td>
+</tr>
+<tr>
+<td>Essential</td>
+<td>3</td>
+<td>200 GB</td>
+<td>每月 10 TB</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>5</td>
+<td>200 GB</td>
+<td>每月 20 TB</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>10</td>
+<td>1 TB</td>
+<td>每月 30 TB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>种子下载或做种时会占用一个名额。<a href="https://support.torbox.app/en/articles/9836418-account-restrictions">TorBox 表示</a>，它已经缓存的资源不占用名额，超出限制的下载会排队等待。名额最多的套餐也只有 10 个。名额限制的是下载，而不是你能播放多少视频。应用还共享每分钟 300 次 API 调用的额度。</p>
+<p>本页其余部分是详细说明：每一项限制、数据来源，以及 zurg 对每项限制的处理方式。</p>
+<p>zurg 的库操作行为是围绕 Real-Debrid 的各项约束发展起来的。TorBox 的约束在性质上就不同，而不仅仅是数量上的差异。如果像对待 Real-Debrid 那样驱动它，账户在第一次库扫描后几秒内就会被限流。下面说明这些限制是什么、数据来源在哪里，以及 zurg 针对每一项做了什么。</p>
+<p>各提供商的限制以 <code translate="no" v-pre>debrid.Capabilities</code> 的形式在代码中声明，通用库代码会读取这些值，而不是事先做假设。新增一个后端时，只需填写这个结构体，无需修改种子管理器。</p>
 <h2 id="rate-limits">速率限制</h2>
 <retype-table copy-text="| 限制 | 值 | 来源 |
 |---|---|---|
@@ -618,9 +666,9 @@
 <retype-table copy-text="| 套餐 | 活动槽位 | 做种 | 最大种子大小 | 备注 |
 |---|---|---|---|---|
 | Free | 1 | 无 | 10 GB | 每 24 小时 1 次添加,每月 10 次添加,不支持私有种子 |
-| Essential | 3 | — | 200 GB | 无冷却时间,无限缓存添加 |
-| Standard | 5 | 2 周 | — | |
-| Pro | 10 | 30 天 | — | 30 天到期 |">
+| Essential | 3 | — | 200 GB | 无冷却时间,缓存添加不限次数 |
+| Standard | 5 | 2 周 | 200 GB | |
+| Pro | 10 | 30 天 | 1 TB | 30 天到期 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -645,20 +693,20 @@
 <td>3</td>
 <td>—</td>
 <td>200 GB</td>
-<td>无冷却时间,无限缓存添加</td>
+<td>无冷却时间,缓存添加不限次数</td>
 </tr>
 <tr>
 <td>Standard</td>
 <td>5</td>
 <td>2 周</td>
-<td>—</td>
+<td>200 GB</td>
 <td> </td>
 </tr>
 <tr>
 <td>Pro</td>
 <td>10</td>
 <td>30 天</td>
-<td>—</td>
+<td>1 TB</td>
 <td>30 天到期</td>
 </tr>
 </tbody>
@@ -666,8 +714,8 @@
 </div>
 </retype-table>
 <p>来源:<a href="https://support.torbox.app/en/articles/9836418-account-restrictions">Account Restrictions</a>。</p>
-<p><code translate="no" v-pre>/user/me</code> 以数字形式报告套餐,而且这些数字并不按价格排序:<strong>0 Free,1 Essential,2 Pro,3 Standard</strong>。Standard 是在 Pro 之后才加入的。在 2026-10-03 之前,zurg 把套餐 2 当作 Standard 处理,这导致 Pro 账户得到了 5 个槽位以及 Standard 的用量下限。</p>
-<p><strong>活动槽位是 TorBox 最关键的限制</strong>,而 Real-Debrid 的限制则是带宽。种子在下载<em>或做种</em>期间都会占用一个槽位,所以在付费套餐上,一个已完成的种子最多可以占用槽位 30 天。</p>
+<p><code translate="no" v-pre>/user/me</code> 把套餐报告为一个数字,而且这些数字并不按价格排序:<strong>0 Free,1 Essential,2 Pro,3 Standard</strong>。Standard 是在 Pro 之后才加入的。直到 2026-10-03 之前,zurg 都把套餐 2 当成 Standard 处理,这导致 Pro 账户只有 5 个槽位,并套用了 Standard 的使用下限。</p>
+<p><strong>活动槽位是 TorBox 最具代表性的限制</strong>,而 Real-Debrid 的限制是带宽。种子在下载或做种期间都会占用一个槽位,因此在付费套餐上,一个已完成的种子最多可能占用槽位长达 30 天。</p>
 <h3 id="what-zurg-does-1">zurg 会做什么</h3>
 <ul>
 <li><strong><code translate="no" v-pre>GetActiveTorrentCount</code> 会报告套餐的真实上限</strong>，它从用户记录上的 <code translate="no" v-pre>plan</code> 读取。这样修复操作会阻塞并等待，而不是排队添加账户一定会被拒绝的种子。如果服务商没有报告上限，则视为无限制，而不是永远阻塞。</li>

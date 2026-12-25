@@ -1,6 +1,6 @@
 # Token API Real-Debrid Anda: di mana mendapatkannya dan arti errornya {#your-real-debrid-api-token-where-to-get-it-and-what-the-errors-mean}
 
-Token API Real-Debrid kamu ada di [real-debrid.com/apitoken](https://real-debrid.com/apitoken). Masuk ke Real-Debrid, buka halaman itu, lalu salin kode di bawah **API Private Token**. Tempel ke DMM atau zurg. Kalau aplikasi menampilkan `bad_token`, berarti token yang dimilikinya salah atau tidak lengkap: salin lagi dari halaman itu.
+Kunci API Real-Debrid Anda ada di [real-debrid.com/apitoken](https://real-debrid.com/apitoken). Masuk ke Real-Debrid, buka halaman itu, dan salin kode di bawah **API Private Token**. API key dan API token adalah dua nama untuk kode yang sama. Tempelkan ke DMM atau zurg. Jika sebuah aplikasi menampilkan `bad_token`, berarti token yang dimilikinya salah atau tidak lengkap: salin ulang dari halaman itu.
 
 ## Dapatkan token Anda {#get-your-token}
 
@@ -80,6 +80,10 @@ Setiap kode tercantum di [dokumentasi API Real-Debrid](https://api.real-debrid.c
 ### Di mana saya menemukan token API Real-Debrid saya? {#where-do-i-find-my-real-debrid-api-token}
 
 Di [real-debrid.com/apitoken](https://real-debrid.com/apitoken), saat sudah masuk. Salin kode di bawah **API Private Token**.
+
+### Apakah API key sama dengan API token? {#is-the-api-key-the-same-as-the-api-token}
+
+Ya. Real-Debrid menyebutnya **API Private Token**. DMM dan banyak aplikasi lain meminta **API Key** dan maksudnya kode tersebut.
 
 ### Token saya berfungsi di aplikasi lain tetapi zurg bilang tidak valid. Kenapa? {#my-token-works-in-another-app-but-zurg-says-its-invalid-why}
 

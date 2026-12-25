@@ -1,6 +1,6 @@
 # Votre jeton d'API Real-Debrid : où le trouver et ce que signifient les erreurs {#your-real-debrid-api-token-where-to-get-it-and-what-the-errors-mean}
 
-Votre jeton d'API Real-Debrid se trouve sur [real-debrid.com/apitoken](https://real-debrid.com/apitoken). Connectez-vous à Real-Debrid, ouvrez cette page et copiez le code sous **API Private Token**. Collez-le dans DMM ou zurg. Lorsqu'une application affiche `bad_token`, cela signifie que le jeton qu'elle a est incorrect ou incomplet : copiez-le à nouveau depuis cette page.
+Votre clé API Real-Debrid se trouve sur [real-debrid.com/apitoken](https://real-debrid.com/apitoken). Connectez-vous à Real-Debrid, ouvrez cette page et copiez le code situé sous **API Private Token**. Clé API et API token sont deux noms pour le même code. Collez-le dans DMM ou zurg. Quand une application affiche `bad_token`, c'est que le token qu'elle a est faux ou incomplet : recopiez-le depuis cette page.
 
 ## Récupérer votre jeton {#get-your-token}
 
@@ -80,6 +80,10 @@ Chaque code est listé dans [la documentation API de Real-Debrid](https://api.re
 ### Où trouver mon jeton d'API Real-Debrid ? {#where-do-i-find-my-real-debrid-api-token}
 
 Sur [real-debrid.com/apitoken](https://real-debrid.com/apitoken), en étant connecté. Copiez le code sous **API Private Token**.
+
+### La clé API est-elle la même que le jeton API ? {#is-the-api-key-the-same-as-the-api-token}
+
+Oui. Real-Debrid l'appelle **API Private Token**. DMM et beaucoup d'autres applications demandent une **API Key** et désignent ce même code.
 
 ### Mon jeton fonctionne dans une autre application mais zurg dit qu'il est invalide. Pourquoi ? {#my-token-works-in-another-app-but-zurg-says-its-invalid-why}
 

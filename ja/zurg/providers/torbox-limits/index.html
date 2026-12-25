@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851487098461">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851490049249">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
 
     <!-- Primary Meta Tags -->
-    <title>TorBoxの制限と、zurgがそれにどう対応するか | DMM + zurg + rex</title>
-    <meta name="title" content="TorBoxの制限と、zurgがそれにどう対応するか | DMM + zurg + rex">
-    <meta name="description" content="zurg のライブラリ動作は Real-Debrid の制約に合わせて育ってきました。TorBox の制約は規模が違うだけでなく、性質そのものが違います。Real-Debrid">
+    <title>TorBox の制限: アクティブスロット、トレントサイズ、API レート | DMM + zurg + rex</title>
+    <meta name="title" content="TorBox の制限: アクティブスロット、トレントサイズ、API レート | DMM + zurg + rex">
+    <meta name="description" content="プランごとの TorBox の制限: アクティブスロット 1、3、5、10 個、トレント 1 本あたり 10 GB から 1 TB、1 分あたり 300 回の API 呼び出し、そして月ごとのフェアユースの下限。あわせて、zurg がこれらの制限内に収まる仕組みも説明します。">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/">
@@ -22,16 +22,16 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/">
-    <meta property="og:title" content="TorBoxの制限と、zurgがそれにどう対応するか">
-    <meta property="og:description" content="zurg のライブラリ動作は Real-Debrid の制約に合わせて育ってきました。TorBox の制約は規模が違うだけでなく、性質そのものが違います。Real-Debrid">
+    <meta property="og:title" content="TorBox の制限: アクティブスロット、トレントサイズ、API レート">
+    <meta property="og:description" content="プランごとの TorBox の制限: アクティブスロット 1、3、5、10 個、トレント 1 本あたり 10 GB から 1 TB、1 分あたり 300 回の API 呼び出し、そして月ごとのフェアユースの下限。あわせて、zurg がこれらの制限内に収まる仕組みも説明します。">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="ja_JP">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/">
-    <meta name="twitter:title" content="TorBoxの制限と、zurgがそれにどう対応するか">
-    <meta name="twitter:description" content="zurg のライブラリ動作は Real-Debrid の制約に合わせて育ってきました。TorBox の制約は規模が違うだけでなく、性質そのものが違います。Real-Debrid">
+    <meta name="twitter:title" content="TorBox の制限: アクティブスロット、トレントサイズ、API レート">
+    <meta name="twitter:description" content="プランごとの TorBox の制限: アクティブスロット 1、3、5、10 個、トレント 1 本あたり 10 GB から 1 TB、1 分あたり 300 回の API 呼び出し、そして月ごとのフェアユースの下限。あわせて、zurg がこれらの制限内に収まる仕組みも説明します。">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits.md">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851487098461" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851490049249" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851487098461" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851490049249" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851487098461" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851490049249" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -147,8 +147,8 @@
 <meta name="twitter:image" content="https://notes.debridmediamanager.com/assets/social-card-zurg.png">
 <meta name="twitter:image:alt" content="zurg docs. Every debrid account and Usenet. In one folder.">
 <meta property="article:published_time" content="2026-08-22">
-<meta property="article:modified_time" content="2026-10-31">
-<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/#article", "headline": "TorBoxの制限と、zurgがそれにどう対応するか", "description": "zurg のライブラリ動作は Real-Debrid の制約に合わせて育ってきました。TorBox の制約は規模が違うだけでなく、性質そのものが違います。Real-Debrid", "url": "https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/", "mainEntityOfPage": "https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/", "inLanguage": "ja", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-10-31"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DMM、zurg、rex のガイド", "item": "https://notes.debridmediamanager.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "zurg のドキュメント: debrid と Usenet を 1 つのフォルダーに", "item": "https://notes.debridmediamanager.com/ja/zurg/"}, {"@type": "ListItem", "position": 3, "name": "zurgが対応するdebridおよびUsenetプロバイダー", "item": "https://notes.debridmediamanager.com/ja/zurg/providers/"}, {"@type": "ListItem", "position": 4, "name": "TorBoxの制限と、zurgがそれにどう対応するか", "item": "https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/"}]}]}</script>
+<meta property="article:modified_time" content="2026-12-25">
+<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/#article", "headline": "TorBox の制限: アクティブスロット、トレントサイズ、API レート", "description": "プランごとの TorBox の制限: アクティブスロット 1、3、5、10 個、トレント 1 本あたり 10 GB から 1 TB、1 分あたり 300 回の API 呼び出し、そして月ごとのフェアユースの下限。あわせて、zurg がこれらの制限内に収まる仕組みも説明します。", "url": "https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/", "mainEntityOfPage": "https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/", "inLanguage": "ja", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-12-25"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DMM、zurg、rex のガイド", "item": "https://notes.debridmediamanager.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "zurg のドキュメント: debrid と Usenet を 1 つのフォルダーに", "item": "https://notes.debridmediamanager.com/ja/zurg/"}, {"@type": "ListItem", "position": 3, "name": "zurgが対応するdebridおよびUsenetプロバイダー", "item": "https://notes.debridmediamanager.com/ja/zurg/providers/"}, {"@type": "ListItem", "position": 4, "name": "TorBox の制限: アクティブスロット、トレントサイズ、API レート", "item": "https://notes.debridmediamanager.com/ja/zurg/providers/torbox-limits/"}]}]}</script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -259,7 +259,7 @@
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ja/" target="_blank">zurg</a>
                         </li>
                         <li class="mr-6">
-                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ja/download.html" target="_blank">zurgをダウンロード</a>
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ja/download" target="_blank">zurgをダウンロード</a>
                         </li>
                         <li class="mr-6">
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://rex.debridmediamanager.com/ja/" target="_blank">rex</a>
@@ -406,7 +406,7 @@
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ja/" target="_blank">zurg</a>
                                 </li>
                                 <li class="mr-6">
-                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ja/download.html" target="_blank">zurgをダウンロード</a>
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://zurg.debridmediamanager.com/ja/download" target="_blank">zurgをダウンロード</a>
                                 </li>
                                 <li class="mr-6">
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://rex.debridmediamanager.com/ja/" target="_blank">rex</a>
@@ -445,8 +445,56 @@
 
                 <!-- Page content  -->
 <h1 id="torbox-limits-and-how-zurg-adapts-to-them">TorBoxの制限と、zurgがそれにどう対応するか</h1>
-<p>zurg のライブラリ動作は Real-Debrid の制約に合わせて育ってきました。TorBox の制約は規模が違うだけでなく、性質そのものが違います。Real-Debrid と同じように扱うと、最初のライブラリスキャンから数秒でアカウントがレート制限を受けてしまいます。ここでは、その制限が何か、数値がどこから来ているか、そして zurg が各制限にどう対処するかを説明します。</p>
-<p>プロバイダーの制限はコード内で <code translate="no" v-pre>debrid.Capabilities</code> として宣言されており、汎用のライブラリコードはそれを直接読み取ります。そのため、ほかのバックエンドを追加するときは、この構造体を埋めるだけで済みます。torrent マネージャーを編集する必要はありません。</p>
+<div id="retype-page-description" class="description-display text-description font-description leading-description mb-description-margin-bottom mt-description-margin-top tracking-description text-transform-description">プランごとの TorBox の制限: アクティブスロット 1、3、5、10 個、トレント 1 本あたり 10 GB から 1 TB、1 分あたり 300 回の API 呼び出し、そして月ごとのフェアユースの下限。あわせて、zurg がこれらの制限内に収まる仕組みも説明します。</div>
+<retype-table copy-text="| プラン | 同時使用枠 | 最大のトレント | フェアユース（最低限） |
+|---|---|---|---|
+| Free | 1 | 10 GB | 月 5 TB |
+| Essential | 3 | 200 GB | 月 10 TB |
+| Standard | 5 | 200 GB | 月 20 TB |
+| Pro | 10 | 1 TB | 月 30 TB |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>プラン</th>
+<th>同時使用枠</th>
+<th>最大のトレント</th>
+<th>フェアユース（最低限）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Free</td>
+<td>1</td>
+<td>10 GB</td>
+<td>月 5 TB</td>
+</tr>
+<tr>
+<td>Essential</td>
+<td>3</td>
+<td>200 GB</td>
+<td>月 10 TB</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>5</td>
+<td>200 GB</td>
+<td>月 20 TB</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>10</td>
+<td>1 TB</td>
+<td>月 30 TB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>トレントをダウンロードまたはシーディングしている間、枠を1つ使います。<a href="https://support.torbox.app/en/articles/9836418-account-restrictions">TorBox の説明によると</a>、すでにキャッシュされているリリースは枠を使わず、上限を超えたダウンロードはキューで待機します。枠が最も多いプランでも 10 枠です。枠の制限はダウンロード数に対するもので、再生できる動画の数は制限しません。また、アプリ全体で 1 分あたり 300 回の API 呼び出しを共有します。</p>
+<p>このページの残りの部分では、各制限の詳細、その数値の出典、そして zurg がそれぞれの制限にどう対応するかを説明します。</p>
+<p>zurg のライブラリの動作は Real-Debrid の制約に合わせて作られてきました。TorBox の制約は規模が違うだけでなく、性質そのものが異なります。Real-Debrid と同じように扱うと、最初のライブラリスキャンから数秒でアカウントがレート制限を受けてしまいます。ここでは、その制限の内容、数値の出典、そして各制限に対して zurg が行う対策を説明します。</p>
+<p>プロバイダーの制限は <code translate="no" v-pre>debrid.Capabilities</code> としてコードに宣言されており、汎用のライブラリコードはそれを読み取る仕組みになっています。そのため、どの値も前提としては扱われていません。新しいバックエンドを追加する場合は、torrent マネージャーを編集するのではなく、その構造体を埋めるだけで済みます。</p>
 <h2 id="rate-limits">レート制限</h2>
 <retype-table copy-text="| 上限 | 値 | 出典 |
 |---|---|---|
@@ -615,12 +663,12 @@
 </li>
 </ul>
 <h2 id="account-limits">アカウントの制限</h2>
-<retype-table copy-text="| プラン | アクティブスロット | シーディング | 最大トレントサイズ | 備考 |
+<retype-table copy-text="| プラン | アクティブスロット | シーディング | 最大トレント サイズ | 備考 |
 |---|---|---|---|---|
-| Free | 1 | なし | 10 GB | 24時間に1件、月10件まで追加可能、プライベートトレントなし |
+| Free | 1 | なし | 10 GB | 24時間に1回追加、月10回まで、プライベートトレントは不可 |
 | Essential | 3 | — | 200 GB | クールダウンなし、キャッシュ済みの追加は無制限 |
-| Standard | 5 | 2週間 | — | |
-| Pro | 10 | 30日 | — | 30日で期限切れ |">
+| Standard | 5 | 2週間 | 200 GB | |
+| Pro | 10 | 30日 | 1 TB | 30日で期限切れ |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -628,7 +676,7 @@
 <th>プラン</th>
 <th>アクティブスロット</th>
 <th>シーディング</th>
-<th>最大トレントサイズ</th>
+<th>最大トレント サイズ</th>
 <th>備考</th>
 </tr>
 </thead>
@@ -638,7 +686,7 @@
 <td>1</td>
 <td>なし</td>
 <td>10 GB</td>
-<td>24時間に1件、月10件まで追加可能、プライベートトレントなし</td>
+<td>24時間に1回追加、月10回まで、プライベートトレントは不可</td>
 </tr>
 <tr>
 <td>Essential</td>
@@ -651,23 +699,23 @@
 <td>Standard</td>
 <td>5</td>
 <td>2週間</td>
-<td>—</td>
+<td>200 GB</td>
 <td> </td>
 </tr>
 <tr>
 <td>Pro</td>
 <td>10</td>
 <td>30日</td>
-<td>—</td>
+<td>1 TB</td>
 <td>30日で期限切れ</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
-<p>出典: <a href="https://support.torbox.app/en/articles/9836418-account-restrictions">アカウント制限</a>。</p>
-<p><code translate="no" v-pre>/user/me</code> はプランを数字で返しますが、その数字は価格順ではありません: <strong>0 Free, 1 Essential, 2 Pro, 3 Standard</strong>。Standard は Pro の後に追加されました。2026-10-03 まで zurg はプラン 2 を Standard として読んでいたため、Pro アカウントは 5 スロットと Standard の利用下限を与えられていました。</p>
-<p><strong>アクティブスロットは TorBox を特徴づける制限で、Real-Debrid では帯域幅がそれにあたります。</strong> トレントはダウンロード中も <em>シーディング中も</em> スロットを占有するため、有料プランでは完了したトレントが最長 30 日間スロットを使い続けることがあります。</p>
+<p>出典: <a href="https://support.torbox.app/en/articles/9836418-account-restrictions">Account Restrictions</a></p>
+<p><code translate="no" v-pre>/user/me</code> はプランを数値で返しますが、その数値は価格順ではありません: <strong>0 Free、1 Essential、2 Pro、3 Standard</strong>。Standard は Pro の後に追加されました。zurg は 2026-10-03 まで、プラン 2 を Standard として扱っていたため、Pro アカウントには 5 スロットと Standard の利用量の下限が適用されていました。</p>
+<p><strong>アクティブスロットは TorBox を特徴づける制限</strong>です。Real-Debrid では帯域幅が制限になります。トレントはダウンロード中も<strong>シーディング中も</strong>スロットを占有するため、有料プランでは完了したトレントが最長30日間スロットを使い続けることがあります。</p>
 <h3 id="what-zurg-does-1">zurgがやること</h3>
 <ul>
 <li>

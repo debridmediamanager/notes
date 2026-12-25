@@ -1,6 +1,6 @@
 # رمز API الخاص بـ Real-Debrid: أين تجده وماذا تعني الأخطاء {#your-real-debrid-api-token-where-to-get-it-and-what-the-errors-mean}
 
-هذا هو رمز API الخاص بك لـ Real-Debrid موجود على [real-debrid.com/apitoken](https://real-debrid.com/apitoken). سجّل الدخول إلى Real-Debrid، وافتح تلك الصفحة، وانسخ الرمز الموجود تحت **API Private Token**. ثم الصقه في DMM أو zurg. عندما يُظهر تطبيق الخطأ `bad_token`، فهذا يعني أن الرمز الموجود لديه خاطئ أو ناقص: انسخه مرة أخرى من تلك الصفحة.
+مفتاح واجهة برمجة التطبيقات (API key) الخاص بك في Real-Debrid موجود على [real-debrid.com/apitoken](https://real-debrid.com/apitoken). سجّل الدخول إلى Real-Debrid، وافتح تلك الصفحة، ثم انسخ الرمز الموجود تحت **API Private Token**. مفتاح API ورمز API اسمان لنفس الرمز. ألصقه في DMM أو zurg. وإذا أظهر أحد التطبيقات الخطأ `bad_token`، فهذا يعني أن الرمز الموجود لديه خاطئ أو ناقص، فانسخه من تلك الصفحة مرة أخرى.
 
 ## احصل على رمزك {#get-your-token}
 
@@ -80,6 +80,10 @@ curl -H "Authorization: Bearer YOUR_RD_API_TOKEN" https://api.real-debrid.com/re
 ### أين أجد رمز API الخاص بـ Real-Debrid؟ {#where-do-i-find-my-real-debrid-api-token}
 
 [real-debrid.com/apitoken](https://real-debrid.com/apitoken)، بعد تسجيل الدخول. انسخ الرمز الموجود تحت **API Private Token**.
+
+### هل مفتاح API هو نفسه رمز API؟ {#is-the-api-key-the-same-as-the-api-token}
+
+نعم. تسمّي Real-Debrid هذا المفتاح **API Private Token**. أما DMM وكثير من التطبيقات الأخرى فتطلب **API Key** وتقصد به هذا الرمز نفسه.
 
 ### رمزي يعمل في تطبيق آخر لكن zurg يقول إنه غير صالح. لماذا؟ {#my-token-works-in-another-app-but-zurg-says-its-invalid-why}
 

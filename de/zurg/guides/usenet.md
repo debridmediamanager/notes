@@ -456,8 +456,8 @@ Hier ist nichts Usenet-spezifisch, außer dem letzten Abschnitt, aber die Reihen
 
 3. **Setze zwei Bibliotheksoptionen** unter Edit → Advanced bei jeder Bibliothek:
 
-   - **Hake "Empty trash automatically after every scan" ab.** Das ist die wichtigste. Wenn der Mount während eines Plex-Scans kurz ausfällt, etwa durch einen zurg-Neustart oder einen rclone-Remount, schließt Plex daraus, dass alle Dateien gelöscht wurden. Ist das automatische Leeren aktiv, werden sie sofort und endgültig entfernt. Ist es aus, landen sie im Papierkorb und kommen wieder, sobald der Mount zurück ist. Das hat früher schon eine Bibliothek mit 30.000 Einträgen gekostet.
-   - **Hake "Generate video preview thumbnails" ab.** Jedes Vorschaubild ist ein Sprung über die ganze Datei. Bei Usenet bedeutet das ein vollständiges Lesen der Veröffentlichung über dein Verbindungskontingent.
+   - **Entferne den Haken bei "Empty trash automatically after every scan".** Das ist die wichtigste. Wenn der Mount während eines Plex-Scans kurz ausfällt, etwa durch einen zurg-Neustart oder einen rclone-Remount, schließt Plex daraus, dass alle Dateien gelöscht wurden. Ist das automatische Leeren aktiv, werden sie sofort und endgültig entfernt. Ist es aus, landen sie im Papierkorb und kommen wieder, sobald der Mount zurück ist. Das hat früher schon eine Bibliothek mit 30.000 Einträgen gekostet.
+   - **Entferne den Haken bei "Generate video preview thumbnails".** Jedes Vorschaubild ist ein Sprung über die ganze Datei. Bei Usenet bedeutet das ein vollständiges Lesen der Veröffentlichung über dein Verbindungskontingent.
 
 4. **Starte zurg niemals während eines Plex-Scans neu.** Prüfe vorher:
 
@@ -475,7 +475,7 @@ Hier ist nichts Usenet-spezifisch, außer dem letzten Abschnitt, aber die Reihen
    @((Invoke-RestMethod "http://localhost:32400/library/sections?X-Plex-Token=$TOKEN").MediaContainer.Directory | Where-Object refreshing -eq 1).Count
    ```
 
-   Sitzungen mit `size="0"` (`0` unter Windows) und eine sich aktualisierende Anzahl von `0` bedeuten, dass es sicher ist. Gibt die Sitzungszeile gar nichts aus, hat Plex das Token abgelehnt oder nicht geantwortet, und die `0` darunter bedeutet nichts. Prüfe dann `plex_token`, bevor du neu startest. (PowerShell zeigt die Ablehnung stattdessen als `401`-Fehler an.) (Verwende `grep -o … | wc -l` statt `grep -c`: grep beendet sich mit einem Fehlercode, wenn nichts gefunden wird, was der *gute* Fall ist. Sonst würde eine `&&`-Kette genau vor dem Neustart abbrechen, den sie absichern soll.)
+   Sitzungen mit `size="0"` (`0` unter Windows) und eine Anzahl gerade aktualisierender Bibliotheken von `0` bedeuten, dass es sicher ist. Gibt die Sitzungszeile gar nichts aus, hat Plex das Token abgelehnt oder nicht geantwortet, und die `0` darunter bedeutet nichts. Prüfe dann `plex_token`, bevor du neu startest. (PowerShell zeigt die Ablehnung stattdessen als `401`-Fehler an.) (Verwende `grep -o … | wc -l` statt `grep -c`: grep beendet sich mit einem Fehlercode, wenn nichts gefunden wird, was der *gute* Fall ist. Sonst würde eine `&&`-Kette genau vor dem Neustart abbrechen, den sie absichern soll.)
 
 5. **Teilscans.** `on_library_update` bekommt jeden geänderten Pfad übergeben. `plex_update.sh` im Repo-Wurzelverzeichnis ist das Referenzskript:
 
@@ -567,7 +567,7 @@ Reparaturen sind von Natur aus langsam, weil sie das ganze Release lesen. Sie la
 
 ### Speicher: was ein Watch-Verzeichnis kostet {#memory-what-a-watch-directory-costs}
 
-Eine NZB ist eine Liste von Artikeln, und eine große Bibliothek bedeutet sehr viele Artikel. Beim Parsen bleiben die Message-IDs und ihre Offsets im Speicher, damit ein Lesezugriff sie finden kann. Frühere Builds haben jede einzelne davon für die gesamte Laufzeit des Prozesses behalten. Gemessen an einem Watch-Verzeichnis mit 2,636 NZBs und 27.6 million `<segment>`-Elementen ergibt das **1.52 GB aktiven Heap**, etwa 58 Byte pro Artikel, zusätzlich zum Artikel-Cache. Fast nichts davon wird tatsächlich gebraucht: Eine Auflistung braucht nur Namen, Größen und Anzahlen, und nur eine Datei, die gerade gelesen oder repariert wird, muss wissen, wie ihre Artikel heißen.
+Eine NZB ist eine Liste von Artikeln, und eine große Bibliothek bedeutet sehr viele Artikel. Beim Parsen bleiben die Message-IDs und ihre Offsets im Speicher, damit ein Lesezugriff sie finden kann. Frühere Builds haben jede einzelne davon für die gesamte Laufzeit des Prozesses behalten. Gemessen an einem Watch-Verzeichnis mit 2,636 NZBs und 27.6 Millionen `<segment>`-Elementen ergibt das **1.52 GB aktiven Heap**, etwa 58 Byte pro Artikel, zusätzlich zum Artikel-Cache. Fast nichts davon wird tatsächlich gebraucht: Eine Auflistung braucht nur Namen, Größen und Anzahlen, und nur eine Datei, die gerade gelesen oder repariert wird, muss wissen, wie ihre Artikel heißen.
 
 `nzb_segments` legt fest, ob zurg sie behält:
 
@@ -590,9 +590,9 @@ Gemessen an einer Veröffentlichung mit 60 Dateien und 30,000 Segmenten:
 | `reparse` | 21.3 kB | 39 ms | 52 ns |
 | `mmap` | 16.6 kB | 0.27 ms | 63 ns |
 
-Fünfzig Nanosekunden pro Artikel sind nichts im Vergleich zu den Millisekunden, die das Abrufen eines Artikels dauert. Die Werte des Lesepfads fallen daher weniger ins Gewicht, als sie aussehen. Entscheidend ist das Nachladen: `reparse` liest und parst das gesamte XML-Dokument erneut. Bei einem Season-Pack dauert das Dutzende Millisekunden, bevor das erste Byte fließt. `mmap` ist dagegen ein `mmap`-Aufruf, ein Slice-Header pro Datei und eine Prüfsumme des gerade gemappten Index. Davon entfallen 0.08 ms auf den gesamten Vorgang, die übrigen 0.19 ms sind der Preis dafür, ein fehlerhaftes Byte zu erkennen, statt es als Message-ID auszuliefern.
+Fünfzig Nanosekunden pro Artikel sind nichts im Vergleich zu den Millisekunden, die das Abrufen eines Artikels dauert. Die Werte des Lesepfads fallen daher weniger ins Gewicht, als sie aussehen. Entscheidend ist das Nachladen: `reparse` liest und parst das gesamte XML-Dokument erneut. Bei einem Season-Pack dauert das Dutzende Millisekunden, bevor das erste Byte fließt. `mmap` ist dagegen ein `mmap`-Aufruf, ein Slice-Header pro Datei und eine Prüfsumme des gerade gemappten Index. Auf diese drei Schritte entfallen 0.08 ms, die übrigen 0.19 ms sind der Preis dafür, ein fehlerhaftes Byte zu erkennen, statt es als Message-ID auszuliefern.
 
-Und hier das Ganze für eine komplette Bibliothek statt für eine einzelne Veröffentlichung: 2,636 NZBs, 27.6 million Artikel, derselbe Build dreimal über dasselbe Korpus laufen gelassen, jeweils im Leerlauf nach einem Scan:
+Und hier das Ganze für eine komplette Bibliothek statt für eine einzelne Veröffentlichung: 2,636 NZBs, 27.6 Millionen Artikel, derselbe Build dreimal über dasselbe Korpus laufen gelassen, jeweils im Leerlauf nach einem Scan:
 
 | | Resident Set | Aktiver Heap | CPU im Leerlauf | Kaltstart-Öffnung, p50 | Index auf Platte |
 |---|---|---|---|---|---|
@@ -602,7 +602,7 @@ Und hier das Ganze für eine komplette Bibliothek statt für eine einzelne Verö
 
 Warme Öffnungen (1 ms), Streaming-Durchsatz (38–39 MB/s) und Startzeit unterschieden sich bei allen drei nicht. `mmap` öffnet eine kalte Veröffentlichung *schneller* als das Halten aller Daten im Speicher. Eine Veröffentlichung, die in diesem Lauf noch nie geöffnet wurde, muss nämlich auch unter `resident` geparst werden. Das Mappen eines geschriebenen Arena-Bereichs ist dagegen ein Systemaufruf, während Parsen Megabytes an XML bedeutet.
 
-Der Index wird jedes Mal neu geschrieben, wenn sich die NZB ändert. Ist er einmal nicht lesbar, repariert er sich selbst: Er fällt auf die NZB zurück und schreibt sie erneut. Verlässt die NZB das Watch-Verzeichnis, wird der Index entfernt. Sowohl Header als auch Inhalt sind mit Prüfsummen versehen, sodass ein fehlerhaftes Byte erkannt wird, statt als Message-ID ausgeliefert zu werden, die nie jemand gepostet hat. Wie groß der Index gerade ist, steht auf der Startseite des Dashboards unter **Article Index** und in der Zeile, die das Backend beim Start protokolliert. Unter **Windows** gibt es kein Mapping. Der Index würde stattdessen in den Heap eingelesen, was belegter Speicher *plus* ein erneutes Laden wäre. Deshalb bleibt der Standard dort `resident`, und `reparse` ist der Lazy-Modus, den man dort wählen sollte.
+Der Index wird jedes Mal neu geschrieben, wenn sich die NZB ändert. Ist er einmal nicht lesbar, repariert er sich selbst: Er fällt auf die NZB zurück und schreibt sich neu. Verlässt die NZB das Watch-Verzeichnis, wird der Index entfernt. Sowohl Header als auch Inhalt sind mit Prüfsummen versehen, sodass ein fehlerhaftes Byte erkannt wird, statt als Message-ID ausgeliefert zu werden, die nie jemand gepostet hat. Wie groß der Index gerade ist, steht auf der Startseite des Dashboards unter **Article Index** und in der Zeile, die das Backend beim Start protokolliert. Unter **Windows** gibt es kein Mapping. Der Index würde stattdessen in den Heap eingelesen, was belegter Speicher *plus* ein erneutes Laden wäre. Deshalb bleibt der Standard dort `resident`, und `reparse` ist der Lazy-Modus, den man dort wählen sollte.
 
 ---
 

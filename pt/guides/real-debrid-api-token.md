@@ -1,6 +1,6 @@
 # Seu token de API do Real-Debrid: onde pegar e o que significam os erros {#your-real-debrid-api-token-where-to-get-it-and-what-the-errors-mean}
 
-Seu token de API do Real-Debrid está em [real-debrid.com/apitoken](https://real-debrid.com/apitoken). Entre no Real-Debrid, abra essa página e copie o código em **API Private Token**. Cole no DMM ou no zurg. Quando um app mostrar `bad_token`, o token que ele tem está errado ou incompleto: copie-o de novo dessa página.
+Sua chave de API do Real-Debrid está em [real-debrid.com/apitoken](https://real-debrid.com/apitoken). Entre no Real-Debrid, abra essa página e copie o código em **API Private Token**. API key e API token são dois nomes para o mesmo código. Cole-o no DMM ou no zurg. Quando um app mostrar `bad_token`, o token que ele tem está errado ou incompleto: copie-o de novo nessa página.
 
 ## Pegue seu token {#get-your-token}
 
@@ -80,6 +80,10 @@ Todos os códigos estão listados nas [documentações da API do Real-Debrid](ht
 ### Onde encontro meu token de API do Real-Debrid? {#where-do-i-find-my-real-debrid-api-token}
 
 No site [real-debrid.com/apitoken](https://real-debrid.com/apitoken), já logado. Copie o código em **API Private Token**.
+
+### A chave de API é a mesma coisa que o token de API? {#is-the-api-key-the-same-as-the-api-token}
+
+Sim. O Real-Debrid chama isso de **API Private Token**. O DMM e vários outros apps pedem uma **API Key** e se referem a esse mesmo código.
 
 ### Meu token funciona em outro app, mas o zurg diz que ele é inválido. Por quê? {#my-token-works-in-another-app-but-zurg-says-its-invalid-why}
 

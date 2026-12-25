@@ -6,12 +6,12 @@
 
 ## 开始之前 {#before-you-start}
 
-| 你需要 | 原因 |
+| 你需要的 | 原因 |
 |---|---|
-| 已设置好 rex 并添加到 Plex 账户，参见 [将其添加到 Plex 账户](any-source.md#step-3-add-it-to-a-plex-account) | Kometa 会编辑媒体库，而只有 rex 所登记的那个账户才能进行此操作。未认领的 rex 对谁都没用 |
-| rex nightly **2026.10.24 或更新版本** | 按照 [rex 的更新部分](any-source.md#updating) 进行更新 |
-| 任何能访问 rex 的机器上安装 Docker | Kometa 以容器方式运行。Kometa 官方文档介绍了[其他安装方式](https://kometa.wiki/en/latest/kometa/install/overview/) |
-| 一个免费的 TMDb API 密钥 | Kometa 自己需要它，即使 rex 不需要。请在 themoviedb.org 的 **Settings → API** 下申请，具体步骤参见 [TMDb 入门页面](https://developer.themoviedb.org/docs/getting-started) |
+| 已设置好 rex 并添加到 Plex 账户，参见 [添加到 Plex 账户](any-source.md#step-3-add-it-to-a-plex-account) | Kometa 会编辑媒体库，而只有 rex 所注册的那个账户才有这个权限。没有被认领的 rex 对任何人都没有用 |
+| rex nightly **2026.10.24 或更新版本** | 按照 [rex 的更新说明](any-source.md#updating) 进行更新 |
+| 任何能访问 rex 的机器上安装 Docker | Kometa 以容器方式运行。Kometa 官方文档介绍了[其他安装方式](https://kometa.wiki/en/latest/kometa/install/) |
+| 一个免费的 TMDb API 密钥 | Kometa 自身需要它，即使 rex 不需要。在 themoviedb.org 的 **Settings → API** 下申请，具体步骤参见 [TMDb 入门页面](https://developer.themoviedb.org/docs/getting-started) |
 
 ## 1. 获取 rex 的 token {#1-get-rexs-token}
 

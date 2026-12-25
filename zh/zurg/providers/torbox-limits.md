@@ -1,8 +1,19 @@
 # TorBox 的限制，以及 zurg 如何适应这些限制 {#torbox-limits-and-how-zurg-adapts-to-them}
 
-zurg 的库行为是围绕 Real-Debrid 的限制逐步形成的。TorBox 的限制在性质上就不同,而不只是数量上的差别。如果像对待 Real-Debrid 那样驱动它,首次扫描库时账号几秒钟内就会被限流。下面说明这些限制是什么、数字从哪里来,以及 zurg 针对每一项做了什么。
+| 套餐 | 活动名额 | 最大种子 | 公平使用额度，至少 |
+|---|---|---|---|
+| Free | 1 | 10 GB | 每月 5 TB |
+| Essential | 3 | 200 GB | 每月 10 TB |
+| Standard | 5 | 200 GB | 每月 20 TB |
+| Pro | 10 | 1 TB | 每月 30 TB |
 
-提供商的限制在代码中以 `debrid.Capabilities` 的形式声明,通用的库代码会读取这些值,而不是假设它们固定不变。添加一个后端,只需要填写这个结构体,不必修改 torrent manager。
+种子下载或做种时会占用一个名额。[TorBox 表示](https://support.torbox.app/en/articles/9836418-account-restrictions)，它已经缓存的资源不占用名额，超出限制的下载会排队等待。名额最多的套餐也只有 10 个。名额限制的是下载，而不是你能播放多少视频。应用还共享每分钟 300 次 API 调用的额度。
+
+本页其余部分是详细说明：每一项限制、数据来源，以及 zurg 对每项限制的处理方式。
+
+zurg 的库操作行为是围绕 Real-Debrid 的各项约束发展起来的。TorBox 的约束在性质上就不同，而不仅仅是数量上的差异。如果像对待 Real-Debrid 那样驱动它，账户在第一次库扫描后几秒内就会被限流。下面说明这些限制是什么、数据来源在哪里，以及 zurg 针对每一项做了什么。
+
+各提供商的限制以 `debrid.Capabilities` 的形式在代码中声明，通用库代码会读取这些值，而不是事先做假设。新增一个后端时，只需填写这个结构体，无需修改种子管理器。
 
 ## 速率限制 {#rate-limits}
 
@@ -80,15 +91,15 @@ CDN 下载单独计量，**不占用** API 配额。流式播放文件从来不�
 | 套餐 | 活动槽位 | 做种 | 最大种子大小 | 备注 |
 |---|---|---|---|---|
 | Free | 1 | 无 | 10 GB | 每 24 小时 1 次添加,每月 10 次添加,不支持私有种子 |
-| Essential | 3 | — | 200 GB | 无冷却时间,无限缓存添加 |
-| Standard | 5 | 2 周 | — | |
-| Pro | 10 | 30 天 | — | 30 天到期 |
+| Essential | 3 | — | 200 GB | 无冷却时间,缓存添加不限次数 |
+| Standard | 5 | 2 周 | 200 GB | |
+| Pro | 10 | 30 天 | 1 TB | 30 天到期 |
 
 来源:[Account Restrictions](https://support.torbox.app/en/articles/9836418-account-restrictions)。
 
-`/user/me` 以数字形式报告套餐,而且这些数字并不按价格排序:**0 Free,1 Essential,2 Pro,3 Standard**。Standard 是在 Pro 之后才加入的。在 2026-10-03 之前,zurg 把套餐 2 当作 Standard 处理,这导致 Pro 账户得到了 5 个槽位以及 Standard 的用量下限。
+`/user/me` 把套餐报告为一个数字,而且这些数字并不按价格排序:**0 Free,1 Essential,2 Pro,3 Standard**。Standard 是在 Pro 之后才加入的。直到 2026-10-03 之前,zurg 都把套餐 2 当成 Standard 处理,这导致 Pro 账户只有 5 个槽位,并套用了 Standard 的使用下限。
 
-**活动槽位是 TorBox 最关键的限制**,而 Real-Debrid 的限制则是带宽。种子在下载*或做种*期间都会占用一个槽位,所以在付费套餐上,一个已完成的种子最多可以占用槽位 30 天。
+**活动槽位是 TorBox 最具代表性的限制**,而 Real-Debrid 的限制是带宽。种子在下载或做种期间都会占用一个槽位,因此在付费套餐上,一个已完成的种子最多可能占用槽位长达 30 天。
 
 ### zurg 会做什么 {#what-zurg-does-1}
 

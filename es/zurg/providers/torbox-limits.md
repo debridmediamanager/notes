@@ -1,8 +1,20 @@
 # Límites de TorBox y cómo zurg se adapta a ellos {#torbox-limits-and-how-zurg-adapts-to-them}
 
-zurg tiene su comportamiento de biblioteca diseñado en torno a las restricciones de Real-Debrid. Las de TorBox son diferentes en esencia, no solo en magnitud, y tratarlo como a Real-Debrid hace que la cuenta sea limitada por tasa a los pocos segundos de un primer escaneo de la biblioteca. Aquí se explican cuáles son los límites, de dónde salen las cifras y qué hace zurg con cada uno.
+| Plan | Ranuras activas | Torrent más grande | Uso justo, como mínimo |
+|---|---|---|---|
+| Free | 1 | 10 GB | 5 TB al mes |
+| Essential | 3 | 200 GB | 10 TB al mes |
+| Standard | 5 | 200 GB | 20 TB al mes |
+| Pro | 10 | 1 TB | 30 TB al mes |
 
-Los límites de cada proveedor se declaran en el código como `debrid.Capabilities`, para que el código genérico de la biblioteca los lea en lugar de asumirlos. Añadir un backend significa completar esa estructura, no editar el gestor de torrents.
+Una ranura se ocupa mientras un torrent se descarga o comparte. [TorBox dice](https://support.torbox.app/en/articles/9836418-account-restrictions) que las versiones que ya tiene en caché no usan ninguna, y las descargas que superen tu límite esperan en una cola. 10 ranuras es lo máximo que ofrece cualquier plan. Las ranuras limitan las descargas, no cuántos vídeos puedes reproducir. Las apps también comparten 300 llamadas a la API por minuto.
+
+El resto de esta página es el detalle: cada límite, de dónde sale la cifra y qué hace zurg al respecto.
+
+El comportamiento de zurg con la biblioteca se fue construyendo en torno a las restricciones de Real-Debrid. Las de TorBox son
+distintas en esencia, no solo en magnitud, y tratarlo igual que a Real-Debrid hace que la cuenta quede limitada en cuestión de segundos desde el primer escaneo de la biblioteca. Esto es lo que son los límites, de dónde salen las cifras y qué hace zurg con cada uno.
+
+Los límites de cada proveedor se declaran en el código como `debrid.Capabilities`, para que el código genérico de la biblioteca los lea en lugar de suponerlos. Añadir un backend significa rellenar esa estructura, no editar el gestor de torrents.
 
 ## Límites de tasa {#rate-limits}
 
@@ -77,19 +89,18 @@ Como referencia frente a los otros proveedores medidos de la misma forma: Real-D
 
 ## Límites de la cuenta {#account-limits}
 
-| Plan | Active slots | Seeding | Tamaño máximo de torrent | Notas |
+| Plan | Ranuras activas | Seeding | Tamaño máximo de torrent | Notas |
 |---|---|---|---|---|
-| Free | 1 | ninguno | 10 GB | 1 adición/24 h, 10 adiciones/mes, sin torrents privados |
-| Essential | 3 | — | 200 GB | sin tiempo de espera, adiciones ilimitadas de contenido en caché |
-| Standard | 5 | 2 semanas | — | |
-| Pro | 10 | 30 días | — | caducidad a los 30 días |
+| Free | 1 | ninguno | 10 GB | 1 adición/24h, 10 adiciones/mes, sin torrents privados |
+| Essential | 3 | — | 200 GB | sin tiempo de espera, adiciones en caché ilimitadas |
+| Standard | 5 | 2 semanas | 200 GB | |
+| Pro | 10 | 30 días | 1 TB | caducidad de 30 días |
 
-Fuente: [Restricciones de cuenta](https://support.torbox.app/en/articles/9836418-account-restrictions).
+Fuente: [Account Restrictions](https://support.torbox.app/en/articles/9836418-account-restrictions).
 
-`/user/me` indica el plan con un número, y los números no siguen el orden de precio:
-**0 Free, 1 Essential, 2 Pro, 3 Standard**. Standard se añadió después de Pro. Hasta el 2026-10-03, zurg leía el plan 2 como Standard, lo que daba a las cuentas Pro cinco slots y el mínimo de uso de Standard.
+`/user/me` informa el plan como un número, y los números no están en orden de precio: **0 Free, 1 Essential, 2 Pro, 3 Standard**. Standard se añadió después de Pro. zurg leyó el plan 2 como Standard hasta el 2026-10-03, lo que dio a las cuentas Pro cinco ranuras y el mínimo de uso de Standard.
 
-**Active slots es la restricción más característica de TorBox**, mientras que en Real-Debrid es el ancho de banda. Un torrent ocupa un slot mientras se descarga *o comparte (seeding)*, así que en un plan de pago un torrent completado puede ocupar uno durante hasta 30 días.
+**Las ranuras activas son la restricción que define a TorBox**, mientras que en Real-Debrid es el ancho de banda. Un torrent ocupa una ranura mientras se descarga *o hace seeding*, así que en un plan de pago un torrent completado puede ocupar una durante hasta 30 días.
 
 ### Qué hace zurg {#what-zurg-does-1}
 

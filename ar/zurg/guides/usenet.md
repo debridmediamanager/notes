@@ -1,13 +1,13 @@
 # Usenet مع zurg {#usenet-with-zurg}
 
-zurg's `nzb` backend turns `.nzb` files into a mounted library. ليس هناك downloader أو مجلد completed.
-لا يُحمَّل أي شيء قبل التشغيل. It stores the NZBs and bounded caches in `data/bytecache` and `data/par2`
-plus index records. `nzb_article_disk_cache_mb` defaults to 512 MiB. On a seek zurg fetches only the articles
-that cover those bytes. فيلم remux بحجم 60 GB لا يحتاج إلى 60 GB من مساحة القرص.
+تحوّل واجهة `nzb` الخلفية في zurg ملفات `.nzb` إلى مكتبة مركّبة (mounted). ليس هناك downloader أو مجلد completed.
+لا يُحمَّل أي شيء قبل التشغيل. يخزّن ملفات NZB وذاكرات تخزين مؤقت محدودة الحجم في `data/bytecache` و`data/par2`
+إضافةً إلى سجلات الفهرس. القيمة الافتراضية لـ `nzb_article_disk_cache_mb` هي 512 MiB. عند التقديم أو الإرجاع (seek) لا يجلب zurg إلا المقالات
+التي تغطي تلك البايتات. فيلم remux بحجم 60 GB لا يحتاج إلى 60 GB من مساحة القرص.
 
 يستخدم Usenet نفس فلاتر المكتبة والـ mount وتكامل media-server المستخدمة في backends الـ debrid. يمكن أن تعيش إصدارات Usenet جنبًا إلى جنب مع محتوى Real-Debrid أو TorBox. يمكنك استخدام Usenet وحده.
 
-**يُدعم عدة مزودي Usenet.** يحمل إدخال `nzb` واحد أي عدد من حسابات الأخبار — مزودون غير محدودين، وحسابات block، أو أي شيء تملكه — ويتنقل zurg عبرها مقالةً تلو الأخرى. هذا يهم هنا أكثر مما يهم عادةً الاحتياط: فالـ retention خاص بكل مزود، ولذلك فإن حساب ثانٍ غالبًا ما يكون الفرق بين جلب إضافي واحد وإعادة بناء إصدار كامل من PAR2. See [أكثر من مزوّد Usenet واحد](#more-than-one-usenet-provider).
+**يُدعم عدة مزودي Usenet.** يحمل إدخال `nzb` واحد أي عدد من حسابات الأخبار — مزودون غير محدودين، وحسابات block، أو أي شيء تملكه — ويرجع zurg إليها احتياطيًا واحدًا تلو الآخر لكل مقالة على حدة. هذا يهم هنا أكثر مما يهم عادةً الاحتياط: فالـ retention خاص بكل مزود، ولذلك فإن حساب ثانٍ غالبًا ما يكون الفرق بين جلب إضافي واحد وإعادة بناء إصدار كامل من PAR2. راجع [أكثر من مزود Usenet واحد](#more-than-one-usenet-provider).
 
 يغطي هذا الدليل حسابات أخبار NZBs والـ mount وPlex.
 

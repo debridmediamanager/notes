@@ -8,10 +8,10 @@ Semua di bawah ini sudah diuji pada 2026-10-23 dengan Kometa 2.5.3 (image Docker
 
 | Anda perlu | Alasannya |
 |---|---|
-| rex sudah disiapkan dan ditambahkan ke akun Plex, seperti di [Tambahkan ke akun Plex](any-source.md#step-3-add-it-to-a-plex-account) | Kometa mengedit library, dan hanya akun tempat rex terdaftar yang boleh melakukannya. rex yang belum diklaim tidak melayani siapa pun |
-| rex nightly **2026.10.24 atau lebih baru** | Perbarui seperti di [bagian Updating rex](any-source.md#updating) |
-| Docker di mesin mana pun yang bisa menjangkau rex | Kometa berjalan sebagai container. Dokumentasi Kometa sendiri membahas [cara instal lainnya](https://kometa.wiki/en/latest/kometa/install/overview/) |
-| Kunci API TMDb gratis | Kometa membutuhkannya untuk dirinya sendiri, meskipun rex tidak. Buat di **Settings → API** di themoviedb.org, seperti yang dijelaskan di [halaman getting started TMDb](https://developer.themoviedb.org/docs/getting-started) |
+| rex sudah terpasang dan ditambahkan ke akun Plex, seperti di [Tambahkan ke akun Plex](any-source.md#step-3-add-it-to-a-plex-account) | Kometa mengubah pustaka, dan hanya akun tempat rex terdaftar yang boleh melakukannya. rex yang belum diklaim tidak melayani siapa pun |
+| rex nightly **2026.10.24 atau yang lebih baru** | Perbarui seperti di bagian Updating pada [rex](any-source.md#updating) |
+| Docker di mesin mana pun yang bisa menjangkau rex | Kometa berjalan sebagai container. Dokumentasi Kometa membahas [cara lain untuk memasangnya](https://kometa.wiki/en/latest/kometa/install/) |
+| Kunci API TMDb gratis | Kometa membutuhkannya untuk dirinya sendiri, meskipun rex tidak. Buat di **Settings → API** pada themoviedb.org, seperti yang dijelaskan [halaman getting started TMDb](https://developer.themoviedb.org/docs/getting-started) |
 
 ## 1. Dapatkan token rex {#1-get-rexs-token}
 

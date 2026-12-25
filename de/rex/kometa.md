@@ -8,10 +8,10 @@ Alles unten wurde am 2026-10-23 mit Kometa 2.5.3 (das Docker-Image `kometateam/k
 
 | Du brauchst | Warum |
 |---|---|
-| rex ist eingerichtet und mit einem Plex-Konto verbunden, siehe [Add it to a Plex account](any-source.md#step-3-add-it-to-a-plex-account) | Kometa bearbeitet die Bibliothek, und das darf nur das Konto, mit dem rex registriert ist. Ein nicht verknüpftes rex nützt niemandem |
-| rex nightly **2026.10.24 oder neuer** | Aktualisieren wie im Abschnitt [Updating von rex](any-source.md#updating) beschrieben |
-| Docker auf einem Rechner, der rex erreichen kann | Kometa läuft als Container. Die eigene Doku von Kometa beschreibt [andere Installationswege](https://kometa.wiki/en/latest/kometa/install/overview/) |
-| Einen kostenlosen TMDb-API-Key | Kometa braucht ihn für sich selbst, auch wenn rex keinen braucht. Du erstellst ihn unter **Settings → API** auf themoviedb.org, so wie es [Einstiegsseite von TMDb](https://developer.themoviedb.org/docs/getting-started) erklärt |
+| rex eingerichtet und zu einem Plex-Konto hinzugefügt, wie unter [Zu einem Plex-Konto hinzufügen](any-source.md#step-3-add-it-to-a-plex-account) | Kometa bearbeitet die Bibliothek, und das darf nur das Konto, bei dem rex registriert ist. Ein nicht beanspruchtes rex nützt niemandem |
+| rex nightly **2026.10.24 oder neuer** | Aktualisieren wie im Abschnitt [Updating in der rex-Dokumentation](any-source.md#updating) |
+| Docker auf einem Rechner, der rex erreichen kann | Kometa läuft als Container. Die eigene Dokumentation von Kometa beschreibt [andere Möglichkeiten zur Installation](https://kometa.wiki/en/latest/kometa/install/) |
+| Ein kostenloser TMDb-API-Schlüssel | Kometa braucht selbst einen, auch wenn rex keinen benötigt. Erstelle ihn unter **Settings → API** auf themoviedb.org, wie es die [Getting-Started-Seite von TMDb](https://developer.themoviedb.org/docs/getting-started) beschreibt |
 
 ## 1. rex-Token holen {#1-get-rexs-token}
 

@@ -1,6 +1,6 @@
 # Real-DebridのAPIトークン: 取得場所とエラーの意味 {#your-real-debrid-api-token-where-to-get-it-and-what-the-errors-mean}
 
-Real-Debrid の API トークンは [real-debrid.com/apitoken](https://real-debrid.com/apitoken) にあります。Real-Debrid にサインインして、そのページを開き、**API Private Token** の下にあるコードをコピーしてください。それを DMM または zurg に貼り付けます。アプリに `bad_token` と表示された場合は、アプリに入っているトークンが間違っているか不完全です。そのページからもう一度コピーし直してください。
+Real-Debrid の API キーは [real-debrid.com/apitoken](https://real-debrid.com/apitoken) にあります。Real-Debrid にサインインして、そのページを開き、**API Private Token** の下にあるコードをコピーしてください。API key と API token は同じコードの別名です。DMM または zurg に貼り付けてください。アプリに `bad_token` と表示された場合は、アプリが持っているトークンが間違っているか不完全です。そのページからもう一度コピーし直してください。
 
 ## トークンを取得する {#get-your-token}
 
@@ -80,6 +80,10 @@ Real-Debrid のエラーには名前と番号が付いています。zurg は両
 ### Real-DebridのAPIトークンはどこで見つけられますか? {#where-do-i-find-my-real-debrid-api-token}
 
 [real-debrid.com/apitoken](https://real-debrid.com/apitoken) にサインインした状態で開いてください。**API Private Token** の下にあるコードをコピーします。
+
+### API キーは API トークンと同じですか? {#is-the-api-key-the-same-as-the-api-token}
+
+はい。Real-Debrid はこれを **API Private Token** と呼びます。DMM をはじめ多くのアプリでは **API Key** を求められますが、そこで指しているのは同じコードです。
 
 ### 別のアプリではトークンが使えるのにzurgで無効と言われます。なぜですか? {#my-token-works-in-another-app-but-zurg-says-its-invalid-why}
 

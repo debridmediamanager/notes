@@ -1,8 +1,19 @@
 # Limites de TorBox et comment zurg s'y adapte {#torbox-limits-and-how-zurg-adapts-to-them}
 
-zurg : le comportement de la bibliothèque a été façonné par les contraintes de Real-Debrid. Celles de TorBox sont différentes par nature, pas seulement en ampleur, et si on pilote TorBox comme Real-Debrid, le compte est limité en débit en quelques secondes dès le premier scan de la bibliothèque. Voici quelles sont ces limites, d'où viennent les chiffres, et ce que zurg fait pour chacune.
+| Forfait | Emplacements actifs | Plus gros torrent | Usage équitable, au minimum |
+|---|---|---|---|
+| Gratuit | 1 | 10 Go | 5 To par mois |
+| Essentiel | 3 | 200 Go | 10 To par mois |
+| Standard | 5 | 200 Go | 20 To par mois |
+| Pro | 10 | 1 To | 30 To par mois |
 
-Les limites des fournisseurs sont déclarées dans le code sous forme de `debrid.Capabilities`, donc le code générique de la bibliothèque les lit au lieu de les supposer. Ajouter un backend consiste à remplir cette structure, sans modifier le gestionnaire de torrents.
+Un emplacement est occupé pendant qu'un torrent télécharge ou seed. [TorBox indique](https://support.torbox.app/en/articles/9836418-account-restrictions) que les versions déjà en cache n'en utilisent pas, et que les téléchargements au-delà de votre limite attendent dans une file. 10 emplacements, c'est le maximum pour n'importe quel forfait. Les emplacements limitent les téléchargements, pas le nombre de vidéos que vous pouvez lire. Les applications partagent aussi 300 appels API par minute.
+
+La suite de cette page donne le détail : chaque limite, d'où viennent les chiffres et ce que fait zurg à ce sujet.
+
+Le comportement de zurg avec la bibliothèque s'est construit autour des contraintes de Real-Debrid. Celles de TorBox sont différentes par nature, pas seulement par leur ampleur, et le traiter comme Real-Debrid fait passer le compte en limitation de débit en quelques secondes après un premier scan de la bibliothèque. Voici les limites, d'où viennent les chiffres et ce que zurg fait pour chacune.
+
+Les limites des fournisseurs sont déclarées dans le code sous forme de `debrid.Capabilities`, pour que le code générique de la bibliothèque les lise au lieu de les supposer. Ajouter un backend revient à remplir cette structure, pas à modifier le gestionnaire de torrents.
 
 ## Limites de débit {#rate-limits}
 
@@ -77,18 +88,18 @@ Pour comparer avec les autres fournisseurs mesurés de la même façon : Real-De
 
 ## Limites du compte {#account-limits}
 
-| Forfait | Emplacements actifs | Partage | Taille max. de torrent | Remarques |
+| Forfait | Emplacements actifs | Partage | Taille max. des torrents | Remarques |
 |---|---|---|---|---|
-| Free | 1 | aucun | 10 GB | 1 ajout/24 h, 10 ajouts/mois, pas de torrents privés |
-| Essential | 3 | — | 200 GB | pas de délai d'attente, ajouts en cache illimités |
-| Standard | 5 | 2 semaines | — | |
-| Pro | 10 | 30 jours | — | expiration après 30 jours |
+| Free | 1 | aucun | 10 Go | 1 ajout/24 h, 10 ajouts/mois, pas de torrents privés |
+| Essential | 3 | — | 200 Go | pas de délai d'attente, ajouts en cache illimités |
+| Standard | 5 | 2 semaines | 200 Go | |
+| Pro | 10 | 30 jours | 1 To | expiration après 30 jours |
 
-Source : [Restrictions de compte](https://support.torbox.app/en/articles/9836418-account-restrictions).
+Source : [Account Restrictions](https://support.torbox.app/en/articles/9836418-account-restrictions).
 
-`/user/me` indique le forfait sous forme de numéro, et ces numéros ne suivent pas l'ordre des prix : **0 Free, 1 Essential, 2 Pro, 3 Standard**. Standard a été ajouté après Pro. Jusqu'au 2026-10-03, zurg lisait le forfait 2 comme Standard, ce qui donnait aux comptes Pro cinq emplacements et le plancher d'utilisation de Standard.
+`/user/me` indique le forfait sous forme de nombre, et ces nombres ne suivent pas l'ordre des prix : **0 Free, 1 Essential, 2 Pro, 3 Standard**. Standard a été ajouté après Pro. zurg lisait le forfait 2 comme Standard jusqu'au 2026-10-03, ce qui donnait aux comptes Pro cinq emplacements et le plancher d'utilisation de Standard.
 
-**Les emplacements actifs sont la limite caractéristique de TorBox**, alors que celle de Real-Debrid concerne la bande passante. Un torrent occupe un emplacement pendant son téléchargement *ou son partage*, donc avec un forfait payant, un torrent terminé peut en occuper un pendant jusqu'à 30 jours.
+**Les emplacements actifs sont la restriction principale de TorBox**, alors que pour Real-Debrid c'est la bande passante. Un torrent occupe un emplacement pendant son téléchargement *ou son partage*, donc sur un forfait payant, un torrent terminé peut en occuper un pendant jusqu'à 30 jours.
 
 ### Ce que fait zurg {#what-zurg-does-1}
 
