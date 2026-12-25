@@ -1,5 +1,6 @@
 ---
 label: Command line
+title: "zurg command line"
 icon: terminal
 order: 85
 ---

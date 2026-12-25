@@ -1,7 +1,9 @@
 ---
 label: Persistent caches
+title: "Persistent read caches in zurg"
 icon: database
 order: 85
+description: "What zurg keeps on disk between restarts, where each cache lives and which work it saves. Clearing a cache doesn't change the library."
 ---
 
 # Persistent read caches

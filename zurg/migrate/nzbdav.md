@@ -2,6 +2,7 @@
 label: From nzbdav
 icon: arrow-right
 order: 60
+description: "Move from nzbdav to zurg. The two differences in the folder tree, measured on the same five releases, and how to switch without losing your library."
 ---
 
 # Migrating from nzbdav to zurg

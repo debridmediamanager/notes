@@ -1,5 +1,6 @@
 ---
 label: DMM buttons in Safari
+title: "Debrid Media Manager buttons in Safari"
 icon: browser
 order: 82
 ---

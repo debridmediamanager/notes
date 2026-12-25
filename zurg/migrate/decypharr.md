@@ -2,6 +2,7 @@
 label: From decypharr
 icon: arrow-right
 order: 80
+description: "Move from decypharr to zurg. Which folders and settings carry over, what each path becomes and how to switch without losing your library."
 ---
 
 # Migrating from decypharr to zurg

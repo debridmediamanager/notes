@@ -1,7 +1,9 @@
 ---
 label: Real-Debrid API notes
+title: "How the Real-Debrid API behaves"
 icon: note
 order: 20
+description: "Notes on how Real-Debrid handles torrents, cached files, download links and errors, from building zurg against its API."
 ---
 
 # Torrents

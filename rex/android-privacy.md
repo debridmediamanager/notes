@@ -2,6 +2,7 @@
 label: rex for Android privacy policy
 icon: shield-lock
 visibility: hidden
+description: "What rex for Android sends from your device, where it goes and what it never collects. No account with us, no ads and no analytics."
 ---
 
 # rex for Android: privacy policy

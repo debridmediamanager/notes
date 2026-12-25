@@ -1,5 +1,6 @@
 ---
 label: Architecture
+title: "zurg architecture"
 icon: cpu
 order: 90
 ---

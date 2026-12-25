@@ -1,5 +1,6 @@
 ---
 label: rex questions
+title: "rex FAQ: questions before and after you install"
 icon: question
 order: 95
 ---

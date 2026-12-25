@@ -1,7 +1,9 @@
 ---
 label: Sonarr & Radarr for Usenet
+title: "Sonarr and Radarr with Usenet, step by step"
 icon: arrow-switch
 order: 79
+description: "Use zurg as the SABnzbd download client in Sonarr and Radarr, so Usenet grabs become files you can import and play without downloading the release."
 ---
 
 # Sonarr and Radarr, step by step

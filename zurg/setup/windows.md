@@ -1,7 +1,9 @@
 ---
 label: Windows
+title: "Install zurg on Windows"
 icon: terminal
 order: 70
+description: "Install zurg on Windows from PowerShell or by hand: WinFsp, the binary, the first setup and how to fix the errors you may see."
 ---
 
 # Windows, the binary, from scratch

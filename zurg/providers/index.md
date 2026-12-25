@@ -1,7 +1,9 @@
 ---
 label: Providers
+title: "Debrid and Usenet providers zurg supports"
 icon: plug
 order: 85
+description: "Add Real-Debrid, TorBox, AllDebrid, Premiumize, Debrid-Link, Offcloud or Usenet to zurg. Each account is one entry in config.yml and you can run several."
 ---
 
 # Providers

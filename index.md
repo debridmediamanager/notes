@@ -1,5 +1,6 @@
 ---
 label: Home
+title: "Guides for DMM, zurg and rex"
 description: "Guides and reference for Debrid Media Manager, zurg and rex. Find releases, set up a library and watch in your favorite player."
 icon: home
 order: 100

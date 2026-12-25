@@ -1,7 +1,9 @@
 ---
 label: Setup
+title: "Install zurg on Linux, macOS, Windows or Docker"
 icon: rocket
 order: 90
+description: "Install zurg on Linux, macOS, Windows, Docker or Unraid. Pick the binary or a container and see which one your host needs."
 ---
 
 # Setup

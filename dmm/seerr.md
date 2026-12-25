@@ -1,5 +1,6 @@
 ---
 label: Seerr through DMM
+title: "Use Seerr with DMM instead of Radarr and Sonarr"
 icon: inbox
 order: 56
 ---

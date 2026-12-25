@@ -1,7 +1,9 @@
 ---
 label: Jellyfin settings and scans
+title: "Jellyfin settings and scans for a zurg library"
 icon: device-camera-video
 order: 83
+description: "The Jellyfin library settings and scheduled tasks to check on a zurg mount, so image extraction and intro analysis don't read from your provider all day."
 ---
 
 # Jellyfin Features & Capabilities

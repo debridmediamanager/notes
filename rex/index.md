@@ -1,5 +1,6 @@
 ---
 label: rex
+title: "rex docs: set up a media server that owns no files"
 icon: server
 order: 70
 ---

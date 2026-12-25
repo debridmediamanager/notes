@@ -1,7 +1,9 @@
 ---
 label: Plex settings and scans
+title: "Plex settings and scans for a zurg library"
 icon: play
 order: 86
+description: "How zurg works with Plex Media Server: the config keys, the library scans it starts, the watchlist and what to change when you run rex beside Plex."
 ---
 
 # Plex Features & Capabilities

@@ -1,5 +1,6 @@
 ---
 label: E2E testing
+title: "zurg end-to-end tests"
 icon: beaker
 order: 30
 ---

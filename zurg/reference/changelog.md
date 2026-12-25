@@ -1,7 +1,9 @@
 ---
 label: Changelog
+title: "zurg changelog"
 icon: history
 order: 60
+description: "What changed in zurg, newest first: new features, fixes and the config keys that come with them."
 ---
 
 # Changelog

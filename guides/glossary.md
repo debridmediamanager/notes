@@ -1,5 +1,6 @@
 ---
 label: What each piece does
+title: "What DMM, zurg, rex and their apps each do"
 description: "One line for every piece of DMM, zurg and rex, from DMM Cast, the Kodi addon and DMM Mobile to rex-stremio, the Jellyfin and Emby plugins and the words you meet in the guides."
 icon: list-unordered
 order: 90

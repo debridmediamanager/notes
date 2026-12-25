@@ -1,7 +1,9 @@
 ---
 label: Tags
+title: "zurg tags and filters reference"
 icon: tag
 order: 80
+description: "Every tag zurg puts on a release by itself, such as resolution, codec, HDR and audio, for use in your directory filters."
 ---
 
 # zurg Tags Documentation

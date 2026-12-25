@@ -1,7 +1,9 @@
 ---
 label: Linux
+title: "Install zurg on Linux"
 icon: server
 order: 90
+description: "Install zurg on Linux with one command or by hand: the packages it needs, the right build for your CPU, the first setup and the checks."
 ---
 
 # Linux binary setup

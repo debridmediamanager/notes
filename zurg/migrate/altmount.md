@@ -2,6 +2,7 @@
 label: From AltMount
 icon: arrow-right
 order: 90
+description: "Move from AltMount to zurg. What changes in the folder tree, measured on the same five releases, and how to switch without losing your library."
 ---
 
 # Migrating from AltMount to zurg

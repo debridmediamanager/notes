@@ -1,7 +1,9 @@
 ---
 label: Configuration
+title: "zurg config.yml reference"
 icon: gear
 order: 90
+description: "Every zurg config.yml option with its name, default and what it does, from providers and directories to repair, Plex and Usenet."
 ---
 
 # zurg Configuration Documentation

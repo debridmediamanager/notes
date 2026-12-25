@@ -1,7 +1,9 @@
 ---
 label: macOS
+title: "Install zurg on macOS"
 icon: device-desktop
 order: 80
+description: "Install zurg on an Intel or Apple silicon Mac with one command or by hand: macFUSE, the right build, the first setup and the checks."
 ---
 
 # macOS Tutorial

@@ -2,6 +2,7 @@
 label: zurg searches for Sonarr & Radarr
 icon: inbox
 order: 77
+description: "Let zurg search your indexers for what Sonarr and Radarr want, with no download client. Compare it with using zurg as a SABnzbd or a qBittorrent."
 ---
 
 # Let zurg fetch what Sonarr and Radarr want

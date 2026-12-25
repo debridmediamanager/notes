@@ -2,6 +2,7 @@
 label: Sonarr & Radarr for torrents
 icon: download
 order: 80
+description: "Use zurg as the qBittorrent download client in Sonarr and Radarr, so torrent grabs land on your debrid account and import from the mount."
 ---
 
 # Sonarr and Radarr with torrents, step by step

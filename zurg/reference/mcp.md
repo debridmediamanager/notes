@@ -1,5 +1,6 @@
 ---
 label: MCP server
+title: "The zurg MCP server"
 icon: plug
 order: 70
 ---

@@ -1,7 +1,9 @@
 ---
 label: rex with zurg
+title: "Set up rex with zurg, step by step"
 icon: server
 order: 90
+description: "Set up rex with zurg and play a movie from your debrid or Usenet library in the official Plex apps. Every step says what you should see."
 ---
 
 # rex with zurg

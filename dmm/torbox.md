@@ -1,8 +1,9 @@
 ---
 label: TorBox in DMM
+title: "How to use TorBox in Debrid Media Manager"
 icon: package
 order: 95
-description: "How to use TorBox in Debrid Media Manager: signing in with your API key, what the free plan can't do, Instant TB results, the library, Cast, sending Usenet releases to TorBox Pro and the errors you may see."
+description: "Use TorBox in Debrid Media Manager: sign in with your API key, find cached releases, send Usenet to TorBox Pro and fix the errors you may see."
 ---
 
 # TorBox in DMM

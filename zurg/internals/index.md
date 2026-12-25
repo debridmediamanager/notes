@@ -1,5 +1,6 @@
 ---
 label: Internals
+title: "zurg internals"
 icon: tools
 order: 50
 ---

@@ -1,5 +1,6 @@
 ---
 label: Docker
+title: "Run zurg in Docker on Linux"
 icon: container
 order: 85
 ---

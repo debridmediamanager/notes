@@ -1,5 +1,6 @@
 ---
 label: zurg
+title: "zurg docs: debrid and Usenet in one folder"
 icon: file-directory
 order: 80
 ---

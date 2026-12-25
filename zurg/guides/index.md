@@ -1,7 +1,9 @@
 ---
 label: zurg guides
+title: "zurg guides: Plex, Jellyfin, Sonarr, Radarr and Usenet"
 icon: book
 order: 80
+description: "Step by step guides for zurg: mount Real-Debrid, stream Usenet, connect Plex, Jellyfin and Stremio, and use Sonarr and Radarr."
 ---
 
 # zurg guides {#guides}

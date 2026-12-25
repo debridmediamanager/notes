@@ -2,6 +2,7 @@
 label: Renaming
 icon: pencil
 order: 68
+description: "Rename a release folder or a file on zurg's mount. The new name is stored beside the release. Nothing is copied or downloaded and your debrid account isn't touched."
 ---
 
 # Renaming releases and files

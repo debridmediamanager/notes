@@ -1,8 +1,9 @@
 ---
 label: Debrid library in Plex on your TV
+title: "Watch your debrid library in Plex on your TV"
 icon: device-desktop
 order: 94
-description: "How to watch your debrid library in the Plex app on your TV without a Plex server holding the files: rex is a media server that owns no files. A source such as zurg tells it what is in your Real-Debrid, TorBox or Usenet library and rex streams each file when you press play. rex is free."
+description: "Watch your Real-Debrid, TorBox or Usenet library in the Plex app on your TV without a Plex server holding the files. rex streams each one when you press play."
 ---
 
 # How do I watch my debrid library in Plex on my TV without a Plex server holding the files?

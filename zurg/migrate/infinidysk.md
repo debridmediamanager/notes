@@ -2,6 +2,7 @@
 label: From InfiniDysk
 icon: arrow-right
 order: 70
+description: "Move from InfiniDysk to zurg. What zurg adds and leaves out, measured on the same five releases, and how to switch without losing your library."
 ---
 
 # Migrating from InfiniDysk to zurg

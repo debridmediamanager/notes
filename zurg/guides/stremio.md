@@ -1,5 +1,6 @@
 ---
 label: Stremio addon for Usenet
+title: "Use zurg as a Stremio addon"
 icon: device-desktop
 order: 81
 ---

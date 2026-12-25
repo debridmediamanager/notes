@@ -2,6 +2,7 @@
 label: Directory config UI/UX
 icon: paintbrush
 order: 40
+description: "An assessment of zurg's Directory Configuration page: what it shows today, where it falls short and what to change."
 ---
 
 # Directory Configuration UI/UX Assessment
