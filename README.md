@@ -19,6 +19,17 @@ To add a pair, include the English player and both YouTube links in the guide, a
 
 Run `python3 checks/videos.py .retype` after a full build and `python3 checks/videos.py --live` after publication.
 
+## Search engines, AI answers and link previews
+
+After Retype, `i18n/metadata.py` gives every page one 1200x630 share card (its section's `assets/social-card-*.png`),
+TechArticle and breadcrumb JSON-LD, its language's `og:locale` and the dates git has for its source. It also finishes
+`llms.txt`. `python3 checks/metadata.py .retype` checks all of it. The dates need the whole git history, so CI checks
+out with `fetch-depth: 0`; a shallow clone publishes no dates.
+
+A page says what it is about in its front matter: `label` is the sidebar name, `title` the name search results and
+previews show (add one when the heading alone means nothing elsewhere, like "TorBox") and `description` one or two
+sentences of 60 to 170 characters. Without a description Retype takes the first paragraph.
+
 ## Translations
 
 Write English only. Every push to `main` translates what changed into Chinese, Spanish, Arabic, Indonesian,

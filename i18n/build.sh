@@ -53,8 +53,10 @@ cp assets/favicon.ico .retype/favicon.ico  # search engines and browsers also as
 printf '/*.md\n  X-Robots-Tag: noindex\n' > .retype/_headers
 # Every page names its translations (hreflang) and one sitemap lists all languages for search engines.
 python3 i18n/translate.py seo --site .retype --host notes.debridmediamanager.com || exit 1
+python3 i18n/metadata.py .retype . || exit 1
 python3 i18n/videos.py .retype || exit 1
 python3 checks/videos.py .retype || exit 1
 python3 checks/indexing.py .retype || exit 1
+python3 checks/metadata.py .retype || exit 1
 git checkout -q -- retype.manifest 2>/dev/null || true  # retype rewrites the tracked manifest on every build
 exit "$status"
