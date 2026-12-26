@@ -107,7 +107,7 @@ INFO  router.qbittorrent  qBittorrent: torrents are offered to alldebrid, in tha
 
 ## 2. Find the API key
 
-The API key is the entire authentication on this endpoint, so get it right once and don't paste it anywhere public.
+The API key opens this endpoint, and so do the dashboard's username and password when you set them, so get it right once and don't paste it anywhere public.
 
 **If you left `api_key` empty**, zurg generated one on first start and wrote it to `data/qbittorrent-apikey`:
 
@@ -629,7 +629,7 @@ With it off the client copies instead, and off a debrid mount a copy means readi
 
 **zurg turns it back on** when it has the \*arr's API key, through a [Radarr or Sonarr source](acquisition.md) (one with `enabled: false` is enough) or the dashboard banner that asks for it. It checks at start, every ten minutes and when the \*arr first calls zurg, and switches **Remove Completed** on through the \*arr's own API. A client that fails its own **Test** cannot be changed, and zurg keeps a warning with the reason.
 
-**Nothing in the \*arr says it copied.** The import is reported as successful either way. A move is one `MOVE __magic__` line in zurg's log. A copy through zurg's own mount lands in `data/local`, and zurg finds it there within about two minutes, turns it back into a placement, deletes the copy and logs `A client copied …` with a banner on the dashboard. A copy through a mount of your own is a `PUT` carrying the release's full byte count, which zurg takes, writes to `data/local` and turns back into a placement the same way. The download the copy took cannot be given back.
+**Nothing in the \*arr says it copied.** The import is reported as successful either way. A move is one `MOVE __magic__` line in zurg's log. A copy through zurg's own mount lands in `data/local`, and when it is larger than `magic.sidecar_max_mb` zurg finds it there within about two minutes, turns it back into a placement, deletes the copy and logs `A client copied …` with a banner on the dashboard. A copy through a mount of your own is a `PUT` carrying the release's full byte count, which zurg takes, writes to `data/local` and turns back into a placement the same way. The download the copy took cannot be given back.
 
 **Use Hardlinks instead of Copy** is not a substitute: the client only consults it once it has already decided to copy, so it cannot turn a copy back into a move.
 

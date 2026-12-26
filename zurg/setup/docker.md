@@ -288,7 +288,7 @@ Pulling or recreating the image changes none of these files.
 
 `data/rclone-cache` is the one that grows. The mount keeps what it reads,
 the whole file for a film played to the end, after playback ends, up to **20G** by default and
-never past 30G free on the disk, so
+never past 30G free on the disk (rclone 1.64 or newer), so
 the bind directory needs room for the cache on top of everything else. The 72h
 age limit does not bound it in practice — anything that reads the library, a
 media server's nightly pass included, counts as touching the file.
