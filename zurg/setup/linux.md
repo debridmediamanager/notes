@@ -143,7 +143,7 @@ curl -fsS http://127.0.0.1:9999/ready
 
 ## Disk the mount uses
 
-The mount caches every file it reads under `~/zurg/data/rclone-cache`. It keeps the whole file after playback ends. Left alone that cache grows to **256G** and stays there. It is not cleared when a video stops. The 72h age limit will not save you either. rclone counts a file as touched whenever anything reads it and a media server's nightly maintenance pass reads the whole library.
+The mount caches every file it reads under `~/zurg/data/rclone-cache`. It keeps the whole file after playback ends. Left alone that cache grows to **20G**, or less when the disk is down to 30G free, and stays there. It is not cleared when a video stops. The 72h age limit will not save you either. rclone counts a file as touched whenever anything reads it and a media server's nightly maintenance pass reads the whole library.
 
 Check what it holds.
 
@@ -151,14 +151,14 @@ Check what it holds.
 du -sh ~/zurg/data/rclone-cache
 ```
 
-If 256G is more than the disk can spare then cap it lower in `config.yml`.
+To give it more room on a big disk, or less on a small one, set both limits in `config.yml`.
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
 Restart zurg afterwards. To empty it by hand stop zurg first and then run this.

@@ -40,6 +40,7 @@ on it, because an NZB account cannot add torrents.
 providers:
   - type: torbox_nzb
     token: YOUR_TORBOX_API_KEY
+    cached_only: false   # true: TorBox takes only NZBs it already holds
 ```
 
 On a fresh container install save your key in `~/zurg/secrets/torbox` first,
@@ -99,6 +100,10 @@ The client blocklists the release and searches again.
   slots for its torrents.
 - **60 posts an hour.** TorBox takes that many new NZBs an hour per key. A big
   backlog, such as a full `nzbs/` on first start, drains over hours.
+
+## Taking only what TorBox already holds
+
+`cached_only` is off by default, and TorBox fetches every NZB it is given. With `cached_only: true` each NZB is posted with TorBox's `add_only_if_cached`, so TorBox takes only a release it already holds, which is ready as soon as TorBox lists its files. On a miss TorBox creates nothing: no download, no queue entry, no slot. The release lists as failed with "not cached: TorBox does not have this NZB cached and cached_only is on". Sonarr and Radarr see a failed download in the SABnzbd history, so they blocklist it and search again. Acquisition moves on to its next release and keeps the miss out of what it tells DMM about the release. An NZB you dropped in `nzbs/` yourself stays listed as failed. A miss is not posted again until the file changes or zurg restarts, because it still spends one of the 60 posts an hour. The dashboard's repair button always posts without the flag, since it exists to have TorBox fetch a release again.
 
 ## One NZB account per instance
 

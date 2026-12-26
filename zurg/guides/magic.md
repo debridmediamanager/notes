@@ -292,6 +292,28 @@ Over the first is `413`, over the second `507`. They bound what *zurg* writes. W
 
 A sidecar can also go inside a release folder, which is where an \*arr writes the `.nfo` for a file it imported there. zurg writes and renames one at any name the release does not already hold, and refuses one that would take the name of the release's own file. A `DELETE` of a sidecar really deletes it, which is the one place in `__magic__` where a delete is not a tombstone: a tombstone hides an entry the library still holds elsewhere, and a sidecar's bytes live in `data/local` and nowhere else.
 
+## Copies an \*arr made instead of moving
+
+An import that should have been a rename sometimes arrives as a copy. The client reads the whole file through the mount, which downloads it from the debrid account, and writes it under the name it imports to. Under the default `union_writable: local` the mount puts those bytes in `data/local`, so every such import leaves a real file the size of the release on zurg's disk. Three things cause it, and all three are settings in the client:
+
+- **Remove Completed off on a qBittorrent download client.** The client thinks every torrent is still seeding, so it copies each import and keeps the original. Nothing is ever deleted.
+- **A manual import set to Hardlink/Copy Files.** The same: a copy, and the original kept.
+- **The download folder and the root folder on two volumes** of the client's container. The rename fails inside the container, and the client copies the file and then deletes the original. See [One volume for the download folder and the root folders](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
+
+zurg takes the space back in every case. Once a minute it looks through the whole of `data/local` for files larger than `magic.sidecar_max_mb`, which nothing zurg writes itself can be. A file that has stopped changing since the last look, and whose length and bytes match a file in the library, is that file copied. zurg compares three 64 KiB samples (the start, the middle and the end) rather than reading the whole file again. Inside `__magic__` the copy becomes the placement the rename would have written: the path streams from the release again, the copy is deleted, and the original leaves `__magic__/__all__` exactly as a move would have taken it. A copy usually goes within two minutes of the client finishing it. A `DELETE` of the original is still watched for as well, which catches the copy a few seconds after it lands.
+
+Each reclaimed copy is one error line in the log, `A client copied …`, naming the file, how much was downloaded to write it, the most likely cause and the fix. zurg reads the cause from what it saw: an original that was deleted points at the volumes, an original still in place whose release a qBittorrent job holds points at Remove Completed, and anything else at a manual import. The main dashboard shows a banner about it for a week after the last copy, and `/magic/` lists every copy since zurg started.
+
+Some files are left where they are, and zurg says so in the log:
+
+- **A copy outside `__magic__`.** Nothing can take its place there, because the library only puts files inside `__magic__`. The library already streams the same file, so the copy can go unless you want it on this disk.
+- **A copy of a file you already placed somewhere.** A file has one placement, and adopting the copy would move yours.
+- **A file that matches nothing in the library.** zurg never deletes a file it cannot prove is a copy.
+
+The main dashboard lists what was left, largest first, with a button to delete each file or all of them, and `zurg doctor` counts it on its `data/local` line.
+
+Only plain files are compared this way. An entry inside a RAR or 7z archive has no length zurg knows without opening the archive, so a copy of one is caught only by the watch that follows the original's `DELETE`.
+
 ## The dashboard
 
 Once the library has loaded, zurg logs one line saying how many rows the table holds and how many of them are dangling, so a library that has lost content does not keep a growing set of rows nothing mentions. `/magic/` on zurg's normal port shows what the table holds: every stored row grouped by release, what each one is and where it came from, the dangling ones in their own section, and the sidecar tree with its size against the budget. It also reports the journal and snapshot sizes, and the size of the whole of `data/local` — the number that says whether something is importing by copying, because under the default `union_writable: local` a client that copies rather than moves puts the bytes there and nothing else would ever show it.

@@ -463,11 +463,11 @@ Get-NetFirewallApplicationFilter -Program "$HOME\zurg\zurg.exe" | Get-NetFirewal
 
 ## Keeping the cache small
 
-The mount saves every file it plays, in full, to `data\rclone-cache` inside the zurg folder (`$HOME\zurg\data\rclone-cache` if you used the one-line install). It keeps those files after playback ends and grows up to 256G by default.
+The mount saves every file it plays, in full, to `data\rclone-cache` inside the zurg folder (`$HOME\zurg\data\rclone-cache` if you used the one-line install). It keeps those files after playback ends and grows up to 20G by default, and stops caching when the drive is down to 30G free.
 
 Don't count on the 72h age limit to clean it up. Plex's scheduled tasks read the cached files every night, which resets their age, so nothing ever expires. The size cap is the limit that actually holds.
 
-To use less disk, lower the cap in `config.yml`. `rclone_extra_args` is one list, so add the new lines under the `--links` you already have instead of writing a second `rclone_extra_args:`:
+To change either limit, set both in `config.yml`. `rclone_extra_args` is one list, so add the new lines under the `--links` you already have instead of writing a second `rclone_extra_args:`:
 
 ```yaml
 rclone_extra_args:
@@ -495,6 +495,20 @@ Remove-Item -Recurse -Force .\data\rclone-cache\vfs\*, .\data\rclone-cache\vfsMe
 To check how much space it really takes, open the `rclone-cache` folder's Properties and read **Size on disk**. Partly downloaded files are sparse, so **Size** reports far more than the drive actually holds.
 
 More detail is in [Disk the mount uses](../reference/config.md#disk-the-mount-uses).
+
+## Running a script when the library changes
+
+`on_library_update` runs in PowerShell on Windows. Each changed path is one
+element of `$args`, spaces and all. Hand them on with `@args`:
+
+```yaml
+on_library_update: '& C:\zurg\my_update.ps1 @args'
+```
+
+Inside `my_update.ps1`, `$args[0]` is the first path. zurg already refreshes
+Plex, Jellyfin and Emby itself, so you only need this for anything else, such
+as a filebot run. The old `plex_update.ps1 --% "$args"` example passed the
+text `$args` and every path split at its spaces. Replace it with the line above.
 
 ## Updating zurg
 
@@ -533,7 +547,7 @@ Start with `.\zurg.exe doctor` in the zurg folder (`cd $HOME\zurg`). It checks t
 | `realdebrid will not take <name>: it refuses that name outright` | Real-Debrid blocks some release names (`WEBRip` and friends). Grab a differently-named release; nothing is wrong with the setup. |
 | An add fails with `could not read back id=…` or rate-limit text | The account's API budget is spent. A first library walk can spend it. So can a second zurg on the same token. Let the walk finish. Do not share one token across instances. |
 | Task start refused, `0x800710E0` | The task is still "running" — a launcher window never exited. `Stop-ScheduledTask zurg`, then start. |
-| `data\rclone-cache` keeps growing | That is the mount's playback cache, capped at 256G by default. See [Keeping the cache small](#keeping-the-cache-small). |
+| `data\rclone-cache` keeps growing | That is the mount's playback cache, capped at 20G by default. See [Keeping the cache small](#keeping-the-cache-small). |
 
 Still stuck? Ask in the **zurg-support** forum on [Discord](https://discord.com/invite/7u4YjMThXP). [Getting help](../../guides/remote-help.md) says what to include.
 

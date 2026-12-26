@@ -69,7 +69,7 @@ From then on zurg asks Plex to scan each folder that changes. It also turns off 
 | In Docker, Plex's libraries go empty after zurg restarts, and `docker exec plex ls /zurg_mnt/zurg` says `Transport endpoint is not connected` | Give Plex's container zurg's folder with `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [One Docker Compose file](../zurg/guides/docker-compose.md) has it. |
 | New things show up in zurg's folders but not in Plex | Do step 4. Until then, press **Scan Library Files** on the library in Plex. |
 | zurg says `bad_token` | The Real-Debrid token is wrong or cut short. [Your Real-Debrid API token](real-debrid-api-token.md#when-something-is-wrong) has the fix. |
-| Your disk fills up | zurg keeps a copy of what you play, up to 256G by default. Cap it as [Keeping the cache small](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) or [Disk the mount uses](../zurg/setup/linux.md#disk-the-mount-uses) (Linux) shows. |
+| Your disk fills up | zurg keeps a copy of what you play, up to 20G by default. Cap it as [Keeping the cache small](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) or [Disk the mount uses](../zurg/setup/linux.md#disk-the-mount-uses) (Linux) shows. |
 
 Still stuck? Ask in the **zurg-support** forum on [Discord](https://discord.com/invite/7u4YjMThXP). [Getting help](remote-help.md) says what to include.
 
