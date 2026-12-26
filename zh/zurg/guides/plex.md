@@ -15,6 +15,15 @@
 - 服务器发现(`pkg/plex/auth.go`):会获取带有 HTTP/HTTPS 两种端点的 Plex 资源,如果存在直连端点就过滤掉中继端点,处理 IPv6 地址,并对每个条目的 `/identity` 发起探测(TLS 验证已禁用)。只会考虑账号**拥有**的服务器(`auth.go` 中的 `device.Owned`),共享给你的服务器永远不会出现。探测失败的条目会直接从响应中剔除,而不是带着 `last_error` 返回(`enrichServersWithIdentity`,`auth.go`)。
 - 选择服务器后会写入 `plex_server_url`/`plex_token` 到配置中,重新初始化 Plex 客户端,(重新)启动匹配调度器,触发一次匹配,并刷新缓存的仪表盘状态(`HandlePlexServerSelect`,`internal/handlers/dashboard/dashboard.go`)。`/plex/logout` 会清空已保存的值以及状态缓存。
 
+## 当 Plex 服务器是 rex 时 {#when-the-plex-server-is-rex}
+`PlexIsRex`(`internal/config/config.go`)在`plex_server_url`为`rex_url`时为true；或者zurg上次连接时服务器响应了`GET /rex/sources`(`pkg/scan/scanner.go`)时也为true。rex不保存Plex数据库，它只通过zurg推送的内容认识每个影片(来自DMM的放置，或手动设置的id)。因此在这种情况下：
+- 不做Plex扫描(feed会把每次变更告诉rex)，也不做匹配：如果让rex匹配，rex会把自己的猜测当作该版本的id，DMM会放置它，zurg再以精确匹配的方式推回去。仪表盘会隐藏Sync with Plex。
+- 不做季修复：rex按放置方式给剧集编号，从不根据文件名编号。
+- 不使用Plex设置策略(`plex_settings_policy`)：rex不会自行扫描、分析或清空任何内容。
+- 不做Plex备份，也不做回收站清理：rex没有Plex数据库(zurg的读取器在`rex.db`中找不到`media_parts`表)，所以被rex取代的Plex遗留下来的`plex_database_path`属于那个Plex，它的id指向rex上的其他行。备份页面会说明这一点。
+- 手动匹配页面不会向rex查询(保存的rating key会指向另一行)，并会提示到rex中使用Fix Match。Fix Match的结果会通过feed回传：每次快照之后以及每十分钟，zurg会读取`GET /rex/feed/{source}/matches`，并保留列出的每个版本的id(IMDb，否则`tmdb://`，否则`tvdb://`)，即其`matched_at`时手动设置的值，除非之后在管理页面上又设置过(`IDByHandAt`)。旧版rex会对列表请求返回404，zurg会识别这一点，只判断一次。
+- Watchlist保持不变：它通过`plex_token`读取plex.tv，对于账户拥有的服务器，该token就是账户自己的token。
+
 ## Plex 客户端能力（`pkg/plex/client.go`） {#plex-client-capabilities-pkgplexclientgo}
 - 连接生命周期：延迟启动选项（`WithDeferredStart`）、通过请求 `/identity` 做校验的 `ValidateConnection` 检查，以及优雅关闭 `Close`。没有重启 API。仪表盘里的 `RestartAllowed`/`RestartReason` 是根据服务器地址（本地/局域网还是远程）推断出来的，只用于显示（`internal/handlers/dashboard/plex_status.go:getPlexConnectionDetails`）。
 - 扫描队列：动态作业队列/工作者（`common.DynamicJobQueue`）。`ProcessJob` 会发出 `GET /library/sections/{key}/refresh` 请求，带上 Plex 请求头，每个作业**最多只能带一个** `path` 查询参数，多于一个会被直接拒绝（`client.go`）。没有路径的作业就是整个分区的刷新。503 会变成服务器繁忙错误，404 会报告该媒体库已从 Plex 中删除。`GetJobQueueSize` 可以查看积压的作业数。

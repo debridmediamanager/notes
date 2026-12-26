@@ -533,6 +533,26 @@ curl.exe -s -G "http://$ZURG/api" `
 
 感谢 Discord 上的 **.telmen** 询问如何用 Usenet 做到这一点。
 
+### 或者通过浏览器扩展（NZB Unity） {#or-from-a-browser-extension-nzb-unity}
+
+NZB Unity 会把来自索引站页面（例如 NZBGeek）的 NZB 发送到 SABnzbd。它从自己的扩展来源（origin）调用 API，因此浏览器会把 zurg 的响应隐藏起来，除非 zurg 明确允许该来源。在你把它加入允许列表之前，抓取请求仍会到达 zurg，但扩展会报告失败，也无法读取队列。
+
+在 `sabnzbd.cors_origins` 下填写你的安装所使用的扩展来源，然后重启 zurg：
+
+```yaml
+sabnzbd:
+  enabled: true
+  cors_origins:
+    - chrome-extension://mpejfoghnejnbfkpbiafklkmlhebkapb   # NZB Unity from the Chrome Web Store
+    - moz-extension://<uuid>                                # Firefox: this install's Internal UUID
+```
+
+- **Chrome：** 来源是 `chrome-extension://` 加上扩展的 ID，在开启开发者模式后的 `chrome://extensions` 中可以看到。上面的 ID 是 NZB Unity 在 Chrome 应用商店的页面 ID。
+- **Firefox：** 每次安装都会分配一个独立的 UUID。打开 `about:debugging#/runtime/this-firefox`，找到 NZB Unity，复制它的 **Internal UUID**。单独的 UUID 会被识别为 `moz-extension://<uuid>`。重新安装扩展会得到新的 UUID。
+- **在 NZB Unity 中，** 把下载器 URL 设为 `http://<zurg>:9999/api`（或 `/sabnzbd/api`），API 密钥填写 zurg 的 SABnzbd 密钥。不要把用户名和密码写进 URL。
+
+只接受精确的扩展来源。zurg 会忽略网站、`*` 和通配符，并为每一个这类条目记录一条警告。这个设置决定哪个扩展可以读取 zurg 的响应；谁能获得响应，仍由 API 密钥决定。NZB Unity 以链接形式发送的抓取（`addurl`，这是它在 NZBGeek 上的做法）可以正常工作。对于它自己上传 NZB 文件的站点（`addfile`），则无法工作，因为 zurg 会拒绝浏览器从其他站点发起的任何写入操作。
+
 ## 从 zurg 端观察 {#watching-from-zurgs-side}
 
 zurg 的 `/magic/` 页面会列出端点曾经收到过的每一个 NZB。Sonarr 和 Radarr 会删除它们抓取过的任务，而记录会在之后保留一周，这样轮询和删除恰好同时发生时，两次返回的结果也一致。如果某个 **Failed** 或 **Stuck**（排队超过一小时）的任务已经没有客户端会再删除它，比如你停止把 zurg 当作它们的下载客户端之后，可以按住它的 **Clear** 按钮清除。清除时会删除它的 NZB，除非某次导入仍在使用它。

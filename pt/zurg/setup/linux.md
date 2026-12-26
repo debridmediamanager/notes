@@ -134,31 +134,31 @@ curl -fsS http://127.0.0.1:9999/ready
 
 ## Disco que o mount usa {#disk-the-mount-uses}
 
-O mount guarda em cache todo arquivo que lê, em `~/zurg/data/rclone-cache`. Ele mantém o arquivo inteiro depois que a reprodução termina. Se você não fizer nada, esse cache cresce até **256G** e fica assim. Ele não é limpo quando um vídeo para. O limite de 72h também não resolve, porque o rclone conta um arquivo como acessado sempre que alguma coisa o lê, e a manutenção noturna do servidor de mídia lê a biblioteca inteira.
+O cache do mount guarda o que ele lê em `~/zurg/data/rclone-cache`. Para um filme assistido até o fim, isso significa o arquivo inteiro, e ele continua lá depois que a reprodução termina. Se nada for feito, o cache cresce até **20G**, ou menos quando o disco fica com apenas 30G livres (rclone 1.64 ou mais novo), e fica nesse tamanho. Ele não é limpo quando um vídeo para. O limite de 72h também não resolve, porque o rclone considera um arquivo acessado sempre que qualquer coisa o lê, e a manutenção noturna de um servidor de mídia lê a biblioteca inteira.
 
-Veja o que ele está guardando.
+Para ver o que ele tem:
 
 ```bash
 du -sh ~/zurg/data/rclone-cache
 ```
 
-Se 256G for mais do que o disco pode suportar, então limite o tamanho em `config.yml`, com um valor menor.
+Para dar mais espaço em um disco grande, ou menos em um disco pequeno, defina os dois limites no `config.yml`.
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-Reinicie o zurg depois. Para esvaziar o cache manualmente, pare o zurg primeiro e depois rode este comando.
+Reinicie o zurg depois. Para esvaziar o cache manualmente, pare o zurg primeiro e depois execute o comando abaixo.
 
 ```bash
 rm -rf ~/zurg/data/rclone-cache/vfs/* ~/zurg/data/rclone-cache/vfsMeta/*
 ```
 
-Se você mover o diretório do zurg, o cache é renomeado e a cópia antiga fica para trás. O zurg recupera esses arquivos na próxima inicialização e registra no log quanto espaço liberou. Os detalhes e como desativar isso estão em [a referência de configuração](../reference/config.md#disk-the-mount-uses).
+Mover o diretório do zurg renomeia o cache e deixa a cópia antiga para trás. O zurg recupera esses arquivos na próxima inicialização e registra no log quanto espaço liberou. Os detalhes e a forma de desativar isso estão em [a referência de configuração](../reference/config.md#disk-the-mount-uses).
 
 ## Gerenciando o zurg {#managing-zurg}
 

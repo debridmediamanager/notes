@@ -5,7 +5,7 @@ Semua yang diputar dengan cara ini juga masuk ke library dan muncul di Plex.
 
 ## Konfigurasi {#configuration}
 
-Addon ini butuh akun NZB, `nzb` atau [`torbox_nzb`](../providers/torbox-nzb.md), yang dipakai untuk mengirim datanya, dan minimal satu indexer. Dengan `torbox_nzb`, rilis yang sudah ada di TorBox akan mulai dalam waktu tunggu addon, selama tidak ada post NZB lain yang sedang menunggu. Rilis yang belum ter-cache harus selesai diproses di TorBox dulu, dan itu butuh waktu lebih lama daripada yang biasanya ditunggu player.
+Addon ini membutuhkan akun NZB, `nzb` atau [`torbox_nzb`](../providers/torbox-nzb.md), yang menyediakan data file, dan minimal satu indexer. Dengan `torbox_nzb`, rilis yang sudah ada di TorBox akan mulai dalam waktu tunggu addon jika tidak ada post NZB lain yang sedang menunggu; rilis yang belum ter-cache harus selesai diproses di TorBox dulu, dan itu lebih lama dari yang biasanya ditunggu player.
 
 ```yaml
 stremio:
@@ -21,15 +21,15 @@ stremio:
       api_path: /api/v1/api   # for an indexer that 404s the default /api
 ```
 
-Semua pengaturannya ada di halaman config, di bawah **Stremio Addon**: tombol on/off, daftar indexer, dan batas jumlah hasil. URL addon juga ditampilkan di sana, lengkap dengan tombol salin, dibuat dari alamat yang kamu pakai untuk membuka dashboard. Gunakan alamat itu: lihat [Memasang di perangkat lain](#installing-it-on-another-device).
+Semuanya ada di halaman konfigurasi di bawah **Stremio Addon**: sakelar, daftar indexer, dan batas jumlah hasil. URL addon juga ditampilkan di sana, lengkap dengan tombol salin, dibuat dari alamat tempat Anda membuka dashboard. Itulah alamat yang sebaiknya dipakai. Lihat [Memasang di perangkat lain](#installing-it-on-another-device).
 
-Saat startup, zurg mencatat URL addon di log:
+Kartu **Stremio Addon** di halaman konfigurasi menampilkan URL addon. Token tidak pernah dicatat di log. Jika `stremio.token` kosong, zurg akan membuat token sendiri dan menyimpannya di `data/stremio-token`:
 
 ```
 <zurg>/stremio/<token>/manifest.json
 ```
 
-Tempel URL itu di Stremio (Addons → kotak pencarian menerima URL). Token di path itu adalah satu-satunya otorisasi. Klien Stremio tidak mengirim autentikasi sendiri, jadi rute ini ada di luar basic auth, sama seperti endpoint SABnzbd. Perlakukan URL ini seperti password: link putar yang dihasilkan membawa api key indexer kamu, dan siapa pun yang punya URL ini bisa memakai jatah grab indexer dan koneksi news server kamu.
+Tempelkan URL itu ke Stremio (Addons → kotak pencarian menerima URL). Token di dalam path adalah satu-satunya otorisasi, karena klien Stremio tidak mengirim autentikasi sendiri. Itulah sebabnya rute ini berada di luar basic auth, sama seperti endpoint SABnzbd. Perlakukan URL ini seperti kata sandi: link play yang dihasilkannya memuat api key indexer Anda, dan siapa pun yang memegang URL ini bisa menghabiskan jatah grab indexer dan koneksi news server Anda.
 
 ## Memasang di perangkat lain {#installing-it-on-another-device}
 

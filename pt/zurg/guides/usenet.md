@@ -35,7 +35,7 @@ Este guia cobre contas de notícias, NZBs, o mount e o Plex.
 
 ## 1. Configure suas contas de notícias {#1-configure-your-news-accounts}
 
-Cada conta no zurg é uma entrada em `providers:`. Uma conta Usenet faz autenticação com credenciais do servidor em vez de um token de API, então ela tem um bloco `nntp` no lugar de `token`:
+Cada conta no zurg é uma entrada em `providers:`. Uma conta Usenet se autentica com credenciais do servidor em vez de um token de API, por isso ela tem um bloco `nntp` no lugar de `token`:
 
 ```yaml
 zurg: v1
@@ -51,7 +51,7 @@ providers:
       cache_size_mb: 512     # decoded articles held in memory, across all files
 ```
 
-É só isso. Adicione contas debrid ao lado dela, se você tiver:
+É isso. Adicione contas debrid ao lado, se você tiver:
 
 ```yaml
 providers:
@@ -60,24 +60,24 @@ providers:
   - type: nzb
     nntp:
       host: news.example.com
-      ...
+      # port, tls, username, password and the rest
 ```
 
 | Chave | Padrão | Observações |
 |---|---|---|
-| `host` | *(obrigatório)* | O servidor de notícias. Um host ausente ou vazio gera erro na inicialização. |
+| `host` | *(obrigatório)* | O servidor de notícias. Um host ausente ou vazio é um erro na inicialização. |
 | `port` | `563` com TLS, `119` sem | |
 | `tls` | `false` | Ative. NNTP sem criptografia envia sua senha em texto puro e suas leituras para qualquer pessoa no caminho. |
 | `username` / `password` | `""` | |
-| `connections` | `8` | **Defina isso como o limite real do seu plano.** Não é um limite de taxa com o qual você precise ser educado: uma única conexão carrega uma fração da velocidade de um provedor, então o zurg lê nesse número. Baixo demais e o streaming fica lento; acima do limite do plano e o servidor começa a recusar conexões. |
-| `warm_connections` | `4` | Conexões ociosas e autenticadas mantidas abertas para que uma leitura nunca espere por uma nova conexão. Abrir uma conexão leva cerca de 0,8s entre TCP, TLS, saudação e `AUTHINFO`, e sem um piso isso era pago no caminho de demanda após cada início e cada período de inatividade. Elas saem de `connections` em vez de serem extras — o plano conta essas conexões como abertas, e o zurg as mantém vivas com um `DATE` periódico — então o piso é limitado pelo limite. `-1` não mantém nenhuma, o que é o ideal para um plano cobrado por tempo de conexão. O `warm_connections` no nível superior define o padrão para uma conta que não informa nenhum — veja [conexões aquecidas](../reference/config.md#warm-connections). |
-| `cache_size_mb` | `512` | Dados de artigos decodificados mantidos em memória, compartilhados entre todos os arquivos sendo lidos, em vez de por arquivo. |
+| `connections` | `8` | **Defina isso com o limite real do seu plano.** Não é um limite de taxa para ser educado: uma única conexão carrega uma fração da velocidade de um provedor, então o zurg lê nesse número. Baixo demais e o streaming fica lento; acima do limite do plano e o servidor começa a recusar conexões. |
+| `warm_connections` | `4` | Conexões ociosas e autenticadas mantidas abertas para que uma leitura nunca espere por uma nova conexão. Abrir uma conexão leva cerca de 0,8s de TCP, TLS, saudação e `AUTHINFO`, e sem um piso isso era pago no caminho de demanda após cada início e cada período de inatividade. Elas saem de `connections` em vez de serem extras — o plano conta essas como conexões abertas, e o zurg as mantém vivas com um `DATE` periódico — então o piso é limitado pelo limite. `-1` não mantém nenhuma, o que é o que um plano cobrado por tempo de conexão quer. O `warm_connections` de nível superior define o padrão para uma conta que não informa nenhum — veja [conexões aquecidas](../reference/config.md#warm-connections). |
+| `cache_size_mb` | `512` | Dados de artigos decodificados mantidos na memória, compartilhados entre todos os arquivos sendo lidos, e não por arquivo. |
 | `servers` | `[]` | Contas de notícias adicionais — veja [Mais de um provedor Usenet](#more-than-one-usenet-provider). |
 
 Duas regras que o validador de configuração aplica:
 
-- **Apenas uma entrada de provedor `nzb` habilitada.** Duas escaneariam o mesmo diretório `nzbs/` e duplicariam cada release. Isso não é um limite de quantos *provedores Usenet* você pode usar — contas de notícias extras vão em `nntp.servers` dessa única entrada, onde atendem à mesma biblioteca em vez de uma segunda cópia dela.
-- **`watchlist: true` não pode apontar para ela.** O backend Usenet não consegue adicionar conteúdo, então nunca pode ser a conta onde uma adição da watchlist do Plex vai parar.
+- **Apenas uma entrada de provedor `nzb` habilitada.** Duas varreriam o mesmo diretório `nzbs/` e duplicariam cada lançamento. Isso não é um limite de quantos *provedores Usenet* você pode usar — contas de notícias extras vão em `nntp.servers` dessa única entrada, onde atendem à mesma biblioteca em vez de uma segunda cópia dela.
+- **`watchlist: true` não pode apontar para ela.** O backend Usenet não consegue adicionar conteúdo, então nunca pode ser a conta onde uma adição da watchlist do Plex é registrada.
 
 ### Mais de um provedor de Usenet {#more-than-one-usenet-provider}
 

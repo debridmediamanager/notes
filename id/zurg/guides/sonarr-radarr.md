@@ -531,6 +531,26 @@ Diukur pada 2026-10-10 dengan Radarr 6.3, memakai `addfile` dan `addurl`, termas
 
 Terima kasih kepada **.telmen** di Discord yang bertanya cara melakukan ini dengan Usenet.
 
+### Atau dari ekstensi browser (NZB Unity) {#or-from-a-browser-extension-nzb-unity}
+
+NZB Unity mengirim NZB dari halaman indexer seperti NZBGeek ke SABnzbd. Extension ini memanggil API dari origin extension-nya sendiri, jadi browser menyembunyikan jawaban zurg dari extension tersebut kecuali zurg menyebutkan origin itu. Sampai Anda menyebutkannya, grab tetap sampai ke zurg, tetapi extension melaporkannya sebagai gagal dan tidak dapat membaca antrean.
+
+Sebutkan origin extension instalasi Anda di bawah `sabnzbd.cors_origins`, lalu mulai ulang zurg:
+
+```yaml
+sabnzbd:
+  enabled: true
+  cors_origins:
+    - chrome-extension://mpejfoghnejnbfkpbiafklkmlhebkapb   # NZB Unity from the Chrome Web Store
+    - moz-extension://<uuid>                                # Firefox: this install's Internal UUID
+```
+
+- **Chrome:** originnya adalah `chrome-extension://` ditambah ID extension, yang bisa dilihat di `chrome://extensions` dengan Developer mode aktif. ID di atas adalah halaman listing NZB Unity di Chrome Web Store.
+- **Firefox:** setiap instalasi punya UUID sendiri. Buka `about:debugging#/runtime/this-firefox`, cari NZB Unity, lalu salin **Internal UUID**-nya. UUID saja akan dibaca sebagai `moz-extension://<uuid>`. Menginstal ulang extension akan memberinya UUID baru.
+- **Di NZB Unity,** atur downloader URL ke `http://<zurg>:9999/api` (atau `/sabnzbd/api`) dan API key ke kunci SABnzbd milik zurg. Jangan sertakan username dan password di dalam URL.
+
+Hanya origin extension yang persis sama yang diterima. zurg mengabaikan website, `*`, dan wildcard, lalu mencatat peringatan untuk masing-masing. Pengaturan ini menentukan extension mana yang boleh membaca jawaban zurg; API key tetap menentukan siapa yang mendapat jawaban. Grab yang dikirim NZB Unity sebagai link (`addurl`, yang dilakukannya di NZBGeek) berfungsi. Situs tempat NZB Unity mengunggah file NZB itu sendiri (`addfile`) tidak berfungsi, karena zurg menolak setiap penulisan yang dikirim browser dari situs lain.
+
 ## Memantau dari sisi zurg {#watching-from-zurgs-side}
 
 Halaman `/magic/` di zurg mencantumkan setiap NZB yang pernah diberikan ke endpoint ini. Sonarr dan Radarr menghapus job yang mereka ambil, dan catatannya disimpan selama seminggu setelah itu, supaya poll yang bersamaan dengan penghapusan tetap memberi jawaban yang sama dua kali. Job **Failed** atau **Stuck** (antre lebih dari satu jam) yang tidak akan pernah dihapus oleh client mana pun, misalnya setelah kamu berhenti memakai zurg sebagai download client mereka, bisa dibersihkan di sini dengan menahan tombol **Clear**-nya. Membersihkan satu job akan menghapus NZB-nya, kecuali masih dipakai oleh impor.

@@ -265,36 +265,36 @@ Um zurückzurollen, setzt du `ZURG_TAG` in `.env` auf einen bestimmten Nightly-T
 
 ## Was wo liegt {#what-lives-where}
 
-Alles, was zurg schreibt, landet unter `/config`. Deshalb enthält der eine Bind `./:/config` die komplette Installation:
+Alles, was zurg schreibt, landet unter `/config`. Deshalb hält der eine Bind-Mount `./:/config` die komplette Installation:
 
-| Pfad | Was es ist |
+| Pfad | Was er enthält |
 |---|---|
 | `config.yml` | Einstellungen und Zugangsdaten der Anbieter; Änderungen im Dashboard werden hier zurückgeschrieben |
-| `data/` | Bibliotheksstatus, lokale Dateien, generierte Schlüssel und der rclone-VFS-Cache |
-| `logs/` | zurg- und rclone-Logs |
-| `dump/` | Torrent-Dumps, wenn aktiviert |
+| `data/` | Bibliotheksstatus, lokale Dateien, erzeugte Schlüssel und der rclone-VFS-Cache |
+| `logs/` | Logs von zurg und rclone |
+| `dump/` | Torrent-Dumps, falls aktiviert |
 | `strm/` | `.strm`-Dateien, wenn `save_strm_files` aktiviert ist |
-| `nzbs/` | Watch-Verzeichnis für das Usenet-Backend |
+| `nzbs/` | Überwachungsverzeichnis für das Usenet-Backend |
 
-Ein Pull oder das Neuerstellen des Images ändert keine dieser Dateien.
+Beim Ziehen oder Neuerstellen des Images ändert sich keine dieser Dateien.
 
-`data/rclone-cache` ist der Ordner, der wächst. Der Mount lädt jede Datei, die er liest, komplett herunter und behält sie auch nach dem Ende der Wiedergabe, standardmäßig bis zu **256G**. Das Bind-Verzeichnis braucht also zusätzlich zu allem anderen Platz für den Cache. Das 72h-Alter-Limit begrenzt ihn in der Praxis nicht – alles, was auf die Bibliothek zugreift, zählt als Zugriff auf die Datei, auch der nächtliche Durchlauf eines Media-Servers.
+Der Ordner `data/rclone-cache` ist der einzige, der wächst. Der Mount behält, was er liest: bei einem Film, der bis zum Ende abgespielt wurde, die ganze Datei. Nach dem Ende der Wiedergabe bleiben bis zu **20G** im Cache, standardmäßig, und nie mehr, als auf der Festplatte 30G frei lassen (rclone 1.64 oder neuer). Der Bind-Ordner braucht also Platz für den Cache zusätzlich zu allem anderen. Die Altersgrenze von 72 Stunden begrenzt ihn in der Praxis nicht, denn jeder Zugriff auf die Bibliothek zählt als Zugriff auf die Datei, auch der nächtliche Durchlauf eines Medienservers.
 
 ```bash
 du -sh ./data/rclone-cache
 ```
 
-Begrenze ihn niedriger in `config.yml`, wenn die Festplatte des Hosts so viel nicht entbehren kann:
+Beide Grenzen lassen sich in der `config.yml` ändern:
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-Wenn du den Host-Pfad hinter `/config` änderst, wird der Cache umbenannt und die alte Kopie bleibt zurück. zurg räumt solche verwaisten Verzeichnisse beim nächsten Start auf und loggt, wie viel Platz es freigegeben hat. Siehe [config.md](../reference/config.md#disk-the-mount-uses).
+Wenn der Host-Pfad hinter `/config` geändert wird, wird der Cache umbenannt und die alte Kopie bleibt liegen. zurg räumt verwaiste Verzeichnisse beim nächsten Start auf und protokolliert, wie viel Platz es freigegeben hat. Siehe [config.md](../reference/config.md#disk-the-mount-uses).
 
 ### Umgebungsvariablen für unbeaufsichtigte Installationen vorab setzen {#environment-seeding-for-unattended-installs}
 

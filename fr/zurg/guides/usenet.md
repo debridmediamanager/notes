@@ -32,7 +32,7 @@ Ce guide couvre les comptes de news, les NZB, le montage et Plex.
 
 ## 1. Configurer vos comptes Usenet {#1-configure-your-news-accounts}
 
-Chaque compte dans zurg est une entrée sous `providers:`. Un compte Usenet s'authentifie avec des identifiants de serveur au lieu d'un jeton API, donc il contient un bloc `nntp` au lieu de `token` :
+Chaque compte dans zurg correspond à une entrée sous `providers:`. Un compte Usenet s'authentifie avec des identifiants de serveur au lieu d'un jeton d'API, il contient donc un bloc `nntp` au lieu de `token` :
 
 ```yaml
 zurg: v1
@@ -48,7 +48,7 @@ providers:
       cache_size_mb: 512     # decoded articles held in memory, across all files
 ```
 
-C'est tout. Ajoute les comptes debrid à côté si tu en as :
+C'est tout. Ajoutez à côté des comptes debrid si vous en avez :
 
 ```yaml
 providers:
@@ -57,24 +57,24 @@ providers:
   - type: nzb
     nntp:
       host: news.example.com
-      ...
+      # port, tls, username, password and the rest
 ```
 
-| Clé | Défaut | Remarques |
+| Clé | Valeur par défaut | Remarques |
 |---|---|---|
-| `host` | *(obligatoire)* | Le serveur de news. Un host absent ou vide provoque une erreur au démarrage. |
+| `host` | *(obligatoire)* | Le serveur de news. Un hôte absent ou vide provoque une erreur au démarrage. |
 | `port` | `563` avec TLS, `119` sans | |
-| `tls` | `false` | Active-le. Le NNTP en clair envoie ton mot de passe et tes lectures en clair à quiconque se trouve sur le chemin. |
+| `tls` | `false` | Activez-le. Le NNTP en clair envoie votre mot de passe en clair, et vos lectures à quiconque se trouve sur le trajet. |
 | `username` / `password` | `""` | |
-| `connections` | `8` | **Mets la vraie limite de ton forfait.** Ce n'est pas une limite de débit à ménager : une seule connexion ne transporte qu'une fraction du débit du fournisseur, et zurg lit avec ce nombre. Trop bas et le streaming est lent ; au-dessus de la limite du forfait, le serveur commence à refuser les connexions. |
-| `warm_connections` | `4` | Connexions authentifiées inactives gardées ouvertes pour qu'une lecture n'attende jamais l'établissement d'une connexion. Un établissement coûte environ 0,8 s de TCP, TLS, message d'accueil et `AUTHINFO`, et sans plancher il était payé à la demande après chaque démarrage et chaque période calme. Elles sont prises sur `connections` plutôt qu'en plus : le forfait les compte comme connexions ouvertes, et zurg les maintient en vie avec un `DATE` périodique. Le plancher est donc plafonné à la limite. `-1` n'en garde aucune, ce qu'il faut à un forfait facturé au temps de connexion. Le `warm_connections` de niveau supérieur définit la valeur par défaut pour un compte qui n'en précise aucune, voir [connexions chaudes](../reference/config.md#warm-connections). |
-| `cache_size_mb` | `512` | Données d'articles décodées gardées en mémoire, partagées entre tous les fichiers lus plutôt que par fichier. |
-| `servers` | `[]` | Comptes news supplémentaires, voir [Plusieurs fournisseurs Usenet](#more-than-one-usenet-provider). |
+| `connections` | `8` | **Réglez-le sur le quota réel de votre abonnement.** Ce n'est pas une limite de débit à ménager par politesse : une seule connexion ne transporte qu'une fraction du débit d'un fournisseur, et zurg lit à ce nombre. Trop bas, le streaming est lent ; au-dessus de la limite de l'abonnement, le serveur commence à refuser les connexions. |
+| `warm_connections` | `4` | Connexions authentifiées et inactives, maintenues ouvertes pour qu'une lecture n'attende jamais l'établissement d'une connexion. Une connexion coûte environ 0,8 s (TCP, TLS, message d'accueil et `AUTHINFO`) ; sans ce plancher, ce coût était payé à la demande après chaque démarrage et chaque période d'inactivité. Elles sont prises sur `connections` et ne s'y ajoutent pas : l'abonnement les compte comme des connexions ouvertes, et zurg les garde actives avec un `DATE` périodique. Le plancher est donc plafonné au quota. `-1` n'en garde aucune, ce que veut un abonnement facturé au temps de connexion. Le `warm_connections` de niveau supérieur définit la valeur par défaut pour un compte qui n'en précise pas — voir [connexions chaudes](../reference/config.md#warm-connections). |
+| `cache_size_mb` | `512` | Données d'articles décodées conservées en mémoire, partagées entre tous les fichiers lus plutôt que par fichier. |
+| `servers` | `[]` | Comptes de news supplémentaires — voir [Plusieurs fournisseurs Usenet](#more-than-one-usenet-provider). |
 
-Deux règles que le validateur de configuration impose :
+Deux règles que le validateur de configuration applique :
 
-- **Une seule entrée de fournisseur `nzb` activée.** Deux entrées scanneraient chacune le même dossier `nzbs/` et dupliqueraient chaque release. Ce n'est pas une limite sur le nombre de *fournisseurs Usenet* que tu peux utiliser : les comptes news supplémentaires vont sous `nntp.servers` de cette entrée unique, où ils servent la même bibliothèque au lieu d'une deuxième copie.
-- **`watchlist: true` ne peut pas la cibler.** Le backend Usenet ne peut pas ajouter de contenu, donc ce ne peut jamais être le compte où atterrit un ajout à la watchlist Plex.
+- **Une seule entrée de fournisseur `nzb` activée.** Deux entrées analyseraient chacune le même répertoire `nzbs/` et dupliqueraient chaque release. Ce n'est pas une limite sur le nombre de *fournisseurs Usenet* utilisables : les comptes de news supplémentaires vont sous `nntp.servers` de cette entrée unique, où ils servent la même bibliothèque au lieu d'en créer une seconde copie.
+- **`watchlist: true` ne peut pas la cibler.** Le backend Usenet ne peut pas ajouter de contenu, il ne peut donc jamais être le compte qui reçoit les ajouts de la watchlist Plex.
 
 ### Plus d'un fournisseur Usenet {#more-than-one-usenet-provider}
 

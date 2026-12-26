@@ -16,13 +16,21 @@ acquisition:
   quality: best
   prefer: usenet          # usenet (default), torrents, or best
   best_first: false       # true makes Radarr and Sonarr take the profile's best quality first
+  max_nzb_age_days: 0     # skip Usenet posts older than this many days; 0, the default, takes any age
   max_size_gb: 0          # a cap on a film or episode, and each episode of a season pack; 0, the default, is none
   max_season_size_gb: 0   # a cap on each season a pack holds; 0, the default, is none
   exclude_words: [DV, HDR10+]  # never take a release whose name says these
   require_words: [REMUX]       # take only releases whose name says one of these
   prefer_words: [FraMeSToR]    # take a release whose name says these first, within its resolution
+  rank_groups: true       # default; then the better release groups first, by TRaSH Guides' tiers
+  check_streams: true     # default; set aside a release whose streams contradict its name
+  upgrades: true          # default; swap a DMM wanted film for a better release when one comes out
+  report_history: true    # default; tell DMM's wanted list what was taken and turned down
+  upload_nzbs: true       # default; send DMM an NZB it asks for, anonymized
   audio_languages: [original]  # take only releases with this audio (any one), read from the streams
   subtitle_languages: [en]     # and with these subtitles
+  audio_or_subtitles: false    # true: either list is enough
+  strict_languages: false      # true: refuse a release whose languages cannot be confirmed
   concurrency: 8          # titles worked on at once (default 8, at most 200)
   indexer_concurrency: 3  # calls to one indexer at once (default 3, at most 16)
   pause_while_streaming: false  # true holds new downloads while zurg is streaming
@@ -67,11 +75,11 @@ acquisition:
       check_every_secs: 60
 ```
 
-在运行 zurg 的实例上使用此功能时，需要配置一个 `nzb` 提供方或 `torbox_nzb` 账户（TorBox Pro），或者一个支持种子的 debrid 账户，也可以两者都配置。来自 Newznab 索引器的 NZB 会保存到 `nzbs/` 目录。`torbox_nzb` 账户没有可对照的新闻服务器，因此只要 TorBox 成功获取了该 NZB，就视为抓取成功。来自 Torznab 索引器的种子会发送到 debrid 账户，并且只有当该账户已经缓存了这些种子时才会添加。如果两种账户都没有配置，这些来源将无法启动，相关原因会显示在 acquisition 页面中。Plex 需要已有的 `plex_token`。Seerr 需要单独设置其基础 URL 和 API key，与 zurg 中的任何 Plex 设置互不影响。支持 URL 子路径以及以 `/api/v1` 结尾的 URL。Radarr 需要填写其基础 URL（像 `/radarr` 这样的 URL base 和末尾的 `/api/v3` 都可以）、在 **Settings > General** 中找到的 API key；如果 Radarr 看到的 zurg 挂载路径与实际不同，还需要设置 `library_path`，详见 [Radarr 的行为](#radarr-behavior)。Sonarr 使用同样的三项设置，详见 [Sonarr 的行为](#sonarr-behavior)。
+在运行 zurg 的实例上使用这些设置，需要配置 `nzb` 提供方或 `torbox_nzb` 账户（TorBox Pro），或者一个支持种子的 debrid 账户，也可以两者都配。来自 Newznab 索引器的 NZB 会保存到 `nzbs/` 目录中。`torbox_nzb` 账户没有可供核对的新闻服务器，因此这类下载是否完成，取决于 TorBox 是否已成功获取它。来自 Torznab 索引器的种子会被添加到 debrid 账户中，但只有当该账户已经缓存了这些种子时才会添加。如果两种账户都没有配置，这些来源就不会启动，获取页面会说明原因。Plex 需要现有的 `plex_token`。Seerr 需要它的基础 URL 和 API 密钥，这与 zurg 中的任何 Plex 设置相互独立。支持 URL 子路径，也支持以 `/api/v1` 结尾的 URL。Radarr 需要它的基础 URL（像 `/radarr` 这样的 URL base 以及结尾的 `/api/v3` 都可以）、来自 **Settings > General** 的 API 密钥，以及当它看到的 zurg 挂载路径与 zurg 不同时所需的 `library_path`，详见 [Radarr 的行为](#radarr-behavior)。Sonarr 使用同样的三项设置，详见 [Sonarr 的行为](#sonarr-behavior)。
 
-这些设置都在 zurg 启动时读取，与配置块中的其他内容一样。`indexer_concurrency` 同时限制搜索和 NZB 下载，因为索引器是按 key 而不是按端点计费的。索引器 key 通常是共用的，经过实测，在同时服务其他应用的 key 上，每个 key 同时 3 个请求是安全的。
+这些设置都会在 zurg 启动时读取，与配置块中的其他内容一样。`indexer_concurrency` 同时限制搜索和 NZB 下载，因为索引器是按密钥而不是按端点计量的。索引器密钥常常被多个应用共用，经过在同时服务其他应用的密钥上的测试，每个密钥同时三个请求是较为安全的数值。
 
-请保持名称和 Seerr URL 稳定，因为它们用来标识已保存的队列。轮换 Seerr key 不会影响其队列。添加来源或修改其 URL 或凭据后需要重启。现有的 `watchlist:` 和 `plex_watchlist_enabled` 设置会通过自动生成的 `plex-watchlist` 适配器继续生效。显式声明的 `plex_watchlist` 来源（即使是禁用状态）会取代旧的启用开关。配置的 Plex 账户只能被一个 Plex 来源使用。共享的搜索设置会回退到 `watchlist:` 及其现有默认值；未配置的索引器会回退到 watchlist/Stremio 的索引器。
+请保持名称和 Seerr URL 不变，它们用于标识已保存的队列。轮换 Seerr 密钥不会丢失队列。添加来源或修改其 URL 或凭据后需要重启。现有的 `watchlist:` 和 `plex_watchlist_enabled` 设置会通过自动生成的 `plex-watchlist` 适配器继续生效。一个显式的 `plex_watchlist` 来源（即使是禁用状态）会覆盖旧的启用开关。配置的 Plex 账户只能被一个 Plex 来源使用。共享的搜索设置会回退到 `watchlist:` 及其已有的默认值；未指定的索引器会回退到 watchlist/Stremio 的索引器。
 
 ## 按名称排除版本 {#excluding-releases-by-name}
 
@@ -82,6 +90,26 @@ acquisition:
 
 `exclude_words` 列出的是任何获取到的版本名称里都不能出现的词。
 用它来让不支持杜比视界或 HDR10+ 的播放器不接收这些版本，同时仍然可以获取 4K。它对所有来源一视同仁：Plex 观看列表、Seerr、Radarr 和 Sonarr 都适用。它对 Usenet 和 torrent 的搜索结果同样适用。被它排除的版本永远不会被获取、保存、添加到 debrid 账户，也不会交给 Radarr 或 Sonarr。不设置它就不会排除任何内容。zurg 和 `config.yml` 中的其他配置一样，在启动时读取它。
+
+## 保留 HDR 的 Dolby Vision 版本 {#keeping-dolby-vision-releases-with-hdr}
+
+如果你的播放器需要 HDR 回退，请按需在 config.yml 中设置以下选项，然后重启 zurg。两者默认都为 false。
+
+```yaml
+acquisition:
+  exclude_dv_only: true
+  exclude_disc_images: false
+```
+
+使用 `exclude_dv_only` 时，标注为 DV、DoVi 或 Dolby Vision 的版本，其名称中还需同时带有 HDR、HDR10、HDR10+ 或 HDR10Plus 标签。`DV.HDR10` 和 `HDR.DV` 可以通过，而只有 `DV.HYBRID` 则不行。这项检查会同时查看索引器标题和账户上的种子名称。标签并不能保证实际视频能在你的设备上播放。
+
+如果你想保留 hybrid 版本，就把 DV 从 `exclude_words` 中去掉。明确排除的规则依然生效，因此 `exclude_words: [DV]` 会同时拒绝两种版本。
+
+## 排除完整光盘 {#excluding-full-discs}
+
+在 config.yml 中设置 `acquisition.exclude_disc_images: true`，即可在自动获取时跳过整盘光盘镜像。默认值为 false。修改后需要重启 zurg。
+
+搜索时会检查发布名称中是否包含 BDMV、ISO、BD25、BD50、BD66、BD100，或 COMPLETE BLURAY、COMPLETE UHD BLURAY。名称中带有 x264、x265、REMUX、BDRip 或 BluRayRip 的发布仍然可以被获取。抓取完成后，即使索引站缩短了标题，zurg 也会检查所选文件中是否有 ISO 镜像，或 BDMV、VIDEO_TS 文件夹。走到这一步才发现光盘，说明已经用掉了一次抓取。仅有独立的传输流文件，或仅有 BluRay 标签，不算作光盘。
 
 ## 要求发布名称中包含特定词语 {#requiring-words-in-release-names}
 
@@ -147,6 +175,61 @@ acquisition:
 
 当 Radarr 或 Sonarr 通过 `sabnzbd:` 或 `qbittorrent:` 配置块把 zurg 用作下载客户端时，它们会自己搜索索引器并亲自挑选发布版本。`exclude_words` 在这种情况下不起作用。请在 *arr 中排除相同的词：使用分数低于配置文件最低分的自定义格式，或者在发布配置文件中使用 **Must Not Contain**。
 
+## 按发布组对版本排序 {#ranking-releases-by-group}
+
+```yaml
+acquisition:
+  rank_groups: true   # the default
+```
+
+在同一分辨率的版本中,zurg 会优先选择更好的发布组。它使用 [TRaSH Guides](https://trash-guides.info/) 的分级,也就是许多 Radarr 和 Sonarr 配置所用的同一套列表:
+
+| 顺序 | 发布组 |
+|---|---|
+| 第 1 | Tier 01(Remux、UHD Bluray、HD Bluray 或 WEB) |
+| 第 2 | Tier 02 |
+| 第 3 | Tier 03 |
+| 第 4 | TRaSH 未排名的发布组 |
+| 最后 | TRaSH 列为低质量(LQ)的发布组、劣质双音轨发布组,以及添加了原片没有的 Dolby Vision 或 HDR10+ 的发布组 |
+
+优先级的先后顺序保持不变:
+
+- **分辨率优先。** 使用 `quality: best` 时,Tier 01 的 1080p 版本绝不会排在 2160p 版本之前。
+- **`prefer_words` 优先。** 你指定的发布组排在 Tier 01 发布组之前。
+- **更便宜的 Usenet 下载优先。** 单文件的帖子仍排在 Tier 01 的压缩包组之前,只有在成本相同的帖子之间,分级才起作用。低质量发布组的帖子在其分辨率内依然排在最后。
+- **不会丢弃任何内容。** 如果某个标题只有低质量版本,它仍会获得一个版本。
+
+`quality: smallest` 以体积为准,因此不启用此功能。`radarr` 和 `sonarr` 来源也不启用,因为它们的配置文件自行给版本排序。设置 `rank_groups: false` 即可关闭此功能。
+
+TRaSH 的列表与发布名称末尾的发布组进行匹配,匹配方式与 Radarr 和 Sonarr 相同。在来自真实媒体库的 19,816 个发布名称上,zurg 与 Radarr 的结果一致率为 99.6%,与 Sonarr 的一致率为 99.8%。其余大多是 Radarr 和 Sonarr 无法识别发布组的名称,例如以 `.REMUX.FraMeSToR` 结尾、没有连字符的名称,zurg 仍能识别出 FraMeSToR。
+
+## 名称与实际内容不符的版本 {#releases-that-are-not-what-their-names-say}
+
+```yaml
+acquisition:
+  check_streams: true   # the default
+```
+
+zurg 会用 ffprobe 读取一个资源的各路流（视频和音频），如果流的内容和它的名字对不上，就把它搁置。它只拒绝那些比名字所说的更差的资源：
+
+| 名字上写的 | 当资源包含以下内容时搁置 |
+|---|---|
+| 2160p | 画面低于 3000x1600 |
+| 1080p | 画面低于 1600x900 |
+| HDR、HDR10、HDR10+、DV 或 Dolby Vision | 8 位画面，或 SDR 画面 |
+| TrueHD、DTS-HD MA 或 DTS:X | 只有有损音频，例如 AC-3 或普通 DTS |
+| Atmos | 既没有 TrueHD 也没有 E-AC-3 音频 |
+
+它不会拒绝以下情况：
+
+- **换了名字但同样好的资源。** 名为 DTS-HD MA、实际含 TrueHD 的 remux 会被保留。
+- **无法读取的内容。** 很多探测结果不包含色彩传输特性，而 ffprobe 4.4 之前的版本也不会列出 Dolby Vision。探测结果中缺失的信息，不会成为拒绝资源的理由，只有探测结果中实际存在且与名字相矛盾的内容才会。
+- **评论音轨。** 它们不算影片本身的音频。
+- **光盘。** BDMV 文件夹、ISO 和 `.m2ts` 文件是逐个片段进行探测的，而且往往是花絮，所以不对它们做判断。
+- **个别坏掉的剧集。** 只有当每一集都与名字相矛盾时，整季合集才会被拒绝。
+
+这项检查与[语言检查](#how-a-release-is-judged)在相同的两个时间点运行：添加种子之前，使用 DMM 已经持有的探测结果（需要 `dmm_api_key`）；以及任何抓取完成之后，使用它自己的探测结果。被搁置的资源会被当作失效的帖子处理：它会被移除，接着尝试下一个候选，仪表板还会说明原因，例如"名字上写的是 HDR 或 Dolby Vision，但画面是 8 位的"。在 DMM 有探测数据的真实片库中的 6,905 个资源里，这项检查搁置了 2 个。如需关闭，请设置 `check_streams: false`。
+
 ## 按音频和字幕语言选择 {#choosing-by-audio-and-subtitle-language}
 
 ```yaml
@@ -188,31 +271,32 @@ acquisition:
 
 ### 版本如何被评判 {#how-a-release-is-judged}
 
-- **在添加种子之前。** DMM 会保存 zurg 分析过的每个资源的 ffprobe 数据。设置了 `dmm_api_key` 后，zurg 只需一次调用就能读取所有种子结果的这些数据。如果某个种子的流里没有所需语言，它就永远不会被添加。有所需语言的种子会排在完全不了解情况的种子前面。2026-10-25 对五部电影做的测试显示，DMM 掌握了 Real-Debrid 已缓存种子中约三分之一的数据。
-- **抓取之后。** 每个抓取的资源，无论是种子还是 Usenet，入库后都会被探测一次：有 DMM 数据就用 DMM 的，没有就用 ffprobe。如果某个抓取资源的流里没有所需语言，它会像失效帖子一样被搁置。它会从 debrid 账户或监视目录中移除，下一个候选资源会立即被尝试。仪表盘会说明原因，例如 "it has no English audio, only French"。
-- **升级时保留语言。** 当 DMM 的 Wanted 列表 把某部电影升级到更好的分辨率时，新资源必须包含至少与被替换版本同样靠前的语言（按你的语言列表排序）。拉丁美洲西班牙语的 1080p 版本不会被换成卡斯蒂利亚语的 2160p 版本。
-- **无法识别的按未知处理，予以保留。** 无法读取的资源绝不会因此被拒绝。包括未标记的音轨、标记为 `und` 或 `mul` 的音轨、只能通过压缩包访问的资源，以及一分钟内没有探测结果的资源。zurg 会记录它是按原样保留的。
+- **在添加种子之前。** DMM 会保存任一 zurg 实例分析过的每个资源的 ffprobe 数据。设置 `dmm_api_key` 后，zurg 只需一次调用，就能读取所有种子结果的这些数据。如果某个种子的音轨里没有所需语言，它就永远不会被添加。有所需语言的种子会排在完全未知的种子前面。2026 年 10 月 25 日对五部电影的测量显示，对于 Real-Debrid 已缓存的种子，DMM 大约有三分之一保存了这些数据。
+- **抓取之后。** 每次抓取（无论是种子还是 Usenet）进入库之后，都会被探测一次：有 DMM 数据就用 DMM 的，没有就用 ffprobe。如果抓取到的资源音轨里没有所需语言，它会像失效的帖子一样被放到一边。它会从 debrid 账户中移除，或从监视目录中删除，下一个候选资源会立即被尝试。仪表盘会说明原因，例如"它没有英语音轨，只有法语"。
+- **升级时保留语言。** 当 DMM 的 Wanted 列表把某部电影升级到更高分辨率时，新资源必须包含至少与被替换版本同样靠前的语言（按你的列表顺序）。拉丁美洲 1080p 版本不会被换成西班牙（卡斯蒂利亚）语的 2160p 版本。
+- **语言未知的资源会被接受**，除非开启了 `strict_languages`。不会因为无法读取某些信息就拒绝一个资源。这包括没有标记的音轨、标记为 `und` 或 `mul` 的音轨、只能通过压缩包访问的资源，或者一分钟内没有完成探测的情况。zurg 会记录日志，说明它是按原样接受的。
+- 设置 `acquisition.strict_languages: true`，可以要求抓取后必须匹配语言。未探测的媒体文件可能会因为时长未知而阻止整个合集。每个主视频都必须确认每个所请求的语言列表，或者在设置 `audio_or_subtitles: true` 时满足任一列表。与匹配音轨并存的未标记音轨没有问题。如果没有可用的视频探测结果，或者无法确认所需语言，zurg 会删除该抓取结果并尝试下一个候选资源。探测失败时，这可能会拒绝一些实际上可以播放的资源。如果没有语言列表，该设置不起作用。若要单独跳过光盘镜像，请设置 `acquisition.exclude_disc_images: true`。
 
-评论音轨和音频描述音轨不计入影片的音频，评论字幕也不计入影片的字幕。这包括仅在标题中注明是评论的音轨，例如《寄生虫》的 "Commentary by Bong Joon Ho"。标题为 forced（forzados、forcés）、signs 或 songs 的字幕轨不计入字幕。仅有 forced 标记并不会排除某个音轨：外语电影的 remux 版本会把完整的英语字幕标记为 forced，好让播放器显示出来。
+评论音轨和音频描述音轨不算作电影的音频，评论字幕也不算作电影的字幕。这也包括仅在标题中标注为评论的音轨，例如《寄生虫》中的"Commentary by Bong Joon Ho"。标题中带有 forced（forzados、forcés）、signs 或 songs 的字幕轨道不算作字幕。仅有 forced 标志并不会排除某个音轨：外语电影的 remux 版本会把完整的英语字幕标记为 forced，以便播放器显示它们。
 
-只判断资源的主视频文件，即时长至少为最长文件五分之一的文件。附加内容的配音通常比影片少。在整季合集中，每一集都必须有该语言。
+只判断资源的主视频文件，即长度至少为最长文件五分之一的文件。附加内容的配音通常比电影少。在季度合集中，每一集都必须具有所需语言。
 
-因语言而被搁置的资源会被搁置 30 天，与失效帖子一样，即使你之后更改了语言设置也是如此。
+因语言问题被放到一边的资源会在 30 天内一直被搁置，与失效的帖子一样，即使你之后更改了语言设置也是如此。
 
 ## DMM Wanted 列表 {#dmm-wanted-list}
 
-DMM 赞助者在 debridmediamanager.com 页面上点击 **Want** 按钮，把电影和剧集加入 Wanted 列表，列表显示在 `/wanted` 页面。只要设置了 `dmm_api_key`，zurg 就会读取这个列表，不需要再写别的配置。不用挂载任何东西，也不涉及 Sonarr 或 Radarr。这个来源叫 `dmm-wanted`，每 60 秒轮询一次。
+DMM 赞助者可以在 debridmediamanager.com 的页面上点击 **Want** 按钮，把电影和剧集加入 Wanted 列表，列表可在 `/wanted` 查看。只要设置了 `dmm_api_key`，zurg 就会读取这个列表，无需做其他配置。不需要挂载任何东西，也不涉及 Sonarr 或 Radarr。这个源名为 `dmm-wanted`，每 60 秒轮询一次。
 
-- **会抓取什么。** 电影会抓取一次，之后如有升级（见下文）也会抓取升级版本；如果 `quality` 是一个列表（见下文），则会按其中每个分辨率各抓一份。剧集会抓取所想季中已播出的集数；如果整部剧都想看，则抓取每一季已播出的集数；新集播出后也会继续抓取。DMM 会为每个标题发送 IMDb、TMDB 和 TVDB 的 ID、年份，剧集还会发送已播出的集数，编号与 TMDB 的一致。特别篇从不列出。正在播出的那一季会按零散单集抓取，因为还没有合集能覆盖它。
-- **何时搜索。** 电影会在它首次上线家庭观看时开始搜索：如果 TMDB 知道它最早的数字版、实体版或电视播出日期，DMM 会发送那一天的日期，zurg 最迟在那一天开始搜索，之后每两分钟搜索一次，持续六小时，然后每十分钟搜索一次，直到该日期后两天，这与[新集](#sonarr-behavior)的做法相同。绝不使用影院上映日期：WEB-DL 是随数字版一起发布的。剧集的最新一集也按同样方式定日期，如果 DMM 知道它的播出时间，就精确到播出的那个小时。没有日期的标题保持普通重试，间隔最长一周，列表上的内容永远不会被[暂停](#persistence-and-recovery)。等待下一次尝试的电影，会在下一次轮询时，如果 DMM 看到有新的 Usenet 帖子提到它，就立即搜索。
-- **下载到哪里。** 与其他来源相同：来自 Newznab 索引器的 NZB 会进入本实例的 Usenet 后端，来自 Torznab 索引器的种子则会进入已经缓存了该资源的debrid账户，具体取决于 `prefer` 优先选哪一个。`quality`、`max_size_gb`（整季合集则按每集计算）、`exclude_words` 和[语言](#choosing-by-audio-and-subtitle-language)都会生效；如果你写了 `max_season_size_gb`，它也会生效。
-- **索引器。** 如果没有在 `acquisition:`、`watchlist:` 或 `stremio:` 下写任何索引器，这个密钥还会搜索 DMM 自己的索引器：它的 Usenet 索引器，以及它知道 Real-Debrid 或 AllDebrid 已经有缓存的种子（`/api/torznab/cached`）。只要写了任何索引器，这两者都会被替换。
-- **确认。** 电影的下载检查通过后，zurg 会告知 DMM，电影就会从 zurg 读取的列表中移除，除非它在等待升级或等待它的另一份副本（见下文）。`/wanted` 页面会显示这些状态。剧集会留在列表上，持续被跟踪，直到你在那里把它删除。删除标题后，zurg 就会停止处理它。
-- **升级。** 如果电影的发布名称标明的分辨率低于 `quality` 所指向的分辨率（`best` 和 `4k` 为 2160p，`1080p` 为 1080p，`720p` 为 720p），它会留在列表上。一旦出现标明分辨率更高的发布版本，zurg 就会抓取它，直到持有该版本为止。当更好的副本通过检查后，如果旧副本是 zurg 抓取的，就会被删除，从 2026-10-30 的夜间构建版起生效：对于种子，是 zurg 添加它的那个账户中的种子；对于 NZB，是监视目录中的 NZB。如果旧副本本来就是你的，则会保留；如果其中任何内容已被放到 `__magic__` 下（例如被 Radarr 导入），也会保留。发布名称中没有标明分辨率的版本永远不会升级，`quality: smallest` 也不会升级任何内容。在出现更好的发布版本之前，电影大约每周搜索一次，并且永远不会被[暂停](#persistence-and-recovery)。此功能默认开启；在 `acquisition:` 块中设置 `upgrades: false` 即可关闭。
-- **多个分辨率各一份副本。** 当 `quality` 写成列表，例如 `[1080p, 4k]` 时，每部电影会保留其中每个分辨率各一份副本。参见[多个分辨率各一份副本](#a-copy-at-each-of-several-resolutions)。
-- **没有抓取账户。** 如果实例没有 `nzb` 提供方、没有 `torbox_nzb` 账户（TorBox Pro），也没有支持种子的 debrid 账户，它就不会读取这个列表。
+- **会获取什么。** 电影只获取一次，之后如果有升级版本（见下文）才再次获取；当 `quality` 是列表时，则按每个分辨率各获取一份（见下文）。剧集会获取所选季中已播出的集数；如果整部剧都在列表中，则获取每一季的已播出集数。新播出的集数也会陆续获取。DMM 会为每个标题提供 IMDb、TMDB 和 TVDB ID、年份，以及剧集目前已播出的集数（编号与 TMDB 的编号方式相同）。特别篇从不列出。仍在播出的季会以零散集数的形式获取，因为还没有整季的合集可用。
+- **何时搜索。** 电影会在它登陆家庭影院时开始搜索：如果 TMDB 知道它最早的数字版、实体版或电视发行日期，DMM 会发送该日期，zurg 等到当天为止，之后每两分钟搜索一次，持续六小时，然后每十分钟搜索一次，直到发行后两天。这与[新剧集](#sonarr-behavior)的处理方式相同。从不使用影院上映日期：WEB-DL 通常在数字版发行时才上线。剧集的最新一集也按同样方式定日期，如果 DMM 知道播出时间，则精确到小时。没有日期的标题按普通的重试规则处理，重试间隔最长一周，列表中的内容也绝不会[暂停](#persistence-and-recovery)。等待下次尝试的电影，如果 DMM 在下次轮询时发现有新的 Usenet 帖子提到它，就会在那时搜索。
+- **下载到哪里。** 与其他任何源相同：来自 Newznab 索引器的 NZB 会交给本实例的 Usenet 后端，来自 Torznab 索引器的种子则会放到已缓存该内容的 debrid 账户上，具体取决于 `prefer` 优先选择哪一个。`quality`、`max_size_gb`（对于季合集，按每集计算）、`exclude_words` 和[语言](#choosing-by-audio-and-subtitle-language)设置都会生效；如果你写了 `max_season_size_gb`，它也会生效。
+- **索引器。** 如果在 `acquisition:`、`watchlist:` 或 `stremio:` 下没有写任何索引器，这个密钥会同时搜索 DMM 自己的索引器：它的 Usenet 索引器，以及 DMM 知道已在 Real-Debrid 或 AllDebrid 上缓存的种子（`/api/torznab/cached`）。只要你写了任何索引器，这两者都会被替换。
+- **确认。** zurg 检查过某部电影的下载后，会通知 DMM，这部电影就会从 zurg 读取的列表中移除，除非它还在等待升级或等待它的另一份副本（见下文）。`/wanted` 会显示移除的时间。剧集会一直留在列表中，并持续被跟踪，直到你在 DMM 上将其删除。删除某个标题后，zurg 就会停止处理它。
+- **升级。** 如果电影的发行名称标明的分辨率低于 `quality` 所要求的（`best` 和 `4k` 为 2160p，`1080p` 为 1080p，`720p` 为 720p），它会留在列表中。当出现分辨率更高的发行版本时，只要它标明的分辨率高于 zurg 现有的副本，zurg 就会获取，直到拥有 `quality` 所要求分辨率的那一份。更好的副本通过检查后，旧副本会被删除，但前提是它是由 zurg 获取的，并且从 2026-10-30 的夜间构建版本开始生效：种子来自 zurg 为其添加的账户，NZB 来自监视目录。如果旧副本原本就是你自己的，则保留；如果其中任何内容已被放到 `__magic__` 下（例如由 Radarr 导入），同样保留。发行名称未标明分辨率的版本永远不会被升级，`quality: smallest` 也不会升级任何内容。在出现更好的发行版本之前，大约每周搜索一次这部电影，并且它永远不会被[暂停](#persistence-and-recovery)。此功能默认开启；在 `acquisition:` 块中设置 `upgrades: false` 即可关闭。
+- **每个分辨率各一份副本。** 当 `quality` 写成列表时，例如 `[1080p, 4k]`，每部电影和每一集都会按列表中的每个分辨率各保留一份副本。参见[多个分辨率各保留一份副本](#a-copy-at-each-of-several-resolutions)。
+- **没有下载账户时。** 如果实例没有 `nzb` 提供方、没有 `torbox_nzb` 账户（TorBox Pro），也没有支持种子的 debrid 账户，它就不会读取这个列表。
 
-**同一个密钥下运行两个 zurg 时，两者都会抓取每个标题。** 两者读取的是同一个列表，所以请只在其中一个上运行 Wanted 列表，并在其他实例上将其设为禁用：
+**同一个密钥上运行两个 zurg 时，两者都会获取每个标题。** 它们读取的是同一个列表，因此请只在其中一个上运行 Wanted 列表，并在其他实例上将其设为禁用：
 
 ```yaml
 acquisition:
@@ -222,34 +306,58 @@ acquisition:
       enabled: false
 ```
 
-赞助过期或密钥被重置都会导致列表停止。zurg 会记录一条警告，说明 DMM 拒绝了 `dmm_api_key`，然后每小时重试一次；如果你设置了新密钥，则会立即重试。此前已经抓取的内容会保留在你的媒体库中。
+赞助过期或密钥被重置后，列表会停止工作。zurg 会记录一条警告，说明 DMM 拒绝了 `dmm_api_key`，并在一小时后再次请求，或在你设置新密钥后立即请求。已经获取的内容会保留在你的媒体库中。
+
+### zurg 向 DMM 报告的 Wanted 标题信息 {#what-zurg-tells-dmm-about-a-wanted-title}
+
+zurg 会为每个标题保存一份获取历史，不论来源是哪里：它取过并确认的每个 release，它抓取或尝试过但拒绝的每个 release 及其原因，每次没有找到任何内容的检查，以及之后被替换或删除的每个 release。每个标题最近的五条显示在其阶段下的[获取页面](#watching-it-work)上，最近的十条则在 `/acquisition/status.json` 中以 `history` 形式提供。每个标题保留最新的 100 条事件。同一个 release 因同一原因被拒绝，无论遇到多少次，都只算一条事件；一个标题每隔半小时以相同方式失败，也只保留一条对应事件。
+
+对于 Wanted 列表，zurg 会把这份历史发送给 DMM，并在 `/wanted` 页面中展示。
+
+```yaml
+acquisition:
+  report_history: true   # the default
+  upload_nzbs: true      # the default
+```
+
+每条事件发送的内容包括：事件发生的时间、release 的名称、大小、发布日期和分辨率、季和集、种子的 info hash 或 NZB 的 SHA-256、以代码形式给出的原因，以及部分原因附带的一句详细说明。对于剧集，还会发送 zurg 已拥有哪些已播出的集、缺少哪些集。只有当 zurg 为某一集取得了 release 并通过检查，或者它的搜索所对应的 release 已经在库中时，这一集才算已拥有。如果你自己添加了一个 zurg 搜索无法匹配的 release，这一集不计入已拥有：zurg 仍会继续寻找它，在 zurg 取得某个 release 之前，DMM 会将其显示为缺失。zurg 绝不会发送索引器的名称、NZB 链接、账户名称、库 ID 或路径。设置 `report_history: false` 则不发送任何内容，历史记录仅保留在获取页面上。
+
+DMM 会把赞助者的 zurg 取得并确认的 release 作为提示提供给其他赞助者的 zurg，但不会透露这些 release 原属于谁：
+
+- 其他人**取得**的 release，会作为该标题的又一个候选。在相同分辨率的 release 中，zurg 会优先尝试它，并且和处理搜索结果一样，受 `quality`、`max_size_gb`、`exclude_words`、语言规则以及获取后检查的约束。它绝不会在未经查看的情况下被直接取用，这一点与你从 DMM 自行发送的 release 不同。
+- 两个或更多赞助者的 zurg **拒绝**的 release，若其性质如此（不是该影片、没有视频、是样本、或文章已失效），则会被跳过。zurg 自己不会把这样的 release 报告为被拒绝，因为它并未检查过该 release。
+
+当 zurg 从你自己的某个索引器取得一个 NZB 时，DMM 可能会请求该文件，以便将该 release 提供给其他赞助者。此时 zurg 会上传一份匿名化的副本：保留文件的主题（subject）、文章的大小、编号和消息 ID，以及 NZB 中若有的密码。在此之前，索引器写入下载内容的所有信息都会被移除：其他所有 meta 标签、注释、发布者、日期和新闻组，因为有些索引器会为每个账户设置不同的这些内容。zurg 报告的 SHA-256 即为该副本的哈希值。DMM 自己提供的 NZB 绝不会被回传，匿名化之后超过 8 MB 的 NZB 也不会上传。设置 `upload_nzbs: false` 则不上传任何文件，但仍会报告历史。
+
+较旧版本的 DMM，或你自行托管的 DMM，没有这些端点。此时 zurg 会在六小时后重试，并像以前一样进行获取。DMM 会跳过它无法读取的事件并保存其余部分；zurg 会记录被跳过的内容，且不会再次发送。
 
 ### 每种分辨率各保留一份副本 {#a-copy-at-each-of-several-resolutions}
 
-将 `quality` 写成列表，可以让Wanted 列表中的每部电影在其中的每种分辨率下都保留一份副本。例如，这样 1080p 电视播放时就不会因为 4K 文件需要转码而受影响：
+为 `quality` 写成列表，可以让 DMM Wanted 列表中的每部电影、每一集剧集都在每个分辨率下保留一份副本。例如，1080p 的电视可以直接播放 1080p 版本，而不必转码 4K 文件：
 
 ```yaml
 acquisition:
   quality: [1080p, 4k]
 ```
 
-每份副本都只取不高于自身分辨率的最佳版本，绝不取高于它的版本。1080p 副本不会取 2160p 版本，也不会取名称中未标明分辨率的版本，因为那可能是任何分辨率。4K 副本只有在无法取到标明分辨率的版本时，才会取这类未标明分辨率的版本，并会一直保留，因为未标明分辨率的版本永远不会被升级。每份副本各自升级，最高升级到自身的分辨率。如果两份副本会取到同一个版本，它们就共用一份副本，只有两者都不再持有它时，这份副本才会被删除：
+每份副本选择的是不超过其自身分辨率的最佳版本，绝不会选择高于它的版本。1080p 副本不会选择 2160p 版本，也不会选择文件名中未标明分辨率的版本，因为那样的版本可能是任何规格。4K 副本只有在无法选择任何标明了分辨率的版本时，才会选择这类未标明分辨率的版本，并且会一直保留它，因为未标明分辨率的版本从不会被升级。每份副本各自升级，最高升级到各自的分辨率。如果两份副本会选择同一个版本，它们就共用一份副本，只有当两者都不再持有该版本时，这份副本才会被删除：
 
 | 已发布的版本 | 1080p 副本 | 4K 副本 | 你的库中 |
 |---|---|---|---|
-| 720p | 该 720p | 同一个 720p | 该 720p |
-| + 1080p | 升级为该 1080p | 升级为该 1080p | 该 1080p |
-| + 2160p | 保持不变 | 升级为该 2160p | 该 1080p 和该 2160p |
+| 720p | 720p | 同一个 720p | 720p |
+| + 1080p | 升级为 1080p | 升级为 1080p | 1080p |
+| + 2160p | 保持不变 | 升级为 2160p | 1080p 和 2160p |
 
-只发布了 2160p 的电影会立即获得 4K 副本，等出现 1080p 或更低分辨率的版本时再获得 1080p 副本。在此之前，大约每周搜索一次，且绝不会被搁置。只有当每份副本都持有一个它不再希望升级的版本时，这部电影才会离开 zurg 读取的清单。
+仅以 2160p 发布的电影会立即获得其 4K 副本；等到出现 1080p 或更低分辨率的版本时，再获得其 1080p 副本。在此之前，它大约每周搜索一次，且不会被搁置。只有当每份副本都持有一个它认为不能更好的版本后，这部电影才会从 zurg 读取的列表中移除。
 
-- **列表可以写什么。** 两个或更多的 `4k`（或 `2160p`）、`1080p` 和 `720p`，每个只能出现一次，顺序和大小写不限。写其他内容时 zurg 会拒绝启动，并提示 `acquisition.quality lists resolutions, each once: 4k, 1080p or 720p`。只有一个值的列表会被当作该单个值处理，所以 `[1080p]` 等同于 `quality: 1080p`，只保留一份副本；如果想要 4K，就在这里写 `4k`，因为 `[2160p]` 会被拒绝。
-- **只能写在 `acquisition:` 块中。** `watchlist:` 下的 `quality` 只能是一个值；在那里写列表会导致 zurg 无法启动。配置页面上的画质设置只会修改 `watchlist.quality`，当 `acquisition.quality` 已写入时，它不会产生任何影响。
-- **只适用于 DMM Wanted 列表上的电影。** 清单上的剧集以及所有其他来源仍然只获得一份副本，选择方式就像 `quality` 只列出了最高的那个分辨率：对它们来说，`[1080p, 4k]` 等同于 `quality: 4k`，`[720p, 1080p]` 等同于 `quality: 1080p`，后者在没有 1080p 版本发布时仍然会取 2160p 版本。
-- **设置 `upgrades: false` 时**，每份副本都保留它取到的第一个版本。只发布了 720p 时，两份副本都会永久是这个 720p。
-- **在你写入该列表之前已获取的电影**会重新获取，每种分辨率各一份副本。如果某份副本的最佳版本已经在你的库中，它就直接使用该版本。zurg 绝不会删除之前获取的副本：如果新副本替代了它，请自行删除。
-- **改回单个值**时，现有副本保持不变。
-- **一旦第一份副本入库，`/wanted` 就会将这部电影显示为已获取**，并显示 zurg 取到的第一个版本。它不会显示仍在等待哪种分辨率。在你写入该列表之前已获取的电影，可能会一直显示着当时所等待的分辨率的 "waiting for"（等待中）状态。
+- **列表可以写什么。** 从 `4k`（或 `2160p`）、`1080p` 和 `720p` 中选取两个或更多，每个只写一次，顺序和大小写不限。写其他内容时 zurg 会拒绝启动，并提示 `acquisition.quality lists resolutions, each once: 4k, 1080p or 720p`。只有一个值的列表会被当作该值处理，因此 `[1080p]` 等同于 `quality: 1080p`，只保留一份副本；这里应写 `4k`，因为 `[2160p]` 会被拒绝。
+- **只能写在 `acquisition:` 块中。** `watchlist:` 下的 `quality` 只能是一个值；在那里写列表会导致 zurg 无法启动。配置页面上的画质设置只编辑 `watchlist.quality`，如果已经写了 `acquisition.quality`，它就不起作用。
+- **剧集**会按每个分辨率分别跟踪：每份副本各自获取不超过其分辨率的整季合集和剧集，并且会为每份副本各自查找新剧集。只有当某一季没有更高分辨率的单集发布时，副本才会获取该季合集，且上限为自身分辨率：4K 副本会获取 2160p 单集，而不会获取 1080p 合集。单集不会被升级，因此如果某集在获取时只有 720p 版本，那么两份副本中它都会保持为 720p。你从 DMM 发送的剧集只获取一次，而不是每个分辨率各获取一次。这一行为从 2026-11-08 的每夜构建版开始生效；在此之前，剧集只保留一份副本，分辨率为列表中的最高值。
+- **仅适用于 DMM Wanted 列表。** 其他所有来源仍然只获取一份副本，选择方式就像 `quality` 只写了列表中最高的那个分辨率：对它们而言，`[1080p, 4k]` 等同于 `quality: 4k`，`[720p, 1080p]` 等同于 `quality: 1080p`，而后者在没有 1080p 版本时仍会选择 2160p 版本。
+- **设置 `upgrades: false` 时**，每份副本保留它获取到的第一个版本。如果当前只有 720p 版本，两份副本都会永久保持为这个 720p 版本。
+- **在你写入列表之前获取的电影和剧集**（对于剧集，指 2026-11-08 每夜构建版之前获取的）会被重新获取，每个分辨率各一份副本。如果某份副本的最佳版本已在你的库中，就直接使用它。zurg 不会删除之前获取的副本：如果新副本要替代它，请自行删除旧的。
+- **改回单一值**时，现有副本保持原样。
+- **电影首份副本入库后，`/wanted` 会显示为已获取**，并列出 zurg 获取的第一个版本。它不会显示仍在等待哪个分辨率。在你写入列表之前获取的电影，可能仍然显示当时等待的分辨率为"waiting for"。
 
 ### 从 YouTube 串流一部电影 {#streaming-a-film-from-youtube}
 
@@ -277,6 +385,72 @@ acquisition:
 - **Plex 无法播放。** 它不是挂载点上的文件。请使用 rex、Jellyfin 或 Kodi。
 - **必须提供 cookies。** 没有已登录账号的 cookies，YouTube 提供的地址大多只有分开的视频和音频，或者根本没有，所以 zurg 会关闭备用方案启动，并说明原因。请从已登录 YouTube 的浏览器导出 cookies，最好与 zurg 在同一网络中。在该浏览器中退出登录会使 cookies 失效。
 - **每个字节都经过 zurg。** 不会重定向到 YouTube：rex 会在其转码器发出的每个请求中附带其来源的登录信息（包括被重定向的请求），而 YouTube 会将串流与解析它的地址绑定。因此，任何能连接到 zurg 的播放器都能播放它，流量也全部由 zurg 承载。
+
+## 将 Seerr 当作 Radarr 和 Sonarr {#seerr-as-a-radarr-and-sonarr}
+
+zurg 可以模拟成一个简易的 Radarr 和 Sonarr,这样 Seerr 就能像发给任何 *arr 那样把请求发给它。它可以和下面基于轮询的 `type: seerr` 源一起使用,也可以单独使用。
+
+```yaml
+arr:
+  enabled: true
+  api_key: ""          # empty: generated and kept in data/arr-apikey
+  on_delete: unwatch   # the only value for now: a delete stops zurg acquiring
+  import_from_seerr:   # optional; see below
+    url: http://seerr:5055
+    api_key: "…"
+```
+
+其余内容仍然放在 `acquisition:` 下:索引器、`prefer`、`max_size_gb`、`max_season_size_gb`、排除规则。必须有可搜索的来源:`acquisition.indexers`;如果它为空,则使用 `watchlist:` 的索引器;再不行就用 Stremio 插件的索引器;如果设置了 `dmm_api_key`,最后用 DMM 自带的索引器。`acquisition.sources` 可以为空。
+
+### 设置 Seerr {#setting-up-seerr}
+
+在 Seerr 中，进入 **Settings → Services**，添加一个 Radarr 服务器和一个 Sonarr 服务器，填入 zurg 的 host 和 port、API key（`arr.api_key`，或者 `data/arr-apikey` 里的那个），并在下面选一个作为 **URL Base**。密钥文件只有运行 zurg 的那个用户可以读取；在 Docker 镜像中，用 `docker exec zurg cat /config/data/arr-apikey` 来读取。每个服务器都使用同一个密钥，所以新的密钥需要粘贴到所有服务器里。
+
+| URL Base | 接收的内容 |
+| --- | --- |
+| `/arr/radarr` | 电影，低于 2160p |
+| `/arr/radarr-4k` | 电影，仅 2160p（勾选 **4K Server**） |
+| `/arr/sonarr` | 剧集，低于 2160p |
+| `/arr/sonarr-4k` | 剧集，仅 2160p（勾选 **4K Server**） |
+
+Seerr 的添加请求不会说明某个服务器是不是它的 4K 服务器，所以由路径来决定：不带 `-4k` 的路径不接收 2160p 的发布版本，带 `-4k` 的路径只接收 2160p。只有 1080p 可用时，4K 请求会一直等待。同一部影片的 1080p 请求和 4K 请求是两次独立的抓取。如果希望用户看到 **Request in 4K**，也要添加 4K 服务器。
+
+质量配置文件对应 `quality` 的取值（`best`、`4k`、`1080p`、`720p`、`smallest`）。服务器上设置的，或者请求时选择的配置文件，会替换该请求的 `acquisition.quality`，并且只在该路径所接收的范围内对发布版本进行排序。根文件夹是占位符 `/zurg`；发布内容最终放到哪里由 zurg 决定。
+
+与 SABnzbd 和 qBittorrent 的端点一样，`/arr/*` 不经过 basic auth，只通过 API key 进行验证，而这正是 Seerr 发送的全部内容。
+
+### Seerr 能看到的内容 {#what-seerr-sees}
+
+- **请求添加失败。** zurg 无法处理的请求（缺少 TMDB 或 TVDB ID、未知的配置、没有受监控的季、特别篇）会返回错误，因此 Seerr 会将其标记为失败，它的 **Retry** 按钮可以正常使用。
+- **进度。** Seerr 每分钟读取一次 `/queue`。每个未完成的任务都会显示其阶段（`queued`、`searching`、`checking`、`retrying`、`parked` 等）作为状态，并在消息中说明它为什么在等待：例如，4K 请求如果没有 2160p 的版本，就会在这里提示。zurg 不下载任何内容，因此没有百分比：size 和 size left 都是 0。一部剧集会为每个请求的季生成一个条目。
+- **剧集包含第 1 到 100 季。** 在 Seerr 查询时，zurg 还不知道一部剧集有哪些季，而当查询结果中没有列出它的任何一季时，Seerr 会让请求失败（`Sonarr does not have seasons …`）。因此，无论是否设置了 `dmm_api_key`、是否能连接到 Seerr，每部剧集在查询结果和添加之后都会列出第 1 到 100 季，并且只监控 Seerr 请求的那些季。其他季不会被搜索。第 100 季以上的季，或第 0 季（特别篇），无法被请求。
+- **可用性**仍然由 Seerr 自己的媒体服务器扫描来决定。
+- **删除。** 在 Seerr 中删除媒体后，zurg 会停止获取它。zurg 已经放入库中的内容会保留在库里。
+
+Seerr 添加的内容保存在 `data/arr.json` 中。
+
+### 与轮询源并存 {#beside-the-polling-source}
+
+`arr:` 端点和 `type: seerr` 源可以同时运行。两者都看到同一个请求时,该请求只会被抓取一次:arr 路径选择的版本与轮询源相同(4K 或非 4K),两者共享同一份回执。
+
+`arr:` 和 `type: seerr` 各自都是完整的独立选项:可以只用其中一个,也可以两个都用。两者读取的是同一批请求,所以请选其一。两者同时开启时 zurg 会在启动时发出警告,而 `import_from_seerr` 可以把未完成的请求迁移到 arr。
+
+Seerr 只会向 Sonarr 发送剧集的 TVDB id 和标题,而 zurg 通过 TMDB id 来识别剧集,并根据已播出的剧集构建每一季。arr 会查询这两个 id,只查一次,并把 TMDB id 保存在 `data/arr.json` 中:
+
+1. 设置了 `dmm_api_key` 时,通过 DMM 的元数据查询:按标题搜索,并取出 ids 中带有 TVDB id 的那个结果。如果 TMDB 对某部剧集的命名不同,在这里就找不到它。
+2. 否则,或者 DMM 没有返回结果时,从 zurg 已知的各个 Seerr 中查询(即 `type: seerr` 源或 `import_from_seerr`)。
+
+两者都没有的话,剧集会保留 TVDB 键和整季目标。此时其他想要同一季的源(例如 Plex 的 watchlist)可能会再次抓取它。
+
+### 从轮询源迁移 {#moving-from-the-polling-source}
+
+要停止轮询，只通过 `/arr` 接收请求：
+
+1. 添加 `arr:` 配置块，并将 `import_from_seerr` 指向同一个 Seerr，然后按上面的说明在 Seerr 中添加服务器。
+2. 启动 zurg。它会将已批准且未完成的请求加入队列（只执行一次），并记录数量。Seerr 自己无法重新发送这些请求：它的重试只处理失败的请求，而在没有配置任何 *arr 时批准的请求从未被标记为失败。
+3. 删除 `type: seerr` 源。如果没有 `dmm_api_key`，请保留 `import_from_seerr`：之后剧集的 TMDB id 和集数都是在这里查询的。导入本身只运行一次。
+
+无法导入的请求会被记录到日志中，并在下次启动时再次尝试导入，直到所有请求都成功为止。
 
 ## Seerr 的行为 {#seerr-behavior}
 

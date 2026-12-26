@@ -534,6 +534,26 @@ curl.exe -s -G "http://$ZURG/api" `
 
 شكراً لـ **.telmen** على Discord لسؤاله عن كيفية فعل ذلك مع Usenet.
 
+### أو من إضافة متصفح (NZB Unity) {#or-from-a-browser-extension-nzb-unity}
+
+NZB Unity ترسل ملفات NZB من صفحات المفهرِسات مثل NZBGeek إلى SABnzbd. تستدعي الإضافة الـ API من أصلها الخاص داخل الإضافة، لذلك يُخفي المتصفح ردود zurg عنها ما لم يذكر zurg هذا الأصل صراحةً. وإلى أن تضيفه، تصل عملية الإرسال إلى zurg، لكن الإضافة تُظهرها على أنها فشلت ولا تستطيع قراءة قائمة الانتظار.
+
+أذكر أصل الإضافة (extension origin) الخاص بتثبيتك ضمن `sabnzbd.cors_origins` ثم أعد تشغيل zurg:
+
+```yaml
+sabnzbd:
+  enabled: true
+  cors_origins:
+    - chrome-extension://mpejfoghnejnbfkpbiafklkmlhebkapb   # NZB Unity from the Chrome Web Store
+    - moz-extension://<uuid>                                # Firefox: this install's Internal UUID
+```
+
+- **Chrome:** الأصل هو `chrome-extension://` مع معرّف الإضافة، ويظهر في `chrome://extensions` بعد تفعيل وضع المطوّر. المعرّف أعلاه هو صفحة NZB Unity في متجر Chrome الإلكتروني.
+- **Firefox:** يحصل كل تثبيت على UUID خاص به. افتح `about:debugging#/runtime/this-firefox`، وابحث عن NZB Unity وانسخ **Internal UUID** الخاص به. يُفسَّر الـ UUID المجرّد على أنه `moz-extension://<uuid>`. إعادة تثبيت الإضافة تمنحها UUID جديدًا.
+- **في NZB Unity،** اضبط عنوان URL لبرنامج التنزيل على `http://<zurg>:9999/api` (أو `/sabnzbd/api`)، واضبط مفتاح API على مفتاح SABnzbd الخاص بـ zurg. لا تضع اسم المستخدم وكلمة المرور داخل الرابط.
+
+فقط أصول الإضافات الدقيقة مقبولة. يتجاهل zurg مواقع الويب و`*` والأحرف البدلية، ويسجّل تحذيرًا لكل واحد منها. يحدد الإعداد الإضافة التي يمكنها قراءة ردود zurg، أما مفتاح API فلا يزال يحدد من يُرسَل إليه الرد. عمليات الإرسال التي يرسلها NZB Unity كرابط (`addurl`، وهو ما يفعله على NZBGeek) تعمل. أما المواقع التي يرفع فيها NZB Unity ملف NZB بنفسه (`addfile`) فلا تعمل، لأن zurg يرفض أي كتابة يرسلها المتصفح من موقع آخر.
+
 ## المراقبة من جهة zurg {#watching-from-zurgs-side}
 
 صفحة `/magic/` في zurg تعرض كل ملف NZB أرسله إليها أي طلب حتى الآن. يحذف Sonarr وRadarr الوظائف التي أخذوها، ويُحفظ السجل لمدة أسبوع بعدها، حتى تعطي عملية الاستطلاع التي تتزامن مع الحذف الجواب نفسه في كل مرة. يمكنك مسح وظيفة حالتها **Failed** أو **Stuck** (في الانتظار لأكثر من ساعة) ولن يحذفها أي عميل أبدًا، مثلًا بعد أن تتوقف عن استخدام zurg كعميل تنزيل لديه، وذلك بالضغط مطولًا على زر **Clear** الخاص بها. مسح الوظيفة يحذف ملف NZB الخاص بها، إلا إذا كان الاستيراد ما زال يستخدمه.

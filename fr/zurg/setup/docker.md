@@ -264,37 +264,42 @@ Pour revenir en arrière, mets `ZURG_TAG` dans `.env` à un tag nightly précis 
 
 ## Où se trouve quoi {#what-lives-where}
 
-Tout ce que zurg écrit se résout par rapport à `/config`, donc le seul montage `./:/config` contient toute l'installation :
+Tout ce que zurg écrit se résout dans `/config`, donc le bind unique `./:/config` contient toute l'installation :
 
 | Chemin | Ce que c'est |
 |---|---|
-| `config.yml` | Réglages et identifiants des fournisseurs ; les modifications faites dans Dashboard y sont enregistrées |
+| `config.yml` | Réglages et identifiants des fournisseurs ; les modifications du Dashboard sont réécrites ici |
 | `data/` | État de la bibliothèque, fichiers locaux, clés générées et le cache VFS de rclone |
 | `logs/` | Journaux de zurg et de rclone |
-| `dump/` | Dumps de torrents, lorsque l'option est activée |
-| `strm/` | Fichiers `.strm`, lorsque `save_strm_files` est activé |
-| `nzbs/` | Répertoire de surveillance pour le backend Usenet |
+| `dump/` | Dumps de torrents, si activé |
+| `strm/` | Fichiers `.strm` quand `save_strm_files` est activé |
+| `nzbs/` | Dossier surveillé pour le backend Usenet |
 
-Récupérer ou recréer l'image ne modifie aucun de ces fichiers.
+Tirer ou recréer l'image ne modifie aucun de ces fichiers.
 
-C'est `data/rclone-cache` qui grossit. Le montage télécharge en entier chaque fichier qu'il lit et le garde après la fin de la lecture, jusqu'à **256G** par défaut. Le répertoire monté doit donc avoir de la place pour le cache en plus de tout le reste.
-En pratique, la limite d'âge de 72h ne le borne pas : tout ce qui lit la bibliothèque, y compris le parcours nocturne d'un serveur multimédia, compte comme un accès au fichier.
+`data/rclone-cache` est le seul qui grossit. Le montage conserve ce qu'il lit,
+le fichier entier pour un film regardé jusqu'au bout, après la fin de la lecture, jusqu'à **20G** par défaut et
+jamais au-delà de 30G d'espace libre sur le disque (rclone 1.64 ou plus récent). Le répertoire
+bindé doit donc avoir de la place pour le cache en plus de tout le reste. La limite d'âge de 72h
+ne le borne pas en pratique : tout ce qui lit la bibliothèque, y compris le passage nocturne d'un serveur
+multimédia, compte comme un accès au fichier.
 
 ```bash
 du -sh ./data/rclone-cache
 ```
 
-Réduisez-le dans `config.yml` si le disque de l'hôte ne peut pas se permettre autant :
+Pour modifier l'une de ces limites, éditez `config.yml` :
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-Changer le chemin de l'hôte derrière `/config` renomme le cache et laisse l'ancienne copie orpheline ; zurg récupère les arborescences orphelines au prochain démarrage et journalise ce qu'il a libéré.
+Changer le chemin de l'hôte derrière `/config` renomme le cache et laisse l'ancienne copie orpheline ;
+zurg récupère les arborescences orphelines au prochain démarrage et indique dans les journaux ce qu'il a libéré.
 Voir [config.md](../reference/config.md#disk-the-mount-uses).
 
 ### Préremplir l'environnement pour les installations sans surveillance {#environment-seeding-for-unattended-installs}

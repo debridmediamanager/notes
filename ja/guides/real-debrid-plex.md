@@ -54,17 +54,17 @@ Plexは、Real-Debridアカウントに新しいものが追加されても気�
 
 ## 問題が起きたとき {#when-something-is-wrong}
 
-| 見えるもの | やること |
+| 見えている症状 | やること |
 |---|---|
-| Plexに何も見つからない、またはzurgのフォルダが空 | zurgがまだアカウントを読み込み中です。`http://localhost:9999/ready` に `ready` と表示されるまで待ってから、Plexでもう一度スキャンしてください。 |
-| Windowsで `Z:` ドライブがない、またはPlexが `Z:\movies` を見つけられない | `Z:` はWindowsのデスクトップセッションに属しており、zurgのインストーラーはログイン時にそこでzurgを起動します。管理者として開いたPowerShellからも見えません。[Windowsで問題が起きたとき](../zurg/setup/windows.md#when-something-is-wrong)に各ケースの対処がまとめてあります。 |
-| Linuxで、Plexが空のフォルダを見る、または開けず、`./zurg doctor` が `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` と表示する | Plexはzurgとは別のユーザーで動いています。他のユーザーにアクセスを許可するには、<code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code> を実行してから、zurgのフォルダで `./zurg service restart` を実行してください。 |
-| Dockerで、zurgの再起動後にPlexのライブラリが空になり、`docker exec plex ls /zurg_mnt/zurg` が `Transport endpoint is not connected` と表示する | Plexのコンテナにzurgのフォルダを `rslave` 付きで渡してください: `/zurg_mnt:/zurg_mnt:rslave`。[Docker Compose ファイルの例](../zurg/guides/docker-compose.md)に記載があります。 |
-| zurgのフォルダには新しいものが出てくるが、Plexには出ない | 手順4を実行してください。それまでは、Plexでライブラリの **Scan Library Files** を押してください。 |
-| zurgが `bad_token` と表示する | Real-Debridのトークンが間違っているか、途中で切れています。[Real-Debrid APIトークン](real-debrid-api-token.md#when-something-is-wrong)に対処法があります。 |
-| ディスクがいっぱいになる | zurgは再生したもののコピーを、デフォルトで最大256Gまで保存します。[キャッシュを小さく保つ](../zurg/setup/windows.md#keeping-the-cache-small)（Windows）または[マウントが使うディスク](../zurg/setup/linux.md#disk-the-mount-uses)（Linux）の手順で上限を設定してください。 |
+| Plex に何も出てこない、または zurg のフォルダが空 | zurg はまだアカウントを読み込み中です。`http://localhost:9999/ready` が `ready` と返すまで待ってから、Plex で再度スキャンしてください。 |
+| Windows で `Z:` ドライブがない、または Plex が `Z:\movies` を見つけられない | `Z:` は Windows のデスクトップセッションに属しており、zurg のインストーラーはログイン時にそこで zurg を起動します。管理者として開いた PowerShell からも見えません。各ケースについては [Windows で問題が起きたとき](../zurg/setup/windows.md#when-something-is-wrong) を参照してください。 |
+| Linux で Plex が空のフォルダを見る、または開けず、`./zurg doctor` が `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` と表示する | Plex は zurg とは別のユーザーで動いています。<code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code> で他のユーザーのアクセスを許可し、zurg のフォルダで `./zurg service restart` を実行してください。 |
+| Docker で zurg が再起動すると Plex のライブラリが空になり、`docker exec plex ls /zurg_mnt/zurg` が `Transport endpoint is not connected` と表示する | Plex のコンテナに、`rslave` 付きで zurg のフォルダを渡してください: `/zurg_mnt:/zurg_mnt:rslave`。[Docker Compose ファイル例](../zurg/guides/docker-compose.md) にこの設定が含まれています。 |
+| zurg のフォルダには新しいものが出てくるのに、Plex には出てこない | 手順 4 を実行してください。それまでは、Plex でライブラリの **Scan Library Files** を押してください。 |
+| zurg が `bad_token` と表示する | Real-Debrid のトークンが間違っているか、途中で切れています。[Real-Debrid の API トークン](real-debrid-api-token.md#when-something-is-wrong) に対処法があります。 |
+| ディスクがいっぱいになる | zurg は再生したものの複製を保持します。既定では 20G までです。上限を設定する方法は、Windows は [キャッシュを小さく保つ](../zurg/setup/windows.md#keeping-the-cache-small)、Linux は [マウントが使うディスク容量](../zurg/setup/linux.md#disk-the-mount-uses) を参照してください。 |
 
-まだ解決しませんか？[Discord](https://discord.com/invite/7u4YjMThXP)の **zurg-support** フォーラムで聞いてください。[サポートの受け方](remote-help.md)に、何を含めるべきかが書いてあります。
+それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。何を含めればよいかは [サポートの受け方](remote-help.md) に書いてあります。
 
 ## よくある質問 {#questions}
 

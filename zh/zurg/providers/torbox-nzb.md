@@ -16,15 +16,16 @@
 
 ## 配置它 {#configure-it}
 
-该条目需要填写 `token`，没有 `nntp` 块。`watchlist` 不能在这里设置，因为 NZB 账户无法添加种子。
+该条目接受 `token`，没有 `nntp` 块。`watchlist` 不能在它上面设置，因为 NZB 账户无法添加种子。
 
 ```yaml
 providers:
   - type: torbox_nzb
     token: YOUR_TORBOX_API_KEY
+    cached_only: false   # true: TorBox takes only NZBs it already holds
 ```
 
-在全新的容器安装中，先把你的密钥保存到 `~/zurg/secrets/torbox`，然后再运行设置读取它。
+在全新的容器安装中，请先把你的密钥保存到 `~/zurg/secrets/torbox`，然后再运行安装程序读取它。
 
 ```bash
 cd ~/zurg
@@ -34,7 +35,7 @@ docker compose run --rm zurg setup \
   --torbox-token-file /config/secrets/torbox
 ```
 
-如果已经有 `config.yml` 的安装，你也可以在 `http://localhost:9999/config/` 的仪表盘里点击 **Add provider**，然后选择 `torbox_nzb`。无论哪种方式，完成后都要重启 zurg。
+如果已经有 `config.yml` 的安装，你也可以在 `http://localhost:9999/config/` 的 Dashboard 中使用 **Add provider**，然后选择 `torbox_nzb`。无论哪种方式，都要重启 zurg。
 
 ```bash
 docker compose restart zurg
@@ -58,6 +59,10 @@ docker compose restart zurg
 - **30 天缓存。** 如果别人已经在 TorBox 上获取过某个发布内容，它会立即可用。TorBox 会在缓存后 30 天删除该发布内容。仪表盘上的 repair 按钮会再次提交其 NZB 来重新获取，所以请把文件保留在 `nzbs/` 中。zurg 不会自行重新提交，因为 TorBox 会把无人值守的重复下载视为滥用。
 - **每个进行中的 NZB 占用一个槽位。** TorBox 仍在获取的帖子会占用你套餐中的一个活动槽位。同一个密钥下的 `torbox` 条目，其种子也会使用这些槽位。
 - **每小时 60 个帖子。** 每个密钥每小时 TorBox 最多接收这么多个新的 NZB。如果积压量很大，例如首次启动时 `nzbs/` 里已经有完整内容，就需要几个小时才能处理完。
+
+## 只取 TorBox 中已有的内容 {#taking-only-what-torbox-already-holds}
+
+`cached_only` 默认关闭，此时 TorBox 会抓取它收到的每个 NZB。开启 `cached_only: true` 后，每个 NZB 都会带着 TorBox 的 `add_only_if_cached` 参数提交，因此 TorBox 只会接收它已经缓存的资源，TorBox 列出文件后即可直接使用。如果没有命中缓存，TorBox 不会创建任何东西：不会下载，不会进入队列，也不占用任何名额。该资源会显示为失败，并附带提示："not cached: TorBox does not have this NZB cached and cached_only is on"。Sonarr 和 Radarr 会在 SABnzbd 历史记录中看到这次下载失败，于是把它加入黑名单并重新搜索。获取流程会转向下一个资源，并且不会把这次未命中的情况告诉 DMM。你自己放进 `nzbs/` 文件夹的 NZB 如果未命中，同样会显示为失败。未命中的 NZB 在文件变化或 zurg 重启之前不会被再次提交，因为每次提交仍会消耗每小时 60 次提交额度中的一次。仪表盘上的修复按钮总是不带该参数提交，因为它的作用就是让 TorBox 重新抓取该资源。
 
 ## 每个实例一个 NZB 账户 {#one-nzb-account-per-instance}
 

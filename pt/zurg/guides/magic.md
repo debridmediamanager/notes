@@ -267,13 +267,13 @@ Para um servidor de mídia, aponte para **um** dos dois. Uma biblioteca do Plex 
 
 ## Sidecars: `.nfo`, pôsteres, legendas {#sidecars-nfo-posters-subtitles}
 
-Um \*arr grava metadados ao lado do vídeo, e o Bazarr grava legendas. Esses são arquivos reais, e o zurg não tem onde guardá-los em uma biblioteca de debrid. Por isso, eles vão para o disco local, em `data/local/__magic__/`.
+Um \*arr grava metadados ao lado do vídeo, e o Bazarr grava as legendas. São arquivos reais, e o zurg não tem onde colocá-los em uma biblioteca debrid, então eles vão para o disco local em `data/local/__magic__/`.
 
-Para configurar o Bazarr e entender como as legendas chegam ao rex, veja [Legendas com o Bazarr](subtitles.md).
+Como configurar o Bazarr e como as legendas chegam ao rex está em [Legendas com Bazarr](subtitles.md).
 
-Se você usa o mount embutido do zurg, isso já funciona sozinho e você não precisa fazer nada. O mount é uma união de `data/local` com o WebDAV do zurg, e o rclone manda todo arquivo novo criado para a parte local. O zurg nem chega a ver a gravação. Por isso o teste "esta pasta é gravável?" do Sonarr passa.
+Se você usa o mount embutido do zurg, isso já acontece e não exige nada de você: o mount é uma união de `data/local` e do WebDAV do zurg, e o rclone envia todo arquivo recém-criado para a metade local. O zurg nem chega a ver a gravação. É também por isso que o teste "is this folder writable?" do Sonarr passa.
 
-Se você montar o `/dav` por conta própria (com seu próprio rclone, Infuse ou uma unidade WebDAV do Windows), o zurg aceita o `PUT` e grava na mesma árvore, então as duas visões ficam iguais. Existem dois limites:
+Se você monta o `/dav` por conta própria (seu próprio rclone, Infuse, uma unidade WebDAV no Windows), o zurg aceita o `PUT` e grava na mesma árvore, então as duas visões coincidem. Dois limites se aplicam:
 
 ```yaml
 magic:
@@ -281,23 +281,45 @@ magic:
   sidecar_budget_mb: 2048  # the whole tree
 ```
 
-O primeiro gera erro `413` e o segundo gera `507`. Eles limitam o que o *zurg* grava. Com o padrão `union_writable: local`, o próprio upstream local do rclone não pode ser recusado daqui. Mesmo assim, a árvore é medida de novo antes de qualquer recusa, então os arquivos que ele colocou ali contam no orçamento na próxima vez que o zurg for pedido para gravar um. A exceção são os maiores que `sidecar_max_mb`, que ficam de fora. Com `union_writable: server`, a criação em si chega ao zurg. Assim, os limites decidem todas as gravações feitas pelo mount, e qualquer coisa fora de `__magic__` é recusada direto.
+Acima do primeiro vem o `413`; acima do segundo, o `507`. Eles limitam o que o *zurg* grava. Com o padrão `union_writable: local`, o upstream local do próprio rclone não pode ser recusado daqui, embora a árvore seja medida de novo antes de qualquer recusa; assim, arquivos que ele colocou ali contam contra o orçamento na próxima vez que o zurg for solicitado a gravar um, exceto os maiores que `sidecar_max_mb`, que ficam de fora. `union_writable: server` inverte isso: a criação em si chega ao zurg, então os limites decidem as gravações também pelo mount. Um arquivo de vídeo ou áudio é a exceção ao primeiro limite: um maior que `sidecar_max_mb` é aceito e não contado, e um menor só precisa caber no orçamento. Quanto ao resto, e a qualquer coisa fora de `__magic__`, a gravação é recusada sem mais.
 
-Um sidecar também pode ficar dentro de uma pasta de release, que é onde um \*arr grava o `.nfo` de um arquivo que importou ali. O zurg grava e renomeia esse arquivo com qualquer nome que a pasta de release ainda não tenha, e recusa um nome que seria igual ao do arquivo original do release. Um `DELETE` em um sidecar realmente apaga o arquivo. Esse é o único caso em `__magic__` em que apagar não gera um tombstone. Um tombstone esconde uma entrada que a biblioteca ainda tem em outro lugar, mas os bytes de um sidecar ficam só em `data/local`.
+Um sidecar também pode ficar dentro de uma pasta de release, que é onde um \*arr grava o `.nfo` de um arquivo que importou ali. O zurg grava e renomeia um sidecar em qualquer nome que a release ainda não tenha, e recusa um que tomaria o nome do próprio arquivo da release. Um `DELETE` de um sidecar realmente o apaga, e esse é o único ponto em `__magic__` em que apagar não é um tombstone: um tombstone oculta uma entrada que a biblioteca ainda mantém em outro lugar, mas os bytes de um sidecar vivem em `data/local` e em nenhum outro lugar.
+
+## Cópia de um \*arr feita em vez de mover {#copies-an-arr-made-instead-of-moving}
+
+Uma importação que deveria ser um renomeio às vezes chega como uma cópia. O cliente lê o arquivo inteiro pelo mount, que o baixa da conta debrid, e o grava com o nome para o qual está importando. Com o padrão `union_writable: local`, o mount coloca esses bytes em `data/local`, então cada importação desse tipo deixa no disco do zurg um arquivo real do tamanho do release. Três coisas causam isso, e todas são configurações no cliente:
+
+- **Remove Completed desativado em um cliente de download qBittorrent.** O cliente acha que cada torrent ainda está semeando, então copia cada importação e mantém o original. Nada é apagado.
+- **Uma importação manual configurada como Hardlink/Copy Files.** Igual: uma cópia, e o original é mantido.
+- **A pasta de download e a pasta raiz em dois volumes** do contêiner do cliente. O renomeio falha dentro do contêiner, e o cliente copia o arquivo e depois apaga o original. Veja [Um volume para a pasta de download e as pastas raiz](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
+
+O zurg recupera o espaço em todos os casos. Uma vez por minuto ele examina todo o `data/local` em busca de arquivos maiores que `magic.sidecar_max_mb`. Arquivos menores são deixados como estão. Um arquivo que parou de mudar desde a última verificação, e cujo tamanho e bytes coincidem com um arquivo da biblioteca, é uma cópia desse arquivo. O zurg compara três amostras de 64 KiB (o início, o meio e o fim) em vez de ler o arquivo inteiro de novo. Dentro de `__magic__`, a cópia vira a colocação que o renomeio teria gravado: o caminho volta a transmitir do release, a cópia é apagada, e o original sai de `__magic__/__all__` exatamente como uma movimentação teria feito. Uma cópia costuma ser resolvida em até dois minutos depois que o cliente termina de fazê-la. Um `DELETE` do original também continua sendo monitorado, o que pega a cópia alguns segundos depois de ela ser gravada.
+
+Cada cópia recuperada gera uma linha de erro no log, `A client copied …`, com o nome do arquivo, quanto foi baixado para gravá-lo, a causa mais provável e a correção. O zurg identifica a causa pelo que observou: um original que foi apagado aponta para os volumes, um original ainda presente cujo release está em posse de uma tarefa do qBittorrent aponta para Remove Completed, e qualquer outro caso aponta para uma importação manual. O painel principal mostra um aviso sobre isso por uma semana após a última cópia, e `/magic/` lista todas as cópias desde que o zurg foi iniciado.
+
+Alguns arquivos são deixados onde estão, e o zurg informa isso no log:
+
+- **Uma cópia fora de `__magic__`.** Nada pode ocupar o lugar dela ali, porque a biblioteca só coloca arquivos dentro de `__magic__`. A biblioteca já transmite o mesmo arquivo, então a cópia pode ser apagada, a menos que você queira mantê-la neste disco.
+- **Uma cópia de um arquivo que você já colocou em algum lugar.** Um arquivo tem uma única colocação, e adotar a cópia moveria a sua.
+- **Um arquivo que não corresponde a nada na biblioteca.** O zurg nunca apaga um arquivo que não consegue provar ser uma cópia.
+
+O painel principal lista o que foi deixado, do maior para o menor, com um botão para apagar cada arquivo ou todos eles, e `zurg doctor` conta esses arquivos na linha `data/local`.
+
+Só arquivos comuns são comparados dessa forma. Uma entrada dentro de um arquivo RAR ou 7z não tem um tamanho que o zurg conheça sem abrir o arquivo, então a cópia de uma delas só é identificada pelo monitoramento que segue o `DELETE` do original.
 
 ## O painel {#the-dashboard}
 
-Depois que a biblioteca carrega, o zurg escreve uma linha no log dizendo quantas linhas a tabela tem e quantas estão órfãs, para que uma biblioteca que perdeu conteúdo não fique acumulando linhas que ninguém mais referencia. A página `/magic/` na porta normal do zurg mostra o que a tabela guarda: cada linha armazenada, agrupada por release, o que ela é e de onde veio, as linhas órfãs em uma seção própria e a árvore de sidecars com o tamanho dela em relação ao limite. Ela também mostra os tamanhos do journal e do snapshot, e o tamanho de todo o `data/local`. Esse número diz se algo está importando por cópia, porque, com o `union_writable: local` padrão, um cliente que copia em vez de mover coloca os bytes ali, e nada mais mostraria isso.
+Depois que a biblioteca carrega, o zurg registra uma linha informando quantas linhas a tabela tem e quantas delas estão penduradas, para que uma biblioteca que perdeu conteúdo não mantenha um conjunto crescente de linhas que ninguém menciona. `/magic/` na porta normal do zurg mostra o que a tabela contém: cada linha armazenada agrupada por release, o que cada uma é e de onde veio, as linhas penduradas em sua própria seção, e a árvore de sidecars com seu tamanho em relação ao limite. Também informa os tamanhos do journal e dos snapshots, e o tamanho de todo o `data/local`. Esse número mostra se algo está sendo importado por cópia, porque com o padrão `union_writable: local`, um cliente que copia em vez de mover coloca os bytes ali e mais nada mostraria isso.
 
-Com `union_writable: server`, esse número fica em zero e o log é que avisa: o `PUT` de um cliente que copia é recusado, então a árvore que ele encheria nunca é escrita. A recusa não salva os bytes, porque o cache do rclone os mantém e tenta de novo, mas eles deixam de estar neste disco sob um nome que o zurg consiga contar. [O guia do qBittorrent](sonarr-radarr-torrents.md) explica a causa, que em todos os casos é uma configuração do lado do cliente: um \*arr só move uma importação quando pode remover o download depois.
+Com `union_writable: server`, o `PUT` de um cliente que copia chega ao zurg, que aceita um arquivo de vídeo ou áudio de qualquer tamanho e o grava na mesma árvore. A mesma verificação então transforma de volta em uma colocação uma cópia maior que `sidecar_max_mb`. [O guia do qBittorrent](sonarr-radarr-torrents.md) explica a causa, que em todos os casos é uma configuração do lado do cliente: um \*arr só move uma importação quando tem permissão para remover o download depois.
 
-A partir daí você pode redefinir um posicionamento (o arquivo volta para o local padrão), limpar uma lápide (a entrada volta), descartar uma linha órfã, remover todas de uma vez, ou apagar um sidecar. Cada ação pede confirmação antes de ser executada.
+A partir daí você pode redefinir uma colocação (o arquivo volta para o local padrão), limpar um tombstone (a entrada volta), remover uma linha pendurada, podar todas de uma vez, e excluir um sidecar. Cada ação pede confirmação antes de ser executada.
 
-A lista de linhas armazenadas mostra as primeiras mil linhas, e numa biblioteca organizada por um \*arr isso é só uma pequena parte da tabela, porque cada importação deixa uma lápide para trás. Para chegar a um release específico, pesquise por ele: um nome de release, um caminho no mount ou um hash lista todas as linhas armazenadas sobre aquele release, com seus botões, não importa o tamanho da tabela. A lista de órfãs usa a mesma pesquisa. Um release que a biblioteca não tem mais não tem nome na tabela, só o hash dele e os caminhos para onde as linhas apontam.
+A lista de linhas armazenadas mostra as primeiras mil linhas, e em uma biblioteca que um \*arr organiza isso é só uma pequena parte da tabela, porque cada importação deixa um tombstone para trás. Para chegar a um release específico, pesquise por ele: um nome de release, um caminho no mount ou um hash lista todas as linhas armazenadas sobre aquele release, com seus botões, não importa quão grande seja a tabela. A lista de linhas penduradas aceita a mesma pesquisa. Um release que a biblioteca não tem mais não possui nome na tabela, apenas seu hash e os caminhos para onde suas linhas apontam.
 
-Sidecars **que nada mais controla** aparecem separados do resto e são contados: um `.nfo` ao lado de um release que saiu da biblioteca, ou dentro de um posicionamento que foi esquecido. Eles continuam sendo servidos, porque um arquivo real é a última coisa que um caminho resolve, e nada acima deles reivindica o nome. O que se perdeu é o motivo pelo qual eles foram criados. O zurg nunca remove um desses sozinho. Um diretório que você criou para sidecars por conta própria, pelo mount e não pelo zurg, aparece da mesma forma, porque também não deixa nenhuma linha.
+Sidecars que **nenhuma entrada explica mais** são listados separadamente do restante e contados: um `.nfo` ao lado de um release que saiu da biblioteca, ou dentro de uma colocação que foi esquecida. Eles continuam sendo servidos, pois um arquivo real é a última coisa a que um caminho resolve, e nada acima deles reivindica o nome, mas o que desapareceu é o motivo pelo qual foram criados. O zurg nunca remove um deles automaticamente. Um diretório que você criou para sidecars por conta própria, através do mount e não pelo zurg, aparece da mesma forma, porque isso também não deixa nenhuma linha.
 
-Se o endpoint do SABnzbd estiver ativado, a página também lista os jobs dele: id, nome, categoria, estado e a pasta entregue ao \*arr. É a forma mais rápida de descobrir por que o Sonarr ainda mostra isso como "downloading".
+Se o endpoint do SABnzbd estiver ativado, a página também lista seus jobs: id, nome, categoria, estado e a pasta entregue ao \*arr. Essa é a forma mais rápida de responder à pergunta "por que o Sonarr ainda mostra isso como baixando".
 
 ## Durabilidade {#durability}
 

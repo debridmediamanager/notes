@@ -455,11 +455,11 @@ Get-NetFirewallApplicationFilter -Program "$HOME\zurg\zurg.exe" | Get-NetFirewal
 
 ## 保持缓存小巧 {#keeping-the-cache-small}
 
-挂载会把它播放过的每个文件完整保存到 zurg 文件夹下的 `data\rclone-cache`（如果你用的是一行命令安装，则是 `$HOME\zurg\data\rclone-cache`）。播放结束后这些文件会保留下来，默认最多增长到 256G。
+挂载会保存它读取过的内容。对于播放到结尾的电影，就是整个文件，保存在 zurg 文件夹里的 `data\rclone-cache` 下（如果你用的是一键安装，则是 `$HOME\zurg\data\rclone-cache`）。播放结束后缓存会保留，默认最多增长到 20G，当磁盘剩余空间只剩 30G 时，就会停止缓存（需要 rclone 1.64 或更高版本）。
 
-不要指望 72h 的过期时间来清理它。Plex 的计划任务每晚都会读取缓存文件，这会重置它们的时间，所以它们永远不会过期。真正起作用的限制是大小上限。
+不要指望 72 小时的过期时间来清理它。Plex 的计划任务每晚都会读取缓存文件，这会重置文件的时间，所以缓存永远不会过期。真正起作用的是大小上限。
 
-要想少占磁盘，就在 `config.yml` 里调低上限。`rclone_extra_args` 是一个列表，所以把新的几行加在你已有的 `--links` 下面，不要再写第二个 `rclone_extra_args:`：
+要修改这两个限制，请在 `config.yml` 中同时设置。`rclone_extra_args` 是一个列表，所以把新行添加到你已有的 `--links` 下面，而不要再写一个新的 `rclone_extra_args:`：
 
 ```yaml
 rclone_extra_args:
@@ -470,13 +470,13 @@ rclone_extra_args:
   - "20G"
 ```
 
-`--vfs-cache-min-free-space` 会让 rclone 在磁盘快要占满时停止缓存。然后重启 zurg：
+`--vfs-cache-min-free-space` 会让 rclone 在磁盘剩余空间降到所设的值时停止缓存。然后重启 zurg：
 
 ```powershell
 .\zurg.exe service restart
 ```
 
-重启后 rclone 会把缓存裁剪到新的上限。如果想马上清空，先停止 zurg：
+重启之后，rclone 会把缓存削减到新的上限。如果想立即清空缓存，先停止 zurg：
 
 ```powershell
 .\zurg.exe service stop
@@ -484,9 +484,19 @@ Remove-Item -Recurse -Force .\data\rclone-cache\vfs\*, .\data\rclone-cache\vfsMe
 .\zurg.exe service start
 ```
 
-要查看它实际占用多少空间，打开 `rclone-cache` 文件夹的 Properties，看 **Size on disk**。部分下载的文件是稀疏文件，所以 **Size** 显示的数字会比磁盘实际占用大得多。
+要查看缓存实际占用多少空间，打开 `rclone-cache` 文件夹的属性，读取 **占用空间**。部分下载的文件是稀疏文件，所以 **大小** 显示的数字会远大于磁盘上实际占用的空间。
 
-更多细节见 [挂载占用的磁盘空间](../reference/config.md#disk-the-mount-uses)。
+更多细节见 [挂载使用的磁盘空间](../reference/config.md#disk-the-mount-uses)。
+
+## 库变化时运行脚本 {#running-a-script-when-the-library-changes}
+
+`on_library_update` 在 Windows 上通过 PowerShell 运行。每个变更的路径都是 `$args` 中的一个元素，路径中的空格也不会影响。把它们原样传下去时，请使用 `@args`：
+
+```yaml
+on_library_update: '& C:\zurg\my_update.ps1 @args'
+```
+
+在 `my_update.ps1` 中，`$args[0]` 就是第一个路径。zurg 本身已经会刷新 Plex、Jellyfin 和 Emby，所以只有在需要处理其他内容时才需要这样做，例如运行 filebot。旧的示例 `plex_update.ps1 --% "$args"` 会把 `$args` 这段文本整体传过去，并且每个路径都会在空格处被拆开。请把它替换为上面那一行。
 
 ## 更新 zurg {#updating-zurg}
 
@@ -508,26 +518,26 @@ $env:ZURG_INSTALL_MODE = "update"; irm https://raw.githubusercontent.com/debridm
 
 ## 出现问题时 {#when-something-is-wrong}
 
-先在 zurg 文件夹（`cd $HOME\zurg`）里运行 `.\zurg.exe doctor`。它会检查安装情况，并为每个部分打印一行 `PASS`、`WARN` 或 `FAIL`。下表内容是在 2026 年 11 月 14 日，于 Windows 11 Pro、PowerShell 5.1 和 zurg `2026.11.14.1134-nightly` 上核对的。
+以 `zurg` 文件夹（`cd $HOME\zurg`）中运行 `.\zurg.exe doctor`。它会检查安装情况，并为每个部分输出一行 `PASS`、`WARN` 或 `FAIL`。下表的内容是在 Windows 11 Pro、PowerShell 5.1 以及 zurg `2026.11.14.1134-nightly` 版本上于 2026 年 11 月 14 日检查的。
 
-| 你看到的 | 怎么办 |
+| 你看到的内容 | 应该怎么做 |
 |---|---|
-| 紧跟在安装命令之后出现的 `iex : The property 'OSArchitecture' cannot be found on this object.` | 安装程序的一个 bug，已于 2026 年 9 月 12 日修复。再运行一次同样的命令。如果你在那之前保存过 `install.ps1` 的副本，请重新下载。 |
-| 安装程序停止，并显示 `zurg doctor found a failed check.` | 安装程序最后会运行 `zurg doctor`，而其中有一项检查失败了。上面那行 `FAIL` 会告诉你是哪一项；下面的各行都有说明。修复后，在 `$HOME\zurg` 里再运行一次 `.\zurg.exe doctor`。它最多会等两分钟，让 zurg 启动并挂载 `Z:`。 |
-| `FAIL mount` with `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` | `Z:` 已经被别的东西占用了：可能是 U 盘、网络驱动器，或者你在 zurg 替你设置之前自己装的 rclone。用 `.\zurg.exe setup --mount-path "Y:"` 给 zurg 换一个空闲的盘符，然后运行 `.\zurg.exe service restart`。setup 会保留你的账号和设置，只会移动挂载的盘符。 |
-| `WARN service user service is installed but not running`，然后是 `FAIL HTTP` with `No connection could be made because the target machine actively refused it.` | zurg 没有在运行。它会在你登录 Windows 时启动。请登录桌面，然后运行 `.\zurg.exe service start`。 |
-| `Error: service zurg is not installed` after `.\zurg.exe service start` | zurg 的计划任务不见了，通常是因为 zurg 是手动启动的。请在 zurg 文件夹里运行 `.\zurg.exe setup`。它会保留你的 `config.yml`，添加计划任务并启动 zurg。 |
-| `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` 和 `mapping key "enable_repair" already defined at line 38` | 这个设置在 `config.yml` 里出现了两次。用 `notepad config.yml` 打开文件，删掉错误信息里指的两行中的一行，保存，然后运行 `.\zurg.exe service restart`。 |
-| 你打不开资源管理器里的 `Z:`，或者它不见了 | 会话规则：见[上面](#keeping-it-running-the-session-rules)。挂载大概没问题；先在浏览器里打开 `http://localhost:9999/http/` 检查一下。如果 `doctor` 显示 `FAIL mount`，上面的各行会说明原因。 |
-| `dir Z:\` says `Cannot find drive. A drive with the name 'Z' does not exist.` | 这个 PowerShell 看不到该驱动器。用 **Run as administrator** 打开的窗口看不到 `Z:`，SSH 会话也看不到：它们都运行在你的桌面会话之外，而 `Z:` 在桌面会话里。请用普通的 PowerShell 窗口，或者资源管理器。 |
-| `symlinks not supported without the --links flag` | `rclone_extra_args` 里缺少 `--links`。这只是表面问题：驱动器挂载时，rclone 会对挂载根目录做一次 WinFsp 的符号链接探测并给出回应。没有它挂载也能用；加上这个参数就能让这行提示消失。 |
-| `Z:` 里有 `movies` 和 `shows`，但是是空的，或者 `__magic__` 或 `/http/` 下显示 `Library is still loading` | 第一次运行 Real-Debrid 时会遍历整个账号。请耐心等待。账号很大的话，可能要花将近一个小时。`curl.exe http://localhost:9999/ready` 完成后会打印 `ready`。NZB 库不会显示这个——它一开始就是空的。 |
-| `realdebrid will not take <name>: it refuses that name outright` | Real-Debrid 会屏蔽一些发布名（`WEBRip` 之类）。换一个名字不同的发布版本即可；设置本身没有问题。 |
-| 添加失败，并显示 `could not read back id=…` 或速率限制相关文字 | 账号的 API 额度用完了。第一次遍历库时可能会用光。同一个 token 上再开一个 zurg 也会。让遍历完成。不要在多个实例之间共用同一个 token。 |
-| 任务启动被拒绝，`0x800710E0` | 计划任务仍然显示为 "running"——某个启动器窗口一直没有退出。运行 `Stop-ScheduledTask zurg`，然后再启动。 |
-| `data\rclone-cache` 一直在变大 | 这是挂载的播放缓存，默认上限为 256G。见[保持缓存较小](#keeping-the-cache-small)。 |
+| 运行安装命令后立即出现 `iex : The property 'OSArchitecture' cannot be found on this object.` | 这是安装程序的一个 bug，已于 2026 年 9 月 12 日修复。重新运行同一条命令。如果你在那之前保存过 `install.ps1` 的副本，请重新下载。 |
+| 安装程序停止并显示 `zurg doctor found a failed check.` | 安装程序最后会运行 `zurg doctor`，而其中有一项检查失败了。上方那行 `FAIL` 会指出是哪一项；下面的表格涵盖了这些情况。修复后，在 `$HOME\zurg` 中再次运行 `.\zurg.exe doctor`。它最多会等待两分钟，让 zurg 启动并挂载 `Z:`。 |
+| `FAIL mount`，并显示 `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` | `Z:` 已被其他东西占用：可能是 USB 磁盘、网络驱动器，或者你在 zurg 替你完成设置之前自己配置过的 rclone。用 `.\zurg.exe setup --mount-path "Y:"` 给 zurg 指定一个空闲的盘符，然后运行 `.\zurg.exe service restart`。设置过程会保留你的账户和设置，只会更改挂载的驱动器。 |
+| `WARN service user service is installed but not running`，随后 `FAIL HTTP` 并显示 `No connection could be made because the target machine actively refused it.` | zurg 没有在运行。它会在你登录 Windows 时启动。登录到桌面，然后运行 `.\zurg.exe service start`。 |
+| 运行 `.\zurg.exe service start` 后出现 `Error: service zurg is not installed` | zurg 的计划任务缺失，通常是因为 zurg 是手动启动的。在 zurg 文件夹中运行 `.\zurg.exe setup`。它会保留你的 `config.yml`，添加计划任务并启动 zurg。 |
+| 出现 `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` 以及 `mapping key "enable_repair" already defined at line 38` | `config.yml` 中这个设置出现了两次。用 `notepad config.yml` 打开文件，删除错误信息中指出的两行之一，保存，然后运行 `.\zurg.exe service restart`。 |
+| 你在资源管理器中打不开 `Z:`，或者它不存在 | 会话规则：见[上文](#keeping-it-running-the-session-rules)。挂载很可能是正常的；先在浏览器中访问 `http://localhost:9999/http/` 检查。如果 `doctor` 显示 `FAIL mount`，上面的行会说明原因。 |
+| `dir Z:\` 显示 `Cannot find drive. A drive with the name 'Z' does not exist.` | 这个 PowerShell 看不到该驱动器。使用 **以管理员身份运行** 打开的窗口看不到 `Z:`，SSH 会话也一样：它们都运行在与你的桌面会话不同的环境中，而 `Z:` 存在于桌面会话里。请使用普通的 PowerShell 窗口，或者资源管理器。 |
+| `symlinks not supported without the --links flag` | `rclone_extra_args` 中缺少 `--links`。这只是表面问题：驱动器启动时，WinFsp 会对挂载根目录做一次符号链接探测，rclone 回应这次探测时给出这条提示。挂载本身不受影响，不加这个参数也能正常工作；加上该参数即可消除这行提示。 |
+| `Z:` 下有 `movies` 和 `shows` 但它们是空的，或者在 `__magic__` 或 `/http/` 下显示 `Library is still loading` | 第一次运行 Real-Debrid 时会遍历整个账户。请耐心等待。如果账户很大，可能需要将近一个小时。完成后，`curl.exe http://localhost:9999/ready` 会输出 `ready`。NZB 库从来不会显示这个提示，它一开始就是空的。 |
+| `realdebrid will not take <name>: it refuses that name outright` | Real-Debrid 会屏蔽一些发布名称（如 `WEBRip` 等）。换一个名称不同的发布版本即可；这不是设置的问题。 |
+| 添加时失败，显示 `could not read back id=…` 或速率限制相关文字 | 账户的 API 额度已经用完。第一次遍历库时可能会耗尽额度，同一个 token 上运行第二个 zurg 也可能导致这种情况。请等遍历完成。不要在多个实例之间共用同一个 token。 |
+| 任务启动被拒绝，错误码 `0x800710E0` | 任务仍显示为“正在运行”，是因为某个启动器窗口没有退出。运行 `Stop-ScheduledTask zurg`，然后再启动。 |
+| `data\rclone-cache` 持续增长 | 这是挂载的播放缓存，默认上限为 20G。参见[保持缓存较小](#keeping-the-cache-small)。 |
 
-还是搞不定？请到 [Discord](https://discord.com/invite/7u4YjMThXP) 上的 **zurg-support** 论坛提问。[获取帮助](../../guides/remote-help.md) 里写了需要提供哪些信息。
+仍然无法解决？请到 [Discord](https://discord.com/invite/7u4YjMThXP) 的 **zurg-support** 论坛提问。[获取帮助](../../guides/remote-help.md)中说明了需要提供哪些信息。
 
 ## 通过 SSH 使用 PowerShell（适合远程管理的用户） {#powershell-over-ssh-for-the-remote-minded}
 

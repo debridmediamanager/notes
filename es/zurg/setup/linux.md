@@ -134,7 +134,7 @@ curl -fsS http://127.0.0.1:9999/ready
 
 ## Disco que usa el montaje {#disk-the-mount-uses}
 
-El montaje guarda en caché cada archivo que lee en `~/zurg/data/rclone-cache`. Conserva el archivo entero incluso después de que termina la reproducción. Si no se hace nada, esa caché crece hasta **256G** y se queda así. No se borra cuando un video se detiene. Tampoco te salvará el límite de antigüedad de 72h, porque rclone considera que un archivo se ha usado cada vez que alguien lo lee, y el mantenimiento nocturno de un servidor de medios lee toda la biblioteca.
+El montaje guarda en caché lo que lee en `~/zurg/data/rclone-cache`. En una película vista hasta el final, eso es el archivo completo, y la caché se conserva al terminar la reproducción. Si no se hace nada, la caché crece hasta **20G**, o menos cuando el disco baja a 30G libres (rclone 1.64 o más reciente), y se queda así. No se borra cuando se para un vídeo. El límite de 72h tampoco ayuda: rclone considera que un archivo se ha usado cada vez que alguien lo lee, y el mantenimiento nocturno de un servidor multimedia lee toda la biblioteca.
 
 Revisa qué contiene.
 
@@ -142,23 +142,23 @@ Revisa qué contiene.
 du -sh ~/zurg/data/rclone-cache
 ```
 
-Si 256G es más de lo que el disco puede permitirse, limítalo a un valor menor en `config.yml`.
+Para darle más espacio en un disco grande, o menos en uno pequeño, define los dos límites en `config.yml`.
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-Reinicia zurg después. Para vaciarla a mano, detén zurg primero y luego ejecuta esto.
+Reinicia zurg después. Para vaciarla a mano, para zurg primero y luego ejecuta esto.
 
 ```bash
 rm -rf ~/zurg/data/rclone-cache/vfs/* ~/zurg/data/rclone-cache/vfsMeta/*
 ```
 
-Mover el directorio de zurg renombra la caché y deja la copia anterior abandonada. zurg las recupera en el siguiente inicio y registra cuánto espacio liberó. Los detalles y la forma de desactivarlo están en [la referencia de configuración](../reference/config.md#disk-the-mount-uses).
+Si mueves el directorio de zurg, la caché se renombra y la copia antigua queda abandonada. zurg la recupera en el siguiente arranque y registra cuánto espacio ha liberado. Los detalles y cómo desactivarlo están en [la referencia de configuración](../reference/config.md#disk-the-mount-uses).
 
 ## Administrar zurg {#managing-zurg}
 

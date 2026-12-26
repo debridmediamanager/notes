@@ -16,12 +16,13 @@ Esto no es el [servidor de noticias de TorBox](torbox-news-server.md). Ese es un
 
 ## Configúrala {#configure-it}
 
-The entry toma un `token`; no hay bloque `nntp`. No se puede definir `watchlist` en él, porque una cuenta NZB no puede añadir torrents.
+La entrada acepta un `token`; no hay bloque `nntp`. No se puede definir `watchlist` en ella, porque una cuenta NZB no puede añadir torrents.
 
 ```yaml
 providers:
   - type: torbox_nzb
     token: YOUR_TORBOX_API_KEY
+    cached_only: false   # true: TorBox takes only NZBs it already holds
 ```
 
 En una instalación nueva del contenedor, guarda primero tu clave en `~/zurg/secrets/torbox` y luego deja que el setup la lea.
@@ -34,7 +35,7 @@ docker compose run --rm zurg setup \
   --torbox-token-file /config/secrets/torbox
 ```
 
-En una instalación que ya tiene un `config.yml` también puedes usar **Add provider** en el Dashboard en `http://localhost:9999/config/` y elegir `torbox_nzb`. Reinicia zurg de cualquiera de las dos formas.
+En una instalación que ya tiene un `config.yml` también puedes usar **Add provider** en el Dashboard, en `http://localhost:9999/config/`, y elegir `torbox_nzb`. En cualquiera de los dos casos, reinicia zurg.
 
 ```bash
 docker compose restart zurg
@@ -58,6 +59,10 @@ Si TorBox no puede obtener un post, se lo notifica a Sonarr o Radarr como una de
 - **Caché de 30 días.** Una release que otra persona ya descargó en TorBox está lista al instante. TorBox elimina una release 30 días después de haberla cacheado. El botón de reparar del panel la vuelve a descargar enviando su NZB otra vez, así que guarda los archivos en `nzbs/`. zurg nunca vuelve a enviar nada por su cuenta, porque TorBox considera abuso las descargas repetidas sin supervisión.
 - **Un slot por NZB en curso.** Un post que TorBox todavía está descargando ocupa uno de los slots activos de tu plan. Una entrada `torbox` con la misma clave usa los mismos slots para sus torrents.
 - **60 posts por hora.** TorBox acepta esa cantidad de NZB nuevos por hora y por clave. Un gran acumulado, como un `nzbs/` completo en el primer arranque, se vacía a lo largo de varias horas.
+
+## Tomando solo lo que TorBox ya tiene {#taking-only-what-torbox-already-holds}
+
+`cached_only` está desactivado por defecto, y TorBox descarga cada NZB que le llega. Con `cached_only: true`, cada NZB se envía con `add_only_if_cached` de TorBox, así que TorBox solo acepta un release que ya tiene en caché, y ese release está listo en cuanto TorBox muestra sus archivos. Si no lo tiene, TorBox no crea nada: ni descarga, ni entrada en la cola, ni hueco ocupado. El release aparece como fallido con el mensaje "not cached: TorBox does not have this NZB cached and cached_only is on". Sonarr y Radarr ven una descarga fallida en el historial de SABnzbd, así que la añaden a la lista de bloqueo y vuelven a buscar. La adquisición pasa al siguiente release y no cuenta el fallo como información para DMM sobre ese release. Un NZB que tú mismo hayas puesto en `nzbs/` sigue apareciendo como fallido. Un fallo no se vuelve a enviar hasta que cambie el archivo o se reinicie zurg, porque ese intento también gasta uno de los 60 envíos por hora. El botón de reparación del panel siempre envía sin la marca, porque sirve precisamente para que TorBox vuelva a descargar un release.
 
 ## Una cuenta NZB por instancia {#one-nzb-account-per-instance}
 

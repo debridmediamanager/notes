@@ -282,15 +282,37 @@ magic:
   sidecar_budget_mb: 2048  # the whole tree
 ```
 
-Over the first is `413`, over the second `507`. They bound what *zurg* writes. With the default `union_writable: local`, rclone's own local upstream cannot be refused from here, though the tree is re-measured before any refusal, so files it put there count against the budget the next time zurg is asked to write one, apart from any larger than `sidecar_max_mb`, which are left out. `union_writable: server` flips that: the create itself arrives at zurg, so the caps decide every write through the mount too, and anything outside `__magic__` is refused outright.
+Over the first is `413`, over the second `507`. They bound what *zurg* writes. With the default `union_writable: local`, rclone's own local upstream cannot be refused from here, though the tree is re-measured before any refusal, so files it put there count against the budget the next time zurg is asked to write one, apart from any larger than `sidecar_max_mb`, which are left out. `union_writable: server` flips that: the create itself arrives at zurg, so the caps decide writes through the mount too. A video or audio file is the exception to the first cap: one larger than `sidecar_max_mb` is taken and not counted, and a smaller one only has to fit the budget. As for the rest, and anything outside `__magic__` is refused outright.
 
 A sidecar can also go inside a release folder, which is where an \*arr writes the `.nfo` for a file it imported there. zurg writes and renames one at any name the release does not already hold, and refuses one that would take the name of the release's own file. A `DELETE` of a sidecar really deletes it, which is the one place in `__magic__` where a delete is not a tombstone: a tombstone hides an entry the library still holds elsewhere, and a sidecar's bytes live in `data/local` and nowhere else.
+
+## Copies an \*arr made instead of moving
+
+An import that should have been a rename sometimes arrives as a copy. The client reads the whole file through the mount, which downloads it from the debrid account, and writes it under the name it imports to. Under the default `union_writable: local` the mount puts those bytes in `data/local`, so every such import leaves a real file the size of the release on zurg's disk. Three things cause it, and all three are settings in the client:
+
+- **Remove Completed off on a qBittorrent download client.** The client thinks every torrent is still seeding, so it copies each import and keeps the original. Nothing is ever deleted.
+- **A manual import set to Hardlink/Copy Files.** The same: a copy, and the original kept.
+- **The download folder and the root folder on two volumes** of the client's container. The rename fails inside the container, and the client copies the file and then deletes the original. See [One volume for the download folder and the root folders](sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders).
+
+zurg takes the space back in every case. Once a minute it looks through the whole of `data/local` for files larger than `magic.sidecar_max_mb`. Smaller ones are left as they are. A file that has stopped changing since the last look, and whose length and bytes match a file in the library, is that file copied. zurg compares three 64 KiB samples (the start, the middle and the end) rather than reading the whole file again. Inside `__magic__` the copy becomes the placement the rename would have written: the path streams from the release again, the copy is deleted, and the original leaves `__magic__/__all__` exactly as a move would have taken it. A copy usually goes within two minutes of the client finishing it. A `DELETE` of the original is still watched for as well, which catches the copy a few seconds after it lands.
+
+Each reclaimed copy is one error line in the log, `A client copied …`, naming the file, how much was downloaded to write it, the most likely cause and the fix. zurg reads the cause from what it saw: an original that was deleted points at the volumes, an original still in place whose release a qBittorrent job holds points at Remove Completed, and anything else at a manual import. The main dashboard shows a banner about it for a week after the last copy, and `/magic/` lists every copy since zurg started.
+
+Some files are left where they are, and zurg says so in the log:
+
+- **A copy outside `__magic__`.** Nothing can take its place there, because the library only puts files inside `__magic__`. The library already streams the same file, so the copy can go unless you want it on this disk.
+- **A copy of a file you already placed somewhere.** A file has one placement, and adopting the copy would move yours.
+- **A file that matches nothing in the library.** zurg never deletes a file it cannot prove is a copy.
+
+The main dashboard lists what was left, largest first, with a button to delete each file or all of them, and `zurg doctor` counts it on its `data/local` line.
+
+Only plain files are compared this way. An entry inside a RAR or 7z archive has no length zurg knows without opening the archive, so a copy of one is caught only by the watch that follows the original's `DELETE`.
 
 ## The dashboard
 
 Once the library has loaded, zurg logs one line saying how many rows the table holds and how many of them are dangling, so a library that has lost content does not keep a growing set of rows nothing mentions. `/magic/` on zurg's normal port shows what the table holds: every stored row grouped by release, what each one is and where it came from, the dangling ones in their own section, and the sidecar tree with its size against the budget. It also reports the journal and snapshot sizes, and the size of the whole of `data/local` — the number that says whether something is importing by copying, because under the default `union_writable: local` a client that copies rather than moves puts the bytes there and nothing else would ever show it.
 
-Under `union_writable: server` that number stays at zero and the log is what says it instead: a copying client's `PUT` is refused, so the tree it would have filled is never written. The bytes are not saved by the refusal — rclone's cache holds them and retries — but they are no longer on this disk under a name zurg can count. [The qBittorrent guide](sonarr-radarr-torrents.md) has the cause, which is a client-side setting in every case: an \*arr only moves an import when it is free to remove the download afterwards.
+Under `union_writable: server` a copying client's `PUT` arrives at zurg, which takes a video or audio file whatever its size and writes it to the same tree. The same check then turns a copy larger than `sidecar_max_mb` back into a placement. [The qBittorrent guide](sonarr-radarr-torrents.md) has the cause, which is a client-side setting in every case: an \*arr only moves an import when it is free to remove the download afterwards.
 
 From there you can reset a placement (the file goes back to its default location), clear a tombstone (the entry comes back), drop a dangling row, prune all of them at once, and delete a sidecar. Each is confirmed before it runs.
 

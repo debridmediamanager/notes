@@ -56,15 +56,15 @@ Plex не замечает, когда в вашем аккаунте Real-Debri
 
 | Что вы видите | Что делать |
 |---|---|
-| Plex ничего не находит, или папки zurg пустые | zurg ещё читает ваш аккаунт. Подождите, пока `http://localhost:9999/ready` не покажет `ready`, затем снова запустите сканирование в Plex. |
-| В Windows нет диска `Z:`, или Plex не может найти `Z:\movies` | `Z:` принадлежит вашей сессии рабочего стола Windows, и установщик zurg запускает zurg там при входе в систему. PowerShell, открытый от имени администратора, его тоже не видит. [Что делать, если что-то не так в Windows](../zurg/setup/windows.md#when-something-is-wrong) описывает каждый случай. |
-| В Linux Plex видит пустую папку или не может её открыть, а `./zurg doctor` выдаёт `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex запускается от другого пользователя, чем zurg. Разрешите доступ другим пользователям командой <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code>, затем выполните `./zurg service restart` в папке zurg. |
-| В Docker библиотеки Plex пустеют после перезапуска zurg, а `docker exec plex ls /zurg_mnt/zurg` выдаёт `Transport endpoint is not connected` | Передайте контейнеру Plex папку zurg с опцией `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [В одном файле Docker Compose](../zurg/guides/docker-compose.md) это уже есть. |
-| Новые файлы появляются в папках zurg, но не в Plex | Выполните шаг 4. До этого нажмите **Scan Library Files** в библиотеке Plex. |
-| zurg выдаёт `bad_token` | Токен Real-Debrid неверный или обрезан. [Ваш API-токен Real-Debrid](real-debrid-api-token.md#when-something-is-wrong) описывает, как это исправить. |
-| Диск заполняется | zurg хранит копию того, что вы смотрите, до 256G по умолчанию. Ограничить это можно, как показано в разделе [Как уменьшить кеш](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) или [Сколько диска занимает монтирование](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
+| Plex ничего не находит, или папки zurg пустые | zurg ещё читает ваш аккаунт. Подождите, пока `http://localhost:9999/ready` не покажет `ready`, а затем снова запустите сканирование в Plex. |
+| В Windows нет диска `Z:`, или Plex не находит `Z:\movies` | `Z:` принадлежит вашему рабочему сеансу Windows, и установщик zurg запускает zurg там при входе в систему. PowerShell, открытый от имени администратора, его тоже не видит. [Что делать, если что-то не работает в Windows](../zurg/setup/windows.md#when-something-is-wrong) описывает каждый случай. |
+| В Linux Plex видит пустую папку или не может её открыть, а `./zurg doctor` выводит `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex работает от другого пользователя, чем zurg. Разрешите доступ другим пользователям командой <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code>, затем выполните `./zurg service restart` в папке zurg. |
+| В Docker библиотеки Plex пустеют после перезапуска zurg, а `docker exec plex ls /zurg_mnt/zurg` выводит `Transport endpoint is not connected` | Передайте контейнеру Plex папку zurg с опцией `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [В одном файле Docker Compose](../zurg/guides/docker-compose.md) это уже есть. |
+| Новые файлы появляются в папках zurg, но не в Plex | Выполните шаг 4. До тех пор нажмите **Scan Library Files** в библиотеке Plex. |
+| zurg выводит `bad_token` | Токен Real-Debrid неверный или обрезан. [Ваш API-токен Real-Debrid](real-debrid-api-token.md#when-something-is-wrong) содержит решение. |
+| Диск заполняется | zurg хранит копию того, что вы смотрите, до 20G по умолчанию. Ограничить её можно, как показано в разделах [Как держать кэш небольшим](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) и [Место на диске, которое занимает монтирование](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
 
-Всё ещё не получается? Спросите на форуме **zurg-support** в [Discord](https://discord.com/invite/7u4YjMThXP). В разделе [Как получить помощь](remote-help.md) написано, что приложить к вопросу.
+Всё ещё не получается? Задайте вопрос на форуме **zurg-support** в [Discord](https://discord.com/invite/7u4YjMThXP). В [Как получить помощь](remote-help.md) написано, что указать.
 
 ## Вопросы {#questions}
 

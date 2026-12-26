@@ -455,11 +455,11 @@ Get-NetFirewallApplicationFilter -Program "$HOME\zurg\zurg.exe" | Get-NetFirewal
 
 ## Menjaga cache tetap kecil {#keeping-the-cache-small}
 
-Mount menyimpan setiap file yang diputar, secara utuh, ke `data\rclone-cache` di dalam folder zurg (`$HOME\zurg\data\rclone-cache` jika kamu pakai instalasi satu baris). File-file itu tetap disimpan setelah pemutaran selesai dan bisa membesar sampai 256G secara default.
+Mount menyimpan apa yang dibacanya, dan untuk film yang diputar sampai selesai itu berarti seluruh file, ke `data\rclone-cache` di dalam folder zurg (`$HOME\zurg\data\rclone-cache` jika Anda memakai instalasi satu baris). Cache tetap disimpan setelah pemutaran selesai dan membesar hingga 20G secara default, lalu berhenti menyimpan cache saat sisa ruang drive tinggal 30G (rclone 1.64 atau lebih baru).
 
-Jangan mengandalkan batas umur 72h untuk membersihkannya. Tugas terjadwal Plex membaca file cache setiap malam, yang mereset umurnya, jadi tidak ada yang pernah kedaluwarsa. Batas ukuran adalah batas yang benar-benar berfungsi.
+Jangan mengandalkan batas usia 72 jam untuk membersihkannya. Tugas terjadwal Plex membaca file cache setiap malam, yang mereset usia file tersebut, jadi tidak ada file yang pernah kedaluwarsa. Batas ukuran adalah batas yang benar-benar berlaku.
 
-Untuk memakai disk lebih sedikit, turunkan batas di `config.yml`. `rclone_extra_args` adalah satu daftar, jadi tambahkan baris baru di bawah `--links` yang sudah ada, jangan menulis `rclone_extra_args:` kedua:
+Untuk mengubah salah satu batas, atur keduanya di `config.yml`. `rclone_extra_args` adalah satu daftar, jadi tambahkan baris baru di bawah `--links` yang sudah ada, jangan menulis `rclone_extra_args:` kedua:
 
 ```yaml
 rclone_extra_args:
@@ -470,13 +470,13 @@ rclone_extra_args:
   - "20G"
 ```
 
-`--vfs-cache-min-free-space` membuat rclone berhenti melakukan cache ketika sisa ruang drive sudah mendekati batas itu. Lalu restart zurg:
+`--vfs-cache-min-free-space` membuat rclone berhenti menyimpan cache ketika ruang drive sudah mendekati nilai tersebut. Setelah itu, restart zurg:
 
 ```powershell
 .\zurg.exe service restart
 ```
 
-rclone akan memangkas cache sampai sesuai batas baru setelah restart. Untuk mengosongkannya langsung, hentikan zurg dulu:
+rclone akan memangkas cache hingga sesuai batas baru setelah restart. Untuk langsung mengosongkan cache, hentikan zurg terlebih dahulu:
 
 ```powershell
 .\zurg.exe service stop
@@ -484,9 +484,19 @@ Remove-Item -Recurse -Force .\data\rclone-cache\vfs\*, .\data\rclone-cache\vfsMe
 .\zurg.exe service start
 ```
 
-Untuk mengecek berapa ruang yang benar-benar dipakai, buka Properties folder `rclone-cache` dan baca **Size on disk**. File yang baru diunduh sebagian bersifat sparse, jadi **Size** menampilkan angka yang jauh lebih besar dari ruang yang sebenarnya terpakai di drive.
+Untuk memeriksa seberapa besar ruang yang benar-benar dipakai, buka Properties dari folder `rclone-cache` dan baca **Size on disk**. File yang baru terunduh sebagian bersifat sparse, sehingga **Size** melaporkan jauh lebih besar daripada yang sebenarnya ditempati di drive.
 
-Info lebih lengkap ada di [Disk yang dipakai mount](../reference/config.md#disk-the-mount-uses).
+Penjelasan lebih lanjut ada di [Disk yang dipakai mount](../reference/config.md#disk-the-mount-uses).
+
+## Menjalankan skrip saat pustaka berubah {#running-a-script-when-the-library-changes}
+
+`on_library_update` berjalan di PowerShell pada Windows. Setiap path yang berubah menjadi satu elemen dari `$args`, termasuk yang mengandung spasi. Teruskan semuanya dengan `@args`:
+
+```yaml
+on_library_update: '& C:\zurg\my_update.ps1 @args'
+```
+
+Di dalam `my_update.ps1`, `$args[0]` adalah path pertama. zurg sudah me-refresh Plex, Jellyfin, dan Emby sendiri, jadi Anda hanya perlu cara ini untuk hal lain, misalnya menjalankan filebot. Contoh lama `plex_update.ps1 --% "$args"` meneruskan teks `$args` dan setiap path terpecah pada spasinya. Ganti dengan baris di atas.
 
 ## Memperbarui zurg {#updating-zurg}
 
@@ -508,26 +518,26 @@ $env:ZURG_INSTALL_MODE = "update"; irm https://raw.githubusercontent.com/debridm
 
 ## Ketika ada yang salah {#when-something-is-wrong}
 
-Mulai dengan `.\zurg.exe doctor` di folder zurg (`cd $HOME\zurg`). Perintah ini memeriksa instalasi dan mencetak baris `PASS`, `WARN` atau `FAIL` untuk setiap bagian. Baris-baris di bawah ini diperiksa di Windows 11 Pro dengan PowerShell 5.1 dan zurg `2026.11.14.1134-nightly` pada 14 November 2026.
+Mulai dengan `.\zurg.exe doctor` di folder zurg (`cd $HOME\zurg`). Perintah ini memeriksa instalasi dan menampilkan baris `PASS`, `WARN` atau `FAIL` untuk setiap bagian. Baris-baris di bawah ini diperiksa di Windows 11 Pro dengan PowerShell 5.1 dan zurg `2026.11.14.1134-nightly` pada 14 November 2026.
 
 | Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| `iex : The property 'OSArchitecture' cannot be found on this object.` tepat setelah perintah instalasi | Ini bug di installer, sudah diperbaiki pada 12 September 2026. Jalankan lagi perintah yang sama. Jika Anda sudah menyimpan salinan `install.ps1` sebelum tanggal itu, unduh ulang. |
-| Installer berhenti dengan `zurg doctor found a failed check.` | Installer menjalankan `zurg doctor` di akhir, dan satu pemeriksaan gagal. Baris `FAIL` tepat di atasnya menunjukkan yang mana; baris-baris di bawah membahasnya. Setelah diperbaiki, jalankan lagi `.\zurg.exe doctor` di `$HOME\zurg`. Perintah ini menunggu sampai dua menit agar zurg berjalan dan me-mount `Z:`. |
-| `FAIL mount` dengan `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` | Ada yang sudah memakai `Z:`: disk USB, drive jaringan, atau rclone yang Anda atur sebelum zurg mengaturnya untuk Anda. Beri zurg huruf drive yang kosong dengan `.\zurg.exe setup --mount-path "Y:"`, lalu `.\zurg.exe service restart`. Setup tetap menyimpan akun dan pengaturan Anda, dan hanya memindahkan drive. |
-| `WARN service user service is installed but not running`, lalu `FAIL HTTP` dengan `No connection could be made because the target machine actively refused it.` | zurg tidak berjalan. Ia mulai saat Anda login ke Windows. Login ke desktop, lalu jalankan `.\zurg.exe service start`. |
-| `Error: service zurg is not installed` setelah `.\zurg.exe service start` | Tugas terjadwal (scheduled task) zurg hilang, biasanya karena zurg dijalankan secara manual. Jalankan `.\zurg.exe setup` di folder zurg. Perintah ini menyimpan `config.yml` Anda, menambahkan tugas, dan menjalankan zurg. |
-| `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` dan `mapping key "enable_repair" already defined at line 38` | Pengaturan itu ada di `config.yml` dua kali. Buka file dengan `notepad config.yml`, hapus salah satu dari dua baris yang disebutkan error, simpan, lalu jalankan `.\zurg.exe service restart`. |
-| Anda tidak bisa membuka `Z:` di Explorer, atau drive-nya tidak ada | Aturan sesi: lihat [di atas](#keeping-it-running-the-session-rules). Mount kemungkinan besar baik-baik saja; cek `http://localhost:9999/http/` di browser dulu. Jika `doctor` menyebut `FAIL mount`, baris-baris di atas menjelaskan penyebabnya. |
-| `dir Z:\` menampilkan `Cannot find drive. A drive with the name 'Z' does not exist.` | PowerShell itu tidak bisa melihat drive tersebut. Jendela yang dibuka dengan **Run as administrator** tidak melihat `Z:`, begitu juga sesi SSH: keduanya berjalan di luar sesi desktop Anda, tempat `Z:` berada. Gunakan jendela PowerShell biasa, atau Explorer. |
-| `symlinks not supported without the --links flag` | `--links` belum ada di `rclone_extra_args`. Ini hanya soal tampilan: rclone menjawab probe symlink WinFsp di root mount, sekali, saat drive naik. Mount tetap berfungsi tanpa flag ini; tambahkan flag untuk menghilangkan baris ini. |
-| `Z:` berisi `movies` dan `shows` tapi kosong, atau `Library is still loading` di bawah `__magic__` atau `/http/` | Penelusuran pertama Real-Debrid memindai akun Anda. Tunggu. Pada akun besar, prosesnya bisa memakan hampir satu jam. `curl.exe http://localhost:9999/ready` mencetak `ready` setelah selesai. Library NZB tidak pernah menampilkan ini karena memang mulai kosong. |
-| `realdebrid will not take <name>: it refuses that name outright` | Real-Debrid memblokir beberapa nama rilis (`WEBRip` dan sejenisnya). Ambil rilis dengan nama yang berbeda; tidak ada yang salah dengan pengaturannya. |
-| Penambahan gagal dengan `could not read back id=…` atau teks rate-limit | Kuota API akun sudah habis. Penelusuran library pertama bisa menghabiskannya. Instance zurg kedua dengan token yang sama juga bisa. Biarkan penelusuran selesai. Jangan bagikan satu token ke beberapa instance. |
-| Start tugas ditolak, `0x800710E0` | Tugas masih berstatus "running" karena jendela launcher belum pernah keluar. Jalankan `Stop-ScheduledTask zurg`, lalu mulai lagi. |
-| `data\rclone-cache` terus membesar | Itu cache pemutaran mount, dibatasi 256G secara default. Lihat [Menjaga cache tetap kecil](#keeping-the-cache-small). |
+| `iex : The property 'OSArchitecture' cannot be found on this object.` tepat setelah perintah instalasi | Bug pada installer, sudah diperbaiki pada 12 September 2026. Jalankan lagi perintah yang sama. Jika Anda menyimpan salinan `install.ps1` sebelum tanggal itu, unduh ulang. |
+| Installer berhenti dengan `zurg doctor found a failed check.` | Installer menjalankan `zurg doctor` di akhir, dan ada satu pemeriksaan yang gagal. Baris `FAIL` tepat di atasnya menunjukkan pemeriksaan mana yang gagal; baris-baris di bawah ini membahasnya. Setelah diperbaiki, jalankan lagi `.\zurg.exe doctor` di `$HOME\zurg`. Perintah ini menunggu hingga dua menit agar zurg mulai dan memasang `Z:`. |
+| `FAIL mount` dengan `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` | Ada yang sudah memakai `Z:`: disk USB, drive jaringan, atau rclone yang Anda siapkan sebelum zurg menyiapkannya untuk Anda. Berikan zurg huruf drive yang kosong dengan `.\zurg.exe setup --mount-path "Y:"`, lalu `.\zurg.exe service restart`. Setup tetap menyimpan akun dan pengaturan Anda, dan hanya memindahkan drive. |
+| `WARN service user service is installed but not running`, lalu `FAIL HTTP` dengan `No connection could be made because the target machine actively refused it.` | zurg tidak sedang berjalan. zurg mulai saat Anda masuk ke Windows. Masuk ke desktop lalu jalankan `.\zurg.exe service start`. |
+| `Error: service zurg is not installed` setelah `.\zurg.exe service start` | Tugas terjadwal zurg tidak ada, biasanya karena zurg dijalankan secara manual. Jalankan `.\zurg.exe setup` di folder zurg. Perintah ini mempertahankan `config.yml` Anda, menambahkan tugas, dan memulai zurg. |
+| `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` dan `mapping key "enable_repair" already defined at line 38` | Pengaturan itu muncul dua kali di `config.yml`. Buka file dengan `notepad config.yml`, hapus salah satu dari dua baris yang disebutkan di error, simpan, lalu jalankan `.\zurg.exe service restart`. |
+| Anda tidak bisa membuka `Z:` di Explorer, atau drive-nya tidak ada | Aturan sesi: lihat [di atas](#keeping-it-running-the-session-rules). Mount kemungkinan besar baik-baik saja; periksa `http://localhost:9999/http/` di browser terlebih dahulu. Jika `doctor` menampilkan `FAIL mount`, baris-baris di atas menjelaskan penyebabnya. |
+| `dir Z:\` menampilkan `Cannot find drive. A drive with the name 'Z' does not exist.` | PowerShell tersebut tidak bisa melihat drive. Jendela yang dibuka dengan **Run as administrator** tidak melihat `Z:`, begitu pula sesi SSH: keduanya berjalan terpisah dari sesi desktop Anda, tempat `Z:` berada. Gunakan jendela PowerShell biasa, atau Explorer. |
+| `symlinks not supported without the --links flag` | Flag `--links` tidak ada di `rclone_extra_args`. Ini hanya kosmetik: rclone menjawab pemeriksaan symlink WinFsp pada root mount, sekali, saat drive mulai aktif. Mount tetap berfungsi tanpa flag ini; tambahkan flag tersebut untuk menghilangkan baris ini. |
+| `Z:` memiliki `movies` dan `shows` tetapi kosong, atau `Library is still loading` di bawah `__magic__` atau `/http/` | Proses pertama dengan Real-Debrid akan menelusuri akun. Tunggu saja. Untuk akun yang besar, proses ini bisa memakan waktu hampir satu jam. `curl.exe http://localhost:9999/ready` akan menampilkan `ready` setelah selesai. Pustaka NZB tidak pernah menampilkan ini, karena pustaka itu dimulai dalam keadaan kosong. |
+| `realdebrid will not take <name>: it refuses that name outright` | Real-Debrid memblokir beberapa nama rilis (`WEBRip` dan sejenisnya). Ambil rilis dengan nama yang berbeda; tidak ada yang salah dengan pengaturan Anda. |
+| Penambahan gagal dengan `could not read back id=…` atau teks rate-limit | Kuota API akun sudah habis. Penelusuran pustaka pertama bisa menghabiskannya. Begitu pula zurg kedua yang memakai token yang sama. Biarkan penelusuran selesai. Jangan membagi satu token untuk beberapa instance. |
+| Start tugas ditolak, `0x800710E0` | Tugas masih berstatus "running" karena jendela peluncur tidak pernah tertutup. Jalankan `Stop-ScheduledTask zurg`, lalu mulai lagi. |
+| `data\rclone-cache` terus membesar | Itu adalah cache pemutaran dari mount, dibatasi 20G secara default. Lihat [Menjaga cache tetap kecil](#keeping-the-cache-small). |
 
-Masih buntu? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Meminta bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
+Masih mengalami masalah? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](../../guides/remote-help.md) menjelaskan apa saja yang perlu disertakan.
 
 ## PowerShell lewat SSH, untuk yang suka remote {#powershell-over-ssh-for-the-remote-minded}
 

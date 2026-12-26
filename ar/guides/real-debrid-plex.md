@@ -56,15 +56,15 @@
 
 | ما تراه | ما الذي تفعله |
 |---|---|
-| Plex لا يجد شيئاً، أو مجلدات zurg فارغة | zurg ما زال يقرأ حسابك. انتظر حتى يقول `http://localhost:9999/ready` كلمة `ready`، ثم أعد المسح في Plex. |
-| على Windows لا يوجد محرك `Z:`، أو Plex لا يجد `Z:\movies` | محرك `Z:` يخص جلسة سطح مكتب Windows، ومثبّت zurg يشغّل zurg هناك عند تسجيل الدخول. كما أن PowerShell المفتوح كمسؤول لا يراه. يغطي [عند وجود خطأ على Windows](../zurg/setup/windows.md#when-something-is-wrong) كل حالة على حدة. |
-| على Linux، يرى Plex مجلداً فارغاً أو لا يستطيع فتحه، و`./zurg doctor` يقول `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex يعمل بمستخدم مختلف عن مستخدم zurg. اسمح للمستخدمين الآخرين بالوصول عبر <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code>، ثم شغّل `./zurg service restart` داخل مجلد zurg. |
-| في Docker، تصبح مكتبات Plex فارغة بعد إعادة تشغيل zurg، والأمر `docker exec plex ls /zurg_mnt/zurg` يقول `Transport endpoint is not connected` | امنح حاوية Plex مجلد zurg باستخدام `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. يحتوي [ملف Docker Compose واحد](../zurg/guides/docker-compose.md) على هذا الإعداد. |
-| تظهر أشياء جديدة في مجلدات zurg لكنها لا تظهر في Plex | نفّذ الخطوة 4. إلى أن تفعل ذلك، اضغط **Scan Library Files** على المكتبة في Plex. |
-| zurg يقول `bad_token` | رمز Real-Debrid خاطئ أو مقطوع. يحتوي [رمز Real-Debrid API الخاص بك](real-debrid-api-token.md#when-something-is-wrong) على الحل. |
-| يمتلئ القرص لديك | يحتفظ zurg بنسخة مما تشغّله، حتى 256G افتراضياً. حدّد هذا الحجم كما يوضح [الحفاظ على صغر الذاكرة المؤقتة](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) أو [القرص الذي تستخدمه نقطة التركيب](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
+| لا تجد Plex شيئاً، أو مجلدات zurg فارغة | لا يزال zurg يقرأ حسابك. انتظر حتى تقول `http://localhost:9999/ready` كلمة `ready`، ثم أعد المسح في Plex. |
+| على Windows لا يوجد محرك `Z:`، أو لا يجد Plex المسار `Z:\movies` | ينتمي `Z:` إلى جلسة سطح مكتب Windows الخاصة بك، ويبدأ مثبّت zurg تشغيل zurg هناك عند تسجيل الدخول. ولا ترى PowerShell المفتوحة بصلاحيات المسؤول هذا المحرك أيضاً. يغطي [عند وجود خطأ على Windows](../zurg/setup/windows.md#when-something-is-wrong) كل حالة على حدة. |
+| على Linux، يرى Plex مجلداً فارغاً أو لا يستطيع فتحه، ويقول `./zurg doctor` الرسالة `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | يعمل Plex بمستخدم مختلف عن مستخدم zurg. اسمح للمستخدمين الآخرين بالوصول عبر <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code>، ثم شغّل `./zurg service restart` داخل مجلد zurg. |
+| في Docker، تصبح مكتبات Plex فارغة بعد إعادة تشغيل zurg، ويقول `docker exec plex ls /zurg_mnt/zurg` الرسالة `Transport endpoint is not connected` | امنح حاوية Plex مجلد zurg باستخدام `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. يحتوي [ملف Docker Compose واحد](../zurg/guides/docker-compose.md) على هذا الإعداد. |
+| تظهر أشياء جديدة في مجلدات zurg لكنها لا تظهر في Plex | نفّذ الخطوة 4. وحتى ذلك الحين، اضغط **Scan Library Files** على المكتبة في Plex. |
+| يقول zurg الرسالة `bad_token` | رمز Real-Debrid غير صحيح أو مقطوع. يحتوي [رمز واجهة برمجة تطبيقات Real-Debrid الخاص بك](real-debrid-api-token.md#when-something-is-wrong) على الحل. |
+| يمتلئ القرص لديك | يحتفظ zurg بنسخة مما تشغّله، حتى 20G افتراضياً. حدّد ذلك كما يوضح [الحفاظ على صغر الذاكرة المؤقتة](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) أو [القرص الذي تستخدمه نقطة التركيب](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
 
-ما زلت عالقاً؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [طلب المساعدة](remote-help.md) ما يجب إرفاقه.
+ما زلت عالقاً؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [طلب المساعدة](remote-help.md) ما يجب أن تضمّنه.
 
 ## أسئلة {#questions}
 

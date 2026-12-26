@@ -15,6 +15,15 @@ rex を Plex Media Server と並べて使いますか、それとも Plex の代
 - サーバー検出（`pkg/plex/auth.go`）: HTTP/HTTPSの両方のエンドポイントを持つPlexリソースを取得し、直接接続が使えるものがあればリレーを除外し、IPv6アドレスも扱います。各エントリーについて `/identity` をプローブします（TLS検証は無効）。考慮されるのは、アカウントが**所有する**サーバー（`auth.go` の `device.Owned`）だけです。共有サーバーは一切表示されません。プローブに失敗したエントリーは、`last_error` を設定して返すのではなく、レスポンスから除外されます（`enrichServersWithIdentity`、`auth.go`）。
 - サーバーを選択すると、`plex_server_url` と `plex_token` を設定に書き込み、Plexクライアントを再初期化し、マッチャーのスケジューラを（再）起動し、マッチトリガーを発火させ、キャッシュされたダッシュボードのステータスを更新します（`HandlePlexServerSelect`、`internal/handlers/dashboard/dashboard.go`）。`/plex/logout` は保存された値とステータスキャッシュをクリアします。
 
+## Plex サーバーが rex の場合 {#when-the-plex-server-is-rex}
+`PlexIsRex`（`internal/config/config.go`）は、`plex_server_url` が `rex_url` と同じ間は true になります。また、zurg が最後に接続したとき、サーバーが `GET /rex/sources`（`pkg/scan/scanner.go`）に応答した場合も true になります。rex は Plex のデータベースを持たず、zurg から送られてくるもの（DMM の配置、または手動で設定された id）によって各タイトルを把握します。そのため、この状態では次のようになります。
+- Plex のスキャンは行われません（フィードで rex に変更がすべて伝わるため）。マッチングも行われません。rex 自身の推測でリリースの id を決めてしまうと、DMM がそれを配置し、zurg が完全一致として押し返してしまうからです。ダッシュボードでは Sync with Plex が非表示になります。
+- シーズンの修正は行われません。rex はエピソードの番号を、ファイル名ではなく配置によって振ります。
+- Plex の設定ポリシー（`plex_settings_policy`）は適用されません。rex が独自にスキャン、解析、ゴミ箱を空にする処理は行いません。
+- Plex のバックアップとゴミ箱の掃除は行われません。rex には Plex のデータベースがないため（zurg のリーダーは `rex.db` に `media_parts` テーブルを見つけられません）、rex が置き換えた Plex から残っている `plex_database_path` はその Plex のものであり、そこに書かれた id は rex 上の別の行を指しています。Backups ページにもその旨が表示されます。
+- 手動マッチのページは rex に何も問い合わせません（保存された rating key は別の行を指してしまうためです）。代わりに rex 側の Fix Match を使うよう案内します。Fix Match の結果はフィードを通じて戻ってきます。スナップショットの後と、その後10分ごとに、zurg は `GET /rex/feed/{source}/matches` を読み取り、リストされた各リリースの id（IMDb、なければ `tmdb://`、それもなければ `tvdb://`）を、その `matched_at` 時点で手動設定されたものとして保持します。ただし、その後に管理ページで設定されていた場合（`IDByHandAt`）は除きます。古い rex はこの一覧で 404 を返すため、その場合は一度だけ判定して区別します。
+- ウォッチリストは変わりません。plex.tv から `plex_token` を使って読み取ります。アカウントが所有するサーバーの場合、このトークンはアカウント自身のトークンです。
+
 ## Plexクライアントの機能 (`pkg/plex/client.go`) {#plex-client-capabilities-pkgplexclientgo}
 - 接続のライフサイクル: 遅延開始オプション (`WithDeferredStart`)、`/identity` に対する `ValidateConnection` のガード、正常な `Close`。再起動 API はありません。ダッシュボードの `RestartAllowed` / `RestartReason` は、サーバー URL (ローカル/LAN かリモートか) から推測される表示用の値です (`internal/handlers/dashboard/plex_status.go:getPlexConnectionDetails`)。
 - スキャンキュー: 動的ジョブキュー/ワーカー (`common.DynamicJobQueue`)。`ProcessJob` は Plex ヘッダー付きで `GET /library/sections/{key}/refresh` を送り、ジョブごとの `path` クエリパラメータは **最大1つ** です。2つ以上あると即座に拒否されます (`client.go`)。パスがないジョブは、セクション全体の更新になります。503 はサーバー混雑のエラーになり、404 はそのライブラリが Plex から削除されたと報告します。`GetJobQueueSize` で未処理の数を確認できます。

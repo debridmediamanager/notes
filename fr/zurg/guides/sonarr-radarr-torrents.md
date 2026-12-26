@@ -99,9 +99,9 @@ INFO  router.qbittorrent  qBittorrent: torrents are offered to alldebrid, in tha
 
 ## 2. Trouver la clé API {#2-find-the-api-key}
 
-La clé API est toute l'authentification de ce point d'accès. Réglez-la donc une bonne fois et ne la collez nulle part en public.
+La clé API ouvre cet endpoint, tout comme le nom d'utilisateur et le mot de passe du tableau de bord une fois définis. Configurez-la correctement une fois et ne la collez nulle part en public.
 
-**Si vous avez laissé `api_key` vide**, zurg en a généré une au premier démarrage et l'a écrite dans `data/qbittorrent-apikey` :
+**Si vous avez laissé `api_key` vide**, zurg en génère une au premier démarrage et l'écrit dans `data/qbittorrent-apikey` :
 
 ```bash
 $ cat data/qbittorrent-apikey
@@ -109,16 +109,16 @@ fedcba9876543210fedcba9876543210
 
 ```
 
-Clé d'exemple : la vôtre sera différente. Le fichier survit aux redémarrages, donc la clé reste stable une fois générée.
+Clé fictive, la vôtre sera différente. Le fichier survit aux redémarrages, donc la clé reste stable une fois générée.
 
 **Si vous avez défini `api_key` vous-même**, elle se trouve dans `config.yml` et aucun fichier n'est écrit.
 
-**Ce point d'accès est en dehors de l'authentification de base de zurg.** Les \*arrs s'authentifient auprès d'un client de téléchargement à la façon propre à ce client, et leur couche HTTP transforme un 401 de l'authentification de base en « unable to connect », sans aucune information exploitable. C'est pourquoi zurg exempte volontairement `/api/v2`. La clé API est à elle seule le verrou. Traitez ce port comme le reste de zurg : sur un réseau de confiance, ou derrière quelque chose qui l'est.
+**Cet endpoint est en dehors de l'authentification basique de zurg.** Les \*arrs s'authentifient auprès d'un client de téléchargement à la manière propre à ce client, et leur couche HTTP transforme un 401 de l'authentification basique en « unable to connect », sans aucune information exploitable. zurg exempte donc volontairement `/api/v2`. La clé API est à elle seule le verrou. Traitez ce port comme le reste de zurg : sur un réseau de confiance, ou derrière un dispositif qui en fait autant.
 
 Trois façons de présenter la clé, toutes acceptées :
 
-- **`Authorization: Bearer <key>`** — ce que le client envoie lorsque son champ **API Key** est rempli. C'est la méthode recommandée : elle évite complètement la connexion.
-- **La clé comme mot de passe** sur `auth/login`, avec n'importe quel nom d'utilisateur. Utilisez cette méthode si vous préférez remplir les champs Username et Password.
+- **`Authorization: Bearer <key>`** : ce que le client envoie lorsque son champ **API Key** est rempli. C'est la méthode recommandée ; elle évite complètement la connexion.
+- **La clé comme mot de passe** sur `auth/login`, avec n'importe quel nom d'utilisateur. À utiliser si vous préférez remplir Username et Password.
 - **Le nom d'utilisateur et le mot de passe du tableau de bord de zurg**, si `username:` et `password:` sont définis dans `config.yml`.
 
 ## 3. Vérifier qu'elle répond {#3-prove-it-answers}
@@ -593,17 +593,17 @@ Pour suivre d'autres listes, comme une liste par genre, voir [Listes dans Sonarr
 
 ## Si l'import copie au lieu de déplacer {#if-the-import-copies-instead-of-moving}
 
-Tout ce qui précède repose sur le fait que l'import soit un **renommage**. Deux éléments le déterminent. Le premier est la façon dont le conteneur accède au montage, et seul toi peux le changer. Un chemin de sauvegarde et des dossiers racines sur deux volumes copient chaque import, quel que soit le reste de la configuration. [Étape 8](#8-if-your-arr-is-in-docker) explique comment faire. Le second est un réglage dans l'\*arr.
+Tout ce qui précède repose sur le fait que l'import soit un **renommage**. Deux éléments le déterminent. Le premier est la façon dont le conteneur accède au montage, et vous seul pouvez le modifier : un chemin de sauvegarde et des dossiers racines sur deux volumes entraînent une copie à chaque import, quels que soient les autres réglages. [L'étape 8](#8-if-your-arr-is-in-docker) explique comment faire. Le second est un réglage dans l'\*arr.
 
-Le client ne déplacera un fichier importé que s'il pense pouvoir supprimer le téléchargement ensuite. Cela suppose trois conditions à la fois : **Remove Completed** activé, un torrent terminé et en pause, et une limite de partage qu'il peut voir comme atteinte. zurg signale les deux dernières exactement comme il faut : chaque torrent terminé revient en pause, avec un ratio de 0 pour une limite de ratio de 0. **Remove Completed** est le seul réglage qui te revient.
+Le client ne déplace un fichier importé que s'il estime pouvoir supprimer le téléchargement ensuite, ce qui suppose trois conditions à la fois : **Remove Completed** activé, un torrent terminé et en pause, et une limite de partage qu'il peut constater atteinte. zurg signale les deux dernières exactement comme il faut : chaque torrent terminé revient en pause, avec un ratio de 0 pour une limite de ratio de 0. **Remove Completed** est le seul réglage qui vous revient.
 
-Avec ce réglage désactivé, le client copie à la place. Sur un montage debrid, une copie signifie lire chaque octet de la release via le réseau, puis l'écrire sur le disque local. La release de l'étape 9 passerait d'un renommage qui ne déplaçait rien à un téléchargement de 17 GiB, pour importer un fichier qui était déjà là.
+Si ce réglage est désactivé, le client copie à la place, et sur un montage debrid une copie signifie relire chaque octet de la release sur le réseau puis l'écrire sur le disque local. La release de l'étape 9 passerait d'un renommage qui ne déplaçait rien à un téléchargement de 17 GiB, pour importer un fichier qui était déjà là.
 
-**zurg réactive le réglage** quand il dispose de la clé d'API de l'\*arr, via une source [Radarr ou Sonarr](acquisition.md) (une source avec `enabled: false` suffit) ou via la bannière du tableau de bord qui la demande. Il vérifie au démarrage, toutes les dix minutes et lorsque l'\*arr appelle zurg pour la première fois. Il active alors **Remove Completed** via l'API propre à l'\*arr. Un client qui échoue à son propre **Test** ne peut pas être modifié, et zurg conserve un avertissement avec la raison.
+**zurg le réactive** dès qu'il dispose de la clé API de l'\*arr, via une [source Radarr ou Sonarr](acquisition.md) (une source avec `enabled: false` suffit) ou via la bannière du tableau de bord qui la demande. Il vérifie au démarrage, toutes les dix minutes, et lorsque l'\*arr appelle zurg pour la première fois. Il active **Remove Completed** via l'API propre à l'\*arr. Si un client échoue à son propre **Test**, il ne peut pas être modifié, et zurg conserve un avertissement indiquant la raison.
 
-**L'\*arr n'indique jamais qu'il a copié.** L'import est signalé comme réussi dans les deux cas. Un déplacement se traduit par une ligne `MOVE __magic__` dans le journal de zurg. Une copie passant par le montage propre à zurg atterrit dans `data/local`. zurg la retrouve là-bas en environ deux minutes, la transforme en placement, supprime la copie et journalise `A client copied …`, avec une bannière sur le tableau de bord. Une copie passant par un montage à toi est un `PUT` portant le nombre total d'octets de la release, et zurg le refuse. Le téléchargement effectué pour la copie ne peut pas être rendu.
+**L'\*arr ne signale jamais qu'il a copié.** L'import est présenté comme réussi dans les deux cas. Un déplacement se traduit par une seule ligne `MOVE __magic__` dans le journal de zurg. Une copie passant par le montage propre à zurg atterrit dans `data/local` ; lorsqu'elle dépasse `magic.sidecar_max_mb`, zurg la retrouve dans ce dossier en deux minutes environ, la retransforme en placement, supprime la copie et journalise `A client copied …`, avec une bannière sur le tableau de bord. [Certaines copies sont conservées](magic.md#copies-an-arr-made-instead-of-moving), par exemple celle d'un fichier que vous aviez déjà placé. Une copie passant par un montage à vous est un `PUT` portant le nombre total d'octets de la release ; zurg l'accepte, l'écrit dans `data/local` et la retransforme en placement de la même façon. Le téléchargement effectué pour la copie, lui, ne peut pas être restitué.
 
-**Use Hardlinks instead of Copy** ne peut pas le remplacer : le client ne consulte ce réglage qu'une fois qu'il a déjà décidé de copier, donc il ne peut pas transformer une copie en déplacement.
+**Use Hardlinks instead of Copy** ne peut pas remplacer ce réglage : le client ne consulte cette option qu'après avoir décidé de copier, il ne peut donc pas transformer une copie en déplacement.
 
 ## Délais d'attente et mode cached-only {#timeouts-and-cached-only-mode}
 

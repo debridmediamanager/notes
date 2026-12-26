@@ -534,6 +534,26 @@ Gemessen am 2026-10-10 mit Radarr 6.3, mit `addfile` und `addurl`, inklusive ein
 
 Danke an **.telmen** auf Discord, der gefragt hat, wie man das mit Usenet macht.
 
+### Oder über eine Browser-Erweiterung (NZB Unity) {#or-from-a-browser-extension-nzb-unity}
+
+NZB Unity schickt NZBs von Indexer-Seiten wie der von NZBGeek an einen SABnzbd. Dafür ruft es die API aus seinem eigenen Erweiterungs-Origin auf. Der Browser verbirgt zurgs Antworten vor ihr, solange zurg diesen Origin nicht nennt. Bis Sie ihn nennen, erreicht ein Grab zwar zurg, aber die Erweiterung meldet es als fehlgeschlagen und kann die Warteschlange nicht lesen.
+
+Nennen Sie den Erweiterungs-Origin Ihrer Installation unter `sabnzbd.cors_origins` und starten Sie zurg neu:
+
+```yaml
+sabnzbd:
+  enabled: true
+  cors_origins:
+    - chrome-extension://mpejfoghnejnbfkpbiafklkmlhebkapb   # NZB Unity from the Chrome Web Store
+    - moz-extension://<uuid>                                # Firefox: this install's Internal UUID
+```
+
+- **Chrome:** Der Origin lautet `chrome-extension://` plus die ID der Erweiterung. Sie sehen sie unter `chrome://extensions`, wenn der Entwicklermodus aktiv ist. Die oben stehende ID ist der Eintrag von NZB Unity im Chrome Web Store.
+- **Firefox:** Jede Installation bekommt eine eigene UUID. Öffnen Sie `about:debugging#/runtime/this-firefox`, suchen Sie NZB Unity und kopieren Sie die **Internal UUID**. Eine nackte UUID wird als `moz-extension://<uuid>` gelesen. Wenn Sie die Erweiterung neu installieren, bekommt sie eine neue UUID.
+- **In NZB Unity** setzen Sie die Downloader-URL auf `http://<zurg>:9999/api` (oder `/sabnzbd/api`) und den API-Schlüssel auf den SABnzbd-Schlüssel von zurg. Benutzername und Passwort lassen Sie aus der URL weg.
+
+Es werden nur genaue Erweiterungs-Origins akzeptiert. zurg ignoriert Websites, `*` und Platzhalter und protokolliert für jeden davon eine Warnung. Die Einstellung legt nur fest, welche Erweiterung zurgs Antworten lesen darf. Wer die Antwort bekommt, entscheidet weiterhin der API-Schlüssel. Grabs, die NZB Unity als Link schickt (`addurl`, was es bei NZBGeek tut), funktionieren. Bei Seiten, auf denen es die NZB-Datei selbst hochlädt (`addfile`), funktioniert es nicht, weil zurg jeden Schreibvorgang ablehnt, den ein Browser von einer anderen Seite aus sendet.
+
 ## Vom zurg-Standpunkt aus schauen {#watching-from-zurgs-side}
 
 zurgs `/magic/`-Seite listet jede NZB auf, die der Endpunkt jemals erhalten hat. Sonarr und Radarr entfernen die Jobs, die sie übernommen haben, und der Eintrag bleibt danach eine Woche lang erhalten. So liefert eine Abfrage, die zeitgleich mit einem Löschvorgang läuft, immer dieselbe Antwort. Einen **Failed**- oder **Stuck**-Job (länger als eine Stunde in der Warteschlange), den kein Client jemals entfernen wird, zum Beispiel nachdem du zurg nicht mehr als Download-Client nutzt, kannst du hier löschen, indem du seine Schaltfläche **Clear** gedrückt hältst. Beim Löschen wird auch die zugehörige NZB entfernt, es sei denn, ein Import verwendet sie noch.

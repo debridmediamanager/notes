@@ -134,7 +134,7 @@ curl -fsS http://127.0.0.1:9999/ready
 
 ## Disque utilisé par le montage {#disk-the-mount-uses}
 
-Le montage met en cache chaque fichier qu'il lit dans `~/zurg/data/rclone-cache`. Il conserve le fichier entier une fois la lecture terminée. Si rien n'est fait, ce cache grossit jusqu'à **256G** et y reste. Il n'est pas vidé quand une vidéo s'arrête. La limite d'âge de 72h ne vous sauvera pas non plus. rclone considère qu'un fichier a été consulté dès que quelque chose le lit, et le passage de maintenance nocturne d'un serveur multimédia lit toute la bibliothèque.
+Le montage met en cache ce qu'il lit dans `~/zurg/data/rclone-cache`. Pour un film regardé jusqu'au bout, cela représente le fichier entier, et ce cache est conservé après la fin de la lecture. Sans intervention, il grossit jusqu'à **20G**, ou moins lorsque le disque ne dispose plus que de 30G libres (rclone 1.64 ou plus récent), et y reste. Il n'est pas vidé quand une vidéo s'arrête. La limite d'âge de 72h ne vous protégera pas non plus : rclone considère qu'un fichier a été consulté dès que quelque chose le lit, et la tâche de maintenance nocturne d'un serveur multimédia parcourt toute la bibliothèque.
 
 Vérifiez ce qu'il contient.
 
@@ -142,23 +142,23 @@ Vérifiez ce qu'il contient.
 du -sh ~/zurg/data/rclone-cache
 ```
 
-Si 256G dépassent l'espace disque que vous pouvez accorder, réduisez la limite dans `config.yml`.
+Pour lui accorder plus de place sur un grand disque, ou moins sur un petit, définissez les deux limites dans `config.yml`.
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-Redémarrez zurg ensuite. Pour le vider à la main, arrêtez d'abord zurg, puis exécutez ceci.
+Redémarrez ensuite zurg. Pour le vider manuellement, arrêtez d'abord zurg, puis exécutez cette commande.
 
 ```bash
 rm -rf ~/zurg/data/rclone-cache/vfs/* ~/zurg/data/rclone-cache/vfsMeta/*
 ```
 
-Déplacer le répertoire de zurg renomme le cache et laisse l'ancienne copie en place. zurg récupère ces copies au prochain démarrage et consigne l'espace libéré. Les détails et la désactivation sont dans [la référence de configuration](../reference/config.md#disk-the-mount-uses).
+Déplacer le répertoire de zurg renomme le cache et laisse l'ancienne copie en place. zurg récupère l'espace occupé par ces anciennes copies au démarrage suivant et consigne l'espace libéré. Les détails et la façon de désactiver cette opération sont décrits dans [la référence de configuration](../reference/config.md#disk-the-mount-uses).
 
 ## Gérer zurg {#managing-zurg}
 

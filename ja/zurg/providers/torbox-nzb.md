@@ -23,15 +23,16 @@ zurgは、TorBoxが取得したものをマウント内でほかのものと並�
 
 ## 設定する {#configure-it}
 
-このエントリーは `token` を受け取ります。`nntp` ブロックはありません。`watchlist` は設定できません。NZB アカウントではトレントを追加できないためです。
+このエントリーは `token` を受け取ります。`nntp` ブロックはありません。NZB アカウントではトレントを追加できないため、`watchlist` は設定できません。
 
 ```yaml
 providers:
   - type: torbox_nzb
     token: YOUR_TORBOX_API_KEY
+    cached_only: false   # true: TorBox takes only NZBs it already holds
 ```
 
-コンテナを新規インストールする場合は、まず API キーを `~/zurg/secrets/torbox` に保存してから、セットアップにそれを読み込ませてください。
+新規にコンテナをインストールする場合は、まず `~/zurg/secrets/torbox` にキーを保存してから、セットアップでそれを読み込ませてください。
 
 ```bash
 cd ~/zurg
@@ -41,7 +42,7 @@ docker compose run --rm zurg setup \
   --torbox-token-file /config/secrets/torbox
 ```
 
-すでに `config.yml` があるインストールの場合は、`http://localhost:9999/config/` のダッシュボードにある **Add provider** を使い、`torbox_nzb` を選ぶこともできます。どちらの場合も、最後に zurg を再起動してください。
+すでに `config.yml` があるインストールでは、`http://localhost:9999/config/` の Dashboard にある **Add provider** を使い、`torbox_nzb` を選ぶこともできます。どちらの方法でも、最後に zurg を再起動してください。
 
 ```bash
 docker compose restart zurg
@@ -65,6 +66,10 @@ TorBox が取得できない投稿は、失敗したダウンロードとして 
 - **キャッシュは 30 日です。** 他の人がすでに TorBox で取得したリリースは、すぐに ready になります。TorBox は、キャッシュしてから 30 日たつとリリースを削除します。ダッシュボードの repair ボタンは、NZB をもう一度投稿して再取得します。そのため、ファイルは `nzbs/` に残しておいてください。zurg は自動で再投稿しません。TorBox は、無人での再ダウンロードを不正利用とみなすためです。
 - **処理中の NZB 1 件につきスロットを 1 つ使います。** TorBox がまだ取得中の投稿は、プランのアクティブスロットを 1 つ占有します。同じキーの `torbox` エントリーは、そのトレントにも同じスロットを使います。
 - **1 時間あたり 60 件の投稿までです。** TorBox は、キーごとに 1 時間で受け付ける新しい NZB の数がこれだけです。`nzbs/` に大量のファイルがある場合（初回起動時など）は、数時間かけて順に処理されます。
+
+## TorBox に既にあるものだけを取り込む {#taking-only-what-torbox-already-holds}
+
+`cached_only` はデフォルトでオフです。その場合、TorBox は受け取った NZB をすべて取得します。`cached_only: true` にすると、各 NZB は TorBox の `add_only_if_cached` 付きで投稿され、TorBox は既に保持しているリリースだけを受け付けます。そのようなリリースは、TorBox がファイル一覧を返した時点で再生可能になります。キャッシュがない場合、TorBox は何も作成しません。ダウンロードも、キューのエントリも、スロットも作られません。リリースは "not cached: TorBox does not have this NZB cached and cached_only is on" という理由で failed として表示されます。Sonarr と Radarr は SABnzbd の履歴で失敗したダウンロードを確認するため、そのリリースをブロックリストに入れて再検索します。取得処理は次のリリースに進み、この失敗を DMM へのリリース情報には含めません。`nzbs/` に自分で置いた NZB は、failed として表示されたままになります。キャッシュがなかった NZB は、ファイルが変わるか zurg が再起動されるまで再投稿されません。投稿のたびに 1 時間あたり 60 回の枠を 1 つ消費するためです。ダッシュボードの修復ボタンは、TorBox にリリースを改めて取得させるためのものなので、このフラグを付けずに常に投稿します。
 
 ## インスタンスごとに NZB アカウントは 1 つ {#one-nzb-account-per-instance}
 

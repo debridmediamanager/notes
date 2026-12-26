@@ -24,15 +24,16 @@ di halaman [TorBox](torbox.md).
 
 ## Atur konfigurasinya {#configure-it}
 
-Entri ini memakai `token`; tidak ada blok `nntp`. `watchlist` tidak bisa diatur di sini, karena akun NZB tidak bisa menambahkan torrent.
+Entri ini menerima `token`; tidak ada blok `nntp`. `watchlist` tidak bisa diatur di dalamnya, karena akun NZB tidak bisa menambahkan torrent.
 
 ```yaml
 providers:
   - type: torbox_nzb
     token: YOUR_TORBOX_API_KEY
+    cached_only: false   # true: TorBox takes only NZBs it already holds
 ```
 
-Pada instalasi container yang baru, simpan kunci kamu di `~/zurg/secrets/torbox` dulu, lalu biarkan setup membacanya.
+Pada instalasi container yang baru, simpan kunci Anda di `~/zurg/secrets/torbox` terlebih dahulu, lalu biarkan setup membacanya.
 
 ```bash
 cd ~/zurg
@@ -42,7 +43,7 @@ docker compose run --rm zurg setup \
   --torbox-token-file /config/secrets/torbox
 ```
 
-Pada instalasi yang sudah punya `config.yml`, kamu juga bisa pakai **Add provider** di Dashboard di `http://localhost:9999/config/` dan pilih `torbox_nzb`. Restart zurg dengan cara mana pun.
+Pada instalasi yang sudah memiliki `config.yml`, Anda juga bisa menggunakan **Add provider** di Dashboard pada `http://localhost:9999/config/` lalu pilih `torbox_nzb`. Apa pun cara yang dipakai, restart zurg setelahnya.
 
 ```bash
 docker compose restart zurg
@@ -66,6 +67,10 @@ Posting yang tidak bisa diambil TorBox akan dilaporkan ke Sonarr atau Radarr seb
 - **Cache 30 hari.** Rilis yang sudah diambil orang lain di TorBox langsung siap. TorBox menghapus rilis 30 hari setelah TorBox menyimpannya di cache. Tombol repair di dashboard mengambilnya lagi dengan mengirim NZB-nya sekali lagi, jadi simpan file-filenya di `nzbs/`. zurg tidak pernah mengirim ulang sendiri, karena TorBox menganggap pengunduhan ulang tanpa pengawasan sebagai penyalahgunaan.
 - **Satu slot per NZB yang sedang berjalan.** Post yang masih diambil TorBox memakai satu dari slot aktif paket Anda. Entri `torbox` pada key yang sama memakai slot yang sama untuk torrent-nya.
 - **60 post per jam.** TorBox menerima sebanyak itu NZB baru per jam untuk setiap key. Backlog besar, misalnya seluruh isi `nzbs/` saat pertama kali dijalankan, akan habis dalam hitungan jam.
+
+## Hanya mengambil apa yang sudah ada di TorBox {#taking-only-what-torbox-already-holds}
+
+`cached_only` nonaktif secara default, dan TorBox mengambil setiap NZB yang diberikan. Dengan `cached_only: true`, setiap NZB dikirim dengan `add_only_if_cached` dari TorBox, sehingga TorBox hanya menerima rilis yang sudah ia simpan. Rilis seperti itu siap begitu TorBox mendaftarkan file-filenya. Jika tidak ada di cache, TorBox tidak membuat apa pun: tidak ada unduhan, tidak ada entri antrean, tidak ada slot. Rilis tersebut tercatat sebagai failed dengan pesan "not cached: TorBox does not have this NZB cached and cached_only is on". Sonarr dan Radarr melihat unduhan gagal di riwayat SABnzbd, jadi mereka memasukkannya ke blocklist dan mencari lagi. Acquisition lanjut ke rilis berikutnya dan tidak memasukkan kegagalan cache ini ke informasi yang ia sampaikan ke DMM tentang rilis tersebut. NZB yang Anda letakkan sendiri di `nzbs/` tetap tercatat sebagai failed. Sebuah kegagalan cache tidak dikirim ulang sampai file berubah atau zurg dimulai ulang, karena pengiriman tetap memakan salah satu dari 60 pengiriman per jam. Tombol repair di dashboard selalu mengirim tanpa flag tersebut, karena fungsinya memang meminta TorBox mengambil ulang sebuah rilis.
 
 ## Satu akun NZB per instance {#one-nzb-account-per-instance}
 

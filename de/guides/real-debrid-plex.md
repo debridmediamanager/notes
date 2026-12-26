@@ -56,15 +56,15 @@ Ab dann bittet zurg Plex, jeden Ordner zu scannen, der sich ändert. Außerdem s
 
 | Was du siehst | Was zu tun ist |
 |---|---|
-| Plex findet nichts, oder zurgs Ordner sind leer | zurg liest dein Konto noch. Warte, bis `http://localhost:9999/ready` `ready` anzeigt, und scanne dann in Plex erneut. |
-| Unter Windows gibt es kein `Z:`-Laufwerk, oder Plex findet `Z:\movies` nicht | `Z:` gehört zu deiner Windows-Desktop-Sitzung, und zurgs Installer startet zurg dort, wenn du dich anmeldest. Eine als Administrator geöffnete PowerShell sieht es auch nicht. [Wenn auf Windows etwas nicht stimmt](../zurg/setup/windows.md#when-something-is-wrong) erklärt jeden Fall. |
-| Unter Linux sieht Plex einen leeren Ordner oder kann ihn nicht öffnen, und `./zurg doctor` meldet `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex läuft als anderer Benutzer als zurg. Lass andere Benutzer mit <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code> zu, und führe dann `./zurg service restart` im zurg-Ordner aus. |
-| In Docker werden Plex-Bibliotheken leer, nachdem zurg neu gestartet wurde, und `docker exec plex ls /zurg_mnt/zurg` meldet `Transport endpoint is not connected` | Gib dem Plex-Container zurgs Ordner mit `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [Eine Docker-Compose-Datei](../zurg/guides/docker-compose.md) enthält das. |
-| Neue Inhalte erscheinen in zurgs Ordnern, aber nicht in Plex | Mach Schritt 4. Drück bis dahin in Plex bei der Bibliothek auf **Scan Library Files**. |
-| zurg meldet `bad_token` | Das Real-Debrid-Token ist falsch oder abgeschnitten. [Dein Real-Debrid-API-Token](real-debrid-api-token.md#when-something-is-wrong) zeigt die Lösung. |
-| Deine Festplatte läuft voll | zurg speichert eine Kopie von dem, was du abspielst, standardmäßig bis zu 256G. Wie du das begrenzt, zeigen [Cache klein halten](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) bzw. [Festplattenplatz, den der Mount nutzt](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
+| Plex findet nichts, oder zurgs Ordner sind leer | zurg liest noch dein Konto aus. Warte, bis `http://localhost:9999/ready` `ready` anzeigt, und scanne dann in Plex erneut. |
+| Unter Windows gibt es kein Laufwerk `Z:`, oder Plex findet `Z:\movies` nicht | `Z:` gehört zu deiner Windows-Desktopsitzung, und der zurg-Installer startet zurg dort, wenn du dich anmeldest. Eine als Administrator geöffnete PowerShell sieht es ebenfalls nicht. [Wenn unter Windows etwas nicht stimmt](../zurg/setup/windows.md#when-something-is-wrong) behandelt jeden Fall einzeln. |
+| Unter Linux sieht Plex einen leeren Ordner oder kann ihn nicht öffnen, und `./zurg doctor` meldet `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex läuft als anderer Benutzer als zurg. Lass andere Benutzer mit <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code> zu und führe danach `./zurg service restart` im zurg-Ordner aus. |
+| In Docker sind Plex-Bibliotheken leer, nachdem zurg neu gestartet wurde, und `docker exec plex ls /zurg_mnt/zurg` meldet `Transport endpoint is not connected` | Gib dem Plex-Container den zurg-Ordner mit `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [Eine Docker-Compose-Datei](../zurg/guides/docker-compose.md) enthält das bereits. |
+| Neue Inhalte erscheinen in zurgs Ordnern, aber nicht in Plex | Mach Schritt 4. Bis dahin drückst du in Plex bei der Bibliothek auf **Scan Library Files**. |
+| zurg meldet `bad_token` | Der Real-Debrid-Token ist falsch oder abgeschnitten. [Dein Real-Debrid-API-Token](real-debrid-api-token.md#when-something-is-wrong) zeigt die Lösung. |
+| Deine Festplatte läuft voll | zurg behält eine Kopie von dem, was du abspielst, standardmäßig bis zu 20G. Begrenze das, wie [Den Cache klein halten](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) oder [Speicherplatz, den der Mount belegt](../zurg/setup/linux.md#disk-the-mount-uses) (Linux) zeigt. |
 
-Immer noch nicht weitergekommen? Frag im Forum **zurg-support** auf [Discord](https://discord.com/invite/7u4YjMThXP). [Hilfe bekommen](remote-help.md) sagt, was du angeben solltest.
+Immer noch nicht weitergekommen? Frag im **zurg-support**-Forum auf [Discord](https://discord.com/invite/7u4YjMThXP) nach. [Hilfe bekommen](remote-help.md) beschreibt, was du angeben solltest.
 
 ## Fragen {#questions}
 

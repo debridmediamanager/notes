@@ -134,31 +134,31 @@ curl -fsS http://127.0.0.1:9999/ready
 
 ## 挂载所用的磁盘 {#disk-the-mount-uses}
 
-挂载点会把它读取过的每个文件缓存到 `~/zurg/data/rclone-cache` 下。播放结束后，整个文件仍然保留在缓存里。放任不管的话，这个缓存会增长到 **256G**，并且一直占着空间。视频停止播放时它也不会被清理。72 小时的过期时间也帮不上忙。只要有人读取文件，rclone 就会把它视为刚被使用，而媒体服务器每晚的维护任务会读取整个媒体库。
+该挂载会把读取过的内容缓存到 `~/zurg/data/rclone-cache` 中。对于一部完整播放到结尾的电影，缓存就是整个文件，并且播放结束后仍会保留。如果不管它，缓存会增长到 **20G**，当磁盘只剩 30G 可用空间时（rclone 1.64 或更高版本）会更少，并且会一直保持在那个大小。停止播放时它不会被清除。72 小时的过期时间限制也帮不上忙：只要有任何程序读取文件，rclone 就会把它视为“刚被访问过”，而媒体服务器每晚的维护任务会读取整个媒体库。
 
-先看看缓存里有什么。
+查看它里面有什么。
 
 ```bash
 du -sh ~/zurg/data/rclone-cache
 ```
 
-如果 256G 对磁盘来说太大，就在 `config.yml` 里把上限设得更低。
+如果要在大磁盘上给它更多空间，或在小磁盘上减少占用，请在 `config.yml` 中同时设置这两个上限。
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-之后重启 zurg。如果想手动清空缓存，先停止 zurg，再运行下面的命令。
+之后重启 zurg。要手动清空它，请先停止 zurg，然后运行以下命令。
 
 ```bash
 rm -rf ~/zurg/data/rclone-cache/vfs/* ~/zurg/data/rclone-cache/vfsMeta/*
 ```
 
-移动 zurg 目录会让缓存也跟着改名，旧的副本会留在原处。zurg 会在下次启动时回收这些旧副本，并在日志里记录释放了多少空间。详细说明以及如何关闭这个功能，请参阅[配置参考](../reference/config.md#disk-the-mount-uses)。
+移动 zurg 目录会使缓存被重命名，并在原位置留下旧副本。zurg 会在下次启动时回收这些旧副本，并记录释放的空间。详细说明和退出方法见[配置参考](../reference/config.md#disk-the-mount-uses)。
 
 ## 管理 zurg {#managing-zurg}
 

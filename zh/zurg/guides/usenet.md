@@ -32,7 +32,7 @@ Usenet 与 debrid 后端使用相同的库过滤器、挂载和媒体服务器�
 
 ## 1. 配置新闻服务器账号 {#1-configure-your-news-accounts}
 
-每个 zurg 账户在 `providers:` 下都是一个条目。Usenet 账户使用服务器凭据而不是 API 令牌进行认证，所以它包含 `nntp` 块而不是 `token`：
+Zurg 中的每个账户都是 `providers:` 下的一个条目。Usenet 账户使用服务器凭据进行身份验证,而不是 API token,因此它包含的是 `nntp` 块,而不是 `token`:
 
 ```yaml
 zurg: v1
@@ -48,7 +48,7 @@ providers:
       cache_size_mb: 512     # decoded articles held in memory, across all files
 ```
 
-就这些。如果你还有 debrid 账户，可以加在它旁边：
+就这些。如果你还有 debrid 账户,可以在它旁边继续添加:
 
 ```yaml
 providers:
@@ -57,24 +57,24 @@ providers:
   - type: nzb
     nntp:
       host: news.example.com
-      ...
+      # port, tls, username, password and the rest
 ```
 
 | 键 | 默认值 | 说明 |
 |---|---|---|
-| `host` | *(必填)* | 新闻服务器。缺失或为空会导致启动错误。 |
-| `port` | 启用 TLS 时为 `563`，否则为 `119` | |
-| `tls` | `false` | 建议开启。明文 NNTP 会以明文发送你的密码，以及你的读取记录，路径上的任何人都能看到。 |
+| `host` | *(必填)* | 新闻服务器。host 缺失或为空会导致启动报错。 |
+| `port` | 启用 TLS 时为 `563`,未启用时为 `119` | |
+| `tls` | `false` | 建议开启。明文 NNTP 会以明文发送你的密码,并让路径上的任何人都能看到你读取的内容。 |
 | `username` / `password` | `""` | |
-| `connections` | `8` | **请设置为你套餐的实际额度。** 这不是一个可以随意客气对待的速率限制：单个连接只能承载服务商吞吐量的一小部分，所以 zurg 会按这个数值读取。设置过低会导致串流很慢；超过套餐限制，服务器就会开始拒绝连接。 |
-| `warm_connections` | `4` | 保持打开的空闲、已认证连接，这样读取时就不用等待建立新连接。一次建连大约需要 0.8 秒，包括 TCP、TLS、问候和 `AUTHINFO`。如果没有这个下限，每次启动和每段空闲期之后，都要在按需读取时付出这笔开销。这些连接占用的是 `connections` 中的名额，而不是额外增加的：套餐会把它们计为打开的连接，zurg 也会定期发送 `DATE` 来保持它们存活，所以下限不能超过额度。`-1` 表示不保留任何连接，这适合按连接时长计费的套餐。顶层的 `warm_connections` 会为没有设置该项的账户提供默认值，参见 [预热连接](../reference/config.md#warm-connections)。 |
-| `cache_size_mb` | `512` | 保存在内存中的已解码文章数据。它在所有正在读取的文件之间共享，而不是每个文件各占一份。 |
-| `servers` | `[]` | 更多的新闻账户，参见 [多个 Usenet 提供商](#more-than-one-usenet-provider)。 |
+| `connections` | `8` | **请将其设置为你套餐的实际配额。** 这不是需要客气对待的速率限制:单个连接只能承载服务商吞吐量的一小部分,zurg 会按这个数值读取。设置过低会导致播放缓慢;超过套餐上限,服务器会开始拒绝连接。 |
+| `warm_connections` | `4` | 保持打开的空闲、已通过身份验证的连接,这样读取时就不必等待拨号。一次拨号大约需要 0.8 秒的 TCP、TLS、问候和 `AUTHINFO` 握手。如果没有下限,每次启动和每段空闲期之后,这笔开销都会落在按需读取的路径上。这些连接来自 `connections`,而不是额外增加的——套餐会把它们计为已打开的连接,zurg 会通过定期发送 `DATE` 让它们保持活跃——因此下限不会超过配额。`-1` 表示不保留任何连接,适用于按连接时长计费的套餐。顶层的 `warm_connections` 为未设置该项的账户提供默认值,参见 [warm connections](../reference/config.md#warm-connections)。 |
+| `cache_size_mb` | `512` | 内存中保存的已解码文章数据,在所有正在读取的文件之间共享,而不是每个文件单独占用。 |
+| `servers` | `[]` | 更多新闻账户,参见 [使用多个 Usenet 服务商](#more-than-one-usenet-provider)。 |
 
-配置校验器会强制执行以下两条规则：
+配置校验器会强制执行两条规则:
 
-- **只能有一个已启用的 `nzb` 提供商条目。** 两个条目会各自扫描同一个 `nzbs/` 目录，导致每个发布内容都被重复。这并不限制你能使用多少个 *Usenet 提供商*：额外的新闻账户应放在该条目的 `nntp.servers` 下，它们服务的是同一个库，而不是再复制一份。
-- **`watchlist: true` 无法指向它。** Usenet 后端无法添加内容，因此它永远不能成为 Plex 观看列表添加内容的目标账户。
+- **只能有一个启用的 `nzb` provider 条目。** 两个条目会各自扫描同一个 `nzbs/` 目录,导致每个版本重复。这并不限制你能使用多少个 *Usenet 服务商*:额外的新闻账户应放在该条目的 `nntp.servers` 下,它们服务于同一个库,而不是创建第二份副本。
+- **`watchlist: true` 不能指向它。** Usenet 后端无法添加内容,因此它永远不能成为 Plex 观看列表添加内容所落入的账户。
 
 ### 使用多个 Usenet 服务商 {#more-than-one-usenet-provider}
 

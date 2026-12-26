@@ -531,6 +531,26 @@ Medido el 2026-10-10 con Radarr 6.3, usando tanto `addfile` como `addurl`, inclu
 
 Gracias a **.telmen** en Discord por preguntar cómo hacer esto con Usenet.
 
+### O desde una extensión del navegador (NZB Unity) {#or-from-a-browser-extension-nzb-unity}
+
+NZB Unity envía NZBs desde páginas de indexadores como la de NZBGeek a un SABnzbd. Llama a la API desde el origen de su propia extensión, así que el navegador oculta las respuestas de zurg a menos que zurg indique ese origen. Hasta que lo indiques, una descarga sí llega a zurg, pero la extensión la marca como fallida y no puede leer la cola.
+
+Indica el origen de tu extensión en `sabnzbd.cors_origins` y reinicia zurg:
+
+```yaml
+sabnzbd:
+  enabled: true
+  cors_origins:
+    - chrome-extension://mpejfoghnejnbfkpbiafklkmlhebkapb   # NZB Unity from the Chrome Web Store
+    - moz-extension://<uuid>                                # Firefox: this install's Internal UUID
+```
+
+- **Chrome:** el origen es `chrome-extension://` más el ID de la extensión, que aparece en `chrome://extensions` con el modo de desarrollador activado. El ID de arriba es el de la ficha de NZB Unity en Chrome Web Store.
+- **Firefox:** cada instalación tiene su propio UUID. Abre `about:debugging#/runtime/this-firefox`, busca NZB Unity y copia su **Internal UUID**. Un UUID suelto se interpreta como `moz-extension://<uuid>`. Si reinstalas la extensión, recibe un UUID nuevo.
+- **En NZB Unity,** pon la URL del gestor de descargas en `http://<zurg>:9999/api` (o `/sabnzbd/api`) y la API key con la clave SABnzbd de zurg. No incluyas el usuario ni la contraseña en la URL.
+
+Solo se aceptan orígenes de extensión exactos. zurg ignora los sitios web, `*` y los comodines, y registra una advertencia por cada uno. La configuración decide qué extensión puede leer las respuestas de zurg; la clave de API sigue decidiendo a quién se le responde. Las descargas que NZB Unity envía como enlace (`addurl`, que es lo que hace en NZBGeek) funcionan. Los sitios donde envía el propio archivo NZB (`addfile`) no funcionan, porque zurg rechaza cualquier escritura que un navegador envíe desde otro sitio.
+
 ## Ver desde el lado de zurg {#watching-from-zurgs-side}
 
 La página `/magic/` de zurg muestra todos los NZB que el endpoint ha recibido alguna vez. Sonarr y Radarr eliminan los trabajos que han capturado, y el registro se conserva una semana después, para que una consulta que coincida con un borrado responda igual las dos veces. Un trabajo **Failed** o **Stuck** (en cola durante más de una hora) que ningún cliente vaya a eliminar nunca, por ejemplo después de dejar de usar zurg como cliente de descargas, se puede limpiar aquí manteniendo pulsado su botón **Clear**. Al limpiarlo se borra su NZB, a menos que una importación todavía lo esté usando.

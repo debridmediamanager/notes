@@ -35,7 +35,7 @@ Esta guía cubre las cuentas de noticias, los NZB, el montaje y Plex.
 
 ## 1. Configura tus cuentas de noticias {#1-configure-your-news-accounts}
 
-Cada cuenta en zurg es una entrada bajo `providers:`. Una cuenta de Usenet se autentica con credenciales del servidor en lugar de un token de API, así que lleva un bloque `nntp` en vez de `token`:
+Cada cuenta en zurg es una entrada bajo `providers:`. Una cuenta de Usenet se autentica con credenciales del servidor en lugar de un token de API, así que lleva un bloque `nntp` en lugar de `token`:
 
 ```yaml
 zurg: v1
@@ -60,24 +60,24 @@ providers:
   - type: nzb
     nntp:
       host: news.example.com
-      ...
+      # port, tls, username, password and the rest
 ```
 
-| Clave | Por defecto | Notas |
+| Clave | Valor por defecto | Notas |
 |---|---|---|
-| `host` | *(obligatorio)* | El servidor de noticias. Si falta o está vacío, zurg da error al arrancar. |
+| `host` | *(obligatorio)* | El servidor de noticias. Un host ausente o vacío es un error al iniciar. |
 | `port` | `563` con TLS, `119` sin TLS | |
-| `tls` | `false` | Actívalo. Un NNTP sin cifrar envía tu contraseña en texto plano y tus lecturas a cualquiera que esté en el camino. |
+| `tls` | `false` | Actívalo. NNTP sin cifrar envía tu contraseña en texto plano y tus lecturas a cualquiera que esté en el camino. |
 | `username` / `password` | `""` | |
-| `connections` | `8` | **Ponlo al límite real de tu plan.** No es un límite de velocidad con el que haya que ser cortés: una sola conexión aporta una fracción del rendimiento del proveedor, así que zurg lee según este número. Si es muy bajo, el streaming va lento; si supera el límite del plan, el servidor empieza a rechazar conexiones. |
-| `warm_connections` | `4` | Conexiones autenticadas e inactivas que se mantienen abiertas para que una lectura nunca espere a establecer una conexión nueva. Establecer una cuesta unos 0,8 s entre TCP, TLS, el saludo y `AUTHINFO`, y sin un mínimo se pagaba en la ruta de demanda después de cada arranque y cada periodo de inactividad. Salen de `connections` en vez de ser adicionales: el plan las cuenta como conexiones abiertas, y zurg las mantiene vivas con un `DATE` periódico, así que el mínimo está limitado por el límite permitido. `-1` no mantiene ninguna, que es lo que quiere un plan que se cobra por tiempo de conexión. El `warm_connections` de nivel superior define el valor por defecto para una cuenta que no indica ninguno; consulta [conexiones en espera](../reference/config.md#warm-connections). |
+| `connections` | `8` | **Ponlo en el límite real de tu plan.** No es un límite de velocidad al que haya que ser cortés: una sola conexión transporta solo una fracción del rendimiento del proveedor, así que zurg lee con este número. Si es demasiado bajo, el streaming va lento; si supera el límite del plan, el servidor empieza a rechazar conexiones. |
+| `warm_connections` | `4` | Conexiones inactivas y autenticadas que se mantienen abiertas para que una lectura nunca espere a una conexión nueva. Abrir una conexión cuesta unos 0,8 s de TCP, TLS, saludo y `AUTHINFO`; sin este mínimo, ese coste se pagaba en la ruta de la petición después de cada inicio y cada periodo de inactividad. Estas conexiones salen de `connections` en lugar de ser adicionales: el plan las cuenta como conexiones abiertas, y zurg las mantiene vivas con un `DATE` periódico, así que el mínimo se limita al número de conexiones permitidas. `-1` no mantiene ninguna, que es lo que quiere un plan que cobra por tiempo de conexión. El `warm_connections` de nivel superior fija el valor por defecto para una cuenta que no indique ninguno; consulta [conexiones calientes](../reference/config.md#warm-connections). |
 | `cache_size_mb` | `512` | Datos de artículos decodificados que se guardan en memoria, compartidos entre todos los archivos que se leen y no por archivo. |
 | `servers` | `[]` | Cuentas de noticias adicionales; consulta [Más de un proveedor de Usenet](#more-than-one-usenet-provider). |
 
-Dos reglas que el validador de configuración aplica:
+Dos reglas que valida el verificador de configuración:
 
-- **Solo una entrada de proveedor `nzb` habilitada.** Dos escanearían el mismo directorio `nzbs/` y duplicarían cada versión. Esto no limita cuántos *proveedores de Usenet* puedes usar: las cuentas de noticias extra van bajo `nntp.servers` de esa única entrada, donde sirven la misma biblioteca en lugar de una segunda copia.
-- **`watchlist: true` no puede apuntar a ella.** El backend de Usenet no puede añadir contenido, así que nunca puede ser la cuenta donde aterriza una adición a la lista de seguimiento de Plex.
+- **Solo una entrada de proveedor `nzb` habilitada.** Dos escanearían cada una el mismo directorio `nzbs/` y duplicarían cada versión. Esto no limita cuántos *proveedores de Usenet* puedes usar: las cuentas de noticias extra van bajo `nntp.servers` de esa única entrada, donde sirven la misma biblioteca en lugar de una segunda copia de ella.
+- **`watchlist: true` no puede apuntar a ella.** El backend de Usenet no puede añadir contenido, así que nunca puede ser la cuenta donde aterrizan las adiciones de la lista de seguimiento de Plex.
 
 ### Más de un proveedor de Usenet {#more-than-one-usenet-provider}
 

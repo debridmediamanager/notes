@@ -133,7 +133,7 @@ That updates zurg, Plex and rex together. Where rex with zurg runs `docker compo
 | rex stops with `rex: cannot bind 0.0.0.0:32400: Address already in use (os error 98) (another rex or Plex on this port? --port picks another)` | Plex Media Server already has port 32400. Keep `command: --port 32500` on rex. |
 | `/zurg_mnt/zurg/movies` is empty, or says `Input/output error`, right after a start | zurg is still reading your account. `curl http://localhost:9999/ready` prints `ready` when it's done. Don't restart zurg meanwhile: that starts the reading over. |
 | Titles show up in rex but nothing plays | The `upstream failed` row of [rex with zurg's When something is wrong](../../rex/with-zurg.md#when-something-is-wrong) checks whether rex can reach zurg. |
-| The disk fills up | zurg keeps a copy of what was played in `~/zurg/data/rclone-cache`, up to 256G by default. [What lives where](../setup/docker.md#what-lives-where) shows how to cap it. |
+| The disk fills up | zurg keeps a copy of what was played in `~/zurg/data/rclone-cache`, up to 20G by default. [What lives where](../setup/docker.md#what-lives-where) shows how to cap it. |
 
 Still stuck? Ask in the **zurg-support** forum on [Discord](https://discord.com/invite/7u4YjMThXP). [Getting help](../../guides/remote-help.md) says what to include.
 

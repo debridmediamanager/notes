@@ -560,6 +560,26 @@ not tested.
 
 Thanks to **.telmen** on Discord for asking how to do this with Usenet.
 
+### Or from a browser extension (NZB Unity)
+
+NZB Unity sends NZBs from indexer pages such as NZBGeek's to a SABnzbd. It calls the API from its own extension origin, so the browser hides zurg's answers from it unless zurg names that origin. Until you name it, a grab still reaches zurg, but the extension reports it as failed and cannot read the queue.
+
+Name your install's extension origin under `sabnzbd.cors_origins` and restart zurg:
+
+```yaml
+sabnzbd:
+  enabled: true
+  cors_origins:
+    - chrome-extension://mpejfoghnejnbfkpbiafklkmlhebkapb   # NZB Unity from the Chrome Web Store
+    - moz-extension://<uuid>                                # Firefox: this install's Internal UUID
+```
+
+- **Chrome:** the origin is `chrome-extension://` plus the extension's ID, shown at `chrome://extensions` with Developer mode on. The ID above is NZB Unity's Chrome Web Store listing.
+- **Firefox:** every install gets its own UUID. Open `about:debugging#/runtime/this-firefox`, find NZB Unity and copy its **Internal UUID**. A bare UUID is read as `moz-extension://<uuid>`. Reinstalling the extension gives it a new UUID.
+- **In NZB Unity,** set the downloader URL to `http://<zurg>:9999/api` (or `/sabnzbd/api`) and the API key to zurg's SABnzbd key. Leave the username and password out of the URL.
+
+Only exact extension origins are accepted. zurg ignores websites, `*` and wildcards and logs a warning for each one. The setting decides which extension can read zurg's answers; the API key still decides who is answered. Grabs that NZB Unity sends as a link (`addurl`, which is what it does on NZBGeek) work. Sites where it uploads the NZB file itself (`addfile`) do not, because zurg refuses any write a browser sends from another site.
+
 ## Watching from zurg's side
 
 zurg's `/magic/` page lists every NZB the endpoint has ever been handed. Sonarr and Radarr remove the jobs they grabbed, and the record is kept for a week after that so a poll racing a delete answers the same way twice. A **Failed** or **Stuck** job (queued for more than an hour) that no client will ever remove, for example after you stop using zurg as their download client, can be cleared here by holding its **Clear** button. Clearing one deletes its NZB unless an import still uses it.

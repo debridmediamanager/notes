@@ -455,11 +455,11 @@ Get-NetFirewallApplicationFilter -Program "$HOME\zurg\zurg.exe" | Get-NetFirewal
 
 ## Garder le cache petit {#keeping-the-cache-small}
 
-Le montage enregistre chaque fichier lu, en entier, dans `data\rclone-cache` à l'intérieur du dossier zurg (`$HOME\zurg\data\rclone-cache` si vous avez utilisé l'installation en une ligne). Il conserve ces fichiers une fois la lecture terminée, et il grossit jusqu'à 256G par défaut.
+Le montage enregistre ce qu'il lit, ce qui pour un film regardé jusqu'au bout représente le fichier entier, dans `data\rclone-cache` à l'intérieur du dossier zurg (`$HOME\zurg\data\rclone-cache` si vous avez utilisé l'installation en une ligne). Il le conserve après la fin de la lecture et grossit jusqu'à 20G par défaut, puis arrête la mise en cache lorsque le disque n'a plus que 30G d'espace libre (rclone 1.64 ou plus récent).
 
-Ne comptez pas sur la limite d'âge de 72h pour le nettoyer. Les tâches planifiées de Plex lisent les fichiers en cache chaque nuit, ce qui remet leur âge à zéro : rien n'expire donc jamais. La limite de taille est la seule qui fonctionne vraiment.
+Ne comptez pas sur la limite d'âge de 72h pour faire le ménage. Les tâches planifiées de Plex lisent les fichiers en cache chaque nuit, ce qui remet leur âge à zéro, donc rien n'expire jamais. C'est la limite de taille qui fonctionne vraiment.
 
-Pour utiliser moins d'espace disque, baissez la limite dans `config.yml`. `rclone_extra_args` est une seule liste : ajoutez donc les nouvelles lignes sous le `--links` que vous avez déjà, au lieu d'écrire un second `rclone_extra_args:` :
+Pour modifier l'une ou l'autre limite, définissez les deux dans `config.yml`. `rclone_extra_args` est une seule liste : ajoutez les nouvelles lignes sous le `--links` que vous avez déjà, au lieu d'écrire un second `rclone_extra_args:` :
 
 ```yaml
 rclone_extra_args:
@@ -470,13 +470,13 @@ rclone_extra_args:
   - "20G"
 ```
 
-`--vfs-cache-min-free-space` demande à rclone d'arrêter la mise en cache quand le disque n'a plus que cet espace libre. Redémarrez ensuite zurg :
+`--vfs-cache-min-free-space` fait arrêter la mise en cache à rclone lorsqu'il ne reste plus que cet espace libre sur le disque. Redémarrez ensuite zurg :
 
 ```powershell
 .\zurg.exe service restart
 ```
 
-rclone réduit le cache à la nouvelle limite après le redémarrage. Pour le vider tout de suite, arrêtez d'abord zurg :
+rclone ramène le cache à la nouvelle limite après le redémarrage. Pour le vider tout de suite, arrêtez d'abord zurg :
 
 ```powershell
 .\zurg.exe service stop
@@ -484,9 +484,19 @@ Remove-Item -Recurse -Force .\data\rclone-cache\vfs\*, .\data\rclone-cache\vfsMe
 .\zurg.exe service start
 ```
 
-Pour vérifier l'espace réellement utilisé, ouvrez les Properties du dossier `rclone-cache` et regardez **Size on disk**. Les fichiers partiellement téléchargés sont creux, donc **Size** affiche bien plus que ce que le disque contient réellement.
+Pour vérifier l'espace qu'il occupe réellement, ouvrez les Propriétés du dossier `rclone-cache` et lisez **Taille sur le disque**. Les fichiers partiellement téléchargés sont creux, donc **Taille** affiche bien plus que ce que le disque contient réellement.
 
-Plus de détails dans [Espace disque utilisé par le montage](../reference/config.md#disk-the-mount-uses).
+Plus de détails dans [Disque utilisé par le montage](../reference/config.md#disk-the-mount-uses).
+
+## Exécuter un script quand la bibliothèque change {#running-a-script-when-the-library-changes}
+
+`on_library_update` s'exécute dans PowerShell sous Windows. Chaque chemin modifié correspond à un élément de `$args`, espaces compris. Transmettez-les avec `@args` :
+
+```yaml
+on_library_update: '& C:\zurg\my_update.ps1 @args'
+```
+
+Dans `my_update.ps1`, `$args[0]` correspond au premier chemin. zurg rafraîchit déjà Plex, Jellyfin et Emby lui-même, donc vous n'avez besoin de cela que pour autre chose, comme une exécution de filebot. L'ancien exemple `plex_update.ps1 --% "$args"` transmettait le texte `$args`, et chaque chemin était découpé à ses espaces. Remplacez-le par la ligne ci-dessus.
 
 ## Mettre à jour zurg {#updating-zurg}
 
@@ -508,24 +518,24 @@ $env:ZURG_INSTALL_MODE = "update"; irm https://raw.githubusercontent.com/debridm
 
 ## Quand quelque chose ne va pas {#when-something-is-wrong}
 
-Commencez par `.\zurg.exe doctor` dans le dossier zurg (`cd $HOME\zurg`). Il vérifie l'installation et affiche une ligne `PASS`, `WARN` ou `FAIL` pour chaque partie. Les lignes ci-dessous ont été vérifiées sur Windows 11 Pro avec PowerShell 5.1 et zurg `2026.11.14.1134-nightly` le 14 novembre 2026.
+Commencez par `.\zurg.exe doctor` dans le dossier de zurg (`cd $HOME\zurg`). Il vérifie l'installation et affiche une ligne `PASS`, `WARN` ou `FAIL` pour chaque partie. Les lignes ci-dessous ont été vérifiées sur Windows 11 Pro avec PowerShell 5.1 et zurg `2026.11.14.1134-nightly`, le 14 novembre 2026.
 
 | Ce que vous voyez | Quoi faire |
 |---|---|
 | `iex : The property 'OSArchitecture' cannot be found on this object.` juste après la commande d'installation | Un bug de l'installeur, corrigé le 12 septembre 2026. Relancez la même commande. Si vous avez enregistré une copie de `install.ps1` avant cette date, téléchargez-la à nouveau. |
-| L'installeur s'arrête avec `zurg doctor found a failed check.` | L'installeur exécute `zurg doctor` en dernier, et une vérification a échoué. La ligne `FAIL` juste au-dessus indique laquelle ; les lignes ci-dessous les couvrent. Après la correction, relancez `.\zurg.exe doctor` dans `$HOME\zurg`. Il attend jusqu'à deux minutes que zurg démarre et monte `Z:`. |
-| `FAIL mount` avec `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` | Quelque chose d'autre utilise déjà `Z:` : un disque USB, un lecteur réseau, ou un rclone configuré avant que zurg ne le fasse pour vous. Donnez à zurg une lettre libre avec `.\zurg.exe setup --mount-path "Y:"`, puis `.\zurg.exe service restart`. Setup garde vos comptes et paramètres et ne déplace que le lecteur. |
+| L'installeur s'arrête avec `zurg doctor found a failed check.` | L'installeur lance `zurg doctor` en dernier, et une vérification a échoué. La ligne `FAIL` juste au-dessus indique laquelle ; les lignes ci-dessous les couvrent. Après la correction, relancez `.\zurg.exe doctor` dans `$HOME\zurg`. Il attend jusqu'à deux minutes que zurg démarre et monte `Z:`. |
+| `FAIL mount` avec `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` | Une autre chose utilise déjà `Z:` : un disque USB, un lecteur réseau, ou un rclone configuré avant que zurg ne le fasse pour vous. Donnez à zurg une lettre libre avec `.\zurg.exe setup --mount-path "Y:"`, puis `.\zurg.exe service restart`. Setup conserve vos comptes et vos réglages et ne déplace que le lecteur. |
 | `WARN service user service is installed but not running`, puis `FAIL HTTP` avec `No connection could be made because the target machine actively refused it.` | zurg ne tourne pas. Il démarre à l'ouverture de session Windows. Ouvrez une session sur le bureau et lancez `.\zurg.exe service start`. |
-| `Error: service zurg is not installed` après `.\zurg.exe service start` | La tâche planifiée de zurg manque, généralement parce que zurg a été lancé à la main. Lancez `.\zurg.exe setup` dans le dossier zurg. Il garde votre `config.yml`, ajoute la tâche et démarre zurg. |
-| `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` et `mapping key "enable_repair" already defined at line 38` | Ce paramètre est présent deux fois dans `config.yml`. Ouvrez le fichier avec `notepad config.yml`, supprimez l'une des deux lignes citées dans l'erreur, enregistrez, puis lancez `.\zurg.exe service restart`. |
-| Vous ne pouvez pas ouvrir `Z:` dans l'Explorateur, ou il n'est pas là | Voir la [règle de session ci-dessus](#keeping-it-running-the-session-rules). Le montage est probablement correct ; vérifiez d'abord `http://localhost:9999/http/` dans un navigateur. Si `doctor` affiche `FAIL mount`, les lignes ci-dessus expliquent pourquoi. |
-| `dir Z:\` affiche `Cannot find drive. A drive with the name 'Z' does not exist.` | Ce PowerShell ne voit pas le lecteur. Une fenêtre ouverte avec **Run as administrator** ne voit pas `Z:`, et une session SSH non plus : les deux tournent en dehors de votre session de bureau, où vit `Z:`. Utilisez une fenêtre PowerShell normale, ou l'Explorateur. |
-| `symlinks not supported without the --links flag` | `--links` manque dans `rclone_extra_args`. Sans gravité : rclone répond une seule fois, au démarrage du lecteur, à la sonde de liens symboliques de WinFsp sur la racine du montage. Le montage fonctionne sans ce flag ; ajoutez-le pour faire disparaître la ligne. |
-| `Z:` contient `movies` et `shows` mais ils sont vides, ou `Library is still loading` sous `__magic__` ou `/http/` | Le premier passage Real-Debrid parcourt le compte. Patientez. Sur un gros compte, cela peut prendre près d'une heure. `curl.exe http://localhost:9999/ready` affiche `ready` une fois terminé. Une bibliothèque NZB ne le dit jamais : elle démarre vide. |
-| `realdebrid will not take <name>: it refuses that name outright` | Real-Debrid bloque certains noms de release (`WEBRip` et consorts). Prenez une release au nom différent ; rien ne cloche dans l'installation. |
-| Un ajout échoue avec `could not read back id=…` ou un texte de limite de débit | Le quota d'API du compte est épuisé. Un premier parcours de bibliothèque peut le vider, tout comme un second zurg utilisant le même token. Laissez le parcours se terminer. Ne partagez pas un même token entre plusieurs instances. |
-| Démarrage de la tâche refusé, `0x800710E0` | La tâche est encore « en cours » : une fenêtre de lancement ne s'est jamais fermée. Lancez `Stop-ScheduledTask zurg`, puis démarrez à nouveau. |
-| `data\rclone-cache` ne cesse de grossir | C'est le cache de lecture du montage, plafonné à 256G par défaut. Voir [Garder le cache petit](#keeping-the-cache-small). |
+| `Error: service zurg is not installed` après `.\zurg.exe service start` | La tâche planifiée de zurg est absente, généralement parce que zurg a été lancé à la main. Lancez `.\zurg.exe setup` dans le dossier de zurg. Il conserve votre `config.yml`, ajoute la tâche et démarre zurg. |
+| `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` et `mapping key "enable_repair" already defined at line 38` | Ce réglage figure deux fois dans `config.yml`. Ouvrez le fichier avec `notepad config.yml`, supprimez l'une des deux lignes indiquées par l'erreur, enregistrez, puis lancez `.\zurg.exe service restart`. |
+| Vous ne pouvez pas ouvrir `Z:` dans l'Explorateur, ou il n'apparaît pas | La règle de session : voir [plus haut](#keeping-it-running-the-session-rules). Le montage est probablement correct ; vérifiez d'abord `http://localhost:9999/http/` dans un navigateur. Si `doctor` affiche `FAIL mount`, les lignes ci-dessus expliquent pourquoi. |
+| `dir Z:\` répond `Cannot find drive. A drive with the name 'Z' does not exist.` | Ce PowerShell ne voit pas le lecteur. Une fenêtre ouverte avec **Exécuter en tant qu'administrateur** ne voit pas `Z:`, pas plus qu'une session SSH : les deux tournent en dehors de votre session de bureau, où vit `Z:`. Utilisez une fenêtre PowerShell normale, ou l'Explorateur. |
+| `symlinks not supported without the --links flag` | `--links` manque dans `rclone_extra_args`. Cosmétique : rclone répond une fois, au démarrage du lecteur, à la sonde de liens symboliques de WinFsp sur la racine du montage. Le montage fonctionne sans cela ; ajoutez l'option pour faire disparaître la ligne. |
+| `Z:` contient `movies` et `shows` mais ils sont vides, ou `Library is still loading` sous `__magic__` ou `/http/` | La première exécution avec Real-Debrid parcourt le compte. Patientez. Sur un gros compte, cela peut prendre près d'une heure. `curl.exe http://localhost:9999/ready` affiche `ready` une fois terminé. Une bibliothèque NZB ne l'affiche jamais : elle démarre vide. |
+| `realdebrid will not take <name>: it refuses that name outright` | Real-Debrid bloque certains noms de releases (`WEBRip` et autres). Prenez une release au nom différent ; la configuration n'a rien de défectueux. |
+| Un ajout échoue avec `could not read back id=…` ou un message de limitation de débit | Le budget d'API du compte est épuisé. Un premier parcours de bibliothèque peut le consommer. Un second zurg utilisant le même token le peut aussi. Laissez le parcours se terminer. Ne partagez pas un même token entre plusieurs instances. |
+| Démarrage de la tâche refusé, `0x800710E0` | La tâche est encore « en cours » : une fenêtre de lancement ne s'est jamais fermée. Lancez `Stop-ScheduledTask zurg`, puis démarrez-la. |
+| `data\rclone-cache` ne cesse de grossir | C'est le cache de lecture du montage, plafonné à 20G par défaut. Voir [Garder le cache petit](#keeping-the-cache-small). |
 
 Toujours bloqué ? Posez la question dans le forum **zurg-support** sur [Discord](https://discord.com/invite/7u4YjMThXP). [Obtenir de l'aide](../../guides/remote-help.md) indique quoi inclure.
 

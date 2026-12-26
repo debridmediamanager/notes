@@ -453,11 +453,11 @@ Get-NetFirewallApplicationFilter -Program "$HOME\zurg\zurg.exe" | Get-NetFirewal
 
 ## キャッシュを小さく保つ {#keeping-the-cache-small}
 
-マウントは再生したファイルを、すべて丸ごと zurg フォルダ内の `data\rclone-cache` に保存します（ワンライナーでインストールした場合は `$HOME\zurg\data\rclone-cache`）。再生が終わってもファイルは残り、デフォルトでは 256G まで増えていきます。
+マウントは読み込んだものを保存します。映画を最後まで再生した場合は、ファイル全体がそのまま保存されます。保存先は zurg フォルダ内の `data\rclone-cache` です(ワンライナーでインストールした場合は `$HOME\zurg\data\rclone-cache`)。再生が終わってもキャッシュは残り、デフォルトでは 20G まで増えます。ドライブの空きが 30G になると、キャッシュは止まります(rclone 1.64 以降)。
 
-72時間の期限で自動的に消えることは期待しないでください。Plex のスケジュールタスクが毎晩キャッシュファイルを読み込むため、そのたびに経過時間がリセットされて、期限切れになることがありません。実際に効くのはサイズの上限だけです。
+72 時間の経過で自動的に消えることは期待しないでください。Plex のスケジュールタスクが毎晩キャッシュ済みのファイルを読むので、そのたびに経過時間がリセットされ、ファイルが期限切れになることはありません。実際に効くのはサイズの上限です。
 
-ディスク使用量を減らすには、`config.yml` で上限を下げてください。`rclone_extra_args` はひとつのリストなので、新しい行は既存の `--links` の下に追加してください。別の `rclone_extra_args:` を書いてしまわないように注意してください。
+どちらか一方の上限を変える場合でも、`config.yml` で両方を設定します。`rclone_extra_args` はひとつのリストなので、新しい行は既にある `--links` の下に追加してください。`rclone_extra_args:` をもう一度書いてはいけません:
 
 ```yaml
 rclone_extra_args:
@@ -468,13 +468,13 @@ rclone_extra_args:
   - "20G"
 ```
 
-`--vfs-cache-min-free-space` は、ドライブの空き容量がその値まで減ったときに rclone がキャッシュを止めるオプションです。設定したら zurg を再起動してください。
+`--vfs-cache-min-free-space` は、ドライブの空きがその値に近づくと rclone がキャッシュを止める設定です。変更後は zurg を再起動します:
 
 ```powershell
 .\zurg.exe service restart
 ```
 
-rclone は再起動後に、新しい上限までキャッシュを縮小します。すぐに空にしたい場合は、先に zurg を停止してください。
+再起動後、rclone が新しい上限に合わせてキャッシュを減らします。すぐに空にしたい場合は、先に zurg を停止してください:
 
 ```powershell
 .\zurg.exe service stop
@@ -482,9 +482,19 @@ Remove-Item -Recurse -Force .\data\rclone-cache\vfs\*, .\data\rclone-cache\vfsMe
 .\zurg.exe service start
 ```
 
-実際の使用量を確認するには、`rclone-cache` フォルダのプロパティを開き、**Size on disk** を見てください。一部だけダウンロードされたファイルはスパースファイルなので、**Size** はドライブが実際に使っている量よりずっと大きく表示されます。
+実際にどれだけの容量を使っているかは、`rclone-cache` フォルダのプロパティを開き、**ディスク上のサイズ** を確認します。一部だけダウンロードされたファイルはスパースファイルなので、**サイズ** はドライブが実際に保持している量よりずっと大きく表示されます。
 
-詳しくは [マウントが使うディスク容量](../reference/config.md#disk-the-mount-uses) を参照してください。
+詳しくは [マウントが使うディスク](../reference/config.md#disk-the-mount-uses) を参照してください。
+
+## ライブラリ変更時にスクリプトを実行する {#running-a-script-when-the-library-changes}
+
+`on_library_update` は Windows の PowerShell で実行されます。変更された各パスは `$args` の 1 つの要素になり、スペースも含まれたまま渡されます。`@args` を使って次のように渡してください:
+
+```yaml
+on_library_update: '& C:\zurg\my_update.ps1 @args'
+```
+
+`my_update.ps1` の中では、`$args[0]` が最初のパスになります。zurg はすでに Plex、Jellyfin、Emby の更新を自分で行うので、この仕組みが必要になるのは filebot の実行など、それ以外の処理を行いたい場合だけです。以前の `plex_update.ps1 --% "$args"` の例では、`$args` が文字列として渡され、すべてのパスがスペースの位置で分割されていました。その行は上の行に置き換えてください。
 
 ## zurg の更新 {#updating-zurg}
 
@@ -506,26 +516,26 @@ $env:ZURG_INSTALL_MODE = "update"; irm https://raw.githubusercontent.com/debridm
 
 ## 問題が起きたとき {#when-something-is-wrong}
 
-まず、zurg フォルダ（`cd $HOME\zurg`）で `.\zurg.exe doctor` を実行します。インストールを確認し、各項目ごとに `PASS`、`WARN`、`FAIL` のいずれかの行を表示します。以下の行は、Windows 11 Pro、PowerShell 5.1、zurg `2026.11.14.1134-nightly` で 2026年11月14日に確認したものです。
+まず zurg フォルダ(`cd $HOME\zurg`)で `.\zurg.exe doctor` を実行します。インストールを確認し、各項目について `PASS`、`WARN`、`FAIL` のいずれかの行を表示します。以下の表は、2026 年 11 月 14 日に Windows 11 Pro、PowerShell 5.1、zurg `2026.11.14.1134-nightly` で確認したものです。
 
-| 表示される内容 | やること |
+| 表示される内容 | 対処 |
 |---|---|
-| インストールコマンドの直後に `iex : The property 'OSArchitecture' cannot be found on this object.` と表示される | インストーラーのバグで、2026年9月12日に修正されました。同じコマンドをもう一度実行してください。それより前に `install.ps1` のコピーを保存していた場合は、もう一度ダウンロードしてください。 |
-| インストーラーが `zurg doctor found a failed check.` で止まる | インストーラーは最後に `zurg doctor` を実行しますが、そのうちのひとつのチェックが失敗しました。すぐ上の `FAIL` の行に、どの項目かが書かれています。その項目の対処法は以下の行に書いてあります。修正したら、`$HOME\zurg` で `.\zurg.exe doctor` をもう一度実行してください。zurg の起動と `Z:` のマウントを、最大2分間待ちます。 |
-| `FAIL mount` と `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` が表示される | 別のものがすでに `Z:` を使っています。USB ディスク、ネットワークドライブ、または zurg が設定する前に自分で設定した rclone のいずれかです。空いているドライブ文字を指定して `.\zurg.exe setup --mount-path "Y:"` を実行し、その後 `.\zurg.exe service restart` を実行してください。setup はアカウントと設定を残し、ドライブの場所だけを変更します。 |
-| `WARN service user service is installed but not running` の後に、`FAIL HTTP` と `No connection could be made because the target machine actively refused it.` が表示される | zurg が動いていません。zurg は Windows にログインしたときに起動します。デスクトップにログインして、`.\zurg.exe service start` を実行してください。 |
-| `.\zurg.exe service start` の後に `Error: service zurg is not installed` と表示される | zurg のスケジュールタスクがありません。たいていは zurg を手動で起動したことが原因です。zurg フォルダで `.\zurg.exe setup` を実行してください。`config.yml` は残したまま、タスクを追加して zurg を起動します。 |
-| `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` と `mapping key "enable_repair" already defined at line 38` が表示される | 同じ設定が `config.yml` に2回書かれています。`notepad config.yml` でファイルを開き、エラーに出ている2行のうち1行を削除して保存し、`.\zurg.exe service restart` を実行してください。 |
-| エクスプローラーで `Z:` を開けない、または表示されない | セッションのルールです。[上記](#keeping-it-running-the-session-rules)を参照してください。マウント自体は問題ないことが多いので、まずブラウザで `http://localhost:9999/http/` を確認してください。`doctor` が `FAIL mount` と表示する場合は、上の行に原因が書いてあります。 |
-| `dir Z:\` で `Cannot find drive. A drive with the name 'Z' does not exist.` と表示される | その PowerShell からは、このドライブが見えていません。**Run as administrator** で開いたウィンドウや SSH セッションからは `Z:` が見えません。どちらもデスクトップセッションとは別に動いており、`Z:` はデスクトップセッション側にあります。通常の PowerShell ウィンドウか、エクスプローラーを使ってください。 |
-| `symlinks not supported without the --links flag` と表示される | `rclone_extra_args` に `--links` がありません。見た目だけの問題です。ドライブが立ち上がるときに、rclone が WinFsp のシンボリックリンク確認を一度だけ行うために出るものです。フラグがなくてもマウントは動きます。このメッセージを消したい場合は、フラグを追加してください。 |
-| `Z:` に `movies` と `shows` はあるのに中身が空、または `__magic__` や `/http/` の下に `Library is still loading` と表示される | 最初の Real-Debrid の実行で、アカウントの中身を読み込みます。しばらく待ってください。大きなアカウントだと1時間近くかかることもあります。`curl.exe http://localhost:9999/ready` は、完了すると `ready` と表示します。NZB ライブラリはこの表示を出しません。最初から空の状態で始まります。 |
-| `realdebrid will not take <name>: it refuses that name outright` と表示される | Real-Debrid は一部のリリース名（`WEBRip` など）を受け付けません。別の名前のリリースを使ってください。セットアップに問題はありません。 |
-| 追加が `could not read back id=…` やレート制限のメッセージで失敗する | アカウントの API の上限を使い切っています。最初のライブラリ読み込みで使い切ることがあります。同じトークンを使う2つ目の zurg でも起きることがあります。読み込みが終わるまで待ってください。1つのトークンを複数のインスタンスで共有しないでください。 |
-| `0x800710E0` でタスクの開始が拒否される | タスクがまだ「実行中」のままです。ランチャーのウィンドウが終了していないためです。`Stop-ScheduledTask zurg` を実行してから、起動し直してください。 |
-| `data\rclone-cache` がどんどん大きくなる | マウントの再生キャッシュです。既定では 256G までに制限されています。[キャッシュを小さく保つ](#keeping-the-cache-small)を参照してください。 |
+| インストールコマンドの直後に `iex : The property 'OSArchitecture' cannot be found on this object.` と表示される | インストーラーのバグで、2026 年 9 月 12 日に修正済みです。同じコマンドをもう一度実行してください。それ以前に `install.ps1` を保存している場合は、再度ダウンロードしてください。 |
+| インストーラーが `zurg doctor found a failed check.` で止まる | インストーラーは最後に `zurg doctor` を実行し、そのうち一つの確認が失敗しています。すぐ上の `FAIL` 行に失敗した項目が示されているので、以下の該当する行を参照してください。修正後、`$HOME\zurg` で `.\zurg.exe doctor` をもう一度実行してください。zurg の起動と `Z:` のマウントを最大 2 分間待ちます。 |
+| `FAIL mount` と `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` が表示される | `Z:` が別のもので使用中です。USB ディスク、ネットワークドライブ、または zurg が設定する前に自分で設定した rclone などが考えられます。`.\zurg.exe setup --mount-path "Y:"` で空いているドライブ文字を指定し、続けて `.\zurg.exe service restart` を実行してください。セットアップではアカウントや設定は保持され、ドライブの位置だけが変わります。 |
+| `WARN service user service is installed but not running` の後に `FAIL HTTP` と `No connection could be made because the target machine actively refused it.` が表示される | zurg が起動していません。zurg は Windows にログインしたときに起動します。デスクトップにログインし、`.\zurg.exe service start` を実行してください。 |
+| `.\zurg.exe service start` の後に `Error: service zurg is not installed` と表示される | zurg のスケジュールタスクがありません。多くの場合、zurg を手動で起動したことが原因です。zurg フォルダで `.\zurg.exe setup` を実行してください。`config.yml` は保持されたまま、タスクが追加されて zurg が起動します。 |
+| `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` と `mapping key "enable_repair" already defined at line 38` が表示される | `config.yml` に同じ設定が二回書かれています。`notepad config.yml` でファイルを開き、エラーに示された二行のうち一方を削除して保存し、`.\zurg.exe service restart` を実行してください。 |
+| エクスプローラーで `Z:` を開けない、または表示されない | セッションのルールが関係しています。[こちら](#keeping-it-running-the-session-rules)を参照してください。マウント自体は正常な可能性が高いので、まずブラウザで `http://localhost:9999/http/` を開いて確認してください。`doctor` が `FAIL mount` と表示する場合は、上の各行に原因が書かれています。 |
+| `dir Z:\` で `Cannot find drive. A drive with the name 'Z' does not exist.` と表示される | その PowerShell からは、このドライブが見えていません。**管理者として実行** で開いたウィンドウや SSH セッションからは `Z:` が見えません。どちらもデスクトップのセッションとは別に動いており、`Z:` はデスクトップのセッション側にあるためです。通常の PowerShell ウィンドウかエクスプローラーを使ってください。 |
+| `symlinks not supported without the --links flag` | `rclone_extra_args` に `--links` が指定されていません。見た目の問題だけです。ドライブの起動時に rclone が WinFsp のシンボリックリンク確認に応答し、この行を一度表示しています。このフラグがなくてもマウントは動作します。フラグを追加すればこの行は表示されなくなります。 |
+| `Z:` に `movies` と `shows` はあるが空である、または `__magic__` や `/http/` の下に `Library is still loading` と表示される | Real-Debrid の最初の実行でアカウントの内容を読み込んでいます。待ってください。アカウントの規模によっては一時間近くかかることがあります。読み込みが終わると `curl.exe http://localhost:9999/ready` が `ready` を返します。NZB ライブラリはこの表示にはならず、最初から空の状態で開始します。 |
+| `realdebrid will not take <name>: it refuses that name outright` | Real-Debrid は一部のリリース名(`WEBRip` など)を受け付けません。名前の異なる別のリリースを取得してください。セットアップに問題はありません。 |
+| 追加に失敗し、`could not read back id=…` やレート制限のメッセージが表示される | アカウントの API の利用枠を使い切っています。最初のライブラリ読み込みで使い切ることがあります。同じトークンで二つ目の zurg を動かしている場合も同じです。読み込みが終わるまで待ってください。一つのトークンを複数のインスタンスで共有しないでください。 |
+| タスクの開始が `0x800710E0` で拒否される | タスクがまだ「実行中」のままです。ランチャーのウィンドウが終了していません。`Stop-ScheduledTask zurg` を実行してから開始してください。 |
+| `data\rclone-cache` が大きくなり続ける | マウントの再生キャッシュです。既定では 20G で上限が設定されています。[キャッシュを小さく保つ](#keeping-the-cache-small)を参照してください。 |
 
-それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。[サポートの依頼方法](../../guides/remote-help.md)に、含めるべき情報が書かれています。
+それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。[サポートの受け方](../../guides/remote-help.md)に、何を含めればよいかが書かれています。
 
 ## リモート派向け: SSH 経由の PowerShell {#powershell-over-ssh-for-the-remote-minded}
 

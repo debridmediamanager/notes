@@ -16,16 +16,16 @@
 
 ## إعداده {#configure-it}
 
-The entry takes a `token`; there is no `nntp` block. `watchlist` cannot be set
-on it, because an NZB account cannot add torrents.
+يأخذ الإدخال حقل `token`؛ ولا توجد كتلة `nntp`. ولا يمكن ضبط `watchlist` عليه، لأن حساب NZB لا يستطيع إضافة التورنتات.
 
 ```yaml
 providers:
   - type: torbox_nzb
     token: YOUR_TORBOX_API_KEY
+    cached_only: false   # true: TorBox takes only NZBs it already holds
 ```
 
-على تثبيت Docker جديد، احفظ مفتاحك في `~/zurg/secrets/torbox` أولاً، ثم دع الإعداد يقرأه.
+في التثبيت الجديد داخل الحاوية، احفظ مفتاحك في `~/zurg/secrets/torbox` أولاً، ثم دع الإعداد يقرأه.
 
 ```bash
 cd ~/zurg
@@ -35,7 +35,7 @@ docker compose run --rm zurg setup \
   --torbox-token-file /config/secrets/torbox
 ```
 
-على تثبيت فيه `config.yml` من قبل، يمكنك أيضاً استخدام **Add provider** في لوحة التحكم على `http://localhost:9999/config/` واختيار `torbox_nzb`. أعد تشغيل zurg في كلتا الحالتين.
+أما إذا كان التثبيت يحتوي بالفعل على `config.yml`، فيمكنك أيضاً استخدام **Add provider** في لوحة التحكم على `http://localhost:9999/config/` واختيار `torbox_nzb`. وفي كلتا الحالتين، أعد تشغيل zurg.
 
 ```bash
 docker compose restart zurg
@@ -59,6 +59,10 @@ docker compose restart zurg
 - **مخزن مؤقت لمدة 30 يوماً.** الإصدار الذي جلبه شخص آخر على TorBox يكون جاهزاً فوراً. يحذف TorBox الإصدار بعد 30 يوماً من تخزينه المؤقت لديه. يعيد زر الإصلاح في لوحة التحكم جلبه بإرسال ملف NZB الخاص به مرة أخرى، لذلك احتفظ بالملفات في `nzbs/`. لا يعيد zurg الإرسال من تلقاء نفسه، لأن TorBox يعدّ إعادة التنزيل غير المُشرف عليها إساءة استخدام.
 - **فتحة لكل NZB قيد المعالجة.** المنشور الذي ما زال TorBox يجلبه يشغل إحدى فتحات النشاط في خطتك. وإدخال `torbox` على المفتاح نفسه يستخدم الفتحات نفسها لتورنتاته.
 - **60 منشوراً في الساعة.** يقبل TorBox هذا العدد من ملفات NZB الجديدة في الساعة لكل مفتاح. أي تراكم كبير، مثل `nzbs/` ممتلئ عند التشغيل الأول، يحتاج إلى ساعات حتى يُفرَّغ.
+
+## الاكتفاء بما تحتفظ به TorBox بالفعل {#taking-only-what-torbox-already-holds}
+
+`cached_only` معطّل افتراضياً، وTorBox يجلب كل ملف NZB يُعطى له. ومع `cached_only: true` يُرسل كل ملف NZB عبر `add_only_if_cached` في TorBox، فيأخذ TorBox الإصدار فقط إن كان محفوظاً لديه، وهو جاهز بمجرد أن يعرض TorBox ملفاته. وعند عدم وجوده لا ينشئ TorBox شيئاً: لا تنزيل، ولا عنصر في الطابور، ولا خانة. ويظهر الإصدار كفاشل مع الرسالة "not cached: TorBox does not have this NZB cached and cached_only is on". يرى Sonarr وRadarr تنزيلاً فاشلاً في سجل SABnzbd، فيضعانه في القائمة السوداء ويبحثان من جديد. وينتقل التحميل إلى الإصدار التالي له، ولا يحتسب هذا الإخفاق ضمن ما يُبلغ به DMM عن الإصدار. أما ملف NZB الذي تضعه في `nzbs/` بنفسك فيبقى مدرجاً كفاشل. ولا يُرسل الإخفاق مرة أخرى إلا بعد تغيير الملف أو إعادة تشغيل zurg، لأنه ما زال يستهلك واحدة من الـ 60 إرسالة في الساعة. وزر الإصلاح في لوحة المعلومات يرسل دائماً دون هذه الإشارة، لأنه موجود أصلاً لكي يجلب TorBox الإصدار من جديد.
 
 ## حساب NZB واحد لكل نسخة {#one-nzb-account-per-instance}
 

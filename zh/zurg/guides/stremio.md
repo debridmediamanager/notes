@@ -5,7 +5,7 @@ zurg 可以作为 Stremio 的插件来响应请求。Stremio 会按 IMDb ID 发�
 
 ## 配置 {#configuration}
 
-插件需要一个 NZB 账户，即 `nzb` 或 [`torbox_nzb`](../providers/torbox-nzb.md)，由它负责提供实际的数据。另外还需要至少一个索引器。使用 `torbox_nzb` 时，如果 TorBox 已经缓存了某个版本，并且没有其他 NZB 任务在排队，那么它会在插件的等待时间内开始播放。未缓存的版本必须先在 TorBox 上下载完成，这个时间比播放器的等待时间长。
+需要为插件配置一个 NZB 账户，即 `nzb` 或 [`torbox_nzb`](../providers/torbox-nzb.md)，由它负责提供文件数据；另外还需要至少一个索引器。使用 `torbox_nzb` 时，如果 TorBox 已经缓存了某个版本，并且没有其他 NZB 投递在等待，它会在插件的等待时间内开始播放；未缓存的版本必须先在 TorBox 上下载完成，这通常比播放器的等待时间还长。
 
 ```yaml
 stremio:
@@ -21,15 +21,15 @@ stremio:
       api_path: /api/v1/api   # for an indexer that 404s the default /api
 ```
 
-这些设置都在配置页面的 **Stremio Addon** 下面，包括开关、索引器列表和结果数量上限。插件的地址也显示在这里，并带有复制按钮，地址是根据你打开控制面板时使用的地址生成的。请使用这个地址：参见[在其他设备上安装](#installing-it-on-another-device)。
+以上所有设置都在配置页面的 **Stremio Addon** 下：开关、索引器列表和结果数量上限。插件地址也显示在那里，旁边有复制按钮，它根据你打开控制面板时所用的地址生成。请使用这个地址，详见[在其他设备上安装](#installing-it-on-another-device)。
 
-zurg 启动时会在日志里输出插件地址：
+配置页面的 **Stremio Addon** 卡片会显示插件地址。令牌不会被记录到日志中。如果 `stremio.token` 为空，zurg 会生成一个令牌并保存到 `data/stremio-token`：
 
 ```
 <zurg>/stremio/<token>/manifest.json
 ```
 
-把它粘贴到 Stremio 里（在 Addons 中，搜索框可以直接输入网址）。路径中的 token 就是全部的授权凭据。Stremio 客户端本身不发送任何认证信息，所以这些路由和 SABnzbd 的端点一样，不走基本认证。请像对待密码一样保管这个地址：它生成的播放链接里包含你的索引器 API 密钥，任何拿到地址的人都可能消耗你的索引器抓取次数和新闻服务器连接数。
+把地址粘贴到 Stremio 中（在 Addons 里，搜索框可以直接输入地址）。路径中的令牌就是全部的授权凭证，Stremio 客户端本身不发送任何认证信息，所以这些路由和 SABnzbd 端点一样位于基础认证之外。请像保管密码一样保管这个地址：它生成的播放链接中包含你的索引器 API 密钥，任何拿到地址的人都可以消耗你的索引器抓取额度和新闻服务器连接。
 
 ## 在其他设备上安装 {#installing-it-on-another-device}
 

@@ -18,13 +18,21 @@ acquisition:
   quality: best
   prefer: usenet          # usenet (default), torrents, or best
   best_first: false       # true makes Radarr and Sonarr take the profile's best quality first
+  max_nzb_age_days: 0     # skip Usenet posts older than this many days; 0, the default, takes any age
   max_size_gb: 0          # a cap on a film or episode, and each episode of a season pack; 0, the default, is none
   max_season_size_gb: 0   # a cap on each season a pack holds; 0, the default, is none
   exclude_words: [DV, HDR10+]  # never take a release whose name says these
   require_words: [REMUX]       # take only releases whose name says one of these
   prefer_words: [FraMeSToR]    # take a release whose name says these first, within its resolution
+  rank_groups: true       # default; then the better release groups first, by TRaSH Guides' tiers
+  check_streams: true     # default; set aside a release whose streams contradict its name
+  upgrades: true          # default; swap a DMM wanted film for a better release when one comes out
+  report_history: true    # default; tell DMM's wanted list what was taken and turned down
+  upload_nzbs: true       # default; send DMM an NZB it asks for, anonymized
   audio_languages: [original]  # take only releases with this audio (any one), read from the streams
   subtitle_languages: [en]     # and with these subtitles
+  audio_or_subtitles: false    # true: either list is enough
+  strict_languages: false      # true: refuse a release whose languages cannot be confirmed
   concurrency: 8          # titles worked on at once (default 8, at most 200)
   indexer_concurrency: 3  # calls to one indexer at once (default 3, at most 16)
   pause_while_streaming: false  # true holds new downloads while zurg is streaming
@@ -69,11 +77,11 @@ acquisition:
       check_every_secs: 60
 ```
 
-Führe das auf einer zurg-Instanz aus, die einen `nzb`-Provider oder einen `torbox_nzb`-Account (TorBox Pro) hat, einen Debrid-Account, der Torrents annimmt, oder beides. NZBs von Newznab-Indexern landen in dessen `nzbs/`-Verzeichnis. Ein `torbox_nzb`-Account hat keine News-Server, gegen die geprüft werden könnte; ein Download dort wird daran geprüft, ob TorBox ihn abgerufen hat. Torrents von Torznab-Indexern gehen an einen Debrid-Account. Sie werden nur hinzugefügt, wenn dieser Account sie bereits gecacht hat. Ohne einen dieser beiden Account-Typen starten die Quellen nicht. Die Seite zur Akquise erklärt, warum. Plex braucht den vorhandenen `plex_token`. Seerr braucht seine Basis-URL und seinen API-Key, unabhängig von allen Plex-Einstellungen in zurg. URL-Unterpfade und URLs, die auf `/api/v1` enden, werden unterstützt. Radarr braucht seine Basis-URL (eine URL-Basis wie `/radarr` und ein abschließendes `/api/v3` sind in Ordnung), seinen API-Key aus **Settings > General** und `library_path`, wenn es den Mount von zurg unter einem anderen Pfad sieht: siehe [Radarr-Verhalten](#radarr-behavior). Sonarr nimmt dieselben drei Einstellungen entgegen: siehe [Sonarr-Verhalten](#sonarr-behavior).
+Betreibe das auf einer zurg-Instanz mit einem `nzb`-Provider oder einem `torbox_nzb`-Konto (TorBox Pro), einem Debrid-Konto, das Torrents annimmt, oder beidem. NZBs von Newznab-Indexern landen in dessen Verzeichnis `nzbs/`. Ein `torbox_nzb`-Konto hat keine News-Server, mit denen abgeglichen werden könnte; ein Download dort wird danach geprüft, ob TorBox ihn abgerufen hat. Torrents von Torznab-Indexern gehen an ein Debrid-Konto. Sie werden nur hinzugefügt, wenn dieses Konto sie bereits im Cache hat. Ohne eine der beiden Kontoarten starten die Quellen nicht. Die Seite zur Beschaffung erklärt, warum. Plex braucht das bestehende `plex_token`. Seerr braucht seine Basis-URL und seinen API-Key, unabhängig von allen Plex-Einstellungen in zurg. URL-Unterpfade und URLs, die auf `/api/v1` enden, werden unterstützt. Radarr braucht seine Basis-URL (eine URL-Basis wie `/radarr` und ein abschließendes `/api/v3` sind in Ordnung), seinen API-Key aus **Settings > General** und `library_path`, falls es zurgs Mount unter einem anderen Pfad sieht: siehe [Radarr-Verhalten](#radarr-behavior). Sonarr nimmt dieselben drei Einstellungen entgegen: siehe [Sonarr-Verhalten](#sonarr-behavior).
 
-Beide werden beim Start von zurg gelesen, wie der Rest des Blocks. `indexer_concurrency` gilt für Suchen und NZB-Downloads gemeinsam, weil ein Indexer den Key drosselt und nicht den Endpunkt. Indexer-Keys werden oft geteilt, und drei Aufrufe pro Key haben sich bei Keys, die auch eine andere Anwendung bedienen, als sicher erwiesen.
+Beide werden beim Start von zurg eingelesen, wie der Rest des Blocks. `indexer_concurrency` gilt für Suchen und NZB-Downloads gemeinsam, weil ein Indexer den Key und nicht den Endpunkt drosselt. Indexer-Keys werden oft geteilt, und drei Aufrufe pro Key haben sich bei Keys, die auch eine andere Anwendung bedienen, als sicher erwiesen.
 
-Halte Namen und Seerr-URLs stabil, da sie gespeicherte Warteschlangen identifizieren. Das Rotieren eines Seerr-Keys behält seine Warteschlange. Starte neu, nachdem du Quellen hinzugefügt oder deren URL oder Zugangsdaten geändert hast. Bestehende `watchlist:`- und `plex_watchlist_enabled`-Einstellungen funktionieren weiter über einen automatischen `plex-watchlist`-Adapter. Eine explizite `plex_watchlist`-Quelle hat Vorrang vor dem alten Aktivierungsschalter, auch wenn sie deaktiviert ist. Nur eine Plex-Quelle kann den konfigurierten Plex-Account verwenden. Gemeinsame Sucheinstellungen greifen auf `watchlist:` und dessen bestehende Standardwerte zurück; nicht angegebene Indexer greifen auf die Indexer von Watchlist/Stremio zurück.
+Halte Namen und Seerr-URLs stabil, da sie gespeicherte Warteschlangen identifizieren. Das Rotieren eines Seerr-Keys behält seine Warteschlange. Nach dem Hinzufügen von Quellen oder dem Ändern von deren URL oder Zugangsdaten zurg neu starten. Bestehende `watchlist:`- und `plex_watchlist_enabled`-Einstellungen funktionieren weiter über einen automatischen `plex-watchlist`-Adapter. Eine explizite `plex_watchlist`-Quelle überschreibt den alten Aktivierungsschalter, auch wenn sie deaktiviert ist. Nur eine Plex-Quelle kann das konfigurierte Plex-Konto verwenden. Gemeinsame Sucheinstellungen fallen auf `watchlist:` und dessen bestehende Standardwerte zurück; nicht angegebene Indexer fallen auf die Indexer von Watchlist/Stremio zurück.
 
 ## Releases nach Namen ausschließen {#excluding-releases-by-name}
 
@@ -89,6 +97,26 @@ Seerr, Radarr und Sonarr. Es gilt für Usenet- und Torrent-Ergebnisse gleicherma
 Release, das ausgeschlossen wird, wird nie geholt, gespeichert, einem Debrid-Konto hinzugefügt oder
 an Radarr oder Sonarr übergeben. Lass es weg, wenn du nichts ausschließen willst. zurg liest es beim
 Start, genau wie den Rest von `config.yml`.
+
+## Dolby-Vision-Releases mit HDR behalten {#keeping-dolby-vision-releases-with-hdr}
+
+Falls Ihr Player einen HDR-Fallback braucht, setzt Ihr diese Optionen in config.yml nach Bedarf und startet zurg neu. Beide stehen standardmäßig auf false.
+
+```yaml
+acquisition:
+  exclude_dv_only: true
+  exclude_disc_images: false
+```
+
+Bei `exclude_dv_only` braucht ein Release, das mit DV, DoVi oder Dolby Vision gekennzeichnet ist, irgendwo im selben Namen eine Kennzeichnung HDR, HDR10, HDR10+ oder HDR10Plus. `DV.HDR10` und `HDR.DV` werden durchgelassen. `DV.HYBRID` allein nicht. Geprüft werden der Indexer-Titel und der Torrent-Name im Konto. Eine Kennzeichnung kann aber nicht garantieren, dass das eigentliche Video auf Eurem Gerät abgespielt wird.
+
+Wenn Ihr Hybrid-Versionen haben wollt, entfernt DV aus `exclude_words`. Explizite Ausschlüsse gelten trotzdem, `exclude_words: [DV]` lehnt also beide Arten ab.
+
+## Komplette Discs ausschließen {#excluding-full-discs}
+
+Setze `acquisition.exclude_disc_images: true` in config.yml, damit vollständige Discs bei der automatischen Beschaffung übersprungen werden. Der Standardwert ist false. Starte zurg nach dem Bearbeiten neu.
+
+Die Suche prüft Release-Namen auf BDMV, ISO, BD25, BD50, BD66, BD100 sowie COMPLETE BLURAY oder COMPLETE UHD BLURAY. Namen mit x264, x265, REMUX, BDRip oder BluRayRip bleiben weiterhin zulässig. Nach einem Download prüft zurg die ausgewählten Dateien auf ISO-Images und BDMV- oder VIDEO_TS-Ordner, auch wenn der Indexer den Titel gekürzt hat. Eine Disc, die erst zu diesem Zeitpunkt gefunden wird, hat den Download bereits gekostet. Eine einzelne Transport-Stream-Datei oder eine reine BluRay-Kennzeichnung zählt dabei nicht.
 
 ## Wörter im Release-Namen verlangen {#requiring-words-in-release-names}
 
@@ -154,6 +182,76 @@ Für Upgrades gilt dieselbe Regel. Wenn die einzigen Releases, die eine Datei au
 
 Wenn Radarr oder Sonarr zurg über den Block `sabnzbd:` oder `qbittorrent:` als Download-Client nutzen, suchen sie in ihren eigenen Indexern und wählen die Release selbst aus. `exclude_words` greift dort nicht. Schließe dieselben Wörter in der *arr aus: entweder mit einem custom format, dessen Score unter dem Mindest-Score des Profils liegt, oder mit **Must Not Contain** in einem Release-Profil.
 
+## Releases nach Gruppe sortieren {#ranking-releases-by-group}
+
+```yaml
+acquisition:
+  rank_groups: true   # the default
+```
+
+Innerhalb der Releases einer Auflösung nimmt zurg die besseren Release-Gruppen
+zuerst. Dafür nutzt es die Stufen von [TRaSH Guides](https://trash-guides.info/),
+dieselben Listen, die viele Radarr- und Sonarr-Setups verwenden:
+
+| Reihenfolge | Gruppen |
+|---|---|
+| 1. | Tier 01 (Remux, UHD Bluray, HD Bluray oder WEB) |
+| 2. | Tier 02 |
+| 3. | Tier 03 |
+| 4. | Gruppen, die TRaSH nicht einstuft |
+| Zuletzt | Gruppen, die TRaSH als Low Quality (LQ) führt, schlechte Dual-Audio-Gruppen und Gruppen, die Dolby Vision oder HDR10+ hinzufügen, das im Original nicht vorhanden war |
+
+Was zuerst kommt, bleibt gleich:
+
+- **Auflösung zuerst.** Ein Tier-01-1080p-Release kommt bei `quality: best`
+  nie vor einem 2160p-Release.
+- **`prefer_words` zuerst.** Eine Gruppe, die du nennst, kommt vor einer
+  Tier-01-Gruppe.
+- **Günstigere Usenet-Downloads zuerst.** Ein Post aus einer einzelnen Datei
+  kommt weiterhin vor einem Tier-01-Archivsatz, und die Stufe entscheidet nur
+  zwischen Posts mit gleichen Kosten. Der Post einer Low-Quality-Gruppe kommt
+  innerhalb seiner Auflösung trotzdem zuletzt.
+- **Nichts wird gestrichen.** Ein Titel, der nur Low-Quality-Releases hat,
+  bekommt trotzdem eines.
+
+Für `quality: smallest`, das sich um die Größe dreht, ist es deaktiviert, ebenso
+für die Quellen `radarr` und `sonarr`, deren Profile die Releases selbst
+sortieren. Mit `rank_groups: false` schaltest du es aus.
+
+Die Listen von TRaSH werden mit der Gruppe abgeglichen, auf die ein Release-Name
+endet, so wie Radarr und Sonarr sie lesen. Bei 19.816 Release-Namen aus echten
+Bibliotheken stimmte zurg zu 99,6 % mit Radarr und zu 99,8 % mit Sonarr überein.
+Die meisten übrigen Fälle sind Namen, aus denen Radarr und Sonarr keine Gruppe
+lesen können, etwa einer, der mit `.REMUX.FraMeSToR` ohne Bindestrich endet.
+Dort findet zurg trotzdem FraMeSToR.
+
+## Releases, die nicht das sind, was ihr Name sagt {#releases-that-are-not-what-their-names-say}
+
+```yaml
+acquisition:
+  check_streams: true   # the default
+```
+
+zurg liest die Streams einer Veröffentlichung mit ffprobe aus und lehnt sie ab, wenn sie im Widerspruch zu ihrem Namen stehen. Abgelehnt wird nur, was die Veröffentlichung schlechter macht, als ihr Name sagt:
+
+| Der Name sagt | Wird abgelehnt, wenn die Veröffentlichung enthält |
+|---|---|
+| 2160p | ein Bild unter 3000x1600 |
+| 1080p | ein Bild unter 1600x900 |
+| HDR, HDR10, HDR10+, DV oder Dolby Vision | ein 8-Bit-Bild oder ein SDR-Bild |
+| TrueHD, DTS-HD MA oder DTS:X | nur verlustbehaftetes Audio, etwa AC-3 oder einfaches DTS |
+| Atmos | weder TrueHD- noch E-AC-3-Audio |
+
+Was nicht abgelehnt wird:
+
+- **Etwas, das unter einem anderen Namen genauso gut ist.** Ein Remux mit dem Namen DTS-HD MA, der TrueHD enthält, wird übernommen.
+- **Was sich nicht lesen lässt.** Viele Probes lassen die Farbübertragung weg, und ffprobe vor Version 4.4 listet kein Dolby Vision auf. Eine Veröffentlichung wird nie wegen einer fehlenden Angabe im Probe abgelehnt, sondern nur wegen einer vorhandenen Angabe, die dem Namen widerspricht.
+- **Kommentarspuren.** Sie zählen nicht als Tonspur des Films.
+- **Discs.** BDMV-Ordner, ISOs und `.m2ts`-Dateien werden Clip für Clip geprüft, oft ein Extra, und deshalb nicht bewertet.
+- **Eine schlechte Episode.** Ein Staffelpaket wird nur abgelehnt, wenn jede Episode seinem Namen widerspricht.
+
+Die Prüfung läuft an denselben zwei Stellen wie die [Sprachprüfung](#how-a-release-is-judged): bevor ein Torrent hinzugefügt wird, mit den Probes, die DMM bereits hat (benötigt `dmm_api_key`), und nach jedem Download mit eigenen Probes. Eine abgelehnte Veröffentlichung wird wie ein toter Eintrag behandelt. Sie wird entfernt, der nächste Kandidat wird versucht, und das Dashboard sagt warum, zum Beispiel "its name says HDR or Dolby Vision, but the picture is 8-bit". Von 6.905 Veröffentlichungen in echten Bibliotheken mit Probes bei DMM lehnte die Prüfung 2 ab. Mit `check_streams: false` schaltest du sie ab.
+
 ## Auswahl nach Audio- und Untertitelsprache {#choosing-by-audio-and-subtitle-language}
 
 ```yaml
@@ -195,33 +293,32 @@ acquisition:
 
 ### So wird ein Release bewertet {#how-a-release-is-judged}
 
-- **Bevor ein Torrent hinzugefügt wird.** DMM speichert die ffprobe-Daten jedes Releases, das ein
-  zurg analysiert hat. Mit gesetztem `dmm_api_key` liest zurg diese Daten für jedes Torrent-Ergebnis in einem einzigen Aufruf aus. Ein Torrent, dessen Streams die Sprache nicht haben, wird nie hinzugefügt. Einer, der sie hat, kommt vor die Torrents, über die nichts bekannt ist. Bei einer Messung von fünf Filmen am 2026-10-25 hatte DMM diese Daten für etwa ein Drittel der Torrents, die Real-Debrid gecacht hatte.
-- **Nach dem Abruf.** Jeder Abruf, Torrent oder Usenet, wird einmal geprüft, sobald er in der Bibliothek ist: mit den Daten von DMM, wenn DMM sie hat, sonst mit ffprobe. Ein Abruf, dessen Streams die Sprache nicht haben, wird wie ein toter Beitrag aussortiert. Er wird vom Debrid-Konto entfernt oder aus dem Watch-Verzeichnis genommen, und der nächste Kandidat wird sofort probiert. Das Dashboard zeigt den Grund an, zum Beispiel "it has no English audio, only French".
-- **Ein Upgrade behält seine Sprachen.** Wenn die DMM-Wunschliste einen Film auf eine bessere Auflösung hochstuft, muss das neue Release Sprachen haben, die in deinen Listen mindestens so weit vorne stehen wie die der Kopie, die es ersetzt. Eine Latino-1080p-Kopie wird nicht gegen eine kastilische 2160p-Version getauscht.
-- **Unbekanntes wird genommen.** Ein Release wird nie abgelehnt, weil etwas nicht gelesen werden kann. Dazu zählen Spuren ohne Tag, eine Spur mit dem Tag `und` oder `mul`, ein Release, das nur über seine Archive erreichbar ist, oder keine Prüfung innerhalb einer Minute. zurg protokolliert, dass es das Release so genommen hat, wie es ist.
+- **Bevor ein Torrent hinzugefügt wird.** DMM speichert die ffprobe-Daten jeder Veröffentlichung, die ein zurg analysiert hat. Mit gesetztem `dmm_api_key` liest zurg diese Daten für jedes Torrent-Ergebnis in einem einzigen Aufruf. Ein Torrent, dessen Streams die Sprache nicht enthalten, wird nie hinzugefügt. Einer, der sie enthält, wird vor Torrents eingeordnet, über die nichts bekannt ist. Bei einer Messung von fünf Filmen am 25.10.2026 hatte DMM diese Daten für etwa ein Drittel der Torrents, die Real-Debrid bereits gecacht hatte.
+- **Nach dem Abruf.** Jeder Abruf, Torrent oder Usenet, wird einmal geprüft, sobald er in der Bibliothek liegt: mit den DMM-Daten, falls vorhanden, sonst mit ffprobe. Ein Abruf, dessen Streams die Sprache nicht enthalten, wird wie ein toter Beitrag beiseitegelegt. Er wird vom Debrid-Konto oder aus dem Watch-Verzeichnis entfernt, und der nächste Kandidat wird sofort probiert. Das Dashboard zeigt den Grund an, zum Beispiel "it has no English audio, only French".
+- **Ein Upgrade behält seine Sprachen.** Wenn die DMM-Wunschliste einen Film auf eine bessere Auflösung hochstuft, muss die neue Veröffentlichung Sprachen enthalten, die in deinen Listen mindestens so weit vorne stehen wie die der ersetzten Kopie. Eine lateinamerikanische 1080p-Kopie wird nicht gegen eine kastilische 2160p-Kopie getauscht.
+- **Unbekannt wird übernommen**, sofern `strict_languages` nicht aktiv ist. Eine Veröffentlichung wird nicht abgelehnt, weil etwas nicht gelesen werden kann. Das betrifft Tonspuren ohne Tag, eine Spur mit dem Tag `und` oder `mul`, eine Veröffentlichung, die nur über ihre Archive erreichbar ist, oder fehlende Probe nach einer Minute. zurg protokolliert, dass sie unverändert übernommen wurde.
+- Setze `acquisition.strict_languages: true`, um nach dem Abruf eine Übereinstimmung zu verlangen. Eine ungeprüfte Mediendatei kann ein Pack blockieren, weil ihre Dauer unbekannt ist. Jede Hauptvideodatei muss jede angeforderte Liste bestätigen, oder eine der beiden Listen mit `audio_or_subtitles: true`. Eine Tonspur ohne Tag neben einer passenden Spur ist in Ordnung. Gibt es keine brauchbare Videoprobe oder lässt sich eine geforderte Sprache nicht bestätigen, entfernt zurg den Abruf und probiert den nächsten Kandidaten. Dadurch können spielbare Veröffentlichungen abgelehnt werden, wenn das Probing fehlschlägt. Die Einstellung hat ohne Sprachliste keine Wirkung. Um Disc-Images unabhängig zu überspringen, setze `acquisition.exclude_disc_images: true`.
 
-Kommentar- und Audiodeskriptionsspuren zählen nicht als Tonspur des Films, und Kommentar-Untertitel zählen nicht als Untertitel des Films. Das gilt auch für einen Kommentar, der nur im Titel so heißt, etwa Parasites "Commentary by Bong Joon Ho". Untertitelspuren mit dem Titel forced (forzados, forcés), signs oder songs zählen nicht als Untertitel. Das forced-Flag allein schließt eine Spur nicht aus: Remuxes ausländischer Filme markieren ihre vollständigen englischen Untertitel als forced, damit die Player sie anzeigen.
+Kommentar- und Audiodeskriptionsspuren zählen nicht als Tonspur des Films, und Kommentar-Untertitel zählen nicht als dessen Untertitel. Dazu gehört auch ein Kommentar, der nur im Titel genannt wird, etwa "Commentary by Bong Joon Ho" bei Parasite. Untertitelspuren, die als forced (forzados, forcés), signs oder songs betitelt sind, zählen nicht als Untertitel. Das forced-Flag allein schließt eine Spur nicht aus: Remuxes ausländischer Filme markieren ihre vollständigen englischen Untertitel als forced, damit Player sie anzeigen.
 
-Nur die Hauptvideodateien eines Releases werden geprüft, also diejenigen, die mindestens ein Fünftel so lang sind wie die längste. Extras haben oft weniger Synchronfassungen als der Film. In einem Staffelpaket muss jede Folge die Sprache haben.
+Nur die Hauptvideodateien einer Veröffentlichung werden geprüft, also jene, die mindestens ein Fünftel so lang sind wie die längste. Extras haben oft weniger Synchronfassungen als der Film. In einem Staffel-Pack muss jede Episode die Sprache haben.
 
-Ein Release, das wegen seiner Sprache aussortiert wurde, bleibt 30 Tage aussortiert, wie ein toter Beitrag auch, selbst wenn du die Sprachen änderst.
+Eine Veröffentlichung, die wegen ihrer Sprache beiseitegelegt wurde, bleibt 30 Tage lang beiseite, wie ein toter Beitrag, auch wenn du die Sprachen änderst.
 
 ## DMM-Wunschliste {#dmm-wanted-list}
 
-Ein DMM-Sponsor fügt Filme und Serien mit dem **Want**-Button auf seinen Seiten bei debridmediamanager.com zu einer Wunschliste hinzu, und sie erscheinen dann unter `/wanted`. zurg liest diese Liste, sobald `dmm_api_key` gesetzt ist. Mehr musst du nicht schreiben: Nichts wird eingehängt, und weder Sonarr noch Radarr sind beteiligt. Die Quelle heißt `dmm-wanted` und wird alle 60 Sekunden abgefragt.
+Ein DMM-Sponsor fügt Filme und Serien über die Schaltfläche **Want** auf seinen Seiten bei debridmediamanager.com zur Wunschliste hinzu und sieht sie unter `/wanted`. zurg liest diese Liste, sobald `dmm_api_key` gesetzt ist: mehr muss man nicht schreiben. Es wird nichts eingebunden, und Sonarr oder Radarr sind nicht beteiligt. Die Quelle heißt `dmm-wanted` und wird alle 60 Sekunden abgefragt.
 
-- **Was abgerufen wird.** Ein Film einmal, dann jedes Upgrade davon (siehe unten), oder eine Kopie in jeder von mehreren Auflösungen, wenn `quality` eine Liste ist (siehe unten). Von einer Serie die bereits ausgestrahlten Folgen in den gewünschten Staffeln, oder in jeder Staffel, wenn die ganze Serie gewünscht ist, und ihre neuen Folgen, sobald sie ausgestrahlt werden.
-  DMM sendet die IMDb-, TMDB- und TVDB-IDs jedes Titels, sein Jahr und bei einer Serie die bisher ausgestrahlten Folgen, nummeriert so, wie TMDB sie nummeriert. Specials werden nie aufgeführt. Eine Staffel, die noch läuft, wird als einzelne Folgen abgerufen, da noch kein Pack sie abdeckt.
-- **Wann gesucht wird.** Ein Film wird gesucht, sobald er zu Hause herauskommt: DMM sendet den Tag seiner frühesten digitalen, physischen oder TV-Veröffentlichung, sofern TMDB einen kennt. zurg wartet nicht länger als bis zu diesem Tag und sucht dann alle zwei Minuten sechs Stunden lang und danach alle zehn Minuten bis zwei Tage später, so wie bei einer [neuen Folge](#sonarr-behavior). Nie ein Kinostart: Ein WEB-DL wird mit der digitalen Veröffentlichung hochgeladen. Die neueste Folge einer Serie wird auf dieselbe Weise datiert, ab der Stunde, zu der sie ausgestrahlt wurde, wenn DMM sie kennt. Ein Titel ohne Datum behält die üblichen Wiederholungen, höchstens eine Woche auseinander, und nichts auf der Liste wird jemals [geparkt](#persistence-and-recovery). Ein Film, der auf seinen nächsten Versuch wartet, wird beim nächsten Abruf gesucht, sobald DMM einen neuen Usenet-Beitrag sieht, der ihn nennt.
-- **Wohin es geht.** Wie bei jeder anderen Quelle: eine NZB von einem Newznab-Indexer an das Usenet-Backend dieser Instanz, oder ein Torrent von einem Torznab-Indexer auf ein Debrid-Konto, das ihn bereits im Cache hat, je nachdem, was `prefer` zuerst ansteuert. `quality`, `max_size_gb` (pro Folge bei einem Staffel-Pack), `exclude_words` und die [Sprachen](#choosing-by-audio-and-subtitle-language) gelten, dazu `max_season_size_gb`, wenn du es schreibst.
-- **Indexer.** Ohne einen Indexer unter `acquisition:`, `watchlist:` oder `stremio:` durchsucht der Schlüssel auch DMMs eigene: dessen Usenet-Indexer und die Torrents, von denen DMM weiß, dass Real-Debrid oder AllDebrid sie haben (`/api/torznab/cached`). Wenn du einen Indexer schreibst, ersetzt er beide.
-- **Bestätigung.** Sobald der Download eines Films geprüft ist, meldet zurg das an DMM, und der Film verschwindet von der Liste, die zurg liest, es sei denn, er wartet auf ein Upgrade oder auf eine weitere seiner Kopien (siehe unten). `/wanted` zeigt, wann das passiert. Eine Serie bleibt auf der Liste und wird weiter verfolgt, bis du sie dort entfernst. Wenn du einen Titel entfernst, hört zurg auf, daran zu arbeiten.
-- **Upgrades.** Ein Film, dessen Release-Name eine Auflösung unter der angibt, die `quality` anstrebt (2160p für `best` und `4k`, 1080p für `1080p`, 720p für `720p`), bleibt auf der Liste. zurg holt ein Release mit einer höheren Auflösung als die Kopie, die es hat, sobald eines erscheint, bis es diese besitzt. Sobald die bessere Kopie ihre Prüfung besteht, wird die alte entfernt, sofern zurg sie geholt hat, ab dem Nightly-Build vom 2026-10-30: ein Torrent vom Konto, dem zurg ihn hinzugefügt hat, oder eine NZB aus dem Watch-Verzeichnis. Eine Kopie, die schon dir gehörte, bleibt erhalten, ebenso eine, bei der etwas davon unter `__magic__` abgelegt wurde, etwa durch einen Radarr-Import. Ein Release, dessen Name keine Auflösung angibt, wird nie aktualisiert, und `quality: smallest` aktualisiert gar nichts. Bis ein besseres Release auftaucht, wird der Film etwa einmal pro Woche gesucht, und er wird nie [geparkt](#persistence-and-recovery). Standardmäßig aktiv; `upgrades: false` im `acquisition:`-Block schaltet es ab.
-- **Eine Kopie in jeder von mehreren Auflösungen.** Wenn `quality` als Liste geschrieben ist, etwa `[1080p, 4k]`, wird von jedem Film eine Kopie in jeder Auflösung darin behalten. Siehe [eine Kopie in jeder von mehreren Auflösungen](#a-copy-at-each-of-several-resolutions).
-- **Ohne Download-Konto.** Eine Instanz ohne `nzb`-Provider, ohne `torbox_nzb`-Konto (TorBox Pro) und ohne Debrid-Konto, das Torrents annimmt, liest die Liste nicht.
+- **Was abgerufen wird.** Ein Film einmal, danach jede Verbesserung davon (siehe unten), oder eine Kopie in jeder von mehreren Auflösungen, wenn `quality` eine Liste ist (siehe unten). Von einer Serie die bisher ausgestrahlten Folgen der gewünschten Staffeln oder, wenn die ganze Serie gewünscht ist, aller Staffeln, dazu die neuen Folgen, sobald sie ausgestrahlt werden. DMM sendet zu jedem Titel die IMDb-, TMDB- und TVDB-IDs, das Jahr und bei einer Serie die bisher ausgestrahlten Folgen, nummeriert so, wie TMDB sie nummeriert. Specials werden nie aufgelistet. Eine Staffel, die noch läuft, wird als einzelne Folgen abgerufen, da es noch kein Paket gibt, das sie vollständig abdeckt.
+- **Wann gesucht wird.** Ein Film wird gesucht, sobald er für zu Hause erscheint: DMM sendet den Tag seiner frühesten digitalen, physischen oder TV-Veröffentlichung, sofern TMDB einen kennt. zurg wartet bis zu diesem Tag und sucht dann alle zwei Minuten sechs Stunden lang und danach alle zehn Minuten bis zwei Tage nach dem Termin, so wie bei einer [neuen Folge](#sonarr-behavior). Niemals ein Kinostart: Eine WEB-DL wird mit dem digitalen Release veröffentlicht. Die neueste Folge einer Serie wird auf die gleiche Weise datiert, ab der Stunde der Ausstrahlung, sofern DMM sie kennt. Ein Titel ohne Datum behält die üblichen Wiederholungen, höchstens eine Woche auseinander, und nichts auf der Liste wird jemals [geparkt](#persistence-and-recovery). Ein Film, der auf seinen nächsten Versuch wartet, wird bei der nächsten Abfrage gesucht, sobald DMM einen neuen Usenet-Beitrag sieht, der ihn nennt.
+- **Wohin er geht.** Wie bei jeder anderen Quelle: eine NZB von einem Newznab-Indexer an das Usenet-Backend dieser Instanz oder ein Torrent von einem Torznab-Indexer auf ein Debrid-Konto, das ihn bereits im Cache hat, je nachdem, was `prefer` zuerst anspricht. `quality`, `max_size_gb` (pro Folge bei einem Staffelpaket), `exclude_words` und die [Sprachen](#choosing-by-audio-and-subtitle-language) gelten, ebenso `max_season_size_gb`, falls Sie es schreiben.
+- **Indexer.** Ist unter `acquisition:`, `watchlist:` oder `stremio:` kein Indexer angegeben, durchsucht der Schlüssel auch die eigenen von DMM: dessen Usenet-Indexer und die Torrents, von denen DMM weiß, dass Real-Debrid oder AllDebrid sie vorrätig haben (`/api/torznab/cached`). Sobald Sie einen Indexer angeben, ersetzt er beide.
+- **Bestätigung.** Sobald der Grab eines Films geprüft ist, meldet zurg das an DMM, und der Film verschwindet aus der Liste, die zurg liest, es sei denn, er wartet auf eine Verbesserung oder auf eine andere seiner Kopien (siehe unten); `/wanted` zeigt, wann das geschah. Eine Serie bleibt auf der Liste und wird weiter verfolgt, bis Sie sie dort entfernen. Wird ein Titel entfernt, endet die Arbeit daran.
+- **Verbesserungen.** Ein Film, dessen Releasename eine Auflösung unterhalb der angibt, die `quality` anstrebt (2160p für `best` und `4k`, 1080p für `1080p`, 720p für `720p`), bleibt auf der Liste. zurg holt ein Release mit einer höheren Auflösung als die Kopie, die es hat, sobald eines erscheint, bis es jenes besitzt. Hat die bessere Kopie ihre Prüfung bestanden, wird die alte entfernt, sofern zurg sie geholt hat, ab dem Nightly-Build vom 30.10.2026: ein Torrent aus dem Konto, dem zurg ihn hinzugefügt hat, oder eine NZB aus dem Watch-Verzeichnis. Eine Kopie, die schon Ihnen gehörte, bleibt erhalten, ebenso eine, von der etwas unter `__magic__` abgelegt ist, etwa durch einen Radarr-Import. Ein Release, dessen Name keine Auflösung angibt, wird nie verbessert, und `quality: smallest` verbessert gar nichts. Bis ein besseres Release auftaucht, wird der Film etwa einmal pro Woche gesucht, und er wird nie [geparkt](#persistence-and-recovery). Standardmäßig eingeschaltet; `upgrades: false` im Block `acquisition:` schaltet es aus.
+- **Eine Kopie in jeder von mehreren Auflösungen.** Wenn `quality` als Liste geschrieben ist, etwa `[1080p, 4k]`, behält jeder Film und jede Folge eine Kopie in jeder der darin genannten Auflösungen. Siehe [eine Kopie in jeder von mehreren Auflösungen](#a-copy-at-each-of-several-resolutions).
+- **Ohne Konto zum Holen.** Eine Instanz ohne `nzb`-Provider, ohne `torbox_nzb`-Konto (TorBox Pro) und ohne Debrid-Konto, das Torrents annimmt, liest die Liste nicht.
 
-**Zwei zurgs mit demselben Schlüssel holen beide jeden Titel.** Beide lesen dieselbe Liste, also lass die Wunschliste auf einem laufen und schalte sie auf den anderen aus, indem du sie dort deaktiviert schreibst:
+**Zwei zurgs mit demselben Schlüssel holen beide jeden Titel.** Jeder liest dieselbe Liste, daher lassen Sie die Wunschliste auf einem davon laufen und schalten sie auf den anderen aus, indem Sie sie dort deaktiviert schreiben:
 
 ```yaml
 acquisition:
@@ -231,34 +328,58 @@ acquisition:
       enabled: false
 ```
 
-Ein ausgelaufenes Sponsoring oder ein zurückgesetzter Schlüssel stoppt die Liste. zurg protokolliert eine Warnung, dass DMM `dmm_api_key` abgelehnt hat, und fragt eine Stunde später wieder nach, oder sofort, wenn du einen neuen Schlüssel setzt. Was schon abgerufen wurde, bleibt in deiner Bibliothek.
+Ein abgelaufenes Sponsoring oder ein zurückgesetzter Schlüssel stoppt die Liste. zurg schreibt eine Warnung ins Protokoll, dass DMM `dmm_api_key` abgelehnt hat, und fragt eine Stunde später erneut nach, oder sofort, wenn Sie einen neuen Schlüssel setzen. Was bereits abgerufen wurde, bleibt in Ihrer Bibliothek.
+
+### Was zurg DMM über einen Wunschlisten-Titel meldet {#what-zurg-tells-dmm-about-a-wanted-title}
+
+zurg führt für jeden Titel eine Historie, und zwar für jede Quelle: jedes Release, das es übernommen und bestätigt hat, jedes, das es abgerufen oder versucht und mit Begründung abgelehnt hat, jeden Durchlauf, der nichts gefunden hat, und jedes Release, das später ersetzt oder gelöscht wurde. Die neuesten fünf stehen unter der Stufe des Titels auf der [Beschaffungsseite](#watching-it-work), die neuesten zehn stehen in `/acquisition/status.json` als `history`. Ein Titel behält seine neuesten 100 Ereignisse. Dasselbe Release, das aus demselben Grund abgelehnt wird, ist ein einziges Ereignis, egal wie oft es auftritt, und ein Titel, der alle halbe Stunde auf die gleiche Weise scheitert, behält dafür ein einziges Ereignis.
+
+Bei der Wunschliste sendet zurg diese Historie an DMM, wo `/wanted` sie anzeigt.
+
+```yaml
+acquisition:
+  report_history: true   # the default
+  upload_nzbs: true      # the default
+```
+
+Für jedes Ereignis werden folgende Angaben gesendet: wann es passiert ist, der Name des Releases, seine Größe, das Veröffentlichungsdatum und die Auflösung, Staffel und Episode, bei einem Torrent der Info-Hash oder bei einer NZB der SHA-256-Wert, der Grund als Code und bei manchen Gründen ein Satz mit Details. Bei einer Serie zusätzlich, welche ausgestrahlten Episoden zurg hat und welche ihm fehlen. Eine Episode gilt als vorhanden, sobald zurg ein Release dafür übernommen hat und dieses seine Prüfung bestanden hat oder das Release, das seine Suche gefunden hat, bereits in der Bibliothek liegt. Eine Episode, die du selbst als Release hinzugefügt hast, das die Suche von zurg nicht findet, zählt nicht: zurg sucht trotzdem weiter, und DMM zeigt sie als fehlend an, bis zurg eine übernimmt. zurg sendet niemals den Namen eines Indexers, einen NZB-Link, einen Kontonamen, eine Bibliotheks-ID oder einen Pfad. `report_history: false` sendet nichts; die Historie bleibt dann nur auf der Beschaffungsseite.
+
+DMM gibt die Releases, die die zurgs von Sponsoren übernommen und bestätigt haben, als Hinweise an die zurgs anderer Sponsoren weiter, ohne zu verraten, wessen sie sind:
+
+- Ein Release, das andere **übernommen** haben, ist ein zusätzlicher Kandidat für den Titel. zurg probiert es unter den Releases derselben Auflösung zuerst aus und hält es an `quality`, `max_size_gb`, `exclude_words`, die Sprachregel und die Prüfung nach dem Download, so wie es ein Suchergebnis behandelt. Es wird nie ungeprüft übernommen, anders als ein Release, das du selbst aus DMM schickst.
+- Ein Release, das zwei oder mehr zurgs von Sponsoren **abgelehnt** haben, weil es nicht der Film ist, kein Video enthält, ein Sample ist oder die Artikel fehlen, wird übergangen. zurg meldet ein solches Release nicht selbst als abgelehnt, weil es es nicht geprüft hat.
+
+Wenn zurg eine NZB von einem deiner eigenen Indexer übernimmt, kann DMM darum bitten, damit es das Release an andere Sponsoren weitergeben kann. zurg lädt dann eine anonymisierte Kopie hoch: die Betreffzeilen der Dateien sowie die Größen, Nummern und Message-IDs der Artikel und das Passwort, falls die NZB eines hat. Alles, was ein Indexer in einen Download schreibt, wird vorher entfernt: alle übrigen Meta-Tags, Kommentare, der Poster, das Datum und die Newsgroups, die manche Indexer für jedes Konto unterschiedlich setzen. Der SHA-256-Wert, den zurg meldet, bezieht sich auf diese Kopie. Eine NZB, die DMM selbst ausgeliefert hat, wird nie zurückgeschickt, ebenso wenig eine, die nach der Anonymisierung größer als 8 MB ist. `upload_nzbs: false` lädt nichts hoch und meldet trotzdem die Historie.
+
+Eine ältere DMM oder eine, die du selbst betreibst, hat diese Endpunkte nicht. zurg fragt dann sechs Stunden später erneut nach und beschafft wie bisher. DMM lässt ein Ereignis, das es nicht lesen kann, weg und speichert den Rest; zurg protokolliert, was weggelassen wurde, und sendet es nicht erneut.
 
 ### Eine Kopie pro Auflösung {#a-copy-at-each-of-several-resolutions}
 
-Schreib `quality` als Liste, damit jeder Film auf der Wunschliste in jeder Auflösung eine Kopie behält, zum Beispiel damit ein 1080p-Fernseher ihn abspielt, ohne dass die 4K-Datei transkodiert werden muss:
+Schreibe `quality` als Liste, damit von jedem Film und jeder Serienfolge auf der Wunschliste eine Kopie in jeder dieser Auflösungen behalten wird, zum Beispiel damit ein 1080p-Fernseher eine Datei ohne Transkodierung abspielt, ohne dass die 4K-Datei transkodiert werden muss:
 
 ```yaml
 acquisition:
   quality: [1080p, 4k]
 ```
 
-Jede Kopie nimmt die beste Version bis zu ihrer eigenen Auflösung und nie eine darüber. Die 1080p-Kopie nimmt keine 2160p-Version und keine, deren Name keine Auflösung angibt, weil die alles Mögliche sein könnte. Die 4K-Kopie nimmt so eine Version nur, wenn keine Version mit angegebener Auflösung mehr zu holen ist. Dann behält sie sie für immer, weil eine Version ohne Auflösungsangabe nie aufgewertet wird. Jede Kopie wird für sich aufgewertet, bis zu ihrer eigenen Auflösung. Wenn beide dieselbe Version nehmen würden, teilen sie sich eine Kopie. Die wird erst entfernt, wenn keine von beiden sie mehr hält:
+Jede Kopie nimmt die beste Veröffentlichung in oder unter ihrer eigenen Auflösung und nie eine darüber. Die 1080p-Kopie nimmt keine 2160p-Veröffentlichung und keine, deren Name keine Auflösung angibt, da diese alles sein könnte. Die 4K-Kopie nimmt eine solche Veröffentlichung nur dann, wenn keine Veröffentlichung mit angegebener Auflösung infrage kommt, und behält sie dann dauerhaft, denn eine Veröffentlichung ohne angegebene Auflösung wird nie aufgewertet. Jede Kopie wird für sich aufgewertet, bis zu ihrer eigenen Auflösung. Würden beide dieselbe Veröffentlichung nehmen, teilen sie sich eine Kopie, und diese wird erst entfernt, wenn keine von beiden sie mehr hält:
 
-| Releases da | 1080p-Kopie | 4K-Kopie | In deiner Bibliothek |
+| Veröffentlichungen draußen | 1080p-Kopie | 4K-Kopie | In deiner Bibliothek |
 |---|---|---|---|
 | 720p | die 720p | dieselbe 720p | die 720p |
 | + 1080p | wird auf die 1080p aufgewertet | wird auf die 1080p aufgewertet | die 1080p |
 | + 2160p | bleibt | wird auf die 2160p aufgewertet | die 1080p und die 2160p |
 
-Ein Film, der nur in 2160p erscheint, bekommt seine 4K-Kopie sofort und seine 1080p-Kopie, sobald eine Version mit 1080p oder weniger auftaucht. Bis dahin wird etwa einmal pro Woche danach gesucht, und er wird nie geparkt. Der Film verschwindet von der Liste, die zurg liest, erst dann, wenn jede Kopie eine Version hält, die sie nicht besser haben will.
+Ein Film, der nur in 2160p erscheint, bekommt seine 4K-Kopie sofort und seine 1080p-Kopie, sobald eine Veröffentlichung mit 1080p oder niedriger auftaucht. Bis dahin wird etwa einmal pro Woche danach gesucht und er wird nie geparkt. Der Film verlässt die Liste, die zurg liest, erst, wenn jede Kopie eine Veröffentlichung hält, die sie nicht besser haben möchte.
 
-- **Was die Liste annimmt.** Zwei oder mehr von `4k` (oder `2160p`), `1080p` und `720p`, jeweils einmal, in beliebiger Reihenfolge und Groß-/Kleinschreibung. zurg startet bei allem anderen nicht und meldet `acquisition.quality lists resolutions, each once: 4k, 1080p or 720p`. Eine Liste mit einem Eintrag wird als dieser eine Wert gelesen, also ist `[1080p]` gleich `quality: 1080p` und behält eine Kopie. Schreib dort `4k`, denn `[2160p]` wird abgelehnt.
-- **Nur im `acquisition:`-Block.** `quality` unter `watchlist:` ist ein einzelner Wert, eine Liste dort verhindert den Start von zurg. Die Qualitätseinstellung auf der Konfigurationsseite ändert nur `watchlist.quality` und bewirkt nichts, solange `acquisition.quality` geschrieben ist.
-- **Nur Filme auf der DMM-Wunschliste.** Serien auf dieser Liste und alle anderen Quellen bekommen trotzdem nur eine Kopie, ausgewählt so, als würde `quality` nur die höchste aufgelistete Auflösung nennen: `[1080p, 4k]` funktioniert für sie wie `quality: 4k`, und `[720p, 1080p]` wie `quality: 1080p`, was auch dann eine 2160p-Version nimmt, wenn keine 1080p-Version draußen ist.
-- **Mit `upgrades: false`** behält jede Kopie die erste Version, die sie bekommt. Solange nur eine 720p draußen ist, sind beide Kopien dauerhaft diese 720p.
-- **Filme, die vor dem Schreiben der Liste geholt wurden,** werden erneut geholt, eine Kopie in jeder Auflösung. Eine Kopie, deren beste Version schon in deiner Bibliothek ist, übernimmt sie so, wie sie ist. zurg entfernt die früher geholte Kopie nie. Lösch sie selbst, wenn die neuen Kopien sie ersetzen sollen.
-- **Zurück zu einem Wert** lässt die Kopien, wo sie sind.
-- **`/wanted` zeigt den Film als geholt,** sobald seine erste Kopie da ist, mit der ersten Version, die zurg genommen hat. Es zeigt nicht an, welche Auflösung noch wartet. Ein Film, der vor dem Schreiben der Liste geholt wurde, kann weiterhin „waiting for“ mit der Auflösung anzeigen, auf die er damals gewartet hat.
+- **Was die Liste annimmt.** Zwei oder mehr von `4k` (oder `2160p`), `1080p` und `720p`, jeweils einmal, in beliebiger Reihenfolge und Schreibweise. zurg startet bei allem anderen nicht und meldet `acquisition.quality lists resolutions, each once: 4k, 1080p or 720p`. Eine Liste mit einem Eintrag wird als dieser eine Wert gelesen, also ist `[1080p]` gleich `quality: 1080p` und behält eine Kopie; schreibe dort `4k`, denn `[2160p]` wird abgelehnt.
+- **Nur im `acquisition:`-Block.** `quality` unter `watchlist:` ist ein einzelner Wert; eine Liste dort verhindert den Start von zurg. Die Qualitätseinstellung auf der Konfigurationsseite bearbeitet nur `watchlist.quality` und ändert nichts, solange `acquisition.quality` geschrieben ist.
+- **Serien** werden für jede Auflösung getrennt verfolgt: Jede Kopie nimmt ihre eigenen Staffelpakete und Folgen in oder unter ihrer Auflösung, und für jede wird nach neuen Folgen gesucht. Eine Kopie nimmt ein Staffelpaket nur dann, wenn keine einzelne Folge dieser Staffel in einer höheren Auflösung bis zu ihrer eigenen draußen ist: Eine 4K-Kopie nimmt die 2160p-Folgen statt eines 1080p-Pakets. Folgen werden nicht aufgewertet, daher bleibt eine Folge, die beim Abruf nur in 720p draußen war, in beiden Kopien die 720p. Eine Folge, die du aus DMM schickst, wird einmal genommen, nicht einmal pro Auflösung. Ab dem nächtlichen Build vom 2026-11-08; davor behielt eine Serie eine Kopie in der höchsten aufgeführten Auflösung.
+- **Nur die DMM-Wunschliste.** Jede andere Quelle bekommt weiterhin eine Kopie, ausgewählt so, als würde `quality` nur die höchste aufgeführte Auflösung nennen: `[1080p, 4k]` funktioniert dafür wie `quality: 4k`, und `[720p, 1080p]` wie `quality: 1080p`, was trotzdem eine 2160p-Veröffentlichung nimmt, wenn keine 1080p draußen ist.
+- **Mit `upgrades: false`** behält jede Kopie die erste Veröffentlichung, die sie nimmt. Solange nur eine 720p draußen ist, sind beide Kopien dauerhaft diese 720p.
+- **Filme und Serien, die vor dem Schreiben der Liste abgerufen wurden** (oder bei einer Serie vor dem nächtlichen Build vom 2026-11-08), werden erneut abgerufen, eine Kopie in jeder Auflösung. Eine Kopie, deren beste Veröffentlichung schon in deiner Bibliothek liegt, wird so übernommen, wie sie ist. zurg entfernt die früher abgerufene Kopie nie: Lösche sie selbst, wenn die neuen Kopien sie ersetzen sollen.
+- **Zurück zu einem einzelnen Wert** lässt die Kopien, wo sie sind.
+- **`/wanted` zeigt den Film als abgerufen**, sobald seine erste Kopie drin ist, mit der ersten Veröffentlichung, die zurg genommen hat. Es zeigt nicht, welche Auflösung noch wartet. Ein Film, der vor dem Schreiben der Liste abgerufen wurde, kann weiterhin "waiting for" mit der damals wartenden Auflösung anzeigen.
 
 ### Einen Film von YouTube streamen {#streaming-a-film-from-youtube}
 
@@ -286,6 +407,86 @@ Einschränkungen:
 - **Plex kann es nicht abspielen.** Es ist keine Datei auf dem Mount. Nutze rex, Jellyfin oder Kodi.
 - **Cookies sind nötig.** Ohne die Cookies eines angemeldeten Kontos bietet YouTube eine Adresse an, die Video und Ton getrennt holt, viel davon, oder gar nichts, daher startet zurg mit ausgeschaltetem Fallback und sagt, warum. Exportiere sie aus einem Browser, in dem du bei YouTube angemeldet bist, idealerweise im selben Netzwerk. Abmelden in diesem Browser beendet sie.
 - **Jedes Byte läuft über zurg.** Nichts wird zu YouTube umgeleitet: rex schickt bei jeder Anfrage seines Transkodierers die Anmeldung seiner Quelle mit, auch bei umgeleiteten Anfragen, und YouTube bindet einen Stream an die Adresse, die ihn aufgelöst hat. Deshalb spielt jeder Player, der zurg erreicht, ihn ab, und zurg trägt den gesamten Verkehr des Films.
+
+## Seerr als Radarr und Sonarr {#seerr-as-a-radarr-and-sonarr}
+
+zurg kann als minimales Radarr und Sonarr antworten, sodass Seerr ihm Anfragen genauso schickt wie jedem anderen *arr. Es arbeitet neben der abfragenden Quelle `type: seerr` weiter unten oder ersetzt sie.
+
+```yaml
+arr:
+  enabled: true
+  api_key: ""          # empty: generated and kept in data/arr-apikey
+  on_delete: unwatch   # the only value for now: a delete stops zurg acquiring
+  import_from_seerr:   # optional; see below
+    url: http://seerr:5055
+    api_key: "…"
+```
+
+Alles Übrige bleibt unter `acquisition:`: Indexer, `prefer`, `max_size_gb`, `max_season_size_gb`, Ausschlüsse. Es muss etwas durchsuchbar sein: `acquisition.indexers` oder, wenn das leer ist, die Indexer unter `watchlist:`, danach die des Stremio-Addons und zuletzt die von DMM selbst, sofern `dmm_api_key` gesetzt ist. `acquisition.sources` darf leer bleiben.
+
+### Seerr einrichten {#setting-up-seerr}
+
+In Seerr, **Settings → Services**, füge einen Radarr-Server und einen Sonarr-Server
+mit zurgs Host und Port hinzu, dazu den API-Schlüssel (`arr.api_key`, oder den in
+`data/arr-apikey`) und einen der folgenden Werte als **URL Base**. Die Schlüsseldatei ist
+nur für den Benutzer lesbar, unter dem zurg läuft. Im Docker-Image liest du sie mit
+`docker exec zurg cat /config/data/arr-apikey`. Jeder Server nutzt denselben
+Schlüssel, ein neuer muss also in alle eingefügt werden.
+
+| URL Base | Nimmt |
+| --- | --- |
+| `/arr/radarr` | Filme, unter 2160p |
+| `/arr/radarr-4k` | Filme, nur 2160p (**4K Server** ankreuzen) |
+| `/arr/sonarr` | Serien, unter 2160p |
+| `/arr/sonarr-4k` | Serien, nur 2160p (**4K Server** ankreuzen) |
+
+Seerrs Add-Aufruf sagt nicht, ob ein Server sein 4K-Server ist, deshalb entscheidet der
+Pfad: Ein Pfad ohne `-4k` nimmt keine 2160p-Releases, und ein `-4k`-Pfad nimmt
+nur 2160p. Eine 4K-Anfrage wartet, solange nur 1080p verfügbar ist. Eine 1080p- und eine
+4K-Anfrage für denselben Titel sind zwei getrennte Grabs. Füge auch die 4K-Server hinzu,
+wenn Nutzer **Request in 4K** sehen sollen.
+
+Die Qualitätsprofile entsprechen den `quality`-Werten (`best`, `4k`, `1080p`, `720p`,
+`smallest`). Das am Server eingestellte oder bei einer Anfrage gewählte Profil ersetzt
+`acquisition.quality` für diese Anfrage und ordnet Releases nur innerhalb dessen, was
+der Pfad nimmt. Der Root-Ordner ist ein Platzhalter, `/zurg`; wohin ein Release
+kommt, entscheidet zurg.
+
+Wie die SABnzbd- und qBittorrent-Endpunkte steht `/arr/*` außerhalb der Basic Auth
+und wird nur durch den API-Schlüssel geschützt, und das ist alles, was Seerr sendet.
+
+### Was Seerr sieht {#what-seerr-sees}
+
+- **Ein fehlgeschlagener Hinzufügevorgang.** Eine Anfrage, die zurg nicht annehmen kann (keine TMDB- oder TVDB-ID, ein unbekanntes Profil, keine überwachte Staffel, Specials), erhält einen Fehler, sodass Seerr sie als fehlgeschlagen markiert und dort **Retry** funktioniert.
+- **Fortschritt.** Seerr liest jede Minute `/queue`. Jeder noch nicht abgeschlossene Auftrag zeigt seine Phase (`queued`, `searching`, `checking`, `retrying`, `parked`, …) als Status und den Grund für das Warten als Meldung an: Eine 4K-Anfrage ohne 2160p-Release wird genau so benannt. zurg lädt nichts herunter, daher gibt es keinen Prozentwert: Größe und verbleibende Größe sind 0. Eine Serie hat pro angefragter Staffel einen Eintrag.
+- **Eine Serie hat die Staffeln 1 bis 100.** zurg kennt die Staffeln einer Serie noch nicht, wenn Seerr sie nachschlägt, und Seerr schlägt eine Anfrage fehl, wenn die Suche keine ihrer Staffeln auflistet (`Sonarr does not have seasons …`). Deshalb listen alle Serien, sowohl in der Suche als auch nach dem Hinzufügen, die Staffeln 1 bis 100 auf, und überwacht werden nur die Staffeln, die Seerr angefragt hat. Das gilt mit oder ohne `dmm_api_key` oder erreichbares Seerr, und für die übrigen wird nichts gesucht. Eine Staffel über 100 oder Staffel 0 (Specials) kann nicht angefragt werden.
+- **Verfügbarkeit** kommt weiterhin aus dem eigenen Medienserver-Scan von Seerr.
+- **Löschungen.** Wenn du Medien in Seerr entfernst, beschafft zurg sie nicht mehr. Was zurg bereits abgelegt hat, bleibt in der Bibliothek.
+
+Was Seerr hinzugefügt hat, wird in `data/arr.json` gespeichert.
+
+### Neben der Polling-Quelle {#beside-the-polling-source}
+
+Die `arr:`-Endpunkte und eine `type: seerr`-Quelle können gleichzeitig laufen. Sieht beide Quellen dieselbe Anfrage, wird sie nur einmal geholt: Der Pfad wählt dieselbe Edition wie die abfragende Quelle (4K oder nicht), und beide teilen sich eine Quittung.
+
+`arr:` und `type: seerr` sind jeweils eine vollständige Wahl für sich: entweder eine davon allein oder beide. Beide lesen dieselben Anfragen, also wähle eine davon aus. zurg warnt beim Start, solange beide aktiv sind, und `import_from_seerr` verschiebt offene Anfragen nach arr.
+
+Seerr schickt Sonarr nur die TVDB-ID und den Titel einer Serie, während zurg eine Serie über ihre TMDB-ID benennt und jede Staffel aus ihren ausgestrahlten Episoden aufbaut. arr sucht beide einmal nach und behält die TMDB-ID in `data/arr.json`:
+
+1. Mit gesetztem `dmm_api_key` über die Metadaten von DMM: Der Titel wird gesucht und die Antwort übernommen, deren IDs die TVDB-ID enthalten. Eine Serie, die TMDB anders benennt, wird dort also nicht gefunden.
+2. Andernfalls, oder wenn DMM keine Antwort liefert, in jedem Seerr, das zurg kennt (eine `type: seerr`-Quelle oder `import_from_seerr`).
+
+Ohne beides behält eine Serie ihren TVDB-Schlüssel und ein Ziel für die ganze Staffel. Sie kann dann erneut von einer anderen Quelle geholt werden, die dieselbe Staffel will, etwa der Plex-Watchlist.
+
+### Wechsel von der Polling-Quelle {#moving-from-the-polling-source}
+
+Um das Polling zu beenden und Anfragen nur über `/arr` anzunehmen:
+
+1. Füge den Block `arr:` mit `import_from_seerr` hinzu, der auf denselben Seerr zeigt, und trage die Server wie oben in Seerr ein.
+2. Starte zurg. Es stellt die offenen, genehmigten Anfragen einmal in die Warteschlange und protokolliert, wie viele es sind. Seerr kann sie nicht selbst erneut senden: Der Wiederholungsversuch berücksichtigt nur fehlgeschlagene Anfragen, und eine Anfrage, die genehmigt wurde, während noch kein *arr konfiguriert war, wurde nie als fehlgeschlagen markiert.
+3. Entferne die Quelle `type: seerr`. Ohne `dmm_api_key` behalte `import_from_seerr` bei: Dort werden die TMDB-IDs und Episoden von Serien nachgeschlagen. Der Import selbst läuft nur einmal.
+
+Eine Anfrage, die nicht importiert werden konnte, wird protokolliert, und der Import wird beim nächsten Start erneut versucht, bis alle Anfragen durchgelaufen sind.
 
 ## Seerr-Verhalten {#seerr-behavior}
 

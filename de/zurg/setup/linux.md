@@ -134,7 +134,7 @@ curl -fsS http://127.0.0.1:9999/ready
 
 ## Festplatte, die der Mount nutzt {#disk-the-mount-uses}
 
-Der Mount speichert jede Datei, die er liest, unter `~/zurg/data/rclone-cache`. Nach dem Ende der Wiedergabe behält er die ganze Datei. Bleibt das so, wächst der Cache auf **256G** und bleibt dort. Er wird auch nicht geleert, wenn ein Video stoppt. Auch das 72h-Alterslimit hilft dir nicht. rclone zählt eine Datei als frisch genutzt, sobald irgendetwas sie liest, und der nächtliche Wartungslauf deines Media-Servers liest die komplette Bibliothek.
+Der Mount legt alles, was er liest, im Cache unter `~/zurg/data/rclone-cache` ab. Bei einem Film, der bis zum Ende abgespielt wird, ist das die ganze Datei, und sie bleibt nach dem Ende der Wiedergabe erhalten. Ohne Eingreifen wächst dieser Cache auf **20G** an, oder weniger, wenn auf der Festplatte nur noch 30G frei sind (rclone 1.64 oder neuer), und bleibt dann dort. Er wird nicht geleert, wenn ein Video stoppt. Auch das 72h-Alterslimit hilft nicht, denn rclone zählt eine Datei als berührt, sobald irgendetwas sie liest, und der nächtliche Wartungslauf deines Medienservers liest die ganze Bibliothek.
 
 Prüfe, was darin liegt.
 
@@ -142,23 +142,23 @@ Prüfe, was darin liegt.
 du -sh ~/zurg/data/rclone-cache
 ```
 
-Wenn 256G mehr ist, als die Festplatte entbehren kann, dann begrenze den Cache niedriger in `config.yml`.
+Wenn du ihm auf einer großen Festplatte mehr Platz geben oder auf einer kleinen weniger zuweisen willst, setze beide Grenzwerte in `config.yml`.
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-Starte zurg danach neu. Um ihn von Hand zu leeren, stoppe zuerst zurg und führe dann dies aus.
+Starte zurg danach neu. Um ihn von Hand zu leeren, beende zuerst zurg und führe dann diesen Befehl aus.
 
 ```bash
 rm -rf ~/zurg/data/rclone-cache/vfs/* ~/zurg/data/rclone-cache/vfsMeta/*
 ```
 
-Wenn du das zurg-Verzeichnis verschiebst, wird der Cache umbenannt und die alte Kopie bleibt zurück. zurg räumt diese beim nächsten Start auf und protokolliert, wie viel Platz es freigegeben hat. Die Details und die Opt-out-Option findest du in [der Konfigurationsreferenz](../reference/config.md#disk-the-mount-uses).
+Wenn du das zurg-Verzeichnis verschiebst, wird der Cache umbenannt und die alte Kopie bleibt zurück. zurg räumt sie beim nächsten Start auf und protokolliert, wie viel Platz es freigegeben hat. Details und die Möglichkeit, das abzuschalten, stehen in [der Konfigurationsreferenz](../reference/config.md#disk-the-mount-uses).
 
 ## zurg verwalten {#managing-zurg}
 

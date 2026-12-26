@@ -4,7 +4,8 @@ zurg kann Stremio als Addon antworten. Stremio fragt nach einer IMDb-ID. zurg du
 
 ## Konfiguration {#configuration}
 
-Das Addon braucht ein NZB-Konto, `nzb` oder [`torbox_nzb`](../providers/torbox-nzb.md). Darüber laufen die eigentlichen Daten. Außerdem brauchst du mindestens einen Indexer. Bei `torbox_nzb` startet ein Release, das TorBox schon hat, innerhalb der Wartezeit des Addons, solange kein anderer NZB-Post wartet. Ein noch nicht gecachtes Release muss dagegen erst bei TorBox fertig werden, und das dauert länger, als ein Player wartet.
+Das Addon braucht einen NZB-Account, `nzb` oder
+[`torbox_nzb`](../providers/torbox-nzb.md), der die Daten ausliefert, dazu mindestens einen Indexer. Mit `torbox_nzb` startet eine Veröffentlichung, die TorBox bereits hat, innerhalb der Wartezeit des Addons, sofern kein anderer NZB-Post wartet. Eine noch nicht gecachte Veröffentlichung muss zuerst auf TorBox fertig werden, und das dauert länger, als ein Player wartet.
 
 ```yaml
 stremio:
@@ -20,15 +21,15 @@ stremio:
       api_path: /api/v1/api   # for an indexer that 404s the default /api
 ```
 
-Alles findest du auf der Konfigurationsseite unter **Stremio Addon**: den Schalter, die Indexer-Liste und das Limit für die Ergebnisse. Dort wird auch die Addon-URL angezeigt, mit einem Kopieren-Button. Sie wird aus der Adresse gebaut, unter der du das Dashboard geöffnet hast. Genau diese Adresse solltest du verwenden, siehe [Installation auf einem anderen Gerät](#installing-it-on-another-device).
+Alles davon findest du auf der Konfigurationsseite unter **Stremio Addon**: den Schalter, die Indexer-Liste und das Ergebnislimit. Die Addon-URL wird dort mit einer Kopierschaltfläche angezeigt, gebaut aus der Adresse, unter der du das Dashboard geöffnet hast. Diese Adresse solltest du verwenden: siehe [Installation auf einem anderen Gerät](#installing-it-on-another-device).
 
-Beim Start schreibt zurg die Addon-URL ins Log:
+Die Karte **Stremio Addon** auf der Konfigurationsseite zeigt die Addon-URL. Der Token wird nie protokolliert. Wenn `stremio.token` leer ist, erzeugt zurg einen und speichert ihn in `data/stremio-token`:
 
 ```
 <zurg>/stremio/<token>/manifest.json
 ```
 
-Füge sie in Stremio ein (unter Addons nimmt das Suchfeld eine URL entgegen). Das Token im Pfad ist die komplette Autorisierung. Stremio-Clients schicken keine eigene Authentifizierung mit. Deshalb liegen die Routen außerhalb der Basic Auth, genau wie der SABnzbd-Endpoint. Behandle die URL wie ein Passwort. Die Abspiel-Links, die sie erzeugt, enthalten deine Indexer-API-Keys, und wer die URL hat, kann deine Indexer-Grabs und deine Newsserver-Verbindungen nutzen.
+Füge sie in Stremio ein (Addons → das Suchfeld akzeptiert eine URL). Der Token im Pfad ist die gesamte Autorisierung. Stremio-Clients senden keine eigene Authentifizierung, deshalb liegen die Routen außerhalb der Basisauthentifizierung, genau wie die Routen des SABnzbd-Endpunkts. Behandle die URL wie ein Passwort: Die erzeugten Wiedergabelinks enthalten deine Indexer-API-Keys, und wer die URL besitzt, kann deine Indexer-Zugriffe und deine Verbindungen zum News-Server nutzen.
 
 ## Installation auf einem anderen Gerät {#installing-it-on-another-device}
 

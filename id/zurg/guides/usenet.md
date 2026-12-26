@@ -33,7 +33,7 @@ Panduan ini mencakup akun berita, NZB, mount, dan Plex.
 
 ## 1. Konfigurasikan akun news Anda {#1-configure-your-news-accounts}
 
-Setiap akun di zurg adalah satu entri di bawah `providers:`. Akun Usenet diautentikasi dengan kredensial server, bukan token API, jadi isinya memakai blok `nntp`, bukan `token`:
+Setiap akun di zurg adalah satu entri di bawah `providers:`. Akun Usenet melakukan autentikasi dengan kredensial server, bukan API token, jadi entrinya berisi blok `nntp` alih-alih `token`:
 
 ```yaml
 zurg: v1
@@ -49,7 +49,7 @@ providers:
       cache_size_mb: 512     # decoded articles held in memory, across all files
 ```
 
-Hanya itu saja. Tambahkan akun debrid di sebelahnya jika kamu punya:
+Hanya itu. Tambahkan akun debrid di sebelahnya jika Anda punya:
 
 ```yaml
 providers:
@@ -58,24 +58,24 @@ providers:
   - type: nzb
     nntp:
       host: news.example.com
-      ...
+      # port, tls, username, password and the rest
 ```
 
-| Kunci | Default | Catatan |
+| Key | Default | Keterangan |
 |---|---|---|
-| `host` | *(wajib)* | Server berita. Host yang kosong atau tidak ada akan menyebabkan error saat startup. |
+| `host` | *(wajib)* | Server berita. Host yang kosong atau tidak diisi menyebabkan error saat startup. |
 | `port` | `563` dengan TLS, `119` tanpa TLS | |
-| `tls` | `false` | Aktifkan. NNTP tanpa enkripsi mengirim password kamu dalam teks biasa, dan bacaanmu bisa dilihat siapa pun di jalurnya. |
+| `tls` | `false` | Aktifkan. NNTP tanpa enkripsi mengirim password Anda dalam bentuk teks biasa dan membuat semua aktivitas baca Anda bisa dilihat siapa pun yang berada di jalurnya. |
 | `username` / `password` | `""` | |
-| `connections` | `8` | **Atur ini sesuai kuota paket kamu.** Ini bukan batas laju yang perlu disetel rendah demi sopan santun: satu koneksi hanya membawa sebagian kecil throughput penyedia, dan zurg membaca sesuai angka ini. Terlalu rendah membuat streaming lambat; melebihi batas paket, dan server mulai menolak koneksi. |
-| `warm_connections` | `4` | Koneksi terautentikasi yang menganggur tetap terbuka supaya pembacaan tidak perlu menunggu dial. Satu dial memakan sekitar 0.8s untuk TCP, TLS, greeting, dan `AUTHINFO`. Tanpa batas bawah, biaya ini dibayar saat permintaan setelah setiap start dan setiap jeda sepi. Koneksi ini diambil dari `connections`, bukan tambahan. Paket menghitungnya sebagai koneksi terbuka, dan zurg menjaganya tetap hidup dengan `DATE` berkala, jadi batas bawahnya dibatasi oleh kuota. `-1` tidak menyimpan koneksi sama sekali, yang diinginkan paket yang ditagih berdasarkan waktu koneksi. `warm_connections` di level atas menetapkan default untuk akun yang tidak menyatakan nilainya sendiri. Lihat [koneksi hangat](../reference/config.md#warm-connections). |
+| `connections` | `8` | **Isi dengan jatah sesuai paket Anda.** Ini bukan batas laju yang perlu diisi rendah demi kesopanan: satu koneksi hanya membawa sebagian kecil throughput provider, dan zurg membaca sesuai angka ini. Jika terlalu rendah, streaming jadi lambat; jika melebihi batas paket, server mulai menolak koneksi. |
+| `warm_connections` | `4` | Koneksi yang sudah diautentikasi dan dibiarkan menganggur agar pembacaan tidak perlu menunggu proses dial. Satu dial memakan sekitar 0,8 detik untuk TCP, TLS, greeting, dan `AUTHINFO`. Tanpa batas minimum, biaya ini dibayarkan di jalur permintaan setelah setiap start dan setelah setiap periode sepi. Koneksi ini diambil dari `connections`, bukan tambahan — paket menghitungnya sebagai koneksi terbuka, dan zurg menjaganya tetap aktif dengan `DATE` berkala — jadi batas minimumnya dibatasi oleh jatah. `-1` tidak menyimpan koneksi sama sekali, yang dibutuhkan paket yang ditagih berdasarkan waktu koneksi. Pengaturan `warm_connections` di level atas menentukan default untuk akun yang tidak menyebutkan nilainya — lihat [warm connections](../reference/config.md#warm-connections). |
 | `cache_size_mb` | `512` | Data artikel yang sudah didekode dan disimpan di memori, dipakai bersama oleh semua file yang sedang dibaca, bukan per file. |
-| `servers` | `[]` | Akun berita tambahan. Lihat [Lebih dari satu penyedia Usenet](#more-than-one-usenet-provider). |
+| `servers` | `[]` | Akun berita tambahan — lihat [Lebih dari satu provider Usenet](#more-than-one-usenet-provider). |
 
-Dua aturan yang dicek oleh validator konfigurasi:
+Dua aturan yang diperiksa oleh validator konfigurasi:
 
-- **Hanya satu entri provider `nzb` yang aktif.** Dua entri akan sama-sama memindai direktori `nzbs/` yang sama dan menggandakan setiap rilis. Ini bukan batas jumlah *penyedia Usenet* yang bisa kamu pakai. Akun berita tambahan ditaruh di bawah `nntp.servers` milik satu entri itu, tempat mereka melayani pustaka yang sama, bukan membuat salinan kedua.
-- **`watchlist: true` tidak bisa menargetkannya.** Backend Usenet tidak bisa menambahkan konten, jadi ia tidak pernah bisa menjadi akun tempat penambahan watchlist Plex masuk.
+- **Hanya boleh ada satu entri provider `nzb` yang aktif.** Dua entri akan sama-sama memindai direktori `nzbs/` yang sama dan menggandakan setiap rilis. Ini bukan batas jumlah *provider Usenet* yang bisa Anda gunakan; akun berita tambahan ditaruh di bawah `nntp.servers` milik entri tunggal tersebut, tempat mereka melayani perpustakaan yang sama alih-alih menjadi salinan kedua.
+- **`watchlist: true` tidak bisa menargetkannya.** Backend Usenet tidak bisa menambahkan konten, jadi ia tidak pernah bisa menjadi akun tujuan penambahan watchlist Plex.
 
 ### Lebih dari satu penyedia Usenet {#more-than-one-usenet-provider}
 

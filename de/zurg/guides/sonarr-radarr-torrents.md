@@ -99,9 +99,9 @@ INFO  router.qbittorrent  qBittorrent: torrents are offered to alldebrid, in tha
 
 ## 2. Den API-Schlüssel finden {#2-find-the-api-key}
 
-Der API-Key ist die gesamte Authentifizierung für diesen Endpunkt. Hol ihn dir also einmal richtig und veröffentliche ihn nirgendwo.
+Der API-Schlüssel öffnet diesen Endpunkt, und das tun auch Benutzername und Passwort des Dashboards, sobald du sie setzt. Trag ihn deshalb einmal richtig ein und füge ihn nirgends öffentlich ein.
 
-**Wenn du `api_key` leer gelassen hast**, hat zurg beim ersten Start einen erzeugt und in `data/qbittorrent-apikey` geschrieben:
+**Wenn du `api_key` leer gelassen hast**, hat zurg beim ersten Start selbst einen erzeugt und in `data/qbittorrent-apikey` geschrieben:
 
 ```bash
 $ cat data/qbittorrent-apikey
@@ -109,17 +109,17 @@ fedcba9876543210fedcba9876543210
 
 ```
 
-Beispielhafter Key, deiner wird anders aussehen. Die Datei bleibt auch nach Neustarts erhalten, der Key bleibt also gleich, sobald er erzeugt wurde.
+Beispielschlüssel, deiner wird anders aussehen. Die Datei bleibt beim Neustart erhalten, der Schlüssel bleibt also nach der Erzeugung stabil.
 
-**Wenn du `api_key` selbst gesetzt hast**, steht er in `config.yml`, und es wird keine Datei geschrieben.
+**Wenn du `api_key` selbst gesetzt hast**, steht er in `config.yml` und es wird keine Datei geschrieben.
 
-**Dieser Endpunkt liegt außerhalb der Basic-Auth von zurg.** Die \*arrs melden sich bei einem Download-Client auf dessen eigene Weise an. Ihre HTTP-Schicht macht aus einem Basic-Auth-401 aber nur „unable to connect“, ohne jeden brauchbaren Hinweis. Deshalb nimmt zurg `/api/v2` bewusst davon aus. Der API-Key ist die einzige Sperre. Behandle den Port wie den Rest von zurg: nur in einem vertrauenswürdigen Netzwerk oder hinter etwas, das ihn schützt.
+**Dieser Endpunkt liegt außerhalb der Basisauthentifizierung von zurg.** Die \*arrs melden sich bei einem Download-Client auf dessen eigene Weise an, und ihre HTTP-Schicht macht aus einem Basic-Auth-401 die Meldung „unable to connect“, mit der man nichts anfangen kann. Deshalb nimmt zurg `/api/v2` bewusst davon aus. Der API-Schlüssel ist die einzige Sperre. Behandle den Port wie den Rest von zurg: nur in einem vertrauenswürdigen Netzwerk oder hinter etwas, das ihn schützt.
 
-Es gibt drei Möglichkeiten, den Key zu übergeben. Alle werden akzeptiert:
+Es gibt drei Möglichkeiten, den Schlüssel zu übergeben, alle werden akzeptiert:
 
-- **`Authorization: Bearer <key>`**: Das sendet der Client, wenn du sein Feld **API Key** ausfüllst. Das ist die empfohlene Variante, weil sie die Anmeldung komplett überspringt.
-- **Der Key als Passwort** bei `auth/login`, mit einem beliebigen Benutzernamen. Nimm das, wenn du lieber die Felder Username und Password ausfüllst.
-- **Benutzername und Passwort des zurg-Dashboards**, falls `username:` und `password:` in `config.yml` gesetzt sind.
+- **`Authorization: Bearer <key>`**: Das sendet der Client, sobald sein Feld **API Key** ausgefüllt ist. Das ist die empfohlene Variante, sie umgeht die Anmeldung komplett.
+- **Der Schlüssel als Passwort** bei `auth/login`, mit einem beliebigen Benutzernamen. Nimm das, wenn du lieber Username und Password ausfüllen möchtest.
+- **Benutzername und Passwort des zurg-eigenen Dashboards**, falls `username:` und `password:` in `config.yml` gesetzt sind.
 
 ## 3. Prüfen, ob er antwortet {#3-prove-it-answers}
 
@@ -594,17 +594,17 @@ Um andere Listen zu verfolgen, etwa eine Genre-Liste, siehe [Listen in Sonarr & 
 
 ## Wenn der Import kopiert statt verschiebt {#if-the-import-copies-instead-of-moving}
 
-Alles weiter oben hängt davon ab, dass der Import ein **Umbenennen** ist. Zwei Dinge entscheiden das. Das eine ist, wie der Container das Mount erreicht. Nur du kannst das ändern. Ein Speicherpfad und Root-Ordner auf zwei Volumes kopieren jeden Import, egal was sonst eingestellt ist. [Schritt 8](#8-if-your-arr-is-in-docker) erklärt das. Das andere ist eine Einstellung im \*arr.
+Alles oben hängt davon ab, dass der Import ein **Verschieben** (rename) ist. Zwei Dinge entscheiden darüber. Das eine ist, wie der Container den Mount erreicht, und das kannst nur du ändern. Ein Speicherpfad und Root-Ordner auf zwei Volumes führen dazu, dass jeder Import kopiert wird, egal was sonst eingestellt ist. [Schritt 8](#8-if-your-arr-is-in-docker) beschreibt das. Das andere ist eine Einstellung im \*arr.
 
-Der Client verschiebt eine importierte Datei nur, wenn er glaubt, dass er den Download danach gefahrlos löschen darf. Dafür müssen drei Dinge gleichzeitig stimmen: **Remove Completed** ist an, ein fertiger und pausierter Torrent, und ein Seed-Limit, das der Client als erreicht erkennt. zurg meldet die letzten beiden genau so, wie sie sein müssen. Jeder fertige Torrent kommt pausiert zurück, mit Ratio 0 bei einem Ratio-Limit von 0. **Remove Completed** ist die Einstellung, die bei dir liegt.
+Der Client verschiebt eine importierte Datei nur dann, wenn er davon ausgeht, dass er den Download hinterher entfernen darf. Dafür müssen drei Dinge gleichzeitig zutreffen: **Remove Completed** ist aktiviert, ein fertiger und pausierter Torrent liegt vor, und ein Seed-Limit ist erreicht, das der Client sehen kann. zurg meldet die letzten beiden genau so, wie sie sein müssen: Jeder fertige Torrent kommt pausiert zurück, mit Ratio 0 bei einem Ratio-Limit von 0. **Remove Completed** ist die Einstellung, die du selbst setzen musst.
 
-Ohne diese Option kopiert der Client stattdessen. Und auf einem Debrid-Mount bedeutet eine Kopie, dass jedes Byte des Releases über das Netzwerk gelesen und auf die lokale Platte geschrieben wird. Aus dem Release in Schritt 9 würde so aus einem Umbenennen, das nichts verschoben hat, ein 17 GiB großer Download, nur um eine Datei zu importieren, die schon da war.
+Ist sie ausgeschaltet, kopiert der Client stattdessen. Bei einem Debrid-Mount bedeutet eine Kopie, dass jedes Byte des Releases über das Netzwerk gelesen und auf die lokale Festplatte geschrieben wird. Aus dem Verschieben in Schritt 9, bei dem nichts bewegt wurde, würde so ein Download von 17 GiB, um eine Datei zu importieren, die schon vorhanden war.
 
-**zurg schaltet es wieder ein**, wenn es den API-Key des \*arr hat. Das geht entweder über eine [Radarr- oder Sonarr-Quelle](acquisition.md) (eine mit `enabled: false` reicht) oder über den Banner im Dashboard, der danach fragt. Es prüft beim Start, alle zehn Minuten und wenn der \*arr zum ersten Mal zurg aufruft. Dann schaltet es **Remove Completed** über die eigene API des \*arr ein. Ein Client, der seinen eigenen **Test** nicht besteht, lässt sich nicht ändern. zurg behält dann eine Warnung mit dem Grund.
+**zurg schaltet die Einstellung wieder ein**, sobald es den API-Key des \*arr hat. Das geschieht über eine [Radarr- oder Sonarr-Quelle](acquisition.md) (eine mit `enabled: false` reicht) oder über das Banner im Dashboard, das danach fragt. zurg prüft beim Start, alle zehn Minuten und wenn der \*arr zum ersten Mal zurg anspricht, und aktiviert **Remove Completed** über die API des \*arr selbst. Ein Client, der seinen eigenen **Test** nicht besteht, lässt sich nicht ändern, und zurg behält dann eine Warnung mit dem Grund.
 
-**Der \*arr sagt nicht, ob kopiert wurde.** Der Import wird in beiden Fällen als erfolgreich gemeldet. Ein Verschieben erkennst du an einer Zeile `MOVE __magic__` im Log von zurg. Eine Kopie über das eigene Mount von zurg landet in `data/local`. zurg findet sie dort innerhalb von etwa zwei Minuten, macht daraus wieder eine Platzierung, löscht die Kopie und loggt `A client copied …` mit einem Banner im Dashboard. Eine Kopie über ein eigenes Mount ist ein `PUT` mit der vollen Bytezahl des Releases, und das lehnt zurg ab. Den Download, den die Kopie gekostet hat, kann man nicht zurückholen.
+**Im \*arr steht nicht, ob kopiert wurde.** Der Import wird in beiden Fällen als erfolgreich gemeldet. Ein Verschieben erzeugt eine einzige Zeile `MOVE __magic__` im Log von zurg. Eine Kopie über den eigenen Mount von zurg landet in `data/local`. Ist sie größer als `magic.sidecar_max_mb`, findet zurg sie dort innerhalb von etwa zwei Minuten, macht daraus wieder eine Platzierung, löscht die Kopie und schreibt `A client copied …` ins Log, zusätzlich mit einem Banner im Dashboard. [Manche Kopien bleiben bestehen](magic.md#copies-an-arr-made-instead-of-moving), etwa eine Kopie einer Datei, die du bereits platziert hattest. Eine Kopie über einen Mount, den du selbst eingerichtet hast, ist ein `PUT` mit der vollen Byte-Anzahl des Releases. zurg übernimmt sie, schreibt sie nach `data/local` und macht daraus auf die gleiche Weise wieder eine Platzierung. Den Download, den die Kopie gekostet hat, kann man allerdings nicht zurückholen.
 
-**Use Hardlinks instead of Copy** ist kein Ersatz. Der Client schaut sich diese Option erst an, nachdem er sich schon fürs Kopieren entschieden hat. Deshalb kann sie eine Kopie nicht in ein Verschieben umwandeln.
+**Use Hardlinks instead of Copy** ist kein Ersatz. Der Client berücksichtigt diese Option erst, wenn er bereits entschieden hat zu kopieren. Damit kann sie eine Kopie nicht in ein Verschieben umwandeln.
 
 ## Timeouts und der Cached-only-Modus {#timeouts-and-cached-only-mode}
 

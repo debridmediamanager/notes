@@ -533,6 +533,26 @@ curl.exe -s -G "http://$ZURG/api" `
 
 Discord で Usenet での方法を尋ねてくれた **.telmen** に感謝します。
 
+### または ブラウザ拡張機能 (NZB Unity) から {#or-from-a-browser-extension-nzb-unity}
+
+NZB Unityは、NZBGeekなどのインデクサーのページからNZBをSABnzbdに送ります。NZB Unityは自身の拡張機能のオリジンからAPIを呼び出すため、zurgがそのオリジンを許可しない限り、ブラウザはzurgの応答を拡張機能から隠してしまいます。許可するまでは、取得の要求はzurgに届きますが、拡張機能は失敗と報告し、キューを読み取れません。
+
+インストールした拡張機能のオリジンを`sabnzbd.cors_origins`に設定し、zurgを再起動してください:
+
+```yaml
+sabnzbd:
+  enabled: true
+  cors_origins:
+    - chrome-extension://mpejfoghnejnbfkpbiafklkmlhebkapb   # NZB Unity from the Chrome Web Store
+    - moz-extension://<uuid>                                # Firefox: this install's Internal UUID
+```
+
+- **Chrome:** オリジンは`chrome-extension://`に拡張機能のIDを続けたものです。IDは開発者モードをオンにした状態で`chrome://extensions`に表示されます。上記のIDはNZB UnityのChrome Web Storeのページのものです。
+- **Firefox:** インストールごとに固有のUUIDが割り当てられます。`about:debugging#/runtime/this-firefox`を開き、NZB Unityを見つけて**Internal UUID**をコピーしてください。UUIDだけを書くと`moz-extension://<uuid>`として扱われます。拡張機能を再インストールすると、UUIDは新しくなります。
+- **NZB Unityでは、**ダウンローダーのURLを`http://<zurg>:9999/api`(または`/sabnzbd/api`)に、APIキーをzurgのSABnzbdキーに設定してください。URLにユーザー名とパスワードは含めないでください。
+
+許可されるのは正確な拡張機能のオリジンだけです。zurgはウェブサイト、`*`、ワイルドカードを受け付けず、それぞれについて警告をログに出力します。この設定は、どの拡張機能がzurgの応答を読めるかを決めるものです。誰に応答するかはAPIキーが決めます。NZB Unityがリンクとして送る取得(`addurl`、NZBGeekで行われる方式)は動作します。NZB Unityが自分でNZBファイルをアップロードする方式(`addfile`)のサイトは動作しません。zurgは、別のサイトからブラウザが送る書き込みをすべて拒否するためです。
+
 ## zurg 側から様子を見る {#watching-from-zurgs-side}
 
 `/magic/` ページには、エンドポイントに渡されたすべての NZB が一覧表示されます。Sonarr と Radarr は取得したジョブを削除しますが、その記録は削除後 1 週間残ります。そのため、ポーリングと削除が競合しても同じ応答になります。**Failed** や **Stuck**（1 時間以上キューに残っているジョブ）で、どのクライアントも削除しないものは、たとえば zurg をダウンロードクライアントとして使うのをやめた後などに、ここで **Clear** ボタンを長押しすればクリアできます。クリアすると、インポートがまだ使っていない限り、その NZB も削除されます。

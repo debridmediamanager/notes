@@ -534,6 +534,26 @@ Mesuré le 2026-10-10 avec Radarr 6.3, en utilisant `addfile` et `addurl`, y com
 
 Merci à **.telmen** sur Discord d'avoir demandé comment faire cela avec Usenet.
 
+### Ou depuis une extension de navigateur (NZB Unity) {#or-from-a-browser-extension-nzb-unity}
+
+NZB Unity envoie les NZB depuis les pages des indexeurs, comme celle de NZBGeek, vers un SABnzbd. Il appelle l'API depuis sa propre origine d'extension, donc le navigateur masque les réponses de zurg à moins que zurg n'indique explicitement cette origine. Tant que vous ne l'avez pas fait, un envoi arrive toujours jusqu'à zurg, mais l'extension le signale comme échoué et ne peut pas lire la file d'attente.
+
+Indiquez l'origine de l'extension de votre installation sous `sabnzbd.cors_origins`, puis redémarrez zurg :
+
+```yaml
+sabnzbd:
+  enabled: true
+  cors_origins:
+    - chrome-extension://mpejfoghnejnbfkpbiafklkmlhebkapb   # NZB Unity from the Chrome Web Store
+    - moz-extension://<uuid>                                # Firefox: this install's Internal UUID
+```
+
+- **Chrome :** l'origine est `chrome-extension://` suivi de l'ID de l'extension, visible sur `chrome://extensions` avec le mode développeur activé. L'ID ci-dessus est celui de la fiche NZB Unity sur le Chrome Web Store.
+- **Firefox :** chaque installation reçoit son propre UUID. Ouvrez `about:debugging#/runtime/this-firefox`, repérez NZB Unity et copiez son **Internal UUID**. Un UUID seul est interprété comme `moz-extension://<uuid>`. Réinstaller l'extension lui attribue un nouvel UUID.
+- **Dans NZB Unity,** réglez l'URL du téléchargeur sur `http://<zurg>:9999/api` (ou `/sabnzbd/api`) et la clé API sur la clé SABnzbd de zurg. Ne mettez pas le nom d'utilisateur ni le mot de passe dans l'URL.
+
+Seules les origines d'extension exactes sont acceptées. zurg ignore les sites web, le `*` et les jokers, et consigne un avertissement pour chacun d'eux. Ce réglage détermine quelle extension peut lire les réponses de zurg ; c'est toujours la clé API qui détermine à qui l'on répond. Les envois que NZB Unity transmet sous forme de lien (`addurl`, ce qu'il fait sur NZBGeek) fonctionnent. Les sites où il envoie lui-même le fichier NZB (`addfile`) ne fonctionnent pas, car zurg refuse toute écriture émise par un navigateur depuis un autre site.
+
 ## Suivre les choses du côté de zurg {#watching-from-zurgs-side}
 
 La page `/magic/` de zurg liste chaque NZB qui a déjà été envoyé à l'endpoint. Sonarr et Radarr suppriment les jobs qu'ils ont récupérés, et l'enregistrement est conservé une semaine après, pour qu'un poll qui arrive en même temps qu'une suppression réponde toujours la même chose. Un job **Failed** ou **Stuck** (en file d'attente depuis plus d'une heure) qu'aucun client ne supprimera jamais, par exemple après avoir arrêté d'utiliser zurg comme client de téléchargement, peut être nettoyé ici en maintenant son bouton **Clear** enfoncé. Le nettoyage d'un job supprime son NZB, sauf si un import l'utilise encore.

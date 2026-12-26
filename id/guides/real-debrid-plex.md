@@ -54,17 +54,17 @@ Setelah itu zurg akan meminta Plex untuk memindai setiap folder yang berubah. zu
 
 ## Ketika ada yang salah {#when-something-is-wrong}
 
-| Yang kamu lihat | Yang harus dilakukan |
+| Yang Anda lihat | Yang harus dilakukan |
 |---|---|
-| Plex tidak menemukan apa pun, atau folder zurg kosong | zurg masih membaca akunmu. Tunggu sampai `http://localhost:9999/ready` menampilkan `ready`, lalu pindai lagi di Plex. |
-| Di Windows tidak ada drive `Z:`, atau Plex tidak bisa menemukan `Z:\movies` | `Z:` hanya ada di sesi desktop Windows kamu, dan installer zurg menjalankan zurg di sana saat kamu login. PowerShell yang dibuka sebagai administrator juga tidak bisa melihatnya. [Saat ada yang salah di Windows](../zurg/setup/windows.md#when-something-is-wrong) membahas tiap kasus. |
-| Di Linux, Plex melihat folder kosong atau tidak bisa membukanya, dan `./zurg doctor` menampilkan `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex berjalan dengan user yang berbeda dari zurg. Izinkan user lain dengan <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code>, lalu jalankan `./zurg service restart` di folder zurg. |
-| Di Docker, library Plex jadi kosong setelah zurg restart, dan `docker exec plex ls /zurg_mnt/zurg` menampilkan `Transport endpoint is not connected` | Berikan folder zurg ke container Plex dengan `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [Satu file Docker Compose](../zurg/guides/docker-compose.md) sudah memuatnya. |
-| Hal baru muncul di folder zurg tapi tidak di Plex | Lakukan langkah 4. Sampai itu selesai, tekan **Scan Library Files** pada library di Plex. |
-| zurg menampilkan `bad_token` | Token Real-Debrid salah atau terpotong. [Token API Real-Debrid kamu](real-debrid-api-token.md#when-something-is-wrong) punya perbaikannya. |
-| Disk kamu penuh | zurg menyimpan salinan dari apa yang kamu putar, sampai 256G secara default. Batasi dengan cara di [Menjaga cache tetap kecil](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) atau [Disk yang dipakai mount](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
+| Plex tidak menemukan apa pun, atau folder zurg kosong | zurg masih membaca akun Anda. Tunggu sampai `http://localhost:9999/ready` menampilkan `ready`, lalu pindai lagi di Plex. |
+| Di Windows tidak ada drive `Z:`, atau Plex tidak bisa menemukan `Z:\movies` | `Z:` milik sesi desktop Windows Anda, dan installer zurg menjalankan zurg di sana saat Anda login. PowerShell yang dibuka sebagai administrator juga tidak melihatnya. [Saat ada masalah di Windows](../zurg/setup/windows.md#when-something-is-wrong) membahas setiap kasus. |
+| Di Linux, Plex melihat folder kosong atau tidak bisa membukanya, dan `./zurg doctor` menampilkan `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex berjalan sebagai pengguna yang berbeda dari zurg. Izinkan pengguna lain dengan <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code>, lalu jalankan `./zurg service restart` di folder zurg. |
+| Di Docker, pustaka Plex menjadi kosong setelah zurg restart, dan `docker exec plex ls /zurg_mnt/zurg` menampilkan `Transport endpoint is not connected` | Berikan folder zurg ke container Plex dengan `rslave`: `/zurg_mnt:/zurg_mnt:rslave`. [Satu file Docker Compose](../zurg/guides/docker-compose.md) sudah memuatnya. |
+| Hal baru muncul di folder zurg tetapi tidak di Plex | Lakukan langkah 4. Sampai saat itu, tekan **Scan Library Files** pada pustaka di Plex. |
+| zurg menampilkan `bad_token` | Token Real-Debrid salah atau terpotong. [Token API Real-Debrid Anda](real-debrid-api-token.md#when-something-is-wrong) berisi solusinya. |
+| Disk Anda penuh | zurg menyimpan salinan dari apa yang Anda putar, hingga 20G secara default. Batasi seperti yang ditunjukkan di [Menjaga cache tetap kecil](../zurg/setup/windows.md#keeping-the-cache-small) (Windows) atau [Disk yang digunakan mount](../zurg/setup/linux.md#disk-the-mount-uses) (Linux). |
 
-Masih buntu? Tanya di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Meminta bantuan](remote-help.md) menjelaskan apa saja yang perlu disertakan.
+Masih buntu? Tanyakan di forum **zurg-support** di [Discord](https://discord.com/invite/7u4YjMThXP). [Mendapatkan bantuan](remote-help.md) menjelaskan apa yang perlu disertakan.
 
 ## Pertanyaan {#questions}
 

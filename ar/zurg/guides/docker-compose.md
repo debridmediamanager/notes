@@ -120,22 +120,22 @@ docker compose up -d
 
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 
-`docker compose logs --tail=100 zurg` (أو `plex`، `rex`) يعرض آخر ما قالته الحاوية.
+`docker compose logs --tail=100 zurg` (أو `plex`، أو `rex`) يُظهر آخر ما قالته الحاوية.
 
-| ما تراه | ما الذي يجب فعله |
+| ما تراه | ما الذي تفعله |
 |---|---|
-| المثبِّت يقول `Host-visible Docker mounts require a Linux host. Use the binary installer on macOS or Windows.` | أنت على جهاز Mac أو Windows. ثبّت zurg باستخدام [مثبّت Windows](../setup/windows.md) أو [مثبّت macOS](../setup/macos.md) بدلاً من ذلك. |
-| `Error response from daemon: error from registry: unauthorized` عندما يسحب Docker صورة zurg | هذا الجهاز غير مسجّل الدخول إلى سجل حزم GitHub بحساب له صلاحية الوصول إلى zurg. ادعم المشروع عبر [gatekeeper](https://gatekeeper.debridmediamanager.com/)، ثم شغّل المثبّت مرة أخرى. لتسجيل الدخول يدوياً، راجع [إعداد Docker لـ zurg](../setup/docker.md#1-install-docker-and-unlock-the-image): يحتاج الرمز إلى الصلاحيتين `read:packages` و`repo`. |
-| `path /zurg_mnt is mounted on ... but it is not a shared mount` | المسار `/zurg_mnt` غير مُشارَك بعد. شغّل `sudo mount --bind /zurg_mnt /zurg_mnt` ثم `sudo mount --make-rshared /zurg_mnt`، ثم `docker compose up -d`. المثبّت يجعل هذا الإعداد دائماً بعد إعادة التشغيل؛ يدوياً، راجع [الخطوة 7 من إعداد Docker لـ zurg](../setup/docker.md#7-make-the-shared-parent-survive-reboots). |
-| `zurg` يستمر في إعادة التشغيل، وينتهي سجله بـ `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` و`mapping key "..." already defined` | هذا الإعداد موجود مرتين في ملف إعدادات zurg. شغّل `sudo nano ~/zurg/config.yml`، واحذف أحد السطرين اللذين تذكرهما الرسالة، ثم احفظ، وشغّل `docker compose restart zurg`. |
-| سجل zurg يقول `Mount verification failed: mount verification timeout: /zurg_mnt/zurg/version.txt not accessible after 60 attempts -- you appear to be running inside Docker, mount a parent directory with rshared propagation` | مجلدات zurg لم تظهر. تأكد أن سطر الـ volume في zurg هو `/zurg_mnt:/zurg_mnt:rshared`، أي المجلد الأب وليس `/zurg_mnt/zurg`، وأن `/zurg_mnt` مُشارَك (الصف الذي فوق). يحتوي [المجلد فارغ](../setup/docker.md#mount-is-empty) على فحوصات إضافية. |
-| مكتبات Plex تصبح فارغة بعد إعادة تشغيل zurg، ويقول `docker exec plex ls /zurg_mnt/zurg` إن `cannot access '/zurg_mnt/zurg': Transport endpoint is not connected` | سطر الـ volume الخاص بـ Plex ينقصه `rslave`. يجب أن يكون `/zurg_mnt:/zurg_mnt:rslave`. صحّحه ثم شغّل `docker compose up -d`. |
-| rex يتوقف مع `rex: cannot bind 0.0.0.0:32400: Address already in use (os error 98) (another rex or Plex on this port? --port picks another)` | Plex Media Server يستخدم المنفذ 32400 أصلاً. أبقِ `command: --port 32500` في rex. |
-| `/zurg_mnt/zurg/movies` فارغ، أو يقول `Input/output error`، مباشرة بعد البدء | zurg ما زال يقرأ حسابك. يطبع `curl http://localhost:9999/ready` كلمة `ready` عندما ينتهي. لا تعيد تشغيل zurg في هذه الأثناء، فذلك يبدأ القراءة من جديد. |
-| العناوين تظهر في rex لكن لا شيء يُشغَّل | الصف `upstream failed` في [rex مع zurg، عند وجود مشكلة](../../rex/with-zurg.md#when-something-is-wrong) يفحص ما إذا كان rex يستطيع الوصول إلى zurg. |
-| القرص يمتلئ | يحتفظ zurg بنسخة مما تم تشغيله في `~/zurg/data/rclone-cache`، حتى 256G افتراضياً. يوضح [ما الذي يوجد أين](../setup/docker.md#what-lives-where) كيفية تحديد الحد الأقصى. |
+| يقول المثبّت `Host-visible Docker mounts require a Linux host. Use the binary installer on macOS or Windows.` | أنت على جهاز Mac أو Windows. ثبّت zurg باستخدام [مثبّت Windows](../setup/windows.md) أو [مثبّت macOS](../setup/macos.md) بدلاً من ذلك. |
+| `Error response from daemon: error from registry: unauthorized` عند سحب Docker لصورة zurg | هذا الجهاز غير مسجّل الدخول إلى سجل حزم GitHub بحساب له صلاحية الوصول إلى zurg. ادعم المشروع عبر [gatekeeper](https://gatekeeper.debridmediamanager.com/)، ثم شغّل المثبّت مرة أخرى. لتسجيل الدخول يدوياً، راجع [إعداد zurg على Docker](../setup/docker.md#1-install-docker-and-unlock-the-image): يحتاج الرمز إلى الصلاحيتين `read:packages` و`repo`. |
+| `path /zurg_mnt is mounted on ... but it is not a shared mount` | المسار `/zurg_mnt` ليس مشتركاً بعد. شغّل `sudo mount --bind /zurg_mnt /zurg_mnt` ثم `sudo mount --make-rshared /zurg_mnt`، ثم `docker compose up -d`. يجعل المثبّت هذا الإعداد دائماً بعد إعادة التشغيل؛ وإن أردت فعله يدوياً، راجع [الخطوة 7 من إعداد zurg على Docker](../setup/docker.md#7-make-the-shared-parent-survive-reboots). |
+| يُعيد `zurg` التشغيل باستمرار، وينتهي سجله بـ `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` و`mapping key "..." already defined` | هذا الإعداد مكتوب مرتين في ملف إعدادات zurg. شغّل `sudo nano ~/zurg/config.yml`، واحذف أحد السطرين اللذين يذكرهما الخطأ، ثم احفظ، وشغّل `docker compose restart zurg`. |
+| يقول سجل zurg `Mount verification failed: mount verification timeout: /zurg_mnt/zurg/version.txt not accessible after 60 attempts -- you appear to be running inside Docker, mount a parent directory with rshared propagation` | لم تظهر مجلدات zurg. تحقّق من أن سطر الحجم الخاص بـ zurg هو `/zurg_mnt:/zurg_mnt:rshared`، أي المجلد الأب وليس `/zurg_mnt/zurg`، وأن `/zurg_mnt` مشترك (الصف أعلاه). تتضمن صفحة [المجلد فارغ](../setup/docker.md#mount-is-empty) فحوصات إضافية. |
+| تصبح مكتبات Plex فارغة بعد إعادة تشغيل zurg، ويقول `docker exec plex ls /zurg_mnt/zurg` إن `cannot access '/zurg_mnt/zurg': Transport endpoint is not connected` | سطر الحجم الخاص بـ Plex يفتقد `rslave`. يجب أن يكون `/zurg_mnt:/zurg_mnt:rslave`. صحّحه ثم شغّل `docker compose up -d`. |
+| يتوقف rex مع `rex: cannot bind 0.0.0.0:32400: Address already in use (os error 98) (another rex or Plex on this port? --port picks another)` | يستخدم Plex Media Server المنفذ 32400 بالفعل. أبقِ `command: --port 32500` في إعداد rex. |
+| يكون `/zurg_mnt/zurg/movies` فارغاً، أو يقول `Input/output error`، مباشرة بعد بدء التشغيل | لا يزال zurg يقرأ حسابك. يطبع `curl http://localhost:9999/ready` كلمة `ready` عند الانتهاء. لا تُعد تشغيل zurg في هذه الأثناء، فذلك يبدأ القراءة من جديد. |
+| تظهر العناوين في rex ولا شيء يُشغَّل | يتحقق الصف `upstream failed` في قسم «عندما يحدث خطأ ما» من [rex مع zurg](../../rex/with-zurg.md#when-something-is-wrong) مما إذا كان rex يستطيع الوصول إلى zurg. |
+| امتلأ القرص | يحتفظ zurg بنسخة مما تم تشغيله في `~/zurg/data/rclone-cache`، حتى 20G افتراضياً. يوضح [ما الذي يوجد أين](../setup/docker.md#what-lives-where) كيفية تحديد حجمه الأقصى. |
 
-ما زلت عالقاً؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [الحصول على المساعدة](../../guides/remote-help.md) ما الذي يجب تضمينه.
+ما زلت عالقاً؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [طلب المساعدة](../../guides/remote-help.md) ما الذي يجب إرفاقه.
 
 ## أسئلة {#questions}
 

@@ -99,9 +99,9 @@ INFO  router.qbittorrent  qBittorrent: torrents are offered to alldebrid, in tha
 
 ## 2. Encontre a chave de API {#2-find-the-api-key}
 
-A chave de API é toda a autenticação deste endpoint, então configure-a certo de primeira e não a cole em lugar nenhum público.
+A chave de API abre este endpoint, e o mesmo vale para o usuário e a senha do painel quando você os define. Então acerte isso de uma vez e não a cole em lugar público.
 
-**Se você deixou `api_key` vazio**, o zurg gerou uma na primeira inicialização e a gravou em `data/qbittorrent-apikey`:
+**Se você deixou `api_key` vazio**, o zurg gerou uma na primeira inicialização e gravou em `data/qbittorrent-apikey`:
 
 ```bash
 $ cat data/qbittorrent-apikey
@@ -109,17 +109,17 @@ fedcba9876543210fedcba9876543210
 
 ```
 
-Chave ilustrativa — a sua será diferente. O arquivo sobrevive a reinicializações, então a chave continua a mesma depois de gerada.
+Chave ilustrativa. A sua será diferente. O arquivo sobrevive a reinicializações, então a chave continua a mesma depois de gerada.
 
-**Se você definiu `api_key` manualmente**, ela está em `config.yml` e nenhum arquivo é gravado.
+**Se você definiu `api_key` manualmente**, ela está em `config.yml` e nenhum arquivo é criado.
 
-**Este endpoint fica fora da autenticação básica do zurg.** Os \*arrs se autenticam em um cliente de download do jeito próprio do cliente, e a camada HTTP deles transforma um 401 de autenticação básica em "unable to connect", sem nenhuma informação útil. Por isso o zurg deixa `/api/v2` de fora de propósito. A chave de API é o único portão. Trate a porta como o resto do zurg: em uma rede confiável, ou atrás de algo que seja.
+**Este endpoint fica fora da autenticação básica do zurg.** Os \*arrs se autenticam em um cliente de download do jeito próprio do cliente, e a camada HTTP deles transforma um 401 da autenticação básica em "unable to connect", sem nenhuma informação útil. Por isso o zurg deixa `/api/v2` de fora de propósito. A chave de API é a única barreira. Trate a porta como o resto do zurg: em uma rede confiável, ou atrás de algo que faça essa função.
 
 Três formas de apresentar a chave, todas aceitas:
 
-- **`Authorization: Bearer <key>`** — o que o cliente envia quando o campo **API Key** está preenchido. Esta é a recomendada; ela dispensa o login por completo.
-- **A chave como senha** em `auth/login`, com qualquer nome de usuário. Use isso se preferir preencher Username e Password.
-- **Usuário e senha do próprio dashboard do zurg**, se `username:` e `password:` estiverem definidos em `config.yml`.
+- **`Authorization: Bearer <key>`**: é o que o cliente envia quando o campo **API Key** está preenchido. É a recomendada, porque pula o login por completo.
+- **A chave como senha** no `auth/login`, com qualquer nome de usuário. Use se preferir preencher Username e Password.
+- **Usuário e senha do próprio painel do zurg**, se `username:` e `password:` estiverem definidos em `config.yml`.
 
 ## 3. Confirme que ela responde {#3-prove-it-answers}
 
@@ -593,17 +593,17 @@ Para seguir outras listas, como uma lista por gênero, veja [Listas no Sonarr e 
 
 ## Se a importação copiar em vez de mover {#if-the-import-copies-instead-of-moving}
 
-Tudo acima depende de a importação ser um **rename** (renomear). Duas coisas decidem isso. Uma é como o container chega ao mount, e só você pode mudar isso. Um caminho de salvamento e as pastas raiz em dois volumes fazem uma cópia de cada importação, não importa o que mais esteja configurado. O [Passo 8](#8-if-your-arr-is-in-docker) explica. A outra é uma configuração no \*arr.
+Tudo acima depende de a importação ser um **rename** (renomeação). Duas coisas decidem isso. Uma é como o container alcança o mount, algo que só você pode mudar. Um caminho de salvamento e as pastas raiz em dois volumes fazem toda importação virar cópia, não importa o resto da configuração. A [etapa 8](#8-if-your-arr-is-in-docker) cobre isso. A outra é uma configuração no \*arr.
 
-O cliente só move um arquivo importado quando acredita que pode remover o download depois, o que exige três coisas ao mesmo tempo: **Remove Completed** ligado, um torrent finalizado e pausado, e um limite de seed que ele consegue ver como atingido. O zurg informa os dois últimos exatamente como precisam ser: todo torrent concluído volta pausado, com ratio 0 contra um limite de ratio 0. **Remove Completed** é a que cabe a você.
+O cliente só move um arquivo importado quando acredita que pode remover o download depois, o que exige três coisas ao mesmo tempo: **Remove Completed** ligado, um torrent finalizado e pausado, e um limite de seed que ele consegue ver que foi atingido. O zurg informa exatamente as duas últimas como precisam estar: todo torrent concluído volta pausado, com ratio 0 contra um limite de ratio de 0. **Remove Completed** é a que cabe a você.
 
-Com ela desligada, o cliente copia. E, em um mount de debrid, copiar significa ler cada byte do release pela rede e gravá-lo no disco local. O release do passo 9 deixaria de ser um rename que não moveu nada e viraria um download de 17 GiB só para importar um arquivo que já estava lá.
+Com essa opção desligada, o cliente copia. E, em um mount de debrid, copiar significa ler todos os bytes do release de volta pela rede e gravá-los no disco local. O release da etapa 9 passaria de uma renomeação que não movia nada para um download de 17 GiB só para importar um arquivo que já estava lá.
 
-**O zurg liga a opção de novo** quando tem a API key do \*arr, por meio de uma [fonte Radarr ou Sonarr](acquisition.md) (basta uma com `enabled: false`) ou pelo banner do dashboard que pede a chave. Ele verifica na inicialização, a cada dez minutos e quando o \*arr chama o zurg pela primeira vez, e liga **Remove Completed** pela própria API do \*arr. Um cliente que falha no próprio **Test** não pode ser alterado, e o zurg mantém um aviso com o motivo.
+**O zurg liga a opção de volta** quando recebe a API key do \*arr, por meio de uma [fonte Radarr ou Sonarr](acquisition.md) (basta uma com `enabled: false`) ou pelo banner do painel que pede isso. Ele verifica na inicialização, a cada dez minutos e quando o \*arr chama o zurg pela primeira vez, e ativa **Remove Completed** pela própria API do \*arr. Um cliente que falha no próprio **Test** não pode ser alterado, e nesse caso o zurg mantém um aviso com o motivo.
 
-**O \*arr não informa se houve cópia.** A importação aparece como bem-sucedida de qualquer jeito. Um move aparece como uma linha `MOVE __magic__` no log do zurg. Uma cópia pelo mount próprio do zurg cai em `data/local`, e o zurg a encontra ali em cerca de dois minutos, transforma de volta em uma placement, apaga a cópia e registra `A client copied …` com um banner no dashboard. Uma cópia por um mount seu é um `PUT` com o número total de bytes do release, que o zurg recusa. O download que a cópia usou não tem como ser devolvido.
+**Nada no \*arr indica se houve cópia.** A importação é reportada como bem-sucedida nos dois casos. Uma movimentação aparece como uma linha `MOVE __magic__` no log do zurg. Uma cópia feita pelo próprio mount do zurg cai em `data/local`, e, quando é maior que `magic.sidecar_max_mb`, o zurg a encontra ali em cerca de dois minutos, a transforma de volta em uma colocação, apaga a cópia e registra `A client copied …`, com um banner no painel. [Algumas cópias permanecem](magic.md#copies-an-arr-made-instead-of-moving), como a de um arquivo que você já havia colocado. Uma cópia feita por um mount seu é um `PUT` com a contagem total de bytes do release; o zurg a aceita, grava em `data/local` e a transforma em colocação do mesmo jeito. O download que a cópia consumiu não pode ser devolvido.
 
-**Use Hardlinks instead of Copy** não substitui essa opção: o cliente só consulta essa configuração depois de já ter decidido copiar, então ela não consegue transformar uma cópia em um move.
+**Use Hardlinks instead of Copy** não substitui essa configuração: o cliente só consulta essa opção depois de já ter decidido copiar, então ela não consegue transformar uma cópia em movimentação.
 
 ## Timeouts e modo somente em cache {#timeouts-and-cached-only-mode}
 

@@ -54,17 +54,17 @@ Plex 不会察觉到 Real-Debrid 账户里新增了内容,zurg 可以告诉它�
 
 ## 出现问题时 {#when-something-is-wrong}
 
-| 你看到的情况 | 你该怎么做 |
+| 你看到的情况 | 该怎么做 |
 |---|---|
-| Plex 找不到任何东西，或者 zurg 的文件夹是空的 | zurg 还在读取你的账户。等到 `http://localhost:9999/ready` 显示 `ready`，然后在 Plex 里重新扫描。 |
-| 在 Windows 上没有 `Z:` 盘，或者 Plex 找不到 `Z:\movies` | `Z:` 属于你的 Windows 桌面会话，zurg 的安装程序会在你登录时在那里启动 zurg。以管理员身份打开的 PowerShell 也看不到它。[Windows 出问题时](../zurg/setup/windows.md#when-something-is-wrong)列出了每种情况的处理方法。 |
-| 在 Linux 上，Plex 看到的是空文件夹，或者打不开它，并且 `./zurg doctor` 提示 `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex 和 zurg 用的不是同一个用户。用 <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code> 允许其他用户访问，然后在 zurg 的文件夹里运行 `./zurg service restart`。 |
-| 在 Docker 里，zurg 重启后 Plex 的媒体库变空，并且 `docker exec plex ls /zurg_mnt/zurg` 提示 `Transport endpoint is not connected` | 用 `rslave` 把 zurg 的文件夹挂载给 Plex 的容器：`/zurg_mnt:/zurg_mnt:rslave`。[一个 Docker Compose 文件示例](../zurg/guides/docker-compose.md)里有这一项。 |
-| zurg 的文件夹里出现了新内容，但 Plex 里没有 | 执行第 4 步。在那之前，先在 Plex 里对该媒体库点击 **Scan Library Files**。 |
-| zurg 提示 `bad_token` | Real-Debrid 令牌不对，或者被截断了。[你的 Real-Debrid API 令牌](real-debrid-api-token.md#when-something-is-wrong)里有解决办法。 |
-| 你的磁盘被占满了 | zurg 会保存一份你播放过的内容的缓存，默认最多 256G。按照[控制缓存大小](../zurg/setup/windows.md#keeping-the-cache-small)（Windows）或[挂载点使用的磁盘](../zurg/setup/linux.md#disk-the-mount-uses)（Linux）中的说明进行限制。 |
+| Plex 找不到任何内容，或 zurg 的文件夹是空的 | zurg 仍在读取你的账户。等到 `http://localhost:9999/ready` 显示 `ready`，然后在 Plex 中重新扫描。 |
+| 在 Windows 上没有 `Z:` 盘，或 Plex 找不到 `Z:\movies` | `Z:` 属于你的 Windows 桌面会话，zurg 的安装程序会在你登录时在那里启动 zurg。以管理员身份打开的 PowerShell 也看不到它。[Windows 出问题时](../zurg/setup/windows.md#when-something-is-wrong)列出了每种情况的处理方法。 |
+| 在 Linux 上，Plex 看到的是空文件夹或无法打开它，并且 `./zurg doctor` 提示 `user_allow_other is not enabled in /etc/fuse.conf; the mount will be visible only to the zurg service user` | Plex 与 zurg 以不同的用户身份运行。用 <code>echo user_allow_other &#124; sudo tee -a /etc/fuse.conf</code> 允许其他用户访问，然后在 zurg 的文件夹中运行 `./zurg service restart`。 |
+| 在 Docker 中，zurg 重启后 Plex 的媒体库变空，并且 `docker exec plex ls /zurg_mnt/zurg` 显示 `Transport endpoint is not connected` | 用 `rslave` 把 zurg 的文件夹挂载给 Plex 的容器：`/zurg_mnt:/zurg_mnt:rslave`。[一个 Docker Compose 文件](../zurg/guides/docker-compose.md)里已经包含了这一项。 |
+| zurg 的文件夹里出现了新内容，但 Plex 里没有 | 做第 4 步。在那之前，请在 Plex 中对该媒体库点击 **Scan Library Files**。 |
+| zurg 显示 `bad_token` | Real-Debrid 令牌错误或被截断了。[你的 Real-Debrid API 令牌](real-debrid-api-token.md#when-something-is-wrong)里有修复方法。 |
+| 你的磁盘被占满 | zurg 会保留你播放过的内容的副本，默认最多 20G。按照[让缓存保持较小](../zurg/setup/windows.md#keeping-the-cache-small)（Windows）或[挂载点占用的磁盘](../zurg/setup/linux.md#disk-the-mount-uses)（Linux）的说明限制它的大小。 |
 
-还是解决不了？到 [Discord](https://discord.com/invite/7u4YjMThXP) 上的 **zurg-support** 论坛提问。[获取帮助](remote-help.md)里写了需要附上哪些信息。
+还是解决不了？请到 [Discord](https://discord.com/invite/7u4YjMThXP) 的 **zurg-support** 论坛提问。[获取帮助](remote-help.md)中说明了需要提供哪些信息。
 
 ## 常见问题 {#questions}
 

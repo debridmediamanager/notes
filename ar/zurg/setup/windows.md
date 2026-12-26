@@ -453,11 +453,11 @@ Get-NetFirewallApplicationFilter -Program "$HOME\zurg\zurg.exe" | Get-NetFirewal
 
 ## إبقاء الذاكرة المؤقتة صغيرة {#keeping-the-cache-small}
 
-يحفظ الـ mount كل ملف يشغّله، كاملاً، في `data\rclone-cache` داخل مجلد zurg (وفي `$HOME\zurg\data\rclone-cache` إذا استخدمت التثبيت بسطر واحد). ويحتفظ بهذه الملفات بعد انتهاء التشغيل، وينمو حتى 256G افتراضياً.
+يحفظ القرص المُركَّب (mount) ما يقرؤه، وبالنسبة لفيلم شُغِّل حتى النهاية يكون ذلك الملف كاملاً، في `data\rclone-cache` داخل مجلد zurg (`$HOME\zurg\data\rclone-cache` إذا استخدمت التثبيت بسطر واحد). يحتفظ بها بعد انتهاء التشغيل، وتكبر حتى 20G افتراضياً، ويتوقف عن التخزين المؤقت عندما تنخفض المساحة الحرة في القرص إلى 30G (rclone 1.64 أو أحدث).
 
-لا تعتمد على حد العمر 72h لتنظيفه. فالمهام المجدولة في Plex تقرأ الملفات المخزنة كل ليلة، وهذا يعيد ضبط عمرها، فلا تنتهي صلاحيتها أبداً. حد الحجم هو الحد الفعلي الذي يصمد.
+لا تعتمد على حد العمر البالغ 72 ساعة لتنظيفه. مهام Plex المجدولة تقرأ الملفات المخزنة مؤقتاً كل ليلة، فيتجدد عمرها، ولذلك لا تنتهي صلاحية أي ملف أبداً. حد الحجم هو الحد الذي يعمل فعلاً.
 
-لاستخدام مساحة أقل على القرص، خفّض الحد في `config.yml`. فـ `rclone_extra_args` قائمة واحدة، لذا أضف السطور الجديدة تحت `--links` الموجود لديك بدلاً من كتابة `rclone_extra_args:` ثانية:
+لتغيير أي من الحدين، اضبطهما معاً في `config.yml`. `rclone_extra_args` قائمة واحدة، فأضف الأسطر الجديدة تحت `--links` الموجود لديك بدلاً من كتابة `rclone_extra_args:` ثانية:
 
 ```yaml
 rclone_extra_args:
@@ -468,13 +468,13 @@ rclone_extra_args:
   - "20G"
 ```
 
-`--vfs-cache-min-free-space` يجعل rclone يتوقف عن التخزين المؤقت عندما تقترب المساحة الحرة على القرص من هذا الحد. ثم أعد تشغيل zurg:
+يجعل `--vfs-cache-min-free-space` برنامج rclone يتوقف عن التخزين المؤقت عندما يقترب القرص من الامتلاء إلى هذا الحد. ثم أعد تشغيل zurg:
 
 ```powershell
 .\zurg.exe service restart
 ```
 
-يقلّص rclone ذاكرة التخزين المؤقت إلى الحد الجديد بعد إعادة التشغيل. لتفريغها فوراً، أوقف zurg أولاً:
+يقلّص rclone الذخيرة إلى الحد الجديد بعد إعادة التشغيل. لإفراغها فوراً، أوقف zurg أولاً:
 
 ```powershell
 .\zurg.exe service stop
@@ -482,9 +482,19 @@ Remove-Item -Recurse -Force .\data\rclone-cache\vfs\*, .\data\rclone-cache\vfsMe
 .\zurg.exe service start
 ```
 
-لمعرفة المساحة الفعلية التي تأخذها، افتح Properties لمجلد `rclone-cache` واقرأ **Size on disk**. فالملفات المحمّلة جزئياً تكون متفرقة (sparse)، لذا يُظهر **Size** مساحة أكبر بكثير مما يشغله القرص فعلياً.
+لمعرفة المساحة التي تشغلها فعلاً، افتح خصائص المجلد `rclone-cache` واقرأ **Size on disk**. الملفات المحمَّلة جزئياً متفرقة، لذلك يُظهر **Size** مساحة أكبر بكثير مما يشغله القرص فعلياً.
 
-لمزيد من التفاصيل راجع [المساحة التي يستخدمها الـ mount](../reference/config.md#disk-the-mount-uses).
+لمزيد من التفاصيل راجع [القرص الذي يستخدمه الـ mount](../reference/config.md#disk-the-mount-uses).
+
+## تشغيل سكربت عند تغيّر المكتبة {#running-a-script-when-the-library-changes}
+
+في PowerShell على Windows، يُشغَّل `on_library_update`، وكل مسار تغيّر يكون عنصرًا واحدًا في `$args`، حتى لو احتوى على مسافات. مرّره إلى السكربت التالي باستخدام `@args`:
+
+```yaml
+on_library_update: '& C:\zurg\my_update.ps1 @args'
+```
+
+داخل `my_update.ps1`، يكون `$args[0]` هو المسار الأول. يتولى zurg تحديث Plex وJellyfin وEmby بنفسه، لذا لن تحتاج إلى هذا السطر إلا لأي شيء آخر، مثل تشغيل filebot. المثال القديم `plex_update.ps1 --% "$args"` كان يمرّر النص `$args` نفسه، فينقسم كل مسار عند المسافات التي فيه. استبدله بالسطر أعلاه.
 
 ## تحديث zurg {#updating-zurg}
 
@@ -506,26 +516,26 @@ $env:ZURG_INSTALL_MODE = "update"; irm https://raw.githubusercontent.com/debridm
 
 ## عندما تحدث مشكلة {#when-something-is-wrong}
 
-ابدأ بالأمر `.\zurg.exe doctor` داخل مجلد zurg (`cd $HOME\zurg`). يفحص الأمر التثبيت ويطبع سطر `PASS` أو `WARN` أو `FAIL` لكل جزء. تم التحقق من الصفوف أدناه على Windows 11 Pro مع PowerShell 5.1 وzurg `2026.11.14.1134-nightly` في 14 نوفمبر 2026.
+لنبدأ بـ `.\zurg.exe doctor` داخل مجلد zurg (`cd $HOME\zurg`). يفحص الأمر التثبيت ويطبع سطر `PASS` أو `WARN` أو `FAIL` لكل جزء. الصفوف أدناه جرى التحقق منها على Windows 11 Pro مع PowerShell 5.1 وzurg `2026.11.14.1134-nightly` بتاريخ 14 نوفمبر 2026.
 
-| What you see | What to do |
+| ما تراه | ما الذي تفعله |
 |---|---|
-| `iex : The property 'OSArchitecture' cannot be found on this object.` مباشرةً بعد أمر التثبيت | خلل في المثبّت، تم إصلاحه في 12 سبتمبر 2026. شغّل الأمر نفسه مرة أخرى. إذا كنت قد حفظت نسخة من `install.ps1` قبل ذلك التاريخ، فحمّلها من جديد. |
-| يتوقف المثبّت مع `zurg doctor found a failed check.` | يشغّل المثبّت الأمر `zurg doctor` في النهاية، وفشل أحد الفحوص. يوضح سطر `FAIL` الذي يسبقها أي فحص هو، والصفوف أدناه تغطي هذه الحالات. بعد الإصلاح، شغّل `.\zurg.exe doctor` مرة أخرى داخل `$HOME\zurg`. ينتظر الأمر حتى دقيقتين كي يبدأ zurg ويركّب `Z:`. |
-| `FAIL mount` مع `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` | هناك شيء آخر يستخدم `Z:` بالفعل: قرص USB، أو محرك شبكة، أو rclone كنت قد أعددته قبل أن يعدّه zurg عنك. أعطِ zurg حرفاً حراً بالأمر `.\zurg.exe setup --mount-path "Y:"`، ثم شغّل `.\zurg.exe service restart`. تحتفظ الإعدادات بحساباتك وإعداداتك، وتنقل المحرك فقط. |
-| `WARN service user service is installed but not running`، ثم `FAIL HTTP` مع `No connection could be made because the target machine actively refused it.` | zurg لا يعمل. يبدأ تلقائياً عند تسجيل الدخول إلى Windows. سجّل الدخول إلى سطح المكتب وشغّل `.\zurg.exe service start`. |
-| `Error: service zurg is not installed` بعد `.\zurg.exe service start` | المهمة المجدولة الخاصة بـ zurg مفقودة، وغالباً لأن zurg شُغّل يدوياً. شغّل `.\zurg.exe setup` داخل مجلد zurg. يحتفظ الأمر بملف `config.yml`، ويضيف المهمة، ويشغّل zurg. |
-| `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` و `mapping key "enable_repair" already defined at line 38` | هذا الإعداد موجود مرتين في `config.yml`. افتح الملف بالأمر `notepad config.yml`، واحذف أحد السطرين اللذين يذكرهما الخطأ، ثم احفظ، وشغّل `.\zurg.exe service restart`. |
-| لا تستطيع فتح `Z:` في Explorer، أو أنه غير موجود | قاعدة الجلسة: انظر [أعلاه](#keeping-it-running-the-session-rules). التركيب غالباً سليم؛ تحقق من `http://localhost:9999/http/` في المتصفح أولاً. إذا قال `doctor` إن `FAIL mount`، فالصفوف السابقة توضح السبب. |
-| `dir Z:\` يقول `Cannot find drive. A drive with the name 'Z' does not exist.` | لا يرى PowerShell هذا المحرك. النافذة التي فُتحت باستخدام **Run as administrator** لا ترى `Z:`، وكذلك جلسة SSH، لأن كليهما يعمل بعيداً عن جلسة سطح المكتب التي يعيش فيها `Z:`. استخدم نافذة PowerShell عادية، أو Explorer. |
-| `symlinks not supported without the --links flag` | الخيار `--links` غير موجود في `rclone_extra_args`. الرسالة شكلية فقط، فهي رد rclone على فحص WinFsp للروابط الرمزية في جذر التركيب، ويحدث مرة واحدة عند ظهور المحرك. يعمل التركيب بدونه؛ أضف الخيار لإخفاء السطر. |
-| `Z:` يحتوي على `movies` و`shows` لكنهما فارغان، أو تظهر `Library is still loading` تحت `__magic__` أو `/http/` | يمر التشغيل الأول لـ Real-Debrid على الحساب كاملاً. انتظر. في الحسابات الكبيرة قد يستغرق ذلك معظم ساعة. يطبع `curl.exe http://localhost:9999/ready` كلمة `ready` عند الانتهاء. مكتبة NZB لا تظهر هذه الرسالة أبداً، فهي تبدأ فارغة. |
-| `realdebrid will not take <name>: it refuses that name outright` | يرفض Real-Debrid بعض أسماء الإصدارات (مثل `WEBRip` وما شابهها). جرّب إصداراً باسم مختلف؛ لا خلل في الإعداد. |
-| تفشل إضافة بمحتوى `could not read back id=…` أو نص عن تجاوز حد الطلبات | نفد حد استخدام واجهة API للحساب. قد تستهلكه عملية المسح الأولى للمكتبة. ويمكن أن يستهلكه أيضاً zurg ثانٍ يستخدم الرمز نفسه. دع عملية المسح تكتمل. لا تشارك رمزاً واحداً بين عدة نسخ. |
-| رفض بدء المهمة، `0x800710E0` | المهمة ما زالت "running" لأن نافذة المشغّل لم تُغلق. نفّذ `Stop-ScheduledTask zurg` ثم ابدأها. |
-| يستمر `data\rclone-cache` في النمو | هذا هو ذاكرة التخزين المؤقت للتشغيل الخاصة بالتركيب، ويبلغ حدها الأقصى 256G افتراضياً. انظر [الحفاظ على حجم الذاكرة المؤقتة صغيراً](#keeping-the-cache-small). |
+| `iex : The property 'OSArchitecture' cannot be found on this object.` مباشرةً بعد أمر التثبيت | خلل في المثبّت، جرى إصلاحه في 12 سبتمبر 2026. شغّل الأمر نفسه مرة أخرى. إذا كنت قد حفظت نسخة من `install.ps1` قبل ذلك التاريخ، فحمّلها من جديد. |
+| يتوقف المثبّت برسالة `zurg doctor found a failed check.` | يشغّل المثبّت `zurg doctor` في النهاية، وأحد الفحوصات فشل. يشير سطر `FAIL` الذي يسبقها مباشرةً إلى الفحص المعني، وتغطي الصفوف أدناه هذه الحالات. بعد الإصلاح، شغّل `.\zurg.exe doctor` مرة أخرى داخل `$HOME\zurg`. ينتظر الأمر حتى دقيقتين كي يبدأ zurg ويربط القرص `Z:`. |
+| `FAIL mount` مع رسالة `drive Z: is already in use on this computer so rclone cannot mount there. Pick a drive letter nothing else uses` | هناك شيء آخر يستخدم `Z:` بالفعل: قرص USB أو محرك شبكة أو نسخة من rclone أعددتها قبل أن يتولى zurg ذلك نيابةً عنك. أعطِ zurg حرفاً غير مستخدم بالأمر `.\zurg.exe setup --mount-path "Y:"`، ثم نفّذ `.\zurg.exe service restart`. تحتفظ عملية الإعداد بحساباتك وإعداداتك، وتنقل القرص فقط. |
+| `WARN service user service is installed but not running`، ثم `FAIL HTTP` مع رسالة `No connection could be made because the target machine actively refused it.` | zurg غير قيد التشغيل. يبدأ تلقائياً عند تسجيل الدخول إلى Windows. سجّل الدخول إلى سطح المكتب ونفّذ `.\zurg.exe service start`. |
+| `Error: service zurg is not installed` بعد تنفيذ `.\zurg.exe service start` | مهمة zurg المجدولة غير موجودة، وغالباً لأن zurg شُغّل يدوياً. نفّذ `.\zurg.exe setup` داخل مجلد zurg. يحتفظ الأمر بملف `config.yml` الخاص بك، ويضيف المهمة، ويشغّل zurg. |
+| `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` و `mapping key "enable_repair" already defined at line 38` | هذا الإعداد مكتوب مرتين في `config.yml`. افتح الملف بالأمر `notepad config.yml`، واحذف أحد السطرين اللذين تشير إليهما الرسالة، ثم احفظ، ونفّذ `.\zurg.exe service restart`. |
+| لا تستطيع فتح `Z:` في Explorer، أو أنه غير موجود | قاعدة الجلسة: انظر [أعلاه](#keeping-it-running-the-session-rules). الربط غالباً سليم؛ تحقق أولاً من `http://localhost:9999/http/` في المتصفح. إذا قال `doctor` إن `FAIL mount`، فالصفوف السابقة توضح السبب. |
+| يقول `dir Z:\` الرسالة `Cannot find drive. A drive with the name 'Z' does not exist.` | لا يرى PowerShell هذا القرص. النافذة التي فُتحت بخيار **Run as administrator** لا ترى `Z:`، وكذلك جلسة SSH: كلاهما يعمل بعيداً عن جلسة سطح المكتب التي يوجد فيها `Z:`. استخدم نافذة PowerShell عادية، أو Explorer. |
+| `symlinks not supported without the --links flag` | الخيار `--links` غير موجود في `rclone_extra_args`. الرسالة شكلية: rclone يجيب على فحص الروابط الرمزية الذي يجريه WinFsp لجذر الربط، مرة واحدة فقط عند ظهور القرص. يعمل الربط بدونه؛ أضف الخيار لإسكات السطر. |
+| يحتوي `Z:` على `movies` و `shows` لكنهما فارغان، أو تظهر رسالة `Library is still loading` تحت `__magic__` أو `/http/` | يمسح التشغيل الأول لـ Real-Debrid الحساب بالكامل. انتظر. في الحسابات الكبيرة قد يستغرق ذلك نحو ساعة. يطبع `curl.exe http://localhost:9999/ready` كلمة `ready` بعد الانتهاء. مكتبة NZB لا تعرض هذه الرسالة أبداً، فهي تبدأ فارغة. |
+| `realdebrid will not take <name>: it refuses that name outright` | يحظر Real-Debrid بعض أسماء الإصدارات (مثل `WEBRip` وغيرها). اختر إصداراً بتسمية مختلفة؛ الإعداد نفسه سليم. |
+| تفشل إضافة بالرسالة `could not read back id=…` أو نص متعلق بتجاوز حد الطلبات | نفدت ميزانية واجهة برمجة التطبيقات للحساب. قد يستهلكها مسح المكتبة الأول، وقد يستهلكها أيضاً zurg ثانٍ يستخدم الرمز نفسه. انتظر حتى ينتهي المسح. لا تشارك رمزاً واحداً بين عدة نسخ. |
+| رفض بدء المهمة برمز `0x800710E0` | المهمة ما زالت تعمل، لأن نافذة المشغّل لم تُغلق. نفّذ `Stop-ScheduledTask zurg`، ثم ابدأها. |
+| يستمر نمو `data\rclone-cache` | هذا هو ذاكرة التخزين المؤقت للتشغيل الخاصة بالربط، والحد الافتراضي لها 20G. انظر [إبقاء الذاكرة المؤقتة صغيرة](#keeping-the-cache-small). |
 
-هل ما زلت عالقاً؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [طلب المساعدة](../../guides/remote-help.md) ما الذي يجب تضمينه.
+ما زلت عالقاً؟ اسأل في منتدى **zurg-support** على [Discord](https://discord.com/invite/7u4YjMThXP). يوضح [الحصول على المساعدة](../../guides/remote-help.md) ما يجب تضمينه.
 
 ## PowerShell عبر SSH، لمن يفكر بالتحكم عن بُعد {#powershell-over-ssh-for-the-remote-minded}
 

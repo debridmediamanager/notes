@@ -265,36 +265,42 @@ Untuk rollback, ubah `ZURG_TAG` di `.env` ke tag nightly tertentu, lalu jalankan
 
 ## Apa yang ada di mana {#what-lives-where}
 
-Semua yang ditulis zurg mengacu ke `/config`, jadi satu bind `./:/config` menyimpan seluruh instalasi:
+Semua yang ditulis zurg diselesaikan terhadap `/config`, jadi satu bind `./:/config` menyimpan seluruh instalasi:
 
 | Path | Isinya |
 |---|---|
 | `config.yml` | Pengaturan dan kredensial provider; perubahan dari Dashboard ditulis kembali ke sini |
-| `data/` | Status library, file lokal, kunci yang di-generate, dan cache VFS rclone |
+| `data/` | Status library, file lokal, kunci yang dibuat otomatis, dan cache VFS rclone |
 | `logs/` | Log zurg dan rclone |
-| `dump/` | Dump torrent saat diaktifkan |
-| `strm/` | File `.strm` saat `save_strm_files` diaktifkan |
-| `nzbs/` | Direktori watch untuk backend Usenet |
+| `dump/` | Dump torrent jika diaktifkan |
+| `strm/` | File `.strm` jika `save_strm_files` diaktifkan |
+| `nzbs/` | Direktori pantau untuk backend Usenet |
 
-Menarik (pull) atau membuat ulang image tidak mengubah satu pun file ini.
+Menarik atau membuat ulang image tidak mengubah satu pun file ini.
 
-`data/rclone-cache` adalah yang terus membesar. Mount mengunduh setiap file yang dibaca secara penuh dan menyimpannya setelah pemutaran selesai, hingga **256G** secara default, jadi direktori bind perlu ruang untuk cache di samping semua yang lain. Batas umur 72 jam tidak membatasinya dalam praktik. Apa pun yang membaca library, termasuk pemindaian harian media server, dihitung sebagai menyentuh file tersebut.
+`data/rclone-cache` adalah yang terus membesar. Mount menyimpan apa yang dibacanya,
+seluruh file untuk film yang diputar sampai habis, setelah pemutaran selesai, hingga **20G** secara default dan
+tidak pernah menyisakan kurang dari 30G ruang kosong di disk (rclone 1.64 atau lebih baru), jadi
+direktori bind perlu ruang untuk cache di samping semua yang lain. Batas usia 72 jam
+tidak membatasinya dalam praktik. Apa pun yang membaca library, termasuk proses malam
+dari media server, dihitung sebagai menyentuh file tersebut.
 
 ```bash
 du -sh ./data/rclone-cache
 ```
 
-Batasi lebih rendah di `config.yml` jika disk host tidak sanggup menampung sebanyak itu:
+Ubah salah satu batas ini di `config.yml`:
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-Mengubah path host di balik `/config` akan mengganti nama cache dan meninggalkan salinan lama yang yatim; zurg membersihkan pohon yang yatim saat start berikutnya dan mencatat apa yang dibebaskan. Lihat [config.md](../reference/config.md#disk-the-mount-uses).
+Mengubah path host di belakang `/config` akan mengganti nama cache dan meninggalkan salinan lama yang yatim. zurg akan membersihkan pohon yatim itu saat start berikutnya dan mencatat berapa banyak yang dibebaskan.
+Lihat [config.md](../reference/config.md#disk-the-mount-uses).
 
 ### Environment seeding untuk instalasi tanpa pengawasan {#environment-seeding-for-unattended-installs}
 

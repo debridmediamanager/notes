@@ -135,31 +135,31 @@ curl -fsS http://127.0.0.1:9999/ready
 
 ## Disk yang dipakai mount {#disk-the-mount-uses}
 
-Mount ini men-cache setiap file yang dibacanya di `~/zurg/data/rclone-cache`. Setelah pemutaran selesai, seluruh file tetap disimpan. Kalau dibiarkan, cache itu terus membesar sampai **256G** dan tidak berkurang. Cache juga tidak dibersihkan saat video berhenti. Batas umur 72h juga tidak akan menolong. rclone menganggap sebuah file baru diakses setiap kali ada yang membacanya, dan proses perawatan malam harian dari media server membaca seluruh library.
+Mount menyimpan apa pun yang dibacanya di `~/zurg/data/rclone-cache`. Untuk film yang diputar sampai habis, itu berarti seluruh file, dan cache tersebut tetap disimpan setelah pemutaran selesai. Jika dibiarkan, cache ini akan membesar hingga **20G**, atau lebih kecil jika sisa disk tinggal 30G (rclone 1.64 atau lebih baru), dan terus bertahan di ukuran itu. Cache tidak dibersihkan ketika sebuah video berhenti. Batas umur 72 jam juga tidak akan membantu. rclone menganggap sebuah file baru "tersentuh" setiap kali ada yang membacanya, dan proses perawatan malam hari dari media server membaca seluruh pustaka.
 
-Cek isinya dulu.
+Periksa isinya.
 
 ```bash
 du -sh ~/zurg/data/rclone-cache
 ```
 
-Kalau 256G terlalu besar untuk ruang disk kamu, batasi lebih kecil di `config.yml`.
+Untuk memberinya ruang lebih banyak di disk besar, atau lebih sedikit di disk kecil, atur kedua batas di `config.yml`.
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-Restart zurg setelahnya. Untuk mengosongkannya secara manual, hentikan zurg dulu, lalu jalankan perintah ini.
+Mulai ulang zurg setelahnya. Untuk mengosongkannya secara manual, hentikan zurg terlebih dahulu, lalu jalankan perintah ini.
 
 ```bash
 rm -rf ~/zurg/data/rclone-cache/vfs/* ~/zurg/data/rclone-cache/vfsMeta/*
 ```
 
-Memindahkan direktori zurg akan mengganti nama cache dan meninggalkan salinan lama. zurg akan membersihkannya saat start berikutnya dan mencatat berapa banyak ruang yang dibebaskan. Detail dan cara opt-out ada di [referensi konfigurasi](../reference/config.md#disk-the-mount-uses).
+Memindahkan direktori zurg akan mengganti nama cache dan meninggalkan salinan lama. zurg akan membersihkannya pada saat start berikutnya dan mencatat berapa banyak ruang yang dibebaskan. Rinciannya dan cara menonaktifkannya ada di [referensi konfigurasi](../reference/config.md#disk-the-mount-uses).
 
 ## Mengelola zurg {#managing-zurg}
 

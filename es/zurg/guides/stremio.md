@@ -5,11 +5,7 @@ Todo lo que se reproduce de esta forma también se guarda en la biblioteca y apa
 
 ## Configuración {#configuration}
 
-El addon necesita una cuenta NZB, `nzb` o
-[`torbox_nzb`](../providers/torbox-nzb.md), que es la que sirve los datos, y
-al menos un indexador. Con `torbox_nzb`, una release que TorBox ya tiene empieza
-dentro del tiempo de espera del addon si no hay otra publicación NZB esperando; una que no está en caché debe
-terminar primero en TorBox, lo cual tarda más de lo que un reproductor espera.
+El addon necesita una cuenta NZB, `nzb` o [`torbox_nzb`](../providers/torbox-nzb.md), que es la que sirve los datos, y al menos un indexador. Con `torbox_nzb`, un lanzamiento que TorBox ya tiene empieza dentro del tiempo de espera del addon si no hay otra publicación NZB en cola; uno que no está en caché tiene que terminar primero en TorBox, lo cual tarda más de lo que espera un reproductor.
 
 ```yaml
 stremio:
@@ -25,22 +21,15 @@ stremio:
       api_path: /api/v1/api   # for an indexer that 404s the default /api
 ```
 
-Todo esto está en la página de configuración, en **Stremio Addon**: el interruptor, la
-lista de indexadores y el límite de resultados, y la URL del addon se muestra ahí con un botón de copiar
-, construida a partir de la dirección en la que abriste el panel. Esa es la dirección
-que hay que usar: consulta [Instalarlo en otro dispositivo](#installing-it-on-another-device).
+Todo está en la página de configuración, bajo **Stremio Addon**: el interruptor, la lista de indexadores y el límite de resultados. La URL del addon aparece ahí con un botón de copiar, creada a partir de la dirección que abriste para entrar al panel. Esa es la dirección que debes usar: ver [Instalarlo en otro dispositivo](#installing-it-on-another-device).
 
-Al iniciar, zurg registra la URL del addon:
+La tarjeta **Stremio Addon** de la página de configuración muestra la URL del addon. El token nunca se registra en los logs. Si `stremio.token` está vacío, zurg genera uno y lo guarda en `data/stremio-token`:
 
 ```
 <zurg>/stremio/<token>/manifest.json
 ```
 
-Pégala en Stremio (Addons → el cuadro de búsqueda acepta una URL). El token en la
-ruta es toda la autorización: los clientes de Stremio no envían autenticación propia,
-así que las rutas quedan fuera de la autenticación básica, igual que las del endpoint de SABnzbd. Trata
-la URL como una contraseña: los enlaces de reproducción que genera llevan tus claves API de indexadores, y
-cualquiera que la tenga puede gastar tus descargas de indexadores y tus conexiones al servidor de noticias.
+Pégala en Stremio (en Addons, el cuadro de búsqueda acepta una URL). El token que va en la ruta es la única autorización: los clientes de Stremio no envían autenticación propia, así que las rutas quedan fuera de la autenticación básica, igual que los endpoints de SABnzbd. Trata la URL como una contraseña: los enlaces de reproducción que genera incluyen las claves API de tus indexadores, y cualquiera que la tenga puede gastar tus descargas en el indexador y tus conexiones al servidor de noticias.
 
 ## Instalarlo en otro dispositivo {#installing-it-on-another-device}
 

@@ -120,22 +120,22 @@ docker compose up -d
 
 ## 問題が起きたとき {#when-something-is-wrong}
 
-`docker compose logs --tail=100 zurg`（または `plex`、`rex`）は、コンテナが最後に出力した内容を表示します。
+`docker compose logs --tail=100 zurg`（または `plex`、`rex`）で、コンテナが最後に出力した内容を確認できます。
 
-| 表示される内容 | 対処方法 |
+| 表示される内容 | 対処 |
 |---|---|
-| インストーラーに `Host-visible Docker mounts require a Linux host. Use the binary installer on macOS or Windows.` と表示される | Mac か Windows を使っています。代わりに [Windows 版](../setup/windows.md) か [macOS 版](../setup/macos.md) のインストーラーで zurg を入れてください。 |
-| Docker で zurg を取得しようとすると `Error response from daemon: error from registry: unauthorized` と表示される | このマシンは、zurg へのアクセス権があるアカウントで GitHub のレジストリにサインインしていません。[gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになってから、インストーラーをもう一度実行してください。手動でサインインする場合は [zurg の Docker セットアップ](../setup/docker.md#1-install-docker-and-unlock-the-image) を見てください。トークンには `read:packages` と `repo` の両方が必要です。 |
-| `path /zurg_mnt is mounted on ... but it is not a shared mount` と表示される | `/zurg_mnt` がまだ共有されていません。`sudo mount --bind /zurg_mnt /zurg_mnt` と `sudo mount --make-rshared /zurg_mnt` を実行してから、`docker compose up -d` を実行してください。インストーラーを使うと、再起動後も設定が残るようになります。手動の場合は [zurg の Docker セットアップのステップ 7](../setup/docker.md#7-make-the-shared-parent-survive-reboots) を見てください。 |
-| `zurg` が再起動を繰り返し、ログの最後に `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` と `mapping key "..." already defined` が出る | zurg の設定に同じ項目が 2 回書かれています。`sudo nano ~/zurg/config.yml` を実行して、エラーに出てくる 2 行のうち片方を削除し、保存してから `docker compose restart zurg` を実行してください。 |
-| zurg のログに `Mount verification failed: mount verification timeout: /zurg_mnt/zurg/version.txt not accessible after 60 attempts -- you appear to be running inside Docker, mount a parent directory with rshared propagation` と出る | zurg のフォルダーが表示されていません。zurg のボリューム行が `/zurg_mnt/zurg` ではなく、親の `/zurg_mnt:/zurg_mnt:rshared` になっているか確認してください。あわせて `/zurg_mnt` が共有されているか（上の行の内容）も確認してください。[Mount が空になる](../setup/docker.md#mount-is-empty) に、さらに確認すべき点があります。 |
-| zurg の再起動後に Plex のライブラリが空になり、`docker exec plex ls /zurg_mnt/zurg` で `cannot access '/zurg_mnt/zurg': Transport endpoint is not connected` と表示される | Plex のボリューム行に `rslave` がありません。`/zurg_mnt:/zurg_mnt:rslave` となるように直してから、`docker compose up -d` を実行してください。 |
-| rex が `rex: cannot bind 0.0.0.0:32400: Address already in use (os error 98) (another rex or Plex on this port? --port picks another)` で止まる | Plex Media Server がすでにポート 32400 を使っています。rex の `command: --port 32500` はそのまま残してください。 |
-| 起動した直後に `/zurg_mnt/zurg/movies` が空だったり、`Input/output error` と表示されたりする | zurg がまだアカウントの情報を読み込んでいます。読み込みが終わると `curl http://localhost:9999/ready` が `ready` と表示します。その間に zurg を再起動しないでください。最初から読み込み直しになります。 |
-| rex にタイトルは表示されるのに、再生できない | [rex と zurg の連携 の 問題が起きたとき](../../rex/with-zurg.md#when-something-is-wrong) にある `upstream failed` の項目で、rex が zurg に接続できているか確認できます。 |
-| ディスクがいっぱいになる | zurg は再生したものの複製を `~/zurg/data/rclone-cache` に保存していて、デフォルトでは最大 256G まで使います。上限の設定方法は [保存場所の一覧](../setup/docker.md#what-lives-where) にあります。 |
+| インストーラーが `Host-visible Docker mounts require a Linux host. Use the binary installer on macOS or Windows.` と表示する | Mac または Windows を使っています。代わりに [Windows](../setup/windows.md) または [macOS](../setup/macos.md) 向けのインストーラーで zurg をインストールしてください。 |
+| Docker で zurg を pull するときに `Error response from daemon: error from registry: unauthorized` と表示される | このマシンは、zurg へのアクセス権を持つアカウントで GitHub のレジストリにサインインしていません。[gatekeeper](https://gatekeeper.debridmediamanager.com/) でスポンサーになってから、インストーラーをもう一度実行してください。手動でサインインする場合は、[zurg の Docker セットアップ](../setup/docker.md#1-install-docker-and-unlock-the-image)を参照してください。トークンには `read:packages` と `repo` の両方が必要です。 |
+| `path /zurg_mnt is mounted on ... but it is not a shared mount` | `/zurg_mnt` がまだ共有されていません。`sudo mount --bind /zurg_mnt /zurg_mnt` と `sudo mount --make-rshared /zurg_mnt` を実行してから、`docker compose up -d` を実行してください。インストーラーを使えば、再起動後も設定が維持されます。手動で行う場合は、[zurg の Docker セットアップの手順 7](../setup/docker.md#7-make-the-shared-parent-survive-reboots)を参照してください。 |
+| `zurg` が再起動を繰り返し、ログの末尾に `Error: config ./config.yml is not valid YAML: yaml: unmarshal errors:` と `mapping key "..." already defined` が出る | zurg の設定ファイルに同じ項目が 2 回書かれています。`sudo nano ~/zurg/config.yml` を実行し、エラーに示された 2 行のどちらか一方を削除して保存してから、`docker compose restart zurg` を実行してください。 |
+| zurg のログに `Mount verification failed: mount verification timeout: /zurg_mnt/zurg/version.txt not accessible after 60 attempts -- you appear to be running inside Docker, mount a parent directory with rshared propagation` と出る | zurg のフォルダーが表示されていません。zurg のボリューム設定が `/zurg_mnt:/zurg_mnt:rshared` になっているか確認してください。`/zurg_mnt/zurg` ではなく親ディレクトリを指定する必要があります。また、`/zurg_mnt` が共有されているか（上の行の対処）も確認してください。[マウントが空の場合](../setup/docker.md#mount-is-empty)にも確認項目があります。 |
+| zurg の再起動後に Plex のライブラリが空になり、`docker exec plex ls /zurg_mnt/zurg` で `cannot access '/zurg_mnt/zurg': Transport endpoint is not connected` と表示される | Plex のボリューム設定に `rslave` がありません。`/zurg_mnt:/zurg_mnt:rslave` と書かれている必要があります。修正してから `docker compose up -d` を実行してください。 |
+| rex が `rex: cannot bind 0.0.0.0:32400: Address already in use (os error 98) (another rex or Plex on this port? --port picks another)` で停止する | Plex Media Server がすでにポート 32400 を使っています。rex には `command: --port 32500` を残しておいてください。 |
+| 起動直後、`/zurg_mnt/zurg/movies` が空になっている、または `Input/output error` と表示される | zurg がまだアカウントを読み込んでいます。`curl http://localhost:9999/ready` が `ready` を返せば完了です。その間に zurg を再起動しないでください。読み込みが最初からやり直しになります。 |
+| rex にタイトルは表示されるのに再生できない | [rex with zurg の「問題が起きたとき」](../../rex/with-zurg.md#when-something-is-wrong)にある `upstream failed` の項目で、rex が zurg に接続できるか確認できます。 |
+| ディスクがいっぱいになる | zurg は再生済みのデータのコピーを `~/zurg/data/rclone-cache` に保存します。デフォルトでは最大 20G です。上限の設定方法は[各ファイルの役割](../setup/docker.md#what-lives-where)を参照してください。 |
 
-それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。[サポートの受け方](../../guides/remote-help.md) に、何を書けばよいかが書かれています。
+それでも解決しない場合は、[Discord](https://discord.com/invite/7u4YjMThXP) の **zurg-support** フォーラムで質問してください。[サポートの受け方](../../guides/remote-help.md)に、伝えるべき情報がまとめられています。
 
 ## よくある質問 {#questions}
 

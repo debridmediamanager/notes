@@ -99,9 +99,9 @@ INFO  router.qbittorrent  qBittorrent: torrents are offered to alldebrid, in tha
 
 ## 2. Cari API key-nya {#2-find-the-api-key}
 
-Kunci API adalah satu-satunya autentikasi di endpoint ini, jadi pastikan kamu mengaturnya dengan benar sejak awal dan jangan pernah menempelkannya di tempat publik.
+Kunci API membuka endpoint ini, begitu juga username dan password dashboard saat kamu mengaturnya, jadi pastikan kamu mengaturnya dengan benar sekali saja dan jangan menempelkannya di tempat publik.
 
-**Kalau kamu mengosongkan `api_key`**, zurg akan membuatnya sendiri saat pertama kali dijalankan dan menyimpannya di `data/qbittorrent-apikey`:
+**Jika kamu mengosongkan `api_key`**, zurg membuat kunci sendiri saat pertama kali dijalankan dan menyimpannya di `data/qbittorrent-apikey`:
 
 ```bash
 $ cat data/qbittorrent-apikey
@@ -109,17 +109,17 @@ fedcba9876543210fedcba9876543210
 
 ```
 
-Contoh kunci saja, kunci kamu pasti berbeda. File ini tetap ada setelah restart, jadi kuncinya tidak berubah setelah dibuat.
+Contoh kunci saja, kunci kamu akan berbeda. File ini tetap ada setelah restart, jadi kuncinya tidak berubah setelah dibuat.
 
-**Kalau kamu mengisi `api_key` sendiri**, kunci tersebut ada di `config.yml` dan tidak ada file yang dibuat.
+**Jika kamu mengisi `api_key` sendiri**, kunci tersebut ada di `config.yml` dan tidak ada file yang dibuat.
 
-**Endpoint ini berada di luar autentikasi basic zurg.** Para \*arrs melakukan autentikasi ke download client dengan cara milik download client itu sendiri. Lapisan HTTP mereka mengubah respons 401 dari basic auth menjadi "unable to connect" tanpa petunjuk yang bisa ditindaklanjuti. Karena itu zurg sengaja mengecualikan `/api/v2`. Kunci API adalah satu-satunya penjaga. Perlakukan port ini sama seperti bagian zurg lainnya: gunakan di jaringan tepercaya, atau letakkan di belakang sesuatu yang melindunginya.
+**Endpoint ini berada di luar basic auth zurg.** Aplikasi \*arr melakukan autentikasi ke download client dengan cara milik download client itu sendiri, dan lapisan HTTP mereka mengubah respons 401 dari basic auth menjadi "unable to connect" tanpa informasi yang bisa ditindaklanjuti, jadi zurg sengaja mengecualikan `/api/v2`. Kunci API adalah satu-satunya penjaga di sini. Perlakukan port ini sama seperti bagian zurg lainnya: gunakan di jaringan tepercaya, atau letakkan di belakang sesuatu yang melindunginya.
 
-Ada tiga cara untuk mengirim kunci, dan ketiganya diterima:
+Ada tiga cara untuk mengirim kunci, semuanya diterima:
 
-- **`Authorization: Bearer <key>`**: ini yang dikirim client saat kolom **API Key**-nya sudah diisi. Ini yang direkomendasikan karena kamu tidak perlu login sama sekali.
-- **Kunci sebagai password** di `auth/login`, dengan username apa saja. Pakai ini kalau kamu lebih suka mengisi kolom Username dan Password.
-- **Username dan password dashboard zurg** sendiri, kalau `username:` dan `password:` sudah diisi di `config.yml`.
+- **`Authorization: Bearer <key>`**, yaitu yang dikirim client saat kolom **API Key**-nya diisi. Ini yang direkomendasikan karena melewati proses login sepenuhnya.
+- **Kunci sebagai password** pada `auth/login`, dengan username apa pun. Gunakan ini jika kamu lebih suka mengisi Username dan Password.
+- **Username dan password dashboard zurg sendiri**, jika `username:` dan `password:` sudah diatur di `config.yml`.
 
 ## 3. Pastikan ia merespons {#3-prove-it-answers}
 
@@ -593,17 +593,17 @@ Untuk mengikuti daftar lain, misalnya daftar genre, lihat [Daftar di Sonarr & Ra
 
 ## Jika import menyalin, bukan memindahkan {#if-the-import-copies-instead-of-moving}
 
-Semua di atas bergantung pada impor yang berupa **rename**. Ada dua hal yang menentukannya. Yang pertama adalah cara container mencapai mount, dan hanya kamu yang bisa mengubahnya. Path save dan root folder yang berada di dua volume akan membuat setiap impor berupa copy, apa pun pengaturan lainnya. [Langkah 8](#8-if-your-arr-is-in-docker) membahasnya. Yang kedua adalah satu pengaturan di \*arr.
+Semua di atas bergantung pada impor yang berupa **rename**. Dua hal menentukannya. Yang pertama adalah cara container mencapai mount, yang hanya bisa Anda ubah. Save path dan root folder yang berada di dua volume akan menyalin setiap impor, apa pun pengaturan lainnya. [Langkah 8](#8-if-your-arr-is-in-docker) membahasnya. Yang kedua adalah satu pengaturan di \*arr.
 
-Client hanya akan memindahkan file hasil impor jika ia yakin boleh menghapus download setelahnya. Ada tiga syarat yang harus terpenuhi sekaligus: **Remove Completed** aktif, torrent sudah selesai dan di-pause, dan seed limit yang bisa dilihat client sudah tercapai. zurg melaporkan dua syarat terakhir persis seperti yang dibutuhkan: setiap torrent yang sudah selesai kembali dalam keadaan paused, dengan ratio 0 terhadap ratio limit 0. **Remove Completed** adalah yang menjadi tanggung jawabmu.
+Client hanya akan memindahkan file yang sudah diimpor jika ia yakin bisa menghapus unduhan setelahnya, yang berarti tiga hal sekaligus: **Remove Completed** aktif, torrent sudah selesai dan dijeda, serta batas seed yang bisa dilihat client sudah tercapai. zurg melaporkan dua hal terakhir persis seperti yang dibutuhkan. Setiap torrent yang selesai kembali dalam keadaan dijeda, dengan ratio 0 terhadap batas ratio 0. **Remove Completed** adalah hal yang harus Anda atur sendiri.
 
-Dengan pengaturan ini mati, client malah melakukan copy. Dan di mount debrid, copy berarti membaca setiap byte rilis melalui jaringan lalu menulisnya ke disk lokal. Rilis di langkah 9 akan berubah dari rename yang tidak memindahkan apa pun menjadi download 17 GiB, hanya untuk mengimpor file yang sudah ada.
+Jika opsi ini mati, client akan menyalin, dan pada mount debrid menyalin berarti membaca setiap byte rilis itu lewat jaringan lalu menulisnya ke disk lokal. Rilis di langkah 9 akan berubah dari rename yang tidak memindahkan apa pun menjadi unduhan 17 GiB hanya untuk mengimpor file yang sudah ada.
 
-**zurg akan menyalakannya kembali** ketika ia memiliki API key \*arr, lewat [source Radarr atau Sonarr](acquisition.md) (yang memiliki `enabled: false` sudah cukup) atau banner di dashboard yang memintanya. zurg mengecek saat start, setiap sepuluh menit, dan ketika \*arr pertama kali memanggil zurg. Lalu zurg mengaktifkan **Remove Completed** melalui API \*arr itu sendiri. Client yang gagal **Test**-nya sendiri tidak bisa diubah, dan zurg menyimpan peringatan beserta alasannya.
+**zurg menyalakannya kembali** ketika memiliki API key \*arr, melalui sumber [Radarr atau Sonarr](acquisition.md) (cukup yang memiliki `enabled: false`) atau banner dasbor yang memintanya. zurg memeriksa saat mulai, setiap sepuluh menit, dan saat \*arr pertama kali menghubungi zurg, lalu mengaktifkan **Remove Completed** melalui API \*arr itu sendiri. Client yang gagal **Test** miliknya tidak bisa diubah, dan zurg menyimpan peringatan beserta alasannya.
 
-**Tidak ada yang di \*arr menyebutkan bahwa file tadi di-copy.** Impor tetap dilaporkan berhasil di kedua kasus. Move hanya terlihat sebagai satu baris `MOVE __magic__` di log zurg. Copy lewat mount bawaan zurg akan muncul di `data/local`, dan zurg menemukannya dalam sekitar dua menit, mengubahnya kembali menjadi placement, menghapus salinannya, lalu mencatat `A client copied …` dengan banner di dashboard. Copy lewat mount buatanmu sendiri berupa `PUT` yang membawa jumlah byte penuh rilisnya, dan zurg akan menolaknya. Download yang sudah terpakai untuk copy itu tidak bisa dikembalikan.
+**Tidak ada yang di \*arr memberi tahu bahwa file disalin.** Impor tetap dilaporkan berhasil dalam kedua kasus. Sebuah move hanya terlihat sebagai satu baris `MOVE __magic__` di log zurg. Salinan lewat mount bawaan zurg akan muncul di `data/local`, dan jika ukurannya lebih besar dari `magic.sidecar_max_mb`, zurg menemukannya di sana dalam waktu sekitar dua menit, mengubahnya kembali menjadi placement, menghapus salinan itu, dan mencatat `A client copied …` dengan banner di dasbor. [Sebagian salinan tetap ada](magic.md#copies-an-arr-made-instead-of-moving), misalnya salinan dari file yang sudah Anda tempatkan sebelumnya. Salinan lewat mount milik Anda sendiri berupa `PUT` yang membawa jumlah byte penuh rilis tersebut. zurg menerimanya, menulisnya ke `data/local`, lalu mengubahnya kembali menjadi placement dengan cara yang sama. Unduhan yang sudah dipakai untuk salinan itu tidak bisa dikembalikan.
 
-**Use Hardlinks instead of Copy** bukan pengganti: client hanya memeriksanya setelah ia memutuskan untuk melakukan copy, jadi pengaturan itu tidak bisa mengubah copy menjadi move.
+**Use Hardlinks instead of Copy** bukan pengganti. Client hanya memeriksanya setelah ia sudah memutuskan untuk menyalin, sehingga opsi itu tidak bisa mengubah salinan menjadi move.
 
 ## Timeout, dan mode cached-only {#timeouts-and-cached-only-mode}
 

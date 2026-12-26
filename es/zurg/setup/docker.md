@@ -264,36 +264,36 @@ Para volver atrás, pon `ZURG_TAG` en `.env` con una etiqueta nightly concreta y
 
 ## Dónde está cada cosa {#what-lives-where}
 
-Todo lo que zurg escribe se resuelve contra `/config`, así que el único montaje `./:/config` contiene la instalación:
+Todo lo que escribe zurg se resuelve contra `/config`, así que el único bind `./:/config` contiene la instalación:
 
 | Ruta | Qué es |
 |---|---|
-| `config.yml` | Ajustes y credenciales de los proveedores; los cambios del Dashboard se guardan aquí |
+| `config.yml` | Ajustes y credenciales de proveedores; los cambios desde el Dashboard se guardan aquí |
 | `data/` | Estado de la biblioteca, archivos locales, claves generadas y la caché VFS de rclone |
 | `logs/` | Logs de zurg y rclone |
-| `dump/` | Volcados de torrents, cuando está activado |
-| `strm/` | Archivos `.strm`, cuando `save_strm_files` está activado |
+| `dump/` | Volcados de torrents cuando están activados |
+| `strm/` | Archivos `.strm` cuando `save_strm_files` está activado |
 | `nzbs/` | Directorio de vigilancia para el backend de Usenet |
 
 Descargar o recrear la imagen no cambia ninguno de estos archivos.
 
-`data/rclone-cache` es el que crece. El montaje descarga completo cada archivo que lee y lo conserva después de que termine la reproducción, hasta **256G** por defecto, así que el directorio montado necesita espacio para la caché además de todo lo demás. El límite de edad de 72h, en la práctica, no lo acota: cualquier cosa que lea la biblioteca, incluido el barrido nocturno de un servidor multimedia, cuenta como tocar el archivo.
+`data/rclone-cache` es el que crece. El montaje guarda lo que lee: el archivo entero de una película reproducida hasta el final, y tras terminar la reproducción, hasta **20G** por defecto y sin dejar nunca menos de 30G libres en el disco (rclone 1.64 o más reciente). Por eso el directorio del bind necesita espacio para la caché además de todo lo demás. El límite de 72h de antigüedad no lo acota en la práctica: cualquier cosa que lea la biblioteca, incluida la pasada nocturna de un servidor multimedia, cuenta como acceso al archivo.
 
 ```bash
 du -sh ./data/rclone-cache
 ```
 
-Limítalo más en `config.yml` si el disco del host no puede con tanto:
+Puedes cambiar cualquiera de los dos límites en `config.yml`:
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-Si cambias la ruta del host detrás de `/config`, la caché se renombra y deja la copia anterior huérfana. zurg recupera esos árboles huérfanos en el siguiente inicio y registra lo que liberó. Consulta [config.md](../reference/config.md#disk-the-mount-uses).
+Si cambias la ruta del host detrás de `/config`, la caché se renombra y la copia anterior queda huérfana; zurg recupera esos árboles huérfanos al arrancar de nuevo y registra cuánto espacio liberó. Consulta [config.md](../reference/config.md#disk-the-mount-uses).
 
 ### Precarga de entorno para instalaciones desatendidas {#environment-seeding-for-unattended-installs}
 

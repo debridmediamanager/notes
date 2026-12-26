@@ -265,36 +265,36 @@ docker compose exec zurg /app/zurg doctor --working-dir /config
 
 ## 各类文件存放位置 {#what-lives-where}
 
-zurg 写入的所有内容都会解析到 `/config` 下，所以只要一个 `./:/config` 挂载，就能容纳整个安装：
+所有 zurg 写入的内容都解析到 `/config` 下，因此单个 `./:/config` 挂载就包含整个安装：
 
-| 路径 | 用途 |
+| 路径 | 作用 |
 |---|---|
 | `config.yml` | 设置和服务商凭据；Dashboard 中的修改会写回这里 |
 | `data/` | 库状态、本地文件、生成的密钥以及 rclone VFS 缓存 |
-| `logs/` | zurg 和 rclone 日志 |
-| `dump/` | 启用后的种子转储 |
+| `logs/` | zurg 和 rclone 的日志 |
+| `dump/` | 启用后保存的种子转储 |
 | `strm/` | 启用 `save_strm_files` 后生成的 `.strm` 文件 |
 | `nzbs/` | Usenet 后端的监视目录 |
 
 拉取或重新创建镜像不会改变这些文件。
 
-`data/rclone-cache` 是唯一会不断增长的目录。挂载会把它读取的每个文件完整下载下来，播放结束后也会保留，默认最多 **256G**。因此挂载目录需要在其他所有内容之外再留出缓存的空间。72 小时的过期时间限制实际上起不到限制作用：任何读取库的操作（包括媒体服务器的夜间扫描）都算作访问了该文件。
+会不断增长的是 `data/rclone-cache`。挂载会保留它读取过的内容：播放到结尾的电影会保留整个文件。播放结束后，缓存默认最多占用 **20G**，并且在磁盘剩余空间少于 30G 时不会继续增长（需要 rclone 1.64 或更高版本）。因此，挂载目录除了其他内容之外，还需要为缓存留出空间。72 小时的过期时间实际上无法限制缓存大小，因为任何读取库的操作（包括媒体服务器每晚的扫描）都会被视为访问了该文件。
 
 ```bash
 du -sh ./data/rclone-cache
 ```
 
-如果主机磁盘放不下这么多，可以在 `config.yml` 里把上限调低：
+要修改这两个限制，请编辑 `config.yml`：
 
 ```yaml
 rclone_extra_args:
   - "--vfs-cache-max-size"
-  - "50G"
+  - "100G"
   - "--vfs-cache-min-free-space"
-  - "20G"
+  - "50G"
 ```
 
-修改 `/config` 背后的主机路径会使缓存目录被重命名，旧的副本就会被遗留。zurg 会在下次启动时回收这些遗留目录，并在日志中记录释放了什么。详见 [config.md](../reference/config.md#disk-the-mount-uses)。
+如果更改 `/config` 所对应的主机路径，缓存会被重命名，旧副本就会失去关联。zurg 会在下次启动时回收这些孤立的目录，并记录释放了哪些空间。参见 [config.md](../reference/config.md#disk-the-mount-uses)。
 
 ### 无人值守安装的环境变量预置 {#environment-seeding-for-unattended-installs}
 
