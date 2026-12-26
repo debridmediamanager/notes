@@ -286,8 +286,8 @@ Everything zurg writes resolves against `/config`, so the single `./:/config` bi
 
 Pulling or recreating the image changes none of these files.
 
-`data/rclone-cache` is the one that grows. The mount downloads every file it
-reads in full and keeps it after playback ends, up to **20G** by default and
+`data/rclone-cache` is the one that grows. The mount keeps what it reads,
+the whole file for a film played to the end, after playback ends, up to **20G** by default and
 never past 30G free on the disk, so
 the bind directory needs room for the cache on top of everything else. The 72h
 age limit does not bound it in practice — anything that reads the library, a

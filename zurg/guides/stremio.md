@@ -38,7 +38,8 @@ indexer list and the result cap — and the addon URL is shown there with a copy
 button, built from the address you opened the dashboard on. That is the address
 to use: see [Installing it on another device](#installing-it-on-another-device).
 
-On startup zurg logs the addon URL:
+The config page's **Stremio Addon** card shows the addon URL. The token in it is
+in `data/stremio-token` and never logged:
 
 ```
 <zurg>/stremio/<token>/manifest.json

@@ -463,7 +463,7 @@ Get-NetFirewallApplicationFilter -Program "$HOME\zurg\zurg.exe" | Get-NetFirewal
 
 ## Keeping the cache small
 
-The mount saves every file it plays, in full, to `data\rclone-cache` inside the zurg folder (`$HOME\zurg\data\rclone-cache` if you used the one-line install). It keeps those files after playback ends and grows up to 20G by default, and stops caching when the drive is down to 30G free.
+The mount saves what it reads, which for a film played to the end is the whole file, to `data\rclone-cache` inside the zurg folder (`$HOME\zurg\data\rclone-cache` if you used the one-line install). It keeps it after playback ends and grows up to 20G by default, and stops caching when the drive is down to 30G free.
 
 Don't count on the 72h age limit to clean it up. Plex's scheduled tasks read the cached files every night, which resets their age, so nothing ever expires. The size cap is the limit that actually holds.
 

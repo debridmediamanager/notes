@@ -766,8 +766,10 @@ arr:
 ```
 
 Everything else stays in `acquisition:`: indexers, `prefer`, `max_size_gb`,
-`max_season_size_gb`, exclusions. The `acquisition:` block needs indexers for
-anything to be searched; `acquisition.sources` may be empty.
+`max_season_size_gb`, exclusions. Something has to be searchable:
+`acquisition.indexers`, or when that is empty the `watchlist:` indexers, then the
+Stremio addon's, then DMM's own when `dmm_api_key` is set.
+`acquisition.sources` may be empty.
 
 ### Setting up Seerr
 

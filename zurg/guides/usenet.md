@@ -67,7 +67,7 @@ providers:
   - type: nzb
     nntp:
       host: news.example.com
-      ...
+      # port, tls, username, password and the rest
 ```
 
 | Key | Default | Notes |

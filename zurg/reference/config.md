@@ -112,15 +112,15 @@ When running zurg on Windows, paths must be formatted differently:
 ```yaml
 # Mount path - use drive letter with escaped backslash or forward slash
 mount_path: "P:\\"       # Drive letter (escaped backslash)
-mount_path: "P:/"        # Drive letter (forward slash also works)
+# mount_path: "P:/"      # Drive letter (forward slash also works)
 
 # Binary paths - use forward slashes for paths to executables
 ffprobe_binary: "Q:/zurg/bin/ffprobe.exe"
 rclone_binary: "Q:/zurg/bin/rclone.exe"
 
 # Alternative: use double forward slashes (also valid)
-ffprobe_binary: "Q://zurg//bin//ffprobe.exe"
-rclone_binary: "Q://zurg//bin//rclone.exe"
+# ffprobe_binary: "Q://zurg//bin//ffprobe.exe"
+# rclone_binary: "Q://zurg//bin//rclone.exe"
 ```
 
 **Key points for Windows:**
@@ -138,7 +138,7 @@ These are the non-negotiables to get the server up and running.
 | `zurg` | string | *(required)* | Configuration version identifier. Must be set to `v1`; any other value (including an absent key) fails the load. |
 | `providers` | list | *(required)* | Your debrid and Usenet accounts, one entry each. See [Accounts](#accounts) below. The pre-provider top-level `token`, `download_tokens` and `strm_link_token` keys are deprecated: they still load, as a single Real-Debrid account, and startup warns. A `providers` block that already configures Real-Debrid wins and the stray key is ignored. |
 | `mount_path` | string | OS-dependent | The filesystem path where your rclone mount lives. Zurg uses this to tell media servers (Plex, Jellyfin, Emby) where to find files. Also used as the mount point when `rclone_enabled` is true. Defaults to `/mnt/zurg` (Linux), `/Volumes/Zurg` (macOS), or `Z:` (Windows). Docker users should set this to `/zurg_mnt/zurg` with `/zurg_mnt:/zurg_mnt:rshared` volume mount (see [docker.md](../setup/docker.md)). When the media server sees the mount somewhere else, such as Plex in Docker with the mount at `/zurg` while zurg mounts `/mnt/zurg`, see [Media server sees the mount at another path](#media-server-sees-the-mount-at-another-path). |
-| `base_url` | string | `""` | The externally-reachable URL of your zurg instance. Embedded into STRM files so media servers can stream content. If unset, STRM files will contain `localhost` URLs that won't work from other devices. Use your Tailscale IP, LAN IP, or a reverse-proxied domain. Example: `http://100.x.x.x:9999` |
+| `base_url` | string | `""` | The externally-reachable URL of your zurg instance. Embedded into STRM files so media servers can stream content. If unset, `.strm` files served over WebDAV use the address the reader asked zurg on, and those written to disk (`save_strm_files`) say `localhost`, which won't work from other devices. Use your Tailscale IP, LAN IP, or a reverse-proxied domain. Example: `http://100.x.x.x:9999` |
 
 ```yaml
 zurg: v1
@@ -162,7 +162,7 @@ Each entry in `providers` is one account. Any number can run side by side — Re
 | `strm_link_token` | string | `""` | A separate API token that resolves the reads arriving at the `/strm/` endpoint, so a player opening a `.strm` does not spend the token the live mount streams on. Falls back to `token` if not set. **Real-Debrid and AllDebrid** — the two backends that rotate credentials, and so the two where pinning `.strm` traffic to a key of its own means something. Accepted and unused on `torbox` and `nzb` entries. Premiumize, Debrid-Link and Offcloud accept only the account’s own `token` here. |
 | `disabled` | bool | `false` | Keeps an account in the config without loading it. If every entry is disabled, the load fails. |
 | `watchlist` | bool | `false` | Marks the account tried first for new torrent adds. That covers the download-client endpoints and acquisition's Torznab indexers. At most one entry may set it, and never an `nzb` or `torbox_nzb` one. With none set, the first account that can add torrents is used. Acquisition's NZBs go to the Usenet backend and never to this account. See [Watchlist](#watchlist). |
-| `add_torrents` | bool | `true` | Whether this account is offered new torrents at all — the ones the download-client endpoints are handed, and the ones acquisition takes from Torznab indexers. Set it `false` for an archive account, or one whose quota is spoken for: it goes on serving and reading its library while nothing new is ever put on it. **The order of the `providers:` list is the order the accounts that do take adds are tried in**, so this key and that order are read together; an account marked `watchlist: true` is tried first wherever it sits. Cannot be combined with `watchlist: true` on the same entry, and on an `nzb` entry it is ignored with a startup warning, since a news server is never handed a torrent. See [`qbittorrent`](#qbittorrent-the-torrent-download-client-sonarr-and-radarr-see). |
+| `add_torrents` | bool | `true` | Whether this account is offered new torrents at all — the ones the download-client endpoints are handed, and the ones acquisition takes from Torznab indexers. Set it `false` for an archive account, or one whose quota is spoken for: it goes on serving and reading its library while nothing new is ever put on it. **The order of the `providers:` list is the order the accounts that do take adds are tried in**, so this key and that order are read together; an account marked `watchlist: true` is tried first wherever it sits. `false` cannot be combined with `watchlist: true` on the same entry. On an `nzb` or `torbox_nzb` entry the key is ignored with a startup warning, since those are never handed a torrent. See [`qbittorrent`](#qbittorrent-the-torrent-download-client-sonarr-and-radarr-see). |
 | `cached_only` | bool | `false` | **`torbox_nzb` only.** Posts each NZB with TorBox's `add_only_if_cached`, so TorBox takes only a release it already holds. A miss leaves nothing on the account, lists as failed with the reason, and still counts as one of the 60 posts an hour. Off, TorBox fetches whatever it is given. Ignored with a startup warning on every other type; torrent grabs use [`qbittorrent.cached_only`](#qbittorrent-the-torrent-download-client-sonarr-and-radarr-see). See [TorBox hosted Usenet](../providers/torbox-nzb.md). |
 | `warm_connections` | int | `1` | How many connections this account keeps dialled and handshaken **to each host it has been using**, so a read does not pay to open one. Capped at 4. `-1` keeps none. Ignored on an `nzb` entry, whose floor is per account and lives at [`nntp.warm_connections`](../guides/usenet.md). See [warm connections](#warm-connections). |
 | `library` | block | *(none)* | Keep this account's catalog in local `.zurgtorrent` files instead of on the account, or move its finished releases into such a catalog. See [Local debrid catalogs](#local-debrid-catalogs). |
@@ -275,14 +275,14 @@ providers:
 
 Retention is per-provider: an article one server has aged out is very often still on another. Without a second account the only way to recover a dead article is PAR2, and that costs a read of the **entire release** — so a second server is the difference between fetching one article and re-reading everything.
 
-The keys above describe the first account. Anything under `servers` is a further account, asked only when the ones before it did not have the article. An existing single-server config keeps working unchanged.
+The keys above describe the first account. Anything under `servers` is a further account, asked by `priority`: accounts at the same number share the load, a higher number is asked when the lower ones could not deliver the article, and `backup` accounts come last. An existing single-server config keeps working unchanged.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `name` | string | value of `host` | Labels the account in logs. |
 | `host`, `port`, `tls`, `username`, `password`, `connections`, `pipeline_depth`, `warm_connections`, `socket_receive_buffer_kb` | | | As above. Each account has its own connection allowance. Pipelining and the receive buffer are set per account because tolerance for them belongs to the server. |
 | `priority` | int | `0` | Who is asked first, lowest first. Accounts sharing a priority form one pool: each request goes to one of them at random, weighted by how many connections each has free, so steady traffic splits in the ratio of their `connections` and a slow account, holding its connections longer, is offered less. An article one account does not hold is asked of the others. An account that accepts logins and then lets several requests in a row run out of time is left alone for a minute, then two, up to half an hour, while the others serve, and is then tried with one request at a time until it answers. While it is paused, the others saying they lack an article is not taken as final. An account that refuses eight articles of one release in a row is asked last for the rest of that release. The dashboard's traffic card and an hourly log line show each account's share and any pause. Spreading costs a few more logins than filling one account first did: each account keeps its own warm connections and tops them up, so a burst of N concurrent reads opens about 2N connections across two accounts instead of N on one. zurg logs a warning when that starts and a line when it answers again. |
-| `backup` | bool | `false` | Marks a block account, consulted only once every primary has answered *no such article* or sent a copy that fails its checksum. A primary being **busy** is not enough: zurg waits for it rather than spending metered bytes on something an unlimited account would have served. |
+| `backup` | bool | `false` | Marks a block account, consulted only once every primary has answered *no such article* sent a copy that fails its checksum, ran out of time or could not be reached. A primary being **busy** is not enough: zurg waits for it rather than spending metered bytes on something an unlimited account would have served. |
 | `backbone` | string | `""` | The article spool this account resolves to. Two accounts on one backbone hold the same articles, so once one has said it lacks an article, or sent it with a failed checksum, the other is skipped instead of being asked the same question. |
 
 ```yaml
@@ -403,7 +403,7 @@ If two section folders end in the same directory, say `/zurg/movies` and `/zurg4
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `plex_server_url` | string | `""` | URL of your Plex server. Required for Plex matching and watchlist features. Example: `http://localhost:32400`. The dashboard's Plex sign-in writes it for the server you pick. A rex picked there is written to `rex_url` as well; with rex as the Plex server zurg runs no Plex matching, season fix, Plex backups or trash sweep, since rex keeps no Plex database and takes what each title is from zurg (see [plex.md](../guides/plex.md#when-the-plex-server-is-rex)). |
+| `plex_server_url` | string | `""` | URL of your Plex server. Required for Plex matching and scans. The watchlist needs only `plex_token`. Example: `http://localhost:32400`. The dashboard's Plex sign-in writes it for the server you pick. A rex picked there is written to `rex_url` as well; with rex as the Plex server zurg runs no Plex matching, season fix, Plex backups or trash sweep, since rex keeps no Plex database and takes what each title is from zurg (see [plex.md](../guides/plex.md#when-the-plex-server-is-rex)). |
 | `plex_token` | string | `""` | Your Plex authentication token. Required alongside `plex_server_url`. |
 | `plex_scan_check_url` | string | value of `plex_server_url` | The Plex server zurg asks whether a library scan is running before it restarts the mount. It waits while one is. A mount that vanishes in the middle of a scan makes Plex trash everything it could not see. Set this on an instance that runs no Plex integration of its own. One instance per provider is the usual case. Setting `plex_server_url` there would also start Plex matching. |
 | `plex_scan_check_token` | string | value of `plex_token` | The token for `plex_scan_check_url`. |
@@ -443,19 +443,19 @@ Add something to your Plex watchlist and zurg fetches it. Every new watchlist it
 
 It needs a `plex_token` and at least one indexer. With no list of its own it borrows the Stremio addon's. The monitor talks to Plex's cloud service, so `plex_server_url` is not required. NZBs need an `nzb` or `torbox_nzb` provider on the same instance. Torrents need a debrid account that takes them. Either one is enough.
 
-Every option below is on the config page under **Plex Watchlist**, indexer list included; the dashboard writes this block rather than the legacy flat keys, and switching the monitor off there clears `plex_watchlist_enabled` too, since that one is ORed into the switch.
+Every option below is on the config page under **Plex Watchlist**, indexer list included; the dashboard writes this block rather than the legacy flat keys, and switching the monitor off there clears `plex_watchlist_enabled` too, since that one is ORed into the switch. All of it is read at startup. An `acquisition.sources` entry of `type: plex_watchlist` replaces this block's switch, `check_every_secs`, `remove_after_grab` and `only_new_items`, even while the entry is disabled, so set those on the entry when you have one; left out there they take the defaults, not the values here.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `enabled` | bool | `false` | Starts the monitor. The legacy `plex_watchlist_enabled` key still counts. |
 | `check_every_secs` | int | `60` | How often the watchlist is polled on Plex's cloud service. |
-| `indexers` | list | `[]` | Indexers to search, each with `name`, `url`, `api_key` and optional `api_path` and `type`. `type: torznab` marks a torrent indexer. Absent means `newznab`. A Torznab indexer that takes no key, such as Zilean, can leave `api_key` out and is asked without one. An entry with no `url`, or a Newznab one with no `api_key`, is not searched, and zurg says so at startup. The same shape as `stremio.indexers`, which is borrowed wholesale when this list is empty. |
+| `indexers` | list | `[]` | Indexers to search, each with `name`, `url`, `api_key` and optional `api_path` and `type`. `type: torznab` marks a torrent indexer. Absent means `newznab`. An entry with no `url` or no `api_key` is not searched. In `acquisition.indexers` a Torznab indexer that takes no key, such as Zilean, can leave `api_key` out, and zurg names the entries it does not search at startup. The same shape as `stremio.indexers`, which is borrowed wholesale when this list is empty. |
 | `prefer` | string | `"usenet"` | Which kind is tried first when an NZB and a torrent of the same resolution could both do. The resolution decides first, so a 2160p torrent goes before a 1080p NZB. `usenet` tries NZBs first, `torrents` tries torrents first, and `best` lets the ranking alone decide. See [Newznab and Torznab](../guides/acquisition.md#newznab-and-torznab). |
 | `max_size_gb` | int | `0` | Releases larger than this are dropped for movies and single episodes, and season packs holding more than this an episode. `0` is none, so `best` takes a full-disc remux. Releases whose size the indexer did not state are kept. |
 | `max_season_size_gb` | int | `0` | A cap on each season a season pack holds, per season it names. `0` is none: a pack is held only to `max_size_gb` per episode, when that is written, so the remux of a long season still counts. |
 | `quality` | string | `"best"` | Which release wins: `best` (resolution first, then size), `4k`, `1080p`, `720p` (prefer that resolution, fall back to best) or `smallest`. The legacy `watchlist_quality` key still counts. One value here; only `acquisition.quality` takes a list (see [Acquisition sources](#acquisition-sources)). |
 | `remove_after_grab` | bool | `true` | Takes a title off your Plex watchlist once the release zurg fetched for it has been checked. A title whose release was already in the library stays. Plex keeps no record of a removed entry, so set `false` if you want to keep the list. |
-| `only_new_items` | bool | `true` | The first run leaves what is already on the watchlist alone and fetches only what is added afterwards. `false` works through the existing list too. Applies once, at the first run. |
+| `only_new_items` | bool | `true` | The first run leaves what is already on the watchlist alone and fetches only what is added afterwards. `false` works through the existing list too. Applies once per source, at its first run. |
 
 `exclude_words` has no copy in this block. To keep words such as `DV` or `HDR10+` out of watchlist grabs, add an `acquisition:` block holding only `exclude_words`, or set **Exclude Words** on the dashboard's config page, which writes that block (`POST /config` key `acquisition_exclude_words`; `acquisition_prefer_words` for `prefer_words`). Every setting above still applies. See [excluding releases by name](../guides/acquisition.md#excluding-releases-by-name).
 
@@ -493,7 +493,7 @@ The block also takes `concurrency` (default `8`, `1` to `200`), how many titles 
 
 `prefer_words` (list, default empty) sits beside it, matched the same way, with no watchlist fallback either. A release whose name has one of these words, such as a release group, goes first among the releases of its resolution, the first word's before the second's. It never goes ahead of a resolution, and when no release has one of the words zurg takes what it would have taken anyway. See [preferring releases by name](../guides/acquisition.md#preferring-releases-by-name).
 
-`rank_groups` (bool, default `true`) orders the releases of a resolution by how good their release group's releases usually are, by [TRaSH Guides](https://trash-guides.info/)' tiers: Tier 01 groups first, groups TRaSH lists as low quality last. It comes after `prefer_words`, and for Usenet after the cheaper download, and never puts a release ahead of a better resolution. `check_streams` (bool, default `true`) reads a release's streams and sets it aside when they contradict its name, such as an HDR name over an 8-bit picture or a lossless audio name over AC-3 alone. Set either to `false` to turn it off. Neither applies to `radarr` or `sonarr` sources, whose profiles decide. See [ranking releases by group](../guides/acquisition.md#ranking-releases-by-group) and [releases that are not what their names say](../guides/acquisition.md#releases-that-are-not-what-their-names-say).
+`rank_groups` (bool, default `true`) orders the releases of a resolution by how good their release group's releases usually are, by [TRaSH Guides](https://trash-guides.info/)' tiers: Tier 01 groups first, groups TRaSH lists as low quality last. It comes after `prefer_words`, and for Usenet after the cheaper download, and never puts a release ahead of a better resolution. `check_streams` (bool, default `true`) reads a release's streams and sets it aside when they contradict its name, such as an HDR name over an 8-bit picture or a lossless audio name over AC-3 alone. Set either to `false` to turn it off. `rank_groups` does not apply with `quality: smallest`, or to `radarr` and `sonarr` sources, whose profiles rank releases; `check_streams` applies to every source. See [ranking releases by group](../guides/acquisition.md#ranking-releases-by-group) and [releases that are not what their names say](../guides/acquisition.md#releases-that-are-not-what-their-names-say).
 
 `report_history` (bool, default `true`) tells DMM's wanted list what happened to each wanted title: every release zurg took, every release it fetched or tried and turned down with the reason, and for a show which aired episodes it holds and lacks. It sends release names, sizes, post dates, torrent hashes and the SHA-256 of each NZB, never an indexer's name, a link, an account's name or a path. `upload_nzbs` (bool, default `true`) sends DMM an NZB zurg took from one of your indexers when DMM asks for it, with everything but the files, their articles and the password removed first. See [what zurg tells DMM](../guides/acquisition.md#what-zurg-tells-dmm-about-a-wanted-title).
 
@@ -831,7 +831,7 @@ Two things worth knowing. The filter directories are untouched by design, so a r
 
 #### Sidecar files, and what the two caps are for
 
-The embedded mount is a union whose first upstream is `data/local`, so when a program creates a new file on the mount, rclone writes it there and zurg is never asked. Nothing caps that tree — unless [`union_writable: server`](#rclone-settings) flips the union order, in which case the create arrives at zurg as a `PUT` and is refused outside `__magic__` and bounded by the two caps inside it, except for media. A video or audio file is taken whatever its size and is not charged to `sidecar_budget_mb`: rclone has already told the \*arr the copy landed, so a refused upload stayed in its write cache, was gone after a restart, and the \*arr unlinked the episode. A copy of a file the library holds is turned back into a placement within minutes, as with the default order; `zurg doctor`'s [disk checks](cli.md#zurg-doctor) warn about the rest.
+The embedded mount is a union whose first upstream is `data/local`, so when a program creates a new file on the mount, rclone writes it there and zurg is never asked. Nothing caps that tree — unless [`union_writable: server`](#rclone-settings) flips the union order, in which case the create arrives at zurg as a `PUT` and is refused outside `__magic__` and bounded by the two caps inside it, except for media. A video or audio file is taken whatever its size, and one larger than `sidecar_max_mb` is not charged to `sidecar_budget_mb`: rclone has already told the \*arr the copy landed, so a refused upload stayed in its write cache, was gone after a restart, and the \*arr unlinked the episode. A copy of a file the library holds is turned back into a placement within minutes, as with the default order; `zurg doctor`'s [disk checks](cli.md#zurg-doctor) warn about the rest.
 
 With the default order, the two caps are for the other kind of client: one that mounts `/dav` directly, with no union in front of it. Those send zurg the `PUT`, and zurg writes the body into `data/local/__magic__/<path>` — the very directory the union serves — so the two views show one directory rather than two. Without a bound, that is a general file store reachable over WebDAV, which is what `sidecar_max_mb` and `sidecar_budget_mb` exist to prevent for everything but media.
 
@@ -874,7 +874,7 @@ It needs both halves to be useful — an `nzb` or `torbox_nzb` provider to read 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `sabnzbd.enabled` | bool | `false` | Register the endpoint at `/api` and `/sabnzbd/api`. While off, neither route exists. |
-| `sabnzbd.api_key` | string | generated | The only gate on the endpoint. Sonarr and Radarr send no basic auth, so these routes sit outside it and the key is what stands in. Left empty with the block enabled, zurg generates one, keeps it in `data/sabnzbd-apikey` so it survives a restart, and logs it once at startup. |
+| `sabnzbd.api_key` | string | generated | The only gate on the endpoint. Sonarr and Radarr send no basic auth, so these routes sit outside it and the key is what stands in. Left empty with the block enabled, zurg generates one, and keeps it in `data/sabnzbd-apikey` so it survives a restart. The key is never logged; read it from that file. |
 | `sabnzbd.cors_origins` | list | none | Browser extensions allowed to read the endpoint's answers, as exact origins: `chrome-extension://<id>` or `moz-extension://<uuid>`. For NZB Unity, which calls the endpoint from its own extension origin. Websites, `*` and wildcards are ignored with a startup warning. The API key is still checked on every call. See [sabnzbd.md](../guides/sonarr-radarr.md#or-from-a-browser-extension-nzb-unity). |
 | `sabnzbd.categories` | list | `[tv, movies]` | The categories reported to the clients. Every one of them resolves to the same directory, so this exists only to stop a client warning about a category it cannot find — add whatever you configured in the \*arr. `*` is always reported as well. |
 | `sabnzbd.history_limit` | int | `60` | How many history entries Sonarr and Radarr read. zurg holds finished jobs past this in the queue until a slot frees, which happens when the client clears one or when one has gone ten minutes uncleared while jobs wait. Match it to the client's `DownloadClientHistoryLimit` if you raised that. `0` keeps their default of 60. |
@@ -901,7 +901,7 @@ Two halves make it useful. An account that can add torrents reads the magnet and
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `qbittorrent.enabled` | bool | `false` | Register the endpoint at `/api/v2` and `/qbittorrent/api/v2`. While off, neither route exists. |
-| `qbittorrent.api_key` | string | generated | The only gate on the endpoint. The clients send it as a bearer token when their **API Key** field is set, and accept it as the password on `auth/login` when it is not. Left empty with the block enabled, zurg generates one, keeps it in `data/qbittorrent-apikey` so it survives a restart, and logs it once at startup. |
+| `qbittorrent.api_key` | string | generated | The only gate on the endpoint. The clients send it as a bearer token when their **API Key** field is set, and accept it as the password on `auth/login` when it is not. Left empty with the block enabled, zurg generates one, and keeps it in `data/qbittorrent-apikey` so it survives a restart. The key is never logged; read it from that file. |
 | `qbittorrent.categories` | list | `[tv-sonarr, radarr]` | The categories reported to the clients — the two the \*arrs ship with. Every one of them resolves to the same directory, so this exists only to stop a client warning about a category it cannot find. |
 | `qbittorrent.save_path` | string | `<mount_path>/__magic__/__all__` | The save path reported to the clients, and the parent of every folder they import from. It must be the path **the \*arr** sees, which is not zurg's own when the \*arr runs in a container that mounts the library elsewhere. It must sit in the same volume as the root folders, or every import is a copy; see [sabnzbd.md](../guides/sonarr-radarr.md#one-volume-for-the-download-folder-and-the-root-folders). Set `sabnzbd.complete_dir` to the same value if you run both endpoints. |
 | `qbittorrent.cached_only` | bool | `true` | Accept a grab only onto an account that already holds the content, and refuse it inside the add otherwise, which is the one refusal Sonarr and Radarr act on. `false` lets an uncached grab download. Left unset while `download_timeout_mins` is written, it follows the old rule: `0` is cached-only and any other value downloads. See [Timeouts and cached-only mode](../guides/sonarr-radarr-torrents.md#timeouts-and-cached-only-mode). |
@@ -921,7 +921,7 @@ Fifteen minutes is a measured figure rather than a chosen one. AllDebrid parks a
 
 Which account a grab goes to is decided by [`add_torrents`](#accounts) and by the order of the `providers:` list. A grab that timed out or that an account gave up on is deleted from that account before the next one is tried. Only an instance zurg added itself for that grab and that never finished is ever a candidate. Nothing else this endpoint answers deletes anything from a debrid account.
 
-The API key is the whole of the authentication. Treat the endpoint the way you treat the rest of zurg's port. Put it on a trusted network or behind something that is. Basic auth cannot be used for it. The clients never send it and they read a 401 as a hard authentication failure they never retry.
+The API key guards every call; when the dashboard has a `username` and `password`, `auth/login` takes those too. Treat the endpoint the way you treat the rest of zurg's port. Put it on a trusted network or behind something that is. Basic auth cannot be used for it. The clients never send it and they read a 401 as a hard authentication failure they never retry.
 
 ### `arr`, the Radarr and Sonarr Seerr sends requests to
 
@@ -943,7 +943,7 @@ arr:
 
 ### The `stremio` addon
 
-zurg can be a Stremio addon that searches your own Newznab indexers and plays through the Usenet backend. It needs an `nzb` or `torbox_nzb` provider and at least one indexer. It is off until asked for. Setup and what a play does are in [stremio.md](../guides/stremio.md).
+zurg can be a Stremio addon that searches your own Newznab indexers and plays through the Usenet backend. It needs an NZB account, `nzb` or [`torbox_nzb`](../providers/torbox-nzb.md), and at least one indexer. With `torbox_nzb`, a release TorBox already holds starts within the addon's wait when no other NZB post is waiting; an uncached one must finish on TorBox first, which is longer than a player waits. It is off until asked for. Setup and what a play does are in [stremio.md](../guides/stremio.md).
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
@@ -1191,15 +1191,15 @@ Two more things worth knowing before raising it:
 - **A debrid account's floor is per host, a news account's is per account.** A debrid account is reached over many hosts — an API hostname, and a delivery host per link — and which ones is not knowable until a link has been minted, so the hosts kept warm are the ones the account has actually been using. At most 16 are kept at once, and one unused for 10 minutes is retired. A news account is one host, named in the config, and holds its session for as long as the plan allows — which is why its floor is the one that reliably pays off. See [Usenet](../guides/usenet.md).
 - **Warm connections are real connections, and count against the per-host ceiling the provider polices** — 32 on Real-Debrid and AllDebrid, 20 on TorBox. That is why the debrid floor is capped at 4: a floor that size leaves the ceiling essentially intact, where a large one would spend it on sockets carrying nothing.
 
-The floor is disabled when `proxy` is set, since an HTTP or SOCKS proxy makes zurg dial the proxy rather than the host, and there is nothing on the far side worth holding open.
+For debrid accounts the floor is off when `proxy` is set, since an HTTP or SOCKS proxy makes zurg dial the proxy rather than the host, and there is nothing on the far side worth holding open.
 
 ### Authentication & Proxy
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `username` | string | `""` | HTTP basic auth username. When set along with `password`, all requests to zurg (dashboard, WebDAV, API) require authentication. Leave empty to disable auth. |
+| `username` | string | `""` | HTTP basic auth username. With it set, the dashboard, WebDAV and zurg's own API require it and `password`. The SABnzbd, qBittorrent, `/arr`, Stremio, `/strm/` and NZB share routes stay outside it with a key or token of their own, and `version.txt` and `/ready` are open for health checks. Leave empty to disable auth. |
 | `password` | string | `""` | HTTP basic auth password. Must be set together with `username`. |
-| `proxy` | string | `""` | Route all of zurg's outbound network traffic through a proxy. Supports `http://`, `https://`, and `socks5://` protocols. Useful if your ISP blocks or throttles Real-Debrid traffic. Example: `socks5://user:pass@host:port`. The `PROXY` environment variable is used when this key is empty. |
+| `proxy` | string | `""` | Route zurg's web requests, to debrid services and everything else over HTTP, through a proxy. Connections to news servers do not use it and stay direct. Supports `http://`, `https://`, and `socks5://` protocols. Useful if your ISP blocks or throttles Real-Debrid traffic. Example: `socks5://user:pass@host:port`. The `PROXY` environment variable is used when this key is empty. |
 
 ```yaml
 username: ""
@@ -1460,7 +1460,7 @@ The oldest unused records go first when a budget fills. [persistent-caches.md](.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `memory_limit_mb` | int | unset | A soft ceiling, in MiB, on the memory zurg's Go runtime uses. Unset, an `nzb` account gets one worked out from its `cache_size_mb` and PAR2 budget plus 256 MiB, which then rises and falls with the library; without an `nzb` account there is none. A number you set is used as written and never adapted, so keep it above what zurg really holds, or it spends its time collecting garbage. `-1` turns the ceiling off. The `GOMEMLIMIT` environment variable wins over all of these. |
+| `memory_limit_mb` | int | `0` | A soft ceiling, in MiB, on the memory zurg's Go runtime uses. `0` or unset, an `nzb` entry gets one worked out from its `cache_size_mb` and the memory it keeps for rebuilt PAR2 data (not `par2_patch_cache_mb`, which is disk) plus 256 MiB, which then rises and falls with the library; without an `nzb` entry there is none. A number you set is used as written and never adapted, so keep it above what zurg really holds, or it spends its time collecting garbage. `-1` turns the ceiling off. The `GOMEMLIMIT` environment variable wins over all of these. Needs a restart. |
 
 ### CDN & Host Selection
 
@@ -1487,9 +1487,9 @@ number_of_hosts: 3
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `api_rate_limit_per_minute` | int | `250` | Maximum RD API calls per minute for general operations (everything except torrent listing). RD enforces its own limits; this prevents zurg from hitting them and getting temporarily blocked. Increase only if you're confident your RD plan allows it. |
+| `api_rate_limit_per_minute` | int | `250` | Maximum API calls per minute to each debrid account; Real-Debrid's torrent listing has its own limit below. The services enforce limits of their own, and this keeps zurg from being blocked for a while. Increase it only if you know your account allows it. AllDebrid is never asked more than 500 a minute. |
 | `torrents_rate_limit_per_minute` | int | `75` | Maximum RD API calls per minute specifically for the `/torrents` endpoint used to fetch your torrent list. This is separated because torrent listing is the most frequent API call and has its own rate dynamics. |
-| `fetch_torrents_page_size` | int | `5000` | How many torrents to fetch per page when syncing your RD library. Larger values mean fewer API calls but larger responses. If you have a very large library (10,000+ torrents), a higher value reduces sync time. |
+| `fetch_torrents_page_size` | int | `5000` | How many torrents to fetch per page when syncing your RD library. 5000 is also the most Real-Debrid honours, so a larger value is cut to it. A smaller one means more calls with smaller responses. |
 
 ```yaml
 api_rate_limit_per_minute: 250
@@ -1511,8 +1511,8 @@ use_range_verification: false
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `api_timeout_secs` | int | `60` | Maximum seconds to wait for any RD API call to respond. Increase if you're on a slow connection and API calls are timing out. |
-| `download_timeout_secs` | int | `15` | Maximum seconds to wait when testing download links (used during host speed tests and link verification). Not the timeout for actual file downloads. |
+| `api_timeout_secs` | int | `60` | Maximum seconds to wait for a debrid API call to respond, and to connect and sign in to a news server. Increase if you're on a slow connection and calls are timing out. |
+| `download_timeout_secs` | int | `15` | Maximum seconds to wait for a download host to answer, in link checks and when a file is opened, and for a news server to send an article. It does not limit how long a whole file may take. |
 | `retries_until_failed` | int | `2` | How many times to retry a failed API call before giving up and marking it as failed. Higher values add resilience against transient RD outages but slow down failure detection. |
 | `retry_503_errors` | bool | `false` | When true, retries requests that get a 503 (Service Unavailable) response from RD. RD returns 503 during maintenance or overload. Enable this if you experience frequent 503 errors that resolve themselves quickly. |
 
@@ -1527,11 +1527,11 @@ retry_503_errors: false
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `get_downloads_limit` | int | `1000` | Maximum number of RD download entries (non-torrent) to fetch, newest first. `-1` is no limit (fetch all), `0` skips fetching downloads entirely, and a positive number caps it. Useful if you use RD's direct link unrestricting feature and want those files visible in zurg. zurg keeps the list in memory and it grows with the account's age, so set `-1` only if you need hoster downloads older than the newest thousand in `__downloads__`. Leaving the key out means `1000`; an explicit `0` is honoured as "cache none" and logs a warning at startup, because that is usually a config written before `0` changed meaning. |
+| `get_downloads_limit` | int | `1000` | Maximum number of download entries (non-torrent) to fetch from each Real-Debrid, AllDebrid and TorBox account, newest first. `-1` is no limit (fetch all), `0` keeps none, and a positive number caps it. Useful if you use the service's direct link unrestricting feature and want those files visible in zurg. zurg keeps the list in memory and it grows with the account's age, so set `-1` only if you need hoster downloads older than the newest thousand in `__downloads__`. Leaving the key out means `1000`; an explicit `0` is honoured as "cache none" and logs a warning at startup, because that is usually a config written before `0` changed meaning. |
 | `load_dumped_torrents` | bool | `false` | When true, loads torrent data from the `dump/` folder and its subfolders on startup. This is a recovery mechanism — if zurg has previously dumped torrent state (e.g., during a crash), enabling this restores that state without re-fetching everything from RD. |
 | `log_requests` | bool | `false` | When true, logs detailed statistics for every download request (file path, response time, bytes served). Useful for debugging streaming issues or understanding access patterns. Generates significant log volume — disable in production. |
 | `log_level` | string | `DEBUG` | How much detail to log: `DEBUG`, `INFO`, `WARN`, `ERROR` or `FATAL`. Changing it from the dashboard takes effect immediately — no restart, and it re-levels every component at once. It overrides the `LOG_LEVEL` environment variable, so the dashboard control still works on a container that bakes one in; leave the key out to hand the choice back to `LOG_LEVEL`. A value that names no level is ignored with a warning at startup rather than being fatal. |
-| `disable_update_check` | bool | `false` | Once a day zurg asks GitHub for the newest public release and logs a line if it came out after your build was made. `true` stops asking. |
+| `disable_update_check` | bool | `false` | When it starts, zurg asks GitHub for the newest public release, at most once a day, and logs a line if it came out after your build was made. `true` stops asking. |
 | `traffic_alert_gb` | int | `0` | Warns when one debrid account moves more than this many GiB through zurg in a day (the day resets at 00:05 CET, with Real-Debrid's allowance). The warning names the files that used the most this hour and who read them, so a library scan or a client pulling whole files shows up while it is happening. zurg also logs a summary of the hour's largest files at the top of every hour, and a line for any single read of 1 GiB or more, whether or not the alert is set. `0` turns the alert off. |
 | `traffic_alert_webhook` | string | — | A Discord webhook the traffic alert is also posted to. Keep it private: anyone with the URL can post to that channel. |
 
@@ -1686,7 +1686,7 @@ Tags come from media analysis — see [tags.md](tags.md) for the full list.
 
 Patterns are written `/expression/flags`, where the flags are any of `i` (case-insensitive), `m` (multi-line), `s` (dot matches newline) and `x` (extended). A value with no slashes is compiled as a bare Go regular expression.
 
-Every condition in one filter entry must hold: `has_episodes: true` and `tags_match_any: [zurg_aud_cze]` in the same entry match only shows with Czech audio. Write separate entries, or an `or:` block, when any one of them should be enough. An explicit `and:` block means the same as one entry and reads more clearly when it is long:
+Every condition in one filter entry must hold: `has_episodes: true` and `tags_match_any: [zurg_aud_cze]` in the same entry match only shows with Czech audio. Write separate entries, or an `or:` block, when any one of them should be enough. The exception is `id`: an entry with one matches that torrent whatever its other conditions say, `provider` and `not_provider` aside, so give it an entry of its own. An explicit `and:` block means the same as one entry and reads more clearly when it is long:
 
 ```yaml
 directories:
