@@ -1,4 +1,4 @@
-# デブリッドの基準値 {#the-debrid-baseline}
+# debrid の基準値 {#the-debrid-baseline}
 
 zurg のコストと、**debrid** 経路（Real-Debrid、AllDebrid、TorBox）での速さについて。競合はいません。挑戦者は後のバージョンの zurg で、このファイルが、それが超えるべき基準です。
 

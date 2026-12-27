@@ -2,13 +2,13 @@
 
 Une carte de ce qu'est zurg, de la manière dont les pièces s'emboîtent et de la raison d'être de chaque package. Destinée à quelqu'un qui s'apprête à modifier le code : elle nomme les décisions structurantes et les invariants faciles à casser sans s'en rendre compte.
 
-Le détail de chaque package se trouve dans le `doc.go` de chacun. Ce document est le niveau au-dessus : la forme de l'ensemble, et le raisonnement qui découle de cette forme.
+Le détail de chaque package se trouve dans le `doc.go` de chacun. Ce document est le niveau au-dessus : la forme de l'ensemble, et le raisonnement dont découle cette forme.
 
 ## Qu'est-ce que zurg {#what-zurg-is}
 
 Un démon en Go qui présente la bibliothèque de torrents d'un compte debrid comme un système de fichiers virtuel. Il ne stocke aucun média. Chaque lecture est transformée en requête HTTP GET avec plage d'octets vers le CDN du fournisseur, au moment de la lecture.
 
-Il ne contient aucun contenu propre et refuse un PUT. Il est donc en lecture seule au sens qui compte pour les octets. Deux écritures sont acceptées : un rename, qui enregistre un nom sans toucher à aucun compte ([renaming.md](../guides/renaming.md)), et un DELETE, qui supprime la release de tous les comptes qui la contiennent. `__magic__` ajoute une troisième écriture dans un seul espace de noms, une disposition enregistrée ([magic.md](../guides/magic.md)). Ça marche partout dans cet espace, sauf à `__magic__/__all__` et aux dossiers de release directement à l'intérieur. Ce sont eux le miroir calculé dans lequel les clients de téléchargement importent.
+Il ne contient aucun contenu propre et refuse un PUT. Il est donc en lecture seule au sens qui compte pour les octets. Deux écritures sont acceptées : un rename, qui enregistre un nom sans toucher à aucun compte ([renaming.md](../guides/renaming.md)), et un DELETE, qui supprime la release de tous les comptes qui la contiennent. `__magic__` ajoute une troisième écriture dans un seul espace de noms, une disposition enregistrée ([magic.md](../guides/magic.md)). Ça marche partout dans cet espace, sauf à `__magic__/__all__` et aux dossiers de release directement à l'intérieur. Ce sont eux le miroir calculé depuis lequel les clients de téléchargement importent.
 
 Quatre vues sur la même bibliothèque :
 
@@ -105,7 +105,7 @@ La config est modifiable à chaud depuis le dashboard. `UpdateConfigFileAtomic` 
 
 Deux flags pilotent déjà le comportement réel :
 
-- **`ListIncludesFiles`** : la liste des torrents contient déjà le détail de chaque fichier. Ça transforme un scan complet de la bibliothèque, qui faisait un appel API par torrent, en un seul appel au total. C'est la différence la plus coûteuse entre les backends.
+- **`ListIncludesFiles`** : la liste des torrents contient déjà le détail de chaque fichier. Ça transforme un scan à froid de la bibliothèque, qui faisait un appel API par torrent, en un seul appel au total. C'est la différence la plus coûteuse entre les backends.
 - **`StoredLinksCanRot`** : un lien stocké peut mourir alors que le torrent a toujours l'air en bonne santé, donc les liens doivent être sondés. C'est une propriété de Real-Debrid, et une propriété coûteuse ; sur un backend qui génère les URLs à la demande, il n'y a rien à sonder, et sauter cette passe fait la différence entre un scan gratuit et un scan qui déclenche un blocage à l'échelle du compte.
 
 Les autres, `ServesLinksLocally`, `MaxActiveSlots`, `MaxConcurrentRequests`, `AddsPerHour`, `ContentExpires` et `SupportsFileSelection`, sont déclarés par chaque backend et lus par le code générique. La valeur zéro est volontairement la lecture la plus prudente : un provider qui oublie un champ obtient un comportement prudent plutôt qu'une avalanche de requêtes. Et un provider que zurg ne peut pas résoudre du tout se replie sur `unknownProviderCaps` dans `internal/torrent/providers.go`, qui énonce cette réponse prudente une seule fois au lieu de la répéter à chaque appel.
@@ -147,17 +147,17 @@ Nouveau paquet : implémentez `debrid.Provider`, appelez `debrid.Register` dans 
 
 ### Persistance {#persistence}
 
-Chaque entrée est écrite dans `data/<name>.zurgtorrent` au format JSON, et les infos de chaque torrent sont mises en cache dans `data/info/`. Au redémarrage, tout est chargé depuis le disque et c'est tout de suite utilisable, puis les données sont rafraîchies. Ça compte, parce qu'un scan à froid est limité par le rate-limit, pas par le CPU. Les torrents qui ne sont plus sur le compte peuvent être archivés dans `dump/` et apparaître dans le dossier `__dump__` (`load_dumped_torrents`).
+Chaque entrée est écrite dans `data/<name>.zurgtorrent` au format JSON. Deux noms peuvent donner le même nom de fichier ("My Movie" et "My_Movie") ; le second est alors écrit dans `data/<hash>+.zurgtorrent` (`dump_names.go`). Les informations de chaque torrent sont mises en cache dans `data/info/`. Au redémarrage, tout est chargé depuis le disque et le service est immédiatement opérationnel, puis les données sont rafraîchies. C'est important, car un premier scan à froid est limité par la limitation de débit de l'API et non par le CPU. Les torrents qui ne sont plus sur le compte peuvent être archivés dans `dump/` et apparaître dans le dossier `__dump__` (`load_dumped_torrents`).
 
-Ce qui ne peut être reconstruit par rien d'autre (la config, chaque zurgtorrent, le store `__magic__` dans `data/local/`, les NZB sources dans `nzbs/`) est enregistré dans un seul `.zurgbackup` en flux continu. `zurg backup` en crée un (tout comme la page Backup & Restore du tableau de bord), et `zurg restore-backup <file>` le décompresse dans le répertoire de travail. `internal/backup` gère le format. Un manifest est la première entrée, donc une restauration vérifie ce qu'elle a sous la main avant d'écrire quoi que ce soit.
+L'état que rien d'autre ne peut reconstruire — la configuration, chaque zurgtorrent, le magasin `__magic__` sous `data/local/`, les NZB sources sous `nzbs/` — tient dans un seul `.zurgbackup` en flux : `zurg backup` en écrit un (tout comme la page Backup & Restore du tableau de bord), et `zurg restore-backup <file>` le décompresse dans le répertoire de travail. `internal/backup` gère le format ; un manifeste est la première entrée, donc une restauration vérifie ce qu'elle a sous la main avant d'écrire quoi que ce soit.
 
-Noms de dossiers réservés : `__all__`, `__unplayable__`, `__dump__`, `__downloads__`, et un par compte sous la forme `__<provider-name>__`.
+Noms de répertoires réservés : `__all__`, `__unplayable__`, `__dump__`, `__downloads__`, et un par compte sous la forme `__<provider-name>__`.
 
 ### Torrent vs TorrentCopy
 
 Une release peut exister sur plusieurs comptes. zurg ne la montre qu'une seule fois. Voici la répartition :
 
-- **Les infos sur le contenu appartiennent à l'entrée** (`Torrent`) : le nom, le hash, les fichiers présents, les tags, l'id IMDB, le rename.
+- **Les infos sur le contenu appartiennent à l'entrée** (`Torrent`) : le nom, le hash, les fichiers présents, les tags, l'id IMDB, le renommage.
 - **Les infos sur le compte appartiennent à chaque copie** (`TorrentCopy`) : les ids de torrent créés par ce compte, les liens qu'il fournit, son propre état cassé et ses compteurs de nouvelles tentatives.
 
 Les ids de fichiers sont propres à chaque compte, en particulier. Real-Debrid numérote les fichiers d'un torrent et marque un sous-ensemble comme sélectionné. TorBox ne liste que ce qu'il a téléchargé et les numérote à sa façon. C'est pour ça que `FileSource` garde un `FileID` par fournisseur. La réparation construit sa sélection à partir des ids de la copie qu'elle répare. Si tu lis l'id d'un autre compte, tu re-ajoutes les mauvais fichiers.
@@ -192,7 +192,7 @@ Deuxième plus gros point du paquet. Les fichiers portent un état FSM (`ok_file
 2. **Retélécharger les fichiers cassés** : vous ne resélectionnez que ce qui est cassé.
 3. **Réinsertion** : on ré-ajoute le magnet et on récupère de nouveaux liens.
 4. **Archivage** : dernier recours pour les releases qu'on ne peut pas récupérer.
-5. **Proposer la release à un compte qui ne la possède pas** (`repair_across_accounts.go`) : les services ont des caches indépendants, donc une release qu'un compte a purgée, ou qu'il refuse à cause du nom de fichier, peut être mise en cache sur un autre. Une fois qu'aucun compte qui possède la release ne peut la réparer, les comptes configurés qui ne la possèdent pas sont sollicités dans l'ordre, et le premier qui a déjà le hash la prend. Le listing qui suit l'associe à l'entrée comme seconde copie via le chemin habituel `absorbCopy`, qui efface lui-même le verdict de l'entrée. Toujours en mode cache uniquement, via `AddIfCached` et jamais via `restrict_repair_to_cached` : un ajout que le compte devrait télécharger est annulé puis supprimé, donc c'est une réparation et jamais un retéléchargement. Un compte qui ne répond pas est mis en pause, d'un jour à environ quinze jours, et un balayage fait au maximum dix propositions. C'est ce qui permet de le lancer sans demande explicite sur une bibliothèque de releases condamnées.
+5. **Proposer la release à un compte qui ne la possède pas** (`repair_across_accounts.go`) : les services ont des caches indépendants, donc une release qu'un compte a purgée, ou qu'il refuse à cause du nom de fichier, peut être mise en cache sur un autre. Une fois qu'aucun compte qui possède la release ne peut la réparer, les comptes configurés qui ne la possèdent pas sont sollicités dans l'ordre, et le premier qui a déjà le hash la prend. Le listing qui suit l'associe à l'entrée comme seconde copie via le chemin habituel `absorbCopy`, qui efface lui-même le verdict de l'entrée. Toujours en mode cache uniquement, via `AddIfCached` et jamais via `restrict_repair_to_cached` : un ajout que le compte devrait télécharger est annulé puis supprimé, donc c'est une réparation et jamais un retéléchargement. Un compte qui répond non est mis en pause, d'un jour à environ quinze jours, et un balayage fait au maximum dix propositions. C'est ce qui permet de le lancer sans demande explicite sur une bibliothèque de releases condamnées.
 
 Autour de tout ça : backoff exponentiel, plafonds de tentatives par copie (`RepairCycles`, `AssignRetries`, persistés pour que les plafonds survivent aux redémarrages), limites horaires d'ajouts issues de `Capabilities.AddsPerHour`, vérifications des slots actifs, déduplication via une file d'attente adossée à un set, et une heuristique à l'échelle du balayage qui lit une rafale d'échecs « hoster-unavailable » comme une seule panne du fournisseur plutôt que comme N torrents cassés. Les verdicts « non réparable » sont enregistrés par copie et ne remontent à l'entrée que si *chaque* copie en porte un. Une erreur permanente de Real-Debrid ne dit rien sur la copie TorBox.
 

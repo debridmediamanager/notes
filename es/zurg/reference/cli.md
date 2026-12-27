@@ -134,13 +134,15 @@ La instancia no necesita estar en marcha. Así que es seguro programarlo. El arc
 
 ### zurg restore-backup
 
-Descomprime un `.zurgbackup` en el directorio actual. Cada archivo vuelve a la ruta de la que salió. Detén zurg antes. La restauración escribe archivos que una instancia en ejecución también está escribiendo.
+Desempaqueta un `.zurgbackup` en el directorio actual. Cada archivo vuelve a la ruta de la que salió. Detén zurg antes. La restauración escribe archivos que una instancia en marcha también está escribiendo.
 
 ```
 zurg restore-backup my-backup.zurgbackup
 ```
 
-Si ya hay un config en el directorio, se deja como está. Ese archivo guarda los tokens de los que depende toda la biblioteca. Pasa `--force-config` para sobrescribirlo.
+Un config que ya exista en el directorio se deja como está. Ese archivo guarda los tokens de los que depende toda la biblioteca. Pasa `--force-config` para sobrescribirlo.
+
+Ejecútalo con el mismo usuario con el que corre zurg. Los archivos restaurados pertenecen a quien ejecute el comando, y en Linux y macOS el config solo puede leerlo su propietario, así que un zurg que corriera con otro usuario no podría arrancar. El comando avisa cuando escribió el config y la carpeta, o el config que ya estaba, pertenece a otro usuario.
 
 ## Medición {#measuring}
 

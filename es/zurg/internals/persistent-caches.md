@@ -6,36 +6,21 @@ Las entradas importadas de NZB, Real-Debrid, AllDebrid y TorBox conservan todas 
 
 | Caché | Ubicación | Trabajo evitado |
 | --- | --- | --- |
-| Manifiestos de documentos NZB | `data/nzb-manifests/` | Analizar XML sin cambios para obtener nombres, tamaños, clasificación de recuperación, contraseñas y número de segmentos |
-| Índices de artículos NZB | `data/nzb-index/` | Reconstruir las referencias a artículos; lo usan tanto el modo `mmap` como el modo `resident` |
+| Manifiestos de documentos NZB | `data/nzb-manifests/` | Analizar XML sin cambios para obtener nombres, tamaños, clasificación de recuperación, contraseñas y recuentos de segmentos |
+| Índices de artículos NZB | `data/nzb-index/` | Reconstruir las referencias de artículos; lo usan los modos `mmap` y `resident` |
 | Artículos Usenet decodificados | `data/bytecache/articles/` | Descargar y decodificar con yEnc un artículo que ya se leyó |
-| Diseños de archivos | `data/archive-layouts/` | Volver a leer las cabeceras del archivo para reconstruir los rangos de volúmenes, las entradas anidadas y los desplazamientos ZIP aprendidos |
-| Bloques de archivo descomprimidos | `data/bytecache/decoded/` | Volver a decodificar para llegar a los rangos de bytes retenidos después de un reinicio o de un salto hacia atrás |
-| Estado del proveedor | `data/provider-cache/` | Reconstruir una ventana de descargas de RD sin cambios o pedir de nuevo la tabla de regiones de un TorBox |
-| Enlaces de descarga | `data/linkcache/` | Resolver de nuevo una URL que todavía es válida |
+| Estructuras de archivo | `data/archive-layouts/` | Volver a leer las cabeceras de los archivos para reconstruir los rangos de volúmenes, las entradas anidadas y los desplazamientos ZIP aprendidos |
+| Bloques de archivo descomprimidos | `data/bytecache/decoded/` | Volver a decodificar para llegar a los rangos de bytes retenidos tras un reinicio o una búsqueda hacia atrás |
+| Estado del proveedor | `data/provider-cache/` | Reconstruir la ventana de descargas de un RD sin cambios o pedir de nuevo la tabla de regiones de TorBox |
+| Enlaces de entrega | `data/linkcache/` | Resolver de nuevo una URL que todavía es válida |
 
-Los diseños de archivos admiten entradas RAR/ZIP almacenadas y comprimidas, fuentes anidadas,
-tramos cifrados y archivos divididos compatibles. Guardan referencias a las fuentes y
-desplazamientos, no lectores HTTP activos. Las URL actuales del proveedor se adjuntan al restaurar.
-Los diseños incompletos con volúmenes que faltan se reconstruyen desde la fuente. Los
-desplazamientos aprendidos de los payloads ZIP se guardan tras la primera lectura, sin pedir una
-cabecera para cada entrada al listar un directorio.
+Las estructuras de archivo admiten entradas RAR/ZIP almacenadas y comprimidas, fuentes anidadas, tramos cifrados y archivos divididos compatibles. Guardan referencias a la fuente y desplazamientos, no lectores HTTP activos. Las URL actuales del proveedor se vuelven a asociar al restaurar. Las estructuras incompletas con volúmenes que faltan se reconstruyen desde la fuente. Los desplazamientos aprendidos de la carga útil de ZIP se guardan tras la primera lectura, sin obtener de forma anticipada una cabecera para cada entrada durante el listado de un directorio.
 
-Los manifiestos NZB se comprueban contra el tamaño del archivo de origen, su fecha de modificación
-en nanosegundos y la versión del parser. `mmap` restaura los metadatos al instante y mapea el índice de
-artículos cuando hace falta. `resident` carga ese índice en memoria heap. `reparse` restaura los metadatos
-al instante, pero sigue analizando el XML cuando se necesitan las referencias a artículos.
-Las bibliotecas existentes crean los manifiestos durante su primer escaneo con esta versión;
-el guardado al arrancar se aplica en los escaneos y reinicios posteriores.
+Los manifiestos NZB se comprueban frente al tamaño del archivo de origen, la hora de modificación con precisión de nanosegundos y la versión del analizador, y frente a un hash de lo que indica el NZB. En cada inicio se leen los primeros y los últimos 16 KiB de cada NZB para esta comprobación, y el NZB completo si ha cambiado de cualquier forma desde entonces (por ejemplo, su modo). Lo que guardó una versión anterior no tiene hash. El primer inicio analiza cada NZB una vez y compara: se conserva lo guardado y se le asigna un hash, salvo que los ids de mensaje demuestren que pertenece a otro NZB del mismo tamaño y hora. `mmap` restaura los metadatos de inmediato y mapea el índice de artículos cuando hace falta. `resident` carga ese índice en la memoria heap. `reparse` restaura los metadatos de inmediato, pero sigue analizando el XML cuando se necesitan las referencias de artículos. Las bibliotecas existentes generan los manifiestos durante su primer escaneo con esta versión; el guardado al inicio se aplica en los escaneos y reinicios posteriores.
 
-Las peticiones simultáneas de AllDebrid y TorBox para la misma cuenta y el mismo archivo no cacheado ahora
-comparten una sola resolución. Cancelar a un llamador no cancela la resolución de otro. RD mantiene
-su coalescencia existente. TorBox usa los nombres y tamaños que ya están en el catálogo al resolver
-un archivo, en lugar de volver a pedir esos detalles.
+Las solicitudes concurrentes de AllDebrid y TorBox para la misma cuenta y el mismo archivo no almacenado en caché ahora comparten una única resolución. Cancelar la llamada de una parte no cancela la resolución de otra. RD conserva su unificación de solicitudes existente. TorBox usa los nombres y tamaños que ya están en el catálogo al resolver un archivo, en lugar de volver a pedir esos detalles.
 
-Los registros de detalles del proveedor en `data/info/` se memorizan tras la primera decodificación JSON
-por proceso. Cada reutilización comprueba la identidad del archivo, el tamaño y la fecha de modificación,
-y devuelve una copia independiente. Los archivos de biblioteca y de detalles se reemplazan de forma atómica.
+Los registros de detalles del proveedor en `data/info/` se memorizan tras la primera decodificación JSON por proceso. Cada reutilización comprueba la identidad, el tamaño y la hora de modificación del archivo, y devuelve una copia independiente. Los archivos de biblioteca y de detalles se reemplazan de forma atómica.
 
 ## Presupuestos de almacenamiento {#storage-budgets}
 
@@ -56,13 +41,13 @@ Los metadatos derivados crecen con la biblioteca y no cuentan dentro de estos pr
 
 ## Validación y recuperación {#validation-and-recovery}
 
-Los registros de metadatos nuevos y los bloques de bytes llevan sumas de comprobación. Los registros dañados y las escrituras de caché fallidas vuelven a la fuente. Los registros de artículos solo entran en la caché de disco después de una descarga completa y correcta, y se escriben después de que el artículo se haya entregado a la lectura que lo descargó, de modo que una lectura nunca espera a la caché. Si llega una ráfaga con más escrituras de artículos de las que pueden ejecutarse a la vez, se descartan los registros sobrantes en lugar de retener una lectura. Un registro descartado se vuelve a descargar la próxima vez que se necesite. La identidad de un artículo incluye la revisión del NZB, la configuración del servidor, el archivo y el segmento. La identidad de un archivo comprimido incluye las referencias de origen actuales, los tamaños, la configuración de la cuenta, la contraseña y la versión del formato. Reemplazar la fuente NZB también invalida los diseños de archivos y los bytes decodificados.
+Los registros de metadatos nuevos y los bloques de bytes llevan sumas de comprobación. Los registros dañados y las escrituras de caché fallidas recurren a la fuente. Los registros de artículos solo entran en la caché de disco tras una descarga completa y correcta, y se escriben después de que el artículo se haya entregado a la lectura que lo descargó, de modo que una lectura nunca espera a la caché. En una ráfaga, las escrituras esperan entre sí, no las lecturas a ellas. Solo cuando los registros en espera ocuparían más de 64 MB de memoria, detrás de un disco más lento que el servidor de noticias, se descartan los siguientes; un registro descartado se vuelve a descargar la próxima vez que se necesite. La identidad de un artículo incluye la revisión del NZB, la configuración del servidor, el archivo y el segmento; la identidad de un archivo comprimido incluye las referencias de origen actuales, los tamaños, la configuración de la cuenta, la contraseña y la versión del formato. Reemplazar la fuente NZB también invalida los diseños de archivos comprimidos y los bytes decodificados.
 
-La huella digital local de la fuente asume que un reemplazo cambia el tamaño o la fecha de modificación. Deliberadamente evita calcular el hash de todo el XML en cada inicio. Para conservar ambos valores en un reemplazo, hay que eliminar las cachés derivadas asociadas.
+La huella digital local de la fuente asume que un reemplazo cambia el tamaño o la hora de modificación. Deliberadamente evita calcular el hash de todo el XML en cada inicio. Para conservar ambos datos en un reemplazo, hay que eliminar las cachés derivadas asociadas.
 
-Las instantáneas de RD solo se aceptan si son del mismo token y del mismo límite de descarga configurado, dentro de una hora, y después de que una comprobación en vivo confirme que coinciden la entrada más reciente y el total. Si la lista cambia, se lanza una reconciliación completa. Las tablas de regiones de TorBox mantienen su vida útil actual de seis horas. La vida útil de las URL de entrega y el manejo de fallos de los proveedores no cambian: un diseño que ya está abierto abre su payload antes de confirmar el éxito de HTTP, para que una URL revocada siga el camino normal de resolución y reintento.
+Las instantáneas de RD solo se aceptan para el mismo token y el mismo límite de descarga configurado, dentro de una hora, y después de que una comprobación en vivo confirme la entrada más reciente y el número total. Si la lista cambia, se activa una reconciliación completa. Las tablas de regiones de TorBox conservan su vigencia actual de seis horas. La vigencia de las URL de entrega y el manejo de fallos de los proveedores no cambian: un diseño caliente abre su carga útil antes de confirmar la respuesta HTTP correcta, de modo que una URL revocada siga el camino normal de resolución y reintento.
 
-Las mutaciones de enlaces de entrega disparan un volcado a disco agrupado aproximadamente un segundo después. El reintento cada cinco minutos y el volcado al apagar se mantienen. El reemplazo atómico evita que los lectores vean registros escritos a medias; no es una garantía de fsync frente a cortes de energía. Los archivos nuevos de caché usan el modo `0600` en Unix, porque los enlaces y los diseños de archivos cifrados pueden contener credenciales o claves derivadas. En Windows se usan las ACL del directorio que los contiene en lugar de los bits de permiso de Unix.
+Las mutaciones de enlaces de entrega activan un volcado a disco combinado tras aproximadamente un segundo. El reintento cada cinco minutos y el volcado al apagar se mantienen. El reemplazo atómico evita que los lectores vean registros escritos a medias; no es una garantía de fsync frente a cortes de energía. Los archivos nuevos de caché usan el modo `0600` en Unix, porque los enlaces y los diseños de archivos comprimidos cifrados pueden contener credenciales o claves derivadas. En Windows se usan las ACL del directorio que los contiene en lugar de los bits de permisos de Unix.
 
 ## Copias de seguridad con cachés calientes {#backups-with-warm-caches}
 

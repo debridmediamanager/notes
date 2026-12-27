@@ -134,13 +134,15 @@ Die Instanz muss nicht laufen. Deshalb kannst du das Backup problemlos per Zeitp
 
 ### zurg restore-backup
 
-Entpackt ein `.zurgbackup` in das aktuelle Verzeichnis. Jede Datei landet wieder an ihrem ursprünglichen Pfad. Stoppe zuerst zurg. Die Wiederherstellung schreibt Dateien, die eine laufende Instanz ebenfalls schreibt.
+Stellt aus einem `.zurgbackup` alles im aktuellen Verzeichnis wieder her. Jede Datei landet wieder an dem Pfad, an dem sie ursprünglich lag. Stoppe zuerst zurg. Die Wiederherstellung schreibt Dateien, in die eine laufende Instanz ebenfalls schreibt.
 
 ```
 zurg restore-backup my-backup.zurgbackup
 ```
 
-Eine Config, die schon im Verzeichnis liegt, bleibt unangetastet. Die Datei enthält die Tokens, an denen die ganze Bibliothek hängt. Übergib `--force-config`, um sie zu überschreiben.
+Eine Konfiguration, die bereits im Verzeichnis liegt, bleibt unangetastet. Diese Datei enthält die Tokens, an denen die gesamte Bibliothek hängt. Mit `--force-config` wird sie überschrieben.
+
+Führe den Befehl als der Benutzer aus, unter dem zurg läuft. Die wiederhergestellten Dateien gehören dem Benutzer, der den Befehl ausführt. Unter Linux und macOS kann die Konfiguration nur von ihrem Besitzer gelesen werden. Ein zurg, das unter einem anderen Benutzer läuft, könnte daher nicht starten. Der Befehl warnt, wenn er die Konfiguration geschrieben hat und der Ordner einem anderen Benutzer gehört, oder wenn die vorhandene Konfiguration einem anderen Benutzer gehört.
 
 ## Messen {#measuring}
 

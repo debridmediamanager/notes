@@ -1,5 +1,93 @@
 # Changelog
 
+## File kamu tetap ada, pengaturan menyembunyikan kunci kamu, dan pembacaan Usenet jadi lebih stabil {#your-own-files-stay-settings-hide-your-keys-and-usenet-reads-are-steadier}
+
+Ini adalah putaran perbaikan besar, di nightly tanggal 28 Desember 2026. Baca daftar pertama sebelum Anda memperbarui.
+
+### Periksa sebelum memperbarui {#check-before-you-update}
+
+- **zurg di dalam dashboard di domain lain** (Homarr, Organizr): tambahkan alamat dashboard itu ke pengaturan baru [`frame_ancestors`](config.md#authentication--proxy), atau tampilannya tidak akan muncul. Domain yang sama, atau host yang sama di port lain, tidak perlu apa-apa, kecuali reverse proxy Anda tidak meneruskan `Host` maupun `X-Forwarded-Host`.
+- **Mengubah server di halaman pengaturan**: masukkan lagi password, token, atau key-nya bersamaan dengan perubahan itu. Berlaku untuk indexer, proxy, news server, serta Plex, Jellyfin, dan Emby. Halaman tidak lagi menampilkan nilai yang tersimpan, dan zurg tidak mengirimkannya ke alamat yang bukan tujuannya.
+- **Link berbagi di balik proxy yang meminta login**: orang yang Anda beri link baru sekarang memerlukan login itu dari Anda. Sebelumnya login tersebut ada di dalam link, dan bisa dibaca siapa pun yang mendapatkannya. Link yang sudah Anda bagikan sebelumnya masih memuatnya, jadi ubah login itu jika hal tersebut penting.
+- **[`torbox_nzb`](../providers/torbox-nzb.md)**: download yang sudah ada di akun Anda, atau yang tidak bisa dibedakan oleh zurg dari download yang Anda tambahkan sendiri, akan tetap ada ketika release-nya dihapus. Dulu zurg ikut menghapusnya. Yang tetap ada akan mempertahankan slot-nya selama mengunduh, jadi hapus di TorBox jika Anda tidak menginginkannya. Download yang gagal atau kedaluwarsa tetap dihapus, kecuali download itu sudah ada sebelum zurg mengirim NZB.
+- **`max_size_gb`**: NZB yang ukurannya tidak dicantumkan oleh indexer, atau dicantumkan dengan salah, sekarang juga dibatasi oleh pengaturan ini, sehingga beberapa NZB yang diambil sebelumnya tidak akan diambil lagi.
+- **Skrip yang menghapus lewat `/manage`**: permintaan dengan `placed` akan ditolak jika isi `__magic__` sudah berubah sejak itu. Permintaan tanpa `placed` tetap berjalan seperti sebelumnya.
+- **Memulihkan backup dengan sudo**: lakukan sebagai user tempat zurg berjalan. Di Linux dan macOS, config yang dipulihkan, yang berisi token Anda, hanya bisa dibaca oleh pemiliknya.
+
+### File dan unduhan kamu tidak terhapus karena kesalahan {#your-files-and-downloads-are-not-deleted-by-mistake}
+
+- Menghapus sebuah rilis akan menyisakan NZB yang sudah menggantikannya dengan nama yang sama. Catatan sampah lama tidak lagi menghapus NZB yang sudah Anda pasang kembali.
+- Pengambilan dari SABnzbd, akuisisi, atau pemutaran tidak pernah menimpa NZB yang sudah Anda taruh sendiri di folder. NZB lain yang diunggah dengan nama yang sudah terpakai akan disimpan di sebelahnya, dengan tambahan 12 karakter pada namanya.
+- Unduhan TorBox dan torrent yang sudah ada di akun Anda sebelum zurg memakainya akan tetap ada saat sebuah rilis dihapus atau ditingkatkan. Salinan yang ditambahkan versi lama juga mungkin tetap ada, karena zurg tidak punya catatan tentangnya. Riwayat akuisisi menunjukkan kapan sebuah salinan lama tetap ada dan alasannya.
+- Konten yang Anda tambahkan lagi saat atau setelah penghapusannya gagal tidak lagi dihapus pada daftar berikutnya.
+- Membatalkan torrent TorBox yang masih menunggu di antrean akan menghapusnya. Torrent yang sudah mulai tetap tersimpan di akun Anda, karena bisa jadi itu torrent yang Anda tambahkan sendiri. Log akan mencatat hal ini, dan Anda dapat menghapusnya di TorBox.
+- Unduhan Usenet TorBox dihapus bersama rilisnya jika zurg tahu bahwa dialah yang membuatnya. Jika zurg tidak bisa memastikannya, yaitu untuk NZB dari sebelum pembaruan ini dan untuk unduhan yang menunggu di antrean TorBox, zurg hanya menghapus yang gagal atau sudah kedaluwarsa. Perbaikan untuk unduhan tersebut tetap berjalan seperti sebelumnya.
+- Torrent atau NZB tidak ditambahkan dua kali ketika jawaban penyedia atas percobaan pertama hilang dan zurg menemukannya di akun saat percobaan berikutnya, atau saat pengambilan qBittorrent yang sama datang lagi.
+- Penghapusan qBittorrent hanya bisa menunjuk ke hash torrent, tidak pernah ke file lain.
+- Jika isi yang ditempatkan dari sebuah rilis di `__magic__` berubah setelah Anda mengonfirmasi penghapusan, zurg akan bertanya lagi. Begitu pula alat MCP saat file `.strm` sebuah rilis berubah. Halaman Manage dan alat MCP menyebutkan apa yang ditempatkan di sana sebelum menghapusnya.
+- Menghapus atau mengganti nama sebuah rilis, atau keluarnya rilis dari direktori `added_within`, akan menyisakan file `.strm`, poster, file `.nfo`, dan subtitle yang bukan buatan zurg. File `.strm` lama tetap ada di tempat zurg tidak bisa memastikan bahwa dialah yang menulisnya. Satu-satunya pengecualian adalah file `.strm` milik Anda yang namanya persis sama dengan yang ditulis zurg di folder itu, file tersebut tetap diganti oleh zurg.
+- Penghapusan yang gagal disimpan akan dilaporkan, dan file tetap ada.
+- Menghapus trailer tidak lagi menghapus seluruh rilis ketika arsipnya hanya bisa dibaca sebagian.
+
+### Pemutaran dan arsip {#playback-and-archives}
+
+- Halaman web yang dikirim server sebagai ganti film tidak lagi diputar sebagai film, dan unduhan yang terputus dilaporkan, bukan terlihat selesai.
+- Pembacaan yang macet tidak pernah dilanjutkan dengan byte dari file lain.
+- RAR yang rusak tidak lagi membuat unpacker crash, dan bisa diputar lagi setelah diperbaiki. RAR yang menyatakan jendela (window) sangat besar hanya memakai memori sebesar yang dibutuhkan file-filenya.
+- Entri zip bisa diputar lagi setelah satu kali pembacaan gagal, dan arsip yang terdaftar lebih panjang dari isinya kini bisa dibuka.
+- Pemutaran rilis yang sudah Anda ganti tidak lagi menampilkan bagian dari rilis lama.
+
+### Usenet dan perbaikan {#usenet-and-repair}
+
+- Sebuah artikel tidak lagi dianggap hilang hanya karena koneksi putus atau server berita sedang mati. zurg akan menanyakan server lain dan salinan artikel lain dulu.
+- File di Usenet tetap bisa dibuka dan dicari posisinya saat server berita cadangan sedang mati.
+- Unduhan yang sehat tidak lagi dijeda, dan rilis yang masih bisa diperbaiki tidak lagi ditinggalkan, hanya karena server berita cadangan membalas dengan error.
+- Server berita yang tidak merespons akan dibiarkan selama satu menit, alih-alih menahan setiap pembacaan. zurg akan memberi tahu jika sebuah server tidak mengizinkan siapa pun masuk selama sepuluh menit dan tiga kali percobaan, atau selama tiga jam jika akun menyatakan semua koneksinya sedang dipakai. Sampai saat itu, zurg tidak menganggap artikel hilang jika server ini mungkin memilikinya.
+- Posting dengan beberapa set PAR2 akan diperbaiki di semuanya. Perbaikan tidak lagi menimpa file yang sehat dan memakai nama file lain.
+- NZB yang diganti dengan NZB lain yang memiliki nama, ukuran, dan tanggal yang sama tidak menyimpan apa pun tentang NZB lama. Pada drive yang tidak mencatat kapan file terakhir berubah, seperti FAT dan sebagian share, NZB yang hanya berbeda di bagian tengahnya tidak akan terdeteksi. Saat pertama kali dijalankan setelah pembaruan ini, zurg akan membaca setiap NZB secara utuh, sehingga butuh waktu lebih lama jika NZB-nya banyak, dan artikel yang tersimpan di disk akan diunduh ulang sekali. Saat dijalankan berikutnya, zurg hanya membaca bagian awal dan akhir setiap NZB. Ini memang sedikit, tetapi tetap berarti pada disk yang lambat atau share jaringan.
+- Berkas PAR2 yang rusak tidak lagi bisa memenuhi memori, dan saat zurg dihentikan, semua koneksi Usenet ditutup sekaligus.
+
+### Pustaka dan `__magic__` {#library-and-__magic__}
+
+- Dua rilis yang namanya hanya berbeda karena spasi, garis bawah, atau huruf besar dan kecil tidak lagi saling menimpa rename, tag, dan file tersembunyi milik masing-masing.
+- Sebuah rilis keluar dari `__unplayable__` begitu disajikan kembali, dan hanya masuk ke sana ketika tidak ada akun yang bisa memutarnya.
+- Akun yang lambat menahan perpustakaan paling lama setengah menit.
+- `__magic__` tetap menyimpan perubahannya setelah crash atau perubahan yang sangat besar. Jika ia tidak bisa membaca seluruh tabelnya, ia menyimpan file itu dengan nama lain, mencatatnya di log, lalu tetap bekerja dengan bagian yang berhasil dibaca. Ia menolak perubahan hanya ketika tidak ada ruang untuk menyimpan file tersebut.
+- Subtitle diletakkan di samping video yang tepat, dan memindahkan folder membawa semua file di dalamnya.
+- Ikon pensil rename membuka file yang benar, dan sebuah file tidak bisa diberi nama yang sudah dipakai file lain dalam daftar.
+- Episode yang bisa diputar tetap tercantum ketika sisa paket ditinggalkan.
+- Batas ukuran untuk unduhan otomatis juga berlaku untuk NZB ketika indexer memberi ukuran yang salah atau tidak memberi ukuran sama sekali. NZB yang tidak bisa dibaca zurg tidak akan diambil.
+- Perpustakaan lokal di share yang tidak ter-mount menolak perubahan yang tidak bisa disimpannya.
+- Crash di repair tidak lagi menghentikan zurg.
+- File di `__downloads__` tetap bisa diakses selama daftar disegarkan, dan ketika penyegaran gagal.
+
+### Pengaturan, kata sandi, dan berbagi {#settings-passwords-and-sharing}
+
+- Halaman pengaturan dan `/config` menyembunyikan kata sandi, token, dan kunci indexer dengan tanda bintang. Saat disimpan, nilai yang tersimpan tetap dipakai. zurg hanya meminta Anda memasukkannya lagi jika Anda mengubah server yang terkait dengannya. Ini tidak membuat zurg tanpa `username` dan `password` aman untuk dipasang di internet.
+- Kunci API, token Plex, dan kata sandi proxy tidak ditampilkan di log maupun pesan error.
+- Situs web lain tidak lagi bisa menampilkan halaman zurg di dalam frame. Jika dasbor di domain lain menyematkan zurg, tambahkan alamatnya ke pengaturan [`frame_ancestors`](config.md#authentication--proxy) yang baru.
+- Tautan berbagi NZB tidak lagi memuat login dari `base_url` Anda. Jika proxy Anda meminta login tersebut, orang yang Anda bagikan tautannya perlu mendapatkannya secara terpisah.
+- Dasbor hanya mengambil berbagi dari alamat http dan https. `zurg nzb-sync` tetap menerima sebuah folder. Unggahan SABnzbd memeriksa kunci API sebelum file disimpan.
+- Batas laju atau ukuran halaman yang kurang dari 1 di config dibaca sebagai 1, dan filter kosong tidak lagi membuat library crash.
+- Pengaturan `proxy` atau variabel `PROXY` yang tidak bisa dipakai zurg akan disebutkan namanya di awal, tempat zurg sebelumnya crash.
+- Program yang terhubung tetapi tidak mengirim permintaan dalam 30 detik akan diputus.
+- WebDAV menjawab penghapusan atau pemindahan dengan 409 jika ada dua file dengan nama yang sama, dan penghapusan dengan 403 jika file tersebut berada di `__magic__`.
+- Pengunduhan semua file `.strm` gagal dengan alasan yang jelas jika ada symlink di antaranya.
+- Alamat Stremio disembunyikan saat addon dimatikan, dan saat keluar dari server media, zurg memberi tahu jika perubahan itu tidak bisa disimpan.
+- Di Windows, config tidak pernah tertulis setengah jadi saat program lain sedang membukanya.
+
+### Cadangan, Plex, dan alat lainnya {#backups-plex-and-other-tools}
+
+- Cadangan menyertakan file secara utuh meskipun file tersebut berubah saat cadangan berjalan, dan cadangan yang gagal tidak mengubah cadangan terakhir. Jika cadangan hanya bisa ditulis langsung di tempat, seperti satu file yang di-mount ke Docker, penulisan yang gagal bisa membuatnya tidak lengkap, dan zurg memberi tahu lokasi cadangan yang utuh. Di Linux dan macOS, konfigurasi yang dipulihkan hanya bisa dibaca oleh pemiliknya.
+- Kecocokan Plex tetap disimpan ketika Plex hanya menjawab sebagian dari sebuah library.
+- `zurg mcp` tetap merespons saat panggilan tool yang lama sedang berjalan, dan berakhir bersama client-nya. Input yang dikirim lewat pipa tetap dijawab hingga sepuluh menit setelah input berakhir.
+- Sebuah mount tidak lagi ditandai gagal karena rclone sebelumnya berakhir terlambat.
+- Mount yang dihentikan, atau dihentikan lalu dijalankan lagi, saat start, restart, atau pemulihan sebelumnya masih menunggu Plex akan tetap berhenti, atau tetap berjalan.
+- Me-restart mount dari dashboard akan menghidupkannya kembali juga ketika Plex membutuhkan waktu lebih dari 20 detik.
+- Mount yang dihentikan lalu dijalankan lagi dari dashboard, atau dimatikan lalu dinyalakan lagi, akan diawasi kembali dan kembali hidup ketika rclone berhenti secara tiba-tiba.
+- zurg tidak lagi menjalankan ulang rclone saat sedang dimatikan.
+- Memulihkan file dengan tool MCP tidak lagi membuat Plex dan media server lain memindai foldernya.
+
 ## zurg menemukan anime, acara harian, dan special untuk Sonarr {#zurg-finds-anime-daily-shows-and-specials-for-sonarr}
 
 Sumber Sonarr dulu melewatkan serial harian, serial anime, dan special sebuah serial, masing-masing dengan satu peringatan. Sekarang, episode yang hilang dari acara harian juga diminta berdasarkan tanggal tayangnya (`The Daily Show 2026.11.03`), anime diminta berdasarkan nomor yang dipakai acara itu untuk menghitung (`Jujutsu Kaisen 30` adalah episode keenam musim kedua), dan special diminta sebagai season `00`, di samping pencarian biasa berdasarkan season dan episode. Parser Sonarr sendiri yang menentukan episode apa yang dimaksud setiap rilis, seperti untuk serial lain, dan quality profile menilainya seperti sebelumnya. Video yang ditempatkan untuk anime atau acara harian diberi nama `JUJUTSU KAISEN - S02E06 - <the release's own name>`, karena rescan Sonarr membaca file hanya dari namanya dan akan menempatkan `2nd Season - 06` di season 1. Video untuk serial standar dan special tetap memakai namanya. Special masuk ke folder yang dinamai oleh **Specials Folder Format** di Sonarr, dan hanya rilis yang bernama `S00Exx` yang bisa cocok dengan special. Lihat [Apa yang diminta zurg dari Sonarr](../guides/acquisition.md#what-zurg-asks-sonarr-for).

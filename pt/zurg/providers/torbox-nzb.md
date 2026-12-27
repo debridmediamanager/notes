@@ -54,11 +54,12 @@ Um post que o TorBox não consegue baixar é reportado ao Sonarr ou Radarr como 
 
 ## O que é diferente de `nzb` {#what-differs-from-nzb}
 
-- **Sem conta de notícias.** Não há limite de conexões para configurar nem retenção de provedores para considerar. O próprio spool do TorBox decide de quais posts é possível baixar.
-- **Nenhum artigo é decodificado aqui.** O TorBox baixa a release inteira. Download de artigos, reparo com PAR2, cache de artigos e verificações de artigos não se aplicam; o cache de disco dos arquivos decodificados continua valendo. Um grab é considerado concluído quando o TorBox o baixou.
-- **Cache de 30 dias.** Uma release que outra pessoa já baixou no TorBox fica pronta na hora. O TorBox remove uma release 30 dias depois de tê-la guardado em cache. O botão de reparo no painel baixa a release de novo, enviando o NZB mais uma vez, então mantenha os arquivos em `nzbs/`. O zurg nunca reenvia por conta própria, porque o TorBox considera downloads automáticos repetidos como abuso.
+- **Sem conta de notícias.** Não há limite de conexões para dimensionar nem retenção dos provedores para considerar. O próprio spool do TorBox decide de onde um post pode ser baixado.
+- **Nenhum artigo é decodificado aqui.** O TorBox baixa o release inteiro. Busca de artigos, reparo com PAR2, cache de artigos e verificações de artigos não se aplicam; o cache de disco dos arquivos já decodificados continua valendo. Um download é verificado pelo fato de o TorBox tê-lo baixado.
+- **Um cache de 30 dias.** Um release que outra pessoa já baixou no TorBox fica pronto na hora. O TorBox remove um release 30 dias depois de tê-lo colocado em cache. O botão de reparo no painel baixa o release de novo, enviando o NZB mais uma vez, então mantenha os arquivos em `nzbs/`. O zurg nunca reenvia por conta própria, porque o TorBox considera downloads automáticos repetidos como abuso.
+- **Seus próprios downloads permanecem.** Desde o nightly de 28 de dezembro de 2026, excluir um release, ou o NZB dele em `nzbs/`, também exclui o download que o post do zurg criou no TorBox. Um download do mesmo NZB que já estava na conta antes permanece, e a partir de então é listado como o que é. Antes de cada post, o zurg lista a conta e a fila dela para distinguir os dois casos. Quando não consegue distinguir, ele só exclui o download depois que ele falhou ou expirou; um que funciona permanece e mantém seu slot ou seu lugar na conta até você excluí-lo no TorBox. Isso vale para NZBs enviados por um zurg mais antigo e para um download que esperou na fila do TorBox antes de começar. O log informa cada um que permanece.
 - **Um slot por NZB em andamento.** Um post que o TorBox ainda está baixando ocupa um dos slots ativos do seu plano. Uma entrada `torbox` na mesma chave usa os mesmos slots para os seus torrents.
-- **60 posts por hora.** O TorBox aceita essa quantidade de NZBs novos por hora, por chave. Um backlog grande, como uma pasta `nzbs/` cheia na primeira inicialização, leva horas para ser processado.
+- **60 posts por hora.** O TorBox aceita essa quantidade de novos NZBs por hora por chave. Um grande acúmulo, como uma `nzbs/` completa na primeira inicialização, leva horas para ser processado.
 
 ## Pegando apenas o que o TorBox já tem {#taking-only-what-torbox-already-holds}
 

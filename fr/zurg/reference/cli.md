@@ -134,13 +134,15 @@ L'instance n'a pas besoin de tourner. Tu peux donc la planifier sans risque. Le 
 
 ### zurg restore-backup
 
-Décompresse un `.zurgbackup` dans le répertoire courant. Chaque fichier est remis à son chemin d'origine. Arrête zurg d'abord. La restauration écrit des fichiers qu'une instance en cours d'exécution écrit aussi.
+Désarchive un `.zurgbackup` dans le répertoire courant. Chaque fichier revient à l'emplacement d'où il provient. Arrête zurg d'abord. La restauration écrit des fichiers qu'une instance en cours d'exécution est aussi en train d'écrire.
 
 ```
 zurg restore-backup my-backup.zurgbackup
 ```
 
-Une config déjà présente dans le répertoire est laissée intacte. Ce fichier contient les tokens dont dépend toute la bibliothèque. Passe `--force-config` pour l'écraser.
+Une configuration déjà présente dans le répertoire est laissée telle quelle. Ce fichier contient les jetons sur lesquels repose toute la bibliothèque. Passe `--force-config` pour l'écraser.
+
+Lance-le avec le même utilisateur que celui sous lequel tourne zurg. Les fichiers restaurés appartiennent à la personne qui exécute la commande, et sous Linux et macOS la configuration n'est lisible que par son propriétaire : un zurg qui tournerait sous un autre utilisateur ne pourrait donc pas démarrer. La commande affiche un avertissement lorsqu'elle a écrit la configuration et que le dossier, ou la configuration qui s'y trouvait, appartient à un autre utilisateur.
 
 ## Mesures {#measuring}
 

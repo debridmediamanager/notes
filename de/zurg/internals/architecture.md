@@ -142,19 +142,11 @@ speichert sie zwischen, und er führt die Hintergrundjobs aus.
 
 ### Persistenz {#persistence}
 
-Jeder Eintrag wird als JSON nach `data/<name>.zurgtorrent` geschrieben, und die Infos
-zu jedem Torrent werden unter `data/info/` zwischengespeichert. Ein Neustart lädt alles von der Festplatte
-und ist sofort wieder einsatzbereit. Danach wird aktualisiert. Das ist wichtig, weil ein kalter Scan
-durch das Rate-Limit ausgebremst wird, nicht durch die CPU. Torrents, die das Konto verlassen haben,
-können in `dump/` archiviert und als Verzeichnis `__dump__` angezeigt werden
-(`load_dumped_torrents`).
+Jeder Eintrag wird als JSON in `data/<name>.zurgtorrent` geschrieben. Zwei Namen können denselben Dateinamen ergeben ("My Movie" und "My_Movie"); der zweite wird dann in `data/<hash>+.zurgtorrent` geschrieben (`dump_names.go`). Die Informationen pro Torrent werden unter `data/info/` zwischengespeichert. Ein Neustart lädt alles von der Festplatte und ist sofort nutzbar, danach wird aktualisiert. Das ist wichtig, weil ein kalter Scan durch das Rate-Limit ausgebremst wird, nicht durch die CPU. Torrents, die nicht mehr im Konto sind, können in `dump/` archiviert und als Verzeichnis `__dump__` angezeigt werden (`load_dumped_torrents`).
 
-Den Stand, den nichts anderes wiederherstellen kann (die Konfiguration, jede zurgtorrent-Datei, den `__magic__`-Speicher unter `data/local/` und die Quell-NZBs unter `nzbs/`), speichert ein einziges gestreamtes `.zurgbackup`.
-`zurg backup` erstellt eins (ebenso wie die Seite Backup & Restore im Dashboard),
-`zurg restore-backup <file>` entpackt es ins Arbeitsverzeichnis. `internal/backup` verwaltet das Format.
-Ein Manifest ist der erste Eintrag, sodass eine Wiederherstellung prüft, was sie gerade enthält, bevor sie etwas schreibt.
+Der Zustand, den nichts anderes neu aufbauen kann — die Konfiguration, jeder zurgtorrent, der `__magic__`-Speicher unter `data/local/`, die Quell-NZBs unter `nzbs/` — steckt in einer einzigen gestreamten `.zurgbackup`-Datei: `zurg backup` erstellt eine (ebenso die Seite Backup & Restore im Dashboard), und `zurg restore-backup <file>` entpackt sie in das Arbeitsverzeichnis. `internal/backup` ist für das Format zuständig; ein Manifest ist der erste Eintrag, sodass ein Restore prüft, was er da vor sich hat, bevor er irgendetwas schreibt.
 
-Reservierte Verzeichnisnamen: `__all__`, `__unplayable__`, `__dump__`, `__downloads__` und pro Konto einer als `__<provider-name>__`.
+Reservierte Verzeichnisnamen: `__all__`, `__unplayable__`, `__dump__`, `__downloads__` und pro Konto jeweils `__<provider-name>__`.
 
 ### Torrent vs. TorrentCopy {#torrent-vs-torrentcopy}
 

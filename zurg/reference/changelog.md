@@ -1,5 +1,93 @@
 # Changelog
 
+## Your own files stay, settings hide your keys and Usenet reads are steadier
+
+This is a large round of fixes, in the nightly of 28 December 2026. Read the first list before you update.
+
+### Check before you update
+
+- **zurg inside a dashboard on another domain** (Homarr, Organizr): add the dashboard's address to the new [`frame_ancestors`](config.md#authentication--proxy) setting, or it no longer shows. The same domain, or the same host on another port, needs nothing, unless your reverse proxy passes on neither `Host` nor `X-Forwarded-Host`.
+- **Changing a server on the settings page**: enter its password, token or key again with it. That goes for indexers, the proxy, news servers, and Plex, Jellyfin and Emby. The page no longer shows the stored one, and zurg does not send it to an address it was not meant for.
+- **Share links behind a proxy that asks for a login**: people you give a new link to now need that login from you. It was in the link before, readable by anybody who got it. Links you gave out before still have it, so change that login if it matters.
+- **[`torbox_nzb`](../providers/torbox-nzb.md)**: a download that was already on your account, or that zurg cannot tell from one you added yourself, stays when its release is removed. zurg used to delete those too. What stays keeps its slot while it downloads, so delete it at TorBox if you do not want it. One that failed or expired goes too, unless it was there before zurg posted the NZB.
+- **`max_size_gb`**: NZBs of which the indexer states no size, or a wrong one, are now held to it as well, so some that were taken before are not any more.
+- **Scripts that delete through `/manage`**: a request with `placed` is refused when what is placed in `__magic__` changed since. One without it works as before.
+- **Restoring a backup with sudo**: do it as the user zurg runs as. On Linux and macOS the restored config, which has your tokens, can be read by its owner only.
+
+### Your files and downloads are not deleted by mistake
+
+- Deleting a release keeps an NZB that has taken its place under the same name. An old trash record no longer deletes an NZB you put back.
+- A SABnzbd grab, an acquisition or a play never replaces an NZB you put in the folder yourself. A different NZB that is uploaded under a name already taken is kept beside it, with 12 characters added to its name.
+- TorBox downloads and torrents that were on your account before zurg used them stay there when a release is removed or upgraded. Copies that older versions added may stay too, as zurg has no record of them. The acquisition history says when an old copy stays, and why.
+- Content you add again while or after its delete fails is no longer deleted at the next listing.
+- Cancelling a TorBox torrent that still waits in its queue removes it. One that has started stays on your account, as it may be one you added yourself. The log says so, and you can delete it at TorBox.
+- A TorBox Usenet download is deleted with its release when zurg knows that it made it. Where it cannot tell, for NZBs from before this update and for downloads that waited in TorBox's queue, it deletes only those that failed or expired. Repairs of them work as before.
+- A torrent or NZB is not added a second time when the provider's answer to the first try got lost and zurg finds it on the account at the next try, or when the same qBittorrent grab comes again.
+- A qBittorrent delete can only name a torrent hash, never another file.
+- If what is placed from a release in `__magic__` changes after you confirm a delete, zurg asks again. So do the MCP tools when a release's `.strm` files change. The Manage page and the MCP tools name what is placed there before they delete it.
+- Deleting or renaming a release, or its leaving an `added_within` directory, leaves `.strm` files, posters, `.nfo` files and subtitles that are not zurg's own. An old `.strm` file stays where zurg cannot tell that it wrote it. The one exception is a `.strm` of yours with exactly the name zurg writes in that folder, which zurg still replaces.
+- A delete that cannot be saved is reported, and the file stays.
+- Deleting a trailer no longer deletes the whole release when its archive could be read only in part.
+
+### Playback and archives
+
+- A web page a server sends in place of a film no longer plays as the film, and a download that breaks off is reported instead of looking complete.
+- A stalled read is never continued with bytes of another file.
+- A damaged RAR no longer crashes the unpacker, and plays again once it is repaired. A RAR that states a huge window takes only the memory its files need.
+- Zip entries play again after one failed read, and archives listed longer than they are open.
+- Playback of a release you replaced no longer shows parts of the old one.
+
+### Usenet and repair
+
+- An article is no longer called missing because a connection broke or a news server was out. zurg asks the other servers and the other copies of the article first.
+- Files on Usenet open and seek while a backup news server is out.
+- A healthy grab is no longer paused, and a repairable release no longer given up, because a backup news server answered with an error.
+- A news server that does not answer is left alone for a minute instead of holding up every read. zurg says so when one has let nobody in for ten minutes and three tries, or for three hours when the account says all its connections are in use. Until then it does not call an article missing that this server may have.
+- Posts with several PAR2 sets are repaired in all of them. A repair no longer writes over a healthy file that bears another file's name.
+- An NZB replaced by another one of the same name, size and date gets nothing saved about the old one. On drives that do not say when a file last changed, such as FAT and some shares, one that differs only in its middle is not noticed. The first start after this update reads every NZB whole, so it takes longer with many NZBs, and the articles kept on disk are fetched again once. Later starts read the beginning and the end of each, which is little but not nothing on a slow disk or a network share.
+- Damaged PAR2 files can no longer fill the memory, and stopping zurg closes all Usenet connections at once.
+
+### Library and `__magic__`
+
+- Two releases whose names differ only in a space, an underscore or upper and lower case no longer lose each other's renames, tags and hidden files.
+- A release leaves `__unplayable__` as soon as it is served again, and goes there only when no account can play it.
+- A slow account holds up the library for half a minute at most.
+- `__magic__` keeps its changes after a crash or a very large change. If it cannot read all of its table, it keeps the file under another name, says so in the log and works on with what it could read. It refuses changes only when there is no room to keep that file.
+- Subtitles go beside the right video, and moving a folder takes every file along.
+- The rename pencil opens the right file, and a file cannot be given a name another one is listed by.
+- Episodes that play stay listed when the rest of a pack is given up on.
+- The size limit for automatic downloads also holds for NZBs when the indexer gives a wrong size or none. An NZB zurg cannot read is not taken.
+- A local library on a share that is not mounted refuses changes it cannot keep.
+- A crash in repair no longer stops zurg.
+- Files in `__downloads__` stay available while the list is refreshed, and when a refresh fails.
+
+### Settings, passwords and sharing
+
+- The settings page and `/config` show passwords, tokens and indexer keys masked. Saving keeps the stored ones. zurg asks for one again only when you change the server it belongs to. This does not make a zurg without `username` and `password` safe to put on the internet.
+- API keys, Plex tokens and proxy passwords stay out of logs and errors.
+- Other websites can no longer show zurg's pages in a frame. If a dashboard on another domain embeds zurg, add its address to the new [`frame_ancestors`](config.md#authentication--proxy) setting.
+- NZB share links no longer contain the login of your `base_url`. If your proxy asks for that login, people you share with need it separately.
+- The dashboard fetches shares from http and https addresses only. `zurg nzb-sync` still takes a folder. SABnzbd uploads check the API key before the file is kept.
+- A rate limit or page size below 1 in the config is read as 1, and an empty filter no longer crashes the library.
+- A `proxy` setting or `PROXY` variable zurg cannot use is named at the start, where zurg crashed.
+- A program that connects and sends no request within 30 seconds is dropped.
+- WebDAV answers a delete or a move with 409 when two files are listed by that name, and a delete with 403 when the file is placed in `__magic__`.
+- The download of all `.strm` files fails with a reason when a symlink is among them.
+- The Stremio address is hidden while the addon is off, and signing out of a media server says when that could not be saved.
+- On Windows, the config is never left half-written while another program has it open.
+
+### Backups, Plex and other tools
+
+- A backup includes files whole that change while it runs, and a failed backup leaves the last one alone. Where the backup can only be written in place, as with a single file mounted into Docker, a failed write can leave it incomplete, and zurg says where the whole one is. On Linux and macOS a restored config can be read by its owner only.
+- Plex matches are kept when Plex answers only part of a library.
+- `zurg mcp` keeps answering while a long tool call runs, and ends with its client. What was piped in is still answered for up to ten minutes after the input ends.
+- A mount is no longer marked failed because an earlier rclone ended late.
+- A mount stopped, or stopped and started again, while an earlier start, a restart or a recovery was still waiting for Plex stays stopped, or stays up.
+- Restarting the mount from the dashboard brings it back also when Plex takes longer than 20 seconds.
+- A mount that was stopped and started again from the dashboard, or switched off and on, is watched again and comes back when rclone dies.
+- zurg no longer starts rclone again while it is shutting down.
+- Restoring a file with the MCP tools no longer makes Plex and other media servers scan its folder.
+
 ## zurg finds anime, daily shows and specials for Sonarr
 
 A Sonarr source used to skip a daily series, an anime series and a series' specials, with one warning each. Now a daily show's missing episodes are also asked for by the day they aired (`The Daily Show 2026.11.03`), an anime's by the number the show counts them at (`Jujutsu Kaisen 30` is the second season's sixth), and specials as season `00`, beside the usual search by season and episode; Sonarr's own parser says which episode each release is, as it does for any series, and the quality profile judges it as before. A video placed for an anime or a daily show is named `JUJUTSU KAISEN - S02E06 - <the release's own name>`, because Sonarr's rescan reads a file by its name alone and would file `2nd Season - 06` under season 1; a standard series' and a special's videos keep their names. Specials go in the folder Sonarr's **Specials Folder Format** names, and only a release naming `S00Exx` can match one. See [What zurg asks Sonarr for](../guides/acquisition.md#what-zurg-asks-sonarr-for).

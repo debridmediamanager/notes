@@ -123,6 +123,8 @@ Three keys shape who gets asked:
 
 Every account keeps a warm floor of its own as well, out of its own allowance: a retention gap sends a read straight past the primary, so the account reached for the first time is exactly the one whose dial nobody has paid yet. A two-connection block account can be told to hold none with `warm_connections: -1`.
 
+While an account is out, because its connection broke or it refused the login, an article the others lack is not called missing: the account may be the one that has it. A read of that article fails and can be tried again, and nothing is filled with silence, written down or repaired. An account that has let nobody in for ten minutes, over three attempts or more, such as a used-up block account or one with a wrong password, no longer counts, and the log says so once. One that says it is full, because another program has its connections, counts for three hours.
+
 Reselling is rife, so `backbone` is worth filling in: two accounts you bought from different companies may sit on the same spool, and without it every miss is asked twice. Group them by whatever name you like — the string is only compared against other entries.
 
 At startup zurg names every account it will use:
@@ -131,7 +133,7 @@ At startup zurg names every account it will use:
 Usenet account nzb connected: nntps://unlimited.example.com:563 (30 connections) + nntps://second-unlimited.example.com:563 (20 connections) [usenetexpress] + nntps://block.example.com:563 (10 connections) [backup] [omicron]
 ```
 
-The census that decides whether a release needs repairing asks every account before calling an article missing, and asks each one only about what its predecessors lacked. A transport failure is never mistaken for an aged-out article: if an account timed out or dropped the article partway, that failure is what gets reported, so a timeout never causes silence to be served and a repair to be scheduled for something that was never gone. An account that could not be reached at all does not count: if another account says the article is gone, it is treated as gone.
+The census that decides whether a release needs repairing asks every account before calling an article missing, and asks each one only about what its predecessors lacked. A transport failure is never mistaken for an aged-out article: if an account timed out or dropped the article partway, that failure is what gets reported, so a timeout never causes silence to be served and a repair to be scheduled for something that was never gone. An account that could not be reached at all, or whose host did not answer the connect, is left alone for a minute and counts as out: see above for how long it keeps the others' answer from being final.
 
 ### Configuring providers in the Dashboard
 
@@ -307,7 +309,7 @@ Only the file that is clearly the release is renamed: the biggest entry in the a
 
 - **Removing** an NZB from `nzbs/` removes the release from the library, drops its cached reader and article cache, and forgets any repaired bytes it held.
 - **Deleting a Usenet release from the Dashboard deletes the `.nzb` file from disk.** There is nowhere else for it to live. This is not the same as deleting a torrent from a debrid account, where the file stays on the service.
-- **Replacing an NZB in place is the slow way to do it.** Writing over a file does not change the directory, so the watch above cannot see it; what notices is the periodic change check, which reads the file's modification time and re-parses it — up to the first `check_for_changes_every_secs` check that comes more than 15 seconds after the last directory read (about 30 seconds at the default). Removing the old file and adding the new one is noticed within a second or two, and is what an indexer or the SABnzbd endpoint does anyway.
+- **Replacing an NZB in place is the slow way to do it.** Writing over a file does not change the directory, so the watch above cannot see it; what notices is the periodic change check, which reads when the file was modified or otherwise changed and re-parses it — up to the first `check_for_changes_every_secs` check that comes more than 15 seconds after the last directory read (about 30 seconds at the default). Removing the old file and adding the new one is noticed within a second or two, and is what an indexer or the SABnzbd endpoint does anyway.
 
 ---
 
@@ -530,7 +532,9 @@ enable_repair: true            # the default; set false to turn PAR2 repair off
 par2_patch_cache_mb: 512       # budget for data/par2/; -1 keeps repairs in memory only
 ```
 
-The rebuilt bytes are written under `data/par2/<nzb-id>/` and picked back up when the file is next opened, so a restart does not cost a full re-read of the release. Only the spans that are actually gone are kept — a damaged release usually costs single-digit megabytes — and whole releases are dropped least-recently-used first when the budget is exceeded. Each release's spans are stamped with the modification time of the NZB they were rebuilt from, so a re-saved NZB discards them rather than serving bytes at offsets that may have moved.
+The rebuilt bytes are written under `data/par2/<nzb-id>/` and picked back up when the file is next opened, so a restart does not cost a full re-read of the release. Only the spans that are actually gone are kept — a damaged release usually costs single-digit megabytes — and whole releases are dropped least-recently-used first when the budget is exceeded. Each release's spans are stamped with the modification time and a hash of the NZB they were rebuilt from, so a re-saved NZB discards them rather than serving bytes at offsets that may have moved. An NZB that takes the place of another of the same size and time is told apart by the hash. On filesystems that do not say when a file last changed (Windows, FAT, some shares) that is noticed at the next start, and one that differs only in its middle is not noticed at all.
+
+A post can carry more than one PAR2 set, one for each episode for example. One repair goes through all of them, a set at a time, and each rebuilds the files it was made over. The release is reported beyond repair when one of its sets has too little recovery data for its damage.
 
 A repair announces itself and then says what it cost:
 

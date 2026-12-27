@@ -137,20 +137,11 @@ Paket baru, implementasikan `debrid.Provider`, panggil `debrid.Register` di `ini
 
 ### Persistence
 
-Setiap entri ditulis ke `data/<name>.zurgtorrent` sebagai JSON, dan info per-torrent
-di-cache di `data/info/`. Saat restart, data dimuat dari disk dan langsung siap dipakai,
-lalu di-refresh di belakang layar. Ini penting karena scan dari nol dibatasi oleh
-rate-limit, bukan CPU. Torrent yang sudah tidak ada di akun bisa
-diarsipkan ke `dump/` dan ditampilkan sebagai direktori `__dump__`
-(`load_dumped_torrents`).
+Setiap entri ditulis ke `data/<name>.zurgtorrent` dalam format JSON. Dua nama bisa menghasilkan satu nama file yang sama ("My Movie" dan "My_Movie"); yang kedua ditulis ke `data/<hash>+.zurgtorrent` (`dump_names.go`). Info per torrent disimpan dalam cache di `data/info/`. Saat restart, data dimuat dari disk dan langsung bisa dilayani, lalu disegarkan. Ini penting karena pemindaian dingin dibatasi oleh rate limit, bukan oleh CPU. Torrent yang sudah keluar dari akun bisa diarsipkan ke `dump/` dan ditampilkan sebagai direktori `__dump__` (`load_dumped_torrents`).
 
-Status yang tidak bisa dibangun ulang dari mana pun (config, setiap zurgtorrent, penyimpanan `__magic__` di `data/local/`, dan NZB sumber di `nzbs/`) disimpan dalam satu file `.zurgbackup` yang di-stream.
-`zurg backup` membuatnya (begitu juga halaman Backup & Restore di dashboard), dan `zurg restore-backup <file>` mengekstraknya
-ke working directory. `internal/backup` mengatur formatnya. Manifest adalah
-entri pertama, jadi restore akan memvalidasi isi file sebelum menulis apa pun.
+Status yang tidak bisa dibangun ulang dari mana pun, yaitu konfigurasi, setiap zurgtorrent, penyimpanan `__magic__` di `data/local/`, dan NZB sumber di `nzbs/`, disimpan dalam satu file `.zurgbackup` yang di-stream. `zurg backup` membuat file ini (begitu juga halaman Backup & Restore di dashboard), dan `zurg restore-backup <file>` mengekstraknya ke direktori kerja. `internal/backup` mengatur formatnya. Entri pertama adalah manifest, sehingga proses restore memvalidasi isi file sebelum menulis apa pun.
 
-Nama direktori yang dicadangkan: `__all__`, `__unplayable__`, `__dump__`,
-`__downloads__`, dan satu per akun sebagai `__<provider-name>__`.
+Nama direktori yang sudah dipesan: `__all__`, `__unplayable__`, `__dump__`, `__downloads__`, dan satu untuk setiap akun dengan format `__<provider-name>__`.
 
 ### Torrent vs TorrentCopy
 

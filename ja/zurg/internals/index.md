@@ -17,7 +17,7 @@ zurg を動かすだけなら、ここの内容は必要ありません。
 
 | ページ | 内容 |
 |---|---|
-| [デブリッドのベースライン](debrid-baseline.md) | zurg のコストと、Real-Debrid、AllDebrid、TorBox での体感速度。 |
+| [debridのベースライン](debrid-baseline.md) | zurg のコストと、Real-Debrid、AllDebrid、TorBox での体感速度。 |
 | [トレントのライフサイクル](torrent-lifecycle.md) | グラブの実行中に各アカウントが実際に報告する内容をライブで記録したもの。 |
 | [Real-Debrid APIのメモ](realdebrid-behavior.md) | リンクの仕様、ファイル選択、cached が実際に意味するもの。 |
 

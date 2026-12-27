@@ -1,5 +1,93 @@
 # Registro de cambios {#changelog}
 
+## Tus archivos propios se quedan, los ajustes ocultan tus claves y las lecturas de Usenet son más estables {#your-own-files-stay-settings-hide-your-keys-and-usenet-reads-are-steadier}
+
+Esta es una gran tanda de correcciones, en la versión nightly del 28 de diciembre de 2026. Lee la primera lista antes de actualizar.
+
+### Revisa antes de actualizar {#check-before-you-update}
+
+- **zurg dentro de un panel en otro dominio** (Homarr, Organizr): añade la dirección del panel a la nueva opción [`frame_ancestors`](config.md#authentication--proxy), o deja de mostrarse. Con el mismo dominio, o el mismo host en otro puerto, no hace falta nada, a menos que tu proxy inverso no envíe ni `Host` ni `X-Forwarded-Host`.
+- **Cambiar un servidor en la página de ajustes**: vuelve a introducir su contraseña, token o clave al hacerlo. Esto aplica a indexadores, al proxy, a servidores de noticias, y a Plex, Jellyfin y Emby. La página ya no muestra la guardada, y zurg no la envía a una dirección para la que no estaba previsto.
+- **Enlaces para compartir detrás de un proxy que pide inicio de sesión**: quienes reciban un enlace nuevo ahora necesitan ese inicio de sesión, que te pedirán a ti. Antes iba incluido en el enlace, que cualquiera que lo recibiera podía leer. Los enlaces que diste antes todavía lo llevan, así que cambia ese inicio de sesión si te importa.
+- **[`torbox_nzb`](../providers/torbox-nzb.md)**: una descarga que ya estaba en tu cuenta, o que zurg no puede distinguir de una que añadiste tú mismo, se conserva cuando se elimina su release. Antes zurg también borraba esas. Lo que se conserva mantiene su lugar mientras se descarga, así que bórralo en TorBox si no lo quieres. Una descarga que falló o caducó sí se elimina, salvo que ya estuviera allí antes de que zurg subiera el NZB.
+- **`max_size_gb`**: los NZB cuyo indexador no indica tamaño, o indica uno incorrecto, ahora también están sujetos a este límite, así que algunos que se aceptaban antes ya no se aceptan.
+- **Scripts que eliminan mediante `/manage`**: una solicitud con `placed` se rechaza si lo colocado en `__magic__` ha cambiado desde entonces. Una sin ese campo funciona como antes.
+- **Restaurar una copia de seguridad con sudo**: hazlo como el usuario con el que se ejecuta zurg. En Linux y macOS, la configuración restaurada, que contiene tus tokens, solo puede ser leída por su propietario.
+
+### Tus archivos y descargas no se borran por error {#your-files-and-downloads-are-not-deleted-by-mistake}
+
+- Al eliminar un lanzamiento, se conserva un NZB que ocupa su lugar con el mismo nombre. Un registro antiguo de la papelera ya no elimina un NZB que volviste a colocar.
+- Una descarga desde SABnzbd, una adquisición o una reproducción nunca reemplaza un NZB que tú mismo pusiste en la carpeta. Un NZB distinto que se sube con un nombre ya ocupado se guarda junto al otro, con 12 caracteres añadidos a su nombre.
+- Las descargas de TorBox y los torrents que ya estaban en tu cuenta antes de que zurg los usara permanecen ahí cuando se elimina o se actualiza un lanzamiento. Es posible que también se mantengan copias que añadieron versiones anteriores, ya que zurg no tiene registro de ellas. El historial de adquisiciones indica cuándo se conserva una copia antigua y por qué.
+- El contenido que vuelves a añadir mientras o después de que falle su eliminación ya no se borra en el siguiente listado.
+- Cancelar un torrent de TorBox que todavía espera en su cola lo elimina. Uno que ya ha empezado se queda en tu cuenta, ya que podría ser uno que añadiste tú mismo. El registro lo indica, y puedes eliminarlo en TorBox.
+- Una descarga Usenet de TorBox se elimina junto con su lanzamiento cuando zurg sabe que la creó. Cuando no puede saberlo, como con NZB anteriores a esta actualización y con descargas que esperaron en la cola de TorBox, solo elimina las que fallaron o caducaron. Las reparaciones de estas funcionan como antes.
+- Un torrent o NZB no se añade una segunda vez cuando la respuesta del proveedor al primer intento se perdió y zurg lo encuentra en la cuenta en el siguiente intento, o cuando vuelve a llegar la misma descarga de qBittorrent.
+- Una eliminación en qBittorrent solo puede indicar un hash de torrent, nunca otro archivo.
+- Si lo que se coloca desde un lanzamiento en `__magic__` cambia después de confirmar una eliminación, zurg vuelve a preguntar. Lo mismo hacen las herramientas MCP cuando cambian los archivos `.strm` de un lanzamiento. La página Manage y las herramientas MCP indican qué hay colocado allí antes de eliminarlo.
+- Al eliminar o renombrar un lanzamiento, o al salir de un directorio `added_within`, se conservan los archivos `.strm`, pósters, archivos `.nfo` y subtítulos que no son de zurg. Un archivo `.strm` antiguo se mantiene cuando zurg no puede saber que lo escribió. La única excepción es un `.strm` tuyo con exactamente el nombre que zurg escribe en esa carpeta, que zurg sigue reemplazando.
+- Si una eliminación no se puede guardar, se informa y el archivo se mantiene.
+- Al eliminar un tráiler ya no se borra todo el lanzamiento cuando su archivo solo se pudo leer en parte.
+
+### Reproducción y archivos comprimidos {#playback-and-archives}
+
+- Una página web que un servidor envía en lugar de una película ya no se reproduce como si fuera la película, y una descarga que se corta se informa como tal en lugar de parecer completa.
+- Una lectura bloqueada nunca se continúa con bytes de otro archivo.
+- Un RAR dañado ya no hace que el descompresor falle, y vuelve a reproducirse una vez reparado. Un RAR que declara una ventana enorme solo ocupa la memoria que necesitan sus archivos.
+- Las entradas de zip vuelven a reproducirse tras un fallo de lectura, y los archivos comprimidos que aparecen en la lista como más largos de lo que son se abren.
+- La reproducción de una versión que has reemplazado ya no muestra partes de la anterior.
+
+### Usenet y reparación {#usenet-and-repair}
+
+- Un artículo ya no se da por perdido porque se cortara una conexión o un servidor de noticias estuviera caído. zurg primero pregunta a los demás servidores y a las otras copias del artículo.
+- Los archivos de Usenet se abren y se puede avanzar en ellos mientras un servidor de noticias de respaldo está caído.
+- Una descarga sana ya no se pausa, ni una versión reparable se abandona, porque un servidor de noticias de respaldo respondiera con un error.
+- Un servidor de noticias que no responde se deja en paz durante un minuto en lugar de frenar cada lectura. zurg lo indica cuando uno no ha dejado entrar a nadie durante diez minutos y tres intentos, o durante tres horas cuando la cuenta dice que todas sus conexiones están en uso. Hasta entonces no da por perdido un artículo que ese servidor podría tener.
+- Las publicaciones con varios conjuntos PAR2 se reparan en todos ellos. Una reparación ya no sobrescribe un archivo sano que lleve el nombre de otro archivo.
+- Un NZB reemplazado por otro del mismo nombre, tamaño y fecha no deja guardada ninguna información sobre el anterior. En unidades que no registran cuándo cambió un archivo por última vez, como FAT y algunos recursos compartidos, un NZB que solo difiere en su parte central no se detecta. El primer inicio tras esta actualización lee cada NZB completo, así que tarda más si hay muchos NZB, y los artículos guardados en disco se vuelven a descargar una vez. Los inicios posteriores leen solo el principio y el final de cada uno, lo que es poco pero no nada en un disco lento o en un recurso de red.
+- Los archivos PAR2 dañados ya no pueden llenar la memoria, y al detener zurg se cierran todas las conexiones de Usenet a la vez.
+
+### Biblioteca y `__magic__` {#library-and-__magic__}
+
+- Dos lanzamientos cuyos nombres solo se diferencian en un espacio, un guion bajo o mayúsculas y minúsculas ya no pierden los renombrados, las etiquetas ni los archivos ocultos del otro.
+- Un lanzamiento sale de `__unplayable__` en cuanto vuelve a servirse, y solo entra ahí cuando ninguna cuenta puede reproducirlo.
+- Una cuenta lenta retiene la biblioteca como máximo medio minuto.
+- `__magic__` conserva sus cambios después de un fallo o de un cambio muy grande. Si no puede leer toda su tabla, guarda el archivo con otro nombre, lo indica en el log y sigue trabajando con lo que sí pudo leer. Solo rechaza cambios cuando no hay espacio para guardar ese archivo.
+- Los subtítulos se colocan junto al vídeo correcto, y al mover una carpeta se llevan todos sus archivos.
+- El lápiz de renombrar abre el archivo correcto, y un archivo no puede recibir un nombre que ya use otro de la lista.
+- Los episodios que se reproducen siguen listados aunque se descarte el resto de un pack.
+- El límite de tamaño para descargas automáticas también se aplica a los NZB cuando el indexador da un tamaño incorrecto o no da ninguno. Un NZB que zurg no puede leer no se acepta.
+- Una biblioteca local en un recurso compartido que no está montado rechaza los cambios que no puede guardar.
+- Un fallo en la reparación ya no detiene zurg.
+- Los archivos de `__downloads__` siguen disponibles mientras se actualiza la lista, y cuando una actualización falla.
+
+### Ajustes, contraseñas y compartir {#settings-passwords-and-sharing}
+
+- La página de ajustes y `/config` muestran las contraseñas, tokens y claves de indexadores enmascarados. Al guardar se mantienen los almacenados. zurg vuelve a pedir una solo cuando cambias el servidor al que pertenece. Esto no hace seguro un zurg sin `username` y `password` si lo pones en internet.
+- Las claves de API, los tokens de Plex y las contraseñas de proxy quedan fuera de los logs y de los errores.
+- Otros sitios web ya no pueden mostrar las páginas de zurg dentro de un marco. Si un panel de otro dominio incrusta zurg, añade su dirección al nuevo ajuste [`frame_ancestors`](config.md#authentication--proxy).
+- Los enlaces de compartir NZB ya no contienen las credenciales de acceso de tu `base_url`. Si tu proxy pide esas credenciales, las personas con las que compartas deben recibirlo por separado.
+- El panel obtiene los elementos compartidos solo desde direcciones http y https. `zurg nzb-sync` sigue aceptando una carpeta. Las subidas a SABnzbd comprueban la clave de API antes de guardar el archivo.
+- Un límite de peticiones o un tamaño de página menor que 1 en la configuración se toma como 1, y un filtro vacío ya no hace fallar la biblioteca.
+- Si el ajuste `proxy` o la variable `PROXY` no se pueden usar, zurg lo indica al principio, donde antes se caía.
+- Un programa que se conecta y no envía ninguna petición en 30 segundos se desconecta.
+- WebDAV responde con 409 cuando un borrado o un movimiento afecta a dos archivos listados con ese nombre, y responde a un borrado con 403 cuando el archivo se coloca en `__magic__`.
+- La descarga de todos los archivos `.strm` falla indicando el motivo si entre ellos hay un enlace simbólico.
+- La dirección de Stremio se oculta mientras el addon está desactivado, y al cerrar sesión en un servidor de medios se indica cuando no se pudo guardar ese cambio.
+- En Windows, la configuración nunca queda a medio escribir mientras otro programa la tiene abierta.
+
+### Copias de seguridad, Plex y otras herramientas {#backups-plex-and-other-tools}
+
+- Una copia de seguridad incluye los archivos completos que cambian mientras se ejecuta, y una copia fallida deja intacta la anterior. Cuando la copia solo puede escribirse en el mismo sitio, como un archivo único montado en Docker, una escritura fallida puede dejarla incompleta, y zurg indica dónde está la completa. En Linux y macOS, una configuración restaurada solo puede ser leída por su propietario.
+- Las coincidencias de Plex se conservan cuando Plex responde solo para una parte de una biblioteca.
+- `zurg mcp` sigue respondiendo mientras una llamada larga a una herramienta se ejecuta, y termina cuando termina su cliente. Lo que se envió por tubería sigue recibiendo respuesta durante hasta diez minutos después de que la entrada termine.
+- Un montaje ya no se marca como fallido porque un rclone anterior terminó tarde.
+- Un montaje que se detuvo, o que se detuvo y se volvió a iniciar, mientras un inicio, un reinicio o una recuperación anterior seguía esperando a Plex, se queda detenido o se queda activo.
+- Reiniciar el montaje desde el panel lo vuelve a levantar también cuando Plex tarda más de 20 segundos.
+- Un montaje que se detuvo y se volvió a iniciar desde el panel, o que se apagó y se encendió, vuelve a ser vigilado y se recupera cuando rclone se cae.
+- zurg ya no vuelve a iniciar rclone mientras se está apagando.
+- Restaurar un archivo con las herramientas MCP ya no hace que Plex ni otros servidores de medios escaneen su carpeta.
+
 ## zurg encuentra anime, programas diarios y especiales para Sonarr {#zurg-finds-anime-daily-shows-and-specials-for-sonarr}
 
 Una fuente de Sonarr solía saltarse una serie diaria, una serie de anime y los especiales de una serie, con una advertencia por cada una. Ahora, los episodios que faltan de un programa diario también se piden por la fecha en que se emitieron (`The Daily Show 2026.11.03`), los de un anime por el número con el que el programa los cuenta (`Jujutsu Kaisen 30` es el sexto de la segunda temporada), y los especiales como temporada `00`, junto a la búsqueda habitual por temporada y episodio. El propio parser de Sonarr indica a qué episodio corresponde cada release, como hace con cualquier serie, y el perfil de calidad lo evalúa igual que antes. Un video colocado para un anime o un programa diario se nombra `JUJUTSU KAISEN - S02E06 - <the release's own name>`, porque el reescaneo de Sonarr lee un archivo solo por su nombre y lo colocaría en la temporada 1 si fuera `2nd Season - 06`; los videos de una serie estándar y de un especial mantienen sus nombres. Los especiales van en la carpeta que nombra **Specials Folder Format** de Sonarr, y solo un release que contenga `S00Exx` puede coincidir con uno. Consulta [Qué le pide zurg a Sonarr](../guides/acquisition.md#what-zurg-asks-sonarr-for).

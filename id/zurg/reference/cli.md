@@ -134,13 +134,15 @@ Instance tidak perlu sedang berjalan. Jadi aman untuk dijadwalkan. File ini beru
 
 ### zurg restore-backup
 
-Mengekstrak `.zurgbackup` ke direktori saat ini. Setiap file dikembalikan ke path asalnya. Hentikan zurg dulu. Proses restore menulis file yang juga sedang ditulis oleh instance zurg yang berjalan.
+Mengekstrak `.zurgbackup` ke direktori saat ini. Setiap file dikembalikan ke path asalnya. Hentikan zurg terlebih dahulu. Proses restore menulis file yang juga sedang ditulis oleh instance zurg yang sedang berjalan.
 
 ```
 zurg restore-backup my-backup.zurgbackup
 ```
 
-Konfigurasi yang sudah ada di direktori dibiarkan begitu saja. File itu berisi token yang menjadi tumpuan seluruh library. Kalau mau menimpanya, pakai `--force-config`.
+Config yang sudah ada di direktori dibiarkan begitu saja. File itu menyimpan token yang menjadi dasar seluruh library. Tambahkan `--force-config` untuk menimpanya.
+
+Jalankan sebagai user yang juga digunakan zurg. File yang dikembalikan menjadi milik siapa pun yang menjalankan perintah ini. Di Linux dan macOS, config hanya bisa dibaca oleh pemiliknya, sehingga zurg yang berjalan sebagai user lain tidak akan bisa dijalankan. Perintah ini akan memberi peringatan jika perintah ini menulis config dan foldernya milik user lain, atau jika config yang sudah ada ternyata milik user lain.
 
 ## Pengukuran {#measuring}
 

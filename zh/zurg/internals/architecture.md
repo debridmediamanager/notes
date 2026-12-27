@@ -137,11 +137,11 @@ media player
 
 ### 持久化 {#persistence}
 
-每个条目都会以 JSON 格式写入 `data/<name>.zurgtorrent`，每个种子的详细信息则缓存在 `data/info/` 下。重启时会从磁盘加载数据，马上就能用，然后再刷新。这一点很重要，因为冷启动扫描受速率限制，而不是受 CPU 限制。已经从账户中移除的种子可以归档到 `dump/`，并以 `__dump__` 目录的形式显示出来（`load_dumped_torrents`）。
+每个条目都会以 JSON 格式写入 `data/<name>.zurgtorrent`。两个名字有可能生成同一个文件名("My Movie" 和 "My_Movie"),这时第二个会写入 `data/<hash>+.zurgtorrent`(`dump_names.go`)。每个种子的信息缓存在 `data/info/` 下。重启时会从磁盘加载,马上就能正常提供服务,之后再刷新。这一点很重要,因为冷启动扫描受速率限制影响,而不是受 CPU 限制。已经离开账户的种子可以归档到 `dump/` 中,并以 `__dump__` 目录的形式显示出来(`load_dumped_torrents`)。
 
-其他地方无法重建的状态（配置、每个 zurgtorrent、`data/local/` 下的 `__magic__` 存储、`nzbs/` 下的源 NZB）会保存在一个流式写入的 `.zurgbackup` 文件中。`zurg backup` 可以生成这个文件，仪表盘的 Backup & Restore 页面也可以。`zurg restore-backup <file>` 会把它解压到工作目录。`internal/backup` 负责管理这个格式。清单是第一个条目，因此恢复时会先验证手头的内容，然后才开始写入。
+其他地方都无法重建的状态包括配置、所有 zurgtorrent、`data/local/` 下的 `__magic__` 存储,以及 `nzbs/` 下的源 NZB 文件。这些内容都保存在一个流式写入的 `.zurgbackup` 文件中。`zurg backup` 会生成这个文件(仪表盘的 Backup & Restore 页面也可以做到),`zurg restore-backup <file>` 则会把它解包到工作目录中。`internal/backup` 负责管理这个格式。清单(manifest)是第一个条目,因此恢复时会先验证所持有的内容,再开始写入。
 
-保留目录名：`__all__`、`__unplayable__`、`__dump__`、`__downloads__`，以及每个账户对应的一个 `__<provider-name>__`。
+保留的目录名称有:`__all__`、`__unplayable__`、`__dump__`、`__downloads__`,以及每个账户对应的 `__<provider-name>__`。
 
 ### Torrent 与 TorrentCopy {#torrent-vs-torrentcopy}
 

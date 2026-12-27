@@ -229,7 +229,7 @@ The consequences, all deliberate:
 - **A repair keeps your layout.** The release comes back under a new id and the files are still where you put them.
 - **Renaming a release does not move anything.** A rename, and the suffix zurg adds when two different releases would share a folder name, both change what a release's default folder is called. Placements are unaffected.
 - **A file that goes missing is not forgotten.** If a repair changes the file set — Real-Debrid re-packing a rar'ed release is the usual cause — a row whose file no longer exists is *kept but not listed*. If the file comes back, so does its position. Rows in that state show up on the dashboard as **dangling**, where you can drop them.
-- **Deleting a release and adding it again keeps your layout too.** DMM's reinsert, or a delete followed by a fresh add of the same release, brings back the same hash. The files go back to where you put them, and a folder you deleted, such as the job folder an \*arr removes after an import, stays hidden. To have the release in `__magic__/__all__` again, search for it on the dashboard's `__magic__` page and press **Unhide** on its release tombstone.
+- **A release you deleted in zurg starts over when you grab it again.** Delete a release from the manage page, with a `DELETE` or through `magic.allow_delete`, and grab it again later: its folder is back in `__magic__/__all__` with every file in it, for your \*arr to import from as a new download, even after the 30 days the trash keeps it. Its old placements went with the delete, so the import is not left pointing at a folder with nothing in it. The manage page and the MCP tools name what is placed from a release or file before they delete it, and ask again if that has changed by the time you confirm. A release that only left the account and came back keeps what you hid, such as the job folder an \*arr removes after an import. To have one of those in `__magic__/__all__` again, search for it on the dashboard's `__magic__` page and press **Unhide** on its release tombstone.
 
 One backend needs more than an exact path match. A Usenet post's filenames are *resolved* rather than given, re-derived on every load and never stored, so a post first read while the news server was unreachable keeps its obfuscated names until a later load recovers the real ones. For those, a row falls back to the file's index inside the NZB, and then to basename-plus-size where exactly one file matches.
 
@@ -324,7 +324,7 @@ If the SABnzbd endpoint is on, the page also lists its jobs — id, name, catego
 
 ## Durability
 
-Every change is appended to `data/magic.journal` and flushed to disk **before** the request is answered, so a move an \*arr believes it made is a move that survives a crash. The journal is folded into a `data/magic.json` snapshot at startup, when it grows past a threshold, and on shutdown.
+Every change is appended to `data/magic.journal` and flushed to disk **before** the request is answered, so a move an \*arr believes it made is a move that survives a crash. The journal is folded into a `data/magic.json` snapshot at startup, when it grows past a threshold, and on shutdown. If either file cannot be read at startup, zurg starts without it, says so in the log, and keeps it beside the new one as `magic.json.unread-1` or `magic.journal.unread-1`.
 
 Neither file is a place to change the table. zurg keeps it in memory and writes `magic.json` out from there, so a row deleted from the file by hand while zurg is running is back after the next restart. Use the buttons on the dashboard.
 

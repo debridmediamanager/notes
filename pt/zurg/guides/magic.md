@@ -219,18 +219,18 @@ Para fazer o Kodi e o Plex combinarem com as bibliotecas deles da mesma forma:
 
 ## Uma movimentação sobrevive a reparo, renomeação e nova listagem {#a-move-survives-repair-rename-and-re-listing}
 
-Esta é a parte mais importante, porque errar aqui esvaziaria silenciosamente uma biblioteca organizada.
+Isso é a parte mais importante, porque errar aqui esvaziaria silenciosamente uma biblioteca organizada.
 
-O zurg conserta uma release quebrada adicionando-a de novo à conta. O id do torrent muda, a chave de acesso muda, os ids dos arquivos mudam. Assim, uma tabela indexada por qualquer um deles perderia todas as posições na primeira vez que um link apodrecesse. Em vez disso, as linhas são indexadas pelo **hash de conteúdo** da release mais o **caminho do arquivo dentro da release**, e nenhum dos dois muda com o conserto.
+O zurg conserta uma release quebrada adicionando-a de novo à conta. O id do torrent muda, a chave de acesso muda, os ids dos arquivos mudam, então uma tabela indexada por qualquer um deles perderia todas as posições na primeira vez que um link apodrecesse. Por isso, as linhas são indexadas pelo **hash de conteúdo** da release mais o **caminho do arquivo dentro da release**, e nenhum dos dois muda com o reparo.
 
-As consequências, todas intencionais:
+As consequências, todas deliberadas:
 
-- **Um conserto mantém o seu layout.** A release volta com um novo id e os arquivos continuam onde você os colocou.
-- **Renomear uma release não move nada.** Um renomeio e o sufixo que o zurg adiciona quando duas releases diferentes teriam o mesmo nome de pasta mudam o nome padrão da pasta de uma release. As posições não são afetadas.
-- **Um arquivo que some não é esquecido.** Se um conserto muda o conjunto de arquivos (o Real-Debrid reempacotando uma release em rar é a causa mais comum), uma linha cujo arquivo não existe mais é *mantida, mas não listada*. Se o arquivo voltar, a posição dele volta junto. Linhas nesse estado aparecem no dashboard como **dangling**, onde você pode removê-las.
-- **Apagar uma release e adicioná-la de novo também mantém o seu layout.** O reinsert do DMM, ou apagar e depois adicionar de novo a mesma release, traz de volta o mesmo hash. Os arquivos voltam para onde você os colocou, e uma pasta que você apagou, como a pasta de trabalho que um \*arr remove depois de uma importação, continua oculta. Para ter a release em `__magic__/__all__` de novo, pesquise por ela na página `__magic__` do dashboard e pressione **Unhide** no tombstone da release.
+- **Um reparo mantém a sua organização.** A release volta com um novo id e os arquivos continuam onde você os colocou.
+- **Renomear uma release não move nada.** Uma renomeação, e o sufixo que o zurg adiciona quando duas releases diferentes teriam o mesmo nome de pasta, mudam o nome da pasta padrão de uma release. As posições não são afetadas.
+- **Um arquivo que some não é esquecido.** Se um reparo muda o conjunto de arquivos (o motivo mais comum é o Real-Debrid reempacotar uma release em rar), uma linha cujo arquivo não existe mais é *mantida, mas não listada*. Se o arquivo voltar, a posição dele volta junto. Linhas nesse estado aparecem no dashboard como **dangling**, e aí você pode descartá-las.
+- **Uma release que você apagou no zurg começa do zero quando você a pegar de novo.** Apague uma release na página de gerenciamento, com um `DELETE` ou pelo `magic.allow_delete`, e depois pegue-a novamente: a pasta dela volta em `__magic__/__all__` com todos os arquivos, para o seu \*arr importar como um novo download, mesmo depois dos 30 dias em que a lixeira a mantém. As posições antigas foram junto com a exclusão, então a importação não fica apontando para uma pasta vazia. A página de gerenciamento e as ferramentas MCP informam o que está posicionado a partir de uma release ou arquivo antes de apagá-lo, e perguntam de novo se isso tiver mudado no momento da confirmação. Uma release que apenas saiu da conta e voltou mantém o que você ocultou, como a pasta de trabalho que um \*arr remove depois de uma importação. Para ter uma delas de volta em `__magic__/__all__`, procure-a na página `__magic__` do dashboard e pressione **Unhide** no marcador (tombstone) da release.
 
-Um backend precisa de mais do que uma correspondência exata de caminho. Os nomes de arquivo de um post da Usenet são *resolvidos* em vez de informados: são recalculados a cada carregamento e nunca armazenados. Assim, um post lido pela primeira vez enquanto o servidor de notícias estava inacessível mantém os nomes ofuscados até que um carregamento posterior recupere os nomes reais. Nesses casos, a linha recorre ao índice do arquivo dentro do NZB e, depois, ao nome-base mais o tamanho, quando exatamente um arquivo corresponde.
+Um backend precisa de mais do que uma correspondência exata de caminho. Os nomes de arquivo de um post de Usenet são *resolvidos* em vez de informados, derivados de novo a cada carregamento e nunca armazenados, então um post lido pela primeira vez enquanto o servidor de notícias estava inacessível mantém os nomes ofuscados até que um carregamento posterior recupere os nomes reais. Para esses casos, a linha recorre ao índice do arquivo dentro do NZB e, depois, ao nome base mais o tamanho, quando exatamente um arquivo corresponde.
 
 ## Excluir oculta, não destrói {#deleting-hides-it-does-not-destroy}
 
@@ -323,11 +323,11 @@ Se o endpoint do SABnzbd estiver ativado, a página também lista seus jobs: id,
 
 ## Durabilidade {#durability}
 
-Cada alteração é anexada a `data/magic.journal` e gravada em disco **antes** de a requisição ser respondida, então uma movimentação que um \*arr acredita ter feito é uma movimentação que sobrevive a uma queda. O journal é consolidado em um snapshot `data/magic.json` na inicialização, quando ele passa de um limite, e no desligamento.
+Toda mudança é anexada a `data/magic.journal` e gravada em disco **antes** de a requisição ser respondida, então uma movimentação que um \*arr acredita ter feito é uma movimentação que sobrevive a uma queda. O journal é consolidado em um snapshot `data/magic.json` na inicialização, quando passa de um determinado limite, e no desligamento. Se algum dos dois arquivos não puder ser lido na inicialização, o zurg inicia sem ele, informa isso no log e guarda o arquivo ao lado do novo como `magic.json.unread-1` ou `magic.journal.unread-1`.
 
-Nenhum dos dois arquivos serve para alterar a tabela. O zurg mantém a tabela na memória e grava o `magic.json` a partir dela, então uma linha apagada do arquivo à mão enquanto o zurg está rodando volta depois do próximo reinício. Use os botões do dashboard.
+Nenhum dos dois arquivos é o lugar para alterar a tabela. O zurg mantém a tabela na memória e grava `magic.json` a partir dela, então uma linha apagada do arquivo manualmente enquanto o zurg está rodando volta depois do próximo reinício. Use os botões do dashboard.
 
-Uma última linha incompleta, por causa de uma queda de energia, é descartada e tudo o que vem antes dela é mantido. Um snapshot gravado por outra versão de schema é descartado em vez de ser adivinhado, e uma linha do journal de outra versão interrompe o replay ali. Um snapshot ou journal que não pode ser lido gera um aviso e uma tabela vazia, não uma falha na inicialização. Já uma tabela cujos arquivos não podem ser *abertos* deixa o `__magic__` servindo em somente leitura, como o espelho do `__all__` com que começa, com todas as gravações recusadas. Gravações que chegam durante o desligamento são recusadas com `503`, em vez de serem confirmadas e perdidas.
+Uma última linha incompleta, deixada por uma queda de energia, é descartada e tudo o que vem antes dela é mantido. Um snapshot gravado por uma versão diferente do schema é descartado, em vez de interpretado, e uma linha do journal dessa versão interrompe a reprodução naquele ponto. Um snapshot ou journal que não puder ser lido gera um aviso e uma tabela vazia, não uma falha na inicialização. Uma tabela cujos arquivos não puderem ser *abertos* deixa o `__magic__` servindo somente leitura, como o espelho de `__all__` com que ele começa, com todas as escritas recusadas. Escritas que chegarem durante o desligamento são recusadas com `503`, em vez de serem confirmadas e perdidas.
 
 ## Códigos de status {#status-codes}
 

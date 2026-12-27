@@ -78,9 +78,9 @@ Deux règles que le validateur de configuration applique :
 
 ### Plus d'un fournisseur Usenet {#more-than-one-usenet-provider}
 
-La disponibilité des articles dépend de chaque fournisseur. Le fait qu'un simple re-téléchargement suffise, ou qu'il faille reconstruire toute la release avec PAR2, dépend de la présence de l'article chez un autre compte. C'est pourquoi un second compte vaut ici plus qu'une simple redondance.
+La rétention est propre à chaque fournisseur, et la différence entre une récupération supplémentaire et une reconstruction PAR2 complète de la release tient à la présence de l'article chez un autre compte. C'est pourquoi un second compte vaut ici plus qu'une redondance classique.
 
-Les clés déjà présentes dans le bloc `nntp` décrivent le premier compte. Tout ce qui se trouve sous `servers` est un autre compte. Les comptes ayant la même `priority` se partagent la charge, et un numéro plus élevé n'est sollicité qu'après les précédents. Un compte `backup` n'est sollicité que lorsque tous les comptes principaux n'ont pas pu fournir l'article. Une configuration existante avec un seul compte continue de fonctionner sans modification :
+Les clés déjà présentes dans le bloc `nntp` décrivent le premier compte. Tout ce qui se trouve sous `servers` est un autre compte. Les comptes ayant la même `priority` se partagent la charge, un nombre plus élevé n'est sollicité qu'après les inférieurs, et un compte `backup` n'est sollicité qu'une fois que chaque compte principal n'a pas réussi à fournir l'article. Une configuration existante à compte unique continue de fonctionner sans modification :
 
 ```yaml
 providers:
@@ -107,28 +107,30 @@ providers:
           backbone: omicron
 ```
 
-Chaque compte a sa propre limite de connexions, et les lectures sont dimensionnées sur la **somme des limites des comptes non-backup qui partagent la plus basse `priority` active**. Dans l'exemple ci-dessus, cela donne 30 + 20 = 50, car les deux comptes ont la priorité par défaut. Un second fournisseur illimité à la même priorité augmente donc aussi le débit, en plus de la sécurité sur la rétention. Un compte `backup` n'apporte ni l'un ni l'autre, et c'est voulu : il ne sert qu'à récupérer ce que les comptes principaux n'ont pas pu fournir. Le compter élargirait chaque fenêtre de pré-lecture pour une capacité dont la lecture en continu n'a jamais besoin.
+Chaque compte conserve son propre quota de connexions, et les lectures sont pilotées par le **quota combiné des comptes non-backup partageant la plus basse `priority` encore active**. Dans l'exemple ci-dessus, cela fait 30 + 20 = 50, les deux comptes ayant la priorité par défaut. Un second fournisseur illimité à la même priorité apporte donc du débit en plus d'une assurance de rétention. Un compte `backup` n'apporte ni l'un ni l'autre, par conception : il ne transporte que ce que les comptes principaux n'ont pas pu fournir, et le compter élargirait chaque fenêtre d'anticipation de lecture pour une capacité que la lecture en régime établi n'utilise jamais.
 
 Trois clés déterminent qui est sollicité :
 
-| Clé | Défaut | Effet |
+| Clé | Par défaut | Effet |
 |---|---|---|
-| `name` | valeur de `host` | Donne un nom au compte dans les journaux. |
-| `priority` | `0` | Détermine qui est sollicité en premier, du plus bas au plus haut. Les comptes ayant la même priorité sont sollicités dans l'ordre d'écriture, sauf qu'un compte ayant une connexion libre est préféré à un compte dont la limite est épuisée. Ainsi, deux comptes équivalents se partagent la charge au lieu de faire la file sur un seul. |
-| `backup` | `false` | Marque un compte à blocs facturé à l'usage, consulté seulement lorsque tous les comptes principaux ont signalé l'article absent, envoyé une copie endommagée, échoué en cours de route ou sont injoignables. Un compte principal simplement **occupé** ne suffit pas : zurg attend plutôt que de dépenser des octets facturés pour quelque chose qu'un compte illimité aurait pu servir. |
-| `backbone` | `""` | Indique le spool d'articles vers lequel un compte est résolu. Deux comptes sur le même backbone contiennent les mêmes articles. Donc, dès que l'un a signalé un article absent, les autres comptes de ce spool sont ignorés au lieu de payer un aller-retour pour la même réponse. |
+| `name` | valeur de `host` | Identifie le compte dans les logs. |
+| `priority` | `0` | Qui est sollicité en premier, du plus bas au plus haut. Les comptes partageant une priorité sont sollicités dans l'ordre d'écriture, sauf qu'un compte ayant une connexion libre est préféré à un compte dont le quota est épuisé. Ainsi, deux comptes équivalents se partagent la charge au lieu de faire la queue sur un seul. |
+| `backup` | `false` | Marque un compte à blocs facturé au volume, consulté seulement une fois que tous les comptes principaux ont indiqué qu'il leur manque l'article, ont envoyé une copie endommagée, ont échoué en cours de route ou sont injoignables. Un compte principal simplement **occupé** ne suffit pas : zurg attend plutôt que de dépenser des octets facturés pour quelque chose qu'un compte illimité aurait pu servir. |
+| `backbone` | `""` | Désigne le spool d'articles vers lequel un compte se résout. Deux comptes sur un même backbone détiennent les mêmes articles. Dès que l'un a indiqué qu'il manque un article, les autres comptes de ce spool sont ignorés, au lieu de payer un aller-retour pour la même réponse. |
 
-Chaque compte garde aussi son propre plancher de préchauffage, prélevé sur sa propre limite. Une lacune de rétention envoie la lecture directement au-delà du compte principal, donc le premier compte sollicité est précisément celui dont la connexion n'a encore été payée par personne. Un compte à blocs de deux connexions peut être configuré sans aucun préchauffage avec `warm_connections: -1`.
+Chaque compte conserve aussi un plancher de connexions prêtes à l'emploi, prélevé sur son propre quota. Un trou de rétention fait passer une lecture directement au-delà du compte principal, donc le compte sollicité pour la première fois est précisément celui dont personne n'a encore payé la mise en route. Un compte à blocs de deux connexions peut être configuré pour n'en garder aucune avec `warm_connections: -1`.
 
-La revente est très répandue, donc il vaut la peine de renseigner `backbone`. Deux comptes achetés auprès de fournisseurs différents peuvent très bien partager le même spool. Sans ce champ, chaque article manquant serait demandé deux fois. Vous pouvez regrouper les comptes sous le nom de votre choix : la chaîne est uniquement comparée aux autres entrées.
+Lorsqu'un compte est indisponible, parce que sa connexion a cassé ou qu'il a refusé l'authentification, un article qui manque aux autres n'est pas déclaré absent : c'est peut-être ce compte qui l'a. La lecture de cet article échoue et peut être retentée. Rien n'est remplacé par du silence, consigné ou réparé. Un compte qui n'a laissé entrer personne pendant dix minutes, sur trois tentatives ou plus, comme un compte à blocs épuisé ou avec un mot de passe erroné, ne compte plus, et le log le signale une seule fois. Un compte qui répond qu'il est plein, parce qu'un autre programme occupe ses connexions, compte pendant trois heures.
 
-Au démarrage, zurg nomme chaque compte qu'il va utiliser :
+Comme les revendeurs sont nombreux, il vaut la peine de renseigner `backbone`. Deux comptes achetés à des sociétés différentes peuvent se trouver sur le même spool, et sans cette clé chaque absence serait demandée deux fois. Regroupez-les sous le nom de votre choix : la chaîne n'est comparée qu'aux autres entrées.
+
+Au démarrage, zurg nomme chaque compte qu'il utilisera :
 
 ```
 Usenet account nzb connected: nntps://unlimited.example.com:563 (30 connections) + nntps://second-unlimited.example.com:563 (20 connections) [usenetexpress] + nntps://block.example.com:563 (10 connections) [backup] [omicron]
 ```
 
-Le recensement qui détermine si une release doit être réparée interroge chaque compte avant de déclarer un article manquant, et chacun n'est interrogé que sur ce que ses prédécesseurs n'avaient pas. Une erreur de transport n'est jamais confondue avec un article expiré. Si un compte a dépassé le délai d'attente ou a coupé la transmission de l'article en cours de route, c'est cette erreur qui est signalée. Un délai dépassé ne fait donc jamais servir du silence à la place des données, et ne déclenche jamais une réparation pour quelque chose qui n'avait pas disparu. Un compte totalement injoignable ne compte pas : si un autre compte affirme que l'article a disparu, il est considéré comme disparu.
+Le recensement qui décide si une release doit être réparée interroge chaque compte avant de déclarer un article absent, et chaque compte n'est interrogé que sur ce que ses prédécesseurs n'avaient pas. Une erreur de transport n'est jamais prise pour un article expiré : si un compte a dépassé le délai ou a abandonné l'article en cours de route, c'est cette erreur qui est remontée. Ainsi, un délai dépassé ne fait jamais servir du silence ni planifier une réparation pour quelque chose qui n'a jamais disparu. Un compte injoignable, ou dont l'hôte n'a pas répondu à la connexion, est laissé de côté pendant une minute et compte comme indisponible. Voir plus haut pour la durée pendant laquelle il empêche la réponse des autres d'être définitive.
 
 ### Configurer les fournisseurs dans le tableau de bord {#configuring-providers-in-the-dashboard}
 
@@ -288,9 +290,9 @@ Seul le fichier qui correspond clairement à la release est renommé : le plus g
 
 ### Remplacer et supprimer {#replacing-and-removing}
 
-- **Supprimer** un NZB dans `nzbs/` retire la release de la bibliothèque, supprime son lecteur en cache et son cache d'articles, et oublie les octets réparés qu'elle contenait.
-- **Supprimer une release Usenet depuis le tableau de bord supprime le fichier `.nzb` du disque.** Il n'a nulle part ailleurs où aller. Ce n'est pas la même chose que supprimer un torrent d'un compte debrid, où le fichier reste chez le service.
-- **Remplacer un NZB en écrasant le fichier est la méthode lente.** Écrire par-dessus un fichier ne modifie pas le répertoire, donc la surveillance ci-dessus ne le voit pas ; c'est la vérification périodique des changements qui le remarque. Elle lit la date de modification du fichier et le réanalyse, à la première vérification `check_for_changes_every_secs` qui arrive plus de 15 secondes après la dernière lecture du répertoire (environ 30 secondes par défaut). Supprimer l'ancien fichier et ajouter le nouveau est détecté en une ou deux secondes, et c'est de toute façon ce que font un indexeur ou le point d'accès SABnzbd.
+- **Supprimer** un NZB de `nzbs/` retire la release de la bibliothèque, libère son lecteur en cache et son cache d'articles, et oublie les octets réparés qu'elle contenait.
+- **Supprimer une release Usenet depuis le tableau de bord supprime le fichier `.nzb` du disque.** Il n'a nulle part ailleurs où se trouver. Ce n'est pas la même chose que supprimer un torrent d'un compte debrid, où le fichier reste chez le service.
+- **Remplacer un NZB sur place est la méthode lente.** Écrire par-dessus un fichier ne modifie pas le répertoire, donc la surveillance décrite plus haut ne le voit pas ; c'est la vérification périodique des changements qui le remarque. Elle lit la date de modification du fichier ou les autres changements et le réanalyse, au premier contrôle de `check_for_changes_every_secs` qui arrive plus de 15 secondes après la dernière lecture du répertoire (environ 30 secondes par défaut). Supprimer l'ancien fichier et ajouter le nouveau est détecté en une ou deux secondes, et c'est de toute façon ce que fait un indexeur ou le point de terminaison SABnzbd.
 
 ---
 
@@ -498,22 +500,24 @@ Jellyfin et Emby prennent `jellyfin_server_url` / `jellyfin_token` et `emby_serv
 
 ## 7. Quand un article manque {#7-when-an-article-is-missing}
 
-C'est le mode de défaillance qu'a Usenet et que le debrid n'a pas. Les articles sortent de la rétention d'un fournisseur ou sont retirés, et une release peut être parfaitement listée alors que quelques-uns de ses articles ont disparu.
+C'est le problème typique de Usenet, pas du debrid. Les articles finissent par expirer de la rétention d'un fournisseur ou sont retirés, et une release peut figurer dans la liste alors que quelques-uns de ses articles ont disparu.
 
-La réponse de zurg, par ordre de préférence :
+La stratégie de zurg, par ordre de préférence :
 
-1. **Demander à un autre serveur de news.** Un article qu'un fournisseur a laissé expirer se trouve très souvent encore chez un autre. Ce n'est qu'un seul téléchargement : voir [Plus d'un fournisseur Usenet](#more-than-one-usenet-provider).
-2. **Le reconstruire à partir des fichiers PAR2 de la release.** C'est pour cela qu'ils sont publiés. Cela coûte une lecture de la *release entière*, car Reed-Solomon doit combiner chaque tranche restante pour en retrouver une manquante. Donc sur une publication de 200 Go, cela représente 200 Go de lecture pour récupérer quelques mégaoctets.
-3. **Servir du silence.** Seulement quand aucune des deux solutions précédentes ne peut répondre.
+1. **Demander à un autre serveur de news.** Un article qu'un fournisseur a laissé expirer se trouve très souvent encore chez un autre. Cela ne demande qu'un seul téléchargement, voir [Plus d'un fournisseur Usenet](#more-than-one-usenet-provider).
+2. **Reconstruire l'article à partir des fichiers PAR2 de la release.** C'est précisément à quoi ils servent. Cela coûte une lecture de la *release entière* : Reed-Solomon doit combiner chaque tranche survivante pour résoudre celle qui manque. Donc, sur une publication de 200 Go, il faut lire 200 Go pour récupérer quelques mégaoctets.
+3. **Servir du silence.** Seulement lorsque ni l'une ni l'autre des solutions ci-dessus ne peut répondre.
 
-La réparation PAR2 est une tâche de fond, au maximum deux releases à la fois, et elle a besoin de :
+La réparation PAR2 est une tâche en arrière-plan, au maximum deux releases à la fois, et elle nécessite :
 
 ```yaml
 enable_repair: true            # the default; set false to turn PAR2 repair off
 par2_patch_cache_mb: 512       # budget for data/par2/; -1 keeps repairs in memory only
 ```
 
-Les octets reconstruits sont écrits sous `data/par2/<nzb-id>/` et repris quand le fichier est à nouveau ouvert. Un redémarrage ne coûte donc pas une relecture complète de la release. Seules les portions réellement manquantes sont conservées (une release endommagée coûte en général quelques mégaoctets), et les releases entières sont supprimées en commençant par les moins récemment utilisées quand le budget est dépassé. Chaque portion d'une release est marquée avec la date de modification du NZB à partir duquel elle a été reconstruite. Si vous réenregistrez le NZB, ces portions sont donc supprimées au lieu de servir des octets dont les décalages ont peut-être changé.
+Les octets reconstruits sont écrits sous `data/par2/<nzb-id>/` et sont repris lorsque le fichier est ouvert à nouveau. Un redémarrage ne coûte donc pas une relecture complète de la release. Seuls les segments réellement manquants sont conservés. Une release endommagée coûte généralement quelques mégaoctets. Lorsque le budget est dépassé, les releases sont supprimées en commençant par la moins récemment utilisée. Les segments de chaque release sont marqués avec la date de modification et un hash du NZB à partir duquel ils ont été reconstruits. Ainsi, un NZB réenregistré efface ces segments au lieu de servir des octets à des décalages qui ont pu changer. Un NZB qui remplace un autre de même taille et de même date est distingué grâce au hash. Sur les systèmes de fichiers qui n'indiquent pas quand un fichier a été modifié pour la dernière fois (Windows, FAT, certains partages), la modification est détectée au démarrage suivant. Un NZB qui ne diffère que par son milieu, lui, n'est pas détecté du tout.
+
+Une publication peut contenir plusieurs jeux PAR2, par exemple un par épisode. Une seule réparation les parcourt tous, un jeu à la fois, et chacun reconstruit les fichiers pour lesquels il a été créé. La release est signalée comme irréparable lorsqu'un de ses jeux ne dispose pas de suffisamment de données de récupération pour les dégâts subis.
 
 Une réparation s'annonce, puis indique ce qu'elle a coûté :
 
@@ -522,10 +526,10 @@ PAR2 repair of Some.Release: 5 slice(s) missing; reading the release to rebuild 
 PAR2 repair of Some.Release rebuilt 5 slice(s) in 55s on the avx2 kernel, keeping 3.4 MiB of them (library holds 3.4 MiB in memory, 3.4 MiB on disk)
 ```
 
-Deux points à connaître :
+Deux points à retenir :
 
-- **La lecture passe toujours avant une réparation.** Les connexions sont attribuées selon qui attend : une lecture demandée en premier, puis la lecture anticipée, et la réparation en dernier. Il y a cependant une exception : une réparation se voit garantir un quart du quota face à la lecture anticipée, afin que le fichier en cours de lecture puisse encore réparer le trou où il est bloqué.
-- **La réparation au niveau de la bibliothèque de zurg ne peut pas aider ici.** Ce mécanisme rajoute un torrent sur le compte d'où il vient. Un backend qui ne peut pas ajouter de contenu peut donc signaler une release cassée, mais ne peut pas la réparer. Pour Usenet, le PAR2 *est* la réparation.
+- **La lecture en cours passe toujours avant une réparation.** Les connexions sont attribuées selon qui attend : une lecture demandée en premier, la lecture anticipée ensuite, la réparation en dernier. Toutefois, une réparation se voit garantir un quart du quota face à la lecture anticipée, afin que le fichier en cours de lecture puisse toujours combler le trou où il est bloqué.
+- **La réparation au niveau de la bibliothèque de zurg ne peut pas aider ici.** Ce mécanisme réajoute un torrent au compte d'où il provient. Un backend incapable d'ajouter du contenu peut signaler une release comme cassée, mais ne peut pas la réparer. Pour Usenet, c'est le PAR2 qui fait office de réparation.
 
 Une release sans fichier PAR2 dans son NZB et sans second compte de news n'a aucun moyen de récupération. C'est une propriété de la publication, pas de zurg.
 

@@ -62,11 +62,12 @@ Posting yang tidak bisa diambil TorBox akan dilaporkan ke Sonarr atau Radarr seb
 
 ## Yang berbeda dari `nzb` {#what-differs-from-nzb}
 
-- **Tanpa akun berita.** Tidak ada jatah koneksi yang perlu diukur dan tidak ada retensi penyedia yang perlu dipertimbangkan. Spool milik TorBox sendiri yang menentukan apa saja yang bisa diambil dari sebuah post.
-- **Tidak ada artikel yang di-decode di sini.** TorBox mengambil seluruh rilis. Pengambilan artikel, perbaikan PAR2, cache artikel, dan pemeriksaan artikel tidak berlaku; cache disk untuk arsip yang sudah di-decode tetap berlaku. Sebuah grab dianggap selesai jika TorBox sudah mengambilnya.
-- **Cache 30 hari.** Rilis yang sudah diambil orang lain di TorBox langsung siap. TorBox menghapus rilis 30 hari setelah TorBox menyimpannya di cache. Tombol repair di dashboard mengambilnya lagi dengan mengirim NZB-nya sekali lagi, jadi simpan file-filenya di `nzbs/`. zurg tidak pernah mengirim ulang sendiri, karena TorBox menganggap pengunduhan ulang tanpa pengawasan sebagai penyalahgunaan.
-- **Satu slot per NZB yang sedang berjalan.** Post yang masih diambil TorBox memakai satu dari slot aktif paket Anda. Entri `torbox` pada key yang sama memakai slot yang sama untuk torrent-nya.
-- **60 post per jam.** TorBox menerima sebanyak itu NZB baru per jam untuk setiap key. Backlog besar, misalnya seluruh isi `nzbs/` saat pertama kali dijalankan, akan habis dalam hitungan jam.
+- **Tidak ada akun berita.** Tidak ada kuota koneksi yang perlu diatur dan tidak ada masa retensi penyedia yang perlu dipertimbangkan. Spool TorBox sendiri yang menentukan dari mana sebuah posting bisa diambil.
+- **Tidak ada artikel yang didekode di sini.** TorBox mengambil seluruh rilis. Pengambilan artikel, perbaikan PAR2, cache artikel, dan pemeriksaan artikel tidak berlaku. Cache disk untuk arsip yang sudah didekode tetap berlaku. Sebuah unduhan diperiksa berdasarkan apakah TorBox sudah mengambilnya.
+- **Cache 30 hari.** Rilis yang sudah diambil orang lain di TorBox langsung siap. TorBox menghapus rilis 30 hari setelah TorBox menyimpannya di cache. Tombol perbaikan di dasbor mengambilnya lagi dengan memposting ulang NZB-nya, jadi simpan berkasnya di `nzbs/`. zurg tidak pernah memposting ulang sendiri, karena TorBox menganggap pengunduhan ulang otomatis sebagai penyalahgunaan.
+- **Unduhan Anda tetap ada.** Sejak nightly 28 Desember 2026, menghapus sebuah rilis, atau NZB-nya dari `nzbs/`, juga menghapus unduhan di TorBox yang diposting zurg. Unduhan dari NZB yang sama yang sudah ada di akun sebelumnya tetap dibiarkan, dan sejak itu tercatat sebagai apa adanya. Sebelum setiap posting, zurg membaca daftar akun dan antreannya untuk membedakan keduanya. Jika tidak bisa membedakan, zurg hanya menghapus unduhan itu setelah gagal atau kedaluwarsa. Unduhan yang masih berfungsi dibiarkan dan tetap memakai slot atau tempatnya di akun sampai Anda menghapusnya di TorBox. Hal ini berlaku untuk NZB yang diposting oleh zurg versi lama, dan untuk unduhan yang menunggu di antrean TorBox sebelum mulai. Log menyebutkan setiap unduhan yang dibiarkan.
+- **Satu slot per NZB yang sedang berjalan.** Posting yang masih diambil TorBox memakai satu dari slot aktif paket Anda. Entri `torbox` dengan kunci yang sama memakai slot yang sama untuk torrent-nya.
+- **60 posting per jam.** TorBox menerima 60 NZB baru per jam untuk setiap kunci. Tumpukan besar, misalnya seluruh isi `nzbs/` saat pertama kali dijalankan, akan habis dalam hitungan jam.
 
 ## Hanya mengambil apa yang sudah ada di TorBox {#taking-only-what-torbox-already-holds}
 

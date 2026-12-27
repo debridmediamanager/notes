@@ -81,9 +81,9 @@ Zwei Regeln, die der Konfigurationsprüfer durchsetzt:
 
 ### Mehr als ein Usenet-Anbieter {#more-than-one-usenet-provider}
 
-Die Retention gilt pro Provider. Ob du mit einem zusätzlichen Abruf auskommst oder ein komplettes PAR2-Rebuild für das ganze Release brauchst, hängt davon ab, ob irgendein anderer Account den Artikel noch hat. Deshalb ist hier ein zweiter Account mehr wert, als Redundanz sonst üblicherweise ist.
+Die Aufbewahrungsdauer gilt pro Anbieter, und der Unterschied zwischen einem zusätzlichen Abruf und einer vollständigen PAR2-Wiederherstellung des Releases besteht darin, ob ein anderer Account den Artikel noch hat. Deshalb ist ein zweiter Account hier mehr wert, als Redundanz üblicherweise bringt.
 
-Die Schlüssel, die schon im `nntp`-Block stehen, beschreiben den ersten Account. Alles unter `servers` ist ein weiterer Account. Accounts mit derselben `priority` teilen sich die Last. Eine höhere Zahl wird erst nach den niedrigeren angefragt, und ein `backup`-Account erst dann, wenn alle primären Accounts den Artikel nicht liefern konnten. Eine bestehende Konfiguration mit nur einem Account funktioniert unverändert weiter:
+Die bereits im `nntp`-Block vorhandenen Schlüssel beschreiben den ersten Account. Alles unter `servers` ist ein weiterer Account. Accounts mit derselben `priority` teilen sich die Last, eine höhere Zahl wird erst angefragt, nachdem die niedrigeren gefragt wurden, und ein `backup`-Account erst dann, wenn alle primären Accounts den Artikel nicht liefern konnten. Eine bestehende Konfiguration mit nur einem Account funktioniert unverändert weiter:
 
 ```yaml
 providers:
@@ -110,28 +110,30 @@ providers:
           backbone: omicron
 ```
 
-Jeder Account behält sein eigenes Verbindungskontingent. Lesevorgänge werden mit dem **kombinierten Kontingent der Nicht-Backup-Accounts gesteuert, die die niedrigste aktive `priority` teilen**: 30 + 20 = 50 im obigen Beispiel, wo beide die Standard-Priorität haben. Ein zweiter unbegrenzter Provider mit derselben Priorität bringt daher sowohl Durchsatz als auch Absicherung der Retention. Ein `backup`-Account bringt beides absichtlich nicht. Er liefert nur das, was die primären Accounts nicht liefern konnten, und würde man ihn mitzählen, würde jedes Read-ahead-Fenster größer, für Kapazität, die beim normalen Streaming nie gebraucht wird.
+Jeder Account hat sein eigenes Verbindungskontingent, und Lesevorgänge laufen mit dem **kombinierten Kontingent der nicht-Backup-Accounts, die die niedrigste aktive `priority` teilen**. Im obigen Beispiel sind das 30 + 20 = 50, weil beide die Standardpriorität haben. Ein zweiter unbegrenzter Anbieter mit derselben Priorität bringt also sowohl Durchsatz als auch Absicherung der Aufbewahrungsdauer. Ein `backup`-Account bringt bewusst weder das eine noch das andere, denn er trägt nur, was die primären Accounts nicht liefern konnten. Würde man ihn mitzählen, würden die Read-ahead-Fenster bei jedem Lesevorgang größer, obwohl die Kapazität im normalen Wiedergabebetrieb nie gebraucht wird.
 
-Drei Schlüssel bestimmen, wer gefragt wird:
+Drei Schlüssel bestimmen, wer angefragt wird:
 
 | Schlüssel | Standard | Wirkung |
 |---|---|---|
 | `name` | Wert von `host` | Benennt den Account in den Logs. |
-| `priority` | `0` | Wer zuerst gefragt wird, niedrigste zuerst. Accounts mit gleicher Priorität werden in der Reihenfolge der Konfiguration gefragt. Ausnahme: Ein Account mit freier Verbindung wird einem bevorzugt, dessen Kontingent aufgebraucht ist. So teilen sich zwei gleichwertige Accounts die Last, statt auf einem zu warten. |
-| `backup` | `false` | Markiert einen volumenabgerechneten Block-Account, der erst dann gefragt wird, wenn jeder primäre Account gemeldet hat, dass ihm der Artikel fehlt, eine beschädigte Kopie geschickt hat, mittendrin abgebrochen ist oder nicht erreichbar ist. Ein primärer Account, der nur **ausgelastet** ist, reicht nicht: zurg wartet auf ihn, statt volumenabgerechnete Bytes für etwas auszugeben, das ein unbegrenzter Account geliefert hätte. |
-| `backbone` | `""` | Benennt den Artikel-Spool, auf den ein Account auflöst. Zwei Accounts auf demselben Backbone haben dieselben Artikel. Sobald einer gemeldet hat, dass ihm ein Artikel fehlt, werden die anderen auf diesem Spool übersprungen, statt für dieselbe Antwort einen weiteren Roundtrip zu kosten. |
+| `priority` | `0` | Bestimmt die Reihenfolge der Anfragen, die niedrigste zuerst. Accounts mit gleicher Priorität werden in der geschriebenen Reihenfolge angefragt, mit einer Ausnahme: Ein Account mit freier Verbindung wird gegenüber einem bevorzugt, dessen Kontingent erschöpft ist. So teilen sich zwei gleichwertige Accounts die Last, statt auf einem zu warten. |
+| `backup` | `false` | Kennzeichnet einen volumenabhängig abgerechneten Block-Account, der erst dann befragt wird, wenn alle primären Accounts gemeldet haben, dass sie den Artikel nicht haben, eine beschädigte Kopie geschickt haben, mitten im Abruf fehlgeschlagen sind oder nicht erreichbar sind. Ein primärer Account, der lediglich **ausgelastet** ist, reicht nicht aus: zurg wartet auf ihn, statt kostenpflichtige Bytes für etwas auszugeben, das ein unbegrenzter Account geliefert hätte. |
+| `backbone` | `""` | Benennt den Artikel-Spool, auf den ein Account auflöst. Zwei Accounts auf demselben Backbone halten dieselben Artikel. Hat einer gemeldet, dass ihm ein Artikel fehlt, werden die anderen Accounts auf demselben Spool übersprungen, anstatt für dieselbe Antwort eine weitere Anfrage zu bezahlen. |
 
-Jeder Account hält außerdem einen eigenen Mindestbestand warmer Verbindungen, und zwar aus seinem eigenen Kontingent. Eine Retention-Lücke schickt einen Lesevorgang direkt am Primary vorbei. Also ist genau der Account, der zum ersten Mal angefragt wird, derjenige, dessen Verbindungsaufbau noch niemand bezahlt hat. Einem Block-Account mit zwei Verbindungen kannst du mit `warm_connections: -1` sagen, dass er gar keinen Mindestbestand hält.
+Außerdem hält jeder Account aus seinem eigenen Kontingent einen eigenen Mindestbestand an Verbindungen bereit. Eine Lücke in der Aufbewahrungsdauer leitet einen Lesevorgang direkt am primären Account vorbei, deshalb ist gerade der Account, der zum ersten Mal angefragt wird, derjenige, dessen Verbindung noch niemand aufgebaut hat. Ein Block-Account mit zwei Verbindungen kann mit `warm_connections: -1` angewiesen werden, gar keinen Mindestbestand zu halten.
 
-Weiterverkauf ist weit verbreitet, deshalb lohnt es sich, `backbone` auszufüllen. Zwei Accounts, die du bei verschiedenen Anbietern gekauft hast, können auf demselben Spool liegen. Ohne die Angabe wird jeder fehlende Artikel doppelt angefragt. Gruppiere sie nach einem beliebigen Namen, denn der Wert wird nur mit anderen Einträgen verglichen.
+Solange ein Account nicht erreichbar ist, weil seine Verbindung abgebrochen ist oder er die Anmeldung verweigert hat, gilt ein Artikel, den die anderen nicht haben, nicht als fehlend, denn der ausgefallene Account könnte ihn gerade besitzen. Ein Abruf dieses Artikels schlägt fehl und kann erneut versucht werden. Nichts wird mit Stille gefüllt, protokolliert oder repariert. Ein Account, der zehn Minuten lang niemanden durchgelassen hat, und zwar bei drei oder mehr Versuchen, etwa ein aufgebrauchter Block-Account oder einer mit falschem Passwort, zählt nicht mehr mit, und das Log meldet dies einmal. Ein Account, der meldet, dass er voll ist, weil ein anderes Programm seine Verbindungen belegt, zählt noch drei Stunden lang mit.
 
-Beim Start listet zurg jeden Account auf, den es verwenden wird:
+Da Weiterverkauf weit verbreitet ist, lohnt es sich, `backbone` auszufüllen: Zwei Accounts, die Sie bei verschiedenen Firmen gekauft haben, können auf demselben Spool liegen, und ohne diese Angabe wird jeder Fehlversuch doppelt angefragt. Sie können die Accounts mit einem beliebigen Namen gruppieren. Der Wert wird nur mit anderen Einträgen verglichen.
+
+Beim Start nennt zurg jeden Account, den es verwenden wird:
 
 ```
 Usenet account nzb connected: nntps://unlimited.example.com:563 (30 connections) + nntps://second-unlimited.example.com:563 (20 connections) [usenetexpress] + nntps://block.example.com:563 (10 connections) [backup] [omicron]
 ```
 
-Die Prüfung, die entscheidet, ob ein Release repariert werden muss, fragt jeden Account, bevor sie einen Artikel als fehlend einstuft. Dabei fragt sie jeden nur nach dem, was seine Vorgänger nicht hatten. Ein Übertragungsfehler wird nie mit einem abgelaufenen Artikel verwechselt: Wenn ein Account in einer Zeitüberschreitung hängen blieb oder den Artikel mittendrin abbrach, wird genau dieser Fehler gemeldet. So sorgt ein Timeout nie dafür, dass Stille ausgeliefert oder eine Reparatur für etwas angestoßen wird, das gar nicht weg war. Ein Account, der überhaupt nicht erreicht werden konnte, zählt nicht. Sagt ein anderer Account, der Artikel sei weg, dann gilt er als weg.
+Die Prüfung, die entscheidet, ob ein Release repariert werden muss, fragt jeden Account, bevor ein Artikel als fehlend gilt. Dabei wird jeder Account nur nach dem gefragt, was seine Vorgänger nicht hatten. Ein Übertragungsfehler wird nie mit einem abgelaufenen Artikel verwechselt. Hat ein Account eine Zeitüberschreitung gemeldet oder den Artikel mitten im Abruf abgebrochen, wird genau dieser Fehler gemeldet. So wird nie Stille ausgeliefert oder eine Reparatur für etwas angestoßen, das gar nicht verloren war. Ein Account, der überhaupt nicht erreichbar war oder dessen Host den Verbindungsaufbau nicht beantwortet hat, wird eine Minute lang in Ruhe gelassen und zählt als ausgefallen. Wie lange er die Antwort der anderen davon abhält, endgültig zu sein, steht weiter oben.
 
 ### Anbieter im Dashboard konfigurieren {#configuring-providers-in-the-dashboard}
 
@@ -291,9 +293,9 @@ Umbenannt wird nur die Datei, die eindeutig das Release ist: der größte Eintra
 
 ### Ersetzen und Entfernen {#replacing-and-removing}
 
-- **Das Entfernen** einer NZB aus `nzbs/` entfernt das Release aus der Bibliothek, löscht den zwischengespeicherten Reader und den Artikel-Cache und vergisst alle reparierten Bytes, die dafür gespeichert waren.
-- **Das Löschen eines Usenet-Releases im Dashboard löscht die `.nzb`-Datei von der Festplatte.** Sie hat keinen anderen Ort, an dem sie liegen könnte. Das ist nicht dasselbe wie das Löschen eines Torrents von einem Debrid-Konto, bei dem die Datei beim Dienst bleibt.
-- **Eine NZB direkt zu überschreiben ist der langsame Weg.** Wenn man über eine Datei schreibt, ändert sich das Verzeichnis nicht, deshalb sieht die oben beschriebene Überwachung das nicht. Bemerkt wird es erst durch die regelmäßige Änderungsprüfung. Die liest das Änderungsdatum der Datei und parst sie neu, und zwar bei der ersten `check_for_changes_every_secs`-Prüfung, die mehr als 15 Sekunden nach dem letzten Verzeichnislesen kommt (standardmäßig etwa 30 Sekunden). Wenn man die alte Datei entfernt und die neue hinzufügt, wird das innerhalb von ein bis zwei Sekunden bemerkt. Genau so macht es ein Indexer oder der SABnzbd-Endpunkt ohnehin.
+- **Das Entfernen** einer NZB aus `nzbs/` entfernt die Veröffentlichung aus der Bibliothek, verwirft ihren zwischengespeicherten Reader und den Artikel-Cache und vergisst alle reparierten Bytes, die sie gehalten hat.
+- **Das Löschen einer Usenet-Veröffentlichung im Dashboard löscht die `.nzb`-Datei von der Festplatte.** Sie hat keinen anderen Ort, an dem sie liegen könnte. Das ist nicht dasselbe wie das Löschen eines Torrents aus einem Debrid-Konto, bei dem die Datei beim Dienst erhalten bleibt.
+- **Eine NZB direkt zu überschreiben ist der langsame Weg.** Wenn man über eine Datei schreibt, ändert sich das Verzeichnis nicht, daher kann die oben beschriebene Überwachung sie nicht bemerken. Erkannt wird das erst durch die periodische Änderungsprüfung, die liest, wann die Datei geändert wurde oder sich anderweitig verändert hat, und sie neu einliest. Das geschieht bei der ersten `check_for_changes_every_secs`-Prüfung, die mehr als 15 Sekunden nach dem letzten Verzeichnis-Lesen liegt (standardmäßig etwa 30 Sekunden). Wird die alte Datei entfernt und die neue hinzugefügt, wird das innerhalb von ein bis zwei Sekunden bemerkt. Genau so arbeitet ein Indexer oder der SABnzbd-Endpunkt ohnehin.
 
 ---
 
@@ -501,36 +503,38 @@ Jellyfin und Emby nehmen `jellyfin_server_url` / `jellyfin_token` bzw. `emby_ser
 
 ## 7. Wenn ein Artikel fehlt {#7-when-an-article-is-missing}
 
-Das ist der Fehlerfall, den Usenet hat und Debrid nicht. Artikel fallen aus der Aufbewahrungszeit eines Anbieters heraus oder werden entfernt, und ein Release kann im Index völlig in Ordnung aussehen, während ein paar seiner Artikel fehlen.
+Das ist der Fehlermodus, den Usenet hat und Debrid nicht. Artikel laufen aus der Aufbewahrungszeit eines Providers ab oder werden entfernt, und ein Release kann perfekt gelistet sein, während ein paar seiner Artikel fehlen.
 
-zurgs Antwort, in der Reihenfolge ihrer Priorität:
+zurgs Antwort, in der Reihenfolge der Präferenz:
 
-1. **Frag einen anderen News-Server.** Ein Artikel, den ein Anbieter schon hat auslaufen lassen, ist sehr oft noch bei einem anderen vorhanden. Das ist nur ein Abruf – siehe [Mehr als ein Usenet-Anbieter](#more-than-one-usenet-provider).
-2. **Stell ihn aus den eigenen PAR2-Dateien des Releases wieder her.** Dafür werden sie schließlich mitgepostet. Das kostet ein Lesen des *gesamten Releases*, denn Reed-Solomon muss jeden verbleibenden Slice einrechnen, um einen fehlenden zu berechnen. Bei einem 200-GB-Post sind das also 200 GB Lesevorgänge, um ein paar Megabyte wiederherzustellen.
-3. **Stille ausliefern.** Nur wenn keine der beiden oben genannten Optionen helfen kann.
+1. **Einen anderen News-Server fragen.** Ein Artikel, der bei einem Provider abgelaufen ist, ist sehr oft noch bei einem anderen vorhanden. Das ist ein einziger Abruf — siehe [Mehr als ein Usenet-Provider](#more-than-one-usenet-provider).
+2. **Aus den eigenen PAR2-Dateien des Release wiederherstellen.** Dafür werden sie schließlich gepostet. Das kostet ein Lesen des *gesamten Release* — Reed-Solomon muss jeden verbliebenen Slice verrechnen, um einen fehlenden zu berechnen — bei einem 200-GB-Post sind das also 200 GB Lesevorgänge, um ein paar Megabyte wiederherzustellen.
+3. **Stille ausliefern.** Nur dann, wenn keine der beiden oberen Optionen antworten kann.
 
-Die PAR2-Reparatur läuft im Hintergrund, höchstens zwei Releases gleichzeitig, und sie braucht:
+Die PAR2-Reparatur läuft als Hintergrundjob, höchstens zwei Releases gleichzeitig, und benötigt:
 
 ```yaml
 enable_repair: true            # the default; set false to turn PAR2 repair off
 par2_patch_cache_mb: 512       # budget for data/par2/; -1 keeps repairs in memory only
 ```
 
-Die wiederhergestellten Bytes werden unter `data/par2/<nzb-id>/` abgelegt und beim nächsten Öffnen der Datei wieder aufgegriffen. Ein Neustart kostet also kein komplettes erneutes Lesen des Releases. Gespeichert werden nur die Bereiche, die wirklich fehlen. Ein beschädigtes Release kostet meist einstellige Megabyte. Überschreitet der Speicherplatz das Budget, werden ganze Releases zuerst entfernt, die am längsten nicht genutzt wurden. Die Bereiche jedes Releases bekommen den Änderungszeitstempel der NZB, aus der sie wiederhergestellt wurden. Wird eine NZB neu gespeichert, werden sie deshalb verworfen, statt Bytes an Offsets auszuliefern, die sich womöglich verschoben haben.
+Die wiederhergestellten Bytes werden unter `data/par2/<nzb-id>/` geschrieben und beim nächsten Öffnen der Datei wieder aufgegriffen, sodass ein Neustart kein komplettes erneutes Lesen des Release kostet. Es werden nur die Bereiche behalten, die tatsächlich fehlen — ein beschädigtes Release kostet meist einstellige Megabyte — und wenn das Budget überschritten wird, werden ganze Releases in der Reihenfolge der geringsten letzten Nutzung verworfen. Die Bereiche jedes Release sind mit der Änderungszeit und einem Hash der NZB gekennzeichnet, aus der sie wiederhergestellt wurden. Wird eine NZB neu gespeichert, verwirft zurg diese Bereiche, statt Bytes an Offsets auszuliefern, die sich verschoben haben könnten. Eine NZB, die eine andere gleicher Größe und Zeit ersetzt, wird anhand des Hashes unterschieden. Auf Dateisystemen, die nicht angeben, wann eine Datei zuletzt geändert wurde (Windows, FAT, manche Freigaben), wird das beim nächsten Start bemerkt; eine Datei, die sich nur in ihrer Mitte unterscheidet, wird gar nicht bemerkt.
 
-Eine Reparatur meldet sich an und nennt danach, was sie gekostet hat:
+Ein Post kann mehr als einen PAR2-Satz enthalten, zum Beispiel einen pro Episode. Eine Reparatur durchläuft alle davon, Satz für Satz, und jeder stellt die Dateien wieder her, für die er erstellt wurde. Das Release gilt als nicht mehr reparierbar, wenn einer seiner Sätze für seinen Schaden zu wenig Wiederherstellungsdaten hat.
+
+Eine Reparatur kündigt sich an und meldet danach, was sie gekostet hat:
 
 ```
 PAR2 repair of Some.Release: 5 slice(s) missing; reading the release to rebuild them
 PAR2 repair of Some.Release rebuilt 5 slice(s) in 55s on the avx2 kernel, keeping 3.4 MiB of them (library holds 3.4 MiB in memory, 3.4 MiB on disk)
 ```
 
-Zwei Dinge sollte man wissen:
+Zwei Dinge sind wichtig:
 
-- **Wiedergabe geht einer Reparatur immer vor.** Verbindungen werden danach vergeben, wer wartet: zuerst ein angeforderter Lesevorgang, dann Read-ahead, zuletzt eine Reparatur. Eine Ausnahme gibt es: Einer Reparatur ist gegenüber dem Read-ahead ein Viertel des Kontingents garantiert, damit die gerade abgespielte Datei die Lücke, an der sie hängt, trotzdem reparieren kann.
-- **Die Reparatur auf Bibliotheksebene von zurgs hilft hier nicht.** Dieser Mechanismus fügt einen Torrent erneut dem Konto hinzu, aus dem er stammt. Ein Backend, das keine Inhalte hinzufügen kann, kann ein Release zwar als kaputt melden, aber nicht reparieren. Bei Usenet *ist* PAR2 die Reparatur.
+- **Wiedergabe hat immer Vorrang vor einer Reparatur.** Verbindungen werden danach vergeben, wer wartet: zuerst ein direktes Lesen, dann Vorauslesen, zuletzt eine Reparatur. Eine Reparatur erhält jedoch garantiert ein Viertel des Kontingents gegenüber dem Vorauslesen, damit die gerade abgespielte Datei die Lücke schließen kann, an der sie hängt.
+- **Die Reparatur auf Bibliotheksebene von zurg kann hier nicht helfen.** Dieser Mechanismus fügt einen Torrent wieder dem Konto hinzu, von dem er stammt; ein Backend, das keine Inhalte hinzufügen kann, kann ein Release zwar als defekt melden, aber nicht reparieren. Bei Usenet *ist* PAR2 die Reparatur.
 
-Ein Release ohne PAR2-Dateien in seiner NZB und ohne zweites News-Konto hat überhaupt keinen Weg zur Wiederherstellung. Das liegt am Post selbst, nicht an zurg.
+Ein Release ohne PAR2-Dateien in seiner NZB und ohne zweites News-Konto hat keinen Weg zur Wiederherstellung. Das liegt an der Beschaffenheit des Posts, nicht an zurg.
 
 ---
 

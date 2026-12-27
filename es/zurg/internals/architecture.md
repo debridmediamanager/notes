@@ -140,9 +140,9 @@ Paquete nuevo: implementa `debrid.Provider`, llama a `debrid.Register` en `init`
 
 ### Persistencia {#persistence}
 
-Cada entrada se guarda en `data/<name>.zurgtorrent` como JSON, y la información de cada torrent se almacena en caché en `data/info/`. Al reiniciar, se carga desde el disco y queda operativo de inmediato, y luego se actualiza. Esto importa porque un escaneo en frío está limitado por el límite de peticiones, no por la CPU. Los torrents que ya no están en la cuenta pueden archivarse en `dump/` y mostrarse como el directorio `__dump__` (`load_dumped_torrents`).
+Cada entrada se escribe en `data/<name>.zurgtorrent` como JSON. Dos nombres pueden dar lugar a un mismo nombre de archivo ("My Movie" y "My_Movie"); el segundo se escribe en `data/<hash>+.zurgtorrent` (`dump_names.go`). La información de cada torrent se guarda en caché en `data/info/`. Al reiniciar, se carga desde el disco y queda disponible de inmediato, y después se actualiza. Esto importa porque un escaneo en frío está limitado por el límite de peticiones, no por la CPU. Los torrents que ya no están en la cuenta pueden archivarse en `dump/` y mostrarse como el directorio `__dump__` (`load_dumped_torrents`).
 
-El estado que nada más puede reconstruir —la configuración, cada zurgtorrent, el almacén `__magic__` bajo `data/local/` y los NZB de origen bajo `nzbs/`— está en un único `.zurgbackup` en streaming: `zurg backup` genera uno (igual que la página Backup & Restore del dashboard), y `zurg restore-backup <file>` lo descomprime en el directorio de trabajo. `internal/backup` es el responsable del formato; un manifiesto es la primera entrada, así que una restauración valida lo que tiene antes de escribir nada.
+El estado que nada más puede reconstruir (la configuración, cada zurgtorrent, el almacén `__magic__` en `data/local/` y los NZB de origen en `nzbs/`) está en un único `.zurgbackup` en streaming. `zurg backup` genera uno (igual que la página Backup & Restore del panel), y `zurg restore-backup <file>` lo descomprime en el directorio de trabajo. `internal/backup` se encarga del formato; un manifiesto es la primera entrada, así que una restauración valida lo que contiene antes de escribir nada.
 
 Nombres de directorio reservados: `__all__`, `__unplayable__`, `__dump__`, `__downloads__`, y uno por cuenta con el formato `__<provider-name>__`.
 

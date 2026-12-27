@@ -380,25 +380,25 @@ rex_url: "http://192.168.1.20:32400"
 
 ### 关注列表 {#watchlist}
 
-把内容添加到你的 Plex 观看列表后,zurg 会去获取它。每个新的观看列表条目都会在你的索引器上搜索。Newznab 索引器返回 NZB,它会像 Sonarr 抓取或 Stremio 播放一样,直接进入 Usenet 后端。三者共用同一套命名规则,因此能识别彼此的抓取结果,避免重复下载。Torznab 索引器返回种子,只有当对应的 debrid 账户已经缓存了该资源时,才会把它添加到该账户中。同一分辨率的多个版本之间,`prefer` 决定先尝试哪一类。电影只对应一个版本。剧集按季获取,季包优先于单集。如果某一季没有人发布季包,则回退到搜索结果中的单集,每集取最佳版本。只有当对应版本已经过检查,并且 `remove_after_grab` 允许时,条目才会从观看列表中移除。失败的条目会保留在列表中。它们会在 5、10、15 分钟后重试,然后是一小时后,之后重试间隔越来越长。如果某个标题失败满两周,它会被暂停,直到你在获取页面上手动恢复。参见[持久化与恢复](../guides/acquisition.md#persistence-and-recovery)。
+把内容加入 Plex 观看列表后,zurg 就会去获取它。每个新的观看列表条目都会在你的索引器上搜索。Newznab 索引器返回 NZB,它会像 Sonarr 抓取或 Stremio 播放那样进入 Usenet 后端。三者共用同一套命名规则,因此能找到彼此抓取的内容,避免重复下载。Torznab 索引器返回种子,只有当对应的 debrid 账户已经缓存了该资源时,才会把它添加到 debrid 账户中。`prefer` 决定在同一分辨率的多个版本之间先尝试哪一类。电影只对应一个版本。剧集则按季获取,季包优先于单集。如果没有人发布某一季的季包,就回退到搜索结果中各集的单集资源,每集取最佳版本。只有在检查完对应版本并且 `remove_after_grab` 允许的情况下,条目才会从观看列表中移除。失败的条目会保留在列表中,并在 5、10、15 分钟后重试,然后是 1 小时后,之后重试间隔越来越长。如果某个标题连续失败两周,它会被暂停,直到你在获取页面中手动恢复。参见[持久化与恢复](../guides/acquisition.md#persistence-and-recovery)。
 
-它需要一个 `plex_token` 和至少一个索引器。如果没有自己的列表，它会借用 Stremio 插件的列表。监控程序通过 Plex 的云服务通信，所以不需要 `plex_server_url`。NZB 需要同一实例上的 `nzb` 或 `torbox_nzb` 提供程序。种子需要一个能接收它们的 debrid 账户。两者中满足一个即可。
+它需要一个 `plex_token` 和至少一个索引器。如果没有自己的列表,它会借用 Stremio 插件的列表。监控器通过 Plex 的云服务通信,所以不需要 `plex_server_url`。NZB 需要同一实例上的 `nzb` 或 `torbox_nzb` 提供程序。种子需要一个能接收它们的 debrid 账户。两者中满足其一即可。
 
-每个选项都在配置页面的 **Plex Watchlist** 下，包括索引器列表。仪表盘写入的是这个配置块，而不是旧版的扁平键。把监控开关关掉时，`plex_watchlist_enabled` 也会一并清空，因为这个键会与开关做逻辑或运算。`remove_after_grab` 和 `only_new_items` 需要重启才能生效。如果 `acquisition.sources` 里有 `type: plex_watchlist` 的条目，它会替代这个配置块中的开关、`check_every_secs`、`remove_after_grab` 和 `only_new_items`，即使该条目处于禁用状态也一样。所以有这个条目时，要在条目上设置这些值。如果条目里没写，就会使用默认值，而不是这里的设置。
+每个选项都在配置页面的 **Plex Watchlist** 下，包括 indexer 列表。仪表盘写入的是这个配置块，而不是旧的扁平键。在这里把监控关掉时，`plex_watchlist_enabled` 也会一并清除，因为它会和开关做 OR 运算。`remove_after_grab` 和 `only_new_items` 需要重启才能生效。如果 `acquisition.sources` 中有 `type: plex_watchlist` 的条目，它会替代这个配置块中的开关、`check_every_secs`、`remove_after_grab` 和 `only_new_items`，即使该条目已禁用也是如此。所以如果有这个条目，就直接在条目上设置这些值。如果条目中省略它们，就会使用默认值，而不是这里的设置。
 
 | 选项 | 类型 | 默认值 | 说明 |
-|--------|------|---------|-------------|
-| `enabled` | bool | `false` | 启动监控。旧的 `plex_watchlist_enabled` 键仍然有效。 |
+|------|------|--------|------|
+| `enabled` | bool | `false` | 启动监控器。旧的 `plex_watchlist_enabled` 键仍然有效。 |
 | `check_every_secs` | int | `60` | 多久去 Plex 的云服务轮询一次 watchlist。 |
-| `indexers` | list | `[]` | 要搜索的索引器,每个都有 `name`、`url`、`api_key`,以及可选的 `api_path` 和 `type`。`type: torznab` 表示种子索引器。不填则默认为 `newznab`。没有 `url` 或没有 `api_key` 的条目不会被搜索。在 `acquisition.indexers` 里,像 Zilean 这样不需要密钥的 Torznab 索引器可以省略 `api_key`,zurg 启动时会列出它没有搜索的条目。这个列表的结构与 `stremio.indexers` 相同,当本列表为空时会整体沿用后者。 |
-| `prefer` | string | `"usenet"` | 当一个 NZB 和一个相同分辨率的种子都可以用时,优先尝试哪一种。分辨率优先决定,所以 2160p 的种子会排在 1080p 的 NZB 前面。`usenet` 先试 NZB,`torrents` 先试种子,`best` 完全由排序规则决定。参见 [Newznab 与 Torznab](../guides/acquisition.md#newznab-and-torznab)。 |
-| `max_size_gb` | int | `0` | 对于电影和单集,超过此大小的资源会被丢弃;对于季度包,平均每集超过此大小的也会被丢弃。`0` 表示不限制,所以 `best` 会选中完整蓝光原盘的 remux。索引器没有标明大小的资源会保留。 |
-| `max_season_size_gb` | int | `0` | 对季度包中每一季设置上限,按它所标明的季数分别计算。`0` 表示不限制:只有在设置了 `max_size_gb` 时,季度包才会按每集大小进行检查,所以长篇季度的 remux 仍会计入。 |
-| `quality` | string | `"best"` | 决定哪个资源胜出:`best`(先看分辨率,再看大小)、`4k`、`1080p`、`720p`(优先该分辨率,找不到则退回到最佳)或 `smallest`。旧的 `watchlist_quality` 键仍然有效。这里只接受一个值;只有 `acquisition.quality` 接受列表(参见 [获取来源](#acquisition-sources))。 |
-| `remove_after_grab` | bool | `true` | zurg 为某个标题抓取的资源检查完毕后,将该标题从你的 Plex watchlist 中移除。如果该标题的资源已经在库中,则保留该标题。Plex 不会保留已移除条目的记录,所以如果你想保留这个列表,请设为 `false`。 |
-| `only_new_items` | bool | `true` | 第一次运行时,会保留 watchlist 上已有的内容,只抓取之后新添加的条目。设为 `false` 则会连同现有列表一起处理。每个来源只在其首次运行时生效一次。 |
+| `indexers` | list | `[]` | 要搜索的索引器,每个都包含 `name`、`url`、`api_key`,以及可选的 `api_path` 和 `type`。`type: torznab` 表示种子索引器。不写则为 `newznab`。没有 `url` 或没有 `api_key` 的条目不会被搜索。在 `acquisition.indexers` 中,不需要密钥的 Torznab 索引器(例如 Zilean)可以不填 `api_key`,zurg 会在启动时列出它不搜索的条目。结构与 `stremio.indexers` 相同,当此列表为空时会整体借用 `stremio.indexers`。 |
+| `prefer` | string | `"usenet"` | 当 NZB 和同分辨率的种子都可以用时,先尝试哪一种。分辨率优先,所以 2160p 的种子会排在 1080p 的 NZB 前面。`usenet` 表示先试 NZB,`torrents` 表示先试种子,`best` 则完全由排名决定。参见 [Newznab 和 Torznab](../guides/acquisition.md#newznab-and-torznab)。 |
+| `max_size_gb` | int | `0` | 对于电影和单集,超过此大小的版本会被丢弃;对于季包,平均每集超过此大小的会被丢弃。`0` 表示不限制,所以 `best` 会选择完整光盘的 remux。zurg 还会在 NZB 本身再次检查大小,因此索引器没有给出大小或给错大小的帖子同样受此限制。索引器没有给出大小的种子则会被接受。 |
+| `max_season_size_gb` | int | `0` | 对季包所含的每一季设置上限,按它标明的季数计算。`0` 表示不限制:只有在写了 `max_size_gb` 时,季包才按每集大小受限,因此长篇季的 remux 仍会计入。 |
+| `quality` | string | `"best"` | 哪个版本胜出:`best`(先看分辨率,再看大小)、`4k`、`1080p`、`720p`(优先该分辨率,不行则退回 best)或 `smallest`。旧的 `watchlist_quality` 键仍然有效。这里只接受一个值;只有 `acquisition.quality` 接受列表(参见[获取来源](#acquisition-sources))。 |
+| `remove_after_grab` | bool | `true` | zurg 为某个标题抓取的版本检查完毕后,将其从你的 Plex watchlist 中移除。如果该标题的版本已经在库中,则保留。Plex 不会保留已移除条目的记录,因此如果你想保留这份列表,请设为 `false`。 |
+| `only_new_items` | bool | `true` | 首次运行时保留 watchlist 上已有的内容,只抓取之后新增的条目。设为 `false` 则会连已有列表一起处理。此设置对每个来源仅在其首次运行时生效一次。 |
 
-`exclude_words` 在这个代码块里没有对应的副本。要想把 `DV`、`HDR10+` 这类词排除在 watchlist 抓取之外，可以添加一个只包含 `exclude_words` 的 `acquisition:` 块，或者在仪表盘的配置页面中设置 **Exclude Words**，它会写入该块（`POST /config` 的键为 `acquisition_exclude_words`；`prefer_words` 对应 `acquisition_prefer_words`）。上面的所有设置仍然有效。参见 [按名称排除版本](../guides/acquisition.md#excluding-releases-by-name)。
+`exclude_words` 在此代码块中没有副本。要让 `DV`、`HDR10+` 之类的词不被 watchlist 抓取，可以添加一个只包含 `exclude_words` 的 `acquisition:` 块，或者在仪表盘的配置页面中设置 **Exclude Words**，它会写入该块（`POST /config` 的键为 `acquisition_exclude_words`；`prefer_words` 对应 `acquisition_prefer_words`）。上面的所有设置仍然生效。参见 [按名称排除版本](../guides/acquisition.md#excluding-releases-by-name)。
 
 ```yaml
 plex_token: "your-plex-token"
@@ -1076,10 +1076,11 @@ providers:
 ### 身份验证与代理 {#authentication--proxy}
 
 | 选项 | 类型 | 默认值 | 说明 |
-|--------|------|---------|-------------|
-| `username` | string | `""` | HTTP 基本认证的用户名。设置后,仪表盘、WebDAV 和 zurg 自己的 API 都需要它和 `password`。SABnzbd、qBittorrent、`/arr`、Stremio、`/strm/` 以及 NZB 分享路由不受它限制,它们使用各自的密钥或令牌。`version.txt` 和 `/ready` 对健康检查开放。留空即可关闭认证。 |
-| `password` | string | `""` | HTTP 基本认证的密码。必须与 `username` 一起设置。 |
-| `proxy` | string | `""` | 通过代理转发 zurg 发往 debrid 服务的请求。新闻服务器连接、Plex 的 watchlist 和更新检查仍然直连。支持 `http://`、`https://` 和 `socks5://` 协议。如果你的网络运营商屏蔽或限速 Real-Debrid 流量,这个选项会很有用。示例:`socks5://user:pass@host:port`。此键为空时,会使用 `PROXY` 环境变量。 |
+|------|------|--------|------|
+| `username` | string | `""` | HTTP 基本认证用户名。设置后,仪表板、WebDAV 和 zurg 自己的 API 都需要它和 `password`。SABnzbd、qBittorrent、`/arr`、Stremio、`/strm/` 以及 NZB 共享路由不在此范围内,它们各自使用自己的密钥或令牌;`version.txt` 和 `/ready` 对健康检查保持开放。留空则禁用认证。 |
+| `password` | string | `""` | HTTP 基本认证密码。必须与 `username` 一起设置。 |
+| `frame_ancestors` | list | `[]` | 允许在框架中显示 zurg 页面的地址,适用于 Homarr 或 Organizr 等仪表板。zurg 已经允许其自身主机的任意端口以及同一域名下的其他主机,所以当 zurg 位于 `zurg.example.com` 或 `192.168.1.20:9999` 时,位于 `home.example.com` 或 `192.168.1.20:7575` 的仪表板无需在此配置。如果仪表板位于其他地址,或位于没有公共域名的其他名称下(`nas.lan` 不覆盖 `home.lan`),请添加为 `https://home.example.org` 或 `http://home.lan:7575`。浏览器对 IPv6 地址没有此规则的任何形式:如果仪表板位于 IPv6 地址(例如 `http://[fd00::1]:7575`),请改用主机名同时打开仪表板和 zurg。`*` 会允许所有站点,这会让恶意页面把 zurg 隐藏在它自己的按钮下面。如果 zurg 位于反向代理之后,而该代理既不传递 `Host` 也不传递 `X-Forwarded-Host`,zurg 就不知道自己的地址,所以即使在同一域名下,也要在此添加仪表板的地址。需要重启。 |
+| `proxy` | string | `""` | 通过代理将 zurg 发往debrid 服务的请求路由出去。新闻服务器连接、Plex Watchlist 和更新检查保持直连。支持 `http://`、`https://` 和 `socks5://` 协议。使用其他任何值时 zurg 将无法启动。如果你的 ISP 屏蔽或限速 Real-Debrid 流量,这个选项会有用。示例:`socks5://user:pass@host:port`。此键为空时使用 `PROXY` 环境变量。 |
 
 ```yaml
 username: ""

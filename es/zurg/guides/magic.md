@@ -219,18 +219,18 @@ Para que Kodi y Plex coincidan con sus bibliotecas de la misma forma:
 
 ## Un movimiento sobrevive a la reparación, al renombrado y al relistado {#a-move-survives-repair-rename-and-re-listing}
 
-Esta es la parte más importante, porque si se hace mal, vaciaría en silencio una biblioteca organizada.
+Esta es la parte más importante, porque equivocarse aquí vaciaría en silencio una biblioteca organizada.
 
-zurg repara un release roto volviéndolo a añadir a la cuenta. El id del torrent cambia, la clave de acceso cambia y los ids de los archivos cambian. Así que una tabla indexada por cualquiera de ellos perdería todas las ubicaciones la primera vez que un enlace caducara. En su lugar, las filas se indexan por el **hash de contenido** del release y por la **ruta del archivo dentro del release**, y ninguno de los dos cambia con una reparación.
+zurg repara una versión rota volviéndola a añadir a la cuenta. El id del torrent cambia, la clave de acceso cambia, los ids de los archivos cambian. Por eso, una tabla indexada por cualquiera de ellos perdería todas las ubicaciones la primera vez que un enlace caducara. En su lugar, las filas se indexan por el **hash de contenido** de la versión más la **ruta del archivo dentro de la versión**, y ninguno de los dos cambia con una reparación.
 
-Las consecuencias, todas intencionadas:
+Las consecuencias, todas deliberadas:
 
-- **Una reparación mantiene tu organización.** El release vuelve con un id nuevo y los archivos siguen donde los pusiste.
-- **Renombrar un release no mueve nada.** Tanto un cambio de nombre como el sufijo que zurg añade cuando dos releases distintos tendrían el mismo nombre de carpeta cambian el nombre de la carpeta predeterminada de un release. Las ubicaciones no se ven afectadas.
-- **Un archivo que desaparece no se olvida.** Si una reparación cambia el conjunto de archivos (lo habitual es que Real-Debrid reempaquete un release en rar), una fila cuyo archivo ya no existe se *conserva pero no se muestra*. Si el archivo vuelve, también vuelve su posición. Las filas en ese estado aparecen en el panel como **dangling**, donde puedes eliminarlas.
-- **Borrar un release y volver a añadirlo también mantiene tu organización.** La reinserción de DMM, o borrar y luego volver a añadir el mismo release, recupera el mismo hash. Los archivos vuelven a donde los pusiste, y una carpeta que borraste, como la carpeta de trabajo que un \*arr elimina tras una importación, permanece oculta. Para que el release vuelva a estar en `__magic__/__all__`, búscalo en la página `__magic__` del panel y pulsa **Unhide** en su lápida del release.
+- **Una reparación mantiene tu organización.** La versión vuelve con un id nuevo y los archivos siguen donde los pusiste.
+- **Renombrar una versión no mueve nada.** Tanto un cambio de nombre como el sufijo que zurg añade cuando dos versiones distintas compartirían nombre de carpeta cambian el nombre de la carpeta por defecto de una versión. Las ubicaciones no se ven afectadas.
+- **Un archivo que desaparece no se olvida.** Si una reparación cambia el conjunto de archivos (lo habitual es que Real-Debrid vuelva a empaquetar una versión en rar), una fila cuyo archivo ya no existe se *conserva pero no se lista*. Si el archivo vuelve, su posición también vuelve. Las filas en este estado aparecen en el panel como **dangling**, donde puedes eliminarlas.
+- **Una versión que borraste en zurg empieza de cero al volver a obtenerla.** Si borras una versión desde la página de gestión, con un `DELETE` o a través de `magic.allow_delete`, y la obtienes de nuevo más tarde, su carpeta vuelve a `__magic__/__all__` con todos sus archivos, para que tu \*arr la importe como una descarga nueva, incluso después de los 30 días que la papelera la conserva. Sus ubicaciones anteriores se borraron con ella, así que la importación no queda apuntando a una carpeta vacía. La página de gestión y las herramientas MCP indican qué ubicaciones tiene una versión o archivo antes de borrarlo, y vuelven a preguntar si ese dato ha cambiado cuando confirmas. Una versión que solo salió de la cuenta y volvió conserva lo que ocultaste, como la carpeta de trabajo que un \*arr elimina tras una importación. Para volver a tener una de estas en `__magic__/__all__`, búscala en la página `__magic__` del panel y pulsa **Unhide** en el registro (lápida) de su versión eliminada.
 
-Un backend necesita algo más que una coincidencia exacta de ruta. Los nombres de archivo de un post de Usenet se *resuelven* en lugar de venir dados: se recalculan en cada carga y nunca se guardan. Por eso, un post leído por primera vez mientras el servidor de noticias no estaba disponible conserva sus nombres ofuscados hasta que una carga posterior recupera los reales. En esos casos, una fila recurre al índice del archivo dentro del NZB y, después, al nombre base más el tamaño cuando solo un archivo coincide.
+Un backend necesita algo más que una coincidencia exacta de ruta. Los nombres de archivo de una publicación de Usenet se *resuelven* en lugar de venir dados: se derivan de nuevo en cada carga y nunca se guardan. Por eso, una publicación leída por primera vez mientras el servidor de noticias no era accesible conserva sus nombres ofuscados hasta que una carga posterior recupere los reales. Para esos casos, una fila recurre al índice del archivo dentro del NZB y, después, a nombre base más tamaño cuando exactamente un archivo coincide.
 
 ## Borrar oculta, no destruye {#deleting-hides-it-does-not-destroy}
 
@@ -323,11 +323,11 @@ Si el endpoint de SABnzbd está activado, la página también lista sus trabajos
 
 ## Durabilidad {#durability}
 
-Cada cambio se añade a `data/magic.journal` y se vuelca al disco **antes** de responder a la petición, así que un movimiento que un \*arr cree haber hecho es un movimiento que sobrevive a un fallo. El journal se fusiona en una instantánea `data/magic.json` al arrancar, cuando crece por encima de un umbral y al apagar.
+Cada cambio se añade a `data/magic.journal` y se vuelca a disco **antes** de responder a la petición, para que un movimiento que un \*arr cree haber hecho sobreviva a un fallo. El journal se integra en una instantánea `data/magic.json` al arrancar, cuando crece más allá de un umbral y al apagar. Si alguno de los dos archivos no se puede leer al arrancar, zurg arranca sin él, lo indica en el log y guarda el archivo dañado junto al nuevo como `magic.json.unread-1` o `magic.journal.unread-1`.
 
-Ninguno de los dos archivos sirve para modificar la tabla. zurg la guarda en memoria y escribe `magic.json` a partir de ella, así que una fila borrada del archivo a mano mientras zurg está en marcha vuelve a aparecer tras el siguiente reinicio. Usa los botones del panel.
+Ninguno de los dos archivos sirve para cambiar la tabla a mano. zurg la mantiene en memoria y escribe `magic.json` desde ahí, así que una fila que borres a mano del archivo mientras zurg está en marcha volverá a aparecer tras el siguiente reinicio. Usa los botones del panel.
 
-Si un corte de luz deja cortada la última línea, esa línea se descarta y se conserva todo lo anterior. Una instantánea escrita con otra versión de esquema se descarta en lugar de adivinarla, y una línea del journal de otra versión detiene la reproducción ahí. Una instantánea o un journal que no se puede leer genera un aviso y una tabla vacía, no un arranque fallido. Y si los archivos de una tabla no se pueden *abrir*, `__magic__` sigue sirviendo en modo solo lectura, como el espejo de `__all__` con el que empieza, y todas las escrituras se rechazan. Las escrituras que llegan durante el apagado se rechazan con `503` en lugar de confirmarse y perderse.
+Si la última línea queda incompleta por un corte de luz, se descarta y se conserva todo lo anterior. Una instantánea escrita con otra versión del esquema se descarta en lugar de interpretarla, y una línea del journal de otra versión detiene la reproducción en ese punto. Una instantánea o un journal que no se puede leer genera un aviso y una tabla vacía, no un fallo al arrancar. Y si los archivos de una tabla no se pueden *abrir*, `__magic__` queda en modo solo lectura, como el espejo de `__all__` con el que empieza, y se rechaza toda escritura. Las escrituras que llegan durante el apagado se rechazan con `503` en lugar de confirmarse y perderse.
 
 ## Códigos de estado {#status-codes}
 

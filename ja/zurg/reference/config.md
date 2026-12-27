@@ -380,25 +380,25 @@ rex_url: "http://192.168.1.20:32400"
 
 ### ウォッチリスト {#watchlist}
 
-Plex のウォッチリストに何かを追加すると、zurg がそれを取得します。新しく追加された項目はすべて、あなたのインデクサーで検索されます。Newznab インデクサーは NZB を返し、それは Sonarr の grab や Stremio の再生とまったく同じように Usenet バックエンドに入ります。3 つは命名ルールを共有しているので、互いの grab を見つけ合い、重複して取得することがありません。Torznab インデクサーはトレントを返します。そのトレントは、debrid アカウントにすでにキャッシュされている場合に限り、そのアカウントに追加されます。同じ解像度のリリース同士では、`prefer` がどちらの種類を先に試すかを決めます。映画は 1 つのリリースになります。シリーズはシーズンごとに取得され、シーズンパックがバラのエピソードより先に来ます。パックが投稿されていないシーズンは、検索で見つかった個別エピソードにフォールバックし、各エピソードについて最も良いリリースを取ります。項目は、その背後にあるリリースが確認され、かつ `remove_after_grab` が許可している場合にのみウォッチリストから外れます。失敗した項目はリストに残ります。5 分後、10 分後、15 分後、その後 1 時間後と、間隔を徐々に広げて再試行され、2 週間失敗し続けたタイトルは保留され、取得ページで再開するまで止められます。[永続化と復旧](../guides/acquisition.md#persistence-and-recovery) を参照してください。
+Plexのウォッチリストに何かを追加すると、zurgがそれを取得します。新しく追加された項目はすべて、インデクサーで検索されます。NewznabインデクサーはNZBを返し、それはSonarrの取得やStremioの再生とまったく同じようにUsenetバックエンドへ入ります。3つは命名ルールを共有しているので、互いの取得を見つけ合い、同じものを重複して取得することがありません。Torznabインデクサーはtorrentを返し、そのdebridアカウントにすでにキャッシュされている場合に限り、そのアカウントへ追加されます。`prefer`は、同じ解像度のリリースの間でどちらの種類を先に試すかを決めます。映画は1つのリリースになります。シリーズはシーズンごとに取得され、シーズンパックが個別のエピソードより優先されます。パックが投稿されていないシーズンは、検索で見つかった個別エピソードに戻り、各エピソードで最良のリリースが選ばれます。項目は、その背後にあるリリースが確認され、かつ`remove_after_grab`がそれを許可した場合にのみウォッチリストから外れます。失敗した項目はリストに残ります。5分後、10分後、15分後、その後1時間後と、間隔を広げながら再試行され、2週間失敗し続けたタイトルは、取得ページで再開するまで保留されます。詳しくは[persistence and recovery](../guides/acquisition.md#persistence-and-recovery)を参照してください。
 
-`plex_token` と、少なくとも 1 つのインデクサーが必要です。独自のリストがない場合は、Stremio アドオンのリストを借ります。モニターは Plex のクラウドサービスと通信するため、`plex_server_url` は必須ではありません。NZB には、同じインスタンス上の `nzb` または `torbox_nzb` プロバイダーが必要です。トレントには、それを受け付ける debrid アカウントが必要です。どちらか一方があれば十分です。
+`plex_token`と、少なくとも1つのインデクサーが必要です。独自のリストがない場合は、Stremioアドオンのリストを借用します。モニターはPlexのクラウドサービスと通信するため、`plex_server_url`は必須ではありません。NZBには、同じインスタンス上の`nzb`または`torbox_nzb`プロバイダーが必要です。Torrentには、それを受け付けるdebridアカウントが必要です。どちらか一方があれば十分です。
 
-以下のオプションはすべて、設定ページの **Plex Watchlist** にあります。インデクサーのリストも含まれます。ダッシュボードはレガシーのフラットなキーではなく、このブロックを書き込みます。また、モニターをオフにすると、スイッチに OR されている `plex_watchlist_enabled` もクリアされます。`remove_after_grab` と `only_new_items` は再起動が必要です。`acquisition.sources` に `type: plex_watchlist` のエントリがあると、そのエントリが無効になっていても、このブロックのスイッチ、`check_every_secs`、`remove_after_grab`、`only_new_items` が置き換えられます。そのエントリがある場合はそこで設定してください。省略すると、ここの値ではなくデフォルト値が使われます。
+以下のすべてのオプションは、インデクサーリストを含めて、設定ページの**Plex Watchlist**にあります。ダッシュボードはレガシーのフラットなキーではなく、このブロックを書き込みます。そこでモニターをオフにすると、スイッチにORされている`plex_watchlist_enabled`も消去されます。`remove_after_grab`と`only_new_items`は再起動が必要です。`acquisition.sources`の`type: plex_watchlist`エントリーは、そのエントリーが無効になっていても、このブロックのスイッチ、`check_every_secs`、`remove_after_grab`、`only_new_items`を置き換えます。そのため、エントリーがある場合はそのエントリー側で設定してください。ここで指定した値ではなく、省略された場合はデフォルトが使われます。
 
 | オプション | 型 | デフォルト | 説明 |
 |--------|------|---------|-------------|
-| `enabled` | bool | `false` | モニターを起動します。レガシーの `plex_watchlist_enabled` キーも有効です。 |
-| `check_every_secs` | int | `60` | Plex のクラウドサービス上でウォッチリストを確認する間隔です。 |
-| `indexers` | list | `[]` | 検索するインデクサーです。それぞれ `name`、`url`、`api_key`、任意で `api_path` と `type` を持ちます。`type: torznab` はトレントインデクサーを示します。省略時は `newznab` です。`url` または `api_key` がないエントリは検索されません。`acquisition.indexers` では、Zilean のようにキーを必要としない Torznab インデクサーは `api_key` を省略でき、zurg は起動時に検索されないエントリを名指しします。`stremio.indexers` と同じ形式で、このリストが空の場合はそのまま借りられます。 |
-| `prefer` | string | `"usenet"` | NZB とトレントの両方が同じ解像度で当てはまる場合に、どちらの種類を先に試すかを決めます。解像度が先に判断されるため、1080p の NZB より 2160p のトレントが先に来ます。`usenet` は NZB を先に、`torrents` はトレントを先に試し、`best` はランキングだけで決めます。[Newznab と Torznab](../guides/acquisition.md#newznab-and-torznab) を参照してください。 |
-| `max_size_gb` | int | `0` | これより大きいリリースは、映画と単独エピソードでは除外され、シーズンパックでは 1 エピソードあたりがこの値を超えると除外されます。`0` は制限なしで、`best` はフルディスクのリマックスも取ります。インデクサーがサイズを示さなかったリリースは残されます。 |
-| `max_season_size_gb` | int | `0` | シーズンパックに含まれる各シーズンの上限で、そのパックが示す各シーズンに適用されます。`0` は制限なしです。パックは、`max_size_gb` が設定されていればエピソードごとにその値まで保持されるだけなので、長いシーズンのリマックスも含めて数えられます。 |
-| `quality` | string | `"best"` | どのリリースが選ばれるかです。`best`(解像度が先、次にサイズ)、`4k`、`1080p`、`720p`(その解像度を優先し、なければ best にフォールバック)、`smallest` があります。レガシーの `watchlist_quality` キーも有効です。ここでは 1 つの値のみで、リストを取るのは `acquisition.quality` だけです([取得ソース](#acquisition-sources) を参照)。 |
-| `remove_after_grab` | bool | `true` | zurg が取得したリリースが確認されたら、そのタイトルを Plex のウォッチリストから外します。リリースがすでにライブラリにあったタイトルは残ります。Plex は削除されたエントリの記録を残さないので、リストを保持したい場合は `false` にしてください。 |
-| `only_new_items` | bool | `true` | 最初の実行では、すでにウォッチリストにあるものには触れず、その後に追加されたものだけを取得します。`false` にすると既存のリストも順に処理します。ソースごとに、最初の実行時に一度だけ適用されます。 |
+| `enabled` | bool | `false` | モニターを起動します。レガシーの`plex_watchlist_enabled`キーも引き続き有効です。 |
+| `check_every_secs` | int | `60` | Plexのクラウドサービスでウォッチリストを確認する間隔です。 |
+| `indexers` | list | `[]` | 検索するインデクサーです。各エントリーは`name`、`url`、`api_key`を持ち、任意で`api_path`と`type`を指定できます。`type: torznab`はtorrentインデクサーを示します。省略時は`newznab`です。`url`または`api_key`がないエントリーは検索されません。`acquisition.indexers`では、Zilean のようにキーを必要としないTorznabインデクサーは`api_key`を省略でき、zurgは起動時に検索しないエントリーを名指しで通知します。このリストが空のときにそのまま借用される`stremio.indexers`と同じ形式です。 |
+| `prefer` | string | `"usenet"` | 同じ解像度のNZBとtorrentの両方が使える場合に、どちらの種類を先に試すかを決めます。まず解像度で判断するため、2160pのtorrentは1080pのNZBより先に試されます。`usenet`はNZBを先に、`torrents`はtorrentを先に試し、`best`はランキングだけで決めます。[Newznab と Torznab](../guides/acquisition.md#newznab-and-torznab)を参照してください。 |
+| `max_size_gb` | int | `0` | この値より大きいリリースは、映画と単一エピソードでは除外され、シーズンパックは1エピソードあたりがこの値を超えると除外されます。`0`は制限なしを意味するため、`best`はフルディスクのremuxも選びます。zurgはNZB自体でもサイズを再確認するため、インデクサーがサイズを示さなかった、または誤って示した投稿も同じ制限の対象になります。インデクサーがサイズを示さなかったtorrentは受け入れられます。 |
+| `max_season_size_gb` | int | `0` | シーズンパックが含む各シーズンへの上限で、パックが示す各シーズンごとに適用されます。`0`は制限なしです。パックは、設定されていれば`max_size_gb`で1エピソードあたりの上限のみで判断されるため、長いシーズンのremuxも対象に含まれます。 |
+| `quality` | string | `"best"` | 勝つリリースを決めます。`best`(解像度が先、次にサイズ)、`4k`、`1080p`、`720p`(その解像度を優先し、なければbestに戻る)、`smallest`のいずれかです。レガシーの`watchlist_quality`キーも引き続き有効です。ここでは値は1つだけです。リストを受け付けるのは`acquisition.quality`のみです([取得元](#acquisition-sources)を参照)。 |
+| `remove_after_grab` | bool | `true` | zurgが取得したリリースが確認されたら、そのタイトルをPlexのウォッチリストから外します。リリースがすでにライブラリにあったタイトルは残ります。Plexは削除したエントリーの記録を残さないため、リストを保持したい場合は`false`に設定してください。 |
+| `only_new_items` | bool | `true` | 最初の実行では、すでにウォッチリストにあるものは残し、その後に追加されたものだけを取得します。`false`にすると、既存のリストも順に処理します。ソースごとに、最初の実行時に一度だけ適用されます。 |
 
-このブロックには `exclude_words` のコピーはありません。`DV` や `HDR10+` などの語をウォッチリストの grab から除外するには、`exclude_words` だけを含む `acquisition:` ブロックを追加するか、ダッシュボードの設定ページで **Exclude Words** を設定してください。どちらもそのブロックを書き込みます(`POST /config` のキー `acquisition_exclude_words`。`prefer_words` は `acquisition_prefer_words`)。上記のすべての設定は引き続き適用されます。[名前によるリリースの除外](../guides/acquisition.md#excluding-releases-by-name) を参照してください。
+`exclude_words`のコピーはこのブロックにはありません。`DV`や`HDR10+`などの語をウォッチリストからの取得で除外したい場合は、`exclude_words`だけを含む`acquisition:`ブロックを追加するか、ダッシュボードの設定ページで**Exclude Words**を設定してください。後者は、そのブロックを書き込みます(`POST /config`のキー`acquisition_exclude_words`、`prefer_words`の場合は`acquisition_prefer_words`)。上記のすべての設定は引き続き適用されます。[excluding releases by name](../guides/acquisition.md#excluding-releases-by-name)を参照してください。
 
 ```yaml
 plex_token: "your-plex-token"
@@ -1075,11 +1075,12 @@ debrid アカウントでは、`proxy` が設定されている場合はフロ�
 
 ### 認証とプロキシ {#authentication--proxy}
 
-| 設定 | 型 | 既定値 | 説明 |
+| オプション | 型 | デフォルト | 説明 |
 |--------|------|---------|-------------|
-| `username` | string | `""` | HTTP basic認証のユーザー名です。設定すると、ダッシュボード、WebDAV、zurgのAPIにはこれと`password`が必要になります。SABnzbd、qBittorrent、`/arr`、Stremio、`/strm/`、NZB共有のルートは対象外で、それぞれ専用のキーまたはトークンを使います。`version.txt`と`/ready`はヘルスチェック用に開放されています。認証を無効にするには空にしてください。 |
-| `password` | string | `""` | HTTP basic認証のパスワードです。`username`と合わせて設定する必要があります。 |
-| `proxy` | string | `""` | zurgから各debridサービスへのリクエストをプロキシ経由にします。ニュースサーバーへの接続、Plex watchlist、アップデートチェックは直接接続のままです。`http://`、`https://`、`socks5://`に対応しています。ISPがReal-Debridへの通信をブロックまたは帯域制限している場合に便利です。例: `socks5://user:pass@host:port`。この項目が空の場合は`PROXY`環境変数が使われます。 |
+| `username` | string | `""` | HTTP basic 認証のユーザー名。設定すると、ダッシュボード、WebDAV、zurg 自身の API はこれと `password` を必要とします。SABnzbd、qBittorrent、`/arr`、Stremio、`/strm/`、NZB 共有のルートは対象外で、それぞれ独自のキーまたはトークンを使います。`version.txt` と `/ready` はヘルスチェック用に開放されています。認証を無効にするには空のままにします。 |
+| `password` | string | `""` | HTTP basic 認証のパスワード。`username` と一緒に設定する必要があります。 |
+| `frame_ancestors` | list | `[]` | Homarr や Organizr などのダッシュボードで、zurg のページをフレーム内に表示することを許可するアドレスの一覧です。zurg は自身のホストを任意のポートで、またドメイン内の他のホストも許可しています。そのため、zurg が `zurg.example.com` または `192.168.1.20:9999` にあり、ダッシュボードが `home.example.com` または `192.168.1.20:7575` にある場合は、ここに何も追加する必要はありません。別のアドレスや、公開ドメインのない別の名前（`nas.lan` は `home.lan` をカバーしません）にあるダッシュボードの場合は、`https://home.example.org` や `http://home.lan:7575` のように追加してください。ブラウザはIPv6アドレスに対してこの規則の形式を一切認識しません。ダッシュボードが `http://[fd00::1]:7575` のような IPv6 アドレスにある場合は、代わりにダッシュボードと zurg の両方をホスト名で開いてください。`*` はすべてのサイトを許可するため、悪意のあるページが zurg をそのボタンの下に隠すことができてしまいます。zurg がリバースプロキシの背後にあり、`Host` も `X-Forwarded-Host` も渡さない場合、zurg は自身のアドレスを認識できません。そのため、同じドメインであってもダッシュボードのアドレスをここに追加してください。再起動が必要です。 |
+| `proxy` | string | `""` | zurg から debrid サービスへのリクエストをプロキシ経由で送ります。ニュースサーバーへの接続、Plex の watchlist、更新確認は直接接続のままです。`http://`、`https://`、`socks5://` のプロトコルに対応しています。それ以外の値を指定すると zurg は起動しません。ISP が Real-Debrid のトラフィックをブロックまたは帯域制限している場合に便利です。例: `socks5://user:pass@host:port`。この項目が空の場合は `PROXY` 環境変数が使われます。 |
 
 ```yaml
 username: ""

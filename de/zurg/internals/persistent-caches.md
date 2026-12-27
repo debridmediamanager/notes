@@ -6,36 +6,40 @@ Importierte NZBs sowie Einträge von Real-Debrid, AllDebrid und TorBox behalten 
 
 | Cache | Speicherort | Vermiedene Arbeit |
 | --- | --- | --- |
-| NZB-Dokument-Manifeste | `data/nzb-manifests/` | Unverändertes XML für Namen, Größen, Wiederherstellungs-Klassifizierung, Passwörter und Segmentanzahl erneut parsen |
-| NZB-Artikelindizes | `data/nzb-index/` | Artikelreferenzen neu aufbauen; wird von den Modi `mmap` und `resident` genutzt |
-| Dekodierte Usenet-Artikel | `data/bytecache/articles/` | Einen bereits gelesenen Artikel erneut abrufen und yEnc-dekodieren |
-| Archiv-Layouts | `data/archive-layouts/` | Archiv-Header erneut lesen, um Volume-Spans, verschachtelte Einträge und gelernte ZIP-Offsets neu aufzubauen |
-| Dekomprimierte Archivblöcke | `data/bytecache/decoded/` | Erneut dekodieren, um gespeicherte Byte-Bereiche nach einem Neustart oder Rückwärts-Seek zu erreichen |
-| Provider-Status | `data/provider-cache/` | Ein unverändertes RD-Download-Fenster neu aufbauen oder eine neue TorBox-Regionstabelle abrufen |
-| Download-Links | `data/linkcache/` | Eine noch gültige URL erneut auflösen |
+| NZB-Dokument-Manifeste | `data/nzb-manifests/` | Erneutes Parsen unveränderter XML-Dateien für Namen, Größen, Wiederherstellungsklassifizierung, Passwörter und Segmentanzahl |
+| NZB-Artikelindizes | `data/nzb-index/` | Wiederaufbau der Artikelreferenzen; wird von den Modi `mmap` und `resident` genutzt |
+| Dekodierte Usenet-Artikel | `data/bytecache/articles/` | Erneutes Abrufen und yEnc-Dekodieren eines bereits gelesenen Artikels |
+| Archiv-Layouts | `data/archive-layouts/` | Erneutes Lesen der Archiv-Header, um Volume-Bereiche, verschachtelte Einträge und gelernte ZIP-Offsets neu aufzubauen |
+| Dekomprimierte Archivblöcke | `data/bytecache/decoded/` | Erneutes Dekodieren, um beibehaltene Byte-Bereiche nach einem Neustart oder einem Rückwärtssprung zu erreichen |
+| Provider-Status | `data/provider-cache/` | Wiederaufbau eines unveränderten RD-Download-Fensters oder Abruf einer frischen TorBox-Regionstabelle |
+| Liefer-Links | `data/linkcache/` | Erneutes Auflösen einer noch gültigen URL |
 
 Archiv-Layouts unterstützen gespeicherte und komprimierte RAR/ZIP-Einträge, verschachtelte Quellen,
-verschlüsselte Spans und unterstützte geteilte Archive. Sie enthalten Quellreferenzen und Offsets, keine
-laufenden HTTP-Reader. Aktuelle Provider-URLs werden beim Wiederherstellen angehängt.
-Unvollständige Layouts mit fehlenden Volumes werden aus der Quelle neu aufgebaut. Gelernte ZIP-
-Payload-Offsets werden nach dem ersten Lesen gespeichert, ohne bei einer Verzeichnisauflistung für jeden
-Eintrag sofort einen Header abzurufen.
+verschlüsselte Bereiche und unterstützte geteilte Archive. Sie enthalten Quellreferenzen und
+Offsets, keine aktiven HTTP-Reader. Aktuelle Provider-URLs werden beim Wiederherstellen angehängt.
+Unvollständige Layouts mit fehlenden Volumes werden aus der Quelle neu aufgebaut. Gelernte ZIP-Payload-Offsets
+werden nach dem ersten Lesen gespeichert, ohne bei einer Verzeichnisauflistung für jeden Eintrag
+sofort einen Header abzurufen.
 
-NZB-Manifeste werden anhand der Größe der Quelldatei, der Änderungszeit in Nanosekunden und der
-Parser-Version geprüft. `mmap` stellt die Metadaten sofort wieder her und mappt den Artikelindex erst, wenn er
-gebraucht wird. `resident` lädt diesen Index in den Heap-Speicher. `reparse` stellt die Metadaten zwar sofort
-wieder her, parst das XML aber trotzdem erneut, wenn Artikelreferenzen benötigt werden.
-Bestehende Bibliotheken erstellen ihre Manifeste beim ersten Scan mit dieser Version;
-das Speichern beim Start greift bei den folgenden Scans und Neustarts.
+NZB-Manifeste werden anhand der Größe der Quelldatei, der Änderungszeit in Nanosekunden und der Parser-Version
+geprüft, außerdem anhand eines Hashes dessen, was die NZB enthält. Bei jedem Start werden dafür die ersten und
+letzten 16 KiB jeder NZB gelesen, und zwar vollständig für jede, die sich seitdem auf irgendeine Weise geändert hat
+(z. B. ihr Modus). Was eine ältere Version gespeichert hat, besitzt keinen Hash. Beim ersten Start wird jede NZB
+einmal geparst und verglichen: Das Gespeicherte bleibt erhalten und erhält einen Hash,
+es sei denn, die dortigen Message-IDs zeigen, dass es sich um eine andere NZB mit gleicher Größe und Zeit handelt.
+`mmap` stellt die Metadaten sofort wieder her und mappt den Artikelindex bei Bedarf. `resident` lädt diesen Index
+in den Heap-Speicher. `reparse` stellt die Metadaten sofort wieder her, parst aber weiterhin die XML, wenn
+Artikelreferenzen benötigt werden. Bestehende Bibliotheken erstellen Manifeste während ihres ersten Scans mit dieser
+Version; die Zeitersparnis beim Start gilt ab dem nächsten Scan und den nächsten Neustarts.
 
-Gleichzeitige Anfragen von AllDebrid und TorBox für dieselbe, noch nicht gecachte Datei eines Accounts
-werden jetzt zu einer einzigen Auflösung zusammengefasst. Wenn ein Aufrufer abbricht, wird die Auflösung
-eines anderen Aufrufers nicht abgebrochen. RD behält seine bestehende Zusammenfassung bei. TorBox nutzt
-beim Auflösen einer Datei die bekannten Katalognamen und Größen, anstatt diese Details erneut abzurufen.
+Gleichzeitige Anfragen von AllDebrid und TorBox für denselbe nicht gecachte Konto/Datei-Paar teilen sich nun eine
+einzige Auflösung. Das Abbrechen eines Aufrufers bricht die Auflösung eines anderen Aufrufers nicht ab. RD behält
+seine bestehende Zusammenführung bei. TorBox verwendet bekannte Katalognamen und Größen beim Auflösen einer Datei,
+statt diese Details erneut abzurufen.
 
-Provider-Detaildatensätze in `data/info/` werden nach dem ersten JSON-Dekodieren pro Prozess zwischengespeichert.
-Bei jeder Wiederverwendung werden Dateiidentität, Größe und Änderungszeit geprüft, und es wird eine
-unabhängige Kopie zurückgegeben. Bibliotheks- und Detaildateien werden atomar ersetzt.
+Provider-Detaildatensätze in `data/info/` werden nach dem ersten JSON-Dekodieren pro Prozess zwischengespeichert. Bei
+jeder Wiederverwendung werden Dateiidentität, Größe und Änderungszeit geprüft, und es wird eine unabhängige Kopie
+zurückgegeben. Bibliotheks- und Detaildateien werden atomar ersetzt.
 
 ## Speicherbudgets {#storage-budgets}
 
@@ -56,13 +60,13 @@ Abgeleitete Metadaten wachsen mit der Bibliothek und zählen nicht zu diesen Byt
 
 ## Validierung und Wiederherstellung {#validation-and-recovery}
 
-Neue Metadaten-Einträge und Byte-Blobs bekommen Prüfsummen. Beschädigte Einträge und fehlgeschlagene Cache-Schreibvorgänge greifen auf die Quelle zurück. Artikel-Einträge landen nur dann im Disk-Cache, wenn der Abruf vollständig erfolgreich war. Geschrieben werden sie erst, nachdem der Artikel an den Lesevorgang übergeben wurde, der ihn abgerufen hat. So wartet ein Lesevorgang nie auf den Cache. Kommen mehr Artikel-Schreibvorgänge auf einmal an, als gleichzeitig laufen dürfen, werden die überzähligen Einträge verworfen, statt einen Lesevorgang aufzuhalten. Ein verworfener Eintrag wird beim nächsten Bedarf erneut abgerufen. Die Identität eines Artikels umfasst die NZB-Revision, die Server-Konfiguration, Datei und Segment. Die Identität eines Archivs umfasst die aktuellen Quellverweise, Größen, Kontokonfiguration, Passwort und Format-Version. Ein Austausch der NZB-Quelle macht auch Archiv-Layouts und dekodierte Bytes ungültig.
+Neue Metadaten-Einträge und Byte-Blobs tragen Prüfsummen. Beschädigte Einträge und fehlgeschlagene Cache-Schreibvorgänge greifen auf die Quelle zurück. Artikel-Einträge gelangen erst dann in den Disk-Cache, wenn ein Abruf vollständig erfolgreich war, und werden erst geschrieben, nachdem der Artikel an den Lesevorgang übergeben wurde, der ihn geholt hat. Ein Lesevorgang wartet deshalb nie auf den Cache. Bei einem Ansturm warten die Schreibvorgänge aufeinander, nicht die Lesevorgänge auf sie. Nur wenn die wartenden Einträge mehr als 64 MB Speicher belegen würden, weil die Festplatte langsamer ist als der News-Server, werden weitere Einträge verworfen. Ein verworfener Eintrag wird beim nächsten Bedarf erneut abgerufen. Die Artikel-Identität umfasst die NZB-Revision, die Server-Konfiguration, Datei und Segment. Die Archiv-Identität umfasst die aktuellen Quellreferenzen, Größen, die Konto-Konfiguration, das Passwort und die Formatversion. Ein Austausch der NZB-Quelle macht außerdem Archiv-Layouts und dekodierte Bytes ungültig.
 
-Der lokale Quell-Fingerabdruck geht davon aus, dass sich bei einem Austausch Größe oder Änderungszeit ändern. Absichtlich wird nicht bei jedem Start das gesamte XML gehasht. Wenn bei einem Austausch beides gleich bleibt, müssen die zugehörigen abgeleiteten Caches entfernt werden.
+Der lokale Quell-Fingerabdruck geht davon aus, dass sich bei einem Austausch Größe oder Änderungszeit ändern. Bewusst wird nicht bei jedem Start das gesamte XML gehasht. Soll bei einem Austausch beides erhalten bleiben, müssen die zugehörigen abgeleiteten Caches entfernt werden.
 
-RD-Snapshots werden nur akzeptiert, wenn Token und konfiguriertes Download-Limit gleich sind, sie nicht älter als eine Stunde sind und ein Live-Probe den neuesten Eintrag und die Gesamtanzahl bestätigt. Ändert sich die Liste, wird ein vollständiger Abgleich ausgelöst. TorBox-Regionstabellen behalten ihre bisherige Lebensdauer von sechs Stunden. Die Lebensdauer von Delivery-URLs und die Fehlerbehandlung der Anbieter bleiben unverändert: Ein warmes Layout öffnet seine Nutzlast, bevor es HTTP-Erfolg festschreibt. So kann eine widerrufene URL den normalen Pfad für Auflösung und Wiederholung nehmen.
+RD-Snapshots werden nur akzeptiert, wenn sie zum selben Token und zum selben konfigurierten Download-Limit gehören, nicht älter als eine Stunde sind und ein Live-Test den neuesten Eintrag und die Gesamtanzahl bestätigt. Ändert sich die Liste, wird eine vollständige Abstimmung ausgelöst. Die Regionstabellen von TorBox behalten ihre bestehende Gültigkeitsdauer von sechs Stunden. Die Gültigkeitsdauer von Delivery-URLs und die Behandlung von Provider-Fehlern bleiben unverändert: Ein warmes Layout öffnet seine Nutzdaten, bevor es HTTP-Erfolg meldet, sodass eine widerrufene URL den normalen Weg der Neuauflösung und des Wiederholens nimmt.
 
-Änderungen an Delivery-Links lösen etwa eine Sekunde später einen zusammengefassten Disk-Flush aus. Der Wiederholungsversuch nach fünf Minuten und der Flush beim Herunterfahren bleiben bestehen. Das atomare Ersetzen verhindert, dass Leser halb geschriebene Einträge sehen. Es ist aber keine fsync-Garantie gegen Stromausfall. Neue Cache-Dateien bekommen unter Unix den Modus `0600`, weil Links und verschlüsselte Archiv-Layouts Zugangsdaten oder abgeleitete Schlüssel enthalten können. Unter Windows werden stattdessen die ACLs des übergeordneten Verzeichnisses verwendet, statt Unix-Berechtigungsbits.
+Änderungen an Delivery-Links lösen nach etwa einer Sekunde einen zusammengefassten Schreibvorgang auf die Festplatte aus. Der Wiederholungsversuch nach fünf Minuten und der Flush beim Herunterfahren bleiben bestehen. Durch das atomare Ersetzen sehen Leser keine teilweise geschriebenen Einträge; das ist jedoch keine fsync-Garantie gegen einen Stromausfall. Neue Cache-Dateien erhalten unter Unix den Modus `0600`, weil Links und verschlüsselte Archiv-Layouts Zugangsdaten oder abgeleitete Schlüssel enthalten können. Unter Windows werden anstelle von Unix-Berechtigungsbits die ACLs des übergeordneten Verzeichnisses verwendet.
 
 ## Backups mit warmen Caches {#backups-with-warm-caches}
 

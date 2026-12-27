@@ -141,11 +141,11 @@ um import em branco em `internal/app.go`. Nada em `internal/debrid` muda.
 
 ### Persistência {#persistence}
 
-Cada entrada é gravada em `data/<name>.zurgtorrent` como JSON, e as informações de cada torrent ficam em cache em `data/info/`. Ao reiniciar, ele carrega tudo do disco e já fica pronto para uso, e só depois atualiza. Isso importa porque um scan a frio é limitado pelo rate limit, não pela CPU. Torrents que saíram da conta podem ser arquivados em `dump/` e aparecer como o diretório `__dump__` (`load_dumped_torrents`).
+Cada entrada é gravada em `data/<name>.zurgtorrent` como JSON. Dois nomes podem gerar um mesmo nome de arquivo ("My Movie" e "My_Movie"); o segundo é gravado em `data/<hash>+.zurgtorrent` (`dump_names.go`). As informações de cada torrent ficam em cache em `data/info/`. Ao reiniciar, os dados são carregados do disco e já ficam disponíveis de imediato, e só depois são atualizados. Isso importa porque uma varredura a frio é limitada pelo rate limit, e não pelo processador. Torrents que saíram da conta podem ser arquivados em `dump/` e aparecer no diretório `__dump__` (`load_dumped_torrents`).
 
-Os dados que mais nada consegue recriar (a config, cada zurgtorrent, o store `__magic__` em `data/local/` e os NZBs de origem em `nzbs/`) ficam em um único `.zurgbackup` em streaming. O `zurg backup` gera um (assim como a página Backup & Restore do dashboard), e o `zurg restore-backup <file>` descompacta ele no diretório de trabalho. O `internal/backup` cuida do formato. O manifest é a primeira entrada, então a restauração valida o que tem antes de escrever qualquer coisa.
+O estado que mais nada consegue reconstruir (a configuração, cada zurgtorrent, o armazenamento `__magic__` em `data/local/` e os NZBs de origem em `nzbs/`) fica em um único `.zurgbackup` transmitido em stream. O `zurg backup` gera esse arquivo (assim como a página Backup & Restore do painel), e `zurg restore-backup <file>` o descompacta no diretório de trabalho. O `internal/backup` cuida do formato. O primeiro item é um manifesto, então a restauração valida o que está recebendo antes de gravar qualquer coisa.
 
-Nomes de diretório reservados: `__all__`, `__unplayable__`, `__dump__`, `__downloads__` e um para cada conta, no formato `__<provider-name>__`.
+Nomes de diretórios reservados: `__all__`, `__unplayable__`, `__dump__`, `__downloads__`, e um por conta no formato `__<provider-name>__`.
 
 ### Torrent vs TorrentCopy
 

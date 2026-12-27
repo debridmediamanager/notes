@@ -79,9 +79,9 @@ Dua aturan yang diperiksa oleh validator konfigurasi:
 
 ### Lebih dari satu penyedia Usenet {#more-than-one-usenet-provider}
 
-Retensi berlaku per penyedia. Selisihnya antara satu kali fetch tambahan dan rebuild PAR2 untuk seluruh rilis adalah apakah akun lain masih menyimpan artikelnya. Itulah sebabnya akun kedua lebih berharga di sini dibanding redundansi biasa.
+Retensi berlaku per penyedia, dan selisih antara satu pengambilan tambahan dan rebuild PAR2 untuk seluruh rilis adalah apakah akun lain masih menyimpan artikelnya. Itulah sebabnya akun kedua di sini lebih berharga daripada redundansi biasa.
 
-Kunci yang sudah ada di blok `nntp` menjelaskan akun pertama. Apa pun di bawah `servers` adalah akun lain. Akun dengan `priority` yang sama berbagi beban. Angka yang lebih tinggi baru ditanya setelah yang lebih rendah. Akun `backup` baru ditanya setelah semua akun primer gagal mengirim artikel tersebut. Konfigurasi akun tunggal yang sudah ada tetap berjalan tanpa perlu diubah:
+Kunci yang sudah ada di blok `nntp` menjelaskan akun pertama. Apa pun di bawah `servers` adalah akun lain. Akun dengan `priority` yang sama berbagi beban, angka yang lebih tinggi ditanyakan hanya setelah yang lebih rendah, dan akun `backup` ditanyakan hanya setelah semua primer gagal mengirimkan artikel tersebut. Konfigurasi satu akun yang sudah ada tetap berjalan tanpa perubahan:
 
 ```yaml
 providers:
@@ -108,28 +108,30 @@ providers:
           backbone: omicron
 ```
 
-Setiap akun punya jatah koneksinya sendiri. Pembacaan dijalankan sesuai **gabungan jatah koneksi dari akun non-backup yang berbagi `priority` terendah yang aktif**. Dalam contoh di atas, 30 + 20 = 50, karena keduanya memakai priority default. Jadi penyedia tanpa batas kedua di priority yang sama memberi throughput tambahan sekaligus asuransi retensi. Akun `backup` tidak memberi keduanya, dan itu disengaja. Akun ini hanya membawa apa yang tidak bisa dipenuhi primer. Jika dihitung, jendela read-ahead akan melebar setiap saat, padahal kapasitas itu tidak pernah dipakai saat playback normal.
+Setiap akun memiliki jatah koneksinya sendiri, dan pembacaan dijalankan dengan **gabungan jatah** akun non-backup yang berbagi `priority` aktif terendah — 30 + 20 = 50 pada contoh di atas, di mana keduanya berada pada prioritas default. Penyedia tanpa batas kedua pada prioritas yang sama juga menambah throughput selain asuransi retensi. Akun `backup` tidak menambah keduanya, dan itu disengaja: akun ini hanya membawa apa yang tidak bisa diberikan primer, dan jika dihitung, setiap jendela read-ahead akan melebar untuk kapasitas yang tidak pernah dipakai saat pemutaran normal.
 
-Ada tiga kunci yang menentukan akun mana yang ditanya:
+Tiga kunci menentukan siapa yang ditanya:
 
-| Key | Default | Efek |
+| Kunci | Default | Efek |
 |---|---|---|
-| `name` | nilai dari `host` | Memberi label pada akun di log. |
-| `priority` | `0` | Akun mana yang ditanya lebih dulu, dari yang terendah. Akun dengan priority yang sama ditanya sesuai urutan penulisan, kecuali akun yang masih punya koneksi bebas didahulukan daripada akun yang jatahnya sudah habis. Jadi dua akun yang setara berbagi beban dan tidak antre di satu akun. |
-| `backup` | `false` | Menandai akun block berbayar yang hanya ditanya setelah semua primer menyatakan artikelnya tidak ada, mengirim salinan yang rusak, gagal di tengah jalan, atau tidak bisa dihubungi. Primer yang hanya **sibuk** tidak cukup. zurg akan menunggu daripada menghabiskan byte berbayar untuk sesuatu yang bisa dilayani akun tanpa batas. |
-| `backbone` | `""` | Menyebutkan spool artikel tempat akun tersebut terhubung. Dua akun di backbone yang sama menyimpan artikel yang sama. Jadi begitu salah satunya menyatakan artikel tidak ada, akun lain di spool yang sama dilewati, tidak perlu membayar round trip untuk jawaban yang sama. |
+| `name` | nilai `host` | Memberi label pada akun di log. |
+| `priority` | `0` | Siapa yang ditanya lebih dulu, dari yang terendah. Akun dengan prioritas yang sama ditanya sesuai urutan penulisan, kecuali bahwa akun yang masih punya koneksi bebas lebih diutamakan daripada akun yang jatahnya sudah habis, sehingga dua akun yang setara berbagi beban alih-alih antre di satu akun. |
+| `backup` | `false` | Menandai akun blok berbayar (metered), yang hanya dikonsultasikan setelah semua primer menyatakan tidak memiliki artikel, mengirim salinan yang rusak, gagal di tengah jalan, atau tidak bisa dijangkau. Primer yang hanya **sibuk** tidak cukup: zurg menunggu daripada menghabiskan byte berbayar untuk sesuatu yang bisa dilayani akun tanpa batas. |
+| `backbone` | `""` | Menamai spool artikel tempat sebuah akun terhubung. Dua akun pada backbone yang sama menyimpan artikel yang sama, sehingga begitu satu akun menyatakan tidak memiliki sebuah artikel, akun lain pada spool itu dilewati alih-alih dikenai round trip untuk jawaban yang sama. |
 
-Setiap akun juga punya jumlah minimum koneksi hangat sendiri, diambil dari jatah koneksinya sendiri. Celah retensi membuat pembacaan langsung melewati primer, jadi akun yang pertama kali dipakai adalah akun yang koneksinya belum pernah dipanaskan. Akun block dengan dua koneksi bisa diatur agar tidak memakai batas hangat sama sekali dengan `warm_connections: -1`.
+Setiap akun juga menjaga batas hangat (warm floor) sendiri, dari jatahnya sendiri: celah retensi membuat pembacaan langsung melewati primer, sehingga akun yang pertama kali dihubungi adalah akun yang belum pernah dipanaskan. Akun blok dengan dua koneksi bisa diatur agar tidak menyimpan koneksi hangat sama sekali dengan `warm_connections: -1`.
 
-Banyak yang menjual ulang akses Usenet, jadi isi `backbone` dengan benar. Dua akun yang kamu beli dari perusahaan berbeda bisa saja berada di spool yang sama. Kalau tidak diisi, setiap miss akan ditanyakan dua kali. Kamu bebas memberi nama grup apa pun. String itu hanya dibandingkan dengan entri lain.
+Saat sebuah akun tidak aktif, karena koneksinya putus atau login-nya ditolak, artikel yang tidak dimiliki akun lain tidak langsung dianggap hilang: akun yang tidak aktif itulah mungkin yang memilikinya. Pembacaan artikel tersebut gagal dan bisa dicoba lagi, dan tidak ada yang diisi dengan kesunyian, dicatat, atau diperbaiki. Akun yang tidak memasukkan siapa pun selama sepuluh menit, dalam tiga percobaan atau lebih, misalnya akun blok yang sudah habis atau akun dengan kata sandi salah, tidak lagi dihitung, dan log mencatatnya sekali. Akun yang menyatakan penuh, karena program lain memegang koneksinya, tetap dihitung selama tiga jam.
 
-Saat startup, zurg menyebutkan semua akun yang akan dipakainya:
+Karena penyedia dijual ulang secara luas, isi `backbone` sangat berguna: dua akun yang dibeli dari perusahaan berbeda bisa berada pada spool yang sama, dan tanpa `backbone` setiap kegagalan akan ditanyakan dua kali. Kelompokkan keduanya dengan nama apa pun yang Anda suka, karena string itu hanya dibandingkan dengan entri lain.
+
+Saat startup, zurg menyebutkan setiap akun yang akan digunakan:
 
 ```
 Usenet account nzb connected: nntps://unlimited.example.com:563 (30 connections) + nntps://second-unlimited.example.com:563 (20 connections) [usenetexpress] + nntps://block.example.com:563 (10 connections) [backup] [omicron]
 ```
 
-Sensus yang memutuskan apakah sebuah rilis perlu diperbaiki akan menanyakan setiap akun sebelum menyatakan artikel hilang. Setiap akun hanya ditanya tentang artikel yang tidak ada di akun sebelumnya. Kegagalan transport tidak pernah disalahartikan sebagai artikel yang sudah kedaluwarsa. Jika sebuah akun timeout atau menjatuhkan artikel di tengah jalan, kegagalan itulah yang dilaporkan. Dengan begitu, timeout tidak pernah membuat keheningan disajikan atau repair dijadwalkan untuk sesuatu yang sebenarnya belum hilang. Akun yang sama sekali tidak bisa dihubungi tidak dihitung. Jika akun lain menyatakan artikel itu sudah hilang, artikel tersebut dianggap hilang.
+Sensus yang menentukan apakah sebuah rilis perlu diperbaiki menanyakan setiap akun sebelum menyatakan sebuah artikel hilang, dan setiap akun hanya ditanyai tentang apa yang tidak dimiliki pendahulunya. Kegagalan transport tidak pernah disalahartikan sebagai artikel yang sudah kedaluwarsa: jika sebuah akun timeout atau memutus artikel di tengah jalan, kegagalan itulah yang dilaporkan, sehingga timeout tidak pernah menyebabkan kesunyian disajikan atau perbaikan dijadwalkan untuk sesuatu yang sebenarnya tidak hilang. Akun yang sama sekali tidak bisa dijangkau, atau host-nya tidak merespons saat koneksi, dibiarkan selama satu menit dan dihitung tidak aktif: lihat di atas untuk berapa lama ia menahan jawaban akun lain agar tidak dianggap final.
 
 ### Mengonfigurasi penyedia di Dashboard {#configuring-providers-in-the-dashboard}
 
@@ -289,9 +291,9 @@ Hanya file yang jelas merupakan rilisan yang diganti namanya: entri terbesar di 
 
 ### Mengganti dan menghapus {#replacing-and-removing}
 
-- **Menghapus** NZB dari `nzbs/` akan menghapus rilis itu dari library, membuang cached reader dan article cache-nya, serta melupakan byte hasil repair yang disimpannya.
-- **Menghapus rilis Usenet dari Dashboard akan menghapus file `.nzb` dari disk.** Tidak ada tempat lain untuk file itu. Ini berbeda dengan menghapus torrent dari akun debrid, di mana file tetap ada di layanan.
-- **Mengganti NZB secara langsung adalah cara yang lambat.** Menimpa file tidak mengubah direktori, jadi watch di atas tidak bisa mendeteksinya. Yang mendeteksinya adalah pengecekan perubahan berkala, yang membaca waktu modifikasi file dan mem-parse ulang file tersebut, yaitu pada pengecekan `check_for_changes_every_secs` pertama yang terjadi lebih dari 15 detik setelah pembacaan direktori terakhir (sekitar 30 detik dengan pengaturan default). Menghapus file lama lalu menambahkan file baru akan terdeteksi dalam satu atau dua detik, dan inilah yang memang dilakukan indexer atau endpoint SABnzbd.
+- **Menghapus** NZB dari `nzbs/` akan menghapus rilis tersebut dari perpustakaan, membuang pembaca cache dan cache artikelnya, serta melupakan byte hasil perbaikan yang disimpannya.
+- **Menghapus rilis Usenet dari Dashboard akan menghapus file `.nzb` dari disk.** Tidak ada tempat lain untuk menyimpannya. Ini berbeda dengan menghapus torrent dari akun debrid, di mana file tetap ada di layanan tersebut.
+- **Mengganti NZB secara langsung di tempatnya adalah cara yang lambat.** Menimpa file tidak mengubah direktori, sehingga pemantauan di atas tidak akan mendeteksinya. Yang mendeteksinya adalah pemeriksaan perubahan berkala, yang membaca kapan file dimodifikasi atau berubah dengan cara lain lalu mengurai ulang file tersebut. Ini terjadi pada pemeriksaan `check_for_changes_every_secs` pertama yang berjalan lebih dari 15 detik setelah pembacaan direktori terakhir (sekitar 30 detik pada pengaturan default). Menghapus file lama dan menambahkan file baru akan terdeteksi dalam satu hingga dua detik, dan itulah yang dilakukan indexer atau endpoint SABnzbd juga.
 
 ---
 
@@ -499,36 +501,38 @@ Jellyfin dan Emby memakai `jellyfin_server_url` / `jellyfin_token` dan `emby_ser
 
 ## 7. Ketika sebuah artikel hilang {#7-when-an-article-is-missing}
 
-Ini adalah kegagalan yang dimiliki Usenet, tetapi debrid tidak. Artikel bisa habis masa retensinya di penyedia tertentu atau dihapus, dan sebuah rilis bisa tetap tercantum dengan sempurna padahal beberapa artikelnya sudah hilang.
+Ini adalah mode kegagalan yang dialami Usenet, sementara debrid tidak. Artikel kedaluwarsa dari retensi penyedia atau dihapus, dan sebuah rilis bisa tercantum dengan sempurna sementara beberapa artikelnya sudah hilang.
 
-Jawaban zurg, berdasarkan urutan prioritas:
+Jawaban zurg, diurutkan dari yang paling diutamakan:
 
-1. **Tanya server berita lain.** Artikel yang sudah habis masa retensinya di satu penyedia sering kali masih ada di penyedia lain. Ini cukup satu kali pengambilan. Lihat [Lebih dari satu penyedia Usenet](#more-than-one-usenet-provider).
-2. **Bangun ulang dari file PAR2 milik rilis itu sendiri.** Memang untuk keperluan inilah file PAR2 diposting. Caranya perlu membaca *seluruh rilis*. Reed-Solomon harus menggabungkan setiap slice yang masih ada untuk menghitung satu slice yang hilang. Jadi untuk posting 200 GB, kamu harus membaca 200 GB hanya untuk memulihkan beberapa megabyte.
-3. **Sajikan kekosongan.** Ini hanya dilakukan jika kedua cara di atas tidak bisa memberi jawaban.
+1. **Minta server berita lain.** Artikel yang sudah kedaluwarsa di satu penyedia sangat sering masih tersedia di penyedia lain. Ini hanya satu pengambilan, lihat [Lebih dari satu penyedia Usenet](#more-than-one-usenet-provider).
+2. **Bangun ulang dari file PAR2 milik rilis itu sendiri.** Inilah tujuan file tersebut diposting. Prosesnya memerlukan pembacaan *seluruh rilis*, karena Reed-Solomon harus menggabungkan setiap slice yang masih ada untuk menghitung slice yang hilang. Jadi pada posting 200 GB, diperlukan membaca 200 GB untuk memulihkan beberapa megabyte.
+3. **Sajikan keheningan.** Hanya jika kedua cara di atas tidak dapat memberi jawaban.
 
-Perbaikan PAR2 berjalan sebagai tugas latar belakang, paling banyak dua rilis sekaligus, dan membutuhkan:
+Perbaikan PAR2 berjalan sebagai tugas latar belakang, paling banyak dua rilis sekaligus, dan memerlukan:
 
 ```yaml
 enable_repair: true            # the default; set false to turn PAR2 repair off
 par2_patch_cache_mb: 512       # budget for data/par2/; -1 keeps repairs in memory only
 ```
 
-Byte hasil rekonstruksi ditulis di `data/par2/<nzb-id>/` dan akan dipakai lagi saat file dibuka berikutnya, jadi restart tidak membuat seluruh rilis harus dibaca ulang. Hanya bagian yang benar-benar hilang yang disimpan. Rilis yang rusak biasanya hanya memakan beberapa megabyte. Jika batas anggaran terlampaui, rilis yang paling lama tidak diakses akan dihapus lebih dulu. Setiap bagian rilis diberi stempel waktu modifikasi dari NZB tempat bagian itu direkonstruksi. Jadi jika NZB disimpan ulang, bagian tersebut dibuang dan tidak disajikan, karena offset-nya mungkin sudah berubah.
+Byte hasil pembangunan ulang ditulis di `data/par2/<nzb-id>/` dan diambil kembali saat file tersebut dibuka berikutnya, sehingga restart tidak memaksa pembacaan ulang penuh rilis. Hanya rentang yang benar-benar hilang yang disimpan. Rilis yang rusak biasanya hanya memerlukan biaya beberapa megabyte. Ketika anggaran terlampaui, rilis dihapus dengan urutan paling lama tidak diakses lebih dulu. Rentang milik setiap rilis diberi cap waktu modifikasi dan hash dari NZB tempat rentang itu dibangun ulang. Jadi NZB yang disimpan ulang akan membuang rentang tersebut, dan tidak menyajikan byte pada offset yang mungkin sudah bergeser. NZB yang menggantikan NZB lain dengan ukuran dan waktu yang sama tetap dapat dibedakan lewat hash. Pada filesystem yang tidak mencatat kapan file terakhir berubah (Windows, FAT, beberapa share), perubahan itu baru terdeteksi saat start berikutnya, dan perubahan yang hanya terjadi di bagian tengah file tidak terdeteksi sama sekali.
 
-Saat perbaikan dimulai, zurg akan memberi tahu, lalu menyebutkan biayanya:
+Sebuah posting dapat berisi lebih dari satu set PAR2, misalnya satu set untuk setiap episode. Satu perbaikan memproses semuanya, satu set per satu, dan setiap set membangun ulang file yang dibuat untuknya. Rilis dinyatakan tidak dapat diperbaiki jika salah satu setnya memiliki data pemulihan yang terlalu sedikit untuk kerusakannya.
+
+Perbaikan akan mengumumkan dirinya sendiri lalu melaporkan biayanya:
 
 ```
 PAR2 repair of Some.Release: 5 slice(s) missing; reading the release to rebuild them
 PAR2 repair of Some.Release rebuilt 5 slice(s) in 55s on the avx2 kernel, keeping 3.4 MiB of them (library holds 3.4 MiB in memory, 3.4 MiB on disk)
 ```
 
-Ada dua hal yang perlu kamu ketahui:
+Ada dua hal yang perlu diketahui:
 
-- **Pemutaran selalu didahulukan dibanding perbaikan.** Koneksi dibagikan berdasarkan siapa yang sedang menunggu. Pembacaan langsung didahulukan, lalu read-ahead, dan perbaikan di urutan terakhir. Namun perbaikan dijamin mendapat seperempat dari jatah terhadap read-ahead, sehingga file yang sedang diputar tetap bisa memperbaiki celah yang membuatnya macet.
-- **Perbaikan tingkat library dari zurg tidak bisa membantu di sini.** Mekanisme itu menambahkan ulang torrent ke akun asalnya. Backend yang tidak bisa menambahkan konten hanya bisa melaporkan rilis itu rusak, tanpa bisa memperbaikinya. Untuk Usenet, PAR2 *adalah* perbaikannya.
+- **Pemutaran selalu lebih diutamakan daripada perbaikan.** Koneksi dibagikan berdasarkan siapa yang sedang menunggu: pembacaan permintaan langsung dulu, read-ahead berikutnya, dan perbaikan terakhir. Namun perbaikan dijamin mendapat seperempat jatah dibandingkan read-ahead, sehingga file yang sedang diputar tetap dapat memperbaiki celah yang menghambatnya.
+- **Perbaikan tingkat pustaka milik zurg tidak dapat membantu di sini.** Mekanisme itu menambahkan kembali torrent ke akun asalnya. Backend yang tidak dapat menambahkan konten hanya bisa melaporkan rilis rusak, tetapi tidak dapat memperbaikinya. Untuk Usenet, PAR2 *adalah* perbaikannya.
 
-Rilis yang NZB-nya tidak punya file PAR2 dan kamu tidak punya akun server berita kedua tidak punya jalur pemulihan sama sekali. Itu sifat dari posting-nya sendiri, bukan karena zurg.
+Rilis yang NZB-nya tidak berisi file PAR2 dan tidak memiliki akun berita kedua tidak punya jalur pemulihan sama sekali. Itu adalah sifat dari posting tersebut, bukan dari zurg.
 
 ---
 

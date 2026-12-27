@@ -1,7 +1,7 @@
 # A base de referência do debrid {#the-debrid-baseline}
 
 O que o zurg custa e a rapidez com que ele responde no caminho **debrid**, com Real-Debrid, AllDebrid
-e TorBox. Aqui não existe concorrente. O concorrente é um zurg mais novo, e este arquivo
+e TorBox. Aqui não existe concorrente. O desafiante é um zurg mais novo, e este arquivo
 é o que ele precisa superar.
 
 - **Build testado:** `23869fa4` (`2026.08.18.0140-nightly-48-g23869fa4`)
@@ -231,7 +231,7 @@ Real-Debrid e AllDebrid ainda fazem o leitor esperar até estourar o próprio ti
 
 ### Um 503 transitório deixa releases como pastas vazias {#a-transient-503-leaves-releases-as-empty-folders}
 
-The defeito mais claro da execução, e ele foi achado por acaso.
+O defeito mais claro da execução, e ele foi achado por acaso.
 
 De 3.316 torrents em uma build fria do Real-Debrid, **85 respostas vieram como 503** e
 **84 torrents acabaram em `broken_torrent`**. Um release nesse estado continua listado
@@ -288,7 +288,7 @@ A coluna de conclusão é a mais interessante:
 | 8 | 8/8 | **3/8** | 8/8 | 8/8 |
 | 12 | 10/12 | **4/12** | 9/12 | 10/12 |
 
-**O AllDebrid para de concluir leituras de quatro arquivos distintos simultâneos.** Os bytes continuam fluindo — o agregado fica no teto do host — mas os streams individuais não terminam, e a mediana por stream cai para zero com oito e doze, com medianas de TTFB acima de 3 s. Todo o resto aguenta até doze, onde todos perdem um ou dois.
+**O AllDebrid para de concluir leituras a partir de quatro arquivos distintos simultâneos.** Os bytes continuam fluindo — o agregado fica no teto do host — mas os streams individuais não terminam, e a mediana por stream cai para zero com oito e doze, com medianas de TTFB acima de 3 s. Todo o resto aguenta até doze, onde todos perdem um ou dois.
 
 > **Retratado em 2026-08-23. Isso não é um limite de concorrência do provedor.** Testado de novo direto nas APIs, com bitrates de reprodução limitados, em vez de a todo vapor pelo zurg, o AllDebrid resolveu **4/8/12/16/24 links distintos simultâneos com 100%** e sustentou **24/24** streams ao vivo. As falhas acima foram causadas por **três hosts de CDN do AllDebrid com rota nula** — `l4m5n6.debrid.it`, `o7p8q9.debrid.it`, `c1uw74.debrid.it`, todos resolvendo para `0.0.0.0` e respondendo por **15,6% dos links resolvidos**. O primeiro é o mesmo host registrado como link morto pontual mais abaixo neste documento; não é um caso isolado.
 >
@@ -302,7 +302,7 @@ A coluna de conclusão é a mais interessante:
 
 ### Vários leitores, um arquivo {#multiple-readers-one-file}
 
-Mesmo nível, um arquivo só, offsets diferentes: o formato de leitura antecipada mais seek.
+Mesmos níveis, um arquivo só, offsets diferentes: o formato de leitura antecipada mais seek.
 
 | streams | Real-Debrid | AllDebrid | TorBox |
 |---|---|---|---|
@@ -374,7 +374,7 @@ O AllDebrid entregou um link apontando para `0.0.0.0`. Essa parte é culpa do pr
 
 `ffprobe` sobre todo o pool misto de 23 arquivos, que é o formato de uma análise do Plex.
 
-| concurrency | files/min | per-file median | per-file max | CPU s |
+| concorrência | arquivos/min | mediana por arquivo | máximo por arquivo | CPU s |
 |---|---|---|---|---|
 | 1 | 43.7 | 1.16 s | 3.11 s | 2.22 |
 | 4 | 112.0 | 1.67 s | 4.19 s | 1.29 |
@@ -386,7 +386,7 @@ A varredura paraleliza bem: 3,3x de uma thread para oito, com a latência por ar
 
 A caso que mais preocupa, já que uma varredura contra um mount momentaneamente instável foi o que custou dezenas de milhares de itens no Plex em `fun`.
 
-| scan concurrency | stream alone | stream during scan | kept | scan wall |
+| concorrência da varredura | stream sozinho | stream durante a varredura | mantido | tempo total da varredura |
 |---|---|---|---|---|
 | 4 | 57.7 MB/s | 66.5 MB/s | 115% | 11.8 s |
 | 8 | 67.8 MB/s | 66.8 MB/s | 98.5% | 9.7 s |

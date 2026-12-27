@@ -134,13 +134,15 @@ A instância não precisa estar rodando. Isso torna seguro agendar o comando. O 
 
 ### zurg restore-backup
 
-Descompacta um `.zurgbackup` no diretório atual. Cada arquivo volta para o caminho de onde veio. Pare o zurg antes. A restauração grava arquivos que uma instância em execução também está gravando.
+Desempacota um `.zurgbackup` no diretório atual. Cada arquivo volta ao caminho de onde veio. Pare o zurg primeiro. A restauração grava arquivos que uma instância em execução também está gravando.
 
 ```
 zurg restore-backup my-backup.zurgbackup
 ```
 
-Se já existir uma config no diretório, ela não é alterada. Esse arquivo guarda os tokens de que toda a biblioteca depende. Use `--force-config` para sobrescrevê-la.
+Uma config que já exista no diretório é mantida como está. Esse arquivo guarda os tokens dos quais toda a biblioteca depende. Passe `--force-config` para sobrescrevê-lo.
+
+Execute como o mesmo usuário que roda o zurg. Os arquivos restaurados pertencem a quem executa o comando e, no Linux e no macOS, a config só pode ser lida pelo seu dono. Um zurg que rode como outro usuário não conseguiria iniciar. O comando avisa quando gravou a config e a pasta, ou a config que já estava lá, pertence a outro usuário.
 
 ## Medições {#measuring}
 
