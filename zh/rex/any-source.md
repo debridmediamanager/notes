@@ -430,11 +430,13 @@ Enable-ScheduledTask rex | Out-Null; Start-ScheduledTask rex
 
 ### rex-direct
 
-rex-direct 是 DMM 对 plex.direct 的回应，默认就是开启的。在你的路由器上，把端口 32400（TCP）转发到运行 rex 的机器。就这些，不需要重启任何东西。
+rex-direct 是 DMM 对 plex.direct 的替代方案,默认已开启。在你的路由器上,把 32400(TCP)端口转发到运行 rex 的机器即可。无需做其他设置,也不需要重启。
 
-rex 被认领后，DMM 会给它两个域名：`<hash>.rex-direct.debridmediamanager.com` 指向你家的公网 IP，`lan.<hash>.rex-direct.debridmediamanager.com` 指向 rex 的局域网 IP。两个域名都会配有证书。第一个证书需要几分钟。rex 的日志会显示它正在签发，然后在 `rex-direct:` 开头的行里列出每个域名。家里公网 IP 的变化和证书续期会自动处理。一个 Plex 账号最多可以拥有十个 rex-direct 域名。在家时，Plex 应用（包括 app.plex.tv）可以使用 `lan.` 域名，它直接通过你的局域网连接 rex，所以端口转发只用于不在家的时候。在 app.plex.tv 中，当 Chrome 询问时，请允许访问本地网络上的设备；否则它会退回到公网域名，而公网域名需要端口转发。[你应该看到的内容](#what-you-should-see) 可以帮你检查这两个域名。
+这个端口的转发只开这一个。路由器放行的其他端口，尤其是 Windows 远程桌面（RDP，端口 3389），同样会暴露在整个互联网上。想远程访问的话，请改用 Tailscale 或其他 VPN。
 
-如果你的路由器把另一个外部端口转发到 rex，请按照 [第 1 步](#step-1-install-rex) 中对应你系统的说明添加键 `REX_DIRECT_PORT=<that port>`，然后重启 rex。端口转发不会开放 feed API：请参阅 [保持端口私密](#keep-the-port-private)。
+一旦认领成功,DMM 会为 rex 分配两个域名:`<hash>.rex-direct.debridmediamanager.com`(指向你家的公网 IP)和 `lan.<hash>.rex-direct.debridmediamanager.com`(指向 rex 的局域网 IP),并为这两个域名签发证书。第一张证书需要等几分钟;rex 的日志会显示正在签发,然后在 `rex-direct:` 行中列出每个域名。家庭公网 IP 变化和证书续期都会自动处理。同一个 Plex 账号最多可以持有十个 rex-direct 域名。在家里时,包括 app.plex.tv 在内的 Plex 应用都可以使用 `lan.` 域名,它直接通过你的网络访问 rex,因此端口转发只用于外出时。在 app.plex.tv 中,Chrome 询问时请允许访问本地网络上的设备,否则它会退回到公网域名,而公网域名需要端口转发。[你应该看到什么](#what-you-should-see) 一节说明了如何检查这两个域名。
+
+如果你的路由器把另一个外部端口转发给 rex，请按照[第 1 步](#step-1-install-rex)中对应你系统的说明添加键 `REX_DIRECT_PORT=<that port>`，然后重启 rex。端口转发并不会开放 feed API：参见[保持端口私密](#keep-the-port-private)。
 
 ### 通过 IPv6 使用 rex-direct {#rex-direct-over-ipv6}
 

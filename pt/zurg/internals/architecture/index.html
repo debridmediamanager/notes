@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851593485774">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851667945903">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851593485774" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851667945903" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851593485774" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851667945903" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851593485774" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851667945903" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -449,7 +449,7 @@
 <p>O detalhe de cada pacote está no <code translate="no" v-pre>doc.go</code> de cada um. Este documento fica um nível acima: o formato do conjunto e o raciocínio que leva a esse formato.</p>
 <h2 id="what-zurg-is">O que é o zurg</h2>
 <p>Um daemon em Go que apresenta a biblioteca de torrents de uma conta de debrid como um sistema de arquivos virtual. Ele não armazena nenhuma mídia. Cada leitura vira um GET HTTP com range na CDN do provedor, no momento da requisição.</p>
-<p>Ele não tem conteúdo próprio e recusa um PUT, então é somente leitura no sentido que importa para os bytes. Duas escritas são aceitas: um rename, que guarda um nome e não mexe em nenhuma conta (<a href="../../guides/renaming/">renaming.md</a>), e um DELETE, que remove o release de todas as contas que o têm. <code translate="no" v-pre>__magic__</code> adiciona uma terceira escrita dentro do seu namespace: um layout armazenado (<a href="../../guides/magic/">magic.md</a>). Ela vale em tudo que está dentro dele, exceto em <code translate="no" v-pre>__magic__/__all__</code> e nas pastas de release logo abaixo dele, que são o espelho calculado de onde os clientes de download importam.</p>
+<p>Ele não tem conteúdo próprio e recusa um PUT, então é somente leitura no sentido que importa para os bytes. Duas escritas são aceitas: um rename, que guarda um nome e não mexe em nenhuma conta (<a href="../../guides/renaming/">renaming.md</a>), e um DELETE, que remove o release de todas as contas que o têm. <code translate="no" v-pre>__magic__</code> adiciona uma terceira escrita dentro do seu namespace: um layout armazenado (<a href="../../guides/magic/">magic.md</a>). Ela vale em tudo que está dentro dele, exceto em <code translate="no" v-pre>__magic__/__all__</code> e nas pastas de release logo abaixo de <code translate="no" v-pre>__all__</code>, que são o espelho calculado de onde os clientes de download importam.</p>
 <p>Quatro visões da mesma biblioteca:</p>
 <retype-table copy-text="| Endpoint | Para |
 |---|---|
@@ -531,7 +531,7 @@
 <p><code translate="no" v-pre>internal/config</code> é a única fonte da verdade; quase todos os outros pacotes leem <code translate="no" v-pre>ZurgConfigV1</code>. Os getters tipados aplicam valores padrão quando um campo está zerado, então quem chama nunca precisa verificar se o campo existe.</p>
 <p>A parte mais importante é o <code translate="no" v-pre>filters.go</code>: uma linguagem de filtros aninhados com AND/OR que atribui cada torrent a um ou mais <strong>diretórios virtuais</strong>. É isso que transforma uma lista plana de torrents em <code translate="no" v-pre>movies/</code>, <code translate="no" v-pre>shows/</code>, <code translate="no" v-pre>anime/</code>, <code translate="no" v-pre>recent/</code>.</p>
 <p>As condições cobrem o nome do torrent (<code translate="no" v-pre>regex</code>, <code translate="no" v-pre>contains</code>, <code translate="no" v-pre>not_regex</code>), o tamanho dele, os arquivos (<code translate="no" v-pre>any_file_inside_regex</code>, <code translate="no" v-pre>any_file_inside_size_gte</code>), as tags (<code translate="no" v-pre>tags_match_any</code>, <code translate="no" v-pre>tags_missing_all</code>), a idade (<code translate="no" v-pre>added_within_hours</code>, <code translate="no" v-pre>added_after</code>), propriedades derivadas (<code translate="no" v-pre>has_episodes</code>, <code translate="no" v-pre>is_music</code>) e de qual conta ele veio (<code translate="no" v-pre>provider</code>, <code translate="no" v-pre>not_provider</code>). As regras de exibição por diretório ficam junto: <code translate="no" v-pre>only_show_the_biggest_file</code>, além dos limites mínimo e máximo de tamanho.</p>
-<p>As regexes usadas por torrent em cada passagem de atribuição são compiladas uma única vez no nível do pacote, porque chamar <code translate="no" v-pre>MustCompile</code> a cada chamada estava pesando de forma mensurável no tempo de inicialização.</p>
+<p>As regexes usadas por torrent em cada passagem de atribuição são compiladas uma única vez no nível do pacote, porque chamar <code translate="no" v-pre>MustCompile</code> a cada chamada dominava de forma mensurável o tempo de inicialização.</p>
 <p>A config pode ser editada ao vivo pelo dashboard. <code translate="no" v-pre>UpdateConfigFileAtomic</code> faz edições no nível das chaves em vez de reserializar o arquivo inteiro, então comentários e chaves desconhecidas são preservados.</p>
 <h2 id="layer-2--backend-abstraction">Camada 2 — Abstração de backends</h2>
 <p><code translate="no" v-pre>internal/debrid</code> é a espinha dorsal. Ele é dono dos tipos de domínio que todos os outros pacotes usam — <code translate="no" v-pre>Torrent</code>, <code translate="no" v-pre>TorrentInfo</code>, <code translate="no" v-pre>File</code>, <code translate="no" v-pre>Download</code>, <code translate="no" v-pre>User</code> — e da interface <code translate="no" v-pre>Provider</code> que cada backend implementa.</p>
@@ -683,9 +683,9 @@ um import em branco em <code translate="no" v-pre>internal/app.go</code>. Nada e
 <p>As cópias são guardadas na ordem da config, que é a ordem de preferência. As leituras preferem a primeira cópia saudável e, se ela falhar, passam para a próxima. Apagar a entrada apaga todas as cópias. Uma entrada sem cópias não existe.</p>
 <h3 id="getkey-must-stay-pure">GetKey deve permanecer puro</h3>
 <p><code translate="no" v-pre>GetKey</code> é o nome de um torrent na biblioteca virtual: a entrada do diretório, o nome do arquivo <code translate="no" v-pre>.zurgtorrent</code> e o identificador que toda consulta usa. Ele é <strong>recalculado a cada consulta, nunca armazenado</strong>. Por isso não dá para resolver colisões de nome checando o que já está em uso: a resposta mudaria conforme a biblioteca mudasse, e um torrent ficaria impossível de encontrar pelo nome com que foi registrado.</p>
-<p>O único sufixo é para o caso mais raro em que dois <em>releases</em> diferentes têm o mesmo nome. Ele é uma tag com o hash do próprio conteúdo, tão pura quanto o próprio nome. A flag que ativa isso é decidida pela etapa de refresh, que enxerga a biblioteca inteira, e fica salva no torrent.</p>
+<p>O único sufixo é para o caso mais raro em que dois releases <em>diferentes</em> têm o mesmo nome. Ele é uma tag com o hash do próprio conteúdo, tão pura quanto o próprio nome. A flag que ativa isso é decidida pela etapa de refresh, que enxerga a biblioteca inteira, e fica salva no torrent.</p>
 <h3 id="background-jobs">Jobs em segundo plano</h3>
-<retype-table copy-text="| Job | File | What it does |
+<retype-table copy-text="| Job | Arquivo | O que faz |
 |---|---|---|
 | Refresh | `refresh.go` | Consulta cada conta, mescla as instâncias listadas em entradas, busca informações das novas, atribui diretórios e faz a limpeza. Usa uma busca barata de um único item como verificação de mudanças entre as consultas completas. |
 | Repair | `repair.go` | Encontra e conserta torrents quebrados. |
@@ -696,8 +696,8 @@ um import em branco em <code translate="no" v-pre>internal/app.go</code>. Nada e
 <thead>
 <tr>
 <th>Job</th>
-<th>File</th>
-<th>What it does</th>
+<th>Arquivo</th>
+<th>O que faz</th>
 </tr>
 </thead>
 <tbody>
@@ -735,7 +735,7 @@ configuração pelo dashboard tem efeito sem precisar reiniciar. Os timestamps d
 <li><strong>Baixar de novo os arquivos quebrados</strong> — selecionar de novo só o que está quebrado.</li>
 <li><strong>Reinserir</strong> — adicionar o magnet de novo e colher links novos.</li>
 <li><strong>Arquivar</strong> — último recurso para lançamentos que não podem ser recuperados.</li>
-<li><strong>Oferecer a uma conta que não tem o item</strong> (<code translate="no" v-pre>repair_across_accounts.go</code>) — os serviços mantêm caches independentes, então um lançamento que uma conta purgou, ou recusa pelo nome do arquivo, pode ser colocado em cache em outra. Quando nenhuma conta que tem o lançamento consegue consertá-lo, as contas configuradas que não o têm são consultadas em ordem, e a primeira que já tem o hash o pega; a listagem que vem em seguida o associa à entrada como uma segunda cópia pelo caminho normal <code translate="no" v-pre>absorbCopy</code>, que limpa o próprio veredito da entrada. Sempre só em cache, via <code translate="no" v-pre>AddIfCached</code> e nunca via <code translate="no" v-pre>restrict_repair_to_cached</code> — uma adição que a conta teria de buscar é cancelada e apagada de novo, então isso é um reparo e nunca um novo download. Uma conta que não responde recebe uma espera que vai de um dia a cerca de duas semanas, e uma varredura faz no máximo dez ofertas, o que torna viável rodar isso sem ser pedido contra uma biblioteca de lançamentos condenados.</li>
+<li><strong>Oferecer a uma conta que não tem o item</strong> (<code translate="no" v-pre>repair_across_accounts.go</code>) — os serviços mantêm caches independentes, então um lançamento que uma conta purgou, ou recusa pelo nome do arquivo, pode ser colocado em cache em outra. Quando nenhuma conta que tem o lançamento consegue consertá-lo, as contas configuradas que não o têm são consultadas em ordem, e a primeira que já tem o hash o pega; a listagem que vem em seguida o associa à entrada como uma segunda cópia pelo caminho normal <code translate="no" v-pre>absorbCopy</code>, que limpa o próprio veredito da entrada. Sempre só em cache, via <code translate="no" v-pre>AddIfCached</code> e nunca via <code translate="no" v-pre>restrict_repair_to_cached</code> — uma adição que a conta teria de buscar é cancelada e apagada de novo, então isso é um reparo e nunca um novo download. Uma conta que responde não recebe uma espera que vai de um dia a cerca de duas semanas, e uma varredura faz no máximo dez ofertas, o que torna viável rodar isso sem ser pedido contra uma biblioteca de lançamentos condenados.</li>
 </ol>
 <p>Em volta disso: backoff exponencial, tetos de tentativas por cópia (<code translate="no" v-pre>RepairCycles</code>, <code translate="no" v-pre>AssignRetries</code>, persistidos para que os tetos sobrevivam a reinicializações), portões de orçamento de adição por hora a partir de <code translate="no" v-pre>Capabilities.AddsPerHour</code>, verificações de slots ativos, deduplicação por meio de uma fila baseada em set, e uma heurística válida para toda a varredura que lê uma rajada de falhas de hoster indisponível como uma única queda do provedor, e não como N torrents quebrados. Vereditos de irreparável são registrados por cópia e só se propagam para a entrada quando <em>todas</em> as cópias têm um — um erro permanente do Real-Debrid não diz nada sobre a cópia da TorBox.</p>
 <p>Um operador pode forçar um reparo manualmente. O estado de forçar fica no torrent e não no contexto, porque uma requisição que chega no meio de uma varredura fica estacionada na fila e é pega depois, sob o próprio contexto da varredura. O botão também chega ao passo 5, e nessa ordem: primeiro limpa todos os vereditos do lançamento, para que a conta que o tem seja tentada exatamente como antes, e a oferta só acontece se essa tentativa falhar. Como ele limpa esses vereditos, um torrent indicado fica elegível quando a varredura coleta suas entradas condenadas, e só é condenado de novo pelo reparo que acabou de rodar, então é coletado depois desse reparo e não no loop — caso contrário, o único caminho com alguém esperando por ele seria justamente o único que nunca faria a oferta.</p>
@@ -764,7 +764,7 @@ configuração pelo dashboard tem efeito sem precisar reiniciar. Os timestamps d
 <h3 id="strm">STRM</h3>
 <p><code translate="no" v-pre>internal/strmlink</code> codifica e assina a URL que um <code translate="no" v-pre>.strm</code> contém. O esquema só para Real-Debrid que ele substitui era seguro por acaso: a URL trazia o código de download de 13 caracteres do RD, então quem tinha a URL <em>era</em> a prova de autorização. Outros backends endereçam arquivos por ids trivialmente enumeráveis (<code translate="no" v-pre>torbox://17/3</code>), então o mesmo formato permitiria que qualquer um que alcançasse a porta gerasse URLs de CDN na conta ou gastasse as conexões do servidor de news. Um HMAC sobre um segredo em <code translate="no" v-pre>data/strm_secret</code> resolve isso: um token que o zurg não escreveu não é resolvido. O segredo precisa sobreviver ao processo: todo <code translate="no" v-pre>.strm</code> já escrito continua válido só enquanto a sua chave de assinatura existir.</p>
 <h3 id="dashboard-and-management">Painel e gerenciamento</h3>
-<p><code translate="no" v-pre>internal/handlers/dashboard</code> renderiza a interface web a partir de templates embutidos, já pré-processados na inicialização, então um erro de sintaxe falha logo, e não só na hora da requisição. Páginas: status dos torrents em tempo real, um editor interativo de configuração YAML, latência do host, gerenciamento de diretórios, gerenciamento de provedores, status da conexão com o servidor de mídia, informações de conta/premium, largura de banda, status do rclone e estatísticas &quot;Wrapped&quot; do Plex. Os buscadores de status de cada servidor de mídia rodam em paralelo para manter as páginas responsivas.</p>
+<p><code translate="no" v-pre>internal/handlers/dashboard</code> renderiza a interface web a partir de templates embutidos, já pré-processados na inicialização, então um erro de sintaxe falha logo, em vez de falhar na hora da requisição. Páginas: status dos torrents em tempo real, um editor interativo de configuração YAML, latência do host, gerenciamento de diretórios, gerenciamento de provedores, status da conexão com o servidor de mídia, informações de conta/premium, largura de banda, status do rclone e estatísticas &quot;Wrapped&quot; do Plex. Os buscadores de status de cada servidor de mídia rodam em paralelo para manter as páginas responsivas.</p>
 <p><code translate="no" v-pre>internal/handlers/manage</code> é a interface de operações por torrent: tags, listagens de arquivos com detalhes de estado, correspondência no Plex, renomeações, exclusão/restauração/force-show por arquivo, exclusão em massa e escaneamento.</p>
 <p>A visão de duplicados fica em <code translate="no" v-pre>internal/duplicates</code>. <code translate="no" v-pre>internal/arrinventory</code> e os leitores <code translate="no" v-pre>Inventory</code> ao lado dos adaptadores do Radarr e do Sonarr leem todos os arquivos que um *arr tem, somente leitura e separados da aquisição. <code translate="no" v-pre>magic.Resolver.HolderOf</code> rastreia o caminho de cada arquivo até o release de origem, e o pacote agrupa releases que possam conter o mesmo filme ou os mesmos episódios. O agrupamento usa nomes, IDs do IMDb e o histórico do *arr. Se um release está em uso é decidido somente pelos caminhos rastreados.</p>
 <p><code translate="no" v-pre>internal/static</code> embute CSS, favicon, logo e robots.txt com <code translate="no" v-pre>go:embed</code>, então o binário é autossuficiente.</p>
@@ -785,7 +785,7 @@ configuração pelo dashboard tem efeito sem precisar reiniciar. Os timestamps d
 |---|---|
 | `pkg/fsm` | Duas variações de uma máquina de estados simples: `FSMWithExternalMutex` para quando a FSM fica embutida em algo que já está travado, `FSMWithTime` para quando ela precisa do próprio lock e de um timestamp de transição (assim `SinceWhen` consegue responder &quot;há quanto tempo isso está quebrado&quot;). |
 | `pkg/logutil` | Zap com saída dupla: console colorido e um arquivo com rotação (10 MB × 20 via lumberjack). A verbosidade vem de `log_level` no config.yml, com fallback para a variável de ambiente `LOG_LEVEL` e depois para DEBUG; o nível fica em um `zap.AtomicLevel` compartilhado, então o dashboard pode mudar o nível de todos os loggers de uma vez, sem reiniciar. Inclui a leitura do log de volta para o visualizador do dashboard e para Export Logs. |
-| `pkg/utils` | Persistência de hosts bloqueados, regras de visibilidade de arquivos, redação de tokens, detecção de vídeo/áudio, nomenclatura de `.strm` e `GetZurgBaseURL` (que respeita `X-Forwarded-*` atrás de um reverse proxy). |
+| `pkg/utils` | Persistência de hosts bloqueados, regras de visibilidade de arquivos, mascaramento de tokens, detecção de vídeo/áudio, nomenclatura de `.strm` e `GetZurgBaseURL` (que respeita `X-Forwarded-*` atrás de um reverse proxy). |
 | `pkg/script` | Executa os scripts de eventos do ciclo de vida definidos pelo usuário; PowerShell no Windows, `/bin/sh` nos demais sistemas. |
 | `pkg/dmm` | Cliente para a API de busca do debridmediamanager.com, com limite de 1 requisição a cada 2 segundos, imposto pelo servidor. Usado pelo monitor de watchlist. |
 | `internal/version` | Metadados de build injetados via ldflags; também o banner ASCII em `/http/version.txt`. |
@@ -811,7 +811,7 @@ configuração pelo dashboard tem efeito sem precisar reiniciar. Os timestamps d
 </tr>
 <tr>
 <td><code translate="no" v-pre>pkg/utils</code></td>
-<td>Persistência de hosts bloqueados, regras de visibilidade de arquivos, redação de tokens, detecção de vídeo/áudio, nomenclatura de <code translate="no" v-pre>.strm</code> e <code translate="no" v-pre>GetZurgBaseURL</code> (que respeita <code translate="no" v-pre>X-Forwarded-*</code> atrás de um reverse proxy).</td>
+<td>Persistência de hosts bloqueados, regras de visibilidade de arquivos, mascaramento de tokens, detecção de vídeo/áudio, nomenclatura de <code translate="no" v-pre>.strm</code> e <code translate="no" v-pre>GetZurgBaseURL</code> (que respeita <code translate="no" v-pre>X-Forwarded-*</code> atrás de um reverse proxy).</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>pkg/script</code></td>

@@ -15,7 +15,7 @@ Como o zurg é construído. Como ele foi medido. As notas de design por trás da
 
 | Página | O que contém |
 |---|---|
-| [Baseline de debrid](debrid-baseline.md) | Quanto o zurg custa e a velocidade dele com Real-Debrid, AllDebrid e TorBox. |
+| [Linha de base do debrid](debrid-baseline.md) | Quanto o zurg custa e a velocidade dele com Real-Debrid, AllDebrid e TorBox. |
 | [Ciclo de vida do torrent](torrent-lifecycle.md) | O que cada conta realmente informa durante um download, capturado ao vivo. |
 | [Notas da API do Real-Debrid](realdebrid-behavior.md) | Semântica dos links, seleção de arquivos e o que "cached" realmente significa. |
 

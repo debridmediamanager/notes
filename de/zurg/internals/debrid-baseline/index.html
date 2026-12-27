@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851593425891">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851667885508">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851593425891" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851667885508" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851593425891" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851667885508" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851593425891" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851593425891" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851667885508" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851667885508" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -1321,11 +1321,11 @@ Mount zwar noch aufgelistet, sein Verzeichnis ist aber <strong>leer</strong>. Da
 </table>
 </div>
 </retype-table>
-<p><strong>AllDebrid bricht bei vier gleichzeitigen unterschiedlichen Dateien die Lesevorgänge nicht mehr ab.</strong> Die Bytes fließen weiter – der Gesamtdurchsatz bleibt auf dem Host-Limit –, aber einzelne Streams werden nicht fertig, und der Median pro Stream fällt bei acht und zwölf auf null, mit TTFB-Medianen über 3 s. Alles andere hält bis zwölf, wo bei allen vier ein oder zwei ausfallen.</p>
+<p><strong>AllDebrid schließt ab vier gleichzeitigen unterschiedlichen Dateien keine Lesevorgänge mehr ab.</strong> Die Bytes fließen weiter – der Gesamtdurchsatz bleibt auf dem Host-Limit –, aber einzelne Streams werden nicht fertig, und der Median pro Stream fällt bei acht und zwölf auf null, mit TTFB-Medianen über 3 s. Alles andere hält bis zwölf, wo bei allen vier ein oder zwei ausfallen.</p>
 <blockquote>
 <p><strong>Zurückgezogen am 2026-08-23. Das ist kein Concurrency-Limit des Providers.</strong> Erneut getestet, direkt gegen die APIs mit auf Abspielbitrate begrenzter Rate statt volle Pulle durch zurg, löste AllDebrid <strong>4/8/12/16/24 gleichzeitige unterschiedliche Links zu 100%</strong> auf und hielt <strong>24/24</strong> Live-Streams durch. Die oben genannten Fehler waren <strong>drei null-geroutete AllDebrid-CDN-Hosts</strong> – <code translate="no" v-pre>l4m5n6.debrid.it</code>, <code translate="no" v-pre>o7p8q9.debrid.it</code>, <code translate="no" v-pre>c1uw74.debrid.it</code>, die alle auf <code translate="no" v-pre>0.0.0.0</code> auflösen und <strong>15,6 % der aufgelösten Links</strong> ausmachen. Der erste ist derselbe Host, der weiter unten als einmaliger toter Link vermerkt ist; er ist kein Einzelfall.</p>
 <p>Ein toter Host schlägt nur fehl, wenn seine Datei im Batch ist. Deshalb steigt die Fehlerzahl mit N und sieht genau wie eine Concurrency-Grenze aus. <strong>Jede Staffelung, die mit steigendem N immer mehr unterschiedliche Dateien zieht, reproduziert dieses falsche Ergebnis.</strong></p>
-<p>Die gesamte Abschlussspalte hier ist aus demselben Grund methodisch eingeschränkt: Diese Läufe zogen mit voller Kraft über eine gesättigte Leitung mit 73–78 MB/s, also misst sie <strong>Bandbreitenanteil, nicht ein Provider-Limit</strong>. Die tatsächlichen Host-Grenzen pro Provider, alle undokumentiert, sind Real-Debrid <strong>32</strong> (am TCP-Layer abgebrochen), AllDebrid <strong>32</strong> (HTTP 429), TorBox <strong>20</strong> pro <code translate="no" v-pre>nexus-NNN</code>-Host (HTTP 429, pro Host statt pro IP) und keine Grenze bei Premiumize bei 64 gefunden.</p>
+<p>Die gesamte Abschlussspalte hier ist aus demselben Grund methodisch eingeschränkt: Diese Läufe zogen mit voller Kraft über eine gesättigte Leitung mit 73–78 MB/s, also misst sie <strong>Bandbreitenanteil, nicht ein Provider-Limit</strong>. Die tatsächlichen Grenzen pro Host, alle undokumentiert, sind Real-Debrid <strong>32</strong> (am TCP-Layer abgebrochen), AllDebrid <strong>32</strong> (HTTP 429), TorBox <strong>20</strong> pro <code translate="no" v-pre>nexus-NNN</code>-Host (HTTP 429, pro Host statt pro IP) und keine Grenze bei Premiumize bei 64 gefunden.</p>
 <p>Ein Vorbehalt, damit man die Zurückziehung nicht überinterpretiert: Ein null-gerouteter Host schlägt in ~0,1 s fehl, während die TTFB-Mediane oben über 3 s liegen. Das ist ein langsamer Fehler mit anderer Signatur, also war wahrscheinlich auch Bandbreitenmangel im Spiel. Beides spricht gegen eine Provider-Begrenzung.</p>
 <p><strong>Die daraus folgende Lösung:</strong> Einen Verbindungsfehler auf einem AllDebrid-CDN-Host als wiederholbar behandeln, indem der Link <strong>neu entsperrt</strong> wird – ein frischer <code translate="no" v-pre>/link/unlock</code> liefert einen anderen Host –, und nicht die Concurrency reduzieren. Ein DNS-Lookup, der <code translate="no" v-pre>0.0.0.0</code> ablehnt, fängt jeden hier beobachteten Fall ab und kostet nichts.</p>
 </blockquote>
@@ -1564,7 +1564,7 @@ sondern an der gleichzeitigen <strong>Link-Auflösung</strong>. Verschiedene Dat
 <p>Nach Kosten sortiert.</p>
 <ol>
 <li>
-<p><strong>Ein vorübergehendes 503 hinterlässt ein Release als leeren Ordner.</strong> 85 x 503 bei einem kalten Build haben 84 Releases in <code translate="no" v-pre>broken_torrent</code> geschoben, und ein kaputtes Release wird ohne Dateien aufgelistet. Bei deaktivierter Reparatur wird es nie gelöscht. Bei aktivierter Reparatur wird es nur gelöscht, wenn ein Durchlauf es erreicht. Bei TorBox gibt es überhaupt keinen Weg zur erneuten Prüfung (<code translate="no" v-pre>StoredLinksCanRot: false</code>), und das eine dort kaputte Release war noch 68 Minuten später kaputt, obwohl der Anbieter es als gecacht und vorhanden meldete.</p>
+<p><strong>Ein vorübergehendes 503 hinterlässt ein Release als leeren Ordner.</strong> 85 x 503 bei einem kalten Build haben 84 Releases in <code translate="no" v-pre>broken_torrent</code> geschoben, und ein kaputtes Release wird ohne Dateien aufgelistet. Bei deaktivierter Reparatur verschwindet dieser Zustand nie. Bei aktivierter Reparatur verschwindet er nur, wenn ein Durchlauf es erreicht. Bei TorBox gibt es überhaupt keinen Weg zur erneuten Prüfung (<code translate="no" v-pre>StoredLinksCanRot: false</code>), und das eine dort kaputte Release war noch 68 Minuten später kaputt, obwohl der Anbieter es als gecacht und vorhanden meldete.</p>
 </li>
 <li>
 <p><strong>Die Bereinigung der Download-Einträge ist kaputt, und die Kosten summieren sich.</strong> 3.992 <code translate="no" v-pre>unrestrict/link</code> stehen 23 <code translate="no" v-pre>downloads/delete</code> gegenüber, und <strong>22 dieser 23 gaben 404 zurück</strong>. Die Bereinigung löscht also IDs, die es nicht gibt. Der Account ist bei zwei weiteren kalten Builds von 12.469 Einträgen auf <strong>18.768</strong> gewachsen, und zurg lädt beim Start die ganze Liste seitenweise zu je 5.000 Einträgen. Damit wird der Leak zu Startkosten, die mit ihm wachsen.</p>

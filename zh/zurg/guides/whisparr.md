@@ -97,6 +97,6 @@ $ ls "/mnt/zurg/__magic__/whisparr/movies/<Studio>/<Title (Year)>/"
 
 ## 观看 {#watching-it}
 
-点击 Plex 或 Jellyfin 的库，把它指向 `/mnt/zurg/__magic__/whisparr`（macOS 上是 `/Volumes/Zurg/__magic__/whisparr`，Windows 上是 `Z:\__magic__\whisparr`），这样这些影片就能单独放在一个库里。
+把 Plex 或 Jellyfin 的库指向 `/mnt/zurg/__magic__/whisparr`（macOS 上是 `/Volumes/Zurg/__magic__/whisparr`，Windows 上是 `Z:\__magic__\whisparr`），这样这些影片就能单独放在一个库里。
 
 在 rex 里，它们会和其他资源一样，出现在 zurg 文件夹归类到的那个库中。在大多数配置下，这个库就是电影库。

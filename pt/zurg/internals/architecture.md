@@ -8,7 +8,7 @@ O detalhe de cada pacote está no `doc.go` de cada um. Este documento fica um n�
 
 Um daemon em Go que apresenta a biblioteca de torrents de uma conta de debrid como um sistema de arquivos virtual. Ele não armazena nenhuma mídia. Cada leitura vira um GET HTTP com range na CDN do provedor, no momento da requisição.
 
-Ele não tem conteúdo próprio e recusa um PUT, então é somente leitura no sentido que importa para os bytes. Duas escritas são aceitas: um rename, que guarda um nome e não mexe em nenhuma conta ([renaming.md](../guides/renaming.md)), e um DELETE, que remove o release de todas as contas que o têm. `__magic__` adiciona uma terceira escrita dentro do seu namespace: um layout armazenado ([magic.md](../guides/magic.md)). Ela vale em tudo que está dentro dele, exceto em `__magic__/__all__` e nas pastas de release logo abaixo dele, que são o espelho calculado de onde os clientes de download importam.
+Ele não tem conteúdo próprio e recusa um PUT, então é somente leitura no sentido que importa para os bytes. Duas escritas são aceitas: um rename, que guarda um nome e não mexe em nenhuma conta ([renaming.md](../guides/renaming.md)), e um DELETE, que remove o release de todas as contas que o têm. `__magic__` adiciona uma terceira escrita dentro do seu namespace: um layout armazenado ([magic.md](../guides/magic.md)). Ela vale em tudo que está dentro dele, exceto em `__magic__/__all__` e nas pastas de release logo abaixo de `__all__`, que são o espelho calculado de onde os clientes de download importam.
 
 Quatro visões da mesma biblioteca:
 
@@ -73,7 +73,7 @@ A parte mais importante é o `filters.go`: uma linguagem de filtros aninhados co
 
 As condições cobrem o nome do torrent (`regex`, `contains`, `not_regex`), o tamanho dele, os arquivos (`any_file_inside_regex`, `any_file_inside_size_gte`), as tags (`tags_match_any`, `tags_missing_all`), a idade (`added_within_hours`, `added_after`), propriedades derivadas (`has_episodes`, `is_music`) e de qual conta ele veio (`provider`, `not_provider`). As regras de exibição por diretório ficam junto: `only_show_the_biggest_file`, além dos limites mínimo e máximo de tamanho.
 
-As regexes usadas por torrent em cada passagem de atribuição são compiladas uma única vez no nível do pacote, porque chamar `MustCompile` a cada chamada estava pesando de forma mensurável no tempo de inicialização.
+As regexes usadas por torrent em cada passagem de atribuição são compiladas uma única vez no nível do pacote, porque chamar `MustCompile` a cada chamada dominava de forma mensurável o tempo de inicialização.
 
 A config pode ser editada ao vivo pelo dashboard. `UpdateConfigFileAtomic` faz edições no nível das chaves em vez de reserializar o arquivo inteiro, então comentários e chaves desconhecidas são preservados.
 
@@ -162,11 +162,11 @@ As cópias são guardadas na ordem da config, que é a ordem de preferência. As
 
 `GetKey` é o nome de um torrent na biblioteca virtual: a entrada do diretório, o nome do arquivo `.zurgtorrent` e o identificador que toda consulta usa. Ele é **recalculado a cada consulta, nunca armazenado**. Por isso não dá para resolver colisões de nome checando o que já está em uso: a resposta mudaria conforme a biblioteca mudasse, e um torrent ficaria impossível de encontrar pelo nome com que foi registrado.
 
-O único sufixo é para o caso mais raro em que dois *releases* diferentes têm o mesmo nome. Ele é uma tag com o hash do próprio conteúdo, tão pura quanto o próprio nome. A flag que ativa isso é decidida pela etapa de refresh, que enxerga a biblioteca inteira, e fica salva no torrent.
+O único sufixo é para o caso mais raro em que dois releases *diferentes* têm o mesmo nome. Ele é uma tag com o hash do próprio conteúdo, tão pura quanto o próprio nome. A flag que ativa isso é decidida pela etapa de refresh, que enxerga a biblioteca inteira, e fica salva no torrent.
 
 ### Jobs em segundo plano {#background-jobs}
 
-| Job | File | What it does |
+| Job | Arquivo | O que faz |
 |---|---|---|
 | Refresh | `refresh.go` | Consulta cada conta, mescla as instâncias listadas em entradas, busca informações das novas, atribui diretórios e faz a limpeza. Usa uma busca barata de um único item como verificação de mudanças entre as consultas completas. |
 | Repair | `repair.go` | Encontra e conserta torrents quebrados. |
@@ -185,7 +185,7 @@ A segunda maior preocupação do pacote. Os arquivos carregam um estado FSM (`ok
 2. **Baixar de novo os arquivos quebrados** — selecionar de novo só o que está quebrado.
 3. **Reinserir** — adicionar o magnet de novo e colher links novos.
 4. **Arquivar** — último recurso para lançamentos que não podem ser recuperados.
-5. **Oferecer a uma conta que não tem o item** (`repair_across_accounts.go`) — os serviços mantêm caches independentes, então um lançamento que uma conta purgou, ou recusa pelo nome do arquivo, pode ser colocado em cache em outra. Quando nenhuma conta que tem o lançamento consegue consertá-lo, as contas configuradas que não o têm são consultadas em ordem, e a primeira que já tem o hash o pega; a listagem que vem em seguida o associa à entrada como uma segunda cópia pelo caminho normal `absorbCopy`, que limpa o próprio veredito da entrada. Sempre só em cache, via `AddIfCached` e nunca via `restrict_repair_to_cached` — uma adição que a conta teria de buscar é cancelada e apagada de novo, então isso é um reparo e nunca um novo download. Uma conta que não responde recebe uma espera que vai de um dia a cerca de duas semanas, e uma varredura faz no máximo dez ofertas, o que torna viável rodar isso sem ser pedido contra uma biblioteca de lançamentos condenados.
+5. **Oferecer a uma conta que não tem o item** (`repair_across_accounts.go`) — os serviços mantêm caches independentes, então um lançamento que uma conta purgou, ou recusa pelo nome do arquivo, pode ser colocado em cache em outra. Quando nenhuma conta que tem o lançamento consegue consertá-lo, as contas configuradas que não o têm são consultadas em ordem, e a primeira que já tem o hash o pega; a listagem que vem em seguida o associa à entrada como uma segunda cópia pelo caminho normal `absorbCopy`, que limpa o próprio veredito da entrada. Sempre só em cache, via `AddIfCached` e nunca via `restrict_repair_to_cached` — uma adição que a conta teria de buscar é cancelada e apagada de novo, então isso é um reparo e nunca um novo download. Uma conta que responde não recebe uma espera que vai de um dia a cerca de duas semanas, e uma varredura faz no máximo dez ofertas, o que torna viável rodar isso sem ser pedido contra uma biblioteca de lançamentos condenados.
 
 Em volta disso: backoff exponencial, tetos de tentativas por cópia (`RepairCycles`, `AssignRetries`, persistidos para que os tetos sobrevivam a reinicializações), portões de orçamento de adição por hora a partir de `Capabilities.AddsPerHour`, verificações de slots ativos, deduplicação por meio de uma fila baseada em set, e uma heurística válida para toda a varredura que lê uma rajada de falhas de hoster indisponível como uma única queda do provedor, e não como N torrents quebrados. Vereditos de irreparável são registrados por cópia e só se propagam para a entrada quando *todas* as cópias têm um — um erro permanente do Real-Debrid não diz nada sobre a cópia da TorBox.
 
@@ -232,7 +232,7 @@ As duas aplicam as mesmas regras de visibilidade (só o maior arquivo, limites d
 
 ### Painel e gerenciamento {#dashboard-and-management}
 
-`internal/handlers/dashboard` renderiza a interface web a partir de templates embutidos, já pré-processados na inicialização, então um erro de sintaxe falha logo, e não só na hora da requisição. Páginas: status dos torrents em tempo real, um editor interativo de configuração YAML, latência do host, gerenciamento de diretórios, gerenciamento de provedores, status da conexão com o servidor de mídia, informações de conta/premium, largura de banda, status do rclone e estatísticas "Wrapped" do Plex. Os buscadores de status de cada servidor de mídia rodam em paralelo para manter as páginas responsivas.
+`internal/handlers/dashboard` renderiza a interface web a partir de templates embutidos, já pré-processados na inicialização, então um erro de sintaxe falha logo, em vez de falhar na hora da requisição. Páginas: status dos torrents em tempo real, um editor interativo de configuração YAML, latência do host, gerenciamento de diretórios, gerenciamento de provedores, status da conexão com o servidor de mídia, informações de conta/premium, largura de banda, status do rclone e estatísticas "Wrapped" do Plex. Os buscadores de status de cada servidor de mídia rodam em paralelo para manter as páginas responsivas.
 
 `internal/handlers/manage` é a interface de operações por torrent: tags, listagens de arquivos com detalhes de estado, correspondência no Plex, renomeações, exclusão/restauração/force-show por arquivo, exclusão em massa e escaneamento.
 
@@ -264,7 +264,7 @@ Duas coisas distintas compartilham a palavra "Plex":
 |---|---|
 | `pkg/fsm` | Duas variações de uma máquina de estados simples: `FSMWithExternalMutex` para quando a FSM fica embutida em algo que já está travado, `FSMWithTime` para quando ela precisa do próprio lock e de um timestamp de transição (assim `SinceWhen` consegue responder "há quanto tempo isso está quebrado"). |
 | `pkg/logutil` | Zap com saída dupla: console colorido e um arquivo com rotação (10 MB × 20 via lumberjack). A verbosidade vem de `log_level` no config.yml, com fallback para a variável de ambiente `LOG_LEVEL` e depois para DEBUG; o nível fica em um `zap.AtomicLevel` compartilhado, então o dashboard pode mudar o nível de todos os loggers de uma vez, sem reiniciar. Inclui a leitura do log de volta para o visualizador do dashboard e para Export Logs. |
-| `pkg/utils` | Persistência de hosts bloqueados, regras de visibilidade de arquivos, redação de tokens, detecção de vídeo/áudio, nomenclatura de `.strm` e `GetZurgBaseURL` (que respeita `X-Forwarded-*` atrás de um reverse proxy). |
+| `pkg/utils` | Persistência de hosts bloqueados, regras de visibilidade de arquivos, mascaramento de tokens, detecção de vídeo/áudio, nomenclatura de `.strm` e `GetZurgBaseURL` (que respeita `X-Forwarded-*` atrás de um reverse proxy). |
 | `pkg/script` | Executa os scripts de eventos do ciclo de vida definidos pelo usuário; PowerShell no Windows, `/bin/sh` nos demais sistemas. |
 | `pkg/dmm` | Cliente para a API de busca do debridmediamanager.com, com limite de 1 requisição a cada 2 segundos, imposto pelo servidor. Usado pelo monitor de watchlist. |
 | `internal/version` | Metadados de build injetados via ldflags; também o banner ASCII em `/http/version.txt`. |

@@ -614,7 +614,7 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 | 资源内的文件名是随机的 | 混淆过的帖子，恢复失败 | 查看是否有 `Recovered N filename(s)`。如果 NZB 中没有 PAR2 文件，就无法找到真实文件名的来源 |
 | 文件夹正确，但视频仍是随机名 | 完全混淆的帖子，且压缩包里有多个大小相近的文件 | 只有明确的单一主文件会被重命名为资源名。单个压缩包内的整季合集会保留压缩包给出的文件名 |
 | 串流很慢 | `connections` 保持默认值 8 | 设为套餐允许的数量 |
-| 长时间闲置后的第一次播放要等一秒才开始，之后正常 | warm floor 未开启，或被单连接账户限制为零 | 不设置 `warm_connections`（默认为 4），并检查它和顶层 `warm_connections` 是否被设为负数 |
+| 长时间闲置后的第一次播放要等一秒才开始，之后正常 | 预热连接下限未开启，或被单连接账户限制为零 | 不设置 `warm_connections`（默认为 4），并检查它和顶层 `warm_connections` 是否被设为负数 |
 | 服务商拒绝连接 | `connections` 超过了套餐允许的数量 | 调低到真实数值 |
 | 播放卡顿，或某段静音 | 缺失的文章 | 在日志中查找 `PAR2 repair of …`；确认 `enable_repair: true`；添加[另一个 Usenet 服务商](#more-than-one-usenet-provider) |
 | 某段一直静音，且从未出现修复日志 | `enable_repair` 关闭，或 NZB 不包含 `.par2` 文件 | 设置 `enable_repair: true`。如果帖子没有恢复文件，只有另一个新闻账户能帮上忙 |
@@ -624,7 +624,7 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 | 按标签过滤的目录中缺少某个资源 | 它尚未被分析，因此没有 `zurg_*` 标签 | 等待分析完成，或在 Dashboard 中运行 Analyze & Tag Library |
 | 挂载中看不到 `.par2` 文件 | 有意为之，它们作为修复辅助文件被隐藏 | 无需修复。zurg 仍会读取它们 |
 | 在 Dashboard 中修改了服务商，但没有任何变化 | 服务商的更改会写入 `config.yml`，但不会热重载 | 重启 zurg。服务商表格下方的横幅有说明 |
-| zurg 重启后 Plex 清空了资料库 | 挂载断开时正有扫描在进行，且开启了 auto-empty-trash | 关闭 auto-empty，并在任何重启前先暂停会话*并*刷新状态 |
+| zurg 重启后 Plex 清空了资料库 | 挂载断开时正有扫描在进行，且开启了 auto-empty-trash | 关闭 auto-empty，并在任何重启前先检查会话*和*正在刷新的状态 |
 | 资源出现后不久，文件大小略有变化 | 首次列表只能根据文章数量估算。精确长度随后才会得到，来自 PAR2 索引或文件自身的 yEnc 头 | 这是正常的，只会变化一次。长度会写入 `data/nzb-sizes/` 并保留，直到 NZB 变化 |
 
 ### 询问某个文章 {#asking-about-one-article}

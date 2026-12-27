@@ -323,7 +323,7 @@ Ada empat hal khusus Usenet yang perlu diketahui saat menulis filter:
 - **Set RAR adalah konten, bukan arsip yang perlu di-unpack.** `.rar` dan `.rNN` tetap terlihat, dan sebuah set volume muncul di mount sebagai *folder* yang isinya adalah file di dalamnya. zurg men-stream video langsung dari arsip tanpa mengekstraknya. Rilis yang *hanya* berisi satu set volume justru menggantikan isinya sendiri, tanpa folder arsip di antaranya: payload berada langsung di folder rilis, tempat media server mencarinya. File yang diposting bersama set, seperti `.nfo`, `.txt` dari poster, artwork, dan subtitle, tetap ditampilkan di sana juga.
 - **`force_select_playable_files` tidak berlaku.** Posting Usenet itu utuh, jadi tidak ada yang perlu dipilih. Setiap file konten sudah ditawarkan.
 
-Cek hasilnya dulu sebelum melibatkan media server. `http://localhost:9999/http/` adalah indeks HTML biasa dari apa yang akan ditampilkan mount:
+Cek hasilnya dulu sebelum melibatkan media server. `http://localhost:9999/http/` adalah indeks HTML biasa dari persis apa yang akan ditampilkan mount:
 
 +++ Linux dan macOS
 ```bash
@@ -540,7 +540,7 @@ Rilis yang NZB-nya tidak punya file PAR2 dan kamu tidak punya akun server berita
 | Aliran tunggal, dari set RAR | 90–106 Mbit/s |
 | Dua aliran bersamaan, agregat | ~124 Mbit/s |
 
-Diukur dengan akun berita live yang punya jatah koneksi besar:
+Angka di tabel atas diukur dengan akun berita live yang punya jatah koneksi besar.
 
 Jatah koneksi menentukan batas pertama kecepatan satu aliran. zurg menjaga jatah itu tetap terisi dengan mengatur read-ahead dalam jumlah artikel dan byte: posting arsip dengan artikel kecil mendapat jangkauan minimal 64 MiB, sedangkan posting berukuran beberapa megabyte tetap memakai jendela koneksi-dan-pipeline yang sudah mereka punya. Jadi:
 

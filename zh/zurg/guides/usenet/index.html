@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851593509912">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851667970255">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851593509912" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851667970255" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851593509912" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851667970255" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851593509912" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851593509912" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851667970255" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851667970255" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -1180,7 +1180,7 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 | 资源内的文件名是随机的 | 混淆过的帖子，恢复失败 | 查看是否有 `Recovered N filename(s)`。如果 NZB 中没有 PAR2 文件，就无法找到真实文件名的来源 |
 | 文件夹正确，但视频仍是随机名 | 完全混淆的帖子，且压缩包里有多个大小相近的文件 | 只有明确的单一主文件会被重命名为资源名。单个压缩包内的整季合集会保留压缩包给出的文件名 |
 | 串流很慢 | `connections` 保持默认值 8 | 设为套餐允许的数量 |
-| 长时间闲置后的第一次播放要等一秒才开始，之后正常 | warm floor 未开启，或被单连接账户限制为零 | 不设置 `warm_connections`（默认为 4），并检查它和顶层 `warm_connections` 是否被设为负数 |
+| 长时间闲置后的第一次播放要等一秒才开始，之后正常 | 预热连接下限未开启，或被单连接账户限制为零 | 不设置 `warm_connections`（默认为 4），并检查它和顶层 `warm_connections` 是否被设为负数 |
 | 服务商拒绝连接 | `connections` 超过了套餐允许的数量 | 调低到真实数值 |
 | 播放卡顿，或某段静音 | 缺失的文章 | 在日志中查找 `PAR2 repair of …`；确认 `enable_repair: true`；添加[另一个 Usenet 服务商](#more-than-one-usenet-provider) |
 | 某段一直静音，且从未出现修复日志 | `enable_repair` 关闭，或 NZB 不包含 `.par2` 文件 | 设置 `enable_repair: true`。如果帖子没有恢复文件，只有另一个新闻账户能帮上忙 |
@@ -1190,7 +1190,7 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 | 按标签过滤的目录中缺少某个资源 | 它尚未被分析，因此没有 `zurg_*` 标签 | 等待分析完成，或在 Dashboard 中运行 Analyze &amp; Tag Library |
 | 挂载中看不到 `.par2` 文件 | 有意为之，它们作为修复辅助文件被隐藏 | 无需修复。zurg 仍会读取它们 |
 | 在 Dashboard 中修改了服务商，但没有任何变化 | 服务商的更改会写入 `config.yml`，但不会热重载 | 重启 zurg。服务商表格下方的横幅有说明 |
-| zurg 重启后 Plex 清空了资料库 | 挂载断开时正有扫描在进行，且开启了 auto-empty-trash | 关闭 auto-empty，并在任何重启前先暂停会话*并*刷新状态 |
+| zurg 重启后 Plex 清空了资料库 | 挂载断开时正有扫描在进行，且开启了 auto-empty-trash | 关闭 auto-empty，并在任何重启前先检查会话*和*正在刷新的状态 |
 | 资源出现后不久，文件大小略有变化 | 首次列表只能根据文章数量估算。精确长度随后才会得到，来自 PAR2 索引或文件自身的 yEnc 头 | 这是正常的，只会变化一次。长度会写入 `data/nzb-sizes/` 并保留，直到 NZB 变化 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -1239,7 +1239,7 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 </tr>
 <tr>
 <td>长时间闲置后的第一次播放要等一秒才开始，之后正常</td>
-<td>warm floor 未开启，或被单连接账户限制为零</td>
+<td>预热连接下限未开启，或被单连接账户限制为零</td>
 <td>不设置 <code translate="no" v-pre>warm_connections</code>（默认为 4），并检查它和顶层 <code translate="no" v-pre>warm_connections</code> 是否被设为负数</td>
 </tr>
 <tr>
@@ -1290,7 +1290,7 @@ nzb_segments_idle_secs: 120    # how long a release's articles are kept after th
 <tr>
 <td>zurg 重启后 Plex 清空了资料库</td>
 <td>挂载断开时正有扫描在进行，且开启了 auto-empty-trash</td>
-<td>关闭 auto-empty，并在任何重启前先暂停会话<em>并</em>刷新状态</td>
+<td>关闭 auto-empty，并在任何重启前先检查会话<em>和</em>正在刷新的状态</td>
 </tr>
 <tr>
 <td>资源出现后不久，文件大小略有变化</td>

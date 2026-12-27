@@ -897,11 +897,11 @@ mcp:
 
 ### Análisis de medios {#media-analysis}
 
-| Option | Type | Default | Description |
+| Opción | Tipo | Por defecto | Descripción |
 |--------|------|---------|-------------|
-| `auto_analyze_new_torrents` | bool | `false` | When true, zurg automatically runs ffprobe on every newly added torrent to extract media metadata (resolution, codecs, duration, audio/subtitle tracks). This metadata powers tag-based directory filters like `zurg_4k`, `zurg_aud_eng`, and duration tiers. Disable if you don't use tag-based filters or want to reduce CPU usage on new additions. Always on while `rex_url` is set. |
-| `ffprobe_binary` | string | `"ffprobe"` | Path to the ffprobe executable. Only needed if ffprobe is not on your system PATH. Used for media analysis. |
-| `analysis_workers` | int | `1` | How many releases an analyze-all pass probes at once: the dashboard's Analyze & Tag Library and, with `rex_url` set, the passes that probe what is not probed yet. Each worker holds a release's probe in memory and, on Usenet, a news-server read, so more workers finish a large library sooner and use more memory and connections. Zero or less is the default. With `dmm_api_key` set, a pass also asks DMM for stored probes no faster than one release every 3 seconds, whatever this says. |
+| `auto_analyze_new_torrents` | bool | `false` | Cuando es true, zurg ejecuta ffprobe automáticamente en cada torrent recién añadido para extraer los metadatos del medio (resolución, códecs, duración, pistas de audio y subtítulos). Estos metadatos alimentan los filtros de directorio basados en etiquetas como `zurg_4k`, `zurg_aud_eng` y los niveles de duración. Desactívalo si no usas filtros basados en etiquetas o si quieres reducir el uso de CPU en las nuevas adiciones. Siempre está activo mientras `rex_url` esté configurado. |
+| `ffprobe_binary` | string | `"ffprobe"` | Ruta al ejecutable de ffprobe. Solo hace falta si ffprobe no está en el PATH de tu sistema. Se usa para el análisis de medios. |
+| `analysis_workers` | int | `1` | Cuántos lanzamientos analiza a la vez pasada de análisis completo: el botón Analyze & Tag Library del panel y, con `rex_url` configurado, las pasadas que analizan lo que todavía no se ha analizado. Cada worker mantiene en memoria el análisis de un lanzamiento y, en Usenet, una lectura del servidor de noticias, así que más workers terminan antes una biblioteca grande, pero usan más memoria y conexiones. Cero o menos es el valor por defecto. Con `dmm_api_key` configurada, una pasada también pide a DMM los análisis guardados, como máximo un lanzamiento cada 3 segundos, sin importar lo que indique este valor. |
 
 ```yaml
 auto_analyze_new_torrents: true

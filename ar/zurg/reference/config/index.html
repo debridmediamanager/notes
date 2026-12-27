@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851593414491">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851667873842">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851593414491" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851667873842" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851593414491" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851667873842" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851593414491" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851593414491" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851667873842" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851667873842" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -2120,15 +2120,15 @@ ignore_renames: false</code></pre>
 <p>لا ينطبق <code translate="no" v-pre>dav_allow_rename</code> هنا، ولا مسار الحذف غير المقيّد في التركيب. فهذه تغطي المسارات التي تعيد تسمية أو تدمير ما يملكه حساب debrid؛ والكتابة تحت <code translate="no" v-pre>__magic__</code> لا تصل إلى أي حساب. ويبقى <code translate="no" v-pre>mount_read_only: true</code> متجاوزاً لكل شيء على مستوى النواة.</p>
 <p>شيئان يستحقان المعرفة. أدلة الفلاتر لا تُمس عن قصد، لذلك إصدار نقلته داخل <code translate="no" v-pre>__magic__</code> يبقى في <code translate="no" v-pre>recent</code> و<code translate="no" v-pre>movies</code> باسمه الأصلي — وجّه خادم الوسائط إلى <code translate="no" v-pre>__magic__</code> <strong>أو</strong> إلى الفلاتر، لا إلى الاثنين معاً. وأي شيء جديد فعلاً يُكتب في التركيب (ملف <code translate="no" v-pre>.nfo</code> أو ترجمة أو ملصق) يذهب إلى <code translate="no" v-pre>data/local</code> الخاص بـ zurg ويُدمج في القائمة، ولهذا تعمل الملفات المساندة بجانب الإصدار ببساطة.</p>
 <h4 id="sidecar-files-and-what-the-two-caps-are-for">ملفات Sidecar، وما الغاية من الحدّين</h4>
-<p>التركيب المدمج عبارة عن union يكون أول مصدر فيه هو <code translate="no" v-pre>data/local</code>، لذلك عندما يُنشئ برنامج ملفًا جديدًا على التركيب، يكتبه rclone هناك ولا يُسأل zurg أبدًا. لا يوجد أي حدّ على تلك الشجرة، إلا إذا غيّر <doc-anchor-trigger to="#rclone-settings"><code translate="no" v-pre>union_writable: server</code></doc-anchor-trigger> ترتيب الـ union، وفي هذه الحالة يصل الإنشاء إلى zurg كطلب <code translate="no" v-pre>PUT</code>، فيُرفض خارج <code translate="no" v-pre>__magic__</code> ويخضع داخله للحدّين الموضّحين، باستثناء ملفات الوسائط. ملف الفيديو أو الصوت الذي يتجاوز حجمه <code translate="no" v-pre>sidecar_max_mb</code> يُقبل ولا يُحتسب من <code translate="no" v-pre>sidecar_budget_mb</code>، أما الأصغر حجمًا فيجب أن يتسع في تلك الميزانية فقط. فـ rclone يكون قد أبلغ الـ*arr بنجاح النسخ، لذلك كان الملف المرفوض يبقى في ذاكرة الكتابة المؤقتة، ويضيع بعد إعادة التشغيل، ويحذف الـ*arr الحلقة. تُحوَّل نسخة الملف الذي تحتفظ به المكتبة مرة أخرى إلى placement خلال دقائق إذا تجاوز حجمها <code translate="no" v-pre>sidecar_max_mb</code>، مع <a href="../../guides/magic/#copies-an-arr-made-instead-of-moving">بعض الاستثناءات</a>، تمامًا كما يحدث مع الترتيب الافتراضي. أما بقية الحالات فتُحذّر منها <a href="../cli/#zurg-doctor">فحوصات القرص</a> في <code translate="no" v-pre>zurg doctor</code>.</p>
-<p>بالترتيب الافتراضي، الحدان موجودان من أجل النوع الآخر من العملاء: عميل يركّب <code translate="no" v-pre>/dav</code> مباشرةً دون أي union أمامه. هذه العملاء ترسل إلى zurg طلب <code translate="no" v-pre>PUT</code>، فيكتب zurg المحتوى في <code translate="no" v-pre>data/local/__magic__/&lt;path&gt;</code>، وهو المجلد نفسه الذي يخدمه الـ union، فيعرض المنظوران مجلدًا واحدًا وليس مجلدين. ومن دون حدّ، يتحول ذلك إلى مخزن ملفات عام يمكن الوصول إليه عبر WebDAV، وهذا بالضبط ما وُضع <code translate="no" v-pre>sidecar_max_mb</code> و<code translate="no" v-pre>sidecar_budget_mb</code> لمنعه بالنسبة لكل شيء عدا الوسائط.</p>
-<p>Two rules follow from what <code translate="no" v-pre>__magic__</code> is, and both are refusals a client may see:</p>
+<p>التثبيت المضمَّن هو union يكون فيه المصدر الأعلى الأول <code translate="no" v-pre>data/local</code>، لذلك عندما يُنشئ برنامج ملفًا جديدًا على الـmount، يكتبه rclone هناك ولا يُسأل zurg أبدًا. لا يوجد ما يحدّ من هذه الشجرة، إلا إذا غيّر <doc-anchor-trigger to="#rclone-settings"><code translate="no" v-pre>union_writable: server</code></doc-anchor-trigger> ترتيب الـunion، وعندها يصل الإنشاء إلى zurg كطلب <code translate="no" v-pre>PUT</code> ويُرفض خارج <code translate="no" v-pre>__magic__</code>، ويُحدَّد داخله بالحدّين الموضحين أدناه، باستثناء الوسائط. يُقبل ملف الفيديو أو الصوت الذي يتجاوز حجمه <code translate="no" v-pre>sidecar_max_mb</code> ولا يُحتسب من <code translate="no" v-pre>sidecar_budget_mb</code>، أما الملف الأصغر فيكفي أن يتسع ضمن تلك الميزانية فقط. ذلك لأن rclone يكون قد أبلغ الـ*arr بنجاح النسخ، فإذا رُفض الرفع بقي الملف في ذاكرة الكتابة المؤقتة، ويضيع بعد إعادة التشغيل، ويحذف الـ*arr الحلقة. ونسخة ملف تملكه المكتبة تتحوّل إلى عملية نقل خلال دقائق إذا كان حجمها أكبر من <code translate="no" v-pre>sidecar_max_mb</code>، مع <a href="../../guides/magic/#copies-an-arr-made-instead-of-moving">بعض الاستثناءات</a>، كما يحدث مع الترتيب الافتراضي. وتتولى <a href="../cli/#zurg-doctor">فحوصات القرص</a> في <code translate="no" v-pre>zurg doctor</code> التحذير من الباقي.</p>
+<p>مع الترتيب الافتراضي، يُخصَّص الحدّان لنوع آخر من العملاء: عميل يركّب <code translate="no" v-pre>/dav</code> مباشرةً دون وجود union أمامه. هذه العملاء ترسل إلى zurg طلب <code translate="no" v-pre>PUT</code>، فيكتب zurg المحتوى في <code translate="no" v-pre>data/local/__magic__/&lt;path&gt;</code>، وهو المجلد نفسه الذي يخدمه الـunion، فتُعرض المجلد الواحد في العرضين معًا لا في مجلدين منفصلين. ومن دون حدّ، يصبح ذلك متجر ملفات عامًا يمكن الوصول إليه عبر WebDAV، وهذا بالضبط ما وُجد <code translate="no" v-pre>sidecar_max_mb</code> و<code translate="no" v-pre>sidecar_budget_mb</code> لمنعه لكل ما عدا الوسائط.</p>
+<p>تنتج من طبيعة <code translate="no" v-pre>__magic__</code> قاعدتان، وكلتاهما رفض قد يراه العميل:</p>
 <ul>
-<li><strong>المرآة ملك المكتبة نفسها.</strong> المسار <code translate="no" v-pre>__magic__/__all__</code> والمجلدات الخاصة بالإصدارات الموجودة مباشرة داخله تُحسب تلقائيًا، لذا يُرجع أي طلب <code translate="no" v-pre>MOVE</code> أو <code translate="no" v-pre>MKCOL</code> أو <code translate="no" v-pre>DELETE</code> موجّه إلى أيٍّ منهما الخطأ <strong>403</strong>: فوجود صف هناك يعني عنوانًا ثانيًا لإصدار لديه عنوان بالفعل. أما ما هو أعمق من ذلك فهو مجلد الإصدار نفسه، وهناك تكون الكتابة عادية تمامًا كأي مكان آخر، فهذا هو المكان الذي تضع فيه أداة *arr ملف <code translate="no" v-pre>.nfo</code> بجانب ملف استوردته.</li>
-<li><strong>لا يُكتب فوق أي شيء تجيب عنه المكتبة.</strong> مجلد الإصدار، وأي عنصر داخله، والمسار الذي وضعت فيه عملية نقل شيئًا، كلها تُعرض من المكتبة، لذلك يُرجع أي طلب <code translate="no" v-pre>PUT</code> أو <code translate="no" v-pre>MOVE</code> لملف حقيقي فوق أيٍّ منها الخطأ <strong>403</strong>. ويشمل ذلك اسمًا داخل مجلد إصدار لا يملك ذلك الاسم: فقائمة محتويات المجلد تخص الإصدار، وأي ملف يُوضع بين عناصرها لن تعرضه أي قائمة.</li>
-<li><strong>عملية النقل لا تُتلف ملفًا حقيقيًا أبدًا.</strong> نقل شيء تحتفظ به المكتبة إلى مسار يشغله ملف مرافق يُرفض بدلًا من الكتابة فوقه، حتى مع <code translate="no" v-pre>Overwrite: T</code>. وينطبق الأمر نفسه على مجلد يحوي ملفات حقيقية يُنقل في الاتجاه المعاكس: لا يجوز إعادة تسميته إلى مسار تجيب عنه المكتبة، لأن ملفاته ستجد نفسها في مجلد يعرض الإصدار وحده دون غيره.</li>
+<li><strong>المرآة ملك للمكتبة.</strong> المجلدان <code translate="no" v-pre>__magic__/__all__</code> ومجلدات الإصدارات المباشرة داخله محسوبان، لذلك أي طلب <code translate="no" v-pre>MOVE</code> أو <code translate="no" v-pre>MKCOL</code> أو <code translate="no" v-pre>DELETE</code> يستهدف أيًّا منهما يُرفض بالرمز <strong>403</strong>، لأن صفًّا هناك سيكون عنوانًا ثانيًا لإصدار له عنوان بالفعل. أما ما هو أعمق فهو مجلد الإصدار نفسه، حيث تكون الكتابة عادية كأي مكان آخر، وهنا يضع أحد الـ*arr ملف <code translate="no" v-pre>.nfo</code> بجوار الملف الذي استورده.</li>
+<li><strong>لا يُكتب فوق ما تجيب عنه المكتبة.</strong> مجلد الإصدار، والعنصر داخله، والمسار الذي وُضع فيه شيء بعملية نقل، كلها تُعرض من المكتبة، لذلك يُرفض بالرمز <strong>403</strong> أي طلب <code translate="no" v-pre>PUT</code> أو <code translate="no" v-pre>MOVE</code> لملف حقيقي فوق أيٍّ منها. ويشمل ذلك اسمًا داخل مجلد إصدار لا يملك هذا الإصدار مثيلًا له، لأن قائمة المجلد هي قائمة الإصدار، فلن يُدرج أي شيء يوضع بين عناصرها.</li>
+<li><strong>لا تُتلف عملية النقل ملفًا حقيقيًا أبدًا.</strong> نقل شيء تملكه المكتبة إلى مسار يشغله ملف مرافق يُرفض بدلًا من الكتابة فوقه، حتى مع <code translate="no" v-pre>Overwrite: T</code>. والأمر نفسه ينطبق على مجلد يحوي ملفات حقيقية يُنقل في الاتجاه المعاكس: لا يجوز إعادة تسميته إلى مسار تجيب عنه المكتبة، إذ ستصبح ملفاته داخل مجلد يعرض الإصدار وحده.</li>
 </ul>
-<p>لكنّ حذف الملف الجانبي عبر <code translate="no" v-pre>DELETE</code> يحذفه فعلاً، وهذه هي الحالة الوحيدة في <code translate="no" v-pre>__magic__</code> التي لا يكون فيها الحذف شاهد قبر (tombstone). فشاهد القبر يُخفي عنصراً ما زالت المكتبة تحتفظ به في مكان آخر، أما بايتات الملف الجانبي فموجودة في <code translate="no" v-pre>data/local</code> ولا توجد في أي مكان آخر.</p>
+<p>يحذف طلب <code translate="no" v-pre>DELETE</code> لملف مرافق الملف فعلًا، وهذه هي الحالة الوحيدة في <code translate="no" v-pre>__magic__</code> التي لا يكون فيها الحذف شاهد قبر (tombstone)، لأن شاهد القبر يُخفي عنصرًا لا تزال المكتبة تملكه في مكان آخر، أما بايتات الملف المرافق فموجودة في <code translate="no" v-pre>data/local</code> فقط ولا مكان آخر لها.</p>
 <h4 id="the-__magic__-page">صفحة <code translate="no" v-pre>__magic__</code></h4>
 <p>على لوحة التحكم صفحة خاصة بمساحة الأسماء، على المسار <code translate="no" v-pre>/magic/</code>، وترتبط بها من الروابط السريعة في اللوحة كلما كان <code translate="no" v-pre>__magic__</code> مُعدًّا أو مُقدَّمًا. فيها يظهر الجدول، وهي المكان الوحيد الذي يمكن الوصول فيه إلى حالتين من حالاته.</p>
 <p>تعرض الصفحة عدد الصفوف المخزنة، أي عدد الأماكن والشواهد والمجلدات، وتُحسب كل فئة على حدة. كما تعرض حجم السجل اليومي واللقطة على القرص، ومقدار ما تستخدمه شجرة الملفات المساعدة من <code translate="no" v-pre>sidecar_budget_mb</code>، وحجم <code translate="no" v-pre>data/local</code> بالكامل. هذا الرقم الأخير هو الذي ينبغي مراقبته: فالعميل الذي ينسخ بدلًا من أن ينقل يضع البايتات هناك، وإذا ارتفع <code translate="no" v-pre>data/local</code> حتى بلغ الجيغابايتات فمعنى ذلك أن شيئًا ما يستورد بالاتجاه الخاطئ. أما الصفوف نفسها فتُجمَّع حسب الإصدار. وإذا كان الجدول كبيرًا جدًا قُصّ في الصفحة وتوضح الصفحة مقدار ما قُصّ، بينما تبقى الأعداد أعلاه دائمًا لكامل الجدول.</p>
@@ -3482,17 +3482,17 @@ zrok_api_endpoint: &quot;&quot;    # self-hosted only; empty = the hosted servic
 </retype-table>
 <p>عند امتلاء الميزانية، تُحذف أقدم السجلات غير المستخدمة أولاً. يغطي <a href="../../internals/persistent-caches/">persistent-caches.md</a> كل ذاكرة تخزين مؤقت تبقى بعد إعادة التشغيل.</p>
 <h3 id="memory-ceiling">الحد الأقصى للذاكرة</h3>
-<retype-table copy-text="| Option | Type | Default | Description |
+<retype-table copy-text="| الخيار | النوع | الافتراضي | الوصف |
 |--------|------|---------|-------------|
-| `memory_limit_mb` | int | `0` | A soft ceiling, in MiB, on the memory zurg's Go runtime uses. `0` or unset, an `nzb` entry gets one worked out from its `cache_size_mb` and the memory it keeps for rebuilt PAR2 data (not `par2_patch_cache_mb`, which is disk) plus 256 MiB, which then rises and falls with the library; without an `nzb` entry there is none. A number you set is used as written and never adapted, so keep it above what zurg really holds, or it spends its time collecting garbage. `-1` turns the ceiling off. The `GOMEMLIMIT` environment variable wins over all of these. Needs a restart. |">
+| `memory_limit_mb` | int | `0` | حدّ مرن، بوحدة MiB، على الذاكرة التي يستخدمها وقت تشغيل Go الخاص بـ zurg. عند `0` أو عدم التحديد، يُحسب لإدخال `nzb` حدٌّ من `cache_size_mb` والذاكرة التي يحتفظ بها لبيانات PAR2 المعاد بناؤها (وليس `par2_patch_cache_mb`، فهو على القرص) مضافًا إليهما 256 MiB، ثم يرتفع هذا الحد وينخفض مع المكتبة. أما بدون إدخال `nzb` فلا يوجد حد. الرقم الذي تحدده يُستخدم كما كُتب ولا يُعدَّل أبدًا، لذا اجعله أعلى مما يحتفظ به zurg فعليًا، وإلا فسيقضي وقته في جمع المخلفات. القيمة `-1` تُعطّل هذا الحد. متغير البيئة `GOMEMLIMIT` يتقدم على كل هذه الإعدادات. يحتاج إلى إعادة تشغيل. |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
 <tr>
-<th>Option</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
+<th>الخيار</th>
+<th>النوع</th>
+<th>الافتراضي</th>
+<th>الوصف</th>
 </tr>
 </thead>
 <tbody>
@@ -3500,7 +3500,7 @@ zrok_api_endpoint: &quot;&quot;    # self-hosted only; empty = the hosted servic
 <td><code translate="no" v-pre>memory_limit_mb</code></td>
 <td>int</td>
 <td><code translate="no" v-pre>0</code></td>
-<td>A soft ceiling, in MiB, on the memory zurg&#x27;s Go runtime uses. <code translate="no" v-pre>0</code> or unset, an <code translate="no" v-pre>nzb</code> entry gets one worked out from its <code translate="no" v-pre>cache_size_mb</code> and the memory it keeps for rebuilt PAR2 data (not <code translate="no" v-pre>par2_patch_cache_mb</code>, which is disk) plus 256 MiB, which then rises and falls with the library; without an <code translate="no" v-pre>nzb</code> entry there is none. A number you set is used as written and never adapted, so keep it above what zurg really holds, or it spends its time collecting garbage. <code translate="no" v-pre>-1</code> turns the ceiling off. The <code translate="no" v-pre>GOMEMLIMIT</code> environment variable wins over all of these. Needs a restart.</td>
+<td>حدّ مرن، بوحدة MiB، على الذاكرة التي يستخدمها وقت تشغيل Go الخاص بـ zurg. عند <code translate="no" v-pre>0</code> أو عدم التحديد، يُحسب لإدخال <code translate="no" v-pre>nzb</code> حدٌّ من <code translate="no" v-pre>cache_size_mb</code> والذاكرة التي يحتفظ بها لبيانات PAR2 المعاد بناؤها (وليس <code translate="no" v-pre>par2_patch_cache_mb</code>، فهو على القرص) مضافًا إليهما 256 MiB، ثم يرتفع هذا الحد وينخفض مع المكتبة. أما بدون إدخال <code translate="no" v-pre>nzb</code> فلا يوجد حد. الرقم الذي تحدده يُستخدم كما كُتب ولا يُعدَّل أبدًا، لذا اجعله أعلى مما يحتفظ به zurg فعليًا، وإلا فسيقضي وقته في جمع المخلفات. القيمة <code translate="no" v-pre>-1</code> تُعطّل هذا الحد. متغير البيئة <code translate="no" v-pre>GOMEMLIMIT</code> يتقدم على كل هذه الإعدادات. يحتاج إلى إعادة تشغيل.</td>
 </tr>
 </tbody>
 </table>
@@ -3832,16 +3832,16 @@ traffic_alert_gb: 500</code></pre>
   # ... (see config.example.yml for full examples)</code></pre>
 </doc-codeblock></div>
 <h3 id="find-a-provider-file-in-shows">البحث عن ملف مزود في Shows</h3>
-<p>Use zurg&#x27;s usual dashboard authentication for this read-only request.</p>
 <div id="find-a-provider-file-in-shows-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-http"><code v-pre class="language-http">GET /manage/08ada5a7a6183aae1e09d831df6748d566095a10/dav-path?provider=box&amp;file_id=5</code></pre>
 </doc-codeblock></div>
-<p>أعطِ تجزئة التورنت السداسية العشرية الكاملة المكوّنة من 40 خانة، واسم الحساب المُعدّ (<code translate="no" v-pre>provider</code>، وهو حساس لحالة الأحرف)، و<code translate="no" v-pre>file_id</code> الرقمي الخاص بذلك الحساب. قد ترقّم TorBox الملفات بدءًا من الصفر. وقد يستخدم حسابان الرقم نفسه لملفين مختلفين في إصدار مدموج.</p>
+<p>استخدم مصادقة لوحة التحكم المعتادة في zurg لهذا الطلب للقراءة فقط.</p>
+<p>أدخل تجزئة الـ torrent المكوّنة من 40 خانة سداسية عشرية كاملة، واسم الحساب المُعدّ (<code translate="no" v-pre>provider</code>، وهو حساس لحالة الأحرف)، والـ <code translate="no" v-pre>file_id</code> الرقمي لذلك الحساب. قد يبدأ TorBox ترقيم الملفات من الصفر. وقد يستخدم حسابان الرقم نفسه لملفين مختلفين في إصدار مدموج.</p>
 <div id="find-a-provider-file-in-shows-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-json"><code v-pre class="language-json">{&quot;hash&quot;:&quot;08ada5a7a6183aae1e09d831df6748d566095a10&quot;,&quot;provider&quot;:&quot;box&quot;,&quot;file_id&quot;:5,&quot;path&quot;:&quot;/dav/shows/Show%20%2B%20100%25%20%282026%29/E01%20%26%20%232.de.srt&quot;}</code></pre>
 </doc-codeblock></div>
-<p>استخدم <code translate="no" v-pre>path</code> كما هو مُعاد، وهو مُهرَّب مسبقًا لـ WebDAV. يتبع المسار إعادة تسمية الإصدار الحالي والملفات، وفلاتر المجلدات، و<code translate="no" v-pre>serve_strm_files</code>. يبحث هذا فقط في المجلد المسمى <code translate="no" v-pre>shows</code>. يقرأ مكتبة محلية دون فتح الملفات ودون الاتصال بأي مزوّد. ولا يتحقق من توفر التشغيل.</p>
-<p>يُرجع الطلب غير الصحيح الرمز 400. ويُرجع الطلب الذي يفتقد حسابًا أو إصدارًا أو ملفًا ظاهرًا الرمز 404، وكذلك الأرشيف الافتراضي الذي لا يملك ربطًا مباشرًا بملف. وإذا طابقت عدة إدخالات المعرّف نفسه أو شاركت الاسم الظاهر نفسه، يُرجع الطلب الرمز 409.</p>
+<p>استخدم <code translate="no" v-pre>path</code> كما هو معاد، فهو مُهرَّب (escaped) مسبقًا لـ WebDAV. يتبع هذا الحقل إعادة تسمية الإصدارات والملفات الحالية، وفلاتر المجلدات، و<code translate="no" v-pre>serve_strm_files</code>. يبحث هذا الطلب فقط في المجلد المسمى <code translate="no" v-pre>shows</code>. يقرأ المكتبة المحلية دون فتح الملفات أو الاتصال بالمزوّد. ولا يتحقق من توفر التشغيل.</p>
+<p>يعيد الطلب المُشكَّل بشكل خاطئ الرمز 400. ويعيد الحساب أو الإصدار أو الملف المرئي المفقود الرمز 404، وكذلك الأرشيف الافتراضي الذي لا يحتوي على ربط مباشر بملف. وإذا طابقت عدة مدخلات المعرّف أو شاركت الاسم المرئي نفسه، يعيد الطلب الرمز 409.</p>
 <h3 id="directory-options">خيارات المجلدات</h3>
 <retype-table copy-text="| الخيار | النوع | الافتراضي | الوصف |
 |--------|------|---------|-------------|

@@ -40,7 +40,7 @@ services:
     restart: unless-stopped
 ```
 
-`PUID` と `PGID` は、Whisparr が実行される Linux ユーザーの ID です。zurg の公式 Docker イメージでは、どのユーザーでもマウントを読めます。通常のバイナリとしてインストールした zurg は、root で実行しているか `user_allow_other` を有効にしている場合だけ読めます（[Linux セットアップ](../setup/linux.md#1-install-fuse-3)）。そうでない場合は、`PUID` と `PGID` を zurg を実行しているユーザーに設定してください（`id -u` と `id -g` で確認できます）。そうしないと、Whisparr からマウントが空に見えます。
+`PUID` と `PGID` は、Whisparr が実行される Linux ユーザーの ID です。zurg の公式 Docker イメージでは、どのユーザーでもマウントを読めます。通常のバイナリとしてインストールした zurg は、root で実行しているか `user_allow_other` を有効にしている場合だけ、どのユーザーでもマウントを読めるようにします（[Linux セットアップ](../setup/linux.md#1-install-fuse-3)）。そうでない場合は、`PUID` と `PGID` を zurg を実行しているユーザーに設定してください（`id -u` と `id -g` で確認できます）。そうしないと、Whisparr からマウントが空に見えます。
 
 macOS と Windows ではこの compose ファイルは使えません。理由は [Usenet ガイドのステップ8](sonarr-radarr.md#8-if-your-arr-is-in-docker) に書いてあります。そちらでは通常のアプリとして Whisparr をインストールしてください。注意点は、そのガイドの [始める前に](sonarr-radarr.md#before-you-start) に載っています。macOS では zurg と同じユーザーで実行すること、Windows では Windows サービスではなくトレイアプリを使うことです。テストしたのは上記の Docker イメージだけです。
 

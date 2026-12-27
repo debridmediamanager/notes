@@ -74,7 +74,7 @@ providers:
 
 **筛选器现在可以看到压缩包内部。** `any_file_inside_regex`、`any_file_inside_contains`、`any_file_inside_size_gte`/`_lte`、它们的 `not_` 形式、`has_episodes` 和 `is_music`,以前只针对压缩包本身进行判断:一个名为 `Show.part01.rar` 的条目,大小与分卷相同。现在 zurg 列出压缩包后,这些筛选器改为针对其内容进行判断:真实的文件名、真实的文件大小,并且刻意*不*使用压缩包自身的大小,因为压缩包的大小会盖过其中的所有文件。以前被识别为一个超大文件的整季合集,现在可以匹配 `has_episodes`;`any_file_inside_regex: /\.mkv$/i` 以前不匹配的内容现在会匹配,而 `any_file_inside_not_regex` 以前能通过的内容现在会被排除。另外,如果一个版本的所有文件都是 `.rar`/`.r00`/`.par2`,它现在会进入筛选器处理,而以前会直接被归入 `__unplayable__`。
 
-This arrives release by release rather than all at once: it applies only to archives zurg has already listed, and listings written by an older parser are discarded, so a release moves the first time something opens it. If a directory of yours depends on the old reading, express it against the archive name with `regex`/`not_regex`, which still match the release name.
+这个功能是逐个发布版本生效的，而不是一次性全部生效。它只作用于 zurg 已经列出的压缩包，由旧版解析器写入的列表会被丢弃，所以一个发布版本要等到有人打开它时才会移动。如果你的某个目录依赖旧的解析方式，请用 `regex`/`not_regex` 针对压缩包名称来设置，这两个选项仍然会匹配发布版本的名称。
 
 **标签过滤器不再匹配未能探测的版本。** `zurg_*` 标签来自 ffprobe。当无法探测任何信息时，所有层级表都会落到最底层，而该版本仍会被打上 `zurg_sdr`、`zurg_very_low_video_bitrate`、`zurg_very_low_audio_bitrate` 和 `zurg_0to20mins_duration` 标签，这等于描述了一个没有人测量过的文件。现在不再生成这四个标签。如果过滤器中使用了其中任何一个，对于无法探测的版本，其含义就会改变：`has_tag`、`tags_match_all` 和 `tags_match_any` 将不再匹配它们；而值得留意的方向是，`not_has_tag`、`tags_missing_all` 和 `tags_missing_any` **开始**匹配它们。使用其他层级的过滤器不受影响。
 

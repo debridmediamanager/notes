@@ -428,6 +428,8 @@ Not recommended:
 
 rex-direct is DMM's answer to plex.direct, and it is on by default. On your router, forward port 32400 (TCP) to the rex machine. That is all, with nothing to restart.
 
+Forward only that port. Anything else your router lets in, Windows Remote Desktop (RDP, port 3389) above all, is open to the whole internet too: reach it over Tailscale or another VPN instead.
+
 Once claimed, rex gets two names from DMM: `<hash>.rex-direct.debridmediamanager.com`, pointed at your home's public IP, and `lan.<hash>.rex-direct.debridmediamanager.com`, pointed at rex's LAN IP, with a certificate for both. The first certificate takes a few minutes; rex's log says it is being issued and then shows each name in a `rex-direct:` line. A new home IP and certificate renewals are picked up by themselves. One Plex account can hold up to ten rex-direct names. At home, Plex apps, app.plex.tv included, can use the `lan.` name, which reaches rex straight over your network, so the port forward is only for away from home. In app.plex.tv, allow access to devices on your local network when Chrome asks, or it falls back to the public name, which needs the port forward. [What you should see](#what-you-should-see) checks both names.
 
 If your router forwards a different outside port to rex, add the key `REX_DIRECT_PORT=<that port>` as [step 2](#step-2-install-rex) shows for your system and restart rex. The port forward does not open the API zurg pushes to: see [Keep the port private](#keep-the-port-private).

@@ -430,11 +430,13 @@ Non recommandé :
 
 ### rex-direct
 
-rex-direct est la réponse de DMM à plex.direct, et il est activé par défaut. Sur votre routeur, redirigez le port 32400 (TCP) vers la machine rex. C'est tout, sans rien redémarrer.
+rex-direct est la réponse de DMM à plex.direct, et il est activé par défaut. Sur votre routeur, redirigez le port 32400 (TCP) vers la machine qui fait tourner rex. C'est tout, sans rien redémarrer.
 
-Une fois rex réclamé, DMM lui attribue deux noms : `<hash>.rex-direct.debridmediamanager.com`, pointant vers l'IP publique de votre domicile, et `lan.<hash>.rex-direct.debridmediamanager.com`, pointant vers l'IP LAN de rex, avec un certificat pour les deux. Le premier certificat prend quelques minutes ; le journal de rex indique qu'il est en cours d'émission, puis affiche chaque nom dans une ligne `rex-direct:`. Une nouvelle IP domestique et les renouvellements de certificat sont pris en compte automatiquement. Un même compte Plex peut avoir jusqu'à dix noms rex-direct. À la maison, les applications Plex, app.plex.tv comprise, peuvent utiliser le nom `lan.`, qui atteint rex directement par votre réseau ; la redirection de port ne sert donc que hors de chez vous. Dans app.plex.tv, autorisez l'accès aux appareils du réseau local quand Chrome le demande, sinon l'application revient au nom public, qui nécessite la redirection de port. [Ce que vous devez voir](#what-you-should-see) permet de vérifier les deux noms.
+Ne redirigez que ce port. Tout ce que votre routeur laisse entrer d'autre, à commencer par Windows Remote Desktop (RDP, port 3389), est aussi ouvert à tout Internet : accédez-y plutôt via Tailscale ou un autre VPN.
 
-Si votre routeur redirige vers rex un autre port externe, ajoutez la clé `REX_DIRECT_PORT=<that port>` comme l'indique [étape 1](#step-1-install-rex) pour votre système, puis redémarrez rex. La redirection de port n'ouvre pas l'API du flux : voir [Gardez le port privé](#keep-the-port-private).
+Une fois réclamé, rex reçoit de DMM deux noms : `<hash>.rex-direct.debridmediamanager.com`, pointant vers l'IP publique de votre domicile, et `lan.<hash>.rex-direct.debridmediamanager.com`, pointant vers l'IP LAN de rex, avec un certificat pour les deux. Le premier certificat prend quelques minutes ; le journal de rex indique qu'il est en cours d'émission, puis affiche chaque nom dans une ligne `rex-direct:`. Un nouveau IP domicile et les renouvellements de certificat sont pris en compte automatiquement. Un même compte Plex peut détenir jusqu'à dix noms rex-direct. À la maison, les applications Plex, app.plex.tv compris, peuvent utiliser le nom `lan.`, qui atteint rex directement via votre réseau ; la redirection de port ne sert donc que hors de chez vous. Dans app.plex.tv, autorisez l'accès aux appareils du réseau local quand Chrome le demande, sinon l'application revient au nom public, qui nécessite la redirection de port. [Ce que vous devriez voir](#what-you-should-see) vérifie les deux noms.
+
+Si votre routeur redirige vers rex un autre port externe, ajoutez la clé `REX_DIRECT_PORT=<that port>` comme le montre [l'étape 1](#step-1-install-rex) pour votre système, puis redémarrez rex. La redirection de port n'ouvre pas l'API du flux : voir [Garder le port privé](#keep-the-port-private).
 
 ### rex-direct sur IPv6 {#rex-direct-over-ipv6}
 

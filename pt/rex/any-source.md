@@ -430,11 +430,13 @@ Não recomendado:
 
 ### rex-direct
 
-rex-direct é a resposta da DMM ao plex.direct, e vem ligado por padrão. No seu roteador, encaminhe a porta 32400 (TCP) para a máquina do rex. Só isso, e não precisa reiniciar nada.
+rex-direct é a resposta do DMM ao plex.direct, e vem ativado por padrão. No seu roteador, encaminhe a porta 32400 (TCP) para a máquina do rex. Só isso, sem precisar reiniciar nada.
 
-Depois de vinculado, o rex recebe dois nomes da DMM: `<hash>.rex-direct.debridmediamanager.com`, apontando para o IP público da sua casa, e `lan.<hash>.rex-direct.debridmediamanager.com`, apontando para o IP da rede local do rex, com um certificado para os dois. O primeiro certificado leva alguns minutos; o log do rex avisa que está sendo emitido e depois mostra cada nome em uma linha `rex-direct:`. Um novo IP de casa e as renovações do certificado são detectados sozinhos. Uma conta do Plex pode ter até dez nomes rex-direct. Em casa, os apps do Plex, inclusive o app.plex.tv, podem usar o nome `lan.`, que chega ao rex direto pela sua rede, então o encaminhamento de porta só é necessário para quando você estiver fora de casa. No app.plex.tv, permita o acesso a dispositivos na sua rede local quando o Chrome perguntar; senão ele usa o nome público, que precisa do encaminhamento de porta. [O que você deve ver](#what-you-should-see) mostra como verificar os dois nomes.
+Encaminhe apenas essa porta. Qualquer outra coisa que o seu roteador deixe passar, principalmente o Windows Remote Desktop (RDP, porta 3389), também fica aberta para a internet inteira: acesse por Tailscale ou outra VPN.
 
-Se o seu roteador encaminhar uma porta externa diferente para o rex, adicione a chave `REX_DIRECT_PORT=<that port>` como mostra o [passo 1](#step-1-install-rex) para o seu sistema e reinicie o rex. O encaminhamento de porta não abre a API do feed: veja [Mantenha a porta privada](#keep-the-port-private).
+Depois de vinculado, o rex recebe dois nomes do DMM: `<hash>.rex-direct.debridmediamanager.com`, apontando para o IP público da sua casa, e `lan.<hash>.rex-direct.debridmediamanager.com`, apontando para o IP local da máquina do rex, com um certificado para os dois. O primeiro certificado leva alguns minutos; o log do rex avisa que ele está sendo emitido e depois mostra cada nome em uma linha `rex-direct:`. Um novo IP residencial e as renovações de certificado são tratados automaticamente. Uma conta do Plex pode ter até dez nomes rex-direct. Em casa, os apps do Plex, incluindo o app.plex.tv, podem usar o nome `lan.`, que chega ao rex direto pela sua rede, então o encaminhamento de porta só é necessário para quando você estiver fora de casa. No app.plex.tv, permita o acesso a dispositivos na sua rede local quando o Chrome perguntar; caso contrário, ele usa o nome público, que depende do encaminhamento de porta. [O que você deve ver](#what-you-should-see) mostra como verificar os dois nomes.
+
+Se o seu roteador encaminhar para o rex uma porta externa diferente, adicione a chave `REX_DIRECT_PORT=<that port>` conforme o [passo 1](#step-1-install-rex) mostra para o seu sistema e reinicie o rex. O encaminhamento de porta não abre a API do feed: veja [Mantenha a porta privada](#keep-the-port-private).
 
 ### rex-direct sobre IPv6 {#rex-direct-over-ipv6}
 

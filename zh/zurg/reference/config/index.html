@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851593509912">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851667970255">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851593509912" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851667970255" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851593509912" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851667970255" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851593509912" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851593509912" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851667970255" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851667970255" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -536,7 +536,7 @@ providers:
 <p>以下每条指令的名称、类型和值都保持不变。变化的是读取它们的代码，所以同一份配置可能产生不同的结果。这里的内容无需修改，仅供你了解可能出现的情况；如果你不同意其中的做法，再去调整即可。</p>
 <p><strong>每个过滤条目中的所有条件必须同时满足。</strong> 以前这些条件按固定顺序检查，第一个成立的条件就决定该条目是否匹配，而且 <code translate="no" v-pre>has_episodes</code> 会单独决定条目结果，因此同一条目中的 <code translate="no" v-pre>has_episodes</code> 与 <code translate="no" v-pre>tags_match_any</code> 会不分标签地归类所有剧集。现在，包含多个条件的条目需要全部满足。如果某个目录原本依赖于两个条件中任一成立即可匹配，请将它们拆成两个条目，或放在 <code translate="no" v-pre>or:</code> 下。带有 <code translate="no" v-pre>id</code> 的条目仍然由 <code translate="no" v-pre>id</code> 决定，并且在 <code translate="no" v-pre>provider</code> 与 <code translate="no" v-pre>not_provider</code> 之后进行判断。</p>
 <p><strong>筛选器现在可以看到压缩包内部。</strong> <code translate="no" v-pre>any_file_inside_regex</code>、<code translate="no" v-pre>any_file_inside_contains</code>、<code translate="no" v-pre>any_file_inside_size_gte</code>/<code translate="no" v-pre>_lte</code>、它们的 <code translate="no" v-pre>not_</code> 形式、<code translate="no" v-pre>has_episodes</code> 和 <code translate="no" v-pre>is_music</code>,以前只针对压缩包本身进行判断:一个名为 <code translate="no" v-pre>Show.part01.rar</code> 的条目,大小与分卷相同。现在 zurg 列出压缩包后,这些筛选器改为针对其内容进行判断:真实的文件名、真实的文件大小,并且刻意<em>不</em>使用压缩包自身的大小,因为压缩包的大小会盖过其中的所有文件。以前被识别为一个超大文件的整季合集,现在可以匹配 <code translate="no" v-pre>has_episodes</code>;<code translate="no" v-pre>any_file_inside_regex: /\.mkv$/i</code> 以前不匹配的内容现在会匹配,而 <code translate="no" v-pre>any_file_inside_not_regex</code> 以前能通过的内容现在会被排除。另外,如果一个版本的所有文件都是 <code translate="no" v-pre>.rar</code>/<code translate="no" v-pre>.r00</code>/<code translate="no" v-pre>.par2</code>,它现在会进入筛选器处理,而以前会直接被归入 <code translate="no" v-pre>__unplayable__</code>。</p>
-<p>This arrives release by release rather than all at once: it applies only to archives zurg has already listed, and listings written by an older parser are discarded, so a release moves the first time something opens it. If a directory of yours depends on the old reading, express it against the archive name with <code translate="no" v-pre>regex</code>/<code translate="no" v-pre>not_regex</code>, which still match the release name.</p>
+<p>这个功能是逐个发布版本生效的，而不是一次性全部生效。它只作用于 zurg 已经列出的压缩包，由旧版解析器写入的列表会被丢弃，所以一个发布版本要等到有人打开它时才会移动。如果你的某个目录依赖旧的解析方式，请用 <code translate="no" v-pre>regex</code>/<code translate="no" v-pre>not_regex</code> 针对压缩包名称来设置，这两个选项仍然会匹配发布版本的名称。</p>
 <p><strong>标签过滤器不再匹配未能探测的版本。</strong> <code translate="no" v-pre>zurg_*</code> 标签来自 ffprobe。当无法探测任何信息时，所有层级表都会落到最底层，而该版本仍会被打上 <code translate="no" v-pre>zurg_sdr</code>、<code translate="no" v-pre>zurg_very_low_video_bitrate</code>、<code translate="no" v-pre>zurg_very_low_audio_bitrate</code> 和 <code translate="no" v-pre>zurg_0to20mins_duration</code> 标签，这等于描述了一个没有人测量过的文件。现在不再生成这四个标签。如果过滤器中使用了其中任何一个，对于无法探测的版本，其含义就会改变：<code translate="no" v-pre>has_tag</code>、<code translate="no" v-pre>tags_match_all</code> 和 <code translate="no" v-pre>tags_match_any</code> 将不再匹配它们；而值得留意的方向是，<code translate="no" v-pre>not_has_tag</code>、<code translate="no" v-pre>tags_missing_all</code> 和 <code translate="no" v-pre>tags_missing_any</code> <strong>开始</strong>匹配它们。使用其他层级的过滤器不受影响。</p>
 <p><strong><code translate="no" v-pre>added_within_hours</code> / <code translate="no" v-pre>added_within_days</code> / <code translate="no" v-pre>added_after</code> / <code translate="no" v-pre>added_before</code> 会读取重复项的更早时间戳。</strong> 当同一个版本出现多次时，该条目现在会报告最早的添加时间，而不是最先看到的那个时间。这样，一个旧版本的第二个副本就不会再让它看起来像是刚添加的。之前被 <code translate="no" v-pre>recent</code> 类目录保留的版本，现在可能会被移除。</p>
 <p><strong>挂载点会缓存目录列表 12 小时。</strong> <code translate="no" v-pre>check_for_changes_every_secs</code> 以前用于设置 rclone 的 <code translate="no" v-pre>--dir-cache-time</code>,因此默认每 15 秒列表就会过期。现在列表会保留 12 小时,每当库发生变化时 zurg 会显式清除受影响的条目,这样媒体服务器扫描时缓存能保持有效。如需恢复原来的行为,请直接覆盖该设置:<code translate="no" v-pre>rclone_extra_args</code> 的优先级高于任何内置参数,但远程控制、union 和 WebDAV 相关的参数除外,这些参数它会拒绝:</p>

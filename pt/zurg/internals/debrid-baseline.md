@@ -27,7 +27,7 @@ mudanças em relação aos padrões de fábrica são apenas as que o isolamento 
 | `directories` | um `all`, sem filtros | o custo de listagem passa a depender do tamanho da biblioteca |
 | `enable_repair` | `false` | Outro zurg foi carregado com a mesma conta do TorBox, e só uma instância pode reparar uma conta |
 
-Todo o resto fica no padrão de fábrica *de propósito*, incluindo dois que afetam bastante os
+Todo o resto fica no padrão de fábrica *de propósito*, incluindo dois que distorcem para pior os
 números e que são, por si só, descobertas:
 
 - `log_level: DEBUG` — o padrão de fábrica (`pkg/logutil/factory.go`).
@@ -53,7 +53,7 @@ Todos os números são do build `23869fa4` na zen, de 2026-08-19. Latência e th
 
 ### Construção da biblioteca a frio {#cold-library-build}
 
-Esvaziar caches para uma biblioteca compilada. Este é o único número que não é comparável
+De caches vazios até uma biblioteca compilada. Este é o único número que não é comparável
 entre provedores — as contas diferem em duas ordens de grandeza — então leia as colunas por torrent.
 
 | | Real-Debrid | AllDebrid | TorBox |

@@ -430,11 +430,13 @@ No recomendado:
 
 ### rex-direct
 
-rex-direct es la respuesta de DMM a plex.direct, y viene activado por defecto. En tu router, reenvía el puerto 32400 (TCP) a la máquina donde está rex. Eso es todo, sin necesidad de reiniciar nada.
+rex-direct es la respuesta de DMM a plex.direct, y viene activado por defecto. En tu router, redirige el puerto 32400 (TCP) a la máquina de rex. Eso es todo, sin necesidad de reiniciar nada.
 
-Una vez reclamado, DMM le da a rex dos nombres: `<hash>.rex-direct.debridmediamanager.com`, que apunta a la IP pública de tu casa, y `lan.<hash>.rex-direct.debridmediamanager.com`, que apunta a la IP de rex en tu red local, y ambos tienen certificado. El primer certificado tarda unos minutos; el log de rex indica que se está emitiendo y luego muestra cada nombre en una línea `rex-direct:`. Un cambio de IP de tu casa y las renovaciones de certificados se detectan solos. Una misma cuenta de Plex puede tener hasta diez nombres de rex-direct. En casa, las apps de Plex, incluida app.plex.tv, pueden usar el nombre `lan.`, que llega a rex directamente por tu red, así que el reenvío de puerto solo hace falta fuera de casa. En app.plex.tv, permite el acceso a dispositivos de tu red local cuando Chrome lo pida; si no, vuelve al nombre público, que sí necesita el reenvío de puerto. [Lo que deberías ver](#what-you-should-see) comprueba ambos nombres.
+Reenvía solo ese puerto. Cualquier otra cosa que tu router deje entrar, sobre todo el Escritorio remoto de Windows (RDP, puerto 3389), también queda abierta a toda internet: accede a ella a través de Tailscale u otra VPN.
 
-Si tu router reenvía a rex un puerto externo distinto, añade la clave `REX_DIRECT_PORT=<that port>` como indica el [paso 1](#step-1-install-rex) para tu sistema, y reinicia rex. El reenvío de puerto no abre la API del feed: consulta [Mantén el puerto privado](#keep-the-port-private).
+Una vez reclamado, rex recibe dos nombres de DMM: `<hash>.rex-direct.debridmediamanager.com`, apuntando a la IP pública de tu casa, y `lan.<hash>.rex-direct.debridmediamanager.com`, apuntando a la IP de LAN de rex, con un certificado válido para ambos. El primer certificado tarda unos minutos; el log de rex indica que se está emitiendo y luego muestra cada nombre en una línea `rex-direct:`. Una nueva IP de casa y las renovaciones de certificados se detectan solas. Una cuenta de Plex puede tener hasta diez nombres rex-direct. En casa, las apps de Plex, incluida app.plex.tv, pueden usar el nombre `lan.`, que llega a rex directamente por tu red, así que el reenvío de puertos solo hace falta para cuando estés fuera de casa. En app.plex.tv, permite el acceso a los dispositivos de tu red local cuando Chrome lo pida; si no, recurre al nombre público, que necesita el reenvío de puertos. [Qué deberías ver](#what-you-should-see) comprueba ambos nombres.
+
+Si tu router reenvía un puerto externo distinto a rex, añade la clave `REX_DIRECT_PORT=<that port>` como muestra el [paso 1](#step-1-install-rex) para tu sistema y reinicia rex. El reenvío de puerto no abre la API del feed: consulta [Mantén el puerto privado](#keep-the-port-private).
 
 ### rex-direct sobre IPv6 {#rex-direct-over-ipv6}
 
