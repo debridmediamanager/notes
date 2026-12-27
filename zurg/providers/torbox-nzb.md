@@ -95,6 +95,7 @@ The client blocklists the release and searches again.
   button on the dashboard fetches it again by posting its NZB once more, so keep
   the files in `nzbs/`. zurg never re-posts on its own, because TorBox counts
   unattended re-downloads as abuse.
+- **Your own downloads stay.** Since the 28 December 2026 nightly, deleting a release, or its NZB from `nzbs/`, also deletes the download zurg's post made at TorBox. A download of the same NZB that was on the account before stays, and is listed as what it is from then on. zurg lists the account and its queue before each post to tell the two apart. Where it cannot tell, it deletes the download only once that has failed or expired, and one that works stays and keeps its slot or its place on the account until you delete it at TorBox. That is so for NZBs posted by an older zurg, and for a download that waited in TorBox's queue before it started. The log names each one that stays.
 - **A slot per NZB in flight.** A post TorBox is still fetching holds one of
   your plan's active slots. A `torbox` entry on the same key uses the same
   slots for its torrents.

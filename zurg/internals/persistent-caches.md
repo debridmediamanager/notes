@@ -33,7 +33,12 @@ payload offsets are persisted after the first read without eagerly fetching a
 header for every entry during a directory listing.
 
 NZB manifests are checked against the source file's size, nanosecond modification
-time and parser version. `mmap` restores metadata immediately and maps the article
+time and parser version, and against a hash of what the NZB says. Each start reads
+the first and last 16 KiB of every NZB for that, and all of one that has changed in
+any way since (its mode, for example). What an older version saved has no hash. The
+first start parses every NZB once and compares: what was saved is kept, and given a
+hash, unless the message ids there show that it is about another NZB of the same
+size and time. `mmap` restores metadata immediately and maps the article
 index when needed. `resident` loads that index into heap memory. `reparse` restores
 metadata immediately but still parses XML when article references are needed.
 Existing libraries build manifests during their first scan with this version;
@@ -92,9 +97,11 @@ disposable and will be rebuilt when needed.
 New metadata records and byte blobs carry checksums. Damaged records and failed
 cache writes fall back to the source. Article records only enter the disk cache
 after a successful complete fetch, and are written after the article has been
-handed to the read that fetched it, so a read never waits for the cache. A burst
-offering more article writes than run at once drops the extra records instead of
-holding a read up; a dropped record is fetched again when it is next wanted. Article identity includes the NZB revision,
+handed to the read that fetched it, so a read never waits for the cache. In a
+burst the writes wait for each other, not the reads for them. Only when the waiting
+records would hold more than 64 MB of memory, behind a disk slower than the news
+server, are further ones dropped; a dropped record is fetched again when it is next
+wanted. Article identity includes the NZB revision,
 server configuration, file and segment; archive identity includes the current
 source references, sizes, account configuration, password and format version.
 NZB source replacement invalidates archive layouts and decoded bytes as well.

@@ -149,6 +149,8 @@ zurg restore-backup my-backup.zurgbackup
 
 A config already in the directory is left alone. That file carries the tokens the whole library hangs on. Pass `--force-config` to overwrite it.
 
+Run it as the user zurg runs as. The restored files belong to whoever runs the command, and on Linux and macOS the config can be read by its owner only, so a zurg that runs as another user could not start. The command warns when it wrote the config and the folder, or the config that was there, is another user's.
+
 ## Measuring
 
 ### zurg benchmark-my-setup

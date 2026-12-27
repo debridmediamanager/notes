@@ -231,7 +231,9 @@ links, and runs the background jobs.
 
 ### Persistence
 
-Each entry is written to `data/<name>.zurgtorrent` as JSON, and per-torrent
+Each entry is written to `data/<name>.zurgtorrent` as JSON. Two names can make
+one file name ("My Movie" and "My_Movie"); the second is written to
+`data/<hash>+.zurgtorrent` (`dump_names.go`). Per-torrent
 info is cached under `data/info/`. A restart loads from disk and is immediately
 serviceable, then refreshes — which matters because a cold scan is
 rate-limit-bound, not CPU-bound. Torrents that have left the account can be
