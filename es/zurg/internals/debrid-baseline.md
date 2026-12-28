@@ -18,7 +18,7 @@ Lo que sí es comparable entre proveedores es la *forma* del coste: cuántas lla
 
 Cada instancia ejecuta un proveedor, en su propio puerto, con su propio directorio de datos. Las desviaciones de los valores predeterminados incluidos son solo las que exige el aislamiento:
 
-| Setting | Bench | Why |
+| Ajuste | Banco de pruebas | Motivo |
 |---|---|---|
 | `host` / `port` | `127.0.0.1`, 9991-9994 | cuatro instancias en un mismo host |
 | `providers` | uno por instancia | atribuir el coste a un backend |
@@ -51,7 +51,7 @@ Todos los números son del build `23869fa4` en zen, 2026-08-19. La latencia y el
 
 ### Construcción de biblioteca en frío {#cold-library-build}
 
-Vaciar cachés a una biblioteca compilada. Este es el único número que no se puede comparar
+De cachés vacías a una biblioteca compilada. Este es el único número que no se puede comparar
 entre proveedores, porque las cuentas difieren en dos órdenes de magnitud, así que fíjate en
 las columnas por torrent.
 
@@ -102,7 +102,7 @@ Son dos problemas distintos, y ninguno de los dos es "el proveedor andaba inesta
   viene por defecto en 250 y no mantiene unrestrict dentro de lo que Real-Debrid realmente
   permite, así que aproximadamente el 8% del build en frío son rechazos y reintentos.
 - **22 de 23 llamadas a `downloads/delete` devolvieron 404.** La limpieza que debería
-  equilibrar los 3.992 unrestricts no solo es rara, sino que falla cada vez que se ejecuta:
+  equilibrar los 3.992 unrestricts no solo es rara, sino que falla cuando se ejecuta:
   está borrando ids que no existen. Cada unrestrict crea una entrada persistente en la
   lista de downloads de la cuenta, y después de estos escaneos la cuenta de prueba tenía
   **12.469**.
@@ -115,14 +115,14 @@ correlación y no una causa. Vale la pena aclararlo antes de optimizarlo.
 
 ### Reinicio en caliente {#warm-restart}
 
-The cold cost is genuinely one-time.
+El coste en frío es realmente de una sola vez.
 
 | | Real-Debrid | AllDebrid | TorBox |
 |---|---|---|---|
-| Time to compiled | 4.0 s | 1.0 s | 2.0 s |
-| API requests | 17 | 6 | 4 |
-| Network-test requests | 8 | 0 | 0 |
-| Peak RSS | 77 MB | 27 MB | 39 MB |
+| Tiempo hasta compilado | 4.0 s | 1.0 s | 2.0 s |
+| Solicitudes a la API | 17 | 6 | 4 |
+| Solicitudes de prueba de red | 8 | 0 | 0 |
+| RSS máximo | 77 MB | 27 MB | 39 MB |
 
 1,774 s se convierte en 4.0 s, y 7,442 llamadas se convierten en 17.
 
@@ -130,13 +130,13 @@ The cold cost is genuinely one-time.
 
 Diez minutos de una biblioteca cargada sin hacer nada. El ranking lo define lo barato que resulta pedirle cada backend, y es la mejor ilustración de por qué existe `LibraryFingerprinter`.
 
-| | API calls/min | API bytes/min | CPU s / 10 min | Peak RSS | Qué envía |
+| | Llamadas API/min | API bytes/min | CPU s / 10 min | Peak RSS | Qué envía |
 |---|---|---|---|---|---|
 | AllDebrid | **4.0** | **867** | 0.20 | 28 MB | un delta de Live Mode por sondeo, vacío si no hay cambios |
 | TorBox | 7.9 | 43.6 KB | 0.33 | 53 MB | pagina `mylist` — sin delta feed, sin validadores de caché |
 | Real-Debrid | 11.4 | 59.8 KB | 0.43 | 85 MB | `torrents?limit=1` + `activeCount`, más `/downloads` |
 
-Real-Debrid gasta 32 de sus 114 llamadas en volver a listar `/downloads`, la misma lista que la compilación en frío llegó a 12,469 entradas.
+Real-Debrid gasta 32 de sus 114 llamadas en volver a listar `/downloads`, la misma lista que la compilación en frío hizo crecer hasta 12,469 entradas.
 
 Esta tabla también es la razón por la que el conteo se toma a través de un proxy y no desde `log_requests`: 80 de las 114 llamadas inactivas de Real-Debrid son los dos endpoints que `ShouldSkipLogging` suprime, así que el registro habría informado de que su coste en reposo era prácticamente cero.
 
@@ -158,7 +158,7 @@ Un archivo de 7.31 GB, cada lectura en una instancia recién iniciada.
 |---|---|---|---|
 | Apertura en frío, 1 MB | 1.294 s | **0.476 s** | 0.565 s |
 | Tiempo hasta el primer byte, 64 MB | **0.158 s** | 0.203 s | 0.208 s |
-| Scrub, mediana de 8 | 0.343 s | **0.259 s** | 0.356 s |
+| Saltos en la reproducción, mediana de 8 | 0.343 s | **0.259 s** | 0.356 s |
 | Relectura en caliente, 64 MB | 2.065 s | 2.163 s | **1.960 s** |
 | ffprobe | 1.98 s | 1.34 s | **0.99 s** |
 | RSS | 75 MB | **30 MB** | 50 MB |
@@ -246,7 +246,7 @@ en el montaje, pero su directorio está **vacío**. Lo comprobamos con PROPFIND 
 No se soluciona solo. El banco funciona con `enable_repair: false`, y esos releases
 seguían rotos más de una hora y varios reinicios después.
 
-Activar la reparación (el valor por defecto del paquete) sí les hace pasar, pero despacio. Con una pasada
+Activar la reparación (el valor por defecto del paquete) sí los va resolviendo, pero despacio. Con una pasada
 lanzada a mano:
 
 | Tiempo transcurrido | Rotos | En reparación |

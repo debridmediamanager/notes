@@ -1,10 +1,10 @@
 # Lo que te da un patrocinio {#what-a-sponsorship-gives-you}
 
-DMM es gratis. Los patrocinios pagan su alojamiento y mantienen zurg y rex en marcha. Esta página enumera cada ventaja y dónde configurarla.
+DMM y rex son gratuitos. Los patrocinios los mantienen gratuitos y pagan el alojamiento y el desarrollo, incluido zurg. Esta página enumera cada ventaja y dónde configurarla.
 
-Patrocina en [gatekeeper](https://gatekeeper.debridmediamanager.com/). Inicia sesión allí para ver tu clave de API de DMM. **Open DMM with this key** la vincula en ese navegador. Añade la misma clave en los otros servicios que la pidan. Mantenla privada porque funciona como una contraseña.
+Hazte patrocinador en [gatekeeper](https://gatekeeper.debridmediamanager.com/). Inicia sesión allí para ver tu clave de API de DMM. **Open DMM with this key** la vincula en ese navegador. Añade la misma clave en los demás servicios que la pidan. Mantenla en privado, porque funciona como una contraseña.
 
-Las ventajas siguen al patrocinio. Cuando termina, DMM las deja de dar en la siguiente petición. Los plugins de Jellyfin y Emby que ya instalaste siguen funcionando, pero las nuevas descargas y actualizaciones se detienen. Gatekeeper revoca el acceso a zurg y el rol de Discord en su siguiente comprobación. **Reset key** detiene la clave antigua en todas partes a la vez.
+Las ventajas siguen al patrocinio. Cuando este termina, DMM deja de aplicarlas en la siguiente petición. Los plugins de Jellyfin y Emby que ya tengas instalados siguen funcionando, pero las nuevas descargas y actualizaciones se detienen. Gatekeeper revoca el acceso a zurg y el rol de Discord en su siguiente comprobación. **Reset key** deja sin efecto la clave antigua en todas partes a la vez.
 
 ## zurg
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851721244211">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817071053">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851721244211" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851817071053" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851721244211" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817071053" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851721244211" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817071053" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -595,7 +595,7 @@
 <li><strong><code translate="no" v-pre>ListIncludesFiles</code></strong>: la lista de torrents ya trae el detalle de cada archivo. Convierte un escaneo en frío de la biblioteca de una llamada a la API por torrent en una sola llamada en total. Es la diferencia más costosa entre backends.</li>
 <li><strong><code translate="no" v-pre>StoredLinksCanRot</code></strong>: un enlace guardado puede morir mientras el torrent sigue pareciendo sano, así que hay que comprobar los enlaces. Es una propiedad de Real-Debrid y además muy costosa. En un backend que genera las URLs bajo demanda no hay nada que comprobar, y saltarse esa pasada es la diferencia entre que un escaneo sea gratis o que active un bloqueo de toda la cuenta.</li>
 </ul>
-<p>El resto (<code translate="no" v-pre>ServesLinksLocally</code>, <code translate="no" v-pre>MaxActiveSlots</code>, <code translate="no" v-pre>MaxConcurrentRequests</code>, <code translate="no" v-pre>AddsPerHour</code>, <code translate="no" v-pre>ContentExpires</code>, <code translate="no" v-pre>SupportsFileSelection</code>) lo declaran todos los backends y lo leen los códigos genéricos. El valor cero es deliberadamente la lectura más conservadora, así que un proveedor que olvide un campo recibe un comportamiento cauto en lugar de una avalancha de peticiones. Y un proveedor que zurg no pueda resolver del todo cae en <code translate="no" v-pre>unknownProviderCaps</code> en <code translate="no" v-pre>internal/torrent/providers.go</code>, que enuncia esa respuesta cauta una sola vez en lugar de en cada punto de llamada.</p>
+<p>El resto (<code translate="no" v-pre>ServesLinksLocally</code>, <code translate="no" v-pre>MaxActiveSlots</code>, <code translate="no" v-pre>MaxConcurrentRequests</code>, <code translate="no" v-pre>AddsPerHour</code>, <code translate="no" v-pre>ContentExpires</code>, <code translate="no" v-pre>SupportsFileSelection</code>) lo declaran todos los backends y lo leen los códigos genéricos. El valor cero es deliberadamente la lectura más conservadora, así que un proveedor que olvide un campo recibe un comportamiento cauto en lugar de una avalancha de peticiones. Y un proveedor que zurg no pueda resolver en absoluto cae en <code translate="no" v-pre>unknownProviderCaps</code> en <code translate="no" v-pre>internal/torrent/providers.go</code>, que enuncia esa respuesta cauta una sola vez en lugar de en cada punto de llamada.</p>
 <p>Hay una tercera forma que ninguna de las dos banderas expresa: la lista de AllDebrid no trae archivos, pero su endpoint por torrent acepta un <em>lote</em> de ids. Eso se maneja dentro del proveedor en lugar de con una capacidad, porque solo cambia cómo el proveedor gasta sus propias peticiones. El refresco genérico sigue pidiendo un torrent a la vez y no necesita saber nada de ello.</p>
 <h3 id="set">Set</h3>
 <p><code translate="no" v-pre>Set</code> es cada proveedor configurado, en el orden del config, y es lo que el torrent manager, los handlers y el dashboard usan en lugar de cualquier cliente concreto. Hay dos patrones de acceso que importan: <strong>fan-out</strong>, donde una operación se ejecuta contra todas las cuentas (por ejemplo, un refresh de la biblioteca), y <strong>dispatch</strong>, donde una operación debe llegar a la única cuenta que es dueña de un torrent (delete, resolve, repair). También guarda el estado de salud/disponibilidad de las cuentas.</p>
@@ -675,7 +675,7 @@ el contrato real de la interfaz es <em>&quot;responder un GET por rango con byte
 <h3 id="torrent-vs-torrentcopy">Torrent vs TorrentCopy</h3>
 <p>Un release puede vivir en más de una cuenta. zurg lo muestra una sola vez. La división:</p>
 <ul>
-<li><strong>Los datos del contenido pertenecen a la entrada</strong> (<code translate="no" v-pre>Torrent</code>): nombre, hash, qué archivos existen, etiquetas, id de IMDB, rename.</li>
+<li><strong>Los datos del contenido pertenecen a la entrada</strong> (<code translate="no" v-pre>Torrent</code>): nombre, hash, qué archivos existen, etiquetas, id de IMDB, renombrado.</li>
 <li><strong>Los datos de la cuenta pertenecen a una copia</strong> (<code translate="no" v-pre>TorrentCopy</code>): los ids de torrent que generó esa cuenta, los enlaces que entrega, su propio estado de rotura y sus contadores de reintentos.</li>
 </ul>
 <p>Los ids de archivo, en particular, son por cuenta: Real-Debrid numera los archivos dentro de un torrent y marca un subconjunto como seleccionado; TorBox lista solo lo que descargó y los numera a su manera. Por eso <code translate="no" v-pre>FileSource</code> guarda <code translate="no" v-pre>FileID</code> por proveedor. Repair construye su selección a partir de los ids de la copia que está reparando; si lees el id de la cuenta equivocada, vuelves a añadir los archivos equivocados.</p>
@@ -684,7 +684,7 @@ el contrato real de la interfaz es <em>&quot;responder un GET por rango con byte
 <p><code translate="no" v-pre>GetKey</code> es el nombre de un torrent en la biblioteca virtual: su entrada de directorio, su nombre de archivo <code translate="no" v-pre>.zurgtorrent</code> y el identificador que usa cada búsqueda. Se <strong>recalcula en cada búsqueda y nunca se guarda</strong>, lo que descarta resolver los choques de nombres comprobando qué ya está en uso: la respuesta cambiaría según cambiara la biblioteca, y un torrent dejaría de encontrarse con el nombre con el que se había registrado.</p>
 <p>El único sufijo es para el caso menos frecuente en que dos <em>versiones distintas</em> comparten nombre, y es una etiqueta del propio hash del contenido, tan pura como el propio nombre. La marca que lo activa la decide el proceso de actualización, que puede ver toda la biblioteca, y se guarda en el torrent.</p>
 <h3 id="background-jobs">Trabajos en segundo plano</h3>
-<retype-table copy-text="| Job | File | What it does |
+<retype-table copy-text="| Job | Archivo | Qué hace |
 |---|---|---|
 | Refresh | `refresh.go` | Consulta cada cuenta, combina las instancias listadas en entradas, obtiene la información de las nuevas, asigna los directorios y depura. Usa una consulta barata de un solo elemento como comprobación de cambios entre consultas completas. |
 | Repair | `repair.go` | Encuentra y arregla torrents rotos. |
@@ -695,8 +695,8 @@ el contrato real de la interfaz es <em>&quot;responder un GET por rango con byte
 <thead>
 <tr>
 <th>Job</th>
-<th>File</th>
-<th>What it does</th>
+<th>Archivo</th>
+<th>Qué hace</th>
 </tr>
 </thead>
 <tbody>
@@ -734,7 +734,7 @@ config desde el panel, el cambio se aplica sin reiniciar. Las marcas de tiempo d
 <li><strong>Volver a descargar los archivos rotos</strong> — volver a seleccionar solo lo que está roto.</li>
 <li><strong>Reinsertar</strong> — volver a añadir el magnet y recoger enlaces nuevos.</li>
 <li><strong>Archivar</strong> — último recurso para las releases que no se pueden recuperar.</li>
-<li><strong>Ofrecérselo a una cuenta que no lo tiene</strong> (<code translate="no" v-pre>repair_across_accounts.go</code>) — los servicios mantienen cachés independientes, así que una release que una cuenta ha purgado, o que rechaza por nombre de archivo, puede estar en caché en otra. Cuando ninguna cuenta que tiene la release puede arreglarla, se pregunta en orden a las cuentas configuradas que no la tienen, y la primera que ya tiene el hash se la queda; el listado que viene después la une a la entrada como segunda copia por la vía normal <code translate="no" v-pre>absorbCopy</code>, que borra el veredicto de la entrada por sí misma. Siempre solo en caché, mediante <code translate="no" v-pre>AddIfCached</code> y nunca mediante <code translate="no" v-pre>restrict_repair_to_cached</code> — una adición que la cuenta tendría que descargar se retira y se borra de nuevo, así que esto es una reparación y nunca una nueva descarga. Una cuenta que no responde se aplaza de un día a unas dos semanas, y un barrido hace como mucho diez ofertas, que es lo que hace asumible ejecutarlo sin que nadie lo pida sobre una biblioteca de releases condenadas.</li>
+<li><strong>Ofrecérselo a una cuenta que no lo tiene</strong> (<code translate="no" v-pre>repair_across_accounts.go</code>) — los servicios mantienen cachés independientes, así que una release que una cuenta ha purgado, o que rechaza por nombre de archivo, puede estar en caché en otra. Cuando ninguna cuenta que tiene la release puede arreglarla, se pregunta en orden a las cuentas configuradas que no la tienen, y la primera que ya tiene el hash se la queda; el listado que viene después la une a la entrada como segunda copia por la vía normal <code translate="no" v-pre>absorbCopy</code>, que borra el veredicto de la entrada por sí misma. Siempre solo en caché, mediante <code translate="no" v-pre>AddIfCached</code> y nunca mediante <code translate="no" v-pre>restrict_repair_to_cached</code> — una adición que la cuenta tendría que descargar se retira y se borra de nuevo, así que esto es una reparación y nunca una nueva descarga. Una cuenta que responde que no se aplaza de un día a unas dos semanas, y un barrido hace como mucho diez ofertas, que es lo que hace asumible ejecutarlo sin que nadie lo pida sobre una biblioteca de releases condenadas.</li>
 </ol>
 <p>Alrededor de eso: backoff exponencial, techos de reintentos por copia (<code translate="no" v-pre>RepairCycles</code>, <code translate="no" v-pre>AssignRetries</code>, persistidos para que los techos sobrevivan a los reinicios), puertas de presupuesto de adiciones por hora desde <code translate="no" v-pre>Capabilities.AddsPerHour</code>, comprobaciones de slots activos, deduplicación mediante una cola respaldada por un set, y una heurística a nivel de barrido que lee una ráfaga de fallos de hoster no disponible como una sola caída del proveedor en lugar de N torrents rotos. Los veredictos de no reparable se registran por copia y solo se propagan a la entrada cuando <em>todas</em> las copias tienen uno — un error permanente de Real-Debrid no dice nada sobre la copia de TorBox.</p>
 <p>Un operador puede forzar una reparación a mano; el estado de forzado vive en el torrent y no en el contexto, porque una petición que llega a mitad de barrido se deja en la cola y se recoge más tarde con el contexto propio del barrido. El botón también llega al paso 5, y en ese orden: primero borra todos los veredictos de la release, así que la cuenta que la tiene se reintenta exactamente como antes, y la oferta solo sigue si ese intento falla. Como borra esos veredictos, un torrent señalado es elegible cuando el barrido recoge sus entradas condenadas, y solo vuelve a condenarse por la reparación que acaba de ejecutarse, así que se recoge después de esa reparación y no en el bucle; si no, la única vía con alguien esperando sería la única que nunca ofrece.</p>
@@ -759,7 +759,7 @@ config desde el panel, el cambio se aplica sin reiniciar. Las marcas de tiempo d
 <li>Pausas breves durante una ventana de límite de tasa en lugar de devolver error. Si las lecturas dan error durante el enfriamiento corto, una cuenta limitada se convierte en una tormenta de errores a través del VFS de rclone: esperas bloqueadas, lectores en estado D, un servidor multimedia colgado. Por eso, retener la lectura es la opción más barata. Las clases de enfriamiento más largas siguen fallando rápido.</li>
 <li>Contabilidad de ancho de banda por token, con los contadores reiniciados a medianoche CET para coincidir con el reinicio diario de tráfico de Real-Debrid.</li>
 </ul>
-<h3 id="archives">Archivos</h3>
+<h3 id="archives">Archivos comprimidos</h3>
 <p><code translate="no" v-pre>internal/rarstream</code> analiza las cabeceras RAR4, RAR5 y ZIP mediante peticiones de rango de bytes (HTTP 206), construye un mapa de fragmentos entre volúmenes y reconstruye el contenido de un solo archivo sobre la marcha. <strong>Sin descompresión</strong>: solo se admiten datos almacenados, que es lo que usan los releases scene. <code translate="no" v-pre>VolumeKey</code> e <code translate="no" v-pre>IsVolume</code> normalizan las muchas convenciones de nombres de partes múltiples (<code translate="no" v-pre>.part001.rar</code>, <code translate="no" v-pre>.r00</code>, <code translate="no" v-pre>.rar</code>) que <code translate="no" v-pre>dav</code> y <code translate="no" v-pre>htmlindex</code> usan para agrupar los volúmenes en una sola entrada. Los listados se guardan en caché en el torrent y se marcan con el <code translate="no" v-pre>ListingVersion</code> del analizador, así que un listado generado por otro analizador se descarta en lugar de servirse.</p>
 <h3 id="strm">STRM</h3>
 <p><code translate="no" v-pre>internal/strmlink</code> codifica y firma la URL que contiene un <code translate="no" v-pre>.strm</code>. El esquema solo para Real-Debrid al que sustituye era seguro por casualidad: la URL contenía el código de descarga de 13 caracteres de RD, así que tenerla <em>era</em> la prueba de autorización. Otros backends direccionan los archivos con ids fácilmente enumerables (<code translate="no" v-pre>torbox://17/3</code>), así que con la misma forma cualquiera que pudiera llegar al puerto podría generar URLs del CDN para la cuenta o gastar sus conexiones a servidores Usenet. Un HMAC sobre un secreto guardado en <code translate="no" v-pre>data/strm_secret</code> evita eso: un token que zurg no escribió no se resuelve. El secreto debe sobrevivir al proceso: cada <code translate="no" v-pre>.strm</code> ya escrito seguirá siendo válido solo mientras lo siga siendo su clave de firma.</p>

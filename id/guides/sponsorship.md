@@ -1,10 +1,10 @@
 # Apa yang didapat dari sponsor {#what-a-sponsorship-gives-you}
 
-DMM itu gratis. Sponsor yang membayar hosting-nya dan menjaga zurg serta rex tetap jalan. Halaman ini mencantumkan semua perk dan tempat mengaturnya.
+DMM dan rex gratis. Sponsor membantu menjaga keduanya tetap gratis dan membiayai hosting serta pengembangan, termasuk zurg. Halaman ini mencantumkan setiap keuntungan dan tempat mengaturnya.
 
-Jadi sponsor di [gatekeeper](https://gatekeeper.debridmediamanager.com/). Login di sana untuk melihat API key DMM kamu. **Open DMM with this key** akan menghubungkannya di browser itu. Masukkan key yang sama di layanan lain yang memintanya. Jaga kerahasiaannya karena fungsinya seperti password.
+Jadi sponsor di [gatekeeper](https://gatekeeper.debridmediamanager.com/). Masuk di sana untuk melihat DMM API key Anda. **Open DMM with this key** menautkannya di browser tersebut. Tambahkan key yang sama di layanan lain yang memintanya. Jaga kerahasiaannya karena fungsinya seperti kata sandi.
 
-Perk mengikuti sponsorship. Saat sponsorship berakhir, DMM menghentikan perk-nya pada request berikutnya. Plugin Jellyfin dan Emby yang sudah kamu pasang tetap berfungsi, tetapi download baru dan update akan berhenti. Gatekeeper mencabut akses zurg dan role Discord pada pengecekan berikutnya. **Reset key** langsung menghentikan key lama di semua tempat sekaligus.
+Keuntungan mengikuti sponsorship. Saat sponsorship berakhir, DMM menghentikan keuntungan tersebut pada permintaan berikutnya. Plugin Jellyfin dan Emby yang sudah terpasang tetap berfungsi, tetapi unduhan dan pembaruan baru berhenti. Gatekeeper mencabut akses zurg dan peran Discord pada pemeriksaan berikutnya. **Reset key** menghentikan key lama di semua tempat sekaligus.
 
 ## zurg
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851721283152">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817127192">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851721283152" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851817127192" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851721283152" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817127192" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851721283152" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851721283152" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817127192" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851817127192" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -464,7 +464,7 @@
 | `host` / `port` | `127.0.0.1`, 9991-9994 | 1つのホストで4つのインスタンスを動かすため |
 | `providers` | インスタンスごとに1つ | コストをバックエンドごとに分けて把握するため |
 | `rclone_enabled` | `false` | 計測はHTTP経由で行い、FUSEは使わないため |
-| `directories` | `all` を1つだけ、フィルターなし | 一覧取得のコストがライブラリのサイズに比例するようにするため |
+| `directories` | `all` を1つだけ、フィルターなし | 一覧取得のコストがライブラリのサイズに応じて決まるようにするため |
 | `enable_repair` | `false` | 同じTorBoxアカウントに別の zurg が読み込まれていて、1つのアカウントを修復できるのは1インスタンスだけだから |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -494,7 +494,7 @@
 <tr>
 <td><code translate="no" v-pre>directories</code></td>
 <td><code translate="no" v-pre>all</code> を1つだけ、フィルターなし</td>
-<td>一覧取得のコストがライブラリのサイズに比例するようにするため</td>
+<td>一覧取得のコストがライブラリのサイズに応じて決まるようにするため</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>enable_repair</code></td>
@@ -505,7 +505,7 @@
 </table>
 </div>
 </retype-table>
-<p>それ以外の設定は、あえて出荷時のデフォルトのままにしています。そのうち2つは結果に大きく影響するので、それ自体が検証結果のひとつです。</p>
+<p>それ以外の設定は、あえて出荷時のデフォルトのままにしています。そのうち2つは結果に悪い影響を与えるもので、それ自体も検証結果のひとつです。</p>
 <ul>
 <li><code translate="no" v-pre>log_level: DEBUG</code> — 出荷時のデフォルト (<code translate="no" v-pre>pkg/logutil/factory.go</code>)。</li>
 <li><code translate="no" v-pre>torrents_rate_limit_per_minute: 75</code> — 出荷時のデフォルトで、コールドな Real-Debrid ビルドでボトルネックになる制約です。</li>
@@ -701,7 +701,7 @@
 <p>問題は2つあって、どちらも「プロバイダーが不安定だった」が原因ではありません。</p>
 <ul>
 <li><strong>589件のレート制限による拒否</strong>。すべて <code translate="no" v-pre>unrestrict/link</code> で起きています。<code translate="no" v-pre>api_rate_limit_per_minute</code> のデフォルトは 250 ですが、これでは unrestrict を Real-Debrid が実際に許す上限の内側に収められません。そのため、キャッシュなしの初回ビルドの約 8% が拒否とリトライになっています。</li>
-<li><strong>23件の <code translate="no" v-pre>downloads/delete</code> 呼び出しのうち22件が 404 を返しました</strong>。3,992件の unrestrict とバランスを取るはずのクリーンアップが、稀に失敗するのではなく、実行されるたびに失敗しています。存在しない ID を削除しようとしているのです。unrestrict のたびにアカウントの downloads リストに永続的なエントリが作られ、今回のスキャン後にテスト用アカウントには <strong>12,469</strong> 件ありました。</li>
+<li><strong>23件の <code translate="no" v-pre>downloads/delete</code> 呼び出しのうち22件が 404 を返しました</strong>。3,992件の unrestrict とバランスを取るはずのクリーンアップが、めったに実行されないだけでなく、実行されても失敗しています。存在しない ID を削除しようとしているのです。unrestrict のたびにアカウントの downloads リストに永続的なエントリが作られ、今回のスキャン後にテスト用アカウントには <strong>12,469</strong> 件ありました。</li>
 </ul>
 <p>1回目と2回目で動いた数値が1つあり、まだ説明がついていません。<code translate="no" v-pre>*.download.real-debrid.com</code> への HEAD プローブ数は、1回目のビルドが 88 件、2回目が <strong>3,426</strong> 件でした（ほぼトレントごとに1件）。downloads リストが増えたことと相関していて、2回目は <code translate="no" v-pre>/downloads</code> の取得回数も1回目の1回に対して8回でした。ただ、これは相関であって原因ではありません。最適化する前に、ここをはっきりさせておく価値があります。</p>
 <h3 id="warm-restart">ウォームリスタート</h3>
@@ -807,9 +807,9 @@
 <p>どのライブラリのサイズでも、ボトルネックになる箇所はありません。</p>
 <retype-table copy-text="| | Real-Debrid (3,312) | AllDebrid (14) | TorBox (479) |
 |---|---|---|---|
-| PROPFIND whole library, Depth 1 | 26 ms / 1.17 MB | 1 ms / 5.1 KB | 7 ms / 172 KB |
-| HTML index | 14 ms / 645 KB | 1 ms / 2.4 KB | 3 ms / 90 KB |
-| PROPFIND one release, Depth 1 | 1 ms | 11 ms | 3 ms |">
+| PROPFIND（ライブラリ全体、Depth 1） | 26 ms / 1.17 MB | 1 ms / 5.1 KB | 7 ms / 172 KB |
+| HTML インデックス | 14 ms / 645 KB | 1 ms / 2.4 KB | 3 ms / 90 KB |
+| PROPFIND（1 リリース、Depth 1） | 1 ms | 11 ms | 3 ms |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -822,19 +822,19 @@
 </thead>
 <tbody>
 <tr>
-<td>PROPFIND whole library, Depth 1</td>
+<td>PROPFIND（ライブラリ全体、Depth 1）</td>
 <td>26 ms / 1.17 MB</td>
 <td>1 ms / 5.1 KB</td>
 <td>7 ms / 172 KB</td>
 </tr>
 <tr>
-<td>HTML index</td>
+<td>HTML インデックス</td>
 <td>14 ms / 645 KB</td>
 <td>1 ms / 2.4 KB</td>
 <td>3 ms / 90 KB</td>
 </tr>
 <tr>
-<td>PROPFIND one release, Depth 1</td>
+<td>PROPFIND（1 リリース、Depth 1）</td>
 <td>1 ms</td>
 <td>11 ms</td>
 <td>3 ms</td>
@@ -849,7 +849,7 @@
 |---|---|---|---|
 | コールドオープン、1 MB | 1.294 s | **0.476 s** | 0.565 s |
 | 最初のバイトまでの時間、64 MB | **0.158 s** | 0.203 s | 0.208 s |
-| Scrub、8回の中央値 | 0.343 s | **0.259 s** | 0.356 s |
+| スクラブ(シーク)、8回の中央値 | 0.343 s | **0.259 s** | 0.356 s |
 | ウォーム再読み込み、64 MB | 2.065 s | 2.163 s | **1.960 s** |
 | ffprobe | 1.98 s | 1.34 s | **0.99 s** |
 | RSS | 75 MB | **30 MB** | 50 MB |">
@@ -877,7 +877,7 @@
 <td>0.208 s</td>
 </tr>
 <tr>
-<td>Scrub、8回の中央値</td>
+<td>スクラブ(シーク)、8回の中央値</td>
 <td>0.343 s</td>
 <td><strong>0.259 s</strong></td>
 <td>0.356 s</td>
@@ -1036,7 +1036,7 @@ Usenetのパスでは、同じ読み込みの2回目は512 MBのLRUから0.05〜
 </table>
 </div>
 </retype-table>
-<p>プロバイダーの数値と zurg の数値は計測したタイミングが違うため、差し引いた値はあくまで目安です。正確な値ではありません。ただ、2 回のテストで同じ傾向が出ています。AllDebrid と TorBox は、プロバイダー自体のコストに対してほぼ上乗せがありません。一方 Real-Debrid は 0.75～0.89 秒上乗せされています。まず狙うべきは、この差がいちばんはっきりした点です。</p>
+<p>プロバイダーの数値と zurg の数値は計測したタイミングが違うため、差し引いた値はあくまで目安です。正確な値ではありません。ただ、2 回のテストで同じ傾向が出ています。AllDebrid と TorBox は、プロバイダー自体のコストに対してほぼ上乗せがありません。一方 Real-Debrid は 0.75～0.89 秒上乗せされています。この差こそが、狙うべき対象としていちばんはっきりしたものです。</p>
 <h3 id="all-three-providers-in-one-instance">1 つのインスタンスで 3 プロバイダーすべて</h3>
 <p>統合されたインスタンスには、すべてのアカウントが一度に含まれています。コーパスは意図的に3つすべてに配置してあるので、1つのリリースが複数のアカウントに保持されているケースもテストできます。</p>
 <retype-table copy-text="| | Real-Debrid 単独 | 3 アカウント統合 |
@@ -1127,9 +1127,9 @@ Usenetのパスでは、同じ読み込みの2回目は512 MBのLRUから0.05〜
 <p><code translate="no" v-pre>ca/outage.py</code> は、コンテンツへのリクエストはそのまま通しつつ、すべてのプロバイダー API 呼び出しに 503 を返すようにします。そのうえで zurg をこの状態に向けて起動します。</p>
 <retype-table copy-text="| | 障害前に読み込み | 障害中のライブラリ構築 | 障害中の読み込み |
 |---|---|---|---|
-| Real-Debrid | 206, 1.60 s | never (180 s) | 120 s でタイムアウト |
-| AllDebrid | 206, 0.44 s | never (180 s) | 120 s でタイムアウト |
-| TorBox | 206, 1.53 s | never (180 s) | 400, 0.035 s |">
+| Real-Debrid | 206, 1.60 s | 完了せず (180 s) | 120 s でタイムアウト |
+| AllDebrid | 206, 0.44 s | 完了せず (180 s) | 120 s でタイムアウト |
+| TorBox | 206, 1.53 s | 完了せず (180 s) | 400, 0.035 s |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1144,19 +1144,19 @@ Usenetのパスでは、同じ読み込みの2回目は512 MBのLRUから0.05〜
 <tr>
 <td>Real-Debrid</td>
 <td>206, 1.60 s</td>
-<td>never (180 s)</td>
+<td>完了せず (180 s)</td>
 <td>120 s でタイムアウト</td>
 </tr>
 <tr>
 <td>AllDebrid</td>
 <td>206, 0.44 s</td>
-<td>never (180 s)</td>
+<td>完了せず (180 s)</td>
 <td>120 s でタイムアウト</td>
 </tr>
 <tr>
 <td>TorBox</td>
 <td>206, 1.53 s</td>
-<td>never (180 s)</td>
+<td>完了せず (180 s)</td>
 <td>400, 0.035 s</td>
 </tr>
 </tbody>
@@ -1164,12 +1164,12 @@ Usenetのパスでは、同じ読み込みの2回目は512 MBのLRUから0.05〜
 </div>
 </retype-table>
 <p><strong>プロバイダーがダウンしている間に zurg を起動すると、空のマウントができてしまいます。</strong> 運用上いちばん重要なのがこのシナリオです。Real-Debrid の 503 が続いている最中にホストが再起動する、というケースがこれにあたります。8 月に <code translate="no" v-pre>fun</code> で数万件もの Plex アイテムを消してしまったのも、まさにこの状態でした。スキャン中に一時的にマウントが空になると、「ファイルがすべて削除された」と見えてしまったのです。これを防ぐ仕組みは zurg ではなく Plex 側にあります（<code translate="no" v-pre>autoEmptyTrash 0</code>）。</p>
-<p>Real-Debrid と AllDebrid は、失敗を即座に返すのではなく、リーダー自身のタイムアウトが切れるまで待たされます。TorBox は 35 ms で応答を返します。</p>
+<p>Real-Debrid と AllDebrid ではさらに、失敗を即座に返すのではなく、リーダーが自身のタイムアウトが切れるまで待たされます。TorBox は 35 ms で応答を返します。</p>
 <h3 id="a-transient-503-leaves-releases-as-empty-folders">一時的な 503 でリリースが空のフォルダーとして残る</h3>
 <p>これは、実行結果で最も明確な欠陥です。しかも偶然見つかりました。</p>
 <p>Real-Debrid のコールドビルドで扱った 3,316 件の torrent のうち、<strong>85 件のレスポンスが 503</strong> になり、<strong>84 件が <code translate="no" v-pre>broken_torrent</code></strong> で終わりました。この状態のリリースはマウントには表示されたままですが、ディレクトリは<strong>空</strong>です。2 件を PROPFIND で確認したところ、保存されたレコードには 10 件と 3 件の選択済みファイルがあるのに、どちらも何も返しませんでした。</p>
 <p>これは自然には解消しません。ベンチマークは <code translate="no" v-pre>enable_repair: false</code> で動かしていて、そのリリースは 1 時間以上、再起動を何回か挟んでも壊れたままでした。</p>
-<p>修復（repair）をオンにすると、shipped のデフォルトでもあり、壊れたものを処理はしてくれます。ただし遅いです。手動で修復パスを起動したときの推移は次のとおりです。</p>
+<p>修復（repair）をオンにすると、出荷時のデフォルトでもあり、壊れたものを処理はしてくれます。ただし遅いです。手動で修復パスを起動したときの推移は次のとおりです。</p>
 <retype-table copy-text="| Elapsed | Broken | Under repair |
 |---|---|---|
 | 0 min | 85 | 0 |
@@ -1212,7 +1212,7 @@ Usenetのパスでは、同じ読み込みの2回目は512 MBのLRUから0.05〜
 </ul>
 <p>TorBox ではさらに厄介です。<code translate="no" v-pre>StoredLinksCanRot: false</code> を報告するため、refresh がリンクを再検証することはありません。修復を使う以外に、壊れた状態を解消する経路がないのです。障害テストで壊れ扱いになった TorBox のリリースは 1 件でしたが、68 分と何度かの再起動を経ても壊れたままでした。その間、プロバイダ側では <code translate="no" v-pre>cached</code>、<code translate="no" v-pre>download_present</code>、ファイル 1 個、7.31 GB と報告されていました。</p>
 <h3 id="read-integrity">読み取りの整合性</h3>
-<p>ファーストスループットの実行で、AllDebrid の読み取りが1回、268,435,456 バイトの範囲に対して 263,798,425 バイトしか返しませんでした。ステータスは 206 で、エラーはありませんでした。<strong>再現はしませんでした</strong>。Real-Debrid と AllDebrid のそれぞれで8回ずつ繰り返しましたが、毎回、範囲全体が返ってきました。これは一度きりの現象として記録し、不具合とは見なしていません。ただ、今後も注意して見ておく価値はあります。</p>
+<p>最初のスループット計測で、AllDebrid の読み取りが1回、268,435,456 バイトの範囲に対して 263,798,425 バイトしか返しませんでした。ステータスは 206 で、エラーはありませんでした。<strong>再現はしませんでした</strong>。Real-Debrid と AllDebrid のそれぞれで8回ずつ繰り返しましたが、毎回、範囲全体が返ってきました。これは一度きりの現象として記録し、不具合とは見なしていません。ただ、今後も注意して見ておく価値はあります。</p>
 <h2 id="under-plexs-load">Plex の負荷時</h2>
 <p>ここまでの測定は、一度に1つだけ読み込む前提でした。でも実際のメディアサーバーは、そういう動き方をしません。
 Plex はスキャンを行い、数千ものファイルをそれぞれ少しずつ読みます。同時に Plex はストリーミングも行い、この2つは重なります。これらのフェーズでは、両方が同時に動いている状態でマウントを測定しています。</p>
@@ -1321,7 +1321,7 @@ Plex はスキャンを行い、数千ものファイルをそれぞれ少しず
 </table>
 </div>
 </retype-table>
-<p><strong>AllDebrid は、4 つの別ファイルを同時に読むと読み込みを完了できなくなります。</strong> データ自体は流れていて、合計速度は提供元の上限のままです。ただし個々のストリームは終わらず、8 と 12 では中央値が 0 になり、TTFB の中央値は 3 秒を超えます。他のプロバイダーは 12 まで問題ありませんが、12 では 4 つすべてで 1〜2 本ずつ失敗します。</p>
+<p><strong>AllDebrid は、4 つの別ファイルを同時に読むと読み込みを完了できなくなります。</strong> データ自体は流れていて、合計速度はホストの上限のままです。ただし個々のストリームは終わらず、8 と 12 ではストリームごとの中央値が 0 になり、TTFB の中央値は 3 秒を超えます。他のプロバイダーは 12 まで問題ありませんが、12 では 4 つすべてで 1〜2 本ずつ失敗します。</p>
 <blockquote>
 <p><strong>2026-08-23 に撤回。これはプロバイダーの同時接続数の上限ではありません。</strong>
 zurg 経由で全速力で試すのではなく、再生ビットレートを制限して API に直接テストし直したところ、AllDebrid は <strong>4/8/12/16/24 の同時別リンクを 100%</strong> 解決でき、<strong>24/24</strong> のライブストリームを維持できました。上記の失敗は、<strong>経路が null に向けられていた AllDebrid CDN ホスト 3 つ</strong>が原因でした。
@@ -1426,7 +1426,7 @@ zurg 経由で全速力で試すのではなく、再生ビットレートを制
 </div>
 </retype-table>
 <p>プロバイダーごとの列は、ストリームごとの中央値（MB/s）です。</p>
-<p>異なるアカウントへの読み取りは、確かに並列で動きます。ただ、それぞれが同じ 76 MB/s のホスト上限に達します。これは、1 つのプロバイダーだけでも到達できる上限です。<strong>このホストでは、バックエンドを混ぜても帯域幅は増えません。</strong> 他の環境で増えるかどうかは、1 つのプロバイダーが埋めきれないほど太い回線があるかどうかにかかっています。zen にはそこまでの回線はありません。混ぜることで得られるのは可用性です。ただし、その効果も一部だけです。詳しくは下のフェイルオーバーの節を見てください。</p>
+<p>異なるアカウントへの読み取りは、確かに並列で動きます。ただ、合計では同じ 76 MB/s のホスト上限に行き着きます。これは、1 つのプロバイダーだけでも到達できる上限です。<strong>このホストでは、バックエンドを混ぜても帯域幅は増えません。</strong> 他の環境で増えるかどうかは、1 つのプロバイダーが埋めきれないほど太い回線があるかどうかにかかっています。zen にはそこまでの回線はありません。混ぜることで得られるのは可用性です。ただし、その効果も一部だけです。詳しくは下のフェイルオーバーの節を見てください。</p>
 <p>繰り返し起きている失敗は 1 つだけです。AllDebrid の 1 ファイルで、CDN のホスト名 <code translate="no" v-pre>l4m5n6.debrid.it</code> が <strong>0.0.0.0</strong> に解決されます。これは zurg の問題ではなく、AllDebrid が無効なリンクを返しているためです。ただ、zurg は 3 回リトライするのに約 4 秒かけてから 500 を返します。しかもこのファイルは他のアカウントにはないので、切り替え先がありません。</p>
 <h3 id="failover-only-from-one-direction">フェイルオーバー: 一方向のみ</h3>
 <p>統合インスタンスは負荷を分散できないので、そこで期待できるのは、1つのアカウントが不調になったときの生存性だけです。<code translate="no" v-pre>ca/cdnfail.py</code> は、あるアカウントの CDN だけを止めて、他のすべての API と他のアカウントはそのまま残します。そのためライブラリの読み込みは成功し、影響を受けるのはファイルの中身だけです。読み取りに使ったリリースは対象のコーパスで、3つのアカウントすべてがそれを持っています。</p>
@@ -1527,7 +1527,7 @@ zurg 経由で全速力で試すのではなく、再生ビットレートを制
 <p>スキャンは並列化がよく効きます。スレッドを1本から8本にすると3.3x速くなり、ファイルごとの遅延は60%しか増えません。3,316リリースの Real-Debrid ライブラリだと、Plex 自身の処理を除いて、
 スレッド1本で約<strong>76分</strong>、8本で約<strong>23分</strong>かかる計算です。</p>
 <h3 id="streaming-while-scanning">スキャン中のストリーミング</h3>
-<p>天罰のように恐れるべきケースは、一時的に不調なマウントに対してスキャンを走らせたときです。実際、それで <code translate="no" v-pre>fun</code> の Plex アイテムが数万件も失われました。</p>
+<p>恐れるべきケースは、一時的に不調なマウントに対してスキャンを走らせたときです。実際、それで <code translate="no" v-pre>fun</code> の Plex アイテムが数万件も失われました。</p>
 <retype-table copy-text="| スキャンの同時実行数 | ストリームのみ | スキャン中のストリーム | 維持率 | スキャン所要時間 |
 |---|---|---|---|---|
 | 4 | 57.7 MB/s | 66.5 MB/s | 115% | 11.8 s |
@@ -1562,7 +1562,7 @@ zurg 経由で全速力で試すのではなく、再生ビットレートを制
 </table>
 </div>
 </retype-table>
-<p><strong>スキャンがストリームの帯域を奪うことはありません。</strong> 視聴側はほぼすべてのスループットを維持し、最初のバイトまでの時間もむしろ改善します（1.18 s から 0.15 s へ）。その時点ではすでに接続が温まっているためです。デブリッド経由の経路が、心配していたよりも良く動く数少ない箇所です。</p>
+<p><strong>スキャンがストリームの帯域を奪うことはありません。</strong> 視聴側はほぼすべてのスループットを維持し、最初のバイトまでの時間もむしろ改善します（1.18 s から 0.15 s へ）。その時点ではすでに接続が温まっているためです。debrid 経由の経路が、心配していたよりも良く動く唯一の箇所です。</p>
 <h2 id="defects-this-run-surfaced">今回の実行で見つかった不具合</h2>
 <p>コストが大きいものから順に並べています。</p>
 <ol>
@@ -1611,7 +1611,7 @@ zurg 経由で全速力で試すのではなく、再生ビットレートを制
 ./apiref.py rd,ad,tb                # provider-side reference latency
 ./report.py                         # tables</code></pre>
 </doc-codeblock></div>
-<p>インスタンスを同時に2つ以上動かすのは避けてください。数値を比べるときは、1回の連続した実行で得た結果だけを使ってください。プロバイダーのスループットは夜の間に大きく変わるので、別々の時間に取った数値は比べても意味がありません。</p>
+<p>インスタンスを同時に2つ以上絶対に動かさないでください。数値を比べるときは、1回の交互（インターリーブ）実行で得た結果だけを使ってください。プロバイダーのスループットは夜の間に大きく変わります。</p>
 
                 
                 <!-- Required only on API pages -->

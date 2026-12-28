@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851721244211">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817071053">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851721244211" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851817071053" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851721244211" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817071053" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851721244211" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851721244211" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817071053" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851817071053" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -459,7 +459,7 @@ es lo que tiene que superar.</p>
 <p>Lo que sí es comparable entre proveedores es la <em>forma</em> del coste: cuántas llamadas a la API necesita un backend por torrent, si paga o no la verificación de enlaces, y si su sondeo de cambios es una página o un token.</p>
 <h2 id="configuration">Configuración</h2>
 <p>Cada instancia ejecuta un proveedor, en su propio puerto, con su propio directorio de datos. Las desviaciones de los valores predeterminados incluidos son solo las que exige el aislamiento:</p>
-<retype-table copy-text="| Setting | Bench | Why |
+<retype-table copy-text="| Ajuste | Banco de pruebas | Motivo |
 |---|---|---|
 | `host` / `port` | `127.0.0.1`, 9991-9994 | cuatro instancias en un mismo host |
 | `providers` | uno por instancia | atribuir el coste a un backend |
@@ -470,9 +470,9 @@ es lo que tiene que superar.</p>
 <table class="comfortable">
 <thead>
 <tr>
-<th>Setting</th>
-<th>Bench</th>
-<th>Why</th>
+<th>Ajuste</th>
+<th>Banco de pruebas</th>
+<th>Motivo</th>
 </tr>
 </thead>
 <tbody>
@@ -520,7 +520,7 @@ es lo que tiene que superar.</p>
 <h2 id="results">Resultados</h2>
 <p>Todos los números son del build <code translate="no" v-pre>23869fa4</code> en zen, 2026-08-19. La latencia y el throughput salen de una sola ejecución intercalada sobre el mismo archivo de 7.31 GB: mismo infohash en las tres cuentas, y <code translate="no" v-pre>ffprobe</code> reporta la misma duración de 8552.574 s por cada una, así que el contenido es realmente idéntico byte a byte.</p>
 <h3 id="cold-library-build">Construcción de biblioteca en frío</h3>
-<p>Vaciar cachés a una biblioteca compilada. Este es el único número que no se puede comparar
+<p>De cachés vacías a una biblioteca compilada. Este es el único número que no se puede comparar
 entre proveedores, porque las cuentas difieren en dos órdenes de magnitud, así que fíjate en
 las columnas por torrent.</p>
 <retype-table copy-text="| | Real-Debrid | AllDebrid | TorBox |
@@ -714,7 +714,7 @@ permite, así que aproximadamente el 8% del build en frío son rechazos y reinte
 </li>
 <li>
 <p><strong>22 de 23 llamadas a <code translate="no" v-pre>downloads/delete</code> devolvieron 404.</strong> La limpieza que debería
-equilibrar los 3.992 unrestricts no solo es rara, sino que falla cada vez que se ejecuta:
+equilibrar los 3.992 unrestricts no solo es rara, sino que falla cuando se ejecuta:
 está borrando ids que no existen. Cada unrestrict crea una entrada persistente en la
 lista de downloads de la cuenta, y después de estos escaneos la cuenta de prueba tenía
 <strong>12.469</strong>.</p>
@@ -726,13 +726,13 @@ contra <code translate="no" v-pre>*.download.real-debrid.com</code> fueron 88 en
 run también pidió <code translate="no" v-pre>/downloads</code> ocho veces frente a la única vez del primero, pero eso es una
 correlación y no una causa. Vale la pena aclararlo antes de optimizarlo.</p>
 <h3 id="warm-restart">Reinicio en caliente</h3>
-<p>The cold cost is genuinely one-time.</p>
+<p>El coste en frío es realmente de una sola vez.</p>
 <retype-table copy-text="| | Real-Debrid | AllDebrid | TorBox |
 |---|---|---|---|
-| Time to compiled | 4.0 s | 1.0 s | 2.0 s |
-| API requests | 17 | 6 | 4 |
-| Network-test requests | 8 | 0 | 0 |
-| Peak RSS | 77 MB | 27 MB | 39 MB |">
+| Tiempo hasta compilado | 4.0 s | 1.0 s | 2.0 s |
+| Solicitudes a la API | 17 | 6 | 4 |
+| Solicitudes de prueba de red | 8 | 0 | 0 |
+| RSS máximo | 77 MB | 27 MB | 39 MB |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -745,25 +745,25 @@ correlación y no una causa. Vale la pena aclararlo antes de optimizarlo.</p>
 </thead>
 <tbody>
 <tr>
-<td>Time to compiled</td>
+<td>Tiempo hasta compilado</td>
 <td>4.0 s</td>
 <td>1.0 s</td>
 <td>2.0 s</td>
 </tr>
 <tr>
-<td>API requests</td>
+<td>Solicitudes a la API</td>
 <td>17</td>
 <td>6</td>
 <td>4</td>
 </tr>
 <tr>
-<td>Network-test requests</td>
+<td>Solicitudes de prueba de red</td>
 <td>8</td>
 <td>0</td>
 <td>0</td>
 </tr>
 <tr>
-<td>Peak RSS</td>
+<td>RSS máximo</td>
 <td>77 MB</td>
 <td>27 MB</td>
 <td>39 MB</td>
@@ -775,7 +775,7 @@ correlación y no una causa. Vale la pena aclararlo antes de optimizarlo.</p>
 <p>1,774 s se convierte en 4.0 s, y 7,442 llamadas se convierten en 17.</p>
 <h3 id="idle-steady-state">Estado estable en reposo</h3>
 <p>Diez minutos de una biblioteca cargada sin hacer nada. El ranking lo define lo barato que resulta pedirle cada backend, y es la mejor ilustración de por qué existe <code translate="no" v-pre>LibraryFingerprinter</code>.</p>
-<retype-table copy-text="| | API calls/min | API bytes/min | CPU s / 10 min | Peak RSS | Qué envía |
+<retype-table copy-text="| | Llamadas API/min | API bytes/min | CPU s / 10 min | Peak RSS | Qué envía |
 |---|---|---|---|---|---|
 | AllDebrid | **4.0** | **867** | 0.20 | 28 MB | un delta de Live Mode por sondeo, vacío si no hay cambios |
 | TorBox | 7.9 | 43.6 KB | 0.33 | 53 MB | pagina `mylist` — sin delta feed, sin validadores de caché |
@@ -785,7 +785,7 @@ correlación y no una causa. Vale la pena aclararlo antes de optimizarlo.</p>
 <thead>
 <tr>
 <th> </th>
-<th>API calls/min</th>
+<th>Llamadas API/min</th>
 <th>API bytes/min</th>
 <th>CPU s / 10 min</th>
 <th>Peak RSS</th>
@@ -821,7 +821,7 @@ correlación y no una causa. Vale la pena aclararlo antes de optimizarlo.</p>
 </table>
 </div>
 </retype-table>
-<p>Real-Debrid gasta 32 de sus 114 llamadas en volver a listar <code translate="no" v-pre>/downloads</code>, la misma lista que la compilación en frío llegó a 12,469 entradas.</p>
+<p>Real-Debrid gasta 32 de sus 114 llamadas en volver a listar <code translate="no" v-pre>/downloads</code>, la misma lista que la compilación en frío hizo crecer hasta 12,469 entradas.</p>
 <p>Esta tabla también es la razón por la que el conteo se toma a través de un proxy y no desde <code translate="no" v-pre>log_requests</code>: 80 de las 114 llamadas inactivas de Real-Debrid son los dos endpoints que <code translate="no" v-pre>ShouldSkipLogging</code> suprime, así que el registro habría informado de que su coste en reposo era prácticamente cero.</p>
 <h3 id="listing">Listado</h3>
 <p>No es un cuello de botella en ningún lugar, con ningún tamaño de biblioteca.</p>
@@ -869,7 +869,7 @@ correlación y no una causa. Vale la pena aclararlo antes de optimizarlo.</p>
 |---|---|---|---|
 | Apertura en frío, 1 MB | 1.294 s | **0.476 s** | 0.565 s |
 | Tiempo hasta el primer byte, 64 MB | **0.158 s** | 0.203 s | 0.208 s |
-| Scrub, mediana de 8 | 0.343 s | **0.259 s** | 0.356 s |
+| Saltos en la reproducción, mediana de 8 | 0.343 s | **0.259 s** | 0.356 s |
 | Relectura en caliente, 64 MB | 2.065 s | 2.163 s | **1.960 s** |
 | ffprobe | 1.98 s | 1.34 s | **0.99 s** |
 | RSS | 75 MB | **30 MB** | 50 MB |">
@@ -897,7 +897,7 @@ correlación y no una causa. Vale la pena aclararlo antes de optimizarlo.</p>
 <td>0.208 s</td>
 </tr>
 <tr>
-<td>Scrub, mediana de 8</td>
+<td>Saltos en la reproducción, mediana de 8</td>
 <td>0.343 s</td>
 <td><strong>0.259 s</strong></td>
 <td>0.356 s</td>
@@ -1190,7 +1190,7 @@ en el montaje, pero su directorio está <strong>vacío</strong>. Lo comprobamos 
 10 y 3 archivos seleccionados en su registro guardado, pero no servían ninguno.</p>
 <p>No se soluciona solo. El banco funciona con <code translate="no" v-pre>enable_repair: false</code>, y esos releases
 seguían rotos más de una hora y varios reinicios después.</p>
-<p>Activar la reparación (el valor por defecto del paquete) sí les hace pasar, pero despacio. Con una pasada
+<p>Activar la reparación (el valor por defecto del paquete) sí los va resolviendo, pero despacio. Con una pasada
 lanzada a mano:</p>
 <retype-table copy-text="| Tiempo transcurrido | Rotos | En reparación |
 |---|---|---|

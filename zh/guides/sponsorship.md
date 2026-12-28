@@ -1,10 +1,10 @@
 # 赞助能给你带来什么 {#what-a-sponsorship-gives-you}
 
-DMM 免费使用。赞助费用用于支付托管费用，并让 zurg 和 rex 持续开发。本页列出了所有赞助福利以及设置方法。
+免费使用 DMM 和 rex。赞助可以让它们保持免费，并支付托管和开发费用，zurg 也包含在内。本页列出了所有权益，以及在哪里设置。
 
-在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上赞助。登录后可以看到你的 DMM API 密钥。点击 **Open DMM with this key** 可在该浏览器中关联密钥。在其他要求填写密钥的服务中，添加同一个密钥。请妥善保管，它的作用和密码一样。
+在 [gatekeeper](https://gatekeeper.debridmediamanager.com/) 上赞助。登录后即可看到你的 DMM API key。点击 **Open DMM with this key**，即可在当前浏览器中关联它。在其他要求填写该 key 的服务中添加同一个 key。请妥善保管，它的作用和密码一样。
 
-福利跟随赞助状态。赞助结束后，DMM 会在下一次请求时停止提供这些福利。你已经安装的 Jellyfin 和 Emby 插件仍然可以继续使用，但新的下载和更新将停止。Gatekeeper 会在下一次检查时撤销 zurg 访问权限以及 Discord 角色。**Reset key** 会让所有位置的旧密钥同时失效。
+权益跟随赞助状态。赞助结束后，DMM 会在下一次请求时停止这些权益。你已安装的 Jellyfin 和 Emby 插件仍可继续使用，但新的下载和更新会停止。Gatekeeper 会在下一次检查时撤销 zurg 访问权限和 Discord 角色。**Reset key** 会让所有地方的旧 key 同时失效。
 
 ## zurg
 

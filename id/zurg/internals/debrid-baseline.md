@@ -57,7 +57,7 @@ Semua angka dari build `23869fa4` di zen, 2026-08-19. Latency dan throughput ber
 
 ### Pembangunan library dingin {#cold-library-build}
 
-Cache kosong menjadi library terkompilasi. Ini satu-satunya angka yang tidak bisa dibandingkan antar provider, karena jumlah akunnya berbeda dua orde besaran. Jadi, baca kolom per-torrent-nya.
+Cache kosong menjadi library terkompilasi. Ini satu-satunya angka yang tidak bisa dibandingkan antar provider, karena ukuran akunnya berbeda dua orde besaran. Jadi, baca kolom per-torrent-nya.
 
 | | Real-Debrid | AllDebrid | TorBox |
 |---|---|---|---|
@@ -72,7 +72,7 @@ Cache kosong menjadi library terkompilasi. Ini satu-satunya angka yang tidak bis
 | Peak RSS | 77 MB | 26 MB | 52 MB |
 | Detik CPU | 17.5 | 0.04 | 0.5 |
 
-Dari 7,442 panggilan Real-Debrid, 3,414 adalah `torrents/info`, satu per torrent. Ini tidak bisa dihindari tanpa `ListIncludesFiles`. Sisanya, **3,992 `unrestrict/link`**, adalah verifikasi link proaktif. Real-Debrid adalah satu-satunya backend dengan `StoredLinksCanRot: true`, jadi hanya dia yang menanggung beban ini. TorBox menjawab seluruh scan dengan satu `mylist`, dan inilah yang didapat dari `ListIncludesFiles`.
+Dari 7,442 panggilan Real-Debrid, 3,414 adalah `torrents/info`, satu per torrent. Ini tidak bisa dihindari tanpa `ListIncludesFiles`. Lalu **3,992 `unrestrict/link`**, adalah verifikasi link proaktif. Real-Debrid adalah satu-satunya backend dengan `StoredLinksCanRot: true`, jadi hanya dia yang menanggung beban ini. TorBox menjawab seluruh scan dengan satu `mylist`, dan inilah yang didapat dari `ListIncludesFiles`.
 
 Build Real-Debrid dijalankan dua kali, dan hasilnya cukup mirip sehingga peningkatan di build berikutnya tidak akan dianggap sebagai noise.
 
@@ -99,7 +99,7 @@ Ada dua masalah terpisah, dan keduanya bukan "provider-nya lagi bermasalah":
 
 - **589 penolakan rate-limit**, semuanya di `unrestrict/link`. `api_rate_limit_per_minute`
   default-nya 250 dan tidak menjaga unrestrict tetap di bawah batas yang sebenarnya diizinkan Real-Debrid, jadi sekitar 8% dari build dingin (cold build) berupa penolakan dan percobaan ulang.
-- **22 dari 23 panggilan `downloads/delete` mengembalikan 404.** Pembersihan yang seharusnya menyeimbangkan 3.992 unrestrict ternyata tidak sekadar jarang berhasil, tapi gagal saat dijalankan. Pembersihan itu menghapus id yang memang tidak ada. Setiap unrestrict membuat entri permanen di daftar downloads akun, dan setelah scan-scan ini akun uji memiliki **12.469** entri.
+- **22 dari 23 panggilan `downloads/delete` mengembalikan 404.** Pembersihan yang seharusnya menyeimbangkan 3.992 unrestrict ternyata tidak sekadar jarang dijalankan, tapi gagal saat dijalankan. Pembersihan itu menghapus id yang memang tidak ada. Setiap unrestrict membuat entri permanen di daftar downloads akun, dan setelah scan-scan ini akun uji memiliki **12.469** entri.
 
 Ada satu angka yang berubah antar run dan belum bisa dijelaskan: probe HEAD ke `*.download.real-debrid.com` berjumlah 88 di build pertama dan **3.426** di build kedua (sekitar satu per torrent). Angka ini berkorelasi dengan daftar downloads yang makin besar, dan run kedua juga memanggil `/downloads` delapan kali dibanding satu kali di run pertama. Tapi itu baru korelasi, belum tentu penyebab. Perlu dipastikan dulu sebelum mulai dioptimalkan.
 

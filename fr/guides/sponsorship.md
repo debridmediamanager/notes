@@ -1,10 +1,10 @@
 # Ce que vous apporte un sponsoring {#what-a-sponsorship-gives-you}
 
-DMM est gratuit. Les sponsorings paient son hébergement et permettent à zurg et rex de continuer à avancer. Cette page liste tous les avantages et indique où les configurer.
+Les DMM et rex sont gratuits. Les parrainages les maintiennent gratuits et financent l'hébergement et le développement, zurg compris. Cette page présente tous les avantages et indique où les configurer.
 
-Devenez sponsor sur [gatekeeper](https://gatekeeper.debridmediamanager.com/). Connectez-vous pour voir votre clé API DMM. **Open DMM with this key** la lie dans ce navigateur. Ajoutez la même clé dans les autres services qui la demandent. Gardez-la privée, car elle fonctionne comme un mot de passe.
+Devenez parrain sur [gatekeeper](https://gatekeeper.debridmediamanager.com/). Connectez-vous pour voir votre clé API DMM. **Open DMM with this key** la lie dans ce navigateur. Ajoutez la même clé dans les autres services qui la demandent. Gardez-la privée, car elle fonctionne comme un mot de passe.
 
-Les avantages suivent le sponsoring. Quand il se termine, DMM les arrête dès la prochaine requête. Les plugins Jellyfin et Emby que vous avez déjà installés continuent de fonctionner, mais les nouveaux téléchargements et les mises à jour s'arrêtent. Gatekeeper révoque l'accès à zurg et le rôle Discord lors de sa prochaine vérification. **Reset key** arrête l'ancienne clé partout en même temps.
+Les avantages suivent le parrainage. Quand celui-ci se termine, DMM les arrête à la prochaine requête. Les plugins Jellyfin et Emby que vous avez déjà installés continuent de fonctionner, mais les nouveaux téléchargements et mises à jour s'arrêtent. Gatekeeper révoque l'accès à zurg et le rôle Discord lors de sa prochaine vérification. **Reset key** arrête l'ancienne clé partout à la fois.
 
 ## zurg
 

@@ -101,7 +101,7 @@ Hay dos banderas que ya controlan el comportamiento real:
 - **`ListIncludesFiles`**: la lista de torrents ya trae el detalle de cada archivo. Convierte un escaneo en frío de la biblioteca de una llamada a la API por torrent en una sola llamada en total. Es la diferencia más costosa entre backends.
 - **`StoredLinksCanRot`**: un enlace guardado puede morir mientras el torrent sigue pareciendo sano, así que hay que comprobar los enlaces. Es una propiedad de Real-Debrid y además muy costosa. En un backend que genera las URLs bajo demanda no hay nada que comprobar, y saltarse esa pasada es la diferencia entre que un escaneo sea gratis o que active un bloqueo de toda la cuenta.
 
-El resto (`ServesLinksLocally`, `MaxActiveSlots`, `MaxConcurrentRequests`, `AddsPerHour`, `ContentExpires`, `SupportsFileSelection`) lo declaran todos los backends y lo leen los códigos genéricos. El valor cero es deliberadamente la lectura más conservadora, así que un proveedor que olvide un campo recibe un comportamiento cauto en lugar de una avalancha de peticiones. Y un proveedor que zurg no pueda resolver del todo cae en `unknownProviderCaps` en `internal/torrent/providers.go`, que enuncia esa respuesta cauta una sola vez en lugar de en cada punto de llamada.
+El resto (`ServesLinksLocally`, `MaxActiveSlots`, `MaxConcurrentRequests`, `AddsPerHour`, `ContentExpires`, `SupportsFileSelection`) lo declaran todos los backends y lo leen los códigos genéricos. El valor cero es deliberadamente la lectura más conservadora, así que un proveedor que olvide un campo recibe un comportamiento cauto en lugar de una avalancha de peticiones. Y un proveedor que zurg no pueda resolver en absoluto cae en `unknownProviderCaps` en `internal/torrent/providers.go`, que enuncia esa respuesta cauta una sola vez en lugar de en cada punto de llamada.
 
 Hay una tercera forma que ninguna de las dos banderas expresa: la lista de AllDebrid no trae archivos, pero su endpoint por torrent acepta un *lote* de ids. Eso se maneja dentro del proveedor en lugar de con una capacidad, porque solo cambia cómo el proveedor gasta sus propias peticiones. El refresco genérico sigue pidiendo un torrent a la vez y no necesita saber nada de ello.
 
@@ -150,7 +150,7 @@ Nombres de directorio reservados: `__all__`, `__unplayable__`, `__dump__`, `__do
 
 Un release puede vivir en más de una cuenta. zurg lo muestra una sola vez. La división:
 
-- **Los datos del contenido pertenecen a la entrada** (`Torrent`): nombre, hash, qué archivos existen, etiquetas, id de IMDB, rename.
+- **Los datos del contenido pertenecen a la entrada** (`Torrent`): nombre, hash, qué archivos existen, etiquetas, id de IMDB, renombrado.
 - **Los datos de la cuenta pertenecen a una copia** (`TorrentCopy`): los ids de torrent que generó esa cuenta, los enlaces que entrega, su propio estado de rotura y sus contadores de reintentos.
 
 Los ids de archivo, en particular, son por cuenta: Real-Debrid numera los archivos dentro de un torrent y marca un subconjunto como seleccionado; TorBox lista solo lo que descargó y los numera a su manera. Por eso `FileSource` guarda `FileID` por proveedor. Repair construye su selección a partir de los ids de la copia que está reparando; si lees el id de la cuenta equivocada, vuelves a añadir los archivos equivocados.
@@ -165,7 +165,7 @@ El único sufijo es para el caso menos frecuente en que dos *versiones distintas
 
 ### Trabajos en segundo plano {#background-jobs}
 
-| Job | File | What it does |
+| Job | Archivo | Qué hace |
 |---|---|---|
 | Refresh | `refresh.go` | Consulta cada cuenta, combina las instancias listadas en entradas, obtiene la información de las nuevas, asigna los directorios y depura. Usa una consulta barata de un solo elemento como comprobación de cambios entre consultas completas. |
 | Repair | `repair.go` | Encuentra y arregla torrents rotos. |
@@ -184,7 +184,7 @@ La segunda preocupación más grande del paquete. Los archivos tienen un estado 
 2. **Volver a descargar los archivos rotos** — volver a seleccionar solo lo que está roto.
 3. **Reinsertar** — volver a añadir el magnet y recoger enlaces nuevos.
 4. **Archivar** — último recurso para las releases que no se pueden recuperar.
-5. **Ofrecérselo a una cuenta que no lo tiene** (`repair_across_accounts.go`) — los servicios mantienen cachés independientes, así que una release que una cuenta ha purgado, o que rechaza por nombre de archivo, puede estar en caché en otra. Cuando ninguna cuenta que tiene la release puede arreglarla, se pregunta en orden a las cuentas configuradas que no la tienen, y la primera que ya tiene el hash se la queda; el listado que viene después la une a la entrada como segunda copia por la vía normal `absorbCopy`, que borra el veredicto de la entrada por sí misma. Siempre solo en caché, mediante `AddIfCached` y nunca mediante `restrict_repair_to_cached` — una adición que la cuenta tendría que descargar se retira y se borra de nuevo, así que esto es una reparación y nunca una nueva descarga. Una cuenta que no responde se aplaza de un día a unas dos semanas, y un barrido hace como mucho diez ofertas, que es lo que hace asumible ejecutarlo sin que nadie lo pida sobre una biblioteca de releases condenadas.
+5. **Ofrecérselo a una cuenta que no lo tiene** (`repair_across_accounts.go`) — los servicios mantienen cachés independientes, así que una release que una cuenta ha purgado, o que rechaza por nombre de archivo, puede estar en caché en otra. Cuando ninguna cuenta que tiene la release puede arreglarla, se pregunta en orden a las cuentas configuradas que no la tienen, y la primera que ya tiene el hash se la queda; el listado que viene después la une a la entrada como segunda copia por la vía normal `absorbCopy`, que borra el veredicto de la entrada por sí misma. Siempre solo en caché, mediante `AddIfCached` y nunca mediante `restrict_repair_to_cached` — una adición que la cuenta tendría que descargar se retira y se borra de nuevo, así que esto es una reparación y nunca una nueva descarga. Una cuenta que responde que no se aplaza de un día a unas dos semanas, y un barrido hace como mucho diez ofertas, que es lo que hace asumible ejecutarlo sin que nadie lo pida sobre una biblioteca de releases condenadas.
 
 Alrededor de eso: backoff exponencial, techos de reintentos por copia (`RepairCycles`, `AssignRetries`, persistidos para que los techos sobrevivan a los reinicios), puertas de presupuesto de adiciones por hora desde `Capabilities.AddsPerHour`, comprobaciones de slots activos, deduplicación mediante una cola respaldada por un set, y una heurística a nivel de barrido que lee una ráfaga de fallos de hoster no disponible como una sola caída del proveedor en lugar de N torrents rotos. Los veredictos de no reparable se registran por copia y solo se propagan a la entrada cuando *todas* las copias tienen uno — un error permanente de Real-Debrid no dice nada sobre la copia de TorBox.
 
@@ -222,7 +222,7 @@ Ambos aplican las mismas reglas de visibilidad (solo el archivo más grande, umb
 - Pausas breves durante una ventana de límite de tasa en lugar de devolver error. Si las lecturas dan error durante el enfriamiento corto, una cuenta limitada se convierte en una tormenta de errores a través del VFS de rclone: esperas bloqueadas, lectores en estado D, un servidor multimedia colgado. Por eso, retener la lectura es la opción más barata. Las clases de enfriamiento más largas siguen fallando rápido.
 - Contabilidad de ancho de banda por token, con los contadores reiniciados a medianoche CET para coincidir con el reinicio diario de tráfico de Real-Debrid.
 
-### Archivos {#archives}
+### Archivos comprimidos {#archives}
 
 `internal/rarstream` analiza las cabeceras RAR4, RAR5 y ZIP mediante peticiones de rango de bytes (HTTP 206), construye un mapa de fragmentos entre volúmenes y reconstruye el contenido de un solo archivo sobre la marcha. **Sin descompresión**: solo se admiten datos almacenados, que es lo que usan los releases scene. `VolumeKey` e `IsVolume` normalizan las muchas convenciones de nombres de partes múltiples (`.part001.rar`, `.r00`, `.rar`) que `dav` y `htmlindex` usan para agrupar los volúmenes en una sola entrada. Los listados se guardan en caché en el torrent y se marcan con el `ListingVersion` del analizador, así que un listado generado por otro analizador se descarta en lugar de servirse.
 

@@ -1,6 +1,6 @@
 # What a sponsorship gives you
 
-DMM is free. Sponsorships pay for its hosting and keep zurg and rex moving. This page lists every perk and where to set it up.
+DMM and rex are free. Sponsorships keep them free and pay for hosting and development, zurg included. This page lists every perk and where to set it up.
 
 Sponsor on [gatekeeper](https://gatekeeper.debridmediamanager.com/). Sign in there to see your DMM API key. **Open DMM with this key** links it in that browser. Add the same key in the other services that ask for it. Keep it private because it works like a password.
 

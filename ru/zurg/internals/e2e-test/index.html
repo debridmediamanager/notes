@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851721307946">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817162818">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851721307946" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851817162818" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851721307946" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817162818" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851721307946" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851721307946" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817162818" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851817162818" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -459,7 +459,7 @@
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">PLEX_URL=&quot;http://your-plex:32400&quot; PLEX_TOKEN=&quot;your-token&quot; ./scripts/plex-e2e-test.sh</code></pre>
 </doc-codeblock></div>
 <h3 id="what-it-tests">Что он проверяет</h3>
-<retype-table copy-text="| Step | Description |
+<retype-table copy-text="| Шаг | Описание |
 |------|-------------|
 | 1 | Найти библиотеку Movies через Plex API |
 | 2 | Получить общее количество фильмов |
@@ -472,8 +472,8 @@
 <table class="comfortable">
 <thead>
 <tr>
-<th>Step</th>
-<th>Description</th>
+<th>Шаг</th>
+<th>Описание</th>
 </tr>
 </thead>
 <tbody>
@@ -669,14 +669,14 @@ make integration-test</code></pre>
 <code translate="no" v-pre>integration/lib_test.sh</code> покрывает сами хелперы: без аккаунта, без сети, примерно за секунду. <code translate="no" v-pre>integration/nzb_bench_timing_gate_test.sh</code> проверяет, как обёртка бенчмарка переводит код выхода инструмента в словарь набора. Он работает на урезанном реальном отчёте из <code translate="no" v-pre>integration/testdata/</code>. Оба запускаются командой <code translate="no" v-pre>make test-integration-lib</code>.</p>
 <h3 id="the-real-debrid-test-account-is-shared">Тестовый аккаунт Real-Debrid общий</h3>
 <p>Набор тестов работает с одним тестовым аккаунтом Real-Debrid, и этот аккаунт не приватный. Продакшн-zurg на <code translate="no" v-pre>zen</code> следит за той же библиотекой, поэтому он видит и обновляет именно те торренты, которые тест только что добавил. Любой инстанс на этом аккаунте <strong>с включённым repair</strong> тоже проверяет, чинит и наводит порядок в них.</p>
-<p>Оба сбоя ниже были диагностированы 2026-08-23, когда zurg на <code translate="no" v-pre>macmini</code> работал с этим аккаунтом и делал repair каждые 10 минут. Этот инстанс остановили 2026-08-29, и за ним никто не присматривает, а прогоны на <code translate="no" v-pre>zen</code> идут с <code translate="no" v-pre>enable_repair: false</code>, так что на 2026-09-01 у обоих сбоев нет живого источника. Они вернутся, как только repair включат где-нибудь на этом аккаунте, поэтому последовательный запуск, описанный ниже, остаётся в силе.</p>
+<p>Оба сбоя ниже были диагностированы 2026-08-23, когда zurg на <code translate="no" v-pre>macmini</code> работал с этим аккаунтом и делал repair каждые 10 минут. Этот инстанс остановили 2026-08-29, и за ним никто не присматривает, а zurg на <code translate="no" v-pre>zen</code> работает с <code translate="no" v-pre>enable_repair: false</code>, так что на 2026-09-01 у обоих сбоев нет живого источника. Они вернутся, как только repair включат где-нибудь на этом аккаунте, поэтому последовательный запуск, описанный ниже, остаётся в силе.</p>
 <p>Что это делает с прогоном, когда четыре из шести скриптов упали и на тестируемой сборке, <em>и</em> на её базовой версии:</p>
 <ul>
 <li><strong>Фикстура, которая так и не появляется.</strong> Real-Debrid дедуплицирует download id для каждой ссылки, а удаление строки в downloads отзывает этот код у всех, кто его держит. Чистка другого инстанса отзывает код, который этот прогон только что разрешил; проверка прогона отвечает <code translate="no" v-pre>404 invalid_download_code</code>, и zurg помечает файл как сломанный. Сломанный торрент скрывается из всех списков. Тест тогда пишет <code translate="no" v-pre>zurg serves the fixture over HTTP but it never appeared under .../mnt/movies within 180s</code>, что выглядит как баг монтирования или dircache, хотя это не так.</li>
 <li><strong>Удаление, которое откатывают.</strong> Инстанс с repair заново добавляет торрент, который этот прогон только что удалил, поэтому <code translate="no" v-pre>refresh never dropped &lt;hash&gt; after it was deleted from the account</code> падает на библиотеке, которая показывает реальное положение дел верно.</li>
 </ul>
 <p>Больше всех страдают проверки удаления и repair. Прежде чем винить изменение, прочитайте контекст сбоя, описанный ниже. А если прогон должен быть чистым, сначала остановите repair на других инстансах.</p>
-<p><strong>Два этих скрипта не могут работать одновременно</strong>, ни на этом хосте, ни из другой сессии на нём. Они делят поминутный лимит API аккаунта, поэтому пара получает <code translate="no" v-pre>API rate limit (code=34)</code>, и проверки начинают падать из-за трафика, а не из-за поведения (замерено на <code translate="no" v-pre>fun</code>, два параллельных прогона). Кроме того, каждый скрипт удаляет торренты <em>по хешу</em>, так что чистка одного прогона с радостью удалит фикстуру другого. Поэтому каждый скрипт берёт общесистемную блокировку в начале <code translate="no" v-pre>main</code>, до первого вызова API, и держит её до выхода.</p>
+<p><strong>Никакие два из этих скриптов не должны работать одновременно</strong>, ни на этом хосте, ни из другой сессии на нём. Они делят поминутный лимит API аккаунта, поэтому пара получает <code translate="no" v-pre>API rate limit (code=34)</code>, и проверки начинают падать из-за трафика, а не из-за поведения (замерено на <code translate="no" v-pre>fun</code>, два параллельных прогона). Кроме того, каждый скрипт удаляет торренты <em>по хешу</em>, так что чистка одного прогона с радостью удалит фикстуру другого. Поэтому каждый скрипт берёт общесистемную блокировку в начале <code translate="no" v-pre>main</code>, до первого вызова API, и держит её до выхода.</p>
 <retype-table copy-text="| Переменная | По умолчанию | Описание |
 |----------|---------|-------------|
 | `INTEGRATION_LOCK_FILE` | `$TMPDIR/zurg-integration-rd.lock` | Блокировка. `flock`, где он есть, иначе каталог `.d` с pid внутри (в macOS `flock` нет) |
@@ -1167,7 +1167,7 @@ rclone не подойдёт. См. <a href="../rclone-move-refusal/">регре
 он строит базовую версию из <code translate="no" v-pre>git archive</code> ночного тега</p>
 </li>
 </ul>
-<h3 id="give-the-benchmark-its-own-news-account">Дайте бенчмарку собственный аккаунт новостей</h3>
+<h3 id="give-the-benchmark-its-own-news-account">Дайте бенчмарку собственный аккаунт на news-сервере</h3>
 <p>Квота подключений принадлежит <strong>аккаунту</strong>, а не процессу. Если направить бенчмарк на аккаунт, на котором уже работает рабочий экземпляр, оба будут расходовать один план вместе, и в итоге сервер отказывает <em>более старому</em> держателю подключения, то есть рабочему экземпляру, который ничего не знает о бенчмарке, из-за которого это произошло.</p>
 <p>Поэтому бенчмарк берёт данные из <code translate="no" v-pre>CONFIG_PATH</code> только как запасной вариант и <strong>отказывается использовать аккаунт, на котором на этом хосте уже открыты подключения</strong>. Заведите для него отдельный аккаунт в файле <code translate="no" v-pre>~/.config/zurg/bench-account.env</code>:</p>
 <div id="give-the-benchmark-its-own-news-account-code-1" class="codeblock-wrapper"><doc-codeblock>

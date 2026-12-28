@@ -4,7 +4,7 @@ Ce que coûte zurg et sa vitesse sur le chemin **debrid**, avec Real-Debrid, All
 et TorBox. Il n'y a pas de concurrent ici. Le challenger est une version ultérieure de zurg, et ce fichier, c'est ce qu'il doit battre.
 
 - **Build testé :** `23869fa4` (`2026.08.18.0140-nightly-48-g23869fa4`)
-- **Mesuré :** 2026-08-19, sur `zen` (2 cores, 7.6 GB, Ubuntu 22.04)
+- **Mesuré :** 2026-08-19, sur `zen` (2 cœurs, 7.6 GB, Ubuntu 22.04)
 - **Banc de test :** `scripts/dbench/`, déployé dans `~/dbench` sur zen
 
 ## Comment la lire {#how-to-read-it}
@@ -75,14 +75,14 @@ De caches vides à une bibliothèque compilée. C'est le seul chiffre qui ne se 
 | Réponses non-2xx | **756 (10.2%)** | 0 | 0 |
 | Octets reçus de l'API | 2.87 MB | 27.9 KB | 298 KB |
 | Requêtes de test réseau au démarrage | 88 | 88 | 88 |
-| Peak RSS | 77 MB | 26 MB | 52 MB |
+| Pic de RSS | 77 MB | 26 MB | 52 MB |
 | Secondes CPU | 17.5 | 0.04 | 0.5 |
 
 Les 7,442 appels de Real-Debrid se répartissent comme suit : 3,414 `torrents/info`, soit un par torrent, impossible à éviter sans `ListIncludesFiles`, et **3,992 `unrestrict/link`**, qui correspondent à la vérification proactive des liens. C'est le seul backend avec `StoredLinksCanRot: true`, donc le seul à payer ce coût. TorBox répond à tout le scan avec un seul `mylist`, ce que permet justement `ListIncludesFiles`.
 
 Le build Real-Debrid a été lancé deux fois, et les deux résultats sont assez proches pour qu'une future amélioration du build ne soit pas due au hasard :
 
-| | run 1 | run 2 |
+| | exécution 1 | exécution 2 |
 |---|---|---|
 | Temps jusqu'à la bibliothèque compilée | 1,774.5 s | 1,759.5 s |
 | Requêtes API | 7,442 | 7,391 |
@@ -104,7 +104,7 @@ Le deuxième run a conservé son journal de flux, donc les 699 erreurs ont une r
 Ce sont deux problèmes distincts, et aucun des deux n'est « le fournisseur était instable ».
 
 - **589 refus pour dépassement de limite de requêtes**, tous sur `unrestrict/link`. `api_rate_limit_per_minute` vaut 250 par défaut et ne maintient pas unrestrict dans ce que Real-Debrid autorise réellement. Donc environ 8 % du build à froid se résume à des refus et des nouvelles tentatives.
-- **22 appels `downloads/delete` sur 23 ont renvoyé 404.** Le nettoyage censé équilibrer 3 992 unrestricts n'est pas seulement rare : il échoue à chaque fois. Il supprime des ids qui n'existent pas. Chaque unrestrict crée une entrée persistante dans la liste des téléchargements du compte, et après ces scans le compte de test en comptait **12 469**.
+- **22 appels `downloads/delete` sur 23 ont renvoyé 404.** Le nettoyage censé équilibrer 3 992 unrestricts n'est pas seulement rare : il échoue quand il s'exécute. Il supprime des ids qui n'existent pas. Chaque unrestrict crée une entrée persistante dans la liste des téléchargements du compte, et après ces scans le compte de test en comptait **12 469**.
 
 Un chiffre a changé entre les deux runs et n'est pas encore expliqué : les sondes HEAD vers `*.download.real-debrid.com` étaient au nombre de 88 dans le premier build et de **3 426** dans le second (environ une par torrent). Cela coïncide avec la croissance de la liste des téléchargements, et le second run a aussi appelé `/downloads` huit fois contre une seule pour le premier. Mais il s'agit d'une corrélation, pas d'une cause. Il faut le clarifier avant de l'optimiser.
 
@@ -123,7 +123,7 @@ Le coût à froid n'est vraiment qu'une seule fois.
 
 ### État stable au repos {#idle-steady-state}
 
-Dix minutes d'une bibliothèque chargée sans rien faire. Le classement dépend de ce que chaque backend peut demander à moindre coût, et c'est la meilleure illustration de la raison d'être de `LibraryFingerprinter`.
+Dix minutes d'une bibliothèque chargée sans rien faire. Le classement dépend de ce qu'on peut demander à chaque backend à moindre coût, et c'est la meilleure illustration de la raison d'être de `LibraryFingerprinter`.
 
 | | Appels API/min | Octets API/min | CPU s / 10 min | Peak RSS | Ce qu'il envoie |
 |---|---|---|---|---|---|
@@ -137,13 +137,13 @@ Ce tableau est aussi la raison pour laquelle le compte passe par un proxy plutô
 
 ### Listing
 
-Nulla che rallenti, con nessuna dimensione di libreria.
+Aucun goulot d'étranglement nulle part, quelle que soit la taille de la bibliothèque.
 
-| | Real-Debrid (3.312) | AllDebrid (14) | TorBox (479) |
+| | Real-Debrid (3 312) | AllDebrid (14) | TorBox (479) |
 |---|---|---|---|
-| PROPFIND di tutta la libreria, Depth 1 | 26 ms / 1,17 MB | 1 ms / 5,1 KB | 7 ms / 172 KB |
-| Indice HTML | 14 ms / 645 KB | 1 ms / 2,4 KB | 3 ms / 90 KB |
-| PROPFIND di una release, Depth 1 | 1 ms | 11 ms | 3 ms |
+| PROPFIND de toute la bibliothèque, Depth 1 | 26 ms / 1,17 MB | 1 ms / 5,1 KB | 7 ms / 172 KB |
+| Index HTML | 14 ms / 645 KB | 1 ms / 2,4 KB | 3 ms / 90 KB |
+| PROPFIND d'une release, Depth 1 | 1 ms | 11 ms | 3 ms |
 
 ### Appuyer sur play {#press-play}
 
@@ -151,7 +151,7 @@ Nulla che rallenti, con nessuna dimensione di libreria.
 |---|---|---|---|
 | Ouverture à froid, 1 Mo | 1.294 s | **0.476 s** | 0.565 s |
 | Temps jusqu'au premier octet, 64 Mo | **0.158 s** | 0.203 s | 0.208 s |
-| Scrub, médiane sur 8 | 0.343 s | **0.259 s** | 0.356 s |
+| Déplacement dans la vidéo (scrub), médiane sur 8 | 0.343 s | **0.259 s** | 0.356 s |
 | Relecture à chaud, 64 Mo | 2.065 s | 2.163 s | **1.960 s** |
 | ffprobe | 1.98 s | 1.34 s | **0.99 s** |
 | RSS | 75 Mo | **30 Mo** | 50 Mo |
@@ -178,7 +178,7 @@ les répétitions. Le TTFB médian de Real-Debrid sous charge est quatre fois su
 
 ### Où part vraiment l'ouverture à froid {#where-cold-open-actually-goes}
 
-`apiref.py` mesure la part du fournisseur, c'est-à-dire l'appel qui transforme un fichier stocké en URL lisible, puis le premier octet reçu de cette URL, sans zurg dans le chemin. Il a été lancé deux fois. La première exécution est antérieure au correctif AllDebrid, donc cette ligne n'a qu'un seul échantillon.
+`apiref.py` mesure la part du fournisseur, c'est-à-dire l'appel qui transforme un fichier stocké en URL récupérable, puis le premier octet reçu de cette URL, sans zurg dans le chemin. Il a été lancé deux fois. La première exécution est antérieure au correctif AllDebrid, donc cette ligne n'a qu'un seul échantillon.
 
 | | résolution | CDN TTFB | total fournisseur | ouverture à froid zurg | part de zurg |
 |---|---|---|---|---|---|
@@ -202,7 +202,7 @@ Les chiffres du fournisseur et ceux de zurg ne sont pas pris au même moment, do
 | PROPFIND sur toute la bibliothèque | 26 ms / 1.17 MB | 23 ms / 1.34 MB |
 
 L'instance fusionnée gère tous les comptes en même temps,
-et le corpus est volontairement réparti sur les trois,
+et le corpus est volontairement présent en entier sur les trois,
 donc elle teste le cas où une même release est présente sur plusieurs comptes.
 
 Ajouter TorBox et AllDebrid à une instance Real-Debrid ne coûte presque rien :
@@ -214,7 +214,7 @@ le corpus passant de trois copies à une seule.
 
 Combien de temps s'écoule entre un changement chez le fournisseur et la mise à jour du point de montage.
 
-| | Delete detected | Add detected |
+| | Suppression détectée | Ajout détecté |
 |---|---|---|
 | Real-Debrid | 18.7 s | 12.7 s |
 | AllDebrid | 16.5 s | 14.4 s |
@@ -297,7 +297,7 @@ La colonne des lectures terminées est la plus intéressante :
 
 > **Retiré le 2026-08-23. Ce n'est pas une limite de concurrence du fournisseur.** Retesté directement sur les API, avec des débits de lecture limités au débit réel de lecture plutôt qu'à plein régime via zurg, AllDebrid a résolu **4/8/12/16/24 liens distincts simultanés à 100 %** et maintenu **24/24** flux en direct. Les échecs ci-dessus venaient de **trois hôtes CDN d'AllDebrid routés vers le vide** : `l4m5n6.debrid.it`, `o7p8q9.debrid.it`, `c1uw74.debrid.it`. Ils se résolvent tous en `0.0.0.0` et représentent **15,6 % des liens résolus**. Le premier est le même hôte signalé plus bas dans ce document comme lien mort isolé ; ce n'était pas un cas isolé.
 >
-> Un hôte mort ne fait échouer que les fichiers qui sont dans le lot. Le nombre d'échecs augmente donc avec N et ressemble exactement à un plafond de concurrence. **Toute échelle qui tire davantage de fichiers distincts à mesure qu'elle monte reproduira ce faux résultat.**
+> Un hôte mort ne provoque un échec que lorsque son fichier fait partie du lot. Le nombre d'échecs augmente donc avec N et ressemble exactement à un plafond de concurrence. **Toute échelle qui tire davantage de fichiers distincts à mesure qu'elle monte reproduira ce faux résultat.**
 >
 > Toute la colonne des taux de réussite ici est limitée par la méthode, pour la même raison : ces essais ont tiré à plein régime sur une liaison saturée à 73–78 MB/s. Ce qu'elle mesure, c'est **le partage de la bande passante, pas une limite du fournisseur**. Les vrais plafonds par hôte, tous non documentés, sont : Real-Debrid **32** (coupé au niveau TCP), AllDebrid **32** (HTTP 429), TorBox **20** par hôte `nexus-NNN` (HTTP 429, par hôte et non par IP), et aucun plafond trouvé pour Premiumize à 64.
 >
@@ -309,7 +309,7 @@ La colonne des lectures terminées est la plus intéressante :
 
 Mêmes niveaux, un seul fichier, décalages différents : la forme lecture anticipée plus recherche.
 
-| streams | Real-Debrid | AllDebrid | TorBox |
+| flux | Real-Debrid | AllDebrid | TorBox |
 |---|---|---|---|
 | 4 | 4/4 | 4/4 | 4/4 |
 | 8 | 8/8 | 8/8 | 8/8 |
@@ -343,7 +343,7 @@ Le seul échec constant est un fichier AllDebrid unique dont le nom d'hôte CDN,
 
 ### Basculement : dans un seul sens {#failover-only-from-one-direction}
 
-Comme l'instance fusionnée ne peut pas répartir la charge, ce qu'elle est censée apporter, c'est la survie d'un compte défaillant. `ca/cdnfail.py` bloque le CDN d'un seul compte et laisse toutes les API et les autres comptes intacts. La bibliothèque se charge donc toujours, et seuls les octets sont touchés. Les releases lues font partie du corpus apparié : les trois comptes les contiennent toutes.
+Comme l'instance fusionnée ne peut pas répartir la charge, ce qu'elle est censée apporter, c'est de survivre à la défaillance d'un compte. `ca/cdnfail.py` bloque le CDN d'un seul compte et laisse toutes les API et les autres comptes intacts. La bibliothèque se charge donc toujours, et seuls les octets sont touchés. Les releases lues font partie du corpus apparié : les trois comptes les contiennent toutes.
 
 | CDN coupé | lectures servies | ce que la lecture a fait |
 |---|---|---|

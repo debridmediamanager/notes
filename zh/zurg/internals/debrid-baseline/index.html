@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851721320730">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817180565">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851721320730" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.851817180565" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851721320730" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817180565" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851721320730" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851721320730" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817180565" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851817180565" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -1090,7 +1090,7 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 <p>在 Real-Debrid 实例上再加上 TorBox 和 AllDebrid，几乎不增加开销：多出 465 个种子，只多了 49 次 API 调用和 5 MB RSS，耗时也没有可测量的变化。合并是真实有效的：三个账号单独加起来有 3,809 个种子，在这里合并后变成 3,781 个，语料从三份副本缩减为一份。</p>
 <h3 id="add-and-delete-detection">添加与删除检测</h3>
 <p>从提供商端发生变化到挂载目录同步，需要多长时间。</p>
-<retype-table copy-text="| | Delete detected | Add detected |
+<retype-table copy-text="| | 检测到删除 | 检测到添加 |
 |---|---|---|
 | Real-Debrid | 18.7 s | 12.7 s |
 | AllDebrid | 16.5 s | 14.4 s |">
@@ -1099,8 +1099,8 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 <thead>
 <tr>
 <th> </th>
-<th>Delete detected</th>
-<th>Add detected</th>
+<th>检测到删除</th>
+<th>检测到添加</th>
 </tr>
 </thead>
 <tbody>
@@ -1118,7 +1118,7 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 </table>
 </div>
 </retype-table>
-<p>两者都在一个 <code translate="no" v-pre>check_for_changes_every_secs</code> 周期加一次刷新的时间内完成，所以都不需要等待 <code translate="no" v-pre>library_resync_every_mins</code>。TorBox 没有测试：测试用的 probe release 永久保存在该账户上，删除后无法撤销，除非重新添加，而重新添加的内容可能没有缓存。</p>
+<p>两者都在一个 <code translate="no" v-pre>check_for_changes_every_secs</code> 周期加一次刷新的时间内完成，所以都不需要等待 <code translate="no" v-pre>library_resync_every_mins</code>。TorBox 没有测试：测试用的那个发布资源 永久保存在该账户上，删除后无法撤销，除非重新添加，而重新添加的内容可能没有缓存。</p>
 <h3 id="provider-outage-cdn-up">提供商中断，CDN 正常</h3>
 <p><code translate="no" v-pre>ca/outage.py</code> 会让每个服务商 API 调用都返回 503，同时放行内容请求，然后在这种状态下启动 zurg。</p>
 <retype-table copy-text="| | 故障前读取 | 故障期间编译的库 | 故障期间读取 |
@@ -1322,7 +1322,7 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 <p>只有当失效主机上的文件出现在批次里时才会失败，因此失败数会随 N 增加而上升，表现得就像并发上限。<strong>任何随着并发增加而抽取更多不同文件的测试阶梯，都会复现这个错误结论。</strong></p>
 <p>这一整列完成率也受测试方法限制，原因相同：这些测试是在 73–78 MB/s 的饱和链路上满速拉取的，所以它衡量的是<strong>带宽份额，而不是服务商限制</strong>。真正的单主机上限（目前都没有公开文档）是：Real-Debrid <strong>32</strong>（在 TCP 层被断开）、AllDebrid <strong>32</strong>（HTTP 429）、TorBox 每个 <code translate="no" v-pre>nexus-NNN</code> 主机 <strong>20</strong>（HTTP 429，按主机计，而不是按 IP 计），Premiumize 在 64 时未发现上限。</p>
 <p>对于撤回结论也不要过度解读：空路由主机大约 0.1 秒就失败，而上面的 TTFB 中位数超过了 3 秒。这是一种表现不同的慢失败，所以带宽饥饿很可能也存在。两种情况都说明问题不在服务商的上限。</p>
-<p><strong>由此得出的修复方法：</strong> 把 AllDebrid CDN 主机上的连接级失败当作可重试的错误，<strong>重新解锁链接</strong>，因为新的 <code translate="no" v-pre>/link/unlock</code> 会返回不同的主机，而不是降低并发。DNS 查询发现 <code translate="no" v-pre>0.0.0.0</code> 时直接拒绝，就能覆盖这里看到的所有情况，而且几乎没有额外成本。</p>
+<p><strong>由此得出的修复方法：</strong> 把 AllDebrid CDN 主机上的连接级失败当作可重试的错误，<strong>重新解锁链接</strong>，因为新的 <code translate="no" v-pre>/link/unlock</code> 会返回不同的主机，而不是降低并发。DNS 查询发现 <code translate="no" v-pre>0.0.0.0</code> 时直接拒绝，就能覆盖这里看到的所有情况，而且没有任何成本。</p>
 </blockquote>
 <h3 id="multiple-readers-one-file">多个读取者，同一文件</h3>
 <p>同样的并发数，同一个文件，不同的偏移量，也就是预读加跳转的模式。</p>
@@ -1368,7 +1368,7 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 这种反转就是诊断结果：它的限制不是带宽，也不是单个种子的上限，
 而是并发的<strong>链接解析</strong>。不同文件意味着不同的解锁；同一个文件只解析一次，之后就只管播放。</p>
 <blockquote>
-<p><strong>2026-08-23 已撤回</strong>：这种反转有更简单的解释。不同文件会分到不同的 CDN 主机，而 AllDebrid 的其中三台被 null-routed 了；同一个文件只会解析到一台主机，要么能用，要么不能。链接解析本身在 24 个并发下测试是正常的。参见上面的说明。</p>
+<p><strong>2026-08-23 已撤回</strong>：这种反转有更简单的解释。不同文件会分到不同的 CDN 主机，而 AllDebrid 的其中三台被空路由（黑洞路由）了；同一个文件只会解析到一台主机，要么能用，要么不能。链接解析本身在 24 个并发下测试是正常的。参见上面的说明。</p>
 </blockquote>
 <h3 id="multiple-readers-across-different-providers">多个读取者跨越不同提供商</h3>
 <p>这是混合提供商的情况，它需要一个 matched 语料无法提供的语料库。由于合并后的实例会从 <code translate="no" v-pre>Sources[0]</code> 提供一个多账号的版本，matched 语料的每次读取最终都会落到 Real-Debrid 上。因此这里的池是 provider-<em>exclusive</em>（独占）：8 个文件只有 Real-Debrid 有，7 个只有 AllDebrid 有，8 个只有 TorBox 有。</p>
@@ -1475,7 +1475,7 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 </blockquote>
 <h3 id="scanning">扫描</h3>
 <p><code translate="no" v-pre>ffprobe</code> 作用于整个 23 个文件的混合池，这相当于 Plex 的分析过程。</p>
-<retype-table copy-text="| concurrency | files/min | per-file median | per-file max | CPU s |
+<retype-table copy-text="| 并发数 | 文件/分钟 | 单文件耗时中位数 | 单文件最大耗时 | CPU 秒 |
 |---|---|---|---|---|
 | 1 | 43.7 | 1.16 s | 3.11 s | 2.22 |
 | 4 | 112.0 | 1.67 s | 4.19 s | 1.29 |
@@ -1484,11 +1484,11 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 <table class="comfortable">
 <thead>
 <tr>
-<th>concurrency</th>
-<th>files/min</th>
-<th>per-file median</th>
-<th>per-file max</th>
-<th>CPU s</th>
+<th>并发数</th>
+<th>文件/分钟</th>
+<th>单文件耗时中位数</th>
+<th>单文件最大耗时</th>
+<th>CPU 秒</th>
 </tr>
 </thead>
 <tbody>
@@ -1520,7 +1520,7 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 <p>扫描非常适合并行处理：从 1 个线程增加到 8 个线程，速度提升了 3.3 倍，而单文件延迟只增加了 60%。对于 3,316 个 release 的 Real-Debrid 库，在 <strong>1 个线程时大约需要 76 分钟，8 个线程时大约需要 23 分钟</strong>，这还不包括 Plex 自身的处理时间。</p>
 <h3 id="streaming-while-scanning">扫描时的串流</h3>
 <p>最需要担心的情况，是一次扫描撞上了暂时不正常的挂载点。<code translate="no" v-pre>fun</code> 上丢失的数万个 Plex 条目，就是这样造成的。</p>
-<retype-table copy-text="| scan concurrency | stream alone | stream during scan | kept | scan wall |
+<retype-table copy-text="| 扫描并发数 | 单独串流 | 扫描期间串流 | 保留比例 | 扫描耗时 |
 |---|---|---|---|---|
 | 4 | 57.7 MB/s | 66.5 MB/s | 115% | 11.8 s |
 | 8 | 67.8 MB/s | 66.8 MB/s | 98.5% | 9.7 s |">
@@ -1528,11 +1528,11 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 <table class="comfortable">
 <thead>
 <tr>
-<th>scan concurrency</th>
-<th>stream alone</th>
-<th>stream during scan</th>
-<th>kept</th>
-<th>scan wall</th>
+<th>扫描并发数</th>
+<th>单独串流</th>
+<th>扫描期间串流</th>
+<th>保留比例</th>
+<th>扫描耗时</th>
 </tr>
 </thead>
 <tbody>
@@ -1572,8 +1572,8 @@ Real-Debrid 在负载下的 TTFB 中位数是 AllDebrid 的四倍。</p>
 </li>
 <li>
 <p><del><strong>AllDebrid 在并发读取不同文件时会停止完成。</strong></del> <strong>2026-08-23 撤回——见上文「多个读取者，不同文件」中的说明。</strong> 原因是三个被空路由的 AllDebrid CDN 主机承载了 15.6% 的链接，而不是并发限制；直接重新测试后，AD 可以以 100% 的成功率同时解析 24 个不同的链接，并稳定支持 24/24 个流。原文保留如下以作记录。</p>
-<p>2 of 4, 3 of 8,
-4 of 12. 针对<em>单个</em>文件的相同并发水平是正常的（4/4、8/8），所以限制在于并发的链接解析，而不是带宽或每个种子的上限。四个文件同时播放，对一个家庭来说是很平常的晚上。</p>
+<p>4 个中 2 个、8 个中 3 个、
+12 个中 4 个。 针对<em>单个</em>文件的相同并发水平是正常的（4/4、8/8），所以限制在于并发的链接解析，而不是带宽或每个种子的上限。四个文件同时播放，对一个家庭来说是很平常的晚上。</p>
 </li>
 <li>
 <p><strong>拥有多个账户的版本始终从同一个账户提供服务。</strong> <code translate="no" v-pre>File.PrimarySource</code> 返回 <code translate="no" v-pre>Sources[0]</code>，所以选中的是最先被看到的那个账户。在 7 个语料库版本中验证为全部由 Real-Debrid 提供服务，而 AllDebrid 和 TorBox 持有相同的副本。它从不会挑选更快或负载更低的账户。</p>

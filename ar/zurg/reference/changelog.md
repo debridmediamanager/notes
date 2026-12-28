@@ -2,7 +2,7 @@
 
 ## ملفاتك تبقى، والإعدادات تخفي مفاتيحك وقراءات Usenet تصبح أكثر ثباتاً {#your-own-files-stay-settings-hide-your-keys-and-usenet-reads-are-steadier}
 
-This is a large round of fixes, in the nightly of 28 December 2026. Read the first list before you update.
+هذه جولة كبيرة من الإصلاحات، في الإصدار الليلي بتاريخ 28 ديسمبر 2026. اقرأ القائمة الأولى قبل أن تُحدِّث.
 
 ### تحقق قبل التحديث {#check-before-you-update}
 

@@ -78,7 +78,7 @@ cd /path/to/isolated/zurg/source
 make integration-test
 ```
 
-**Führe es auf einem isolierten Ziel auf `zen` aus.** Installiere dort eine Go-Toolchain, shellcheck, rclone und die .NET-Move-Probe. Die Suite erstellt ihre eigenen zurg-Prozesse und Mounts; sie erfordert nicht, dass der normale zurg-Dienst oder Mount auf zen ersetzt wird. Verwende ein separates Quellverzeichnis, `TMPDIR`, eine eigene Konfiguration, einen eigenen Port und `MOUNT_PATH`. Prüfe die Scratch-Konfiguration, bevor du sie ausführst, und behalte `INTEGRATION_LOCK_FILE=/tmp/zurg-integration-rd.lock` auch bei einem privaten `TMPDIR` bei, damit andere Sitzungen weiterhin mit deiner serialisiert werden.
+**Führe es auf einem isolierten Ziel auf `zen` aus.** Installiere dort eine Go-Toolchain, shellcheck, rclone und die .NET-Move-Probe. Die Suite erstellt ihre eigenen zurg-Prozesse und Mounts; sie erfordert nicht, dass der normale zurg-Dienst oder Mount auf zen ersetzt wird. Verwende ein separates Quellverzeichnis, `TMPDIR`, eine eigene Konfiguration, einen eigenen Port und `MOUNT_PATH`. Prüfe die Scratch-Konfiguration, bevor du sie ausführst, und behalte die hostweite `INTEGRATION_LOCK_FILE=/tmp/zurg-integration-rd.lock` auch bei einem privaten `TMPDIR` bei, damit andere Sitzungen weiterhin mit deiner serialisiert werden.
 
 Tests, deren Voraussetzungen fehlen, können mit einem erfolgreichen Exit-Code überspringen. Lies ihre Ausgabe, um zu prüfen, dass FUSE, rclone, Plex und NNTP wirklich gelaufen sind.
 

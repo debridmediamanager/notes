@@ -61,7 +61,7 @@ media player
 5. Bangun setiap provider yang dikonfigurasi dari registry, rakit menjadi `debrid.Set`, dan simpan handle bertipe pada Real-Debrid pertama. Dashboard, halaman hosts, dan network test tetap berbicara dengan RD secara spesifik.
 6. Buat `TorrentManager`, yang langsung memuat library cache dari disk di background lalu me-refresh-nya.
 7. Pasang router chi, jalankan HTTP server, lalu jalankan rclone setelah server mulai menerima koneksi.
-8. Tunggu SIGINT/SIGTERM/SIGQUIT. Saat sinyal diterima, hentikan HTTP server, hentikan layanan Plex, dan unmount rclone, masing-masing dengan batas waktu 20 detik.
+8. Tunggu SIGINT/SIGTERM/SIGQUIT. Saat sinyal diterima, drain HTTP server (selesaikan request yang sedang berjalan), hentikan layanan Plex, dan unmount rclone, masing-masing dengan batas waktu 20 detik.
 
 `ZURG_PPROF=1` mengaktifkan pprof di `127.0.0.1:6060`. Hanya loopback, karena profiling instance yang sedang berjalan adalah satu-satunya cara untuk melihat penyebab CPU saat lonjakan scan, tapi endpoint ini tidak boleh bisa diakses dari jaringan.
 
@@ -73,7 +73,7 @@ Bagian terbesarnya adalah `filters.go`: bahasa filter AND/OR bertingkat yang men
 
 Kondisinya mencakup nama torrent (`regex`, `contains`, `not_regex`), ukurannya, file-filenya (`any_file_inside_regex`, `any_file_inside_size_gte`), tag-tagnya (`tags_match_any`, `tags_missing_all`), umurnya (`added_within_hours`, `added_after`), properti turunan (`has_episodes`, `is_music`), dan akun asal torrent (`provider`, `not_provider`). Ada juga aturan tampilan per direktori: `only_show_the_biggest_file`, batas minimum dan maksimum ukuran.
 
-Regex yang dipakai untuk tiap torrent di setiap pass penetapan dikompilasi sekali di level package. Alasannya, `MustCompile` per pemanggilan ternyata memakan cukup banyak waktu saat startup.
+Regex yang dipakai untuk tiap torrent di setiap pass penetapan dikompilasi sekali di level package. Alasannya, `MustCompile` per pemanggilan terbukti mendominasi waktu startup.
 
 Config bisa diedit langsung dari dashboard. `UpdateConfigFileAtomic` melakukan edit per key dan tidak menulis ulang seluruh file, jadi komentar dan key yang tidak dikenal tetap aman.
 
@@ -133,9 +133,9 @@ Paket baru, implementasikan `debrid.Provider`, panggil `debrid.Register` di `ini
 
 ## Lapisan 3 — Library {#layer-3--the-library}
 
-`internal/torrent` adalah inti dari zurg dan paket terbesarnya. `TorrentManager` menyimpan seluruh library dalam peta konkuren `cmap` untuk pembacaan tanpa lock, menetapkan torrent ke direktori dengan mengevaluasi filter di config, me-resolve dan men-cache link, serta menjalankan background job.
+`internal/torrent` adalah inti dari zurg dan paket terbesarnya. `TorrentManager` menyimpan seluruh library dalam peta konkuren `cmap` untuk pembacaan tanpa lock, menetapkan torrent ke direktori dengan mengevaluasi filter di config, me-resolve dan men-cache link, serta menjalankan tugas latar belakang.
 
-### Persistence
+### Persistensi {#persistence}
 
 Setiap entri ditulis ke `data/<name>.zurgtorrent` dalam format JSON. Dua nama bisa menghasilkan satu nama file yang sama ("My Movie" dan "My_Movie"); yang kedua ditulis ke `data/<hash>+.zurgtorrent` (`dump_names.go`). Info per torrent disimpan dalam cache di `data/info/`. Saat restart, data dimuat dari disk dan langsung bisa dilayani, lalu disegarkan. Ini penting karena pemindaian dingin dibatasi oleh rate limit, bukan oleh CPU. Torrent yang sudah keluar dari akun bisa diarsipkan ke `dump/` dan ditampilkan sebagai direktori `__dump__` (`load_dumped_torrents`).
 
@@ -160,7 +160,7 @@ Salinan disimpan sesuai urutan di config, dan urutan itu juga menjadi urutan pri
 
 Akhiran hanya dipakai untuk kasus yang lebih jarang, yaitu ketika dua rilis *berbeda* memakai nama yang sama. Akhiran itu berupa tag dari hash konten itu sendiri, dan sama murninya dengan nama itu sendiri. Flag yang mengaktifkannya ditentukan oleh proses refresh, yang bisa melihat seluruh pustaka, lalu disimpan pada torrent.
 
-### Background jobs
+### Tugas latar belakang {#background-jobs}
 
 | Job | File | Fungsinya |
 |---|---|---|
@@ -179,7 +179,7 @@ Ini bagian terbesar kedua di paket ini. File membawa state FSM (`ok_file` / `bro
 2. **Download ulang file yang rusak** — pilih ulang hanya file yang rusak.
 3. **Reinsert** — tambahkan lagi magnet dan ambil link baru.
 4. **Archive** — jalan terakhir untuk rilis yang tidak bisa dipulihkan.
-5. **Tawarkan ke akun yang tidak memegang rilis itu** (`repair_across_accounts.go`) — tiap layanan punya cache sendiri-sendiri, jadi rilis yang sudah dihapus dari satu akun, atau ditolak karena nama file, bisa di-cache di akun lain. Begitu tidak ada akun pemegang rilis yang bisa memperbaikinya, akun yang dikonfigurasi dan tidak memegang rilis itu ditanya satu per satu, dan yang pertama sudah punya hash-nya akan mengambilnya. Listing setelahnya menggabungkannya ke entri sebagai salinan kedua lewat jalur `absorbCopy` biasa, yang otomatis menghapus verdict entri. Selalu hanya cached-only, lewat `AddIfCached` dan tidak pernah lewat `restrict_repair_to_cached` — add yang harus diambil dulu oleh akun akan dibatalkan dan dihapus lagi, jadi ini tetap repair dan bukan download ulang. Akun yang tidak menjawab akan di-backoff dari satu hari sampai sekitar dua minggu, dan satu sweep hanya membuat paling banyak sepuluh tawaran. Itulah yang membuatnya terjangkau dijalankan tanpa diminta terhadap library berisi rilis yang sudah divonis rusak.
+5. **Tawarkan ke akun yang tidak memegang rilis itu** (`repair_across_accounts.go`) — tiap layanan punya cache sendiri-sendiri, jadi rilis yang sudah dihapus dari satu akun, atau ditolak karena nama file, bisa di-cache di akun lain. Begitu tidak ada akun pemegang rilis yang bisa memperbaikinya, akun yang dikonfigurasi dan tidak memegang rilis itu ditanya satu per satu, dan yang pertama sudah punya hash-nya akan mengambilnya. Listing setelahnya menggabungkannya ke entri sebagai salinan kedua lewat jalur `absorbCopy` biasa, yang otomatis menghapus verdict entri. Selalu hanya cached-only, lewat `AddIfCached` dan tidak pernah lewat `restrict_repair_to_cached` — add yang harus diambil dulu oleh akun akan dibatalkan dan dihapus lagi, jadi ini tetap repair dan bukan download ulang. Akun yang menjawab tidak (menolak) akan di-backoff dari satu hari sampai sekitar dua minggu, dan satu sweep hanya membuat paling banyak sepuluh tawaran. Itulah yang membuatnya terjangkau dijalankan tanpa diminta terhadap library berisi rilis yang sudah divonis rusak.
 
 Selain itu ada exponential backoff, batas retry per copy (`RepairCycles`, `AssignRetries`, disimpan permanen supaya batasnya tetap berlaku setelah restart), gate budget add per jam dari `Capabilities.AddsPerHour`, pengecekan slot aktif, deduplikasi lewat antrean berbasis set, dan heuristik untuk satu sweep yang membaca rentetan kegagalan hoster-unavailable sebagai satu outage provider, bukan N torrent rusak. Verdict tidak bisa diperbaiki dicatat per copy dan hanya naik ke entri saat *setiap* copy punya verdict itu. Error permanen dari Real-Debrid tidak berarti apa-apa untuk copy TorBox.
 
@@ -197,13 +197,13 @@ Operator bisa memaksa repair secara manual. Status paksa disimpan di torrent, bu
 
 Ada dua pelajaran routing yang sudah dicatat di komentar dan sebaiknya tidak perlu dipelajari ulang: chi hanya menerapkan path param regex **di dalam satu segmen**. Akibatnya, file yang diakses lewat arsip (`<archive>.rar/<inner>.mkv`) atau direktori bertingkat di dalam arsip itu tidak cocok dengan route mana pun. Keduanya butuh wildcard di akhir. Lalu, path di dalam torrent dibagi antara listing dan download berdasarkan trailing slash, setelah route tidak lagi peduli seberapa dalam path itu.
 
-### Listings
+### Daftar isi direktori {#listings}
 
 `internal/dav` menghasilkan XML PROPFIND dan menangani DELETE, MOVE (rename, dengan validasi lintas direktori dan lintas torrent), serta varian Infuse. `pkg/dav` membuat XML-nya sendiri dengan string building yang dioptimalkan, bukan XML marshalling, menangani konversi RFC 3339 → RFC 1123 yang dibutuhkan klien WebDAV, dan melakukan escape path untuk URL maupun XML.
 
 `internal/htmlindex` merender pohon yang sama sebagai HTML untuk `/http/`.
 
-Keduanya menerapkan aturan visibilitas yang sama: hanya file terbesar, threshold ukuran, status broken/deleted. Keduanya juga menggabungkan arsip RAR multi-volume sehingga hanya volume pertama yang terlihat.
+Keduanya menerapkan aturan visibilitas yang sama: hanya file terbesar, ambang batas ukuran, status broken/deleted. Keduanya juga menggabungkan arsip RAR multi-volume sehingga hanya volume pertama yang terlihat.
 
 ### Jalur byte {#the-byte-path}
 
@@ -216,7 +216,7 @@ Keduanya menerapkan aturan visibilitas yang sama: hanya file terbesar, threshold
 - Menahan pembacaan sebentar selama jendela rate-limit, bukannya langsung error. Kalau pembacaan dibalas error selama cooldown singkat, satu akun yang kena throttle bisa berubah jadi badai error lewat VFS rclone: waiter yang macet, reader D-state, media server yang ikut hang. Jadi menahan pembacaan itu lebih murah. Kelas cooldown yang lebih panjang tetap gagal cepat.
 - Pembukuan bandwidth per-token, dengan counter direset jam tengah malam CET supaya cocok dengan reset traffic harian Real-Debrid.
 
-### Archives
+### Arsip {#archives}
 
 `internal/rarstream` mengurai header RAR4, RAR5 dan ZIP melalui permintaan rentang byte (HTTP 206), membangun peta chunk di seluruh volume, dan menyusun ulang isi satu file secara langsung. **Tidak ada dekompresi**. Hanya data yang disimpan (stored) yang didukung, dan itu yang dipakai rilisan scene. `VolumeKey` dan `IsVolume` menyeragamkan banyak konvensi penamaan multi-bagian (`.part001.rar`, `.r00`, `.rar`) yang dipakai `dav` dan `htmlindex` untuk menggabungkan volume menjadi satu entri. Daftar file di-cache pada torrent dan diberi stempel `ListingVersion` dari parser, sehingga daftar yang dibuat oleh parser berbeda akan dibuang, bukan disajikan.
 

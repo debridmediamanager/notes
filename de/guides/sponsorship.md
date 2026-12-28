@@ -1,10 +1,10 @@
 # Was dir eine Sponsoring gibt {#what-a-sponsorship-gives-you}
 
-DMM ist kostenlos. Sponsoring bezahlt das Hosting und hält zurg und rex am Laufen. Diese Seite listet jeden Vorteil auf und zeigt, wo du ihn einrichtest.
+DMM und rex sind kostenlos. Sponsoring hält sie kostenlos und finanziert das Hosting und die Entwicklung, zurg eingeschlossen. Diese Seite listet alle Vorteile auf und zeigt, wo du sie einrichtest.
 
-Werde Sponsor auf [gatekeeper](https://gatekeeper.debridmediamanager.com/). Melde dich dort an, um deinen DMM-API-Key zu sehen. **Open DMM with this key** verknüpft ihn in diesem Browser. Trag denselben Key in den anderen Diensten ein, die danach fragen. Behalte ihn für dich, denn er funktioniert wie ein Passwort.
+Werde Sponsor auf [gatekeeper](https://gatekeeper.debridmediamanager.com/). Melde dich dort an, um deinen DMM-API-Schlüssel zu sehen. **Open DMM with this key** verknüpft ihn in diesem Browser. Trage denselben Schlüssel in den anderen Diensten ein, die danach fragen. Behalte ihn für dich, denn er funktioniert wie ein Passwort.
 
-Vorteile hängen am Sponsoring. Endet es, stoppt DMM sie bei der nächsten Anfrage. Jellyfin- und Emby-Plugins, die du schon installiert hast, funktionieren weiter, aber neue Downloads und Updates hören auf. Gatekeeper entzieht beim nächsten Check den zurg-Zugang und die Discord-Rolle. **Reset key** macht den alten Key auf einen Schlag überall ungültig.
+Die Vorteile hängen am Sponsoring. Endet es, stoppt DMM sie bei der nächsten Anfrage. Bereits installierte Jellyfin- und Emby-Plugins funktionieren weiter, aber neue Downloads und Updates hören auf. Gatekeeper entzieht beim nächsten Check den zurg-Zugriff und die Discord-Rolle. **Reset key** macht den alten Schlüssel überall auf einmal ungültig.
 
 ## zurg
 
