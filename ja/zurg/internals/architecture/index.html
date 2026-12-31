@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817127192">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023343397">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851817127192" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852023343397" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817127192" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023343397" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817127192" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023343397" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -639,7 +639,7 @@ downloads/torrents、mount の操作、download requirements）。実際の処�
 | `internal/alldebrid` | AllDebrid v4.1 | フォームエンコードされたPOSTを使います。論理的な失敗は HTTP **200** と `status:&quot;error&quot;` で返ってくるため、HTTPステータスを見ても呼び出しが成功したかは分かりません。ファイルは `/magnet/files` の裏にあります。このエンドポイントはバッチを受け付けるので、同時に来た検索は1回のリクエストにまとめられます。ネストしたファイルツリーは深さ優先で平らにされ、その順序が重要です。 |
 | `internal/nzb` | Usenetで、debridサービスではまったくありません | `nzbs/` にあるNZBファイルはトレントとして扱われます。読み込みのたびに記事を取得し、必要に応じてyEncデコードします。リンクは `nzb://&lt;nzb-id&gt;/&lt;file-index&gt;` の形で、ローカルから配信されます。そのため `DownloadFile` は、プロキシするのではなく、HTTPレスポンスを作り出します。 |
 | `internal/nntp` | 最小限のUsenetクライアント | 接続プールは、アカウントで許可された接続数を上限とします。message idによるBODY/STATと、yEncデコードを行います。1接続では達成可能なスループットのごく一部しか出ないため、ファイルの読み込みは許可された接続数全体に分散されます。 |
-| `internal/par2` | GF(2^16) 上の PAR2 / Reed-Solomon | 記事がサーバーから消えたとき、リリース自身のリカバリボリュームが、その記事が持っていたバイト列を復元します。計算が特に重いです。対象ファイルの生き残っているスライスを全部、1回ずつ必要とするためです。そのため、バックグラウンドジョブとして1リリースずつ実行され、リーダーが無音の代わりに返すバイト範囲のパッチを生成します。 |
+| `internal/par2` | GF(2^16) 上の PAR2 / Reed-Solomon | 記事がサーバーから消えたとき、リリース自身のリカバリボリュームが、その記事が持っていたバイト列を復元します。特有の形でコストがかかります。対象ファイルの生き残っているスライスを全部、1回ずつ必要とするためです。そのため、バックグラウンドジョブとして1リリースずつ実行され、リーダーが無音の代わりに返すバイト範囲のパッチを生成します。 |
 | `internal/rdclient` | 共通の低レベルHTTP | レイテンシ順にランク付けされたCDNエンドポイント間のホストローテーション、トークンバケットによる制限、バックオフ付きリトライ、プロキシ対応、カスタムDNS、IPv4/IPv6の強制、地理的に固定されたCDNの優先設定があります。`IPRepository` がネットワークテストとそのディスク上のキャッシュを管理します。 |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -679,7 +679,7 @@ downloads/torrents、mount の操作、download requirements）。実際の処�
 <tr>
 <td><code translate="no" v-pre>internal/par2</code></td>
 <td>GF(2^16) 上の PAR2 / Reed-Solomon</td>
-<td>記事がサーバーから消えたとき、リリース自身のリカバリボリュームが、その記事が持っていたバイト列を復元します。計算が特に重いです。対象ファイルの生き残っているスライスを全部、1回ずつ必要とするためです。そのため、バックグラウンドジョブとして1リリースずつ実行され、リーダーが無音の代わりに返すバイト範囲のパッチを生成します。</td>
+<td>記事がサーバーから消えたとき、リリース自身のリカバリボリュームが、その記事が持っていたバイト列を復元します。特有の形でコストがかかります。対象ファイルの生き残っているスライスを全部、1回ずつ必要とするためです。そのため、バックグラウンドジョブとして1リリースずつ実行され、リーダーが無音の代わりに返すバイト範囲のパッチを生成します。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>internal/rdclient</code></td>

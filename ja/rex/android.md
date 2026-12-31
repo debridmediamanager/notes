@@ -16,19 +16,19 @@ rex for Android は無料です。debrid アカウントや Usenet もこの中�
 
 ## ステップ 1. アプリを入手する {#step-1-get-the-app}
 
-選び方は一つだけにしてください。どの方法でも、rex の更新の仕方がそれぞれ違います。
+方法を1つ選んでください。どの方法でも、それぞれのやり方で rex を最新に保ちます。
 
-| 方法 | 向いている用途 |
+| 方法 | 向いている端末 |
 |---|---|
-| Google Play | スマホ、タブレット、Android TV、Google TV。近日公開 |
+| [Google Play](https://play.google.com/store/apps/details?id=com.debridmediamanager.rex) | スマホ、タブレット、Android TV、Google TV |
 | [Amazon Appstore](https://www.amazon.com/dp/B0HRQM5GGW) | Fire TV と Fire タブレット |
-| [Obtainium](#with-obtainium) | スマホとタブレット。アップデートが出ると知らせてくれます |
+| [Obtainium](#with-obtainium) | スマホとタブレット。アップデートが出たら知らせてくれます |
 | [Downloader](#with-downloader-on-fire-tv) | Fire TV とテレビボックス |
-| [GitHub のファイル](#the-file-from-github) | どの端末でも。更新は自分でインストールします |
+| [GitHub からのファイル](#the-file-from-github) | どの端末でも。アップデートは自分で入れます |
 
-**方法は混ぜられません。** Google Play、Amazon Appstore、GitHub のファイル（Obtainium や Downloader でインストールするものも含む）は署名の仕方が違うため、ある方法でインストールした rex を別の方法で更新することはできません。方法を切り替えるには、rex をアンインストールして、手順 2 と 3 をやり直し、アドオンもインストールし直してください。
+**方法は混在できません。** Google Play、Amazon Appstore、GitHub からのファイル（Obtainium と Downloader もこれを入れます）は署名が異なるため、ある方法で入れた rex を別の方法で更新することはできません。切り替えるときは、rex をアンインストールし、Step 2 と Step 3 をやり直して、アドオンをもう一度入れてください。
 
-**最初から入っているアドオンが違います。** GitHub のファイルでは、最初から [rex-addons](https://github.com/debridmediamanager/rex-addons) リポジトリが追加されています。ストア版では Internet Archive アドオンだけが最初から入っています。rex-addons も使いたい場合は、自分で追加してください（[アドオン](#addons)を参照）。
+**最初に入っているアドオンが異なります。** GitHub からのファイルでは、最初から [rex-addons](https://github.com/debridmediamanager/rex-addons) リポジトリが追加された状態になります。ストア版では最初は Internet Archive アドオンだけが入っています。rex-addons も使いたい場合は、自分で追加してください（[アドオン](#addons) を参照）。
 
 ### Obtainium を使う {#with-obtainium}
 

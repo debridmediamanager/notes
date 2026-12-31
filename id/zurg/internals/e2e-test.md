@@ -21,7 +21,7 @@ PLEX_URL="http://your-plex:32400" PLEX_TOKEN="your-token" ./scripts/plex-e2e-tes
 
 ### Apa Yang Diuji {#what-it-tests}
 
-| Step | Description |
+| Langkah | Deskripsi |
 |------|-------------|
 | 1 | Cari library Movies lewat Plex API |
 | 2 | Ambil total jumlah film |
@@ -153,7 +153,7 @@ Apa dampaknya pada sebuah run, setelah empat dari enam script gagal pada build y
 
 Assertion delete dan repair yang paling terdampak. Sebelum menyalahkan perubahan, baca konteks kegagalan yang dijelaskan di bawah. Dan jika sebuah run harus bersih, hentikan dulu repair di instance lain.
 
-**Dua script ini tidak boleh berjalan bersamaan**, baik di host ini maupun dari sesi lain di host ini. Keduanya berbagi anggaran API per menit milik akun, sehingga satu pasangan memicu `API rate limit (code=34)` dan assertion mulai gagal karena trafik, bukan karena perilaku (diukur di `fun`, dua run paralel). Selain itu, setiap script menghapus torrent *berdasarkan hash*, sehingga cleanup satu run dengan senang hati akan menghapus fixture run lain. Karena itu setiap script mengambil lock untuk seluruh host di awal `main`, sebelum panggilan API pertama, dan menahannya sampai keluar.
+**Tidak boleh ada dua script mana pun dari script-script ini yang berjalan bersamaan**, baik di host ini maupun dari sesi lain di host ini. Keduanya berbagi anggaran API per menit milik akun, sehingga satu pasangan memicu `API rate limit (code=34)` dan assertion mulai gagal karena trafik, bukan karena perilaku (diukur di `fun`, dua run paralel). Selain itu, setiap script menghapus torrent *berdasarkan hash*, sehingga cleanup satu run dengan senang hati akan menghapus fixture run lain. Karena itu setiap script mengambil lock untuk seluruh host di awal `main`, sebelum panggilan API pertama, dan menahannya sampai keluar.
 
 | Variabel | Default | Keterangan |
 |----------|---------|-------------|

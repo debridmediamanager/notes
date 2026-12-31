@@ -1,6 +1,6 @@
 # Internos {#internals}
 
-Como o zurg é construído. Como ele foi medido. As notas de design por trás das partes mais complicadas. Escrito para quem está prestes a mexer no código. Nada disso é necessário para rodar o zurg.
+Como o zurg é construído. Os resultados das medições dele. As notas de design por trás das partes mais complicadas. Escrito para quem está prestes a mexer no código. Nada disso é necessário para rodar o zurg.
 
 ## A forma disso {#the-shape-of-it}
 
@@ -15,9 +15,9 @@ Como o zurg é construído. Como ele foi medido. As notas de design por trás da
 
 | Página | O que contém |
 |---|---|
-| [Linha de base do debrid](debrid-baseline.md) | Quanto o zurg custa e a velocidade dele com Real-Debrid, AllDebrid e TorBox. |
+| [Referência de debrid](debrid-baseline.md) | Quanto o zurg custa e a velocidade dele com Real-Debrid, AllDebrid e TorBox. |
 | [Ciclo de vida do torrent](torrent-lifecycle.md) | O que cada conta realmente informa durante um download, capturado ao vivo. |
-| [Notas da API do Real-Debrid](realdebrid-behavior.md) | Semântica dos links, seleção de arquivos e o que "cached" realmente significa. |
+| [Notas sobre a API do Real-Debrid](realdebrid-behavior.md) | Semântica dos links, seleção de arquivos e o que "cached" realmente significa. |
 
 ## Contratos que o zurg precisa cumprir {#contracts-zurg-has-to-satisfy}
 
@@ -37,6 +37,6 @@ Como o zurg é construído. Como ele foi medido. As notas de design por trás da
 
 ## Testes {#testing}
 
-- [Testes E2E](e2e-test.md) explica o que a suíte end to end testa e quanto custa rodá-la.
+- [Testes E2E](e2e-test.md) explica o que a suíte de ponta a ponta testa e quanto custa rodá-la.
 
 O que cada serviço faz e quais são os limites dele fica em [Provedores](../providers/index.md), e não aqui.

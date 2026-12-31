@@ -20,15 +20,15 @@ rex для Android бесплатен. Хотите добавить в него
 
 | Способ | Подходит для |
 |---|---|
-| Google Play | Телефонов, планшетов, Android TV и Google TV. Скоро появится |
+| [Google Play](https://play.google.com/store/apps/details?id=com.debridmediamanager.rex) | Телефонов, планшетов, Android TV и Google TV |
 | [Amazon Appstore](https://www.amazon.com/dp/B0HRQM5GGW) | Fire TV и планшетов Fire |
 | [Obtainium](#with-obtainium) | Телефонов и планшетов. Сообщает, когда выходит обновление |
-| [Downloader](#with-downloader-on-fire-tv) | Fire TV и ТВ-боксов |
+| [Downloader](#with-downloader-on-fire-tv) | Fire TV и ТВ-приставок |
 | [Файл с GitHub](#the-file-from-github) | Любых устройств. Обновления вы устанавливаете сами |
 
-**Способы не смешиваются.** Google Play, Amazon Appstore и файл с GitHub (который также устанавливают Obtainium и Downloader) подписаны по-разному, поэтому один не может обновить другой. Чтобы сменить способ, удалите rex, заново выполните Шаги 2 и 3 и установите аддоны заново.
+**Способы нельзя смешивать.** Google Play, Amazon Appstore и файл с GitHub (который также устанавливают Obtainium и Downloader) подписаны по-разному, поэтому один не может обновить другой. Чтобы переключиться, удалите rex, заново выполните шаги 2 и 3 и установите свои аддоны снова.
 
-**Начинаются они с разными аддонами.** Файл с GitHub сразу добавляет репозиторий [rex-addons](https://github.com/debridmediamanager/rex-addons). Версии из магазинов начинаются только с аддона Internet Archive; если хотите rex-addons, добавьте его сами (см. [Дополнения](#addons)).
+**Начинают они с разными аддонами.** Версия с файлом с GitHub начинается с уже добавленным репозиторием [rex-addons](https://github.com/debridmediamanager/rex-addons). Версии из магазинов начинаются только с аддоном Internet Archive; добавьте rex-addons сами (см. [Дополнения](#addons)), если он вам нужен.
 
 ### С помощью Obtainium {#with-obtainium}
 

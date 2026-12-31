@@ -1,14 +1,14 @@
 # Arquitectura {#architecture}
 
-A mapa de lo que es zurg, cómo encajan las piezas y por qué existe cada paquete. Pensado para alguien que está a punto de cambiar el código: nombra las decisiones que sostienen todo el diseño y los invariantes que son fáciles de romper sin darse cuenta.
+Un mapa de lo que es zurg, cómo encajan las piezas y por qué existe cada paquete. Pensado para alguien que está a punto de cambiar el código: nombra las decisiones que sostienen todo el diseño y los invariantes que son fáciles de romper sin darse cuenta.
 
-El detalle de cada paquete está en su `doc.go`. Este documento está un nivel por encima: la forma del conjunto y el razonamiento que se deriva de esa forma.
+El detalle de cada paquete está en su `doc.go`. Este documento está un nivel por encima: la forma del conjunto y el razonamiento del que se deriva esa forma.
 
 ## Qué es zurg {#what-zurg-is}
 
 Un daemon en Go que muestra la biblioteca de torrents de una cuenta debrid como un sistema de archivos virtual. No guarda ningún medio. Cada lectura se convierte en un GET HTTP con rangos contra el CDN del proveedor, en el momento de la petición.
 
-No guarda contenido propio y rechaza los PUT, así que, en lo que importa para los bytes, es de solo lectura. Se aceptan dos escrituras: un rename, que guarda un nombre y no toca ninguna cuenta ([renaming.md](../guides/renaming.md)), y un DELETE, que elimina la release de todas las cuentas que la tengan. `__magic__` añade una tercera dentro de un espacio de nombres, un layout guardado ([magic.md](../guides/magic.md)), en todo su contenido excepto en `__magic__/__all__` y en las carpetas de release que hay directamente dentro, que es el espejo calculado del que importan los clientes de descarga.
+No guarda contenido propio y rechaza los PUT, así que, en lo que importa para los bytes, es de solo lectura. Se aceptan dos escrituras: un renombrado, que guarda un nombre y no toca ninguna cuenta ([renaming.md](../guides/renaming.md)), y un DELETE, que elimina la release de todas las cuentas que la tengan. `__magic__` añade una tercera dentro de un espacio de nombres, un layout guardado ([magic.md](../guides/magic.md)), en todo su contenido excepto en `__magic__/__all__` y en las carpetas de release que hay directamente dentro, que es el espejo calculado del que importan los clientes de descarga.
 
 Cuatro vistas de la misma biblioteca:
 
@@ -292,18 +292,18 @@ Dos cosas distintas comparten la palabra "Plex":
 
 ## Compilar, probar y desplegar {#build-test-deploy}
 
-- **Build**: `make build`. La versión, el commit y la hora de compilación se inyectan mediante
+- **Compilación**: `make build`. La versión, el commit y la hora de compilación se inyectan mediante
   ldflags en `internal/version`.
-- **Unit tests**: `go test ./...`. El pre-commit ejecuta gofmt, golangci-lint,
+- **Pruebas unitarias**: `go test ./...`. El pre-commit ejecuta gofmt, golangci-lint,
   `go test -short` y un conjunto de calidad completo.
-- **Integration tests**: `make integration-test`, de más barato a más caro, con
+- **Pruebas de integración**: `make integration-test`, de más barato a más caro, con
   `refresh_repair` al final porque espera a que termine un escaneo completo de la biblioteca. Ejecútalos en un
   equipo que tenga Go, rclone, FUSE y Plex juntos. En otro caso, las pruebas de montaje y de Plex se omiten con un aviso bien visible pero aun así terminan con código 0, así que fíjate en la salida y no en el código de salida. Consulta [e2e-test.md](e2e-test.md).
 - **Docker**: compilación en dos etapas sobre Alpine; la imagen de ejecución añade ffmpeg, rclone,
   fuse3 y un healthcheck.
-- **Deploy**: `make deploy USER=… HOST=… DIR=…`, que detiene Plex y los servicios de zurg,
+- **Despliegue**: `make deploy USER=… HOST=… DIR=…`, que detiene Plex y los servicios de zurg,
   reemplaza el binario, espera a que `version.txt` responda 200 y luego reinicia Plex.
 
 ## Por dónde empezar a mirar {#where-to-look-first}
 
-El código de este proyecto suele dejar constancia del *porqué* en los comentarios, normalmente con el fallo que motivó el cambio. Cada paquete tiene un `doc.go`. Si vas a cambiar algo, lee primero el `doc.go` de ese paquete y el comentario de bloque encima del tipo que vas a tocar: ahí están las restricciones que no se ven en las firmas.
+El código de este proyecto deja siempre constancia del *porqué* en los comentarios, normalmente con el fallo que motivó el cambio. Cada paquete tiene un `doc.go`. Si vas a cambiar algo, lee primero el `doc.go` de ese paquete y el comentario de bloque encima del tipo que vas a tocar: ahí están las restricciones que no se ven en las firmas.

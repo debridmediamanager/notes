@@ -16,19 +16,19 @@ rex pour Android est gratuit. Vous voulez aussi y intégrer vos comptes debrid e
 
 ## Étape 1. Installer l'application {#step-1-get-the-app}
 
-Choisissez une seule façon. Chacune met rex à jour à sa manière.
+Choisissez une façon. Chacune tient rex à jour à sa manière.
 
 | Façon | Idéal pour |
 |---|---|
-| Google Play | Téléphones, tablettes, Android TV et Google TV. Bientôt disponible |
+| [Google Play](https://play.google.com/store/apps/details?id=com.debridmediamanager.rex) | Téléphones, tablettes, Android TV et Google TV |
 | [Amazon Appstore](https://www.amazon.com/dp/B0HRQM5GGW) | Fire TV et tablettes Fire |
-| [Obtainium](#with-obtainium) | Téléphones et tablettes. Il vous prévient quand une mise à jour sort |
+| [Obtainium](#with-obtainium) | Téléphones et tablettes. Il vous signale quand une mise à jour est disponible |
 | [Downloader](#with-downloader-on-fire-tv) | Fire TV et boîtiers TV |
-| [Le fichier depuis GitHub](#the-file-from-github) | Tous les appareils. Vous installez les mises à jour vous-même |
+| [Le fichier depuis GitHub](#the-file-from-github) | N'importe quel appareil. Vous installez les mises à jour vous-même |
 
-**Les façons ne se mélangent pas.** Google Play, l'Amazon Appstore et le fichier depuis GitHub (que Obtainium et Downloader installent aussi) sont signés différemment, donc l'une ne peut pas mettre à jour une autre. Pour changer, désinstallez rex, refaites les étapes 2 et 3, puis réinstallez vos addons.
+**Les façons ne se mélangent pas.** Google Play, l'Amazon Appstore et le fichier depuis GitHub (que Obtainium et Downloader installent aussi) sont signés différemment, donc l'une ne peut pas mettre à jour une autre. Pour changer, désinstallez rex, refaites les étapes 2 et 3 et réinstallez vos addons.
 
-**Elles ne démarrent pas avec les mêmes addons.** Le fichier depuis GitHub démarre avec le dépôt [rex-addons](https://github.com/debridmediamanager/rex-addons) déjà ajouté. Les versions du store commencent uniquement avec l'addon Internet Archive ; ajoutez rex-addons vous-même (voir [Modules complémentaires](#addons)) si vous le voulez.
+**Elles démarrent avec des addons différents.** Le fichier depuis GitHub démarre avec le dépôt [rex-addons](https://github.com/debridmediamanager/rex-addons) déjà ajouté. Les versions des stores ne démarrent qu'avec l'addon Internet Archive ; ajoutez rex-addons vous-même (voir [Modules complémentaires](#addons)) si vous le souhaitez.
 
 ### Avec Obtainium {#with-obtainium}
 

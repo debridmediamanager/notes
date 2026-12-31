@@ -21,7 +21,7 @@ PLEX_URL="http://your-plex:32400" PLEX_TOKEN="your-token" ./scripts/plex-e2e-tes
 
 ### Ce qu'il teste {#what-it-tests}
 
-| Step | Description |
+| Étape | Description |
 |------|-------------|
 | 1 | Trouver la bibliothèque Movies via l'API Plex |
 | 2 | Obtenir le nombre total de films |
@@ -109,7 +109,7 @@ Les helpers communs se trouvent dans `integration/lib.sh` (contrôle des process
 
 La suite utilise un seul compte de test Real-Debrid, et ce compte n'est pas privé. Le zurg de production de `zen` surveille la même bibliothèque : il liste et actualise donc les torrents qu'un test vient d'ajouter. Toute instance sur le compte **avec la réparation activée** vérifie, répare et range aussi ces torrents.
 
-Les deux échecs ci-dessous ont été diagnostiqués le 2026-08-23, alors que le zurg de `macmini` tournait sur ce compte avec la réparation toutes les 10 minutes. Cette instance a été arrêtée le 2026-08-29 et personne ne la surveille, et les runs de zen tournent avec `enable_repair: false`. Donc, depuis le 2026-09-01, aucun des deux échecs n'a de source active. Ils reviennent dès que la réparation est activée n'importe où sur ce compte, et c'est pour cela que la sérialisation décrite ci-dessous reste en place.
+Les deux échecs ci-dessous ont été diagnostiqués le 2026-08-23, alors que le zurg de `macmini` tournait sur ce compte avec la réparation toutes les 10 minutes. Cette instance a été arrêtée le 2026-08-29 et personne ne la surveille, et celui de zen tourne avec `enable_repair: false`. Donc, depuis le 2026-09-01, aucun des deux échecs n'a de source active. Ils reviennent dès que la réparation est activée n'importe où sur ce compte, et c'est pour cela que la sérialisation décrite ci-dessous reste en place.
 
 Voici ce que cela fait à un run, après que quatre des six scripts ont échoué sur le build testé *et* sur sa référence :
 
@@ -133,7 +133,7 @@ Un verrou laissé par un run tué est récupéré automatiquement : le répertoi
 
 ### Durée d'exécution {#runtime}
 
-La première exécution sur un work dir donné paie un scan de bibliothèque à froid : un appel info et une vérification de lien par torrent, cadencés par le budget API du compte. Sur un compte de quelques milliers de torrents, cela prend des dizaines de minutes. Ce compte en comptait 3,361 le 2026-08-29, assez pour déclencher un `code=34` soutenu et faire durer un script une vingtaine de minutes. Le work dir conserve trois caches entre les exécutions pour que les suivantes les sautent : `info/`, `linkcache/` et les résultats des tests réseau. Supprimez le work dir pour forcer le chemin à froid.
+La première exécution sur un work dir donné paie un scan de bibliothèque à froid : un appel info et une vérification de lien par torrent, cadencés par le budget API du compte. Sur un compte de quelques milliers de torrents, cela prend des dizaines de minutes. Ce compte en comptait 3 361 le 2026-08-29, assez pour déclencher un `code=34` soutenu et faire durer un script une vingtaine de minutes. Le work dir conserve trois caches entre les exécutions pour que les suivantes évitent ce scan : `info/`, `linkcache/` et les résultats des tests réseau. Supprimez le work dir pour forcer le chemin à froid.
 
 `linkcache/` est ce que `internal/debrid.LinkCache` persiste, un fichier par instance de fournisseur. C'est la moitié qui supprime les vingt minutes : la première fois qu'un torrent est vu, l'un de ses liens est résolu pour être vérifié. Cela représente un appel `unrestrict/link` par torrent avec un cache vide, et rien avec un cache chaud. Le gain est limité par le TTL de 4h du cache : une nouvelle exécution de la suite le lendemain repart à froid. Cela accélère donc les itérations, pas une première exécution.
 
@@ -186,7 +186,7 @@ make force-location-test
 
 Ce test ne fait pas partie de `make integration-test` : il faut le lancer volontairement. Mesuré sur
 `fun` le 2026-08-29, les hôtes `nyk` forcés se résolvaient en enregistrements AAAA que le client de téléchargement contacte en `tcp4`, donc chaque HEAD se terminait par `no suitable address
-found`. Avec trois tentatives chacun, l'analyse de la bibliothèque sur laquelle ce test attend patine pendant presque une heure avant d'échouer à cause du réseau de l'hôte plutôt que de zurg. Le test vérifie déjà si une région est défaillante (voir ci-dessous), mais cette vérification ne couvre pas le cas d'un hôte qui ne peut pas joindre une région *saine* en IPv4.
+found`. Avec trois tentatives chacun, l'analyse de la bibliothèque sur laquelle ce test attend patine pendant presque une heure avant d'échouer à cause du réseau de l'hôte plutôt que de zurg. Le test est déjà ignoré (skip) lorsqu'une région est défaillante (voir ci-dessous), mais cette vérification ne couvre pas le cas d'un hôte qui ne peut pas joindre une région *saine* en IPv4.
 
 Prépare un cache de test réseau épinglé sur `LOCATION` (par défaut `nyk`), puis vérifie qu'un lien résolu via le point de terminaison `/strm/` de zurg redirige vers un hôte de téléchargement situé dans cette région. `MAX_GEO_PROBES` (par défaut `4`) limite le nombre de serveurs géographiques que l'étape de préparation interroge.
 
@@ -347,4 +347,4 @@ Choisis un compte avec une marge dont rien ne dépend : un serveur dont le plafo
 
 ### Pas dans la suite {#not-in-the-suite}
 
-`rename_integration.sh`, `tag_stats_integration.sh` et `test_repair_verification.sh` ne sont pas lancés par `make integration-test`. Ils contiennent encore leurs propres copies des helpers d'avant `lib.sh`. Porte-les sur `lib.sh` et donne-leur des ports qui n'entrent pas en conflit avant de les brancher.
+`rename_integration.sh`, `tag_stats_integration.sh` et `test_repair_verification.sh` ne sont pas lancés par `make integration-test`. Ils contiennent encore leurs propres copies des fonctions utilitaires d'avant `lib.sh`. Porte-les sur `lib.sh` et donne-leur des ports qui n'entrent pas en conflit avant de les brancher.

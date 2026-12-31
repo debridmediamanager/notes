@@ -317,7 +317,7 @@ cd integration/nzbbench && go build -o /tmp/nzbbench . && cd -
 - 运行 move 拒绝检查需要：来自 `scripts/build-rclone-move-fix.sh` 的修正版 rclone，并且要同时通过 `RCLONE_BIN` 和 `RCLONE_TEST_BIN` 进行设置。仅仅是较新的未打补丁的上游 rclone 是不够的。详见 [MOVE 回归问题](rclone-move-refusal.md)。你可以通过 `DOTNET_MOVE_PROBE_BIN` 提供一个预编译的辅助程序，也可以使用 Docker 来构建它。如果以非特权容器用户身份构建，需要为 .NET 同时提供一个可写的 `XDG_DATA_HOME`，以及它的 CLI 和 NuGet 缓存目录。
 - 运行 Usenet 基准测试需要：一个新闻服务账号，以及 Go、`git`、`tar` 和 `make`。它会基于某个 nightly 标签的 `git archive` 来构建基线。
 
-### 为基准测试单独准备一个新闻账号 {#give-the-benchmark-its-own-news-account}
+### 为基准测试单独准备一个Usenet 新闻服务器账号 {#give-the-benchmark-its-own-news-account}
 
 连接配额属于**账户**，而不属于某个进程。如果让基准测试指向生产实例已经在用的账户，两者就会共同占用这份配额。这时服务器会拒绝*更早建立的*连接，也就是生产实例的连接，而生产实例完全不知道是基准测试造成了这个问题。
 

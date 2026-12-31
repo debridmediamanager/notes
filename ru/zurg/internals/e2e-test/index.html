@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817162818">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023361844">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851817162818" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852023361844" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817162818" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023361844" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817162818" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851817162818" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023361844" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852023361844" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -660,7 +660,7 @@ make integration-test</code></pre>
 </div>
 </retype-table>
 <p><code translate="no" v-pre>force_location_integration.sh</code> <strong>не</strong> входит в набор. Он проверяет что-то о сетевом пути этого хоста до CDN Real-Debrid, а не о zurg, поэтому падает там, где этот путь не может ответить, независимо от изменения, которое тестируется. Запускайте его намеренно командой <code translate="no" v-pre>make force-location-test</code> на хосте с рабочим IPv4 до региона, который вы форсируете. См. <doc-anchor-trigger to="#force-location-integration-test">Интеграционный тест Force Location</doc-anchor-trigger>.</p>
-<p>Пять тестов, которые используют Real-Debrid, работают с одним и тем же аккаунтом, см. <doc-anchor-trigger to="#the-real-debrid-test-account-is-shared">аккаунт используется совместно</doc-anchor-trigger>. Бенчмарк работает с новостным аккаунтом и вообще не обращается к Real-Debrid, но берёт ту же общесистемную блокировку, что и остальные: замер, сделанный рядом с чтением другого набора, измеряет именно этот набор.</p>
+<p>Пять тестов, которые используют Real-Debrid, работают с одним и тем же аккаунтом, см. <doc-anchor-trigger to="#the-real-debrid-test-account-is-shared">аккаунт используется совместно</doc-anchor-trigger>. Бенчмарк работает с новостным аккаунтом и вообще не обращается к Real-Debrid, но берёт ту же общесистемную блокировку, что и остальные: замер, сделанный рядом с чтением другого набора, измеряет на самом деле другой набор.</p>
 <p>Тест монтирования работает и на Mac, если установлен macFUSE. Он проверен и на macFUSE, и на Linux <code translate="no" v-pre>fusermount</code>. Тесту Plex нужны <code translate="no" v-pre>plex_server_url</code> и <code translate="no" v-pre>plex_token</code> в его временном конфиге, а Plex должен иметь возможность пройти по каждому родительскому каталогу временного монтирования. Монтирование внутри приватного домашнего каталога может работать для тестового пользователя, но оставаться недоступным для Plex.</p>
 <p><code translate="no" v-pre>make integration-test</code> собирает zurg, запускает shellcheck по скриптам, самопроверку <code translate="no" v-pre>lib.sh</code> и юнит-тесты <code translate="no" v-pre>integration/nzbbench</code>, затем запускает все семь тестов, от самых дешёвых к дорогим: кэш сетевого теста, монтирование rclone, Plex, монтирование <code translate="no" v-pre>__magic__</code>, отказ в перемещении .NET, refresh/repair и в конце бенчмарк Usenet. Последние два самые затратные: refresh/repair ждёт полного сканирования библиотеки, а бенчмарк дважды читает гигабайты с новостного сервера. Поэтому ошибка в любом из остальных тестов не должна обходиться ценой этого ожидания.
 <code translate="no" v-pre>make integration-test-media</code> запускает тесты монтирования rclone, Plex и <code translate="no" v-pre>__magic__</code>, а <code translate="no" v-pre>make nzb-bench-test</code> только бенчмарк.</p>
@@ -709,9 +709,9 @@ make integration-test</code></pre>
 <p><strong>Как читать сбой.</strong> Каждый <code translate="no" v-pre>fail</code> теперь выводит из лога zurg этого прогона: количество каждого симптома общего аккаунта (<code translate="no" v-pre>invalid_download_code</code>, <code translate="no" v-pre>hoster_unavailable</code>, строки о лимите запросов, <code translate="no" v-pre>code=34</code>, <code translate="no" v-pre>Link verification failed</code>, <code translate="no" v-pre>keeping files as broken</code>, <code translate="no" v-pre>broken_file]</code>, <code translate="no" v-pre>Deleted downloads entry</code>), затем последние десять таких строк и последние несколько строк с именем тестируемой фикстуры. Строка <code translate="no" v-pre>none present, so this failure is probably zurg's own and not the account's</code> означает, что пора смотреть код.</p>
 <p>В <code translate="no" v-pre>docs/realdebrid-behavior.txt</code> описана семантика ссылок, на которой всё это держится: какие ссылки с какого аккаунта активируются и почему <code translate="no" v-pre>unavailable_file</code> и <code translate="no" v-pre>hoster_unavailable</code> означают разное.</p>
 <h3 id="runtime">Время выполнения</h3>
-<p>Первый запуск для конкретной рабочей папки (work dir) платит за холодное сканирование библиотеки: один вызов info и одну проверку ссылок на каждый торрент, с темпом, который задаёт API-бюджет аккаунта. На аккаунте с несколькими тысячами торрентов это десятки минут. На этом аккаунте было 3 361 торрент на 2026-08-29, этого хватило, чтобы получить устойчивый <code translate="no" v-pre>code=34</code> и потратить около двадцати минут на один скрипт. Между запусками рабочая папка хранит три кэша, поэтому следующие запуски их пропускают: <code translate="no" v-pre>info/</code>, <code translate="no" v-pre>linkcache/</code> и результаты тестов сети. Чтобы принудительно пройти холодный путь, удалите рабочую папку.</p>
+<p>Первый запуск для конкретной рабочей папки (work dir) платит за холодное сканирование библиотеки: один вызов info и одну проверку ссылок на каждый торрент, с темпом, который задаёт API-бюджет аккаунта. На аккаунте с несколькими тысячами торрентов это десятки минут. На этом аккаунте было 3 361 торрент на 2026-08-29, этого хватило, чтобы получить устойчивый <code translate="no" v-pre>code=34</code> и потратить около двадцати минут на один скрипт. Между запусками рабочая папка хранит три кэша, поэтому следующие запуски пропускают холодное сканирование: <code translate="no" v-pre>info/</code>, <code translate="no" v-pre>linkcache/</code> и результаты тестов сети. Чтобы принудительно пройти холодный путь, удалите рабочую папку.</p>
 <p><code translate="no" v-pre>linkcache/</code> — это то, что сохраняет <code translate="no" v-pre>internal/debrid.LinkCache</code>, по одному файлу на каждый экземпляр провайдера. Именно эта часть убирает те двадцать минут: при первом появлении торрента одна из его ссылок разрешается, чтобы её проверить. Это один вызов <code translate="no" v-pre>unrestrict/link</code> на торрент, когда кэш пустой, и бесплатно, когда кэш уже прогрет. Выигрыш ограничен TTL кэша в 4 часа, так что перезапуск набора на следующий день снова будет холодным. Поэтому эта часть ускоряет итерации, но не первый запуск.</p>
-<p>Ни <code translate="no" v-pre>info/</code>, ни <code translate="no" v-pre>linkcache/</code> не лишены ссылок, и в обоих лежат коды, которые другой экземпляр на том же общем аккаунте может отозвать. <code translate="no" v-pre>.zurginfo</code> — это дословный <code translate="no" v-pre>TorrentInfo</code>, так что в нём есть Real-Debrid коды <code translate="no" v-pre>/d/</code> торрента, а <code translate="no" v-pre>linkcache/</code> хранит то, во что эти коды разрешились. Оба всё равно сохраняются. Пересборка этих кэшей и стоит десятков минут. Отозванная запись при этом не даёт неверного ответа: проверка получает <code translate="no" v-pre>404 invalid_download_code</code>, zurg инвалидирует эту запись и выпускает новую. Поэтому платят вызовом только отозванные записи. Ожидайте, что их будет немного в каждом запуске, и что ускорение будет зависеть от их количества.</p>
+<p>Ни <code translate="no" v-pre>info/</code>, ни <code translate="no" v-pre>linkcache/</code> не лишены ссылок, и в обоих лежат коды, которые другой экземпляр на том же общем аккаунте может отозвать. <code translate="no" v-pre>.zurginfo</code> — это дословный <code translate="no" v-pre>TorrentInfo</code>, так что в нём есть Real-Debrid коды <code translate="no" v-pre>/d/</code> торрента, а <code translate="no" v-pre>linkcache/</code> хранит то, во что эти коды разрешились. Оба всё равно сохраняются. Пересборка этих кэшей и стоит десятков минут. Отозванная запись при этом не даёт неверного ответа: проверка получает <code translate="no" v-pre>404 invalid_download_code</code>, zurg инвалидирует эту запись и выпускает новую. Поэтому платят вызовом только отозванные записи. Ожидайте, что какие-то такие записи будут в каждом запуске, и что ускорение будет зависеть от их количества.</p>
 <p>Фикстура ещё уже. <code translate="no" v-pre>clean_state_for_hash</code> удаляет те записи <code translate="no" v-pre>info/</code>, у которых хеш совпадает с её хешем, так что список ссылок всегда заново запрашивается с аккаунта. <code translate="no" v-pre>linkcache/</code> же ключуется по ссылке, а не по хешу, и на каждую фикстуру не очищается. Поэтому <em>разрешение</em> одной из таких ссылок может остаться от предыдущего запуска. На это ни одна проверка здесь не опирается: фикстуры проверяют обновление, маршрутизацию, монтирование и ремонт. Устаревшее разрешение не проходит верификацию, и его перевыпускают до того, как его увидит любой из тестов.</p>
 <h3 id="refreshrepair-integration-test">Интеграционный тест Refresh/Repair</h3>
 <div id="refreshrepair-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -719,7 +719,7 @@ make integration-test</code></pre>
 </doc-codeblock></div>
 <p>Автоматическое восстановление в тестовом конфиге остаётся выключенным. Два явных запроса <code translate="no" v-pre>/manage/{hash}/repair</code> обходят эту настройку и чинят свои фикстуры.
 Если включить восстановление без участия пользователя, zurg начнёт сканировать и менять несвязанные записи в общем аккаунте, и на это уйдёт бюджет API, который нужен для проверок.
-<code translate="no" v-pre>refresh_repair_config_test.sh</code> проверяет сгенерированный конфиг без обращений к провайдеру, используя отредактированный тестовый входной файл, снятый с сбоя от 2026-09-10.</p>
+<code translate="no" v-pre>refresh_repair_config_test.sh</code> проверяет сгенерированный конфиг без обращений к провайдеру, используя тестовый входной файл со скрытыми конфиденциальными данными, снятый с сбоя от 2026-09-10.</p>
 <retype-table copy-text="| Сценарий | Описание |
 |----------|----------|
 | 1. Автоматическое обновление (добавление) | Добавляет торрент через RD API и ждёт, пока цикл обновления его заметит. Без перезапуска, иначе тест проверял бы путь холодной загрузки |
@@ -777,7 +777,7 @@ make integration-test</code></pre>
 | `INITIAL_SCAN_TIMEOUT` | `3600` | Сколько секунд ждать первого полного прохода обновления |
 | `REFRESH_TIMEOUT` | `120` | Сколько секунд ждать, пока обновление подхватит добавление или удаление |
 | `REPAIR_TIMEOUT` | `300` | Сколько секунд ждать, пока восстановление завершится |
-| `STREAM_LOGS` | `true` | Выводить лог zurg из stderr в реальном времени |
+| `STREAM_LOGS` | `true` | Выводить лог zurg в stderr в реальном времени |
 | `ZURG_BIN` | `$(pwd)/zurg` | Путь к бинарному файлу zurg — абсолютный, потому что zurg запускается из рабочей директории |
 | `WORK_DIR` | `$TMPDIR/zurg-refresh-repair` | Рабочая директория (сохраняется между запусками) |
 | `WORK_DIR_CLEANUP` | `false` | Удалять рабочую директорию при выходе, и тогда кеши, благодаря которым последующие запуски быстрее, тоже пропадут |">
@@ -839,7 +839,7 @@ make integration-test</code></pre>
 <tr>
 <td><code translate="no" v-pre>STREAM_LOGS</code></td>
 <td><code translate="no" v-pre>true</code></td>
-<td>Выводить лог zurg из stderr в реальном времени</td>
+<td>Выводить лог zurg в stderr в реальном времени</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>ZURG_BIN</code></td>
@@ -866,7 +866,7 @@ make integration-test</code></pre>
 </doc-codeblock></div>
 <p>Не входит в <code translate="no" v-pre>make integration-test</code>, запускается только вручную. Замер на <code translate="no" v-pre>fun</code> 2026-08-29 показал: принудительные хосты <code translate="no" v-pre>nyk</code> резолвятся в AAAA-записи, а клиент загрузки подключается по <code translate="no" v-pre>tcp4</code>, поэтому каждый HEAD заканчивался ошибкой <code translate="no" v-pre>no suitable address found</code>. При трёх повторах на каждый запрос сканирование библиотеки, которое ждёт этот тест, висит почти час, прежде чем упасть из-за сети хоста, а не из-за zurg. Тест уже пропускается, если регион нездоров (см. ниже), но эта проверка не покрывает хост, который не может достучаться до <em>здорового</em> региона по IPv4.</p>
 <p>Заполняет сетевой тестовый кэш, закреплённый за <code translate="no" v-pre>LOCATION</code> (по умолчанию <code translate="no" v-pre>nyk</code>), а затем проверяет, что ссылка, полученная через эндпоинт zurg <code translate="no" v-pre>/strm/</code>, перенаправляет на хост загрузки в этом регионе. <code translate="no" v-pre>MAX_GEO_PROBES</code> (по умолчанию <code translate="no" v-pre>4</code>) ограничивает, сколько гео-серверов проверяет шаг заполнения кэша.</p>
-<p>Если задан <code translate="no" v-pre>cdn_host_preference</code>, каждая ссылка, которую проверяет zurg, идёт через принудительный регион, так что при нездоровом регионе список остаётся пустым, и выглядит это как баг zurg. Поэтому тест сначала проверяет регион и пропускается, а не падает, если Real-Debrid не выдаёт для него ссылку или хост, который её отдаёт, не отдаёт байты.</p>
+<p>Если задан <code translate="no" v-pre>cdn_host_preference</code>, каждая ссылка, которую проверяет zurg, идёт через принудительный регион, так что при нездоровом регионе список остаётся пустым, и выглядит это как баг zurg. Поэтому тест сначала проверяет регион и пропускается, а не падает, если Real-Debrid не выдаёт для него ссылку или хост, который он возвращает, не отдаёт байты.</p>
 <h3 id="network-test-cache-integration-test">Интеграционный тест Network Test Cache</h3>
 <div id="network-test-cache-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/network_test_cache_integration.sh</code></pre>
@@ -963,8 +963,8 @@ make integration-test</code></pre>
 </table>
 </div>
 </retype-table>
-<p>То, что фикстура появилась в маунте, здесь скорее предусловие, а не проверка: если Plex настроен, zurg ещё и прогоняет свой matcher по всей библиотеке Plex. Это конкурирует с обновлением, так что листинг VFS может сильно отставать. Тест об этом сообщает и продолжает работу после истечения <code translate="no" v-pre>MOUNT_VISIBLE_TIMEOUT</code> (по умолчанию <code translate="no" v-pre>420</code>). Шаги 5 и 6 всё равно упадут, если Plex не видит файл, а проверка того, что инвалидация работает, — задача теста маунта. <code translate="no" v-pre>PLEX_URL</code> и <code translate="no" v-pre>PLEX_TOKEN</code> переопределяют <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> из конфига.</p>
-<p>Plex автоматически сканирует новую секцию и может закончить раньше, чем создание вернёт управление. Тест записывает это начальное количество. Шаг 5 отдельно проверяет, что zurg ставит в очередь правильный путь после явного запроса manage.</p>
+<p>То, что фикстура появилась в маунте, здесь предусловие, а не проверка: если Plex настроен, zurg ещё и прогоняет свой matcher по всей библиотеке Plex. Это конкурирует с обновлением, так что листинг VFS может сильно отставать. Тест об этом сообщает и продолжает работу после истечения <code translate="no" v-pre>MOUNT_VISIBLE_TIMEOUT</code> (по умолчанию <code translate="no" v-pre>420</code>). Шаги 5 и 6 всё равно упадут, если Plex не видит файл, а проверка того, что инвалидация работает, — задача теста маунта. <code translate="no" v-pre>PLEX_URL</code> и <code translate="no" v-pre>PLEX_TOKEN</code> переопределяют <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> из конфига.</p>
+<p>Plex автоматически сканирует новую секцию и может закончить раньше, чем создание вернёт управление. Тест сообщает это начальное количество. Шаг 5 отдельно проверяет, что zurg ставит в очередь правильный путь после явного запроса manage.</p>
 <p>Секция создаётся с <code translate="no" v-pre>agent=tv.plex.agents.none</code> и сканером <code translate="no" v-pre>Plex Video Files</code>, поэтому Plex индексирует всё локально и не обращается к онлайн-агенту метаданных. По пути наружу секция удаляется, в том числе при ошибке, из ловушки EXIT. При SIGKILL ничего не выполняется, так что после убитого запуска проверяйте и удаляйте только свою секцию. Существующие секции харнес не трогает, потому что они могут принадлежать другой сессии. Существующие библиотеки не затрагиваются никогда.</p>
 <p>Шаг 5 просит zurg выполнить побочные эффекты через <code translate="no" v-pre>POST /manage/{hash}/scan</code>, а не ждать очередного прохода обновления. Триггер назначения папки срабатывает один раз, когда торрент обнаруживается, а это неизбежно происходит раньше, чем появляется секция. Ждать следующего полного прохода — это десятки минут на аккаунте с несколькими тысячами торрентов. Проверяемое сопоставление при этом не меняется: zurg по-прежнему должен сам сопоставить путь своей библиотеки с нужной секцией.</p>
 <h3 id="usenet-benchmark-regression">Регрессия бенчмарка Usenet</h3>
@@ -1168,7 +1168,7 @@ rclone не подойдёт. См. <a href="../rclone-move-refusal/">регре
 </li>
 </ul>
 <h3 id="give-the-benchmark-its-own-news-account">Дайте бенчмарку собственный аккаунт на news-сервере</h3>
-<p>Квота подключений принадлежит <strong>аккаунту</strong>, а не процессу. Если направить бенчмарк на аккаунт, на котором уже работает рабочий экземпляр, оба будут расходовать один план вместе, и в итоге сервер отказывает <em>более старому</em> держателю подключения, то есть рабочему экземпляру, который ничего не знает о бенчмарке, из-за которого это произошло.</p>
+<p>Квота подключений принадлежит <strong>аккаунту</strong>, а не процессу. Если направить бенчмарк на аккаунт, на котором уже работает рабочий экземпляр, оба вместе превысят план, и в итоге сервер отказывает <em>более старому</em> держателю подключения, то есть рабочему экземпляру, который ничего не знает о бенчмарке, из-за которого это произошло.</p>
 <p>Поэтому бенчмарк берёт данные из <code translate="no" v-pre>CONFIG_PATH</code> только как запасной вариант и <strong>отказывается использовать аккаунт, на котором на этом хосте уже открыты подключения</strong>. Заведите для него отдельный аккаунт в файле <code translate="no" v-pre>~/.config/zurg/bench-account.env</code>:</p>
 <div id="give-the-benchmark-its-own-news-account-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">BENCH_NNTP_HOST=news.example.net
@@ -1178,7 +1178,7 @@ BENCH_NNTP_USER=...
 BENCH_NNTP_PASS=...
 BENCH_NNTP_CONNECTIONS=25</code></pre>
 </doc-codeblock></div>
-<p>Выбирайте аккаунт с запасом, который ни от чего не зависит: сервер, измеренный предел которого намного выше того, что настроено у любого экземпляра, чтобы бенчмарк не мог лишить читателя ресурсов. Всё, что экспортировано в командной строке, важнее файла. А <code translate="no" v-pre>BENCH_ALLOW_SHARED_ACCOUNT=1</code> снимает запрет, если вы уже убедились, что места хватит.</p>
+<p>Выбирайте аккаунт с запасом, от которого ничего не зависит: сервер, измеренный предел которого намного выше того, что настроено у любого экземпляра, чтобы бенчмарк не мог лишить читателя ресурсов. Всё, что экспортировано в командной строке, важнее файла. А <code translate="no" v-pre>BENCH_ALLOW_SHARED_ACCOUNT=1</code> снимает запрет, если вы уже убедились, что места хватит.</p>
 <h3 id="not-in-the-suite">Нет в наборе</h3>
 <p><code translate="no" v-pre>rename_integration.sh</code>, <code translate="no" v-pre>tag_stats_integration.sh</code> и
 <code translate="no" v-pre>test_repair_verification.sh</code> не запускаются через <code translate="no" v-pre>make integration-test</code>. В них всё ещё есть собственные копии вспомогательных функций из времён до <code translate="no" v-pre>lib.sh</code>. Перенесите их на <code translate="no" v-pre>lib.sh</code> и назначьте им непересекающиеся порты, прежде чем подключать их к запуску.</p>

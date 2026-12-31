@@ -37,6 +37,6 @@ Comment zurg est construit. Ce qu'il a été mesuré à. Les notes de conception
 
 ## Tests {#testing}
 
-- [Tests E2E](e2e-test.md) décrit ce que la suite de tests end to end couvre et ce que coûte son exécution.
+- [Tests E2E](e2e-test.md) décrit ce que la suite de tests de bout en bout couvre et ce que coûte son exécution.
 
 Le fonctionnement d'un service particulier et ses limites se trouvent dans [Fournisseurs](../providers/index.md) plutôt qu'ici.

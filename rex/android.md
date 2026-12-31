@@ -20,7 +20,7 @@ Pick one way. Each one keeps rex up to date its own way.
 
 | Way | Good for |
 |---|---|
-| Google Play | Phones, tablets, Android TV and Google TV. Coming soon |
+| [Google Play](https://play.google.com/store/apps/details?id=com.debridmediamanager.rex) | Phones, tablets, Android TV and Google TV |
 | [Amazon Appstore](https://www.amazon.com/dp/B0HRQM5GGW) | Fire TV and Fire tablets |
 | [Obtainium](#with-obtainium) | Phones and tablets. It tells you when an update is out |
 | [Downloader](#with-downloader-on-fire-tv) | Fire TV and TV boxes |

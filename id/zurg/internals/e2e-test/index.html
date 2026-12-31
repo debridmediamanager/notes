@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817108961">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023333827">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851817108961" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852023333827" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817108961" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023333827" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817108961" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851817108961" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023333827" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852023333827" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -459,7 +459,7 @@
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">PLEX_URL=&quot;http://your-plex:32400&quot; PLEX_TOKEN=&quot;your-token&quot; ./scripts/plex-e2e-test.sh</code></pre>
 </doc-codeblock></div>
 <h3 id="what-it-tests">Apa Yang Diuji</h3>
-<retype-table copy-text="| Step | Description |
+<retype-table copy-text="| Langkah | Deskripsi |
 |------|-------------|
 | 1 | Cari library Movies lewat Plex API |
 | 2 | Ambil total jumlah film |
@@ -472,8 +472,8 @@
 <table class="comfortable">
 <thead>
 <tr>
-<th>Step</th>
-<th>Description</th>
+<th>Langkah</th>
+<th>Deskripsi</th>
 </tr>
 </thead>
 <tbody>
@@ -709,7 +709,7 @@ di bawah <code translate="no" v-pre>make test-integration-lib</code>.</p>
 <li><strong>Delete yang dibatalkan.</strong> Instance yang melakukan repair menambahkan lagi torrent yang baru saja dihapus oleh run ini, sehingga <code translate="no" v-pre>refresh never dropped &lt;hash&gt; after it was deleted from the account</code> gagal, padahal library itu sudah melaporkan kondisi yang benar.</li>
 </ul>
 <p>Assertion delete dan repair yang paling terdampak. Sebelum menyalahkan perubahan, baca konteks kegagalan yang dijelaskan di bawah. Dan jika sebuah run harus bersih, hentikan dulu repair di instance lain.</p>
-<p><strong>Dua script ini tidak boleh berjalan bersamaan</strong>, baik di host ini maupun dari sesi lain di host ini. Keduanya berbagi anggaran API per menit milik akun, sehingga satu pasangan memicu <code translate="no" v-pre>API rate limit (code=34)</code> dan assertion mulai gagal karena trafik, bukan karena perilaku (diukur di <code translate="no" v-pre>fun</code>, dua run paralel). Selain itu, setiap script menghapus torrent <em>berdasarkan hash</em>, sehingga cleanup satu run dengan senang hati akan menghapus fixture run lain. Karena itu setiap script mengambil lock untuk seluruh host di awal <code translate="no" v-pre>main</code>, sebelum panggilan API pertama, dan menahannya sampai keluar.</p>
+<p><strong>Tidak boleh ada dua script mana pun dari script-script ini yang berjalan bersamaan</strong>, baik di host ini maupun dari sesi lain di host ini. Keduanya berbagi anggaran API per menit milik akun, sehingga satu pasangan memicu <code translate="no" v-pre>API rate limit (code=34)</code> dan assertion mulai gagal karena trafik, bukan karena perilaku (diukur di <code translate="no" v-pre>fun</code>, dua run paralel). Selain itu, setiap script menghapus torrent <em>berdasarkan hash</em>, sehingga cleanup satu run dengan senang hati akan menghapus fixture run lain. Karena itu setiap script mengambil lock untuk seluruh host di awal <code translate="no" v-pre>main</code>, sebelum panggilan API pertama, dan menahannya sampai keluar.</p>
 <retype-table copy-text="| Variabel | Default | Keterangan |
 |----------|---------|-------------|
 | `INTEGRATION_LOCK_FILE` | `$TMPDIR/zurg-integration-rd.lock` | Lock-nya. `flock` jika tersedia, jika tidak, direktori `.d` yang diberi stempel pid (macOS tidak punya `flock`) |

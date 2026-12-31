@@ -4,7 +4,7 @@ Fast alle Namen, die zurg anzeigt, werden berechnet und nie gespeichert. Der Ord
 
 Die Ausnahme ist eine Umbenennung, die der Betreiber selbst angefordert hat. Die wird gespeichert, und zwar direkt am Release, und sie hat Vorrang vor allen Ableitungen unten. Abschnitt 9 enthält die Regeln, und die Anleitung zum Umbenennen ist die Fassung für Anwender. Alles andere auf dieser Seite beschreibt den Namen, den ein Release hat, wenn keine Umbenennung gesetzt ist.
 
-Daraus folgt eine Konsequenz, die man gleich vorweg nennen sollte, weil sie die meisten Überraschungen bei allem verursacht, was zurg einbindet: Ein Ordner kann seinen Namen ändern, ohne dass ihn jemand „umbenannt“ hat. Die Eingaben haben sich geändert, also hat sich auch die Ausgabe geändert.
+Daraus folgt eine Konsequenz, die man gleich vorweg nennen sollte, weil sie die meisten Überraschungen bei allem verursacht, was sich an zurg anbindet: Ein Ordner kann seinen Namen ändern, ohne dass ihn jemand „umbenannt“ hat. Die Eingaben haben sich geändert, also hat sich auch die Ausgabe geändert.
 
 Diese Datei enthält die Regeln, nicht die Schwellenwerte. Wo eine Regel über eine Heuristik entschieden wird, nennt sie die Funktion, die das entscheidet, und hört dort auf. Diese Heuristiken sind an echten Releases abgestimmt und ändern sich, und wenn man sie hier abschreibt, hat man nur eine weitere Sache, die synchron gehalten werden muss. Code-Verweise sind paketrelativ.
 
@@ -64,7 +64,7 @@ Es gibt drei Suffix-Formate. Sie haben nichts miteinander zu tun.
                 sechs Hex-Zeichen aus dem eigenen Infohash dieses Releases. Innerhalb der
                 Gruppe behält das ZULETZT HINZUGEFÜGTE Release den nackten Namen, und
                 jedes andere bekommt das Tag. Entschieden wird einmal pro Refresh durch einen Durchlauf,
-                der die ganze Bibliothek sehen kann und als KeySuffixed gespeichert wird, damit
+                der die ganze Bibliothek sehen kann; das Ergebnis wird als KeySuffixed gespeichert, damit
                 GetKey eine reine Funktion des Torrents bleibt
                 (`internal/torrent/key.go`, disambiguateNames). Ein RD-Torrent
                 und ein NZB desselben Releases sind hier zwei verschiedene Releases,
@@ -113,7 +113,7 @@ Eingebaut und reserviert:
 
 `__downloads__` und `__magic__` sind keine Filter, daher werden sie von Hand an die Root-Auflistung angehängt, und `__magic__` erscheint nur, wenn magic aktiviert ist. Jeder Name, der mit `int__` beginnt, wird in der Root-Auflistung komplett übersprungen.
 
-Pro Konto gibt es noch einen weiteren, `"__" + account name + "__"` – `__realdebrid__`, `__torbox__`, `__nzb__` –, der aus dem providers-Block erstellt wird. Er bestimmt auch, woher Lesezugriffe kommen: Eine Datei, die unter `__torbox__` geöffnet wird, wird von TorBox ausgeliefert, auch wenn ein anderes Konto dasselbe Release hat und laut Konfigurationsreihenfolge gewinnen würde. Ein Konto, dessen Name mit einem reservierten kollidieren würde, bekommt keines, und zurg gibt eine Warnung aus. Alles andere auf der Root-Ebene ist ein Schlüssel aus dem `directories:`-Block, unverändert.
+Pro Konto gibt es noch einen weiteren, `"__" + account name + "__"` – `__realdebrid__`, `__torbox__`, `__nzb__` –, der aus dem providers-Block erstellt wird. Er bestimmt auch, wohin Lesezugriffe gehen: Eine Datei, die unter `__torbox__` geöffnet wird, wird von TorBox ausgeliefert, auch wenn ein anderes Konto dasselbe Release hat und laut Konfigurationsreihenfolge gewinnen würde. Ein Konto, dessen Name mit einem reservierten kollidieren würde, bekommt keines, und zurg gibt eine Warnung aus. Alles andere auf der Root-Ebene ist ein Schlüssel aus dem `directories:`-Block, unverändert.
 
 ## 9. Vom Nutzer umbenannt {#9-user-renames}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817180565">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023371476">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851817180565" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852023371476" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817180565" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023371476" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817180565" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.851817180565" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023371476" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852023371476" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -1153,7 +1153,7 @@ make nzb-bench-test</code></pre>
 <li>运行 move 拒绝检查需要：来自 <code translate="no" v-pre>scripts/build-rclone-move-fix.sh</code> 的修正版 rclone，并且要同时通过 <code translate="no" v-pre>RCLONE_BIN</code> 和 <code translate="no" v-pre>RCLONE_TEST_BIN</code> 进行设置。仅仅是较新的未打补丁的上游 rclone 是不够的。详见 <a href="../rclone-move-refusal/">MOVE 回归问题</a>。你可以通过 <code translate="no" v-pre>DOTNET_MOVE_PROBE_BIN</code> 提供一个预编译的辅助程序，也可以使用 Docker 来构建它。如果以非特权容器用户身份构建，需要为 .NET 同时提供一个可写的 <code translate="no" v-pre>XDG_DATA_HOME</code>，以及它的 CLI 和 NuGet 缓存目录。</li>
 <li>运行 Usenet 基准测试需要：一个新闻服务账号，以及 Go、<code translate="no" v-pre>git</code>、<code translate="no" v-pre>tar</code> 和 <code translate="no" v-pre>make</code>。它会基于某个 nightly 标签的 <code translate="no" v-pre>git archive</code> 来构建基线。</li>
 </ul>
-<h3 id="give-the-benchmark-its-own-news-account">为基准测试单独准备一个新闻账号</h3>
+<h3 id="give-the-benchmark-its-own-news-account">为基准测试单独准备一个Usenet 新闻服务器账号</h3>
 <p>连接配额属于<strong>账户</strong>，而不属于某个进程。如果让基准测试指向生产实例已经在用的账户，两者就会共同占用这份配额。这时服务器会拒绝<em>更早建立的</em>连接，也就是生产实例的连接，而生产实例完全不知道是基准测试造成了这个问题。</p>
 <p>所以，基准测试只在没有其他选择时才会借用 <code translate="no" v-pre>CONFIG_PATH</code> 中的账户，并且<strong>拒绝借用在本机上已经有连接打开的账户</strong>。最好在 <code translate="no" v-pre>~/.config/zurg/bench-account.env</code> 中为它配置一个专用账户：</p>
 <div id="give-the-benchmark-its-own-news-account-code-1" class="codeblock-wrapper"><doc-codeblock>

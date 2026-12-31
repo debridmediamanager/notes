@@ -10,9 +10,9 @@ adalah tolok ukur yang harus dikalahkannya.
 
 ## Cara membacanya {#how-to-read-it}
 
-Tiga penyedia ini juga bukan tiga pesaing. Jumlah libraries mereka berbeda dua orde besaran — 3416 torrent di Real-Debrid, 479 di TorBox, 14 di AllDebrid — jadi waktu build dingin dalam angka mutlak lebih banyak bercerita tentang akun daripada tentang zurg. Karena itu, setiap angka yang bergantung pada ukuran juga diberikan per torrent, dan perbandingan yang paling berarti selalu **build ini melawan build berikutnya pada akun yang sama**.
+Tiga penyedia ini juga bukan tiga pesaing. Jumlah pustaka mereka berbeda dua orde besaran — 3416 torrent di Real-Debrid, 479 di TorBox, 14 di AllDebrid — jadi waktu build dingin dalam angka mutlak lebih banyak bercerita tentang akun daripada tentang zurg. Karena itu, setiap angka yang bergantung pada ukuran juga diberikan per torrent, dan perbandingan yang paling berarti selalu **build ini melawan build berikutnya pada akun yang sama**.
 
-Yang benar-benar bisa dibandingkan antarpenyedia adalah *bentuk* biayanya: berapa banyak panggilan API yang dibutuhkan backend per torrent, apakah ia membayar untuk verifikasi link atau tidak, dan apakah change poll-nya berupa halaman atau token.
+Yang benar-benar bisa dibandingkan antarpenyedia adalah *bentuk* biayanya: berapa banyak panggilan API yang dibutuhkan backend per torrent, apakah ia membayar untuk verifikasi link atau tidak, dan apakah polling perubahannya berupa halaman atau token.
 
 ## Konfigurasi {#configuration}
 
@@ -26,7 +26,7 @@ Setiap instance menjalankan satu provider, di port sendiri, dengan direktori dat
 | `directories` | satu `all`, tanpa filter | biaya listing jadi fungsi dari ukuran library |
 | `enable_repair` | `false` | zurg lain sudah dimuat dengan akun TorBox yang sama, dan hanya satu instance yang boleh melakukan repair pada sebuah akun |
 
-Semua setting lain dibiarkan di default bawaan *dengan sengaja*, termasuk dua yang sangat memengaruhi angka dan justru jadi temuan tersendiri:
+Semua setting lain dibiarkan di default bawaan *dengan sengaja*, termasuk dua yang memengaruhi angka secara buruk dan justru jadi temuan tersendiri:
 
 - `log_level: DEBUG` — default bawaan (`pkg/logutil/factory.go`).
 - `torrents_rate_limit_per_minute: 75` — default bawaan, dan batasan utama saat build Real-Debrid dari awal (cold).
@@ -53,7 +53,7 @@ Proxy berada di jalur permintaan, jadi hanya dipakai untuk fase biaya API; fase 
 
 ## Hasil {#results}
 
-Semua angka dari build `23869fa4` di zen, 2026-08-19. Latency dan throughput berasal dari satu run yang diselang-seling atas file 7.31 GB yang sama — infohash sama di ketiga akun, dan `ffprobe` melaporkan durasi 8552.574 s yang identik lewat masing-masing, jadi kontennya memang byte-identik.
+Semua angka dari build `23869fa4` di zen, 2026-08-19. Latency dan throughput berasal dari satu pengujian yang diselang-seling atas file 7.31 GB yang sama — infohash sama di ketiga akun, dan `ffprobe` melaporkan durasi 8552.574 s yang identik lewat masing-masing, jadi kontennya memang byte-identik.
 
 ### Pembangunan library dingin {#cold-library-build}
 
@@ -197,13 +197,13 @@ Instance yang digabung membawa semua akun sekaligus, dan korpus uji ini sengaja 
 | RSS puncak | 77 MB | 82 MB |
 | PROPFIND seluruh library | 26 ms / 1.17 MB | 23 ms / 1.34 MB |
 
-Menambahkan TorBox dan AllDebrid ke instance Real-Debrid hampir tidak memakan biaya: ada 465 torrent tambahan dengan 49 panggilan API tambahan dan 5 MB RSS, dan waktunya tidak terasa berbeda. Penggabungannya memang nyata. 3,809 torrent dari ketiga akun jika dihitung terpisah menjadi 3,781 di sini, karena korpusnya turun dari tiga salinan menjadi satu.
+Menambahkan TorBox dan AllDebrid ke instance Real-Debrid hampir tidak memakan biaya: ada 465 torrent tambahan dengan 49 panggilan API tambahan dan 5 MB RSS, dan tanpa tambahan waktu yang terukur. Penggabungannya memang nyata. 3,809 torrent dari ketiga akun jika dihitung terpisah menjadi 3,781 di sini, karena korpusnya turun dari tiga salinan menjadi satu.
 
 ### Deteksi tambah dan hapus {#add-and-delete-detection}
 
 Berapa lama dari perubahan di provider sampai mount sudah sama.
 
-| | Delete detected | Add detected |
+| | Penghapusan terdeteksi | Penambahan terdeteksi |
 |---|---|---|
 | Real-Debrid | 18.7 s | 12.7 s |
 | AllDebrid | 16.5 s | 14.4 s |
@@ -251,12 +251,12 @@ TorBox punya versi yang lebih parah. Ia melaporkan `StoredLinksCanRot: false`, s
 
 ### Integritas baca {#read-integrity}
 
-Dalam throughput run pertama, satu read dari AllDebrid mengembalikan 263.798.425 byte untuk range 268.435.456 byte, dengan status 206 dan tanpa error. Kejadian ini **tidak bisa direproduksi**: delapan kali pengulangan di Real-Debrid dan AllDebrid masing-masing selalu mengembalikan range penuh. Saya catat sebagai kejadian sekali saja, bukan defect, tapi tetap perlu diwaspadai.
+Dalam throughput run pertama, satu read dari AllDebrid mengembalikan 263.798.425 byte untuk range 268.435.456 byte, dengan status 206 dan tanpa error. Kejadian ini **tidak bisa direproduksi**: delapan kali pengulangan di Real-Debrid dan AllDebrid masing-masing selalu mengembalikan range penuh. Saya catat sebagai kejadian sekali saja, bukan cacat, tapi tetap perlu diwaspadai.
 
 ## Di bawah beban Plex {#under-plexs-load}
 
 Semua di atas hanya satu pembaca dalam satu waktu, dan itu bukan cara media server bekerja.
-Plex memindai — ribuan file, sedikit demi sedikit — dan Plex juga melakukan streaming, dan keduanya saling tumpang tindih. Fase-fase ini mengukur mount di bawah kedua beban tersebut.
+Plex memindai — ribuan file, sedikit dari masing-masing — dan Plex juga melakukan streaming, dan keduanya saling tumpang tindih. Fase-fase ini mengukur mount di bawah kedua beban tersebut.
 
 **Baca angka agregat sebagai sifat dari zen, bukan dari zurg.** Setiap target mentok di 73-78 MB/s apa pun providernya dan apa pun modenya, yang merupakan batas link host. Yang bisa digeneralisasi adalah *tingkat penyelesaian* dan pola kegagalan per provider; batas atasnya ada di lokal.
 
@@ -296,16 +296,16 @@ dan median per stream turun ke nol di delapan dan dua belas stream, dengan media
 > menampung **15,6% dari link yang berhasil di-resolve**. Host pertama sama dengan host yang tercatat sebagai link mati sekali saja di bagian bawah dokumen ini; ternyata bukan kejadian sekali saja.
 >
 > Host mati hanya gagal jika file-nya ada di dalam batch, jadi jumlah kegagalan naik seiring N
-> dan bentuknya persis seperti batas konkurensi. **Setiap ladder yang menarik lebih banyak file berbeda saat naik akan menghasilkan hasil palsu yang sama.**
+> dan bentuknya persis seperti batas konkurensi. **Setiap tangga pengujian yang menarik lebih banyak file berbeda saat naik akan menghasilkan hasil palsu yang sama.**
 >
-> Seluruh kolom penyelesaian di sini terbatas oleh metode yang sama. Pengujiannya menarik data dengan kecepatan penuh
+> Seluruh kolom penyelesaian di sini terbatas oleh metode karena alasan yang sama. Pengujiannya menarik data dengan kecepatan penuh
 > lewat link yang jenuh di 73–78 MB/s, jadi yang diukur adalah **pembagian bandwidth, bukan batas provider**. Batas per host yang sebenarnya, semuanya tidak terdokumentasi, adalah Real-Debrid **32**
 > (dijatuhkan di lapisan TCP), AllDebrid **32** (HTTP 429), TorBox **20** per host `nexus-NNN`
 > (HTTP 429, per host, bukan per IP), dan tidak ditemukan batas untuk Premiumize pada 64.
 >
 > Satu catatan agar tidak salah membaca pencabutan ini: host null-routed gagal dalam sekitar 0,1 s,
 > sedangkan median TTFB di atas berjalan lebih dari 3 s. Itu kegagalan lambat dengan
-> ciri yang berbeda, jadi kemungkinan besar bandwidth starvation juga ikut terjadi. Keduanya menunjuk jauh dari batas provider.
+> ciri yang berbeda, jadi kemungkinan besar kekurangan bandwidth juga ikut terjadi. Keduanya menunjuk jauh dari batas provider.
 >
 > **Perbaikan yang tersirat dari ini:** perlakukan kegagalan tingkat koneksi pada host CDN AllDebrid sebagai sesuatu yang bisa dicoba ulang dengan **membuka kunci link lagi**. `/link/unlock` yang baru akan mengembalikan host yang berbeda. Jangan kurangi konkurensi. Pencarian DNS yang menolak `0.0.0.0` menangkap semua kasus yang terlihat di sini dan tidak memakan biaya apa pun.
 
@@ -422,7 +422,7 @@ Diurutkan dari yang paling mahal biayanya.
 ## Bukan defect, tapi perlu diketahui {#not-defects-but-worth-knowing}
 
 - **Real-Debrid tidak melakukan deduplikasi berdasarkan infohash.** Menambahkan magnet yang sudah ada di akun akan membuat entri *kedua*. Itulah sebabnya 3,416 torrent menjadi 3,318 rilis unik, dan hal ini membuat probe deteksi penghapusan yang pertama tidak valid: probe itu menghapus duplikat yang baru saja dibuatnya lalu menyimpulkan bahwa tidak ada yang pernah terdeteksi.
-- **`torrents_rate_limit_per_minute` default-nya 75**, dan angka inilah yang membatasi build Real-Debrid cold. Ini memang default yang disengaja, bukan bug, tetapi angka ini juga yang menentukan angka 29 menit.
+- **`torrents_rate_limit_per_minute` default-nya 75**, dan angka inilah yang membatasi build Real-Debrid dari kondisi dingin (cold). Ini memang default yang disengaja, bukan bug, tetapi angka ini juga yang menentukan angka 29 menit.
 
 ## Menjalankan ulang {#rerunning}
 

@@ -41,7 +41,7 @@ L'assemblage est la partie délicate et mérite d'être noté. Le cache de TorBo
 zurg ne tient pas de compteur des requêtes sortantes, et `log_requests` ignore volontairement deux
 points de terminaison de Real-Debrid, `torrents/activeCount` et `torrents?limit=1&…`, qui
 forment à eux deux toute l'interrogation de détection des changements. Compter à partir du journal
-reviendrait donc à indiquer que le coût de Real-Debrid à l'arrêt est nul.
+reviendrait donc à indiquer que le coût de Real-Debrid au repos est nul.
 
 Le comptage se fait donc à l'extérieur du processus. mitmproxy termine le TLS, un addon écrit
 une ligne JSONL par requête, et l'instance est lancée avec `HTTPS_PROXY` et
@@ -411,7 +411,7 @@ Le cas à craindre, puisqu'un scan sur un montage momentanément défaillant est
 2. **Le nettoyage des entrées de téléchargement est cassé, et le coût s'accumule.** 3 992 `unrestrict/link` contre 23 `downloads/delete`, et **22 de ces 23 ont renvoyé 404** : le nettoyage supprime des ids qui n'existent pas. Le compte est passé de 12 469 entrées à **18 768** sur deux autres builds à froid, et zurg parcourt la liste complète au démarrage par pages de 5 000. La fuite se transforme donc en un coût de démarrage qui grandit avec elle.
 3. **589 rejets pour limite de débit pendant un seul build à froid.** Tous sur `unrestrict/link`, soit environ 8 % du passage. La valeur par défaut `api_rate_limit_per_minute: 250` ne maintient pas unrestrict dans la vraie limite de Real-Debrid. Ces rejets et les 503 sont le même événement qui produit le défaut 1.
 4. **Démarrer pendant une panne d'un fournisseur donne un montage vide**, et une lecture sur Real-Debrid ou AllDebrid reste alors bloquée jusqu'au délai d'expiration du client, au lieu d'échouer rapidement. TorBox répond 400 en 35 ms.
-5. ~~**AllDebrid cesse de terminer les lectures simultanées de fichiers différents.**~~ **Rétracté le 2026-08-23 — voir la note dans « Lectures multiples, fichiers différents » plus haut.** La cause était trois hôtes CDN d'AllDebrid mal routés (null-routed), qui portaient 15,6 % des liens, et non une limite de résolution simultanée ; retesté directement, AD résout 24 liens distincts simultanés à 100 % et soutient 24/24 flux. Le texte original est conservé ci-dessous pour mémoire.
+5. ~~**AllDebrid cesse de terminer les lectures simultanées de fichiers différents.**~~ **Rétracté le 2026-08-23 — voir la note dans « Lectures multiples, fichiers différents » plus haut.** La cause était trois hôtes CDN d'AllDebrid routés vers le vide (null-routed), qui portaient 15,6 % des liens, et non une limite de résolution simultanée ; retesté directement, AD résout 24 liens distincts simultanés à 100 % et soutient 24/24 flux. Le texte original est conservé ci-dessous pour mémoire.
 
    2 sur 4, 3 sur 8,
    4 sur 12. Les mêmes niveaux sur un *seul* fichier sont corrects (4/4, 8/8), donc la limite se situe dans la résolution simultanée des liens, et non dans la bande passante ni dans un plafond par torrent. Quatre fichiers lus en même temps, c'est une soirée ordinaire pour un foyer.

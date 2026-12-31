@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817052317">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023304587">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851817052317" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852023304587" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817052317" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023304587" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817052317" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023304587" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -447,7 +447,7 @@
 <h1 id="zurg-naming">zurg-Benennung</h1>
 <p>Fast alle Namen, die zurg anzeigt, werden berechnet und nie gespeichert. Der Ordnername eines Releases, der Dateiname einer Datei darin und der Dateiname auf der Festplatte für den Cache-Eintrag werden bei jeder Abfrage aus dem Torrent neu abgeleitet. Nichts schreibt diese Namen irgendwo fest und liest sie später wieder ein. Ein gespeicherter Name wäre eine zweite Sache, die man mit der Bibliothek synchron halten muss, und genau das geht bei einer Reparatur oder einer erneuten Auflösung eines NZB kaputt.</p>
 <p>Die Ausnahme ist eine Umbenennung, die der Betreiber selbst angefordert hat. Die wird gespeichert, und zwar direkt am Release, und sie hat Vorrang vor allen Ableitungen unten. Abschnitt 9 enthält die Regeln, und die Anleitung zum Umbenennen ist die Fassung für Anwender. Alles andere auf dieser Seite beschreibt den Namen, den ein Release hat, wenn keine Umbenennung gesetzt ist.</p>
-<p>Daraus folgt eine Konsequenz, die man gleich vorweg nennen sollte, weil sie die meisten Überraschungen bei allem verursacht, was zurg einbindet: Ein Ordner kann seinen Namen ändern, ohne dass ihn jemand „umbenannt“ hat. Die Eingaben haben sich geändert, also hat sich auch die Ausgabe geändert.</p>
+<p>Daraus folgt eine Konsequenz, die man gleich vorweg nennen sollte, weil sie die meisten Überraschungen bei allem verursacht, was sich an zurg anbindet: Ein Ordner kann seinen Namen ändern, ohne dass ihn jemand „umbenannt“ hat. Die Eingaben haben sich geändert, also hat sich auch die Ausgabe geändert.</p>
 <p>Diese Datei enthält die Regeln, nicht die Schwellenwerte. Wo eine Regel über eine Heuristik entschieden wird, nennt sie die Funktion, die das entscheidet, und hört dort auf. Diese Heuristiken sind an echten Releases abgestimmt und ändern sich, und wenn man sie hier abschreibt, hat man nur eine weitere Sache, die synchron gehalten werden muss. Code-Verweise sind paketrelativ.</p>
 <h2 id="1-the-release-folder-name">1. Der Name des Release-Ordners</h2>
 <p><code translate="no" v-pre>internal/torrent/key.go</code>, GetKey / GetKey_Original</p>
@@ -523,7 +523,7 @@ Der Dateiname hat Vorrang, weil er der Name ist, den der Indexer vergeben, der D
 sechs Hex-Zeichen aus dem eigenen Infohash dieses Releases. Innerhalb der
 Gruppe behält das ZULETZT HINZUGEFÜGTE Release den nackten Namen, und
 jedes andere bekommt das Tag. Entschieden wird einmal pro Refresh durch einen Durchlauf,
-der die ganze Bibliothek sehen kann und als KeySuffixed gespeichert wird, damit
+der die ganze Bibliothek sehen kann; das Ergebnis wird als KeySuffixed gespeichert, damit
 GetKey eine reine Funktion des Torrents bleibt
 (<code translate="no" v-pre>internal/torrent/key.go</code>, disambiguateNames). Ein RD-Torrent
 und ein NZB desselben Releases sind hier zwei verschiedene Releases,
@@ -560,7 +560,7 @@ __magic__        das beschreibbare Overlay, das einzige Verzeichnis, dessen Aufb
 int__all__       interner Hash-Index</code></pre>
 </doc-codeblock></div>
 <p><code translate="no" v-pre>__downloads__</code> und <code translate="no" v-pre>__magic__</code> sind keine Filter, daher werden sie von Hand an die Root-Auflistung angehängt, und <code translate="no" v-pre>__magic__</code> erscheint nur, wenn magic aktiviert ist. Jeder Name, der mit <code translate="no" v-pre>int__</code> beginnt, wird in der Root-Auflistung komplett übersprungen.</p>
-<p>Pro Konto gibt es noch einen weiteren, <code translate="no" v-pre>&quot;__&quot; + account name + &quot;__&quot;</code> – <code translate="no" v-pre>__realdebrid__</code>, <code translate="no" v-pre>__torbox__</code>, <code translate="no" v-pre>__nzb__</code> –, der aus dem providers-Block erstellt wird. Er bestimmt auch, woher Lesezugriffe kommen: Eine Datei, die unter <code translate="no" v-pre>__torbox__</code> geöffnet wird, wird von TorBox ausgeliefert, auch wenn ein anderes Konto dasselbe Release hat und laut Konfigurationsreihenfolge gewinnen würde. Ein Konto, dessen Name mit einem reservierten kollidieren würde, bekommt keines, und zurg gibt eine Warnung aus. Alles andere auf der Root-Ebene ist ein Schlüssel aus dem <code translate="no" v-pre>directories:</code>-Block, unverändert.</p>
+<p>Pro Konto gibt es noch einen weiteren, <code translate="no" v-pre>&quot;__&quot; + account name + &quot;__&quot;</code> – <code translate="no" v-pre>__realdebrid__</code>, <code translate="no" v-pre>__torbox__</code>, <code translate="no" v-pre>__nzb__</code> –, der aus dem providers-Block erstellt wird. Er bestimmt auch, wohin Lesezugriffe gehen: Eine Datei, die unter <code translate="no" v-pre>__torbox__</code> geöffnet wird, wird von TorBox ausgeliefert, auch wenn ein anderes Konto dasselbe Release hat und laut Konfigurationsreihenfolge gewinnen würde. Ein Konto, dessen Name mit einem reservierten kollidieren würde, bekommt keines, und zurg gibt eine Warnung aus. Alles andere auf der Root-Ebene ist ein Schlüssel aus dem <code translate="no" v-pre>directories:</code>-Block, unverändert.</p>
 <h2 id="9-user-renames">9. Vom Nutzer umbenannt</h2>
 <p><code translate="no" v-pre>internal/torrent/rename.go</code>, <code translate="no" v-pre>internal/torrent/rename_bulk.go</code></p>
 <p>Eine Umbenennung ist nur eine Ansicht und ändert nichts am Debrid-Konto. Sie wird als Torrent.Rename oder File.Rename gespeichert und hat Vorrang vor allen oben beschriebenen Ableitungen, bis <code translate="no" v-pre>ignore_renames: true</code> dafür sorgt, dass zurg sie komplett ignoriert.</p>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851817180565">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023371476">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.851817180565" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852023371476" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.851817180565" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023371476" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.851817180565" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023371476" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -605,7 +605,7 @@
 <retype-table copy-text="| 包 | 说明 | 需要了解的内容 |
 |---|---|---|
 | `internal/realdebrid` | Real-Debrid，最早的后端 | 三个独立的 HTTP 客户端：限速的 API、限速的 unrestrict，以及轮换主机的下载。巴黎本地时间戳在包的边界处规范化，并且不会泄漏到包外。`DownloadTokenManager` 会在某个令牌过期时轮换令牌。 |
-| `internal/torbox` | TorBox REST | 使用 REST 并设置 `bypass_cache=true`，而不是 TorBox 的 WebDAV，因为 WebDAV 的视图会比实际情况慢 5–15 分钟。它没有逐文件的链接，所以链接是合成的：`torbox://&lt;torrent-id&gt;/&lt;file-id&gt;`。这种格式在重启后保持稳定，而且在日志里可读；裸的 CDN URL 带着 API 密钥，做不到这两点。有两个叠加的限速器：文档中的 300/min，以及专门针对 `requestdl` 的、更严格的一个。参见 [torbox-limits.md](../providers/torbox-limits.md)。 |
+| `internal/torbox` | TorBox REST | 使用 REST 并设置 `bypass_cache=true`，而不是 TorBox 的 WebDAV，因为 WebDAV 的视图会比实际情况慢 5–15 分钟。它没有逐文件的链接，所以链接是合成的：`torbox://&lt;torrent-id&gt;/&lt;file-id&gt;`。这种格式在重启后保持稳定，而且在日志里可读；裸的 CDN URL 带着 API 密钥，做不到这两点。有两个叠加的限速器：文档中的 300/min，以及专门针对 `requestdl` 的、严格得多的一个。参见 [torbox-limits.md](../providers/torbox-limits.md)。 |
 | `internal/alldebrid` | AllDebrid v4.1 | 使用表单编码的 POST。逻辑上的失败会以 HTTP **200** 返回，并带有 `status:&quot;error&quot;`，所以 HTTP 状态码无法说明调用是否成功。文件位于 `/magnet/files` 之后，该接口接受批量请求，因此并发的查询会被合并成单个请求。嵌套的文件树会按深度优先展平，而且这个顺序很关键。 |
 | `internal/nzb` | Usenet，根本不是 debrid 服务 | `nzbs/` 中的 NZB 文件会变成 torrent；读取时按需抓取文章并进行 yEnc 解码。链接格式为 `nzb://&lt;nzb-id&gt;/&lt;file-index&gt;`，并在本地提供服务，因此 `DownloadFile` 会合成 HTTP 响应，而不是代理一个响应。 |
 | `internal/nntp` | 精简的 Usenet 客户端 | 连接池受账户连接数配额的限制，按 message id 执行 BODY/STAT，并做 yEnc 解码。单个连接只能获得可达吞吐量的一小部分，因此一个文件的读取会分散到整个连接配额上。 |
@@ -629,7 +629,7 @@
 <tr>
 <td><code translate="no" v-pre>internal/torbox</code></td>
 <td>TorBox REST</td>
-<td>使用 REST 并设置 <code translate="no" v-pre>bypass_cache=true</code>，而不是 TorBox 的 WebDAV，因为 WebDAV 的视图会比实际情况慢 5–15 分钟。它没有逐文件的链接，所以链接是合成的：<code translate="no" v-pre>torbox://&lt;torrent-id&gt;/&lt;file-id&gt;</code>。这种格式在重启后保持稳定，而且在日志里可读；裸的 CDN URL 带着 API 密钥，做不到这两点。有两个叠加的限速器：文档中的 300/min，以及专门针对 <code translate="no" v-pre>requestdl</code> 的、更严格的一个。参见 <a href="../../providers/torbox-limits/">torbox-limits.md</a>。</td>
+<td>使用 REST 并设置 <code translate="no" v-pre>bypass_cache=true</code>，而不是 TorBox 的 WebDAV，因为 WebDAV 的视图会比实际情况慢 5–15 分钟。它没有逐文件的链接，所以链接是合成的：<code translate="no" v-pre>torbox://&lt;torrent-id&gt;/&lt;file-id&gt;</code>。这种格式在重启后保持稳定，而且在日志里可读；裸的 CDN URL 带着 API 密钥，做不到这两点。有两个叠加的限速器：文档中的 300/min，以及专门针对 <code translate="no" v-pre>requestdl</code> 的、严格得多的一个。参见 <a href="../../providers/torbox-limits/">torbox-limits.md</a>。</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>internal/alldebrid</code></td>
@@ -675,7 +675,7 @@
 <li><strong>内容信息属于条目</strong>（<code translate="no" v-pre>Torrent</code>）：名称、hash、存在哪些文件、标签、IMDB id、重命名设置。</li>
 <li><strong>账户信息属于副本</strong>（<code translate="no" v-pre>TorrentCopy</code>）：该账户生成的 torrent id、它提供的链接、它自己的损坏状态，以及它的重试计数。</li>
 </ul>
-<p>尤其是文件 id 是每个账户各自的。Real-Debrid 会在一个 torrent 内为文件编号，并标记其中一部分为已选中；TorBox 只列出它已下载的文件，并且用自己的方式编号。因此 <code translate="no" v-pre>FileSource</code> 会按 provider 保存 <code translate="no" v-pre>FileID</code>。修复时，选择的文件是根据正在修复的那个副本的 id 来构建的。如果读到了别的账户的 id，就会重新添加错误的文件。</p>
+<p>尤其是文件 id 是每个账户各自的。Real-Debrid 会在一个 torrent 内为文件编号，并标记其中一部分为已选中；TorBox 只列出它已下载的文件，并且用自己的方式编号。因此 <code translate="no" v-pre>FileSource</code> 会按提供商保存 <code translate="no" v-pre>FileID</code>。修复时，选择的文件是根据正在修复的那个副本的 id 来构建的。如果读到了别的账户的 id，就会重新添加错误的文件。</p>
 <p>副本按照配置中的顺序保存，这个顺序也就是偏好顺序。读取时会优先使用第一个健康的副本，如果它不可用就故障转移到下一个。删除条目会删除它的所有副本。没有任何副本的条目不存在。</p>
 <h3 id="getkey-must-stay-pure">GetKey 必须保持纯函数</h3>
 <p><code translate="no" v-pre>GetKey</code> 是虚拟库中一个种子的名字，也就是它的目录条目、它的 <code translate="no" v-pre>.zurgtorrent</code> 文件名，以及每次查找都要经过的句柄。它是<strong>每次查找时重新计算的，从不存储</strong>。这就排除了通过检查当前已被占用的名字来解决重名冲突的办法：答案会随着库的变化而变化，一个种子可能会以它被归档时的名字再也找不到。</p>

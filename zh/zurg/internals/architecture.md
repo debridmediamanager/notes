@@ -118,7 +118,7 @@ media player
 | 包 | 说明 | 需要了解的内容 |
 |---|---|---|
 | `internal/realdebrid` | Real-Debrid，最早的后端 | 三个独立的 HTTP 客户端：限速的 API、限速的 unrestrict，以及轮换主机的下载。巴黎本地时间戳在包的边界处规范化，并且不会泄漏到包外。`DownloadTokenManager` 会在某个令牌过期时轮换令牌。 |
-| `internal/torbox` | TorBox REST | 使用 REST 并设置 `bypass_cache=true`，而不是 TorBox 的 WebDAV，因为 WebDAV 的视图会比实际情况慢 5–15 分钟。它没有逐文件的链接，所以链接是合成的：`torbox://<torrent-id>/<file-id>`。这种格式在重启后保持稳定，而且在日志里可读；裸的 CDN URL 带着 API 密钥，做不到这两点。有两个叠加的限速器：文档中的 300/min，以及专门针对 `requestdl` 的、更严格的一个。参见 [torbox-limits.md](../providers/torbox-limits.md)。 |
+| `internal/torbox` | TorBox REST | 使用 REST 并设置 `bypass_cache=true`，而不是 TorBox 的 WebDAV，因为 WebDAV 的视图会比实际情况慢 5–15 分钟。它没有逐文件的链接，所以链接是合成的：`torbox://<torrent-id>/<file-id>`。这种格式在重启后保持稳定，而且在日志里可读；裸的 CDN URL 带着 API 密钥，做不到这两点。有两个叠加的限速器：文档中的 300/min，以及专门针对 `requestdl` 的、严格得多的一个。参见 [torbox-limits.md](../providers/torbox-limits.md)。 |
 | `internal/alldebrid` | AllDebrid v4.1 | 使用表单编码的 POST。逻辑上的失败会以 HTTP **200** 返回，并带有 `status:"error"`，所以 HTTP 状态码无法说明调用是否成功。文件位于 `/magnet/files` 之后，该接口接受批量请求，因此并发的查询会被合并成单个请求。嵌套的文件树会按深度优先展平，而且这个顺序很关键。 |
 | `internal/nzb` | Usenet，根本不是 debrid 服务 | `nzbs/` 中的 NZB 文件会变成 torrent；读取时按需抓取文章并进行 yEnc 解码。链接格式为 `nzb://<nzb-id>/<file-index>`，并在本地提供服务，因此 `DownloadFile` 会合成 HTTP 响应，而不是代理一个响应。 |
 | `internal/nntp` | 精简的 Usenet 客户端 | 连接池受账户连接数配额的限制，按 message id 执行 BODY/STAT，并做 yEnc 解码。单个连接只能获得可达吞吐量的一小部分，因此一个文件的读取会分散到整个连接配额上。 |
@@ -150,7 +150,7 @@ media player
 - **内容信息属于条目**（`Torrent`）：名称、hash、存在哪些文件、标签、IMDB id、重命名设置。
 - **账户信息属于副本**（`TorrentCopy`）：该账户生成的 torrent id、它提供的链接、它自己的损坏状态，以及它的重试计数。
 
-尤其是文件 id 是每个账户各自的。Real-Debrid 会在一个 torrent 内为文件编号，并标记其中一部分为已选中；TorBox 只列出它已下载的文件，并且用自己的方式编号。因此 `FileSource` 会按 provider 保存 `FileID`。修复时，选择的文件是根据正在修复的那个副本的 id 来构建的。如果读到了别的账户的 id，就会重新添加错误的文件。
+尤其是文件 id 是每个账户各自的。Real-Debrid 会在一个 torrent 内为文件编号，并标记其中一部分为已选中；TorBox 只列出它已下载的文件，并且用自己的方式编号。因此 `FileSource` 会按提供商保存 `FileID`。修复时，选择的文件是根据正在修复的那个副本的 id 来构建的。如果读到了别的账户的 id，就会重新添加错误的文件。
 
 副本按照配置中的顺序保存，这个顺序也就是偏好顺序。读取时会优先使用第一个健康的副本，如果它不可用就故障转移到下一个。删除条目会删除它的所有副本。没有任何副本的条目不存在。
 
