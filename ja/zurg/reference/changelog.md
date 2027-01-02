@@ -2,7 +2,7 @@
 
 ## 自分のファイルは残り、設定ではキーが隠され Usenet の読み込みも安定します {#your-own-files-stay-settings-hide-your-keys-and-usenet-reads-are-steadier}
 
-This is a large round of fixes, in the nightly of 28 December 2026. Read the first list before you update.
+これは 2026年12月28日の nightly に含まれる大規模な修正です。アップデートする前に、最初のリストを読んでください。
 
 ### アップデート前に確認 {#check-before-you-update}
 

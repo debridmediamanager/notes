@@ -21,7 +21,7 @@
 
 ---
 
-## 0. 传输层规则（这些规则最先生效） {#0-transport-level-rules-these-bite-first}
+## 0. 传输层规则（这些规则最先造成问题） {#0-transport-level-rules-these-bite-first}
 
 ### 0.1 客户端在做任何事之前先选择 v1 或 v2 {#01-the-client-picks-v1-or-v2-before-it-does-anything-else}
 
@@ -142,7 +142,7 @@ requestBuilder.SetCookies(cookies);                                     // :493
 - 返回 **HTTP 200**，响应体正好是 `Ok.`，并带上 `Set-Cookie: SID=…` 头。这和真正的 qBittorrent 一样（wiki 的 *Login* 页面写道："Upon success, the response will contain a cookie with your SID"）。
 - **空响应体也可以接受**（`:479` 会通过 `IsNotNullOrWhiteSpace` 直接跳过）。其他任何内容（`"Fails."`、`"ok"`、JSON）都会被当作认证失败。v1 代理更严格，要求必须正好是 `Ok.`（`QBittorrentProxyV1.cs:371`）。
 - `auth/login` 返回 HTTP 错误时：401 或 403 会抛出 `DownloadClientAuthenticationException`，其他情况抛出 `DownloadClientException`（`:463-473`）。`WebException` 则抛出 `DownloadClientUnavailableException`。
-- cookie 会按 `{baseUrl}:{user}:{pass}` 缓存。缓存条目在进程的生命周期内有效，只有请求返回 403 时才会刷新（§0.5）。
+- cookie 会按 `{baseUrl}:{user}:{pass}` 缓存。在进程缓存条目的有效期内一直有效，只有请求返回 403 时才会刷新（§0.5）。
 - **从不发送 `Referer` 和 `Origin`。** wiki 让 API 调用方设置它们（"Note: Set `Referer` or `Origin` header to the exact same domain and port as used in the HTTP query `Host` header"），但 Sonarr 并没有设置。shim 不能要求它们。
 - 如果**完全没有配置任何凭据**，`AuthenticateClient` 会直接返回，什么都不会发送：没有登录、没有 cookie，也没有 `Authorization`。不带认证的 shim 也能正常工作。
 
@@ -551,7 +551,7 @@ public override void RemoveItem(DownloadClientItem item, bool deleteData)
 
 界面上有但 `QBittorrent.cs` 从未调用的接口：`GetVersion`（§1.2）。
 
-### 1.17 v1 路由映射（仅供参考，不需实现） {#117-the-v1-route-map-for-completeness-do-not-implement}
+### 1.17 v1 路由映射（仅供参考，请勿实现） {#117-the-v1-route-map-for-completeness-do-not-implement}
 
 `QBittorrentProxyV1.cs`：`/version/api`（`:30`、`:64` —— 客户端会在任何返回值前面加上 `"1."`，
 返回值，`:65`），`/version/qbittorrent`（`:73`），`/query/preferences`（`:81`），

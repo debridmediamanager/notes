@@ -18,7 +18,7 @@
 
 ---
 
-## 0. 传输层规则（这些规则最先生效） {#0-transport-level-rules-these-bite-first}
+## 0. 传输层规则（这些规则最先造成问题） {#0-transport-level-rules-these-bite-first}
 
 ### 0.1 URL 结构 {#01-url-shape}
 

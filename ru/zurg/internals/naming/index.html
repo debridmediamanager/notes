@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165174056">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852182448766">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852165174056" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852182448766" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165174056" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852182448766" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165174056" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852182448766" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -577,7 +577,7 @@ Name и OriginalName оба равны releaseName, а Hash торрента
 <h2 id="6-on-disk-filenames">6. Имена файлов на диске</h2>
 <p><code translate="no" v-pre>internal/torrent/utils.go</code>, sanitizeFilename — штука непрозрачная, и применяется она ТОЛЬКО к файлам, которые zurg пишет на хост (<code translate="no" v-pre>data/&lt;name&gt;.zurgtorrent</code> и дерево STRM), а то, что отдаёт маунт, она не трогает. Она гораздо агрессивнее всего, что описано выше. Релиз, у которого папка на маунте называется <code translate="no" v-pre>Три богатыря</code>, получает файл кэша, в имени которого идёт набор символов подчёркивания плюс суффикс <code translate="no" v-pre>_xxxxxxxx</code>. Этот суффикс нужен, чтобы имя не совпало со следующим тайтлом на кириллице. Это другое пространство имён, и совпадать с маунтом оно не должно.</p>
 <h2 id="7-archive-interiors">7. Содержимое архивов</h2>
-<p>Релиз, который отдаётся из RAR, ZIP или 7z, показывает содержимое архива, а не его тома, и для таких файлов действуют два правила, которые меняют их имена. <code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) убирает ведущие папки, в которые завёрнут весь архив. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) показывает единственный обфусцированный файл под НАЗВАНИЕМ РЕЛИЗА и переносит вместе с ним все записи с тем же основным именем. Что считать обфусцированным, определяет <code translate="no" v-pre>looksObfuscated</code> в том же файле. Это порт теста из SABnzbd в zurg, и он непрозрачен, как и защитные проверки вокруг него. На диске ничего не переписывается, а <code translate="no" v-pre>archiveName</code> определяет и написание самого имени архива.</p>
+<p>Релиз, который отдаётся из RAR, ZIP или 7z, показывает содержимое архива, а не его тома, и для таких файлов действуют два правила, которые меняют их имена. <code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) убирает ведущие папки, в которые завёрнут весь архив. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) показывает единственный обфусцированный файл под НАЗВАНИЕМ РЕЛИЗА и переносит вместе с ним все записи с тем же основным именем. Что считать обфусцированным, определяет <code translate="no" v-pre>looksObfuscated</code> в том же файле. Это порт теста из SABnzbd в zurg, и он непрозрачен, как и защитные проверки вокруг него. На диске ничего не переписывается, а <code translate="no" v-pre>archiveName</code> находит файл и по исходному написанию имени в архиве.</p>
 <h2 id="8-directory-names">8. Имена папок</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>, <code translate="no" v-pre>internal/torrent/provider_directories.go</code></p>
 <p>Встроенные и зарезервированные:</p>
@@ -612,10 +612,10 @@ int__all__       внутренний индекс хешей</code></pre>
 <p>Тег дубликата файла. Файл, чей basename повторяется внутри релиза, отдаётся как <code translate="no" v-pre>name (tag).ext</code>, где tag — это компонент директории или хеш пути. <code translate="no" v-pre>filepath.Base(file.Path)</code> этого не воспроизводит.</p>
 </li>
 <li>
-<p>Переименование архива. Замаскированный payload внутри архива показывается под именем релиза, а не под своим собственным.</p>
+<p>Переименование архива. Замаскированное содержимое внутри архива показывается под именем релиза, а не под своим собственным.</p>
 </li>
 <li>
-<p>Имена NZB берутся из FILENAME у <code translate="no" v-pre>.nzb</code>, а не из чего-либо внутри файла, если только имя файла не хеш. Назовите файл, назовите и папку.</p>
+<p>Имена NZB берутся из ИМЕНИ ФАЙЛА <code translate="no" v-pre>.nzb</code>, а не из чего-либо внутри файла, если только имя файла не хеш. Как назовёте файл, так будет называться и папка.</p>
 </li>
 <li>
 <p>Санитизированные имена файлов на диске — это отдельное пространство имён от имён в маунте, и для релизов с не-ASCII символами они намеренно не совпадают.</p>

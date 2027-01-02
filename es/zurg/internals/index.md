@@ -1,13 +1,13 @@
 # Internos {#internals}
 
-Cómo está hecho zurg. Con qué se midió. Las notas de diseño detrás de las partes más complicadas. Escrito para alguien que está a punto de cambiar el código. Nada de lo que aparece aquí hace falta para ejecutar zurg.
+Cómo está hecho zurg. Qué resultados dieron sus mediciones. Las notas de diseño detrás de las partes más complicadas. Escrito para alguien que está a punto de cambiar el código. Nada de lo que aparece aquí hace falta para ejecutar zurg.
 
 ## La forma general {#the-shape-of-it}
 
 | Página | Qué contiene |
 |---|---|
 | [Arquitectura](architecture.md) | La forma general del conjunto y los invariantes que son fáciles de romper. Empieza aquí. |
-| [Nombres](naming.md) | Cómo un release y sus archivos terminan con los nombres que muestra el mount. |
+| [Nombres](naming.md) | Cómo un release y sus archivos terminan con los nombres que muestra el punto de montaje. |
 | [Cachés persistentes](persistent-caches.md) | Qué se guarda en disco entre reinicios y cuánto cuesta. |
 | [Interfaz de configuración de directorios (UI/UX)](uiux.md) | La evaluación de diseño detrás del editor de directorios. |
 

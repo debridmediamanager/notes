@@ -4,7 +4,7 @@
 
 Le balayage de corbeille Plex décide actuellement quoi supprimer d'une bibliothèque Plex à partir de **l'absence du fichier plus une minuterie basée sur l'âge**. zurg sait déjà bien mieux si le contenu derrière ce fichier est réparable ou définitivement mort, mais il ne consulte pas cette information.
 
-Ce document est le plan pour remplacer la minuterie par cette information. Il doit être relu **avant** l'écriture de tout code, car ce changement décide de ce qui est supprimé d'une bibliothèque média, et le comportement actuel est faux dans les deux sens : il attend deux semaines pour supprimer un contenu déjà mort le premier jour, et il supprime un contenu que zurg est toujours en train de réparer.
+Ce document est le plan pour remplacer la minuterie par cette information. Il doit être relu **avant** l'écriture de tout code, car ce changement décide de ce qui est supprimé d'une bibliothèque média, et le comportement actuel est faux dans les deux sens : il attend deux semaines pour supprimer un contenu dont on sait dès le premier jour qu'il est mort, et il supprime un contenu que zurg est toujours en train de réparer.
 
 Il consigne ce qui a été vérifié dans le code et sur une bibliothèque en service, ce qui est proposé, et ce qui est volontairement laissé de côté. Tout ce qui est présenté ci-dessous comme un fait a été vérifié sur le système en fonctionnement le 2026-08-16, et non déduit à partir des noms.
 
@@ -167,7 +167,7 @@ Il n'existe aucun état qui signifie *« toute cette release est morte »*, dist
 
 Le plus évident serait un nouvel état de torrent, `dead_torrent` ou similaire. **Rejeté.**
 
-Chaque site qui fait passer un torrent d'un état à un autre devrait le maintenir à jour, et un indicateur « tous les fichiers sont cassés » obsolète est pire que pas d'indicateur du tout, parce qu'il *autorise les suppressions*. L'information existe déjà dans les états des fichiers ; elle n'est simplement pas agrégée.
+Chaque endroit du code qui fait passer un torrent d'un état à un autre devrait le maintenir à jour, et un indicateur « tous les fichiers sont cassés » obsolète est pire que pas d'indicateur du tout, parce qu'il *autorise les suppressions*. L'information existe déjà dans les états des fichiers ; elle n'est simplement pas agrégée.
 
 Il faut donc la calculer à la volée :
 
@@ -236,7 +236,7 @@ Les nouvelles règles ne font que rendre le balayage **plus** prudent ou **plus*
 
 ## 5. Plan d'implémentation {#5-implementation-plan}
 
-| # | Step | Files |
+| # | Étape | Fichiers |
 |---|---|---|
 | 0 | Confirmez que la séparation permanent/récupérable est le bon filtre avec un comptage à blanc sur une bibliothèque en service, avant que quoi que ce soit ne supprime | — |
 | 1 | `AllFilesBroken()` + tests unitaires (release vide, mixte, tout cassé, tout supprimé) | `internal/torrent/` |
@@ -246,7 +246,7 @@ Les nouvelles règles ne font que rendre le balayage **plus** prudent ou **plus*
 | 5 | Appliquez la table de décision ; gardez la fenêtre d'âge comme solution de repli `StatusUnknown` | `internal/plexsweep/sweep.go` |
 | 6 | Injectez le `TorrentManager` au point d'appel | `internal/app.go` |
 | 7 | Tests : un par ligne de la table de décision, plus un test d'échec de recherche prouvant qu'un cas non résolvable ne supprime jamais | `internal/plexsweep/sweep_test.go` |
-| 8 | Docs : `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, et reformulez le libellé du tableau de bord | docs + templates |
+| 8 | Docs : `docs/config.md`, `config.example.yml`, `docs/CHANGELOG.md`, et reformulez le libellé du tableau de bord | docs + modèles |
 
 Remarque sur l'ordre : les étapes 1 à 3 sont de simples ajouts sans changement de comportement et peuvent être
 regroupées dans un seul commit ; l'étape 5 est la seule qui modifie ce qui est supprimé.

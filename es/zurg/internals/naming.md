@@ -27,7 +27,7 @@ El nombre de la carpeta dentro de `__all__/`, el nombre del archivo `.zurgtorren
 
 El recorte es `strings.TrimSuffix` ejecutado dos veces, lo que equivale a tres reglas en una. Solo se quitan `.mp4` y `.mkv`, así que `.avi`, `.ts`, `.iso` y el resto se mantienen en el nombre de la carpeta. Distingue mayúsculas y minúsculas, así que `Movie.2019.MKV` conserva su `.MKV`. Y los dos recortes se ejecutan en secuencia, no como alternativas, así que `Movie.2019.mkv.mp4` se convierte en `Movie.2019`. Después puede añadirse un sufijo, como se explica en la sección 4. El resultado es un único componente de ruta, y nunca se divide por `/`.
 
-OBSOLETO. `retain_folder_name_extension` y `retain_rd_torrent_name` están obsoletas y se eliminarán. Por ahora su comportamiento no cambia, pero al activar cualquiera de las dos se registra una advertencia al arrancar. Ambas usan Name como clave de la biblioteca, y Name lo reescribe la cuenta por debajo de zurg (sección 2). Los valores por defecto usan lo que declara el propio torrent, que la cuenta no toca. En una instancia que va delante de Sonarr o Radarr (una que tiene un bloque `sabnzbd:` o `qbittorrent:`), los valores por defecto son los únicos correctos, porque una clave de acceso que cambia después de una importación hace que se pierda el lanzamiento. `ignore_renames` no está obsoleta.
+OBSOLETO. `retain_folder_name_extension` y `retain_rd_torrent_name` están obsoletas y se eliminarán. Por ahora su comportamiento no cambia, pero al configurar cualquiera de las dos se registra una advertencia al arrancar. Ambas usan Name como clave de la biblioteca, y Name lo reescribe la cuenta por debajo de zurg (sección 2). Los valores por defecto usan lo que declara el propio torrent, que la cuenta no toca. En una instancia que va delante de Sonarr o Radarr (una que tiene un bloque `sabnzbd:` o `qbittorrent:`), los valores por defecto son los únicos correctos, porque una clave de acceso que cambia después de una importación hace que se pierda el lanzamiento. `ignore_renames` no está obsoleta.
 
 ## 2. De dónde salen Name y OriginalName {#2-where-name-and-originalname-come-from}
 
@@ -126,7 +126,7 @@ Si estás construyendo una ruta a partir del nombre del torrent (un conjunto de 
 
   e. El renombrado de archivo comprimido. Una carga ofuscada dentro de un archivo comprimido se presenta con el nombre de la publicación, no con el suyo propio.
 
-  f. Los nombres de NZB vienen del FILENAME del `.nzb`, no de nada que esté dentro, a menos que el nombre de archivo sea un hash. Nombra el archivo, nombra la carpeta.
+  f. Los nombres de NZB vienen del NOMBRE DE ARCHIVO del `.nzb`, no de nada que esté dentro, a menos que el nombre de archivo sea un hash. Nombra el archivo, nombra la carpeta.
 
   g. Los nombres de archivo saneados en disco son un espacio de nombres distinto al de los nombres de montaje, y en publicaciones no ASCII no coinciden a propósito.
 

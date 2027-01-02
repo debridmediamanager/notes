@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/de">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165065179">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852182380118">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852165065179" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852182380118" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165065179" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852182380118" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165065179" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165065179" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852182380118" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852182380118" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -801,7 +801,7 @@ func (t *Torrent) AllFilesBroken() bool</code></pre>
 </table>
 </div>
 </retype-table>
-<p>Der Dauerhaftigkeitstest ist <code translate="no" v-pre>IsPermanentlyUnrepairable(reason)</code> (<code translate="no" v-pre>internal/torrent/unrepairable_reasons.go:59</code>) und wird genau so verwendet wie von <code translate="no" v-pre>ForceRepairTorrent</code>. Es ist wichtig, ihn wiederzuverwenden, statt eine Liste neu herzuleiten: Ein Grund, der später zu <code translate="no" v-pre>permanentReasons</code> hinzugefügt wird, muss das Verhalten des Sweeps automatisch ändern, und ein unbekannter Grund muss nicht dauerhaft bleiben.</p>
+<p>Der Dauerhaftigkeitstest ist <code translate="no" v-pre>IsPermanentlyUnrepairable(reason)</code> (<code translate="no" v-pre>internal/torrent/unrepairable_reasons.go:59</code>) und wird genau so verwendet wie von <code translate="no" v-pre>ForceRepairTorrent</code>. Es ist wichtig, ihn wiederzuverwenden, statt eine Liste neu herzuleiten: Ein Grund, der später zu <code translate="no" v-pre>permanentReasons</code> hinzugefügt wird, muss das Verhalten des Sweeps automatisch ändern, und ein unbekannter Grund muss weiterhin als nicht dauerhaft gelten.</p>
 <p><code translate="no" v-pre>AllFilesBroken()</code> autorisiert das Entfernen für sich allein nicht — ein komplett kaputtes Release mit wiederherstellbarem Grund wird weiterhin bearbeitet. Es verfeinert die Berichte und das Dashboard und unterscheidet für einen Menschen im Log zwischen „eine Folge von zehn ist weg“ und „das ganze Paket ist weg“.</p>
 <p>Die letzte Zeile ist der Grund, warum <code translate="no" v-pre>plex_trash_sweep_min_age_days</code> bleibt. Sobald ein Torrent komplett aus dem Konto verschwunden ist, geht seine <code translate="no" v-pre>.zurgtorrent</code> mit weg, und zurg hat dazu keine Meinung mehr. Der Timer ist nicht mehr die wichtigste Regel, sondern wird zum Fallback genau für den Fall, in dem es nichts Besseres gibt.</p>
 <p>Das stuft die Einstellung in der UI außerdem herab und löst damit die separate Beschwerde, dass ihr Label („Keep Broken Entries Visible“) eine Nebenwirkung beschreibt statt der Aktion.</p>
@@ -826,7 +826,7 @@ Sie erlauben nie eine Entfernung, die der aktuelle Code verweigern würde.</p>
 <h2 id="5-implementation-plan">5. Umsetzungsplan</h2>
 <retype-table copy-text="| # | Schritt | Dateien |
 |---|---|---|
-| 0 | Bestätige mit einem Trockenlauf gegen eine laufende Bibliothek, dass die Trennung in permanent/wiederherstellbar das richtige Gate ist, bevor irgendetwas löscht | — |
+| 0 | Bestätige mit einer Zählung im Trockenlauf gegen eine laufende Bibliothek, dass die Trennung in permanent/wiederherstellbar das richtige Gate ist, bevor irgendetwas löscht | — |
 | 1 | `AllFilesBroken()` + Unit-Tests (leeres Release, gemischt, alle defekt, alle gelöscht) | `internal/torrent/` |
 | 2 | Schreibgeschützte Statusabfrage: Pfad → Torrent → Datei, gibt einen kleinen Urteilswert zurück | neue Datei in `internal/torrent/` oder `internal/plexsweep/` |
 | 3 | Den Urteilstyp definieren (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`), damit der Sweep nie direkt mit zurg-Interna zu tun hat | `internal/plexsweep` |
@@ -847,7 +847,7 @@ Sie erlauben nie eine Entfernung, die der aktuelle Code verweigern würde.</p>
 <tbody>
 <tr>
 <td>0</td>
-<td>Bestätige mit einem Trockenlauf gegen eine laufende Bibliothek, dass die Trennung in permanent/wiederherstellbar das richtige Gate ist, bevor irgendetwas löscht</td>
+<td>Bestätige mit einer Zählung im Trockenlauf gegen eine laufende Bibliothek, dass die Trennung in permanent/wiederherstellbar das richtige Gate ist, bevor irgendetwas löscht</td>
 <td>—</td>
 </tr>
 <tr>
@@ -926,7 +926,7 @@ eingespielt werden; Schritt 5 ist der einzige, der ändert, was gelöscht wird.<
 Wo die Implementierung eine Frage gelöst hat, die dieses Dokument offen gelassen hat, oder von §4 abweicht, stehen hier die Entscheidung und ihr Grund:</p>
 <ul>
 <li><strong>Die Suche gleicht das übergeordnete Verzeichnis des Pfads exakt ab</strong> gegen <code translate="no" v-pre>DirectoryMap[INT_ALL]</code>, statt jede Pfadkomponente zu durchsuchen (§4.3). Der Mount legt ein Release flach ab (<code translate="no" v-pre>&lt;library dir&gt;/&lt;key&gt;/&lt;visible name&gt;</code>), und Plex hat den Pfad vom Mount übernommen, der den Schlüssel unverändert ausliefert. Ein exakter Fehltreffer liefert unbekannt, und die Schlüsselkollision (Risiko 2) entfällt damit, weil exakte Schlüssel nicht kollidieren können.</li>
-<li><strong>Zeile 1 der Entscheidungstabelle hat sich geändert.</strong> Eine <code translate="no" v-pre>ok_file</code>, die trotzdem nicht im Mount vorhanden ist, ist eine Datei, die von den Filtern ausgeblendet wird, und nicht „wirklich weg&quot;. Sie dauerhaft zu behalten würde nach einer Filteränderung ein dauerhaftes Papierkorb-Symbol hinterlassen. Stattdessen fällt sie auf das Altersfenster zurück.</li>
+<li><strong>Zeile 1 der Entscheidungstabelle hat sich geändert.</strong> Eine <code translate="no" v-pre>ok_file</code>, die trotzdem nicht im Mount vorhanden ist, ist eine Datei, die von den Filtern ausgeblendet wird, und nicht „nicht wirklich weg&quot;. Sie dauerhaft zu behalten würde nach einer Filteränderung ein dauerhaftes Papierkorb-Symbol hinterlassen. Stattdessen fällt sie auf das Altersfenster zurück.</li>
 <li><strong><code translate="no" v-pre>deleted_file</code> zählt in jeder Regel mit, genau wie <code translate="no" v-pre>broken_file</code></strong>, nicht nur in <code translate="no" v-pre>AllFilesBroken()</code>. Die Zeilen der Tabelle lauten schließlich „nicht <code translate="no" v-pre>ok_file</code>&quot;.</li>
 <li><strong>Items mit mehreren Versionen werden als Einheit beurteilt.</strong> Die Tabelle war pro Datei angelegt, die Einheit des Sweeps ist aber ein Plex-Item mit Parts. Ein wiederherstellbarer Part behält das ganze Item. Das Item gilt nur dann als tot, wenn jeder Part tot ist. Jede andere Mischung fällt auf das Altersfenster zurück.</li>
 <li><strong>Ein Dateiname, der auf ein Torrent, aber nicht auf eine Datei auflöst</strong> (Umbenennung, Archivlisting, <code translate="no" v-pre>only_show_the_biggest_file</code>, Risiko 3), ist nur tot, wenn der Grund des Eintrags dauerhaft ist <strong>und</strong> <code translate="no" v-pre>AllFilesBroken()</code> zutrifft. Er ist wiederherstellbar, wenn der Torrent kaputt ist, aber kein dauerhaftes Urteil vorliegt. Sonst bleibt es unbekannt. Ein nicht zugeordneter Name wird nie allein durch die Zuordnung verurteilt, solange noch eine Datei lesbar ist.</li>

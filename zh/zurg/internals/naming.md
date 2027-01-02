@@ -82,7 +82,7 @@ release id（也就是它的 Hash）是 `hex(sha1(lowercase(nzb filename)))` 的
 
 ## 5. 版本内的文件名 {#5-file-names-inside-a-release}
 
-`internal/torrent/manager.go`。VisibleName(key, file) 是唯一的依据，决定挂载点显示什么名称，以及查找时必须匹配哪个名称。如果有 File.Rename，并且 `ignore_renames` 为 false，就用 File.Rename；否则用 SelectedFiles 的 key，这个 key 已经带上了第 4 节中提到的标签。GetFilename 改为返回 `filepath.Base(file.Path)`，所以会把标签丢掉。显示和查找都必须经过 VisibleName，否则对带标签名称的请求会找不到任何结果，而 N 个文件会共用同一个不带标签的名字。
+`internal/torrent/manager.go`。VisibleName(key, file) 是唯一的依据，决定挂载点显示什么名称，以及查找时必须匹配哪个名称。如果有 File.Rename，并且 `ignore_renames` 为 false，就用 File.Rename；否则用 SelectedFiles 的 key，这个 key 已经带上了第 4 节中提到的标签。GetFilename 则返回 `filepath.Base(file.Path)`，所以会把标签丢掉。显示和查找都必须经过 VisibleName，否则对带标签名称的请求会找不到任何结果，而 N 个文件会共用同一个不带标签的名字。
 
 ## 6. 磁盘上的文件名 {#6-on-disk-filenames}
 

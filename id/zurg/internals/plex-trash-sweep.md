@@ -2,7 +2,7 @@
 
 ## Tujuan dokumen ini {#purpose-of-this-document}
 
-Pembersihan sampah Plex saat ini memutuskan apa yang dihapus dari pustaka Plex dengan **ketiadaan file ditambah timer usia**. zurg sebenarnya sudah tahu sesuatu yang jauh lebih baik, yaitu apakah konten di balik file itu masih bisa diperbaiki atau sudah benar-benar mati, tetapi zurg tidak memeriksanya.
+Pembersihan sampah Plex saat ini memutuskan apa yang dihapus dari pustaka Plex dengan **ketiadaan file ditambah timer usia**. zurg sebenarnya sudah tahu sesuatu yang jauh lebih baik, yaitu apakah konten di balik file itu masih bisa diperbaiki atau sudah mati permanen, tetapi zurg tidak memeriksanya.
 
 Dokumen ini adalah rencana untuk mengganti timer itu dengan pengetahuan tersebut. Dokumen ini perlu ditinjau **sebelum** ada kode yang ditulis, karena perubahan ini menentukan apa yang dihapus dari pustaka media, dan perilaku saat ini salah ke dua arah: pembersihan menunggu dua minggu untuk menghapus konten yang sudah diketahui mati sejak hari pertama, dan pembersihan menghapus konten yang masih sedang diperbaiki oleh zurg.
 
@@ -45,7 +45,7 @@ Tujuannya sudah benar; mekanismenya masih tebakan. Cara ini keliru ke dua arah:
 
 ### 2.1 Model status zurg {#21-zurgs-state-model}
 
-Ada tiga level file dan dua level torrent (dihitung di `internal/torrent`, tidak termasuk tes):
+Ada tiga status file dan dua status torrent (dihitung di `internal/torrent`, tidak termasuk tes):
 
 | Level | Status |
 |---|---|
@@ -80,7 +80,7 @@ if entryCondemned {
 }
 ```
 
-Entri dianggap mati kalau **tidak ada lagi salinan yang bisa diperbaiki**. Sengaja bukan "setiap salinan punya alasan". Salinan yang memang tidak mungkin diperbaiki (backend Usenet tidak punya magnet adder) akan membuat rilis mati tetap memenuhi syarat untuk diperbaiki selamanya. `File` sama sekali tidak punya field unrepairable (`internal/torrent/file_types.go`).
+Entri dianggap mati kalau **tidak ada lagi salinan yang bisa diperbaiki**. Sengaja bukan "setiap salinan punya alasan". Salinan yang memang tidak mungkin diperbaiki (backend Usenet tidak punya magnet adder) jika tidak begitu, akan membuat rilis mati tetap memenuhi syarat untuk diperbaiki selamanya. `File` sama sekali tidak punya field unrepairable (`internal/torrent/file_types.go`).
 
 Jadi ketiga level menjawab tiga pertanyaan berbeda, dan **tidak satu pun menjawab cakupan**:
 
@@ -263,7 +263,7 @@ Jika implementasi menjawab pertanyaan yang dibiarkan terbuka di dokumen ini, ata
 
 ## 8. Di luar cakupan secara eksplisit {#8-explicitly-out-of-scope}
 
-- **Kosong show dan season shell.** Sweep hanya menghapus leaf, jadi show yang sudah mati total meninggalkan husk (beberapa show dan beberapa lusin season di library yang diukur). Ini terpisah dan perlu penanganan urutan yang hati-hati: hapus leaf, cek ulang parent, dan hapus hanya saat jumlah child-nya nol.
+- **Kosong show dan season shell.** Sweep hanya menghapus leaf, jadi show yang sudah mati total meninggalkan kerangka kosong (beberapa show dan beberapa lusin season di library yang diukur). Ini masalah nyata, terpisah, dan perlu penanganan urutan yang hati-hati: hapus leaf, cek ulang parent, dan hapus hanya saat jumlah child-nya nol.
 - Perubahan apa pun pada perilaku repair, repair queue, atau kapan zurg menandai sesuatu sebagai unrepairable.
 - `autoEmptyTrash` milik Plex sendiri, yang sudah ditangani oleh peringatan di `4737b677`.
 - Backlog yang sudah ada di library yang diukur, sengaja dibiarkan untuk keputusan manual.

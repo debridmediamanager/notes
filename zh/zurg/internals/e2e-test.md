@@ -21,7 +21,7 @@ PLEX_URL="http://your-plex:32400" PLEX_TOKEN="your-token" ./scripts/plex-e2e-tes
 
 ### 测试内容 {#what-it-tests}
 
-| Step | Description |
+| 步骤 | 说明 |
 |------|-------------|
 | 1 | 通过 Plex API 找到 Movies 库 |
 | 2 | 获取电影总数 |
@@ -65,7 +65,7 @@ Movie '2 Fast 2 Furious (2003)' is playable via Plex
 
 | 错误 | 原因 | 解决方法 |
 |-------|-------|-----|
-| No movie library found | 库类型不对或库是空的 | 检查 Plex 里是否有名为 "Movies" 的库 |
+| No movie library found | 库类型不对或库是空的 | 检查 Plex 里是否有"Movies" 类型的库 |
 | Stream not accessible (HTTP 4xx) | 认证或路径有问题 | 确认 token 正确，并且文件确实存在 |
 | Failed to decode video frames | 文件损坏或网络有问题 | 查看 zurg 日志，换一部电影试试 |
 | Session not detected | Plex 会话超时 | 查看 Plex 日志 |

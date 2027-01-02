@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165156434">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852182437205">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852165156434" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852182437205" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165156434" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852182437205" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165156434" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165156434" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852182437205" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852182437205" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -1028,10 +1028,10 @@ make nzb-bench-test</code></pre>
 |-----|---------|----------------|
 | `ToyStory5.nzb` | um WEB-DL de 6.61 GB, 1,576 artigos de 4 MiB | todos os números de vazão e latência, e a verificação do ffprobe |
 | `ToyStory5Damaged.nzb` | o mesmo release com o message-id do artigo 21 corrompido, então qualquer servidor responde `430` | o buraco deve ser lido como os bytes originais ou como silêncio, qualquer outra coisa é bug de correção. Depois o PAR2 precisa reparar, e o reparo precisa sobreviver a um reinício |
-| `Obfuscated.nzb` | o mesmo filme postado como sete arquivos com `&lt;hex&gt; [n/7] yEnc`, cujo nome real só pode ser recuperado pelo índice PAR2 | as verificações de nome: ele deve aparecer na listagem com o nome real `.mkv` e o tamanho certo, sem nenhum `.par2` visível |
-| `FatherBrown.nzb` | um RAR de 11 volumes com um episódio, um diretório `Sample/` e um nfo | o leitor de RAR: a estrutura de pastas deve se manter, e as leituras dentro do arquivo têm número de vazão próprio (`rar_read_MBps`, uma leitura por rodada) |
+| `Obfuscated.nzb` | o mesmo filme postado como sete arquivos com `&lt;hex&gt; [n/7] yEnc`, cujo nome real só pode ser recuperado pelo índice PAR2 | as etapas de nomeação: ele deve aparecer na listagem com o nome real `.mkv` e o tamanho certo, sem nenhum `.par2` visível |
+| `FatherBrown.nzb` | um RAR de 11 volumes com um episódio, um diretório `Sample/` e um nfo | o leitor de arquivos compactados: a estrutura de pastas deve se manter, e as leituras dentro do arquivo têm número de vazão próprio (`rar_read_MBps`, uma leitura por rodada) |
 | `WrongTurn3.nzb.gz` | um 7z armazenado de 58 GB em 54 volumes de 1 GiB (o último menor) mais sete arquivos PAR2, uma árvore completa de UHD BluRay. Está em gzip porque o NZB tem 7 MB sem compressão | o leitor de 7z dividido: os volumes devem ser unidos e o cabeçalho no fim do último volume deve ser lido antes de qualquer listagem, e essa listagem é o que se cronometra (`sevenzip_list_s`, uma por rodada, a partir de um layout limpo). Depois, o stream do filme de 57.6 GB deve responder 16 MiB em 8 GiB com o md5 registrado, o que é uma verificação de correção e não de tempo. Não há número de vazão: cada volume deste release está sem cerca de um quinto dos artigos neste provedor, então uma leitura cronometrada mediria a descoberta de buracos |
-| `NestedRar.nzb` | um repost XviD de dois CDs: um conjunto externo de volumes RAR5 cujos membros são os volumes de dois conjuntos RAR internos, em `CD1/` e `CD2/`, mais um clipe em `Sample/` e um nfo | o leitor de RAR aninhado: os dois conjuntos internos devem ser abertos. O teste plano recusa dois conjuntos comparáveis, e são os diretórios do postador que os agrupam. Os dois filmes devem aparecer na listagem com os tamanhos reais e com número de vazão próprio (`nested_read_MBps`, uma leitura por rodada) |">
+| `NestedRar.nzb` | um repost XviD de dois CDs: um conjunto externo de volumes RAR5 cujos membros são os volumes de dois conjuntos RAR internos, em `CD1/` e `CD2/`, mais um clipe em `Sample/` e um nfo | o leitor de arquivos compactados aninhados: os dois conjuntos internos devem ser abertos. O teste plano recusa dois conjuntos comparáveis, e são os diretórios do postador que os agrupam. Os dois filmes devem aparecer na listagem com os tamanhos reais e com número de vazão próprio (`nested_read_MBps`, uma leitura por rodada) |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1055,12 +1055,12 @@ make nzb-bench-test</code></pre>
 <tr>
 <td><code translate="no" v-pre>Obfuscated.nzb</code></td>
 <td>o mesmo filme postado como sete arquivos com <code translate="no" v-pre>&lt;hex&gt; [n/7] yEnc</code>, cujo nome real só pode ser recuperado pelo índice PAR2</td>
-<td>as verificações de nome: ele deve aparecer na listagem com o nome real <code translate="no" v-pre>.mkv</code> e o tamanho certo, sem nenhum <code translate="no" v-pre>.par2</code> visível</td>
+<td>as etapas de nomeação: ele deve aparecer na listagem com o nome real <code translate="no" v-pre>.mkv</code> e o tamanho certo, sem nenhum <code translate="no" v-pre>.par2</code> visível</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>FatherBrown.nzb</code></td>
 <td>um RAR de 11 volumes com um episódio, um diretório <code translate="no" v-pre>Sample/</code> e um nfo</td>
-<td>o leitor de RAR: a estrutura de pastas deve se manter, e as leituras dentro do arquivo têm número de vazão próprio (<code translate="no" v-pre>rar_read_MBps</code>, uma leitura por rodada)</td>
+<td>o leitor de arquivos compactados: a estrutura de pastas deve se manter, e as leituras dentro do arquivo têm número de vazão próprio (<code translate="no" v-pre>rar_read_MBps</code>, uma leitura por rodada)</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>WrongTurn3.nzb.gz</code></td>
@@ -1070,7 +1070,7 @@ make nzb-bench-test</code></pre>
 <tr>
 <td><code translate="no" v-pre>NestedRar.nzb</code></td>
 <td>um repost XviD de dois CDs: um conjunto externo de volumes RAR5 cujos membros são os volumes de dois conjuntos RAR internos, em <code translate="no" v-pre>CD1/</code> e <code translate="no" v-pre>CD2/</code>, mais um clipe em <code translate="no" v-pre>Sample/</code> e um nfo</td>
-<td>o leitor de RAR aninhado: os dois conjuntos internos devem ser abertos. O teste plano recusa dois conjuntos comparáveis, e são os diretórios do postador que os agrupam. Os dois filmes devem aparecer na listagem com os tamanhos reais e com número de vazão próprio (<code translate="no" v-pre>nested_read_MBps</code>, uma leitura por rodada)</td>
+<td>o leitor de arquivos compactados aninhados: os dois conjuntos internos devem ser abertos. O teste plano recusa dois conjuntos comparáveis, e são os diretórios do postador que os agrupam. Os dois filmes devem aparecer na listagem com os tamanhos reais e com número de vazão próprio (<code translate="no" v-pre>nested_read_MBps</code>, uma leitura por rodada)</td>
 </tr>
 </tbody>
 </table>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165047478">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852182368991">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852165047478" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852182368991" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165047478" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852182368991" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165047478" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165047478" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852182368991" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852182368991" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -563,10 +563,10 @@ archive_decoded_disk_cache_mb: 512</code></pre>
 </doc-codeblock></div>
 <p>قد تكون هذه النسخة أكبر بكثير من النسخة الاحتياطية القياسية. وهي تشمل المسارات الجذرية المذكورة أعلاه، وذاكرات التسمية والحجم وPAR2 الخاصة بملفات NZB، وحالة اختبارات الشبكة. تبقى السجلات ولقطات قاعدة بيانات Plex مستبعدة. ذاكرات rclone الموجودة خارج <code translate="no" v-pre>data/rclone-cache/</code> لا تُضمَّن. أوقف النسخة عندما يكون للحصول على لقطة متسقة من الذاكرات النشطة أهمية.</p>
 <p>للاستعادة، أوقف النسخة أولاً ثم شغّل <code translate="no" v-pre>./zurg restore-backup warm.zurgbackup</code>.
-تحافظ النسخ الاحتياطية على طوابع الوقت بالنانوثانية للمصدر، حتى تحتفظ ملفات NZB التي لم تتغير بفهارسها وبياناتها الوصفية. لا تزال الذاكرات المستعادة تخضع لفحوصات الصلاحية والانتهاء المعتادة.
+تحافظ النسخ الاحتياطية على طوابع الوقت بالنانوثانية للمصدر، حتى تحتفظ ملفات NZB التي لم تتغير بفهارسها وملفات البيان (manifests) الخاصة بها. لا تزال الذاكرات المستعادة تخضع لفحوصات الصلاحية والانتهاء المعتادة.
 تحتوي النسخ الاحتياطية على الرموز (tokens) وبيانات الاعتماد المخزنة مؤقتاً الموجودة في ملف الإعدادات.</p>
 <h2 id="reproducible-checks">الفحوصات القابلة للتكرار</h2>
-<p><code translate="no" v-pre>BenchmarkParsedDocumentStartup</code> يقارن بين تحليل XML وكل وضع لاستعادة الـ manifest، باستخدام 60 ملفاً و30,000 segment. أما <code translate="no" v-pre>BenchmarkDetailJSONRefresh</code> فيقارن بين مسار قراءة JSON والوصول المخزَّن مؤقتاً (memoized) لسجل يضم 1,000 ملف. الاختباران محليان على نظام ملفات دافئ (warm)، وليسا قياساً لوقت بدء التشغيل الفعلي في الإنتاج من البداية إلى النهاية.</p>
+<p><code translate="no" v-pre>BenchmarkParsedDocumentStartup</code> يقارن بين تحليل XML وكل وضع لاستعادة الـ manifest، باستخدام 60 ملفاً و30,000 مقطع. أما <code translate="no" v-pre>BenchmarkDetailJSONRefresh</code> فيقارن بين مسار قراءة JSON والوصول المخزَّن مؤقتاً (memoized) لسجل يضم 1,000 ملف. الاختباران محليان على نظام ملفات دافئ (warm)، وليسا قياساً لوقت بدء التشغيل الفعلي في الإنتاج من البداية إلى النهاية.</p>
 <p>تم القياس على جهاز Apple M3 Pro، بثلاث جولات مدة كل واحدة 500 ms، بتاريخ 2026-09-05 (الوسيط لكل عملية):</p>
 <retype-table copy-text="| العملية | الوقت | البايتات المخصّصة |
 | --- | ---: | ---: |
@@ -620,7 +620,7 @@ archive_decoded_disk_cache_mb: 512</code></pre>
 </table>
 </div>
 </retype-table>
-<p>تُفرغ حالة فك ترميز التفاصيل الذاكرة المؤقتة الجديدة قبل كل استدعاء، وتشمل تكلفة ملئها. هذه الأرقام تقارن بين مساري الوصول الحاليين فقط؛ فهي لا تقدّر زمن الشبكة ولا تتوقع وقت تشغيل المكتبة كاملة.</p>
+<p>تُفرغ حالة فك ترميز التفاصيل الذاكرة المؤقتة الجديدة قبل كل استدعاء، وتشمل تكلفة ملئها. هذه الأرقام تقارن بين مساري الوصول الحاليين؛ فهي لا تقدّر زمن الشبكة ولا تتوقع وقت تشغيل المكتبة كاملة.</p>
 <p>تغطي اختبارات الانحدار إعادة الاستخدام بعد إعادة التشغيل، والتلف، وتغيّر المصدر، وعزل الحسابات، والتحليل المتزامن، وتطابق البايتات في البداية والمنتصف والنهاية، وعمليات البحث الخلفية (backward seeks) التي تتجاوز نافذة الذاكرة RAM، وإلغاء روابط URL بعد استعادة التخطيط.</p>
 <div id="reproducible-checks-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">go test ./...

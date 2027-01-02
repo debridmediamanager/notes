@@ -9,7 +9,7 @@ se o conteúdo por trás desse arquivo é reparável ou permanentemente morto �
 Este documento é o plano para substituir o temporizador por esse conhecimento. Ele existe
 para ser revisado **antes** de qualquer código ser escrito, porque a mudança decide o que
 é apagado de uma biblioteca de mídia, e o comportamento atual está errado nos dois sentidos: ele espera duas semanas
-para remover conteúdo que já está morto no primeiro dia, e apaga conteúdo que o zurg ainda está reparando ativamente.
+para remover conteúdo que se sabe estar morto desde o primeiro dia, e apaga conteúdo que o zurg ainda está reparando ativamente.
 
 Ele registra o que foi verificado no código e em uma biblioteca em uso, o que está sendo proposto e o que foi deliberadamente deixado de fora. Tudo o que é afirmado como fato abaixo foi conferido no sistema em execução em 2026-08-16, não inferido a partir dos nomes.
 
@@ -151,7 +151,7 @@ O mais importante é onde esses torrents quebrados estão em relação ao mount:
 
 Esta é a medição principal. Isso significa que a varredura só encontra o segundo grupo, e para esse grupo o zurg normalmente já tem um veredito.
 
-Do lado do Plex, mesmo host: um acúmulo de episódios na lixeira, **nenhum** deles além da janela de 14 dias (tombstone mais antigo em 2026-08-11). Além disso, algumas cascas de séries vazias e algumas dúzias de cascas de temporadas vazias.
+Do lado do Plex, mesmo host: um acúmulo de itens na lixeira, **nenhum** deles além da janela de 14 dias (tombstone mais antigo em 2026-08-11). Além disso, algumas cascas de séries vazias e algumas dúzias de cascas de temporadas vazias.
 
 ---
 
@@ -171,7 +171,7 @@ Não existe um estado que signifique *"este lançamento inteiro está morto"* di
 
 O caminho óbvio seria criar um novo estado para o torrent, como `dead_torrent` ou algo parecido. **Descartado.**
 
-Todo site que muda o estado de um torrent teria que manter essa informação em dia, e uma flag desatualizada dizendo "todos os arquivos quebrados" é pior do que não ter flag nenhuma, porque ela *autoriza remoções*. A informação já existe nos estados dos arquivos. Ela só não está agregada.
+Todo ponto do código que muda o estado de um torrent teria que manter essa informação em dia, e uma flag desatualizada dizendo "todos os arquivos quebrados" é pior do que não ter flag nenhuma, porque ela *autoriza remoções*. A informação já existe nos estados dos arquivos. Ela só não está agregada.
 
 Então, derive o valor:
 
@@ -203,7 +203,7 @@ O teste de permanência é `IsPermanentlyUnrepairable(reason)`
 
 `AllFilesBroken()` **não** autoriza a remoção sozinho: uma release totalmente quebrada com motivo recuperável ainda está sendo trabalhada. Ele serve para refinar os relatórios e o painel, e para distinguir "um episódio de dez se foi" de "o pacote inteiro se foi" para quem lê o log.
 
-A última linha explica por que `plex_trash_sweep_min_age_days` continua existindo. Quando um torrent sai totalmente da conta, o `.zurgtorrent` dele vai junto, e o zurg não tem mais nada a dizer. O timer deixa de ser a regra principal e passa a ser o fallback exatamente para o caso em que não existe nada melhor.
+A última linha explica por que `plex_trash_sweep_min_age_days` continua existindo. Quando um torrent sai totalmente da conta, o `.zurgtorrent` dele vai junto, e o zurg não tem mais nada a dizer. O timer deixa de ser a regra principal e passa a ser a regra alternativa exatamente para o caso em que não existe nada melhor.
 
 Isso também rebaixa a configuração na interface, o que resolve a outra reclamação de que o rótulo dela ("Keep Broken Entries Visible") descreve um efeito colateral e não a ação.
 

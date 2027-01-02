@@ -51,7 +51,7 @@ Delivery link 的每次变更都会在大约一秒后触发一次合并的磁盘
 
 ## 带热缓存的备份 {#backups-with-warm-caches}
 
-默认备份仍然只保存权威状态。如果要把派生缓存和实例本地的 rclone VFS 缓存也包含进去:
+默认备份仍然保存权威状态。如果要把派生缓存和实例本地的 rclone VFS 缓存也包含进去:
 
 ```sh
 ./zurg backup --include-caches --out warm.zurgbackup

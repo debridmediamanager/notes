@@ -186,7 +186,7 @@ Der Sweep löst einen Plex-Pfad in eine zurg-Datei auf und wendet dann Folgendes
 | `broken_file`, Grund ist **dauerhaft** nicht reparierbar | **entfernen** — kein erneuter Versuch kann dieses Urteil ändern |
 | zurg hat für diesen Pfad keinen Torrent | **auf das Altersfenster zurückfallen** |
 
-Der Dauerhaftigkeitstest ist `IsPermanentlyUnrepairable(reason)` (`internal/torrent/unrepairable_reasons.go:59`) und wird genau so verwendet wie von `ForceRepairTorrent`. Es ist wichtig, ihn wiederzuverwenden, statt eine Liste neu herzuleiten: Ein Grund, der später zu `permanentReasons` hinzugefügt wird, muss das Verhalten des Sweeps automatisch ändern, und ein unbekannter Grund muss nicht dauerhaft bleiben.
+Der Dauerhaftigkeitstest ist `IsPermanentlyUnrepairable(reason)` (`internal/torrent/unrepairable_reasons.go:59`) und wird genau so verwendet wie von `ForceRepairTorrent`. Es ist wichtig, ihn wiederzuverwenden, statt eine Liste neu herzuleiten: Ein Grund, der später zu `permanentReasons` hinzugefügt wird, muss das Verhalten des Sweeps automatisch ändern, und ein unbekannter Grund muss weiterhin als nicht dauerhaft gelten.
 
 `AllFilesBroken()` autorisiert das Entfernen für sich allein nicht — ein komplett kaputtes Release mit wiederherstellbarem Grund wird weiterhin bearbeitet. Es verfeinert die Berichte und das Dashboard und unterscheidet für einen Menschen im Log zwischen „eine Folge von zehn ist weg“ und „das ganze Paket ist weg“.
 
@@ -223,7 +223,7 @@ Sie erlauben nie eine Entfernung, die der aktuelle Code verweigern würde.
 
 | # | Schritt | Dateien |
 |---|---|---|
-| 0 | Bestätige mit einem Trockenlauf gegen eine laufende Bibliothek, dass die Trennung in permanent/wiederherstellbar das richtige Gate ist, bevor irgendetwas löscht | — |
+| 0 | Bestätige mit einer Zählung im Trockenlauf gegen eine laufende Bibliothek, dass die Trennung in permanent/wiederherstellbar das richtige Gate ist, bevor irgendetwas löscht | — |
 | 1 | `AllFilesBroken()` + Unit-Tests (leeres Release, gemischt, alle defekt, alle gelöscht) | `internal/torrent/` |
 | 2 | Schreibgeschützte Statusabfrage: Pfad → Torrent → Datei, gibt einen kleinen Urteilswert zurück | neue Datei in `internal/torrent/` oder `internal/plexsweep/` |
 | 3 | Den Urteilstyp definieren (`StatusOK`, `StatusRecoverable`, `StatusPermanentlyDead`, `StatusUnknown`), damit der Sweep nie direkt mit zurg-Interna zu tun hat | `internal/plexsweep` |
@@ -257,7 +257,7 @@ Umgesetzt als `feat: decide plex trash sweep removals from zurg's repair verdict
 Wo die Implementierung eine Frage gelöst hat, die dieses Dokument offen gelassen hat, oder von §4 abweicht, stehen hier die Entscheidung und ihr Grund:
 
 - **Die Suche gleicht das übergeordnete Verzeichnis des Pfads exakt ab** gegen `DirectoryMap[INT_ALL]`, statt jede Pfadkomponente zu durchsuchen (§4.3). Der Mount legt ein Release flach ab (`<library dir>/<key>/<visible name>`), und Plex hat den Pfad vom Mount übernommen, der den Schlüssel unverändert ausliefert. Ein exakter Fehltreffer liefert unbekannt, und die Schlüsselkollision (Risiko 2) entfällt damit, weil exakte Schlüssel nicht kollidieren können.
-- **Zeile 1 der Entscheidungstabelle hat sich geändert.** Eine `ok_file`, die trotzdem nicht im Mount vorhanden ist, ist eine Datei, die von den Filtern ausgeblendet wird, und nicht „wirklich weg". Sie dauerhaft zu behalten würde nach einer Filteränderung ein dauerhaftes Papierkorb-Symbol hinterlassen. Stattdessen fällt sie auf das Altersfenster zurück.
+- **Zeile 1 der Entscheidungstabelle hat sich geändert.** Eine `ok_file`, die trotzdem nicht im Mount vorhanden ist, ist eine Datei, die von den Filtern ausgeblendet wird, und nicht „nicht wirklich weg". Sie dauerhaft zu behalten würde nach einer Filteränderung ein dauerhaftes Papierkorb-Symbol hinterlassen. Stattdessen fällt sie auf das Altersfenster zurück.
 - **`deleted_file` zählt in jeder Regel mit, genau wie `broken_file`**, nicht nur in `AllFilesBroken()`. Die Zeilen der Tabelle lauten schließlich „nicht `ok_file`".
 - **Items mit mehreren Versionen werden als Einheit beurteilt.** Die Tabelle war pro Datei angelegt, die Einheit des Sweeps ist aber ein Plex-Item mit Parts. Ein wiederherstellbarer Part behält das ganze Item. Das Item gilt nur dann als tot, wenn jeder Part tot ist. Jede andere Mischung fällt auf das Altersfenster zurück.
 - **Ein Dateiname, der auf ein Torrent, aber nicht auf eine Datei auflöst** (Umbenennung, Archivlisting, `only_show_the_biggest_file`, Risiko 3), ist nur tot, wenn der Grund des Eintrags dauerhaft ist **und** `AllFilesBroken()` zutrifft. Er ist wiederherstellbar, wenn der Torrent kaputt ist, aber kein dauerhaftes Urteil vorliegt. Sonst bleibt es unbekannt. Ein nicht zugeordneter Name wird nie allein durch die Zuordnung verurteilt, solange noch eine Datei lesbar ist.

@@ -702,7 +702,7 @@ docker compose up -d
 
 ### 将 rex 迁移到另一个 Plex 账号 {#move-rex-to-another-plex-account}
 
-如果 rex 所绑定的账号丢失或被封禁，或者你想让 rex 换到另一个账号上，请注册一个全新的账号，停止 rex，删除 rex 文件夹里的 `claim_state.json`，然后启动 rex，重新执行[第 3 步](#step-3-add-it-to-a-plex-account)：先认领，再重新分享给所有人。如果你还能登录旧账号，也请在那里把 rex 移除：打开 app.plex.tv，进入 **Settings**、**Authorized Devices**，按 **Servers** 筛选，然后把 rex 删掉。这两步就是解除认领的全部操作。rex 没有登出功能：Plex 的登出请求（`DELETE /myplex/account`）会返回 200，但 rex 仍然保持认领状态。资料库、Fix Match、编辑内容以及 rex-direct 的名称都会保留，每个人的观看历史会在 rex 重新分享到其账号后恢复。
+如果用来认领 rex 的账号丢失或被封，或者你想把 rex 换到另一个账号上，就新建一个全新的账号，停止 rex，删除 rex 文件夹里的 `claim_state.json`，再启动 rex，然后重新做[第 3 步](#step-3-add-it-to-a-plex-account)：认领，再重新分享给所有人。如果你还能登录旧账号，也在那里把 rex 移除：打开 app.plex.tv，进入 **Settings**，再进 **Authorized Devices**，按 **Servers** 筛选，然后把 rex 移除。这两步就是完整的解除认领过程：Plex 自己的退出登录请求（`DELETE /myplex/account`）会返回 200，但 rex 仍然保持认领状态。资料库、Fix Match、编辑内容以及 rex-direct 名称都会保留，rex 重新分享到每个人的账号后，他们的观看历史也会恢复。
 
 ### 我该运行哪个 rex？ {#which-rex-do-i-run}
 

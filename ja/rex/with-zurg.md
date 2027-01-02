@@ -775,7 +775,7 @@ docker compose up -d
 
 ### rex を別の Plex アカウントに移動 {#move-rex-to-another-plex-account}
 
-元のアカウントが使えなくなったり、banされたり、rexを別のアカウントで使いたくなったりしたら、新しいアカウントを作ってください。rexを停止し、rexのフォルダ内の`claim_state.json`を削除してから、rexを起動し直します。そのあと[ステップ3](#step-3-add-it-to-a-plex-account)をもう一度行ってください。つまり、claimしてから、改めて全員に共有します。古いアカウントにまだサインインできるなら、そこでもrexを削除しておきましょう。app.plex.tvを開き、**Settings**、**Authorized Devices**の順に進んで、**Servers**でフィルターをかけてからrexを削除します。この2つの手順がunclaimのすべてです。rexにはサインアウト機能がありません。Plexのサインアウトのリクエスト（`DELETE /myplex/account`）は200を返しますが、rexはclaimされたままになります。ライブラリ、Fix Match、編集内容、rex-directの名前はそのまま残ります。また、各ユーザーの視聴履歴は、rexをそのユーザーのアカウントに再び共有すると戻ってきます。
+もしrexを登録したアカウントが使えなくなったり、BANされたり、別のアカウントでrexを使いたい場合は、新しいアカウントを作成し、rexを停止して、rexのフォルダにある`claim_state.json`を削除し、rexを起動してから[手順3](#step-3-add-it-to-a-plex-account)をやり直してください。つまり、再度登録して、再度みんなに共有します。古いアカウントにまだサインインできるなら、そこでもrexを削除してください。app.plex.tvを開き、**Settings**、**Authorized Devices**の順に進み、**Servers**で絞り込んでrexを削除します。この2つの手順がアンクレームのすべてです。Plex自身のサインアウト要求（`DELETE /myplex/account`）は200を返しますが、rexは登録されたままになります。ライブラリ、Fix Match、編集内容、rex-directの名前はそのまま残ります。各ユーザーの視聴履歴は、rexを再びそのアカウントに共有すると戻ります。
 
 ### どの rex を実行すればいい? {#which-rex-do-i-run}
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165192619">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852182460117">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852165192619" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852182460117" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165192619" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852182460117" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165192619" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165192619" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852182460117" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852182460117" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -507,7 +507,7 @@
 <p>两边的路径都是 <code translate="no" v-pre>src/NzbDrone.Core/Download/Clients/QBittorrent/...</code>。除非另有标注，下面的引用均为 <strong>Sonarr</strong> 行号。完整差异见 §9。</p>
 <p>这里没有关于 qBittorrent 本身的猜测：每一条论断都是<em>客户端</em>的实际行为。如果论断涉及 qBittorrent 自身的行为，会引用 <code translate="no" v-pre>qbittorrent/qBittorrent</code> master；如果涉及 .NET 或 Newtonsoft 运行时的语义，会明确说明。</p>
 <hr>
-<h2 id="0-transport-level-rules-these-bite-first">0. 传输层规则（这些规则最先生效）</h2>
+<h2 id="0-transport-level-rules-these-bite-first">0. 传输层规则（这些规则最先造成问题）</h2>
 <h3 id="01-the-client-picks-v1-or-v2-before-it-does-anything-else">0.1 客户端在做任何事之前先选择 v1 或 v2</h3>
 <p><code translate="no" v-pre>QBittorrentProxySelector.FetchProxy</code>（<code translate="no" v-pre>QBittorrentProxySelector.cs:80-95</code>）：</p>
 <div id="01-the-client-picks-v1-or-v2-before-it-does-anything-else-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -652,7 +652,7 @@ requestBuilder.SetCookies(cookies);                                     // :493<
 <li>返回 <strong>HTTP 200</strong>，响应体正好是 <code translate="no" v-pre>Ok.</code>，并带上 <code translate="no" v-pre>Set-Cookie: SID=…</code> 头。这和真正的 qBittorrent 一样（wiki 的 <em>Login</em> 页面写道：&quot;Upon success, the response will contain a cookie with your SID&quot;）。</li>
 <li><strong>空响应体也可以接受</strong>（<code translate="no" v-pre>:479</code> 会通过 <code translate="no" v-pre>IsNotNullOrWhiteSpace</code> 直接跳过）。其他任何内容（<code translate="no" v-pre>&quot;Fails.&quot;</code>、<code translate="no" v-pre>&quot;ok&quot;</code>、JSON）都会被当作认证失败。v1 代理更严格，要求必须正好是 <code translate="no" v-pre>Ok.</code>（<code translate="no" v-pre>QBittorrentProxyV1.cs:371</code>）。</li>
 <li><code translate="no" v-pre>auth/login</code> 返回 HTTP 错误时：401 或 403 会抛出 <code translate="no" v-pre>DownloadClientAuthenticationException</code>，其他情况抛出 <code translate="no" v-pre>DownloadClientException</code>（<code translate="no" v-pre>:463-473</code>）。<code translate="no" v-pre>WebException</code> 则抛出 <code translate="no" v-pre>DownloadClientUnavailableException</code>。</li>
-<li>cookie 会按 <code translate="no" v-pre>{baseUrl}:{user}:{pass}</code> 缓存。缓存条目在进程的生命周期内有效，只有请求返回 403 时才会刷新（§0.5）。</li>
+<li>cookie 会按 <code translate="no" v-pre>{baseUrl}:{user}:{pass}</code> 缓存。在进程缓存条目的有效期内一直有效，只有请求返回 403 时才会刷新（§0.5）。</li>
 <li><strong>从不发送 <code translate="no" v-pre>Referer</code> 和 <code translate="no" v-pre>Origin</code>。</strong> wiki 让 API 调用方设置它们（&quot;Note: Set <code translate="no" v-pre>Referer</code> or <code translate="no" v-pre>Origin</code> header to the exact same domain and port as used in the HTTP query <code translate="no" v-pre>Host</code> header&quot;），但 Sonarr 并没有设置。shim 不能要求它们。</li>
 <li>如果<strong>完全没有配置任何凭据</strong>，<code translate="no" v-pre>AuthenticateClient</code> 会直接返回，什么都不会发送：没有登录、没有 cookie，也没有 <code translate="no" v-pre>Authorization</code>。不带认证的 shim 也能正常工作。</li>
 </ul>
@@ -1420,7 +1420,7 @@ windows&quot;，<code translate="no" v-pre>QBittorrent.cs:358</code>）。</p>
 <h3 id="116-endpoints-the-client-never-touches">1.16 客户端从不调用的端点</h3>
 <p>以下接口在界面上完全没有，因此从不调用：<code translate="no" v-pre>torrents/pause</code>、<code translate="no" v-pre>torrents/resume</code>、<code translate="no" v-pre>torrents/stop</code>、<code translate="no" v-pre>torrents/start</code>、<code translate="no" v-pre>torrents/setLocation</code>、<code translate="no" v-pre>torrents/rename</code>、<code translate="no" v-pre>torrents/recheck</code>、<code translate="no" v-pre>torrents/reannounce</code>、<code translate="no" v-pre>torrents/filePrio</code>、<code translate="no" v-pre>torrents/setDownloadLimit</code>、<code translate="no" v-pre>torrents/setUploadLimit</code>、<code translate="no" v-pre>torrents/toggleSequentialDownload</code>、<code translate="no" v-pre>torrents/setAutoManagement</code>、<code translate="no" v-pre>torrents/editCategory</code>、<code translate="no" v-pre>torrents/removeCategories</code>、标签、RSS、搜索、<code translate="no" v-pre>app/setPreferences</code>、<code translate="no" v-pre>app/defaultSavePath</code>、<code translate="no" v-pre>app/shutdown</code>、<code translate="no" v-pre>sync/maindata</code>、<code translate="no" v-pre>transfer/*</code>、<code translate="no" v-pre>auth/logout</code>。暂停和恢复只能通过 <code translate="no" v-pre>torrents/add</code> 上的 <code translate="no" v-pre>paused=</code>/<code translate="no" v-pre>stopped=</code> 表单字段来实现。</p>
 <p>界面上有但 <code translate="no" v-pre>QBittorrent.cs</code> 从未调用的接口：<code translate="no" v-pre>GetVersion</code>（§1.2）。</p>
-<h3 id="117-the-v1-route-map-for-completeness-do-not-implement">1.17 v1 路由映射（仅供参考，不需实现）</h3>
+<h3 id="117-the-v1-route-map-for-completeness-do-not-implement">1.17 v1 路由映射（仅供参考，请勿实现）</h3>
 <p><code translate="no" v-pre>QBittorrentProxyV1.cs</code>：<code translate="no" v-pre>/version/api</code>（<code translate="no" v-pre>:30</code>、<code translate="no" v-pre>:64</code> —— 客户端会在任何返回值前面加上 <code translate="no" v-pre>&quot;1.&quot;</code>，
 返回值，<code translate="no" v-pre>:65</code>），<code translate="no" v-pre>/version/qbittorrent</code>（<code translate="no" v-pre>:73</code>），<code translate="no" v-pre>/query/preferences</code>（<code translate="no" v-pre>:81</code>），
 <code translate="no" v-pre>/query/torrents?label=&amp;category=</code>（<code translate="no" v-pre>:89-94</code> —— <strong>两个</strong>参数都要有），<code translate="no" v-pre>/query/propertiesGeneral/{hash}</code>

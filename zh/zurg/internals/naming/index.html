@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165192619">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852182460117">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852165192619" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852182460117" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165192619" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852182460117" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165192619" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852182460117" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -547,7 +547,7 @@ Name 和 OriginalName 都是 releaseName，种子的 Hash 则是 release id。�
 <p><code translate="no" v-pre>_xxxxxxxx</code>   在磁盘上的文件名（ON-DISK）上使用，当其输入包含任何非 ASCII 字符时：
 该输入的 sha256 的八位十六进制字符。见第 6 节。从不出现在挂载点上。</p>
 <h2 id="5-file-names-inside-a-release">5. 版本内的文件名</h2>
-<p><code translate="no" v-pre>internal/torrent/manager.go</code>。VisibleName(key, file) 是唯一的依据，决定挂载点显示什么名称，以及查找时必须匹配哪个名称。如果有 File.Rename，并且 <code translate="no" v-pre>ignore_renames</code> 为 false，就用 File.Rename；否则用 SelectedFiles 的 key，这个 key 已经带上了第 4 节中提到的标签。GetFilename 改为返回 <code translate="no" v-pre>filepath.Base(file.Path)</code>，所以会把标签丢掉。显示和查找都必须经过 VisibleName，否则对带标签名称的请求会找不到任何结果，而 N 个文件会共用同一个不带标签的名字。</p>
+<p><code translate="no" v-pre>internal/torrent/manager.go</code>。VisibleName(key, file) 是唯一的依据，决定挂载点显示什么名称，以及查找时必须匹配哪个名称。如果有 File.Rename，并且 <code translate="no" v-pre>ignore_renames</code> 为 false，就用 File.Rename；否则用 SelectedFiles 的 key，这个 key 已经带上了第 4 节中提到的标签。GetFilename 则返回 <code translate="no" v-pre>filepath.Base(file.Path)</code>，所以会把标签丢掉。显示和查找都必须经过 VisibleName，否则对带标签名称的请求会找不到任何结果，而 N 个文件会共用同一个不带标签的名字。</p>
 <h2 id="6-on-disk-filenames">6. 磁盘上的文件名</h2>
 <p><code translate="no" v-pre>internal/torrent/utils.go</code> 里的 sanitizeFilename 比较晦涩，而且它<strong>只</strong>作用于 zurg 在宿主机上写入的文件（<code translate="no" v-pre>data/&lt;name&gt;.zurgtorrent</code> 和 STRM 目录树），从不影响挂载提供的内容。它比上面提到的任何规则都激进得多：一个挂载文件夹名为 <code translate="no" v-pre>Три богатыря</code> 的版本，其缓存文件名是一串下划线加上 <code translate="no" v-pre>_xxxxxxxx</code> 后缀，这个后缀用来把它和下一个西里尔字母标题区分开。这是另一个命名空间，本来就不打算和挂载的名字对应。</p>
 <h2 id="7-archive-interiors">7. 压缩包内部</h2>

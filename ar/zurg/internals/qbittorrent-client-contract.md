@@ -1,4 +1,4 @@
-# qBittorrent Web API contract as consumed by Sonarr and Radarr (develop)
+# عقد qBittorrent Web API كما يستهلكه Sonarr وRadarr (develop) {#qbittorrent-web-api-contract-as-consumed-by-sonarr-and-radarr-develop}
 
 المصدر المعتمد: ملفات تم جلبها من `raw.githubusercontent.com/{Sonarr/Sonarr,Radarr/Radarr}/develop/...` ومن `qbittorrent/qBittorrent/master` بتاريخ **2026-08-27**. كل أرقام الأسطر أدناه قُرئت من تلك الملفات.
 
@@ -211,7 +211,7 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 | `SavePath`، `ContentPath`، `RatioLimit`، `SeedingTime`، `SeedingTimeLimit`، `InactiveSeedingTimeLimit`، `LastActivity` | `save_path`، `content_path`، `ratio_limit`، `seeding_time`، `seeding_time_limit`، `inactive_seeding_time_limit`، `last_activity` | `[JsonProperty]` صريح (`QBittorrentTorrent.cs:24-45`) |
 | `QBittorrentLabel.Name/SavePath` | `name`، `savePath` | **بدون** `[JsonProperty]`، لذا يستخدم محلل camelCase. تستخدم `torrents/categories` في qBittorrent فعلًا camelCase هنا، على عكس باقي الواجهات |
 | `QBittorrentPreferences.*` | كلها snake_case صريحة عبر `[JsonProperty]` (`QBittorrentPreferences.cs:16-44`) | |
-| `QBittorrentMaxRatioAction` | `max_ratio_act` | لا يوجد محول خاص بكل خاصية، لذا يُطبّق `StringEnumConverter` العام. قيمة `AllowIntegerValues` الافتراضية هي true، لذلك **أرسل الرقم الصحيح**، كما يفعل qBittorrent الحقيقي. إذا أرسلت نصًا فيجب أن يكون بصيغة camelCase (`"pause"`، `"remove"`)، واسم غير معروف يسبب استثناءً |
+| `QBittorrentMaxRatioAction` | `max_ratio_act` | لا يوجد محول خاص بكل خاصية، لذا يُطبّق `StringEnumConverter` العام. قيمة `AllowIntegerValues` الافتراضية هي true، لذلك **أرسل القيمة كعدد صحيح**، كما يفعل qBittorrent الحقيقي. إذا أرسلت نصًا فيجب أن يكون بصيغة camelCase (`"pause"`، `"remove"`)، واسم غير معروف يسبب استثناءً |
 
 ينطبق `NullValueHandling.Ignore` أيضًا عند **القراءة**. إذا كانت قيمة JSON هي `null` تبقى الخاصية على القيمة التي تُعيَّن في المُنشئ. ومع القيم الافتراضية المُعلنة في النماذج، فإن الحقل **الغائب أو null** ليس مثل الصفر:
 
@@ -241,7 +241,7 @@ Converters: StringEnumConverter { NamingStrategy = CamelCaseNamingStrategy }, Ve
 | `>= 2.8.1` | `:79`، `:136` | لا يمكن إرسال حدود المشاركة مع `torrents/add`؛ بل تُطبَّق لاحقاً باستخدام `torrents/setShareLimits` |
 | `>= 2.11.0` | `QBittorrentProxyV2.cs:253` | يرسل `torrents/add` القيمة `paused=` بدلاً من `stopped=` |
 
-`Version.Parse` (`QBittorrentProxyV2.cs:75`) يحتاج إلى **على الأقل `major.minor`**. الرقم المفرد مثل `"2"` يُطلق `FormatException`، وهذا الاستثناء يُرمى خارج كل كتلة `try` في الـ proxy، so it escapes `GetApiVersion` بالكامل. أرسل قيمة مثل `2.11.2`.
+`Version.Parse` (`QBittorrentProxyV2.cs:75`) يحتاج إلى **على الأقل `major.minor`**. الرقم المفرد مثل `"2"` يُطلق `FormatException`، وهذا الاستثناء يُرمى خارج كل كتلة `try` في الـ proxy، ولذلك يفلت من `GetApiVersion` بالكامل. أرسل قيمة مثل `2.11.2`.
 
 **القيمة الموصى بها للـ shim: `2.11.2`.** هذه القيمة تجتاز كل البوابات، وتضع `content_path` على مسار `torrents/info` (وهو مسار الاستيراد الوحيد المعقول)، وتختار صيغة `stopped=` الخاصة بـ qBittorrent 5.x عند الإضافة.
 
@@ -396,7 +396,7 @@ if (!Proxy.GetConfig(Settings).DhtEnabled && !magnetLink.Contains("&tr="))
 
 بعد الإضافة، يقوم `WaitForTorrent` (`QBittorrent.cs:190-214`) باستطلاع `IsTorrentLoaded` **10 مرات مع انتظار 100 ms** — ولكن فقط عندما يكون هناك عمل لاحق يجب إنجازه (حدود المشاركة بعد الإضافة، أو الأولوية العليا، أو Force Start؛ `:86`، `:143`). تقول رسالة الفشل الخاصة به "within 500 ms"، لكن الحلقة فعليًا 10 × 100 ms؛ وعلى أي حال فهو يتوقف ويعيد الـ hash (`:212-213`).
 
-### 1.7a المدة التي ينتظرها العميل قبل `torrents/add` — **100 ثانية**، تم قياسها في 2026-08-30 {#17a-how-long-the-client-waits-for-torrentsadd--100-seconds-measured-2026-08-30}
+### 1.7a المدة التي ينتظرها العميل استجابة `torrents/add` — **100 ثانية**، تم قياسها في 2026-08-30 {#17a-how-long-the-client-waits-for-torrentsadd--100-seconds-measured-2026-08-30}
 
 قرأتُ القيم من `Sonarr/Sonarr@32a5d492` و`Radarr/Radarr@40bb746c` (كلاهما على الفرع `develop`) بتاريخ 2026-08-30.
 هذا يحدد كل ما يفعله الـ shim بشكل متزامن داخل استدعاء الإضافة، لذا يستحق الاستشهاد به بدلاً من افتراضه.

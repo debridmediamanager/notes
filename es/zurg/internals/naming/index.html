@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165084098">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852182392188">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852165084098" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852182392188" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165084098" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852182392188" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165084098" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852182392188" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -509,7 +509,7 @@
 </retype-table>
 <p><code translate="no" v-pre>retain_rd_torrent_name</code> se evalúa primero y anula por completo a <code translate="no" v-pre>retain_folder_name_extension</code>. La segunda solo se aplica cuando Name contiene OriginalName como subcadena; si no la contiene, el recorte se aplica igualmente.</p>
 <p>El recorte es <code translate="no" v-pre>strings.TrimSuffix</code> ejecutado dos veces, lo que equivale a tres reglas en una. Solo se quitan <code translate="no" v-pre>.mp4</code> y <code translate="no" v-pre>.mkv</code>, así que <code translate="no" v-pre>.avi</code>, <code translate="no" v-pre>.ts</code>, <code translate="no" v-pre>.iso</code> y el resto se mantienen en el nombre de la carpeta. Distingue mayúsculas y minúsculas, así que <code translate="no" v-pre>Movie.2019.MKV</code> conserva su <code translate="no" v-pre>.MKV</code>. Y los dos recortes se ejecutan en secuencia, no como alternativas, así que <code translate="no" v-pre>Movie.2019.mkv.mp4</code> se convierte en <code translate="no" v-pre>Movie.2019</code>. Después puede añadirse un sufijo, como se explica en la sección 4. El resultado es un único componente de ruta, y nunca se divide por <code translate="no" v-pre>/</code>.</p>
-<p>OBSOLETO. <code translate="no" v-pre>retain_folder_name_extension</code> y <code translate="no" v-pre>retain_rd_torrent_name</code> están obsoletas y se eliminarán. Por ahora su comportamiento no cambia, pero al activar cualquiera de las dos se registra una advertencia al arrancar. Ambas usan Name como clave de la biblioteca, y Name lo reescribe la cuenta por debajo de zurg (sección 2). Los valores por defecto usan lo que declara el propio torrent, que la cuenta no toca. En una instancia que va delante de Sonarr o Radarr (una que tiene un bloque <code translate="no" v-pre>sabnzbd:</code> o <code translate="no" v-pre>qbittorrent:</code>), los valores por defecto son los únicos correctos, porque una clave de acceso que cambia después de una importación hace que se pierda el lanzamiento. <code translate="no" v-pre>ignore_renames</code> no está obsoleta.</p>
+<p>OBSOLETO. <code translate="no" v-pre>retain_folder_name_extension</code> y <code translate="no" v-pre>retain_rd_torrent_name</code> están obsoletas y se eliminarán. Por ahora su comportamiento no cambia, pero al configurar cualquiera de las dos se registra una advertencia al arrancar. Ambas usan Name como clave de la biblioteca, y Name lo reescribe la cuenta por debajo de zurg (sección 2). Los valores por defecto usan lo que declara el propio torrent, que la cuenta no toca. En una instancia que va delante de Sonarr o Radarr (una que tiene un bloque <code translate="no" v-pre>sabnzbd:</code> o <code translate="no" v-pre>qbittorrent:</code>), los valores por defecto son los únicos correctos, porque una clave de acceso que cambia después de una importación hace que se pierda el lanzamiento. <code translate="no" v-pre>ignore_renames</code> no está obsoleta.</p>
 <h2 id="2-where-name-and-originalname-come-from">2. De dónde salen Name y OriginalName</h2>
 <p>Real-Debrid   <code translate="no" v-pre>internal/realdebrid/types.go</code>
 Name = <code translate="no" v-pre>filename</code>, OriginalName = <code translate="no" v-pre>original_filename</code></p>
@@ -582,7 +582,7 @@ int__all__       índice de hashes interno</code></pre>
 <p>El renombrado de archivo comprimido. Una carga ofuscada dentro de un archivo comprimido se presenta con el nombre de la publicación, no con el suyo propio.</p>
 </li>
 <li>
-<p>Los nombres de NZB vienen del FILENAME del <code translate="no" v-pre>.nzb</code>, no de nada que esté dentro, a menos que el nombre de archivo sea un hash. Nombra el archivo, nombra la carpeta.</p>
+<p>Los nombres de NZB vienen del NOMBRE DE ARCHIVO del <code translate="no" v-pre>.nzb</code>, no de nada que esté dentro, a menos que el nombre de archivo sea un hash. Nombra el archivo, nombra la carpeta.</p>
 </li>
 <li>
 <p>Los nombres de archivo saneados en disco son un espacio de nombres distinto al de los nombres de montaje, y en publicaciones no ASCII no coinciden a propósito.</p>

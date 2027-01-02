@@ -258,7 +258,7 @@ qBittorrent のモデルにとって、これは具体的に次の意味を持�
 
 呼び出し元: プロキシのプローブ（`:31`）、`GetItems`（`QBittorrent.cs:220`）、`GetStatus`（`:374`）、
 `TestConnection`（`:435`）、`TestCategory`（`:519`）、そして見落としやすいのが
-`AddTorrentDownloadFormParameters`（`QBittorrentProxyV2.cs:253`）です。つまり、初期状態が Start または Stop の場合（ユーザーが Force Start を選んでいない限り、ほぼ常に）、**`torrents/add` のたびに、その前に必ず独自の `app/webapiVersion` のラウンドトリップが1回入る**ということです。
+`AddTorrentDownloadFormParameters`（`QBittorrentProxyV2.cs:253`）です。つまり、初期状態が Start または Stop の場合（ユーザーが Force Start を選んでいない限り、常に）、**`torrents/add` のたびに、その前に必ず独自の `app/webapiVersion` のラウンドトリップが1回入る**ということです。
 
 ### 1.2 `GET /api/v2/app/version` — `GetVersion`（`QBittorrentProxyV2.cs:80-87`） {#12-get-apiv2appversion--getversion-qbittorrentproxyv2cs80-87}
 
@@ -559,7 +559,7 @@ public override void RemoveItem(DownloadClientItem item, bool deleteData)
 
 インターフェースにはあるものの、`QBittorrent.cs` からは一度も呼び出されないもの: `GetVersion`（§1.2）
 
-### 1.17 v1 のルートマップ（参考用、実装は不要） {#117-the-v1-route-map-for-completeness-do-not-implement}
+### 1.17 v1 のルートマップ（参考用、実装しないこと） {#117-the-v1-route-map-for-completeness-do-not-implement}
 
 `QBittorrentProxyV1.cs`: `/version/api` (`:30`, `:64`。クライアントは返ってきた値の前に `"1."` を付けます。`:65`)、`/version/qbittorrent` (`:73`)、`/query/preferences` (`:81`)、
 `/query/torrents?label=&category=` (`:89-94`。**両方の**パラメータを使います)、`/query/propertiesGeneral/{hash}`

@@ -353,7 +353,7 @@ Config harus milik Anda sendiri: config yang dibuat wrapper membawa password aku
 
 ### Beri benchmark akun news sendiri {#give-the-benchmark-its-own-news-account}
 
-Jatah koneksi itu milik **akun**, bukan milik proses. Kalau benchmark kamu arahkan ke akun yang sudah dipakai instance produksi, keduanya akan berbagi jatah yang sama. Pada titik itu server akan menolak pemegang koneksi yang *lebih lama*, yaitu produksi, yang sama sekali tidak tahu soal benchmark yang menyebabkannya.
+Jatah koneksi itu milik **akun**, bukan milik proses. Kalau benchmark kamu arahkan ke akun yang sudah dipakai instance produksi, keduanya bersama-sama akan melebihi batas paket. Pada titik itu server akan menolak pemegang koneksi yang *lebih lama*, yaitu produksi, yang sama sekali tidak tahu soal benchmark yang menyebabkannya.
 
 Karena itu, benchmark hanya meminjam dari `CONFIG_PATH` sebagai cadangan, dan **menolak meminjam akun yang sudah punya koneksi terbuka di host ini**. Siapkan akun sendiri di `~/.config/zurg/bench-account.env`:
 
