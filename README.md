@@ -17,6 +17,8 @@ The multilingual build runs `i18n/videos.py` after Retype. It adds VideoObject m
 
 To add a pair, include the English player and both YouTube links in the guide, add its `pt_player` line to `i18n/build.sh`, then record both videos in `i18n/videos.json`. Use the publication timestamp with its time zone and the duration in seconds from the public YouTube page. Verify the cover image and copy the transcript from the matching captions. Keep the slug stable.
 
+Run `uv run --with websocket-client python checks/layout.py --base-url URL --cdp http://127.0.0.1:9222` after changing the header links or `_includes/head.html`. It loads pages at the widths where the header is tightest and fails when one is wider than the window.
+
 Run `python3 checks/videos.py .retype` after a full build and `python3 checks/videos.py --live` after publication.
 
 ## Search engines, AI answers and link previews
