@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/id">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023333827">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165121251">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -13,7 +13,7 @@
     <!-- Primary Meta Tags -->
     <title>Tes end-to-end zurg | DMM + zurg + rex</title>
     <meta name="title" content="Tes end-to-end zurg | DMM + zurg + rex">
-    <meta name="description" content="Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah deployment.">
+    <meta name="description" content="Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah penerapan.">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/">
@@ -23,7 +23,7 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/">
     <meta property="og:title" content="Tes end-to-end zurg">
-    <meta property="og:description" content="Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah deployment.">
+    <meta property="og:description" content="Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah penerapan.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="id_ID">
 
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/">
     <meta name="twitter:title" content="Tes end-to-end zurg">
-    <meta name="twitter:description" content="Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah deployment.">
+    <meta name="twitter:description" content="Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah penerapan.">
 
     <!-- Alternate Markdown -->
     <link rel="alternate" type="text/markdown" href="https://notes.debridmediamanager.com/id/zurg/internals/e2e-test.md">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852023333827" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852165121251" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023333827" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165121251" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023333827" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852023333827" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165121251" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165121251" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -83,7 +83,17 @@
       }
       .font-body { font-family: var(--font-sans); }
       /* Retype sets inline code inline-flex, so a long path or URL cannot wrap and widens the page on a phone. */
-      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code { overflow-wrap: anywhere; }
+      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code, strong > code, em > code, a > code { overflow-wrap: anywhere; }
+      /* Just above Retype's two sidebar breakpoints the links push search and the theme switch off the screen. */
+      @media (min-width: 960px) and (max-width: 1360px) {
+        #retype-header-nav > ul { padding-left: 1.25rem; }
+        #retype-header-nav > ul > li { margin-right: 0.75rem; }
+      }
+      @media (min-width: 960px) and (max-width: 1120px) {
+        #retype-branding-label { display: none; }
+        #retype-header-nav > ul { padding-left: 0.5rem; }
+        #retype-header-nav > ul > li { margin-right: 0.5rem; }
+      }
       @media (max-width: 767px) {
         /* The "notes" label pushes the header past a phone's width. */
         #retype-branding-label { display: none; }
@@ -149,7 +159,7 @@
 <meta name="twitter:image:alt" content="zurg docs. Every debrid account and Usenet. In one folder.">
 <meta property="article:published_time" content="2026-08-22">
 <meta property="article:modified_time" content="2026-12-25">
-<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/#article", "headline": "Tes end-to-end zurg", "description": "Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah deployment.", "url": "https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/", "mainEntityOfPage": "https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/", "inLanguage": "id", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-12-25"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Panduan untuk DMM, zurg, dan rex", "item": "https://notes.debridmediamanager.com/id/"}, {"@type": "ListItem", "position": 2, "name": "Dokumen zurg: debrid dan Usenet dalam satu folder", "item": "https://notes.debridmediamanager.com/id/zurg/"}, {"@type": "ListItem", "position": 3, "name": "internal zurg", "item": "https://notes.debridmediamanager.com/id/zurg/internals/"}, {"@type": "ListItem", "position": 4, "name": "Tes end-to-end zurg", "item": "https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/"}]}]}</script>
+<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/#article", "headline": "Tes end-to-end zurg", "description": "Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah penerapan.", "url": "https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/", "mainEntityOfPage": "https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/", "inLanguage": "id", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-08-22", "dateModified": "2026-12-25"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Panduan untuk DMM, zurg, dan rex", "item": "https://notes.debridmediamanager.com/id/"}, {"@type": "ListItem", "position": 2, "name": "Dokumen zurg: debrid dan Usenet dalam satu folder", "item": "https://notes.debridmediamanager.com/id/zurg/"}, {"@type": "ListItem", "position": 3, "name": "internal zurg", "item": "https://notes.debridmediamanager.com/id/zurg/internals/"}, {"@type": "ListItem", "position": 4, "name": "Tes end-to-end zurg", "item": "https://notes.debridmediamanager.com/id/zurg/internals/e2e-test/"}]}]}</script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -446,7 +456,7 @@
 
                 <!-- Page content  -->
 <h1 id="e2e-testing">Pengujian E2E</h1>
-<p>Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah deployment.</p>
+<p>Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah penerapan.</p>
 <h2 id="plex-playback-test">Tes Playback Plex</h2>
 <p>Memverifikasi bahwa konten benar-benar bisa diputar lewat Plex dengan memilih film secara acak dan menguji seluruh alur pemutaran.</p>
 <h3 id="run-the-test">Jalankan Tes</h3>
@@ -744,7 +754,7 @@ di bawah <code translate="no" v-pre>make test-integration-lib</code>.</p>
 <h3 id="runtime">Durasi Berjalan</h3>
 <p>Run pertama di work dir yang sama harus melewati cold library scan: satu panggilan info dan satu verifikasi link per torrent, dibatasi oleh jatah API akun. Di akun dengan beberapa ribu torrent, itu bisa memakan waktu puluhan menit. Akun ini punya 3.361 torrent pada 2026-08-29, cukup untuk memicu <code translate="no" v-pre>code=34</code> terus-menerus dan membuat satu script berjalan sekitar dua puluh menit. Work dir menyimpan tiga cache di antara run supaya run berikutnya bisa melewatinya: <code translate="no" v-pre>info/</code>, <code translate="no" v-pre>linkcache/</code>, dan hasil network test. Hapus work dir untuk memaksa jalur cold.</p>
 <p><code translate="no" v-pre>linkcache/</code> adalah data yang dipersist oleh <code translate="no" v-pre>internal/debrid.LinkCache</code>, satu file per instance provider. Bagian inilah yang menghemat dua puluh menit tadi. Saat pertama kali melihat sebuah torrent, zurg me-resolve salah satu link-nya untuk verifikasi. Itu satu panggilan <code translate="no" v-pre>unrestrict/link</code> per torrent saat cache kosong, dan gratis saat cache sudah terisi. Manfaatnya dibatasi oleh TTL cache 4 jam. Suite yang dijalankan ulang keesokan harinya akan kembali cold, jadi ini mempercepat iterasi, bukan run pertama.</p>
-<p>Baik <code translate="no" v-pre>info/</code> maupun <code translate="no" v-pre>linkcache/</code> tidak bebas dari link, dan keduanya menyimpan kode yang bisa dicabut oleh instance lain di akun bersama. <code translate="no" v-pre>.zurginfo</code> adalah <code translate="no" v-pre>TorrentInfo</code> apa adanya, jadi isinya termasuk kode <code translate="no" v-pre>/d/</code> Real-Debrid milik torrent, dan <code translate="no" v-pre>linkcache/</code> menyimpan hasil resolve kode-kode tersebut. Keduanya tetap dipertahankan. Membangun ulang keduanya yang memakan waktu puluhan menit. Entry yang dicabut bukan jawaban yang salah. Verifikasi akan menerima <code translate="no" v-pre>404 invalid_download_code</code>, lalu zurg membuang entry itu dan mint ulang, jadi hanya entry yang dicabut yang butuh panggilan. Akan ada beberapa entry seperti itu di setiap run, dan kecepatannya akan bervariasi tergantung jumlahnya.</p>
+<p>Baik <code translate="no" v-pre>info/</code> maupun <code translate="no" v-pre>linkcache/</code> tidak bebas dari link, dan keduanya menyimpan kode yang bisa dicabut oleh instance lain di akun bersama. <code translate="no" v-pre>.zurginfo</code> adalah <code translate="no" v-pre>TorrentInfo</code> apa adanya, jadi isinya termasuk kode <code translate="no" v-pre>/d/</code> Real-Debrid milik torrent, dan <code translate="no" v-pre>linkcache/</code> menyimpan hasil resolve kode-kode tersebut. Keduanya tetap dipertahankan. Membangun ulang keduanya yang memakan waktu puluhan menit. Entry yang dicabut bukan jawaban yang salah. Verifikasi akan menerima <code translate="no" v-pre>404 invalid_download_code</code>, lalu zurg membuang entry itu dan mint ulang, jadi hanya entry yang dicabut yang butuh panggilan. Akan ada beberapa entry seperti itu di setiap run, dan percepatannya akan bervariasi tergantung jumlahnya.</p>
 <p>Fixture lebih sempit lagi. <code translate="no" v-pre>clean_state_for_hash</code> menghapus entry <code translate="no" v-pre>info/</code> yang hash-nya cocok, jadi daftar link-nya selalu diambil ulang dari akun. <code translate="no" v-pre>linkcache/</code> diindeks per link, bukan per hash, dan tidak disapu per fixture. Itu berarti <em>hasil resolve</em> salah satu link tersebut masih bisa berasal dari run sebelumnya. Hal ini tidak memengaruhi assertion apa pun di sini, karena fixture menguji refresh, routing, mount, dan repair. Resolusi yang sudah basi akan gagal verifikasi dan di-mint ulang sebelum salah satu dari pengujian itu melihatnya.</p>
 <h3 id="refreshrepair-integration-test">Tes Integrasi Refresh/Repair</h3>
 <div id="refreshrepair-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -897,14 +907,14 @@ Mengaktifkan unattended repair juga akan memindai dan mengubah entri yang tidak 
 <div id="force-location-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">make force-location-test</code></pre>
 </doc-codeblock></div>
-<p>Tidak ikut <code translate="no" v-pre>make integration-test</code>. Tes ini dijalankan secara manual. Saat diukur di <code translate="no" v-pre>fun</code> pada 2026-08-29, host <code translate="no" v-pre>nyk</code> yang dipaksa ternyata me-resolve ke rekaman AAAA, dan download client memakai <code translate="no" v-pre>tcp4</code> untuk menghubunginya. Akibatnya, setiap HEAD berakhir dengan <code translate="no" v-pre>no suitable address found</code>. Dengan tiga kali percobaan ulang untuk tiap link, pemindaian library yang ditunggu tes ini bisa terus berjalan hampir satu jam sebelum gagal, dan kegagalannya ada di jaringan host, bukan di zurg. Tes ini sebenarnya sudah melewati pengecekan jika sebuah region tidak sehat (lihat di bawah), tetapi pengecekan itu tidak menangani host yang tidak bisa menjangkau region yang <em>sehat</em> lewat IPv4.</p>
+<p>Tidak ikut <code translate="no" v-pre>make integration-test</code>. Tes ini dijalankan secara manual. Saat diukur di <code translate="no" v-pre>fun</code> pada 2026-08-29, host <code translate="no" v-pre>nyk</code> yang dipaksa ternyata me-resolve ke rekaman AAAA, dan download client memakai <code translate="no" v-pre>tcp4</code> untuk menghubunginya. Akibatnya, setiap HEAD berakhir dengan <code translate="no" v-pre>no suitable address found</code>. Dengan tiga kali percobaan ulang untuk tiap link, pemindaian library yang ditunggu tes ini bisa terus berjalan hampir satu jam sebelum gagal, dan kegagalannya ada di jaringan host, bukan di zurg. Tes ini sebenarnya sudah otomatis di-skip jika sebuah region tidak sehat (lihat di bawah), tetapi pengecekan itu tidak menangani host yang tidak bisa menjangkau region yang <em>sehat</em> lewat IPv4.</p>
 <p>Tes ini menyiapkan cache jaringan yang dikunci ke <code translate="no" v-pre>LOCATION</code> (default <code translate="no" v-pre>nyk</code>), lalu memastikan bahwa link yang di-resolve lewat endpoint <code translate="no" v-pre>/strm/</code> milik zurg mengarahkan ke host download di lokasi tersebut. <code translate="no" v-pre>MAX_GEO_PROBES</code> (default <code translate="no" v-pre>4</code>) membatasi jumlah geo server yang diperiksa oleh tahap seed.</p>
 <p>Dengan <code translate="no" v-pre>cdn_host_preference</code> diatur, setiap link yang diverifikasi zurg akan lewat region yang dipaksa. Jika region itu tidak sehat, daftar hasilnya kosong dan kegagalannya terlihat seperti bug di zurg. Karena itu, tes ini mengecek region dulu dan melewatinya (skip), bukan gagal, jika Real-Debrid tidak mau membuat link untuk region tersebut atau host yang diberikan tidak mau menyajikan data.</p>
 <h3 id="network-test-cache-integration-test">Tes Integrasi Network Test Cache</h3>
 <div id="network-test-cache-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/network_test_cache_integration.sh</code></pre>
 </doc-codeblock></div>
-<p>Menjalankan zurg dua kali: start pertama harus menjalankan latency sweep dan menulis <code translate="no" v-pre>data/network_test_results.json</code>, sedangkan start kedua harus memuat file itu dan tidak menjalankan sweep baru.</p>
+<p>Menjalankan zurg dua kali: saat dijalankan pertama kali, zurg harus menjalankan pengujian latensi dan menulis <code translate="no" v-pre>data/network_test_results.json</code>, sedangkan saat dijalankan kedua kali, zurg harus memuat file itu dan tidak menjalankan pengujian baru.</p>
 <h3 id="rclone-mount-integration-test">Tes Integrasi Rclone Mount</h3>
 <div id="rclone-mount-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/rclone_mount_integration.sh</code></pre>
@@ -1016,7 +1026,7 @@ make nzb-bench-test</code></pre>
 | `ToyStory5Damaged.nzb` | release yang sama, tapi message-id article 21 dirusak sehingga server mana pun menjawab `430` | hole harus terbaca sebagai byte asli atau silence. Selain itu adalah bug correctness. Lalu PAR2 harus memperbaikinya, dan hasil repair harus bertahan setelah restart |
 | `Obfuscated.nzb` | film yang sama, diposting sebagai tujuh file dengan nama `&lt;hex&gt; [n/7] yEnc`. Nama aslinya hanya bisa diambil dari index PAR2 | pemeriksaan penamaan: file harus muncul dengan nama `.mkv` yang asli dan ukuran yang benar, tanpa `.par2` yang terlihat |
 | `FatherBrown.nzb` | RAR 11 volume berisi satu episode, direktori `Sample/`, dan nfo | archive reader: struktur folder harus tetap utuh, dan read di dalam archive punya angka throughput sendiri (`rar_read_MBps`, satu read per rep) |
-| `WrongTurn3.nzb.gz` | 7z stored 58 GB dalam 54 volume masing-masing 1 GiB (yang terakhir lebih kecil) plus tujuh file PAR2, berupa tree UHD BluRay lengkap. Di-gzip karena NZB-nya 7 MB dalam bentuk biasa | split-7z reader: volume harus digabung dan header di ujung volume terakhir harus dibaca sebelum apa pun di-list. Listing itulah yang diukur (`sevenzip_list_s`, satu per rep dari layout yang sudah dibersihkan). Setelah itu, stream fitur 57.6 GB harus membalas 16 MiB pada offset 8 GiB dengan md5 yang tercatat. Ini pemeriksaan correctness, bukan pemeriksaan waktu. Tidak ada angka throughput, karena setiap volume release ini kehilangan sekitar seperlima article-nya di provider ini. Read yang diukur akan lebih banyak mengukur waktu pencarian hole |
+| `WrongTurn3.nzb.gz` | 7z stored 58 GB dalam 54 volume masing-masing 1 GiB (yang terakhir lebih kecil) plus tujuh file PAR2, berupa tree UHD BluRay lengkap. Di-gzip karena NZB-nya 7 MB dalam bentuk biasa | split-7z reader: volume harus digabung dan header di ujung volume terakhir harus dibaca sebelum apa pun di-list. Listing itulah yang diukur (`sevenzip_list_s`, satu per rep dari layout yang sudah dibersihkan). Setelah itu, stream fitur 57.6 GB harus membalas 16 MiB pada offset 8 GiB dengan md5 yang tercatat. Ini pemeriksaan correctness, bukan pemeriksaan waktu. Tidak ada angka throughput, karena setiap volume release ini kehilangan sekitar seperlima article-nya di provider ini. Read yang diukur akan mengukur waktu pencarian hole |
 | `NestedRar.nzb` | repost XviD dua CD: satu set volume RAR5 luar yang member-nya adalah volume dari dua set RAR di dalamnya, di `CD1/` dan `CD2/`, plus klip `Sample/` dan nfo | nested-archive reader: kedua set dalam harus dibuka. Flat test menolak dua set yang bisa dibandingkan, dan direktori dari poster-lah yang mengelompokkannya. Kedua film harus muncul dengan ukuran aslinya dan punya angka throughput sendiri (`nested_read_MBps`, satu read per rep) |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
@@ -1051,7 +1061,7 @@ make nzb-bench-test</code></pre>
 <tr>
 <td><code translate="no" v-pre>WrongTurn3.nzb.gz</code></td>
 <td>7z stored 58 GB dalam 54 volume masing-masing 1 GiB (yang terakhir lebih kecil) plus tujuh file PAR2, berupa tree UHD BluRay lengkap. Di-gzip karena NZB-nya 7 MB dalam bentuk biasa</td>
-<td>split-7z reader: volume harus digabung dan header di ujung volume terakhir harus dibaca sebelum apa pun di-list. Listing itulah yang diukur (<code translate="no" v-pre>sevenzip_list_s</code>, satu per rep dari layout yang sudah dibersihkan). Setelah itu, stream fitur 57.6 GB harus membalas 16 MiB pada offset 8 GiB dengan md5 yang tercatat. Ini pemeriksaan correctness, bukan pemeriksaan waktu. Tidak ada angka throughput, karena setiap volume release ini kehilangan sekitar seperlima article-nya di provider ini. Read yang diukur akan lebih banyak mengukur waktu pencarian hole</td>
+<td>split-7z reader: volume harus digabung dan header di ujung volume terakhir harus dibaca sebelum apa pun di-list. Listing itulah yang diukur (<code translate="no" v-pre>sevenzip_list_s</code>, satu per rep dari layout yang sudah dibersihkan). Setelah itu, stream fitur 57.6 GB harus membalas 16 MiB pada offset 8 GiB dengan md5 yang tercatat. Ini pemeriksaan correctness, bukan pemeriksaan waktu. Tidak ada angka throughput, karena setiap volume release ini kehilangan sekitar seperlima article-nya di provider ini. Read yang diukur akan mengukur waktu pencarian hole</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>NestedRar.nzb</code></td>
@@ -1252,7 +1262,7 @@ BENCH_NNTP_CONNECTIONS=25</code></pre>
                     <ul class="flex flex-wrap items-center text-sm">
                     </ul>
                 </div>
-                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2027. All rights reserved.</p></div>
             </footer>
         </div>
     </div>

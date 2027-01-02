@@ -31,7 +31,7 @@ zurg を動かすだけなら、ここの内容は必要ありません。
 
 ## うまくいかなかったこと {#things-that-went-wrong}
 
-| Page | What it holds |
+| ページ | 内容 |
 |---|---|
 | [Plexのゴミ箱掃除](plex-trash-sweep.md) | 掃除の対象を、zurg自身が壊れていると判断しているものに合わせること。 |
 | [ストリームのタイムアウト回帰](stream-timeout-regression.md) | プロキシ経由のストリームが、長い読み取りに耐えられなくなった問題。 |

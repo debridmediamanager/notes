@@ -1,6 +1,6 @@
 # Internal {#internals}
 
-Cara zurg dibangun. Apa yang diukur dari zurg. Catatan desain di balik bagian-bagian yang rumit.
+Cara zurg dibangun. Hasil pengukuran kinerja zurg. Catatan desain di balik bagian-bagian yang rumit.
 Ditulis untuk kamu yang akan mengubah kodenya. Tidak ada yang ada di sini yang dibutuhkan untuk menjalankan zurg.
 
 ## Bentuknya {#the-shape-of-it}

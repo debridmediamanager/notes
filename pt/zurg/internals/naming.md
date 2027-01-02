@@ -56,7 +56,7 @@ de teste com ~84k torrents, com 252 deles amostrados somente leitura via
 `GET /torrents/info`: `original_filename` era, em todos os casos, o nome que o
 torrent declarava (o nome do pack ou da pasta), e nunca o nome de um único
 arquivo. `filename` não é isso. Ele se reduz ao nome-base de um único arquivo,
-e isso acontece exatamente quando um arquivo de um torrent com vários arquivos
+e isso acontece exatamente quando apenas um arquivo de um torrent com vários arquivos
 está selecionado: 90 dos 112 torrents amostrados nesse formato, contra 0 dos 34
 com vários selecionados mas não todos, e 0 dos 24 com todos selecionados. Em um
 pack de 221 arquivos com um episódio selecionado, `original_filename` mostrava
@@ -156,7 +156,7 @@ Se você está montando um caminho a partir do nome do torrent (um symlink farm,
 
   e. O renomeio de arquivo compactado. Um payload ofuscado dentro de um arquivo compactado é apresentado com o nome da release, e não com o próprio nome.
 
-  f. Os nomes de NZB vêm do FILENAME do `.nzb`, e não de nada que esteja dentro dele, a menos que o nome do arquivo seja um hash. Nomeie o arquivo, nomeie a pasta.
+  f. Os nomes de NZB vêm do NOME DO ARQUIVO `.nzb`, e não de nada que esteja dentro dele, a menos que o nome do arquivo seja um hash. Nomeie o arquivo, nomeie a pasta.
 
   g. Os nomes de arquivo sanitizados no disco são um namespace diferente dos nomes no mount e, em releases com caracteres não ASCII, eles propositalmente não batem.
 

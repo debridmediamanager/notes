@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023343397">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165139398">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852023343397" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852165139398" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023343397" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165139398" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023343397" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165139398" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -82,7 +82,17 @@
       }
       .font-body { font-family: var(--font-sans); }
       /* Retype sets inline code inline-flex, so a long path or URL cannot wrap and widens the page on a phone. */
-      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code { overflow-wrap: anywhere; }
+      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code, strong > code, em > code, a > code { overflow-wrap: anywhere; }
+      /* Just above Retype's two sidebar breakpoints the links push search and the theme switch off the screen. */
+      @media (min-width: 960px) and (max-width: 1360px) {
+        #retype-header-nav > ul { padding-left: 1.25rem; }
+        #retype-header-nav > ul > li { margin-right: 0.75rem; }
+      }
+      @media (min-width: 960px) and (max-width: 1120px) {
+        #retype-branding-label { display: none; }
+        #retype-header-nav > ul { padding-left: 0.5rem; }
+        #retype-header-nav > ul > li { margin-right: 0.5rem; }
+      }
       @media (max-width: 767px) {
         /* The "notes" label pushes the header past a phone's width. */
         #retype-branding-label { display: none; }
@@ -497,7 +507,7 @@
 </table>
 </div>
 </retype-table>
-<p><code translate="no" v-pre>retain_rd_torrent_name</code> が先にチェックされ、<code translate="no" v-pre>retain_folder_name_extension</code> は完全に無効化されます。2つ目は、Name に OriginalName が部分文字列として含まれる場合にのみ適用されます。含まれない場合でも、トリムは行われます。</p>
+<p><code translate="no" v-pre>retain_rd_torrent_name</code> が先にチェックされ、<code translate="no" v-pre>retain_folder_name_extension</code> は完全に無効化されます。2つ目は、Name に OriginalName が部分文字列として含まれる場合にのみ適用されます。含まれない場合は、フラグが設定されていてもトリムが行われます。</p>
 <p>トリムは <code translate="no" v-pre>strings.TrimSuffix</code> を2回実行するもので、実質的に3つのルールがひとまとめになっています。取り除かれるのは <code translate="no" v-pre>.mp4</code> と <code translate="no" v-pre>.mkv</code> だけなので、<code translate="no" v-pre>.avi</code>、<code translate="no" v-pre>.ts</code>、<code translate="no" v-pre>.iso</code> などはフォルダー名に残ります。大文字と小文字を区別するため、<code translate="no" v-pre>Movie.2019.MKV</code> は <code translate="no" v-pre>.MKV</code> が残ります。また、2つは代替ではなく順番に実行されるので、<code translate="no" v-pre>Movie.2019.mkv.mp4</code> は <code translate="no" v-pre>Movie.2019</code> になります。この後、サフィックスが追加される場合があります（4節を参照）。結果は1つのパス要素で、<code translate="no" v-pre>/</code> で分割されることはありません。</p>
 <p>非推奨です。<code translate="no" v-pre>retain_folder_name_extension</code> と <code translate="no" v-pre>retain_rd_torrent_name</code> は非推奨で、将来削除される予定です。今のところ動作は変わりませんが、どちらかを設定すると起動時に警告がログに出ます。どちらも、アカウントが zurg の下で書き換える Name（2節）でライブラリのキーを決めます。デフォルトでは、トレント自身が宣言した値でキーを決めます。こちらはアカウント側で変更されません。Sonarr や Radarr の前段に置いている場合（<code translate="no" v-pre>sabnzbd:</code> または <code translate="no" v-pre>qbittorrent:</code> ブロックがあるインスタンス）は、デフォルトの値だけが正しい設定です。インポート後にアクセスキーが変わると、リリースを見失ってしまうからです。<code translate="no" v-pre>ignore_renames</code> は非推奨ではありません。</p>
 <h2 id="2-where-name-and-originalname-come-from">2. Name と OriginalName の取得元</h2>
@@ -517,7 +527,7 @@ Hash はリリース ID です。3節を参照。</p>
 <p>Real-Debrid の2つのフィールドが何を意味するかは、2026-08-27 に約84kの torrent を持つテストアカウントで測定しました。
 そのうち252件を <code translate="no" v-pre>GET /torrents/info</code> 経由で読み取り専用でサンプリングしています：
 <code translate="no" v-pre>original_filename</code> は、すべてのケースで torrent が宣言していた名前（パックまたはフォルダ名）で、単一ファイルの名前になったことは一度もありませんでした。<code translate="no" v-pre>filename</code> は違います。
-複数ファイルの torrent のうち、ちょうど1つのファイルだけが選択されたときに限り、そのファイル自身の basename に縮退します。その形の sampled torrent 112件中90件で起きており、複数だが全部ではない選択の34件中0件、全部選択の24件中0件でした。
+複数ファイルの torrent のうち、ちょうど1つのファイルだけが選択されたときに限り、そのファイル自身の basename に縮退します。その形のサンプル対象 torrent 112件中90件で起きており、複数だが全部ではない選択の34件中0件、全部選択の24件中0件でした。
 221ファイルのパックで1エピソードだけ選択したとき、<code translate="no" v-pre>original_filename</code> は <code translate="no" v-pre>Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ</code> を読み、<code translate="no" v-pre>filename</code> は <code translate="no" v-pre>Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv</code> を読みました。
 つまり、デフォルトではパック名になり、<code translate="no" v-pre>retain_rd_torrent_name: true</code> では個々のファイル名になります。このフラグが非推奨になった理由がこれです。<code translate="no" v-pre>filename</code> はアカウントの状態に従いますが、アクセスキーは従うべきではありません。</p>
 <h2 id="3-nzb-release-naming">3. NZB リリースのネーミング</h2>
@@ -565,8 +575,8 @@ NZB のハッシュはファイル名の sha1 だからです。</p>
 かつ <code translate="no" v-pre>ignore_renames</code> が false の場合はそれを使います。それ以外の場合は SelectedFiles のキーを使い、
 このキーにはすでにセクション 4 のタグが含まれています。GetFilename は代わりに <code translate="no" v-pre>filepath.Base(file.Path)</code> を返すので、
 そのタグが失われます。表示もルックアップも、両方とも VisibleName を通す必要があります。
-そうしないと、タグ付きの名前へのリクエストが何も見つからず、
-N 個のファイルが同じ素の名前を共有してしまいます。</p>
+そうしないと、タグ付きの名前へのリクエストが何も見つからなくなります。
+その間、N 個のファイルは同じ素の名前を共有したままです。</p>
 <h2 id="6-on-disk-filenames">6. ディスク上のファイル名</h2>
 <p><code translate="no" v-pre>internal/torrent/utils.go</code>、sanitizeFilename は中身が見えにくい関数です。適用されるのは zurg がホスト上に書き出すファイル（<code translate="no" v-pre>data/&lt;name&gt;.zurgtorrent</code> と STRM ツリー）だけで、マウントが配信する内容には一切適用されません。上で説明したものよりずっと攻めた処理をします。マウント上のフォルダ名が <code translate="no" v-pre>Три богатыря</code> のリリースでは、キャッシュファイルの名前がアンダースコアの連続と <code translate="no" v-pre>_xxxxxxxx</code> のサフィックスになります。このサフィックスのおかげで、次のキリル文字タイトルと区別できます。これは別の名前空間の話で、一致させることは想定されていません。</p>
 <h2 id="7-archive-interiors">7. アーカイブ内部</h2>
@@ -574,7 +584,7 @@ N 個のファイルが同じ素の名前を共有してしまいます。</p>
 その場合、次の2つのルールで名前の扱いが変わります。
 <code translate="no" v-pre>stripRedundantRoot</code>（<code translate="no" v-pre>internal/universal/rar_streamer.go</code>）は、アーカイブ全体をくるんでいる先頭のディレクトリを取り除きます。
 <code translate="no" v-pre>payloadRenames</code>（<code translate="no" v-pre>internal/universal/deobfuscate.go</code>）は、難読化された本体ファイルを1つだけ見つけると、それを RELEASE の名前で見せます。そのとき、同じステム（拡張子を除いたファイル名）を持つエントリもすべて一緒に移動します。
-何を難読化とみなすかは、同じファイルの <code translate="no" v-pre>looksObfuscated</code> で決まります。これは zurg が SABnzbd のテストを移植したもので、opaque（意味のない文字列）かどうかを見るほか、その周りのガード条件も含みます。
+何を難読化とみなすかは、同じファイルの <code translate="no" v-pre>looksObfuscated</code> で決まります。これは zurg が SABnzbd のテストを移植したもので、その周りのガード条件とともに、中身はブラックボックスです。
 ディスク上のファイルは何も書き換えられません。<code translate="no" v-pre>archiveName</code> はアーカイブ自身の綴りも解決します。</p>
 <h2 id="8-directory-names">8. ディレクトリー名</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>, <code translate="no" v-pre>internal/torrent/provider_directories.go</code></p>
@@ -601,7 +611,7 @@ int__all__       内部ハッシュインデックス</code></pre>
 ルートにあるそれ以外のものはすべて、<code translate="no" v-pre>directories:</code> ブロックのキーがそのまま使われます。</p>
 <h2 id="9-user-renames">9. ユーザーによる名前変更</h2>
 <p><code translate="no" v-pre>internal/torrent/rename.go</code>, <code translate="no" v-pre>internal/torrent/rename_bulk.go</code></p>
-<p>リネームはただの表示上の設定で、デブリッドアカウント上のものは何も変わりません。Torrent.Rename または File.Rename として保存され、上で説明したすべての導出より優先されます。<code translate="no" v-pre>ignore_renames: true</code> にすると、zurg はリネームを完全に無視します。</p>
+<p>リネームはただの表示上の設定で、debrid アカウント上のものは何も変わりません。Torrent.Rename または File.Rename として保存され、上で説明したすべての導出より優先されます。<code translate="no" v-pre>ignore_renames: true</code> にすると、zurg はリネームを完全に無視します。</p>
 <p>torrent のリネームは、次の条件をすべて満たすときだけ受け付けられます。トリム後の名前が空でないこと。<code translate="no" v-pre>/</code> や <code translate="no" v-pre>\</code> を含まないこと。<code translate="no" v-pre>filepath.Clean</code> の結果と同じであること（これで <code translate="no" v-pre>.</code> と <code translate="no" v-pre>..</code> も弾かれます）。そして、別のハッシュが持っている既存のアクセスキーと衝突しないこと。適用すると、ディレクトリマップのキーを付け替え、新しい名前で <code translate="no" v-pre>.zurgtorrent</code> を書き出し、古い名前のファイルは削除します。古いファイルを残しておくと、再起動時に両方が読み込まれ、リネームが知らないうちに元に戻ってしまいます。</p>
 <p>シーズン修正（<code translate="no" v-pre>/torrents/season-fix/plan</code> と <code translate="no" v-pre>/apply</code>）は、Plex 自身のエピソードマッチングを使ったファイルの一括リネームです。plan は読み取り専用で、ファイルごとにスキップ理由を返します。apply はすべて適用フラグではなく、ハッシュのリストを明示的に受け取ります。ダッシュボードは <code translate="no" v-pre>/season-fix/</code> からこの両方を操作します。このページには、マッピングのルールとスキップ理由も管理者向けに書かれています。</p>
 <h2 id="10-consequences-for-anything-integrating-with-zurg">10. zurg と連携するものへの影響</h2>
@@ -630,9 +640,9 @@ int__all__       内部ハッシュインデックス</code></pre>
 リリース名で表示されます。</p>
 </li>
 <li>
-<p>NZB の名前は <code translate="no" v-pre>.nzb</code> の FILENAME から取られ、中身からは取られません。ただし、
-ファイル名がハッシュの場合は別です。ファイルに名前を付けたら、フォルダにも
-名前を付けましょう。</p>
+<p>NZB の名前は <code translate="no" v-pre>.nzb</code> のファイル名から取られ、中身からは取られません。ただし、
+ファイル名がハッシュの場合は別です。ファイルに付けた名前が、
+そのままフォルダの名前になります。</p>
 </li>
 <li>
 <p>サニタイズされたオンディスクのファイル名は、マウント名とは別の名前空間にあります。
@@ -678,7 +688,7 @@ int__all__       内部ハッシュインデックス</code></pre>
                     <ul class="flex flex-wrap items-center text-sm">
                     </ul>
                 </div>
-                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2027. All rights reserved.</p></div>
             </footer>
         </div>
     </div>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/pt">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023352432">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165156434">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852023352432" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852165156434" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023352432" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165156434" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023352432" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852023352432" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165156434" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165156434" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -83,7 +83,17 @@
       }
       .font-body { font-family: var(--font-sans); }
       /* Retype sets inline code inline-flex, so a long path or URL cannot wrap and widens the page on a phone. */
-      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code { overflow-wrap: anywhere; }
+      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code, strong > code, em > code, a > code { overflow-wrap: anywhere; }
+      /* Just above Retype's two sidebar breakpoints the links push search and the theme switch off the screen. */
+      @media (min-width: 960px) and (max-width: 1360px) {
+        #retype-header-nav > ul { padding-left: 1.25rem; }
+        #retype-header-nav > ul > li { margin-right: 0.75rem; }
+      }
+      @media (min-width: 960px) and (max-width: 1120px) {
+        #retype-branding-label { display: none; }
+        #retype-header-nav > ul { padding-left: 0.5rem; }
+        #retype-header-nav > ul > li { margin-right: 0.5rem; }
+      }
       @media (max-width: 767px) {
         /* The "notes" label pushes the header past a phone's width. */
         #retype-branding-label { display: none; }
@@ -459,7 +469,7 @@
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">PLEX_URL=&quot;http://your-plex:32400&quot; PLEX_TOKEN=&quot;your-token&quot; ./scripts/plex-e2e-test.sh</code></pre>
 </doc-codeblock></div>
 <h3 id="what-it-tests">O Que Ele Testa</h3>
-<retype-table copy-text="| Step | Description |
+<retype-table copy-text="| Etapa | Descrição |
 |------|-------------|
 | 1 | Encontrar a biblioteca Movies via Plex API |
 | 2 | Obter a contagem total de filmes |
@@ -472,8 +482,8 @@
 <table class="comfortable">
 <thead>
 <tr>
-<th>Step</th>
-<th>Description</th>
+<th>Etapa</th>
+<th>Descrição</th>
 </tr>
 </thead>
 <tbody>
@@ -712,8 +722,8 @@ Inspecione a config temporária antes de executar e mantenha o <code translate="
 <p><strong>Lendo uma falha.</strong> Cada <code translate="no" v-pre>fail</code> agora imprime, a partir do log do zurg daquela execução: a contagem de cada sintoma compartilhado da conta, que são <code translate="no" v-pre>invalid_download_code</code>, <code translate="no" v-pre>hoster_unavailable</code>, linhas de rate-limit, <code translate="no" v-pre>code=34</code>, <code translate="no" v-pre>Link verification failed</code>, <code translate="no" v-pre>keeping files as broken</code>, <code translate="no" v-pre>broken_file]</code> e <code translate="no" v-pre>Deleted downloads entry</code>. Depois vêm as últimas dez dessas linhas e, por fim, as últimas linhas que citam o fixture em teste. A linha <code translate="no" v-pre>none present, so this failure is probably zurg's own and not the account's</code> é a que indica para ir investigar o código.</p>
 <p><code translate="no" v-pre>docs/realdebrid-behavior.txt</code> tem a semântica dos links por trás de tudo isso: quais links resgatam em qual conta, e por que <code translate="no" v-pre>unavailable_file</code> e <code translate="no" v-pre>hoster_unavailable</code> significam coisas diferentes.</p>
 <h3 id="runtime">Tempo de Execução</h3>
-<p>The first run against a given work dir pays for a cold library scan: one info
-call and one link verification per torrent, paced by the account&#x27;s API budget.
+<p>A primeira execução em um determinado work dir paga por uma varredura fria da biblioteca: uma chamada de info
+e uma verificação de link por torrent, no ritmo do orçamento de API da conta.
 Em uma conta com alguns milhares de torrents, isso leva dezenas de minutos. Esta conta tinha
 3,361 torrents em 2026-08-29, o suficiente para provocar <code translate="no" v-pre>code=34</code> sustentado e levar uns
 vinte minutos por script. O work dir mantém três caches entre as execuções para que as seguintes
@@ -743,7 +753,7 @@ antes que qualquer um deles a veja.</p>
 </doc-codeblock></div>
 <p>A reparo automático continua desativado na configuração de teste. As duas requisições explícitas para <code translate="no" v-pre>/manage/{hash}/repair</code> ignoram essa configuração e reparam os seus fixtures.
 Ativar o reparo sem supervisão também faria o scan e alterar entradas não relacionadas na conta compartilhada, gastando o orçamento da API de que as asserções precisam.
-O <code translate="no" v-pre>refresh_repair_config_test.sh</code> verifica a configuração gerada sem tráfego para o provedor, usando a entrada de teste redigida capturada na falha de 2026-09-10.</p>
+O <code translate="no" v-pre>refresh_repair_config_test.sh</code> verifica a configuração gerada sem tráfego para o provedor, usando a entrada de teste com dados sensíveis removidos capturada na falha de 2026-09-10.</p>
 <retype-table copy-text="| Cenário | Descrição |
 |----------|-------------|
 | 1. Atualização automática (adição) | Adiciona um torrent pela API do RD e espera o loop de atualização perceber — sem reiniciar, senão estaria testando o caminho de carregamento a frio |
@@ -790,7 +800,7 @@ O <code translate="no" v-pre>refresh_repair_config_test.sh</code> verifica a con
 </div>
 </retype-table>
 <h4 id="environment-variables">Variáveis de Ambiente</h4>
-<retype-table copy-text="| Variable | Default | Description |
+<retype-table copy-text="| Variável | Padrão | Descrição |
 |----------|---------|-------------|
 | `PORT` | `12345` | Porta para a instância de teste do zurg |
 | `CONFIG_PATH` | `config.yml` | Config de onde pegar as credenciais: o `token` do provider `realdebrid` e o `username`/`password` de nível superior |
@@ -809,9 +819,9 @@ O <code translate="no" v-pre>refresh_repair_config_test.sh</code> verifica a con
 <table class="comfortable">
 <thead>
 <tr>
-<th>Variable</th>
-<th>Default</th>
-<th>Description</th>
+<th>Variável</th>
+<th>Padrão</th>
+<th>Descrição</th>
 </tr>
 </thead>
 <tbody>
@@ -1199,11 +1209,11 @@ make nzb-bench-test</code></pre>
 Forneça um helper já compilado por meio de <code translate="no" v-pre>DOTNET_MOVE_PROBE_BIN</code>, ou o Docker para compilá-lo. Ao compilar com um usuário de container sem privilégios, dê ao .NET um <code translate="no" v-pre>XDG_DATA_HOME</code> gravável, além dos diretórios de cache da CLI e do NuGet.</p>
 </li>
 <li>
-<p>Para o benchmark de Usenet: uma conta de notícias, além de Go, <code translate="no" v-pre>git</code>, <code translate="no" v-pre>tar</code> e <code translate="no" v-pre>make</code>. Ele monta a baseline a partir de um <code translate="no" v-pre>git archive</code> de uma tag nightly.</p>
+<p>Para o benchmark de Usenet: uma conta de servidor de news (Usenet), além de Go, <code translate="no" v-pre>git</code>, <code translate="no" v-pre>tar</code> e <code translate="no" v-pre>make</code>. Ele monta a baseline a partir de um <code translate="no" v-pre>git archive</code> de uma tag nightly.</p>
 </li>
 </ul>
 <h3 id="give-the-benchmark-its-own-news-account">Dê ao benchmark sua própria conta de newsgroup</h3>
-<p>Uma cota de conexões pertence à <strong>conta</strong>, não a um processo. Se você apontar o benchmark para a conta em que uma instância de produção já está, as duas passam a consumir o mesmo plano ao mesmo tempo, e aí o servidor recusa a conexão <em>mais antiga</em>, que é a de produção, sem nem saber que foi o benchmark que causou isso.</p>
+<p>Uma cota de conexões pertence à <strong>conta</strong>, não a um processo. Se você apontar o benchmark para a conta em que uma instância de produção já está, as duas juntas ultrapassam o limite do plano, e aí o servidor recusa a conexão <em>mais antiga</em>, que é a de produção, que não sabe nada do benchmark que causou isso.</p>
 <p>Por isso, o benchmark só usa <code translate="no" v-pre>CONFIG_PATH</code> como alternativa, e <strong>se recusa a usar uma conta que já tenha conexões abertas neste host</strong>. Dê a ele uma conta própria em <code translate="no" v-pre>~/.config/zurg/bench-account.env</code>:</p>
 <div id="give-the-benchmark-its-own-news-account-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">BENCH_NNTP_HOST=news.example.net
@@ -1253,7 +1263,7 @@ BENCH_NNTP_CONNECTIONS=25</code></pre>
                     <ul class="flex flex-wrap items-center text-sm">
                     </ul>
                 </div>
-                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2027. All rights reserved.</p></div>
             </footer>
         </div>
     </div>

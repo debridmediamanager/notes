@@ -73,7 +73,7 @@ dépendre.
 `internal/nzb/provider.go`, releaseName ; `internal/nzb/parse.go`
 
 L'id de la release, qui est aussi son Hash, vaut `hex(sha1(lowercase(nzb filename)))`
-— calculé à partir du nom de fichier et non du contenu, donc réenregistrer un NZB ne détache pas le torrent créé à partir de lui. Le nom du dossier est ce FILENAME sans son extension, sauf si le radical ressemble à un hash ou se réduit à rien après nettoyage ; dans ce cas, on utilise à la place le nom de métadonnées de l'NZB, celui du `<head>`. Le nom de fichier l'emporte parce que c'est le nom écrit par l'indexeur, enregistré par le téléchargeur et celui que l'automatisation recherche pour retrouver la release, alors que les indexeurs reposent souvent avec une ligne subject dans le bloc de métadonnées. `stemLooksJunk`, `looksLikeHash` et `sanitizeReleaseName` dans `internal/nzb/parse.go` tranchent ces trois questions ; considère-les comme des boîtes noires.
+— calculé à partir du nom de fichier et non du contenu, donc réenregistrer un NZB ne détache pas le torrent créé à partir de lui. Le nom du dossier est ce FILENAME sans son extension, sauf si le radical ressemble à un hash ou se réduit à rien après nettoyage ; dans ce cas, on utilise à la place le nom de métadonnées de l'NZB, celui du `<head>`. Le nom de fichier l'emporte parce que c'est le nom écrit par l'indexeur, enregistré par le téléchargeur et celui que l'automatisation recherche pour retrouver la release, alors que les indexeurs republient souvent avec une ligne subject dans le bloc de métadonnées. `stemLooksJunk`, `looksLikeHash` et `sanitizeReleaseName` dans `internal/nzb/parse.go` tranchent ces trois questions ; considère-les comme des boîtes noires.
 
 ## 4. Les trois suffixes de nom {#4-the-three-name-suffixes}
 
@@ -183,7 +183,7 @@ Si tu construis un chemin à partir du nom du torrent (une ferme de liens symbol
 
   e. Le renommage d'archive. Une charge utile obfusquée à l'intérieur d'une archive est présentée sous le nom de la release, et non sous son propre nom.
 
-  f. Les noms NZB viennent du FILENAME du `.nzb`, et non de ce qui se trouve à l'intérieur, sauf si le nom de fichier est un hash. Nomme le fichier, nomme le dossier.
+  f. Les noms NZB viennent du NOM DE FICHIER du `.nzb`, et non de ce qui se trouve à l'intérieur, sauf si le nom de fichier est un hash. Nomme le fichier, nomme le dossier.
 
   g. Les noms de fichiers nettoyés sur le disque forment un espace de noms différent de celui des noms montés, et pour les releases non ASCII, ils ne correspondent volontairement pas.
 

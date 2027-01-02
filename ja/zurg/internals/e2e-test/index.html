@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ja">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023343397">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165139398">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852023343397" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852165139398" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023343397" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165139398" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023343397" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852023343397" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165139398" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165139398" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -83,7 +83,17 @@
       }
       .font-body { font-family: var(--font-sans); }
       /* Retype sets inline code inline-flex, so a long path or URL cannot wrap and widens the page on a phone. */
-      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code { overflow-wrap: anywhere; }
+      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code, strong > code, em > code, a > code { overflow-wrap: anywhere; }
+      /* Just above Retype's two sidebar breakpoints the links push search and the theme switch off the screen. */
+      @media (min-width: 960px) and (max-width: 1360px) {
+        #retype-header-nav > ul { padding-left: 1.25rem; }
+        #retype-header-nav > ul > li { margin-right: 0.75rem; }
+      }
+      @media (min-width: 960px) and (max-width: 1120px) {
+        #retype-branding-label { display: none; }
+        #retype-header-nav > ul { padding-left: 0.5rem; }
+        #retype-header-nav > ul > li { margin-right: 0.5rem; }
+      }
       @media (max-width: 767px) {
         /* The "notes" label pushes the header past a phone's width. */
         #retype-branding-label { display: none; }
@@ -668,17 +678,17 @@ make integration-test</code></pre>
 <h3 id="the-real-debrid-test-account-is-shared">Real-Debrid のテストアカウントは共有されています</h3>
 <p>このスイートは Real-Debrid のテスト用アカウントを 1 つ使いますが、そのアカウントは非公開ではありません。<code translate="no" v-pre>zen</code> の本番用 zurg も同じライブラリを監視しているため、テストが追加したばかりのトレントを一覧表示して更新してしまいます。このアカウント上で <strong>修復を有効にした</strong> インスタンスは、それらを検証、修復、整理もします。</p>
 <p>以下の 2 つの失敗は 2026-08-23 に診断したものです。そのとき <code translate="no" v-pre>macmini</code> の zurg が、このアカウントで 10 分ごとの修復を有効にして動いていました。そのインスタンスは 2026-08-29 に停止されており、監視している人もいません。また、zen の実行は <code translate="no" v-pre>enable_repair: false</code> で動いています。そのため 2026-09-01 時点では、どちらの失敗も発生源が残っていません。このアカウントのどこかで修復を再び有効にすると、すぐに再発します。だからこそ、以下の直列化ルールは今も有効です。</p>
-<p>それによって実行が受ける影響は次のとおりです。テスト対象のビルドとそのベースラインの両方で、6 本中 4 本のスクリプトが失敗したあとに、これが起きています。</p>
+<p>それによって実行が受ける影響は次のとおりです。テスト対象のビルドとそのベースラインの両方で、6 本中 4 本のスクリプトが失敗したあとに、これが判明しました。</p>
 <ul>
 <li><strong>いつまでも現れないフィクスチャ。</strong> Real-Debrid はダウンロード ID をリンクごとに重複排除しており、downloads の行を削除すると、そのコードを持つ全員に対してコードが無効になります。別のインスタンスのクリーンアップが、今回の実行が解決したばかりのコードを無効にすると、今回の検証は <code translate="no" v-pre>404 invalid_download_code</code> を返します。すると zurg はそのファイルを壊れたものとして扱います。壊れたトレントはすべての一覧から隠されます。その結果、テストは <code translate="no" v-pre>zurg serves the fixture over HTTP but it never appeared under .../mnt/movies within 180s</code> と表示しますが、これはマウントや dircache のバグのように見えるだけで、実際にはどちらでもありません。</li>
 <li><strong>削除したのに元に戻るケース。</strong> 修復を行うインスタンスが、今回の実行が削除したばかりのトレントを再追加します。その結果、<code translate="no" v-pre>refresh never dropped &lt;hash&gt; after it was deleted from the account</code> が失敗します。しかし、ライブラリは現実を正しく報告しています。</li>
 </ul>
 <p>影響を受けやすいのは、削除と修復に関するアサーションです。変更のせいにする前に、以下で説明する失敗のコンテキストを確認してください。実行を確実にクリーンにしたいなら、他のインスタンスの修復を先に止めてください。</p>
-<p><strong>同時に動かしてはいけないスクリプトがあります。</strong> このホスト上でも、同じホストの別セッションからでも、2 つ以上を同時に実行しないでください。これらはアカウントの 1 分あたりの API 上限を共有しています。そのため 2 本が並ぶと <code translate="no" v-pre>API rate limit (code=34)</code> が発生し、アサーションは動作ではなくトラフィックによって失敗し始めます（<code translate="no" v-pre>fun</code> での 2 並列実行で計測）。また、各スクリプトはトレントをハッシュで削除するため、ある実行のクリーンアップが、別の実行のフィクスチャをためらいなく削除してしまいます。そこで各スクリプトは、<code translate="no" v-pre>main</code> の先頭で、最初の API 呼び出しより前にホスト全体のロックを取得し、終了するまで保持します。</p>
+<p><strong>これらのスクリプトは、どの 2 本も同時に実行してはいけません。</strong> このホスト上でも、同じホストの別セッションからでも、2 つ以上を同時に実行しないでください。これらはアカウントの 1 分あたりの API 上限を共有しています。そのため 2 本が並ぶと <code translate="no" v-pre>API rate limit (code=34)</code> が発生し、アサーションは動作ではなくトラフィックによって失敗し始めます（<code translate="no" v-pre>fun</code> での 2 並列実行で計測）。また、各スクリプトはトレントをハッシュで削除するため、ある実行のクリーンアップが、別の実行のフィクスチャをためらいなく削除してしまいます。そこで各スクリプトは、<code translate="no" v-pre>main</code> の先頭で、最初の API 呼び出しより前にホスト全体のロックを取得し、終了するまで保持します。</p>
 <retype-table copy-text="| 変数 | デフォルト | 説明 |
 |----------|---------|-------------|
 | `INTEGRATION_LOCK_FILE` | `$TMPDIR/zurg-integration-rd.lock` | ロックファイル。`flock` が使える環境では `flock` を使い、ない環境（macOS には `flock` がありません）では pid を書き込んだ `.d` ディレクトリを使います |
-| `INTEGRATION_LOCK_WAIT` | `0` | 実行中のジョブの後ろで待つ秒数。`0` は即座に拒否します。これが望ましい設定です。待つ代わりに、コールドスキャンの後ろで 1 時間待たされることになるからです |">
+| `INTEGRATION_LOCK_WAIT` | `0` | 実行中のジョブの後ろで待つ秒数。`0` は即座に拒否します。これが望ましい設定です。そうしないと、コールドスキャンの後ろで 1 時間待たされることになるからです |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -697,17 +707,17 @@ make integration-test</code></pre>
 <tr>
 <td><code translate="no" v-pre>INTEGRATION_LOCK_WAIT</code></td>
 <td><code translate="no" v-pre>0</code></td>
-<td>実行中のジョブの後ろで待つ秒数。<code translate="no" v-pre>0</code> は即座に拒否します。これが望ましい設定です。待つ代わりに、コールドスキャンの後ろで 1 時間待たされることになるからです</td>
+<td>実行中のジョブの後ろで待つ秒数。<code translate="no" v-pre>0</code> は即座に拒否します。これが望ましい設定です。そうしないと、コールドスキャンの後ろで 1 時間待たされることになるからです</td>
 </tr>
 </tbody>
 </table>
 </div>
 </retype-table>
 <p>強制終了された実行が残したロックは自動的に回収されます。ディレクトリにはロック保持者の pid が入っており、<code translate="no" v-pre>flock</code> はカーネルが解放します。もちろん、このロックは zen や macmini には何も伝えません。あくまでこのホストの実行同士を分けておくためのものです。</p>
-<p><strong>失敗の読み方。</strong> 今では、すべての <code translate="no" v-pre>fail</code> が、その実行の zurg ログから次の情報を表示します。共有アカウントに起因する各症状の件数、つまり <code translate="no" v-pre>invalid_download_code</code>、<code translate="no" v-pre>hoster_unavailable</code>、レート制限の行、<code translate="no" v-pre>code=34</code>、<code translate="no" v-pre>Link verification failed</code>、<code translate="no" v-pre>keeping files as broken</code>、<code translate="no" v-pre>broken_file]</code>、<code translate="no" v-pre>Deleted downloads entry</code> です。続いて、それぞれの最後 10 行、そしてテスト対象のフィクスチャ名を含む最後の数行を表示します。<code translate="no" v-pre>none present, so this failure is probably zurg's own and not the account's</code> と表示された場合は、アカウントではなく、コードの方を調べてください、という意味です。</p>
+<p><strong>失敗の読み方。</strong> 今では、すべての <code translate="no" v-pre>fail</code> が、その実行の zurg ログから次の情報を表示します。共有アカウントに起因する各症状の件数、つまり <code translate="no" v-pre>invalid_download_code</code>、<code translate="no" v-pre>hoster_unavailable</code>、レート制限の行、<code translate="no" v-pre>code=34</code>、<code translate="no" v-pre>Link verification failed</code>、<code translate="no" v-pre>keeping files as broken</code>、<code translate="no" v-pre>broken_file]</code>、<code translate="no" v-pre>Deleted downloads entry</code> です。続いて、それらの行のうち最後の 10 行、そしてテスト対象のフィクスチャ名を含む最後の数行を表示します。<code translate="no" v-pre>none present, so this failure is probably zurg's own and not the account's</code> と表示された場合は、アカウントではなく、コードの方を調べてください、という意味です。</p>
 <p><code translate="no" v-pre>docs/realdebrid-behavior.txt</code> には、これらすべての基礎となるリンクの仕様が書かれています。どのアカウントからどのリンクが引き換えられるか、そして <code translate="no" v-pre>unavailable_file</code> と <code translate="no" v-pre>hoster_unavailable</code> がなぜ別の意味を持つのか、といった内容です。</p>
 <h3 id="runtime">実行時間</h3>
-<p>指定した作業ディレクトリで最初に実行すると、ライブラリのコールドスキャンが発生します。トレントごとに info 呼び出しを 1 回と、リンク検証を 1 回行い、その速度はアカウントの API 上限に合わせて制限されます。数千件のトレントがあるアカウントでは数十分かかります。このアカウントは 2026-08-29 時点で 3,361 件のトレントを持っていて、<code translate="no" v-pre>code=34</code> が継続的に返され、1 スクリプトあたり約 20 分かかりました。作業ディレクトリは実行をまたいで 3 つのキャッシュを保持するので、以降の実行ではこれらをスキップできます。その 3 つは <code translate="no" v-pre>info/</code>、<code translate="no" v-pre>linkcache/</code>、ネットワークテストの結果です。コールドな経路を強制的に使うには、作業ディレクトリを削除してください。</p>
+<p>指定した作業ディレクトリで最初に実行すると、ライブラリのコールドスキャンが発生します。トレントごとに info 呼び出しを 1 回と、リンク検証を 1 回行い、その速度はアカウントの API 上限に合わせて制限されます。数千件のトレントがあるアカウントでは数十分かかります。このアカウントは 2026-08-29 時点で 3,361 件のトレントを持っていて、<code translate="no" v-pre>code=34</code> が継続的に返され、1 スクリプトあたり約 20 分かかりました。作業ディレクトリは実行をまたいで 3 つのキャッシュを保持するので、以降の実行ではコールドスキャンをスキップできます。その 3 つは <code translate="no" v-pre>info/</code>、<code translate="no" v-pre>linkcache/</code>、ネットワークテストの結果です。コールドな経路を強制的に使うには、作業ディレクトリを削除してください。</p>
 <p><code translate="no" v-pre>linkcache/</code> は <code translate="no" v-pre>internal/debrid.LinkCache</code> が保存するもので、プロバイダーのインスタンスごとに 1 ファイルです。20 分を削っているのはこちらの半分です。トレントを初めて見たとき、そのリンクの一つを解決して検証します。キャッシュが空なら、トレントごとに <code translate="no" v-pre>unrestrict/link</code> 呼び出しが 1 回発生し、キャッシュが温まっていればこの呼び出しは不要です。効果はキャッシュの 4 時間の TTL で頭打ちになります。翌日にスイートを再実行すると、またコールドな状態に戻ります。つまり、これは反復作業を速くするもので、初回実行を速くするものではありません。</p>
 <p><code translate="no" v-pre>info/</code> も <code translate="no" v-pre>linkcache/</code> もリンクを含まないわけではありません。どちらも、共有アカウント上の別のインスタンスが取り消せるコードを保持しています。<code translate="no" v-pre>.zurginfo</code> は <code translate="no" v-pre>TorrentInfo</code> をそのまま保存したものなので、トレントの Real-Debrid <code translate="no" v-pre>/d/</code> コードが入っています。<code translate="no" v-pre>linkcache/</code> には、それらのコードが解決された先の情報が入っています。それでも両方とも保持されます。再構築にこそ数十分かかるからです。取り消されたエントリは誤った答えではありません。検証は <code translate="no" v-pre>404 invalid_download_code</code> を受け取り、zurg がそのエントリを無効化して再発行するので、呼び出しが必要になるのは取り消されたエントリだけです。毎回いくつかは発生すると考えてください。また、その数によって高速化の度合いは変わります。</p>
 <p>フィクスチャの範囲はさらに狭くなります。<code translate="no" v-pre>clean_state_for_hash</code> は、ハッシュが一致する <code translate="no" v-pre>info/</code> のエントリを削除するので、そのリンク一覧は必ずアカウントから再取得されます。<code translate="no" v-pre>linkcache/</code> はハッシュではなくリンクをキーにしていて、フィクスチャごとに掃除されません。そのため、リンクの<em>解決結果</em>は前回の実行のものが残っている場合があります。ただ、ここでのどのアサーションもそれに依存していません。フィクスチャが検証するのは、リフレッシュ、ルーティング、マウント、修復です。古くなった解決結果は検証に失敗し、どのテストも見る前に再発行されます。</p>
@@ -861,14 +871,14 @@ make integration-test</code></pre>
 <div id="force-location-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">make force-location-test</code></pre>
 </doc-codeblock></div>
-<p><code translate="no" v-pre>make integration-test</code> の一部ではなく、必要なときに個別に実行するテストです。<code translate="no" v-pre>fun</code> で 2026-08-29 に測定したところ、強制指定した <code translate="no" v-pre>nyk</code> のホストが、ダウンロードクライアントが <code translate="no" v-pre>tcp4</code> で接続する AAAA レコードに解決されていました。そのため HEAD リクエストはすべて <code translate="no" v-pre>no suitable address found</code> で失敗しました。このテストが待つライブラリスキャンは、再試行が各 3 回だと、ほとんどの場合 1 時間近く待たされてから失敗します。しかも失敗の原因は zurg ではなく、ホストのネットワークです。このテストには、リージョンが正常でないときにスキップする処理がすでにあります（下記参照）。ただ、その処理では、ホストが<em>正常な</em>リージョンに IPv4 で到達できない場合はカバーできません。</p>
+<p><code translate="no" v-pre>make integration-test</code> の一部ではなく、必要なときに個別に実行するテストです。<code translate="no" v-pre>fun</code> で 2026-08-29 に測定したところ、強制指定した <code translate="no" v-pre>nyk</code> のホストが、ダウンロードクライアントが <code translate="no" v-pre>tcp4</code> で接続する AAAA レコードに解決されていました。そのため HEAD リクエストはすべて <code translate="no" v-pre>no suitable address found</code> で失敗しました。このテストが待つライブラリスキャンは、再試行が各 3 回だと、1 時間近く待たされてから失敗します。しかも失敗の原因は zurg ではなく、ホストのネットワークです。このテストには、リージョンが正常でないときにスキップする処理がすでにあります（下記参照）。ただ、その処理では、ホストが<em>正常な</em>リージョンに IPv4 で到達できない場合はカバーできません。</p>
 <p><code translate="no" v-pre>LOCATION</code>（デフォルトは <code translate="no" v-pre>nyk</code>）に固定したネットワークテスト用キャッシュを用意し、zurg の <code translate="no" v-pre>/strm/</code> エンドポイント経由で解決したリンクが、そのロケーションのダウンロードホストへリダイレクトされることを確認します。<code translate="no" v-pre>MAX_GEO_PROBES</code>（デフォルトは <code translate="no" v-pre>4</code>）は、シード処理が調べる geo サーバーの数の上限です。</p>
 <p><code translate="no" v-pre>cdn_host_preference</code> を設定すると、zurg が検証するリンクはすべて強制指定したリージョンを通ります。そのリージョンが正常でないと、一覧が空になり、失敗が zurg のバグのように見えてしまいます。そのため、このテストはまずリージョンを確認します。Real-Debrid がそのリージョン向けのリンクを発行しない場合、または返されたホストがバイトを配信しない場合は、失敗ではなくスキップします。</p>
 <h3 id="network-test-cache-integration-test">Network Test Cache 統合テスト</h3>
 <div id="network-test-cache-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/network_test_cache_integration.sh</code></pre>
 </doc-codeblock></div>
-<p>zurg を 2 回起動します。最初の起動でレイテンシ測定 (latency sweep) を実行し、<code translate="no" v-pre>data/network_test_results.json</code> を書き出す必要があります。2 回目の起動ではそのファイルを読み込むだけで、新しい測定は実行されないはずです。</p>
+<p>zurg を 2 回起動します。最初の起動でレイテンシ測定 (latency sweep) を実行し、<code translate="no" v-pre>data/network_test_results.json</code> を書き出す必要があります。2 回目の起動ではそのファイルを読み込むだけで、新しい測定を実行してはなりません。</p>
 <h3 id="rclone-mount-integration-test">Rclone Mount 統合テスト</h3>
 <div id="rclone-mount-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/rclone_mount_integration.sh</code></pre>
@@ -963,7 +973,7 @@ make integration-test</code></pre>
 <p>ここでは、フィクスチャがマウントに表示されることは検証項目ではなく、前提条件です。Plex が設定されていると、zurg は Plex ライブラリ全体に対してもマッチャーを実行するため、更新処理と競合し、VFS の一覧表示が大幅に遅れることがあります。テストはその旨を表示し、<code translate="no" v-pre>MOUNT_VISIBLE_TIMEOUT</code>（デフォルトは <code translate="no" v-pre>420</code>）を過ぎても続行します。ステップ 5 と 6 は、Plex がファイルを見られない場合にすでに失敗するので、無効化が機能することの確認はマウントテストの役目です。<code translate="no" v-pre>PLEX_URL</code> と <code translate="no" v-pre>PLEX_TOKEN</code> は、設定の <code translate="no" v-pre>plex_server_url</code>/<code translate="no" v-pre>plex_token</code> を上書きします。</p>
 <p>Plex は新しいセクションを自動的にスキャンするため、作成が返される前に完了している場合があります。テストは最初の件数を報告します。ステップ 5 は、明示的な manage リクエストの後に zurg が正しいパスをキューに入れるかどうかを、独立して確認します。</p>
 <p>セクションは <code translate="no" v-pre>agent=tv.plex.agents.none</code> と <code translate="no" v-pre>Plex Video Files</code> スキャナーで作成されるため、Plex はオンラインのメタデータエージェントを参照せずにローカルでインデックスを作成します。終了時には、失敗時も含めて EXIT トラップから削除されます。ただし SIGKILL の場合は何も実行されないので、強制終了後は自分のセクションだけを確認して削除してください。既存のセクションは別のセッションに属している可能性があるため、ハーネスは触りません。既存のライブラリは決して変更されません。</p>
-<p>ステップ 5 では、次の完全なパスを待つのではなく、zurg に <code translate="no" v-pre>POST /manage/{hash}/scan</code> で副作用を実行するよう依頼します。ディレクトリ割り当てのトリガーは、トレントが検出された時点で一度だけ発火します。これはセクションが作成される前に必ず起きます。次の完全なパスを待つと、数千本のトレントを持つアカウントでは数十分かかります。テストされているマッピングは変わりません。zurg は、自分のライブラリパスを正しいセクションに自力で解決する必要があります。</p>
+<p>ステップ 5 では、更新パスを待つのではなく、zurg に <code translate="no" v-pre>POST /manage/{hash}/scan</code> で副作用を実行するよう依頼します。ディレクトリ割り当てのトリガーは、トレントが検出された時点で一度だけ発火します。これはセクションが作成される前に必ず起きます。次の完全なパスを待つと、数千本のトレントを持つアカウントでは数十分かかります。テストされているマッピングは変わりません。zurg は、自分のライブラリパスを正しいセクションに自力で解決する必要があります。</p>
 <h3 id="usenet-benchmark-regression">Usenet ベンチマークの回帰</h3>
 <div id="usenet-benchmark-regression-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/nzb_bench_integration.sh
@@ -1137,14 +1147,14 @@ make nzb-bench-test</code></pre>
 </doc-codeblock></div>
 <p>設定ファイルは必ず自分用のものを使ってください。ラッパーが生成する設定ファイルには、ニュースアカウントのパスワードが平文で入っていて、実行が終わると削除されます。</p>
 <p><code translate="no" v-pre>integration/nzbbench/README.md</code> に、ツール自体のフラグと終了コードがまとめられています。</p>
-<p><strong><code translate="no" v-pre>nzb_bench_integration.sh</code> の終了コード。</strong> <code translate="no" v-pre>0</code> は比較が行われて合格した場合、またはホストがベンチマークを全く実行できずに実行がスキップされた場合です。<code translate="no" v-pre>1</code> は機能アサーションの失敗またはメトリクスの回帰です。<code translate="no" v-pre>4</code> は、すべての機能アサーションは合格したものの、タイミングゲートが<strong>判定されなかった</strong>場合です。実行中にニュースサーバーがツールの安定性の上限を超えたため、スループットとレイテンシの比較は破棄されました。4 は、壊れたビルドの 1 とも、スキップの 0 とも、意図的に区別されています。パフォーマンスについては何も判断されていないので、答えは、より静かな時間帯での再実行です。実行時には、ゲートとそれを破った spread を示すバナーが表示されます。<code translate="no" v-pre>make integration-test</code> は失敗したレシピ行を make 自身の終了コード 2 に変換するため、スイートの実行では、ターゲットの「All integration tests passed.」の行ではなく、非ゼロの make 終了とこのバナーが表示されます。4 そのものによって処理を分岐させる必要がある場合は、スクリプトを直接呼び出してください。</p>
+<p><strong><code translate="no" v-pre>nzb_bench_integration.sh</code> の終了コード。</strong> <code translate="no" v-pre>0</code> は比較が行われて合格した場合、またはホストがベンチマークを全く実行できずに実行がスキップされた場合です。<code translate="no" v-pre>1</code> は機能アサーションの失敗またはメトリクスの回帰です。<code translate="no" v-pre>4</code> は、すべての機能アサーションは合格したものの、タイミングゲートが<strong>判定されなかった</strong>場合です。実行中にニュースサーバーがツールの安定性の上限を超えたため、スループットとレイテンシの比較は破棄されました。4 は、壊れたビルドの 1 とも、スキップの 0 とも、意図的に区別されています。パフォーマンスについては何も判断されていないので、答えは、より静かな時間帯での再実行です。実行時には、ゲートとそれを破ったばらつき を示すバナーが表示されます。<code translate="no" v-pre>make integration-test</code> は失敗したレシピ行を make 自身の終了コード 2 に変換するため、スイートの実行では、ターゲットの「All integration tests passed.」の行ではなく、非ゼロの make 終了とこのバナーが表示されます。4 そのものによって処理を分岐させる必要がある場合は、スクリプトを直接呼び出してください。</p>
 <h3 id="prerequisites-1">前提条件</h3>
 <ul>
 <li>Real-Debrid のトークン（<code translate="no" v-pre>config.yml</code> 内の <code translate="no" v-pre>realdebrid</code> プロバイダーとして）または <code translate="no" v-pre>RD_TOKEN</code></li>
 <li><code translate="no" v-pre>curl</code>、<code translate="no" v-pre>python3</code>、そしてビルド済みの zurg バイナリ</li>
 <li><code translate="no" v-pre>make lint-integration</code> 用の <code translate="no" v-pre>shellcheck</code>（ない場合は通知が出て、スキップされます）</li>
 <li>マウントと Plex のテスト用: <code translate="no" v-pre>fusermount</code>/macFUSE、rclone バイナリ、そして Plex がマウントを読めるように <code translate="no" v-pre>/etc/fuse.conf</code> の <code translate="no" v-pre>user_allow_other</code></li>
-<li>MOVE の拒否チェック用: <code translate="no" v-pre>scripts/build-rclone-move-fix.sh</code> で作成した修正版 rclone を、<code translate="no" v-pre>RCLONE_BIN</code> と <code translate="no" v-pre>RCLONE_TEST_BIN</code> の両方に設定してください。新しい未修正の upstream rclone では不十分です。詳しくは <a href="../rclone-move-refusal/">MOVE の回帰問題</a> を見てください。ビルド済みのヘルパーは <code translate="no" v-pre>DOTNET_MOVE_PROBE_BIN</code> で指定するか、ビルド用の Docker を用意してください。特権のないコンテナユーザーでビルドする場合は、.NET に CLI と NuGet キャッシュのディレクトリに加えて、書き込み可能な <code translate="no" v-pre>XDG_DATA_HOME</code> も渡してください。</li>
+<li>MOVE の拒否チェック用: <code translate="no" v-pre>scripts/build-rclone-move-fix.sh</code> で作成した修正版 rclone を、<code translate="no" v-pre>RCLONE_BIN</code> と <code translate="no" v-pre>RCLONE_TEST_BIN</code> の両方に設定してください。新しい未修正のアップストリーム版 rclone では不十分です。詳しくは <a href="../rclone-move-refusal/">MOVE の回帰問題</a> を見てください。ビルド済みのヘルパーは <code translate="no" v-pre>DOTNET_MOVE_PROBE_BIN</code> で指定するか、ビルド用の Docker を用意してください。特権のないコンテナユーザーでビルドする場合は、.NET に CLI と NuGet キャッシュのディレクトリに加えて、書き込み可能な <code translate="no" v-pre>XDG_DATA_HOME</code> も渡してください。</li>
 <li>Usenet ベンチマーク用: ニュースサーバーのアカウントと、Go、<code translate="no" v-pre>git</code>、<code translate="no" v-pre>tar</code>、<code translate="no" v-pre>make</code>。ベースラインは nightly タグの <code translate="no" v-pre>git archive</code> から作られます。</li>
 </ul>
 <h3 id="give-the-benchmark-its-own-news-account">ベンチマーク用に専用のニュースアカウントを用意する</h3>
@@ -1198,7 +1208,7 @@ BENCH_NNTP_CONNECTIONS=25</code></pre>
                     <ul class="flex flex-wrap items-center text-sm">
                     </ul>
                 </div>
-                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2027. All rights reserved.</p></div>
             </footer>
         </div>
     </div>

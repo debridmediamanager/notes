@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ru">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023361844">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165174056">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
 
     <!-- Primary Meta Tags -->
-    <title>zurg naming | DMM + zurg + rex</title>
-    <meta name="title" content="zurg naming | DMM + zurg + rex">
+    <title>Именование в zurg | DMM + zurg + rex</title>
+    <meta name="title" content="Именование в zurg | DMM + zurg + rex">
     <meta name="description" content="Почти все имена, которые показывает zurg, вычисляются на лету и нигде не хранятся. Имя папки релиза, имя файла внутри неё и имя на диске у записи кэша вычисляются заново из торрента при каждом обращении.">
 
     <!-- Canonical -->
@@ -22,7 +22,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://notes.debridmediamanager.com/ru/zurg/internals/naming/">
-    <meta property="og:title" content="zurg naming">
+    <meta property="og:title" content="Именование в zurg">
     <meta property="og:description" content="Почти все имена, которые показывает zurg, вычисляются на лету и нигде не хранятся. Имя папки релиза, имя файла внутри неё и имя на диске у записи кэша вычисляются заново из торрента при каждом обращении.">
     <meta property="og:site_name" content="DMM + zurg + rex">
     <meta property="og:locale" content="ru_RU">
@@ -30,7 +30,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://notes.debridmediamanager.com/ru/zurg/internals/naming/">
-    <meta name="twitter:title" content="zurg naming">
+    <meta name="twitter:title" content="Именование в zurg">
     <meta name="twitter:description" content="Почти все имена, которые показывает zurg, вычисляются на лету и нигде не хранятся. Имя папки релиза, имя файла внутри неё и имя на диске у записи кэша вычисляются заново из торрента при каждом обращении.">
 
     <!-- Alternate Markdown -->
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852023361844" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852165174056" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023361844" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165174056" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023361844" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165174056" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -82,7 +82,17 @@
       }
       .font-body { font-family: var(--font-sans); }
       /* Retype sets inline code inline-flex, so a long path or URL cannot wrap and widens the page on a phone. */
-      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code { overflow-wrap: anywhere; }
+      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code, strong > code, em > code, a > code { overflow-wrap: anywhere; }
+      /* Just above Retype's two sidebar breakpoints the links push search and the theme switch off the screen. */
+      @media (min-width: 960px) and (max-width: 1360px) {
+        #retype-header-nav > ul { padding-left: 1.25rem; }
+        #retype-header-nav > ul > li { margin-right: 0.75rem; }
+      }
+      @media (min-width: 960px) and (max-width: 1120px) {
+        #retype-branding-label { display: none; }
+        #retype-header-nav > ul { padding-left: 0.5rem; }
+        #retype-header-nav > ul > li { margin-right: 0.5rem; }
+      }
       @media (max-width: 767px) {
         /* The "notes" label pushes the header past a phone's width. */
         #retype-branding-label { display: none; }
@@ -148,7 +158,7 @@
 <meta name="twitter:image:alt" content="zurg docs. Every debrid account and Usenet. In one folder.">
 <meta property="article:published_time" content="2026-09-10">
 <meta property="article:modified_time" content="2026-09-18">
-<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/ru/zurg/internals/naming/#article", "headline": "zurg naming", "description": "Почти все имена, которые показывает zurg, вычисляются на лету и нигде не хранятся. Имя папки релиза, имя файла внутри неё и имя на диске у записи кэша вычисляются заново из торрента при каждом обращении.", "url": "https://notes.debridmediamanager.com/ru/zurg/internals/naming/", "mainEntityOfPage": "https://notes.debridmediamanager.com/ru/zurg/internals/naming/", "inLanguage": "ru", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-09-10", "dateModified": "2026-09-18"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Руководства по DMM, zurg и rex", "item": "https://notes.debridmediamanager.com/ru/"}, {"@type": "ListItem", "position": 2, "name": "Документация zurg: debrid и Usenet в одной папке", "item": "https://notes.debridmediamanager.com/ru/zurg/"}, {"@type": "ListItem", "position": 3, "name": "внутреннее устройство zurg", "item": "https://notes.debridmediamanager.com/ru/zurg/internals/"}, {"@type": "ListItem", "position": 4, "name": "zurg naming", "item": "https://notes.debridmediamanager.com/ru/zurg/internals/naming/"}]}]}</script>
+<script type="application/ld+json" id="dmm-page">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://notes.debridmediamanager.com/#website", "name": "DMM + zurg + rex", "url": "https://notes.debridmediamanager.com/", "alternateName": ["Debrid Media Manager docs", "zurg docs", "rex docs"]}, {"@type": "TechArticle", "@id": "https://notes.debridmediamanager.com/ru/zurg/internals/naming/#article", "headline": "Именование в zurg", "description": "Почти все имена, которые показывает zurg, вычисляются на лету и нигде не хранятся. Имя папки релиза, имя файла внутри неё и имя на диске у записи кэша вычисляются заново из торрента при каждом обращении.", "url": "https://notes.debridmediamanager.com/ru/zurg/internals/naming/", "mainEntityOfPage": "https://notes.debridmediamanager.com/ru/zurg/internals/naming/", "inLanguage": "ru", "image": "https://notes.debridmediamanager.com/assets/social-card-zurg.png", "author": {"@type": "Person", "name": "yowmamasita", "url": "https://github.com/yowmamasita"}, "publisher": {"@type": "Organization", "name": "Debrid Media Manager", "url": "https://debridmediamanager.com/", "logo": "https://debridmediamanager.com/android-chrome-512x512.png"}, "isPartOf": {"@id": "https://notes.debridmediamanager.com/#website"}, "datePublished": "2026-09-10", "dateModified": "2026-09-18"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Руководства по DMM, zurg и rex", "item": "https://notes.debridmediamanager.com/ru/"}, {"@type": "ListItem", "position": 2, "name": "Документация zurg: debrid и Usenet в одной папке", "item": "https://notes.debridmediamanager.com/ru/zurg/"}, {"@type": "ListItem", "position": 3, "name": "внутреннее устройство zurg", "item": "https://notes.debridmediamanager.com/ru/zurg/internals/"}, {"@type": "ListItem", "position": 4, "name": "Именование в zurg", "item": "https://notes.debridmediamanager.com/ru/zurg/internals/naming/"}]}]}</script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -444,11 +454,11 @@
                 <doc-page-actions></doc-page-actions>
 
                 <!-- Page content  -->
-<h1 id="zurg-naming">zurg naming</h1>
+<h1 id="zurg-naming">Именование в zurg</h1>
 <p>Почти все имена, которые показывает zurg, вычисляются на лету и нигде не хранятся. Имя папки релиза, имя файла внутри неё и имя на диске у записи кэша вычисляются заново из торрента при каждом обращении. Ничего не записывается и не читается обратно, потому что сохранённое имя — это ещё одна вещь, которую нужно держать в соответствии с библиотекой, а именно это и ломают ремонт или повторное разрешение NZB.</p>
 <p>Исключение — переименование, которое запросил оператор. Оно сохраняется в самом релизе и важнее всех правил вычисления ниже. Правила описаны в разделе 9, а версия для пользователей — в руководстве по переименованию. Всё остальное на этой странице описывает имя, которое релиз получает, когда переименование не задано.</p>
 <p>Из этого сразу следует одно важное последствие, поскольку оно является источником большинства неожиданностей для всего, что интегрируется с zurg: папка может поменять имя, хотя ничего её не «переименовывало». Входные данные изменились, значит изменился и результат.</p>
-<p>Этот файл содержит правила, а не пороговые значения. Если правило определяется эвристикой, документ называет функцию, которая её определяет, и на этом останавливается. Эти эвристики подобраны по реальным релизам и меняются, поэтому копирование их сюда создало бы ещё одну вещь, которую нужно держать в соответствии. Ссылки на код указаны относительно пакета.</p>
+<p>Этот файл содержит правила, а не пороговые значения. Если правило определяется эвристикой, документ называет функцию, которая его определяет, и на этом останавливается. Эти эвристики подобраны по реальным релизам и меняются, поэтому копирование их сюда создало бы ещё одну вещь, которую нужно держать в соответствии. Ссылки на код указаны относительно пакета.</p>
 <h2 id="1-the-release-folder-name">1. Имя папки релиза</h2>
 <p><code translate="no" v-pre>internal/torrent/key.go</code>, GetKey / GetKey_Original</p>
 <p>Папка внутри <code translate="no" v-pre>__all__/</code>, имя файла <code translate="no" v-pre>.zurgtorrent</code>, ключ, через который идёт каждый поиск, и то, что zurg называет &quot;access key&quot;, — это одна и та же строка. Она определяется в таком порядке, и побеждает первое совпадение:</p>
@@ -499,7 +509,7 @@
 </retype-table>
 <p><code translate="no" v-pre>retain_rd_torrent_name</code> проверяется первым и полностью перекрывает <code translate="no" v-pre>retain_folder_name_extension</code>. Второй работает только там, где Name содержит OriginalName как подстроку; если не содержит, обрезка всё равно происходит.</p>
 <p>Обрезка — это <code translate="no" v-pre>strings.TrimSuffix</code>, вызванный дважды, то есть три правила в одном. Отрезаются только <code translate="no" v-pre>.mp4</code> и <code translate="no" v-pre>.mkv</code>, так что <code translate="no" v-pre>.avi</code>, <code translate="no" v-pre>.ts</code>, <code translate="no" v-pre>.iso</code> и остальные остаются в имени папки. Регистр важен, поэтому <code translate="no" v-pre>Movie.2019.MKV</code> сохраняет свой <code translate="no" v-pre>.MKV</code>. Два вызова идут последовательно, а не как альтернативы, так что <code translate="no" v-pre>Movie.2019.mkv.mp4</code> становится <code translate="no" v-pre>Movie.2019</code>. Потом может быть добавлен суффикс — см. раздел 4. Результат — один компонент пути, он никогда не разбивается по <code translate="no" v-pre>/</code>.</p>
-<p>УСТАРЕЛО. <code translate="no" v-pre>retain_folder_name_extension</code> и <code translate="no" v-pre>retain_rd_torrent_name</code> устарели и будут удалены. Пока что поведение не меняется, но при установке любого из них при запуске пишется предупреждение. Оба привязывают библиотеку к Name, а аккаунт переписывает его под zurg (раздел 2). Значения по умолчанию привязывают её к тому, что объявил сам торрент, и аккаунт этого не трогает. На инстансе, который стоит перед Sonarr или Radarr (то есть с блоком <code translate="no" v-pre>sabnzbd:</code> или <code translate="no" v-pre>qbittorrent:</code>), значения по умолчанию — единственно правильные, потому что ключ доступа, который меняется после импорта, теряет релиз. <code translate="no" v-pre>ignore_renames</code> не устарел.</p>
+<p>УСТАРЕЛО. <code translate="no" v-pre>retain_folder_name_extension</code> и <code translate="no" v-pre>retain_rd_torrent_name</code> устарели и будут удалены. Пока что поведение не меняется, но при установке любого из них при запуске пишется предупреждение. Оба привязывают библиотеку к Name, а аккаунт переписывает его за спиной у zurg (раздел 2). Значения по умолчанию привязывают её к тому, что объявил сам торрент, и аккаунт этого не трогает. На инстансе, который стоит перед Sonarr или Radarr (то есть с блоком <code translate="no" v-pre>sabnzbd:</code> или <code translate="no" v-pre>qbittorrent:</code>), значения по умолчанию — единственно правильные, потому что ключ доступа, который меняется после импорта, теряет релиз. <code translate="no" v-pre>ignore_renames</code> не устарел.</p>
 <h2 id="2-where-name-and-originalname-come-from">2. Откуда берутся Name и OriginalName</h2>
 <p>Real-Debrid   <code translate="no" v-pre>internal/realdebrid/types.go</code>
 Name = <code translate="no" v-pre>filename</code>, OriginalName = <code translate="no" v-pre>original_filename</code></p>
@@ -510,7 +520,7 @@ Name = <code translate="no" v-pre>name</code>. OriginalName = единствен
 которого используется его собственное имя.</p>
 <p>AllDebrid     <code translate="no" v-pre>internal/alldebrid/types.go</code>, originalName
 То же правило, что и у TorBox, применяется к плоскому списку
-файлов, а если его нет, берётся <code translate="no" v-pre>filename</code> из magnet.</p>
+файлов, а в качестве запасного варианта берётся <code translate="no" v-pre>filename</code> из magnet.</p>
 <p>NZB           <code translate="no" v-pre>internal/nzb/provider.go</code>
 Name и OriginalName оба равны releaseName, а Hash торрента
 является id релиза. Раздел 3.</p>
@@ -534,7 +544,7 @@ Name и OriginalName оба равны releaseName, а Hash торрента
 <h2 id="3-nzb-release-naming">3. Именование релизов NZB</h2>
 <p><code translate="no" v-pre>internal/nzb/provider.go</code>, releaseName; <code translate="no" v-pre>internal/nzb/parse.go</code></p>
 <p>Id релиза, который также является его Hash, это <code translate="no" v-pre>hex(sha1(lowercase(nzb filename)))</code>
-— то есть считается от имени файла, а не от содержимого. Поэтому повторное сохранение NZB не отвязывает торрент, построенный из него. Имя папки — это FILENAME без расширения, если только основа имени не похожа на хеш или не превращается в пустую строку после sanitize. В таком случае используется имя из метаданных <code translate="no" v-pre>&lt;head&gt;</code> самого NZB. Приоритет у имени файла, потому что это имя, которое написал индексатор, которое сохранил загрузчик и по которому автоматизация ищет релиз. Индексаторы же часто перепостят релизы, и в блоке метаданных у них может оказаться другая тема. <code translate="no" v-pre>stemLooksJunk</code>, <code translate="no" v-pre>looksLikeHash</code> и <code translate="no" v-pre>sanitizeReleaseName</code> в <code translate="no" v-pre>internal/nzb/parse.go</code> решают все три вопроса. Относись к ним как к чёрному ящику.</p>
+— то есть считается от имени файла, а не от содержимого. Поэтому повторное сохранение NZB не отвязывает торрент, построенный из него. Имя папки — это FILENAME без расширения, если только основа имени не похожа на хеш или не превращается в пустую строку после очистки. В таком случае используется имя из метаданных <code translate="no" v-pre>&lt;head&gt;</code> самого NZB. Приоритет у имени файла, потому что это имя, которое написал индексатор, которое сохранил загрузчик и по которому автоматизация ищет релиз. Индексаторы же часто перепостят релизы, и в блоке метаданных у них может оказаться другая тема. <code translate="no" v-pre>stemLooksJunk</code>, <code translate="no" v-pre>looksLikeHash</code> и <code translate="no" v-pre>sanitizeReleaseName</code> в <code translate="no" v-pre>internal/nzb/parse.go</code> решают все три вопроса. Относись к ним как к чёрному ящику.</p>
 <h2 id="4-the-three-name-suffixes">4. Три суффикса в именах</h2>
 <p>Существует три формата суффиксов. Они не связаны между собой.</p>
 <p><code translate="no" v-pre> {xxxxxx}</code>   У папки релиза, когда два РАЗНЫХ релиза имеют одно имя:
@@ -549,7 +559,7 @@ Name и OriginalName оба равны releaseName, а Hash торрента
 <p><code translate="no" v-pre> (tag).ext</code>  У ФАЙЛА, чьё базовое имя повторяется внутри одного релиза, так как zurg
 сплющивает дерево торрента в одну папку. Тег — это директория,
 которая уже отличает конфликтующие файлы друг от друга: самый
-короткий компонент пути, отличающийся в пределах группы, а если
+верхний (наименее глубокий) компонент пути, отличающийся в пределах группы, а если
 такого нет, то шесть hex-символов sha1 от пути файла. Какая глубина
 подходит и что компонент может переносить в имя файла, определяют
 <code translate="no" v-pre>dupeTags</code> и <code translate="no" v-pre>sanitizeTag</code> в <code translate="no" v-pre>internal/torrent/dupenames.go</code>;
@@ -649,7 +659,7 @@ int__all__       внутренний индекс хешей</code></pre>
                     <ul class="flex flex-wrap items-center text-sm">
                     </ul>
                 </div>
-                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2027. All rights reserved.</p></div>
             </footer>
         </div>
     </div>

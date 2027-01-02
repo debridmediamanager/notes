@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/zh">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023371476">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165192619">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852023371476" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852165192619" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023371476" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165192619" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023371476" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852023371476" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165192619" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165192619" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -83,7 +83,17 @@
       }
       .font-body { font-family: var(--font-sans); }
       /* Retype sets inline code inline-flex, so a long path or URL cannot wrap and widens the page on a phone. */
-      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code { overflow-wrap: anywhere; }
+      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code, strong > code, em > code, a > code { overflow-wrap: anywhere; }
+      /* Just above Retype's two sidebar breakpoints the links push search and the theme switch off the screen. */
+      @media (min-width: 960px) and (max-width: 1360px) {
+        #retype-header-nav > ul { padding-left: 1.25rem; }
+        #retype-header-nav > ul > li { margin-right: 0.75rem; }
+      }
+      @media (min-width: 960px) and (max-width: 1120px) {
+        #retype-branding-label { display: none; }
+        #retype-header-nav > ul { padding-left: 0.5rem; }
+        #retype-header-nav > ul > li { margin-right: 0.5rem; }
+      }
       @media (max-width: 767px) {
         /* The "notes" label pushes the header past a phone's width. */
         #retype-branding-label { display: none; }
@@ -670,7 +680,7 @@ make integration-test</code></pre>
 <p>下面两种故障是在 2026-08-23 诊断的，当时 <code translate="no" v-pre>macmini</code> 上的 zurg 以每 10 分钟一次的频率在这个账号上运行修复。该实例已于 2026-08-29 停止，且没有任何进程在监管它；而 zen 的运行使用 <code translate="no" v-pre>enable_repair: false</code>。因此截至 2026-09-01，两种故障都没有正在产生的来源。只要这个账号上任何地方重新开启修复，它们就会立刻再次出现，所以下面的串行化要求依然有效。</p>
 <p>在六个脚本中有四个在被测构建版本<em>和</em>其基线版本上都失败之后，这对一次运行的影响如下：</p>
 <ul>
-<li><strong>测试夹具始终不出现。</strong> Real-Debrid 会按链接对下载 ID 去重，删除 downloads 行会让所有持有该代码的人都失效。另一个实例的清理操作会撤销本次运行刚刚解析出的代码，本次运行的验证返回 <code translate="no" v-pre>404 invalid_download_code</code>，zurg 便把该文件标记为损坏。损坏的种子会在所有列表中被隐藏。随后测试会输出 <code translate="no" v-pre>zurg serves the fixture over HTTP but it never appeared under .../mnt/movies within 180s</code>，这看起来像是挂载或 dircache 的 bug，但两者都不是。</li>
+<li><strong>测试夹具始终不出现。</strong> Real-Debrid 会按链接对下载 ID 去重，删除 downloads 行会为所有持有该代码的人撤销该代码。另一个实例的清理操作会撤销本次运行刚刚解析出的代码，本次运行的验证返回 <code translate="no" v-pre>404 invalid_download_code</code>，zurg 便把该文件标记为损坏。损坏的种子会在所有列表中被隐藏。随后测试会输出 <code translate="no" v-pre>zurg serves the fixture over HTTP but it never appeared under .../mnt/movies within 180s</code>，这看起来像是挂载或 dircache 的 bug，但两者都不是。</li>
 <li><strong>删除被撤销。</strong> 一个执行修复的实例会把本次运行刚刚删除的种子重新添加回来，于是 <code translate="no" v-pre>refresh never dropped &lt;hash&gt; after it was deleted from the account</code> 失败，而此时库本身报告的是真实情况。</li>
 </ul>
 <p>受影响最大的是删除和修复相关的断言。在归咎于某个改动之前，请先阅读下面描述的故障上下文。如果一次运行必须是干净的，请先停止其他实例的修复。</p>
@@ -709,7 +719,7 @@ make integration-test</code></pre>
 <h3 id="runtime">运行时长</h3>
 <p>第一次对某个工作目录运行时，会进行一次冷启动的库扫描：每个种子调用一次 info，再做一次链接校验，速度受账户 API 配额限制。账户上有几千个种子时，这一步要花几十分钟。这个账户在 2026-08-29 有 3,361 个种子，结果持续出现 <code translate="no" v-pre>code=34</code>，一个脚本大约要跑 20 分钟。工作目录会在两次运行之间保留三类缓存，后续运行就能跳过这一步：<code translate="no" v-pre>info/</code>、<code translate="no" v-pre>linkcache/</code> 和网络测试结果。如果想强制走冷启动流程，删除工作目录即可。</p>
 <p><code translate="no" v-pre>linkcache/</code> 由 <code translate="no" v-pre>internal/debrid.LinkCache</code> 持久化，每个 provider 实例一个文件。省下那 20 分钟的主要就是它。某个种子第一次出现时，会解析其中一个链接来验证，缓存为空时，每个种子要调用一次 <code translate="no" v-pre>unrestrict/link</code>；缓存热的时候，这一步不用调用。不过收益受缓存 4h TTL 限制，第二天重新运行测试套件时又是冷启动，所以它加快的是迭代速度，而不是第一次运行。</p>
-<p><code translate="no" v-pre>info/</code> 和 <code translate="no" v-pre>linkcache/</code> 都包含链接相关的数据，共享同一账户的其他实例可能会撤销其中的代码。<code translate="no" v-pre>.zurginfo</code> 是原样保存的 <code translate="no" v-pre>TorrentInfo</code>，因此会带有种子的 Real-Debrid <code translate="no" v-pre>/d/</code> 代码；<code translate="no" v-pre>linkcache/</code> 则保存这些代码解析后的结果。两者仍然都会保留。重建它们正是耗时几十分钟的原因。被撤销的条目也不算错误答案：验证时会得到 <code translate="no" v-pre>404 invalid_download_code</code>，zurg 会让该条目失效并重新生成，所以只有被撤销的条目需要额外调用一次。每次运行都可能会遇到一些，加速效果会随数量变化。</p>
+<p><code translate="no" v-pre>info/</code> 和 <code translate="no" v-pre>linkcache/</code> 都包含链接相关的数据，共享同一账户的其他实例可能会撤销其中的代码。<code translate="no" v-pre>.zurginfo</code> 是原样保存的 <code translate="no" v-pre>TorrentInfo</code>，因此会带有种子的 Real-Debrid <code translate="no" v-pre>/d/</code> 代码；<code translate="no" v-pre>linkcache/</code> 则保存这些代码解析后的结果。两者仍然都会保留。重建它们正是耗时几十分钟的原因。被撤销的条目也不算错误答案：验证时会得到 <code translate="no" v-pre>404 invalid_download_code</code>，zurg 会让该条目失效并重新生成，所以只有被撤销的条目需要额外调用一次。每次运行都会遇到一些，加速效果会随数量变化。</p>
 <p>测试夹具的范围还要更窄。<code translate="no" v-pre>clean_state_for_hash</code> 会删除哈希匹配的 <code translate="no" v-pre>info/</code> 条目，所以它的链接列表总会从账户重新获取。<code translate="no" v-pre>linkcache/</code> 是按链接而不是按哈希建立索引的，不会按夹具清理，因此其中某个链接的<em>解析结果</em>仍可能来自之前的运行。这里的任何断言都不依赖这一点，因为测试夹具验证的是刷新、路由、挂载和修复；如果某个解析结果已过期，验证会失败，并在任何测试看到它之前重新生成。</p>
 <h3 id="refreshrepair-integration-test">刷新/修复集成测试</h3>
 <div id="refreshrepair-integration-test-code-1" class="codeblock-wrapper"><doc-codeblock>
@@ -717,8 +727,8 @@ make integration-test</code></pre>
 </doc-codeblock></div>
 <p>在测试用的配置里，自动修复保持关闭。两个明确的 <code translate="no" v-pre>/manage/{hash}/repair</code> 请求会绕过这个设置，修复各自的测试数据。
 如果开启无人值守修复，还会扫描并改动共享账号里不相关的条目，消耗断言需要的 API 额度。
-<code translate="no" v-pre>refresh_repair_config_test.sh</code> 会检查生成的配置，不会产生任何 provider 流量。它使用的是 2026-09-10 那次失败中捕获的、已脱敏的测试输入。</p>
-<retype-table copy-text="| Scenario | Description |
+<code translate="no" v-pre>refresh_repair_config_test.sh</code> 会检查生成的配置，不会产生任何 服务商流量。它使用的是 2026-09-10 那次失败中捕获的、已脱敏的测试输入。</p>
+<retype-table copy-text="| 场景 | 说明 |
 |----------|-------------|
 | 1. 自动刷新（添加） | 通过 RD API 添加一个种子，然后等待刷新循环发现它。不能重启，否则测的就是冷加载路径了 |
 | 2. 目录分配与路由 | 验证文件会出现在 HTTP/DAV 虚拟目录里 |
@@ -730,8 +740,8 @@ make integration-test</code></pre>
 <table class="comfortable">
 <thead>
 <tr>
-<th>Scenario</th>
-<th>Description</th>
+<th>场景</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody>
@@ -987,7 +997,7 @@ make nzb-bench-test</code></pre>
 | `Obfuscated.nzb` | 同一部电影被拆成七个文件，文件名为 `&lt;hex&gt; [n/7] yEnc`，真实名称只能从 PAR2 索引中恢复 | 命名检查：必须以真实的 `.mkv` 文件名、正确的大小列出，并且不能看到任何 `.par2` 文件 |
 | `FatherBrown.nzb` | 一个 11 卷的 RAR，包含一集剧集、一个 `Sample/` 目录和一个 nfo | 压缩包读取器：文件夹结构必须保留，压缩包内部的读取有自己的吞吐量数字（`rar_read_MBps`，每轮一次读取） |
 | `WrongTurn3.nzb.gz` | 一个 58 GB 的 stored 7z，分为 54 卷，每卷 1 GiB（最后一卷较小），另外还有七个 PAR2 文件，是一个完整的 UHD BluRay 目录树。因为 NZB 原文有 7 MB，所以使用 gzip 压缩 | 分卷 7z 读取器：分卷必须先拼接起来，并在列出任何内容之前读取最后一卷末尾的文件头。计时的正是这个列出过程（`sevenzip_list_s`，每轮从清空的布局开始测一次）。随后，57.6 GB 的正片流必须在 8 GiB 位置返回 16 MiB，并且 md5 与记录的一致。这是正确性检查，不是计时检查。这里没有吞吐量数字，因为这个发布的每个分卷在该服务商上都缺失约五分之一的文章，计时读取测到的其实是空洞探测的耗时 |
-| `NestedRar.nzb` | 一个两张光盘的 XviD 重新发布：一个外层 RAR5 分卷集，其成员是另外两个 RAR 集的分卷，分别位于 `CD1/` 和 `CD2/` 中，另外还有一个 `Sample/` 片段和一个 nfo | 嵌套压缩包读取器：两个内层集合都必须被打开。扁平测试会拒绝两个可比较的集合，而发布者的目录结构正是用来区分它们的。两部电影都必须按真实大小列出，并且各自有自己的吞吐量数字（`nested_read_MBps`，每轮一次读取） |">
+| `NestedRar.nzb` | 一个两张光盘的 XviD 重新发布：一个外层 RAR5 分卷集，其成员是另外两个 RAR 集的分卷，分别位于 `CD1/` 和 `CD2/` 中，另外还有一个 `Sample/` 片段和一个 nfo | 嵌套压缩包读取器：两个内层集合都必须被打开。扁平测试会拒绝两个可比较的集合，而发布者的目录结构正是用来将它们分组的。两部电影都必须按真实大小列出，并且各自有自己的吞吐量数字（`nested_read_MBps`，每轮一次读取） |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1026,7 +1036,7 @@ make nzb-bench-test</code></pre>
 <tr>
 <td><code translate="no" v-pre>NestedRar.nzb</code></td>
 <td>一个两张光盘的 XviD 重新发布：一个外层 RAR5 分卷集，其成员是另外两个 RAR 集的分卷，分别位于 <code translate="no" v-pre>CD1/</code> 和 <code translate="no" v-pre>CD2/</code> 中，另外还有一个 <code translate="no" v-pre>Sample/</code> 片段和一个 nfo</td>
-<td>嵌套压缩包读取器：两个内层集合都必须被打开。扁平测试会拒绝两个可比较的集合，而发布者的目录结构正是用来区分它们的。两部电影都必须按真实大小列出，并且各自有自己的吞吐量数字（<code translate="no" v-pre>nested_read_MBps</code>，每轮一次读取）</td>
+<td>嵌套压缩包读取器：两个内层集合都必须被打开。扁平测试会拒绝两个可比较的集合，而发布者的目录结构正是用来将它们分组的。两部电影都必须按真实大小列出，并且各自有自己的吞吐量数字（<code translate="no" v-pre>nested_read_MBps</code>，每轮一次读取）</td>
 </tr>
 </tbody>
 </table>
@@ -1154,7 +1164,7 @@ make nzb-bench-test</code></pre>
 <li>运行 Usenet 基准测试需要：一个新闻服务账号，以及 Go、<code translate="no" v-pre>git</code>、<code translate="no" v-pre>tar</code> 和 <code translate="no" v-pre>make</code>。它会基于某个 nightly 标签的 <code translate="no" v-pre>git archive</code> 来构建基线。</li>
 </ul>
 <h3 id="give-the-benchmark-its-own-news-account">为基准测试单独准备一个Usenet 新闻服务器账号</h3>
-<p>连接配额属于<strong>账户</strong>，而不属于某个进程。如果让基准测试指向生产实例已经在用的账户，两者就会共同占用这份配额。这时服务器会拒绝<em>更早建立的</em>连接，也就是生产实例的连接，而生产实例完全不知道是基准测试造成了这个问题。</p>
+<p>连接配额属于<strong>账户</strong>，而不属于某个进程。如果让基准测试指向生产实例已经在用的账户，两者加起来就会超出套餐的配额。这时服务器会拒绝<em>更早建立的</em>连接，也就是生产实例的连接，而生产实例完全不知道是基准测试造成了这个问题。</p>
 <p>所以，基准测试只在没有其他选择时才会借用 <code translate="no" v-pre>CONFIG_PATH</code> 中的账户，并且<strong>拒绝借用在本机上已经有连接打开的账户</strong>。最好在 <code translate="no" v-pre>~/.config/zurg/bench-account.env</code> 中为它配置一个专用账户：</p>
 <div id="give-the-benchmark-its-own-news-account-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">BENCH_NNTP_HOST=news.example.net
@@ -1204,7 +1214,7 @@ BENCH_NNTP_CONNECTIONS=25</code></pre>
                     <ul class="flex flex-wrap items-center text-sm">
                     </ul>
                 </div>
-                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2027. All rights reserved.</p></div>
             </footer>
         </div>
     </div>

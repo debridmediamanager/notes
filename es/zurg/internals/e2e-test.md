@@ -21,7 +21,7 @@ PLEX_URL="http://your-plex:32400" PLEX_TOKEN="your-token" ./scripts/plex-e2e-tes
 
 ### Qué prueba {#what-it-tests}
 
-| Step | Description |
+| Paso | Descripción |
 |------|-------------|
 | 1 | Encuentra la biblioteca de Películas mediante la API de Plex |
 | 2 | Obtén el número total de películas |
@@ -143,7 +143,7 @@ Un bloqueo que deja una ejecución matada se recupera automáticamente: el direc
 
 ### Tiempo de ejecución {#runtime}
 
-La primera ejecución contra un directorio de trabajo dado paga un escaneo de biblioteca en frío: una llamada info y una verificación de enlace por cada torrent, al ritmo que marque el presupuesto de API de la cuenta. En una cuenta de unos pocos miles de torrents eso son decenas de minutos. Esta cuenta tenía 3,361 torrents el 2026-08-29, suficiente para provocar `code=34` sostenido y tardar unos veinte minutos en un script. El directorio de trabajo guarda tres cachés entre ejecuciones para que las siguientes las salten: `info/`, `linkcache/` y los resultados de las pruebas de red. Borra el directorio de trabajo para forzar la ruta en frío.
+La primera ejecución contra un directorio de trabajo dado paga un escaneo de biblioteca en frío: una llamada info y una verificación de enlace por cada torrent, al ritmo que marque el presupuesto de API de la cuenta. En una cuenta de unos pocos miles de torrents eso son decenas de minutos. Esta cuenta tenía 3,361 torrents el 2026-08-29, suficiente para provocar `code=34` sostenido y tardar unos veinte minutos en un script. El directorio de trabajo guarda tres cachés entre ejecuciones para que las siguientes se salten ese escaneo: `info/`, `linkcache/` y los resultados de las pruebas de red. Borra el directorio de trabajo para forzar la ruta en frío.
 
 `linkcache/` es lo que persiste `internal/debrid.LinkCache`, un archivo por instancia de proveedor. Es la mitad que elimina los veinte minutos: la primera vez que se ve un torrent se resuelve uno de sus enlaces para verificarlo. Eso equivale a una llamada `unrestrict/link` por torrent con la caché vacía, y es gratis con una caché caliente. El beneficio está acotado por el TTL de 4h de la caché: una re-ejecución de la suite al día siguiente vuelve a estar en frío. Así que acorta la iteración, no una primera ejecución.
 
@@ -159,7 +159,7 @@ Un fixture es todavía más estrecho: `clean_state_for_hash` borra las entradas 
 
 La reparación automática sigue desactivada en la config de scratch. Las dos peticiones explícitas a `/manage/{hash}/repair` se saltan esa opción y reparan sus fixtures.
 Activar la reparación desatendida también escanearía y cambiaría entradas no relacionadas de la cuenta compartida, gastando el cupo de la API que necesitan las aserciones.
-`refresh_repair_config_test.sh` comprueba la config generada sin tráfico al proveedor, usando la entrada de scratch redactada capturada en el fallo del 2026-09-10.
+`refresh_repair_config_test.sh` comprueba la config generada sin tráfico al proveedor, usando la entrada de scratch anonimizada capturada en el fallo del 2026-09-10.
 
 | Escenario | Descripción |
 |-----------|-------------|
@@ -172,13 +172,13 @@ Activar la reparación desatendida también escanearía y cambiaría entradas no
 
 #### Variables de entorno {#environment-variables}
 
-| Variable | Default | Description |
+| Variable | Valor predeterminado | Descripción |
 |----------|---------|-------------|
 | `PORT` | `12345` | Puerto para la instancia de prueba de zurg |
 | `CONFIG_PATH` | `config.yml` | Config de la que tomar las credenciales: el `token` del proveedor `realdebrid` y los `username`/`password` de nivel superior |
-| `TEST_HASH` | *(built-in)* | Hash del torrent para las pruebas de refresh |
-| `REPAIR_TEST_HASH` | *(built-in)* | Hash del torrent con piezas rotas para las pruebas de repair |
-| `VERIFY_TEST_HASH` | *(built-in)* | Hash del torrent para las pruebas de verificación de repair |
+| `TEST_HASH` | *(integrado)* | Hash del torrent para las pruebas de refresh |
+| `REPAIR_TEST_HASH` | *(integrado)* | Hash del torrent con piezas rotas para las pruebas de repair |
+| `VERIFY_TEST_HASH` | *(integrado)* | Hash del torrent para las pruebas de verificación de repair |
 | `READY_TIMEOUT` | `120` | Segundos a esperar a que zurg esté listo |
 | `INITIAL_SCAN_TIMEOUT` | `3600` | Segundos a esperar la primera pasada completa de refresh |
 | `REFRESH_TIMEOUT` | `120` | Segundos a esperar a que un refresh detecte una adición o una eliminación |
@@ -216,7 +216,7 @@ Ejecuta zurg dos veces: el primer inicio debe hacer el barrido de latencia y esc
 
 Recorre el mismo camino que sigue un reproductor de verdad: FUSE → HTTP de zurg → Real-Debrid:
 
-| Step | Assertion |
+| Paso | Comprobación |
 |------|-----------|
 | 2 | zurg levanta su propio montaje y registra `Mount verification successful` |
 | 3 | los directorios configurados se ven en la raíz del montaje |
@@ -330,7 +330,7 @@ La configuración tiene que ser la tuya: la que genera el wrapper incluye la con
 
 Un límite de conexiones pertenece a la **cuenta**, no a un proceso. Si apuntas el
 benchmark a la cuenta en la que ya está una instancia de producción, ambos
-usan el plan juntos, y en ese momento el servidor rechaza al titular *más
+superan juntos el límite del plan, y en ese momento el servidor rechaza al titular *más
 antiguo* de la conexión: producción, que no sabe nada del benchmark que lo
 causó.
 

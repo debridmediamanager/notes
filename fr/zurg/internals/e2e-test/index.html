@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/fr">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023324078">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165102619">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852023324078" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852165102619" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023324078" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165102619" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023324078" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852023324078" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165102619" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165102619" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -83,7 +83,17 @@
       }
       .font-body { font-family: var(--font-sans); }
       /* Retype sets inline code inline-flex, so a long path or URL cannot wrap and widens the page on a phone. */
-      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code { overflow-wrap: anywhere; }
+      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code, strong > code, em > code, a > code { overflow-wrap: anywhere; }
+      /* Just above Retype's two sidebar breakpoints the links push search and the theme switch off the screen. */
+      @media (min-width: 960px) and (max-width: 1360px) {
+        #retype-header-nav > ul { padding-left: 1.25rem; }
+        #retype-header-nav > ul > li { margin-right: 0.75rem; }
+      }
+      @media (min-width: 960px) and (max-width: 1120px) {
+        #retype-branding-label { display: none; }
+        #retype-header-nav > ul { padding-left: 0.5rem; }
+        #retype-header-nav > ul > li { margin-right: 0.5rem; }
+      }
       @media (max-width: 767px) {
         /* The "notes" label pushes the header past a phone's width. */
         #retype-branding-label { display: none; }
@@ -1036,7 +1046,7 @@ make nzb-bench-test</code></pre>
 </table>
 </div>
 </retype-table>
-<p><strong>Un compte, une instance.</strong> Un second zurg sur un compte de news se dispute avec le premier le quota de connexions, et le serveur refuse la <em>plus ancienne</em>. Sur <code translate="no" v-pre>fun</code>, le <code translate="no" v-pre>zurg-usenet</code> de production occupe toutes les connexions que le forfait du compte permet, donc le benchmark tourne à 10 (<code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code>). Un refus <code translate="no" v-pre>Too many connections</code> est signalé comme un <strong>skip, pas comme un échec</strong>. Il en va de même pour un serveur injoignable ou un <code translate="no" v-pre>AUTHINFO</code> rejeté : l&#x27;environnement n&#x27;a pas pu répondre à la question, donc le test le dit au lieu d&#x27;accuser le build.</p>
+<p><strong>Un compte, une instance.</strong> Un second zurg sur un compte de news se dispute avec le premier le quota de connexions, et le serveur refuse le <em>plus ancien</em>. Sur <code translate="no" v-pre>fun</code>, le <code translate="no" v-pre>zurg-usenet</code> de production occupe toutes les connexions que le forfait du compte permet, donc le benchmark tourne à 10 (<code translate="no" v-pre>BENCH_NNTP_CONNECTIONS</code>). Un refus <code translate="no" v-pre>Too many connections</code> est signalé comme un <strong>skip, pas comme un échec</strong>. Il en va de même pour un serveur injoignable ou un <code translate="no" v-pre>AUTHINFO</code> rejeté : l&#x27;environnement n&#x27;a pas pu répondre à la question, donc le test le dit au lieu d&#x27;accuser le build.</p>
 <p>Environ 15 à 20 minutes avec les quatre répétitions par défaut, plus quelques minutes ponctuelles la première fois que la référence doit être compilée.</p>
 <retype-table copy-text="| Variable | Défaut | Description |
 |----------|---------|-------------|
@@ -1176,7 +1186,7 @@ il construit sa référence à partir d&#x27;un <code translate="no" v-pre>git a
 </li>
 </ul>
 <h3 id="give-the-benchmark-its-own-news-account">Donner au benchmark son propre compte news</h3>
-<p>Une allocation de connexions appartient au <strong>compte</strong>, pas à un processus. Si tu diriges le benchmark vers le compte sur lequel une instance de production est déjà connectée, les deux se partagent le forfait, et le serveur refuse alors le détenteur de connexion le plus ancien : la production, qui ne sait rien du benchmark à l&#x27;origine du problème.</p>
+<p>Une allocation de connexions appartient au <strong>compte</strong>, pas à un processus. Si tu diriges le benchmark vers le compte sur lequel une instance de production est déjà connectée, les deux dépassent ensemble le forfait, et le serveur refuse alors le détenteur de connexion le plus ancien : la production, qui ne sait rien du benchmark à l&#x27;origine du problème.</p>
 <p>Le benchmark n&#x27;emprunte donc <code translate="no" v-pre>CONFIG_PATH</code> qu&#x27;en dernier recours, et <strong>refuse d&#x27;emprunter un compte qui a déjà des connexions ouvertes sur cette machine</strong>. Donne-lui un compte à lui dans <code translate="no" v-pre>~/.config/zurg/bench-account.env</code> :</p>
 <div id="give-the-benchmark-its-own-news-account-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">BENCH_NNTP_HOST=news.example.net
@@ -1226,7 +1236,7 @@ BENCH_NNTP_CONNECTIONS=25</code></pre>
                     <ul class="flex flex-wrap items-center text-sm">
                     </ul>
                 </div>
-                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2027. All rights reserved.</p></div>
             </footer>
         </div>
     </div>

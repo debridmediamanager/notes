@@ -1,6 +1,6 @@
 # Pengujian E2E {#e2e-testing}
 
-Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah deployment.
+Tes end-to-end untuk memastikan zurg berjalan dengan benar setelah penerapan.
 
 ## Tes Playback Plex {#plex-playback-test}
 
@@ -172,7 +172,7 @@ Run pertama di work dir yang sama harus melewati cold library scan: satu panggil
 
 `linkcache/` adalah data yang dipersist oleh `internal/debrid.LinkCache`, satu file per instance provider. Bagian inilah yang menghemat dua puluh menit tadi. Saat pertama kali melihat sebuah torrent, zurg me-resolve salah satu link-nya untuk verifikasi. Itu satu panggilan `unrestrict/link` per torrent saat cache kosong, dan gratis saat cache sudah terisi. Manfaatnya dibatasi oleh TTL cache 4 jam. Suite yang dijalankan ulang keesokan harinya akan kembali cold, jadi ini mempercepat iterasi, bukan run pertama.
 
-Baik `info/` maupun `linkcache/` tidak bebas dari link, dan keduanya menyimpan kode yang bisa dicabut oleh instance lain di akun bersama. `.zurginfo` adalah `TorrentInfo` apa adanya, jadi isinya termasuk kode `/d/` Real-Debrid milik torrent, dan `linkcache/` menyimpan hasil resolve kode-kode tersebut. Keduanya tetap dipertahankan. Membangun ulang keduanya yang memakan waktu puluhan menit. Entry yang dicabut bukan jawaban yang salah. Verifikasi akan menerima `404 invalid_download_code`, lalu zurg membuang entry itu dan mint ulang, jadi hanya entry yang dicabut yang butuh panggilan. Akan ada beberapa entry seperti itu di setiap run, dan kecepatannya akan bervariasi tergantung jumlahnya.
+Baik `info/` maupun `linkcache/` tidak bebas dari link, dan keduanya menyimpan kode yang bisa dicabut oleh instance lain di akun bersama. `.zurginfo` adalah `TorrentInfo` apa adanya, jadi isinya termasuk kode `/d/` Real-Debrid milik torrent, dan `linkcache/` menyimpan hasil resolve kode-kode tersebut. Keduanya tetap dipertahankan. Membangun ulang keduanya yang memakan waktu puluhan menit. Entry yang dicabut bukan jawaban yang salah. Verifikasi akan menerima `404 invalid_download_code`, lalu zurg membuang entry itu dan mint ulang, jadi hanya entry yang dicabut yang butuh panggilan. Akan ada beberapa entry seperti itu di setiap run, dan percepatannya akan bervariasi tergantung jumlahnya.
 
 Fixture lebih sempit lagi. `clean_state_for_hash` menghapus entry `info/` yang hash-nya cocok, jadi daftar link-nya selalu diambil ulang dari akun. `linkcache/` diindeks per link, bukan per hash, dan tidak disapu per fixture. Itu berarti *hasil resolve* salah satu link tersebut masih bisa berasal dari run sebelumnya. Hal ini tidak memengaruhi assertion apa pun di sini, karena fixture menguji refresh, routing, mount, dan repair. Resolusi yang sudah basi akan gagal verifikasi dan di-mint ulang sebelum salah satu dari pengujian itu melihatnya.
 
@@ -219,7 +219,7 @@ Mengaktifkan unattended repair juga akan memindai dan mengubah entri yang tidak 
 make force-location-test
 ```
 
-Tidak ikut `make integration-test`. Tes ini dijalankan secara manual. Saat diukur di `fun` pada 2026-08-29, host `nyk` yang dipaksa ternyata me-resolve ke rekaman AAAA, dan download client memakai `tcp4` untuk menghubunginya. Akibatnya, setiap HEAD berakhir dengan `no suitable address found`. Dengan tiga kali percobaan ulang untuk tiap link, pemindaian library yang ditunggu tes ini bisa terus berjalan hampir satu jam sebelum gagal, dan kegagalannya ada di jaringan host, bukan di zurg. Tes ini sebenarnya sudah melewati pengecekan jika sebuah region tidak sehat (lihat di bawah), tetapi pengecekan itu tidak menangani host yang tidak bisa menjangkau region yang *sehat* lewat IPv4.
+Tidak ikut `make integration-test`. Tes ini dijalankan secara manual. Saat diukur di `fun` pada 2026-08-29, host `nyk` yang dipaksa ternyata me-resolve ke rekaman AAAA, dan download client memakai `tcp4` untuk menghubunginya. Akibatnya, setiap HEAD berakhir dengan `no suitable address found`. Dengan tiga kali percobaan ulang untuk tiap link, pemindaian library yang ditunggu tes ini bisa terus berjalan hampir satu jam sebelum gagal, dan kegagalannya ada di jaringan host, bukan di zurg. Tes ini sebenarnya sudah otomatis di-skip jika sebuah region tidak sehat (lihat di bawah), tetapi pengecekan itu tidak menangani host yang tidak bisa menjangkau region yang *sehat* lewat IPv4.
 
 Tes ini menyiapkan cache jaringan yang dikunci ke `LOCATION` (default `nyk`), lalu memastikan bahwa link yang di-resolve lewat endpoint `/strm/` milik zurg mengarahkan ke host download di lokasi tersebut. `MAX_GEO_PROBES` (default `4`) membatasi jumlah geo server yang diperiksa oleh tahap seed.
 
@@ -231,7 +231,7 @@ Dengan `cdn_host_preference` diatur, setiap link yang diverifikasi zurg akan lew
 ./integration/network_test_cache_integration.sh
 ```
 
-Menjalankan zurg dua kali: start pertama harus menjalankan latency sweep dan menulis `data/network_test_results.json`, sedangkan start kedua harus memuat file itu dan tidak menjalankan sweep baru.
+Menjalankan zurg dua kali: saat dijalankan pertama kali, zurg harus menjalankan pengujian latensi dan menulis `data/network_test_results.json`, sedangkan saat dijalankan kedua kali, zurg harus memuat file itu dan tidak menjalankan pengujian baru.
 
 ### Tes Integrasi Rclone Mount {#rclone-mount-integration-test}
 
@@ -298,7 +298,7 @@ Corpus-nya tersimpan di `integration/nzbbench/corpus/`, berisi enam NZB untuk en
 | `ToyStory5Damaged.nzb` | release yang sama, tapi message-id article 21 dirusak sehingga server mana pun menjawab `430` | hole harus terbaca sebagai byte asli atau silence. Selain itu adalah bug correctness. Lalu PAR2 harus memperbaikinya, dan hasil repair harus bertahan setelah restart |
 | `Obfuscated.nzb` | film yang sama, diposting sebagai tujuh file dengan nama `<hex> [n/7] yEnc`. Nama aslinya hanya bisa diambil dari index PAR2 | pemeriksaan penamaan: file harus muncul dengan nama `.mkv` yang asli dan ukuran yang benar, tanpa `.par2` yang terlihat |
 | `FatherBrown.nzb` | RAR 11 volume berisi satu episode, direktori `Sample/`, dan nfo | archive reader: struktur folder harus tetap utuh, dan read di dalam archive punya angka throughput sendiri (`rar_read_MBps`, satu read per rep) |
-| `WrongTurn3.nzb.gz` | 7z stored 58 GB dalam 54 volume masing-masing 1 GiB (yang terakhir lebih kecil) plus tujuh file PAR2, berupa tree UHD BluRay lengkap. Di-gzip karena NZB-nya 7 MB dalam bentuk biasa | split-7z reader: volume harus digabung dan header di ujung volume terakhir harus dibaca sebelum apa pun di-list. Listing itulah yang diukur (`sevenzip_list_s`, satu per rep dari layout yang sudah dibersihkan). Setelah itu, stream fitur 57.6 GB harus membalas 16 MiB pada offset 8 GiB dengan md5 yang tercatat. Ini pemeriksaan correctness, bukan pemeriksaan waktu. Tidak ada angka throughput, karena setiap volume release ini kehilangan sekitar seperlima article-nya di provider ini. Read yang diukur akan lebih banyak mengukur waktu pencarian hole |
+| `WrongTurn3.nzb.gz` | 7z stored 58 GB dalam 54 volume masing-masing 1 GiB (yang terakhir lebih kecil) plus tujuh file PAR2, berupa tree UHD BluRay lengkap. Di-gzip karena NZB-nya 7 MB dalam bentuk biasa | split-7z reader: volume harus digabung dan header di ujung volume terakhir harus dibaca sebelum apa pun di-list. Listing itulah yang diukur (`sevenzip_list_s`, satu per rep dari layout yang sudah dibersihkan). Setelah itu, stream fitur 57.6 GB harus membalas 16 MiB pada offset 8 GiB dengan md5 yang tercatat. Ini pemeriksaan correctness, bukan pemeriksaan waktu. Tidak ada angka throughput, karena setiap volume release ini kehilangan sekitar seperlima article-nya di provider ini. Read yang diukur akan mengukur waktu pencarian hole |
 | `NestedRar.nzb` | repost XviD dua CD: satu set volume RAR5 luar yang member-nya adalah volume dari dua set RAR di dalamnya, di `CD1/` dan `CD2/`, plus klip `Sample/` dan nfo | nested-archive reader: kedua set dalam harus dibuka. Flat test menolak dua set yang bisa dibandingkan, dan direktori dari poster-lah yang mengelompokkannya. Kedua film harus muncul dengan ukuran aslinya dan punya angka throughput sendiri (`nested_read_MBps`, satu read per rep) |
 
 **Satu akun, satu instance.** zurg kedua di akun news akan bersaing dengan yang pertama untuk jatah koneksinya, dan server akan menolak yang *lebih lama*. Di `fun`, `zurg-usenet` produksi memegang semua koneksi yang diizinkan paket akun, jadi benchmark berjalan dengan 10 koneksi (`BENCH_NNTP_CONNECTIONS`). Penolakan `Too many connections` dilaporkan sebagai **skip, bukan kegagalan**. Hal yang sama berlaku untuk server yang tidak bisa dijangkau atau `AUTHINFO` yang ditolak. Lingkungannya memang tidak bisa menjawab pertanyaan itu, jadi test memberi tahu hal tersebut dan tidak menyalahkan build-nya.

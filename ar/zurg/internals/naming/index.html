@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ar">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023295283">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165047478">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,11 +39,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852023295283" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852165047478" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023295283" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165047478" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023295283" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165047478" data-turbo-eval="false" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -82,7 +82,17 @@
       }
       .font-body { font-family: var(--font-sans); }
       /* Retype sets inline code inline-flex, so a long path or URL cannot wrap and widens the page on a phone. */
-      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code { overflow-wrap: anywhere; }
+      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code, strong > code, em > code, a > code { overflow-wrap: anywhere; }
+      /* Just above Retype's two sidebar breakpoints the links push search and the theme switch off the screen. */
+      @media (min-width: 960px) and (max-width: 1360px) {
+        #retype-header-nav > ul { padding-left: 1.25rem; }
+        #retype-header-nav > ul > li { margin-right: 0.75rem; }
+      }
+      @media (min-width: 960px) and (max-width: 1120px) {
+        #retype-branding-label { display: none; }
+        #retype-header-nav > ul { padding-left: 0.5rem; }
+        #retype-header-nav > ul > li { margin-right: 0.5rem; }
+      }
       @media (max-width: 767px) {
         /* The "notes" label pushes the header past a phone's width. */
         #retype-branding-label { display: none; }
@@ -499,7 +509,7 @@
 </retype-table>
 <p>يُفحص <code translate="no" v-pre>retain_rd_torrent_name</code> أولاً، ويحجب <code translate="no" v-pre>retain_folder_name_extension</code> بالكامل. ينطبق الثاني فقط حيث يحتوي Name على OriginalName كجزء من النص؛ وحيث لا يحتويه، يحدث الاقتطاع على أي حال.</p>
 <p>الاقتطاع هو <code translate="no" v-pre>strings.TrimSuffix</code> يُشغَّل مرتين، وهذه ثلاث قواعد في قاعدة واحدة. يُقتطع فقط <code translate="no" v-pre>.mp4</code> و<code translate="no" v-pre>.mkv</code>، فتبقى <code translate="no" v-pre>.avi</code> و<code translate="no" v-pre>.ts</code> و<code translate="no" v-pre>.iso</code> وغيرها في اسم المجلد؛ وهو حساس لحالة الأحرف، لذا يحتفظ <code translate="no" v-pre>Movie.2019.MKV</code> بـ<code translate="no" v-pre>.MKV</code>؛ ويعمل الاقتطاعان بالتتابع لا كبدائل، فيصبح <code translate="no" v-pre>Movie.2019.mkv.mp4</code> هو <code translate="no" v-pre>Movie.2019</code>. وقد يُلحق بعد ذلك لاحقة، انظر القسم 4. والنتيجة مكوِّن مسار واحد، ولا تُقسَّم أبداً على <code translate="no" v-pre>/</code>.</p>
-<p>مُهمَل. <code translate="no" v-pre>retain_folder_name_extension</code> و<code translate="no" v-pre>retain_rd_torrent_name</code> مُهملان وسيُحذفان. السلوك لم يتغير الآن، وضبط أي منهما يسجّل تحذيراً عند بدء التشغيل. كلاهما يربط المكتبة بالاسم Name، الذي يعيد الحساب كتابته تحت zurg (القسم 2)؛ أما الإعدادات الافتراضية فتربطها بما أعلنه الملف نفسه، والحساب لا يمسه. وفي نسخة تقف أمام Sonarr أو Radarr، أي نسخة فيها كتلة <code translate="no" v-pre>sabnzbd:</code> أو <code translate="no" v-pre>qbittorrent:</code>، تكون القيم الافتراضية هي الصحيحة وحدها، لأن مفتاح الوصول الذي يتغير بعد الاستيراد يُفقد الإصدار. أما <code translate="no" v-pre>ignore_renames</code> فليس مُهملاً.</p>
+<p>مُهمَل. <code translate="no" v-pre>retain_folder_name_extension</code> و<code translate="no" v-pre>retain_rd_torrent_name</code> مُهملان وسيُحذفان. السلوك لم يتغير الآن، وضبط أي منهما يسجّل تحذيراً عند بدء التشغيل. كلاهما يربط المكتبة بالاسم Name، الذي يعيد الحساب كتابته تحت zurg (القسم 2)؛ أما الإعدادات الافتراضية فتربطها بما أعلنه التورنت نفسه، والحساب لا يمسه. وفي نسخة تقف أمام Sonarr أو Radarr، أي نسخة فيها كتلة <code translate="no" v-pre>sabnzbd:</code> أو <code translate="no" v-pre>qbittorrent:</code>، تكون القيم الافتراضية هي الصحيحة وحدها، لأن مفتاح الوصول الذي يتغير بعد الاستيراد يُفقد الإصدار. أما <code translate="no" v-pre>ignore_renames</code> فليس مُهملاً.</p>
 <h2 id="2-where-name-and-originalname-come-from">2. من أين تأتي Name و OriginalName</h2>
 <p>Real-Debrid   <code translate="no" v-pre>internal/realdebrid/types.go</code>
 Name = <code translate="no" v-pre>filename</code>, OriginalName = <code translate="no" v-pre>original_filename</code></p>
@@ -514,13 +524,13 @@ Name = <code translate="no" v-pre>name</code>. OriginalName = المجلد ال�
 <p>NZB           <code translate="no" v-pre>internal/nzb/provider.go</code>
 Name وOriginalName كلاهما releaseName، وHash الخاص بالتورنت
 هو معرّف الإصدار. القسم 3.</p>
-<p>لأن خلفيات الديبريد تستخرج OriginalName من المجلد الجذري الخاص بالتورنت نفسه، فإن أي حسابين يحتويان على المحتوى نفسه سينتجان اسم المجلد نفسه.</p>
+<p>لأن خلفيات debrid تستخرج OriginalName من المجلد الجذري الخاص بالتورنت نفسه، فإن أي حسابين يحتويان على المحتوى نفسه سينتجان اسم المجلد نفسه.</p>
 <p>ما يعنيه الحقلان في Real-Debrid، وذلك وفق قياس أُجري بتاريخ 2026-08-27 على حساب تجريبي يضم نحو 84 ألف تورنت، مع أخذ عينة من 252 منها بالقراءة فقط عبر <code translate="no" v-pre>GET /torrents/info</code>:
-<code translate="no" v-pre>original_filename</code> كان في كل الحالات هو الاسم الذي أعلنه التورنت، أي اسم الحزمة أو المجلد، ولم يكن أبدًا اسم ملف واحد. أما <code translate="no" v-pre>filename</code> فليس كذلك. إذ ينهار إلى الاسم الأساسي لملف واحد فقط، ويحدث ذلك بالضبط عندما يُختار ملف واحد من تورنت متعدد الملفات: 90 من أصل 112 تورنتًا من هذا النوع في العينة، مقابل 0 من أصل 34 تورنتًا اختيرت فيها عدة ملفات لكن ليس كلها، و0 من أصل 24 تورنتًا اختيرت كل ملفاته. في حزمة من 221 ملفًا اختيرت فيها حلقة واحدة، قرأ <code translate="no" v-pre>original_filename</code> القيمة <code translate="no" v-pre>Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ</code> بينما قرأ <code translate="no" v-pre>filename</code> القيمة <code translate="no" v-pre>Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv</code>. إذن فالوضع الافتراضي يعطي اسم الحزمة، بينما يعطي <code translate="no" v-pre>retain_rd_torrent_name: true</code> اسم الملف الفردي. ولهذا السبب أُهمل هذا الخيار: فـ<code translate="no" v-pre>filename</code> يتبع حالة الحساب، ومفتاح الوصول لا ينبغي أن يفعل ذلك.</p>
+<code translate="no" v-pre>original_filename</code> كان في كل الحالات هو الاسم الذي أعلنه التورنت، أي اسم الحزمة أو المجلد، ولم يكن أبدًا اسم ملف واحد. أما <code translate="no" v-pre>filename</code> فليس كذلك. إذ ينهار إلى الاسم الأساسي لملف واحد فقط، ويحدث ذلك بالضبط عندما يُختار ملف واحد من تورنت متعدد الملفات: 90 من أصل 112 تورنتًا من هذا النوع في العينة، مقابل 0 من أصل 34 تورنتًا اختيرت فيها عدة ملفات لكن ليس كلها، و0 من أصل 24 تورنتًا اختيرت كل ملفاته. في حزمة من 221 ملفًا اختيرت فيها حلقة واحدة، قرأ <code translate="no" v-pre>original_filename</code> القيمة <code translate="no" v-pre>Marvel Cinematic Universe MCU Collection 2008-2023 1080p jZQ</code> بينما قرأ <code translate="no" v-pre>filename</code> القيمة <code translate="no" v-pre>Spider-Man.No.Way.Home.2021.1080p.BluRay.x264...-NOGRP.mkv</code>. إذن فالوضع الافتراضي يعطي اسم الحزمة، بينما يعطي <code translate="no" v-pre>retain_rd_torrent_name: true</code> اسم الملف الفردي. ولهذا السبب أُهمل هذا الخيار: فـ<code translate="no" v-pre>filename</code> يتبع حالة الحساب، ومفتاح الوصول يجب ألا يفعل ذلك.</p>
 <h2 id="3-nzb-release-naming">3. تسمية إصدارات NZB</h2>
 <p><code translate="no" v-pre>internal/nzb/provider.go</code>, releaseName; <code translate="no" v-pre>internal/nzb/parse.go</code></p>
 <p>معرّف الإصدار، وهو نفسه الـ Hash الخاص به، هو <code translate="no" v-pre>hex(sha1(lowercase(nzb filename)))</code>
-وهو مبني على اسم ملف الـ NZB وليس على محتواه، لذلك إعادة حفظ الملف لا تُفقد التورنت المبني منه. اسم المجلد هو اسم الملف بدون امتداده، إلا إذا كان الجزء الأساسي من الاسم يبدو كـ hash أو يُمسح تماماً بعد التنظيف، وعندها يُستخدم اسم الـ NZB من بيانات <code translate="no" v-pre>&lt;head&gt;</code> الخاصة به. نعتمد اسم الملف لأنه الاسم الذي كتبه الـ indexer، والذي يحفظه برنامج التنزيل، والذي تبحث به الأتمتة عن الإصدار، بينما يعيد الـ indexers نشر الملفات كثيراً مع سطر موضوع مختلف في كتلة البيانات الوصفية. الدوال <code translate="no" v-pre>stemLooksJunk</code> و<code translate="no" v-pre>looksLikeHash</code> و<code translate="no" v-pre>sanitizeReleaseName</code> في <code translate="no" v-pre>internal/nzb/parse.go</code> تحسم الأسئلة الثلاثة، فتعامل معها كصندوق مغلق.</p>
+وهو مبني على اسم ملف الـ NZB وليس على محتواه، لذلك إعادة حفظ الملف لا تُفقد التورنت المبني منه. اسم المجلد هو اسم الملف بدون امتداده، إلا إذا كان الجزء الأساسي من الاسم يبدو كـ hash أو يُمسح تماماً بعد التنظيف، وعندها يُستخدم اسم الـ NZB من بيانات <code translate="no" v-pre>&lt;head&gt;</code> الخاصة به. نعتمد اسم الملف لأنه الاسم الذي كتبه المفهرس، والذي يحفظه برنامج التنزيل، والذي تبحث به الأتمتة عن الإصدار، بينما يعيد المفهرسون نشر الملفات كثيراً مع سطر موضوع مختلف في كتلة البيانات الوصفية. الدوال <code translate="no" v-pre>stemLooksJunk</code> و<code translate="no" v-pre>looksLikeHash</code> و<code translate="no" v-pre>sanitizeReleaseName</code> في <code translate="no" v-pre>internal/nzb/parse.go</code> تحسم الأسئلة الثلاثة، فتعامل معها كصندوق مغلق.</p>
 <h2 id="4-the-three-name-suffixes">4. لاحقات الأسماء الثلاث</h2>
 <p>توجد ثلاث صيغ للاحقات. وهي لا علاقة لبعضها ببعض.</p>
 <p><code translate="no" v-pre> {xxxxxx}</code>   على مجلد الإصدار، عندما يشترك إصداران مختلفان في الاسم:
@@ -531,7 +541,7 @@ Name وOriginalName كلاهما releaseName، وHash الخاص بالتورن�
 تورنت RD ونسخة NZB للإصدار نفسه يُعدّان هنا إصدارين مختلفين،
 لأن الـ hash الخاص بملف NZB هو sha1 لاسم ملفه.</p>
 <p><code translate="no" v-pre> (tag).ext</code>  على ملف يتكرر اسمه الأساسي داخل إصدار واحد، لأن zurg يسطّح شجرة التورنت إلى مجلد واحد.
-الوسم هو المجلد الذي يميّز الملفات المتعارضة أصلاً — أقصر مكوّن مسار متميّز عبر المجموعة —
+الوسم هو المجلد الذي يميّز الملفات المتعارضة أصلاً — أقرب مكوّن مسار إلى الجذر يكون متميّزاً عبر المجموعة —
 وإلا فست خانات سداسية عشرية من sha1 لمسار الملف. أي عمق يُعتمد، وما الذي يمكن أن يحمله
 المكوّن داخل اسم الملف، هما <code translate="no" v-pre>dupeTags</code> و<code translate="no" v-pre>sanitizeTag</code> في <code translate="no" v-pre>internal/torrent/dupenames.go</code>؛
 تعامل معهما كصندوق أسود. المجموعة تضم كل ملف في القائمة، محدداً كان أو غير محدد،
@@ -546,7 +556,7 @@ Name وOriginalName كلاهما releaseName، وHash الخاص بالتورن�
 <h2 id="6-on-disk-filenames">6. أسماء الملفات على القرص</h2>
 <p><code translate="no" v-pre>internal/torrent/utils.go</code>، الدالة sanitizeFilename غامضة، وتُطبَّق فقط على الملفات التي يكتبها zurg على الجهاز المضيف (<code translate="no" v-pre>data/&lt;name&gt;.zurgtorrent</code> وشجرة STRM)، ولا تُطبَّق أبدًا على ما يقدّمه الـmount. وهي أشدّ بكثير من أي شيء ورد أعلاه. فالإصدار الذي يحمل مجلد الـmount باسم <code translate="no" v-pre>Три богатыря</code> يكون لملف الـcache الخاص به اسمٌ مكوّن من سلسلة شرطات سفلية مع اللاحقة <code translate="no" v-pre>_xxxxxxxx</code>، وهذه اللاحقة هي ما يحفظ تميّزه عن العنوان السيريلي التالي. هذه مساحة أسماء مختلفة، ولا يُفترض أن تتطابق.</p>
 <h2 id="7-archive-interiors">7. محتويات الأرشيفات</h2>
-<p>الإصدار الذي يُقدَّم من داخل ملف RAR أو ZIP أو 7z يعرض محتويات الأرشيف بدلاً من أجزائه، وهناك قاعدتان تغيّران أسماء تلك المحتويات. <code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) تحذف المجلدات الأولى التي تحيط بالأرشيف كله. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) تعرض الحمولة المموّهة الوحيدة تحت اسم الإصدار (RELEASE)، وتنقل معها كل ملف يشترك معها في الجذر نفسه. أما ما يُعتبر مموَّهاً فيحدده <code translate="no" v-pre>looksObfuscated</code> في الملف نفسه، وهو نسخة zurg من اختبار SABnzbd — opaque — مع الشروط الوقائية المحيطة به. لا يُعاد كتابة أي شيء على القرص، و<code translate="no" v-pre>archiveName</code> يتعرف أيضاً على الاسم الذي يكتبه الأرشيف بنفسه.</p>
+<p>الإصدار الذي يُقدَّم من داخل ملف RAR أو ZIP أو 7z يعرض محتويات الأرشيف بدلاً من أجزائه، وهناك قاعدتان تغيّران أسماء تلك المحتويات. <code translate="no" v-pre>stripRedundantRoot</code> (<code translate="no" v-pre>internal/universal/rar_streamer.go</code>) تحذف المجلدات الأولى التي تحيط بالأرشيف كله. <code translate="no" v-pre>payloadRenames</code> (<code translate="no" v-pre>internal/universal/deobfuscate.go</code>) تعرض الحمولة المموّهة الوحيدة تحت اسم الإصدار (RELEASE)، وتنقل معها كل ملف يشترك معها في الجذر نفسه. أما ما يُعتبر مموَّهاً فيحدده <code translate="no" v-pre>looksObfuscated</code> في الملف نفسه، وهو نسخة zurg من اختبار SABnzbd، وهو اختبار مبهم لا تُعرف تفاصيله، مع الشروط الوقائية المحيطة به. لا يُعاد كتابة أي شيء على القرص، و<code translate="no" v-pre>archiveName</code> يتعرف أيضاً على الاسم الذي يكتبه الأرشيف بنفسه.</p>
 <h2 id="8-directory-names">8. أسماء المجلدات</h2>
 <p><code translate="no" v-pre>internal/torrent/manager.go</code>, <code translate="no" v-pre>internal/torrent/provider_directories.go</code></p>
 <p>مُدمجة ومحجوزة:</p>
@@ -605,11 +615,11 @@ int__all__       فهرس الهاش الداخلي</code></pre>
 لا باسمها الخاص.</p>
 </li>
 <li>
-<p>أسماء NZB تأتي من FILENAME الخاص بملف <code translate="no" v-pre>.nzb</code>، لا من أي شيء داخله، إلا إذا
-كان اسم الملف هاشاً. سمِّ الملف، ثم سمِّ المجلد.</p>
+<p>أسماء NZB تأتي من اسم ملف <code translate="no" v-pre>.nzb</code> نفسه، لا من أي شيء داخله، إلا إذا
+كان اسم الملف هاشاً. تسمية الملف هي تسمية المجلد.</p>
 </li>
 <li>
-<p>أسماء الملفات المُنقّاة على القرص مساحة أسماء مختلفة عن أسماء الـ mount،
+<p>أسماء الملفات المُنقّاة على القرص مساحة أسماء مختلفة عن الأسماء في نقطة التحميل،
 وبالنسبة للإصدارات التي تحتوي على أحرف غير ASCII فهي لا تتطابق عمداً.</p>
 </li>
 </ol>
@@ -652,7 +662,7 @@ int__all__       فهرس الهاش الداخلي</code></pre>
                     <ul class="flex flex-wrap items-center text-sm">
                     </ul>
                 </div>
-                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2027. All rights reserved.</p></div>
             </footer>
         </div>
     </div>

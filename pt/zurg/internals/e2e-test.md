@@ -21,7 +21,7 @@ PLEX_URL="http://your-plex:32400" PLEX_TOKEN="your-token" ./scripts/plex-e2e-tes
 
 ### O Que Ele Testa {#what-it-tests}
 
-| Step | Description |
+| Etapa | Descrição |
 |------|-------------|
 | 1 | Encontrar a biblioteca Movies via Plex API |
 | 2 | Obter a contagem total de filmes |
@@ -138,8 +138,8 @@ Um lock deixado para trás por uma execução que foi morta é recuperado automa
 
 ### Tempo de Execução {#runtime}
 
-The first run against a given work dir pays for a cold library scan: one info
-call and one link verification per torrent, paced by the account's API budget.
+A primeira execução em um determinado work dir paga por uma varredura fria da biblioteca: uma chamada de info
+e uma verificação de link por torrent, no ritmo do orçamento de API da conta.
 Em uma conta com alguns milhares de torrents, isso leva dezenas de minutos. Esta conta tinha
 3,361 torrents em 2026-08-29, o suficiente para provocar `code=34` sustentado e levar uns
 vinte minutos por script. O work dir mantém três caches entre as execuções para que as seguintes
@@ -175,7 +175,7 @@ antes que qualquer um deles a veja.
 
 A reparo automático continua desativado na configuração de teste. As duas requisições explícitas para `/manage/{hash}/repair` ignoram essa configuração e reparam os seus fixtures.
 Ativar o reparo sem supervisão também faria o scan e alterar entradas não relacionadas na conta compartilhada, gastando o orçamento da API de que as asserções precisam.
-O `refresh_repair_config_test.sh` verifica a configuração gerada sem tráfego para o provedor, usando a entrada de teste redigida capturada na falha de 2026-09-10.
+O `refresh_repair_config_test.sh` verifica a configuração gerada sem tráfego para o provedor, usando a entrada de teste com dados sensíveis removidos capturada na falha de 2026-09-10.
 
 | Cenário | Descrição |
 |----------|-------------|
@@ -188,7 +188,7 @@ O `refresh_repair_config_test.sh` verifica a configuração gerada sem tráfego 
 
 #### Variáveis de Ambiente {#environment-variables}
 
-| Variable | Default | Description |
+| Variável | Padrão | Descrição |
 |----------|---------|-------------|
 | `PORT` | `12345` | Porta para a instância de teste do zurg |
 | `CONFIG_PATH` | `config.yml` | Config de onde pegar as credenciais: o `token` do provider `realdebrid` e o `username`/`password` de nível superior |
@@ -353,11 +353,11 @@ A configuração tem que ser a sua: a que o wrapper gera traz a senha da conta d
 - Para a verificação de recusa do move: o rclone corrigido gerado por
   `scripts/build-rclone-move-fix.sh`, definido tanto em `RCLONE_BIN` quanto em `RCLONE_TEST_BIN`. Um rclone upstream mais novo e sem o patch não basta. Veja [a regressão do MOVE](rclone-move-refusal.md).
   Forneça um helper já compilado por meio de `DOTNET_MOVE_PROBE_BIN`, ou o Docker para compilá-lo. Ao compilar com um usuário de container sem privilégios, dê ao .NET um `XDG_DATA_HOME` gravável, além dos diretórios de cache da CLI e do NuGet.
-- Para o benchmark de Usenet: uma conta de notícias, além de Go, `git`, `tar` e `make`. Ele monta a baseline a partir de um `git archive` de uma tag nightly.
+- Para o benchmark de Usenet: uma conta de servidor de news (Usenet), além de Go, `git`, `tar` e `make`. Ele monta a baseline a partir de um `git archive` de uma tag nightly.
 
 ### Dê ao benchmark sua própria conta de newsgroup {#give-the-benchmark-its-own-news-account}
 
-Uma cota de conexões pertence à **conta**, não a um processo. Se você apontar o benchmark para a conta em que uma instância de produção já está, as duas passam a consumir o mesmo plano ao mesmo tempo, e aí o servidor recusa a conexão *mais antiga*, que é a de produção, sem nem saber que foi o benchmark que causou isso.
+Uma cota de conexões pertence à **conta**, não a um processo. Se você apontar o benchmark para a conta em que uma instância de produção já está, as duas juntas ultrapassam o limite do plano, e aí o servidor recusa a conexão *mais antiga*, que é a de produção, que não sabe nada do benchmark que causou isso.
 
 Por isso, o benchmark só usa `CONFIG_PATH` como alternativa, e **se recusa a usar uma conta que já tenha conexões abertas neste host**. Dê a ele uma conta própria em `~/.config/zurg/bench-account.env`:
 

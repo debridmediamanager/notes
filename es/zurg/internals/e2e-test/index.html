@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/es">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852023314513">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.852165084098">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -39,12 +39,12 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../../assets/favicon.png" />
-    <link href="../../../resources/css/retype.css?v=4.6.0.852023314513" rel="stylesheet">
+    <link href="../../../resources/css/retype.css?v=4.6.0.852165084098" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852023314513" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../resources/js/config.js?v=4.6.0.852165084098" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852023314513" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852023314513" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../resources/js/lunr.js?v=4.6.0.852165084098" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../resources/js/prism.js?v=4.6.0.852165084098" defer></script>
 
     <script id="normalize-path">
       // Retype computes the depth of every relative link from the current URL.
@@ -83,7 +83,17 @@
       }
       .font-body { font-family: var(--font-sans); }
       /* Retype sets inline code inline-flex, so a long path or URL cannot wrap and widens the page on a phone. */
-      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code { overflow-wrap: anywhere; }
+      p > code, li > code, h1 > code, h2 > code, h3 > code, h4 > code, strong > code, em > code, a > code { overflow-wrap: anywhere; }
+      /* Just above Retype's two sidebar breakpoints the links push search and the theme switch off the screen. */
+      @media (min-width: 960px) and (max-width: 1360px) {
+        #retype-header-nav > ul { padding-left: 1.25rem; }
+        #retype-header-nav > ul > li { margin-right: 0.75rem; }
+      }
+      @media (min-width: 960px) and (max-width: 1120px) {
+        #retype-branding-label { display: none; }
+        #retype-header-nav > ul { padding-left: 0.5rem; }
+        #retype-header-nav > ul > li { margin-right: 0.5rem; }
+      }
       @media (max-width: 767px) {
         /* The "notes" label pushes the header past a phone's width. */
         #retype-branding-label { display: none; }
@@ -459,7 +469,7 @@
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">PLEX_URL=&quot;http://your-plex:32400&quot; PLEX_TOKEN=&quot;your-token&quot; ./scripts/plex-e2e-test.sh</code></pre>
 </doc-codeblock></div>
 <h3 id="what-it-tests">Qué prueba</h3>
-<retype-table copy-text="| Step | Description |
+<retype-table copy-text="| Paso | Descripción |
 |------|-------------|
 | 1 | Encuentra la biblioteca de Películas mediante la API de Plex |
 | 2 | Obtén el número total de películas |
@@ -472,8 +482,8 @@
 <table class="comfortable">
 <thead>
 <tr>
-<th>Step</th>
-<th>Description</th>
+<th>Paso</th>
+<th>Descripción</th>
 </tr>
 </thead>
 <tbody>
@@ -718,7 +728,7 @@ La limpieza de otra instancia revoca el código que esta ejecución acaba de res
 <p><code translate="no" v-pre>docs/realdebrid-behavior.txt</code> tiene la semántica de los enlaces que hay detrás de todo esto: qué enlaces se canjean desde qué cuenta, y por qué <code translate="no" v-pre>unavailable_file</code> y
 <code translate="no" v-pre>hoster_unavailable</code> significan cosas distintas.</p>
 <h3 id="runtime">Tiempo de ejecución</h3>
-<p>La primera ejecución contra un directorio de trabajo dado paga un escaneo de biblioteca en frío: una llamada info y una verificación de enlace por cada torrent, al ritmo que marque el presupuesto de API de la cuenta. En una cuenta de unos pocos miles de torrents eso son decenas de minutos. Esta cuenta tenía 3,361 torrents el 2026-08-29, suficiente para provocar <code translate="no" v-pre>code=34</code> sostenido y tardar unos veinte minutos en un script. El directorio de trabajo guarda tres cachés entre ejecuciones para que las siguientes las salten: <code translate="no" v-pre>info/</code>, <code translate="no" v-pre>linkcache/</code> y los resultados de las pruebas de red. Borra el directorio de trabajo para forzar la ruta en frío.</p>
+<p>La primera ejecución contra un directorio de trabajo dado paga un escaneo de biblioteca en frío: una llamada info y una verificación de enlace por cada torrent, al ritmo que marque el presupuesto de API de la cuenta. En una cuenta de unos pocos miles de torrents eso son decenas de minutos. Esta cuenta tenía 3,361 torrents el 2026-08-29, suficiente para provocar <code translate="no" v-pre>code=34</code> sostenido y tardar unos veinte minutos en un script. El directorio de trabajo guarda tres cachés entre ejecuciones para que las siguientes se salten ese escaneo: <code translate="no" v-pre>info/</code>, <code translate="no" v-pre>linkcache/</code> y los resultados de las pruebas de red. Borra el directorio de trabajo para forzar la ruta en frío.</p>
 <p><code translate="no" v-pre>linkcache/</code> es lo que persiste <code translate="no" v-pre>internal/debrid.LinkCache</code>, un archivo por instancia de proveedor. Es la mitad que elimina los veinte minutos: la primera vez que se ve un torrent se resuelve uno de sus enlaces para verificarlo. Eso equivale a una llamada <code translate="no" v-pre>unrestrict/link</code> por torrent con la caché vacía, y es gratis con una caché caliente. El beneficio está acotado por el TTL de 4h de la caché: una re-ejecución de la suite al día siguiente vuelve a estar en frío. Así que acorta la iteración, no una primera ejecución.</p>
 <p>Ni <code translate="no" v-pre>info/</code> ni <code translate="no" v-pre>linkcache/</code> están libres de enlaces, y ambos guardan códigos que otra instancia de la cuenta compartida puede revocar. Un <code translate="no" v-pre>.zurginfo</code> es un <code translate="no" v-pre>TorrentInfo</code> literal, así que lleva los códigos <code translate="no" v-pre>/d/</code> de Real-Debrid del torrent, y <code translate="no" v-pre>linkcache/</code> guarda a qué resolvieron esos códigos. Ambos se conservan de todos modos. Reconstruirlos es lo que cuesta las decenas de minutos, y una entrada revocada no es una respuesta incorrecta: la verificación recibe <code translate="no" v-pre>404 invalid_download_code</code>, zurg invalida esa entrada y regenera el código, así que solo las entradas revocadas pagan una llamada. Espera algunas en cada ejecución, y espera que la aceleración varíe según cuántas sean.</p>
 <p>Un fixture es todavía más estrecho: <code translate="no" v-pre>clean_state_for_hash</code> borra las entradas de <code translate="no" v-pre>info/</code> cuyo hash coincide con él, así que su lista de enlaces siempre se vuelve a pedir a la cuenta. <code translate="no" v-pre>linkcache/</code> se indexa por enlace y no por hash, y no se barre por fixture, así que la <em>resolución</em> de uno de esos enlaces todavía puede venir de una ejecución anterior. Ninguna aserción aquí depende de eso, porque los fixtures prueban el refresco, el enrutamiento, el montaje y la reparación. Una resolución caducada falla la verificación y se regenera antes de que cualquiera de ellos la vea.</p>
@@ -728,7 +738,7 @@ La limpieza de otra instancia revoca el código que esta ejecución acaba de res
 </doc-codeblock></div>
 <p>La reparación automática sigue desactivada en la config de scratch. Las dos peticiones explícitas a <code translate="no" v-pre>/manage/{hash}/repair</code> se saltan esa opción y reparan sus fixtures.
 Activar la reparación desatendida también escanearía y cambiaría entradas no relacionadas de la cuenta compartida, gastando el cupo de la API que necesitan las aserciones.
-<code translate="no" v-pre>refresh_repair_config_test.sh</code> comprueba la config generada sin tráfico al proveedor, usando la entrada de scratch redactada capturada en el fallo del 2026-09-10.</p>
+<code translate="no" v-pre>refresh_repair_config_test.sh</code> comprueba la config generada sin tráfico al proveedor, usando la entrada de scratch anonimizada capturada en el fallo del 2026-09-10.</p>
 <retype-table copy-text="| Escenario | Descripción |
 |-----------|-------------|
 | 1. Actualización automática (adición) | Añade un torrent mediante la API de RD y espera a que el bucle de actualización lo detecte; sin reinicio, o estaría probando la ruta de carga en frío |
@@ -775,13 +785,13 @@ Activar la reparación desatendida también escanearía y cambiaría entradas no
 </div>
 </retype-table>
 <h4 id="environment-variables">Variables de entorno</h4>
-<retype-table copy-text="| Variable | Default | Description |
+<retype-table copy-text="| Variable | Valor predeterminado | Descripción |
 |----------|---------|-------------|
 | `PORT` | `12345` | Puerto para la instancia de prueba de zurg |
 | `CONFIG_PATH` | `config.yml` | Config de la que tomar las credenciales: el `token` del proveedor `realdebrid` y los `username`/`password` de nivel superior |
-| `TEST_HASH` | *(built-in)* | Hash del torrent para las pruebas de refresh |
-| `REPAIR_TEST_HASH` | *(built-in)* | Hash del torrent con piezas rotas para las pruebas de repair |
-| `VERIFY_TEST_HASH` | *(built-in)* | Hash del torrent para las pruebas de verificación de repair |
+| `TEST_HASH` | *(integrado)* | Hash del torrent para las pruebas de refresh |
+| `REPAIR_TEST_HASH` | *(integrado)* | Hash del torrent con piezas rotas para las pruebas de repair |
+| `VERIFY_TEST_HASH` | *(integrado)* | Hash del torrent para las pruebas de verificación de repair |
 | `READY_TIMEOUT` | `120` | Segundos a esperar a que zurg esté listo |
 | `INITIAL_SCAN_TIMEOUT` | `3600` | Segundos a esperar la primera pasada completa de refresh |
 | `REFRESH_TIMEOUT` | `120` | Segundos a esperar a que un refresh detecte una adición o una eliminación |
@@ -795,8 +805,8 @@ Activar la reparación desatendida también escanearía y cambiaría entradas no
 <thead>
 <tr>
 <th>Variable</th>
-<th>Default</th>
-<th>Description</th>
+<th>Valor predeterminado</th>
+<th>Descripción</th>
 </tr>
 </thead>
 <tbody>
@@ -812,17 +822,17 @@ Activar la reparación desatendida también escanearía y cambiaría entradas no
 </tr>
 <tr>
 <td><code translate="no" v-pre>TEST_HASH</code></td>
-<td><em>(built-in)</em></td>
+<td><em>(integrado)</em></td>
 <td>Hash del torrent para las pruebas de refresh</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>REPAIR_TEST_HASH</code></td>
-<td><em>(built-in)</em></td>
+<td><em>(integrado)</em></td>
 <td>Hash del torrent con piezas rotas para las pruebas de repair</td>
 </tr>
 <tr>
 <td><code translate="no" v-pre>VERIFY_TEST_HASH</code></td>
-<td><em>(built-in)</em></td>
+<td><em>(integrado)</em></td>
 <td>Hash del torrent para las pruebas de verificación de repair</td>
 </tr>
 <tr>
@@ -886,7 +896,7 @@ Activar la reparación desatendida también escanearía y cambiaría entradas no
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./integration/rclone_mount_integration.sh</code></pre>
 </doc-codeblock></div>
 <p>Recorre el mismo camino que sigue un reproductor de verdad: FUSE → HTTP de zurg → Real-Debrid:</p>
-<retype-table copy-text="| Step | Assertion |
+<retype-table copy-text="| Paso | Comprobación |
 |------|-----------|
 | 2 | zurg levanta su propio montaje y registra `Mount verification successful` |
 | 3 | los directorios configurados se ven en la raíz del montaje |
@@ -897,8 +907,8 @@ Activar la reparación desatendida también escanearía y cambiaría entradas no
 <table class="comfortable">
 <thead>
 <tr>
-<th>Step</th>
-<th>Assertion</th>
+<th>Paso</th>
+<th>Comprobación</th>
 </tr>
 </thead>
 <tbody>
@@ -1178,7 +1188,7 @@ Puedes indicar un helper ya compilado con <code translate="no" v-pre>DOTNET_MOVE
 <h3 id="give-the-benchmark-its-own-news-account">Dale al benchmark su propia cuenta de noticias</h3>
 <p>Un límite de conexiones pertenece a la <strong>cuenta</strong>, no a un proceso. Si apuntas el
 benchmark a la cuenta en la que ya está una instancia de producción, ambos
-usan el plan juntos, y en ese momento el servidor rechaza al titular <em>más
+superan juntos el límite del plan, y en ese momento el servidor rechaza al titular <em>más
 antiguo</em> de la conexión: producción, que no sabe nada del benchmark que lo
 causó.</p>
 <p>Así que el benchmark toma <code translate="no" v-pre>CONFIG_PATH</code> solo como respaldo, y <strong>se niega a usar
@@ -1240,7 +1250,7 @@ conectarlos.</p>
                     <ul class="flex flex-wrap items-center text-sm">
                     </ul>
                 </div>
-                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2027. All rights reserved.</p></div>
             </footer>
         </div>
     </div>
